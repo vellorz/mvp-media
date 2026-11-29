@@ -23,7 +23,7 @@ a13bd2bf5a94dcfed419f7ecb449b4fd60de7c63687e9fb459f035138168ea9a  ./frame-logs/1
 bd6319fa75baa188481a5e30e1c197b38ffac6a6eb07c4d0962b01d1eb9084bf  ./prior-analysis/BRIEF.md
 7bec0ff6f0fbbc6e3d182fa83aad95cdbf8bac71a7dd7df1eb14c941b00b8b83  ./prior-analysis/STYLE_STUDY.md
 1d014f97d389d884a184154c44aeb8b45b60429cd8bcd48594b4045954e5c897  ./prior-analysis/report_A_03.md
-a5d3ead98ea95b247f7266a9f719345c334de9bc35598f712ee2221bb0bac14a  ./rick-master-guide.md
-7b021cde05c94b0df3530d74094c38c8b6e49b233a2820bdf078168ba85dc0bf  ./05_gap-report.md
 9ea2d144139fdb9e024a3e1d992d2729a00ace32be4dd39a728d0b7b94884ce3  ./VOCABULARY.md
-868fca7526a64d75e3265469fbc3f45f0f5fc451bcfa912c4e1a0d8b3dde38ce  ./RESUME.md
+b05dc731b05d93f84062d531c62eba6dcc82be21dd01fa098c68d10b8dbfe0fa  ./rick-master-guide.md
+04c36c9adf9058cffd6cfebdd76e82436898dcddb72fc05c5f875adabcc1e57b  ./05_gap-report.md
+50ec8ea285b0892fcde2cb687c17a00473debdc15f8501be89344e9040660a02  ./RESUME.md

@@ -699,3 +699,6 @@ Disclosures: Antigravity's 60 of 60 raw-file check re-used its own extraction; C
 
 ### Entry AD.1 (2026-11-29, 3:21 AM CT): owner decisions on H4-H6
 Owner: "everything besides H6 is approved." Rule 429 (indoor directional shadow and window / bar / blind light on characters, gated by an indoor test clip and shadows-only probe, flicker over 3 f is the failure), rule 430 (comic colour floods, face hue swaps, noodle-limb stretch as named 2-4 s FX cards, max 2 per video, never from the grade, never in speaking shots). H6 pale rim NOT approved: nothing built. Rules 367a / 367c now apply only to soft ambient interiors and night without a visible source. The next build thread codes the indoor proxy shadow and a gag-card template and reports false-alarm counts here.
+
+### Entry AD.2 (2026-11-29, 3:31 AM CT): owner order that new looks are never replaced by the old look
+Owner: "I WANT EVERYTHING TO BE BASED ON THE NEW CONSENSUS FROM THE RESEARCH." Rule 431: approved changes are the default in every build; gates (test clip, shadow probe, shaded and tall cast sheets, gag preview) are finished before render, failures are fixed and re-run; the builder escalates through the run lead with evidence only if a gate still fails after real fixes; never a silent fall-back to blob shadows, flat characters or compact bodies. Supersedes the fallback sentence in AL.1 and AM.1.

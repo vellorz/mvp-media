@@ -1392,3 +1392,7 @@ Antigravity's 60-of-60 raw-file check re-used its own extraction. Claude's tone.
 <!-- VERSION 1.41 ADDENDUM, 2026-11-29 3:21 AM CT. v1.40 above unchanged byte for byte. -->
 ## do. Owner decisions on the held items of section dm (Nov 29 2026, 3:21 AM CT: "everything besides H6 is approved")
 H4 APPROVED, gated (rule 429): indoor scenes lit by a visible window, lamp, bars or blinds get one directional shadow per character from the rig silhouette (no blob), and gobo light may fall across characters; soft ambient and sourceless night interiors keep the blob; indoor test clip and shadows-only probe first. H5 APPROVED, gated (rule 430): comic colour floods, face hue swaps and noodle-limb stretch as named 2-4 s FX cards, at most 2 per video, never produced by the grade, never in speaking shots. H6 (pale sticker rim) NOT approved. Section dm's "held" label is superseded for H4 and H5.
+
+<!-- VERSION 1.42 ADDENDUM, 2026-11-29 3:31 AM CT. v1.41 above unchanged byte for byte. -->
+## dp. New looks are the default (owner order Nov 29 2026, 3:31 AM CT; rule 431)
+Every approved change from the research (rules 397-430) is used in every video. Gates are work to finish before the render, not permission to fall back: a failing gate is fixed and re-run; only a gate that still fails after real fixes goes to the owner, through the run lead, with evidence. No silent fall-back to blob shadows, flat characters or compact bodies. Supersedes the fallback sentence in task prompt sections AL.1 and AM.1.

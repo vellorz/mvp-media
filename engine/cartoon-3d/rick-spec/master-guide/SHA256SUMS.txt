@@ -24,6 +24,6 @@ bd6319fa75baa188481a5e30e1c197b38ffac6a6eb07c4d0962b01d1eb9084bf  ./prior-analys
 7bec0ff6f0fbbc6e3d182fa83aad95cdbf8bac71a7dd7df1eb14c941b00b8b83  ./prior-analysis/STYLE_STUDY.md
 1d014f97d389d884a184154c44aeb8b45b60429cd8bcd48594b4045954e5c897  ./prior-analysis/report_A_03.md
 9ea2d144139fdb9e024a3e1d992d2729a00ace32be4dd39a728d0b7b94884ce3  ./VOCABULARY.md
-9ce56822767a43e6bf5110da6cf3af2e8b97a5f3fd488b523bcb190f49e1c6a1  ./rick-master-guide.md
-81e2734db8b4d46ea97bc6ecba59133506adaedd42a557fc4702818073c5bce2  ./05_gap-report.md
-0dd4eee9cac36debcde1c6064067d6f0c040cea6201db4e4ca06081413e6c2dc  ./RESUME.md
+47dac65cdcafee9c37adc966d9ad66da67b8314c25a5c1d328338e8480df3a2e  ./rick-master-guide.md
+6bdb9cf81ce486db39cbb729c9769c1e3cb8c3fdd07d947686b3314a09677ed3  ./05_gap-report.md
+bdc20988551883ac8138cf1c8031d6ded91341cd28740f83b59b30eeb22a0295  ./RESUME.md

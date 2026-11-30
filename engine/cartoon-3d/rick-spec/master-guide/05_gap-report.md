@@ -705,3 +705,6 @@ Owner: "I WANT EVERYTHING TO BE BASED ON THE NEW CONSENSUS FROM THE RESEARCH." R
 
 ### Entry AD.3 (2026-11-30, 1:17 AM CT): owner order that the Antigravity findings are mandated
 Owner: "the findings from Antigravity seems to be lacking adoption. I don't want the findings to be references, I want them to be mandated." Rule 432 converts every adopted finding (397-406, 408, 410-425, 429-431) to blocking, with checks at shot list, pre-render and Gate 2 (MANDATED_LOOK_CHECKS.md), added to the build sheet (RENDER_SPEC_v1.8 H), task prompts (AN), verifier addendum. Out, with reasons: kinetic floor cut, bed ducking, caption scrim, codec recipe, genre Laplacian gates, H6, optional bokeh, single-measurer numbers as hard fails (process check instead). Cause of the adoption gap: the findings were written as [G] guidance and several as "gated" or "held", so builders could treat them as optional; Stockholm, London, Amsterdam, Lyon were built before 413-432 existed.
+
+### Entry AD.4 (2026-11-30, 1:24 AM CT): H6 approved
+Owner tapped "Yes, test it" on the H6 card. Rule 433: pale 2-4 px sticker rim, variant in the 411 shaded cast sheet gate beside Rick #32 frames, used in busy or dark rooms, "not needed" in calm plain rooms; mandated under 432. Supersedes the H6 "not approved" lines of AD.1 and 432 section D.

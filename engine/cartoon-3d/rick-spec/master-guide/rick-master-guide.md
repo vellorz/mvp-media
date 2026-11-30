@@ -1400,3 +1400,7 @@ Every approved change from the research (rules 397-430) is used in every video. 
 <!-- VERSION 1.43 ADDENDUM, 2026-11-30 1:17 AM CT. v1.42 above unchanged byte for byte. -->
 ## dq. Antigravity findings are mandatory (owner order Nov 30 2026, 1:17 AM CT; rule 432)
 Every adopted finding of sections de-dp and the Nov 27 sweep (rules 397-406, 408, 410-425, 429-431) is a blocking requirement in every build, checked at the shot list, before render and at Gate 2 (research/rick-style-spec/new-analysis-9-antigravity-extension/MANDATED_LOOK_CHECKS.md). Out for stated reasons: lowering kinetic floors, bed ducking, caption scrim, codec recipe, genre Laplacian gates, H6 pale rim, optional foreground bokeh; uncertain-measurer numbers keep a print-and-justify check. The reference lines of rule 426 must be coded and printed at every Gate 2.
+
+<!-- VERSION 1.44 ADDENDUM, 2026-11-30 1:24 AM CT. v1.43 above unchanged byte for byte. -->
+## dr. H6 approved (owner Nov 30 2026, 1:24 AM CT; rule 433)
+The pale 2-4 px sticker rim around characters is approved and mandated: a variant in the shaded cast sheet gate (411) beside Rick #32 frames, used in busy or dark rooms, "not needed" in calm plain rooms. Supersedes the "H6 not approved" statements of sections do and dq.

@@ -16,12 +16,12 @@ def wet(mname,scale=0.6,thr=0.52,dark=0.7):
     L.new(tc.outputs['Object'],nz.inputs['Vector'])
     cr=N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position=thr; cr.color_ramp.elements[1].position=thr+0.04
     L.new(nz.outputs['Fac'],cr.inputs['Fac'])
-    # roughness: 0.06 in puddles
+    # roughness: 0.08 (r3: hero range 0.08-0.22) in puddles
     old=b.inputs['Roughness'].links[0].from_socket if b.inputs['Roughness'].links else None
     mx=N.new('ShaderNodeMix'); mx.data_type='FLOAT'
     if old: L.new(old,mx.inputs[2])
     else: mx.inputs[2].default_value=b.inputs['Roughness'].default_value
-    mx.inputs[3].default_value=0.06; L.new(cr.outputs['Color'],mx.inputs[0]); L.new(mx.outputs[0],b.inputs['Roughness'])
+    mx.inputs[3].default_value=0.08; L.new(cr.outputs['Color'],mx.inputs[0]); L.new(mx.outputs[0],b.inputs['Roughness'])
     # wet darkening of base colour in puddles
     bc=b.inputs['Base Color']
     if bc.links:
@@ -132,16 +132,22 @@ idR=_n('CompositorNodeIDMask',index=8,use_antialiasing=True); L.new(rl.outputs['
 tL=_n('CompositorNodeTranslate',name='NX_tL'); L.new(idL.outputs[0],tL.inputs[0])
 tR=_n('CompositorNodeTranslate',name='NX_tR'); L.new(idR.outputs[0],tR.inputs[0])
 mask=_max(idL.outputs[0],idR.outputs[0]); sh=_max(tL.outputs[0],tR.outputs[0])
-cres=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(sh,cres.inputs[0]); L.new(mask,cres.inputs[1])
+for _k in (1,2):   # r3: intermediate offsets so the shadow-side ink stays joined to thin limbs (one far offset split legs in two)
+    _a=_n('CompositorNodeTranslate',name=f'NX_tL{_k}'); L.new(idL.outputs[0],_a.inputs[0]); _b=_n('CompositorNodeTranslate',name=f'NX_tR{_k}'); L.new(idR.outputs[0],_b.inputs[0])
+    sh=_max(sh,_max(_a.outputs[0],_b.outputs[0]))
+ring=_n('CompositorNodeDilateErode',mode='DISTANCE',name='NX_ring',distance=3); L.new(mask,ring.inputs[0])   # r3: uniform ink ring (lit side 4-8 px @1080 incl. the card's own line; limbs read as 12-15 px noodle tubes)
+inkU=_max(ring.outputs[0],sh)
+cres=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(inkU,cres.inputs[0]); L.new(mask,cres.inputs[1])
 cfac=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_inkfac'); cfac.inputs[1].default_value=1.0; L.new(cres.outputs[0],cfac.inputs[0])
 inkmix=_n('CompositorNodeMixRGB'); L.new(cfac.outputs[0],inkmix.inputs[0]); L.new(src,inkmix.inputs[1]); inkmix.inputs[2].default_value=(0.027,0.012,0.036,1)   # plum ink (46,28,54) linear
-union=_max(mask,sh)
+union=inkU
 dil=_n('CompositorNodeDilateErode',mode='DISTANCE',name='NX_dil',distance=4); L.new(union,dil.inputs[0])
 sub=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(dil.outputs[0],sub.inputs[0]); L.new(union,sub.inputs[1])
 fac=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_rimfac'); fac.inputs[1].default_value=0.0; L.new(sub.outputs[0],fac.inputs[0])
 mix=_n('CompositorNodeMixRGB',blend_type='SCREEN'); L.new(fac.outputs[0],mix.inputs[0]); L.new(inkmix.outputs[0],mix.inputs[1]); mix.inputs[2].default_value=(0.96,0.94,0.91,1)
 L.new(mix.outputs[0],comp.inputs['Image'])
-INKD=float(os.environ.get('NXINKD','7'))   # shadow-side extra ink in px at 1080
+INKD=float(os.environ.get('NXINKD','12'))
+RINGD=float(os.environ.get('NXRING','2.5'))   # px at 1080   # shadow-side extra ink in px at 1080
 def set_keys(n,cam):
     from bpy_extras.object_utils import world_to_camera_view as w2c
     KEY={'S02':'NX_deck_lantern','S05':'H_doorL','S18':'M_light','S14':'R_lampL','S01':'NX_deck_lantern','S03':'NX_deck_lantern','S04':'NX_deck_lantern'}
@@ -155,8 +161,13 @@ def set_keys(n,cam):
         ob.pass_index=7 if w2c(sc,cam,lp).x<w2c(sc,cam,wp).x else 8
         ob['nx_lit']=1.0 if ob.pass_index==7 else -1.0
     px=INKD*sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+    N['NX_ring'].distance=max(1,round(RINGD*sc.render.resolution_x*sc.render.resolution_percentage/100/1080))
     N['NX_tL'].inputs['X'].default_value=px; N['NX_tL'].inputs['Y'].default_value=-0.3*px
     N['NX_tR'].inputs['X'].default_value=-px; N['NX_tR'].inputs['Y'].default_value=-0.3*px
+    for _k in (1,2):
+        if f'NX_tL{_k}' in N:
+            N[f'NX_tL{_k}'].inputs['X'].default_value=px*_k/3; N[f'NX_tL{_k}'].inputs['Y'].default_value=-0.3*px*_k/3
+            N[f'NX_tR{_k}'].inputs['X'].default_value=-px*_k/3; N[f'NX_tR{_k}'].inputs['Y'].default_value=-0.3*px*_k/3
 # ---------- 6b. torso cylinder shading 10-15 % (411a): body cards darken toward the shadow side (object attr nx_lit: +1 key left, -1 key right)
 def torso_shade(m,K=0.16,pw=1.3):
     if m.get('nx_shade'): return
@@ -315,3 +326,169 @@ DETAIL2={'snowm':dict(scale=22,amp=0.22,bump=1.0),'fwat':dict(scale=4,amp=0.25,b
 for mn,kw in DETAIL2.items():
     m=bpy.data.materials.get(mn); 
     if m: m['nx_detail']=0; detail(mn,**kw)
+# ======================= ROUND 3 (owner Nov 30: iterate to all 27 rows) =======================
+import numpy as _np
+from bpy_extras.object_utils import world_to_camera_view as _w2c
+# 12a. row 4: sky gradients follow frame height (zenith at the top of every frame, also in tilted-up crane shots like S13)
+for _mn in ('sky_snow','sky_sea','sky_dusk'):
+    _m=bpy.data.materials.get(_mn)
+    if not _m or _m.get('nx_win'): continue
+    _m['nx_win']=1; _N=_m.node_tree.nodes; _L=_m.node_tree.links
+    _rp=next(x for x in _N if x.type=='VALTORGB' and x.inputs[0].links and x.inputs[0].links[0].from_node.type=='SEPXYZ')
+    _tc=_N.new('ShaderNodeTexCoord'); _sp=_N.new('ShaderNodeSeparateXYZ'); _L.new(_tc.outputs['Window'],_sp.inputs[0])
+    _mr=_N.new('ShaderNodeMapRange'); _mr.inputs['From Min'].default_value=0.30; _mr.inputs['From Max'].default_value=1.0; _mr.inputs['To Min'].default_value=0.0; _mr.inputs['To Max'].default_value=0.62; _mr.clamp=True
+    _L.new(_sp.outputs['Y'],_mr.inputs['Value']); _L.new(_mr.outputs[0],_rp.inputs[0])
+# 12b. rows 1 + 19: flat cream heads (Rick: heads barely take the lamp colour). Face cards self-light more, so skin stays near G/R 0.92 B/R 0.86 and speaking faces reach p98 0.85 at night
+FACEEM=float(os.environ.get('NXFACEEM','0.6'))
+for _m in bpy.data.materials:
+    if '_h_' in _m.name and _m.node_tree:
+        for _b in _m.node_tree.nodes:
+            if _b.type=='BSDF_PRINCIPLED': _b.inputs['Emission Strength'].default_value=FACEEM
+# 12c. row 10: stronger cylinder falloff on torso cards (measured 1-7 % in round 2 vs 10-15 %)
+TORK=float(os.environ.get('NXTORK','0.34'))
+for _m in bpy.data.materials:
+    if _m.get('nx_shade'):
+        for _x in _m.node_tree.nodes:
+            if _x.type=='MAP_RANGE' and abs(_x.inputs['To Min'].default_value-1.0)<1e-6 and _x.inputs['To Max'].default_value<1.0: _x.inputs['To Max'].default_value=1.0-TORK
+            if _x.type=='MAP_RANGE' and abs(_x.inputs['From Min'].default_value-0.3)<1e-6 and abs(_x.inputs['From Max'].default_value-0.7)<1e-6: _x.inputs['From Min'].default_value=0.35; _x.inputs['From Max'].default_value=0.65
+# 12d. row 7: set ink on props and set silhouettes (hybrid tier 2-4 px @1080) with Freestyle; characters, skies, FX, snowfall keep their own treatment
+NOL=bpy.data.collections.new('NX_noline')
+_skip=('sky','beam','NX_fx','NX_fgbulb','NX_yr','_shadow','SHT_','crowd','flake','snowfall','Y_snow','W_snow','T_relight','NX_cl')
+for _o in bpy.data.objects:
+    if _o.type not in ('MESH','CURVE','FONT'): continue
+    inchr=any(c.name.startswith(('CHR_','SHC_')) for c in _o.users_collection)
+    mats=[s_.material.name for s_ in getattr(_o,'material_slots',[]) if s_.material]
+    if inchr or any(k in _o.name for k in _skip) or 'snowflake' in mats or 'beam' in mats:
+        try: NOL.objects.link(_o)
+        except RuntimeError: pass
+sc.render.use_freestyle=os.environ.get('NXFS','0')=='1'; sc.render.line_thickness_mode='ABSOLUTE'; vl.use_freestyle=True
+_fs=vl.freestyle_settings; _fs.crease_angle=math.radians(120); _fs.use_culling=True; _fs.use_smoothness=False
+_ls=_fs.linesets[0] if len(_fs.linesets) else _fs.linesets.new('NX_set')
+_ls.select_by_visibility=True; _ls.visibility='VISIBLE'; _ls.select_by_edge_types=True
+_ls.select_silhouette=True; _ls.select_border=True; _ls.select_crease=False; _ls.select_external_contour=True
+_ls.select_by_collection=True; _ls.collection=NOL; _ls.collection_negation='EXCLUSIVE'
+_lst=_ls.linestyle or bpy.data.linestyles.new('NX_ink'); _ls.linestyle=_lst; _lst.color=(0.027,0.012,0.036); _lst.alpha=1.0
+SETINK=float(os.environ.get('NXSETINK','3.0'))   # px at 1080
+def _setink():
+    _lst.thickness=SETINK*sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+# 12e. row 21: heads 15-30 % W in medium shots, 35-75 % in face close-ups: camera dollies forward along its own axis (constant per shot)
+SHOTSIZE={'S01':'medium','S02':'medium','S05':'medium','S06':'medium','S11':'medium','S16':'medium','S18':'medium','S07':'close'}
+HEADT={'medium':float(os.environ.get('NXHEADM','0.21')),'close':0.42}
+FOCAL={'S01':'cmdo','S02':'cmdo','S05':'offB','S06':'offA','S07':'offB','S11':'kidA','S16':'visM','S18':'vendor'}
+_FUV={}
+def _faceuv(img):
+    if img.name in _FUV: return _FUV[img.name]
+    w,h=img.size; px=_np.array(img.pixels[:],dtype=_np.float32).reshape(h,w,4)
+    cy,cx=int(h*0.47),int(w*0.5); ref=_np.median(px[cy-h//20:cy+h//20,cx-w//20:cx+w//20,:3].reshape(-1,3),axis=0)
+    m=(px[...,3]>0.5)&(_np.abs(px[...,:3]-ref).sum(-1)<0.18); ys,xs=_np.nonzero(m)
+    r=None if len(xs)<50 else (float(_np.percentile(xs,0.5))/w,float(_np.percentile(xs,99.5))/w)
+    _FUV[img.name]=r; return r
+def _visible(o):
+    p=o
+    while p:
+        if p.hide_render: return False
+        p=p.parent
+    return True
+def _headw(n,inst,cam):
+    col=bpy.data.collections.get('CHR_'+n)
+    if not col: return None,None
+    fc=[x for x in col.all_objects if x.name.startswith(f'{n}_{inst}_d_') and _visible(x)]
+    if not fc: return None,None
+    o=fc[0]; img=next((x.image for x in o.active_material.node_tree.nodes if x.type=='TEX_IMAGE' and x.image),None)
+    uv=_faceuv(img) if img else None
+    if not uv: return None,None
+    vs=[v.co for v in o.data.vertices]; x0=min(v.x for v in vs); x1=max(v.x for v in vs)
+    pa=o.matrix_world@Vector((x0+uv[0]*(x1-x0),0,0)); pb=o.matrix_world@Vector((x0+uv[1]*(x1-x0),0,0))
+    return abs(_w2c(sc,cam,pa).x-_w2c(sc,cam,pb).x), o.matrix_world.translation.copy()
+def dolly(n):
+    cam=O['cam_'+n]; tg=O.get('tgt_'+n); cam.delta_location=(0,0,0)
+    if tg: tg.delta_location=(0,0,0)
+    vl.update()
+    if n not in SHOTSIZE: return None
+    w,hp=_headw(n,FOCAL[n],cam)
+    if not w: return None
+    k=min(3.2,max(1.0,HEADT[SHOTSIZE[n]]/w))
+    # move along the ray to the centroid of the visible heads: the group stays where it is in frame and spreads around it (a pure forward move pushed edge heads out of frame)
+    col=bpy.data.collections.get('CHR_'+n); pts=[]
+    for x in col.all_objects:
+        if '_d_' in x.name and _visible(x): pts.append(x.matrix_world.translation.copy())
+    P=sum(pts,Vector())/len(pts) if pts else hp
+    fwd=cam.matrix_world.to_3x3()@Vector((0,0,-1)); c0=cam.matrix_world.translation.copy()
+    dh=(hp-c0).dot(fwd); dp=(P-c0).dot(fwd)
+    f=(dh*(1-1/k))/max(dp,1e-3)
+    cam.delta_location=(P-c0)*min(f,0.85)
+    if tg: tg.delta_location=cam.delta_location   # Track To target moves with the camera, so the aim (and the group's place in frame) holds
+    vl.update()
+    # focal head near a frame edge (S07, S18 framings): re-aim part of the way toward it
+    if tg:
+        for _ in range(6):
+            hx=_w2c(sc,cam,hp).x
+            if 0.28<=hx<=0.72: break
+            tg.delta_location=tg.delta_location+(hp-tg.matrix_world.translation)*0.25; vl.update()
+    return round(k,2)
+# 12f. row 15: real highlight spikes: hot lamp glass, bulbs and searchlight cores
+for _mn,_v in (('lampglass',14.0),('mbulb',18.0),('blkbulb',10.0),('doorglowH',3.0),('shade',3.0)):
+    _m=bpy.data.materials.get(_mn)
+    if _m:
+        for _b in _m.node_tree.nodes:
+            if _b.type=='BSDF_PRINCIPLED': _b.inputs['Emission Strength'].default_value=_v
+_m=bpy.data.materials.get('beam')
+if _m:
+    for _b in _m.node_tree.nodes:
+        if _b.type=='EMISSION': _b.inputs[1].default_value=3.0
+# lantern glass on the deck: a small white-hot globe at the lantern light (S01-S04 key)
+_lg=bpy.data.materials.new('NX_lanternglass'); _lg.use_nodes=True; _bb=_lg.node_tree.nodes['Principled BSDF']; _bb.inputs['Emission Color'].default_value=(1.0,0.80,0.52,1); _bb.inputs['Emission Strength'].default_value=40
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.09,segments=16,ring_count=8,location=O['NX_deck_lantern'].location); _g=bpy.context.active_object; _g.name='NX_lantern_globe'; _g.data.materials.append(_lg); _g.visible_shadow=False
+# 12g. row 16: S18 bulbs nearer the lens and wider aperture (occluder blur 6-14 px), S07 over-the-shoulder close-up through blurred spy novels
+for i in range(7):
+    b_=O.get(f'NX_fgbulb{i}')
+    if b_: t=(i-3)/3.0; b_.location=(t*0.17,(0.20-0.09*(1-t*t))*0.5,-0.36); b_.scale=(0.55,0.55,0.55)
+cam18.data.dof.aperture_fstop=1.0
+cam07=O['cam_S07']; _bm=[bpy.data.materials.get('book1')]+[bpy.data.materials.get(f'S07_bookfade{i}') for i in range(3)]
+for i,(dx,dy,rz) in enumerate(((-0.11,-0.14,8),(-0.03,-0.155,-4),(0.06,-0.15,5),(0.13,-0.165,-9))):
+    bpy.ops.mesh.primitive_cube_add(size=1); bk=bpy.context.active_object; bk.name=f'NX_fgbook{i}'; bk.scale=(0.06,0.02,0.09)
+    if _bm[i%len(_bm)]: bk.data.materials.append(_bm[i%len(_bm)])
+    bk.parent=cam07; bk.location=(dx*1.4,dy*1.15,-0.40); bk.rotation_euler=(0,0,math.radians(rz)); bk.visible_shadow=False
+    bk.hide_render=True; bk.keyframe_insert('hide_render',frame=0); bk.hide_render=False; bk.keyframe_insert('hide_render',frame=632); bk.hide_render=True; bk.keyframe_insert('hide_render',frame=709)
+    NOL.objects.link(bk)
+cam07.data.dof.use_dof=True; cam07.data.dof.focus_object=O['S07_offB']; cam07.data.dof.aperture_fstop=2.8; cam07.data.dof.aperture_blades=7
+# wire round-3 steps into shot_setup
+_shot_setup_r2=shot_setup
+def shot_setup(n):
+    _shot_setup_r2(n); _setink(); k=dolly(n)
+    if k: print('NX_DOLLY',n,k,flush=True)
+    set_keys(n,O['cam_'+n])
+    O['NX_lantern_globe'].hide_render=n not in ('S01','S02','S03','S04')
+# 12h. rule 438 (row 28): noodle limbs. Arm cards bend into a soft curve (no fixed elbow), alternating direction per arm; the ink ring (6) makes limbs 12-15 px @1080 with mitten hands
+LIMBBEND=float(os.environ.get('NXBEND','30'))
+for lc in vl.layer_collection.children:
+    if not lc.name.startswith('CHR_'): continue
+    for ob in lc.collection.all_objects:
+        if ob.type!='MESH' or '_arm' not in ob.name or ob.modifiers.get('NX_bend'): continue
+        sd=ob.modifiers.new('NX_sub','SUBSURF'); sd.subdivision_type='SIMPLE'; sd.levels=4; sd.render_levels=4
+        bd=ob.modifiers.new('NX_bend','SIMPLE_DEFORM'); bd.deform_method='BEND'; bd.deform_axis='Y'
+        sgn=1 if ('arm1' in ob.name or ob.name.endswith('_L') or '_L_' in ob.name) else -1
+        bd.angle=math.radians(LIMBBEND)*sgn
+
+# 12d'. set ink without Freestyle (Freestyle view map ran past 12 GB on this blend): depth-discontinuity lines in the compositor, characters masked out (they keep the card line + ring)
+vl.use_pass_z=True
+_lg_=_n('CompositorNodeMath',operation='LOGARITHM'); _lg_.inputs[1].default_value=2.718281828; L.new(rl.outputs['Depth'],_lg_.inputs[0])
+_sb=_n('CompositorNodeFilter',filter_type='SOBEL'); L.new(_lg_.outputs[0],_sb.inputs['Image'])
+_bw=_n('CompositorNodeRGBToBW'); L.new(_sb.outputs[0],_bw.inputs[0])
+_th=_n('CompositorNodeMath',operation='GREATER_THAN',name='NX_setthr'); _th.inputs[1].default_value=float(os.environ.get('NXSETTHR','0.35')); L.new(_bw.outputs[0],_th.inputs[0])
+_dl=_n('CompositorNodeDilateErode',mode='DISTANCE',name='NX_setdil',distance=1); L.new(_th.outputs[0],_dl.inputs[0])
+_cm=_n('CompositorNodeDilateErode',mode='DISTANCE',name='NX_setcm',distance=8); L.new(union,_cm.inputs[0])
+_sub=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(_dl.outputs[0],_sub.inputs[0]); L.new(_cm.outputs[0],_sub.inputs[1])
+_bl=_n('CompositorNodeBlur',size_x=1,size_y=1,filter_type='GAUSS'); L.new(_sub.outputs[0],_bl.inputs[0])
+_sf=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_setfac'); _sf.inputs[1].default_value=0.92; L.new(_bl.outputs[0],_sf.inputs[0])
+_smix=_n('CompositorNodeMixRGB'); L.new(_sf.outputs[0],_smix.inputs[0]); L.new(src,_smix.inputs[1]); _smix.inputs[2].default_value=(0.027,0.012,0.036,1)
+for _o in bpy.data.objects:
+    mats=[s_.material.name for s_ in getattr(_o,'material_slots',[]) if s_.material]
+    if _o.type=='MESH' and _o.pass_index==0 and (any(k in _o.name for k in ('sky','beam','NX_fx','NX_fgbulb','NX_fgbook','NX_yr','NX_lantern','flake','snowfall','T_relight')) or 'snowflake' in mats or 'beam' in mats): _o.pass_index=3
+_id3=_n('CompositorNodeIDMask',index=3,use_antialiasing=True); L.new(rl.outputs['IndexOB'],_id3.inputs[0])
+_d3=_n('CompositorNodeDilateErode',mode='DISTANCE',distance=3); L.new(_id3.outputs[0],_d3.inputs[0])
+_sub2=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(_sf.outputs[0],_sub2.inputs[0]); L.new(_d3.outputs[0],_sub2.inputs[1]); L.new(_sub2.outputs[0],_smix.inputs[0])
+L.new(_smix.outputs[0],inkmix.inputs[1])   # set lines go under the character ink and rim
+def _setink():
+    px=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+    N['NX_setdil'].distance=max(0,round(SETINK/2*px-1)); N['NX_setcm'].distance=max(2,round(6*px))

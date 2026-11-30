@@ -88,13 +88,23 @@ def flat(name,rgb,rough=0.7,emit=0.0,metal=0.0):
 INK_EMIT=1.0   # dc14 rule 341
 import os as _os
 INK_RGB=tuple(int(v) for v in _os.environ.get('INK_RGB','62,36,72').split(','))
-def card_mat(name,img,emit=0.3,rough=1.0):
+HEAD_TINT=(0.93,0.98,1.10)
+TORSO_EMIT,TORSO_BASE=0.55,0.5   # r11 (row 10): torso/body cards take less lamp light so the baked 12 % cylinder falloff is what reads (lamp gradients made it 0-41 %)
+HEAD_EMIT,HEAD_BASE=1.0,0.12   # r8: heads hold their cream (411a flat cream heads; 355 skin B/R)
+def card_mat(name,img,emit=0.3,rough=1.0,base=1.0,tint=True):
     if name in MC: return MC[name]
     m=bpy.data.materials.new(name); N,L=nodes(m); p=N['Principled BSDF']; p.inputs['Roughness'].default_value=rough
     p.inputs['Specular IOR Level'].default_value=0.0
     it=N.new('ShaderNodeTexImage'); it.image=bpy.data.images.load(img if img.startswith('/') else TX+img+'.png',check_existing=True); it.interpolation='Cubic'
-    L.new(it.outputs['Color'],p.inputs['Base Color'])
-    if emit: L.new(it.outputs['Color'],p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value=emit
+    if base<1.0:   # sth r7 (411a flat cream heads, 355 skin): less lamp-tinted diffuse, more of the card's own cream emission
+        mb=N.new('ShaderNodeMixRGB'); mb.blend_type='MULTIPLY'; mb.inputs['Fac'].default_value=1.0; mb.inputs['Color2'].default_value=(base,base,base,1)
+        L.new(it.outputs['Color'],mb.inputs['Color1']); L.new(mb.outputs['Color'],p.inputs['Base Color'])
+    else: L.new(it.outputs['Color'],p.inputs['Base Color'])
+    if emit and base<1.0 and tint:   # r10 (row 19): AgX Punchy pushes cream toward peach (raw B/R 0.80); heads emit a slightly cooler cream so the graded face reads G/R 0.92 B/R 0.86
+        mt=N.new('ShaderNodeMixRGB'); mt.blend_type='MULTIPLY'; mt.inputs['Fac'].default_value=1.0; mt.inputs['Color2'].default_value=(*HEAD_TINT,1)
+        oi=N.new('ShaderNodeObjectInfo'); mo=N.new('ShaderNodeMixRGB'); mo.blend_type='MULTIPLY'; mo.inputs['Fac'].default_value=1.0   # r11 (row 19): per-shot skin trim via the object colour (default white = no change)
+        L.new(it.outputs['Color'],mt.inputs['Color1']); L.new(mt.outputs['Color'],mo.inputs['Color1']); L.new(oi.outputs['Color'],mo.inputs['Color2']); L.new(mo.outputs['Color'],p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value=emit
+    elif emit: L.new(it.outputs['Color'],p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value=emit
     # dc14 rule 341: ink is unlit. Texture pixels as dark as the plum ink (linear luminance <= 0.022) render as pure emission of their own
     # colour, so lamp light cannot push line cores red or magenta; alpha is applied once, outside the mix
     bw=N.new('ShaderNodeRGBToBW'); L.new(it.outputs['Color'],bw.inputs[0])
@@ -232,7 +242,7 @@ def char(inst,kind,shot,loc,rng,face0=None,arms=('arm','arm'),scale=1.0,walker=F
     F={}
     for fk in c['faces']:
         _pt,_pb=XL.pads(c)   # round 3: tall hats/hair/beards use a taller head texture; card grows by the same ratio, head disc stays put
-        f=plane(f'{inst}_d_{fk}',(0,0,0),0.75*HS,0.75*HS*(1024+_pt+_pb)/1024,card_mat(f'{kind}_h_{fk}',f'{kind}_h_{fk}',emit=0.25),coll=C); f.parent=hp; f.location=(0,-0.012,0.2535*HS+0.75*HS*(_pt-_pb)/2048); F[fk]=f
+        f=plane(f'{inst}_d_{fk}',(0,0,0),0.75*HS,0.75*HS*(1024+_pt+_pb)/1024,card_mat(f'{kind}_h_{fk}',f'{kind}_h_{fk}',emit=HEAD_EMIT,base=HEAD_BASE),coll=C); f.parent=hp; f.location=(0,-0.012,0.2535*HS+0.75*HS*(_pt-_pb)/2048); F[fk]=f
     A={}
     for sx,ak in zip((-1,1),arms):
         # r7 (rule 268): arms sit BEHIND the face disc (face -0.012) and in front of the body (0): a raised hand can never paint over its own face
@@ -422,7 +432,7 @@ def _lean_rig(ch):
     zc=-0.04+0.55*sy*HR+FOOT_LIFT; zh=-0.04+1.1*sy*(H1-HIP_ROW)/1100+FOOT_LIFT   # ldn rule 412: H1-row cards   # r5b FOOT_LIFT (rule 354b): same lift as char()
     wh=empty(ch['inst']+'_whole',(0,0,0),ch['root'],coll=C_)
     ln=empty(ch['inst']+'_lean',(0,0,zh),wh,coll=C_)
-    tp=plane(f"{ch['inst']}_btop",(0,0,0),0.8,1.1*sy*HR,card_mat(f"{ch['kind']}_btop",f"{ch['kind']}_btop"),coll=C_); tp.parent=ln; tp.location=(0,0,zc-zh)
+    tp=plane(f"{ch['inst']}_btop",(0,0,0),0.8,1.1*sy*HR,card_mat(f"{ch['kind']}_btop",f"{ch['kind']}_btop",emit=TORSO_EMIT,base=TORSO_BASE,tint=False),coll=C_); tp.parent=ln; tp.location=(0,0,zc-zh)
     for o in [ch['hp']]+[ch['A'][sx]['piv'] for sx in (-1,1)]:
         x,y,z=o.location; o.parent=ln; o.location=(x,y,z-zh)
     ch['top']=ch['top']-zh   # head pivot z is now measured from the hip
@@ -444,7 +454,7 @@ def _body_card(ch,key):
     L=ch['split']['legs']
     if key in L: return L[key]
     c=CI[ch['kind']]; sy=BSY[c['body']]; t=f"{ch['kind']}_{LEGTEX[key]}"
-    b=plane(f"{ch['inst']}_body_{LEGTEX[key]}",(0,0,0),0.8,1.1*sy*HR,card_mat(t,t),coll=chr_coll(ch['shot']))   # '_body' in the name: rigcheck FOOT tests it
+    b=plane(f"{ch['inst']}_body_{LEGTEX[key]}",(0,0,0),0.8,1.1*sy*HR,card_mat(t,t,emit=TORSO_EMIT,base=TORSO_BASE,tint=False),coll=chr_coll(ch['shot']))   # '_body' in the name: rigcheck FOOT tests it
     b.parent=ch['split']['whole']; b.location=(0,0.0015,ch['split']['zc']); L[key]=b; return b   # 1.5 mm behind the torso card (rule 354b: no coplanar cards)
 _setface=face
 def combo(ch,f,name,side=1,face=None,frm=0,face2=None):

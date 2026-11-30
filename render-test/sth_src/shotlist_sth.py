@@ -32,18 +32,18 @@ for n,(a,b) in SH.items():
     hb=[]; cb=[]
     big=max(ch,key=lambda c:(c['head'][2]-c['head'][0])) if ch else None
     for c in ch:
-        if c['head'][0]<=0.0 or c['head'][2]>=1.0: continue   # off-frame / edge walkers are not scored as faces
+        if c['head'][0]<=0.0 or c['head'][2]>=1.0 or c.get('back'): continue   # r9: back-of-head views are hair, not a face   # off-frame / edge walkers are not scored as faces
         hb.append(dict(name=c['name'],box=c['head'],speaking=bool(spk and c['name']=='aunt'),focal=c is big,skin_ref=[0.92,0.86]))
         cb.append(dict(name=c['name'],box=c['box'],torso=c['torso'],key_side=c['key_side'],hero=c['name'] in HERO,costume_texture=HERO.get(c['name'],''),shading='cylinder'))
     s=dict(id=n,start=a,end=b,beat=be,vignette=vg,exterior=ex,sky=(SKY.get(n) if sky=='SKY' else None),shot=shot,speaking=spk,head_boxes=hb,char_boxes=cb,
            fg_bokeh=fgb,fg_box=(B.get(key+'_fg') if fgb else None),focus_box=(big['head'] if (fgb and big) else None),macro=mac,busy_or_dark=busy,pale_rim=True,
            visible_light_source=vis,shadow='directional',organic=False,still=f'{key}.png',still_frame=fr,faces_in_frame=bool(hb))
-    if __import__('os').path.exists(f'/root/cc/style_r5s2_g/{key}.png'): s['still_seed2']=f'/root/cc/style_r5s2_g/{key}.png'
+    if __import__('os').path.exists(f'/root/cc/style_s2_g/{key}.png'): s['still_seed2']=f'/root/cc/style_s2_g/{key}.png'
     scenes.append(s)
 caps=[]
 for n,(a,b) in SH.items():
     key,fr=STILL[n]; c=[c for c in CAPS if c[0]<=fr<c[2]] or [min(CAPS,key=lambda c:abs(c[0]-fr))]
-    caps.append(dict(start=fr,end=fr+1,text=c[0][1],box=[0.05,0.665,0.95,0.735],stroke_px=6,scrim=(0.30 if SCRJ.get(key) else 0.0)))
+    caps.append(dict(start=fr,end=fr+1,text=c[0][1],box=(SCRJ.get(key) or {}).get('box') or [0.05,0.665,0.95,0.735],stroke_px=6,scrim=(0.30 if (SCRJ.get(key) or {}).get('scrim') else 0.0)))
 tr=[]
 L=list(SH.items())
 for (n0,(a0,b0)),(n1,(a1,b1)) in zip(L,L[1:]):
@@ -56,7 +56,7 @@ shot=dict(video='stockholm',genre='daylight',tier='heavy',fps=30,
  scenes=scenes,
  relights=[dict(name='POP flash (S12)',start=1240,end=1256),dict(name='hall lights up on prize day (S14)',start=1404,end=1430)],
  fx_cards=[dict(name='fuse spark',start=2,end=22,border_px=3),dict(name='second fizz',start=30,end=50,border_px=3),dict(name='steam puffs over the rage face',start=920,end=938,border_px=3),dict(name='POP puff',start=1240,end=1252,border_px=3)],
- gags=[dict(name='aunt rubber noodle arms thrown up (S02, gags.noodle)',start=108,end=168),dict(name='aunt rage-red face (hue swap)',start=918,end=980)],
+ gags=[dict(name='aunt rubber noodle arms thrown up (S02, gags.noodle)',start=92,end=152),dict(name='aunt rage-red face (hue swap)',start=918,end=980)],
  limbs=dict(noodle='every arm and leg is one curved tube, no elbow or knee joint (cast.py noodle(), rule 438 widths LW 36/41, AW 60)',
             mitten_hands='round mitten, no fingers or thumb (cast.py mitt())',
             smear=('ghost smear: outgoing arm drawing lingers 2 f at 0.45/0.2 on every pose landing, frames '+','.join(map(str,SM[:20]))) if SM else ''),
@@ -67,7 +67,7 @@ shot=dict(video='stockholm',genre='daylight',tier='heavy',fps=30,
        dict(name='act 2 (S06-S13)',easter_eggs=['the thrown will still in the parlour bin when the family gives in (S13)','KR stamped money bag (S09)']),
        dict(name='act 3 (S14-S17)',easter_eggs=['the PEACE dove flies back over Stockholm (S17)'])],
  prop_state=[dict(prop='the will',act=1,state='flat on the parlour table',shot='S01'),dict(prop='the will',act=2,state='thrown, lands in the bin',shot='S06'),
-             dict(prop='the will',act=2,state='still crumpled in the bin',shot='S13'),dict(prop='dynamite stick',act=2,state='POP: turns into a dove',shot='S12'),
+             dict(prop='the will',act=2,state='still crumpled in the bin beside the table',shot='S13',frame=1300),dict(prop='dynamite stick',act=2,state='POP: turns into a dove',shot='S12',frame=1246),dict(prop='the dove',act=3,state='flies back over Stockholm (callback)',shot='S17',frame=1840),
              dict(prop='the will scroll',act=2,state='unrolled to the floor',shot='S10')],
  origin_props=[dict(prop='the will in the parlour bin',left_at='S06')],
  opener_transient_f=2, hook=dict(type='flip',speed=141.8,t=1.0),

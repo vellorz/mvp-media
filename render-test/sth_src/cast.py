@@ -485,7 +485,7 @@ def arm(name,prop=None,straight=None):
 # r7 (owner Nov 19: forearms stuck out sideways and swung across faces): natural hang 18 deg; 'armS' = straight card for raised and gripping arms
 BEND={'suitcase':0,'ball':10,'dumbbell':8,'musket':0,'shovel':6,'spyglass':25,'quill':30,'bow':4,'cane':10,'basket':22,'oar':0,'lantern':18,'phone':28,'pennant':0,'megaphone':15,'paper':20,'bag':20,'box':25,'camera':25,'chalk':30,'pen':30,'redpen':30,'tag':16,'songbook':24,'mug':26}
 AW=60   # rule 336a (DC 09eca41)   # r4 (rule 329, from Detroit e1ed5d1: Rick arms 5.5-6 % H): was 38
-NBOW=110   # r4: control-point offset in px (sagitta = NBOW/2)
+NBOW=190   # r4: control-point offset in px (sagitta = NBOW/2)
 def noodle(hand,deg,ey=330):
     # the hand (with its prop) swings outward by deg about a point 330 px down; the arm is one quadratic curve from the shoulder to the hand
     W,H=hand.size; out=Image.new('RGBA',(W*3,H),(0,0,0,0)); X=W*3//2

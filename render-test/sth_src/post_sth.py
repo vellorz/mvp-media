@@ -37,12 +37,35 @@ def hispike(x,target=0.95,t0=0.55):
     Yf=gray(x)[...,None]; w=np.clip((Yf-t0)/(p-t0),0,None)**1.5
     return np.clip(x*(1+w*(target/p-1)),0,1).astype(np.float32)
 SHARP=(0.8,0.6)   # sth r5 (coordinator Nov 30 03:37Z, matrix row 8): ONE output unsharp mask matching Rick's delivery sharpness (Rick R13 t15 lap1080 2132 -> 364 after a 0.7 px blur); on top of the inked set textures, never instead
+SHARP_THR=float(os.environ.get('SHARP_THR','0.03')); DENO=float(os.environ.get('DENO','0.035'))
 def deliver(x,clamp=True,tol=0.03):
     h,w=x.shape[:2]; s=SHARP[0]*w/1080.0
-    y=x+SHARP[1]*(x-cv2.GaussianBlur(x,(0,0),s))
+    if DENO>0: x=cv2.bilateralFilter(x.astype(np.float32),5,DENO,1.5*w/1080.0)   # r8 (row 27): edge-preserving clean-up of render grain on flat areas before the sharpen
+    dd=x-cv2.GaussianBlur(x,(0,0),s)
+    if SHARP_THR>0: dd=dd*np.clip((np.abs(dd).max(-1,keepdims=True)-SHARP_THR*0.5)/(SHARP_THR*0.5),0,1)   # USM threshold: edges only, grain is not amplified
+    y=x+SHARP[1]*dd
     if clamp:   # no halos: never past the local 3x3 min/max, ink lines and skin edges get no visible rings
         k=np.ones((3,3),np.uint8); y=np.minimum(np.maximum(y,cv2.erode(x,k)-tol),cv2.dilate(x,k)+tol)   # 3 % overshoot max: no visible ring
     return np.clip(y,0,1).astype(np.float32)
+def toe(x,tgt=0.066):
+    """r7 (row 1: S16 p2 0.057 < 0.06): lift only the deepest darks so p2 reaches the band; highlights untouched"""
+    p=float(np.percentile(gray(x[::6,::6]),2))
+    if p>=tgt: return x
+    return np.clip(x+(tgt-p)*1.1*(1-x)**3,0,1).astype(np.float32)
+def hicap(x,cap=0.975):
+    """r8 (row 1 highest-scene p98 <= 0.985; row 23 B/R>250 <= 8 %): soft shoulder so the top 2 % sits under the cap"""
+    Y=gray(x[::6,::6]); p=float(np.percentile(Y,98))
+    if p<=cap: return x
+    k=0.80; z=np.where(x>k,k+(x-k)*(cap-k)/max(p-k,1e-3),x)
+    return np.clip(z,0,1).astype(np.float32)
+def redcap(x,smax=0.86):
+    """r8 (row 23 bright red emissive HSV S p95 <= 0.88; protan line): bright saturated reds lose a little chroma, darker reds untouched"""
+    mx=x.max(-1); mn=x.min(-1); s=(mx-mn)/np.maximum(mx,1e-4); red=(x[...,0]>=mx-1e-6)&(mx>0.80)&(s>smax)
+    if not red.any(): return x
+    t=(1-smax/np.maximum(s,1e-4))[...,None]*red[...,None]; return (x+(mx[...,None]-x)*t).astype(np.float32)
+def outcap(x,k=0.93,cap=0.975,smax=0.85):
+    """r11 (row 23): last step after the delivery sharpen: per-channel soft knee so no R or B passes 248, then bright reds trimmed to S 0.85"""
+    z=np.where(x>k,k+(x-k)*(cap-k)/(1-k),x).astype(np.float32); return redcap(z,smax)
 def vratio(x):  # verifier metric: 4 corner patches (15%W x 10%H) / centre patch (40%W x 30%H)
     h,w=x.shape[:2]; Y=gray(x); cw,ch=int(w*0.15),int(h*0.10)
     c=np.mean([Y[:ch,:cw].mean(),Y[:ch,-cw:].mean(),Y[-ch:,:cw].mean(),Y[-ch:,-cw:].mean()])
@@ -209,8 +232,10 @@ def cap_layer(txt,scrim=False):
         pd=int(22*K); ImageDraw.Draw(lay).rounded_rectangle([x+l-pd,BASE+t-pd,x+r+pd,BASE+b+pd],radius=int(18*K),fill=(20,10,24,int(255*SCRIM)))
     ImageDraw.Draw(sh).text((x+SHX,BASE+SHY),txt,font=FNT,fill=(0,0,0,150),anchor='ls',stroke_width=STROKE,stroke_fill=(0,0,0,150))
     sh=sh.filter(ImageFilter.GaussianBlur(2*K)); lay.alpha_composite(sh)
-    ImageDraw.Draw(lay).text((x,BASE),txt,font=FNT,fill=(255,255,255,255),anchor='ls',stroke_width=STROKE,stroke_fill=(0,0,0,255))
+    ImageDraw.Draw(lay).text((x,BASE),txt,font=FNT,fill=(246,244,240,255),anchor='ls',stroke_width=STROKE,stroke_fill=(0,0,0,255))
+    global CAPBOX; pd=int(22*K); CAPBOX=[round((x+l-pd)/W,4),round((BASE+t-pd)/H,4),round((x+r+pd)/W,4),round((BASE+b+pd)/H,4)]
     return lay,w/W
+CAPBOX=None
 PQ=json.load(open('/root/cc/bridge/posterquad_sth.json'))
 _PF=np.asarray(Image.open('/root/cc/poster_2k_sth.png').convert('RGB')).astype(np.float32)/255.0
 def truepost(o,q,k=0.96):
@@ -231,7 +256,7 @@ if __name__=='__main__':
             if i in idx: smp.append(fr[::8,::8])
         b=solve(smp,TINT[n],LT[n],VIG[n])
         if True:   # r5 (matrix row 5): every shot calibrated, interiors pool 0.38, exteriors daylight 0.80
-            lo_,hi_=0.0,0.9; VT=0.38 if n in INTR else 0.80
+            lo_,hi_=0.0,0.98; VT=0.38 if n in INTR else 0.83
             for _ in range(14):
                 k=(lo_+hi_)/2; r=np.mean([vratio(vig(apply(q,b[1]),k)) for q in smp])
                 if r>VT: lo_=k
@@ -269,6 +294,7 @@ if __name__=='__main__':
             if n=='S17' and str(f) in PQ: o=truepost(o,PQ[str(f)])   # r5 (rule 196, round-4 E5 note): the shop file's true colours on the projected poster quad
             frames[n]=floor_(vig(bloom(floor_(o),BLOOM),VIG[n]))   # sth r4b (matrix row 2: the vignette crushed corners to ~#050000): chromatic plum floor re-applied after the vignette
             if n=='S17': frames[n]=hotcap(frames[n])
+            frames[n]=redcap(hicap(toe(hispike(frames[n],0.96),0.09)))   # r7 (row 15): the vignette pulled p98 back under 0.93 on 8 scenes; spike re-applied last
             if n=='S17': frames[n]=floor_(frames[n])   # r4: S19 soffit band fell under luma 0.07 after the vignette (rule 317)
         if len(act)==1: img=frames[act[0]]
         else:
@@ -276,7 +302,7 @@ if __name__=='__main__':
             if e0==s0: img=frames[B]   # bcn: a one-frame overlap is a HARD CUT (172, 300, 420, 540, 656, 815, 985, 1125, 1268, 1330, 1500), not a 50 % mix frame
             elif (A,B)==TEAR: img=tear(frames[A],frames[B],(f-s0+1)/(e0-s0+2))
             else: t=(f-s0+1)/(e0-s0+2); w_=t*t*(3-2*t); img=frames[A]*(1-w_)+frames[B]*w_
-        im=Image.fromarray((deliver(img)*255+0.5).astype(np.uint8)).convert('RGBA')
+        im=Image.fromarray((outcap(hicap(deliver(img)))*255+0.5).astype(np.uint8)).convert('RGBA')
         cur=[c for c in CAPS if c[0]<=f<c[2]]
         if cur:
             sb=plate_bright(img)

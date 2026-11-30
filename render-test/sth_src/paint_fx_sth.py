@@ -18,14 +18,14 @@ for a in range(4):
 for cx,cy,r in ((256,256,120),(170,210,80),(340,205,85),(180,320,78),(335,320,82),(256,150,70),(256,360,70)):
     d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=K)
 for cx,cy,r in ((256,256,110),(170,210,70),(340,205,75),(180,320,68),(335,320,72),(256,150,60),(256,360,60)):
-    d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=(212,212,220,255))
+    d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=(186,176,198,255))
 for cx,cy,r in ((246,240,92),(165,200,52),(330,195,58),(175,305,50),(325,305,54),(250,145,44),(250,345,44)):
-    d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=(252,252,250,255))
+    d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=(226,214,196,255))
 im.resize((W,W),Image.LANCZOS).save('/root/cc/tex/fx_pop.png'); print('FX_OK')
 # steam puffs (S09 rage gag, FX4): three small stepped puffs rising in an arc, plum border
 im=Image.new('RGBA',(W*S,W*S),(0,0,0,0)); d=ImageDraw.Draw(im)
 for cx,cy,r in ((170,400,70),(250,280,85),(350,150,100)):
     d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=K)
     d.ellipse([s(cx-r+10),s(cy-r+10),s(cx+r-10),s(cy+r-10)],fill=(214,214,224,255))
-    d.ellipse([s(cx-r+10),s(cy-r+10),s(cx+r-26),s(cy+r-30)],fill=(252,252,250,255))
+    d.ellipse([s(cx-r+10),s(cy-r+10),s(cx+r-26),s(cy+r-30)],fill=(226,214,196,255))
 im.resize((W,W),Image.LANCZOS).save('/root/cc/tex/fx_steam.png'); print('STEAM_OK')

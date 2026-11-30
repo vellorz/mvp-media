@@ -8,8 +8,8 @@ def setink(n):
     for k,v in IPX.items():
         nd=NT.nodes.get(k)
         if nd is None: continue
-        if k=='ink_tr': nd.inputs['X'].default_value=INK.get(n,1)*v*PCT/100
-        else: nd.distance=max(1,int(round(v*PCT/100)))
+        if k in ('ink_tr','key_tr'): nd.inputs['X'].default_value=INK.get(n,1)*v*PCT/100
+        else: nd.distance=(1 if v>0 else -1)*max(1,int(round(abs(v)*PCT/100)))
 jobs=[]
 if len(a)>2: jobs=[(x.split(':')[0],int(x.split(':')[1])) for x in a[2].split(',')]
 else:

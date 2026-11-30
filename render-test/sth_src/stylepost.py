@@ -2,6 +2,8 @@
 # python3 stylepost.py IN_DIR OUT_DIR    (IN files <shot>_<frame>.png at any scale)
 import sys, os, glob, numpy as np, json
 SCR={}
+import pickle
+GPF='/root/cc/gradeparams.pkl'; GP=pickle.load(open(GPF,'rb')) if os.path.exists(GPF) else {}
 src=open('/root/cc/src/post_sth.py').read().split("if __name__=='__main__':")[0]
 IN,OUTD=sys.argv[1],sys.argv[2]; os.makedirs(OUTD,exist_ok=True)
 sys.argv=['post_sth.py','/nonexistent','/tmp/x.mp4','0.75']; g={'__name__':'stylepost'}; exec(src,g)
@@ -11,20 +13,28 @@ for p in sorted(glob.glob(f'{IN}/S*_*.png')):
     raw=np.asarray(Image.open(p).convert('RGB').resize((g['W'],g['H']),Image.LANCZOS),np.float32)/255
     g['PROT'][0]=True; b=g['solve']([raw[::8,::8]],g['TINT'][n],g['LT'][n],g['VIG'][n])
     vk=g['VIG'][n]
-    if True:
-        lo_,hi_=0.0,0.9; VT=0.38 if n in g['INTR'] else 0.80
-        for _ in range(14):
-            k=(lo_+hi_)/2; r=g['vratio'](g['vig'](g['apply'](raw[::8,::8],b[1]),k))
+    def chain(img,bb,vk_):
+        o=g['finish'](g['apply'](img,bb))
+        o=g['hifloor'](o) if n in g['HIFLOOR'] else g['hispike'](g['hifloor'](o,0.95,1.15))
+        if n=='S17' and str(f) in g['PQ']: o=g['truepost'](o,g['PQ'][str(f)])
+        o=g['floor_'](g['vig'](g['bloom'](g['floor_'](o),g['BLOOM']),vk_))
+        o=g['redcap'](g['hicap'](g['toe'](g['hispike'](o,0.96),0.09)))
+        if n=='S17': o=g['floor_'](g['hotcap'](o))
+        return o
+    if True:   # r11 (row 5): bisect the vignette on the WHOLE chain (finish/spike/bloom moved S05 from 0.83 to 0.70)
+        lo_,hi_=0.0,0.98; VT=0.30 if n in g['INTR'] else 0.80; sm=raw[::4,::4]
+        for _ in range(12):
+            k=(lo_+hi_)/2; r=g['vratio'](chain(sm,b[1],k))
             if r>VT: lo_=k
             else: hi_=k
-        vk=(lo_+hi_)/2; b=g['solve']([raw[::8,::8]],g['TINT'][n],g['LT'][n],vk)
-    o=g['finish'](g['apply'](raw,b[1]))
-    o=g['hifloor'](o) if n in g['HIFLOOR'] else g['hispike'](g['hifloor'](o,0.95,1.15))
-    if n=='S17' and str(f) in g['PQ']: o=g['truepost'](o,g['PQ'][str(f)])
-    o=g['floor_'](g['vig'](g['bloom'](g['floor_'](o),g['BLOOM']),vk))
-    if n=='S17': o=g['floor_'](g['hotcap'](o))
-    im=Image.fromarray((g['deliver'](o)*255+0.5).astype(np.uint8)).convert('RGBA')
+        vk=(lo_+hi_)/2
+    key=f'{n}_{f:04d}'
+    if os.environ.get('REUSE') and key in GP: b=(b[0],GP[key][0])+tuple(b[2:]); vk=GP[key][1]   # seed-pair still: the shot's grade is fixed (as in the video), not re-solved
+    else: GP[key]=(b[1],vk)
+    o=chain(raw,b[1],vk)
+    im=Image.fromarray((g['outcap'](g['hicap'](g['deliver'](o)))*255+0.5).astype(np.uint8)).convert('RGBA')
     cur=[c for c in g['CAPS'] if c[0]<=f<c[2]] or [min(g['CAPS'],key=lambda c:abs(c[0]-f))]
-    sb=g['plate_bright'](o); SCR[f'{n}_{f:04d}']=sb; lay,_=g['cap_layer'](cur[0][1],sb); im.alpha_composite(lay)
+    sb=g['plate_bright'](o); lay,_=g['cap_layer'](cur[0][1],sb); SCR[f'{n}_{f:04d}']=dict(scrim=sb,box=g['CAPBOX']); im.alpha_composite(lay)
     im.convert('RGB').save(f'{OUTD}/{n}_{f:04d}.png'); print('GRADED',n,f,'vig',round(vk,3),flush=True)
-json.dump(SCR,open('/root/cc/scrim.json','w'))
+if not os.environ.get('REUSE'): json.dump(SCR,open('/root/cc/scrim.json','w'))
+if not os.environ.get('REUSE'): pickle.dump(GP,open(GPF,'wb'))

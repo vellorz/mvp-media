@@ -36,6 +36,7 @@ BEAT_BANDS = {'day': (0.40, 0.65), 'lit': (0.40, 0.65), 'dark': (0.12, 0.30), 's
 GENRE = {'nocturnal': (0.22, 0.34, 0.004), 'daylight': (0.38, 0.62, 0.08), 'mixed': (0.30, 0.54, 0.0)}
 VIG = {'daylight': (0.70, 0.90), 'pool': (0.05, 0.40), 'iris': (0.05, 0.40), 'open': (0.95, 1.05)}
 TIERS = ('heavy', 'hybrid', 'explainer', 'pbr')
+W_ = 1080
 RICK_THIN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thin_ink_rick.json')))
 LAP_GATE = {'pbr': 600, 'heavy': 700, 'hybrid': 600, 'explainer': 300, 'organic': 75}  # hybrid = 600 [INF]: 434a names no hybrid floor
 APPROVED_LOOKS = ('410', '411', '412', '429', '430', '433')
@@ -502,8 +503,16 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
             if not c.get('hero'): continue
             wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'))
             if wv is None: r.add('FAIL', f"{s['id']} {c.get('name','char')}: no leg strokes found below the torso box"); continue
-            ok = 12 <= wv <= 15
-            r.add('PASS' if ok else 'FAIL', f"{s['id']} {c.get('name','char')} leg tube width {wv:.1f} px @1080 (12-15 px, 438) [INF measurer]")
+            hb = next((h['box'] for h in s.get('head_boxes', []) if h.get('name') == c.get('name')), None)
+            # 438's 12-15 px is Rick's width at his medium framing (head disc ~200 px @1080 = 6-7.5 % of head width, rule 331's ratio).
+            # Px alone depends on framing, so the width is normalised to a 200 px head when the head box is given (Lyon, Nov 30).
+            if hb:
+                hpx = (hb[2] - hb[0]) * W_ * lc.HEAD_DISC; wn = wv * 200.0 / max(hpx, 1)
+                ok = 12 <= wn <= 15
+                r.add('PASS' if ok else 'FAIL', f"{s['id']} {c.get('name','char')} leg tube {wv:.1f} px on a {hpx:.0f} px head = {wn:.1f} px at Rick's 200 px head (12-15, 438) [INF measurer]")
+            else:
+                ok = 12 <= wv <= 15
+                r.add('PASS' if ok else 'FAIL', f"{s['id']} {c.get('name','char')} leg tube width {wv:.1f} px @1080 (12-15 px, 438; give a head box to normalise for framing) [INF measurer]")
             if not ok: r.scene = r.scene or s['id']; r.crop = r.crop or ('box', c['box'])
     verdict(r, 28)   # verifier: curvature (no straight segment, no elbow corner) and names the stretch/smear gag frame
     r.scene = r.scene or next((s['id'] for s in scenes if s.get('char_boxes')), None)

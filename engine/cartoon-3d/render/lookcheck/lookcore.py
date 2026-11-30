@@ -393,3 +393,5 @@ def limb_width(a, box, torso=None):
         d = np.diff(np.concatenate(([0], row.astype(np.int8), [0]))); st = np.where(d == 1)[0]; en = np.where(d == -1)[0]
         runs += [e - s for s, e in zip(st, en) if 3 <= e - s <= 40]
     return float(np.median(runs)) if len(runs) >= 6 else None
+
+HEAD_DISC = 0.78   # head box from the face card: the head disc is 0.43 m of the 0.55 m card width (lib.char HS)

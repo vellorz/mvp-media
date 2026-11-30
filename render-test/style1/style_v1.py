@@ -806,6 +806,31 @@ def _props6(n):
         c=O['cam_S05']; d=(O['S05_offA'].matrix_world.translation-c.matrix_world.translation).length
         _on_screen(O['NX_spynovel05'],c,sc.frame_current,0.50,0.13,d-0.15)
     bpy.context.view_layer.update()
+
+# 14k. row 13 (410): outdoor day shots get the sun from camera-left and BEYOND the subject at 40 deg, so every character's
+#      directional silhouette falls toward camera-right on visible ground (S10/S11 shadows fell behind the characters;
+#      S16 kept the dusk blob, verifier: must be one hard directional silhouette). The twins' sun target moves with it.
+for _sh in ('S16',):
+    for lc in vl.layer_collection.children:
+        if lc.name!='CHR_'+_sh: continue
+        for ob in list(lc.collection.all_objects):
+            if ob.name.endswith('_shadow') or not ob.name.startswith(_sh+'_'): continue
+            inst=ob.name; sh_=O.get(inst+'_shadow')
+            if not sh_ or ob.parent is not None and ob.parent.name.startswith(inst): continue
+            DS.attach({'root':ob,'inst':inst,'shot':_sh,'shadow':sh_},T_SUN)
+DAYSUN=('S08','S09','S10','S11','S13','S15','S16')
+SUN_EL=math.radians(float(os.environ.get('NXSUNEL','42')))
+_SUN0=(SUN.rotation_euler.copy(),T_SUN.location.copy(),SUN.data.angle)
+def _sun6(n):
+    if n not in DAYSUN:
+        SUN.rotation_euler=_SUN0[0].copy(); T_SUN.location=_SUN0[1].copy(); SUN.data.angle=_SUN0[2]; return
+    c=O['cam_'+n]; m3=c.matrix_world.to_3x3()
+    f=m3@Vector((0,0,-1)); f.z=0; f.normalize(); r=m3@Vector((1,0,0)); r.z=0; r.normalize()
+    to_sun=(-r*0.92-f*0.38).normalized(); to_sun=Vector((to_sun.x*math.cos(SUN_EL),to_sun.y*math.cos(SUN_EL),math.sin(SUN_EL)))
+    el=math.radians(62) if n in ('S10',) else SUN_EL
+    to_sun=Vector((to_sun.x,to_sun.y,0)).normalized(); to_sun=Vector((to_sun.x*math.cos(el),to_sun.y*math.cos(el),math.sin(el)))
+    SUN.rotation_euler=to_sun.to_track_quat('Z','Y').to_euler(); SUN.data.angle=math.radians(0.6)   # crisp silhouette edges (410)
+    T_SUN.location=to_sun*4000.0
 _shot_setup_r6a=shot_setup
 def shot_setup(n):
-    _shot_setup_r6a(n); _keyrim(n); _props6(n)
+    _shot_setup_r6a(n); _keyrim(n); _props6(n); _sun6(n)

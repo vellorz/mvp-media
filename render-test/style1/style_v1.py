@@ -578,3 +578,234 @@ for i in range(7):
     if _bm[i%len(_bm)]: bk.data.materials.append(_bm[i%len(_bm)])
     bk.parent=cam07; bk.location=(-0.15+i*0.05,-0.185,-0.40); bk.rotation_euler=(0,0,math.radians(((i*53)%11)-5)); bk.visible_shadow=False; bk.pass_index=3
     bk.hide_render=True; bk.keyframe_insert('hide_render',frame=0); bk.hide_render=False; bk.keyframe_insert('hide_render',frame=632); bk.hide_render=True; bk.keyframe_insert('hide_render',frame=709)
+
+# ======================= ROUND 6 =======================
+# 14a. seed-stable ink (row 27: 90 % of the seed-pair difference sat on ink edges, i.e. line shimmer, not grain).
+#      Character ring / shadow-side ink: re-anti-alias the binary dilate output; set ink: soft threshold on a pre-blurred depth.
+def _soften(sock,name,size=1):
+    b_=_n('CompositorNodeBlur',size_x=size,size_y=size,filter_type='GAUSS',name=name)
+    outs=[l_.to_socket for l_ in list(L) if l_.from_socket==sock]
+    L.new(sock,b_.inputs[0])
+    for t_ in outs:
+        for l_ in list(L):
+            if l_.from_socket==sock and l_.to_socket==t_: L.remove(l_)
+        L.new(b_.outputs[0],t_)
+    return b_
+_soften(N['NX_ring'].outputs[0],'NX_ringAA')
+for _nm in ('NX_tL','NX_tR','NX_tL1','NX_tR1','NX_tL2','NX_tR2'):
+    if _nm in N: _soften(N[_nm].outputs[0],_nm+'AA')
+# depth pre-blur before Sobel
+for l_ in list(L):
+    if l_.to_socket==_sb.inputs['Image']: L.remove(l_)
+_dbl=_n('CompositorNodeBlur',size_x=1,size_y=1,filter_type='GAUSS',name='NX_depthAA'); L.new(_lg_.outputs[0],_dbl.inputs[0]); L.new(_dbl.outputs[0],_sb.inputs['Image'])
+# soft threshold: (bw - thr)/0.12 clamped, instead of a hard step
+for l_ in list(L):
+    if l_.from_socket==_th.outputs[0]: L.remove(l_)
+_tsub=_n('CompositorNodeMath',operation='SUBTRACT',name='NX_setthr2'); L.new(_bw.outputs[0],_tsub.inputs[0])
+_tdiv=_n('CompositorNodeMath',operation='DIVIDE',use_clamp=True); _tdiv.inputs[1].default_value=0.12; L.new(_tsub.outputs[0],_tdiv.inputs[0])
+L.new(_tdiv.outputs[0],_dl.inputs[0])
+_dl.mode='FEATHER' if False else _dl.mode
+def _setthr6(n):
+    N['NX_setthr2'].inputs[1].default_value=SETTHR.get(n,float(os.environ.get('NXSETTHR','0.35')))
+SETTHR['S14']=0.9   # row 7: S14 thin set ink 9.2 % vs Rick hybrid p95 8.56 %
+
+# 14b. foreground occluders (S07 books, S18 bulbs): pass_index 4 and a compositor lens blur on their region, so the bokeh is a
+#      soft blob (Cycles gave crisp-edged discs on the emissive bulbs and grainy DOF on the books: row 16 read sigma 1-2.5 px)
+for _o in bpy.data.objects:
+    if _o.name.startswith(('NX_fgbulbB','NX_fgbookB')): _o.pass_index=4
+_id4=_n('CompositorNodeIDMask',index=4,use_antialiasing=True,name='NX_id4'); L.new(rl.outputs['IndexOB'],_id4.inputs[0])
+_d4=_n('CompositorNodeDilateErode',mode='DISTANCE',distance=12,name='NX_fgdil'); L.new(_id4.outputs[0],_d4.inputs[0])
+_m4=_n('CompositorNodeBlur',size_x=14,size_y=14,filter_type='GAUSS',name='NX_fgmask'); L.new(_d4.outputs[0],_m4.inputs[0])
+_fin=comp.inputs['Image'].links[0].from_socket
+_fb=_n('CompositorNodeBlur',size_x=22,size_y=22,filter_type='GAUSS',name='NX_fgblur'); L.new(_fin,_fb.inputs[0])
+_fm=_n('CompositorNodeMixRGB',name='NX_fgmix'); L.new(_m4.outputs[0],_fm.inputs[0]); L.new(_fin,_fm.inputs[1]); L.new(_fb.outputs[0],_fm.inputs[2])
+L.new(_fm.outputs[0],comp.inputs['Image'])
+# keep fg occluders out of set ink too
+_x4=_n('CompositorNodeMath',operation='MAXIMUM'); L.new(_id3.outputs[0],_x4.inputs[0]); L.new(_id4.outputs[0],_x4.inputs[1])
+for l_ in list(L):
+    if l_.to_socket==_d3.inputs[0]: L.remove(l_)
+L.new(_x4.outputs[0],_d3.inputs[0])
+def _fgscale():
+    px=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+    N['NX_fgdil'].distance=max(2,round(12*px)); N['NX_fgmask'].size_x=N['NX_fgmask'].size_y=max(2,round(14*px))
+    N['NX_fgblur'].size_x=N['NX_fgblur'].size_y=max(3,round(22*px))
+    for _nm in ('NX_ringAA','NX_tLAA','NX_tRAA','NX_tL1AA','NX_tR1AA','NX_tL2AA','NX_tR2AA','NX_depthAA'):
+        if _nm in N: N[_nm].size_x=N[_nm].size_y=max(1,round(1*px))
+
+# 14c. S05: pull back so the right officer's face clears the right 16 % platform chrome (row 25)
+HEADT_SHOT['S05']=round(HEADT['medium']*0.86,3)
+
+_shot_setup_r5=shot_setup
+def shot_setup(n):
+    _shot_setup_r5(n); _setthr6(n); _fgscale()
+
+# 14d. row 11 directional key rim (411b): 1-2 px light edge INSIDE the silhouette on the key side only, key-coloured.
+#      pass 7 = key from screen-left, pass 8 = key from screen-right (set_keys). rimL = idL minus idL shifted right by 2 px.
+_kL=_n('CompositorNodeTranslate',name='NX_kL'); L.new(idL.outputs[0],_kL.inputs[0])
+_kR=_n('CompositorNodeTranslate',name='NX_kR'); L.new(idR.outputs[0],_kR.inputs[0])
+_rL=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(idL.outputs[0],_rL.inputs[0]); L.new(_kL.outputs[0],_rL.inputs[1])
+_rR=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(idR.outputs[0],_rR.inputs[0]); L.new(_kR.outputs[0],_rR.inputs[1])
+_rk=_max(_rL.outputs[0],_rR.outputs[0])
+_rkf=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_keyrimfac'); _rkf.inputs[1].default_value=0.75; L.new(_rk,_rkf.inputs[0])
+_fin2=comp.inputs['Image'].links[0].from_socket
+_rkm=_n('CompositorNodeMixRGB',blend_type='SCREEN',name='NX_keyrim'); L.new(_rkf.outputs[0],_rkm.inputs[0]); L.new(_fin2,_rkm.inputs[1])
+L.new(_rkm.outputs[0],comp.inputs['Image'])
+KEYCOL={**{n:(0.62,0.74,1.0,1) for n in NIGHT},'S05':(1.0,0.80,0.55,1),'S14':(1.0,0.85,0.62,1),'S17':(1.0,0.85,0.62,1),'S18':(1.0,0.85,0.62,1)}
+def _keyrim(n):
+    px=max(1,round(2*sc.render.resolution_x*sc.render.resolution_percentage/100/1080))
+    N['NX_kL'].inputs['X'].default_value=px; N['NX_kR'].inputs['X'].default_value=-px
+    N['NX_keyrim'].inputs[2].default_value=KEYCOL.get(n,(1.0,0.93,0.78,1))   # day: warm sun
+    N['NX_rimfac'].inputs[1].default_value=(0.55 if n=='S05' else 0.30) if n in RIM else 0.0   # row 12: S05 sticker rim must read against the door glow
+
+# 14e. row 9 costume texture (411c): the declared garment patterns across the whole garment, readable in dark beats.
+#      object attr nx_pat: 1 pinstripe (officers), 2 corduroy wales (dock worker A). Light lines ADDED so they show on near-black navy.
+PAT={'offA':1,'offB':1,'dockA':2}
+def costume_pat(m):
+    if m.get('nx_pat_done'): return
+    m['nx_pat_done']=1; nt_=m.node_tree; N_=nt_.nodes; L_=nt_.links
+    b=[x for x in N_ if x.type=='BSDF_PRINCIPLED'][0]
+    src_=b.inputs['Base Color'].links[0].from_socket if b.inputs['Base Color'].links else None
+    if src_ is None: return
+    uv=N_.new('ShaderNodeTexCoord'); sp=N_.new('ShaderNodeSeparateXYZ'); L_.new(uv.outputs['UV'],sp.inputs[0])
+    at=N_.new('ShaderNodeAttribute'); at.attribute_type='OBJECT'; at.attribute_name='nx_pat'
+    # pinstripe: thin lines every 1/70 of the card width; wales: broad soft ribs every 1/120
+    def stripes(freq,sharp,amp):
+        w=N_.new('ShaderNodeMath'); w.operation='MULTIPLY'; w.inputs[1].default_value=freq; L_.new(sp.outputs['X'],w.inputs[0])
+        s=N_.new('ShaderNodeMath'); s.operation='PINGPONG'; s.inputs[1].default_value=0.5; L_.new(w.outputs[0],s.inputs[0])
+        p=N_.new('ShaderNodeMath'); p.operation='POWER'; p.inputs[1].default_value=sharp; L_.new(s.outputs[0],p.inputs[0])
+        k=N_.new('ShaderNodeMath'); k.operation='MULTIPLY'; k.inputs[1].default_value=amp; L_.new(p.outputs[0],k.inputs[0]); return k.outputs[0]
+    s1=stripes(70,9.0,4.0*0.11); s2=stripes(120,2.0,4.0*0.07)
+    c1=N_.new('ShaderNodeMath'); c1.operation='COMPARE'; c1.inputs[1].default_value=1.0; c1.inputs[2].default_value=0.1; L_.new(at.outputs['Fac'],c1.inputs[0])
+    c2=N_.new('ShaderNodeMath'); c2.operation='COMPARE'; c2.inputs[1].default_value=2.0; c2.inputs[2].default_value=0.1; L_.new(at.outputs['Fac'],c2.inputs[0])
+    m1=N_.new('ShaderNodeMath'); m1.operation='MULTIPLY'; L_.new(s1,m1.inputs[0]); L_.new(c1.outputs[0],m1.inputs[1])
+    m2=N_.new('ShaderNodeMath'); m2.operation='MULTIPLY'; L_.new(s2,m2.inputs[0]); L_.new(c2.outputs[0],m2.inputs[1])
+    ad=N_.new('ShaderNodeMath'); ad.operation='ADD'; L_.new(m1.outputs[0],ad.inputs[0]); L_.new(m2.outputs[0],ad.inputs[1])
+    # only where the texture is garment (alpha) and dark-ish: scale by (1 - luminance) so light shirts/skin stay clean
+    img=[x for x in N_ if x.type=='TEX_IMAGE'][0]
+    bw=N_.new('ShaderNodeRGBToBW'); L_.new(img.outputs['Color'],bw.inputs[0])
+    iv=N_.new('ShaderNodeMath'); iv.operation='SUBTRACT'; iv.inputs[0].default_value=1.0; L_.new(bw.outputs[0],iv.inputs[1])
+    g=N_.new('ShaderNodeMath'); g.operation='MULTIPLY'; L_.new(ad.outputs[0],g.inputs[0]); L_.new(iv.outputs[0],g.inputs[1])
+    mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='ADD'; L_.new(g.outputs[0],mx.inputs[0]); L_.new(src_,mx.inputs[6]); mx.inputs[7].default_value=(0.55,0.58,0.70,1)
+    for k_ in ('Base Color','Emission Color'):
+        if b.inputs[k_].links and b.inputs[k_].links[0].from_socket==src_: L_.new(mx.outputs[2],b.inputs[k_])
+for ob in bpy.data.objects:
+    if ob.type!='MESH' or ob.name.count('_')<2: continue
+    ch=ob.name.split('_')[1]
+    if ('_btop' in ob.name or '_blegs' in ob.name): ob['nx_pat']=float(PAT.get(ch,0))
+for m in bpy.data.materials:
+    if m.node_tree and (m.name.endswith('_btop') or '_blegs' in m.name) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes): costume_pat(m)
+
+import numpy as np
+# 14f. row 28 limbs: thinner leg tubes (texture legs were 23-33 px incl. ink at 1080; target 12-15) and softer, deeper arm curves
+_done=set()
+for m in bpy.data.materials:
+    if not (m.node_tree and '_blegs' in m.name): continue
+    for t_ in [x for x in m.node_tree.nodes if x.type=='TEX_IMAGE']:
+        im=t_.image
+        if not im or im.name in _done: continue
+        _done.add(im.name); w_,h_=im.size
+        if w_<64: continue
+        px_=np.array(im.pixels[:],dtype=np.float32).reshape(h_,w_,4)
+        a_=px_[...,3]; legs=np.zeros_like(a_,dtype=bool)
+        # legs: rows below the torso, i.e. the lower 62 % of the card (image rows are bottom-up in Blender)
+        y1=int(h_*0.62)
+        er=max(1,round(w_*0.0045))
+        sub=a_[:y1]
+        e_=sub.copy()
+        for d_ in range(1,er+1):
+            e_=np.minimum(e_,np.roll(sub,d_,1)); e_=np.minimum(e_,np.roll(sub,-d_,1))
+        px_[:y1,:,3]=e_
+        im.pixels[:]=px_.ravel(); im.update()
+for ob in bpy.data.objects:
+    md=ob.modifiers.get('NX_bend') if ob.type=='MESH' else None
+    if md: md.angle=math.copysign(math.radians(float(os.environ.get('NXBEND6','48'))),md.angle)
+
+# 14g. FX cards (row 17): bigger, chunkier sawdust; new snow burst (tree lands) and mug steam cards; 3 px plum border
+for i_,(nm,im_) in enumerate([('NX_fx_sawdust',ST+'/fx_sawdust6.png')]):
+    o_=O[nm]; mt=o_.data.materials[0]; tx=[x for x in mt.node_tree.nodes if x.type=='TEX_IMAGE'][0]; tx.image=bpy.data.images.load(im_); o_.scale=(2.2,2.2,2.2)
+snow,sn_c=fxcard('NX_fx_snow',ST+'/fx_snowburst.png',2.6,[(1049,1062)]); sn_c.target=O['cam_S10']
+_tp=O['W_fell_c3'].matrix_world.translation if O.get('W_fell_c3') else O['W_fell_base'].matrix_world.translation
+_dS=(O['W_fell_c2'].matrix_world.translation-O['cam_S10'].matrix_world.translation).length if O.get('W_fell_c2') else 8.0
+_on_screen_pending=('snow',_dS)
+steam,st_c=fxcard('NX_fx_steam',ST+'/fx_steam.png',0.55,[(1760,1778)]); st_c.target=O['cam_S18']
+for _f in range(1758,1780):
+    sc.frame_set(_f); p_=O['S18_vendor_arm-1_arm_mug'].matrix_world.translation.copy()
+    steam.location=(p_.x,p_.y,p_.z+0.35+0.01*(_f-1760)); steam.keyframe_insert('location',frame=_f)
+for o_ in (snow,steam): o_.pass_index=3
+
+# 14h. row 18 noodle-arm gag (430): the S16 pointing arm stretches to 2.2x on a curve 1600-1662 (smear frames 1606-1609 in the build)
+for nm in ('S16_visW_arm1_arm_pose_point_out','S16_visW_arm1_arm_pose_point_out_m'):
+    a_=O.get(nm)
+    if not a_: continue
+    s0=a_.scale.copy()
+    for f_,k_ in ((1598,1.0),(1606,1.6),(1610,2.2),(1650,2.2),(1662,1.0)):
+        a_.scale=(s0.x*k_,s0.y,s0.z*(1+(k_-1)*0.15)); a_.keyframe_insert('scale',frame=f_)
+    bd=a_.modifiers.get('NX_bend')
+    if bd is None:
+        sd=a_.modifiers.new('NX_sub','SUBSURF'); sd.subdivision_type='SIMPLE'; sd.levels=4; sd.render_levels=4
+        bd=a_.modifiers.new('NX_bend','SIMPLE_DEFORM'); bd.deform_method='BEND'; bd.deform_axis='Y'
+    bd.angle=math.radians(120)
+
+# 14i. row 20: the "21 m" sign reads as world text: 1.7x, lifted clear of the characters
+from bpy_extras.object_utils import world_to_camera_view as _w2c
+if O.get('T_sign'):
+    sc.frame_set(1630); _c16=O['cam_S16']; _s=O['T_sign']; _v=_w2c(sc,_c16,_s.matrix_world.translation)
+    _right=(_c16.matrix_world.to_3x3()@Vector((1,0,0))).normalized()
+    _dist=(_s.matrix_world.translation-_c16.matrix_world.translation).length
+    _fw=2*_dist*math.tan(_c16.data.angle_x/2) if _c16.data.sensor_fit!='VERTICAL' else 2*_dist*math.tan(_c16.data.angle_y/2)*sc.render.resolution_x/sc.render.resolution_y
+    _shift=max(0.0,0.40-_v.x)*_fw
+    for nm in ('T_sign','T_signpost','T_signpost_ink'):
+        s_=O.get(nm)
+        if s_ and s_.parent is None: s_.location+=_right*_shift
+    _s.scale=(_s.scale.x*1.3,_s.scale.y*1.3,_s.scale.z*1.3); _s.location.z+=0.45
+    for nm in ('T_signpost','T_signpost_ink'):
+        s_=O.get(nm)
+        if s_: s_.scale.z*=1.35; s_.location.z+=0.21
+    print('NX sign shift',round(_shift,2),'from x',round(_v.x,2))
+
+# 14j. row 22: TIL KONGEN tag pays off on the S18 stall; SPY NOVEL paperback on the Savoy step in S05
+def _on_screen(ob,cam,f,sx,sy,depth):
+    sc.frame_set(f); fr=[cam.matrix_world@v for v in cam.data.view_frame(scene=sc)]
+    # view_frame: 0 top-right, 1 bottom-right, 2 bottom-left, 3 top-left (at distance 1 for perspective)
+    o=cam.matrix_world.translation; tr,br,bl,tl=fr
+    p=bl+(br-bl)*sx+(tl-bl)*sy; d=(p-o).normalized(); ob.location=o+d*depth
+def _dup(nm,new):
+    s_=O[nm]; c_=s_.copy(); c_.data=s_.data; c_.name=new; c_.parent=None; c_.animation_data_clear()
+    for col in s_.users_collection: col.objects.link(c_)
+    c_.matrix_world=s_.matrix_world.copy(); c_.hide_render=False; c_.hide_viewport=False; c_.pass_index=0
+    m0=s_.data.materials[0] if s_.data.materials else None
+    ti=[x for x in m0.node_tree.nodes if x.type=='TEX_IMAGE'] if m0 and m0.node_tree else []
+    if ti:   # plain opaque card material (the source fades in/out with its own shot)
+        m=bpy.data.materials.new(new+'_m'); m.use_nodes=True; nt_=m.node_tree; b_=nt_.nodes['Principled BSDF']
+        t_=nt_.nodes.new('ShaderNodeTexImage'); t_.image=ti[0].image; nt_.links.new(t_.outputs['Color'],b_.inputs['Base Color']); nt_.links.new(t_.outputs['Alpha'],b_.inputs['Alpha'])
+        nt_.links.new(t_.outputs['Color'],b_.inputs['Emission Color']); b_.inputs['Emission Strength'].default_value=0.35; b_.inputs['Roughness'].default_value=0.7
+        c_.data=c_.data.copy(); c_.data.materials.clear(); c_.data.materials.append(m)
+    return c_
+if O.get('S03_tag'):
+    tg=_dup('S03_tag','NX_tag18'); tg.constraints.clear(); c_=tg.constraints.new('LOCKED_TRACK'); c_.track_axis='TRACK_NEGATIVE_Y'; c_.lock_axis='LOCK_Z'; c_.target=O['cam_S18']
+    tg.rotation_euler=(0,math.radians(-6),0); tg.scale=(1.5,1.5,1.5)
+    _dv=(O['S18_vendor'].matrix_world.translation-O['cam_S18'].matrix_world.translation).length
+    _on_screen(tg,O['cam_S18'],1790,0.22,0.36,_dv-1.3)
+    for col in list(tg.users_collection): col.objects.unlink(tg)
+    sc.collection.objects.link(tg)
+if O.get('S07_book0'):
+    bk_=_dup('S07_book0','NX_spynovel05'); bk_.constraints.clear(); c_=bk_.constraints.new('LOCKED_TRACK'); c_.track_axis='TRACK_NEGATIVE_Y'; c_.lock_axis='LOCK_Z'; c_.target=O['cam_S05']
+    bk_.rotation_euler=(0,math.radians(8),0); bk_.scale=(0.58,0.58,0.58)
+    _dv=(O['S05_offA'].matrix_world.translation-O['cam_S05'].matrix_world.translation).length if O.get('S05_offA') else 3.0
+    _on_screen(bk_,O['cam_S05'],470,0.50,0.22,_dv-0.6)
+    for col in list(bk_.users_collection): col.objects.unlink(bk_)
+    sc.collection.objects.link(bk_)
+
+_on_screen(snow,O['cam_S10'],1055,0.5,0.45,_dS)
+def _props6(n):
+    bpy.context.view_layer.update()
+    if n=='S18' and O.get('NX_tag18'):
+        c=O['cam_S18']; d=(O['S18_vendor'].matrix_world.translation-c.matrix_world.translation).length
+        _on_screen(O['NX_tag18'],c,sc.frame_current,0.15,0.26,d-1.0)
+    if n=='S05' and O.get('NX_spynovel05'):
+        c=O['cam_S05']; d=(O['S05_offA'].matrix_world.translation-c.matrix_world.translation).length
+        _on_screen(O['NX_spynovel05'],c,sc.frame_current,0.50,0.13,d-0.15)
+    bpy.context.view_layer.update()
+_shot_setup_r6a=shot_setup
+def shot_setup(n):
+    _shot_setup_r6a(n); _keyrim(n); _props6(n)

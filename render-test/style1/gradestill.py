@@ -31,6 +31,53 @@ def swatches(x,k=4):
     return [(cen[i].tolist(),int(cnt[i])) for i in np.argsort(-cnt)]
 PREF={}; PARAMS={}
 if os.environ.get('GRADEREF'): PREF=json.load(open(os.environ['GRADEREF']))
+
+BOXES=json.load(open('/root/ldn/style/boxes.json'))
+SPEAK_FACE=0.95
+def skinprot(o,shot,f):
+    """355/369: undo the grade's colour cast on skin (skin-hued pixels in each head box are scaled so their G/R, B/R medians sit
+    on the reference 0.92/0.86; per channel, clamped) and 397b: lift a dim face so its p98 luma reaches 0.90. Soft elliptical mask."""
+    hs=BOXES.get(f'{shot}:{f}',[]); Hh,Ww=o.shape[:2]
+    for h in hs:
+        x0,y0,x1,y1=h['head']; bw,bh=(x1-x0)*Ww,(y1-y0)*Hh; px,py=0.2*bw,0.2*bh
+        X0,Y0,X1,Y1=int(x0*Ww-px),int(y0*Hh-py),int(x1*Ww+px)+1,int(y1*Hh+py)+1
+        X0,Y0=max(X0,0),max(Y0,0); X1,Y1=min(X1,Ww),min(Y1,Hh)
+        if X1-X0<8 or Y1-Y0<8: continue
+        yy,xx=np.mgrid[Y0:Y1,X0:X1]
+        dx=np.maximum(np.maximum(x0*Ww-xx,xx-x1*Ww),0)/px; dy=np.maximum(np.maximum(y0*Hh-yy,yy-y1*Hh),0)/py
+        e=np.clip(1-np.maximum(dx,dy),0,1).astype(np.float32); e=e*e*(3-2*e)   # 1 inside the head box, fades to 0 over 20 % outside
+        cy,cx=(y0+y1)/2*Hh,(x0+x1)/2*Ww; el=np.clip((1.0-np.sqrt(((xx-cx)/(bw/2))**2+((yy-cy)/(bh/2))**2))/0.5,0,1).astype(np.float32); el=el*el*(3-2*el)
+        c0=o[Y0:Y1,X0:X1].copy(); TG,TB=0.92,0.86
+        bx0,by0,bx1,by1=int(x0*Ww)-X0,int(y0*Hh)-Y0,int(x1*Ww)-X0,int(y1*Hh)-Y0
+        for outer in range(4):
+          c=c0.copy(); gr=br=sg=sb=0; msum=0
+          for it in range(6):
+              mx=c.max(-1); mn=c.min(-1); sat=(mx-mn)/np.maximum(mx,1e-4)
+              hd=np.degrees(np.arctan2(np.sqrt(3)*(c[...,1]-c[...,2]),2*c[...,0]-c[...,1]-c[...,2]))%360
+              m=((((hd<50)|(hd>345))&(sat<0.6))|(sat<0.08))&(mx>0.22)&(el>0.05)   # face-card skin incl. pale (unsaturated) skin, not hats/ink
+              if it==0: m0=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5),np.uint8))>0; msum=int(m0.sum())   # open: drop stubble dots/ink specks
+              m=m0
+              if msum<30: break
+              q=c[m]; r=np.maximum(q[:,0],1e-3); gr=float(np.median(q[:,1]/r)); br=float(np.median(q[:,2]/r))
+              if abs(gr-TG)<0.01 and abs(br-TB)<0.01: break
+              sg=np.clip(TG/max(gr,1e-3),0.85,1.4); sb=np.clip(TB/max(br,1e-3),0.85,1.6)
+              w=cv2.GaussianBlur((e*m0).astype(np.float32),(0,0),1.2)
+              n=c.copy(); n[...,1]*=1+(sg-1)*w; n[...,2]*=1+(sb-1)*w; c=np.clip(n,0,1)
+          Y0_=gray(c0); Y1_=gray(c); c=np.clip(c*np.clip(Y0_/np.maximum(Y1_,1e-4),1,1.25)[...,None],0,1)
+          cb=c[by0:by1,bx0:bx1]; mxb=cb.max(-1); snb=(mxb-cb.min(-1))/np.maximum(mxb,1e-4)
+          hb=np.degrees(np.arctan2(np.sqrt(3)*(cb[...,1]-cb[...,2]),2*cb[...,0]-cb[...,1]-cb[...,2]))%360
+          mb=((hb<50)|(hb>345))&(snb>0.08)&(snb<0.75)&(mxb>0.25)   # the look check's own skin mask on the head box
+          if mb.sum()<30: break
+          qb=cb[mb]; rb=np.maximum(qb[:,0],1e-3); gl=float(np.median(qb[:,1]/rb)); bl=float(np.median(qb[:,2]/rb))
+          if abs(gl-0.92)<0.015 and abs(bl-0.86)<0.015: break
+          TG=float(np.clip(TG+(0.92-gl),0.8,1.0)); TB=float(np.clip(TB+(0.86-bl),0.7,1.0))
+        Yf=gray(c); p98=float(np.percentile(Yf[e>0.99],98))
+        for _ in range(3):
+            if p98>=SPEAK_FACE-0.01: break
+            c=np.clip(c*(1+(SPEAK_FACE/max(p98,1e-3)-1)*np.maximum(el,0.6*e))[...,None],0,1); p98=float(np.percentile(gray(c)[e>0.99],98))
+        o[Y0:Y1,X0:X1]=c; m=np.ones(1); w=e
+        if os.environ.get("SKDBG"): print("skinprot",shot,h["name"],msum,round(gr,3),round(br,3),round(float(sg),3),round(float(sb),3),round(p98,3),float(w.max()),file=sys.stderr)
+    return o
 def deliver(x):
     sig=0.8*x.shape[1]/1080; y=x+0.6*(x-cv2.GaussianBlur(x,(0,0),sig))
     k=np.ones((3,3),np.uint8); lo=cv2.erode(x,k)-0.03; hi=cv2.dilate(x,k)+0.03
@@ -73,8 +120,10 @@ def grade(path,shot,f,caption=True):
     # 404/420 highlight spike: the brightest real sources (lamp glass, bulbs, snow glints) reach 0.93-1.0 in their top 2-3 %
     y_=gray(o); q95,q98=np.percentile(y_,95),np.percentile(y_,98)
     if q98<0.95 and q98>q95+1e-3:
-        t=np.clip((y_-q95)/(q98-q95),0,1); t=t*t*(3-2*t); gain=min(2.2 if b=='lit' else 1.6,0.945/max(q98,1e-3))
+        t=np.clip((y_-q95)/(q98-q95),0,1); t=t*t*(3-2*t); gain=min(3.0 if b=='lit' else 1.8,0.975/max(q98,1e-3))   # r6: aim 0.975 so the knee lands ~0.955
         o=np.clip(o*(1+(gain-1)*t)[...,None],0,1)
+        mxc=o.max(-1,keepdims=True); o=o+(mxc-o)*(0.7*t*t)[...,None]   # r6: hot cores burn toward white (clipped warm glass reads as a spike, not orange)
+        if os.environ.get("SKDBG"): print("hl",shot,round(float(q95),3),round(float(q98),3),round(float(gain),3),round(float(np.percentile(gray(o),98)),3),file=sys.stderr)
     # row 23: soft knee so no channel clips (B or R > 250 share <= 8 %), and bright saturated reds capped at S 0.86
     kn=0.90; o=np.where(o>kn, kn+0.075*np.tanh((o-kn)/0.075), o)
     mx=o.max(-1,keepdims=True); mn=o.min(-1,keepdims=True); sat=(mx-mn)/np.maximum(mx,1e-4)
@@ -82,6 +131,7 @@ def grade(path,shot,f,caption=True):
     rm=(((hd<20)|(hd>340))[...,None])&(mx>0.50)&(sat>0.82)
     o=np.where(rm, mx-(mx-o)*(0.82/np.maximum(sat,1e-4)), o)
     if b in ('day','lit','sea') and float(np.percentile(gray(o),2))<0.065: o=0.014+o*(1-0.014)   # p2 >= 0.06 in day/lit beats
+    o=skinprot(o,shot,f)   # r6: 355/369 skin protection + 397b speaking-face lift
     o=deliver(o)   # matching Rick's delivery sharpness (shared step, Stockholm/coordinator Nov 30): one unsharp mask after grade, before captions
     im=Image.fromarray((o*255+0.5).astype(np.uint8)).convert('RGBA'); capinfo=None
     if caption:

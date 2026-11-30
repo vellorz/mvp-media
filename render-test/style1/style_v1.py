@@ -709,7 +709,7 @@ for m in bpy.data.materials:
         a_=px_[...,3]; legs=np.zeros_like(a_,dtype=bool)
         # legs: rows below the torso, i.e. the lower 62 % of the card (image rows are bottom-up in Blender)
         y1=int(h_*0.62)
-        er=max(1,round(w_*float(os.environ.get('NXLEGER','0.0085'))))   # r12: corrected measurer (8-40 px runs) read legs 19-26 px vs 12-15: deeper erosion
+        er=max(1,round(w_*float(os.environ.get('NXLEGER','0.013'))))   # r12: corrected measurer (8-40 px runs) read legs 19-26 px vs 12-15: deeper erosion
         sub=a_[:y1].copy()
         # r8: close knee gaps first (S01 walk card showed a floating lower leg): vertical dilate then erode, 1.5 % of height
         cg=max(2,round(h_*0.015)); dl=sub.copy()
@@ -1091,7 +1091,7 @@ def shot_setup(n):
 # 20. round 12 row 17: four named FX cards (435 target 4) after the S18 steam was cut: funnel smoke puffs on the S12 crossing,
 #     the same flat inked puff card (thin 3 px border), rising off the red funnel 1180-1214.
 _fun=O['P_funnel']; _fw=max(_fun.dimensions.x,_fun.dimensions.y)*max(_fun.matrix_world.to_scale())
-smoke12,sm_c=fxcard('NX_fx_smoke12',ST+'/fx_steam_b.png',1.0,[(1180,1214)]); sm_c.target=O['cam_S12']; smoke12.pass_index=3
+smoke12,sm_c=fxcard('NX_fx_smoke12',ST+'/fx_steam_b.png',1.0,[(1188,1208)]); sm_c.target=O['cam_S12']; smoke12.pass_index=3
 _s_=max(1.0,_fw*5.5); smoke12.scale=(_s_,_s_,_s_)
 for _f in range(1178,1216,2):
     sc.frame_set(_f); _bb=[_fun.matrix_world@Vector(c) for c in _fun.bound_box]; _top=max(v.z for v in _bb)
@@ -1189,3 +1189,38 @@ for o in _YR+[H21]: o.data.font=FONTB; o.data.offset=0.0
 _shot_setup_r11=shot_setup
 def shot_setup(n):
     _shot_setup_r11(n); _spark12(n)
+
+# 22. round 13 (verifier round 12: rows 18, 28)
+# 22a the S16 point_out gag arm is only visible from 1612/1613, so the 1598-1610 stretch, its ghosts and the flood all fell
+#     on frames where the drawn arm was hidden (1607 showed ghosts with no arm). Stretch re-timed to the visible window:
+#     1.0 @1612 -> 1.6 @1617 -> 2.2 @1621, held to 1650, back by 1662. Ghosts 1614-1620, flood 1614-1621, smear still 1618.
+# 22b the 80 deg bend about the shoulder + 2.2x X stretch flattened into a straight rod with a hooked V end. The bend now
+#     centres mid-arm (origin empty at the arm's midpoint) at 45 deg, so the stretched arm reads as one smooth sag.
+for nm in ('S16_visW_arm1_arm_pose_point_out','S16_visW_arm1_arm_pose_point_out_m'):
+    a_=O.get(nm)
+    if not a_: continue
+    act=a_.animation_data.action
+    for fc in list(act.fcurves):
+        if fc.data_path=='scale': act.fcurves.remove(fc)
+    s0=a_.scale.copy(); s0.x=1.0 if abs(s0.x-2.2)<1e-3 else s0.x
+    for f_,k_ in ((1610,1.0),(1617,1.6),(1621,2.2),(1650,2.2),(1662,1.0)):
+        a_.scale=(k_,1.0,1.0+(k_-1)*0.15); a_.keyframe_insert('scale',frame=f_)
+    bd=a_.modifiers.get('NX_bend')
+    if bd and bd.origin: bd.origin.location=(0.21,0,0); bd.angle=math.radians(45)
+_rm=[g for g in _GH if g.name.startswith('S16_')]; _GH=[g for g in _GH if not g.name.startswith('S16_')]
+for g in _rm: bpy.data.objects.remove(g,do_unlink=True)
+for nm in ('S16_visW_arm1_arm_pose_point_out','S16_visW_arm1_arm_pose_point_out_m'):
+    if O.get(nm): _GH+= [_ghost(O[nm],2,0.55,1614,1620,-14),_ghost(O[nm],4,0.32,1614,1620,-28)]
+_fcs=[fc for fc in sc.node_tree.animation_data.action.fcurves if 'NX_floodfac' in fc.data_path]
+for fc in _fcs:
+    while len(fc.keyframe_points): fc.keyframe_points.remove(fc.keyframe_points[0])
+for f_,v_ in ((0,0.0),(1614,1.0),(1622,0.0)):
+    _ffac.inputs[1].default_value=v_; _ffac.inputs[1].keyframe_insert('default_value',frame=f_)
+for fc in [fc for fc in sc.node_tree.animation_data.action.fcurves if 'NX_floodfac' in fc.data_path]:
+    for kp in fc.keyframe_points: kp.interpolation='CONSTANT'
+# 22c row 28: the saw moves 2-4 cm a frame, so lagged ghosts sat exactly under it (1012 looked like 996). Saw ghosts now
+#     trail along the stroke by 0.16 m and 0.32 m (smear-frame exaggeration, 1008-1014 only).
+for g in _GH:
+    if g.name.startswith('W_saw_ghost'):
+        k_=int(g.name[-1]); g.delta_location=(-0.16*k_,0,0)
+print('NX r13 ghosts',[g.name for g in _GH])

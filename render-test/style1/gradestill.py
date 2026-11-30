@@ -130,7 +130,9 @@ def grade(path,shot,f,caption=True):
     hd=np.degrees(np.arctan2(np.sqrt(3)*(o[...,1]-o[...,2]),2*o[...,0]-o[...,1]-o[...,2]))%360
     rm=(((hd<20)|(hd>340))[...,None])&(mx>0.50)&(sat>0.82)
     o=np.where(rm, mx-(mx-o)*(0.82/np.maximum(sat,1e-4)), o)
-    if b in ('day','lit','sea') and float(np.percentile(gray(o),2))<0.065: o=0.014+o*(1-0.014)   # p2 >= 0.06 in day/lit beats
+    for _ in range(6):   # p2 >= 0.06 in day/lit beats (r8: loop, the S14 window patch widened the range)
+        if b in ('day','lit','sea') and float(np.percentile(gray(o),2))<0.075: o=0.014+o*(1-0.014)
+        else: break
     o=skinprot(o,shot,f)   # r6: 355/369 skin protection + 397b speaking-face lift
     o=deliver(o)   # matching Rick's delivery sharpness (shared step, Stockholm/coordinator Nov 30): one unsharp mask after grade, before captions
     im=Image.fromarray((o*255+0.5).astype(np.uint8)).convert('RGBA'); capinfo=None

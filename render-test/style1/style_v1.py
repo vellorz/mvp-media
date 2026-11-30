@@ -710,7 +710,23 @@ for m in bpy.data.materials:
         # legs: rows below the torso, i.e. the lower 62 % of the card (image rows are bottom-up in Blender)
         y1=int(h_*0.62)
         er=max(1,round(w_*0.0045))
-        sub=a_[:y1]
+        sub=a_[:y1].copy()
+        # r8: close knee gaps first (S01 walk card showed a floating lower leg): vertical dilate then erode, 1.5 % of height
+        cg=max(2,round(h_*0.015)); dl=sub.copy()
+        for d_ in range(1,cg+1): dl=np.maximum(dl,np.maximum(np.roll(sub,d_,0),np.roll(sub,-d_,0)))
+        cl=dl.copy()
+        for d_ in range(1,cg+1): cl=np.minimum(cl,np.minimum(np.roll(dl,d_,0),np.roll(dl,-d_,0)))
+        fill=(cl>sub)
+        if fill.any():
+            for ci in range(3):
+                ch=px_[:y1,:,ci]; dn=np.maximum.reduce([np.roll(ch,d_,0) for d_ in range(-cg,cg+1)]) if False else ch
+            # colour for filled pixels: nearest opaque pixel above/below (legs are one flat colour)
+            src=px_[:y1].copy()
+            for d_ in range(1,cg+1):
+                for sgn in (1,-1):
+                    sh=np.roll(src,sgn*d_,0); m_=fill&(sh[...,3]>0.5)&(px_[:y1,:,3]<0.5)
+                    px_[:y1][m_]=sh[m_]
+            sub=np.maximum(sub,cl); px_[:y1,:,3]=np.maximum(px_[:y1,:,3],cl)
         e_=sub.copy()
         for d_ in range(1,er+1):
             e_=np.minimum(e_,np.roll(sub,d_,1)); e_=np.minimum(e_,np.roll(sub,-d_,1))
@@ -895,3 +911,16 @@ def _spark17(n):
 _shot_setup_r7=shot_setup
 def shot_setup(n):
     _shot_setup_r7(n); _win14(n); _spark17(n)
+
+# 16. aerial haze never touches the sky (Lyon, Nov 30): the base compositor mixed every sky 42-50 % toward a fixed haze colour
+#     because the world background has Mist = 1. fac = Mist x strength x (Mist < 0.995); strength by mood (night 0.30, else 0.40).
+_hm=N['Math']; _hsrc=_hm.inputs[0].links[0].from_socket
+_lt=_n('CompositorNodeMath',operation='LESS_THAN',name='NX_hazesky'); _lt.inputs[1].default_value=0.995; L.new(_hsrc,_lt.inputs[0])
+_hm2=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_hazemask'); L.new(_hm.outputs[0],_hm2.inputs[0]); L.new(_lt.outputs[0],_hm2.inputs[1])
+for l_ in list(L):
+    if l_.from_socket==_hm.outputs[0] and l_.to_node!=_hm2: _to=l_.to_socket; L.remove(l_); L.new(_hm2.outputs[0],_to)
+def _haze(n):
+    N['Math'].inputs[1].default_value=0.30 if n in NIGHT else 0.40
+_shot_setup_r8=shot_setup
+def shot_setup(n):
+    _shot_setup_r8(n); _haze(n)

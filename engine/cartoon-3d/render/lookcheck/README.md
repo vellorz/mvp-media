@@ -63,3 +63,16 @@ bump) and ink in the sets, never by sharpening or noise in the post grade.
 A test run on London r2 (small preview) with a TEST shot list whose boxes and beat types were guessed, run before two fixes
 (first-failing-scene on the sheet; 2K-master guard). Its ink / shading / skin / beat lines are not a real verdict on London;
 the real run uses London's own shot list. Real London r2 2K lap1080 = 223 (gate 600).
+
+## Measurer changes Nov 30 (Amsterdam's questions)
+- Row 26: the Rick palette reference is now the Rick frame, among those in the scene's beat light band, whose palette is
+  closest to ours (before: the one luma-nearest frame, the same for every setting). Pin a setting-matched frame with
+  `palette_ref: [vid, t]` in the scene for a stricter test.
+- Row 10: head flat and torso falloff now measure only the modal colour of the box (skin; the outer garment), so eyes,
+  mouth, hair, ink and a second garment or pattern colour are not counted. Not yet calibrated on Rick heads (the Rick
+  index has no head boxes): [INF].
+- Row 1: a dark beat checks speaking heads, else focal heads, else every head. A dark scene with no face in frame passes
+  when it declares `speaking: false` and `faces_in_frame: false`.
+- Row 27: grain is separated from set texture. Stills: add `still_seed2` (same frame rendered with another Cycles seed)
+  and the row measures seed-pair noise, where texture cancels. Gate 2: temporal frame-to-frame noise on static pixels.
+  Without either it falls back to the old spatial residual and says so.

@@ -159,23 +159,40 @@ def sobel_share(a, w=W, thr=60):
     return float((e > thr).mean())
 
 # ---------- row 10: torso shading, head flatness ----------
+def _modal_mask(px, tol=60.0):
+    """pixels whose colour is within tol (sum abs RGB) of the region's modal colour (coarse 3-D histogram peak).
+    Keeps one material (the skin, or the outer garment) and drops eyes, mouth, hair, ink and pattern of a second colour."""
+    q = (px // 32).astype(np.int32); key = q[:, 0] * 64 + q[:, 1] * 8 + q[:, 2]
+    mode = np.bincount(key).argmax(); ref = np.median(px[key == mode], 0)
+    return np.abs(px - ref).sum(1) <= tol, ref
+
 def torso_falloff(a, box):
-    x0, y0, x1, y1 = box_px(box); t = luma(a[y0:y1, x0:x1])
-    ink = ink_mask(a[y0:y1, x0:x1]).astype(bool)
-    t = np.where(ink, np.nan, t)
-    cols = np.nanmedian(t, 0); cols = cols[~np.isnan(cols)]
+    """light-to-shadow falloff across the torso, on the DOMINANT garment colour only (Amsterdam Nov 30: a vest over a
+    shirt or a plaid pattern is costume texture (row 9), not shading). Ink removed, column medians, p90-p10 / p90."""
+    x0, y0, x1, y1 = box_px(box); reg = a[y0:y1, x0:x1]
+    if reg.size == 0: return dict(falloff=0.0)
+    t = luma(reg); ink = ink_mask(reg).astype(bool)
+    keep, _ = _modal_mask(reg.reshape(-1, 3).astype(np.float32), 90.0)
+    keep = keep.reshape(t.shape) & ~ink
+    t = np.where(keep, t, np.nan)
+    ok = np.sum(~np.isnan(t), 0) >= max(3, t.shape[0] // 5)
+    cols = np.nanmedian(t[:, ok], 0) if ok.any() else np.array([])
     if len(cols) < 6: return dict(falloff=0.0)
     hi, lo = np.percentile(cols, 90), np.percentile(cols, 10)
     return dict(falloff=float((hi - lo) / max(hi, 1e-3)))
 
 def head_flat(a, box):
+    """flatness of the head FILL: luma std over skin pixels only (modal colour of the head box, tol 60), so eyes, mouth,
+    brows, hair, hats and the ink outline are not counted (Amsterdam Nov 30). Centre half of the box."""
     x0, y0, x1, y1 = box_px(box); cx0, cx1 = x0 + (x1 - x0) // 4, x1 - (x1 - x0) // 4; cy0, cy1 = y0 + (y1 - y0) // 4, y1 - (y1 - y0) // 4
-    p = a[cy0:cy1, cx0:cx1].reshape(-1, 3).astype(np.float32)
-    l = luma(a[cy0:cy1, cx0:cx1])
-    ink = ink_mask(a[cy0:cy1, cx0:cx1]).astype(bool)
-    l = l[~ink]
-    med = np.median(p, 0)
-    return dict(std=float(np.std(l)) if l.size else 1.0, rgb=[int(v) for v in med], cream=bool(med[0] >= med[1] >= med[2] - 4))
+    reg = a[cy0:cy1, cx0:cx1]
+    if reg.size == 0: return dict(std=1.0, rgb=[0, 0, 0], cream=False, skin_share=0.0)
+    p = reg.reshape(-1, 3).astype(np.float32)
+    keep, ref = _modal_mask(p, 60.0); keep &= ~ink_mask(reg).astype(bool).ravel()
+    l = luma(reg).ravel()[keep]
+    med = np.median(p[keep], 0) if keep.any() else ref
+    return dict(std=float(np.std(l)) if l.size else 1.0, rgb=[int(v) for v in med], cream=bool(med[0] >= med[1] >= med[2] - 4),
+                skin_share=float(keep.mean()))
 
 # ---------- row 15: specular ----------
 def p_hi(a, q=98): return float(np.percentile(luma(a), q))
@@ -292,6 +309,23 @@ def grain_sigma(a):
     flat = gm < np.percentile(gm, 20)
     flat[:int(H * 0.02)] = False
     return float(np.std(r[flat]) / 255 * 100) if flat.sum() > 1000 else 0.0
+
+def seed_noise(a, b):
+    """render noise from two renders of the same frame with different Cycles seeds: std(A-B)/sqrt(2) in % of full scale.
+    Set texture is identical in both, so it cancels; only sampling/film grain remains (rows 8 vs 27, Amsterdam Nov 30)."""
+    ga = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32); gb = cv2.cvtColor(b, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    return float(np.std(ga - gb) / np.sqrt(2) / 255 * 100)
+
+def temporal_noise(fr):
+    """grain on the moving video: per-pixel frame-to-frame residual where consecutive frames are otherwise static
+    (|blurred diff| small), std/sqrt(2) in % of full scale. Needs >= 2 consecutive frames."""
+    vals = []
+    for (fa, a), (fb, b) in zip(fr, fr[1:]):
+        if fb - fa != 1: continue
+        ga = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32); gb = cv2.cvtColor(b, cv2.COLOR_RGB2GRAY).astype(np.float32)
+        d = ga - gb; still = np.abs(cv2.GaussianBlur(d, (0, 0), 3.0)) < 1.0
+        if still.mean() > 0.2: vals.append(float(np.std(d[still] - cv2.GaussianBlur(d, (0, 0), 3.0)[still]) / np.sqrt(2) / 255 * 100))
+    return float(np.median(vals)) if vals else None
 
 def sobel_raw(a):
     g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32)

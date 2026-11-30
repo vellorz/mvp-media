@@ -146,11 +146,14 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
         if b in ('day', 'lit') and m['p2'] < 0.06: ok = False
         r.add('PASS' if ok else 'FAIL', f"{s['id']} {b} luma {m['luma']:.3f} p2 {m['p2']:.3f} (band {lo}-{hi}{', p2>=0.06' if b in ('day','lit') else ''}) [M2]")
         if b in DARK:
-            fb = [h for h in s.get('head_boxes', []) if h.get('speaking')]
+            hb = s.get('head_boxes', []); fb = [h for h in hb if h.get('speaking')] or [h for h in hb if h.get('focal')] or hb
             for h in fb:
                 v = max(lc.p_hi(lc.to1080(a)[lc.box_px(h['box'])[1]:lc.box_px(h['box'])[3], lc.box_px(h['box'])[0]:lc.box_px(h['box'])[2]]) for _, a in frames[s['id']])
                 r.add('PASS' if v >= 0.85 else 'FAIL', f"{s['id']} speaking face p98 {v:.3f} (>= 0.85, 397b) [M2]")
-            if not fb: r.add('FAIL', f"{s['id']} dark beat: no speaking head_boxes given to check face p98 >= 0.85")
+            if not fb:
+                if s.get('speaking') is False and s.get('faces_in_frame') is False:
+                    r.add('PASS', f"{s['id']} dark beat with no face in frame (speaking false, faces_in_frame false): 397b face lift not applicable")
+                else: r.add('FAIL', f"{s['id']} dark beat: no head_boxes to check face p98 >= 0.85 (397b covers every face in a dark beat; set speaking false + faces_in_frame false if none is in frame)")
     if M:
         w = [M[s['id']]['luma'] * (s['end'] - s['start']) for s in scenes if s['id'] in M]; d = [s['end'] - s['start'] for s in scenes if s['id'] in M]
         whole = sum(w) / max(sum(d), 1)
@@ -456,7 +459,12 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
     for s in scenes:
         if s['id'] not in rep: continue
         ours = lc.palette(rep[s['id']]); ref = s.get('palette_ref')
-        cand = pick_rick(idx, s, None, ('luma', BEAT_BANDS.get(s.get('beat'), (0.4, 0.65))), 1, rep[s['id']]) if not ref else [x for x in idx if x['vid'] == ref[0] and abs(x['t'] - ref[1]) < 1.01][:1]
+        if ref: cand = [x for x in idx if x['vid'] == ref[0] and abs(x['t'] - ref[1]) < 1.01][:1]
+        else:   # Amsterdam Nov 30: one luma-nearest frame gave the same Rick frame for every setting. Now: among the Rick frames
+            # in this beat's light band, the one whose palette is CLOSEST to ours (does Rick use this palette in this light?)
+            lo, hi = BEAT_BANDS.get(s.get('beat'), (0.4, 0.65))
+            pool = [x for x in idx if lo <= x['luma'] <= hi and x.get('palette')] or [x for x in idx if x.get('palette')]
+            cand = sorted(pool, key=lambda x: lc.palette_distance(ours, x['palette']))[:1]
         if not cand: r.add('FAIL', f"{s['id']} no Rick palette reference found"); continue
         d = lc.palette_distance(ours, cand[0]['palette'])
         r.add('PASS' if d <= 20 else 'FAIL', f"{s['id']} palette {' '.join(x['hex'] for x in ours[:5])} vs Rick #{cand[0]['vid']} t{cand[0]['t']} {' '.join(x['hex'] for x in cand[0]['palette'][:5])}: hue distance {d:.0f} deg (<= 20) [INF]")
@@ -466,12 +474,18 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
     r = R[27]
     for s in scenes:
         if s['id'] not in rep: continue
-        g = lc.grain_sigma(rep[s['id']])
+        how = 'spatial residual in flat patches (counts set texture too; give still_seed2 to separate)'
+        if s.get('still_seed2'): g = lc.seed_noise(rep[s['id']], lc.load_rgb(s['still_seed2'])); how = 'seed-pair render noise (set texture cancels)'
+        elif not stills and args.video:
+            g = lc.temporal_noise(list(lc.video_frames(args.video, 1, s['start'] + (s['end'] - s['start']) // 2, s['start'] + (s['end'] - s['start']) // 2 + 8)))
+            how = 'temporal frame-to-frame noise on static pixels (set texture cancels)'
+            if g is None: g = lc.grain_sigma(rep[s['id']]); how = 'spatial residual (no static pixels for the temporal measure)'
+        else: g = lc.grain_sigma(rep[s['id']])
         if tier == 'pbr' and s.get('beat') in DARK: ok = 0.5 <= g <= 1.5; band = 'PBR dark beat 0.5-1.5 %'
         elif tier == 'pbr': ok = g <= 1.5; band = 'PBR <= 1.5 %'
         elif tier in ('heavy', 'hybrid'): ok = g <= calib.get('grain_inked_max', 0.6); band = f"inked: none (<= {calib.get('grain_inked_max', 0.6)} %)"
         else: ok = g <= 0.5; band = 'explainer smooth <= 0.5 %'
-        r.add('PASS' if ok else 'FAIL', f"{s['id']} grain sigma {g:.2f} % ({band}) [INF]")
+        r.add('PASS' if ok else 'FAIL', f"{s['id']} grain sigma {g:.2f} % ({band}) by {how} [INF]")
         if r.scene is None or not ok: r.scene = s['id']
     return R, M
 

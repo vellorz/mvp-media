@@ -1,0 +1,177 @@
+{
+ "_doc": "lookcheck shot list. Frames at 30 fps, boxes [x0,y0,x1,y1] as fractions of the frame (dump from the blend by projecting rig cards). Every field is read; a missing one FAILS or goes PENDING. See README.md.",
+ "video": "lyon",
+ "genre": "nocturnal | daylight | mixed",
+ "tier": "heavy | hybrid | explainer | pbr",
+ "fps": 30,
+ "looks": {
+  "410": "used",
+  "411": "used",
+  "412": "used",
+  "429": "used | not needed: <reason>",
+  "430": "used",
+  "433": "used | not needed: <reason>"
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 45,
+   "beat": "day | lit | dark | storm | noir | tunnel",
+   "vignette": "daylight | pool | iris | open",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.3
+   ],
+   "shot": "wide | medium | close | ots",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "mc",
+     "box": [
+      0.42,
+      0.3,
+      0.58,
+      0.4
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "mc",
+     "box": [
+      0.38,
+      0.3,
+      0.62,
+      0.85
+     ],
+     "torso": [
+      0.44,
+      0.44,
+      0.56,
+      0.6
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "quilt stitching",
+     "shading": "cylinder | cel"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S01.png"
+  }
+ ],
+ "relights": [
+  {
+   "name": "storm flash",
+   "start": 600,
+   "end": 620
+  }
+ ],
+ "fx_cards": [
+  {
+   "name": "rain sweat drops",
+   "start": 700,
+   "end": 712,
+   "border_px": 3
+  }
+ ],
+ "gags": [
+  {
+   "name": "soaked colour flood",
+   "start": 800,
+   "end": 880
+  }
+ ],
+ "reflective_surface": {
+  "name": "wet cobbles",
+  "roughness": 0.06,
+  "scene": "S07"
+ },
+ "roughness_range": [
+  0.08,
+  0.22
+ ],
+ "captions": [
+  {
+   "start": 30,
+   "end": 45,
+   "text": "party",
+   "box": [
+    0.05,
+    0.69,
+    0.95,
+    0.77
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  }
+ ],
+ "acts": [
+  {
+   "name": "act 1",
+   "easter_eggs": [
+    "..."
+   ]
+  }
+ ],
+ "prop_state": [
+  {
+   "prop": "...",
+   "act": 1,
+   "state": "...",
+   "shot": "S03"
+  }
+ ],
+ "origin_props": [
+  {
+   "prop": "...",
+   "left_at": "S05"
+  }
+ ],
+ "opener_transient_f": 1,
+ "hook": {
+  "type": "flip | shock",
+  "speed": 45,
+  "t": 1.2
+ },
+ "transitions": [
+  {
+   "type": "cut | dissolve | whip | portal | dive",
+   "at": 120,
+   "len": 6,
+   "peak": 300
+  }
+ ],
+ "holds": [
+  {
+   "start": 400,
+   "end": 430,
+   "reason": "data | walk-off | split | none"
+  }
+ ],
+ "edit_mode": "escalation | classic",
+ "new_archetype": "...",
+ "number_beats": [
+  {
+   "text": "1852",
+   "prop": true
+  }
+ ],
+ "state_changes_per_s": 0.62
+}

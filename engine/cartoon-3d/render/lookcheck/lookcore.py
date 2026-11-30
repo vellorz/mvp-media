@@ -1,0 +1,318 @@
+"""lookcore.py: frame-level measurers for lookcheck.py (rules 397-436, STYLE_ENFORCEMENT_MATRIX rows 1-27).
+Every measurer takes an RGB uint8 frame at 1080x1920 (portrait). Masters at 1440x2560 are scaled to 1080 first,
+so every px number in the rules (stated @1080) compares directly.
+Tiers of evidence are printed by lookcheck.py next to each number; INFERRED definitions are marked here too.
+2026-11-30, Lyon builder thread (first coder of lookcheck, rule 434 last paragraph)."""
+import numpy as np, cv2, subprocess, json
+
+W, H = 1080, 1920
+
+# ---------- io ----------
+def load_rgb(path):
+    a = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    if a is None: raise FileNotFoundError(path)
+    a = cv2.cvtColor(a, cv2.COLOR_BGR2RGB)
+    return to1080(a)
+
+def to1080(a):
+    if a.shape[1] != W or a.shape[0] != H:
+        a = cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA if a.shape[1] > W else cv2.INTER_CUBIC)
+    return a
+
+def video_frames(path, every=1, start=0, end=None, w=W, h=H):
+    """yield (frame_index, rgb uint8) scaled to w x h (bicubic, same as spotcheck/lap1080.py)."""
+    p = subprocess.Popen(['ffmpeg', '-v', 'quiet', '-i', str(path), '-vf', f'scale={w}:{h}:flags=bicubic',
+                          '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=w * h * 3 * 2)
+    n = w * h * 3; i = -1
+    try:
+        while True:
+            b = p.stdout.read(n)
+            if len(b) < n: break
+            i += 1
+            if i < start: continue
+            if end is not None and i >= end: break
+            if (i - start) % every: continue
+            yield i, np.frombuffer(b, np.uint8).reshape(h, w, 3)
+    finally:
+        p.kill()
+
+def video_info(path):
+    o = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                        'stream=width,height,r_frame_rate,nb_frames:format=duration', '-of', 'json', str(path)],
+                       capture_output=True, text=True).stdout
+    j = json.loads(o); s = j['streams'][0]; num, den = s['r_frame_rate'].split('/')
+    return dict(w=int(s['width']), h=int(s['height']), fps=float(num) / float(den), dur=float(j['format']['duration']))
+
+def gop_max(path):
+    """largest distance in frames between keyframes (rule 434c: <= 15)."""
+    o = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'packet=flags',
+                        '-of', 'csv=p=0', str(path)], capture_output=True, text=True).stdout.split()
+    k = [i for i, f in enumerate(o) if 'K' in f]
+    if len(k) < 2: return len(o)
+    k.append(len(o))
+    return int(max(np.diff(k)))
+
+# ---------- basic colour ----------
+def f01(a): return a.astype(np.float32) / 255.0
+def luma(a): f = f01(a); return 0.2126 * f[..., 0] + 0.7152 * f[..., 1] + 0.0722 * f[..., 2]
+def hsv(a):
+    h = cv2.cvtColor(a, cv2.COLOR_RGB2HSV_FULL).astype(np.float32)
+    return h[..., 0] * 360 / 256, h[..., 1] / 255, h[..., 2] / 255
+
+def srgb_to_lin(f): return np.where(f <= 0.04045, f / 12.92, ((f + 0.055) / 1.055) ** 2.4)
+def lin_to_srgb(f): f = np.clip(f, 0, 1); return np.where(f <= 0.0031308, f * 12.92, 1.055 * f ** (1 / 2.4) - 0.055)
+def rel_lum(f):  # WCAG relative luminance, f in 0..1 sRGB
+    l = srgb_to_lin(f); return 0.2126 * l[..., 0] + 0.7152 * l[..., 1] + 0.0722 * l[..., 2]
+
+def lab(f):
+    l = srgb_to_lin(f)
+    M = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]], np.float32)
+    xyz = l @ M.T / np.array([0.95047, 1.0, 1.08883], np.float32)
+    e = 216 / 24389; k = 24389 / 27
+    fx = np.where(xyz > e, np.cbrt(xyz), (k * xyz + 16) / 116)
+    return np.stack([116 * fx[..., 1] - 16, 500 * (fx[..., 0] - fx[..., 1]), 200 * (fx[..., 1] - fx[..., 2])], -1)
+
+# ---------- row 1, 3, 5, 15: tone, saturation, vignette, highlights (same maths as new-analysis-8 spotcheck/tone.py) ----------
+_yy, _xx = np.mgrid[0:H, 0:W]
+CORNER = (((_yy < H * 0.1) | (_yy > H * 0.9)) & ((_xx < W * 0.1) | (_xx > W * 0.9)))
+CENTRE = ((abs(_yy - H / 2) < H * 0.15) & (abs(_xx - W / 2) < W * 0.15))
+def tone(a):
+    y = luma(a); _, s, _ = hsv(a)
+    return dict(luma=float(y.mean()), p2=float(np.percentile(y, 2)), p98=float(np.percentile(y, 98)),
+                sat=float(s.mean()), vig=float(y[CORNER].mean() / max(y[CENTRE].mean(), 1e-3)))
+
+# ---------- row 2: chromatic black floor ----------
+def black_floor(a):
+    """darkest 0.5 % of pixels: median RGB, chroma, hue. INFERRED test (397e, one measurer): neutral = chroma < 6/255;
+    pure black share = pixels exactly <= (2,2,2)."""
+    y = luma(a); keep = np.ones(y.shape, bool); keep[int(H * 0.64):int(H * 0.82)] = False  # caption band (black stroke) excluded
+    t = np.percentile(y[keep], 0.5); m = (y <= t) & keep
+    px = a[m].astype(np.float32)
+    med = np.median(px, 0) if len(px) else np.zeros(3)
+    chroma = float(med.max() - med.min())
+    hue = float(cv2.cvtColor(np.uint8([[med]]), cv2.COLOR_RGB2HSV_FULL)[0, 0, 0].astype(float) * 360 / 256)
+    pure = float((a.max(2)[keep] <= 2).mean())
+    return dict(rgb=[int(v) for v in med], chroma=chroma, hue=hue, pure_black=pure)
+
+def black_pass(b):
+    tinted = b['chroma'] >= 6 and (200 <= b['hue'] <= 345 or 10 <= b['hue'] <= 50)  # indigo/plum or umber
+    return tinted and b['pure_black'] < 0.001
+
+# ---------- row 4: sky gradient ----------
+def sky_gradient(a, y0=0.0, y1=0.30):
+    """hue shift and luma step between the top 5 % strip of the sky band and its bottom (horizon) 5 % strip."""
+    r0, r1 = int(H * y0), int(H * y1); band = max(4, int(H * 0.05))
+    top = a[r0:r0 + band].reshape(-1, 3); hor = a[r1 - band:r1].reshape(-1, 3)
+    def mh(px):
+        m = np.median(px, 0).astype(np.uint8)
+        hh = cv2.cvtColor(np.uint8([[m]]), cv2.COLOR_RGB2HSV_FULL)[0, 0].astype(float)
+        return hh[0] * 360 / 256, hh[1] / 255, luma(np.uint8([[m]]))[0, 0]
+    ht, st, lt = mh(top); hh, sh, lh = mh(hor)
+    d = abs(ht - hh); d = min(d, 360 - d)
+    if min(st, sh) < 0.08: d = 0.0  # grey sky: hue meaningless
+    return dict(hue_shift=float(d), luma_step=float(abs(lt - lh)), top_sat=float(st))
+
+# ---------- rows 7, 10 (ink): ink line widths ----------
+def ink_mask(a):
+    g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY)
+    bh = cv2.morphologyEx(g, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+    return ((bh > 45) & (g < 90)).astype(np.uint8)
+
+def ink_width(a, box=None, exclude=None):
+    """median stroke width (px @1080) of dark ink lines = 2*distance-transform on the ridge, and ink coverage.
+    INFERRED measurer (Claude), compared with Rick frames by lookcheck --calibrate."""
+    m = ink_mask(a)
+    sel = np.ones(m.shape, bool)
+    if box is not None:
+        x0, y0, x1, y1 = box_px(box); sel[:] = False; sel[y0:y1, x0:x1] = True
+    if exclude:
+        for b in exclude:
+            x0, y0, x1, y1 = box_px(b); sel[y0:y1, x0:x1] = False
+    m = m * sel.astype(np.uint8)
+    cov = float(m[sel].mean()) if sel.any() else 0.0
+    if m.sum() < 50: return dict(width=0.0, coverage=cov)
+    d = cv2.distanceTransform(m, cv2.DIST_L2, 3)
+    ridge = (d >= cv2.dilate(d, np.ones((3, 3), np.uint8))) & (d > 0.5)
+    w = 2 * d[ridge] - 1
+    return dict(width=float(np.median(w)), coverage=cov)
+
+def box_px(b):
+    x0, y0, x1, y1 = b
+    return int(x0 * W), int(y0 * H), max(int(x1 * W), int(x0 * W) + 1), max(int(y1 * H), int(y0 * H) + 1)
+
+# ---------- row 8: detail (exactly spotcheck/lap1080.py per frame) + Sobel share ----------
+def lap1080(a):
+    f = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    lap = -4 * f[1:-1, 1:-1] + f[:-2, 1:-1] + f[2:, 1:-1] + f[1:-1, :-2] + f[1:-1, 2:]
+    return float(lap.var())
+
+def lap_at_width(a, w):
+    h = int(round(w * H / W)); s = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA)
+    f = cv2.cvtColor(s, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    lap = -4 * f[1:-1, 1:-1] + f[:-2, 1:-1] + f[2:, 1:-1] + f[1:-1, :-2] + f[1:-1, 2:]
+    return float(lap.var())
+
+def sobel_share(a, w=W, thr=60):
+    s = a if w == W else cv2.resize(a, (w, int(round(w * H / W))), interpolation=cv2.INTER_AREA)
+    g = cv2.cvtColor(s, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    e = np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3)) / 4.0  # /4 = scipy.ndimage.sobel scale used in detail_metrics.py
+    return float((e > thr).mean())
+
+# ---------- row 10: torso shading, head flatness ----------
+def torso_falloff(a, box):
+    x0, y0, x1, y1 = box_px(box); t = luma(a[y0:y1, x0:x1])
+    ink = ink_mask(a[y0:y1, x0:x1]).astype(bool)
+    t = np.where(ink, np.nan, t)
+    cols = np.nanmedian(t, 0); cols = cols[~np.isnan(cols)]
+    if len(cols) < 6: return dict(falloff=0.0)
+    hi, lo = np.percentile(cols, 90), np.percentile(cols, 10)
+    return dict(falloff=float((hi - lo) / max(hi, 1e-3)))
+
+def head_flat(a, box):
+    x0, y0, x1, y1 = box_px(box); cx0, cx1 = x0 + (x1 - x0) // 4, x1 - (x1 - x0) // 4; cy0, cy1 = y0 + (y1 - y0) // 4, y1 - (y1 - y0) // 4
+    p = a[cy0:cy1, cx0:cx1].reshape(-1, 3).astype(np.float32)
+    l = luma(a[cy0:cy1, cx0:cx1])
+    ink = ink_mask(a[cy0:cy1, cx0:cx1]).astype(bool)
+    l = l[~ink]
+    med = np.median(p, 0)
+    return dict(std=float(np.std(l)) if l.size else 1.0, rgb=[int(v) for v in med], cream=bool(med[0] >= med[1] >= med[2] - 4))
+
+# ---------- row 15: specular ----------
+def p_hi(a, q=98): return float(np.percentile(luma(a), q))
+
+# ---------- row 16: foreground blur sigma ----------
+def blur_sigma(a, fg_box, focus_box):
+    """sigma (px @1080) that, applied to the in-focus box, gives the occluder box's Laplacian variance."""
+    def lv(img):
+        f = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32); return cv2.Laplacian(f, cv2.CV_32F).var()
+    x0, y0, x1, y1 = box_px(fg_box); fg = a[y0:y1, x0:x1]
+    x0, y0, x1, y1 = box_px(focus_box); fo = a[y0:y1, x0:x1]
+    t = lv(fg); best = 0.0
+    for s in np.arange(0.5, 30.5, 0.5):
+        if lv(cv2.GaussianBlur(fo, (0, 0), s)) <= t: best = float(s); break
+    else: best = 30.0
+    return best
+
+# ---------- row 19: skin ----------
+def skin_ratio(a, box):
+    x0, y0, x1, y1 = box_px(box); p = a[y0:y1, x0:x1].reshape(-1, 3).astype(np.float32)
+    h, s, v = [c.reshape(-1) for c in hsv(a[y0:y1, x0:x1])]
+    m = ((h < 50) | (h > 345)) & (s > 0.08) & (s < 0.75) & (v > 0.25)
+    if m.sum() < 30: return None
+    q = p[m]; r = np.maximum(q[:, 0], 1)
+    return dict(gr=float(np.median(q[:, 1] / r)), br=float(np.median(q[:, 2] / r)))
+
+# ---------- row 23: codec colour ----------
+def red_checks(a):
+    h, s, v = hsv(a)
+    red = ((h < 15) | (h > 345)) & (s > 0.5) & (v > 0.35)
+    emis = red & (v > 0.85)
+    s_p95 = float(np.percentile(s[emis], 95)) if emis.sum() > 200 else 0.0
+    ycc = cv2.cvtColor(a, cv2.COLOR_RGB2YCrCb).astype(np.float32)
+    rm = red.astype(np.uint8)
+    ring = cv2.dilate(rm, np.ones((9, 9), np.uint8)) - rm  # 4 px outside red objects (INFERRED reading of "red chroma bleed")
+    cr = ycc[..., 1] - 128
+    cr_p90 = float(np.percentile(np.abs(cr[ring > 0] - np.median(cr[ring > 0])), 90)) if ring.sum() > 200 else 0.0
+    clip = float(((a[..., 0] > 250) | (a[..., 2] > 250)).mean())
+    return dict(red_emis_s_p95=s_p95, red_cr_p90=cr_p90, clip_br250=clip, red_area=float(red.mean()))
+
+# ---------- row 24: caption plate ----------
+def caption_contrast(a, box, w=360):
+    """WCAG of white caption text over its surround (stroke + scrim + plate) at w px wide, and the raw plate L."""
+    x0, y0, x1, y1 = box_px(box); crop = a[y0:y1, x0:x1]
+    sc = w / W; c = cv2.resize(crop, (max(2, int(crop.shape[1] * sc)), max(2, int(crop.shape[0] * sc))), interpolation=cv2.INTER_AREA)
+    L = rel_lum(f01(c))
+    text = L > 0.75
+    if text.sum() < 3: return dict(wcag360=0.0, plate_L=float(rel_lum(f01(crop)).mean()), text=False)
+    ring = cv2.dilate(text.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & ~text
+    lt = float(L[text].mean()); lr = float(L[ring].mean()) if ring.any() else lt
+    full = rel_lum(f01(crop)); plate = full[(full > 0.08) & (full < 0.75)]
+    return dict(wcag360=(max(lt, lr) + 0.05) / (min(lt, lr) + 0.05), plate_L=float(plate.mean()) if plate.size else 0.0, text=True)
+
+# ---------- row 25: colour-blind shift, thumbnail ratio ----------
+MACHADO = {  # Machado et al. 2009, severity 1.0, linear RGB
+    'protan': np.array([[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]], np.float32),
+    'deutan': np.array([[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]], np.float32),
+    'tritan': np.array([[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]], np.float32)}
+CB_DE = 20.0  # dE76 threshold; lookcheck --calibrate sets it so Rick's tritan median matches the reported 6.4 % (see CALIBRATION.json)
+
+CB_SCALE = 1.2  # fitted: Antigravity tritan % / our mean RGB shift % on Rick 01-25 (median ratio 1.20, rank corr 0.56)
+def cb_shift(a, de=None):
+    """colour-blind shift share = mean |simulated - original| sRGB (Machado 2009, severity 1) x CB_SCALE, as a fraction.
+    Antigravity's 'Tritanopia RGB shift %' reading; calibrated, see CALIBRATION.json."""
+    f = f01(cv2.resize(a, (270, 480), interpolation=cv2.INTER_AREA)); lin = srgb_to_lin(f)
+    return {k: float(np.abs(lin_to_srgb(lin @ M.T) - f).mean() * CB_SCALE) for k, M in MACHADO.items()}
+
+def cb_de_values(a):
+    s = cv2.resize(a, (270, 480), interpolation=cv2.INTER_AREA); f = f01(s); L0 = lab(f); lin = srgb_to_lin(f)
+    return {k: np.linalg.norm(lab(lin_to_srgb(lin @ M.T).astype(np.float32)) - L0, axis=-1).ravel() for k, M in MACHADO.items()}
+
+THUMB_SCALE = 0.75  # fitted: Antigravity Rick median 2.16 / our area-resize median 2.89
+def thumb_ratio(a):
+    l1080 = lap_at_width(a, 1080); l120 = lap_at_width(a, 120)
+    return l120 / max(l1080, 1e-3) * THUMB_SCALE
+
+def red_bleed(a):
+    """4:2:0 red chroma bleed: |Cr - Cr re-subsampled 2x| p90 on red pixels x 2.16 (fitted median ratio to Antigravity
+    RedBleed on Rick 01-25; rank corr only 0.32, so [CAL weak]: Antigravity's number is mostly the codec, and GOP <= 15 is
+    the enforceable part)."""
+    ycc = cv2.cvtColor(a, cv2.COLOR_RGB2YCrCb).astype(np.float32); cr = ycc[..., 1]
+    s = cv2.resize(cv2.resize(cr, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (W, H), interpolation=cv2.INTER_LINEAR)
+    e = np.abs(cr - s); h, sv, v = hsv(a); red = ((h < 20) | (h > 340)) & (sv > 0.45) & (v > 0.3)
+    return float(np.percentile(e[red], 90) * 2.16) if red.sum() > 200 else 0.0
+
+# ---------- row 26: palette ----------
+def palette(a, k=5):
+    s = cv2.resize(a, (135, 240), interpolation=cv2.INTER_AREA).reshape(-1, 3).astype(np.float32)
+    _, lab_, cen = cv2.kmeans(s, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+    cnt = np.bincount(lab_.ravel(), minlength=k) / len(lab_)
+    order = np.argsort(-cnt); out = []
+    for i in order:
+        c = np.clip(cen[i], 0, 255).astype(np.uint8)
+        h = cv2.cvtColor(np.uint8([[c]]), cv2.COLOR_RGB2HSV_FULL)[0, 0].astype(float)
+        out.append(dict(hex='#%02x%02x%02x' % tuple(int(v) for v in c), share=float(cnt[i]), hue=float(h[0] * 360 / 256), sat=float(h[1] / 255)))
+    return out
+
+def palette_distance(ours, ref):
+    """mean hue distance (deg) from each of our 3 largest saturated swatches to the nearest saturated Rick swatch."""
+    o = [s for s in ours if s['sat'] >= 0.15][:3]; r = [s for s in ref if s['sat'] >= 0.15]
+    if not o or not r: return 0.0 if not o else 180.0
+    ds = []
+    for s in o:
+        d = min(min(abs(s['hue'] - t['hue']), 360 - abs(s['hue'] - t['hue'])) for t in r); ds.append(d)
+    return float(np.mean(ds))
+
+# ---------- row 27: grain ----------
+def grain_sigma(a):
+    """luma noise sigma (% of full scale) in flat patches: residual of a 1 px Gaussian, where the 2 px-blurred gradient is small."""
+    g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    r = g - cv2.GaussianBlur(g, (0, 0), 1.0)
+    b = cv2.GaussianBlur(g, (0, 0), 2.0)
+    gm = np.hypot(cv2.Sobel(b, cv2.CV_32F, 1, 0), cv2.Sobel(b, cv2.CV_32F, 0, 1))
+    flat = gm < np.percentile(gm, 20)
+    flat[:int(H * 0.02)] = False
+    return float(np.std(r[flat]) / 255 * 100) if flat.sum() > 1000 else 0.0
+
+def sobel_raw(a):
+    g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    e = np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3))
+    return {str(t): float((e > t).mean()) for t in (60, 120, 240, 480)}
+
+def red_candidates(a):
+    h, s, v = hsv(a); red = (((h < 20) | (h > 340)) & (s > 0.45) & (v > 0.3)).astype(np.uint8)
+    ycc = cv2.cvtColor(a, cv2.COLOR_RGB2YCrCb).astype(np.float32); cr = ycc[..., 1]
+    edge = cv2.dilate(red, np.ones((5, 5), np.uint8)) - cv2.erode(red, np.ones((5, 5), np.uint8))
+    hp = np.abs(cr - cv2.GaussianBlur(cr, (0, 0), 1.5))
+    gy = np.hypot(cv2.Sobel(cr, cv2.CV_32F, 1, 0), cv2.Sobel(cr, cv2.CV_32F, 0, 1)) / 8
+    out = dict(area=float(red.mean()))
+    out['hp_edge_p90'] = float(np.percentile(hp[edge > 0], 90)) if edge.sum() > 100 else 0.0
+    out['hp_all_p90'] = float(np.percentile(hp, 90)); out['hp_all_p99'] = float(np.percentile(hp, 99))
+    out['grad_edge_p90'] = float(np.percentile(gy[edge > 0], 90)) if edge.sum() > 100 else 0.0
+    return out
+
+def frame_metrics(a):
+    """everything per frame that needs no shot-list data (used for the Rick index and our frames)."""
+    t = tone(a); b = black_floor(a); iw = ink_width(a)
+    d = dict(t, black=b, ink=iw, lap1080=lap1080(a), sobel60=sobel_share(a), sobel60_120=sobel_share(a, 120),
+             thumb=thumb_ratio(a), grain=grain_sigma(a), red=red_checks(a), sobel_raw=sobel_raw(a), red_cand=red_candidates(a), palette=palette(a), sky=sky_gradient(a))
+    return d

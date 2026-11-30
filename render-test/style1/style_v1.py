@@ -730,6 +730,15 @@ for m in bpy.data.materials:
         e_=sub.copy()
         for d_ in range(1,er+1):
             e_=np.minimum(e_,np.roll(sub,d_,1)); e_=np.minimum(e_,np.roll(sub,-d_,1))
+        # r10: never erase a run outright (thin diagonal knee/shin runs vanished and left floating lower legs): any row run
+        #      that erosion would delete keeps its original alpha
+        sb=sub>0.5
+        for yy in range(sb.shape[0]):
+            r_=sb[yy]
+            if not r_.any(): continue
+            dd=np.diff(np.concatenate(([0],r_.view(np.int8),[0])))
+            for a0,b0 in zip(np.where(dd==1)[0],np.where(dd==-1)[0]):
+                if e_[yy,a0:b0].max()<0.5: e_[yy,a0:b0]=sub[yy,a0:b0]
         px_[:y1,:,3]=e_
         im.pixels[:]=px_.ravel(); im.update()
 for ob in bpy.data.objects:
@@ -924,3 +933,101 @@ def _haze(n):
 _shot_setup_r8=shot_setup
 def shot_setup(n):
     _shot_setup_r8(n); _haze(n)
+
+# 17. row 9 (round 10): the navy tunics read flat because the card ink key (Map Range 0.022-0.036 on linear luminance)
+#     classed the whole dark-navy garment as INK, so it rendered as the flat ink emission and the stripes never showed.
+#     Patterned garments: ink key lowered to true ink only (0.003-0.006), key fed from the striped colour, pinstripe pitch
+#     36 per card width (about 8-10 px at 1080 on S05/S07 torsos).
+for m in bpy.data.materials:
+    if not m.get('nx_pat_done') or not m.name.startswith(tuple(PAT)): continue
+    nt_=m.node_tree
+    mr_=[x for x in nt_.nodes if x.type=='MAP_RANGE']; bw_=[x for x in nt_.nodes if x.type=='RGBTOBW']
+    mx_=[x for x in nt_.nodes if x.type=='MIX' and x.blend_type=='ADD']
+    if mr_: mr_[0].inputs[1].default_value=0.003; mr_[0].inputs[2].default_value=0.006
+    if bw_ and mx_:
+        for b_ in bw_:
+            if b_.inputs[0].links and b_.inputs[0].links[0].from_node.type=='TEX_IMAGE' and b_.outputs[0].links and b_.outputs[0].links[0].to_node.type=='MAP_RANGE':
+                nt_.links.new(mx_[0].outputs[2],b_.inputs[0])
+    for x in nt_.nodes:
+        if x.type=='MATH' and x.operation=='MULTIPLY' and abs(x.inputs[1].default_value-70)<1e-6: x.inputs[1].default_value=36
+    for x in nt_.nodes:   # pinstripe amplitude x3: backlit S05/S07 torsos kept them below what reads at 2x zoom
+        if x.type=='MATH' and x.operation=='MULTIPLY' and abs(x.inputs[1].default_value-0.44)<1e-4: x.inputs[1].default_value=1.3
+
+# 18. round 10 verifier fixes
+# 18a row 17: the S18 steam card sat behind the vendor's head with no mug in frame (read as head smoke). Steam removed;
+#     the three other FX cards (sawdust, snow burst, spark) carry the row.
+if O.get('NX_fx_steam'):
+    _st=O['NX_fx_steam']
+    if _st.animation_data and _st.animation_data.action:
+        for fc in list(_st.animation_data.action.fcurves):
+            if fc.data_path=='hide_render': _st.animation_data.action.fcurves.remove(fc)
+    _st.hide_render=True
+# 18b row 20: 1947 read as '19477 9..': extruded glyph sides overlapped at S09's oblique angle and a second year numeral
+#     sat right behind. Per shot: the nearest numeral in view turns to face the camera (yaw), shallower extrude, wider
+#     spacing; any other numeral whose screen box overlaps it is hidden for that shot.
+from bpy_extras.object_utils import world_to_camera_view as _w2cv
+_YR=[o for o in bpy.data.objects if o.name.startswith('NX_yr') and o.type=='FONT']
+_YR0={o.name:(o.rotation_euler.copy(),o.hide_render) for o in _YR}
+_YRS={o.name:o.scale.copy() for o in _YR}
+_YRL={o.name:o.location.copy() for o in _YR}
+for o in _YR: o.data.extrude=0.20; o.data.space_character=1.32; o.data.offset=0.07
+def _yrbox(o,cam):
+    pts=[_w2cv(sc,cam,o.matrix_world@Vector(c)) for c in o.bound_box]
+    return min(p.x for p in pts),max(p.x for p in pts),min(p.y for p in pts),max(p.y for p in pts),min(p.z for p in pts)
+def _years(n):
+    cam=O['cam_'+n]
+    for o in _YR: o.rotation_euler=_YR0[o.name][0].copy(); o.hide_render=_YR0[o.name][1]; o.scale=_YRS[o.name].copy(); o.location=_YRL[o.name].copy()
+    bpy.context.view_layer.update()
+    vis=[]
+    for o in _YR:
+        x0,x1,y0,y1,z=_yrbox(o,cam)
+        if z>0 and x1>0 and x0<1 and y1>0 and y0<1: vis.append((z,o,(x0,x1,y0,y1)))
+    if not vis: return
+    vis.sort(key=lambda t:t[0]); z0,o0,b0=vis[0]
+    d=cam.matrix_world.translation-o0.matrix_world.translation
+    o0.rotation_euler.z=math.atan2(d.x,-d.y)   # text faces -Y in its local frame after the 90 deg X tilt -> face camera
+    bpy.context.view_layer.update(); x0,x1,_,_,_=_yrbox(o0,cam); w=x1-x0
+    if w>0.80 or x0<0.05 or x1>0.95:
+        o0.scale=_YRS[o0.name]*min(1.0,0.70/max(w,1e-3)); bpy.context.view_layer.update()
+        x0,x1,_,_,_=_yrbox(o0,cam); dist=(cam.matrix_world.translation-o0.matrix_world.translation).length
+        fw=2*dist*math.tan(cam.data.angle_x/2) if cam.data.sensor_fit!='VERTICAL' else 2*dist*math.tan(cam.data.angle_y/2)*sc.render.resolution_x/sc.render.resolution_y
+        rgt=(cam.matrix_world.to_3x3()@Vector((1,0,0))); rgt.z=0; rgt.normalize()
+        o0.location=o0.location+rgt*((0.5-(x0+x1)/2)*fw); bpy.context.view_layer.update()
+    for z,o,b in vis[1:]:
+        if b[0]<b0[1] and b[1]>b0[0] and b[2]<b0[3] and b[3]>b0[2]: o.hide_render=True
+    bpy.context.view_layer.update()
+# 18c row 20: '21 m' as a 3D prop in S16, not only sign text: gold extruded numerals standing on the paving, front right.
+_cu=bpy.data.curves.new('NX_h21','FONT'); _cu.body='21 m'; _cu.font=FONT; _cu.size=1.0; _cu.extrude=0.10; _cu.bevel_depth=0.01; _cu.align_x='CENTER'
+H21=bpy.data.objects.new('NX_h21',_cu); sc.collection.objects.link(H21); H21.data.materials.append(bpy.data.materials['NX_num']); H21.data.materials.append(bpy.data.materials['NX_ink'])
+_so=H21.modifiers.new('ink','SOLIDIFY'); _so.thickness=0.02; _so.offset=1; _so.use_flip_normals=True; _so.material_offset=1
+H21.hide_render=True; H21.pass_index=3
+def _h21(n):
+    H21.hide_render=(n!='S16')
+    if n!='S16': return
+    cam=O['cam_S16']; d=(O['T_sign'].matrix_world.translation-cam.matrix_world.translation).length*0.75
+    Hd=2*d*math.tan(cam.data.angle_y/2) if cam.data.sensor_fit=='VERTICAL' else 2*d*math.tan(cam.data.angle_x/2)*sc.render.resolution_y/sc.render.resolution_x
+    s=0.06*Hd/0.72; H21.scale=(s,s,s)
+    _on_screen(H21,cam,sc.frame_current,0.52,0.10,d)
+    zg=O['S16_visM'].matrix_world.translation.z if O.get('S16_visM') else 0.0
+    o_=cam.matrix_world.translation; v_=(H21.location-o_)
+    if v_.z<-1e-4: H21.location=o_+v_*((zg-o_.z)/v_.z)   # slide along the view ray onto the paving
+    dd=cam.matrix_world.translation-H21.location
+    H21.rotation_euler=(math.radians(90),0,math.atan2(dd.x,-dd.y))
+# 18d row 13: S16 is a day exterior but the cast stands in the canopy's shadow, so no character silhouettes read.
+#     The big tree meshes stop casting sun shadows in S16 only (their own blob twin stays), restored for other shots.
+_TREEB=[o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('T_t26_c')]
+_TREEB0={o.name:o.visible_shadow for o in _TREEB}
+def _tshade(n):
+    for o in _TREEB: o.visible_shadow=False if n=='S16' else _TREEB0[o.name]
+_shot_setup_r9=shot_setup
+def shot_setup(n):
+    _shot_setup_r9(n); _years(n); _h21(n); _tshade(n)
+print('NX r10 trees',[o.name for o in _TREEB][:12])
+# 18e row 28: the S01 commando's lower leg 'floated': the leg renders whole, but the tree cone's semi-transparent needle edge
+#     in front of the knee claimed the object-index pass (alpha >= 0.5), so the character matte (ink ring + rim) broke
+#     there and the dark leg vanished into the deck. Index/depth passes now come from near-opaque surfaces only.
+vl.pass_alpha_threshold=0.99
+#     Root cause was geometry: the dragged tree (parented to the commando, base 0.09 m behind him) put its bottom cone tier
+#     in front of his knee. The tree sits 0.55 m further back (away from cam_S01), so both legs read whole in front of it.
+if O.get('S01_tree_base'):
+    _tb=O['S01_tree_base']; _mw=_tb.matrix_world.copy(); _mw.translation=_mw.translation+Vector((0.10,0.55,0)); _tb.matrix_world=_mw

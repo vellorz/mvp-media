@@ -109,21 +109,75 @@ for n in [o.name for o in O if o.name.startswith('T_relight')]:
             for k in list(fc.keyframe_points):
                 if int(k.co[0])==1718: k.co[0]=1734
         d.energy=0; d.keyframe_insert('energy',frame=1716)
-# ---------- 6. pale sticker rim (433, recipe 1.2): object-index matte -> dilate -> ring -> screen #f5f0e8
+# ---------- 6. character matte: asymmetric contour (434f: lit 4-8 px / shadow 8-20 px @1080) + pale sticker rim (433, recipe 1.2)
+# pass_index 7 = key light on the LEFT (shadow side right), 8 = key on the RIGHT; set per character in shot_setup
+CHRMESH={}
 for lc in vl.layer_collection.children:
     if lc.name.startswith('CHR_'):
         for ob in lc.collection.all_objects:
-            if not any(k in ob.name for k in ('_shadow','_tree','snow','_fx','_saw','_book','T42','_str','_tag')): ob.pass_index=7
+            if not any(k in ob.name for k in ('_shadow','_tree','snow','_fx','_saw','_book','T42','_str','_tag')):
+                ob.pass_index=7; CHRMESH.setdefault(lc.name[4:],[]).append(ob)
 vl.use_pass_object_index=True
 nt=sc.node_tree; N=nt.nodes; L=nt.links
 comp=N['Composite']; src=comp.inputs['Image'].links[0].from_socket
 rl=N['Render Layers']
-idm=N.new('CompositorNodeIDMask'); idm.index=7; idm.use_antialiasing=True; L.new(rl.outputs['IndexOB'],idm.inputs[0])
-dil=N.new('CompositorNodeDilateErode'); dil.mode='DISTANCE'; dil.name='NX_dil'; dil.distance=4; L.new(idm.outputs[0],dil.inputs[0])
-sub=N.new('CompositorNodeMath'); sub.operation='SUBTRACT'; sub.use_clamp=True; L.new(dil.outputs[0],sub.inputs[0]); L.new(idm.outputs[0],sub.inputs[1])
-fac=N.new('CompositorNodeMath'); fac.operation='MULTIPLY'; fac.name='NX_rimfac'; fac.inputs[1].default_value=0.0; L.new(sub.outputs[0],fac.inputs[0])
-mix=N.new('CompositorNodeMixRGB'); mix.blend_type='SCREEN'; L.new(fac.outputs[0],mix.inputs[0]); L.new(src,mix.inputs[1]); mix.inputs[2].default_value=(0.96,0.94,0.91,1)
+def _n(t,**kw):
+    x=N.new(t)
+    for k,v in kw.items(): setattr(x,k,v)
+    return x
+def _max(a_,b_):
+    m=_n('CompositorNodeMath',operation='MAXIMUM'); L.new(a_,m.inputs[0]); L.new(b_,m.inputs[1]); return m.outputs[0]
+idL=_n('CompositorNodeIDMask',index=7,use_antialiasing=True); L.new(rl.outputs['IndexOB'],idL.inputs[0])
+idR=_n('CompositorNodeIDMask',index=8,use_antialiasing=True); L.new(rl.outputs['IndexOB'],idR.inputs[0])
+tL=_n('CompositorNodeTranslate',name='NX_tL'); L.new(idL.outputs[0],tL.inputs[0])
+tR=_n('CompositorNodeTranslate',name='NX_tR'); L.new(idR.outputs[0],tR.inputs[0])
+mask=_max(idL.outputs[0],idR.outputs[0]); sh=_max(tL.outputs[0],tR.outputs[0])
+cres=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(sh,cres.inputs[0]); L.new(mask,cres.inputs[1])
+cfac=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_inkfac'); cfac.inputs[1].default_value=1.0; L.new(cres.outputs[0],cfac.inputs[0])
+inkmix=_n('CompositorNodeMixRGB'); L.new(cfac.outputs[0],inkmix.inputs[0]); L.new(src,inkmix.inputs[1]); inkmix.inputs[2].default_value=(0.027,0.012,0.036,1)   # plum ink (46,28,54) linear
+union=_max(mask,sh)
+dil=_n('CompositorNodeDilateErode',mode='DISTANCE',name='NX_dil',distance=4); L.new(union,dil.inputs[0])
+sub=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(dil.outputs[0],sub.inputs[0]); L.new(union,sub.inputs[1])
+fac=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_rimfac'); fac.inputs[1].default_value=0.0; L.new(sub.outputs[0],fac.inputs[0])
+mix=_n('CompositorNodeMixRGB',blend_type='SCREEN'); L.new(fac.outputs[0],mix.inputs[0]); L.new(inkmix.outputs[0],mix.inputs[1]); mix.inputs[2].default_value=(0.96,0.94,0.91,1)
 L.new(mix.outputs[0],comp.inputs['Image'])
+INKD=float(os.environ.get('NXINKD','7'))   # shadow-side extra ink in px at 1080
+def set_keys(n,cam):
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    KEY={'S02':'NX_deck_lantern','S05':'H_doorL','S18':'M_light','S14':'R_lampL','S01':'NX_deck_lantern','S03':'NX_deck_lantern','S04':'NX_deck_lantern'}
+    for ob in CHRMESH.get(n,[]):
+        r=ob
+        while r.parent: r=r.parent
+        wp=r.matrix_world.translation+Vector((0,0,1.2))
+        if n in KEY: lp=O[KEY[n]].matrix_world.translation
+        elif n in NIGHT: lp=wp+Vector((-3,-3,4))
+        else: lp=wp+(O['sun'].matrix_world.to_3x3()@Vector((0,0,1)))*8
+        ob.pass_index=7 if w2c(sc,cam,lp).x<w2c(sc,cam,wp).x else 8
+        ob['nx_lit']=1.0 if ob.pass_index==7 else -1.0
+    px=INKD*sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+    N['NX_tL'].inputs['X'].default_value=px; N['NX_tL'].inputs['Y'].default_value=-0.3*px
+    N['NX_tR'].inputs['X'].default_value=-px; N['NX_tR'].inputs['Y'].default_value=-0.3*px
+# ---------- 6b. torso cylinder shading 10-15 % (411a): body cards darken toward the shadow side (object attr nx_lit: +1 key left, -1 key right)
+def torso_shade(m,K=0.16,pw=1.3):
+    if m.get('nx_shade'): return
+    m['nx_shade']=1; nt_=m.node_tree; N_=nt_.nodes; L_=nt_.links
+    img=[x for x in N_ if x.type=='TEX_IMAGE'][0]; b=[x for x in N_ if x.type=='BSDF_PRINCIPLED'][0]
+    uv=N_.new('ShaderNodeTexCoord'); sp=N_.new('ShaderNodeSeparateXYZ'); L_.new(uv.outputs['UV'],sp.inputs[0])
+    at=N_.new('ShaderNodeAttribute'); at.attribute_type='OBJECT'; at.attribute_name='nx_lit'
+    a=N_.new('ShaderNodeMapRange'); a.inputs['From Min'].default_value=-1; a.inputs['From Max'].default_value=1; L_.new(at.outputs['Fac'],a.inputs['Value'])
+    ur=N_.new('ShaderNodeMapRange'); ur.inputs['From Min'].default_value=0.3; ur.inputs['From Max'].default_value=0.7; ur.clamp=True; L_.new(sp.outputs['X'],ur.inputs['Value'])
+    # u2 = a*u + (1-a)*(1-u)
+    mx=N_.new('ShaderNodeMix'); mx.data_type='FLOAT'; L_.new(a.outputs[0],mx.inputs[0]); L_.new(ur.outputs[0],mx.inputs[3])
+    inv=N_.new('ShaderNodeMath'); inv.operation='SUBTRACT'; inv.inputs[0].default_value=1.0; L_.new(ur.outputs[0],inv.inputs[1]); L_.new(inv.outputs[0],mx.inputs[2])
+    pwn=N_.new('ShaderNodeMath'); pwn.operation='POWER'; pwn.inputs[1].default_value=pw; L_.new(mx.outputs[0],pwn.inputs[0])
+    sh=N_.new('ShaderNodeMapRange'); sh.inputs['To Min'].default_value=1.0; sh.inputs['To Max'].default_value=1.0-K; L_.new(pwn.outputs[0],sh.inputs['Value'])
+    cm=N_.new('ShaderNodeMix'); cm.data_type='RGBA'; cm.blend_type='MULTIPLY'; cm.inputs[0].default_value=1.0
+    L_.new(img.outputs['Color'],cm.inputs[6]); cxyz=N_.new('ShaderNodeCombineXYZ')
+    for i in range(3): L_.new(sh.outputs[0],cxyz.inputs[i])
+    L_.new(cxyz.outputs[0],cm.inputs[7])
+    for k in ('Base Color','Emission Color'): L_.new(cm.outputs[2],b.inputs[k])
+for m in bpy.data.materials:
+    if m.node_tree and (m.name.endswith(('_btop','_body')) or '_blegs' in m.name) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes): torso_shade(m)
 # ---------- 7. one directional shadow system (410/429): shared-rig dshadow twins (Stockholm piece), blob off
 sys.path.insert(0,ST+'/lib'); import importlib, lib as _L; importlib.reload(_L); import dshadow as DS
 SUN=O['sun']
@@ -165,6 +219,7 @@ def shot_setup(n):
     else: mixn.inputs[2].default_value=(0.62,0.68,0.78,1)
     N['NX_rimfac'].inputs[1].default_value=0.30 if n in RIM else 0.0
     mix.inputs[2].default_value=(0.90,0.92,1.0,1) if n in NIGHT else (0.98,0.93,0.86,1)   # 433: #f5f0e8 class, tinted by the scene (moon blue at night, warm at dusk)
+    set_keys(n,O['cam_'+n])
     N['NX_dil'].distance=max(2,round(4*sc.render.resolution_percentage/100*1440/1080))
 # ---------- 9. surface detail (399/413/434 row 8): fine texture layer on set materials so lap_var_1080 reaches the PBR gate
 def detail(mname,scale=40.0,amp=0.22,bump=0.25,wave=False):
@@ -190,6 +245,7 @@ def detail(mname,scale=40.0,amp=0.22,bump=0.25,wave=False):
         L_.new(t.outputs['Fac'],bp.inputs['Height'])
         if b.inputs['Normal'].links: L_.new(b.inputs['Normal'].links[0].from_socket,bp.inputs['Normal'])
         L_.new(bp.outputs['Normal'],b.inputs['Normal'])
+DAMP=float(os.environ.get('NXDAMP','1.8'))
 DETAIL={'needlesm':dict(scale=2.2,amp=0.32,bump=0.5,wave=True),'needlesNm':dict(scale=2.2,amp=0.32,bump=0.5,wave=True),
  'snowm':dict(scale=7,amp=0.10,bump=0.6),'barkm':dict(scale=9,amp=0.3,bump=0.6,wave=True),'stonesq':dict(scale=12,amp=0.22,bump=0.4),
  'pavN':dict(scale=12,amp=0.22,bump=0.4),'roadN':dict(scale=14,amp=0.22,bump=0.4),'dockb':dict(scale=10,amp=0.18,bump=0.4),
@@ -201,7 +257,7 @@ DETAIL={'needlesm':dict(scale=2.2,amp=0.32,bump=0.5,wave=True),'needlesNm':dict(
  'canopy':dict(scale=10,amp=0.12,bump=0.2),'hotel':dict(scale=10,amp=0.18,bump=0.3),'shiphull':dict(scale=8,amp=0.15,bump=0.3),'watd':dict(scale=6,amp=0.15,bump=0.3)}
 for _m in bpy.data.materials:
     if _m.name.endswith('_wall') or _m.name.startswith(('facLN','facLD','facO')): DETAIL[_m.name]=dict(scale=10,amp=0.18,bump=0.3)
-for mn,kw in DETAIL.items(): detail(mn,**kw)
+for mn,kw in DETAIL.items(): kw=dict(kw); kw['amp']=min(0.45,kw['amp']*DAMP); kw['bump']=kw['bump']*1.5; detail(mn,**kw)
 # ---------- 10. saturated sky gradients (row 4: zenith-to-horizon hue/luma shift, no flat pale sky); clouds from the painted image stay
 def skygrad(mname,zen,hor,mid=None,cloud=(0.80,0.95)):
     m=bpy.data.materials[mname]; nt=m.node_tree; N_=nt.nodes; L_=nt.links
@@ -253,8 +309,9 @@ def scatter(objname,density,seed=3):
     L_.new(rr.outputs[0],ip.inputs['Rotation']); L_.new(rs.outputs[1],ip.inputs['Scale'])
     L_.new(gi.outputs[0],jg.inputs[0]); L_.new(ip.outputs[0],jg.inputs[0]); L_.new(jg.outputs[0],go.inputs[0])
     md.node_group=ng
-for _o in ('Y_snow','W_snow'): scatter(_o,3.0)
-DETAIL2={'snowm':dict(scale=22,amp=0.16,bump=0.8)}
+for _o in ('Y_snow','W_snow'): scatter(_o,6.0)
+for _o in ('T_sq','H_walk','D_deck'): scatter(_o,2.5,seed=9)
+DETAIL2={'snowm':dict(scale=22,amp=0.22,bump=1.0),'fwat':dict(scale=4,amp=0.25,bump=0.8),'watd':dict(scale=9,amp=0.3,bump=0.8),'seam':dict(scale=5,amp=0.3,bump=1.0)}
 for mn,kw in DETAIL2.items():
     m=bpy.data.materials.get(mn); 
     if m: m['nx_detail']=0; detail(mn,**kw)

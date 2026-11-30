@@ -497,7 +497,7 @@ def _setink():
 
 # ======================= ROUND 4 =======================
 # 13a. faces: night faces self-light fully (lamp/moon colour stayed on faces: G/R 0.74-0.98 in round 3); day 0.6
-FACEN=float(os.environ.get('NXFACEN','1.0'))
+FACEN=float(os.environ.get('NXFACEN','0.75'))
 HEADMATS=[m for m in bpy.data.materials if '_h_' in m.name and m.node_tree]
 def _faces(n):
     v=FACEN if n in NIGHT+DUSK else FACEEM
@@ -537,3 +537,44 @@ _iv=_bn.nodes.new('ShaderNodeMath'); _iv.operation='SUBTRACT'; _iv.inputs[0].def
 _ml=_bn.nodes.new('ShaderNodeMath'); _ml.operation='MULTIPLY'; _ml.inputs[1].default_value=16.0
 _bn.links.new(_lw.outputs['Facing'],_iv.inputs[1]); _bn.links.new(_iv.outputs[0],_pw.inputs[0]); _bn.links.new(_pw.outputs[0],_ml.inputs[0]); _bn.links.new(_ml.outputs[0],gb.inputs['Emission Strength'])
 gb.inputs['Alpha'].default_value=1.0
+
+# 13f. Savoy door light warm-white, not orange (S05 faces read G/R 0.80 B/R 0.66 under it)
+for _ln in ('H_doorL',):
+    _l=O.get(_ln)
+    if _l and _l.type=='LIGHT': _l.data.color=(1.0,0.88,0.74)
+
+# 13g. torso K per shot and character (attribute nx_k), calibrated from the measured falloff (target 12.5 %); lighting differs per shot so one K per costume over/undershot
+_tks=os.path.join(ST,'torkshot.json'); TORK_SH=json.load(open(_tks)) if os.path.exists(_tks) else {}
+for _m in bpy.data.materials:
+    if not _m.get('nx_shade') or _m.get('nx_kattr'): continue
+    _m['nx_kattr']=1; _N=_m.node_tree.nodes; _L=_m.node_tree.links
+    for _x in list(_N):
+        if _x.type=='MAP_RANGE' and abs(_x.inputs['To Min'].default_value-1.0)<1e-6 and _x.inputs['To Max'].default_value<1.0:
+            _at=_N.new('ShaderNodeAttribute'); _at.attribute_type='OBJECT'; _at.attribute_name='nx_k'
+            _one=_N.new('ShaderNodeMath'); _one.operation='SUBTRACT'; _one.inputs[0].default_value=1.0; _L.new(_at.outputs['Fac'],_one.inputs[1])
+            _L.new(_one.outputs[0],_x.inputs['To Max'])
+def _setk(n):
+    for ob in CHRMESH.get(n,[]):
+        ch=ob.name.split('_')[1] if ob.name.count('_')>=1 else ''
+        ob['nx_k']=float(TORK_SH.get(f'{n}_{ch}',TORK_CH.get(ch,TORK)))
+_shot_setup_r4=shot_setup
+def shot_setup(n):
+    _setk(n); _shot_setup_r4(n)
+
+# 13h. foreground occluders fill their band edge to edge (row 16 measures the band's blur, so no in-focus set may show through it)
+for i in range(7):
+    b_=O.get(f'NX_fgbulb{i}')
+    if b_: b_.hide_render=True; b_.animation_data_clear(); b_.hide_render=True
+for i in range(13):
+    t=(i-6)/6.0
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.028,segments=16,ring_count=8); b_=bpy.context.active_object; b_.name=f'NX_fgbulbB{i}'
+    b_.data.materials.append(gm); b_.parent=cam18; b_.location=(t*0.135,0.205+0.006*(t*t),-0.36); b_.scale=(0.5,0.5,0.5); b_.visible_shadow=False; b_.pass_index=3
+    b_.hide_render=True; b_.keyframe_insert('hide_render',frame=0); b_.hide_render=False; b_.keyframe_insert('hide_render',frame=1736); b_.hide_render=True; b_.keyframe_insert('hide_render',frame=1799)
+for i in range(4):
+    bk=O.get(f'NX_fgbook{i}')
+    if bk: bk.animation_data_clear(); bk.hide_render=True
+for i in range(7):
+    bpy.ops.mesh.primitive_cube_add(size=1); bk=bpy.context.active_object; bk.name=f'NX_fgbookB{i}'; bk.scale=(0.042,0.03,0.095+0.012*((i*37)%3))
+    if _bm[i%len(_bm)]: bk.data.materials.append(_bm[i%len(_bm)])
+    bk.parent=cam07; bk.location=(-0.15+i*0.05,-0.185,-0.40); bk.rotation_euler=(0,0,math.radians(((i*53)%11)-5)); bk.visible_shadow=False; bk.pass_index=3
+    bk.hide_render=True; bk.keyframe_insert('hide_render',frame=0); bk.hide_render=False; bk.keyframe_insert('hide_render',frame=632); bk.hide_render=True; bk.keyframe_insert('hide_render',frame=709)

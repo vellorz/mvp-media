@@ -17,11 +17,11 @@ for n,(a,b) in SH.items():
     hb=[dict(name=c['name'],box=c['head'],speaking=(SPEAK.get(n)==c['name']),focal=(SPEAK.get(n)==c['name'] or i==0),skin_ref=[0.92,0.86]) for i,c in enumerate(chars)]
     cb=[dict(name=c['name'],box=c['box'],torso=c['torso'] or c['box'],key_side=c['key_side'],hero=(i==0 or SPEAK.get(n)==c['name']),costume_texture=COSTUME.get(c['name'],'pattern'),shading='cylinder') for i,c in enumerate(chars)]
     s=dict(id=n,start=a,end=b,beat=BEAT[n],vignette=VIGC[n],exterior=EXT[n],sky=SKY.get(n),shot=SHOT[n],speaking=bool(SPEAK.get(n)) and bool(chars),faces_in_frame=bool(chars),
-        head_boxes=hb,char_boxes=cb,fg_bokeh=(n in ('S18','S07')),fg_box={'S18':[0.0,0.0,1.0,0.22],'S07':[0.0,0.84,1.0,1.0]}.get(n),focus_box=(chars[0]['head'] if n in ('S18','S07') and chars else None),
+        head_boxes=hb,char_boxes=cb,fg_bokeh=(n in ('S18','S07')),fg_box={'S18':[0.0,0.0,1.0,0.085],'S07':[0.0,0.88,1.0,1.0]}.get(n),focus_box=(chars[0]['head'] if n in ('S18','S07') and chars else None),
         macro=(n in ('S03','S17')),busy_or_dark=(BEAT[n] in ('dark','lit')),pale_rim=(BEAT[n] in ('dark','lit')),
         visible_light_source=(n in ('S02','S05','S14','S17','S18')),shadow='directional',organic=False,still=f'g_{n}_{f:04d}.png',still_frame=f)
     import os as _os
-    _s2=f'/root/ldn/style/out/pc3s2_gr/g_{n}_{f:04d}.png'
+    _s2=f'/root/ldn/style/out/pc4s2_gr/g_{n}_{f:04d}.png'
     if _os.path.exists(_s2): s['still_seed2']=_s2
     scenes.append(s)
 SL=dict(video='london_style1',genre='mixed',tier='hybrid',fps=30,

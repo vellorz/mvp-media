@@ -49,6 +49,31 @@ def facebox(o,cam):
             if c.z>0: xs.append(c.x); ys.append(1-c.y)
     if not xs: return None
     return [round(max(0,min(xs)),3),round(max(0,min(ys)),3),round(min(1,max(xs)),3),round(min(1,max(ys)),3)]
+
+def alphabox_uv(img):
+    k='A'+img.name
+    if k in _FC: return _FC[k]
+    w,h=img.size; px=np.array(img.pixels[:],dtype=np.float32).reshape(h,w,4)
+    ys,xs=np.nonzero(px[...,3]>0.5)
+    r=None if len(xs)<50 else (float(xs.min())/w,float(ys.min())/h,float(xs.max())/w,float(ys.max())/h)
+    _FC[k]=r; return r
+def torsobox(o,cam):
+    m=o.active_material
+    img=next((nd.image for nd in m.node_tree.nodes if nd.type=='TEX_IMAGE' and nd.image),None) if m else None
+    if img is None: return None
+    uv=alphabox_uv(img)
+    if uv is None: return None
+    # torso = the bean body's middle: x central 50 %, y 25-65 % from the top of the opaque body (v measured from the bottom)
+    u0=uv[0]+0.25*(uv[2]-uv[0]); u1=uv[2]-0.25*(uv[2]-uv[0]); vt=uv[3]; vh=uv[3]-uv[1]
+    v1=vt-0.25*vh; v0=vt-0.65*vh
+    vs=[v.co for v in o.data.vertices]; x0=min(v.x for v in vs); x1=max(v.x for v in vs); z0=min(v.z for v in vs); z1=max(v.z for v in vs)
+    oe=o.evaluated_get(dg); xs=[];ys=[]
+    for u in (u0,u1):
+        for vv in (v0,v1):
+            c=world_to_camera_view(sc,cam,oe.matrix_world@Vector((x0+u*(x1-x0),0,z0+vv*(z1-z0))))
+            if c.z>0: xs.append(c.x); ys.append(1-c.y)
+    if not xs: return None
+    return [round(max(0,min(xs)),3),round(max(0,min(ys)),3),round(min(1,max(xs)),3),round(min(1,max(ys)),3)]
 R={}
 for t in a[1:]:
     n,f=t.split(':'); f=int(f); sc.frame_set(f); shot_setup(n); cam=O['cam_'+n]; sc.camera=cam
@@ -61,8 +86,11 @@ for t in a[1:]:
                 hb=facebox(fc[0],cam) if fc else box([x for x in desc if x.name==inst+'_head'],cam)
                 cb=box([x for x in desc if not x.name.startswith(inst+'_fx')],cam)
                 tb=box([x for x in desc if x.name in (inst+'_btop',)],cam)
+                bt=[x for x in desc if x.name in (inst+'_btop',) and vis(x)]
+                tb2=torsobox(bt[0],cam) if bt else None
                 if hb:
                     hw=hb[2]-hb[0]; hh=hb[3]-hb[1]; tb=[round(hb[0]+0.22*hw,3),round(hb[3]+0.25*hh,3),round(hb[2]-0.22*hw,3),round(hb[3]+0.95*hh,3)]
+                if tb2: tb=tb2
                 if hb and cb and hb[2]>hb[0] and 0<hb[0]<1 or (hb and hb[2]>0.02 and hb[0]<0.98):
                     root=O[inst]; wp=root.matrix_world.translation+Vector((0,0,1.2))
                     KEY={'S02':'NX_deck_lantern','S05':'H_doorL','S18':'M_light','S14':'R_lampL'}

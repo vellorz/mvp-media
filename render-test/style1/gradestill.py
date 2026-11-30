@@ -31,6 +31,10 @@ def swatches(x,k=4):
     return [(cen[i].tolist(),int(cnt[i])) for i in np.argsort(-cnt)]
 PREF={}; PARAMS={}
 if os.environ.get('GRADEREF'): PREF=json.load(open(os.environ['GRADEREF']))
+def deliver(x):
+    sig=0.8*x.shape[1]/1080; y=x+0.6*(x-cv2.GaussianBlur(x,(0,0),sig))
+    k=np.ones((3,3),np.uint8); lo=cv2.erode(x,k)-0.03; hi=cv2.dilate(x,k)+0.03
+    return np.clip(np.clip(y,lo,hi),0,1).astype(np.float32)
 def grade(path,shot,f,caption=True):
     raw=np.asarray(Image.open(path).convert('RGB').resize((W,H),Image.LANCZOS),np.float32)/255
     b=G['beat']=BEAT[shot]; G['PROT'][0]=True
@@ -58,7 +62,7 @@ def grade(path,shot,f,caption=True):
     PARAMS[key]=dict(p=[float(x) if not isinstance(x,(list,tuple)) else list(x) for x in best[1]],k=float(k))
     if shot in ('S16','S17','S18'): o=hotcap(o)
     BAND={'dark':(0.12,0.30),'day':(0.40,0.65),'sea':(0.40,0.65),'lit':(0.40,0.65)}[b]
-    for _ in range(8):   # tone clamp into the beat band (414), gamma on luma
+    for _ in range(24):   # tone clamp into the beat band (414), gamma on luma
         m_=float(gray(o).mean())
         if m_>BAND[1]-0.015: o=np.clip(o,0,1)**1.08
         elif m_<BAND[0]+0.015: o=np.clip(o,0,1)**0.92
@@ -69,14 +73,16 @@ def grade(path,shot,f,caption=True):
     # 404/420 highlight spike: the brightest real sources (lamp glass, bulbs, snow glints) reach 0.93-1.0 in their top 2-3 %
     y_=gray(o); q95,q98=np.percentile(y_,95),np.percentile(y_,98)
     if q98<0.95 and q98>q95+1e-3:
-        t=np.clip((y_-q95)/(q98-q95),0,1); t=t*t*(3-2*t); gain=min(1.6,0.945/max(q98,1e-3))
+        t=np.clip((y_-q95)/(q98-q95),0,1); t=t*t*(3-2*t); gain=min(2.2 if b=='lit' else 1.6,0.945/max(q98,1e-3))
         o=np.clip(o*(1+(gain-1)*t)[...,None],0,1)
     # row 23: soft knee so no channel clips (B or R > 250 share <= 8 %), and bright saturated reds capped at S 0.86
     kn=0.90; o=np.where(o>kn, kn+0.075*np.tanh((o-kn)/0.075), o)
     mx=o.max(-1,keepdims=True); mn=o.min(-1,keepdims=True); sat=(mx-mn)/np.maximum(mx,1e-4)
     hd=np.degrees(np.arctan2(np.sqrt(3)*(o[...,1]-o[...,2]),2*o[...,0]-o[...,1]-o[...,2]))%360
-    rm=(((hd<20)|(hd>340))[...,None])&(mx>0.55)&(sat>0.86)
-    o=np.where(rm, mx-(mx-o)*(0.86/np.maximum(sat,1e-4)), o)
+    rm=(((hd<20)|(hd>340))[...,None])&(mx>0.50)&(sat>0.82)
+    o=np.where(rm, mx-(mx-o)*(0.82/np.maximum(sat,1e-4)), o)
+    if b in ('day','lit','sea') and float(np.percentile(gray(o),2))<0.065: o=0.014+o*(1-0.014)   # p2 >= 0.06 in day/lit beats
+    o=deliver(o)   # matching Rick's delivery sharpness (shared step, Stockholm/coordinator Nov 30): one unsharp mask after grade, before captions
     im=Image.fromarray((o*255+0.5).astype(np.uint8)).convert('RGBA'); capinfo=None
     if caption:
         cur=[c for c in CAPS if c[0]<=f<c[2]] or [min(CAPS,key=lambda c:abs(c[0]-f))]

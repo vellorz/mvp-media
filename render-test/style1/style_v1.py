@@ -646,13 +646,13 @@ _kR=_n('CompositorNodeTranslate',name='NX_kR'); L.new(idR.outputs[0],_kR.inputs[
 _rL=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(idL.outputs[0],_rL.inputs[0]); L.new(_kL.outputs[0],_rL.inputs[1])
 _rR=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); L.new(idR.outputs[0],_rR.inputs[0]); L.new(_kR.outputs[0],_rR.inputs[1])
 _rk=_max(_rL.outputs[0],_rR.outputs[0])
-_rkf=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_keyrimfac'); _rkf.inputs[1].default_value=0.75; L.new(_rk,_rkf.inputs[0])
+_rkf=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_keyrimfac'); _rkf.inputs[1].default_value=1.0; L.new(_rk,_rkf.inputs[0])
 _fin2=comp.inputs['Image'].links[0].from_socket
 _rkm=_n('CompositorNodeMixRGB',blend_type='SCREEN',name='NX_keyrim'); L.new(_rkf.outputs[0],_rkm.inputs[0]); L.new(_fin2,_rkm.inputs[1])
 L.new(_rkm.outputs[0],comp.inputs['Image'])
-KEYCOL={**{n:(0.62,0.74,1.0,1) for n in NIGHT},'S05':(1.0,0.80,0.55,1),'S14':(1.0,0.85,0.62,1),'S17':(1.0,0.85,0.62,1),'S18':(1.0,0.85,0.62,1)}
+KEYCOL={**{n:(0.40,0.60,1.0,1) for n in NIGHT},'S05':(1.0,0.80,0.55,1),'S14':(1.0,0.85,0.62,1),'S17':(1.0,0.85,0.62,1),'S18':(1.0,0.85,0.62,1)}
 def _keyrim(n):
-    px=max(1,round(2*sc.render.resolution_x*sc.render.resolution_percentage/100/1080))
+    px=max(1,round(3*sc.render.resolution_x*sc.render.resolution_percentage/100/1080))
     N['NX_kL'].inputs['X'].default_value=px; N['NX_kR'].inputs['X'].default_value=-px
     N['NX_keyrim'].inputs[2].default_value=KEYCOL.get(n,(1.0,0.93,0.78,1))   # day: warm sun
     N['NX_rimfac'].inputs[1].default_value=(0.55 if n=='S05' else 0.30) if n in RIM else 0.0   # row 12: S05 sticker rim must read against the door glow
@@ -691,9 +691,9 @@ def costume_pat(m):
 for ob in bpy.data.objects:
     if ob.type!='MESH' or ob.name.count('_')<2: continue
     ch=ob.name.split('_')[1]
-    if ('_btop' in ob.name or '_blegs' in ob.name): ob['nx_pat']=float(PAT.get(ch,0))
+    if ('_btop' in ob.name or '_blegs' in ob.name or ob.name.endswith('_body')): ob['nx_pat']=float(PAT.get(ch,0))
 for m in bpy.data.materials:
-    if m.node_tree and (m.name.endswith('_btop') or '_blegs' in m.name) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes): costume_pat(m)
+    if m.node_tree and (m.name.endswith(('_btop','_body')) or '_blegs' in m.name) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes): costume_pat(m)
 
 import numpy as np
 # 14f. row 28 limbs: thinner leg tubes (texture legs were 23-33 px incl. ink at 1080; target 12-15) and softer, deeper arm curves
@@ -834,3 +834,64 @@ def _sun6(n):
 _shot_setup_r6a=shot_setup
 def shot_setup(n):
     _shot_setup_r6a(n); _keyrim(n); _props6(n); _sun6(n)
+
+# ======================= ROUND 8 (verifier on round 6) =======================
+# 15a. row 20: year numerals spaced so "1947" never overlaps
+for _o in bpy.data.objects:
+    if _o.name.startswith('NX_yr') and _o.type=='FONT': _o.data.space_character=1.18
+# 15b. row 17: thin 2-3 px borders on the FX cards (were 8-10 px at 1080); spark card sits on the tree lights in S17
+for nm,im_ in (('NX_fx_sawdust','fx_sawdust6_b.png'),('NX_fx_snow','fx_snowburst_b.png'),('NX_fx_steam','fx_steam_b.png')):
+    o_=O.get(nm)
+    if o_: [x for x in o_.data.materials[0].node_tree.nodes if x.type=='TEX_IMAGE'][0].image=bpy.data.images.load(ST+'/'+im_)
+spark.pass_index=3
+# 15c. row 28: drawn pose cards keep their drawn shape (the 12h bend broke crossed arms into floating pieces); only plain arm
+#      cards and the gag arm bend. Plain arm cards also thin to 10-15 px tubes (texture alpha eroded like the legs).
+for ob in bpy.data.objects:
+    md=ob.modifiers.get('NX_bend') if ob.type=='MESH' else None
+    if md and '_pose_' in ob.name and 'point_out' not in ob.name: md.angle=0.0
+_done2=set()
+for m in bpy.data.materials:
+    if not (m.node_tree and m.name.endswith('_arm')): continue
+    for t_ in [x for x in m.node_tree.nodes if x.type=='TEX_IMAGE']:
+        im=t_.image
+        if not im or im.name in _done2: continue
+        _done2.add(im.name); w_,h_=im.size
+        if w_<64: continue
+        px_=np.array(im.pixels[:],dtype=np.float32).reshape(h_,w_,4); a_=px_[...,3]; e_=a_.copy(); er=max(1,round(min(w_,h_)*0.006))
+        for d_ in range(1,er+1):
+            for ax in (0,1): e_=np.minimum(e_,np.minimum(np.roll(a_,d_,ax),np.roll(a_,-d_,ax)))
+        px_[...,3]=e_; im.pixels[:]=px_.ravel(); im.update()
+# 15d. row 14 (429): the window light S14 is lit from (key from screen-left): a mullioned warm patch on the wall and the floor,
+#      lined up with the dresser shadow direction; additive emission, no ink.
+_wm=bpy.data.materials.new('NX_winpatch'); _wm.use_nodes=True; _wn=_wm.node_tree.nodes; _wl=_wm.node_tree.links
+for _x in list(_wn): _wn.remove(_x)
+_wt=_wn.new('ShaderNodeTexImage'); _wt.image=bpy.data.images.load(ST+'/fx_window.png')
+_we=_wn.new('ShaderNodeEmission'); _we.inputs[0].default_value=(1.0,0.80,0.55,1); _we.inputs['Strength'].default_value=0.9
+_wtr=_wn.new('ShaderNodeBsdfTransparent'); _wmx=_wn.new('ShaderNodeMixShader'); _wad=_wn.new('ShaderNodeAddShader'); _wo=_wn.new('ShaderNodeOutputMaterial')
+_wl.new(_wt.outputs['Alpha'],_wmx.inputs[0]); _wl.new(_wtr.outputs[0],_wmx.inputs[1]); _wl.new(_wad.outputs[0],_wmx.inputs[2])
+_wl.new(_wtr.outputs[0],_wad.inputs[0]); _wl.new(_we.outputs[0],_wad.inputs[1]); _wl.new(_wmx.outputs[0],_wo.inputs[0])
+def _patch(name,cam,f,sx,sy,size,skew):
+    sc.frame_set(f); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
+    tr,br,bl,tl=[cam.matrix_world@v for v in cam.data.view_frame(scene=sc)]; o=cam.matrix_world.translation
+    p=bl+(br-bl)*sx+(tl-bl)*sy; d=(p-o).normalized()
+    hit,loc,nrm,_i,_ob,_m=sc.ray_cast(dg,o,d)
+    if not hit: print('NX patch miss',name); return None
+    bpy.ops.mesh.primitive_plane_add(size=size); pl=bpy.context.active_object; pl.name=name; pl.data.materials.append(_wm)
+    pl.location=loc+nrm*0.01; pl.rotation_euler=nrm.to_track_quat('Z','Y').to_euler(); pl.scale=(1.0,skew,1.0)
+    pl.visible_shadow=False; pl.pass_index=3
+    pl.hide_render=True; pl.keyframe_insert('hide_render',frame=0); pl.hide_render=False; pl.keyframe_insert('hide_render',frame=1322); pl.hide_render=True; pl.keyframe_insert('hide_render',frame=1396)
+    return pl
+_S14_PATCHED=[False]
+def _win14(n):
+    if n!='S14' or _S14_PATCHED[0]: return
+    _S14_PATCHED[0]=True; c=O['cam_S14']
+    _patch('NX_win_wall',c,sc.frame_current,0.30,0.86,1.1,1.25); _patch('NX_win_floor',c,sc.frame_current,0.62,0.10,1.3,0.7)
+    bpy.context.view_layer.update()
+def _spark17(n):
+    if n!='S17': return
+    c=O['cam_S17']; tl_=[o for o in bpy.data.objects if o.name.startswith('T_') and o.type=='MESH' and 'tree' in o.name.lower()]
+    d=(tl_[0].matrix_world.translation-c.matrix_world.translation).length if tl_ else 12.0
+    _on_screen(spark,c,sc.frame_current,0.5,0.62,d*0.8); spark.scale=(2.6,2.6,2.6)
+_shot_setup_r7=shot_setup
+def shot_setup(n):
+    _shot_setup_r7(n); _win14(n); _spark17(n)

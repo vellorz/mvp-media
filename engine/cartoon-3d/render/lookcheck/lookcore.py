@@ -312,9 +312,13 @@ def grain_sigma(a):
 
 def seed_noise(a, b):
     """render noise from two renders of the same frame with different Cycles seeds: std(A-B)/sqrt(2) in % of full scale.
-    Set texture is identical in both, so it cancels; only sampling/film grain remains (rows 8 vs 27, Amsterdam Nov 30)."""
+    Set texture is identical in both, so it cancels; only sampling/film grain remains (rows 8 vs 27, Amsterdam Nov 30).
+    Flat patches only (Stockholm Nov 30): edge pixels (Sobel > 60 on A, dilated 5x5) carry anti-aliasing jitter, not grain."""
     ga = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32); gb = cv2.cvtColor(b, cv2.COLOR_RGB2GRAY).astype(np.float32)
-    return float(np.std(ga - gb) / np.sqrt(2) / 255 * 100)
+    sx = cv2.Sobel(ga, cv2.CV_32F, 1, 0); sy = cv2.Sobel(ga, cv2.CV_32F, 0, 1)
+    edge = cv2.dilate((np.hypot(sx, sy) > 60).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    d = (ga - gb)[~edge] if (~edge).sum() > 1000 else (ga - gb).ravel()
+    return float(np.std(d) / np.sqrt(2) / 255 * 100)
 
 def temporal_noise(fr):
     """grain on the moving video: per-pixel frame-to-frame residual where consecutive frames are otherwise static

@@ -1314,9 +1314,9 @@ def _pat2(m,code):
     for x in N_:   # the ink key must see the patterned colour, or pattern lines on near-black cloth are keyed to flat ink
         if x.type=='RGBTOBW' and x.inputs[0].links and x.inputs[0].links[0].from_socket==src_ and x!=bw: L_.new(mx.outputs[2],x.inputs[0])
     m['nx_pat2']=code
-_np=0
+_npat=0
 for m in bpy.data.materials:
     if not (m.node_tree and (m.name.endswith(('_btop','_body')) or '_blegs' in m.name) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes)): continue
     code=PAT2.get(m.name.split('_')[0])
-    if code: _pat2(m,code); _np+=1
-print('NX r14 pattern mats',_np)
+    if code: _pat2(m,code); _npat+=1
+print('NX r14 pattern mats',_npat)

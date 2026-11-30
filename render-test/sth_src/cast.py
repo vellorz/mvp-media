@@ -267,14 +267,14 @@ def body(name,stride=0):
     # legs (thin sticks) + small shoes; stride poses spread the feet, one lifted
     # r8 (Rick clone): legs are one dark noodle line each (6.5 % of head width, no taper), knee bowed outward ~156 deg, small dark stub feet <= 0.12 H
     # r8b (guide v1.3 x.3): one smooth noodle curve per leg (no knee joint), 5.5 % H thick; foot oval ~15 % H wide
-    LW=22   # rule 336a limb width (DC 09eca41)   # r6det (rule 329, Rick legs 6-7.5 % H filled tubes): ink tube 34 px with a trouser fill inside
+    LW=15   # r18 (row 28, fixed 8-40 px measurer: legs read 17-25 px vs Rick 12-15 at a 200 px head): was 22   # rule 336a limb width (DC 09eca41)   # r6det (rule 329, Rick legs 6-7.5 % H filled tubes): ink tube 34 px with a trouser fill inside
     for sx in(-1,1):
         x=400+sx*62; fx=x+sx*20+(sx*60 if stride else 0); lift=(70 if (stride==1 and sx<0) or (stride==2 and sx>0) else 0); fy=1056-lift
         y_0=y1-60; cx_=(x+fx)/2+sx*75; cy_=(y_0+fy)/2   # r16 (verifier row 28: legs dead-straight rods): visible outward noodle bow
         P=[((1-t)**2*x+2*(1-t)*t*cx_+t*t*fx,(1-t)**2*y_0+2*(1-t)*t*cy_+t*t*fy) for t in [i/24 for i in range(25)]]
         P=_LP(P); fy=_my(fy)
         d.line(_S(P),fill=K,width=s(LW),joint='curve')
-        d.line(_S(P),fill=legc,width=s(LW-14),joint='curve')   # r6det: filled tube (trouser colour) inside the ink
+        d.line(_S(P),fill=legc,width=s(LW-9),joint='curve')   # r6det: filled tube (trouser colour) inside the ink
         for p_ in (P[0],P[-1]): d.ellipse([s(p_[0]-LW/2),s(p_[1]-LW/2),s(p_[0]+LW/2),s(p_[1]+LW/2)],fill=K)
         d.ellipse([s(fx-30+sx*16),s(fy-14),s(fx+34+sx*16),s(fy+18)],fill=K)
     # garment base
@@ -570,7 +570,7 @@ def split_body(name,stride=0):
     legs=im.copy(); legs.putalpha(_C.multiply(a,_C.invert(m)))
     # leg tubes redrawn from higher up (same curve as body(), start 120 px above the hem) and laid BEHIND, so a leaning torso never
     # uncovers a cut leg top
-    c=C[name]; legc=dk(tuple(c.get('legs',(40,36,40))),0.8); y1=_sil(kind)[4]; LW=21
+    c=C[name]; legc=dk(tuple(c.get('legs',(40,36,40))),0.8); y1=_sil(kind)[4]; LW=15   # r18 row 28: was 21
     W,H=800*SS,H1*SS; ul=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ul); s_=lambda v:int(v*SS)
     for sx in(-1,1):
         x=400+sx*62; fx=x+sx*20+(sx*60 if stride else 0); lift=(70 if (stride==1 and sx<0) or (stride==2 and sx>0) else 0); fy=1056-lift
@@ -578,7 +578,7 @@ def split_body(name,stride=0):
         P=[((1-t)**2*x+2*(1-t)*t*cx_+t*t*fx,(1-t)**2*y_0+2*(1-t)*t*cy_+t*t*fy) for t in [i/24 for i in range(25)]]
         P=[(x+(P[1][0]-x)*-5*k/5,y_0-60*k/5) for k in range(5,0,-1)]+P   # extend the tube straight up 60 px
         P=_LP(P)
-        d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=legc,width=s_(LW-16),joint='curve')
+        d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=legc,width=s_(LW-10),joint='curve')
     ul=ul.resize((800,H1),Image.LANCZOS); ul.putalpha(_C.multiply(ul.getchannel('A'),m.point(lambda v:255 if v>0 else 0)))
     out=Image.new('RGBA',im.size,(0,0,0,0)); out.alpha_composite(ul); out.alpha_composite(legs)
     return top,out
@@ -652,14 +652,14 @@ def run_legs(name,phase,side=1):
     (near knee up, far foot kicked back), 3 and 4 the same with the legs swapped. side +1 = running toward screen right."""
     from PIL import ImageFilter as _F, ImageChops as _C
     c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=25; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=17; s_=lambda v:int(v*SS)
     W,H=800*SS,H1*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
     fwd,bk=((1,-1) if phase in (1,2) else (-1,1))
     def leg(x,knee,foot,lift_toe,col=None):
         h0=(x,y1-120); cpt=(2*knee[0]-(h0[0]+foot[0])/2,2*knee[1]-(h0[1]+foot[1])/2)   # one noodle curve through the knee (Rick legs bend, no joint)
         P=[((1-t)**2*h0[0]+2*(1-t)*t*cpt[0]+t*t*foot[0],(1-t)**2*h0[1]+2*(1-t)*t*cpt[1]+t*t*foot[1]) for t in [i/28 for i in range(29)]]
         P=_LP(P)
-        d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col or legc,width=s_(LW-16),joint='curve')
+        d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col or legc,width=s_(LW-10),joint='curve')
         for p_ in (P[0],P[-1]): d.ellipse([s_(p_[0]-LW/2),s_(p_[1]-LW/2),s_(p_[0]+LW/2),s_(p_[1]+LW/2)],fill=K)
         fx,fy=foot; fy=_my(fy); d.ellipse([s_(fx-30+side*16),s_(fy-14-lift_toe),s_(fx+34+side*16),s_(fy+18-lift_toe)],fill=K)
     # the leg on the far side of the body is drawn first and a shade darker, so phases 3/4 read as the other leg (front-on cards)
@@ -758,7 +758,7 @@ def turn_top(name,theta):
 def turned_legs(name,kind,side=1):
     """legs card for a turned body: kind 'turn' (both feet point to `side`) or 'back' (feet seen from behind)"""
     c=C[name]; k_=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(k_)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=25; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=17; s_=lambda v:int(v*SS)
     im=Image.new('RGBA',(800*SS,H1*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
     for sx in (-1,1):
         x=400+sx*(44 if kind=='turn' else 56); fx=x+(side*14 if kind=='turn' else sx*8); fy=1056
@@ -766,7 +766,7 @@ def turned_legs(name,kind,side=1):
         P=[((1-t)**2*x+2*(1-t)*t*cx_+t*t*fx,(1-t)**2*y_0+2*(1-t)*t*cy_+t*t*fy) for t in [i/24 for i in range(25)]]
         col=dk(legc,0.7) if (kind=='turn' and sx==-side) else legc   # far leg a shade darker
         P=_LP(P); fy=_my(fy)
-        d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col,width=s_(LW-16),joint='curve')
+        d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col,width=s_(LW-10),joint='curve')
         for p_ in (P[0],P[-1]): d.ellipse([s_(p_[0]-LW/2),s_(p_[1]-LW/2),s_(p_[0]+LW/2),s_(p_[1]+LW/2)],fill=K)
         if kind=='turn': d.ellipse([s_(fx-24+side*30),s_(fy-14),s_(fx+40+side*30),s_(fy+18)],fill=K)   # foot pointing to the side
         else: d.ellipse([s_(fx-26),s_(fy-12),s_(fx+26),s_(fy+16)],fill=K)                             # heel seen from behind
@@ -808,13 +808,13 @@ def walk_legs(name,phase,side=1):
     2 passing (support leg straight under the hip, swing foot lifted 60 px and passing), 3/4 the same with the legs swapped.
     side +1 = walking toward screen right. No airborne drawing: one foot is always on row 1056."""
     c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=25; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=17; s_=lambda v:int(v*SS)
     W,H=800*SS,H1*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
     def leg(x,knee,foot,lift_toe,col=None,heel=False):
         h0=(x,y1-120); cpt=(2*knee[0]-(h0[0]+foot[0])/2,2*knee[1]-(h0[1]+foot[1])/2)
         P=[((1-t)**2*h0[0]+2*(1-t)*t*cpt[0]+t*t*foot[0],(1-t)**2*h0[1]+2*(1-t)*t*cpt[1]+t*t*foot[1]) for t in [i/28 for i in range(29)]]
         P=_LP(P)
-        d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col or legc,width=s_(LW-16),joint='curve')
+        d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col or legc,width=s_(LW-10),joint='curve')
         for p_ in (P[0],P[-1]): d.ellipse([s_(p_[0]-LW/2),s_(p_[1]-LW/2),s_(p_[0]+LW/2),s_(p_[1]+LW/2)],fill=K)
         fx,fy=foot; fy=_my(fy); d.ellipse([s_(fx-30+side*16),s_(fy-14-lift_toe),s_(fx+34+side*16),s_(fy+18-lift_toe)],fill=K)
     farleg=('near' if phase in (3,4) else 'far')
@@ -844,7 +844,7 @@ def walk2_legs(name,style,i,view='R'):
     'F' = walking toward the camera (front body; knees bend outward, feet lift; feet never below row 1056). Leg A (light) and leg B (a shade darker, drawn first)
     are half a cycle apart; one foot is always on row 1056 (each leg is in stance for half the cycle)."""
     W_=WALK_STYLES[style]; c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=25; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=17; s_=lambda v:int(v*SS)
     im=Image.new('RGBA',(800*SS,H1*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
     side=-1 if view=='L' else 1; hy=y1-120; L0=1056-hy; Lc=L0*1.01
     def foot_at(p):
@@ -867,7 +867,7 @@ def walk2_legs(name,style,i,view='R'):
         S0,F0=(hx,hy),(fx_,fy); A_=lerp(Kn,S0,0.30); B_=lerp(Kn,F0,0.30)
         P=[lerp(S0,A_,k/12) for k in range(13)]+[((1-t)**2*A_[0]+2*(1-t)*t*Kn[0]+t*t*B_[0],(1-t)**2*A_[1]+2*(1-t)*t*Kn[1]+t*t*B_[1]) for t in [k/16 for k in range(1,17)]]+[lerp(B_,F0,k/12) for k in range(1,13)]
         P=_LP(P); fy=_my(fy)
-        d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col,width=s_(LW-16),joint='curve')
+        d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col,width=s_(LW-10),joint='curve')
         for p_ in (P[0],P[-1]): d.ellipse([s_(p_[0]-LW/2),s_(p_[1]-LW/2),s_(p_[0]+LW/2),s_(p_[1]+LW/2)],fill=K)
         if view=='F': d.ellipse([s_(fx_-28),s_(fy-14-toe),s_(fx_+28),s_(fy+16-toe)],fill=K)
         else: d.ellipse([s_(fx_-30+side*16),s_(fy-14-toe),s_(fx_+34+side*16),s_(fy+18-toe)],fill=K)

@@ -106,7 +106,7 @@ def chair(n, c, rot=0.0):
     box(n + '_back', (c[0], c[1] + 0.21, 0.78), (0.46, 0.05, 0.6), W_, bv=0.01)
 # ======================= world + the outdoor suns (interiors are closed boxes, so the sun never enters them) =======================
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; BG = w.node_tree.nodes['Background']
-BG.inputs['Color'].default_value = (*lin((160, 196, 226)), 1); BG.inputs['Strength'].default_value = 0.9
+BG.inputs['Color'].default_value = (*lin((160, 196, 226)), 1); BG.inputs['Strength'].default_value = 0.55   # r18 (row 13): less sky fill so the sun's cast shadows read (shadow/lit ~0.45, was ~0.6)
 # r9 (matrix row 4): the sky the CAMERA sees is a zenith-to-horizon gradient (deep blue -> pale blue -> warm horizon); lighting keeps the flat colour above
 _wn = w.node_tree.nodes; _wl = w.node_tree.links; _tc = _wn.new('ShaderNodeTexCoord'); _sx = _wn.new('ShaderNodeSeparateXYZ'); _wl.new(_tc.outputs['Generated'], _sx.inputs[0])
 _cr = _wn.new('ShaderNodeValToRGB'); _sxw = _wn.new('ShaderNodeSeparateXYZ'); _wl.new(_tc.outputs['Window'], _sxw.inputs[0]); _wl.new(_sxw.outputs['Y'], _cr.inputs['Fac']); _e = _cr.color_ramp.elements   # r13: screen-space (Generated Z was constant for the world)
@@ -119,7 +119,7 @@ bpy.ops.object.light_add(type='SUN', rotation=(math.radians(40), 0, math.radians
 SUNQ.data.angle = math.radians(1.5); SUNQ.data.color = (1.0, 0.94, 0.84)
 bpy.ops.object.light_add(type='SUN', rotation=(math.radians(45), 0, math.radians(-110))); SUNX = bpy.context.object; SUNX.name = 'sunX'   # r3: winter sun 32 deg up from the side [INFERRED: real Stockholm Dec sun ~7 deg, but at 14 deg r2 the shadows hid behind the characters]
 SUNX.data.angle = math.radians(1.2); SUNX.data.color = (1.0, 0.82, 0.62)
-for f_, eq, ex in ((0, 4.4, 0.0), (1720, 0.0, 3.6)):   # switch inside S16 (closed Paris club); neither outdoor set is on screen there
+for f_, eq, ex in ((0, 6.0, 0.0), (1720, 0.0, 4.9)):   # r18: stronger suns with the lower sky fill (same mean exposure)   # switch inside S16 (closed Paris club); neither outdoor set is on screen there
     SUNQ.data.energy = eq; SUNX.data.energy = ex
     SUNQ.data.keyframe_insert('energy', frame=f_); SUNX.data.keyframe_insert('energy', frame=f_)
 for o_ in (SUNQ, SUNX):
@@ -327,7 +327,7 @@ path(s, [(312, (PX + 0.7, -3.1, 1.75), (PX + 0.15, 0.8, 1.25)), (460, (PX + 0.55
 light(s, T_P)
 # ---- S05 (454-560) street, sunny: the helper squares up ("one job: make that dream come true"): low push-in, sleeves up ----
 s = 'S05'; r = S(s)
-hel5 = char_on('S05_helper', 'helper', s, (QX + 0.3, 1.2, 0.02), r, 'determined', arms=('arm', 'arm_will'))
+hel5 = char_on('S05_helper', 'helper', s, (QX - 0.25, 1.2, 0.02), r, 'determined', arms=('arm', 'arm_will'))
 faces(hel5, [(454, 'determined'), (500, 'proud'), (536, 'determined')]); COMBOS += [(hel5, 478, 'victory_up', -1, 'determined'), (hel5, 520, 'tilt_talk', 1, 'proud')]
 turn(hel5, 460, 'determined', 0, 1)
 path(s, [(454, (QX - 1.6, -3.6, 0.7), (QX + 0.3, 1.2, 1.45)), (510, (QX - 0.4, -2.6, 0.8), (QX + 0.3, 1.2, 1.45)), (560, (QX + 0.2, -2.1, 0.9), (QX + 0.3, 1.2, 1.4))])

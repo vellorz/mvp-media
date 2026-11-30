@@ -147,7 +147,7 @@ fac=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_rimfac'); fac.inputs[1
 mix=_n('CompositorNodeMixRGB',blend_type='SCREEN'); L.new(fac.outputs[0],mix.inputs[0]); L.new(inkmix.outputs[0],mix.inputs[1]); mix.inputs[2].default_value=(0.96,0.94,0.91,1)
 L.new(mix.outputs[0],comp.inputs['Image'])
 INKD=float(os.environ.get('NXINKD','12'))
-RINGD=float(os.environ.get('NXRING','2.5'))   # px at 1080   # shadow-side extra ink in px at 1080
+RINGD=float(os.environ.get('NXRING','2.0'))   # px at 1080   # shadow-side extra ink in px at 1080
 def set_keys(n,cam):
     from bpy_extras.object_utils import world_to_camera_view as w2c
     KEY={'S02':'NX_deck_lantern','S05':'H_doorL','S18':'M_light','S14':'R_lampL','S01':'NX_deck_lantern','S03':'NX_deck_lantern','S04':'NX_deck_lantern'}
@@ -283,7 +283,7 @@ def skygrad(mname,zen,hor,mid=None,cloud=(0.80,0.95)):
     cm=N_.new('ShaderNodeMapRange'); cm.inputs['From Min'].default_value=cloud[0]; cm.inputs['From Max'].default_value=cloud[1]; L_.new(bw.outputs[0],cm.inputs['Value'])
     mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; L_.new(cm.outputs[0],mx.inputs[0]); L_.new(rp.outputs[0],mx.inputs[6]); L_.new(img.outputs['Color'],mx.inputs[7])
     for k in ('Base Color','Emission Color'): L_.new(mx.outputs[2],b.inputs[k])
-skygrad('sky_snow',zen=(0.06,0.20,0.62),hor=(0.62,0.74,0.92),mid=(0.25,0.45,0.82))
+skygrad('sky_snow',zen=(0.06,0.20,0.62),hor=(0.74,0.76,0.84),mid=(0.25,0.45,0.82))
 skygrad('sky_sea',zen=(0.05,0.22,0.66),hor=(0.66,0.80,0.95),mid=(0.22,0.48,0.86))
 skygrad('sky_dusk',zen=(0.08,0.05,0.26),hor=(0.98,0.52,0.34),mid=(0.45,0.20,0.48))
 # ---------- 11. set clutter (row 8, 399/413): scattered stones, twigs and grass tufts poking through the snow (geometry nodes), stronger snow crust
@@ -327,7 +327,7 @@ for mn,kw in DETAIL2.items():
     m=bpy.data.materials.get(mn); 
     if m: m['nx_detail']=0; detail(mn,**kw)
 # ======================= ROUND 3 (owner Nov 30: iterate to all 27 rows) =======================
-import numpy as _np
+import numpy as _np, json
 from bpy_extras.object_utils import world_to_camera_view as _w2c
 # 12a. row 4: sky gradients follow frame height (zenith at the top of every frame, also in tilted-up crane shots like S13)
 for _mn in ('sky_snow','sky_sea','sky_dusk'):
@@ -374,6 +374,7 @@ def _setink():
 # 12e. row 21: heads 15-30 % W in medium shots, 35-75 % in face close-ups: camera dollies forward along its own axis (constant per shot)
 SHOTSIZE={'S01':'medium','S02':'medium','S05':'medium','S06':'medium','S11':'medium','S16':'medium','S18':'medium','S07':'close'}
 HEADT={'medium':float(os.environ.get('NXHEADM','0.21')),'close':0.42}
+HEADT_SHOT={'S18':0.16}   # payoff: the poster stays fully in frame
 FOCAL={'S01':'cmdo','S02':'cmdo','S05':'offB','S06':'offA','S07':'offB','S11':'kidA','S16':'visM','S18':'vendor'}
 _FUV={}
 def _faceuv(img):
@@ -407,7 +408,7 @@ def dolly(n):
     if n not in SHOTSIZE: return None
     w,hp=_headw(n,FOCAL[n],cam)
     if not w: return None
-    k=min(3.2,max(1.0,HEADT[SHOTSIZE[n]]/w))
+    k=min(3.2,max(1.0,HEADT_SHOT.get(n,HEADT[SHOTSIZE[n]])/w))
     # move along the ray to the centroid of the visible heads: the group stays where it is in frame and spreads around it (a pure forward move pushed edge heads out of frame)
     col=bpy.data.collections.get('CHR_'+n); pts=[]
     for x in col.all_objects:
@@ -420,14 +421,15 @@ def dolly(n):
     if tg: tg.delta_location=cam.delta_location   # Track To target moves with the camera, so the aim (and the group's place in frame) holds
     vl.update()
     # focal head near a frame edge (S07, S18 framings): re-aim part of the way toward it
-    if tg:
+    if tg and n in ('S07','S18'):
+        lo_=0.28 if n=='S07' else 0.17
         for _ in range(6):
             hx=_w2c(sc,cam,hp).x
-            if 0.28<=hx<=0.72: break
+            if lo_<=hx<=1-lo_: break
             tg.delta_location=tg.delta_location+(hp-tg.matrix_world.translation)*0.25; vl.update()
     return round(k,2)
 # 12f. row 15: real highlight spikes: hot lamp glass, bulbs and searchlight cores
-for _mn,_v in (('lampglass',14.0),('mbulb',18.0),('blkbulb',10.0),('doorglowH',3.0),('shade',3.0)):
+for _mn,_v in (('lampglass',14.0),('mbulb',18.0),('blkbulb',10.0),('doorglowH',1.4),('shade',3.0)):
     _m=bpy.data.materials.get(_mn)
     if _m:
         for _b in _m.node_tree.nodes:
@@ -442,8 +444,8 @@ bpy.ops.mesh.primitive_uv_sphere_add(radius=0.09,segments=16,ring_count=8,locati
 # 12g. row 16: S18 bulbs nearer the lens and wider aperture (occluder blur 6-14 px), S07 over-the-shoulder close-up through blurred spy novels
 for i in range(7):
     b_=O.get(f'NX_fgbulb{i}')
-    if b_: t=(i-3)/3.0; b_.location=(t*0.17,(0.20-0.09*(1-t*t))*0.5,-0.36); b_.scale=(0.55,0.55,0.55)
-cam18.data.dof.aperture_fstop=1.0
+    if b_: t=(i-3)/3.0; b_.location=(t*0.21,0.205-0.035*(1-t*t),-0.36); b_.scale=(0.42,0.42,0.42)
+cam18.data.dof.aperture_fstop=1.6
 cam07=O['cam_S07']; _bm=[bpy.data.materials.get('book1')]+[bpy.data.materials.get(f'S07_bookfade{i}') for i in range(3)]
 for i,(dx,dy,rz) in enumerate(((-0.11,-0.14,8),(-0.03,-0.155,-4),(0.06,-0.15,5),(0.13,-0.165,-9))):
     bpy.ops.mesh.primitive_cube_add(size=1); bk=bpy.context.active_object; bk.name=f'NX_fgbook{i}'; bk.scale=(0.06,0.02,0.09)
@@ -451,7 +453,7 @@ for i,(dx,dy,rz) in enumerate(((-0.11,-0.14,8),(-0.03,-0.155,-4),(0.06,-0.15,5),
     bk.parent=cam07; bk.location=(dx*1.4,dy*1.15,-0.40); bk.rotation_euler=(0,0,math.radians(rz)); bk.visible_shadow=False
     bk.hide_render=True; bk.keyframe_insert('hide_render',frame=0); bk.hide_render=False; bk.keyframe_insert('hide_render',frame=632); bk.hide_render=True; bk.keyframe_insert('hide_render',frame=709)
     NOL.objects.link(bk)
-cam07.data.dof.use_dof=True; cam07.data.dof.focus_object=O['S07_offB']; cam07.data.dof.aperture_fstop=2.8; cam07.data.dof.aperture_blades=7
+cam07.data.dof.use_dof=True; cam07.data.dof.focus_object=O['S07_offB']; cam07.data.dof.aperture_fstop=1.4; cam07.data.dof.aperture_blades=7
 # wire round-3 steps into shot_setup
 _shot_setup_r2=shot_setup
 def shot_setup(n):
@@ -492,3 +494,46 @@ L.new(_smix.outputs[0],inkmix.inputs[1])   # set lines go under the character in
 def _setink():
     px=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
     N['NX_setdil'].distance=max(0,round(SETINK/2*px-1)); N['NX_setcm'].distance=max(2,round(6*px))
+
+# ======================= ROUND 4 =======================
+# 13a. faces: night faces self-light fully (lamp/moon colour stayed on faces: G/R 0.74-0.98 in round 3); day 0.6
+FACEN=float(os.environ.get('NXFACEN','1.0'))
+HEADMATS=[m for m in bpy.data.materials if '_h_' in m.name and m.node_tree]
+def _faces(n):
+    v=FACEN if n in NIGHT+DUSK else FACEEM
+    for m in HEADMATS:
+        for b in m.node_tree.nodes:
+            if b.type=='BSDF_PRINCIPLED': b.inputs['Emission Strength'].default_value=v
+# 13b. per-character torso falloff (row 10 measured 0-47 % with one K): K per costume, calibrated from round 3 (target 12.5 %)
+TORK_CH=json.loads(os.environ.get('NXTORKCH','{}')) if os.environ.get('NXTORKCH') else {}
+_tk=os.path.join(ST,'tork.json')
+if os.path.exists(_tk): TORK_CH.update(json.load(open(_tk)))
+for _m in bpy.data.materials:
+    if _m.get('nx_shade'):
+        ch=_m.name.split('_')[0]
+        if ch in TORK_CH:
+            for _x in _m.node_tree.nodes:
+                if _x.type=='MAP_RANGE' and abs(_x.inputs['To Min'].default_value-1.0)<1e-6 and _x.inputs['To Max'].default_value<1.0: _x.inputs['To Max'].default_value=1.0-TORK_CH[ch]
+# 13c. set-ink density per shot (Rick hybrid coverage 0.62-8.56 %): busy lit interiors thinner, the S17 tree close-up gets more
+SETTHR={'S14':0.6,'S18':0.7,'S17':0.15}
+# 13d. fine micro-texture on every set material (row 8 detail: dark and lamp-lit scenes read 160-400 vs 600)
+MICRO=float(os.environ.get('NXMICRO','0.16'))
+for _m in list(bpy.data.materials):
+    if not _m.node_tree or _m.get('nx_micro') or '_h_' in _m.name or _m.name.startswith(('sky','NX_','fx_','shadow','beam','snowflake')): continue
+    if any(_m.name.startswith(c) for c in ('cmdo','dock','off','kid','vis','mayor','lordm','vendor')): continue
+    if not any(x.type=='BSDF_PRINCIPLED' for x in _m.node_tree.nodes): continue
+    _m['nx_micro']=1; _m['nx_detail']=0
+    try: detail(_m.name,scale=70.0,amp=MICRO,bump=0.35)
+    except Exception as e: print('NX_MICRO_SKIP',_m.name,e)
+_shot_setup_r3=shot_setup
+def shot_setup(n):
+    _faces(n); _shot_setup_r3(n)
+    N['NX_setthr'].inputs[1].default_value=SETTHR.get(n,float(os.environ.get('NXSETTHR','0.35')))
+
+# 13e. soft bokeh: bulbs glow brightest at the centre and fade to the rim, so the defocused discs read as soft blur (6-14 px), not hard-edged coins
+_bn=gm.node_tree; _lw=_bn.nodes.new('ShaderNodeLayerWeight'); _lw.inputs['Blend'].default_value=0.5
+_pw=_bn.nodes.new('ShaderNodeMath'); _pw.operation='POWER'; _pw.inputs[1].default_value=2.5
+_iv=_bn.nodes.new('ShaderNodeMath'); _iv.operation='SUBTRACT'; _iv.inputs[0].default_value=1.0
+_ml=_bn.nodes.new('ShaderNodeMath'); _ml.operation='MULTIPLY'; _ml.inputs[1].default_value=16.0
+_bn.links.new(_lw.outputs['Facing'],_iv.inputs[1]); _bn.links.new(_iv.outputs[0],_pw.inputs[0]); _bn.links.new(_pw.outputs[0],_ml.inputs[0]); _bn.links.new(_ml.outputs[0],gb.inputs['Emission Strength'])
+gb.inputs['Alpha'].default_value=1.0

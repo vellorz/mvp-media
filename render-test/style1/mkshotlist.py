@@ -40,5 +40,6 @@ SL=dict(video='london_style1',genre='mixed',tier='hybrid',fps=30,
  opener_transient_f=1,hook=dict(type='shock',speed=0,t=0.6),
  transitions=[dict(type='portal',at=800,len=8,peak=300),dict(type='whip',at=1150,len=11,peak=60),dict(type='dive',at=1665,len=8,peak=250)]+[dict(type='cut',at=x,len=1,peak=0) for x in (906,1056,1248,1322,1395,1480,1735,1790)],
  holds=[dict(start=1430,end=1488,reason='data')],edit_mode='escalation',new_archetype='number portal: camera flies through the 0 of a 4 m tall year numeral',
+ limbs=dict(noodle='arm cards bend 30 deg (no elbow), legs 12-15 px via ink ring',mitten_hands='round mittens, zero fingers (cast)',smear='planned in the build: 2 f ghost smear on the saw stroke 1012-1013, noodle stretch 1606-1609, cheer arms 1104-1105'),
  number_beats=[dict(text='1947',prop=True),dict(text='21 m',prop=True),dict(text='6 PM',prop=True)],state_changes_per_s=0.62)
 json.dump(SL,open('/root/ldn/style/out/pc/shotlist.json','w'),indent=1); print('ok',len(scenes))

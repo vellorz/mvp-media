@@ -29,13 +29,18 @@ def swatches(x,k=4):
     z=x[::6,::6].reshape(-1,3).astype(np.float32); crit=(cv2.TERM_CRITERIA_EPS+cv2.TERM_CRITERIA_MAX_ITER,20,0.5)
     _,lab,cen=cv2.kmeans(z,k,None,crit,3,cv2.KMEANS_PP_CENTERS); cnt=np.bincount(lab.ravel(),minlength=k)
     return [(cen[i].tolist(),int(cnt[i])) for i in np.argsort(-cnt)]
+PREF={}; PARAMS={}
+if os.environ.get('GRADEREF'): PREF=json.load(open(os.environ['GRADEREF']))
 def grade(path,shot,f,caption=True):
     raw=np.asarray(Image.open(path).convert('RGB').resize((W,H),Image.LANCZOS),np.float32)/255
     b=G['beat']=BEAT[shot]; G['PROT'][0]=True
-    best=solve([raw[::8,::8]],TINT[shot],LT[b],VK[b],1.8 if b!='day' else 2.0)
+    key=f'{shot}_{f}'
+    if key in PREF: best=(0,tuple(PREF[key]['p']))
+    else: best=solve([raw[::8,::8]],TINT[shot],LT[b],VK[b],1.8 if b!='day' else 2.0)
     o0=finish(apply(raw,best[1])); o0=floor_(o0)
     lo_,hi_=VCLASS[b]; tgt=(lo_+hi_)/2; a_,b_=0.0,0.98
-    if vratio(o0)<=tgt and lo_<0.9: k=0.0
+    if key in PREF: k=PREF[key]['k']
+    elif vratio(o0)<=tgt and lo_<0.9: k=0.0
     elif vratio(o0)<lo_:   # r3: open class below 0.95 (S12 sea): lift the corners (negative vignette)
         a_,b_=-0.8,0.0
         for _ in range(16):
@@ -49,7 +54,8 @@ def grade(path,shot,f,caption=True):
             if vratio(vig(o0,k))>tgt: a_=k
             else: b_=k
         k=(a_+b_)/2
-    G['VKUSED']=round(k,3); o=vig(o0,k)
+    G['VKUSED']=k; o=vig(o0,k)
+    PARAMS[key]=dict(p=[float(x) if not isinstance(x,(list,tuple)) else list(x) for x in best[1]],k=float(k))
     if shot in ('S16','S17','S18'): o=hotcap(o)
     BAND={'dark':(0.12,0.30),'day':(0.40,0.65),'sea':(0.40,0.65),'lit':(0.40,0.65)}[b]
     for _ in range(8):   # tone clamp into the beat band (414), gamma on luma
@@ -63,8 +69,14 @@ def grade(path,shot,f,caption=True):
     # 404/420 highlight spike: the brightest real sources (lamp glass, bulbs, snow glints) reach 0.93-1.0 in their top 2-3 %
     y_=gray(o); q95,q98=np.percentile(y_,95),np.percentile(y_,98)
     if q98<0.95 and q98>q95+1e-3:
-        t=np.clip((y_-q95)/(q98-q95),0,1); t=t*t*(3-2*t); gain=min(1.6,0.955/max(q98,1e-3))
+        t=np.clip((y_-q95)/(q98-q95),0,1); t=t*t*(3-2*t); gain=min(1.6,0.945/max(q98,1e-3))
         o=np.clip(o*(1+(gain-1)*t)[...,None],0,1)
+    # row 23: soft knee so no channel clips (B or R > 250 share <= 8 %), and bright saturated reds capped at S 0.86
+    kn=0.90; o=np.where(o>kn, kn+0.075*np.tanh((o-kn)/0.075), o)
+    mx=o.max(-1,keepdims=True); mn=o.min(-1,keepdims=True); sat=(mx-mn)/np.maximum(mx,1e-4)
+    hd=np.degrees(np.arctan2(np.sqrt(3)*(o[...,1]-o[...,2]),2*o[...,0]-o[...,1]-o[...,2]))%360
+    rm=(((hd<20)|(hd>340))[...,None])&(mx>0.55)&(sat>0.86)
+    o=np.where(rm, mx-(mx-o)*(0.86/np.maximum(sat,1e-4)), o)
     im=Image.fromarray((o*255+0.5).astype(np.uint8)).convert('RGBA'); capinfo=None
     if caption:
         cur=[c for c in CAPS if c[0]<=f<c[2]] or [min(CAPS,key=lambda c:abs(c[0]-f))]
@@ -108,4 +120,4 @@ if __name__=='__main__':
         img,best,cap,nocap=grade(p,shot,f)
         Image.fromarray((img*255+0.5).astype(np.uint8)).save(f'{outd}/g_{shot}_{f:04d}.png')
         m=measure(nocap,shot); m['caption']=cap; m['grade']=dict(gamma=round(float(best[1][2]),2),satk=round(float(best[1][3]),2)); R[f'{shot}_{f}']=m; print(shot,f,json.dumps(m),flush=True)
-    json.dump(R,open(outd+'/measure.json','w'),indent=1)
+    json.dump(R,open(outd+'/measure.json','w'),indent=1); json.dump(PARAMS,open(outd+'/params.json','w'))

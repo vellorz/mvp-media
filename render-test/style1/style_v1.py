@@ -709,7 +709,8 @@ for m in bpy.data.materials:
         a_=px_[...,3]; legs=np.zeros_like(a_,dtype=bool)
         # legs: rows below the torso, i.e. the lower 62 % of the card (image rows are bottom-up in Blender)
         y1=int(h_*0.62)
-        er=max(1,round(w_*float(os.environ.get('NXLEGER','0.013'))))   # r12: corrected measurer (8-40 px runs) read legs 19-26 px vs 12-15: deeper erosion
+        _lf={'offB':1.3,'visW':1.5,'kidA':1.6,'kidB':1.3,'vendor':1.4}.get(m.name.split('_')[0],1.0)   # r14: per-cast factor from the round-13 leg measurements
+        er=max(1,round(w_*float(os.environ.get('NXLEGER','0.013'))*_lf))   # r12: corrected measurer (8-40 px runs) read legs 19-26 px vs 12-15: deeper erosion
         sub=a_[:y1].copy()
         # r8: close knee gaps first (S01 walk card showed a floating lower leg): vertical dilate then erode, 1.5 % of height
         cg=max(2,round(h_*0.015)); dl=sub.copy()
@@ -1203,7 +1204,7 @@ for nm in ('S16_visW_arm1_arm_pose_point_out','S16_visW_arm1_arm_pose_point_out_
     for fc in list(act.fcurves):
         if fc.data_path=='scale': act.fcurves.remove(fc)
     s0=a_.scale.copy(); s0.x=1.0 if abs(s0.x-2.2)<1e-3 else s0.x
-    for f_,k_ in ((1610,1.0),(1617,1.6),(1621,2.2),(1650,2.2),(1662,1.0)):
+    for f_,k_ in ((1610,1.0),(1617,1.6),(1621,2.2),(1660,2.2),(1670,1.0)):   # r14: gag beat 1610-1672 (row 18 needs 60-120 f)
         a_.scale=(k_,1.0,1.0+(k_-1)*0.15); a_.keyframe_insert('scale',frame=f_)
     bd=a_.modifiers.get('NX_bend')
     if bd and bd.origin: bd.origin.location=(0.21,0,0); bd.angle=math.radians(45)
@@ -1224,3 +1225,42 @@ for g in _GH:
     if g.name.startswith('W_saw_ghost'):
         k_=int(g.name[-1]); g.delta_location=(-0.16*k_,0,0)
 print('NX r13 ghosts',[g.name for g in _GH])
+# 22d round 14 rows 18/28: drawn single-limb pose cards (up, dip, fling, palm, wave, walk swings) were left at 0 deg after
+#     round 8, so most on-screen arms stayed straight rods. They now bend 40 deg about the midpoint of the drawn arm, along the
+#     arm's own long axis (origin empty per card). Crossed arms, hands-on-belly and claps keep their drawn shape.
+_BENDP=('up','dip','fling','palm','wave_a','wave_b','wabrf','wabrn','wanmf','wanmn','wanmt')
+import re as _re
+def _armbox(ob):
+    for m in ob.data.materials:
+        if not (m and m.node_tree): continue
+        for t in [x for x in m.node_tree.nodes if x.type=='TEX_IMAGE']:
+            im=t.image; w,h=im.size
+            if w<64: continue
+            a=np.array(im.pixels[:],dtype=np.float32).reshape(h,w,4)[...,3]; ys,xs=np.where(a>0.5)
+            if len(xs): return xs.min()/w,xs.max()/w,ys.min()/h,ys.max()/h
+    return None
+_nb=0
+for ob in [o for o in bpy.data.objects if o.type=='MESH' and o.modifiers.get('NX_bend') and '_arm_pose_' in o.name]:
+    mm=_re.search(r'_arm_pose_([a-z_]+?)(\d*)(_m)?(_L)?$',ob.name)
+    if not mm or mm.group(1) not in _BENDP: continue
+    bx=_armbox(ob)
+    if not bx: continue
+    x0,x1,y0,y1=bx; vs=[v.co for v in ob.data.vertices]
+    X0,X1=min(v.x for v in vs),max(v.x for v in vs); Z0,Z1=min(v.z for v in vs),max(v.z for v in vs)
+    cx=X0+(X1-X0)*(x0+x1)/2; cz=Z0+(Z1-Z0)*(y0+y1)/2
+    em=bpy.data.objects.new(ob.name+'_bendax',None); ob.users_collection[0].objects.link(em); em.parent=ob
+    if (x1-x0)>(y1-y0)*1.2: em.location=(cx,0,0); em.rotation_euler=(0,math.radians(90),0)
+    else: em.location=(0,0,cz)
+    bd=ob.modifiers['NX_bend']; bd.origin=em
+    sgn=1 if ('arm1' in ob.name or '_L' in ob.name) else -1
+    bd.angle=math.radians(40)*sgn; _nb+=1
+print('NX r14 pose bends',_nb)
+# 22e the stretched gag arm read near-straight at 45 deg once stretched 2.2x: 75 deg about the arm midpoint.
+for nm in ('S16_visW_arm1_arm_pose_point_out','S16_visW_arm1_arm_pose_point_out_m'):
+    a_=O.get(nm); bd=a_.modifiers.get('NX_bend') if a_ else None
+    if bd: bd.angle=math.radians(75)
+# 22f the saw ghosts trailed along world X, which is near the S10 camera's depth axis: trail along the camera's right axis.
+_cr=(O['cam_S10'].matrix_world.to_3x3()@Vector((1,0,0))); _cr.z=0; _cr.normalize()
+for g in _GH:
+    if g.name.startswith('W_saw_ghost'):
+        k_=int(g.name[-1]); g.delta_location=tuple(-_cr*0.16*k_)

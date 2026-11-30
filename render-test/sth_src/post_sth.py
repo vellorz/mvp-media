@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SRC,OUT=sys.argv[1],sys.argv[2]; K=float(sys.argv[3]) if len(sys.argv)>3 else 1.0
 W,H=int(1440*K),int(2560*K); END=1941
 SH={'S01': (0, 88), 'S02': (82, 170), 'S03': (164, 318), 'S04': (312, 460), 'S05': (454, 560), 'S06': (556, 646), 'S07': (640, 776),
-    'S08': (770, 904), 'S09': (900, 982), 'S10': (978, 1092), 'S11': (1080, 1208), 'S12': (1204, 1294), 'S13': (1288, 1400),
+    'S08': (770, 904), 'S09': (900, 982), 'S10': (978, 1088), 'S11': (1080, 1208), 'S12': (1204, 1294), 'S13': (1288, 1400),
     'S14': (1394, 1566), 'S15': (1560, 1668), 'S16': (1662, 1776), 'S17': (1770, END)}   # = scene_sth.py SH (overlaps are dissolves)
 # palette per time/mood (rule 187): warm lamp-lit 1890s parlour/talks room/Paris club, warm lab, bright day street, golden prize hall, cool winter Stockholm with low sun
 LAMP=(1.06,1.0,0.9); DAY=(1.03,1.0,0.95); GOLD=(1.06,1.0,0.9); MAP=(1.04,1.0,0.93); SNOW=(0.99,1.0,1.03)
@@ -30,6 +30,19 @@ def hifloor(x,target=0.88,gmax=1.28):
     if p>=target: return x
     g=min(gmax,target/max(p,1e-3)); z=x*g; k=0.9
     return np.where(z>k,k+(z-k)/(1+(z-k)/0.1),z).astype(np.float32)
+def hispike(x,target=0.95,t0=0.55):
+    """sth r5 (matrix row 15): lift only the highlights so p98 reaches a real spike; mids and darks below t0 untouched (no tone shift)"""
+    Y=gray(x[::6,::6]); p=float(np.percentile(Y,98))
+    if p>=target or p<=t0+0.05: return x
+    Yf=gray(x)[...,None]; w=np.clip((Yf-t0)/(p-t0),0,None)**1.5
+    return np.clip(x*(1+w*(target/p-1)),0,1).astype(np.float32)
+SHARP=(0.8,0.6)   # sth r5 (coordinator Nov 30 03:37Z, matrix row 8): ONE output unsharp mask matching Rick's delivery sharpness (Rick R13 t15 lap1080 2132 -> 364 after a 0.7 px blur); on top of the inked set textures, never instead
+def deliver(x,clamp=True,tol=0.03):
+    h,w=x.shape[:2]; s=SHARP[0]*w/1080.0
+    y=x+SHARP[1]*(x-cv2.GaussianBlur(x,(0,0),s))
+    if clamp:   # no halos: never past the local 3x3 min/max, ink lines and skin edges get no visible rings
+        k=np.ones((3,3),np.uint8); y=np.minimum(np.maximum(y,cv2.erode(x,k)-tol),cv2.dilate(x,k)+tol)   # 3 % overshoot max: no visible ring
+    return np.clip(y,0,1).astype(np.float32)
 def vratio(x):  # verifier metric: 4 corner patches (15%W x 10%H) / centre patch (40%W x 30%H)
     h,w=x.shape[:2]; Y=gray(x); cw,ch=int(w*0.15),int(h*0.10)
     c=np.mean([Y[:ch,:cw].mean(),Y[:ch,-cw:].mean(),Y[-ch:,:cw].mean(),Y[-ch:,-cw:].mean()])
@@ -129,7 +142,7 @@ for _ in range(30):
     f=font(fs); bb=f.getbbox('H'); ch=bb[3]-bb[1]
     if abs(ch-CAP)<1: break
     fs=int(round(fs*CAP/ch))
-FNT=font(fs); BASE=int(0.717*H); STROKE=max(1,int(round(7*K))); SHX,SHY=int(round(4*K)),int(round(5*K))
+FNT=font(fs); BASE=int(0.717*H); STROKE=max(1,int(round(8*K))); SHX,SHY=int(round(4*K)),int(round(5*K))
 WORDS=[[x['w'],x['s'],x['e']] if isinstance(x,dict) else x for x in json.load(open('/root/cc/vo/vo_final.words.json'))]
 def fixwords(W_):
     """caption text follows vo_text.txt token for token (218 = 218 ASR words, checked): digits (1901, 10th), quote marks, colons"""
@@ -185,10 +198,16 @@ def tear(A,B,t):
         paper=(d<fr)&valid; inkm=(d>=fr)&(d<fr+ink)&valid
         o=np.where(valid[...,None],piece,o); o=np.where(paper[...,None],np.array([0.97,0.95,0.90],np.float32),o); o=np.where(inkm[...,None],INKC,o)
     return o
-def cap_layer(txt):
+SCRIM=0.30   # sth r6 (matrix row 24, rule 434d): 30 % dark scrim behind the caption when the plate under it is bright
+def plate_bright(img):
+    y0,y1=int(0.665*H),int(0.735*H); return float(gray(img[y0:y1:4,int(0.05*W):int(0.95*W):4]).mean())>0.40
+def cap_layer(txt,scrim=False):
     l,t,r,b=FNT.getbbox(txt,anchor='ls',stroke_width=STROKE); w=r-l
     lay=Image.new('RGBA',(W,H),(0,0,0,0)); sh=Image.new('RGBA',(W,H),(0,0,0,0))
-    x=(W-w)//2-l; ImageDraw.Draw(sh).text((x+SHX,BASE+SHY),txt,font=FNT,fill=(0,0,0,150),anchor='ls',stroke_width=STROKE,stroke_fill=(0,0,0,150))
+    x=(W-w)//2-l
+    if scrim:
+        pd=int(22*K); ImageDraw.Draw(lay).rounded_rectangle([x+l-pd,BASE+t-pd,x+r+pd,BASE+b+pd],radius=int(18*K),fill=(20,10,24,int(255*SCRIM)))
+    ImageDraw.Draw(sh).text((x+SHX,BASE+SHY),txt,font=FNT,fill=(0,0,0,150),anchor='ls',stroke_width=STROKE,stroke_fill=(0,0,0,150))
     sh=sh.filter(ImageFilter.GaussianBlur(2*K)); lay.alpha_composite(sh)
     ImageDraw.Draw(lay).text((x,BASE),txt,font=FNT,fill=(255,255,255,255),anchor='ls',stroke_width=STROKE,stroke_fill=(0,0,0,255))
     return lay,w/W
@@ -211,11 +230,11 @@ if __name__=='__main__':
             fr=rd.next()
             if i in idx: smp.append(fr[::8,::8])
         b=solve(smp,TINT[n],LT[n],VIG[n])
-        if n in INTR:
-            lo_,hi_=0.0,0.9
+        if True:   # r5 (matrix row 5): every shot calibrated, interiors pool 0.38, exteriors daylight 0.80
+            lo_,hi_=0.0,0.9; VT=0.38 if n in INTR else 0.80
             for _ in range(14):
                 k=(lo_+hi_)/2; r=np.mean([vratio(vig(apply(q,b[1]),k)) for q in smp])
-                if r>0.38: lo_=k
+                if r>VT: lo_=k
                 else: hi_=k
             VIG[n]=round((lo_+hi_)/2,3); b=solve(smp,TINT[n],LT[n],VIG[n])
         P[n]=b[1]; rep[n]=dict(mean=b[2],sat=b[3],p2=b[4],p98=b[5],gamma=round(float(b[1][2]),2),satk=round(float(b[1][3]),2),vig=VIG[n],vratio=round(float(np.mean([vratio(vig(apply(q,b[1]),VIG[n])) for q in smp])),3)); print('GRADE',n,rep[n],flush=True)
@@ -246,7 +265,7 @@ if __name__=='__main__':
                 q=apply(raw,PAYP); q=np.clip(q+0.7*(q-cv2.GaussianBlur(q,(0,0),1.4*K)),0,1);   # round 4: poster read soft (38 % of file sharpness): gentle unsharp on the payoff
                 t=min(1.0,(f-PAY0+1)/(PAY1-PAY0+1)); t=t*t*(3-2*t); o=o*(1-t)+q*t
             if n in HIFLOOR: o=hifloor(o)   # r7 (rule 274): bright ending and S11 highlights (p98 >= 0.86 before the poster's true colours go on)
-            else: o=hifloor(o,0.95,1.15)   # sth r4b (matrix row 15: real p98 spikes 0.93-1.0 on every scene)
+            else: o=hispike(hifloor(o,0.95,1.15))   # sth r4b (matrix row 15: real p98 spikes 0.93-1.0 on every scene)
             if n=='S17' and str(f) in PQ: o=truepost(o,PQ[str(f)])   # r5 (rule 196, round-4 E5 note): the shop file's true colours on the projected poster quad
             frames[n]=floor_(vig(bloom(floor_(o),BLOOM),VIG[n]))   # sth r4b (matrix row 2: the vignette crushed corners to ~#050000): chromatic plum floor re-applied after the vignette
             if n=='S17': frames[n]=hotcap(frames[n])
@@ -257,10 +276,11 @@ if __name__=='__main__':
             if e0==s0: img=frames[B]   # bcn: a one-frame overlap is a HARD CUT (172, 300, 420, 540, 656, 815, 985, 1125, 1268, 1330, 1500), not a 50 % mix frame
             elif (A,B)==TEAR: img=tear(frames[A],frames[B],(f-s0+1)/(e0-s0+2))
             else: t=(f-s0+1)/(e0-s0+2); w_=t*t*(3-2*t); img=frames[A]*(1-w_)+frames[B]*w_
-        im=Image.fromarray((img*255+0.5).astype(np.uint8)).convert('RGBA')
+        im=Image.fromarray((deliver(img)*255+0.5).astype(np.uint8)).convert('RGBA')
         cur=[c for c in CAPS if c[0]<=f<c[2]]
         if cur:
-            if capkey!=cur[0][1]: capimg,wd=cap_layer(cur[0][1]); capkey=cur[0][1]; widths.append(wd)
+            sb=plate_bright(img)
+            if capkey!=(cur[0][1],sb): capimg,wd=cap_layer(cur[0][1],sb); capkey=(cur[0][1],sb); widths.append(wd)
             im.alpha_composite(capimg)
         if TESTF: im.convert('RGB').save(f'{OUT}_f{f}.png'); continue
         enc.stdin.write(np.asarray(im.convert('RGB')).tobytes())

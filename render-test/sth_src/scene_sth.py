@@ -121,7 +121,7 @@ T_SUNQ = DS.sun_target(SUNQ); T_SUNX = DS.sun_target(SUNX)
 WOOD = flat('wood', lin((150, 104, 66)), 0.8); DWOOD = flat('dwood', lin((104, 70, 46)), 0.8)
 # ======================= SET P: family parlour (x=0), window with blinds on the right; key = warm spot through the blinds (rule 429) =======================
 PX = 0
-room(PX, 7.0, 7.0, 3.2, surf('wp_parlour', 'wp_parlour', (3, 3)), surf('wood_sth', 'wood_sth', (2, 2)), win=('R', 0.4, 2.0, 0.9, 2.5))
+room(PX, 7.0, 7.0, 3.2, surf('wp_parlour', 'wp_parlour', (2, 2)), surf('wood_sth', 'wood_sth', (1.4, 1.4)), win=('R', 0.4, 2.0, 0.9, 2.5))
 KEY_P = spot_at('P_key', (PX + 4.6, 0.4, 2.6), (PX + 0.3, 0.6, 0.4), 2600, angle=60)
 plight('P_fill', (PX - 1.0, -2.6, 2.6), 160, (0.92, 0.9, 1.0), 3.5, 'AREA', shadow=False).rotation_euler = (math.radians(70), 0, math.radians(200))
 table('P_table', (PX, 1.2), 2.2, 1.1)
@@ -174,7 +174,7 @@ for i, x in enumerate([-10, -4, 4, 10]): building(f'Q_n{i}', QX + x, -13.0, 6.0,
 sky_q = card('Q_sky', (QX, 40, 14), 140, 50, 'sky_paris', emit=1.0); sky_q.visible_shadow = False; sky_q['fly'] = 1
 # ======================= SET T: talks room (x=300): long table, hanging lamp (the visible key), calendar wall =======================
 TX = 300
-room(TX, 8.0, 7.0, 3.4, surf('wp_talks', 'wp_talks', (3, 3)), surf('wood_dark', 'wood_dark', (2, 2)), win=None)
+room(TX, 8.0, 7.0, 3.4, surf('wp_talks', 'wp_talks', (2, 2)), surf('wood_dark', 'wood_dark', (2, 2)), win=None)
 table('T_table', (TX, 0.9), 3.6, 1.2)
 cyl('T_lampcord', (TX, 0.9, 2.95), 0.01, 0.9, flat('cord', lin((30, 26, 24)), 0.8), v=6)
 cyl('T_lampshade', (TX, 0.9, 2.45), 0.32, 0.22, flat('tshade', lin((60, 110, 80)), 0.5), v=24, r2=0.12)
@@ -189,7 +189,7 @@ for k, x in enumerate((-1.2, -0.4, 0.4, 1.2)): box(f'T_papers{k}', (TX + x, 0.75
 T_T = DS.lamp_target(KEY_T, 'SHT_T')
 # ======================= SET H: prize hall (x=400): stage, five pedestals with medals + plaques, banner, chandeliers (key = big chandelier) =======================
 HX = 400
-room(HX, 12.0, 10.0, 6.0, surf('wp_hall', 'wp_hall', (4, 3)), surf('wood_sth', 'wood_sth', (3, 3)), win=None, ceil_col=(230, 214, 180))
+room(HX, 12.0, 10.0, 6.0, surf('wp_hall', 'wp_hall', (2.7, 2)), surf('wood_sth', 'wood_sth', (2, 2)), win=None, ceil_col=(230, 214, 180))
 STAGEM = flat('stage', lin((130, 40, 50)), 0.08); STAGEM.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.5   # r4 REFLECTIVE HERO SURFACE (404/420, matrix row 15): lacquered red stage, roughness 0.08
 box('H_stage', (HX, 2.6, 0.3), (9.0, 3.6, 0.6), STAGEM, bv=0.03)
 BANNER = card('H_banner', (HX, 4.86, 3.9), 5.2, 1.3, 'banner1901', emit=0.45, ink=True)
@@ -214,7 +214,7 @@ plight('M_key', (MX + 1.5, -1.5, 4.0), 900, (1.0, 0.9, 0.75), 0.4)
 w_m = card('M_wall', (MX, 6, 2), 20, 10, 'wp_club', emit=0.15)
 # ======================= SET C: Paris club 1895 (x=600): panelled room, window with blinds (key), writing table, sign =======================
 CX = 600
-room(CX, 7.0, 6.5, 3.4, surf('wp_club', 'wp_club', (3, 3)), surf('wood_dark', 'wood_dark', (2, 2)), win=('R', 0.2, 1.8, 0.9, 2.6))
+room(CX, 7.0, 6.5, 3.4, surf('wp_club', 'wp_club', (2, 2)), surf('wood_dark', 'wood_dark', (2, 2)), win=('R', 0.2, 1.8, 0.9, 2.6))
 KEY_C = spot_at('C_key', (CX + 4.6, 0.2, 2.7), (CX + 0.2, 0.6, 0.3), 2400, angle=60)
 plight('C_fill', (CX - 1.0, -2.4, 2.6), 150, (0.92, 0.9, 1.0), 3.5, 'AREA', shadow=False).rotation_euler = (math.radians(70), 0, math.radians(200))
 card('C_sign', (CX - 0.1, 3.13, 2.75), 1.9, 0.36, 'sign_club', emit=0.45, ink=True)
@@ -283,8 +283,10 @@ au2 = char_on('S02_aunt', 'aunt', s, (PX - 1.7, 2.3, 0), r, 'smug'); ne2 = char_
 st1 = char_on('S02_strA', 'guestM', s, (PX - 3.0, -0.9, 0), r, 'surprise'); st2 = char_on('S02_strB', 'guestW', s, (PX - 3.05, -0.3, 0), r, 'open_smile')
 faces(law2, [(82, 'neutral'), (110, 'stern'), (140, 'sigh')]); faces(au2, [(82, 'smug'), (128, 'shock')]); faces(ne2, [(82, 'smug_grin'), (132, 'stunned')])
 faces(st1, [(82, 'surprise'), (140, 'happy')]); faces(st2, [(82, 'open_smile'), (146, 'grin')])
-COMBOS += [(au2, 120, 'startle_recoil', 1, 'shock'), (ne2, 126, 'double_take', 1, 'stunned'), (st1, 136, 'wave_hello', 1, 'happy')]
+COMBOS += [(ne2, 126, 'double_take', 1, 'stunned'), (st1, 136, 'wave_hello', 1, 'happy')]
 look(au2, 82, 'smug', 1); look(st2, 82, 'open_smile', 1)
+import gags as G
+G.noodle(au2, 108, 168, peak=1.85, deg=52)   # r6 (rule 430/438): the aunt hears the will - rubber arms thrown up, flailing 2 s, snap back (gag 2 of 2 with the S09 rage face)
 path(s, [(82, (PX + 1.4, -2.6, 1.8), (PX - 0.6, 1.5, 1.2)), (170, (PX + 0.9, -2.9, 1.9), (PX - 1.2, 1.4, 1.15))])
 light(s, T_P)
 # ---- S03 (164-318) lab flashback: the old inventor alone (one empty frame), hands the red folder to his young helper ----
@@ -535,6 +537,45 @@ FL = plight('S12_flash', (PED[4] - 0.2, 1.0, 1.6), 0.0, (1.0, 0.95, 0.85), 0.4)
 for f_, e_ in ((1239, 0.0), (1241, 400.0), (1250, 60.0), (1256, 0.0)): FL.data.energy = e_; FL.data.keyframe_insert('energy', frame=f_)
 FL.visible_camera = False
 print('RELIGHTS ambient lights', len(HAMB))
+# ---- r6 ghost smear (rule 438, matrix row 28): when an arm swaps to a new pose drawing, the outgoing drawing lingers 2 f as a fading ghost (0.45, 0.2) ----
+GMAT = {}
+def ghost_mat(m, a):
+    k = (m.name, a)
+    if k in GMAT: return GMAT[k]
+    g = m.copy(); g.name = f'ghost{int(a*100)}_' + m.name; N = g.node_tree.nodes; Lk = g.node_tree.links
+    out = N['Material Output']; src = out.inputs['Surface'].links[0].from_socket
+    tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = a
+    Lk.new(tr.outputs[0], mx.inputs[1]); Lk.new(src, mx.inputs[2]); Lk.new(mx.outputs[0], out.inputs['Surface'])
+    GMAT[k] = g; return g
+def _shown(o):
+    ad = o.animation_data
+    fc = ad and ad.action and next((c for c in ad.action.fcurves if c.data_path == 'hide_render'), None)
+    if not fc: return None
+    return sorted((int(round(k.co[0])), k.co[1] < 0.5) for k in fc.keyframe_points)
+SMEAR = []
+for ch_ in ALL:
+    for sx_ in (-1, 1):
+        A_ = ch_['A'][sx_]; ons = {}
+        for key_, o_ in A_['cards'].items():
+            for f_, on_ in (_shown(o_) or []):
+                if on_ and f_ >= 0: ons.setdefault(f_, []).append((key_, o_))
+        for f_ in sorted(ons):
+            for key_, o_ in ons[f_]:
+                if not key_.startswith('arm_pose_') or key_.endswith(('_m', '_o')): continue   # ghost only on a real pose landing
+                prev = None
+                for k2, o2 in A_['cards'].items():
+                    if o2 is o_: continue
+                    sh = _shown(o2) or []
+                    st = [on for (fr, on) in sh if fr <= f_ - 1]
+                    if st and st[-1] and any(fr == f_ - 1 or fr == f_ for (fr, on) in sh if not on): prev = o2
+                if prev is None: continue
+                for i_, a_ in enumerate((0.45, 0.2)):
+                    g_ = prev.copy(); g_.data = prev.data; g_.animation_data_clear(); g_.name = f'ghost_{prev.name}_{f_}_{i_}'
+                    for c_ in prev.users_collection: c_.objects.link(g_)
+                    g_.parent = prev.parent; g_.matrix_parent_inverse = prev.matrix_parent_inverse.copy()
+                    g_.data = prev.data.copy(); g_.data.materials.clear(); g_.data.materials.append(ghost_mat(prev.active_material, a_))
+                    g_.visible_shadow = False; L.vis(g_, [(f_ + i_, f_ + i_)]); SMEAR.append(f_)
+SMEAR = sorted(set(SMEAR)); sc['smear_frames'] = json.dumps(SMEAR); json.dump(SMEAR, open('/root/cc/smear.json', 'w')); print('SMEAR ghosts on', len(SMEAR), 'frames', SMEAR[:12])
 # ---- r4 pale sticker rim (rule 433, Antigravity recipe 1.2): character matte -> dilate 3 px (2.25 px @1080) -> minus matte -> screen #f5f0e8 at 0.24 ----
 insts = [a_['inst'] for a_ in ALL]; npi = 0
 for c_ in bpy.data.collections:
@@ -542,16 +583,39 @@ for c_ in bpy.data.collections:
     for o_ in c_.all_objects:
         if o_.type == 'MESH' and not o_.get('chr_shw') and any(o_.name.startswith(i_ + '_') or o_.name == i_ for i_ in insts): o_.pass_index = 7; npi += 1
 bpy.context.view_layer.use_pass_object_index = True
-sc.use_nodes = True; nt_ = sc.node_tree; nt_.nodes.clear()
-rl = nt_.nodes.new('CompositorNodeRLayers'); rl.scene = sc; rl.layer = bpy.context.view_layer.name; print('RL_OUT', sc.render.engine, [o_.name for o_ in rl.outputs][:16]); idm = nt_.nodes.new('CompositorNodeIDMask'); idm.index = 7; idm.use_antialiasing = True
-dl = nt_.nodes.new('CompositorNodeDilateErode'); dl.mode = 'DISTANCE'; dl.distance = 3
-sb = nt_.nodes.new('CompositorNodeMath'); sb.operation = 'SUBTRACT'; sb.use_clamp = True
-mu = nt_.nodes.new('CompositorNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 0.24
-mx = nt_.nodes.new('CompositorNodeMixRGB'); mx.blend_type = 'SCREEN'; mx.inputs[2].default_value = (0.913, 0.871, 0.807, 1.0)   # #f5f0e8 in linear
-co_ = nt_.nodes.new('CompositorNodeComposite')
-lk = nt_.links.new
-lk(next(o_ for o_ in rl.outputs if o_.name in ('IndexOB', 'Object Index')), idm.inputs[0]); lk(idm.outputs[0], dl.inputs[0]); lk(dl.outputs[0], sb.inputs[0]); lk(idm.outputs[0], sb.inputs[1])
-lk(sb.outputs[0], mu.inputs[0]); lk(mu.outputs[0], mx.inputs[0]); lk(rl.outputs['Image'], mx.inputs[1]); lk(mx.outputs[0], co_.inputs['Image'])
+sc.use_nodes = True; nt_ = sc.node_tree; nt_.nodes.clear(); N_ = nt_.nodes.new; lk = nt_.links.new
+# r4d (434f contour by light + 433 rim): silhouette ink ring LIT px wide, pushed SHIFT px further on the shadow side (Translate X = shadow sign),
+# then the pale #f5f0e8 wrap 3 px outside the ink at 0.24 screen. px at 100 % (1440 wide); render scripts scale by resolution % and set the sign per shot.
+rl = N_('CompositorNodeRLayers'); rl.scene = sc; rl.layer = bpy.context.view_layer.name
+idm = N_('CompositorNodeIDMask'); idm.index = 7; idm.use_antialiasing = True
+dl1 = N_('CompositorNodeDilateErode'); dl1.name = 'ink_dil'; dl1.mode = 'DISTANCE'; dl1.distance = 4
+tr = N_('CompositorNodeTranslate'); tr.name = 'ink_tr'; tr.inputs['X'].default_value = 10
+mxm = N_('CompositorNodeMath'); mxm.operation = 'MAXIMUM'
+ring = N_('CompositorNodeMath'); ring.operation = 'SUBTRACT'; ring.use_clamp = True
+inkc = N_('CompositorNodeMixRGB'); inkc.blend_type = 'MIX'; inkc.inputs[2].default_value = (0.027, 0.011, 0.036, 1.0)   # plum ink (46,28,54) linear
+dl2 = N_('CompositorNodeDilateErode'); dl2.name = 'rim_dil'; dl2.mode = 'DISTANCE'; dl2.distance = 3
+rsb = N_('CompositorNodeMath'); rsb.operation = 'SUBTRACT'; rsb.use_clamp = True
+mu = N_('CompositorNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 0.24
+mx = N_('CompositorNodeMixRGB'); mx.blend_type = 'SCREEN'; mx.inputs[2].default_value = (0.913, 0.871, 0.807, 1.0)   # #f5f0e8 linear
+co_ = N_('CompositorNodeComposite')
+lk(next(o_ for o_ in rl.outputs if o_.name in ('IndexOB', 'Object Index')), idm.inputs[0]); lk(idm.outputs[0], dl1.inputs[0])
+lk(dl1.outputs[0], tr.inputs['Image']); lk(dl1.outputs[0], mxm.inputs[0]); lk(tr.outputs[0], mxm.inputs[1])
+lk(mxm.outputs[0], ring.inputs[0]); lk(idm.outputs[0], ring.inputs[1])
+lk(ring.outputs[0], inkc.inputs[0]); lk(rl.outputs['Image'], inkc.inputs[1])
+lk(mxm.outputs[0], dl2.inputs[0]); lk(dl2.outputs[0], rsb.inputs[0]); lk(mxm.outputs[0], rsb.inputs[1]); lk(rsb.outputs[0], mu.inputs[0])
+lk(mu.outputs[0], mx.inputs[0]); lk(inkc.outputs[0], mx.inputs[1]); lk(mx.outputs[0], co_.inputs['Image'])
+from bpy_extras.object_utils import world_to_camera_view as _w2c
+ROOMK = {'S01': 'P', 'S02': 'P', 'S04': 'P', 'S06': 'P', 'S13': 'P', 'S03': 'O', 'S08': 'T', 'S09': 'T', 'S10': 'T', 'S11': 'H', 'S12': 'H', 'S14': 'H', 'S16': 'C', 'S15': 'M'}
+INKSIDE = {}
+for n_, (a_, b_) in SH.items():
+    sc.frame_set((a_ + b_) // 2); cm_ = bpy.data.objects['cam_' + n_]; tg_ = bpy.data.objects['tgt_' + n_].matrix_world.translation.copy()
+    if n_ in ('S05', 'S07', 'S17'):
+        su_ = bpy.data.objects['sunQ' if n_ != 'S17' else 'sunX']; kp_ = tg_ - (su_.matrix_world.to_quaternion() @ Vector((0, 0, -1))) * 50
+    else:
+        k_ = bpy.data.objects.get(ROOMK.get(n_, 'P') + '_key'); kp_ = k_.matrix_world.translation if k_ else tg_ + Vector((3, 0, 3))
+    p1 = _w2c(sc, cm_, kp_); p0 = _w2c(sc, cm_, tg_); left = (p1.x < p0.x) if p1.z > 0 else (p1.x > p0.x)
+    INKSIDE[n_] = 1 if left else -1   # +1: key on the left, shadow side right
+sc['inkside'] = json.dumps(INKSIDE); sc['inkpx'] = json.dumps({'ink_dil': 4, 'ink_tr': 10, 'rim_dil': 3}); print('INKSIDE', INKSIDE)
 sc.render.use_compositing = True
 print('STICKER_RIM objects', npi)
 L.render_setup(100, 8)

@@ -3,13 +3,15 @@ import json, sys
 sys.argv += []
 exec(open('/root/cc/src/post_sth.py').read().split("def s18zoom")[0].replace("SRC,OUT=sys.argv[1],sys.argv[2]","SRC,OUT='/x','/x.mp4'"), g:={})
 SH=g['SH']; CAPS=g['CAPS']
-B=json.load(open('/root/cc/boxes.json')); STILL={k.split('_')[0]:(k,int(k.split('_')[1])) for k in B}
+SCRJ=json.load(open('/root/cc/scrim.json')) if __import__('os').path.exists('/root/cc/scrim.json') else {}
+SM=json.load(open('/root/cc/smear.json')) if __import__('os').path.exists('/root/cc/smear.json') else []
+B=json.load(open('/root/cc/boxes.json')); STILL={k.split('_')[0]:(k,int(k.split('_')[1])) for k in B if not k.endswith('_fg')}
 HERO={'helper':'tweed jacket weave','inventor':'corduroy ribs','aunt':'plaid coat','niece':'quilt stitching','lawyer':'tweed weave','kidS':'knit cable','womanS':'knit cable'}
 ANN={  # beat, vignette, exterior, sky, shot, speaking, busy, light source visible, macro, fg_bokeh, organic
  'S01':('lit','pool',False,None,'close',False,False,True,True,False),
- 'S02':('lit','pool',False,None,'medium',False,True,True,False,False),
+ 'S02':('lit','pool',False,None,'wide',False,True,True,False,False),
  'S03':('lit','pool',False,None,'medium',False,False,True,False,False),
- 'S04':('lit','pool',False,None,'medium',True,True,True,False,False),
+ 'S04':('lit','pool',False,None,'wide',True,True,True,False,False),
  'S05':('day','daylight',True,'SKY','medium',False,False,False,False,False),
  'S06':('lit','pool',False,None,'medium',False,True,True,False,False),
  'S07':('day','daylight',True,'SKY','wide',False,False,False,False,False),
@@ -34,13 +36,14 @@ for n,(a,b) in SH.items():
         hb.append(dict(name=c['name'],box=c['head'],speaking=bool(spk and c['name']=='aunt'),focal=c is big,skin_ref=[0.92,0.86]))
         cb.append(dict(name=c['name'],box=c['box'],torso=c['torso'],key_side=c['key_side'],hero=c['name'] in HERO,costume_texture=HERO.get(c['name'],''),shading='cylinder'))
     s=dict(id=n,start=a,end=b,beat=be,vignette=vg,exterior=ex,sky=(SKY.get(n) if sky=='SKY' else None),shot=shot,speaking=spk,head_boxes=hb,char_boxes=cb,
-           fg_bokeh=fgb,fg_box=([0.0,0.35,0.16,1.0] if fgb else None),focus_box=([0.3,0.37,0.48,0.49] if fgb else None),macro=mac,busy_or_dark=busy,pale_rim=True,
-           visible_light_source=vis,shadow='directional',organic=False,still=f'{key}.png',still_frame=fr)
+           fg_bokeh=fgb,fg_box=(B.get(key+'_fg') if fgb else None),focus_box=(big['head'] if (fgb and big) else None),macro=mac,busy_or_dark=busy,pale_rim=True,
+           visible_light_source=vis,shadow='directional',organic=False,still=f'{key}.png',still_frame=fr,faces_in_frame=bool(hb))
+    if __import__('os').path.exists(f'/root/cc/style_r5s2_g/{key}.png'): s['still_seed2']=f'/root/cc/style_r5s2_g/{key}.png'
     scenes.append(s)
 caps=[]
 for n,(a,b) in SH.items():
     key,fr=STILL[n]; c=[c for c in CAPS if c[0]<=fr<c[2]] or [min(CAPS,key=lambda c:abs(c[0]-fr))]
-    caps.append(dict(start=fr,end=fr+1,text=c[0][1],box=[0.05,0.665,0.95,0.735],stroke_px=5,scrim=0.0))
+    caps.append(dict(start=fr,end=fr+1,text=c[0][1],box=[0.05,0.665,0.95,0.735],stroke_px=6,scrim=(0.30 if SCRJ.get(key) else 0.0)))
 tr=[]
 L=list(SH.items())
 for (n0,(a0,b0)),(n1,(a1,b1)) in zip(L,L[1:]):
@@ -53,7 +56,10 @@ shot=dict(video='stockholm',genre='daylight',tier='heavy',fps=30,
  scenes=scenes,
  relights=[dict(name='POP flash (S12)',start=1240,end=1256),dict(name='hall lights up on prize day (S14)',start=1404,end=1430)],
  fx_cards=[dict(name='fuse spark',start=2,end=22,border_px=3),dict(name='second fizz',start=30,end=50,border_px=3),dict(name='steam puffs over the rage face',start=920,end=938,border_px=3),dict(name='POP puff',start=1240,end=1252,border_px=3)],
- gags=[dict(name='aunt rage-red face (hue swap)',start=918,end=980)],
+ gags=[dict(name='aunt rubber noodle arms thrown up (S02, gags.noodle)',start=108,end=168),dict(name='aunt rage-red face (hue swap)',start=918,end=980)],
+ limbs=dict(noodle='every arm and leg is one curved tube, no elbow or knee joint (cast.py noodle(), rule 438 widths LW 36/41, AW 60)',
+            mitten_hands='round mitten, no fingers or thumb (cast.py mitt())',
+            smear=('ghost smear: outgoing arm drawing lingers 2 f at 0.45/0.2 on every pose landing, frames '+','.join(map(str,SM[:20]))) if SM else ''),
  reflective_surface=dict(name='lacquered red prize-hall stage',roughness=0.08,scene='S14'),
  roughness_range=[0.08,0.2],
  captions=caps,

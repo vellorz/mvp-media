@@ -246,7 +246,7 @@ def _shade411(im,gm,c,y0,w0,w1,y1):
     cols=np.nonzero(g.any(0))[0]
     if len(cols)==0: return im
     xl,xr=cols[0],cols[-1]; u=(np.arange(W)-(xl+xr)/2)/max(1,(xr-xl)/2)   # -1 left (shadow) .. +1 right (lit)
-    f=1.0-0.12*np.clip((1-u)/2,0,1)**1.3   # 12 % falloff across the body
+    f=1.0-0.24*np.clip((1-u)/2,0,1)   # sth r6 (matrix row 10): linear cylinder falloff; the central 50 % torso patch spans ~12 % (was 0.12^1.3: ~6 %)
     A[...,:3]=np.where(g[...,None],A[...,:3]*f[None,:,None],A[...,:3])
     out=Image.fromarray(A.clip(0,255).astype(np.uint8),'RGBA')
     # rim: inside the lit-side outline, 3 px (6 at SS) band just inside the ink, environment tint
@@ -267,7 +267,7 @@ def body(name,stride=0):
     # legs (thin sticks) + small shoes; stride poses spread the feet, one lifted
     # r8 (Rick clone): legs are one dark noodle line each (6.5 % of head width, no taper), knee bowed outward ~156 deg, small dark stub feet <= 0.12 H
     # r8b (guide v1.3 x.3): one smooth noodle curve per leg (no knee joint), 5.5 % H thick; foot oval ~15 % H wide
-    LW=30   # rule 336a limb width (DC 09eca41)   # r6det (rule 329, Rick legs 6-7.5 % H filled tubes): ink tube 34 px with a trouser fill inside
+    LW=36   # rule 336a limb width (DC 09eca41)   # r6det (rule 329, Rick legs 6-7.5 % H filled tubes): ink tube 34 px with a trouser fill inside
     for sx in(-1,1):
         x=400+sx*62; fx=x+sx*20+(sx*60 if stride else 0); lift=(70 if (stride==1 and sx<0) or (stride==2 and sx>0) else 0); fy=1056-lift
         y_0=y1-60; cx_=(x+fx)/2+sx*30; cy_=(y_0+fy)/2
@@ -484,7 +484,7 @@ def arm(name,prop=None,straight=None):
     return noodle(im,BEND.get(prop,18) if straight is None else straight)
 # r7 (owner Nov 19: forearms stuck out sideways and swung across faces): natural hang 18 deg; 'armS' = straight card for raised and gripping arms
 BEND={'suitcase':0,'ball':10,'dumbbell':8,'musket':0,'shovel':6,'spyglass':25,'quill':30,'bow':4,'cane':10,'basket':22,'oar':0,'lantern':18,'phone':28,'pennant':0,'megaphone':15,'paper':20,'bag':20,'box':25,'camera':25,'chalk':30,'pen':30,'redpen':30,'tag':16,'songbook':24,'mug':26}
-AW=50   # rule 336a (DC 09eca41)   # r4 (rule 329, from Detroit e1ed5d1: Rick arms 5.5-6 % H): was 38
+AW=60   # rule 336a (DC 09eca41)   # r4 (rule 329, from Detroit e1ed5d1: Rick arms 5.5-6 % H): was 38
 NBOW=110   # r4: control-point offset in px (sagitta = NBOW/2)
 def noodle(hand,deg,ey=330):
     # the hand (with its prop) swings outward by deg about a point 330 px down; the arm is one quadratic curve from the shoulder to the hand
@@ -645,7 +645,7 @@ def run_legs(name,phase,side=1):
     (near knee up, far foot kicked back), 3 and 4 the same with the legs swapped. side +1 = running toward screen right."""
     from PIL import ImageFilter as _F, ImageChops as _C
     c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=34; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=41; s_=lambda v:int(v*SS)
     W,H=800*SS,H1*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
     fwd,bk=((1,-1) if phase in (1,2) else (-1,1))
     def leg(x,knee,foot,lift_toe,col=None):
@@ -751,7 +751,7 @@ def turn_top(name,theta):
 def turned_legs(name,kind,side=1):
     """legs card for a turned body: kind 'turn' (both feet point to `side`) or 'back' (feet seen from behind)"""
     c=C[name]; k_=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(k_)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=34; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=41; s_=lambda v:int(v*SS)
     im=Image.new('RGBA',(800*SS,H1*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
     for sx in (-1,1):
         x=400+sx*(44 if kind=='turn' else 56); fx=x+(side*14 if kind=='turn' else sx*8); fy=1056
@@ -801,7 +801,7 @@ def walk_legs(name,phase,side=1):
     2 passing (support leg straight under the hip, swing foot lifted 60 px and passing), 3/4 the same with the legs swapped.
     side +1 = walking toward screen right. No airborne drawing: one foot is always on row 1056."""
     c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=34; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=41; s_=lambda v:int(v*SS)
     W,H=800*SS,H1*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
     def leg(x,knee,foot,lift_toe,col=None,heel=False):
         h0=(x,y1-120); cpt=(2*knee[0]-(h0[0]+foot[0])/2,2*knee[1]-(h0[1]+foot[1])/2)
@@ -837,7 +837,7 @@ def walk2_legs(name,style,i,view='R'):
     'F' = walking toward the camera (front body; knees bend outward, feet lift; feet never below row 1056). Leg A (light) and leg B (a shade darker, drawn first)
     are half a cycle apart; one foot is always on row 1056 (each leg is in stance for half the cycle)."""
     W_=WALK_STYLES[style]; c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=34; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=41; s_=lambda v:int(v*SS)
     im=Image.new('RGBA',(800*SS,H1*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
     side=-1 if view=='L' else 1; hy=y1-120; L0=1056-hy; Lc=L0*1.01
     def foot_at(p):

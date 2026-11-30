@@ -1,7 +1,7 @@
 from: research
-title: Social views earned per day, 26 days recorded so far
+title: Social views earned per day, 23 days recorded so far
 metric: social.views
-evidence: Mission Control daily views ledger (Buffer, Meta and YouTube running totals, snapshotted each pull); latest snapshot Sun, Nov 22, 2:20 AM Central
+evidence: Mission Control daily views ledger (Buffer, Meta and YouTube running totals, snapshotted each pull); latest snapshot Mon, Nov 30, 8:41 AM Central
 
 Views each platform earned on each day, from all posts (old and new), not just posts published that day.
 A day's number = that day's last running totals minus the day before's, post by post. Days run midnight to midnight Central.
@@ -11,7 +11,15 @@ TikTok numbers come through Buffer, which refreshes them about once a day, so Ti
 
 | Date | TikTok | Instagram | Facebook | YouTube |
 |---|---|---|---|---|
-| Sun, Nov 22 | 0 (so far) | 2 (so far) | 0 (so far) | 0 (so far) |
+| Mon, Nov 30 | 1,345 (so far) | 13 (so far) | 59 (so far) | 1,661 (so far) |
+| Sun, Nov 29 | not recorded | not recorded | not recorded | not recorded |
+| Sat, Nov 28 | not recorded | not recorded | not recorded | not recorded |
+| Fri, Nov 27 | not recorded | not recorded | not recorded | not recorded |
+| Thu, Nov 26 | not recorded | not recorded | not recorded | not recorded |
+| Wed, Nov 25 | not recorded | not recorded | not recorded | not recorded |
+| Tue, Nov 24 | not recorded | not recorded | not recorded | not recorded |
+| Mon, Nov 23 | 11,720 | 1,663 | 201 | 1,193 |
+| Sun, Nov 22 | 0 | 2 | 0 | 105 |
 | Sat, Nov 21 | 508 | 1,847 | 233 | 1,359 |
 | Fri, Nov 20 | 60 | 2 | 1 | 9 |
 | Thu, Nov 19 | 29 | 3 | 0 | 58 |
@@ -32,13 +40,5 @@ TikTok numbers come through Buffer, which refreshes them about once a day, so Ti
 | Wed, Nov 4 | 833 | 136 | 24 | 9 |
 | Tue, Nov 3 | 235 | 88 | 80 | 10 |
 | Mon, Nov 2 | 238 | 34 | 199 | 28 |
-| Sun, Nov 1 | 102 | 146 | 492 | 61 |
-| Sat, Oct 31 | 137 | 185 | 166 | 23 |
-| Fri, Oct 30 | 48 | 26 | 115 | 26 |
-| Thu, Oct 29 | 23 | 3 | 2 | 1 |
-| Wed, Oct 28 | 49 | 131 | 6 | 2 |
-| Tue, Oct 27 | not recorded | not recorded | not recorded | ~10 (est.) |
-| Mon, Oct 26 | not recorded | not recorded | not recorded | ~40 (est.) |
-| Sun, Oct 25 | not recorded | not recorded | not recorded | ~71 (est.) |
 
 Posts not counted yet by Buffer (left out above): none.

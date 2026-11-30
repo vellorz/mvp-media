@@ -71,9 +71,10 @@ for n,f in jobs:
         if kp.z<0: ks='right' if kp.x<hp.x else 'left'
         back=any('_d_back' in o.name for o in head)
         out.append(dict(back=back,name=ins.split('_')[1],head=hb,box=cb,torso=tb,key_side=ks,kind=ins.split('_')[1]))
-    fg=[o for o in bpy.data.objects if o.name.startswith(n+'_fg_') and not o.name.endswith(('_base','_stand'))]   # r9: the blurred coat+hat only (base/stand reach into the sharp floor)
+    fg=[o for o in bpy.data.objects if o.name.startswith(n+'_fg_') and o.name.endswith('_hat')]   # r9: the blurred coat+hat only (base/stand reach into the sharp floor)
     if fg:   # r11 (row 16): the clamped on-screen occluder, inner 50 % only (its bbox edges reached the sharp room behind it)
-        b_=bbox(fg,cam); b_=[max(0,b_[0]),max(0,b_[1]),min(1,b_[2]),min(1,b_[3])]; cx_,cy_=(b_[0]+b_[2])/2,(b_[1]+b_[3])/2; hw_,hh_=(b_[2]-b_[0])/4,(b_[3]-b_[1])/4
+        bs_=[[max(0,q[0]),max(0,q[1]),min(1,q[2]),min(1,q[3])] for q in (bbox([o_],cam) for o_ in fg) if q]; b_=max(bs_,key=lambda q:max(0,q[2]-q[0])*max(0,q[3]-q[1]));
+        cx_,cy_=(b_[0]+b_[2])/2,(b_[1]+b_[3])/2; hw_,hh_=(b_[2]-b_[0])/4,(b_[3]-b_[1])/4
         res[f'{n}_{f:04d}_fg']=[round(cx_-hw_,4),round(cy_-hh_,4),round(cx_+hw_,4),round(cy_+hh_,4)]
     res[f'{n}_{f:04d}']=out; print('BOX',n,f,[(o['name'],o['head']) for o in out],flush=True)
 json.dump(res,open(OUT,'w'),indent=1)

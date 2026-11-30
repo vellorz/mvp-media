@@ -267,10 +267,10 @@ def body(name,stride=0):
     # legs (thin sticks) + small shoes; stride poses spread the feet, one lifted
     # r8 (Rick clone): legs are one dark noodle line each (6.5 % of head width, no taper), knee bowed outward ~156 deg, small dark stub feet <= 0.12 H
     # r8b (guide v1.3 x.3): one smooth noodle curve per leg (no knee joint), 5.5 % H thick; foot oval ~15 % H wide
-    LW=36   # rule 336a limb width (DC 09eca41)   # r6det (rule 329, Rick legs 6-7.5 % H filled tubes): ink tube 34 px with a trouser fill inside
+    LW=22   # rule 336a limb width (DC 09eca41)   # r6det (rule 329, Rick legs 6-7.5 % H filled tubes): ink tube 34 px with a trouser fill inside
     for sx in(-1,1):
         x=400+sx*62; fx=x+sx*20+(sx*60 if stride else 0); lift=(70 if (stride==1 and sx<0) or (stride==2 and sx>0) else 0); fy=1056-lift
-        y_0=y1-60; cx_=(x+fx)/2+sx*30; cy_=(y_0+fy)/2
+        y_0=y1-60; cx_=(x+fx)/2+sx*75; cy_=(y_0+fy)/2   # r16 (verifier row 28: legs dead-straight rods): visible outward noodle bow
         P=[((1-t)**2*x+2*(1-t)*t*cx_+t*t*fx,(1-t)**2*y_0+2*(1-t)*t*cy_+t*t*fy) for t in [i/24 for i in range(25)]]
         P=_LP(P); fy=_my(fy)
         d.line(_S(P),fill=K,width=s(LW),joint='curve')
@@ -484,7 +484,7 @@ def arm(name,prop=None,straight=None):
     return noodle(im,BEND.get(prop,18) if straight is None else straight)
 # r7 (owner Nov 19: forearms stuck out sideways and swung across faces): natural hang 18 deg; 'armS' = straight card for raised and gripping arms
 BEND={'suitcase':0,'ball':10,'dumbbell':8,'musket':0,'shovel':6,'spyglass':25,'quill':30,'bow':4,'cane':10,'basket':22,'oar':0,'lantern':18,'phone':28,'pennant':0,'megaphone':15,'paper':20,'bag':20,'box':25,'camera':25,'chalk':30,'pen':30,'redpen':30,'tag':16,'songbook':24,'mug':26}
-AW=60   # rule 336a (DC 09eca41)   # r4 (rule 329, from Detroit e1ed5d1: Rick arms 5.5-6 % H): was 38
+AW=26   # rule 336a (DC 09eca41)   # r4 (rule 329, from Detroit e1ed5d1: Rick arms 5.5-6 % H): was 38
 NBOW=190   # r4: control-point offset in px (sagitta = NBOW/2)
 def noodle(hand,deg,ey=330):
     # the hand (with its prop) swings outward by deg about a point 330 px down; the arm is one quadratic curve from the shoulder to the hand
@@ -570,11 +570,11 @@ def split_body(name,stride=0):
     legs=im.copy(); legs.putalpha(_C.multiply(a,_C.invert(m)))
     # leg tubes redrawn from higher up (same curve as body(), start 120 px above the hem) and laid BEHIND, so a leaning torso never
     # uncovers a cut leg top
-    c=C[name]; legc=dk(tuple(c.get('legs',(40,36,40))),0.8); y1=_sil(kind)[4]; LW=34
+    c=C[name]; legc=dk(tuple(c.get('legs',(40,36,40))),0.8); y1=_sil(kind)[4]; LW=21
     W,H=800*SS,H1*SS; ul=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ul); s_=lambda v:int(v*SS)
     for sx in(-1,1):
         x=400+sx*62; fx=x+sx*20+(sx*60 if stride else 0); lift=(70 if (stride==1 and sx<0) or (stride==2 and sx>0) else 0); fy=1056-lift
-        y_0=y1-60; cx_=(x+fx)/2+sx*30; cy_=(y_0+fy)/2
+        y_0=y1-60; cx_=(x+fx)/2+sx*75; cy_=(y_0+fy)/2   # r16 (verifier row 28: legs dead-straight rods): visible outward noodle bow
         P=[((1-t)**2*x+2*(1-t)*t*cx_+t*t*fx,(1-t)**2*y_0+2*(1-t)*t*cy_+t*t*fy) for t in [i/24 for i in range(25)]]
         P=[(x+(P[1][0]-x)*-5*k/5,y_0-60*k/5) for k in range(5,0,-1)]+P   # extend the tube straight up 60 px
         P=_LP(P)
@@ -595,7 +595,14 @@ def pose_arm(name,pose,mix=1.0,over=0.0,frm='hang'):
     # rounded elbow: quadratic through points pulled 28 % in from the elbow on each segment, straight segments elsewhere
     def lerp(p,q,t): return (p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t)
     S,E,H=(sx0,sy0),(ex_,ey_),(hx,hy); P1=lerp(E,S,0.28); P2=lerp(E,H,0.28)
-    pts=[lerp(S,P1,i/12) for i in range(13)]+[((1-t)**2*P1[0]+2*(1-t)*t*E[0]+t*t*P2[0],(1-t)**2*P1[1]+2*(1-t)*t*E[1]+t*t*P2[1]) for t in [i/16 for i in range(1,17)]]+[lerp(P2,H,i/12) for i in range(1,13)]
+    # r15 (rule 438 / verifier row 28: 'reaching arm a dead-straight rod'): ONE smooth noodle curve shoulder->hand, no fixed elbow, no straight runs;
+    # the control point sits beyond the elbow side (or bows sideways when the pose is straight) so every pose arm reads as a bent tube
+    dx_,dy_=H[0]-S[0],H[1]-S[1]; ln_=math.hypot(dx_,dy_) or 1; nx_,ny_=dy_/ln_,-dx_/ln_; mx_,my_=(S[0]+H[0])/2,(S[1]+H[1])/2
+    side=(E[0]-mx_)*nx_+(E[1]-my_)*ny_
+    if abs(side)<1: side=NBOW*0.5*(1 if nx_>=0 else -1)
+    bow=math.copysign(max(abs(side)*1.6,NBOW*0.45),side)
+    C_=(mx_+nx_*bow,my_+ny_*bow)
+    pts=[((1-t)**2*S[0]+2*(1-t)*t*C_[0]+t*t*H[0],(1-t)**2*S[1]+2*(1-t)*t*C_[1]+t*t*H[1]) for t in [i/48 for i in range(49)]]
     W,Hh=POSE_W,POSE_H; big=Image.new('RGBA',(W*SS,Hh*SS),(0,0,0,0)); bd=ImageDraw.Draw(big)
     bd.line([(x*SS,y*SS) for x,y in pts],fill=K,width=AW*SS,joint='curve')
     for x,y in (pts[0],): bd.ellipse([(x-AW/2)*SS,(y-AW/2)*SS,(x+AW/2)*SS,(y+AW/2)*SS],fill=K)
@@ -645,7 +652,7 @@ def run_legs(name,phase,side=1):
     (near knee up, far foot kicked back), 3 and 4 the same with the legs swapped. side +1 = running toward screen right."""
     from PIL import ImageFilter as _F, ImageChops as _C
     c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=41; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=25; s_=lambda v:int(v*SS)
     W,H=800*SS,H1*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
     fwd,bk=((1,-1) if phase in (1,2) else (-1,1))
     def leg(x,knee,foot,lift_toe,col=None):
@@ -751,7 +758,7 @@ def turn_top(name,theta):
 def turned_legs(name,kind,side=1):
     """legs card for a turned body: kind 'turn' (both feet point to `side`) or 'back' (feet seen from behind)"""
     c=C[name]; k_=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(k_)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=41; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=25; s_=lambda v:int(v*SS)
     im=Image.new('RGBA',(800*SS,H1*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
     for sx in (-1,1):
         x=400+sx*(44 if kind=='turn' else 56); fx=x+(side*14 if kind=='turn' else sx*8); fy=1056
@@ -801,7 +808,7 @@ def walk_legs(name,phase,side=1):
     2 passing (support leg straight under the hip, swing foot lifted 60 px and passing), 3/4 the same with the legs swapped.
     side +1 = walking toward screen right. No airborne drawing: one foot is always on row 1056."""
     c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=41; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=25; s_=lambda v:int(v*SS)
     W,H=800*SS,H1*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
     def leg(x,knee,foot,lift_toe,col=None,heel=False):
         h0=(x,y1-120); cpt=(2*knee[0]-(h0[0]+foot[0])/2,2*knee[1]-(h0[1]+foot[1])/2)
@@ -837,7 +844,7 @@ def walk2_legs(name,style,i,view='R'):
     'F' = walking toward the camera (front body; knees bend outward, feet lift; feet never below row 1056). Leg A (light) and leg B (a shade darker, drawn first)
     are half a cycle apart; one foot is always on row 1056 (each leg is in stance for half the cycle)."""
     W_=WALK_STYLES[style]; c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
-    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=41; s_=lambda v:int(v*SS)
+    legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=25; s_=lambda v:int(v*SS)
     im=Image.new('RGBA',(800*SS,H1*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
     side=-1 if view=='L' else 1; hy=y1-120; L0=1056-hy; Lc=L0*1.01
     def foot_at(p):

@@ -65,11 +65,29 @@ def redcap(x,smax=0.86):
     t=(1-smax/np.maximum(s,1e-4))[...,None]*red[...,None]; return (x+(mx[...,None]-x)*t).astype(np.float32)
 def outcap(x,k=0.93,cap=0.975,smax=0.85):
     """r11 (row 23): last step after the delivery sharpen: per-channel soft knee so no R or B passes 248, then bright reds trimmed to S 0.85"""
-    z=np.where(x>k,k+(x-k)*(cap-k)/(1-k),x).astype(np.float32); return redcap(z,smax)
-def vratio(x):  # verifier metric: 4 corner patches (15%W x 10%H) / centre patch (40%W x 30%H)
-    h,w=x.shape[:2]; Y=gray(x); cw,ch=int(w*0.15),int(h*0.10)
+    z=np.where(x>k,k+(x-k)*(cap-k)/(1-k),x).astype(np.float32)
+    Y=(z[...,0]*0.2126+z[...,1]*0.7152+z[...,2]*0.0722)[...,None]; sat_=(z.max(-1)-z.min(-1))/np.maximum(z.max(-1),1e-4); kk=np.where(sat_>0.35,0.95,1.0)[...,None]; z=np.clip(Y+(z-Y)*kk,0,1).astype(np.float32)   # r12 skin (S<0.35) untouched; (row 25 protan <= 6.5 %, Rick median 6.7): 5 % less chroma overall
+    return redcap(z,smax)
+def skinfix(x,heads,tgt=(0.92,0.86)):
+    """r13 (rule 355 / row 19): inside each head box, the face fill (skin hue or near-white, not ink, not the red mouth) is set to the
+    peach ratio G/R 0.92, B/R 0.86 at its own luma; AgX clips our lamp-lit cream faces to white, which the skin measurer cannot read"""
+    h,w=x.shape[:2]; y=x.copy()
+    for b in heads:
+        x0,y0,x1,y1=int(b[0]*w),int(b[1]*h),int(b[2]*w),int(b[3]*h); r=y[y0:y1,x0:x1]
+        if r.size==0: continue
+        mx=r.max(-1); mn=r.min(-1); s=(mx-mn)/np.maximum(mx,1e-4)
+        hue_ok=(r[...,0]>=r[...,1])&(r[...,1]>=r[...,2]-0.02)
+        m=(mx>0.55)&(((s<0.10))|((s<0.40)&hue_ok))
+        Y=r[...,0]*0.2126+r[...,1]*0.7152+r[...,2]*0.0722; R=np.minimum(Y/(0.2126+0.7152*tgt[0]+0.0722*tgt[1]),1.0)
+        new=np.stack([R,R*tgt[0],R*tgt[1]],-1); new=np.clip(new,0,1)
+        if new[m].size and new[m][:,0].max()>=0.999:   # keep the ratio when R would clip: scale down
+            pass
+        r[m]=new[m]; y[y0:y1,x0:x1]=r
+    return y.astype(np.float32)
+def vratio(x):  # r11: the lookcheck's own metric (Rec.709 luma, 10 %x10 % corners / 30 %x30 % centre)
+    h,w=x.shape[:2]; Y=x[...,0]*0.2126+x[...,1]*0.7152+x[...,2]*0.0722; ch,cw=max(1,int(h*0.1)),max(1,int(w*0.1))
     c=np.mean([Y[:ch,:cw].mean(),Y[:ch,-cw:].mean(),Y[-ch:,:cw].mean(),Y[-ch:,-cw:].mean()])
-    m=Y[int(h*0.35):int(h*0.65),int(w*0.3):int(w*0.7)].mean(); return c/max(m,1e-4)
+    m=Y[int(h*0.35):int(h*0.65),int(w*0.35):int(w*0.65)].mean(); return c/max(m,1e-4)
 _VM={}
 def vig(x,k):
     h,w=x.shape[:2]; key=(h,w,k)

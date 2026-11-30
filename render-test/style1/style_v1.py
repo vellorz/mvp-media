@@ -1,0 +1,260 @@
+# London Antigravity restyle v1 (style frames). Applies on top of ldn3.blend.
+import bpy, sys, os, math
+from mathutils import Vector
+sc=bpy.context.scene; O=bpy.data.objects; vl=bpy.context.view_layer
+ST=os.environ.get('NXST','/root/ldn/style')
+NIGHT=('S01','S02','S03','S04','S05','S06','S07')
+DUSK=('S16','S17','S18')
+RIM=NIGHT+DUSK                      # rule 433: pale sticker rim in dark/busy beats
+# ---------- 1. reflective hero surface (420): rain-wet paving / deck, puddles roughness 0.06
+def wet(mname,scale=0.6,thr=0.52,dark=0.7):
+    m=bpy.data.materials.get(mname)
+    if not m: return
+    nt=m.node_tree; N=nt.nodes; L=nt.links
+    b=[n for n in N if n.type=='BSDF_PRINCIPLED'][0]
+    tc=N.new('ShaderNodeTexCoord'); nz=N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=scale; nz.inputs['Detail'].default_value=3
+    L.new(tc.outputs['Object'],nz.inputs['Vector'])
+    cr=N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position=thr; cr.color_ramp.elements[1].position=thr+0.04
+    L.new(nz.outputs['Fac'],cr.inputs['Fac'])
+    # roughness: 0.06 in puddles
+    old=b.inputs['Roughness'].links[0].from_socket if b.inputs['Roughness'].links else None
+    mx=N.new('ShaderNodeMix'); mx.data_type='FLOAT'
+    if old: L.new(old,mx.inputs[2])
+    else: mx.inputs[2].default_value=b.inputs['Roughness'].default_value
+    mx.inputs[3].default_value=0.06; L.new(cr.outputs['Color'],mx.inputs[0]); L.new(mx.outputs[0],b.inputs['Roughness'])
+    # wet darkening of base colour in puddles
+    bc=b.inputs['Base Color']
+    if bc.links:
+        src=bc.links[0].from_socket
+        mc=N.new('ShaderNodeMix'); mc.data_type='RGBA'; mc.blend_type='MULTIPLY'
+        L.new(cr.outputs['Color'],mc.inputs[0]); L.new(src,mc.inputs[6]); mc.inputs[7].default_value=(dark,dark,dark*1.03,1)
+        L.new(mc.outputs[2],bc)
+    b.inputs['Specular IOR Level'].default_value=0.5
+for mn in ('pavN','roadN','stonesq','dockb'): wet(mn)
+# ---------- 2. nocturnal indigo-amber rig (recipe 2.3) for 1942 night beats
+def pt(name,loc,energy,col,rad=0.15,shadow=True):
+    d=bpy.data.lights.new(name,'POINT'); d.energy=energy; d.color=col; d.shadow_soft_size=rad
+    d.use_shadow=shadow
+    o=bpy.data.objects.new(name,d); sc.collection.objects.link(o); o.location=loc; return o
+AMBER=(1.0,0.56,0.24)
+pt('NX_deck_lantern',(0.4,-0.9,1.7),320,AMBER)
+pt('NX_deck_face',(-0.7,-1.6,1.6),140,(0.85,0.9,1.0),0.6,False)
+pt('NX_savoy_face',(300.0,-1.8,1.7),70,(1.0,0.85,0.7),0.6,False)
+for n,k in (('D_fill',0.35),('D_lampL',0.6),('D_moon',0.7)):
+    O[n].data.energy*=k
+# night sky: zenith-to-horizon indigo gradient + sparse stars (rows 1, 4; tone 414)
+skm=bpy.data.materials['sky_blackout']; nt_=skm.node_tree; Nn=nt_.nodes; Ll=nt_.links
+outn=[x for x in Nn if x.type=='OUTPUT_MATERIAL'][0]
+tc_=Nn.new('ShaderNodeTexCoord'); sep=Nn.new('ShaderNodeSeparateXYZ'); Ll.new(tc_.outputs['Generated'],sep.inputs[0])
+ramp=Nn.new('ShaderNodeValToRGB'); Ll.new(sep.outputs['Z'],ramp.inputs[0])
+el=ramp.color_ramp.elements; el[0].position=0.0; el[0].color=(0.16,0.10,0.22,1); el[1].position=0.55; el[1].color=(0.006,0.010,0.045,1)
+e2=el.new(0.12); e2.color=(0.045,0.05,0.14,1)
+vor=Nn.new('ShaderNodeTexVoronoi'); vor.inputs['Scale'].default_value=180; Ll.new(tc_.outputs['Generated'],vor.inputs['Vector'])
+st=Nn.new('ShaderNodeMapRange'); st.inputs['From Min'].default_value=0.0; st.inputs['From Max'].default_value=0.035; st.inputs['To Min'].default_value=1.6; st.inputs['To Max'].default_value=0.0; st.clamp=True
+Ll.new(vor.outputs['Distance'],st.inputs['Value'])
+hz=Nn.new('ShaderNodeMath'); hz.operation='GREATER_THAN'; hz.inputs[1].default_value=0.2; Ll.new(sep.outputs['Z'],hz.inputs[0])
+stm=Nn.new('ShaderNodeMath'); stm.operation='MULTIPLY'; Ll.new(st.outputs[0],stm.inputs[0]); Ll.new(hz.outputs[0],stm.inputs[1])
+add=Nn.new('ShaderNodeMix'); add.data_type='RGBA'; add.blend_type='ADD'; Ll.new(stm.outputs[0],add.inputs[0]); Ll.new(ramp.outputs[0],add.inputs[6]); add.inputs[7].default_value=(0.9,0.9,1.0,1)
+em=Nn.new('ShaderNodeEmission'); Ll.new(add.outputs[2],em.inputs[0]); Ll.new(em.outputs[0],outn.inputs['Surface'])
+# ---------- 3. 3D number props (403/424): years stand as extruded numerals in the snow
+FONT=bpy.data.fonts.load(os.path.join(ST,'Montserrat.ttf'))
+num=bpy.data.materials.new('NX_num'); num.use_nodes=True
+bn=num.node_tree.nodes['Principled BSDF']; bn.inputs['Base Color'].default_value=(0.98,0.80,0.32,1); bn.inputs['Roughness'].default_value=0.3; bn.inputs['Emission Color'].default_value=(0.98,0.80,0.32,1); bn.inputs['Emission Strength'].default_value=0.45
+ink=bpy.data.materials.new('NX_ink'); ink.use_nodes=True
+_N=ink.node_tree.nodes; _L=ink.node_tree.links
+for _n in list(_N): _N.remove(_n)
+_g=_N.new('ShaderNodeNewGeometry'); _e=_N.new('ShaderNodeEmission'); _e.inputs[0].default_value=(0.010,0.006,0.009,1)
+_t=_N.new('ShaderNodeBsdfTransparent'); _m=_N.new('ShaderNodeMixShader'); _o=_N.new('ShaderNodeOutputMaterial')
+_L.new(_g.outputs['Backfacing'],_m.inputs[0]); _L.new(_e.outputs[0],_m.inputs[1]); _L.new(_t.outputs[0],_m.inputs[2]); _L.new(_m.outputs[0],_o.inputs[0])
+for i in range(12):
+    s=O.get(f'Y_sign{i}');
+    if not s: continue
+    yr=[n.image.name for m in s.data.materials for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image][0][2:6]
+    cu=bpy.data.curves.new(f'NX_yr{i}','FONT'); cu.body=yr; cu.font=FONT; cu.size=4.0; cu.extrude=0.45; cu.bevel_depth=0.025; cu.align_x='CENTER'
+    o=bpy.data.objects.new(f'NX_yr{i}',cu); sc.collection.objects.link(o)
+    o.location=(s.location.x,s.location.y,0.0); o.rotation_euler=(math.radians(90),0,math.radians(-4+ (i%3)*4))
+    o.data.materials.append(num); o.data.materials.append(ink)
+    so=o.modifiers.new('ink','SOLIDIFY'); so.thickness=0.045; so.offset=1; so.use_flip_normals=True; so.material_offset=1
+    s.hide_render=True; s.hide_viewport=True
+    for nm in (f'Y_sp{i}',f'Y_sp{i}_ink'):
+        if O.get(nm): O[nm].hide_render=True
+# ---------- 4. FX cards (402/422): flat inked sprites
+def fxcard(name,img,size,frames):
+    im=bpy.data.images.load(img); m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; N=nt.nodes; L=nt.links
+    for n in list(N): N.remove(n)
+    t=N.new('ShaderNodeTexImage'); t.image=im; e=N.new('ShaderNodeEmission'); tr=N.new('ShaderNodeBsdfTransparent'); mx=N.new('ShaderNodeMixShader'); out=N.new('ShaderNodeOutputMaterial')
+    L.new(t.outputs['Color'],e.inputs['Color']); e.inputs['Strength'].default_value=1.0
+    L.new(t.outputs['Alpha'],mx.inputs[0]); L.new(tr.outputs[0],mx.inputs[1]); L.new(e.outputs[0],mx.inputs[2]); L.new(mx.outputs[0],out.inputs[0])
+    m.blend_method='CLIP' if hasattr(m,'blend_method') else None
+    bpy.ops.mesh.primitive_plane_add(size=size); o=bpy.context.active_object; o.name=name; o.data.materials.append(m)
+    o.rotation_euler=(math.radians(90),0,0); o.visible_shadow=False
+    o.hide_render=True; o.keyframe_insert('hide_render',frame=0)
+    for a,b in frames:
+        o.hide_render=False; o.keyframe_insert('hide_render',frame=a); o.hide_render=True; o.keyframe_insert('hide_render',frame=b)
+    c=o.constraints.new('LOCKED_TRACK'); c.track_axis='TRACK_Z'; c.lock_axis='LOCK_Y'
+    return o,c
+saw,sc_c=fxcard('NX_fx_sawdust',ST+'/fx_sawdust.png',1.0,[(986,1004),(1012,1030)])
+sc_c.target=O['cam_S10']
+_tr=O['W_fell_base'] if O.get('W_fell_base') else None
+for _f in range(984,1032):
+    sc.frame_set(_f); p=O['W_saw'].matrix_world.translation.copy()
+    saw.location=(p.x,p.y-0.35,p.z-0.05); saw.keyframe_insert('location',frame=_f)
+spark,sp_c=fxcard('NX_fx_spark',ST+'/fx_spark.png',2.4,[(1718,1730)])
+sp_c.target=O['cam_S17']
+# ---------- 5. in-shot relight (400): tree lights ramp over 18 f instead of a one-frame switch
+for n in [o.name for o in O if o.name.startswith('T_relight')]:
+    d=O[n].data; ad=d.animation_data
+    if ad and ad.action:
+        for fc in ad.action.fcurves:
+            for k in list(fc.keyframe_points):
+                if int(k.co[0])==1718: k.co[0]=1734
+        d.energy=0; d.keyframe_insert('energy',frame=1716)
+# ---------- 6. pale sticker rim (433, recipe 1.2): object-index matte -> dilate -> ring -> screen #f5f0e8
+for lc in vl.layer_collection.children:
+    if lc.name.startswith('CHR_'):
+        for ob in lc.collection.all_objects:
+            if not any(k in ob.name for k in ('_shadow','_tree','snow','_fx','_saw','_book','T42','_str','_tag')): ob.pass_index=7
+vl.use_pass_object_index=True
+nt=sc.node_tree; N=nt.nodes; L=nt.links
+comp=N['Composite']; src=comp.inputs['Image'].links[0].from_socket
+rl=N['Render Layers']
+idm=N.new('CompositorNodeIDMask'); idm.index=7; idm.use_antialiasing=True; L.new(rl.outputs['IndexOB'],idm.inputs[0])
+dil=N.new('CompositorNodeDilateErode'); dil.mode='DISTANCE'; dil.name='NX_dil'; dil.distance=4; L.new(idm.outputs[0],dil.inputs[0])
+sub=N.new('CompositorNodeMath'); sub.operation='SUBTRACT'; sub.use_clamp=True; L.new(dil.outputs[0],sub.inputs[0]); L.new(idm.outputs[0],sub.inputs[1])
+fac=N.new('CompositorNodeMath'); fac.operation='MULTIPLY'; fac.name='NX_rimfac'; fac.inputs[1].default_value=0.0; L.new(sub.outputs[0],fac.inputs[0])
+mix=N.new('CompositorNodeMixRGB'); mix.blend_type='SCREEN'; L.new(fac.outputs[0],mix.inputs[0]); L.new(src,mix.inputs[1]); mix.inputs[2].default_value=(0.96,0.94,0.91,1)
+L.new(mix.outputs[0],comp.inputs['Image'])
+# ---------- 7. one directional shadow system (410/429): shared-rig dshadow twins (Stockholm piece), blob off
+sys.path.insert(0,ST+'/lib'); import importlib, lib as _L; importlib.reload(_L); import dshadow as DS
+SUN=O['sun']
+# sun 45 deg elevation from camera-left so silhouettes fall to the side (Stockholm lesson: low sun hides them)
+SUN.rotation_euler=(math.radians(45),0,math.radians(-60))
+if SUN.data.animation_data: SUN.data.animation_data_clear()
+T_SUN=DS.sun_target(SUN)
+SRC={'S02':'NX_deck_lantern','S05':'H_doorL','S18':'M_light'}
+BLOB=('S16','S03','S07')     # 429: dusk/night with no visible source keeps the blob
+for lc in vl.layer_collection.children:
+    if not lc.name.startswith('CHR_'): continue
+    shot=lc.name[4:]
+    for ob in list(lc.collection.all_objects):
+        if ob.name.endswith('_shadow') or not ob.name.startswith(shot+'_'): continue
+        inst=ob.name; sh=O.get(inst+'_shadow')
+        if not sh or ob.parent is not None and ob.parent.name.startswith(inst): continue
+        ch={'root':ob,'inst':inst,'shot':shot,'shadow':sh}
+        if shot in BLOB: continue
+        tgt=T_SUN if shot not in SRC and shot not in NIGHT else DS.lamp_target(O[SRC.get(shot,'NX_deck_lantern')],name='SHT_'+inst)
+        DS.attach(ch,tgt)
+# ---------- 8. foreground bokeh shot (401/434): S18 through a near garland of warm bulbs, f/2.0 on the vendor
+gm=bpy.data.materials.new('NX_bulb'); gm.use_nodes=True; gb=gm.node_tree.nodes['Principled BSDF']; gb.inputs['Emission Color'].default_value=(1.0,0.78,0.42,1); gb.inputs['Emission Strength'].default_value=12
+cam18=O['cam_S18']
+for i in range(7):
+    t=(i-3)/3.0
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.028,segments=16,ring_count=8); b_=bpy.context.active_object; b_.name=f'NX_fgbulb{i}'
+    b_.data.materials.append(gm); b_.parent=cam18; b_.location=(t*0.36,0.22-0.10*(1-t*t),-0.75); b_.visible_shadow=False
+    b_.hide_render=True; b_.keyframe_insert('hide_render',frame=0); b_.hide_render=False; b_.keyframe_insert('hide_render',frame=1736); b_.hide_render=True; b_.keyframe_insert('hide_render',frame=1799)
+cam18.data.dof.use_dof=True; cam18.data.dof.focus_object=O['S18_vendor']; cam18.data.dof.aperture_fstop=2.0; cam18.data.dof.aperture_blades=7
+def shot_setup(n):
+    bg=sc.world.node_tree.nodes['Background']
+    if n in NIGHT: bg.inputs[0].default_value=(0.012,0.020,0.060,1); bg.inputs[1].default_value=1.0
+    elif n in DUSK: bg.inputs[0].default_value=(0.10,0.09,0.20,1); bg.inputs[1].default_value=0.8
+    else: bg.inputs[0].default_value=(0.41,0.45,0.54,1); bg.inputs[1].default_value=0.32
+    SUN.data.energy=6.0 if n not in NIGHT+DUSK else 0.3
+    mixn=N['Mix']
+    if n in NIGHT: mixn.inputs[2].default_value=(0.03,0.04,0.10,1)
+    elif n in DUSK: mixn.inputs[2].default_value=(0.22,0.20,0.34,1)
+    else: mixn.inputs[2].default_value=(0.62,0.68,0.78,1)
+    N['NX_rimfac'].inputs[1].default_value=0.30 if n in RIM else 0.0
+    mix.inputs[2].default_value=(0.90,0.92,1.0,1) if n in NIGHT else (0.98,0.93,0.86,1)   # 433: #f5f0e8 class, tinted by the scene (moon blue at night, warm at dusk)
+    N['NX_dil'].distance=max(2,round(4*sc.render.resolution_percentage/100*1440/1080))
+# ---------- 9. surface detail (399/413/434 row 8): fine texture layer on set materials so lap_var_1080 reaches the PBR gate
+def detail(mname,scale=40.0,amp=0.22,bump=0.25,wave=False):
+    m=bpy.data.materials.get(mname)
+    if not m or m.get('nx_detail'): return
+    m['nx_detail']=1; nt=m.node_tree; N_=nt.nodes; L_=nt.links
+    b=[n for n in N_ if n.type=='BSDF_PRINCIPLED'][0]
+    tc=N_.new('ShaderNodeNewGeometry')
+    if wave:
+        t=N_.new('ShaderNodeTexWave'); t.wave_type='BANDS'; t.bands_direction='Z'; t.inputs['Scale'].default_value=scale; t.inputs['Distortion'].default_value=6; t.inputs['Detail'].default_value=4
+    else:
+        t=N_.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=scale; t.inputs['Detail'].default_value=8; t.inputs['Roughness'].default_value=0.7
+    L_.new(tc.outputs['Position'],t.inputs['Vector'])
+    mr=N_.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value=0.3; mr.inputs['From Max'].default_value=0.7; mr.inputs['To Min'].default_value=1-amp; mr.inputs['To Max'].default_value=1+amp*0.6
+    L_.new(t.outputs['Fac'],mr.inputs['Value'])
+    bc=b.inputs['Base Color']; mm=N_.new('ShaderNodeMix'); mm.data_type='RGBA'; mm.blend_type='MULTIPLY'; mm.inputs[0].default_value=1.0
+    if bc.links: L_.new(bc.links[0].from_socket,mm.inputs[6])
+    else: mm.inputs[6].default_value=bc.default_value[:]
+    cv=N_.new('ShaderNodeCombineXYZ'); L_.new(mr.outputs[0],cv.inputs[0]); L_.new(mr.outputs[0],cv.inputs[1]); L_.new(mr.outputs[0],cv.inputs[2])
+    L_.new(cv.outputs[0],mm.inputs[7]); L_.new(mm.outputs[2],bc)
+    if bump>0:
+        bp=N_.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=bump; bp.inputs['Distance'].default_value=0.02
+        L_.new(t.outputs['Fac'],bp.inputs['Height'])
+        if b.inputs['Normal'].links: L_.new(b.inputs['Normal'].links[0].from_socket,bp.inputs['Normal'])
+        L_.new(bp.outputs['Normal'],b.inputs['Normal'])
+DETAIL={'needlesm':dict(scale=2.2,amp=0.32,bump=0.5,wave=True),'needlesNm':dict(scale=2.2,amp=0.32,bump=0.5,wave=True),
+ 'snowm':dict(scale=7,amp=0.10,bump=0.6),'barkm':dict(scale=9,amp=0.3,bump=0.6,wave=True),'stonesq':dict(scale=12,amp=0.22,bump=0.4),
+ 'pavN':dict(scale=12,amp=0.22,bump=0.4),'roadN':dict(scale=14,amp=0.22,bump=0.4),'dockb':dict(scale=10,amp=0.18,bump=0.4),
+ 'granite':dict(scale=10,amp=0.2,bump=0.4),'colstone':dict(scale=10,amp=0.2,bump=0.4),'cornice':dict(scale=10,amp=0.18,bump=0.3),
+ 'crate':dict(scale=8,amp=0.2,bump=0.4,wave=True),'dwood':dict(scale=8,amp=0.2,bump=0.4,wave=True),'stallbm':dict(scale=8,amp=0.2,bump=0.4,wave=True),
+ 'pile':dict(scale=8,amp=0.2,bump=0.4,wave=True),'roof110':dict(scale=12,amp=0.2,bump=0.3),'roof60':dict(scale=12,amp=0.2,bump=0.3),
+ 'cabin':dict(scale=10,amp=0.18,bump=0.3),'hull':dict(scale=8,amp=0.15,bump=0.3),'floorr':dict(scale=10,amp=0.2,bump=0.4,wave=True),
+ 'wallr':dict(scale=10,amp=0.15,bump=0.2),'warehouse':dict(scale=10,amp=0.18,bump=0.3),'stallroof':dict(scale=10,amp=0.18,bump=0.3),'ctr':dict(scale=8,amp=0.2,bump=0.4,wave=True),
+ 'canopy':dict(scale=10,amp=0.12,bump=0.2),'hotel':dict(scale=10,amp=0.18,bump=0.3),'shiphull':dict(scale=8,amp=0.15,bump=0.3),'watd':dict(scale=6,amp=0.15,bump=0.3)}
+for _m in bpy.data.materials:
+    if _m.name.endswith('_wall') or _m.name.startswith(('facLN','facLD','facO')): DETAIL[_m.name]=dict(scale=10,amp=0.18,bump=0.3)
+for mn,kw in DETAIL.items(): detail(mn,**kw)
+# ---------- 10. saturated sky gradients (row 4: zenith-to-horizon hue/luma shift, no flat pale sky); clouds from the painted image stay
+def skygrad(mname,zen,hor,mid=None,cloud=(0.80,0.95)):
+    m=bpy.data.materials[mname]; nt=m.node_tree; N_=nt.nodes; L_=nt.links
+    if m.get('nx_grad'): return
+    m['nx_grad']=1
+    img=[n for n in N_ if n.type=='TEX_IMAGE'][0]; b=[n for n in N_ if n.type=='BSDF_PRINCIPLED'][0]
+    tc=N_.new('ShaderNodeTexCoord'); sp=N_.new('ShaderNodeSeparateXYZ'); L_.new(tc.outputs['Generated'],sp.inputs[0])
+    rp=N_.new('ShaderNodeValToRGB'); L_.new(sp.outputs['Z'],rp.inputs[0]); el=rp.color_ramp.elements
+    el[0].position=0.0; el[0].color=hor+(1,); el[1].position=0.6; el[1].color=zen+(1,)
+    if mid: e=el.new(0.18); e.color=mid+(1,)
+    bw=N_.new('ShaderNodeRGBToBW'); L_.new(img.outputs['Color'],bw.inputs[0])
+    cm=N_.new('ShaderNodeMapRange'); cm.inputs['From Min'].default_value=cloud[0]; cm.inputs['From Max'].default_value=cloud[1]; L_.new(bw.outputs[0],cm.inputs['Value'])
+    mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; L_.new(cm.outputs[0],mx.inputs[0]); L_.new(rp.outputs[0],mx.inputs[6]); L_.new(img.outputs['Color'],mx.inputs[7])
+    for k in ('Base Color','Emission Color'): L_.new(mx.outputs[2],b.inputs[k])
+skygrad('sky_snow',zen=(0.06,0.20,0.62),hor=(0.62,0.74,0.92),mid=(0.25,0.45,0.82))
+skygrad('sky_sea',zen=(0.05,0.22,0.66),hor=(0.66,0.80,0.95),mid=(0.22,0.48,0.86))
+skygrad('sky_dusk',zen=(0.08,0.05,0.26),hor=(0.98,0.52,0.34),mid=(0.45,0.20,0.48))
+# ---------- 11. set clutter (row 8, 399/413): scattered stones, twigs and grass tufts poking through the snow (geometry nodes), stronger snow crust
+def _mk(name,kind,mat):
+    if kind=='rock': bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=0.08)
+    elif kind=='twig': bpy.ops.mesh.primitive_cylinder_add(vertices=5,radius=0.012,depth=0.45)
+    else: bpy.ops.mesh.primitive_cone_add(vertices=5,radius1=0.06,depth=0.22)
+    o=bpy.context.active_object; o.name=name; o.data.materials.append(mat); o.location=(0,0,-500)
+    if kind=='twig': o.rotation_euler=(math.radians(80),0,0)
+    bpy.ops.object.transform_apply(location=False,rotation=True,scale=True)
+    return o
+def _mat(name,col,rough=0.8):
+    m=bpy.data.materials.new(name); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=col+(1,); b.inputs['Roughness'].default_value=rough; return m
+CL=bpy.data.collections.new('NX_clutter_src'); sc.collection.children.link(CL)
+for k,(kind,col) in enumerate([('rock',(0.10,0.09,0.10)),('rock',(0.22,0.20,0.22)),('twig',(0.16,0.08,0.04)),('grass',(0.10,0.20,0.07)),('grass',(0.20,0.28,0.10))]):
+    o=_mk(f'NX_cl{k}',kind,_mat(f'NX_clm{k}',col)); 
+    for c in o.users_collection: c.objects.unlink(o)
+    CL.objects.link(o)
+for lc in vl.layer_collection.children:
+    if lc.name=='NX_clutter_src': lc.exclude=True
+def scatter(objname,density,seed=3):
+    ob=O.get(objname)
+    if not ob: return
+    md=ob.modifiers.new('NX_scatter','NODES'); ng=bpy.data.node_groups.new('NX_scatter_'+objname,'GeometryNodeTree')
+    ng.interface.new_socket('Geometry',in_out='INPUT',socket_type='NodeSocketGeometry'); ng.interface.new_socket('Geometry',in_out='OUTPUT',socket_type='NodeSocketGeometry')
+    N_=ng.nodes; L_=ng.links; gi=N_.new('NodeGroupInput'); go=N_.new('NodeGroupOutput')
+    dp=N_.new('GeometryNodeDistributePointsOnFaces'); dp.inputs['Density'].default_value=density; dp.inputs['Seed'].default_value=seed
+    ci=N_.new('GeometryNodeCollectionInfo'); ci.inputs['Collection'].default_value=CL; ci.inputs['Separate Children'].default_value=True; ci.inputs['Reset Children'].default_value=True
+    ip=N_.new('GeometryNodeInstanceOnPoints'); ip.inputs['Pick Instance'].default_value=True
+    rr=N_.new('FunctionNodeRandomValue'); rr.data_type='FLOAT_VECTOR'; rr.inputs['Min'].default_value=(0,0,0); rr.inputs['Max'].default_value=(0.3,0.3,6.28)
+    rs=N_.new('FunctionNodeRandomValue'); rs.data_type='FLOAT'; rs.inputs[2].default_value=0.5; rs.inputs[3].default_value=1.6
+    jg=N_.new('GeometryNodeJoinGeometry')
+    L_.new(gi.outputs[0],dp.inputs['Mesh']); L_.new(dp.outputs['Points'],ip.inputs['Points']); L_.new(ci.outputs[0],ip.inputs['Instance'])
+    L_.new(rr.outputs[0],ip.inputs['Rotation']); L_.new(rs.outputs[1],ip.inputs['Scale'])
+    L_.new(gi.outputs[0],jg.inputs[0]); L_.new(ip.outputs[0],jg.inputs[0]); L_.new(jg.outputs[0],go.inputs[0])
+    md.node_group=ng
+for _o in ('Y_snow','W_snow'): scatter(_o,3.0)
+DETAIL2={'snowm':dict(scale=22,amp=0.16,bump=0.8)}
+for mn,kw in DETAIL2.items():
+    m=bpy.data.materials.get(mn); 
+    if m: m['nx_detail']=0; detail(mn,**kw)

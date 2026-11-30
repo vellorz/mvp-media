@@ -1,0 +1,560 @@
+# Stockholm / Nobel will short (fri-stockholm, Fri Dec 4 2026): Blender builder.   blender -b --python scene_sth.py   -> /root/cc/blend/sth.blend
+# Built on the Barcelona bcn pipeline (lib.py rig from the d5lr4u motion library, cast cards, ink, render setup) + dshadow.py (rules 410 / 429:
+# one directional silhouette shadow per character, no blob, outdoors under the sun and indoors under a visible window / lamp key).
+# Sets (all new): P family parlour (x 0), O inventor's lab (x 100), Q city street + bank, sunny (x 200), T talks room (x 300),
+# H prize hall (x 400), M map table (x 500), C Paris club 1895 (x 600), X Stockholm winter square, low sun (x 700).
+import sys, os, math, random, json
+sys.path.insert(0, '/root/cc/src')
+import bpy, bmesh
+from mathutils import Vector
+import lib as L
+from lib import combo, box, cyl, sph, plane, flat, surf, card_mat, lin, vis, kloc, krot, kscale, empty, cam, char, face, faces, arm, bob, finish, lipsync, turn, look
+import dshadow as DS
+END = 1941
+sc = L.init(END); R = random.Random(7)
+WORDS = json.load(open('/root/cc/vo/vo_final.words.json'))   # [[word, start, end], ...] on the trimmed take D
+WT = [(w[0], w[1], w[2]) for w in WORDS]
+def wf(i): return int(round((WORDS[i][1] + 0.1) * 30))
+# shot table: overlaps are dissolves (10 f, both sides moving), touching ranges are hard cuts
+SH = {'S01': (0, 88), 'S02': (82, 170), 'S03': (164, 318), 'S04': (312, 460), 'S05': (454, 560), 'S06': (556, 646), 'S07': (640, 776),
+      'S08': (770, 904), 'S09': (900, 982), 'S10': (978, 1088), 'S11': (1080, 1208), 'S12': (1204, 1294), 'S13': (1288, 1400),
+      'S14': (1394, 1566), 'S15': (1560, 1668), 'S16': (1662, 1776), 'S17': (1770, END)}
+sc['shots'] = json.dumps(SH)
+LENS = {'S01': 40, 'S02': 38, 'S03': 36, 'S04': 28, 'S05': 32, 'S06': 30, 'S07': 28, 'S08': 32, 'S09': 40, 'S10': 38, 'S11': 26, 'S12': 34,
+        'S13': 38, 'S14': 30, 'S15': 30, 'S16': 30, 'S17': 30}   # r2: x1.3-1.4 on character shots (stills r1 framed the tall cast at ~25 % of frame height; Rick mid shots ~50-60 %)
+for n in SH: cam(n, LENS[n], 8.0)
+def S(n): return SH[n]
+def C(n): return L.chr_coll(n)
+PATHS = {}
+def path(n, keys): PATHS.setdefault(n, []).extend(keys)   # r4 (rule 432): applied after the kinetic pass (whip-ins + orbit drift) below
+ALL = []; COMBOS = []; WALKS = []; LIGHT_OF = {}   # LIGHT_OF[shot] = dshadow target for that shot's characters
+def char_on(inst, kind, shot, loc, rng, face0=None, arms=('arm', 'arm'), walker=False, scale=1.0):
+    ch = char(inst, kind, shot, loc, rng, face0, arms=arms, walker=walker, scale=scale); ALL.append(ch); return ch
+def drift_faces(ch, f0, f1, pool, seed, step=(20, 38)):
+    rr = random.Random(seed); f = f0; seq = []
+    while f < f1: seq.append((f, rr.choice(pool))); f += rr.randint(*step)
+    faces(ch, seq)
+def card(n, loc, w, h, img, rotz=0.0, emit=0.25, coll=None, ink=False, face_='-Y'):
+    o = plane(n, loc, w, h, card_mat(img, img, emit=emit), coll=coll or L.C_NOI, face=face_); o.rotation_euler = (0, 0, rotz)
+    if not ink: o['noink'] = 1
+    return o
+def fxcard(n, img, loc, f0, dur, size, coll, face_='-Y', grow=1.4, rise=0.0, dx=0.0):
+    """flat inked 2D FX sprite (rule 422), stepped on twos"""
+    o = plane(n, loc, size, size, card_mat(img, img, emit=0.6), coll=coll, face=face_); o['noink'] = 1; o.visible_shadow = False
+    for k in range(0, dur + 1, 2):
+        s_ = 1 + (grow - 1) * k / max(1, dur); o.scale = (s_, s_, s_); o.keyframe_insert('scale', frame=f0 + k)
+        o.location = (loc[0] + dx * k / max(1, dur), loc[1], loc[2] + rise * k / max(1, dur)); o.keyframe_insert('location', frame=f0 + k)
+    vis(o, [(f0, f0 + dur)])
+    for fc in o.animation_data.action.fcurves:
+        if fc.data_path in ('scale', 'location'):
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+    return o
+def plight(n, loc, energy, col=(1.0, 0.8, 0.55), size=0.3, kind='POINT', shadow=True):
+    ld = bpy.data.lights.new(n, kind); ld.energy = energy; ld.color = col
+    if kind in ('POINT', 'SPOT'): ld.shadow_soft_size = size
+    if kind == 'AREA': ld.size = size
+    ld.cycles.cast_shadow = shadow
+    lo = bpy.data.objects.new(n, ld); L.C_SET.objects.link(lo); lo.location = loc; return lo
+def spot_at(n, loc, target, energy, col=(1.0, 0.88, 0.70), size=0.06, angle=70):
+    lo = plight(n, loc, energy, col, size, 'SPOT'); lo.data.spot_size = math.radians(angle); lo.data.spot_blend = 0.35
+    d = Vector(target) - Vector(loc); lo.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); return lo
+def room(px, w, d, h, wall_mat, floor_mat, win=None, ceil_col=(214, 200, 178), back_y=None):
+    """closed box room centred on x=px (floor z 0, back wall at +y); win=('R'|'L'|'B', centre_along, width, z0, z1) cuts a window opening
+    with blind slats in the given wall; the ceiling casts shadows so light enters only through the window (one key per room)"""
+    by = back_y if back_y is not None else d / 2
+    box(f'r{px}_floor', (px, 0, -0.05), (w, d, 0.1), floor_mat, bv=0)['noink'] = 1
+    c_ = box(f'r{px}_ceil', (px, 0, h + 0.05), (w, d, 0.1), flat(f'ceil{px}', lin(ceil_col), 0.9), bv=0); c_['noink'] = 1
+    box(f'r{px}_front', (px, -d / 2 - 0.2, h / 2), (w, 0.1, h), wall_mat, bv=0)['noink'] = 1   # behind every camera: closes the box
+    def wall(nm, cx, cy, sx, sy, cut=None):
+        if not cut:
+            o = box(nm, (cx, cy, h / 2), (sx, sy, h), wall_mat, bv=0); o['noink'] = 1; return
+        along, ww, z0, z1 = cut; horiz = sx > sy; L0 = (cx - sx / 2) if horiz else (cy - sy / 2); L1 = (cx + sx / 2) if horiz else (cy + sy / 2)
+        a0, a1 = along - ww / 2, along + ww / 2
+        def seg(nm2, s0, s1, z_0, z_1):
+            if s1 - s0 < 0.01 or z_1 - z_0 < 0.01: return
+            c = ((s0 + s1) / 2, cy) if horiz else (cx, (s0 + s1) / 2); sz = (s1 - s0, sy) if horiz else (sx, s1 - s0)
+            o = box(nm2, (c[0], c[1], (z_0 + z_1) / 2), (sz[0], sz[1], z_1 - z_0), wall_mat, bv=0); o['noink'] = 1
+        seg(nm + '_a', L0, a0, 0, h); seg(nm + '_b', a1, L1, 0, h); seg(nm + '_lo', a0, a1, 0, z0); seg(nm + '_hi', a0, a1, z1, h)
+        # blind slats (the gobo) + frame
+        fr = flat('winframe', lin((236, 228, 210)), 0.6)
+        for k in range(int((z1 - z0) / 0.13)):
+            z = z0 + 0.08 + k * 0.13
+            if horiz: box(f'{nm}_slat{k}', (along, cy, z), (ww, 0.05, 0.035), fr, bv=0)['noink'] = 1
+            else: box(f'{nm}_slat{k}', (cx, along, z), (0.05, ww, 0.035), fr, bv=0)['noink'] = 1
+        # bright sky card outside the window (emission, casts nothing)
+        off = 0.6
+        if horiz: s_ = card(nm + '_sky', (along, cy + off, (z0 + z1) / 2), ww + 0.4, z1 - z0 + 0.4, 'sky_paris', emit=1.4)
+        else:
+            s_ = card(nm + '_sky', (cx + (off if cx > px else -off), along, (z0 + z1) / 2), ww + 0.4, z1 - z0 + 0.4, 'sky_paris', emit=1.4, rotz=math.pi / 2)
+        s_.visible_shadow = False; s_.visible_diffuse = False
+    wall(f'r{px}_back', px, by + 0.1, w, 0.2, win[1:] if win and win[0] == 'B' else None)
+    wall(f'r{px}_left', px - w / 2 - 0.1, 0, 0.2, d, win[1:] if win and win[0] == 'L' else None)
+    wall(f'r{px}_right', px + w / 2 + 0.1, 0, 0.2, d, win[1:] if win and win[0] == 'R' else None)
+def table(n, c, w, d, h=0.76, top=None, leg=None):
+    top = top or flat('tabletop', lin((118, 78, 50)), 0.7); leg = leg or flat('tableleg', lin((90, 60, 40)), 0.8)
+    box(n + '_top', (c[0], c[1], h), (w, d, 0.06), top, bv=0.01)
+    for sx in (-1, 1):
+        for sy in (-1, 1): box(f'{n}_leg{sx}{sy}', (c[0] + sx * (w / 2 - 0.08), c[1] + sy * (d / 2 - 0.08), h / 2), (0.07, 0.07, h), leg, bv=0.005)
+def frame_pic(n, c, w, h, img, rotz=0.0, frame_col=(120, 84, 40)):
+    box(n + '_fr', (c[0], c[1] + 0.02, c[2]), (w + 0.12, 0.04, h + 0.12), flat('pfr' + str(frame_col[0]), lin(frame_col), 0.6), bv=0.01)
+    return card(n, (c[0], c[1] - 0.005, c[2]), w, h, img, rotz, emit=0.3)
+def chair(n, c, rot=0.0):
+    W_ = flat('chairwood', lin((110, 70, 44)), 0.7)
+    box(n + '_seat', (c[0], c[1], 0.46), (0.46, 0.46, 0.06), W_, bv=0.01)
+    for sx in (-1, 1):
+        for sy in (-1, 1): box(f'{n}_l{sx}{sy}', (c[0] + sx * 0.19, c[1] + sy * 0.19, 0.23), (0.05, 0.05, 0.46), W_, bv=0.005)
+    box(n + '_back', (c[0], c[1] + 0.21, 0.78), (0.46, 0.05, 0.6), W_, bv=0.01)
+# ======================= world + the outdoor suns (interiors are closed boxes, so the sun never enters them) =======================
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; BG = w.node_tree.nodes['Background']
+BG.inputs['Color'].default_value = (*lin((160, 196, 226)), 1); BG.inputs['Strength'].default_value = 0.9
+bpy.ops.object.light_add(type='SUN', rotation=(math.radians(48), 0, math.radians(-38))); SUNQ = bpy.context.object; SUNQ.name = 'sunQ'
+SUNQ.data.angle = math.radians(1.5); SUNQ.data.color = (1.0, 0.94, 0.84)
+bpy.ops.object.light_add(type='SUN', rotation=(math.radians(58), 0, math.radians(-40))); SUNX = bpy.context.object; SUNX.name = 'sunX'   # r3: winter sun 32 deg up from the side [INFERRED: real Stockholm Dec sun ~7 deg, but at 14 deg r2 the shadows hid behind the characters]
+SUNX.data.angle = math.radians(1.2); SUNX.data.color = (1.0, 0.82, 0.62)
+for f_, eq, ex in ((0, 4.4, 0.0), (1720, 0.0, 3.6)):   # switch inside S16 (closed Paris club); neither outdoor set is on screen there
+    SUNQ.data.energy = eq; SUNX.data.energy = ex
+    SUNQ.data.keyframe_insert('energy', frame=f_); SUNX.data.keyframe_insert('energy', frame=f_)
+for o_ in (SUNQ, SUNX):
+    for fc in o_.data.animation_data.action.fcurves:
+        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+T_SUNQ = DS.sun_target(SUNQ); T_SUNX = DS.sun_target(SUNX)
+WOOD = flat('wood', lin((150, 104, 66)), 0.8); DWOOD = flat('dwood', lin((104, 70, 46)), 0.8)
+# ======================= SET P: family parlour (x=0), window with blinds on the right; key = warm spot through the blinds (rule 429) =======================
+PX = 0
+room(PX, 7.0, 7.0, 3.2, surf('wp_parlour', 'wp_parlour', (3, 3)), surf('wood_sth', 'wood_sth', (2, 2)), win=('R', 0.4, 2.0, 0.9, 2.5))
+KEY_P = spot_at('P_key', (PX + 4.6, 0.4, 2.6), (PX + 0.3, 0.6, 0.4), 2600, angle=60)
+plight('P_fill', (PX - 1.0, -2.6, 2.6), 160, (0.92, 0.9, 1.0), 3.5, 'AREA', shadow=False).rotation_euler = (math.radians(70), 0, math.radians(200))
+table('P_table', (PX, 1.2), 2.2, 1.1)
+box('P_sofa', (PX - 2.2, 2.7, 0.42), (2.2, 0.8, 0.84), flat('sofa', lin((70, 96, 80)), 0.85), bv=0.06)
+box('P_sofaback', (PX - 2.2, 3.05, 0.95), (2.2, 0.22, 0.9), flat('sofa', lin((70, 96, 80)), 0.85), bv=0.06)
+frame_pic('P_pic', (PX + 0.9, 3.38, 2.0), 0.8, 0.6, 'sky_sth')
+box('P_door', (PX - 3.38, -0.6, 1.1), (0.08, 1.0, 2.2), DWOOD, bv=0.01)
+cyl('P_lamp', (PX - 0.9, 1.25, 0.98), 0.12, 0.38, flat('lampshade', lin((230, 200, 150)), 0.5, emit=1.5), v=16)
+# the will on the table (flat sheet), the dynamite stick (hook macro): red cylinder, label card, white fuse
+WILL_P = plane('P_will', (PX + 0.15, 1.05, 0.795), 0.30, 0.41, card_mat('will0', 'will0', emit=0.3), horiz=True); WILL_P['noink'] = 1; WILL_P.rotation_euler = (0, 0, math.radians(-8))
+DYN = cyl('P_dyn', (PX - 0.35, 0.95, 0.83), 0.035, 0.26, flat('dynred', lin((196, 44, 40)), 0.6), v=16, rot=(0, math.radians(90), math.radians(20)))
+DYNL = card('P_dynlabel', (PX - 0.35, 0.913, 0.835), 0.16, 0.05, 'dyn_label', rotz=math.radians(20), emit=0.4)
+FUSE = cyl('P_fuse', (PX - 0.49, 1.0, 0.86), 0.006, 0.1, flat('fuse', lin((240, 236, 226)), 0.8), v=8, rot=(math.radians(60), 0, math.radians(20)))
+LIGHT_OF.update({s_: DS.lamp_target(KEY_P, 'SHT_P') for s_ in ()})
+T_P = DS.lamp_target(KEY_P, 'SHT_P')
+# ======================= SET O: inventor's lab (x=100): bench, flasks, window left; key spot through the window =======================
+OX = 100
+room(OX, 6.5, 6.0, 3.2, surf('lab_wall', 'lab_wall', (2, 2)), surf('wood_dark', 'wood_dark', (2, 2)), win=('L', 0.6, 1.8, 0.9, 2.6))
+KEY_O = spot_at('O_key', (OX - 4.4, 0.6, 2.7), (OX + 0.2, 0.5, 0.3), 2300, angle=60)
+plight('O_fill', (OX + 1.5, -2.4, 2.6), 120, (0.9, 0.92, 1.0), 3.0, 'AREA', shadow=False).rotation_euler = (math.radians(70), 0, math.radians(160))
+table('O_bench', (OX + 0.6, 1.9), 2.6, 0.8, 0.9)
+GL = flat('glass', lin((170, 210, 200)), 0.2, emit=0.2)
+for i, (x, hh, col) in enumerate([(-0.4, 0.26, (120, 200, 120)), (0.0, 0.34, (230, 120, 80)), (0.5, 0.22, (120, 150, 230)), (1.0, 0.3, (230, 200, 90))]):
+    cyl(f'O_flask{i}', (OX + 0.6 + x, 1.85, 0.93 + hh / 2), 0.07, hh, GL, v=16); cyl(f'O_liq{i}', (OX + 0.6 + x, 1.85, 0.93 + hh * 0.3), 0.065, hh * 0.55, flat(f'liq{i}', lin(col), 0.3, emit=0.6), v=16)
+box('O_crate', (OX - 1.6, 2.2, 0.3), (0.9, 0.6, 0.6), WOOD, bv=0.02); card('O_cratelabel', (OX - 1.6, 1.895, 0.32), 0.5, 0.16, 'dyn_label', emit=0.3)
+frame_pic('O_emptyframe', (OX + 1.8, 2.88, 1.9), 0.5, 0.6, 'wp_talks', frame_col=(150, 110, 60))   # "no wife, no kids": one empty picture frame
+FOLDER = box('O_folder', (OX + 0.4, 1.55, 0.95), (0.34, 0.26, 0.04), flat('folder', lin((150, 40, 48)), 0.7), bv=0.005)
+T_O = DS.lamp_target(KEY_O, 'SHT_O')
+# ======================= SET Q: city street with the BANK (x=200), sunny (rule 410) =======================
+QX = 200
+box('Q_road', (QX, -1, -0.05), (80, 9, 0.1), surf('cobbles_sth', 'cobbles_sth', (3, 3)), bv=0)['noink'] = 1
+box('Q_walk', (QX, 4.6, 0.06), (80, 3.6, 0.12), flat('pave', lin((200, 188, 168)), 0.85), bv=0.01)['noink'] = 1
+box('Q_curb', (QX, 2.78, 0.07), (80, 0.16, 0.14), flat('curb', lin((150, 146, 140)), 0.8), bv=0.01)
+def building(n, x, y, w_, h_, img, depth=6.0, emit=0.22, roof=(150, 90, 70)):
+    yb = y + depth / 2
+    box(n + '_blk', (x, yb, h_ / 2), (w_, depth, h_), flat(n + '_wall', lin((200, 170, 140)), 0.9), bv=0.02)
+    o = card(n + '_fac', (x, y - 0.012, h_ / 2), w_, h_, img, emit=emit)
+    box(n + '_corn', (x, y - 0.12, h_ + 0.12), (w_ + 0.2, 0.36, 0.24), flat('cornice', lin((226, 210, 180)), 0.8), bv=0.02)
+    box(n + '_roof', (x, yb, h_ + 0.32), (w_, depth, 0.2), flat('roof' + str(roof[0]), lin(roof), 0.9), bv=0.02); return o
+for i, x in enumerate([-12, -6, 6, 12, -18, 18]): building(f'Q_b{i}', QX + x, 6.4, 6.0, 10.0, f'facP{i % 3}')
+building('Q_bank', QX, 6.4, 6.0, 10.0, 'facP2')
+for k in range(4): cyl(f'Q_col{k}', (QX - 2.1 + k * 1.4, 6.0, 1.6), 0.18, 3.2, flat('stonecol', lin((230, 222, 204)), 0.7), v=16)
+box('Q_pediment', (QX, 6.0, 3.4), (5.6, 0.6, 0.4), flat('stonecol', lin((230, 222, 204)), 0.7), bv=0.02)
+card('Q_banksign', (QX, 5.66, 3.95), 2.0, 0.5, 'sign_bank', emit=0.5, ink=True)
+box('Q_bankdoor', (QX, 6.38, 1.2), (1.4, 0.1, 2.4), flat('bankdoor', lin((70, 48, 34)), 0.7), bv=0.01)
+for i, x in enumerate([-8, -3, 3, 8, 14, -14]):
+    cyl(f'Q_lamp{i}', (QX + x, 3.3, 1.7), 0.06, 3.4, flat('iron', lin((52, 62, 58)), 0.6), v=10)
+    box(f'Q_lampc{i}', (QX + x, 3.3, 3.5), (0.3, 0.3, 0.4), flat('lampglassD', lin((240, 226, 190)), 0.4), bv=0.02)
+for i, x in enumerate([-10, -4, 4, 10]): building(f'Q_n{i}', QX + x, -13.0, 6.0, 10.0, f'facP{(i + 1) % 3}', depth=6.0).rotation_euler = (0, 0, math.pi)
+sky_q = card('Q_sky', (QX, 40, 14), 140, 50, 'sky_paris', emit=1.0); sky_q.visible_shadow = False; sky_q['fly'] = 1
+# ======================= SET T: talks room (x=300): long table, hanging lamp (the visible key), calendar wall =======================
+TX = 300
+room(TX, 8.0, 7.0, 3.4, surf('wp_talks', 'wp_talks', (3, 3)), surf('wood_dark', 'wood_dark', (2, 2)), win=None)
+table('T_table', (TX, 0.9), 3.6, 1.2)
+cyl('T_lampcord', (TX, 0.9, 2.95), 0.01, 0.9, flat('cord', lin((30, 26, 24)), 0.8), v=6)
+cyl('T_lampshade', (TX, 0.9, 2.45), 0.32, 0.22, flat('tshade', lin((60, 110, 80)), 0.5), v=24, r2=0.12)
+sph('T_bulb', (TX, 0.9, 2.33), 0.07, flat('bulb', lin((255, 230, 170)), 0.3, emit=12.0))
+KEY_T = plight('T_key', (TX, 0.9, 2.28), 420, (1.0, 0.84, 0.62), 0.05)
+plight('T_fill', (TX, -2.8, 2.4), 140, (0.85, 0.9, 1.0), 4.0, 'AREA', shadow=False).rotation_euler = (math.radians(75), 0, 0)
+CAL = []
+for k, y in enumerate((1897, 1898, 1899, 1900)):
+    c_ = card(f'T_cal{y}', (TX + 1.9, 3.38, 2.0), 0.5, 0.62, f'cal{y}', emit=0.35, ink=True); CAL.append(c_)
+MBAG = plane('T_moneybag', (TX, 0.9, 1.0), 0.42, 0.42, card_mat('moneybag', 'moneybag', emit=0.3), face='-Y'); MBAG['noink'] = 1
+for k, x in enumerate((-1.2, -0.4, 0.4, 1.2)): box(f'T_papers{k}', (TX + x, 0.75, 0.80), (0.3, 0.22, 0.02 + 0.02 * k), flat('papers', lin((240, 232, 214)), 0.8), bv=0.002)
+T_T = DS.lamp_target(KEY_T, 'SHT_T')
+# ======================= SET H: prize hall (x=400): stage, five pedestals with medals + plaques, banner, chandeliers (key = big chandelier) =======================
+HX = 400
+room(HX, 12.0, 10.0, 6.0, surf('wp_hall', 'wp_hall', (4, 3)), surf('wood_sth', 'wood_sth', (3, 3)), win=None, ceil_col=(230, 214, 180))
+STAGEM = flat('stage', lin((130, 40, 50)), 0.08); STAGEM.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.5   # r4 REFLECTIVE HERO SURFACE (404/420, matrix row 15): lacquered red stage, roughness 0.08
+box('H_stage', (HX, 2.6, 0.3), (9.0, 3.6, 0.6), STAGEM, bv=0.03)
+BANNER = card('H_banner', (HX, 4.86, 3.9), 5.2, 1.3, 'banner1901', emit=0.45, ink=True)
+CH = sph('H_chand', (HX, 0.5, 4.9), 0.45, flat('chand', lin((255, 226, 150)), 0.2, emit=9.0))
+KEY_H = plight('H_key', (HX, 0.3, 4.6), 2200, (1.0, 0.86, 0.66), 0.25)
+plight('H_fill', (HX, -4.2, 3.4), 400, (0.88, 0.9, 1.0), 6.0, 'AREA', shadow=False).rotation_euler = (math.radians(75), 0, 0)
+PED = []; MED = []
+for k in range(5):
+    x = HX - 3.2 + k * 1.6
+    box(f'H_ped{k}', (x, 1.8, 0.6 + 0.55), (0.6, 0.6, 1.1), flat('ped', lin((236, 226, 206)), 0.6), bv=0.02)
+    pl = card(f'H_plq{k}', (x, 1.49, 1.25), 0.56, 0.16, f'plq{k}', emit=0.45, ink=True)
+    m = plane(f'H_medal{k}', (x, 1.8, 1.95), 0.42, 0.42, card_mat(f'medal{k}', f'medal{k}', emit=0.5), face='-Y'); m['noink'] = 1; MED.append(m); PED.append(x)
+T_H = DS.lamp_target(KEY_H, 'SHT_H')
+# ======================= SET M: map table (x=500): the big physical map, pins (scale-breaking physical chart, rule 424) =======================
+MX = 500
+box('M_table', (MX, 0, 0.35), (5.0, 5.0, 0.7), DWOOD, bv=0.04)
+MAP = plane('M_map', (MX, 0, 0.705), 4.6, 4.6, card_mat('map_eu', 'map_eu', emit=0.35), horiz=True); MAP['noink'] = 1
+for nm_, (u, v) in (('S', (1380, 820)), ('P', (640, 1560))):
+    px_ = MX - 2.3 + 4.6 * u / 2048; py_ = 2.3 - 4.6 * v / 2048
+    cyl(f'M_pin{nm_}', (px_, py_, 0.82), 0.012, 0.24, flat('pinsteel', lin((180, 180, 190)), 0.3), v=8); sph(f'M_pinh{nm_}', (px_, py_, 0.95), 0.05, flat('pinred', lin((190, 40, 48)), 0.4))
+plight('M_key', (MX + 1.5, -1.5, 4.0), 900, (1.0, 0.9, 0.75), 0.4)
+w_m = card('M_wall', (MX, 6, 2), 20, 10, 'wp_club', emit=0.15)
+# ======================= SET C: Paris club 1895 (x=600): panelled room, window with blinds (key), writing table, sign =======================
+CX = 600
+room(CX, 7.0, 6.5, 3.4, surf('wp_club', 'wp_club', (3, 3)), surf('wood_dark', 'wood_dark', (2, 2)), win=('R', 0.2, 1.8, 0.9, 2.6))
+KEY_C = spot_at('C_key', (CX + 4.6, 0.2, 2.7), (CX + 0.2, 0.6, 0.3), 2400, angle=60)
+plight('C_fill', (CX - 1.0, -2.4, 2.6), 150, (0.92, 0.9, 1.0), 3.5, 'AREA', shadow=False).rotation_euler = (math.radians(70), 0, math.radians(200))
+card('C_sign', (CX - 0.1, 3.13, 2.75), 1.9, 0.36, 'sign_club', emit=0.45, ink=True)
+table('C_desk', (CX, 1.0), 1.6, 0.9)
+WILL_C = plane('C_will', (CX - 0.05, 0.95, 0.795), 0.30, 0.41, card_mat('will0b', 'will0', emit=0.3), horiz=True); WILL_C['noink'] = 1
+cyl('C_ink', (CX + 0.45, 1.2, 0.83), 0.04, 0.07, flat('inkwell', lin((30, 30, 50)), 0.3), v=12)
+for k, (x, y) in enumerate(((-2.3, 2.6), (2.2, 2.7))): box(f'C_arm{k}', (CX + x, y, 0.45), (0.9, 0.8, 0.9), flat('leather', lin((110, 50, 40)), 0.6), bv=0.08)
+box('C_bar', (CX - 2.6, 1.2, 0.55), (0.6, 2.2, 1.1), DWOOD, bv=0.02)
+T_C = DS.lamp_target(KEY_C, 'SHT_C')
+# ======================= SET X: Stockholm winter square (x=700): snow, colourful facades, PRIZE DAY hall, the poster on an easel (payoff) =======================
+XX = 700
+box('X_snow', (XX, 0, -0.05), (90, 60, 0.1), surf('snow', 'snow', (4, 4)), bv=0)['noink'] = 1
+for i, x in enumerate([-15, -9, 9, 15, -21, 21]): building(f'X_b{i}', XX + x, 6.4, 6.0, 11.0, f'facS{i % 5}', roof=(60, 70, 80))
+building('X_hall', XX, 6.4, 6.0, 12.0, 'facS2', roof=(60, 70, 80))
+for k in range(4): cyl(f'X_col{k}', (XX - 2.1 + k * 1.4, 6.0, 1.7), 0.2, 3.4, flat('stonecolX', lin((236, 230, 220)), 0.7), v=16)
+card('X_hallsign', (XX - 0.8, 5.66, 4.1), 1.5, 0.28, 'sign_hall', emit=0.5, ink=True)
+for i, x in enumerate([-12, -5, 5, 12]):
+    cyl(f'X_lamp{i}', (XX + x, 3.4, 1.7), 0.06, 3.4, flat('iron', lin((52, 62, 58)), 0.6), v=10)
+    box(f'X_lampc{i}', (XX + x, 3.4, 3.5), (0.3, 0.3, 0.4), flat('lampglassX', lin((255, 220, 150)), 0.4, emit=2.0), bv=0.02)
+# snow on the roofs and kerbs (creative environment detail, rule 379): soft drifts
+for i, x in enumerate([-15, -9, 0, 9, 15]): box(f'X_roofsnow{i}', (XX + x, 7.4, 11.5 if x else 12.5), (6.2, 6.2, 0.2), flat('snowcap', lin((240, 244, 250)), 0.9), bv=0.08)
+for i in range(9): sph(f'X_drift{i}', (XX - 8 + i * 2.0, 3.0 + R.uniform(-0.2, 0.2), 0.0), 0.5 + R.uniform(0, 0.3), flat('snowdrift', lin((238, 242, 250)), 0.9), sc_=(1.6, 0.8, 0.45))
+# the poster: easel in front of the hall, poster quad added by posterquad step (rule: whole poster incl. border and bottom text)
+EASEL = flat('easel', lin((120, 80, 46)), 0.7)
+for sx in (-1, 1): box(f'X_easel_leg{sx}', (XX + 2.9 + sx * 0.32, 2.2, 0.85), (0.05, 0.05, 1.7), EASEL, bv=0.005).rotation_euler = (math.radians(-8), math.radians(sx * 9), 0)
+box('X_easel_ledge', (XX + 2.9, 2.12, 0.62), (0.8, 0.1, 0.04), EASEL, bv=0.005)
+POSTER_IMG = '/root/cc/tex/poster_stockholm.png' if os.path.exists('/root/cc/tex/poster_stockholm.png') else None
+pw, ph = 0.70, 1.05   # 1024x1536 poster at 2:3
+PST = plane('X_poster', (XX + 2.9, 2.06, 0.64 + ph / 2 + 0.02), pw, ph, card_mat('poster', POSTER_IMG or 'sky_sth', emit=0.45), coll=L.C_NOI, face='-Y'); PST['noink'] = 1
+PST.rotation_euler = (math.radians(-8), 0, 0)
+box('X_poster_back', (XX + 2.9, 2.085, 0.64 + ph / 2 + 0.02), (pw + 0.04, 0.02, ph + 0.04), flat('posterback', lin((60, 50, 44)), 0.8), bv=0).rotation_euler = (math.radians(-8), 0, 0)
+sky_x = card('X_sky', (XX, 50, 16), 160, 60, 'sky_sth', emit=1.0); sky_x.visible_shadow = False; sky_x['fly'] = 1
+# =====================================================================================================================================
+SPEED = {'st': 0.096 / 10, 'nm': 0.140 / 8, 'br': 0.186 / 6, 'jog': 0.06, 'sprint': 0.10}   # runs: bcn jog 0.06 m/f
+def walk_move(ch, f, name, side, face_, dirv=None):
+    WALKS.append((ch, f, name, side, face_)); combo(ch, f, name, side=side, face=face_)
+    st = L.MO.COMBOS[name].get('walk_style', name); ev = [e for e in L.MO.COMBOS[name]['events'] if e['ch'] == 'legs']; a, b = f + ev[0]['at'], f + ev[-1]['at']
+    r = ch['root']; p0 = tuple(r.location); d = SPEED.get(st, 0.03) * (b - a) * L.HR   # rule 412 tall legs: stride travel x HR (London note) or the feet skate
+    p1 = (p0[0] + dirv[0] * d, p0[1] + dirv[1] * d, p0[2]) if dirv else (p0[0] + side * d, p0[1], p0[2])
+    kloc(r, a, p0); kloc(r, b, p1)
+    for fc in r.animation_data.action.fcurves:
+        if fc.data_path == 'location':
+            for kp in fc.keyframe_points:
+                if kp.co[0] in (a, b): kp.interpolation = 'LINEAR'
+    r.location = p1; return f + max(e['at'] for e in L.MO.COMBOS[name]['events'])
+def walk_far(ch, f0, f1, name, side, face_, dirv=None):
+    f = f0
+    while f < f1 - 4:   # bcn F12 / rule 373: loop while f < shot end (no root slide after the last cycle)
+        f = walk_move(ch, f, name, side, face_, dirv) + 1
+    return f
+SHOT_LIGHT = {}
+def light(shot, tgt): SHOT_LIGHT[shot] = tgt
+# ---- S01 (0-88) hook, parlour: macro on the dynamite stick, fuse spark at f2 (transient with word 1), whip up to the will ----
+s = 'S01'; r = S(s)
+fxcard('S01_spark', 'fx_fuse', (PX - 0.53, 0.98, 0.9), 2, 20, 0.12, C(s), grow=1.8)   # FX1 fuse spark, inked (402/422), 20 f
+fxcard('S01_spark2', 'fx_fuse', (PX - 0.53, 0.98, 0.9), 30, 20, 0.10, C(s), grow=1.5)   # FX2 second fizz, 20 f
+law1 = char_on('S01_lawyer', 'lawyer', s, (PX + 1.6, 2.1, 0), r, 'neutral', arms=('arm', 'arm_will'))
+faces(law1, [(0, 'neutral'), (40, 'skeptical'), (70, 'stern')])
+path(s, [(0, (PX - 0.18, 0.5, 0.98), (PX - 0.45, 0.97, 0.86), 40), (24, (PX - 0.15, 0.45, 1.05), (PX - 0.38, 1.0, 0.87)), (40, (PX - 0.2, -1.6, 1.7), (PX + 0.4, 1.4, 1.25), 28),
+         (88, (PX + 0.1, -2.2, 1.75), (PX + 0.5, 1.6, 1.35))])   # hook flip: macro -> whip up and out (~60 px/f at f26-40)
+light(s, T_P)
+# ---- S02 (82-170): the lawyer reads; the family on the sofa turns; total strangers peek in at the door ----
+s = 'S02'; r = S(s)
+law2 = char_on('S02_lawyer', 'lawyer', s, (PX + 0.6, 1.95, 0), r, 'neutral', arms=('arm', 'arm_will'))
+au2 = char_on('S02_aunt', 'aunt', s, (PX - 1.7, 2.3, 0), r, 'smug'); ne2 = char_on('S02_nephew', 'nephew', s, (PX - 2.6, 2.4, 0), r, 'smug_grin')
+st1 = char_on('S02_strA', 'guestM', s, (PX - 3.0, -0.9, 0), r, 'surprise'); st2 = char_on('S02_strB', 'guestW', s, (PX - 3.05, -0.3, 0), r, 'open_smile')
+faces(law2, [(82, 'neutral'), (110, 'stern'), (140, 'sigh')]); faces(au2, [(82, 'smug'), (128, 'shock')]); faces(ne2, [(82, 'smug_grin'), (132, 'stunned')])
+faces(st1, [(82, 'surprise'), (140, 'happy')]); faces(st2, [(82, 'open_smile'), (146, 'grin')])
+COMBOS += [(au2, 120, 'startle_recoil', 1, 'shock'), (ne2, 126, 'double_take', 1, 'stunned'), (st1, 136, 'wave_hello', 1, 'happy')]
+look(au2, 82, 'smug', 1); look(st2, 82, 'open_smile', 1)
+path(s, [(82, (PX + 1.4, -2.6, 1.8), (PX - 0.6, 1.5, 1.2)), (170, (PX + 0.9, -2.9, 1.9), (PX - 1.2, 1.4, 1.15))])
+light(s, T_P)
+# ---- S03 (164-318) lab flashback: the old inventor alone (one empty frame), hands the red folder to his young helper ----
+s = 'S03'; r = S(s)
+inv3 = char_on('S03_inventor', 'inventor', s, (OX - 0.05, 1.0, 0), r, 'content')
+hel3 = char_on('S03_helper', 'helper', s, (OX + 0.95, 0.6, 0), r, 'surprise')
+faces(inv3, [(164, 'content'), (200, 'sigh'), (240, 'smile'), (280, 'proud')]); faces(hel3, [(164, 'surprise'), (250, 'stunned'), (282, 'determined')])
+COMBOS += [(inv3, 236, 'lean_reach', 1, 'smile'), (hel3, 262, 'eureka_point_up', -1, 'determined'), (inv3, 190, 'glance_shift', -1, 'sigh')]
+turn(inv3, 170, 'content', 0, 2); turn(hel3, 210, 'surprise', 0, -2)
+kloc(FOLDER, 236, (OX + 0.4, 1.55, 0.95)); kloc(FOLDER, 252, (OX + 0.95, 0.9, 1.05)); kloc(FOLDER, 318, (OX + 0.95, 0.9, 1.05))
+path(s, [(164, (OX + 0.4, -2.75, 1.65), (OX + 0.6, 1.2, 1.2)), (240, (OX + 1.0, -2.6, 1.55), (OX + 0.6, 1.0, 1.2)), (318, (OX + 1.0, -2.2, 1.5), (OX + 0.5, 0.9, 1.25))])
+light(s, T_O)
+# ---- S04 (312-460) the family laughs: the aunt's quoted line (lipsync), nephew and niece laugh ----
+s = 'S04'; r = S(s)
+au4 = char_on('S04_aunt', 'aunt', s, (PX + 0.4, 0.1, 0), r, 'laugh'); ne4 = char_on('S04_nephew', 'nephew', s, (PX - 1.3, 1.2, 0), r, 'laugh')
+ni4 = char_on('S04_niece', 'niece', s, (PX - 0.6, 1.6, 0), r, 'cry_laugh')
+faces(au4, [(312, 'smug'), (330, 'laugh'), (366, 'smug_grin')]); faces(ne4, [(312, 'laugh'), (380, 'cry_laugh'), (430, 'laugh')]); faces(ni4, [(312, 'cry_laugh'), (400, 'laugh')])
+q0, q1 = wf(41), int(round((WORDS[48][2] + 0.1) * 30))
+lipsync(au4, WT, q0, q1)
+COMBOS += [(ne4, 330, 'laugh_lean_back', 1, 'laugh'), (ni4, 352, 'laugh_bob', -1, 'cry_laugh'), (au4, 340, 'akimbo_scold', -1, 'smug'), (ne4, 410, 'laugh_bob', 1, 'cry_laugh')]
+look(au4, 312, 'smug', -1); look(ni4, 312, 'cry_laugh', -2)
+path(s, [(312, (PX + 0.3, -3.0, 1.75), (PX - 0.2, 0.8, 1.25)), (460, (PX + 0.15, -2.5, 1.6), (PX - 0.2, 0.6, 1.25))])   # r3: steady framing, slow push (the r2 pan carried the aunt out of frame)
+light(s, T_P)
+# ---- S05 (454-560) street, sunny: the helper squares up ("one job: make that dream come true"): low push-in, sleeves up ----
+s = 'S05'; r = S(s)
+hel5 = char_on('S05_helper', 'helper', s, (QX + 0.3, 1.2, 0.12), r, 'determined', arms=('arm', 'arm_will'))
+faces(hel5, [(454, 'determined'), (500, 'proud'), (536, 'determined')]); COMBOS += [(hel5, 478, 'victory_up', -1, 'determined'), (hel5, 520, 'tilt_talk', 1, 'proud')]
+turn(hel5, 460, 'determined', 0, 1)
+path(s, [(454, (QX - 1.6, -3.6, 0.7), (QX + 0.3, 1.2, 1.45)), (510, (QX - 0.4, -2.6, 0.8), (QX + 0.3, 1.2, 1.45)), (560, (QX + 0.2, -2.1, 0.9), (QX + 0.3, 1.2, 1.4))])
+light(s, T_SUNQ)
+# ---- S06 (556-646) parlour: tug of war over the will; the nephew flings it toward the bin ("thrown out") ----
+s = 'S06'; r = S(s)
+au6 = char_on('S06_aunt', 'aunt', s, (PX - 0.7, 0.6, 0), r, 'angry'); ne6 = char_on('S06_nephew', 'nephew', s, (PX + 0.4, 0.7, 0), r, 'angry_squint')
+law6 = char_on('S06_lawyer', 'lawyer', s, (PX + 1.4, 1.6, 0), r, 'stern')
+faces(au6, [(556, 'angry'), (600, 'shout')]); faces(ne6, [(556, 'angry_squint'), (604, 'manic_grin')]); faces(law6, [(556, 'stern'), (610, 'shock')])
+COMBOS += [(au6, 566, 'lean_reach', 1, 'angry'), (ne6, 572, 'lean_reach', -1, 'angry_squint'), (ne6, 602, 'toss', 1, 'manic_grin'), (law6, 612, 'startle_recoil', -1, 'shock')]
+BIN = cyl('S06_bin', (PX + 2.4, 0.2, 0.28), 0.2, 0.56, flat('bin', lin((120, 120, 130)), 0.6), v=16, coll=C(s))
+WT6 = plane('S06_will', (PX - 0.15, 0.6, 1.2), 0.30, 0.41, card_mat('will0c', 'will0', emit=0.3), coll=C(s), face='-Y'); WT6['noink'] = 1
+for f_, p_ in ((556, (PX - 0.15, 0.55, 1.15)), (566, (PX - 0.25, 0.55, 1.18)), (576, (PX - 0.05, 0.55, 1.18)), (586, (PX - 0.2, 0.55, 1.2)), (602, (PX + 0.1, 0.55, 1.25)),
+               (610, (PX + 1.0, 0.45, 1.7)), (618, (PX + 1.9, 0.3, 1.2)), (624, (PX + 2.4, 0.2, 0.62))):
+    kloc(WT6, f_, p_)
+vis(WT6, [(556, 624)])   # it lands in the bin (falling object: source + landing, rule 382)
+path(s, [(556, (PX + 0.4, -3.0, 1.6), (PX + 0.2, 0.6, 1.2)), (600, (PX + 0.6, -2.9, 1.7), (PX + 0.2, 0.6, 1.2)), (646, (PX + 1.9, -2.6, 1.5), (PX + 1.8, 0.4, 0.9))])   # follows the throw (object-follow)
+light(s, T_P)
+# ---- S07 (640-776) street, sunny (rule 410): the helper sprints with the bond case into the bank; the nephew jogs after him, too late ----
+s = 'S07'; r = S(s)
+hel7 = char_on('S07_helper', 'helper', s, (QX - 10.5, 2.0, 0.12), r, 'determined', arms=('arm', 'arm_bondcase'))
+ne7 = char_on('S07_nephew', 'nephew', s, (QX - 15.0, 1.6, 0.12), r, 'angry')
+f7 = walk_far(hel7, 646, 736, 'sprint', 1, 'determined')
+walk_far(ne7, 680, 776, 'jog', 1, 'angry')
+faces(hel7, [(736, 'smug'), (750, 'proud')]); look(hel7, 740, 'smug', -2)
+path(s, [(640, (QX - 11.5, -2.2, 1.0), (QX - 10.0, 2.0, 2.3)), (700, (QX - 5.5, -2.2, 1.0), (QX - 4.3, 2.0, 2.5)), (776, (QX - 1.2, -4.4, 1.5), (QX, 3.2, 3.0))])   # r4b (matrix row 4): low angle up, sky gradient above the facades; helper bigger   # object-follow on the run, crane up to the bank
+light(s, T_SUNQ)
+# ---- S08 (770-904) talks room: lawyer, aunt, state man, helper around the table; the calendar flips 1897-1900 ----
+s = 'S08'; r = S(s)
+law8 = char_on('S08_lawyer', 'lawyer', s, (TX - 0.95, 1.75, 0), r, 'stern'); au8 = char_on('S08_aunt', 'aunt', s, (TX - 0.15, 1.8, 0), r, 'annoyed')
+sm8 = char_on('S08_state', 'stateman', s, (TX + 0.8, 1.75, 0), r, 'stern'); hel8 = char_on('S08_helper', 'helper', s, (TX + 1.4, -0.2, 0), r, 'determined')
+drift_faces(law8, 770, 904, ['stern', 'annoyed', 'skeptical', 'sigh'], 81); drift_faces(au8, 770, 904, ['annoyed', 'angry', 'frown', 'sigh'], 82)
+drift_faces(sm8, 770, 904, ['stern', 'skeptical', 'sigh', 'annoyed'], 83); faces(hel8, [(770, 'determined'), (840, 'sigh'), (880, 'determined')])
+COMBOS += [(law8, 790, 'tilt_talk', 1, 'stern'), (au8, 812, 'cross_arms_huff', -1, 'annoyed'), (sm8, 836, 'dip_talk', -1, 'stern'), (hel8, 856, 'think_chin', -1, 'determined')]
+for k, c_ in enumerate(CAL): vis(c_, [(770 + k * 33, 770 + (k + 1) * 33 - 1)] if k < 3 else [(770 + k * 33, 904)])   # one year per page (rule 327)
+path(s, [(770, (TX + 2.6, -2.8, 2.4), (TX, 1.4, 1.1)), (840, (TX + 2.2, -2.4, 2.3), (TX + 0.4, 1.4, 1.15)), (904, (TX + 1.6, -2.0, 2.2), (TX + 0.4, 1.5, 1.2))])
+light(s, T_T)
+# ---- S09 (900-982) the same fight: the aunt slams the table, the money bag jumps ----
+s = 'S09'; r = S(s)
+au9 = char_on('S09_aunt', 'aunt', s, (TX - 0.3, 1.75, 0), r, 'shout'); sm9 = char_on('S09_state', 'stateman', s, (TX + 0.55, 1.8, 0), r, 'annoyed')
+faces(au9, [(900, 'angry'), (914, 'shout'), (950, 'angry_squint')]); faces(sm9, [(900, 'annoyed'), (930, 'sigh')])
+COMBOS += [(au9, 908, 'swing_down', 1, 'shout'), (sm9, 940, 'glance_shift', -1, 'sigh')]
+_sf = au9['F']['shout']; _rg = _sf.copy(); _rg.name = 'S09_aunt_d_rage'
+for c__ in _sf.users_collection: c__.objects.link(_rg)
+_rg.parent = _sf.parent; _rg.matrix_parent_inverse = _sf.matrix_parent_inverse.copy(); _rg.material_slots[0].link = 'OBJECT'; _rg.material_slots[0].material = card_mat('aunt_h_rage', 'aunt_h_rage', emit=0.25)
+au9['F']['rage'] = _rg; faces(au9, [(918, 'rage'), (980, 'angry_squint')])
+fxcard('S09_steam', 'fx_steam', (TX - 0.15, 1.6, 2.55), 920, 18, 0.34, C(s), grow=1.4, rise=0.25)   # FX4 steam puffs over the rage face, inked, 18 f   # r4b H5/430 COMIC HUE SWAP: rage-red face 918-976 (58 f, 1.9 s), one per video
+for f_, z in ((900, 1.0), (914, 1.0), (918, 1.22), (924, 1.0), (982, 1.0)): kloc(MBAG, f_, (TX, 0.9, z))
+vis(MBAG, [(900, 982)])
+path(s, [(900, (TX + 0.5, -1.4, 1.45), (TX, 1.2, 1.2)), (982, (TX + 0.3, -1.0, 1.4), (TX, 1.2, 1.15))])
+light(s, T_T)
+# ---- S10 (978-1088) the helper reads the will out, line by line: the scroll unrolls to the floor, the others nod off ----
+s = 'S10'; r = S(s)
+hel10 = char_on('S10_helper', 'helper', s, (TX + 0.6, -0.1, 0), r, 'determined', arms=('arm', 'arm'))
+law10 = char_on('S10_lawyer', 'lawyer', s, (TX + 0.55, 1.75, 0), r, 'neutral'); au10 = char_on('S10_aunt', 'aunt', s, (TX - 0.6, 1.8, 0), r, 'annoyed')   # r3: out of the helper's occlusion cone and off the left edge (headover/headedge)
+faces(hel10, [(978, 'determined'), (1020, 'smug'), (1060, 'proud')]); faces(law10, [(978, 'neutral'), (1010, 'sigh'), (1040, 'blink'), (1046, 'neutral')])
+faces(au10, [(978, 'annoyed'), (1030, 'frown'), (1060, 'sigh')])
+SCR = plane('S10_scroll', (TX + 0.95, -0.25, 0.9), 0.32, 1.28, card_mat('scroll', 'scroll', emit=0.3), coll=C(s), face='-Y'); SCR['noink'] = 1
+for f_, sz in ((978, 0.12), (1000, 0.4), (1030, 0.75), (1060, 1.0)): kscale(SCR, f_, (1, 1, sz)); kloc(SCR, f_, (TX + 0.95, -0.25, 1.4 - 0.64 * sz))
+COMBOS += [(law10, 1036, 'dip_talk', 1, 'sigh'), (au10, 1004, 'cross_arms_huff', 1, 'annoyed')]
+path(s, [(978, (TX + 1.8, -2.4, 2.2), (TX + 0.6, 0.0, 1.2)), (1040, (TX + 1.4, -2.2, 2.0), (TX + 0.7, 0.0, 0.9)), (1088, (TX + 1.0, -2.6, 2.3), (TX + 0.2, 0.6, 1.1))])   # r3: higher (over-the-shoulder down angle) so the back row's faces clear the helper's head (headover)   # tilt down along the scroll
+light(s, T_T)
+# ---- S11 (1082-1208) prize hall: track along the five medals (world text plaques) ----
+s = 'S11'; r = S(s)
+path(s, [(1082, (PED[0] - 0.6, -0.4, 2.1), (PED[0], 1.8, 1.7)), (1145, (PED[2], -0.6, 2.05), (PED[2], 1.8, 1.65)), (1208, (PED[4] + 0.3, -0.5, 2.0), (PED[4], 1.8, 1.7))])
+for k, m in enumerate(MED):   # each medal pops up as its word lands
+    f0 = 1090 + k * 22
+    kscale(m, 1082, (0.01, 0.01, 0.01)); kscale(m, f0, (0.01, 0.01, 0.01)); kscale(m, f0 + 4, (1.15, 1.15, 1.15)); kscale(m, f0 + 8, (1, 1, 1))
+light(s, T_H)
+# ---- S12 (1204-1294) gag: on the PEACE pedestal a dynamite stick fizzes, POP, and it's a dove (flat 2D FX, rule 422) ----
+s = 'S12'; r = S(s)
+DYN2 = cyl('S12_dyn', (PED[4], 1.75, 1.88), 0.05, 0.36, flat('dynred', lin((196, 44, 40)), 0.6), v=16, coll=C(s)); vis(DYN2, [(1204, 1240)])
+fxcard('S12_puff', 'fx_pop', (PED[4], 1.55, 1.9), 1240, 12, 0.3, C(s), grow=2.2)   # r4c: on TOP of the pedestal (top z 1.70; r1-r4 had the stick and puff inside it)   # FX3 POP puff, inked, 12 f
+DOVE = fxcard('S12_dove', 'fx_dove', (PED[4], 1.5, 1.95), 1244, 50, 0.32, C(s), grow=1.0, rise=1.2, dx=0.6)
+path(s, [(1204, (PED[4] - 0.5, -0.5, 1.9), (PED[4], 1.8, 1.8)), (1240, (PED[4] - 0.3, -0.4, 1.9), (PED[4], 1.8, 1.85)), (1294, (PED[4] - 0.8, -0.6, 2.3), (PED[4] + 0.4, 1.8, 2.2))])
+light(s, T_H)
+# ---- S13 (1288-1400) parlour: the family gives in (sigh, shrug); then the crowned APPROVED stamp lands on the rules (macro) ----
+s = 'S13'; r = S(s)
+au13 = char_on('S13_aunt', 'aunt', s, (PX - 1.9, 2.1, 0), r, 'sigh'); ne13 = char_on('S13_nephew', 'nephew', s, (PX - 1.45, 2.3, 0), r, 'sad')   # r2: behind the table, out of the crane dive onto the will
+faces(au13, [(1288, 'sigh'), (1320, 'sad')]); faces(ne13, [(1288, 'sad'), (1316, 'frown')])
+COMBOS += [(au13, 1296, 'look_back_shrug', 1, 'sigh'), (ne13, 1306, 'dip_talk', -1, 'sad')]
+STAMP = plane('S13_stamp', (PX + 0.15, 1.05, 1.2), 0.18, 0.18, card_mat('stamp', 'stamp', emit=0.4), coll=C(s), horiz=True); STAMP['noink'] = 1
+for f_, z in ((1288, 1.4), (1352, 1.4), (1358, 0.8), (1400, 0.8)): kloc(STAMP, f_, (PX + 0.15, 1.05, z))
+path(s, [(1288, (PX + 0.6, -2.6, 1.6), (PX - 0.1, 0.8, 1.2)), (1340, (PX + 0.4, -0.6, 1.9), (PX + 0.15, 1.05, 0.8)), (1400, (PX + 0.2, 0.3, 1.7), (PX + 0.15, 1.05, 0.79))])   # crane dive onto the will (macro)
+light(s, T_P)
+# ---- S14 (1394-1566) TURN: prize day 1901 in the hall: banner 10 DECEMBER 1901, the presenter hands the medal box, guests clap ----
+s = 'S14'; r = S(s)
+pr14 = char_on('S14_presenter', 'presenter', s, (HX - 0.6, 2.4, 0.6), r, 'proud', arms=('arm', 'arm_box')); la14 = char_on('S14_laureate', 'laureate', s, (HX + 0.5, 2.3, 0.6), r, 'stunned')
+hel14 = char_on('S14_helper', 'helper', s, (HX + 2.2, 0.2, 0), r, 'proud')
+g1 = char_on('S14_gW', 'guestW', s, (HX + 0.45, -0.7, 0), r, 'happy'); g2 = char_on('S14_gM', 'guestM', s, (HX + 1.0, 0.3, 0), r, 'grin')
+faces(pr14, [(1394, 'proud'), (1460, 'smile')]); faces(la14, [(1394, 'stunned'), (1470, 'open_smile'), (1510, 'laugh')]); faces(hel14, [(1394, 'proud'), (1500, 'content'), (1540, 'sigh')])
+COMBOS += [(la14, 1470, 'victory_up', 1, 'laugh'), (g1, 1480, 'clap', 1, 'laugh'), (g2, 1486, 'clap', -1, 'happy'), (hel14, 1520, 'dip_talk', -1, 'content')]
+look(g1, 1394, 'happy', 2); look(g2, 1394, 'grin', 2)
+path(s, [(1394, (HX, -4.6, 4.2), (HX, 3.0, 3.6), 20), (1430, (HX + 0.8, -3.2, 2.6), (HX, 2.5, 2.0), 24), (1566, (HX + 1.3, -2.4, 2.1), (HX + 0.3, 2.2, 1.6))])   # crane down from the banner
+light(s, T_H)
+# ---- S15 (1560-1668) REVEAL 1: the map table: dive from the STOCKHOLM pin along the dots to PARIS ----
+s = 'S15'; r = S(s)
+pS = (MX - 2.3 + 4.6 * 1380 / 2048, 2.3 - 4.6 * 820 / 2048); pP = (MX - 2.3 + 4.6 * 640 / 2048, 2.3 - 4.6 * 1560 / 2048)
+path(s, [(1560, (pS[0] + 0.2, pS[1] - 0.9, 1.6), (pS[0], pS[1], 0.8)), (1600, (pS[0] - 0.2, pS[1] - 0.8, 1.9), (pS[0] - 0.4, pS[1] - 0.3, 0.75)),
+         (1640, (pP[0] + 0.1, pP[1] - 0.8, 1.3), (pP[0], pP[1], 0.8)), (1668, (pP[0], pP[1] - 0.45, 1.05), (pP[0], pP[1], 0.8))])
+light(s, None)
+# ---- S16 (1662-1776) REVEAL 2: Paris club, 1895: the inventor writes; three men grabbed as witnesses walk in and lean over ----
+s = 'S16'; r = S(s)
+inv16 = char_on('S16_inventor', 'inventor', s, (CX + 0.15, 1.55, 0), r, 'determined', arms=('arm', 'arm_quill'))
+wa = char_on('S16_witA', 'witA', s, (CX - 2.4, 0.4, 0), r, 'surprise'); wb = char_on('S16_witB', 'witB', s, (CX + 2.75, 0.6, 0), r, 'nervous')   # r3: closer in (headedge), witC clear of witB (headover)
+faces(inv16, [(1662, 'determined'), (1700, 'smug'), (1740, 'proud')]); COMBOS += [(inv16, 1696, 'turn_and_point', 1, 'smug')]
+walk_far(wa, 1670, 1712, 'walk_brisk', 1, 'surprise', dirv=(1, 0.25)); walk_far(wb, 1676, 1718, 'walk_brisk', -1, 'nervous', dirv=(-1, 0.25))
+faces(wa, [(1716, 'stunned')]); faces(wb, [(1720, 'surprise')])   # r3: witC cut (no clean spot in the 4-shot; two walk-in witnesses tell the beat)
+path(s, [(1662, (CX + 1.6, -2.6, 2.6), (CX, 1.2, 1.0)), (1720, (CX + 0.9, -2.4, 2.6), (CX, 1.2, 1.05)), (1776, (CX + 0.3, -2.2, 2.5), (CX - 0.1, 1.2, 1.05))])   # r3: higher so the witnesses behind clear the front heads
+light(s, T_C)
+# ---- S17 (1770-1941) PAYOFF: Stockholm in December, low winter sun on the snow; people head into PRIZE DAY; the poster on its easel; a dove crosses ----
+s = 'S17'; r = S(s)
+k17 = char_on('S17_kid', 'kidS', s, (XX - 3.1, 0.2, 0), r, 'happy'); w17 = char_on('S17_woman', 'womanS', s, (XX - 4.3, 0.6, 0), r, 'smile')
+hel17 = char_on('S17_helper', 'helper', s, (XX + 1.8, 1.55, 0), r, 'proud')
+walk_far(k17, 1776, 1860, 'walk', 1, 'happy'); walk_far(w17, 1776, 1866, 'walk_stroll', 1, 'smile')
+faces(hel17, [(1770, 'proud'), (1860, 'content'), (1900, 'smile')]); COMBOS += [(hel17, 1880, 'wave_hello', -1, 'smile')]
+faces(k17, [(1870, 'open_smile')]); look(k17, 1870, 'open_smile', 2)
+DOVE2 = fxcard('S17_dove', 'fx_dove', (XX - 4.0, 1.0, 4.0), 1800, 100, 0.5, C(s), grow=1.0, rise=-0.8, dx=7.0)
+path(s, [(1770, (XX - 2.0, -6.0, 4.6), (XX, 4.0, 3.4), 20), (1820, (XX + 0.6, -4.2, 2.2), (XX + 1.2, 2.6, 1.6), 24), (1941, (XX + 2.6, 0.2, 1.22), (XX + 2.78, 2.06, 1.08))])   # r3: closer so the whole poster reads big (>= 0.38 of frame height), bottom edge above the caption band   # end on the poster, whole
+light(s, T_SUNX)
+# ---- r4 kinetic pass (rule 385 floors, 432 mandate). Preview r3 read move 46 % / fast 6.1 % / p90 15.6: pushes read as ~0 px/f.
+# (a) WHIP-IN: the shot opens on a fast lateral pan that settles in 12 f (pan class, aim moves W m sideways); whoosh leads it (music_sth)
+# (b) ORBIT DRIFT: the camera starts D m to the side of its keyed path and orbits back onto it (last key unchanged, so end framings and probes hold)
+WHIP = {'S02': 1, 'S03': -1, 'S04': 1, 'S05': -1, 'S06': 1, 'S07': -1, 'S08': 1, 'S09': -1, 'S10': 1, 'S12': -1, 'S14': 1, 'S16': -1, 'S17': 1}
+NXT = {a_: b_ for a_, b_ in zip(list(SH), list(SH)[1:])}
+WOUT = {n_: WHIP[NXT[n_]] for n_ in SH if n_ in NXT and NXT[n_] in WHIP and n_ not in ('S15',)}   # r4b (rule 435): the outgoing shot whips the same way in its last 10 f
+DRIFT = {'S02': 0.5, 'S03': 0.6, 'S04': 0.45, 'S08': 0.6, 'S09': 0.45, 'S10': 0.3, 'S14': 0.6, 'S16': 0.6, 'S17': 0.8, 'S05': 0.3}
+def _lerp(keys, f):
+    ks = sorted(keys, key=lambda k: k[0])
+    if f <= ks[0][0]: return Vector(ks[0][1]), Vector(ks[0][2])
+    for k0, k1 in zip(ks, ks[1:]):
+        if k0[0] <= f <= k1[0]:
+            t = (f - k0[0]) / max(1, k1[0] - k0[0]); return Vector(k0[1]).lerp(Vector(k1[1]), t), Vector(k0[2]).lerp(Vector(k1[2]), t)
+    return Vector(ks[-1][1]), Vector(ks[-1][2])
+for n, keys in PATHS.items():
+    ks = sorted(keys, key=lambda k: k[0]); a, b = SH[n]; f_last = ks[-1][0]; d_ = DRIFT.get(n, 0.0); out = []
+    for k in ks:
+        l_, t_ = Vector(k[1]), Vector(k[2]); side = (t_ - l_).cross(Vector((0, 0, 1))).normalized()
+        w_ = d_ * (1 - (k[0] - ks[0][0]) / max(1, f_last - ks[0][0]))
+        out.append((k[0], tuple(l_ + side * w_), tuple(t_)) + tuple(k[3:]))
+    if n in WHIP:
+        f1 = a + 12; l1, t1 = _lerp(out, f1); side = (t1 - l1).cross(Vector((0, 0, 1))).normalized()
+        out = [k for k in out if k[0] > f1] + [(f1, tuple(l1), tuple(t1)), (a, tuple(l1 - side * 0.15 * WHIP[n]), tuple(t1 + side * 1.3 * WHIP[n] * max(1.0, (t1 - l1).length / 3.0)))]
+        out.sort(key=lambda k: k[0])
+    if n in WOUT:
+        f2 = b - 10; l2, t2 = _lerp(out, f2); side = (t2 - l2).cross(Vector((0, 0, 1))).normalized()
+        out = [k for k in out if k[0] < f2] + [(f2, tuple(l2), tuple(t2)), (b, tuple(l2 + side * 0.15 * WOUT[n]), tuple(t2 - side * 1.3 * WOUT[n] * max(1.0, (t2 - l2).length / 3.0)))]
+        out.sort(key=lambda k: k[0])
+    L.path(n, out)
+    if n in WHIP:   # whip: fast in, eased out (ease-out only on the settle key)
+        for o_ in (L.CAM[n], L.TGT[n]):
+            for fc in o_.animation_data.action.fcurves:
+                for kp in fc.keyframe_points:
+                    if int(round(kp.co[0])) == a: kp.interpolation = 'BEZIER'; kp.handle_right_type = 'VECTOR'
+# ---- r4b DOF (401/419, matrix row 16): two prop macros at f/1.8 (S01 dynamite, S13 stamp); one foreground-bokeh shot (S08, f/2.0, coat stand in the near band) ----
+for n_, fs_ in (('S01', 1.8), ('S13', 1.8), ('S08', 2.0)): L.CAM[n_].data.dof.aperture_fstop = fs_
+fgx, fgy = TX + 1.05, -1.15
+cyl('S08_fg_stand', (fgx, fgy, 1.0), 0.035, 2.0, flat('standwood', lin((90, 52, 30)), 0.5), v=12, coll=C('S08'))
+cyl('S08_fg_base', (fgx, fgy, 0.03), 0.22, 0.06, flat('standwood', lin((90, 52, 30)), 0.5), v=16, coll=C('S08'))
+sph('S08_fg_hat', (fgx, fgy, 2.05), 0.16, flat('hatblack', lin((40, 34, 44)), 0.6), sc_=(1.0, 1.0, 0.55), coll=C('S08'))
+box('S08_fg_coat', (fgx + 0.05, fgy - 0.06, 1.55), (0.36, 0.12, 0.7), flat('coatfg', lin((96, 70, 52)), 0.8), coll=C('S08'))
+# ---- r4c hero prop roughness (matrix row 15: hero materials 0.08-0.22; reflective stage 0.08 above) ----
+for mn_ in ('dynred', 'folder', 'bin', 'bankdoor', 'iron', 'lampglassD', 'stonecol', 'stonecolX'):
+    m_ = bpy.data.materials.get(mn_)
+    if m_ and m_.node_tree and 'Principled BSDF' in m_.node_tree.nodes: m_.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.2
+# ---- r4 easter eggs (405/423, one+ per act) ----
+# Act 1 (S01-S05): a stencilled crate DYNAMITE 1867 (the year of Nobel's dynamite patent) in the lab corner, military-stencil type class (403)
+EGG1 = box('S03_crate', (OX - 0.6, 2.25, 0.28), (0.62, 0.42, 0.56), flat('crate', lin((150, 104, 62)), 0.7), coll=C('S03'))
+card('S03_cratelabel', (OX - 0.6, 2.03, 0.3), 0.56, 0.3, 'egg_crate', emit=0.35, ink=True, coll=C('S03'))
+# Act 2 (S06-S13): ORIGIN PROP - the will the nephew threw in the bin (S06) is still in the parlour bin when the family gives in (S13)
+cyl('S13_bin', (PX + 2.4, 0.2, 0.28), 0.2, 0.56, flat('bin', lin((120, 120, 130)), 0.6), v=16, coll=C('S13'))
+card('S13_binwill', (PX + 2.36, 0.17, 0.62), 0.24, 0.30, 'will0', emit=0.3, rotz=0.35, coll=C('S13'))
+# Act 3 (S14-S17): the S12 dove flies back over Stockholm in the payoff (S17_dove, callback)
+# ======================= finish, shadows, ink, render settings =======================
+for c_, f_, k_, sd_, fc_ in COMBOS:
+    try: combo(c_, f_, k_, side=sd_, face=fc_)
+    except Exception as e: print('COMBO_FAIL', c_['inst'], k_, e)
+print('COMBOS', len(COMBOS) + len(WALKS), len(set([k for _, _, k, _, _ in COMBOS] + [w_[2] for w_ in WALKS])))
+sc['air'] = json.dumps(sorted(L.AIR))
+for a in ALL: finish(a)
+print('hulls', L.ink())
+# one shadow system per character (367c + 410/429): the twin replaces the blob wherever the shot has a visible key; cards never cast
+nt = 0
+for a in ALL:
+    tg = SHOT_LIGHT.get(a['shot'])
+    if tg is None: DS.keep_blob(a); continue
+    nt += DS.attach(a, tg)
+print('DSHADOW twins cards', nt)
+for o_ in bpy.data.objects:
+    if o_.type == 'LIGHT' and o_.data.type != 'SUN': o_.visible_camera = False
+for c_ in bpy.data.collections:
+    if c_.name.startswith('CHR_'):
+        for o_ in c_.all_objects:
+            if o_.type == 'MESH': o_.visible_shadow = False
+
+# ---- r2 interior light (stills r1 measured 0.06-0.09 mean luma; Rick #23 f660 0.47, #25 f300 0.39; lighttune.py test 0.37-0.47) ----
+FG = {'P': 8, 'O': 8, 'T': 12, 'H': 5, 'C': 12}; BW = {'P': 600, 'O': 600, 'T': 600, 'H': 500, 'C': 800}; RX = {'P': PX, 'O': OX, 'T': TX, 'H': HX, 'C': CX}
+# r3 (stills r2: bright enough but no visible character shadows; the window keys sat outside under the wall top and the fills washed
+# them out): SPOT window keys move INSIDE the room under the window top, 120 deg, aimed at the floor in front of the characters;
+# fills and bounce at ~0.3 of r2 (lighttune test: 0.30-0.47 mean luma with shadows on the floor / back wall)
+FG = {k: v * 0.3 for k, v in FG.items()}; BW = {k: v * 0.3 for k, v in BW.items()}
+for o_ in bpy.data.objects:
+    if o_.type != 'LIGHT' or o_.data.type == 'SUN' or o_.name[:2] not in ('P_', 'O_', 'T_', 'H_', 'C_'): continue
+    if o_.name.endswith('_key'):
+        o_.data.energy *= 1.8 * (0.8 if o_.data.type == 'SPOT' else 1.0)
+        if o_.data.type == 'SPOT':
+            rx_ = RX[o_.name[0]]; sx_ = 1 if o_.location.x > rx_ else -1
+            o_.location = (rx_ + sx_ * 2.9, o_.location.y, 2.45)
+            d_ = Vector((rx_ - sx_ * 0.6, 0.9, 0.0)) - o_.location; o_.rotation_euler = d_.to_track_quat('-Z', 'Y').to_euler()
+            o_.data.spot_size = math.radians(120); o_.data.spot_blend = 0.5; o_.data.shadow_soft_size = 0.08
+    elif o_.name.endswith('_fill'): o_.data.energy *= FG[o_.name[0]]
+for r_, x_ in RX.items():
+    plight(r_ + '_bounce', (x_, 0, 2.9 if r_ != 'H' else 5.2), BW[r_], (1.0, 0.93, 0.84), 5.0, 'AREA', shadow=False)
+# ---- r4 in-shot relights (rule 400, mandated by 432): 2, each one uncut take, hero key stays hot, ambient (fill + bounce) moves ----
+HAMB = [o_ for o_ in bpy.data.objects if o_.type == 'LIGHT' and o_.name.startswith('H_') and not o_.name.endswith('_key')]
+for o_ in HAMB:
+    e0 = o_.data.energy
+    for f_, k_ in ((1238, 1.0), (1242, 1.6), (1256, 1.0),   # R1 S12 POP flash, 1240-1256 (18 f): ambient +60 %, lightning-flash style
+                   (1296, 0.63), (1404, 0.63), (1430, 1.0)):   # R2 S14 TURN prize day: hall lights come up 1404-1430 (26 f), -37 % -> full
+        o_.data.energy = e0 * k_; o_.data.keyframe_insert('energy', frame=f_)
+FL = plight('S12_flash', (PED[4] - 0.2, 1.0, 1.6), 0.0, (1.0, 0.95, 0.85), 0.4)
+for f_, e_ in ((1239, 0.0), (1241, 400.0), (1250, 60.0), (1256, 0.0)): FL.data.energy = e_; FL.data.keyframe_insert('energy', frame=f_)
+FL.visible_camera = False
+print('RELIGHTS ambient lights', len(HAMB))
+# ---- r4 pale sticker rim (rule 433, Antigravity recipe 1.2): character matte -> dilate 3 px (2.25 px @1080) -> minus matte -> screen #f5f0e8 at 0.24 ----
+insts = [a_['inst'] for a_ in ALL]; npi = 0
+for c_ in bpy.data.collections:
+    if not c_.name.startswith('CHR_'): continue
+    for o_ in c_.all_objects:
+        if o_.type == 'MESH' and not o_.get('chr_shw') and any(o_.name.startswith(i_ + '_') or o_.name == i_ for i_ in insts): o_.pass_index = 7; npi += 1
+bpy.context.view_layer.use_pass_object_index = True
+sc.use_nodes = True; nt_ = sc.node_tree; nt_.nodes.clear()
+rl = nt_.nodes.new('CompositorNodeRLayers'); rl.scene = sc; rl.layer = bpy.context.view_layer.name; print('RL_OUT', sc.render.engine, [o_.name for o_ in rl.outputs][:16]); idm = nt_.nodes.new('CompositorNodeIDMask'); idm.index = 7; idm.use_antialiasing = True
+dl = nt_.nodes.new('CompositorNodeDilateErode'); dl.mode = 'DISTANCE'; dl.distance = 3
+sb = nt_.nodes.new('CompositorNodeMath'); sb.operation = 'SUBTRACT'; sb.use_clamp = True
+mu = nt_.nodes.new('CompositorNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 0.24
+mx = nt_.nodes.new('CompositorNodeMixRGB'); mx.blend_type = 'SCREEN'; mx.inputs[2].default_value = (0.913, 0.871, 0.807, 1.0)   # #f5f0e8 in linear
+co_ = nt_.nodes.new('CompositorNodeComposite')
+lk = nt_.links.new
+lk(next(o_ for o_ in rl.outputs if o_.name in ('IndexOB', 'Object Index')), idm.inputs[0]); lk(idm.outputs[0], dl.inputs[0]); lk(dl.outputs[0], sb.inputs[0]); lk(idm.outputs[0], sb.inputs[1])
+lk(sb.outputs[0], mu.inputs[0]); lk(mu.outputs[0], mx.inputs[0]); lk(rl.outputs['Image'], mx.inputs[1]); lk(mx.outputs[0], co_.inputs['Image'])
+sc.render.use_compositing = True
+print('STICKER_RIM objects', npi)
+L.render_setup(100, 8)
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5   # r4b: whips and portals blur like Rick's (#14 f150 speed smear)
+sc.cycles.samples = 4; sc.cycles.transparent_max_bounces = 8; sc.cycles.diffuse_bounces = 1; sc.cycles.max_bounces = 3
+bpy.ops.wm.save_as_mainfile(filepath=os.environ.get('OUTBLEND', '/root/cc/blend/sth.blend')); print('SCENE_OK all')

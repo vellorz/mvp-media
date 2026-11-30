@@ -76,3 +76,10 @@ the real run uses London's own shot list. Real London r2 2K lap1080 = 223 (gate 
 - Row 27: grain is separated from set texture. Stills: add `still_seed2` (same frame rendered with another Cycles seed)
   and the row measures seed-pair noise, where texture cancels. Gate 2: temporal frame-to-frame noise on static pixels.
   Without either it falls back to the old spatial residual and says so.
+- Row 7 (London + Amsterdam, Nov 30): the old set-ink test (blackhat mask, hybrid cap 5 %) passed only 6.7 % of Rick's own frames and
+  counted dark panes/doorways as ink. Now: thin dark lines only (mask minus a 5x5 opening) at 360 px, whole frame minus the caption
+  band, PASS inside Rick's p5-p95 for the SAME ink tier (EG-05 tier list; bands in `thin_ink_rick.json`: heavy 0.44-6.84 %,
+  hybrid 0.62-8.56 %, explainer 0.20-2.07 %, PBR 0.83-11.62 %). Rick passes 90 % by construction; the band is wide because the
+  measure cannot separate set ink from cast ink on Rick (no boxes) and tiers overlap. Character contour now measures only the
+  outer silhouette (ridge of strokes touching the figure's outside; synthetic 5/10/15 px outlines read 6.4/10.0/16.2 px); the
+  4-8 / 8-20 px band is unchanged and not yet checked on Rick heads.

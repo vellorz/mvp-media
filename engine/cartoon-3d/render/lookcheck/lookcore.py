@@ -350,3 +350,35 @@ def frame_metrics(a):
     d = dict(t, black=b, ink=iw, lap1080=lap1080(a), sobel60=sobel_share(a), sobel60_120=sobel_share(a, 120),
              thumb=thumb_ratio(a), grain=grain_sigma(a), red=red_checks(a), sobel_raw=sobel_raw(a), red_cand=red_candidates(a), palette=palette(a), sky=sky_gradient(a))
     return d
+
+# ---------- row 7 recalibrated (Nov 30, London + Amsterdam): thin-line set ink at 360 px, outer-silhouette contour ----------
+def thin_ink(a, exclude=None):
+    """set ink as THIN dark lines only, measured at 360 x 640 (the Rick index resolution, so ours and Rick's are measured alike):
+    blackhat ink mask minus its 5x5 opening (drops dark blobs wider than ~5 px @360 = 15 px @1080: windows, doorways, shadows).
+    Returns coverage of thin ink over the frame outside the excluded boxes (character boxes, caption band)."""
+    s = cv2.resize(a, (360, 640), interpolation=cv2.INTER_AREA) if a.shape[1] != 360 else a
+    g = cv2.cvtColor(s, cv2.COLOR_RGB2GRAY)
+    bh = cv2.morphologyEx(g, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))
+    m = ((bh > 40) & (g < 90)).astype(np.uint8)
+    thin = m & (1 - cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)))
+    sel = np.ones(m.shape, bool)
+    for b in (exclude or []):
+        x0, y0, x1, y1 = int(b[0] * 360), int(b[1] * 640), int(b[2] * 360), int(b[3] * 640); sel[y0:y1, x0:x1] = False
+    return float(thin[sel].mean()) if sel.any() else 0.0
+
+def contour_width(a, box):
+    """outer silhouette ink width (px @1080) in a box: the largest ink component, holes filled = the figure; only ridge pixels of strokes
+    that touch the figure's outside are kept (eyes, mouth, seams, stick-leg interiors are ignored). Amsterdam Nov 30 (6)."""
+    x0, y0, x1, y1 = box_px(box); reg = a[y0:y1, x0:x1]
+    if reg.size == 0: return 0.0
+    m = ink_mask(reg)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    if n <= 1: return 0.0
+    k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); comp = (lab == k).astype(np.uint8)
+    ff = comp.copy(); h, w = ff.shape; mask = np.zeros((h + 2, w + 2), np.uint8)
+    inv = (1 - comp).astype(np.uint8); cv2.floodFill(inv, mask, (0, 0), 2)
+    fig = ((inv != 2) | (comp == 1)).astype(np.uint8)          # component + its enclosed holes
+    dF = cv2.distanceTransform(fig, cv2.DIST_L2, 3); D = cv2.distanceTransform(comp, cv2.DIST_L2, 3)
+    ridge = (D >= cv2.dilate(D, np.ones((3, 3), np.uint8))) & (D > 0.5) & (dF <= D + 1.5)
+    if ridge.sum() < 20: return 0.0
+    return float(np.median(2 * D[ridge] - 1))

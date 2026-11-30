@@ -36,6 +36,7 @@ BEAT_BANDS = {'day': (0.40, 0.65), 'lit': (0.40, 0.65), 'dark': (0.12, 0.30), 's
 GENRE = {'nocturnal': (0.22, 0.34, 0.004), 'daylight': (0.38, 0.62, 0.08), 'mixed': (0.30, 0.54, 0.0)}
 VIG = {'daylight': (0.70, 0.90), 'pool': (0.05, 0.40), 'iris': (0.05, 0.40), 'open': (0.95, 1.05)}
 TIERS = ('heavy', 'hybrid', 'explainer', 'pbr')
+RICK_THIN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thin_ink_rick.json')))
 LAP_GATE = {'pbr': 600, 'heavy': 700, 'hybrid': 600, 'explainer': 300, 'organic': 75}  # hybrid = 600 [INF]: 434a names no hybrid floor
 APPROVED_LOOKS = ('410', '411', '412', '429', '430', '433')
 DARK = ('dark', 'storm', 'noir', 'tunnel')
@@ -238,21 +239,22 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
     for s in scenes:
         if s['id'] not in rep: continue
         a = rep[s['id']]; chars = [h['box'] for h in s.get('char_boxes', [])]
-        setink = lc.ink_width(a, exclude=chars + [[0, 0.64, 1, 0.82]]); w = setink['width'] * cw; cov = setink['coverage']
-        if tier == 'heavy': ok = 2 <= w <= 7 and cov >= 0.01; band = 'heavy 2-7 px, coverage >= 1 %'
-        elif tier == 'hybrid': ok = (cov < 0.004 or 2 <= w <= 4) and cov < 0.05; band = 'hybrid 2-4 px on props, walls 0 px (coverage < 5 %)'
-        elif tier == 'pbr': ok = cov < 0.006; band = 'PBR 0 px outer ink (coverage < 0.6 %)'
-        elif tier == 'explainer': ok = cov < 0.01; band = 'explainer smooth (coverage < 1 %)'
-        else: ok = False; band = '?'
-        r.add('PASS' if ok else 'FAIL', f"{s['id']} set ink {w:.1f} px, coverage {100*cov:.2f} % ({band}) [M1 bands, CAL measurer]")
+        # Nov 30 recalibration (London: the old 5 %% blackhat cap passed 6.7 %% of Rick's own frames; Amsterdam: dark panes counted as ink).
+        # Set ink = THIN dark lines at 360 px, whole frame minus the caption band, compared with Rick's own frames of the SAME ink tier
+        # (Antigravity EG-05 tier list: heavy #03 #04 #10 #13-17, hybrid #01 #02 #05-09 #11 #12, explainer #18 #20, PBR #21-25):
+        # PASS inside Rick's p5-p95 for that tier. Character ink is inside Rick's frames too, so ours is measured the same way.
+        cov = lc.thin_ink(a, [[0, 0.64, 1, 0.82]]); band_ = RICK_THIN.get(tier)
+        if band_: ok = band_['p5'] <= cov <= band_['p95']; band = f"Rick {tier} frames p5-p95 {100*band_['p5']:.2f}-{100*band_['p95']:.2f} %, median {100*band_['p50']:.2f} %"
+        else: ok = False; band = 'no Rick band for this tier'
+        r.add('PASS' if ok else 'FAIL', f"{s['id']} thin set+cast ink coverage {100*cov:.2f} % @360 ({band}) [CAL on Rick 01-25 by tier]")
         for c in s.get('char_boxes', []):
             ks = c.get('key_side')
             if ks not in ('left', 'right'): r.add('FAIL', f"{s['id']} {c.get('name','char')}: key_side (left/right) missing for the 4-8 / 8-20 px contour check"); continue
             x0, y0, x1, y1 = c['box']; xm = (x0 + x1) / 2
-            L = lc.ink_width(a, box=[x0, y0, xm, y1])['width'] * cw; Rt = lc.ink_width(a, box=[xm, y0, x1, y1])['width'] * cw
+            L = lc.contour_width(a, [x0, y0, xm, y1]) * cw; Rt = lc.contour_width(a, [xm, y0, x1, y1]) * cw   # outer silhouette only (Amsterdam Nov 30)
             lit, sh = (L, Rt) if ks == 'left' else (Rt, L)
             ok = 4 <= lit <= 8 and 8 <= sh <= 20
-            r.add('PASS' if ok else 'FAIL', f"{s['id']} {c.get('name','char')} contour lit {lit:.1f} px / shadow {sh:.1f} px (4-8 / 8-20 px @1080, 434f) [M1]")
+            r.add('PASS' if ok else 'FAIL', f"{s['id']} {c.get('name','char')} contour lit {lit:.1f} px / shadow {sh:.1f} px (4-8 / 8-20 px @1080, 434f; outer-silhouette measurer, not yet checked on Rick heads) [M1 band, INF measurer]")
             if not ok: r.scene = s['id']; r.crop = ('box', c['box'])
     r.scene = r.scene or (scenes[0]['id'] if scenes else None)
     # ---- row 8 detail

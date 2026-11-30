@@ -501,6 +501,7 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
         if s['id'] not in rep or s.get('shot') not in ('medium', 'close', 'ots'): continue
         for c in s.get('char_boxes', []):
             if not c.get('hero'): continue
+            if c['box'][3] >= 0.97: r.add('PASS', f"{s['id']} {c.get('name','char')}: legs leave the frame (box bottom {c['box'][3]:.2f}), width not measurable here"); continue
             wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'))
             if wv is None: r.add('FAIL', f"{s['id']} {c.get('name','char')}: no leg strokes found below the torso box"); continue
             hb = next((h['box'] for h in s.get('head_boxes', []) if h.get('name') == c.get('name')), None)

@@ -8,7 +8,7 @@ SH={'S01':(0,166),'S02':(156,266),'S03':(258,306),'S04':(298,430),'S05':(420,506
     'S09':(800,916),'S10':(906,1066),'S11':(1056,1150),'S12':(1150,1258),'S13':(1248,1322),'S14':(1322,1395),'S15':(1395,1490),
     'S16':(1480,1665),'S17':(1665,1735),'S18':(1735,END)}
 # palette per time/mood (rule 187): blue blackout night 1942, cool Oslo/woods snow, warm dusk today, sunny sea, grey day crane, lamp-lit room, warm market night
-NT=(0.95,0.99,1.07); SNOW=(0.98,1.0,1.04); DUSK=(1.04,1.0,0.95); SEA=(1.02,1.0,0.97); GREY=(0.99,1.0,1.01); LAMP=(1.06,1.0,0.9); MKT=(1.03,1.0,0.96)
+NT=(0.95,0.99,1.07); SNOW=(0.98,1.0,1.04); DUSK=(1.03,1.0,0.97); SEA=(1.02,1.0,0.97); GREY=(0.99,1.0,1.01); LAMP=(1.06,1.0,0.9); MKT=(1.03,1.0,0.96)
 TINT={'S01':NT,'S02':NT,'S03':NT,'S04':NT,'S05':NT,'S06':NT,'S07':NT,'S08':SNOW,'S09':DUSK,'S10':SNOW,'S11':SNOW,'S12':SEA,'S13':GREY,
       'S14':LAMP,'S15':GREY,'S16':DUSK,'S17':DUSK,'S18':MKT}
 LT={'S01':0.30,'S02':0.32,'S03':0.36,'S04':0.33,'S05':0.34,'S06':0.32,'S07':0.34,'S08':0.52,'S09':0.46,'S10':0.52,'S11':0.52,'S12':0.52,
@@ -17,7 +17,7 @@ LT={'S01':0.30,'S02':0.32,'S03':0.36,'S04':0.33,'S05':0.34,'S06':0.32,'S07':0.34
 PAY0,PAY1=1800,1816; PAYP=(0.0,1.0,1.0,1.0,(1.02,1.0,0.99))   # S18 payoff grade: poster at its file colours as the push lands
 INTR=()   # ldn t1: S14 calibrated to vratio 0.38 went to mean 0.24 (too dark); fixed light vignette below
 SATCAP={n:1.6 for n in ('S01','S02','S03','S04','S05','S06','S07')}   # ldn t1: blackout-night shots at sat gain 2.0-2.4 read as daytime blue, deck planks went plum-red
-SATCAP.update({'S14':1.3,'S16':1.8,'S17':1.8,'S13':1.8,'S15':1.6})
+SATCAP.update({'S09':1.6,'S14':1.3,'S16':1.5,'S17':1.8,'S13':1.8,'S15':1.6})
 VIG={n:(0.70 if n in INTR else 0.10) for n in SH}; VIG['S14']=0.35   # start values; interiors are calibrated per shot below to corner/centre 0.38 (guide 0.33-0.42); day exteriors light only
 BLOOM=0.0   # light glow on emitters (lamps, screens, lit windows): guide L8
 def bloom(x,amt=BLOOM):
@@ -184,12 +184,13 @@ def s18zoom(o,f):
     if z<=1.0001: return o
     h,w=o.shape[:2]; big=cv2.resize(o,(int(round(w*z)),int(round(h*z))),interpolation=cv2.INTER_CUBIC)
     x0=(big.shape[1]-w)//2; return np.clip(big[big.shape[0]-h:,x0:x0+w],0,1)
-def cap_layer(txt):
+def cap_layer(txt,base=None):
+    BASE_=BASE if base is None else base
     l,t,r,b=FNT.getbbox(txt,anchor='ls',stroke_width=STROKE); w=r-l
     lay=Image.new('RGBA',(W,H),(0,0,0,0)); sh=Image.new('RGBA',(W,H),(0,0,0,0))
-    x=(W-w)//2-l; ImageDraw.Draw(sh).text((x+SHX,BASE+SHY),txt,font=FNT,fill=(0,0,0,150),anchor='ls',stroke_width=STROKE,stroke_fill=(0,0,0,150))
+    x=(W-w)//2-l; ImageDraw.Draw(sh).text((x+SHX,BASE_+SHY),txt,font=FNT,fill=(0,0,0,150),anchor='ls',stroke_width=STROKE,stroke_fill=(0,0,0,150))
     sh=sh.filter(ImageFilter.GaussianBlur(2*K)); lay.alpha_composite(sh)
-    ImageDraw.Draw(lay).text((x,BASE),txt,font=FNT,fill=(255,255,255,255),anchor='ls',stroke_width=STROKE,stroke_fill=(0,0,0,255))
+    ImageDraw.Draw(lay).text((x,BASE_),txt,font=FNT,fill=(255,255,255,255),anchor='ls',stroke_width=STROKE,stroke_fill=(0,0,0,255))
     return lay,w/W
 PQ=json.load(open('/root/cc/bridge/posterquad.json'))
 _PF=np.asarray(Image.open('/root/cc/poster_0245.png').convert('RGB')).astype(np.float32)/255.0
@@ -244,7 +245,6 @@ if __name__=='__main__':
             if n=='S18' and f>=PAY0:   # payoff close-up: protect the poster's real colours (no highlight stretch, gentle gamma)
                 q=apply(raw,PAYP); q=np.clip(q+0.7*(q-cv2.GaussianBlur(q,(0,0),1.4*K)),0,1);   # round 4: poster read soft (38 % of file sharpness): gentle unsharp on the payoff
                 t=min(1.0,(f-PAY0+1)/(PAY1-PAY0+1)); t=t*t*(3-2*t); o=o*(1-t)+q*t
-            if n in ('S16',): o=treelift(o)
             if n in HIFLOOR: o=hifloor(o)   # r7 (rule 274): bright ending and S11 highlights (p98 >= 0.86 before the poster's true colours go on)
             if n=='S18' and str(f) in PQ: o=truepost(o,PQ[str(f)])   # r5 (rule 196, round-4 E5 note): the shop file's true colours on the projected poster quad
             frames[n]=vig(bloom(floor_(o),BLOOM),VIG[n])
@@ -258,7 +258,11 @@ if __name__=='__main__':
         im=Image.fromarray((img*255+0.5).astype(np.uint8)).convert('RGBA')
         cur=[c for c in CAPS if c[0]<=f<c[2]]
         if cur:
-            if capkey!=cur[0][1]: capimg,wd=cap_layer(cur[0][1]); capkey=cur[0][1]; widths.append(wd)
+            cb=BASE
+            if str(f) in PQ and f>=SH['S18'][0]:   # ldn r1 eye pass: 'a war.' sat on the poster's UNITED KINGDOM line; the card drops below the poster's bottom edge
+                pb=int((1-min(PQ[str(f)][0][1],PQ[str(f)][1][1]))*H)
+                if pb>BASE-int(CAP)-int(40*K): cb=min(int(0.93*H),int((1-PQ[str(END)][0][1])*H)+int(CAP)+int(60*K))   # one fixed lower line, below the poster's final bottom edge
+            if capkey!=(cur[0][1],cb): capimg,wd=cap_layer(cur[0][1],cb); capkey=(cur[0][1],cb); widths.append(wd)
             im.alpha_composite(capimg)
         if TESTF: im.convert('RGB').save(f'{OUT}_f{f}.png'); continue
         enc.stdin.write(np.asarray(im.convert('RGB')).tobytes())

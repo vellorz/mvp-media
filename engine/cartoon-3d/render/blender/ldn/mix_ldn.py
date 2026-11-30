@@ -23,7 +23,7 @@ def pk(a):
     n=2400; return max(r(a[k:k+n]) for k in range(0,max(1,len(a)-n+1),600))
 offs=[20*np.log10(pk(sfxA[e['i']:e['i']+e['w']])/r(bedA[e['i']:e['i']+e['w']])) for e in EVs]
 HR=18.0; gs=gb+HR   # stem written HR dB low so boosted events never clip int16, gain restored here. cc r2: each SFX event levelled on its own to +9 dB over the bed (payoff ding +10): A6 8-12 dB, rule 319 (>= +4, payoff >= +6); rule 192 (>= 8 LU under the VO) is re-checked by sfxcheck_cc.py
-TGT={1841:10.0}; G=np.array([TGT.get(e['f'],9.0)-o for e,o in zip(EVs,offs)]); SR_=48000
+TGT={1851:12.0}; G=np.array([TGT.get(e['f'],9.0)-o for e,o in zip(EVs,offs)]); SR_=48000
 def envf(G):
     acc=np.zeros(len(sfxA)); cnt=np.zeros(len(sfxA))
     for e,g in zip(EVs,G):

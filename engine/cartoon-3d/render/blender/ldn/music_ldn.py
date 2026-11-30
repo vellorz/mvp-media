@@ -149,7 +149,7 @@ EV+=[(2,whoosh2(1.2),0.7),                            # S01 crane dive out of th
      (1628,whoosh2(0.3),0.45),                          # S16 the visitor's double take (gag)
      (1680,tick(),0.5),(1690,tick(),0.5),(1700,tick(),0.5),(1708,soft(ding(79,0.9),3000),0.35),   # S17 the clock ticks to six
      (1718,shimmer(1.6),0.55),(1718,soft(crowd(1.4),900),0.5),   # S17 the tree lights burst on (relight), crowd gasps
-     (1740,whoosh2(0.5),0.5),(1841,soft(ding(81,1.4),3000),0.45),(1841,soft(ding(88,1.4),3000),0.32)]   # payoff push lands on "war"
+     (1740,whoosh2(0.5),0.5),(1851,soft(ding(81,1.4),3000),0.55),(1851,soft(ding(88,1.4),3000),0.4)]   # r3 (audio verifier M1: the ding under "war" was masked): rings right after "war." ends (1850), push already landed
 # A6: level every SFX event against the bed under it so each lands at the same offset over the bed
 # (one common offset; mix.py then sets the global SFX gain so the median offset is +10 dB in the mix)
 BEDW=bed/np.abs(bed).max()*0.7
@@ -176,7 +176,7 @@ for it in range(12):   # overlapping tails add up: re-level every group against 
     for gr in G:
         i,w=gr['i'],gr['w']   # robust: average of three comparison spans (span, span+0.2 s, fixed 0.5 s)
         vv=[20*np.log10(pk50(S[i:i+ww])/rms(BEDW[i:i+ww])) for ww in (w,w+int(0.2*SR),int(0.5*SR))]; po=(min(vv)+max(vv))/2; gr['k']*=10**((16-po)/20*0.8)
-ATT={1841:-6.8,1708:-5.0,1718:-3.0,2:-1.5}   # tonal dings read louder than their RMS (K-weighting): keep every SFX >= 8 LU under the VO
+ATT={1851:-2.0,1708:-5.0,1718:-3.0,2:-1.5}   # tonal dings read louder than their RMS (K-weighting): keep every SFX >= 8 LU under the VO
 for gr in G: gr['k']*=10**(ATT.get(gr['f0'],0.0)/20)
 S[:]=sum(gr['tr']*gr['k'] for gr in G)
 evlog=[dict(f=gr['f0'],f1=gr['f1'],i=gr['i'],w=gr['w']) for gr in G]

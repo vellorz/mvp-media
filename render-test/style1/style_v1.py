@@ -1320,3 +1320,111 @@ for m in bpy.data.materials:
     code=PAT2.get(m.name.split('_')[0])
     if code: _pat2(m,code); _npat+=1
 print('NX r14 pattern mats',_npat)
+# 24. round 15, owner Nov 30 4:32 PM CT (realistic new actions + no interpenetration): S06 was a one-hand trunk drag with the
+#     tip scraping the paving. Now both officers carry the 1942 tree overhead with BOTH hands up on the trunk line (offA 'up'
+#     cards, offB 'clap_up_open' cards), the trunk axis keyed every 2 f through the midpoint of each officer's raised hands,
+#     base end behind offB, cones held clear above both heads (cone underside >= 0.12 m over the head tops), a 2 cm
+#     weight dip on each step. 606+ (swing down and plant) keeps the build's keys.
+def _tophand(card):
+    for m in card.data.materials:
+        for t in [x for x in m.node_tree.nodes if x.type=='TEX_IMAGE'] if m and m.node_tree else []:
+            im=t.image; w,h=im.size
+            if w<64: continue
+            a=np.array(im.pixels[:],dtype=np.float32).reshape(h,w,4)[...,3]; ys,xs=np.where(a>0.5)
+            yt=ys.max(); xt=xs[ys>=yt-max(2,h//100)].mean()
+            vs=[v.co for v in card.data.vertices]; X0,X1=min(v.x for v in vs),max(v.x for v in vs); Z0,Z1=min(v.z for v in vs),max(v.z for v in vs)
+            return Vector((X0+(X1-X0)*xt/w,0,Z0+(Z1-Z0)*yt/h))
+    return Vector((0,0,0))
+_ARMS=float(os.environ.get('NXCARRYARM','1.7'))
+_CARRY={'S06_offA':('up',),'S06_offB':('up',)}
+_CC={}
+for sd in ('arm-1','arm1'):
+    src=O[f'S06_offA_{sd}_arm_pose_up']; nm=f'S06_offB_{sd}_arm_pose_up'
+    if nm not in bpy.data.objects:
+        cp=src.copy(); cp.name=nm; cp.animation_data_clear()
+        for c_ in src.users_collection: c_.objects.link(cp)
+        pa=O[f'S06_offB_ap{sd[3:]}']; cp.parent=pa; cp.matrix_parent_inverse=src.matrix_parent_inverse.copy()
+        sc.frame_set(540); bpy.context.view_layer.update(); rel=O[f'S06_offA_ap{sd[3:]}'].matrix_world.inverted()@src.matrix_world
+        cp.matrix_parent_inverse.identity(); cp.matrix_basis=rel
+        cp.hide_render=True; cp.keyframe_insert('hide_render',frame=0)
+
+for inst,(pz,) in _CARRY.items():
+    for sd in ('arm-1','arm1'):
+        grp={}
+        for o_ in [x for x in bpy.data.objects if (x.name.startswith(f'{inst}_{sd}_arm_pose_') or x.name==f'{inst}_{sd}_arm') and not x.name.endswith(('_SHW','_bendax'))]:
+            act=o_.animation_data.action if o_.animation_data else None
+            if act: grp.setdefault(act.name,[]).append(o_)
+        for an,obs in grp.items():
+            act=bpy.data.actions[an]
+            fc=next((f for f in act.fcurves if f.data_path=='hide_render'),None)
+            if not fc: continue
+            want=any(o_.name==f'{inst}_{sd}_arm_pose_{pz}' for o_ in obs)
+            after=fc.evaluate(606)   # read BEFORE touching the window (shared actions bit round 15a)
+            for kp in [k for k in fc.keyframe_points if 496<=k.co[0]<=605.6][::-1]: fc.keyframe_points.remove(kp)
+            fc.keyframe_points.insert(496,0.0 if want else 1.0).interpolation='CONSTANT'
+            fc.keyframe_points.insert(605.5,after).interpolation='CONSTANT'
+            if want: _CC.setdefault(inst,[]).extend((o_,_tophand(o_)) for o_ in obs if o_.name==f'{inst}_{sd}_arm_pose_{pz}')
+    for p_ in [O[f'{inst}_ap-1'],O[f'{inst}_ap1']]:
+        act=p_.animation_data.action if p_.animation_data else None
+        if act:
+            for fc in act.fcurves:
+                if fc.data_path=='rotation_euler':
+                    for kp in [k for k in fc.keyframe_points if 496<=k.co[0]<=605][::-1]: fc.keyframe_points.remove(kp)
+        # both hands close on the trunk (not a V with the tree floating between): each arm swings ~11 deg inward
+        _ia=math.radians(float(os.environ.get('NXCARRYIN','11')))*(1 if p_.name.endswith('ap-1') else -1)
+        p_.rotation_euler=(0,_ia,0); p_.keyframe_insert('rotation_euler',frame=496); p_.keyframe_insert('rotation_euler',frame=604)
+        # arms reach UP past the cap so the trunk rides above the heads (loose-limb stretch, rule 432 noodle findings)
+        p_.scale=(1,1,1); p_.keyframe_insert('scale',frame=495); p_.scale=(1,1,_ARMS); p_.keyframe_insert('scale',frame=496); p_.keyframe_insert('scale',frame=604)
+        p_.scale=(1,1,1); p_.keyframe_insert('scale',frame=606)
+        for fc in p_.animation_data.action.fcurves:
+            if fc.data_path=='scale':
+                for kp in fc.keyframe_points: kp.interpolation='CONSTANT'
+T42_=O['T_t42_base']; _act=T42_.animation_data.action
+for fc in _act.fcurves:
+    for kp in [k for k in fc.keyframe_points if 496<=k.co[0]<=605][::-1]: fc.keyframe_points.remove(kp)
+# tree radius envelope along its local +Z (measured from the mesh, not guessed)
+_TS=0.62   # 1942 tree 3.2 m -> ~2.0 m for the whole film: two 1.3 m officers can really carry it; still a full tree beside the later 1947 gift
+T42_.scale=(_TS,_TS,_TS)
+for fc in _act.fcurves:
+    if fc.data_path=='scale': _act.fcurves.remove(fc); break
+bpy.context.view_layer.update()
+_Mi=T42_.matrix_world.inverted(); _tp=[]
+for c in [T42_]+list(T42_.children_recursive):
+    if c.type=='MESH': _tp+= [tuple(_Mi@(c.matrix_world@v.co)) for v in c.data.vertices]
+_tp=np.array(_tp)*_TS; _tr=np.hypot(_tp[:,0],_tp[:,1])
+def _rad(s_,w=0.18):
+    m=(_tp[:,2]>s_-w)&(_tp[:,2]<s_+w); return float(_tr[m].max()) if m.any() else 0.05
+def _hmid(inst):
+    ps=[c.matrix_world@lp for c,lp in _CC.get(inst,[])]
+    return sum(ps,Vector())/len(ps) if ps else O[inst].matrix_world.translation+Vector((0,0,1.9))
+def _headtop(inst):
+    h=O[inst+'_head']; return max((h.matrix_world@Vector(c)).z for c in h.bound_box)
+# carry arms: straight-ish under the load (bend 12 deg instead of 40) so the grip point measured on the drawing is where it renders
+for inst in ('S06_offA','S06_offB'):
+    for sd in ('arm-1','arm1'):
+        bd=O[f'{inst}_{sd}_arm_pose_up'].modifiers.get('NX_bend')
+        if bd: bd.angle=math.copysign(math.radians(12),bd.angle)
+# Round 15c: with the 2.0 m tree both officers carry it overhead, BOTH hands up under the trunk line: offB leads holding
+# the trunk 5 cm from the cut end, offA behind holds under the upper branches. Trunk axis keyed every 2 f through the two
+# grips (hands sink 2.5 cm on each step for weight). Head/body clearance from the branch envelope printed, must be >= 0.
+_SB=0.05
+_hd=[]; _cl=[]
+for f in range(496,606,2):
+    sc.frame_set(f); bpy.context.view_layer.update()
+    a=_hmid('S06_offB'); b=_hmid('S06_offA')   # 15d: offA (front) holds the trunk end, tip runs back over offB's grip
+    k=0.025*abs(math.sin(f*math.pi/7))
+    pB=b+Vector((0,0,_rad(_SB,0.05)-0.01-k)); sA=_SB+(a-b).length
+    for _ in range(3):
+        pA=a+Vector((0,0,_rad(sA,0.08)-0.02-k)); sA=_SB+(pA-pB).length
+    d=(pA-pB); d.normalize(); base=pB-d*_SB
+    T42_.location=base; T42_.keyframe_insert('location',frame=f)
+    T42_.rotation_euler=d.to_track_quat('Z','Y').to_euler(); T42_.keyframe_insert('rotation_euler',frame=f)
+    bpy.context.view_layer.update()
+    for inst in ('S06_offA','S06_offB'):
+        for part in ('_head','_body'):
+            ob=O[inst+part]
+            for c in ob.bound_box:
+                w=ob.matrix_world@Vector(c); s_=(w-base).dot(d)
+                if 0.0<s_<2.0: _cl.append(round((w-(base+d*s_)).length-_rad(s_,0.06),2))
+    _hd.append(round(sA,2))
+print('NX r15 S06 carry: offA grip along tree (m)',min(_hd),max(_hd),' min body/head clearance from branches (m)',min(_cl) if _cl else 'n/a')

@@ -708,3 +708,6 @@ Owner: "the findings from Antigravity seems to be lacking adoption. I don't want
 
 ### Entry AD.4 (2026-11-30, 1:24 AM CT): H6 approved
 Owner tapped "Yes, test it" on the H6 card. Rule 433: pale 2-4 px sticker rim, variant in the 411 shaded cast sheet gate beside Rick #32 frames, used in busy or dark rooms, "not needed" in calm plain rooms; mandated under 432. Supersedes the H6 "not approved" lines of AD.1 and 432 section D.
+
+### Entry AD.5 (2026-11-30, 1:28 AM CT): everything Antigravity found is required
+Owner: "I want everything that Antigravity found to not be a guidance, but required." Rule 434 makes the former stays-out items required (detail gates by tier, both kinetic gates with the stricter winning, codec GOP and chroma limits, caption scrim and 360 px plate, mandatory foreground bokeh, measured numbers as hard fails, 426 lines as gates). Only bed dips of 20-26 dB stay out, because they contradict his own no-pumping brief (card). New measurement: lap1080.py (calibrated: Rick #22 749 vs Antigravity 914, #26 633 vs 486, #29 931 vs 970, #30 388 vs 389) reads our Barcelona at 431 and Nuremberg at 379, so both would fail the PBR / inked detail gates; this corrects my earlier 540 px comparison ("inside Rick's range"), which understated the gap. Next builds must add surface detail to pass.

@@ -1404,3 +1404,7 @@ Every adopted finding of sections de-dp and the Nov 27 sweep (rules 397-406, 408
 <!-- VERSION 1.44 ADDENDUM, 2026-11-30 1:24 AM CT. v1.43 above unchanged byte for byte. -->
 ## dr. H6 approved (owner Nov 30 2026, 1:24 AM CT; rule 433)
 The pale 2-4 px sticker rim around characters is approved and mandated: a variant in the shaded cast sheet gate (411) beside Rick #32 frames, used in busy or dark rooms, "not needed" in calm plain rooms. Supersedes the "H6 not approved" statements of sections do and dq.
+
+<!-- VERSION 1.45 ADDENDUM, 2026-11-30 1:28 AM CT. v1.44 above unchanged byte for byte. -->
+## ds. Everything Antigravity found is required (owner order Nov 30 2026, 1:28 AM CT; rule 434)
+The items earlier kept out are required: detail gates by tier (lap_var_1080 PBR 600, inked 700, explainer 300, organic 75; our Barcelona 431 and Nuremberg 379 fail today), both kinetic gates with the stricter winning, codec GOP of 15 f or less with red-bleed and clipping limits, caption scrim and 360 px plate, mandatory foreground bokeh, measured ink numbers as hard fails, thumbnail, colour-blind and safe-zone gates. Only 20-26 dB bed dips stay out (they contradict the owner no-pumping brief; one card). Supersedes section dm and the "stays out" lines of sections dq and rule 427.

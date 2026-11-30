@@ -44,7 +44,7 @@ rather than guessing.
 `--probes` json: shadowcheck_outdoor, shadowcheck_indoor (PASS/FAIL text from shadowcheck.py / dshadowcheck.py),
 upright_H (BODY336), pause_detector (PASS/FAIL text).
 `--verifier` json: {"9": {"verdict": "PASS", "frame": 412, "reason": "...", "scene": "S04", "crop": [x0,y0,x1,y1]}, ...}
-for rows 9, 11, 12, 13, 14, 17, 18, 20, 22, answered by a verifier who did not build the video.
+for rows 9, 11, 12, 13, 14, 17, 18, 20, 22, 28, answered by a verifier who did not build the video.
 
 ## Measurer tiers and calibration (CALIBRATION.json)
 Printed next to each number: [M2] two measurers, [M1] Antigravity alone, [INF] inferred band, [CAL] Claude's measurer
@@ -64,22 +64,4 @@ A test run on London r2 (small preview) with a TEST shot list whose boxes and be
 (first-failing-scene on the sheet; 2K-master guard). Its ink / shading / skin / beat lines are not a real verdict on London;
 the real run uses London's own shot list. Real London r2 2K lap1080 = 223 (gate 600).
 
-## Measurer changes Nov 30 (Amsterdam's questions)
-- Row 26: the Rick palette reference is now the Rick frame, among those in the scene's beat light band, whose palette is
-  closest to ours (before: the one luma-nearest frame, the same for every setting). Pin a setting-matched frame with
-  `palette_ref: [vid, t]` in the scene for a stricter test.
-- Row 10: head flat and torso falloff now measure only the modal colour of the box (skin; the outer garment), so eyes,
-  mouth, hair, ink and a second garment or pattern colour are not counted. Not yet calibrated on Rick heads (the Rick
-  index has no head boxes): [INF].
-- Row 1: a dark beat checks speaking heads, else focal heads, else every head. A dark scene with no face in frame passes
-  when it declares `speaking: false` and `faces_in_frame: false`.
-- Row 27: grain is separated from set texture. Stills: add `still_seed2` (same frame rendered with another Cycles seed)
-  and the row measures seed-pair noise, where texture cancels. Gate 2: temporal frame-to-frame noise on static pixels.
-  Without either it falls back to the old spatial residual and says so.
-- Row 7 (London + Amsterdam, Nov 30): the old set-ink test (blackhat mask, hybrid cap 5 %) passed only 6.7 % of Rick's own frames and
-  counted dark panes/doorways as ink. Now: thin dark lines only (mask minus a 5x5 opening) at 360 px, whole frame minus the caption
-  band, PASS inside Rick's p5-p95 for the SAME ink tier (EG-05 tier list; bands in `thin_ink_rick.json`: heavy 0.44-6.84 %,
-  hybrid 0.62-8.56 %, explainer 0.20-2.07 %, PBR 0.83-11.62 %). Rick passes 90 % by construction; the band is wide because the
-  measure cannot separate set ink from cast ink on Rick (no boxes) and tiers overlap. Character contour now measures only the
-  outer silhouette (ridge of strokes touching the figure's outside; synthetic 5/10/15 px outlines read 6.4/10.0/16.2 px); the
-  4-8 / 8-20 px band is unchanged and not yet checked on Rick heads.
+- Row 28 (rule 438, Nov 30): limb freedom. Shot list `limbs` {noodle, mitten_hands, smear}; measured leg tube width 12-15 px @1080 on hero characters in medium/close/OTS scenes (median dark run below the torso box, INF measurer); verifier answer for row 28 (curvature, no elbow corner, names the stretch/smear gag frame). Owner line is now N of 28.

@@ -173,5 +173,10 @@
    "prop": true
   }
  ],
- "state_changes_per_s": 0.62
+ "state_changes_per_s": 0.62,
+ "limbs": {
+  "noodle": "curved tube arms and legs, no fixed elbow or knee (rig 411/412 noodle arms)",
+  "mitten_hands": "mitten hands, no fingers",
+  "smear": "ghost smear 1-4 f on fast limbs: list frames, e.g. [[612, 615]]"
+ }
 }

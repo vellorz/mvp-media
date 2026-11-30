@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """lookcheck.py: the mandated Antigravity look check (rules 426, 432-436; MANDATED_LOOK_CHECKS.md sections A-F;
-STYLE_ENFORCEMENT_MATRIX.md rows 1-27) plus the style-frame sheet generator (rule 330 / 436).
+STYLE_ENFORCEMENT_MATRIX.md rows 1-28) plus the style-frame sheet generator (rule 330 / 436).
 
 Usage
   python3 lookcheck.py SHOTLIST.json --stage stills  --out OUT [--verifier VER.json] [--probes PROBES.json]
@@ -14,7 +14,7 @@ Stages
            re-checked at gate2. NA-STAGE is not a PASS: it is listed by name in the owner line.
   gate2  : the rendered video (small preview or master). Everything runs.
 
-Outputs in OUT/: LOOKCHECK.md (owner line "STYLE: N of 27 rows PASS, FAIL list: ..." + mandated sections A, C, D, F
+Outputs in OUT/: LOOKCHECK.md (owner line "STYLE: N of 28 rows PASS, FAIL list: ..." + mandated sections A, C, D, F
 and the 426 lines), LOOKCHECK.json, STYLE_FRAMES.md + sheet/row_XX.jpg (our frame beside 2 Rick frames, PASS/FAIL,
 value) + sheet/STYLE_SHEET.jpg (all rows on one page).
 
@@ -69,6 +69,7 @@ ROWS = [  # (row, name, rule, type, rick video pool for the sheet)
     (25, 'Print lines: thumb, colour-blind, safe zones', '426/434g', 'M', None),
     (26, 'Palette and hue family', '397/413', 'M+S', None),
     (27, 'Grain and surface noise', '413/399', 'M', None),
+    (28, 'Limb freedom (noodle limbs)', '438/430', 'M+V+S', None),
 ]
 
 SCENE_IDS = set()
@@ -121,7 +122,7 @@ def scene_frames(shot, args, info):
 # ------------------------------------------------------------------ the checks
 def run_checks(shot, frames, rep, args, info, ver, probes, calib):
     SCENE_IDS.update(s['id'] for s in shot['scenes'])
-    R = {n: Row(n) for n in range(1, 28)}
+    R = {n: Row(n) for n in range(1, 29)}
     scenes = shot['scenes']; sc = {s['id']: s for s in scenes}
     tier = shot.get('tier'); genre = shot.get('genre'); stills = args.stage == 'stills'
     gags = shot.get('gags', [])
@@ -489,6 +490,23 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
         else: ok = g <= 0.5; band = 'explainer smooth <= 0.5 %'
         r.add('PASS' if ok else 'FAIL', f"{s['id']} grain sigma {g:.2f} % ({band}) by {how} [INF]")
         if r.scene is None or not ok: r.scene = s['id']
+    # ---- row 28 limb freedom (rule 438, Nov 30): curved tube limbs, no fixed elbow/knee, 12-15 px @1080, mitten hands, ghost smear on fast limbs
+    r = R[28]
+    lim = shot.get('limbs') or {}
+    for k, txt in (('noodle', 'limbs are curved tubes with no fixed elbow or knee'), ('mitten_hands', 'mitten hands, zero fingers'), ('smear', 'ghost smear 1-4 f on fast limbs (frames listed)')):
+        v = lim.get(k)
+        r.add('PASS' if v else 'FAIL', f"shot list limbs.{k}: {v if v else 'missing'} ({txt}) [S]")
+    for s in scenes:
+        if s['id'] not in rep or s.get('shot') not in ('medium', 'close', 'ots'): continue
+        for c in s.get('char_boxes', []):
+            if not c.get('hero'): continue
+            wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'))
+            if wv is None: r.add('FAIL', f"{s['id']} {c.get('name','char')}: no leg strokes found below the torso box"); continue
+            ok = 12 <= wv <= 15
+            r.add('PASS' if ok else 'FAIL', f"{s['id']} {c.get('name','char')} leg tube width {wv:.1f} px @1080 (12-15 px, 438) [INF measurer]")
+            if not ok: r.scene = r.scene or s['id']; r.crop = r.crop or ('box', c['box'])
+    verdict(r, 28)   # verifier: curvature (no straight segment, no elbow corner) and names the stretch/smear gag frame
+    r.scene = r.scene or next((s['id'] for s in scenes if s.get('char_boxes')), None)
     return R, M
 
 # ------------------------------------------------------------------ section A (shot list) and F (pacing)
@@ -662,7 +680,7 @@ def main():
     md = make_sheet(R, rep, shot, args, args.out) if args._index else ['(no Rick index found: sheet not drawn)']
     npass = sum(1 for r in R.values() if r.status == 'PASS')
     bad = [f'{n} {r.name} ({r.status})' for n, r in R.items() if r.status != 'PASS']
-    owner = f"STYLE: {npass} of 27 rows PASS, FAIL list: {'; '.join(bad) if bad else 'none'}"
+    owner = f"STYLE: {npass} of {len(R)} rows PASS, FAIL list: {'; '.join(bad) if bad else 'none'}"
     sa = sum(1 for l in A if l.startswith('FAIL')); sf = sum(1 for l in F + K if l.startswith('FAIL'))
     L = [f"# LOOKCHECK {shot.get('video','')} stage {args.stage}", '', owner,
          f"SHOT LIST (432 A): {len(A)-sa} of {len(A)} PASS. PACING (435 F + kinetic): {sum(1 for l in F+K if l.startswith('PASS'))} of {len(F+K)} PASS.", '',
@@ -679,7 +697,7 @@ def main():
         m = M.get(s['id'])
         if m: L.append(f"| {s['id']} | {s.get('beat')} | {m['luma']:.3f} | {m['p2']:.3f} | {m['p98']:.3f} | {m['sat']:.3f} | {m['vig']:.3f} |")
     open(os.path.join(args.out, 'LOOKCHECK.md'), 'w').write('\n'.join(L) + '\n')
-    sf_md = ['# STYLE FRAMES', '', owner, '', 'Each sheet/row_XX.jpg: our frame (left) beside two Rick frames, PASS/FAIL and the measured value. STYLE_SHEET.jpg = all 27 on one page.', '', '| # | element | rule | type | status | our scene | Rick frames | value |', '|---|---|---|---|---|---|---|---|'] + md
+    sf_md = ['# STYLE FRAMES', '', owner, '', 'Each sheet/row_XX.jpg: our frame (left) beside two Rick frames, PASS/FAIL and the measured value. STYLE_SHEET.jpg = all rows on one page.', '', '| # | element | rule | type | status | our scene | Rick frames | value |', '|---|---|---|---|---|---|---|---|'] + md
     open(os.path.join(args.out, 'STYLE_FRAMES.md'), 'w').write('\n'.join(sf_md) + '\n')
     json.dump(dict(owner_line=owner, rows={n: dict(name=r.name, rule=r.rule, status=r.status, scene=r.scene, lines=r.lines) for n, r in R.items()},
                    shotlist=A, pacing=F + K, scenes=M), open(os.path.join(args.out, 'LOOKCHECK.json'), 'w'), indent=1)

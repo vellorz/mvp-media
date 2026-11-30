@@ -21,7 +21,7 @@ for n,(a,b) in SH.items():
         macro=(n in ('S03','S17')),busy_or_dark=(BEAT[n] in ('dark','lit')),pale_rim=(BEAT[n] in ('dark','lit')),
         visible_light_source=(n in ('S02','S05','S14','S17','S18')),shadow='directional',organic=False,still=f'g_{n}_{f:04d}.png',still_frame=f)
     import os as _os
-    _s2=f'/root/ldn/style/out/pc4s2_gr/g_{n}_{f:04d}.png'
+    _s2=f'/root/ldn/style/out/pc6s2_gr/g_{n}_{f:04d}.png'
     if _os.path.exists(_s2): s['still_seed2']=_s2
     scenes.append(s)
 SL=dict(video='london_style1',genre='mixed',tier='hybrid',fps=30,
@@ -29,7 +29,7 @@ SL=dict(video='london_style1',genre='mixed',tier='hybrid',fps=30,
  scenes=scenes,
  relights=[dict(name='Savoy door opens, warm flood on the wet street',start=440,end=462),dict(name='Trafalgar tree lights on at 6 PM (ambient dims, bulbs hot)',start=1716,end=1734)],
  fx_cards=[dict(name='sawdust spray',start=986,end=1004,border_px=3),dict(name='tree lights spark burst',start=1718,end=1730,border_px=3),
-           dict(name='snow burst when the tree lands',start=1049,end=1062,border_px=3),dict(name='mug steam puffs',start=1760,end=1778,border_px=3)],
+           dict(name='snow burst when the tree lands',start=1049,end=1062,border_px=3),dict(name='funnel smoke puffs',start=1180,end=1214,border_px=3)],
  gags=[dict(name='noodle arm stretch (430 rubber limb)',start=1600,end=1662)],
  reflective_surface=dict(name='rain-wet paving and deck puddles',roughness=0.08,scene='S05'),roughness_range=[0.08,0.22],
  captions=[],acts=[dict(name='act 1 (1942 night)',easter_eggs=['SPY NOVEL paperback on the Savoy step','TIL KONGEN tag reused on the market stall']),

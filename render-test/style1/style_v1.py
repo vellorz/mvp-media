@@ -1087,3 +1087,13 @@ def shot_setup(n):
         for _fn in ('T_fill26_0','T_fill26_1'):
             if O.get(_fn): O[_fn].data.energy=_F26.get(_fn,O[_fn].data.energy)
         SUN.data.color=(1.0,1.0,1.0)
+
+# 20. round 12 row 17: four named FX cards (435 target 4) after the S18 steam was cut: funnel smoke puffs on the S12 crossing,
+#     the same flat inked puff card (thin 3 px border), rising off the red funnel 1180-1214.
+_fun=O['P_funnel']; _fw=max(_fun.dimensions.x,_fun.dimensions.y)*max(_fun.matrix_world.to_scale())
+smoke12,sm_c=fxcard('NX_fx_smoke12',ST+'/fx_steam_b.png',1.0,[(1180,1214)]); sm_c.target=O['cam_S12']; smoke12.pass_index=3
+_s_=max(1.0,_fw*5.5); smoke12.scale=(_s_,_s_,_s_)
+for _f in range(1178,1216,2):
+    sc.frame_set(_f); _bb=[_fun.matrix_world@Vector(c) for c in _fun.bound_box]; _top=max(v.z for v in _bb)
+    _cx=sum(v.x for v in _bb)/8; _cy=sum(v.y for v in _bb)/8
+    smoke12.location=(_cx-0.02*(_f-1180)*_fw, _cy, _top+_s_*0.30+0.03*(_f-1180)*_fw); smoke12.keyframe_insert('location',frame=_f)

@@ -389,13 +389,13 @@ def contour_width(a, box):
 
 def limb_width(a, box, torso=None):
     """row 28: leg tube width (px @1080) = median horizontal run of dark limb pixels (luma < 0.42, ink + dark trouser fill) in rows
-    between the torso box bottom and 92 % down the char box (feet excluded). Runs 3-40 px only (drops background blocks)."""
+    between the torso box bottom and 92 % down the char box (feet excluded). Runs 8-40 px only (drops joints + background blocks)."""
     x0, y0, x1, y1 = box_px(box); ty = box_px(torso)[3] if torso else y0 + int(0.55 * (y1 - y0)); yb = y0 + int(0.92 * (y1 - y0))
     if yb - ty < 6: return None
     l = luma(a[ty:yb, x0:x1]) < 0.42; runs = []
     for row in l[::2]:
         d = np.diff(np.concatenate(([0], row.astype(np.int8), [0]))); st = np.where(d == 1)[0]; en = np.where(d == -1)[0]
-        runs += [e - s for s, e in zip(st, en) if 3 <= e - s <= 40]
+        runs += [e - s for s, e in zip(st, en) if 8 <= e - s <= 40]   # r5 (Lyon, verifier cross-check): runs < 8 px are cobble/mortar joints, not legs; they pulled a 22 px leg down to 6
     return float(np.median(runs)) if len(runs) >= 6 else None
 
 HEAD_DISC = 0.78   # head box from the face card: the head disc is 0.43 m of the 0.55 m card width (lib.char HS)

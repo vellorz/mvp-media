@@ -1,0 +1,36 @@
+DSHADOWCHECK ../out5dsh
+frames 9 characters ['S01_cmdo', 'S02_cmdo', 'S04_cmdo', 'S04_dockA', 'S04_dockB', 'S05_offA', 'S05_offB', 'S06_offA', 'S06_offB', 'S08_kidA', 'S08_kidB', 'S08_visM', 'S08_visW', 'S10_lordm', 'S10_mayor', 'S11_kidA', 'S11_kidB', 'S18_vendor']
+tint median 0.242 (rule 410 guidance 0.30-0.45) min 0.179 max 0.468
+standing-character worst area change 0.000 (limit 0.10)
+FAILS 2
+('HOLE', 910, np.float64(0.5))
+('OVERLAP', 1060, 'S11_kidA', 'S11_kidB', 0.113)
+f4 shadow_px 3146 hole 0.0000 overlaps []
+f160 shadow_px 1352 hole 0.0000 overlaps []
+f302 shadow_px 610 hole 0.0000 overlaps []
+f424 shadow_px 544 hole 0.0037 overlaps []
+f500 shadow_px 74 hole 0.0000 overlaps []
+f702 shadow_px 313 hole 0.0000 overlaps []
+f910 shadow_px 0 hole 0.5000 overlaps []
+f1060 shadow_px 2677 hole 0.0000 overlaps [('S11_kidA', 'S11_kidB', 35, 0.113)]
+f1739 shadow_px 357 hole 0.0000 overlaps []
+S01_cmdo GESTURE f500 area change 1.000 (held, not flicker)
+S01_cmdo no shadow on frames [500, 702, 910, 1060, 1739] (off screen or hidden?)
+S02_cmdo no shadow on frames [4, 302, 424, 500, 702, 910, 1060, 1739] (off screen or hidden?)
+S04_cmdo GESTURE f500 area change 1.000 (held, not flicker)
+S04_cmdo no shadow on frames [4, 160, 500, 702, 910, 1060, 1739] (off screen or hidden?)
+S04_dockA no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1060, 1739] (off screen or hidden?)
+S04_dockB no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1060, 1739] (off screen or hidden?)
+S05_offA no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1060, 1739] (off screen or hidden?)
+S05_offB no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1060, 1739] (off screen or hidden?)
+S06_offA no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1060, 1739] (off screen or hidden?)
+S06_offB no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1060, 1739] (off screen or hidden?)
+S08_kidA no shadow on frames [4, 160, 302, 424, 500, 910, 1060, 1739] (off screen or hidden?)
+S08_kidB no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1060, 1739] (off screen or hidden?)
+S08_visM no shadow on frames [4, 160, 302, 424, 500, 910, 1060, 1739] (off screen or hidden?)
+S08_visW no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1060, 1739] (off screen or hidden?)
+S10_lordm no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1739] (off screen or hidden?)
+S10_mayor no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1739] (off screen or hidden?)
+S11_kidA no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1739] (off screen or hidden?)
+S11_kidB no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1739] (off screen or hidden?)
+S18_vendor no shadow on frames [4, 160, 302, 424, 500, 702, 910, 1060] (off screen or hidden?)

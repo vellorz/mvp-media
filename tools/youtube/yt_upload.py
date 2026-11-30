@@ -1,16 +1,10 @@
 #!/usr/bin/env python3
-"""Schedule a YouTube Short through the YouTube Data API v3 (no browser).
+"""Upload a YouTube Short through the YouTube Data API v3 (no browser).
 
-Uploads the file as PRIVATE with status.publishAt, so YouTube makes it public at that time.
-Needs three environment variables (set by the owner in the cloud environment, never in files):
-  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN   (scope: https://www.googleapis.com/auth/youtube.upload)
-Standard library only. Quota: videos.insert has its own bucket, 100 uploads a day.
-
-  python3 yt_upload.py --file short.mp4 --title "..." --description-file desc.txt \
-      --tags "a,b,c" --publish-at 2026-11-26T16:00:00-06:00 [--category 27] [--dry-run]
-
-Gate 2 applies: run this only for a video the owner has approved.
-Prints one JSON line: {"id": ..., "url": ..., "publishAt": ..., "privacyStatus": ...}
+Modes (give exactly one): --publish-at ISO8601 (private, YouTube publishes then), --public-now (public immediately,
+used when a Metricool post failed), --private-only (test).
+Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Standard library only. Gate 2 applies.
+Prints one JSON line with id/url/privacyStatus/channel.
 """
 import argparse, datetime, json, os, ssl, sys, urllib.error, urllib.parse, urllib.request
 
@@ -31,7 +25,7 @@ def call(req):
     try:
         return urllib.request.urlopen(req, context=ctx(), timeout=300)
     except urllib.error.HTTPError as e:
-        if e.code == 308:  # resumable upload: chunk accepted, more to send
+        if e.code == 308:
             return e
         sys.exit("HTTP %s from %s: %s" % (e.code, req.full_url.split("?")[0], e.read().decode("utf-8", "replace")[:800]))
 
@@ -39,7 +33,7 @@ def call(req):
 def access_token():
     miss = [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.environ.get(k)]
     if miss:
-        sys.exit("Missing environment variables: " + ", ".join(miss) + " (see tools/youtube/README.md)")
+        sys.exit("Missing environment variables: " + ", ".join(miss))
     body = urllib.parse.urlencode({
         "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
         "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
@@ -53,22 +47,21 @@ def main():
     ap.add_argument("--description", default="")
     ap.add_argument("--description-file")
     ap.add_argument("--tags", default="")
-    ap.add_argument("--category", default="27")  # 27 Education, 19 Travel & Events
-    ap.add_argument("--publish-at", help="ISO 8601 with UTC offset, in the future")
-    ap.add_argument("--private-only", action="store_true",
-                    help="test mode: upload as private with NO publish time, so it never goes public")
+    ap.add_argument("--category", default="27")
+    ap.add_argument("--publish-at")
+    ap.add_argument("--public-now", action="store_true", help="publish publicly right away")
+    ap.add_argument("--private-only", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-
-    if bool(a.publish_at) == bool(a.private_only):
-        sys.exit("Give exactly one of --publish-at or --private-only")
+    if sum([bool(a.publish_at), a.public_now, a.private_only]) != 1:
+        sys.exit("Give exactly one of --publish-at, --public-now, --private-only")
     when = None
     if a.publish_at:
         when = datetime.datetime.fromisoformat(a.publish_at)
         if when.tzinfo is None:
-            sys.exit("--publish-at needs a UTC offset, e.g. 2026-11-26T16:00:00-06:00")
+            sys.exit("--publish-at needs a UTC offset")
         if when <= datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=10):
-            sys.exit("--publish-at must be at least 10 minutes in the future (a past time publishes at once)")
+            sys.exit("--publish-at must be at least 10 minutes in the future")
     if len(a.title) > 100:
         sys.exit("Title is over 100 characters")
     desc = open(a.description_file, encoding="utf-8").read() if a.description_file else a.description
@@ -76,7 +69,7 @@ def main():
     meta = {
         "snippet": {"title": a.title, "description": desc, "categoryId": a.category,
                     "tags": [t.strip() for t in a.tags.split(",") if t.strip()]},
-        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False},
+        "status": {"privacyStatus": "public" if a.public_now else "private", "selfDeclaredMadeForKids": False},
     }
     if when:
         meta["status"]["publishAt"] = when.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")

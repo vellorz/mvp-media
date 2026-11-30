@@ -3,7 +3,7 @@ B=json.load(open('/root/ldn/style/boxes.json'))
 SH={'S01':(0,166),'S02':(156,266),'S03':(258,306),'S04':(298,430),'S05':(420,506),'S06':(496,642),'S07':(632,708),'S08':(698,800),
     'S09':(800,916),'S10':(906,1066),'S11':(1056,1150),'S12':(1150,1258),'S13':(1248,1322),'S14':(1322,1395),'S15':(1395,1490),'S16':(1480,1665),'S17':(1665,1735),'S18':(1735,1866)}
 STILL={'S01':60,'S02':200,'S03':280,'S04':380,'S05':470,'S06':560,'S07':680,'S08':760,'S09':805,'S10':996,'S11':1100,'S12':1200,'S13':1290,'S14':1360,'S15':1440,'S16':1630,'S17':1732,'S18':1790}
-BEAT={**{n:'dark' for n in ('S01','S02','S04','S05','S06','S07')},'S03':'lit',**{n:'day' for n in ('S08','S09','S10','S11','S12','S13','S15','S16')},'S14':'lit','S17':'lit','S18':'lit'}
+BEAT={**{n:'dark' for n in ('S01','S02','S03','S04','S05','S06','S07')},**{n:'day' for n in ('S08','S09','S10','S11','S12','S13','S15','S16')},'S14':'lit','S17':'lit','S18':'lit'}
 VIGC={**{n:'pool' for n in ('S01','S02','S03','S04','S05','S06','S07','S14','S17','S18')},**{n:'daylight' for n in ('S08','S09','S10','S11','S13','S15','S16')},'S12':'open'}
 EXT={n:(n!='S14') for n in SH}
 SKY=json.load(open('/root/ldn/style/sky.json')) if len(sys.argv)<2 else json.load(open(sys.argv[1]))
@@ -16,10 +16,13 @@ for n,(a,b) in SH.items():
     f=STILL[n]; chars=B.get(f'{n}:{f}',[])
     hb=[dict(name=c['name'],box=c['head'],speaking=(SPEAK.get(n)==c['name']),focal=(SPEAK.get(n)==c['name'] or i==0),skin_ref=[0.92,0.86]) for i,c in enumerate(chars)]
     cb=[dict(name=c['name'],box=c['box'],torso=c['torso'] or c['box'],key_side=c['key_side'],hero=(i==0 or SPEAK.get(n)==c['name']),costume_texture=COSTUME.get(c['name'],'pattern'),shading='cylinder') for i,c in enumerate(chars)]
-    s=dict(id=n,start=a,end=b,beat=BEAT[n],vignette=VIGC[n],exterior=EXT[n],sky=SKY.get(n),shot=SHOT[n],speaking=bool(SPEAK.get(n)) and bool(chars),
+    s=dict(id=n,start=a,end=b,beat=BEAT[n],vignette=VIGC[n],exterior=EXT[n],sky=SKY.get(n),shot=SHOT[n],speaking=bool(SPEAK.get(n)) and bool(chars),faces_in_frame=bool(chars),
         head_boxes=hb,char_boxes=cb,fg_bokeh=(n in ('S18','S07')),fg_box={'S18':[0.0,0.0,1.0,0.22],'S07':[0.0,0.84,1.0,1.0]}.get(n),focus_box=(chars[0]['head'] if n in ('S18','S07') and chars else None),
         macro=(n in ('S03','S17')),busy_or_dark=(BEAT[n] in ('dark','lit')),pale_rim=(BEAT[n] in ('dark','lit')),
         visible_light_source=(n in ('S02','S05','S14','S17','S18')),shadow='directional',organic=False,still=f'g_{n}_{f:04d}.png',still_frame=f)
+    import os as _os
+    _s2=f'/root/ldn/style/out/pc3s2_gr/g_{n}_{f:04d}.png'
+    if _os.path.exists(_s2): s['still_seed2']=_s2
     scenes.append(s)
 SL=dict(video='london_style1',genre='mixed',tier='hybrid',fps=30,
  looks={'410':'used','411':'used','412':'used','429':'used','430':'used','433':'used'},

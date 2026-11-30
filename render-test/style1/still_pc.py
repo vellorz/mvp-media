@@ -8,7 +8,7 @@ for t in ('OPTIX','CUDA'):
     try:
         prefs.compute_device_type=t; prefs.get_devices(); [setattr(d,'use',True) for d in prefs.devices]; break
     except Exception: pass
-sc.cycles.device='GPU'; sc.cycles.samples=int(os.environ.get('SPP','64')); sc.render.resolution_percentage=int(os.environ.get('PCT','100')); sc.cycles.use_denoising=True
+sc.cycles.device='GPU'; sc.cycles.samples=int(os.environ.get('SPP','64')); sc.render.resolution_percentage=int(os.environ.get('PCT','100')); sc.cycles.use_denoising=True; sc.cycles.seed=int(os.environ.get('SEED','0'))
 exec(open(os.path.join(HERE,'style_v1.py')).read())
 vl=bpy.context.view_layer
 for t in a[1:]:

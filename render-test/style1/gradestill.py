@@ -8,7 +8,7 @@ G={'__name__':'pl'}; exec(src,G)
 gray=G['gray']; apply=G['apply']; finish=G['finish']; floor_=G['floor_']; vig=G['vig']; hotcap=G['hotcap']; solve=G['solve']; vratio=G['vratio']; hsv_s=G['hsv_s']; CAPS=G['CAPS']; cap_layer=G['cap_layer']
 W,H=G['W'],G['H']
 NIGHT=('S01','S02','S03','S04','S05','S06','S07')
-BEAT={**{n:'dark' for n in NIGHT},'S03':'lit',**{n:'day' for n in ('S08','S09','S10','S11','S13','S15')},'S12':'sea','S14':'lit','S16':'day','S17':'lit','S18':'lit'}
+BEAT={**{n:'dark' for n in NIGHT},**{n:'day' for n in ('S08','S09','S10','S11','S13','S15')},'S12':'sea','S14':'lit','S16':'day','S17':'lit','S18':'lit'}
 LT={'dark':0.22,'day':0.50,'sea':0.50,'lit':0.47}
 VK={'dark':0.80,'day':0.28,'sea':0.0,'lit':0.70}      # 415 classes: pool/iris 0.05-0.40, daylight 0.70-0.90, open sea 0.95-1.05
 VCLASS={'dark':(0.05,0.40),'day':(0.70,0.90),'sea':(0.95,1.05),'lit':(0.05,0.40)}

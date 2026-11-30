@@ -709,7 +709,7 @@ for m in bpy.data.materials:
         a_=px_[...,3]; legs=np.zeros_like(a_,dtype=bool)
         # legs: rows below the torso, i.e. the lower 62 % of the card (image rows are bottom-up in Blender)
         y1=int(h_*0.62)
-        er=max(1,round(w_*0.0045))
+        er=max(1,round(w_*float(os.environ.get('NXLEGER','0.0085'))))   # r12: corrected measurer (8-40 px runs) read legs 19-26 px vs 12-15: deeper erosion
         sub=a_[:y1].copy()
         # r8: close knee gaps first (S01 walk card showed a floating lower leg): vertical dilate then erode, 1.5 % of height
         cg=max(2,round(h_*0.015)); dl=sub.copy()
@@ -1097,3 +1097,95 @@ for _f in range(1178,1216,2):
     sc.frame_set(_f); _bb=[_fun.matrix_world@Vector(c) for c in _fun.bound_box]; _top=max(v.z for v in _bb)
     _cx=sum(v.x for v in _bb)/8; _cy=sum(v.y for v in _bb)/8
     smoke12.location=(_cx-0.02*(_f-1180)*_fw, _cy, _top+_s_*0.30+0.03*(_f-1180)*_fw); smoke12.keyframe_insert('location',frame=_f)
+
+# 21. round 12b (verifier round 11: rows 17, 18, 20, 28)
+# 21a rows 18/28: noodle arms that read as curves. A SIMPLE_DEFORM bend about local Y bends along local Z, so an arm drawn
+#     along the card's X (the S16 point_out gag arm) stayed a straight rod however far it bent. Those cards get an origin
+#     empty turned 90 deg about Y, so the bend runs along the drawn arm. Plain arm cards 48 -> 72 deg (48 still read as rods).
+def _armaxis_x(ob):
+    for m in ob.data.materials:
+        for t in [x for x in m.node_tree.nodes if x.type=='TEX_IMAGE'] if m and m.node_tree else []:
+            im=t.image; w,h=im.size
+            if w<64: continue
+            a=np.array(im.pixels[:],dtype=np.float32).reshape(h,w,4)[...,3]; ys,xs=np.where(a>0.5)
+            if len(xs): return (xs.max()-xs.min())>(ys.max()-ys.min())*1.5
+    return False
+for ob in [o for o in bpy.data.objects if o.type=='MESH' and o.modifiers.get('NX_bend')]:
+    bd=ob.modifiers['NX_bend']
+    if '_pose_' not in ob.name: bd.angle=math.copysign(math.radians(float(os.environ.get('NXBEND12','72'))),bd.angle if bd.angle else 1.0)
+    if 'point_out' in ob.name and _armaxis_x(ob):
+        em=bpy.data.objects.new(ob.name+'_bendax',None); ob.users_collection[0].objects.link(em)
+        em.parent=ob; em.location=(0,0,0); em.rotation_euler=(0,math.radians(90),0)
+        bd.origin=em; bd.angle=math.radians(80)
+# 21b rows 18/28: smear frames. Two lagged, faded ghost copies trail the S16 stretch (1603-1609, fanned bend) and the
+#     S10 saw stroke (1008-1014); visible only on those frames.
+def _ghostmat(m,k):
+    g=m.copy(); g.name=m.name+f'_gh{k}'; nt_=g.node_tree; ln=nt_.links
+    for x in nt_.nodes:
+        if x.type=='MIX_SHADER' and x.inputs[0].links and x.inputs[0].links[0].from_socket.name=='Alpha':
+            s_=x.inputs[0].links[0].from_socket; mm=nt_.nodes.new('ShaderNodeMath'); mm.operation='MULTIPLY'; mm.inputs[1].default_value=k
+            ln.new(s_,mm.inputs[0]); ln.new(mm.outputs[0],x.inputs[0]); return g
+    out=[x for x in nt_.nodes if x.type=='OUTPUT_MATERIAL'][0]; s_=out.inputs['Surface'].links[0].from_socket
+    tr=nt_.nodes.new('ShaderNodeBsdfTransparent'); mx=nt_.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=k
+    ln.new(tr.outputs[0],mx.inputs[1]); ln.new(s_,mx.inputs[2]); ln.new(mx.outputs[0],out.inputs['Surface']); g.blend_method='HASHED'
+    return g
+def _ghost(ob,lag,k,a,b,dbend=0.0):
+    g=ob.copy(); g.name=ob.name+f'_ghost{lag}'
+    for c in ob.users_collection: c.objects.link(g)
+    if ob.animation_data and ob.animation_data.action:
+        act=ob.animation_data.action.copy(); g.animation_data.action=act
+        for fc in list(act.fcurves):
+            if fc.data_path=='hide_render': act.fcurves.remove(fc); continue
+            for kp in fc.keyframe_points: kp.co.x+=lag; kp.handle_left.x+=lag; kp.handle_right.x+=lag
+    g.data=ob.data.copy(); g.data.materials.clear()
+    for m in ob.data.materials: g.data.materials.append(_ghostmat(m,k) if m else None)
+    bd=g.modifiers.get('NX_bend')
+    if bd: bd.angle+=math.radians(dbend)
+    g.hide_render=True; g.keyframe_insert('hide_render',frame=0); g.hide_render=False; g.keyframe_insert('hide_render',frame=a)
+    g.hide_render=True; g.keyframe_insert('hide_render',frame=b+1)
+    for fc in g.animation_data.action.fcurves:
+        if fc.data_path=='hide_render':
+            for kp in fc.keyframe_points: kp.interpolation='CONSTANT'
+    return g
+_GH=[]
+for nm in ('S16_visW_arm1_arm_pose_point_out','S16_visW_arm1_arm_pose_point_out_m'):
+    if O.get(nm):
+        _GH+= [_ghost(O[nm],2,0.50,1603,1609,-22),_ghost(O[nm],4,0.28,1603,1609,-44)]
+if O.get('W_saw'):
+    _GH+= [_ghost(O['W_saw'],1,0.50,1008,1014),_ghost(O['W_saw'],2,0.28,1008,1014)]
+print('NX ghosts',[g.name for g in _GH])
+# 21c row 18: comic flood. On the S16 stretch gag (1603-1610) the background floods flat warm yellow with orange speed rays
+#     behind the cast (character matte + ink ring stay on top).
+_fim=_n('CompositorNodeImage'); _fim.image=bpy.data.images.load(ST+'/fx_flood12.png')
+_fsc=_n('CompositorNodeScale'); _fsc.space='RENDER_SIZE'; _fsc.frame_method='CROP'; L.new(_fim.outputs['Image'],_fsc.inputs[0])
+_fiv=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True); _fiv.inputs[0].default_value=1.0; L.new(union,_fiv.inputs[1])
+_ffac=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_floodfac'); L.new(_fiv.outputs[0],_ffac.inputs[0])
+_ffac.inputs[1].default_value=0.0; _ffac.inputs[1].keyframe_insert('default_value',frame=0)
+_ffac.inputs[1].default_value=1.0; _ffac.inputs[1].keyframe_insert('default_value',frame=1603)
+_ffac.inputs[1].default_value=0.0; _ffac.inputs[1].keyframe_insert('default_value',frame=1611)
+for fc in (sc.node_tree.animation_data.action.fcurves if sc.node_tree.animation_data and sc.node_tree.animation_data.action else []):
+    if 'NX_floodfac' in fc.data_path:
+        for kp in fc.keyframe_points: kp.interpolation='CONSTANT'
+_fin3=comp.inputs['Image'].links[0].from_socket
+_fmx=_n('CompositorNodeMixRGB',name='NX_flood'); L.new(_ffac.outputs[0],_fmx.inputs[0]); L.new(_fin3,_fmx.inputs[1]); L.new(_fsc.outputs[0],_fmx.inputs[2])
+L.new(_fmx.outputs[0],comp.inputs['Image'])
+# 21d row 17: spark burst = open star of rays on the treetop (the round-11 card hid it under a white disc); snow burst = an
+#     open ring of inked snow clumps around the fallen trunk at ground level (round 11: a flat grey star over the tree).
+_spx.image=bpy.data.images.load(ST+'/fx_spark_c.png')
+_snx=[x for x in snow.data.materials[0].node_tree.nodes if x.type=='TEX_IMAGE'][0]; _snx.image=bpy.data.images.load(ST+'/fx_snowburst_c.png')
+for _fx in (spark,snow):
+    for x in _fx.data.materials[0].node_tree.nodes:
+        if x.type=='EMISSION': x.inputs['Strength'].default_value=max(1.0,x.inputs['Strength'].default_value)
+_on_screen(snow,O['cam_S10'],1055,0.5,0.37,_dS)
+def _spark12(n):
+    if n!='S17': return
+    c=O['cam_S17']; tl_=[o for o in bpy.data.objects if o.name.startswith('T_') and o.type=='MESH' and 'tree' in o.name.lower()]
+    d=(tl_[0].matrix_world.translation-c.matrix_world.translation).length if tl_ else 12.0
+    _on_screen(spark,c,sc.frame_current,0.5,0.775,d*0.8); spark.scale=(1.7,1.7,1.7)
+# 21e row 20: "1947" and "21 m" in a heavy sans (Inter ExtraBold) with no outline offset: the 0.07 offset on Montserrat
+#     self-intersected (see-through faces, wedge "1"), and the thin "1" in "21 m" read as "i".
+FONTB=bpy.data.fonts.load(os.path.join(ST,'Inter-ExtraBold.otf'))
+for o in _YR+[H21]: o.data.font=FONTB; o.data.offset=0.0
+_shot_setup_r11=shot_setup
+def shot_setup(n):
+    _shot_setup_r11(n); _spark12(n)

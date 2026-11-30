@@ -90,7 +90,7 @@ def grade(path,shot,f,caption=True):
     else: best=solve([raw[::8,::8]],TINT[shot],LT[b],VK[b],1.8 if b!='day' else 2.0)
     o0=finish(apply(raw,best[1])); o0=floor_(o0)
     lo_,hi_=VCLASS[b]; tgt=(lo_+hi_)/2; a_,b_=0.0,0.98
-    if key in PREF: k=PREF[key]['k']
+    if False: k=PREF[key]['k']   # r6: always re-solve the vignette (geometry changes move the class ratio)
     elif vratio(o0)<=tgt and lo_<0.9: k=0.0
     elif vratio(o0)<lo_:   # r3: open class below 0.95 (S12 sea): lift the corners (negative vignette)
         a_,b_=-0.8,0.0

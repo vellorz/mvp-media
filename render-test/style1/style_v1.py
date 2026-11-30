@@ -627,8 +627,8 @@ for l_ in list(L):
 L.new(_x4.outputs[0],_d3.inputs[0])
 def _fgscale():
     px=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
-    N['NX_fgdil'].distance=max(2,round(12*px)); N['NX_fgmask'].size_x=N['NX_fgmask'].size_y=max(2,round(14*px))
-    N['NX_fgblur'].size_x=N['NX_fgblur'].size_y=max(3,round(22*px))
+    N['NX_fgdil'].distance=max(2,round(26*px)); N['NX_fgmask'].size_x=N['NX_fgmask'].size_y=max(2,round(18*px))
+    N['NX_fgblur'].size_x=N['NX_fgblur'].size_y=max(3,round(36*px))
     for _nm in ('NX_ringAA','NX_tLAA','NX_tRAA','NX_tL1AA','NX_tR1AA','NX_tL2AA','NX_tR2AA','NX_depthAA'):
         if _nm in N: N[_nm].size_x=N[_nm].size_y=max(1,round(1*px))
 

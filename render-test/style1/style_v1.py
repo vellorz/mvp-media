@@ -1264,3 +1264,59 @@ _cr=(O['cam_S10'].matrix_world.to_3x3()@Vector((1,0,0))); _cr.z=0; _cr.normalize
 for g in _GH:
     if g.name.startswith('W_saw_ghost'):
         k_=int(g.name[-1]); g.delta_location=tuple(-_cr*0.16*k_)
+# 23. round 14 row 9: whole-garment patterns that read at 1080 on dark beats (verifier r11-r13: knit yoke a flat patch on a
+#     black torso, pinstripes invisible, plaid speckle, rivets missing). One pattern layer per cast member, painted into the
+#     garment colour over the whole torso (legs excluded), weighted by darkness so faces, shirts and badges stay clean.
+#     1 pinstripe (offA, offB, dockA), 3 tartan (kidB, mayor), 4 rib knit with stitch rows (cmdo, kidA), 5 rivet rows (lordm),
+#     6 apron stripes (vendor). The round-10 stripe layer is switched off so lines don't double.
+PAT2={'offA':1,'offB':1,'dockA':1,'kidB':3,'mayor':3,'cmdo':4,'kidA':4,'lordm':5,'vendor':6}
+PCOL={1:(0.42,0.45,0.58),3:(0.62,0.10,0.07),4:(0.62,0.62,0.68),5:(0.85,0.62,0.22),6:(0.70,0.66,0.55)}
+for m in bpy.data.materials:
+    if m.get('nx_pat_done'):
+        for x in m.node_tree.nodes:
+            if x.type=='MATH' and x.operation=='MULTIPLY' and abs(x.inputs[1].default_value-3.0)<1e-4: x.inputs[1].default_value=0.0
+def _pat2(m,code):
+    if m.get('nx_pat2'): return
+    nt_=m.node_tree; N_=nt_.nodes; L_=nt_.links
+    b=[x for x in N_ if x.type=='BSDF_PRINCIPLED'][0]
+    if not b.inputs['Base Color'].links: return
+    src_=b.inputs['Base Color'].links[0].from_socket
+    img=[x for x in N_ if x.type=='TEX_IMAGE'][0]
+    tc=N_.new('ShaderNodeTexCoord'); sp=N_.new('ShaderNodeSeparateXYZ'); L_.new(tc.outputs['UV'],sp.inputs[0])
+    def M(op,a,b_=None,v=None):
+        n=N_.new('ShaderNodeMath'); n.operation=op
+        (L_.new(a,n.inputs[0]) if not isinstance(a,(int,float)) else n.inputs[0].__setattr__('default_value',a))
+        if b_ is not None: (L_.new(b_,n.inputs[1]) if not isinstance(b_,(int,float)) else n.inputs[1].__setattr__('default_value',b_))
+        return n.outputs[0]
+    def pp(a,f): return M('PINGPONG',M('MULTIPLY',a,f),0.5)
+    X,Y=sp.outputs['X'],sp.outputs['Y']
+    if code==1: v=M('POWER',M('MULTIPLY',pp(X,40),2.0),10.0)
+    elif code==3:
+        v=M('MAXIMUM',M('POWER',M('MULTIPLY',pp(X,16),2.0),5.0),M('POWER',M('MULTIPLY',pp(Y,16),2.0),5.0))
+        v=M('MAXIMUM',M('MULTIPLY',v,0.9),M('MULTIPLY',M('POWER',M('MULTIPLY',pp(X,48),2.0),12.0),0.6))
+    elif code==4:
+        rib=M('POWER',M('MULTIPLY',pp(X,44),2.0),3.0)
+        row=M('POWER',M('MULTIPLY',pp(M('ADD',M('MULTIPLY',Y,64),M('MULTIPLY',pp(X,44),0.8)),1.0),2.0),8.0)
+        v=M('MAXIMUM',M('MULTIPLY',rib,0.45),M('MULTIPLY',row,0.8))
+    elif code==5:
+        fx=M('SUBTRACT',M('FRACT',M('MULTIPLY',X,18)),0.5); fy=M('SUBTRACT',M('FRACT',M('MULTIPLY',Y,18)),0.5)
+        d=M('SQRT',M('ADD',M('MULTIPLY',fx,fx),M('MULTIPLY',fy,fy))); v=M('LESS_THAN',d,0.16)
+    else: v=M('POWER',M('MULTIPLY',pp(X,22),2.0),6.0)
+    # torso only on combined body+legs cards (legs are the lower 62 % of the card)
+    if '_blegs' in m.name: v=M('MULTIPLY',v,M('GREATER_THAN',Y,0.62))
+    bw=N_.new('ShaderNodeRGBToBW'); L_.new(img.outputs['Color'],bw.inputs[0])
+    dk=M('POWER',M('SUBTRACT',1.0,bw.outputs[0]),3.0)
+    f=M('MINIMUM',M('MULTIPLY',v,dk),1.0)
+    mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MIX'; L_.new(f,mx.inputs[0]); L_.new(src_,mx.inputs[6])
+    mx.inputs[7].default_value=(*PCOL[code],1)
+    for k_ in ('Base Color','Emission Color'):
+        if b.inputs[k_].links and b.inputs[k_].links[0].from_socket==src_: L_.new(mx.outputs[2],b.inputs[k_])
+    for x in N_:   # the ink key must see the patterned colour, or pattern lines on near-black cloth are keyed to flat ink
+        if x.type=='RGBTOBW' and x.inputs[0].links and x.inputs[0].links[0].from_socket==src_ and x!=bw: L_.new(mx.outputs[2],x.inputs[0])
+    m['nx_pat2']=code
+_np=0
+for m in bpy.data.materials:
+    if not (m.node_tree and (m.name.endswith(('_btop','_body')) or '_blegs' in m.name) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes)): continue
+    code=PAT2.get(m.name.split('_')[0])
+    if code: _pat2(m,code); _np+=1
+print('NX r14 pattern mats',_np)

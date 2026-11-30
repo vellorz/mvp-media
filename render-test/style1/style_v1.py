@@ -1031,3 +1031,16 @@ vl.pass_alpha_threshold=0.99
 #     in front of his knee. The tree sits 0.55 m further back (away from cam_S01), so both legs read whole in front of it.
 if O.get('S01_tree_base'):
     _tb=O['S01_tree_base']; _mw=_tb.matrix_world.copy(); _mw.translation=_mw.translation+Vector((0.10,0.55,0)); _tb.matrix_world=_mw
+# 18f row 11: the key rim read as the same pale blue as the even sticker rim (night KEYCOL was moon blue), so the light had no
+#     side. Night beats are keyed by the amber deck lantern (recipe 2.3 indigo + amber): key rim amber, 5 px at 1080, so the
+#     lit side carries a warm edge and the shadow side keeps only the cool sticker rim. S02 night haze back to 0.42 (palette
+#     row 26: the unhazed S02 sky drifted 24 deg from Rick's night family).
+for _n_ in ('S01','S02','S03','S04','S06','S07'): KEYCOL[_n_]=(1.0,0.62,0.28,1)
+def _keyrim10(n):
+    px=max(1,round(5*sc.render.resolution_x*sc.render.resolution_percentage/100/1080))
+    N['NX_kL'].inputs['X'].default_value=px; N['NX_kR'].inputs['X'].default_value=-px
+    N['NX_keyrim'].inputs[2].default_value=KEYCOL.get(n,(1.0,0.93,0.78,1))
+    if n=='S02': N['Math'].inputs[1].default_value=0.42
+_shot_setup_r10=shot_setup
+def shot_setup(n):
+    _shot_setup_r10(n); _keyrim10(n)

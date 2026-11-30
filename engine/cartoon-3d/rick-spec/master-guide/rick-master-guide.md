@@ -1396,3 +1396,7 @@ H4 APPROVED, gated (rule 429): indoor scenes lit by a visible window, lamp, bars
 <!-- VERSION 1.42 ADDENDUM, 2026-11-29 3:31 AM CT. v1.41 above unchanged byte for byte. -->
 ## dp. New looks are the default (owner order Nov 29 2026, 3:31 AM CT; rule 431)
 Every approved change from the research (rules 397-430) is used in every video. Gates are work to finish before the render, not permission to fall back: a failing gate is fixed and re-run; only a gate that still fails after real fixes goes to the owner, through the run lead, with evidence. No silent fall-back to blob shadows, flat characters or compact bodies. Supersedes the fallback sentence in task prompt sections AL.1 and AM.1.
+
+<!-- VERSION 1.43 ADDENDUM, 2026-11-30 1:17 AM CT. v1.42 above unchanged byte for byte. -->
+## dq. Antigravity findings are mandatory (owner order Nov 30 2026, 1:17 AM CT; rule 432)
+Every adopted finding of sections de-dp and the Nov 27 sweep (rules 397-406, 408, 410-425, 429-431) is a blocking requirement in every build, checked at the shot list, before render and at Gate 2 (research/rick-style-spec/new-analysis-9-antigravity-extension/MANDATED_LOOK_CHECKS.md). Out for stated reasons: lowering kinetic floors, bed ducking, caption scrim, codec recipe, genre Laplacian gates, H6 pale rim, optional foreground bokeh; uncertain-measurer numbers keep a print-and-justify check. The reference lines of rule 426 must be coded and printed at every Gate 2.

@@ -1,7 +1,7 @@
 from: research
 title: Best posting slots: Sun 12–3 PM scores 3.2× across platforms
 metric: social.views
-evidence: Mission Control Content screen, best-time heatmap; 263 posts counted over the last 90 days; 1 not counted yet (left out); posts last pulled Mon, Nov 30, 8:10 AM Central
+evidence: Mission Control Content screen, best-time heatmap; 263 posts counted over the last 90 days; 1 not counted yet (left out); posts last pulled Mon, Nov 30, 5:29 PM Central
 
 How to read this: score = a post's views ÷ that platform's usual (median) post, so 1.0× = usual.
 Each slot's score is a geometric average pulled toward 1.0× when it has few posts, so one viral post can't carry it.
@@ -18,16 +18,16 @@ Use it to favour strong slots, avoid weak ones, and now and then test an unteste
 | Mon | 6–9 PM | 20 | 2.6× | 2.0× | strong |
 | Wed | 9 AM–12 | 1 | 2.6× | 16.7× | too few to rate |
 | Tue | 9 PM–12 | 1 | 2.4× | 14.7× | too few to rate |
-| Sun | 9 AM–12 | 6 | 2.2× | 4.7× | strong |
+| Sun | 9 AM–12 | 6 | 2.1× | 4.7× | strong |
 | Tue | 6–9 PM | 19 | 2.1× | 1.0× | strong |
 | Fri | 12–3 PM | 15 | 1.9× | 4.9× | strong |
 | Sat | 12–3 PM | 4 | 1.8× | 1.0× | strong |
 | Fri | 6–9 PM | 20 | 1.8× | 1.0× | strong |
 | Mon | 3–6 PM | 10 | 1.5× | 0.8× | strong |
 | Thu | 9 PM–12 | 3 | 1.5× | 3.4× | strong |
+| Sun | 6–9 PM | 16 | 1.5× | 1.1× | strong |
 | Tue | 3–6 PM | 10 | 1.5× | 1.4× | strong |
 | Wed | 6–9 PM | 9 | 1.5× | 0.9× | strong |
-| Sun | 6–9 PM | 16 | 1.4× | 1.1× | strong |
 | Sat | 6–9 PM | 11 | 1.4× | 2.7× | strong |
 | Fri | 3–6 PM | 4 | 1.2× | 0.8× | strong |
 | Thu | 6–9 PM | 12 | 1.2× | 0.8× | strong |
@@ -164,15 +164,15 @@ Every other day and time: untested (no posts there yet).
 
 | Day | Time (Central) | Posts | Score | Typical post | Rating |
 |---|---|---|---|---|---|
-| Mon | 3–6 PM | 4 | 4.0× | 18.9× | strong |
-| Sat | 3–6 PM | 1 | 2.9× | 24.3× | too few to rate |
-| Fri | 3–6 PM | 1 | 2.9× | 23.6× | too few to rate |
-| Wed | 3–6 PM | 2 | 2.7× | 201.6× | strong |
-| Tue | 3–6 PM | 3 | 2.1× | 10.0× | strong |
-| Sun | 12–3 PM | 2 | 2.0× | 11.3× | strong |
-| Thu | 3–6 PM | 2 | 1.9× | 11.8× | strong |
-| Fri | 6–9 PM | 2 | 1.6× | 10.6× | strong |
-| Sun | 6–9 PM | 3 | 1.1× | 0.4× | average |
+| Mon | 3–6 PM | 4 | 4.0× | 18.6× | strong |
+| Sat | 3–6 PM | 1 | 2.9× | 24.0× | too few to rate |
+| Fri | 3–6 PM | 1 | 2.9× | 23.4× | too few to rate |
+| Wed | 3–6 PM | 2 | 2.7× | 198.4× | strong |
+| Tue | 3–6 PM | 3 | 2.0× | 9.9× | strong |
+| Sun | 12–3 PM | 2 | 2.0× | 11.1× | strong |
+| Thu | 3–6 PM | 2 | 1.9× | 11.6× | strong |
+| Fri | 6–9 PM | 2 | 1.6× | 10.5× | strong |
+| Sun | 6–9 PM | 3 | 1.3× | 0.4× | strong |
 | Tue | 6–9 PM | 1 | 1.0× | 1.0× | too few to rate |
 | Sun | 9 AM–12 | 1 | 0.7× | 0.4× | too few to rate |
 | Sat | 9 PM–12 | 1 | 0.5× | 0.2× | too few to rate |

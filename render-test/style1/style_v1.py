@@ -1040,7 +1040,50 @@ def _keyrim10(n):
     px=max(1,round(5*sc.render.resolution_x*sc.render.resolution_percentage/100/1080))
     N['NX_kL'].inputs['X'].default_value=px; N['NX_kR'].inputs['X'].default_value=-px
     N['NX_keyrim'].inputs[2].default_value=KEYCOL.get(n,(1.0,0.93,0.78,1))
-    if n=='S02': N['Math'].inputs[1].default_value=0.42
+    N['NX_hazesky'].inputs[1].default_value=1.01 if n=='S02' else 0.995   # S02 keeps its pre-Lyon hazed sky (row 26 palette)
 _shot_setup_r10=shot_setup
 def shot_setup(n):
     _shot_setup_r10(n); _keyrim10(n)
+
+# 19. round 11 (verifier round 10)
+# 19a row 17: the S17 spark card's dark ring read 13 px against the 2-3 px FX border: ring thinned in the texture.
+_spx=[x for x in spark.data.materials[0].node_tree.nodes if x.type=='TEX_IMAGE'][0]; _spx.image=bpy.data.images.load(ST+'/fx_spark_b.png')
+# 19b row 9: pinstripes still too faint after the grade (S05-S07): wider, brighter lines.
+for m in bpy.data.materials:
+    if not m.get('nx_pat_done') or not m.name.startswith(tuple(PAT)): continue
+    for x in m.node_tree.nodes:
+        if x.type=='MATH' and x.operation=='POWER' and abs(x.inputs[1].default_value-9.0)<1e-6: x.inputs[1].default_value=4.0
+        if x.type=='MATH' and x.operation=='MULTIPLY' and abs(x.inputs[1].default_value-1.3)<1e-4: x.inputs[1].default_value=3.0
+# 19c row 11: key-side rim clearly stronger and warmer than the even sticker rim (the verifier still read them as one).
+for _n_ in ('S01','S02','S03','S04','S06','S07'): KEYCOL[_n_]=(1.0,0.52,0.12,1)
+def _rim11(n):
+    px=max(1,round(6*sc.render.resolution_x*sc.render.resolution_percentage/100/1080))
+    N['NX_kL'].inputs['X'].default_value=px; N['NX_kR'].inputs['X'].default_value=-px
+    if n in NIGHT and n!='S05': N['NX_rimfac'].inputs[1].default_value=0.20
+# 19d row 13: the '21 m' prop hid the S16 sun shadows (they fall right and back of the feet): prop drops to the bottom edge.
+def _h21b(n):
+    if n!='S16': return
+    cam=O['cam_S16']; d=(O['T_sign'].matrix_world.translation-cam.matrix_world.translation).length*0.62
+    Hd=2*d*math.tan(cam.data.angle_y/2) if cam.data.sensor_fit=='VERTICAL' else 2*d*math.tan(cam.data.angle_x/2)*sc.render.resolution_y/sc.render.resolution_x
+    s=0.05*Hd/0.72; H21.scale=(s,s,s)
+    _on_screen(H21,cam,sc.frame_current,0.50,0.035,d)
+    zg=O['S16_visM'].matrix_world.translation.z if O.get('S16_visM') else 0.0
+    o_=cam.matrix_world.translation; v_=(H21.location-o_)
+    if v_.z<-1e-4: H21.location=o_+v_*((zg-o_.z)/v_.z)
+    dd=cam.matrix_world.translation-H21.location; H21.rotation_euler=(math.radians(90),0,math.atan2(dd.x,-dd.y))
+_shot_setup_r10b=shot_setup
+_F26={_fn:O[_fn].data.energy for _fn in ('T_fill26_0','T_fill26_1') if O.get(_fn)}
+def shot_setup(n):
+    _shot_setup_r10b(n); _rim11(n); _h21b(n)
+    if n=='S16':   # 19e row 13: dusk sun strong enough for one hard silhouette per character, from screen-left and BEYOND the
+        SUN.data.energy=5.0; SUN.data.color=(1.0,0.86,0.70); sc.world.node_tree.nodes['Background'].inputs[1].default_value=0.45   # cast, so the silhouettes fall toward camera-right onto visible paving
+        c=O['cam_S16']; m3=c.matrix_world.to_3x3()
+        f=m3@Vector((0,0,-1)); f.z=0; f.normalize(); r=m3@Vector((1,0,0)); r.z=0; r.normalize()
+        el=math.radians(34); h=(-r*0.85+f*0.55).normalized(); ts=Vector((h.x*math.cos(el),h.y*math.cos(el),math.sin(el)))
+        SUN.rotation_euler=ts.to_track_quat('Z','Y').to_euler(); T_SUN.location=ts*4000.0
+        for _fn in ('T_fill26_0','T_fill26_1'):   # the two 9000 W S16 fills flattened the paving; sun shadows need a dark side
+            if O.get(_fn): O[_fn].data.energy=600.0
+    else:
+        for _fn in ('T_fill26_0','T_fill26_1'):
+            if O.get(_fn): O[_fn].data.energy=_F26.get(_fn,O[_fn].data.energy)
+        SUN.data.color=(1.0,1.0,1.0)

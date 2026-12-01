@@ -84,11 +84,13 @@ def skinfix(x,heads,tgt=(0.92,0.86)):
             pass
         r[m]=new[m]; y[y0:y1,x0:x1]=r
     return y.astype(np.float32)
+TTG={k.split('_')[0]:v for k,v in json.load(open('/root/cc/torsotgt.json')).items()} if os.path.exists('/root/cc/torsotgt.json') else {}
 def torsofix(x,torsos,tgt=0.135):
     """r20c (row 10, rule 411a cylinder 10-15 %): on the torso's dominant garment colour only, set the column profile to a smooth
     cylinder falloff, lit on the key side, (p90-p10)/p90 ~ 12.5 %. Pattern pixels of other colours are left alone."""
     H_,W_=x.shape[:2]
-    for b_,ks in torsos:
+    for t_ in torsos:
+        b_,ks=t_[0],t_[1]; tg_=t_[2] if len(t_)>2 else tgt   # r22: per-torso target from the stills' closed loop (TORSOTGT)
         x0,y0,x1,y1=int(b_[0]*W_),int(b_[1]*H_),int(b_[2]*W_),int(b_[3]*H_)
         if x1-x0<8 or y1-y0<8: continue
         reg=x[y0:y1,x0:x1]; u8=np.clip(reg*255+0.5,0,255).astype(np.uint8); px=u8.reshape(-1,3).astype(np.float32)   # r21: the look check's own masks
@@ -101,7 +103,7 @@ def torsofix(x,torsos,tgt=0.135):
         cols=np.array([np.median(lum[keep[:,j],j]) if ok[j] else np.nan for j in range(keep.shape[1])])
         idx=np.where(ok)[0]; hi=np.nanpercentile(cols,90)
         u=(idx-idx[0])/max(1,idx[-1]-idx[0]); u=u if ks=='left' else 1-u
-        T=hi*(1-tgt/0.8*u); g=np.ones(keep.shape[1]); g[idx]=np.clip(T/np.maximum(cols[idx],1e-3),0.6,1.5)
+        T=hi*(1-tg_/0.8*u); g=np.ones(keep.shape[1]); g[idx]=np.clip(T/np.maximum(cols[idx],1e-3),0.6,1.5)
         g=np.convolve(np.pad(g,3,mode='edge'),np.ones(7)/7,'valid')
         m=keep[...,None].astype(np.float32); reg[:]=np.clip(reg*(1-m)+reg*g[None,:,None]*m,0,1)
     return x
@@ -356,7 +358,9 @@ if __name__=='__main__':
             else: t=(f-s0+1)/(e0-s0+2); w_=t*t*(3-2*t); img=frames[A]*(1-w_)+frames[B]*w_
         HB=heads_at(act[-1],f) if len(act)==1 and not (act[-1]=='S09' and 918<=f<=980) else []   # r18: rule 355 skin fill per frame (gag frames skipped), as the stills
         o2=skinfix(outcap(hicap(deliver(img))),HB); o2=skinfix(outcap(hispike(o2,0.955,0.6)),HB)
-        if len(act)==1: o2=torsofix(o2,[(c['torso'],c['key_side']) for c in VBOX.get(f'{act[-1]}_{f:04d}',[]) if c.get('torso')])   # r20c row 10 (boxes every 3rd frame; others unchanged)
+        if len(act)==1:
+            _tl=[(c['torso'],c['key_side'],TTG.get(act[-1],{}).get(c['name'],0.135)) for c in VBOX.get(f'{act[-1]}_{f:04d}',[]) if c.get('torso') and not c.get('back')]
+            for _r in range(3): o2=torsofix(o2,_tl)   # r22: per-character targets solved on the stills (torsotgt.json), 3 passes as in stylepost   # r20c row 10 (boxes every 3rd frame; others unchanged)
         _fm=os.environ.get('FGMASK','/root/cc/blend/fgmask')+f'/fg_{f:04d}.png'
         if os.path.exists(_fm):   # r19b (row 16): keep the delivery sharpen off the defocused occluder (matte from the render's fg_mask_out node)
             _m=np.clip(np.asarray(Image.open(_fm).convert("L").resize((o2.shape[1],o2.shape[0])),np.float32)[...,None]/255.0*1.8,0,1)

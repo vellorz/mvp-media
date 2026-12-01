@@ -354,7 +354,7 @@ ne7 = char_on('S07_nephew', 'nephew', s, (QX - 15.0, 1.6, 0.02), r, 'angry')
 f7 = walk_far(hel7, 646, 736, 'sprint', 1, 'determined')
 walk_far(ne7, 680, 776, 'jog', 1, 'angry')
 faces(hel7, [(736, 'smug'), (750, 'proud')]); look(hel7, 740, 'smug', -2)
-path(s, [(640, (QX - 11.5, -2.2, 1.0), (QX - 10.0, 2.0, 2.3)), (700, (QX - 5.5, -2.2, 1.0), (QX - 4.3, 2.0, 3.6)), (776, (QX - 1.2, -4.4, 1.5), (QX, 3.2, 3.0))])   # r4b (matrix row 4): low angle up, sky gradient above the facades; helper bigger   # object-follow on the run, crane up to the bank   # r20 (row 20): 700 key moved +0.3 m (0.8 lost the helper at the corner)
+path(s, [(640, (QX - 11.5, -2.2, 1.0), (QX - 10.0, 2.0, 2.3)), (700, (QX - 5.5, -2.2, 1.0), (QX - 4.3, 2.0, 3.6)), (740, (QX - 2.7, -2.6, 1.15), (QX - 0.9, 2.3, 3.4)), (776, (QX - 1.2, -4.4, 1.5), (QX, 3.2, 3.0))])   # r4b (matrix row 4): low angle up, sky gradient above the facades; helper bigger   # object-follow on the run, crane up to the bank   # r22 (row 25): 740 key pans with the helper so his face stays out of the right-hand app buttons   # r20 (row 20): 700 key moved +0.3 m (0.8 lost the helper at the corner)
 light(s, T_SUNQ)
 # ---- S08 (770-904) talks room: lawyer, aunt, state man, helper around the table; the calendar flips 1897-1900 ----
 s = 'S08'; r = S(s)
@@ -650,7 +650,7 @@ sc.use_nodes = True; nt_ = sc.node_tree; nt_.nodes.clear(); N_ = nt_.nodes.new; 
 # then the pale #f5f0e8 wrap 3 px outside the ink at 0.24 screen. px at 100 % (1440 wide); render scripts scale by resolution % and set the sign per shot.
 rl = N_('CompositorNodeRLayers'); rl.scene = sc; rl.layer = bpy.context.view_layer.name
 idm = N_('CompositorNodeIDMask'); idm.index = 7; idm.use_antialiasing = True
-dl1 = N_('CompositorNodeDilateErode'); dl1.name = 'ink_dil'; dl1.mode = 'DISTANCE'; dl1.distance = 7
+dl1 = N_('CompositorNodeDilateErode'); dl1.name = 'ink_dil'; dl1.mode = 'DISTANCE'; dl1.distance = 10   # r22 (row 7: lit outline read 3.6 px at 7; 10 reads 6.4-6.6)
 tr = N_('CompositorNodeTranslate'); tr.name = 'ink_tr'; tr.inputs['X'].default_value = 13
 mxm = N_('CompositorNodeMath'); mxm.operation = 'MAXIMUM'
 ring = N_('CompositorNodeMath'); ring.operation = 'SUBTRACT'; ring.use_clamp = True
@@ -674,7 +674,7 @@ lk(imr.outputs[0], dl1.inputs[0])   # r20b: the STEP opening flickered between s
 i10 = N_('CompositorNodeIDMask'); i10.index = 10; i10.use_antialiasing = True; lk(next(o_ for o_ in rl.outputs if o_.name in ('IndexOB', 'Object Index')), i10.inputs[0])
 i10b = N_('CompositorNodeBlur'); i10b.filter_type = 'GAUSS'; i10b.size_x = 3; i10b.size_y = 3; lk(i10.outputs[0], i10b.inputs['Image'])
 i10r = N_('CompositorNodeMapRange'); i10r.use_clamp = True; i10r.inputs['From Min'].default_value = 0.35; i10r.inputs['From Max'].default_value = 0.65; lk(i10b.outputs[0], i10r.inputs['Value'])
-d10 = N_('CompositorNodeDilateErode'); d10.name = 'ink_dil10'; d10.mode = 'DISTANCE'; d10.distance = 7; lk(i10r.outputs[0], d10.inputs[0])
+d10 = N_('CompositorNodeDilateErode'); d10.name = 'ink_dil10'; d10.mode = 'DISTANCE'; d10.distance = 10; lk(i10r.outputs[0], d10.inputs[0])
 t10 = N_('CompositorNodeTranslate'); t10.name = 'ink_tr10'; t10.inputs['X'].default_value = -13; lk(d10.outputs[0], t10.inputs['Image'])
 m10 = N_('CompositorNodeMath'); m10.operation = 'MAXIMUM'; lk(d10.outputs[0], m10.inputs[0]); lk(t10.outputs[0], m10.inputs[1])
 
@@ -726,7 +726,18 @@ for n_, (a_, b_) in SH.items():
         k_ = bpy.data.objects.get(ROOMK.get(n_, 'P') + '_key'); kp_ = k_.matrix_world.translation if k_ else tg_ + Vector((3, 0, 3))
     p1 = _w2c(sc, cm_, kp_); p0 = _w2c(sc, cm_, tg_); left = (p1.x < p0.x) if p1.z > 0 else (p1.x > p0.x)
     INKSIDE[n_] = 1 if left else -1   # +1: key on the left, shadow side right
-sc['inkside'] = json.dumps(INKSIDE); sc['inkpx'] = json.dumps({'ink_dil': 7, 'ink_tr': 13, 'rim_dil': 4, 'key_tr': 8, 'key_er': -6, 'fx_dil': 3, 'ink_dil10': 7, 'ink_tr10': 13, 'key_tr10': 8, 'key_er10': -6})   # r7 (434f: lit read 1-3 px, needs 4-8; shadow 8-20); print('INKSIDE', INKSIDE)
+sc['inkside'] = json.dumps(INKSIDE); sc['inkpx'] = json.dumps({'ink_dil': 10, 'ink_tr': 13, 'rim_dil': 4, 'key_tr': 8, 'key_er': -6, 'fx_dil': 3, 'ink_dil10': 10, 'ink_tr10': 13, 'key_tr10': 8, 'key_er10': -6})   # r7 (434f: lit read 1-3 px, needs 4-8; shadow 8-20); print('INKSIDE', INKSIDE)
+# r22 (video render): the per-shot ink/key-rim shadow-side sign is KEYED on the compositor (constant), so the 2K video render
+# (100 %, any script, PC or cloud) gets the same sides as the stills; stills_sth.py clears these keys and sets its own scaled values.
+_IPX = json.loads(sc['inkpx'])
+for n_, (a_, b_) in SH.items():
+    for k_, sgn_ in (('ink_tr', 1), ('key_tr', 1), ('ink_tr10', -1), ('key_tr10', -1)):
+        nd_ = nt_.nodes.get(k_)
+        if nd_ is None: continue
+        nd_.inputs['X'].default_value = sgn_ * INKSIDE[n_] * _IPX[k_]; nd_.inputs['X'].keyframe_insert('default_value', frame=a_)
+if nt_.animation_data and nt_.animation_data.action:
+    for fc_ in nt_.animation_data.action.fcurves:
+        for kp_ in fc_.keyframe_points: kp_.interpolation = 'CONSTANT'
 # r16 (verifier row 22: no dove in S17 f1840): fly the callback dove across the camera's own view, 7 m out, upper third of the frame
 _d = bpy.data.objects['S17_dove']; _d.animation_data_clear(); sc.frame_set(1840); _cm = bpy.data.objects['cam_S17'].matrix_world
 _fw = (_cm.to_3x3() @ Vector((0, 0, -1))).normalized(); _rt = (_cm.to_3x3() @ Vector((1, 0, 0))).normalized(); _up = (_cm.to_3x3() @ Vector((0, 1, 0))).normalized()

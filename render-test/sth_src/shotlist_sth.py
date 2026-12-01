@@ -5,7 +5,7 @@ exec(open('/root/cc/src/post_sth.py').read().split("def s18zoom")[0].replace("SR
 SH=g['SH']; CAPS=g['CAPS']
 SCRJ=json.load(open('/root/cc/scrim.json')) if __import__('os').path.exists('/root/cc/scrim.json') else {}
 SM=json.load(open('/root/cc/smear.json')) if __import__('os').path.exists('/root/cc/smear.json') else []
-B=json.load(open('/root/cc/boxes.json')); STILL={k.split('_')[0]:(k,int(k.split('_')[1])) for k in B if not k.endswith('_fg')}
+B=json.load(open('/root/cc/boxes.json')); MB=json.load(open('/root/cc/maskbox/maskbox.json')) if __import__('os').path.exists('/root/cc/maskbox/maskbox.json') else {}; STILL={k.split('_')[0]:(k,int(k.split('_')[1])) for k in B if not k.endswith('_fg')}
 HERO={'helper':'tweed jacket weave','inventor':'corduroy ribs','aunt':'plaid coat','niece':'quilt stitching','lawyer':'tweed weave','kidS':'knit cable','womanS':'knit cable'}
 ANN={  # beat, vignette, exterior, sky, shot, speaking, busy, light source visible, macro, fg_bokeh, organic
  'S01':('lit','pool',False,None,'close',False,False,True,True,False),
@@ -34,7 +34,9 @@ for n,(a,b) in SH.items():
     for c in ch:
         if c['head'][0]<=0.0 or c['head'][2]>=1.0 or c.get('back'): continue   # r9: back-of-head views are hair, not a face   # off-frame / edge walkers are not scored as faces
         hb.append(dict(name=c['name'],box=c['head'],speaking=bool(spk and c['name']=='aunt'),focal=c is big,skin_ref=[0.92,0.86]))
-        if c.get('torso'): cb.append(dict(name=c['name'],box=c['box'],torso=c['torso'],key_side=c['key_side'],hero=c['name'] in HERO,costume_texture=HERO.get(c['name'],''),shading='cylinder'))
+        _mk=MB.get(key,{}).get(c['name'],{}); _hw=(c['head'][2]-c['head'][0])*720; _lr=_mk.get('legs_px',0)/max(_hw,1)**2 if _mk.get('legs_card') else None
+        _hid=_lr is not None and _lr<0.05   # r22 (row 28): mask render shows the leg cards hidden behind furniture/frame (visible leg area < 0.05 x head width^2; free legs read 0.08-0.22): not measurable, the dark runs below the torso are the desk
+        if c.get('torso'): cb.append(dict(name=c['name'],box=c['box'],torso=c['torso'],key_side=c['key_side'],hero=(c['name'] in HERO) and not _hid,costume_texture=HERO.get(c['name'],''),shading='cylinder',legs_hidden=_hid,legs_visible_ratio=None if _lr is None else round(_lr,3)))
     s=dict(id=n,start=a,end=b,beat=be,vignette=vg,exterior=ex,sky=(SKY.get(n) if sky=='SKY' else None),shot=shot,speaking=spk,head_boxes=hb,char_boxes=cb,
            fg_bokeh=fgb,fg_box=(B.get(key+'_fg') if fgb else None),focus_box=(big['head'] if (fgb and big) else None),macro=mac,busy_or_dark=busy,pale_rim=True,
            visible_light_source=vis,shadow='directional',organic=False,still=f'{key}.png',still_frame=fr,faces_in_frame=bool(hb))

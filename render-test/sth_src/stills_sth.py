@@ -2,9 +2,10 @@
 import bpy, sys, json, os
 a=sys.argv[sys.argv.index('--')+1:]; OUT=a[0]; PCT=int(a[1]); os.makedirs(OUT,exist_ok=True)
 sc=bpy.context.scene; SH=json.loads(sc['shots']); sc.render.resolution_percentage=PCT; sc.cycles.samples=12; sc.cycles.seed=int(os.environ.get('SEED','0'))
-INK=json.loads(sc.get('inkside','{}')); IPX=json.loads(sc.get('inkpx','{}')); NT=sc.node_tree
+INK=json.loads(sc.get('inkside','{}')); IPX=json.loads(sc.get('inkpx','{}')); IPX.update(json.loads(os.environ.get('INKPX','{}'))); NT=sc.node_tree
 def setink(n):
     if not NT or not IPX: return
+    if NT.animation_data: NT.animation_data_clear()   # r22: the scene keys the video's per-shot ink sides at 100 %; stills set scaled values
     for k,v in IPX.items():
         nd=NT.nodes.get(k)
         if nd is None: continue

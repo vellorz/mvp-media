@@ -54,8 +54,24 @@ with _w.open(A+'sfx_lev.wav','wb') as w: w.setparams(prm); w.writeframes(st.toby
 json.dump({'per_event_gain_db':[round(float(g),2) for g in G],'frames':[e['f'] for e in EVs]},open(A+'sfx_lev.json','w'))   # r5b: with the bed riding only 14-17 dB under the VO, +10 over the bed put SFX peaks 2.6 LU under the VO; +4 keeps every SFX >= 8 LU under (rule 192, guide v1.2 'both soft'); loudest 50 ms of each event group at +10 dB over the bed RMS across its span
 print('SFX raw offset median',round(float(np.median(offs)),2),'spread',round(min(offs),2),round(max(offs),2))
 print('VO',vI,'bed',bI,'->gain',round(gb,2),'sfx',sI,'->gain',round(gs,2))
-cmd=(f'ffmpeg -y -hide_banner -loglevel error -i {VO} -i {A}bed.wav -i {A}sfx_lev.wav -filter_complex '
-     f'"[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,adelay=100|100,apad=whole_dur={END}[v];[1:a]volume={gb}dB[b];[2:a]volume={gs}dB[s];'
+# r22 (row 25, pause detector rule 426): every VO sentence gap >= 0.25 s must read as a pause (>= 150 ms at >= 10 dB under the
+# VO median, 250-3500 Hz). The bed gets a STATIC mid scoop (-7 dB, 250-3500 Hz; bass and air kept, no ducking/pumping), and inside
+# each gap's interior (40 ms in from each word edge) SFX tails -16 dB and VO breath/room -14 dB with 15 ms ramps.
+_Wd=json.load(open(VO.replace('.wav','.words.json'))); _Wd=_Wd.get('words',_Wd) if isinstance(_Wd,dict) else _Wd
+_gp=[(a[2]+0.1,b[1]+0.1) for a,b in zip(_Wd,_Wd[1:]) if b[1]-a[2]>=0.25]
+def _genv(n,sr,db):
+    e=np.zeros(n)
+    for g0,g1 in _gp:
+        i,j=int((g0+0.04)*sr),int((g1-0.04)*sr)
+        if j>i: e[i:j]=db
+    R=int(0.015*sr); e=np.convolve(e,np.ones(R)/R,mode='same'); return 10**(e/20)
+with _w.open(A+'sfx_lev.wav') as w: prm=w.getparams(); st=np.frombuffer(w.readframes(w.getnframes()),np.int16).reshape(-1,2).astype(np.float64)
+st=np.clip(st*_genv(len(st),prm.framerate,-16.0)[:,None],-32767,32767).astype(np.int16)
+with _w.open(A+'sfx_gap.wav','wb') as w: w.setparams(prm); w.writeframes(st.tobytes())
+import soundfile as _sf
+_vx,_vsr=_sf.read(VO); _vx=_vx if _vx.ndim==1 else _vx.mean(1); _e=_genv(len(_vx)+int(0.1*_vsr),_vsr,-14.0)[int(0.1*_vsr):]; _sf.write(A+'vo_gap.wav',_vx*_e[:len(_vx)],_vsr,subtype='PCM_24')
+cmd=(f'ffmpeg -y -hide_banner -loglevel error -i {A}vo_gap.wav -i {A}bed.wav -i {A}sfx_gap.wav -filter_complex '
+     f'"[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,adelay=100|100,apad=whole_dur={END}[v];[1:a]equalizer=f=935:t=o:w=3.8:g=-7,volume={gb}dB[b];[2:a]volume={gs}dB[s];'
      f'[v][b][s]amix=inputs=3:normalize=0:duration=longest,atrim=0:{END}[m]" -map "[m]" -ar 48000 {A}premix.wav')
 subprocess.run(cmd,shell=True,check=True)
 pI,pL,pT=lufs(A+'premix.wav'); g=-14.0-pI

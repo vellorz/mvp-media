@@ -1374,7 +1374,7 @@ def _pat2(m,code):
         dk=M('MINIMUM',M('MAXIMUM',M('MULTIPLY',M('SUBTRACT',hue_,0.04),8.0),0.0),1.0)
     elif code==6:   # r22: the vendor's apron is the GREEN garment (r21 test: cream was only his bag): cream stripes on the green
         sc6=N_.new('ShaderNodeSeparateColor'); L_.new(img.outputs['Color'],sc6.inputs[0])
-        dk=M('MINIMUM',M('MAXIMUM',M('MULTIPLY',M('SUBTRACT',M('SUBTRACT',sc6.outputs[1],M('MAXIMUM',sc6.outputs[0],sc6.outputs[2])),0.02),10.0),0.0),0.85)
+        dk=M('MINIMUM',M('MAXIMUM',M('MULTIPLY',M('SUBTRACT',M('SUBTRACT',sc6.outputs[1],M('MAXIMUM',sc6.outputs[0],sc6.outputs[2])),0.015),30.0),0.0),0.9)
     f=M('MINIMUM',M('MULTIPLY',v,dk),1.0)
     mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MIX'; L_.new(f,mx.inputs[0]); L_.new(src_,mx.inputs[6])
     mx.inputs[7].default_value=(*PCOL[code],1)
@@ -1950,7 +1950,7 @@ for ob in [o for o in bpy.data.objects if o.type=='MESH' and o.modifiers.get('NX
     c=Vector((X0+(X1-X0)*cu,0,Z0+(Z1-Z0)*cv)); dx,dz=d[0]*(X1-X0),d[1]*(Z1-Z0)
     beta=math.atan2(-dz,dx)
     og=bpy.data.objects.new('NX_bax_'+ob.name,None); [c_.objects.link(og) for c_ in ob.users_collection]   # own origin per card (some shared one)
-    og.parent=ob; og.matrix_parent_inverse=Matrix.Identity(4); og.location=c; og.rotation_euler=(0,beta+math.pi/2,0); og.hide_render=True   # r21: BEND about Y progresses along the origin's Z (tested), so Z goes along the arm
+    og.parent=ob; og.matrix_parent_inverse=Matrix.Identity(4); og.location=c; og.rotation_euler=(0,beta,0); og.hide_render=True   # r22: back to r20 axes (r21's +90 deg straightened the S01 arms; the gag arm sag is now in its mesh, 27b)
     bd.origin=og
     _nax+=1
 print('NX r19 arm bend axes along the drawn arm',_nax)
@@ -2116,8 +2116,9 @@ for g_ in _GH:
                 k_=x.inputs[1].default_value; mx_=x.outputs[0].links[0].to_node; x.inputs[1].default_value=1.0
                 sh_=mx_.inputs[2].links[0].from_socket if mx_.inputs[2].links else None
                 if sh_ is None: break
-                em_=nt_.nodes.new('ShaderNodeEmission'); em_.inputs[0].default_value=(1.0,0.90,0.72,1); em_.inputs[1].default_value=1.0
-                ms_=nt_.nodes.new('ShaderNodeMixShader'); ms_.inputs[0].default_value=1.0-k_
+                em_=nt_.nodes.new('ShaderNodeEmission'); em_.inputs[1].default_value=1.0   # r22: flat faded-plum copy (the cream tint vanished on the sunburst, leaving only dotted outlines)
+                em_.inputs[0].default_value=(0.10,0.05,0.11,1) if k_>0.4 else (0.30,0.20,0.28,1)
+                ms_=nt_.nodes.new('ShaderNodeMixShader'); ms_.inputs[0].default_value=1.0
                 ln_.new(sh_,ms_.inputs[1]); ln_.new(em_.outputs[0],ms_.inputs[2]); ln_.new(ms_.outputs[0],mx_.inputs[2]); _ngf+=1
                 break
         m_['nx_gh21']=1
@@ -2128,7 +2129,7 @@ print('NX r21 opaque tinted ghosts',_ngf)
 #     the same). The gag arm (and its ghosts) now carry a real sag in the mesh: the card is cut into 32 columns and each column
 #     drops by A*(1-t^2) along the drawn arm (t = -1..1 shoulder to fist), so the stretched arm reads as one rubber droop.
 import bmesh
-_SAG=float(os.environ.get('NXSAG','0.16'))
+_SAG=float(os.environ.get('NXSAG','0.32'))   # r22: 0.16 read as 'slight curve, still a rod' (verifier r21)
 _nsag=0
 for ob in [o for o in bpy.data.objects if o.type=='MESH' and 'S16_visW_arm1_arm_pose_point_out' in o.name and not o.name.endswith('_SHW')]:
     for mn in ('NX_bend','NX_sub'):
@@ -2207,3 +2208,20 @@ def shot_setup(n,_p=_ss28e):
         px_=float(os.environ.get('NXKOUT16','1.0'))*s_
         if 'NX_koutL' in N: N['NX_koutL'].inputs['X'].default_value=-px_
         if 'NX_koutR' in N: N['NX_koutR'].inputs['X'].default_value=px_
+# 28f row 9 (verifier r19-r21: the mayor's 'tartan' and the vendor's apron read as grey/brown '+' speckle grids, not cloth):
+#     the drawn card art carries a dithered cross pattern. Those torso textures get two 5x5 median passes on the cloth (not
+#     the ink, alpha edge or light shirt), so the speckle dissolves and the shader tartan/stripes carry the pattern alone.
+from numpy.lib.stride_tricks import sliding_window_view as _swv
+_dsp=set()
+for m_ in bpy.data.materials:
+    if not (m_.node_tree and m_.name.split('_')[0] in ('mayor','vendor') and (m_.name.endswith(('_btop','_body')) or '_btopq' in m_.name)): continue
+    for t_ in [x for x in m_.node_tree.nodes if x.type=='TEX_IMAGE']:
+        im=t_.image
+        if not im or im.name in _dsp or im.size[0]<64: continue
+        w,h=im.size; px=np.array(im.pixels[:],dtype=np.float32).reshape(h,w,4); c=px[...,:3].copy()
+        y=c@np.array([0.2126,0.7152,0.0722],np.float32); sel=(px[...,3]>0.9)&(y>0.03)&(y<0.6)
+        for _ in range(2):
+            p_=np.pad(c,((2,2),(2,2),(0,0)),mode='edge'); md=np.median(_swv(p_,(5,5),axis=(0,1)),axis=(-2,-1))
+            c=np.where(sel[...,None],md,c)
+        px[...,:3]=c; im.pixels[:]=px.ravel(); im.update(); _dsp.add(im.name)
+print('NX r22 despeckled cloth',sorted(_dsp))

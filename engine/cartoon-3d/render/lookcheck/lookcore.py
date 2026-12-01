@@ -198,12 +198,18 @@ def head_flat(a, box):
 def p_hi(a, q=98): return float(np.percentile(luma(a), q))
 
 # ---------- row 16: foreground blur sigma ----------
-def blur_sigma(a, fg_box, focus_box):
-    """sigma (px @1080) that, applied to the in-focus box, gives the occluder box's Laplacian variance."""
+def blur_sigma(a, fg_box, focus_box, pre=None):
+    """sigma (px @1080) that, applied to the in-focus box, gives the occluder box's Laplacian variance.
+    Dec 1 (Lyon, for Amsterdam): row 27's required film grain (~0.9 % luma) keeps the Laplacian variance of a defocused occluder
+    near the grain's own (~5), so the search stopped near 3 px whatever the real blur. Both boxes are first low-passed with the SAME
+    gaussian (pre, default 3.5 px @1080): blur(blur(focus, pre), s) vs blur(occluder, pre) still matches at s = the occluder's own
+    sigma (gaussians compose), while per-pixel grain drops ~5x. Pass bands unchanged."""
     def lv(img):
         f = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32); return cv2.Laplacian(f, cv2.CV_32F).var()
+    p = (3.5 if pre is None else pre) * a.shape[1] / 1080.0
     x0, y0, x1, y1 = box_px(fg_box); fg = a[y0:y1, x0:x1]
     x0, y0, x1, y1 = box_px(focus_box); fo = a[y0:y1, x0:x1]
+    if p > 0: fg = cv2.GaussianBlur(fg, (0, 0), p); fo = cv2.GaussianBlur(fo, (0, 0), p)
     t = lv(fg); best = 0.0
     for s in np.arange(0.5, 30.5, 0.5):
         if lv(cv2.GaussianBlur(fo, (0, 0), s)) <= t: best = float(s); break

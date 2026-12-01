@@ -729,12 +729,20 @@ for m in bpy.data.materials:
                     px_[:y1][m_]=sh[m_]
             sub=np.maximum(sub,cl); px_[:y1,:,3]=np.maximum(px_[:y1,:,3],cl)
         e_=sub.copy()
-        for d_ in range(1,er+1):
-            e_=np.minimum(e_,np.roll(sub,d_,1)); e_=np.minimum(e_,np.roll(sub,-d_,1))
+        if 'wk' in im.name:
+            # r17: walk-frame legs are diagonal; horizontal-only erosion cut them to alternating row stubs (the r16 'white
+            #      ladder' legs). Square erosion at 0.7x radius thins a diagonal leg by about the same perpendicular amount.
+            r7=max(1,round(er*0.7)); t_e=sub.copy()
+            for d_ in range(1,r7+1): t_e=np.minimum(t_e,np.minimum(np.roll(sub,d_,1),np.roll(sub,-d_,1)))
+            e_=t_e.copy()
+            for d_ in range(1,r7+1): e_=np.minimum(e_,np.minimum(np.roll(t_e,d_,0),np.roll(t_e,-d_,0)))
+        else:
+            for d_ in range(1,er+1):
+                e_=np.minimum(e_,np.roll(sub,d_,1)); e_=np.minimum(e_,np.roll(sub,-d_,1))
         # r10: never erase a run outright (thin diagonal knee/shin runs vanished and left floating lower legs): any row run
         #      that erosion would delete keeps its original alpha
         sb=sub>0.5
-        for yy in range(sb.shape[0]):
+        for yy in (range(sb.shape[0]) if 'wk' not in im.name else []):
             r_=sb[yy]
             if not r_.any(): continue
             dd=np.diff(np.concatenate(([0],r_.view(np.int8),[0])))
@@ -1272,8 +1280,8 @@ for g in _GH:
 # round 16 (verifier r15): pinstripes invisible on S05 and tartan/apron aliasing into speckle at 1080 -> fewer, bolder
 #     lines; plum/red coats were too light for the darkness weight -> codes 3/6 weight darkness^1.2; quilting (7) for dockB/visW,
 #     corduroy wale (8) for dockA, rivets (5) for visM's leather vest.
-PAT2={'offA':1,'offB':1,'dockA':8,'dockB':7,'visW':7,'visM':5,'kidB':3,'mayor':3,'cmdo':4,'kidA':4,'lordm':5,'vendor':6}
-PCOL={7:(0.72,0.68,0.60),8:(0.55,0.42,0.28),1:(0.50,0.53,0.66),3:(0.62,0.10,0.07),4:(0.62,0.62,0.68),5:(0.85,0.62,0.22),6:(0.70,0.66,0.55)}
+PAT2={'offA':1,'offB':1,'dockA':8,'dockB':7,'visW':7,'visM':5,'kidB':9,'mayor':3,'cmdo':4,'kidA':4,'lordm':5,'vendor':6}
+PCOL={9:(0.86,0.70,0.30),7:(0.72,0.68,0.60),8:(0.55,0.42,0.28),1:(0.50,0.53,0.66),3:(0.62,0.10,0.07),4:(0.62,0.62,0.68),5:(0.85,0.62,0.22),6:(0.70,0.66,0.55)}
 for m in bpy.data.materials:
     if m.get('nx_pat_done'):
         for x in m.node_tree.nodes:
@@ -1294,7 +1302,7 @@ def _pat2(m,code):
     def pp(a,f): return M('PINGPONG',M('MULTIPLY',a,f),0.5)
     X,Y=sp.outputs['X'],sp.outputs['Y']
     if code==1: v=M('POWER',M('MULTIPLY',pp(X,22),2.0),6.0)
-    elif code==3:
+    elif code in (3,9):   # r17: kidB tartan (9) in mustard: red lines on dark plum never read (verifier r16 row 9)
         v=M('MAXIMUM',M('POWER',M('MULTIPLY',pp(X,7),2.0),4.0),M('POWER',M('MULTIPLY',pp(Y,7),2.0),4.0))
         v=M('MAXIMUM',M('MULTIPLY',v,0.95),M('MULTIPLY',M('POWER',M('MULTIPLY',pp(M('ADD',X,0.035),7),2.0),14.0),0.55))
     elif code==4:
@@ -1311,7 +1319,7 @@ def _pat2(m,code):
     # torso only on combined body+legs cards (legs are the lower 62 % of the card)
     if '_blegs' in m.name: v=M('MULTIPLY',v,M('GREATER_THAN',Y,0.62))
     bw=N_.new('ShaderNodeRGBToBW'); L_.new(img.outputs['Color'],bw.inputs[0])
-    dk=M('POWER',M('SUBTRACT',1.0,bw.outputs[0]),1.2 if code in (3,6) else 3.0)
+    dk=M('POWER',M('SUBTRACT',1.0,bw.outputs[0]),1.2 if code in (3,6,9) else 3.0)
     f=M('MINIMUM',M('MULTIPLY',v,dk),1.0)
     mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MIX'; L_.new(f,mx.inputs[0]); L_.new(src_,mx.inputs[6])
     mx.inputs[7].default_value=(*PCOL[code],1)
@@ -1322,7 +1330,8 @@ def _pat2(m,code):
     m['nx_pat2']=code
 _npat=0
 for m in bpy.data.materials:
-    if not (m.node_tree and (m.name.endswith(('_btop','_body')) or '_blegs' in m.name) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes)): continue
+    # r17: _blegs cards are legs only (texture probe): walk-frame legs took the pinstripe and read as white ladders
+    if not (m.node_tree and m.name.endswith(('_btop','_body')) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes)): continue
     code=PAT2.get(m.name.split('_')[0])
     if code: _pat2(m,code); _npat+=1
 print('NX r14 pattern mats',_npat)
@@ -1531,3 +1540,23 @@ for ob in [o for o in bpy.data.objects if o.type=='MESH' and o.modifiers.get('NX
     sgn=1 if ('arm1' in ob.name) else -1
     bd.origin=em; bd.angle=math.radians(_ARMB)*sgn; _nk+=1
 print('NX r17 plain arm shoulder bends',_nk)
+
+# 25l row 9: S05 is lit from the door behind the officers, so their navy tunics went near-black and the pinstripe vanished.
+#     In S05 only, the officers' torso cards glow brighter (emission 0.3 -> 0.95) so the stripe and the navy read, as Rick keeps
+#     backlit cards readable.
+_offm=[m for m in bpy.data.materials if m.name.split('_')[0] in ('offA','offB') and m.get('nx_pat2')]
+_ss17e=shot_setup
+def shot_setup(n,_p=_ss17e):
+    _p(n)
+    for m in _offm:
+        for b in [x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED']: b.inputs['Emission Strength'].default_value=0.95 if n=='S05' else 0.3
+# 25m row 12: the cool sticker rim still drew two white lines down every thin leg (S04 dock men read as white-striped poles).
+#     Rick's halo is nearly invisible on thin limbs: the rim now only draws around the opened silhouette (heads, torsos), grown
+#     by the rim width + 2 px so it still wraps their edge; limbs thinner than ~24 px @1080 keep only their ink line.
+_rsub=N['NX_rimfac'].inputs[0].links[0].from_socket
+_rgd=_n('CompositorNodeDilateErode',mode='DISTANCE',name='NX_rimgrow',distance=6); L.new(N['NX_openD'].outputs[0],_rgd.inputs[0])
+_rmm=_n('CompositorNodeMath',operation='MULTIPLY',use_clamp=True,name='NX_rimthick'); L.new(_rsub,_rmm.inputs[0]); L.new(_rgd.outputs[0],_rmm.inputs[1])
+L.new(_rmm.outputs[0],N['NX_rimfac'].inputs[0])
+_ss17m=shot_setup
+def shot_setup(n,_p=_ss17m):
+    _p(n); N['NX_rimgrow'].distance=N['NX_dil'].distance+max(1,round(2*sc.render.resolution_x*sc.render.resolution_percentage/100/1080))

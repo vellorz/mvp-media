@@ -19,7 +19,7 @@ and the 426 lines), LOOKCHECK.json, STYLE_FRAMES.md + sheet/row_XX.jpg (our fram
 value) + sheet/STYLE_SHEET.jpg (all rows on one page).
 
 Status words: PASS, FAIL (blocks), PENDING (a verifier answer or a probe result is missing: blocks like a FAIL),
-NA-STAGE (needs the video; stills stage only). Zero FAIL and zero PENDING to hand off (matrix footer).
+NA-STAGE (needs the video; stills stage only); NOT_MEASURABLE (the tool cannot measure it in that shot, e.g. legs hidden or out of frame: never counted as a pass, the verifier judges it by eye). Zero FAIL and zero PENDING to hand off (matrix footer).
 Evidence tier printed next to every number: [M2] two measurers, [M1] one measurer (Antigravity), [INF] inferred band,
 [CAL] Claude's measurer calibrated against Antigravity's per-video table (CALIBRATION.json).
 2026-11-30, first coded by the Lyon builder thread for London, Stockholm, Amsterdam and every later build."""
@@ -89,7 +89,7 @@ class Row:
         tok = text.split(' ')[0]
         if status != 'PASS' and tok in SCENE_IDS and not getattr(self, '_locked', False):
             object.__setattr__(self, 'scene', tok); object.__setattr__(self, '_locked', True)
-        order = ['PASS', 'NA-STAGE', 'PENDING', 'FAIL']
+        order = ['PASS', 'NA-STAGE', 'NOT_MEASURABLE', 'PENDING', 'FAIL']   # NOT_MEASURABLE (coordinator Dec 1): never counts toward the pass tally; the verifier eyeballs it
         if order.index(status) > order.index(self.status): self.status = status
     def value(self):
         bad = [l for l in self.lines if not l.startswith('PASS')]
@@ -509,11 +509,11 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
         if s['id'] not in rep or s.get('shot') not in ('medium', 'close', 'ots'): continue
         for c in s.get('char_boxes', []):
             if not c.get('hero'): continue
-            if c['box'][3] >= 0.97: r.add('PASS', f"{s['id']} {c.get('name','char')}: legs leave the frame (box bottom {c['box'][3]:.2f}), width not measurable here"); continue
+            if c['box'][3] >= 0.97: r.add('NOT_MEASURABLE', f"{s['id']} {c.get('name','char')}: legs leave the frame (box bottom {c['box'][3]:.2f}), width not measurable here: verifier judges leg width in this shot"); continue
             _lm = lc.cmask(s['id'], c.get('mask_id'))
             if _lm is not None and c.get('torso'):
                 _ty = int(c['torso'][3] * _lm.shape[0]) + 6; _vis = int(_lm[_ty:].sum())
-                if _vis < 400: r.add('PASS', f"{s['id']} {c.get('name','char')}: legs not visible (mask: {_vis} character px below the torso; behind the counter / foreground / frame edge), width not measurable here"); continue
+                if _vis < 400: r.add('NOT_MEASURABLE', f"{s['id']} {c.get('name','char')}: legs not visible (mask: {_vis} character px below the torso; behind the counter / foreground / frame edge), width not measurable here: verifier judges leg width in this shot"); continue
             _fr = s.get('still_frame'); _cx = [k['box'] for k in shot.get('captions', []) if _fr is not None and k.get('start', -1) <= _fr <= k.get('end', -1) + 30]
             wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'), _cx, lc.cmask(s['id'], c.get('mask_id'), 0))
             if wv is None: r.add('FAIL', f"{s['id']} {c.get('name','char')}: no leg strokes found below the torso box"); continue
@@ -638,7 +638,7 @@ def rick_img(idx_dir, x):
 
 def make_sheet(R, rep, shot, args, out):
     os.makedirs(os.path.join(out, 'sheet'), exist_ok=True); tiles = []; md = []
-    col = {'PASS': (40, 160, 70), 'FAIL': (200, 40, 40), 'PENDING': (210, 140, 0), 'NA-STAGE': (110, 110, 110)}
+    col = {'PASS': (40, 160, 70), 'FAIL': (200, 40, 40), 'PENDING': (210, 140, 0), 'NA-STAGE': (110, 110, 110), 'NOT_MEASURABLE': (120, 90, 170)}
     sc = {s['id']: s for s in shot['scenes']}
     for n in range(1, 28):
         r = R[n]; sid = r.scene if r.scene in rep else (next(iter(rep)) if rep else None)

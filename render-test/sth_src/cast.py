@@ -229,7 +229,8 @@ def _tex411(c,W,H,R,y0,y1):
         for x in range(150,660,28):
             for y in range(y0,y1+60,22): d.line([s(x),s(y),s(x+12),s(y+14)] if (x//28)%2 else [s(x+12),s(y),s(x),s(y+14)],fill=a,width=s(3))
     elif t=='cord':   # corduroy ribs with dots
-        for x in range(150,660,22): d.line([s(x),s(y0),s(x),s(y1+60)],fill=a,width=s(7)); d.line([s(x+11),s(y0),s(x+11),s(y1+60)],fill=b,width=s(3))   # r20: dark rib + light ridge
+        b=tuple(min(255,int(v*1.3+55)) for v in R[:3])+(255,)   # r23 (verifier row 9: ribs did not read on the near-black vest): additive lift, lt() on a dark base stayed dark
+        for x in range(150,660,34): d.line([s(x),s(y0),s(x),s(y1+60)],fill=a,width=s(10)); d.line([s(x+17),s(y0),s(x+17),s(y1+60)],fill=b,width=s(8))   # r23: bolder ribs (5 px pitch blurred away at 1080)
         for x in range(160,660,40):
             for y in range(y0+20,y1+60,40): d.ellipse([s(x-3),s(y-3),s(x+3),s(y+3)],fill=b)
     elif t=='quilt':   # quilted diamond stitching

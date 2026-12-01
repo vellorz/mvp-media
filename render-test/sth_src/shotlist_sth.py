@@ -5,7 +5,7 @@ exec(open('/root/cc/src/post_sth.py').read().split("def s18zoom")[0].replace("SR
 SH=g['SH']; CAPS=g['CAPS']
 SCRJ=json.load(open('/root/cc/scrim.json')) if __import__('os').path.exists('/root/cc/scrim.json') else {}
 SM=json.load(open('/root/cc/smear.json')) if __import__('os').path.exists('/root/cc/smear.json') else []
-B=json.load(open('/root/cc/boxes.json')); MB=json.load(open('/root/cc/maskbox/maskbox.json')) if __import__('os').path.exists('/root/cc/maskbox/maskbox.json') else {}; STILL={k.split('_')[0]:(k,int(k.split('_')[1])) for k in B if not k.endswith('_fg')}
+B=json.load(open('/root/cc/boxes.json')); MB=json.load(open('/root/cc/maskbox/maskbox.json')) if __import__('os').path.exists('/root/cc/maskbox/maskbox.json') else {}; MM=json.load(open('/root/cc/maskbox/maskmap.json')) if __import__('os').path.exists('/root/cc/maskbox/maskmap.json') else {}; STILL={k.split('_')[0]:(k,int(k.split('_')[1])) for k in B if not k.endswith('_fg')}
 HERO={'helper':'tweed jacket weave','inventor':'corduroy ribs','aunt':'plaid coat','niece':'quilt stitching','lawyer':'tweed weave','kidS':'knit cable','womanS':'knit cable'}
 ANN={  # beat, vignette, exterior, sky, shot, speaking, busy, light source visible, macro, fg_bokeh, organic
  'S01':('lit','pool',False,None,'close',False,False,True,True,False),
@@ -36,8 +36,8 @@ for n,(a,b) in SH.items():
         hb.append(dict(name=c['name'],box=c['head'],speaking=bool(spk and c['name']=='aunt'),focal=c is big,skin_ref=[0.92,0.86]))
         _mk=MB.get(key,{}).get(c['name'],{}); _hw=(c['head'][2]-c['head'][0])*720; _lr=_mk.get('legs_px',0)/max(_hw,1)**2 if _mk.get('legs_card') else None
         _hid=_lr is not None and _lr<0.05   # r22 (row 28): mask render shows the leg cards hidden behind furniture/frame (visible leg area < 0.05 x head width^2; free legs read 0.08-0.22): not measurable, the dark runs below the torso are the desk
-        if c.get('torso'): cb.append(dict(name=c['name'],box=c['box'],torso=c['torso'],key_side=c['key_side'],hero=(c['name'] in HERO) and not _hid,costume_texture=HERO.get(c['name'],''),shading='cylinder',legs_hidden=_hid,legs_visible_ratio=None if _lr is None else round(_lr,3)))
-    s=dict(id=n,start=a,end=b,beat=be,vignette=vg,exterior=ex,sky=(SKY.get(n) if sky=='SKY' else None),shot=shot,speaking=spk,head_boxes=hb,char_boxes=cb,
+        if c.get('torso'): cb.append(dict(name=c['name'],box=c['box'],torso=c['torso'],key_side=c['key_side'],hero=(c['name'] in HERO) and not _hid,costume_texture=HERO.get(c['name'],''),shading='cylinder',legs_hidden=_hid,legs_visible_ratio=None if _lr is None else round(_lr,3),**({'mask_id':MM[key][c['name']]} if c['name'] in MM.get(key,{}) else {})))
+    s=dict(**({'mask_npy':MB[key]['_ids']} if MB.get(key,{}).get('_ids') else {}),id=n,start=a,end=b,beat=be,vignette=vg,exterior=ex,sky=(SKY.get(n) if sky=='SKY' else None),shot=shot,speaking=spk,head_boxes=hb,char_boxes=cb,
            fg_bokeh=fgb,fg_box=(B.get(key+'_fg') if fgb else None),focus_box=(big['head'] if (fgb and big) else None),macro=mac,busy_or_dark=busy,pale_rim=True,
            visible_light_source=vis,shadow='directional',organic=False,still=f'{key}.png',still_frame=fr,faces_in_frame=bool(hb))
     if __import__('os').path.exists(f'/root/cc/style_s2_g/{key}.png'): s['still_seed2']=f'/root/cc/style_s2_g/{key}.png'
@@ -58,7 +58,7 @@ shot=dict(video='stockholm',genre='daylight',tier='heavy',fps=30,
  scenes=scenes,
  relights=[dict(name='POP flash (S12)',start=1240,end=1256),dict(name='hall lights up on prize day (S14)',start=1404,end=1430)],
  fx_cards=[dict(name='fuse spark',start=2,end=22,border_px=3),dict(name='second fizz',start=30,end=50,border_px=3),dict(name='steam puffs over the rage face',start=920,end=938,border_px=3),dict(name='POP puff',start=1240,end=1252,border_px=3)],
- gags=[dict(name='aunt rubber noodle arms thrown up (S02, gags.noodle)',start=92,end=152),dict(name='aunt rage-red face (hue swap)',start=918,end=980)],
+ gags=[dict(name='aunt rubber noodle arms: they stretch out 2.3x across the parlour toward the lamp, flail and snap back (S02, gags.noodle; r23: description matched to the animation)',start=92,end=152),dict(name='aunt rage-red face (hue swap)',start=918,end=980)],
  text_margin='PASS 13/13 bordered text panels centred, margins >= 8 %, imbalance <= 8 % (textmargin_sth.py, rule 442)', clipcheck='see clipchk/CLIP_r19b.txt (rule 440, blocking)',
  limbs=dict(noodle='every arm and leg is one curved tube, no elbow or knee joint (cast.py noodle(), rule 438 widths LW 15-17 with a trouser fill, AW 26)',
             mitten_hands='round mitten, no fingers or thumb (cast.py mitt())',

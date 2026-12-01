@@ -198,16 +198,41 @@ def head_flat(a, box):
 def p_hi(a, q=98): return float(np.percentile(luma(a), q))
 
 # ---------- row 16: foreground blur sigma ----------
-def blur_sigma(a, fg_box, focus_box, pre=None):
-    """sigma (px @1080) that, applied to the in-focus box, gives the occluder box's Laplacian variance.
-    Dec 1 (Lyon, for Amsterdam): row 27's required film grain (~0.9 % luma) keeps the Laplacian variance of a defocused occluder
-    near the grain's own (~5), so the search stopped near 3 px whatever the real blur. Both boxes are first low-passed with the SAME
-    gaussian (pre, default 3.5 px @1080): blur(blur(focus, pre), s) vs blur(occluder, pre) still matches at s = the occluder's own
-    sigma (gaussians compose), while per-pixel grain drops ~5x. Pass bands unchanged."""
+def _edge_sigma0(g, pre, sr, sel=None):
+    def gm(x): return np.hypot(cv2.Sobel(x, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(x, cv2.CV_32F, 0, 1, ksize=3))
+    g1 = gm(g); g2 = gm(cv2.GaussianBlur(g, (0, 0), sr))
+    if sel is not None and sel.sum() > 50: g1s = g1[sel]
+    else: g1s = g1; sel = None
+    mx = cv2.dilate(g1, np.ones((3, 3), np.uint8)); cand = (g1 >= mx) & (g1 > max(np.quantile(g1s, 0.97), 0.35 * np.quantile(g1s, 0.999), 4.0))
+    if sel is not None: cand &= sel
+    if cand.sum() < 8: return None
+    R = g1[cand] / np.maximum(g2[cand], 1e-3); R = R[R > 1.0005]
+    if R.size < 8: return 30.0
+    se = sr / np.sqrt(R ** 2 - 1); return float(np.median(np.sqrt(np.maximum(se ** 2 - pre ** 2 - 1.0, 0))))
+
+def edge_sigma(img, pre=2.5, sel=None):
+    """Dec 1 (Lyon, for Amsterdam S06): defocus sigma of the occluder's OWN edges, by the re-blur gradient ratio (Zhuo & Sim 2011):
+    a step blurred by s, re-blurred by r, keeps |grad| ratio R = sqrt(s^2 + r^2) / s at the edge, so s = r / sqrt(R^2 - 1). Needs no
+    in-focus reference, so a flat book cover and an ink-lined head read the same blur. Grain: 2.5 px pre-filter (subtracted)."""
+    g = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32); p = pre * img.shape[1] / max(img.shape[1], 1)
+    g = cv2.GaussianBlur(g, (0, 0), pre)
+    e = _edge_sigma0(g, pre, 4.0, sel)
+    if e is None or e < 6: return e
+    return _edge_sigma0(g, pre, min(e * 1.2, 16.0), sel)   # second pass re-blurs near the edge's own width
+
+def blur_sigma(a, fg_box, focus_box, pre=None, fgmask=None):
+    """row 16: occluder blur sigma (px @1080). Dec 1: edge-based (edge_sigma) on the occluder box; the old Laplacian match against the
+    in-focus box (kept as fallback when the occluder has no edges at all) depended on content: a flat occluder read 30 px at any f-stop."""
+    sc = 1080.0 / a.shape[1]
+    x0, y0, x1, y1 = box_px(fg_box); fg = a[y0:y1, x0:x1]
+    sel = None
+    if fgmask is not None:   # the occluder's own pixels (mask path): in-focus edges behind it inside the box must not count
+        sel = cv2.dilate(fgmask.astype(np.uint8), np.ones((9, 9), np.uint8))[y0:y1, x0:x1].astype(bool)
+    e = edge_sigma(fg, sel=sel) if fg.size else None
+    if e is not None: return round(e * sc * 2) / 2
     def lv(img):
         f = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32); return cv2.Laplacian(f, cv2.CV_32F).var()
     p = (3.5 if pre is None else pre) * a.shape[1] / 1080.0
-    x0, y0, x1, y1 = box_px(fg_box); fg = a[y0:y1, x0:x1]
     x0, y0, x1, y1 = box_px(focus_box); fo = a[y0:y1, x0:x1]
     if p > 0: fg = cv2.GaussianBlur(fg, (0, 0), p); fo = cv2.GaussianBlur(fo, (0, 0), p)
     t = lv(fg); best = 0.0

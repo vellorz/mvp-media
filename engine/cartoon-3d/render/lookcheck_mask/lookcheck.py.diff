@@ -1,0 +1,58 @@
+--- lookcheck.py.orig	2026-12-01 10:20:50.641549724 +0000
++++ lookcheck.py	2026-12-01 10:36:11.691298904 +0000
+@@ -110,6 +110,8 @@
+             if not p: continue
+             p = p if os.path.isabs(p) else os.path.join(args.stills_dir or base, p)
+             a = lc.load_rgb(p); frames[s['id']].append((s.get('still_frame', s['start']), a)); rep[s['id']] = a
++            if s.get('mask_npy') and os.path.exists(s['mask_npy']):
++                _m = np.load(s['mask_npy']); lc.MASKS[s['id']] = cv2.resize(_m.astype(np.int16), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_NEAREST)
+         return frames, rep
+     fps = info['fps']; spans = [(s['id'], s['start'], s['end']) for s in shot['scenes']]
+     mids = {sid: (a + b) // 2 for sid, a, b in spans}
+@@ -253,7 +255,11 @@
+             ks = c.get('key_side')
+             if ks not in ('left', 'right'): r.add('FAIL', f"{s['id']} {c.get('name','char')}: key_side (left/right) missing for the 4-8 / 8-20 px contour check"); continue
+             x0, y0, x1, y1 = c['box']; xm = (x0 + x1) / 2
+-            L = lc.contour_width(a, [x0, y0, xm, y1], c.get('torso'), c['box']) * cw; Rt = lc.contour_width(a, [xm, y0, x1, y1], c.get('torso'), c['box']) * cw   # outer silhouette only (Amsterdam Nov 30); the figure = the ink outline enclosing the torso centre (Lyon Dec 1)
++            L = lc.contour_width(a, [x0, y0, xm, y1], c.get('torso'), c['box']) * cw; Rt = lc.contour_width(a, [xm, y0, x1, y1], c.get('torso'), c['box']) * cw
++            _S = lc.cmask(s['id'], c.get('mask_id'))
++            if _S is not None and _S.sum() > 200:   # mask-assisted (London Dec 1): the character's own silhouette edge
++                _ht = lc.cmask(s['id'], c['mask_id'], 1) | lc.cmask(s['id'], c['mask_id'], 2)
++                L = lc.contour_mask(a, _S, _ht, 'left') * cw; Rt = lc.contour_mask(a, _S, _ht, 'right') * cw   # outer silhouette only (Amsterdam Nov 30); the figure = the ink outline enclosing the torso centre (Lyon Dec 1)
+             lit, sh = (L, Rt) if ks == 'left' else (Rt, L)
+             ok = 4 <= lit <= 8 and 8 <= sh <= 20
+             r.add('PASS' if ok else 'FAIL', f"{s['id']} {c.get('name','char')} contour lit {lit:.1f} px / shadow {sh:.1f} px (4-8 / 8-20 px @1080, 434f; outer-silhouette measurer, not yet checked on Rick heads) [M1 band, INF measurer]")
+@@ -300,7 +306,8 @@
+         if s['id'] not in rep: continue
+         for c in s.get('char_boxes', []):
+             if not c.get('torso'): r.add('FAIL', f"{s['id']} {c.get('name','char')}: torso box missing"); continue
+-            fo = lc.torso_falloff(rep[s['id']], c['torso'])['falloff']
++            _T = lc.cmask(s['id'], c.get('mask_id'), 1)
++            fo = lc.torso_falloff(rep[s['id']], c['torso'], _T)['falloff']
+             cel = c.get('shading') == 'cel'
+             ok = (0.10 <= fo <= 0.15) or (cel and fo >= 0.10)
+             r.add('PASS' if ok else 'FAIL', f"{s['id']} {c.get('name','char')} torso falloff {100*fo:.1f} % ({'cel crescent >= 10 %' if cel else 'cylinder 10-15 %'}) [M1]")
+@@ -385,7 +392,8 @@
+             ref = h.get('skin_ref', [0.92, 0.86]); res = []
+             for f, a in frames.get(s['id'], []):
+                 if in_gag(f): continue
+-                k = lc.skin_ratio(a, h['box'])
++                _cm = next((c_.get('mask_id') for c_ in s.get('char_boxes', []) if c_.get('name') == h.get('name')), h.get('mask_id'))
++                k = lc.skin_ratio(a, h['box'], lc.cmask(s['id'], _cm, 2))
+                 if k: res.append(k)
+             if not res: continue
+             gr = float(np.median([k['gr'] for k in res])); br = float(np.median([k['br'] for k in res]))
+@@ -502,7 +510,12 @@
+         for c in s.get('char_boxes', []):
+             if not c.get('hero'): continue
+             if c['box'][3] >= 0.97: r.add('PASS', f"{s['id']} {c.get('name','char')}: legs leave the frame (box bottom {c['box'][3]:.2f}), width not measurable here"); continue
+-            wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'))
++            _lm = lc.cmask(s['id'], c.get('mask_id'))
++            if _lm is not None and c.get('torso'):
++                _ty = int(c['torso'][3] * _lm.shape[0]) + 6; _vis = int(_lm[_ty:].sum())
++                if _vis < 400: r.add('PASS', f"{s['id']} {c.get('name','char')}: legs not visible (mask: {_vis} character px below the torso; behind the counter / foreground / frame edge), width not measurable here"); continue
++            _fr = s.get('still_frame'); _cx = [k['box'] for k in shot.get('captions', []) if _fr is not None and k.get('start', -1) <= _fr <= k.get('end', -1) + 30]
++            wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'), _cx, lc.cmask(s['id'], c.get('mask_id'), 0))
+             if wv is None: r.add('FAIL', f"{s['id']} {c.get('name','char')}: no leg strokes found below the torso box"); continue
+             hb = next((h['box'] for h in s.get('head_boxes', []) if h.get('name') == c.get('name')), None)
+             # 438's 12-15 px is Rick's width at his medium framing (head disc ~200 px @1080 = 6-7.5 % of head width, rule 331's ratio).

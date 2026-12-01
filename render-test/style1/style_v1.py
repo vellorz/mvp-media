@@ -736,6 +736,22 @@ for m in bpy.data.materials:
             for d_ in range(1,r7+1): t_e=np.minimum(t_e,np.minimum(np.roll(sub,d_,1),np.roll(sub,-d_,1)))
             e_=t_e.copy()
             for d_ in range(1,r7+1): e_=np.minimum(e_,np.minimum(np.roll(t_e,d_,0),np.roll(t_e,-d_,0)))
+            # r19: per-cast leg width on walk frames too (S01 cmdo walk read 9.5 vs 12-15): change the square radius by half
+            #      the width error, measured as the median horizontal run after erosion
+            _LRw={'cmdo':1.14,'visW':13.5/11.3,'offA':13.5/15.8,'offB':13.5/15.1}.get(m.name.split('_')[0],1.0)
+            if abs(_LRw-1)>0.03:
+                rr_=[]
+                for yy in range(0,e_.shape[0],3):
+                    r_=e_[yy]>0.5
+                    if r_.any():
+                        dd=np.diff(np.concatenate(([0],r_.view(np.int8),[0]))); rr_+=list(np.where(dd==-1)[0]-np.where(dd==1)[0])
+                if rr_:
+                    md_=float(np.median(rr_)); r7n=max(0,int(round(r7-(md_*_LRw-md_)/2)))
+                    t_e=sub.copy()
+                    for d_ in range(1,r7n+1): t_e=np.minimum(t_e,np.minimum(np.roll(sub,d_,1),np.roll(sub,-d_,1)))
+                    e_=t_e.copy()
+                    for d_ in range(1,r7n+1): e_=np.minimum(e_,np.minimum(np.roll(t_e,d_,0),np.roll(t_e,-d_,0)))
+                    print('NX r19 walk leg width',im.name,'median',md_,'radius',r7,'->',r7n)
         else:
             # r18: per-run erosion with a floor (thin legs like kidB's went to alternating row beads in the S08 wide shot):
             #      each horizontal run loses min(er, (w - 10 px)/2) per side, so no leg goes thinner than 10 px of texture.
@@ -746,6 +762,24 @@ for m in bpy.data.materials:
                 dd=np.diff(np.concatenate(([0],r_.view(np.int8),[0])))
                 for a0,b0 in zip(np.where(dd==1)[0],np.where(dd==-1)[0]):
                     k_=min(er,max(0,(b0-a0-10)//2)); e_[yy,a0+k_:b0-k_]=sub[yy,a0+k_:b0-k_]
+            # r19: per-cast leg width set from the r18 measure (leg tube px at Rick's 200 px head, target 13.5): each run is cut
+            #      (or left wider) to median_now * 13.5 / measured, so every leg reads 12-15 regardless of the art's line weight.
+            _LR={'visW':13.5/11.3,'offA':13.5/15.8,'offB':13.5/15.1}.get(m.name.split('_')[0],1.0)
+            if abs(_LR-1)>0.03:
+                rr_=[]
+                for yy in range(e_.shape[0]):
+                    r_=e_[yy]>0.5
+                    if not r_.any(): continue
+                    dd=np.diff(np.concatenate(([0],r_.view(np.int8),[0]))); rr_+=list(np.where(dd==-1)[0]-np.where(dd==1)[0])
+                if rr_:
+                    Rt=float(np.median(rr_))*_LR; e_=np.zeros_like(sub)
+                    for yy in range(sb_.shape[0]):
+                        r_=sb_[yy]
+                        if not r_.any(): continue
+                        dd=np.diff(np.concatenate(([0],r_.view(np.int8),[0])))
+                        for a0,b0 in zip(np.where(dd==1)[0],np.where(dd==-1)[0]):
+                            k_=max(0,int(round((b0-a0-Rt)/2))) if b0-a0>Rt else 0; k_=min(k_,max(0,(b0-a0-6)//2)); e_[yy,a0+k_:b0-k_]=sub[yy,a0+k_:b0-k_]
+                    print('NX r19 leg width',im.name,'median',round(float(np.median(rr_)),1),'->',round(Rt,1))
         # r10: never erase a run outright (thin diagonal knee/shin runs vanished and left floating lower legs): any row run
         #      that erosion would delete keeps its original alpha
         sb=sub>0.5
@@ -1310,8 +1344,9 @@ def _pat2(m,code):
     X,Y=sp.outputs['X'],sp.outputs['Y']
     if code==1: v=M('POWER',M('MULTIPLY',pp(X,22),2.0),6.0)
     elif code in (3,9):   # r17: kidB tartan (9) in mustard: red lines on dark plum never read (verifier r16 row 9)
-        v=M('MAXIMUM',M('POWER',M('MULTIPLY',pp(X,7),2.0),4.0),M('POWER',M('MULTIPLY',pp(Y,7),2.0),4.0))
-        v=M('MAXIMUM',M('MULTIPLY',v,0.95),M('MULTIPLY',M('POWER',M('MULTIPLY',pp(M('ADD',X,0.035),7),2.0),14.0),0.55))
+        _tf=float(os.environ.get('NXTARTF','4.5'))   # r19 (verifier r18: kidB plaid invisible, mayor plaid speckle): wider, bolder bands
+        v=M('MAXIMUM',M('POWER',M('MULTIPLY',pp(X,_tf),2.0),2.5),M('POWER',M('MULTIPLY',pp(Y,_tf),2.0),2.5))
+        v=M('MAXIMUM',M('MULTIPLY',v,0.95),M('MULTIPLY',M('POWER',M('MULTIPLY',pp(M('ADD',X,0.05),_tf),2.0),10.0),0.6))
     elif code==4:
         rib=M('POWER',M('MULTIPLY',pp(X,44),2.0),3.0)
         row=M('POWER',M('MULTIPLY',pp(M('ADD',M('MULTIPLY',Y,64),M('MULTIPLY',pp(X,44),0.8)),1.0),2.0),8.0)
@@ -1322,14 +1357,18 @@ def _pat2(m,code):
     elif code==7:
         v=M('MAXIMUM',M('POWER',M('MULTIPLY',pp(M('ADD',X,Y),9),2.0),8.0),M('POWER',M('MULTIPLY',pp(M('SUBTRACT',X,Y),9),2.0),8.0))
     elif code==8: v=M('MULTIPLY',M('POWER',M('MULTIPLY',pp(X,26),2.0),2.0),0.7)
-    else: v=M('POWER',M('MULTIPLY',pp(X,10),2.0),5.0)
+    else: v=M('POWER',M('MULTIPLY',pp(X,6),2.0),3.0)   # r19 apron stripes: 6 wide stripes (10 thin ones aliased to speckle)
     # torso only on combined body+legs cards (legs are the lower 62 % of the card)
     if '_blegs' in m.name: v=M('MULTIPLY',v,M('GREATER_THAN',Y,0.62))
     bw=N_.new('ShaderNodeRGBToBW'); L_.new(img.outputs['Color'],bw.inputs[0])
-    dk=M('POWER',M('SUBTRACT',1.0,bw.outputs[0]),1.2 if code in (3,6,9) else 3.0)
+    dk=M('POWER',M('SUBTRACT',1.0,bw.outputs[0]),{9:0.6,3:1.0,6:1.0}.get(code,3.0))
     f=M('MINIMUM',M('MULTIPLY',v,dk),1.0)
     mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MIX'; L_.new(f,mx.inputs[0]); L_.new(src_,mx.inputs[6])
     mx.inputs[7].default_value=(*PCOL[code],1)
+    if code==4:   # r19 (verifier r18: the knit read as a rectangular patch): the cream yoke takes the same knit in navy lines
+        f2=M('MINIMUM',M('MULTIPLY',v,M('POWER',bw.outputs[0],0.8)),1.0)
+        mx2=N_.new('ShaderNodeMix'); mx2.data_type='RGBA'; mx2.blend_type='MIX'; L_.new(f2,mx2.inputs[0]); L_.new(mx.outputs[2],mx2.inputs[6])
+        mx2.inputs[7].default_value=(0.10,0.13,0.24,1); mx=mx2
     for k_ in ('Base Color','Emission Color'):
         if b.inputs[k_].links and b.inputs[k_].links[0].from_socket==src_: L_.new(mx.outputs[2],b.inputs[k_])
     for x in N_:   # the ink key must see the patterned colour, or pattern lines on near-black cloth are keyed to flat ink
@@ -1645,3 +1684,275 @@ _ss18s=shot_setup
 def shot_setup(n,_p=_ss18s):
     _p(n); s_=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
     if 'NX_shgrow' in N: N['NX_shgrow'].distance=max(2,round(float(os.environ.get('NXINKD','12'))*s_)+2)
+# 26f clip (verifier r17, S13 1290): the crane cable above the tree apex ended in empty sky (read as a rod stuck in the apex).
+#     Two extensions (copies parented to the cable, one and two cable lengths further up its own axis) carry it out of frame,
+#     following its keyed motion and length.
+_cb=O.get('S13_cable')
+if _cb:
+    for k_ in (1,2):
+        e_=bpy.data.objects.new(f'S13_cable_ext{k_}',_cb.data)
+        for c in _cb.users_collection: c.objects.link(e_)
+        e_.parent=_cb; e_.matrix_parent_inverse.identity(); e_.location=(0,0,float(k_))
+        e_.pass_index=_cb.pass_index
+        if _cb.animation_data and _cb.animation_data.action:
+            fh=[f for f in _cb.animation_data.action.fcurves if f.data_path=='hide_render']
+            if fh:
+                e_.animation_data_create(); ac=bpy.data.actions.new(e_.name+'_hide'); e_.animation_data.action=ac; fc=ac.fcurves.new('hide_render')
+                for kp in fh[0].keyframe_points: fc.keyframe_points.insert(kp.co[0],kp.co[1]).interpolation='CONSTANT'
+# 26g clip (verifier r16/r17, S17 1724/1732): Nelson's column rose dead-centre out of the tree apex (read as skewered). A camera
+#     side-step barely helps (column only 6 m behind the tree, 33 m from camera), so in S17 only the column stands 4.5 m to
+#     the right of the tree, as on the real square where the tree stands to one side of it.
+_S17DX=float(os.environ.get('NXS17DX','4.5'))
+_ss19c=shot_setup
+def shot_setup(n,_p=_ss19c):
+    _p(n)
+    for k_ in ['T_col','T_cap','T_drum','T_plinth','T_plinth2','T_st_body','T_st_hat','T_st_head','T_st_sword']+[f'T_flute{i}' for i in range(10)]:
+        c=O.get(k_)
+        if c: c.delta_location=(_S17DX,0,0) if n=='S17' else (0,0,0)
+# 26h row 16 (measured r17: S07 occluder blur sigma ~2 px vs 6-14): the S07 foreground band (bottom 12 %) is the blurred books
+#     plus the sharp floor tiles between them; the floor there is as near the lens as the books, so it is defocused too. In S07
+#     the whole bottom band (feathered box) joins the foreground-blur mask.
+_bx=_n('CompositorNodeBoxMask',name='NX_fgband'); _bx.x=0.5; _bx.y=0.055; _bx.width=1.2; _bx.height=0.15
+_bxb=_n('CompositorNodeBlur',size_x=20,size_y=20,filter_type='GAUSS',name='NX_fgbandAA'); L.new(_bx.outputs['Mask'],_bxb.inputs[0])
+_bxk=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_fgbandk'); _bxk.inputs[1].default_value=0.0; L.new(_bxb.outputs[0],_bxk.inputs[0])
+_fmx=_n('CompositorNodeMath',operation='MAXIMUM',use_clamp=True,name='NX_fgmaskmax')
+L.new(N['NX_fgmask'].outputs[0],_fmx.inputs[0]); L.new(_bxk.outputs[0],_fmx.inputs[1]); L.new(_fmx.outputs[0],N['NX_fgmix'].inputs[0])
+_ss19f=shot_setup
+def shot_setup(n,_p=_ss19f):
+    _p(n); N['NX_fgbandk'].inputs[1].default_value=1.0 if n=='S07' else 0.0
+# 26i row 16: the 8-bit output dither (Blender default 1.0) put a +-1 level noise floor on flat regions, which the occluder
+#     blur measurer reads as detail (defocused band measured sigma 2.5 whatever the blur). Dither off; row 27 grain is
+#     measured from render noise (seed pair), not dither.
+sc.render.dither_intensity=0.0
+_ss19g=shot_setup
+def shot_setup(n,_p=_ss19g):
+    _p(n)
+    if n=='S07':
+        px=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+        N['NX_fgblur'].size_x=N['NX_fgblur'].size_y=max(3,round(48*px))
+# 26j row 10 (measured r17: torso falloff 0-7 % on most cast vs cylinder 10-15 %): torso cards get a soft cylinder shade:
+#     brightness 1 - 0.14 t^2 across the drawn torso width (t = -1..1 from the texture's alpha box), applied to base and
+#     emission colour after the garment pattern. Faces/heads untouched (flat heads, 411a).
+def _cyl(m):
+    if m.get('nx_cyl'): return
+    nt_=m.node_tree; N_=nt_.nodes; L_=nt_.links
+    b=[x for x in N_ if x.type=='BSDF_PRINCIPLED']
+    if not b or not b[0].inputs['Base Color'].links: return
+    b=b[0]; src_=b.inputs['Base Color'].links[0].from_socket
+    img=[x for x in N_ if x.type=='TEX_IMAGE']
+    if not img or not img[0].image: return
+    im=img[0].image; w,h=im.size
+    a=np.array(im.pixels[:],dtype=np.float32).reshape(h,w,4)[...,3]; ys,xs=np.where(a>0.5)
+    if not len(xs): return
+    x0,x1=xs.min()/w,xs.max()/w; xc=(x0+x1)/2; hw=max(1e-3,(x1-x0)/2)
+    tc=N_.new('ShaderNodeTexCoord'); sp=N_.new('ShaderNodeSeparateXYZ'); L_.new(tc.outputs['UV'],sp.inputs[0])
+    def M(op,a_,b_):
+        n_=N_.new('ShaderNodeMath'); n_.operation=op
+        (L_.new(a_,n_.inputs[0]) if not isinstance(a_,(int,float)) else n_.inputs[0].__setattr__('default_value',a_))
+        (L_.new(b_,n_.inputs[1]) if not isinstance(b_,(int,float)) else n_.inputs[1].__setattr__('default_value',b_)); return n_.outputs[0]
+    t=M('DIVIDE',M('SUBTRACT',sp.outputs['X'],xc),hw); f=M('SUBTRACT',1.0,M('MULTIPLY',M('MINIMUM',M('MULTIPLY',t,t),1.0),float(os.environ.get('NXCYL','0.14'))))
+    mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=1.0
+    L_.new(src_,mx.inputs[6]); cm=N_.new('ShaderNodeCombineXYZ'); L_.new(f,cm.inputs[0]); L_.new(f,cm.inputs[1]); L_.new(f,cm.inputs[2]); L_.new(cm.outputs[0],mx.inputs[7])
+    for k_ in ('Base Color','Emission Color'):
+        if b.inputs[k_].links and b.inputs[k_].links[0].from_socket==src_: L_.new(mx.outputs[2],b.inputs[k_])
+    m['nx_cyl']=1
+_ncy=0
+for m in bpy.data.materials:
+    if m.node_tree and m.name.endswith(('_btop','_body')) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes): _cyl(m); _ncy+=1
+print('NX r19 torso cylinder shade mats',_ncy)
+
+# 26k row 19 (measured r18: S18 vendor face G/R 0.824 B/R 0.714 under the warm stall lamp, S05 offA 0.906/0.820 vs
+#     0.92/0.86 +-0.04): the face cards of those shots self-light more, so the cream texture outweighs the lamp colour.
+_FEM={'S18':float(os.environ.get('NXFEM18','3.0')),'S05':float(os.environ.get('NXFEM05','0.95'))}
+_femm={}
+for _o in bpy.data.objects:
+    if _o.type=='MESH' and _o.name[:3] in ('S18','S05') and ('_d_' in _o.name or _o.name.endswith('_head')):
+        for _s in _o.material_slots:
+            if _s.material and '_h_' in _s.material.name: _femm.setdefault(_o.name[:3],set()).add(_s.material)
+_ssK=shot_setup
+def shot_setup(n,_p=_ssK):
+    _p(n)
+    for k_,ms_ in _femm.items():
+        for m_ in ms_:
+            for b_ in m_.node_tree.nodes:
+                if b_.type=='BSDF_PRINCIPLED': b_.inputs['Emission Strength'].default_value=_FEM[k_] if n==k_ else FACEEM
+print('NX r19 face self-light', {k:len(v) for k,v in _femm.items()})
+
+# 26l rows 7/9/10 (measured r18 with mask boxes): near-black garments (cmdo sweater, officers' navy, dark coats) graded to
+#     grey 27-38, the same as the ink, so the knit/pinstripe base fused with the outline into one ink blob (Lyon: "dark
+#     garments, grey below 90, merge with the outline"), and the torso shading had nothing to fall off from. Each torso card's
+#     garment colour gets a hue-kept floor: LIGHTEN with the card's own median garment colour scaled to luminance NXGFLOOR
+#     (linear). The ink key reads the raw texture, so the outline stays ink; only the cloth lifts to a dark mid-tone.
+GFLOOR=float(os.environ.get('NXGFLOOR','0.10'))
+# r19: done on the PIXELS (the ink key reads the raw texture: offA's black jacket (24,21,23) was darker than the plum ink
+#      (50,28,42) and keyed to ink outright). Torso rows only (legs = lower 62 % of a body card stay dark tubes); plum ink
+#      pixels (R > 1.3 G, the outline ring and drawn seams) keep their colour.
+_gfd=set()
+def _gfloor(m):
+    im=[x for x in m.node_tree.nodes if x.type=='TEX_IMAGE'][0].image
+    if im is None or im.name in _gfd: return
+    _gfd.add(im.name); w,h=im.size
+    if w<64: return
+    px=np.array(im.pixels[:],dtype=np.float32).reshape(h,w,4)
+    c=px[...,:3]; lin=np.where(c<=0.04045,c/12.92,((c+0.055)/1.055)**2.4); l=lin@np.array([0.2126,0.7152,0.0722],dtype=np.float32)
+    ink_=(c[...,0]>c[...,1]*1.3)&(l<0.04)
+    sel=(px[...,3]>0.5)&(l<GFLOOR)&~ink_; sel[:int(h*0.62)]=False
+    if sel.sum()<50: return
+    k=(GFLOOR/np.maximum(l,0.004))[...,None]; nl=np.clip(lin*k,0,1)
+    nl=np.where(nl<=0.0031308,nl*12.92,1.055*nl**(1/2.4)-0.055)
+    px[...,:3]=np.where(sel[...,None],nl,c); im.pixels[:]=px.ravel(); im.update()
+    print('NX r19 garment floor',im.name,'px',int(sel.sum()))
+for m in bpy.data.materials:
+    if m.node_tree and m.name.endswith(('_btop','_body')) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes): _gfloor(m)
+
+# 26m row 7 (measured r18/r19 test with the Lyon enclosing-outline measurer: lit contour 0-0.9 px): on the key side the
+#     outline read ink 5 px | key rim 3 px | uniform ring 2 px, so the OUTERMOST stroke (the one the silhouette shows) was the
+#     2 px ring. The uniform ring is dropped where the key band is (heads/torsos on the key side, NX_keyinv); the card's own
+#     line (~5 px left after the key band) is then the lit contour, with the key light edge just outside it as in Rick's
+#     lit sides. Shadow side, limbs and shapes without a key band keep the ring.
+_mx2=[x for x in N if x.bl_idname=='CompositorNodeMath' and x.operation=='MAXIMUM' and x.inputs[0].links and x.inputs[0].links[0].from_node.name in ('NX_ring','NX_ringAA')]
+if _mx2 and 'NX_keyinv' in N:
+    _mx2=_mx2[0]; _rgs=_mx2.inputs[0].links[0].from_socket
+    _rk2=_n('CompositorNodeMath',operation='MULTIPLY',use_clamp=True,name='NX_ringnokey'); L.new(_rgs,_rk2.inputs[0]); L.new(N['NX_keyinv'].outputs[0],_rk2.inputs[1])
+    L.new(_rk2.outputs[0],_mx2.inputs[0]); print('NX r19 uniform ring off on the key side')
+
+# 26n row 7 (r19 test, profile across the S01 lit head edge: card ink 5 px | key band 3 px | ink 1-2 px | sky): the key band
+#     sat 2 px inside the card's drawn line (the ID mask edge is inside the card's soft alpha edge), so the outermost lit
+#     stroke was a 1-2 px sliver. The key band moves outward by NXKEYOUT px @1080: the drawn line stays whole as the lit
+#     contour and the light edge sits on its outside (Rick's lit-side light edge).
+_kfix=0
+for x in list(N):
+    if x.bl_idname=='CompositorNodeMath' and x.operation=='SUBTRACT' and len(x.inputs)>1 and x.inputs[1].links and x.inputs[1].links[0].from_node.name in ('NX_kL','NX_kR'):
+        side=x.inputs[1].links[0].from_node.name
+        outs=[l_.to_socket for l_ in list(L) if l_.from_socket==x.outputs[0]]
+        t_=_n('CompositorNodeTranslate',name='NX_kout'+side[-1]); L.new(x.outputs[0],t_.inputs[0])
+        for s_ in outs:
+            for l_ in list(L):
+                if l_.from_socket==x.outputs[0] and l_.to_socket==s_: L.remove(l_)
+            L.new(t_.outputs[0],s_)
+        _kfix+=1
+_ssN=shot_setup
+def shot_setup(n,_p=_ssN):
+    _p(n); px_=float(os.environ.get('NXKEYOUT','2.5'))*sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+    if 'NX_koutL' in N: N['NX_koutL'].inputs['X'].default_value=-px_   # key from screen-left: band on the left edge, move left
+    if 'NX_koutR' in N: N['NX_koutR'].inputs['X'].default_value=px_
+print('NX r19 key band moved outward', _kfix)
+
+# 26o rows 7/12 (r19 test: the shadow-side sticker rim in night shots was screen 0.20, sky 48 -> rim 61, so the shadow-side
+#     ink band (35-43) had no pale edge against the night and the outline did not read as a line on that side). Night/dusk
+#     sticker rim to screen NXRIMF; shadow-side offset ink 12 -> NXINKD2 px @1080 so card line + ring + offset stays <= 20 px.
+_ssO=shot_setup
+def shot_setup(n,_p=_ssO):
+    _p(n)
+    if n in RIM and n!='S05': N['NX_rimfac'].inputs[1].default_value=float(os.environ.get('NXRIMF','0.6'))
+    s_=sc.render.resolution_x*sc.render.resolution_percentage/100/1080; px=float(os.environ.get('NXINKD2','8'))*s_
+    N['NX_tL'].inputs['X'].default_value=px; N['NX_tL'].inputs['Y'].default_value=-0.3*px
+    N['NX_tR'].inputs['X'].default_value=-px; N['NX_tR'].inputs['Y'].default_value=-0.3*px
+    for _k in (1,2):
+        if f'NX_tL{_k}' in N:
+            N[f'NX_tL{_k}'].inputs['X'].default_value=px*_k/3; N[f'NX_tL{_k}'].inputs['Y'].default_value=-0.3*px*_k/3
+            N[f'NX_tR{_k}'].inputs['X'].default_value=-px*_k/3; N[f'NX_tR{_k}'].inputs['Y'].default_value=-0.3*px*_k/3
+
+# 26p row 28 (r18/r19: S11 kidA legs 19.9 px at Rick's 200 px head vs 12-15): in S11 kidA has no separate leg cards; its
+#     legs are the lower part of the kidA_body card, which the leg erosion (blegs only) never touched. That card's leg rows
+#     (lower 62 %) are cut per run to median x 13.5/19.9. (S01 cmdo's 9.5 px reading was the caption "commando" lying across
+#     its legs, not the legs: no change there.)
+_LRB={'kidA':13.5/19.9}
+for m in bpy.data.materials:
+    k_=m.name.split('_')[0]
+    if not (m.node_tree and m.name.endswith('_body') and k_ in _LRB): continue
+    im=[x for x in m.node_tree.nodes if x.type=='TEX_IMAGE'][0].image; w_,h_=im.size
+    px_=np.array(im.pixels[:],dtype=np.float32).reshape(h_,w_,4); y1=int(h_*0.62); sub=px_[:y1,:,3].copy(); sb_=sub>0.5
+    rr_=[]
+    for yy in range(0,y1,3):
+        r_=sb_[yy]
+        if r_.any():
+            dd=np.diff(np.concatenate(([0],r_.view(np.int8),[0]))); rr_+=[int(v) for v in (np.where(dd==-1)[0]-np.where(dd==1)[0]) if v>=4]
+    if not rr_: continue
+    md0=float(np.median(rr_)); Rt=md0*_LRB[k_]; e_=np.zeros_like(sub)
+    for yy in range(y1):
+        r_=sb_[yy]
+        if not r_.any(): continue
+        dd=np.diff(np.concatenate(([0],r_.view(np.int8),[0])))
+        for a0,b0 in zip(np.where(dd==1)[0],np.where(dd==-1)[0]):
+            if b0-a0>2.5*md0: e_[yy,a0:b0]=sub[yy,a0:b0]; continue   # wide runs are the coat/torso hem, not legs
+            kk=max(0,int(round((b0-a0-Rt)/2))) if b0-a0>Rt else 0; kk=min(kk,max(0,(b0-a0-6)//2)); e_[yy,a0+kk:b0-kk]=sub[yy,a0+kk:b0-kk]
+    px_[:y1,:,3]=e_; im.pixels[:]=px_.ravel(); im.update(); print('NX r19 body-card legs',im.name,'median',float(np.median(rr_)),'->',round(Rt,1))
+
+# 26q clip (verifier r18, S16 1630): after the 6 % zoom visM's leg was drawn over the stem of the gold "m" and visW's feet sat
+#     on the top of the "2". The numerals shrink to 70 % and sit centred in the paving gap between the two pairs of legs.
+def _h21c(n):
+    if n!='S16': return
+    cam=O['cam_S16']; d=(O['T_sign'].matrix_world.translation-cam.matrix_world.translation).length*0.62
+    Hd=2*d*math.tan(cam.data.angle_y/2) if cam.data.sensor_fit=='VERTICAL' else 2*d*math.tan(cam.data.angle_x/2)*sc.render.resolution_y/sc.render.resolution_x
+    s=float(os.environ.get('NX21S','0.035'))*Hd/0.72; H21.scale=(s,s,s)
+    _on_screen(H21,cam,sc.frame_current,float(os.environ.get('NX21X','0.535')),0.03,d)
+    zg=O['S16_visM'].matrix_world.translation.z if O.get('S16_visM') else 0.0
+    o_=cam.matrix_world.translation; v_=(H21.location-o_)
+    if v_.z<-1e-4: H21.location=o_+v_*((zg-o_.z)/v_.z)
+    dd=cam.matrix_world.translation-H21.location; H21.rotation_euler=(math.radians(90),0,math.atan2(dd.x,-dd.y))
+_ssQ=shot_setup
+def shot_setup(n,_p=_ssQ):
+    _p(n); _h21c(n)
+    # 26r row 11 (verifier r18: key band and sticker rim both near-white, read as one even outline): the sticker rim goes cool
+    #     pale blue-white so the key side (warm/lamp colour, now outside the drawn line) is the only warm edge.
+    _mixs=[x for x in N if x.bl_idname=='CompositorNodeMixRGB' and x.blend_type=='SCREEN' and x.inputs[0].links and x.inputs[0].links[0].from_node.name=='NX_rimfac']
+    for x in _mixs: x.inputs[2].default_value=(0.80,0.88,1.0,1)
+
+# 26s rows 18/28 (verifier r18: the S16 stretch ghosts and S10 saw ghosts read as grainy speckle, not clean 55/32 % tints):
+#     the ghost copies kept the cast's object index (7/8), and at 50/28 % alpha the index pass (alpha threshold 0.5) flipped
+#     per sample, so the compositor ink ring and rims flickered on and off pixel by pixel. Ghosts take index 0 (no ring).
+for g_ in _GH: g_.pass_index=0
+print('NX r19 ghosts off the ink matte',len(_GH))
+
+# 26t rows 18/28 (verifier r16-r18: "the 62 deg / 105 deg bends don't show, arms are straight rods"): the bend origin of every
+#     arm card was fixed at rotation (0, 90, 0) or (0, 0, 0), so SIMPLE_DEFORM progressed along the card's HEIGHT or WIDTH,
+#     not along the drawn arm. A horizontal arm (S16 stretch, 1.39 x 1.09 card) or a raised arm (S06 'up', 0.95 x 1.88) then
+#     bent across its own thickness and stayed a straight rod. Each card's bend origin now sits on the drawn arm's midpoint with
+#     its X axis along the arm's principal axis (texture alpha PCA), so the curve runs down the arm's length.
+from mathutils import Matrix
+_ab_cache={}
+def _armaxis(ob):
+    m=ob.data.materials[0] if ob.data.materials else None
+    t=[x for x in m.node_tree.nodes if x.type=='TEX_IMAGE'] if m and m.node_tree else []
+    if not t or not t[0].image: return None
+    im=t[0].image
+    if im.name not in _ab_cache:
+        w,h=im.size
+        if w<16: _ab_cache[im.name]=None
+        else:
+            a=np.array(im.pixels[:],dtype=np.float32).reshape(h,w,4)[...,3]; ys,xs=np.where(a>0.5)
+            if len(xs)<50: _ab_cache[im.name]=None
+            else:
+                u=xs/w; v=ys/h; cu,cv=u.mean(),v.mean(); C=np.cov(np.vstack([u-cu,v-cv])); ev,evec=np.linalg.eigh(C)
+                _ab_cache[im.name]=(cu,cv,evec[:,1],float(ev[1]/max(ev[0],1e-9)))
+    return _ab_cache[im.name]
+_nax=0
+for ob in [o for o in bpy.data.objects if o.type=='MESH' and o.modifiers.get('NX_bend')]:
+    bd=ob.modifiers['NX_bend']
+    r=_armaxis(ob)
+    if not r or r[3]<2.0: continue   # roundish shapes (mittens, props): leave
+    cu,cv,d,_=r; vs=[v.co for v in ob.data.vertices]
+    X0,X1=min(v.x for v in vs),max(v.x for v in vs); Z0,Z1=min(v.z for v in vs),max(v.z for v in vs)
+    c=Vector((X0+(X1-X0)*cu,0,Z0+(Z1-Z0)*cv)); dx,dz=d[0]*(X1-X0),d[1]*(Z1-Z0)
+    beta=math.atan2(-dz,dx)
+    og=bpy.data.objects.new('NX_bax_'+ob.name,None); [c_.objects.link(og) for c_ in ob.users_collection]   # own origin per card (some shared one)
+    og.parent=ob; og.matrix_parent_inverse=Matrix.Identity(4); og.location=c; og.rotation_euler=(0,beta,0); og.hide_render=True
+    bd.origin=og
+    _nax+=1
+print('NX r19 arm bend axes along the drawn arm',_nax)
+
+# 26u clip (verifier r17/r18, S06 560): the 1942 tree runs from offA's grip (front) back over offB's (behind), almost along
+#     the camera's line of sight, so the tree's body sat BEHIND both heads and the raised mittens read in front of it, not under
+#     it (a raised or lowered camera did not help: the tree is simply further away than the heads). The S06 camera orbits
+#     NXC6YAW deg about the two officers' midpoint (a pivot empty above the camera; identity in every other shot), so the trunk
+#     runs ACROSS the frame above both heads with each pair of mittens under it.
+_c6=O['cam_S06']
+if _c6.parent is None:
+    _piv=bpy.data.objects.new('NX_c6pivot',None); sc.collection.objects.link(_piv)
+    _piv.location=(597.62,-1.70,0.0); bpy.context.view_layer.update()
+    _mw=_c6.matrix_world.copy(); _c6.parent=_piv; _c6.matrix_parent_inverse=_piv.matrix_world.inverted()
+_ssU=shot_setup
+def shot_setup(n,_p=_ssU):
+    _p(n)
+    if 'NX_c6pivot' in bpy.data.objects: bpy.data.objects['NX_c6pivot'].rotation_euler=(0,0,math.radians(float(os.environ.get('NXC6YAW','30'))) if n=='S06' else 0)

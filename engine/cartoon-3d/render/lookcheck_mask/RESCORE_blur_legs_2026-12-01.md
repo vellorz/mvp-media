@@ -49,5 +49,5 @@ Lyon r14 (25 stills, same masks): row 7 contour lines PASS 6 / FAIL 27 -> 9 / 24
 The RGB mode (tol 90 sum-abs) splits one garment into a lit and a shadowed "colour" once the falloff passes ~20 %, so a small
 second material (a white stole, a collar) became the "dominant garment" and read 0 % (Lyon S04 arch: purple robe 148 lit / 93
 shadow, measured on the white stole). The mode is now taken on chromaticity (r, g share of r+g+b, bins 0.03, tol 0.045): shading
-moves luma, not chroma. Lyon r14, same frames and masks: falloff lines PASS 24 / FAIL 10 -> 27 / 7. Remaining FAILs are real
+moves luma, not chroma. Lyon r14, same frames and masks: falloff lines PASS 23 / FAIL 10 -> 26 / 7. Remaining FAILs are real
 (night crescents too faint, white garments clipped flat). Pass band unchanged (>= 10 %).

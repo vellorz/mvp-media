@@ -253,7 +253,7 @@ def head_flat(a, box):
 def p_hi(a, q=98): return float(np.percentile(luma(a), q))
 
 # ---------- row 16: foreground blur sigma ----------
-def edge_sigma(img, pre=1.5, sel=None):
+def edge_sigma(img, pre=1.5, sel=None, q=0.97):
     """Dec 1 (Lyon, for Amsterdam S06): defocus of the occluder's OWN edges, read straight off the edge profiles. At the strongest
     gradient maxima (top 3 % of the box, or of `sel`), sample the pre-smoothed luma (gaussian `pre` px) along the gradient (+-40 px),
     walk the monotone ramp through the edge (cut where its slope falls under 5 % of the peak, so two nearby edges don't merge),
@@ -269,7 +269,7 @@ def edge_sigma(img, pre=1.5, sel=None):
     lap = cv2.Laplacian(gs, cv2.CV_32F); flat = region & (gm < np.quantile(gm[region], 0.5))
     nz = 1.4826 * float(np.median(np.abs(lap[flat]))) if flat.sum() > 50 else 0.25
     tol = max(0.5, 2.0 * nz)
-    mx = cv2.dilate(gm, np.ones((5, 5), np.uint8)); cand = (gm >= mx) & region & (gm > max(np.quantile(gm[region], 0.97), 4.0))
+    mx = cv2.dilate(gm, np.ones((5, 5), np.uint8)); cand = (gm >= mx) & region & (gm > max(np.quantile(gm[region], q), 4.0))
     ys, xs = np.where(cand)
     if len(ys) < 8: return None
     if len(ys) > 1500: k = np.random.default_rng(0).choice(len(ys), 1500, replace=False); ys, xs = ys[k], xs[k]
@@ -291,15 +291,59 @@ def edge_sigma(img, pre=1.5, sel=None):
     if len(out) < 8: return None
     return float(np.median(out))
 
-def blur_sigma(a, fg_box, focus_box, pre=None, fgmask=None):
+from scipy.optimize import curve_fit as _curve_fit
+from scipy.special import erfc as _erfc
+from scipy.ndimage import map_coordinates
+def _half(t, P, A, s): return P + A * 0.5 * _erfc(t / (1.41421 * np.maximum(s, 0.3)))
+def occluder_edge_sigma(img, fm, others=None, box=None, pre=1.5, n=600):
+    """row 16 mask path (Dec 1, Stockholm S08 coat stand; px @1080). Inside-half fit: the defocused silhouette is centred on the sharp footprint border (alpha 0.5); going INWARD along the
+    border normal the luma runs from that midpoint to the occluder's own plateau as P + A*_erfc(t/(sigma*sqrt2))/2, and the set
+    behind weighs < 50 % there (falling fast), so in-focus texture behind can't steepen it. Fit P, A, sigma per border point, window 0..max(8, 3.5 sigma) inward.
+    Why not the plain edge walk: inside the footprint there is only soft texture (S08 fell back to 30 px), and a 25-30 px dilation
+    pulled in the sharp set behind (read 0-2 px). Synthetic coat stand (sigma 3-14, light/dark, textured set behind, grain): reads
+    0.87-0.97 x true; Amsterdam S06 books f/2.8 6.0, f/6 4.2 (direct 10-90 widths 6.2 / 3.5). Needs the occluder >= 6 px deep
+    along the normal; a very defocused THIN part (half-width < 2 sigma) reads low."""
+    g = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32), (0, 0), pre)
+    m = cv2.morphologyEx(fm.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    din = cv2.distanceTransform(m, cv2.DIST_L2, 5)
+    sd = cv2.GaussianBlur(din - cv2.distanceTransform(1 - m, cv2.DIST_L2, 5), (0, 0), 2.0)
+    nx = cv2.Sobel(sd, cv2.CV_32F, 1, 0, ksize=3); ny = cv2.Sobel(sd, cv2.CV_32F, 0, 1, ksize=3); nn = np.hypot(nx, ny) + 1e-6
+    bord = (m > 0) & (din <= 1.0)
+    if others is not None and others.any(): bord &= ~cv2.dilate(others.astype(np.uint8), np.ones((31, 31), np.uint8)).astype(bool)
+    if box is not None:
+        x0, y0, x1, y1 = box; bb = np.zeros_like(bord); bb[y0:y1, x0:x1] = True; bord &= bb
+    H, W = m.shape; bord[:3] = bord[-3:] = False; bord[:, :3] = bord[:, -3:] = False
+    ys, xs = np.where(bord)
+    if len(ys) < 8: return None
+    if len(ys) > n: k = np.random.default_rng(0).choice(len(ys), n, replace=False); ys, xs = ys[k], xs[k]
+    t = np.arange(0, 40.01, 0.5); out = []
+    for y, x in zip(ys, xs):
+        dx, dy = nx[y, x] / nn[y, x], ny[y, x] / nn[y, x]
+        dd = map_coordinates(din, [y + dy * t, x + dx * t], order=1, mode='constant')
+        k = int(np.argmax(dd)) if dd.max() > 0 else 0
+        stop = k if k == len(t) - 1 or dd[k] > dd[min(k + 2, len(t) - 1)] else len(t) - 1   # half-width of the occluder along the normal
+        if t[stop] < 6: continue
+        pa = map_coordinates(g, [y + dy * t[:stop + 1], x + dx * t[:stop + 1]], order=1, mode='nearest'); s_ = 4.0; q = None
+        for _ in range(4):   # window follows the edge: 0..max(8, 3.5 sigma) inward, so print or seams deeper inside don't count
+            e_ = min(stop, int(2 * max(8.0, 3.5 * s_))); tt, p = t[:e_ + 1], pa[:e_ + 1]
+            try: q, _ = _curve_fit(_half, tt, p, p0=[p[-1], 2 * (p[0] - p[-1]), s_], maxfev=600)
+            except Exception: q = None; break
+            if abs(q[2] - s_) < 0.25: break
+            s_ = abs(q[2])
+        if q is None or abs(q[1]) < 15 or not (0.3 < q[2] < 0.9 * t[stop]): continue
+        out.append(np.sqrt(max(q[2] ** 2 - pre * pre, 0.0)))
+    if len(out) < 8: return None
+    return float(np.median(out)) * 1080.0 / W
+
+def blur_sigma(a, fg_box, focus_box, pre=None, fgmask=None, others=None):
     """row 16: occluder blur sigma (px @1080). Dec 1: edge-based (edge_sigma) on the occluder box; the old Laplacian match against the
     in-focus box (kept as fallback when the occluder has no edges at all) depended on content: a flat occluder read 30 px at any f-stop."""
     sc = 1080.0 / a.shape[1]
     x0, y0, x1, y1 = box_px(fg_box); fg = a[y0:y1, x0:x1]
-    sel = None
-    if fgmask is not None:   # the occluder's own pixels (mask path): in-focus edges behind it inside the box must not count
-        sel = cv2.dilate(fgmask.astype(np.uint8), np.ones((9, 9), np.uint8))[y0:y1, x0:x1].astype(bool)
-    e = edge_sigma(fg, sel=sel) if fg.size else None
+    if fgmask is not None:   # the occluder's sharp ID footprint (shot list fg_mask_id): fit its own defocused border
+        e = occluder_edge_sigma(a, fgmask, others, (x0, y0, x1, y1))
+        if e is not None: return round(e * 2) / 2   # already px @1080
+    e = edge_sigma(fg) if fg.size else None
     if e is not None: return round(e * sc * 2) / 2
     def lv(img):
         f = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32); return cv2.Laplacian(f, cv2.CV_32F).var()

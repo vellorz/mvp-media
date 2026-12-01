@@ -108,3 +108,28 @@ Full old/new synthetic table (flat cover and textured patch): see below.
 | textured set patch | 14 | 0.0 % | 10.0 | 11.0 |
 | textured set patch | 14 | 0.9 % | 10.0 | 11.0 |
 Lyon r14 S06b (f/2.8): old 0.0 new 0.5
+
+## Update 2 (Dec 1, evening): mask path fits the occluder's own border (Stockholm S08 coat stand)
+
+With fg_mask_id, the ID mask is the occluder's SHARP footprint. Inside it there is only soft texture (S08 fell back to 30 px).
+The suggested 25-30 px dilation was tried first: it pulls in the in-focus set behind, whose sharp edges win the strongest-gradient
+pick (synthetic coat stand true 4/8/12 read 0.0/0.0/0.0; Amsterdam books f/2.8 2.0, f/6 1.0), so it was not kept.
+New occluder_edge_sigma: the defocused silhouette is centred on the footprint border (alpha 0.5 there). From each border point,
+walk INWARD along the normal and fit P + A*erfc(t/(sigma*sqrt2))/2 over 0..max(8, 3.5 sigma) px; the set behind weighs < 50 %
+on that side and falls off fast, so sharp texture behind can't steepen it. The 15 px close and the 31 px cut round other
+characters stay (others are kept out of the border points). Band unchanged (6-14). Without a mask, edge_sigma is unchanged.
+
+| case | 5bd0bd6 (mask footprint) | new (border fit) |
+|---|---|---|
+| synthetic coat stand (dark) over the textured S06 set, true 3 | 2.5 | 3.0 |
+| synthetic coat stand (light) over the textured S06 set, true 3 | 2.5 | 3.0 |
+| synthetic coat stand (dark) over the textured S06 set, true 6 | 3.5 | 6.0 |
+| synthetic coat stand (light) over the textured S06 set, true 6 | 3.5 | 5.5 |
+| synthetic coat stand (dark) over the textured S06 set, true 10 | 1.0 | 9.5 |
+| synthetic coat stand (light) over the textured S06 set, true 10 | 3.5 | 9.0 |
+| synthetic coat stand (dark) over the textured S06 set, true 14 | 1.0 | 13.0 |
+| synthetic coat stand (light) over the textured S06 set, true 14 | 2.0 | 12.0 |
+| Amsterdam S06_f2.8 books (mask 229/230) | 5.0 | 6.0 |
+| Amsterdam S06_f6 books (mask 229/230) | 3.0 | 4.0 |
+
+Limit: the occluder must be >= 6 px deep along the normal; a very defocused thin part (half-width < 2 sigma) reads low.

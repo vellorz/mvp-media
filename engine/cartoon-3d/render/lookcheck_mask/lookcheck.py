@@ -363,14 +363,13 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
     for s in nb:
         if s['id'] not in rep or 'fg_box' not in s or 'focus_box' not in s: r.add('FAIL', f"{s['id']} fg_box / focus_box missing"); continue
         _fm = lc.cmask(s['id'], s.get('fg_mask_id'))   # Dec 1: optional occluder mask (shot list scene fg_mask_id)
-        if _fm is not None:   # DOF dithers the occluder's ID pixels: close them; drop a 15 px zone round every other (in-focus) character
-            _fm = cv2.morphologyEx(_fm.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)).astype(bool)
+        _ot = None
+        if _fm is not None:   # Dec 1: other characters (in focus) are kept out of the occluder's border fit
             _ot = np.zeros_like(_fm)
             for c_ in s.get('char_boxes', []):
                 _m = lc.cmask(s['id'], c_.get('mask_id'))
                 if _m is not None and c_.get('mask_id') != s.get('fg_mask_id'): _ot |= _m
-            _fm &= ~cv2.dilate(_ot.astype(np.uint8), np.ones((31, 31), np.uint8)).astype(bool)
-        sg = lc.blur_sigma(rep[s['id']], s['fg_box'], s['focus_box'], fgmask=_fm)
+        sg = lc.blur_sigma(rep[s['id']], s['fg_box'], s['focus_box'], fgmask=_fm, others=_ot)
         r.add('PASS' if 6 <= sg <= 14 else 'FAIL', f"{s['id']} occluder blur sigma ~{sg:.1f} px @1080 (6-14) [INF measurer]")
         r.scene = s['id']; r.crop = ('box', s['fg_box'])
     mac = [s for s in scenes if s.get('macro')]

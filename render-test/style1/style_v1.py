@@ -732,17 +732,24 @@ for m in bpy.data.materials:
         if 'wk' in im.name:
             # r17: walk-frame legs are diagonal; horizontal-only erosion cut them to alternating row stubs (the r16 'white
             #      ladder' legs). Square erosion at 0.7x radius thins a diagonal leg by about the same perpendicular amount.
-            r7=max(1,round(er*0.7)); t_e=sub.copy()
+            r7=max(1,round(er*0.5)); t_e=sub.copy()   # r18: 0.7 left kidB jump legs dotted in the S08 wide shot
             for d_ in range(1,r7+1): t_e=np.minimum(t_e,np.minimum(np.roll(sub,d_,1),np.roll(sub,-d_,1)))
             e_=t_e.copy()
             for d_ in range(1,r7+1): e_=np.minimum(e_,np.minimum(np.roll(t_e,d_,0),np.roll(t_e,-d_,0)))
         else:
-            for d_ in range(1,er+1):
-                e_=np.minimum(e_,np.roll(sub,d_,1)); e_=np.minimum(e_,np.roll(sub,-d_,1))
+            # r18: per-run erosion with a floor (thin legs like kidB's went to alternating row beads in the S08 wide shot):
+            #      each horizontal run loses min(er, (w - 10 px)/2) per side, so no leg goes thinner than 10 px of texture.
+            e_=np.zeros_like(sub); sb_=sub>0.5
+            for yy in range(sb_.shape[0]):
+                r_=sb_[yy]
+                if not r_.any(): continue
+                dd=np.diff(np.concatenate(([0],r_.view(np.int8),[0])))
+                for a0,b0 in zip(np.where(dd==1)[0],np.where(dd==-1)[0]):
+                    k_=min(er,max(0,(b0-a0-10)//2)); e_[yy,a0+k_:b0-k_]=sub[yy,a0+k_:b0-k_]
         # r10: never erase a run outright (thin diagonal knee/shin runs vanished and left floating lower legs): any row run
         #      that erosion would delete keeps its original alpha
         sb=sub>0.5
-        for yy in (range(sb.shape[0]) if 'wk' not in im.name else []):
+        for yy in []:   # r18: the run floor above replaces the keep-run rule (it made bead chains)
             r_=sb[yy]
             if not r_.any(): continue
             dd=np.diff(np.concatenate(([0],r_.view(np.int8),[0])))
@@ -1579,3 +1586,62 @@ def shot_setup(n,_p=_ss18z):
         if c.name not in _lens0: _lens0[c.name]=c.data.lens
         c.data.lens=_lens0[c.name]*(z if n==k else 1.0)
     if n=='S16': _h21('S16')   # the '21 m' numerals are placed by screen position: re-place them for the zoomed lens
+# 26b clip (verifier r17): the S16 rocks touching "21 m" are INSTANCES of our clutter scatter on T_sq (hiding the source
+#     objects never hid them). The T_sq scatter now deletes its points within 1.8 m of the numerals in S16 only.
+_ngq=bpy.data.node_groups.get('NX_scatter_T_sq')
+if _ngq:
+    _N=_ngq.nodes; _L=_ngq.links
+    _dp=[x for x in _N if x.bl_idname=='GeometryNodeDistributePointsOnFaces'][0]; _ip=[x for x in _N if x.bl_idname=='GeometryNodeInstanceOnPoints'][0]
+    _ps=_N.new('GeometryNodeInputPosition'); _ct=_N.new('FunctionNodeInputVector'); _ct.name='NX_clear_c'
+    _ds=_N.new('ShaderNodeVectorMath'); _ds.operation='DISTANCE'; _L.new(_ps.outputs[0],_ds.inputs[0]); _L.new(_ct.outputs[0],_ds.inputs[1])
+    _cm=_N.new('FunctionNodeCompare'); _cm.data_type='FLOAT'; _cm.operation='LESS_THAN'; _cm.name='NX_clear_r'; _cm.inputs[1].default_value=0.0
+    _L.new(_ds.outputs['Value'],_cm.inputs[0])
+    _dg=_N.new('GeometryNodeDeleteGeometry'); _dg.domain='POINT'
+    _L.new(_dp.outputs['Points'],_dg.inputs['Geometry']); _L.new(_cm.outputs['Result'],_dg.inputs['Selection']); _L.new(_dg.outputs[0],_ip.inputs['Points'])
+_ss18c=shot_setup
+def shot_setup(n,_p=_ss18c):
+    _p(n)
+    if not _ngq: return
+    tq=O['T_sq']; c_=_ngq.nodes['NX_clear_c']; r_=_ngq.nodes['NX_clear_r']
+    if n=='S16':
+        bpy.context.view_layer.update(); p_=tq.matrix_world.inverted()@H21.matrix_world.translation
+        c_.vector=(p_.x,p_.y,p_.z); r_.inputs[1].default_value=1.8/max(tq.matrix_world.to_scale())
+    else: r_.inputs[1].default_value=0.0
+# 26c row 12 (verifier r17): heads and torsos still read as a DOUBLE halo, 8-10 px (pale sticker band outside + 6 px amber
+#     key band inside) vs Rick's single 2-3 px band. Now ONE band per side: the key band is 2.5 px @1080 and the pale sticker
+#     rim is dropped wherever the key band runs (key side keeps amber, shadow side keeps the pale band). Row 11 keeps its
+#     directional key: warm on the key side only.
+_kd=_n('CompositorNodeDilateErode',mode='DISTANCE',name='NX_keygrow',distance=6); L.new(N['NX_keyrimthick'].outputs[0],_kd.inputs[0])
+_ki=_n('CompositorNodeMath',operation='SUBTRACT',use_clamp=True,name='NX_keyinv'); _ki.inputs[0].default_value=1.0; L.new(_kd.outputs[0],_ki.inputs[1])
+_rs2=N['NX_rimfac'].inputs[0].links[0].from_socket
+_rmk=_n('CompositorNodeMath',operation='MULTIPLY',use_clamp=True,name='NX_rimnokey'); L.new(_rs2,_rmk.inputs[0]); L.new(_ki.outputs[0],_rmk.inputs[1])
+L.new(_rmk.outputs[0],N['NX_rimfac'].inputs[0])
+_ss18r=shot_setup
+def shot_setup(n,_p=_ss18r):
+    _p(n); s_=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+    px=max(1,round(2.5*s_)); N['NX_kL'].inputs['X'].default_value=px; N['NX_kR'].inputs['X'].default_value=-px
+    N['NX_keygrow'].distance=N['NX_dil'].distance+max(1,round(3*s_))
+# 26d row 28 (verifier r17): pose-card arms bent 40 deg still read as rods (S05 offB walk swing, S08 kidA spread arms, S02 chest
+#     arm). Drawn single-limb pose cards now bend 62 deg (the S06 carry 'up' cards keep their 12 deg grip bend, set later in 24),
+#     and the S16 stretched gag arm 75 -> 105 deg so the 1.9x stretch still sags.
+for ob in [o for o in bpy.data.objects if o.type=='MESH' and o.modifiers.get('NX_bend') and '_arm_pose_' in o.name]:
+    bd=ob.modifiers['NX_bend']
+    if bd.origin and bd.origin.name.endswith('_bendax') and abs(abs(math.degrees(bd.angle))-40)<0.5: bd.angle=math.copysign(math.radians(62),bd.angle)
+for nm in ('S16_visW_arm1_arm_pose_point_out','S16_visW_arm1_arm_pose_point_out_m'):
+    a_=O.get(nm); bd=a_.modifiers.get('NX_bend') if a_ else None
+    if bd: bd.angle=math.radians(105)
+# 26e row 28 (verifier r17): in wide shots each leg split into 2-3 parallel dark strands with snow between them. The legs are
+#     now ~2-4 px wide there, thinner than the steps of the shadow-side ink offsets (translated copies of the cast mask), so
+#     each copy drew its own strand. Shadow-side offset ink now only draws around the opened silhouette (heads/torsos);
+#     thin limbs keep the single uniform ring.
+_mx=[x for x in N if x.bl_idname=='CompositorNodeMath' and x.operation=='MAXIMUM' and x.inputs[0].links and x.inputs[0].links[0].from_node.name in ('NX_ring','NX_ringAA')]
+if _mx:
+    _mx=_mx[0]; _shs=_mx.inputs[1].links[0].from_socket
+    _sg=_n('CompositorNodeDilateErode',mode='DISTANCE',name='NX_shgrow',distance=20); L.new(N['NX_openD'].outputs[0],_sg.inputs[0])
+    _sm=_n('CompositorNodeMath',operation='MULTIPLY',use_clamp=True,name='NX_shthick'); L.new(_shs,_sm.inputs[0]); L.new(_sg.outputs[0],_sm.inputs[1])
+    L.new(_sm.outputs[0],_mx.inputs[1])
+    print('NX r18 shadow-side ink masked to thick shapes')
+_ss18s=shot_setup
+def shot_setup(n,_p=_ss18s):
+    _p(n); s_=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+    if 'NX_shgrow' in N: N['NX_shgrow'].distance=max(2,round(float(os.environ.get('NXINKD','12'))*s_)+2)

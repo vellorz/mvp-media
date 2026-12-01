@@ -14,7 +14,18 @@ print('VO offset in mix %.2f s'%lag)
 def lvl(t0,t1):
     i0=int((t0+lag)/0.02); i1=max(i0+1,int((t1+lag)/0.02)); return em[i0:i1]
 sp=np.concatenate([lvl(w['s'],w['e']) for w in words]); med=np.median(sp)
-pauses=[(words[i]['e'],words[i+1]['s']) for i in range(len(words)-1) if words[i+1]['s']-words[i]['e']>=0.25]
+# pauses from the VO audio itself (word timestamps put some breaths/tails inside 'gaps'): VO band level >= 25 dB under its
+# speech median for >= 0.25 s, inside the speech span
+vmed=np.median(ev[ev>ev.max()-40]); q=ev<vmed-float(__import__("os").environ.get("PTHR","12")); pauses=[]; i=0
+t_first=words[0]['s']; t_last=words[-1]['e']
+while i<len(q):
+    if q[i]:
+        j=i
+        while j<len(q) and q[j]: j+=1
+        t0,t1=i*0.02,j*0.02
+        if t1-t0>=0.25 and t0>t_first and t1<t_last: pauses.append((t0,t1))
+        i=j
+    else: i+=1
 ok=0; rows=[]
 for t0,t1 in pauses:
     seg=lvl(t0+0.04,t1-0.04); d=med-np.percentile(seg,50) if len(seg) else 0

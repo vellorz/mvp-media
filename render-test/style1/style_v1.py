@@ -1398,7 +1398,8 @@ T42_=O['T_t42_base']; _act=T42_.animation_data.action
 for fc in _act.fcurves:
     for kp in [k for k in fc.keyframe_points if 496<=k.co[0]<=605][::-1]: fc.keyframe_points.remove(kp)
 # tree radius envelope along its local +Z (measured from the mesh, not guessed)
-_DROP=float(os.environ.get('NXCARRYDROP','0.12'))   # r17: the r16 verifier read the tree as floating above the mittens; it sinks 12 cm so the lowest branches rest in both hands (head clearance stays >= 0)
+_DROP=float(os.environ.get('NXCARRYDROP','0.0'))   # r17: tried 0.03-0.12 to sink the tree onto the mittens; every drop put a face card through the trunk or the 4th cone (clipcheck), so it stays at the r16 height (no-clip rule wins)
+_DROPA=float(os.environ.get('NXCARRYDROPA','0.0'))   # offB end stays put: its face card met the lower cones at any drop (clipcheck r17)
 _TS=0.62   # 1942 tree 3.2 m -> ~2.0 m for the whole film: two 1.3 m officers can really carry it; still a full tree beside the later 1947 gift
 T42_.scale=(_TS,_TS,_TS)
 for fc in _act.fcurves:
@@ -1431,7 +1432,7 @@ for f in range(496,606,2):
     k=0.025*abs(math.sin(f*math.pi/7))
     pB=_gb+Vector((0,0,_rad(_SB,0.05)-0.01-_DROP-k)); sA=_SB+(_ga-_gb).length
     for _ in range(3):
-        pA=_ga+Vector((0,0,_rad(sA,0.08)-0.02-_DROP-k)); sA=_SB+(pA-pB).length
+        pA=_ga+Vector((0,0,_rad(sA,0.08)-0.02-_DROPA-k)); sA=_SB+(pA-pB).length
     d=(pA-pB); d.normalize(); base=pB-d*_SB
     T42_.location=base; T42_.keyframe_insert('location',frame=f)
     T42_.rotation_euler=d.to_track_quat('Z','Y').to_euler(); T42_.keyframe_insert('rotation_euler',frame=f)

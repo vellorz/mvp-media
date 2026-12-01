@@ -1204,7 +1204,7 @@ for nm in ('S16_visW_arm1_arm_pose_point_out','S16_visW_arm1_arm_pose_point_out_
     for fc in list(act.fcurves):
         if fc.data_path=='scale': act.fcurves.remove(fc)
     s0=a_.scale.copy(); s0.x=1.0 if abs(s0.x-2.2)<1e-3 else s0.x
-    for f_,k_ in ((1610,1.0),(1617,1.6),(1621,2.2),(1660,2.2),(1670,1.0)):   # r14: gag beat 1610-1672 (row 18 needs 60-120 f)
+    for f_,k_ in ((1610,1.0),(1617,1.5),(1621,1.9),(1660,1.9),(1670,1.0)):   # r16: 2.2 -> 1.9, the hand stops at visM's cheek, not inside his head   # r14: gag beat 1610-1672 (row 18 needs 60-120 f)
         a_.scale=(k_,1.0,1.0+(k_-1)*0.15); a_.keyframe_insert('scale',frame=f_)
     bd=a_.modifiers.get('NX_bend')
     if bd and bd.origin: bd.origin.location=(0.21,0,0); bd.angle=math.radians(45)
@@ -1269,8 +1269,11 @@ for g in _GH:
 #     garment colour over the whole torso (legs excluded), weighted by darkness so faces, shirts and badges stay clean.
 #     1 pinstripe (offA, offB, dockA), 3 tartan (kidB, mayor), 4 rib knit with stitch rows (cmdo, kidA), 5 rivet rows (lordm),
 #     6 apron stripes (vendor). The round-10 stripe layer is switched off so lines don't double.
-PAT2={'offA':1,'offB':1,'dockA':1,'kidB':3,'mayor':3,'cmdo':4,'kidA':4,'lordm':5,'vendor':6}
-PCOL={1:(0.42,0.45,0.58),3:(0.62,0.10,0.07),4:(0.62,0.62,0.68),5:(0.85,0.62,0.22),6:(0.70,0.66,0.55)}
+# round 16 (verifier r15): pinstripes invisible on S05 and tartan/apron aliasing into speckle at 1080 -> fewer, bolder
+#     lines; plum/red coats were too light for the darkness weight -> codes 3/6 weight darkness^1.2; quilting (7) for dockB/visW,
+#     corduroy wale (8) for dockA, rivets (5) for visM's leather vest.
+PAT2={'offA':1,'offB':1,'dockA':8,'dockB':7,'visW':7,'visM':5,'kidB':3,'mayor':3,'cmdo':4,'kidA':4,'lordm':5,'vendor':6}
+PCOL={7:(0.72,0.68,0.60),8:(0.55,0.42,0.28),1:(0.50,0.53,0.66),3:(0.62,0.10,0.07),4:(0.62,0.62,0.68),5:(0.85,0.62,0.22),6:(0.70,0.66,0.55)}
 for m in bpy.data.materials:
     if m.get('nx_pat_done'):
         for x in m.node_tree.nodes:
@@ -1290,10 +1293,10 @@ def _pat2(m,code):
         return n.outputs[0]
     def pp(a,f): return M('PINGPONG',M('MULTIPLY',a,f),0.5)
     X,Y=sp.outputs['X'],sp.outputs['Y']
-    if code==1: v=M('POWER',M('MULTIPLY',pp(X,40),2.0),10.0)
+    if code==1: v=M('POWER',M('MULTIPLY',pp(X,22),2.0),6.0)
     elif code==3:
-        v=M('MAXIMUM',M('POWER',M('MULTIPLY',pp(X,16),2.0),5.0),M('POWER',M('MULTIPLY',pp(Y,16),2.0),5.0))
-        v=M('MAXIMUM',M('MULTIPLY',v,0.9),M('MULTIPLY',M('POWER',M('MULTIPLY',pp(X,48),2.0),12.0),0.6))
+        v=M('MAXIMUM',M('POWER',M('MULTIPLY',pp(X,7),2.0),4.0),M('POWER',M('MULTIPLY',pp(Y,7),2.0),4.0))
+        v=M('MAXIMUM',M('MULTIPLY',v,0.95),M('MULTIPLY',M('POWER',M('MULTIPLY',pp(M('ADD',X,0.035),7),2.0),14.0),0.55))
     elif code==4:
         rib=M('POWER',M('MULTIPLY',pp(X,44),2.0),3.0)
         row=M('POWER',M('MULTIPLY',pp(M('ADD',M('MULTIPLY',Y,64),M('MULTIPLY',pp(X,44),0.8)),1.0),2.0),8.0)
@@ -1301,11 +1304,14 @@ def _pat2(m,code):
     elif code==5:
         fx=M('SUBTRACT',M('FRACT',M('MULTIPLY',X,18)),0.5); fy=M('SUBTRACT',M('FRACT',M('MULTIPLY',Y,18)),0.5)
         d=M('SQRT',M('ADD',M('MULTIPLY',fx,fx),M('MULTIPLY',fy,fy))); v=M('LESS_THAN',d,0.16)
-    else: v=M('POWER',M('MULTIPLY',pp(X,22),2.0),6.0)
+    elif code==7:
+        v=M('MAXIMUM',M('POWER',M('MULTIPLY',pp(M('ADD',X,Y),9),2.0),8.0),M('POWER',M('MULTIPLY',pp(M('SUBTRACT',X,Y),9),2.0),8.0))
+    elif code==8: v=M('MULTIPLY',M('POWER',M('MULTIPLY',pp(X,26),2.0),2.0),0.7)
+    else: v=M('POWER',M('MULTIPLY',pp(X,10),2.0),5.0)
     # torso only on combined body+legs cards (legs are the lower 62 % of the card)
     if '_blegs' in m.name: v=M('MULTIPLY',v,M('GREATER_THAN',Y,0.62))
     bw=N_.new('ShaderNodeRGBToBW'); L_.new(img.outputs['Color'],bw.inputs[0])
-    dk=M('POWER',M('SUBTRACT',1.0,bw.outputs[0]),3.0)
+    dk=M('POWER',M('SUBTRACT',1.0,bw.outputs[0]),1.2 if code in (3,6) else 3.0)
     f=M('MINIMUM',M('MULTIPLY',v,dk),1.0)
     mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MIX'; L_.new(f,mx.inputs[0]); L_.new(src_,mx.inputs[6])
     mx.inputs[7].default_value=(*PCOL[code],1)
@@ -1428,3 +1434,56 @@ for f in range(496,606,2):
                 if 0.0<s_<2.0: _cl.append(round((w-(base+d*s_)).length-_rad(s_,0.06),2))
     _hd.append(round(sA,2))
 print('NX r15 S06 carry: offA grip along tree (m)',min(_hd),max(_hd),' min body/head clearance from branches (m)',min(_cl) if _cl else 'n/a')
+# 25. round 16, owner Nov 30 22:34Z (text inside borders centred, balanced margins): the TIL KONGEN gift tag (S03 insert,
+#     S18 stall) had the red line ~2 % from the right edge. Redrawn by mktag16.py: ink boxes centred right of the string hole,
+#     side margins 13 % / 13 % and 22 % / 22 %, text block top 28 % vs bottom 28 %.
+_tg=bpy.data.images.load(ST+'/tag_king_c.png',check_existing=True); _ntag=0
+for m in bpy.data.materials:
+    if not m.node_tree: continue
+    for n in m.node_tree.nodes:
+        if n.type=='TEX_IMAGE' and n.image and 'tag_king' in (n.image.name+bpy.path.basename(n.image.filepath)) and n.image!=_tg:
+            n.image=_tg; _ntag+=1
+print('NX r16 tag nodes',_ntag)
+# 25b round 16 row 12: the sticker rim read ~7 px (white + cream bands) against Rick's 2-4 px. Dilate 4 -> 2.5 px at 1080.
+_rimpx=float(os.environ.get('NXRIMPX','2.5'))
+_ss16=shot_setup
+def shot_setup(n,_p=_ss16):
+    _p(n); N['NX_dil'].distance=max(2,round(_rimpx*sc.render.resolution_percentage/100*1440/1080))
+# 25c round 16 clipcheck (owner 22:32Z, nothing through anything): the S18 vendor's torso card and mug arm passed through the
+#     counter slab (card front y -22.55/-22.68 vs counter back edge -22.30). Vendor stands 0.38 m further back, behind the counter.
+for o_ in [x for x in bpy.data.objects if x.name.startswith('S18_vendor') and x.parent is None]:
+    o_.delta_location=(o_.delta_location[0],o_.delta_location[1]+0.38,o_.delta_location[2])
+# 25d round 16 clipcheck: in S10 each two-man-saw handle sat inside its sawyer's torso card (same depth), so the saw ran
+#     through both bodies. Tried: sawyers stepping out sideways (hands left the handles) and the saw moving forward (blade left
+#     the trunk). Kept: each sawyer stands 0.30 m behind his handle, as a real sawyer does; blade stays in the kerf, hands on.
+_cw=O['cam_S10'].matrix_world.to_quaternion()@Vector((0,0,-1)); _cw=Vector((_cw.x,_cw.y,0)).normalized()
+for pre in ('S10_mayor','S10_lordm'):
+    for o_ in [x for x in bpy.data.objects if x.name.startswith(pre) and x.parent is None]:
+        o_.delta_location=Vector(o_.delta_location)+_cw*0.30
+# 25e round 16 clip (verifier r15: "the mast runs straight up through the felled tree", S12 1200): the 13 m deck tree had
+#     its axis 0.8 m off the mast line (radius 1.77 m) and its lower branches 1.4 m into the hull. Now 0.8x, laid beside the
+#     mast (branches clear it by >= 0.1 m) and resting ON the deck (lowest branch at deck top + 0.02 m).
+_pt=O['P_tree_base']; _pt.scale=(0.8,0.8,0.8); _pt.location=(-1.5,0.8+0.85,2.6+1.14)
+# 25f round 16 clip: S16 a scatter rock intersected the gold "m" of the '21 m' prop (placed in screen space at the bottom
+#     edge). Small loose props (< 0.6 m) whose box touches the numerals are left out of S16 only.
+_hid21=[]
+_ss16b=shot_setup
+def shot_setup(n,_p=_ss16b):
+    _p(n)
+    for o_ in _hid21: o_.hide_render=False
+    _hid21.clear()
+    if n!='S16': return
+    bpy.context.view_layer.update()
+    def _bb(o_):
+        ps=[o_.matrix_world@Vector(c) for c in o_.bound_box]; return [min(p[i] for p in ps) for i in range(3)],[max(p[i] for p in ps) for i in range(3)]
+    a0,a1=_bb(H21)
+    for o_ in bpy.data.objects:
+        if o_.type!='MESH' or o_.hide_render or o_==H21 or o_.name.startswith(('S16_','cam_','NX_')) or max(o_.dimensions)>1.2: continue
+        b0,b1=_bb(o_)
+        if all(a0[i]-0.08<=b1[i] and b0[i]-0.08<=a1[i] for i in range(3)): o_.hide_render=True; _hid21.append(o_)
+    print('NX r16 S16 left out under 21 m:',[o_.name for o_ in _hid21])
+# 25g round 16 clip: S04 the commando stood inside the 2.2 m tree's lower tier (legs behind it, arm in front). The tree
+#     stands 0.75 m further back, clear behind him.
+_t4=O.get('S04_tree_base') or O.get('S04_tree')
+if _t4: _t4.delta_location=(_t4.delta_location[0],_t4.delta_location[1]+0.75,_t4.delta_location[2])
+print('NX r16 S04 tree moved',_t4 and _t4.name)

@@ -1,6 +1,6 @@
 # PC GPU style stills: blender.exe -b ldn3.blend --python still_pc.py -- OUTDIR SHOT:FRAME ...   (run from this folder)
 import bpy, sys, os
-a=sys.argv[sys.argv.index('--')+1:]; out=a[0]; os.makedirs(out,exist_ok=True)
+a=sys.argv[sys.argv.index('--')+1:]; out=a[0]; os.makedirs(out,exist_ok=True); _ARGS=list(a)
 HERE=os.path.dirname(os.path.abspath(__file__)); os.environ['NXST']=HERE
 sc=bpy.context.scene
 prefs=bpy.context.preferences.addons['cycles'].preferences
@@ -12,7 +12,7 @@ sc.cycles.device='GPU'; sc.cycles.samples=int(os.environ.get('SPP','64')); sc.re
 sc.cycles.adaptive_threshold=float(os.environ.get('ATHR','0.03'))   # round 11: the blend's 0.03 stopped sampling early, so more SPP never lowered seed-pair grain (row 27)
 exec(open(os.path.join(HERE,'style_v1.py')).read())
 vl=bpy.context.view_layer
-for t in a[1:]:
+for t in _ARGS[1:]:
     n,f=t.split(':'); f=int(f)
     for lc in vl.layer_collection.children:
         if lc.name.startswith(('CHR_','SHC_')): lc.exclude=(lc.name not in ('CHR_'+n,'SHC_'+n))

@@ -33,13 +33,15 @@ for p in sorted(glob.glob(f'{IN}/S*_*.png')):
     if os.environ.get('REUSE') and key in GP: b=(b[0],GP[key][0])+tuple(b[2:]); vk=GP[key][1]   # seed-pair still: the shot's grade is fixed (as in the video), not re-solved
     else: GP[key]=(b[1],vk)
     o=chain(raw,b[1],vk)
+    if n in g['EXPO']: o=np.clip(o*g['EXPO'][n],0,1)   # r20d (row 1)
     HB=[c['head'] for c in BOXES.get(key,[]) if not c.get('back')]
     if n=='S09' and 918<=f<=980: HB=[]   # r15: the rage-red hue-swap gag is not skin (lookcheck skips gag frames too)
     o2=g['skinfix'](g['outcap'](g['hicap'](g['deliver'](o))),HB); o2=g['skinfix'](g['outcap'](g['hispike'](o2,0.955,0.6)),HB)   # r13: the peach faces drop p98, re-spike the real highlights
+    o2=g['torsofix'](o2,[(c['torso'],c['key_side']) for c in BOXES.get(key,[]) if c.get('torso') and not c.get('back')])   # r20c (row 10)
     _fm=f'/root/cc/blend/fgmask/fg_{f:04d}.png'
     if os.path.exists(_fm):   # r19b (row 16): defocused occluder stays soft: no delivery sharpen / noise inside its matte (lens blur after the grade)
-        import cv2 as _cv; _m=np.asarray(Image.open(_fm).convert('L').resize((o2.shape[1],o2.shape[0])),np.float32)[...,None]/255.0
-        o2=o2*(1-_m)+_cv.GaussianBlur(o2.astype(np.float32),(0,0),4.0*o2.shape[1]/1080)*_m
+        import cv2 as _cv; _m=np.clip(np.asarray(Image.open(_fm).convert("L").resize((o2.shape[1],o2.shape[0])),np.float32)[...,None]/255.0*1.8,0,1)
+        o2=o2*(1-_m)+_cv.GaussianBlur(o2.astype(np.float32),(0,0),7.0*o2.shape[1]/1080)*_m
     im=Image.fromarray((o2*255+0.5).astype(np.uint8)).convert('RGBA')
     cur=[c for c in g['CAPS'] if c[0]<=f<c[2]] or [min(g['CAPS'],key=lambda c:abs(c[0]-f))]
     sb=g['plate_bright'](o); lay,_=g['cap_layer'](cur[0][1],sb); SCR[f'{n}_{f:04d}']=dict(scrim=sb,box=g['CAPBOX']); im.alpha_composite(lay)

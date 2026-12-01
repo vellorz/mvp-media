@@ -20,7 +20,7 @@ SH = {'S01': (0, 88), 'S02': (82, 170), 'S03': (164, 318), 'S04': (312, 460), 'S
       'S08': (770, 904), 'S09': (900, 982), 'S10': (978, 1088), 'S11': (1080, 1208), 'S12': (1204, 1294), 'S13': (1288, 1400),
       'S14': (1394, 1566), 'S15': (1560, 1668), 'S16': (1662, 1776), 'S17': (1770, END)}
 sc['shots'] = json.dumps(SH)
-LENS = {'S01': 40, 'S02': 38, 'S03': 36, 'S04': 28, 'S05': 32, 'S06': 38, 'S07': 28, 'S08': 32, 'S09': 42, 'S10': 44, 'S11': 26, 'S12': 34,
+LENS = {'S01': 40, 'S02': 38, 'S03': 36, 'S04': 28, 'S05': 32, 'S06': 41, 'S07': 28, 'S08': 32, 'S09': 42, 'S10': 44, 'S11': 26, 'S12': 34,
         'S13': 38, 'S14': 30, 'S15': 30, 'S16': 36, 'S17': 30}   # r2: x1.3-1.4 on character shots (stills r1 framed the tall cast at ~25 % of frame height; Rick mid shots ~50-60 %)
 for n in SH: cam(n, LENS[n], 8.0)
 def S(n): return SH[n]
@@ -44,7 +44,7 @@ def fxcard(n, img, loc, f0, dur, size, coll, face_='-Y', grow=1.4, rise=0.0, dx=
     for k in range(0, dur + 1, 2):
         s_ = 1 + (grow - 1) * k / max(1, dur); o.scale = (s_, s_, s_); o.keyframe_insert('scale', frame=f0 + k)
         o.location = (loc[0] + dx * k / max(1, dur), loc[1], loc[2] + rise * k / max(1, dur)); o.keyframe_insert('location', frame=f0 + k)
-    vis(o, [(f0, f0 + dur)])
+    vis(o, [(f0, f0 + dur)]); o.pass_index = 6   # r20 (row 17): FX border drawn in the compositor (Amsterdam fix)
     for fc in o.animation_data.action.fcurves:
         if fc.data_path in ('scale', 'location'):
             for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
@@ -115,7 +115,7 @@ _m = _e.new(0.8); _m.color = (*lin((150, 182, 228)), 1)
 _bg2 = _wn.new('ShaderNodeBackground'); _wl.new(_cr.outputs['Color'], _bg2.inputs['Color']); _bg2.inputs['Strength'].default_value = 1.0
 _lp = _wn.new('ShaderNodeLightPath'); _mx = _wn.new('ShaderNodeMixShader'); _wl.new(_lp.outputs['Is Camera Ray'], _mx.inputs['Fac'])
 _wl.new(BG.outputs[0], _mx.inputs[1]); _wl.new(_bg2.outputs[0], _mx.inputs[2]); _wl.new(_mx.outputs[0], _wn['World Output'].inputs['Surface'])
-bpy.ops.object.light_add(type='SUN', rotation=(math.radians(40), 0, math.radians(-110))); SUNQ = bpy.context.object; SUNQ.name = 'sunQ'
+bpy.ops.object.light_add(type='SUN', rotation=(math.radians(28), 0, math.radians(-110))); SUNQ = bpy.context.object; SUNQ.name = 'sunQ'
 SUNQ.data.angle = math.radians(1.5); SUNQ.data.color = (1.0, 0.94, 0.84)
 bpy.ops.object.light_add(type='SUN', rotation=(math.radians(45), 0, math.radians(-110))); SUNX = bpy.context.object; SUNX.name = 'sunX'   # r3: winter sun 32 deg up from the side [INFERRED: real Stockholm Dec sun ~7 deg, but at 14 deg r2 the shadows hid behind the characters]
 SUNX.data.angle = math.radians(1.2); SUNX.data.color = (1.0, 0.82, 0.62)
@@ -198,7 +198,7 @@ KEY_T = plight('T_key', (TX, 0.9, 2.28), 420, (1.0, 0.84, 0.62), 0.05)
 plight('T_fill', (TX, -2.8, 2.4), 140, (0.85, 0.9, 1.0), 4.0, 'AREA', shadow=False).rotation_euler = (math.radians(75), 0, 0)
 CAL = []
 for k, y in enumerate((1897, 1898, 1899, 1900)):
-    c_ = card(f'T_cal{y}', (TX + 0.8, 3.38, 2.5), 0.6, 0.75, f'cal{y}', emit=0.35, ink=True); CAL.append(c_)
+    c_ = card(f'T_cal{y}', (TX + 0.5, 3.38, 2.5), 0.6, 0.75, f'cal{y}', emit=0.35, ink=True); CAL.append(c_)
 MBAG = plane('T_moneybag', (TX, 0.9, 1.0), 0.42, 0.42, card_mat('moneybag', 'moneybag', emit=0.3), face='-Y'); MBAG['noink'] = 1
 for k, x in enumerate((-1.2, -0.4, 0.4, 1.2)): box(f'T_papers{k}', (TX + x, 0.75, 0.80), (0.3, 0.22, 0.02 + 0.02 * k), flat('papers', lin((240, 232, 214)), 0.8), bv=0.002)
 T_T = DS.lamp_target(KEY_T, 'SHT_T')
@@ -207,7 +207,8 @@ HX = 400
 room(HX, 12.0, 10.0, 6.0, surf('wp_hall', 'wp_hall', (4, 3)), surf('wood_sth', 'wood_sth', (2, 2)), win=None, ceil_col=(230, 214, 180))
 STAGEM = flat('stage', lin((130, 40, 50)), 0.08); STAGEM.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.5   # r4 REFLECTIVE HERO SURFACE (404/420, matrix row 15): lacquered red stage, roughness 0.08
 box('H_stage', (HX, 2.6, 0.3), (9.0, 3.6, 0.6), STAGEM, bv=0.03)
-BANNER = card('H_banner', (HX, 4.86, 3.9), 3.9, 0.98, 'banner1901', emit=0.45, ink=True)
+BANNER = card('H_banner', (HX, 4.86, 3.9), 3.3, 0.83,   # r20 (row 20): was 3.9 x 0.98, cut at the S11 edges
+ 'banner1901', emit=0.45, ink=True)
 CH = sph('H_chand', (HX, 0.5, 4.9), 0.45, flat('chand', lin((255, 226, 150)), 0.2, emit=9.0))
 KEY_H = plight('H_key', (HX, 0.3, 4.6), 2200, (1.0, 0.86, 0.66), 0.25)
 plight('H_fill', (HX, -4.2, 3.4), 400, (0.88, 0.9, 1.0), 6.0, 'AREA', shadow=False).rotation_euler = (math.radians(75), 0, 0)
@@ -232,7 +233,7 @@ CX = 600
 room(CX, 7.0, 6.5, 3.4, surf('wp_club', 'wp_club', (4, 4)), surf('wood_dark', 'wood_dark', (2, 2)), win=('R', 0.2, 1.8, 0.9, 2.6))
 KEY_C = spot_at('C_key', (CX + 4.6, 0.2, 2.7), (CX + 0.2, 0.6, 0.3), 2400, angle=60)
 plight('C_fill', (CX - 1.0, -2.4, 2.6), 150, (0.92, 0.9, 1.0), 3.5, 'AREA', shadow=False).rotation_euler = (math.radians(70), 0, math.radians(200))
-card('C_sign', (CX - 0.1, 3.13, 2.75), 1.9, 0.36, 'sign_club', emit=0.45, ink=True)
+card('C_sign', (CX - 0.1, 3.13, 2.55), 1.9, 0.36, 'sign_club', emit=0.45, ink=True)
 table('C_desk', (CX, 1.0), 1.6, 0.9)
 WILL_C = plane('C_will', (CX - 0.05, 0.95, 0.795), 0.30, 0.41, card_mat('will0b', 'will0', emit=0.3), horiz=True); WILL_C['noink'] = 1
 cyl('C_ink', (CX + 0.45, 1.2, 0.83), 0.04, 0.07, flat('inkwell', lin((30, 30, 50)), 0.3), v=12)
@@ -288,13 +289,13 @@ fxcard('S01_spark', 'fx_fuse', (PX - 0.53, 0.90, 0.9), 2, 20, 0.12, C(s), grow=1
 fxcard('S01_spark2', 'fx_fuse', (PX - 0.53, 0.90, 0.9), 30, 20, 0.10, C(s), grow=1.5)   # FX2 second fizz, 20 f
 law1 = char_on('S01_lawyer', 'lawyer', s, (PX + 1.6, 2.1, 0), r, 'neutral', arms=('arm', 'arm_will'))
 faces(law1, [(0, 'neutral'), (40, 'skeptical'), (70, 'stern')])
-path(s, [(0, (PX - 0.18, 0.5, 0.98), (PX - 0.45, 0.97, 0.86), 40), (24, (PX - 0.15, 0.45, 1.05), (PX - 0.38, 1.0, 0.87)), (40, (PX - 0.2, -1.6, 1.7), (PX + 0.4, 1.4, 1.25), 28),
+path(s, [(0, (PX - 0.14, 0.5, 0.98), (PX - 0.41, 0.97, 0.86), 40), (24, (PX - 0.11, 0.45, 1.05), (PX - 0.34, 1.0, 0.87)), (40, (PX - 0.2, -1.6, 1.7), (PX + 0.4, 1.4, 1.25), 28),
          (88, (PX + 0.1, -2.2, 1.75), (PX + 0.5, 1.6, 1.35))])   # hook flip: macro -> whip up and out (~60 px/f at f26-40)
 light(s, T_P)
 # ---- S02 (82-170): the lawyer reads; the family on the sofa turns; total strangers peek in at the door ----
 s = 'S02'; r = S(s)
 law2 = char_on('S02_lawyer', 'lawyer', s, (PX + 0.6, 1.95, 0), r, 'neutral', arms=('arm', 'arm_will'))
-au2 = char_on('S02_aunt', 'aunt', s, (PX - 1.7, 1.75, 0), r, 'smug'); ne2 = char_on('S02_nephew', 'nephew', s, (PX - 2.6, 2.4, 0), r, 'smug_grin')
+au2 = char_on('S02_aunt', 'aunt', s, (PX - 2.05, 1.4, 0), r, 'smug'); ne2 = char_on('S02_nephew', 'nephew', s, (PX - 2.8, 1.95, 0), r, 'smug_grin')
 st1 = char_on('S02_strA', 'guestM', s, (PX - 3.0, -0.9, 0), r, 'surprise'); st2 = char_on('S02_strB', 'guestW', s, (PX - 3.05, -0.3, 0), r, 'open_smile')
 faces(law2, [(82, 'neutral'), (110, 'stern'), (140, 'sigh')]); faces(au2, [(82, 'smug'), (128, 'shock')]); faces(ne2, [(82, 'smug_grin'), (132, 'stunned')])
 faces(st1, [(82, 'surprise'), (140, 'happy')]); faces(st2, [(82, 'open_smile'), (146, 'grin')])
@@ -353,7 +354,7 @@ ne7 = char_on('S07_nephew', 'nephew', s, (QX - 15.0, 1.6, 0.02), r, 'angry')
 f7 = walk_far(hel7, 646, 736, 'sprint', 1, 'determined')
 walk_far(ne7, 680, 776, 'jog', 1, 'angry')
 faces(hel7, [(736, 'smug'), (750, 'proud')]); look(hel7, 740, 'smug', -2)
-path(s, [(640, (QX - 11.5, -2.2, 1.0), (QX - 10.0, 2.0, 2.3)), (700, (QX - 5.5, -2.2, 1.0), (QX - 4.3, 2.0, 3.6)), (776, (QX - 1.2, -4.4, 1.5), (QX, 3.2, 3.0))])   # r4b (matrix row 4): low angle up, sky gradient above the facades; helper bigger   # object-follow on the run, crane up to the bank
+path(s, [(640, (QX - 11.5, -2.2, 1.0), (QX - 10.0, 2.0, 2.3)), (700, (QX - 5.5, -2.2, 1.0), (QX - 4.3, 2.0, 3.6)), (776, (QX - 1.2, -4.4, 1.5), (QX, 3.2, 3.0))])   # r4b (matrix row 4): low angle up, sky gradient above the facades; helper bigger   # object-follow on the run, crane up to the bank   # r20 (row 20): 700 key moved +0.3 m (0.8 lost the helper at the corner)
 light(s, T_SUNQ)
 # ---- S08 (770-904) talks room: lawyer, aunt, state man, helper around the table; the calendar flips 1897-1900 ----
 s = 'S08'; r = S(s)
@@ -375,18 +376,18 @@ for c__ in _sf.users_collection: c__.objects.link(_rg)
 _rg.parent = _sf.parent; _rg.matrix_parent_inverse = _sf.matrix_parent_inverse.copy(); _rg.material_slots[0].link = 'OBJECT'; _rg.material_slots[0].material = card_mat('aunt_h_rage', 'aunt_h_rage', emit=1.0, base=0.12, tint=False)   # r15: flat full-face red (lit 0.25 emission read half-shaded)
 au9['F']['rage'] = _rg; faces(au9, [(918, 'rage'), (980, 'angry_squint')])
 fxcard('S09_steam', 'fx_steam', (TX + 0.12, 1.45, 1.98), 920, 18, 0.42, C(s), grow=1.3, rise=0.18)   # r15: at the head, in the focus plane   # FX4 steam puffs over the rage face, inked, 18 f   # r4b H5/430 COMIC HUE SWAP: rage-red face 918-976 (58 f, 1.9 s), one per video
-for f_, z in ((900, 1.0), (914, 1.0), (918, 1.22), (924, 1.0), (982, 1.0)): kloc(MBAG, f_, (TX, 0.9, z))
+for f_, z in ((900, 1.0), (914, 1.0), (918, 1.22), (924, 1.0), (982, 1.0)): kloc(MBAG, f_, (TX - 0.3, 1.32, z))   # r20 (grip/prop log): the bag sits on the table right under the aunt's slam, not out in front
 vis(MBAG, [(900, 982)])
 path(s, [(900, (TX + 0.5, -1.4, 1.45), (TX, 1.2, 1.2)), (982, (TX + 0.3, -1.0, 1.4), (TX, 1.2, 1.15))])
 light(s, T_T)
 # ---- S10 (978-1088) the helper reads the will out, line by line: the scroll unrolls to the floor, the others nod off ----
 s = 'S10'; r = S(s)
-hel10 = char_on('S10_helper', 'helper', s, (TX + 0.6, -0.1, 0), r, 'determined', arms=('arm', 'arm'))
+hel10 = char_on('S10_helper', 'helper', s, (TX + 0.6, -0.1, 0), r, 'determined', arms=('arm', 'arm_will'))   # r20 (owner grip rule 441): he HOLDS the will; the scroll hangs from that hand
 law10 = char_on('S10_lawyer', 'lawyer', s, (TX + 0.55, 1.75, 0), r, 'neutral'); au10 = char_on('S10_aunt', 'aunt', s, (TX - 0.6, 1.8, 0), r, 'annoyed')   # r3: out of the helper's occlusion cone and off the left edge (headover/headedge)
 faces(hel10, [(978, 'determined'), (1020, 'smug'), (1060, 'proud')]); faces(law10, [(978, 'neutral'), (1010, 'sigh'), (1040, 'blink'), (1046, 'neutral')])
 faces(au10, [(978, 'annoyed'), (1030, 'frown'), (1060, 'sigh')])
-SCR = plane('S10_scroll', (TX + 0.95, -0.25, 0.9), 0.32, 1.28, card_mat('scroll', 'scroll', emit=0.3), coll=C(s), face='-Y'); SCR['noink'] = 1
-for f_, sz in ((978, 0.12), (1000, 0.4), (1030, 0.75), (1060, 1.0)): kscale(SCR, f_, (1, 1, sz)); kloc(SCR, f_, (TX + 0.95, -0.25, 1.4 - 0.64 * sz))
+SCR = plane('S10_scroll', (TX + 0.85, -0.22, 0.4), 0.30, 0.78, card_mat('scroll', 'scroll', emit=0.3), coll=C(s), face='-Y'); SCR['noink'] = 1
+for f_, sz in ((978, 0.12), (1000, 0.4), (1030, 0.75), (1060, 1.0)): kscale(SCR, f_, (1, 1, sz)); kloc(SCR, f_, (TX + 0.85, -0.22, 0.78 - 0.39 * sz))   # r20: top edge fixed at the will hand (root +0.25 m, z 0.78), unrolls down to the floor
 COMBOS += [(law10, 1036, 'dip_talk', 1, 'sigh'), (au10, 1004, 'cross_arms_huff', 1, 'annoyed')]
 path(s, [(978, (TX + 1.8, -2.4, 2.2), (TX + 0.6, 0.0, 1.2)), (1040, (TX + 1.6, -2.9, 2.1), (TX + 0.7, 0.0, 0.9)), (1088, (TX + 1.1, -3.1, 2.4), (TX + 0.2, 0.6, 1.1))])   # r3: higher (over-the-shoulder down angle) so the back row's faces clear the helper's head (headover)   # tilt down along the scroll
 light(s, T_T)
@@ -401,7 +402,8 @@ light(s, T_H)
 s = 'S12'; r = S(s)
 DYN2 = cyl('S12_dyn', (PED[4], 1.75, 1.88), 0.05, 0.36, flat('dynred', lin((196, 44, 40)), 0.6), v=16, coll=C(s)); vis(DYN2, [(1204, 1240)])
 fxcard('S12_puff', 'fx_pop', (PED[4], 1.35, 1.9), 1240, 12, 0.3, C(s), grow=2.2)   # r4c: on TOP of the pedestal (top z 1.70; r1-r4 had the stick and puff inside it)   # FX3 POP puff, inked, 12 f
-DOVE = fxcard('S12_dove', 'fx_dove', (PED[4], 1.5, 1.95), 1244, 50, 0.32, C(s), grow=1.0, rise=1.2, dx=0.6)
+DOVE = fxcard('S12_dove', 'fx_dove', (PED[4], 1.28, 1.95), 1242,   # r20 (row 22): IN FRONT of the puff so the stick->dove reads at 1244-1246
+                 50, 0.32, C(s), grow=1.0, rise=1.2, dx=0.6)
 path(s, [(1204, (PED[4] - 0.5, -0.5, 1.9), (PED[4], 1.8, 1.8)), (1240, (PED[4] - 0.3, -0.4, 1.9), (PED[4], 1.8, 1.85)), (1294, (PED[4] - 0.8, -0.6, 2.3), (PED[4] + 0.4, 1.8, 2.2))])
 light(s, T_H)
 # ---- S13 (1288-1400) parlour: the family gives in (sigh, shrug); then the crowned APPROVED stamp lands on the rules (macro) ----
@@ -421,7 +423,7 @@ g1 = char_on('S14_gW', 'guestW', s, (HX + 0.45, -0.7, 0), r, 'happy'); g2 = char
 faces(pr14, [(1394, 'proud'), (1460, 'smile')]); faces(la14, [(1394, 'stunned'), (1470, 'open_smile'), (1510, 'laugh')]); faces(hel14, [(1394, 'proud'), (1500, 'content'), (1540, 'sigh')])
 COMBOS += [(la14, 1470, 'victory_up', 1, 'laugh'), (g1, 1480, 'clap', 1, 'laugh'), (g2, 1486, 'clap', -1, 'happy'), (hel14, 1520, 'dip_talk', -1, 'content')]
 look(g1, 1394, 'happy', 2); look(g2, 1394, 'grin', 2)
-path(s, [(1394, (HX, -4.6, 4.2), (HX, 3.0, 3.6), 20), (1430, (HX + 0.8, -3.2, 2.6), (HX, 2.5, 2.0), 24), (1566, (HX + 1.3, -2.4, 2.1), (HX + 0.3, 2.2, 1.6))])   # crane down from the banner
+path(s, [(1394, (HX, -4.6, 4.2), (HX, 3.0, 3.6), 20), (1430, (HX + 1.2, -3.2, 2.6), (HX + 0.4, 2.5, 2.0), 24), (1566, (HX + 1.7, -2.4, 2.1), (HX + 0.7, 2.2, 1.6))])   # crane down from the banner
 light(s, T_H)
 # ---- S15 (1560-1668) REVEAL 1: the map table: dive from the STOCKHOLM pin along the dots to PARIS ----
 s = 'S15'; r = S(s)
@@ -621,10 +623,26 @@ for ch_ in ALL:
 SMEAR = sorted(set(SMEAR)); sc['smear_frames'] = json.dumps(SMEAR); json.dump(SMEAR, open('/root/cc/smear.json', 'w')); print('SMEAR ghosts on', len(SMEAR), 'frames', SMEAR[:12])
 # ---- r4 pale sticker rim (rule 433, Antigravity recipe 1.2): character matte -> dilate 3 px (2.25 px @1080) -> minus matte -> screen #f5f0e8 at 0.24 ----
 insts = [a_['inst'] for a_ in ALL]; npi = 0
+# r21 (row 7 contour by light, row 11 key rim): the ink-ring/rim translate is one direction per shot, but a character on the far side
+# of a central lamp has its key on the OTHER side. Those characters get pass_index 10 and a mirrored ring + rim.
+from bpy_extras.object_utils import world_to_camera_view as _w2c0
+_RK = {'S01': 'P', 'S02': 'P', 'S04': 'P', 'S06': 'P', 'S13': 'P', 'S03': 'O', 'S08': 'T', 'S09': 'T', 'S10': 'T', 'S11': 'H', 'S12': 'H', 'S14': 'H', 'S16': 'C', 'S15': 'M'}
+FLIPC = set()
+for a_ in ALL:
+    n_ = a_['shot']; s0_, s1_ = SH[n_]; sc.frame_set((s0_ + s1_) // 2); cm_ = bpy.data.objects['cam_' + n_]
+    tg_ = bpy.data.objects['tgt_' + n_].matrix_world.translation.copy(); hp_ = a_['root'].matrix_world.translation + Vector((0, 0, 1.3))
+    def _kp(at):
+        if n_ in ('S05', 'S07', 'S17'):
+            su_ = bpy.data.objects['sunQ' if n_ != 'S17' else 'sunX']; return at - (su_.matrix_world.to_quaternion() @ Vector((0, 0, -1))) * 50
+        k_ = bpy.data.objects.get(_RK.get(n_, 'P') + '_key'); return k_.matrix_world.translation if k_ else at + Vector((3, 0, 3))
+    def _left(at):
+        p1 = _w2c0(sc, cm_, _kp(at)); p0 = _w2c0(sc, cm_, at); return (p1.x < p0.x) if p1.z > 0 else (p1.x > p0.x)
+    if _left(tg_) != _left(hp_): FLIPC.add(a_['inst'])
+print('FLIPC', sorted(FLIPC))
 for c_ in bpy.data.collections:
     if not c_.name.startswith('CHR_'): continue
     for o_ in c_.all_objects:
-        if o_.type == 'MESH' and not o_.get('chr_shw') and any(o_.name.startswith(i_ + '_') or o_.name == i_ for i_ in insts): o_.pass_index = 9 if 'blegs' in o_.name else 7; npi += 1   # r19 (row 28): leg cards get no compositor ink ring (the 7+13 px shadow-side ring doubled the thin legs to 17-25 px)
+        if o_.type == 'MESH' and not o_.get('chr_shw') and any(o_.name.startswith(i_ + '_') or o_.name == i_ for i_ in insts): o_.pass_index = 9 if 'blegs' in o_.name else (10 if any(o_.name.startswith(i_ + '_') or o_.name == i_ for i_ in FLIPC) else 7); npi += 1   # r19 (row 28): leg cards get no compositor ink ring (the 7+13 px shadow-side ring doubled the thin legs to 17-25 px)
 bpy.context.view_layer.use_pass_object_index = True
 L.render_setup(100, 8)   # r15: was called AFTER the compositor and wiped it (no ink ring, cream wrap or key rim since r7)
 sc.use_nodes = True; nt_ = sc.node_tree; nt_.nodes.clear(); N_ = nt_.nodes.new; lk = nt_.links.new
@@ -647,22 +665,40 @@ lk(next(o_ for o_ in rl.outputs if o_.name in ('IndexOB', 'Object Index')), idm.
 # soften it 2 px and re-threshold before every dilate/translate, and soften the ring and wrap 1 px before they are mixed
 idb = N_('CompositorNodeBlur'); idb.filter_type = 'GAUSS'; idb.size_x = 3; idb.size_y = 3; lk(idm.outputs[0], idb.inputs['Image'])
 imr = N_('CompositorNodeMapRange'); imr.use_clamp = True; imr.inputs['From Min'].default_value = 0.35; imr.inputs['From Max'].default_value = 0.65; lk(idb.outputs[0], imr.inputs['Value'])
-lk(imr.outputs[0], dl1.inputs[0])
+# r20 (verifier rows 18/28: beaded arm chains): 2 px morphological opening of the matte before any dilate (Amsterdam fix)
+ope = N_('CompositorNodeDilateErode'); ope.mode = 'STEP'; ope.distance = -2; lk(imr.outputs[0], ope.inputs[0])
+opd = N_('CompositorNodeDilateErode'); opd.mode = 'STEP'; opd.distance = 2; lk(ope.outputs[0], opd.inputs[0])
+imo = N_('CompositorNodeMath'); imo.operation = 'MINIMUM'; lk(imr.outputs[0], imo.inputs[0]); lk(opd.outputs[0], imo.inputs[1])
+lk(imr.outputs[0], dl1.inputs[0])   # r20b: the STEP opening flickered between seeds (row 27 grain 0.83 %); back to the soft matte
+# r21: mirrored group (pass_index 10): same soft matte, ring translated the other way, then merged into the group-7 masks
+i10 = N_('CompositorNodeIDMask'); i10.index = 10; i10.use_antialiasing = True; lk(next(o_ for o_ in rl.outputs if o_.name in ('IndexOB', 'Object Index')), i10.inputs[0])
+i10b = N_('CompositorNodeBlur'); i10b.filter_type = 'GAUSS'; i10b.size_x = 3; i10b.size_y = 3; lk(i10.outputs[0], i10b.inputs['Image'])
+i10r = N_('CompositorNodeMapRange'); i10r.use_clamp = True; i10r.inputs['From Min'].default_value = 0.35; i10r.inputs['From Max'].default_value = 0.65; lk(i10b.outputs[0], i10r.inputs['Value'])
+d10 = N_('CompositorNodeDilateErode'); d10.name = 'ink_dil10'; d10.mode = 'DISTANCE'; d10.distance = 7; lk(i10r.outputs[0], d10.inputs[0])
+t10 = N_('CompositorNodeTranslate'); t10.name = 'ink_tr10'; t10.inputs['X'].default_value = -13; lk(d10.outputs[0], t10.inputs['Image'])
+m10 = N_('CompositorNodeMath'); m10.operation = 'MAXIMUM'; lk(d10.outputs[0], m10.inputs[0]); lk(t10.outputs[0], m10.inputs[1])
+
 lk(dl1.outputs[0], tr.inputs['Image']); lk(dl1.outputs[0], mxm.inputs[0]); lk(tr.outputs[0], mxm.inputs[1])
 id9 = N_('CompositorNodeIDMask'); id9.index = 9; id9.use_antialiasing = True; lk(next(o_ for o_ in rl.outputs if o_.name in ('IndexOB', 'Object Index')), id9.inputs[0])
 mall = N_('CompositorNodeMath'); mall.operation = 'MAXIMUM'; lk(imr.outputs[0], mall.inputs[0]); lk(id9.outputs[0], mall.inputs[1])   # r19: body + legs matte, so the ring never paints over a leg
-lk(mxm.outputs[0], ring.inputs[0]); lk(mall.outputs[0], ring.inputs[1])
+mxg = N_('CompositorNodeMath'); mxg.operation = 'MAXIMUM'; lk(mxm.outputs[0], mxg.inputs[0]); lk(m10.outputs[0], mxg.inputs[1])
+mallg = N_('CompositorNodeMath'); mallg.operation = 'MAXIMUM'; lk(mall.outputs[0], mallg.inputs[0]); lk(i10r.outputs[0], mallg.inputs[1])
+lk(mxg.outputs[0], ring.inputs[0]); lk(mallg.outputs[0], ring.inputs[1])
 rgb_ = N_('CompositorNodeBlur'); rgb_.filter_type = 'GAUSS'; rgb_.size_x = 1; rgb_.size_y = 1; lk(ring.outputs[0], rgb_.inputs['Image']); lk(rgb_.outputs[0], inkc.inputs[0]); lk(rl.outputs['Image'], inkc.inputs[1])
-mxa = N_('CompositorNodeMath'); mxa.operation = 'MAXIMUM'; lk(mxm.outputs[0], mxa.inputs[0]); lk(id9.outputs[0], mxa.inputs[1])
-lk(mxm.outputs[0], dl2.inputs[0]); lk(dl2.outputs[0], rsb.inputs[0]); lk(mxa.outputs[0], rsb.inputs[1]); rsbb = N_('CompositorNodeBlur'); rsbb.filter_type = 'GAUSS'; rsbb.size_x = 1; rsbb.size_y = 1; lk(rsb.outputs[0], rsbb.inputs['Image']); lk(rsbb.outputs[0], mu.inputs[0])
+mxa = N_('CompositorNodeMath'); mxa.operation = 'MAXIMUM'; lk(mxg.outputs[0], mxa.inputs[0]); lk(id9.outputs[0], mxa.inputs[1])
+lk(mxg.outputs[0], dl2.inputs[0]); lk(dl2.outputs[0], rsb.inputs[0]); lk(mxa.outputs[0], rsb.inputs[1]); rsbb = N_('CompositorNodeBlur'); rsbb.filter_type = 'GAUSS'; rsbb.size_x = 1; rsbb.size_y = 1; lk(rsb.outputs[0], rsbb.inputs['Image']); lk(rsbb.outputs[0], mu.inputs[0])
 lk(mu.outputs[0], mx.inputs[0]); lk(inkc.outputs[0], mx.inputs[1])
 # r10 (verifier row 11): 1-2 px warm key-side rim INSIDE the silhouette: matte minus the matte shifted toward the shadow side
-ktr = N_('CompositorNodeTranslate'); ktr.name = 'key_tr'; ktr.inputs['X'].default_value = 5
+ktr = N_('CompositorNodeTranslate'); ktr.name = 'key_tr'; ktr.inputs['X'].default_value = 8   # r20 (verifier row 11: no visible key-side rim): wider
 kedge = N_('CompositorNodeMath'); kedge.operation = 'SUBTRACT'; kedge.use_clamp = True
-kmu = N_('CompositorNodeMath'); kmu.operation = 'MULTIPLY'; kmu.inputs[1].default_value = 0.6
+kmu = N_('CompositorNodeMath'); kmu.operation = 'MULTIPLY'; kmu.inputs[1].default_value = 0.8
 kmx = N_('CompositorNodeMixRGB'); kmx.blend_type = 'SCREEN'; kmx.inputs[2].default_value = (1.0, 0.80, 0.55, 1.0)
 ker = N_('CompositorNodeDilateErode'); ker.name = 'key_er'; ker.mode = 'DISTANCE'; ker.distance = -6   # just inside the drawn ink line
-lk(imr.outputs[0], ker.inputs[0]); lk(ker.outputs[0], ktr.inputs['Image']); lk(ker.outputs[0], kedge.inputs[0]); lk(ktr.outputs[0], kedge.inputs[1]); lk(kedge.outputs[0], kmu.inputs[0])
+lk(imr.outputs[0], ker.inputs[0]); lk(ker.outputs[0], ktr.inputs['Image']); lk(ker.outputs[0], kedge.inputs[0]); lk(ktr.outputs[0], kedge.inputs[1]); 
+k10 = N_('CompositorNodeDilateErode'); k10.name = 'key_er10'; k10.mode = 'DISTANCE'; k10.distance = -6; lk(i10r.outputs[0], k10.inputs[0])
+kt10 = N_('CompositorNodeTranslate'); kt10.name = 'key_tr10'; kt10.inputs['X'].default_value = -8; lk(k10.outputs[0], kt10.inputs['Image'])
+ke10 = N_('CompositorNodeMath'); ke10.operation = 'SUBTRACT'; ke10.use_clamp = True; lk(k10.outputs[0], ke10.inputs[0]); lk(kt10.outputs[0], ke10.inputs[1])
+keg = N_('CompositorNodeMath'); keg.operation = 'MAXIMUM'; lk(kedge.outputs[0], keg.inputs[0]); lk(ke10.outputs[0], keg.inputs[1]); lk(keg.outputs[0], kmu.inputs[0])
 lk(kmu.outputs[0], kmx.inputs[0]); lk(mx.outputs[0], kmx.inputs[1])
 # r19 (row 16): the defocused fg occluder carried 12-spp DOF noise that the delivery unsharp turned into fine grain (blur measured 0.5-1 px):
 # soften it inside its own matte (pass_index 4), the London fix
@@ -672,7 +708,11 @@ id4 = N_('CompositorNodeIDMask'); id4.index = 4; id4.use_antialiasing = True; lk
 i4b = N_('CompositorNodeBlur'); i4b.filter_type = 'GAUSS'; i4b.size_x = 8; i4b.size_y = 8; lk(id4.outputs[0], i4b.inputs['Image'])
 fgb = N_('CompositorNodeBlur'); fgb.name = 'fg_soft'; fgb.filter_type = 'GAUSS'; fgb.size_x = 10; fgb.size_y = 10; lk(kmx.outputs[0], fgb.inputs['Image'])
 fgm = N_('CompositorNodeMixRGB'); fgm.blend_type = 'MIX'; lk(i4b.outputs[0], fgm.inputs[0]); lk(kmx.outputs[0], fgm.inputs[1]); lk(fgb.outputs[0], fgm.inputs[2])
-lk(fgm.outputs[0], co_.inputs['Image'])
+id6 = N_('CompositorNodeIDMask'); id6.index = 6; id6.use_antialiasing = True; lk(next(o_ for o_ in rl.outputs if o_.name in ('IndexOB', 'Object Index')), id6.inputs[0])
+fxd = N_('CompositorNodeDilateErode'); fxd.name = 'fx_dil'; fxd.mode = 'DISTANCE'; fxd.distance = 3; lk(id6.outputs[0], fxd.inputs[0])
+fxr = N_('CompositorNodeMath'); fxr.operation = 'SUBTRACT'; fxr.use_clamp = True; lk(fxd.outputs[0], fxr.inputs[0]); lk(id6.outputs[0], fxr.inputs[1])
+fxm = N_('CompositorNodeMixRGB'); fxm.blend_type = 'MIX'; fxm.inputs[2].default_value = (0.027, 0.011, 0.036, 1.0); lk(fxr.outputs[0], fxm.inputs[0]); lk(fgm.outputs[0], fxm.inputs[1])
+lk(fxm.outputs[0], co_.inputs['Image'])   # r20 (verifier row 17: steam/POP puffs had no dark border): 3 px plum border around every FX card
 fgo = N_('CompositorNodeOutputFile'); fgo.name = 'fg_mask_out'; fgo.base_path = '//fgmask/'; fgo.format.file_format = 'PNG'; fgo.format.color_mode = 'BW'
 fgo.file_slots[0].path = 'fg_'; lk(i4b.outputs[0], fgo.inputs[0])   # r19b (row 16): the occluder matte per frame, so the grade can keep its delivery sharpen + grain off the defocused hat
 from bpy_extras.object_utils import world_to_camera_view as _w2c
@@ -686,7 +726,7 @@ for n_, (a_, b_) in SH.items():
         k_ = bpy.data.objects.get(ROOMK.get(n_, 'P') + '_key'); kp_ = k_.matrix_world.translation if k_ else tg_ + Vector((3, 0, 3))
     p1 = _w2c(sc, cm_, kp_); p0 = _w2c(sc, cm_, tg_); left = (p1.x < p0.x) if p1.z > 0 else (p1.x > p0.x)
     INKSIDE[n_] = 1 if left else -1   # +1: key on the left, shadow side right
-sc['inkside'] = json.dumps(INKSIDE); sc['inkpx'] = json.dumps({'ink_dil': 7, 'ink_tr': 13, 'rim_dil': 4, 'key_tr': 5, 'key_er': -6})   # r7 (434f: lit read 1-3 px, needs 4-8; shadow 8-20); print('INKSIDE', INKSIDE)
+sc['inkside'] = json.dumps(INKSIDE); sc['inkpx'] = json.dumps({'ink_dil': 7, 'ink_tr': 13, 'rim_dil': 4, 'key_tr': 8, 'key_er': -6, 'fx_dil': 3, 'ink_dil10': 7, 'ink_tr10': 13, 'key_tr10': 8, 'key_er10': -6})   # r7 (434f: lit read 1-3 px, needs 4-8; shadow 8-20); print('INKSIDE', INKSIDE)
 # r16 (verifier row 22: no dove in S17 f1840): fly the callback dove across the camera's own view, 7 m out, upper third of the frame
 _d = bpy.data.objects['S17_dove']; _d.animation_data_clear(); sc.frame_set(1840); _cm = bpy.data.objects['cam_S17'].matrix_world
 _fw = (_cm.to_3x3() @ Vector((0, 0, -1))).normalized(); _rt = (_cm.to_3x3() @ Vector((1, 0, 0))).normalized(); _up = (_cm.to_3x3() @ Vector((0, 1, 0))).normalized()

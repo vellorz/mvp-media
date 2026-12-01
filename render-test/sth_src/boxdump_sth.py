@@ -66,12 +66,13 @@ for n,f in jobs:
         if not head: continue
         sr=skin_rect(head[0]); hb=card_rect(head[0],cam,(0,1),(0,1),sr) if sr else bbox(head,cam,800/1024);   # r10: the cream face disc only (hats and hair excluded)
         cb=bbox(objs,cam); bod=[o for o in objs if '_body' in o.name]
-        tb=card_rect(top[0],cam) if top else (card_rect(bod[0],cam,fy=(0.66,0.88)) if bod else None)   # r9: characters without split torso cards use the body card's upper band   # r5: full face plane (lookcheck takes its own centre), central 50%x60% torso (no hair/hat/arms in the patch)
+        tb=card_rect(top[0],cam,fy=(0.45,0.9)) if top else (card_rect(bod[0],cam,fy=(0.45,0.9),rect=(0.28,0.55,0.71,0.93)) if bod else None)   # r20d: upper chest (the lower half held belts and buttons, so the modal colour was ink)   # r20c: the body card shares the btop layout (torso u .28-.71, v .55-.93); its own opaque rect grew with stretched/posed arms   # r9: characters without split torso cards use the body card's upper band   # r5: full face plane (lookcheck takes its own centre), central 50%x60% torso (no hair/hat/arms in the patch)
         if not hb or not cb or hb[2]<=0 or hb[0]>=1 or hb[3]<=0 or hb[1]>=1: continue
         c=head[0].matrix_world.translation.copy(); kp=w2c(sc,cam,keypos(n,c)); hp=w2c(sc,cam,c)
         ks='left' if kp.x<hp.x else 'right'
         if kp.z<0: ks='right' if kp.x<hp.x else 'left'
         back=any('_d_back' in o.name for o in head)
+        if tb and (tb[2]-tb[0]<0.01 or tb[3]-tb[1]<0.01): tb=None   # r21: torso off frame (S04 nephew at the edge) is not measurable
         out.append(dict(back=back,name=ins.split('_')[1],head=hb,box=cb,torso=tb,key_side=ks,kind=ins.split('_')[1]))
     fg=[o for o in bpy.data.objects if o.name.startswith(n+'_fg_') and o.name.endswith('_hat')]   # r9: the blurred coat+hat only (base/stand reach into the sharp floor)
     if fg:   # r11 (row 16): the clamped on-screen occluder, inner 50 % only (its bbox edges reached the sharp room behind it)

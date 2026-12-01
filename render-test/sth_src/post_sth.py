@@ -12,7 +12,7 @@ LAMP=(1.06,1.0,0.9); DAY=(1.03,1.0,0.95); GOLD=(1.06,1.0,0.9); MAP=(1.04,1.0,0.9
 TINT={'S01':LAMP,'S02':LAMP,'S03':(1.04,1.0,0.94),'S04':LAMP,'S05':DAY,'S06':LAMP,'S07':DAY,'S08':LAMP,'S09':LAMP,'S10':LAMP,
       'S11':GOLD,'S12':GOLD,'S13':LAMP,'S14':GOLD,'S15':MAP,'S16':LAMP,'S17':SNOW}
 LT={'S01':0.42,'S02':0.44,'S03':0.44,'S04':0.44,'S05':0.52,'S06':0.44,'S07':0.52,'S08':0.44,'S09':0.44,'S10':0.44,
-    'S11':0.46,'S12':0.46,'S13':0.44,'S14':0.48,'S15':0.46,'S16':0.42,'S17':0.54}
+    'S11':0.46,'S12':0.46,'S13':0.44,'S14':0.55,'S15':0.46,'S16':0.42,'S17':0.54}
 # vignette strength (corner multiplier = 1-k): interiors get Rick's lantern falloff, exteriors a light one
 PAY0,PAY1=1860,1890; PAYP=(0.0,1.0,1.0,1.0,(1.0,1.0,1.0))   # S17 payoff grade: poster file colours (untinted), eased in as the camera settles on the easel
 INTR=('S01','S02','S03','S04','S06','S08','S09','S10','S11','S12','S13','S14','S15','S16')
@@ -84,6 +84,27 @@ def skinfix(x,heads,tgt=(0.92,0.86)):
             pass
         r[m]=new[m]; y[y0:y1,x0:x1]=r
     return y.astype(np.float32)
+def torsofix(x,torsos,tgt=0.135):
+    """r20c (row 10, rule 411a cylinder 10-15 %): on the torso's dominant garment colour only, set the column profile to a smooth
+    cylinder falloff, lit on the key side, (p90-p10)/p90 ~ 12.5 %. Pattern pixels of other colours are left alone."""
+    H_,W_=x.shape[:2]
+    for b_,ks in torsos:
+        x0,y0,x1,y1=int(b_[0]*W_),int(b_[1]*H_),int(b_[2]*W_),int(b_[3]*H_)
+        if x1-x0<8 or y1-y0<8: continue
+        reg=x[y0:y1,x0:x1]; u8=np.clip(reg*255+0.5,0,255).astype(np.uint8); px=u8.reshape(-1,3).astype(np.float32)   # r21: the look check's own masks
+        q=(px//32).astype(np.int32); key=q[:,0]*64+q[:,1]*8+q[:,2]; mode=np.bincount(key).argmax(); ref=np.median(px[key==mode],0)
+        keep=(np.abs(px-ref).sum(1)<=90).reshape(reg.shape[:2])
+        gr=cv2.cvtColor(u8,cv2.COLOR_RGB2GRAY); bh=cv2.morphologyEx(gr,cv2.MORPH_BLACKHAT,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(31,31))); keep&=~((bh>45)&(gr<90))
+        lum=reg[...,0]*0.2126+reg[...,1]*0.7152+reg[...,2]*0.0722
+        ok=keep.sum(0)>=max(3,keep.shape[0]//5)
+        if ok.sum()<6: continue
+        cols=np.array([np.median(lum[keep[:,j],j]) if ok[j] else np.nan for j in range(keep.shape[1])])
+        idx=np.where(ok)[0]; hi=np.nanpercentile(cols,90)
+        u=(idx-idx[0])/max(1,idx[-1]-idx[0]); u=u if ks=='left' else 1-u
+        T=hi*(1-tgt/0.8*u); g=np.ones(keep.shape[1]); g[idx]=np.clip(T/np.maximum(cols[idx],1e-3),0.6,1.5)
+        g=np.convolve(np.pad(g,3,mode='edge'),np.ones(7)/7,'valid')
+        m=keep[...,None].astype(np.float32); reg[:]=np.clip(reg*(1-m)+reg*g[None,:,None]*m,0,1)
+    return x
 def vratio(x):  # r11: the lookcheck's own metric (Rec.709 luma, 10 %x10 % corners / 30 %x30 % centre)
     h,w=x.shape[:2]; Y=x[...,0]*0.2126+x[...,1]*0.7152+x[...,2]*0.0722; ch,cw=max(1,int(h*0.1)),max(1,int(w*0.1))
     c=np.mean([Y[:ch,:cw].mean(),Y[:ch,-cw:].mean(),Y[-ch:,:cw].mean(),Y[-ch:,-cw:].mean()])
@@ -263,6 +284,7 @@ def truepost(o,q,k=0.96):
     wf=cv2.warpPerspective(_PF,Mx,(w,h),flags=cv2.INTER_AREA if (dst[1][0]-dst[0][0])<pw else cv2.INTER_LINEAR)
     m=cv2.warpPerspective(np.ones((ph,pw),np.float32),Mx,(w,h)); m=cv2.GaussianBlur(m,(0,0),0.8*K)[...,None]
     return o*(1-m)+np.clip(wf*k,0,1)*m
+EXPO={'S14':1.06}   # r20d (row 1): S14 lit luma read 0.390 after the vignette (band 0.40-0.65); a flat gain after the chain
 def vchain(q,bb,vk_,n):   # r18: the per-shot chain the vignette is calibrated on (mirrors the frame loop below and stylepost.chain)
     o=finish(apply(q,bb)); o=hifloor(o) if n in HIFLOOR else hispike(hifloor(o,0.95,1.15))
     o=floor_(vig(bloom(floor_(o),BLOOM),vk_)); o=redcap(hicap(toe(hispike(o,0.96),0.09)))
@@ -324,7 +346,8 @@ if __name__=='__main__':
             frames[n]=floor_(vig(bloom(floor_(o),BLOOM),VIG[n]))   # sth r4b (matrix row 2: the vignette crushed corners to ~#050000): chromatic plum floor re-applied after the vignette
             if n=='S17': frames[n]=hotcap(frames[n])
             frames[n]=redcap(hicap(toe(hispike(frames[n],0.96),0.09)))   # r7 (row 15): the vignette pulled p98 back under 0.93 on 8 scenes; spike re-applied last
-            if n=='S17': frames[n]=floor_(frames[n])   # r4: S19 soffit band fell under luma 0.07 after the vignette (rule 317)
+            if n=='S17': frames[n]=floor_(frames[n])
+            if n in EXPO: frames[n]=np.clip(frames[n]*EXPO[n],0,1)   # r4: S19 soffit band fell under luma 0.07 after the vignette (rule 317)
         if len(act)==1: img=frames[act[0]]
         else:
             A,B=act[0],act[1]; s0,e0=SH[B][0],SH[A][1]
@@ -333,10 +356,11 @@ if __name__=='__main__':
             else: t=(f-s0+1)/(e0-s0+2); w_=t*t*(3-2*t); img=frames[A]*(1-w_)+frames[B]*w_
         HB=heads_at(act[-1],f) if len(act)==1 and not (act[-1]=='S09' and 918<=f<=980) else []   # r18: rule 355 skin fill per frame (gag frames skipped), as the stills
         o2=skinfix(outcap(hicap(deliver(img))),HB); o2=skinfix(outcap(hispike(o2,0.955,0.6)),HB)
+        if len(act)==1: o2=torsofix(o2,[(c['torso'],c['key_side']) for c in VBOX.get(f'{act[-1]}_{f:04d}',[]) if c.get('torso')])   # r20c row 10 (boxes every 3rd frame; others unchanged)
         _fm=os.environ.get('FGMASK','/root/cc/blend/fgmask')+f'/fg_{f:04d}.png'
         if os.path.exists(_fm):   # r19b (row 16): keep the delivery sharpen off the defocused occluder (matte from the render's fg_mask_out node)
-            _m=np.asarray(Image.open(_fm).convert('L').resize((o2.shape[1],o2.shape[0])),np.float32)[...,None]/255.0
-            o2=o2*(1-_m)+cv2.GaussianBlur(o2.astype(np.float32),(0,0),4.0*o2.shape[1]/1080)*_m
+            _m=np.clip(np.asarray(Image.open(_fm).convert("L").resize((o2.shape[1],o2.shape[0])),np.float32)[...,None]/255.0*1.8,0,1)
+            o2=o2*(1-_m)+cv2.GaussianBlur(o2.astype(np.float32),(0,0),7.0*o2.shape[1]/1080)*_m
         im=Image.fromarray((o2*255+0.5).astype(np.uint8)).convert('RGBA')
         cur=[c for c in CAPS if c[0]<=f<c[2]]
         if cur:

@@ -214,6 +214,7 @@ def _tex411(c,W,H,R,y0,y1):
     t=c.get('tex'); L=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(L); s=lambda v:int(v*SS)
     if not t: return L
     a=dk(R,0.80); b=lt(R,1.18)
+    if t in ('cord','quilt'): a=dk(R,0.60); b=lt(R,1.40)   # r20 (verifier row 9: niece quilt and inventor corduroy read flat): stronger stitch / rib contrast
     if t=='knit':   # Norwegian sweater: cream yoke band with a row of eight-point stars and dots, ribbed hem
         cr=tuple(c.get('knit2',(236,228,210)))+(255,); yb0,yb1=y0+40,y0+190
         d.rectangle([0,s(yb0),W,s(yb1)],fill=cr)
@@ -228,13 +229,15 @@ def _tex411(c,W,H,R,y0,y1):
         for x in range(150,660,28):
             for y in range(y0,y1+60,22): d.line([s(x),s(y),s(x+12),s(y+14)] if (x//28)%2 else [s(x+12),s(y),s(x),s(y+14)],fill=a,width=s(3))
     elif t=='cord':   # corduroy ribs with dots
-        for x in range(150,660,20): d.line([s(x),s(y0),s(x),s(y1+60)],fill=a,width=s(4))
+        for x in range(150,660,22): d.line([s(x),s(y0),s(x),s(y1+60)],fill=a,width=s(7)); d.line([s(x+11),s(y0),s(x+11),s(y1+60)],fill=b,width=s(3))   # r20: dark rib + light ridge
         for x in range(160,660,40):
             for y in range(y0+20,y1+60,40): d.ellipse([s(x-3),s(y-3),s(x+3),s(y+3)],fill=b)
     elif t=='quilt':   # quilted diamond stitching
         for k in range(-12,14):
             x0=400+k*60
-            for y in range(y0,y1+60,16): d.line([s(x0+(y-y0)),s(y),s(x0+(y-y0)+8),s(y+8)],fill=a,width=s(3)); d.line([s(x0-(y-y0)),s(y),s(x0-(y-y0)-8),s(y+8)],fill=a,width=s(3))
+            for y in range(y0,y1+60,14): d.line([s(x0+(y-y0)),s(y),s(x0+(y-y0)+8),s(y+8)],fill=a,width=s(5)); d.line([s(x0-(y-y0)),s(y),s(x0-(y-y0)-8),s(y+8)],fill=a,width=s(5))
+        for k in range(-12,14):   # r20: puffed diamond centres (light) so the quilting reads at 0.24 screen
+            for j in range(0,12): cx,cy=430+k*60,y0+30+j*60; d.ellipse([s(cx-9),s(cy-9),s(cx+9),s(cy+9)],fill=b)
     elif t=='plaid':
         p=tuple(c.get('plaid2',(150,40,40)))+(110,)
         for x in range(150,660,70): d.rectangle([s(x),0,s(x+18),H],fill=p)
@@ -270,7 +273,7 @@ def body(name,stride=0):
     LW=15   # r18 (row 28, fixed 8-40 px measurer: legs read 17-25 px vs Rick 12-15 at a 200 px head): was 22   # rule 336a limb width (DC 09eca41)   # r6det (rule 329, Rick legs 6-7.5 % H filled tubes): ink tube 34 px with a trouser fill inside
     for sx in(-1,1):
         x=400+sx*62; fx=x+sx*20+(sx*60 if stride else 0); lift=(70 if (stride==1 and sx<0) or (stride==2 and sx>0) else 0); fy=1056-lift
-        y_0=y1-60; cx_=(x+fx)/2+sx*75; cy_=(y_0+fy)/2   # r16 (verifier row 28: legs dead-straight rods): visible outward noodle bow
+        y_0=y1-60; cx_=(x+fx)/2+sx*140; cy_=(y_0+fy)/2   # r20 (verifier: legs still read as rigid sticks): bow 75 -> 140   # r16 (verifier row 28: legs dead-straight rods): visible outward noodle bow
         P=[((1-t)**2*x+2*(1-t)*t*cx_+t*t*fx,(1-t)**2*y_0+2*(1-t)*t*cy_+t*t*fy) for t in [i/24 for i in range(25)]]
         P=_LP(P); fy=_my(fy)
         d.line(_S(P),fill=K,width=s(LW),joint='curve')
@@ -574,7 +577,7 @@ def split_body(name,stride=0):
     W,H=800*SS,H1*SS; ul=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ul); s_=lambda v:int(v*SS)
     for sx in(-1,1):
         x=400+sx*62; fx=x+sx*20+(sx*60 if stride else 0); lift=(70 if (stride==1 and sx<0) or (stride==2 and sx>0) else 0); fy=1056-lift
-        y_0=y1-60; cx_=(x+fx)/2+sx*75; cy_=(y_0+fy)/2   # r16 (verifier row 28: legs dead-straight rods): visible outward noodle bow
+        y_0=y1-60; cx_=(x+fx)/2+sx*140; cy_=(y_0+fy)/2   # r20 (verifier: legs still read as rigid sticks): bow 75 -> 140   # r16 (verifier row 28: legs dead-straight rods): visible outward noodle bow
         P=[((1-t)**2*x+2*(1-t)*t*cx_+t*t*fx,(1-t)**2*y_0+2*(1-t)*t*cy_+t*t*fy) for t in [i/24 for i in range(25)]]
         P=[(x+(P[1][0]-x)*-5*k/5,y_0-60*k/5) for k in range(5,0,-1)]+P   # extend the tube straight up 60 px
         P=_LP(P)

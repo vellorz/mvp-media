@@ -9,6 +9,7 @@ def setink(n):
         nd=NT.nodes.get(k)
         if nd is None: continue
         if k in ('ink_tr','key_tr'): nd.inputs['X'].default_value=INK.get(n,1)*v*PCT/100
+        elif k in ('ink_tr10','key_tr10'): nd.inputs['X'].default_value=-INK.get(n,1)*v*PCT/100   # r21 mirrored group
         else: nd.distance=(1 if v>0 else -1)*max(1,int(round(abs(v)*PCT/100)))
 jobs=[]
 if len(a)>2: jobs=[(x.split(':')[0],int(x.split(':')[1])) for x in a[2].split(',')]

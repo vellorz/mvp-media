@@ -3,8 +3,10 @@
 import bpy, sys, json
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
-a=sys.argv[sys.argv.index('--')+1:]; OUT=a[0]; jobs=[(x.split(':')[0],int(x.split(':')[1])) for x in a[1].split(',')]
+a=sys.argv[sys.argv.index('--')+1:]; OUT=a[0]; jobs=[] if a[1].startswith('ALL') else [(x.split(':')[0],int(x.split(':')[1])) for x in a[1].split(',')]
 sc=bpy.context.scene; dg=bpy.context.evaluated_depsgraph_get()
+if a[1].startswith('ALL'):   # r18: ALL3 = every 3rd frame of every shot (video skinfix boxes -> /root/cc/boxes_video.json)
+    st_=int(a[1][3:] or 3); jobs=[(n_,f_) for n_,(s_,e_) in json.loads(sc['shots']).items() for f_ in range(s_,e_+1,st_)]
 def bbox(objs, cam, shrink=1.0, shy=None):
     shy=shrink if shy is None else shy
     xs=[];ys=[]
@@ -76,7 +78,7 @@ for n,f in jobs:
         # r18 (row 16): project the hat's real vertices (its bound_box corners straddle the camera plane and the box landed on the sharp table)
         _p=[w2c(sc,cam,o_.matrix_world@v.co) for o_ in fg for v in o_.data.vertices]; _p=[(min(1,max(0,q.x)),min(1,max(0,1-q.y))) for q in _p if q.z>0]
         b_=[min(q[0] for q in _p),min(q[1] for q in _p),max(q[0] for q in _p),max(q[1] for q in _p)]
-        cx_,cy_=(b_[0]+b_[2])/2,(b_[1]+b_[3])/2; hw_,hh_=(b_[2]-b_[0])/4,(b_[3]-b_[1])/4
+        cx_,cy_=(b_[0]+b_[2])/2,(b_[1]+b_[3])/2; hw_,hh_=(b_[2]-b_[0])*0.35,(b_[3]-b_[1])*0.35   # r19: 70 % of the true hat box
         res[f'{n}_{f:04d}_fg']=[round(cx_-hw_,4),round(cy_-hh_,4),round(cx_+hw_,4),round(cy_+hh_,4)]
     res[f'{n}_{f:04d}']=out; print('BOX',n,f,[(o['name'],o['head']) for o in out],flush=True)
 json.dump(res,open(OUT,'w'),indent=1)

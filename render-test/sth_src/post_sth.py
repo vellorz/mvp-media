@@ -263,6 +263,17 @@ def truepost(o,q,k=0.96):
     wf=cv2.warpPerspective(_PF,Mx,(w,h),flags=cv2.INTER_AREA if (dst[1][0]-dst[0][0])<pw else cv2.INTER_LINEAR)
     m=cv2.warpPerspective(np.ones((ph,pw),np.float32),Mx,(w,h)); m=cv2.GaussianBlur(m,(0,0),0.8*K)[...,None]
     return o*(1-m)+np.clip(wf*k,0,1)*m
+def vchain(q,bb,vk_,n):   # r18: the per-shot chain the vignette is calibrated on (mirrors the frame loop below and stylepost.chain)
+    o=finish(apply(q,bb)); o=hifloor(o) if n in HIFLOOR else hispike(hifloor(o,0.95,1.15))
+    o=floor_(vig(bloom(floor_(o),BLOOM),vk_)); o=redcap(hicap(toe(hispike(o,0.96),0.09)))
+    if n=='S17': o=floor_(hotcap(o))
+    return o
+VBOX=json.load(open('/root/cc/boxes_video.json')) if os.path.exists('/root/cc/boxes_video.json') else {}   # r18: head boxes every 3rd frame (boxdump_sth.py) for the per-frame skinfix
+def heads_at(n,f):
+    for d_ in (0,1,-1,2,-2,3,-3):
+        k_=f'{n}_{f+d_:04d}'
+        if k_ in VBOX: return [c['head'] for c in VBOX[k_] if not c.get('back')]
+    return []
 if __name__=='__main__':
     # grade params per shot from 5 sampled frames
     P={}; rep={}
@@ -274,9 +285,9 @@ if __name__=='__main__':
             if i in idx: smp.append(fr[::8,::8])
         b=solve(smp,TINT[n],LT[n],VIG[n])
         if True:   # r5 (matrix row 5): every shot calibrated, interiors pool 0.38, exteriors daylight 0.80
-            lo_,hi_=0.0,0.98; VT=0.38 if n in INTR else 0.83
+            lo_,hi_=(0.0 if n in INTR else -0.15),0.98; VT=(0.37 if n=='S14' else 0.36) if n in INTR else 0.80   # r18: same targets as the r11+ stills
             for _ in range(14):
-                k=(lo_+hi_)/2; r=np.mean([vratio(vig(apply(q,b[1]),k)) for q in smp])
+                k=(lo_+hi_)/2; r=np.mean([vratio(vchain(q,b[1],k,n)) for q in smp])   # r18: bisect on the WHOLE chain (stylepost r11), not apply+vig
                 if r>VT: lo_=k
                 else: hi_=k
             VIG[n]=round((lo_+hi_)/2,3); b=solve(smp,TINT[n],LT[n],VIG[n])
@@ -320,7 +331,13 @@ if __name__=='__main__':
             if e0==s0: img=frames[B]   # bcn: a one-frame overlap is a HARD CUT (172, 300, 420, 540, 656, 815, 985, 1125, 1268, 1330, 1500), not a 50 % mix frame
             elif (A,B)==TEAR: img=tear(frames[A],frames[B],(f-s0+1)/(e0-s0+2))
             else: t=(f-s0+1)/(e0-s0+2); w_=t*t*(3-2*t); img=frames[A]*(1-w_)+frames[B]*w_
-        im=Image.fromarray((outcap(hicap(deliver(img)))*255+0.5).astype(np.uint8)).convert('RGBA')
+        HB=heads_at(act[-1],f) if len(act)==1 and not (act[-1]=='S09' and 918<=f<=980) else []   # r18: rule 355 skin fill per frame (gag frames skipped), as the stills
+        o2=skinfix(outcap(hicap(deliver(img))),HB); o2=skinfix(outcap(hispike(o2,0.955,0.6)),HB)
+        _fm=os.environ.get('FGMASK','/root/cc/blend/fgmask')+f'/fg_{f:04d}.png'
+        if os.path.exists(_fm):   # r19b (row 16): keep the delivery sharpen off the defocused occluder (matte from the render's fg_mask_out node)
+            _m=np.asarray(Image.open(_fm).convert('L').resize((o2.shape[1],o2.shape[0])),np.float32)[...,None]/255.0
+            o2=o2*(1-_m)+cv2.GaussianBlur(o2.astype(np.float32),(0,0),4.0*o2.shape[1]/1080)*_m
+        im=Image.fromarray((o2*255+0.5).astype(np.uint8)).convert('RGBA')
         cur=[c for c in CAPS if c[0]<=f<c[2]]
         if cur:
             sb=plate_bright(img)

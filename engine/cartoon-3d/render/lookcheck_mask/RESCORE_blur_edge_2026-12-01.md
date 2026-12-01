@@ -45,3 +45,66 @@ USE: the fg_box must hold the occluder's own edges and NOT in-focus content seen
 win the median (Lyon's old strip beside the doubter read 0 px because his ink and the bricks were in it). On a textured occluder the
 reading runs low above ~10 px (true 14 -> 10). Lyon's DOF-dithered ID mask covered the whole OTS card, so the mask option did not help
 there; Lyon uses a box inside the OOF head (hat / face / band lines): f/2.8 reads 4-5.5 px there.
+
+## Update (Dec 1, later): profile-width method replaces the re-blur ratio
+
+Amsterdam's real graded DOF frames read 1.5-2 px with f312797 at f/2.8 and f/6 alike (the eye sees ~10-15 px soft edges at f/2.8).
+Cause: Cycles' disc bokeh plus the grade's 0.8 px unsharp steepen the gradient peak, which is all the ratio method sees.
+New edge_sigma: at the top 3 % gradient maxima, sample the luma (pre-smoothed 1.5 px) along the gradient, walk the monotone
+ramp (tolerance = 2x measured noise, so grain can't stop it), cut it where the slope falls under 5 % of the edge's peak (so a
+second edge nearby can't lengthen it), take the 10-90 % rise; sigma = sqrt((width/2.563)^2 - 1.5^2). Band unchanged (6-14).
+
+Real frames (books mask, dilate 9 as in blur_sigma):
+
+| frame | f312797 | new |
+|---|---|---|
+| Amsterdam S06 f/2.8 | 1.5 | 5.0 (book interior only: 7.5) |
+| Amsterdam S06 f/6 | 2.0 | 3.0 (interior 3.4) |
+| Lyon r14 S06b f/2.8, OOF head box | 5.5 | 4.0 |
+
+Amsterdam f/2.8: the book silhouette reads sharper than the cover's own print (5.0 with the outline vs 7.5 inside); an ink line
+drawn on the out-of-focus occluder after DOF would do that. f/6 correctly stays under the band.
+
+Synthetic (1080 wide), gaussian and disc blur, 0 / 0.9 / 2 % grain, raw / after a 0.8 px unsharp:
+
+| blur | true | reads (all six cases) |
+|---|---|---|
+| gaussian | 2 / 6 / 10 / 14 | 1.7-2.0 / 5.8 / 9.6 / 13.1-13.5 |
+| disc (equiv. sigma) | 2.3 / 6.2 / 10.9 / 14.8 | 2.0 / 6.2 / 10.6-10.8 / 14.7-15.1 |
+
+Limit: structures closer than ~3 sigma merge into one ramp (the synthetic cover with a line 30 px inside its edge reads 12.5
+at a true 10); real occluders with dense print can read high by that much.
+
+Full old/new synthetic table (flat cover and textured patch): see below.
+
+| occluder | true sigma | grain | old | new |
+|---|---|---|---|---|
+| flat book cover | 2 | 0.0 % | 2.0 | 2.0 |
+| flat book cover | 2 | 0.9 % | 2.0 | 2.0 |
+| flat book cover | 4 | 0.0 % | 4.0 | 4.0 |
+| flat book cover | 4 | 0.9 % | 4.0 | 4.0 |
+| flat book cover | 6 | 0.0 % | 6.0 | 6.0 |
+| flat book cover | 6 | 0.9 % | 5.5 | 6.0 |
+| flat book cover | 8 | 0.0 % | 8.0 | 8.0 |
+| flat book cover | 8 | 0.9 % | 8.0 | 8.0 |
+| flat book cover | 10 | 0.0 % | 10.0 | 12.5 |
+| flat book cover | 10 | 0.9 % | 10.0 | 12.5 |
+| flat book cover | 12 | 0.0 % | 12.5 | 13.0 |
+| flat book cover | 12 | 0.9 % | 12.0 | 14.0 |
+| flat book cover | 14 | 0.0 % | 14.5 | 16.0 |
+| flat book cover | 14 | 0.9 % | 14.0 | 15.0 |
+| textured set patch | 2 | 0.0 % | 0.0 | 1.5 |
+| textured set patch | 2 | 0.9 % | 0.0 | 1.5 |
+| textured set patch | 4 | 0.0 % | 3.0 | 3.5 |
+| textured set patch | 4 | 0.9 % | 3.0 | 3.5 |
+| textured set patch | 6 | 0.0 % | 5.5 | 5.5 |
+| textured set patch | 6 | 0.9 % | 5.5 | 5.5 |
+| textured set patch | 8 | 0.0 % | 7.0 | 7.5 |
+| textured set patch | 8 | 0.9 % | 7.0 | 7.5 |
+| textured set patch | 10 | 0.0 % | 8.0 | 8.5 |
+| textured set patch | 10 | 0.9 % | 8.0 | 9.0 |
+| textured set patch | 12 | 0.0 % | 9.0 | 9.5 |
+| textured set patch | 12 | 0.9 % | 9.0 | 10.0 |
+| textured set patch | 14 | 0.0 % | 10.0 | 11.0 |
+| textured set patch | 14 | 0.9 % | 10.0 | 11.0 |
+Lyon r14 S06b (f/2.8): old 0.0 new 0.5

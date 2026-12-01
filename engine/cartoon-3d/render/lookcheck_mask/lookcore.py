@@ -214,27 +214,43 @@ def head_flat(a, box):
 def p_hi(a, q=98): return float(np.percentile(luma(a), q))
 
 # ---------- row 16: foreground blur sigma ----------
-def _edge_sigma0(g, pre, sr, sel=None):
-    def gm(x): return np.hypot(cv2.Sobel(x, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(x, cv2.CV_32F, 0, 1, ksize=3))
-    g1 = gm(g); g2 = gm(cv2.GaussianBlur(g, (0, 0), sr))
-    if sel is not None and sel.sum() > 50: g1s = g1[sel]
-    else: g1s = g1; sel = None
-    mx = cv2.dilate(g1, np.ones((3, 3), np.uint8)); cand = (g1 >= mx) & (g1 > max(np.quantile(g1s, 0.97), 0.35 * np.quantile(g1s, 0.999), 4.0))
-    if sel is not None: cand &= sel
-    if cand.sum() < 8: return None
-    R = g1[cand] / np.maximum(g2[cand], 1e-3); R = R[R > 1.0005]
-    if R.size < 8: return 30.0
-    se = sr / np.sqrt(R ** 2 - 1); return float(np.median(np.sqrt(np.maximum(se ** 2 - pre ** 2 - 1.0, 0))))
-
-def edge_sigma(img, pre=2.5, sel=None):
-    """Dec 1 (Lyon, for Amsterdam S06): defocus sigma of the occluder's OWN edges, by the re-blur gradient ratio (Zhuo & Sim 2011):
-    a step blurred by s, re-blurred by r, keeps |grad| ratio R = sqrt(s^2 + r^2) / s at the edge, so s = r / sqrt(R^2 - 1). Needs no
-    in-focus reference, so a flat book cover and an ink-lined head read the same blur. Grain: 2.5 px pre-filter (subtracted)."""
-    g = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32); p = pre * img.shape[1] / max(img.shape[1], 1)
-    g = cv2.GaussianBlur(g, (0, 0), pre)
-    e = _edge_sigma0(g, pre, 4.0, sel)
-    if e is None or e < 6: return e
-    return _edge_sigma0(g, pre, min(e * 1.2, 16.0), sel)   # second pass re-blurs near the edge's own width
+def edge_sigma(img, pre=1.5, sel=None):
+    """Dec 1 (Lyon, for Amsterdam S06): defocus of the occluder's OWN edges, read straight off the edge profiles. At the strongest
+    gradient maxima (top 3 % of the box, or of `sel`), sample the pre-smoothed luma (gaussian `pre` px) along the gradient (+-40 px),
+    walk the monotone ramp through the edge (cut where its slope falls under 5 % of the peak, so two nearby edges don't merge),
+    then take its 10-90 % rise; sigma = sqrt((median width / 2.563)^2 - pre^2) (2.563 = a
+    gaussian step's 10-90 % width per sigma). The walk tolerance is 2x the measured noise of the smoothed luma, so grain can't stop
+    the ramp early. History: the re-blur gradient ratio (f312797) read 1-3.5 px on Amsterdam's real f/2.8 renders (Cycles' disc
+    bokeh plus the grade's unsharp steepen the gradient peak); an unsmoothed walk stopped on grain. Synthetic check: gaussian and
+    disc blurs 2-14 px read within 0.5 px, with 0-2 % grain and a 0.8 px unsharp."""
+    from scipy.ndimage import map_coordinates
+    g = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32); gs = cv2.GaussianBlur(g, (0, 0), pre)
+    gx = cv2.Sobel(gs, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(gs, cv2.CV_32F, 0, 1, ksize=3); gm = np.hypot(gx, gy)
+    region = sel if (sel is not None and sel.sum() > 50) else np.ones(gm.shape, bool)
+    lap = cv2.Laplacian(gs, cv2.CV_32F); flat = region & (gm < np.quantile(gm[region], 0.5))
+    nz = 1.4826 * float(np.median(np.abs(lap[flat]))) if flat.sum() > 50 else 0.25
+    tol = max(0.5, 2.0 * nz)
+    mx = cv2.dilate(gm, np.ones((5, 5), np.uint8)); cand = (gm >= mx) & region & (gm > max(np.quantile(gm[region], 0.97), 4.0))
+    ys, xs = np.where(cand)
+    if len(ys) < 8: return None
+    if len(ys) > 1500: k = np.random.default_rng(0).choice(len(ys), 1500, replace=False); ys, xs = ys[k], xs[k]
+    t = np.arange(-40, 40.5, 0.5); c = len(t) // 2; out = []
+    for y, x in zip(ys, xs):
+        dx, dy = gx[y, x] / gm[y, x], gy[y, x] / gm[y, x]
+        p = map_coordinates(gs, [y + dy * t, x + dx * t], order=1, mode='nearest')
+        lo = hi = c
+        while lo > 0 and p[lo - 1] <= p[lo] + tol: lo -= 1
+        while hi < len(p) - 1 and p[hi + 1] >= p[hi] - tol: hi += 1
+        d = np.gradient(p); dc = d[c]; l2 = h2 = c   # one edge only: stop where the slope drops under 5 % of this edge's peak slope,
+        while l2 > lo and d[l2 - 1] >= 0.05 * dc: l2 -= 1   # so a second edge of the same sign a few sigma away can't lengthen the ramp
+        while h2 < hi and d[h2 + 1] >= 0.05 * dc: h2 += 1
+        lo, hi = max(lo, l2 - 2), min(hi, h2 + 2)
+        seg = p[lo:hi + 1]; tt = t[lo:hi + 1]; a_, b_ = seg.min(), seg.max()
+        if b_ - a_ < 20: continue
+        w = tt[np.argmax(seg >= a_ + 0.9 * (b_ - a_))] - tt[np.argmax(seg >= a_ + 0.1 * (b_ - a_))]
+        out.append(np.sqrt(max((w / 2.563) ** 2 - pre * pre, 0.0)))
+    if len(out) < 8: return None
+    return float(np.median(out))
 
 def blur_sigma(a, fg_box, focus_box, pre=None, fgmask=None):
     """row 16: occluder blur sigma (px @1080). Dec 1: edge-based (edge_sigma) on the occluder box; the old Laplacian match against the

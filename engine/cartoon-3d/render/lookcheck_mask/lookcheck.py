@@ -19,7 +19,7 @@ and the 426 lines), LOOKCHECK.json, STYLE_FRAMES.md + sheet/row_XX.jpg (our fram
 value) + sheet/STYLE_SHEET.jpg (all rows on one page).
 
 Status words: PASS, FAIL (blocks), PENDING (a verifier answer or a probe result is missing: blocks like a FAIL),
-NA-STAGE (needs the video; stills stage only). Zero FAIL and zero PENDING to hand off (matrix footer).
+NA-STAGE (needs the video; stills stage only); NOT_MEASURABLE (the tool cannot measure it in that shot, e.g. legs hidden or out of frame: never counted as a pass, the verifier judges it by eye). Zero FAIL and zero PENDING to hand off (matrix footer).
 Evidence tier printed next to every number: [M2] two measurers, [M1] one measurer (Antigravity), [INF] inferred band,
 [CAL] Claude's measurer calibrated against Antigravity's per-video table (CALIBRATION.json).
 2026-11-30, first coded by the Lyon builder thread for London, Stockholm, Amsterdam and every later build."""
@@ -89,7 +89,7 @@ class Row:
         tok = text.split(' ')[0]
         if status != 'PASS' and tok in SCENE_IDS and not getattr(self, '_locked', False):
             object.__setattr__(self, 'scene', tok); object.__setattr__(self, '_locked', True)
-        order = ['PASS', 'NA-STAGE', 'PENDING', 'FAIL']
+        order = ['PASS', 'NA-STAGE', 'NOT_MEASURABLE', 'PENDING', 'FAIL']   # NOT_MEASURABLE (coordinator Dec 1): never counts toward the pass tally; the verifier eyeballs it
         if order.index(status) > order.index(self.status): self.status = status
     def value(self):
         bad = [l for l in self.lines if not l.startswith('PASS')]
@@ -509,13 +509,27 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
         if s['id'] not in rep or s.get('shot') not in ('medium', 'close', 'ots'): continue
         for c in s.get('char_boxes', []):
             if not c.get('hero'): continue
-            if c['box'][3] >= 0.97: r.add('PASS', f"{s['id']} {c.get('name','char')}: legs leave the frame (box bottom {c['box'][3]:.2f}), width not measurable here"); continue
+            if c['box'][3] >= 0.97: r.add('NOT_MEASURABLE', f"{s['id']} {c.get('name','char')}: legs leave the frame (box bottom {c['box'][3]:.2f}), width not measurable here: verifier judges leg width in this shot"); continue
             _lm = lc.cmask(s['id'], c.get('mask_id'))
             if _lm is not None and c.get('torso'):
                 _ty = int(c['torso'][3] * _lm.shape[0]) + 6; _fy = int(s['fg_box'][1] * _lm.shape[0]) if s.get('fg_box') else _lm.shape[0]; _vis = int(_lm[_ty:max(_ty, _fy)].sum())   # London Dec 1: legs inside the blurred foreground band are hidden by the occluder
-                if _vis < 400: r.add('PASS', f"{s['id']} {c.get('name','char')}: legs not visible (mask: {_vis} character px below the torso; behind the counter / foreground / frame edge), width not measurable here"); continue
+                # Dec 1 (Lyon, for Amsterdam S02/S06/S17b): hanging arms + a leg sliver under a desk panel passed the 400 px test.
+                # Legs count as visible only where limb-card pixels fill the LOWER leg band (from 40 % of a torso height below the
+                # torso box down) with >= 400 px AND reach >= 0.8 torso heights below the torso box (arms end near the hem).
+                _th = max(int((c['torso'][3] - c['torso'][1]) * _lm.shape[0]), 8); _lb = _ty + int(0.4 * _th)
+                # rigs differ: London/Amsterdam legs are limb cards (part 0); Lyon's standing legs are drawn on the body card (part 1).
+                # So the band test reads the WHOLE character below the torso box; hanging arms end near the hem and fail the reach.
+                _rows = np.where(_lm[_ty:].any(1))[0]
+                _reach = int(_rows.max()) if len(_rows) else 0; _low = int(_lm[_lb:].sum())
+                if _vis >= 400 and (_low < 400 or _reach < 0.8 * _th):
+                    r.add('NOT_MEASURABLE', f"{s['id']} {c.get('name','char')}: legs not visible (mask: {_low} limb px in the lower leg band, reach {_reach} px vs torso {_th} px; arms or a sliver above a desk / furniture), width not measurable here: verifier judges leg width in this shot"); continue
+                if _vis < 400: r.add('NOT_MEASURABLE', f"{s['id']} {c.get('name','char')}: legs not visible (mask: {_vis} character px below the torso; behind the counter / foreground / frame edge), width not measurable here: verifier judges leg width in this shot"); continue
             _fr = s.get('still_frame'); _cx = [k['box'] for k in shot.get('captions', []) if _fr is not None and k.get('start', -1) <= _fr <= k.get('end', -1) + 30]
-            wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'), _cx, lc.cmask(s['id'], c.get('mask_id'), 0))
+            _l0 = lc.cmask(s['id'], c.get('mask_id'), 0); _lw = _l0
+            if _l0 is not None and c.get('torso'):   # legs on the body card (no limb-card pixels in the leg band): read the whole character there
+                _tb = int(c['torso'][3] * _l0.shape[0]) + 6; _tb += int(0.4 * max(int((c['torso'][3] - c['torso'][1]) * _l0.shape[0]), 8))
+                if int(_l0[_tb:].sum()) < 400: _lw = lc.cmask(s['id'], c.get('mask_id'))
+            wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'), _cx, _lw)
             if wv is None: r.add('FAIL', f"{s['id']} {c.get('name','char')}: no leg strokes found below the torso box"); continue
             hb = next((h['box'] for h in s.get('head_boxes', []) if h.get('name') == c.get('name')), None)
             # 438's 12-15 px is Rick's width at his medium framing (head disc ~200 px @1080 = 6-7.5 % of head width, rule 331's ratio).
@@ -638,7 +652,7 @@ def rick_img(idx_dir, x):
 
 def make_sheet(R, rep, shot, args, out):
     os.makedirs(os.path.join(out, 'sheet'), exist_ok=True); tiles = []; md = []
-    col = {'PASS': (40, 160, 70), 'FAIL': (200, 40, 40), 'PENDING': (210, 140, 0), 'NA-STAGE': (110, 110, 110)}
+    col = {'PASS': (40, 160, 70), 'FAIL': (200, 40, 40), 'PENDING': (210, 140, 0), 'NA-STAGE': (110, 110, 110), 'NOT_MEASURABLE': (120, 90, 170)}
     sc = {s['id']: s for s in shot['scenes']}
     for n in range(1, 28):
         r = R[n]; sid = r.scene if r.scene in rep else (next(iter(rep)) if rep else None)

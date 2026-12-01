@@ -205,12 +205,18 @@ def head_flat(a, box):
 def p_hi(a, q=98): return float(np.percentile(luma(a), q))
 
 # ---------- row 16: foreground blur sigma ----------
-def blur_sigma(a, fg_box, focus_box):
-    """sigma (px @1080) that, applied to the in-focus box, gives the occluder box's Laplacian variance."""
+def blur_sigma(a, fg_box, focus_box, pre=None):
+    """sigma (px @1080) that, applied to the in-focus box, gives the occluder box's Laplacian variance.
+    Dec 1 (Lyon, for Amsterdam): row 27's required film grain (~0.9 % luma) keeps the Laplacian variance of a defocused occluder
+    near the grain's own (~5), so the search stopped near 3 px whatever the real blur. Both boxes are first low-passed with the SAME
+    gaussian (pre, default 3.5 px @1080): blur(blur(focus, pre), s) vs blur(occluder, pre) still matches at s = the occluder's own
+    sigma (gaussians compose), while per-pixel grain drops ~5x. Pass bands unchanged."""
     def lv(img):
         f = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY).astype(np.float32); return cv2.Laplacian(f, cv2.CV_32F).var()
+    p = (3.5 if pre is None else pre) * a.shape[1] / 1080.0
     x0, y0, x1, y1 = box_px(fg_box); fg = a[y0:y1, x0:x1]
     x0, y0, x1, y1 = box_px(focus_box); fo = a[y0:y1, x0:x1]
+    if p > 0: fg = cv2.GaussianBlur(fg, (0, 0), p); fo = cv2.GaussianBlur(fo, (0, 0), p)
     t = lv(fg); best = 0.0
     for s in np.arange(0.5, 30.5, 0.5):
         if lv(cv2.GaussianBlur(fo, (0, 0), s)) <= t: best = float(s); break
@@ -470,8 +476,17 @@ def contour_mask(a, S, head_torso, side):
         _lw = S[r, max(x - 6, 0):x + 7] & ~head_torso[r, max(x - 6, 0):x + 7]
         if _lw.any(): continue
         st = 1 if side == 'left' else -1; w = 0; xi = x
-        while 0 <= xi < W_ and S[r, xi] and ink[r, xi] and w < 60: w += 1; xi += st
+        # Dec 1 (Lyon): the mask's outermost pixel is often the anti-aliased card edge or the row 11 key rim (1-2 px, lit, by rule
+        # OUTSIDE the ink): skip up to 3 non-ink silhouette pixels inward before counting, else the outline reads 0 px
+        k_ = 0
+        while k_ < 3 and 0 <= xi < W_ and S[r, xi] and not ink[r, xi]: xi += st; k_ += 1
+        if not (0 <= xi < W_) or not ink[r, xi]: xi = x
+        # Dec 1 (Lyon): at night or on dark garments everything inside is luma < 0.2; the outline is ONE flat ink colour, so the run
+        # also stops where the colour leaves the outline's own (sum-abs RGB > 60 from the first ink pixel): a dark coat is not ink
+        c0_ = a[r, xi].astype(np.int32) if 0 <= xi < W_ else None
+        def _same(px): return c0_ is None or int(np.abs(a[r, px].astype(np.int32) - c0_).sum()) <= 60
+        while 0 <= xi < W_ and S[r, xi] and ink[r, xi] and _same(xi) and w < 60: w += 1; xi += st
         xo = x - st; o = 0
-        while 0 <= xo < W_ and ink[r, xo] and not S[r, xo] and o < 40: o += 1; xo -= st
+        while 0 <= xo < W_ and ink[r, xo] and not S[r, xo] and _same(xo) and o < 40: o += 1; xo -= st
         if w + o > 0: ws.append(w + o)
     return float(np.median(ws)) if len(ws) >= 8 else 0.0

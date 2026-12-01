@@ -628,7 +628,7 @@ L.new(_x4.outputs[0],_d3.inputs[0])
 def _fgscale():
     px=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
     N['NX_fgdil'].distance=max(2,round(26*px)); N['NX_fgmask'].size_x=N['NX_fgmask'].size_y=max(2,round(18*px))
-    N['NX_fgblur'].size_x=N['NX_fgblur'].size_y=max(3,round(36*px))
+    N['NX_fgblur'].size_x=N['NX_fgblur'].size_y=max(3,round(float(os.environ.get('NXFGB','26'))*px))   # r21: 36 read sigma 17.5 on S18 with the grain-safe blur measurer (band 6-14)
     for _nm in ('NX_ringAA','NX_tLAA','NX_tRAA','NX_tL1AA','NX_tR1AA','NX_tL2AA','NX_tR2AA','NX_depthAA'):
         if _nm in N: N[_nm].size_x=N[_nm].size_y=max(1,round(1*px))
 
@@ -1322,7 +1322,7 @@ for g in _GH:
 #     lines; plum/red coats were too light for the darkness weight -> codes 3/6 weight darkness^1.2; quilting (7) for dockB/visW,
 #     corduroy wale (8) for dockA, rivets (5) for visM's leather vest.
 PAT2={'offA':1,'offB':1,'dockA':8,'dockB':7,'visW':7,'visM':5,'kidB':9,'mayor':3,'cmdo':4,'kidA':4,'lordm':5,'vendor':6}
-PCOL={9:(0.86,0.70,0.30),7:(0.72,0.68,0.60),8:(0.55,0.42,0.28),1:(0.50,0.53,0.66),3:(0.62,0.10,0.07),4:(0.62,0.62,0.68),5:(0.85,0.62,0.22),6:(0.70,0.66,0.55)}
+PCOL={9:(0.86,0.70,0.30),7:(0.72,0.68,0.60),8:(0.55,0.42,0.28),1:(0.40,0.46,0.74),3:(0.16,0.03,0.04),4:(0.62,0.62,0.68),5:(0.85,0.62,0.22),6:(0.20,0.30,0.20)}
 for m in bpy.data.materials:
     if m.get('nx_pat_done'):
         for x in m.node_tree.nodes:
@@ -1342,7 +1342,7 @@ def _pat2(m,code):
         return n.outputs[0]
     def pp(a,f): return M('PINGPONG',M('MULTIPLY',a,f),0.5)
     X,Y=sp.outputs['X'],sp.outputs['Y']
-    if code==1: v=M('POWER',M('MULTIPLY',pp(X,22),2.0),6.0)
+    if code==1: v=M('POWER',M('MULTIPLY',pp(X,22),2.0),float(os.environ.get('NXPINP','26')))   # r21: thin lines (power 6 drew white bars, verifier r20)
     elif code in (3,9):   # r17: kidB tartan (9) in mustard: red lines on dark plum never read (verifier r16 row 9)
         _tf=float(os.environ.get('NXTARTF','4.5'))   # r19 (verifier r18: kidB plaid invisible, mayor plaid speckle): wider, bolder bands
         v=M('MAXIMUM',M('POWER',M('MULTIPLY',pp(X,_tf),2.0),2.5),M('POWER',M('MULTIPLY',pp(Y,_tf),2.0),2.5))
@@ -1357,11 +1357,16 @@ def _pat2(m,code):
     elif code==7:
         v=M('MAXIMUM',M('POWER',M('MULTIPLY',pp(M('ADD',X,Y),9),2.0),8.0),M('POWER',M('MULTIPLY',pp(M('SUBTRACT',X,Y),9),2.0),8.0))
     elif code==8: v=M('MULTIPLY',M('POWER',M('MULTIPLY',pp(X,26),2.0),2.0),0.7)
-    else: v=M('POWER',M('MULTIPLY',pp(X,6),2.0),3.0)   # r19 apron stripes: 6 wide stripes (10 thin ones aliased to speckle)
+    else: v=M('GREATER_THAN',pp(X,6),0.25)   # r21 apron: flat two-colour stripes (r20 soft ramp read as a gradient grid)
     # torso only on combined body+legs cards (legs are the lower 62 % of the card)
     if '_blegs' in m.name: v=M('MULTIPLY',v,M('GREATER_THAN',Y,0.62))
     bw=N_.new('ShaderNodeRGBToBW'); L_.new(img.outputs['Color'],bw.inputs[0])
     dk=M('POWER',M('SUBTRACT',1.0,bw.outputs[0]),{9:0.6,3:1.0,6:1.0}.get(code,3.0))
+    if code in (1,3):   # r21: weight by garment hue, not darkness (r20: stripes crossed shirt V, belt and buckle; tartan speckled)
+        sc_=N_.new('ShaderNodeSeparateColor'); L_.new(img.outputs['Color'],sc_.inputs[0]); R_,G_,B_=sc_.outputs[0],sc_.outputs[1],sc_.outputs[2]
+        hue_=M('SUBTRACT',B_,M('MAXIMUM',R_,G_)) if code==1 else M('SUBTRACT',R_,M('MAXIMUM',G_,B_))
+        dk=M('MINIMUM',M('MAXIMUM',M('MULTIPLY',M('SUBTRACT',hue_,0.04),8.0),0.0),1.0)
+    elif code==6: dk=M('MULTIPLY',M('GREATER_THAN',bw.outputs[0],0.35),0.8)   # r21: the apron is the CREAM part: dark stripes on it
     f=M('MINIMUM',M('MULTIPLY',v,dk),1.0)
     mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MIX'; L_.new(f,mx.inputs[0]); L_.new(src_,mx.inputs[6])
     mx.inputs[7].default_value=(*PCOL[code],1)
@@ -1377,7 +1382,7 @@ def _pat2(m,code):
 _npat=0
 for m in bpy.data.materials:
     # r17: _blegs cards are legs only (texture probe): walk-frame legs took the pinstripe and read as white ladders
-    if not (m.node_tree and m.name.endswith(('_btop','_body')) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes)): continue
+    if not (m.node_tree and (m.name.endswith(('_btop','_body')) or '_btopq' in m.name) and any(x.type=='TEX_IMAGE' for x in m.node_tree.nodes)): continue   # r21: + quarter-view tops (S06 tunics had no stripes)
     code=PAT2.get(m.name.split('_')[0])
     if code: _pat2(m,code); _npat+=1
 print('NX r14 pattern mats',_npat)
@@ -1763,7 +1768,7 @@ print('NX r19 torso cylinder shade mats',_ncy)
 
 # 26k row 19 (measured r18: S18 vendor face G/R 0.824 B/R 0.714 under the warm stall lamp, S05 offA 0.906/0.820 vs
 #     0.92/0.86 +-0.04): the face cards of those shots self-light more, so the cream texture outweighs the lamp colour.
-_FEM={'S18':float(os.environ.get('NXFEM18','3.0')),'S05':float(os.environ.get('NXFEM05','0.95'))}
+_FEM={'S18':float(os.environ.get('NXFEM18','3.0')),'S05':float(os.environ.get('NXFEM05','1.3'))}
 _femm={}
 for _o in bpy.data.objects:
     if _o.type=='MESH' and _o.name[:3] in ('S18','S05') and ('_d_' in _o.name or _o.name.endswith('_head')):
@@ -1937,7 +1942,7 @@ for ob in [o for o in bpy.data.objects if o.type=='MESH' and o.modifiers.get('NX
     c=Vector((X0+(X1-X0)*cu,0,Z0+(Z1-Z0)*cv)); dx,dz=d[0]*(X1-X0),d[1]*(Z1-Z0)
     beta=math.atan2(-dz,dx)
     og=bpy.data.objects.new('NX_bax_'+ob.name,None); [c_.objects.link(og) for c_ in ob.users_collection]   # own origin per card (some shared one)
-    og.parent=ob; og.matrix_parent_inverse=Matrix.Identity(4); og.location=c; og.rotation_euler=(0,beta,0); og.hide_render=True
+    og.parent=ob; og.matrix_parent_inverse=Matrix.Identity(4); og.location=c; og.rotation_euler=(0,beta+math.pi/2,0); og.hide_render=True   # r21: BEND about Y progresses along the origin's Z (tested), so Z goes along the arm
     bd.origin=og
     _nax+=1
 print('NX r19 arm bend axes along the drawn arm',_nax)
@@ -1993,7 +1998,7 @@ def shot_setup(n,_p=_ssW):
     if n=='S05' and 'cam_S05' in O:
         c_=O['cam_S05'].data
         if 'nx_sx0' not in c_: c_['nx_sx0']=c_.shift_x
-        c_.shift_x=c_['nx_sx0']+float(os.environ.get('NXS05SH','0.025'))
+        c_.shift_x=c_['nx_sx0']+float(os.environ.get('NXS05SH','0.015'))
 
 # 26x rows 7/9/10 ROOT CAUSE (r20 probe of the torso node trees): the 12c/13b/13g torso-K hooks rewrote EVERY Map Range with
 #     To Min 1 and To Max < 1, and the card's ink key (luminance 0.022-0.036 -> ink 1..0) matches that too. So the ink key's
@@ -2018,9 +2023,21 @@ def shot_setup(n,_p=_ss20y):
     _p(n)
     if n!='S17': return
     c=O['cam_S17']; tl_=[o for o in bpy.data.objects if o.name.startswith('T_') and o.type=='MESH' and 'tree' in o.name.lower()]
-    d=(tl_[0].matrix_world.translation-c.matrix_world.translation).length if tl_ else 12.0
-    k_=float(os.environ.get('NXSPKD','1.04'))
-    _on_screen(spark,c,sc.frame_current,0.5,0.775,d*k_); spark.scale=(1.7*k_/0.8,)*3
+    from bpy_extras.object_utils import world_to_camera_view as _w2c
+    tl_=[o for o in bpy.data.objects if o.name.startswith('T_t26_c') and not o.name.endswith('_ink')] or tl_   # r21: the tree's cones are T_t26_c*, none is named 'tree'
+    def _apex(o):   # r21: depth from the APEX of the tree under the burst (r20 used the first tree's origin = trunk base, burst stayed in front)
+        bb=[o.matrix_world@Vector(v) for v in o.bound_box]; zt=max(v.z for v in bb)
+        return sum(bb,Vector())/8*Vector((1,1,0))+Vector((0,0,zt))
+    best=None
+    for o_ in tl_:
+        p_=_apex(o_); q_=_w2c(sc,c,p_)
+        if q_.z>0:
+            e_=(q_.x-0.5)**2+(q_.y-0.775)**2
+            if best is None or e_<best[0]: best=(e_,p_)
+    d=(best[1]-c.matrix_world.translation).length if best else 12.0
+    print('NX r21 spark depth',[o_.name for o_ in tl_][:6],best,d)
+    k_=float(os.environ.get('NXSPKD','1.12'))
+    _on_screen(spark,c,sc.frame_current,0.5,0.775,d*k_); spark.scale=(1.7*k_/0.8*float(os.environ.get('NXSPKS','2.3')),)*3   # r21: true apex depth is ~2.3x the old one: keep the burst's screen size
 
 # 26z row 16 (r19: S07 occluder blur sigma 3.5 px vs 6-14): the S07 foreground band is blurred harder (36 -> NXFG07 px @1080)
 #     and the band's feather grows, so the defocused books and floor no longer keep a sharp edge where the officer meets them.
@@ -2029,7 +2046,7 @@ def shot_setup(n,_p=_ss20z):
     _p(n)
     if n=='S07':
         px=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
-        N['NX_fgblur'].size_x=N['NX_fgblur'].size_y=max(3,round(float(os.environ.get('NXFG07','96'))*px))
+        N['NX_fgblur'].size_x=N['NX_fgblur'].size_y=max(3,round(float(os.environ.get('NXFG07','30'))*px))
         N['NX_fgbandAA'].size_x=N['NX_fgbandAA'].size_y=max(2,round(28*px))
 
 # 26aa row 10 (r20 calibration, mask-measured falloff at K 0 and 0.4): the 6b/13g shade (K) only darkens a UV band that
@@ -2038,7 +2055,7 @@ def shot_setup(n,_p=_ss20z):
 #     no side error) takes a strength c per shot and character from cylshot.json (object attribute nx_cylv; default 0.14):
 #     c = 0.14 + (12.5 % - measured falloff) / 0.8.
 _CYL={}
-_cyp=os.path.join(ST,'cylshot.json')
+_cyp=os.environ.get('NXCYLSH',os.path.join(ST,'cylshot.json'))
 if os.path.exists(_cyp): _CYL.update(json.load(open(_cyp)))
 _ncy2=0
 for m_ in bpy.data.materials:
@@ -2075,3 +2092,45 @@ for m_ in bpy.data.materials:
            and x_.inputs[0].links[0].from_node.inputs[0].links[0].from_node.type=='SEPXYZ' and not x_.inputs[1].links:
             x_.inputs[0].links[0].from_node.inputs[1].default_value=xc_; x_.inputs[1].default_value=hw_; _nhw+=1
 print('NX r20 cylinder fitted to the torso rows',_nhw)
+
+# 27a rows 18/28 (verifier r18-r20: the S16 stretch ghosts and S10 saw ghosts read as grainy speckle): the ghosts were
+#     part-transparent cards, and the ink/rim compositor keys from passes that flip per sample under a 32-55 % surface.
+#     Ghosts are now OPAQUE copies whose colour is faded toward a pale warm tint (55 % / 32 % strength), so they read as clean
+#     smear copies (Rick's multiples) with no per-sample flicker.
+_ngf=0
+for g_ in _GH:
+    for m_ in g_.data.materials:
+        if not (m_ and m_.node_tree) or m_.get('nx_gh21'): continue
+        nt_=m_.node_tree; ln_=nt_.links; k_=None
+        for x in nt_.nodes:
+            if x.type=='MATH' and x.operation=='MULTIPLY' and x.inputs[0].links and x.inputs[0].links[0].from_socket.name=='Alpha' \
+               and x.outputs[0].links and x.outputs[0].links[0].to_node.type=='MIX_SHADER':
+                k_=x.inputs[1].default_value; mx_=x.outputs[0].links[0].to_node; x.inputs[1].default_value=1.0
+                sh_=mx_.inputs[2].links[0].from_socket if mx_.inputs[2].links else None
+                if sh_ is None: break
+                em_=nt_.nodes.new('ShaderNodeEmission'); em_.inputs[0].default_value=(1.0,0.90,0.72,1); em_.inputs[1].default_value=1.0
+                ms_=nt_.nodes.new('ShaderNodeMixShader'); ms_.inputs[0].default_value=1.0-k_
+                ln_.new(sh_,ms_.inputs[1]); ln_.new(em_.outputs[0],ms_.inputs[2]); ln_.new(ms_.outputs[0],mx_.inputs[2]); _ngf+=1
+                break
+        m_['nx_gh21']=1
+print('NX r21 opaque tinted ghosts',_ngf)
+
+# 27b rows 18/28 (verifier r16-r20: the S16 stretch arm is a straight rod): SIMPLE_DEFORM on the near-square point_out card
+#     bent the whole card, and the drawn arm (a thin band across it) barely moved at any angle (0 / 105 / -105 deg renders were
+#     the same). The gag arm (and its ghosts) now carry a real sag in the mesh: the card is cut into 32 columns and each column
+#     drops by A*(1-t^2) along the drawn arm (t = -1..1 shoulder to fist), so the stretched arm reads as one rubber droop.
+import bmesh
+_SAG=float(os.environ.get('NXSAG','0.16'))
+_nsag=0
+for ob in [o for o in bpy.data.objects if o.type=='MESH' and 'S16_visW_arm1_arm_pose_point_out' in o.name and not o.name.endswith('_SHW')]:
+    for mn in ('NX_bend','NX_sub'):
+        if ob.modifiers.get(mn): ob.modifiers.remove(ob.modifiers[mn])
+    me=ob.data
+    if me.get('nx_sag'): continue
+    bm=bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.subdivide_edges(bm,edges=[e for e in bm.edges if abs(e.verts[0].co.x-e.verts[1].co.x)>1e-6],cuts=32,use_grid_fill=True)
+    xs=[v.co.x for v in bm.verts]; x0,x1=min(xs),max(xs); xc=(x0+x1)/2; hw=(x1-x0)/2
+    for v in bm.verts:
+        t=(v.co.x-xc)/hw; v.co.z-=_SAG*(1-t*t)
+    bm.to_mesh(me); bm.free(); me['nx_sag']=1; _nsag+=1
+print('NX r21 gag arm sag meshes',_nsag)

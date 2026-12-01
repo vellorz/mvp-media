@@ -1322,7 +1322,7 @@ for g in _GH:
 #     lines; plum/red coats were too light for the darkness weight -> codes 3/6 weight darkness^1.2; quilting (7) for dockB/visW,
 #     corduroy wale (8) for dockA, rivets (5) for visM's leather vest.
 PAT2={'offA':1,'offB':1,'dockA':8,'dockB':7,'visW':7,'visM':5,'kidB':9,'mayor':3,'cmdo':4,'kidA':4,'lordm':5,'vendor':6}
-PCOL={9:(0.86,0.70,0.30),7:(0.72,0.68,0.60),8:(0.55,0.42,0.28),1:(0.40,0.46,0.74),3:(0.16,0.03,0.04),4:(0.62,0.62,0.68),5:(0.85,0.62,0.22),6:(0.20,0.30,0.20)}
+PCOL={9:(0.86,0.70,0.30),7:(0.72,0.68,0.60),8:(0.55,0.42,0.28),1:(0.40,0.46,0.74),3:(0.16,0.03,0.04),4:(0.62,0.62,0.68),5:(0.85,0.62,0.22),6:(0.88,0.84,0.70)}
 for m in bpy.data.materials:
     if m.get('nx_pat_done'):
         for x in m.node_tree.nodes:
@@ -1360,13 +1360,21 @@ def _pat2(m,code):
     else: v=M('GREATER_THAN',pp(X,6),0.25)   # r21 apron: flat two-colour stripes (r20 soft ramp read as a gradient grid)
     # torso only on combined body+legs cards (legs are the lower 62 % of the card)
     if '_blegs' in m.name: v=M('MULTIPLY',v,M('GREATER_THAN',Y,0.62))
+    elif m.name.endswith('_body') and img.image:   # r22 (verifier r20 row 12: visM's rivets leaked onto his legs): legs = rows below the torso
+        _w,_h=img.image.size; _a=np.array(img.image.pixels[:],dtype=np.float32).reshape(_h,_w,4)[...,3]>0.5; _wd=_a.sum(1)
+        if _wd.max()>0:
+            _top=np.where(_wd>0)[0].max(); _r=_top
+            while _r>0 and not (_wd[_r]<0.45*_wd.max() and _r<_top-_h*0.15): _r-=1
+            v=M('MULTIPLY',v,M('GREATER_THAN',Y,(_r+2)/_h))
     bw=N_.new('ShaderNodeRGBToBW'); L_.new(img.outputs['Color'],bw.inputs[0])
     dk=M('POWER',M('SUBTRACT',1.0,bw.outputs[0]),{9:0.6,3:1.0,6:1.0}.get(code,3.0))
     if code in (1,3):   # r21: weight by garment hue, not darkness (r20: stripes crossed shirt V, belt and buckle; tartan speckled)
         sc_=N_.new('ShaderNodeSeparateColor'); L_.new(img.outputs['Color'],sc_.inputs[0]); R_,G_,B_=sc_.outputs[0],sc_.outputs[1],sc_.outputs[2]
         hue_=M('SUBTRACT',B_,M('MAXIMUM',R_,G_)) if code==1 else M('SUBTRACT',R_,M('MAXIMUM',G_,B_))
         dk=M('MINIMUM',M('MAXIMUM',M('MULTIPLY',M('SUBTRACT',hue_,0.04),8.0),0.0),1.0)
-    elif code==6: dk=M('MULTIPLY',M('GREATER_THAN',bw.outputs[0],0.35),0.8)   # r21: the apron is the CREAM part: dark stripes on it
+    elif code==6:   # r22: the vendor's apron is the GREEN garment (r21 test: cream was only his bag): cream stripes on the green
+        sc6=N_.new('ShaderNodeSeparateColor'); L_.new(img.outputs['Color'],sc6.inputs[0])
+        dk=M('MINIMUM',M('MAXIMUM',M('MULTIPLY',M('SUBTRACT',M('SUBTRACT',sc6.outputs[1],M('MAXIMUM',sc6.outputs[0],sc6.outputs[2])),0.02),10.0),0.0),0.85)
     f=M('MINIMUM',M('MULTIPLY',v,dk),1.0)
     mx=N_.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MIX'; L_.new(f,mx.inputs[0]); L_.new(src_,mx.inputs[6])
     mx.inputs[7].default_value=(*PCOL[code],1)
@@ -2134,3 +2142,68 @@ for ob in [o for o in bpy.data.objects if o.type=='MESH' and 'S16_visW_arm1_arm_
         t=(v.co.x-xc)/hw; v.co.z-=_SAG*(1-t*t)
     bm.to_mesh(me); bm.free(); me['nx_sag']=1; _nsag+=1
 print('NX r21 gag arm sag meshes',_nsag)
+
+# 28a row 12 (verifier r20: S06 sticker rim = broken white dashes and flecks): the rim mask (ring minus key band minus card)
+#     breaks wherever the key mask or the opened silhouette flickers along thin caps/arms. Close the gaps: blur the rim mask
+#     ~1.5 px, re-threshold to a solid band, then a 1 px anti-alias, so the shadow side carries one continuous thin line.
+_rin=N['NX_rimfac'].inputs[0].links[0].from_socket
+for l_ in list(L):
+    if l_.to_socket==N['NX_rimfac'].inputs[0]: L.remove(l_)
+_rbl=_n('CompositorNodeBlur',name='NX_rimclose',filter_type='GAUSS'); L.new(_rin,_rbl.inputs[0])
+_rth=_n('CompositorNodeMath',operation='GREATER_THAN',name='NX_rimthr'); _rth.inputs[1].default_value=0.22; L.new(_rbl.outputs[0],_rth.inputs[0])
+_raa=_n('CompositorNodeBlur',name='NX_rimAA2',filter_type='GAUSS'); L.new(_rth.outputs[0],_raa.inputs[0])
+L.new(_raa.outputs[0],N['NX_rimfac'].inputs[0])
+# 28b row 11 (verifier r20): S16's key (right) band was a cream line SCREENed onto the bright orange burst and vanished, while the
+#     shadow-side sticker rim read as a bright white key on the left; S04 read as one even near-white outline on both sides.
+#     S16: saturated gold key band, sticker rim at half strength. S04 (wide): wider key band, quieter sticker rim.
+KEYCOL['S16']=(1.0,0.70,0.25,1)
+_ss28=shot_setup
+def shot_setup(n,_p=_ss28):
+    _p(n); s_=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+    N['NX_rimclose'].size_x=N['NX_rimclose'].size_y=max(1,round(1.5*s_)); N['NX_rimAA2'].size_x=N['NX_rimAA2'].size_y=max(1,round(1*s_))
+    if n=='S16': N['NX_rimfac'].inputs[1].default_value=float(os.environ.get('NXRIM16','0.3')); N['NX_keyrim'].inputs[2].default_value=KEYCOL['S16']
+    if n=='S04':
+        N['NX_rimfac'].inputs[1].default_value=float(os.environ.get('NXRIM04','0.3'))
+        px=max(1,round(float(os.environ.get('NXKEY04','5'))*s_)); N['NX_kL'].inputs['X'].default_value=px; N['NX_kR'].inputs['X'].default_value=-px
+print('NX r22 rim closed + S16/S04 key')
+# 28c row 7 (measured r20: S01 cmdo / S04 / S05 offA lit contour 1-3 px vs 4-8): in these wider shots the card's own drawn line
+#     is only 1-3 px at 1080, and the r19 change dropped the ink ring on the key side, so the lit outline was the thin card line.
+#     For those shots the ring comes back on the key side (NX_ringkey = 1), and the key band moves out past it (ring + 1.5 px),
+#     so the lit side reads card line + ring as one 4-6 px outline with the warm light edge outside it.
+if 'NX_ringnokey' in N:
+    _rkn=N['NX_ringnokey']; _kis=_rkn.inputs[1].links[0].from_socket
+    for l_ in list(L):
+        if l_.to_socket==_rkn.inputs[1]: L.remove(l_)
+    _rkx2=_n('CompositorNodeMath',operation='MAXIMUM',use_clamp=True,name='NX_ringkey'); L.new(_kis,_rkx2.inputs[0]); L.new(_rkx2.outputs[0],_rkn.inputs[1])
+_THINLIT=tuple(os.environ.get('NXTHINLIT','S01,S04,S05').split(','))
+_ss28c=shot_setup
+def shot_setup(n,_p=_ss28c):
+    _p(n); s_=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+    if 'NX_ringkey' in N: N['NX_ringkey'].inputs[1].default_value=1.0 if n in _THINLIT else 0.0
+    if n in _THINLIT:
+        px_=(RINGD+1.5)*s_
+        if 'NX_koutL' in N: N['NX_koutL'].inputs['X'].default_value=-px_
+        if 'NX_koutR' in N: N['NX_koutR'].inputs['X'].default_value=px_
+print('NX r22 key-side ring for thin lit outlines',_THINLIT)
+# 28d row 12 (verifier r20: the S18 vendor 'outlined in washed lilac'): the 'lit' beat grade lifts S18/S17/S14 hard (mean luma
+#     to 0.40-0.65), so the plum ink (46,28,54) graded to lilac (73,50,78). In those shots the comp ink starts darker (about
+#     half), so it grades back to Rick's near-black plum.
+_inkm=[x for x in N if x.bl_idname=='CompositorNodeMixRGB' and abs(x.inputs[2].default_value[0]-0.027)<1e-4 and abs(x.inputs[2].default_value[2]-0.036)<1e-4]
+_ss28d=shot_setup
+def shot_setup(n,_p=_ss28d):
+    _p(n)
+    k_=float(os.environ.get('NXINKLIT','0.35')) if n in ('S14','S17','S18') else 1.0
+    for x in _inkm: x.inputs[2].default_value=(0.027*k_,0.012*k_,0.036*k_,1)
+print('NX r22 lit-beat ink', len(_inkm))
+# 28e row 11 (r22 test: S16's gold key band, sitting outside the drawn line, was SCREENed onto the bright sunburst and still
+#     vanished): in S16 the ink ring stays on the key side and the key band sits ON that ring (half a ring out), so the gold
+#     edge is drawn over dark ink and reads, and the card's own line stays whole inside it.
+_ss28e=shot_setup
+def shot_setup(n,_p=_ss28e):
+    _p(n)
+    if n in ('S16',):
+        s_=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+        if 'NX_ringkey' in N: N['NX_ringkey'].inputs[1].default_value=1.0
+        px_=float(os.environ.get('NXKOUT16','1.0'))*s_
+        if 'NX_koutL' in N: N['NX_koutL'].inputs['X'].default_value=-px_
+        if 'NX_koutR' in N: N['NX_koutR'].inputs['X'].default_value=px_

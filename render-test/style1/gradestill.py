@@ -33,6 +33,15 @@ PREF={}; PARAMS={}
 if os.environ.get('GRADEREF'): PREF=json.load(open(os.environ['GRADEREF']))
 
 BOXES=json.load(open('/root/ldn/style/boxes.json'))
+# r22 (verifier r20: the S05 face light spilled ~60 px off offA's head): boxes.json is the Nov 30 hand-drawn set, and S05's
+#     frame has since moved (lens shift), so the skin/face-lift ellipse sat off the head. With GRADEBOX=<shotlist with mask-render
+#     head boxes> the head boxes come from the current round's mask render instead.
+if os.environ.get('GRADEBOX') and os.path.exists(os.environ['GRADEBOX']):
+    for _s in json.load(open(os.environ['GRADEBOX']))['scenes']:
+        _k=f"{_s['id']}:{_s.get('still_frame')}"; _hb={h['name']:h['box'] for h in _s.get('head_boxes',[])}
+        for _kk in [k for k in BOXES if k.split(':')[0]==_s['id']]:
+            for _h in BOXES[_kk]:
+                if _h['name'] in _hb: _h['head']=list(_hb[_h['name']])
 SPEAK_FACE=0.95
 def skinprot(o,shot,f):
     """355/369: undo the grade's colour cast on skin (skin-hued pixels in each head box are scaled so their G/R, B/R medians sit
@@ -71,10 +80,17 @@ def skinprot(o,shot,f):
           qb=cb[mb]; rb=np.maximum(qb[:,0],1e-3); gl=float(np.median(qb[:,1]/rb)); bl=float(np.median(qb[:,2]/rb))
           if abs(gl-0.92)<0.015 and abs(bl-0.86)<0.015: break
           TG=float(np.clip(TG+(0.92-gl),0.8,1.0)); TB=float(np.clip(TB+(0.86-bl),0.7,1.0))
+        # r22 (verifier r20 row 11: a pale cream disc spilled ~60 px off offA's head onto the S05 door): the lift weight was the
+        #     head ellipse alone, so the cream door inside it brightened too. The lift now stays on the face card: the skin mask,
+        #     closed and grown 3 px, and only where it touches the head box's own connected skin region.
+        _sk=(m0 if msum>=30 else np.ones(c.shape[:2],bool)).astype(np.uint8)
+        _n_,_lab=cv2.connectedComponents(_sk); _cc=_lab[min((by0+by1)//2,_sk.shape[0]-1),min((bx0+bx1)//2,_sk.shape[1]-1)] if _n_>1 else 0
+        if _cc>0: _sk=(_lab==_cc).astype(np.uint8)
+        _skw=cv2.GaussianBlur(cv2.dilate(_sk,np.ones((7,7),np.uint8)).astype(np.float32),(0,0),1.5)
         Yf=gray(c); p98=float(np.percentile(Yf[e>0.99],98))
         for _ in range(3):
             if p98>=SPEAK_FACE-0.01: break
-            c=np.clip(c*(1+(SPEAK_FACE/max(p98,1e-3)-1)*np.maximum(el,0.6*e))[...,None],0,1); p98=float(np.percentile(gray(c)[e>0.99],98))
+            c=np.clip(c*(1+(SPEAK_FACE/max(p98,1e-3)-1)*np.maximum(el,0.6*e)*_skw)[...,None],0,1); p98=float(np.percentile(gray(c)[e>0.99],98))
         o[Y0:Y1,X0:X1]=c; m=np.ones(1); w=e
         if os.environ.get("SKDBG"): print("skinprot",shot,h["name"],msum,round(gr,3),round(br,3),round(float(sg),3),round(float(sb),3),round(p98,3),float(w.max()),file=sys.stderr)
     return o

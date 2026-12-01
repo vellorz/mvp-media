@@ -827,7 +827,7 @@ def _props6(n):
     bpy.context.view_layer.update()
     if n=='S18' and O.get('NX_tag18'):
         c=O['cam_S18']; d=(O['S18_vendor'].matrix_world.translation-c.matrix_world.translation).length
-        _on_screen(O['NX_tag18'],c,sc.frame_current,0.15,0.26,d-1.0)
+        _on_screen(O['NX_tag18'],c,sc.frame_current,0.22,0.26,d-1.6)   # r16b: vendor stands 0.38 m further back (25c); the tag stays in front of the counter
     if n=='S05' and O.get('NX_spynovel05'):
         c=O['cam_S05']; d=(O['S05_offA'].matrix_world.translation-c.matrix_world.translation).length
         _on_screen(O['NX_spynovel05'],c,sc.frame_current,0.50,0.13,d-0.15)
@@ -1389,6 +1389,7 @@ T42_=O['T_t42_base']; _act=T42_.animation_data.action
 for fc in _act.fcurves:
     for kp in [k for k in fc.keyframe_points if 496<=k.co[0]<=605][::-1]: fc.keyframe_points.remove(kp)
 # tree radius envelope along its local +Z (measured from the mesh, not guessed)
+_DROP=float(os.environ.get('NXCARRYDROP','0.12'))   # r17: the r16 verifier read the tree as floating above the mittens; it sinks 12 cm so the lowest branches rest in both hands (head clearance stays >= 0)
 _TS=0.62   # 1942 tree 3.2 m -> ~2.0 m for the whole film: two 1.3 m officers can really carry it; still a full tree beside the later 1947 gift
 T42_.scale=(_TS,_TS,_TS)
 for fc in _act.fcurves:
@@ -1419,9 +1420,9 @@ for f in range(496,606,2):
     sc.frame_set(f); bpy.context.view_layer.update()
     _ga=_hmid('S06_offB'); _gb=_hmid('S06_offA')   # 15d: offA (front) holds the trunk end, tip runs back over offB's grip
     k=0.025*abs(math.sin(f*math.pi/7))
-    pB=_gb+Vector((0,0,_rad(_SB,0.05)-0.01-k)); sA=_SB+(_ga-_gb).length
+    pB=_gb+Vector((0,0,_rad(_SB,0.05)-0.01-_DROP-k)); sA=_SB+(_ga-_gb).length
     for _ in range(3):
-        pA=_ga+Vector((0,0,_rad(sA,0.08)-0.02-k)); sA=_SB+(pA-pB).length
+        pA=_ga+Vector((0,0,_rad(sA,0.08)-0.02-_DROP-k)); sA=_SB+(pA-pB).length
     d=(pA-pB); d.normalize(); base=pB-d*_SB
     T42_.location=base; T42_.keyframe_insert('location',frame=f)
     T42_.rotation_euler=d.to_track_quat('Z','Y').to_euler(); T42_.keyframe_insert('rotation_euler',frame=f)
@@ -1487,3 +1488,46 @@ def shot_setup(n,_p=_ss16b):
 _t4=O.get('S04_tree_base') or O.get('S04_tree')
 if _t4: _t4.delta_location=(_t4.delta_location[0],_t4.delta_location[1]+0.75,_t4.delta_location[2])
 print('NX r16 S04 tree moved',_t4 and _t4.name)
+
+# 25h round 16 clip: S02 the commando stood inside the deck tree's lowest tier. The tree stands 0.75 m further back (as S04).
+_t2=O.get('S02_tree_base')
+if _t2: _t2.delta_location=(_t2.delta_location[0],_t2.delta_location[1]+0.75,_t2.delta_location[2])
+print('NX r17 S02 tree moved',_t2 and _t2.name)
+
+# 25i round 16 clip: the rocks under "21 m" in S16 are our own clutter (NX_cl0-4, skipped by the 25f name filter);
+#     a raycast through the numerals at 1630 hit exactly these, so they sit out S16.
+_cl16=[O[k] for k in ('NX_cl0','NX_cl1','NX_cl2','NX_cl3','NX_cl4') if O.get(k)]
+_cl16h={}
+_ss16c=shot_setup
+def shot_setup(n,_p=_ss16c):
+    _p(n)
+    for o_ in _cl16:
+        if o_.name not in _cl16h: _cl16h[o_.name]=o_.hide_render
+        o_.hide_render=True if n=='S16' else _cl16h[o_.name]
+# 25j row 12: on thin legs and arms the 6 px amber key rim filled half the limb, so legs read as cream-striped poles.
+#     The key rim is now masked by a morphological opening of the cast silhouette (erode then dilate 12 px at 1080):
+#     shapes thinner than ~24 px (limbs) lose the key band, heads and torsos keep it. Limbs keep only the thin sticker rim.
+_idu=_max(idL.outputs[0],idR.outputs[0])
+_oe=_n('CompositorNodeDilateErode',mode='DISTANCE',name='NX_openE',distance=-12); L.new(_idu,_oe.inputs[0])
+_od=_n('CompositorNodeDilateErode',mode='DISTANCE',name='NX_openD',distance=14); L.new(_oe.outputs[0],_od.inputs[0])
+_rkx=_n('CompositorNodeMath',operation='MULTIPLY',name='NX_keyrimthick',use_clamp=True)
+L.new(_rk,_rkx.inputs[0]); L.new(_od.outputs[0],_rkx.inputs[1]); L.new(_rkx.outputs[0],N['NX_keyrimfac'].inputs[0])
+_ss17o=shot_setup
+def shot_setup(n,_p=_ss17o):
+    _p(n); s_=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+    N['NX_openE'].distance=-max(1,round(12*s_)); N['NX_openD'].distance=max(1,round(14*s_))
+# 25k rows 18/28: plain arm cards are drawn hanging straight down (texture x 0.48-0.64, y 0.17-0.98), but BEND about local Y
+#     curls the card along its X, so a vertical arm was only shifted, never curved (probe: 72 deg left the arm a rod). Each
+#     plain arm now bends about an origin empty at its shoulder, turned 90 deg about Y, so the curl runs down the drawn arm.
+_ARMB=float(os.environ.get('NXBEND17','60'))
+_nk=0
+for ob in [o for o in bpy.data.objects if o.type=='MESH' and o.modifiers.get('NX_bend') and (o.name.endswith('_arm') or o.name.endswith('_arm_SHW'))]:
+    bd=ob.modifiers['NX_bend']
+    if bd.origin: continue
+    vs=[v.co for v in ob.data.vertices]
+    X0,X1=min(v.x for v in vs),max(v.x for v in vs); Z0,Z1=min(v.z for v in vs),max(v.z for v in vs)
+    em=bpy.data.objects.new(ob.name+'_bendax',None); ob.users_collection[0].objects.link(em); em.parent=ob
+    em.location=(X0+(X1-X0)*0.52,0,Z0+(Z1-Z0)*0.98); em.rotation_euler=(0,math.radians(90),0)
+    sgn=1 if ('arm1' in ob.name) else -1
+    bd.origin=em; bd.angle=math.radians(_ARMB)*sgn; _nk+=1
+print('NX r17 plain arm shoulder bends',_nk)

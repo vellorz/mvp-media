@@ -44,3 +44,10 @@ Needs part-coded masks (maskbox.py, 20+3k limbs). Without a mask the box-only pa
    (sum-abs RGB > 60 from the first ink pixel): at night or on dark coats every interior pixel is luma < 0.2 and runs read 40-100 px.
 Lyon r14 (25 stills, same masks): row 7 contour lines PASS 6 / FAIL 27 -> 9 / 24; row 28 leg lines 9 / 5 / 1 NM -> 9 / 6 / 0 NM
 (S14 legs measured again). Known limit left: a dark garment in the outline's own colour still fuses (Lyon S22 tm, S11 mc).
+
+## Row 10 falloff: garment mode by chromaticity (lookcore.py `_modal_chroma`, mask path only)
+The RGB mode (tol 90 sum-abs) splits one garment into a lit and a shadowed "colour" once the falloff passes ~20 %, so a small
+second material (a white stole, a collar) became the "dominant garment" and read 0 % (Lyon S04 arch: purple robe 148 lit / 93
+shadow, measured on the white stole). The mode is now taken on chromaticity (r, g share of r+g+b, bins 0.03, tol 0.045): shading
+moves luma, not chroma. Lyon r14, same frames and masks: falloff lines PASS 24 / FAIL 10 -> 27 / 7. Remaining FAILs are real
+(night crescents too faint, white garments clipped flat). Pass band unchanged (>= 10 %).

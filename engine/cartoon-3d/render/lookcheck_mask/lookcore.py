@@ -166,6 +166,15 @@ def _modal_mask(px, tol=60.0):
     mode = np.bincount(key).argmax(); ref = np.median(px[key == mode], 0)
     return np.abs(px - ref).sum(1) <= tol, ref
 
+def _modal_chroma(px, tol=0.045):
+    """Dec 1 (Lyon): one MATERIAL = one chromaticity (r, g share of r+g+b); its shading changes luma, not chroma. The RGB mode
+    (tol 90) split a lit and a shadowed robe into two colours, so a 30-40 % falloff left a white collar stripe as the 'dominant
+    garment' (falloff 0). Coarse 2-D chroma histogram peak, pixels within tol of it."""
+    s_ = np.maximum(px.sum(1, keepdims=True), 1.0); c = px[:, :2] / s_
+    q = np.clip((c / 0.03).astype(np.int32), 0, 40); key = q[:, 0] * 41 + q[:, 1]
+    mode = np.bincount(key).argmax(); ref = np.median(c[key == mode], 0)
+    return np.abs(c - ref).sum(1) <= tol, ref
+
 def torso_falloff(a, box, sel=None):
     """light-to-shadow falloff across the torso, on the DOMINANT garment colour only (Amsterdam Nov 30: a vest over a
     shirt or a plaid pattern is costume texture (row 9), not shading). Ink removed, column medians, p90-p10 / p90.
@@ -177,7 +186,7 @@ def torso_falloff(a, box, sel=None):
     if sel is not None:
         sm = sel[y0:y1, x0:x1] & ~ink
         if sm.sum() < 50: return dict(falloff=0.0)
-        k_, _ = _modal_mask(reg[sm].astype(np.float32), 90.0); keep = np.zeros(t.shape, bool); keep[sm] = k_
+        k_, _ = _modal_chroma(reg[sm].astype(np.float32)); keep = np.zeros(t.shape, bool); keep[sm] = k_   # Dec 1 (Lyon): chroma mode, see _modal_chroma
     else:
         keep, _ = _modal_mask(reg.reshape(-1, 3).astype(np.float32), 90.0)
         keep = keep.reshape(t.shape) & ~ink

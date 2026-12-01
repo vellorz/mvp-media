@@ -1561,3 +1561,21 @@ L.new(_rmm.outputs[0],N['NX_rimfac'].inputs[0])
 _ss17m=shot_setup
 def shot_setup(n,_p=_ss17m):
     _p(n); N['NX_rimgrow'].distance=N['NX_dil'].distance+max(1,round(2*sc.render.resolution_x*sc.render.resolution_percentage/100/1080))
+# 26a row 21 (round 18): upright build measured 3.58 H on the rig (face card alpha 0.081-0.899 of 0.55 m, feet -0.027, head
+#     top 1.582) vs 3.7-4.05 H. Every head (faces, hats, hair: all children of the *_hp neck empty) shrinks 5 % about the
+#     neck -> ~3.72 H. The three tightest medium shots (S06 offB 15.6 %, S16 visW 15.4 %, S18 vendor 15.1 % W vs >= 15 %)
+#     zoom 6 % so their heads stay inside the 15-30 % W band.
+_HPS=float(os.environ.get('NXHEADS','0.95'))
+for o_ in bpy.data.objects:
+    if o_.type=='EMPTY' and o_.name.endswith('_hp'): o_.delta_scale=(_HPS,_HPS,_HPS)
+_ZOOM={'S06':1.06,'S16':1.06,'S18':1.06}
+_lens0={}
+_ss18z=shot_setup
+def shot_setup(n,_p=_ss18z):
+    _p(n)
+    for k,z in _ZOOM.items():
+        c=O.get('cam_'+k)
+        if not c: continue
+        if c.name not in _lens0: _lens0[c.name]=c.data.lens
+        c.data.lens=_lens0[c.name]*(z if n==k else 1.0)
+    if n=='S16': _h21('S16')   # the '21 m' numerals are placed by screen position: re-place them for the zoomed lens

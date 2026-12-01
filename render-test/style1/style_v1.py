@@ -1417,11 +1417,11 @@ _SB=0.05
 _hd=[]; _cl=[]
 for f in range(496,606,2):
     sc.frame_set(f); bpy.context.view_layer.update()
-    a=_hmid('S06_offB'); b=_hmid('S06_offA')   # 15d: offA (front) holds the trunk end, tip runs back over offB's grip
+    _ga=_hmid('S06_offB'); _gb=_hmid('S06_offA')   # 15d: offA (front) holds the trunk end, tip runs back over offB's grip
     k=0.025*abs(math.sin(f*math.pi/7))
-    pB=b+Vector((0,0,_rad(_SB,0.05)-0.01-k)); sA=_SB+(a-b).length
+    pB=_gb+Vector((0,0,_rad(_SB,0.05)-0.01-k)); sA=_SB+(_ga-_gb).length
     for _ in range(3):
-        pA=a+Vector((0,0,_rad(sA,0.08)-0.02-k)); sA=_SB+(pA-pB).length
+        pA=_ga+Vector((0,0,_rad(sA,0.08)-0.02-k)); sA=_SB+(pA-pB).length
     d=(pA-pB); d.normalize(); base=pB-d*_SB
     T42_.location=base; T42_.keyframe_insert('location',frame=f)
     T42_.rotation_euler=d.to_track_quat('Z','Y').to_euler(); T42_.keyframe_insert('rotation_euler',frame=f)

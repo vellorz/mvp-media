@@ -451,7 +451,10 @@ def contour_mask(a, S, head_torso, side):
     """outline width (px @1080) on one side of the character: per row through head/torso, start at the silhouette's
     outermost pixel on that side (only rows where that pixel is head/torso, not an arm), count contiguous ink (luma < 0.2)
     inward inside the silhouette plus outward beyond it. Median over rows."""
-    y = luma(a); ink = y < 0.2; H_, W_ = y.shape; ws = []
+    y = luma(a); H_, W_ = y.shape; ws = []
+    # ink = dark AND not green-dominant (London Dec 1: dark foliage behind a lit edge was counted as outline;
+    # ink is near-black or plum on both our cast and Rick's, so a pixel whose G exceeds both R and B by > 6 is set, not line)
+    _f = a.astype(np.int16); ink = (y < 0.2) & (_f[..., 1] <= np.maximum(_f[..., 0], _f[..., 2]) + 6)
     rows = np.where(head_torso.any(1))[0]
     for r in rows[::2]:
         xs = np.where(S[r])[0]
@@ -462,6 +465,10 @@ def contour_mask(a, S, head_torso, side):
             ht = np.where(head_torso[r])[0]; x = ht.min() if side == 'left' else ht.max()
             nb = S[r, max(x - 3, 0):x] if side == 'left' else S[r, x + 1:x + 4]
             if nb.any(): continue
+        # London Dec 1: an arm lying along the torso edge (S01 cmdo: 16 px arm + 1 px torso at the extreme) was read as
+        # a 17 px outline. Rows where an arm/leg pixel touches the contour (within 6 px either way) are arm rows: skipped.
+        _lw = S[r, max(x - 6, 0):x + 7] & ~head_torso[r, max(x - 6, 0):x + 7]
+        if _lw.any(): continue
         st = 1 if side == 'left' else -1; w = 0; xi = x
         while 0 <= xi < W_ and S[r, xi] and ink[r, xi] and w < 60: w += 1; xi += st
         xo = x - st; o = 0

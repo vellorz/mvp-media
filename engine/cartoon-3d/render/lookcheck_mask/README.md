@@ -36,3 +36,15 @@ On London round 18 the box-based rows read the wrong pixels:
 | 28 legs | FAIL | FAIL | 5/7 -> 7/5 |
 Total 11/28 -> 12/28. The remaining FAILs are real (London's lines, falloff and legs are still off), not measurer misses.
 Known limit: row 7 ranges are absolute px @1080 while card lines scale with distance, so wide shots read thin.
+
+## Dec 1 update (London round 19): two contour-measurer misses
+- An arm lying along the torso edge (S01 cmdo: 16 px arm card + 1 px of torso at the silhouette's extreme) was read as a
+  17 px lit outline. Rows where an arm/leg pixel lies within 6 px of the head/torso extreme are now arm rows and skipped.
+- Dark foliage behind a lit edge was counted as outline. Ink is now dark (luma < 0.2) AND not green-dominant
+  (G <= max(R, B) + 6); our plum ink and Rick's near-black ink both pass.
+Round 19 pass-1 stills: row 7 character lines 3/21 -> 8/21 PASS (S01 cmdo 19.5 -> 5.0 px lit). Bands unchanged.
+The remaining wide readings (S05/S06 offA, S07 offB, S08 kidB/visM, S16 visM) are dark garments that render at ink level:
+real, fixed in the render, not in the measurer.
+- Row 28: character pixels inside the shot's blurred foreground band (fg_box) no longer count as visible legs (S07 offB:
+  311 px above the band, the rest is under the defocused books), so a close-up whose legs sit behind the occluder PASSes
+  as "not measurable", like legs behind a counter.

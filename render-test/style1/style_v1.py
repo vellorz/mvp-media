@@ -544,7 +544,7 @@ for _ln in ('H_doorL',):
     if _l and _l.type=='LIGHT': _l.data.color=(1.0,0.88,0.74)
 
 # 13g. torso K per shot and character (attribute nx_k), calibrated from the measured falloff (target 12.5 %); lighting differs per shot so one K per costume over/undershot
-_tks=os.path.join(ST,'torkshot.json'); TORK_SH=json.load(open(_tks)) if os.path.exists(_tks) else {}
+_tks=os.environ.get('NXTORKSH',os.path.join(ST,'torkshot20.json')); TORK_SH=json.load(open(_tks)) if os.path.exists(_tks) else {}   # r20: K 0 everywhere, row 10 via the 26aa cylinder
 for _m in bpy.data.materials:
     if not _m.get('nx_shade') or _m.get('nx_kattr'): continue
     _m['nx_kattr']=1; _N=_m.node_tree.nodes; _L=_m.node_tree.links
@@ -738,7 +738,7 @@ for m in bpy.data.materials:
             for d_ in range(1,r7+1): e_=np.minimum(e_,np.minimum(np.roll(t_e,d_,0),np.roll(t_e,-d_,0)))
             # r19: per-cast leg width on walk frames too (S01 cmdo walk read 9.5 vs 12-15): change the square radius by half
             #      the width error, measured as the median horizontal run after erosion
-            _LRw={'cmdo':1.14,'visW':13.5/11.3,'offA':13.5/15.8,'offB':13.5/15.1}.get(m.name.split('_')[0],1.0)
+            _LRw={'cmdo':1.14,'visW':13.5/11.3,'offA':13.5/15.8*13.5/15.9,'offB':13.5/15.1*13.5/16.2}.get(m.name.split('_')[0],1.0)   # r20: x 13.5/measured r19
             if abs(_LRw-1)>0.03:
                 rr_=[]
                 for yy in range(0,e_.shape[0],3):
@@ -764,7 +764,7 @@ for m in bpy.data.materials:
                     k_=min(er,max(0,(b0-a0-10)//2)); e_[yy,a0+k_:b0-k_]=sub[yy,a0+k_:b0-k_]
             # r19: per-cast leg width set from the r18 measure (leg tube px at Rick's 200 px head, target 13.5): each run is cut
             #      (or left wider) to median_now * 13.5 / measured, so every leg reads 12-15 regardless of the art's line weight.
-            _LR={'visW':13.5/11.3,'offA':13.5/15.8,'offB':13.5/15.1}.get(m.name.split('_')[0],1.0)
+            _LR={'visW':13.5/11.3,'offA':13.5/15.8*13.5/15.9,'offB':13.5/15.1*13.5/16.2}.get(m.name.split('_')[0],1.0)   # r20: x 13.5/measured r19 (S06 offA 15.9, S05 offB 16.2)
             if abs(_LR-1)>0.03:
                 rr_=[]
                 for yy in range(e_.shape[0]):
@@ -1596,7 +1596,7 @@ _ss17e=shot_setup
 def shot_setup(n,_p=_ss17e):
     _p(n)
     for m in _offm:
-        for b in [x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED']: b.inputs['Emission Strength'].default_value=0.95 if n=='S05' else 0.3
+        for b in [x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED']: b.inputs['Emission Strength'].default_value=float(os.environ.get('NXOFF05','0.5')) if n=='S05' else 0.3   # r20: 0.95 was compensating the ink-key bug (26x)
 # 25m row 12: the cool sticker rim still drew two white lines down every thin leg (S04 dock men read as white-striped poles).
 #     Rick's halo is nearly invisible on thin limbs: the rim now only draws around the opened silhouette (heads, torsos), grown
 #     by the rim width + 2 px so it still wraps their edge; limbs thinner than ~24 px @1080 keep only their ink line.
@@ -1783,7 +1783,7 @@ print('NX r19 face self-light', {k:len(v) for k,v in _femm.items()})
 #     garments, grey below 90, merge with the outline"), and the torso shading had nothing to fall off from. Each torso card's
 #     garment colour gets a hue-kept floor: LIGHTEN with the card's own median garment colour scaled to luminance NXGFLOOR
 #     (linear). The ink key reads the raw texture, so the outline stays ink; only the cloth lifts to a dark mid-tone.
-GFLOOR=float(os.environ.get('NXGFLOOR','0.10'))
+GFLOOR=float(os.environ.get('NXGFLOOR','0.07'))   # r20: 0.10 still rendered officers' tunics at ink level (S05 torso (13,9,29) = the limbs); 0.18 shows tunic, belt, pinstripe
 # r19: done on the PIXELS (the ink key reads the raw texture: offA's black jacket (24,21,23) was darker than the plum ink
 #      (50,28,42) and keyed to ink outright). Torso rows only (legs = lower 62 % of a body card stay dark tubes); plum ink
 #      pixels (R > 1.3 G, the outline ring and drawn seams) keep their colour.
@@ -1857,7 +1857,7 @@ def shot_setup(n,_p=_ssO):
 #     legs are the lower part of the kidA_body card, which the leg erosion (blegs only) never touched. That card's leg rows
 #     (lower 62 %) are cut per run to median x 13.5/19.9. (S01 cmdo's 9.5 px reading was the caption "commando" lying across
 #     its legs, not the legs: no change there.)
-_LRB={'kidA':13.5/19.9}
+_LRB={'kidA':13.5/19.9*13.5/15.4}   # r20: S11 kidA measured 15.4 in r19
 for m in bpy.data.materials:
     k_=m.name.split('_')[0]
     if not (m.node_tree and m.name.endswith('_body') and k_ in _LRB): continue
@@ -1956,3 +1956,122 @@ _ssU=shot_setup
 def shot_setup(n,_p=_ssU):
     _p(n)
     if 'NX_c6pivot' in bpy.data.objects: bpy.data.objects['NX_c6pivot'].rotation_euler=(0,0,math.radians(float(os.environ.get('NXC6YAW','30'))) if n=='S06' else 0)
+
+# 26v row 10 (r19/r20 calibration with mask-measured falloff): in some shots the torso falloff stayed 16-42 % with K=0 (the
+#     shading comes from the scene light itself, and the S06 carry-pose torso cards (_btop_q*) have no cylinder node). Those
+#     shots' torso cards get their own material copy that self-lights more (emission = the card's own colour), which flattens
+#     the light-to-shadow ratio toward Rick's 10-15 % without changing hue. Per shot+character strengths in NXTFILL (JSON).
+_TFILL={}
+_tfp=os.path.join(ST,'tfill.json')
+if os.path.exists(_tfp): _TFILL.update(json.load(open(_tfp)))
+if os.environ.get('NXTFILL'): _TFILL.update(json.loads(os.environ['NXTFILL']))
+_tfm={}
+for _o in bpy.data.objects:
+    _p_=_o.name.split('_')
+    if _o.type!='MESH' or len(_p_)<3 or f'{_p_[0]}_{_p_[1]}' not in _TFILL or not any(t_ in _o.name for t_ in ('_body','_btop')): continue
+    for _s in _o.material_slots:
+        m_=_s.material
+        if not m_ or not m_.node_tree or not any(x.type=='BSDF_PRINCIPLED' for x in m_.node_tree.nodes): continue
+        if not m_.get('nx_tfcopy'):
+            m2=m_.copy(); m2.name=f'{m_.name}__tf{_p_[0]}'; m2['nx_tfcopy']=1; _s.link='OBJECT'; _s.material=m2; m_=m2
+        b_=[x for x in m_.node_tree.nodes if x.type=='BSDF_PRINCIPLED'][0]
+        if b_.inputs['Base Color'].links and not b_.inputs['Emission Color'].links: m_.node_tree.links.new(b_.inputs['Base Color'].links[0].from_socket,b_.inputs['Emission Color'])
+        _tfm[m_.name]=float(_TFILL[f'{_p_[0]}_{_p_[1]}'])
+_ssV=shot_setup
+def shot_setup(n,_p=_ssV):
+    _p(n)
+    for mn_,v_ in _tfm.items():
+        for b_ in bpy.data.materials[mn_].node_tree.nodes:
+            if b_.type=='BSDF_PRINCIPLED': b_.inputs['Emission Strength'].default_value=max(b_.inputs['Emission Strength'].default_value,v_)
+print('NX r20 torso fill copies',len(_tfm))
+
+# 26w row 25 (r19 mask boxes: S05 offB head box right edge 0.849, the platform chrome starts at 0.84): the S05 frame slides
+#     NXS05SH of the frame width so the officers sit 2.5 % further left (lens shift; size, perspective and pose unchanged).
+_ssW=shot_setup
+def shot_setup(n,_p=_ssW):
+    _p(n)
+    if n=='S05' and 'cam_S05' in O:
+        c_=O['cam_S05'].data
+        if 'nx_sx0' not in c_: c_['nx_sx0']=c_.shift_x
+        c_.shift_x=c_['nx_sx0']+float(os.environ.get('NXS05SH','0.025'))
+
+# 26x rows 7/9/10 ROOT CAUSE (r20 probe of the torso node trees): the 12c/13b/13g torso-K hooks rewrote EVERY Map Range with
+#     To Min 1 and To Max < 1, and the card's ink key (luminance 0.022-0.036 -> ink 1..0) matches that too. So the ink key's
+#     To Max became 1-K: a bright garment was still mixed (1-K) toward flat ink (K 0.13 -> 87 % ink: the officers' tunics,
+#     kidB's and visM's coats rendered as ink blobs; K 0 -> a solid ink torso). The ink key gets its To Max back (0): only the
+#     drawn lines are ink, and K drives the cylinder shading alone.
+_nik=0
+for m_ in bpy.data.materials:
+    if not m_.node_tree: continue
+    for x_ in m_.node_tree.nodes:
+        if x_.type=='MAP_RANGE' and x_.inputs['Value'].links and x_.inputs['Value'].links[0].from_node.type=='RGBTOBW' \
+           and abs(x_.inputs['To Min'].default_value-1.0)<1e-6 and x_.outputs[0].links and x_.outputs[0].links[0].to_node.type=='MIX_SHADER':
+            for l_ in list(x_.inputs['To Max'].links): m_.node_tree.links.remove(l_)
+            x_.inputs['To Max'].default_value=0.0; _nik+=1
+print('NX r20 ink key To Max restored',_nik)
+
+# 26y clip (verifier r19, S17 1724): two inner spark rays ran down into the tree's top cone (the burst card sat in front of
+#     the apex at 0.8 of the tree distance). The burst now sits just BEHIND the apex (1.04 x the distance, scaled to keep
+#     its screen size), so the cone hides the downward rays and the burst reads as light from behind the top.
+_ss20y=shot_setup
+def shot_setup(n,_p=_ss20y):
+    _p(n)
+    if n!='S17': return
+    c=O['cam_S17']; tl_=[o for o in bpy.data.objects if o.name.startswith('T_') and o.type=='MESH' and 'tree' in o.name.lower()]
+    d=(tl_[0].matrix_world.translation-c.matrix_world.translation).length if tl_ else 12.0
+    k_=float(os.environ.get('NXSPKD','1.04'))
+    _on_screen(spark,c,sc.frame_current,0.5,0.775,d*k_); spark.scale=(1.7*k_/0.8,)*3
+
+# 26z row 16 (r19: S07 occluder blur sigma 3.5 px vs 6-14): the S07 foreground band is blurred harder (36 -> NXFG07 px @1080)
+#     and the band's feather grows, so the defocused books and floor no longer keep a sharp edge where the officer meets them.
+_ss20z=shot_setup
+def shot_setup(n,_p=_ss20z):
+    _p(n)
+    if n=='S07':
+        px=sc.render.resolution_x*sc.render.resolution_percentage/100/1080
+        N['NX_fgblur'].size_x=N['NX_fgblur'].size_y=max(3,round(float(os.environ.get('NXFG07','96'))*px))
+        N['NX_fgbandAA'].size_x=N['NX_fgbandAA'].size_y=max(2,round(28*px))
+
+# 26aa row 10 (r20 calibration, mask-measured falloff at K 0 and 0.4): the 6b/13g shade (K) only darkens a UV band that
+#     covers part of each torso, and on some cards the darkened side was the key side, so K moved the falloff by 0-3 %.
+#     K is set to 0 everywhere (torkshot20.json) and the 26j cylinder (1 - c t^2 across the drawn torso width, symmetric, so
+#     no side error) takes a strength c per shot and character from cylshot.json (object attribute nx_cylv; default 0.14):
+#     c = 0.14 + (12.5 % - measured falloff) / 0.8.
+_CYL={}
+_cyp=os.path.join(ST,'cylshot.json')
+if os.path.exists(_cyp): _CYL.update(json.load(open(_cyp)))
+_ncy2=0
+for m_ in bpy.data.materials:
+    if not (m_.node_tree and m_.get('nx_cyl')): continue
+    for x_ in m_.node_tree.nodes:
+        if x_.type=='MATH' and x_.operation=='MULTIPLY' and not x_.inputs[1].links and abs(x_.inputs[1].default_value-float(os.environ.get('NXCYL','0.14')))<1e-6 \
+           and x_.inputs[0].links and x_.inputs[0].links[0].from_node.type=='MATH' and x_.inputs[0].links[0].from_node.operation=='MINIMUM':
+            at_=m_.node_tree.nodes.new('ShaderNodeAttribute'); at_.attribute_type='OBJECT'; at_.attribute_name='nx_cylv'
+            m_.node_tree.links.new(at_.outputs['Fac'],x_.inputs[1]); _ncy2+=1
+print('NX r20 per-shot cylinder strength nodes',_ncy2)
+_ss20aa=shot_setup
+def shot_setup(n,_p=_ss20aa):
+    _p(n)
+    for ob in CHRMESH.get(n,[]):
+        ch=ob.name.split('_')[1] if ob.name.count('_')>=1 else ''
+        ob['nx_cylv']=float(_CYL.get(f'{n}_{ch}',float(os.environ.get('NXCYL','0.14'))))
+
+# 26ab row 10 (r20 test: the 26aa cylinder moved the falloff by < 2 %): the cylinder's width came from the WHOLE card's alpha box,
+#     and body cards are wider than the torso (coat tails, hands, the legs' spread), so the torso sat in the flat middle
+#     (t < 0.5). The centre and half-width now come from the torso rows (upper 38 % of the card) only.
+_nhw=0
+for m_ in bpy.data.materials:
+    if not (m_.node_tree and m_.get('nx_cyl')): continue
+    img_=[x for x in m_.node_tree.nodes if x.type=='TEX_IMAGE']
+    if not img_ or not img_[0].image: continue
+    im_=img_[0].image; w_,h_=im_.size
+    if w_<64: continue
+    a_=np.array(im_.pixels[:],dtype=np.float32).reshape(h_,w_,4)[...,3][int(h_*0.62):]; ys_,xs_=np.where(a_>0.5)
+    if not len(xs_): continue
+    xc_=(xs_.min()+xs_.max())/2/w_; hw_=max(1e-3,(xs_.max()-xs_.min())/2/w_)
+    for x_ in m_.node_tree.nodes:
+        if x_.type=='MATH' and x_.operation=='DIVIDE' and x_.inputs[0].links and x_.inputs[0].links[0].from_node.type=='MATH' \
+           and x_.inputs[0].links[0].from_node.operation=='SUBTRACT' and x_.inputs[0].links[0].from_node.inputs[0].links \
+           and x_.inputs[0].links[0].from_node.inputs[0].links[0].from_node.type=='SEPXYZ' and not x_.inputs[1].links:
+            x_.inputs[0].links[0].from_node.inputs[1].default_value=xc_; x_.inputs[1].default_value=hw_; _nhw+=1
+print('NX r20 cylinder fitted to the torso rows',_nhw)

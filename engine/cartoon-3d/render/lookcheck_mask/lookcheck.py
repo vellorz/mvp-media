@@ -512,7 +512,7 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
             if c['box'][3] >= 0.97: r.add('PASS', f"{s['id']} {c.get('name','char')}: legs leave the frame (box bottom {c['box'][3]:.2f}), width not measurable here"); continue
             _lm = lc.cmask(s['id'], c.get('mask_id'))
             if _lm is not None and c.get('torso'):
-                _ty = int(c['torso'][3] * _lm.shape[0]) + 6; _vis = int(_lm[_ty:].sum())
+                _ty = int(c['torso'][3] * _lm.shape[0]) + 6; _fy = int(s['fg_box'][1] * _lm.shape[0]) if s.get('fg_box') else _lm.shape[0]; _vis = int(_lm[_ty:max(_ty, _fy)].sum())   # London Dec 1: legs inside the blurred foreground band are hidden by the occluder
                 if _vis < 400: r.add('PASS', f"{s['id']} {c.get('name','char')}: legs not visible (mask: {_vis} character px below the torso; behind the counter / foreground / frame edge), width not measurable here"); continue
             _fr = s.get('still_frame'); _cx = [k['box'] for k in shot.get('captions', []) if _fr is not None and k.get('start', -1) <= _fr <= k.get('end', -1) + 30]
             wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'), _cx, lc.cmask(s['id'], c.get('mask_id'), 0))

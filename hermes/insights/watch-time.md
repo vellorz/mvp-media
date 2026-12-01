@@ -20,7 +20,7 @@ Buffer refreshes TikTok and Instagram numbers about once a day, so new videos fi
 
 | Posted (Central) | Platform | Video | Views | Avg watched | Length | Completion |
 |---|---|---|---|---|---|---|
-| Nov 29, 7:18 PM | YouTube | FC Barcelona Started With a Newspaper Ad in 1899 / Football History #shorts (https://www.youtube.com/watch?v=kU_6bwgM--U) | 7134 | not available | 59.0 s | — |
+| Nov 29, 7:18 PM | YouTube | FC Barcelona Started With a Newspaper Ad in 1899 / Football History #shorts (https://www.youtube.com/watch?v=kU_6bwgM--U) | 7269 | not available | 59.0 s | — |
 | Nov 29, 7:03 PM | Instagram | bcn_1440x2560.mp4 (https://www.instagram.com/reel/DgWLZ0xPOCD/) | 1612 | 28.6 s | not recorded | — |
 | Nov 29, 7:02 PM | Facebook | bcn_1440x2560.mp4 (https://www.facebook.com/reel/4513413898907931/) | 281 | 8.5 s | 58.9 s | 14.4% |
 | Nov 29, 6:04 PM | TikTok | bcn_1440x2560.mp4 (https://tiktok.com/@modernvistaprintsshop/video/7713748171863772429) | 1104 | 27.4 s | not recorded | — |

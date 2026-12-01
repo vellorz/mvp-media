@@ -42,6 +42,21 @@ def will_doc(name, W=1024, H=1400, seed=11, lines_hl=0):
     text(d, (220, H - 150), 'Paris', font(FSI, 64), (70, 40, 48))
     det(im, base, seed + 500, 0.5).save(T + name + '.png')
 
+def rules_doc(name, W=1024, H=1400, seed=21):
+    """r25 (verifier row 22): the prize STATUTES the S13 stamp lands on - blue-grey printed paper, NOT the cream handwritten will"""
+    base = (214, 226, 236); im = wash(W, H, base, 0.05, seed, 0.03); d = ImageDraw.Draw(im)
+    jr(d, 30, 30, W - 30, H - 30, 8, (40, 60, 110), seed)
+    text(d, (W / 2, 120), 'STATUTES', font(FS, 110), (30, 50, 110), stroke=1, sf=(30, 50, 110))
+    text(d, (W / 2, 230), 'PRIZE RULES 1900', font(FS, 60), (30, 50, 110))
+    r = random.Random(seed); y = 330
+    for k in range(15):
+        d.text((90, y - 16), '\u00a7' + str(k + 1), font=font(FS, 40), fill=(30, 50, 110))
+        x = 190
+        while x < W - 90 - r.uniform(0, 160):
+            w_ = r.uniform(30, 110); d.rectangle([x, y - 6, x + w_, y + 8], fill=(60, 70, 96)); x += w_ + r.uniform(14, 22)
+        y += 62
+    det(im, base, seed + 500, 0.4).save(T + name + '.png')
+
 def scroll_long(name, W=1024, H=4096, seed=13):
     """the absurdly long will scroll for the 'line by line' gag"""
     base = (238, 226, 198); im = wash(W, H, base, 0.06, seed, 0.02); d = ImageDraw.Draw(im)
@@ -126,7 +141,7 @@ def europe_map(name, W=2048, H=2048, seed=71):
         d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=(150, 40, 48))
     for (x, y), lab, dx in ((S, 'STOCKHOLM', 0), (Pp, 'PARIS', 0)):
         d.ellipse([x - 34, y - 34, x + 34, y + 34], fill=(150, 40, 48), outline=(60, 30, 30), width=8)
-        text(d, (x + dx, y - 90), lab, font(FS, 96), (60, 36, 40), stroke=4, sf=(250, 240, 220))
+        text(d, (x + dx, y - 80), lab, font(FS, 64), (60, 36, 40), stroke=4, sf=(250, 240, 220))   # r25 (verifier row 20: STOCKHOLM cut at both frame edges): 1.64 m -> 1.10 m wide
     text(d, (1250, 1800), 'EUROPE', font(FSR, 70), mul(land, 0.6))
     det(im, sea, seed + 9, 0.5).save(T + name + '.png')
 
@@ -173,7 +188,7 @@ if __name__ == '__main__':
     PC.sky('sky_sth', (110, 150, 210), (250, 214, 170), 17, 5, (252, 246, 236))
     PC.sky('sky_paris', (110, 164, 214), (240, 228, 200), 19, 7, (252, 248, 240))
     # props / world text
-    will_doc('will0'); will_doc('will_hl', lines_hl=6); scroll_long('scroll'); bonds('bond')
+    will_doc('will0'); will_doc('will_hl', lines_hl=6); rules_doc('rules0'); scroll_long('scroll'); bonds('bond')
     for y in (1897, 1898, 1899, 1900): calendar(f'cal{y}', y)
     date_banner('banner1901'); club_sign('sign_club'); stamp('stamp'); dynamite_label('dyn_label'); europe_map('map_eu'); money_bag('moneybag')
     for k, (t, e) in enumerate([('PHYSICS', 'atom'), ('CHEMISTRY', 'flask'), ('MEDICINE', 'cross'), ('LITERATURE', 'book'), ('PEACE', 'dove')]):

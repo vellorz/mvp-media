@@ -28,6 +28,8 @@ for n,f in jobs:
                 t_=o.name[len(ins)+1:]; b_=20+3*i   # r23: lookcheck_mask ids (London dkaisr): 20+3k limbs, 21+3k torso, 22+3k head/hair/hat
                 o.pass_index=b_ if ('blegs' in t_ or t_.startswith('arm') or t_.startswith('ap')) else (b_+1 if (t_.startswith('body') or t_.startswith('btop')) else b_+2)
         mp[ins.split('_')[1]]=20+3*i
+    for o in bpy.data.objects:   # r25 (row 16 fg_mask_id, a76lkz 9466151): the defocused foreground occluder gets id 5
+        if o.type=='MESH' and o.name.startswith(n+'_fg_'): o.pass_index=5
     MAP[f'{n}_{f:04d}']=mp
     sc.render.filepath=f'{OUT}/{n}_{f:04d}.exr'; bpy.ops.render.render(write_still=True); im=bpy.data.images.load(sc.render.filepath); w_,h_=im.size; px=np.array(im.pixels[:],dtype=np.float32).reshape(h_,w_,4)[::-1,:,0]; bpy.data.images.remove(im)
     ix=np.round(px).astype(int); bx={}

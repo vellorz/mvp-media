@@ -364,7 +364,7 @@ if __name__=='__main__':
         _fm=os.environ.get('FGMASK','/root/cc/blend/fgmask')+f'/fg_{f:04d}.png'
         if os.path.exists(_fm):   # r19b (row 16): keep the delivery sharpen off the defocused occluder (matte from the render's fg_mask_out node)
             _m=np.clip(np.asarray(Image.open(_fm).convert("L").resize((o2.shape[1],o2.shape[0])),np.float32)[...,None]/255.0*1.8,0,1)
-            o2=o2*(1-_m)+cv2.GaussianBlur(o2.astype(np.float32),(0,0),7.0*o2.shape[1]/1080)*_m
+            o2=o2*(1-_m)+cv2.GaussianBlur(o2.astype(np.float32),(0,0),3.0*o2.shape[1]/1080)*_m   # r25 (row 16 edge measurer 5bd0bd6: 7 px on top of the lens blur read 15 px)
         im=Image.fromarray((o2*255+0.5).astype(np.uint8)).convert('RGBA')
         cur=[c for c in CAPS if c[0]<=f<c[2]]
         if cur:

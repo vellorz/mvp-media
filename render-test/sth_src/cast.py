@@ -423,7 +423,11 @@ def arm(name,prop=None,straight=None):
     def mitt(): d.ellipse([150,662,250,762],fill=K)   # r6det: mitten 100 px (was 84)
     mitt()
     if prop=='bag': d.rectangle([90,760,310,890],fill=(200,170,120,255),outline=K,width=11); d.arc([140,700,260,820],180,360,fill=K,width=9); d.rectangle([150,790,250,830],fill=(200,40,40,255)); d.line([100,800,300,800],fill=dk((200,170,120),0.7),width=4)
-    if prop=='box': d.rectangle([100,740,300,880],fill=(60,120,180,255),outline=K,width=11); d.line([200,740,200,880],fill=(250,230,120,255),width=16); d.line([100,810,300,810],fill=(250,230,120,255),width=16); d.polygon([(100,740),(140,740),(100,780)],fill=(40,96,150,255))
+    if prop=='box':   # r25 (verifier grip: the box hung off one mitten corner like a pasted card): gift box carried by its ribbon bow, mitten closed round the knot
+        d.rectangle([90,742,310,892],fill=(60,120,180,255),outline=K,width=11); d.line([200,742,200,892],fill=(250,230,120,255),width=16); d.line([90,815,310,815],fill=(250,230,120,255),width=16)
+        d.polygon([(90,742),(132,742),(90,784)],fill=(40,96,150,255))
+        d.ellipse([118,690,198,748],outline=(250,230,120,255),width=14); d.ellipse([202,690,282,748],outline=(250,230,120,255),width=14)
+        d.line([200,700,200,744],fill=(250,230,120,255),width=18); mitt()
     if prop=='chalk': d.rectangle([186,740,214,800],fill=(250,250,250,255),outline=K,width=6)
     if prop=='pen': d.line([200,720,200,880],fill=(20,20,24,255),width=16); d.polygon([(192,880),(208,880),(200,900)],fill=K)
     if prop=='redpen': d.line([200,720,200,880],fill=(196,30,30,255),width=16); d.polygon([(192,880),(208,880),(200,900)],fill=K)
@@ -487,7 +491,7 @@ def arm(name,prop=None,straight=None):
     if prop in ('box','bag','paper','megaphone','camera'): mitt()   # the mitten sits over the prop so it is held, not floating
     return noodle(im,BEND.get(prop,18) if straight is None else straight)
 # r7 (owner Nov 19: forearms stuck out sideways and swung across faces): natural hang 18 deg; 'armS' = straight card for raised and gripping arms
-BEND={'suitcase':0,'ball':10,'dumbbell':8,'musket':0,'shovel':6,'spyglass':25,'quill':30,'bow':4,'cane':10,'basket':22,'oar':0,'lantern':18,'phone':28,'pennant':0,'megaphone':15,'paper':20,'bag':20,'box':25,'camera':25,'chalk':30,'pen':30,'redpen':30,'tag':16,'songbook':24,'mug':26}
+BEND={'suitcase':0,'ball':10,'dumbbell':8,'musket':0,'shovel':6,'spyglass':25,'quill':30,'bow':4,'cane':10,'basket':22,'oar':0,'lantern':18,'phone':28,'pennant':0,'megaphone':15,'paper':20,'bag':20,'box':10,'camera':25,'chalk':30,'pen':30,'redpen':30,'tag':16,'songbook':24,'mug':26}
 AW=26   # rule 336a (DC 09eca41)   # r4 (rule 329, from Detroit e1ed5d1: Rick arms 5.5-6 % H): was 38
 NBOW=190   # r4: control-point offset in px (sagitta = NBOW/2)
 def noodle(hand,deg,ey=330):

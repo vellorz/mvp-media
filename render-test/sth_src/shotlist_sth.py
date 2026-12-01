@@ -38,7 +38,7 @@ for n,(a,b) in SH.items():
         _hid=_lr is not None and _lr<0.05   # r22 (row 28): mask render shows the leg cards hidden behind furniture/frame (visible leg area < 0.05 x head width^2; free legs read 0.08-0.22): not measurable, the dark runs below the torso are the desk
         if c.get('torso'): cb.append(dict(name=c['name'],box=c['box'],torso=c['torso'],key_side=c['key_side'],hero=(c['name'] in HERO) and not _hid,costume_texture=HERO.get(c['name'],''),shading='cylinder',legs_hidden=_hid,legs_visible_ratio=None if _lr is None else round(_lr,3),**({'mask_id':MM[key][c['name']]} if c['name'] in MM.get(key,{}) else {})))
     s=dict(**({'mask_npy':MB[key]['_ids']} if MB.get(key,{}).get('_ids') else {}),id=n,start=a,end=b,beat=be,vignette=vg,exterior=ex,sky=(SKY.get(n) if sky=='SKY' else None),shot=shot,speaking=spk,head_boxes=hb,char_boxes=cb,
-           fg_bokeh=fgb,fg_box=(B.get(key+'_fg') if fgb else None),focus_box=(big['head'] if (fgb and big) else None),macro=mac,busy_or_dark=busy,pale_rim=True,
+           fg_bokeh=fgb,fg_box=(B.get(key+'_fg') if fgb else None),fg_mask_id=(5 if fgb else None),focus_box=(big['head'] if (fgb and big) else None),macro=mac,busy_or_dark=busy,pale_rim=True,
            visible_light_source=vis,shadow='directional',organic=False,still=f'{key}.png',still_frame=fr,faces_in_frame=bool(hb))
     if __import__('os').path.exists(f'/root/cc/style_s2_g/{key}.png'): s['still_seed2']=f'/root/cc/style_s2_g/{key}.png'
     scenes.append(s)
@@ -70,7 +70,7 @@ shot=dict(video='stockholm',genre='daylight',tier='heavy',fps=30,
        dict(name='act 2 (S06-S13)',easter_eggs=['the thrown will still in the parlour bin when the family gives in (S13)','KR stamped money bag (S09)']),
        dict(name='act 3 (S14-S17)',easter_eggs=['the PEACE dove flies back over Stockholm (S17)'])],
  prop_state=[dict(prop='the will',act=1,state='flat on the parlour table',shot='S01'),dict(prop='the will',act=2,state='thrown, lands in the bin',shot='S06'),
-             dict(prop='the will',act=2,state='still crumpled in the bin beside the table',shot='S13',frame=1300),dict(prop='dynamite stick',act=2,state='POP: turns into a dove',shot='S12',frame=1246),dict(prop='the dove',act=3,state='flies back over Stockholm (callback)',shot='S17',frame=1840),
+             dict(prop='the will',act=2,state='still crumpled in the bin beside the table (the flat sheet on the table is the blue STATUTES the stamp lands on)',shot='S13',frame=1300),dict(prop='the prize statutes',act=2,state='blue printed sheet on the parlour table, stamped APPROVED',shot='S13',frame=1340),dict(prop='dynamite stick',act=2,state='POP: turns into a dove',shot='S12',frame=1246),dict(prop='the dove',act=3,state='flies back over Stockholm (callback)',shot='S17',frame=1840),
              dict(prop='the will scroll',act=2,state='unrolled to the floor',shot='S10')],
  origin_props=[dict(prop='the will in the parlour bin',left_at='S06')],
  opener_transient_f=2, hook=dict(type='flip',speed=141.8,t=1.0),

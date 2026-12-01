@@ -1,0 +1,1249 @@
+{
+ "about": "Living Rick motion library (rule 363). APPEND ONLY: never delete or rewrite an entry; add a new one with \"supersedes\".",
+ "measured_sets": [
+  {
+   "date": "2026-11-23",
+   "videos": [
+    "05_5WMQhPObNqQ",
+    "08_t3OXkhlI6NQ",
+    "13_nzbkkEZFM8g",
+    "21_e9NoHjAXYIY",
+    "23_TRUkQ1wbV2E"
+   ],
+   "strips": 70,
+   "usable_both": 63,
+   "measurers": 2,
+   "agreement": {
+    "head": {
+     "presence_agree": "53/63",
+     "pct": 84,
+     "both_moved": 20,
+     "start_n": 20,
+     "start_pm1": 80,
+     "start_pm2": 80
+    },
+    "arms": {
+     "presence_agree": "56/63",
+     "pct": 89,
+     "both_moved": 29,
+     "start_n": 29,
+     "start_pm1": 83,
+     "start_pm2": 90
+    },
+    "torso": {
+     "presence_agree": "55/63",
+     "pct": 87,
+     "both_moved": 15,
+     "start_n": 15,
+     "start_pm1": 80,
+     "start_pm2": 80
+    },
+    "legs": {
+     "presence_agree": "60/63",
+     "pct": 95,
+     "both_moved": 5,
+     "start_n": 5,
+     "start_pm1": 100,
+     "start_pm2": 100
+    },
+    "leader_agree": "41/63 = 65%",
+    "head_type_agree": "9/20"
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "videos": [
+    "03",
+    "04",
+    "10",
+    "12",
+    "14",
+    "22",
+    "24"
+   ],
+   "labels": 347,
+   "note": "mined from new-analysis-2 labels (one labeller per video)"
+  }
+ ],
+ "items": [
+  {
+   "id": "combo/tilt_talk",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "talking beat: head tilts and the torso leans the same way on the same frame, free arm opens palm-out within 1 f; legs planted",
+   "legs": "still",
+   "evidence": [
+    "#21 f1149-1152",
+    "#23 f1236-1238",
+    "#08 f790-791"
+   ],
+   "preview": "ours/combo_tilt_talk_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_tilt_talk.jpg",
+   "code": "lib.combo(ch, f, \"tilt_talk\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/lean_reach",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "reach for something: head turns toward it, body leans in 15-30 deg on the same frame, near arm reaches within 0-1 f; legs planted (knees bend only on deep leans)",
+   "legs": "still",
+   "evidence": [
+    "#13 f717-722",
+    "#08 f983-985",
+    "#23 f504-508",
+    "#21 f1054-1061"
+   ],
+   "preview": "ours/combo_lean_reach_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_lean_reach.jpg",
+   "code": "lib.combo(ch, f, \"lean_reach\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/laugh_lean_back",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "big laugh: head tips back and the body leans back ~10 deg together, one hand to belly or hat; legs planted, a small bob",
+   "legs": "still",
+   "evidence": [
+    "#05 f127-139",
+    "#23 f677-680",
+    "#05 f771-776",
+    "#13 f639-644"
+   ],
+   "preview": "ours/combo_laugh_lean_back_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_laugh_lean_back.jpg",
+   "code": "lib.combo(ch, f, \"laugh_lean_back\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/laugh_bob",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "laughing bob: torso bobs on 3-frame beats, head rides with it, arms and legs hold",
+   "legs": "still",
+   "evidence": [
+    "#23 f1072-1080",
+    "#23 f1448-1456",
+    "#05 f1798-1808"
+   ],
+   "preview": "ours/combo_laugh_bob_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_laugh_bob.jpg",
+   "code": "lib.combo(ch, f, \"laugh_bob\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/swing_down",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "stamp/strike: arm already raised swings down in 2-4 drawn frames while the body leans into it ~15 deg on the same beat; head tilts at the hit; legs planted",
+   "legs": "still",
+   "evidence": [
+    "#21 f359-373",
+    "#05 f22-31"
+   ],
+   "preview": "ours/combo_swing_down_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_swing_down.jpg",
+   "code": "lib.combo(ch, f, \"swing_down\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/toss",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "lift then throw: hand lifts to shoulder, then flings out on the next beat; head tilts with the release; legs planted",
+   "legs": "still",
+   "evidence": [
+    "#21 f430-443",
+    "#23 f1297-1300"
+   ],
+   "preview": "ours/combo_toss_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_toss.jpg",
+   "code": "lib.combo(ch, f, \"toss\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/point_out_tilt",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "point at something: arm snaps out and the head tilts toward it on the same frame; torso and legs hold",
+   "legs": "still",
+   "evidence": [
+    "#23 f933-941",
+    "#21 f1579-1585",
+    "#23 f1127"
+   ],
+   "preview": "ours/combo_point_out_tilt_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_point_out_tilt.jpg",
+   "code": "lib.combo(ch, f, \"point_out_tilt\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/turn_and_point",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "head turns toward the target in steps, torso leans with the head on the same frame, the near arm points within 2-6 f (Rick #21 f1579->1585); legs planted",
+   "legs": "still",
+   "evidence": [
+    "#21 f1579-1585",
+    "#22 f1253-1256 (old labels)",
+    "#23 f933"
+   ],
+   "preview": "ours/combo_turn_and_point_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_turn_and_point.jpg",
+   "code": "lib.combo(ch, f, \"turn_and_point\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/eureka_point_up",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "idea: face snaps (smug), head tilts back and the body leans back ~10 deg on the same frame, one arm points up 2 f earlier or with it; legs planted",
+   "legs": "still",
+   "evidence": [
+    "#21 f217-219",
+    "#04 f343-344 (old labels)"
+   ],
+   "preview": "ours/combo_eureka_point_up_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_eureka_point_up.jpg",
+   "code": "lib.combo(ch, f, \"eureka_point_up\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/victory_up",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "cheer: both arms dip for 2 f (anticipation) then shoot up; the body stretches up on the same frame; legs planted",
+   "legs": "still",
+   "evidence": [
+    "#08 f2027-2034",
+    "#03 f1619-1639 (old labels)"
+   ],
+   "preview": "ours/combo_victory_up_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_victory_up.jpg",
+   "code": "lib.combo(ch, f, \"victory_up\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/dip_talk",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "set down / concede: arm lowers, head tilts and the body dips on the same frame; legs planted",
+   "legs": "still",
+   "evidence": [
+    "#13 f1144-1146",
+    "#13 f639-644"
+   ],
+   "preview": "ours/combo_dip_talk_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_dip_talk.jpg",
+   "code": "lib.combo(ch, f, \"dip_talk\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/panic_clutch",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "panic: both hands grab the head/neck on the same frame as a head tilt and side lean, then a shake every 2 f; legs planted",
+   "legs": "still",
+   "evidence": [
+    "#21 f1468-1470",
+    "#22 f1325-1327 (old labels)"
+   ],
+   "preview": "ours/combo_panic_clutch_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_panic_clutch.jpg",
+   "code": "lib.combo(ch, f, \"panic_clutch\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/startle_dash",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "startle then exit: head turns up/toward the threat in steps, then the body leans forward 25-30 deg, arms swing and the legs run (the only combo where legs lead the exit)",
+   "legs": "run",
+   "evidence": [
+    "#23 f1346-1356",
+    "#13 f717-722"
+   ],
+   "preview": "ours/combo_startle_dash_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_startle_dash.jpg",
+   "code": "lib.combo(ch, f, \"startle_dash\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/glance_shift",
+   "kind": "combo",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "nervous glance: look away and back while the weight shifts foot to foot (stride drawing for 4 f); arms hold",
+   "legs": "shift",
+   "evidence": [
+    "#21 f1229-1240"
+   ],
+   "preview": "ours/combo_glance_shift_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_glance_shift.jpg",
+   "code": "lib.combo(ch, f, \"glance_shift\", side, face)  (motion_combos.json)",
+   "owner": "approved by default (MEASURED, opt-in per build)"
+  },
+  {
+   "id": "combo/look_back_shrug",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "look back over the shoulder, then shrug: head steps round (front, 3/4, strong 3/4) with the torso twisting, snaps to a 3/4 back view looking behind and holds, comes back round to front, then shrugs with a head tilt",
+   "legs": "still",
+   "evidence": [
+    "#22 f466-473 (front, 3/4, back with the torso following)",
+    "#03 f80 (whole drawing flips toward 3/4 back in 1 f)",
+    "owner Nov 23: must really turn to look back"
+   ],
+   "preview": "ours/round7/combo_look_back_shrug_r5man.gif",
+   "reference_sheet": "REFERENCE_SHEETS/round7/REF_look_back_shrug.jpg",
+   "code": "lib.combo(ch, f, \"look_back_shrug\", side, face)  (motion_combos.json)",
+   "owner": "AWAITING OWNER APPROVAL",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "change": "redrawn from the owner's notes (round 7)",
+     "previous_desc": "look back over the shoulder, then shrug: turn in steps, both arms shrug 2 f after the turn lands, head tilts, lean 4 deg",
+     "previous_preview": "ours/combo_look_back_shrug_*.gif",
+     "previous_reference_sheet": "REFERENCE_SHEETS/REF_look_back_shrug.jpg"
+    },
+    "round 8 (owner review 2, Nov 23 14:46Z): reworked; previous version kept in motion_combos.json previous_r7",
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "combo/startle_recoil",
+   "kind": "combo",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "startle: the face changes every few frames (startle, shock, nervous), the body jumps up and stretches with a lean back and both arms flung, jolt ticks round the head, lands in a squash, a sweat drop, a nervous tremble, then a hand to the chest",
+   "legs": "still",
+   "evidence": [
+    "#14 f570-576 impact ticks",
+    "#04 f394 and #14 f1168 sweat drop",
+    "#23 f1346-1352 wide-eyed look up (measured startle)",
+    "owner Nov 23: not a fixed face, show the startle"
+   ],
+   "preview": "ours/round7/combo_startle_recoil_r5woman.gif",
+   "reference_sheet": "REFERENCE_SHEETS/round7/REF_startle_recoil.jpg",
+   "code": "lib.combo(ch, f, \"startle_recoil\", side, face)  (motion_combos.json)",
+   "owner": "AWAITING OWNER APPROVAL",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "change": "redrawn from the owner's notes (round 7)",
+     "previous_desc": "startle: face snaps to shock, head drops 2 f, body leans back 8 deg and squashes on the same frame, both arms fling up; legs planted",
+     "previous_preview": "ours/combo_startle_recoil_*.gif",
+     "previous_reference_sheet": "REFERENCE_SHEETS/REF_startle_recoil.jpg"
+    }
+   ]
+  },
+  {
+   "id": "combo/double_take",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "double take, slowed so it reads: glance at it and back (held), a blank front-on beat with a blink, a 2-frame dip, then the snap to a strong turn with a shock face, a little jump, jolt ticks and a sweat drop",
+   "legs": "still",
+   "evidence": [
+    "#24 f1034-1036 snap with one in-between",
+    "#14 f570-576 impact ticks",
+    "owner Nov 23: too quick, show the double take"
+   ],
+   "preview": "ours/round7/combo_double_take_r5man.gif",
+   "reference_sheet": "REFERENCE_SHEETS/round7/REF_double_take.jpg",
+   "code": "lib.combo(ch, f, \"double_take\", side, face)  (motion_combos.json)",
+   "owner": "AWAITING OWNER APPROVAL",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "change": "redrawn from the owner's notes (round 7)",
+     "previous_desc": "double take: glance at it (1 level), back to front, hold 6 f, then snap to a strong turn with a shock face, both arms up, head drop",
+     "previous_preview": "ours/combo_double_take_*.gif",
+     "previous_reference_sheet": "REFERENCE_SHEETS/REF_double_take.jpg"
+    },
+    "round 8 (owner review 2, Nov 23 14:46Z): reworked; previous version kept in motion_combos.json previous_r7",
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "combo/wave_hello",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "wave: near arm raises (lift) then alternates two wave drawings every 3 f, head tilts toward the wave, a small body bob",
+   "legs": "still",
+   "evidence": [
+    "#05 f139 hat wave (one measurer)",
+    "#05 f469 (one measurer)"
+   ],
+   "preview": "ours/combo_wave_hello_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_wave_hello.jpg",
+   "code": "lib.combo(ch, f, \"wave_hello\", side, face)  (motion_combos.json)",
+   "owner": "AWAITING OWNER APPROVAL",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "change": "owner approved (not flagged in his review)"
+    }
+   ]
+  },
+  {
+   "id": "combo/clap",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "clap: elbows out to the sides, mittens meet just under the chin every 6 frames, a burst of short dashes at each clap, the head nods on the claps",
+   "legs": "still",
+   "evidence": [
+    "#08 f1116 (hands come together in front, one measurer)",
+    "#12 f37-38 (burst lines)",
+    "#14 f570-576 (impact ticks)",
+    "owner Nov 23 (elbows out, clap in front of the chin, sound dashes)"
+   ],
+   "preview": "ours/round7/combo_clap_r5man.gif",
+   "reference_sheet": "REFERENCE_SHEETS/round7/REF_clap.jpg",
+   "code": "lib.combo(ch, f, \"clap\", side, face)  (motion_combos.json)",
+   "owner": "AWAITING OWNER APPROVAL",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "change": "redrawn from the owner's notes (round 7)",
+     "previous_desc": "clap: both forearms meet in front every 3 f, head nods with the claps",
+     "previous_preview": "ours/combo_clap_*.gif",
+     "previous_reference_sheet": "REFERENCE_SHEETS/REF_clap.jpg"
+    },
+    "round 8 (owner review 2, Nov 23 14:46Z): reworked; previous version kept in motion_combos.json previous_r7",
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "combo/cross_arms_huff",
+   "kind": "combo",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "huff: arms cross, head turns away and tips up with an annoyed face; shoulders rise on a breath in, then drop with a puff of air out of the nose (blow arcs and a cloud), a second smaller huff",
+   "legs": "still",
+   "evidence": [
+    "#04 f1464-1497 (blow arcs under the mouth)",
+    "#23 f1509 (both hands held across the chest)",
+    "owner Nov 23: he never really huffs"
+   ],
+   "preview": "ours/round7/combo_cross_arms_huff_r5woman.gif",
+   "reference_sheet": "REFERENCE_SHEETS/round7/REF_cross_arms_huff.jpg",
+   "code": "lib.combo(ch, f, \"cross_arms_huff\", side, face)  (motion_combos.json)",
+   "owner": "AWAITING OWNER APPROVAL",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "change": "redrawn from the owner's notes (round 7)",
+     "previous_desc": "huff: both arms cross, head turns away one level and tilts up, body leans back 4 deg; legs planted",
+     "previous_preview": "ours/combo_cross_arms_huff_*.gif",
+     "previous_reference_sheet": "REFERENCE_SHEETS/REF_cross_arms_huff.jpg"
+    }
+   ]
+  },
+  {
+   "id": "combo/akimbo_scold",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 6)",
+   "desc": "scold: hands on hips, body leans in 6 deg toward the listener on the same frame, head tilts; legs planted",
+   "legs": "still",
+   "evidence": [
+    "#03 f466-485 akimbo (old labels)",
+    "#22 f212-235 akimbo (old labels)"
+   ],
+   "preview": "ours/combo_akimbo_scold_*.gif",
+   "reference_sheet": "REFERENCE_SHEETS/REF_akimbo_scold.jpg",
+   "code": "lib.combo(ch, f, \"akimbo_scold\", side, face)  (motion_combos.json)",
+   "owner": "AWAITING OWNER APPROVAL",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "change": "owner approved (not flagged in his review)"
+    }
+   ]
+  },
+  {
+   "id": "combo/think_chin",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "think: hand to the chin, head tilts and turns a little, the hand taps the chin three times (out 4 frames, back on the chin, every 10 frames), three small thought bubbles; ends on face2 (an idea)",
+   "legs": "still",
+   "evidence": [
+    "#24 f1112-1116 (right forearm and hand rise to the chin)",
+    "#08 f1116 (hand at the chin, one measurer)",
+    "owner Nov 23: tap the chin as if thinking, not too quick"
+   ],
+   "preview": "ours/round7/combo_think_chin_r5man.gif",
+   "reference_sheet": "REFERENCE_SHEETS/round7/REF_think_chin.jpg",
+   "code": "lib.combo(ch, f, \"think_chin\", side, face)  (motion_combos.json)",
+   "owner": "AWAITING OWNER APPROVAL",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "change": "redrawn from the owner's notes (round 7)",
+     "previous_desc": "think: hand to chin, head tilts toward the hand and turns one level, body leans 3 deg; legs planted",
+     "previous_preview": "ours/combo_think_chin_*.gif",
+     "previous_reference_sheet": "REFERENCE_SHEETS/REF_think_chin.jpg"
+    },
+    "round 8 (owner review 2, Nov 23 14:46Z): reworked; previous version kept in motion_combos.json previous_r7",
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "combo/turn_away_back",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "turn away and back: the head steps round through a side angle (front, 3/4, strong 3/4), shows a 3/4 back view, then the full back; holds; comes back the same way through the side angle to front; the torso dips with it",
+   "legs": "still",
+   "evidence": [
+    "#22 f466-473 (front, 3/4, back)",
+    "#04 f349-350 and #05 f577-580 back views",
+    "owner Nov 23: show a side angle on the way round"
+   ],
+   "preview": "ours/round7/combo_turn_away_back_r5hat.gif",
+   "reference_sheet": "REFERENCE_SHEETS/round7/REF_turn_away_back.jpg",
+   "code": "lib.combo(ch, f, \"turn_away_back\", side, face)  (motion_combos.json)",
+   "owner": "AWAITING OWNER APPROVAL",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "change": "redrawn from the owner's notes (round 7)",
+     "previous_desc": "turn away then back: front <-> back-of-head as a 1-frame snap (hair redrawn on the same frame), torso dips 4 deg the same frame, arms hold; back to the face 18 f later",
+     "previous_preview": "ours/combo_turn_away_back_*.gif",
+     "previous_reference_sheet": "REFERENCE_SHEETS/REF_turn_away_back.jpg"
+    },
+    "round 8 (owner review 2, Nov 23 14:46Z): reworked; previous version kept in motion_combos.json previous_r7",
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "pose/reach",
+   "kind": "arm_pose",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "evidence": [
+    "#13 f722, #08 f983, #21 f1054-1061, #23 f506"
+   ],
+   "code": "cast.POSES[\"reach\"]; lib.gesture(ch, sx, f, \"reach\")"
+  },
+  {
+   "id": "pose/swing",
+   "kind": "arm_pose",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "evidence": [
+    "#21 f359-373, #05 f28-31"
+   ],
+   "code": "cast.POSES[\"swing\"]; lib.gesture(ch, sx, f, \"swing\")"
+  },
+  {
+   "id": "pose/throw",
+   "kind": "arm_pose",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "evidence": [
+    "#21 f437-443, #23 f1298"
+   ],
+   "code": "cast.POSES[\"throw\"]; lib.gesture(ch, sx, f, \"throw\")"
+  },
+  {
+   "id": "pose/hands_head",
+   "kind": "arm_pose",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "evidence": [
+    "#21 f1468, #22 f1325-1327"
+   ],
+   "code": "cast.POSES[\"hands_head\"]; lib.gesture(ch, sx, f, \"hands_head\")"
+  },
+  {
+   "id": "pose/wave_a",
+   "kind": "arm_pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "evidence": [
+    "#05 f139, #05 f469 (one measurer each)"
+   ],
+   "code": "cast.POSES[\"wave_a\"]; lib.gesture(ch, sx, f, \"wave_a\")"
+  },
+  {
+   "id": "pose/wave_b",
+   "kind": "arm_pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "evidence": [
+    "as wave_a"
+   ],
+   "code": "cast.POSES[\"wave_b\"]; lib.gesture(ch, sx, f, \"wave_b\")"
+  },
+  {
+   "id": "pose/clap_open",
+   "kind": "arm_pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "evidence": [
+    "#08 f1116 (one measurer)"
+   ],
+   "code": "cast.POSES[\"clap_open\"]; lib.gesture(ch, sx, f, \"clap_open\")"
+  },
+  {
+   "id": "pose/clap",
+   "kind": "arm_pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "evidence": [
+    "#08 f1116"
+   ],
+   "code": "cast.POSES[\"clap\"]; lib.gesture(ch, sx, f, \"clap\")"
+  },
+  {
+   "id": "pose/cross",
+   "kind": "arm_pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "evidence": [
+    "owner list; no Rick example yet"
+   ],
+   "code": "cast.POSES[\"cross\"]; lib.gesture(ch, sx, f, \"cross\")"
+  },
+  {
+   "id": "face_turn/tilt_with_lean",
+   "kind": "face_turn",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "desc": "head tilt 5-8 deg on the same frame as a torso lean (rule 356/360)",
+   "evidence": [
+    "#21 f1149, #23 f1236, #08 f790"
+   ]
+  },
+  {
+   "id": "face_turn/back_of_head",
+   "kind": "face_turn",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "desc": "front <-> back-of-head 1-frame snap, face key \"back\"",
+   "evidence": [
+    "#05 f579, #04 f349-350, #04 f394"
+   ]
+  },
+  {
+   "id": "face_turn/look_away_back",
+   "kind": "face_turn",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "desc": "look 1 level away and back with a weight shift (combo glance_shift)",
+   "evidence": [
+    "#21 f1229-1240"
+   ]
+  },
+  {
+   "id": "face_turn/double_take",
+   "kind": "face_turn",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "desc": "glance, front, hold 6 f, snap to strong turn + shock (combo double_take)",
+   "evidence": [
+    "owner request"
+   ]
+  },
+  {
+   "id": "face_turn/tilt_back_laugh",
+   "kind": "face_turn",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "desc": "head tips back with the body on a laugh (combo laugh_lean_back)",
+   "evidence": [
+    "#05 f127-139, #23 f677-680"
+   ]
+  },
+  {
+   "id": "legs/planted",
+   "kind": "legs",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "desc": "legs stay planted during upper-body moves (rule 358)",
+   "evidence": [
+    "70-strip two-measurer set, see labels/agreement.json"
+   ]
+  },
+  {
+   "id": "legs/step_shift",
+   "kind": "legs",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "desc": "stride drawing held 4 f as a weight shift (glance_shift)",
+   "evidence": [
+    "70-strip two-measurer set, see labels/agreement.json"
+   ]
+  },
+  {
+   "id": "legs/run",
+   "kind": "legs",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "desc": "stride drawings alternate every 4 f with a 25-30 deg lean (startle_dash)",
+   "evidence": [
+    "70-strip two-measurer set, see labels/agreement.json"
+   ]
+  },
+  {
+   "id": "body/lean",
+   "kind": "body",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "desc": "torso leans 10-30 deg over planted legs (rule 359)",
+   "evidence": [
+    "70-strip two-measurer set, see labels/agreement.json"
+   ]
+  },
+  {
+   "id": "body/bob",
+   "kind": "body",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "desc": "laugh bob on 3-frame beats (laugh_bob)",
+   "evidence": [
+    "70-strip two-measurer set, see labels/agreement.json"
+   ]
+  },
+  {
+   "id": "body/stretch",
+   "kind": "body",
+   "status": "MEASURED",
+   "added": "2026-11-23",
+   "desc": "stretch up on a cheer (victory_up)",
+   "evidence": [
+    "70-strip two-measurer set, see labels/agreement.json"
+   ]
+  },
+  {
+   "id": "combo/jog",
+   "kind": "combo",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "jog in place (the scene moves the character): four run drawings, 3 frames each, arms pumping opposite the legs with the elbows bent, torso leaned 10 deg, a small bob up on the air drawings and a squash on contact",
+   "legs": "run",
+   "evidence": [
+    "#23 f1352-1358 (lean forward ~30 deg, legs and arms swing, one measurer)",
+    "#12 f145-205 walk cycle (legs redrawn every frame)",
+    "owner Nov 23: all four limbs"
+   ],
+   "preview": "ours/round7/combo_jog_r5woman.gif",
+   "reference_sheet": "REFERENCE_SHEETS/round7/REF_jog.jpg",
+   "code": "lib.combo(ch, f, \"jog\", side=+1|-1, face=...)  # in place; move the root for travel; repeat every 12 f"
+  },
+  {
+   "id": "combo/sprint",
+   "kind": "combo",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "sprint: the jog drawings at 2 frames each, torso leaned 24 deg, bigger bob, speed lines trailing behind and dust puffs kicked up on each contact",
+   "legs": "run",
+   "evidence": [
+    "#23 f1352-1358 run off (lean ~30 deg)",
+    "#14 f143-156 speed lines",
+    "#12 f1071-1079 dust puffs under heels",
+    "owner Nov 23: a sprinty run"
+   ],
+   "preview": "ours/round7/combo_sprint_r5man.gif",
+   "reference_sheet": "REFERENCE_SHEETS/round7/REF_sprint.jpg",
+   "code": "lib.combo(ch, f, \"sprint\", side=+1|-1, face=...)  # in place; move the root for travel; repeat every 8 f"
+  },
+  {
+   "id": "pose/clap_hi_open",
+   "kind": "pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "elbows out, hands apart under the chin",
+   "code": "cast.POSES[\"clap_hi_open\"]"
+  },
+  {
+   "id": "pose/clap_hi",
+   "kind": "pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "elbows out, mittens meet under the chin",
+   "code": "cast.POSES[\"clap_hi\"]"
+  },
+  {
+   "id": "pose/chin_tap",
+   "kind": "pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "hand just off the chin between taps",
+   "code": "cast.POSES[\"chin_tap\"]"
+  },
+  {
+   "id": "pose/pump_out_hi",
+   "kind": "pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "run: arm forward and up, outer side",
+   "code": "cast.POSES[\"pump_out_hi\"]"
+  },
+  {
+   "id": "pose/pump_out_lo",
+   "kind": "pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "run: arm back and low, outer side",
+   "code": "cast.POSES[\"pump_out_lo\"]"
+  },
+  {
+   "id": "pose/pump_in_hi",
+   "kind": "pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "run: forearm up across the chest",
+   "code": "cast.POSES[\"pump_in_hi\"]"
+  },
+  {
+   "id": "pose/pump_in_lo",
+   "kind": "pose",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "run: hand low across the belly",
+   "code": "cast.POSES[\"pump_in_lo\"]"
+  },
+  {
+   "id": "fx/clap",
+   "kind": "effect",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "short dashes bursting from a clap (white core, ink edge)",
+   "evidence": [
+    "#12 f37-38 burst lines",
+    "#14 f570-576 impact ticks"
+   ],
+   "code": "motion channel 'fx': [\"clap\", anchor, dx, dz, size, frames]; texture fx_clap.png"
+  },
+  {
+   "id": "fx/puff",
+   "kind": "effect",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "huff: blow arcs and a small cloud from the nose",
+   "evidence": [
+    "#04 f1464-1497 blow arcs"
+   ],
+   "code": "motion channel 'fx': [\"puff\", anchor, dx, dz, size, frames]; texture fx_puff.png"
+  },
+  {
+   "id": "fx/startle",
+   "kind": "effect",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "jolt ticks round the head",
+   "evidence": [
+    "#14 f570-576 impact ticks"
+   ],
+   "code": "motion channel 'fx': [\"startle\", anchor, dx, dz, size, frames]; texture fx_startle.png"
+  },
+  {
+   "id": "fx/sweat",
+   "kind": "effect",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "one sweat drop",
+   "evidence": [
+    "#04 f394",
+    "#14 f1168"
+   ],
+   "code": "motion channel 'fx': [\"sweat\", anchor, dx, dz, size, frames]; texture fx_sweat.png"
+  },
+  {
+   "id": "fx/speed",
+   "kind": "effect",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "speed lines trailing a runner",
+   "evidence": [
+    "#14 f143-156",
+    "#12 f40-50"
+   ],
+   "code": "motion channel 'fx': [\"speed\", anchor, dx, dz, size, frames]; texture fx_speed.png"
+  },
+  {
+   "id": "fx/dust",
+   "kind": "effect",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "dust puffs under the heels",
+   "evidence": [
+    "#12 f1071-1079",
+    "#12 f191-196"
+   ],
+   "code": "motion channel 'fx': [\"dust\", anchor, dx, dz, size, frames]; texture fx_dust.png"
+  },
+  {
+   "id": "fx/think",
+   "kind": "effect",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "three small thought bubbles",
+   "evidence": [
+    "owner Nov 23 (chin tap); Rick floats Z letters for sleep, #14 f996-1035"
+   ],
+   "code": "motion channel 'fx': [\"think\", anchor, dx, dz, size, frames]; texture fx_think.png"
+  },
+  {
+   "id": "face_turn/back_three_quarter",
+   "kind": "face_turn",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "3/4 back view (ear and cheek edge show at one side): face keys back@L1-3 / back@R1-3, the in-between on the way to the full back",
+   "evidence": [
+    "#22 f468-469",
+    "#03 f80"
+   ]
+  },
+  {
+   "id": "legs/run_cycle",
+   "kind": "legs",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 7, owner review Nov 23)",
+   "desc": "four run leg drawings per facing (contact, air, contact, air; far leg a shade darker)",
+   "evidence": [
+    "#23 f1352-1358"
+   ],
+   "code": "cast.run_legs(name, phase, side); legs value \"run1\"..\"run4\""
+  },
+  {
+   "id": "torso/turned_three_quarter",
+   "kind": "torso",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 8, owner review 2 Nov 23 14:46Z + walk 15:02Z)",
+   "desc": "3/4 torso card (cylinder-warped coat front slides to one side), both facings",
+   "evidence": [
+    "#22 f466-473",
+    "#03 f80"
+   ],
+   "code": "cast.turn_top(name, +-45); combo channel \"top\" \"q\" / \"-q\"",
+   "history": [
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "torso/turned_three_quarter_back",
+   "kind": "torso",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 8, owner review 2 Nov 23 14:46Z + walk 15:02Z)",
+   "desc": "3/4 back torso card, both facings",
+   "evidence": [
+    "#22 f466-473"
+   ],
+   "code": "cast.turn_top(name, +-135); top \"qb\"",
+   "history": [
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "torso/back",
+   "kind": "torso",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 8, owner review 2 Nov 23 14:46Z + walk 15:02Z)",
+   "desc": "back-view torso card: plain coat, centre seam, cel shadow side kept",
+   "evidence": [
+    "#04 f349-350",
+    "#05 f577-580"
+   ],
+   "code": "cast.turn_top(name, 180); top \"back\"",
+   "history": [
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "legs/turned_feet",
+   "kind": "legs",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 8, owner review 2 Nov 23 14:46Z + walk 15:02Z)",
+   "desc": "legs with both feet pointing to one side (body turned), far leg darker; and back-view legs with heels",
+   "evidence": [
+    "#04 f349-350",
+    "#22 f466-473"
+   ],
+   "code": "cast.turned_legs(name, \"turn\"|\"back\", side); legs \"turn\" / \"-turn\" / \"back\"",
+   "history": [
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "pose/clap_up",
+   "kind": "pose",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 8, owner review 2 Nov 23 14:46Z + walk 15:02Z)",
+   "desc": "clap with elbows out, mittens touching at the chin line, drawn in front of the face (open + closed)",
+   "evidence": [
+    "#08 f1116",
+    "#12 f37-38"
+   ],
+   "code": "POSES clap_up_open / clap_up; lib FRONT_POSES",
+   "history": [
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "pose/chin_hi",
+   "kind": "pose",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 8, owner review 2 Nov 23 14:46Z + walk 15:02Z)",
+   "desc": "hand on the chin and lower face (think), and the tap drawing just off it; in front of the face",
+   "evidence": [
+    "#24 f1112-1116",
+    "#08 f1116"
+   ],
+   "code": "POSES chin_hi / chin_hi_tap; lib FRONT_POSES",
+   "history": [
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "fx/clap2",
+   "kind": "fx",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 8, owner review 2 Nov 23 14:46Z + walk 15:02Z)",
+   "desc": "clap dashes that start outside the body outline, upward and outward only",
+   "evidence": [
+    "#12 f37-38",
+    "#14 f570-576"
+   ],
+   "code": "cast.fx(\"clap2\")",
+   "history": [
+    "owner APPROVED Nov 23 10:49 AM CT (round 8)"
+   ]
+  },
+  {
+   "id": "pose/walk_swing",
+   "kind": "pose",
+   "status": "REJECTED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 8, owner review 2 Nov 23 14:46Z + walk 15:02Z)",
+   "desc": "walk arm swing drawings: forward/out, back/in, passing",
+   "evidence": [
+    "#12 f145-205"
+   ],
+   "code": "POSES walk_out / walk_in / walk_mid",
+   "history": [
+    "owner Nov 23 10:49 AM CT: round-8 walk REJECTED (unnatural); superseded by walk v2 (round 9). Kept for the record, not used."
+   ]
+  },
+  {
+   "id": "legs/walk_cycle",
+   "kind": "legs",
+   "status": "REJECTED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 8, owner review 2 Nov 23 14:46Z + walk 15:02Z)",
+   "desc": "four walk leg drawings per facing (contact, passing, contact, passing), one foot always on the floor, legs never cross",
+   "evidence": [
+    "#12 f145-205",
+    "#23 f1352-1358"
+   ],
+   "code": "cast.walk_legs(name, phase, side); legs \"walk1\"..\"walk4\"",
+   "history": [
+    "owner Nov 23 10:49 AM CT: round-8 walk REJECTED (unnatural); superseded by walk v2 (round 9). Kept for the record, not used."
+   ]
+  },
+  {
+   "id": "combo/walk",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 8, owner review 2 Nov 23 14:46Z + walk 15:02Z)",
+   "desc": "walk v2 (round 9): 8 f a step, knees bend through the swing, arms swing opposite, head + torso 3/4, small head bob, no squash",
+   "evidence": [
+    "#12 f145-205",
+    "#23 f1352-1358"
+   ],
+   "code": "motion_combos.json \"walk\" (loop 12 from frame 3)",
+   "history": [
+    "owner Nov 23 10:49 AM CT: round-8 walk REJECTED (unnatural); superseded by walk v2 (round 9). Kept for the record, not used.",
+    "owner APPROVED Nov 23 3:40 PM CT"
+   ]
+  },
+  {
+   "id": "legs/walk_cycle_v2",
+   "kind": "legs",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 9, owner review 3 Nov 23 10:49 AM CT)",
+   "desc": "continuous walk legs: stance (foot flat, slides back, toe-off) + swing (sine lift, ease-in-out); thigh and shin keep length, rounded knee; three strides; across both ways and toward camera",
+   "evidence": [
+    "#12 f145-205",
+    "#23 f1352-1358",
+    "guide: Rick walk cadence median 7.5 f/step, no squash on walks"
+   ],
+   "code": "cast.walk2_legs(name, style st|nm|br, i, view R|L|F); legs \"wknm3\" / \"wkFnm3\"",
+   "history": [
+    "owner APPROVED Nov 23 3:40 PM CT"
+   ]
+  },
+  {
+   "id": "motion/arm_swing",
+   "kind": "motion",
+   "status": "INFERRED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 9, owner review 3 Nov 23 10:49 AM CT)",
+   "desc": "rest arms rotate about the shoulder opposite the legs (motion channel \"swing\", degrees)",
+   "evidence": [
+    "#12 f145-205",
+    "#23 f1352-1358",
+    "guide: Rick walk cadence median 7.5 f/step, no squash on walks"
+   ],
+   "code": "motion \"swing\"; lib _piv_hold(-8+swing)",
+   "history": [
+    "round 10: replaced in the walk combos by opposite-swing pose drawings (owner: rotation read as both arms moving together)"
+   ]
+  },
+  {
+   "id": "combo/walk_stroll",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 9, owner review 3 Nov 23 10:49 AM CT)",
+   "desc": "stroll: 10 f a step, small lift and swing",
+   "evidence": [
+    "#12 f145-205",
+    "#23 f1352-1358",
+    "guide: Rick walk cadence median 7.5 f/step, no squash on walks"
+   ],
+   "code": "motion_combos.json walk_stroll",
+   "history": [
+    "owner APPROVED Nov 23 3:40 PM CT"
+   ]
+  },
+  {
+   "id": "combo/walk_brisk",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 9, owner review 3 Nov 23 10:49 AM CT)",
+   "desc": "brisk walk: 6 f a step, high lift, big swing, 6 deg lean",
+   "evidence": [
+    "#12 f145-205",
+    "#23 f1352-1358",
+    "guide: Rick walk cadence median 7.5 f/step, no squash on walks"
+   ],
+   "code": "motion_combos.json walk_brisk",
+   "history": [
+    "owner APPROVED Nov 23 3:40 PM CT"
+   ]
+  },
+  {
+   "id": "combo/walk_toward",
+   "kind": "combo",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 9, owner review 3 Nov 23 10:49 AM CT)",
+   "desc": "walk toward the camera: front body, knees bow out on the lift",
+   "evidence": [
+    "#12 f145-205",
+    "#23 f1352-1358",
+    "guide: Rick walk cadence median 7.5 f/step, no squash on walks"
+   ],
+   "code": "motion_combos.json walk_toward",
+   "history": [
+    "owner APPROVED Nov 23 3:40 PM CT"
+   ]
+  },
+  {
+   "id": "pose/walk_arms_v2",
+   "kind": "pose",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 10, owner Nov 23 2:31 PM CT)",
+   "desc": "walk arm drawings swinging opposite each other: trailing arm across the front, leading arm behind the torso, toward-camera pair",
+   "evidence": [
+    "#24 f733-771",
+    "#04 f941-952"
+   ],
+   "code": "cast.WALK_ARMS -> POSES wa<st><n|f|t><k>; lib BACK_Y",
+   "history": [
+    "owner APPROVED Nov 23 3:40 PM CT"
+   ]
+  },
+  {
+   "id": "rig/ground_shadow_stack",
+   "kind": "rig",
+   "status": "APPROVED",
+   "added": "2026-11-23",
+   "run": "Build coordinated Rick motion library (round 11, owner Nov 23 3:40 PM CT)",
+   "desc": "ground blobs of close characters stack into one solid shadow: each blob at its own height (1.3 mm apart); rigcheck SHADOW_OVERLAP; rule-367 probe on a shadows-only pass",
+   "evidence": [
+    "owner review of walk clips, Nov 23 3:40 PM CT",
+    "round-11 probe: before 5/69 FAIL, after 0/69"
+   ],
+   "code": "lib._shadow_z, lib.rigcheck SHADOW_OVERLAP, lib.shadow_pairs, lib.shadow_only_pass, shadowcheck.py (d5lr4u 5b08bf3, 94946ea)",
+   "history": [
+    "owner asked for the fix Nov 23 3:40 PM CT (rule 367)",
+    "walks v3 APPROVED Nov 23 3:40 PM CT"
+   ]
+  }
+ ]
+}

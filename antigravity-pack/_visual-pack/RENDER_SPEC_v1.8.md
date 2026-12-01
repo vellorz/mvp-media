@@ -1,0 +1,26 @@
+# RENDER_SPEC_v1.8 (adds to v1.7 in new-analysis-8-antigravity-visual; where they differ, v1.8 wins) 2026-11-29
+Source: Antigravity extension run on 33 Rick shorts (#01-#33, evidence/), checked by Claude with its own measurers (spotcheck/: tone.py on the 9 new videos, kin2_lowmem.py on 9, lap.py on 10 Rick and 3 of our renders, six hand-viewed frames). Rules 413-428 in RULES_CONSOLIDATED.md; gap report entry AD; guide v1.40 (sections dg-dn). Status words as v1.5. Tone and vignette values are two-measurer; everything else GUIDANCE or UNCERTAIN as printed.
+## Core findings (carried in every doc)
+1. SCENE TIME and kinetic budget unchanged (385 floors stand; fast-share numbers are measurer-dependent, 427a). 2. MUSIC unchanged (396a / 396b; no bed ducking, 427d). 3. LOOK: tone is genre-dependent: nocturnal / space videos mean 0.22-0.34, daylight / explainer videos 0.38-0.62 (rule 414); our own recent renders are all day-mode.
+## A. Grade (changes to v1.7 A)
+- Whole-video luma mean: nocturnal / space 0.22-0.34 (p2 >= 0.004), daylight / explainer 0.38-0.62 (p2 >= 0.08), mixed 0.30-0.54. p98 <= 0.985. Everything else in v1.7 A stands (day beats 0.40-0.65, dark beats 0.12-0.30 with face p98 >= 0.85, chromatic black floor).
+- Vignette: pool / iris / porthole / spotlight 0.05-0.40, daylight 0.70-0.90, open bright sea or sky 0.95-1.05 (415).
+## B. Sets and surfaces (changes to v1.7 B)
+- Ink tiers: heavy comic, hybrid, 2.5D EXPLAINER (new), PBR; one per video (413).
+- One low-roughness (0.04-0.12) reflective hero surface in every PBR or dark / storm build (420).
+- Blasts, smoke, sweat, steam, debris as flat inked 2-3 px sprites unless a PBR war diorama (422).
+- Quantities as scale-breaking physical charts when the story is about a number; readable world text on every hero prop or room seen >= 1 s, >= 24 px cap height at 1080 (424).
+## C. Camera and optics (changes to v1.7 C)
+- Hook = scale / POV flip >= 25 px/f (40 for whips) OR a state shock inside 0.5-3.0 s (416).
+- Edit mode named per video: CLASSIC FLOW (0-2 hard cuts) or MODERN ESCALATION (5-8 hard 1 f cuts, none before about 25 s) (417).
+- Portal Z-extractions 10-15 f may peak 250-360 px/f, exempt from the 393 pop-jump fault when >= 3 consecutive frames track one way; one new portal / occluder archetype per video (418).
+- Prop macro f/1.4-2.0, <= 2 per video, <= 12 deg Dutch roll, prop razor sharp, never on a face (419).
+- Locked holds of 2-6 s only for reading data, wide walk-offs, live split screens; else <= 1.5 s (421).
+## D. Story and continuity
+- Shot list columns PROP_STATE and ORIGIN_PROPS (423). First physical action carries a transient within 3 f and 100 ms of word 1 (425).
+## E. Scorecard additions (print only, 426; not yet coded)
+Whole-frame detail (lap.py) per tier beside Rick's tier medians; 120 px thumbnail ratio; tritan shift; blue / red > 250 share; caption plate WCAG at 1080 and 360 px. Rule 307's patch test stays the only detail gate.
+## F. Blender recipe appendix (INFERRED node values, MEASURED pixel targets): BLENDER_RECIPES_antigravity_INFERRED.md in this folder
+24 recipes (Antigravity counts 25): asymmetric contour by light dot (1.1), pale light-wrap compositor (1.2, held H6), material-tiered cutout (1.3), ink-tier collections (1.4-1.6), proxy shadow (1.7, indoor use held H4), gobo and god-ray cones (2.1), keyframed dimming (2.2), nocturnal indigo-amber rig (2.3), screen bounce area light (2.4), panic flood (2.5, held H5), mirror-wet puddle (3.1), magnifier lens IOR 1.2 (3.2), blade and cabin glass ghost (3.3), thermal / X-ray / spline shaders (3.4), 2D comic blast icospheres (3.5), blueprint and FLIR (3.6), voxel pastiche (3.7), macro f/1.4-2.0 (4.1), nested portal rig up to 356 px/f (4.2), localized glare plus AgX guard (4.3), caption legibility (4.4, scrim NOT adopted), geometry-node arrays (4.5). Use as starting points only; a recipe that touches a held item (H4, H5, H6) stays out until the owner answers.
+## G. HELD for the owner (not in builds): H4 indoor directional shadows / window light on characters; H5 comic colour floods, face hue swaps, noodle-limb stretch as named FX cards; H6 pale sticker rim variant. H1-H3 stay approved and gated (410-412).
+## H. MANDATED (owner order Nov 30 2026, rule 432): sections A-F above and rules 397-406, 408, 410-425, 429-431 are BLOCKING, not guidance. The check list is MANDATED_LOOK_CHECKS.md. Section G's held items are now answered: H4 and H5 approved (429, 430), H6 not approved.

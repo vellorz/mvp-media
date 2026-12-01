@@ -370,20 +370,45 @@ def thin_ink(a, exclude=None):
         x0, y0, x1, y1 = int(b[0] * 360), int(b[1] * 640), int(b[2] * 360), int(b[3] * 640); sel[y0:y1, x0:x1] = False
     return float(thin[sel].mean()) if sel.any() else 0.0
 
-def contour_width(a, box):
+def _ridge_w(comp):
+    h, w = comp.shape; mask = np.zeros((h + 2, w + 2), np.uint8)
+    inv = (1 - comp).astype(np.uint8); cv2.floodFill(inv, mask, (0, 0), 2)
+    fig = ((inv != 2) | (comp == 1)).astype(np.uint8)          # component + its enclosed holes
+    dF = cv2.distanceTransform(fig, cv2.DIST_L2, 3); D = cv2.distanceTransform(comp, cv2.DIST_L2, 3)
+    ridge = (D >= cv2.dilate(D, np.ones((3, 3), np.uint8))) & (D > 0.5) & (dF <= D + 1.5)
+    return ridge, D
+
+def _enclosing(lab, k, pt):
+    comp = (lab == k).astype(np.uint8); h, w = comp.shape; inv = np.pad(1 - comp, 1, constant_values=1).astype(np.uint8)
+    cv2.floodFill(inv, np.zeros((h + 4, w + 4), np.uint8), (0, 0), 2)
+    return inv[pt[1] + 1, pt[0] + 1] != 2
+
+def contour_width(a, box, torso=None, full=None):
     """outer silhouette ink width (px @1080) in a box: the largest ink component, holes filled = the figure; only ridge pixels of strokes
-    that touch the figure's outside are kept (eyes, mouth, seams, stick-leg interiors are ignored). Amsterdam Nov 30 (6)."""
+    that touch the figure's outside are kept (eyes, mouth, seams, stick-leg interiors are ignored). Amsterdam Nov 30 (6).
+    Lyon Dec 1: with torso + full (the whole character box), the figure is chosen on the FULL box as the ink component whose outline
+    ENCLOSES the torso centre (the largest ink component in a half box was often the wall's mortar net, cobble joints or the caption
+    stroke); the widths are then read from that component's ridge inside this half only. Falls back to the old rule if nothing encloses."""
+    if torso is not None and full is not None:
+        fx0, fy0, fx1, fy1 = box_px(full); reg = a[fy0:fy1, fx0:fx1]
+        if reg.size:
+            m = ink_mask(reg); n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+            tx0, ty0, tx1, ty1 = box_px(torso); cx = min(max((tx0 + tx1) // 2 - fx0, 0), lab.shape[1] - 1); cy = min(max((ty0 + ty1) // 2 - fy0, 0), lab.shape[0] - 1)
+            row = lab[cy]; L_ = set(np.unique(row[:cx + 1])) - {0}; R_ = set(np.unique(row[cx:])) - {0}
+            cand = sorted(L_ & R_, key=lambda i: -st[i, cv2.CC_STAT_AREA])
+            k = next((i for i in cand if lab[cy, cx] != i and _enclosing(lab, i, (cx, cy))), None)
+            if k is not None:
+                ridge, D = _ridge_w((lab == k).astype(np.uint8))
+                hx0, hx1 = box_px(box)[0] - fx0, box_px(box)[2] - fx0
+                sel = ridge.copy(); sel[:, :max(hx0, 0)] = False; sel[:, max(hx1, 0):] = False
+                if sel.sum() >= 20: return float(np.median(2 * D[sel] - 1))
     x0, y0, x1, y1 = box_px(box); reg = a[y0:y1, x0:x1]
     if reg.size == 0: return 0.0
     m = ink_mask(reg)
     n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
     if n <= 1: return 0.0
-    k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); comp = (lab == k).astype(np.uint8)
-    ff = comp.copy(); h, w = ff.shape; mask = np.zeros((h + 2, w + 2), np.uint8)
-    inv = (1 - comp).astype(np.uint8); cv2.floodFill(inv, mask, (0, 0), 2)
-    fig = ((inv != 2) | (comp == 1)).astype(np.uint8)          # component + its enclosed holes
-    dF = cv2.distanceTransform(fig, cv2.DIST_L2, 3); D = cv2.distanceTransform(comp, cv2.DIST_L2, 3)
-    ridge = (D >= cv2.dilate(D, np.ones((3, 3), np.uint8))) & (D > 0.5) & (dF <= D + 1.5)
+    k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    ridge, D = _ridge_w((lab == k).astype(np.uint8))
     if ridge.sum() < 20: return 0.0
     return float(np.median(2 * D[ridge] - 1))
 

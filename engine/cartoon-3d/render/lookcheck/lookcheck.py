@@ -253,7 +253,7 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
             ks = c.get('key_side')
             if ks not in ('left', 'right'): r.add('FAIL', f"{s['id']} {c.get('name','char')}: key_side (left/right) missing for the 4-8 / 8-20 px contour check"); continue
             x0, y0, x1, y1 = c['box']; xm = (x0 + x1) / 2
-            L = lc.contour_width(a, [x0, y0, xm, y1]) * cw; Rt = lc.contour_width(a, [xm, y0, x1, y1]) * cw   # outer silhouette only (Amsterdam Nov 30)
+            L = lc.contour_width(a, [x0, y0, xm, y1], c.get('torso'), c['box']) * cw; Rt = lc.contour_width(a, [xm, y0, x1, y1], c.get('torso'), c['box']) * cw   # outer silhouette only (Amsterdam Nov 30); the figure = the ink outline enclosing the torso centre (Lyon Dec 1)
             lit, sh = (L, Rt) if ks == 'left' else (Rt, L)
             ok = 4 <= lit <= 8 and 8 <= sh <= 20
             r.add('PASS' if ok else 'FAIL', f"{s['id']} {c.get('name','char')} contour lit {lit:.1f} px / shadow {sh:.1f} px (4-8 / 8-20 px @1080, 434f; outer-silhouette measurer, not yet checked on Rick heads) [M1 band, INF measurer]")

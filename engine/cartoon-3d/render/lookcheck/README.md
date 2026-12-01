@@ -65,3 +65,16 @@ A test run on London r2 (small preview) with a TEST shot list whose boxes and be
 the real run uses London's own shot list. Real London r2 2K lap1080 = 223 (gate 600).
 
 - Row 28 (rule 438, Nov 30): limb freedom. Shot list `limbs` {noodle, mitten_hands, smear}; measured leg tube width 12-15 px @1080 on hero characters in medium/close/OTS scenes (median dark run below the torso box, INF measurer); verifier answer for row 28 (curvature, no elbow corner, names the stretch/smear gag frame). Owner line is now N of 28.
+
+## Change Dec 1 2026 (Lyon builder): row 7 contour measurer reads the figure, not the wall
+`lookcore.contour_width(a, box, torso=None, full=None)`. Before, each half box took its LARGEST ink component, which in street
+shots was often the brick-mortar net, the cobble joints or the caption stroke. With `torso` and `full` (the shot list's `torso`
+and whole `box`, which lookcheck now passes), the figure is the ink component on the full box whose outline ENCLOSES the torso
+centre. Each half's width is then read from that component's ridge inside the half only. If no component encloses the torso, the old
+rule is used. The pass band (lit 4-8 / shadow 8-20 px @1080) is unchanged: this corrects what gets measured, not the threshold.
+Needs an accurate `torso` box in the shot list (card-derived torso boxes can sit beside the body; Lyon derives it from a
+per-character mask render, see sun-lyon refine_boxes_lyn.py).
+Re-scored for comparison: Lyon r12 (old card boxes) gives 1/33 PASS with both measurers. On the r13 test grade the new measurer
+corrects the mortar misreads (S04 carter right half 0.9 -> 4.7 px, S06 tw 0.0 -> 4.7, S07 mc 2.8 -> 4.7) and leaves the rest equal.
+Known limit: dark garments (grey < 90/255) are ink to `ink_mask`, so the outline and the garment fuse and the ridge reads the
+garment width. Keep garments mid-tone where the contour must measure, or treat those lines as INF.

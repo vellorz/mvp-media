@@ -1,7 +1,7 @@
 from: research
 title: Social views earned per day, 23 days recorded so far
 metric: social.views
-evidence: Mission Control daily views ledger (Buffer, Meta and YouTube running totals, snapshotted each pull); latest snapshot Mon, Nov 30, 7:30 PM Central
+evidence: Mission Control daily views ledger (Buffer, Meta and YouTube running totals, snapshotted each pull); latest snapshot Mon, Nov 30, 8:30 PM Central
 
 Views each platform earned on each day, from all posts (old and new), not just posts published that day.
 A day's number = that day's last running totals minus the day before's, post by post. Days run midnight to midnight Central.
@@ -11,7 +11,7 @@ TikTok numbers come through Buffer, which refreshes them about once a day, so Ti
 
 | Date | TikTok | Instagram | Facebook | YouTube |
 |---|---|---|---|---|
-| Mon, Nov 30 | 1,345 (so far) | 18 (so far) | 65 (so far) | 6,033 (so far) |
+| Mon, Nov 30 | 1,345 (so far) | 19 (so far) | 65 (so far) | 6,243 (so far) |
 | Sun, Nov 29 | not recorded | not recorded | not recorded | not recorded |
 | Sat, Nov 28 | not recorded | not recorded | not recorded | not recorded |
 | Fri, Nov 27 | not recorded | not recorded | not recorded | not recorded |

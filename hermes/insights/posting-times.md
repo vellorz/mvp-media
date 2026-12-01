@@ -1,7 +1,7 @@
 from: research
 title: Best posting slots: Sun 12–3 PM scores 3.2× across platforms
 metric: social.views
-evidence: Mission Control Content screen, best-time heatmap; 263 posts counted over the last 90 days; 1 not counted yet (left out); posts last pulled Mon, Nov 30, 7:30 PM Central
+evidence: Mission Control Content screen, best-time heatmap; 263 posts counted over the last 90 days; 1 not counted yet (left out); posts last pulled Mon, Nov 30, 8:30 PM Central
 
 How to read this: score = a post's views ÷ that platform's usual (median) post, so 1.0× = usual.
 Each slot's score is a geometric average pulled toward 1.0× when it has few posts, so one viral post can't carry it.
@@ -23,9 +23,9 @@ Use it to favour strong slots, avoid weak ones, and now and then test an unteste
 | Fri | 12–3 PM | 15 | 1.9× | 4.9× | strong |
 | Sat | 12–3 PM | 4 | 1.8× | 1.0× | strong |
 | Fri | 6–9 PM | 20 | 1.8× | 1.0× | strong |
+| Sun | 6–9 PM | 16 | 1.5× | 1.1× | strong |
 | Mon | 3–6 PM | 10 | 1.5× | 0.8× | strong |
 | Thu | 9 PM–12 | 3 | 1.5× | 3.4× | strong |
-| Sun | 6–9 PM | 16 | 1.5× | 1.1× | strong |
 | Tue | 3–6 PM | 10 | 1.5× | 1.4× | strong |
 | Wed | 6–9 PM | 9 | 1.5× | 0.9× | strong |
 | Sat | 6–9 PM | 11 | 1.4× | 2.7× | strong |

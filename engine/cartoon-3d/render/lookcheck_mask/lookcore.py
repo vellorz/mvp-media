@@ -169,11 +169,50 @@ def _modal_mask(px, tol=60.0):
 def _modal_chroma(px, tol=0.045):
     """Dec 1 (Lyon): one MATERIAL = one chromaticity (r, g share of r+g+b); its shading changes luma, not chroma. The RGB mode
     (tol 90) split a lit and a shadowed robe into two colours, so a 30-40 % falloff left a white collar stripe as the 'dominant
-    garment' (falloff 0). Coarse 2-D chroma histogram peak, pixels within tol of it."""
+    garment' (falloff 0). Coarse 2-D chroma histogram peak, pixels within tol of it.
+    Dec 1 later (Stockholm's cases), only when that peak is NEUTRAL (chroma within ~0.02 of grey): (a) a coloured garment wins if
+    its hue, summed over 3x3 neighbouring bins, holds >= 60 % of the neutral bin's count (a magenta plaid spread over several
+    bins lost to its thin white lines and read 1 %); (b) otherwise a grey or black coat and a white shirt share the neutral bin,
+    so it is split on luma (_neutral_split) and the larger part kept. Coloured peaks are measured exactly as before."""
     s_ = np.maximum(px.sum(1, keepdims=True), 1.0); c = px[:, :2] / s_
     q = np.clip((c / 0.03).astype(np.int32), 0, 40); key = q[:, 0] * 41 + q[:, 1]
-    mode = np.bincount(key).argmax(); ref = np.median(c[key == mode], 0)
-    return np.abs(c - ref).sum(1) <= tol, ref
+    h = np.bincount(key, minlength=41 * 41); mode = int(h.argmax()); ref = np.median(c[key == mode], 0)
+    if np.abs(ref - 1.0 / 3.0).max() > 0.02:
+        return np.abs(c - ref).sum(1) <= tol, ref
+    ci, cj = np.meshgrid(np.arange(41), np.arange(41), indexing='ij')
+    grey_bin = (np.abs((ci + 0.5) * 0.03 - 1 / 3) <= 0.035) & (np.abs((cj + 0.5) * 0.03 - 1 / 3) <= 0.035)
+    hc = cv2.boxFilter(np.where(grey_bin, 0, h.reshape(41, 41)).astype(np.float32), -1, (3, 3), normalize=False, borderType=cv2.BORDER_CONSTANT)
+    hc[grey_bin] = 0; k2 = int(hc.argmax())
+    if hc.flat[k2] >= 0.6 * h[mode]:
+        pi, pj = np.unravel_index(k2, hc.shape)
+        near = (np.abs(q[:, 0] - pi) <= 1) & (np.abs(q[:, 1] - pj) <= 1) & ~grey_bin[q[:, 0], q[:, 1]]
+        ref = np.median(c[near], 0)
+        return near | ((np.abs(c - ref).sum(1) <= tol) & ~grey_bin[q[:, 0], q[:, 1]]), ref
+    keep = np.abs(c - ref).sum(1) <= tol
+    if keep.sum() >= 50: keep[keep] = _neutral_split(px[keep])
+    return keep, ref
+
+def _neutral_split(px):
+    """neutral material: a dark coat and a white shirt (or a grey suit and a white collar) are two humps in luma with an empty
+    valley; one garment's own shading (cylinder 10-15 %, cel crescent, or even a too-dark 40 % falloff) is ONE connected hump.
+    Otsu split, kept only when the class means differ by > 30 % of the brighter AND the valley between them is near-empty
+    (density in the middle third < 15 % of the smaller class's mean density); returns the larger class, else everything."""
+    l = (0.299 * px[:, 0] + 0.587 * px[:, 1] + 0.114 * px[:, 2]).astype(np.float32)
+    hist = np.bincount(np.clip(l, 0, 255).astype(np.int32), minlength=256).astype(np.float64)
+    w = np.cumsum(hist); mu = np.cumsum(hist * np.arange(256)); tot = w[-1]
+    with np.errstate(divide='ignore', invalid='ignore'):
+        sb = (mu[-1] * w / tot - mu) ** 2 / (w * (tot - w))
+    if not np.isfinite(sb[:-1]).any(): return np.ones(len(l), bool)
+    th = int(np.nanargmax(sb[:-1]))
+    lo_, hi_ = l <= th, l > th
+    if lo_.sum() < 20 or hi_.sum() < 20: return np.ones(len(l), bool)
+    m0, m1 = l[lo_].mean(), l[hi_].mean()
+    if (m1 - m0) <= 0.30 * m1: return np.ones(len(l), bool)
+    a_, b_ = m0 + (m1 - m0) / 3.0, m1 - (m1 - m0) / 3.0
+    mid = ((l > a_) & (l < b_)).sum() / max(b_ - a_, 1.0)
+    dens = min(lo_.sum() / max(np.ptp(l[lo_]), 8.0), hi_.sum() / max(np.ptp(l[hi_]), 8.0))
+    if mid >= 0.15 * dens: return np.ones(len(l), bool)
+    return lo_ if lo_.sum() >= hi_.sum() else hi_
 
 def torso_falloff(a, box, sel=None):
     """light-to-shadow falloff across the torso, on the DOMINANT garment colour only (Amsterdam Nov 30: a vest over a

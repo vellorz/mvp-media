@@ -517,14 +517,19 @@ def run_checks(shot, frames, rep, args, info, ver, probes, calib):
                 # Legs count as visible only where limb-card pixels fill the LOWER leg band (from 40 % of a torso height below the
                 # torso box down) with >= 400 px AND reach >= 0.8 torso heights below the torso box (arms end near the hem).
                 _th = max(int((c['torso'][3] - c['torso'][1]) * _lm.shape[0]), 8); _lb = _ty + int(0.4 * _th)
-                _l0 = lc.cmask(s['id'], c.get('mask_id'), 0)
-                _rows = np.where(_l0[_ty:].any(1))[0] if _l0 is not None else np.array([])
-                _reach = int(_rows.max()) if len(_rows) else 0; _low = int(_l0[_lb:].sum()) if _l0 is not None else 0
+                # rigs differ: London/Amsterdam legs are limb cards (part 0); Lyon's standing legs are drawn on the body card (part 1).
+                # So the band test reads the WHOLE character below the torso box; hanging arms end near the hem and fail the reach.
+                _rows = np.where(_lm[_ty:].any(1))[0]
+                _reach = int(_rows.max()) if len(_rows) else 0; _low = int(_lm[_lb:].sum())
                 if _vis >= 400 and (_low < 400 or _reach < 0.8 * _th):
                     r.add('NOT_MEASURABLE', f"{s['id']} {c.get('name','char')}: legs not visible (mask: {_low} limb px in the lower leg band, reach {_reach} px vs torso {_th} px; arms or a sliver above a desk / furniture), width not measurable here: verifier judges leg width in this shot"); continue
                 if _vis < 400: r.add('NOT_MEASURABLE', f"{s['id']} {c.get('name','char')}: legs not visible (mask: {_vis} character px below the torso; behind the counter / foreground / frame edge), width not measurable here: verifier judges leg width in this shot"); continue
             _fr = s.get('still_frame'); _cx = [k['box'] for k in shot.get('captions', []) if _fr is not None and k.get('start', -1) <= _fr <= k.get('end', -1) + 30]
-            wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'), _cx, lc.cmask(s['id'], c.get('mask_id'), 0))
+            _l0 = lc.cmask(s['id'], c.get('mask_id'), 0); _lw = _l0
+            if _l0 is not None and c.get('torso'):   # legs on the body card (no limb-card pixels in the leg band): read the whole character there
+                _tb = int(c['torso'][3] * _l0.shape[0]) + 6; _tb += int(0.4 * max(int((c['torso'][3] - c['torso'][1]) * _l0.shape[0]), 8))
+                if int(_l0[_tb:].sum()) < 400: _lw = lc.cmask(s['id'], c.get('mask_id'))
+            wv = lc.limb_width(rep[s['id']], c['box'], c.get('torso'), _cx, _lw)
             if wv is None: r.add('FAIL', f"{s['id']} {c.get('name','char')}: no leg strokes found below the torso box"); continue
             hb = next((h['box'] for h in s.get('head_boxes', []) if h.get('name') == c.get('name')), None)
             # 438's 12-15 px is Rick's width at his medium framing (head disc ~200 px @1080 = 6-7.5 % of head width, rule 331's ratio).

@@ -33,3 +33,14 @@ Synthetic masks (torso 288 px tall):
 | arms only below the hem | measured (FAIL) | NOT_MEASURABLE |
 | shins + feet visible under a table top | measured | measured |
 Needs part-coded masks (maskbox.py, 20+3k limbs). Without a mask the box-only path is unchanged.
+
+## Follow-up (same day, Lyon r14 frames with part-coded masks)
+1. Row 28 leg band now reads the WHOLE character mask below the torso box, not part 0 only: Lyon's standing legs are drawn on the
+   body card (part 1), so the part-0 test called S14's fully visible legs hidden and the width was read on the arms. Leg width uses
+   part 0 when limb cards fill the leg band, else the whole character there. Hidden-leg cases above still go NOT_MEASURABLE
+   (arms end near the hem: reach < 0.8 torso heights).
+2. Row 7 `contour_mask`: (a) skips up to 3 non-ink silhouette pixels (anti-aliased card edge, row 11 key rim, which by rule sits
+   outside the ink) before counting; it read 0 px on lit sides; (b) the ink run stops where the colour leaves the outline's own
+   (sum-abs RGB > 60 from the first ink pixel): at night or on dark coats every interior pixel is luma < 0.2 and runs read 40-100 px.
+Lyon r14 (25 stills, same masks): row 7 contour lines PASS 6 / FAIL 27 -> 9 / 24; row 28 leg lines 9 / 5 / 1 NM -> 9 / 6 / 0 NM
+(S14 legs measured again). Known limit left: a dark garment in the outline's own colour still fuses (Lyon S22 tm, S11 mc).

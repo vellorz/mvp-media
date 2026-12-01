@@ -469,8 +469,17 @@ def contour_mask(a, S, head_torso, side):
             nb = S[r, max(x - 3, 0):x] if side == 'left' else S[r, x + 1:x + 4]
             if nb.any(): continue
         st = 1 if side == 'left' else -1; w = 0; xi = x
-        while 0 <= xi < W_ and S[r, xi] and ink[r, xi] and w < 60: w += 1; xi += st
+        # Dec 1 (Lyon): the mask's outermost pixel is often the anti-aliased card edge or the row 11 key rim (1-2 px, lit, by rule
+        # OUTSIDE the ink): skip up to 3 non-ink silhouette pixels inward before counting, else the outline reads 0 px
+        k_ = 0
+        while k_ < 3 and 0 <= xi < W_ and S[r, xi] and not ink[r, xi]: xi += st; k_ += 1
+        if not (0 <= xi < W_) or not ink[r, xi]: xi = x
+        # Dec 1 (Lyon): at night or on dark garments everything inside is luma < 0.2; the outline is ONE flat ink colour, so the run
+        # also stops where the colour leaves the outline's own (sum-abs RGB > 60 from the first ink pixel): a dark coat is not ink
+        c0_ = a[r, xi].astype(np.int32) if 0 <= xi < W_ else None
+        def _same(px): return c0_ is None or int(np.abs(a[r, px].astype(np.int32) - c0_).sum()) <= 60
+        while 0 <= xi < W_ and S[r, xi] and ink[r, xi] and _same(xi) and w < 60: w += 1; xi += st
         xo = x - st; o = 0
-        while 0 <= xo < W_ and ink[r, xo] and not S[r, xo] and o < 40: o += 1; xo -= st
+        while 0 <= xo < W_ and ink[r, xo] and not S[r, xo] and _same(xo) and o < 40: o += 1; xo -= st
         if w + o > 0: ws.append(w + o)
     return float(np.median(ws)) if len(ws) >= 8 else 0.0

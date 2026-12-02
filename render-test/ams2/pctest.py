@@ -1,0 +1,28 @@
+# ams2 (round 18 restyle): render all shots on the PC GPU, resume-safe, with EXACTLY the style-frame setup of stills_ams.py
+# (named compositor dilate sizes scaled to the render size, 24 spp + denoise, S06 64 spp, per-shot CHR_/SHC_ collections, seed 0).
+# blender.exe -b ams.blend --python pctest.py -- OUTDIR S05:380 S10:900 ...  -> OUTDIR/test_<shot>_<frame>.png (timed)
+import bpy, sys, json, os, time
+a=sys.argv[sys.argv.index('--')+1:]; out=a[0]; only=a[1:]
+pr=bpy.context.preferences.addons['cycles'].preferences
+for dev in ('OPTIX','CUDA'):
+    try:
+        pr.compute_device_type=dev; pr.get_devices()
+        if any(d.type==dev for d in pr.devices): break
+    except Exception: pass
+for d in pr.devices: d.use=(d.type==pr.compute_device_type)
+sc=bpy.context.scene; sc.cycles.device='GPU'
+PCT=100; sc.render.resolution_percentage=PCT; sc.cycles.use_denoising=True; sc.cycles.denoiser='OPENIMAGEDENOISE'; sc.cycles.seed=0
+for _n in sc.node_tree.nodes:   # identical to stills_ams.py
+    if _n.type=='DILATEERODE': _v={'SHDIL':8,'EVDIL':1,'LITERO':-6,'SEAMERO':-2,'OPENE':-2,'OPEND':2,'FXDIL':4,'ZDIL':18,'DITHDIL':16,'DTOE':-2,'DTOD':2,'DTCD':2,'DTCE':-2}.get(_n.name,3); _n.distance=(1 if _v>0 else -1)*max(1,round(abs(_v)*PCT/100))
+    if _n.name=='SHTR': _n.inputs['X'].default_value=round(7*PCT/100)
+    if _n.name=='LITTR': _n.inputs['X'].default_value=max(1,round(2*PCT/100))
+SPP={'S06':64}
+print('DEVICE',pr.compute_device_type,[d.name for d in pr.devices if d.use],flush=True)
+vl=bpy.context.view_layer; os.makedirs(out,exist_ok=True)
+for x in only:
+    n,f=x.split(':'); f=int(f)
+    for lc in vl.layer_collection.children:
+        if lc.name.startswith(('CHR_','SHC_')): lc.exclude=(lc.name not in ('CHR_'+n,'SHC_'+n))
+    sc.cycles.samples=SPP.get(n,24); sc.camera=bpy.data.objects['cam_'+n]; sc.frame_set(f); t=time.time()
+    sc.render.filepath=os.path.join(out,f'test_{n}_{f:04d}.png'); bpy.ops.render.render(write_still=True)
+    print('TEST_DONE',n,f,round(time.time()-t,1),flush=True)

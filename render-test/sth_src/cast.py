@@ -524,10 +524,13 @@ def elbow(im,dx,ey=330,wy=640):
     return Image.fromarray(out)
 def head_shade(im,skin):
     # Rick heads: soft cel shadow crescent on the lower-left of the face disc
-    m=Image.new('L',im.size,0); md=ImageDraw.Draw(m); md.ellipse([160,167,885,892],fill=255); md.ellipse([200,107,945,852],fill=0)
-    m=m.filter(ImageFilter.GaussianBlur(10))
-    cl=Image.new('L',im.size,0); ImageDraw.Draw(cl).ellipse([160,167,885,892],fill=255)   # r8b: shade stays inside the ink
-    from PIL import ImageChops; m=ImageChops.multiply(m,cl)
+    # sth r29 (verifier row 11: a pale crescent inside the face on the NON-key side): the old mask was blurred on both edges, so the shade faded
+    # out 10 px before the ink and left a light cream arc along the lower-left of every face. Only the inner terminator is soft now; the shade
+    # runs right up to the ink line.
+    from PIL import ImageChops
+    lit=Image.new('L',im.size,0); ImageDraw.Draw(lit).ellipse([200,107,945,852],fill=255); lit=lit.filter(ImageFilter.GaussianBlur(10))
+    cl=Image.new('L',im.size,0); ImageDraw.Draw(cl).ellipse([160,167,885,892],fill=255)   # r8b: shade stays inside the ink (= the skin disc)
+    m=ImageChops.multiply(ImageChops.invert(lit),cl)
     sh=Image.new('RGBA',im.size,dk(skin,0.88)); im.paste(sh,(0,0),m)
 
 # ---- ROUND 5 PROPOSAL (Nov 23 2026, owner: "arms ... slightly bent downwards, and they are raised from down to up ... a basic repetitive

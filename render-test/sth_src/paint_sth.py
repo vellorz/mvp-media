@@ -44,7 +44,7 @@ def will_doc(name, W=1024, H=1400, seed=11, lines_hl=0):
 
 def rules_doc(name, W=1024, H=1400, seed=21):
     """r25 (verifier row 22): the prize STATUTES the S13 stamp lands on - blue-grey printed paper, NOT the cream handwritten will"""
-    base = (214, 226, 236); im = wash(W, H, base, 0.05, seed, 0.03); d = ImageDraw.Draw(im)
+    base = (140, 178, 228); im = wash(W, H, base, 0.05, seed, 0.03); d = ImageDraw.Draw(im)   # r29 (verifier: read white after the grade)
     jr(d, 30, 30, W - 30, H - 30, 8, (40, 60, 110), seed)
     text(d, (W / 2, 120), 'STATUTES', font(FS, 110), (30, 50, 110), stroke=1, sf=(30, 50, 110))
     text(d, (W / 2, 230), 'PRIZE RULES 1900', font(FS, 60), (30, 50, 110))
@@ -141,7 +141,7 @@ def europe_map(name, W=2048, H=2048, seed=71):
         d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=(150, 40, 48))
     for (x, y), lab, dx in ((S, 'STOCKHOLM', 0), (Pp, 'PARIS', 0)):
         d.ellipse([x - 34, y - 34, x + 34, y + 34], fill=(150, 40, 48), outline=(60, 30, 30), width=8)
-        text(d, (x + dx, y - 80), lab, font(FS, 64), (60, 36, 40), stroke=4, sf=(250, 240, 220))   # r25 (verifier row 20: STOCKHOLM cut at both frame edges): 1.64 m -> 1.10 m wide
+        text(d, (x + dx, y - 150), lab, font(FS, 64), (60, 36, 40), stroke=4, sf=(250, 240, 220))   # r25 (verifier row 20: STOCKHOLM cut at both frame edges): 1.64 m -> 1.10 m wide
     text(d, (1250, 1800), 'EUROPE', font(FSR, 70), mul(land, 0.6))
     det(im, sea, seed + 9, 0.5).save(T + name + '.png')
 

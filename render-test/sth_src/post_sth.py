@@ -17,10 +17,11 @@ LT={'S01':0.42,'S02':0.44,'S03':0.44,'S04':0.44,'S05':0.52,'S06':0.44,'S07':0.52
 PAY0,PAY1=1860,1890; PAYP=(0.0,1.0,1.0,1.0,(1.0,1.0,1.0))   # S17 payoff grade: poster file colours (untinted), eased in as the camera settles on the easel
 INTR=('S01','S02','S03','S04','S06','S08','S09','S10','S11','S12','S13','S14','S15','S16')
 VIG={n:(0.70 if n in INTR else 0.10) for n in SH}   # start values; interiors are calibrated per shot below to corner/centre 0.38 (guide 0.33-0.42); day exteriors light only
+BLOOM_T=float(os.environ.get("BLOOM_T","0.93"))   # sth r29 (verifier row 11: a pale/green bloom halo round every character): only emissive sources (lamps, bulbs, windows) bloom, not the 0.85-0.9 cream sticker rim
 BLOOM=0.12   # r4 (matrix row 15, 404/420): emissive halo on lamps, chandeliers, lit windows
 def bloom(x,amt=BLOOM):
     h,w=x.shape[:2]; sm=cv2.resize(x,(w//4,h//4),interpolation=cv2.INTER_AREA); Y=gray(sm)
-    m=np.clip((Y-0.80)/0.2,0,1)[...,None]*sm
+    m=np.clip((Y-BLOOM_T)/(1.0-BLOOM_T),0,1)[...,None]*sm
     g=cv2.GaussianBlur(m,(0,0),10*K)+cv2.GaussianBlur(m,(0,0),28*K)
     g=cv2.resize(g,(w,h),interpolation=cv2.INTER_LINEAR); return np.clip(x+amt*g*(1-x),0,1)
 HIFLOOR=('S17',)

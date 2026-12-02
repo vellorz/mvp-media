@@ -22,10 +22,19 @@ for cx,cy,r in ((256,256,113),(170,210,73),(340,205,78),(180,320,71),(335,320,75
 for cx,cy,r in ((246,240,92),(165,200,52),(330,195,58),(175,305,50),(325,305,54),(250,145,44),(250,345,44)):
     d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=(226,214,196,255))
 im.resize((W,W),Image.LANCZOS).save('/root/cc/tex/fx_pop.png'); print('FX_OK')
-# steam puffs (S09 rage gag, FX4): three small stepped puffs rising in an arc, plum border
+# steam puffs (S09 rage gag, FX4), r29 (verifier row 17: three soft-shaded spheres with gradient highlights, like a thought bubble):
+# three LUMPY cloud puffs rising in an arc, one flat white fill, one hard-edged flat grey step along the bottom, 9 px plum border; no crescents
 im=Image.new('RGBA',(W*S,W*S),(0,0,0,0)); d=ImageDraw.Draw(im)
-for cx,cy,r in ((170,400,70),(250,280,85),(350,150,100)):
-    d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=K)
-    d.ellipse([s(cx-r+7),s(cy-r+7),s(cx+r-7),s(cy+r-7)],fill=(176,180,200,255))
-    d.ellipse([s(cx-r+7),s(cy-r+7),s(cx+r-26),s(cy+r-30)],fill=(236,232,224,255))   # r15: 22 px plum border, two clear steps
+PUFFS=((165,405,62),(255,285,78),(355,150,92))
+def lobes(cx,cy,r): return [(cx,cy,r*0.62),(cx-r*0.45,cy+r*0.12,r*0.45),(cx+r*0.45,cy+r*0.1,r*0.48),(cx-r*0.18,cy-r*0.38,r*0.42),(cx+r*0.25,cy-r*0.34,r*0.4)]
+for cx,cy,r in PUFFS:
+    for x,y,rr in lobes(cx,cy,r): d.ellipse([s(x-rr-9),s(y-rr-9),s(x+rr+9),s(y+rr+9)],fill=K)
+for cx,cy,r in PUFFS:
+    lay=Image.new('RGBA',im.size,(0,0,0,0)); ld=ImageDraw.Draw(lay)
+    for x,y,rr in lobes(cx,cy,r): ld.ellipse([s(x-rr),s(y-rr),s(x+rr),s(y+rr)],fill=(246,244,238,255))
+    ld.rectangle([0,s(cy+r*0.28),W*S,W*S],fill=(0,0,0,0))   # clip region below: grey step
+    gl=Image.new('RGBA',im.size,(0,0,0,0)); gd=ImageDraw.Draw(gl)
+    for x,y,rr in lobes(cx,cy,r): gd.ellipse([s(x-rr),s(y-rr),s(x+rr),s(y+rr)],fill=(196,198,214,255))
+    gd.rectangle([0,0,W*S,s(cy+r*0.28)],fill=(0,0,0,0))
+    im.alpha_composite(gl); im.alpha_composite(lay)
 im.resize((W,W),Image.LANCZOS).save('/root/cc/tex/fx_steam.png'); print('STEAM_OK')

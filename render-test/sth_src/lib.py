@@ -112,7 +112,8 @@ def card_mat(name,img,emit=0.3,rough=1.0,base=1.0,tint=True):
     L.new(bw.outputs[0],mr.inputs['Value'])
     em=N.new('ShaderNodeEmission'); em.inputs['Color'].default_value=(*lin(INK_RGB),1.0); em.inputs['Strength'].default_value=INK_EMIT   # one calibrated plum, pre-compensated for AgX Punchy (raw (50,28,42) showed as (45,25,24))
     mx=N.new('ShaderNodeMixShader'); L.new(mr.outputs[0],mx.inputs['Fac']); L.new(p.outputs[0],mx.inputs[1]); L.new(em.outputs[0],mx.inputs[2])
-    tr=N.new('ShaderNodeBsdfTransparent'); ma=N.new('ShaderNodeMixShader'); L.new(it.outputs['Alpha'],ma.inputs['Fac']); L.new(tr.outputs[0],ma.inputs[1]); L.new(mx.outputs[0],ma.inputs[2])
+    ac=N.new('ShaderNodeMapRange'); ac.clamp=True; ac.inputs['From Min'].default_value=0.04; ac.inputs['From Max'].default_value=1.0; L.new(it.outputs['Alpha'],ac.inputs['Value'])   # sth r29 (verifier row 28: dotted pale rings at the feet): texels with alpha < 4 % (paint residue, cubic overshoot) are fully transparent, so they never enter IndexOB and grow an ink ring
+    tr=N.new('ShaderNodeBsdfTransparent'); ma=N.new('ShaderNodeMixShader'); L.new(ac.outputs[0],ma.inputs['Fac']); L.new(tr.outputs[0],ma.inputs[1]); L.new(mx.outputs[0],ma.inputs[2])
     out=N['Material Output']; L.new(ma.outputs[0],out.inputs['Surface'])
     MC[name]=m; return m
 # ---------------- geometry (bmesh, no operators: fast with thousands of objects) ----------------
@@ -326,6 +327,15 @@ def finish(ch,blink_every=34):
         for i,(f,k) in enumerate(s):
             nx=s[i+1][0] if i+1<len(s) else b+1
             for g in range(max(a,f),min(nx,b+1)): cur[g]=k
+        # sth r29 (port of ams r13; verifier row 12/28 S07: the sprint ended on its pump smear '*_m', a comb of ghost arms for the rest of the shot):
+        # a smear is an in-between, shown at most 2 frames; then the same pose's clean card (or the rest arm) takes over
+        _run=None
+        for g in range(a,b+1):
+            k_=cur.get(g)
+            if k_ and k_.endswith('_m'):
+                _run=_run if (_run and _run[1]==k_) else (g,k_)
+                if g-_run[0]>=2: cur[g]=k_[:-2] if k_[:-2] in ch['A'][sx]['cards'] else 'arm'
+            else: _run=None
         # r7 (rule 269): a raised arm (|angle| > 70 deg) shows the straight card so the bent forearm never folds over the head
         piv=ch['A'][sx]['piv']; fc=None
         if piv.animation_data and piv.animation_data.action:

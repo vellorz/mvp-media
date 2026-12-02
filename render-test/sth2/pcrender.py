@@ -1,6 +1,6 @@
 # Render all shots on the PC GPU, resume-safe.  blender.exe -b cc.blend --python pcrender.py -- OUTDIR [shot ...]
 # Each shot renders with only its own CHR_<shot> collection enabled (other shots' cast are excluded) and its own camera.
-import bpy, sys, json, os, time
+import bpy, sys, json, os, time, time
 a=sys.argv[sys.argv.index('--')+1:]; out=a[0]; only=a[1:]
 pr=bpy.context.preferences.addons['cycles'].preferences
 for dev in ('OPTIX','CUDA'):
@@ -10,7 +10,7 @@ for dev in ('OPTIX','CUDA'):
     except Exception: pass
 for d in pr.devices: d.use=(d.type==pr.compute_device_type)
 sc=bpy.context.scene; sc.cycles.device='GPU'
-if pr.compute_device_type=='OPTIX': sc.cycles.denoiser='OPTIX'
+# sth2c: no OPTIX denoiser override; the blend's OIDN (the look the style rounds were judged on) stays
 # Cape Cod cc1: the blend carries cloud-CPU speed settings (4 spp); on the GPU restore the BF quality settings
 sc.cycles.samples=16; sc.cycles.max_bounces=4; sc.cycles.diffuse_bounces=2; sc.cycles.transparent_max_bounces=16   # sth2: 16 spp (stills grain at 12 spp failed row 27 in S08)
 # sth2b (PC test: out of GPU memory, 11.7 GB on 8 GB): the light-linking collections (LL_*) hold every character card of every shot; Cycles syncs
@@ -32,6 +32,17 @@ def ll_for(n):
         if _cn!='LL_chr_only':
             for k in _c.collection_objects: k.light_linking.link_state='EXCLUDE'
     print('LL_SHOT',n,len(bpy.data.collections['LL_chr_cards'].objects),flush=True)
+# sth2c speed (Dec 2, London N-015 / shared-rig/PC_SPEED_SETTINGS.md): keep the blend's own denoiser (OIDN, same prefilter as the style
+# stills) but run it on the 3070, run the compositor on the GPU (FULL precision), keep Cycles data between frames. FAST=0 = the old path.
+FAST=os.environ.get('FAST','1')=='1'
+def speed(on):
+    try: sc.cycles.denoising_use_gpu=on
+    except Exception as e: print('DENOISEGPU not set',e,flush=True)
+    try:
+        sc.render.compositor_device='GPU' if on else 'CPU'; sc.render.compositor_precision='FULL'
+    except Exception as e: print('COMPDEV not set',e,flush=True)
+    sc.render.use_persistent_data=on
+    print('SPEED',on,'denoiser',sc.cycles.denoiser,getattr(sc.cycles,'denoising_prefilter','?'),flush=True)
 print('DEVICE',pr.compute_device_type,[d.name for d in pr.devices if d.use],flush=True)
 SH=json.loads(sc['shots']); vl=bpy.context.view_layer
 order=only or list(SH.keys())
@@ -47,7 +58,7 @@ for n in order:
         if lc.name=='CHR_'+n:
             for ch_ in lc.children: ch_.exclude=False
     sc.cycles.samples=32 if n=='S08' else 16   # sth2: S08 f/2 foreground occluder needs more samples under DOF
-    ll_for(n)
+    ll_for(n); speed(False); speed(FAST)   # toggling persistence frees the previous shot's cached scene
     f0,f1=SH[n]; sc.camera=bpy.data.objects['cam_'+n]; sc.frame_start=f0; sc.frame_end=f1
     os.makedirs(f'{out}/{n}',exist_ok=True)
     sc.render.filepath=f'{out}/{n}/f_'; t=time.time()

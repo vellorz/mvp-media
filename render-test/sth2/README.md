@@ -10,3 +10,5 @@ Work in D:\AI\MVP-render\sth2 with absolute D: paths only. One GPU job at a time
 5. Push `clips/*.mp4`, `test/*.png` and the S08 occluder mattes `fgmask/fg_0770.png ... fg_0904.png` (written next to the blend by the compositor) to `render-test/sth2/out/` on claude/project-thread-uuvbfc. Use `git config gc.auto 0` on the clone.
 
 Cloud gates before packing: clipcheck 0 pairs (1798 tests), TEXTFRAME 0 cuts, TEXTMARGIN PASS, lookcheck 15 of 28 (owner chose to render at this level, Dec 2 01:25Z), fresh verifier ver.json in REFERENCE_SHEETS/style_frames_r29/.
+
+sth2c (Dec 2): speed settings from London (PC_SPEED_SETTINGS.md): OIDN denoise on the GPU (the blend's own OIDN/ACCURATE, no OptiX denoiser swap), compositor on the GPU at FULL precision, persistent data (reset per shot), OPTIX devices only. pctest.py renders every test frame twice (base = old CPU path, fast) and prints `AB shot frame base_s fast_s mean_diff_255 max_diff_255 PASS|FAIL` (PASS = mean diff <= 0.5/255). Run pcrender.py with FAST=1 (default) only if all 4 AB lines PASS; otherwise `set FAST=0` before pcrender.py.

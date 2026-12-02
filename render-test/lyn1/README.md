@@ -1,0 +1,13 @@
+# lyn1: Lyon (posts Tue Dec 8) - round 16 style frames (18/28), PC GPU render package, all shots
+
+Work in D:\AI\MVP-render\lyn1 with absolute D: paths only. One GPU job at a time: start only when no other blender.exe is running (London, Stockholm and Amsterdam go first). Never stop another program, delete nothing. GPU cap 170 W; run Blender with `--threads 8`.
+
+1. Join: `copy /b lyn.blend.part0+lyn.blend.part1+lyn.blend.part2+lyn.blend.part3+lyn.blend.part4+lyn.blend.part5 lyn.blend`. SHA256 must equal `3ca1731e2770d99902654e41d1211d4c08154ec73057b31bedfde886616e89d5` (255765044 bytes). Textures packed.
+2. Test (timed, check the `Peak` memory line stays under 7.5 GB): `blender.exe -b --threads 8 lyn.blend --python pctest.py -- D:\AI\MVP-render\lyn1\test S05b:328 S15:930 S17:1110 S06b:420`
+3. Render all shots (resume-safe): `blender.exe -b --threads 8 lyn.blend --python pcrender.py -- D:\AI\MVP-render\lyn1\frames`. 25 shots, 1890 frames + 18 dissolve handle frames (S04/S05 at 260, S19/S20 at 1366, S22/S23 at 1746). Prints SHOT_DONE per shot, ALL_DONE at the end.
+4. Character masks for the post grade (50 %, 1 spp, fast): `blender.exe -b --threads 8 lyn.blend --python pcmask.py -- D:\AI\MVP-render\lyn1\masks`. Prints MASK_ALL_DONE.
+5. Encode: `blender.exe -b --python pcencode.py -- D:\AI\MVP-render\lyn1\frames D:\AI\MVP-render\lyn1\clips`
+6. Zip masks: `powershell Compress-Archive D:\AI\MVP-render\lyn1\masks\* D:\AI\MVP-render\lyn1\masks.zip` (split into parts under 90 MB if larger).
+7. Push `clips/*.mp4`, `test/*.png`, `masks.zip` (or parts) and `masks/ids.json` to `render-test/lyn1/` on claude/project-thread-a76lkz.
+
+The grade (contour, rims, skin, captions) runs in the cloud post on these frames, as for the style frames. Settings match stills_lyn.py: blend's own light/bounce/denoise settings, seed 0, 24 spp, S06b 48 spp. Known open gaps at render: lookcheck rows 7, 9, 10, 13, 14, 18, 22, 28 (style_frames_r16 report).

@@ -2266,3 +2266,151 @@ def _props6(n):
         if n=='S05': pass
         return
     return _props6_r22(n)
+# ---------- 30. owner review of the v22 video (Dec 2): every prop a style-round helper re-placed from the CURRENT camera
+#     each frame (built for one still) jumped, slid or floated in motion. In video mode (NXVIDEO=1) these are solved ONCE
+#     per shot and then stay put in the world. Plus the sawing stroke, the ship's tree lashing and the S16 flash.
+_VID=os.environ.get('NXVIDEO')=='1'
+if _VID:
+    _d0=os.environ.get('NXDFREEZE','')
+    pass   # 30a (test r30: freezing S05/S16 framing changed their composition, which the owner did not flag; only S18 is frozen, via env)
+# 30b S09 years (owner: numerals 'glitch and spaz'): _years() turned/scaled/moved/hid the nearest numeral every frame, and the
+#     8.4 m numerals stood 5 m from the camera path, so they flew through the lens. Video: fixed world layout, 0.32 scale
+#     (2.7 m wide, like the round-2 signs), 3 m further from the path, turned 25 deg toward the oncoming camera, never hidden.
+_years_r22=_years
+def _years(n):
+    if not _VID: return _years_r22(n)
+    for o in _YR:
+        o.hide_render=_YR0[o.name][1]; o.scale=_YRS[o.name]*0.42
+        o.location=_YRL[o.name]+Vector((0,0.0,0)); o.rotation_euler=(math.radians(90),0,math.radians(-25))
+    bpy.context.view_layer.update()
+# 30c S16 '21 m' (owner: too quick to read): the paving numerals were re-placed in screen space each frame and left the frame
+#     as the crane rose during '21 metres tall'. Video: paving numerals placed once (1495) and kept; plus a gold '21 m' tag hung
+#     on the front of the tree by two gold cords, placed once from the 1530 camera, readable through the whole crane-up.
+_h21_r22=_h21
+_H21FZ={}
+def _h21(n):
+    if not _VID: return _h21_r22(n)
+    H21.hide_render=(n!='S16')
+    if n!='S16': return
+    if 'p' not in _H21FZ:
+        f0=sc.frame_current; sc.frame_set(1495); _h21_r22(n); _H21FZ['p']=(H21.location.copy(),H21.rotation_euler.copy(),H21.scale.copy()); sc.frame_set(f0)
+    H21.location,H21.rotation_euler,H21.scale=_H21FZ['p']
+_tag21=None
+if _VID and O.get('cam_S16'):
+    sc.frame_set(1530); bpy.context.view_layer.update(); c16=O['cam_S16']; dg=bpy.context.evaluated_depsgraph_get()
+    fr=[c16.matrix_world@v for v in c16.data.view_frame(scene=sc)]; tr,br,bl,tl=fr; o_=c16.matrix_world.translation
+    p_=bl+(br-bl)*0.5+(tl-bl)*0.50; d_=(p_-o_).normalized()
+    hit,loc,nrm,idx,ob,mx=sc.ray_cast(dg,o_,d_)
+    print('NX r30 21m tag ray',hit,ob.name if ob else None,flush=True)
+    if hit:
+        dist=(loc-o_).length; Hd=2*dist*math.tan(c16.data.angle_y/2) if c16.data.sensor_fit=='VERTICAL' else 2*dist*math.tan(c16.data.angle_x/2)*sc.render.resolution_y/sc.render.resolution_x
+        cu=bpy.data.curves.new('NX_tag21','FONT'); cu.body='21 m'; cu.font=FONT; cu.size=1.0; cu.extrude=0.06; cu.bevel_depth=0.01; cu.align_x='CENTER'; cu.align_y='CENTER'
+        _tag21=bpy.data.objects.new('NX_tag21',cu); sc.collection.objects.link(_tag21); _tag21.data.materials.append(bpy.data.materials['NX_num']); _tag21.data.materials.append(bpy.data.materials['NX_ink'])
+        so_=_tag21.modifiers.new('ink','SOLIDIFY'); so_.thickness=0.02; so_.offset=1; so_.use_flip_normals=True; so_.material_offset=1
+        s_=0.075*Hd/0.72; _tag21.scale=(s_,s_,s_); _tag21.location=loc-d_*0.35; dd=o_-_tag21.location
+        _tag21.rotation_euler=(math.radians(90),0,math.atan2(dd.x,-dd.y)); _tag21.pass_index=3
+        cm=bpy.data.materials['NX_num']; rgt=(c16.matrix_world.to_3x3()@Vector((1,0,0))); rgt.z=0; rgt.normalize()
+        for sx in ():   # cords removed: from the low S16 camera they read as loose floating sticks
+            a=_tag21.location+rgt*(sx*0.9*s_)+Vector((0,0,0.32*s_)); b=a+Vector((0,0,0.55*s_))
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.03*s_/1.0,depth=(b-a).length,location=(a+b)/2); cy=bpy.context.active_object; cy.name=f'NX_tag21cord{sx}'
+            cy.rotation_mode='QUATERNION'; cy.rotation_quaternion=Vector((0,0,1)).rotation_difference((b-a).normalized()); cy.data.materials.append(cm); cy.parent=None
+        for o_t in [_tag21]+[O.get(f'NX_tag21cord{sx}') for sx in (-1,1)]:
+            if o_t: o_t.hide_render=True; o_t.keyframe_insert('hide_render',frame=0); o_t.hide_render=False; o_t.keyframe_insert('hide_render',frame=1480); o_t.hide_render=True; o_t.keyframe_insert('hide_render',frame=1666)
+# 30d S16 gold flash (owner: 'weird golden flash' 53-54 s): the 8-frame sunburst flood behind the point_out gag (1614-1621).
+#     Video: flood off (the stretch gag itself stays).
+if _VID:
+    for fc in [fc for fc in sc.node_tree.animation_data.action.fcurves if 'NX_floodfac' in fc.data_path]:
+        for kp in fc.keyframe_points: kp.co[1]=0.0
+    _ffac.inputs[1].default_value=0.0
+# 30e S05 spy novel (owner: levitating): re-placed at a fixed screen point each frame, so it rode with the camera above the step.
+#     Video: placed once from the 470 camera (the approved still), then dropped onto the floor below it by a ray cast.
+_SPYFZ={}
+_props6_r29=_props6
+def _props6(n):
+    _props6_r29(n)
+    if not _VID or n!='S05' or not O.get('NX_spynovel05'): return
+    bk=O['NX_spynovel05']
+    if 'p' not in _SPYFZ:
+        f0=sc.frame_current; sc.frame_set(470); bpy.context.view_layer.update(); c=O['cam_S05']
+        d=(O['S05_offA'].matrix_world.translation-c.matrix_world.translation).length
+        _on_screen(bk,c,470,0.50,0.13,d-0.15); bpy.context.view_layer.update()
+        dg=bpy.context.evaluated_depsgraph_get(); lo=min((bk.matrix_world@Vector(v)).z for v in bk.bound_box)
+        st=bk.location+Vector((0,0,0.05)); hit=False
+        for _i in range(8):
+            hit,loc,_,_,ob,_=sc.ray_cast(dg,st,Vector((0,0,-1)))
+            if not hit or not any(k in ob.name for k in ('shadow','_SHW','SHT_','blob','NX_spynovel')): break
+            st=loc-Vector((0,0,0.001))
+        if hit: bk.location.z+=loc.z-lo+0.002
+        _SPYFZ['p']=bk.location.copy(); sc.frame_set(f0); print('NX r30 spy novel on',ob.name if hit else None,round(_SPYFZ['p'].z,3),flush=True)
+    bk.location=_SPYFZ['p']; bpy.context.view_layer.update()
+# 30f S10 sawing (owner: 'sawing incorrectly'): the saw sat still (7 cm once) with both sawyers' arms hanging. Video: a real
+#     two-man crosscut stroke: saw slides +-0.14 m along its blade every 16 f (986-1046, eased in/out), each sawyer's BOTH arms
+#     reach his handle every frame (pivot turned at the handle, arm stretched to the grip: loose-limb), bodies rock with the pull.
+_SAWL={}
+_HLH={1:Vector((0.0666,0,-0.146)),-1:Vector((-0.0677,0,-0.146))}   # handlib.HL: hand centre on the plain 'arm' card
+def _saw10(n):
+    if not _VID or n!='S10' or not O.get('W_saw'): return
+    f=sc.frame_current; s=O['W_saw']; s.delta_location=(0,0,0)
+    for who in ('mayor','lordm'):
+        for side in ('1','-1'):
+            pv=O.get(f'S10_{who}_ap{side}')
+            if pv: pv.scale=(1.0,1.0,1.0)
+    a0,a1=986,1046
+    if not (a0-4<=f<=a1+4): return
+    env=min(1.0,max(0.0,(f-(a0-4))/8.0),max(0.0,((a1+4)-f)/8.0))
+    ph=math.sin(2*math.pi*(f-a0)/16.0); s.delta_location=(0.14*env*ph,0,0)
+    for who,hn in (('mayor','W_sawh-1'),('lordm','W_sawh1')):
+        ln=O.get(f'S10_{who}_lean')
+        if ln: ln.rotation_euler.y=ln.rotation_euler.y+0.07*env*ph
+        bpy.context.view_layer.update()
+        for side in ('1','-1'):
+            pv=O.get(f'S10_{who}_ap{side}')
+            if not pv: continue
+            for k in [x for x in pv.children if 'pose' in x.name]: k.hide_render=True
+            arm=O.get(f'S10_{who}_arm{side}_arm')
+            if arm: arm.hide_render=False
+            if not arm: continue
+            corr=Vector((0,0,0))
+            for _it in range(4):   # aim, measure the drawn hand, correct (pivot planes on mirrored rigs are not exactly the picture plane)
+                pv.rotation_euler.y=0.0; pv.scale=(1.0,1.0,1.0); bpy.context.view_layer.update()
+                h=pv.matrix_world.inverted()@(arm.matrix_world@_HLH[int(side)])   # hand centre (handlib HL) in pivot space at zero turn
+                H=O[hn].matrix_world.translation+corr; P=pv.matrix_world.translation
+                hw=arm.matrix_world@_HLH[int(side)]; Cc=O['cam_S10'].matrix_world.translation; Ht=Cc+(H-Cc)*((hw.y-Cc.y)/max(H.y-Cc.y,1e-3))   # sawyers stand 0.30 m behind the handles (25d): aim along the camera ray through the handle, at the hand's depth, so on screen the hand sits on the grip
+                dv=pv.matrix_world.inverted()@Ht   # target in the pivot's own rest frame (handles mirrored rigs: lordm faces the other way)
+                ld=math.hypot(dv.x,dv.z); k=1.0
+                for _i in range(3):   # stretch along the arm (pivot local Z: the arm hangs along -Z), then aim the stretched hand
+                    k=min(1.7,max(0.85,k*ld/max(math.hypot(h.x,k*h.z),1e-3)))
+                th=math.atan2(dv.x,dv.z)-math.atan2(h.x,k*h.z); th=(th+math.pi)%(2*math.pi)-math.pi
+                pv.rotation_euler.y=th; pv.scale=(1.0,1.0,k)
+                bpy.context.view_layer.update(); hw2=arm.matrix_world@_HLH[int(side)]; Cc=O['cam_S10'].matrix_world.translation; Hh=O[hn].matrix_world.translation; Hp=Cc+(Hh-Cc)*((hw2.y-Cc.y)/max(Hh.y-Cc.y,1e-3)); e=Hp-hw2; corr=corr+Vector((e.x,0,e.z))*((Hh.y-Cc.y)/max(hw2.y-Cc.y,1e-3))
+    bpy.context.view_layer.update()
+# 30g S12 tree on the ship (owner: not attached; 'weird beam'): the cones sat half through the deck and the mast ran through
+#     the tree. Video: tree lifted onto three timber cradles, lashed with three ropes shrink-wrapped round it, mast hidden in S12.
+_shipdone=[False]
+def _ship12(n):
+    if not _VID: return
+    for nm in ('P_mast','P_mast_ink'):
+        if O.get(nm): O[nm].hide_render=(n=='S12')
+    if n!='S12' or _shipdone[0]: return
+    _shipdone[0]=True; tb=O['P_tree_base']; deck=O['P_deck']; bpy.context.view_layer.update()
+    parts=[o for o in tb.children_recursive if o.type=='MESH' and not o.name.endswith('_ink')]
+    lo=min((o.matrix_world@Vector(v)).z for o in parts for v in o.bound_box)
+    dtop=max((deck.matrix_world@Vector(v)).z for v in deck.bound_box)
+    lift=dtop+0.10-lo; tb.location.z+=lift; bpy.context.view_layer.update()
+    wood=bpy.data.materials.get('NX_cradle') or bpy.data.materials.new('NX_cradle'); wood.use_nodes=True; wood.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0.30,0.17,0.08,1)
+    rope=bpy.data.materials.get('NX_rope') or bpy.data.materials.new('NX_rope'); rope.use_nodes=True; rope.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0.86,0.74,0.50,1)
+    tgt=[o for o in parts if 'trunk' in o.name]+sorted([o for o in parts if '_c' in o.name],key=lambda o:-o.matrix_world.translation.x)
+    for i,t in enumerate(tgt[:3]):
+        c=t.matrix_world.translation; r=max(t.dimensions.y,t.dimensions.z)/2
+        z0=min((t.matrix_world@Vector(v)).z for v in t.bound_box)
+        bpy.ops.mesh.primitive_cube_add(size=1,location=(c.x,c.y,(dtop+z0)/2)); cr=bpy.context.active_object; cr.name=f'NX_cradle{i}'
+        cr.scale=(0.6,min(2.6,2*r*0.9),max(0.12,z0-dtop+0.20)); cr.data.materials.append(wood); cr.parent=deck; cr.matrix_parent_inverse=deck.matrix_world.inverted()
+        bpy.ops.mesh.primitive_torus_add(major_radius=r*1.3,minor_radius=0.10,location=c,rotation=(0,math.radians(90),0)); ro=bpy.context.active_object; ro.name=f'NX_rope{i}'
+        sw=ro.modifiers.new('wrap','SHRINKWRAP'); sw.target=t; sw.wrap_method='NEAREST_SURFACEPOINT'; sw.offset=0.07
+        ro.data.materials.append(rope); ro.parent=t; ro.matrix_parent_inverse=t.matrix_world.inverted()
+        for col in list(cr.users_collection): pass
+    print('NX r30 ship tree lifted',round(lift,2),'cradles/ropes',len(tgt[:3]),flush=True)
+_shot_setup_r29=shot_setup
+def shot_setup(n):
+    _shot_setup_r29(n); _saw10(n); _ship12(n)
+    if _VID: _years(n); _h21(n)

@@ -13,6 +13,25 @@ sc=bpy.context.scene; sc.cycles.device='GPU'
 if pr.compute_device_type=='OPTIX': sc.cycles.denoiser='OPTIX'
 # Cape Cod cc1: the blend carries cloud-CPU speed settings (4 spp); on the GPU restore the BF quality settings
 sc.cycles.samples=16; sc.cycles.max_bounces=4; sc.cycles.diffuse_bounces=2; sc.cycles.transparent_max_bounces=16   # sth2: 16 spp (stills grain at 12 spp failed row 27 in S08)
+# sth2b (PC test: out of GPU memory, 11.7 GB on 8 GB): the light-linking collections (LL_*) hold every character card of every shot; Cycles syncs
+# every material in the depsgraph, so ALL 2274 textures loaded in each shot. Per shot, keep only that shot's cards/twins in the LL collections.
+_LLF={}
+for _cn in ('LL_chr_cards','LL_chr_only','LL_twins'):
+    _c=bpy.data.collections.get(_cn)
+    if _c: _LLF[_cn]=list(_c.objects)
+def ll_for(n):
+    keep=set()
+    for _cn in ('CHR_'+n,'SHC_'+n):
+        _c=bpy.data.collections.get(_cn)
+        if _c: keep.update(_c.all_objects)
+    for _cn,_objs in _LLF.items():
+        _c=bpy.data.collections[_cn]
+        for o in list(_c.objects): _c.objects.unlink(o)
+        for o in _objs:
+            if o in keep: _c.objects.link(o)
+        if _cn!='LL_chr_only':
+            for k in _c.collection_objects: k.light_linking.link_state='EXCLUDE'
+    print('LL_SHOT',n,len(bpy.data.collections['LL_chr_cards'].objects),flush=True)
 print('DEVICE',pr.compute_device_type,[d.name for d in pr.devices if d.use],flush=True)
 SH=json.loads(sc['shots']); vl=bpy.context.view_layer
 order=only or list(SH.keys())
@@ -23,10 +42,12 @@ for _p in _g.glob(os.path.join(out,'*','f_*.png')):
 for n in order:
     for lc in vl.layer_collection.children:
         if lc.name.startswith('CHR_'): lc.exclude=(lc.name!='CHR_'+n)
+        if lc.name.startswith('SHC_'): lc.exclude=(lc.name!='SHC_'+n)   # sth2b: other shots' shadow twins out too
     for lc in vl.layer_collection.children:   # cc r2: re-enable shared dressing (R_1741, R_today); excluding a parent leaves its children flagged excluded, so shared sets vanished in every shot after the first
         if lc.name=='CHR_'+n:
             for ch_ in lc.children: ch_.exclude=False
     sc.cycles.samples=32 if n=='S08' else 16   # sth2: S08 f/2 foreground occluder needs more samples under DOF
+    ll_for(n)
     f0,f1=SH[n]; sc.camera=bpy.data.objects['cam_'+n]; sc.frame_start=f0; sc.frame_end=f1
     os.makedirs(f'{out}/{n}',exist_ok=True)
     sc.render.filepath=f'{out}/{n}/f_'; t=time.time()

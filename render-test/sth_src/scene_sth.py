@@ -362,7 +362,7 @@ faces(au6, [(556, 'angry'), (600, 'shout')]); faces(ne6, [(556, 'angry_squint'),
 COMBOS += [(au6, 566, 'lean_reach', 1, 'angry'), (ne6, 572, 'lean_reach', -1, 'angry_squint'), (ne6, 602, 'toss', 1, 'manic_grin'), (law6, 612, 'startle_recoil', -1, 'shock')]
 BIN = cyl('S06_bin', (PX + 2.4, 0.2, 0.28), 0.2, 0.56, flat('bin', lin((120, 120, 130)), 0.6), v=16, coll=C(s))
 WT6 = plane('S06_will', (PX - 0.15, 0.6, 1.2), 0.30, 0.41, card_mat('will0c', 'will0', emit=0.3), coll=C(s), face='-Y'); WT6['noink'] = 1
-for f_, p_ in ((556, (PX - 0.05, 0.5, 0.74)), (566, (PX - 0.15, 0.5, 0.75)), (576, (PX + 0.02, 0.5, 0.75)), (586, (PX - 0.1, 0.5, 0.76)), (602, (PX + 0.1, 0.5, 0.8)),   # r29 (verifier grip/row 22: the will floated at head height behind them): held at their joined hands
+for f_, p_ in ((556, (PX - 0.05, 0.76, 0.83)), (566, (PX - 0.15, 0.76, 0.84)), (576, (PX + 0.02, 0.76, 0.84)), (586, (PX - 0.1, 0.76, 0.85)), (602, (PX + 0.1, 0.76, 0.89)),   # r29b (verifier grip S06 600: top edge sat ~6 cm under the joined mittens): +9 cm, and behind the arm cards (y 0.76) so the mittens draw OVER the top edge   # r29 (verifier grip/row 22: the will floated at head height behind them): held at their joined hands
                (610, (PX + 1.0, 0.45, 1.7)), (618, (PX + 1.9, 0.3, 1.2)), (624, (PX + 2.4, 0.2, 0.62))):
     kloc(WT6, f_, p_)
 vis(WT6, [(556, 624)])   # it lands in the bin (falling object: source + landing, rule 382)

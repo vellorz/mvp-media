@@ -158,7 +158,7 @@ def stamp(name, W=512, H=512):
 
 def dynamite_label(name, W=512, H=256):
     im = wash(W, H, (196, 44, 40), 0.06, 3); d = ImageDraw.Draw(im)
-    d.rectangle([0, 70, W, 186], fill=(244, 226, 180)); ctext(d, (0, 70, W, 186), 'DYNAMITE', FS, 70, (120, 30, 30), wfr=0.70, hfr=0.55)   # r20 (442): centred in the band
+    d.rectangle([0, 56, W, 200], fill=(236, 214, 164)); ctext(d, (0, 56, W, 200), 'DYNAMITE', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 96, (52, 18, 26), wfr=0.74, hfr=0.56)   # r29 (verifier row 20: the thin serif read as stroke fragments in the macro): heavy sans, dark plum, taller band   # r20 (442): centred in the band
     im.save(T + name + '.png')
 
 def snow(name='snow', base=(236, 240, 248), seed=81, W=1024, H=1024):

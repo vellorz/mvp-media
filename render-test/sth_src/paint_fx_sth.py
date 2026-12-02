@@ -17,7 +17,7 @@ for a in range(4):
     d.line([(s(x0),s(y0)),(s(x1),s(y1))],fill=K,width=s(12))
 for cx,cy,r in ((256,256,120),(170,210,80),(340,205,85),(180,320,78),(335,320,82),(256,150,70),(256,360,70)):
     d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=K)
-for cx,cy,r in ((256,256,113),(170,210,73),(340,205,78),(180,320,71),(335,320,75),(256,150,63),(256,360,63)):   # r16: 7 px border (verifier: 2-3 px at 1080)
+for cx,cy,r in ((256,256,116),(170,210,76),(340,205,81),(180,320,74),(335,320,78),(256,150,66),(256,360,66)):   # r29b: 4 px border (verifier: 5-6 px at 1080, spec 2-3)   # r16: 7 px border (verifier: 2-3 px at 1080)
     d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=(186,176,198,255))
 for cx,cy,r in ((246,240,92),(165,200,52),(330,195,58),(175,305,50),(325,305,54),(250,145,44),(250,345,44)):
     d.ellipse([s(cx-r),s(cy-r),s(cx+r),s(cy+r)],fill=(226,214,196,255))
@@ -28,7 +28,7 @@ im=Image.new('RGBA',(W*S,W*S),(0,0,0,0)); d=ImageDraw.Draw(im)
 PUFFS=((165,405,62),(255,285,78),(355,150,92))
 def lobes(cx,cy,r): return [(cx,cy,r*0.62),(cx-r*0.45,cy+r*0.12,r*0.45),(cx+r*0.45,cy+r*0.1,r*0.48),(cx-r*0.18,cy-r*0.38,r*0.42),(cx+r*0.25,cy-r*0.34,r*0.4)]
 for cx,cy,r in PUFFS:
-    for x,y,rr in lobes(cx,cy,r): d.ellipse([s(x-rr-9),s(y-rr-9),s(x+rr+9),s(y+rr+9)],fill=K)
+    for x,y,rr in lobes(cx,cy,r): d.ellipse([s(x-rr-4),s(y-rr-4),s(x+rr+4),s(y+rr+4)],fill=K)   # r29b (verifier row 17: border 6 px at 1080, spec 2-3): 4 px
 for cx,cy,r in PUFFS:
     lay=Image.new('RGBA',im.size,(0,0,0,0)); ld=ImageDraw.Draw(lay)
     for x,y,rr in lobes(cx,cy,r): ld.ellipse([s(x-rr),s(y-rr),s(x+rr),s(y+rr)],fill=(246,244,238,255))

@@ -15,10 +15,15 @@ sc.cycles.adaptive_threshold=float(os.environ.get('ATHR','0.02')); sc.cycles.use
 # speed (Dec 2): at 26.5 s/f the GPU sat idle; the time went to the CPU compositor (~half) and a full Cycles scene re-sync every frame.
 #   PERSIST=1 keeps Cycles scene data between frames; COMPDEV=GPU runs the compositor on the GPU (Blender 4.2 final-render GPU compositor).
 sc.render.use_persistent_data=os.environ.get('PERSIST','0')=='1'
+# Dec 2: the blend's denoiser is OpenImageDenoise, prefilter ACCURATE (albedo + normal); by default it ran on the i7 (6 threads busy while the 3070 idled).
+#   DENOISEGPU=1 runs the SAME OIDN denoise on the 3070 (no change of denoiser, inputs or prefilter).
+if os.environ.get('DENOISEGPU')=='1':
+    try: sc.cycles.denoising_use_gpu=True
+    except Exception as e: print('DENOISEGPU not set',e,flush=True)
 if os.environ.get('COMPDEV'):
     try: sc.render.compositor_device=os.environ['COMPDEV']; sc.render.compositor_precision=os.environ.get('COMPPREC','FULL')
     except Exception as e: print('COMPDEV not set',e,flush=True)
-print('DEVICES',[(d.name,d.type,d.use) for d in prefs.devices],flush=True); print('SPEED persist',sc.render.use_persistent_data,'compdev',getattr(sc.render,'compositor_device','?'),flush=True)
+print('DEVICES',[(d.name,d.type,d.use) for d in prefs.devices],flush=True); print('SPEED persist',sc.render.use_persistent_data,'denoiser',sc.cycles.denoiser,sc.cycles.denoising_prefilter,'denoise_gpu',getattr(sc.cycles,'denoising_use_gpu','?'),'compdev',getattr(sc.render,'compositor_device','?'),flush=True)
 exec(open(os.path.join(HERE,'style_v1.py')).read())
 vl=bpy.context.view_layer
 SH=json.loads(sc['shots']); order=only or list(SH.keys())

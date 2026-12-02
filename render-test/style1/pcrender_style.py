@@ -8,7 +8,7 @@ sc=bpy.context.scene
 prefs=bpy.context.preferences.addons['cycles'].preferences
 for t in ('OPTIX','CUDA'):
     try:
-        prefs.compute_device_type=t; prefs.get_devices(); [setattr(d,'use',True) for d in prefs.devices]; break
+        prefs.compute_device_type=t; prefs.get_devices(); [setattr(d,'use',(d.type==t) or os.environ.get('HYBRID')=='1') for d in prefs.devices]; break   # Dec 2: GPU only; enabling every device added the i7 CPU as a render device and capped the 3070 at 15-20 % (0.48 s/sample)
     except Exception: pass
 sc.cycles.device='GPU'; sc.cycles.samples=int(os.environ.get('SPP','48')); sc.render.resolution_percentage=int(os.environ.get('PCT','100')); sc.cycles.use_denoising=True
 sc.cycles.adaptive_threshold=float(os.environ.get('ATHR','0.02')); sc.cycles.use_animated_seed=True
@@ -18,7 +18,7 @@ sc.render.use_persistent_data=os.environ.get('PERSIST','0')=='1'
 if os.environ.get('COMPDEV'):
     try: sc.render.compositor_device=os.environ['COMPDEV']; sc.render.compositor_precision=os.environ.get('COMPPREC','FULL')
     except Exception as e: print('COMPDEV not set',e,flush=True)
-print('SPEED persist',sc.render.use_persistent_data,'compdev',getattr(sc.render,'compositor_device','?'),flush=True)
+print('DEVICES',[(d.name,d.type,d.use) for d in prefs.devices],flush=True); print('SPEED persist',sc.render.use_persistent_data,'compdev',getattr(sc.render,'compositor_device','?'),flush=True)
 exec(open(os.path.join(HERE,'style_v1.py')).read())
 vl=bpy.context.view_layer
 SH=json.loads(sc['shots']); order=only or list(SH.keys())

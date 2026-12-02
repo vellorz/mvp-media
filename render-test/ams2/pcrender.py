@@ -21,6 +21,30 @@ for _n in sc.node_tree.nodes:   # identical to stills_ams.py
     if _n.name=='SHTR': _n.inputs['X'].default_value=round(7*PCT/100)
     if _n.name=='LITTR': _n.inputs['X'].default_value=max(1,round(2*PCT/100))
 SPP={'S06':64}
+
+# Stockholm sth2 lesson: light-linking collections that hold every shot's cards pull ALL materials into the depsgraph
+# (Cycles loaded every texture, 11.7 GB on the 8 GB 3070). Rebuild each LL_ collection per shot with only that shot's cards.
+def _shotobjs(c):
+    s=set(c.all_objects)
+    return s
+_CH=[c for c in bpy.data.collections if c.name.startswith(('CHR_','SHC_'))]
+_ANY=set().union(*[_shotobjs(c) for c in _CH]) if _CH else set()
+_LL={c.name:list(c.objects) for c in bpy.data.collections if c.name.startswith('LL_')}
+_LS={(c.name,o.name):co.light_linking.link_state for c in bpy.data.collections if c.name.startswith('LL_') for o,co in zip(c.objects,c.collection_objects)}   # re-linking resets INCLUDE/EXCLUDE: restore it
+def ll_shot(n):
+    keep=set()
+    for c in _CH:
+        if c.name in ('CHR_'+n,'SHC_'+n): keep|=_shotobjs(c)
+    for cn,objs in _LL.items():
+        c=bpy.data.collections[cn]; cur=set(c.objects)
+        for o in objs:
+            want=(o not in _ANY) or (o in keep)
+            if want and o not in cur:
+                c.objects.link(o)
+                for o2,co in zip(c.objects,c.collection_objects):
+                    if o2==o: co.light_linking.link_state=_LS[(cn,o.name)]
+            if not want and o in cur: c.objects.unlink(o)
+    print('LLSHOT',n,{cn:len(bpy.data.collections[cn].objects) for cn in _LL},flush=True)
 print('DEVICE',pr.compute_device_type,[d.name for d in pr.devices if d.use],flush=True)
 SH=json.loads(sc['shots']); vl=bpy.context.view_layer
 order=only or list(SH.keys())
@@ -28,6 +52,7 @@ sc.render.use_overwrite=False; sc.render.use_placeholder=True
 for n in order:
     for lc in vl.layer_collection.children:
         if lc.name.startswith(('CHR_','SHC_')): lc.exclude=(lc.name not in ('CHR_'+n,'SHC_'+n))
+    ll_shot(n)
     sc.cycles.samples=SPP.get(n,24)
     f0,f1=SH[n]; sc.camera=bpy.data.objects['cam_'+n]; sc.frame_start=f0; sc.frame_end=f1
     os.makedirs(f'{out}/{n}',exist_ok=True)

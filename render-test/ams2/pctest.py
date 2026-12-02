@@ -11,7 +11,7 @@ for dev in ('OPTIX','CUDA'):
     except Exception: pass
 for d in pr.devices: d.use=(d.type==pr.compute_device_type)
 sc=bpy.context.scene; sc.cycles.device='GPU'
-PCT=100; sc.render.resolution_percentage=PCT; sc.cycles.use_denoising=True; sc.cycles.denoiser='OPENIMAGEDENOISE'; sc.cycles.seed=0
+PCT=int(os.environ.get('PCT','100')); sc.render.resolution_percentage=PCT; sc.cycles.use_denoising=True; sc.cycles.denoiser='OPENIMAGEDENOISE'; sc.cycles.seed=0
 sc.cycles.denoising_use_gpu=os.environ.get('DENOISEGPU','1')=='1'   # London r22: OIDN ran on the CPU while the 3070 idled; GPU OIDN differs only in float rounding
 sc.render.compositor_device=os.environ.get('COMPDEV','CPU'); sc.render.compositor_precision='FULL'   # GPU only after an A/B on pctest frames (mean <= 0.3, p99.9 <= 12 of 255)
 sc.render.use_persistent_data=os.environ.get('PERSIST','1')=='1'   # London r22 speed set (26.5 -> 7.1 s/f, mean diff 0.05/255)
@@ -21,12 +21,37 @@ for _n in sc.node_tree.nodes:   # identical to stills_ams.py
     if _n.name=='SHTR': _n.inputs['X'].default_value=round(7*PCT/100)
     if _n.name=='LITTR': _n.inputs['X'].default_value=max(1,round(2*PCT/100))
 SPP={'S06':64}
+
+# Stockholm sth2 lesson: light-linking collections that hold every shot's cards pull ALL materials into the depsgraph
+# (Cycles loaded every texture, 11.7 GB on the 8 GB 3070). Rebuild each LL_ collection per shot with only that shot's cards.
+def _shotobjs(c):
+    s=set(c.all_objects)
+    return s
+_CH=[c for c in bpy.data.collections if c.name.startswith(('CHR_','SHC_'))]
+_ANY=set().union(*[_shotobjs(c) for c in _CH]) if _CH else set()
+_LL={c.name:list(c.objects) for c in bpy.data.collections if c.name.startswith('LL_')}
+_LS={(c.name,o.name):co.light_linking.link_state for c in bpy.data.collections if c.name.startswith('LL_') for o,co in zip(c.objects,c.collection_objects)}   # re-linking resets INCLUDE/EXCLUDE: restore it
+def ll_shot(n):
+    keep=set()
+    for c in _CH:
+        if c.name in ('CHR_'+n,'SHC_'+n): keep|=_shotobjs(c)
+    for cn,objs in _LL.items():
+        c=bpy.data.collections[cn]; cur=set(c.objects)
+        for o in objs:
+            want=(o not in _ANY) or (o in keep)
+            if want and o not in cur:
+                c.objects.link(o)
+                for o2,co in zip(c.objects,c.collection_objects):
+                    if o2==o: co.light_linking.link_state=_LS[(cn,o.name)]
+            if not want and o in cur: c.objects.unlink(o)
+    print('LLSHOT',n,{cn:len(bpy.data.collections[cn].objects) for cn in _LL},flush=True)
 print('DEVICE',pr.compute_device_type,[d.name for d in pr.devices if d.use],flush=True)
 vl=bpy.context.view_layer; os.makedirs(out,exist_ok=True)
 for x in only:
     n,f=x.split(':'); f=int(f)
     for lc in vl.layer_collection.children:
         if lc.name.startswith(('CHR_','SHC_')): lc.exclude=(lc.name not in ('CHR_'+n,'SHC_'+n))
-    sc.cycles.samples=SPP.get(n,24); sc.camera=bpy.data.objects['cam_'+n]; sc.frame_set(f); t=time.time()
+    ll_shot(n)
+    sc.cycles.samples=int(os.environ.get('SPPX',SPP.get(n,24))); sc.camera=bpy.data.objects['cam_'+n]; sc.frame_set(f); t=time.time()
     sc.render.filepath=os.path.join(out,f'test_{n}_{f:04d}.png'); bpy.ops.render.render(write_still=True)
     print('TEST_DONE',n,f,round(time.time()-t,1),flush=True)

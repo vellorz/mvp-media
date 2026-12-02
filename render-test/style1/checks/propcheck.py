@@ -46,12 +46,14 @@ for n in only:
         run=best=0
         for f,ok in v: run=run+STEP if ok else 0; best=max(best,run)
         if any(ok for f,ok in v) and best<30: rep.append(f'{n} DWELL {k} readable for only {best} f in a row (< 30)')
+    HUNG=[x for x in os.environ.get('HUNG','NX_tag').split(',') if x]
     names=[x for x in os.environ.get('FLOATCHECK','').split(',') if x] or [o.name for o in sc.objects if o.name.startswith('NX_') and o.type in ('MESH','FONT')]
     dg=bpy.context.evaluated_depsgraph_get()
     for nm in names:
         o=bpy.data.objects.get(nm)
-        if not o or o.hide_render or o.parent is not None or max(o.dimensions)>1.5: continue
+        if not o or any(h in nm for h in HUNG): continue   # hung on a cord/branch by design (V3: held, rests or hangs)
         sc.frame_set((f0+f1)//2); shot_setup(n); vl.update(); dg=bpy.context.evaluated_depsgraph_get()
+        if o.hide_render or o.parent is not None or max(o.dimensions)>1.5: continue   # visibility read AFTER the shot setup
         bb=[o.matrix_world@Vector(c) for c in o.bound_box]; lo=min(p.z for p in bb); c=sum(bb,Vector())/8
         hv=o.hide_viewport; o.hide_viewport=True; hit,loc,_,_,ob,_=sc.ray_cast(dg,Vector((c.x,c.y,lo+0.02)),Vector((0,0,-1))); o.hide_viewport=hv
         if hit and abs(lo-loc.z)>0.03: rep.append(f'{n} FLOAT {nm} lowest point {lo-loc.z:+.2f} m from {ob.name}')

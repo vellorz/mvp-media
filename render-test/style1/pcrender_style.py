@@ -1,0 +1,32 @@
+# PC GPU full-video render with the style layer (London, round 22 look). Resume-safe: existing frames are skipped.
+#   blender.exe -b ldn3.blend --python pcrender_style.py -- OUTDIR [SHOT ...]      (run from render-test/style1 copy; blend path absolute)
+# Frame by frame: frame_set(f) then shot_setup(shot), so per-frame placements (spark, camera-relative cards) follow the camera.
+import bpy, sys, os, json, time
+a=sys.argv[sys.argv.index('--')+1:]; out=a[0]; only=a[1:]
+HERE=os.path.dirname(os.path.abspath(__file__)); os.environ['NXST']=HERE
+sc=bpy.context.scene
+prefs=bpy.context.preferences.addons['cycles'].preferences
+for t in ('OPTIX','CUDA'):
+    try:
+        prefs.compute_device_type=t; prefs.get_devices(); [setattr(d,'use',True) for d in prefs.devices]; break
+    except Exception: pass
+sc.cycles.device='GPU'; sc.cycles.samples=int(os.environ.get('SPP','48')); sc.render.resolution_percentage=int(os.environ.get('PCT','100')); sc.cycles.use_denoising=True
+sc.cycles.adaptive_threshold=float(os.environ.get('ATHR','0.02')); sc.cycles.use_animated_seed=True
+exec(open(os.path.join(HERE,'style_v1.py')).read())
+vl=bpy.context.view_layer
+SH=json.loads(sc['shots']); order=only or list(SH.keys())
+print('SHOTS',{n:SH[n] for n in order},flush=True)
+for n in order:
+    for lc in vl.layer_collection.children:
+        if lc.name.startswith(('CHR_','SHC_')): lc.exclude=(lc.name not in ('CHR_'+n,'SHC_'+n))
+    for lc in vl.layer_collection.children:
+        if lc.name=='CHR_'+n:
+            for ch_ in lc.children: ch_.exclude=False
+    sc.camera=bpy.data.objects['cam_'+n]; f0,f1=SH[n]; os.makedirs(os.path.join(out,n),exist_ok=True); t0=time.time(); k=0
+    for f in range(f0,min(f1,f0+int(os.environ.get('FMAX','100000'))-1)+1):
+        p=os.path.join(out,n,f'f_{f:04d}.png')
+        if os.path.exists(p) and os.path.getsize(p)>1000: continue
+        sc.frame_set(f); shot_setup(n); sc.render.filepath=p; bpy.ops.render.render(write_still=True); k+=1
+        if k%10==1: print('FRAME',n,f,round((time.time()-t0)/k,1),'s/f',flush=True)
+    print('SHOT_DONE',n,f0,f1,round(time.time()-t0,1),flush=True)
+print('ALL_DONE',flush=True)

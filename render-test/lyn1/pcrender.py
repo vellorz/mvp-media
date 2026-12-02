@@ -4,13 +4,8 @@
 # blender.exe -b --threads 8 lyn.blend --python pcrender.py -- OUTDIR [shot ...]
 import bpy, sys, json, os, time
 a = sys.argv[sys.argv.index('--') + 1:]; out = a[0]; only = a[1:]
-pr = bpy.context.preferences.addons['cycles'].preferences
-for dev in ('OPTIX', 'CUDA'):
-    try:
-        pr.compute_device_type = dev; pr.get_devices()
-        if any(d.type == dev for d in pr.devices): break
-    except Exception: pass
-for d in pr.devices: d.use = (d.type == pr.compute_device_type)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import speed_lyn
+pr = speed_lyn.gpu_only(); speed_lyn.speed()
 sc = bpy.context.scene; sc.cycles.device = 'GPU'; sc.render.resolution_percentage = 100; sc.cycles.seed = 0
 SPP = {'S06b': 48}; EXT_END = {'S04': 3, 'S19': 3, 'S22': 3}; EXT_START = {'S05': 3, 'S20': 3, 'S23': 3}
 print('DEVICE', pr.compute_device_type, [d.name for d in pr.devices if d.use], flush=True)

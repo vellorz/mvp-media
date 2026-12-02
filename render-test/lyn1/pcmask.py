@@ -4,13 +4,8 @@
 # blender.exe -b --threads 8 lyn.blend --python pcmask.py -- OUTDIR [shot ...]
 import bpy, sys, os, json, time
 a = sys.argv[sys.argv.index('--') + 1:]; out = a[0]; only = a[1:]; os.makedirs(out, exist_ok=True)
-pr = bpy.context.preferences.addons['cycles'].preferences
-for dev in ('OPTIX', 'CUDA'):
-    try:
-        pr.compute_device_type = dev; pr.get_devices()
-        if any(d.type == dev for d in pr.devices): break
-    except Exception: pass
-for d in pr.devices: d.use = (d.type == pr.compute_device_type)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import speed_lyn
+pr = speed_lyn.gpu_only(); speed_lyn.speed(); bpy.context.scene.render.use_persistent_data = False   # holdout/pass-index edits per shot
 sc = bpy.context.scene; sc.cycles.device = 'GPU'; sc.render.resolution_percentage = 50; sc.cycles.samples = 1; sc.render.film_transparent = True
 sc.cycles.use_denoising = False; sc.cycles.pixel_filter_type = 'BOX'; sc.cycles.filter_width = 0.01
 sc.view_settings.view_transform = 'Raw'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0; sc.view_settings.gamma = 1

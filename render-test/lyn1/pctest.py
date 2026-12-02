@@ -1,20 +1,26 @@
-# lyn1 test: render a few single frames on the PC GPU with the pcrender.py setup and time them.
-# blender.exe -b lyn.blend --python pctest.py -- OUTDIR S05b:300 S17:1210 ...  -> OUTDIR/test_<shot>_<frame>.png
+# lyn1 test: render a few single frames on the PC GPU with the pcrender.py setup, timed, and A/B the speed settings.
+# blender.exe -b --threads 8 lyn.blend --python pctest.py -- OUTDIR S05b:328 S15:930 ...
+#   -> OUTDIR/test_<shot>_<frame>.png (fast GPU settings) and OUTDIR/old_<shot>_<frame>.png (blend's CPU denoise/compositor),
+#      prints TEST_DONE shot frame seconds for each, then AB_DIFF shot frame mean/255 max/255. Switch to fast only if every mean < 0.5.
 import bpy, sys, os, time
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import speed_lyn
 a = sys.argv[sys.argv.index('--') + 1:]; out = a[0]; only = a[1:]
-pr = bpy.context.preferences.addons['cycles'].preferences
-for dev in ('OPTIX', 'CUDA'):
-    try:
-        pr.compute_device_type = dev; pr.get_devices()
-        if any(d.type == dev for d in pr.devices): break
-    except Exception: pass
-for d in pr.devices: d.use = (d.type == pr.compute_device_type)
-sc = bpy.context.scene; sc.cycles.device = 'GPU'; sc.render.resolution_percentage = 100; sc.cycles.seed = 0
+pr = speed_lyn.gpu_only()
+sc = bpy.context.scene; sc.render.resolution_percentage = 100; sc.cycles.seed = 0
 SPP = {'S06b': 48}
 print('DEVICE', pr.compute_device_type, [d.name for d in pr.devices if d.use], flush=True)
 os.makedirs(out, exist_ok=True)
+def px(p):
+    im = bpy.data.images.load(p); v = np.array(im.pixels[:], dtype=np.float32); bpy.data.images.remove(im); return v
+for tag, fast in (('old', False), ('test', True)):
+    speed_lyn.speed(fast)
+    for x in only:
+        n, f = x.split(':'); f = int(f)
+        sc.cycles.samples = SPP.get(n, 24); sc.camera = bpy.data.objects['cam_' + n]; sc.frame_set(f); t = time.time()
+        sc.render.filepath = os.path.join(out, f'{tag}_{n}_{f:04d}.png'); bpy.ops.render.render(write_still=True)
+        print('TEST_DONE', tag, n, f, round(time.time() - t, 1), flush=True)
 for x in only:
     n, f = x.split(':'); f = int(f)
-    sc.cycles.samples = SPP.get(n, 24); sc.camera = bpy.data.objects['cam_' + n]; sc.frame_set(f); t = time.time()
-    sc.render.filepath = os.path.join(out, f'test_{n}_{f:04d}.png'); bpy.ops.render.render(write_still=True)
-    print('TEST_DONE', n, f, round(time.time() - t, 1), flush=True)
+    d = np.abs(px(os.path.join(out, f'old_{n}_{f:04d}.png')) - px(os.path.join(out, f'test_{n}_{f:04d}.png'))) * 255
+    print('AB_DIFF', n, f, round(float(d.mean()), 3), round(float(d.max()), 1), flush=True)

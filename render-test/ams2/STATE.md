@@ -1,4 +1,4 @@
-# Amsterdam (Sinterklaas steamboat, poster 0200) - RESUME
+# Amsterdam (Sinterklaas steamboat, poster 0200) - STATE
 Updated 2026-12-02 23:05Z by thread "Build Amsterdam Sinterklaas video". Posts Sun Dec 6 (moved from Sat Dec 5 by owner). Not scheduled; Gate 2 needs the owner.
 
 ## Doc hashes read for this build (from research/rick-style-spec/RESUME.md, last entry 2026-12-02 7:10 AM CT)
@@ -7,6 +7,12 @@ Updated 2026-12-02 23:05Z by thread "Build Amsterdam Sinterklaas video". Posts S
 - RULES_CONSOLIDATED.md (through 448) sha256 eb4e219863d962fba137c167a7e5fc637f4b4bbc21227cb767e9e51542201b9e (mvp-media claude/project-thread-idjjf0 455227e)
 - Task prompts section AW: sunday 91e37b9a843eebf43540341abaf4c63963c7edd8ba68cc6db124857fb81d3fd7, thursday b092463ef361f2e0d4ecde2a51c8c8e47135097482cbd40907a5fdb67f238d6e
 - Lookcheck checker: mvp-media claude/project-thread-a76lkz 3fa403b (+ lookcheck_mask overlay)
+
+## Current round
+Style round 18 final (21/28); video render ams2 done on the PC; cloud post running.
+
+## Next step
+Finish the cloud post into the 2K master, then run lookcheck --stage gate2, flashcheck, kineticcheck, eyepass and a fresh independent verifier; fix or document anything found; hand off to the run lead thread for Gate 2. Update this file after each of those steps.
 
 ## Where things are
 - Style frames: final round r18 = 21/28 (owner said render Dec 2 01:26Z even below 26/28). Frames + LOOKCHECK in REFERENCE_SHEETS/style_frames_r18/; page https://claude.ai/artifact/6RXwPz37AEYrTJMCCfKrnK (v4).

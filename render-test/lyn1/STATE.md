@@ -1,5 +1,5 @@
-# Lyon (posts Tue Dec 8 2026) - RESUME
-Updated 2026-12-02 23:05Z (owner rule: hashes + open faults written here before any compaction/handoff; update after every render/review step).
+# Lyon (posts Tue Dec 8 2026) - STATE
+Updated 2026-12-02 23:05Z (owner rule Dec 2: open faults, round, next step, hashes; update after every style-frame round, verifier round, render and owner review).
 
 ## Doc hashes read for this build (research/rick-style-spec/RESUME.md, entry 2026-12-02 7:10 AM CT)
 - Guide v1.53 sha256 7d8a812a339e5fa6fb123c4ea79a321db808e8362dc386eabad7f1f96a8305f7

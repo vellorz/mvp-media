@@ -13,8 +13,9 @@ for d in pr.devices: d.use=(d.type==pr.compute_device_type)
 sc=bpy.context.scene; sc.cycles.device='GPU'
 PCT=100; sc.render.resolution_percentage=PCT; sc.cycles.use_denoising=True; sc.cycles.denoiser='OPENIMAGEDENOISE'; sc.cycles.seed=0
 sc.cycles.denoising_use_gpu=os.environ.get('DENOISEGPU','1')=='1'   # London r22: OIDN ran on the CPU while the 3070 idled; GPU OIDN differs only in float rounding
-sc.render.compositor_device=os.environ.get('COMPDEV','CPU')   # GPU only after an A/B on pctest frames (mean <= 0.3, p99.9 <= 12 of 255)
-print('SPEED denoise_gpu',sc.cycles.denoising_use_gpu,'compositor',sc.render.compositor_device,flush=True)
+sc.render.compositor_device=os.environ.get('COMPDEV','CPU'); sc.render.compositor_precision='FULL'   # GPU only after an A/B on pctest frames (mean <= 0.3, p99.9 <= 12 of 255)
+sc.render.use_persistent_data=os.environ.get('PERSIST','1')=='1'   # London r22 speed set (26.5 -> 7.1 s/f, mean diff 0.05/255)
+print('SPEED persist',sc.render.use_persistent_data,'denoise_gpu',sc.cycles.denoising_use_gpu,'compositor',sc.render.compositor_device,flush=True)
 for _n in sc.node_tree.nodes:   # identical to stills_ams.py
     if _n.type=='DILATEERODE': _v={'SHDIL':8,'EVDIL':1,'LITERO':-6,'SEAMERO':-2,'OPENE':-2,'OPEND':2,'FXDIL':4,'ZDIL':18,'DITHDIL':16,'DTOE':-2,'DTOD':2,'DTCD':2,'DTCE':-2}.get(_n.name,3); _n.distance=(1 if _v>0 else -1)*max(1,round(abs(_v)*PCT/100))
     if _n.name=='SHTR': _n.inputs['X'].default_value=round(7*PCT/100)

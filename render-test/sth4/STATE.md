@@ -1,5 +1,5 @@
-# Stockholm Nobel video (Fri Dec 4 2026): RESUME (builder thread "Build Stockholm Nobel video")
-Updated 2026-12-02 5:05 PM CT. Mirror: mvp-media claude/project-thread-uuvbfc render-test/sth4/RESUME.md.
+# Stockholm Nobel video (Fri Dec 4 2026): STATE (builder thread "Build Stockholm Nobel video")
+Updated 2026-12-02 5:05 PM CT. Mirror: mvp-media claude/project-thread-uuvbfc render-test/sth4/STATE.md.
 
 ## Doc hashes read for this build (from research/rick-style-spec/RESUME.md, last entry 2026-12-02 7:10 AM CT)
 - Guide v1.53 sha256 7d8a812a339e5fa6fb123c4ea79a321db808e8362dc386eabad7f1f96a8305f7
@@ -14,6 +14,9 @@ Updated 2026-12-02 5:05 PM CT. Mirror: mvp-media claude/project-thread-uuvbfc re
 - sth4 (ONE batched rule-365 fix re-render, 16 shots, S15 kept from sth2): blend sha256 10e4b71e5076f6ef0b94675f1c4bd2f18ab7c18d44e86b5ccd3a6f5a116839f1 (214654291 B), commit 7bdde35; scripts fix_r30.py, fix_r31.py, fix_r31_comp.py, fix_r31b.py. PC render started 4:41 PM CT Dec 2 (~6 s/f), ETA ~8:00-8:30 PM CT; output -> render-test/sth4/out.
 - Grade cache (cloud): /root/cc/final/grade.pkl (post_sth GRADECACHE; regenerate if lost, ~30 min).
 - Fix crop tests: REFERENCE_SHEETS/sth4_fix_tests/.
+
+## Current round
+sth4 fix re-render (round r31, after style rounds r29/r29b and the sth2 full render + fresh verifier).
 
 ## Status
 - Style frames r29/r29b: 15/28 lookcheck rows (owner chose "Quick fixes, then render", Dec 2 01:25Z). NOT yet at Gate 2; nothing scheduled.

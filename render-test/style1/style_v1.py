@@ -2225,3 +2225,44 @@ for m_ in bpy.data.materials:
             c=np.where(sel[...,None],md,c)
         px[...,:3]=c; im.pixels[:]=px.ravel(); im.update(); _dsp.add(im.name)
 print('NX r22 despeckled cloth',sorted(_dsp))
+# ---------- 29. video (Dec 2, v22 eye pass): dolly() re-solved EVERY FRAME in the full-video render. In S18 the camera's push-in
+#     to the poster moved the vendor toward the frame edge, so the re-aim swung the camera off the poster onto the tag and floor
+#     (payoff ended without the poster). The dolly is meant to be constant per shot (12e): NXDFREEZE='S18:1790' solves it once
+#     at the style-still frame and holds that offset for the whole shot, so the shot's own push-in to the poster plays.
+_dolly_r22=dolly
+_DFZ={}
+def dolly(n):
+    spec=dict(x.split(':') for x in os.environ.get('NXDFREEZE','').split(',') if x)
+    if n not in spec: return _dolly_r22(n)
+    cam=O['cam_'+n]; tg=O.get('tgt_'+n)
+    if n not in _DFZ:
+        f0=sc.frame_current; sc.frame_set(int(spec[n])); k=_dolly_r22(n)
+        _DFZ[n]=(cam.delta_location.copy(),tg.delta_location.copy() if tg else None,k); sc.frame_set(f0)
+        print('NX r29 dolly frozen',n,spec[n],k,flush=True)
+    d,t,k=_DFZ[n]; w=1.0
+    rp=dict((x.split(':')[0],x.split(':')[1:]) for x in os.environ.get('NXDRAMP','').split(',') if x)
+    if n in rp:   # hand the frame back to the shot's own camera (push-in to the poster) over r0..r1
+        r0,r1=int(rp[n][0]),int(rp[n][1]); u=min(1.0,max(0.0,(sc.frame_current-r0)/max(1,r1-r0))); w=1-u*u*(3-2*u)
+    cam.delta_location=d*w
+    if tg is not None and t is not None: tg.delta_location=t*w
+    vl.update()
+    if n=='S18' and n in rp and O.get('poster'):   # rack focus vendor -> poster across the same ramp (f/1.6 would leave the payoff poster soft)
+        c0=cam.matrix_world.translation; dv=(O['S18_vendor'].matrix_world.translation-c0).length; dp=(O['poster'].matrix_world.translation-c0).length
+        cam.data.dof.focus_object=None; cam.data.dof.focus_distance=dv*w+dp*(1-w)
+    return k
+#     The S18 TIL KONGEN tag (14j) is also re-placed in camera space every frame (_props6), so with the push-in it grew to fill
+#     the lens over the poster. With NXDFREEZE the tag is placed once from the freeze frame and then stays put in the world (on the counter).
+_props6_r22=_props6
+_TFZ={}
+def _props6(n):
+    spec=dict(x.split(':') for x in os.environ.get('NXDFREEZE','').split(',') if x)
+    if n=='S18' and n in spec and O.get('NX_tag18'):
+        tg=O['NX_tag18']
+        if n not in _TFZ:
+            f0=sc.frame_current; c=O['cam_S18']; sc.frame_set(int(spec[n])); bpy.context.view_layer.update()
+            d=(O['S18_vendor'].matrix_world.translation-c.matrix_world.translation).length
+            _on_screen(tg,c,int(spec[n]),0.22,0.26,d-1.6); _TFZ[n]=tg.location.copy(); sc.frame_set(f0)
+        tg.location=_TFZ[n]; bpy.context.view_layer.update()
+        if n=='S05': pass
+        return
+    return _props6_r22(n)

@@ -12,6 +12,13 @@ for t in ('OPTIX','CUDA'):
     except Exception: pass
 sc.cycles.device='GPU'; sc.cycles.samples=int(os.environ.get('SPP','48')); sc.render.resolution_percentage=int(os.environ.get('PCT','100')); sc.cycles.use_denoising=True
 sc.cycles.adaptive_threshold=float(os.environ.get('ATHR','0.02')); sc.cycles.use_animated_seed=True
+# speed (Dec 2): at 26.5 s/f the GPU sat idle; the time went to the CPU compositor (~half) and a full Cycles scene re-sync every frame.
+#   PERSIST=1 keeps Cycles scene data between frames; COMPDEV=GPU runs the compositor on the GPU (Blender 4.2 final-render GPU compositor).
+sc.render.use_persistent_data=os.environ.get('PERSIST','0')=='1'
+if os.environ.get('COMPDEV'):
+    try: sc.render.compositor_device=os.environ['COMPDEV']; sc.render.compositor_precision=os.environ.get('COMPPREC','FULL')
+    except Exception as e: print('COMPDEV not set',e,flush=True)
+print('SPEED persist',sc.render.use_persistent_data,'compdev',getattr(sc.render,'compositor_device','?'),flush=True)
 exec(open(os.path.join(HERE,'style_v1.py')).read())
 vl=bpy.context.view_layer
 SH=json.loads(sc['shots']); order=only or list(SH.keys())
@@ -26,7 +33,8 @@ for n in order:
     for f in range(f0,min(f1,f0+int(os.environ.get('FMAX','100000'))-1)+1):
         p=os.path.join(out,n,f'f_{f:04d}.png')
         if os.path.exists(p) and os.path.getsize(p)>1000: continue
+        tf=time.time()
         sc.frame_set(f); shot_setup(n); sc.render.filepath=p; bpy.ops.render.render(write_still=True); k+=1
-        if k%10==1: print('FRAME',n,f,round((time.time()-t0)/k,1),'s/f',flush=True)
+        if k%10==1 or os.environ.get('FTIME'): print('FRAME',n,f,round((time.time()-t0)/k,1),'s/f','this',round(time.time()-tf,1),flush=True)
     print('SHOT_DONE',n,f0,f1,round(time.time()-t0,1),flush=True)
 print('ALL_DONE',flush=True)

@@ -1,5 +1,5 @@
 # Lyon (posts Tue Dec 8 2026) - STATE
-Updated 2026-12-03 03:50Z (owner rule Dec 2: open faults, round, next step, hashes; update after every style-frame round, verifier round, render and owner review).
+Updated 2026-12-03 15:10Z (owner rule Dec 2: open faults, round, next step, hashes; update after every style-frame round, verifier round, render and owner review).
 
 ## Doc hashes read for this build (research/rick-style-spec/RESUME.md, entry 2026-12-02 7:10 AM CT)
 - Guide v1.53 sha256 7d8a812a339e5fa6fb123c4ea79a321db808e8362dc386eabad7f1f96a8305f7
@@ -10,7 +10,8 @@ Updated 2026-12-03 03:50Z (owner rule Dec 2: open faults, round, next step, hash
 ## State
 - Style frames: round 16 FINAL 18/28 lookcheck (REFERENCE_SHEETS/style_frames_r16/). Owner approved render after last round (Dec 2 02:31Z) though short of 26/28.
 - Render package lyn1: mvp-media claude/project-thread-a76lkz 3084396, render-test/lyn1/ (lyn.blend 6 parts, sha256 145a4a6e74f5c5db8d23e1c6dbb6e10a91324400617f52f6234eabbe9c61552c, 255743600 bytes; pctest with speed A/B, pcrender, pcmask, pcencode, speed_lyn, README).
-- PC render RUNNING since Dec 3 ~03:45Z (mvp-media 2d8d1e2: one Blender per shot with per-shot prune after the first test ran out of GPU memory at 9.8 GB). Test: peak ~2.1 GB, fast GPU settings A/B mean 0.03-0.09/255 (used), ~4 s/frame, ETA render ~06:15Z, then masks, encode, push. Tell Stockholm's thread when the PC job ends (they need ~3.7 h).
+- PC render DONE Dec 3 (1908 frames, no failures; ~8.7 s/frame). Encoded 43 clips (203.7 MB) committed on the PC as 127fb44 in D:\AI\MVP-render\lyn1_push2 (worktree of D:\AI\shared\mvp-media), NOT pushed: PC git uses the bridge-only token (403) and the PC tool needs the owner's OK to push (decision card in thread). Rebase onto origin before pushing (branch moved). GPU_FREE_lyn1.txt written ~11:54Z.
+- Masks: PC was 13 s/frame, moved to cloud: all 1908 masks pushed in render-test/lyn1/masks (395934c).
 - Cloud source: /root/cc/src (scene_lyn, cast, post_stills_lyn, mask_lyn, gen_fx_lyn, gags). Container is ephemeral: the repo pack is the durable copy.
 
 ## Open faults (known at render)

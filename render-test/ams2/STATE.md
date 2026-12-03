@@ -1,5 +1,5 @@
 # Amsterdam (Sinterklaas steamboat, poster 0200) - STATE
-Updated 2026-12-03 11:55Z by thread "Build Amsterdam Sinterklaas video". Posts Sun Dec 6 (moved from Sat Dec 5 by owner). Not scheduled; Gate 2 needs the owner.
+Updated 2026-12-03 22:10Z by thread "Build Amsterdam Sinterklaas video". Posts Sun Dec 6 (moved from Sat Dec 5 by owner). Not scheduled; Gate 2 needs the owner.
 
 ## Doc hashes read for this build (from research/rick-style-spec/RESUME.md, last entry 2026-12-02 7:10 AM CT)
 - Guide v1.53 sha256 7d8a812a339e5fa6fb123c4ea79a321db808e8362dc386eabad7f1f96a8305f7
@@ -9,10 +9,18 @@ Updated 2026-12-03 11:55Z by thread "Build Amsterdam Sinterklaas video". Posts S
 - Lookcheck checker: mvp-media claude/project-thread-a76lkz 3fa403b (+ lookcheck_mask overlay)
 
 ## Current round
-Master v2 (ams2v2) checked; fix round v3 for the verifier/owner's-eye render faults. Partial re-render package ams3 (S10, S11, S16) pushed, queued on the PC after Stockholm sth4 (Lyon is rendering until ~09:15Z, then Stockholm ~3.7 h).
+ON HOLD (owner Dec 3 22:03Z via coordinator: weekly usage 80 %, the one video before Sunday's refresh is Stockholm; no Amsterdam rework until the owner decides and budget allows).
+ams3 PC re-render DONE (clips pushed a58a196, render-test/ams3/clips). Master v3 post: half a done (/root/ams/final/a3.mp4, 970 f); half b running when put on hold (cloud only, /root/ams/final/post4.sh).
 
-## Next step
-ams3 runs as an unattended PC chain (owner rule Dec 3, shared-rig/PC_JOB_CHAIN.md): D:\AI\MVP-render\ams3\chain_ams3.bat, scheduled task MVP_ams3_chain (interactive logon), REPO D:\AI\MVP-render\wt-ams, waits for GPU_FREE_sth5.txt + no blender.exe, renders S10+S16 GPU / S11 CPU, encodes, pushes render-test/ams3/clips, writes GPU_FREE_ams3.txt. ETA ~17:00Z. Then: post_ams.py into master v3 (halves one at a time), lookcheck gate2, flashcheck, kineticcheck, verifier recheck rows 13/17 + owner's-eye S10/S16, hand off to the run lead for Gate 2.
+## Owner's Lyon notes (Dec 3 21:53Z) applied to Amsterdam: fails 3 of 4
+- Bowed legs: pass (straight tubes), but legs mostly stand still, not expressive.
+- Long/still scenes: FAIL. 18 shots, avg 3.6 s; S04 5.4, S16 5.3, S17 5.1, S10 4.9, S18 4.6, S08 4.3, S14 4.3 s. Kinetic v2: move 67 % (Rick 85), fast 8.7 % (12-25), longest still 3.2 s.
+- Drone camera instead of cuts: FAIL. 14 of 17 joins are hard cuts (only whip into S04, portal S08, whip inside S16 carry the camera).
+- Same few people: FAIL. Teacher in 7 shots, same two friends in S05/S14/S15, most scenes 2-5 people, few props.
+Rework = new shot list with drone-style continuous camera, shorter shots (~2 s), crowds/props, expressive legs, then full re-render (~1 day build + ~6 h PC).
+
+## Next step (resume)
+Owner decides: (a) v3 to Gate 2 as is, or (b) rework to the Lyon notes. For (a): if the cloud container still has /root/ams, run post4.sh (half b + concat + mux; drop the a3 line if a3.mp4 has 970 f), then lookcheck --stage gate2, flashcheck, kineticcheck, verifier recheck rows 13/17, eyepass S10/S16, hand off to the run lead. If the container is gone: rebuild the clip set = render-test/ams2/clips minus S10/S11/S16 + render-test/ams3/clips, and post_ams.py from mvp-media (source is in the cloud /root/cc/src only; copy to the repo before any container loss).
 
 ## Master v2 results (cloud /root/ams/final/ams2v2_2k.mp4, 1941 f; small preview ams2/ams2v2_small.mp4 here)
 - lookcheck gate2 21/28 (FAIL 1, 7, 10, 19, 23, 27, 28). flashcheck PASS. propcheck PASS 0. kineticcheck 4 LOW (move 66.8 %, burst 8.7 %, p90 14.7, longest still 3.23 s; guidance).

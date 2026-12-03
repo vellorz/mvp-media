@@ -1,0 +1,626 @@
+Thu 12/03/2026 10:53:41.48 CHAIN_START lyn2 
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\lyn1\lyn.blend"
+Info: Total files 2712 | Changed 2712 | Failed 0
+S05 cam (2996.85, -1.07, 1.34) (2997.19, -1.01, 1.27)
+Info: Saved "lyn2.blend"
+FIX_OK
+
+Blender quit
+Thu 12/03/2026 12:37:15.80 RENDER_END try 1 
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Append frame 1
+Time: 00:00.12 (Saving: 00:00.04)
+
+Append frame 2
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 26
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 28
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 31
+Time: 00:00.10 (Saving: 00:00.02)
+
+Append frame 32
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 33
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 34
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 35
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 36
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 37
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.10 (Saving: 00:00.02)
+
+Append frame 39
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 47
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 52
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.08 (Saving: 00:00.02)
+
+Append frame 56
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 57
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 58
+Time: 00:00.09 (Saving: 00:00.01)
+
+ENC S01 0 58
+Append frame 1
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 2
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 29
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 30
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 31
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 34
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 36
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 37
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 38
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 39
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 43
+Time: 00:00.09 (Saving: 00:00.01)
+
+ENC S05 257 43
+Append frame 1
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 2
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.10 (Saving: 00:00.02)
+
+Append frame 24
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 26
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 27
+Time: 00:00.10 (Saving: 00:00.02)
+
+Append frame 28
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 29
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 30
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 31
+Time: 00:00.10 (Saving: 00:00.02)
+
+Append frame 32
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 33
+Time: 00:00.10 (Saving: 00:00.02)
+
+Append frame 34
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 36
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 37
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 38
+Time: 00:00.10 (Saving: 00:00.02)
+
+Append frame 39
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 41
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 44
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.10 (Saving: 00:00.02)
+
+Append frame 46
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 54
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 56
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 57
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 58
+Time: 00:00.08 (Saving: 00:00.02)
+
+Append frame 59
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 60
+Time: 00:00.08 (Saving: 00:00.01)
+
+ENC S18 1125 60
+Append frame 1
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 36
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 37
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.08 (Saving: 00:00.02)
+
+Append frame 39
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.07 (Saving: 00:00.01)
+
+ENC S18 1185 40
+ENC_DONE
+
+Blender quit
+From https://github.com/vellorz/mvp-media
+ * branch            claude/project-thread-a76lkz -> FETCH_HEAD
+Preparing worktree (detached HEAD 489d330)
+Updating files:  11% (277/2348)Updating files:  12% (282/2348)Updating files:  12% (285/2348)Updating files:  12% (290/2348)Updating files:  12% (298/2348)Updating files:  13% (306/2348)Updating files:  13% (308/2348)Updating files:  13% (314/2348)Updating files:  13% (318/2348)Updating files:  13% (320/2348)Updating files:  13% (321/2348)Updating files:  13% (322/2348)Updating files:  13% (323/2348)Updating files:  14% (329/2348)Updating files:  15% (353/2348)Updating files:  16% (376/2348)Updating files:  17% (400/2348)Updating files:  18% (423/2348)Updating files:  19% (447/2348)Updating files:  20% (470/2348)Updating files:  21% (494/2348)Updating files:  22% (517/2348)Updating files:  23% (541/2348)Updating files:  24% (564/2348)Updating files:  25% (587/2348)Updating files:  26% (611/2348)Updating files:  27% (634/2348)Updating files:  28% (658/2348)Updating files:  29% (681/2348)Updating files:  29% (687/2348)Updating files:  30% (705/2348)Updating files:  31% (728/2348)Updating files:  32% (752/2348)Updating files:  33% (775/2348)Updating files:  34% (799/2348)Updating files:  35% (822/2348)Updating files:  36% (846/2348)Updating files:  37% (869/2348)Updating files:  38% (893/2348)Updating files:  39% (916/2348)Updating files:  40% (940/2348)Updating files:  41% (963/2348)Updating files:  42% (987/2348)Updating files:  43% (1010/2348)Updating files:  44% (1034/2348)Updating files:  45% (1057/2348)Updating files:  46% (1081/2348)Updating files:  47% (1104/2348)Updating files:  48% (1128/2348)Updating files:  49% (1151/2348)Updating files:  50% (1174/2348)Updating files:  51% (1198/2348)Updating files:  52% (1221/2348)Updating files:  52% (1223/2348)Updating files:  53% (1245/2348)Updating files:  54% (1268/2348)Updating files:  55% (1292/2348)Updating files:  56% (1315/2348)Updating files:  57% (1339/2348)Updating files:  58% (1362/2348)Updating files:  59% (1386/2348)Updating files:  60% (1409/2348)Updating files:  61% (1433/2348)Updating files:  62% (1456/2348)Updating files:  63% (1480/2348)Updating files:  64% (1503/2348)Updating files:  65% (1527/2348)Updating files:  66% (1550/2348)Updating files:  67% (1574/2348)Updating files:  68% (1597/2348)Updating files:  69% (1621/2348)Updating files:  70% (1644/2348)Updating files:  71% (1668/2348)Updating files:  72% (1691/2348)Updating files:  73% (1715/2348)Updating files:  74% (1738/2348)Updating files:  75% (1761/2348)Updating files:  76% (1785/2348)Updating files:  77% (1808/2348)Updating files:  78% (1832/2348)Updating files:  79% (1855/2348)Updating files:  80% (1879/2348)Updating files:  81% (1902/2348)Updating files:  82% (1926/2348)Updating files:  83% (1949/2348)Updating files:  84% (1973/2348)Updating files:  85% (1996/2348)Updating files:  86% (2020/2348)Updating files:  87% (2043/2348)Updating files:  88% (2067/2348)Updating files:  89% (2090/2348)Updating files:  89% (2110/2348)Updating files:  90% (2114/2348)Updating files:  91% (2137/2348)Updating files:  92% (2161/2348)Updating files:  93% (2184/2348)Updating files:  94% (2208/2348)Updating files:  95% (2231/2348)Updating files:  95% (2243/2348)Updating files:  96% (2255/2348)Updating files:  97% (2278/2348)Updating files:  97% (2293/2348)Updating files:  97% (2295/2348)Updating files:  98% (2302/2348)Updating files:  98% (2318/2348)Updating files:  99% (2325/2348)Updating files:  99% (2340/2348)Updating files:  99% (2342/2348)Updating files:  99% (2343/2348)Updating files:  99% (2345/2348)Updating files: 100% (2348/2348)Updating files: 100% (2348/2348), done.
+HEAD is now at 489d330 lyn2: Lyon camera fixes (S01 parapet, S05 study wall, S18 house) + PC chain for a 3-shot re-render

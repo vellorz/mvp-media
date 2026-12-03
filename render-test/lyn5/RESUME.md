@@ -9,3 +9,4 @@ Next:
 2. Sets: narrower human-scale streets, props everywhere (rule 477 counts), crowds from the 19 kinds.
 3. Limbs on ones (rule 470) + standing micro sway; no bow.
 4. Style frames + camera-flight test to the owner (small previews < 10 MB), then PC render (earliest-posting video first), cloud post (post_lyn.py, assemble_lyn.py with -g 15), checks, Gate 2.
+5. ALSO APPLY (owner Dec 3 23:09Z, "make sure the videos being designed now pick these findings up"): Antigravity T001 2D/3D findings, rules 481+ (read them in the rulebook when resuming): real 3D sets; flat 2D character cards inside 3D that turn to face the camera up to about 60 deg; 3D hero, rigid and shiny props, with thin items as cards; props passing in front of characters; reflections; hero-prop close-ups.

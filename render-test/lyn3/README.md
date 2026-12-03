@@ -1,0 +1,3 @@
+# lyn3: Lyon verifier fixes (Dec 3 2026)
+
+A fresh verifier on the finished lyn2 video found: S16 shot after the puddle cut looked straight up from 6 cm above the street (black frame, flipped facades); S18 pull-back ended 3-5 m from roofs; the falling SEPTEMBER page vanished mid-air (S05b f322); the torn programme halves popped in on the ground (S15 f912). fix_lyn3.py fixes all four on lyn2.blend: S16 is now a street-level tilt up to the night sky, S18 ends higher (z 24), the page slides down out of frame, the programme halves drop from the MC hands. chain_lyn3.bat re-renders only S05b, S15, S16, S18 (waits on GPU_FREE_lyn2.txt) and pushes clips to render-test/lyn3/clips/.

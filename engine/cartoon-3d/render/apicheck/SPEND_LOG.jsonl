@@ -1,0 +1,25 @@
+{"ts": "2026-12-03T23:39:30.263564Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0022.32.jpg", "in": 720, "out": 652, "cache_read": 2475, "cache_write": 0, "usd": 0.00821}
+{"ts": "2026-12-03T23:39:30.264344Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0024.94.jpg", "in": 720, "out": 681, "cache_read": 2475, "cache_write": 0, "usd": 0.0085}
+{"ts": "2026-12-03T23:39:30.264425Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0038.07.jpg", "in": 720, "out": 511, "cache_read": 2475, "cache_write": 0, "usd": 0.0068}
+{"ts": "2026-12-03T23:39:30.264482Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0045.95.jpg", "in": 720, "out": 514, "cache_read": 2475, "cache_write": 0, "usd": 0.00683}
+{"ts": "2026-12-03T23:39:30.264530Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0019.69.jpg", "in": 720, "out": 672, "cache_read": 2475, "cache_write": 0, "usd": 0.00841}
+{"ts": "2026-12-03T23:39:30.264574Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0032.82.jpg", "in": 720, "out": 536, "cache_read": 2475, "cache_write": 0, "usd": 0.00705}
+{"ts": "2026-12-03T23:39:30.264615Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0014.44.jpg", "in": 720, "out": 716, "cache_read": 2475, "cache_write": 0, "usd": 0.00885}
+{"ts": "2026-12-03T23:39:30.264653Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0048.58.jpg", "in": 720, "out": 711, "cache_read": 2475, "cache_write": 0, "usd": 0.0088}
+{"ts": "2026-12-03T23:39:30.264724Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0040.70.jpg", "in": 720, "out": 535, "cache_read": 2475, "cache_write": 0, "usd": 0.00704}
+{"ts": "2026-12-03T23:39:30.264760Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0017.07.jpg", "in": 720, "out": 663, "cache_read": 2475, "cache_write": 0, "usd": 0.00832}
+{"ts": "2026-12-03T23:39:30.264803Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0027.57.jpg", "in": 720, "out": 667, "cache_read": 2475, "cache_write": 0, "usd": 0.00836}
+{"ts": "2026-12-03T23:39:30.264842Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0059.08.jpg", "in": 720, "out": 647, "cache_read": 2475, "cache_write": 0, "usd": 0.00816}
+{"ts": "2026-12-03T23:39:30.264882Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0009.19.jpg", "in": 720, "out": 631, "cache_read": 2475, "cache_write": 0, "usd": 0.008}
+{"ts": "2026-12-03T23:39:30.264919Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0053.83.jpg", "in": 720, "out": 667, "cache_read": 2475, "cache_write": 0, "usd": 0.00836}
+{"ts": "2026-12-03T23:39:30.265004Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0001.31.jpg", "in": 720, "out": 629, "cache_read": 2475, "cache_write": 0, "usd": 0.00798}
+{"ts": "2026-12-03T23:39:30.265051Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0035.45.jpg", "in": 720, "out": 525, "cache_read": 2475, "cache_write": 0, "usd": 0.00694}
+{"ts": "2026-12-03T23:39:30.265092Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0061.71.jpg", "in": 720, "out": 540, "cache_read": 2475, "cache_write": 0, "usd": 0.00709}
+{"ts": "2026-12-03T23:39:30.265146Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0043.32.jpg", "in": 720, "out": 722, "cache_read": 2475, "cache_write": 0, "usd": 0.00891}
+{"ts": "2026-12-03T23:39:30.265192Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0030.20.jpg", "in": 720, "out": 639, "cache_read": 0, "cache_write": 2475, "usd": 0.01402}
+{"ts": "2026-12-03T23:39:30.265232Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0011.82.jpg", "in": 720, "out": 665, "cache_read": 2475, "cache_write": 0, "usd": 0.00834}
+{"ts": "2026-12-03T23:39:30.265274Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0003.94.jpg", "in": 720, "out": 525, "cache_read": 2475, "cache_write": 0, "usd": 0.00694}
+{"ts": "2026-12-03T23:39:30.265323Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0051.20.jpg", "in": 720, "out": 629, "cache_read": 2475, "cache_write": 0, "usd": 0.00798}
+{"ts": "2026-12-03T23:39:30.265360Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0056.45.jpg", "in": 720, "out": 658, "cache_read": 2475, "cache_write": 0, "usd": 0.00827}
+{"ts": "2026-12-03T23:39:30.265401Z", "label": "first-run", "model": "claude-opus-5-5", "batch": true, "frame": "t0006.56.jpg", "in": 720, "out": 653, "cache_read": 2475, "cache_write": 0, "usd": 0.00822}
+{"ts": "2026-12-03T23:40:12.757408Z", "label": "cast-pass", "model": "claude-opus-5-5", "batch": false, "frame": "contactsheet", "in": 5180, "out": 135, "usd": 0.02342}

@@ -80,12 +80,41 @@ def log_spend(path, rec):
     with open(path, "a") as f:
         f.write(json.dumps(rec) + "\n")
 
+CAST_TEXT = ("These are %d frames sampled across one cartoon video (contact sheet, left-to-right, top-to-bottom). "
+    "Rule 476 cast variety, cross-frame: count the DISTINCT character designs (hair/hat, coat colour, build) that appear. "
+    "FAIL if the same 2-3 designs account for more than 35%% of all character appearances (one design appearing in more than "
+    "35%% of character-bearing frames) or the cast is clearly the same few clones repeated. PASS if the cast is varied. "
+    "NA if fewer than 4 frames show characters. Give one short sentence of evidence, including your distinct-design count.")
+
+def cast_pass(client, model, frames, cols=6):
+    """One sync call on a contact sheet of every sampled frame (cross-frame rule 476 cap)."""
+    from PIL import Image
+    ims = [Image.open(p).convert("RGB") for p in frames]
+    tw = 320; th = int(tw * ims[0].height / ims[0].width)
+    rows = (len(ims) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * tw, rows * th))
+    for i, im in enumerate(ims):
+        sheet.paste(im.resize((tw, th)), ((i % cols) * tw, (i // cols) * th))
+    b = io.BytesIO(); sheet.save(b, "JPEG", quality=88)
+    sch = {"type": "object", "additionalProperties": False, "required": ["verdict", "evidence"], "properties": {
+        "verdict": {"type": "string", "enum": ["PASS", "FAIL", "NA"]}, "evidence": {"type": "string"}}}
+    m = client.messages.create(model=model, max_tokens=600,
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": sch}},
+        messages=[{"role": "user", "content": [
+            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.standard_b64encode(b.getvalue()).decode()}},
+            {"type": "text", "text": CAST_TEXT % len(frames)}]}])
+    c = cost(model, m.usage, False)
+    log_spend(os.path.join(HERE, "SPEND_LOG.jsonl"), {"ts": datetime.datetime.utcnow().isoformat() + "Z", "label": "cast-pass",
+        "model": model, "batch": False, "frame": "contactsheet", "in": m.usage.input_tokens, "out": m.usage.output_tokens, "usd": round(c, 5)})
+    try: return json.loads(m.content[0].text), c
+    except Exception: return None, c
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video"); ap.add_argument("--frames"); ap.add_argument("--n", type=int, default=24)
     ap.add_argument("--out", required=True); ap.add_argument("--rules", action="append")
     ap.add_argument("--model", default=DEFAULT_MODEL); ap.add_argument("--sync", action="store_true")
-    ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--label", default="")
+    ap.add_argument("--no-cast", action="store_true"); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--label", default="")
     ap.add_argument("--spend-log", default=os.environ.get("APICHECK_SPEND_LOG", os.path.join(HERE, "SPEND_LOG.jsonl")))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -127,6 +156,10 @@ def main():
             else:
                 results[r.custom_id] = ("ERR " + r.result.type, None)
     per, total = {}, 0.0
+    cast = None
+    if not a.no_cast:
+        cast, ctot = cast_pass(client, a.model, frames)
+        total += ctot
     for k, (txt, u) in results.items():
         try: rows = json.loads(txt)["rows"]
         except Exception: rows = []
@@ -147,6 +180,10 @@ def main():
         if fails and r.get("blocking"): overall = False
         ev = "; ".join(f"{f}: {e}" for f, e in fails[:3])
         lines.append(f"| {r['id']} | {v} | {len(fails)}/{judged} | {ev} |")
+    if cast:
+        fails = cast.get("verdict") == "FAIL"
+        if fails: overall = False
+        lines.append(f"| R476-CAST | {cast.get('verdict')} | whole-video | {cast.get('evidence','')} |")
     unparsed = [f for f, rows in per.items() if not rows]
     if unparsed: lines += ["", f"UNPARSED/ERRORED frames (re-run): {', '.join(unparsed)}"]
     lines += ["", f"OVERALL (blocking rules): {'PASS' if overall and not unparsed else 'FAIL'}"]

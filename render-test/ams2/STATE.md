@@ -17,7 +17,7 @@ ams3 PC re-render DONE (clips pushed a58a196, render-test/ams3/clips). Master v3
 - Long/still scenes: FAIL. 18 shots, avg 3.6 s; S04 5.4, S16 5.3, S17 5.1, S10 4.9, S18 4.6, S08 4.3, S14 4.3 s. Kinetic v2: move 67 % (Rick 85), fast 8.7 % (12-25), longest still 3.2 s.
 - Drone camera instead of cuts: FAIL. 14 of 17 joins are hard cuts (only whip into S04, portal S08, whip inside S16 carry the camera).
 - Same few people: FAIL. Teacher in 7 shots, same two friends in S05/S14/S15, most scenes 2-5 people, few props.
-Rework = new shot list with drone-style continuous camera, shorter shots (~2 s), crowds/props, expressive legs, then full re-render (~1 day build + ~6 h PC).
+Rules 472-477 (research/rick-style-spec/new-analysis-11-lyon-owner-review/RULES_472-477_APPENDED.md) now set the targets: drone joins >=75 %, scenes 1.5-2.5 s, >=14 people / 24 extras / 40 props, human-scale city, straight standing legs. Rework = new shot list with drone-style continuous camera, shorter shots (~2 s), crowds/props, expressive legs, then full re-render (~1 day build + ~6 h PC).
 
 ## Next step (resume)
 Owner decides: (a) v3 to Gate 2 as is, or (b) rework to the Lyon notes. For (a): if the cloud container still has /root/ams, run post4.sh (half b + concat + mux; drop the a3 line if a3.mp4 has 970 f), then lookcheck --stage gate2, flashcheck, kineticcheck, verifier recheck rows 13/17, eyepass S10/S16, hand off to the run lead. If the container is gone: rebuild the clip set = render-test/ams2/clips minus S10/S11/S16 + render-test/ams3/clips, and post_ams.py from mvp-media (source is in the cloud /root/cc/src only; copy to the repo before any container loss).

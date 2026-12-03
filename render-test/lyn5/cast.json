@@ -1,0 +1,1276 @@
+{
+ "mc": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [
+   "songbook"
+  ],
+  "coat": [
+   128,
+   44,
+   56
+  ],
+  "legs": [
+   52,
+   48,
+   56
+  ],
+  "cue": "chain",
+  "tex": "plaid",
+  "rim": "amber",
+  "hair": [
+   70,
+   52,
+   44
+  ],
+  "hairstyle": "short",
+  "fhair": "pencil",
+  "fhaircol": [
+   70,
+   52,
+   44
+  ],
+  "hat3d": "tophat3d",
+  "hatcol": [
+   58,
+   50,
+   62
+  ],
+  "hat_tilt": -5
+ },
+ "arch": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [],
+  "coat": [
+   118,
+   70,
+   128
+  ],
+  "legs": [
+   90,
+   60,
+   100
+  ],
+  "cue": "scarf",
+  "scarf": [
+   197,
+   190,
+   175
+  ],
+  "tex": "cord",
+  "rim": "amber",
+  "hair": [
+   200,
+   196,
+   190
+  ],
+  "hairstyle": "short"
+ },
+ "doubt": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.45,
+  "props": [
+   "mug"
+  ],
+  "coat": [
+   70,
+   96,
+   74
+  ],
+  "legs": [
+   60,
+   52,
+   46
+  ],
+  "cue": "apron",
+  "tex": "plaid",
+  "plaid2": [
+   150,
+   46,
+   40
+  ],
+  "rim": "moon",
+  "hair": [
+   96,
+   70,
+   50
+  ],
+  "hairstyle": "short",
+  "fhair": "chevron",
+  "fhaircol": [
+   96,
+   70,
+   50
+  ],
+  "hat3d": "flatcap3d",
+  "hatcol": [
+   110,
+   90,
+   70
+  ],
+  "hat_tilt": 7
+ },
+ "townW": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.35,
+  "props": [],
+  "coat": [
+   76,
+   112,
+   140
+  ],
+  "legs": [
+   70,
+   60,
+   80
+  ],
+  "cue": "scarf",
+  "scarf": [
+   220,
+   170,
+   70
+  ],
+  "tex": "quilt",
+  "rim": "amber",
+  "hair": [
+   150,
+   96,
+   60
+  ],
+  "hairstyle": "bob"
+ },
+ "townM": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.35,
+  "props": [],
+  "coat": [
+   150,
+   110,
+   64
+  ],
+  "legs": [
+   64,
+   58,
+   52
+  ],
+  "cue": "scarf",
+  "scarf": [
+   160,
+   50,
+   50
+  ],
+  "tex": "cord",
+  "rim": "amber",
+  "hair": [
+   60,
+   46,
+   40
+  ],
+  "hairstyle": "short",
+  "fhair": "stubbledots",
+  "fhaircol": [
+   60,
+   46,
+   40
+  ],
+  "hat3d": "bowler3d",
+  "hatcol": [
+   70,
+   60,
+   56
+  ],
+  "hat_tilt": -4
+ },
+ "kid": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [],
+  "coat": [
+   200,
+   90,
+   60
+  ],
+  "legs": [
+   60,
+   64,
+   96
+  ],
+  "cue": "sweater",
+  "tex": "quilt",
+  "knit2": [
+   215,
+   208,
+   195
+  ],
+  "rim": "amber",
+  "hair": [
+   120,
+   80,
+   50
+  ],
+  "hairstyle": "short",
+  "hat3d": "beanie3d",
+  "hatcol": [
+   70,
+   120,
+   170
+  ],
+  "hat_tilt": 8,
+  "scarf": [
+   70,
+   120,
+   170
+  ]
+ },
+ "baker": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": -1,
+  "turn": -0.4,
+  "rim": "amber",
+  "body": "round",
+  "coat": [
+   236,
+   226,
+   206
+  ],
+  "legs": [
+   70,
+   60,
+   52
+  ],
+  "cue": "apron",
+  "tex": "cord",
+  "hair": [
+   90,
+   60,
+   40
+  ],
+  "hairstyle": "short",
+  "fhair": "chevron",
+  "fhaircol": [
+   90,
+   60,
+   40
+  ],
+  "hat3d": "flatcap3d",
+  "hatcol": [
+   230,
+   226,
+   220
+  ],
+  "props": [
+   "basket"
+  ]
+ },
+ "fishw": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": 1,
+  "turn": 0.35,
+  "rim": "amber",
+  "body": "short",
+  "coat": [
+   96,
+   74,
+   120
+  ],
+  "legs": [
+   60,
+   52,
+   70
+  ],
+  "cue": "apron",
+  "tex": "quilt",
+  "hair": [
+   120,
+   70,
+   40
+  ],
+  "hairstyle": "bun",
+  "props": [
+   "basket"
+  ]
+ },
+ "gend": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": -1,
+  "turn": -0.4,
+  "rim": "amber",
+  "body": "tall",
+  "coat": [
+   38,
+   50,
+   96
+  ],
+  "legs": [
+   150,
+   40,
+   40
+  ],
+  "cue": "cop",
+  "tex": "tweed",
+  "hair": [
+   50,
+   40,
+   36
+  ],
+  "hairstyle": "short",
+  "fhair": "pencil",
+  "fhaircol": [
+   50,
+   40,
+   36
+  ],
+  "hat3d": "kepi3d",
+  "hatcol": [
+   38,
+   50,
+   96
+  ],
+  "props": []
+ },
+ "oldm": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": -1,
+  "turn": -0.35,
+  "rim": "amber",
+  "body": "round",
+  "coat": [
+   122,
+   98,
+   76
+  ],
+  "legs": [
+   70,
+   64,
+   58
+  ],
+  "cue": "vest",
+  "tex": "tweed",
+  "hair": [
+   226,
+   226,
+   230
+  ],
+  "hairstyle": "white",
+  "fhair": "goatee",
+  "fhaircol": [
+   226,
+   226,
+   230
+  ],
+  "props": [
+   "cane"
+  ]
+ },
+ "girl": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": 1,
+  "turn": 0.35,
+  "rim": "amber",
+  "body": "short",
+  "coat": [
+   222,
+   112,
+   146
+  ],
+  "legs": [
+   80,
+   70,
+   110
+  ],
+  "cue": "sweater",
+  "tex": "knit",
+  "hair": [
+   96,
+   58,
+   34
+  ],
+  "hairstyle": "bun",
+  "props": []
+ },
+ "boy": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": -1,
+  "turn": -0.4,
+  "rim": "amber",
+  "body": "short",
+  "coat": [
+   84,
+   128,
+   92
+  ],
+  "legs": [
+   70,
+   66,
+   90
+  ],
+  "cue": "sweater",
+  "tex": "plaid",
+  "hair": [
+   60,
+   40,
+   28
+  ],
+  "hairstyle": "short",
+  "hat3d": "flatcap3d",
+  "hatcol": [
+   90,
+   80,
+   70
+  ],
+  "props": [
+   "paper"
+  ]
+ },
+ "gran": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": 1,
+  "turn": 0.35,
+  "rim": "amber",
+  "body": "round",
+  "coat": [
+   104,
+   60,
+   84
+  ],
+  "legs": [
+   60,
+   52,
+   60
+  ],
+  "cue": "mantle",
+  "tex": "quilt",
+  "hair": [
+   210,
+   210,
+   216
+  ],
+  "hairstyle": "bun",
+  "props": [
+   "lantern"
+  ]
+ },
+ "lamp": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": -1,
+  "turn": -0.4,
+  "rim": "amber",
+  "body": "tall",
+  "coat": [
+   60,
+   74,
+   62
+  ],
+  "legs": [
+   56,
+   50,
+   46
+  ],
+  "cue": "duffel",
+  "tex": "cord",
+  "hair": [
+   70,
+   50,
+   36
+  ],
+  "hairstyle": "short",
+  "fhair": "stubble",
+  "fhaircol": [
+   70,
+   50,
+   36
+  ],
+  "hat3d": "bowler3d",
+  "hatcol": [
+   44,
+   40,
+   46
+  ],
+  "props": [
+   "lantern"
+  ]
+ },
+ "band": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": 1,
+  "turn": 0.35,
+  "rim": "amber",
+  "body": "tall",
+  "coat": [
+   170,
+   40,
+   44
+  ],
+  "legs": [
+   40,
+   44,
+   70
+  ],
+  "cue": "blazer",
+  "tex": "tweed",
+  "hair": [
+   50,
+   36,
+   30
+  ],
+  "hairstyle": "short",
+  "fhair": "pencil",
+  "fhaircol": [
+   50,
+   36,
+   30
+  ],
+  "hat3d": "kepi3d",
+  "hatcol": [
+   170,
+   40,
+   44
+  ],
+  "props": [
+   "megaphone"
+  ]
+ },
+ "flower": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": 1,
+  "turn": 0.35,
+  "rim": "amber",
+  "body": "short",
+  "coat": [
+   238,
+   186,
+   80
+  ],
+  "legs": [
+   90,
+   70,
+   60
+  ],
+  "cue": "scarf",
+  "scarf": [
+   200,
+   70,
+   90
+  ],
+  "tex": "quilt",
+  "hair": [
+   150,
+   80,
+   40
+  ],
+  "hairstyle": "bob",
+  "props": [
+   "basket"
+  ]
+ },
+ "monk": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": -1,
+  "turn": -0.35,
+  "rim": "amber",
+  "body": "round",
+  "coat": [
+   44,
+   38,
+   46
+  ],
+  "legs": [
+   44,
+   38,
+   46
+  ],
+  "cue": "mantle",
+  "tex": "cord",
+  "hair": [
+   110,
+   80,
+   60
+  ],
+  "hairstyle": "bald",
+  "props": [
+   "songbook"
+  ]
+ },
+ "worker": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": -1,
+  "turn": -0.4,
+  "rim": "amber",
+  "body": "tall",
+  "coat": [
+   152,
+   92,
+   50
+  ],
+  "legs": [
+   60,
+   60,
+   80
+  ],
+  "cue": "vest",
+  "tex": "plaid",
+  "hair": [
+   40,
+   30,
+   26
+  ],
+  "hairstyle": "short",
+  "fhair": "stubble",
+  "fhaircol": [
+   40,
+   30,
+   26
+  ],
+  "hat3d": "beanie3d",
+  "hatcol": [
+   60,
+   90,
+   130
+  ],
+  "props": [
+   "box"
+  ]
+ },
+ "dandy": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "happy",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "happy",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "happy",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "happy",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "mouth_side": 1,
+  "turn": 0.35,
+  "rim": "amber",
+  "body": "tall",
+  "coat": [
+   206,
+   184,
+   126
+  ],
+  "legs": [
+   90,
+   80,
+   60
+  ],
+  "cue": "bowtie",
+  "tex": "tweed",
+  "hair": [
+   130,
+   90,
+   50
+  ],
+  "hairstyle": "short",
+  "fhair": "chevron",
+  "fhaircol": [
+   130,
+   90,
+   50
+  ],
+  "hat3d": "boater3d",
+  "hatcol": [
+   230,
+   210,
+   150
+  ],
+  "props": [
+   "cane"
+  ]
+ }
+}

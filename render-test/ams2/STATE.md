@@ -1,5 +1,5 @@
 # Amsterdam (Sinterklaas steamboat, poster 0200) - STATE
-Updated 2026-12-03 22:10Z by thread "Build Amsterdam Sinterklaas video". Posts Sun Dec 6 (moved from Sat Dec 5 by owner). Not scheduled; Gate 2 needs the owner.
+Updated 2026-12-03 22:12Z by thread "Build Amsterdam Sinterklaas video". Posts Sun Dec 6 (moved from Sat Dec 5 by owner). Not scheduled; Gate 2 needs the owner.
 
 ## Doc hashes read for this build (from research/rick-style-spec/RESUME.md, last entry 2026-12-02 7:10 AM CT)
 - Guide v1.53 sha256 7d8a812a339e5fa6fb123c4ea79a321db808e8362dc386eabad7f1f96a8305f7
@@ -19,7 +19,13 @@ ams3 PC re-render DONE (clips pushed a58a196, render-test/ams3/clips). Master v3
 - Same few people: FAIL. Teacher in 7 shots, same two friends in S05/S14/S15, most scenes 2-5 people, few props.
 Rules 472-477 (research/rick-style-spec/new-analysis-11-lyon-owner-review/RULES_472-477_APPENDED.md) now set the targets: drone joins >=75 %, scenes 1.5-2.5 s, >=14 people / 24 extras / 40 props, human-scale city, straight standing legs. Rework = new shot list with drone-style continuous camera, shorter shots (~2 s), crowds/props, expressive legs, then full re-render (~1 day build + ~6 h PC).
 
-## Next step (resume)
+## OWNER DECISION (Dec 3 22:07Z, "The others should do a full rebuild")
+Amsterdam gets a FULL REBUILD under rules 472-478 (not v3 as is). Stay paused until after Sunday's usage refresh (Stockholm has priority). v3 is superseded; keep it only as reference.
+
+## Next step (resume, after Sunday's refresh)
+Full rebuild: re-read RESUME/rulebook (472-478 + Lyon owner-review pack research/rick-style-spec/new-analysis-11-lyon-owner-review/), new shot list (drone joins >=75 %, scenes 1.5-2.5 s, >=14 people / 24 extras / 40 props, human-scale city, straight standing legs, expressive free limbs), same VO/mix unless a rule says otherwise, style frames to the lookcheck target, PC chain render (PC_JOB_CHAIN.md, PortableGit push), post, all checks, Gate 2.
+
+## Old next step (superseded)
 Owner decides: (a) v3 to Gate 2 as is, or (b) rework to the Lyon notes. For (a): if the cloud container still has /root/ams, run post4.sh (half b + concat + mux; drop the a3 line if a3.mp4 has 970 f), then lookcheck --stage gate2, flashcheck, kineticcheck, verifier recheck rows 13/17, eyepass S10/S16, hand off to the run lead. If the container is gone: rebuild the clip set = render-test/ams2/clips minus S10/S11/S16 + render-test/ams3/clips, and post_ams.py from mvp-media (source is in the cloud /root/cc/src only; copy to the repo before any container loss).
 
 ## Master v2 results (cloud /root/ams/final/ams2v2_2k.mp4, 1941 f; small preview ams2/ams2v2_small.mp4 here)

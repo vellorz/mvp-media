@@ -27,3 +27,7 @@ bd6319fa75baa188481a5e30e1c197b38ffac6a6eb07c4d0962b01d1eb9084bf  ./prior-analys
 39059d14517aba16f795ed93cc165ef5e6599a921777ab82b7dcfa4e0377f8af  ./rick-master-guide.md
 e99e9308101c19adab851a5b7b1cccf243767ec644aafaec0bee277e69a672b3  ./05_gap-report.md
 0668417d9e1987906bddca356e36881df9e12300ab301d43e4460b8b5d7ff2b8  ./RESUME.md
+d8ed44416f33ea0e04342f1afff5b825db999a3fd70a4ebce972e8c142ad9c09  rick-master-guide.md
+35c3fc4315ce5b6a77d8b75f11c4c2fa132370880ad0dc54147a2e93131cd989  05_gap-report.md
+d396955153b68a018b6c4786eb8428c0d1f9b37ac1a29f7b335cbdea86b4e7e3  RESUME.md
+# refreshed 2026-12-03 (guide v1.54, gap report entry AF)

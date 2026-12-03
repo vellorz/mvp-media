@@ -714,3 +714,42 @@ Owner: "I want everything that Antigravity found to not be a guidance, but requi
 
 ### Entry AD.6 (2026-11-30, 1:30 AM CT): pacing ranges always take the higher-activity end
 Owner standing rule: for every Antigravity range on scene timing, transitions and pacing, target the busy end (shorter scenes, faster transitions). Rule 435 lists the targets (state change 1.6 s, holds 1.0 s, dissolves 5-8 f, whips 10-12 f, portals 6-10 f, 8 hard cuts in escalation mode, moving 90 %, fast 20-25 %, p90 30, hook 40 px/f, 3+ portals/dives/relights per 60 s) and keeps legibility floors (VO 3.4-4.1 w/s, captions 6 f, reaction face 8 f, rule 54, poster visible). Floors from 385 and 434 stay as floors. Risk noted: the full-frame fast-share target (20-25 %) is above what Rick's newest uploads read on Claude's tile-median measurer (median 7.2 %), so it is a target, not a fail line.
+
+### Entry AD.7 (2026-11-30 1:35 AM CT): style elements mandated and enforced (rule 436)
+Owner order 1:31 AM CT: texture, colour gradients and every graphical element Antigravity found must be mandated and enforced. Built STYLE_ENFORCEMENT_MATRIX.md (27 rows, each blocking, each with a check and a style-frame line). Known gap: rows for gradients, palette and grain use inferred bands pending Claude's own Rick-frame measurement; our renders fail the detail row today (431/379 vs 600); render/lookcheck.py and a style-sheet generator are still to be coded by the next build thread.
+
+### Entry AD.8 (2026-11-30 1:50 AM CT): bed dips 20-26 dB approved (rule 437)
+Owner chose "Yes, allow 20-26 dB dips". Rule 437 adds them as required for dramatic endings; no pumping or sidechain. Last "stays out" item closed. bedcheck.py prints dip depth on the twist beat.
+
+### Entry AD.9 (2026-11-30 3:15 AM CT): loose limbs required (rule 438)
+Owner order 3:03 AM CT. Rule 438 and matrix row 28 added. Gap: everyday limb freedom, follow-through and secondary motion are not measured anywhere in the Antigravity data; owner research pending. Smear frame counts are inferred.
+
+### Entry AD.10 (2026-11-30 3:30 AM CT): rule 331 revised by 438a, limb widths +20 % (Lyon measurement; one build, so guidance-grade evidence for the exact 20 %).
+
+### Entry AD.11 (2026-11-30 3:55 AM CT): delivery sharpness step (rule 439). Detail row 8 depends on delivery sharpness as well as texture; evidence one Rick frame plus two of our stills.
+
+### Entry AD.12 (2026-11-30 4:45 PM CT): rules 440-442 from the owner notes of 22:32-22:34Z (clipping blocking with carry clearance, physically real new actions, text margins). Evidence: owner stills plus London and Amsterdam fixes; numeric values 8 % and 2-3 cm are builder choices, INFERRED.
+
+### Entry AE (2026-12-02, 7:10 AM CT): owner's review of London v22; motion faults no still-frame check saw (rules 443-448)
+| Time | Owner's note | Cause (London builder) | Rule |
+|---|---|---|---|
+| 26-32 s | year numbers and gold lettering glitch and spaz | helper re-placed numerals from the current camera every frame | 443 |
+| 15 s | spy novel levitates | placed at a fixed screen point each frame | 443, 445 |
+| ~50 s | "21" lettering too quick to read | numerals left frame as the crane rose | 443, 444 |
+| 53-54 s | weird golden flash | 8-frame sunburst flood | 446 |
+| 33 s | two people saw the tree down incorrectly | saw still, arms hanging | 447 |
+| 41 s | tree on the ship not attached; weird beam | cones through the deck, mast through the tree | 445, 448 |
+Why nothing caught it: every existing probe and the eye pass at 2 frames per second read stills; these faults exist only between frames. New checks from the London builder, copied to mvp-media engine/cartoon-3d/render/videochecks/: propcheck.py (MOVER, CAMJUMP, DWELL, FLOAT) and flashcheck.py. Tested on London only; false-alarm rate on other builds unknown. The owner allowed re-rendering only the affected shots (rule 365 kept). Housekeeping: the rulebook branch t8s9uf (rules 397-442) is merged into idjjf0, so idjjf0 again holds the whole rulebook.
+
+### Entry AF (2026-12-03): Antigravity scripts and free-limb study, 33 of 33 shorts (rules 449-469)
+Source: laptop rick-reference/_scripts-limbs-output/_claude-pack (83 files, 2,281,885 bytes; the 19 cross-video files are copied to research/rick-style-spec/new-analysis-10-antigravity-scripts-limbs/ and to mvp-media engine/cartoon-3d/rick-spec/scripts-limbs-fold/; the 66 per-video reports and the two vocabulary files stay on the laptop). Three-pass spot check (SPOTCHECK_LOG.md): 132 of 132 duration / word / sentence fields exact (RULE); F0 152 of 165 strict at 1 Hz (92.12 %), 94 % within 2 Hz (GUIDANCE); optical flow 11 of 12 ROIs within +-5 % (8 of 8 exact on static-camera active ROIs); one FAIL, #24 planter (70.8 % versus 100 %, fast-pan border flow). Gaps closed, with the rule that now carries each:
+- SG-01 doubter 8-15 s gate: 15 of 33 have one, 8 of 33 in window -> rule 450 (Template A only; owner card open). SG-02 "You see," 3-8 s: bimodal 11 / 11 / 1 / 10 -> 452. SG-03 wall poster: 0 of 33 -> 458 (kept, retagged MVP brand insertion). SG-04 pace and gaps: 31 of 33 in band, max gap 560 ms -> 453. SG-05 pause count: 24-70 per video, relative detector -> 453. SG-06 prosody: median F0 190 Hz, 19.91 st span -> 454. SG-07 sentence rhythm and SG-12 openers / connectives -> 455. SG-08 second-person mode -> 456. SG-09 json3 padding trap -> 459. SG-10 opener transient 20-60 ms -> 457. SG-11 bed pocket 9.77 dB -> 460.
+- LG-01 stillness assumption: 73.0 % of ROIs never freeze -> 461. LG-02 canned combos -> 462. LG-03 zero overshoot claim contradicted -> 464. LG-04 twos versus ones -> 463. LG-05 smear frames 2-4 (INFERRED -> MEASURED) -> 465. LG-06 legs -> 466. LG-07 handoffs -> 468. LG-08 lead-lag -> 467. LG-09 noodle limbs confirmed 33 of 33 (438a stands). LG-10 temporal tests absent -> limbcheck_v2.py, 468, matrix row 29.
+- Entry AD.9's open item ("everyday limb freedom, follow-through and secondary motion not measured") and rule 438(e) NOT COVERED are CLOSED by 461-467.
+### Entry AF.1: remaining uncertainty carried forward (not closed by this study)
+Music key / mode under non-stop VO; exact Blender easing weights; fast-pan ROI separation (#24); per-video Praat F0 for #32 (141 versus 119 Hz octave split); views correlations are n = 20, observational, not causal; era drift is small (wps flat at 3.70 / 3.65 / 3.65).
+### Entry AF.2: pack defects found while implementing
+(1) README_FOR_CLAUDE.md promises five script templates; SCRIPT_WRITING_RECIPES.md holds four (A-D) and cites "Templates B-E". (2) The pack's LG-03 and LG-07 cite "Rule 317" for zero-overshoot; in RULES_CONSOLIDATED.md rule 317 is the near-black band rule, so the squash and overshoot limits meant are 256 (as rule 438(c) cites) and 361; rule 464 uses 361. (3) Pack links point to a path outside the repo (_work\\SPOTCHECK_LOG.md); the copy now lives at new-analysis-10-antigravity-scripts-limbs/SPOTCHECK_LOG.md. (4) The pack's first listing count was 82 in one earlier report; the true count is 83.
+
+### Entry AF.3 (2026-12-03 04:45Z): owner answers and the ones MUST (rules 470-471)
+Owner approved all five Round-1 questions (Dec 3 2026 04:40Z) and made "every limb moves every frame, 2s only for flagged pop gags" a must requirement for all future renders. Closes the open cards of AE: doubter demotion, Template E, ones cost, poster. DONE Dec 3 2026: rules 449-471 appended to the active mvp-media RULES_CONSOLIDATED.md (claude/project-thread-idjjf0 commit 9af780f) after renumbering from the laptop's 443-465, because 443-448 were already taken by the London rules (entry AE). The laptop's gap entries AE-AE.3 / guide v1.53-v1.54 are renamed AF-AF.3 / v1.54 here.

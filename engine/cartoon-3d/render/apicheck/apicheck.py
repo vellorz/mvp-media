@@ -9,7 +9,7 @@ appends every call's token use and dollar cost to SPEND_LOG.jsonl.
   python3 apicheck.py --frames DIR --out out/ --dry-run     # no key needed: cost estimate
   python3 apicheck.py ... --sync                            # no batch (fast, 2x price)
 
-Needs ANTHROPIC_API_KEY. Batch API (50% off) + prompt caching on the rules block.
+Needs MVP_CLAUDE_KEY (or ANTHROPIC_API_KEY). Batch API (50% off) + prompt caching on the rules block.
 """
 import argparse, base64, glob, io, json, os, subprocess, sys, tempfile, time, datetime
 
@@ -104,7 +104,11 @@ def main():
         print(f"DRY RUN: ~${est:.2f} estimated (upper bound, caching lowers it). Nothing sent.")
         return
     import anthropic
-    client = anthropic.Anthropic()
+    key = os.environ.get("MVP_CLAUDE_KEY") or os.environ.get("ANTHROPIC_API_KEY")
+    if not key:
+        sys.exit("No key: set MVP_CLAUDE_KEY (preferred) or ANTHROPIC_API_KEY")
+    # explicit base_url so a session-set ANTHROPIC_BASE_URL cannot redirect calls
+    client = anthropic.Anthropic(api_key=key, base_url="https://api.anthropic.com")
     results = {}
     if a.sync:
         for k, p in reqs.items():

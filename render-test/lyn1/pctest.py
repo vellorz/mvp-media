@@ -7,6 +7,14 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import speed_lyn
 a = sys.argv[sys.argv.index('--') + 1:]; out = a[0]; only = a[1:]
 pr = speed_lyn.gpu_only()
+import json
+SH = json.loads(bpy.context.scene['shots']); _shots = sorted({x.split(':')[0] for x in only})
+if len(_shots) != 1:   # one child Blender per shot (GPU memory, see pcrender.py)
+    import subprocess
+    for n in _shots:
+        subprocess.run([bpy.app.binary_path, '-b', '--threads', '8', bpy.data.filepath, '--python', os.path.abspath(__file__), '--', out] + [x for x in only if x.split(':')[0] == n])
+    sys.exit(0)
+bpy.context.scene.camera = bpy.data.objects['cam_' + _shots[0]]; speed_lyn.shot_only(SH[_shots[0]][0] - 3, SH[_shots[0]][1] + 2)
 sc = bpy.context.scene; sc.render.resolution_percentage = 100; sc.cycles.seed = 0
 SPP = {'S06b': 48}
 print('DEVICE', pr.compute_device_type, [d.name for d in pr.devices if d.use], flush=True)

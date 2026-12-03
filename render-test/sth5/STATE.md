@@ -16,7 +16,7 @@ Updated 2026-12-02 10:40 PM CT. Mirror: mvp-media claude/project-thread-uuvbfc r
 - Fix crop tests: REFERENCE_SHEETS/sth4_fix_tests/.
 
 ## Current round
-sth5 fix re-render (round r31c; sth4 rendered Dec 2 4:41-8:25 PM CT but UNUSABLE: fix_r30 UV bug squashed card art). sth5 package commit 9209004, blend sha256 dc56002f22c97667b1bb1aa92ded6d4ba842eeec2b7764f0b159d15600227a39 (214716656 B), queued on the PC after Lyon's job. Earlier: (round r31, after style rounds r29/r29b and the sth2 full render + fresh verifier).
+sth5 fix re-render (round r31c; sth4 rendered Dec 2 4:41-8:25 PM CT but UNUSABLE: fix_r30 UV bug squashed card art). sth5 package commit 9209004, blend sha256 dc56002f22c97667b1bb1aa92ded6d4ba842eeec2b7764f0b159d15600227a39 (214716656 B), RENDERED Dec 3 (chain relaunched 8:37 AM CT after the Claude app auto-update killed the start /B chain at S07; ALL_DONE 10:47 AM CT, 1939 frames), pushed b67f14f (render-test/sth5/out: 39 clips, 135 S08 mattes, render.log). Cloud post started 17:47Z (4 RANGE chunks, 2 parallel, GRADECACHE final/grade.pkl, FGMASK sth5 mattes, S15 from sth2out). Earlier: (round r31, after style rounds r29/r29b and the sth2 full render + fresh verifier).
 
 ## Status
 - Style frames r29/r29b: 15/28 lookcheck rows (owner chose "Quick fixes, then render", Dec 2 01:25Z). NOT yet at Gate 2; nothing scheduled.
@@ -34,4 +34,4 @@ sth5 fix re-render (round r31c; sth4 rendered Dec 2 4:41-8:25 PM CT but UNUSABLE
 9. propcheck FLOAT flags left as-is (wall/easel/sign props, by design): O_cratelabel, P_pic, T_cal1899, H_plq*, X_hallsign, X_poster.
 
 ## Next steps
-sth5 PC render (16 shots, ~3.7 h) -> clips land (render-test/sth5/out) -> post (S15 from sth2/out, rest sth4/out) -> checks -> verifier -> Gate 2 to owner. Message Lyon thread when the PC job ends (GPU free).
+Post running (A+B ~19:05Z, C+D ~20:25Z, concat+audio -> /root/cc/final5/sth5_2k.mp4) -> flashcheck, propcheck, kineticcheck, eyepass -> fresh verifier on the finished mp4 -> Gate 2 to owner. GPU released (GPU_FREE_sth5.txt 11:23 AM CT; Amsterdam told).

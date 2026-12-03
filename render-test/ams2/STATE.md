@@ -1,5 +1,5 @@
 # Amsterdam (Sinterklaas steamboat, poster 0200) - STATE
-Updated 2026-12-03 06:40Z by thread "Build Amsterdam Sinterklaas video". Posts Sun Dec 6 (moved from Sat Dec 5 by owner). Not scheduled; Gate 2 needs the owner.
+Updated 2026-12-03 11:55Z by thread "Build Amsterdam Sinterklaas video". Posts Sun Dec 6 (moved from Sat Dec 5 by owner). Not scheduled; Gate 2 needs the owner.
 
 ## Doc hashes read for this build (from research/rick-style-spec/RESUME.md, last entry 2026-12-02 7:10 AM CT)
 - Guide v1.53 sha256 7d8a812a339e5fa6fb123c4ea79a321db808e8362dc386eabad7f1f96a8305f7
@@ -12,7 +12,7 @@ Updated 2026-12-03 06:40Z by thread "Build Amsterdam Sinterklaas video". Posts S
 Master v2 (ams2v2) checked; fix round v3 for the verifier/owner's-eye render faults. Partial re-render package ams3 (S10, S11, S16) pushed, queued on the PC after Stockholm sth4 (Lyon is rendering until ~09:15Z, then Stockholm ~3.7 h).
 
 ## Next step
-When Stockholm's thread says the GPU is free: dispatch ams3 on the PC (S10+S16 GPU path COMPDEV=GPU, S11 CPU reference path), encode, push clips. Then post_ams.py into master v3 (halves one at a time), lookcheck --stage gate2, flashcheck, kineticcheck, verifier recheck of rows 13/17 + owner's-eye S10/S16, then hand off to the run lead for Gate 2. Update this file after each step.
+ams3 runs as an unattended PC chain (owner rule Dec 3, shared-rig/PC_JOB_CHAIN.md): D:\AI\MVP-render\ams3\chain_ams3.bat, scheduled task MVP_ams3_chain (interactive logon), REPO D:\AI\MVP-render\wt-ams, waits for GPU_FREE_sth5.txt + no blender.exe, renders S10+S16 GPU / S11 CPU, encodes, pushes render-test/ams3/clips, writes GPU_FREE_ams3.txt. ETA ~17:00Z. Then: post_ams.py into master v3 (halves one at a time), lookcheck gate2, flashcheck, kineticcheck, verifier recheck rows 13/17 + owner's-eye S10/S16, hand off to the run lead for Gate 2.
 
 ## Master v2 results (cloud /root/ams/final/ams2v2_2k.mp4, 1941 f; small preview ams2/ams2v2_small.mp4 here)
 - lookcheck gate2 21/28 (FAIL 1, 7, 10, 19, 23, 27, 28). flashcheck PASS. propcheck PASS 0. kineticcheck 4 LOW (move 66.8 %, burst 8.7 %, p90 14.7, longest still 3.23 s; guidance).

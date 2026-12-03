@@ -8,10 +8,10 @@ Updated 2026-12-02 23:05Z by thread "Build London Trafalgar tree video". Copies:
 - Grade: /root/ldn/vid/gradevideo.py with RECIPE v22/recipe.json, then concat and the mix.wav mux.
 - Master: /root/ldn/vid/v30/ldn_v30_2k.mp4 (1867 f, 62.23 s, 582 MB). It is in the cloud only, because it is too large for the mount.
 - Small and preview copies, plus fix_check_sheet.jpg, are in thu-london/v30/.
-- Sent to the owner for Gate 2 at 16:47Z. No answer yet.
+- Owner approved v30 at Gate 2 (Dec 3 05:49Z). Scheduled Dec 3 (CT): YouTube Short 4 PM via API (https://www.youtube.com/shorts/dAxqam_MwoY), Facebook reel 5 PM, TikTok 6 PM, Instagram reel 7 PM via Buffer (ids 6b110c26d3dcc50e95200e49, 6b110c2729c7a3183cd7c125, 6b110c285b599d9ceab57332). Media = raw link to render-test/style1/post/ldn_trafalgar_tree.mp4 on dkaisr: KEEP the branch and file until posts publish. Video Pin 6 PM still to do (last, laptop, needs owner message naming the Schedule click). Post text: handoff/2026-12-03_london-post-text.md.
 
 ## Next step
-- Owner Gate 2 on v30.
+- Pin, then done. (Owner Gate 2 on v30 passed.)
   - If approved: hand the files to the run lead for scheduling. The full-quality master has to reach them by a route the mount accepts (the PC has the frames in D:\AI\MVP-render\v30\frames and v22\frames, or push it in parts).
   - If there are new notes: fix them and re-render only the affected shots (rule 365), after the queued PC jobs (Amsterdam, then Stockholm ~3.6 h).
 

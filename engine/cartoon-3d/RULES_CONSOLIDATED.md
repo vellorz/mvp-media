@@ -717,3 +717,26 @@ Device palette (vary them; pick each for what the story links):
 - crane up/down past a facade, ceiling or floor.
 474(b') Checks: count joins by device; no two consecutive joins use the same device; a plain hard cut or plain dissolve with no device = FAIL (max 0 unless a VO time jump needs a deliberate smash cut, max 1).
 Hidden-cut implementation note (Stockholm rebuild): per-shot cameras are fine; at the join frame the outgoing camera's frame is filled by the device (pane, door, prop, wipe) and the incoming camera starts inside a matching device, with continuous screen motion direction/speed.
+
+# Rule 479 (OWNER-TASTE, Dec 3 2026 22:14Z) - overrides rule 433 / Antigravity recipe 1.2
+Owner, verbatim: "And get rid of the white outline on characters from now on. I dont like that look."
+479. No white/pale/cream outline, sticker rim or halo around characters in any future render. Remove the pale sticker-rim compositor pass (433: matte dilate -> minus matte -> screen #f5f0e8) and any cream wrap/light rim drawn as a pale band outside the ink. The black ink contour stays. Check: on character edges, the 3 px band outside the ink must not be lighter than the adjacent background by > 8 % luma (blocking).
+
+# Rule 480 (OWNER-TASTE, Dec 3 2026 22:25Z) - downloaded 3D assets and props
+Owner, verbatim: "You are able to download assets too but only if they match the degree of high quality nature we try. Holding such props and assets, or actions associated with them, but look at least semi realistic."
+480. Builders may download 3D models, props, textures and HDRIs (CC0 first: Poly Haven, ambientCG, Kenney, Quaternius; or free models whose licence allows commercial use). Use one only if it matches our high-quality look. Props, the way characters hold them, and the actions done with them must look at least semi-realistic (real grip, real weight, the tool used the way it works; rules 374/441). Log source URL + licence per asset in the build folder's ASSETS_LICENSES.md.
+
+# Guiding principle (OWNER, Dec 3 2026 22:26Z) - governs 478-480
+Owner, verbatim: "What makes the scenes interesting is that the 2D nature of the charcters with their rather simple design live in a high quality world, similar to Rick and his videos."
+P1. Characters stay simple, flat 2D cards. All added quality goes into the WORLD: environments, props, lighting, shaders, effects (478, 480). Semi-realistic props and lighting must never make the characters look 3D (no PBR shading, no 3D rims, no white outline (479) on characters).
+
+# RULES 481-487 (from Antigravity T001, Dec 3 2026) - to append to RULES_CONSOLIDATED.md (mvp-media idjjf0) after 480
+Grade: GUIDANCE from one analyst on 16 of 33 Rick videos (#10, #14, #20-#33); frames not re-measured by Claude. Owner taste (rule 472) overrides. Blocking = no. Evidence + figures in new-analysis-12-antigravity-2d3d-mix/README_FIRST.md and the verbatim result.
+481 CHARACTERS IN THE DEPTH BUFFER [MEASURED 96 %]: characters are flat 2D cards placed at true world coordinates inside the 3D scene (occluded by 3D, reflected in glass, hit by 3D gobo light). Never a 2D overlay.
+482 BILLBOARD LIMITS [MEASURED 96 %, rig INFERRED 85 %]: cards face the camera through orbits up to ~60 deg yaw, pitch <=35 deg on live cards; steeper or overhead moves cross-dissolve (6-10 f) to a separate top-down sprite instead of showing a card edge.
+483 PROP SPLIT [MEASURED 94 %, ratio INFERRED]: rigid, reflective, hero, held or sat-in props are real 3D meshes (about 75-80 % of props); thin flat items and VFX (cards, bills, leaves, sweat, blasts, smoke) are inked 2D cards. Hero props get bevel/screw/emissive detail. Outline tier: PBR props 0 px, or 2-4 px Freestyle/Line Art on hero props; character ink stays baked and distance-scaled.
+484 PROPS IN DEPTH: 3D props pass in front of and behind character cards through the Z-buffer; chrome, glass and polished floors reflect the character card (glossy shader, card visible to reflection rays); seated/in-vehicle characters sit physically inside the 3D seat behind windshield or pillar, arm planes in front of the wheel.
+485 BACKDROP PER SETTING [MEASURED 93 %]: storybook/coastal/open-ocean settings may use a 2D painted plate at far Z (150-400 m, matte-lit, DOF-blurred); urban/valley/space settings use real 3D distant geometry or sky dome with distance fog. Builders say which they used.
+486 SHADOW TIER PER SCENE [MEASURED 95 %]: soft/ambient/night/coastal scenes = oval blob under feet (card shadow ray OFF); strong key-light scenes = invisible 3D shadow proxy (camera OFF, shadow ON) so the shadow conforms to ground and walls. Mechanism for projected shadows is UNKNOWN (proxy vs shadow card): do not claim it.
+487 PHYSICAL OPTICS [MEASURED 99 %]: camera is a real 3D rig (dolly/crane/orbit/Dutch roll <=12 deg); depth of field is optical from true focus distance (rooms f/2.8-4; hero-prop macro 50-85 mm, f/1.4-2, focus 0.35-0.6 m), never a uniform 2D blur. Optional pale 3-4 px sticker rim on the character mask for caption scenes (#32 t=52 s).
+UNKNOWN, never state as fact: billboard axis mode on steep cranes; proxy vs card shadows; shader vs painted torso gradient; rule for choosing plate vs 3D backdrop; render engine/focal lengths.

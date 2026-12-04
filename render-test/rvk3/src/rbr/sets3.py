@@ -219,6 +219,7 @@ ph('wicker_basket_01', 'W_basket', (MX_ - 0.9, 0.2, 0), 0, 0.5, 'x')
 ph('wooden_crate_02', 'W_bookcrate', (MX_ - 1.2, 1.0, 0), 5, 0.6, 'x')
 ph('fishermans_hat', 'W_hat', (MX_ + 1.3, 0.95, 0.91), 30, 0.32, 'x')
 gradsky('W_sky', (WX, 80, 18), 240, 50, [(0.55, (236, 226, 214)), (0.8, (170, 196, 226)), (1.0, (70, 110, 180))])
+gradsky('W_skyN', (WX, 79.5, 18), 240, 50, [(0.55, (80, 70, 120)), (0.8, (30, 40, 96)), (1.0, (8, 12, 44))])   # night sky, S20-S22 (relight3)
 card('W_esja', (WX, 70, 4), 190, 22, 'esja_day', emit=0.75).visible_shadow = False
 SUNW = sun3('sunW', (math.radians(62), 0, math.radians(-130)), (1.0, 0.92, 0.80), 1.5)
 T_SUNW = DS.sun_target(SUNW)
@@ -274,11 +275,12 @@ for i in range(14): sph(f'D_drift{i}', (DX - 16 + i * 2.6, 1.4 + R.uniform(-0.2,
 for i, x in enumerate((-16, -8, 0, 8, 16, 24)): cyl(f'D_fence{i}', (DX + x, 1.2, 0.5), 0.05, 1.0, flat('postwood', lin((110, 76, 48)), 0.8), v=8)
 card('D_esja', (DX, 55, 7), 170, 26, 'esja_day', emit=0.8).visible_shadow = False
 gradsky('D_sky', (DX, 70, 22), 220, 50, [(0.5, (250, 206, 160)), (0.75, (170, 190, 230)), (1.0, (50, 80, 170))])
+gradsky('D_skyN', (DX, 69.5, 22), 220, 50, [(0.5, (70, 60, 120)), (0.75, (24, 34, 90)), (1.0, (6, 10, 40))])   # night sky, shown on S14 only (relight3)
 SUND = sun3('sunD', (math.radians(74), 0, math.radians(-60)), (1.0, 0.8, 0.6), 1.2)
 T_SUND = DS.sun_target(SUND)
 # ======================= SET N: family living room (x=600): sofa, armchair, coffee table, tree (lights on at "That night"), masonry heater =======================
 NX = 600
-room(NX, 7.0, 6.4, 3.2, surf('wp_living', 'wp_living', (2, 2)), surf('wood_rvk', 'wood_rvk', (1.6, 1.6)), win=('B', 1.9, 1.4, 1.0, 2.4))
+room(NX, 7.0, 6.4, 3.2, surf('wp_living', 'wp_living', (2, 2)), surf('wood_rvk', 'wood_rvk', (1.6, 1.6)), win=('B', NX + 1.9, 1.4, 1.0, 2.4))   # room() 'along' is world x on back walls
 KEY_N = plight('N_key', (NX - 0.9, 0.9, 2.2), 380, (1.0, 0.78, 0.5), 0.12)   # the floor lamp is the key (evening); goes out at "That night"
 cyl('N_lampstand', (NX - 0.9, 0.9, 0.85), 0.025, 1.7, flat('brass', lin((176, 136, 64)), 0.35, metal=0.6), v=10); cyl('N_lampbase', (NX - 0.9, 0.9, 0.02), 0.18, 0.04, flat('brass', lin((176, 136, 64)), 0.35, metal=0.6), v=20)
 NLS = cyl('N_lampshade', (NX - 0.9, 0.9, 1.8), 0.24, 0.28, flat('lampshadeN', lin((246, 200, 130)), 0.6, emit=3.0), v=24, r2=0.13)
@@ -322,7 +324,7 @@ def _cut(n_, c_, d_):
 _cw = _cut('M_cut_win', (MX - 0.6, 1.0, 1.45), (2.42, 0.6, 1.72)); _ci = _cut('M_cut_room', (MX - 0.6, 2.25, 1.45), (3.4, 2.3, 2.9))
 for ob_ in (bpy.data.objects['M_bookshop_blk'], bpy.data.objects['M_bookshop_fac']):
     for ct_ in ((_cw, _ci) if ob_.name.endswith('_blk') else (_cw,)):
-        md_ = ob_.modifiers.new('cut_' + ct_.name, 'BOOLEAN'); md_.operation = 'DIFFERENCE'; md_.solver = 'EXACT'; md_.object = ct_
+        md_ = ob_.modifiers.new('cut_' + ct_.name, 'BOOLEAN'); md_.operation = 'DIFFERENCE'; md_.solver = 'FAST'; md_.object = ct_   # EXACT hung the build 45 min
         try: md_.use_hole_tolerant = True
         except Exception: pass
 SHOPWIN = frostwin('M_shopwin', (MX - 0.6, 0.93, 1.45), 2.4, 1.7, glow=0.0); SHOPWIN.hide_render = True

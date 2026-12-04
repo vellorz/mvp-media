@@ -15,3 +15,4 @@ Also applied: T005 rules 504-509 (RENDER_SPEC_v2.0), T006 510-515 (3D props, 2D 
 ## Rounds
 - r50 (Dec 4 03:15Z) first build: OOM on stills (face cards) -> prune8; tug arm sign fix; propcheck fixes.
 - r50b (Dec 4 05:56Z): unique floors, tug spacing 0.8 m, boom level; propcheck 0; stills OK. Packed -> sth8.blend parts. Next: PC preview animatic for the owner; NO 2K until he OKs it.
+- sth8p preview (PC, Dec 4): render ALL_DONE, but frames_p vanished mid-encode (cause unknown, not the chain's rmdir step order) -> S15 clip 48 B, S16-S20 missing in 9744289; redo S15-S20 pushed c64fa3b. Animatic cut in cloud (anim/assemble.py, cuts mid-overlap, audio/mix.wav): 1941 f, 64.7 s, 8.7 MB -> handoff/.../fri-stockholm/rebuild/sth8_animatic.mp4. Lesson: delete frames only after the clip count per shot is verified.

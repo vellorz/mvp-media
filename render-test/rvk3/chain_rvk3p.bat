@@ -1,6 +1,6 @@
 @echo off
 rem rvk3p PREVIEW animatic chain (Reykjavik book flood, 27 shots) (50 % res, 6 spp) (PC_JOB_CHAIN.md). Launch ONLY via WMI (wmic process call create), never start /B (dies when the Claude app updates).
-rem Expects in D:\AI\MVP-render\rvk3: rvk3.blend (joined, SHA checked), pcrender.py, pcencode.py; wt = worktree of D:\AI\shared\mvp-media on claude/project-thread-tegld4.
+rem Expects in D:\AI\MVP-render\rvk3: rvk3b.blend (joined, SHA checked), pcrender.py, pcencode.py; wt = worktree of D:\AI\shared\mvp-media on claude/project-thread-tegld4.
 set JOB=rvk3p
 set PREV=
 set B=D:\AI\MVP-render\blender-4.2.23-windows-x64\blender.exe
@@ -30,7 +30,7 @@ set N=0
 :render
 set /a N+=1
 echo %date% %time% RENDER_TRY %N% >> %LOG%
-"%B%" -b %W%\rvk3.blend --threads 8 --python %W%\pcrender.py -- %W%\frames_p S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 >> %W%\render_p.log 2>&1
+"%B%" -b %W%\rvk3b.blend --threads 8 --python %W%\pcrender.py -- %W%\frames_p S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 >> %W%\render_p.log 2>&1
 find "ALL_DONE" %W%\render_p.log > nul || (if %N% lss 3 goto render)
 echo %date% %time% RENDER_END try %N% >> %LOG%
 "%B%" -b --python %W%\pcencode.py -- %W%\frames_p %W%\clips_p >> %LOG% 2>&1

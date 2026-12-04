@@ -6,3 +6,7 @@ PC steps (D:\AI\MVP-render\rvk3; one GPU job at a time; never stop another progr
 2. Join: copy /b wt\render-test\rvk3\rvk3.blend.part0+...+partN rvk3.blend; check SHA256.
 3. Copy pcrender.py, pcencode.py, chain_rvk3p.bat to D:\AI\MVP-render\rvk3.
 4. PREVIEW: wmic process call create "cmd /c D:\AI\MVP-render\rvk3\chain_rvk3p.bat" (50 %, 6 spp; disk guard; pushes render-test/rvk3/prev).
+
+## rvk3b (patched r2+r3, stills round 2)
+rvk3b.blend.part0..2 joined = SHA256 dc5e4465fc5ea72ca125fb77f8b88d40dc9dd762715c8cf4bd7d7fe753464951 (298857776 bytes) = rvk3 + patch_r2 (cutter ink hulls hidden: S27 poster window) + patch_r3 (single-pane window, S24/S17 framing, S17 clamp + podium numbers, S26 promenade fill).
+chain_rvk3p2.bat re-renders S17 S24 S26 S27 from rvk3b after rvk3p (waits on GPU_FREE_rvk3p), overwrites those clips in prev/.

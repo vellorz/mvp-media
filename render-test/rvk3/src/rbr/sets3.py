@@ -320,7 +320,7 @@ building('M_bookshop', MX, 1.0, 7.0, 8.5, 'facRN2', emit=0.45, roof=(150, 50, 46
 # the bookshop window: real opening with a lit interior box behind it (poster on easel inside, payoff)
 # rvk3 stills r0: the block and the facade card were solid, so the window showed paint and the poster sat inside a wall. Cut a real opening + room.
 def _cut(n_, c_, d_):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=c_); k_ = bpy.context.object; k_.name = n_; k_.scale = d_; k_.hide_render = True; k_.hide_viewport = True; k_.display_type = 'WIRE'; return k_
+    bpy.ops.mesh.primitive_cube_add(size=1, location=c_); k_ = bpy.context.object; k_.name = n_; k_.scale = d_; k_.hide_render = True; k_.hide_viewport = True; k_.display_type = 'WIRE'; k_['noink'] = 1; return k_   # r2: no ink hull on cutters
 _cw = _cut('M_cut_win', (MX - 0.6, 1.0, 1.45), (2.42, 0.6, 1.72)); _ci = _cut('M_cut_room', (MX - 0.6, 2.25, 1.45), (3.4, 2.3, 2.9))
 for ob_ in (bpy.data.objects['M_bookshop_blk'], bpy.data.objects['M_bookshop_fac']):
     for ct_ in ((_cw, _ci) if ob_.name.endswith('_blk') else (_cw,)):

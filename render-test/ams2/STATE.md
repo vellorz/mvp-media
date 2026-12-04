@@ -29,6 +29,8 @@ ALSO APPLY (owner Dec 3 23:09Z, "make sure the videos being designed now pick th
 
 OWNER APPROVED Dec 4 04:56Z: fold ALL Antigravity findings T001-T006 into the rebuild. On resume read research/rick-style-spec/new-analysis-12-antigravity-2d3d-mix/README_FIRST.md and RENDER_SPEC_v2.0.md (rules through 515); build props or use free CC0 sources via the shared prop library D:\AI\prop-lab (licence log) when quality matches.
 
+RULE 516 (owner Dec 4 04:57Z): each video builds the props it needs from the current asset inventory first; new assets (built or free sources) only for gaps. Rules now run through 516.
+
 RULES 481-487 + 489-492 (idjjf0 8619145, guidance grade, owner rules win; texts research/rick-style-spec/new-analysis-12-antigravity-2d3d-mix/): cards in the depth buffer, billboard limits, prop split, props in depth, backdrop per setting, shadow tier, optical DOF; amendments: cards camera-facing and lit, set/backdrop, shadow mode per scene, distance-scaled ink.
 
 RULE 488 (owner Dec 3): before Gate 2 run apicheck on the 2K style frames (--frames DIR) AND the 2K master instead of in-session verifier passes: `python3 engine/cartoon-3d/render/apicheck/apicheck.py --video MASTER.mp4 --n 24 --rules lookcheck_rows.json --label amsterdam --out out/` (mvp-media claude/project-thread-r3q5v0 8b281f3; pip install anthropic pillow; env MVP_CLAUDE_KEY, fresh session only; ~$0.25/run). Fix or explain every blocking FAIL; keep REPORT.md in this build folder.

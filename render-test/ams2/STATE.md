@@ -1,5 +1,5 @@
 # Amsterdam (Sinterklaas steamboat, poster 0200) - STATE
-Updated 2026-12-04 00:20Z by thread "Build Amsterdam Sinterklaas video". Posts Sun Dec 6 (moved from Sat Dec 5 by owner). Not scheduled; Gate 2 needs the owner.
+Updated 2026-12-04 05:00Z by thread "Build Amsterdam Sinterklaas video". Posts Sun Dec 6 (moved from Sat Dec 5 by owner). Not scheduled; Gate 2 needs the owner.
 
 ## Doc hashes read for this build (from research/rick-style-spec/RESUME.md, last entry 2026-12-02 7:10 AM CT)
 - Guide v1.53 sha256 7d8a812a339e5fa6fb123c4ea79a321db808e8362dc386eabad7f1f96a8305f7
@@ -26,6 +26,8 @@ Amsterdam gets a FULL REBUILD under rules 472-478 (not v3 as is). Stay paused un
 Full rebuild: re-read RESUME/rulebook (472-478 + Lyon owner-review pack research/rick-style-spec/new-analysis-11-lyon-owner-review/), new shot list (drone joins >=75 %, scenes 1.5-2.5 s, >=14 people / 24 extras / 40 props, human-scale city, straight standing legs, expressive free limbs), same VO/mix unless a rule says otherwise, style frames to the lookcheck target, PC chain render (PC_JOB_CHAIN.md, PortableGit push), post, all checks, Gate 2.
 
 ALSO APPLY (owner Dec 3 23:09Z, "make sure the videos being designed now pick these findings up"): Antigravity T001 2D/3D findings, rules 481+ (read the latest rulebook when resuming): real 3D sets; flat 2D character cards inside the 3D world that turn to face the camera up to ~60 deg; hero, rigid and shiny props in 3D, thin items as cards; props passing in front of characters; reflections; hero-prop close-ups.
+
+OWNER APPROVED Dec 4 04:56Z: fold ALL Antigravity findings T001-T006 into the rebuild. On resume read research/rick-style-spec/new-analysis-12-antigravity-2d3d-mix/README_FIRST.md and RENDER_SPEC_v2.0.md (rules through 515); build props or use free CC0 sources via the shared prop library D:\AI\prop-lab (licence log) when quality matches.
 
 RULES 481-487 + 489-492 (idjjf0 8619145, guidance grade, owner rules win; texts research/rick-style-spec/new-analysis-12-antigravity-2d3d-mix/): cards in the depth buffer, billboard limits, prop split, props in depth, backdrop per setting, shadow tier, optical DOF; amendments: cards camera-facing and lit, set/backdrop, shadow mode per scene, distance-scaled ink.
 

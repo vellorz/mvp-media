@@ -42,4 +42,12 @@ for o_ in LAMPW:
 for fg_ in FOG: vis(fg_, [(1261, 1448)])
 # modern street M: "the holidays start" (1573): the string lights switch on along the street
 for nm_ in ('sbulb0', 'sbulb1', 'sbulb2'): _emit(nm_, [(0, 0.6), (1572, 0.6), (1574, 9.0)])
+# night skies (rvk3 stills r0: S14 read as day): night gradient cards in front of the day skies, shown only on the night shots
+_dn = gradsky('D_skyN', (DX, 69.5, 22), 220, 50, [(0.5, (70, 60, 120)), (0.75, (24, 34, 90)), (1.0, (6, 10, 40))]); vis(_dn, [(898, 948)])
+_wn = gradsky('W_skyN', (WX, 79.5, 18), 240, 50, [(0.55, (80, 70, 120)), (0.8, (30, 40, 96)), (1.0, (8, 12, 44))]); vis(_wn, [(1261, 1448)])
+# village at night (S14): moon key + warm window glows on, only on S14
+for o_, e_ in [(DMOON, 1800.0)] + [(w_, 90.0) for w_ in WINGLOW]:
+    for f_, v_ in ((0, 0.0), (898, e_), (949, 0.0)): o_.data.energy = v_; o_.data.keyframe_insert('energy', frame=f_)
+    for fc in o_.data.animation_data.action.fcurves:
+        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 print('RELIGHT3_OK')

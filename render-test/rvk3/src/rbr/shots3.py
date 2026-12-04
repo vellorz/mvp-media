@@ -25,7 +25,7 @@ SUN_OF = {'S01': 'sunL', 'S02': 'sunL', 'S04': 'sunW', 'S05': 'sunW', 'S06': 'su
 s = 'S01'; r = S(s)
 _walkers('S01', LX, [('fishwife', -9.0, -2.6, 1, 'walk_stroll'), ('sailor', 8.0, -1.7, -1, 'walk'), ('guestW', -12.0, -2.0, 1, 'walk'), ('singerM', 12.0, -3.0, -1, 'walk_stroll')], 2, 64, seed=1)
 snowfall('S01', s, (LX, -3.0), 0, 64, n=90, spread=(9.0, 5.0), h=9.0, seed=11)
-path(s, [(0, (LX - 14.0, -26.0, 17.0), (LX - 2.0, 4.0, 6.0), 24), (24, (LX - 4.0, -16.0, 10.0), (LX + 0.5, 2.0, 2.4), 26), (46, (LX + 2.2, -8.0, 4.0), (LX + 0.2, 1.0, 1.6), 28),
+path(s, [(0, (LX - 12.0, -26.0, 20.0), (LX - 2.0, 4.0, 5.0), 24), (20, (LX - 4.0, -13.0, 13.0), (LX + 0.5, 2.0, 2.4), 26), (34, (LX + 0.8, -5.0, 10.8), (LX + 0.3, 1.5, 2.0), 27), (48, (LX + 2.0, -4.2, 3.6), (LX + 0.2, 1.0, 1.6), 28),
          (64, (LX + 1.4, -5.2, 2.3), (LX - 0.2, 0.9, 1.45), 30)])
 light(s, T_SUNL)
 # ---- S02 (58-126) street level: two kids press their noses to the EMPTY toy window ("every kid"); the bookseller watches from his door ----
@@ -193,7 +193,7 @@ for k_ in range(18):
 for k_, (x_, y_) in enumerate(((1.6, 1.55), (2.4, 1.65), (2.1, 1.85))): bookstack(f'S15_found{k_}', (NX + x_, y_, 0.0), 2 + k_, seed=20 + k_, coll=C(s))
 for o_ in bpy.data.objects:
     if o_.name.startswith('S15_found'): vis(o_, [(966, 1015)])
-path(s, [(948, (NX + 2.6, -1.0, 0.8), (NX + 1.9, 1.6, 0.7), 28), (980, (NX + 1.9, -0.6, 0.9), (NX + 1.9, 1.2, 0.95), 32), (1015, (NX + 1.6, -1.0, 1.25), (NX + 1.6, 1.2, 1.15), 32)])
+path(s, [(948, (NX + 2.8, -2.0, 0.95), (NX + 1.9, 1.6, 0.75), 26), (980, (NX + 2.0, -1.8, 1.05), (NX + 1.9, 1.2, 0.9), 28), (1015, (NX + 1.6, -2.0, 1.3), (NX + 1.6, 1.2, 1.1), 28)])
 light(s, DS.lamp_target(TREEL, 'SHT_NT'))
 # ---- S16 (1009-1067) the bookseller's shop, full of books: "It worked" - the register dings; "Year after year" the calendar flips 1946-1963 ----
 s = 'S16'; r = S(s)
@@ -217,7 +217,7 @@ for k_ in range(14):
     b_ = box(f'S17_tower{k_}', (LX + 3.0, -1.6, 0.9 + 0.06 + k_ * 0.12), (0.5, 0.36, 0.11), flat('tower%d' % (k_ % 6), lin([(150, 40, 44), (40, 70, 120), (50, 110, 70), (200, 160, 60), (110, 60, 110), (180, 90, 50)][k_ % 6]), 0.55), bv=0.008, coll=C(s))
     vis(b_, [(1074 + k_ * 3, 1124)])
 ph('rubber_duck_toy', 'S17_duck', (LX + 2.0, -1.6, 0.6), 160, 0.22, 'z', coll=C(s)); ph('wooden_crate_01', 'S17_toybox', (LX + 4.0, -1.6, 0.4), 10, 0.4, 'x', coll=C(s))
-crowd17 = [char_on(f'S17_c{k_}', k_n, s, (LX + 1.0 + 1.0 * k_, -3.6 - 0.3 * (k_ % 2), 0), r, 'look_up') for k_, k_n in enumerate(('girl', 'guestW', 'kidS', 'womanS'))]
+crowd17 = [char_on(f'S17_c{k_}', k_n, s, (LX + (0.7, 1.35, 4.65, 5.3)[k_], -2.4 - 0.35 * (k_ % 2), 0), r, 'look_up') for k_, k_n in enumerate(('girl', 'guestW', 'kidS', 'womanS'))]
 for k_, ch_ in enumerate(crowd17): faces(ch_, [(1067, 'look_up'), (1090 + k_ * 3, 'stunned'), (1104, 'open_smile')])
 COMBOS += [(crowd17[0], 1094, 'clap', 1, 'happy'), (crowd17[2], 1098, 'victory_up', -1, 'happy')]
 path(s, [(1067, (LX + 3.0, -4.6, 0.6), (LX + 3.0, -1.6, 1.0), 26), (1100, (LX + 2.6, -5.4, 1.2), (LX + 3.0, -1.6, 2.0), 24), (1124, (LX + 3.6, -6.0, 1.6), (LX + 3.0, -1.6, 2.4), 24)])
@@ -255,7 +255,7 @@ of21 = char_on('S21_customs', 'gent', s, (OX + 0.1, 1.75, 0), r, 'skeptical'); f
 COMBOS += [(of21, 1350, 'think_chin', 1, 'skeptical'), (of21, 1392, 'swing_down', 1, 'smile')]
 for f_, z_ in ((1386, 0.82), (1394, 0.775), (1398, 0.82)): kloc(STAMP, f_, (OX + 0.35 if f_ < 1390 else OX - 0.15, 0.9 if f_ < 1390 else 1.0, z_))
 stamp_fx('S21_ok', s, (OX - 0.15, 1.0, 0.8), 1394, 'fx_pop', 0.22)
-path(s, [(1340, (OX - 0.9, -0.6, 1.6), (OX - 0.1, 1.1, 0.8), 30), (1372, (OX - 0.3, 0.3, 1.25), (OX - 0.15, 1.05, 0.78), 40), (1421, (OX + 1.0, -1.2, 1.5), (OX + 0.1, 1.6, 1.4), 30)])
+path(s, [(1340, (OX - 0.9, -0.6, 1.6), (OX - 0.1, 1.1, 0.8), 30), (1372, (OX - 0.55, -0.4, 1.45), (OX - 0.1, 1.2, 0.95), 32), (1421, (OX + 1.0, -1.2, 1.5), (OX + 0.1, 1.6, 1.4), 30)])
 light(s, T_O)
 # ---- S22 (1415-1448) the ship's ramp at night: "Paper could still get in" - giant paper rolls roll down the ramp and through the open gate ----
 s = 'S22'; r = S(s)
@@ -286,7 +286,7 @@ path(s, [(1448, (PRX - 0.2, -0.4, 1.0), (PRX - 0.05, 2.0, 1.2), 30), (1470, (PRX
 light(s, DS.lamp_target(G_LAMP, 'SHT_GL'))
 # ---- S24 (1507-1555) TODAY, a modern hallway: "the day that list lands" - the Journal drops through the slot onto the mat; a kid sprints to it ----
 s = 'S24'; r = S(s)
-kd24 = char_on('S24_kid', 'girl', s, (HX - 0.9, 0.2, 0), r, 'surprise'); faces(kd24, [(1507, 'look_up'), (1538, 'surprise'), (1546, 'open_smile')])
+kd24 = char_on('S24_kid', 'girl', s, (HX - 0.55, 0.75, 0), r, 'surprise'); faces(kd24, [(1507, 'look_up'), (1538, 'surprise'), (1546, 'open_smile')])
 COMBOS += [(kd24, 1540, 'startle_dash', 1, 'surprise')]
 for f_, p_ in ((1507, (HX, 2.36, 1.0)), (1536, (HX, 2.36, 1.0)), (1541, (HX, 2.0, 0.3)), (1544, (HX, 1.85, 0.02))): kloc(HJ, f_, p_)
 vis(HJ, [(1536, 1561)]); stamp_fx('S24_thud', s, (HX, 1.8, 0.1), 1544, 'fx_dust', 0.4)
@@ -311,18 +311,18 @@ for k_ in range(110):
     b_ = box(f'S26_flood{k_}', (0, 0, 0), (0.17 + _nr.random() * 0.05, 0.24, 0.04 + _nr.random() * 0.02),
              flat('fcloth%d' % (k_ % 6), lin([(150, 40, 44), (40, 70, 120), (50, 110, 70), (200, 160, 60), (110, 60, 110), (180, 90, 50)][k_ % 6]), 0.55), bv=0.004, coll=C(s))
     y_ = -4.2 + _nr.random() * 4.0; z_ = _nr.random() * 1.1; d_ = _nr.randint(0, 10); sp_ = 0.22 + _nr.random() * 0.06
-    for f_ in range(1626 + d_, 1673, 2):
-        t_ = f_ - (1626 + d_); b_.location = (PX + 14.0 - sp_ * t_, y_, z_ + 0.25 * abs(math.sin(0.3 * t_ + k_))); b_.keyframe_insert('location', frame=f_)
+    for f_ in range(1614 + d_, 1673, 2):
+        t_ = f_ - (1614 + d_); b_.location = (PX + 9.0 - sp_ * t_, y_, z_ + 0.25 * abs(math.sin(0.3 * t_ + k_))); b_.keyframe_insert('location', frame=f_)
         b_.rotation_euler = (0.2 * t_ + k_, 0.13 * t_, 0.05 * k_); b_.keyframe_insert('rotation_euler', frame=f_)
-    vis(b_, [(1626 + d_, 1672)])
-path(s, [(1600, (PX - 2.0, -7.0, 2.4), (PX + 1.0, 4.0, 3.0), 26), (1636, (PX + 4.2, -6.6, 2.8), (PX + 6.0, -1.5, 0.8), 24), (1652, (PX + 0.4, -6.2, 2.2), (PX + 1.4, -1.5, 0.9), 24),
-         (1672, (PX - 0.6, -5.4, 1.6), (PX - 1.0, -1.0, 1.2), 26)])
+    vis(b_, [(1614 + d_, 1672)])
+path(s, [(1600, (PX - 1.2, -7.2, 2.0), (PX + 0.4, 0.0, 1.4), 26), (1630, (PX + 0.6, -6.6, 1.6), (PX + 2.2, -0.8, 0.9), 24), (1652, (PX + 0.2, -5.8, 1.45), (PX + 0.6, -1.0, 0.95), 24),
+         (1672, (PX - 0.6, -5.4, 1.5), (PX - 0.6, -1.0, 1.1), 26)])
 light(s, T_P)
 # ---- S27 (1666-1720) PAYOFF: the bookshop window on the modern street, the poster on its easel; the old fisherman inside reads and grins (callback) ----
 s = 'S27'; r = S(s)
 fm16 = char_on('S27_fisherman', 'choirman', s, (MX + 0.55, 1.9, 0), r, 'look_down', arms=('arm_songbook', 'arm'), scale=0.92)
 faces(fm16, [(1666, 'look_down'), (1676, 'smile'), (1684, 'wink_grin'), (1700, 'proud')])
 COMBOS += [(fm16, 1680, 'glance_shift', -1, 'wink_grin')]
-path(s, [(1666, (MX - 0.55, -2.6, 1.6), (MX - 0.5, 0.93, 1.45), 30), (1688, (MX - 0.45, -1.6, 1.3), (MX - 0.35, 1.6, 1.15), 32), (1720, (MX - 0.42, -1.75, 1.18), (MX - 0.4, 1.6, 1.12), 32)])
+path(s, [(1666, (MX - 0.5, -4.2, 1.7), (MX - 0.5, 1.0, 1.6), 28), (1688, (MX - 0.45, -3.0, 1.35), (MX - 0.35, 1.6, 1.15), 30), (1720, (MX - 0.42, -2.5, 1.2), (MX - 0.4, 1.6, 1.12), 32)])
 light(s, T_M)
 print('SHOTS3_OK', len(ALL), 'characters')

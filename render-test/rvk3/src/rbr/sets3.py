@@ -137,7 +137,7 @@ YX = 100
 room(YX, 6.0, 5.6, 3.2, surf('wp_shop', 'wp_shop', (2, 2)), surf('wood_rvk', 'wood_rvk', (1.6, 1.6)), win=('L', 0.2, 1.6, 0.9, 2.4))
 KEY_Y = spot_at('Y_key', (YX - 4.2, 0.2, 2.6), (YX + 0.2, 0.5, 0.3), 1800, col=(0.9, 0.85, 1.0), angle=60)
 plight('Y_fill', (YX + 1.0, -2.2, 2.5), 110, (1.0, 0.86, 0.7), 3.0, 'AREA', shadow=False).rotation_euler = (math.radians(70), 0, math.radians(160))
-ph('wooden_display_shelves_01', 'Y_shelfA', (YX - 1.3, 2.4, 0), 0, 1.6, 'x'); ph('wooden_bookshelf_worn', 'Y_shelfB', (YX + 1.4, 2.45, 0), 0, 1.4, 'x')
+ph('wooden_display_shelves_01', 'Y_shelfA', (YX - 1.3, 2.6, 0), 90, 2.0, 'z'); ph('wooden_bookshelf_worn', 'Y_shelfB', (YX + 1.4, 2.45, 0), 0, 1.4, 'x')
 box('Y_counter', (YX + 0.6, 0.9, 0.5), (2.0, 0.6, 1.0), flat('counterwood', lin((120, 80, 50)), 0.6), bv=0.02)
 ph('rubber_duck_toy', 'Y_duck', (YX - 1.3, 2.3, 1.02), 200, 0.14, 'z')
 ph('CashRegister_01', 'Y_register', (YX + 1.1, 0.9, 1.0), 180, 0.42, 'x')
@@ -316,9 +316,21 @@ for i, (x, img) in enumerate(((-14, 'facRN0'), (-7, 'facRN1'), (7, 'facRN3'), (1
     building(f'M_b{i}', MX + x, 1.0, 7.0, 8.0, img, emit=0.45, roof=((60, 90, 110), (150, 50, 46), (70, 110, 80), (200, 160, 60), (60, 90, 110), (150, 50, 46))[i])
 building('M_bookshop', MX, 1.0, 7.0, 8.5, 'facRN2', emit=0.45, roof=(150, 50, 46))
 # the bookshop window: real opening with a lit interior box behind it (poster on easel inside, payoff)
+# rvk3 stills r0: the block and the facade card were solid, so the window showed paint and the poster sat inside a wall. Cut a real opening + room.
+def _cut(n_, c_, d_):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=c_); k_ = bpy.context.object; k_.name = n_; k_.scale = d_; k_.hide_render = True; k_.hide_viewport = True; k_.display_type = 'WIRE'; return k_
+_cw = _cut('M_cut_win', (MX - 0.6, 1.0, 1.45), (2.42, 0.6, 1.72)); _ci = _cut('M_cut_room', (MX - 0.6, 2.25, 1.45), (3.4, 2.3, 2.9))
+for ob_ in (bpy.data.objects['M_bookshop_blk'], bpy.data.objects['M_bookshop_fac']):
+    for ct_ in ((_cw, _ci) if ob_.name.endswith('_blk') else (_cw,)):
+        md_ = ob_.modifiers.new('cut_' + ct_.name, 'BOOLEAN'); md_.operation = 'DIFFERENCE'; md_.solver = 'EXACT'; md_.object = ct_
+        try: md_.use_hole_tolerant = True
+        except Exception: pass
 SHOPWIN = frostwin('M_shopwin', (MX - 0.6, 0.93, 1.45), 2.4, 1.7, glow=0.0); SHOPWIN.hide_render = True
-box('M_shopint', (MX - 0.6, 2.2, 1.4), (3.2, 2.2, 2.8), flat('shopint', lin((240, 200, 150)), 0.9, emit=0.4), bv=0)['noink'] = 1
-for k in range(3): box(f'M_shopshelf{k}', (MX - 1.9 + k * 1.3, 3.05, 1.1), (1.0, 0.3, 2.2), flat('shelfwood', lin((120, 80, 50)), 0.6), bv=0.01)
+_SIM = flat('shopint', lin((240, 200, 150)), 0.9, emit=0.4)   # hollow lit room (was a solid box hiding the easel)
+for nm_, c_, d_ in (('back', (MX - 0.6, 3.35, 1.4), (3.4, 0.1, 2.9)), ('floor', (MX - 0.6, 2.25, -0.02), (3.4, 2.3, 0.04)), ('ceil', (MX - 0.6, 2.25, 2.88), (3.4, 2.3, 0.06)),
+                    ('sideL', (MX - 2.33, 2.25, 1.4), (0.06, 2.3, 2.9)), ('sideR', (MX + 1.13, 2.25, 1.4), (0.06, 2.3, 2.9))):
+    box('M_shopint_' + nm_, c_, d_, _SIM, bv=0)['noink'] = 1
+for k in range(3): box(f'M_shopshelf{k}', (MX - 1.75 + k * 1.25, 3.05, 1.1), (1.0, 0.3, 2.2), flat('shelfwood', lin((120, 80, 50)), 0.6), bv=0.01)
 EASELM = flat('easel', lin((120, 80, 46)), 0.7)
 for sx in (-1, 1): box(f'M_easel_leg{sx}', (MX - 0.4 + sx * 0.3, 1.75, 0.82), (0.05, 0.05, 1.64), EASELM, bv=0.005).rotation_euler = (math.radians(-8), math.radians(sx * 9), 0)
 box('M_easel_ledge', (MX - 0.4, 1.66, 0.6), (0.8, 0.1, 0.04), EASELM, bv=0.005)
@@ -410,7 +422,7 @@ gradsky('P_sky', (PX, 70, 20), 220, 50, [(0.5, (90, 60, 120)), (0.75, (40, 50, 1
 card('P_esja', (PX, -60, 5), 170, 22, 'esja_night', emit=0.6).rotation_euler = (0, 0, math.pi)
 T_P = DS.lamp_target(PLAMP[1], 'SHT_P')
 # ======================= boat at the market quay (W): the fisherman's boat moored beside the stall =======================
-ph('ship_pinnace', 'W_boat', (MX_ + 3.6, 4.4, -0.9), 90, 7.0, 'x')
+ph('ship_pinnace', 'W_boat', (MX_ + 3.6, 4.4, -0.9), 90, 7.5, 'y')
 # night key aliases (contact shadows + ink side for night outdoor shots read '<ROOM>_key')
 LAMPW[1].name = 'WN_key'; LAMPM[2].name = 'MN_key'; PLAMP[1].name = 'PN_key'
 DMOON = plight('DN_key', (DX - 6.0, -4.0, 6.0), 0.0, (0.6, 0.7, 1.0), 2.0, 'POINT', shadow=True)

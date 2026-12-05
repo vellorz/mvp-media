@@ -5,3 +5,4 @@
 - Rick references (owner Dec 5): arm roots move to the chest/neck on 3/4 and side-on bodies (T010); arms are one stroke with no elbow joint; whole body takes part in a gesture (head lean, leg bend); idle characters bounce slightly on their legs. Owner: this is NOT a rule set, the animator needs creative freedom per action; layered, offset, slightly random secondary motion, not one robotic arm swing.
 - Facial hair follows the mouth's face plane (angle and offset), 0-0.05 HH above the mouth (T010).
 - Measured files: RICK_HEAD_BODY_MEASURE.md, RICK_HEAD_TRACE.md, RICK_HEAD_TEMPLATE.md/.json, RICK_EXPRESSIONS_ARMS_HEAD_MEASURE.md, RICK_ARM_ROOT_FACIAL_HAIR_MEASURE.md (render-test/rvk3/).
+- Owner order Dec 5 2026 23:29Z: every future video copies Rick's characters as exactly as possible (S9 amended, see ADDENDUM_A-2026-12-05a_exact-rick-cast.md, rules 472-477). Renders must use the rebuilt cast (cast.py ca11e2c+); the Dec 4 rvk3b.blend carries the old cast.

@@ -28,6 +28,24 @@ BLUSH = (246, 150, 160, 150)
 # ------------------------------------------------------------------ library
 # name: (eyes, brows, mouth, extras)   counts = labelled occurrences in the 7 analysed Rick videos
 LIBRARY = {
+    # Dec 5 round 6 (owner 21:05Z "add more facial expressions from Rick"): traced from a scan of all 24 reference videos (1,309 faces, 327 clusters).
+    # Drawn fallbacks only; cast.head uses the trace in rick_face_traces.json. src = video_frame@3fps in the trace entry.
+    'angry_teeth':  ('lidstern', 'Langry', 'toothy', ''),   # #03
+    'beam_open':    ('lid', 'none', 'dsmile', ''),          # #22
+    'cheesy_grin':  ('happy', 'Lflat', 'toothy', ''),       # #12 (n=7 cluster across #12/#14/#25)
+    'wince_o':      ('happy', 'none', 'o', ''),        # #18 >< eyes, small open mouth, sweat drop
+    'eager':        ('dot', 'none', 'toothy', ''),          # #02
+    'innocent':     ('dot', 'none', 'smile', ''),           # #12
+    'oh':           ('dot', 'none', 'o', ''),               # #25
+    'ouch':         ('wink', 'Lflat', 'O', ''),             # #25
+    'panic_rings':  ('ring', 'Lworry', 'line', ''),    # #14
+    'queasy':       ('dot', 'none', 'wavy', ''),            # #21
+    'sad_tilt':     ('dot', 'Lworry', 'line', ''),          # #08
+    'shout_teeth':  ('lid', 'Lflat', 'laugh', ''),          # #25
+    'smug_laugh':   ('closed', 'none', 'toothy', ''),       # #16
+    'snarl':        ('lidstern', 'Langry', 'toothy', ''),   # #22
+    'starstruck':   ('dot', 'none', 'toothy', ''),          # #25 sparkle eyes
+    'terrified':    ('ring', 'Lup', 'toothy', ''),     # #25
     # calm / base
     'neutral':      ('dot', 'Lflat', 'line', ''),   # Dec 5: dot-eyed Rick faces show brows (#01 t6, #05 t6, #08 t18, #08 t38)            # 8, 5 videos
     'deadpan':      ('lid', 'none', 'line', ''),            # 61, 7 videos (Rick's most common face)

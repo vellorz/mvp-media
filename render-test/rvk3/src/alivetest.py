@@ -10,8 +10,8 @@ R=(-0.03,-0.46)
 for ch in (A,B):
     for sx in (1,-1): L.apose(ch,sx,0,*R)
 L.apose(A,-1,16,-0.27,0.33,dur=11,hand='open'); L.apose(A,-1,70,-0.25,0.30,dur=5,hand='open'); L.apose(A,-1,98,-0.36,0.02,dur=9,hand='open'); L.apose(A,-1,132,*R,dur=11)
-L.apose(A,1,96,0.12,-0.20,dur=10)    # other hand comes to the belly as he explains
-L.apose(B,1,40,0.16,-0.24,dur=12); L.apose(B,-1,44,0.14,-0.26,dur=12)   # listener folds hands in front
+L.apose(A,1,94,-0.13,-0.34,dur=8,hand='open'); L.apose(A,1,118,*R,dur=12)    # other hand opens outward with the point, then drops
+L.apose(B,1,40,-0.05,-0.21,dur=12)   # listener: hand to hip, other arm hangs and swings
 L.alive(A,talk=[(10,64),(78,140)],energy=1.0,seed=11+SEED)
 L.alive(B,listen=True,energy=0.9,seed=29+SEED)
 L.faces(A,[(0,'neutral'),(12,'smile'),(80,'happy')]); L.faces(B,[(0,'neutral'),(50,'skeptical'),(110,'smug')])

@@ -1023,7 +1023,7 @@ def _arm3_bake(ch):
         if 'n3' not in A: continue
         ap,he,be,hr=A['piv'],A['h3'],A['b3'],A['hr3']
         ks=sorted(A['keys3'],key=lambda k:k['f'])
-        if not ks or ks[0]['f']>a: ks=[dict(f=a,hx=-0.03,hz=-L0*0.99,dur=0,ov=0,hand='mitt',bend=0.0)]+ks
+        if not ks or ks[0]['f']>a: ks=[dict(f=a,hx=-0.02,hz=-L0*0.985,dur=0,ov=0,hand='mitt',bend=0.0)]+ks
         def hand_at(g):   # polar interpolation about the shoulder: the hand swings on an arc
             prev=ks[0]
             for k in ks[1:]:
@@ -1066,6 +1066,7 @@ def _arm3_bake(ch):
             lag=hist[max(0,len(hist)-2)]   # bend leads from where the hand was 1 frame ago (drag / follow-through)
             mx,mz=(rx+lag[0])/2*0.5+(rx+Hx)/2*0.5,(rz+lag[1])/2*0.5+(rz+Hz)/2*0.5
             h_=0.6*math.sqrt(max(0.0,(L0*L0-c*c)*3/8))+k.get('bend',0.0)*L0
+            if vz<-0.8*c: h_*=0.12   # owner 21:05Z: arms by the sides hang straight, no inward or outward elbow
             if vz>-0.8*c: h_=max(h_,0.08*L0)   # a raised/working arm always shows his soft C curve, never a ruler line
             spd=math.hypot(Hx-lag[0],Hz-lag[1]); h_+=min(0.025,spd*0.15)
             nx_,nz_=(-vz/c,vx/c) if c>1e-6 else (sx,0.0)
@@ -1149,9 +1150,29 @@ def alive(ch,talk=(),listen=False,energy=1.0,seed=None,mood='calm'):
                 o=ch['A'][-sx]; prev=[q for q in o['keys3'] if q['f']<=k['f']]
                 if not prev or any(abs(q['f']-k['f'])<12 for q in o['keys3']): continue
                 p=prev[-1]; lag=rng.randint(2,6)
-                o['keys3'].append(dict(f=k['f']+lag,hx=p['hx']+rng.uniform(-0.05,0.07),hz=p['hz']+rng.uniform(0.0,0.06)*energy,dur=rng.randint(6,11),ov=0.0,hand=p['hand'],bend=0.0))
+                o['keys3'].append(dict(f=k['f']+lag,hx=p['hx']-rng.uniform(0.02,0.08),hz=p['hz']+rng.uniform(0.01,0.07)*energy,dur=rng.randint(6,11),ov=0.0,hand=p['hand'],bend=0.0))
                 o['keys3'].append(dict(f=k['f']+lag+rng.randint(14,30),hx=p['hx'],hz=p['hz'],dur=rng.randint(8,14),ov=0.0,hand=p['hand'],bend=0.0))
+    # idle fidgets: a character left without an arm action for a while invents a small business of its own (hand to the hip,
+    # scratch the head, hands together, touch the chin, rub the belly, tug the collar), different size/timing/arm every time
+    if ch.get('arm3') and P_fidget(ch):
+        a_,b_=ch['rng']; FID={'hip':[(-0.04,-0.21)],'scratch':[(-0.07,0.40),(-0.05,0.44),(-0.08,0.40)],'flick':[(-0.16,-0.32),(-0.10,-0.40)],
+             'shrug1':[(-0.22,-0.20)],'swing':[(-0.10,-0.42),(0.02,-0.45),(-0.08,-0.43)],'adjust':[(-0.09,0.47)]}
+             # owner 21:06Z: nothing folded inward across the body when the character isn't doing anything with it
+        busy=sorted(set(k['f'] for sx in (-1,1) for k in ch['A'][sx]['keys3'] if k['f']>a_))
+        t=a_+rng.randint(20,50)
+        while t<b_-40:
+            if all(abs(t-q)>40 for q in busy) and rng.random()<0.65*energy:
+                sx=rng.choice((-1,1)); nm=rng.choice(list(FID)); seq=FID[nm]; A_=ch['A'][sx]
+                prev=[q for q in A_['keys3'] if q['f']<=t]; p=prev[-1] if prev else dict(hx=-0.02,hz=-0.46,hand='mitt')
+                f=t+rng.randint(7,12)
+                for hx,hz in seq:
+                    A_['keys3'].append(dict(f=f,hx=hx+rng.uniform(-0.03,0.03),hz=hz+rng.uniform(-0.03,0.03),dur=rng.randint(6,10),ov=0.0,hand='mitt',bend=0.0)); f+=rng.randint(4,8)
+                hold=rng.randint(15,45)
+                A_['keys3'].append(dict(f=f+hold,hx=p['hx'],hz=p['hz'],dur=rng.randint(8,13),ov=0.0,hand=p.get('hand','mitt'),bend=0.0))
+                busy.append(t); t=f+hold+rng.randint(30,70)
+            else: t+=rng.randint(15,35)
     return ch
+def P_fidget(ch): return ch['alive'].get('fidget',True)
 def alive_kick(ch,f,dip=0.0,lean=0.0,nod=0.0):
     """hand-placed beat: dip (m, + down), lean (deg, + toward screen right), nod (deg head tilt)"""
     ch.setdefault('alive',dict(talk=[],listen=False,energy=1.0,seed=hash(ch['inst'])&0xffff,mood='calm',kicks=[]))['kicks'].append((f,dip,lean,nod))
@@ -1230,6 +1251,28 @@ def _alive_bake(ch):
             z0,s0=B0[o]; s=s0*(1-dip/Hb); o.scale.z=s; o.keyframe_insert('scale',frame=g); o.location.z=bot+(z0-bot)*(1-dip/Hb); o.keyframe_insert('location',frame=g)
         hp.delta_location=(0,0,-(hd-dip)); hp.keyframe_insert('delta_location',frame=g)
         hp.delta_rotation_euler=(0,math.radians(tilt),0); hp.keyframe_insert('delta_rotation_euler',frame=g)
+    if ch.get('arm3'):   # owner 21:05Z: no inactivity: a hanging arm swings like a pendulum from the body's lean and bounce,
+        # each arm its own length/lag/damping, plus its own slow drift; arms that are doing something keep their pose
+        sc_=bpy.context.scene; L0=ch['arm3_L0']
+        for sx in (-1,1):
+            A_=ch['A'][sx]; he,be,ap=A_['h3'],A_['b3'],A_['piv']
+            def fcs(o): return {fc.array_index:fc for fc in o.animation_data.action.fcurves if fc.data_path=='location'}
+            FH,FB=fcs(he),fcs(be)
+            w=rng.uniform(0.16,0.26); z=rng.uniform(0.12,0.25); x=0.0; v=0.0; prevlean=0.0
+            ph2=rng.uniform(0,6.28); fq2=rng.uniform(0.04,0.07)
+            for g in range(a,b+1):
+                sw=math.radians(sway.animation_data.action.fcurves[1].evaluate(g)*180/math.pi) if False else 0.0
+                lean=next(fc for fc in sway.animation_data.action.fcurves if fc.data_path=='rotation_euler' and fc.array_index==1).evaluate(g)
+                dipv=next(fc for fc in up.animation_data.action.fcurves if fc.data_path=='location' and fc.array_index==2).evaluate(g)
+                v+=-(lean-prevlean)*L0*1.2*w+(dipv*0.0)   # body tips one way -> the hanging hand lags the other way
+                v+=-w*w*x-2*z*w*v; x+=v; prevlean=lean
+                hz=FH[2].evaluate(g); azp=ap.location.z
+                hang=max(0.0,min(1.0,((azp-hz)/L0-0.70)/0.2))   # 1 when the hand hangs by the hip, 0 when it is up doing something
+                if hang<=0: continue
+                off=hang*(x+0.006*E*math.sin(g*fq2+ph2))
+                for F,frac in ((FH,1.0),(FB,0.5)):
+                    for kp in F[0].keyframe_points:
+                        if abs(kp.co.x-g)<0.01: kp.co.y+=off*frac; break
     for o in [up,sway,hp]+bodies:
         if o.animation_data and o.animation_data.action:
             for fc in o.animation_data.action.fcurves:

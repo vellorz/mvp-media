@@ -13,7 +13,7 @@ for i,k in enumerate(kinds):
     for sx in (1,-1):
         L.apose(ch,sx,0,*P['hang']); f=rng.randint(6,20)
         while f<END-5:
-            n=rng.choice(list(P)); hx,hz=P[n]; hx+=rng.uniform(-0.05,0.05); hz+=rng.uniform(-0.05,0.05)
+            n=rng.choice(list(P)); kq=ch['arm3_L0']/L.ARM3_L0; hx,hz=P[n]; hx=(hx+rng.uniform(-0.05,0.05))*kq; hz=(hz+rng.uniform(-0.05,0.05))*kq
             L.apose(ch,sx,f,hx,hz,hand='open' if n in('wave','point','out') else 'mitt'); f+=rng.randint(10,30)
     L.alive(ch,talk=[(20,200)] if i%2 else (),listen=bool(i%2==0),energy=1.0,seed=SEED*7+i)
     L.finish(ch)

@@ -1124,3 +1124,120 @@ def finish(ch,blink_every=34):
     ch=_finish_pre_arm3(ch,blink_every)
     if ch.get('arm3'): _arm3_vis(ch)
     return ch
+
+# ==== ALIVE (owner Dec 5 18:14Z: "limb movement asynchronous across his whole body ... the listener bounces on his feet ...
+# not bounded by a rule ... full creative freedom ... supposed to be natural"; 18:15Z: no re-measuring, the bounce was one invented
+# moment among thousands). So this is NOT a lookup of Rick moves. It is a small physics + intent layer that INVENTS the secondary
+# motion of every character in every shot from what that character is doing at that moment:
+#  - each body part (legs/knees, torso lean, head height, head tilt, the free arm) is its own spring with its own stiffness and
+#    damping, drawn per character from a seed, so parts arrive at different times and overshoot differently (asynchronous);
+#  - intent drives it: a gesture kicks the body (anticipation dip, lift, lean toward the side used, head catching up late, the
+#    other arm shifting), speech throws beats at irregular word-like intervals, listening/idle produces wandering weight shifts,
+#    bounces, nods and settles at random moments; energy scales all of it;
+#  - nothing repeats: event timings and sizes are random per character/shot, noise channels have unrelated frequencies.
+# A builder can still add a hand-placed beat for a specific joke (alive_kick).
+import random as _rnd
+def alive(ch,talk=(),listen=False,energy=1.0,seed=None,mood='calm'):
+    ch['alive']=dict(talk=list(talk),listen=listen,energy=energy,seed=seed if seed is not None else hash(ch['inst'])&0xffff,mood=mood,kicks=[])
+    rng=_rnd.Random(ch['alive']['seed'])
+    # the free arm answers a gesture of the other arm a few frames later (small shift, its own size), never mirrored
+    if ch.get('arm3'):
+        for sx in (-1,1):
+            for k in list(ch['A'][sx]['keys3']):
+                d_=math.hypot(k['hx'],k['hz']+0.46)
+                if d_<0.15 or k['f']<=ch['rng'][0]+1: continue
+                o=ch['A'][-sx]; prev=[q for q in o['keys3'] if q['f']<=k['f']]
+                if not prev or any(abs(q['f']-k['f'])<12 for q in o['keys3']): continue
+                p=prev[-1]; lag=rng.randint(2,6)
+                o['keys3'].append(dict(f=k['f']+lag,hx=p['hx']+rng.uniform(-0.05,0.07),hz=p['hz']+rng.uniform(0.0,0.06)*energy,dur=rng.randint(6,11),ov=0.0,hand=p['hand'],bend=0.0))
+                o['keys3'].append(dict(f=k['f']+lag+rng.randint(14,30),hx=p['hx'],hz=p['hz'],dur=rng.randint(8,14),ov=0.0,hand=p['hand'],bend=0.0))
+    return ch
+def alive_kick(ch,f,dip=0.0,lean=0.0,nod=0.0):
+    """hand-placed beat: dip (m, + down), lean (deg, + toward screen right), nod (deg head tilt)"""
+    ch.setdefault('alive',dict(talk=[],listen=False,energy=1.0,seed=hash(ch['inst'])&0xffff,mood='calm',kicks=[]))['kicks'].append((f,dip,lean,nod))
+def _alive_rig(ch):
+    root=ch['root']; C=chr_coll(ch['shot']); inst=ch['inst']
+    sway=empty(f'{inst}_sway',(0,0,0),root,coll=C); up=empty(f'{inst}_upper',(0,0,0),sway,coll=C)
+    bodies=set(ch['bodies'].values())
+    for o in list(root.children):
+        if o in (sway,ch['shadow']): continue
+        mw=o.matrix_local.copy()
+        if o in bodies: o.parent=sway
+        else: o.parent=up
+        o.matrix_parent_inverse.identity(); o.matrix_local=mw
+    ch['sway'],ch['upper']=sway,up
+def _alive_bake(ch):
+    P=ch['alive']; a,b=ch['rng']; E=P['energy']; rng=_rnd.Random(P['seed'])
+    _alive_rig(ch); sway,up,hp=ch['sway'],ch['upper'],ch['hp']
+    HW=0.43
+    # per-character spring personalities (stiffness rad/frame, damping ratio): legs firm, head loose and late
+    S={'dip':(rng.uniform(0.30,0.42),rng.uniform(0.35,0.55)),'lean':(rng.uniform(0.18,0.28),rng.uniform(0.45,0.7)),
+       'head':(rng.uniform(0.16,0.24),rng.uniform(0.3,0.5)),'tilt':(rng.uniform(0.14,0.22),rng.uniform(0.35,0.6))}
+    imp={k:[0.0]*(b-a+12) for k in ('dip','lean','tilt')}
+    def add(ch_,f,v):
+        i=f-a
+        if ch_ in ('lean','tilt'): v*=1.8
+        if ch_=='dip': v*=7.0   # degrees of swing per kick -> velocity kick (amplitude ~ v / stiffness)
+        if 0<=i<len(imp[ch_]): imp[ch_][i]+=v
+    # gestures -> anticipation dip, lift, lean toward the working side, head tilt that arrives late
+    if ch.get('arm3'):
+        for sx in (-1,1):
+            for k in ch['A'][sx]['keys3']:
+                d_=math.hypot(k['hx'],k['hz']+0.46)
+                if d_<0.12: continue
+                dur=k['dur'] or 9; f0=k['f']-dur; s_=min(1.0,d_/0.6)*E*rng.uniform(0.7,1.3)
+                add('dip',f0-rng.randint(2,4),0.020*HW*10*s_*rng.uniform(0.6,1.0))   # sink into the knees before the move
+                add('dip',f0+rng.randint(1,3),-0.028*HW*10*s_)                       # lift with it
+                add('lean',f0+rng.randint(0,3),sx*rng.uniform(1.0,2.6)*s_)
+                add('tilt',f0+rng.randint(2,6),sx*rng.uniform(2.0,5.0)*s_*(1 if k['hz']>-0.1 else -0.6))
+    # speech: irregular word-like beats (bounce in the knees + small nods), never on a grid
+    for t0,t1 in P['talk']:
+        f=t0+rng.randint(0,4)
+        while f<t1:
+            s_=E*rng.uniform(0.4,1.1)
+            add('dip',f,0.012*HW*10*s_); add('tilt',f+rng.randint(1,3),rng.choice((-1,1))*rng.uniform(1.0,3.5)*s_)
+            if rng.random()<0.25: add('lean',f,rng.uniform(-1.2,1.2)*s_)
+            f+=rng.randint(5,13)
+    # listening / idle: wandering weight shifts, little bounces and nods at random moments
+    f=a+rng.randint(6,20)
+    while f<b:
+        kind=rng.random(); s_=E*(1.8 if P['listen'] else 0.8)
+        if kind<0.4: add('dip',f,rng.uniform(0.004,0.012)*HW*10*s_)                       # small bounce on the feet
+        elif kind<0.7: add('lean',f,rng.uniform(-1.6,1.6)*s_)                               # weight shift
+        else: add('tilt',f,rng.uniform(-3.0,3.0)*s_)                                        # nod / tilt
+        f+=rng.randint(10,36) if P['listen'] else rng.randint(16,48)
+    for fk,dip,lean,nod in P['kicks']: add('dip',fk,dip*10); add('lean',fk,lean); add('tilt',fk,nod)
+    # continuous breath / sway noise, unrelated frequencies per channel
+    ph=[rng.uniform(0,6.28) for _ in range(6)]; fq=[rng.uniform(0.07,0.11),rng.uniform(0.031,0.05),rng.uniform(0.05,0.08),rng.uniform(0.023,0.04)]
+    st={k:[0.0,0.0] for k in S}
+    bodies=list(ch['bodies'].values()); B0={o:(o.location.z,o.scale.z) for o in bodies}
+    Hb=1.1*BSY[CI[ch['kind']]['body']]*HR; bot=-0.04+FOOT_LIFT
+    for i,g in enumerate(range(a,b+1)):
+        for k_,(w,z) in S.items():
+            src={'dip':'dip','lean':'lean','head':'dip','tilt':'tilt'}[k_]
+            x,v=st[k_]
+            v+=imp[src][i]*(w if k_!='head' else w*0.8)   # impulses are velocity kicks; the head gets the body's kick, later and looser
+            if k_=='head': v+=(st['dip'][0]-x)*w*w*0.6
+            v+=-w*w*x-2*z*w*v; x+=v; st[k_]=[x,v]
+        n_dip=0.0035*E*math.sin(g*fq[0]+ph[0])*(1.4 if P['listen'] else 1.0)
+        n_lean=0.6*E*math.sin(g*fq[1]+ph[1])+0.3*E*math.sin(g*fq[3]+ph[3])
+        n_tilt=1.2*E*math.sin(g*fq[2]+ph[2])
+        dip=max(-0.03,min(0.045,st['dip'][0]/10+n_dip))
+        lean=max(-4,min(4,st['lean'][0]+n_lean)); tilt=max(-9,min(9,st['tilt'][0]+n_tilt))
+        hd=max(-0.03,min(0.045,st['head'][0]/10))
+        kloc(up,g,(0,0,-dip)); krot(sway,g,(0,math.radians(lean),0))
+        for o in bodies:   # knees take the dip: the body card squashes about the feet, feet stay planted
+            z0,s0=B0[o]; s=s0*(1-dip/Hb); o.scale.z=s; o.keyframe_insert('scale',frame=g); o.location.z=bot+(z0-bot)*(1-dip/Hb); o.keyframe_insert('location',frame=g)
+        hp.delta_location=(0,0,-(hd-dip)); hp.keyframe_insert('delta_location',frame=g)
+        hp.delta_rotation_euler=(0,math.radians(tilt),0); hp.keyframe_insert('delta_rotation_euler',frame=g)
+    for o in [up,sway,hp]+bodies:
+        if o.animation_data and o.animation_data.action:
+            for fc in o.animation_data.action.fcurves:
+                if fc.data_path in (('delta_location','delta_rotation_euler') if o is hp else ('location','rotation_euler','scale')):
+                    for kp in fc.keyframe_points: kp.interpolation='CONSTANT'
+_finish_pre_alive=finish
+def finish(ch,blink_every=34):
+    if ch.get('alive') and ch.get('arm3'): pass
+    ch=_finish_pre_alive(ch,blink_every)
+    if ch.get('alive'): _alive_bake(ch)
+    return ch

@@ -38,7 +38,7 @@ echo %date% %time% ENCODE_END >> %LOG%
 set O=%W%\wt\render-test\rvk3\prev
 if not exist %O% mkdir %O%
 copy /y %W%\clips_p\*.mp4 %O%\ >> %LOG% 2>&1
-copy /y %W%\render_p.log %O%\ >> %LOG% 2>&1
+powershell -NoProfile -Command "Get-Content %W%\render_p.log -Tail 300 | Set-Content %O%\render_p_tail.log" >> %LOG% 2>&1
 echo %date% %time% GPU released >> %LOG%
 rem frames are encoded and copied: delete them (D: 200 GB rule)
 rmdir /s /q %W%\frames_p

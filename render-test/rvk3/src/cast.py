@@ -183,7 +183,7 @@ def head(name,fk):
         _mp=_classify(_tr)[2]
         if _mp: _mdy=int(min(q[1] for p in _mp for q in p['pts'])-(MOUTHCY+FEATDY-20))
     im,d=new(1024,1024); hair=tuple(c.get('hair',(60,40,30)))+(255,)
-    hs=c.get('hairstyle','short')
+    hs=c.get('hairstyle','short') if not c.get('rick') else 'none'   # Rick characters bring their own traced hair
     HD=c.get('hairdo'); TD=X.turn_dx(c,ex); PT,PB=X.pads(c); PB=PB+FHDY if PB else PB   # library round 3: PT/PB = extra texture rows for tall hats, hair and beards
     #   # library round 2: Rick hairstyles; TD = face slide toward the turned side
     if HD: hs='_hairdo'; X.hairdo_back(d,HD,hair,K)
@@ -298,6 +298,25 @@ def head(name,fk):
     FL=X.fhair_layer(c['fhair'],c.get('fhaircol',c.get('hair',(60,40,30))),K,dx=TD,top=PT,bottom=PB) if c.get('fhair') else None
     if FL is not None and c['fhair'] not in ('stubbledots','whitebeard','fullbeard'): _s=Image.new('RGBA',FL.size,(0,0,0,0)); _s.alpha_composite(FL.crop((0,0,FL.size[0],FL.size[1]-FHDY-_mdy)),(0,FHDY+_mdy)); FL=_s
     TILT=X.head_tilt(c,ex)
+    RC_=X.rick_char(c)
+    if RC_ is not None:   # Dec 5 owner 21:09Z: Rick's own hat/hair/facial hair, traced from his frame (rick_char_traces.json)
+        out=Image.new('RGBA',(1024,PT+1024+PB),(0,0,0,0)); out.alpha_composite(im,(0,PT)); od=ImageDraw.Draw(out)
+        for L_ in ('fh','top'):
+            for p_ in RC_.get(L_,[]): od.polygon([(q[0]+(TD if L_=='fh' else TD//2),q[1]+PT) for q in p_['pts']],fill=K if p_['fill']=='K' else tuple(p_['fill'])+(255,))
+        _OF=X.rick_outfit(c); _G=(_OF or {}).get('glasses')
+        for p_ in (_OF or {}).get('top',[]):   # hand-traced hat/hair pieces (our 1024 head space) where the auto trace fails
+            P_=[(q[0]+TD//2,q[1]+PT) for q in p_['poly']]; od.polygon(P_,fill=tuple(p_['fill'])+(255,))
+            if p_.get('ink',12): od.line(P_+P_[:1],fill=K,width=p_.get('ink',12),joint='curve')
+        if _G:   # Rick's glasses, hand-traced on the grid (ring centres/radii in our 1024 head space)
+            w_=_G.get('w',13)
+            for k_ in ('l','r'):
+                x_,y_,r_=_G[k_]; x_+=TD; y_+=PT
+                if _G.get('shape')=='rect': od.rounded_rectangle([x_-r_*1.15,y_-r_*0.8,x_+r_*1.15,y_+r_*0.8],int(r_*0.25),outline=K,width=w_)
+                else: od.ellipse([x_-r_,y_-r_,x_+r_,y_+r_],outline=K,width=w_)
+            (xl,yl,rl),(xr,yr,rr)=_G['l'],_G['r']
+            od.line([(xl+rl*(1.15 if _G.get('shape')=='rect' else 1)+TD,yl+PT),(xr-rr*(1.15 if _G.get('shape')=='rect' else 1)+TD,yr+PT)],fill=K,width=w_)
+        if TILT: out=out.rotate(TILT,resample=Image.BICUBIC,center=(512,PT+540))
+        return out
     if not (PT or PB or HL or HAT or TILT): return im
     # library round 3: final texture is 1024 x (PT+1024+PB); lib.char() sizes the face card to match (head stays in place)
     out=Image.new('RGBA',(1024,PT+1024+PB),(0,0,0,0)); out.alpha_composite(im,(0,PT))
@@ -542,6 +561,28 @@ def body(name,stride=0):
         folds(3)
     # clip detail to the garment, paste
     clip=Image.new('RGBA',(W,H),(0,0,0,0)); clip.paste(det,(0,0),Image.composite(det.split()[3],Image.new('L',(W,H),0),gm))
+    RC_=X.rick_char(c)
+    if RC_ is not None and (RC_.get('torso') or X.rick_outfit(c)):   # Dec 5 owner 21:09Z: Rick's own outfit, traced from his frame, fitted to the torso card
+        xs_=[p[0] for p in pts]; ys_=[p[1] for p in pts]; gx0,gx1,gy0,gy1=min(xs_),max(xs_),min(ys_),max(ys_)
+        tl=Image.new('RGBA',(W,H),(0,0,0,0)); td=ImageDraw.Draw(tl)
+        _OF=X.rick_outfit(c)
+        if _OF is not None:   # hand-traced from Rick's frame on a 50 px grid (u,v = 0..1 across his torso box)
+            M_=lambda q:(s(gx0+q[0]*(gx1-gx0)),s(gy0+(0.07+0.93*q[1])*(gy1-gy0)))   # v=0 is Rick's collar line, just under our capsule top
+            for e_ in _OF.get('details',[]):
+                if 'poly' in e_: P_=[M_(q) for q in e_['poly']]; td.polygon(P_,fill=tuple(e_['fill'])+(255,)); td.line(P_+P_[:1],fill=K,width=s(e_.get('ink',7)),joint='curve')
+                if 'line' in e_:
+                    P_=[M_(q) for q in e_['line']]; w_=e_.get('w',0.02)*(gx1-gx0)
+                    if e_.get('ink',True): td.line(P_,fill=K,width=s(w_+10),joint='curve')
+                    td.line(P_,fill=tuple(e_['col'])+(255,),width=s(w_),joint='curve')
+                if 'dot' in e_:
+                    (u_,v_),r_=e_['dot'],e_['r']*(gx1-gx0); x_,y_=M_((u_,v_)); td.ellipse([x_-s(r_),y_-s(r_),x_+s(r_),y_+s(r_)],fill=tuple(e_['fill'])+(255,),outline=K,width=s(e_.get('ink',6)))
+            RC_=dict(RC_,torso=[])
+        _base=next((p_['fill'] for p_ in RC_['torso'] if p_['fill']!='K'),None)
+        _det=[p_ for p_ in RC_['torso'] if p_['fill']!='K' and max(abs(a-b) for a,b in zip(p_['fill'],_base))>=RC_.get('basetol',50)]
+        for p_ in _det:   # Rick's outfit details (bowtie, tie, buttons, lapels, lanyard...) in his colours, with his ink edge
+            P_=[(s(gx0+q[0]*(gx1-gx0)),s(gy0+q[1]*(gy1-gy0))) for q in p_['pts']]
+            td.polygon(P_,fill=tuple(p_['fill'])+(255,)); td.line(P_+P_[:1],fill=K,width=s(6),joint='curve')
+        clip=Image.new('RGBA',(W,H),(0,0,0,0)); clip.paste(tl,(0,0),Image.composite(tl.split()[3],Image.new('L',(W,H),0),gm))
     im.alpha_composite(clip); im=_shade411(im,gm,c,y0,w0,w1,y1); d=ImageDraw.Draw(im)   # ldn rule 411(a,b)
     if cue=='pilgrim':   # cc: plain white falling collar over the shoulders
         cw_=min(215,w0-45)   # r4 (castcheck shoulder join, Detroit b54a72c): the collar stays inside the torso outline so the arm grows out of the side

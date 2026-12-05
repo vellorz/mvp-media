@@ -492,8 +492,27 @@ HEADROOM = {'tophat3d': 256, 'cowboy3d': 256, 'bowler3d': 128}
 HAIRROOM = {'spiky': 128, 'cowlick': 160, 'curly': 64}
 FOOTROOM = {'goatee': 128, 'king': 128, 'fullbeard': 160}
 
+RICKCH = None
+def rick_char(c):
+    """Dec 5 owner 21:09Z 'replace our characters entirely with his characters': traced Rick character (hat/hair 'top', facial hair 'fh', 'torso')"""
+    global RICKCH
+    if not c.get('rick'): return None
+    if RICKCH is None:
+        import json as _j; RICKCH = _j.load(open('/root/cc/src/rick_char_traces.json'))
+    return RICKCH.get(c['rick'])
+RICKOF = None
+def rick_outfit(c):
+    global RICKOF
+    if not c.get('rick'): return None
+    if RICKOF is None:
+        import json as _j; RICKOF = _j.load(open('/root/cc/src/rick_outfits.json'))
+    return RICKOF.get(c['rick'])
 def pads(c):
     """(top, bottom) extra texture pixels a character's head needs; (0, 0) for everyone else (renders in flight are unchanged)"""
+    rc = rick_char(c)
+    if rc is not None:
+        ys = [q[1] for p in rc.get('top', []) + rc.get('fh', []) for q in p['pts']] + [q[1] for p in (rick_outfit(c) or {}).get('top', []) for q in p['poly']] or [0]
+        return int(max(0, -min(ys) + 30)), int(max(0, max(ys) - 1024 + 30))
     top = HEADROOM.get(c.get('hat3d'), 0) if c.get('hat3d') else HAIRROOM.get(c.get('hairdo'), 0)
     return int(top), int(FOOTROOM.get(c.get('fhair'), 0))
 

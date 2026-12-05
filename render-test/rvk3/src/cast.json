@@ -24,9 +24,9 @@
   ],
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -62,9 +62,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -85,7 +85,8 @@
   "turn": -0.35,
   "props": [
    "quill",
-   "songbook"
+   "songbook",
+   "books"
   ],
   "hair": [
    70,
@@ -106,9 +107,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -124,11 +125,12 @@
    44
   ],
   "cue": "sweater",
-  "body": "tall",
+  "body": "round",
   "mouth_side": -1,
   "turn": -0.4,
   "props": [
-   "songbook"
+   "songbook",
+   "readbook"
   ],
   "hair": [
    160,
@@ -171,9 +173,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -189,12 +191,13 @@
    44
   ],
   "cue": "apron",
-  "body": "tall",
+  "body": "round",
   "mouth_side": 1,
   "turn": 0.4,
   "props": [
    "bag",
-   "will"
+   "will",
+   "paperream"
   ],
   "hair": [
    120,
@@ -240,9 +243,9 @@
   ],
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -295,9 +298,9 @@
   ],
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -313,7 +316,7 @@
    40
   ],
   "cue": "vest",
-  "body": "tall",
+  "body": "short",
   "mouth_side": 1,
   "turn": 0.4,
   "props": [
@@ -363,9 +366,9 @@
   ],
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -422,9 +425,9 @@
   ],
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -462,9 +465,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -480,12 +483,13 @@
    40
   ],
   "cue": "bowtie",
-  "body": "tall",
+  "body": "round",
   "mouth_side": -1,
   "turn": -0.4,
   "props": [
    "will",
-   "songbook"
+   "songbook",
+   "paperream"
   ],
   "hair": [
    90,
@@ -532,9 +536,9 @@
   ],
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -550,7 +554,7 @@
    60
   ],
   "cue": "sweater",
-  "body": "tall",
+  "body": "short",
   "mouth_side": -1,
   "turn": -0.4,
   "props": [
@@ -571,9 +575,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -589,11 +593,12 @@
    70
   ],
   "cue": "scarf",
-  "body": "tall",
+  "body": "kid",
   "mouth_side": 1,
   "turn": 0.35,
   "props": [
-   "songbook"
+   "songbook",
+   "readbook"
   ],
   "hair": [
    230,
@@ -620,9 +625,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -642,7 +647,8 @@
   "mouth_side": -1,
   "turn": -0.4,
   "props": [
-   "songbook"
+   "songbook",
+   "readbook"
   ],
   "hair": [
    110,
@@ -669,9 +675,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -691,7 +697,9 @@
   "mouth_side": 1,
   "turn": 0.4,
   "props": [
-   "songbook"
+   "songbook",
+   "readbook",
+   "pen"
   ],
   "hair": [
    200,
@@ -724,9 +732,9 @@
   ],
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -760,9 +768,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -778,7 +786,7 @@
    56
   ],
   "cue": "sweater",
-  "body": "tall",
+  "body": "round",
   "mouth_side": 1,
   "turn": 0.4,
   "props": [
@@ -798,9 +806,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -816,7 +824,7 @@
    52
   ],
   "cue": "blazer",
-  "body": "tall",
+  "body": "short",
   "mouth_side": -1,
   "turn": -0.4,
   "props": [
@@ -849,9 +857,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -867,11 +875,12 @@
    50
   ],
   "cue": "pearls",
-  "body": "tall",
+  "body": "round",
   "mouth_side": 1,
   "turn": 0.35,
   "props": [
-   "songbook"
+   "songbook",
+   "readbook"
   ],
   "hair": [
    206,
@@ -891,9 +900,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -963,9 +972,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -981,11 +990,12 @@
    60
   ],
   "cue": "scarf",
-  "body": "tall",
+  "body": "kid",
   "mouth_side": -1,
   "turn": -0.35,
   "props": [
-   "songbook"
+   "songbook",
+   "readbook"
   ],
   "hair": [
    60,
@@ -1006,9 +1016,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -1043,9 +1053,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -1061,11 +1071,12 @@
    70
   ],
   "cue": "scarf",
-  "body": "tall",
+  "body": "kid",
   "mouth_side": 1,
   "turn": 0.35,
   "props": [
-   "songbook"
+   "songbook",
+   "readbook"
   ],
   "hair": [
    190,
@@ -1086,9 +1097,9 @@
   "library": "all",
   "feat_scale": "rick",
   "skin": [
-   255,
-   214,
-   178
+   251,
+   244,
+   241
   ],
   "turns": "all",
   "poses": "all",
@@ -1104,11 +1115,12 @@
    70
   ],
   "cue": "scarf",
-  "body": "tall",
+  "body": "kid",
   "mouth_side": -1,
   "turn": -0.35,
   "props": [
-   "songbook"
+   "songbook",
+   "readbook"
   ],
   "hair": [
    90,

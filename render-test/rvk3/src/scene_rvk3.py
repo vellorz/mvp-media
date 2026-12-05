@@ -10,22 +10,22 @@ from mathutils import Vector
 import lib as L
 from lib import combo, box, cyl, sph, plane, flat, surf, card_mat, lin, vis, kloc, krot, kscale, empty, cam, char, face, faces, arm, bob, finish, lipsync, turn, look
 import dshadow as DS
-END = 1720
+END = 1786   # v2 (owner Dec 5, rule 546): payoff 4 s+ (1666-1786)
 sc = L.init(END); R = random.Random(7)
 WORDS = json.load(open('/root/cc/vo/vo_final.words.json'))   # [[word, start, end], ...] on the trimmed take D
 WT = [(w[0], w[1], w[2]) for w in WORDS]
 def wf(i): return int(round((WORDS[i][1] + 0.1) * 30))
 # shot table: overlaps are dissolves (10 f, both sides moving), touching ranges are hard cuts
-_ST = [('S01', 0), ('S02', 58), ('S03', 126), ('S04', 182), ('S05', 232), ('S06', 311), ('S07', 370), ('S08', 495), ('S09', 540), ('S10', 646), ('S11', 690), ('S12', 771),
-       ('S13', 835), ('S14', 898), ('S15', 948), ('S16', 1009), ('S17', 1067), ('S18', 1118), ('S19', 1171), ('S20', 1261), ('S21', 1340), ('S22', 1415), ('S23', 1448),
-       ('S24', 1507), ('S25', 1555), ('S26', 1600), ('S27', 1666)]   # rule 532 (owner Dec 4): 27 distinct scenes, mean 2.1 s
+_ST = [('S01', 0), ('S02', 58), ('S03', 126), ('S04', 182), ('S06', 311), ('S07', 370), ('S08', 495), ('S09', 540), ('S10', 646), ('S11', 690), ('S12', 771),
+       ('S14', 898), ('S15', 948), ('S16', 1009), ('S17', 1067), ('S19', 1171), ('S20', 1261), ('S21', 1340), ('S23', 1448),
+       ('S24', 1507), ('S25', 1555), ('S26', 1600), ('S27', 1666)]   # v2 (owner Dec 5, rule 533): 23 scenes; a cut only where the narration adds new action (S05/S13/S18/S22 merged into the scene before)
 SH = {n_: (f_, (_ST[i_ + 1][1] + 6) if i_ + 1 < len(_ST) else END) for i_, (n_, f_) in enumerate(_ST)}   # each shot runs 6 f past the next start: the cut sits inside the join device
-ROOM8 = {'S03': 'Y', 'S09': 'G', 'S10': 'G', 'S12': 'N', 'S13': 'K', 'S14': 'DN', 'S15': 'N', 'S16': 'A', 'S18': 'F', 'S19': 'A', 'S20': 'WN', 'S21': 'O', 'S22': 'WN',
+ROOM8 = {'S03': 'Y', 'S09': 'G', 'S10': 'G', 'S12': 'N', 'S14': 'DN', 'S15': 'N', 'S16': 'A', 'S19': 'A', 'S20': 'WN', 'S21': 'O',
          'S23': 'G', 'S24': 'H', 'S25': 'MN', 'S26': 'PN', 'S27': 'MN'}
-OUT8 = ('S01', 'S02', 'S04', 'S05', 'S06', 'S07', 'S08', 'S11', 'S17')   # sunlit outdoor shots; night outdoor shots key on lamps like rooms
+OUT8 = ('S01', 'S02', 'S04', 'S06', 'S07', 'S08', 'S11', 'S17')   # sunlit outdoor shots; night outdoor shots key on lamps like rooms
 sc['shots'] = json.dumps(SH)
 LENS = {n_: 30 for n_ in SH}
-LENS.update({'S01': 26, 'S04': 26, 'S08': 40, 'S10': 55, 'S14': 26, 'S19': 36, 'S22': 28, 'S25': 26, 'S26': 26, 'S27': 34})
+LENS.update({'S01': 26, 'S04': 26, 'S08': 40, 'S10': 55, 'S14': 26, 'S19': 36, 'S25': 26, 'S26': 26, 'S27': 34})
 for n in SH: cam(n, LENS[n], 8.0)
 def S(n): return SH[n]
 def C(n): return L.chr_coll(n)
@@ -124,7 +124,7 @@ SPEED = {'st': 0.096 / 10, 'nm': 0.140 / 8, 'br': 0.186 / 6, 'jog': 0.06, 'sprin
 def walk_move(ch, f, name, side, face_, dirv=None):
     WALKS.append((ch, f, name, side, face_)); combo(ch, f, name, side=side, face=face_)
     st = L.MO.COMBOS[name].get('walk_style', name); ev = [e for e in L.MO.COMBOS[name]['events'] if e['ch'] == 'legs']; a, b = f + ev[0]['at'], f + ev[-1]['at']
-    r = ch['root']; p0 = tuple(r.location); d = SPEED.get(st, 0.03) * (b - a) * L.HR   # rule 412 tall legs: stride travel x HR (London note) or the feet skate
+    r = ch['root']; p0 = tuple(r.location); d = SPEED.get(st, 0.03) * (b - a) * L.HR * L.BSY[L.CI[ch['kind']]['body']] / 1.075   # rvk Dec 5: kid build strides shorter   # rule 412 tall legs: stride travel x HR (London note) or the feet skate
     p1 = (p0[0] + dirv[0] * d, p0[1] + dirv[1] * d, p0[2]) if dirv else (p0[0] + side * d, p0[1], p0[2])
     kloc(r, a, p0); kloc(r, b, p1)
     for fc in r.animation_data.action.fcurves:
@@ -137,9 +137,40 @@ def walk_far(ch, f0, f1, name, side, face_, dirv=None):
     while f < f1 - 4:   # bcn F12 / rule 373: loop while f < shot end (no root slide after the last cycle)
         f = walk_move(ch, f, name, side, face_, dirv) + 1
     return f
+def seat(ch, seat_z=0.5, f_sit=None):
+    """v2 (owner Dec 5, rule 535): seated pose. A second body card (<kind>_bodysit: knees + short shins, cast.bodysit drop 258 rows = 0.277 m)
+    replaces the standing card from f_sit (or from the start); the root drops so the hem rests on the cushion (over 6 f when f_sit is given: the
+    standing legs sink behind the floor/sofa while the bodies swap). Seated characters take no lib.combo moves (the split torso/legs rig would
+    bring the standing legs back): faces + direct arm keys only."""
+    r = ch['root']; b0 = bpy.data.objects[r.name + '_body']
+    sb = b0.copy(); sb.data = b0.data.copy(); sb.name = r.name + '_bodysit'
+    for c_ in b0.users_collection: c_.objects.link(sb)
+    sb.parent = r; sb.location = b0.location; sb.data.materials.clear(); sb.data.materials.append(card_mat(ch['kind'] + '_bodysit', ch['kind'] + '_bodysit'))
+    dz = (0.747 - (seat_z + 0.03)) * r.scale[2]; z0 = r.location.z
+    rng = ch['rng']
+    if f_sit is None:
+        ch['sitvis'] = (b0, [(-10, -5)], sb, [(rng[0], rng[1])]); r.location.z = z0 - dz
+    else:
+        ch['sitvis'] = (b0, [(rng[0], f_sit - 1)], sb, [(f_sit, rng[1])])
+        kloc(r, f_sit - 4, (r.location.x, r.location.y, z0)); kloc(r, f_sit + 1, (r.location.x, r.location.y, z0 - dz * 1.04)); kloc(r, f_sit + 4, (r.location.x, r.location.y, z0 - dz))
+    ch['seated'] = True; SEATED.append(ch)
+    return ch
+SEATED = []
 SHOT_LIGHT = {}
 def light(shot, tgt): SHOT_LIGHT[shot] = tgt
 exec(open('/root/cc/src/rbr/sets3.py').read())
+# v2 (owner Dec 5 rule 542, "textures on the wall look glitched"): wallpaper was mapped in each wall box's own object space, so the window-wall
+# segments (and any resized box) showed the pattern stretched into stripes and offset between segments. Wallpapers now map in world space.
+for _m in bpy.data.materials:
+    if not _m.use_nodes: continue
+    _N = _m.node_tree.nodes; _ti = [n for n in _N if n.type == 'TEX_IMAGE' and n.image and n.image.name.startswith('wp_')]
+    _tc = [n for n in _N if n.type == 'TEX_COORD']
+    if _ti and _tc:
+        _g = _N.new('ShaderNodeNewGeometry'); _mp = [n for n in _N if n.type == 'MAPPING']
+        for _l in list(_m.node_tree.links):
+            if _l.from_node == _tc[0]: _m.node_tree.links.remove(_l)
+        if _mp: _m.node_tree.links.new(_g.outputs['Position'], _mp[0].inputs['Vector'])
+        print('WPWORLD', _m.name)
 exec(open(os.environ.get('SHOTS3', '/root/cc/src/rbr/shots3.py')).read())
 # ---- r4 kinetic pass (rule 385 floors, 432 mandate). Preview r3 read move 46 % / fast 6.1 % / p90 15.6: pushes read as ~0 px/f.
 # (a) WHIP-IN: the shot opens on a fast lateral pan that settles in 12 f (pan class, aim moves W m sideways); whoosh leads it (music_sth)
@@ -231,6 +262,9 @@ print('COMBOS', len(COMBOS) + len(WALKS), len(set([k for _, _, k, _, _ in COMBOS
 sc['air'] = json.dumps(sorted(L.AIR))
 exec(open('/root/cc/src/rb8/churn8.py').read())
 for a in ALL: finish(a)
+for a in SEATED:   # v2: finish() keys the standing body card over the whole shot; the seated swap wins
+    b0_, r0_, sb_, r1_ = a['sitvis']; vis(b0_, r0_); vis(sb_, r1_); a['split'] = a.get('split', None)
+    assert 'lean' not in a or a.get('lean') is None, 'seated character got a combo rig: ' + a['inst']
 exec(open('/root/cc/src/rb8/prune8.py').read())
 print('hulls', L.ink())
 # one shadow system per character (367c + 410/429): the twin replaces the blob wherever the shot has a visible key; cards never cast

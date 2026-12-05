@@ -195,9 +195,9 @@ def path(n,keys):
 import expressions as XL   # Rick-style expression library: adds LIBRARY faces to characters with "library" in cast.json
 import os as _os_; CI=XL.expand(json.load(open(_os_.environ.get('CASTJSON', '/root/cc/src/cast.json'))))
 # r7 (round-6 visual: round bodies torso 0.63, legs 0.88 head-heights; need 0.7-1.05 / 0.9-1.5): round body cards stretched 1.118x up from the feet
-BSY={'tall':1.075,'short':1.075,'round':1.075}   # sth r4c (matrix row 21: upright 3.7-4.05 H; rig412 read 3.65 H): body cards 1.075 -> ~3.75 H
+BSY={'kid':0.82,'tall':1.075,'short':1.075,'round':1.075}   # sth r4c (matrix row 21: upright 3.7-4.05 H; rig412 read 3.65 H): body cards 1.075 -> ~3.75 H   # rvk Dec 5: 'kid' = Rick kids (T008 kid 2 of 12; same head, shorter body; 0.82 INFERRED, no kid lengths measured)
 BSY_OLD={'tall':1.035,'short':1.035,'round':1.035}   # bcn: 1.035 (1.045 put legs on the 1.30 H edge on this rig); rule 336 rig fix ported from DC z0l0eh 09eca41 (torso ~1.0 H, legs ~1.25 H, total ~3.25 H); was 0.91
-LEGX=150; H1=1100+LEGX   # ldn rule 412: = cast.LEGX/H1 (taller legs; body/leg cards H1 rows)
+LEGX=-50; H1=1100+LEGX   # rvk Dec 5: = cast.LEGX (T008 legs 1.27 head H); was 150   # ldn rule 412: = cast.LEGX/H1 (taller legs; body/leg cards H1 rows)
 HR=H1/1100.0
 def LEG_DZ(sy): return 1.1*sy*LEGX/1100.0   # every torso/arm/head pivot moves up by this
 ARM_Q=0.91   # arm cards keep their rule-329 size   # det r4: body cards z 0.91 about the feet (torso/legs were 1.10/1.36 head widths)
@@ -205,7 +205,7 @@ BSY0=1.0   # r8b: one Rick build for every kind (cast.py GB/HEMY), no stretch
 # r8b (owner Nov 20: clone Rick's build; guide v1.3 x.3): head 0.43 m wide = H; torso 0.962->0.532 = 1.00 H; legs 0.532->-0.014 = 1.27 H;
 # head disc centre 1.167 (top 1.382): total 3.25 H. Shoulder pivots 0.95, hand (HAND_Z 0.407) at the hem.
 HS=0.43/0.586   # head card scale vs rounds 1-7 (disc 800/1024 of a 0.75 card)
-GEO={'tall':(0.966,0.150,0.868),'short':(0.966,0.156,0.868),'round':(0.966,0.154,0.868)}   # bcn: rule 336 pivots from DC 09eca41 (narrower torsos)
+GEO={'kid':(0.966,0.120,0.868),'tall':(0.966,0.125,0.868),'short':(0.966,0.112,0.868),'round':(0.966,0.179,0.868)}   # rvk Dec 5: pivots follow WK (was 0.150/0.156/0.154)   # bcn: rule 336 pivots from DC 09eca41 (narrower torsos)
 GEO_OLD={'tall':(0.966,0.141,0.86),'short':(0.966,0.156,0.86),'round':(0.966,0.165,0.86)}   # r7b (owner Nov 22 sheet comment 'arm issue?': arm roots poked out above the rounded shoulders): shoulder pivot 0.92 -> 0.86 and x out to the outline (0.126/0.142/0.151 -> 0.141/0.156/0.165) so the arm stroke grows out of the side outline instead of a parallel line with a sliver.   # r7det (rule 329, Rick f606: head overlaps the capsule top ~0.3 H): head and shoulders 0.03 lower; was 0.996/0.95
 #   # r9: shoulders follow the narrower torso (0.73-0.89 H)
 # r5b (owner Nov 23 test clip, rule 354b): both arm pivots sat at y -0.006, so the two arm cards were COPLANAR; where one arm's
@@ -766,3 +766,109 @@ def rigcheck(frames,floor_z=None):
                 k=('FOOT',o.name)
                 if (fz<0 or fz>0.006) and k not in seen: seen.add(k); print('RIGCHECK FOOT',f,o.name,f'{fz*1000:+.1f}mm'); bad+=1
     print('RIGCHECK_FAULTS',bad); return bad
+# ==== ARM2 (Dec 5 2026, owner: "I want everything copied ... his arm movement"): Rick's bending noodle arms ====
+# Evidence: Antigravity T009 (tegld4 render-test/rvk3/RICK_EXPRESSIONS_ARMS_HEAD_MEASURE.md): shoulder 0..+112 deg, elbow (inner) 40..172 deg,
+# rest = soft bend 163 deg (T008, n=6); poses hold 0.6-1.4 s, transitions 0.2-0.6 s, 2-7 deg shoulder overshoot then settle.
+# T008: arm stroke 3.5 % of head width, mitten 10.4 %. Arm length ~1.2 head widths (T009 d at El 170, Sh 82 = 1.18 HW).
+# Build: shoulder pivot (the existing ap, keyed by arm()) -> elbow pivot (keyed by elbow()) -> hand. A 5-point NURBS curve hooked to
+# the two pivots draws one smooth unlit plum noodle through them; the hand card (mitten + any prop, cast '<kind>_hand[_prop]') rides
+# on the elbow pivot. Opt-in per scene: ARM2=True before char() calls. Pose-drawing cards (combos) still work: while one shows,
+# the noodle and hand hide.
+ARM2=False
+HEADW=0.43; ARM2_LU,ARM2_LF=0.25*HEADW/0.43*1.0,0.26*HEADW/0.43*1.0   # upper arm / forearm to the mitten centre, metres (sum 1.2 HW)
+ARM2_R=0.035*HEADW/2   # tube radius (3.5 % HW stroke)
+ARM2_REST=163
+def _ink_mat():
+    if 'arm2ink' in MC: return MC['arm2ink']
+    m=bpy.data.materials.new('arm2ink'); N,L=nodes(m)
+    for n in list(N): N.remove(n)
+    em=N.new('ShaderNodeEmission'); em.inputs['Color'].default_value=(*lin(INK_RGB),1.0); em.inputs['Strength'].default_value=INK_EMIT
+    out=N.new('ShaderNodeOutputMaterial'); L.new(em.outputs[0],out.inputs['Surface']); MC['arm2ink']=m; return m
+def _arm2_build(ch):
+    root=ch['root']; inst=ch['inst']; kind=ch['kind']; C=chr_coll(ch['shot'])
+    _kq=BSY[CI[kind]['body']]/1.075; ARM2_LU=globals()['ARM2_LU']*_kq; ARM2_LF=globals()['ARM2_LF']*_kq   # rvk Dec 5: kid arms follow the shorter body
+    bpy.context.view_layer.update()
+    for sx in (-1,1):
+        A=ch['A'][sx]; ap=A['piv']
+        el=empty(f'{inst}_el{sx}',(0,0,-ARM2_LU),ap,coll=C)
+        A['el']=el
+        # curve in ap-local space, parented to ap: points 0-1 follow the shoulder pivot (ap) for free, 2-4 are hooked to the elbow
+        cu=bpy.data.curves.new(f'{inst}_noodle{sx}','CURVE'); cu.dimensions='3D'; cu.bevel_depth=ARM2_R; cu.bevel_resolution=2; cu.use_fill_caps=True
+        sp=cu.splines.new('NURBS'); sp.points.add(4); sp.order_u=3; sp.use_endpoint_u=True; sp.resolution_u=10
+        P=[(0,0,0.0),(0,0,-ARM2_LU*0.55),(0,0,-ARM2_LU),(0,0,-ARM2_LU-ARM2_LF*0.5),(0,0,-ARM2_LU-ARM2_LF)]
+        for p,co in zip(sp.points,P): p.co=(*co,1.0)
+        ob=bpy.data.objects.new(f'{inst}_noodle{sx}',cu); C.objects.link(ob); ob.parent=ap; ob.data.materials.append(_ink_mat())
+        ob.scale=(1,0.12,1); ob.visible_shadow=False
+        bpy.context.view_layer.update()
+        hk=ob.modifiers.new('elbow','HOOK'); hk.object=el; hk.vertex_indices_set([2,3,4])
+        hk.matrix_inverse=el.matrix_world.inverted()@ob.matrix_world
+        A['noodle']=ob
+        # hand cards, one per plain arm key (arm / armS -> 'hand', arm_<prop> -> 'hand_<prop>')
+        A['hands']={}
+        for k in list(A['cards']):
+            if k.startswith('arm_pose_'): continue
+            hk_='hand' if k in ('arm','armS') else 'hand_'+k[4:]
+            if hk_ in A['hands']: continue
+            tk=f'{kind}_{hk_}'+('_L' if sx<0 else '')
+            h=plane(f'{inst}_h{sx}_{hk_}',(0,0,0),400*ARM_PX*ARM_Q,900*ARM_PX*ARM_Q,card_mat(tk,tk),coll=C); h.parent=el
+            h.location=(0,0,-ARM2_LF+(450-712)*ARM_PX*ARM_Q*-1*-1)   # card centre row 450, mitten centre row 712 -> mitten on the hand point
+            h.location.z=-ARM2_LF+(712-450)*ARM_PX*ARM_Q
+            h.visible_shadow=False; A['hands'][hk_]=h
+        krot(el,ch['rng'][0],(0,math.radians(180-ARM2_REST)*sx,0))
+def elbow(ch,sx,f,inner=ARM2_REST,fold=1):
+    """key arm sx's elbow to an inner angle (180 = straight, Rick rest 163, tight bend 40); fold +1 = toward the body midline, -1 = the other way"""
+    krot(ch['A'][sx]['el'],f,(0,math.radians(180-inner)*sx*fold,0))
+def _fold_for(sh,el):
+    """rvk Dec 5 (Rick 07 side-by-side: a raised arm's forearm hung DOWN instead of rising to the head): T009 gives the inner elbow angle
+    without a side. A real elbow folds the hand toward the face/chest, so pick the side whose hand lands nearer the head
+    (head centre ~0.25 m in from the shoulder and ~0.22 m above it, Rick head width units). Soft bends (>=120) keep the inward rest fold."""
+    if el>=120: return 1
+    lu,lf=ARM2_LU,ARM2_LF; a=math.radians(sh); ex,ez=-math.sin(a)*lu,-math.cos(a)*lu   # +x = toward the midline; sh + = outward
+    best=None
+    for fd in (1,-1):   # +1 = inward fold (lowers the forearm's outward angle)
+        a2=a-math.radians(180-el)*fd; hx,hz=ex-math.sin(a2)*lf,ez-math.cos(a2)*lf
+        d=math.hypot(hx-0.25,hz-0.22)
+        if best is None or d<best[0]: best=(d,fd)
+    return best[1]
+def rarm(ch,sx,f,sh,el=None):
+    """Rick convention (T009): sh = upper arm angle from straight down, + = out toward the gesture side, 90 = horizontal, 180 = up;
+    el = inner elbow angle (180 straight). Our arm() is + inward, so the shoulder sign flips; the elbow folds toward the head."""
+    arm(ch,sx,f,-sh)
+    if el is not None: elbow(ch,sx,f,el,_fold_for(sh,el))
+def pose2(ch,sx,f,sh,el,hold=None,overshoot=0,trans=6):
+    """Rick pose-to-pose (T009): hold the previous pose until f-trans, move over `trans` frames (6-18), land on sh+overshoot (2-7 deg on
+    energetic gestures) and settle to sh over 4 frames; optional hold key."""
+    A=ch['A'][sx]
+    if trans:
+        sc_=bpy.context.scene; sc_.frame_set(f-trans); arm(ch,sx,f-trans,math.degrees(A['piv'].rotation_euler[1])*sx); krot(A['el'],f-trans,tuple(A['el'].rotation_euler))
+    rarm(ch,sx,f,sh+overshoot,el)
+    if overshoot: rarm(ch,sx,f+4,sh)
+    if hold: rarm(ch,sx,f+hold,sh,el)
+_char_pre_arm2=char
+def char(*a,**k):
+    ch=_char_pre_arm2(*a,**k)
+    if ARM2: _arm2_build(ch); ch['arm2']=True
+    return ch
+_finish_pre_arm2=finish
+def finish(ch,blink_every=34):
+    ch=_finish_pre_arm2(ch,blink_every)
+    if not ch.get('arm2'): return ch
+    for sx in (-1,1):
+        A=ch['A'][sx]; R={}
+        for k,o in A['cards'].items():
+            if k.startswith('arm_pose_'): continue
+            rr=[]
+            if o.animation_data and o.animation_data.action:
+                fc=next((c for c in o.animation_data.action.fcurves if c.data_path=='hide_render'),None)
+                if fc:
+                    a_,b_=ch['rng']; cur=None
+                    for g in range(a_,b_+1):
+                        v=fc.evaluate(g)<0.5
+                        if v and (not rr or rr[-1][1]!=g-1): rr.append([g,g])
+                        elif v: rr[-1][1]=g
+            hk_='hand' if k in ('arm','armS') else 'hand_'+k[4:]
+            R.setdefault(hk_,[]).extend(rr); _revis(o,[])
+        allr=sorted([r for v in R.values() for r in v])
+        for hk_,h in A['hands'].items(): _revis(h,[tuple(r) for r in R.get(hk_,[])]); h['chr']=ch['inst']
+        _revis(A['noodle'],[tuple(r) for r in allr]); A['noodle']['chr']=ch['inst']; A['el']['chr']=ch['inst']
+    return ch

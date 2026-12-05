@@ -1,7 +1,7 @@
 # Flat 2D cut-out cast, Rick construction: round cream head, monoline dark outline (~2.3 % of head width), drawn face,
 # bean/stick body with one costume cue, flat colour blocks + soft gradient + fabric lines. Our own designs.
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 import json, math
 import expressions as X   # Rick-style expression library (opt-in per character via cast.json "library")
 T='/root/cc/tex/'; K=(50,28,42,255); SK=(251,244,241,255); OUT=23   # r8 (owner Nov 20: clone Rick's characters): pure white heads like Rick's. r8b (guide v1.3 x.3): dark plum ink, never pure black; 27 px on an 800 px disc = 3.4 % lit side
@@ -68,11 +68,66 @@ def extras(d,kind):
     if 'angryfill' in kind: pass
     X.extras(d,kind,K)   # library extras: tears, tear1, blushR, vein, zzz, shades, sweat2
 C=X.expand(json.load(open('/root/cc/src/cast.json')))
+TRACES=json.load(open('/root/cc/src/rick_face_traces.json'))
+FEATDY=77; MOUTHUP=65; BROWUP=55; MOUTHCY=715-MOUTHUP; FHDY=FEATDY+105-MOUTHUP   # Dec 5 measured Rick feature placement (RICK_HEAD_BODY_MEASURE.md)
+FH_JAW=('stubbledots','whitebeard','fullbeard')
+def _fh_fit(fh,kind,tr,feat,TD,gap=22):
+    """Dec 5 owner 10:33Z: "facial hair must not affect how an expression is interpreted ... mustaches are getting in the way of
+    facial expressions and mouths". The face's real mouth (traced polys, or our drawn mouth band) is found first; a moustache is then
+    moved so its bottom sits `gap` px ABOVE the mouth's top edge and centred on the mouth (Rick's moustaches follow off-centre mouths),
+    shrunk if it would reach the eyes, and dropped if it cannot fit (the expression wins). Jaw items (stubble, beards) keep their place
+    but are cleared from the mouth area plus a margin, so the mouth reads on its own."""
+    M=Image.new('L',(1024,1024),0); md=ImageDraw.Draw(M); eyeb=None; EB=[]
+    if tr is not None:
+        for p_ in tr['polys']:
+            cy_=sum(q[1] for q in p_['pts'])/len(p_['pts'])
+            if cy_>680: md.polygon([(q[0]+TD,q[1]) for q in p_['pts']],fill=255)
+            elif cy_>430: yb_=max(q[1] for q in p_['pts']); eyeb=yb_ if eyeb is None else max(eyeb,yb_); EB.append((min(q[0] for q in p_['pts'])+TD,max(q[0] for q in p_['pts'])+TD,yb_))
+    else:
+        fa=feat.getchannel('A'); y0=MOUTHCY-130
+        M.paste(fa.crop((0,y0,1024,1024-FEATDY)),(TD,y0+FEATDY))
+        eb=fa.crop((0,380,1024,y0)).getbbox(); eyeb=(380+eb[3]+FEATDY) if eb else None
+    mb=M.getbbox()
+    if mb is None: return fh
+    if kind in FH_JAW:
+        from PIL import ImageFilter
+        clr=M.filter(ImageFilter.MaxFilter(41)); a_=fh.getchannel('A'); a_=ImageChops.subtract(a_,clr); fh=fh.copy(); fh.putalpha(a_); return fh
+    from PIL import ImageFilter
+    A_=np.array(fh.getchannel('A'))>8; rows=np.nonzero(A_.any(1))[0]
+    if len(rows)==0: return fh
+    brk=np.nonzero(np.diff(rows)>6)[0]; r_end=rows[brk[0]] if len(brk) else rows[-1]   # first block from the top = the moustache
+    stache=fh.copy(); jaw=fh.copy()
+    stache.paste((0,0,0,0),(0,int(r_end)+1,1024,1024)); jaw.paste((0,0,0,0),(0,0,1024,int(r_end)+1))
+    clr=M.filter(ImageFilter.MaxFilter(31))
+    out=Image.new('RGBA',(1024,1024),(0,0,0,0))
+    if jaw.getbbox(): a_=ImageChops.subtract(jaw.getchannel('A'),clr); jaw.putalpha(a_); out.alpha_composite(jaw)   # goatee/chin parts stay, mouth cleared
+    fb=stache.getbbox()
+    if fb is None: return out
+    AF={'droop':0.45,'curled':0.8,'walrus':0.8}.get(kind,1.0)   # share of the moustache height that must sit above the mouth (droop ends frame it)
+    mx=(mb[0]+mb[2])/2; fx=(fb[0]+fb[2])/2; dx=int(max(-70,min(70,mx-fx)))
+    fw,fh_=fb[2]-fb[0],fb[3]-fb[1]
+    if EB:   # only the eye shapes above the moustache's own span limit it (Rick's off-centre smiles keep their moustache)
+        _o=[yb for x0,x1,yb in EB if x1>fx+dx-fw*0.4 and x0<fx+dx+fw*0.4]; eyeb=max(_o) if _o else min(yb for _,_,yb in EB)-0
+    top_lim=(eyeb+14) if eyeb else 520
+    room=(mb[1]-gap)-top_lim
+    if room<14: return out   # no space between eyes and mouth: the expression wins
+    sv=min(1.0,room/float(AF*fh_)); sv=max(sv,0.35); sw=1.0 if sv>=1 else max(sv,0.8)
+    piece=stache.crop(fb)
+    if sv<1: piece=piece.resize((max(1,int(fw*sw)),max(1,int(fh_*sv))),Image.LANCZOS); fw,fh_=piece.size
+    ly=Image.new('RGBA',(1024,1024),(0,0,0,0)); ly.alpha_composite(piece,(int(fx+dx-fw/2),int(mb[1]-gap-AF*fh_)))
+    ly.putalpha(ImageChops.subtract(ly.getchannel('A'),M.filter(ImageFilter.MaxFilter(2*gap-1))))   # never touches the mouth
+    out.alpha_composite(ly)
+    return out
 def head(name,fk):
     c=C[name]; e,b,m=c['faces'][fk][:3]; ex=c['faces'][fk][3] if len(c['faces'][fk])>3 else ''
+    _tb=fk.split('@')[0]; _tr=TRACES.get(_tb) if not c.get('glasses') and not c.get('no_trace') else None
+    _mdy=0
+    if _tr is not None:   # facial hair follows the TRACED mouth (its top edge), not our drawn mouth line
+        _mp=[p for p in _tr['polys'] if sum(q[1] for q in p['pts'])/len(p['pts'])>680]
+        if _mp: _mdy=int(min(q[1] for p in _mp for q in p['pts'])-(MOUTHCY+FEATDY-20))
     im,d=new(1024,1024); hair=tuple(c.get('hair',(60,40,30)))+(255,)
     hs=c.get('hairstyle','short')
-    HD=c.get('hairdo'); TD=X.turn_dx(c,ex); PT,PB=X.pads(c)   # library round 3: PT/PB = extra texture rows for tall hats, hair and beards
+    HD=c.get('hairdo'); TD=X.turn_dx(c,ex); PT,PB=X.pads(c); PB=PB+FHDY if PB else PB   # library round 3: PT/PB = extra texture rows for tall hats, hair and beards
     #   # library round 2: Rick hairstyles; TD = face slide toward the turned side
     if HD: hs='_hairdo'; X.hairdo_back(d,HD,hair,K)
     if hs=='bun': d.ellipse([382,40,642,280],fill=hair,outline=K,width=OUT)
@@ -85,12 +140,12 @@ def head(name,fk):
         for a in range(0,360,30): x=CX+380*math.cos(math.radians(a)); y=500+360*math.sin(math.radians(a))*0.95; d.ellipse([x-120,y-120,x+120,y+120],fill=hair,outline=K,width=OUT)
     skin=tuple(X.skin_rgb(c.get('skin'),SK[:3]))+(255,)   # library round 4: 'skin' may name a Rick skin preset (X.SKIN)
     # r8b (guide v1.3 x.3): ink 3.4 % of head width toward the light (upper right), 6 % away from it and under the chin
-    d.ellipse([112,140,912,940],fill=K); d.ellipse([112+48,140+27,912-27,940-48],fill=skin)
+    d.polygon(EGG,fill=K); d.polygon(EGG_IN,fill=skin)   # rule 543 egg head (was circle [112,140,912,940])
     head_shade(im,skin); d=ImageDraw.Draw(im)
     # r9 (RENDER_SPEC_v1.4 A: eyes centred ~69 % up the head): hair and hats are drawn on their own layer and squashed to the top 40 % of the
     # head (x0.6 from the top), the face features on a layer moved up 105 px (eyes at 65.6 % up)
     if 'angryfill' in ex: 
-        ov=Image.new('RGBA',(1024,1024),(0,0,0,0)); od=ImageDraw.Draw(ov); od.ellipse([130,158,894,922],fill=(170,60,170,120)); im.alpha_composite(ov); d=ImageDraw.Draw(im)
+        ov=Image.new('RGBA',(1024,1024),(0,0,0,0)); od=ImageDraw.Draw(ov); od.polygon(EGG_IN,fill=(170,60,170,120)); im.alpha_composite(ov); d=ImageDraw.Draw(im)
     if 'gloom' in ex or 'redglow' in ex: X.pre(im,ex); d=ImageDraw.Draw(im)   # library: rage gloom on the head top
     PRE=im.copy() if c.get('hat3d') else None   # library round 3: head before any front hair, to undo hair under a hat
     if hs in('short','bald','bun','mullet','tied','white','bob'):   # r9: hairlines raised with the features (hair ends ~285, brows at 300)
@@ -134,32 +189,42 @@ def head(name,fk):
     if c.get('hat3d'):   # library round 3: Rick-proportioned hat on a padded layer, composited last; hair above its brim removed
         HAT,_by=X.hat3d_layer(c['hat3d'],c.get('hatcol',(80,60,44)),K,tilt=c.get('hat_tilt',0),dx=TD//2,col2=c.get('hatcol2'),top=PT,bottom=PB)
         HREG=X.hat_region(HAT); X.restore_under_hat(im,PRE,HREG.crop((0,PT,1024,PT+1024)))
-    if c.get('fhair'): X.fhair(im,c['fhair'],c.get('fhaircol',c.get('hair',(60,40,30))),K,dx=TD)   # library round 2: Rick facial hair (326a revision pending owner pick)
+    _FH=None; _TL=None
+    if c.get('fhair'): _fh=Image.new('RGBA',(1024,1024),(0,0,0,0)); X.fhair(_fh,c['fhair'],c.get('fhaircol',c.get('hair',(60,40,30))),K,dx=TD); _FH=_fh   # Dec 5 owner 10:33Z: placed later by _fh_fit, clear of the mouth
     feat,d=new(1024,1024)
+    if _tr is not None:   # Dec 5 owner "I want everything copied": Rick's own eye/brow/mouth shapes traced from his frames (rick_face_traces.json)
+        _tl=Image.new('RGBA',(1024,1024),(0,0,0,0)); _td=ImageDraw.Draw(_tl)
+        for _p in _tr['polys']: _td.polygon([tuple(q) for q in _p['pts']],fill=K if _p['fill']=='K' else tuple(_p['fill'])+(255,))
+        _TL=_tl   # composited after the facial hair (_fh_fit)
     FS=X.feat_scale(c)   # library round 4 (owner OK 00:20Z Nov 23): Rick-sized eyes / brows / mouth
     _gl=(tuple(c['glasses'])+(255,)) if c.get('glasses') else None; _bk=b if hat not in('cop','flatcap','fedora','beanie','ladyhat','capotain','tricorn','knit','cap','sunhat') or b!='up' else 'flat'
-    if FS:
-        X.scaled(feat,lambda dd: eyes(dd,e,glasses=_gl),X.EYE_BOXES,FS[0]); X.scaled(feat,lambda dd: brows(dd,_bk),X.BROW_BOXES,FS[1]); d=ImageDraw.Draw(feat)
+    if _tr is not None: pass
+    elif FS:
+        X.scaled(feat,lambda dd: eyes(dd,e,glasses=_gl),X.EYE_BOXES,FS[0]); X.scaled(feat,lambda dd: brows(dd,_bk,cy=405-BROWUP),[(x,y-BROWUP,r) for x,y,r in X.BROW_BOXES],FS[1]); d=ImageDraw.Draw(feat)
     else:
-        eyes(d,e,glasses=_gl); brows(d,_bk)
+        eyes(d,e,glasses=_gl); brows(d,_bk,cy=405-BROWUP)
     MSIDE=X.mouth_side(c,ex)   # library round 3: per-face mouthL/mouthR/lookL/lookR tokens override mouth_side
-    if FS:
-        _ml,_md=new(1024,1024); X.scaled(_ml,lambda dd: mouth(dd,m),X.MOUTH_BOXES,FS[2]); feat.alpha_composite(X.mouth_set(_ml,m,MSIDE)); d=ImageDraw.Draw(feat)
-    elif MSIDE: feat.alpha_composite(X.mouth_layer(mouth,m,MSIDE)); d=ImageDraw.Draw(feat)   # library round 2: Rick's off-centre, lopsided mouths
-    else: mouth(d,m)
+    if _tr is not None: pass
+    elif FS:
+        _ml,_md=new(1024,1024); X.scaled(_ml,lambda dd: mouth(dd,m,cy=MOUTHCY),X.MOUTH_BOXES,FS[2]); feat.alpha_composite(X.mouth_set(_ml,m,MSIDE,cy=MOUTHCY)); d=ImageDraw.Draw(feat)
+    elif MSIDE: feat.alpha_composite(X.mouth_layer(mouth,m,MSIDE,cy=MOUTHCY)); d=ImageDraw.Draw(feat)   # library round 2: Rick's off-centre, lopsided mouths
+    else: mouth(d,m,cy=MOUTHCY)
     if c.get('mustache'):   # r8: Rick's bushy two-lobe mustache
         mc=tuple(c['mustache'])+(255,)
-        for sx in(-1,1): d.ellipse([CX+sx*80-95,605,CX+sx*80+95,705],fill=mc,outline=K,width=12)
-        d.ellipse([CX-70,610,CX+70,690],fill=mc)
+        for sx in(-1,1): d.ellipse([CX+sx*80-95,605-MOUTHUP,CX+sx*80+95,705-MOUTHUP],fill=mc,outline=K,width=12)
+        d.ellipse([CX-70,610-MOUTHUP,CX+70,690-MOUTHUP],fill=mc)
     if c.get('stache_small'):   # 326a D2 (from Detroit r5): one slim rounded mustache, narrower than the mouth
-        mc=tuple(c['stache_small'])+(255,); d.rounded_rectangle([CX-105,628,CX+105,672],22,fill=mc,outline=K,width=10)
+        mc=tuple(c['stache_small'])+(255,); d.rounded_rectangle([CX-105,628-MOUTHUP+_mdy,CX+105,672-MOUTHUP+_mdy],22,fill=mc,outline=K,width=10)
     if c.get('stubble'):   # 326a D3: light jaw shadow, no outline
         ov=Image.new('RGBA',(1024,1024),(0,0,0,0)); od=ImageDraw.Draw(ov); od.chord([CX-330,520,CX+330,860],0,180,fill=tuple(c['stubble'])+(42,)); feat.alpha_composite(ov); d=ImageDraw.Draw(feat)
-    if c.get('nose',True): d.arc([CX-30,560,CX+30,640],-30,200,fill=K,width=10)
-    extras(d,ex)
-    im.alpha_composite(feat.crop((0,105,1024,1024)),(TD,0))
+    if c.get('nose',False): d.arc([CX-30,560,CX+30,640],-30,200,fill=K,width=10)   # Dec 5: Rick heads #01 #05 #08 #17 have no nose
+    extras(d,ex if _tr is None else '+'.join(t for t in (ex or '').split('+') if t not in ('zzz',)))
+    if _FH is not None: im.alpha_composite(_fh_fit(_FH,c['fhair'],_tr,feat,TD))
+    if _TL is not None: im.alpha_composite(_TL,(TD,0))
+    im.alpha_composite(feat.crop((0,0,1024,1024-FEATDY)),(TD,FEATDY))   # Dec 5 measured Rick: eyes 57 % down (was 35 %)
     HL=X.hair_layer(HD,hair,K,dx=TD//2,top=PT) if HD else None
     FL=X.fhair_layer(c['fhair'],c.get('fhaircol',c.get('hair',(60,40,30))),K,dx=TD,top=PT,bottom=PB) if c.get('fhair') else None
+    if FL is not None and c['fhair'] not in ('stubbledots','whitebeard','fullbeard'): _s=Image.new('RGBA',FL.size,(0,0,0,0)); _s.alpha_composite(FL.crop((0,0,FL.size[0],FL.size[1]-FHDY-_mdy)),(0,FHDY+_mdy)); FL=_s
     TILT=X.head_tilt(c,ex)
     if not (PT or PB or HL or HAT or TILT): return im
     # library round 3: final texture is 1024 x (PT+1024+PB); lib.char() sizes the face card to match (head stays in place)
@@ -179,14 +244,15 @@ def head(name,fk):
 # from 1100 to H1 rows at the bottom; torso rows keep their pixel rows, so every torso/arm/head pivot moves up by the same amount
 # (lib.LEG_DZ). Leg geometry is drawn in the old 1100-row space and mapped by _my(): rows below the hip line Y0L stretch by LS,
 # foot ellipses keep their size (only their centre row moves). LEGX 150 -> legs ~1.63 H, total ~3.61 H (Rick #24 3.72/1.56, #25 3.93/1.62).
-LEGX=150; H1=1100+LEGX; Y0L=545-120; LS=(1056+LEGX-Y0L)/(1056-Y0L)
+LEGX=-50; H1=1100+LEGX; Y0L=545-120;   # rvk Dec 5 (owner 'copy everything', T008 n=12: legs 1.27 head H, head H/total 0.31): was 150
+LS=(1056+LEGX-Y0L)/(1056-Y0L)
 def _my(y): return y if y<=Y0L else Y0L+(y-Y0L)*LS
 def _LP(P): return [(x,_my(y)) for x,y in P]
 SS=2; BOUT=17   # round 4: body outline as heavy as the head's (verifier: thin body outlines vs heads)
 def lt(c,f=1.12): return tuple(min(255,int(v*f)) for v in c[:3])+(255,)
-GB={'tall':(98,175,215),'short':(98,180,222),'round':(98,200,238)}   # r8b: one build for all (guide v1.3 x.3: torso 1.00 H, legs 1.25-1.3 H, total 3.2-3.35 H); kinds differ in width only   # top px, shoulder half-width, hem half-width
-HEMY={'tall':545,'short':545,'round':545}   # r6det (rule 329, Rick f606/f771: torso ~1.05 H capsule): hem lower   # r8b: torso 430 px = 1.00 H (head 0.43 m), legs 528->1074 = 1.27 H   # r6 (round-5: legs 0.64-0.90 H, Rick 0.93-1.31): shorter torso, longer legs   # round 5 (B1/B2): torso ~0.86 H tall (H = head disc ~560 px), legs ~0.85 H visible
-WK={'tall':0.775,'short':0.78,'round':0.69}   # bcn: rule 336 (DC 09eca41) torso width <= 0.85 H   # r6det (rule 329, Rick f606: torso ~0.85-0.9 H wide): was 0.72-0.745
+GB={'kid':(98,175,215),'tall':(98,175,215),'short':(98,180,222),'round':(98,200,238)}   # r8b: one build for all (guide v1.3 x.3: torso 1.00 H, legs 1.25-1.3 H, total 3.2-3.35 H); kinds differ in width only   # top px, shoulder half-width, hem half-width
+HEMY={'kid':545,'tall':545,'short':545,'round':545}   # r6det (rule 329, Rick f606/f771: torso ~1.05 H capsule): hem lower   # r8b: torso 430 px = 1.00 H (head 0.43 m), legs 528->1074 = 1.27 H   # r6 (round-5: legs 0.64-0.90 H, Rick 0.93-1.31): shorter torso, longer legs   # round 5 (B1/B2): torso ~0.86 H tall (H = head disc ~560 px), legs ~0.85 H visible
+WK={'kid':0.62,'tall':0.645,'short':0.56,'round':0.80}   # rvk Dec 5 (T008 n=12: head W / torso W median 1.54, types average 5 slim 3 stocky 2): tall=average ~0.65 W, short=slim ~0.57 W, round=stocky ~0.9 W; was 0.775/0.78/0.69   # bcn: rule 336 (DC 09eca41) torso width <= 0.85 H   # r6det (rule 329, Rick f606: torso ~0.85-0.9 H wide): was 0.72-0.745
 def _sil(kind):
     y0,w0,w1=GB[kind]; y1=HEMY[kind]; pts=[]
     k_=WK[kind]; w0=int(w0*k_); w1=int(w1*k_)   # r9 (RENDER_SPEC_v1.4 A: torso width 0.73-0.89 H): widths x0.72-0.745
@@ -416,12 +482,12 @@ def body(name,stride=0):
         for k in range(5): d.line([s(458+k*14),s(y0+330),s(458+k*14),s(y0+362)],fill=sc,width=s(6))
     d.line(_S(pts+[pts[0]]),fill=K,width=s(BOUT),joint='curve')
     return im.resize((800,H1),Image.LANCZOS)
-def arm(name,prop=None,straight=None):
+def arm(name,prop=None,straight=None,raw=False):
     # r8b (guide v1.3 x.3, rule 253 reversed): ONE smooth noodle stroke, no elbow joint, 5.5 % of head width thick (38 px; head 0.43 m = 694 arm px),
     # ending in a plain round mitten 12 % of head width (83 px), no thumb, no fingers. Drawn straight here; noodle() curves it.
     c=C[name]
     im=Image.new('RGBA',(400,900),(0,0,0,0)); d=ImageDraw.Draw(im)
-    def mitt(): d.ellipse([150,662,250,762],fill=K)   # r6det: mitten 100 px (was 84)
+    def mitt(): d.ellipse([160,672,240,752],fill=K)   # Dec 5 v3: 80 px = 10.4 % of head width (Antigravity T008 median, n=9; head = 762 arm-card px)   # v2 MEASURED (Rick #08 f540: mitten ~30 px vs 344 px head = 8.7 %; head = 694 arm px -> 64 px). r6det had 100 px (14 %)
     mitt()
     if prop=='bag': d.rectangle([90,760,310,890],fill=(200,170,120,255),outline=K,width=11); d.arc([140,700,260,820],180,360,fill=K,width=9); d.rectangle([150,790,250,830],fill=(200,40,40,255)); d.line([100,800,300,800],fill=dk((200,170,120),0.7),width=4)
     if prop=='box':   # r25 (verifier grip: the box hung off one mitten corner like a pasted card): gift box carried by its ribbon bow, mitten closed round the knot
@@ -476,6 +542,24 @@ def arm(name,prop=None,straight=None):
         d.polygon([(70,700),(330,700),(340,820),(60,820)],fill=(170,40,48,255),outline=K); d.polygon([(84,690),(198,700),(198,808),(80,800)],fill=(246,240,222,255),outline=K); d.polygon([(202,700),(316,690),(320,800),(202,808)],fill=(246,240,222,255),outline=K)
         for k in range(3): d.line([96,722+k*22,186,728+k*22],fill=(90,86,80,255),width=4); d.line([214,728+k*22,304,722+k*22],fill=(90,86,80,255),width=4)
         d.ellipse([120,736,138,750],fill=K); d.ellipse([250,746,268,760],fill=K); mitt()
+    if prop=='books':   # rvk v2 (owner Dec 5 rule 535: "held up a stack of books" must show books): a tied stack of 4 closed books gripped from below, carried beyond the mitten (overhead when the arm is raised)
+        cols=[(170,40,48),(40,80,140),(60,120,70),(200,160,60)]
+        for k in range(4):
+            y=890-k*44; x0=78+(k%2)*14; x1=322-(k%2)*10
+            d.rectangle([x0,y-40,x1,y],fill=cols[k]+(255,),outline=K,width=8)
+            d.rectangle([x1-40,y-34,x1-8,y-6],fill=(246,240,222,255),outline=K,width=4)   # page edge block on the fore-edge side
+            d.line([x0+22,y-20,x0+120,y-20],fill=(236,206,120,255),width=7)   # gilt title on the spine
+        d.line([200,710,200,890],fill=(150,110,70,255),width=8); mitt()
+    if prop=='readbook':   # rvk v2 (rule 538: multi-page book, not one flipping sheet): open hardback with a thick page block, held from below
+        d.polygon([(52,700),(348,700),(356,800),(44,800)],fill=(120,40,44,255),outline=K)
+        for k in range(5): d.line([(60,790-k*5),(340,790-k*5)],fill=(214,206,186,255),width=3)   # stacked page edges = many pages
+        d.polygon([(66,664),(198,676),(198,782),(60,772)],fill=(248,242,226,255),outline=K); d.polygon([(202,676),(334,664),(340,772),(202,782)],fill=(248,242,226,255),outline=K)
+        for k in range(4): d.line([80,694+k*20,186,700+k*20],fill=(90,86,80,255),width=5); d.line([214,700+k*20,320,694+k*20],fill=(90,86,80,255),width=5)
+        mitt()
+    if prop=='paperream':   # rvk v2 (rule 538: "paper" must read as paper): a wrapped ream of white sheets, PAPPIR band, edges showing
+        d.rectangle([70,720,330,890],fill=(246,244,238,255),outline=K,width=9)
+        for k in range(9): d.line([76,738+k*17,324,738+k*17],fill=(200,196,188,255),width=3)
+        d.rectangle([70,780,330,826],fill=(176,60,52,255),outline=K,width=5); from PIL import ImageFont as _IF; d.text((200,803),'PAPPÍR',fill=(246,240,222,255),font=_IF.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',34),anchor='mm'); mitt()
     if prop=='mug':   # ldn: hot drink mug (market stall)
         d.rounded_rectangle([140,700,260,830],16,fill=(196,60,52,255),outline=K,width=10); d.arc([240,730,300,800],270,90,fill=K,width=12); d.line([150,720,250,720],fill=(246,240,222,255),width=10); mitt()
     if prop=='will':   # sth: the will, a single sheet held by its top edge: heading bar, cursive lines, red seal (rule 375: reads as a document)
@@ -490,11 +574,12 @@ def arm(name,prop=None,straight=None):
         d.line([40,780,360,780],fill=dk((110,64,36),0.6),width=8); d.rectangle([186,770,214,800],fill=(214,180,80,255),outline=K,width=5)
     if prop=='phone': d.rounded_rectangle([160,640,240,780],12,fill=(40,40,48,255),outline=K,width=8); mitt()
     if prop in ('box','bag','paper','megaphone','camera'): mitt()   # the mitten sits over the prop so it is held, not floating
-    return noodle(im,BEND.get(prop,18) if straight is None else straight)
+    if raw: return im   # ARM2 hand card: mitten + prop only, the noodle is a Blender curve
+    return noodle(im,BEND.get(prop,7) if straight is None else straight)
 # r7 (owner Nov 19: forearms stuck out sideways and swung across faces): natural hang 18 deg; 'armS' = straight card for raised and gripping arms
-BEND={'suitcase':0,'ball':10,'dumbbell':8,'musket':0,'shovel':6,'spyglass':25,'quill':30,'bow':4,'cane':10,'basket':22,'oar':0,'lantern':18,'phone':28,'pennant':0,'megaphone':15,'paper':20,'bag':20,'box':10,'camera':25,'chalk':30,'pen':30,'redpen':30,'tag':16,'songbook':24,'mug':26}
+BEND={'suitcase':0,'ball':10,'dumbbell':8,'musket':0,'shovel':6,'spyglass':25,'quill':30,'bow':4,'cane':10,'basket':22,'oar':0,'lantern':18,'phone':28,'pennant':0,'megaphone':15,'paper':20,'bag':20,'box':10,'camera':25,'chalk':30,'pen':30,'redpen':30,'tag':16,'songbook':24,'mug':26,'books':4,'readbook':22,'paperream':6}
 AW=26   # rule 336a (DC 09eca41)   # r4 (rule 329, from Detroit e1ed5d1: Rick arms 5.5-6 % H): was 38
-NBOW=190   # r4: control-point offset in px (sagitta = NBOW/2)
+NBOW=70   # rule 544 (owner Dec 5: bowed-out elbows banned; was 190 = 95 px sagitta, read as elbows out). r4: control-point offset in px (sagitta = NBOW/2)
 def noodle(hand,deg,ey=330):
     # the hand (with its prop) swings outward by deg about a point 330 px down; the arm is one quadratic curve from the shoulder to the hand
     W,H=hand.size; out=Image.new('RGBA',(W*3,H),(0,0,0,0)); X=W*3//2
@@ -523,14 +608,44 @@ def elbow(im,dx,ey=330,wy=640):
         if sh: out[y,sh:]=a[y,:-sh]
         else: out[y]=a[y]
     return Image.fromarray(out)
+# rule 543 v2 (owner Dec 5 08:32Z: the v1 egg "does not look like Rick at all" - it was drawn by eye, broad crown tapering to the chin).
+# MEASURED on Rick's ink outlines (cloud, Dec 5; RICK_HEAD_MEASURE.md): #08 f540 standing man H/W 1.04, #17 f840 smith 0.98 (hat), #01 f180 boy lower half.
+# Near-round, a touch taller than wide, widest row at ~58 % of the height, the LOWER half FULLER than a circle (broad rounded jaw: width 0.955 at
+# 70 %, 0.85 at 80 % vs a circle's 0.917 / 0.80), the crown slightly narrower (0.80 at 20 %). Width profile below = smoothed #08 f540 + #01 f180.
+_RHP = [(0.0, 0.0), (0.03, 0.38), (0.06, 0.52), (0.10, 0.63), (0.20, 0.80), (0.30, 0.91), (0.40, 0.975), (0.50, 0.995), (0.58, 1.0), (0.70, 0.955),
+        (0.80, 0.85), (0.88, 0.72), (0.94, 0.55), (0.97, 0.40), (1.0, 0.0)]
+RHW, RHH = 810, 782   # Dec 5 v4: H/W 0.965 = PC median of traced heads #25 #07 #05 (Antigravity 0.93, cloud #07 1.03)   # head width / height in head-canvas px (was the 800 px disc); H/W 1.02 = median of the measured heads
+from scipy.interpolate import PchipInterpolator as _Pchip
+_RHI = _Pchip([a for a, b in _RHP], [b for a, b in _RHP])   # Dec 5 v2b: smooth C1 profile (per-segment smoothstep made flat spots = a lumpy outline)
+def _rhw(t):
+    return float(max(0.0, _RHI(min(1.0, max(0.0, t)))))
+# Dec 5 v4: _TRACE = mean of the PC trace median (n=3: #25 t28, #07 t34, #05 t60) and the cloud #07 trace, notch-free envelope. v3 was:
+# Dec 5 v3 (owner 09:06Z "can you not just copy his exact shape?"): outline TRACED from Rick #07 t34 (bald cowboy, f1020): ink-enclosed
+# silhouette incl. outer ink, left/right half-widths averaged (symmetric), 5-row smoothing, 51 samples crown -> chin. H/W 1.03.
+# Cross-check: Rick #25 t28 lower half 0.90 / 0.755 / 0.54 at 70/80/90 % (this trace 0.92 / 0.80 / 0.59).
+_TRACE = [0.0, 0.235, 0.366, 0.449, 0.521, 0.583, 0.634, 0.677, 0.72, 0.764, 0.803, 0.838, 0.865, 0.88, 0.888, 0.899, 0.921, 0.946, 0.965, 0.976, 0.983, 0.987, 0.99, 0.993, 0.996, 1.0, 0.999, 0.992, 0.986, 0.981, 0.973, 0.962, 0.951, 0.939, 0.924, 0.905, 0.881, 0.856, 0.831, 0.803, 0.772, 0.737, 0.699, 0.66, 0.617, 0.567, 0.509, 0.434, 0.337, 0.208, 0.0]
+def egg_pts(cx=512, cy=540, n=240, dx=0, dy=0, shrink=0, **_):
+    """Rick head outline (name kept for callers): traced from Rick #07 t34, scaled to RHW x RHH. Poles rounded with a sqrt ease over the first/last 6 %."""
+    W = RHW - 2 * shrink; H = RHH - 2 * shrink; top = cy - H / 2 + dy; L = []; R = []
+    N = len(_TRACE) - 1
+    for i in range(n + 1):
+        t = i / n
+        if t < 0.06: w = _TRACE[3] * math.sqrt(t / 0.06)
+        elif t > 0.94: w = _TRACE[N - 3] * math.sqrt((1 - t) / 0.06)
+        else:
+            u = t * N; k = min(N - 1, int(u)); f = u - k; w = _TRACE[k] * (1 - f) + _TRACE[k + 1] * f
+        y = top + t * H; hw = w * W / 2
+        L.append((cx + dx - hw, y)); R.append((cx + dx + hw, y))
+    return R + L[::-1]
+EGG = egg_pts(); EGG_IN = egg_pts(shrink=28, dx=7, dy=-7)   # Dec 5 v2c ink 3.4 % W (Antigravity 3.2 % n=12, Claude 3.8 %)   # ink 30 px = 3.75 % of head width (Rick #08: 13 px / 344 = 3.8 %)
 def head_shade(im,skin):
     # Rick heads: soft cel shadow crescent on the lower-left of the face disc
     # sth r29 (verifier row 11: a pale crescent inside the face on the NON-key side): the old mask was blurred on both edges, so the shade faded
     # out 10 px before the ink and left a light cream arc along the lower-left of every face. Only the inner terminator is soft now; the shade
     # runs right up to the ink line.
     from PIL import ImageChops
-    lit=Image.new('L',im.size,0); ImageDraw.Draw(lit).ellipse([200,107,945,852],fill=255); lit=lit.filter(ImageFilter.GaussianBlur(10))
-    cl=Image.new('L',im.size,0); ImageDraw.Draw(cl).ellipse([160,167,885,892],fill=255)   # r8b: shade stays inside the ink (= the skin disc)
+    lit=Image.new('L',im.size,0); ImageDraw.Draw(lit).polygon(egg_pts(dx=70,dy=-45,shrink=20),fill=255); lit=lit.filter(ImageFilter.GaussianBlur(10))
+    cl=Image.new('L',im.size,0); ImageDraw.Draw(cl).polygon(EGG_IN,fill=255)   # r8b: shade stays inside the ink (= the skin disc)
     m=ImageChops.multiply(ImageChops.invert(lit),cl)
     sh=Image.new('RGBA',im.size,dk(skin,0.88)); im.paste(sh,(0,0),m)
 
@@ -906,6 +1021,22 @@ def _walk_arm_poses():
                 POSES[f'wa{st}{role}{k}']=(round(bk[0]+(fw[0]-bk[0])*w,2),round(bk[1]+(fw[1]-bk[1])*w,2))
 _walk_arm_poses()
 BACK_POSE_ROLE='f'   # walk poses 'wa<st>f<k>' (leading-side arm) are drawn BEHIND the torso (lib BACK_Y)
+def bodysit(name,drop=258):
+    """rvk v2 (owner Dec 5, rule 535: 'the family isn't seated on the couch in any manner'): seated front view. The garment stays; the
+    standing legs are erased and redrawn as two foreshortened thighs (knee ovals just under the hem) and short shins to feet on the floor.
+    The scene lowers the character by `drop` rows (1.075 mm each) so the hem sits on the seat cushion."""
+    import numpy as _np
+    im=body(name); a=_np.array(im); al=a[:,:,3]; W_=al.shape[1]
+    gb=int(_np.where((al>0).sum(1)>W_*0.25)[0].max())
+    a[gb+1:,:,:]=0; im=Image.fromarray(a); d=ImageDraw.Draw(im)
+    c=C[name]; legc=dk(tuple(c.get('legs',(40,36,40))),0.8)
+    fy=1226-drop-8
+    for sx in(-1,1):
+        kx=400+sx*70; ky=gb+6
+        d.ellipse([kx-50,ky-30,kx+50,ky+42],fill=K); d.ellipse([kx-40,ky-22,kx+40,ky+32],fill=legc)   # knee: the thigh seen end-on
+        d.line([(kx,ky+30),(kx+sx*4,fy)],fill=K,width=14); d.line([(kx,ky+30),(kx+sx*4,fy)],fill=legc,width=5)
+        d.ellipse([kx+sx*4-30+sx*14,fy-12,kx+sx*4+32+sx*14,fy+16],fill=K)
+    return im
 if __name__=='__main__':
     out={}
     import os as _os; ONLY=[x for x in _os.environ.get('ONLY','').split(',') if x]
@@ -956,3 +1087,10 @@ if __name__=='__main__':
     sh=Image.new('RGBA',(128*16,128*((len(faces)+15)//16)),(236,230,218,255))
     for i,f in enumerate(faces): sh.alpha_composite(f,((i%16)*128,(i//16)*128))
     sh.convert('RGB').save('/root/cc/faces_sheet.jpg'); print('CAST_OK',len(faces),'faces')
+
+def hands(n):
+    """ARM2 hand textures (mitten + prop) for kind n, both facings"""
+    c=C[n]
+    for p in [None]+[q for q in c.get('props',[]) if q]:
+        im=arm(n,p,raw=True); nm=f"{T}{n}_hand{'_'+p if p else ''}"
+        im.save(nm+'.png'); im.transpose(Image.FLIP_LEFT_RIGHT).save(nm+'_L.png')

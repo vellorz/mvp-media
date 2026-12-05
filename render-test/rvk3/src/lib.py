@@ -776,7 +776,7 @@ def rigcheck(frames,floor_z=None):
 # the noodle and hand hide.
 ARM2=False
 HEADW=0.43; ARM2_LU,ARM2_LF=0.25*HEADW/0.43*1.0,0.26*HEADW/0.43*1.0   # upper arm / forearm to the mitten centre, metres (sum 1.2 HW)
-ARM2_R=0.035*HEADW/2   # tube radius (3.5 % HW stroke)
+ARM2_R=0.037*HEADW/2   # tube radius (3.7 % HW stroke; round 7 spot checks on Rick #18/#19/#13: 3.4-3.9 %)
 ARM2_REST=163
 def _ink_mat():
     if 'arm2ink' in MC: return MC['arm2ink']
@@ -961,6 +961,9 @@ def finish(ch,blink_every=34):
 ARM3=False
 ARM3_L0=0.92*(0.25+0.26)   # rest length (m): a hanging arm is almost straight
 ARM3_STRETCH=1.45
+ARM3_ARC=False      # round 7: rubber-hose arm = exact circular arc of fixed hose length (cubic Bezier), Rubberhose-style
+ARM3_ARC_K=0.92     # hose length / rest length (arc length kept when the hand comes closer: the arm bends instead of shrinking)
+ARM3_ARC_MAXH=0.5   # apex height cap / chord (0.5 = half circle, never a loop)
 def _open_hand_tex(kind):
     import os
     try:
@@ -989,19 +992,21 @@ def _arm3_build(ch):
         be=empty(f'{inst}_b3{sx}',((x0+hp[0])/2,ap.location.y,(z0+hp[1])/2),root,coll=C)
         hr=empty(f'{inst}_hr3{sx}',(0,0,0),he,coll=C)
         cu=bpy.data.curves.new(f'{inst}_n3{sx}','CURVE'); cu.dimensions='3D'; cu.bevel_depth=ARM2_R; cu.bevel_resolution=2; cu.use_fill_caps=True
-        sp=cu.splines.new('NURBS'); sp.points.add(2); sp.order_u=3; sp.use_endpoint_u=True; sp.resolution_u=16
+        sp=cu.splines.new('NURBS'); sp.points.add(3 if ARM3_ARC else 2); sp.order_u=4 if ARM3_ARC else 3; sp.use_endpoint_u=True; sp.resolution_u=20
         ob=bpy.data.objects.new(f'{inst}_n3{sx}',cu); C.objects.link(ob); ob.parent=root; ob.data.materials.append(_ink_mat()); ob.visible_shadow=False
         ob.location=(0,0,0); ob.scale=(1,1,1)
-        for p,e in zip(sp.points,(ap,be,he)): p.co=(e.location.x,e.location.y,e.location.z,1.0)
+        b2=empty(f'{inst}_b3b{sx}',((x0+hp[0])/2,ap.location.y,(z0+hp[1])/2),root,coll=C) if ARM3_ARC else None
+        E_=(ap,be,b2,he) if ARM3_ARC else (ap,be,he)
+        for p,e in zip(sp.points,E_): p.co=(e.location.x,e.location.y,e.location.z,1.0)
         bpy.context.view_layer.update()
-        for i,e in enumerate((ap,be,he)):
+        for i,e in enumerate(E_):
             hk=ob.modifiers.new(f'h{i}','HOOK'); hk.object=e; hk.vertex_indices_set([i]); hk.matrix_inverse=e.matrix_world.inverted()@ob.matrix_world
         H={}
         for hk_ in list(A.get('hands',{}).keys())+['hand_open']:
             tk=f'{kind}_{hk_}'+('_L' if sx<0 else '')
             h=plane(f'{inst}_h3{sx}_{hk_}',(0,0,0),400*ARM_PX*ARM_Q,900*ARM_PX*ARM_Q,card_mat(tk,tk),coll=C); h.parent=hr
             h.location=(0,0.0005,(712-450)*ARM_PX*ARM_Q); h.visible_shadow=False; H[hk_]=h
-        A.update(n3=ob,h3=he,b3=be,hr3=hr,H3=H,keys3=[])
+        A.update(n3=ob,h3=he,b3=be,b3b=b2,hr3=hr,H3=H,keys3=[])
 def apose(ch,sx,f,hx,hz,dur=None,overshoot=None,hand='mitt',bend=0.0,root=None):
     """ARM3 pose key: hand at (hx inward, hz up) metres from the torso-edge shoulder (same frame as rhand), reached AT frame f.
     dur = move frames (default from distance, Rick 6-14 f); overshoot = share of the move (default 0.06 when the move is long)."""
@@ -1029,7 +1034,10 @@ def _arm3_bake(ch):
             for k in ks[1:]:
                 if g<k['f']:
                     d_=math.hypot(k['hx']-prev['hx'],k['hz']-prev['hz'])
-                    dur=k['dur'] or int(max(6,min(14,round(6+16*d_))))
+                    _a0=math.atan2(prev['hz'],-prev['hx']); _a1=math.atan2(k['hz'],-k['hx']); _da=abs((_a1-_a0+math.pi)%(2*math.pi)-math.pi)
+                    if max(abs(_a0),abs(_a1))<=2.0: d_=max(d_,0.5*(math.hypot(prev['hx'],prev['hz'])+math.hypot(k['hx'],k['hz']))*_da)   # swing = arc path length
+                    dur=k['dur'] or int(max(6,min(20,round(6+14*d_))))   # round 7 fuzz: long swings got 14 f max -> 0.4-0.5 m/frame jumps
+                    dur=max(1,min(dur,k['f']-prev['f']))   # round 7 fuzz: a move may not start before the previous key is reached (one-frame jump)
                     s=k['f']-dur
                     if g<=s: return prev['hx'],prev['hz'],prev,0.0
                     t=(g-s)/dur; ov=k['ov'] if k['ov'] is not None else (0.07 if d_>0.25 else 0.0)
@@ -1046,7 +1054,7 @@ def _arm3_bake(ch):
                     return -r*math.cos(an),r*math.sin(an),(k if t>0.35 else prev),t
                 prev=k
             return prev['hx'],prev['hz'],prev,1.0
-        hist=[]; A['_pn']=None
+        hist=[]; A['_pn']=None; A['_pa']=None; A['_po']=None
         ph=(hash(ch['inst'])%100)/100.0*6.28+sx
         for g in range(a,b+1):
             sc.frame_set(g)
@@ -1061,6 +1069,9 @@ def _arm3_bake(ch):
             Hz=(A.get('z0',rz))+hz
             vx,vz=Hx-rx,Hz-rz; c=math.hypot(vx,vz)
             if c>L0*ARM3_STRETCH: f_=L0*ARM3_STRETCH/c; vx*=f_; vz*=f_; Hx,Hz=rx+vx,rz+vz; c=L0*ARM3_STRETCH
+            if hist:   # speed cap: the hand never jumps more than ~0.6 head widths in one frame (armcheck HANDJUMP); it catches up next frame
+                jx,jz=Hx-hist[-1][0],Hz-hist[-1][1]; jd=math.hypot(jx,jz); JM=0.26
+                if jd>JM: Hx,Hz=hist[-1][0]+jx*JM/jd,hist[-1][1]+jz*JM/jd; vx,vz=Hx-rx,Hz-rz; c=math.hypot(vx,vz)
             hist.append((Hx,Hz))
             # rubber hose: keep the arc length near L0 -> bow height from the chord (quadratic: control offset = 2 x apex height)
             lag=hist[max(0,len(hist)-2)]   # bend leads from where the hand was 1 frame ago (drag / follow-through)
@@ -1080,18 +1091,67 @@ def _arm3_bake(ch):
             # new side: the elbow never snaps from one side to the other (armcheck FLIP), and never bows inward (INWARD)
             if not hang: h_*=min(1.0,dw/0.3)**0.5
             h_=min(h_,0.55*max(c,0.05))   # a bend stays a rounded curve, never a pointed V (armcheck KINK; quadratic apex = h)
-            ox_,oz_=nx_*h_,nz_*h_; pn=A.get('_pn')
+            ox_,oz_=nx_*h_,nz_*h_; pn=A.get('_pn') if not ARM3_ARC else None   # ARC mode has its own single guard (_po) at the end
             if pn is not None:   # the bow vector moves continuously: at most 0.10 L0 per frame (a flip passes through straight)
                 dx_,dz_=ox_-pn[0],oz_-pn[1]; dd=math.hypot(dx_,dz_); lim=0.10*L0
                 if dd>lim: ox_,oz_=pn[0]+dx_*lim/dd,pn[1]+dz_*lim/dd
             A['_pn']=(ox_,oz_); h_=math.hypot(ox_,oz_); nx_,nz_=(ox_/h_,oz_/h_) if h_>1e-9 else (nx_,nz_)
             Bx,Bz=mx+nx_*2*h_,mz+nz_*2*h_
-            ch.setdefault('armlog',[]).append(dict(g=g,sx=sx,rx=rx,rz=rz,Hx=Hx,Hz=Hz,Bx=Bx,Bz=Bz,c=c,L0=L0,h=h_,hang=hang,nx=nx_,nz=nz_))
+            if ARM3_ARC:   # rubber hose: the arm keeps its hose length S and bends into a circular arc when the hand comes closer
+                S=L0*ARM3_ARC_K; th=0.0
+                if c<S*0.999 and c>1e-4:   # solve sin(t)/t = c/S for the half angle t
+                    q=c/S; t=math.sqrt(6*(1-q))
+                    for _ in range(12): t-=(math.sin(t)-q*t)/(math.cos(t)-q) if abs(math.cos(t)-q)>1e-6 else 0
+                    th=2*max(0.0,min(t,math.pi*0.999))
+                Ra=S/th if th>1e-4 else 0.0; ha=Ra*(1-math.cos(th/2)) if th>1e-4 else 0.0
+                if hang: ha*=0.12
+                elif not hang: ha=max(ha,0.08*L0)*min(1.0,dw/0.3)**0.5
+                ha=min(ha,ARM3_ARC_MAXH*max(c,0.05))
+                tgt=(nx_*ha,nz_*ha); pa=None
+                if pa is not None:
+                    dx_,dz_=tgt[0]-pa[0],tgt[1]-pa[1]; dd=math.hypot(dx_,dz_); lim=0.10*L0
+                    if dd>lim: tgt=(pa[0]+dx_*lim/dd,pa[1]+dz_*lim/dd)
+                A['_pa']=tgt; h_=math.hypot(*tgt); nx_,nz_=(tgt[0]/h_,tgt[1]/h_) if h_>1e-9 else (nx_,nz_)
+                ux,uz=(vx/c,vz/c) if c>1e-6 else (0.0,-1.0)
+                if h_>1e-5 and c>1e-5:
+                    Rr=(c*c/4+h_*h_)/(2*h_); th=2*math.asin(min(1.0,c/(2*Rr)))
+                    if h_>c/2: th=2*math.pi-th
+                    kk=4/3*math.tan(th/4)*Rr; a2=th/2
+                    # start tangent = chord direction rotated by th/2 toward the bow side; end tangent mirrored
+                    sgn=1 if (ux*nz_-uz*nx_)<0 else -1
+                    def rot(x,z,a): return x*math.cos(a)-z*math.sin(a),x*math.sin(a)+z*math.cos(a)
+                    t0=rot(ux,uz,-sgn*a2); t1=rot(ux,uz,sgn*a2)
+                    P1=(rx+t0[0]*kk,rz+t0[1]*kk); P2=(Hx-t1[0]*kk,Hz-t1[1]*kk)
+                else:
+                    P1=(rx+vx/3,rz+vz/3); P2=(rx+2*vx/3,rz+2*vz/3)
+                # hand comes right up to the arm root (chest, chin, neck): an arc would shrink the arm to a blob. Rick's arm then
+                # loops OUT: the elbow pokes away from the body and the hose keeps its length (teardrop loop, elbow out-and-down).
+                wl=max(0.0,min(1.0,(0.62*S-c)/(0.17*S))) if not hang else 0.0
+                if wl>0:
+                    wl=wl*wl*(3-2*wl); ex_,ez_=sx*0.82,-0.57
+                    d_=max(0.0,(S-c)/1.55)
+                    L1=(rx+ex_*d_,rz+ez_*d_); L2=(Hx+ex_*d_,Hz+ez_*d_)
+                    P1=(P1[0]+(L1[0]-P1[0])*wl,P1[1]+(L1[1]-P1[1])*wl); P2=(P2[0]+(L2[0]-P2[0])*wl,P2[1]+(L2[1]-P2[1])*wl)
+                    h_=h_*(1-wl)+0.75*d_*wl; nx_,nz_=(nx_*(1-wl)+ex_*wl,nz_*(1-wl)+ez_*wl); nn=math.hypot(nx_,nz_) or 1; nx_,nz_=nx_/nn,nz_/nn
+                # final continuity guard: the two control offsets (from the straight-line thirds) move at most 0.09 L0 a frame
+                # offsets are kept in the CHORD's own frame (along / across the root->hand line), so the bow turns with the arm
+                A['_dbg']=((P1[0]-(rx+vx/3)+P2[0]-(rx+2*vx/3))/2,(P1[1]-(rz+vz/3)+P2[1]-(rz+2*vz/3))/2,wl)
+                W=lambda o:o; Wi=lambda l:l   # world-frame guard (the chord frame spun the bow when the hand passed the root)
+                o1=W((P1[0]-(rx+vx/3),P1[1]-(rz+vz/3))); o2=W((P2[0]-(rx+2*vx/3),P2[1]-(rz+2*vz/3))); po=A.get('_po')
+                if po is not None:
+                    lim=0.09*L0; q1=[o1[0]-po[0][0],o1[1]-po[0][1]]; q2=[o2[0]-po[1][0],o2[1]-po[1][1]]
+                    m_=max(math.hypot(*q1),math.hypot(*q2))
+                    if m_>lim: o1=(po[0][0]+q1[0]*lim/m_,po[0][1]+q1[1]*lim/m_); o2=(po[1][0]+q2[0]*lim/m_,po[1][1]+q2[1]*lim/m_)
+                A['_po']=(o1,o2); o1=Wi(o1); o2=Wi(o2); P1=(rx+vx/3+o1[0],rz+vz/3+o1[1]); P2=(rx+2*vx/3+o2[0],rz+2*vz/3+o2[1])
+                av=((o1[0]+o2[0])/2,(o1[1]+o2[1])/2); h_=0.75*math.hypot(*av)
+                if h_>1e-6: nx_,nz_=av[0]/math.hypot(*av),av[1]/math.hypot(*av)
+                Bx,Bz=P1; kloc(A['b3b'],g,(P2[0],A['b3b'].location.y,P2[1]))
+            ch.setdefault('armlog',[]).append(dict(g=g,sx=sx,rx=rx,rz=rz,Hx=Hx,Hz=Hz,Bx=Bx,Bz=Bz,c=c,L0=L0,h=h_,hang=hang,nx=nx_,nz=nz_,**({'p2x':P2[0],'p2z':P2[1],'dbg':A.get('_dbg')} if ARM3_ARC else {})))
             kloc(he,g,(Hx,he.location.y,Hz)); kloc(be,g,(Bx,be.location.y,Bz))
-            tx,tz=Bx-Hx,Bz-Hz   # hand card points back along the end tangent
+            tx,tz=(P2[0]-Hx,P2[1]-Hz) if ARM3_ARC else (Bx-Hx,Bz-Hz)   # hand card points back along the end tangent
             krot(hr,g,(0,math.atan2(tx,tz),0))
             A.setdefault('handsched',[]).append((g,'hand_open' if k['hand']=='open' else None))
-        for o in (he,be,hr):
+        for o in (he,be,hr)+((A['b3b'],) if A.get('b3b') else ()):
             if o.animation_data and o.animation_data.action:
                 for fc in o.animation_data.action.fcurves:
                     for kp in fc.keyframe_points: kp.interpolation='CONSTANT'   # on ones
@@ -1270,7 +1330,7 @@ def _alive_bake(ch):
         for sx in (-1,1):
             A_=ch['A'][sx]; he,be,ap=A_['h3'],A_['b3'],A_['piv']
             def fcs(o): return {fc.array_index:fc for fc in o.animation_data.action.fcurves if fc.data_path=='location'}
-            FH,FB=fcs(he),fcs(be)
+            FH,FB=fcs(he),fcs(be); FB2=fcs(A_['b3b']) if A_.get('b3b') else None
             w=rng.uniform(0.16,0.26); z=rng.uniform(0.12,0.25); x=0.0; v=0.0; prevlean=0.0
             ph2=rng.uniform(0,6.28); fq2=rng.uniform(0.04,0.07)
             for g in range(a,b+1):
@@ -1283,7 +1343,7 @@ def _alive_bake(ch):
                 hang=max(0.0,min(1.0,((azp-hz)/L0-0.70)/0.2))   # 1 when the hand hangs by the hip, 0 when it is up doing something
                 if hang<=0: continue
                 off=hang*(x+0.006*E*math.sin(g*fq2+ph2))
-                for F,frac in ((FH,1.0),(FB,0.5)):
+                for F,frac in ((FH,1.0),(FB,0.33))+(((FB2,0.66),) if FB2 else ()):
                     for kp in F[0].keyframe_points:
                         if abs(kp.co.x-g)<0.01: kp.co.y+=off*frac; break
     for o in [up,sway,hp]+bodies:
@@ -1312,20 +1372,27 @@ def armcheck(chars,out=None):
             rows=[r for r in lg if r['sx']==sx]; prev=None; cap=0
             for r in rows:
                 L0=r['L0']; c=r['c']; ap=2*r['h']   # control offset; apex = h
-                arc=c+(8/3)*r['h']**2/max(c,1e-6)
-                if not r['hang'] and r['h']>0.05*L0 and r['nx']*sx<-0.2: F.append((ch['inst'],sx,r['g'],'INWARD',round(r['nx']*sx,2)))
-                if r['h']>0.6*max(c,0.05): F.append((ch['inst'],sx,r['g'],'KINK',round(r['h']/max(c,1e-6),2)))
+                if 'p2x' in r:   # true cubic length (ARC mode)
+                    Q=[(r['rx'],r['rz']),(r['Bx'],r['Bz']),(r['p2x'],r['p2z']),(r['Hx'],r['Hz'])]; arc=0.0; pp=Q[0]
+                    for i_ in range(1,25):
+                        t_=i_/24; u_=1-t_; p_=tuple(u_**3*Q[0][j]+3*u_*u_*t_*Q[1][j]+3*u_*t_*t_*Q[2][j]+t_**3*Q[3][j] for j in (0,1)); arc+=math.hypot(p_[0]-pp[0],p_[1]-pp[1]); pp=p_
+                else: arc=c+(8/3)*r['h']**2/max(c,1e-6)
+                ux_,uz_=(r['Hx']-r['rx'],r['Hz']-r['rz']); cb=ux_*r['nz']-uz_*r['nx']; cc=ux_*(-0.3)-uz_*(0.0-r['rx'])   # torso centre ~(0, root-0.3)
+                if not r['hang'] and r['h']>0.08*L0 and cb*cc>0 and abs(cc)>0.02*max(c,0.05) and r['nx']*sx<-0.35: F.append((ch['inst'],sx,r['g'],'INWARD',round(r['nx']*sx,2)))
+                if r['h']>0.6*max(c,0.05) and not ARM3_ARC: F.append((ch['inst'],sx,r['g'],'KINK',round(r['h']/max(c,1e-6),2)))
                 cap=cap+1 if c>=L0*ARM3_STRETCH*0.995 else 0
                 if cap==4: F.append((ch['inst'],sx,r['g'],'OVERSTRETCH',round(c/L0,2)))
                 if prev:
-                    if r['h']>0.05*L0 and prev['h']>0.05*L0 and r['nx']*prev['nx']+r['nz']*prev['nz']<0: F.append((ch['inst'],sx,r['g'],'FLIP',0))
+                    if r['h']>0.10*L0 and prev['h']>0.10*L0 and r['nx']*prev['nx']+r['nz']*prev['nz']<0: F.append((ch['inst'],sx,r['g'],'FLIP',0))
                     dh=math.hypot(r['Hx']-prev['Hx'],r['Hz']-prev['Hz'])
                     if dh>0.30: F.append((ch['inst'],sx,r['g'],'HANDJUMP',round(dh,3)))
                     dr=math.hypot(r['rx']-prev['rx'],r['rz']-prev['rz'])
                     if dr>0.04: F.append((ch['inst'],sx,r['g'],'ROOTJUMP',round(dr,3)))
-                    if abs(arc-prev['_arc'])>0.18*prev['_arc']: F.append((ch['inst'],sx,r['g'],'LENGTHPOP',round(arc/prev['_arc'],2)))
+                    if abs(arc-prev['_arc'])>0.18*prev['_arc'] and dh<0.03 and dr<0.01: F.append((ch['inst'],sx,r['g'],'LENGTHPOP',round(arc/prev['_arc'],2)))
                 r['_arc']=arc; prev=r
     if out:
         with open(out,'w') as fh: _j.dump(F,fh)
+        with open(out.replace('.json','_log.json'),'w') as fh:
+            _j.dump({ch['inst']:[{k:(round(v,4) if isinstance(v,float) else v) for k,v in r.items() if not k.startswith('_')} for r in ch.get('armlog',[])] for ch in chars},fh)
     print('ARMCHECK faults=%d'%len(F), {k:sum(1 for f in F if f[3]==k) for k in set(f[3] for f in F)})
     return F

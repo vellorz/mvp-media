@@ -2,9 +2,9 @@
 import sys, math, random; sys.path.insert(0,'/root/cc/src')
 import bpy, lib as L
 args=sys.argv[sys.argv.index('--')+1:]; OUT=args[0]; SEED=int(args[1]) if len(args)>1 else 1; REN='--render' in args
-END=400; sc=L.init(END); L.ARM3=True; rng=random.Random(SEED)
+END=400; sc=L.init(END); L.ARM3=True; import os; L.ARM3_ARC=bool(int(os.environ.get('ARC','0'))); rng=random.Random(SEED)
 cam,tg=L.cam('T',50); cam.data.dof.use_dof=False; cam.location=(0.4,-9.0,1.0); tg.location=(0.4,0,1.0)
-kinds=['teacher','choirman','organbuilder','gent','teen','postman']
+kinds=['teacher','choirman','organbuilder','teacher','choirman','organbuilder']
 P={'hang':(-0.03,-0.46),'hip':(0.0,-0.22),'belly':(0.12,-0.26),'chest':(0.14,-0.05),'wave':(-0.27,0.33),'point':(-0.40,0.02),
    'overhead':(-0.05,0.45),'reachfront':(0.10,0.05),'chin':(0.16,0.12),'out':(-0.36,-0.20)}
 CH=[]

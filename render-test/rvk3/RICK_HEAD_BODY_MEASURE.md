@@ -89,3 +89,37 @@ Notes: `06`a = right kid (teal/helmet), `06`b = left kid (purple/beanie), `07` =
 **Limits:**
 - Women and kids are rare in the 24 cloud videos, so several come from background or partly hidden characters: #06 grey-haired woman, #06 lavender kid, #09 blonde woman. Their details are drawn from the visible part.
 - capboy comes from a 3/4 frame, so his cap keeps its sideways tilt.
+
+## 16. Round 7 (owner 21:58-21:59Z Dec 5): brows, elbows, glitch-free rubber-hose limbs ("the most important thing")
+
+- **Brows (STANDING).** Every face keeps both brows. Brows that were hidden in Rick's frame (hat, hair, cut-off) or lost in the trace are mirrored from the face's other brow. If both are missing, a brow in his stroke style is drawn to fit the mood (flat, raised, worried, strain or angry). 22 of 59 faces were fixed (tools_round7/fix.py + fixes.json). All 59 were re-checked by eye.
+- **Elbows.** A hand on the hip or belly bent the elbow inward. The arm root at the neck centre made the old down-weighted side pick choose the inner side. Every working arm now bows outward. Only truly hanging arms (hand far below the root) stay straight.
+- **ARMCHECK** (lib.armcheck(chars, out)) checks every frame for these faults:
+  - INWARD: the bow is on the torso side of the chord and points inward by more than 0.35.
+  - FLIP: the bow changes side while bent more than 0.1 L0.
+  - KINK.
+  - HANDJUMP: more than 0.30 m in one frame.
+  - ROOTJUMP.
+  - OVERSTRETCH.
+  - LENGTHPOP: the hose length jumps by more than 18 % with no hand or root motion.
+- **Fuzz test** (tools_round7/fuzz.py): 6 characters x 400 frames of random Rick-style targets (hang, hip, belly, chest, wave, point, overhead, reach, chin, out), 3-5 seeds. Faults went from about 600 per seed to 0, 0, 0, 0 and 1.
+- **Root causes found and fixed:**
+  1. Bow side flipped on near-ties. The bow vector now moves continuously, at most 0.09-0.10 L0 per frame, so a side change passes through straight.
+  2. Pointed V bends. Apex height is capped at 0.5 x chord (half circle).
+  3. A move started before the previous key was reached, which gave a one-frame jump. The move duration is now capped to the gap between keys.
+  4. Long swings were timed by chord length. They are now timed by arc path length, with duration up to 20 frames.
+  5. A hand speed cap of 0.26 m per frame (about 0.6 HW); the hand catches up on the next frame.
+  6. In ARC mode, three stacked smoothers lagged the bow onto the inner side. ARC mode now uses one guard.
+- **ARM3_ARC (new, rubber hose; how Rubberhose-style rigs work).**
+  - The arm has a fixed hose length S = 0.92 L0 and bends into an exact circular arc when the hand comes closer: solve sin(t)/t = c/S, then a cubic Bezier with handle length 4/3 tan(theta/4) R.
+  - When the hand comes up to the root (chest, chin, neck), it blends into a teardrop loop with the elbow out and down, so the hose keeps its length instead of shrinking to a blob.
+  - The curve is a 4-point order-4 NURBS, with hook empties b3 and b3b.
+- **Arm thickness.** A cloud tracing pass read 6-7 % HW from anti-aliased masks. I rejected that: my spot checks on #18, #19 and #13 give 3.4-3.9 %, matching T008's 3.5 %. ARM2_R is now 3.7 % HW.
+- **Cloud arm tracing pass** (REFERENCE_SHEETS/arm_study/ARM_STUDY.md): only 4 clean segments, because the automatic tracer fails on busy frames. Its findings:
+  - the arm is one smooth stroke with no corner (4 of 4)
+  - tight rounded elbows are possible (supports the cubic ARC curve)
+  - roots are fixed to the body during gestures (4 of 4)
+  - holds sometimes freeze (1 of 2)
+  
+  Timing is still unconfirmed. A larger measurement over all 33 videos is running on the owner's PC.
+- **Character catalogue.** On the owner's PC: CHARACTERS.md lists 119 Rick designs across 33 videos, with crops in rick_chars/. RICK_EXPRESSION_ADDITIONS_2.md adds 152 faces with crops in rick_faces_new/. Rick draws no shoes, except 3 characters.

@@ -13,7 +13,7 @@ P=[('17_004 spear across','front',(0.05,-0.28),(0.08,-0.26)),
    ('25_001 3/4 walk','3q',(0.10,-0.42),(-0.10,-0.42))]
 X=[-2.4,-1.2,0,1.2,2.4]
 for i,(lab,v,r,l) in enumerate(P):
-    ch=L.char(f'C{i}',KIND,'T',(X[i],0,0),(0,4),'neutral',arms=('arm','arm')); ch['view']=v
+    ch=L.char(f'C{i}',KIND,'T',(X[i],0,0),(0,4),'neutral',arms=('arm','arm')); ch['view']=v; ch['walk3q']=('walk' in lab)
     L.rhand(ch,1,0,*r,root=None if AUTO else 1.0); L.rhand(ch,-1,0,*l,root=None if AUTO else 1.0); L.finish(ch)
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs['Color'].default_value=(0.80,0.78,0.74,1)
 sc.camera=cam; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=8; sc.cycles.device='CPU'; sc.cycles.use_denoising=False

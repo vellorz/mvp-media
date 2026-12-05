@@ -852,22 +852,23 @@ def pose2(ch,sx,f,sh,el,hold=None,overshoot=0,trans=6):
 # (walks, turned to someone, reaching forward): near arm at the centre 14/19, edge only for raised/waving arms.
 # u = 1 torso edge (old fixed shoulder), 0 = neck centre under the chin. The arm noodle is drawn over the torso, behind the face.
 ROOT_AUTO=True
+ROOT_CHEST=-0.05   # T010: active 3/4 near-arm root at chest centre / mid-torso front, below the shoulder line
 ROOT_DZ=0.035   # a centred root tucks up under the chin (Rick: the root hides behind the head, 50/52)
-def aroot(ch,sx,f,u,trans=4):
-    """key arm sx's root: u 1 = torso edge, 0 = neck centre; moves over `trans` frames like the arm itself"""
+def aroot(ch,sx,f,u,trans=None,dz=None):
+    """key arm sx's root: u 1 = torso edge, 0 = torso centre line; dz = height offset (chin + / chest -). A turn's root slide takes
+    0.6-0.8 s in Rick (T010 clips 02, 29): default transition = 4 f + 14 f per full edge-to-centre move."""
     A=ch['A'][sx]; ap=A['piv']
     if 'x0' not in A: A['x0']=ap.location.x
-    if trans and A.get('u') is not None and abs(A['u']-u)>1e-3: kloc(ap,f-trans,(A['x0']*A['u'],ap.location.y,A.get('z0',ap.location.z)+ROOT_DZ*(1-A['u'])))
     if 'z0' not in A: A['z0']=ap.location.z
-    kloc(ap,f,(A['x0']*u,ap.location.y,A['z0']+ROOT_DZ*(1-u))); A['u']=u
-def root_for(ch,sh,el):
-    """pick u from where the hand lands (Rick rule above): hand outside the torso -> edge; hand in front of the torso -> neck centre;
-    turned bodies (ch['view'] '3q'/'side') -> centre unless the arm is raised overhead (sh >= 100)"""
-    lu,lf=ARM2_LU,ARM2_LF; a=math.radians(sh); ex=-math.sin(a)*lu
-    e=180 if el is None else el; fd=_fold_for(sh,e); a2=a-math.radians(180-e)*fd; hx=ex-math.sin(a2)*lf   # + = toward the midline
-    shx=GEO['tall'][1]; u=1.0 if hx<=0 else (0.15 if hx>=0.6*shx else 1.0-0.85*hx/(0.6*shx))
-    if ch.get('view') in ('3q','side') and sh<100: u=min(u,0.2)
-    return u
+    if dz is None: dz=ROOT_DZ*(1-u)
+    pu,pdz=A.get('u'),A.get('dz',0.0)
+    if trans is None: trans=int(round(4+14*abs((pu if pu is not None else u)-u)))
+    if trans and pu is not None and (abs(pu-u)>1e-3 or abs(pdz-dz)>1e-4): kloc(ap,f-trans,(A['x0']*pu,ap.location.y,A['z0']+pdz))
+    kloc(ap,f,(A['x0']*u,ap.location.y,A['z0']+dz)); A['u']=u; A['dz']=dz
+def root_for(ch,sh,el,sx=1):
+    lu,lf=ARM2_LU,ARM2_LF; a=math.radians(sh); ex,ez=-math.sin(a)*lu,-math.cos(a)*lu
+    e=180 if el is None else el; fd=_fold_for(sh,e); a2=a-math.radians(180-e)*fd
+    return _u_for_hand(ch,ex-math.sin(a2)*lf,ez-math.cos(a2)*lf,sx)
 def _ik_from_root(sh,el,d,dz=0.0):
     """same hand point, shoulder moved d metres toward the midline: re-solve (sh, el) keeping the fold side (2-bone IK).
     Rick draws the line from the neck to wherever the action puts the hand, so the hand target never moves with the root."""
@@ -881,20 +882,33 @@ def _ik_from_root(sh,el,d,dz=0.0):
     return phi+fd*beta, inner, fd
 _rarm_pre_root=rarm
 def rarm(ch,sx,f,sh,el=None,root=None):
-    u=root if root is not None else (root_for(ch,sh,el) if (ROOT_AUTO and ch.get('arm2')) else None)
-    if u is None or u>0.999: _rarm_pre_root(ch,sx,f,sh,el)
+    if root is not None: u,dz=root,ROOT_DZ*(1-root)
+    elif ROOT_AUTO and ch.get('arm2'): u,dz=root_for(ch,sh,el,sx)
+    else: u=None
+    if u is None or (u>0.999 and abs(dz)<1e-4): _rarm_pre_root(ch,sx,f,sh,el)
     else:
-        sh2,el2,fd=_ik_from_root(sh,el,GEO['tall'][1]*(1-u),ROOT_DZ*(1-u)); arm(ch,sx,f,-sh2); elbow(ch,sx,f,el2,fd)
-    if u is not None: aroot(ch,sx,f,u)
-def _u_for_hand(ch,hx,hz):
-    shx=GEO['tall'][1]; u=1.0 if hx<=0 else (0.15 if hx>=0.6*shx else 1.0-0.85*hx/(0.6*shx))
-    if ch.get('view') in ('3q','side') and hz<0.25: u=min(u,0.2)
-    return u
+        sh2,el2,fd=_ik_from_root(sh,el,GEO['tall'][1]*(1-u),dz); arm(ch,sx,f,-sh2); elbow(ch,sx,f,el2,fd)
+    if u is not None and ch.get('arm2'): aroot(ch,sx,f,u,dz=dz)
+def _u_for_hand(ch,hx,hz,sx=1):
+    """-> (u, dz). Front: my 52-crop read (hand outside -> edge, hands in front -> neck). Turned bodies: Antigravity T010 (20 chars,
+    15 videos, MEASURED): 3/4 IDLE keeps both roots at the shoulder edge (5/5); the FAR arm stays at the edge or hidden (5/5 + 7 occ);
+    the NEAR arm of an active 3/4/side pose moves onto the torso (11/12: chest centre 6, mid-torso front 4, neck base 1 on a high
+    reach); a steady 3/4 walk keeps it inside the front torso at 0.12-0.27 of torso width (u ~0.4)."""
+    shx=GEO['tall'][1]
+    v=ch.get('view')
+    if v in ('3q','side'):
+        if sx!=ch.get('near',1): return 1.0,0.0
+        if ch.get('idle'): return 1.0,0.0
+        if ch.get('walk3q') or ch.get('walk'): return 0.4,ROOT_CHEST
+        if hz>0.15: return 0.05,ROOT_DZ   # high reach: neck base
+        return 0.08,ROOT_CHEST            # carry / point / talk: chest centre
+    u=1.0 if hx<=0 else (0.15 if hx>=0.6*shx else 1.0-0.85*hx/(0.6*shx))
+    return u,ROOT_DZ*(1-u)
 def rhand(ch,sx,f,hx,hz,root=None,fold=None):
     """place arm sx's hand at (hx inward toward the midline, hz up), metres from the torso-edge shoulder, and draw the arm from
     wherever its root belongs (Rick: the action decides the hand, the line runs from the root to it). fold +1 inward, -1 outward."""
-    u=_u_for_hand(ch,hx,hz) if root is None else root
-    lu,lf=ARM2_LU,ARM2_LF; d,dz=GEO['tall'][1]*(1-u),ROOT_DZ*(1-u); vx,vz=hx-d,hz-dz
+    u,dz=_u_for_hand(ch,hx,hz,sx) if root is None else (root,ROOT_DZ*(1-root))
+    lu,lf=ARM2_LU,ARM2_LF; d=GEO['tall'][1]*(1-u); vx,vz=hx-d,hz-dz
     L=max(abs(lu-lf)+1e-4,min(lu+lf-1e-4,math.hypot(vx,vz)))
     inner=math.degrees(math.acos(max(-1,min(1,(lu*lu+lf*lf-L*L)/(2*lu*lf)))))
     beta=math.degrees(math.acos(max(-1,min(1,(lu*lu+L*L-lf*lf)/(2*lu*L)))))
@@ -902,7 +916,7 @@ def rhand(ch,sx,f,hx,hz,root=None,fold=None):
     if fold is None:   # elbow bends away from the head side, so a hand raised to the face keeps its elbow low and out (Rick 05/24)
         fold=1 if vz<0 else -1
     arm(ch,sx,f,-(phi+fold*beta)); elbow(ch,sx,f,inner,fold)
-    if ch.get('arm2'): aroot(ch,sx,f,u)
+    if ch.get('arm2'): aroot(ch,sx,f,u,dz=dz)
 _char_pre_arm2=char
 def char(*a,**k):
     ch=_char_pre_arm2(*a,**k)

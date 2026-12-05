@@ -10,7 +10,7 @@ K=[(0,'front',IDLE),(10,'front',IDLE),(20,'front',((0.13,-0.24),(0.13,-0.26))),(
    (44,'front',((-0.16,0.26),(-0.04,-0.48))),(50,'front',((-0.10,0.30),(-0.04,-0.48))),(56,'front',((-0.16,0.26),(-0.04,-0.48))),(64,'front',((-0.16,0.26),(-0.04,-0.48))),
    (72,'3q',((0.12,-0.42),(-0.10,-0.42))),(80,'3q',((-0.08,-0.42),(0.14,-0.42))),(88,'3q',((0.12,-0.42),(-0.10,-0.42))),(96,'3q',((-0.08,-0.42),(0.14,-0.42)))]
 for f,v,(r,l) in K:
-    ch['view']=v; L.rhand(ch,1,f,*r); L.rhand(ch,-1,f,*l)
+    ch['view']=v; ch['walk3q']=(v=='3q'); L.rhand(ch,1,f,*r); L.rhand(ch,-1,f,*l)
 L.faces(ch,[(0,'neutral'),(40,'smile')])
 L.finish(ch)
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs['Color'].default_value=(0.80,0.78,0.74,1)

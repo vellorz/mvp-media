@@ -248,6 +248,21 @@ def head(name,fk):
         HREG=X.hat_region(HAT); X.restore_under_hat(im,PRE,HREG.crop((0,PT,1024,PT+1024)))
     _FH=None; _TL=None
     if c.get('fhair'): _fh=Image.new('RGBA',(1024,1024),(0,0,0,0)); X.fhair(_fh,c['fhair'],c.get('fhaircol',c.get('hair',(60,40,30))),K,dx=TD); _FH=_fh   # Dec 5 owner 10:33Z: placed later by _fh_fit, clear of the mouth
+    if _FH is not None and _tr is not None and c['fhair'] not in FH_JAW:   # Dec 5 owner 13:45Z round 3: make ROOM for the moustache
+        # instead of squashing it to a sliver: Rick's moustached faces carry the mouth lower (17_004, 22_005, 04_007), so the traced
+        # mouth slides down (max 70 px, chin limit 850) until the moustache fits between the eyes and the mouth at >= 75 % height.
+        _ey_,_eyy_,_mo_=_classify(_tr)
+        if _mo_ and _ey_:
+            _A=np.array(_FH.getchannel('A'))>8; _r=np.nonzero(_A.any(1))[0]
+            if len(_r):
+                _b=np.nonzero(np.diff(_r)>6)[0]; _h=(_r[_b[0]] if len(_b) else _r[-1])-_r[0]
+                _af={'droop':0.45,'curled':0.8,'walrus':0.8}.get(c['fhair'],1.0)
+                _mt=min(q[1] for p_ in _mo_ for q in p_['pts']); _mbot=max(q[1] for p_ in _mo_ for q in p_['pts'])
+                _eb=max(e_[5] for e_ in _ey_)
+                _sh=int(max(0,min(70,850-_mbot,(_af*_h*0.75+22+14)-(_mt-_eb))))
+                if _sh>0:
+                    _mid_=set(id(p_) for p_ in _mo_)
+                    _tr=dict(_tr,polys=[dict(p_,pts=[[q[0],q[1]+_sh] for q in p_['pts']]) if id(p_) in _mid_ else p_ for p_ in _tr['polys']])
     feat,d=new(1024,1024)
     if _tr is not None:   # Dec 5 owner "I want everything copied": Rick's own eye/brow/mouth shapes traced from his frames (rick_face_traces.json)
         _tl=Image.new('RGBA',(1024,1024),(0,0,0,0)); _td=ImageDraw.Draw(_tl)

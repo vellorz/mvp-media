@@ -499,7 +499,7 @@ def rick_char(c):
     if not c.get('rick'): return None
     if RICKCH is None:
         import json as _j; RICKCH = _j.load(open('/root/cc/src/rick_char_traces.json'))
-    return RICKCH.get(c['rick'])
+    return RICKCH.get(c['rick'], {})
 RICKOF = None
 def rick_outfit(c):
     global RICKOF

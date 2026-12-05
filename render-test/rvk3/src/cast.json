@@ -70,16 +70,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   128,
-   92,
-   62
+   140,
+   202,
+   255
   ],
   "legs": [
-   60,
-   50,
-   44
+   97,
+   85,
+   100
   ],
-  "cue": "vest",
   "body": "tall",
   "mouth_side": -1,
   "turn": -0.35,
@@ -93,15 +92,14 @@
    48,
    32
   ],
-  "fhair": "pencil",
   "fhaircol": [
    70,
    48,
    32
   ],
   "rim": "amber",
-  "tex": "tweed",
-  "hairdo": "cowlick"
+  "rick": "office",
+  "rick_src": "#12"
  },
  "choirman": {
   "library": "all",
@@ -115,16 +113,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   84,
-   120,
-   92
+   202,
+   144,
+   37
   ],
   "legs": [
-   50,
-   50,
-   44
+   97,
+   71,
+   80
   ],
-  "cue": "sweater",
   "body": "round",
   "mouth_side": -1,
   "turn": -0.4,
@@ -138,9 +135,6 @@
    140
   ],
   "rim": "amber",
-  "tex": "knit",
-  "hairdo": "messy",
-  "fhair": "chevron",
   "fhaircol": [
    160,
    150,
@@ -167,7 +161,9 @@
     "up",
     "line"
    ]
-  }
+  },
+  "rick": "oldrail",
+  "rick_src": "#03"
  },
  "organbuilder": {
   "library": "all",
@@ -181,16 +177,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   150,
-   110,
-   70
+   48,
+   160,
+   148
   ],
   "legs": [
    60,
-   52,
-   44
+   34,
+   45
   ],
-  "cue": "apron",
   "body": "round",
   "mouth_side": 1,
   "turn": 0.4,
@@ -204,21 +199,20 @@
    90,
    60
   ],
-  "hairdo": "messy",
-  "fhair": "droop",
   "fhaircol": [
    120,
    90,
    60
   ],
-  "hat3d": "flatcap3d",
   "hatcol": [
    90,
    74,
    60
   ],
   "hat_tilt": 8,
-  "rim": "amber"
+  "rim": "amber",
+  "rick": "railman",
+  "rick_src": "#03"
  },
  "singerW": {
   "library": [
@@ -251,16 +245,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   190,
-   60,
-   64
+   255,
+   159,
+   173
   ],
   "legs": [
    60,
    40,
    40
   ],
-  "cue": "apron",
   "body": "tall",
   "mouth_side": -1,
   "turn": -0.4,
@@ -273,7 +266,9 @@
    60
   ],
   "hairstyle": "bun",
-  "rim": "amber"
+  "rim": "amber",
+  "rick": "bunmum",
+  "rick_src": "#13"
  },
  "singerM": {
   "library": [
@@ -306,16 +301,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   70,
-   104,
-   74
+   38,
+   34,
+   40
   ],
   "legs": [
    70,
    56,
    40
   ],
-  "cue": "vest",
   "body": "short",
   "mouth_side": 1,
   "turn": 0.4,
@@ -327,21 +321,20 @@
    70,
    40
   ],
-  "hairdo": "sidepart",
-  "fhair": "curled",
   "fhaircol": [
    100,
    70,
    40
   ],
   "rim": "amber",
-  "hat3d": "tophat3d",
   "hatcol": [
    60,
    80,
    56
   ],
-  "hat_tilt": 6
+  "hat_tilt": 6,
+  "rick": "suitguy",
+  "rick_src": "#19"
  },
  "emperor": {
   "library": [
@@ -473,16 +466,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   120,
-   64,
-   56
+   93,
+   210,
+   201
   ],
   "legs": [
    44,
    40,
    40
   ],
-  "cue": "bowtie",
   "body": "round",
   "mouth_side": -1,
   "turn": -0.4,
@@ -496,14 +488,11 @@
    70,
    56
   ],
-  "hairdo": "cowlick",
-  "fhair": "chevron",
   "fhaircol": [
    90,
    70,
    56
   ],
-  "hat3d": "tophat3d",
   "hatcol": [
    40,
    34,
@@ -511,7 +500,8 @@
   ],
   "hat_tilt": 9,
   "rim": "amber",
-  "tex": "tweed"
+  "rick": "boater",
+  "rick_src": "#05"
  },
  "archivist": {
   "library": [
@@ -544,16 +534,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   150,
-   120,
-   176
+   171,
+   123,
+   250
   ],
   "legs": [
    50,
    50,
    60
   ],
-  "cue": "sweater",
   "body": "short",
   "mouth_side": -1,
   "turn": -0.4,
@@ -569,7 +558,8 @@
   "hairstyle": "bob",
   "hat_tilt": 7,
   "rim": "amber",
-  "tex": "knit"
+  "rick": "blackglasses",
+  "rick_src": "#12"
  },
  "kidS": {
   "library": "all",
@@ -583,16 +573,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   200,
-   60,
-   60
+   30,
+   155,
+   165
   ],
   "legs": [
    50,
    50,
    70
   ],
-  "cue": "scarf",
   "body": "kid",
   "mouth_side": 1,
   "turn": 0.35,
@@ -605,8 +594,6 @@
    200,
    120
   ],
-  "hairdo": "bangs",
-  "hat3d": "beanie3d",
   "hatcol": [
    60,
    110,
@@ -619,7 +606,8 @@
    90
   ],
   "rim": "amber",
-  "tex": "knit"
+  "rick": "headband",
+  "rick_src": "#05"
  },
  "womanS": {
   "library": "all",
@@ -633,16 +621,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   70,
-   96,
-   150
+   120,
+   85,
+   217
   ],
   "legs": [
    50,
    50,
    60
   ],
-  "cue": "scarf",
   "body": "tall",
   "mouth_side": -1,
   "turn": -0.4,
@@ -656,7 +643,6 @@
    40
   ],
   "hairstyle": "bob",
-  "hat3d": "beanie3d",
   "hatcol": [
    200,
    60,
@@ -669,7 +655,8 @@
    80
   ],
   "rim": "amber",
-  "tex": "knit"
+  "rick": "brownbob",
+  "rick_src": "#18"
  },
  "guestM": {
   "library": "all",
@@ -683,16 +670,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   73,
-   85,
-   73
+   249,
+   228,
+   206
   ],
   "legs": [
-   40,
+   60,
    40,
    40
   ],
-  "cue": "vest",
   "body": "tall",
   "mouth_side": 1,
   "turn": 0.4,
@@ -706,14 +692,14 @@
    170,
    110
   ],
-  "hairdo": "spiky",
-  "fhair": "king",
   "fhaircol": [
    200,
    170,
    110
   ],
-  "rim": "amber"
+  "rim": "amber",
+  "rick": "tophat",
+  "rick_src": "#23"
  },
  "guestW": {
   "library": [
@@ -740,16 +726,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   170,
-   90,
-   70
+   69,
+   127,
+   130
   ],
   "legs": [
    60,
    40,
    40
   ],
-  "cue": "pearls",
   "body": "tall",
   "mouth_side": -1,
   "turn": -0.4,
@@ -762,7 +747,9 @@
    30
   ],
   "hairstyle": "bun",
-  "rim": "amber"
+  "rim": "amber",
+  "rick": "blondbun",
+  "rick_src": "#09"
  },
  "fishwife": {
   "library": "all",
@@ -776,16 +763,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   118,
-   118,
-   128
+   49,
+   132,
+   116
   ],
   "legs": [
    46,
    46,
    56
   ],
-  "cue": "sweater",
   "body": "round",
   "mouth_side": 1,
   "turn": 0.4,
@@ -799,8 +785,9 @@
   ],
   "hairstyle": "bob",
   "rim": "amber",
-  "tex": "knit",
-  "rvk_extra": true
+  "rvk_extra": true,
+  "rick": "cateye",
+  "rick_src": "#06"
  },
  "postman": {
   "library": "all",
@@ -814,16 +801,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   40,
-   62,
-   112
+   22,
+   75,
+   168
   ],
   "legs": [
-   34,
-   36,
-   52
+   40,
+   30,
+   40
   ],
-  "cue": "blazer",
   "body": "short",
   "mouth_side": -1,
   "turn": -0.4,
@@ -836,22 +822,21 @@
    60,
    40
   ],
-  "hairdo": "sidepart",
-  "fhair": "toothbrush",
   "fhaircol": [
    90,
    60,
    40
   ],
   "rim": "amber",
-  "hat3d": "flatcap3d",
   "hatcol": [
    40,
    62,
    112
   ],
   "hat_tilt": 6,
-  "rvk_extra": true
+  "rvk_extra": true,
+  "rick": "police",
+  "rick_src": "#13"
  },
  "grandma": {
   "library": "all",
@@ -865,16 +850,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   122,
-   62,
-   92
+   140,
+   167,
+   211
   ],
   "legs": [
    50,
    40,
    50
   ],
-  "cue": "pearls",
   "body": "round",
   "mouth_side": 1,
   "turn": 0.35,
@@ -889,12 +873,9 @@
   ],
   "hairstyle": "bun",
   "rim": "amber",
-  "glasses": [
-   70,
-   46,
-   40
-  ],
-  "rvk_extra": true
+  "rvk_extra": true,
+  "rick": "greyglasses",
+  "rick_src": "#06"
  },
  "sailor": {
   "library": "all",
@@ -908,16 +889,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   34,
-   52,
-   84
+   245,
+   246,
+   250
   ],
   "legs": [
+   50,
    40,
-   40,
-   46
+   50
   ],
-  "cue": "sailor",
   "body": "tall",
   "mouth_side": -1,
   "turn": -0.35,
@@ -930,8 +910,6 @@
    34
   ],
   "rim": "amber",
-  "hairdo": "messy",
-  "fhair": "stubbledots",
   "fhaircol": [
    60,
    44,
@@ -959,14 +937,15 @@
     "line"
    ]
   },
-  "hat3d": "beanie3d",
   "hatcol": [
    196,
    60,
    56
   ],
   "hat_tilt": -8,
-  "rvk_extra": true
+  "rvk_extra": true,
+  "rick": "bandana",
+  "rick_src": "#15"
  },
  "girl": {
   "library": "all",
@@ -980,16 +959,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   236,
-   186,
-   60
+   248,
+   195,
+   32
   ],
   "legs": [
    70,
    50,
    60
   ],
-  "cue": "scarf",
   "body": "kid",
   "mouth_side": -1,
   "turn": -0.35,
@@ -1008,9 +986,10 @@
    96
   ],
   "rim": "amber",
-  "tex": "knit",
   "hairstyle": "bob",
-  "rvk_extra": true
+  "rvk_extra": true,
+  "rick": "pigtails",
+  "rick_src": "#13"
  },
  "teen": {
   "library": "all",
@@ -1024,16 +1003,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   56,
-   148,
-   138
+   48,
+   162,
+   143
   ],
   "legs": [
+   78,
    44,
-   44,
-   60
+   45
   ],
-  "cue": "stripes",
   "body": "tall",
   "mouth_side": 1,
   "turn": 0.4,
@@ -1045,9 +1023,10 @@
    30,
    30
   ],
-  "hairdo": "curly",
   "rim": "amber",
-  "rvk_extra": true
+  "rvk_extra": true,
+  "rick": "glassesguy",
+  "rick_src": "#13"
  },
  "boyF": {
   "library": "all",
@@ -1061,16 +1040,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   190,
-   120,
-   40
+   32,
+   145,
+   147
   ],
   "legs": [
    60,
    60,
    70
   ],
-  "cue": "scarf",
   "body": "kid",
   "mouth_side": 1,
   "turn": 0.35,
@@ -1083,7 +1061,6 @@
    90,
    40
   ],
-  "hairdo": "cowlick",
   "hat_tilt": 8,
   "scarf": [
    60,
@@ -1091,7 +1068,8 @@
    90
   ],
   "rim": "amber",
-  "tex": "knit"
+  "rick": "capboy",
+  "rick_src": "#24"
  },
  "girlF": {
   "library": "all",
@@ -1105,16 +1083,15 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   150,
-   60,
-   120
+   204,
+   166,
+   209
   ],
   "legs": [
    50,
    50,
    70
   ],
-  "cue": "scarf",
   "body": "kid",
   "mouth_side": -1,
   "turn": -0.35,
@@ -1133,9 +1110,9 @@
    96
   ],
   "rim": "amber",
-  "tex": "knit",
   "hairstyle": "bob",
   "rvk_extra": true,
-  "hairdo": "bob"
+  "rick": "lavkid",
+  "rick_src": "#06"
  }
 }

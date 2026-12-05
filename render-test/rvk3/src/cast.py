@@ -304,17 +304,28 @@ def head(name,fk):
         for L_ in ('fh','top'):
             for p_ in RC_.get(L_,[]): od.polygon([(q[0]+(TD if L_=='fh' else TD//2),q[1]+PT) for q in p_['pts']],fill=K if p_['fill']=='K' else tuple(p_['fill'])+(255,))
         _OF=X.rick_outfit(c); _G=(_OF or {}).get('glasses')
+        _fhm=(_OF or {}).get('fh',[])
+        if _fhm:   # hand-traced facial hair; owner 10:33Z rule: it never covers the face's real mouth -> lift it above the traced mouth top
+            _mt=min((q[1] for p__ in (_classify(_tr)[2] if _tr is not None else []) for q in p__['pts']),default=None)
+            _fb=max(q[1] for p__ in _fhm for q in p__['poly']); _dy=min(0,(_mt+FEATDY-28-_fb)) if _mt is not None else 0
+            for p_ in _fhm:
+                P_=[(q[0]+TD,q[1]+_dy+PT) for q in (X._cr(p_['poly'],6) if p_.get('smooth',True) else p_['poly'])]; od.polygon(P_,fill=tuple(p_['fill'])+(255,)); od.line(P_+P_[:1],fill=K,width=p_.get('ink',10),joint='curve')
         for p_ in (_OF or {}).get('top',[]):   # hand-traced hat/hair pieces (our 1024 head space) where the auto trace fails
-            P_=[(q[0]+TD//2,q[1]+PT) for q in p_['poly']]; od.polygon(P_,fill=tuple(p_['fill'])+(255,))
+            P_=[(q[0]+TD//2,q[1]+PT) for q in (X._cr(p_['poly'],6) if p_.get('smooth') else p_['poly'])]; od.polygon(P_,fill=tuple(p_['fill'])+(255,))
             if p_.get('ink',12): od.line(P_+P_[:1],fill=K,width=p_.get('ink',12),joint='curve')
-        if _G:   # Rick's glasses, hand-traced on the grid (ring centres/radii in our 1024 head space)
-            w_=_G.get('w',13)
-            for k_ in ('l','r'):
-                x_,y_,r_=_G[k_]; x_+=TD; y_+=PT
-                if _G.get('shape')=='rect': od.rounded_rectangle([x_-r_*1.15,y_-r_*0.8,x_+r_*1.15,y_+r_*0.8],int(r_*0.25),outline=K,width=w_)
-                else: od.ellipse([x_-r_,y_-r_,x_+r_,y_+r_],outline=K,width=w_)
-            (xl,yl,rl),(xr,yr,rr)=_G['l'],_G['r']
-            od.line([(xl+rl*(1.15 if _G.get('shape')=='rect' else 1)+TD,yl+PT),(xr-rr*(1.15 if _G.get('shape')=='rect' else 1)+TD,yr+PT)],fill=K,width=w_)
+        if _G:   # Rick's glasses, hand-traced on the grid (ring centres/radii, or lens polygons for cat-eye frames, in our 1024 head space)
+            w_=_G.get('w',13); GC=tuple(_G.get('col',(0,0,0))[:3])+(255,) if _G.get('col') else K
+            if _G.get('polys'):
+                LP=[[(q[0]+TD,q[1]+PT) for q in P] for P in _G['polys']]
+                for P in LP: od.line(P+P[:1],fill=GC,width=w_,joint='curve')
+                a=max(LP[0],key=lambda q:q[0]); b=min(LP[1],key=lambda q:q[0]); od.line([a,b],fill=GC,width=w_)
+            else:
+                for k_ in ('l','r'):
+                    x_,y_,r_=_G[k_]; x_+=TD; y_+=PT
+                    if _G.get('shape')=='rect': od.rounded_rectangle([x_-r_*1.15,y_-r_*0.8,x_+r_*1.15,y_+r_*0.8],int(r_*0.25),outline=GC,width=w_)
+                    else: od.ellipse([x_-r_,y_-r_,x_+r_,y_+r_],outline=GC,width=w_)
+                (xl,yl,rl),(xr,yr,rr)=_G['l'],_G['r']
+                od.line([(xl+rl*(1.15 if _G.get('shape')=='rect' else 1)+TD,yl+PT),(xr-rr*(1.15 if _G.get('shape')=='rect' else 1)+TD,yr+PT)],fill=GC,width=w_)
         if TILT: out=out.rotate(TILT,resample=Image.BICUBIC,center=(512,PT+540))
         return out
     if not (PT or PB or HL or HAT or TILT): return im

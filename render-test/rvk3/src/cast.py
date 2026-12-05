@@ -71,6 +71,7 @@ C=X.expand(json.load(open('/root/cc/src/cast.json')))
 TRACES=json.load(open('/root/cc/src/rick_face_traces.json'))
 FEATDY=77; MOUTHUP=65; BROWUP=55; MOUTHCY=715-MOUTHUP; FHDY=FEATDY+105-MOUTHUP   # Dec 5 measured Rick feature placement (RICK_HEAD_BODY_MEASURE.md)
 FH_JAW=('stubbledots','whitebeard','fullbeard')
+FRONT_EYE_DX=None   # set below from the front-facing neutral trace
 def _fh_fit(fh,kind,tr,feat,TD,gap=22):
     """Dec 5 owner 10:33Z: "facial hair must not affect how an expression is interpreted ... mustaches are getting in the way of
     facial expressions and mouths". The face's real mouth (traced polys, or our drawn mouth band) is found first; a moustache is then
@@ -79,9 +80,10 @@ def _fh_fit(fh,kind,tr,feat,TD,gap=22):
     but are cleared from the mouth area plus a margin, so the mouth reads on its own."""
     M=Image.new('L',(1024,1024),0); md=ImageDraw.Draw(M); eyeb=None; EB=[]
     if tr is not None:
+        _ey,_eyy,_mo=_classify(tr); _mid=[id(p_) for p_ in _mo]
         for p_ in tr['polys']:
             cy_=sum(q[1] for q in p_['pts'])/len(p_['pts'])
-            if cy_>680: md.polygon([(q[0]+TD,q[1]) for q in p_['pts']],fill=255)
+            if id(p_) in _mid: md.polygon([(q[0]+TD,q[1]) for q in p_['pts']],fill=255)
             elif cy_>430: yb_=max(q[1] for q in p_['pts']); eyeb=yb_ if eyeb is None else max(eyeb,yb_); EB.append((min(q[0] for q in p_['pts'])+TD,max(q[0] for q in p_['pts'])+TD,yb_))
     else:
         fa=feat.getchannel('A'); y0=MOUTHCY-130
@@ -104,26 +106,81 @@ def _fh_fit(fh,kind,tr,feat,TD,gap=22):
     fb=stache.getbbox()
     if fb is None: return out
     AF={'droop':0.45,'curled':0.8,'walrus':0.8}.get(kind,1.0)   # share of the moustache height that must sit above the mouth (droop ends frame it)
-    mx=(mb[0]+mb[2])/2; fx=(fb[0]+fb[2])/2; dx=int(max(-70,min(70,mx-fx)))
+    # Dec 5 owner 13:45Z: on a turned/tilted face (organbuilder smile) the moustache must follow the face's angle, not sit central.
+    # Face axis from the two EYES (roundest shapes in the eye band): tilt = eye-line angle; foreshortening = eye spacing / front spacing.
+    ang=0.0; fsx=1.0; EY=[]
+    if tr is not None:
+        EY=[(e[1]+TD,e[2],e[3]*e[4],e[5]) for e in _ey]
+        if len(EY)==2:
+            (x1,y1,_,_),(x2,y2,_,_)=sorted(EY)
+            ang=max(-25.0,min(25.0,math.degrees(math.atan2(y2-y1,x2-x1)))); fsx=max(0.7,min(1.0,abs(x2-x1)/FRONT_EYE_DX))
+    Ma=np.array(M)>0; ys_,xs_=np.nonzero(Ma); mx=float(xs_.mean())   # mouth centroid, not its box: lopsided smiles pull it
     fw,fh_=fb[2]-fb[0],fb[3]-fb[1]
-    if EB:   # only the eye shapes above the moustache's own span limit it (Rick's off-centre smiles keep their moustache)
-        _o=[yb for x0,x1,yb in EB if x1>fx+dx-fw*0.4 and x0<fx+dx+fw*0.4]; eyeb=max(_o) if _o else min(yb for _,_,yb in EB)-0
+    piece=stache.crop(fb)
+    if fsx<1: piece=piece.resize((max(1,int(fw*fsx)),fh_),Image.LANCZOS); fw=piece.size[0]
+    def _mtop(x0,x1):   # mouth top edge under the moustache's own span (a tilted mouth is higher on one side)
+        cols=Ma[:,max(0,int(x0)):min(1024,int(x1))]; r=np.nonzero(cols.any(1))[0]; return int(r[0]) if len(r) else mb[1]
+    mt=_mtop(mx-fw/2,mx+fw/2)
+    if EB:
+        _o=[yb for x0,x1,yb in EB if x1>mx-fw*0.4 and x0<mx+fw*0.4]; eyeb=max(_o) if _o else min(yb for _,_,yb in EB)
+    if tr is not None and len(EY)==2 and min(EY[0][0],EY[1][0])-20<mx<max(EY[0][0],EY[1][0])+20:   # between the eyes: both eyes bound it (no moustache in the nose gap)
+        (ex1,_,_,eb1),(ex2,_,_,eb2)=sorted(EY); _t=(mx-ex1)/max(ex2-ex1,1)
+        eyeb=eb1+(eb2-eb1)*max(0.0,min(1.0,_t))   # the eye line is tilted on turned faces: its height right above the moustache
     top_lim=(eyeb+14) if eyeb else 520
-    room=(mb[1]-gap)-top_lim
+    room=(mt-gap)-top_lim
     if room<14: return out   # no space between eyes and mouth: the expression wins
     sv=min(1.0,room/float(AF*fh_)); sv=max(sv,0.35); sw=1.0 if sv>=1 else max(sv,0.8)
-    piece=stache.crop(fb)
     if sv<1: piece=piece.resize((max(1,int(fw*sw)),max(1,int(fh_*sv))),Image.LANCZOS); fw,fh_=piece.size
-    ly=Image.new('RGBA',(1024,1024),(0,0,0,0)); ly.alpha_composite(piece,(int(fx+dx-fw/2),int(mb[1]-gap-AF*fh_)))
+    if abs(ang)>1.5: piece=piece.rotate(-ang,resample=Image.BICUBIC,expand=True); fw,fh_=piece.size
+    if mt-gap-AF*fh_<top_lim-4:   # still reaches the eyes after squash + tilt: shrink to fit, or leave it off
+        k_=(mt-gap-top_lim)/float(AF*fh_)
+        if k_<0.3: return out
+        piece=piece.resize((max(1,int(fw*max(k_,0.8))),max(1,int(fh_*k_))),Image.LANCZOS); fw,fh_=piece.size
+    ly=Image.new('RGBA',(1024,1024),(0,0,0,0)); ly.alpha_composite(piece,(int(mx-fw/2),int(mt-gap-AF*fh_)))
     ly.putalpha(ImageChops.subtract(ly.getchannel('A'),M.filter(ImageFilter.MaxFilter(2*gap-1))))   # never touches the mouth
     out.alpha_composite(ly)
     return out
+def _mirror_trace(t,side):
+    """3/4 trace for a turn to `side`: mirrored if Rick's frame turned the other way, then re-centred (the turn slide TD is added by head())."""
+    P=t['polys'] if t.get('side',side)==side else [dict(p,pts=[[1024-q[0],q[1]] for q in p['pts']]) for p in t['polys']]
+    cx=sum(sum(q[0] for q in p['pts'])/len(p['pts']) for p in P)/len(P); d=512-cx
+    return dict(t,side=side,polys=[dict(p,pts=[[q[0]+d,q[1]] for q in p['pts']]) for p in P])
+def _pinfo(p):
+    xs=[q[0] for q in p['pts']]; ys=[q[1] for q in p['pts']]
+    return sum(xs)/len(xs),sum(ys)/len(ys),max(xs)-min(xs),max(ys)-min(ys),max(ys),min(ys)
+def _classify(t):
+    """Dec 5: eyes = the two largest roundish shapes in the face's upper-middle (60+ px apart); mouth = everything whose centre is 70+ px
+    below the eye line (a fixed y threshold mis-read low eyes / high mouths: shock's O mouth sat at 678 and the moustache went between the eyes)."""
+    P=[(p,)+_pinfo(p) for p in t['polys']]
+    cand=sorted([e for e in P if 430<e[2]<670 and e[3]>8 and e[4]/max(e[3],1)>0.45],key=lambda e:-e[3]*e[4])
+    eyes=[]
+    for e in cand:
+        if not eyes or all(abs(e[1]-x[1])>45 and abs(e[2]-x[2])<90 and e[3]*e[4]>0.3*x[3]*x[4] for x in eyes): eyes.append(e)   # a second eye is near level and similar in size (look_up's mouth blob is not an eye)
+        if len(eyes)==2: break
+    ey=sum(e[2] for e in eyes)/len(eyes) if eyes else 560
+    eid=[id(e[0]) for e in eyes]
+    mouth=[e[0] for e in P if id(e[0]) not in eid and ((e[2]>ey+70 and e[6]>ey) or e[2]>700)]
+    return eyes,ey,mouth
+def _two_eyes(EY):   # largest round shape, then the largest one at least 60 px away in x (eye whites and pupils share a centre)
+    if not EY: return []
+    for e in EY[1:]:
+        if abs(e[0]-EY[0][0])>60: return [EY[0],e]
+    return [EY[0]]
+def _front_eye_dx():
+    t=TRACES.get('neutral'); EY=[]
+    for p_ in t['polys']:
+        xs=[q[0] for q in p_['pts']]; ys=[q[1] for q in p_['pts']]; cy_=sum(ys)/len(ys); w_,h_=max(xs)-min(xs),max(ys)-min(ys)
+        if 430<cy_<=680 and w_>8 and h_/max(w_,1)>0.45: EY.append((sum(xs)/len(xs),w_*h_))
+    EY=_two_eyes(sorted(EY,key=lambda e:-e[-1])); return abs(EY[0][0]-EY[1][0]) if len(EY)==2 else 230.0
+FRONT_EYE_DX=_front_eye_dx()
 def head(name,fk):
     c=C[name]; e,b,m=c['faces'][fk][:3]; ex=c['faces'][fk][3] if len(c['faces'][fk])>3 else ''
     _tb=fk.split('@')[0]; _tr=TRACES.get(_tb) if not c.get('glasses') and not c.get('no_trace') else None
+    if _tr is not None and '@' in fk and fk.split('@')[1] in ('L2','L3','R2','R3') and TRACES.get(_tb+'_3q'):   # Dec 5 owner 13:45Z: turned faces use Rick's own 3/4 trace
+        _tr=_mirror_trace(TRACES[_tb+'_3q'],fk.split('@')[1][:1])
     _mdy=0
     if _tr is not None:   # facial hair follows the TRACED mouth (its top edge), not our drawn mouth line
-        _mp=[p for p in _tr['polys'] if sum(q[1] for q in p['pts'])/len(p['pts'])>680]
+        _mp=_classify(_tr)[2]
         if _mp: _mdy=int(min(q[1] for p in _mp for q in p['pts'])-(MOUTHCY+FEATDY-20))
     im,d=new(1024,1024); hair=tuple(c.get('hair',(60,40,30)))+(255,)
     hs=c.get('hairstyle','short')

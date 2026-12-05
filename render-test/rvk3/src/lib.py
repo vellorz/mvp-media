@@ -844,6 +844,65 @@ def pose2(ch,sx,f,sh,el,hold=None,overshoot=0,trans=6):
     rarm(ch,sx,f,sh+overshoot,el)
     if overshoot: rarm(ch,sx,f+4,sh)
     if hold: rarm(ch,sx,f+hold,sh,el)
+# ==== ARM ROOT (owner Dec 5 13:45Z: "the limb seems to go through his body and connect ... to the very middle point of his head and
+# its intersection of the body ... adjusts relative to the different actions ... walking to someone ... viewed from his side").
+# Study (RICK_HEAD_BODY_MEASURE.md s10, 52 upper-body crops, 12 Rick videos, one measurer, guidance grade): the root ALWAYS sits just
+# under the head (50/52); its x slides between the torso edge and the neck centre. Front + hand outside the body (idle, akimbo, wave,
+# raise, arms out): edge 16/16. Front + hands working in front (spear across, box, cup, clasp, chin): centre 10/12. 3/4 or side view
+# (walks, turned to someone, reaching forward): near arm at the centre 14/19, edge only for raised/waving arms.
+# u = 1 torso edge (old fixed shoulder), 0 = neck centre under the chin. The arm noodle is drawn over the torso, behind the face.
+ROOT_AUTO=True
+ROOT_DZ=0.035   # a centred root tucks up under the chin (Rick: the root hides behind the head, 50/52)
+def aroot(ch,sx,f,u,trans=4):
+    """key arm sx's root: u 1 = torso edge, 0 = neck centre; moves over `trans` frames like the arm itself"""
+    A=ch['A'][sx]; ap=A['piv']
+    if 'x0' not in A: A['x0']=ap.location.x
+    if trans and A.get('u') is not None and abs(A['u']-u)>1e-3: kloc(ap,f-trans,(A['x0']*A['u'],ap.location.y,A.get('z0',ap.location.z)+ROOT_DZ*(1-A['u'])))
+    if 'z0' not in A: A['z0']=ap.location.z
+    kloc(ap,f,(A['x0']*u,ap.location.y,A['z0']+ROOT_DZ*(1-u))); A['u']=u
+def root_for(ch,sh,el):
+    """pick u from where the hand lands (Rick rule above): hand outside the torso -> edge; hand in front of the torso -> neck centre;
+    turned bodies (ch['view'] '3q'/'side') -> centre unless the arm is raised overhead (sh >= 100)"""
+    lu,lf=ARM2_LU,ARM2_LF; a=math.radians(sh); ex=-math.sin(a)*lu
+    e=180 if el is None else el; fd=_fold_for(sh,e); a2=a-math.radians(180-e)*fd; hx=ex-math.sin(a2)*lf   # + = toward the midline
+    shx=GEO['tall'][1]; u=1.0 if hx<=0 else (0.15 if hx>=0.6*shx else 1.0-0.85*hx/(0.6*shx))
+    if ch.get('view') in ('3q','side') and sh<100: u=min(u,0.2)
+    return u
+def _ik_from_root(sh,el,d,dz=0.0):
+    """same hand point, shoulder moved d metres toward the midline: re-solve (sh, el) keeping the fold side (2-bone IK).
+    Rick draws the line from the neck to wherever the action puts the hand, so the hand target never moves with the root."""
+    lu,lf=ARM2_LU,ARM2_LF; e=180 if el is None else el; fd=_fold_for(sh,e)
+    a=math.radians(sh); ex,ez=-math.sin(a)*lu,-math.cos(a)*lu; a2=a-math.radians(180-e)*fd
+    hx,hz=ex-math.sin(a2)*lf,ez-math.cos(a2)*lf
+    vx,vz=hx-d,hz-dz; L=max(abs(lu-lf)+1e-4,min(lu+lf-1e-4,math.hypot(vx,vz)))
+    inner=math.degrees(math.acos(max(-1,min(1,(lu*lu+lf*lf-L*L)/(2*lu*lf)))))
+    beta=math.degrees(math.acos(max(-1,min(1,(lu*lu+L*L-lf*lf)/(2*lu*L)))))
+    phi=math.degrees(math.atan2(-vx,-vz))
+    return phi+fd*beta, inner, fd
+_rarm_pre_root=rarm
+def rarm(ch,sx,f,sh,el=None,root=None):
+    u=root if root is not None else (root_for(ch,sh,el) if (ROOT_AUTO and ch.get('arm2')) else None)
+    if u is None or u>0.999: _rarm_pre_root(ch,sx,f,sh,el)
+    else:
+        sh2,el2,fd=_ik_from_root(sh,el,GEO['tall'][1]*(1-u),ROOT_DZ*(1-u)); arm(ch,sx,f,-sh2); elbow(ch,sx,f,el2,fd)
+    if u is not None: aroot(ch,sx,f,u)
+def _u_for_hand(ch,hx,hz):
+    shx=GEO['tall'][1]; u=1.0 if hx<=0 else (0.15 if hx>=0.6*shx else 1.0-0.85*hx/(0.6*shx))
+    if ch.get('view') in ('3q','side') and hz<0.25: u=min(u,0.2)
+    return u
+def rhand(ch,sx,f,hx,hz,root=None,fold=None):
+    """place arm sx's hand at (hx inward toward the midline, hz up), metres from the torso-edge shoulder, and draw the arm from
+    wherever its root belongs (Rick: the action decides the hand, the line runs from the root to it). fold +1 inward, -1 outward."""
+    u=_u_for_hand(ch,hx,hz) if root is None else root
+    lu,lf=ARM2_LU,ARM2_LF; d,dz=GEO['tall'][1]*(1-u),ROOT_DZ*(1-u); vx,vz=hx-d,hz-dz
+    L=max(abs(lu-lf)+1e-4,min(lu+lf-1e-4,math.hypot(vx,vz)))
+    inner=math.degrees(math.acos(max(-1,min(1,(lu*lu+lf*lf-L*L)/(2*lu*lf)))))
+    beta=math.degrees(math.acos(max(-1,min(1,(lu*lu+L*L-lf*lf)/(2*lu*L)))))
+    phi=math.degrees(math.atan2(-vx,-vz))
+    if fold is None:   # elbow bends away from the head side, so a hand raised to the face keeps its elbow low and out (Rick 05/24)
+        fold=1 if vz<0 else -1
+    arm(ch,sx,f,-(phi+fold*beta)); elbow(ch,sx,f,inner,fold)
+    if ch.get('arm2'): aroot(ch,sx,f,u)
 _char_pre_arm2=char
 def char(*a,**k):
     ch=_char_pre_arm2(*a,**k)

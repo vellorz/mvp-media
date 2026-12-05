@@ -46,3 +46,46 @@ Notes: `06`a = right kid (teal/helmet), `06`b = left kid (purple/beanie), `07` =
 | 9. Body-type counts | 12 | — | `average: 5`, `slim: 3`, `stocky: 2`, `kid: 2` |
 | 10. Elbow bend at rest | 6 | `163°` | `129°–173°` (`soft bend: 5`, `straight hang: 1`) |
 | 11. Mitten D / Head W | 9 | `0.104` | `0.095–0.121` |
+
+## 15. Round 6 (owner 21:05-21:09Z Dec 5): arms, more Rick faces, Rick's own characters
+
+**Arms.** No inward-bent elbows; every arm keeps moving (lib.alive + per-take apose beats, alivetest.py takes t3/t4).
+
+**Faces.** Scanned all 24 cloud reference videos (1,309 face boxes, clustered) and traced 19 more of Rick's faces into rick_face_traces.json: angry_teeth, beam_open, cheesy_grin, wince_o, eager, innocent, oh, ouch, panic_rings, queasy, sad_tilt, shout_teeth, sigh (replaces the drawn sigh), smug_laugh, snarl, starstruck, terrified, wince and shout. The library now holds 59 traced faces. Drawn faces are kept only as a fallback.
+
+**Characters (STANDING, owner 21:09Z: "replace our characters entirely with his characters").** Every role now wears a Rick character: hair or hat, facial hair, glasses, outfit colour and outfit details are taken from one named Rick frame. Our own looks are gone.
+
+| Role | Rick character | Source |
+|---|---|---|
+| gent | boater | #05 |
+| teacher | office | #12 |
+| choirman | oldrail | #03 |
+| organbuilder | railman (striped cap) | #03 |
+| postman | police | #13 |
+| teen | glassesguy | #13 |
+| guestM | tophat | #23 |
+| sailor | bandana | #15 |
+| singerM | suitguy | #19 |
+| singerW | bunmum | #13 |
+| womanS | brownbob | #18 |
+| guestW | blondbun | #09 |
+| fishwife | cateye | #06 |
+| grandma | greyglasses | #06 |
+| archivist | blackglasses | #12 |
+| girl | pigtails | #13 |
+| girlF | lavkid | #06 |
+| boyF | capboy | #24 |
+| kidS | headband | #05 |
+
+**Method:**
+1. The auto tracer (rick_chars/roitrace.py: per-ROI Felzenszwalb segmentation plus ring and edge rejection) is used only where Rick's hair or hat outline is clean.
+2. Everything else is hand-picked on a 50 px grid over his frame (rick_chars/hand.json, then handtrace.py).
+3. Rick's skull box (left, right, top, chin) is mapped onto our egg (x 114-910, y 182-950).
+4. Colours are sampled from his frame, then hand-corrected where a sample hit a prop.
+5. Hair is Catmull-Rom smoothed. Hat edges stay sharp.
+6. Glasses keep Rick's lens size and shape relative to his eye spacing, re-centred on our eye line (x 390/610, y 540). Cat-eye frames are drawn as lens polygons with their colour.
+7. Outfit details (ties, bowties, buttons, stripes, V-necks, tags) are drawn in torso u,v coordinates (rick_outfits.json).
+
+**Limits:**
+- Women and kids are rare in the 24 cloud videos, so several come from background or partly hidden characters: #06 grey-haired woman, #06 lavender kid, #09 blonde woman. Their details are drawn from the visible part.
+- capboy comes from a 3/4 frame, so his cap keeps its sideways tilt.

@@ -1046,7 +1046,7 @@ def _arm3_bake(ch):
                     return -r*math.cos(an),r*math.sin(an),(k if t>0.35 else prev),t
                 prev=k
             return prev['hx'],prev['hz'],prev,1.0
-        hist=[]
+        hist=[]; A['_pn']=None
         ph=(hash(ch['inst'])%100)/100.0*6.28+sx
         for g in range(a,b+1):
             sc.frame_set(g)
@@ -1066,14 +1066,27 @@ def _arm3_bake(ch):
             lag=hist[max(0,len(hist)-2)]   # bend leads from where the hand was 1 frame ago (drag / follow-through)
             mx,mz=(rx+lag[0])/2*0.5+(rx+Hx)/2*0.5,(rz+lag[1])/2*0.5+(rz+Hz)/2*0.5
             h_=0.6*math.sqrt(max(0.0,(L0*L0-c*c)*3/8))+k.get('bend',0.0)*L0
-            if vz<-0.8*c: h_*=0.12   # owner 21:05Z: arms by the sides hang straight, no inward or outward elbow
-            if vz>-0.8*c: h_=max(h_,0.08*L0)   # a raised/working arm always shows his soft C curve, never a ruler line
+            hang=vz<-0.8*c and c>0.8*L0   # truly hanging (hand far below the root), not a hand resting on the belly/hip
+            if hang: h_*=0.12   # owner 21:05Z: arms by the sides hang straight, no inward or outward elbow
+            if not hang: h_=max(h_,0.08*L0)   # a raised/working arm always shows his soft C curve, never a ruler line
             spd=math.hypot(Hx-lag[0],Hz-lag[1]); h_+=min(0.025,spd*0.15)
             nx_,nz_=(-vz/c,vx/c) if c>1e-6 else (sx,0.0)
-            down=vz<-0.8*c
-            want=(-sx*0.6,-0.4) if down else (sx*0.7,-1.0)   # hanging arm bows toward the body (no bowed-out rest pose, rule 544)
-            if nx_*want[0]+nz_*want[1]<0: nx_,nz_=-nx_,-nz_
+            # owner 21:58Z Dec 5: hand on hip/belly bent the elbow INWARD (the neck-centre root made the old down-weighted pick choose
+            # the inner side). Every working arm now bows OUTWARD, away from the torso (Rick akimbo / belly pat: elbow out).
+            want=(-sx*0.6,-0.4) if hang else (sx*1.0,-0.25)
+            dw=nx_*want[0]+nz_*want[1]
+            if dw<0: nx_,nz_=-nx_,-nz_; dw=-dw
+            # near a tie (chord pointing straight out from the body) the bow fades to a straight extended arm and grows again on the
+            # new side: the elbow never snaps from one side to the other (armcheck FLIP), and never bows inward (INWARD)
+            if not hang: h_*=min(1.0,dw/0.3)**0.5
+            h_=min(h_,0.55*max(c,0.05))   # a bend stays a rounded curve, never a pointed V (armcheck KINK; quadratic apex = h)
+            ox_,oz_=nx_*h_,nz_*h_; pn=A.get('_pn')
+            if pn is not None:   # the bow vector moves continuously: at most 0.10 L0 per frame (a flip passes through straight)
+                dx_,dz_=ox_-pn[0],oz_-pn[1]; dd=math.hypot(dx_,dz_); lim=0.10*L0
+                if dd>lim: ox_,oz_=pn[0]+dx_*lim/dd,pn[1]+dz_*lim/dd
+            A['_pn']=(ox_,oz_); h_=math.hypot(ox_,oz_); nx_,nz_=(ox_/h_,oz_/h_) if h_>1e-9 else (nx_,nz_)
             Bx,Bz=mx+nx_*2*h_,mz+nz_*2*h_
+            ch.setdefault('armlog',[]).append(dict(g=g,sx=sx,rx=rx,rz=rz,Hx=Hx,Hz=Hz,Bx=Bx,Bz=Bz,c=c,L0=L0,h=h_,hang=hang,nx=nx_,nz=nz_))
             kloc(he,g,(Hx,he.location.y,Hz)); kloc(be,g,(Bx,be.location.y,Bz))
             tx,tz=Bx-Hx,Bz-Hz   # hand card points back along the end tangent
             krot(hr,g,(0,math.atan2(tx,tz),0))
@@ -1284,3 +1297,35 @@ def finish(ch,blink_every=34):
     ch=_finish_pre_alive(ch,blink_every)
     if ch.get('alive'): _alive_bake(ch)
     return ch
+
+# ==== ARMCHECK (owner 21:59Z Dec 5: limbs must move freely "on a consistent basis without any glitches") ====
+def armcheck(chars,out=None):
+    """per-frame arm glitch check on the baked ARM3 curves. Faults: INWARD (working arm bows toward the torso), FLIP (bow side
+    changes between frames while bent), KINK (bow control too far for a smooth quadratic: apex > 0.6 chord), HANDJUMP (hand moves
+    > 0.30 m in one frame, ~0.7 head widths), ROOTJUMP (root > 0.04 m in one frame), OVERSTRETCH (chord at the stretch cap 4+ frames running),
+    LENGTHPOP (arc length changes > 18 % in one frame). Returns the fault list and writes it to out."""
+    import json as _j
+    F=[]
+    for ch in chars:
+        lg=ch.get('armlog',[])
+        for sx in (-1,1):
+            rows=[r for r in lg if r['sx']==sx]; prev=None; cap=0
+            for r in rows:
+                L0=r['L0']; c=r['c']; ap=2*r['h']   # control offset; apex = h
+                arc=c+(8/3)*r['h']**2/max(c,1e-6)
+                if not r['hang'] and r['h']>0.05*L0 and r['nx']*sx<-0.2: F.append((ch['inst'],sx,r['g'],'INWARD',round(r['nx']*sx,2)))
+                if r['h']>0.6*max(c,0.05): F.append((ch['inst'],sx,r['g'],'KINK',round(r['h']/max(c,1e-6),2)))
+                cap=cap+1 if c>=L0*ARM3_STRETCH*0.995 else 0
+                if cap==4: F.append((ch['inst'],sx,r['g'],'OVERSTRETCH',round(c/L0,2)))
+                if prev:
+                    if r['h']>0.05*L0 and prev['h']>0.05*L0 and r['nx']*prev['nx']+r['nz']*prev['nz']<0: F.append((ch['inst'],sx,r['g'],'FLIP',0))
+                    dh=math.hypot(r['Hx']-prev['Hx'],r['Hz']-prev['Hz'])
+                    if dh>0.30: F.append((ch['inst'],sx,r['g'],'HANDJUMP',round(dh,3)))
+                    dr=math.hypot(r['rx']-prev['rx'],r['rz']-prev['rz'])
+                    if dr>0.04: F.append((ch['inst'],sx,r['g'],'ROOTJUMP',round(dr,3)))
+                    if abs(arc-prev['_arc'])>0.18*prev['_arc']: F.append((ch['inst'],sx,r['g'],'LENGTHPOP',round(arc/prev['_arc'],2)))
+                r['_arc']=arc; prev=r
+    if out:
+        with open(out,'w') as fh: _j.dump(F,fh)
+    print('ARMCHECK faults=%d'%len(F), {k:sum(1 for f in F if f[3]==k) for k in set(f[3] for f in F)})
+    return F

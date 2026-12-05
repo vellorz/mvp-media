@@ -945,3 +945,182 @@ def finish(ch,blink_every=34):
         for hk_,h in A['hands'].items(): _revis(h,[tuple(r) for r in R.get(hk_,[])]); h['chr']=ch['inst']
         _revis(A['noodle'],[tuple(r) for r in allr]); A['noodle']['chr']=ch['inst']; A['el']['chr']=ch['inst']
     return ch
+
+# ==== ARM3 (owner Dec 5 17:16Z: "the arms still don't move like he has his arms move ... way too robotic") ====
+# Frame-by-frame study of Rick (RICK_HEAD_BODY_MEASURE.md s13; clip 07 wave f1-30, 22 reach, T009/T010):
+#  1. Rick's arm is ONE smooth curve from root to hand: no hinge corner ever shows (ours: FK elbow -> sharp corner, forearm dangling).
+#  2. The HAND leads: it goes to the target (prop, face, button, out wide) and the line is drawn between root and hand. The arm
+#     stretches to reach (22: up to ~1.4x rest) and bows when the hand comes close (rubber hose, length roughly kept).
+#  3. The hand travels on an ARC around the root (07: out sideways first, then up), not a straight line or a joint rotation.
+#  4. Timing on ones: 1 slow frame, a fast middle, a long settle (07: ~70 % of the travel in the first 40 % of the move), small
+#     overshoot on energetic moves, then a MOVING hold (the hand keeps drifting/waggling; nothing freezes).
+#  5. The curve drags behind the hand while it moves (bend leads from where the hand was 2 frames ago) = follow-through.
+#  6. Open spread hand when waving/presenting (07 f12+), mitten otherwise.
+# Build: per arm a 3-point NURBS (order 3 = quadratic Bezier, cannot make a corner) hooked to the root (ap), a bend control and the
+# hand empty; hand card rides a hand pivot aimed along the end tangent. Keys are baked per frame at finish() (on ones, rule 470).
+ARM3=False
+ARM3_L0=0.92*(0.25+0.26)   # rest length (m): a hanging arm is almost straight
+ARM3_STRETCH=1.45
+def _open_hand_tex(kind):
+    import os
+    try:
+        from PIL import Image as _I, ImageDraw as _D
+    except ImportError: return   # Blender's Python has no PIL: textures are made beforehand (python3 -c 'import lib' is not possible; see arm3_tex.py)
+    for suf in ('','_L'):
+        dst=f'/root/cc/tex/{kind}_hand_open{suf}.png'
+        if os.path.exists(dst): continue
+        im=_I.new('RGBA',(400,900),(0,0,0,0)); d=_D.Draw(im); K=(30,22,30,255)
+        d.ellipse([162,674,238,750],fill=K)
+        for a in (-62,-22,18,58):   # four short splayed finger strokes pointing away from the arm (Rick 07 f13-30)
+            r=math.radians(a); x1,y1=200+math.sin(r)*30,712+math.cos(r)*30; x2,y2=200+math.sin(r)*74,712+math.cos(r)*74
+            d.line([x1,y1,x2,y2],fill=K,width=16); d.ellipse([x2-8,y2-8,x2+8,y2+8],fill=K)
+        (im if suf=='' else im.transpose(_I.FLIP_LEFT_RIGHT)).save(dst)
+def _arm3_build(ch):
+    root=ch['root']; inst=ch['inst']; kind=ch['kind']; C=chr_coll(ch['shot']); _open_hand_tex(kind)
+    _kq=BSY[CI[kind]['body']]/1.075; ch['arm3_L0']=ARM3_L0*_kq
+    bpy.context.view_layer.update()
+    for sx in (-1,1):
+        A=ch['A'][sx]; ap=A['piv']
+        if 'noodle' in A: A['noodle'].scale=(0,0,0)   # ARM2 drawing retired for this character; its hide schedule is reused below
+        for h in A.get('hands',{}).values(): h.scale=(0,0,0)
+        x0,z0=ap.location.x,ap.location.z
+        L=ch['arm3_L0']; hp=(x0+sx*0.03,z0-L*0.99)
+        he=empty(f'{inst}_h3{sx}',(hp[0],ap.location.y,hp[1]),root,coll=C)
+        be=empty(f'{inst}_b3{sx}',((x0+hp[0])/2,ap.location.y,(z0+hp[1])/2),root,coll=C)
+        hr=empty(f'{inst}_hr3{sx}',(0,0,0),he,coll=C)
+        cu=bpy.data.curves.new(f'{inst}_n3{sx}','CURVE'); cu.dimensions='3D'; cu.bevel_depth=ARM2_R; cu.bevel_resolution=2; cu.use_fill_caps=True
+        sp=cu.splines.new('NURBS'); sp.points.add(2); sp.order_u=3; sp.use_endpoint_u=True; sp.resolution_u=16
+        ob=bpy.data.objects.new(f'{inst}_n3{sx}',cu); C.objects.link(ob); ob.parent=root; ob.data.materials.append(_ink_mat()); ob.visible_shadow=False
+        ob.location=(0,0,0); ob.scale=(1,1,1)
+        for p,e in zip(sp.points,(ap,be,he)): p.co=(e.location.x,e.location.y,e.location.z,1.0)
+        bpy.context.view_layer.update()
+        for i,e in enumerate((ap,be,he)):
+            hk=ob.modifiers.new(f'h{i}','HOOK'); hk.object=e; hk.vertex_indices_set([i]); hk.matrix_inverse=e.matrix_world.inverted()@ob.matrix_world
+        H={}
+        for hk_ in list(A.get('hands',{}).keys())+['hand_open']:
+            tk=f'{kind}_{hk_}'+('_L' if sx<0 else '')
+            h=plane(f'{inst}_h3{sx}_{hk_}',(0,0,0),400*ARM_PX*ARM_Q,900*ARM_PX*ARM_Q,card_mat(tk,tk),coll=C); h.parent=hr
+            h.location=(0,0.0005,(712-450)*ARM_PX*ARM_Q); h.visible_shadow=False; H[hk_]=h
+        A.update(n3=ob,h3=he,b3=be,hr3=hr,H3=H,keys3=[])
+def apose(ch,sx,f,hx,hz,dur=None,overshoot=None,hand='mitt',bend=0.0,root=None):
+    """ARM3 pose key: hand at (hx inward, hz up) metres from the torso-edge shoulder (same frame as rhand), reached AT frame f.
+    dur = move frames (default from distance, Rick 6-14 f); overshoot = share of the move (default 0.06 when the move is long)."""
+    A=ch['A'][sx]
+    if root is None: u,dz=_u_for_hand(ch,hx,hz,sx)
+    else: u,dz=root,ROOT_DZ*(1-root)
+    aroot(ch,sx,f,u,dz=dz)
+    A['keys3'].append(dict(f=f,hx=hx,hz=hz,dur=dur,ov=overshoot,hand=hand,bend=bend))
+_EASE3=[0,.10,.30,.45,.60,.70,.80,.87,.92,.96,.98,1.0]   # Rick 07 f5-f16 hand travel share per frame (read by eye from the frame strip)
+def _ease3(t):
+    """Rick clip 07 wave: gentle first frame, fast middle, long settle (table above)"""
+    if t<=0: return 0.0
+    if t>=1: return 1.0
+    x=t*(len(_EASE3)-1); i=int(x); return _EASE3[i]+(_EASE3[i+1]-_EASE3[i])*(x-i)
+def _arm3_bake(ch):
+    a,b=ch['rng']; L0=ch['arm3_L0']; sc=bpy.context.scene
+    for sx in (-1,1):
+        A=ch['A'][sx]
+        if 'n3' not in A: continue
+        ap,he,be,hr=A['piv'],A['h3'],A['b3'],A['hr3']
+        ks=sorted(A['keys3'],key=lambda k:k['f'])
+        if not ks or ks[0]['f']>a: ks=[dict(f=a,hx=-0.03,hz=-L0*0.99,dur=0,ov=0,hand='mitt',bend=0.0)]+ks
+        def hand_at(g):   # polar interpolation about the shoulder: the hand swings on an arc
+            prev=ks[0]
+            for k in ks[1:]:
+                if g<k['f']:
+                    d_=math.hypot(k['hx']-prev['hx'],k['hz']-prev['hz'])
+                    dur=k['dur'] or int(max(6,min(14,round(6+16*d_))))
+                    s=k['f']-dur
+                    if g<=s: return prev['hx'],prev['hz'],prev,0.0
+                    t=(g-s)/dur; ov=k['ov'] if k['ov'] is not None else (0.07 if d_>0.25 else 0.0)
+                    e=_ease3(min(1,t/0.82)); e=e*(1+ov) if t<0.82 else (1+ov)-ov*(0.5-0.5*math.cos(math.pi*min(1,(t-0.82)/0.18)))
+                    r0=math.hypot(prev['hx'],prev['hz']); r1=math.hypot(k['hx'],k['hz'])
+                    a0=math.atan2(prev['hz'],-prev['hx']); a1=math.atan2(k['hz'],-k['hx'])   # angle measured from OUTWARD, up +
+                    if a1-a0>math.pi: a1-=2*math.pi
+                    if a0-a1>math.pi: a1+=2*math.pi
+                    if max(abs(a0),abs(a1))>2.0:   # hand starts/ends in front of the body: an arc over the head would be wrong;
+                        # travel straight with a small downward sag (Rick 22 reach, 17 spear)
+                        hx_=prev['hx']+(k['hx']-prev['hx'])*e; hz_=prev['hz']+(k['hz']-prev['hz'])*e-0.12*d_*math.sin(math.pi*min(1,e))
+                        return hx_,hz_,(k if t>0.35 else prev),t
+                    r=r0+(r1-r0)*e; an=a0+(a1-a0)*e
+                    return -r*math.cos(an),r*math.sin(an),(k if t>0.35 else prev),t
+                prev=k
+            return prev['hx'],prev['hz'],prev,1.0
+        hist=[]
+        ph=(hash(ch['inst'])%100)/100.0*6.28+sx
+        for g in range(a,b+1):
+            sc.frame_set(g)
+            hx,hz,k,t=hand_at(g)
+            # moving hold: the hand never freezes (Rick 07 f16-30 waggle/drift); a waving open hand waggles more
+            amp=0.010 if k['hand']=='open' else 0.004
+            hx+=amp*math.sin(g*0.55+ph); hz+=amp*0.6*math.sin(g*0.31+ph*1.7)
+            # shoulder-edge coords -> character-root local: outward = sx
+            rx,rz=ap.location.x,ap.location.z
+            ex=sx*GEO['tall'][1]   # torso-edge shoulder x before the root slide
+            Hx=ex-sx*hx; Hz=A.get('z0',rz)-(rz-rz)+hz if 'z0' in A else rz+hz
+            Hz=(A.get('z0',rz))+hz
+            vx,vz=Hx-rx,Hz-rz; c=math.hypot(vx,vz)
+            if c>L0*ARM3_STRETCH: f_=L0*ARM3_STRETCH/c; vx*=f_; vz*=f_; Hx,Hz=rx+vx,rz+vz; c=L0*ARM3_STRETCH
+            hist.append((Hx,Hz))
+            # rubber hose: keep the arc length near L0 -> bow height from the chord (quadratic: control offset = 2 x apex height)
+            lag=hist[max(0,len(hist)-2)]   # bend leads from where the hand was 1 frame ago (drag / follow-through)
+            mx,mz=(rx+lag[0])/2*0.5+(rx+Hx)/2*0.5,(rz+lag[1])/2*0.5+(rz+Hz)/2*0.5
+            h_=0.6*math.sqrt(max(0.0,(L0*L0-c*c)*3/8))+k.get('bend',0.0)*L0
+            if vz>-0.8*c: h_=max(h_,0.08*L0)   # a raised/working arm always shows his soft C curve, never a ruler line
+            spd=math.hypot(Hx-lag[0],Hz-lag[1]); h_+=min(0.025,spd*0.15)
+            nx_,nz_=(-vz/c,vx/c) if c>1e-6 else (sx,0.0)
+            down=vz<-0.8*c
+            want=(-sx*0.6,-0.4) if down else (sx*0.7,-1.0)   # hanging arm bows toward the body (no bowed-out rest pose, rule 544)
+            if nx_*want[0]+nz_*want[1]<0: nx_,nz_=-nx_,-nz_
+            Bx,Bz=mx+nx_*2*h_,mz+nz_*2*h_
+            kloc(he,g,(Hx,he.location.y,Hz)); kloc(be,g,(Bx,be.location.y,Bz))
+            tx,tz=Bx-Hx,Bz-Hz   # hand card points back along the end tangent
+            krot(hr,g,(0,math.atan2(tx,tz),0))
+            A.setdefault('handsched',[]).append((g,'hand_open' if k['hand']=='open' else None))
+        for o in (he,be,hr):
+            if o.animation_data and o.animation_data.action:
+                for fc in o.animation_data.action.fcurves:
+                    for kp in fc.keyframe_points: kp.interpolation='CONSTANT'   # on ones
+def _arm3_vis(ch):
+    for sx in (-1,1):
+        A=ch['A'][sx]
+        if 'n3' not in A: continue
+        def ranges_of(o):
+            rr=[]
+            if o.animation_data and o.animation_data.action:
+                fc=next((c for c in o.animation_data.action.fcurves if c.data_path=='hide_render'),None)
+                if fc:
+                    for g in range(ch['rng'][0],ch['rng'][1]+1):
+                        if fc.evaluate(g)<0.5:
+                            if rr and rr[-1][1]==g-1: rr[-1][1]=g
+                            else: rr.append([g,g])
+            return rr
+        nr=ranges_of(A['noodle']); _revis(A['n3'],[tuple(r) for r in nr])
+        sch=dict(A.get('handsched',[]))
+        for hk_,h in A.get('hands',{}).items():
+            r=ranges_of(h); _revis(h,[])
+            frames=[g for s_,e_ in r for g in range(s_,e_+1)]
+            mine=[g for g in frames if not (hk_=='hand' and sch.get(g)=='hand_open')]
+            op=[g for g in frames if hk_=='hand' and sch.get(g)=='hand_open']
+            def runs(fs):
+                out=[]
+                for g in fs:
+                    if out and out[-1][1]==g-1: out[-1][1]=g
+                    else: out.append([g,g])
+                return [tuple(x) for x in out]
+            _revis(A['H3'][hk_],runs(mine))
+            if hk_=='hand': _revis(A['H3']['hand_open'],runs(op))
+        if 'hand_open' in A['H3'] and 'hand' not in A.get('hands',{}): _revis(A['H3']['hand_open'],[])
+_char_pre_arm3=char
+def char(*a,**k):
+    global ARM2
+    if ARM3: ARM2=True
+    ch=_char_pre_arm3(*a,**k)
+    if ARM3: _arm3_build(ch); ch['arm3']=True
+    return ch
+_finish_pre_arm3=finish
+def finish(ch,blink_every=34):
+    if ch.get('arm3'): _arm3_bake(ch)
+    ch=_finish_pre_arm3(ch,blink_every)
+    if ch.get('arm3'): _arm3_vis(ch)
+    return ch

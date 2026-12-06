@@ -1,0 +1,562 @@
+{
+ "S02": {
+  "hand_min": 0.39,
+  "maxang": 2.5,
+  "angw": [
+   "S02_bookseller_d_determined@R1",
+   100
+  ],
+  "size": [
+   0.27,
+   0.27,
+   0.28,
+   0.28,
+   0.3,
+   0.31,
+   0.32,
+   0.33,
+   0.34,
+   0.35,
+   0.36,
+   0.37,
+   0.38
+  ],
+  "root_high": 1,
+  "stretch": 0,
+  "worst_len": 0.77,
+  "n": 3,
+  "size_min": 0.27,
+  "size_med": 0.32,
+  "root_med": 0.57
+ },
+ "S03": {
+  "hand_min": 0.39,
+  "maxang": 7.7,
+  "angw": [
+   "S03_bookseller_d_determined",
+   172
+  ],
+  "size": [
+   0.55,
+   0.54,
+   0.53,
+   0.52,
+   0.52,
+   0.74
+  ],
+  "root_high": 1,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 2,
+  "size_min": 0.52,
+  "size_med": 0.54,
+  "root_med": 0.62
+ },
+ "S04": {
+  "hand_min": 0.38,
+  "maxang": 2.9,
+  "angw": [
+   "S04_customs_d_smug",
+   284
+  ],
+  "size": [
+   0.25,
+   0.25,
+   0.26,
+   0.26,
+   0.27,
+   0.28,
+   0.29,
+   0.3,
+   0.3,
+   0.3,
+   0.32,
+   0.3,
+   0.33,
+   0.32
+  ],
+  "root_high": 1,
+  "stretch": 0,
+  "worst_len": 0.73,
+  "n": 6,
+  "size_min": 0.25,
+  "size_med": 0.3,
+  "root_med": 0.62
+ },
+ "S06": {
+  "hand_min": 0.39,
+  "maxang": 2.3,
+  "angw": [
+   "S06_fishwife_d_shock@F",
+   336
+  ],
+  "size": [
+   0.26,
+   0.28,
+   0.29,
+   0.36,
+   0.34,
+   0.34,
+   0.35
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 3,
+  "size_min": 0.26,
+  "size_med": 0.34,
+  "root_med": 0.63
+ },
+ "S07": {
+  "hand_min": 0.39,
+  "maxang": 4.3,
+  "angw": [
+   "S07_sailor_d_cry_laugh",
+   480
+  ],
+  "size": [
+   1.11,
+   1.15,
+   1.24,
+   1.35,
+   1.43,
+   0.46,
+   0.49,
+   0.49,
+   0.5,
+   0.5,
+   0.51,
+   0.53,
+   0.51,
+   0.53
+  ],
+  "root_high": 1,
+  "stretch": 0,
+  "worst_len": 0.78,
+  "n": 4,
+  "size_min": 0.46,
+  "size_med": 0.53,
+  "root_med": 0.62
+ },
+ "S08": {
+  "hand_min": 0.41,
+  "maxang": 2.3,
+  "angw": [
+   "S08_bookseller_d_smug",
+   529
+  ],
+  "size": [
+   0.58,
+   0.6,
+   0.6,
+   0.6,
+   0.63,
+   0.63
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.73,
+  "n": 3,
+  "size_min": 0.58,
+  "size_med": 0.6,
+  "root_med": 0.63
+ },
+ "S09": {
+  "hand_min": 0.39,
+  "maxang": 3.9,
+  "angw": [
+   "S09_printer_d_determined@L2",
+   554
+  ],
+  "size": [
+   0.27,
+   0.27,
+   0.28,
+   0.29,
+   0.3,
+   0.3
+  ],
+  "root_high": 2,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 2,
+  "size_min": 0.27,
+  "size_med": 0.29,
+  "root_med": 0.61
+ },
+ "S10": {
+  "hand_min": 0.39,
+  "maxang": 8.1,
+  "angw": [
+   "S10_printer_d_grin@F",
+   682
+  ],
+  "size": [
+   0.45,
+   0.46,
+   0.46,
+   0.48,
+   0.51,
+   0.65,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "root_high": 1,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 1,
+  "size_min": 0.0,
+  "size_med": 0.45,
+  "root_med": 0.63
+ },
+ "S11": {
+  "hand_min": 0.38,
+  "maxang": 2.0,
+  "angw": [
+   "S11_postman_d_proud@F",
+   740
+  ],
+  "size": [
+   0.35,
+   0.35,
+   0.35,
+   0.35,
+   0.35,
+   0.35,
+   0.35,
+   0.35,
+   0.35
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 3,
+  "size_min": 0.35,
+  "size_med": 0.35,
+  "root_med": 0.62
+ },
+ "S12": {
+  "hand_min": 0.4,
+  "maxang": 0.4,
+  "angw": [
+   "S12_dad_d_grin",
+   861
+  ],
+  "size": [
+   0.29,
+   0.29,
+   0.31,
+   0.32,
+   0.33,
+   0.35,
+   0.38,
+   0.42,
+   0.49,
+   0.54,
+   0.52,
+   0.42,
+   0.34
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.69,
+  "n": 3,
+  "size_min": 0.29,
+  "size_med": 0.35,
+  "root_med": 0.62
+ },
+ "S15": {
+  "hand_min": 0.38,
+  "maxang": 4.5,
+  "angw": [
+   "S15_kid_d_determined@L2",
+   961
+  ],
+  "size": [
+   0.29,
+   0.29,
+   0.29,
+   0.29,
+   0.29,
+   0.29,
+   0.3,
+   0.31,
+   0.34,
+   0.35,
+   0.35,
+   0.32,
+   0.32
+  ],
+  "root_high": 2,
+  "stretch": 0,
+  "worst_len": 0.69,
+  "n": 4,
+  "size_min": 0.29,
+  "size_med": 0.3,
+  "root_med": 0.61
+ },
+ "S16": {
+  "hand_min": 0.4,
+  "maxang": 1.5,
+  "angw": [
+   "S16_custA_d_smile",
+   1069
+  ],
+  "size": [
+   0.44,
+   0.47,
+   0.47,
+   1.72,
+   1.39,
+   1.83,
+   0.0
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 3,
+  "size_min": 0.0,
+  "size_med": 0.47,
+  "root_med": 0.62
+ },
+ "S17": {
+  "hand_min": 0.39,
+  "maxang": 1.4,
+  "angw": [
+   "S17_fisherman_d_nervous@R2",
+   1157
+  ],
+  "size": [
+   0.28,
+   0.28,
+   0.29,
+   0.31,
+   0.3,
+   0.3,
+   0.28,
+   0.32,
+   0.33,
+   0.35,
+   0.35,
+   0.38
+  ],
+  "root_high": 2,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 6,
+  "size_min": 0.28,
+  "size_med": 0.31,
+  "root_med": 0.62
+ },
+ "S19": {
+  "hand_min": 0.4,
+  "maxang": 3.0,
+  "angw": [
+   "S19_bookseller_d_squint@F",
+   1181
+  ],
+  "size": [
+   0.46,
+   0.45,
+   0.46,
+   0.48,
+   0.48,
+   0.5,
+   0.5,
+   0.55,
+   0.56,
+   0.57
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 1,
+  "size_min": 0.45,
+  "size_med": 0.5,
+  "root_med": 0.62
+ },
+ "S20": {
+  "hand_min": 0.39,
+  "maxang": 1.8,
+  "angw": [
+   "S20_sailor_d_startle@F",
+   1321
+  ],
+  "size": [
+   0.22,
+   0.23,
+   0.23,
+   0.23,
+   0.23,
+   0.24,
+   0.27,
+   0.25,
+   0.25
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 2,
+  "size_min": 0.22,
+  "size_med": 0.23,
+  "root_med": 0.62
+ },
+ "S21": {
+  "hand_min": 0.39,
+  "maxang": 4.4,
+  "angw": [
+   "S21_customs_d_grin@F",
+   1430
+  ],
+  "size": [
+   0.37,
+   0.4,
+   0.43,
+   0.46,
+   0.45,
+   0.44,
+   0.42,
+   0.44,
+   0.46,
+   0.49,
+   0.49,
+   0.52
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.76,
+  "n": 1,
+  "size_min": 0.37,
+  "size_med": 0.45,
+  "root_med": 0.62
+ },
+ "S23": {
+  "hand_min": 0.4,
+  "maxang": 5.1,
+  "angw": [
+   "S23_printer_d_laugh@L2",
+   1468
+  ],
+  "size": [
+   0.36,
+   0.35,
+   0.37,
+   0.37,
+   0.38,
+   0.39,
+   0.39
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 2,
+  "size_min": 0.35,
+  "size_med": 0.37,
+  "root_med": 0.62
+ },
+ "S24": {
+  "hand_min": 0.35,
+  "maxang": 8.8,
+  "angw": [
+   "S24_kid_d_open_smile",
+   1547
+  ],
+  "size": [
+   0.41,
+   0.42,
+   0.47,
+   0.51,
+   0.57,
+   0.58
+  ],
+  "root_high": 2,
+  "stretch": 0,
+  "worst_len": 0.45,
+  "n": 1,
+  "size_min": 0.41,
+  "size_med": 0.51,
+  "root_med": 0.57
+ },
+ "S25": {
+  "hand_min": 0.38,
+  "maxang": 0.8,
+  "angw": [
+   "S25_w4_d_neutral@R2",
+   1575
+  ],
+  "size": [
+   0.28,
+   0.28,
+   0.27,
+   0.26,
+   0.23,
+   0.23
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.74,
+  "n": 6,
+  "size_min": 0.23,
+  "size_med": 0.27,
+  "root_med": 0.63
+ },
+ "S26": {
+  "hand_min": 0.35,
+  "maxang": 1.5,
+  "angw": [
+   "S26_fishwife_d_shock@F",
+   1640
+  ],
+  "size": [
+   0.22,
+   0.22,
+   0.22,
+   0.21,
+   0.24,
+   0.23,
+   0.23,
+   0.23
+  ],
+  "root_high": 1,
+  "stretch": 0,
+  "worst_len": 0.74,
+  "n": 8,
+  "size_min": 0.21,
+  "size_med": 0.23,
+  "root_med": 0.62
+ },
+ "S27": {
+  "hand_min": 0.44,
+  "maxang": 0.4,
+  "angw": [
+   "S27_fisherman_head",
+   1736
+  ],
+  "size": [
+   0.32,
+   0.33,
+   0.33,
+   0.34,
+   0.35,
+   0.36,
+   0.36,
+   0.37,
+   0.38,
+   0.39,
+   0.4,
+   0.4,
+   0.4
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.63,
+  "n": 1,
+  "size_min": 0.32,
+  "size_med": 0.36,
+  "root_med": 0.65
+ }
+}

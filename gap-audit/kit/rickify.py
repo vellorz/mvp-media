@@ -1,0 +1,118 @@
+"""rickify: retrofit Rick's environment look onto an already-built cartoon blend (gap audit Dec 6 2026, opt-in test tool).
+Run inside Blender after opening a built blend:
+  blender -b scene.blend -P rickify.py -- OUTDIR FRAMES(comma) [pct] [spp] [mode]
+mode: 'both' renders each frame before (as built) and after (rickified); 'after' only.
+What it changes (sets only; characters, ink hulls, rigs and cameras untouched):
+  1. surface materials -> CC0 PBR (Poly Haven) by material-name keyword, keeping each material's hue as a tint
+  2. world lighting -> HDRI cloud sky (day exteriors) at the set's own strength balance; gradient sky cards stay where they are
+  3. view transform -> AgX Base Contrast + saturation 1.15 + whites allowed to clip (Rick p98 = 1.0)
+Assets download once into PH_CACHE (default D:/AI/MVP-render/phcache on Windows, /root/gap/kit/cache on Linux).
+"""
+import bpy, sys, os, json, math, urllib.request
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+OUT = argv[0] if argv else "/tmp/rk"; FRAMES = [int(x) for x in argv[1].split(",")] if len(argv) > 1 else [1]
+PCT = int(argv[2]) if len(argv) > 2 else 50; SPP = int(argv[3]) if len(argv) > 3 else 32; MODE = argv[4] if len(argv) > 4 else "both"
+CACHE = os.environ.get("PH_CACHE", "D:/AI/MVP-render/phcache" if os.name == "nt" else "/root/gap/kit/cache")
+_o = urllib.request.build_opener(); _o.addheaders = [("User-Agent", "mvp-asset-fetch/1.0")]; urllib.request.install_opener(_o)
+def _get(url, dst):
+    if os.path.exists(dst) and os.path.getsize(dst) > 0: return dst
+    os.makedirs(os.path.dirname(dst), exist_ok=True); urllib.request.urlretrieve(url, dst + ".part"); os.replace(dst + ".part", dst); return dst
+def _files(i): return json.load(urllib.request.urlopen(f"https://api.polyhaven.com/files/{i}"))
+def tex(i, res="2k"):
+    f = _files(i); out = {}
+    for key, name in (("Diffuse", "diff"), ("nor_gl", "nor"), ("Rough", "rough")):
+        if key in f and res in f[key]:
+            v = f[key][res].get("jpg") or f[key][res].get("png"); out[name] = _get(v["url"], f"{CACHE}/tex/{i}/{name}_{res}.{v['url'].rsplit('.', 1)[1]}")
+    return out
+def hdri(i, res="2k"):
+    return _get(_files(i)["hdri"][res]["hdr"]["url"], f"{CACHE}/hdri/{i}_{res}.hdr")
+# keyword -> (polyhaven id, tile metres, normal strength). First match wins; names are lower-cased.
+MAP = [
+    (("cobble", "street", "lane", "pave", "square"), ("cobblestone_floor_001", 1.0, 1.0)),
+    (("road", "asphalt", "slush"), ("asphalt_02", 3.0, 0.8)),
+    (("snow", "drift", "flake_ground"), ("snow_02", 2.5, 0.6)),
+    (("wood", "plank", "floor", "counter", "shelf", "crate", "post", "table", "chair", "deck", "board", "stamp", "easel"), ("brown_planks_05", 1.4, 0.8)),
+    (("tinroof", "metal_roof", "corrug"), ("box_profile_metal_sheet", 1.5, 1.0)),
+    (("roof", "tile"), ("clay_roof_tiles_02", 2.0, 1.0)),
+    (("brick",), ("castle_brick_01", 2.0, 1.0)),
+    (("stone", "quay", "pier", "rock", "wall_st"), ("castle_wall_slates", 2.5, 1.0)),
+    (("plaster", "school_wall", "hall", "facade", "wallpl"), ("beige_wall_001", 3.0, 0.7)),
+    (("grass", "lawn", "verge", "field"), ("aerial_grass_rock", 4.0, 0.8)),
+]
+SKIP = ("hull", "ink", "card", "head", "torso", "arm", "leg", "face", "chr", "skin", "poster", "sky", "glass", "bulb", "lamp", "emit", "fx", "wp_")
+def _tint_of(m):
+    p = m.node_tree.nodes.get("Principled BSDF") if m.use_nodes else None
+    if not p: return (1, 1, 1)
+    bc = p.inputs["Base Color"]
+    if not bc.is_linked: c = tuple(bc.default_value)[:3]
+    else:
+        rg = [n for n in m.node_tree.nodes if n.type == "RGB"]; c = tuple(rg[0].outputs[0].default_value)[:3] if rg else (0.5, 0.5, 0.5)
+    # normalise to a gentle tint around the PBR texture's own value (luminance 0.5 -> 1.0)
+    lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] + 1e-4
+    return tuple(min(2.0, max(0.25, v / lum)) * min(1.4, max(0.6, lum / 0.25)) for v in c)
+def pbr_into(m, t, tile, nstr, tint):
+    N, L = m.node_tree.nodes, m.node_tree.links; p = N.get("Principled BSDF")
+    if not p: return False
+    for s in ("Base Color", "Roughness", "Normal"):
+        for l in list(p.inputs[s].links): L.remove(l)
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / tile,) * 3; L.new(tc.outputs["Object"], mp.inputs["Vector"])
+    def img(k, nc):
+        it = N.new("ShaderNodeTexImage"); it.image = bpy.data.images.load(t[k], check_existing=True)
+        if nc: it.image.colorspace_settings.name = "Non-Color"
+        it.projection = "BOX"; it.projection_blend = 0.2; L.new(mp.outputs["Vector"], it.inputs["Vector"]); return it
+    d = img("diff", False); mt = N.new("ShaderNodeMixRGB"); mt.blend_type = "MULTIPLY"; mt.inputs["Fac"].default_value = 1.0; mt.inputs["Color2"].default_value = (*tint, 1)
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.35; L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 0.88; mr.inputs["To Max"].default_value = 1.12; L.new(nz.outputs["Fac"], mr.inputs["Value"])
+    hv = N.new("ShaderNodeHueSaturation"); L.new(d.outputs["Color"], hv.inputs["Color"]); L.new(mr.outputs["Result"], hv.inputs["Value"])
+    L.new(hv.outputs["Color"], mt.inputs["Color1"]); L.new(mt.outputs["Color"], p.inputs["Base Color"])
+    if "rough" in t: L.new(img("rough", True).outputs["Color"], p.inputs["Roughness"])
+    if "nor" in t:
+        nm = N.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = nstr; L.new(img("nor", True).outputs["Color"], nm.inputs["Color"]); L.new(nm.outputs["Normal"], p.inputs["Normal"])
+    return True
+def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, sat=1.15):
+    TX = {}; done = []
+    for m in bpy.data.materials:
+        n = m.name.lower()
+        if not m.use_nodes or any(s in n for s in SKIP): continue
+        for keys, (pid, tile, nstr) in MAP:
+            if any(k in n for k in keys):
+                if pid not in TX: TX[pid] = tex(pid)
+                if pbr_into(m, TX[pid], tile, nstr, _tint_of(m)): done.append((m.name, pid))
+                break
+    # world: HDRI lighting for day exteriors; the camera keeps seeing whatever sky cards the set has, else the HDRI
+    w = bpy.context.scene.world
+    if w and w.use_nodes:
+        N, L = w.node_tree.nodes, w.node_tree.links; bg = [n for n in N if n.type == "BACKGROUND"]
+        if bg:
+            env = N.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(hdri(sky_id), check_existing=True)
+            for b_ in bg:   # lighting background AND the camera-ray sky background (our sets3 world has both)
+                for l in list(b_.inputs["Color"].links): L.remove(l)
+                L.new(env.outputs["Color"], b_.inputs["Color"])
+            if world_strength is not None: bg[0].inputs["Strength"].default_value = world_strength
+    sc = bpy.context.scene; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Base Contrast"
+    if sc.use_nodes and sc.node_tree:
+        N, L = sc.node_tree.nodes, sc.node_tree.links; comp = [n for n in N if n.type == "COMPOSITE"]
+        if comp and comp[0].inputs["Image"].links:
+            src = comp[0].inputs["Image"].links[0].from_socket; hs = N.new("CompositorNodeHueSat"); hs.inputs["Saturation"].default_value = sat
+            L.new(src, hs.inputs["Image"]); L.new(hs.outputs["Image"], comp[0].inputs["Image"])
+    return done
+def gpu():
+    try:
+        pr = bpy.context.preferences.addons["cycles"].preferences
+        for t in ("OPTIX", "CUDA"):
+            try:
+                pr.compute_device_type = t; pr.get_devices()
+                if any(d.type == t for d in pr.devices):
+                    for d in pr.devices: d.use = d.type == t
+                    bpy.context.scene.cycles.device = "GPU"; print("GPU", t); return
+            except Exception: pass
+    except Exception as e: print("GPU setup failed", e)
+def render(tag):
+    sc = bpy.context.scene; sc.render.resolution_percentage = PCT; sc.cycles.samples = SPP
+    for f in FRAMES:
+        sc.frame_set(f); sc.render.filepath = f"{OUT}/{tag}_{f:04d}.png"; bpy.ops.render.render(write_still=True)
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    if os.name == "nt": gpu()
+    if MODE == "both": render("before")
+    d = rickify(); print("RICKIFIED", len(d), d[:60]); render("after"); print("RICKIFY_DONE")

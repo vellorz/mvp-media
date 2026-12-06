@@ -8,7 +8,7 @@ Replaces:
     smallest to widest; level 0 = rest.
 Swap styles (574) are a scene-code choice: LF.swap(ch, f, new_face, seed) keys a blink-cover, an in-between or a pop.
 Original functions are kept as L._finish_pre573 / L._lipsync_pre575."""
-import random, sys, os, zlib
+import random, sys, os, zlib, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import faces_rick as FR
 
@@ -33,7 +33,7 @@ def apply(L):
         for i, (f, k) in enumerate(keys):
             nx = keys[i + 1][0] if i + 1 < len(keys) else b + 1
             out.append((f, k))
-            if k.startswith('blink') or k.startswith('talk') or 'blink' not in ch['F']: continue
+            if k.startswith('blink') or k.startswith('talk') or re.match(r'.*_t\d(@.*)?$', k) or 'blink' not in ch['F']: continue
             seed = (zlib.crc32(ch['inst'].encode()) + f * 31) & 0xffff
             close = ch.get('closeup', False)
             for bf, st in FR.blink_plan(f + 2, nx - 3, seed=seed, close=close):
@@ -54,7 +54,10 @@ def apply(L):
     def lipsync(ch, words, f0, f1, shapes=None, rest=None, seed=None):
         order = [k for k in (shapes or TALK_ORDER) if k in ch['F']]
         if rest: order = [rest] + [k for k in order if k != rest]
-        if len(order) < 2: return L._lipsync_pre575(ch, words, f0, f1)
+        if len(order) < 2:
+            # no talk drawings on this character: lib.face() would fall back to its FIRST face (e.g. angry_teeth) on every
+            # mouth key. Keep the held face instead and say so (cloud test Dec 6: teacher has no talkA-D).
+            print('LIPSYNC_SKIP', ch['inst'], ch['kind'], 'has no talk faces'); return
         ranges = []
         for w, s, e in words:
             fs, fe = int(round((s + 0.1) * 30)), int(round((e + 0.1) * 30))
@@ -65,7 +68,41 @@ def apply(L):
         ch.setdefault('_talkframes', []).extend(plan.keys())
         for f, lv in sorted(plan.items()): L.face(ch, f, order[min(lv, len(order) - 1)])
 
-    L.finish = finish; L.lipsync = lipsync
+    # talk mouths that keep the expression (kit/talkfaces.py): register every <kind>_h_<E>_t<l>[@ang].png found in the
+    # texture folder as a face of that kind, so char() builds its card.
+    import glob, re
+    tx = getattr(L, 'TX', '/root/cc/tex/')
+    for kind, c in L.CI.items():
+        for pth in glob.glob(f'{tx}{kind}_h_*_t[1-9]*.png'):
+            nk = os.path.basename(pth)[len(kind) + 3:-4]
+            m = re.match(r'^(.*)_t(\d)(@.*)?$', nk)
+            if not m: continue
+            src = m.group(1) + (m.group(3) or '')
+            if src in c['faces'] and nk not in c['faces']: c['faces'][nk] = c['faces'][src]
+
+    def _held(ch, f):
+        """expression shown just before f (not a talk or blink frame) -> (base, angle suffix)"""
+        best = None
+        for g, k in ch['faces']:
+            if g > f: continue
+            b = k.split('@')[0]
+            if b.startswith('talk') or b.startswith('blink') or re.match(r'.*_t\d$', b): continue
+            if best is None or g >= best[0]: best = (g, k)
+        if best is None: return None, ''
+        k = best[1]; return k.split('@')[0], (k[k.index('@'):] if '@' in k else '')
+
+    _plain_lipsync = lipsync
+    def lipsync2(ch, words, f0, f1, shapes=None, rest=None, seed=None):
+        if shapes is None:
+            fs = min([int(round((s + 0.1) * 30)) for w, s, e in words if f0 <= int(round((s + 0.1) * 30)) <= f1] or [f0])
+            base, ang = _held(ch, fs)
+            if base:
+                own = [base + ang] + [f'{base}_t{l}{ang}' for l in range(1, 10) if f'{base}_t{l}{ang}' in ch['F']]
+                if len(own) >= 3:   # rule 575: eyes and brows stay still, only the mouth opens
+                    return _plain_lipsync(ch, words, f0, f1, shapes=own, rest=own[0], seed=seed)
+        return _plain_lipsync(ch, words, f0, f1, shapes=shapes, rest=rest, seed=seed)
+
+    L.finish = finish; L.lipsync = lipsync2
 
 def swap(ch, f, new, seed=0, inbetween=None):
     """Rule 574: key an expression change at f in one of Rick's three styles."""

@@ -37,9 +37,10 @@ def blink_plan(f0, f1, seed=0, close=False, rate=0.51):
         t += int(r.expovariate(rate / 1.3) * 30)
     return [(f, st) for f, st in out if f0 <= f <= f1]
 
+NUDGE_SKIP = 0.5   # tuned Dec 6 so 4-drawing talk changes on ~70 % of frames, peaks every ~4 f (Rick hand-checked 62-81 %, 4 f)
 def talk_plan(ranges, seed=0, levels=6):
     """ranges: [(f_start, f_end)] of speech. Returns {frame: level}, a new value on (almost) every frame."""
-    r = random.Random(seed); plan = {}
+    r = random.Random(seed); plan = {}; holds = set()
     for a, b in ranges:
         f = a; cur = 0
         while f <= b:
@@ -57,8 +58,17 @@ def talk_plan(ranges, seed=0, levels=6):
             cur = low
             if r.random() < 0.45 and f <= b:          # short hold at the trough (1-2 f)
                 for _ in range(r.choice((1, 1, 2))):
-                    if f <= b: plan[f] = cur; f += 1
+                    if f <= b: plan[f] = cur; holds.add(f); f += 1
         plan[b + 1] = 0
+    # Dec 6 rig test: with only 4 drawings, rounding repeats a level on ~half the frames (Rick changes on 62-81 %).
+    # A repeat that is not a deliberate trough hold steps one level toward the next frame's value (or away from 0).
+    fs = sorted(plan)
+    for i in range(1, len(fs) - 1):
+        f, pf, nf = fs[i], fs[i - 1], fs[i + 1]
+        if f in holds or pf != f - 1 or plan[f] != plan[pf] or r.random() < NUDGE_SKIP: continue
+        tgt = plan[nf]; v = plan[f]
+        if tgt != v: plan[f] = v + (1 if tgt > v else -1) if 0 < v + (1 if tgt > v else -1) < levels else v
+        else: plan[f] = v - 1 if v > 1 else min(levels - 1, v + 1)
     return plan
 
 def swap_style(seed=0):

@@ -46,13 +46,15 @@ def main():
         M['audio_strong_onsets_per10s']=len([o for o in on if oe[o]>oe.mean()+3*oe.std()])/(n/sr)*10
         M['audio_tempo']=float(np.atleast_1d(librosa.beat.beat_track(y=b,sr=sr)[0])[0])
     soft={'head_w_p50','head_w_p75','head_centre_y','cap_xheight','cap_stroke_px540'}
-    fails=0; print(f'{"measure":28s} {"ours":>9s}   Rick p10 / p50 / p90')
+    NB=json.load(open(HERE+'/rick_bands_newest5.json')) if os.path.exists(HERE+'/rick_bands_newest5.json') else {}
+    fails=0; print(f'{"measure":28s} {"ours":>9s}   Rick p10 / p50 / p90 (24 videos)   newest-5 median')
     for k,(lo,md,hi) in B.items():
         if k not in M: continue
         x=float(M[k]); ok=lo-1e-9<=x<=hi+1e-9
         if k in ('blank_frames','dark_frames'): ok=x<=max(hi,0.05 if k=='blank_frames' else 0.02)
         if k=='p98': ok=x>=0.98
         tag='PASS' if ok else ('~' if k in soft else 'FAIL'); fails+=(not ok and k not in soft)
-        print(f'{k:28s} {x:9.3f}   {lo:.3f} / {md:.3f} / {hi:.3f}   {tag}')
+        nb=f'{NB[k][1]:.3f}' if k in NB else '  -  '
+        print(f'{k:28s} {x:9.3f}   {lo:.3f} / {md:.3f} / {hi:.3f}   {tag:4s}   {nb}')
     print('RESULT', 'PASS' if not fails else f'{fails} FAIL'); return fails
 if __name__=='__main__': sys.exit(1 if main() else 0)

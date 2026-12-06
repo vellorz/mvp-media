@@ -1,0 +1,22 @@
+face243 (Dec 6 22:25Z): frame 243 = shot S04 (shot map: S04 174-312; there is no S05 in rvk4c), customs man = S04_customs (kind gent).
+CPU only, no render. Visible S04_customs meshes at frame 243 (evaluated hide_render, scale > 0, _SHW shadow twins excluded):
+
+### rvk4cq.blend  frame 243 (shot S04, S04_customs visible meshes, _SHW excluded)
+S04_customs_body_blegs               mat=gent_blegs                     img=['gent_blegs.png'] loc=(291.603,-1.249,0.530) scl=(-1.000,-1.000,-1.000) parent=S04_customs_whole
+S04_customs_btop                     mat=gent_btop                      img=['gent_btop.png'] loc=(291.601,-1.250,0.530) scl=(-1.000,-1.000,-1.000) parent=S04_customs_lean
+S04_customs_d_angry_squint           mat=gent_h_angry_squint            img=['gent_h_angry_squint.png'] loc=(291.754,-1.309,1.201) scl=(1.000,1.000,1.000) parent=S04_customs_hp
+S04_customs_h3-1_hand                mat=gent_hand_L                    img=['gent_hand_L.png'] loc=(291.466,-1.213,0.605) scl=(1.000,1.000,1.000) parent=S04_customs_hr3-1
+S04_customs_h31_hand                 mat=gent_hand                      img=['gent_hand.png'] loc=(292.075,-1.400,0.657) scl=(1.000,1.000,1.000) parent=S04_customs_hr31
+S04_customs_head                     mat=skin_251_244                   img=[] loc=(291.716,-1.281,1.062) scl=(1.000,1.000,1.000) parent=S04_customs_hp
+### rvk5q.blend  frame 243 (shot S04, S04_customs visible meshes, _SHW excluded)
+S04_customs_body_blegs               mat=gent_blegs                     img=['gent_blegs.png'] loc=(291.603,-1.249,0.530) scl=(-1.000,-1.000,-1.000) parent=S04_customs_whole
+S04_customs_btop                     mat=gent_btop                      img=['gent_btop.png'] loc=(291.601,-1.250,0.530) scl=(-1.000,-1.000,-1.000) parent=S04_customs_lean
+S04_customs_d_angry_squint           mat=gent_h_angry_squint            img=['gent_h_angry_squint.png'] loc=(291.754,-1.309,1.201) scl=(1.000,1.000,1.000) parent=S04_customs_hp
+S04_customs_h3-1_hand                mat=gent_hand_L                    img=['gent_hand_L.png'] loc=(291.464,-1.212,0.607) scl=(1.000,1.000,1.000) parent=S04_customs_hr3-1
+S04_customs_h31_hand                 mat=gent_hand                      img=['gent_hand.png'] loc=(292.071,-1.399,0.656) scl=(1.000,1.000,1.000) parent=S04_customs_hr31
+S04_customs_head                     mat=skin_251_244                   img=[] loc=(291.716,-1.281,1.062) scl=(1.000,1.000,1.000) parent=S04_customs_hp
+
+FINDING: only ONE face card is visible (S04_customs_d_angry_squint, gent_h_angry_squint.png); no stacked cards in either blend.
+The extra eye is INSIDE the texture: the angry_squint face's squinted eye is drawn as a long slanted zig-zag chain from the brow to the cheek, which reads as 2 extra eyes.
+It is the same on all 8 angle variants (@F/@L1-3/@R1-3) and on every kind's *_h_angry_squint.png (15 kinds in /root/cc/tex; see angry_squint_other_kinds.png), so the bug is the shared angry_squint feature trace in the expression library / cast.py, not this character or the face rules.
+Other gent faces (stern, smug, deadpan, annoyed) are fine (gent_other_faces.png).

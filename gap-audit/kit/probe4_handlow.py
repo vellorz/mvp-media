@@ -16,7 +16,7 @@ for n, (f0, f1) in SH.items():
     if ONLY and n not in ONLY: continue
     cam = bpy.data.objects['cam_' + n]; sc.camera = cam
     roots = [o for o in bpy.data.objects if o.type == 'EMPTY' and o.name.startswith(n + '_') and any(c.type == 'LOCKED_TRACK' and c.target == cam for c in o.constraints)]
-    R = dict(hand_low=0, hand_min=9, root_frac=[], maxang=0, angw=None, size=[], root_high=0, stretch=0, worst_len=0, n=len(roots))
+    R = dict(hand_low=0, hand_min=9, root_frac=[], maxang=0, angw=None, size=[], root_high=0, stretch=0, worst_len=0, reach=0, reach_over=0, n=len(roots))
     for f in range(f0, f1 + 1, STEP):
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); cp = cam.matrix_world.translation; big = 0.0
         for r in roots:
@@ -46,8 +46,14 @@ for n, (f0, f1) in SH.items():
                     ln = (hd.matrix_world.translation - ap.matrix_world.translation).length / max(1e-6, L0)
                     R['worst_len'] = max(R['worst_len'], round(ln, 2))
                     if ln > 1.15: R['stretch'] += 1
+                    # rule 583 (Dec 6 reach test): the hand CARD's origin sits ~0.15 m back along the hand's own axis, so hd under-reads
+                    # the visible reach by ~0.3 L0 on a straight arm. The visible hand is the hand-rotation empty hr3 (= the hose end).
+                    hr_ = bpy.data.objects.get(f'{inst}_hr3{sx}')
+                    if hr_:
+                        rl = (hr_.matrix_world.translation - ap.matrix_world.translation).length / max(1e-6, L0)
+                        R['reach'] = max(R['reach'], round(rl, 2)); R['reach_over'] += int(rl > 1.10)
         R['size'].append(round(big, 2))
     s_ = R['size']; R['size_min'] = min(s_) if s_ else 0; R['size_med'] = sorted(s_)[len(s_) // 2] if s_ else 0
     res[n] = R; rf_ = sorted(R['root_frac']); R['root_med'] = rf_[len(rf_) // 2] if rf_ else None; R.pop('root_frac')
-    print('PROBE4', n, 'hand_low', R['hand_low'], 'hand_min', R['hand_min'], 'root_med', R['root_med'], 'chars', R['n'], 'maxang', R['maxang'], R['angw'], 'size min/med', R['size_min'], R['size_med'], 'root_high', R['root_high'], 'stretch', R['stretch'], 'worst_len', R['worst_len'], flush=True)
+    print('PROBE4', n, 'hand_low', R['hand_low'], 'hand_min', R['hand_min'], 'root_med', R['root_med'], 'chars', R['n'], 'maxang', R['maxang'], R['angw'], 'size min/med', R['size_min'], R['size_med'], 'root_high', R['root_high'], 'stretch', R['stretch'], 'worst_len', R['worst_len'], 'reach', R['reach'], 'reach_over', R['reach_over'], flush=True)
 json.dump(res, open(OUT, 'w'), indent=1)

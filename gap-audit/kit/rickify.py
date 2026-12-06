@@ -299,6 +299,15 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
                 if nd.type == "EMISSION" and any(all(abs(a - b) < 0.006 for a, b in zip(nd.inputs["Color"].default_value[:3], oi_)) for oi_ in old_inks):
                     nd.inputs["Color"].default_value = (*new_ink, 1.0); ne += 1
         done.append(("charink_ring_nodes", nr)); done.append(("charink_card_mats", nc)); done.append(("charink_emit_nodes", ne))
+    _hm = float(os.environ.get("RK_CHARHULL", "1.0"))   # v20 (G45/rule 603a): character ink hull thickness; gapkit19 RING=0 still read 0.0855 HW (Rick 0.057) = lib.ink hull on head discs
+    if _hm != 1.0:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import inkchars
+        nh_ = 0
+        for o in bpy.data.objects:
+            gm_ = o.modifiers.get("hull") if o.type == "MESH" else None
+            if not (gm_ and gm_.node_group and o.name.endswith("_ink") and o.parent is not None and inkchars._is_char(o.parent)): continue
+            k_ = gm_.node_group.interface.items_tree["T"].identifier; gm_[k_] = gm_[k_] * _hm; o.update_tag(); nh_ += 1
+        done.append(("charhull_scaled", nh_))
     if os.environ.get("RK_HEADRAMP", "0") == "1":   # v15 (G49b headshade.py): Rick heads L 96.5-97, unclipped, soft ramp ~7 L across the head
         # (spread p95-p5 8.6-9.4 L); ours (rvk4c) L 100 with 85 % clipped, slope 2.7. Multiply head card colour (emission + base) by
         # fill * (1 - k * r), r = 0 at the upper lit corner .. 1 at the lower far corner (UV), before the grade.
@@ -400,4 +409,4 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     if os.name == "nt": gpu()
     if MODE == "both": render("before")
-    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world", "charink_ring_nodes", "charink_card_mats", "charink_emit_nodes", "headramp_mats")]+[x for x in d if x[1] == "slab_colour"][:3]); render("after"); print("RICKIFY_DONE")
+    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world", "charink_ring_nodes", "charink_card_mats", "charink_emit_nodes", "headramp_mats", "charhull_scaled")]+[x for x in d if x[1] == "slab_colour"][:3]); render("after"); print("RICKIFY_DONE")

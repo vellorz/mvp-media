@@ -72,6 +72,32 @@ def pbr_into(m, t, tile, nstr, tint):
     if "nor" in t:
         nm = N.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = nstr; L.new(img("nor", True).outputs["Color"], nm.inputs["Color"]); L.new(nm.outputs["Normal"], p.inputs["Normal"])
     return True
+def _base_col(m):
+    """the material's own flat base colour (linear), for the calm replacements"""
+    p = m.node_tree.nodes.get("Principled BSDF") if m.use_nodes else None
+    if not p: return (0.5, 0.5, 0.5)
+    bc = p.inputs["Base Color"]
+    if not bc.is_linked: return tuple(bc.default_value)[:3]
+    rg = [n for n in m.node_tree.nodes if n.type == "RGB"]
+    return tuple(rg[0].outputs[0].default_value)[:3] if rg else (0.5, 0.5, 0.5)
+def _calm_tint(t, smax=0.45):
+    """cap the saturation of a tint (HSV) so retrofitted surfaces stay in Rick's calm palette"""
+    import colorsys
+    h, sv, v = colorsys.rgb_to_hsv(*[max(0.0, min(1.0, x)) for x in t[:3]])
+    return colorsys.hsv_to_rgb(h, min(sv, smax), v)
+
+def planks(name, tint, width=0.16, length=2.4, line=0.006):
+    """Rick-style planks: long smooth boards, thin dark joints, faint board-to-board shade change, no grain photo."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord"); br = N.new("ShaderNodeTexBrick"); br.offset = 0.37
+    br.inputs["Scale"].default_value = 1.0; br.inputs["Brick Width"].default_value = length; br.inputs["Row Height"].default_value = width
+    br.inputs["Mortar Size"].default_value = line; br.inputs["Mortar Smooth"].default_value = 0.2; br.inputs["Bias"].default_value = 0.0
+    c1 = tuple(tint); c2 = tuple(0.9 * x for x in tint); mo = tuple(0.45 * x for x in tint)
+    br.inputs["Color1"].default_value = (*c1, 1); br.inputs["Color2"].default_value = (*c2, 1); br.inputs["Mortar"].default_value = (*mo, 1)
+    L.new(tc.outputs["Object"], br.inputs["Vector"]); L.new(br.outputs["Color"], p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = 0.6
+    return m
+
 def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, sat=None):
     sat = sat if sat is not None else (1.08 if GRADE == "std" else 1.15)
     TX = {}; done = []
@@ -92,6 +118,17 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
             t = _tint_of(m); c1 = tuple(min(1, 0.55 * v) for v in t); c2 = tuple(min(1, 0.48 * v) for v in t); mo = tuple(0.5 * v for v in c2)
             sm = rickenv.slab(m.name + "_slab", 1.1, c1, c2, mo)
             m.user_remap(sm); done.append((m.name, "slab")); continue
+        if os.environ.get("RK_SLAB", "1") == "1" and any(k in n for k in ("road", "asphalt", "slush")):
+            # gapkit4 lesson (Dec 6): photo asphalt_02 raised a road shot's texture 8.1 -> 12.0 (Rick 3.6-5.7). Roads become one
+            # calm tinted surface with rare faint seams.
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rickenv
+            t = _calm_tint(_base_col(m), 0.3); sm = rickenv.slab(m.name + "_calm", 4.0, t, tuple(0.95 * v for v in t), tuple(0.8 * v for v in t), line=0.004, bump=0.03, noise=0.04)
+            m.user_remap(sm); done.append((m.name, "calm_road")); continue
+        if os.environ.get("RK_WOOD", "1") == "1" and any(k in n for k in MAP[3][0]):
+            # gapkit4 lesson: photo brown_planks_05 made floors busy and back panels orange (colourfulness 121). Wood becomes
+            # long smooth planks with thin joints, tinted from the old colour at capped saturation.
+            t = _calm_tint(_base_col(m), 0.72); pm = planks(m.name + "_planks", t)
+            m.user_remap(pm); done.append((m.name, "calm_planks")); continue
         for keys, (pid, tile, nstr) in MAP:
             if any(k in n for k in keys):
                 if pid not in TX: TX[pid] = tex(pid)

@@ -1,0 +1,46 @@
+== rvk4cq
+PROBE4 S02 hand_low 0 hand_min 0.38 root_med 0.57 chars 3 maxang 2.4 ('S02_bookseller_d_determined@R1', 96) size min/med 0.27 0.33 root_high 1 stretch 0 worst_len 0.78 reach 1.09 reach_over 0
+PROBE4 S03 hand_low 0 hand_min 0.38 root_med 0.62 chars 2 maxang 7.7 ('S03_bookseller_d_skeptical@L1', 178) size min/med 0.52 0.54 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S04 hand_low 0 hand_min 0.38 root_med 0.62 chars 6 maxang 3.6 ('S04_customs_d_stern', 270) size min/med 0.26 0.31 root_high 2 stretch 0 worst_len 0.74 reach 1.05 reach_over 0
+PROBE4 S06 hand_low 0 hand_min 0.38 root_med 0.62 chars 3 maxang 2.2 ('S06_fishwife_d_shock@F', 338) size min/med 0.26 0.32 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S07 hand_low 0 hand_min 0.38 root_med 0.62 chars 4 maxang 4.4 ('S07_sailor_d_laugh@F', 464) size min/med 0.46 0.51 root_high 2 stretch 0 worst_len 0.78 reach 1.09 reach_over 0
+PROBE4 S08 hand_low 0 hand_min 0.4 root_med 0.63 chars 3 maxang 2.3 ('S08_bookseller_d_smug', 529) size min/med 0.57 0.6 root_high 0 stretch 0 worst_len 0.73 reach 1.04 reach_over 0
+PROBE4 S09 hand_low 0 hand_min 0.39 root_med 0.61 chars 2 maxang 3.9 ('S09_printer_d_determined@L2', 566) size min/med 0.27 0.29 root_high 1 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S10 hand_low 0 hand_min 0.38 root_med 0.63 chars 1 maxang 6.9 ('S10_printer_d_grin@F', 686) size min/med 0.0 0.45 root_high 0 stretch 0 worst_len 0.75 reach 0.99 reach_over 0
+PROBE4 S11 hand_low 0 hand_min 0.39 root_med 0.62 chars 3 maxang 1.4 ('S11_postman_d_grin', 714) size min/med 0.35 0.35 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S12 hand_low 0 hand_min 0.4 root_med 0.62 chars 3 maxang 0.3 ('S12_dad_head', 867) size min/med 0.29 0.36 root_high 0 stretch 0 worst_len 0.69 reach 0.99 reach_over 0
+PROBE4 S15 hand_low 0 hand_min 0.38 root_med 0.61 chars 4 maxang 4.0 ('S15_kid_d_determined@L2', 963) size min/med 0.28 0.3 root_high 3 stretch 0 worst_len 0.69 reach 1.0 reach_over 0
+PROBE4 S16 hand_low 0 hand_min 0.4 root_med 0.62 chars 3 maxang 1.0 ('S16_bookseller_d_happy', 1033) size min/med 0.49 1.07 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S17 hand_low 0 hand_min 0.38 root_med 0.62 chars 6 maxang 1.6 ('S17_fisherman_d_back@R2', 1163) size min/med 0.26 0.31 root_high 1 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S19 hand_low 0 hand_min 0.4 root_med 0.62 chars 1 maxang 2.9 ('S19_bookseller_d_squint', 1187) size min/med 0.45 0.49 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S20 hand_low 0 hand_min 0.38 root_med 0.62 chars 2 maxang 2.8 ('S20_sailor_d_shock@F', 1325) size min/med 0.34 0.36 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S21 hand_low 0 hand_min 0.39 root_med 0.62 chars 1 maxang 4.6 ('S21_customs_d_grin@F', 1428) size min/med 0.37 0.44 root_high 0 stretch 0 worst_len 0.8 reach 1.1 reach_over 0
+PROBE4 S23 hand_low 0 hand_min 0.39 root_med 0.62 chars 2 maxang 4.7 ('S23_printer_d_grin@L2', 1464) size min/med 0.35 0.38 root_high 1 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S24 hand_low 2 hand_min 0.35 root_med 0.57 chars 1 maxang 8.8 ('S24_kid_d_open_smile', 1547) size min/med 0.41 0.49 root_high 2 stretch 0 worst_len 0.45 reach 0.76 reach_over 0
+PROBE4 S25 hand_low 0 hand_min 0.38 root_med 0.62 chars 6 maxang 0.8 ('S25_w4_d_neutral@R2', 1571) size min/med 0.23 0.27 root_high 0 stretch 0 worst_len 0.73 reach 1.05 reach_over 0
+PROBE4 S26 hand_low 2 hand_min 0.35 root_med 0.62 chars 8 maxang 2.3 ('S26_grandma_d_shock@F', 1648) size min/med 0.29 0.31 root_high 2 stretch 0 worst_len 0.74 reach 1.05 reach_over 0
+PROBE4 S27 hand_low 0 hand_min 0.43 root_med 0.65 chars 1 maxang 0.4 ('S27_fisherman_d_smile', 1786) size min/med 0.32 0.37 root_high 0 stretch 0 worst_len 0.66 reach 0.92 reach_over 0
+== rvk5q
+PROBE4 S02 hand_low 0 hand_min 0.39 root_med 0.57 chars 3 maxang 2.4 ('S02_bookseller_d_determined@R1', 96) size min/med 0.27 0.33 root_high 1 stretch 0 worst_len 0.77 reach 1.09 reach_over 0
+PROBE4 S03 hand_low 0 hand_min 0.38 root_med 0.62 chars 2 maxang 7.7 ('S03_bookseller_d_skeptical@L1', 178) size min/med 0.52 0.54 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S04 hand_low 0 hand_min 0.37 root_med 0.62 chars 6 maxang 3.6 ('S04_customs_d_stern', 270) size min/med 0.26 0.31 root_high 2 stretch 0 worst_len 0.74 reach 1.05 reach_over 0
+PROBE4 S06 hand_low 0 hand_min 0.38 root_med 0.62 chars 3 maxang 2.2 ('S06_fishwife_d_shock@F', 338) size min/med 0.26 0.32 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S07 hand_low 0 hand_min 0.38 root_med 0.62 chars 4 maxang 4.4 ('S07_sailor_d_laugh@F', 464) size min/med 0.46 0.51 root_high 2 stretch 0 worst_len 0.78 reach 1.09 reach_over 0
+PROBE4 S08 hand_low 0 hand_min 0.4 root_med 0.63 chars 3 maxang 2.3 ('S08_bookseller_d_smug', 529) size min/med 0.57 0.6 root_high 0 stretch 0 worst_len 0.73 reach 1.05 reach_over 0
+PROBE4 S09 hand_low 0 hand_min 0.39 root_med 0.61 chars 2 maxang 3.9 ('S09_printer_d_determined@L2', 566) size min/med 0.27 0.29 root_high 1 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S10 hand_low 0 hand_min 0.38 root_med 0.63 chars 1 maxang 6.9 ('S10_printer_d_grin@F', 686) size min/med 0.0 0.45 root_high 0 stretch 0 worst_len 0.75 reach 0.99 reach_over 0
+PROBE4 S11 hand_low 0 hand_min 0.39 root_med 0.62 chars 3 maxang 1.4 ('S11_postman_d_grin', 714) size min/med 0.35 0.35 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S12 hand_low 0 hand_min 0.4 root_med 0.62 chars 3 maxang 0.3 ('S12_dad_head', 867) size min/med 0.29 0.36 root_high 0 stretch 0 worst_len 0.7 reach 0.99 reach_over 0
+PROBE4 S15 hand_low 0 hand_min 0.38 root_med 0.61 chars 4 maxang 4.0 ('S15_kid_d_determined@L2', 963) size min/med 0.28 0.3 root_high 3 stretch 0 worst_len 0.69 reach 1.0 reach_over 0
+PROBE4 S16 hand_low 0 hand_min 0.4 root_med 0.62 chars 3 maxang 1.0 ('S16_bookseller_d_grin', 1033) size min/med 0.49 1.07 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S17 hand_low 0 hand_min 0.38 root_med 0.62 chars 6 maxang 1.6 ('S17_fisherman_d_back@R2', 1163) size min/med 0.26 0.31 root_high 1 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S19 hand_low 0 hand_min 0.4 root_med 0.62 chars 1 maxang 2.9 ('S19_bookseller_d_squint', 1187) size min/med 0.45 0.49 root_high 0 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S20 hand_low 0 hand_min 0.38 root_med 0.62 chars 2 maxang 2.8 ('S20_sailor_d_shock@F', 1325) size min/med 0.34 0.36 root_high 0 stretch 0 worst_len 0.68 reach 1.0 reach_over 0
+PROBE4 S21 hand_low 0 hand_min 0.39 root_med 0.62 chars 1 maxang 4.6 ('S21_customs_d_grin@F', 1428) size min/med 0.37 0.44 root_high 0 stretch 0 worst_len 0.78 reach 1.08 reach_over 0
+PROBE4 S23 hand_low 0 hand_min 0.39 root_med 0.62 chars 2 maxang 4.7 ('S23_printer_d_grin@L2', 1464) size min/med 0.35 0.38 root_high 1 stretch 0 worst_len 0.68 reach 0.99 reach_over 0
+PROBE4 S24 hand_low 2 hand_min 0.34 root_med 0.57 chars 1 maxang 8.8 ('S24_kid_d_open_smile', 1547) size min/med 0.41 0.49 root_high 2 stretch 0 worst_len 0.44 reach 0.76 reach_over 0
+PROBE4 S25 hand_low 0 hand_min 0.38 root_med 0.62 chars 6 maxang 0.8 ('S25_w4_d_neutral@R2', 1571) size min/med 0.23 0.27 root_high 0 stretch 0 worst_len 0.73 reach 1.05 reach_over 0
+PROBE4 S26 hand_low 2 hand_min 0.35 root_med 0.62 chars 8 maxang 2.3 ('S26_grandma_d_shock@F', 1648) size min/med 0.29 0.31 root_high 2 stretch 0 worst_len 0.74 reach 1.06 reach_over 0
+PROBE4 S27 hand_low 0 hand_min 0.43 root_med 0.65 chars 1 maxang 0.4 ('S27_fisherman_d_smile', 1786) size min/med 0.32 0.37 root_high 0 stretch 0 worst_len 0.66 reach 0.92 reach_over 0
+
+[exited with code 0]

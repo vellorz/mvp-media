@@ -1,0 +1,12 @@
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk3\rvk4.blend"
+Traceback (most recent call last):
+  File "D:\AI\MVP-render\gapkit\wt\gap-audit\kit\rickify.py", line 13, in <module>
+    OUT = argv[0] if argv else "/tmp/rk"; FRAMES = [int(x) for x in argv[1].split(",")] if len(argv) > 1 else [1]
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI\MVP-render\gapkit\wt\gap-audit\kit\rickify.py", line 13, in <listcomp>
+    OUT = argv[0] if argv else "/tmp/rk"; FRAMES = [int(x) for x in argv[1].split(",")] if len(argv) > 1 else [1]
+                                                    ^^^^^^
+ValueError: invalid literal for int() with base 10: 'auto9'
+
+Blender quit

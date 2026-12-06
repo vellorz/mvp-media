@@ -75,9 +75,23 @@ def pbr_into(m, t, tile, nstr, tint):
 def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, sat=None):
     sat = sat if sat is not None else (1.08 if GRADE == "std" else 1.15)
     TX = {}; done = []
+    # gapkit3 lesson (Dec 6): name keywords hit costume materials (a police uniform went grey). Protect every material on any
+    # object inside a character / shadow / FX collection, whatever its name.
+    PROT = set()
+    for c in bpy.data.collections:
+        if c.name.upper().startswith(("CHR", "SHC", "FX", "CAST")):
+            for o in c.all_objects:
+                for sl in getattr(o, "material_slots", []):
+                    if sl.material: PROT.add(sl.material.name)
     for m in bpy.data.materials:
         n = m.name.lower()
-        if not m.use_nodes or any(s in n for s in SKIP): continue
+        if not m.use_nodes or any(s in n for s in SKIP) or m.name in PROT: continue
+        if os.environ.get("RK_SLAB", "1") == "1" and any(k in n for k in ("cobble", "street", "lane", "pave", "square")):
+            # gapkit3 lesson: photo cobbles doubled texture (G2); swap to the calm slab look, tinted from the old colour
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rickenv
+            t = _tint_of(m); c1 = tuple(min(1, 0.55 * v) for v in t); c2 = tuple(min(1, 0.48 * v) for v in t); mo = tuple(0.5 * v for v in c2)
+            sm = rickenv.slab(m.name + "_slab", 1.1, c1, c2, mo)
+            m.user_remap(sm); done.append((m.name, "slab")); continue
         for keys, (pid, tile, nstr) in MAP:
             if any(k in n for k in keys):
                 if pid not in TX: TX[pid] = tex(pid)

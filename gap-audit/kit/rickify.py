@@ -233,7 +233,7 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
                 break
     # G40 (Dec 6): Rick's newest five ink only the characters; sets and props are semi-real with no outline. RK_NOPROPINK=1 hides
     # every ink hull (lib.ink '<name>_ink', GN modifier 'hull') whose source object is not part of a character.
-    if os.environ.get("RK_NOPROPINK", "0") == "1":
+    if os.environ.get("RK_NOPROPINK", "1") == "1":   # rule 592: default ON
         nh = 0
         for o in bpy.data.objects:
             if not (o.name.endswith("_ink") and any(md.name == "hull" for md in getattr(o, "modifiers", []))): continue

@@ -26,8 +26,8 @@ for d in sorted(glob.glob(sep + "/htdemucs/*")):
     cen = float(librosa.feature.spectral_centroid(y=b, sr=sr).mean())
     # SFX proxy: strong transient onsets in the bed stem (onset strength peaks), per 10 s
     oenv = librosa.onset.onset_strength(y=b, sr=sr, hop_length=512)
-    on = librosa.onset.onset_detect(onset_envelope=oenv, sr=sr, hop_length=512, delta=0.5 * oenv.std() + oenv.mean() * 0.0, wait=4)
-    strong = [o for o in on if oenv[o] > np.percentile(oenv, 97)]
+    on = librosa.onset.onset_detect(onset_envelope=oenv, sr=sr, hop_length=512, wait=4)
+    strong = [o for o in on if oenv[o] > oenv.mean() + 3 * oenv.std()]
     dur = len(b) / sr
     # tempo
     tempo = float(np.atleast_1d(librosa.beat.beat_track(y=b, sr=sr)[0])[0])

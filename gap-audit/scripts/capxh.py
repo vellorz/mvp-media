@@ -11,6 +11,7 @@ def xh(im):
     ys=np.array([c[1]+c[3]/2 for c in comps]); med=np.median(ys); row=[c for c,y in zip(comps,ys) if abs(y-med)<14]
     if len(row)<2: return None
     return np.percentile([c[3] for c in row],25)/960, np.median([c[2]/c[3] for c in row])
-for d in sys.argv[1:]:
-    r=[x for x in (xh(cv2.imread(f)) for f in sorted(glob.glob(d+'/*.jpg'))) if x]
-    if r: print(os.path.basename(d),'xh %.4f  glyph w/h %.2f  n %d'%(np.median([a for a,b in r]),np.median([b for a,b in r]),len(r)))
+if __name__ == '__main__':
+  for d in sys.argv[1:]:
+      r=[x for x in (xh(cv2.imread(f)) for f in sorted(glob.glob(d+'/*.jpg'))) if x]
+      if r: print(os.path.basename(d),'xh %.4f  glyph w/h %.2f  n %d'%(np.median([a for a,b in r]),np.median([b for a,b in r]),len(r)))

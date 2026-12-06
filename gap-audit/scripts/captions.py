@@ -24,9 +24,10 @@ def cap(im):
     pad = im[max(0, y0 - 14):y0 - 8, x0:x1].reshape(-1, 3).astype(float)
     boxy = float(pad.std(0).mean()) if len(pad) else 99
     return dict(cy=(y0 + y1) / 2 / 960, h=(y1 - y0) / 960, w=(x1 - x0) / 540, stroke=sw, boxstd=boxy, glyphs=len(row))
-for d in sys.argv[1:]:
-    res = [r for r in (cap(cv2.imread(f)) for f in sorted(glob.glob(d + "/*.jpg"))) if r]
-    nf = len(glob.glob(d + "/*.jpg"))
-    if not res: print(os.path.basename(d), "no captions"); continue
-    a = {k: np.median([r[k] for r in res]) for k in res[0]}
-    print(f"{os.path.basename(d):16s} present {len(res)/nf:4.0%}  centre_y {a['cy']:.3f}  text_h {a['h']:.3f}  width {a['w']:.3f}  stroke {a['stroke']:.1f}px@540  glyph_comps {a['glyphs']:.0f}  bg_std_above {a['boxstd']:.1f}")
+if __name__ == '__main__':
+  for d in sys.argv[1:]:
+      res = [r for r in (cap(cv2.imread(f)) for f in sorted(glob.glob(d + "/*.jpg"))) if r]
+      nf = len(glob.glob(d + "/*.jpg"))
+      if not res: print(os.path.basename(d), "no captions"); continue
+      a = {k: np.median([r[k] for r in res]) for k in res[0]}
+      print(f"{os.path.basename(d):16s} present {len(res)/nf:4.0%}  centre_y {a['cy']:.3f}  text_h {a['h']:.3f}  width {a['w']:.3f}  stroke {a['stroke']:.1f}px@540  glyph_comps {a['glyphs']:.0f}  bg_std_above {a['boxstd']:.1f}")

@@ -212,6 +212,12 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
             # gapkit8 lesson: on snow-lit sets the slab read near-white (detail lost); cap the base value (linear) at 0.42
             _k = 0.42 / max(max(c1), 1e-6)
             if _k < 1: c1, c2, mo = (tuple(v * _k for v in c) for c in (c1, c2, mo))
+            if os.environ.get("RK_COLOUR", "0") == "1":   # G46/PK1: Rick's ground is as colourful as his walls (bottom-third chroma 17-27); keep a hue, sat >= 0.32
+                import colorsys
+                h_, s_, v_ = colorsys.rgb_to_hsv(*c1)
+                if s_ < 0.12: h_ = 0.07   # grey source -> warm sandstone
+                s_ = max(s_, 0.32); c1 = colorsys.hsv_to_rgb(h_, s_, v_); c2 = colorsys.hsv_to_rgb(h_, s_ * 1.05, v_ * 0.87); mo = tuple(0.5 * v for v in c2)
+                done.append((m.name, "slab_colour"))
             sm = rickenv.slab(m.name + "_slab", 1.1, c1, c2, mo)
             m.user_remap(sm); done.append((m.name, "slab")); continue
         if os.environ.get("RK_SLAB", "1") == "1" and any(k in n for k in ("road", "asphalt", "slush")) and not any(k in n for k in PROPS_):
@@ -283,6 +289,12 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
                 for l in list(b_.inputs["Color"].links): L.remove(l)
                 L.new(env.outputs["Color"], b_.inputs["Color"])
             if world_strength is not None: bg[0].inputs["Strength"].default_value = world_strength
+            if os.environ.get("RK_COLOUR", "0") == "1":   # G46/PK3: shadows near neutral/cool, never orange: cool the sky fill, the sun stays warm
+                for b_ in bg:
+                    mul = N.new("ShaderNodeMixRGB"); mul.blend_type = "MULTIPLY"; mul.inputs["Fac"].default_value = 1.0; mul.inputs[2].default_value = (0.80, 0.91, 1.15, 1)
+                    for l in list(b_.inputs["Color"].links): L.remove(l)
+                    L.new(env.outputs["Color"], mul.inputs[1]); L.new(mul.outputs["Color"], b_.inputs["Color"])
+                done.append(("world", "cool_fill"))
         if os.environ.get("RK_PAINTSKY", "1") == "1" and paint_sky(w): done.append(("world", "painted_sky"))
     sc = bpy.context.scene
     if GRADE == "std":   # gap audit G16: Standard + Medium High Contrast reaches Rick's whites/brightness; AgX keeps whites grey
@@ -306,6 +318,13 @@ def gpu():
                     bpy.context.scene.cycles.device = "GPU"; print("GPU", t); return
             except Exception: pass
     except Exception as e: print("GPU setup failed", e)
+def topfall(path, amt=0.22, reach=0.32):
+    """G46/PK2: Rick's frame top is 9-14 L darker than the band at 27-30 % H; a soft multiplicative falloff (grade step; here on the still)."""
+    import numpy as np
+    im = bpy.data.images.load(path); w, h = im.size; px = np.array(im.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    y = 1.0 - (np.arange(h) / h)   # Blender rows run bottom-up
+    g = 1.0 - amt * np.clip(1.0 - y / reach, 0, 1) ** 1.6
+    px[..., :3] *= g[:, None, None]; im.pixels[:] = px.ravel(); im.filepath_raw = path; im.file_format = "PNG"; im.save(); bpy.data.images.remove(im)
 def render(tag):
     global FRAMES
     sc = bpy.context.scene; sc.render.resolution_percentage = PCT; sc.cycles.samples = SPP
@@ -333,8 +352,9 @@ def render(tag):
             if cams: sc.camera = cams[0]
         if sc.camera is None: print("NO CAMERA at", f); continue
         sc.render.filepath = f"{OUT}/{tag}_{f:04d}.png"; bpy.ops.render.render(write_still=True)
+        if tag == "after" and os.environ.get("RK_COLOUR", "0") == "1": topfall(sc.render.filepath)
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     if os.name == "nt": gpu()
     if MODE == "both": render("before")
-    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world", "charink_ring_nodes", "charink_card_mats")]); render("after"); print("RICKIFY_DONE")
+    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world", "charink_ring_nodes", "charink_card_mats")]+[x for x in d if x[1] == "slab_colour"][:3]); render("after"); print("RICKIFY_DONE")

@@ -72,5 +72,12 @@ K.haze(start=30, depth=100, amount=0.0)
 K.grade_rick(sc, look="AgX - Punchy", sat=float(os.environ.get("RK_SAT","1.15")))
 if os.environ.get("RK_VT"):
     sc.view_settings.view_transform = os.environ["RK_VT"]; sc.view_settings.look = os.environ.get("RK_VTLOOK","None"); sc.view_settings.exposure = float(os.environ.get("RK_EXP","0"))
+if os.environ.get("RK_PRACT"):   # PP2 test: lit practicals + window shaft, dimmer fill so the pools read
+    import practicals as PR
+    PR.wall_lamp((-0.7, 2.38, 1.95), face_deg=0); PR.candle((-1.6, 0.5, 0.45)); PR.candle((-1.25, 0.7, 0.45))
+    PR.lantern((1.55, 0.55, 1.05), hang=False, energy=40); PR.tube((0.0, 0.8, 3.12), length=1.4, energy=6)
+    PR.shaft(((wx0 + wx1) / 2, D_ / 2 + 0.3, (wz0 + wz1) / 2), direction=(-0.25, -1.0, -0.45), size=(wx1 - wx0, wz1 - wz0), density=0.18)
+    fill.energy *= 0.5
+    PR.audit(cam, [1])
 r = sc.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y = RW, RH; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6
 K.gpu(); r.filepath = OUT; bpy.ops.render.render(write_still=True); print("DONE", OUT)

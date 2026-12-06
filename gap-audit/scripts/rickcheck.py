@@ -29,6 +29,8 @@ def main():
         if c: C.append(c['cy']); S.append(c['stroke'])
         x=xh(im)
         if x: X.append(x[0])
+    from shotcolour import shotcol
+    sc_=shotcol(vid); M.update(shot_luma_sd=sc_['luma_sd'],shot_luma_step=sc_['step_luma'],shot_sat_sd=sc_['sat_sd'],shot_hue_step=sc_['step_hue'])
     if W: M['head_w_p50']=np.median(W); M['head_w_p75']=np.percentile(W,75); M['head_centre_y']=np.median(Y)
     if C: M['cap_centre_y']=np.median(C); M['cap_stroke_px540']=np.median(S)
     if X: M['cap_xheight']=np.median(X)
@@ -45,7 +47,7 @@ def main():
         oe=librosa.onset.onset_strength(y=b,sr=sr,hop_length=512); on=librosa.onset.onset_detect(onset_envelope=oe,sr=sr,hop_length=512,wait=4)
         M['audio_strong_onsets_per10s']=len([o for o in on if oe[o]>oe.mean()+3*oe.std()])/(n/sr)*10
         M['audio_tempo']=float(np.atleast_1d(librosa.beat.beat_track(y=b,sr=sr)[0])[0])
-    soft={'head_w_p50','head_w_p75','head_centre_y','cap_xheight','cap_stroke_px540'}
+    soft={'shot_luma_sd','shot_luma_step','shot_sat_sd','shot_hue_step','head_w_p50','head_w_p75','head_centre_y','cap_xheight','cap_stroke_px540'}
     NB=json.load(open(HERE+'/rick_bands_newest5.json')) if os.path.exists(HERE+'/rick_bands_newest5.json') else {}
     fails=0; print(f'{"measure":28s} {"ours":>9s}   Rick p10 / p50 / p90 (24 videos)   newest-5 median')
     for k,(lo,md,hi) in B.items():

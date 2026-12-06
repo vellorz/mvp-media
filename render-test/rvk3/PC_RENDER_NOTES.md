@@ -6,3 +6,5 @@
 - Facial hair follows the mouth's face plane (angle and offset), 0-0.05 HH above the mouth (T010).
 - Measured files: RICK_HEAD_BODY_MEASURE.md, RICK_HEAD_TRACE.md, RICK_HEAD_TEMPLATE.md/.json, RICK_EXPRESSIONS_ARMS_HEAD_MEASURE.md, RICK_ARM_ROOT_FACIAL_HAIR_MEASURE.md (render-test/rvk3/).
 - Owner order Dec 5 2026 23:29Z: every future video copies Rick's characters as exactly as possible (S9 amended, see ADDENDUM_A-2026-12-05a_exact-rick-cast.md, rules 472-477). Renders must use the rebuilt cast (cast.py ca11e2c+); the Dec 4 rvk3b.blend carries the old cast.
+
+- rvk3c preview (Rick cast, 23 scenes, 50 %, 6 spp, RTX 3070 at 170 W): render 00:12:50-01:08:52 CT (56 min, first try, 0 retries), 45 clips (46 MB) in prev_c, chain pushed 4f615fd. Per shot 78-227 s; no crashes. Pull needs no credential workaround through PortableGit with the chain's own retry loop.

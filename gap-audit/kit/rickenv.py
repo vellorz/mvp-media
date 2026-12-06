@@ -139,3 +139,21 @@ def gpu():
                 bpy.context.scene.cycles.device = "GPU"; print("GPU", t); return True
         except Exception: pass
     return False
+
+def slab(name, size=1.1, c1=(0.62, 0.46, 0.28), c2=(0.54, 0.39, 0.23), mortar=(0.30, 0.22, 0.16), line=0.012, bump=0.15, noise=0.06):
+    """Rick-style ground: big smooth slabs, thin dark joints, low-frequency colour drift only (gap audit G2: Rick's
+    non-edge texture 4.6 vs 8 for photo cobbles). Object-space so it needs no UVs."""
+    import bpy
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord"); br = N.new("ShaderNodeTexBrick")
+    br.inputs["Scale"].default_value = 1.0 / size; br.inputs["Mortar Size"].default_value = line; br.inputs["Mortar Smooth"].default_value = 0.3
+    br.inputs["Brick Width"].default_value = 1.0; br.inputs["Row Height"].default_value = 0.7; br.offset = 0.5
+    br.inputs["Color1"].default_value = (*c1, 1); br.inputs["Color2"].default_value = (*c2, 1); br.inputs["Mortar"].default_value = (*mortar, 1)
+    L.new(tc.outputs["Object"], br.inputs["Vector"])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.35; nz.inputs["Detail"].default_value = 1.0
+    L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    mix = N.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "OVERLAY"; mix.inputs["Factor"].default_value = noise
+    L.new(br.outputs["Color"], mix.inputs[6]); L.new(nz.outputs["Color"], mix.inputs[7]); L.new(mix.outputs[2], p.inputs["Base Color"])
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = bump; L.new(br.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], p.inputs["Normal"])
+    p.inputs["Roughness"].default_value = 0.75
+    return m

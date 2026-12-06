@@ -21,7 +21,7 @@ def gable(name, loc, w, d, h, mat):
     fs = [(0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5), (0, 3, 2, 1)]
     me.from_pydata(vs, [], fs); o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); o.location = loc; o.data.materials.append(mat); return o
 # materials
-cob = K.pbr("cobble", T("cobblestone_floor_001"), tile=1.0, normal=1.0, tint=(1.15, 1.0, 0.82))
+cob = K.slab("slab") if os.environ.get("RK_GROUND") == "slab" else K.pbr("cobble", T("cobblestone_floor_001"), tile=float(os.environ.get("RK_TILE", "1.0")), normal=float(os.environ.get("RK_NORM", "1.0")), tint=(1.15, 1.0, 0.82))
 plaster = [K.pbr(f"plaster{i}", T("beige_wall_001"), tile=3.0, tint=t, hue_jitter=0.02) for i, t in enumerate([(1.25, 0.45, 0.35), (0.45, 0.75, 1.3), (1.3, 1.0, 0.35), (0.55, 1.15, 0.65), (1.2, 1.2, 1.2)])]
 roof = K.pbr("roof", T("clay_roof_tiles_02"), tile=2.0, tint=(0.75, 0.75, 0.85))
 roofred = K.pbr("roofr", T("clay_roof_tiles_02"), tile=2.0)
@@ -78,7 +78,7 @@ if os.environ.get("RK_SIGN"):
     signs.board("sgn", [("JÓLABÓKAFLÓÐ", 1.0), ("SINCE 1944", 0.62)], (-0.3, 9.0, 0.0), w=1.6, h=0.85, bg=(0.55, 0.05, 0.05), fg=(1.0, 0.93, 0.75), bulbs=True, post_h=2.7, rotz=0)
 # camera: low, wide, close (Rick: lens near knee height, 20-28 mm, DOF on the background)
 cd = bpy.data.cameras.new("cam"); cd.lens = 24; cd.sensor_width = 36; cd.dof.use_dof = True; cd.dof.aperture_fstop = 2.0; cd.dof.focus_distance = 2.6
-cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); cam.location = (0.3, 0.2, 1.05); cam.rotation_euler = (math.radians(86), 0, math.radians(4))
+cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); cam.location = (0.3, float(os.environ.get("RK_CAMY", "0.2")), float(os.environ.get("RK_CAMZ", "1.05"))); cam.rotation_euler = (math.radians(float(os.environ.get("RK_PITCH", "86"))), 0, math.radians(4))
 for c in (c1, c2):
     dx, dy = cam.location.x - c.location.x, cam.location.y - c.location.y; c.rotation_euler[2] = math.atan2(dx, -dy)
 sc.camera = cam

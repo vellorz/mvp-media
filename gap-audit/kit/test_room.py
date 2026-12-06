@@ -15,7 +15,7 @@ def box(name, loc, size, mat):
     if mat: o.data.materials.append(mat)
     return o
 floor = K.pbr("floor", T("brown_planks_05"), tile=1.4, tint=(1.1, 0.95, 0.8))
-wall = K.pbr("wall", T("beige_wall_001"), tile=2.5, tint=(0.95, 1.05, 1.15))
+wall = K.pbr("wall", T("beige_wall_001"), tile=2.5, tint=tuple(float(x) for x in os.environ.get("RK_WALL", "0.95,1.05,1.15").split(",")))
 wains = K.pbr("wains", T("blue_painted_planks"), tile=1.2)
 W_, D_, H_ = 6.0, 5.0, 3.2
 box("floor", (0, 0, -0.05), (W_, D_, 0.1), floor)
@@ -42,7 +42,9 @@ place("potted_plant_02", (2.4, 2.1, 0), 0, 1.3); place("hanging_picture_frame_01
 place("mantel_clock_01", (2.5, 1.2, 1.35), -90)
 import os as _o
 if _o.path.exists("/root/gap/kit/cache/tex/fabric_pattern_07"):
-    rug = K.pbr("rug", T("fabric_pattern_07"), tile=1.0); box("rug", (-0.3, 0.4, 0.005), (3.2, 2.2, 0.01), rug)
+    rug = K.pbr("rug", T("fabric_pattern_07"), tile=1.0)
+    if os.environ.get("RK_RUG"):
+        rug = bpy.data.materials.new("rugs"); rug.use_nodes = True; rug.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*[float(x) for x in os.environ["RK_RUG"].split(",")], 1); box("rug", (-0.3, 0.4, 0.005), (3.2, 2.2, 0.01), rug)
 # light: sun through the window + sky + a warm practical
 K.world_hdri(HD("kloofendal_48d_partly_cloudy_puresky"), strength=0.6, rot_deg=0)
 sn = K.sun(energy=7.0, color=(1.0, 0.85, 0.65), angle_deg=1.0)
@@ -50,7 +52,7 @@ from mathutils import Vector
 sn.rotation_euler = Vector((-0.25, -1.0, -0.45)).to_track_quat("-Z", "Y").to_euler()
 pl = bpy.data.lights.new("warm", "POINT"); pl.energy = 60; pl.color = (1.0, 0.7, 0.4); pl.shadow_soft_size = 0.3
 po = bpy.data.objects.new("warm", pl); sc.collection.objects.link(po); po.location = (-1.4, 0.6, 1.0)
-fill = bpy.data.lights.new("fill", "AREA"); fill.energy = 120; fill.size = 3; fill.color = (0.8, 0.88, 1.0)
+fill = bpy.data.lights.new("fill", "AREA"); fill.energy = float(os.environ.get("RK_FILL", "120")); fill.size = 3; fill.color = (0.8, 0.88, 1.0)
 fo = bpy.data.objects.new("fill", fill); sc.collection.objects.link(fo); fo.location = (0, -2.0, 2.8); fo.rotation_euler = (math.radians(60), 0, 0)
 # a character card standing in the room
 def card(img, loc, h=1.75):
@@ -64,9 +66,11 @@ def card(img, loc, h=1.75):
     o.data.materials.append(m); return o
 here = os.path.dirname(os.path.abspath(__file__)); c1 = card(here + "/char_b.png", (0.2, -0.3, 0))
 cd = bpy.data.cameras.new("cam"); cd.lens = 22; cd.dof.use_dof = True; cd.dof.aperture_fstop = 2.8; cd.dof.focus_distance = 3.0
-cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); cam.location = (0.5, -2.9, 1.45); cam.rotation_euler = (math.radians(80), 0, math.radians(4)); sc.camera = cam
+cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); cam.location = (0.5, -2.9, float(os.environ.get("RK_CAMZ", "1.45"))); cam.rotation_euler = (math.radians(float(os.environ.get("RK_PITCH", "80"))), 0, math.radians(4)); sc.camera = cam
 c1.rotation_euler[2] = math.atan2(cam.location.x - c1.location.x, -(cam.location.y - c1.location.y))
 K.haze(start=30, depth=100, amount=0.0)
-K.grade_rick(sc, look="AgX - Punchy", sat=1.15)
+K.grade_rick(sc, look="AgX - Punchy", sat=float(os.environ.get("RK_SAT","1.15")))
+if os.environ.get("RK_VT"):
+    sc.view_settings.view_transform = os.environ["RK_VT"]; sc.view_settings.look = os.environ.get("RK_VTLOOK","None"); sc.view_settings.exposure = float(os.environ.get("RK_EXP","0"))
 r = sc.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y = RW, RH; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6
 K.gpu(); r.filepath = OUT; bpy.ops.render.render(write_still=True); print("DONE", OUT)

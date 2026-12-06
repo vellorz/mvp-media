@@ -187,8 +187,10 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
             k = calm_image(m, 0.45, 0.5, 0) if n.startswith("wp_") else calm_image(m, 0.0, 1.0, max(2, im_blur_px(m)))
             if k: done.append((m.name, "calm_img")); continue
         if not m.use_nodes or any(s in n for s in SKIP) or m.name in PROT: continue
-        # gapkit8 lesson (Dec 6): "street" matched Poly Haven's modular_street_seating (a bench) and turned its timber into grey slab
+        # gapkit8/9 lesson (Dec 6): "street" matched Poly Haven's modular_street_seating (a bench): slab in v8, cobblestone PBR in v9.
+        # Poly Haven models ship designed materials: leave them alone entirely.
         PROPS_ = ("seating", "timber", "support", "connector", "bench", "modular_")
+        if any(k in n for k in PROPS_) and not any(k in n for k in ("pier",)): continue
         if os.environ.get("RK_SLAB", "1") == "1" and any(k in n for k in ("cobble", "street", "lane", "pave", "square")) and not any(k in n for k in PROPS_):
             # gapkit3 lesson: photo cobbles doubled texture (G2); swap to the calm slab look, tinted from the old colour
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rickenv

@@ -79,7 +79,21 @@ def _base_col(m):
     bc = p.inputs["Base Color"]
     if not bc.is_linked: return tuple(bc.default_value)[:3]
     rg = [n for n in m.node_tree.nodes if n.type == "RGB"]
-    return tuple(rg[0].outputs[0].default_value)[:3] if rg else (0.5, 0.5, 0.5)
+    if rg: return tuple(rg[0].outputs[0].default_value)[:3]
+    # gapkit9 lesson (Dec 6): image-textured wood fell back to grey 0.5 and the warm floor came out pale grey-white planks.
+    # Use the texture's own mean colour, converted to linear for byte sRGB images.
+    im = [n for n in m.node_tree.nodes if n.type == "TEX_IMAGE" and n.image]
+    if im:
+        try:
+            import numpy as np
+            img = im[0].image; px = np.array(img.pixels[:], dtype=np.float32).reshape(-1, img.channels)[::97, :3]
+            mean = px.mean(0)
+            if img.colorspace_settings.name.lower().startswith("srgb"):   # pixels[] are linear already for float images, sRGB-encoded for byte images
+                if not img.is_float: mean = np.where(mean <= 0.04045, mean / 12.92, ((mean + 0.055) / 1.055) ** 2.4)
+            return tuple(float(x) for x in mean)
+        except Exception as e:
+            print("BASECOL_IMG_FAIL", m.name, e)
+    return (0.5, 0.5, 0.5)
 def _calm_tint(t, smax=0.45):
     """cap the saturation of a tint (HSV) so retrofitted surfaces stay in Rick's calm palette"""
     import colorsys
@@ -293,4 +307,4 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     if os.name == "nt": gpu()
     if MODE == "both": render("before")
-    d = rickify(); print("RICKIFIED", len(d), d[:60]); render("after"); print("RICKIFY_DONE")
+    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world")]); render("after"); print("RICKIFY_DONE")

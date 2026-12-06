@@ -156,6 +156,10 @@ def paint_sky(w, zen=(0.13, 0.36, 0.85), hor=(0.62, 0.80, 0.96), strength=1.0, c
     sky 0/10). The HDRI keeps LIGHTING the scene; camera rays see a painted sky: gradient by elevation + flat-edged clouds
     (noise thresholded with a short soft edge, a cooler grey underside), denser near the horizon band. Returns True when done."""
     if not (w and w.use_nodes): return False
+    _ss = float(os.environ.get("RK_SKYSAT", "1.0" if os.environ.get("RK_COLOUR", "0") != "1" else "0.75"))   # v14 (G46): gapkit12 top-third chroma 33 vs Rick 18-28
+    if _ss != 1.0:
+        _y = lambda c: 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+        zen = tuple(_y(zen) + _ss * (v - _y(zen)) for v in zen); hor = tuple(_y(hor) + _ss * (v - _y(hor)) for v in hor)
     N, L = w.node_tree.nodes, w.node_tree.links
     out = [n for n in N if n.type == "OUTPUT_WORLD"]
     if not out or not out[0].inputs["Surface"].links: return False
@@ -216,7 +220,7 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
                 import colorsys
                 h_, s_, v_ = colorsys.rgb_to_hsv(*c1)
                 if s_ < 0.12: h_ = 0.07   # grey source -> warm sandstone
-                s_ = max(s_, 0.32); c1 = colorsys.hsv_to_rgb(h_, s_, v_); c2 = colorsys.hsv_to_rgb(h_, s_ * 1.05, v_ * 0.87); mo = tuple(0.5 * v for v in c2)
+                s_ = max(s_, float(os.environ.get("RK_GROUNDSAT", "0.45"))); c1 = colorsys.hsv_to_rgb(h_, s_, v_); c2 = colorsys.hsv_to_rgb(h_, s_ * 1.05, v_ * 0.87); mo = tuple(0.5 * v for v in c2)
                 done.append((m.name, "slab_colour"))
             sm = rickenv.slab(m.name + "_slab", 1.1, c1, c2, mo)
             m.user_remap(sm); done.append((m.name, "slab")); continue
@@ -363,7 +367,7 @@ def render(tag):
             if cams: sc.camera = cams[0]
         if sc.camera is None: print("NO CAMERA at", f); continue
         sc.render.filepath = f"{OUT}/{tag}_{f:04d}.png"; bpy.ops.render.render(write_still=True)
-        if tag == "after" and os.environ.get("RK_COLOUR", "0") == "1": topfall(sc.render.filepath)
+        if tag == "after" and os.environ.get("RK_COLOUR", "0") == "1": topfall(sc.render.filepath, amt=float(os.environ.get("RK_TOPAMT", "0.36")))   # v14: gapkit12 topgrad -5.9 at 0.22; sim says ~0.36 reaches Rick -9
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     if os.name == "nt": gpu()

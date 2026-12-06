@@ -1,0 +1,27 @@
+ Volume in drive D is New Volume
+ Volume Serial Number is 2CCB-A4AC
+
+ Directory of D:\AI\MVP-render\gapkit\out19
+
+12/06/2026  04:02 PM    <DIR>          .
+12/06/2026  04:02 PM    <DIR>          ..
+12/06/2026  04:00 PM         1,197,554 after_0064.png
+12/06/2026  04:00 PM         1,201,342 after_0243.png
+12/06/2026  04:00 PM         1,228,789 after_0514.png
+12/06/2026  04:01 PM         1,180,441 after_0733.png
+12/06/2026  04:01 PM         1,265,952 after_0953.png
+12/06/2026  04:01 PM         1,110,912 after_1122.png
+12/06/2026  04:01 PM         1,098,906 after_1397.png
+12/06/2026  04:01 PM         1,251,558 after_1580.png
+12/06/2026  04:02 PM           980,434 after_1726.png
+12/06/2026  03:58 PM         1,180,883 before_0064.png
+12/06/2026  03:58 PM         1,196,210 before_0243.png
+12/06/2026  03:58 PM         1,134,935 before_0514.png
+12/06/2026  03:58 PM         1,195,537 before_0733.png
+12/06/2026  03:58 PM         1,397,849 before_0953.png
+12/06/2026  03:58 PM         1,111,379 before_1122.png
+12/06/2026  03:59 PM         1,192,273 before_1397.png
+12/06/2026  03:59 PM         1,378,928 before_1580.png
+12/06/2026  03:59 PM           994,529 before_1726.png
+              18 File(s)     21,298,411 bytes
+               2 Dir(s)  378,538,811,392 bytes free

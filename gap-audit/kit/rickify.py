@@ -294,6 +294,29 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
                 if nd.type == "EMISSION" and all(abs(a - b) < 0.004 for a, b in zip(nd.inputs["Color"].default_value[:3], old_ink)):
                     nd.inputs["Color"].default_value = (*new_ink, 1.0); ne += 1
         done.append(("charink_ring_nodes", nr)); done.append(("charink_card_mats", nc)); done.append(("charink_emit_nodes", ne))
+    if os.environ.get("RK_HEADRAMP", "0") == "1":   # v15 (G49b headshade.py): Rick heads L 96.5-97, unclipped, soft ramp ~7 L across the head
+        # (spread p95-p5 8.6-9.4 L); ours (rvk4c) L 100 with 85 % clipped, slope 2.7. Multiply head card colour (emission + base) by
+        # fill * (1 - k * r), r = 0 at the upper lit corner .. 1 at the lower far corner (UV), before the grade.
+        fill = float(os.environ.get("RK_HEADFILL", "0.92")); k = float(os.environ.get("RK_HEADK", "0.20")); nh = 0
+        for m in bpy.data.materials:
+            if not (m.use_nodes and m.node_tree): continue
+            N, Lk = m.node_tree.nodes, m.node_tree.links
+            its = [n for n in N if n.type == "TEX_IMAGE" and n.image and "_h_" in n.image.name]
+            ps = [n for n in N if n.type == "BSDF_PRINCIPLED"]
+            if not its or not ps or "rk_headramp" in N: continue
+            tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ"); Lk(tc.outputs["UV"], sp.inputs[0])
+            inv = N.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0; Lk(sp.outputs["Y"], inv.inputs[1])
+            r_ = N.new("ShaderNodeMath"); r_.operation = "ADD"; Lk(sp.outputs["X"], r_.inputs[0]); Lk(inv.outputs[0], r_.inputs[1])
+            g_ = N.new("ShaderNodeMapRange"); g_.clamp = True; g_.inputs["From Min"].default_value = 0.4; g_.inputs["From Max"].default_value = 1.6
+            g_.inputs["To Min"].default_value = fill; g_.inputs["To Max"].default_value = fill * (1 - k); Lk(r_.outputs[0], g_.inputs["Value"])
+            g_.name = "rk_headramp"
+            for sock in ("Base Color", "Emission Color"):
+                si = ps[0].inputs.get(sock)
+                if not si or not si.links: continue
+                src = si.links[0].from_socket; mu = N.new("ShaderNodeMixRGB"); mu.blend_type = "MULTIPLY"; mu.inputs["Fac"].default_value = 1.0
+                Lk(src, mu.inputs["Color1"]); Lk(g_.outputs[0], mu.inputs["Color2"]); Lk(mu.outputs["Color"], si)
+            nh += 1
+        done.append(("headramp_mats", nh))
     # world: HDRI lighting for day exteriors; the camera keeps seeing whatever sky cards the set has, else the HDRI
     w = bpy.context.scene.world
     if w and w.use_nodes:
@@ -372,4 +395,4 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     if os.name == "nt": gpu()
     if MODE == "both": render("before")
-    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world", "charink_ring_nodes", "charink_card_mats", "charink_emit_nodes")]+[x for x in d if x[1] == "slab_colour"][:3]); render("after"); print("RICKIFY_DONE")
+    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world", "charink_ring_nodes", "charink_card_mats", "charink_emit_nodes", "headramp_mats")]+[x for x in d if x[1] == "slab_colour"][:3]); render("after"); print("RICKIFY_DONE")

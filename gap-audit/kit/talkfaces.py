@@ -31,6 +31,10 @@ def _ellipse_pts(cx, top, w, h, n=28):
 def talk_trace(G, tr, level):
     mo = G['_classify'](tr)[2]
     if not mo: return None
+    # Dec 6 (Reykjavik test): on smug, _classify finds one eye and counts the low right pupil (y 674) as mouth. The mouth is
+    # the lowest cluster: keep only candidates whose centre is within 50 px of the lowest candidate's centre.
+    cy = {id(p): sum(q[1] for q in p['pts']) / len(p['pts']) for p in mo}; low = max(cy.values())
+    mo = [p for p in mo if cy[id(p)] > low - 50]
     xs = [q[0] for p in mo for q in p['pts']]; ys = [q[1] for p in mo for q in p['pts']]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
     w = max(92.0, min(160.0, (x1 - x0) * 0.85)); lo = [q[0] for p in mo for q in p['pts'] if q[1] >= (y0 + y1) / 2]; cx = sum(lo) / len(lo) if lo else (x0 + x1) / 2; top = (y0 + y1) / 2 - 4

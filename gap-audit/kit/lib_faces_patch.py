@@ -93,14 +93,23 @@ def apply(L):
 
     _plain_lipsync = lipsync
     def lipsync2(ch, words, f0, f1, shapes=None, rest=None, seed=None):
-        if shapes is None:
-            fs = min([int(round((s + 0.1) * 30)) for w, s, e in words if f0 <= int(round((s + 0.1) * 30)) <= f1] or [f0])
-            base, ang = _held(ch, fs)
-            if base:
-                own = [base + ang] + [f'{base}_t{l}{ang}' for l in range(1, 10) if f'{base}_t{l}{ang}' in ch['F']]
-                if len(own) >= 3:   # rule 575: eyes and brows stay still, only the mouth opens
-                    return _plain_lipsync(ch, words, f0, f1, shapes=own, rest=own[0], seed=seed)
-        return _plain_lipsync(ch, words, f0, f1, shapes=shapes, rest=rest, seed=seed)
+        if shapes is not None: return _plain_lipsync(ch, words, f0, f1, shapes=shapes, rest=rest, seed=seed)
+        # Dec 6 (Reykjavik S07): the held face can change during a line (smug > laugh > smug_grin). Group the words by the
+        # expression held at each word's start, so every group talks with its own expression's mouths.
+        groups = []
+        for w in words:
+            fs = int(round((w[1] + 0.1) * 30))
+            if fs < f0 or fs > f1: continue
+            h = _held(ch, fs)
+            if groups and groups[-1][0] == h: groups[-1][1].append(w)
+            else: groups.append((h, [w]))
+        for i, ((base, ang), ws) in enumerate(groups):
+            own = [base + ang] + [f'{base}_t{l}{ang}' for l in range(1, 10) if f'{base}_t{l}{ang}' in ch['F']] if base else []
+            sd = None if seed is None else seed + i
+            if len(own) >= 3:   # rule 575: eyes and brows stay still, only the mouth opens
+                _plain_lipsync(ch, ws, f0, f1, shapes=own, rest=own[0], seed=sd)
+            else:
+                _plain_lipsync(ch, ws, f0, f1, seed=sd)
 
     L.finish = finish; L.lipsync = lipsync2
 
@@ -115,3 +124,27 @@ def swap(ch, f, new, seed=0, inbetween=None):
     else:
         L.face(ch, f, new)
     return st
+
+def swap_all(ch, seed=0, inbetween=None, gap=6):
+    """Rule 574 over a character's existing face changes (call after faces()/lipsync, before finish): each change from one
+    expression to another becomes a blink-cover, an in-between frame or a pop, about a third each. inbetween: optional
+    {(old, new): bridge_face} or {new: bridge_face}; without a bridge face an in-between falls back to a pop.
+    Changes closer than `gap` frames to another key are left alone."""
+    import lib as L
+    fx = sorted(ch['faces'], key=lambda x: x[0]); out = []
+    plain = lambda k: not (k.startswith('talk') or k.startswith('blink') or re.match(r'.*_t\d(@.*)?$', k))
+    keys = [(f, k) for f, k in fx if plain(k)]
+    for i in range(1, len(keys)):
+        (pf, pk), (f, k) = keys[i - 1], keys[i]
+        if pk.split('@')[0] == k.split('@')[0] or f - pf < gap: continue
+        if any(0 < abs(g - f) < gap for g, kk in fx if (g, kk) != (f, k)): continue
+        st = FR.swap_style(seed * 131 + f)
+        ang = k[k.index('@'):] if '@' in k else ''
+        if st == 'blink':
+            bk = 'blink' + ang if 'blink' + ang in ch['F'] else 'blink'
+            if bk in ch['F']: out += [(f - 1, bk), (f, bk)]; ch['faces'] = [x for x in ch['faces'] if x != (f, k)] + [(f + 1, k)]
+        elif st == 'inbetween' and inbetween:
+            br = inbetween.get((pk.split('@')[0], k.split('@')[0])) or inbetween.get(k.split('@')[0])
+            if br and br + ang in ch['F']: out.append((f, br + ang)); ch['faces'] = [x for x in ch['faces'] if x != (f, k)] + [(f + 1, k)]
+    ch['faces'] += out
+    return len(out)

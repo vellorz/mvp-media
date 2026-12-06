@@ -85,3 +85,46 @@ if __name__ == '__main__':
     tp = talk_plan([(0, 299)], 1)
     ch = sum(tp[i] != tp[i - 1] for i in range(1, 300)) / 299
     print('talk frames that change', round(ch, 2))
+
+# ---- G48 (T016, Antigravity, 8 Rick videos, one measurer = guidance): expression choice + cadence ----
+# Inside-shot gaps between main-character expression changes (89 gaps): p10 7, p25 9, p50 18, p75 33, p90 48, max 134 f.
+RICK_GAPS = [3, 5, 6, 7, 7, 8, 9, 9, 10, 11, 13, 13, 15, 17, 18, 18, 20, 23, 26, 29, 33, 35, 40, 45, 48, 72, 90, 134]
+# Share of readable main-character time by family (4,150 f): happy 38.9, neutral 19.0, sad-worried 17.7, angry 9.4, shock 8.9, other 6.0 %.
+FAMILY_SHARE = {'happy': .389, 'neutral': .190, 'sad': .177, 'angry': .094, 'shock': .089, 'other': .060}
+FAMILY_NAMES = {   # our library names per family (lib.face falls back through ALT when a character lacks one)
+    'happy': ['smile', 'grin', 'happy', 'smug', 'open_smile', 'laugh', 'wink'],
+    'neutral': ['neutral', 'deadpan'],
+    'sad': ['worried', 'sad', 'sigh', 'sad_tears'],
+    'angry': ['angry_squint', 'stern', 'frown', 'annoyed', 'shout'],
+    'shock': ['surprise', 'shock', 'scared', 'sweat'],
+    'other': ['skeptical', 'squint', 'sleepy', 'determined', 'look_up']}
+
+def family_of(name):
+    for k, v in FAMILY_NAMES.items():
+        if name in v: return k
+    return 'other'
+
+def expr_plan(f0, f1, mood=None, seed=0, start=None, names=None):
+    """Rick-cadence expression keys for one readable face over [f0, f1].
+    mood: dict family->weight for this beat (default FAMILY_SHARE); names: limit to a character's 6-12 faces per video.
+    Returns [(frame, name)]. Gaps drawn from RICK_GAPS (about 1 in 5 is a 3-8 f flash reaction)."""
+    r = random.Random(seed); w = mood or FAMILY_SHARE; fams = list(w); out = []
+    cur = start or r.choice(FAMILY_NAMES['neutral']); out.append((f0, cur)); f = f0
+    while True:
+        f += r.choice(RICK_GAPS)
+        if f > f1 - 3: break
+        fam = r.choices(fams, [w[k] for k in fams])[0]
+        pool = [n for n in FAMILY_NAMES[fam] if (names is None or n in names) and n != cur] or [n for n in (names or []) if n != cur]
+        if not pool: continue
+        cur = r.choice(pool); out.append((f, cur))
+    return out
+
+def mix_report(seq_by_char, fps=30):
+    """Family share by keys and the gap spread of a build's faces() calls, to print beside Rick's."""
+    from collections import Counter
+    c = Counter(family_of(e) for s in seq_by_char.values() for _, e in s); n = sum(c.values()) or 1
+    g = sorted(b[0] - a[0] for s in seq_by_char.values() for a, b in zip(s, s[1:]) if b[0] - a[0] < 300)
+    q = (lambda p: g[int(p * (len(g) - 1))]) if g else (lambda p: None)
+    return {'family': {k: round(c[k] / n, 2) for k in FAMILY_SHARE}, 'gap_p10_50_90': (q(.1), q(.5), q(.9)),
+            'flash_le8f': round(sum(x <= 8 for x in g) / max(1, len(g)), 2),
+            'rick': {'family': FAMILY_SHARE, 'gap_p10_50_90': (7, 18, 48), 'flash_le8f': 0.22}}

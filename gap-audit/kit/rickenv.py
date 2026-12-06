@@ -125,3 +125,17 @@ def grade_rick(scene=None, look="AgX - Base Contrast", exposure=0.0, bloom=True,
         gl = N.new("CompositorNodeGlare"); gl.glare_type = "FOG_GLOW"; gl.threshold = 0.85; gl.size = 7; gl.mix = -0.7; gl.quality = "MEDIUM"
         L.new(img, gl.inputs["Image"]); img = gl.outputs["Image"]
     L.new(img, comp.inputs["Image"])
+
+def gpu():
+    """Use the GPU on the PC (OPTIX, else CUDA); stays on CPU where none exists (cloud)."""
+    import os
+    if os.name != "nt": return False
+    pr = bpy.context.preferences.addons["cycles"].preferences
+    for t in ("OPTIX", "CUDA"):
+        try:
+            pr.compute_device_type = t; pr.get_devices()
+            if any(d.type == t for d in pr.devices):
+                for d in pr.devices: d.use = d.type == t
+                bpy.context.scene.cycles.device = "GPU"; print("GPU", t); return True
+        except Exception: pass
+    return False

@@ -69,4 +69,4 @@ c1.rotation_euler[2] = math.atan2(cam.location.x - c1.location.x, -(cam.location
 K.haze(start=30, depth=100, amount=0.0)
 K.grade_rick(sc, look="AgX - Punchy", sat=1.15)
 r = sc.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y = RW, RH; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6
-r.filepath = OUT; bpy.ops.render.render(write_still=True); print("DONE", OUT)
+K.gpu(); r.filepath = OUT; bpy.ops.render.render(write_still=True); print("DONE", OUT)

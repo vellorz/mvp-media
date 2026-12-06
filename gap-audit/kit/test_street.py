@@ -88,6 +88,6 @@ if VARIANT == "day":
     K.haze()
 K.grade_rick(sc, look=os.environ.get('RK_LOOK','AgX - Punchy'), sat=float(os.environ.get('RK_SAT','1.2')))
 r = sc.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y = RW, RH; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
-sc.cycles.device = "CPU"; sc.cycles.max_bounces = 4; r.filepath = OUT; r.image_settings.file_format = "PNG"
+sc.cycles.device = "CPU"; sc.cycles.max_bounces = 4; K.gpu(); r.filepath = OUT; r.image_settings.file_format = "PNG"
 bpy.ops.render.render(write_still=True)
 print("DONE", OUT)

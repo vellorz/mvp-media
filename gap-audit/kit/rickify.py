@@ -119,7 +119,24 @@ def gpu():
 def render(tag):
     sc = bpy.context.scene; sc.render.resolution_percentage = PCT; sc.cycles.samples = SPP
     for f in FRAMES:
-        sc.frame_set(f); sc.render.filepath = f"{OUT}/{tag}_{f:04d}.png"; bpy.ops.render.render(write_still=True)
+        sc.frame_set(f)
+        if "shots" in sc.keys():   # our shot-built blends (pcrender.py layout): camera cam_<shot>, only that shot's CHR_/SHC_ cast enabled
+            SH = json.loads(sc["shots"]); n = next((k for k, (a, b) in SH.items() if a <= f <= b), None)
+            if n and bpy.data.objects.get("cam_" + n):
+                vl = bpy.context.view_layer
+                for lc in vl.layer_collection.children:
+                    if lc.name.startswith("CHR_"): lc.exclude = (lc.name != "CHR_" + n)
+                    if lc.name.startswith("SHC_"): lc.exclude = (lc.name != "SHC_" + n)
+                    if lc.name == "CHR_" + n:
+                        for ch_ in lc.children: ch_.exclude = False
+                sc.camera = bpy.data.objects["cam_" + n]; print("SHOT", n, "frame", f, flush=True)
+        cm = [] if "shots" in sc.keys() else sorted([m for m in sc.timeline_markers if m.camera and m.frame <= f], key=lambda m: m.frame)
+        if cm: sc.camera = cm[-1].camera
+        elif sc.camera is None:
+            cams = [o for o in sc.objects if o.type == "CAMERA"]
+            if cams: sc.camera = cams[0]
+        if sc.camera is None: print("NO CAMERA at", f); continue
+        sc.render.filepath = f"{OUT}/{tag}_{f:04d}.png"; bpy.ops.render.render(write_still=True)
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     if os.name == "nt": gpu()

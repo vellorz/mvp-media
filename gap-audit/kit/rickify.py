@@ -11,7 +11,7 @@ Assets download once into PH_CACHE (default D:/AI/MVP-render/phcache on Windows,
 import bpy, sys, os, json, math, urllib.request
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = argv[0] if argv else "/tmp/rk"; FRAMES = [int(x) for x in argv[1].split(",")] if len(argv) > 1 else [1]
-PCT = int(argv[2]) if len(argv) > 2 else 50; SPP = int(argv[3]) if len(argv) > 3 else 32; MODE = argv[4] if len(argv) > 4 else "both"
+PCT = int(argv[2]) if len(argv) > 2 else 50; SPP = int(argv[3]) if len(argv) > 3 else 32; MODE = argv[4] if len(argv) > 4 else "both"; GRADE = argv[5] if len(argv) > 5 else "std"; CALM = os.environ.get("RK_CALM", "1") == "1"
 CACHE = os.environ.get("PH_CACHE", "D:/AI/MVP-render/phcache" if os.name == "nt" else "/root/gap/kit/cache")
 _o = urllib.request.build_opener(); _o.addheaders = [("User-Agent", "mvp-asset-fetch/1.0")]; urllib.request.install_opener(_o)
 def _get(url, dst):
@@ -72,7 +72,8 @@ def pbr_into(m, t, tile, nstr, tint):
     if "nor" in t:
         nm = N.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = nstr; L.new(img("nor", True).outputs["Color"], nm.inputs["Color"]); L.new(nm.outputs["Normal"], p.inputs["Normal"])
     return True
-def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, sat=1.15):
+def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, sat=None):
+    sat = sat if sat is not None else (1.08 if GRADE == "std" else 1.15)
     TX = {}; done = []
     for m in bpy.data.materials:
         n = m.name.lower()
@@ -80,7 +81,8 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
         for keys, (pid, tile, nstr) in MAP:
             if any(k in n for k in keys):
                 if pid not in TX: TX[pid] = tex(pid)
-                if pbr_into(m, TX[pid], tile, nstr, _tint_of(m)): done.append((m.name, pid))
+                calm = 1.6 if CALM else 1.0   # gap audit G2: Rick's near surfaces are calm (texture 3.6-5.7); bigger tiles, half normal
+                if pbr_into(m, TX[pid], tile * calm, nstr / calm ** 1.5, _tint_of(m)): done.append((m.name, pid))
                 break
     # world: HDRI lighting for day exteriors; the camera keeps seeing whatever sky cards the set has, else the HDRI
     w = bpy.context.scene.world
@@ -92,7 +94,11 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
                 for l in list(b_.inputs["Color"].links): L.remove(l)
                 L.new(env.outputs["Color"], b_.inputs["Color"])
             if world_strength is not None: bg[0].inputs["Strength"].default_value = world_strength
-    sc = bpy.context.scene; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Base Contrast"
+    sc = bpy.context.scene
+    if GRADE == "std":   # gap audit G16: Standard + Medium High Contrast reaches Rick's whites/brightness; AgX keeps whites grey
+        sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "Medium High Contrast"
+    else:
+        sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Base Contrast"
     if sc.use_nodes and sc.node_tree:
         N, L = sc.node_tree.nodes, sc.node_tree.links; comp = [n for n in N if n.type == "COMPOSITE"]
         if comp and comp[0].inputs["Image"].links:

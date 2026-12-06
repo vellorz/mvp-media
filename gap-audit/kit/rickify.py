@@ -98,7 +98,12 @@ def planks(name, tint, width=0.16, length=2.4, line=0.006):
     p.inputs["Roughness"].default_value = 0.6
     return m
 
-def calm_image(m, amount=0.5, scale=1.0):
+def im_blur_px(m):
+    """blur radius ~0.3 % of the facade image width (3 px at 1024): removes paint grain, keeps windows and signs"""
+    t = [n for n in m.node_tree.nodes if n.type == "TEX_IMAGE" and n.image and n.image.size[0] > 0]
+    return int(round(0.003 * t[0].image.size[0])) if t else 3
+
+def calm_image(m, amount=0.5, scale=1.0, blur=0):
     """gapkit5 lesson (Dec 6): painted facade cards (fac*) and wallpapers (wp_*) carry fine grain / dense small patterns, so
     shots stay at texture 8-11 (Rick 3.6-5.7). Mix each image toward its own mean colour (halves the grain/pattern contrast)
     and, for wallpapers, scale the pattern up (scale < 1 = bigger motifs). Returns True when a texture was calmed."""
@@ -106,6 +111,17 @@ def calm_image(m, amount=0.5, scale=1.0):
     N, L = m.node_tree.nodes, m.node_tree.links; hit = False
     for t in [n for n in N if n.type == "TEX_IMAGE" and n.image and n.image.size[0] > 0]:
         im = t.image; px = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(px); px = px.reshape(-1, 4)
+        if blur:   # gapkit6 lesson: mixing a facade toward its mean greyed the painted lit windows. Blur the grain away instead.
+            w_, h_ = im.size; a = px.reshape(h_, w_, 4).copy()
+            for _ in range(2):
+                for ax in (0, 1):
+                    c = np.cumsum(np.pad(a, [(blur + 1, blur) if i == ax else (0, 0) for i in range(3)], mode="edge"), axis=ax)
+                    a = (np.take(c, range(2 * blur + 1, c.shape[ax]), axis=ax) - np.take(c, range(0, c.shape[ax] - 2 * blur - 1), axis=ax)) / (2 * blur + 1)
+            o_ = px.reshape(h_, w_, 4); lum = a[..., :3].mean(2)   # keep real shapes crisp: edges of the BLURRED image are
+            gy, gx = np.gradient(lum); g_ = np.hypot(gx, gy)          # windows/signs, not grain; take the original pixels there
+            mk = np.clip((g_ - 0.004) / 0.012, 0, 1)[..., None]; a = o_ * mk + a * (1 - mk)
+            nb = bpy.data.images.new(im.name + "_calm", w_, h_, alpha=True); nb.colorspace_settings.name = im.colorspace_settings.name
+            nb.pixels.foreach_set(a.astype(np.float32).ravel()); t.image = nb; hit = True; continue
         mean = tuple(float(v) for v in px[:, :3].mean(0))
         if im.colorspace_settings.name.lower().startswith("srgb"):   # pixels are sRGB-encoded; a socket colour is linear
             mean = tuple(((v + 0.055) / 1.055) ** 2.4 if v > 0.04045 else v / 12.92 for v in mean)
@@ -135,7 +151,7 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
     for m in bpy.data.materials:
         n = m.name.lower()
         if os.environ.get("RK_CALMIMG", "1") == "1" and m.use_nodes and m.name not in PROT and n.startswith(("fac", "wp_")):
-            k = calm_image(m, 0.65 if n.startswith("fac") else 0.45, 0.5 if n.startswith("wp_") else 1.0)
+            k = calm_image(m, 0.45, 0.5, 0) if n.startswith("wp_") else calm_image(m, 0.0, 1.0, max(2, im_blur_px(m)))
             if k: done.append((m.name, "calm_img")); continue
         if not m.use_nodes or any(s in n for s in SKIP) or m.name in PROT: continue
         if os.environ.get("RK_SLAB", "1") == "1" and any(k in n for k in ("cobble", "street", "lane", "pave", "square")):

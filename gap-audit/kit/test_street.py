@@ -68,7 +68,7 @@ def card(img, loc, h=1.75):
     m = bpy.data.materials.new("cardm"); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; pp = N["Principled BSDF"]
     it = N.new("ShaderNodeTexImage"); it.image = im
     L.new(it.outputs["Color"], pp.inputs["Base Color"]); L.new(it.outputs["Alpha"], pp.inputs["Alpha"])
-    L.new(it.outputs["Color"], pp.inputs["Emission Color"]); pp.inputs["Emission Strength"].default_value = 0.35; pp.inputs["Roughness"].default_value = 1.0
+    L.new(it.outputs["Color"], pp.inputs["Emission Color"]); pp.inputs["Emission Strength"].default_value = float(os.environ.get("RK_EMIS","0.35")); pp.inputs["Roughness"].default_value = 1.0
     o.data.materials.append(m); o.visible_shadow = True
     return o
 here = os.path.dirname(os.path.abspath(__file__))
@@ -90,6 +90,8 @@ if VARIANT == "day":
     sn.rotation_euler=Vector((0.45,1.0,-0.75)).to_track_quat('-Z','Y').to_euler()
     K.haze()
 K.grade_rick(sc, look=os.environ.get('RK_LOOK','AgX - Punchy'), sat=float(os.environ.get('RK_SAT','1.2')))
+if os.environ.get('RK_VT'):
+    sc.view_settings.view_transform = os.environ['RK_VT']; sc.view_settings.look = os.environ.get('RK_VTLOOK','None')
 r = sc.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y = RW, RH; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
 sc.cycles.device = "CPU"; sc.cycles.max_bounces = 4; K.gpu(); r.filepath = OUT; r.image_settings.file_format = "PNG"
 bpy.ops.render.render(write_still=True)

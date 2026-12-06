@@ -1,0 +1,60 @@
+Fra:1 Mem:428.83M (Peak 716.80M) | Time:00:04.73 | Mem:362.53M, Peak:522.49M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:428.84M (Peak 716.80M) | Time:00:04.73 | Mem:362.44M, Peak:522.49M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:428.84M (Peak 716.80M) | Time:00:04.73 | Mem:362.53M, Peak:522.49M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:428.84M (Peak 716.80M) | Time:00:04.73 | Mem:362.53M, Peak:522.49M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:428.84M (Peak 716.80M) | Time:00:04.73 | Mem:362.53M, Peak:522.49M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:433.16M (Peak 716.80M) | Time:00:04.89 | Mem:733.41M, Peak:733.41M | Scene, ViewLayer | Sample 0/128
+Fra:1 Mem:728.47M (Peak 728.47M) | Time:00:05.06 | Remaining:00:22.42 | Mem:1028.72M, Peak:1028.72M | Scene, ViewLayer | Sample 1/128
+Fra:1 Mem:728.48M (Peak 728.48M) | Time:00:14.22 | Remaining:00:05.60 | Mem:1028.73M, Peak:1028.73M | Scene, ViewLayer | Sample 80/128
+Fra:1 Mem:728.48M (Peak 728.48M) | Time:00:16.06 | Remaining:00:03.72 | Mem:1028.73M, Peak:1028.73M | Scene, ViewLayer | Sample 96/128
+Fra:1 Mem:728.48M (Peak 728.48M) | Time:00:17.88 | Remaining:00:01.85 | Mem:1028.73M, Peak:1028.73M | Scene, ViewLayer | Sample 112/128
+Fra:1 Mem:869.11M (Peak 1065.99M) | Time:00:32.34 | Mem:1028.73M, Peak:1028.73M | Scene, ViewLayer | Sample 128/128
+Fra:1 Mem:869.11M (Peak 1065.99M) | Time:00:32.34 | Mem:1028.73M, Peak:1028.73M | Scene, ViewLayer | Finished
+Fra:1 Mem:187.49M (Peak 1065.99M) | Time:00:32.45 | Compositing
+Fra:1 Mem:187.49M (Peak 1065.99M) | Time:00:32.45 | Compositing | Initializing execution
+Fra:1 Mem:187.50M (Peak 1065.99M) | Time:00:32.45 | Compositing | Operation 2-39
+Fra:1 Mem:187.50M (Peak 1065.99M) | Time:00:32.45 | Compositing | Operation 3-39
+Fra:1 Mem:201.63M (Peak 1065.99M) | Time:00:32.45 | Compositing | Operation 4-39
+Fra:1 Mem:201.63M (Peak 1065.99M) | Time:00:32.45 | Compositing | Operation 5-39
+Fra:1 Mem:201.63M (Peak 1065.99M) | Time:00:32.45 | Compositing | Operation 6-39
+Fra:1 Mem:215.69M (Peak 1065.99M) | Time:00:32.47 | Compositing | Operation 7-39
+Fra:1 Mem:215.69M (Peak 1065.99M) | Time:00:32.47 | Compositing | Operation 8-39
+Fra:1 Mem:215.69M (Peak 1065.99M) | Time:00:32.47 | Compositing | Operation 9-39
+Fra:1 Mem:215.69M (Peak 1065.99M) | Time:00:32.47 | Compositing | Operation 10-39
+Fra:1 Mem:215.69M (Peak 1065.99M) | Time:00:32.47 | Compositing | Operation 11-39
+Fra:1 Mem:271.94M (Peak 1065.99M) | Time:00:32.48 | Compositing | Operation 12-39
+Fra:1 Mem:257.88M (Peak 1065.99M) | Time:00:32.48 | Compositing | Operation 13-39
+Fra:1 Mem:243.82M (Peak 1065.99M) | Time:00:32.51 | Compositing | Operation 14-39
+Fra:1 Mem:243.82M (Peak 1065.99M) | Time:00:32.51 | Compositing | Operation 15-39
+Fra:1 Mem:243.82M (Peak 1065.99M) | Time:00:32.51 | Compositing | Operation 16-39
+Fra:1 Mem:243.82M (Peak 1065.99M) | Time:00:32.51 | Compositing | Operation 17-39
+Fra:1 Mem:300.07M (Peak 1065.99M) | Time:00:32.52 | Compositing | Operation 18-39
+Fra:1 Mem:300.07M (Peak 1065.99M) | Time:00:32.52 | Compositing | Operation 19-39
+Fra:1 Mem:300.07M (Peak 1065.99M) | Time:00:32.53 | Compositing | Operation 20-39
+Fra:1 Mem:300.07M (Peak 1065.99M) | Time:00:32.53 | Compositing | Operation 21-39
+Fra:1 Mem:300.07M (Peak 1065.99M) | Time:00:32.53 | Compositing | Operation 22-39
+Fra:1 Mem:300.07M (Peak 1065.99M) | Time:00:32.53 | Compositing | Operation 23-39
+Fra:1 Mem:243.82M (Peak 1065.99M) | Time:00:32.54 | Compositing | Operation 24-39
+Fra:1 Mem:243.82M (Peak 1065.99M) | Time:00:32.54 | Compositing | Operation 25-39
+Fra:1 Mem:243.82M (Peak 1065.99M) | Time:00:32.54 | Compositing | Operation 26-39
+Fra:1 Mem:257.88M (Peak 1065.99M) | Time:00:32.55 | Compositing | Operation 27-39
+Fra:1 Mem:257.88M (Peak 1065.99M) | Time:00:32.55 | Compositing | Operation 28-39
+Fra:1 Mem:257.88M (Peak 1065.99M) | Time:00:32.55 | Compositing | Operation 29-39
+Fra:1 Mem:257.88M (Peak 1065.99M) | Time:00:32.55 | Compositing | Operation 30-39
+Fra:1 Mem:257.88M (Peak 1065.99M) | Time:00:32.55 | Compositing | Operation 31-39
+Fra:1 Mem:257.88M (Peak 1065.99M) | Time:00:32.61 | Compositing | Operation 32-39
+Fra:1 Mem:257.88M (Peak 1065.99M) | Time:00:32.61 | Compositing | Operation 33-39
+Fra:1 Mem:257.88M (Peak 1065.99M) | Time:00:32.61 | Compositing | Operation 34-39
+Fra:1 Mem:300.07M (Peak 1065.99M) | Time:00:32.64 | Compositing | Operation 35-39
+Fra:1 Mem:300.07M (Peak 1065.99M) | Time:00:32.65 | Compositing | Operation 36-39
+Fra:1 Mem:300.07M (Peak 1065.99M) | Time:00:32.65 | Compositing | Operation 37-39
+Fra:1 Mem:300.07M (Peak 1065.99M) | Time:00:32.65 | Compositing | Operation 38-39
+Fra:1 Mem:243.82M (Peak 1065.99M) | Time:00:32.66 | Compositing | Operation 39-39
+Fra:1 Mem:243.82M (Peak 1065.99M) | Time:00:32.67 | Compositing | Operation 40-39
+Saved: 'D:\AI\MVP-render\gapkit\out\kit2_room_2k.png'
+Time: 00:33.94 (Saving: 00:01.26)
+
+GPU OPTIX
+DONE D:\AI\MVP-render\gapkit\out\kit2_room_2k.png
+
+Blender quit

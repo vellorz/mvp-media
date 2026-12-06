@@ -1,0 +1,13 @@
+ Volume in drive D is New Volume
+ Volume Serial Number is 2CCB-A4AC
+
+ Directory of D:\AI\MVP-render\gapkit\out
+
+12/06/2026  07:01 AM    <DIR>          .
+12/06/2026  07:01 AM    <DIR>          ..
+12/06/2026  07:01 AM         4,929,350 kit2_room_2k.png
+12/06/2026  07:00 AM         3,884,092 kit2_street_2k.png
+12/06/2026  06:38 AM         4,929,863 kit_room_2k.png
+12/06/2026  06:37 AM         5,911,777 kit_street_2k.png
+               4 File(s)     19,655,082 bytes
+               2 Dir(s)  416,806,686,720 bytes free

@@ -17,6 +17,9 @@ def _deg_to_hand(ch, sx, deg):
     L0 = ch['arm3_L0']; R = 0.9 * L0; p = _prop_of(ch, sx)
     if p in _HOLD and deg < 40:   # hold the prop up in front of the chest (reading / showing), small lift with the old key's angle
         return 0.13 + 0.002 * max(0, deg), -0.30 * L0 / 0.47 + 0.003 * max(0, deg)
+    if deg > 120:   # v4b (S06 "held up a stack of books": the hand went straight up behind the head disc, the arm line crossed the face):
+        # a raised arm holds the hand OUT to the side above the shoulder, clear of the head (Rick 'up'/'wave' drawings)
+        q_ = L0 / 0.469; return -0.30 * q_, (0.34 + 0.10 * min(1.0, (deg - 120) / 50.0)) * q_
     a = math.radians(deg); return R * math.sin(a), -R * math.cos(a)
 _arm_card = arm
 def arm(ch, sx, f, deg):

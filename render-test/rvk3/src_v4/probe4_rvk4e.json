@@ -1,0 +1,176 @@
+{
+ "S04": {
+  "hand_min": 0.38,
+  "maxang": 3.6,
+  "angw": [
+   "S04_customs_d_stern",
+   270
+  ],
+  "size": [
+   0.26,
+   0.26,
+   0.26,
+   0.27,
+   0.27,
+   0.28,
+   0.29,
+   0.29,
+   0.31,
+   0.31,
+   0.31,
+   0.32,
+   0.32,
+   0.33,
+   0.32,
+   0.34,
+   0.33,
+   0.36
+  ],
+  "root_high": 2,
+  "stretch": 0,
+  "worst_len": 0.74,
+  "n": 6,
+  "size_min": 0.26,
+  "size_med": 0.31,
+  "root_med": 0.62
+ },
+ "S06": {
+  "hand_min": 0.38,
+  "maxang": 2.2,
+  "angw": [
+   "S06_fishwife_d_shock@F",
+   338
+  ],
+  "size": [
+   0.26,
+   0.27,
+   0.29,
+   0.31,
+   0.32,
+   0.34,
+   0.34,
+   0.35
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 3,
+  "size_min": 0.26,
+  "size_med": 0.32,
+  "root_med": 0.62
+ },
+ "S16": {
+  "hand_min": 0.4,
+  "maxang": 1.0,
+  "angw": [
+   "S16_custA_d_open_smile",
+   1073
+  ],
+  "size": [
+   0.44,
+   0.47,
+   0.46,
+   0.51,
+   1.06,
+   1.08,
+   1.19,
+   1.31,
+   1.38
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 3,
+  "size_min": 0.44,
+  "size_med": 1.06,
+  "root_med": 0.62
+ },
+ "S20": {
+  "hand_min": 0.38,
+  "maxang": 2.2,
+  "angw": [
+   "S20_sailor_d_shock@F",
+   1325
+  ],
+  "size": [
+   0.28,
+   0.29,
+   0.29,
+   0.29,
+   0.29,
+   0.29,
+   0.3,
+   0.3,
+   0.29,
+   0.31,
+   0.31
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.68,
+  "n": 2,
+  "size_min": 0.28,
+  "size_med": 0.29,
+  "root_med": 0.62
+ },
+ "S26": {
+  "hand_min": 0.35,
+  "maxang": 1.7,
+  "angw": [
+   "S26_grandma_d_shock@F",
+   1648
+  ],
+  "size": [
+   0.22,
+   0.22,
+   0.22,
+   0.22,
+   0.22,
+   0.24,
+   0.23,
+   0.23,
+   0.23,
+   0.23
+  ],
+  "root_high": 2,
+  "stretch": 0,
+  "worst_len": 0.74,
+  "n": 8,
+  "size_min": 0.22,
+  "size_med": 0.23,
+  "root_med": 0.62
+ },
+ "S27": {
+  "hand_min": 0.43,
+  "maxang": 0.4,
+  "angw": [
+   "S27_fisherman_d_smile",
+   1786
+  ],
+  "size": [
+   0.32,
+   0.33,
+   0.33,
+   0.33,
+   0.34,
+   0.35,
+   0.35,
+   0.36,
+   0.37,
+   0.38,
+   0.38,
+   0.39,
+   0.39,
+   0.4,
+   0.4,
+   0.4
+  ],
+  "root_high": 0,
+  "stretch": 0,
+  "worst_len": 0.66,
+  "n": 1,
+  "size_min": 0.32,
+  "size_med": 0.37,
+  "root_med": 0.65
+ }
+}

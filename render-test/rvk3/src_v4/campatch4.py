@@ -41,7 +41,7 @@ P['S07'] = frame_keys([(360, -12, 1.15, _fm), (400, -4, 1.0, _fm), (440, 6, 0.92
 # (the old path flew the lens through the walking customer at 1041)
 _b = bpy.data.objects['S16_bookseller'].location; _c = bpy.data.objects['A_cal1946'].location
 P['S16'] = frame_keys([(1009, -10, 1.05, ['S16_bookseller']), (1032, -2, 0.92, ['S16_bookseller'])], frac=0.5, ymin=-2.7) + \
-    [(1044, (_c.x + 0.35, -1.0, 1.95), (_c.x, _c.y, _c.z), 45.0), (1073, (_c.x + 0.25, -0.4, 2.05), (_c.x, _c.y, _c.z), 45.0)]
+    [(1042, (_c.x + 0.35, -1.8, 1.95), (_c.x, _c.y, _c.z), 60.0), (1073, (_c.x + 0.25, -1.2, 2.05), (_c.x, _c.y, _c.z), 55.0)]   # v4b: lens kept 1.5 m+ from the walking customer
 # S27 payoff "Not bad for homework": the old fisherman AND the whole poster in one frame (the poster-only end left him out: probe size 0)
 _f = bpy.data.objects['S27_fisherman'].location; _p = bpy.data.objects['M_poster'].location; _cx = 0.62 * _p.x + 0.38 * _f.x   # lens inside the shop window (outside, the facade framed them at 0.1)
 P['S27'] = [(1666, (_cx, -0.3, 1.3), (_cx, 1.75, 1.12), 22.0), (1730, (_cx, -0.05, 1.25), (_cx, 1.75, 1.12), 22.0), (1786, (_cx, 0.1, 1.22), (_cx, 1.75, 1.12), 22.0)]

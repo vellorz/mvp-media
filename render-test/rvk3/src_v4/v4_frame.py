@@ -45,6 +45,7 @@ reframe('S02', [(0, -16, 1.0, _g2), (60, -6, 0.85, _g2), (122, 8, 0.76, _g2), (1
 # S04 (174-312) "You see, it was the 1940s, and strict money rules kept most gifts from coming in": the customs officer, the 1943 board on his
 # hut and the gift crates he stamps fill the frame from the first frame (the ship-to-hut whip is gone).
 _bd = bpy.data.objects.get('YEAR40') or YEAR40
+_move('S04_customs', y=-1.25)   # v4b: he stood half behind the barrier post and the hut
 _g4 = ['S04_customs', _bd]   # probe4 b1: with the sailor and crates in the group he was 0.14 of the frame
 reframe('S04', [(174, -14, 0.95, _g4), (240, -2, 0.85, _g4), (306, 10, 0.8, _g4), (312, 11, 0.79, _g4)], lens=28, H=1.8, dz=0.0)
 # S06 (306-366) "So he held up a stack of books": the bookseller and the fishwife only, books overhead in frame (H 2.1 m)
@@ -75,7 +76,7 @@ _g19 = ['S19_bookseller']
 reframe('S19', [(1171, -14, 1.1, _g19), (1236, 0, 0.95, _g19), (1267, 8, 0.86, _g19)], frac=0.55, ymin=-2.7)
 # S20 (1261-1346) "Back then, almost everything from abroad was held back": the officer and the sailor at the gate, not a crane shot from 6 m
 _g20 = ['S20_customs', 'S20_sailor']
-reframe('S20', [(1261, -12, 0.85, _g20), (1300, 0, 0.77, _g20), (1346, 10, 0.72, _g20)], H=1.7)
+reframe('S20', [(1261, -12, 0.68, _g20), (1300, 0, 0.62, _g20), (1346, 10, 0.58, _g20)], H=1.7)   # v4b: 0.22 of the frame -> ~0.32
 # S23 (1448-1513) "so books took over Christmas": printer and apprentice with the stacks
 _g23 = ['S23_printer', 'S23_apprentice']
 reframe('S23', [(1448, -10, 1.05, _g23), (1513, 6, 0.92, _g23)], H=1.7, ymin=-2.7)

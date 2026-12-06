@@ -69,5 +69,5 @@ pair('J10', 'cat1944', 'S10', 'S11', 680, 690, 700, size=1.0, strength=0.6, out=
 # J16 S16->S17 "books stayed" (1067): hard cut; J18 S17->S19 "But here's the thing" (1171): hard cut; J19 S19->S20 "Back then" (1261): hard cut
 # J20 S20->S21 "but the rules" (1340): hard cut; J22 S21->S23 "so books" (1448): hard cut on the stamp; J23 S23->S24 "Today" (1507): hard cut
 # J24 S24->S25 "is the day" (1555): hard cut; J25 S25->S26 "and they call it" (1600): hard cut
-pair('J26', 'book3', 'S26', 'S27', 1658, 1666, 1676, size=1.0, strength=0.8, out=(-0.2, 1.6))   # one book from the flood flies at the bookshop window
+pair('J26', 'book3', 'S26', 'S27', 1658, 1666, 1669, size=1.0, strength=0.8, out=(-0.2, 1.6))   # v4b: the book covered 'Not bad' for 10 f   # one book from the flood flies at the bookshop window
 sc['devlog'] = json.dumps(DEVLOG)

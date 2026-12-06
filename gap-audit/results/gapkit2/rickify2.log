@@ -1,0 +1,18 @@
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk3\rvk3d.blend"
+Traceback (most recent call last):
+  File "D:\AI\MVP-render\gapkit\wt\gap-audit\kit\rickify.py", line 120, in <module>
+    if MODE == "both": render("before")
+                       ^^^^^^^^^^^^^^^^
+  File "D:\AI\MVP-render\gapkit\wt\gap-audit\kit\rickify.py", line 116, in render
+    sc.frame_set(f); sc.render.filepath = f"{OUT}/{tag}_{f:04d}.png"; bpy.ops.render.render(write_still=True)
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI\MVP-render\blender-4.2.23-windows-x64\4.2\scripts\modules\bpy\ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Cannot render, no camera
+
+GPU OPTIX
+Error: Cannot render, no camera
+
+Blender quit

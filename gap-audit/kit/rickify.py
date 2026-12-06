@@ -243,6 +243,36 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
                 for fc in [fc for fc in o.animation_data.action.fcurves if fc.data_path == "hide_render"]: o.animation_data.action.fcurves.remove(fc)
             o.hide_render = True; nh += 1
         done.append(("prop_ink_hidden", nh))
+    # G45 (Dec 6): character ink/outline/hair at render. Rick: one near-neutral warm dark line (36,25,30), 0.057 head width per side;
+    # ours: card line + compositor ring stacked = 0.098, violet (46,20,55), hair filled with violet ink. RK_CHARINK=1 (default 0 until the
+    # owner approves PC2): ring colour -> Rick ink, ring dilate/translate RK_RING px (default 2), and character card darks desaturated.
+    if os.environ.get("RK_CHARINK", "0") == "1":
+        RICK_INK = (0.0176, 0.0097, 0.0123, 1.0)   # sRGB (36,25,30) linear
+        sc_ = bpy.context.scene; nr = 0
+        if sc_.node_tree:
+            ring = int(os.environ.get("RK_RING", "2"))
+            for nd in sc_.node_tree.nodes:
+                if nd.type == "MIX_RGB" and nd.blend_type == "MIX" and tuple(round(v, 3) for v in nd.inputs[2].default_value[:3]) == (0.027, 0.011, 0.036):
+                    nd.inputs[2].default_value = RICK_INK; nr += 1
+                if nd.type == "DILATEERODE" and nd.name.startswith("ink_dil"): nd.distance = ring
+                if nd.type == "TRANSLATE" and nd.name.startswith("ink_tr"): nd.inputs["X"].default_value = ring if nd.inputs["X"].default_value > 0 else -ring
+        nc = 0
+        for m in bpy.data.materials:
+            if not m.use_nodes: continue
+            N, L = m.node_tree.nodes, m.node_tree.links
+            ims = [n for n in N if n.type == "TEX_IMAGE" and n.image and any(k in n.image.name for k in ("_h_", "_body", "_arm", "_legs", "_btop", "_blegs", "_hand"))]
+            if not ims or "rk_charink" in N: continue
+            it = ims[0]; outs = [l for l in L if l.from_node == it and l.from_socket.name == "Color"]
+            if not outs: continue
+            hs = N.new("ShaderNodeHueSaturation"); hs.name = "rk_charink"; hs.inputs["Saturation"].default_value = 0.35
+            bw = N.new("ShaderNodeRGBToBW"); cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].position = 0.06; cr.color_ramp.elements[0].color = (1, 1, 1, 1)
+            cr.color_ramp.elements[1].position = 0.16; cr.color_ramp.elements[1].color = (0, 0, 0, 1)
+            L.new(it.outputs["Color"], hs.inputs["Color"]); L.new(it.outputs["Color"], bw.inputs["Color"]); L.new(bw.outputs["Val"], cr.inputs["Fac"])
+            mx = N.new("ShaderNodeMixRGB"); mx.blend_type = "MIX"; L.new(cr.outputs["Color"], mx.inputs["Fac"]); L.new(it.outputs["Color"], mx.inputs[1]); L.new(hs.outputs["Color"], mx.inputs[2])
+            for l in outs:
+                to = l.to_socket; L.remove(l); L.new(mx.outputs["Color"], to)
+            nc += 1
+        done.append(("charink_ring_nodes", nr)); done.append(("charink_card_mats", nc))
     # world: HDRI lighting for day exteriors; the camera keeps seeing whatever sky cards the set has, else the HDRI
     w = bpy.context.scene.world
     if w and w.use_nodes:
@@ -307,4 +337,4 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     if os.name == "nt": gpu()
     if MODE == "both": render("before")
-    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world")]); render("after"); print("RICKIFY_DONE")
+    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world", "charink_ring_nodes", "charink_card_mats")]); render("after"); print("RICKIFY_DONE")

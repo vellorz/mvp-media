@@ -31,16 +31,16 @@ echo %date% %time% D_FREE_GB %FREEGB% >> %LOG%
 if %FREEGB% lss 210 (echo %date% %time% DISK_GUARD_STOP >> %LOG% & echo DISK_GUARD_STOP > D:\AI\MVP-render\GPU_FREE_%JOB%.txt & exit /b 1)
 nvidia-smi --query-gpu=power.limit --format=csv >> %LOG% 2>&1
 set K=%W%\wt\gap-audit\kit
-if not exist %W%\out mkdir %W%\out
-"%B%" -b D:\AI\MVP-render\rvk3\rvk3d.blend --threads 8 --python %K%\rickify.py -- %W%\out 241,361,721,1081,1141,1621,541,781,1381 50 48 both > %W%\rickify3.log 2>&1
+if not exist %W%\out3 mkdir %W%\out3
+"%B%" -b D:\AI\MVP-render\rvk3\rvk4.blend --threads 8 --python %K%\rickify.py -- %W%\out3 auto9 50 48 both > %W%\rickify3.log 2>&1
 echo %date% %time% RICKIFY_END >> %LOG%
 echo %date% %time% KIT_END >> %LOG%
 echo %date% %time% %JOB% done > D:\AI\MVP-render\GPU_FREE_%JOB%.txt
 rem push results (our own renders only; public repo: never Rick frames)
 cd /d %W%\wt
 if not exist gap-audit\results\gapkit3 mkdir gap-audit\results\gapkit3
-copy /y %W%\out\*.png gap-audit\results\gapkit3\ >> %LOG% 2>&1
-dir %W%\out > gap-audit\results\gapkit3\out_listing.txt
+copy /y %W%\out3\*.png gap-audit\results\gapkit3\ >> %LOG% 2>&1
+dir %W%\out3 > gap-audit\results\gapkit3\out_listing.txt
 copy /y %W%\rickify3.log gap-audit\results\gapkit3\ >> %LOG% 2>&1
 copy /y %LOG% gap-audit\results\gapkit3\ >> %LOG% 2>&1
 "%G%" add gap-audit/results/gapkit3 >> %LOG% 2>&1

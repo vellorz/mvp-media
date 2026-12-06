@@ -10,7 +10,7 @@ Assets download once into PH_CACHE (default D:/AI/MVP-render/phcache on Windows,
 """
 import bpy, sys, os, json, math, urllib.request
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-OUT = argv[0] if argv else "/tmp/rk"; FRAMES = [int(x) for x in argv[1].split(",")] if len(argv) > 1 else [1]
+OUT = argv[0] if argv else "/tmp/rk"; FRAMES = ([int(x) for x in argv[1].split(",")] if argv[1][0].isdigit() else argv[1]) if len(argv) > 1 else [1]
 PCT = int(argv[2]) if len(argv) > 2 else 50; SPP = int(argv[3]) if len(argv) > 3 else 32; MODE = argv[4] if len(argv) > 4 else "both"; GRADE = argv[5] if len(argv) > 5 else "std"; CALM = os.environ.get("RK_CALM", "1") == "1"
 CACHE = os.environ.get("PH_CACHE", "D:/AI/MVP-render/phcache" if os.name == "nt" else "/root/gap/kit/cache")
 _o = urllib.request.build_opener(); _o.addheaders = [("User-Agent", "mvp-asset-fetch/1.0")]; urllib.request.install_opener(_o)
@@ -117,7 +117,13 @@ def gpu():
             except Exception: pass
     except Exception as e: print("GPU setup failed", e)
 def render(tag):
+    global FRAMES
     sc = bpy.context.scene; sc.render.resolution_percentage = PCT; sc.cycles.samples = SPP
+    if isinstance(FRAMES, str) and "shots" not in sc.keys(): FRAMES = [sc.frame_current]
+    if isinstance(FRAMES, str) and FRAMES.startswith("auto"):   # autoN: mid-frame of N shots spread over the video
+        SH = sorted(json.loads(sc["shots"]).items(), key=lambda kv: kv[1][0]); k = int(FRAMES[4:] or 9)
+        pick = [SH[round(i * (len(SH) - 1) / max(k - 1, 1))] for i in range(min(k, len(SH)))]
+        FRAMES = [(a + b) // 2 for _, (a, b) in pick]; print("AUTO FRAMES", FRAMES, flush=True)
     for f in FRAMES:
         sc.frame_set(f)
         if "shots" in sc.keys():   # our shot-built blends (pcrender.py layout): camera cam_<shot>, only that shot's CHR_/SHC_ cast enabled

@@ -1,0 +1,300 @@
+Fra:1786 Mem:2916.98M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_b3_fac 750/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.98M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_b4_fac 751/991 | Building BVH
+Fra:1786 Mem:2916.98M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_b4_fac 751/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_b5_fac 752/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.28M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_b5_fac 752/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_toyshop_fac 753/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_toyshop_fac 753/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_toywin_glass 754/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_toywin_glass 754/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_toysign 755/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.29M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_toysign 755/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_15 884/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_15 884/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_booksign 756/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_booksign 756/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_n0_fac 757/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_n0_fac 757/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_n1_fac 758/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_n1_fac 758/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_n2_fac 759/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_n2_fac 759/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_n3_fac 760/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_n3_fac 760/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_esja 761/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_esja 761/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_sky 762/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.47 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH L_sky 762/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_14 883/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_14 883/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r100_left_sky 763/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r100_left_sky 763/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Y_cobweb 764/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Y_cobweb 764/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r200_right_sky 765/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r200_right_sky 765/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH A_photo 766/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH A_photo 766/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH A_no1 767/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH A_no1 767/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_ware0_fac 768/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_ware0_fac 768/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_ware1_fac 769/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.29M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_ware1_fac 769/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_13 882/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_13 882/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_ware2_fac 770/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_ware2_fac 770/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_ware3_fac 771/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_ware3_fac 771/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_ware4_fac 772/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_ware4_fac 772/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_tollur 773/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_tollur 773/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_gcratelbl0 774/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_gcratelbl0 774/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_gcratelbl1 775/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_gcratelbl1 775/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_gcratelbl2 776/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.29M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_gcratelbl2 776/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_12 881/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_12 881/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_yearboard 777/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_yearboard 777/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_cranecratelbl 778/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_cranecratelbl 778/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_fish0 779/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_fish0 779/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_fish1 780/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_fish1 780/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_fish2 781/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_fish2 781/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_fish3 782/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_fish3 782/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_fish4 783/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_fish4 783/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_11 880/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_11 880/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_sky 784/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_sky 784/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_esja 785/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH W_esja 785/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r400_left_sky 786/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r400_left_sky 786/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_cal1944 787/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_cal1944 787/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sign 788/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sign 788/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet0 789/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet0 789/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet1 790/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet1 790/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_10 879/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.48 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_10 879/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet2 791/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet2 791/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet3 792/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet3 792/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet4 793/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet4 793/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet5 794/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet5 794/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet6 795/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet6 795/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet7 796/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet7 796/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet8 797/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.29M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet8 797/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_1 878/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_1 878/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet9 798/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_sheet9 798/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_h0_fac 799/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_h0_fac 799/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_h1_fac 800/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_h1_fac 800/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_h2_fac 801/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_h2_fac 801/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_h3_fac 802/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_h3_fac 802/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_h4_fac 803/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_h4_fac 803/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_esja 804/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_esja 804/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_0 877/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb1_0 877/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_sky 805/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH D_sky 805/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r600_back_sky 806/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r600_back_sky 806/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH N_snowwin 807/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH N_snowwin 807/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH F_portglass 808/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH F_portglass 808/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b0_fac 809/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b0_fac 809/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b1_fac 810/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b1_fac 810/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b2_fac 811/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.29M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b2_fac 811/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_9 876/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_9 876/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b3_fac 812/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b3_fac 812/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b4_fac 813/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b4_fac 813/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b5_fac 814/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_b5_fac 814/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_bookshop_fac 815/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_bookshop_fac 815/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_poster 816/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_poster 816/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sign 817/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sign 817/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_n0_fac 818/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_n0_fac 818/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_8 875/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_8 875/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_n1_fac 819/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.49 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_n1_fac 819/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_n2_fac 820/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_n2_fac 820/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_n3_fac 821/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_n3_fac 821/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sky 822/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sky 822/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_esja 823/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_esja 823/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r900_right_sky 824/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r900_right_sky 824/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r1000_left_sky 825/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH r1000_left_sky 825/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_7 874/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_7 874/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH O_map 826/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH O_map 826/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH P_sky 827/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH P_sky 827/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH P_esja 828/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH P_esja 828/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH O_reamlbl 829/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH O_reamlbl 829/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S17_podnum0 830/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S17_podnum0 830/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S17_podnum1 831/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S17_podnum1 831/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S17_podnum2 832/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S17_podnum2 832/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_6 873/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.26M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_6 873/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.27M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Cylinder.042 833/991 | Building BVH
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.50 | Mem:2123.95M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Cylinder.042 833/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.72M (Peak 3846.49M) | Time:00:00.50 | Mem:2123.95M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S27_fisherman_n31 834/991 | Building BVH
+Fra:1786 Mem:2918.95M (Peak 3846.49M) | Time:00:00.50 | Mem:2123.95M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S27_fisherman_n31 834/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2918.98M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.96M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.043 835/991 | Building BVH
+Fra:1786 Mem:2918.98M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.81M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.043 835/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2919.14M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.97M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.041 836/991 | Building BVH
+Fra:1786 Mem:2919.14M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.31M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.041 836/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2920.04M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.67M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Cylinder.037 837/991 | Building BVH
+Fra:1786 Mem:2920.04M (Peak 3846.49M) | Time:00:00.50 | Mem:2126.17M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Cylinder.037 837/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2920.07M (Peak 3846.49M) | Time:00:00.50 | Mem:2126.20M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.031 838/991 | Building BVH
+Fra:1786 Mem:2920.07M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.96M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.031 838/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2920.31M (Peak 3846.49M) | Time:00:00.50 | Mem:2126.19M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S27_fisherman_d_smile 839/991 | Building BVH
+Fra:1786 Mem:2920.31M (Peak 3846.49M) | Time:00:00.50 | Mem:2126.20M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S27_fisherman_d_smile 839/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2920.30M (Peak 3846.49M) | Time:00:00.50 | Mem:2126.19M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_5 872/991 | Building BVH
+Fra:1786 Mem:2920.30M (Peak 3846.49M) | Time:00:00.50 | Mem:2126.24M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_5 872/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2920.27M (Peak 3846.49M) | Time:00:00.50 | Mem:2126.25M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.057 840/991 | Building BVH
+Fra:1786 Mem:2920.27M (Peak 3846.49M) | Time:00:00.50 | Mem:2128.86M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.057 840/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2918.63M (Peak 3846.49M) | Time:00:00.50 | Mem:2125.73M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH CS_S27_fisherman_shadow 841/991 | Building BVH
+Fra:1786 Mem:2918.63M (Peak 3846.49M) | Time:00:00.50 | Mem:2126.34M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH CS_S27_fisherman_shadow 841/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2918.47M (Peak 3846.49M) | Time:00:00.51 | Mem:2128.82M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.498 842/991 | Building BVH
+Fra:1786 Mem:2918.47M (Peak 3846.49M) | Time:00:00.51 | Mem:2128.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.498 842/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2918.01M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.55M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Planter_Pot_01 843/991 | Building BVH
+Fra:1786 Mem:2918.01M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.66M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Planter_Pot_01 843/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2918.04M (Peak 3846.49M) | Time:00:00.51 | Mem:2126.71M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.046 844/991 | Building BVH
+Fra:1786 Mem:2918.04M (Peak 3846.49M) | Time:00:00.51 | Mem:2126.16M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH Plane.046 844/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2918.49M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.30M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S27_fisherman_n3-1 845/991 | Building BVH
+Fra:1786 Mem:2918.49M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.30M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH S27_fisherman_n3-1 845/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2918.52M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.72M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_lever 846/991 | Building BVH
+Fra:1786 Mem:2918.52M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.75M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_lever 846/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2918.52M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.73M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_4 871/991 | Building BVH
+Fra:1786 Mem:2918.52M (Peak 3846.49M) | Time:00:00.51 | Mem:2126.12M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_4 871/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2918.19M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.58M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_leverknob 847/991 | Building BVH
+Fra:1786 Mem:2918.19M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.58M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_leverknob 847/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2918.20M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.58M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_platen 848/991 | Building BVH
+Fra:1786 Mem:2918.20M (Peak 3846.49M) | Time:00:00.51 | Mem:2127.21M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH G_platen 848/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.76M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.52M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_0 849/991 | Building BVH
+Fra:1786 Mem:2917.76M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.81M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_0 849/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.70M (Peak 3846.49M) | Time:00:00.51 | Mem:2126.61M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_1 850/991 | Building BVH
+Fra:1786 Mem:2917.70M (Peak 3846.49M) | Time:00:00.51 | Mem:2127.98M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_1 850/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.02M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.39M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_10 851/991 | Building BVH
+Fra:1786 Mem:2917.02M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.72M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_10 851/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.99M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_11 852/991 | Building BVH
+Fra:1786 Mem:2916.99M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_11 852/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_12 853/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.43M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_12 853/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_3 870/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_3 870/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_13 854/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.45M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_13 854/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_14 855/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_14 855/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_15 856/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.45M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_15 856/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_16 857/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_16 857/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_17 858/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_17 858/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_18 859/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_18 859/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_19 860/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.45M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_19 860/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_27 869/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.51 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_27 869/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_2 861/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_2 861/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_20 862/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_20 862/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_21 863/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_21 863/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_22 864/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_22 864/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_23 865/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.45M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_23 865/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_24 866/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.46M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_24 866/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_25 867/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.45M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_25 867/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.44M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_26 868/991 | Building BVH
+Fra:1786 Mem:2917.00M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.45M, Peak:2216.14M | Scene, ViewLayer | Updating Geometry BVH M_sbulb0_26 868/991 | Building OptiX acceleration structure
+Fra:1786 Mem:2916.97M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.45M, Peak:2216.14M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1786 Mem:2916.99M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.45M, Peak:2216.14M | Scene, ViewLayer | Updating Scene BVH | Building OptiX acceleration structure
+Fra:1786 Mem:2916.99M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.73M, Peak:2216.14M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1786 Mem:2916.99M (Peak 3846.49M) | Time:00:00.52 | Mem:2125.73M, Peak:2216.14M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.55 | Mem:2125.73M, Peak:2216.14M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.57 | Mem:2216.11M, Peak:2216.14M | Scene, ViewLayer | Updating Objects Flags
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.57 | Mem:2216.11M, Peak:2216.14M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.57 | Mem:2216.11M, Peak:2216.14M | Scene, ViewLayer | Updating Images
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.57 | Mem:2216.11M, Peak:2216.14M | Scene, ViewLayer | Updating Camera Volume
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.57 | Mem:2216.11M, Peak:2216.14M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.57 | Mem:2216.11M, Peak:2216.14M | Scene, ViewLayer | Updating Lights
+Fra:1786 Mem:2933.92M (Peak 3846.49M) | Time:00:00.58 | Mem:2142.65M, Peak:2216.14M | Scene, ViewLayer | Updating Lights | Importance map
+Fra:1786 Mem:2997.95M (Peak 3846.49M) | Time:00:00.75 | Mem:2206.68M, Peak:2366.65M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.83 | Mem:2216.11M, Peak:2366.65M | Scene, ViewLayer | Updating Integrator
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.83 | Mem:2216.11M, Peak:2366.65M | Scene, ViewLayer | Updating Film
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.83 | Mem:2216.11M, Peak:2366.65M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.83 | Mem:2216.11M, Peak:2366.65M | Scene, ViewLayer | Updating Baking
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.83 | Mem:2216.11M, Peak:2366.65M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.83 | Mem:2216.11M, Peak:2366.65M | Scene, ViewLayer | Sample 0/6
+Fra:1786 Mem:3007.38M (Peak 3846.49M) | Time:00:00.92 | Remaining:00:00.45 | Mem:2216.11M, Peak:2366.65M | Scene, ViewLayer | Sample 1/6
+Fra:1786 Mem:3042.54M (Peak 3846.49M) | Time:00:01.44 | Mem:2216.11M, Peak:2366.65M | Scene, ViewLayer | Sample 6/6
+Fra:1786 Mem:3042.54M (Peak 3846.49M) | Time:00:01.44 | Mem:2216.11M, Peak:2366.65M | Scene, ViewLayer | Finished
+Fra:1786 Mem:3042.55M (Peak 3846.49M) | Time:00:01.44 | Compositing
+Saved: 'D:\AI\MVP-render\rvk3\fgmask\fg_1786.png'
+Saved: 'D:\AI\MVP-render\rvk3\frames_c\S27\f_1786.png'
+Time: 00:01.78 (Saving: 00:00.18)
+
+SHOT_DONE S27 1666 1786 197.2
+ALL_DONE
+
+Blender quit

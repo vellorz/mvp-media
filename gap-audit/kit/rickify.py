@@ -20,6 +20,9 @@ def _get(url, dst):
 def _files(i): return json.load(urllib.request.urlopen(f"https://api.polyhaven.com/files/{i}"))
 def tex(i, res="2k"):
     f = _files(i); out = {}
+    if "Diffuse" not in f:
+        for alt in ("col_1", "col_01", "col_2", "col_03"):
+            if alt in f: f["Diffuse"] = f[alt]; break
     for key, name in (("Diffuse", "diff"), ("nor_gl", "nor"), ("Rough", "rough")):
         if key in f and res in f[key]:
             v = f[key][res].get("jpg") or f[key][res].get("png"); out[name] = _get(v["url"], f"{CACHE}/tex/{i}/{name}_{res}.{v['url'].rsplit('.', 1)[1]}")

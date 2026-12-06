@@ -12,6 +12,9 @@ def hdri(i, res="2k"):
     f = files(i)["hdri"][res]["hdr"]["url"]; return get(f, f"{CACHE}/hdri/{i}_{res}.hdr")
 def tex(i, res="2k"):
     f = files(i); out = {}
+    if "Diffuse" not in f:
+        for alt in ("col_1", "col_01", "col_2", "col_03"):
+            if alt in f: f["Diffuse"] = f[alt]; break
     for key, name in (("Diffuse", "diff"), ("nor_gl", "nor"), ("Rough", "rough"), ("Displacement", "disp"), ("AO", "ao")):
         if key in f and res in f[key]:
             v = f[key][res].get("jpg") or f[key][res].get("png")

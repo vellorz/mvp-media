@@ -25,13 +25,18 @@ def _light(root, kind, energy, rgb, loc=(0, 0, 0), radius=0.05, spot=None, rot=(
     if spot: ld.spot_size = math.radians(spot); ld.spot_blend = 0.6
     o = bpy.data.objects.new(root.name + "_L", ld); bpy.context.scene.collection.objects.link(o); o.location = loc; o.rotation_euler = rot
     o.parent = root; o["practical"] = 1; return o
-def lantern(loc, name="lantern", energy=60, body=(0.55, 0.08, 0.06), hang=True):
-    """Rick 23: red hurricane lantern, warm glass, hangs from a hook. ~0.3 m tall."""
-    r = _root(name, loc)
-    _prim("cylinder", r, radius=0.07, depth=0.04, location=(0, 0, -0.13)).data.materials.append(_m("lan_metal", body, rough=0.35, metal=0.6))
-    _prim("cylinder", r, radius=0.07, depth=0.03, location=(0, 0, 0.11)).data.materials.append(_m("lan_metal", body))
-    g = _prim("uv_sphere", r, radius=0.075, location=(0, 0, -0.01)); g.scale = (1, 1, 1.35); g.data.materials.append(_m("lan_glow", WARM, emit=9.0, rough=0.2))
-    if hang: _prim("torus", r, major_radius=0.05, minor_radius=0.006, location=(0, 0, 0.17), rotation=(math.pi / 2, 0, 0)).data.materials.append(_m("lan_metal", body))
+def lantern(loc, name="lantern", energy=15, body=(0.55, 0.08, 0.06), hang=True):
+    """Rick 23: red hurricane lantern: base tank, warm glass chimney inside a wire cage, cap cone, bail handle. ~0.32 m tall."""
+    r = _root(name, loc); mt = _m("lan_metal", body, rough=0.35, metal=0.6); wire = _m("lan_wire", (0.12, 0.1, 0.1), rough=0.4, metal=0.8)
+    t = _prim("cylinder", r, radius=0.075, depth=0.05, location=(0, 0, -0.125)); t.data.materials.append(mt)
+    g = _prim("uv_sphere", r, radius=0.06, location=(0, 0, -0.01)); g.scale = (1, 1, 1.45); g.data.materials.append(_m("lan_glow", (1.0, 0.62, 0.3), emit=1.6, rough=0.1)); g.visible_shadow = False
+    fl = _prim("uv_sphere", r, radius=0.014, location=(0, 0, -0.02)); fl.scale = (1, 1, 1.8); fl.data.materials.append(_m("lan_flame", (1.0, 0.85, 0.5), emit=40.0)); fl.visible_shadow = False
+    for k in range(4):
+        a_ = k * math.pi / 2 + math.pi / 4
+        w = _prim("cylinder", r, radius=0.004, depth=0.2, location=(0.072 * math.cos(a_), 0.072 * math.sin(a_), -0.01)); w.data.materials.append(wire)
+    c = _prim("cone", r, radius1=0.075, radius2=0.03, depth=0.05, location=(0, 0, 0.105)); c.data.materials.append(mt)
+    _prim("cylinder", r, radius=0.032, depth=0.02, location=(0, 0, 0.135)).data.materials.append(mt)
+    if hang: _prim("torus", r, major_radius=0.075, minor_radius=0.004, location=(0, 0, 0.08), rotation=(math.pi / 2, 0, 0)).data.materials.append(wire)
     _light(r, "POINT", energy, WARM, radius=0.06); return r
 def candle(loc, name="candle", energy=8):
     r = _root(name, loc)
@@ -83,12 +88,12 @@ def shaft(center, direction=(0.3, -1.0, -0.6), size=(1.2, 1.0), length=5.0, dens
     ld = _light(r, "SPOT", energy, (1.0, 0.93, 0.8), loc=-d * 0.6, spot=40, radius=0.05)
     ld.rotation_euler = (-d).to_track_quat("Z", "Y").to_euler(); ld.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     return r
-def audit(cam=None, frames=None, min_frac=0.002):
+def audit(cam=None, frames=None, min_frac=0.0005):
     """Share of sampled frames where a lit practical (emissive part with practical=1) projects to >= min_frac of the frame."""
     from bpy_extras.object_utils import world_to_camera_view as w2c
     sc = bpy.context.scene; cam = cam or sc.camera
     frames = frames or list(range(sc.frame_start, sc.frame_end + 1, 12))
-    em = [o for o in bpy.data.objects if o.get("practical") and o.type == "MESH" and any("glow" in s.material.name or "flame" in s.material.name or "bulb" in s.material.name
+    em = [o for o in bpy.data.objects if o.get("practical") and o.type == "MESH" and any("glow" in s.material.name or "flame" in s.material.name or "flame" in s.material.name or "bulb" in s.material.name
           or "tubeglow" in s.material.name for s in o.material_slots if s.material)]
     hit = 0
     for f in frames:

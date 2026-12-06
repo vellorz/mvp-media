@@ -137,6 +137,39 @@ def calm_image(m, amount=0.5, scale=1.0, blur=0):
         hit = True
     return hit
 
+def paint_sky(w, zen=(0.13, 0.36, 0.85), hor=(0.62, 0.80, 0.96), strength=1.0, clouds=0.55, seed=3.0):
+    """rickify v8 (gap audit G35, Antigravity T013: Rick's skies are a two-tone gradient 10/10 with painted clouds 8/10, photo
+    sky 0/10). The HDRI keeps LIGHTING the scene; camera rays see a painted sky: gradient by elevation + flat-edged clouds
+    (noise thresholded with a short soft edge, a cooler grey underside), denser near the horizon band. Returns True when done."""
+    if not (w and w.use_nodes): return False
+    N, L = w.node_tree.nodes, w.node_tree.links
+    out = [n for n in N if n.type == "OUTPUT_WORLD"]
+    if not out or not out[0].inputs["Surface"].links: return False
+    src = out[0].inputs["Surface"].links[0].from_socket
+    tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Generated"], sep.inputs[0])
+    el = N.new("ShaderNodeMapRange"); el.inputs["From Min"].default_value = 0.0; el.inputs["From Max"].default_value = 0.55
+    L.new(sep.outputs["Z"], el.inputs["Value"])
+    gr = N.new("ShaderNodeValToRGB"); gr.color_ramp.elements[0].color = hor + (1,); gr.color_ramp.elements[1].color = zen + (1,)
+    L.new(el.outputs["Result"], gr.inputs["Fac"])
+    mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1.4, 1.4, 2.6); mp.inputs["Location"].default_value = (seed, seed * 0.7, 0)
+    L.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.2; nz.inputs["Detail"].default_value = 2.5; nz.inputs["Roughness"].default_value = 0.5
+    L.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    band = N.new("ShaderNodeMapRange"); band.inputs["From Min"].default_value = 0.02; band.inputs["From Max"].default_value = 0.45
+    band.inputs["To Min"].default_value = 0.10; band.inputs["To Max"].default_value = -0.06; L.new(sep.outputs["Z"], band.inputs["Value"])
+    th = N.new("ShaderNodeMath"); th.operation = "ADD"; L.new(nz.outputs["Fac"], th.inputs[0]); L.new(band.outputs["Result"], th.inputs[1])
+    th.inputs[1].default_value = 0.0
+    cm = N.new("ShaderNodeValToRGB"); e = cm.color_ramp.elements; e[0].position = 1.0 - clouds * 0.78; e[0].color = (0, 0, 0, 1)
+    e[1].position = e[0].position + 0.025; e[1].color = (1, 1, 1, 1); L.new(th.outputs[0], cm.inputs["Fac"])
+    sh = N.new("ShaderNodeValToRGB"); e = sh.color_ramp.elements; e[0].position = 1.0 - clouds * 0.78; e[0].color = (0.70, 0.75, 0.86, 1)
+    e[1].position = e[0].position + 0.09; e[1].color = (0.98, 0.98, 0.99, 1); L.new(th.outputs[0], sh.inputs["Fac"])
+    mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; L.new(cm.outputs["Color"], mx.inputs[0])
+    L.new(gr.outputs["Color"], mx.inputs[6]); L.new(sh.outputs["Color"], mx.inputs[7])
+    bgp = N.new("ShaderNodeBackground"); bgp.inputs["Strength"].default_value = strength; L.new(mx.outputs[2], bgp.inputs["Color"])
+    lp = N.new("ShaderNodeLightPath"); ms = N.new("ShaderNodeMixShader")
+    L.new(lp.outputs["Is Camera Ray"], ms.inputs[0]); L.new(src, ms.inputs[1]); L.new(bgp.outputs[0], ms.inputs[2])
+    L.new(ms.outputs[0], out[0].inputs["Surface"]); return True
+
 def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, sat=None):
     sat = sat if sat is not None else (1.08 if GRADE == "std" else 1.15)
     TX = {}; done = []
@@ -187,6 +220,7 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
                 for l in list(b_.inputs["Color"].links): L.remove(l)
                 L.new(env.outputs["Color"], b_.inputs["Color"])
             if world_strength is not None: bg[0].inputs["Strength"].default_value = world_strength
+        if os.environ.get("RK_PAINTSKY", "1") == "1" and paint_sky(w): done.append(("world", "painted_sky"))
     sc = bpy.context.scene
     if GRADE == "std":   # gap audit G16: Standard + Medium High Contrast reaches Rick's whites/brightness; AgX keeps whites grey
         sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "Medium High Contrast"

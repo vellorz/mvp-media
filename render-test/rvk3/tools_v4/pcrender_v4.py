@@ -8,6 +8,7 @@ exec(open(os.path.join(here, 'apply_plan.py')).read())
 _pl = {}
 exec(open(os.environ.get('PLAN', os.path.join(here, 'plan_v4.py'))).read(), globals(), _pl)
 apply_plan(_pl['PLAN'])
+EXPO = {k_: v_.get('expo', 0.0) for k_, v_ in _pl['PLAN'].items()}
 '''
 src = src.replace("SH=json.loads(sc['shots']); vl=bpy.context.view_layer", PATCH + "\nSH=json.loads(sc['shots']); vl=bpy.context.view_layer")
 STILL = '''
@@ -19,4 +20,5 @@ STILL = '''
         print('SHOT_DONE', n, flush=True); continue
     bpy.ops.render.render(animation=True)'''
 src = src.replace("\n    bpy.ops.render.render(animation=True)", STILL)
+src = src.replace("f0,f1=SH[n]; sc.camera=", "sc.view_settings.exposure=EXPO.get(n,0.0); f0,f1=SH[n]; sc.camera=")
 exec(compile(src, 'pcrender_v4_inner', 'exec'))

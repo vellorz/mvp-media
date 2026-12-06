@@ -5,7 +5,7 @@ import bpy, json, math, os
 from mathutils import Vector
 sc = bpy.context.scene
 SH = json.loads(sc['shots'])
-H = 1.20            # standing height of a character at scale 1 (3.25 head widths of 0.43 m)
+H = float(os.environ.get('HSIZE', '1.4'))   # framing height of a character at scale 1 (3.25 head widths of 0.43 m = 1.40; measured on stills: figure fills 0.86 of this)
 SENSOR = 36.0       # AUTO fit: the sensor width applies to the larger side (the vertical side in 1440x2560)
 ASPECT = 9.0 / 16.0
 
@@ -104,6 +104,9 @@ def _eval_axis(o, i, f):
             if fc.data_path == 'location' and fc.array_index == i: return fc.evaluate(f)
     return o.location[i]
 
+RICK_REACH = 1.2 * 0.43   # max shoulder-to-mitten distance in metres (T009: 1.2 head widths of 0.43 m)
+RICK_DROP = 0.42          # max hand drop below the shoulder (the hem sits about 0.37 m below); Rick's hands hang at the hem, never at the knee
+
 def shorten_arms(k=0.68):
     """Arms were about 0.5 of body height (hands at the knee; owner Dec 6: extra long arms). Rick's hang to the hem (about 0.3).
     ARM3 hooks: ap = root (parent lean), b3 / b3b = bends and h3 = hand (parent upper), keyed in upper-local space.
@@ -117,6 +120,16 @@ def shorten_arms(k=0.68):
             up = bpy.data.objects.get(pre + '_upper')
             if not up: continue
             S0 = up.matrix_world.inverted() @ o.matrix_world.translation
+            # per-key scale: k, further reduced so the hand never reaches past RICK_REACH (1.2 head widths = 0.52 m, T009)
+            hobj = bpy.data.objects.get(pre + '_h3' + sd); scl = None
+            if hobj and hobj.animation_data and hobj.animation_data.action:
+                fx = {fc.array_index: fc for fc in hobj.animation_data.action.fcurves if fc.data_path == 'location'}
+                if 0 in fx and 2 in fx and len(fx[0].keyframe_points) == len(fx[2].keyframe_points):
+                    scl = []
+                    for kx, kz in zip(fx[0].keyframe_points, fx[2].keyframe_points):
+                        r0 = math.hypot(kx.co[1] - S0.x, kz.co[1] - S0.z)
+                        dr0 = S0.z - kz.co[1]   # how far below the shoulder (hem is about 0.37 m down): no hands at the thigh / knee
+                        scl.append(k * min(1.0, RICK_REACH / max(1e-6, r0 * k), (RICK_DROP / max(1e-6, dr0 * k)) if dr0 > 0 else 1.0))
             for nm in ('b3' + sd, 'b3b' + sd, 'h3' + sd):
                 t = bpy.data.objects.get(pre + '_' + nm)
                 if not t: continue
@@ -125,10 +138,11 @@ def shorten_arms(k=0.68):
                     for fc in ad.action.fcurves:
                         if fc.data_path != 'location' or fc.array_index == 1: continue   # depth (y) keeps the card gaps
                         r = S0[fc.array_index]
-                        for kp in fc.keyframe_points:
-                            kp.co = (kp.co[0], r + (kp.co[1] - r) * k)
-                            kp.handle_left = (kp.handle_left[0], r + (kp.handle_left[1] - r) * k)
-                            kp.handle_right = (kp.handle_right[0], r + (kp.handle_right[1] - r) * k)
+                        for ki, kp in enumerate(fc.keyframe_points):
+                            kk = scl[ki] if (scl is not None and len(scl) == len(fc.keyframe_points)) else k
+                            kp.co = (kp.co[0], r + (kp.co[1] - r) * kk)
+                            kp.handle_left = (kp.handle_left[0], r + (kp.handle_left[1] - r) * kk)
+                            kp.handle_right = (kp.handle_right[0], r + (kp.handle_right[1] - r) * kk)
                         fc.update()
                 else:
                     for i in range(3): t.location[i] = S0[i] + (t.location[i] - S0[i]) * k

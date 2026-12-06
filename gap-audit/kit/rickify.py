@@ -278,7 +278,18 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
             for l in outs:
                 to = l.to_socket; L.remove(l); L.new(mx.outputs["Color"], to)
             nc += 1
-        done.append(("charink_ring_nodes", nr)); done.append(("charink_card_mats", nc))
+        # gapkit11 lesson: the violet is lib rule 341's ink emission (INK_RGB 62,36,72, pre-compensated for AgX) on every texel darker
+        # than linear 0.022-0.036 (outline, features AND dark hair); under Standard + Medium High Contrast it renders (50,20,55).
+        # Re-aim it: RK_INKRGB (sRGB, default 50,40,45 -> renders about (36,25,30), Rick's ink).
+        def _lin(c): return ((c / 255.0) / 12.92) if c / 255.0 <= 0.04045 else (((c / 255.0) + 0.055) / 1.055) ** 2.4
+        old_ink = tuple(_lin(v) for v in (62, 36, 72)); new_ink = tuple(_lin(int(v)) for v in os.environ.get("RK_INKRGB", "50,40,45").split(","))
+        ne = 0
+        for m in bpy.data.materials:
+            if not m.use_nodes: continue
+            for nd in m.node_tree.nodes:
+                if nd.type == "EMISSION" and all(abs(a - b) < 0.004 for a, b in zip(nd.inputs["Color"].default_value[:3], old_ink)):
+                    nd.inputs["Color"].default_value = (*new_ink, 1.0); ne += 1
+        done.append(("charink_ring_nodes", nr)); done.append(("charink_card_mats", nc)); done.append(("charink_emit_nodes", ne))
     # world: HDRI lighting for day exteriors; the camera keeps seeing whatever sky cards the set has, else the HDRI
     w = bpy.context.scene.world
     if w and w.use_nodes:
@@ -357,4 +368,4 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     if os.name == "nt": gpu()
     if MODE == "both": render("before")
-    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world", "charink_ring_nodes", "charink_card_mats")]+[x for x in d if x[1] == "slab_colour"][:3]); render("after"); print("RICKIFY_DONE")
+    d = rickify(); print("RICKIFIED", len(d), d[:60]); print("RK_ENV", {k: v for k, v in os.environ.items() if k.startswith("RK_")}, [x for x in d if x[0] in ("prop_ink_hidden", "world", "charink_ring_nodes", "charink_card_mats", "charink_emit_nodes")]+[x for x in d if x[1] == "slab_colour"][:3]); render("after"); print("RICKIFY_DONE")

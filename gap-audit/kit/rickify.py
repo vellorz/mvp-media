@@ -215,6 +215,18 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
                 calm = 1.6 if CALM else 1.0   # gap audit G2: Rick's near surfaces are calm (texture 3.6-5.7); bigger tiles, half normal
                 if pbr_into(m, TX[pid], tile * calm, nstr / calm ** 1.5, _tint_of(m)): done.append((m.name, pid))
                 break
+    # G40 (Dec 6): Rick's newest five ink only the characters; sets and props are semi-real with no outline. RK_NOPROPINK=1 hides
+    # every ink hull (lib.ink '<name>_ink', GN modifier 'hull') whose source object is not part of a character.
+    if os.environ.get("RK_NOPROPINK", "0") == "1":
+        nh = 0
+        for o in bpy.data.objects:
+            if not (o.name.endswith("_ink") and any(md.name == "hull" for md in getattr(o, "modifiers", []))): continue
+            src = o.parent
+            if src is not None and (src.get("chr") or any(c.name.upper().startswith(("CAST",)) for c in src.users_collection)): continue
+            if o.animation_data and o.animation_data.action:
+                for fc in [fc for fc in o.animation_data.action.fcurves if fc.data_path == "hide_render"]: o.animation_data.action.fcurves.remove(fc)
+            o.hide_render = True; nh += 1
+        done.append(("prop_ink_hidden", nh))
     # world: HDRI lighting for day exteriors; the camera keeps seeing whatever sky cards the set has, else the HDRI
     w = bpy.context.scene.world
     if w and w.use_nodes:

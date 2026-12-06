@@ -280,8 +280,8 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
             it = ims[0]; outs = [l for l in L if l.from_node == it and l.from_socket.name == "Color"]
             if not outs: continue
             hs = N.new("ShaderNodeHueSaturation"); hs.name = "rk_charink"; hs.inputs["Saturation"].default_value = 0.35
-            bw = N.new("ShaderNodeRGBToBW"); cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].position = 0.06; cr.color_ramp.elements[0].color = (1, 1, 1, 1)
-            cr.color_ramp.elements[1].position = 0.16; cr.color_ramp.elements[1].color = (0, 0, 0, 1)
+            bw = N.new("ShaderNodeRGBToBW"); cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].position = float(os.environ.get("RK_DESAT_LO", "0.06")); cr.color_ramp.elements[0].color = (1, 1, 1, 1)
+            cr.color_ramp.elements[1].position = float(os.environ.get("RK_DESAT_HI", "0.16")); cr.color_ramp.elements[1].color = (0, 0, 0, 1)
             L.new(it.outputs["Color"], hs.inputs["Color"]); L.new(it.outputs["Color"], bw.inputs["Color"]); L.new(bw.outputs["Val"], cr.inputs["Fac"])
             mx = N.new("ShaderNodeMixRGB"); mx.blend_type = "MIX"; L.new(cr.outputs["Color"], mx.inputs["Fac"]); L.new(it.outputs["Color"], mx.inputs[1]); L.new(hs.outputs["Color"], mx.inputs[2])
             for l in outs:

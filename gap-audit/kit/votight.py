@@ -6,6 +6,9 @@ This tool shortens every pause in a raw take, then (optional) time-stretches to 
 Pauses after sentence ends (detected as the longest 30 % of gaps) keep --endgap, others --maxgap; 12 ms crossfades.
 Prints the before/after pause counts with the same measure as scripts (gap-audit G43)."""
 import sys, subprocess, argparse, numpy as np, soundfile as sf, tempfile, os
+# G44 (Dec 6): Rick's VO level is even: std of voiced-frame RMS dB 2.7-3.5 (10 videos, demucs vocals of final mixes); ours 5.2-7.0
+# (rvk4 6.0, ams/ldn 3.5). This chain brought the tightened rvk take from ~6.7 to 3.0.
+COMP = "acompressor=threshold=-28dB:ratio=6:attack=3:release=60:makeup=9dB,alimiter=limit=0.9"
 def load(p, sr=48000):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(r, np.float32).copy(), sr
@@ -52,8 +55,13 @@ def stretch(y, sr, target):
     return z, t
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("raw"); ap.add_argument("out"); ap.add_argument("--target", type=float)
-    ap.add_argument("--maxgap", type=float, default=0.14); ap.add_argument("--endgap", type=float, default=0.16); A = ap.parse_args()
+    ap.add_argument("--maxgap", type=float, default=0.14); ap.add_argument("--endgap", type=float, default=0.16)
+    ap.add_argument("--comp", action="store_true", help="PV2: even loudness like Rick (voiced-frame level std ~3 dB)"); A = ap.parse_args()
     x, sr = load(A.raw); print("BEFORE", round(len(x) / sr, 2), "s", count(x, sr))
     y = tighten(x, sr, A.maxgap, A.endgap); print("TIGHT ", round(len(y) / sr, 2), "s", count(y, sr))
     if A.target: y, t = stretch(y, sr, A.target); print(f"STRETCH tempo {t:.3f} ->", round(len(y) / sr, 2), "s", count(y, sr))
-    sf.write(A.out, y, sr); print("WROTE", A.out)
+    sf.write(A.out, y, sr)
+    if A.comp:
+        tmp = A.out + ".c.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", A.out, "-af", COMP, tmp], check=True); os.replace(tmp, A.out); print("COMP", COMP)
+    print("WROTE", A.out)

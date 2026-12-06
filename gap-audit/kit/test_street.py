@@ -73,6 +73,9 @@ def card(img, loc, h=1.75):
     return o
 here = os.path.dirname(os.path.abspath(__file__))
 c1 = card(here + "/char_a.png", (-0.5, 2.5, 0.0)); c2 = card(here + "/char_b.png", (0.65, 2.9, 0.0))
+if os.environ.get("RK_SIGN"):
+    import signs
+    signs.board("sgn", [("JÓLABÓKAFLÓÐ", 1.0), ("SINCE 1944", 0.62)], (-0.3, 9.0, 0.0), w=1.6, h=0.85, bg=(0.55, 0.05, 0.05), fg=(1.0, 0.93, 0.75), bulbs=True, post_h=2.7, rotz=0)
 # camera: low, wide, close (Rick: lens near knee height, 20-28 mm, DOF on the background)
 cd = bpy.data.cameras.new("cam"); cd.lens = 24; cd.sensor_width = 36; cd.dof.use_dof = True; cd.dof.aperture_fstop = 2.0; cd.dof.focus_distance = 2.6
 cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); cam.location = (0.3, 0.2, 1.05); cam.rotation_euler = (math.radians(86), 0, math.radians(4))

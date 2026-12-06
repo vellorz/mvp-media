@@ -305,7 +305,7 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
         fill = float(os.environ.get("RK_HEADFILL", "0.92")); k = float(os.environ.get("RK_HEADK", "0.20")); nh = 0
         for m in bpy.data.materials:
             if not (m.use_nodes and m.node_tree): continue
-            N, Lk = m.node_tree.nodes, m.node_tree.links
+            N, Lk = m.node_tree.nodes, m.node_tree.links.new
             its = [n for n in N if n.type == "TEX_IMAGE" and n.image and "_h_" in n.image.name]
             ps = [n for n in N if n.type == "BSDF_PRINCIPLED"]
             if not its or not ps or "rk_headramp" in N: continue

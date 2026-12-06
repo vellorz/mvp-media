@@ -156,6 +156,11 @@ def paint_sky(w, zen=(0.13, 0.36, 0.85), hor=(0.62, 0.80, 0.96), strength=1.0, c
     sky 0/10). The HDRI keeps LIGHTING the scene; camera rays see a painted sky: gradient by elevation + flat-edged clouds
     (noise thresholded with a short soft edge, a cooler grey underside), denser near the horizon band. Returns True when done."""
     if not (w and w.use_nodes): return False
+    _pal = os.environ.get("RK_SKYPAL", "")   # v17: Rick-sampled sky palettes (G50: smooth sky tops in all 24 videos, 0.5 fps, median sRGB)
+    if _pal:   # day top (42,70,162) / band (86,104,159) n=186; dusk (193,145,114)/(202,162,122) n=38; night (32,23,31)/(74,61,63) n=32
+        _P = {"day": ((42, 70, 162), (86, 104, 159)), "dusk": ((193, 145, 114), (202, 162, 122)), "night": ((32, 23, 31), (74, 61, 63))}
+        _l = lambda c: tuple((v / 255.0) ** 2.2 for v in c)
+        if _pal in _P: zen, hor = _l(_P[_pal][0]), _l(_P[_pal][1])
     _ss = float(os.environ.get("RK_SKYSAT", "1.0" if os.environ.get("RK_COLOUR", "0") != "1" else "0.75"))   # v14 (G46): gapkit12 top-third chroma 33 vs Rick 18-28
     if _ss != 1.0:
         _y = lambda c: 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]

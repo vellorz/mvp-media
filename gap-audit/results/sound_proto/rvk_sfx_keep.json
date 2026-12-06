@@ -1,0 +1,236 @@
+[
+{
+"f": 100,
+"labels": [
+"S02 kids at the window, the bookseller's"
+],
+"word": true
+},
+{
+"f": 136,
+"labels": [
+"S03 floor creak, dust blown"
+],
+"word": true
+},
+{
+"f": 184,
+"labels": [
+"S04 ship horn, the 1943 board flips up"
+],
+"word": true
+},
+{
+"f": 205,
+"labels": [
+"S04 ship horn, the 1943 board flips up"
+],
+"word": true
+},
+{
+"f": 244,
+"labels": [
+"S05 three red X stamps, crane swing"
+],
+"word": true
+},
+{
+"f": 262,
+"labels": [
+"S05 three red X stamps, crane swing"
+],
+"word": true
+},
+{
+"f": 324,
+"labels": [
+"S06 books held up, double take"
+],
+"word": true
+},
+{
+"f": 374,
+"labels": [
+"S07 fisherman laughs, quay laughs on \"ho"
+],
+"word": true
+},
+{
+"f": 462,
+"labels": [
+"S07 fisherman laughs, quay laughs on \"ho",
+"S07 fisherman laughs, quay laughs on \"ho"
+],
+"word": false
+},
+{
+"f": 556,
+"labels": [
+"S09 press strokes, sheets fly, clap"
+],
+"word": true
+},
+{
+"f": 593,
+"labels": [
+"S09 press strokes, sheets fly, clap"
+],
+"word": true
+},
+{
+"f": 620,
+"labels": [
+"S09 press strokes, sheets fly, clap"
+],
+"word": true
+},
+{
+"f": 712,
+"labels": [
+"S11 Journals into each mailbox, \"free\""
+],
+"word": true
+},
+{
+"f": 744,
+"labels": [
+"S11 Journals into each mailbox, \"free\"",
+"S11 Journals into each mailbox, \"free\""
+],
+"word": true
+},
+{
+"f": 800,
+"labels": [
+"S12 page turns"
+],
+"word": true
+},
+{
+"f": 872,
+"labels": [
+"S13 pencil circles titles"
+],
+"word": true
+},
+{
+"f": 898,
+"labels": [
+"S14 night bells, lamp click, tree lights",
+"S14 night bells, lamp click, tree lights",
+"S14 night bells, lamp click, tree lights"
+],
+"word": true
+},
+{
+"f": 968,
+"labels": [
+"S15 wrapping torn, kids laugh"
+],
+"word": true
+},
+{
+"f": 1014,
+"labels": [
+"S16 register ding \"It worked\", calendar "
+],
+"word": true
+},
+{
+"f": 1074,
+"labels": [
+"S17 the tower stacks, cheer",
+"S17 the tower stacks, cheer",
+"S17 the tower stacks, cheer",
+"S17 the tower stacks, cheer",
+"S17 the tower stacks, cheer",
+"S17 the tower stacks, cheer",
+"S17 the tower stacks, cheer",
+"S17 the tower stacks, cheer",
+"join whoosh"
+],
+"word": true
+},
+{
+"f": 1146,
+"labels": [
+"S18 cabin creak, kid giggle, book hidden"
+],
+"word": true
+},
+{
+"f": 1206,
+"labels": [
+"S19 the turn: low bell under the 437 dip"
+],
+"word": false
+},
+{
+"f": 1262,
+"labels": [
+"S20 foggy wind, barrier SLAMS"
+],
+"word": true
+},
+{
+"f": 1318,
+"labels": [
+"S20 foggy wind, barrier SLAMS"
+],
+"word": true
+},
+{
+"f": 1360,
+"labels": [
+"S21 rule book, stamp \"OK\""
+],
+"word": true
+},
+{
+"f": 1394,
+"labels": [
+"S21 rule book, stamp \"OK\"",
+"S21 rule book, stamp \"OK\""
+],
+"word": true
+},
+{
+"f": 1454,
+"labels": [
+"S23 press, books pour",
+"S23 press, books pour"
+],
+"word": true
+},
+{
+"f": 1536,
+"labels": [
+"S24 Journal through the slot, lands, kid",
+"S24 Journal through the slot, lands, kid",
+"S24 Journal through the slot, lands, kid"
+],
+"word": true
+},
+{
+"f": 1573,
+"labels": [
+"S25 lights switch on, bells, crowd",
+"S25 lights switch on, bells, crowd"
+],
+"word": true
+},
+{
+"f": 1626,
+"labels": [
+"S26 the book wave rumbles in, papers, ch"
+],
+"word": true
+},
+{
+"f": 1684,
+"labels": [
+"S27 payoff ding on the poster, fisherman"
+],
+"word": true
+}
+]

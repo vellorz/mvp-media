@@ -194,7 +194,7 @@ def paint_sky(w, zen=(0.13, 0.36, 0.85), hor=(0.62, 0.80, 0.96), strength=1.0, c
     L.new(ms.outputs[0], out[0].inputs["Surface"]); return True
 
 def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, sat=None):
-    sat = sat if sat is not None else (1.08 if GRADE == "std" else 1.15)
+    sat = sat if sat is not None else float(os.environ.get("RK_SAT", "1.08" if GRADE == "std" else "1.15"))   # v18: RK_SAT (G46 top chroma 32 vs Rick 18-28)
     TX = {}; done = []
     # gapkit3 lesson (Dec 6): name keywords hit costume materials (a police uniform went grey). Protect every material on any
     # object inside a character / shadow / FX collection, whatever its name.

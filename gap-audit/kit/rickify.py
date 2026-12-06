@@ -286,12 +286,12 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
         # than linear 0.022-0.036 (outline, features AND dark hair); under Standard + Medium High Contrast it renders (50,20,55).
         # Re-aim it: RK_INKRGB (sRGB, default 50,40,45 -> renders about (36,25,30), Rick's ink).
         def _lin(c): return ((c / 255.0) / 12.92) if c / 255.0 <= 0.04045 else (((c / 255.0) + 0.055) / 1.055) ** 2.4
-        old_ink = tuple(_lin(v) for v in (62, 36, 72)); new_ink = tuple(_lin(int(v)) for v in os.environ.get("RK_INKRGB", "50,40,45").split(","))
+        old_inks = [tuple(_lin(v) for v in (62, 36, 72)), tuple((v / 255.0) ** 2.2 for v in (62, 36, 72))]; new_ink = tuple((int(v) / 255.0) ** 2.2 for v in os.environ.get("RK_INKRGB", "50,40,45").split(","))   # v16: lib.lin is a plain 2.2 power (gapkit13 gate fail: 818 nodes at (0.0446,0.0135,0.0619))
         ne = 0
         for m in bpy.data.materials:
             if not m.use_nodes: continue
             for nd in m.node_tree.nodes:
-                if nd.type == "EMISSION" and all(abs(a - b) < 0.004 for a, b in zip(nd.inputs["Color"].default_value[:3], old_ink)):
+                if nd.type == "EMISSION" and any(all(abs(a - b) < 0.006 for a, b in zip(nd.inputs["Color"].default_value[:3], oi_)) for oi_ in old_inks):
                     nd.inputs["Color"].default_value = (*new_ink, 1.0); ne += 1
         done.append(("charink_ring_nodes", nr)); done.append(("charink_card_mats", nc)); done.append(("charink_emit_nodes", ne))
     if os.environ.get("RK_HEADRAMP", "0") == "1":   # v15 (G49b headshade.py): Rick heads L 96.5-97, unclipped, soft ramp ~7 L across the head

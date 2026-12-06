@@ -1,0 +1,2 @@
+video,dur,vo_minus_bed_med,vo_minus_bed_p10,vo_minus_bed_p90,bed_range_p5_p95,bed_low250,bed_sub100,bed_hi4k,bed_centroid,strong_onsets_per10s,all_onsets_per10s,tempo,vo_centroid,bed_dropout_max_s
+mix_proto_sound,59.5,20.3,12.1,28.7,10.2,0.704,0.292,0.03,2889,8.4,53.08,92,3134,0.0

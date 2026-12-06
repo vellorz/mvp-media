@@ -1,0 +1,8 @@
+# rvk4 sound prototype (research request, measurement only, Dec 6 2026)
+- SFX: music_rvk3.py + rbr/music_patch3.py unchanged except a keep filter (SFXKEEP): 31 event groups from tkrtgf gap-audit/results/sound_proto/rvk_sfx_keep.json, mapped to our group starts by label/nearest frame (324->318, 712->713, 872->868, 898->893, 1146->1142, 1454->1450, 1684->1676; keep_ours.json). Join whooshes dropped with their groups.
+- Ambience: kit/ambience.py with rvk_ambience_plan.json, summed into the bed at -10.0 dB under the bed RMS (4th stem).
+- Mix: mix_rvk4.py 19 0 (the v4b settings) -> mix_proto_sound.wav; -14.1 LUFS, LRA 3.5, TP -1.8.
+- Rule 571 probe (demucs htdemucs two-stems + audio_stats.py): VO over bed 20.3 dB (p10 12.1, p90 28.7), bed swing 10.2, low250 0.704, hi4k 0.030, strong onsets 8.4/10 s, tempo 92.
+  v4b baseline: 19.7 dB, swing 10.0, low250 0.695, hi4k 0.019, strong onsets 9.24/10 s.
+- AudioSet foley count (audiotag.py + audsum.py): 1.3 / 10 s (v4b baseline 1.0). New tags: Vehicle, Waves/surf, Ocean (ambience).
+- Delivery stems were restored (bed/sfx md5 unchanged).

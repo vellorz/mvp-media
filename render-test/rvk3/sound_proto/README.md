@@ -10,3 +10,7 @@
 ## proto v2 (Dec 6 19:55Z): v1 + Mixkit lowpass 12 kHz (MKLP=12000 in rbr/music_patch3.mk), kept groups +5 dB (SFXB=5, 8.3 LU VO cap kept), ambience -12 dB under bed
 - Rule 571 probe: VO over bed 20.0 (p10 11.8, p90 28.5), swing 10.8, low250 0.690, hi4k 0.042, strong onsets 9.91/10 s, tempo 92.
 - AudioSet foley count: 0.3 / 10 s (only "Vehicle"). Worse than v1 (1.3) and v4b (1.0).
+
+## proto v3 (Dec 6 20:05Z): v1 settings + 22 kept groups' main sound replaced by CC0 picks (cc0_picks_v3.json, label-mapped -> cc0_ours.json; one CC0 file per group, lowpass 6 kHz like Mixkit, cut 1.2 s, A6 per-group levelling unchanged), ambience -10 dB
+- Rule 571 probe: VO over bed 20.2 (p10 12.2, p90 28.5), swing 10.3, low250 0.712, hi4k 0.038, strong onsets 9.24/10 s, tempo 92. LUFS -14.1, LRA 3.6, TP -2.0.
+- AudioSet foley count: 0.8 / 10 s (Vehicle 2, Animal 1, Waves 1, Chink/clink 1). v1 1.3, v2 0.3, v4b 1.0.

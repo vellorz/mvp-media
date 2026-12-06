@@ -187,13 +187,18 @@ def rickify(sky_id="kloofendal_48d_partly_cloudy_puresky", world_strength=None, 
             k = calm_image(m, 0.45, 0.5, 0) if n.startswith("wp_") else calm_image(m, 0.0, 1.0, max(2, im_blur_px(m)))
             if k: done.append((m.name, "calm_img")); continue
         if not m.use_nodes or any(s in n for s in SKIP) or m.name in PROT: continue
-        if os.environ.get("RK_SLAB", "1") == "1" and any(k in n for k in ("cobble", "street", "lane", "pave", "square")):
+        # gapkit8 lesson (Dec 6): "street" matched Poly Haven's modular_street_seating (a bench) and turned its timber into grey slab
+        PROPS_ = ("seating", "timber", "support", "connector", "bench", "modular_")
+        if os.environ.get("RK_SLAB", "1") == "1" and any(k in n for k in ("cobble", "street", "lane", "pave", "square")) and not any(k in n for k in PROPS_):
             # gapkit3 lesson: photo cobbles doubled texture (G2); swap to the calm slab look, tinted from the old colour
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rickenv
             t = _tint_of(m); c1 = tuple(min(1, 0.55 * v) for v in t); c2 = tuple(min(1, 0.48 * v) for v in t); mo = tuple(0.5 * v for v in c2)
+            # gapkit8 lesson: on snow-lit sets the slab read near-white (detail lost); cap the base value (linear) at 0.42
+            _k = 0.42 / max(max(c1), 1e-6)
+            if _k < 1: c1, c2, mo = (tuple(v * _k for v in c) for c in (c1, c2, mo))
             sm = rickenv.slab(m.name + "_slab", 1.1, c1, c2, mo)
             m.user_remap(sm); done.append((m.name, "slab")); continue
-        if os.environ.get("RK_SLAB", "1") == "1" and any(k in n for k in ("road", "asphalt", "slush")):
+        if os.environ.get("RK_SLAB", "1") == "1" and any(k in n for k in ("road", "asphalt", "slush")) and not any(k in n for k in PROPS_):
             # gapkit4 lesson (Dec 6): photo asphalt_02 raised a road shot's texture 8.1 -> 12.0 (Rick 3.6-5.7). Roads become one
             # calm tinted surface with rare faint seams.
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rickenv

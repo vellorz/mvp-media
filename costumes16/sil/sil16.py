@@ -23,9 +23,14 @@ CLASSES = {
  'robe_ankle': dict(hem=820, prof=[(0, 1.00), (0.10, 1.18), (0.25, 1.26), (1.0, 1.48)], corner=0.20, bulge=4, wave=0),
  # Rick #14 t44.5 inventor / t26 emperor: shoulder 0.83, sash 0.91, hem ~1.05 HW (x1.27), length 2.1 HW, only the feet below the hem
  'robe_floor': dict(hem=975, prof=[(0, 1.00), (0.10, 1.18), (0.25, 1.26), (0.70, 1.42), (1.0, 1.62)], corner=0.12, bulge=2, wave=0),
- # Rick #10 t56 wife (maroon) / t20 orange woman / t25 yellow woman: fitted bodice shoulder 0.76, waist 0.80 HW at ~40 %, then an A-line
- # skirt to the floor, hem 1.06 HW (x1.39 shoulder), length 2.4 HW, legs hidden, flat hem touching the floor
- 'dress_long': dict(hem=1012, prof=[(0, 1.00), (0.10, 1.12), (0.22, 1.18), (0.32, 1.16), (0.40, 1.20), (1.0, 1.76)], corner=0.07, bulge=0, wave=0,
+ # v3 (Dec 7 21:30Z, C16 dress fork). MEASURED on Rick #10 t56/t58 wife (front) and t43 (3/4), #10 t25 yellow woman. Rick's long dress is a
+ # CAPSULE BODICE over a near-straight skirt, not an A-line:
+ #  - bodice 0.79-0.86 HW wide, band at 0.31-0.33 of neck->hem, rounded bodice bottom (inked across the skirt) at ~0.40;
+ #  - skirt starts just inside the bodice (~0.96 of its width) and reaches only x1.03-1.14 of the bodice at the hem (0.85-0.95 HW);
+ #  - neck->hem 2.2 HW, flat hem on the floor, legs hidden.
+ # v1/v2 flared 1.20 -> 1.76 w0 (hem x1.47 of the bodice). 'bodice' builds the notch from a corner arc and _dress_body inks the arc.
+ 'dress_long': dict(hem=1012, prof=None, corner=0.07, bulge=0, wave=0,
+                    bodice=dict(t=0.27, hw=1.15, r=0.70, skirt0=1.00, hem=1.22),
                     # v2 (Dec 7 C16 F-pat): Rick #10 t56 waist seam at 0.33 of the dress (collar->hem); traced v .32 drew the band at .335 of neck->hem (Rick .31)
                     # (cast maps v -> .07 + .93 v of the card), so detail/finish v is remapped piecewise: .32 -> .30, 0 and 1 fixed
                     vmap=[(0, 0), (0.32, 0.30), (1, 1)]),
@@ -41,9 +46,26 @@ CLASSES = {
 }
 _CUR = [None]
 
+def _bodice_geom(y0, w0, R_, spec, hem=None):
+    """dress_long: capsule bodice (corner arc) over a straight skirt. Returns (prof, arc points right side, y of the bodice bottom)."""
+    y1 = hem or spec['hem']; ys0 = y0 + R_; L = y1 - ys0; B = spec['bodice']
+    yb = ys0 + B['t'] * L; hb = B['hw'] * w0; r = B['r'] * w0; ws0 = B['skirt0'] * w0
+    base = [(0, 1.00), (0.06, 1.035), (0.12, 1.07), (0.2, 1.11), (min(B['t'] - 0.02, 0.26), B['hw'] - 0.01), (B['t'], B['hw'])]
+    arc = []
+    for i in range(1, 25):                                         # bodice corner, from the side down to the bottom
+        a = math.radians(i * 90 / 24); x = hb - r + r * math.cos(a); y = yb + r * math.sin(a); arc.append((x, y))
+    prof = list(base)
+    for x, y in arc:
+        if x < ws0: break
+        prof.append(((y - ys0) / L, x / w0))
+    tj = prof[-1][0] + 0.004
+    prof.append((tj, ws0 / w0)); prof.append((1.0, B['hem']))
+    return prof, arc, yb + r
+
 def _outline(y0, w0, R_, spec, hem=None):
     """closed outline (cast space, centre x=400): capsule shoulder cap, then the class profile down to the hem"""
-    y1 = hem or spec['hem']; prof = spec['prof']; ts = [p[0] for p in prof]; ws = [p[1] for p in prof]
+    y1 = hem or spec['hem']; prof = spec['prof'] if not spec.get('bodice') else _bodice_geom(y0, w0, R_, spec, hem)[0]
+    ts = [p[0] for p in prof]; ws = [p[1] for p in prof]
     ys0 = y0 + R_                                   # sides start where the shoulder arc ends (as in the capsule)
     def hw(y):
         t = min(1, max(0, (y - ys0) / (y1 - ys0))); return w0 * float(np.interp(t, ts, ws))
@@ -51,7 +73,7 @@ def _outline(y0, w0, R_, spec, hem=None):
     # shoulder cap (same arcs as cast._sil)
     for i in range(0, 13):
         a = math.radians(270 + i * 7.5); right.append((400 + w0 - R_ + R_ * math.cos(a), y0 + R_ + R_ * math.sin(a)))
-    n = 40
+    n = 160 if spec.get('bodice') else 40
     for i in range(1, n + 1):
         y = ys0 + (y1 - rc - ys0) * i / n; right.append((400 + hw(y) * (1 if i else 1), y))
     for i in range(1, 9):                           # hem corner
@@ -118,6 +140,21 @@ def _cape_body(cast, orig_body):
         return big.resize(im.size, Image.LANCZOS)
     return body
 
+def _dress_body(cast, orig_body):
+    """dress_long: ink the rounded bodice bottom across the skirt (Rick #10 wife) so it reads as a capsule bodice over a skirt."""
+    def body(name, *a, **k):
+        im = orig_body(name, *a, **k); c = cast.C[name]
+        if c.get('sil') != 'dress_long': return im
+        kind = c.get('body', 'tall'); pts, y0, w0, w1, y1 = cast._sil(kind)
+        R_ = int(w0 * 0.85); spec = CLASSES['dress_long']; prof, arc, ybot = _bodice_geom(y0, w0, R_, spec, c.get('sil_hem'))
+        S = cast.SS; W, H = im.size[0] * S, im.size[1] * S
+        if im.size[0] != 800: return im                              # only the front card geometry (turned cards keep the outline only)
+        big = im.resize((W, H), Image.LANCZOS); d = ImageDraw.Draw(big)
+        line = [(400 - x, y) for x, y in arc] + [(400 + x, y) for x, y in reversed(arc)]   # left corner down, flat bottom, right corner up
+        d.line([(x * S, y * S) for x, y in line], fill=cast.K, width=int(cast.BOUT * S * 0.75), joint='curve')
+        return big.resize(im.size, Image.LANCZOS)
+    return body
+
 def _vmap_pts(of, vm):
     import copy
     ts = [a for a, b in vm]; vs = [b for a, b in vm]; f = lambda v: float(np.interp(v, ts, vs)) if 0 <= v <= 1 else v
@@ -156,7 +193,7 @@ def apply(cast):
     cast._sil = make_sil(cast._sil)
     for fn in ('body', 'split_body', 'run_legs', 'turned_legs', 'walk_legs', 'walk2_legs', 'turn_top', 'bodysit'):
         if hasattr(cast, fn): setattr(cast, fn, _wrap(getattr(cast, fn)))
-    cast.body = _wrap(_cape_body(cast, cast.body))
+    cast.body = _wrap(_dress_body(cast, _cape_body(cast, cast.body)))
     _vmap_outfits(cast)
     cast._sil16 = True
     return cast

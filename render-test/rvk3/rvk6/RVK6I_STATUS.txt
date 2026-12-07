@@ -1,1 +1,2 @@
 rvk6i: rvk6q sha 870123a4 (HAT70=1 VERB609=1 RULE608=1 FACES573=1); armcheck 0, stretch 0, BACKHEAD PASS, root_high S04 5 S15 7 S26 4; boater w1.25HW cy0.40; far arm 0.10 m behind torso
+rvk6r: rvk6q + hatdrag71 post-pass, sha 7e929c81. 14 hats: head-tilt drag (omega 1.2 zeta 0.8), vertical slip clamp 0.05 HW, walk dip 8 deg toward the walk (S01_w1, S11_postman, S25_w4). Sheet st6r frames 20,716,724,262.

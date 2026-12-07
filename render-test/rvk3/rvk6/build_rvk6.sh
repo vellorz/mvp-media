@@ -7,6 +7,7 @@ $B blend/rvk6e.blend -P r3/pack4.py -- /root/cc/blend/rvk6p.blend 2>&1 | grep -i
 $B blend/rvk6p.blend -P src/tools/hide16.py -- /root/cc/blend/rvk6pq.blend 2>&1 | grep -iE "ok|hid|rror" | tail -2
 $B blend/rvk6pq.blend -P src/tools/campatch4c.py -- /root/cc/blend/rvk6q.blend 2>&1 | grep -E "MOVED|CAMPATCH4C|FLOOD|rror"
 ls -la blend/rvk6q.blend && sha256sum blend/rvk6q.blend
+[ "${HATDRAG:-1}" = 1 ] && $B blend/rvk6q.blend -P src/rbr/hatdrag71.py -- /root/cc/blend/rvk6r.blend 2>&1 | grep -E "HATDRAG|rror"   # G70 hat v2 post-pass (drag + walk dip); probes/stills use rvk6r
 timeout 3600 blender -b blend/rvk6q.blend -P src/tools/probe4.py -- blend/probe4_rvk6q.json 8 2>&1 | grep PROBE4 | cut -c1-170 | tail -25
 timeout 3000 blender -b blend/rvk6q.blend -P src/gapkit/probe4_handlow.py -- /root/cc/blend/handlow_rvk6q.json 8 2>&1 | grep PROBE4 | cut -c1-200 | tail -5
 timeout 1800 blender -b blend/rvk6q.blend -P src/gapkit/backhead.py 2>&1 | grep -E "BACKHEAD"

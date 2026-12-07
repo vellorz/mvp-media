@@ -2,7 +2,7 @@
 Facts a builder knows from the shot plan (Rick's choices inferred from G93+G100, 12 cases, IN-SAMPLE).
 f = dict(verb, obj_phrase=[words], held=bool (prop already in hand at the cut), on_screen=bool (object visible at the cut),
          mass=bool (stream/plural mass: bills, sparks, water), self_body=bool (object is the actor's own body part/detail),
-         cut_gap=frames from shot start to the anchor word, receiver=bool, stress=sentence stress word)
+         cut_gap=frames from shot start to the anchor word, receiver=bool, stress=sentence stress word, tool_in_use=bool: a held tool acts on the object)
 G102: the facts matter more than the table; cut_gap and on_screen (incl. the RECEIVER) must come from the shot plan.
 Returns (cls, anchor_word, why)."""
 SEND = {'throw', 'toss', 'flick', 'fling', 'chuck', 'hurl'}
@@ -17,6 +17,7 @@ def first_content(words):
     return words[-1]
 def pick(f):
     v = f['verb'].lower(); ph = f['obj_phrase']; noun = ph[-1]
+    if f.get('tool_in_use'): return 'point', first_content(ph), 'held tool used on the object (pen circles, brush, stamp in hand): lands -3 f before the first content word (G111 S12)'
     if f.get('mass'): return 'shed', noun, 'continuous stream from the cut through the phrase (G100 O9)'
     if not f.get('on_screen', True): return 'reveal', noun, 'camera brings the object in ~1 f before its noun (G100 O11)'
     if f.get('self_body'): return 'present', noun, 'camera push-in presents it; hand stays put (G93 O2)'

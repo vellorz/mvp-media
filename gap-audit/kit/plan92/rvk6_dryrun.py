@@ -9,7 +9,7 @@ A = [  # shot, verb word in VO, facts for classpick (from VERB_TABLE_RVK + shot 
  ('S06', 'held', dict(verb='hold', obj_phrase=['a', 'stack', 'of', 'books,'], on_screen=True, held=True)),
  ('S10', 'came', dict(verb='came', obj_phrase=['the', 'Journal'], on_screen=False)),
  ('S11', 'went', dict(verb='toss', obj_phrase=['every', 'home'], on_screen=True, held=True)),
- ('S12', 'picked', dict(verb='point', obj_phrase=['books'], on_screen=True, held=True)),
+ ('S12', 'picked', dict(verb='point', obj_phrase=['books'], on_screen=True, held=True, tool_in_use=True)),
  ('S15', 'tore', dict(verb='tear', obj_phrase=['the', 'wrap'], on_screen=True, mass=True)),
  ('S15', 'found', dict(verb='take', obj_phrase=['books.'], on_screen=True)),
  ('S17', 'got', dict(verb='hold', obj_phrase=['one.'], on_screen=True, held=True)),

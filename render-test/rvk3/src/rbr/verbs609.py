@@ -136,3 +136,17 @@ else:
             print('VERB609_BENCH', inst, round(top, 3))
         print('VERB609', inst, 'side', sd, 'keys', len(keys), 'window', a, b)
     print('VERB609_APPLIED', _nk)
+    # G70 (gap thread 09:27Z, owner 08:49Z): on a 3/4 or side walker the FAR arm lives behind the torso card (+0.06 m local y), so only
+    # the forearm and hand show when it swings past the body (kit walk66/seq_walk.py FAR)
+    VP_FAR = 0.10   # rvk6h probe: +0.06 left the far hand 1 cm in front of the torso card (our hands sit 5 cm in front by default)
+    _nf = 0
+    for ch in ALL:
+        if not ch.get('walk3q'): continue
+        sx_ = -ch.get('near', 1); A_ = ch['A'][sx_]
+        for pv_ in [A_['piv']] + [A_[k_] for k_ in ('h3', 'b3', 'b3b') if A_.get(k_) is not None]:   # root AND hand/bend empties (bake keys he.location.y as is)
+            fcy_ = [fc for fc in _fcs(pv_, 'location') if fc.array_index == 1]
+            if fcy_:
+                for kp_ in fcy_[0].keyframe_points: kp_.co.y += VP_FAR; kp_.handle_left.y += VP_FAR; kp_.handle_right.y += VP_FAR
+            pv_.location.y += VP_FAR
+        _nf += 1
+    print('G70_FARARM', _nf)

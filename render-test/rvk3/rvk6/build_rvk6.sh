@@ -1,5 +1,5 @@
 cd /root/cc
-VERB609=1 RULE608=1 FACES573=1 OUTBLEND=/root/cc/blend/rvk6f.blend timeout 5400 blender -b -P src/scene_rvk4.py > /root/cc/l607/build_v6f.log 2>&1
+HAT70=1 VERB609=1 RULE608=1 FACES573=1 OUTBLEND=/root/cc/blend/rvk6f.blend timeout 5400 blender -b -P src/scene_rvk4.py > /root/cc/l607/build_v6f.log 2>&1
 grep -iE "error|Traceback|ARMCHECK|saved|VERB609" /root/cc/l607/build_v6f.log | tail -8
 B="timeout 1800 blender -b"
 $B blend/rvk6f.blend -P src/tools/campatch4.py -- /root/cc/blend/rvk6e.blend 2>&1 | grep -E "CAMPATCH_OK|rror"

@@ -271,6 +271,7 @@ for c_, f_, k_, sd_, fc_ in COMBOS:
     except Exception as e: print('COMBO_FAIL', c_['inst'], k_, e)
 print('COMBOS', len(COMBOS) + len(WALKS), len(set([k for _, _, k, _, _ in COMBOS] + [w_[2] for w_ in WALKS])))
 if os.environ.get('VERB609') == '1': VPHASE = 'apply'; exec(open('/root/cc/src/rbr/verbs609.py').read())
+if os.environ.get('HAT70') == '1': exec(open('/root/cc/src/rbr/hats70.py').read())   # G70 Rick hat cards on hp
 sc['air'] = json.dumps(sorted(L.AIR))
 if not os.environ.get('FACES573'): exec(open('/root/cc/src/rb8/churn8.py').read())
 else:   # rule 577 retires 502's sibling flicks; rule 574: expression swaps 1/3 under a blink, 1/3 through a 1-2 f in-between, 1/3 pop

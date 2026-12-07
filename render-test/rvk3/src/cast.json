@@ -212,7 +212,8 @@
   "hat_tilt": 8,
   "rim": "amber",
   "rick": "railman",
-  "rick_src": "#03"
+  "rick_src": "#03",
+  "hatcard": "flatcap"
  },
  "singerW": {
   "library": [
@@ -501,7 +502,8 @@
   "hat_tilt": 9,
   "rim": "amber",
   "rick": "boater",
-  "rick_src": "#05"
+  "rick_src": "#05",
+  "hatcard": "porkpie"
  },
  "archivist": {
   "library": [
@@ -836,7 +838,8 @@
   "hat_tilt": 6,
   "rvk_extra": true,
   "rick": "police",
-  "rick_src": "#13"
+  "rick_src": "#13",
+  "hatcard": "police"
  },
  "grandma": {
   "library": "all",
@@ -945,7 +948,8 @@
   "hat_tilt": -8,
   "rvk_extra": true,
   "rick": "bandana",
-  "rick_src": "#15"
+  "rick_src": "#15",
+  "hatcard": "bandana"
  },
  "girl": {
   "library": "all",

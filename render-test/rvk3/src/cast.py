@@ -301,7 +301,7 @@ def head(name,fk):
     RC_=X.rick_char(c)
     if RC_ is not None:   # Dec 5 owner 21:09Z: Rick's own hat/hair/facial hair, traced from his frame (rick_char_traces.json)
         out=Image.new('RGBA',(1024,PT+1024+PB),(0,0,0,0)); out.alpha_composite(im,(0,PT)); od=ImageDraw.Draw(out)
-        for L_ in ('fh','top'):
+        for L_ in (('fh',) if c.get('hatcard') else ('fh','top')):   # G70 hat cards (gap thread 11:18Z): a kind with a hatcard draws no traced headwear
             for p_ in RC_.get(L_,[]): od.polygon([(q[0]+(TD if L_=='fh' else TD//2),q[1]+PT) for q in p_['pts']],fill=K if p_['fill']=='K' else tuple(p_['fill'])+(255,))
         _OF=X.rick_outfit(c); _G=(_OF or {}).get('glasses')
         _fhm=(_OF or {}).get('fh',[])
@@ -310,7 +310,7 @@ def head(name,fk):
             _fb=max(q[1] for p__ in _fhm for q in p__['poly']); _dy=min(0,(_mt+FEATDY-28-_fb)) if _mt is not None else 0
             for p_ in _fhm:
                 P_=[(q[0]+TD,q[1]+_dy+PT) for q in (X._cr(p_['poly'],6) if p_.get('smooth',True) else p_['poly'])]; od.polygon(P_,fill=tuple(p_['fill'])+(255,)); od.line(P_+P_[:1],fill=K,width=p_.get('ink',10),joint='curve')
-        for p_ in (_OF or {}).get('top',[]):   # hand-traced hat/hair pieces (our 1024 head space) where the auto trace fails
+        for p_ in ([] if c.get('hatcard') else (_OF or {}).get('top',[])):   # hand-traced hat/hair pieces (our 1024 head space) where the auto trace fails
             P_=[(q[0]+TD//2,q[1]+PT) for q in (X._cr(p_['poly'],6) if p_.get('smooth') else p_['poly'])]; od.polygon(P_,fill=tuple(p_['fill'])+(255,))
             if p_.get('ink',12): od.line(P_+P_[:1],fill=K,width=p_.get('ink',12),joint='curve')
         if _G:   # Rick's glasses, hand-traced on the grid (ring centres/radii, or lens polygons for cat-eye frames, in our 1024 head space)

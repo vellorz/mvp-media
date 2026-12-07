@@ -26,6 +26,15 @@ import os, math
 
 U_ACTIVE, DZ_ACTIVE = 0.64, 0.0      # |x| / shx of the active root, measured from the centre toward the FACING side
 U_HIGH, DZ_HIGH = 0.90, 0.05
+# IDLE 3/4 (C16 fork, Dec 7 ~22:00Z; views/C16_VIEWS.md 'Idle 3/4 arms', sheet views/c16_idle_arms_v1.jpg). Rick, 15 idle/talking 3/4
+# figures with no gesture, 9 videos (by eye): both arms visible 5/15 (thin lines ON the torso outline, hanging straight, hands at the
+# hem), one arm only 3/15, none 6/15, back arm akimbo 1/15 -> the FAR arm is hidden in 9/15 (60 %); a visible arm hugs the outline
+# (root on the edge ~.10-.20 HW under the chin, hang 0-5 deg, hand at the hem / hip). Ours (lib T010): both arms at the shoulder
+# edges, always visible. arm16 idle mode: far arm hidden on idle 3/4 (unless its hand is raised); near arm unchanged (edge, hanging).
+IDLE_HIDE_FAR = True
+# 'round' bodies: lib GEO round shoulder x .179 put the pivot ~0.05 HW (20 px of 800) outside the torso outline (organbuilder outline
+# 241..558 at the pivot row vs pivots 221/579); .158 puts the arm stroke centre on the outline like tall/short/kid (within 8 px).
+ROUND_SHX = 0.158
 
 
 def root3q(L, ch, sx, hx, hz):
@@ -41,6 +50,8 @@ def apply(L, force=False):
     if not (force or os.environ.get('ARM16') == '1'): return False
     if getattr(L, '_arm16', False): return True
     L._arm16 = True
+    if 'round' in getattr(L, 'GEO', {}):
+        t, _, z = L.GEO['round']; L.GEO['round'] = (t, ROUND_SHX, z)
     old_u = L._u_for_hand
     def _u_for_hand(ch, hx, hz, sx=1):
         if ch.get('view') in ('3q', 'side'):
@@ -66,9 +77,13 @@ def apply(L, force=False):
 
 
 def far_hidden_ranges(ch):
-    """frames where the near arm is active and the far hand is not raised -> far arm hidden"""
-    ev = ch.get('arm16'); a_, b_ = ch['rng']
-    if not ev or not ev.get('near'): return []
+    """frames where the near arm is active (or the character stands idle on a 3/4 card) and the far hand is not raised -> far arm
+    hidden"""
+    ev = ch.get('arm16') or {}; a_, b_ = ch['rng']
+    idle3q = IDLE_HIDE_FAR and ch.get('view') == '3q' and ch.get('idle')
+    if idle3q:
+        ev = dict(ev); ev['near'] = [(a_, True)]          # idle 3/4: treat as 'near active' for the whole range (far raised still shows)
+    if not ev.get('near'): return []
     def state(lst, g, default):
         s = default
         for f, v in sorted(lst):

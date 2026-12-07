@@ -178,9 +178,9 @@ def apply(cast, force=False):
         EN = eye_frame(cast, c, nb if cast.TRACES.get('deadpan') is not None else fk)
         EX = eye_frame(cast, c, fk)
         # spacing + level from the neutral face; the pair as a whole follows where this expression's eyes sit (mean x, mean y),
-        # clamped to 0.06 HW from neutral so a lop-sided trace (whistle squint) can't drag the frame off the face
+        # clamped to 0.13 HW sideways (G152: a side look slides the whole face group 0.09-0.125 W, so the glasses go with it) so a lop-sided trace (whistle squint) can't drag the frame off the face
         HW_ = cast.RHW; mxn = (EN[0][0] + EN[1][0]) / 2; myn = (EN[0][1] + EN[1][1]) / 2
-        dx_ = max(-0.06 * HW_, min(0.06 * HW_, (EX[0][0] + EX[1][0]) / 2 - mxn)); dy_ = max(-0.04 * HW_, min(0.06 * HW_, (EX[0][1] + EX[1][1]) / 2 - myn))
+        dx_ = max(-0.13 * HW_, min(0.13 * HW_, (EX[0][0] + EX[1][0]) / 2 - mxn)); dy_ = max(-0.04 * HW_, min(0.06 * HW_, (EX[0][1] + EX[1][1]) / 2 - myn))
         E = [(EN[0][0] + dx_, myn + dy_, EN[0][2]), (EN[1][0] + dx_, myn + dy_, EN[1][2])]
         im = im.copy(); im.alpha_composite(draw_glasses(im.size, E, spec, cast.RHW, TD, PT, tilt, egg_half=cast.RHW / 2))
         return im

@@ -1,0 +1,58 @@
+{
+ "sunglasses": {
+  "w_D": 0.98,
+  "h_D": 0.275,
+  "cx_D": 0.0,
+  "cy_D": 0.02,
+  "anchor": "head"
+ },
+ "shades_on_hat": {
+  "w_D": 0.98,
+  "h_D": 0.275,
+  "cx_D": 0.0,
+  "cy_D": 0.44,
+  "anchor": "head"
+ },
+ "shades_on_hair": {
+  "w_D": 0.98,
+  "h_D": 0.275,
+  "cx_D": 0.0,
+  "cy_D": 0.4,
+  "anchor": "head"
+ },
+ "straw": {
+  "w_D": 0.42,
+  "h_D": 0.27,
+  "cx_D": 0.24,
+  "cy_D": -0.13,
+  "anchor": "head"
+ },
+ "toothpick": {
+  "w_D": 0.285,
+  "h_D": 0.14,
+  "cx_D": 0.18,
+  "cy_D": -0.18,
+  "anchor": "head"
+ },
+ "headset": {
+  "w_D": 1.2225,
+  "h_D": 0.9525,
+  "cx_D": 0.0713,
+  "cy_D": 0.1363,
+  "anchor": "head"
+ },
+ "glasses_chain": {
+  "w_D": 0.68,
+  "h_D": 0.5875,
+  "cx_D": 0.0,
+  "cy_D": -0.1538,
+  "anchor": "head"
+ },
+ "monocle": {
+  "w_D": 0.34,
+  "h_D": 0.75,
+  "cx_D": 0.21,
+  "cy_D": -0.205,
+  "anchor": "head"
+ }
+}

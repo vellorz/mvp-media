@@ -1,0 +1,177 @@
+"""C16 glasses kit (costume thread, Dec 7 2026). GLASSES16=1.  apply(cast) wraps cast.head().
+
+Why: today glasses are drawn at FIXED head positions (cast.eyes(glasses=) rings, or rick_outfits 'glasses' rings/polys), so they do not
+follow the expression's eyes (whistle, side_eye, surprise put the eyes outside or on the frame; G51), a character with c['glasses']
+loses its traced Rick face entirely (head(): `_tr=None if c.get('glasses')`), frames are ~0.015 HW (Rick 0.018-0.029), and the 3/4
+face slide never moves them.
+
+Rick (C16_GLASSES.md, 9 faces in #06 #12 #13 #23 + G152 n=51):
+  * lens centred ON each eye (lid line crosses the upper third, dot inside), brows ABOVE the frame (never hidden), lenses CLEAR
+    (inside = face colour within 1-3 L), no glint on clear lenses.
+  * round: d 0.21-0.23 HW, stroke 0.018-0.02, bridge a thinner straight bar in the upper third; dark grey / brown / black.
+  * rect: 0.26 x 0.20 HW, corner r 0.04, stroke 0.024, grey (105,98,100).
+  * cat-eye: 0.275 x 0.19 HW, straight top rising to an upswept outer wing, round bottom, stroke 0.029, dark red-brown (85,45,50),
+    lenses almost touching (bridge ~0.02).
+  * 3/4 or side look: the pair slides with the face group, and a TEMPLE ARM runs from the far lens' outer edge back to the head outline,
+    rising ~12 deg (#13 49.5). Head roll (tiltL/R) rolls them with the head.
+  * half (browline) and sun are INFERRED (no clear Rick frame): half = thick top bar + thin lower rim; sun = dark filled lens with
+    one diagonal glint.
+Spec per character: c['glasses16'] = {'type': round|rect|cat|half|sun, 'col': [r,g,b]} (optional); else derived from c['glasses']
+(colour, type round) or the rick_outfits glasses (polys -> cat, shape rect -> rect, else round)."""
+import math, os
+from PIL import Image, ImageDraw
+
+INK = (38, 22, 30)
+TYPES = {   # w, h (HW), stroke (HW), bridge stroke factor, default colour
+    'round': dict(w=0.225, h=0.225, s=0.020, bs=0.7, col=(52, 44, 48)),
+    'rect':  dict(w=0.26, h=0.20, s=0.024, bs=1.0, col=(105, 98, 100), r=0.04),
+    'cat':   dict(w=0.275, h=0.19, s=0.029, bs=1.0, col=(85, 45, 50)),
+    'half':  dict(w=0.25, h=0.18, s=0.016, bs=1.0, col=(52, 40, 40)),
+    'sun':   dict(w=0.26, h=0.19, s=0.024, bs=1.0, col=(30, 26, 32)),
+}
+SS = 3   # supersampling for clean strokes
+
+
+def spec_of(cast, c):
+    g = c.get('glasses16')
+    if g: return dict(type=g.get('type', 'round'), col=tuple(g['col']) if g.get('col') else None)
+    if c.get('glasses'): return dict(type='round', col=tuple(c['glasses'][:3]))
+    of = cast.X.rick_outfit(c)
+    G = (of or {}).get('glasses')
+    if G:
+        t = 'cat' if G.get('polys') else ('rect' if G.get('shape') == 'rect' else 'round')
+        return dict(type=t, col=tuple(G['col'][:3]) if G.get('col') else None)
+    return None
+
+
+def _trace(cast, c, fk):
+    tb = fk.split('@')[0]
+    if c.get('no_trace'): return None
+    tr = cast.TRACES.get(tb)
+    if tr is not None and '@' in fk and fk.split('@')[1] in ('L2', 'L3', 'R2', 'R3') and cast.TRACES.get(tb + '_3q'):
+        tr = cast._mirror_trace(cast.TRACES[tb + '_3q'], fk.split('@')[1][:1])
+    return tr
+
+
+def eye_frame(cast, c, fk):
+    """eye centres (x, y) in the 1024 face space BEFORE the turn slide TD, plus the eye heights. From the traced face (same trace head()
+    draws), else the drawn-eye defaults. Lid eyes split into a lid stroke + dot: the dot is the 'roundish' shape _classify picks, and
+    the lid sits on its top, so the lens centre = the eye shape's centre, nudged up 0.02 HW (Rick: lid line in the upper third)."""
+    tr = _trace(cast, c, fk)
+    E = []
+    if tr is not None:
+        eyes, ey, _ = cast._classify(tr)
+        E = [(e[1], e[2], e[4]) for e in eyes]
+        if len(E) < 2:   # closed / arc eyes are flat, so _classify can miss them: take the two widest shapes on the eye line
+            P = [cast._pinfo(p) for p in tr['polys']]
+            cand = sorted([p for p in P if 430 < p[1] < 680 and p[2] > 40], key=lambda p: -p[2] * max(p[3], 6))
+            pair = []
+            for p in cand:
+                if all(abs(p[0] - q[0]) > 120 for q in pair): pair.append(p)
+                if len(pair) == 2: break
+            if len(pair) == 2: E = [(p[0], p[1], max(p[3], 30)) for p in pair]
+    if len(E) < 2:
+        y = 520 + cast.FEATDY; E = [(cast.CX - 108, y, 120), (cast.CX + 108, y, 120)]
+    E = sorted(E, key=lambda e: e[0])[:2]
+    return E
+
+
+def _lens_poly(t, cx, cy, w, h, side):
+    """outline points of one lens (side -1 = viewer-left lens, +1 = right)"""
+    pts = []
+    if t in ('round',):
+        for k in range(64):
+            a = 2 * math.pi * k / 64; pts.append((cx + w / 2 * math.cos(a), cy + h / 2 * math.sin(a)))
+    elif t == 'cat':   # straight top rising outward to a wing, rounded bottom
+        o = side   # outer direction
+        top_in = (cx - o * w * 0.46, cy - h * 0.30); top_out = (cx + o * w * 0.60, cy - h * 0.78)
+        pts.append(top_in); pts.append(top_out)
+        pts.append((cx + o * w * 0.52, cy - h * 0.10))
+        for k in range(0, 33):
+            a = math.pi * k / 32   # bottom half-ellipse from the outer side to the inner side
+            x = cx + o * (w / 2) * math.cos(a) * 0.98; y = cy + (h * 0.55) * math.sin(a) - h * 0.02
+            pts.append((x, y))
+        pts.append((cx - o * w * 0.50, cy - h * 0.12))
+    else:   # rect / half / sun: rounded rectangle, sun slightly rounder at the bottom
+        r = min(w, h) * (0.22 if t == 'rect' else 0.30 if t == 'half' else 0.38)
+        x0, y0, x1, y1 = cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
+        for (qx, qy, a0) in ((x1 - r, y0 + r, -90), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90), (x0 + r, y0 + r, 180)):
+            for k in range(9):
+                a = math.radians(a0 + 90 * k / 8); pts.append((qx + r * math.cos(a), qy + r * math.sin(a)))
+    return pts
+
+
+def draw_glasses(size, E, spec, HW, TD, PT, tilt=0, egg_half=None):
+    """RGBA layer (size) with the glasses for eye centres E (face space), slide TD, top pad PT."""
+    T = TYPES[spec['type']]; col = tuple(spec.get('col') or T['col'])
+    if spec['type'] == 'sun' and spec.get('col') is None: col = T['col']
+    W_, H_ = size
+    L = Image.new('RGBA', (W_ * SS, H_ * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    s = max(2, int(round(T['s'] * HW * SS)))
+    w, h = T['w'] * HW, T['h'] * HW
+    (xl, yl, hl), (xr, yr, hr) = E
+    # the pair is RIGID (one object): both lenses on one line through the eyes' mean height, rolled at most 6 deg (a squint or wink
+    # must not break the frame; Rick's glasses only roll with the whole head)
+    ym = (yl + yr) / 2; ang = max(-6.0, min(6.0, math.degrees(math.atan2(yr - yl, max(xr - xl, 1)))))
+    half = (xr - xl) / 2 * math.tan(math.radians(ang)); yl, yr = ym - half, ym + half
+    if xr - xl < 0.27 * HW:   # a wink / squint trace reads the eyes too close: keep Rick's lens spacing (centres +-0.13..0.165 HW)
+        xm = (xl + xr) / 2; xl, xr = xm - 0.135 * HW, xm + 0.135 * HW
+    gap = xr - xl
+    if gap < w + 0.02 * HW: w = max(0.16 * HW, gap - 0.02 * HW)   # narrow-set eyes: lenses shrink, never overlap
+    if spec['type'] == 'round': h = w
+    C = []
+    for (x, y, eh), side in (((xl, yl, hl), -1), ((xr, yr, hr), 1)):
+        cx = (x + TD) * SS; cy = (y - 0.02 * HW + PT) * SS
+        C.append((cx, cy))
+        P = _lens_poly(spec['type'], cx, cy, w * SS, h * SS, side)
+        if spec['type'] == 'sun':
+            d.polygon(P, fill=col + (240,))
+            gx, gy = cx - w * SS * 0.18, cy - h * SS * 0.12   # one diagonal glint, upper-left (light from screen-left, rule 670)
+            d.line([(gx - w * SS * 0.10, gy + h * SS * 0.10), (gx + w * SS * 0.06, gy - h * SS * 0.08)], fill=(235, 240, 245, 230), width=max(2, int(0.022 * HW * SS)))
+        else:
+            d.polygon(P, fill=(120, 120, 130, 10))   # clear lens, a 1-3 L tint at most (Rick #06/#12)
+        if spec['type'] == 'half':   # browline: thick top bar + thin lower rim
+            top = [p for p in P if p[1] <= cy - h * SS * 0.18]
+            d.line(P + P[:1], fill=col + (255,), width=s, joint='curve')
+            d.line(sorted(top, key=lambda p: p[0]), fill=col + (255,), width=int(s * 2.4), joint='curve')
+        else:
+            d.line(P + P[:1], fill=col + (255,), width=s, joint='curve')
+    # bridge: straight bar in the upper third (round: thinner)
+    (cl, yl_), (cr, yr_) = C
+    by = lambda cy: cy - h * SS * (0.28 if spec['type'] != 'cat' else 0.18)
+    bl = (cl + w * SS / 2 * (0.92 if spec['type'] == 'round' else 1.0), by(yl_)); br = (cr - w * SS / 2 * (0.92 if spec['type'] == 'round' else 1.0), by(yr_))
+    if br[0] > bl[0]: d.line([bl, br], fill=col + (255,), width=max(2, int(s * T['bs'])))
+    # temple arm on a turned face: from the FAR lens' outer edge back to the head outline, rising ~12 deg (Rick #13 49.5)
+    if abs(TD) >= 0.075 * HW and egg_half:   # from the L2/R2 turn on (TD 81 px); slight turns (L1/R1, base turn) show no arm, as Rick's fronts
+        far = 1 if TD < 0 else -1   # face slid left -> far side is the right
+        cx, cy = C[1] if far > 0 else C[0]
+        x0 = cx + far * w * SS / 2; edge = (512 + far * egg_half * 0.97) * SS
+        if (edge - x0) * far > 0.04 * HW * SS:
+            dy = -abs(edge - x0) * math.tan(math.radians(12))
+            d.line([(x0, cy - h * SS * 0.18), (edge, cy - h * SS * 0.18 + dy)], fill=col + (255,), width=s)
+    L = L.resize((W_, H_), Image.LANCZOS)
+    if tilt: L = L.rotate(tilt, resample=Image.BICUBIC, center=(512, PT + 540))
+    return L
+
+
+def apply(cast, force=False):
+    if getattr(cast, '_GLASSES16', False): return
+    if not force and os.environ.get('GLASSES16') != '1': return
+    orig = cast.head
+    X = cast.X
+
+    def head(name, fk):
+        c = cast.C[name]; spec = spec_of(cast, c)
+        if not spec: return orig(name, fk)
+        saved = c.pop('glasses', None); of = X.rick_outfit(c); og = of.pop('glasses', None) if of else None
+        try: im = orig(name, fk)   # with the glasses keys removed: the traced Rick face is used and no fixed rings are drawn
+        finally:
+            if saved is not None: c['glasses'] = saved
+            if og is not None: of['glasses'] = og
+        ex = c['faces'][fk][3] if len(c['faces'][fk]) > 3 else ''
+        TD = X.turn_dx(c, ex); PT, PB = X.pads(c); tilt = X.head_tilt(c, ex)
+        if im.size[1] == 1024: PT = 0
+        E = eye_frame(cast, c, fk)
+        im = im.copy(); im.alpha_composite(draw_glasses(im.size, E, spec, cast.RHW, TD, PT, tilt, egg_half=cast.RHW / 2))
+        return im
+    cast.head = head; cast._GLASSES16 = True; cast._head_pre_glasses16 = orig

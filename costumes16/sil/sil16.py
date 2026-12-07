@@ -101,10 +101,10 @@ def make_sil(orig):
         cls = c.get('sil', 'capsule_r' if _o.environ.get('SIL16CAP') == '1' else 'capsule')
         if cls not in CLASSES: return pts, y0, w0, w1, y1
         R_ = int(w0 * 0.85); spec = CLASSES[cls]
-        if _o.environ.get('SIL16W') == '1' and cls in ('capsule_r', 'capsule'):
+        if _o.environ.get('SIL16W') in ('1', 'shoulder') and cls in ('capsule_r', 'capsule'):
             # C16 torso width (audit/C16_TORSO_WIDTH.md, n=20 front Rick figures, 11 videos): Rick's shoulders are square
             # (shoulder row = 0.85 of the widest) and his regular torso is straight-sided (mid = widest = .74-.75 HW).
-            w0 = int(round(w0 * W16_K.get(kind, 1.0))); R_ = int(w0 * W16_R); spec = CLASSES['capsule_w']
+            w0 = int(round(w0 * (W16_K.get(kind, 1.0) if _o.environ.get('SIL16W') == '1' else 1.0))); R_ = int(w0 * W16_R)   # SIL16W=shoulder: square shoulders + straight sides only, widths unchanged (rvk6 renders already match Rick widest/chest, C16_PROPORTIONS); spec = CLASSES['capsule_w']
         if cls == 'cape':                           # union outline (robe + cape) so the cape travels with the torso card
             cp, cy1, cwh = _outline(y0, w0, R_, spec['cape'], c.get('cape_hem'))
             return cp, y0, w0, int(cwh), cy1

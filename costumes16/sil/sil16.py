@@ -231,3 +231,11 @@ def apply(cast):
     _vmap_outfits(cast)
     cast._sil16 = True
     return cast
+
+# RULE 674 (owner-approved Dec 7 21:24Z): torso chin-to-hem 0.90 HW by raising the hem. The capsule classes carry their own hem,
+# which overrides cast.HEMY (Reykjavik 21:41Z), so set it here too when HEM674 is given (default 480 when RULE674=1).
+import os as _o674
+_h674 = _o674.environ.get('HEM674') or ('480' if _o674.environ.get('RULE674') == '1' else None)
+if _h674:
+    for _k in ('capsule_r', 'capsule_w'):
+        if _k in CLASSES: CLASSES[_k]['hem'] = int(_h674)

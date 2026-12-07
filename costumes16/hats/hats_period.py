@@ -57,11 +57,26 @@ def spikehelm(name='spikehelm', D=0.40):
     _rivets(name, R + 0.026 * D, 0.035 * D, 11, -math.pi / 2 - 1.5, -math.pi / 2 + 1.5, 0.016 * D, steel, root)
     sp = _smooth(_lathe(name + '_spike', [(0, 0.72 * D), (0.022 * D, 0.62 * D), (0.035 * D, 0.56 * D), (0.05 * D, 0.54 * D), (0, 0.54 * D)], segs=24, mats=[dark]))
     sp.parent = root
-    # ear + neck flaps: shell from the side, round the back, to the other side (front open), 0.30 D deep, flaring a little
-    flap = _lathe_sector(name + '_flap', [(R - 0.005 * D, 0.0), (R + 0.01 * D, -0.15 * D), (R + 0.03 * D, -0.30 * D)], -math.pi / 2 + 0.75, 3 * math.pi / 2 - 0.75, steel, root)
-    _thick(flap, 0.025 * D)
-    edge = [((R + 0.03 * D) * math.cos(a), (R + 0.03 * D) * math.sin(a), -0.30 * D) for a in [-math.pi / 2 + 0.75 + (2 * math.pi - 1.5) * k / 40 for k in range(41)]]
-    _tube(name + '_fe', edge, [0.014 * D] * len(edge), dark, root, segs=10)
+    # v2: two SEPARATE ear flaps at the sides (Rick #22: a hanging rounded steel plate per side with a dark rim + rivets), no
+    # continuous skirt. Each flap = lathed shell sector 0.95 rad wide hanging 0.32 D, its lower edge rounded (shorter at the corners).
+    for side, ac in (('L', math.pi + 0.45), ('R', -0.45)):   # v2: centred forward of the sides, over the cheeks (Rick #22)
+        w = 0.85; segs = 24; bm = bmesh.new(); rows = []
+        for j in range(9):
+            t = j / 8; row = []
+            for k in range(segs + 1):
+                u = -1 + 2 * k / segs; a_ = ac + u * w / 2
+                depth = 0.40 * D * (1 - abs(u) ** 2.5) ** 0.5 + 0.03 * D
+                z = -depth * t; r = R + 0.004 * D + 0.04 * D * t
+                row.append(bm.verts.new((r * math.cos(a_), r * math.sin(a_), z)))
+            rows.append(row)
+        for r0, r1 in zip(rows, rows[1:]):
+            for k in range(segs): bm.faces.new((r0[k], r0[k + 1], r1[k + 1], r1[k]))
+        edge = [tuple(v.co) for v in rows[-1]]
+        fl = _smooth(_obj(name + '_flap' + side, bm, [steel], root)); _thick(fl, 0.03 * D)
+        _tube(name + '_fe' + side, edge, [0.016 * D] * len(edge), dark, root, segs=10)
+        for k, u in enumerate((-0.45, 0.0, 0.45)):
+            a_ = ac + u * w / 2; z = -0.28 * D * (1 - abs(u) ** 2.5) ** 0.5; r = R + 0.045 * D
+            _sphere(name + f'_frv{side}{k}', 0.018 * D, (r * math.cos(a_), r * math.sin(a_), z), dark, root, sub=1)
     return root
 
 
@@ -105,8 +120,9 @@ def kabuto_horns(name='kabuto_horns', D=0.40):
     _tube(name + '_bre', be, [0.014 * D] * len(be), gold, root, segs=8, cap=False)
     y0 = -0.52 * D
     for s in (-1, 1):
-        pts = _bez((s * 0.06 * D, y0, 0.18 * D), (s * 0.32 * D, y0 - 0.02 * D, 0.30 * D), (s * 0.40 * D, y0 + 0.04 * D, 0.62 * D), (s * 0.22 * D, y0 + 0.08 * D, 0.95 * D), 24)
-        rad = [0.026 * D * (1 - 0.6 * (i / 24) ** 1.5) for i in range(25)]
+        # v2: Rick #22 kuwagata = a wide, tall, thin V from the mon; each horn bows outward and its tip turns slightly in
+        pts = _bez((s * 0.05 * D, y0, 0.18 * D), (s * 0.30 * D, y0 - 0.01 * D, 0.34 * D), (s * 0.52 * D, y0 + 0.05 * D, 0.85 * D), (s * 0.44 * D, y0 + 0.08 * D, 1.20 * D), 30)
+        rad = [0.016 * D * (1 - 0.5 * (i / 33) ** 1.5) for i in range(len(pts))]
         _tube(name + f'_horn{s}', pts, rad, gold, root, segs=12)
     _disc(name + '_mon', 0.075 * D, (0, y0 - 0.02 * D, 0.18 * D), gold, root, 0.02 * D)
     blk2 = M(name + '_monc', (40, 30, 20), rough=0.4, spec=0.4)
@@ -124,12 +140,13 @@ def kabuto_antler(name='kabuto_antler', D=0.40):
     root = _kabuto(name, D, black, gold, rivet_n=11)
     y0 = -0.50 * D
     for s in (-1, 1):
-        beam = _bez((s * 0.10 * D, y0, 0.20 * D), (s * 0.42 * D, y0 + 0.02 * D, 0.30 * D), (s * 0.46 * D, y0 + 0.08 * D, 0.95 * D), (s * 0.40 * D, y0 + 0.10 * D, 1.45 * D), 30)
-        _tube(name + f'_beam{s}', beam, [0.032 * D * (1 - 0.45 * i / 30) for i in range(31)], gold, root, segs=12)
-        for j, (t, dx, dz) in enumerate(((0.30, -0.28, 0.40), (0.55, 0.30, 0.40), (0.78, -0.22, 0.34))):
-            p = Vector(beam[int(t * 30)]); q = p + Vector((s * dx * D, 0.02 * D, dz * D)); m = (p + q) / 2 + Vector((0, 0, 0.06 * D))
-            pts = _bez(tuple(p), tuple(p + (m - p) * 0.6), tuple(m), tuple(q), 12)
-            _tube(name + f'_tine{s}{j}', pts, [0.024 * D * (1 - 0.5 * i / 12) for i in range(13)], gold, root, segs=10)
+        beam = _bez((s * 0.10 * D, y0, 0.20 * D), (s * 0.70 * D, y0 + 0.02 * D, 0.30 * D), (s * 0.78 * D, y0 + 0.08 * D, 1.05 * D), (s * 0.52 * D, y0 + 0.10 * D, 1.45 * D), 30)
+        _tube(name + f'_beam{s}', beam, [0.020 * D * (1 - 0.35 * i / 30) for i in range(31)], gold, root, segs=12)
+        for j, (t, dx, dz) in enumerate(((0.22, -0.20, 0.42), (0.45, -0.18, 0.40), (0.68, -0.16, 0.30))):
+            # tines rise from the beam and curl inward (toward the centre line), Rick #25
+            p = Vector(beam[int(t * 30)]); q = p + Vector((s * dx * D, 0.02 * D, dz * D))
+            pts = _bez(tuple(p), tuple(p + Vector((s * 0.03 * D, 0, 0.18 * D))), tuple(q + Vector((s * 0.10 * D, 0, 0.0))), tuple(q), 12)
+            _tube(name + f'_tine{s}{j}', pts, [0.016 * D * (1 - 0.5 * i / 12) for i in range(13)], gold, root, segs=10)
     # hex crest: thick gold hexagon with a dark inset
     hx = 0.085 * D; bm = bmesh.new()
     f_ = [bm.verts.new((hx * math.cos(k * math.pi / 3 + math.pi / 6), -0.02 * D, hx * math.sin(k * math.pi / 3 + math.pi / 6))) for k in range(6)]
@@ -145,15 +162,15 @@ def kabuto_antler(name='kabuto_antler', D=0.40):
 def whitecone(name='whitecone', D=0.40):
     """Rick #25 42.3 s 'white hat' (eboshi-like): tall soft white cone 0.80 D wide at the band, 1.35 D tall, rounded top 0.42 D wide,
     light grey vertical shading; dark charcoal band 0.07 D; a small white brim 0.06 D past the band."""
-    wht = M(name + '_w', (206, 208, 210), rough=0.6, spec=0.25)
+    wht = M(name + '_w', (192, 192, 194), rough=0.6, spec=0.25)   # v2 Rick #25 lit middle (196,196,198) reads grey
     dark = M(name + '_d', (52, 50, 56), rough=0.5, spec=0.3)
-    Rb, Rt, H = 0.42 * D, 0.21 * D, 1.0 * D
-    prof = [(0, H + 0.12 * D)] + [(Rt * math.sin(t), H + 0.12 * D - 0.14 * D * (1 - math.cos(t))) for t in [math.radians(a) for a in (25, 50, 70, 90)]]
-    prof += [(Rt + (Rb - Rt) * u ** 1.3, H - 0.02 * D - (H - 0.09 * D) * u) for u in [i / 10 for i in range(1, 11)]]
+    Rb, Rt, H = 0.50 * D, 0.24 * D, 1.05 * D   # v2: straight sides (linear taper), low rounded top, no bell
+    prof = [(0, H + 0.05 * D)] + [(Rt * math.sin(t), H + 0.05 * D - 0.07 * D * (1 - math.cos(t))) for t in [math.radians(a) for a in (30, 60, 90)]]
+    prof += [(Rt + (Rb - Rt) * u, H - 0.02 * D - (H - 0.09 * D) * u) for u in [i / 10 for i in range(1, 11)]]
     root = _smooth(_lathe(name, prof + [(Rb, 0.07 * D), (0.36 * D, 0.07 * D)], segs=96, mats=[wht]))
     band = _smooth(_lathe(name + '_band', [(Rb - 0.005 * D, 0.075 * D), (Rb + 0.012 * D, 0.072 * D), (Rb + 0.012 * D, 0.01 * D), (Rb - 0.005 * D, 0.01 * D)], segs=96, mats=[dark]))
     band.parent = root
-    br = _smooth(_lathe(name + '_brim', [(Rb, 0.015 * D), (Rb + 0.12 * D, -0.01 * D), (Rb + 0.12 * D, -0.03 * D), (Rb, -0.005 * D)], segs=96, mats=[wht]))
+    br = _smooth(_lathe(name + '_brim', [(Rb, 0.015 * D), (Rb + 0.08 * D, -0.01 * D), (Rb + 0.08 * D, -0.03 * D), (Rb, -0.005 * D)], segs=96, mats=[dark]))   # v2 Rick: thin dark brim flare
     br.parent = root
     root.scale = (1.0, 0.92, 1.0)
     return root
@@ -270,13 +287,14 @@ def goggles_up(name='goggles_up', D=0.40):
     frame = M(name + '_fr', (170, 220, 224), rough=0.35, spec=0.5)
     lens = M(name + '_ln', (226, 244, 248), rough=0.08, spec=0.7, coat=0.6)
     strap = M(name + '_st', (236, 222, 150), rough=0.55, spec=0.3)
-    R = 0.52 * D; a0, a1 = -math.pi + 0.05, -0.05
-    root = _lathe_sector(name, [(R, 0.0), (R + 0.01 * D, 0.025 * D), (R, 0.05 * D)], a0, a1, strap, None, segs=64)
-    _thick(root, 0.015 * D); root.scale = (1.0, 0.55, 1.0)
-    rot = Matrix.Rotation(math.radians(-62), 3, 'X'); c0 = Vector((0, -0.16 * D, 0.13 * D))
-    a, b = 0.31 * D, 0.13 * D
+    R = 0.53 * D; a0, a1 = -math.pi + 0.02, -0.02   # v2: thick strap 0.075 D to the head edges
+    root = _lathe_sector(name, [(R, 0.0), (R + 0.015 * D, 0.037 * D), (R, 0.075 * D)], a0, a1, strap, None, segs=64)
+    _thick(root, 0.02 * D); root.scale = (1.0, 0.55, 1.0)
+    # v2: big oval 0.84 D wide (Rick #08 ~0.8 D), tilted back 56 deg so it reads as a tall-ish oval (aspect ~0.35 like Rick), centre ~0.05 D under the head top
+    rot = Matrix.Rotation(math.radians(-56), 3, 'X'); c0 = Vector((0, -0.08 * D, 0.21 * D))
+    a, b = 0.42 * D, 0.24 * D
     ring = [tuple(rot @ Vector((a * math.cos(t), 0, b * math.sin(t))) + c0) for t in [2 * math.pi * k / 64 for k in range(65)]]
-    fr = _tube(name + '_frame', ring, [0.035 * D] * len(ring), frame, None, segs=12, cap=False)
+    fr = _tube(name + '_frame', ring, [0.048 * D] * len(ring), frame, None, segs=12, cap=False)
     bm = bmesh.new(); c = bm.verts.new(tuple(c0)); vs = [bm.verts.new(p) for p in ring[:-1]]
     for k in range(64): bm.faces.new((c, vs[k], vs[(k + 1) % 64]))
     ln = _obj(name + '_lens', bm, [lens], None); _thick(ln, 0.012 * D)

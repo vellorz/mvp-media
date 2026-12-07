@@ -19,3 +19,13 @@ Open:
 - The red/gold colours are by eye from compressed frames (INFERRED).
 - No hat-motion keys are built in. Give each child its own action copy (Reykjavik finding).
 - In full scenes, ink with hatink_layer.setup() (not Freestyle on the main layer).
+
+## v2 fixes (Dec 7 ~21:15Z), sheet c16_hats_period_v2_vs_rick.jpg (changed hats only), 2 rounds each
+| fn | change | verdict |
+|---|---|---|
+| goggles_up | oval 0.84 x 0.48 D (was 0.62 x 0.26), frame tube 0.048 D, tilt 56 deg (was 62), centre 0.05 D under the head top; strap 0.075 D tall to the head edges | near-PASS (Rick's frame is paler, and his lens reads more see-through) |
+| whitecone | linear taper, band 1.0 D to top 0.48 D, H 1.05 D, low round top, grey (192,192,194), thin dark brim | near-PASS (Rick leans forward a little and his right side is darker) |
+| spikehelm | two separate ear flaps (0.85 rad, hanging 0.40 D, centred 0.45 rad forward of the sides, dark rim + 3 rivets), no skirt | near-PASS (Rick's dome is lower and wider) |
+| kabuto_horns | kuwagata = a wide tall thin V (tube 0.016 D, tips 1.2 D) instead of loops | near-PASS (INFERRED, small source; tips leave the test frame) |
+| kabuto_antler | beams 0.020 D out to 0.78 D, tines 0.016 D curling inward | near-PASS |
+Pre-v2 copy: /home/user/c16/hats/hats_period_pre_v2.py (scratch).

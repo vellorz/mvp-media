@@ -19,8 +19,23 @@ def apply(cast, force=False):
     if not force and os.environ.get('HAIR16') != '1': return
     orig = cast.head; X = cast.X
 
+    import json as _j
+    _ovp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hair_c16.json')
+    OV = _j.load(open(_ovp)) if os.path.exists(_ovp) else {}
+
     def head(name, fk):
         c = cast.C[name]; of = X.rick_outfit(c); rc = X.rick_char(c)
+        ov = OV.get(c.get('rick') or '')
+        if ov and of is not None and not ov.get('_on'):   # hand-built Rick hair replaces the auto trace (teen #13 ragged trace)
+            so, sr = of.get('top'), (rc or {}).get('top')
+            of['top'] = ov['top']; ov['_on'] = 1
+            if rc is not None: rc['top'] = []
+            try: return head(name, fk)
+            finally:
+                ov['_on'] = 0
+                if so is None: of.pop('top', None)
+                else: of['top'] = so
+                if rc is not None: rc['top'] = sr if sr is not None else []
         top = [(p, 'poly') for p in ((of or {}).get('top') or [])] + [(p, 'pts') for p in ((rc or {}).get('top') or [])]
         if not top or c.get('hatcard'): return orig(name, fk)
         # C16 full-cast audit (teen / glassesguy): the auto trace keeps background specks (lavender wall, near-white) as 'top'

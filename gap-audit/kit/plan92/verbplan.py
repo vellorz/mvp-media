@@ -1,5 +1,5 @@
 """G92 word-timed verb planner (Rick timing table G90 + G91 correction).
-plan(words, actions, fps=30) -> list of key events in frames.
+plan(words, actions, fps=30) -> list  (v2 G93: classes glint/offer, optional a['cut']=shot start s -> pre-pose) of key events in frames.
 words  : [(t_sec, 'word'), ...]  (json3 onsets; load_json3() reads Rick/ours caption files)
 actions: [dict(cls='take', anchor='gun', verb='grab', flight=0), ...]  anchor = the word the class keys on
          (object noun for take, referred word for point, stressed word for throw/startle/hit, verb for effort)
@@ -23,7 +23,10 @@ T = {
  'standup': (0, 4, 0, 'hold', '3-4 f energetic / 6 f calm (G71)'),
  'jolt':    (0, 3, 0, 'none', '3-5 deg tilt over 2-3 f and back, riders rigid (G86)'),
  'erupt':   (0, 1, 1, 'hold', 'face wide 1 f before, joy +5 f, camera pulls back (G88)'),
+ 'glint':   (0, 0, 0, 'fx8', 'naming a held prop: FX glint on the prop ON the noun, ~8 f, no body move (G93 O6)'),
+ 'offer':   (1, 3, 0, 'phrase_end', 'present/open-to-show on the stressed adjective of the object phrase; receiver face +3..+5 f after the noun (G93 O4, G91 #19)'),
 }
+PREPOSE = 20   # G93: shot starts <= 20 f before the anchor -> pose is in place on the cut, the anchor gets a face/FX accent
 def load_json3(path, t0=0, t1=1e9):
     J = json.load(open(path)); w = []
     for e in J['events']:
@@ -45,6 +48,8 @@ def plan(words, actions, fps=30, phrase_end=None):
         start = key - n if a['cls'] != 'throw' else key - a.get('flight', 2) - 1
         ev = dict(cls=a['cls'], anchor=a['anchor'], anchor_f=fa, key=key, start=start, face=key - lead - (0 if a['cls'] != 'take' else off),
                   release=(key - a.get('flight', 2)) if a['cls'] == 'throw' else None, hold=hold, notes=note)
+        if a.get('cut') is not None and fa - round(a['cut'] * fps) <= PREPOSE and a['cls'] in ('point', 'gesture', 'effort', 'offer', 'take'):
+            ev.update(key=round(a['cut'] * fps), start=round(a['cut'] * fps), accent=fa, notes='PRE-POSED at the cut (G93); anchor gets a face/FX accent. ' + note)
         if a.get('verb'):
             ev['powerup'] = round(_find(words, a['verb'], a.get('after', -1)) * fps)   # face/FX on the verb word (G91 #07)
         out.append(ev)

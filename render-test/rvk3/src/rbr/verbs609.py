@@ -8,6 +8,7 @@
 # VPHASE='apply' after it (keys lean/whole/legs/arms over the combos' channels inside each pose window).
 import math as _m
 VP_POSE_D = {'crouch': 170, 'lunge': 110, 'sneak': 120, 'wide': 20, 'kneel': 230, 'squat': 260, 'sit': 300, 'sitside': 300}
+VP_RAISED_CAP = 10   # deg: lean cap while an arm is raised (shoulder stays >= ~0.1 HW below the head pivot); depth comes from the crouch
 VP_LS = (1056 - 50 - 425) / (1056 - 425)
 for _p in VP_POSE_D:
     for _t in 'RL': L.LEGTEX['P' + _p + _t] = 'blegsP' + _p + _t
@@ -20,9 +21,9 @@ VP = {
     # 1.04 "wanted" (f34): the bookseller leans in 20 deg toward the toy window, both hands toward the glass; back to rest before his 64 combo
     'S02_bookseller': dict(tgt=('ch', 'S02_girl'), keys=[(29, 0, 'body', (-8, -8), 5), (34, 20, 'body', (-55, 35), 5), (58, 0, 'body', (-8, -8), 5)]),
     # 8.55 "kept" (f260): customs officer, wide stance over the crates, stamps: arm up, then DOWN on each red X (244, 262, 279)
-    'S04_customs': dict(tgt=('obj', 'S04_x1'), keys=[(232, 0, 'body', (-8, -8), 5), (238, 12, 'wide', (-10, -140), 5), (244, 28, 'wide', (-10, 25), 3),
-                                                       (256, 14, 'wide', (-10, -140), 4), (262, 30, 'wide', (-10, 25), 3), (273, 14, 'wide', (-10, -140), 4),
-                                                       (279, 30, 'wide', (-10, 25), 3), (292, 0, 'body', (-8, -8), 6)]),
+    'S04_customs': dict(tgt=('obj', 'S04_x1'), keys=[(232, 0, 'body', (-8, -8), 5), (238, 12, 'wide', (-10, -140), 5), (244, 22, 'wide', (-10, 25), 3),
+                                                       (256, 14, 'wide', (-10, -140), 4), (262, 24, 'wide', (-10, 25), 3), (273, 14, 'wide', (-10, -140), 4),
+                                                       (279, 24, 'wide', (-10, 25), 3), (292, 0, 'body', (-8, -8), 6)]),
     # 10.69 "held up" (f324): wide stance, BOTH arms overhead (the books arm keeps its own shots3 keys)
     'S06_bookseller': dict(tgt=None, keys=[(316, 0, 'body', (-8, None), 5), (331, -4, 'wide', (-160, None), 8), (360, 0, 'body', (-8, None), 6)]),
     # 12.40 "laughed" (f375): the fisherman throws himself back 30 deg, one hand on the belly, the other flung out
@@ -43,7 +44,7 @@ VP = {
     'S17_boy': dict(tgt=None, keys=[(1130, 0, 'body', (None, None), 4), (1137, 0, 'squat', (None, None), 4), (1143, 0, 'body', (None, None), 3)]),
     'S17_girl': dict(tgt=None, keys=[(1131, 0, 'body', (None, None), 4), (1138, 0, 'squat', (None, None), 4), (1144, 0, 'body', (None, None), 3)]),
     # 44.02 "held back" (f1324): the officer winds up, then throws his weight 30 deg toward the barrier with the arm DOWN as it slams (1318)
-    'S20_customs': dict(tgt=('obj', 'BARP'), keys=[(1302, 0, 'body', (-8, -8), 5), (1310, -10, 'body', (-8, -140), 5), (1318, 30, 'wide', (-8, 30), 3),
+    'S20_customs': dict(tgt=('obj', 'BARP'), keys=[(1302, 0, 'body', (-8, -8), 5), (1310, -10, 'body', (-8, -140), 5), (1318, 24, 'wide', (-8, 30), 3),
                                                    (1338, 6, 'wide', (-8, -8), 6)]),
     # 48.64 "took over" (f1462): the apprentice stands wide to stack, leans back to balance the towers, then throws up in delight (1500)
     'S23_apprentice': dict(tgt=None, keys=[(1452, 0, 'wide', (None, None), 4), (1462, -12, 'wide', (None, None), 5), (1496, -20, 'wide', (None, None), 5)]),
@@ -84,7 +85,18 @@ else:
     for inst, spec in VP.items():
         ch = _BY.get(inst)
         if ch is None or ch.get('seated'): print('VERB609_SKIP', inst); continue
+        _new = 'split' not in ch
         ln = L._lean_rig(ch); wh = ch['split']['whole']; sy = L.BSY[L.CI[ch['kind']]['body']]
+        if _new:   # rvk6 bug (S06 bookseller, S23 apprentice: arm roots 0.45 m above the head): _lean_rig moves the arm/head pivots under the
+            # hip pivot by shifting only their current location; keys already on them (aroot, root space) and A['z0'] must drop by the hip height too
+            _zh = ln.location.z
+            for o_ in [ch['hp']] + [ch['A'][sx_]['piv'] for sx_ in (-1, 1)]:
+                for fc_ in _fcs(o_, 'location'):
+                    if fc_.array_index != 2: continue
+                    for kp_ in fc_.keyframe_points: kp_.co.y -= _zh; kp_.handle_left.y -= _zh; kp_.handle_right.y -= _zh
+            for sx_ in (-1, 1):
+                if 'z0' in ch['A'][sx_]: ch['A'][sx_]['z0'] -= _zh
+            print('VERB609_NEWRIG', inst, round(_zh, 3))
         keys = spec['keys']; a = keys[0][0] - keys[0][4]; b = keys[-1][0]
         sd = _side(ch, spec['tgt'], keys[0][0])
         lean0 = _eval(ln, 'rotation_euler', a)[1]; loc0 = _eval(wh, 'location', a)
@@ -100,6 +112,8 @@ else:
             drop = 0.0 if legs == 'body' else VP_POSE_D[legs] * VP_LS * 1.1 * sy * L.HR / L.H1
             ch.setdefault('legsched', []).append((f - n // 2, leg_key))
             if spec.get('legsonly'): continue
+            if any(d_ is not None and abs(d_) >= 90 for d_ in arms) and abs(lean) > VP_RAISED_CAP:   # gap thread 07:46Z: a raised arm's root never above the head
+                print('VERB609_CAP', inst, f, lean); lean = VP_RAISED_CAP * (1 if lean > 0 else -1)
             tl = _m.radians(lean * sd)
             for i in range(1, n + 1):
                 g = f - n + i; u = _ease(i / n)

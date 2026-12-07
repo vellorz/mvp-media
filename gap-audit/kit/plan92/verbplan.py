@@ -40,6 +40,10 @@ def join_after_turn(words, turn_t):
     for t, w in words:
         if t > turn_t + 0.01 and w.lower().strip('.,?!"') not in STOP: return t, w
     return None
+def turn_join(turn_t, kind='dissolve', fps=30):
+    """G143 (16 OOS joins): hard cut 0..-3 f BEFORE the turn word; dissolve starts ~+3 f, fully in ~+13 f (IQR +10..+14)."""
+    f = round(turn_t * fps)
+    return dict(cut=f - 2) if kind == 'cut' else dict(start=f + 3, full=f + 13)
 PREPOSE = 30   # G100 O7: pre-pose seen 27 f ahead (dissolve). G93: shot starts <= 20 f before the anchor -> pose is in place on the cut, the anchor gets a face/FX accent
 def load_json3(path, t0=0, t1=1e9):
     J = json.load(open(path)); w = []

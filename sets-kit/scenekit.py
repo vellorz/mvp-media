@@ -67,7 +67,7 @@ PRESETS = {
     "bookshop": dict(
         script="test_bookshop.py", rick="#23 16.5 s assay office (night interior); bookshop = our own Reykjavik interior",
         env=dict(EXPO="-1.05", OUTE="0.9", WALLC=".42,.10,.08", SAT="0.9", WASHW="260", PENDW="150", RUGC=".36,.06,.06", KIT2="1",
-                 CAMFILL="120", CAMLOC="1.9,-1.3,1.6", YAW="28", PITCH="82", LENS="17", CHARL="0.3,0.9,0", NEARL="0.05,-0.45,0"),
+                 CEILTEX="brown_planks_05", CAMFILL="120", CAMLOC="1.9,-1.3,1.6", YAW="28", PITCH="82", LENS="17", CHARL="1.0,0.1,0", NEARL="0.05,-0.45,0"),
         target=dict(luma=.34, sat=.555, colorful=55), band=dict(luma=.05, sat=.12, colorful=20),
         notes=["camera from behind the counter end looking across the room (Rick habit), 17 mm",
                "near armchair edge-cut bottom-left (NEARL), character mid on the rug",

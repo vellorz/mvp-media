@@ -125,6 +125,8 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
     os.environ.setdefault("PH_CACHE", "/home/user/kit/cache")
     swap = {"rk_floor_bs": R.pbr("rk_pfloor_bs", P.tex("wood_floor_worn"), tile=1.6, tint=f3("FLOORT", "1.0,.80,.62")),
             "rk_wall_bs": R.pbr("rk_pwall_bs", P.tex("painted_plaster_wall"), tile=1.5, tint=f3("WALLT", ".85,.26,.20"))}
+    if E("CEILTEX", ""):   # S84 scanned plank ceiling: Rick interiors carry detail overhead too (tin/boards), never a flat lid
+        swap["rk_ceil_bs"] = R.pbr("rk_pceil_bs", P.tex(E("CEILTEX", "")), tile=float(E("CEILTILE", "1.2")), tint=f3("CEILT", ".75,.55,.40"))
     for o in bpy.data.objects:
         if o.type == "MESH":
             for sl in o.material_slots:

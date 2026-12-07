@@ -33,12 +33,17 @@ L.box('wall',(4,1.35,1.2),(14,0.1,2.4),L.flat('wall',(0.42,0.10,0.08),0.8))
 FK=set(ch['F'])
 def fk(k): return k if k in FK else (k.split('@')[0] if k.split('@')[0] in FK else 'neutral')
 LU,LF=0.21,0.22
+HP=ch['hp']; HP0=HP.location.copy(); HPR=HP.rotation_euler.copy()
 for p in P:
     f=p['f']
     L.kloc(root,f,(p['root'][0],p['root'][1],0))
     L.kloc(wh,f,(p['hip'][0]*HWm,0,(p['hip'][1]-1.45)*HWm)); L.krot(ln,f,(0,math.radians(p['lean']),0))
     for i,o in enumerate(legs): hide(o,f,i!=f)
     hide(top,f,p['top']!='F'); hide(qR,f,p['top']!='qR')
+    if 'head' in p:   # G67 head physics on the head pivot (pivot sits at the neck, so squash keeps the chin on the body)
+        hd=p['head']; HP.location=(HP0.x,HP0.y,HP0.z+hd['dz']*HWm); HP.keyframe_insert('location',frame=f)
+        HP.scale=(hd['sx'],1.0,hd['sy']); HP.keyframe_insert('scale',frame=f)
+        HP.rotation_euler=(HPR.x,HPR.y+math.radians(hd['tilt']),HPR.z); HP.keyframe_insert('rotation_euler',frame=f)
     face=fk(p['face'])
     for k,o in ch['F'].items(): hide(o,f,k!=face)
     rx=p['root'][0]; L.kloc(cam,f,(rx+0.10,-3.1,0.80)); L.kloc(tg,f,(rx+0.10,0,0.55))   # Rick tracks the walker side-on

@@ -1,4 +1,4 @@
-"""Merge G70 uniforms (cowboy, gunslinger, conductor, pirate_capt, captain_navy, chef) into rick_outfits.json: python3 merge_outfits_g57.py PATH/rick_outfits.json
+"""Merge G70 uniforms (13 fronts, see outfits70/outfits_g70.json) into rick_outfits.json: python3 merge_outfits_g57.py PATH/rick_outfits.json
 Writes PATH.bak_g70 first; idempotent. Per-view keys ('oldrail@qL') are added beside the front key for builders
 that support per-view outfits (rule 605); angleq.py stays the fallback for kinds without one."""
 import json,sys,os,shutil

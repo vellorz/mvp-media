@@ -48,3 +48,34 @@ d.append(L([(0.15,0.0),(0.24,0.21)],0.03,(24,20,24))); d.append(L([(0.85,0.0),(0
 d.append(L([(0.19,0.88),(0.81,0.88)],0.01,(200,196,188)))
 O['chef']={'src':'#04 t48.3 FRONT (G70 trace)','base':list(c),'details':d}
 json.dump(O,open('/root/g61/outfit/u70/outfits_g70.json','w'),indent=1); print(list(O))
+# ---- batch 2 (09:45Z) ----
+O=json.load(open('/root/g61/outfit/u70/outfits_g70.json'))
+# farmer #05 t17.5: green shirt, blue denim bib overalls with a dashed-stitch pocket, straps with gold buttons
+d=[P([(0.12,0.30),(0.88,0.30),(0.95,1.0),(0.05,1.0)],(44,104,200),5),
+   L([(0.16,0.0),(0.20,0.31)],0.07,(44,104,200),True),L([(0.84,0.0),(0.80,0.31)],0.07,(44,104,200),True)]
+for u in(0.20,0.80): d.append(D(u,0.32,0.035,G))
+for a,b in(((0.32,0.42),(0.68,0.42)),((0.68,0.42),(0.68,0.66)),((0.68,0.66),(0.32,0.66)),((0.32,0.66),(0.32,0.42))):
+    n=5
+    for k in range(n):
+        t0=k/n; t1=t0+0.55/n; d.append(L([(a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0),(a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1)],0.012,(230,226,214)))
+O['farmer']={'src':'#05 t17.5 FRONT (G70 trace)','base':[84,186,64],'details':d}
+# striped sailor #15 t21.5: white shirt with broad red horizontal stripes
+d=[R(0.0,v,1.0,v+0.09,(214,62,48),0) for v in (0.04,0.22,0.40,0.58,0.76,0.94)]
+O['sailor_stripe']={'src':'#15 t21.5 FRONT (G70 trace)','base':[246,240,234],'details':d}
+# priest #16 t0.5: red robe, gold stole down the centre with red crosses, gold yoke band and hem band
+d=[R(0.34,0.0,0.66,1.0,(238,206,120),5),R(0.0,0.44,1.0,0.50,(238,206,120),4),R(0.0,0.92,1.0,0.98,(238,206,120),4)]
+for v in(0.12,0.30,0.64):
+    d.append(L([(0.50,v-0.05),(0.50,v+0.05)],0.03,(200,40,40))); d.append(L([(0.45,v-0.015),(0.55,v-0.015)],0.03,(200,40,40)))
+O['priest']={'src':'#16 t0.5 FRONT (G70 trace)','base':[214,48,48],'details':d}
+# knight #16 t0.5: silver plate with ink plate seams, gold rivets, blue tabard skirt below the belt
+S_=(208,212,222); d=[L([(0.0,0.30),(1.0,0.30)],0.012,K),L([(0.0,0.50),(1.0,0.50)],0.012,K),L([(0.50,0.0),(0.50,0.50)],0.012,K),
+   R(0.0,0.64,1.0,0.70,(110,70,40),3),R(0.0,0.70,1.0,1.0,(40,80,200),5),L([(0.04,0.95),(0.96,0.95)],0.03,(236,196,64))]
+for u in(0.12,0.88): d.append(D(u,0.22,0.03,G))
+O['knight']={'src':'#16 t0.5 FRONT (G70 trace)','base':list(S_),'details':d}
+# kings #17: plain robes (red / teal); red king has a darker cape panel on the left
+O['king_red']={'src':'#17 t1.0 FRONT (G70 trace)','base':[214,52,50],'details':[P([(0.0,0.0),(0.22,0.0),(0.30,1.0),(0.0,1.0)],(170,36,40),5)]}
+O['king_teal']={'src':'#17 t3.0 FRONT (G70 trace)','base':[44,140,140],'details':[L([(0.50,0.0),(0.50,1.0)],0.01,(30,100,100))]}
+# blacksmith #17: brown shirt, orange leather apron with neck strap
+d=[P([(0.18,0.18),(0.82,0.18),(0.90,1.0),(0.10,1.0)],(196,122,52),5),L([(0.22,0.19),(0.40,0.0)],0.03,(120,70,30),True),L([(0.78,0.19),(0.60,0.0)],0.03,(120,70,30),True),R(0.0,0.56,1.0,0.60,(120,70,30),0)]
+O['blacksmith']={'src':'#17 t0.3 FRONT (G70 trace)','base':[120,82,52],'details':d}
+json.dump(O,open('/root/g61/outfit/u70/outfits_g70.json','w'),indent=1); print('batch2',len(O))

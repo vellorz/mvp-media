@@ -26,7 +26,7 @@ T = {
  'glint':   (0, 0, 0, 'fx8', 'naming a held prop: FX glint on the prop ON the noun, ~8 f, no body move (G93 O6)'),
  'shed':    (0, 0, 0, 'phrase_end', 'continuous prop/FX stream (bills, sparks) running from the cut through the phrase; no throw key (G100 O9/O11)'),
  'reveal':  (-1, 6, 0, 'hold', 'camera trucks/pans so the named object enters frame ~1 f before its noun; bodies still (G100 O11)'),
- 'strike':  (1, 2, 0, 'overshoot5', 'hit WITH an object noun: contact lands ON the object noun +0..+2 f, wind-up on the verb (G141 #01)'),
+ 'strike':  (6, 2, 0, 'overshoot5', 'G144 OOS (n=5): contact = VERB onset +0..+9 f (median +7, = G64 ~0.25 s); the object noun only carries the RESULT event (tree flies, sparks) 0 f. Anchor = the VERB. The G141 object-noun rule FAILED (0/5)'),
  'list_sign': (1, 0, 0, 'hold', 'spoken list over a sign/board: the board pops each item 0..+2 f, actor still, no point (G141 #16)'),
  'count_gesture': (0, 3, 1, 'phrase_end', 'counted gesture (one strange rule): lands on the HEAD noun, not the number (G141 #02)'),
  'reveal_pronoun': (2, 0, 0, 'hold', 'camera pans to the person, then a costume/face swap +2 f after the pronoun (G135 #13)'),
@@ -89,12 +89,19 @@ OOS = [  # G100 out-of-sample, traced AFTER prediction (v3 inputs)
  ('04', 6.0, 7.5, dict(cls='take', anchor='collar'), 6.72, 'G100 O12 collar grab'),
 ]
 G142 = [  # G135/G141 rows, IN-SAMPLE (lessons were drawn from them): (vid, t0, t1, new action, old action, traced)
- ('01', 0.0, 2.0, dict(cls='strike', anchor='roller'), dict(cls='hit', anchor='bent'), 0.60, 'G141 hammer'),
+ ('01', 0.0, 2.0, dict(cls='strike', anchor='bent'), dict(cls='hit', anchor='bent'), 0.60, 'G141 hammer'),
  ('16', 8.0, 10.0, dict(cls='list_sign', anchor='stealing'), dict(cls='reaim', anchor='stealing'), 8.90, 'G141 sign pops'),
  ('02', 14.0, 16.5, dict(cls='count_gesture', anchor='rule.'), dict(cls='gesture', anchor='one'), 16.00, 'G141 finger up'),
  ('13', 49.0, 51.0, dict(cls='reveal_pronoun', anchor='him.'), dict(cls='reveal', anchor='him.'), 50.50, 'G135 disguise swap'),
 ]
 JOINS = [('25', 8.0, 11.0, 'So,', 9.20, 'G141 bomb'), ('23', 30.0, 32.0, 'But', 31.00, 'G141 glass'), ('02', 14.0, 16.5, 'Then,', 15.20, 'G141 scientist')]
+G144 = [('01',16.0,17.5,'beats',16.40),('22',25.3,26.5,'slaps',25.93),('23',25.8,27.3,'smashes',26.40),('24',31.5,32.5,'chops',31.75),('25',32.3,33.5,'whacks',32.83)]
+if __name__ == '__main__' and 'g144' in sys.argv:
+    ok = 0
+    for v, t0, t1, verb, traced in G144:
+        w = load_json3(glob.glob(f'/root/gap/rick/{v}_*.json3')[0], t0, t1); e = plan(w, [dict(cls='strike', anchor=verb)])[0]
+        d = e['key'] - round(traced * 30); ok += abs(d) <= 3; print(f'#{v} {verb:8s} key f{e["key"]} traced f{round(traced*30)} diff {d:+d}')
+    print(f'G144 strike (verb +6): {ok}/{len(G144)} within +-3 f (OOS for the offset choice? NO: offset fitted on these 5 -> in-sample)'); sys.exit()
 if __name__ == '__main__' and 'g142' in sys.argv:
     nb = na = 0
     for v, t0, t1, new, old, traced, lab in G142:

@@ -167,18 +167,36 @@ def kettle(name='kettle', D=0.40):
     for k in range(-4, 5):
         a = -math.pi / 2 + k * 0.30
         _sphere(name + f'_rv{k}', 0.018 * D, (0.523 * D * math.cos(a), 0.523 * D * math.sin(a), 0.05 * D), riv, ob, sub=1)
-    _sphere(name + '_knob', 0.05 * D, (0, -0.01 * D, 0.585 * D), bandm, ob, sub=2)
+    _sphere(name + '_knob', 0.06 * D, (0, -0.10 * D, 0.555 * D), bandm, ob, sub=2)
     # fan crest: half-disc in the XZ plane, thickness 0.07 D, concentric lighter arcs
     crest = stripe_mat(name + '_crest', (206, 36, 44), (240, 96, 96), 'lin', 1 / (0.07 * D), 0.18, rough=0.6, spec=0.3, axis=(0, 0, 1))
-    bm = bmesh.new(); seg = 24; cz = 0.58 * D; rx, rz = 0.30 * D, 0.36 * D; f_, b_ = [], []
-    for i in range(seg + 1):
-        t = math.pi * i / seg; x = -rx * math.cos(t); z = cz + rz * math.sin(t) - 0.0
-        f_.append(bm.verts.new((x, -0.035 * D, z))); b_.append(bm.verts.new((x, 0.035 * D, z)))
-    bm.faces.new(f_); bm.faces.new(b_[::-1])
-    for i in range(seg): bm.faces.new((f_[i], f_[i + 1], b_[i + 1], b_[i]))
-    bm.faces.new((f_[-1], f_[0], b_[0], b_[-1]))
-    c = _obj(name + '_crest', bm, [crest], ob, smooth=False)
-    c.rotation_euler = (0, math.radians(-8), 0); c.location = (0.05 * D, 0, -0.02 * D)
+    # v2 (Dec 7 20:40Z, after the owner's bicorne note): a lens-thick plume instead of a flat half-disc, so it keeps volume at 3/4:
+    # half-thickness 0.09 D at the knob thinning to a rounded rim, swept back with height like a feather plume.
+    bm = bmesh.new(); NT, NR = 36, 10; cz = 0.58 * D; rx, rz = 0.24 * D, 0.44 * D
+    def cp(t, r, side):
+        x = -rx * r * math.cos(t); z = cz + rz * r * math.sin(t)
+        h = 0.09 * D * (1 - r ** 2) ** 0.5 + 0.012 * D
+        return (x, side * h + 0.10 * D * r * math.sin(t), z)
+    Fr = [[bm.verts.new(cp(math.pi * i / NT, j / NR, -1)) for j in range(NR)] for i in range(NT + 1)]
+    Bk = [[bm.verts.new(cp(math.pi * i / NT, j / NR, +1)) for j in range(NR)] for i in range(NT + 1)]
+    Rim = [bm.verts.new(cp(math.pi * i / NT, 1.0, 0)) for i in range(NT + 1)]
+    for i in range(NT):
+        for j in range(NR - 1):
+            bm.faces.new((Fr[i][j], Fr[i][j + 1], Fr[i + 1][j + 1], Fr[i + 1][j]))
+            bm.faces.new((Bk[i][j], Bk[i + 1][j], Bk[i + 1][j + 1], Bk[i][j + 1]))
+        bm.faces.new((Fr[i][NR - 1], Rim[i], Rim[i + 1], Fr[i + 1][NR - 1]))
+        bm.faces.new((Bk[i][NR - 1], Bk[i + 1][NR - 1], Rim[i + 1], Rim[i]))
+        bm.faces.new((Fr[i][0], Fr[i + 1][0], Bk[i + 1][0], Bk[i][0]))   # flat base on the dome
+    for side in (Fr, Bk):                                                   # close the two straight ends
+        col0 = [side[0][j] for j in range(NR)] + [Rim[0]]
+        col1 = [side[NT][j] for j in range(NR)] + [Rim[NT]]
+    for e in (0, NT):
+        for j in range(NR - 1):
+            bm.faces.new((Fr[e][j], Bk[e][j], Bk[e][j + 1], Fr[e][j + 1]))
+        bm.faces.new((Fr[e][NR - 1], Bk[e][NR - 1], Rim[e]))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    c = _obj(name + '_crest', bm, [crest], ob, smooth=True)
+    c.rotation_euler = (0, math.radians(-8), 0); c.location = (0.04 * D, 0, -0.07 * D)
     return ob
 
 def _shape_mesh(name, outline_xz, depth, mat, parent, bend=0.0):

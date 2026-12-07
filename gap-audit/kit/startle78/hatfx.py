@@ -2,7 +2,7 @@
 so the head texture must be drawn without the hat for shots that use it. All moves keyed CONSTANT (Rick draws on ones).
 D = head disc diameter (m). Positions are world (x, z) of the hat card centre; y is the card depth.
   launch(): startle/hit. Tips on the in-between, leaves the head on the pose frame, flies up/out spinning ~11 deg/f, slowing (#03 53.9, #22 25.9).
-  hang():   fall. Leaves as the body tips, then HANGS near-still (slow drift/sink, slight tilt) 0.6-1 s while the body drops away (#07 16.9, #07 29.8).
+  hang():   fall. Leaves as the body tips, then HANGS near-still (slow drift/sink, slight tilt) ~1 s total while the body drops away, may land crooked on the fallen head ~19 f after impact (#07 16.9-17.93, #07 29.8).
   put_on(): 2 f with one in-between, then a 1 f settle ~0.05 D lower (#05 16.6).
   fan():    hat held at the side and waved, +-20 deg on a 7 f period (#05 15.5)."""
 import math

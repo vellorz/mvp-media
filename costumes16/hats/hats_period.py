@@ -295,10 +295,10 @@ def goggles_up(name='goggles_up', D=0.40, look=None):
     strap = M(name + '_st', (150, 210, 214), rough=0.5, spec=0.3)
     snork = M(name + '_sn', (246, 206, 60), rough=0.35, spec=0.4)
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
-    rot = Matrix.Rotation(math.radians(-48), 3, 'X'); c0 = Vector((0, -0.02 * D, 0.13 * D))
-    a, b = 0.46 * D, 0.22 * D
+    rot = Matrix.Rotation(math.radians(-48), 3, 'X'); c0 = Vector((0, -0.26 * D, 0.10 * D))   # v4 (owner 20:50Z): whole ring IN FRONT of the forehead card (back rim was hidden behind it)
+    a, b = 0.32 * D, 0.17 * D
     ring = [tuple(rot @ Vector((a * math.cos(t), 0, b * math.sin(t))) + c0) for t in [2 * math.pi * k / 72 for k in range(73)]]
-    _tube(name + '_frame', ring, [0.045 * D] * len(ring), frame, root, segs=16, cap=False)
+    _tube(name + '_frame', ring, [0.04 * D] * len(ring), frame, root, segs=16, cap=False)
     inner = [tuple(rot @ Vector((0.80 * a * math.cos(t), 0, 0.72 * b * math.sin(t))) + c0 + Vector((0, -0.01 * D, 0))) for t in [2 * math.pi * k / 72 for k in range(73)]]
     _tube(name + '_hl', inner, [0.008 * D] * len(inner), frame, root, segs=8, cap=False)
     bm = bmesh.new(); c = bm.verts.new(tuple(c0)); vs = [bm.verts.new(p) for p in ring[:-1]]
@@ -309,8 +309,8 @@ def goggles_up(name='goggles_up', D=0.40, look=None):
     _tube(name + '_strap', sp, [0.025 * D] * len(sp), strap, root, segs=10, cap=False)
     for sgn in (-1, 1):
         e = Vector(ring[0 if sgn > 0 else 36])
-        st = [tuple(e.lerp(Vector((sgn * 0.53 * D, -0.01 * D, 0.10 * D)), k / 8)) for k in range(9)]
-        _tube(name + f'_stub{sgn}', st, [0.022 * D] * len(st), strap, root, segs=10, cap=True)
+        st = [tuple(e.lerp(Vector((sgn * 0.50 * D, c0.y * 0.5, c0.z)), k / 8)) for k in range(9)]
+        _tube(name + f'_stub{sgn}', st, [0.03 * D] * len(st), strap, root, segs=10, cap=True)
     # snorkel: J tube from the frame's left end rising up and slightly out
     p0 = Vector(ring[36]) + Vector((-0.02 * D, 0.02 * D, 0))
     sn = [tuple(p0 + Vector((-0.06 * D * math.sin(t * 1.2), 0.01 * D, 0.55 * D * t))) for t in [k / 24 for k in range(25)]]

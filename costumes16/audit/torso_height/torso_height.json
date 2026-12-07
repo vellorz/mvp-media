@@ -1,0 +1,301 @@
+{
+ "rick": [
+  {
+   "name": "redshirt07",
+   "cls": "regular",
+   "HW": 272,
+   "torso_HW": 1.07,
+   "torso_HH": 1.113,
+   "legs_HH": 1.357,
+   "note": ""
+  },
+  {
+   "name": "woman09",
+   "cls": "regular",
+   "HW": 459,
+   "torso_HW": 1.024,
+   "torso_HH": 1.065,
+   "legs_HH": 0.827,
+   "note": "low camera"
+  },
+  {
+   "name": "cowboy07",
+   "cls": "regular",
+   "HW": 480,
+   "torso_HW": 0.935,
+   "torso_HH": 0.973,
+   "legs_HH": null,
+   "note": "long vest; feet cut"
+  },
+  {
+   "name": "police13",
+   "cls": "round",
+   "HW": 508,
+   "torso_HW": 0.768,
+   "torso_HH": 0.798,
+   "legs_HH": null,
+   "note": "close low angle; legs perspective"
+  },
+  {
+   "name": "glasses13",
+   "cls": "regular",
+   "HW": 127,
+   "torso_HW": 0.835,
+   "torso_HH": 0.868,
+   "legs_HH": 1.474,
+   "note": "small figure"
+  },
+  {
+   "name": "yellow21",
+   "cls": "regular",
+   "HW": 183,
+   "torso_HW": 0.781,
+   "torso_HH": 0.813,
+   "legs_HH": 1.137,
+   "note": "walking, knees bent"
+  },
+  {
+   "name": "small23",
+   "cls": "slim",
+   "HW": 185,
+   "torso_HW": 0.935,
+   "torso_HH": 0.973,
+   "legs_HH": 1.287,
+   "note": ""
+  },
+  {
+   "name": "farmer05",
+   "cls": "regular",
+   "HW": 284,
+   "torso_HW": 0.901,
+   "torso_HH": 0.937,
+   "legs_HH": 1.326,
+   "note": ""
+  },
+  {
+   "name": "tophat23",
+   "cls": "regular",
+   "HW": 378,
+   "torso_HW": 0.915,
+   "torso_HH": 0.952,
+   "legs_HH": 1.266,
+   "note": ""
+  },
+  {
+   "name": "ranger24",
+   "cls": "regular",
+   "HW": 306,
+   "torso_HW": 0.814,
+   "torso_HH": 0.846,
+   "legs_HH": 0.989,
+   "note": ""
+  },
+  {
+   "name": "whitehat25",
+   "cls": "slim",
+   "HW": 225,
+   "torso_HW": 0.858,
+   "torso_HH": 0.892,
+   "legs_HH": 1.095,
+   "note": ""
+  },
+  {
+   "name": "police02",
+   "cls": "regular",
+   "HW": 294,
+   "torso_HW": 0.803,
+   "torso_HH": 0.835,
+   "legs_HH": 0.909,
+   "note": "near camera"
+  },
+  {
+   "name": "greenR22",
+   "cls": "round",
+   "HW": 224,
+   "torso_HW": 1.107,
+   "torso_HH": 1.151,
+   "legs_HH": null,
+   "note": "beard covers the torso top; one leg raised"
+  },
+  {
+   "name": "purple25",
+   "cls": "robe",
+   "HW": 353,
+   "torso_HW": 1.207,
+   "torso_HH": 1.255,
+   "legs_HH": 0.642,
+   "note": "long official robe"
+  },
+  {
+   "name": "white22",
+   "cls": "tunic",
+   "HW": 184,
+   "torso_HW": 1.283,
+   "torso_HH": 1.334,
+   "legs_HH": 1.266,
+   "note": ""
+  },
+  {
+   "name": "blue22",
+   "cls": "tunic",
+   "HW": 234,
+   "torso_HW": 1.333,
+   "torso_HH": 1.387,
+   "legs_HH": null,
+   "note": "feet cut"
+  }
+ ],
+ "ours": [
+  {
+   "name": "customsA_6v",
+   "cls": "customs",
+   "HW": 102,
+   "torso_HW": 1.108,
+   "torso_HH": 1.152,
+   "legs_HH": 1.142,
+   "note": ""
+  },
+  {
+   "name": "police_6v",
+   "cls": "police",
+   "HW": 118,
+   "torso_HW": 1.051,
+   "torso_HH": 1.093,
+   "legs_HH": 1.093,
+   "note": "walking 3/4-ish"
+  },
+  {
+   "name": "customsB_6v",
+   "cls": "customs",
+   "HW": 113,
+   "torso_HW": 1.08,
+   "torso_HH": 1.123,
+   "legs_HH": 1.215,
+   "note": ""
+  },
+  {
+   "name": "sailor_6v",
+   "cls": "sailor",
+   "HW": 108,
+   "torso_HW": 1.065,
+   "torso_HH": 1.107,
+   "legs_HH": 1.252,
+   "note": ""
+  },
+  {
+   "name": "flatcap_6v",
+   "cls": "flatcap",
+   "HW": 125,
+   "torso_HW": 0.968,
+   "torso_HH": 1.007,
+   "legs_HH": 1.156,
+   "note": ""
+  },
+  {
+   "name": "customs_6s",
+   "cls": "customs",
+   "HW": 94,
+   "torso_HW": 0.989,
+   "torso_HH": 1.029,
+   "legs_HH": 1.084,
+   "note": ""
+  },
+  {
+   "name": "sailor_6s",
+   "cls": "sailor",
+   "HW": 86,
+   "torso_HW": 1.081,
+   "torso_HH": 1.125,
+   "legs_HH": 1.125,
+   "note": ""
+  },
+  {
+   "name": "vestA_6s",
+   "cls": "vest",
+   "HW": 129,
+   "torso_HW": 0.946,
+   "torso_HH": 0.984,
+   "legs_HH": null,
+   "note": "low angle; feet cut"
+  },
+  {
+   "name": "vestB_6s",
+   "cls": "vest",
+   "HW": 133,
+   "torso_HW": 0.977,
+   "torso_HH": 1.017,
+   "legs_HH": null,
+   "note": "feet cut"
+  }
+ ],
+ "stats": {
+  "rick_capsule_torso_HW": {
+   "n": 13,
+   "med": 0.901,
+   "iqr": [
+    0.814,
+    0.935
+   ]
+  },
+  "rick_capsule_torso_HH": {
+   "n": 13,
+   "med": 0.937,
+   "iqr": [
+    0.846,
+    0.973
+   ]
+  },
+  "rick_capsule_legs_HH": {
+   "n": 10,
+   "med": 1.202,
+   "iqr": [
+    1.016,
+    1.316
+   ]
+  },
+  "rick_tunic_robe_torso_HW": {
+   "n": 3,
+   "med": 1.283,
+   "iqr": [
+    1.245,
+    1.308
+   ]
+  },
+  "ours_torso_HW": {
+   "n": 9,
+   "med": 1.051,
+   "iqr": [
+    0.977,
+    1.08
+   ]
+  },
+  "ours_torso_HH": {
+   "n": 9,
+   "med": 1.093,
+   "iqr": [
+    1.017,
+    1.123
+   ]
+  },
+  "ours_legs_HH": {
+   "n": 7,
+   "med": 1.142,
+   "iqr": [
+    1.109,
+    1.185
+   ]
+  },
+  "rick_videos": [
+   "v02",
+   "v05",
+   "v07",
+   "v09",
+   "v13",
+   "v21",
+   "v22",
+   "v23",
+   "v24",
+   "v25"
+  ]
+ }
+}

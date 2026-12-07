@@ -37,9 +37,26 @@ IDLE_HIDE_FAR = True
 ROUND_SHX = 0.158
 
 
-def root3q(L, ch, sx, hx, hz):
+def q_at(ch, f):
+    """(facing, near) of the 3/4 top card shown at frame f, or None. Per-frame source (Reykjavik 22:45Z): ch['q_ranges'] =
+    [(f0, f1, facing, near)], inclusive frames where a qL/qR top is visible (facing -1 qL / +1 qR; near = rig sx of the arm nearest
+    the camera), appended by the turn-combo events and verbs609 pose turns before L.finish. Fallback: the static ch['view'] tags."""
+    R = ch.get('q_ranges')
+    if R:
+        if f is None: return None
+        for f0, f1, fac, nr in R:
+            if f0 <= f <= f1: return fac, nr
+        return None
+    if ch.get('view') in ('3q', 'side'):
+        nr = ch.get('near', 1); return ch.get('facing', -nr), nr
+    return None
+
+
+def root3q(L, ch, sx, hx, hz, q=None):
     """(u, dz) for arm sx of a 3/4/side character in the rig's own u (x = sx * shx * u), or None to defer to the old rule"""
-    near = ch.get('near', 1); facing = ch.get('facing', -near)
+    if q is None: q = q_at(ch, ch.get('_arm16_f'))
+    if q is None: return None
+    facing, near = q
     if sx != near or ch.get('idle'): return None
     if ch.get('walk3q') or ch.get('walk'): return None
     k, dz = (U_HIGH, DZ_HIGH) if hz > 0.15 else (U_ACTIVE, DZ_ACTIVE)
@@ -54,46 +71,53 @@ def apply(L, force=False):
         t, _, z = L.GEO['round']; L.GEO['round'] = (t, ROUND_SHX, z)
     old_u = L._u_for_hand
     def _u_for_hand(ch, hx, hz, sx=1):
-        if ch.get('view') in ('3q', 'side'):
-            r = root3q(L, ch, sx, hx, hz)
+        q = q_at(ch, ch.get('_arm16_f'))
+        if q is not None:
+            r = root3q(L, ch, sx, hx, hz, q)
             if r is not None: return r
         return old_u(ch, hx, hz, sx)
     L._u_for_hand = _u_for_hand
     old_rhand = L.rhand
     def rhand(ch, sx, f, hx, hz, root=None, fold=None):
-        old_rhand(ch, sx, f, hx, hz, root, fold)
-        if ch.get('view') in ('3q', 'side'):
-            near = ch.get('near', 1); ev = ch.setdefault('arm16', {})
-            if sx == near: ev.setdefault('near', []).append((f, not ch.get('idle') and not ch.get('walk') and not ch.get('walk3q')))
-            else: ev.setdefault('far', []).append((f, hz > 0.15))
+        ch['_arm16_f'] = f
+        try: old_rhand(ch, sx, f, hx, hz, root, fold)
+        finally: ch.pop('_arm16_f', None)
+        q = q_at(ch, f)
+        ev = ch.setdefault('arm16', {})
+        # events are logged per arm side (rig sx); which side is 'near' is decided per frame in far_hidden_ranges
+        ev.setdefault('side%+d' % sx, []).append((f, not ch.get('idle') and not ch.get('walk') and not ch.get('walk3q'), hz > 0.15))
     L.rhand = rhand
     old_finish = L.finish
     def finish(ch, blink_every=34):
         ch = old_finish(ch, blink_every)
-        for a, b in far_hidden_ranges(ch): hide_arm(L, ch, -ch.get('near', 1), a, b)
+        for sx_far, a, b in far_hidden_ranges(ch): hide_arm(L, ch, sx_far, a, b)
         return ch
     L.finish = finish
     return True
 
 
 def far_hidden_ranges(ch):
-    """frames where the near arm is active (or the character stands idle on a 3/4 card) and the far hand is not raised -> far arm
-    hidden"""
+    """[(far sx, a, b)]: frames on a 3/4 card (q_at) where the near arm is active (or the character stands idle) and the far hand is
+    not raised -> the far arm is hidden. Per frame, so a shot that turns qL -> front -> qR hides the right arm only while each 3/4 top
+    shows."""
     ev = ch.get('arm16') or {}; a_, b_ = ch['rng']
-    idle3q = IDLE_HIDE_FAR and ch.get('view') == '3q' and ch.get('idle')
-    if idle3q:
-        ev = dict(ev); ev['near'] = [(a_, True)]          # idle 3/4: treat as 'near active' for the whole range (far raised still shows)
-    if not ev.get('near'): return []
-    def state(lst, g, default):
+    def state(lst, g, idx, default):
         s = default
-        for f, v in sorted(lst):
-            if f <= g: s = v
+        for e in sorted(lst):
+            if e[0] <= g: s = e[idx]
         return s
     out = []
     for g in range(a_, b_ + 1):
-        hide = state(ev.get('near', []), g, False) and not state(ev.get('far', []), g, False)
-        if hide and out and out[-1][1] == g - 1: out[-1][1] = g
-        elif hide: out.append([g, g])
+        q = q_at(ch, g)
+        hide = False; far = None
+        if q is not None:
+            fac, near = q; far = -near
+            near_active = state(ev.get('side%+d' % near, []), g, 1, False)
+            if IDLE_HIDE_FAR and ch.get('idle'): near_active = True
+            far_raised = state(ev.get('side%+d' % far, []), g, 2, False)
+            hide = near_active and not far_raised
+        if hide and out and out[-1][0] == far and out[-1][2] == g - 1: out[-1][2] = g
+        elif hide: out.append([far, g, g])
     return [tuple(r) for r in out]
 
 

@@ -6,7 +6,7 @@ L.card_mat=_cm
 sc=L.init(4); L.ARM2=True; L.ROOT_AUTO=True
 cam,tg=L.cam('T',50)
 print('apply',arm16.apply(L,force=True))
-ch=L.char('C0','teacher','T',(0,0,0),(0,40),'neutral',arms=('arm','arm')); ch['view']='3q'; ch['facing']=-1; ch['near']=1
+ch=L.char('C0','teacher','T',(0,0,0),(0,40),'neutral',arms=('arm','arm')); ch['q_ranges']=[(0,40,-1,1)]
 L.rhand(ch,1,0,0.10,-0.42); L.rhand(ch,-1,0,-0.10,-0.42)     # idle-ish start (both) -> near active by default (not idle)
 L.rhand(ch,1,10,0.45,-0.02)   # reach toward the facing side (viewer-left) at chest height
 L.rhand(ch,1,25,0.30,0.30)    # high raise

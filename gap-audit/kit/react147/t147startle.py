@@ -21,9 +21,9 @@ def key(f,x,z,ry,rx):
     hat.location=(x,0.0,z); hat.rotation_euler=(math.radians(rx),math.radians(ry),0); hat.keyframe_insert('location',frame=f); hat.keyframe_insert('rotation_euler',frame=f)
 for f in range(W-1): key(f,seat[0],seat[2],0,0)
 key(W-1,seat[0]+0.01*D,seat[2]+0.07*D,-10,4)            # in-between: tips as the head rises
-x,z,ry,rx=seat[0]+0.06*D,seat[2]+0.30*D,8,10; vx,vz=0.13*D,0.16*D
+x,z,ry,rx=seat[0]+0.05*D,seat[2]+0.16*D,6,6; vx,vz=0.12*D,0.12*D
 for f in range(W,N):
-    key(f,x,z,ry,rx); x+=vx; z+=vz; vz=max(-0.03*D,vz*0.62-0.004*D); vx*=0.985; ry+=12; rx+=5
+    key(f,x,z,ry,rx); x+=vx; z+=vz; vz=max(-0.02*D,vz*0.75-0.003*D); vx*=0.985; ry+=12; rx+=5
 for fc in hat.animation_data.action.fcurves:
     for k in fc.keyframe_points: k.interpolation='CONSTANT'
 L.kloc(cam,0,(0.1,-2.6,1.25)); L.kloc(tg,0,(0.18,0,1.25)); L.kloc(cam,W+4,(0.1,-2.6,1.25)); L.kloc(tg,W+4,(0.18,0,1.25)); L.kloc(cam,N-1,(0.15,-2.4,1.28)); L.kloc(tg,N-1,(0.24,0,1.28)); L._const(cam); L._const(tg)

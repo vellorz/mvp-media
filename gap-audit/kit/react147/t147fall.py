@@ -5,7 +5,7 @@
 import sys,os,math; sys.path.insert(0,'/root/cc/src'); sys.path.insert(0,'/root/mm/gap-audit/kit/hat3d'); sys.path.insert(0,'/root/mm/gap-audit/kit/react147')
 import bpy, lib as L, motion as MO, hat3d as H3
 from mathutils import Vector
-OUT=sys.argv[sys.argv.index('--')+1]; N=44; T=8; D=0.40
+OUT=sys.argv[sys.argv.index('--')+1]; N=50; T=8; D=0.40
 sc=L.init(N); sc.frame_start=0; sc.frame_end=N-1
 cam,tg=L.cam('S',75); cam.data.dof.use_dof=False; cam.data.sensor_fit='HORIZONTAL'; cam.data.sensor_width=36
 ch=L.char('S0','teacher','S',(0,0,0),(0,N-1),'neutral',arms=('arm','arm'))
@@ -14,15 +14,16 @@ L.combo(ch,T-3,'fall_face',1,face='neutral')
 ln=L._lean_rig(ch); wh=ch['split']['whole']; hp=ch['hp']
 H0=ln.location.z   # hip height above the feet
 # per frame after T: (torso pitch deg, leg angle from vertical deg, hip drop fraction for the buckle, head counter-tilt deg)
-P=[(0,0,0,0),(4,4,0.05,-2),(9,6,0.10,-5),(15,8,0.14,-8),       # buckle: knees forward, hips drop
-   (24,14,0.10,-12),(34,22,0.06,-15),(45,32,0.03,-18),(56,44,0.0,-20),(67,56,0,-20),(78,68,0,-18),(86,78,0,-14),   # pitch, accelerating
-   (90,84,0,-8)]   # impact
+P=[(0,0,0,0),(2,2,0.03,-1),(4,4,0.06,-3),(7,5,0.09,-5),(10,6,0.12,-7),(13,7,0.15,-9),(16,8,0.17,-11),(19,9,0.18,-12),   # buckle 7 f (Rick #07 16.83-17.07): knees forward, hips drop
+   (27,18,0.12,-15),(38,30,0.06,-18),(51,44,0.0,-20),(64,58,0,-20),(77,70,0,-16),(86,79,0,-12),   # pitch 6 f, accelerating
+   (90,84,0,-8)]   # impact (Rick ~17.30, 14 f after the buckle starts)
+NB=7
 FX=0.0   # feet x (planted)
 def hip_at(i):
     th,phi,drop,hd=P[min(i,len(P)-1)]
     Lg=H0*(1-drop)
-    if i<=3:   # buckle: hips straight down and a little forward (knees bend, feet planted)
-        return Vector((0.02*i, 0, H0*(1-drop))), th, hd, True
+    if i<=NB:   # buckle: hips straight down and a little forward (knees bend, feet planted)
+        return Vector((0.01*i, 0, H0*(1-drop))), th, hd, True
     return Vector((FX+H0*math.sin(math.radians(phi)), 0, max(0.10, H0*math.cos(math.radians(phi))))), th, hd, False
 for f in range(N):
     i=f-T
@@ -52,9 +53,9 @@ def legpts(f):
     for k,s in enumerate((-1,1)):
         hipw=M@Vector((s*HX,0.004,0)); 
         if i<0: foot=Vector((s*HX,0.004,0.02)); knee=(hipw+foot)/2
-        elif i<=3:   # buckle: feet planted, knees pushed forward (+x) and apart
+        elif i<=NB:   # buckle: feet planted, knees pushed forward (+x) and apart
             foot=Vector((s*HX,0.004,0.02)); mid=(hipw+foot)/2; Lh=H0/2; d=(hipw-foot).length/2
-            bend=math.sqrt(max(0,Lh*Lh-d*d)); knee=mid+Vector((bend*0.9,0,0))+Vector((s*0.02*i,0,0))
+            bend=math.sqrt(max(0,Lh*Lh-d*d)); knee=mid+Vector((bend*0.9,0,0))+Vector((s*0.01*i,0,0))
         else:   # straight legs trailing from the hip back to the feet on the ground (slight knee bend for life)
             dirv=(hipw-Vector((FX+s*0.03,0.004,0.02))); dirv.normalize(); foot=hipw-dirv*H0*0.98; foot.z=max(foot.z,0.02)
             knee=(hipw+foot)/2+Vector((0,0,0.02))
@@ -89,13 +90,14 @@ for f in range(T+1):
 sc.frame_set(T); p0=(hp.matrix_world@Vector((0,0,0.386-0.20*D))).copy()
 for k in range(1,N-T):
     f=T+k; hang=k<22
-    if hang: loc=p0+Vector((0.006*k,0,0.012*min(k,5)-0.0015*max(0,k-5))); rot=(math.radians(4*math.sin(k/3)),math.radians(-3-0.8*k),0)
+    hang=k<26
+    if hang: loc=p0+Vector((0.006*k,0,0.010*min(k,5)-0.0008*max(0,k-5))); rot=(math.radians(4*math.sin(k/3)),math.radians(-3-0.8*k),0)
     else:
-        u=min(1,(k-22)/6); sc.frame_set(f); tgt=hp.matrix_world@Vector((-0.05,0,0.30)); loc=p0.lerp(tgt,u*u)+Vector((0.006*k,0,0)); rot=(0,math.radians(-20-60*u*u),0)
+        u=min(1,(k-26)/6); sc.frame_set(f); tgt=hp.matrix_world@Vector((-0.05,0,0.30)); loc=p0.lerp(tgt,u*u)+Vector((0.006*k,0,0)); rot=(0,math.radians(-20-60*u*u),0)
     hk(f,loc,rot)
 L._const(hat)
-L.kloc(cam,0,(0.25,-3.0,0.85)); L.kloc(tg,0,(0.25,0,0.82)); L.kloc(cam,T+3,(0.25,-3.0,0.85)); L.kloc(tg,T+3,(0.25,0,0.82))
-L.kloc(cam,T+12,(0.55,-2.6,0.55)); L.kloc(tg,T+12,(0.6,0,0.38)); L._const(cam); L._const(tg)
+L.kloc(cam,0,(0.25,-3.0,0.95)); L.kloc(tg,0,(0.25,0,0.92)); L.kloc(cam,T+6,(0.25,-3.0,0.95)); L.kloc(tg,T+6,(0.25,0,0.92))
+L.kloc(cam,T+15,(0.75,-3.3,0.95)); L.kloc(tg,T+15,(0.70,0,0.72)); L._const(cam); L._const(tg)
 gr=L.flat('ground',(0.78,0.62,0.40),0.9); L.box('ground',(0,2,-0.05),(14,14,0.1),gr)
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs['Color'].default_value=(0.25,0.45,0.85,1); w.node_tree.nodes['Background'].inputs['Strength'].default_value=0.7
 bpy.ops.object.light_add(type='SUN',rotation=(math.radians(55),0,math.radians(-30))); s_=bpy.context.object.data; s_.energy=3.0; s_.use_shadow=False

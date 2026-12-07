@@ -1,0 +1,7 @@
+{"dur":60,"_note":"layout modelled on Rick #10 cue STRUCTURE (5 cues, instant swaps on tone/time cuts, 2 stingers); keys/tempos/instruments our own",
+ "cues":[{"t0":0,"t1":10.0,"bpm":114,"key":"D","prog":"quirky","inst":["pizz","marimba","bass","rim"]},
+  {"t0":10.0,"t1":27.0,"bpm":126,"key":"E","prog":"min","inst":["pizz","keys","bass","drums"]},
+  {"t0":27.0,"t1":36.2,"bpm":88,"key":"C","prog":"dark","inst":["pad","glock","bass"]},
+  {"t0":36.2,"t1":45.6,"bpm":128,"key":"G","prog":"maj","inst":["guitar","pizz","bass","drums"]},
+  {"t0":45.6,"t1":60.0,"bpm":92,"key":"A","prog":"min2","inst":["pad","keys","glock","bass"],"xfade_in":0.6}],
+ "stingers":[{"t":36.0,"kind":"chime"},{"t":58.8,"kind":"hit"}]}

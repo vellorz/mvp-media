@@ -120,9 +120,42 @@ wd = bpy.data.lights.new("wash", "AREA"); wd.energy = float(E("WASHW", "220")); 
 wo = bpy.data.objects.new("wash", wd); wo.location = (-0.8, -0.8, 2.7); col.objects.link(wo); wo.rotation_euler = (Vector((-0.8, BY, 1.4)) - wo.location).to_track_quat("-Z", "Y").to_euler()
 cf = bpy.data.lights.new("cool", "AREA"); cf.energy = float(E("COOLW", "60")); cf.color = (0.55, 0.65, 1.0); cf.size = 1.3
 co = bpy.data.objects.new("cool", cf); co.location = (WX0 + 0.7, BY - 0.3, 1.6); co.rotation_euler = (math.radians(-90), 0, 0); col.objects.link(co)
+if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, real CC0 props by DRESSING R1-R8, cast key from camera side, motes
+    import phfetch as P
+    os.environ.setdefault("PH_CACHE", "/home/user/kit/cache")
+    swap = {"rk_floor_bs": R.pbr("rk_pfloor_bs", P.tex("wood_floor_worn"), tile=1.6, tint=f3("FLOORT", "1.0,.80,.62")),
+            "rk_wall_bs": R.pbr("rk_pwall_bs", P.tex("painted_plaster_wall"), tile=1.5, tint=f3("WALLT", ".85,.26,.20"))}
+    for o in bpy.data.objects:
+        if o.type == "MESH":
+            for sl in o.material_slots:
+                if sl.material and sl.material.name in swap: sl.material = swap[sl.material.name]
+    def ph(name, loc, rz=0.0, s=1.0):
+        try:
+            c_, objs = R.import_gltf(P.model(name, "1k"), name)
+            emp = bpy.data.objects.new("ph_" + name, None); col.objects.link(emp)
+            for o in objs:
+                if o.parent is None: o.parent = emp
+            emp.location = loc; emp.rotation_euler = (0, 0, math.radians(rz)); emp.scale = (s, s, s); bpy.context.view_layer.update()
+            zs = [(o.matrix_world @ Vector(c)).z for o in objs if o.type == "MESH" for c in o.bound_box]
+            if zs: emp.location.z += loc[2] - min(zs)
+        except Exception as ex: print("skip", name, ex)
+    for nm, loc, rz in ((E("NEARP", "ArmChair_01"), f3("NEARL", "-1.9,-0.3,0"), 35), ("side_table_01", (-2.6, 0.2, 0), 0), ("desk_lamp_arm_01", (-2.6, 0.2, 0.62), 160),
+                        ("book_encyclopedia_set_01", (1.15, 1.3, 1.045), 180), ("decorative_book_set_01", (2.0, 1.25, 1.41), 170), ("brass_candleholders", (1.95, 1.4, 1.045), 0),
+                        ("wicker_basket_01", (0.4, 2.6, 0), 10), ("wooden_stool_02", (0.9, 0.7, 0), 25), ("wall_clock", (-2.85, 0.6, 2.2), 90),
+                        ("vintage_suitcase", (-1.2, 2.55, 0), 80), ("Lantern_01", (2.6, 1.3, 1.045), 0), ("wooden_crate_02", (2.65, 2.5, 0), 5),
+                        ("vintage_telephone_wall_clock", (2.9, 0.4, 1.6), -90)):
+        ph(nm, loc, rz)
+    if E("CAMFILL", "0") != "0":
+        kd = bpy.data.lights.new("camfill", "AREA"); kd.energy = float(E("CAMFILL")); kd.color = (1.0, 0.85, 0.7); kd.size = 1.5
+        ko = bpy.data.objects.new("camfill", kd); ko.location = f3("CAMFILLL", "1.6,-1.6,2.0"); ko.rotation_euler = (math.radians(70), 0, math.radians(20)); col.objects.link(ko)
+        ko.visible_camera = False; ko.visible_glossy = False
+    mote = emit("rk_mote_bs", (1.0, 0.75, 0.45), 1.2)
+    for i in range(140):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rr.uniform(0.0015, 0.004), location=(rr.uniform(-2, 2), rr.uniform(0, BY - 0.5), rr.uniform(0.8, RH - 0.3)))
+        bpy.context.object.data.materials.append(mote)
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.01, 0.015, 0.04, 1)
 if E("CHAR", "1") == "1":
-    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), (-0.5, 1.2, 0), height=1.3, yaw=0.0, name="ca")
+    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "-0.5,1.2,0"), height=1.3, yaw=0.0, name="ca")
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "17")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_start = 0.05
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "-0.3,-1.6,1.35"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "0"))))

@@ -64,6 +64,14 @@ PRESETS = {
         notes=["our own Reykjavik Christmas street (not a Rick copy): navy sky lights the set, warm practicals in frame",
                "near edge-cut parked car + character mid; scanned snow/paving (PHOTO2), CC0 street props (PHPROPS)",
                "PC: Fab Standard cars at the curbs with snow caps", "FONT=<path to Poppins-Bold.ttf> for the shop signs"]),
+    "bookshop": dict(
+        script="test_bookshop.py", rick="#23 16.5 s assay office (night interior); bookshop = our own Reykjavik interior",
+        env=dict(EXPO="-1.05", OUTE="0.9", WALLC=".42,.10,.08", SAT="0.9", WASHW="260", PENDW="150", RUGC=".36,.06,.06", KIT2="1",
+                 CAMFILL="120", CAMLOC="1.9,-1.3,1.6", YAW="28", PITCH="82", LENS="17", CHARL="0.3,0.9,0", NEARL="0.05,-0.45,0"),
+        target=dict(luma=.34, sat=.555, colorful=55), band=dict(luma=.05, sat=.12, colorful=20),
+        notes=["camera from behind the counter end looking across the room (Rick habit), 17 mm",
+               "near armchair edge-cut bottom-left (NEARL), character mid on the rug",
+               "KIT2: scanned wood_floor_worn + painted_plaster_wall + 13 Poly Haven props, CAMFILL hidden warm key"]),
 }
 
 def measure(path):

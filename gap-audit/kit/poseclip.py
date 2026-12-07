@@ -19,7 +19,7 @@ def pose(f,lean,aL,aR,legs,drop=0.0):
 # Rick #25 picks: straight into the bend over ~6 f, hold, straight up
 PL=[(1,0,-8,-8,'body'),(31,-15,-8,-8,'body'),(33,-35,-4,-4,'wide'),(35,-50,-2,-2,'wide'),(37,-56,-2,4,'wide'),   # down: arms swing plumb
     (58,-54,-2,4,'wide'),(60,-30,-6,-30,'body'),(62,-12,-8,-90,'body'),(64,4,-8,-125,'body'),(66,0,-8,-130,'body')]       # up: right arm lifts the find overhead
-for f,le,a,b,lg in PL: pose(f,le,a,b,lg,DROP*(1.0 if lg=='wide' else 0.0) if f not in (33,) else DROP*0.6)
+for f,le,a,b,lg in PL: pose(f,le,a,b,lg,DROP*(1.0 if lg=='wide' else 0.0))
 # faces: neutral -> focused squint on the bend -> happy with the find (hidden/unhidden cards, constant)
 FK=list(ch['F']); print('faces',FK)
 def face(f,k):

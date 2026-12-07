@@ -8,7 +8,7 @@ HIP0=1.45; ROWS=400.0; HIPROW=425; W,H=800,1050; SS=2
 K=(50,28,42,255); LEGC=(78,68,80,255); LW=26; LWI=13
 STYLES={
  # P frames/step, S stride HW, kick/reach/knee lift as fraction of leg, A bob HW (high at contact), lean deg, arm swing HW
- 'brisk': dict(P=10.7, S=1.25, kick=0.60, reach=0.40, passz=0.32, A=0.09, lean=15, arm=0.16, top='qR', hsq=0.075, htilt=5.0, hlag=0.03, tbody=4.0, hem=0.08, armbent=1, feat=1.0),   # head: Rick #07 21.4 s fold (G67)
+ 'brisk': dict(P=10.7, S=1.25, kick=0.60, reach=0.40, passz=0.32, A=0.09, lean=15, arm=0.16, top='qR', hsq=0.075, htilt=5.0, hlag=0.03, tbody=4.0, hem=0.08, armbent=1, armrick=1, farR=1, feat=1.0),   # head: Rick #07 21.4 s fold (G67)
  'walk':  dict(P=13, S=1.00, kick=0.40, reach=0.25, passz=0.22, A=0.11, lean=5,  arm=0.22, top='qR'),   # inferred between brisk and stroll
  # traced (low confidence, legs dark) from Rick #19 10.6 s policeman: quick SHORT steps ~5-6 f, feet low, head bob ~0.06 HW, upright, arms hang
  'stroll':dict(P=6, S=0.45, kick=0.14, reach=0.07, passz=0.10, A=0.05, lean=0,  arm=0.05, top='qR'),
@@ -38,6 +38,9 @@ def plan_walk(st,N):
             legs[s]=(fx,fz,toe)
         sw=math.cos(math.pi*(f/P))   # arm swing peaks at contact: the arm opposite the landing leg is forward (contralateral)
         if st.get('hands')=='behind': aL=[-0.32,-0.62]; aR=[-0.30,-0.60]
+        elif st.get('armrick'):   # G70 Rick #07 traced arm cycle: near arm drawn over the coat, far arm hidden behind the body; hands dwell at the ends
+            s2=math.cos(math.pi*(f/P)-0.37*math.pi); e=math.copysign(abs(s2)**0.6,s2)
+            aL=[0.18+0.36*e,-0.44-0.04*(1-e)/2]; aR=[0.18-0.36*e,-0.44-0.04*(1+e)/2]
         elif st.get('armbent'):   # G68 Rick #07: elbows bent, hands at belt height, short fore-aft swing that trails the step ~0.1
             sw2=math.cos(math.pi*(f/P)-0.2*math.pi); A_=st['arm']
             aL=[0.10+A_*sw2,-0.56+0.04*abs(sw2)]; aR=[0.10-A_*sw2,-0.56+0.04*abs(sw2)]
@@ -50,7 +53,7 @@ def plan_walk(st,N):
         # G68 body: torso pitch ±tb deg (back at the top, forward at the low, 1 f ahead of the head), hem/coat sway
         # (Rick #07 coat panel: ±5 deg / 0.16 HW behind, furthest back ~0-1 f after the head's low)
         tb=st.get('tbody',0.0)*(-math.cos(2*math.pi*(u-0.08))); hem=st.get('hem',0.0)*(-math.cos(2*math.pi*(u-0.55)))
-        out.append(dict(f=f,root=[v*f*0.43,0.0],hip=[0.0,hipz],lean=st['lean']+tb,top=st['top'],legs=legs,hL=hL,hR=hR,aL=aL,aR=aR,head=head,body=dict(hem=hem),elb=-1 if st.get('armbent') else 0,face='neutral',ball='none'))
+        out.append(dict(f=f,root=[v*f*0.43,0.0],hip=[0.0,hipz],lean=st['lean']+tb,top=st['top'],legs=legs,hL=hL,hR=hR,aL=aL,aR=aR,head=head,body=dict(hem=hem),elb=-1 if st.get('armbent') else 0,far=('R' if st.get('farR') else ''),face='neutral',ball='none'))
     return out
 def knee(h,ft,Lt):   # noodle knee: bends FORWARD (+x) when the hip-foot distance is shorter than the leg
     dx,dz=ft[0]-h[0],ft[1]-h[1]; d=math.hypot(dx,dz); mx,mz=(h[0]+ft[0])/2,(h[1]+ft[1])/2

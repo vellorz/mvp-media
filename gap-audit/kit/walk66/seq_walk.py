@@ -68,32 +68,41 @@ for p in P:
     if 'head' in p:   # G67 head physics on the head pivot (pivot sits at the neck, so squash keeps the chin on the body)
         hd=p['head']; HP.location=(HP0.x,HP0.y,HP0.z+hd['dz']*HWm); HP.keyframe_insert('location',frame=f)
         HP.scale=(hd['sx'],1.0,hd['sy']); HP.keyframe_insert('scale',frame=f)
-        HP.rotation_euler=(HPR.x,HPR.y+math.radians(hd['tilt']),HPR.z); HP.keyframe_insert('rotation_euler',frame=f)
+        HP.rotation_euler=(HPR.x,HPR.y+math.radians(hd['tilt']-float(__import__('os').environ.get('HEADUP','1.2'))*p['lean']),HPR.z)   # G70: the head keeps only ~1/3 of the body lean (Rick #07 head ~8 deg forward on a ~15 deg body); HP.keyframe_insert('rotation_euler',frame=f)
     face=fk(p['face'])
     for k,o in ch['F'].items(): hide(o,f,k!=face)
-    rx=p['root'][0]; L.kloc(cam,f,(rx+0.10,-3.1,0.80)); L.kloc(tg,f,(rx+0.10,0,0.55))   # Rick tracks the walker side-on
+    rx=p['root'][0]; L.kloc(cam,f,(rx+0.10,-4.0,0.80)); L.kloc(tg,f,(rx+0.10,0,0.62))   # Rick tracks the walker side-on
 HATON=__import__('os').environ.get('HAT')
 if HATON:   # G67 hat follow-through probe: the hat rides the head pivot but trails the head's own bob/tilt by ~2 f (Rick #07)
-    HWH=0.75*L.HS*1.30; ZH=float(__import__('os').environ.get('HATZ','0.56'))*L.HS
-    hat=L.plane('S0_hat',(0,0,0),HWH,HWH*0.5,L.card_mat('hatm','/root/g61/seq/out/hat.png',emit=L.HEAD_EMIT,base=L.HEAD_BASE,tint=False),coll=C); hat.parent=HP
+    _e=__import__('os').environ; HPNG=_e.get('HATPNG','/root/g61/hat/hat_v2.png')
+    HWH=float(_e.get('HATW','1.80'))*HWm; HAR=float(_e.get('HATAR','2.786'))   # G70: hat card width in head-disc diameters (disc = HWm), image aspect
+    ZH=0.2535*L.HS+float(_e.get('HATDZ','0.5'))*HWm   # card centre = disc centre + HATDZ*D (0.5 puts the brim 0.15 D under the crown of the head, Rick #07)
+    hat=L.plane('S0_hat',(0,0,0),HWH,HWH/HAR,L.card_mat('hatm',HPNG,emit=L.HEAD_EMIT,base=L.HEAD_BASE,tint=False),coll=C); hat.parent=HP
     def hz(i): p=P[max(0,min(N-1,i))]; return p['hip'][1]+p.get('head',{}).get('dz',0)
     def ht(i): p=P[max(0,min(N-1,i))]; return p.get('head',{}).get('tilt',0)
     import sys as _s; _s.path.insert(0,'/root/g61/seq'); import secondary as SEC
     HZ=[hz(i) for i in range(N)]; HT=[ht(i) for i in range(N)]
     DZ,DA=SEC.follow_drag(HZ,parent_ang=HT,gz=1.0,ga=1.0,omega=1.2,zeta=0.8)   # G69: hat chases the head (Rick #07: hat lowest on the face at the head's top)
+    HPW=[]
+    for p in P: sc.frame_set(p['f']); bpy.context.view_layer.update(); HPW.append(math.degrees(HP.matrix_world.to_euler().y))
+    HPM=sum(HPW)/len(HPW); HBASE=float(_e.get('HATTILT','8'))   # G70: Rick's hat dips ~6-8 deg toward the walk; it does NOT inherit the body lean
     for p in P:
         f=p['f']
         hat.location=(0,-0.025,ZH+DZ[f]*HWm); hat.keyframe_insert('location',frame=f)
-        hat.rotation_euler=(hat.rotation_euler.x,math.radians(DA[f]),hat.rotation_euler.z); hat.keyframe_insert('rotation_euler',frame=f)
+        hat.rotation_euler=(hat.rotation_euler.x,math.radians(HBASE+(HPW[f]-HPM)+DA[f]-HPW[f]),hat.rotation_euler.z); hat.keyframe_insert('rotation_euler',frame=f)
+        continue
+        hat.rotation_euler=(hat.rotation_euler.x,math.radians(DA[f]+float(_e.get('HATROT','0'))),hat.rotation_euler.z); hat.keyframe_insert('rotation_euler',frame=f)
 for o in (root,wh,ln,cam,tg): L._const(o) if o in (wh,ln) else None
 # arms + ball need evaluated shoulder positions
 for p in P:
     f=p['f']; sc.frame_set(f); bpy.context.view_layer.update(); M=root.matrix_world
     for sx,key in ((-1,'hL'),(1,'hR')):
         ob,sp,mt=arms[sx]; S=ch['A'][sx]['piv'].matrix_world.translation.copy()
+        FAR=(p.get('far')=='R' and sx==1) or (p.get('far')=='L' and sx==-1)
+        if FAR: S=S+M.to_3x3()@Vector((0,0.06,0))   # G70: far arm lives BEHIND the torso card (Rick #07: only the forearm+hand show when it swings past the body)
         H=M@Vector((p[key][0]*HWm,-0.03,p[key][1]*HWm))
         ak='aL' if key=='hL' else 'aR'
-        if ak in p: H=S+M.to_3x3()@Vector((p[ak][0]*HWm,-0.02,p[ak][1]*HWm))   # hand relative to its own shoulder (side walk swing)
+        if ak in p: H=S+M.to_3x3()@Vector((p[ak][0]*HWm,(0.0 if FAR else -0.02),p[ak][1]*HWm))   # hand relative to its own shoulder (side walk swing)
         d=H-S; dl=d.length; Lt=LU+LF
         if dl>=Lt*0.995: H=S+d.normalized()*Lt*0.995; d=H-S; dl=d.length
         a=(LU*LU-LF*LF+dl*dl)/(2*dl); h=math.sqrt(max(0,LU*LU-a*a))
@@ -115,6 +124,7 @@ bpy.ops.object.light_add(type='SUN',rotation=(math.radians(55),0,math.radians(-3
 sc.camera=cam; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=6; sc.cycles.device='CPU'; sc.cycles.use_denoising=False
 r.resolution_x=540; r.resolution_y=960; sc.view_settings.view_transform='Standard'; r.fps=30
 r.filepath=OUT+'/f_'; r.image_settings.file_format='PNG'
+if __import__('os').environ.get('PROBE'): exec(open('/tmp/probe_rot.py').read()); raise SystemExit
 FR=__import__('os').environ.get('FR')
 if FR:
     for f in map(int,FR.split(',')): sc.frame_set(f); r.filepath=OUT+'/s_%03d.png'%f; bpy.ops.render.render(write_still=True)

@@ -1,7 +1,7 @@
 """C16 hat ink without the whole-scene Freestyle view map (Reykjavik 20:24Z: Freestyle on the main layer OOM'd at 13.7 GB on a
 full rvk set). Freestyle builds its view map from every object in the view layer it runs on, whatever the lineset selects. So:
   * a second view layer 'hatink' where every collection except the hats collection is EXCLUDED (view map = hats only),
-  * material override = holdout, 1 sample: the layer renders only the Freestyle strokes (alpha), cost ~0 (memory test: whole-scene
+  * Freestyle as a render pass (v2; a holdout material_override blanked the main layer's cards in 4.2), 1 sample, cost ~0 (memory test: whole-scene
     lineset +400 MB at 1.3 M faces and grows with the set; hats layer +0 MB over no Freestyle),
   * compositor: strokes are clipped to the hats' own visible area (IndexOB == pass_index on the main layer, grown by the line
     half-width) so a prop or arm in front of a hat still hides its lines, then alpha-over the main image.
@@ -25,7 +25,8 @@ def setup(sc, hats, pass_index=7, px=3.0, crease_deg=120, silhouette=True, main=
     main.use_freestyle = False; main.use_pass_object_index = True
     for o in hats.all_objects: o.pass_index = pass_index
     hl = sc.view_layers.get('hatink') or sc.view_layers.new('hatink')
-    hl.use_freestyle = True; hl.samples = 1; hl.material_override = _holdout()
+    hl.use_freestyle = True; hl.samples = 1
+    hl.freestyle_settings.as_render_pass = True   # v2 (Reykjavik 20:48Z): a holdout material_override blanked character cards on the MAIN layer in 4.2; read the Freestyle pass instead
     def walk(lc):
         for c in lc.children:
             if c.collection == hats: c.exclude = False
@@ -51,9 +52,11 @@ def setup(sc, hats, pass_index=7, px=3.0, crease_deg=120, silhouette=True, main=
     grow = nt.nodes.new('CompositorNodeDilateErode'); grow.mode = 'DISTANCE'; grow.distance = max(1, int(math.ceil(px / 2 + 1)))
     nt.links.new(idm.outputs[0], grow.inputs[0])
     sa = nt.nodes.new('CompositorNodeSetAlpha'); sa.mode = 'APPLY'
-    nt.links.new(hk.outputs['Image'], sa.inputs['Image'])
+    fsout = hk.outputs['Freestyle']
+    nt.links.new(fsout, sa.inputs['Image'])
+    sep = nt.nodes.new('CompositorNodeSeparateColor'); nt.links.new(fsout, sep.inputs[0])
     mul = nt.nodes.new('CompositorNodeMath'); mul.operation = 'MULTIPLY'
-    nt.links.new(hk.outputs['Alpha'], mul.inputs[0]); nt.links.new(grow.outputs[0], mul.inputs[1])
+    nt.links.new(sep.outputs['Alpha'], mul.inputs[0]); nt.links.new(grow.outputs[0], mul.inputs[1])
     nt.links.new(mul.outputs[0], sa.inputs['Alpha'])
     ao = nt.nodes.new('CompositorNodeAlphaOver'); ao.name = 'C16_hatink_over'
     nt.links.new(src, ao.inputs[1]); nt.links.new(sa.outputs[0], ao.inputs[2]); nt.links.new(ao.outputs[0], comp.inputs[0])

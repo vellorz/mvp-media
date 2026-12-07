@@ -49,6 +49,8 @@ VP = {
     # 48.64 "took over" (f1462): the apprentice stands wide to stack, leans back to balance the towers, then throws up in delight (1500)
     'S23_apprentice': dict(tgt=None, keys=[(1452, 0, 'wide', (None, None), 4), (1462, -12, 'wide', (None, None), 5), (1496, -20, 'wide', (None, None), 5)]),
     # 54.44 "book flood" (f1636): knocked back by the flood (it comes from screen right): lean back 30-40 deg away from it, arms up
+    # 55.58 "not bad for homework": the fisherman SITS on a bench reading in the shop window (pose card 'sit'), whole shot
+    'S27_fisherman': dict(tgt=None, bench=(0.7, 0.4), keys=[(1666, 0, 'sit', (None, None), 1)]),
     'S26_grandma': dict(tgt=('x', 1), keys=[(1630, 0, 'body', (-8, -8), 4), (1641, -30, 'wide', (-150, -140), 4), (1666, -30, 'wide', (-150, -140), 6)]),
     'S26_fishwife': dict(tgt=('x', 1), keys=[(1627, 0, 'body', (-8, -8), 4), (1640, -34, 'lunge', (-150, -150), 4), (1666, -34, 'lunge', (-150, -150), 6)]),
     'S26_girl': dict(tgt=('x', 1), keys=[(1633, 0, 'body', (None, -8), 4), (1643, -28, 'wide', (None, -150), 4), (1666, -26, 'wide', (None, -150), 6)]),
@@ -127,5 +129,10 @@ else:
                 arm(ch, sx, f, deg); prev_arm[sx] = deg
             _nk += 1
         _const_keys(ln, 'rotation_euler', kf); _const_keys(wh, 'location', kf)
+        if spec.get('bench'):   # seat under a 'sit' pose: top at the hem row after the drop (kit/posetest2.py), in root space
+            Hc = 1.1 * sy * L.HR; zc = ch['split']['zc']; dr = VP_POSE_D['sit'] * VP_LS * 1.1 * sy * L.HR / L.H1; top = (zc + Hc / 2 - 520 / L.H1 * Hc - dr) * ch['root'].scale[2]
+            sc.frame_set(keys[0][0]); p_ = ch['root'].matrix_world.translation; bw_, bd_ = spec['bench']
+            bn_ = box(inst + '_bench', (p_.x, p_.y + 0.22, top / 2), (bw_, bd_, top), flat('benchwood', lin((110, 76, 48)), 0.8), bv=0.02, coll=C(ch['shot']))
+            print('VERB609_BENCH', inst, round(top, 3))
         print('VERB609', inst, 'side', sd, 'keys', len(keys), 'window', a, b)
     print('VERB609_APPLIED', _nk)

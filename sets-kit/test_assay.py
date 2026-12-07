@@ -80,7 +80,7 @@ if PHOTO:   # S62: CC0 scanned PBR textures on the big surfaces (Rick's richest 
     f.data.materials.clear(); f.data.materials.append(pf)
 else:
     planks(-RWD / 2, RWD / 2, BY - RL, BY, 0.03, 0.16, pmats, rr)
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, BY - RL / 2, RH)); c_ = bpy.context.object; c_.scale = (RWD, RL, 1); bpy.ops.object.transform_apply(scale=True); c_.data.materials.append(tin_ceiling())
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, BY - RL / 2, RH)); c_ = bpy.context.object; c_.scale = (RWD, RL, 1); bpy.ops.object.transform_apply(scale=True); c_.data.materials.append(tin_ceiling(rgb=f3("TINC", ".78,.72,.58")))
 # walls: cream plaster above a dark green wainscot (1.0 m) with a wood chair rail; back wall has two window holes
 WIN = [(-1.6, 1.0, 2.2), (1.5, 1.0, 2.2)]   # (x centre, z bottom, z top), width 1.0
 def wall_x(x0, x1, z0, z1, y, mat):
@@ -138,9 +138,9 @@ bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.06, depth=0.18, locati
 ld = bpy.data.lights.new("oil", "POINT"); ld.energy = float(E("OILW", "15")); ld.color = (1.0, 0.65, 0.3); lo = bpy.data.objects.new("oil", ld); lo.location = (CSX + 0.3, BY - 0.95, 1.15); col.objects.link(lo)
 # long counter in the left foreground, running toward the back; gold pan + coins on top
 CX = float(E("COUNTX", "-1.0"))
-box("counter", (CX, BY - 4.3, 0.5), (0.9, 4.4, 1.0), wood, 0.01)
+box("counter", (CX, BY - 4.3, 0.5), (float(E("CW", "0.9")), 4.4, 1.0), wood, 0.01)
 if PHOTO:
-    box("ctop", (CX, BY - 4.3, 1.02), (1.05, 4.4, 0.05), R.pbr("rk_phtop", P.tex(E("TOPTEX", "wood_table_001")), tile=1.5, tint=f3("TOPTINT", "1.0,.75,.55"), hue_jitter=0.0), 0.01)
+    box("ctop", (CX, BY - 4.3, 1.02), (float(E("CW", "0.9")) + 0.15, 4.4, 0.05), R.pbr("rk_phtop", P.tex(E("TOPTEX", "wood_table_001")), tile=1.5, tint=f3("TOPTINT", "1.0,.75,.55"), hue_jitter=0.0), 0.01)
 else:
     planks(CX - 0.52, CX + 0.52, BY - 6.5, BY - 2.1, 1.045, 0.175, pmats, rr, gap=0.005, th=0.05)
 gold = bpy.data.materials.new("rk_dust"); gold.use_nodes = True; gp = gold.node_tree.nodes["Principled BSDF"]; gp.inputs["Base Color"].default_value = (0.92, 0.66, 0.05, 1); gp.inputs["Metallic"].default_value = 0.6; gp.inputs["Roughness"].default_value = 0.5
@@ -178,6 +178,38 @@ if E("DRESS", "0") == "1":   # S62: Rick packs the back third of an interior wit
     # framed pictures + pendulum case under the clock, hanging lantern near the stove
     for (x, z, w_, h_) in ((-0.95, 2.35, 0.4, 0.5), (2.4, 2.2, 0.6, 0.45)):
         box("pframe", (x, BY - 0.09, z), (w_, 0.03, h_), trim); box("pic", (x, BY - 0.11, z), (w_ - 0.08, 0.01, h_ - 0.08), S.flat_mat(f"rk_pic{x}", (0.35, 0.40, 0.30), 0.7))
+
+if E("PHPROPS", "0") == "1":   # S65: real scanned props (Poly Haven CC0) dressed by DRESSING_S65 rules (>=10 props, near edge-cut objects, small clutter, back wall >=60 % covered)
+    def ph(name, loc, rz=0.0, s=1.0, drop=True):
+        # S67 fix: multi-part Poly Haven models import as several root objects; parent them all to one empty so parts keep their offsets, then drop to loc z
+        try:
+            c_, objs = R.import_gltf(P.model(name, "1k"), name)
+            emp = bpy.data.objects.new("ph_" + name, None); col.objects.link(emp)
+            for o in objs:
+                if o.parent is None: o.parent = emp
+            emp.location = Vector(loc); emp.rotation_euler = (0, 0, math.radians(rz)); emp.scale = (s, s, s)
+            bpy.context.view_layer.update()
+            if drop:
+                zs = [(o.matrix_world @ Vector(c)).z for o in objs if o.type == "MESH" for c in o.bound_box]
+                if zs: emp.location.z += loc[2] - min(zs)
+            return objs
+        except Exception as ex: print("skip", name, ex)
+    for nm, loc, rz in (("vintage_cabinet_01", (2.1, BY - 0.35, 0), 180), ("drawer_cabinet", (-2.7, BY - 0.35, 0), 180), ("Shelf_01", (0.9, BY - 0.15, 1.35), 180)):
+        try: ph(nm, loc, rz)
+        except Exception as ex: print("skip", nm, ex)
+    for nm, loc, rz in (("Barrel_01", (2.3, BY - 1.3, 0), 20), ("Barrel_02", (2.6, BY - 2.1, 0), 70), ("wooden_crate_01", (1.7, BY - 0.9, 0), 8),
+                        ("wooden_bucket_01", (1.3, BY - 2.6, 0), 0), ("metal_jerrycan", (2.7, BY - 3.0, 0), 35), ("wooden_stool_01", (0.6, BY - 2.9, 0), 15),
+                        ("vintage_oil_lamp", (CSX + 0.35, BY - 0.85, 0.92), 0), ("brass_vase_01", (CSX - 0.3, BY - 0.8, 0.92), 0),
+                        ("book_encyclopedia_set_01", (0.9, BY - 0.15, 1.75), 180), ("brass_candleholders", (CX + 0.1, BY - 3.0, 1.07), 0),
+                        ("wall_clock", (-0.95, BY - 0.12, 2.35), 180), ("Lantern_01", (-1.0, BY - 1.6, 2.4), 0),
+                        ("Barrel_01", (1.25, 0.9, 0), 0)):   # last = NEAR edge-cut barrel at frame right
+        try: ph(nm, loc, rz)
+        except Exception as ex: print("skip", nm, ex)
+if E("MOTES", "0") == "1":   # S64: dust motes hang in the lamp light (Rick interiors, #23 4 s)
+    mote = emit("rk_mote", (1.0, 0.75, 0.45), 1.2)
+    for i in range(int(E("MOTEN", "160"))):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rr.uniform(0.0015, 0.004), location=(rr.uniform(-1.5, 1.5), rr.uniform(BY - 4.5, BY - 1.0), rr.uniform(0.8, RH - 0.3)))
+        bpy.context.object.data.materials.append(mote)
 if E("LIGHT", "") == "rick":   # S62: Rick interiors = warm practical pools + dark corners, no flat fill
     for o in bpy.data.objects:
         if o.type == "LIGHT":
@@ -185,7 +217,22 @@ if E("LIGHT", "") == "rick":   # S62: Rick interiors = warm practical pools + da
             if o.name.startswith("back"): o.data.energy = 25
             if o.name.startswith("stove"): o.data.energy = 120
             if o.name.startswith("oil") or o.name.startswith("bank"): o.data.energy *= 3
-            if o.name.startswith("pend"): o.data.energy = 220
+            if o.name.startswith("pend"): o.data.energy = float(E("PENDW", "220"))
+if E("COOLWIN", "0") == "1":   # S66: Rick #23 16.5 s warm/cool split: blue night light through the windows + blue bounce on the left wall vs orange stove/lamps
+    cw = float(E("COOLW", "60"))
+    for (x, z0, z1) in WIN:
+        ad = bpy.data.lights.new("coolwin", "AREA"); ad.energy = cw; ad.color = (0.35, 0.5, 1.0); ad.size = 1.0
+        ao = bpy.data.objects.new("coolwin", ad); ao.location = (x, BY + 0.3, (z0 + z1) / 2); ao.rotation_euler = (math.radians(-90), 0, 0); col.objects.link(ao)
+        ao.visible_camera = False; ao.visible_glossy = False
+    bd = bpy.data.lights.new("coolfill", "AREA"); bd.energy = float(E("COOLFILL", "40")); bd.color = (0.4, 0.55, 1.0); bd.size = 4
+    bo = bpy.data.objects.new("coolfill", bd); bo.location = (-RWD / 2 + 0.6, BY - 3.0, 2.2); bo.rotation_euler = (0, math.radians(-90), 0); col.objects.link(bo)
+    bo.visible_camera = False; bo.visible_glossy = False
+if E("CHAR2", "0") == "1":
+    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHAR2L", "-1.9,0.5,0.0"), height=1.5, yaw=math.radians(float(E("CHAR2YAW", "20"))))
+if E("CAMFILL", "0") != "0":   # S66: Rick lights the cast from the camera side (warm soft key), set stays in pools
+    kd = bpy.data.lights.new("camfill", "AREA"); kd.energy = float(E("CAMFILL")); kd.color = (1.0, 0.85, 0.7); kd.size = 1.5
+    ko = bpy.data.objects.new("camfill", kd); ko.location = f3("CAMFILLL", "0.3,-1.2,2.0"); ko.rotation_euler = (math.radians(70), 0, 0); col.objects.link(ko)
+    ko.visible_camera = False; ko.visible_glossy = False
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.01, 0.012, 0.02, 1)
 if E("CHAR", "1") == "1":
     S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "0.2,2.6,0.75"), height=1.5, yaw=0.0)

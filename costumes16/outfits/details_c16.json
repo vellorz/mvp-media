@@ -356,7 +356,7 @@
   ]
  },
  "capboy": {
-  "src": "Rick #24 t1.0 teal kid top (red tag kept as traced) + kids' neckline grammar",
+  "src": "Rick #24 t1.0 teal kid top (red tag kept as traced) + kids' neckline grammar; red tag CONFIRMED in #24 t1.0 (small, low centre-left) -> kept, shrunk to ~0.09 u x 0.11 v (was 0.15 x 0.15)",
   "conf": "INFERRED",
   "add": [
    {
@@ -389,7 +389,36 @@
      116
     ],
     "ink": false
+   },
+   {
+    "poly": [
+     [
+      0.44,
+      0.82
+     ],
+     [
+      0.53,
+      0.82
+     ],
+     [
+      0.53,
+      0.93
+     ],
+     [
+      0.44,
+      0.93
+     ]
+    ],
+    "fill": [
+     205,
+     55,
+     60
+    ],
+    "ink": 3
    }
+  ],
+  "drop": [
+   0
   ]
  },
  "suitguy": {
@@ -626,6 +655,199 @@
       ]
      }
     }
+   }
+  ]
+ },
+ "police": {
+  "src": "Rick #13 t17.8 FRONT (cap/v13_t17.8_a.png) + #02 t32: belt = near-black navy band across the FULL torso width at v .78-.89 (Rick band y355-400 of torso 50-440), square yellow buckle u .41-.55 slightly left of centre, thin edge; buckle in torso-box units u .39-.60 x v .775-.895 reads ~1.1:1 square on the card (u spans the narrower box side)",
+  "conf": "TRACED",
+  "drop": [
+   3,
+   4
+  ],
+  "add": [
+   {
+    "poly": [
+     [
+      0.0,
+      0.78
+     ],
+     [
+      1.0,
+      0.78
+     ],
+     [
+      1.0,
+      0.89
+     ],
+     [
+      0.0,
+      0.89
+     ]
+    ],
+    "fill": [
+     20,
+     22,
+     40
+    ],
+    "ink": 3
+   },
+   {
+    "poly": [
+     [
+      0.39,
+      0.775
+     ],
+     [
+      0.6,
+      0.775
+     ],
+     [
+      0.6,
+      0.895
+     ],
+     [
+      0.39,
+      0.895
+     ]
+    ],
+    "fill": [
+     240,
+     200,
+     70
+    ],
+    "ink": 3
+   }
+  ]
+ },
+ "camera19": {
+  "new": true,
+  "base": [
+   240,
+   128,
+   20
+  ],
+  "src": "Rick #19 t22 FRONT (gr/fresh/F_v19_t22.png) camera tourist: orange top, camera on a V neck strap (two thin dark lines from the collar to the camera's top corners), dark camera body with grey lens + red dot",
+  "conf": "TRACED",
+  "c16": {
+   "sil": "capsule_r"
+  },
+  "add": [
+   {
+    "strap": {
+     "pts": [
+      [
+       0.44,
+       0.05
+      ],
+      [
+       0.47,
+       0.18
+      ],
+      [
+       0.49,
+       0.3
+      ]
+     ],
+     "w": 0.034
+    }
+   },
+   {
+    "strap": {
+     "pts": [
+      [
+       0.64,
+       0.05
+      ],
+      [
+       0.62,
+       0.18
+      ],
+      [
+       0.59,
+       0.3
+      ]
+     ],
+     "w": 0.034
+    }
+   },
+   {
+    "poly": [
+     [
+      0.37,
+      0.3
+     ],
+     [
+      0.75,
+      0.3
+     ],
+     [
+      0.75,
+      0.49
+     ],
+     [
+      0.37,
+      0.49
+     ]
+    ],
+    "fill": [
+     58,
+     46,
+     52
+    ],
+    "ink": 6
+   },
+   {
+    "dot": [
+     0.56,
+     0.395
+    ],
+    "r": 0.062,
+    "fill": [
+     92,
+     92,
+     100
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.56,
+     0.395
+    ],
+    "r": 0.022,
+    "fill": [
+     190,
+     205,
+     215
+    ],
+    "ink": 2
+   },
+   {
+    "poly": [
+     [
+      0.66,
+      0.32
+     ],
+     [
+      0.72,
+      0.32
+     ],
+     [
+      0.72,
+      0.36
+     ],
+     [
+      0.66,
+      0.36
+     ]
+    ],
+    "fill": [
+     220,
+     50,
+     40
+    ],
+    "ink": 2
    }
   ]
  }

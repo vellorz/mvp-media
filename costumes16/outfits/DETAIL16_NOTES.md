@@ -31,3 +31,10 @@ The gap rank's "neck-scarf bow" (#12 14) is a gift-box ribbon, not a garment, so
 - The kid neckline curve reads faint. Rick's kid frames in this sample are small, so its weight is inferred.
 - On the 3/4 bowtie the far lobe squashes, as the remap expects. No Rick 3/4 bowtie frame has been checked.
 - The insurer's stripes in Rick slightly overrun the blade, like stickers. Ours are clipped.
+
+## v2 (Dec 7 ~22:00Z): audit/C16_GAP_RANK.md rows 4, 6, 7, 12, 13. Sheet audit/c16_details_v2.jpg
+- Row 4, legs: cast.py fills every leg tube with dk(c['legs'], 0.8), its "trouser colour" (r6det), so teacher (97,85,100), choirman, emperor (red) and others got coloured legs. Rick's legs are always ink. New kit limbs/legink16.py (LEGINK16=1) sets c['legs'] = (48,28,38) for every character, so dk() gives Rick ink (38,22,30); far legs stay 0.7 darker. This is card drawing only: no Blender rig code reads c['legs'], so the Reykjavik thread only needs LEGINK16=1 at card regen.
+- Row 7, police belt (#13 t17.8 + #02 t32): the near-black navy band (20,22,40) now spans the full torso at v .78-.89 (was .73-.85). The buckle is square: u .39-.60, v .775-.895, ink 3. It was a tall narrow strip, because u spans the narrower torso-box side. The rvk6v "navy narrow" look is mostly the Blender light on the band.
+- Row 6, collars: no change. Every casual Rick role already carries what its own frame shows (glassesguy collar button, office, railman, headband, bandana stripes). The kids' necklines and cardigans are in v1.
+- Row 12, boyF red tag: Rick capboy #24 t1.0 DOES show a small red tag low on the left-centre of the teal top. Kept and shrunk to 0.09 u x 0.11 v (was 0.15 x 0.15).
+- Row 13, straps: new template {"strap": {"pts", "w", "col"}}, a plain dark line over the garment in u,v, so view16 remaps it on 3/4. New TRACED role camera19 (Rick #19 t22): orange top, V neck strap, dark camera with grey lens and red dot. #14 t22 is NOT a sash: it is crossed red-gold collar bands on a robe, so no sash was added. ranger21's "radio strap" is already in lib_21_24.

@@ -6,6 +6,8 @@ details_c16.json entry: {"src", "conf": TRACED|INFERRED, "drop": [detail indices
       each line clipped to the convex tie blade
   {"bow": {"c": [u, v], "hw": half width (u), "hh": half height (v), "col": rgb, "knot": rgb, "ink": px}}  bowtie: two rounded lobes
       + a knot (Rick #19 23.8)
+  {"strap": {"pts": [[u, v], ...], "w": u width, "col": rgb (default Rick ink 38,22,30)}}  crossbody / neck strap: a plain dark
+      line drawn over the garment (Rick #19 t22 camera strap); u,v data, so view16 remaps it on 3/4 like any line
   {"tie": {"x": u centre, "top": v, "knot_h", "knot_w", "w_top", "w_bot", "tip": v, "col", "ink"}}  knot trapezoid + blade
 Dec 7 2026 costume thread, audit/C16_GAP_RANK.md items 3 + 5."""
 import json, os, copy
@@ -70,6 +72,8 @@ def expand_list(dets):
     for d in dets:
         if 'stripes' in d: out += _stripes(d['stripes'])
         elif 'bow' in d: out += _bow(d['bow'])
+        elif 'strap' in d:
+            st = d['strap']; out.append({'line': st['pts'], 'w': st.get('w', 0.022), 'col': list(st.get('col', (38, 22, 30))), 'ink': False})
         elif 'tie' in d:
             parts, blade = _tie(d['tie']); out += parts
             st = d['tie'].get('stripes')

@@ -1,0 +1,91 @@
+"""SCENE KIT (sets thread, Dec 7 2026): build any new scene at Rick's semi-real level from measured presets.
+
+Each preset = the script that builds that set type + the env recipe that landed in Rick's band + Rick's measured
+target numbers (one frame each, newest-five era) + the dressing/light checklist that got it there.
+
+usage:
+  python3 scenekit.py list
+  python3 scenekit.py build PRESET OUT.png [W H SPP] [KEY=VAL ...]   # runs Blender with the preset env (+ overrides)
+  python3 scenekit.py check PRESET OUT.png                            # measures OUT.png vs the preset's Rick target
+Env BLENDER = path to blender (default /home/user/blender-4.2.3-linux-x64/blender).
+PC-only presets (Fab/Megascans assets on D:) point at mvp-bridge ue5-sets/ scripts; run those on the PC.
+"""
+import os, sys, subprocess, json
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BLENDER = os.environ.get("BLENDER", "/home/user/blender-4.2.3-linux-x64/blender")
+
+# Rick targets: luma, sat, colourfulness (lookone scale, 540x960), band = tolerance used for PASS
+PRESETS = {
+    "interior_counter": dict(
+        script="test_assay.py", rick="#23 16.5 s assay office (night interior)",
+        env=dict(PHOTO="1", DRESS="1", PHPROPS="1", MOTES="1", LIGHT="rick", BY="4.4", CASEX="0.9", STOVEX="-0.3", STOVEW="260",
+                 COOLWIN="1", COOLW="120", CHAR2="1", CAMFILL="150", TINC=".55,.45,.32", CW="1.1", PENDW="90", EXPO="-0.8",
+                 CAMLOC="0,-2,1.7", YAW="16", PITCH="76", LENS="16", CHARL="0.25,-0.9,0.0", CHAR2L="-1.75,0.3,0.0", CHAR2YAW="10"),
+        target=dict(luma=.34, sat=.55, colorful=55), band=dict(luma=.05, sat=.12, colorful=15),
+        notes=["camera at the near end of the counter/table, ~1.7 m, looking down its length (16 mm)",
+               "hidden warm key on the cast from the camera side; set stays in warm pools; modest pendant",
+               "cool blue window light vs warm stove/lamps (COOLWIN)", "scanned floor/wall/counter textures (PHOTO)",
+               ">=10 real props, back wall >=60 % covered, near edge-cut object (DRESSING R1-R8)"]),
+    "garage": dict(
+        script="test_garage.py", rick="#24 36.6 s auto repair garage",
+        env=dict(PHPROPS="1", CAR="1", RAMPFRAME="1", RAMPS="1.7,2.6,-20", CARL="0.0,4.6,0", CARRZ="-70", EXPO="-0.35", SAT="1.25",
+                 MORT=".36,.32,.26", DADO=".015,.06,.045", FL1=".18,.165,.15", FL2=".16,.145,.13", FLR=".35", BAYW="350",
+                 WALLC=".52,.48,.42", WALL2C=".58,.52,.42", TUBEW="180", CAMLOC="1.9,0.4,1.5", YAW="22", PITCH="86", LENS="20", CARDETAIL="1", CARBLUNT="1"),
+        target=dict(luma=.46, sat=.19, colorful=32), band=dict(luma=.05, sat=.07, colorful=14),
+        notes=["hero car near, 3/4 front, ~45 % of frame (PC: Fab police sedan, ue5-sets/fab_garage_police.py)",
+               "colour from props (red chest, yellow jack, blue drum, poster), never global saturation (walls go mustard)",
+               "open-frame red tube ramps beside the front wheel"]),
+    "day_road": dict(
+        script="test_kitroad.py", rick="#21 18 s highway, cars close",
+        env=dict(KIT="photo", SUNAZ="-35", ROADTEX="asphalt_02", ROADTILE="1.2", ROADT=".95,1.0,1.15", TREEROWS="1", TREEHUE="0.55",
+                 TREESAT="0.9", TREEVAL="6.0", LEAFTR="0.4", LEAVES="1", HAZE="0.3", EXPO="0.4"),
+        target=dict(luma=.50, sat=.39, colorful=89), band=dict(luma=.06, sat=.08, colorful=30),
+        notes=["PC version (best): mvp-bridge ue5-sets/fab_road_still.py v7 + FAB_ROAD_RECIPE.md (Fab Standard cars, Megascans asphalt)",
+               "Standard view ~-0.7 EV; camera sees a cyan-blue gradient, reflections see a tree band",
+               "cars fill ~60 % of width, near car edge-cut; mixed round lime trees in 3-4 rows; one 3D cumulus"]),
+    "storm_road": dict(
+        script=None, rick="#24 48 s storm drive (chase cam)", pc="ue5-sets/fab_road_storm.py (v5)",
+        target=dict(luma=.32, sat=.22, colorful=20), band=dict(luma=.06, sat=.06, colorful=10),
+        notes=["slate blue-violet sky/fog, navy cloud bands, thin white-gold horizon burst behind a lone tree",
+               "wet blue-grey 14 m road, soft pink tail-light streaks; dim textured verges (bright = neon)", "high chase cam, car ~1/6 width"]),
+    "town_street": dict(
+        script="test_town.py", rick="#24 23.5 s small-town main street",
+        env=dict(CARX="2.3", CAMLOC="1.9,-0.8,1.75", PITCH="87", LENS="22", ELEV="-24,110,0", SKYZ=".10,.32,.80", SKYH=".62,.80,.95",
+                 PLUMEDX="-45", SUNE="4.6"),
+        target=dict(luma=.58, sat=.29, colorful=65), band=dict(luma=.06, sat=.07, colorful=20),
+        notes=["smooth flat grey road (photo asphalt doubles edges at this distance)", "parked cars + near elevator give depth",
+               "smoke column = ONE metaball chain", "PC: Fab hero police car + Fab parked cars + street props (fab_town_v1)"]),
+}
+
+def measure(path):
+    import cv2, numpy as np
+    im = cv2.imread(path); im = cv2.resize(im, (540, 960), interpolation=cv2.INTER_AREA)
+    f2 = im.astype(np.float32) / 255; L = f2.mean(2); hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
+    b, g, r = f2[..., 0], f2[..., 1], f2[..., 2]; rg = r - g; yb = .5 * (r + g) - b
+    cf = (np.sqrt(rg.std() ** 2 + yb.std() ** 2) + 0.3 * np.sqrt(rg.mean() ** 2 + yb.mean() ** 2)) * 255
+    return dict(luma=float(L.mean()), sat=float(hsv[..., 1].mean() / 255), colorful=float(cf))
+
+def check(name, path):
+    p = PRESETS[name]; m = measure(path); ok = True
+    for k, t in p["target"].items():
+        d = m[k] - t; pas = abs(d) <= p["band"][k]; ok &= pas
+        print(f"{k:9s} ours {m[k]:.3f}  Rick {t:.3f}  diff {d:+.3f}  {'PASS' if pas else 'FAIL'}")
+    print("RESULT", "PASS" if ok else "FAIL", "vs", p["rick"]); return ok
+
+def build(name, out, w="540", h="960", spp="32", overrides=()):
+    p = PRESETS[name]
+    if not p.get("script"): sys.exit(f"{name} is PC-only: run mvp-bridge {p.get('pc')}")
+    env = dict(os.environ, **p["env"]); env.setdefault("PH_CACHE", os.path.join(HERE, "cache"))
+    for kv in overrides: k, v = kv.split("=", 1); env[k] = v
+    subprocess.run([BLENDER, "-b", "-P", os.path.join(HERE, p["script"]), "--", out, w, h, spp], env=env, check=True)
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if not a or a[0] == "list":
+        for k, p in PRESETS.items(): print(f"{k:17s} {p['rick']}  target {p['target']}")
+    elif a[0] == "check": sys.exit(0 if check(a[1], a[2]) else 1)
+    elif a[0] == "build":
+        nums = [x for x in a[3:] if "=" not in x]; ov = [x for x in a[3:] if "=" in x]
+        build(a[1], a[2], *(nums + ["540", "960", "32"])[:3], overrides=ov)
+    elif a[0] == "notes": print(json.dumps(PRESETS[a[1]], indent=1))

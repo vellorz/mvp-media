@@ -229,6 +229,30 @@ EYE4 = {   # v4 eye-in-lens targets, fraction of the lens OPENING bbox (Rick len
 }
 
 
+# v5 (Dec 7 ~22:20Z): resting frame roll per Rick design, degrees, + = the right lens higher (counter-clockwise on screen).
+# Rick #12 47.8 blackglasses: lens centroids 103.5 px apart, right lens 12.1 px higher -> 6.7 deg (the traces are levelled, see
+# build_rick_glasses_traces.py l.41). The frame AND the in-lens eyes (and brows) roll together about the neutral eye-line centre.
+ROLL5 = {'rect12': 6.7}
+# v5: Rick #13 glassesguy neutral = open round grey pupil, no lid (z13s.png: inner lens d ~49 px, pupil d 18.5 = 0.38, grey (84,79,85),
+# centred +0.07 R low). Used for the neutral/deadpan face only; other expressions keep their own eye shapes.
+OPEN5 = {'round13': dict(d=0.38, dx=0.0, dy=0.035, col=(84, 79, 85))}
+
+
+def _rot(P, cx, cy, deg):
+    if not deg: return P
+    t = math.radians(deg); c_, s_ = math.cos(t), math.sin(t)
+    return [(cx + (x - cx) * c_ + (y - cy) * s_, cy - (x - cx) * s_ + (y - cy) * c_) for x, y in P]
+
+
+def roll_geo(geo, cx, cy, deg):
+    if not deg: return geo
+    R = lambda P: _rot(P, cx, cy, deg)
+    lenses = [dict(outer=R(L['outer']), inner=R(L['inner'])) for L in geo['lenses']]
+    g = dict(geo); g.update(lenses=lenses, bridge=R(geo['bridge']), openings=[_bb(L['inner']) for L in lenses],
+                            outers=[_bb(L['outer']) for L in lenses], roll=deg, rc=(cx, cy))
+    return g
+
+
 def _convex(P):
     P = sorted(set((round(a, 3), round(b, 3)) for a, b in P))
     if len(P) < 3: return P
@@ -311,13 +335,22 @@ def fit_eyes(cast, t, geo, G, HW):
             else: ty = oy0 + P4['at'] * oh + bh * s / 2
             ty = min(ty, oy1 - 0.05 * oh - bh * s / 2)
             hull = _convex(inner)
-            for q in eyep:
+            if G.get('_neutral') and G.get('_id') in OPEN5:   # v5: Rick's neutral eye type for this design replaces the trace's lid eye
+                o5 = OPEN5[G['_id']]; r5 = o5['d'] * ow / 2; cx5 = (ox0 + ox1) / 2 + o5['dx'] * ow; cy5 = (oy0 + oy1) / 2 + o5['dy'] * oh
+                eyep[0][0]['pts'] = [(cx5 + r5 * math.cos(2 * math.pi * k / 40), cy5 + r5 * math.sin(2 * math.pi * k / 40)) for k in range(40)]
+                eyep[0][0]['fill'] = list(o5['col'])
+                for q in eyep[1:]: q[0]['pts'] = [q[0]['pts'][0]] * 3
+            for q in ([] if (G.get('_neutral') and G.get('_id') in OPEN5) else eyep):
                 P_ = [(tx + (a - ccx) * s, ty + (b - ccy) * s) for a, b in q[0]['pts']]
+                P_ = _rot(P_, tx, ty, geo.get('roll', 0))   # v5: eyes roll with the frame
                 C_ = _clip(P_, hull)
                 q[0]['pts'] = C_ if len(C_) >= 3 else [P_[0], P_[0], P_[0]]
             _it = 0
             if os.environ.get('G4DBG'): print('G4', G.get('_id'), side, 'bw', round(bw), 'ow', round(ow), 'oh', round(oh), 's0', round(P4['w'] * ow / bw, 3), 's', round(s, 3), 'it', _it)
         for q in brows:   # Rick: brows sit above the frame, never on or under it
+            if geo.get('roll'):   # v5: brows roll with the face group
+                q[0]['pts'] = _rot(q[0]['pts'], geo['rc'][0], geo['rc'][1], geo['roll']); q = (q[0],) + q[1:5] + (_bb(q[0]['pts']),)
+                topf = geo['outers'][side][1]
             lim = topf - G.get('brow_gap', 0.012) * HW
             if q[5][3] > lim:
                 d = q[5][3] - lim; q[0]['pts'] = [(a, b - d) for a, b in q[0]['pts']]
@@ -367,6 +400,9 @@ def apply_v3(cast, force=False):
         EN = eye_frame(cast, c, nb if cast.TRACES.get('deadpan') is not None else fk)
         yn = (EN[0][1] + EN[1][1]) / 2
         geo = geometry(G, HW, 512, yn)
+        roll = (c.get('glasses16') or {}).get('roll', ROLL5.get(G['_id'], 0.0))
+        G['_neutral'] = fk.split('@')[0] in ('deadpan', 'neutral')
+        geo = roll_geo(geo, 512, yn, roll)
         tb = fk.split('@')[0]; t0 = cast.TRACES.get(tb)
         saved = c.pop('glasses', None); of = X.rick_outfit(c); og = of.pop('glasses', None) if of else None
         om = cast._mirror_trace

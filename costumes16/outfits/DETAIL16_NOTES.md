@@ -38,3 +38,9 @@ The gap rank's "neck-scarf bow" (#12 14) is a gift-box ribbon, not a garment, so
 - Row 6, collars: no change. Every casual Rick role already carries what its own frame shows (glassesguy collar button, office, railman, headband, bandana stripes). The kids' necklines and cardigans are in v1.
 - Row 12, boyF red tag: Rick capboy #24 t1.0 DOES show a small red tag low on the left-centre of the teal top. Kept and shrunk to 0.09 u x 0.11 v (was 0.15 x 0.15).
 - Row 13, straps: new template {"strap": {"pts", "w", "col"}}, a plain dark line over the garment in u,v, so view16 remaps it on 3/4. New TRACED role camera19 (Rick #19 t22): orange top, V neck strap, dark camera with grey lens and red dot. #14 t22 is NOT a sash: it is crossed red-gold collar bands on a robe, so no sash was added. ranger21's "radio strap" is already in lib_21_24.
+
+## v5 kids necklines (2026-12-07)
+- Checked against Rick #06 t22 and #21 t8: Rick's kids show no neckline or hem stroke because the head covers the collar. The "faint neckline" was an inferred detail, so it was removed instead of thickened.
+- lavkid: plain tee (add=[]). capboy: neckline removed, red tag kept.
+- pigtails (Rick's #21 t8 yellow kid): henley placket line (w 0.02, dark) plus one pale button at v 0.105, replacing the v1 neckline and hem.
+- Sheet: new-analysis-16-costumes/glasses/c16_glasses_v5_kids.jpg

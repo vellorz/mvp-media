@@ -244,152 +244,121 @@
   ]
  },
  "lavkid": {
-  "src": "kids' tee grammar (Rick #06 t22, #21 t8, gap rank): a neckline curve and a hem line on a plain bright top",
-  "conf": "INFERRED",
-  "add": [
-   {
-    "line": [
-     [
-      0.36,
-      0.0
-     ],
-     [
-      0.42,
-      0.055
-     ],
-     [
-      0.5,
-      0.075
-     ],
-     [
-      0.58,
-      0.055
-     ],
-     [
-      0.64,
-      0.0
-     ]
-    ],
-    "w": 0.018,
-    "col": [
-     158,
-     126,
-     176
-    ],
-    "ink": false
-   },
-   {
-    "line": [
-     [
-      0.03,
-      0.93
-     ],
-     [
-      0.97,
-      0.93
-     ]
-    ],
-    "w": 0.025,
-    "col": [
-     172,
-     142,
-     190
-    ],
-    "ink": false
-   }
-  ]
+  "src": "v5 (Dec 7 ~22:25Z): Rick kids' tees show NO neckline or hem line: the head covers the collar (#06 t22 red kid, #21 t8 green kid). The v1 inferred neckline + hem were not Rick, so they are removed; lavkid stays a plain bright tee.",
+  "conf": "TRACED (kid grammar #06 t22, #21 t8)",
+  "add": []
  },
  "pigtails": {
-  "src": "kids' tee/dress grammar (Rick #06 t22, #21 t8): neckline curve + hem line; own frame hidden behind the SOLD sign",
-  "conf": "INFERRED",
+  "src": "v5 (Dec 7 ~22:25Z): Rick #21 t8 yellow kid (this role's source) wears a henley: a short dark placket line from the collar (~0.12 v) with one small light button, no neckline curve, no hem line. v1 neckline + hem removed.",
+  "conf": "TRACED #21 t8",
   "add": [
    {
     "line": [
      [
-      0.36,
+      0.5,
       0.0
-     ],
-     [
-      0.42,
-      0.055
      ],
      [
       0.5,
-      0.075
-     ],
-     [
-      0.58,
-      0.055
-     ],
-     [
-      0.64,
-      0.0
+      0.16
      ]
     ],
-    "w": 0.018,
+    "w": 0.02,
     "col": [
-     206,
-     152,
-     18
+     38,
+     22,
+     30
     ],
     "ink": false
    },
    {
-    "line": [
+    "poly": [
      [
-      0.03,
-      0.93
+      0.542,
+      0.105
      ],
      [
-      0.97,
-      0.93
+      0.5394670900730082,
+      0.11662868487307274
+     ],
+     [
+      0.5321738666109971,
+      0.12685477872934234
+     ],
+     [
+      0.521,
+      0.1344448637286709
+     ],
+     [
+      0.5072932234620111,
+      0.13848346360241506
+     ],
+     [
+      0.49270677653798894,
+      0.13848346360241506
+     ],
+     [
+      0.479,
+      0.13444486372867093
+     ],
+     [
+      0.4678261333890029,
+      0.12685477872934234
+     ],
+     [
+      0.46053290992699186,
+      0.11662868487307274
+     ],
+     [
+      0.458,
+      0.105
+     ],
+     [
+      0.46053290992699186,
+      0.09337131512692726
+     ],
+     [
+      0.4678261333890029,
+      0.08314522127065767
+     ],
+     [
+      0.479,
+      0.07555513627132909
+     ],
+     [
+      0.49270677653798894,
+      0.07151653639758493
+     ],
+     [
+      0.5072932234620111,
+      0.07151653639758491
+     ],
+     [
+      0.521,
+      0.07555513627132907
+     ],
+     [
+      0.5321738666109971,
+      0.08314522127065765
+     ],
+     [
+      0.5394670900730082,
+      0.09337131512692726
      ]
     ],
-    "w": 0.025,
-    "col": [
-     214,
-     166,
-     22
+    "fill": [
+     250,
+     238,
+     160
     ],
-    "ink": false
+    "ink": 4
    }
   ]
  },
  "capboy": {
-  "src": "Rick #24 t1.0 teal kid top (red tag kept as traced) + kids' neckline grammar; red tag CONFIRMED in #24 t1.0 (small, low centre-left) -> kept, shrunk to ~0.09 u x 0.11 v (was 0.15 x 0.15)",
+  "src": "Rick #24 t1.0 teal kid top (red tag kept as traced) + kids' neckline grammar; red tag CONFIRMED in #24 t1.0 (small, low centre-left) -> kept, shrunk to ~0.09 u x 0.11 v (was 0.15 x 0.15) | v5: neckline removed (Rick kids show none; the head covers the collar, #06 t22, #21 t8).",
   "conf": "INFERRED",
   "add": [
-   {
-    "line": [
-     [
-      0.36,
-      0.0
-     ],
-     [
-      0.42,
-      0.055
-     ],
-     [
-      0.5,
-      0.075
-     ],
-     [
-      0.58,
-      0.055
-     ],
-     [
-      0.64,
-      0.0
-     ]
-    ],
-    "w": 0.018,
-    "col": [
-     22,
-     112,
-     116
-    ],
-    "ink": false
-   },
    {
     "poly": [
      [

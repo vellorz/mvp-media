@@ -12,10 +12,10 @@ def patch(fn,subs):
     if '# rule607' in s: print(fn,'already patched'); return
     if not os.path.exists(p+'.bak_607'): shutil.copy(p,p+'.bak_607')
     for a,b,n in subs:
-        k=len(re.findall(a,s)); assert k>=1, (fn,a,k)
-        s=re.sub(a,b,s); print(fn,'replaced',k,'x',a)
+        k=len(re.findall(a,s,flags=re.M)); assert k>=1, (fn,a,k)
+        s=re.sub(a,b,s,flags=re.M); print(fn,'replaced',k,'x',a)
     open(p,'w').write(s)
-patch('cast.py',[(r'\bLW=14\b','LW=28  # rule607 (was 14)',0),(r'\bLW=16\b','LW=32  # rule607 (was 16)',0)])
+patch('cast.py',[(r'\bLW=14\b(.*)$',r'LW=28\1   # rule607 (LW was 14)',0),(r'\bLW=16\b(.*)$',r'LW=32\1   # rule607 (LW was 16)',0)])
 patch('lib.py',[(r'ARM2_R=0\.037\*HEADW/2','ARM2_R=0.058*HEADW/2  # rule607 G59 Rick #13 arm 0.054-0.060 HW (was 0.037)',0),
     (r"        for a in \(-62,-22,18,58\):.*?\n(?:            .*\n){2}",
      "        d.ellipse([150,662,250,762],fill=K)   # rule607: open hand = bigger plain mitten, no splayed claw strokes\n",0)])

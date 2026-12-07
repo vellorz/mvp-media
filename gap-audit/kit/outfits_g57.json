@@ -1558,36 +1558,37 @@
    {
     "poly": [
      [
-      165,
+      859,
       392
      ],
      [
-      293,
+      731,
       335
      ],
      [
-      360,
+      664,
       443
      ],
      [
-      327,
+      697,
       594
      ],
      [
-      226,
+      798,
       628
      ],
      [
-      152,
+      872,
       544
      ]
     ],
     "fill": [
-     76,
-     61,
-     68
+     70,
+     66,
+     74
     ],
-    "ink": 10
+    "ink": 10,
+    "smooth": true
    }
   ]
  },
@@ -1870,38 +1871,39 @@
    {
     "poly": [
      [
-      165,
+      859,
       392
      ],
      [
-      293,
+      731,
       335
      ],
      [
-      360,
+      664,
       443
      ],
      [
-      327,
+      697,
       594
      ],
      [
-      226,
+      798,
       628
      ],
      [
-      152,
+      872,
       544
      ]
     ],
     "fill": [
-     76,
-     61,
-     68
+     70,
+     66,
+     74
     ],
-    "ink": 10
+    "ink": 10,
+    "smooth": true
    }
   ]
  },
- "_readme": "G57 (Dec 7 2026) re-traces from Rick FRONT frames for outfits whose src was an angled body (T023 Part B). Keys with @qL are per-view 3/4-left traces (rule 605). Merge into render-test/rvk3/src/rick_outfits.json with merge_outfits_g57.py (backs up first)."
+ "_readme": "G57 (Dec 7 2026) re-traces from Rick FRONT frames for outfits whose src was an angled body (T023 Part B). Keys with @qL are per-view 3/4-left traces (rule 605). Merge into render-test/rvk3/src/rick_outfits.json with merge_outfits_g57.py (backs up first). oldrail top = the hair patch under the bowler, moved to the viewer-right temple and smoothed like Rick #03 t16.6 (G58); it needs hat3d bowler3d on the kind, or it floats as a grey slab."
 }

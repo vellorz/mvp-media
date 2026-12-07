@@ -2,7 +2,7 @@
 plan(words, actions, fps=30) -> list  (v2 G93: classes glint/offer, optional a['cut']=shot start s -> pre-pose) of key events in frames.
 words  : [(t_sec, 'word'), ...]  (json3 onsets; load_json3() reads Rick/ours caption files)
 actions: [dict(cls='take', anchor='gun', verb='grab', flight=0), ...]  anchor = the word the class keys on
-         (object noun for take, referred word for point, stressed word for throw/startle/hit, verb for effort)
+         (object noun for take, FIRST word of the referring phrase for point (G100 O8: 'finger-wide' not 'gap'), stressed word for throw/startle/hit, verb for effort)
 Each event: dict(cls, key=frame of the key pose, start=first moving frame, face=frame of the face swap, hold_to, notes)
 """
 import json, glob, sys
@@ -24,9 +24,11 @@ T = {
  'jolt':    (0, 3, 0, 'none', '3-5 deg tilt over 2-3 f and back, riders rigid (G86)'),
  'erupt':   (0, 1, 1, 'hold', 'face wide 1 f before, joy +5 f, camera pulls back (G88)'),
  'glint':   (0, 0, 0, 'fx8', 'naming a held prop: FX glint on the prop ON the noun, ~8 f, no body move (G93 O6)'),
+ 'shed':    (0, 0, 0, 'phrase_end', 'continuous prop/FX stream (bills, sparks) running from the cut through the phrase; no throw key (G100 O9/O11)'),
+ 'reveal':  (-1, 6, 0, 'hold', 'camera trucks/pans so the named object enters frame ~1 f before its noun; bodies still (G100 O11)'),
  'offer':   (1, 3, 0, 'phrase_end', 'present/open-to-show on the stressed adjective of the object phrase; receiver face +3..+5 f after the noun (G93 O4, G91 #19)'),
 }
-PREPOSE = 20   # G93: shot starts <= 20 f before the anchor -> pose is in place on the cut, the anchor gets a face/FX accent
+PREPOSE = 30   # G100 O7: pre-pose seen 27 f ahead (dissolve). G93: shot starts <= 20 f before the anchor -> pose is in place on the cut, the anchor gets a face/FX accent
 def load_json3(path, t0=0, t1=1e9):
     J = json.load(open(path)); w = []
     for e in J['events']:
@@ -65,11 +67,17 @@ CASES = [
  ('13', 11.6, 13.0, dict(cls='calm', anchor='sure'), 12.40, 'G91 phone to ear'),
  ('13', 2.3, 4.0, dict(cls='effort', anchor='moved'), 2.83, 'G85 couch push end pose'),
 ]
+OOS = [  # G100 out-of-sample, traced AFTER prediction (v3 inputs)
+ ('03', 13.5, 15.5, dict(cls='point', anchor='finger-wide'), 14.40, 'G100 O8 boss points (v3 anchor rule)'),
+ ('12', 14.5, 15.8, dict(cls='offer', anchor='nothing.'), 15.47, 'G100 O10 gift box lid opens'),
+ ('04', 6.0, 7.5, dict(cls='take', anchor='collar'), 6.72, 'G100 O12 collar grab'),
+]
 if __name__ == '__main__':
     ok = 0
-    for v, t0, t1, a, traced, lab in CASES:
+    import sys as _s
+    for v, t0, t1, a, traced, lab in (OOS if 'oos' in _s.argv else CASES):
         w = load_json3(glob.glob(f'/root/gap/rick/{v}_*.json3')[0], t0, t1)
         e = plan(w, [a])[0]; d = e['key'] - round(traced * 30); ok += abs(d) <= 3
         extra = f" release f{e['release']}" if e['release'] is not None else ''
         print(f"#{v} {lab:38s} anchor f{e['anchor_f']} key f{e['key']} traced f{round(traced*30)} diff {d:+d}{extra}")
-    print(f'{ok}/{len(CASES)} within +-3 f')
+    print(f"{ok}/{len(OOS if 'oos' in _s.argv else CASES)} within +-3 f")

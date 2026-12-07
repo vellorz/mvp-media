@@ -580,7 +580,8 @@ def stylised_car2(loc, kind="sedan", color=(0.42, 0.004, 0.025), rz=0.0, lights_
         if c0 < t < c0 + k["rwin"]: return belt(t) + (k["roof"] - belt(t)) * ((t - c0) / k["rwin"]) ** 0.7
         return belt(t) + 0.03
     def endround(t):          # pull the bottom/shoulder in at the very ends
-        e = min(t, 1 - t); return 1.0 if e > 0.04 else 0.86 + 0.14 * e / 0.04
+        e = min(t, 1 - t); lo_ = 0.95 if os.environ.get("CARBLUNT", "0") == "1" else 0.86
+        return 1.0 if e > 0.04 else lo_ + (1 - lo_) * e / 0.04
     me = bpy.data.meshes.new(name); bm = bmesh.new(); rings = []
     ts = [i / (NX - 1) for i in range(NX)]
     for t in ts:
@@ -600,9 +601,11 @@ def stylised_car2(loc, kind="sedan", color=(0.42, 0.004, 0.025), rz=0.0, lights_
             top_glass = j in (3, 4, 5, 6) and incab and (tm > c1 - k["wsh"] + 0.02 or tm < c0 + k["rwin"] - 0.01)
             f.material_index = 1 if (side_glass or top_glass) else 0
     # end caps: one inset ring 4 cm beyond each end (profile scaled 0.6 about its centroid) -> quads + a small n-gon
+    blunt = os.environ.get("CARBLUNT", "0") == "1"
     for end, dx in ((0, -0.04), (NX - 1, 0.04)):
         rg = rings[end]; cy = sum(v.co.y for v in rg) / n; cz = sum(v.co.z for v in rg) / n
-        inner = [bm.verts.new((v.co.x + dx, cy + (v.co.y - cy) * 0.6, cz + (v.co.z - cz) * 0.6)) for v in rg]
+        f_ = 0.85 if blunt else 0.6
+        inner = [bm.verts.new((v.co.x + dx * (0.5 if blunt else 1), cy + (v.co.y - cy) * f_, cz + (v.co.z - cz) * f_)) for v in rg]
         for j in range(n):
             f = bm.faces.new((rg[j], rg[(j + 1) % n], inner[(j + 1) % n], inner[j])); f.material_index = 0
         bm.faces.new(inner)
@@ -667,6 +670,62 @@ def stylised_car2(loc, kind="sedan", color=(0.42, 0.004, 0.025), rz=0.0, lights_
         ax = ((c1 - k["wsh"]) - 0.5) * L + 0.15
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.5, location=(ax, side * (W / 2 + 0.06), belt(c1 - k["wsh"]) + 0.08)); m_ = bpy.context.object
         m_.scale = (0.12, 0.16, 0.11); m_.data.materials.append(paint); objs.append(m_)
+    if os.environ.get("CARDETAIL", "0") == "1":   # S68: Rick game-car detail: LED strip lamps in dark housings, slatted grille, lower intake, door seams, sills, black window trim
+        dk = bpy.data.materials.get("rk_cardark") or flat_mat("rk_cardark", (0.012, 0.012, 0.014), 0.25, 0.3)
+        chrome = bpy.data.materials.get("rk_chrome") or flat_mat("rk_chrome", (0.8, 0.8, 0.82), 0.12, 1.0)
+        led = lamp("rk_led", (1.0, 0.98, 0.95), 25 if lights_on else 6.0); ledr = lamp("rk_ledr", (0.9, 0.02, 0.03), 12 if lights_on else 3.0)
+        def bx(nm, loc_, sc_, mat, bev=0.01):
+            bpy.ops.mesh.primitive_cube_add(size=1, location=loc_); o = bpy.context.object; o.name = nm; o.scale = sc_
+            if bev: bb_ = o.modifiers.new("bv", "BEVEL"); bb_.width = bev; bb_.segments = 2
+            o.data.materials.append(mat); objs.append(o); return o
+        for o in list(objs):   # hide the old blob lamps
+            if o.data and o.data.materials and o.data.materials[0].name in ("rk_head2", "rk_tail2"): o.hide_render = True
+        dg = bpy.context.evaluated_depsgraph_get()
+        def surf(y_, z_, front=True):   # x of the body surface at (y, z), ray from outside along -x / +x
+            ox = L if front else -L; ok, loc_, nrm, idx = body.ray_cast((ox, y_, z_), (-1 if front else 1, 0, 0), depsgraph=dg)
+            return loc_.x if ok else (L / 2 if front else -L / 2)
+        fx = surf(0, hz); rx_ = surf(0, tz, False)
+        _bx = bx
+        def bx(nm, loc_, sc_, mat, bev=0.01):   # snap each front/rear part onto the surface at its own (y, z)
+            x_, y_, z_ = loc_
+            if abs(x_ - fx) < 0.1: x_ = surf(y_, z_) + (x_ - fx) - 0.01
+            elif abs(x_ - rx_) < 0.1: x_ = surf(y_, z_, False) + (x_ - rx_) + 0.01
+            return _bx(nm, (x_, y_, z_), sc_, mat, bev)
+        for side in (-1, 1):
+            bx("hlhouse", (fx, side * W * 0.31, hz), (0.06, W * 0.22, 0.11), dk)
+            bx("hlled", (fx + 0.03, side * W * 0.31, hz + 0.03), (0.02, W * 0.20, 0.018), led, 0.004)
+            bx("hlproj", (fx + 0.025, side * W * 0.36, hz - 0.015), (0.02, 0.07, 0.05), chrome, 0.01)
+            bx("tlhouse", (rx_, side * W * 0.31, tz + 0.02), (0.06, W * 0.24, 0.10), dk)
+            bx("tlled", (rx_ - 0.03, side * W * 0.31, tz + 0.02), (0.02, W * 0.23, 0.03), ledr, 0.004)
+            bx("sill", (0, side * (W / 2 - 0.02), k["bot"] + 0.05), (L * 0.55, 0.04, 0.07), dk, 0.015)
+        bx("grille", (fx, 0, hz - 0.02), (0.05, W * 0.30, 0.13), dk)
+        for gz in range(4): bx("slat", (fx + 0.028, 0, hz - 0.07 + gz * 0.033), (0.012, W * 0.29, 0.008), chrome, 0.0)
+        bx("intake", (fx - 0.02, 0, k["bot"] + 0.12), (0.06, W * 0.55, 0.09), dk, 0.02)
+        bx("rdiff", (rx_ - 0.01, 0, k["bot"] + 0.09), (0.05, W * 0.55, 0.07), dk, 0.02)
+        bx("plate_f", (fx + 0.035, 0, k["bot"] + 0.22), (0.01, 0.36, 0.09), flat_mat("rk_plate", (0.85, 0.85, 0.8), 0.5), 0.0)
+        # door seams + door handles via the paint material (object X bands under the beltline)
+        pm = paint.copy(); pm.name = paint.name + "_seam"; body.data.materials[0] = pm
+        N_, L_ = pm.node_tree.nodes, pm.node_tree.links; pb = N_["Principled BSDF"]
+        tc = N_.new("ShaderNodeTexCoord"); sp = N_.new("ShaderNodeSeparateXYZ"); L_.new(tc.outputs["Object"], sp.inputs[0])
+        seams = [((c1 - k["wsh"]) - 0.5) * L + 0.05, ((c0 + c1) / 2 - 0.5) * L, ((c0 + k["rwin"]) - 0.5) * L - 0.03]
+        acc = None
+        for xs in seams:
+            d = N_.new("ShaderNodeMath"); d.operation = "SUBTRACT"; d.inputs[1].default_value = xs; L_.new(sp.outputs["X"], d.inputs[0])
+            a = N_.new("ShaderNodeMath"); a.operation = "ABSOLUTE"; L_.new(d.outputs[0], a.inputs[0])
+            lt = N_.new("ShaderNodeMath"); lt.operation = "LESS_THAN"; lt.inputs[1].default_value = 0.007; L_.new(a.outputs[0], lt.inputs[0])
+            if acc is None: acc = lt
+            else:
+                mx = N_.new("ShaderNodeMath"); mx.operation = "MAXIMUM"; L_.new(acc.outputs[0], mx.inputs[0]); L_.new(lt.outputs[0], mx.inputs[1]); acc = mx
+        zl = N_.new("ShaderNodeMath"); zl.operation = "LESS_THAN"; zl.inputs[1].default_value = belt(0.5) + 0.02; L_.new(sp.outputs["Z"], zl.inputs[0])
+        zh = N_.new("ShaderNodeMath"); zh.operation = "GREATER_THAN"; zh.inputs[1].default_value = k["bot"] + 0.08; L_.new(sp.outputs["Z"], zh.inputs[0])
+        m1 = N_.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; L_.new(acc.outputs[0], m1.inputs[0]); L_.new(zl.outputs[0], m1.inputs[1])
+        m2 = N_.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; L_.new(m1.outputs[0], m2.inputs[0]); L_.new(zh.outputs[0], m2.inputs[1])
+        mix = N_.new("ShaderNodeMix"); mix.data_type = "RGBA"; L_.new(m2.outputs[0], mix.inputs["Factor"])
+        mix.inputs["A"].default_value = pb.inputs["Base Color"].default_value[:]; mix.inputs["B"].default_value = (0.01, 0.01, 0.01, 1)
+        L_.new(mix.outputs["Result"], pb.inputs["Base Color"])
+        for xs in seams[:2]:   # chrome door handles just behind each seam, under the beltline
+            for side in (-1, 1):
+                bx("handle", (xs - 0.25, side * (W / 2 + 0.005), belt(0.5) - 0.12), (0.16, 0.02, 0.025), chrome, 0.008)
     # dark interior box so the glass reads with depth
     bpy.ops.mesh.primitive_cube_add(size=1, location=(((c0 + c1) / 2 - 0.5) * L, 0, (belt(0.5) + k["roof"]) / 2 - 0.2)); ib = bpy.context.object
     ib.scale = ((c1 - c0) * L * 0.7, W * 0.62, k["roof"] - belt(0.5) + 0.1); ib.data.materials.append(flat_mat("rk_interior", (0.03, 0.025, 0.025), 0.8)); objs.append(ib)

@@ -76,11 +76,11 @@ for k in range(4):
 # fish sheds behind the quay (corrugated, red/white), lit windows
 shedm = [tin_mat("rk_shed0", (0.60, 0.05, 0.04), "Y"), tin_mat("rk_shed1", (0.86, 0.86, 0.84), "Y"), tin_mat("rk_shed2", (0.08, 0.30, 0.40), "Y")]
 roofm = tin_mat("rk_shedroof", (0.12, 0.12, 0.14), "Y", 0.12); win = emit("rk_win_h", (1.0, 0.6, 0.25), 1.2)
-SHEDS = []; SHEDC = [(.55, .06, .05), (.80, .80, .78), (.07, .26, .34), (.62, .42, .10)]
+SHEDS = []; SHEDC = [(.60, .04, .03), (.04, .26, .38), (.80, .80, .78), (.66, .40, .04)]
 y = 4
 for k in range(5):
     bw = rr.uniform(6, 9); cx = QX - 7.0; cy = y + bw / 2; bh = rr.uniform(4.5, 6.0)
-    if E("SHED2", "0") == "1": SHEDS.append((cx, y, bw - 0.3, bh, rr.choice(SHEDC))); y += bw; continue
+    if E("SHED2", "0") == "1": SHEDS.append((cx, y, bw - 0.3, bh, SHEDC[k % 4])); y += bw; continue
     box("shed", (cx, cy, bh / 2), (8, bw - 0.3, bh), rr.choice(shedm))
     box("shedroof", (cx + 0.3, cy, bh + 0.35), (8.8, bw, 0.25), roofm, rot=(0, math.radians(-8), 0))
     box("roofsnow", (cx + 0.3, cy, bh + 0.52), (8.6, bw * 0.95, 0.1), snow, rot=(0, math.radians(-8), 0))

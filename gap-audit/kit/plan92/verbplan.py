@@ -26,8 +26,19 @@ T = {
  'glint':   (0, 0, 0, 'fx8', 'naming a held prop: FX glint on the prop ON the noun, ~8 f, no body move (G93 O6)'),
  'shed':    (0, 0, 0, 'phrase_end', 'continuous prop/FX stream (bills, sparks) running from the cut through the phrase; no throw key (G100 O9/O11)'),
  'reveal':  (-1, 6, 0, 'hold', 'camera trucks/pans so the named object enters frame ~1 f before its noun; bodies still (G100 O11)'),
+ 'strike':  (1, 2, 0, 'overshoot5', 'hit WITH an object noun: contact lands ON the object noun +0..+2 f, wind-up on the verb (G141 #01)'),
+ 'list_sign': (1, 0, 0, 'hold', 'spoken list over a sign/board: the board pops each item 0..+2 f, actor still, no point (G141 #16)'),
+ 'count_gesture': (0, 3, 1, 'phrase_end', 'counted gesture (one strange rule): lands on the HEAD noun, not the number (G141 #02)'),
+ 'reveal_pronoun': (2, 0, 0, 'hold', 'camera pans to the person, then a costume/face swap +2 f after the pronoun (G135 #13)'),
  'offer':   (1, 3, 0, 'phrase_end', 'present/open-to-show on the stressed adjective of the object phrase; receiver face +3..+5 f after the noun (G93 O4, G91 #19)'),
 }
+STOP = set('a an the he she it they them his her its their we you i to of in on at for and but so then now under with into onto from by as is was are were be been has had have just even also there here that this one'.split())
+def join_after_turn(words, turn_t):
+    """G141: after a sentence-initial So/Then/But the join is fully in on the first CONTENT word of the clause (not the turn word).
+    Returns (t, word). NOTE G141: #02 'Then, he gives them one' landed on 'one', not the verb 'gives' -> treat as guidance."""
+    for t, w in words:
+        if t > turn_t + 0.01 and w.lower().strip('.,?!"') not in STOP: return t, w
+    return None
 PREPOSE = 30   # G100 O7: pre-pose seen 27 f ahead (dissolve). G93: shot starts <= 20 f before the anchor -> pose is in place on the cut, the anchor gets a face/FX accent
 def load_json3(path, t0=0, t1=1e9):
     J = json.load(open(path)); w = []
@@ -72,6 +83,25 @@ OOS = [  # G100 out-of-sample, traced AFTER prediction (v3 inputs)
  ('12', 14.5, 15.8, dict(cls='offer', anchor='nothing.'), 15.47, 'G100 O10 gift box lid opens'),
  ('04', 6.0, 7.5, dict(cls='take', anchor='collar'), 6.72, 'G100 O12 collar grab'),
 ]
+G142 = [  # G135/G141 rows, IN-SAMPLE (lessons were drawn from them): (vid, t0, t1, new action, old action, traced)
+ ('01', 0.0, 2.0, dict(cls='strike', anchor='roller'), dict(cls='hit', anchor='bent'), 0.60, 'G141 hammer'),
+ ('16', 8.0, 10.0, dict(cls='list_sign', anchor='stealing'), dict(cls='reaim', anchor='stealing'), 8.90, 'G141 sign pops'),
+ ('02', 14.0, 16.5, dict(cls='count_gesture', anchor='rule.'), dict(cls='gesture', anchor='one'), 16.00, 'G141 finger up'),
+ ('13', 49.0, 51.0, dict(cls='reveal_pronoun', anchor='him.'), dict(cls='reveal', anchor='him.'), 50.50, 'G135 disguise swap'),
+]
+JOINS = [('25', 8.0, 11.0, 'So,', 9.20, 'G141 bomb'), ('23', 30.0, 32.0, 'But', 31.00, 'G141 glass'), ('02', 14.0, 16.5, 'Then,', 15.20, 'G141 scientist')]
+if __name__ == '__main__' and 'g142' in sys.argv:
+    nb = na = 0
+    for v, t0, t1, new, old, traced, lab in G142:
+        w = load_json3(glob.glob(f'/root/gap/rick/{v}_*.json3')[0], t0, t1); tf = round(traced * 30)
+        dn = plan(w, [new])[0]['key'] - tf; do = plan(w, [old])[0]['key'] - tf; na += abs(dn) <= 3; nb += abs(do) <= 3
+        print(f'#{v} {lab:20s} old {old["cls"]:8s} {do:+d}  new {new["cls"]:14s} {dn:+d}')
+    for v, t0, t1, turn, traced, lab in JOINS:
+        w = load_json3(glob.glob(f'/root/gap/rick/{v}_*.json3')[0], t0, t1); tt = _find(w, turn); tf = round(traced * 30)
+        do = round(tt * 30) + 3 - tf; j = join_after_turn(w, tt); dn = round(j[0] * 30) - tf; na += abs(dn) <= 3; nb += abs(do) <= 3
+        print(f'#{v} {lab:20s} old turn+3f {do:+d}  new first content word {j[1]!r} {dn:+d}')
+    print(f'G142 in-sample: old {nb}/7, new {na}/7 within +-3 f')
+    sys.exit()
 if __name__ == '__main__':
     ok = 0
     import sys as _s

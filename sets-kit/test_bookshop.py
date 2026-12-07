@@ -1,0 +1,130 @@
+"""Test B2: our Reykjavik story's bookshop at Christmas, in Rick's newest interior tier (lessons S18/S22 tent, S29 office,
+S31 mine bay): back wall carries the detail (floor-to-ceiling shelves of books in 2+ tiers), plain floor under the
+characters (rug), warm practicals (pendant lamps, string lights on the shelves), a shop window with the blue-hour
+snowy street outside, wooden counter with stacked books, small Christmas tree. usage: blender -b -P test_bookshop.py -- OUT.png [W H spp]"""
+import bpy, sys, os, math, random
+sys.path.insert(0, os.path.dirname(__file__))
+import rickenv as R, rickset as S
+from mathutils import Vector
+argv = sys.argv[sys.argv.index("--") + 1:]; out = argv[0]
+W, H, SPP = (int(argv[1]), int(argv[2]), int(argv[3])) if len(argv) > 3 else (540, 960, 48)
+E = os.environ.get; f3 = lambda k, d: tuple(map(float, E(k, d).split(",")))
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
+sc.render.resolution_x, sc.render.resolution_y = W, H; R.gpu(); col = sc.collection
+rr = random.Random(int(E("SEED", "9")))
+def box(name, loc, size, mat, bevel=0.0, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); o = bpy.context.object; o.name = name; o.scale = size
+    bpy.ops.object.transform_apply(scale=True); o.data.materials.append(mat)
+    if bevel: b = o.modifiers.new("bv", "BEVEL"); b.width = bevel; b.segments = 2
+    return o
+def emit(name, rgb, strength):
+    m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; e = N.new("ShaderNodeEmission")
+    e.inputs["Color"].default_value = (*rgb, 1); e.inputs["Strength"].default_value = strength
+    m.node_tree.links.new(e.outputs[0], N["Material Output"].inputs[0]); return m
+wood = S.pine_mat("rk_shelfwood", c1=f3("WOOD1", ".36,.19,.09"), c2=f3("WOOD2", ".28,.14,.06"), boards=0.01)
+wall = S.flat_mat("rk_wall_bs", f3("WALLC", ".55,.20,.16"), 0.8)   # deep red painted plaster
+floor = S.pine_mat("rk_floor_bs", c1=(0.42, 0.26, 0.13), c2=(0.34, 0.20, 0.10), boards=4.0)
+BOOKC = [(0.45, 0.06, 0.05), (0.06, 0.18, 0.40), (0.08, 0.30, 0.15), (0.70, 0.55, 0.20), (0.80, 0.76, 0.66), (0.30, 0.12, 0.30), (0.12, 0.12, 0.13), (0.62, 0.30, 0.10)]
+bookm = [S.flat_mat(f"rk_book{i}", c, 0.55) for i, c in enumerate(BOOKC)]
+# room shell: floor, back wall (y=BY), side walls, ceiling
+BY = float(E("BY", "3.2")); RWD = 6.0; RH = 3.2
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 1, 0)); f = bpy.context.object; f.scale = (RWD, 8, 1); bpy.ops.object.transform_apply(scale=True); f.data.materials.append(floor)
+WX0_ = 1.5   # back wall built around the shop-window opening (x WX0_..WX0_+1.4, z .55..2.55)
+box("backwall_l", ((-RWD / 2 + WX0_) / 2, BY + 0.1, RH / 2), (WX0_ + RWD / 2, 0.2, RH), wall)
+box("backwall_r", ((WX0_ + 1.4 + RWD / 2) / 2, BY + 0.1, RH / 2), (RWD / 2 - WX0_ - 1.4, 0.2, RH), wall)
+box("backwall_b", (WX0_ + 0.7, BY + 0.1, 0.275), (1.4, 0.2, 0.55), wall); box("backwall_t", (WX0_ + 0.7, BY + 0.1, (2.55 + RH) / 2), (1.4, 0.2, RH - 2.55), wall)
+box("lwall", (-RWD / 2, 0.5, RH / 2), (0.2, 6, RH), wall)
+box("ceiling", (0, 0.5, RH + 0.1), (RWD, 6, 0.2), S.pine_mat("rk_ceil_bs", c1=f3("CEIL1", ".30,.18,.10"), c2=f3("CEIL2", ".24,.14,.08"), boards=0.01))
+for x in (-2.0, 0.0, 2.0): box("beam", (x, 0.5, RH - 0.1), (0.18, 6, 0.2), wood, 0.01)
+# back wall: floor-to-ceiling shelving, books in every bay (rows of separate books, varied height/tilt/colour)
+SX0, SX1 = -2.8, 1.2
+for x in [SX0 + k * (SX1 - SX0) / 4 for k in range(5)]: box("upright", (x, BY - 0.15, 1.45), (0.07, 0.42, 2.9), wood, 0.005)
+for z in (0.05, 0.62, 1.19, 1.76, 2.33, 2.90): box("shelf", ((SX0 + SX1) / 2, BY - 0.15, z), (SX1 - SX0 + 0.07, 0.42, 0.04), wood, 0.005)
+for z in (0.07, 0.64, 1.21, 1.78, 2.35):
+    x = SX0 + 0.06
+    while x < SX1 - 0.08:
+        bw = rr.uniform(0.035, 0.07); bh = rr.uniform(0.30, 0.48)
+        if any(abs(x - u) < 0.06 for u in [SX0 + k * (SX1 - SX0) / 4 for k in range(5)]): x += 0.08; continue
+        tilt = math.radians(rr.uniform(-12, 12)) if rr.random() < 0.08 else 0
+        box("book", (x + bw / 2, BY - 0.12 + rr.uniform(-0.03, 0.03), z + bh / 2), (bw, rr.uniform(0.24, 0.30), bh), rr.choice(bookm), rot=(0, tilt, 0))
+        x += bw + 0.004
+# right of the shelves: shop window onto the blue-hour street (outside lit, emission card + snowy sill)
+WX0 = 1.5
+frm = S.flat_mat("rk_winfr", (0.90, 0.88, 0.82), 0.5)
+for (dx, dz, sx_, sz_) in [(-0.7, 0, 0.1, 2.0), (0.7, 0, 0.1, 2.0), (0, 0.97, 1.5, 0.1), (0, -0.97, 1.5, 0.12)]:
+    box("winframe", (WX0 + 0.7 + dx, BY - 0.02, 1.55 + dz), (sx_, 0.14, sz_), frm, 0.01)
+outside = bpy.data.materials.new("rk_outside"); outside.use_nodes = True; No, Lo = outside.node_tree.nodes, outside.node_tree.links
+for n in list(No):
+    if n.type != "OUTPUT_MATERIAL": No.remove(n)
+tco = No.new("ShaderNodeTexCoord"); spo = No.new("ShaderNodeSeparateXYZ"); Lo.new(tco.outputs["Generated"], spo.inputs[0])
+cro = No.new("ShaderNodeValToRGB"); Lo.new(spo.outputs["Z"], cro.inputs[0])
+cro.color_ramp.elements[0].position = 0.35; cro.color_ramp.elements[0].color = (0.55, 0.62, 0.80, 1)   # snowy street
+cro.color_ramp.elements[1].position = 0.40; cro.color_ramp.elements[1].color = (0.05, 0.12, 0.45, 1)   # blue-hour sky / houses
+nzo = No.new("ShaderNodeTexNoise"); nzo.inputs["Scale"].default_value = 12; Lo.new(tco.outputs["Generated"], nzo.inputs["Vector"])
+dots = No.new("ShaderNodeValToRGB"); Lo.new(nzo.outputs["Fac"], dots.inputs[0]); dots.color_ramp.elements[0].position = 0.72; dots.color_ramp.elements[1].position = 0.74
+dots.color_ramp.elements[1].color = (1.0, 0.70, 0.35, 1)   # distant warm windows
+add = No.new("ShaderNodeMix"); add.data_type = "RGBA"; add.blend_type = "ADD"; add.inputs["Factor"].default_value = 1.0
+Lo.new(cro.outputs[0], add.inputs[6]); Lo.new(dots.outputs[0], add.inputs[7])
+emo = No.new("ShaderNodeEmission"); emo.inputs["Strength"].default_value = float(E("OUTE", "1.6")); Lo.new(add.outputs[2], emo.inputs[0]); Lo.new(emo.outputs[0], No["Material Output"].inputs[0])
+bpy.ops.mesh.primitive_plane_add(size=1, location=(WX0 + 0.7, BY + 0.3, 1.55), rotation=(math.radians(90), 0, 0)); po = bpy.context.object; po.scale = (1.3, 1.85, 1); po.data.materials.append(outside)
+glass = bpy.data.materials.get("rk_glass_t") or bpy.data.materials.new("rk_glass_t"); glass.use_nodes = True; Ng = glass.node_tree.nodes; Lg = glass.node_tree.links
+for n in list(Ng):
+    if n.type != "OUTPUT_MATERIAL": Ng.remove(n)
+tg = Ng.new("ShaderNodeBsdfTransparent"); gg = Ng.new("ShaderNodeBsdfGlossy"); gg.inputs["Roughness"].default_value = 0.05; mg = Ng.new("ShaderNodeMixShader"); mg.inputs[0].default_value = 0.08
+Lg.new(tg.outputs[0], mg.inputs[1]); Lg.new(gg.outputs[0], mg.inputs[2]); Lg.new(mg.outputs[0], Ng["Material Output"].inputs[0])
+bpy.ops.mesh.primitive_plane_add(size=1, location=(WX0 + 0.7, BY - 0.04, 1.55), rotation=(math.radians(90), 0, 0)); g_ = bpy.context.object; g_.scale = (1.3, 1.85, 1); g_.data.materials.append(glass)
+box("mullion", (WX0 + 0.7, BY - 0.09, 1.55), (0.05, 0.05, 1.85), bpy.data.materials["rk_winfr"]); box("transom", (WX0 + 0.7, BY - 0.09, 1.9), (1.3, 0.05, 0.05), bpy.data.materials["rk_winfr"])
+# counter with stacked books, till, lamp; small Christmas tree; rug
+box("counter", (1.6, 1.3, 0.5), (1.6, 0.6, 1.0), wood, 0.02); box("countertop", (1.6, 1.3, 1.02), (1.7, 0.68, 0.05), S.pine_mat("rk_top", c1=(0.50, 0.30, 0.14), c2=(0.42, 0.24, 0.10), boards=0.01), 0.01)
+zc = 1.045
+for k in range(int(E("STACK", "6"))):
+    bh = rr.uniform(0.04, 0.07); box("sbook", (1.25 + rr.uniform(-0.03, 0.03), 1.25, zc + bh / 2), (0.30, 0.22, bh), rr.choice(bookm), rot=(0, 0, math.radians(rr.uniform(-8, 8)))); zc += bh
+box("till", (1.95, 1.3, 1.17), (0.32, 0.28, 0.24), S.flat_mat("rk_till", (0.55, 0.45, 0.15), 0.3, 0.6), 0.02)
+green = S.flat_mat("rk_fir", (0.03, 0.20, 0.08), 0.8)
+for k, (r, z) in enumerate([(0.42, 0.35), (0.33, 0.75), (0.22, 1.1)]):
+    bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=r, depth=0.55, location=(-2.3, 1.0, z)); bpy.context.object.data.materials.append(green)
+orn = [S.flat_mat(f"rk_orn{i}", c, 0.25, 0.6) for i, c in enumerate([(0.7, 0.05, 0.04), (0.85, 0.65, 0.10), (0.10, 0.25, 0.65)])]
+for k in range(10):
+    a = rr.uniform(0, 6.28); z = rr.uniform(0.25, 1.1); r = 0.42 - (z - 0.2) * 0.3
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.035, location=(-2.3 + r * math.cos(a), 1.0 + r * math.sin(a), z)); bpy.context.object.data.materials.append(rr.choice(orn))
+rug = bpy.data.materials.new("rk_rug"); rug.use_nodes = True; Nr, Lr = rug.node_tree.nodes, rug.node_tree.links; pr = Nr["Principled BSDF"]; pr.inputs["Roughness"].default_value = 0.95
+tcr = Nr.new("ShaderNodeTexCoord"); spr = Nr.new("ShaderNodeSeparateXYZ"); Lr.new(tcr.outputs["UV"], spr.inputs[0])
+# ornate rug like Rick #25: field colour, dark border band, gold inner line, centre medallion
+def _band(axis, lo, hi):
+    a = Nr.new("ShaderNodeMath"); a.operation = "GREATER_THAN"; a.inputs[1].default_value = lo; Lr.new(spr.outputs[axis], a.inputs[0])
+    b = Nr.new("ShaderNodeMath"); b.operation = "LESS_THAN"; b.inputs[1].default_value = hi; Lr.new(spr.outputs[axis], b.inputs[0])
+    m = Nr.new("ShaderNodeMath"); m.operation = "MULTIPLY"; Lr.new(a.outputs[0], m.inputs[0]); Lr.new(b.outputs[0], m.inputs[1]); return m
+inner = Nr.new("ShaderNodeMath"); inner.operation = "MULTIPLY"; Lr.new(_band("X", .10, .90).outputs[0], inner.inputs[0]); Lr.new(_band("Y", .12, .88).outputs[0], inner.inputs[1])
+inner2 = Nr.new("ShaderNodeMath"); inner2.operation = "MULTIPLY"; Lr.new(_band("X", .13, .87).outputs[0], inner2.inputs[0]); Lr.new(_band("Y", .16, .84).outputs[0], inner2.inputs[1])
+d_ = Nr.new("ShaderNodeVectorMath"); d_.operation = "DISTANCE"; d_.inputs[1].default_value = (0.5, 0.5, 0); Lr.new(tcr.outputs["UV"], d_.inputs[0])
+med = Nr.new("ShaderNodeMath"); med.operation = "LESS_THAN"; med.inputs[1].default_value = 0.16; Lr.new(d_.outputs["Value"], med.inputs[0])
+c1 = Nr.new("ShaderNodeMix"); c1.data_type = "RGBA"; c1.inputs[6].default_value = (0.05, 0.06, 0.16, 1); c1.inputs[7].default_value = (0.80, 0.55, 0.12, 1); Lr.new(inner.outputs[0], c1.inputs["Factor"])
+c2 = Nr.new("ShaderNodeMix"); c2.data_type = "RGBA"; Lr.new(c1.outputs[2], c2.inputs[6]); c2.inputs[7].default_value = (*f3("RUGC", ".42,.05,.05"), 1); Lr.new(inner2.outputs[0], c2.inputs["Factor"])
+c3 = Nr.new("ShaderNodeMix"); c3.data_type = "RGBA"; Lr.new(c2.outputs[2], c3.inputs[6]); c3.inputs[7].default_value = (0.06, 0.10, 0.25, 1); Lr.new(med.outputs[0], c3.inputs["Factor"])
+Lr.new(c3.outputs[2], pr.inputs["Base Color"])
+bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.3, 0.9, 0.005)); rg = bpy.context.object; rg.scale = (2.6, 1.8, 1); rg.data.materials.append(rug)
+# practicals: 2 pendant lamps + string lights along the top shelf + warm wash on the shelves
+shade = S.flat_mat("rk_shade", (0.12, 0.25, 0.18), 0.4, 0.5); bulbm = emit("rk_pend", (1.0, 0.78, 0.5), float(E("PENDE", "20")))
+for x in (-1.6, 0.6):
+    box("cord", (x, 0.9, RH - 0.35), (0.01, 0.01, 0.7), S.flat_mat("rk_cord", (0.02, 0.02, 0.02)))
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.22, radius2=0.05, depth=0.2, location=(x, 0.9, RH - 0.75)); bpy.context.object.data.materials.append(shade)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(x, 0.9, RH - 0.85)); bpy.context.object.data.materials.append(bulbm)
+    ld = bpy.data.lights.new("pend", "POINT"); ld.energy = float(E("PENDW", "120")); ld.color = (1.0, 0.75, 0.45); ld.shadow_soft_size = 0.1
+    lo = bpy.data.objects.new("pend", ld); lo.location = (x, 0.9, RH - 0.95); col.objects.link(lo)
+fairy = emit("rk_fairy", (1.0, 0.75, 0.4), float(E("FAIRYE", "15")))
+for k in range(30):
+    t = k / 29; x = SX0 + t * (SX1 - SX0); z = 2.95 - 0.12 * math.sin(t * math.pi * 4) ** 2
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.02, location=(x, BY - 0.38, z)); bpy.context.object.data.materials.append(fairy)
+wd = bpy.data.lights.new("wash", "AREA"); wd.energy = float(E("WASHW", "220")); wd.color = (1.0, 0.80, 0.55); wd.size = 2.0
+wo = bpy.data.objects.new("wash", wd); wo.location = (-0.8, -0.8, 2.7); col.objects.link(wo); wo.rotation_euler = (Vector((-0.8, BY, 1.4)) - wo.location).to_track_quat("-Z", "Y").to_euler()
+cf = bpy.data.lights.new("cool", "AREA"); cf.energy = float(E("COOLW", "60")); cf.color = (0.55, 0.65, 1.0); cf.size = 1.3
+co = bpy.data.objects.new("cool", cf); co.location = (WX0 + 0.7, BY - 0.3, 1.6); co.rotation_euler = (math.radians(-90), 0, 0); col.objects.link(co)
+w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.01, 0.015, 0.04, 1)
+if E("CHAR", "1") == "1":
+    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), (-0.5, 1.2, 0), height=1.3, yaw=0.0, name="ca")
+cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "17")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_start = 0.05
+cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
+cam.location = f3("CAMLOC", "-0.3,-1.6,1.35"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "0"))))
+R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "0.0")))
+sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

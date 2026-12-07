@@ -157,6 +157,10 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
             o.location.z = float(E("LAMPZ", "3.72")); o.location.x += 0.0
         for k in range(4): ph("street_lamp_01", (QX + 1.8, 3 + k * 12, 0.15), 90, 1.1)
         DP.run([("rk_pile", "dark_wooden_planks", (.12, .09, .07), 0.6), ("rk_bollard", "rusty_metal_02", (.12, .12, .13), 0.4)])
+    if E("ROPES", "1") == "1" and E("DETAIL", "0") == "1":   # S86 quay clutter Rick-style: rope coils, nets heaped on crates
+        import buildings as BLD
+        BLD.rope_coil((QX + 2.2, 2.8, 0.15)); BLD.rope_coil((QX + 2.3, 10.4, 0.15), r1=0.28, rgb=(.70, .62, .45)); BLD.rope_coil((nx + 1.25, ny + 0.6, 0.15), r1=0.26, rgb=(.62, .20, .10))
+        BLD.net_drape((QX - 1.6, 9.8, 1.05), size=(1.8, 1.4), sag=0.45, rgb=(.08, .32, .30)); BLD.net_drape((QX - 1.9, 14.0, 0.95), size=(1.6, 1.2), sag=0.4, rgb=(.45, .12, .08), seed=3)
     lb = ph("lifebuoy", (QX - 3.03, 5.2, 1.4), 90)   # on the first shed wall
     ll = bpy.data.lights.new("lantern", "POINT"); ll.energy = float(E("LANTW", "25")); ll.color = (1.0, 0.62, 0.30); ll.shadow_soft_size = 0.05
     lo_ = bpy.data.objects.new("lantern", ll); lo_.location = (nx + 0.62, ny + 0.15, 1.15); col.objects.link(lo_)

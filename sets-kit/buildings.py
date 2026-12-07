@@ -75,3 +75,38 @@ def shed(loc, w, d, h, rgb, face=1, pitch=22, trim=(.85, .84, .80), roof_rgb=(.2
     # downpipe at the front corner
     bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.05, depth=h, location=(fx + face * 0.06, y + d - 0.2, h / 2)); bpy.context.object.data.materials.append(darkm); parts.append(bpy.context.object)
     return parts
+
+def rope_mat(rgb=(.55, .42, .25)):
+    """twisted rope: diagonal stripes along the strand (UV from curve) + bump"""
+    nm = "rk_rope_%.2f" % rgb[0]
+    if nm in bpy.data.materials: return bpy.data.materials[nm]
+    m = bpy.data.materials.new(nm); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord")
+    w = N.new("ShaderNodeTexWave"); w.wave_type = "BANDS"; w.bands_direction = "DIAGONAL"; w.inputs["Scale"].default_value = 90.0; w.inputs["Distortion"].default_value = 1.5; L.new(tc.outputs["Object"], w.inputs["Vector"])
+    cr = N.new("ShaderNodeValToRGB"); L.new(w.outputs["Fac"], cr.inputs[0]); cr.color_ramp.elements[0].color = (*[c * .45 for c in rgb], 1); cr.color_ramp.elements[1].color = (*rgb, 1)
+    L.new(cr.outputs[0], p.inputs["Base Color"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.6; L.new(w.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs[0], p.inputs["Normal"])
+    p.inputs["Roughness"].default_value = 0.85; return m
+def rope_coil(loc, r0=0.12, r1=0.32, turns=5, layers=2, thick=0.022, rgb=(.55, .42, .25)):
+    """flat coiled rope (spiral, stacked layers) like a mooring line on a quay"""
+    cu = bpy.data.curves.new("coil", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = thick; cu.bevel_resolution = 3
+    sp = cu.splines.new("POLY"); pts = []
+    for L_ in range(layers):
+        n = turns * 32
+        for i in range(n):
+            t = i / n; a = t * turns * 2 * math.pi; r = r0 + (r1 - r0) * (t if L_ % 2 == 0 else 1 - t)
+            pts.append((math.cos(a) * r, math.sin(a) * r, thick + L_ * thick * 1.8))
+    sp.points.add(len(pts) - 1)
+    for p_, (x, y, z) in zip(sp.points, pts): p_.co = (x, y, z, 1)
+    o = bpy.data.objects.new("ropecoil", cu); bpy.context.scene.collection.objects.link(o); o.location = loc; cu.materials.append(rope_mat(rgb)); return o
+def net_drape(loc, size=(1.6, 1.0), sag=0.35, rgb=(.10, .30, .28), mesh_cells=40, seed=1):
+    """fishing net heaped over a crate/stack: subdivided plane pushed down at edges + noisy folds, wire grid alpha"""
+    import random; rr = random.Random(seed)
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=36, y_subdivisions=24, size=1, location=loc); o = bpy.context.object; o.name = "net"; o.scale = (*size, 1); bpy.ops.object.transform_apply(scale=True)
+    for v in o.data.vertices:
+        ex = max(abs(v.co.x) / (size[0] / 2), abs(v.co.y) / (size[1] / 2)); v.co.z -= sag * ex ** 2 + rr.uniform(0, 0.04) + 0.05 * math.sin(v.co.x * 9 + v.co.y * 5)
+    for p in o.data.polygons: p.use_smooth = True
+    m = bpy.data.materials.new("rk_net"); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]; m.blend_method = "HASHED" if hasattr(m, "blend_method") else None
+    tc = N.new("ShaderNodeTexCoord"); bk = N.new("ShaderNodeTexBrick"); bk.inputs["Scale"].default_value = mesh_cells; bk.inputs["Mortar Size"].default_value = 0.08; bk.offset = 0.0; bk.inputs["Brick Width"].default_value = 1.0; bk.inputs["Row Height"].default_value = 1.0
+    bk.inputs["Color1"].default_value = (0, 0, 0, 1); bk.inputs["Color2"].default_value = (0, 0, 0, 1); bk.inputs["Mortar"].default_value = (1, 1, 1, 1); L.new(tc.outputs["UV"] if False else tc.outputs["Generated"], bk.inputs["Vector"])
+    p.inputs["Base Color"].default_value = (*rgb, 1); p.inputs["Roughness"].default_value = 0.8; L.new(bk.outputs["Color"], p.inputs["Alpha"])
+    o.data.materials.append(m); sol = o.modifiers.new("th", "SOLIDIFY"); sol.thickness = 0.01; return o

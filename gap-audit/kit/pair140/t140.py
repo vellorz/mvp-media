@@ -6,7 +6,7 @@ cam,tg=L.cam('S',40); cam.data.dof.use_dof=False; cam.data.sensor_fit='HORIZONTA
 g1=L.char('G1','teacher','S',(-0.28,0,0),(0,N-1),'angry',arms=('arm','arm'))
 iv=L.char('IV','teacher','S',(0.12,0,0),(0,N-1),'neutral',arms=('arm','arm'))
 F=[k for k in g1['F'] if 'strain' in k or 'teeth' in k or 'grit' in k]; print('STRAINFACES',F[:6])
-P.strain(g1,6,-20,face=(F[0] if F else None))
+P.strain(g1,6,-20,face=(F[0] if F else None)); L.gesture(g1,1,6,'reach',inb=True)
 L.finish(g1,blink_every=999); L.finish(iv,blink_every=999)
 P.pair(g1,iv,6,18,travel=(0.6,0))
 L.kloc(cam,0,(0.15,-3.6,0.95)); L.kloc(tg,0,(0.15,0,0.85))
@@ -17,5 +17,5 @@ rr.resolution_x=360; rr.resolution_y=480; sc.view_settings.view_transform='Stand
 import mathutils
 for f in (4,18):
     sc.frame_set(f); print('DBG',f,[tuple(round(v,2) for v in o.matrix_world.translation) for o in (g1['root'],iv['root'])],[o.name for o in bpy.data.objects if o.name.endswith('_pair')])
-for f in (4,8,18):
+for f in (8,):
     sc.frame_set(f); rr.filepath=OUT+f'/p_{f:02d}.png'; bpy.ops.render.render(write_still=True)

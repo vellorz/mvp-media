@@ -49,6 +49,7 @@ for p in P:
     L.kloc(cam,f,(0.08,cy*1.08,1.05)); L.kloc(tg,f,(0.08,0,0.50+0.12*_u))
 for o in (root,wh,ln,cam,tg): L._const(o) if o in (wh,ln) else None
 # arms + ball need evaluated shoulder positions
+sc.frame_set(30); bpy.context.view_layer.update(); BALL_W=tuple(root.matrix_world@BALL0)   # the prop is anchored in WORLD space where he picks it up; it never rides the walking root
 for p in P:
     f=p['f']; sc.frame_set(f); bpy.context.view_layer.update(); M=root.matrix_world
     for sx,key in ((-1,'hL'),(1,'hR')):
@@ -65,11 +66,10 @@ for p in P:
         for i,v in enumerate((S,Cp,H)):
             sp.points[i].co=(v.x,v.y,v.z,1.0); sp.points[i].keyframe_insert('co',frame=f)
         mt.location=H; mt.keyframe_insert('location',frame=f)
-    if p['ball']=='ground': B=root.matrix_world@BALL0 if f<30 else Vector(BALL_W)
+    if p['ball']=='ground': B=Vector(BALL_W)
     elif p['ball']=='R': hb=arms[1][2].location; B=Vector((hb.x+0.01,hb.y+0.02,max(0.08,hb.z-0.075)))
     elif p['ball']=='C': h1=arms[-1][2].location; h2=arms[1][2].location; B=Vector(((h1.x+h2.x)/2,(h1.y+h2.y)/2-0.03,(h1.z+h2.z)/2-0.02))
     else: hb=arms[-1][2].location; B=Vector((hb.x-0.02,hb.y+0.02,hb.z+0.06))
-    if f==29: BALL_W=tuple(root.matrix_world@BALL0)
     ball.location=B; ball.keyframe_insert('location',frame=f)
 for ob in [arms[s][0].data for s in arms]+[arms[s][2] for s in arms]+[ball]:
     ad=ob.animation_data

@@ -12,7 +12,7 @@ RK = '/home/user/mm/costumes16/shade/rkcrop'
 RICK = {  # crop file: (rect, garment label)
  'v02_t32_a': ((0.35, 0.25, 0.60, 0.55), 'navy guard'), 'v03_t23.3_a': ((0.20, 0.10, 0.50, 0.45), 'navy uniform'),
  'v04_t8.3_a': ((0.12, 0.15, 0.38, 0.55), 'blue tunic'), 'v04_t8.3_b': ((0.10, 0.10, 0.60, 0.30), 'white apron'),
- 'v05_t17.5_a': ((0.60, 0.50, 0.75, 0.75), 'denim overall'), 'v07_t10_a': ((0.17, 0.50, 0.25, 0.68), 'brown coat'),
+ 'v05_t17.5_a': ((0.60, 0.50, 0.75, 0.75), 'green shirt (beside denim)'), 'v07_t10_a': ((0.17, 0.50, 0.25, 0.68), 'brown coat'),
  'v07_t10_a#2': ((0.38, 0.30, 0.60, 0.70), 'teal shirt'), 'v07_t32_a': ((0.10, 0.45, 0.45, 0.75), 'red tunic'),
  'v07_t32_b': ((0.10, 0.20, 0.35, 0.60), 'brown coat'), 'v09_t61_a': ((0.10, 0.10, 0.45, 0.50), 'orange top'),
  'v12_t22_a': ((0.15, 0.10, 0.60, 0.45), 'lavender top'), 'v12_t2_a': ((0.30, 0.25, 0.60, 0.60), 'light blue'),
@@ -27,7 +27,7 @@ RICK = {  # crop file: (rect, garment label)
  'v23_t37_a': ((0.12, 0.30, 0.35, 0.70), 'white chef'), 'v24_t0_a': ((0.15, 0.20, 0.50, 0.60), 'teal jacket'),
  'v24_t30_a': ((0.50, 0.50, 0.60, 0.80), 'beige uniform'), 'v25_t14_a': ((0.15, 0.25, 0.55, 0.50), 'mint stripes'),
 }
-FAM = {'v05_t17.5_a': 'blue', 'v07_t10_a': 'brown', 'v07_t10_a#2': 'green/teal', 'v09_t61_a': 'yellow/orange', 'v17_t30_a': 'yellow/orange',
+FAM = {'v05_t17.5_a': 'green/teal', 'v07_t10_a': 'brown', 'v07_t10_a#2': 'green/teal', 'v09_t61_a': 'yellow/orange', 'v17_t30_a': 'yellow/orange',
        'v04_t8.3_a': 'navy', 'v13_t17.8_a': 'navy', 'v13_t20_a': 'navy', 'v22_t7_a': 'blue', 'v24_t30_a': 'brown', 'v23_t35_a': 'purple',
        'v17_t2_b': 'brown'}   # by eye from the garment, where the hue rule misfiles
 REND = {'customs (blue tunic)': (335, 455, 362, 500), 'postman (blue)': (605, 583, 632, 621), 'grandma (light blue)': (991, 497, 1010, 535),

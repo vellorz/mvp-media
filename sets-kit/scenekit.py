@@ -56,15 +56,26 @@ PRESETS = {
         target=dict(luma=.58, sat=.29, colorful=65), band=dict(luma=.06, sat=.07, colorful=20),
         notes=["smooth flat grey road (photo asphalt doubles edges at this distance)", "parked cars + near elevator give depth",
                "smoke column = ONE metaball chain", "PC: Fab hero police car + Fab parked cars + street props (fab_town_v1)"]),
+    "night_street": dict(
+        script="test_rvkstreet.py", rick="Rick NIGHT band, newest five (14 frames #21-#25 at luma < .33)",
+        env=dict(STREETPROPS="1", SLUSH="0.8", ROADC=".22,.25,.34", CHX="0.9", CHY="6.5", LENS="24", PITCH="89", PHOTO2="1", PHPROPS="1",
+                 CAMLOC="2.6,2.0,1.1", YAW="6", NEARX="-1.2"),
+        target=dict(luma=.26, sat=.43, colorful=41, tex=6.7), band=dict(luma=.07, sat=.22, colorful=30, tex=2.4),
+        notes=["our own Reykjavik Christmas street (not a Rick copy): navy sky lights the set, warm practicals in frame",
+               "near edge-cut parked car + character mid; scanned snow/paving (PHOTO2), CC0 street props (PHPROPS)",
+               "PC: Fab Standard cars at the curbs with snow caps", "FONT=<path to Poppins-Bold.ttf> for the shop signs"]),
 }
 
 def measure(path):
     import cv2, numpy as np
     im = cv2.imread(path); im = cv2.resize(im, (540, 960), interpolation=cv2.INTER_AREA)
+    ok, b_ = cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 60]); im = cv2.imdecode(b_, 1)   # same as the census probe (lookone)
     f2 = im.astype(np.float32) / 255; L = f2.mean(2); hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
     b, g, r = f2[..., 0], f2[..., 1], f2[..., 2]; rg = r - g; yb = .5 * (r + g) - b
     cf = (np.sqrt(rg.std() ** 2 + yb.std() ** 2) + 0.3 * np.sqrt(rg.mean() ** 2 + yb.mean() ** 2)) * 255
-    return dict(luma=float(L.mean()), sat=float(hsv[..., 1].mean() / 255), colorful=float(cf))
+    g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY); e = cv2.Canny(g, 50, 150); msk = cv2.dilate(e, np.ones((5, 5), np.uint8)) == 0
+    lap = np.abs(cv2.Laplacian(g.astype(np.float32), cv2.CV_32F, ksize=3))
+    return dict(luma=float(L.mean()), sat=float(hsv[..., 1].mean() / 255), colorful=float(cf), tex=float(lap[msk].mean()))
 
 def check(name, path):
     p = PRESETS[name]; m = measure(path); ok = True

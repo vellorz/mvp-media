@@ -72,6 +72,14 @@ PRESETS = {
         notes=["camera from behind the counter end looking across the room (Rick habit), 17 mm",
                "near armchair edge-cut bottom-left (NEARL), character mid on the rug",
                "KIT2: scanned wood_floor_worn + painted_plaster_wall + 13 Poly Haven props, CAMFILL hidden warm key"]),
+    "harbour": dict(
+        script="test_harbour.py", rick="Rick NIGHT band, newest five (14 frames #21-#25 at luma < .33); our Reykjavik harbour",
+        env=dict(KIT2="1", SHED2="1", DETAIL="1", LAMPW="900", EXPO="0.35", SAT="1.0", BOATS="0", SKYH=".16,.24,.42", SKYZ=".03,.05,.14",
+                 NEARH="-2.3,-0.3", YAW="8", CHX="0.2", CHY="5.0"),
+        target=dict(luma=.26, sat=.43, colorful=41, tex=6.7), band=dict(luma=.07, sat=.22, colorful=30, tex=2.4),
+        notes=["buildings.shed tin sheds (red hero first), Poly Haven street_lamp_01 with the light 3.72 m under the head",
+               "scanned deck/snow, Poly Haven barrels/crates/lifebuoy/sea marker; near barrel stack edge-cut",
+               "OPEN: boats (Fab on PC), nets/rope, sky upper third"]),
 }
 
 def measure(path):

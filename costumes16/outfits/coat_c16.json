@@ -128,5 +128,19 @@
    168,
    210
   ]
+ },
+ "guestM": {
+  "rick": "tophat",
+  "coat_old": [
+   249,
+   228,
+   206
+  ],
+  "coat": [
+   238,
+   230,
+   222
+  ],
+  "why": "C16 chroma: white/cream garments C<=6 (Rick 3); was C 13.8"
  }
 }

@@ -8,6 +8,7 @@ Reykjavik thread's latest stills, after Blender light + grade). Lab = CIE L*a*b*
 import sys, os, json, numpy as np, cv2
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
+TAG = '_after' if os.environ.get('CHROMA16') == '1' else ''
 RK = '/home/user/mm/costumes16/shade/rkcrop'
 RICK = {  # crop file: (rect, garment label)
  'v02_t32_a': ((0.35, 0.25, 0.60, 0.55), 'navy guard'), 'v03_t23.3_a': ((0.20, 0.10, 0.50, 0.45), 'navy uniform'),
@@ -65,6 +66,8 @@ def ours_raw():
     sys.path.insert(0, '/root/cc/src'); cwd = os.getcwd(); os.chdir('/root/cc/src')
     import cast, sil16, shade16, fabric16, measure as Mz
     sil16.apply(cast); shade16.apply(cast); fabric16.apply(cast)
+    if os.environ.get('CHROMA16') == '1':
+        import garmchroma16; garmchroma16.apply(cast)
     coats = json.load(open('/home/user/mm/costumes16/outfits/coat_c16.json'))
     for n, e in coats.items():
         if n in cast.C: cast.C[n]['coat'] = list(e['coat'])
@@ -91,7 +94,7 @@ def ours_raw():
         m &= base
         if m.sum() < 200: continue
         s = patch_stats(rgb, m); s.update(label=n, fam=family(s)); out[n] = s
-        Image.fromarray(np.where(m[..., None], rgb, (rgb * 0.3).astype(np.uint8))).save(f'/home/user/c16/chroma/raw_{n}.png')
+        Image.fromarray(np.where(m[..., None], rgb, (rgb * 0.3).astype(np.uint8))).save(f'/home/user/c16/chroma/raw{TAG}_{n}.png'); im.save(f'/home/user/c16/chroma/card{TAG}_{n}.png')
     os.chdir(cwd); return out
 
 def ours_rend():
@@ -102,7 +105,7 @@ def ours_rend():
 
 if __name__ == '__main__':
     R = dict(rick=rick(), raw=ours_raw(), rend=ours_rend())
-    json.dump(R, open(os.path.join(HERE, 'chroma16_data.json'), 'w'), indent=1)
+    json.dump(R, open(os.path.join(HERE, f'chroma16_data{TAG}.json'), 'w'), indent=1)
     for grp, d in R.items():
         print('==', grp, len(d))
         for k, s in d.items(): print(f"  {k:22s} {s['label'][:22]:22s} {s['fam']:13s} L {s['L']:5.1f} C {s['C']:5.1f} n {s['n']}")

@@ -37,9 +37,9 @@
    100
   ],
   "legs": [
-   44,
-   40,
-   52
+   50,
+   28,
+   42
   ],
   "cue": "pilgrim",
   "body": "tall",
@@ -56,7 +56,12 @@
   ],
   "hairdo": "sidepart",
   "rim": "amber",
-  "tex": "tweed"
+  "tex": "tweed",
+  "legs_pre_ink": [
+   44,
+   40,
+   52
+  ]
  },
  "teacher": {
   "library": "all",
@@ -75,9 +80,9 @@
    255
   ],
   "legs": [
-   97,
-   85,
-   100
+   50,
+   28,
+   42
   ],
   "body": "tall",
   "mouth_side": -1,
@@ -99,7 +104,12 @@
   ],
   "rim": "amber",
   "rick": "office",
-  "rick_src": "#12"
+  "rick_src": "#12",
+  "legs_pre_ink": [
+   97,
+   85,
+   100
+  ]
  },
  "choirman": {
   "library": "all",
@@ -118,9 +128,9 @@
    41
   ],
   "legs": [
-   97,
-   71,
-   80
+   50,
+   28,
+   42
   ],
   "body": "round",
   "mouth_side": -1,
@@ -163,7 +173,12 @@
    ]
   },
   "rick": "oldrail",
-  "rick_src": "#03"
+  "rick_src": "#03",
+  "legs_pre_ink": [
+   97,
+   71,
+   80
+  ]
  },
  "organbuilder": {
   "library": "all",
@@ -177,14 +192,14 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   46,
-   172,
-   164
+   76,
+   193,
+   185
   ],
   "legs": [
-   60,
-   34,
-   45
+   50,
+   28,
+   42
   ],
   "body": "round",
   "mouth_side": 1,
@@ -213,7 +228,12 @@
   "rim": "amber",
   "rick": "railman",
   "rick_src": "#03",
-  "hatcard": "flatcap"
+  "hatcard": "flatcap",
+  "legs_pre_ink": [
+   60,
+   34,
+   45
+  ]
  },
  "singerW": {
   "library": [
@@ -251,9 +271,9 @@
    174
   ],
   "legs": [
-   60,
-   40,
-   40
+   50,
+   28,
+   42
   ],
   "body": "tall",
   "mouth_side": -1,
@@ -269,7 +289,12 @@
   "hairstyle": "bun",
   "rim": "amber",
   "rick": "bunmum",
-  "rick_src": "#13"
+  "rick_src": "#13",
+  "legs_pre_ink": [
+   60,
+   40,
+   40
+  ]
  },
  "singerM": {
   "library": [
@@ -307,9 +332,9 @@
    40
   ],
   "legs": [
-   70,
-   56,
-   40
+   50,
+   28,
+   42
   ],
   "body": "short",
   "mouth_side": 1,
@@ -335,7 +360,12 @@
   ],
   "hat_tilt": 6,
   "rick": "suitguy",
-  "rick_src": "#19"
+  "rick_src": "#19",
+  "legs_pre_ink": [
+   70,
+   56,
+   40
+  ]
  },
  "emperor": {
   "library": [
@@ -373,9 +403,9 @@
    208
   ],
   "legs": [
-   170,
-   40,
-   44
+   50,
+   28,
+   42
   ],
   "cue": "chain",
   "body": "tall",
@@ -394,7 +424,12 @@
    196,
    186
   ],
-  "rim": "amber"
+  "rim": "amber",
+  "legs_pre_ink": [
+   170,
+   40,
+   44
+  ]
  },
  "tsar": {
   "library": [
@@ -432,9 +467,9 @@
    80
   ],
   "legs": [
-   40,
-   40,
-   44
+   50,
+   28,
+   42
   ],
   "cue": "chain",
   "body": "tall",
@@ -453,7 +488,12 @@
    90,
    60
   ],
-  "rim": "amber"
+  "rim": "amber",
+  "legs_pre_ink": [
+   40,
+   40,
+   44
+  ]
  },
  "gent": {
   "library": "all",
@@ -472,9 +512,9 @@
    170
   ],
   "legs": [
-   44,
-   40,
-   40
+   50,
+   28,
+   42
   ],
   "body": "round",
   "mouth_side": -1,
@@ -503,7 +543,12 @@
   "rim": "amber",
   "rick": "customs70",
   "rick_src": "#05",
-  "hatcard": "police"
+  "hatcard": "police",
+  "legs_pre_ink": [
+   44,
+   40,
+   40
+  ]
  },
  "archivist": {
   "library": [
@@ -542,8 +587,8 @@
   ],
   "legs": [
    50,
-   50,
-   60
+   28,
+   42
   ],
   "body": "short",
   "mouth_side": -1,
@@ -561,7 +606,12 @@
   "hat_tilt": 7,
   "rim": "amber",
   "rick": "blackglasses",
-  "rick_src": "#12"
+  "rick_src": "#12",
+  "legs_pre_ink": [
+   50,
+   50,
+   60
+  ]
  },
  "kidS": {
   "library": "all",
@@ -575,14 +625,14 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   45,
-   163,
-   150
+   62,
+   185,
+   171
   ],
   "legs": [
    50,
-   50,
-   70
+   28,
+   42
   ],
   "body": "kid",
   "mouth_side": 1,
@@ -609,7 +659,12 @@
   ],
   "rim": "amber",
   "rick": "headband",
-  "rick_src": "#05"
+  "rick_src": "#05",
+  "legs_pre_ink": [
+   50,
+   50,
+   70
+  ]
  },
  "womanS": {
   "library": "all",
@@ -629,8 +684,8 @@
   ],
   "legs": [
    50,
-   50,
-   60
+   28,
+   42
   ],
   "body": "tall",
   "mouth_side": -1,
@@ -658,7 +713,12 @@
   ],
   "rim": "amber",
   "rick": "brownbob",
-  "rick_src": "#18"
+  "rick_src": "#18",
+  "legs_pre_ink": [
+   50,
+   50,
+   60
+  ]
  },
  "guestM": {
   "library": "all",
@@ -677,9 +737,9 @@
    206
   ],
   "legs": [
-   60,
-   40,
-   40
+   50,
+   28,
+   42
   ],
   "body": "tall",
   "mouth_side": 1,
@@ -701,7 +761,12 @@
   ],
   "rim": "amber",
   "rick": "tophat",
-  "rick_src": "#23"
+  "rick_src": "#23",
+  "legs_pre_ink": [
+   60,
+   40,
+   40
+  ]
  },
  "guestW": {
   "library": [
@@ -733,9 +798,9 @@
    132
   ],
   "legs": [
-   60,
-   40,
-   40
+   50,
+   28,
+   42
   ],
   "body": "tall",
   "mouth_side": -1,
@@ -751,7 +816,12 @@
   "hairstyle": "bun",
   "rim": "amber",
   "rick": "blondbun",
-  "rick_src": "#09"
+  "rick_src": "#09",
+  "legs_pre_ink": [
+   60,
+   40,
+   40
+  ]
  },
  "fishwife": {
   "library": "all",
@@ -770,9 +840,9 @@
    141
   ],
   "legs": [
-   46,
-   46,
-   56
+   50,
+   28,
+   42
   ],
   "body": "round",
   "mouth_side": 1,
@@ -789,7 +859,12 @@
   "rim": "amber",
   "rvk_extra": true,
   "rick": "cateye",
-  "rick_src": "#06"
+  "rick_src": "#06",
+  "legs_pre_ink": [
+   46,
+   46,
+   56
+  ]
  },
  "postman": {
   "library": "all",
@@ -808,9 +883,9 @@
    168
   ],
   "legs": [
-   40,
-   30,
-   40
+   50,
+   28,
+   42
   ],
   "body": "short",
   "mouth_side": -1,
@@ -839,7 +914,12 @@
   "rvk_extra": true,
   "rick": "police",
   "rick_src": "#13",
-  "hatcard": "police"
+  "hatcard": "police",
+  "legs_pre_ink": [
+   40,
+   30,
+   40
+  ]
  },
  "grandma": {
   "library": "all",
@@ -859,8 +939,8 @@
   ],
   "legs": [
    50,
-   40,
-   50
+   28,
+   42
   ],
   "body": "round",
   "mouth_side": 1,
@@ -878,7 +958,12 @@
   "rim": "amber",
   "rvk_extra": true,
   "rick": "greyglasses",
-  "rick_src": "#06"
+  "rick_src": "#06",
+  "legs_pre_ink": [
+   50,
+   40,
+   50
+  ]
  },
  "sailor": {
   "library": "all",
@@ -898,8 +983,8 @@
   ],
   "legs": [
    50,
-   40,
-   50
+   28,
+   42
   ],
   "body": "tall",
   "mouth_side": -1,
@@ -949,7 +1034,12 @@
   "rvk_extra": true,
   "rick": "bandana",
   "rick_src": "#15",
-  "hatcard": "bandana"
+  "hatcard": "bandana",
+  "legs_pre_ink": [
+   50,
+   40,
+   50
+  ]
  },
  "girl": {
   "library": "all",
@@ -968,9 +1058,9 @@
    35
   ],
   "legs": [
-   70,
    50,
-   60
+   28,
+   42
   ],
   "body": "kid",
   "mouth_side": -1,
@@ -993,7 +1083,12 @@
   "hairstyle": "bob",
   "rvk_extra": true,
   "rick": "pigtails",
-  "rick_src": "#13"
+  "rick_src": "#13",
+  "legs_pre_ink": [
+   70,
+   50,
+   60
+  ]
  },
  "teen": {
   "library": "all",
@@ -1012,9 +1107,9 @@
    161
   ],
   "legs": [
-   78,
-   44,
-   45
+   50,
+   28,
+   42
   ],
   "body": "tall",
   "mouth_side": 1,
@@ -1030,7 +1125,12 @@
   "rim": "amber",
   "rvk_extra": true,
   "rick": "glassesguy",
-  "rick_src": "#13"
+  "rick_src": "#13",
+  "legs_pre_ink": [
+   78,
+   44,
+   45
+  ]
  },
  "boyF": {
   "library": "all",
@@ -1044,14 +1144,14 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   32,
-   145,
-   147
+   40,
+   162,
+   154
   ],
   "legs": [
-   60,
-   60,
-   70
+   50,
+   28,
+   42
   ],
   "body": "kid",
   "mouth_side": 1,
@@ -1073,7 +1173,12 @@
   ],
   "rim": "amber",
   "rick": "capboy",
-  "rick_src": "#24"
+  "rick_src": "#24",
+  "legs_pre_ink": [
+   60,
+   60,
+   70
+  ]
  },
  "girlF": {
   "library": "all",
@@ -1093,8 +1198,8 @@
   ],
   "legs": [
    50,
-   50,
-   70
+   28,
+   42
   ],
   "body": "kid",
   "mouth_side": -1,
@@ -1117,6 +1222,11 @@
   "hairstyle": "bob",
   "rvk_extra": true,
   "rick": "lavkid",
-  "rick_src": "#06"
+  "rick_src": "#06",
+  "legs_pre_ink": [
+   50,
+   50,
+   70
+  ]
  }
 }

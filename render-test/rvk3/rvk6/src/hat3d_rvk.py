@@ -47,14 +47,8 @@ for card in [o for o in bpy.data.objects if o.name.endswith('_hat70')]:
     h.scale = (SCALE.get(kind, 1.0),) * 3
     bpy.data.objects.remove(card); nn += 1; print('HAT3D', nm, hc, 'captain' if kind == 'gent' else '', 'parts', len(parts))
 sc = bpy.context.scene
-if os.environ.get('HATFS', '0') == '1':
-    r = sc.render; r.use_freestyle = True; r.line_thickness_mode = 'ABSOLUTE'
-    px = float(os.environ.get('HATPX', '5')) * r.resolution_x * r.resolution_percentage / 100 / 1440
-    for vl in sc.view_layers:
-        vl.use_freestyle = True; fs = vl.freestyle_settings; fs.crease_angle = math.radians(120)
-        for ls_ in list(fs.linesets): fs.linesets.remove(ls_)
-        ls = fs.linesets.new('hats70'); ls.select_by_collection = True; ls.collection = hcoll; ls.select_by_visibility = True
-        ls.select_silhouette = ls.select_border = ls.select_crease = True
-        ls.linestyle.color = INK; ls.linestyle.thickness = px; ls.linestyle.thickness_position = 'CENTER'
-    print('HAT3D_FS px', round(px, 2))
+if os.environ.get('HATFS', '1') == '1':   # ink via a hats-only view layer (costume thread hatink_layer 242e3d9): a lineset on the main
+    import hatink_layer                      # layer built the whole-scene view map (13.7 GB OOM); this layer adds ~0 MB
+    r = sc.render; px = float(os.environ.get('HATPX', '5')) * r.resolution_x * r.resolution_percentage / 100 / 1440
+    hatink_layer.setup(sc, hcoll, pass_index=7, px=px, silhouette=False); print('HAT3D_INK layer px', round(px, 2))
 bpy.ops.wm.save_as_mainfile(filepath=OUT); print('HAT3D_OK', nn)

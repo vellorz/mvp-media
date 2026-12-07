@@ -4,3 +4,4 @@ rvk6s: sha a977e333. Customs officer (gent kind) in Rick's captain_navy uniform 
 rvk6t: sha 0ae07564 = rvk6s + seat130_patch (fitted hats +0.07 D; hats70 SEAT130 applies it at build time from now). Measured on S20 customs: brim-brow gap 0.045 -> ~0.115 D, band ~0.44 -> ~0.37 D under head top, width 1.14 D.
 
 20:23Z rvk6v: armcheck 0, BACKHEAD PASS, RULE623 2 held/7 dropped, REACT147 14, 3D hats v2 from costume module (own action per part; Freestyle off: 13.7 GB OOM), sha 502bb163. Costume rules 670/671/673 + 8 retraces + coats: card regen into /root/cc/tex670 running, next build uses it.
+22:34Z rvk6w sha e5f6dc79: 670/671/673 cards + retraces + HUE16 coats + 3D hats with hatink layer (Freestyle pass, no override). armcheck 0, BACKHEAD PASS. Next: tex674 (674 bodies, ink legs, 633 faces, hair16, glasses) -> rvk6x.

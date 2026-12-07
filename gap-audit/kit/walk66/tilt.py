@@ -2,7 +2,8 @@
 # tracked position/scale; prints series; writes /root/g61/heads/LABEL_tilt.json
 import sys,glob,json,numpy as np
 from PIL import Image
-lab=sys.argv[1]; D=f'/root/g61/heads/{lab}'; d=json.load(open(D+'_hs.json')); x0,y0,W,H=d['box']; T=d['track']
+import os
+lab=sys.argv[1]; TAG=os.environ.get('TAG',''); D=f'/root/g61/heads/{lab}'; d=json.load(open(D+TAG+'_hs.json')); x0,y0,W,H=d['box']; T=d['track']
 fs=sorted(glob.glob(D+'/*.png'))
 im0=Image.open(fs[0]).convert('L'); pad=int(max(W,H)*0.3)
 big=im0.crop((x0-pad,y0-pad,x0+W+pad,y0+H+pad))
@@ -20,4 +21,4 @@ for o,f in zip(T,fs):
                 s=float((nz(P)*Tm).mean())
                 if s>best[0]: best=(s,float(a))
     out.append(best[1])
-json.dump(out,open(D+'_tilt.json','w')); print(' '.join('%+.0f'%a for a in out))
+json.dump(out,open(D+TAG+'_tilt.json','w')); print(' '.join('%+.0f'%a for a in out))

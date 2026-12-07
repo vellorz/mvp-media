@@ -23,7 +23,8 @@ def find(f,near=None):
         sc=A*(1 if near is None else math.exp(-math.hypot(cx-near[0],cy-near[1])/80))
         if best is None or sc>best[0]: best=(sc,sl[1].start,sl[0].start,w,h,circ)
     return best
-b=find(fs[0])
+BX=os.environ.get('BOX'); TAG=os.environ.get('TAG','')
+b=(0,*map(int,BX.split(',')),1.0) if BX else find(fs[0])
 if not b: print(lab,'NO HEAD'); sys.exit()
 _,x,y,w,h,circ=b
 G=lambda f: np.asarray(Image.open(f).convert('L'),dtype=np.float32)
@@ -53,7 +54,7 @@ for i,f in enumerate(fs):
                 s=score(T,xx,yy)
                 if s>best[0]: best=(s,xx,yy,sx,sy)
     s,cx,cy,psx,psy=best; out.append(dict(f=i,x=cx,y=cy,sx=psx,sy=psy,s=round(s,3))); R=int(max(10,W*0.18))
-json.dump(dict(box=[x0,y0,W,H],circ=circ,track=out),open(D+'_hs.json','w'))
+json.dump(dict(box=[x0,y0,W,H],circ=circ,track=out),open(D+TAG+'_hs.json','w'))
 good=[o for o in out if o['s']>0.35]
 y=np.array([o['y'] for o in good]); sc=np.array([math.sqrt(o['sx']*o['sy']) for o in good]); q=np.array([o['sx']/o['sy'] for o in good])
 HWp=W*np.median(sc)

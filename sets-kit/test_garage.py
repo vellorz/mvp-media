@@ -77,7 +77,21 @@ for i in range(9):
     cube(f"tool{i}", (1.6 + i * 0.24, 15.84, 1.7 + rt.uniform(-0.3, 0.3)), (0.05, 0.02, rt.uniform(0.25, 0.5)), tm, rot=(0, rt.uniform(-0.3, 0.3), 0))
 cube("bench", (2.6, 15.5, 0.45), (2.6, 0.7, 0.9), S.flat_mat("rk_bench", (.30, .32, .34), 0.6))
 # ---- red car ramps + a tyre stack + oil drum (Rick's garage dressing)
-for sx in (-1, 1):
+def tube(a, b, r, mat):   # S74: round bar between two points (open-frame car ramps, Rick #24 36 s)
+    from mathutils import Vector as _V
+    a, b = _V(a), _V(b); d = b - a
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=r, depth=d.length, location=(a + b) / 2)
+    o = bpy.context.object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = _V((0, 0, 1)).rotation_difference(d.normalized()); o.data.materials.append(mat)
+    bpy.ops.object.shade_smooth(); return o
+RAMPS = [tuple(map(float, q.split(","))) for q in E("RAMPS", "0.6,3.0,0;-0.3,3.0,0").split(";")] if E("RAMPFRAME", "0") == "1" else []
+for (rx, ry, rr_) in RAMPS:   # open frame: two side rails rising to a flat top, cross rungs, feet
+    c_, s_ = math.cos(math.radians(rr_)), math.sin(math.radians(rr_)); P_ = lambda u, v, z: (rx + u * c_ - v * s_, ry + u * s_ + v * c_, z)
+    for u in (-0.15, 0.15):
+        tube(P_(u, -0.55, 0.02), P_(u, 0.05, 0.38), 0.022, red); tube(P_(u, 0.05, 0.38), P_(u, 0.55, 0.38), 0.022, red)
+        tube(P_(u, 0.55, 0.38), P_(u, 0.55, 0.0), 0.022, red); tube(P_(u, 0.05, 0.38), P_(u, 0.05, 0.0), 0.022, red); tube(P_(u, -0.55, 0.02), P_(u, 0.55, 0.02), 0.018, red)
+    for v, z in ((-0.35, 0.14), (-0.15, 0.26), (0.05, 0.38), (0.3, 0.38), (0.55, 0.38)):
+        tube(P_(-0.15, v, z), P_(0.15, v, z), 0.018, red)
+for sx in (-1, 1) if not RAMPS else ():
     bpy.ops.mesh.primitive_cube_add(size=1, location=(sx * 0.9 + 0.6, 3.0, 0.2)); rp = bpy.context.object; rp.scale = (0.32, 1.1, 0.4); bpy.ops.object.transform_apply(scale=True)
     for v in rp.data.vertices:
         if v.co.y < 0 and v.co.z > 0: v.co.z -= 0.35   # wedge: ramp up toward +Y

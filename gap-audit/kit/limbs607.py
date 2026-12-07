@@ -3,7 +3,7 @@ python3 limbs607.py SRC_DIR    (SRC_DIR holds cast.py and lib.py; writes *.bak_6
 Measured (FINDINGS G59): Rick arms/legs 0.055-0.065 HW whole stroke, ours render ~0.03 (legs LW 14-16 texture px,
 arms ARM2_R 3.7 % HW). Hands: solid mitten ~0.10 HW (cast.arm mitt 80 px = 10.4 %, unchanged); the inferred
 'open' hand with four splayed claw strokes is replaced by a bigger plain mitten (fingers only on grips/props).
-After applying: regenerate textures (cast.py), rebuild, and check a limb sheet at a 200 px head beside Rick #13 t6.0
+After applying: delete /root/cc/tex/*_hand_open*.png (lib skips existing files; arm3_tex.py may also draw them), regenerate textures (cast.py), rebuild, and check a limb sheet at a 200 px head beside Rick #13 t6.0
 (legs and arms 11-13 px)."""
 import sys,os,re,shutil
 src=sys.argv[1]

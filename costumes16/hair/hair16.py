@@ -43,6 +43,11 @@ def apply(cast, force=False):
         junk = [] if not _is_hair(c, (0, 0, 0)) or any(c.get(k) for k in ('hat3d', 'hat', 'hats')) else \
             [p for p, k in top if isinstance(p.get('fill'), list) and (p['fill'][2] - max(p['fill'][:2]) > 15 or min(p['fill'][:3]) > 200)
              and not (c.get('hair') and sum(abs(a - b) for a, b in zip(p['fill'][:3], c['hair'][:3])) < 100)]   # keep grey/white hair (grandma)
+        if junk:   # v3 (23:55Z): only SMALL pieces are specks; a big cream/grey/white piece is a hat crown or grey hair (guestM top hat)
+            _ar = lambda P: abs(sum(P[i][0] * P[i - 1][1] - P[i - 1][0] * P[i][1] for i in range(len(P)))) / 2
+            _pp = lambda p: p.get('poly') or p.get('pts') or []
+            big = max(_ar(_pp(p)) for p, k in top)
+            junk = [p for p in junk if _ar(_pp(p)) < 0.04 * big]
         if junk:
             lists = [L for L in ((of or {}).get('top'), (rc or {}).get('top')) if L]
             saved_l = [(L, list(L)) for L in lists]

@@ -1,0 +1,1346 @@
+{
+ "fps": 30,
+ "blend": "rvk6q",
+ "note": "camera class from the biggest on-screen character height at mid-shot (>0.6 close, >0.3 medium); frame = round((word_start+0.1)*30); shots overlap 6 f (join devices)",
+ "shots": [
+  {
+   "id": "S02",
+   "start": 0,
+   "end": 128,
+   "camera": "medium",
+   "subject_height": 0.31,
+   "on_screen": [
+    {
+     "inst": "S02_bookseller",
+     "x": 0.82,
+     "height": 0.31,
+     "props": []
+    },
+    {
+     "inst": "S02_girl",
+     "x": 0.18,
+     "height": 0.23,
+     "props": []
+    },
+    {
+     "inst": "S02_kid",
+     "x": 0.46,
+     "height": 0.23,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "A",
+     "f": 3
+    },
+    {
+     "w": "Reykjavik",
+     "f": 9
+    },
+    {
+     "w": "bookseller",
+     "f": 22
+    },
+    {
+     "w": "wanted",
+     "f": 34
+    },
+    {
+     "w": "every",
+     "f": 43
+    },
+    {
+     "w": "kid",
+     "f": 58
+    },
+    {
+     "w": "in",
+     "f": 64
+    },
+    {
+     "w": "Iceland",
+     "f": 68
+    },
+    {
+     "w": "to",
+     "f": 75
+    },
+    {
+     "w": "get",
+     "f": 81
+    },
+    {
+     "w": "a",
+     "f": 85
+    },
+    {
+     "w": "gift",
+     "f": 89
+    },
+    {
+     "w": "on",
+     "f": 94
+    },
+    {
+     "w": "Christmas",
+     "f": 100
+    },
+    {
+     "w": "Eve,",
+     "f": 108
+    },
+    {
+     "w": "but",
+     "f": 126
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "start": 122,
+   "end": 180,
+   "camera": "medium",
+   "subject_height": 0.52,
+   "on_screen": [
+    {
+     "inst": "S03_bookseller",
+     "x": 0.03,
+     "height": 0.52,
+     "props": []
+    },
+    {
+     "inst": "S03_shopkeeper",
+     "x": 0.86,
+     "height": 0.36,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "but",
+     "f": 126
+    },
+    {
+     "w": "the",
+     "f": 131
+    },
+    {
+     "w": "shops",
+     "f": 134
+    },
+    {
+     "w": "were",
+     "f": 142
+    },
+    {
+     "w": "almost",
+     "f": 148
+    },
+    {
+     "w": "bare.",
+     "f": 156
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "start": 174,
+   "end": 312,
+   "camera": "wide",
+   "subject_height": 0.22,
+   "on_screen": [
+    {
+     "inst": "S04_customs",
+     "x": 0.58,
+     "height": 0.22,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "You",
+     "f": 182
+    },
+    {
+     "w": "see,",
+     "f": 184
+    },
+    {
+     "w": "it",
+     "f": 194
+    },
+    {
+     "w": "was",
+     "f": 198
+    },
+    {
+     "w": "the",
+     "f": 201
+    },
+    {
+     "w": "1940s,",
+     "f": 205
+    },
+    {
+     "w": "and",
+     "f": 232
+    },
+    {
+     "w": "strict",
+     "f": 235
+    },
+    {
+     "w": "money",
+     "f": 244
+    },
+    {
+     "w": "rules",
+     "f": 252
+    },
+    {
+     "w": "kept",
+     "f": 260
+    },
+    {
+     "w": "most",
+     "f": 266
+    },
+    {
+     "w": "gifts",
+     "f": 275
+    },
+    {
+     "w": "from",
+     "f": 281
+    },
+    {
+     "w": "coming",
+     "f": 287
+    },
+    {
+     "w": "in.",
+     "f": 293
+    },
+    {
+     "w": "So",
+     "f": 311
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "start": 306,
+   "end": 366,
+   "camera": "medium",
+   "subject_height": 0.34,
+   "on_screen": [
+    {
+     "inst": "S06_bookseller",
+     "x": 0.17,
+     "height": 0.25,
+     "props": [
+      "books"
+     ]
+    },
+    {
+     "inst": "S06_fishwife",
+     "x": 0.93,
+     "height": 0.34,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "So",
+     "f": 311
+    },
+    {
+     "w": "he",
+     "f": 318
+    },
+    {
+     "w": "held",
+     "f": 324
+    },
+    {
+     "w": "up",
+     "f": 330
+    },
+    {
+     "w": "a",
+     "f": 334
+    },
+    {
+     "w": "stack",
+     "f": 337
+    },
+    {
+     "w": "of",
+     "f": 345
+    },
+    {
+     "w": "books,",
+     "f": 349
+    },
+    {
+     "w": "and",
+     "f": 362
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "start": 360,
+   "end": 495,
+   "camera": "medium",
+   "subject_height": 0.46,
+   "on_screen": [
+    {
+     "inst": "S07_fisherman",
+     "x": 0.47,
+     "height": 0.46,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "and",
+     "f": 362
+    },
+    {
+     "w": "a",
+     "f": 366
+    },
+    {
+     "w": "fisherman",
+     "f": 369
+    },
+    {
+     "w": "laughed,",
+     "f": 375
+    },
+    {
+     "w": "\"A",
+     "f": 395
+    },
+    {
+     "w": "book?",
+     "f": 400
+    },
+    {
+     "w": "For",
+     "f": 416
+    },
+    {
+     "w": "Christmas?",
+     "f": 420
+    },
+    {
+     "w": "That's",
+     "f": 443
+    },
+    {
+     "w": "homework,",
+     "f": 451
+    },
+    {
+     "w": "not",
+     "f": 465
+    },
+    {
+     "w": "a",
+     "f": 469
+    },
+    {
+     "w": "gift!\"",
+     "f": 474
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "start": 489,
+   "end": 540,
+   "camera": "close",
+   "subject_height": 0.61,
+   "on_screen": [
+    {
+     "inst": "S08_bookseller",
+     "x": 0.47,
+     "height": 0.61,
+     "props": [
+      "songbook"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "w": "But",
+     "f": 495
+    },
+    {
+     "w": "he",
+     "f": 502
+    },
+    {
+     "w": "didn't",
+     "f": 507
+    },
+    {
+     "w": "budge.",
+     "f": 516
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "start": 534,
+   "end": 588,
+   "camera": "wide",
+   "subject_height": 0.28,
+   "on_screen": [
+    {
+     "inst": "S09_printer",
+     "x": 0.57,
+     "height": 0.28,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "Then,",
+     "f": 540
+    },
+    {
+     "w": "in",
+     "f": 550
+    },
+    {
+     "w": "1944,",
+     "f": 556
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "start": 582,
+   "end": 696,
+   "camera": "wide",
+   "subject_height": 0.0,
+   "on_screen": [],
+   "words": [
+    {
+     "w": "a",
+     "f": 588
+    },
+    {
+     "w": "big",
+     "f": 593
+    },
+    {
+     "w": "list",
+     "f": 602
+    },
+    {
+     "w": "of",
+     "f": 608
+    },
+    {
+     "w": "the",
+     "f": 613
+    },
+    {
+     "w": "new",
+     "f": 616
+    },
+    {
+     "w": "books",
+     "f": 620
+    },
+    {
+     "w": "came",
+     "f": 626
+    },
+    {
+     "w": "out,",
+     "f": 632
+    },
+    {
+     "w": "the",
+     "f": 646
+    },
+    {
+     "w": "Journal",
+     "f": 650
+    },
+    {
+     "w": "of",
+     "f": 659
+    },
+    {
+     "w": "Books.",
+     "f": 668
+    },
+    {
+     "w": "And",
+     "f": 676
+    },
+    {
+     "w": "it",
+     "f": 692
+    },
+    {
+     "w": "went",
+     "f": 694
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "start": 690,
+   "end": 777,
+   "camera": "medium",
+   "subject_height": 0.33,
+   "on_screen": [
+    {
+     "inst": "S11_grandma",
+     "x": 0.85,
+     "height": 0.18,
+     "props": []
+    },
+    {
+     "inst": "S11_postman",
+     "x": 0.17,
+     "height": 0.33,
+     "props": [
+      "bag"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "w": "it",
+     "f": 692
+    },
+    {
+     "w": "went",
+     "f": 694
+    },
+    {
+     "w": "to",
+     "f": 698
+    },
+    {
+     "w": "every",
+     "f": 703
+    },
+    {
+     "w": "home",
+     "f": 713
+    },
+    {
+     "w": "in",
+     "f": 719
+    },
+    {
+     "w": "the",
+     "f": 722
+    },
+    {
+     "w": "land,",
+     "f": 726
+    },
+    {
+     "w": "for",
+     "f": 741
+    },
+    {
+     "w": "free.",
+     "f": 744
+    },
+    {
+     "w": "Families",
+     "f": 771
+    },
+    {
+     "w": "sat",
+     "f": 776
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "start": 771,
+   "end": 897,
+   "camera": "medium",
+   "subject_height": 0.36,
+   "on_screen": [
+    {
+     "inst": "S12_dad",
+     "x": 0.69,
+     "height": 0.36,
+     "props": [
+      "pen"
+     ]
+    },
+    {
+     "inst": "S12_grandma",
+     "x": 0.14,
+     "height": 0.36,
+     "props": [
+      "readbook"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "w": "Families",
+     "f": 771
+    },
+    {
+     "w": "sat",
+     "f": 776
+    },
+    {
+     "w": "down,",
+     "f": 785
+    },
+    {
+     "w": "read",
+     "f": 799
+    },
+    {
+     "w": "every",
+     "f": 804
+    },
+    {
+     "w": "page,",
+     "f": 816
+    },
+    {
+     "w": "and",
+     "f": 832
+    },
+    {
+     "w": "picked",
+     "f": 835
+    },
+    {
+     "w": "out",
+     "f": 840
+    },
+    {
+     "w": "books",
+     "f": 847
+    },
+    {
+     "w": "to",
+     "f": 852
+    },
+    {
+     "w": "give",
+     "f": 858
+    },
+    {
+     "w": "on",
+     "f": 862
+    },
+    {
+     "w": "Christmas",
+     "f": 867
+    },
+    {
+     "w": "Eve.",
+     "f": 874
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "start": 891,
+   "end": 1015,
+   "camera": "wide",
+   "subject_height": 0.23,
+   "on_screen": [
+    {
+     "inst": "S15_girl",
+     "x": 0.23,
+     "height": 0.19,
+     "props": []
+    },
+    {
+     "inst": "S15_kid",
+     "x": 0.53,
+     "height": 0.23,
+     "props": []
+    },
+    {
+     "inst": "S15_teen",
+     "x": 0.03,
+     "height": 0.23,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "That",
+     "f": 898
+    },
+    {
+     "w": "night,",
+     "f": 902
+    },
+    {
+     "w": "kids",
+     "f": 919
+    },
+    {
+     "w": "all",
+     "f": 922
+    },
+    {
+     "w": "over",
+     "f": 932
+    },
+    {
+     "w": "the",
+     "f": 938
+    },
+    {
+     "w": "land",
+     "f": 942
+    },
+    {
+     "w": "tore",
+     "f": 948
+    },
+    {
+     "w": "off",
+     "f": 956
+    },
+    {
+     "w": "the",
+     "f": 962
+    },
+    {
+     "w": "wrap",
+     "f": 966
+    },
+    {
+     "w": "and",
+     "f": 972
+    },
+    {
+     "w": "found",
+     "f": 978
+    },
+    {
+     "w": "books.",
+     "f": 987
+    },
+    {
+     "w": "It",
+     "f": 1009
+    },
+    {
+     "w": "worked.",
+     "f": 1012
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "start": 1009,
+   "end": 1073,
+   "camera": "wide",
+   "subject_height": 0.0,
+   "on_screen": [],
+   "words": [
+    {
+     "w": "It",
+     "f": 1009
+    },
+    {
+     "w": "worked.",
+     "f": 1012
+    },
+    {
+     "w": "Year",
+     "f": 1034
+    },
+    {
+     "w": "after",
+     "f": 1042
+    },
+    {
+     "w": "year,",
+     "f": 1050
+    },
+    {
+     "w": "books",
+     "f": 1067
+    },
+    {
+     "w": "stayed",
+     "f": 1071
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "start": 1067,
+   "end": 1177,
+   "camera": "wide",
+   "subject_height": 0.25,
+   "on_screen": [
+    {
+     "inst": "S17_boy",
+     "x": 0.58,
+     "height": 0.17,
+     "props": [
+      "readbook"
+     ]
+    },
+    {
+     "inst": "S17_fisherman",
+     "x": 0.71,
+     "height": 0.25,
+     "props": [
+      "readbook"
+     ]
+    },
+    {
+     "inst": "S17_girl",
+     "x": 0.93,
+     "height": 0.16,
+     "props": [
+      "readbook"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "w": "books",
+     "f": 1067
+    },
+    {
+     "w": "stayed",
+     "f": 1071
+    },
+    {
+     "w": "the",
+     "f": 1079
+    },
+    {
+     "w": "number",
+     "f": 1087
+    },
+    {
+     "w": "one",
+     "f": 1092
+    },
+    {
+     "w": "gift.",
+     "f": 1100
+    },
+    {
+     "w": "Even",
+     "f": 1120
+    },
+    {
+     "w": "the",
+     "f": 1125
+    },
+    {
+     "w": "fisherman's",
+     "f": 1129
+    },
+    {
+     "w": "kids",
+     "f": 1142
+    },
+    {
+     "w": "got",
+     "f": 1145
+    },
+    {
+     "w": "one.",
+     "f": 1152
+    },
+    {
+     "w": "But",
+     "f": 1171
+    },
+    {
+     "w": "here's",
+     "f": 1176
+    }
+   ]
+  },
+  {
+   "id": "S19",
+   "start": 1171,
+   "end": 1267,
+   "camera": "medium",
+   "subject_height": 0.46,
+   "on_screen": [
+    {
+     "inst": "S19_bookseller",
+     "x": 0.52,
+     "height": 0.46,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "But",
+     "f": 1171
+    },
+    {
+     "w": "here's",
+     "f": 1176
+    },
+    {
+     "w": "the",
+     "f": 1181
+    },
+    {
+     "w": "thing.",
+     "f": 1185
+    },
+    {
+     "w": "It",
+     "f": 1202
+    },
+    {
+     "w": "was",
+     "f": 1206
+    },
+    {
+     "w": "not",
+     "f": 1208
+    },
+    {
+     "w": "just",
+     "f": 1215
+    },
+    {
+     "w": "a",
+     "f": 1221
+    },
+    {
+     "w": "love",
+     "f": 1225
+    },
+    {
+     "w": "of",
+     "f": 1229
+    },
+    {
+     "w": "stories.",
+     "f": 1234
+    },
+    {
+     "w": "Back",
+     "f": 1261
+    },
+    {
+     "w": "then,",
+     "f": 1265
+    }
+   ]
+  },
+  {
+   "id": "S20",
+   "start": 1261,
+   "end": 1346,
+   "camera": "medium",
+   "subject_height": 0.34,
+   "on_screen": [
+    {
+     "inst": "S20_customs",
+     "x": 0.22,
+     "height": 0.34,
+     "props": []
+    },
+    {
+     "inst": "S20_sailor",
+     "x": 0.76,
+     "height": 0.33,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "Back",
+     "f": 1261
+    },
+    {
+     "w": "then,",
+     "f": 1265
+    },
+    {
+     "w": "almost",
+     "f": 1278
+    },
+    {
+     "w": "everything",
+     "f": 1282
+    },
+    {
+     "w": "from",
+     "f": 1298
+    },
+    {
+     "w": "abroad",
+     "f": 1304
+    },
+    {
+     "w": "was",
+     "f": 1313
+    },
+    {
+     "w": "held",
+     "f": 1318
+    },
+    {
+     "w": "back,",
+     "f": 1324
+    },
+    {
+     "w": "but",
+     "f": 1340
+    }
+   ]
+  },
+  {
+   "id": "S21",
+   "start": 1340,
+   "end": 1454,
+   "camera": "medium",
+   "subject_height": 0.39,
+   "on_screen": [
+    {
+     "inst": "S21_customs",
+     "x": 0.51,
+     "height": 0.39,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "but",
+     "f": 1340
+    },
+    {
+     "w": "the",
+     "f": 1346
+    },
+    {
+     "w": "rules",
+     "f": 1349
+    },
+    {
+     "w": "for",
+     "f": 1353
+    },
+    {
+     "w": "paper",
+     "f": 1360
+    },
+    {
+     "w": "were",
+     "f": 1368
+    },
+    {
+     "w": "looser",
+     "f": 1375
+    },
+    {
+     "w": "than",
+     "f": 1384
+    },
+    {
+     "w": "the",
+     "f": 1389
+    },
+    {
+     "w": "rest.",
+     "f": 1392
+    },
+    {
+     "w": "Paper",
+     "f": 1398
+    },
+    {
+     "w": "could",
+     "f": 1415
+    },
+    {
+     "w": "still",
+     "f": 1424
+    },
+    {
+     "w": "get",
+     "f": 1430
+    },
+    {
+     "w": "in,",
+     "f": 1434
+    },
+    {
+     "w": "so",
+     "f": 1448
+    }
+   ]
+  },
+  {
+   "id": "S23",
+   "start": 1448,
+   "end": 1513,
+   "camera": "medium",
+   "subject_height": 0.36,
+   "on_screen": [
+    {
+     "inst": "S23_apprentice",
+     "x": 0.68,
+     "height": 0.27,
+     "props": [
+      "readbook"
+     ]
+    },
+    {
+     "inst": "S23_printer",
+     "x": 0.2,
+     "height": 0.36,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "so",
+     "f": 1448
+    },
+    {
+     "w": "books",
+     "f": 1454
+    },
+    {
+     "w": "took",
+     "f": 1462
+    },
+    {
+     "w": "over",
+     "f": 1472
+    },
+    {
+     "w": "Christmas.",
+     "f": 1480
+    },
+    {
+     "w": "Today,",
+     "f": 1507
+    }
+   ]
+  },
+  {
+   "id": "S24",
+   "start": 1507,
+   "end": 1561,
+   "camera": "medium",
+   "subject_height": 0.45,
+   "on_screen": [
+    {
+     "inst": "S24_kid",
+     "x": 0.22,
+     "height": 0.45,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "Today,",
+     "f": 1507
+    },
+    {
+     "w": "the",
+     "f": 1524
+    },
+    {
+     "w": "day",
+     "f": 1526
+    },
+    {
+     "w": "that",
+     "f": 1532
+    },
+    {
+     "w": "list",
+     "f": 1537
+    },
+    {
+     "w": "lands",
+     "f": 1543
+    },
+    {
+     "w": "is",
+     "f": 1552
+    },
+    {
+     "w": "the",
+     "f": 1558
+    }
+   ]
+  },
+  {
+   "id": "S25",
+   "start": 1555,
+   "end": 1606,
+   "camera": "wide",
+   "subject_height": 0.26,
+   "on_screen": [
+    {
+     "inst": "S25_teen",
+     "x": 0.16,
+     "height": 0.26,
+     "props": [
+      "songbook"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "w": "the",
+     "f": 1558
+    },
+    {
+     "w": "day",
+     "f": 1563
+    },
+    {
+     "w": "the",
+     "f": 1568
+    },
+    {
+     "w": "holidays",
+     "f": 1573
+    },
+    {
+     "w": "start,",
+     "f": 1582
+    },
+    {
+     "w": "and",
+     "f": 1601
+    }
+   ]
+  },
+  {
+   "id": "S26",
+   "start": 1600,
+   "end": 1672,
+   "camera": "wide",
+   "subject_height": 0.29,
+   "on_screen": [
+    {
+     "inst": "S26_girl",
+     "x": 0.49,
+     "height": 0.21,
+     "props": [
+      "readbook"
+     ]
+    },
+    {
+     "inst": "S26_grandma",
+     "x": 0.18,
+     "height": 0.29,
+     "props": []
+    },
+    {
+     "inst": "S26_kid",
+     "x": 0.85,
+     "height": 0.24,
+     "props": []
+    }
+   ],
+   "words": [
+    {
+     "w": "and",
+     "f": 1601
+    },
+    {
+     "w": "they",
+     "f": 1606
+    },
+    {
+     "w": "call",
+     "f": 1609
+    },
+    {
+     "w": "it",
+     "f": 1615
+    },
+    {
+     "w": "the",
+     "f": 1620
+    },
+    {
+     "w": "Christmas",
+     "f": 1625
+    },
+    {
+     "w": "book",
+     "f": 1636
+    },
+    {
+     "w": "flood.",
+     "f": 1645
+    },
+    {
+     "w": "Not",
+     "f": 1666
+    },
+    {
+     "w": "bad",
+     "f": 1670
+    }
+   ]
+  },
+  {
+   "id": "S27",
+   "start": 1666,
+   "end": 1786,
+   "camera": "wide",
+   "subject_height": 0.24,
+   "on_screen": [
+    {
+     "inst": "S27_fisherman",
+     "x": 0.82,
+     "height": 0.24,
+     "props": [
+      "readbook"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "w": "Not",
+     "f": 1666
+    },
+    {
+     "w": "bad",
+     "f": 1670
+    },
+    {
+     "w": "for",
+     "f": 1676
+    },
+    {
+     "w": "homework.",
+     "f": 1682
+    }
+   ]
+  }
+ ]
+}

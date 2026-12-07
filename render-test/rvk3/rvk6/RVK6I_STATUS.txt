@@ -1,0 +1,1 @@
+rvk6i: rvk6q sha 870123a4 (HAT70=1 VERB609=1 RULE608=1 FACES573=1); armcheck 0, stretch 0, BACKHEAD PASS, root_high S04 5 S15 7 S26 4; boater w1.25HW cy0.40; far arm 0.10 m behind torso

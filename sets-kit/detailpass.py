@@ -1,7 +1,7 @@
 """S85 detail pass (owner 21:51Z: 'everything simple looks like blocks'): after a set is built, give every plain
 low-detail mesh a scanned surface (colour kept) + bevelled edges, so no box reads as a block.
 usage inside a build script:  import detailpass as DP; DP.run(RULES)   RULES = [(match, texname, rgb, tile), ...]
-match = substring of object name OR material name (first rule that matches wins). rgb = the colour the surface should read as."""
+match = substring of object name OR material name (first rule that matches wins). rgb = the LINEAR albedo the surface should average to (dark wood ~(.09,.035,.012); sRGB-looking numbers come out pale)."""
 import bpy, os, numpy as np
 import rickenv as R
 os.environ.setdefault("PH_CACHE", "/home/user/kit/cache")
@@ -10,7 +10,8 @@ _means = {}
 def _mean_luma(path):
     if path not in _means:
         im = bpy.data.images.load(path, check_existing=True); a = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(a)
-        a = a.reshape(-1, 4)[::97, :3]; _means[path] = float((a @ np.array([.2126, .7152, .0722], dtype=np.float32)).mean())
+        a = a.reshape(-1, 4)[::97, :3]; a = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)   # pixels of a byte image are sRGB-encoded: linearise (PC v5 lesson: else ~3x too dark/grey)
+        _means[path] = float((a @ np.array([.2126, .7152, .0722], dtype=np.float32)).mean())
     return max(_means[path], 0.05)
 def colour_pbr(texname, rgb, tile=1.0, keep_hue=0.25, normal=1.0):
     """scanned surface whose AVERAGE colour equals rgb: diff is mostly desaturated (keep_hue) then scaled by rgb / mean luma"""

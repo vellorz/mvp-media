@@ -151,11 +151,11 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
     if E("DETAIL", "0") == "1":   # S85 detail pass: no plain blocks (owner 21:51Z)
         import detailpass as DP
         if "till" in bpy.data.objects: bpy.data.objects["till"].hide_render = True; ph("CashRegister_01", (1.95, 1.3, 1.045), 200, float(E("TILLS", "0.45")))
-        DP.run([("countertop", "wood_table_worn", (.42, .26, .13), 0.8), ("counter", "dark_wood", (.30, .17, .09), 0.8),
-                ("beam", "dark_wooden_planks", (.24, .14, .08), 1.2), ("shelf", "wood_table_001", (.34, .20, .10), 0.6),
-                ("upright", "wood_table_001", (.30, .18, .09), 0.6), ("winframe", "white_planks_clean", (.80, .78, .72), 0.6),
-                ("ceiling", "brown_planks_05", (.35, .22, .14), 1.2)])
-        DP.book_spines(darken=float(E("BOOKDARK", "0.6")))
+        DP.run([("countertop", "wood_table_worn", (.17, .07, .025), 0.8), ("counter", "dark_wood", (.09, .035, .012), 0.8),
+                ("beam", "dark_wooden_planks", (.06, .025, .01), 1.2), ("shelf", "wood_table_001", (.11, .045, .015), 0.6),
+                ("upright", "wood_table_001", (.09, .035, .012), 0.6), ("winframe", "white_planks_clean", (.62, .60, .52), 0.6),
+                ("ceiling", "brown_planks_05", (.12, .05, .02), 1.2)])
+        DP.book_spines(darken=float(E("BOOKDARK", "0.45")))
         DP.add_grain("rk_rug", "dirty_carpet", tile=0.5, normal=1.5)
         for o in [o for o in bpy.data.objects if o.type == "MESH" and o.data.materials and o.data.materials[0].name in ("rk_fir", "rk_shade") or (o.type == "MESH" and o.data.materials and o.data.materials[0].name.startswith("rk_orn"))]: o.hide_render = True
         ft = ph("fir_sapling", (-2.3, 1.0, 0), 0, float(E("FIRS", "1.0")))

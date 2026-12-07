@@ -761,7 +761,7 @@ def egg_pts(cx=512, cy=540, n=240, dx=0, dy=0, shrink=0, **_):
         y = top + t * H; hw = w * W / 2
         L.append((cx + dx - hw, y)); R.append((cx + dx + hw, y))
     return R + L[::-1]
-EGG = egg_pts(); EGG_IN = egg_pts(shrink=18, dx=5, dy=-5)   # Dec 5 v2c ink 3.4 % W (Antigravity 3.2 % n=12, Claude 3.8 %)   # ink 30 px = 3.75 % of head width (Rick #08: 13 px / 344 = 3.8 %)
+EGG = egg_pts(); EGG_IN = egg_pts(shrink=26, dx=5, dy=-5)   # Dec 5 v2c ink 3.4 % W (Antigravity 3.2 % n=12, Claude 3.8 %)   # ink 30 px = 3.75 % of head width (Rick #08: 13 px / 344 = 3.8 %)
 def head_shade(im,skin):
     # Rick heads: soft cel shadow crescent on the lower-left of the face disc
     # sth r29 (verifier row 11: a pale crescent inside the face on the NON-key side): the old mask was blurred on both edges, so the shade faded

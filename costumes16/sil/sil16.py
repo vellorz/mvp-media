@@ -32,7 +32,7 @@ CLASSES = {
  # Rick's everyday torso is a straight-sided capsule, widest low (t .6-.9 = 1.00), .92-.96 through the chest, a round cap at the top
  # (.75-.90 at t .05) and a round bottom (.75-.95 at t .95); H/W 1.5-1.8. Ours was an egg: widest at mid, 58 % at the top row and
  # 67 % at the hem row. Same max width (1.25 w0) and shoulder cap, so arm pivots and the head seat do not move.
- 'capsule_r': dict(hem=545, prof=[(0, 1.00), (0.08, 1.13), (0.22, 1.18), (0.55, 1.21), (0.80, 1.25), (1.0, 1.25)], corner=0.42, bulge=8, wave=0),
+ 'capsule_r': dict(hem=545, prof=[(0, 1.00), (0.06, 1.035), (0.12, 1.07), (0.2, 1.11), (0.3, 1.15), (0.45, 1.19), (0.65, 1.225), (0.85, 1.25), (1.0, 1.25)], corner=0.42, bulge=8, wave=0),   # v2 20:05Z: gentle ease out of the shoulder round (v1 jumped 13 % in t .08 = a visible step, Reykjavik sheet)
  'cape': dict(hem=900, prof=[(0, 1.00), (0.10, 1.18), (0.25, 1.26), (1.0, 1.42)], corner=0.2, bulge=4, wave=0,
               cape=dict(hem=960, prof=[(0, 1.10), (0.15, 1.40), (1.0, 2.30)], corner=0.0, bulge=0, wave=14)),
 }

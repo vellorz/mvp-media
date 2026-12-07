@@ -7,7 +7,7 @@ import bpy, bmesh, math
 from mathutils import Vector, Matrix
 from hats_soft import M, _lathe, _tube, _disc, _sphere, _obj, stripe_mat, _bez
 
-SEAT = dict(spikehelm=0.36, kabuto_horns=0.30, kabuto_antler=0.30, whitecone=0.30, officialplume=0.24, coif=0.36, hachimaki=0.22,
+SEAT = dict(spikehelm=0.36, kabuto_horns=0.30, kabuto_antler=0.30, whitecone=0.30, officialplume=0.24, hachimaki=0.22,
             kettle_soldier=0.36, balaclava=0.50, goggles_up=0.26)
 
 
@@ -206,20 +206,8 @@ def officialplume(name='officialplume', D=0.40):
 
 
 # 6 ---------------------------------------------------------------------------------------------------------------------------------
-def coif(name='coif', D=0.40):
-    """Rick #22 7.3 s soldier (blue): white cloth skullcap hugging the top of the head down to the brow line, slightly baggy, a soft
-    rolled hem 0.03 D. Hair (light brown) shows below it at the sides: that is the hair card, not the hat."""
-    wht = M(name + '_w', (238, 236, 230), rough=0.75, spec=0.2)
-    R = 0.49 * D
-    prof = [(0, 0.30 * D)] + [(R * math.sin(t), 0.30 * D * math.cos(t) ** 0.85) for t in [math.radians(a) for a in range(8, 91, 8)]] + [(R, 0.0)]
-    root = _smooth(_lathe(name, prof, segs=96, mats=[wht]))
-    _thick(root, 0.02 * D, off=1.0)
-    hem = [((R + 0.012 * D) * math.cos(a), (R + 0.01 * D) * math.sin(a), 0.01 * D) for a in [2 * math.pi * k / 96 for k in range(97)]]
-    _tube(name + '_hem', hem, [0.016 * D] * len(hem), wht, root, segs=10, cap=False)
-    return root
+# coif removed: owner 20:42Z on the period sheet, "dont include this".
 
-
-# 7 ---------------------------------------------------------------------------------------------------------------------------------
 def hachimaki(name='hachimaki', D=0.40):
     """Rick #25 36.3 s camp worker: red cloth headband 0.13 D tall across the upper forehead, tilted ~12 deg (higher on the viewer's
     right), darker red edges, a knot on the viewer's right with two short tails (one white-edged). Rick heads are flat cards, so the
@@ -261,42 +249,71 @@ def kettle_soldier(name='kettle_soldier', D=0.40):
 
 
 # 9 ---------------------------------------------------------------------------------------------------------------------------------
-def balaclava(name='balaclava', D=0.40):
-    """Rick #13 51 s burglar: dark plum-black knit balaclava covering the whole head disc (shell 1.12 D wide), fine vertical ribs, a
-    square-cornered face window (0.52 D wide x 0.26 D tall at the eye line) showing the face card; the bushy beard is a FACE item, not
-    this hat. SEAT 0.50 = origin at the head centre."""
+def balaclava(name='balaclava', D=0.40, look=None):
+    """Rick #13 51 s burglar: dark plum-black knit balaclava covering the whole head disc, fine vertical ribs, a square-cornered face
+    window showing the face card; the bushy beard is a FACE item. v3 (owner 20:41Z "side angle bad"): it is HEAD-LOCKED like the head
+    card (rule 605: heads stay front), so it never yaws with the body; a 3/4 look slides the face window sideways (G152: the face group
+    slides 0.08-0.15 W). look = -1..1 (env HATLOOK in hatrig). SEAT 0.50 = origin at the head centre. Flat front shell, round edge."""
+    import os
+    look = float(os.environ.get('HATLOOK', '0')) if look is None else look
     knit = stripe_mat(name + '_knit', (72, 54, 62), (52, 38, 46), 'lin', 1 / (0.045 * D), 0.45, rough=0.85, spec=0.15, axis=(1, 0, 0))
-    R = 0.56 * D; bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=32, radius=R)
-    for v in bm.verts: v.co.y *= 0.42
-    # face window: delete front faces inside a rounded box at the eye line (head centre is z 0; eye line ~0.07 D above centre)
-    wx, wz0, wz1 = 0.30 * D, -0.12 * D, 0.20 * D
-    kill = [f for f in bm.faces if f.calc_center_median().y < 0 and abs(f.calc_center_median().x) < wx and wz0 < f.calc_center_median().z < wz1]
-    bmesh.ops.delete(bm, geom=kill, context='FACES')
+    R = 0.535 * D; bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=48, radius=R)
+    for v in bm.verts: v.co.y *= 0.16
+    sx = 0.12 * D * look
     root = _obj(name, bm, [knit], None, smooth=True)
-    _thick(root, 0.02 * D, off=1.0)
-    root.location = (0, 0, 0)
+    _thick(root, 0.015 * D, off=1.0)
+    # face window = boolean with a rounded-rect prism (clean edge; Rick ~0.58 x 0.28 D, corners r 0.06 D), brows to under the eyes
+    cb = bmesh.new(); hw, hh, rr, zc = 0.30 * D, 0.17 * D, 0.07 * D, 0.11 * D; pts = []
+    for cx, cz, a0 in ((hw - rr, hh - rr, 0), (-hw + rr, hh - rr, 90), (-hw + rr, -hh + rr, 180), (hw - rr, -hh + rr, 270)):
+        for k in range(7):
+            t = math.radians(a0 + 15 * k); pts.append((sx + cx + rr * math.cos(t), zc + cz + rr * math.sin(t)))
+    fr = [cb.verts.new((x, -0.3 * D, z)) for x, z in pts]; bk = [cb.verts.new((x, -0.005 * D, z)) for x, z in pts]
+    cb.faces.new(fr); cb.faces.new(bk[::-1]); n = len(pts)
+    for i in range(n): cb.faces.new((fr[i], bk[i], bk[(i + 1) % n], fr[(i + 1) % n]))
+    cut = _obj(name + '_cut', cb, [knit], None, smooth=False)
+    bo = root.modifiers.new('win', 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.object = cut; bo.solver = 'EXACT'
+    bpy.context.view_layer.objects.active = root
+    bpy.ops.object.modifier_apply(modifier='_thick' if False else root.modifiers[0].name)
+    bpy.ops.object.modifier_apply(modifier='win')
+    bpy.data.objects.remove(cut)
+    root['headlock'] = True
     return root
 
 
 # 10 --------------------------------------------------------------------------------------------------------------------------------
-def goggles_up(name='goggles_up', D=0.40):
-    """Rick #08 20 s Hawaiian tourist: dive mask pushed up onto the crown, tilted back ~62 deg so it reads from above: a wide pale
-    aqua frame (oval 0.62 x 0.26 D, tube 0.035 D) round a clear light lens, on a pale yellow rubber strap (front half only, hugging the
-    flat head card, like the hachimaki)."""
-    frame = M(name + '_fr', (170, 220, 224), rough=0.35, spec=0.5)
-    lens = M(name + '_ln', (226, 244, 248), rough=0.08, spec=0.7, coat=0.6)
-    strap = M(name + '_st', (236, 222, 150), rough=0.55, spec=0.3)
-    R = 0.53 * D; a0, a1 = -math.pi + 0.02, -0.02   # v2: thick strap 0.075 D to the head edges
-    root = _lathe_sector(name, [(R, 0.0), (R + 0.015 * D, 0.037 * D), (R, 0.075 * D)], a0, a1, strap, None, segs=64)
-    _thick(root, 0.02 * D); root.scale = (1.0, 0.55, 1.0)
-    # v2: big oval 0.84 D wide (Rick #08 ~0.8 D), tilted back 56 deg so it reads as a tall-ish oval (aspect ~0.35 like Rick), centre ~0.05 D under the head top
-    rot = Matrix.Rotation(math.radians(-56), 3, 'X'); c0 = Vector((0, -0.08 * D, 0.21 * D))
-    a, b = 0.42 * D, 0.24 * D
-    ring = [tuple(rot @ Vector((a * math.cos(t), 0, b * math.sin(t))) + c0) for t in [2 * math.pi * k / 64 for k in range(65)]]
-    fr = _tube(name + '_frame', ring, [0.048 * D] * len(ring), frame, None, segs=12, cap=False)
+def goggles_up(name='goggles_up', D=0.40, look=None):
+    """Rick #08 20 s Hawaiian tourist: dive mask pushed up onto the crown. v3 (owner 20:41Z "both look bad" on v1): fat pale-aqua
+    oval frame (tube 0.06 D, oval 0.84 x 0.46 D tilted back 48 deg) with a CLEAR lens (the head shows through), its lower rim
+    over the head top; the strap runs behind the head card (no forehead band, Rick shows none); a yellow snorkel rises from
+    the left of the frame. HEAD-LOCKED (rule 605), a 3/4 look slides it 0.08 D and yaws it 12 deg."""
+    import os
+    look = float(os.environ.get('HATLOOK', '0')) if look is None else look
+    frame = M(name + '_fr', (164, 222, 226), rough=0.3, spec=0.5)
+    lens = bpy.data.materials.new(name + '_ln'); lens.use_nodes = True; nt = lens.node_tree; bs = nt.nodes['Principled BSDF']
+    bs.inputs['Base Color'].default_value = (0.75, 0.92, 0.95, 1); bs.inputs['Alpha'].default_value = 0.22; bs.inputs['Roughness'].default_value = 0.05
+    strap = M(name + '_st', (150, 210, 214), rough=0.5, spec=0.3)
+    snork = M(name + '_sn', (246, 206, 60), rough=0.35, spec=0.4)
+    root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
+    rot = Matrix.Rotation(math.radians(-48), 3, 'X'); c0 = Vector((0, -0.02 * D, 0.13 * D))
+    a, b = 0.46 * D, 0.22 * D
+    ring = [tuple(rot @ Vector((a * math.cos(t), 0, b * math.sin(t))) + c0) for t in [2 * math.pi * k / 72 for k in range(73)]]
+    _tube(name + '_frame', ring, [0.045 * D] * len(ring), frame, root, segs=16, cap=False)
+    inner = [tuple(rot @ Vector((0.80 * a * math.cos(t), 0, 0.72 * b * math.sin(t))) + c0 + Vector((0, -0.01 * D, 0))) for t in [2 * math.pi * k / 72 for k in range(73)]]
+    _tube(name + '_hl', inner, [0.008 * D] * len(inner), frame, root, segs=8, cap=False)
     bm = bmesh.new(); c = bm.verts.new(tuple(c0)); vs = [bm.verts.new(p) for p in ring[:-1]]
-    for k in range(64): bm.faces.new((c, vs[k], vs[(k + 1) % 64]))
-    ln = _obj(name + '_lens', bm, [lens], None); _thick(ln, 0.012 * D)
-    for o in (fr, ln): o.parent = root; o.matrix_parent_inverse = root.matrix_world.inverted()
+    for k in range(72): bm.faces.new((c, vs[k], vs[(k + 1) % 72]))
+    _obj(name + '_lens', bm, [lens], root)
+    # strap behind the card: back half-ring at the frame ends
+    sp = [(0.50 * D * math.cos(t), 0.04 * D + 0.30 * D * math.sin(t), 0.10 * D) for t in [math.pi * k / 40 for k in range(41)]]
+    _tube(name + '_strap', sp, [0.025 * D] * len(sp), strap, root, segs=10, cap=False)
+    for sgn in (-1, 1):
+        e = Vector(ring[0 if sgn > 0 else 36])
+        st = [tuple(e.lerp(Vector((sgn * 0.53 * D, -0.01 * D, 0.10 * D)), k / 8)) for k in range(9)]
+        _tube(name + f'_stub{sgn}', st, [0.022 * D] * len(st), strap, root, segs=10, cap=True)
+    # snorkel: J tube from the frame's left end rising up and slightly out
+    p0 = Vector(ring[36]) + Vector((-0.02 * D, 0.02 * D, 0))
+    sn = [tuple(p0 + Vector((-0.06 * D * math.sin(t * 1.2), 0.01 * D, 0.55 * D * t))) for t in [k / 24 for k in range(25)]]
+    _tube(name + '_snork', sn, [0.065 * D] * len(sn), snork, root, segs=14, cap=True)
+    root['headlock'] = True; root['lookdx'] = 0.08 * D * look; root['lookyaw'] = -12 * look
     return root

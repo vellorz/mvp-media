@@ -20,7 +20,9 @@ rg.data.materials.append(emis('ink',INK))
 for x in (-0.09*D/0.4*0.4,0.09*D/0.4*0.4):
     bpy.ops.mesh.primitive_circle_add(vertices=24,radius=0.018,fill_type='NGON',location=(x,-0.002,D/2-0.43*D),rotation=(math.pi/2,0,0)); bpy.context.object.data.materials.append(emis('ink2',INK))
     bpy.ops.mesh.primitive_plane_add(size=1,location=(x,-0.002,D/2-0.30*D),rotation=(math.pi/2,0,0)); b=bpy.context.object; b.scale=(0.05,0.008,1); b.data.materials.append(emis('ink3',INK))
+if VIEW=='q' and 'HATLOOK' not in os.environ: os.environ['HATLOOK']='1'   # head-locked hats read the look side from HATLOOK
 M=importlib.import_module(MOD); hat=getattr(M,FN)('hat',D)
+HEADLOCK=bool(hat.get('headlock'))   # rule 605: head cards stay front, so head-locked hats never take the body yaw
 INKW=float(os.environ.get('HATINK','0.024'))   # Rick hat outline ~0.025-0.03 D (G54 line head .031 HW); hat3d_base used 0.007 D (invisible at 1080)
 for o_ in [hat]+list(hat.children):
     for m_ in o_.modifiers:
@@ -32,8 +34,9 @@ if False:   # emission on back faces of the flipped hull (the original wiring sh
     nt.links.new(tr.outputs[0],mx.inputs[1]); nt.links.new(em.outputs[0],mx.inputs[2]); em.inputs['Color'].default_value=(*INK,1)
 drop={'fitted':0.32,'perched':0.07}.get(SEAT,float(SEAT) if SEAT.replace('.','').isdigit() else 0.32)
 hat.location=(0,-0.02,D/2-drop*D)
-if VIEW=='q': hat.rotation_euler=(math.radians(6),0,math.radians(32))
-if VIEW=='tilt': hat.rotation_euler=(math.radians(8),math.radians(-12),math.radians(15))
+if HEADLOCK and VIEW in ('q','tilt'): hat.location.x+=hat.get('lookdx',0.0); hat.rotation_euler=(0,0,math.radians(hat.get('lookyaw',0.0)))
+elif VIEW=='q': hat.rotation_euler=(math.radians(6),0,math.radians(32))
+if VIEW=='tilt' and not HEADLOCK: hat.rotation_euler=(math.radians(8),math.radians(-12),math.radians(15))
 if VIEW=='back': hat.rotation_euler=(0,0,math.radians(180))
 cam_d=bpy.data.cameras.new('c'); cam_d.lens=85; cam=bpy.data.objects.new('cam',cam_d); sc.collection.objects.link(cam)
 dist=2.05; el=math.radians(8); cam.location=(0,-dist*math.cos(el),0.13+dist*math.sin(el)); cam.rotation_euler=(math.pi/2-el,0,0); sc.camera=cam

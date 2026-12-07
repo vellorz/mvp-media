@@ -29,3 +29,9 @@ Open:
 | kabuto_horns | kuwagata = a wide tall thin V (tube 0.016 D, tips 1.2 D) instead of loops | near-PASS (INFERRED, small source; tips leave the test frame) |
 | kabuto_antler | beams 0.020 D out to 0.78 D, tines 0.016 D curling inward | near-PASS |
 Pre-v2 copy: /home/user/c16/hats/hats_period_pre_v2.py (scratch).
+
+## v3 (Dec 7 20:50Z, owner pins on the v1 sheet)
+- coif REMOVED (owner: "dont include this").
+- balaclava: "side angle bad" -> HEAD-LOCKED (root["headlock"]): never yaws with the body (rule 605, head cards stay front); the 3/4 look slides the face window 0.12 D (G152). Window = boolean rounded rect 0.60 x 0.34 D, r 0.07.
+- goggles_up: "both look bad" -> head-locked; the frame sits on the head top (lower rim over the head), tube 0.045 D, oval 0.92 x 0.44 D, clear lens (alpha .22), strap behind the card + side stubs, yellow snorkel on the left. hatrig: HATLOOK env + lookdx/lookyaw for head-locked hats.
+- Sheet hats/c16_hats_period_v3_balaclava_goggles.jpg

@@ -68,7 +68,8 @@ LIBRARY = {
     'manic_grin':   ('ring', 'Lup', 'toothy', ''),           # 7, 3 videos
     'wink':         ('wink', 'none', 'smirk', ''),          # 4, 3 videos
     'wink_grin':    ('wink', 'none', 'toothy', ''),         # 5, 3 videos
-    'proud':        ('happy', 'none', 'smile', 'blushR'),   # blush cases, 8 in 4 videos
+    'proud':        ('happy', 'none', 'smile', ''),   # Dec 7 (T019, Rick blush ~2 % of shots): blush dropped from proud
+    'proud_blush':  ('happy', 'none', 'smile', 'blushR'),   # rare variant: explicit embarrassed/shy beat only (was proud's blush, 8 in 4 videos)
     'cool_shades':  ('dot', 'none', 'toothy', 'shades'),    # 3 (#24)
     'tongue':       ('lid', 'none', 'tongue', ''),          # 1 (#22)
     # surprise / fear

@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 import json, math
 import expressions as X   # Rick-style expression library (opt-in per character via cast.json "library")
-T='/root/cc/tex/'; K=(50,28,42,255); SK=(251,244,241,255); OUT=23   # r8 (owner Nov 20: clone Rick's characters): pure white heads like Rick's. r8b (guide v1.3 x.3): dark plum ink, never pure black; 27 px on an 800 px disc = 3.4 % lit side
+T='/root/cc/tex/'; K=(50,28,42,255); SK=(251,244,241,255); OUT=15   # r8 (owner Nov 20: clone Rick's characters): pure white heads like Rick's. r8b (guide v1.3 x.3): dark plum ink, never pure black; 27 px on an 800 px disc = 3.4 % lit side
 def new(w,h): im=Image.new('RGBA',(w,h),(0,0,0,0)); return im,ImageDraw.Draw(im)
 def dk(c,f=0.75): return tuple(int(v*f) for v in c[:3])+(255,)
 CX,CY=512,540
@@ -350,7 +350,7 @@ LEGX=-50; H1=1100+LEGX; Y0L=545-120;   # rvk Dec 5 (owner 'copy everything', T00
 LS=(1056+LEGX-Y0L)/(1056-Y0L)
 def _my(y): return y if y<=Y0L else Y0L+(y-Y0L)*LS
 def _LP(P): return [(x,_my(y)) for x,y in P]
-SS=2; BOUT=17   # round 4: body outline as heavy as the head's (verifier: thin body outlines vs heads)
+SS=2; BOUT=11   # round 4: body outline as heavy as the head's (verifier: thin body outlines vs heads)
 def lt(c,f=1.12): return tuple(min(255,int(v*f)) for v in c[:3])+(255,)
 GB={'kid':(98,175,215),'tall':(98,175,215),'short':(98,180,222),'round':(98,200,238)}   # r8b: one build for all (guide v1.3 x.3: torso 1.00 H, legs 1.25-1.3 H, total 3.2-3.35 H); kinds differ in width only   # top px, shoulder half-width, hem half-width
 HEMY={'kid':545,'tall':545,'short':545,'round':545}   # r6det (rule 329, Rick f606/f771: torso ~1.05 H capsule): hem lower   # r8b: torso 430 px = 1.00 H (head 0.43 m), legs 528->1074 = 1.27 H   # r6 (round-5: legs 0.64-0.90 H, Rick 0.93-1.31): shorter torso, longer legs   # round 5 (B1/B2): torso ~0.86 H tall (H = head disc ~560 px), legs ~0.85 H visible
@@ -761,7 +761,7 @@ def egg_pts(cx=512, cy=540, n=240, dx=0, dy=0, shrink=0, **_):
         y = top + t * H; hw = w * W / 2
         L.append((cx + dx - hw, y)); R.append((cx + dx + hw, y))
     return R + L[::-1]
-EGG = egg_pts(); EGG_IN = egg_pts(shrink=28, dx=7, dy=-7)   # Dec 5 v2c ink 3.4 % W (Antigravity 3.2 % n=12, Claude 3.8 %)   # ink 30 px = 3.75 % of head width (Rick #08: 13 px / 344 = 3.8 %)
+EGG = egg_pts(); EGG_IN = egg_pts(shrink=18, dx=5, dy=-5)   # Dec 5 v2c ink 3.4 % W (Antigravity 3.2 % n=12, Claude 3.8 %)   # ink 30 px = 3.75 % of head width (Rick #08: 13 px / 344 = 3.8 %)
 def head_shade(im,skin):
     # Rick heads: soft cel shadow crescent on the lower-left of the face disc
     # sth r29 (verifier row 11: a pale crescent inside the face on the NON-key side): the old mask was blurred on both edges, so the shade faded

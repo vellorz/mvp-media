@@ -185,3 +185,139 @@ def apply(cast, force=False):
         im = im.copy(); im.alpha_composite(draw_glasses(im.size, E, spec, cast.RHW, TD, PT, tilt, egg_half=cast.RHW / 2))
         return im
     cast.head = head; cast._GLASSES16 = True; cast._head_pre_glasses16 = orig
+
+
+# ================================================================================================================================
+# v3 (owner 21:57-21:58Z: "the lens of the glasses dont properly cover the eyes like Rick has them do", "Retrace Rick's design for
+# these exactly", "make sure our eyes fall in place"). Rick's frames are drawn from hand-read polygons (rick_glasses_traces.json,
+# build_rick_glasses_traces.py), fixed to the head; then the traced EYES are moved and scaled into the lens openings to Rick's in-lens
+# position (eye width / opening width, lid or centre height), for every expression and view; brows are lifted clear of the frame.
+import json as _json, copy as _copy
+_GT = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rick_glasses_traces.json')))
+_RID = {'glassesguy': 'round13', 'greyglasses': 'grey06', 'blackglasses': 'rect12', 'cateye': 'cat06'}
+_TYPEK = {'round': 'round13', 'rect': 'rect12', 'cat': 'cat06', 'half': 'rect12', 'sun': 'rect12'}
+
+
+def style_of(c, spec):
+    return _GT[_RID.get(c.get('rick')) or _TYPEK.get(spec['type'], 'round13')]
+
+
+def _bb(P):
+    xs = [p[0] for p in P]; ys = [p[1] for p in P]; return min(xs), min(ys), max(xs), max(ys)
+
+
+def geometry(G, HW, xc, yn):
+    """lens openings etc in trace (face) coords: pair centre x xc; the neutral eye line yn sits where Rick's eye centre sits."""
+    o = [_bb(L['inner']) for L in G['lenses']]
+    h = (o[0][3] - o[0][1]) * HW
+    E = G['eye']
+    # where the eye's centre sits in the opening (fraction of h), so the neutral eye stays at yn
+    ecf = E['at'] if E['mode'] == 'centre' else min(0.9, E['at'] + 0.30)
+    oc0 = ((o[0][1] + o[0][3]) / 2) * HW   # opening centre v (HW units -> px) relative to the pair origin
+    yc = yn - (ecf - 0.5) * h - oc0       # pair origin y
+    P = lambda pts: [(xc + u * HW, yc + v * HW) for u, v in pts]
+    lenses = [dict(outer=P(L['outer']), inner=P(L['inner'])) for L in G['lenses']]
+    return dict(yc=yc, xc=xc, lenses=lenses, bridge=P(G['bridge']), openings=[_bb(L['inner']) for L in lenses],
+                outers=[_bb(L['outer']) for L in lenses])
+
+
+def fit_eyes(cast, t, geo, G, HW):
+    """copy of trace t with each side's eye shapes moved/scaled into its lens opening and brows lifted above the frame."""
+    t = _copy.deepcopy(t)
+    eyes, ey, mouth = cast._classify(t)
+    mid = (eyes[0][1] + eyes[1][1]) / 2 if len(eyes) == 2 else geo['xc']
+    mids = set(id(p) for p in mouth)
+    info = []
+    for p in t['polys']:
+        if id(p) in mids: continue
+        x0, y0, x1, y1 = _bb(p['pts']); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; w, h = x1 - x0, y1 - y0
+        info.append((p, cx, cy, w, h, (x0, y0, x1, y1)))
+    E = G['eye']; topf = geo['outers'][0][1]
+    for side, (ox0, oy0, ox1, oy1) in enumerate(geo['openings']):
+        left = side == 0
+        mine = [q for q in info if (q[1] < mid) == left and abs(q[1] - mid) < 0.40 * HW]
+        brows = [q for q in mine if ey - 0.26 * HW < q[2] < ey - 0.045 * HW and q[4] < 0.75 * max(q[3], 1) and q[3] > 0.05 * HW]
+        eyep = [q for q in mine if q not in brows and ey - 0.11 * HW < q[2] < ey + 0.12 * HW and q[4] < 0.30 * HW]
+        if eyep:
+            x0 = min(q[5][0] for q in eyep); y0 = min(q[5][1] for q in eyep); x1 = max(q[5][2] for q in eyep); y1 = max(q[5][3] for q in eyep)
+            bw, bh = max(x1 - x0, 1), max(y1 - y0, 1); ow, oh = ox1 - ox0, oy1 - oy0
+            s = min(E['w'] * ow / bw, 0.86 * oh / bh, 1.6)
+            tx = (ox0 + ox1) / 2
+            if E['mode'] == 'centre': ty = oy0 + E['at'] * oh
+            else: ty = oy0 + E['at'] * oh + bh * s / 2
+            ty = min(ty, oy1 - 0.07 * oh - bh * s / 2); ty = max(ty, oy0 + 0.04 * oh + bh * s / 2)
+            ccx, ccy = (x0 + x1) / 2, (y0 + y1) / 2
+            for q in eyep:
+                q[0]['pts'] = [(tx + (a - ccx) * s, ty + (b - ccy) * s) for a, b in q[0]['pts']]
+        for q in brows:   # Rick: brows sit above the frame, never on or under it
+            lim = topf - G.get('brow_gap', 0.012) * HW
+            if q[5][3] > lim:
+                d = q[5][3] - lim; q[0]['pts'] = [(a, b - d) for a, b in q[0]['pts']]
+    return t
+
+
+def draw_v3(size, geo, G, HW, TD, PT, tilt=0, egg_half=None):
+    W_, H_ = size; col = tuple(G['col'])
+    M = Image.new('L', (W_ * SS, H_ * SS), 0); d = ImageDraw.Draw(M)
+    S_ = lambda P: [((x + TD) * SS, (y + PT) * SS) for x, y in P]
+    for L in geo['lenses']: d.polygon(S_(L['outer']), fill=255)
+    d.polygon(S_(geo['bridge']), fill=255)
+    for L in geo['lenses']: d.polygon(S_(L['inner']), fill=0)
+    # temple arm on a turned face: short bar from the lens on the slide side to that head edge (Rick #13 49.5)
+    if abs(TD) >= 0.075 * HW and egg_half:
+        far = 1 if TD > 0 else -1; ob = geo['outers'][1 if far > 0 else 0]
+        x0 = (ob[2] if far > 0 else ob[0]); y0 = ob[1] + (ob[3] - ob[1]) * 0.30
+        edge = 512 + far * egg_half * 0.97 - TD
+        if (edge - x0) * far > 0.02 * HW:
+            dy = -abs(edge - x0) * math.tan(math.radians(10)); sw = max(2, int(0.022 * HW * SS))
+            d.line([S_([(x0 - far * 2, y0)])[0], S_([(edge, y0 + dy)])[0]], fill=255, width=sw)
+    L = Image.new('RGBA', M.size, col + (0,)); L.putalpha(M)
+    # a darker rim edge, as Rick's frames carry
+    from PIL import ImageFilter
+    E_ = M.filter(ImageFilter.FIND_EDGES).point(lambda v: 200 if v > 40 else 0)
+    dark = Image.new('RGBA', M.size, tuple(int(v * 0.6) for v in col) + (0,)); dark.putalpha(E_)
+    L.alpha_composite(dark)
+    T = Image.new('L', M.size, 0); dt = ImageDraw.Draw(T)
+    for Ls in geo['lenses']: dt.polygon(S_(Ls['inner']), fill=6)   # clear lens, barely tinted (Rick #06/#12)
+    tint = Image.new('RGBA', M.size, (120, 120, 130, 0)); tint.putalpha(T)
+    out = Image.new('RGBA', M.size, (0, 0, 0, 0)); out.alpha_composite(tint); out.alpha_composite(L)
+    out = out.resize((W_, H_), Image.LANCZOS)
+    if tilt: out = out.rotate(tilt, resample=Image.BICUBIC, center=(512, PT + 540))
+    return out
+
+
+def apply_v3(cast, force=False):
+    if getattr(cast, '_GLASSES16', False): return
+    if not force and os.environ.get('GLASSES16') != '1': return
+    orig = cast.head; X = cast.X; HW = cast.RHW
+
+    def head(name, fk):
+        c = cast.C[name]; spec = spec_of(cast, c)
+        if not spec: return orig(name, fk)
+        G = style_of(c, spec)
+        nb = 'deadpan' + ('@' + fk.split('@')[1] if '@' in fk else '')
+        EN = eye_frame(cast, c, nb if cast.TRACES.get('deadpan') is not None else fk)
+        yn = (EN[0][1] + EN[1][1]) / 2
+        geo = geometry(G, HW, 512, yn)
+        tb = fk.split('@')[0]; t0 = cast.TRACES.get(tb)
+        saved = c.pop('glasses', None); of = X.rick_outfit(c); og = of.pop('glasses', None) if of else None
+        om = cast._mirror_trace
+        try:
+            if t0 is not None: cast.TRACES[tb] = fit_eyes(cast, t0, geo, G, HW)
+            cast._mirror_trace = lambda t, s: fit_eyes(cast, om(t, s), geo, G, HW)
+            im = orig(name, fk)
+        finally:
+            if t0 is not None: cast.TRACES[tb] = t0
+            cast._mirror_trace = om
+            if saved is not None: c['glasses'] = saved
+            if og is not None: of['glasses'] = og
+        ex = c['faces'][fk][3] if len(c['faces'][fk]) > 3 else ''
+        TD = X.turn_dx(c, ex); PT, PB = X.pads(c); tilt = X.head_tilt(c, ex)
+        if im.size[1] == 1024: PT = 0
+        im = im.copy(); im.alpha_composite(draw_v3(im.size, geo, G, HW, TD, PT, tilt, egg_half=HW / 2))
+        return im
+    cast.head = head; cast._GLASSES16 = True; cast._head_pre_glasses16 = orig
+
+
+if os.environ.get('GLASSES16_V', '3') == '3':
+    apply = apply_v3

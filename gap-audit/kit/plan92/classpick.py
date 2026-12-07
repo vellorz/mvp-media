@@ -2,7 +2,8 @@
 Facts a builder knows from the shot plan (Rick's choices inferred from G93+G100, 12 cases, IN-SAMPLE).
 f = dict(verb, obj_phrase=[words], held=bool (prop already in hand at the cut), on_screen=bool (object visible at the cut),
          mass=bool (stream/plural mass: bills, sparks, water), self_body=bool (object is the actor's own body part/detail),
-         cut_gap=frames from shot start to the anchor word, receiver=bool)
+         cut_gap=frames from shot start to the anchor word, receiver=bool, stress=sentence stress word)
+G102: the facts matter more than the table; cut_gap and on_screen (incl. the RECEIVER) must come from the shot plan.
 Returns (cls, anchor_word, why)."""
 SEND = {'throw', 'toss', 'flick', 'fling', 'chuck', 'hurl'}
 TAKE = {'grab', 'take', 'snatch', 'seize', 'catch', 'pick'}
@@ -19,13 +20,16 @@ def pick(f):
     if f.get('mass'): return 'shed', noun, 'continuous stream from the cut through the phrase (G100 O9)'
     if not f.get('on_screen', True): return 'reveal', noun, 'camera brings the object in ~1 f before its noun (G100 O11)'
     if f.get('self_body'): return 'present', noun, 'camera push-in presents it; hand stays put (G93 O2)'
+    if f.get('cut_gap', 99) <= 30 and v in POINT | OFFER - {'open'} | {'hold'} | PLACE:
+        return 'prepose', noun, 'pose arrives with the cut; anchor gets a face accent +1..+5 f, camera pull-back/push (G93 O1, G100 O7, G102 P3-P5)'
     if f.get('held') and v not in SEND | OFFER: return 'glint', noun, 'held prop named: FX on the noun, no body move (G93 O6)'
-    if f.get('cut_gap', 99) <= 30 and v in POINT | OFFER - {'open'} | {'hold'}:
-        return 'prepose', noun, 'pose arrives with the cut; anchor gets a face accent (G93 O1, G100 O7)'
     if v in SEND: return 'throw', noun, 'prop exits/lands on the stressed word (G89, G93 O3)'
     if v in OFFER and f.get('receiver', True): return 'offer', (ph[-1] if len(ph) == 1 else first_content(ph)), 'on the stressed word of the object phrase (G93 O4, G100 O10)'
     if v in TAKE: return 'take', noun, 'contact on the object noun +0..+9 f (G91, G100 O12)'
     if v in POINT: return 'point', first_content(ph), 'lands -3 f before the FIRST word of the referring phrase (G100 O8)'
+    if v in PLACE and noun.lower().strip('.,!?') in {'it', 'them', 'this', 'that'}:
+        return 'gesture_verb', f['verb'], 'pronoun object: contact lands -2..-3 f before the VERB (G102 P2)'
+    if v in PLACE and f.get('stress'): return 'gesture', f['stress'], 'put-down lands on the sentence stress word (G102 P6 ever)'
     if v in PLACE: return 'gesture', noun, 'put-down/press contact on the end word (G93 O5)'
     return 'gesture', noun, 'default'
 CASES = [  # id, facts, Rick's class, Rick's anchor word

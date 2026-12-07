@@ -25,7 +25,10 @@ CLASSES = {
  'robe_floor': dict(hem=975, prof=[(0, 1.00), (0.10, 1.18), (0.25, 1.26), (0.70, 1.42), (1.0, 1.62)], corner=0.12, bulge=2, wave=0),
  # Rick #10 t56 wife (maroon) / t20 orange woman / t25 yellow woman: fitted bodice shoulder 0.76, waist 0.80 HW at ~40 %, then an A-line
  # skirt to the floor, hem 1.06 HW (x1.39 shoulder), length 2.4 HW, legs hidden, flat hem touching the floor
- 'dress_long': dict(hem=1012, prof=[(0, 1.00), (0.10, 1.12), (0.22, 1.18), (0.32, 1.16), (0.40, 1.20), (1.0, 1.76)], corner=0.07, bulge=0, wave=0),
+ 'dress_long': dict(hem=1012, prof=[(0, 1.00), (0.10, 1.12), (0.22, 1.18), (0.32, 1.16), (0.40, 1.20), (1.0, 1.76)], corner=0.07, bulge=0, wave=0,
+                    # v2 (Dec 7 C16 F-pat): Rick #10 t56 waist seam at 0.33 of the dress (collar->hem); traced v .32 drew the band at .335 of neck->hem (Rick .31)
+                    # (cast maps v -> .07 + .93 v of the card), so detail/finish v is remapped piecewise: .32 -> .30, 0 and 1 fixed
+                    vmap=[(0, 0), (0.32, 0.30), (1, 1)]),
  # Rick #17 t2 red king / teal king: ankle robe + a cape hung from the shoulders, falling behind and flaring to ~1.3-1.5 HW,
  # wavy hem just above the feet; cape in a darker cape colour, seen on both sides of the robe on a front card
  # C16 capsule_r (costume thread 20:05Z, MEASURED on F1's Rick torso masks: #12 t2, #24 t0, #07 t10, #21 t13, #12 t22, #22 t41, n=6 clean):
@@ -115,6 +118,37 @@ def _cape_body(cast, orig_body):
         return big.resize(im.size, Image.LANCZOS)
     return body
 
+def _vmap_pts(of, vm):
+    import copy
+    ts = [a for a, b in vm]; vs = [b for a, b in vm]; f = lambda v: float(np.interp(v, ts, vs)) if 0 <= v <= 1 else v
+    o = copy.deepcopy(of)
+    def pts(lst):
+        for q in lst: q[1] = f(q[1])
+    for d in o.get('details', []):
+        for k in ('poly', 'line', 'fold'):
+            if k in d: pts(d[k])
+        if 'dot' in d: d['dot'] = [d['dot'][0], f(d['dot'][1])]
+        if isinstance(d.get('region'), list): pts(d['region'])
+    fin = o.get('finish')
+    if isinstance(fin, dict):
+        for a in fin.get('add', []):
+            if 'fold' in a: pts(a['fold'])
+            if isinstance(a.get('region'), list): pts(a['region'])
+    return o
+
+def _vmap_outfits(cast):
+    """classes with 'vmap' remap the v of the current character's Rick outfit (details + finish) when cast asks for it"""
+    try: import expressions as X
+    except ImportError: return
+    if getattr(X, '_sil16_vmap', False): return
+    orig = X.rick_outfit
+    def rick_outfit(c):
+        of = orig(c)
+        cls = CLASSES.get(c.get('sil', '')) if of else None
+        if not cls or 'vmap' not in cls or of.get('_vmapped'): return of
+        o = _vmap_pts(of, cls['vmap']); o['_vmapped'] = True; return o
+    X.rick_outfit = rick_outfit; X._sil16_vmap = True
+
 def apply(cast):
     """monkeypatch cast: _sil reads the current character's "sil"; every name-first card function sets the current character"""
     if getattr(cast, '_sil16', False): return cast
@@ -123,5 +157,6 @@ def apply(cast):
     for fn in ('body', 'split_body', 'run_legs', 'turned_legs', 'walk_legs', 'walk2_legs', 'turn_top', 'bodysit'):
         if hasattr(cast, fn): setattr(cast, fn, _wrap(getattr(cast, fn)))
     cast.body = _wrap(_cape_body(cast, cast.body))
+    _vmap_outfits(cast)
     cast._sil16 = True
     return cast

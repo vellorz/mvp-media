@@ -52,6 +52,60 @@ def finish_for(of, rk=None):
     return None
 
 
+# ---- C16 pattern kinds drawn in the garment's u,v space (so they follow view16's 3/4 remap and the capsule), Dec 7 2026 ----
+# pinstripe  Rick #21 t34 insurer (navy, sp .04 W, lines LIGHTER: (38,58,107) -> (76,92,141)) / #23 t35 bowler expert (plum, sp .024 W,
+#            (106,50,73) -> (129,72,94)); straight, evenly spaced vertical hairlines, no ink. keys: sp (u units = garment widths), r (line
+#            width, W units), col, v0/v1.
+# floral     Rick #08 t20 Hawaiian shirt: flat print, NO ink: red 5-lobe flowers (255,84,72) dia ~.25 W with a yellow centre
+#            (255,206,31) dia ~.07 W, teal-green leaves (30,162,128) ~.17 x .07 W in pairs beside each flower, flowers on a jittered
+#            grid ~.36 W apart (~6 per torso front). keys: sp, size (flower dia, W), col, centre, leaf, seed.
+import math, random
+
+def _u_of(a):
+    v = a.get('_view')
+    if not v: return lambda u: u
+    sys.path.insert(0, '/home/user/mm/costumes16/views'); import view16 as V
+    c, u0 = v; return lambda u: V._umap(u, c, u0)
+
+def pattern16(size, poly, a, M, Wt, coat):
+    W, H = size; lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); um = _u_of(a); k = a['pattern']
+    def dudx(u, e=0.01): return (um(min(1, u + e)) - um(max(0, u - e))) / (min(1, u + e) - max(0, u - e))
+    if k == 'pinstripe':
+        sp = a.get('sp', 0.04); col = tuple(a.get('col') or FB.shade(a.get('on', coat), +14)) + (255,)
+        wpx = max(1, int(round(a.get('r', 0.005) * Wt))); v0, v1 = a.get('v0', -0.1), a.get('v1', 1.1)
+        u = sp / 2
+        while u < 1:
+            x0, y0 = M((um(u), v0)); x1, y1 = M((um(u), v1)); d.line([(x0, y0), (x1, y1)], fill=col, width=wpx); u += sp
+    elif k == 'floral':
+        rnd = random.Random(a.get('seed', 8)); sp = a.get('sp', 0.36); dia = a.get('size', 0.25)
+        red = tuple(a.get('col', (255, 84, 72))) + (255,); yel = tuple(a.get('centre', (255, 206, 31))) + (255,); lf = tuple(a.get('leaf', (30, 162, 128))) + (255,)
+        rows = int(1.3 / (sp * 0.8)) + 2; R = dia / 2 * Wt
+        for j in range(rows):
+            for i in range(-1, int(1 / sp) + 2):
+                u = (i + (0.5 if j % 2 else 0)) * sp + rnd.uniform(-0.08, 0.08); v = -0.1 + j * sp * 0.8 + rnd.uniform(-0.06, 0.06)
+                if u < -0.15 or u > 1.15: continue
+                x, y = M((um(min(1.2, max(-0.2, u))), v)); sx = max(0.25, dudx(min(1, max(0, u)))) if a.get('_view') else 1.0
+                rot = rnd.uniform(0, 2 * math.pi)
+                for L_ in (rot + 0.9, rot + 0.9 + math.pi * rnd.uniform(0.55, 0.8)):   # two leaves behind the flower
+                    cx, cy = x + math.cos(L_) * R * 1.05 * sx, y + math.sin(L_) * R * 1.05
+                    pts = []
+                    for t in range(20):
+                        th = 2 * math.pi * t / 20; ex, ey = 0.68 * R * math.cos(th), 0.27 * R * math.sin(th)
+                        pts.append((cx + (ex * math.cos(L_) - ey * math.sin(L_)) * sx, cy + ex * math.sin(L_) + ey * math.cos(L_)))
+                    d.polygon(pts, fill=lf)
+                pr = R * 0.42
+                for p_ in range(5):
+                    th = rot + 2 * math.pi * p_ / 5; px, py = x + math.cos(th) * R * 0.55 * sx, y + math.sin(th) * R * 0.55
+                    d.ellipse([px - pr * sx, py - pr, px + pr * sx, py + pr], fill=red)
+                d.ellipse([x - R * 0.5 * sx, y - R * 0.5, x + R * 0.5 * sx, y + R * 0.5], fill=red)
+                rc = dia * 0.14 * Wt; d.ellipse([x - rc * sx, y - rc, x + rc * sx, y + rc], fill=yel)
+    m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(poly, fill=255)
+    A = np.asarray(lay).copy(); A[..., 3] = (A[..., 3].astype(int) * np.asarray(m) // 255).astype(np.uint8)
+    return Image.fromarray(A)
+
+NEW16 = ('pinstripe', 'floral')
+
+
 def _has_work(fin):
     return bool(fin) and (bool(fin.get('vgrad')) or bool(fin.get('add')))
 
@@ -68,6 +122,7 @@ def paint(cast, im, gm, c, of, fin):
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))   # everything we add, composited through gm at the end
 
     def pat(a, poly):
+        if a.get('pattern') in NEW16: lay.alpha_composite(pattern16((W, H), poly, a, M, Wt, coat)); return
         col = tuple(FB.shade(a.get('on', coat), -9)) + (255,)
         lay.alpha_composite(FB.pattern_layer((W, H), poly, col, a, Wt))
 
@@ -138,6 +193,7 @@ def _remap_finish(of, out, view, V):
         for key in ('fold',):
             if key in a: a[key] = [[V._umap(p[0], c, u0), p[1]] for p in a[key]]
         if isinstance(a.get('region'), list): a['region'] = [[V._umap(p[0], c, u0), p[1]] for p in a['region']]
+        if a.get('pattern') in NEW16: a['_view'] = [c, u0]
         if 'over' in a:
             a['over'] = idx.get(a['over'], -1)
             if a['over'] < 0: a.pop('over')

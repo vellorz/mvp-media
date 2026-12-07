@@ -67,3 +67,14 @@ For view16, `remap_outfit` is patched so that fold and region u values go throug
   - #23 60 s: a seam
 
   The other 17 ids come from #03-#19 (the older style), so they stay plain unless their crop shows a print. bandana's polka dots are already traced as details. To add a finish, put a `finish` key in the rick_outfits entry; no code change is needed.
+
+## Pattern kinds pinstripe + floral (Dec 7 2026, C16 pattern pass)
+Drawn by `fabric16.pattern16` in the garment's u,v space (through the card M map), not in screen px like fabric76, so they follow the capsule / sil class and view16's 3/4 remap (`_remap_finish` tags them with `_view=[centre,u0]`; u goes through `view16._umap`, floral shapes are squashed by du'/du). Painted before shade16, so they take the shading.
+- **pinstripe** (no ink, lines LIGHTER than the cloth). Measured on 1080 frames, autocorrelation of a column profile:
+  - insurer21, Rick #21 t34: torso 275 px, period ~10-14 px, so sp 0.04 W, line ~0.005 W; navy (38,58,107) with lines (76,92,141).
+  - bowlerexpert23, Rick #23 t35: torso 290 px, period ~7 px, so sp 0.024 W, line ~0.006 W; plum (106,50,73) with lines (129,72,94).
+  Keys: sp, r, col, v0/v1.
+- **floral**, hawaiian08, Rick #08 t20: a flat print with no ink. Red 5-lobe flowers (255,84,72) ~0.30 W across with a yellow centre (255,206,31), two teal-green leaves (30,162,128) per flower, on a jittered grid ~0.34 W (~6 flowers on the front). Keys: sp, size, col, centre, leaf, seed. Positions are seeded, so a character keeps the same print in every shot.
+- Library patch: `outfits/patch_patterns16.py` (run after build_lib_*.py) switches insurer21 and bowlerexpert23 from rib to pinstripe, and the hawaiian08 detail dots to one floral base finish.
+- Sheet: audit/c16_patterns_dress_v1.jpg (Rick | front | 3/4 qL). Verdict: pinstripe PASS (Rick's insurer lines read a little softer and thinner), floral near (Rick's flowers cluster tighter with bigger leaves).
+- Open: the plaid/check kind is still fabric76 screen-space and does not follow 3/4; Rick's insurer lapel dashed stitching is not drawn.

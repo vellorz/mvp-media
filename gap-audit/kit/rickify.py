@@ -380,6 +380,7 @@ def topfall(path, amt=0.22, reach=0.32):
 def render(tag):
     global FRAMES
     sc = bpy.context.scene; sc.render.resolution_percentage = PCT; sc.cycles.samples = SPP
+    if os.environ.get("RK_NOMB", "0") == "1": sc.render.use_motion_blur = False; print("rickify: RK_NOMB motion blur off")   # v21 G58: MB + hashed-alpha cards stipple at preview spp
     if isinstance(FRAMES, str) and "shots" not in sc.keys(): FRAMES = [sc.frame_current]
     if isinstance(FRAMES, str) and FRAMES.startswith("auto"):   # autoN: mid-frame of N shots spread over the video
         SH = sorted(json.loads(sc["shots"]).items(), key=lambda kv: kv[1][0]); k = int(FRAMES[4:] or 9)

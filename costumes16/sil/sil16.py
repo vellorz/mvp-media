@@ -1,0 +1,127 @@
+"""C16 garment silhouettes (Dec 7 2026, costume thread, fork F2). Rick varies the garment OUTLINE; our cast._sil gave every
+character the same capsule. Select per character with cast.json "sil": capsule (default, unchanged) | tunic_flare | skirt_flare |
+robe_ankle | robe_floor | dress_long | cape.  Optional "sil_hem" (hem row override, texture rows of 1100) and "cape" (rgb).
+
+    import cast, sil16; sil16.apply(cast)          # monkeypatch; characters without "sil" are untouched
+
+Numbers (C16_SILHOUETTE.md, by eye on 1080 frames, +-0.1 HW): widths are ratios to OUR capsule shoulder half-width w0 (the capsule's own mid bulge is 1.26 w0, so Rick's hem/mid ratios are applied on 1.26 w0), so the shoulder
+(arm pivots, collar, head seat) is exactly the capsule's; only the outline below the chest changes. Hem rows place the floor at the
+cast foot row (_my(1056) ~ 1006): legs visible below the hem match Rick's (tunic ~0.8 HH, robe_ankle ~0.45 HH, robe_floor/dress feet only).
+"""
+import math, numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
+# class -> (hem row, [(t, half-width ratio to shoulder w0)] along the side from the shoulder (t=0) to the hem (t=1), hem corner radius
+#           as a share of the hem half-width, hem bulge rows (+ = convex), wavy hem amplitude rows)
+CLASSES = {
+ # Rick #22 t7 blue/green tunics: shoulder 0.79-0.94 HW, belt = shoulder, hem 0.97-1.09 HW (x1.16-1.23 shoulder), length 1.25-1.31 HW,
+ # flare starts at the belt (~45 %), flat hem with small round corners; legs below ~0.8-1.1 HW
+ 'tunic_flare': dict(hem=660, prof=[(0, 1.00), (0.12, 1.18), (0.30, 1.26), (0.48, 1.26), (0.62, 1.34), (1.0, 1.52)], corner=0.14, bulge=6, wave=0),
+ # Rick #22 t10 commander (brigandine + red skirt: hem 1.34 HW = x1.44 shoulder, length 1.39 HW) / #14 t42 guards (x1.29, 1.74 HW):
+ # straight armour top to the belt at ~60 %, then a short skirt that kicks out; flat hem, sharp corners
+ 'skirt_flare': dict(hem=700, prof=[(0, 1.00), (0.12, 1.18), (0.30, 1.26), (0.56, 1.26), (0.595, 1.46), (1.0, 1.86)], corner=0.06, bulge=0, wave=0),
+ # Rick #16 t14.5 priest: shoulder 0.74, mid 0.80, hem 0.87 HW (x1.18), length 1.82 HW, legs show ~0.5 HW; near-straight column
+ 'robe_ankle': dict(hem=820, prof=[(0, 1.00), (0.10, 1.18), (0.25, 1.26), (1.0, 1.48)], corner=0.20, bulge=4, wave=0),
+ # Rick #14 t44.5 inventor / t26 emperor: shoulder 0.83, sash 0.91, hem ~1.05 HW (x1.27), length 2.1 HW, only the feet below the hem
+ 'robe_floor': dict(hem=975, prof=[(0, 1.00), (0.10, 1.18), (0.25, 1.26), (0.70, 1.42), (1.0, 1.62)], corner=0.12, bulge=2, wave=0),
+ # Rick #10 t56 wife (maroon) / t20 orange woman / t25 yellow woman: fitted bodice shoulder 0.76, waist 0.80 HW at ~40 %, then an A-line
+ # skirt to the floor, hem 1.06 HW (x1.39 shoulder), length 2.4 HW, legs hidden, flat hem touching the floor
+ 'dress_long': dict(hem=1012, prof=[(0, 1.00), (0.10, 1.12), (0.22, 1.18), (0.32, 1.16), (0.40, 1.20), (1.0, 1.76)], corner=0.07, bulge=0, wave=0),
+ # Rick #17 t2 red king / teal king: ankle robe + a cape hung from the shoulders, falling behind and flaring to ~1.3-1.5 HW,
+ # wavy hem just above the feet; cape in a darker cape colour, seen on both sides of the robe on a front card
+ # C16 capsule_r (costume thread 20:05Z, MEASURED on F1's Rick torso masks: #12 t2, #24 t0, #07 t10, #21 t13, #12 t22, #22 t41, n=6 clean):
+ # Rick's everyday torso is a straight-sided capsule, widest low (t .6-.9 = 1.00), .92-.96 through the chest, a round cap at the top
+ # (.75-.90 at t .05) and a round bottom (.75-.95 at t .95); H/W 1.5-1.8. Ours was an egg: widest at mid, 58 % at the top row and
+ # 67 % at the hem row. Same max width (1.25 w0) and shoulder cap, so arm pivots and the head seat do not move.
+ 'capsule_r': dict(hem=545, prof=[(0, 1.00), (0.08, 1.13), (0.22, 1.18), (0.55, 1.21), (0.80, 1.25), (1.0, 1.25)], corner=0.42, bulge=8, wave=0),
+ 'cape': dict(hem=900, prof=[(0, 1.00), (0.10, 1.18), (0.25, 1.26), (1.0, 1.42)], corner=0.2, bulge=4, wave=0,
+              cape=dict(hem=960, prof=[(0, 1.10), (0.15, 1.40), (1.0, 2.30)], corner=0.0, bulge=0, wave=14)),
+}
+_CUR = [None]
+
+def _outline(y0, w0, R_, spec, hem=None):
+    """closed outline (cast space, centre x=400): capsule shoulder cap, then the class profile down to the hem"""
+    y1 = hem or spec['hem']; prof = spec['prof']; ts = [p[0] for p in prof]; ws = [p[1] for p in prof]
+    ys0 = y0 + R_                                   # sides start where the shoulder arc ends (as in the capsule)
+    def hw(y):
+        t = min(1, max(0, (y - ys0) / (y1 - ys0))); return w0 * float(np.interp(t, ts, ws))
+    wh = hw(y1); rc = spec['corner'] * wh; right = []
+    # shoulder cap (same arcs as cast._sil)
+    for i in range(0, 13):
+        a = math.radians(270 + i * 7.5); right.append((400 + w0 - R_ + R_ * math.cos(a), y0 + R_ + R_ * math.sin(a)))
+    n = 40
+    for i in range(1, n + 1):
+        y = ys0 + (y1 - rc - ys0) * i / n; right.append((400 + hw(y) * (1 if i else 1), y))
+    for i in range(1, 9):                           # hem corner
+        a = math.radians(i * 90 / 8); right.append((400 + wh - rc + rc * math.cos(a), y1 - rc + rc * math.sin(a)))
+    hem = []
+    m = 48
+    for i in range(1, m):                           # hem right -> left
+        u = 1 - 2 * i / m; x = 400 + (wh - rc) * u
+        y = y1 + spec['bulge'] * (1 - u * u) + spec['wave'] * math.sin(u * math.pi * 3.5) * (abs(u) ** 0.5)
+        hem.append((x, y))
+    left = [(800 - x, y) for x, y in reversed(right)]
+    top = [(400 - w0 + R_, y0), (400 + w0 - R_, y0)]
+    return top + right + hem + left, y1, wh
+
+def make_sil(orig):
+    def _sil(kind):
+        pts, y0, w0, w1, y1 = orig(kind)
+        nm = _CUR[0]; c = _C[0].get(nm, {}) if nm else {}
+        import os as _o
+        cls = c.get('sil', 'capsule_r' if _o.environ.get('SIL16CAP') == '1' else 'capsule')
+        if cls not in CLASSES: return pts, y0, w0, w1, y1
+        R_ = int(w0 * 0.85); spec = CLASSES[cls]
+        if cls == 'cape':                           # union outline (robe + cape) so the cape travels with the torso card
+            cp, cy1, cwh = _outline(y0, w0, R_, spec['cape'], c.get('cape_hem'))
+            return cp, y0, w0, int(cwh), cy1
+        P, Y1, WH = _outline(y0, w0, R_, spec, c.get('sil_hem'))
+        return P, y0, w0, int(WH), Y1
+    return _sil
+_C = [None]
+
+def _wrap(fn):
+    def w(name, *a, **k):
+        prev = _CUR[0]; _CUR[0] = name
+        try: return fn(name, *a, **k)
+        finally: _CUR[0] = prev
+    w.__name__ = fn.__name__; return w
+
+def _cape_body(cast, orig_body):
+    """cape class: body() filled the union outline with the coat; repaint the cape-only area in the cape colour (cel-shaded, folds)
+    and ink the robe outline over it."""
+    def body(name, *a, **k):
+        im = orig_body(name, *a, **k); c = cast.C[name]
+        if c.get('sil') != 'cape': return im
+        kind = c.get('body', 'tall'); pts, y0, w0, w1, y1 = cast._sil(kind)
+        R_ = int(w0 * 0.85); robe, ry1, rwh = _outline(y0, w0, R_, CLASSES['cape'], c.get('sil_hem'))
+        S = cast.SS; W, H = 800 * S, cast.H1 * S
+        big = im.resize((W, H), Image.LANCZOS)
+        um = Image.new('L', (W, H), 0); ImageDraw.Draw(um).polygon([(x * S, cast._my(y) * S if False else y * S) for x, y in pts], fill=255)
+        um = um.filter(ImageFilter.MinFilter(2 * cast.BOUT * S // 2 + 1))
+        rm = Image.new('L', (W, H), 0); ImageDraw.Draw(rm).polygon([(x * S, y * S) for x, y in robe], fill=255)
+        cm = ImageChops.subtract(um, rm)
+        cc = tuple(c.get('cape', [int(v * 0.72) for v in c['coat'][:3]]))
+        lay = Image.new('RGBA', (W, H), cc + (255,)); d = ImageDraw.Draw(lay)
+        sh = tuple(int(v * 0.70) for v in cc) + (255,)
+        for sx in (-1, 1):                          # inner shadow next to the robe + two long fold lines per side
+            d.polygon([(400 * S + sx * (rwh - 10) * S, (y0 + 160) * S), (400 * S + sx * (rwh + 40) * S, (y0 + 160) * S),
+                       (400 * S + sx * (rwh + 90) * S, ry1 * S + 60 * S), (400 * S + sx * (rwh - 10) * S, ry1 * S + 60 * S)], fill=sh)
+            for f in (0.45, 0.75):
+                x0 = 400 + sx * (w0 * 1.08 + (w0 * 1.95 - w0 * 1.08) * f * 0.3); x1 = 400 + sx * (w0 * 1.95 * (0.62 + 0.3 * f))
+                d.line([(x0 * S, (y0 + 200) * S), (x1 * S, (y1 - 30) * S)], fill=tuple(int(v * 0.6) for v in cc) + (255,), width=5 * S)
+        big.paste(lay, (0, 0), cm)
+        d = ImageDraw.Draw(big)
+        d.line([(x * S, y * S) for x, y in robe + robe[:1]], fill=cast.K, width=int(cast.BOUT * S * 0.85), joint='curve')
+        return big.resize(im.size, Image.LANCZOS)
+    return body
+
+def apply(cast):
+    """monkeypatch cast: _sil reads the current character's "sil"; every name-first card function sets the current character"""
+    if getattr(cast, '_sil16', False): return cast
+    _C[0] = cast.C
+    cast._sil = make_sil(cast._sil)
+    for fn in ('body', 'split_body', 'run_legs', 'turned_legs', 'walk_legs', 'walk2_legs', 'turn_top', 'bodysit'):
+        if hasattr(cast, fn): setattr(cast, fn, _wrap(getattr(cast, fn)))
+    cast.body = _wrap(_cape_body(cast, cast.body))
+    cast._sil16 = True
+    return cast

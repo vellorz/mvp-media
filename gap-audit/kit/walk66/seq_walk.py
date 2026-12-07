@@ -74,9 +74,9 @@ for p in P:
     rx=p['root'][0]; L.kloc(cam,f,(rx+0.10,-4.0,0.80)); L.kloc(tg,f,(rx+0.10,0,0.62))   # Rick tracks the walker side-on
 HATON=__import__('os').environ.get('HAT')
 if HATON:   # G67 hat follow-through probe: the hat rides the head pivot but trails the head's own bob/tilt by ~2 f (Rick #07)
-    _e=__import__('os').environ; HPNG=_e.get('HATPNG','/root/g61/hat/hat_v2.png')
-    HWH=float(_e.get('HATW','1.80'))*HWm; HAR=float(_e.get('HATAR','2.786'))   # G70: hat card width in head-disc diameters (disc = HWm), image aspect
-    ZH=0.2535*L.HS+float(_e.get('HATDZ','0.5'))*HWm   # card centre = disc centre + HATDZ*D (0.5 puts the brim 0.15 D under the crown of the head, Rick #07)
+    _e=__import__('os').environ; HN=_e.get('HATNAME','cowboy'); HM=json.load(open('/root/g61/hat/cards/hats_meta.json'))[HN]   # G70 hat card library (kit hats.py + export.py)
+    HPNG=f'/root/g61/hat/cards/{HN}.png'; HWH=HM['w_D']*HWm; HAR=HM['w_D']/HM['h_D']
+    ZH=0.2535*L.HS+HM['cy_D']*HWm; XH=HM['cx_D']*HWm   # card centre = disc centre + HATDZ*D (0.5 puts the brim 0.15 D under the crown of the head, Rick #07)
     hat=L.plane('S0_hat',(0,0,0),HWH,HWH/HAR,L.card_mat('hatm',HPNG,emit=L.HEAD_EMIT,base=L.HEAD_BASE,tint=False),coll=C); hat.parent=HP
     def hz(i): p=P[max(0,min(N-1,i))]; return p['hip'][1]+p.get('head',{}).get('dz',0)
     def ht(i): p=P[max(0,min(N-1,i))]; return p.get('head',{}).get('tilt',0)
@@ -88,7 +88,7 @@ if HATON:   # G67 hat follow-through probe: the hat rides the head pivot but tra
     HPM=sum(HPW)/len(HPW); HBASE=float(_e.get('HATTILT','8'))   # G70: Rick's hat dips ~6-8 deg toward the walk; it does NOT inherit the body lean
     for p in P:
         f=p['f']
-        hat.location=(0,-0.025,ZH+DZ[f]*HWm); hat.keyframe_insert('location',frame=f)
+        hat.location=(XH,-0.025,ZH+DZ[f]*HWm); hat.keyframe_insert('location',frame=f)
         hat.rotation_euler=(hat.rotation_euler.x,math.radians(HBASE+(HPW[f]-HPM)+DA[f]-HPW[f]),hat.rotation_euler.z); hat.keyframe_insert('rotation_euler',frame=f)
         continue
         hat.rotation_euler=(hat.rotation_euler.x,math.radians(DA[f]+float(_e.get('HATROT','0'))),hat.rotation_euler.z); hat.keyframe_insert('rotation_euler',frame=f)

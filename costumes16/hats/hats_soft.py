@@ -7,7 +7,7 @@ import bpy, bmesh, math
 from mathutils import Vector
 from hat3d_base import _mat, _lathe
 
-SEAT = dict(beanie=0.32, toque=0.30, nightcap=0.32, crown=0.22, kettle=0.30, bicorne=0.34, tricorn=0.26, newsboy=0.28, flatcap=0.28, bandana=0.30)
+SEAT = dict(beanie=0.32, toque=0.30, nightcap=0.32, crown=0.22, kettle=0.30, bicorne=0.28, tricorn=0.26, newsboy=0.28, flatcap=0.28, bandana=0.30)
 
 def lin(c): return tuple((v / 255.0) ** 2.2 for v in c)
 def M(name, c, rough=0.5, spec=0.4, metal=0.0, coat=0.0): return _mat(name, lin(c), rough, metal, spec, coat)
@@ -192,25 +192,53 @@ def _shape_mesh(name, outline_xz, depth, mat, parent, bend=0.0):
     return _obj(name, bm, [mat], parent, smooth=False)
 
 def bicorne(name='bicorne', D=0.40):
-    """Rick #04 8.3 s navy captain's bicorne worn athwart: crescent 1.45 D wide with pointed tips, 0.50 D tall, curving back round the
-    head; gold piping along both edges; red-white-red cockade on the front left of centre."""
+    """Rick #04 8.3 s navy captain's bicorne worn athwart, v2 (owner 20:19Z: v1 slab read as a flat sheet at 3/4). Two flaps (front +
+    back) that meet in a rounded fold along the top edge and spread apart at the base round the crown, like a real bicorne, so the
+    3/4 view shows a wedge with depth. Crescent 1.45 D wide, pointed tips, 0.62 D tall; gold piping on the top fold and both base
+    edges; red-white-red cockade on the front flap, left of centre."""
     navy = M(name + '_navy', (16, 34, 118), rough=0.45, spec=0.45)
     gold = M(name + '_gold', (240, 204, 120), rough=0.3, spec=0.6, metal=0.5)
-    W, Ht = 0.74 * D, 0.62 * D; top, bot = [], []
-    for i in range(41):
-        u = -1 + 2 * i / 40
-        top.append((W * u, 0.06 * D + Ht * (1 - abs(u) ** 1.7) ** 0.85))
-        bot.append((W * u, 0.06 * D + 0.10 * D * abs(u) ** 2.2 - 0.06 * D * (1 - u * u)))
-    outline = bot + top[::-1][1:-1]
-    root = _shape_mesh(name, outline, 0.20 * D, navy, None, bend=0.55 / D)
-    root.name = name
-    for edge, nm in ((top, 'tp'), (bot, 'bp')):
-        pts = [(x, -0.105 * D + 0.55 / D * x * x, z) for x, z in edge]
-        _tube(name + '_' + nm, pts, [0.016 * D] * len(pts), gold, root, segs=12, cap=False)
+    W, Ht, NU, NT = 0.74 * D, 0.62 * D, 48, 14
+    bend = 0.35 / D
+    def zt(u): return 0.06 * D + Ht * max(0.0, 1 - abs(u) ** 1.7) ** 0.85
+    def zb(u): return 0.06 * D + 0.10 * D * abs(u) ** 2.2 - 0.06 * D * (1 - u * u)
+    def h0(u): return 0.36 * D * max(0.0, 1 - abs(u) ** 2.4) ** 0.6 + 0.012 * D      # half gap between the flaps at the base
+    def P(u, t, side):
+        """point on flap `side` (-1 front, +1 back) at span u, height fraction t (0 base, 1 fold)"""
+        z = zb(u) + (zt(u) - zb(u)) * t
+        h = h0(u) * (1 - t) ** 1.25 + 0.018 * D * math.sin(math.pi * min(t, 1.0) ** 0.5) * (1 - abs(u) ** 4)
+        x = W * u
+        return Vector((x, side * h + bend * x * x, z))
+    us = [math.copysign(abs(-1 + 2 * i / NU) ** 0.9, -1 + 2 * i / NU) for i in range(NU + 1)]
+    ts = [j / NT for j in range(NT + 1)]
+    bm = bmesh.new()
+    F = [[bm.verts.new(P(u, t, -1)) for t in ts[:-1]] for u in us]
+    B = [[bm.verts.new(P(u, t, +1)) for t in ts[:-1]] for u in us]
+    R = [bm.verts.new(P(u, 1.0, 0)) for u in us]          # top fold ridge
+    for i in range(NU):
+        for j in range(NT - 1):
+            bm.faces.new((F[i][j], F[i + 1][j], F[i + 1][j + 1], F[i][j + 1]))
+            bm.faces.new((B[i][j], B[i][j + 1], B[i + 1][j + 1], B[i + 1][j]))
+        bm.faces.new((F[i][NT - 1], F[i + 1][NT - 1], R[i + 1], R[i]))
+        bm.faces.new((B[i][NT - 1], R[i], R[i + 1], B[i + 1][NT - 1]))
+        bm.faces.new((F[i][0], B[i][0], B[i + 1][0], F[i + 1][0]))   # underside (hidden by the head)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    root = _obj(name, bm, [navy], None, smooth=True)
+    sub = root.modifiers.new('sub', 'SUBSURF'); sub.levels = 1; sub.render_levels = 1
+    # gold piping: top fold + front and back base edges
+    ue = [0.965 * (-1 + 2 * i / 60) for i in range(61)]
+    ridge = [tuple(P(u, 1.0, 0) + Vector((0, 0, 0.004 * D))) for u in ue]
+    _tube(name + '_tp', ridge, [0.030 * D] * len(ridge), gold, root, segs=12, cap=True)
+    for side, nm in ((-1, 'bf'), (1, 'bb')):
+        pts = [tuple(P(u, 0.02, side)) for u in ue]
+        _tube(name + '_' + nm, pts, [0.028 * D] * len(pts), gold, root, segs=12, cap=True)
+    # cockade on the front flap surface, tilted with the flap
     red = M(name + '_red', (214, 30, 40), rough=0.4, spec=0.4); wht = M(name + '_wht', (250, 250, 250), rough=0.5, spec=0.3)
-    cx, cz = 0.08 * D, 0.42 * D; cy = -0.105 * D + 0.55 / D * cx * cx
-    for r_, m_, dy in ((0.12, wht, 0.004), (0.095, red, 0.008), (0.055, wht, 0.012), (0.022, red, 0.016)):
-        _disc(name + f'_ck{r_}', r_ * D, (cx, cy - dy * D, cz), m_, root, 0.008 * D)
+    cu, ct = 0.11, 0.58
+    c0 = P(cu, ct, -1); c1 = P(cu, ct + 0.05, -1)
+    lean = math.degrees(math.atan2(c1.y - c0.y, c1.z - c0.z))     # flap leans back (+y going up)
+    for r_, m_, dy in ((0.14, red, 0.006), (0.065, wht, 0.012)):
+        _disc(name + f'_ck{r_}', r_ * D, (c0.x, c0.y - dy * D, c0.z), m_, root, 0.008 * D, rot_x=90.0 - lean)
     return root
 
 def tricorn(name='tricorn', D=0.40):

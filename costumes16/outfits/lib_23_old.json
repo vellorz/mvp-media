@@ -1,0 +1,2089 @@
+{
+ "prospector23": {
+  "src": "#23 t0 front (also t14-17 behind paper): red-orange plaid shirt, brown suspenders w/ gold clips, ranger hat w/ lamp",
+  "base": [
+   176,
+   52,
+   30
+  ],
+  "details": [
+   {
+    "line": [
+     [
+      0.5,
+      0
+     ],
+     [
+      0.5,
+      0.95
+     ]
+    ],
+    "w": 0.012,
+    "col": [
+     120,
+     30,
+     20
+    ],
+    "ink": false
+   },
+   {
+    "line": [
+     [
+      0.3,
+      0
+     ],
+     [
+      0.3,
+      0.92
+     ]
+    ],
+    "w": 0.07,
+    "col": [
+     128,
+     92,
+     44
+    ],
+    "ink": true
+   },
+   {
+    "line": [
+     [
+      0.7,
+      0
+     ],
+     [
+      0.7,
+      0.92
+     ]
+    ],
+    "w": 0.07,
+    "col": [
+     128,
+     92,
+     44
+    ],
+    "ink": true
+   },
+   {
+    "dot": [
+     0.3,
+     0.9
+    ],
+    "r": 0.035,
+    "fill": [
+     236,
+     196,
+     64
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.7,
+     0.9
+    ],
+    "r": 0.035,
+    "fill": [
+     236,
+     196,
+     64
+    ],
+    "ink": 4
+   }
+  ],
+  "finish": {
+   "vgrad": 8,
+   "add": [
+    {
+     "pattern": "check",
+     "region": "base",
+     "sp": 0.12,
+     "r": 0.012,
+     "on": [
+      70,
+      26,
+      24
+     ]
+    },
+    {
+     "pattern": "check",
+     "region": "base",
+     "sp": 0.24,
+     "r": 0.006,
+     "on": [
+      236,
+      170,
+      60
+     ]
+    },
+    {
+     "fold": [
+      [
+       0.15,
+       0.6
+      ],
+      [
+       0.2,
+       0.95
+      ]
+     ]
+    },
+    {
+     "fold": [
+      [
+       0.85,
+       0.6
+      ],
+      [
+       0.8,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "capsule_r",
+   "hat": "hats_brims.ranger + NEW: gold miner-lamp badge disc on crown front",
+   "hair": "none visible (hat)",
+   "face": "plain dot eyes",
+   "accessories": [
+    "shotgun (t0) / pickaxe",
+    "newspaper prop (t14-17)"
+   ]
+  }
+ },
+ "buddy23": {
+  "src": "#23 t5 front sitting (t4-8): teal henley, 2 cream placket buttons, brown trousers; mustard beanie",
+  "base": [
+   72,
+   152,
+   134
+  ],
+  "details": [
+   {
+    "poly": [
+     [
+      0.4,
+      0
+     ],
+     [
+      0.5,
+      0.08
+     ],
+     [
+      0.6,
+      0
+     ]
+    ],
+    "fill": [
+     50,
+     110,
+     98
+    ],
+    "ink": 4
+   },
+   {
+    "line": [
+     [
+      0.5,
+      0.04
+     ],
+     [
+      0.5,
+      0.26
+     ]
+    ],
+    "w": 0.012,
+    "col": [
+     40,
+     90,
+     80
+    ],
+    "ink": true
+   },
+   {
+    "dot": [
+     0.5,
+     0.1
+    ],
+    "r": 0.02,
+    "fill": [
+     236,
+     228,
+     206
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.5,
+     0.19
+    ],
+    "r": 0.02,
+    "fill": [
+     236,
+     228,
+     206
+    ],
+    "ink": 4
+   }
+  ],
+  "finish": {
+   "vgrad": 6,
+   "add": [
+    {
+     "fold": [
+      [
+       0.25,
+       0.55
+      ],
+      [
+       0.3,
+       0.9
+      ]
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "capsule_r",
+   "hat": "hats_soft.beanie col (214,160,40) ribbed (knit)",
+   "hair": "dark brown fringe under beanie",
+   "face": "one brow raised",
+   "accessories": [
+    "cracker/bread prop",
+    "coffee pot (set)"
+   ]
+  }
+ },
+ "bowlerexpert23": {
+  "src": "#23 t35 front (t25-27,t36-39): plum long coat w/ pinstripe, dark placket + buttons; black bowler, round glasses, cane",
+  "base": [
+   122,
+   58,
+   82
+  ],
+  "details": [
+   {
+    "poly": [
+     [
+      0.46,
+      0
+     ],
+     [
+      0.54,
+      0
+     ],
+     [
+      0.54,
+      1
+     ],
+     [
+      0.46,
+      1
+     ]
+    ],
+    "fill": [
+     78,
+     36,
+     54
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.5,
+     0.18
+    ],
+    "r": 0.018,
+    "fill": [
+     40,
+     24,
+     30
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.5,
+     0.38
+    ],
+    "r": 0.018,
+    "fill": [
+     40,
+     24,
+     30
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.5,
+     0.58
+    ],
+    "r": 0.018,
+    "fill": [
+     40,
+     24,
+     30
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.5,
+     0.78
+    ],
+    "r": 0.018,
+    "fill": [
+     40,
+     24,
+     30
+    ],
+    "ink": 4
+   },
+   {
+    "poly": [
+     [
+      0.36,
+      0
+     ],
+     [
+      0.46,
+      0.22
+     ],
+     [
+      0.46,
+      0
+     ]
+    ],
+    "fill": [
+     92,
+     42,
+     62
+    ],
+    "ink": 4
+   },
+   {
+    "poly": [
+     [
+      0.64,
+      0
+     ],
+     [
+      0.54,
+      0.22
+     ],
+     [
+      0.54,
+      0
+     ]
+    ],
+    "fill": [
+     92,
+     42,
+     62
+    ],
+    "ink": 4
+   }
+  ],
+  "finish": {
+   "vgrad": 10,
+   "add": [
+    {
+     "pattern": "rib",
+     "region": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "sp": 0.07,
+     "r": 0.004,
+     "on": [
+      150,
+      82,
+      108
+     ]
+    },
+    {
+     "fold": [
+      [
+       0.2,
+       0.5
+      ],
+      [
+       0.22,
+       0.95
+      ]
+     ]
+    },
+    {
+     "fold": [
+      [
+       0.8,
+       0.5
+      ],
+      [
+       0.78,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "tunic_flare",
+   "hat": "hats_brims.bowler (black)",
+   "hair": "none visible",
+   "face": "round wire glasses, O mouth",
+   "accessories": [
+    "cane with gold crook handle (held at hip)"
+   ]
+  }
+ },
+ "wife10": {
+  "src": "#10 t56 full-length front (t42-44,t54-59): plum long dress, black button column, darker bodice seam",
+  "base": [
+   130,
+   44,
+   78
+  ],
+  "details": [
+   {
+    "line": [
+     [
+      0.22,
+      0.3
+     ],
+     [
+      0.5,
+      0.33
+     ],
+     [
+      0.78,
+      0.3
+     ]
+    ],
+    "w": 0.014,
+    "col": [
+     82,
+     24,
+     48
+    ],
+    "ink": true
+   },
+   {
+    "dot": [
+     0.5,
+     0.05
+    ],
+    "r": 0.014,
+    "fill": [
+     30,
+     18,
+     26
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.1
+    ],
+    "r": 0.014,
+    "fill": [
+     30,
+     18,
+     26
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.15000000000000002
+    ],
+    "r": 0.014,
+    "fill": [
+     30,
+     18,
+     26
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.2
+    ],
+    "r": 0.014,
+    "fill": [
+     30,
+     18,
+     26
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.25
+    ],
+    "r": 0.014,
+    "fill": [
+     30,
+     18,
+     26
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.3
+    ],
+    "r": 0.014,
+    "fill": [
+     30,
+     18,
+     26
+    ],
+    "ink": 3
+   }
+  ],
+  "finish": {
+   "vgrad": 8,
+   "add": [
+    {
+     "fold": [
+      [
+       0.3,
+       0.4
+      ],
+      [
+       0.28,
+       1
+      ]
+     ]
+    },
+    {
+     "fold": [
+      [
+       0.7,
+       0.4
+      ],
+      [
+       0.72,
+       1
+      ]
+     ]
+    },
+    {
+     "fold": [
+      [
+       0.5,
+       0.42
+      ],
+      [
+       0.5,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "dress_long",
+   "hat": null,
+   "hair": "dark brown top bun (hairbun) centre-parted",
+   "face": "lidstern, flat brows",
+   "accessories": [
+    "shovel",
+    "IOU papers"
+   ]
+  }
+ },
+ "nightshirt10": {
+  "src": "#10 t15 front (t14-16): cream nightshirt, grey-blue vertical stripes, 2-button placket; red/white striped nightcap",
+  "base": [
+   240,
+   230,
+   212
+  ],
+  "details": [
+   {
+    "poly": [
+     [
+      0.45,
+      0
+     ],
+     [
+      0.55,
+      0
+     ],
+     [
+      0.55,
+      0.3
+     ],
+     [
+      0.45,
+      0.3
+     ]
+    ],
+    "fill": [
+     226,
+     214,
+     196
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.07
+    ],
+    "r": 0.025,
+    "fill": [
+     246,
+     244,
+     238
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.5,
+     0.2
+    ],
+    "r": 0.025,
+    "fill": [
+     246,
+     244,
+     238
+    ],
+    "ink": 4
+   }
+  ],
+  "finish": {
+   "vgrad": 6,
+   "add": [
+    {
+     "pattern": "rib",
+     "region": "base",
+     "sp": 0.09,
+     "r": 0.012,
+     "on": [
+      160,
+      166,
+      196
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "tunic_flare",
+   "hat": "hats_soft.nightcap + NEW: red/white horizontal stripes (worn as headband-roll)",
+   "hair": "none visible",
+   "face": "closed happy eyes",
+   "accessories": [
+    "candle (set)",
+    "patchwork quilt (set)"
+   ]
+  }
+ },
+ "woman10": {
+  "src": "#10 t21 front (t19-21): teal striped blouse top + dark straps, salmon long pinafore skirt w/ seam lines",
+  "base": [
+   236,
+   118,
+   90
+  ],
+  "details": [
+   {
+    "poly": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0.16
+     ],
+     [
+      0,
+      0.16
+     ]
+    ],
+    "fill": [
+     38,
+     111,
+     118
+    ],
+    "ink": 5
+   },
+   {
+    "line": [
+     [
+      0.3,
+      0
+     ],
+     [
+      0.34,
+      0.22
+     ]
+    ],
+    "w": 0.035,
+    "col": [
+     40,
+     28,
+     34
+    ],
+    "ink": false
+   },
+   {
+    "line": [
+     [
+      0.7,
+      0
+     ],
+     [
+      0.66,
+      0.22
+     ]
+    ],
+    "w": 0.035,
+    "col": [
+     40,
+     28,
+     34
+    ],
+    "ink": false
+   },
+   {
+    "line": [
+     [
+      0.32,
+      0.25
+     ],
+     [
+      0.3,
+      1
+     ]
+    ],
+    "w": 0.008,
+    "col": [
+     196,
+     88,
+     66
+    ],
+    "ink": false
+   },
+   {
+    "line": [
+     [
+      0.5,
+      0.25
+     ],
+     [
+      0.5,
+      1
+     ]
+    ],
+    "w": 0.008,
+    "col": [
+     196,
+     88,
+     66
+    ],
+    "ink": false
+   },
+   {
+    "line": [
+     [
+      0.68,
+      0.25
+     ],
+     [
+      0.7,
+      1
+     ]
+    ],
+    "w": 0.008,
+    "col": [
+     196,
+     88,
+     66
+    ],
+    "ink": false
+   }
+  ],
+  "finish": {
+   "vgrad": 8,
+   "add": [
+    {
+     "pattern": "rib",
+     "region": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0.16
+      ],
+      [
+       0,
+       0.16
+      ]
+     ],
+     "sp": 0.06,
+     "r": 0.006,
+     "on": [
+      24,
+      80,
+      86
+     ],
+     "over": 0
+    }
+   ]
+  },
+  "c16": {
+   "sil": "dress_long",
+   "hat": null,
+   "hair": "brown wavy w/ braided crown band (NEW: braid crown)",
+   "face": "lidstern, O mouth",
+   "accessories": [
+    "oil lantern"
+   ]
+  }
+ },
+ "redhenley10": {
+  "src": "#10 t21 front: red henley w/ faint vertical stripes, 5 cream buttons; black moustache",
+  "base": [
+   206,
+   46,
+   40
+  ],
+  "details": [
+   {
+    "line": [
+     [
+      0.5,
+      0
+     ],
+     [
+      0.5,
+      0.72
+     ]
+    ],
+    "w": 0.012,
+    "col": [
+     150,
+     28,
+     26
+    ],
+    "ink": true
+   },
+   {
+    "dot": [
+     0.5,
+     0.08
+    ],
+    "r": 0.018,
+    "fill": [
+     240,
+     226,
+     196
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.22000000000000003
+    ],
+    "r": 0.018,
+    "fill": [
+     240,
+     226,
+     196
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.36000000000000004
+    ],
+    "r": 0.018,
+    "fill": [
+     240,
+     226,
+     196
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.5
+    ],
+    "r": 0.018,
+    "fill": [
+     240,
+     226,
+     196
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.64
+    ],
+    "r": 0.018,
+    "fill": [
+     240,
+     226,
+     196
+    ],
+    "ink": 3
+   }
+  ],
+  "finish": {
+   "vgrad": 8,
+   "add": [
+    {
+     "pattern": "rib",
+     "region": "base",
+     "sp": 0.08,
+     "r": 0.003,
+     "on": [
+      170,
+      34,
+      32
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "capsule_r",
+   "hat": null,
+   "hair": "dark brown side part, black handlebar moustache",
+   "face": "ring eyes, sweat drop",
+   "accessories": [
+    "shovel"
+   ]
+  }
+ },
+ "kyle11": {
+  "src": "#11 t4 front (t3-5,t16): red polo, collar placket, fish badge L, KYLE name badge R",
+  "base": [
+   243,
+   56,
+   40
+  ],
+  "details": [
+   {
+    "poly": [
+     [
+      0.45,
+      0
+     ],
+     [
+      0.55,
+      0
+     ],
+     [
+      0.55,
+      0.2
+     ],
+     [
+      0.45,
+      0.2
+     ]
+    ],
+    "fill": [
+     206,
+     40,
+     30
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.5,
+     0.06
+    ],
+    "r": 0.018,
+    "fill": [
+     246,
+     244,
+     238
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.27,
+     0.4
+    ],
+    "r": 0.1,
+    "fill": [
+     240,
+     214,
+     120
+    ],
+    "ink": 5
+   },
+   {
+    "poly": [
+     [
+      0.2,
+      0.4
+     ],
+     [
+      0.3,
+      0.36
+     ],
+     [
+      0.34,
+      0.4
+     ],
+     [
+      0.3,
+      0.44
+     ]
+    ],
+    "fill": [
+     40,
+     120,
+     200
+    ],
+    "ink": 2
+   },
+   {
+    "poly": [
+     [
+      0.5,
+      0.27
+     ],
+     [
+      0.94,
+      0.27
+     ],
+     [
+      0.94,
+      0.52
+     ],
+     [
+      0.5,
+      0.52
+     ]
+    ],
+    "fill": [
+     246,
+     244,
+     238
+    ],
+    "ink": 7
+   },
+   {
+    "poly": [
+     [
+      0.5,
+      0.27
+     ],
+     [
+      0.94,
+      0.27
+     ],
+     [
+      0.94,
+      0.34
+     ],
+     [
+      0.5,
+      0.34
+     ]
+    ],
+    "fill": [
+     220,
+     40,
+     36
+    ],
+    "ink": 0
+   },
+   {
+    "line": [
+     [
+      0.56,
+      0.44
+     ],
+     [
+      0.88,
+      0.44
+     ]
+    ],
+    "w": 0.04,
+    "col": [
+     30,
+     22,
+     28
+    ],
+    "ink": false
+   }
+  ],
+  "finish": {
+   "vgrad": 6,
+   "add": [
+    {
+     "fold": [
+      [
+       0.2,
+       0.6
+      ],
+      [
+       0.25,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "capsule_r",
+   "hat": null,
+   "hair": "brown bowl cut + NEW: single curled quiff spike",
+   "face": "lid deadpan",
+   "accessories": [
+    "till/scratch cards (set)"
+   ]
+  }
+ },
+ "hawaiian08": {
+  "src": "#08 t20 front (t19-22): cream Hawaiian shirt, red flowers + green leaves; dive goggles on head",
+  "base": [
+   246,
+   224,
+   176
+  ],
+  "details": [
+   {
+    "poly": [
+     [
+      0.38,
+      0
+     ],
+     [
+      0.5,
+      0.14
+     ],
+     [
+      0.62,
+      0
+     ]
+    ],
+    "fill": [
+     226,
+     200,
+     150
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.22,
+     0.2
+    ],
+    "r": 0.085,
+    "fill": [
+     236,
+     66,
+     52
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.7,
+     0.12
+    ],
+    "r": 0.085,
+    "fill": [
+     236,
+     66,
+     52
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.8,
+     0.42
+    ],
+    "r": 0.085,
+    "fill": [
+     236,
+     66,
+     52
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.35,
+     0.5
+    ],
+    "r": 0.085,
+    "fill": [
+     236,
+     66,
+     52
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.6,
+     0.7
+    ],
+    "r": 0.085,
+    "fill": [
+     236,
+     66,
+     52
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.2,
+     0.82
+    ],
+    "r": 0.085,
+    "fill": [
+     236,
+     66,
+     52
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.85,
+     0.85
+    ],
+    "r": 0.085,
+    "fill": [
+     236,
+     66,
+     52
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.3,
+     0.26
+    ],
+    "r": 0.045,
+    "fill": [
+     70,
+     150,
+     70
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.62,
+     0.18
+    ],
+    "r": 0.045,
+    "fill": [
+     70,
+     150,
+     70
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.74,
+     0.5
+    ],
+    "r": 0.045,
+    "fill": [
+     70,
+     150,
+     70
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.42,
+     0.58
+    ],
+    "r": 0.045,
+    "fill": [
+     70,
+     150,
+     70
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.68,
+     0.78
+    ],
+    "r": 0.045,
+    "fill": [
+     70,
+     150,
+     70
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.28,
+     0.9
+    ],
+    "r": 0.045,
+    "fill": [
+     70,
+     150,
+     70
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.22,
+     0.2
+    ],
+    "r": 0.025,
+    "fill": [
+     250,
+     200,
+     60
+    ],
+    "ink": 0
+   },
+   {
+    "dot": [
+     0.7,
+     0.12
+    ],
+    "r": 0.025,
+    "fill": [
+     250,
+     200,
+     60
+    ],
+    "ink": 0
+   },
+   {
+    "dot": [
+     0.8,
+     0.42
+    ],
+    "r": 0.025,
+    "fill": [
+     250,
+     200,
+     60
+    ],
+    "ink": 0
+   },
+   {
+    "dot": [
+     0.35,
+     0.5
+    ],
+    "r": 0.025,
+    "fill": [
+     250,
+     200,
+     60
+    ],
+    "ink": 0
+   },
+   {
+    "dot": [
+     0.6,
+     0.7
+    ],
+    "r": 0.025,
+    "fill": [
+     250,
+     200,
+     60
+    ],
+    "ink": 0
+   },
+   {
+    "dot": [
+     0.2,
+     0.82
+    ],
+    "r": 0.025,
+    "fill": [
+     250,
+     200,
+     60
+    ],
+    "ink": 0
+   },
+   {
+    "dot": [
+     0.85,
+     0.85
+    ],
+    "r": 0.025,
+    "fill": [
+     250,
+     200,
+     60
+    ],
+    "ink": 0
+   }
+  ],
+  "finish": {
+   "vgrad": 4,
+   "add": []
+  },
+  "c16": {
+   "sil": "capsule_r",
+   "hat": "NEW: diving goggles pushed up on head",
+   "hair": "none",
+   "face": "closed happy eyes, smile",
+   "accessories": [
+    "coconut drink",
+    "cocktail umbrella"
+   ]
+  }
+ },
+ "waiter08": {
+  "src": "#08 t18 front (t17-18): white waiter jacket, dark V lapel edge, gold buttons; slick black hair",
+  "base": [
+   246,
+   238,
+   222
+  ],
+  "details": [
+   {
+    "line": [
+     [
+      0.3,
+      0
+     ],
+     [
+      0.5,
+      0.36
+     ],
+     [
+      0.7,
+      0
+     ]
+    ],
+    "w": 0.014,
+    "col": [
+     30,
+     22,
+     28
+    ],
+    "ink": false
+   },
+   {
+    "dot": [
+     0.5,
+     0.46
+    ],
+    "r": 0.03,
+    "fill": [
+     236,
+     196,
+     64
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.5,
+     0.64
+    ],
+    "r": 0.03,
+    "fill": [
+     236,
+     196,
+     64
+    ],
+    "ink": 4
+   }
+  ],
+  "finish": {
+   "vgrad": 6,
+   "add": [
+    {
+     "fold": [
+      [
+       0.2,
+       0.5
+      ],
+      [
+       0.22,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "capsule_r",
+   "hat": null,
+   "hair": "black slicked side part",
+   "face": "lid smug",
+   "accessories": [
+    "silver serving tray"
+   ]
+  }
+ },
+ "burglar13": {
+  "src": "#13 t51 front (t50-53): dark plum top, open mustard vest, black belt w/ gold buckle; black knit balaclava/beard",
+  "base": [
+   88,
+   52,
+   64
+  ],
+  "details": [
+   {
+    "poly": [
+     [
+      0,
+      0.02
+     ],
+     [
+      0.3,
+      0
+     ],
+     [
+      0.32,
+      0.86
+     ],
+     [
+      0,
+      0.86
+     ]
+    ],
+    "fill": [
+     204,
+     150,
+     30
+    ],
+    "ink": 5
+   },
+   {
+    "poly": [
+     [
+      1,
+      0.02
+     ],
+     [
+      0.7,
+      0
+     ],
+     [
+      0.68,
+      0.86
+     ],
+     [
+      1,
+      0.86
+     ]
+    ],
+    "fill": [
+     204,
+     150,
+     30
+    ],
+    "ink": 5
+   },
+   {
+    "poly": [
+     [
+      0,
+      0.76
+     ],
+     [
+      1,
+      0.76
+     ],
+     [
+      1,
+      0.86
+     ],
+     [
+      0,
+      0.86
+     ]
+    ],
+    "fill": [
+     34,
+     24,
+     30
+    ],
+    "ink": 4
+   },
+   {
+    "poly": [
+     [
+      0.44,
+      0.74
+     ],
+     [
+      0.56,
+      0.74
+     ],
+     [
+      0.56,
+      0.88
+     ],
+     [
+      0.44,
+      0.88
+     ]
+    ],
+    "fill": [
+     236,
+     196,
+     64
+    ],
+    "ink": 5
+   },
+   {
+    "poly": [
+     [
+      0.47,
+      0.77
+     ],
+     [
+      0.53,
+      0.77
+     ],
+     [
+      0.53,
+      0.85
+     ],
+     [
+      0.47,
+      0.85
+     ]
+    ],
+    "fill": [
+     34,
+     24,
+     30
+    ],
+    "ink": 0
+   }
+  ],
+  "finish": {
+   "vgrad": 8,
+   "add": [
+    {
+     "pattern": "rib",
+     "region": [
+      [
+       0.32,
+       0
+      ],
+      [
+       0.68,
+       0
+      ],
+      [
+       0.68,
+       0.76
+      ],
+      [
+       0.32,
+       0.76
+      ]
+     ],
+     "sp": 0.05,
+     "r": 0.004,
+     "on": [
+      70,
+      40,
+      52
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "capsule_r",
+   "hat": "NEW: black ribbed balaclava (face slot) + bushy black beard",
+   "hair": "none",
+   "face": "eye slot only",
+   "accessories": [
+    "loot sack (other shots)"
+   ]
+  }
+ },
+ "dad13": {
+  "src": "#13 t7 front (t6-8,t13): plain teal top, white top button; round glasses",
+  "base": [
+   16,
+   150,
+   164
+  ],
+  "details": [
+   {
+    "dot": [
+     0.5,
+     0.05
+    ],
+    "r": 0.022,
+    "fill": [
+     246,
+     244,
+     238
+    ],
+    "ink": 3
+   }
+  ],
+  "finish": {
+   "vgrad": 6,
+   "add": [
+    {
+     "fold": [
+      [
+       0.3,
+       0.6
+      ],
+      [
+       0.32,
+       0.95
+      ]
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "capsule_r",
+   "hat": null,
+   "hair": "brown short side part",
+   "face": "round glasses, smile",
+   "accessories": [
+    "mug (t13)"
+   ]
+  }
+ },
+ "mom13": {
+  "src": "#13 t24 front (t24,t52): plain pink top; brown top bun",
+  "base": [
+   238,
+   129,
+   198
+  ],
+  "details": [],
+  "finish": {
+   "vgrad": 6,
+   "add": []
+  },
+  "c16": {
+   "sil": "capsule_r",
+   "hat": null,
+   "hair": "brown top bun",
+   "face": "dot eyes",
+   "accessories": [
+    "broom/duster (t24)"
+   ]
+  }
+ },
+ "inventor14": {
+  "src": "#14 t4 front (t0,t3-4,t18,t44): blue floor robe, white crossed collar, gold waist sash; topknot w/ hairpin",
+  "base": [
+   62,
+   104,
+   178
+  ],
+  "details": [
+   {
+    "line": [
+     [
+      0.34,
+      0
+     ],
+     [
+      0.56,
+      0.15
+     ]
+    ],
+    "w": 0.05,
+    "col": [
+     246,
+     244,
+     238
+    ],
+    "ink": true
+   },
+   {
+    "line": [
+     [
+      0.66,
+      0
+     ],
+     [
+      0.44,
+      0.15
+     ]
+    ],
+    "w": 0.05,
+    "col": [
+     246,
+     244,
+     238
+    ],
+    "ink": true
+   },
+   {
+    "poly": [
+     [
+      0,
+      0.19
+     ],
+     [
+      1,
+      0.19
+     ],
+     [
+      1,
+      0.25
+     ],
+     [
+      0,
+      0.25
+     ]
+    ],
+    "fill": [
+     226,
+     163,
+     72
+    ],
+    "ink": 5
+   }
+  ],
+  "finish": {
+   "vgrad": 10,
+   "add": [
+    {
+     "fold": [
+      [
+       0.3,
+       0.3
+      ],
+      [
+       0.28,
+       1
+      ]
+     ]
+    },
+    {
+     "fold": [
+      [
+       0.7,
+       0.3
+      ],
+      [
+       0.72,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "robe_floor",
+   "hat": "NEW: black topknot + gold hairpin w/ jade bead",
+   "hair": "black topknot",
+   "face": "lidstern",
+   "accessories": [
+    "none (bronze bell set piece)"
+   ]
+  }
+ },
+ "emperor14": {
+  "src": "#14 t22 front on throne (t21-26): dark navy floor robe, red chevron w/ gold edging, gold collar band; jewelled officer cap",
+  "base": [
+   58,
+   46,
+   74
+  ],
+  "details": [
+   {
+    "poly": [
+     [
+      0.28,
+      0
+     ],
+     [
+      0.5,
+      0.2
+     ],
+     [
+      0.72,
+      0
+     ],
+     [
+      0.6,
+      0
+     ],
+     [
+      0.5,
+      0.1
+     ],
+     [
+      0.4,
+      0
+     ]
+    ],
+    "fill": [
+     216,
+     64,
+     36
+    ],
+    "ink": 5
+   },
+   {
+    "line": [
+     [
+      0.28,
+      0
+     ],
+     [
+      0.5,
+      0.2
+     ],
+     [
+      0.72,
+      0
+     ]
+    ],
+    "w": 0.025,
+    "col": [
+     236,
+     196,
+     64
+    ],
+    "ink": false
+   },
+   {
+    "line": [
+     [
+      0.4,
+      0
+     ],
+     [
+      0.5,
+      0.1
+     ],
+     [
+      0.6,
+      0
+     ]
+    ],
+    "w": 0.02,
+    "col": [
+     236,
+     196,
+     64
+    ],
+    "ink": false
+   },
+   {
+    "line": [
+     [
+      0.5,
+      0.2
+     ],
+     [
+      0.5,
+      1
+     ]
+    ],
+    "w": 0.012,
+    "col": [
+     38,
+     30,
+     50
+    ],
+    "ink": true
+   }
+  ],
+  "finish": {
+   "vgrad": 12,
+   "add": [
+    {
+     "fold": [
+      [
+       0.25,
+       0.4
+      ],
+      [
+       0.22,
+       1
+      ]
+     ]
+    },
+    {
+     "fold": [
+      [
+       0.75,
+       0.4
+      ],
+      [
+       0.78,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  "c16": {
+   "sil": "robe_floor",
+   "hat": "hats_caps.guardcap + NEW: gold band with jewel beads + side pendants",
+   "hair": "none visible",
+   "face": "lidstern, moustache, frown",
+   "accessories": [
+    "gold goblet"
+   ]
+  }
+ }
+}

@@ -199,7 +199,7 @@ _TYPEK = {'round': 'round13', 'rect': 'rect12', 'cat': 'cat06', 'half': 'rect12'
 
 
 def style_of(c, spec):
-    return _GT[_RID.get(c.get('rick')) or _TYPEK.get(spec['type'], 'round13')]
+    k = _RID.get(c.get('rick')) or _TYPEK.get(spec['type'], 'round13'); G = _GT[k]; G['_id'] = k; return G
 
 
 def _bb(P):
@@ -221,6 +221,59 @@ def geometry(G, HW, xc, yn):
                 outers=[_bb(L['outer']) for L in lenses])
 
 
+EYE4 = {   # v4 eye-in-lens targets, fraction of the lens OPENING bbox (Rick lens zooms #13, #06 62.5, #12 47.8, #06 62.5)
+    'round13': dict(w=0.86, mode='centre', at=0.55, dx=0.0),   # glassesguy: eye sits centre-low, a touch outward
+    'grey06': dict(w=0.98, mode='top', at=0.34),                  # greyglasses: flat lid across the lens at ~0.4 H, eye hangs below
+    'rect12': dict(w=0.88, mode='top', at=0.18),                  # blackglasses: lid in the top fifth, iris hangs to ~0.85 H
+    'cat06': dict(w=0.95, mode='top', at=0.24),                   # cateye: lid at ~0.3 H under the top bar, iris low and big
+}
+
+
+def _convex(P):
+    P = sorted(set((round(a, 3), round(b, 3)) for a, b in P))
+    if len(P) < 3: return P
+    def cr(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for p in P:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], p) <= 0: lo.pop()
+        lo.append(p)
+    for p in reversed(P):
+        while len(up) >= 2 and cr(up[-2], up[-1], p) <= 0: up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]   # counter-clockwise
+
+
+def _clip(subj, clipper):
+    """Sutherland-Hodgman: subject polygon clipped by a convex CCW polygon"""
+    out = list(subj)
+    n = len(clipper)
+    for i in range(n):
+        A, B = clipper[i], clipper[(i + 1) % n]; inp = out; out = []
+        if not inp: break
+        ins = lambda p: (B[0] - A[0]) * (p[1] - A[1]) - (B[1] - A[1]) * (p[0] - A[0]) >= 0
+        def X(p, q):
+            x1, y1 = p; x2, y2 = q; x3, y3 = A; x4, y4 = B
+            den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4) or 1e-9
+            t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den
+            return (x1 + t * (x2 - x1), y1 + t * (y2 - y1))
+        S = inp[-1]
+        for E in inp:
+            if ins(E):
+                if not ins(S): out.append(X(S, E))
+                out.append(E)
+            elif ins(S): out.append(X(S, E))
+            S = E
+    return out
+
+
+def _inside(pt, poly):
+    x, y = pt; ins = False; n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]; x2, y2 = poly[(i + 1) % n]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-9) + x1: ins = not ins
+    return ins
+
+
 def fit_eyes(cast, t, geo, G, HW):
     """copy of trace t with each side's eye shapes moved/scaled into its lens opening and brows lifted above the frame."""
     t = _copy.deepcopy(t)
@@ -239,16 +292,31 @@ def fit_eyes(cast, t, geo, G, HW):
         brows = [q for q in mine if ey - 0.26 * HW < q[2] < ey - 0.045 * HW and q[4] < 0.75 * max(q[3], 1) and q[3] > 0.05 * HW]
         eyep = [q for q in mine if q not in brows and ey - 0.11 * HW < q[2] < ey + 0.12 * HW and q[4] < 0.30 * HW]
         if eyep:
+            # v4 (owner 21:57Z "the lens of the glasses dont properly cover the eyes like Rick has them do"): the eye FILLS the lens to
+            # Rick's fraction (EYE4, measured on the Rick lens zooms), uniform scale (the expression's own shape is kept), then shrunk
+            # only as far as needed to stay inside the lens opening polygon (inset margin).
             x0 = min(q[5][0] for q in eyep); y0 = min(q[5][1] for q in eyep); x1 = max(q[5][2] for q in eyep); y1 = max(q[5][3] for q in eyep)
             bw, bh = max(x1 - x0, 1), max(y1 - y0, 1); ow, oh = ox1 - ox0, oy1 - oy0
-            s = min(E['w'] * ow / bw, 0.86 * oh / bh, 1.6)
-            tx = (ox0 + ox1) / 2
-            if E['mode'] == 'centre': ty = oy0 + E['at'] * oh
-            else: ty = oy0 + E['at'] * oh + bh * s / 2
-            ty = min(ty, oy1 - 0.07 * oh - bh * s / 2); ty = max(ty, oy0 + 0.04 * oh + bh * s / 2)
+            P4 = EYE4.get(G.get('_id'), dict(w=0.75, mode='top', at=0.25))
+            big = max(eyep, key=lambda q: q[3] * q[4])   # scale by the largest eye shape (a trace may stack offset copies on one side)
+            s = P4['w'] * ow / max(big[3], 1)
+            inner = geo['lenses'][side]['inner']; icx = sum(a for a, _ in inner) / len(inner); icy = sum(b for _, b in inner) / len(inner)
+            mg = 0.035 * ow; inset = [(icx + (a - icx) * (1 - mg / max(abs(a - icx), mg * 1.01) * 0.0) - (mg if a > icx else -mg), icy + (b - icy) - (mg * 0.7 if b > icy else -mg * 0.7)) for a, b in inner]
             ccx, ccy = (x0 + x1) / 2, (y0 + y1) / 2
+            tx = (ox0 + ox1) / 2 + P4.get('dx', 0.0) * ow
+            # v4: Rick draws the eye UNDER the frame, so its lid runs rim to rim (#06 62.5 grey, cat): scale to the target width, cap
+            # the height to the opening, then CLIP the eye to the lens opening; the frame drawn on top makes the clean edge.
+            s = min(s, 0.92 * oh / bh)
+            if P4['mode'] == 'centre': ty = oy0 + P4['at'] * oh
+            else: ty = oy0 + P4['at'] * oh + bh * s / 2
+            ty = min(ty, oy1 - 0.05 * oh - bh * s / 2)
+            hull = _convex(inner)
             for q in eyep:
-                q[0]['pts'] = [(tx + (a - ccx) * s, ty + (b - ccy) * s) for a, b in q[0]['pts']]
+                P_ = [(tx + (a - ccx) * s, ty + (b - ccy) * s) for a, b in q[0]['pts']]
+                C_ = _clip(P_, hull)
+                q[0]['pts'] = C_ if len(C_) >= 3 else [P_[0], P_[0], P_[0]]
+            _it = 0
+            if os.environ.get('G4DBG'): print('G4', G.get('_id'), side, 'bw', round(bw), 'ow', round(ow), 'oh', round(oh), 's0', round(P4['w'] * ow / bw, 3), 's', round(s, 3), 'it', _it)
         for q in brows:   # Rick: brows sit above the frame, never on or under it
             lim = topf - G.get('brow_gap', 0.012) * HW
             if q[5][3] > lim:

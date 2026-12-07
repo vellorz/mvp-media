@@ -140,6 +140,7 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
             emp.location = loc; emp.rotation_euler = (0, 0, math.radians(rz)); emp.scale = (s, s, s); bpy.context.view_layer.update()
             zs = [(o.matrix_world @ Vector(c)).z for o in objs if o.type == "MESH" for c in o.bound_box]
             if zs: emp.location.z += loc[2] - min(zs)
+            return objs
         except Exception as ex: print("skip", name, ex)
     for nm, loc, rz in ((E("NEARP", "ArmChair_01"), f3("NEARL", "-1.9,-0.3,0"), 35), ("side_table_01", (-2.6, 0.2, 0), 0), ("desk_lamp_arm_01", (-2.6, 0.2, 0.62), 160),
                         ("book_encyclopedia_set_01", (1.15, 1.3, 1.045), 180), ("decorative_book_set_01", (2.0, 1.25, 1.41), 170), ("brass_candleholders", (1.95, 1.4, 1.045), 0),
@@ -156,6 +157,19 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
                 ("ceiling", "brown_planks_05", (.35, .22, .14), 1.2)])
         DP.book_spines(darken=float(E("BOOKDARK", "0.6")))
         DP.add_grain("rk_rug", "dirty_carpet", tile=0.5, normal=1.5)
+        for o in [o for o in bpy.data.objects if o.type == "MESH" and o.data.materials and o.data.materials[0].name in ("rk_fir", "rk_shade") or (o.type == "MESH" and o.data.materials and o.data.materials[0].name.startswith("rk_orn"))]: o.hide_render = True
+        ft = ph("fir_sapling", (-2.3, 1.0, 0), 0, float(E("FIRS", "1.0")))
+        if ft:   # the gltf holds 3 saplings side by side: keep the middle one only (PC lesson v4)
+            for o in ft:
+                if o.type == "MESH" and not o.name.startswith("fir_sapling_a"): o.hide_render = True
+        for x_ in (-1.6, 0.6):
+            objs_ = ph(E("PENDM", "hanging_industrial_lamp"), (x_, 0.9, 0), 0)
+            if objs_:
+                bpy.context.view_layer.update(); emp_ = objs_[0].parent
+                zs_ = [(o.matrix_world @ Vector(c)).z for o in objs_ if o.type == "MESH" for c in o.bound_box]
+                emp_.location.z += (RH - 0.02) - max(zs_); bpy.context.view_layer.update()
+                for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.name.startswith("pend") and abs(o.location.x - x_) < 0.01]: o.location.z = (RH - 0.02) - 1.40   # just under the 1.34 m lamp's shade, else the shade blocks it
+                print("PENDANT", x_, emp_.name, tuple(round(v, 2) for v in emp_.location), len(objs_))
         for nm_, loc_, rz_ in (("hanging_picture_frame_03", (-2.93, 0.2, 1.7), 90), ("hanging_picture_frame_03", (-2.93, -0.6, 1.55), 90), ("mantel_clock_01", (1.3, 1.35, 1.045), 190),
                                ("vintage_oil_lamp", (2.3, 1.15, 1.045), 0), ("wooden_bookshelf_worn", (-2.6, -0.9, 0), 90)):
             ph(nm_, loc_, rz_)

@@ -88,6 +88,11 @@ def _outline(y0, w0, R_, spec, hem=None):
     top = [(400 - w0 + R_, y0), (400 + w0 - R_, y0)]
     return top + right + hem + left, y1, wh
 
+W16_K = {'tall': 1.12, 'short': 1.04, 'round': 0.97}   # SIL16W: widths to Rick's medians (regular .74, slim .63, round .905 HW widest)
+W16_R = 0.40                # SIL16W: shoulder cap radius 0.85 -> 0.40 w0 (squarer shoulder; Rick shoulder row = 0.85 of the widest)
+CLASSES['capsule_w'] = dict(hem=545, prof=[(0, 1.00), (0.06, 1.06), (0.15, 1.12), (0.28, 1.17), (0.42, 1.20), (0.6, 1.21), (1.0, 1.21)],
+                            corner=0.42, bulge=8, wave=0)   # SIL16W: straight-sided below ~40 % (Rick regular mid = widest)
+
 def make_sil(orig):
     def _sil(kind):
         pts, y0, w0, w1, y1 = orig(kind)
@@ -96,6 +101,10 @@ def make_sil(orig):
         cls = c.get('sil', 'capsule_r' if _o.environ.get('SIL16CAP') == '1' else 'capsule')
         if cls not in CLASSES: return pts, y0, w0, w1, y1
         R_ = int(w0 * 0.85); spec = CLASSES[cls]
+        if _o.environ.get('SIL16W') == '1' and cls in ('capsule_r', 'capsule'):
+            # C16 torso width (audit/C16_TORSO_WIDTH.md, n=20 front Rick figures, 11 videos): Rick's shoulders are square
+            # (shoulder row = 0.85 of the widest) and his regular torso is straight-sided (mid = widest = .74-.75 HW).
+            w0 = int(round(w0 * W16_K.get(kind, 1.0))); R_ = int(w0 * W16_R); spec = CLASSES['capsule_w']
         if cls == 'cape':                           # union outline (robe + cape) so the cape travels with the torso card
             cp, cy1, cwh = _outline(y0, w0, R_, spec['cape'], c.get('cape_hem'))
             return cp, y0, w0, int(cwh), cy1

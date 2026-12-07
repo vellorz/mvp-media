@@ -776,7 +776,7 @@ def rigcheck(frames,floor_z=None):
 # the noodle and hand hide.
 ARM2=False
 HEADW=0.43; ARM2_LU,ARM2_LF=0.25*HEADW/0.43*1.0,0.26*HEADW/0.43*1.0   # upper arm / forearm to the mitten centre, metres (sum 1.2 HW)
-ARM2_R=0.037*HEADW/2   # tube radius (3.7 % HW stroke; round 7 spot checks on Rick #18/#19/#13: 3.4-3.9 %)
+ARM2_R=0.058*HEADW/2  # rule607 G59 Rick #13 arm 0.054-0.060 HW (was 0.037)   # tube radius (3.7 % HW stroke; round 7 spot checks on Rick #18/#19/#13: 3.4-3.9 %)
 ARM2_REST=163
 def _ink_mat():
     if 'arm2ink' in MC: return MC['arm2ink']
@@ -784,6 +784,11 @@ def _ink_mat():
     for n in list(N): N.remove(n)
     em=N.new('ShaderNodeEmission'); em.inputs['Color'].default_value=(*lin(INK_RGB),1.0); em.inputs['Strength'].default_value=INK_EMIT
     out=N.new('ShaderNodeOutputMaterial'); L.new(em.outputs[0],out.inputs['Surface']); MC['arm2ink']=m; return m
+def _mw(o):
+    """world matrix from the parent chain and local transforms, without a depsgraph update (rvk3 v3 speed)"""
+    m=o.matrix_basis.copy()
+    if o.parent: m=_mw(o.parent)@o.matrix_parent_inverse@m
+    return m
 def _arm2_build(ch):
     root=ch['root']; inst=ch['inst']; kind=ch['kind']; C=chr_coll(ch['shot'])
     _kq=BSY[CI[kind]['body']]/1.075; ARM2_LU=globals()['ARM2_LU']*_kq; ARM2_LF=globals()['ARM2_LF']*_kq   # rvk Dec 5: kid arms follow the shorter body
@@ -799,9 +804,9 @@ def _arm2_build(ch):
         for p,co in zip(sp.points,P): p.co=(*co,1.0)
         ob=bpy.data.objects.new(f'{inst}_noodle{sx}',cu); C.objects.link(ob); ob.parent=ap; ob.data.materials.append(_ink_mat())
         ob.scale=(1,0.12,1); ob.visible_shadow=False
-        bpy.context.view_layer.update()
+        pass   # rvk3 v3 speed: no depsgraph update per arm (minutes per character on a full scene); hooks use _mw()
         hk=ob.modifiers.new('elbow','HOOK'); hk.object=el; hk.vertex_indices_set([2,3,4])
-        hk.matrix_inverse=el.matrix_world.inverted()@ob.matrix_world
+        hk.matrix_inverse=_mw(el).inverted()@_mw(ob)
         A['noodle']=ob
         # hand cards, one per plain arm key (arm / armS -> 'hand', arm_<prop> -> 'hand_<prop>')
         A['hands']={}
@@ -974,9 +979,7 @@ def _open_hand_tex(kind):
         if os.path.exists(dst): continue
         im=_I.new('RGBA',(400,900),(0,0,0,0)); d=_D.Draw(im); K=(30,22,30,255)
         d.ellipse([162,674,238,750],fill=K)
-        for a in (-62,-22,18,58):   # four short splayed finger strokes pointing away from the arm (Rick 07 f13-30)
-            r=math.radians(a); x1,y1=200+math.sin(r)*30,712+math.cos(r)*30; x2,y2=200+math.sin(r)*74,712+math.cos(r)*74
-            d.line([x1,y1,x2,y2],fill=K,width=16); d.ellipse([x2-8,y2-8,x2+8,y2+8],fill=K)
+        d.ellipse([150,662,250,762],fill=K)   # rule607: open hand = bigger plain mitten, no splayed claw strokes
         (im if suf=='' else im.transpose(_I.FLIP_LEFT_RIGHT)).save(dst)
 def _arm3_build(ch):
     root=ch['root']; inst=ch['inst']; kind=ch['kind']; C=chr_coll(ch['shot']); _open_hand_tex(kind)
@@ -998,9 +1001,9 @@ def _arm3_build(ch):
         b2=empty(f'{inst}_b3b{sx}',((x0+hp[0])/2,ap.location.y,(z0+hp[1])/2),root,coll=C) if ARM3_ARC else None
         E_=(ap,be,b2,he) if ARM3_ARC else (ap,be,he)
         for p,e in zip(sp.points,E_): p.co=(e.location.x,e.location.y,e.location.z,1.0)
-        bpy.context.view_layer.update()
+        pass   # rvk3 v3 speed: no depsgraph update per arm (minutes per character on a full scene); hooks use _mw()
         for i,e in enumerate(E_):
-            hk=ob.modifiers.new(f'h{i}','HOOK'); hk.object=e; hk.vertex_indices_set([i]); hk.matrix_inverse=e.matrix_world.inverted()@ob.matrix_world
+            hk=ob.modifiers.new(f'h{i}','HOOK'); hk.object=e; hk.vertex_indices_set([i]); hk.matrix_inverse=_mw(e).inverted()@_mw(ob)
         H={}
         for hk_ in list(A.get('hands',{}).keys())+['hand_open']:
             tk=f'{kind}_{hk_}'+('_L' if sx<0 else '')
@@ -1027,6 +1030,12 @@ def _arm3_bake(ch):
         A=ch['A'][sx]
         if 'n3' not in A: continue
         ap,he,be,hr=A['piv'],A['h3'],A['b3'],A['hr3']
+        # rvk3d owner review (Dec 6: "the arms reach the feet"): lib.combo's lean rig re-parents the arm root (ap) under the lean pivot,
+        # so ap.location is no longer root space while the hand/bend empties stayed on the root: every combo character's hands landed
+        # ~0.6 m too low. The hand/bend empties now share ap's parent and parent-inverse, so all four live in one space.
+        for o_ in (he,be,A.get('b3b')):
+            if o_ is not None and ap.parent is not None and o_.parent is not ap.parent:
+                o_.parent=ap.parent; o_.matrix_parent_inverse=ap.matrix_parent_inverse.copy()
         ks=sorted(A['keys3'],key=lambda k:k['f'])
         if not ks or ks[0]['f']>a: ks=[dict(f=a,hx=-0.02,hz=-L0*0.985,dur=0,ov=0,hand='mitt',bend=0.0)]+ks
         def hand_at(g):   # polar interpolation about the shoulder: the hand swings on an arc
@@ -1056,8 +1065,11 @@ def _arm3_bake(ch):
             return prev['hx'],prev['hz'],prev,1.0
         hist=[]; A['_pn']=None; A['_pa']=None; A['_po']=None
         ph=(hash(ch['inst'])%100)/100.0*6.28+sx
+        _apf={fc.array_index:fc for fc in (ap.animation_data.action.fcurves if ap.animation_data and ap.animation_data.action else []) if fc.data_path=='location'}
         for g in range(a,b+1):
-            sc.frame_set(g)
+            # rvk3 v3 speed: evaluate the root's own curves instead of sc.frame_set (a whole-scene depsgraph update per frame per arm took hours)
+            if 0 in _apf: ap.location.x=_apf[0].evaluate(g)
+            if 2 in _apf: ap.location.z=_apf[2].evaluate(g)
             hx,hz,k,t=hand_at(g)
             # moving hold: the hand never freezes (Rick 07 f16-30 waggle/drift); a waving open hand waggles more
             amp=0.010 if k['hand']=='open' else 0.004
@@ -1255,10 +1267,14 @@ def _alive_rig(ch):
     bodies=set(ch['bodies'].values())
     for o in list(root.children):
         if o in (sway,ch['shadow']): continue
-        mw=o.matrix_local.copy()
+        # rvk3 v4 (owner Dec 6 rejection: cards edge-on, arm roots over the head): matrix_local was read from a stale matrix_world for
+        # pivots made after the last depsgraph update (combo 'whole'), so they got minus the root's billboard yaw baked in (S02 girl -96 deg,
+        # the torso/head edge-on and the arm roots swung into depth). sway/upper sit at identity under the root: keep the old parent inverse
+        # and the old basis, which leaves every child exactly where it was.
+        pi=o.matrix_parent_inverse.copy()
         if o in bodies: o.parent=sway
         else: o.parent=up
-        o.matrix_parent_inverse.identity(); o.matrix_local=mw
+        o.matrix_parent_inverse=pi
     ch['sway'],ch['upper']=sway,up
 def _alive_bake(ch):
     P=ch['alive']; a,b=ch['rng']; E=P['energy']; rng=_rnd.Random(P['seed'])

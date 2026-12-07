@@ -32,5 +32,13 @@ def paint(im,hair,style,gloss=True):
     if style=='bun':
         r=rx*0.30; d.ellipse([cx-r,cy-ry*1.02-r*1.4,cx+r,cy-ry*1.02+r*0.6],fill=tuple(hair[:3])+(255,),outline=(36,25,30,255),width=max(2,int(14*s)))
     return out
+def hair_from_front(front):
+    """sample the drawn hair colour from the front head texture (cast.json 'hair' can differ from what the trace painted: teacher
+    json (70,48,32) vs drawn (35,32,38)); top band of the disc, dark opaque pixels"""
+    A=np.asarray(Image.open(front).convert('RGBA')).astype(int); W=A.shape[1]; s=W/1024
+    r=A[int(160*s):int(260*s),int(350*s):int(700*s)]; m=(r[...,3]>200)&(r[...,:3].max(-1)<200)&((r[...,:3].max(-1)-r[...,:3].min(-1))>4)
+    return [int(v) for v in np.median(r[m][:,:3],0)] if m.sum()>50 else None
 if __name__=='__main__':
-    im=Image.open(sys.argv[1]); paint(im,[int(v) for v in sys.argv[3].split(',')],sys.argv[4]).save(sys.argv[2])
+    im=Image.open(sys.argv[1]); col=sys.argv[3]
+    hc=hair_from_front(col[5:]) if col.startswith('auto:') else [int(v) for v in col.split(',')]
+    print('hair',hc); paint(im,hc,sys.argv[4]).save(sys.argv[2])

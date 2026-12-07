@@ -1,0 +1,350 @@
+[
+ {
+  "role": "teacher",
+  "rick": "office",
+  "src": "#12 t5.2",
+  "rick_Lab": [
+   79.0,
+   -5.3,
+   -31.6
+  ],
+  "rick_h": 260.5,
+  "rick_C": 32.1,
+  "ours": [
+   140,
+   202,
+   255
+  ],
+  "ours_L": 79.0,
+  "ours_h": 259.4,
+  "ours_C": 32.8,
+  "dh": 1.1,
+  "dC": -0.8,
+  "npx": 7546,
+  "new": null,
+  "rick_patch": [
+   143,
+   201,
+   254
+  ]
+ },
+ {
+  "role": "choirman",
+  "rick": "oldrail",
+  "src": "#03 t16.6",
+  "rick_Lab": [
+   69.0,
+   9.1,
+   64.7
+  ],
+  "rick_h": 82.0,
+  "rick_C": 65.3,
+  "ours": [
+   214,
+   161,
+   41
+  ],
+  "ours_L": 69.4,
+  "ours_h": 82.0,
+  "ours_C": 65.4,
+  "dh": -0.0,
+  "dC": -0.0,
+  "npx": 6860,
+  "new": null,
+  "rick_patch": [
+   213,
+   160,
+   40
+  ]
+ },
+ {
+  "role": "organbuilder",
+  "rick": "railman",
+  "src": "#03 t55.5",
+  "rick_Lab": [
+   71.6,
+   -34.4,
+   -5.8
+  ],
+  "rick_h": 189.6,
+  "rick_C": 34.9,
+  "ours": [
+   46,
+   172,
+   164
+  ],
+  "ours_L": 63.9,
+  "ours_h": 189.2,
+  "ours_C": 35.4,
+  "dh": 0.4,
+  "dC": -0.6,
+  "npx": 6901,
+  "new": null,
+  "rick_patch": [
+   76,
+   193,
+   185
+  ]
+ },
+ {
+  "role": "singerW",
+  "rick": "bunmum",
+  "src": "#13 t52.8",
+  "rick_Lab": [
+   73.9,
+   36.1,
+   10.2
+  ],
+  "rick_h": 15.7,
+  "rick_C": 37.5,
+  "ours": [
+   254,
+   161,
+   174
+  ],
+  "ours_L": 75.8,
+  "ours_h": 12.4,
+  "ours_C": 37.0,
+  "dh": 3.4,
+  "dC": 0.5,
+  "npx": 4899,
+  "new": null,
+  "rick_patch": [
+   250,
+   156,
+   165
+  ]
+ },
+ {
+  "role": "gent",
+  "rick": "customs70",
+  "src": "#04 t8.3",
+  "rick_Lab": [
+   32.6,
+   27.9,
+   -60.9
+  ],
+  "rick_h": 294.6,
+  "rick_C": 67.0,
+  "ours": [
+   36,
+   64,
+   170
+  ],
+  "ours_L": 31.6,
+  "ours_h": 296.1,
+  "ours_C": 66.4,
+  "dh": -1.4,
+  "dC": 0.5,
+  "npx": 4096,
+  "new": null,
+  "rick_patch": [
+   27,
+   67,
+   175
+  ]
+ },
+ {
+  "role": "archivist",
+  "rick": "blackglasses",
+  "src": "#12 t47.8",
+  "rick_Lab": [
+   61.2,
+   45.6,
+   -58.2
+  ],
+  "rick_h": 308.1,
+  "rick_C": 73.9,
+  "ours": [
+   171,
+   123,
+   250
+  ],
+  "ours_L": 61.3,
+  "ours_h": 308.1,
+  "ours_C": 72.3,
+  "dh": 0.0,
+  "dC": 1.6,
+  "npx": 13004,
+  "new": null,
+  "rick_patch": [
+   171,
+   122,
+   252
+  ]
+ },
+ {
+  "role": "kidS",
+  "rick": "headband",
+  "src": "#05 t52.2",
+  "rick_Lab": [
+   68.4,
+   -36.8,
+   -2.8
+  ],
+  "rick_h": 184.4,
+  "rick_C": 36.9,
+  "ours": [
+   45,
+   163,
+   150
+  ],
+  "ours_L": 60.7,
+  "ours_h": 184.2,
+  "ours_C": 35.0,
+  "dh": 0.2,
+  "dC": 1.9,
+  "npx": 14041,
+  "new": null,
+  "rick_patch": [
+   62,
+   185,
+   171
+  ]
+ },
+ {
+  "role": "womanS",
+  "rick": "brownbob",
+  "src": "#18 t2.1",
+  "rick_Lab": [
+   45.0,
+   43.4,
+   -60.7
+  ],
+  "rick_h": 305.6,
+  "rick_C": 74.6,
+  "ours": [
+   120,
+   85,
+   217
+  ],
+  "ours_L": 46.2,
+  "ours_h": 305.7,
+  "ours_C": 77.6,
+  "dh": -0.1,
+  "dC": -3.0,
+  "npx": 30440,
+  "new": null,
+  "rick_patch": [
+   116,
+   83,
+   209
+  ]
+ },
+ {
+  "role": "fishwife",
+  "rick": "cateye",
+  "src": "#06 t63.0",
+  "rick_Lab": [
+   55.5,
+   -28.3,
+   -4.2
+  ],
+  "rick_h": 188.5,
+  "rick_C": 28.6,
+  "ours": [
+   56,
+   154,
+   141
+  ],
+  "ours_L": 57.9,
+  "ours_h": 183.0,
+  "ours_C": 31.5,
+  "dh": 5.6,
+  "dC": -2.9,
+  "npx": 7738,
+  "new": null,
+  "rick_patch": [
+   56,
+   147,
+   140
+  ]
+ },
+ {
+  "role": "postman",
+  "rick": "police",
+  "src": "#13 t21.2",
+  "rick_Lab": [
+   34.0,
+   20.2,
+   -54.7
+  ],
+  "rick_h": 290.3,
+  "rick_C": 58.3,
+  "ours": [
+   22,
+   75,
+   168
+  ],
+  "ours_L": 34.0,
+  "ours_h": 289.9,
+  "ours_C": 58.1,
+  "dh": 0.4,
+  "dC": 0.2,
+  "npx": 15460,
+  "new": null,
+  "rick_patch": [
+   25,
+   74,
+   168
+  ]
+ },
+ {
+  "role": "teen",
+  "rick": "glassesguy",
+  "src": "#13 t52.8",
+  "rick_Lab": [
+   66.0,
+   -38.8,
+   -0.9
+  ],
+  "rick_h": 181.3,
+  "rick_C": 38.8,
+  "ours": [
+   48,
+   179,
+   161
+  ],
+  "ours_L": 66.0,
+  "ours_h": 181.3,
+  "ours_C": 38.8,
+  "dh": 0.0,
+  "dC": 0.0,
+  "npx": 10514,
+  "new": null,
+  "rick_patch": [
+   48,
+   179,
+   161
+  ]
+ },
+ {
+  "role": "boyF",
+  "rick": "capboy",
+  "src": "#24 t1.0",
+  "rick_Lab": [
+   60.4,
+   -33.9,
+   -5.4
+  ],
+  "rick_h": 189.1,
+  "rick_C": 34.3,
+  "ours": [
+   32,
+   145,
+   147
+  ],
+  "ours_L": 54.7,
+  "ours_h": 198.8,
+  "ours_C": 30.5,
+  "dh": -9.7,
+  "dC": 3.9,
+  "npx": 6303,
+  "new": null,
+  "rick_patch": [
+   40,
+   162,
+   154
+  ]
+ }
+]

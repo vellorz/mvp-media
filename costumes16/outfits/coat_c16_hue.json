@@ -1,1 +1,47 @@
-{}
+{
+ "organbuilder": {
+  "coat": [
+   76,
+   193,
+   185
+  ],
+  "rick": "railman",
+  "src": "#03 t55.5",
+  "why": "teal L 63.9 -> Rick 71.6 (+7.7 L), hue/C kept",
+  "old": [
+   46,
+   172,
+   164
+  ]
+ },
+ "kidS": {
+  "coat": [
+   62,
+   185,
+   171
+  ],
+  "rick": "headband",
+  "src": "#05 t52.2",
+  "why": "teal L 60.7 -> Rick 68.4 (+7.7 L), hue/C kept",
+  "old": [
+   45,
+   163,
+   150
+  ]
+ },
+ "boyF": {
+  "coat": [
+   40,
+   162,
+   154
+  ],
+  "rick": "capboy",
+  "src": "#24 t1.0",
+  "why": "teal L 54.7 -> Rick 60.4 (+5.7 L), hue/C kept",
+  "old": [
+   32,
+   145,
+   147
+  ]
+ }
+}

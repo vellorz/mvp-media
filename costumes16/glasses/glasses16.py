@@ -298,6 +298,10 @@ def _inside(pt, poly):
     return ins
 
 
+def _inbox(a, b, m=2):
+    return a != b and a[0] >= b[0] - m and a[2] <= b[2] + m and a[1] >= b[1] - m and a[3] <= b[3] + m
+
+
 def fit_eyes(cast, t, geo, G, HW):
     """copy of trace t with each side's eye shapes moved/scaled into its lens opening and brows lifted above the frame."""
     t = _copy.deepcopy(t)
@@ -309,12 +313,44 @@ def fit_eyes(cast, t, geo, G, HW):
         if id(p) in mids: continue
         x0, y0, x1, y1 = _bb(p['pts']); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; w, h = x1 - x0, y1 - y0
         info.append((p, cx, cy, w, h, (x0, y0, x1, y1)))
+    if os.environ.get('GLASSES16_SYM', '1') == '1':   # v6 (C16 23:50Z, archivist sheet): broken traces left one lens empty or
+        # with a dot + offset ring; Rick's glasses faces have a matching pair. If one side's eye group is missing or < 35 % of the
+        # other's area, drop it and mirror the good side about the face centre. Stray specks in the eye/brow band are dropped.
+        grp = []
+        for side in (0, 1):
+            mine = [q for q in info if (q[1] < mid) == (side == 0) and abs(q[1] - mid) < 0.40 * HW]
+            br = [q for q in mine if ey - 0.26 * HW < q[2] < ey - 0.045 * HW and q[4] < 0.75 * max(q[3], 1) and q[3] > 0.05 * HW]
+            ep = [q for q in mine if q not in br and ey - 0.11 * HW < q[2] < ey + 0.12 * HW and q[4] < 0.30 * HW]
+            ep += [q for q in mine if q not in ep and q not in br and any(_inbox(q[5], e[5]) for e in ep)]
+            for q in mine:
+                if q not in br and q not in ep and ey - 0.36 * HW < q[2] < ey and max(q[3], q[4]) < 0.05 * HW:
+                    q[0]['pts'] = [q[0]['pts'][0]] * 3
+            grp.append(ep)
+        ar = [max([q[3] * q[4] for q in g] or [0]) for g in grp]
+        lo = 0 if ar[0] < ar[1] else 1
+        def _nested(g):   # shapes lying inside the largest shape's box (a pupil inside its eye ring)
+            if not g: return 0
+            b = max(g, key=lambda q: q[3] * q[4])[5]
+            return sum(1 for q in g if q[5] != b and q[5][0] >= b[0] - 2 and q[5][2] <= b[2] + 2 and q[5][1] >= b[1] - 2 and q[5][3] <= b[3] + 2)
+        nn = [_nested(g) for g in grp]
+        if ar[0] and ar[1] and 0.6 < ar[0] / ar[1] < 1.67 and (nn[0] > 0) != (nn[1] > 0):   # one ring lost its pupil: mirror the full side
+            lo = 0 if nn[0] < nn[1] else 1; ar[lo] = 0
+        if ar[1 - lo] > 0 and ar[lo] < 0.35 * ar[1 - lo]:
+            for q in grp[lo]: q[0]['pts'] = [q[0]['pts'][0]] * 3
+            for q in grp[1 - lo]:
+                n = _copy.deepcopy(q[0]); n['pts'] = [(2 * mid - a, b) for a, b in reversed(q[0]['pts'])]; t['polys'].append(n)
+        info = []
+        for p in t['polys']:
+            if id(p) in mids: continue
+            x0, y0, x1, y1 = _bb(p['pts']); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; w, h = x1 - x0, y1 - y0
+            info.append((p, cx, cy, w, h, (x0, y0, x1, y1)))
     E = G['eye']; topf = geo['outers'][0][1]
     for side, (ox0, oy0, ox1, oy1) in enumerate(geo['openings']):
         left = side == 0
         mine = [q for q in info if (q[1] < mid) == left and abs(q[1] - mid) < 0.40 * HW]
         brows = [q for q in mine if ey - 0.26 * HW < q[2] < ey - 0.045 * HW and q[4] < 0.75 * max(q[3], 1) and q[3] > 0.05 * HW]
         eyep = [q for q in mine if q not in brows and ey - 0.11 * HW < q[2] < ey + 0.12 * HW and q[4] < 0.30 * HW]
+        eyep += [q for q in mine if q not in eyep and q not in brows and any(_inbox(q[5], e[5]) for e in eyep)]   # v6: pupils of a raised eye
         if eyep:
             # v4 (owner 21:57Z "the lens of the glasses dont properly cover the eyes like Rick has them do"): the eye FILLS the lens to
             # Rick's fraction (EYE4, measured on the Rick lens zooms), uniform scale (the expression's own shape is kept), then shrunk
@@ -354,6 +390,22 @@ def fit_eyes(cast, t, geo, G, HW):
             lim = topf - G.get('brow_gap', 0.012) * HW
             if q[5][3] > lim:
                 d = q[5][3] - lim; q[0]['pts'] = [(a, b - d) for a, b in q[0]['pts']]
+    # v6 (C16 23:45Z): the mouth never touches the frame. Rick's glasses faces keep the mouth >= ~0.06 HW under the lens bottom
+    # (#12 archivist, #13 teen, #06 grandma/fishwife); a wide nervous grin trace reached the rim. Move the whole mouth group down.
+    if mouth and os.environ.get('GLASSES16_MOUTH', '1') == '1':
+        botf = max(o[3] for o in geo['outers']); gap = G.get('mouth_gap', 0.06) * HW
+        lowtop = lambda p: min(b for _, b in p['pts'])
+        if len({id(p) for p in mouth}) > 1:   # a thin stray "mouth" piece up at the lens while the real mouth sits lower: drop it
+            low = max(mouth, key=lowtop)
+            for p in mouth:
+                if p is not low and lowtop(p) < botf + gap and lowtop(low) >= botf + gap and max(b for _, b in p['pts']) - lowtop(p) < 0.04 * HW:
+                    p['pts'] = [p['pts'][0]] * 3
+            mouth = [p for p in mouth if len(set(map(tuple, p['pts']))) > 1]
+        mt = min([b for p in mouth for _, b in p['pts']] or [botf + gap])
+        if mt < botf + gap:
+            d = botf + gap - mt
+            for p in t['polys']:
+                if id(p) in mids: p['pts'] = [(a, b + d) for a, b in p['pts']]
     return t
 
 
@@ -387,6 +439,11 @@ def draw_v3(size, geo, G, HW, TD, PT, tilt=0, egg_half=None):
     return out
 
 
+SUB6 = {'sleepy': ('blink', 'sigh', 'content'), 'wink': ('smug', 'grin', 'happy'), 'proud_blush': ('proud', 'happy', 'smile'),
+        'startle': ('shock', 'surprise'), 'stunned': ('shock', 'surprise'), 'hypnotized': ('surprise', 'shock'),
+        'hypnotized_lids': ('blink', 'sigh'), 'sad_tears': ('worried', 'sad', 'nervous')}
+
+
 def apply_v3(cast, force=False):
     if getattr(cast, '_GLASSES16', False): return
     if not force and os.environ.get('GLASSES16') != '1': return
@@ -395,6 +452,13 @@ def apply_v3(cast, force=False):
     def head(name, fk):
         c = cast.C[name]; spec = spec_of(cast, c)
         if not spec: return orig(name, fk)
+        b_, v_ = (fk.split('@') + [''])[:2]
+        if b_ in SUB6 and cast.TRACES.get(b_) is None and os.environ.get('GLASSES16_SUB', '1') == '1':
+            # v6: a drawn (untraced) face puts our fixed-spot eyes under the frame (they poke out / double rings): use the nearest
+            # traced Rick face of that kind, whose eyes go INTO the lenses.
+            for alt in SUB6[b_]:
+                k_ = alt + ('@' + v_ if v_ else '')
+                if cast.TRACES.get(alt) is not None and k_ in c['faces']: return head(name, k_)
         G = style_of(c, spec)
         nb = 'deadpan' + ('@' + fk.split('@')[1] if '@' in fk else '')
         EN = eye_frame(cast, c, nb if cast.TRACES.get('deadpan') is not None else fk)
@@ -415,6 +479,7 @@ def apply_v3(cast, force=False):
             cast._mirror_trace = om
             if saved is not None: c['glasses'] = saved
             if og is not None: of['glasses'] = og
+        if tb.startswith('back'): return im   # v6: back of the head shows no glasses (rule 606: blank head; frames sit on the face)
         ex = c['faces'][fk][3] if len(c['faces'][fk]) > 3 else ''
         TD = X.turn_dx(c, ex); PT, PB = X.pads(c); tilt = X.head_tilt(c, ex)
         if im.size[1] == 1024: PT = 0

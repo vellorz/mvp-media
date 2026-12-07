@@ -41,7 +41,8 @@ def apply(cast, force=False):
         # C16 full-cast audit (teen / glassesguy): the auto trace keeps background specks (lavender wall, near-white) as 'top'
         # pieces. On a hatless head every 'top' piece is hair, and hair is never bluish (B > G) or near-white: drop those.
         junk = [] if not _is_hair(c, (0, 0, 0)) or any(c.get(k) for k in ('hat3d', 'hat', 'hats')) else \
-            [p for p, k in top if isinstance(p.get('fill'), list) and (p['fill'][2] > p['fill'][1] + 8 or min(p['fill'][:3]) > 200)]
+            [p for p, k in top if isinstance(p.get('fill'), list) and (p['fill'][2] - max(p['fill'][:2]) > 15 or min(p['fill'][:3]) > 200)
+             and not (c.get('hair') and sum(abs(a - b) for a, b in zip(p['fill'][:3], c['hair'][:3])) < 100)]   # keep grey/white hair (grandma)
         if junk:
             lists = [L for L in ((of or {}).get('top'), (rc or {}).get('top')) if L]
             saved_l = [(L, list(L)) for L in lists]

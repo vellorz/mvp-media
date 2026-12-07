@@ -467,9 +467,9 @@
   "poses": "all",
   "combos": true,
   "coat": [
-   93,
-   210,
-   201
+   36,
+   64,
+   170
   ],
   "legs": [
    44,
@@ -501,9 +501,9 @@
   ],
   "hat_tilt": 9,
   "rim": "amber",
-  "rick": "boater",
+  "rick": "customs70",
   "rick_src": "#05",
-  "hatcard": "porkpie"
+  "hatcard": "police"
  },
  "archivist": {
   "library": [

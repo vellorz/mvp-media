@@ -110,3 +110,81 @@ def net_drape(loc, size=(1.6, 1.0), sag=0.35, rgb=(.10, .30, .28), mesh_cells=40
     bk.inputs["Color1"].default_value = (0, 0, 0, 1); bk.inputs["Color2"].default_value = (0, 0, 0, 1); bk.inputs["Mortar"].default_value = (1, 1, 1, 1); L.new(tc.outputs["UV"] if False else tc.outputs["Generated"], bk.inputs["Vector"])
     p.inputs["Base Color"].default_value = (*rgb, 1); p.inputs["Roughness"].default_value = 0.8; L.new(bk.outputs["Color"], p.inputs["Alpha"])
     o.data.materials.append(m); sol = o.modifiers.new("th", "SOLIDIFY"); sol.thickness = 0.01; return o
+
+def fishing_boat(loc, length=11.0, beam=3.4, hull_rgb=(.60, .05, .04), rz=0.0, name="fb", seed=0):
+    """S86 own-built Icelandic fishing boat (no blocks): lofted hull from 14 rounded cross-sections with sheer + flare,
+    painted-steel scan at hull colour, white topsides band, waterline boot stripe, deck, bulwark rails with stanchions,
+    wheelhouse with framed windows + roof + radar mast, tyre fenders, bow light. Origin = waterline amidships."""
+    import bmesh, random
+    rr = random.Random(seed); bm = bmesh.new(); rings = []; NS = 14; NR = 16
+    for i in range(NS):
+        t = i / (NS - 1); y = (t - 0.5) * length
+        w = beam / 2 * (1 - (max(0, t - 0.55) / 0.45) ** 1.8) * (1 - 0.25 * (max(0, 0.15 - t) / 0.15))   # bow pinches to a stem, stern slightly narrower
+        w = max(w, 0.04); keel = -1.2 * (1 - 0.6 * (max(0, t - 0.7) / 0.3)); sheer = 1.0 + 0.6 * (t ** 3)   # bow sheer rises
+        ring = []
+        for j in range(NR + 1):
+            a = math.pi * j / NR   # 0 = port deck edge, pi = starboard deck edge, through the keel
+            sx = -math.cos(a); sz = -math.sin(a)
+            x = sx * w * (1.0 if sz > -0.4 else (1 + sz * 0.35)); z = sheer + (sz * (sheer - keel)) if sz < 0 else sheer
+            ring.append(bm.verts.new((x, y, z)))
+        rings.append(ring)
+    for i in range(NS - 1):
+        for j in range(NR): bm.faces.new((rings[i][j], rings[i][j + 1], rings[i + 1][j + 1], rings[i + 1][j]))
+    bm.faces.new(list(reversed(rings[0])))   # transom
+    me = bpy.data.meshes.new(name + "_hull"); bm.to_mesh(me); bm.free()
+    hull = bpy.data.objects.new(name + "_hull", me); bpy.context.scene.collection.objects.link(hull)
+    for p in me.polygons: p.use_smooth = True
+    sub = hull.modifiers.new("s", "SUBSURF"); sub.levels = 2; sub.render_levels = 2
+    # hull paint: boot stripe at waterline, hull colour, white band near the sheer (Object Z)
+    m = DP.colour_pbr("rusty_painted_metal", hull_rgb, tile=1.5, keep_hue=0.1, normal=0.6)
+    m = m.copy(); m.name = name + "_hullpaint"; N, L = m.node_tree.nodes, m.node_tree.links; pb = N["Principled BSDF"]; src = pb.inputs["Base Color"].links[0].from_socket
+    tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sp.inputs[0])
+    cr = N.new("ShaderNodeValToRGB"); cr.color_ramp.interpolation = "CONSTANT"; mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -1.5; mr.inputs["From Max"].default_value = 2.0; L.new(sp.outputs["Z"], mr.inputs["Value"]); L.new(mr.outputs[0], cr.inputs[0])
+    E_ = cr.color_ramp.elements; E_[0].position = 0; E_[0].color = (.05, .05, .05, 1); E_[1].position = (0.12 + 1.5) / 3.5; E_[1].color = (1, 1, 1, 1)
+    e = E_.new((0.75 + 1.5) / 3.5); e.color = (2, 2, 2, 1)
+    sep = N.new("ShaderNodeSeparateColor"); L.new(cr.outputs[0], sep.inputs[0])
+    w1 = N.new("ShaderNodeMath"); w1.operation = "GREATER_THAN"; w1.inputs[1].default_value = 1.5; L.new(sep.outputs[0], w1.inputs[0])
+    b1 = N.new("ShaderNodeMath"); b1.operation = "LESS_THAN"; b1.inputs[1].default_value = 0.5; L.new(sep.outputs[0], b1.inputs[0])
+    mx1 = N.new("ShaderNodeMixRGB"); L.new(w1.outputs[0], mx1.inputs["Fac"]); L.new(src, mx1.inputs["Color1"]); mx1.inputs["Color2"].default_value = (.82, .82, .80, 1)
+    mx2 = N.new("ShaderNodeMixRGB"); L.new(b1.outputs[0], mx2.inputs["Fac"]); L.new(mx1.outputs[0], mx2.inputs["Color1"]); mx2.inputs["Color2"].default_value = (.06, .06, .07, 1)
+    L.new(mx2.outputs[0], pb.inputs["Base Color"]); me.materials.append(m)
+    white = DP.colour_pbr("painted_plaster_wall", (.86, .86, .84), tile=1.5, keep_hue=0.0, normal=0.3)
+    deckm = DP.colour_pbr("worn_planks", (.30, .26, .22), tile=0.8); dark = DP.colour_pbr("rusty_metal_02", (.08, .08, .09), tile=0.5)
+    glass = bpy.data.materials.get("rk_boatglass") or bpy.data.materials.new("rk_boatglass"); glass.use_nodes = True
+    gp = glass.node_tree.nodes["Principled BSDF"]; gp.inputs["Base Color"].default_value = (.02, .03, .05, 1); gp.inputs["Roughness"].default_value = 0.05
+    win = bpy.data.materials.get("rk_wwin_lit") or bpy.data.materials.new("rk_wwin_lit"); win.use_nodes = True
+    if not win.get("ok"):
+        Nw = win.node_tree.nodes; em = Nw.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1, .68, .35, 1); em.inputs["Strength"].default_value = 2.0
+        win.node_tree.links.new(em.outputs[0], Nw["Material Output"].inputs[0]); win["ok"] = 1
+    parts = [hull]
+    def b(n, l, s_, mat, bev=0.02): o = _box(f"{name}_{n}", l, s_, mat, bevel=bev); parts.append(o); return o
+    b("deck", (0, -0.6, 0.98), (beam * 0.92, length * 0.78, 0.06), deckm, 0.01)
+    # bulwark rail + stanchions both sides
+    for sx in (-1, 1):
+        b("rail", (sx * beam * 0.46, -0.8, 1.55), (0.06, length * 0.70, 0.06), white, 0.02)
+        for k in range(9): b("stan", (sx * beam * 0.46, -0.8 + (k - 4) * length * 0.70 / 8, 1.27), (0.04, 0.04, 0.55), white, 0.0)
+        for k in range(3):   # tyre fenders hanging on the side
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.28, minor_radius=0.1, location=(sx * (beam / 2 + 0.08), -2 + k * 2.2, 0.55), rotation=(0, math.radians(90), 0))
+            to = bpy.context.object; to.data.materials.append(dark); parts.append(to)
+    # wheelhouse: body + framed windows + roof with overhang + radar mast
+    wy = -length * 0.12; wb = b("wheel", (0, wy, 2.05), (beam * 0.66, 2.8, 2.1), white, 0.06)
+    for k in range(3):
+        b("wwin", (-beam * 0.22 + k * beam * 0.22, wy + 1.45, 2.45), (beam * 0.18, 0.04, 0.6), win, 0.0)
+        b("wfr", (-beam * 0.22 + k * beam * 0.22, wy + 1.43, 2.45), (beam * 0.20, 0.03, 0.66), dark, 0.005)
+    for sx in (-1, 1): b("swin", (sx * beam * 0.335, wy + 0.3, 2.45), (0.04, 1.4, 0.55), win, 0.0)
+    for sx in (-1, 1): b("awin", (sx * beam * 0.18, wy - 1.45, 2.5), (0.5, 0.04, 0.45), win, 0.0); b("afr", (sx * beam * 0.18, wy - 1.43, 2.5), (0.56, 0.03, 0.51), dark, 0.005)
+    b("adoor", (0, wy - 1.42, 1.75), (0.7, 0.05, 1.5), DP.colour_pbr("metal_plate", hull_rgb, tile=0.4), 0.02)
+    b("lifering", (beam * 0.335 + 0.02, wy - 0.6, 2.0), (0.05, 0.6, 0.6), DP.colour_pbr("metal_plate", (.85, .35, .05), tile=0.3), 0.2)
+    b("wroof", (0, wy + 0.15, 3.16), (beam * 0.74, 3.2, 0.12), white, 0.03)
+    b("wroofband", (0, wy + 0.15, 3.07), (beam * 0.75, 3.22, 0.06), DP.colour_pbr("metal_plate", hull_rgb, tile=0.5), 0.01)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.06, depth=2.6, location=(0, wy - 0.4, 4.4)); bpy.context.object.data.materials.append(white); parts.append(bpy.context.object)
+    b("radar", (0, wy - 0.4, 5.0), (1.2, 0.12, 0.08), dark, 0.02); b("lightbox", (0, wy - 0.4, 5.7), (0.16, 0.16, 0.2), win, 0.02)
+    # foremast + boom + gantry aft
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.08, depth=5.0, location=(0, length * 0.25, 3.4)); bpy.context.object.data.materials.append(white); parts.append(bpy.context.object)
+    b("gantry_l", (-beam * 0.38, -length * 0.40, 2.3), (0.12, 0.12, 2.6), hull and DP.colour_pbr("metal_plate", (.70, .55, .08), tile=0.5), 0.02)
+    b("gantry_r", (beam * 0.38, -length * 0.40, 2.3), (0.12, 0.12, 2.6), DP.colour_pbr("metal_plate", (.70, .55, .08), tile=0.5), 0.02)
+    b("gantry_t", (0, -length * 0.40, 3.6), (beam * 0.80, 0.14, 0.14), DP.colour_pbr("metal_plate", (.70, .55, .08), tile=0.5), 0.02)
+    ld = bpy.data.lights.new(name + "_wl", "POINT"); ld.energy = 60; ld.color = (1, .7, .4); lo = bpy.data.objects.new(name + "_wl", ld); lo.location = (0, wy + 2.0, 2.6); bpy.context.scene.collection.objects.link(lo); parts.append(lo)
+    root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
+    for o in parts: o.parent = root
+    root.location = loc; root.rotation_euler = (0, 0, math.radians(rz)); return root

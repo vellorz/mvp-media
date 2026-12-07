@@ -161,6 +161,10 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
         import buildings as BLD
         BLD.rope_coil((QX + 2.2, 2.8, 0.15)); BLD.rope_coil((QX + 2.3, 10.4, 0.15), r1=0.28, rgb=(.70, .62, .45)); BLD.rope_coil((nx + 1.25, ny + 0.6, 0.15), r1=0.26, rgb=(.62, .20, .10))
         BLD.net_drape((QX - 1.6, 9.8, 1.05), size=(1.8, 1.4), sag=0.45, rgb=(.08, .32, .30)); BLD.net_drape((QX - 1.9, 14.0, 0.95), size=(1.6, 1.2), sag=0.4, rgb=(.45, .12, .08), seed=3)
+    if E("BOAT2", "0") == "1":   # S86 own-built lofted fishing boats (fallback until Fab boats arrive)
+        import buildings as BLD
+        BLD.fishing_boat((float(E("FB1X", str(QX + 6.2))), float(E("FB1Y", "16")), -0.9), hull_rgb=f3("BOAT1", ".60,.05,.04"), rz=float(E("BOATRZ", "4")), name="fb1")
+        BLD.fishing_boat((QX + 7.0, 34, -0.9), hull_rgb=f3("BOAT2C", ".05,.22,.40"), rz=-6, name="fb2", length=13)
     lb = ph("lifebuoy", (QX - 3.03, 5.2, 1.4), 90)   # on the first shed wall
     ll = bpy.data.lights.new("lantern", "POINT"); ll.energy = float(E("LANTW", "25")); ll.color = (1.0, 0.62, 0.30); ll.shadow_soft_size = 0.05
     lo_ = bpy.data.objects.new("lantern", ll); lo_.location = (nx + 0.62, ny + 0.15, 1.15); col.objects.link(lo_)

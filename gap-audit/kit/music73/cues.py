@@ -63,20 +63,20 @@ def render(plan):
         while t0+b*bar<t1:
             tb=t0+b*bar; r,q=prog[b%4]; ch=chord_notes(key+r,q); ch=[ (m-12 if m>72 else m) for m in ch]
             if 'bass' in inst:
-                for k,o in ((0,0),(2,7),(2.5,0),(3,0)): put(tb+k*beat,bass(36+(key+r)%12+o-(12 if (key+r)%12>7 else 0),beat*0.9),0.55)
-            if 'pad' in inst: put(tb,pad(ch,bar),0.10)
+                for k,o in ((0,0),(2,7),(2.5,0),(3,0)): put(tb+k*beat,bass(36+(key+r)%12+o-(12 if (key+r)%12>7 else 0),beat*0.9),0.30)
+            if 'pad' in inst: put(tb,pad(ch,bar),0.16)
             arp=[ch[0],ch[1],ch[2],ch[1]+12,ch[2],ch[1],ch[0]+12,ch[2]]
             for k in range(8):
                 tt=tb+k*beat/2
-                if 'pizz' in inst: put(tt,pluck(arp[k],0.35,bright=0.6,decay=0.985),0.22,pan=-0.3)
+                if 'pizz' in inst: put(tt,pluck(arp[k],0.35,bright=0.6,decay=0.985),0.34,pan=-0.3)
                 if 'guitar' in inst and k%2==0: put(tt,pluck(arp[k]-12,0.7,bright=0.8,decay=0.994),0.20,pan=-0.2)
-                if 'marimba' in inst and k in (0,3,4,6): put(tt,mallet(arp[(k+2)%8]+12,0.5,d=7),0.16,pan=0.3)
+                if 'marimba' in inst and k in (0,3,4,6): put(tt,mallet(arp[(k+2)%8]+12,0.5,d=7),0.26,pan=0.3)
                 if 'glock' in inst and k in (0,5): put(tt,bell(arp[k]+24,0.8),0.06,pan=0.4)
                 if 'keys' in inst and k in (0,3,6): put(tt,sum(keys(m,0.6) for m in ch)/3,0.16,pan=0.1)
             if 'brass' in inst: put(tb,brass([m-12 for m in ch]),0.10); put(tb+2.5*beat,brass([m-12 for m in ch],0.2),0.07)
             if 'drums' in inst or 'brush' in inst:
                 for k in range(4):
-                    if k in (0,2): put(tb+k*beat,kick(),0.5)
+                    if k in (0,2): put(tb+k*beat,kick(),0.30)
                     if k in (1,3): put(tb+k*beat,snare('brush' in inst),0.25)
                 for k in range(8): put(tb+k*beat/2,hat(),0.18 if k%2 else 0.25,pan=0.2)
             if 'rim' in inst:

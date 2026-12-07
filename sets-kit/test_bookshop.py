@@ -147,6 +147,18 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
                         ("vintage_suitcase", (-1.2, 2.55, 0), 80), ("Lantern_01", (2.6, 1.3, 1.045), 0), ("wooden_crate_02", (2.65, 2.5, 0), 5),
                         ("vintage_telephone_wall_clock", (2.9, 0.4, 1.6), -90)):
         ph(nm, loc, rz)
+    if E("DETAIL", "0") == "1":   # S85 detail pass: no plain blocks (owner 21:51Z)
+        import detailpass as DP
+        if "till" in bpy.data.objects: bpy.data.objects["till"].hide_render = True; ph("CashRegister_01", (1.95, 1.3, 1.045), 200, float(E("TILLS", "0.45")))
+        DP.run([("countertop", "wood_table_worn", (.42, .26, .13), 0.8), ("counter", "dark_wood", (.30, .17, .09), 0.8),
+                ("beam", "dark_wooden_planks", (.24, .14, .08), 1.2), ("shelf", "wood_table_001", (.34, .20, .10), 0.6),
+                ("upright", "wood_table_001", (.30, .18, .09), 0.6), ("winframe", "white_planks_clean", (.80, .78, .72), 0.6),
+                ("ceiling", "brown_planks_05", (.35, .22, .14), 1.2)])
+        DP.book_spines(darken=float(E("BOOKDARK", "0.6")))
+        DP.add_grain("rk_rug", "dirty_carpet", tile=0.5, normal=1.5)
+        for nm_, loc_, rz_ in (("hanging_picture_frame_03", (-2.93, 0.2, 1.7), 90), ("hanging_picture_frame_03", (-2.93, -0.6, 1.55), 90), ("mantel_clock_01", (1.3, 1.35, 1.045), 190),
+                               ("vintage_oil_lamp", (2.3, 1.15, 1.045), 0), ("wooden_bookshelf_worn", (-2.6, -0.9, 0), 90)):
+            ph(nm_, loc_, rz_)
     if E("CAMFILL", "0") != "0":
         kd = bpy.data.lights.new("camfill", "AREA"); kd.energy = float(E("CAMFILL")); kd.color = (1.0, 0.85, 0.7); kd.size = 1.5
         ko = bpy.data.objects.new("camfill", kd); ko.location = f3("CAMFILLL", "1.6,-1.6,2.0"); ko.rotation_euler = (math.radians(70), 0, math.radians(20)); col.objects.link(ko)

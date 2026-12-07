@@ -76,9 +76,11 @@ for k in range(4):
 # fish sheds behind the quay (corrugated, red/white), lit windows
 shedm = [tin_mat("rk_shed0", (0.60, 0.05, 0.04), "Y"), tin_mat("rk_shed1", (0.86, 0.86, 0.84), "Y"), tin_mat("rk_shed2", (0.08, 0.30, 0.40), "Y")]
 roofm = tin_mat("rk_shedroof", (0.12, 0.12, 0.14), "Y", 0.12); win = emit("rk_win_h", (1.0, 0.6, 0.25), 1.2)
+SHEDS = []; SHEDC = [(.55, .06, .05), (.80, .80, .78), (.07, .26, .34), (.62, .42, .10)]
 y = 4
 for k in range(5):
     bw = rr.uniform(6, 9); cx = QX - 7.0; cy = y + bw / 2; bh = rr.uniform(4.5, 6.0)
+    if E("SHED2", "0") == "1": SHEDS.append((cx, y, bw - 0.3, bh, rr.choice(SHEDC))); y += bw; continue
     box("shed", (cx, cy, bh / 2), (8, bw - 0.3, bh), rr.choice(shedm))
     box("shedroof", (cx + 0.3, cy, bh + 0.35), (8.8, bw, 0.25), roofm, rot=(0, math.radians(-8), 0))
     box("roofsnow", (cx + 0.3, cy, bh + 0.52), (8.6, bw * 0.95, 0.1), snow, rot=(0, math.radians(-8), 0))
@@ -128,6 +130,9 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
         if o.type == "MESH":
             for i_, sl in enumerate(o.material_slots):
                 if sl.material and sl.material.name in swap: o.material_slots[i_].material = swap[sl.material.name]
+    if SHEDS:   # S85 detailed sheds (gable, trims, framed windows, door, downpipe, scanned corrugated colour)
+        import buildings as BLD
+        for (cx_, y_, d_, h_, c_) in SHEDS: BLD.shed((cx_, y_, 0), 8, d_, h_, c_, face=1, nwin=2, door=True, win_lit=1.2)
     def ph(name, loc, rz=0.0, s=1.0):
         try:
             c_, objs = R.import_gltf(P.model(name, "1k"), name)
@@ -145,6 +150,13 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
                         ("life_jacket", (QX - 0.2, 7.0, top), 70), ("Lantern_01", (nx + 0.62, ny + 0.15, 0.95), 0),
                         ("lateral_sea_marker", (QX + 9.0, 22, -0.9), 0), ("ocean_buoy", (QX + 6.5, 14, -0.75), 0)):
         ph(nm, loc, rz)
+    if E("DETAIL", "0") == "1":
+        import detailpass as DP
+        for o in [o for o in bpy.data.objects if o.type == "MESH" and o.data.materials and o.data.materials[0].name in ("rk_lamp_h", "rk_pole_h")]: o.hide_render = True
+        for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.name.startswith("l") and o.data.type == "POINT" and abs(o.location.z - 4.0) < 0.01]:
+            o.location.z = float(E("LAMPZ", "3.72")); o.location.x += 0.0
+        for k in range(4): ph("street_lamp_01", (QX + 1.8, 3 + k * 12, 0.15), 90, 1.1)
+        DP.run([("rk_pile", "dark_wooden_planks", (.12, .09, .07), 0.6), ("rk_bollard", "rusty_metal_02", (.12, .12, .13), 0.4)])
     lb = ph("lifebuoy", (QX - 3.03, 5.2, 1.4), 90)   # on the first shed wall
     ll = bpy.data.lights.new("lantern", "POINT"); ll.energy = float(E("LANTW", "25")); ll.color = (1.0, 0.62, 0.30); ll.shadow_soft_size = 0.05
     lo_ = bpy.data.objects.new("lantern", ll); lo_.location = (nx + 0.62, ny + 0.15, 1.15); col.objects.link(lo_)

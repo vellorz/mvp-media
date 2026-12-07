@@ -78,3 +78,7 @@ Drawn by `fabric16.pattern16` in the garment's u,v space (through the card M map
 - Library patch: `outfits/patch_patterns16.py` (run after build_lib_*.py) switches insurer21 and bowlerexpert23 from rib to pinstripe, and the hawaiian08 detail dots to one floral base finish.
 - Sheet: audit/c16_patterns_dress_v1.jpg (Rick | front | 3/4 qL). Verdict: pinstripe PASS (Rick's insurer lines read a little softer and thinner), floral near (Rick's flowers cluster tighter with bigger leaves).
 - Open: the plaid/check kind is still fabric76 screen-space and does not follow 3/4; Rick's insurer lapel dashed stitching is not drawn.
+
+## Dec 7 ~22:00Z: all G76 patterns follow 3/4 (details34 fork)
+- `_remap_finish` now sets `_view` on EVERY pattern (was pinstripe/floral only). In `paint.pat`, a G76 pattern (check/plaid, rib, dots, twill, knit) with `_view` is drawn flat over the canvas, then its columns are resampled through view16's piecewise u-map (`u_in = u_out*u0/c` on the far side, `u0+(u_out-c)*(1-u0)/(1-c)` on the near side), then clipped to the region. Rows are unchanged. Near-panel checks widen and far-panel checks compress, like the pinstripe map. Front cards are pixel-identical.
+- Test: prospector23 (#23 t0 red plaid) qL on audit/c16_details_34_v1.jpg. No Rick 3/4 plaid frame was found; the mapping is the 3/4 grammar (G53 / view16), INFERRED for plaid.

@@ -19,3 +19,9 @@ Frames: /home/user/c16/l1/hi/v21_t*.png, v24_t*.png (1080x1920, scratch). base =
 All sil = capsule_r. New hat types needed: none (ranger/sheriff need recolour + a sunglasses prop).
 v1 -> v2: ranger got the second chest pocket; driver band moved from v0.2 to mid-chest (v0.36-0.46) + darker hem panel.
 Finish patterns use fabric76 kinds only (pinstripe = 'rib').
+
+## Dec 7 ~22:00Z: insurer21 lapels + dashed stitch (details34 fork)
+- From Rick #21 t34 at 3x: the lapels are separate inked polys, slightly lighter navy (44,64,118), outer top u .265 / .735, inner edge on the white V, meeting at v .49-.535. A light-blue (150,180,228) dashed stitch runs 0.024 W inside each OUTER edge: dash .021 W, gap .014 W, line .007 W. There are no pinstripes on the lapels, because lapel polys are drawn over the base pinstripe.
+- The two old un-inked dark lapel-edge lines were removed. The stitch is written as `"stitch": {"edge": [3, 0], ...}` on the lapel poly and expanded by outfits/stitch16.py (hooked into sil16's rick_outfit wrapper), AFTER the view16 remap, so the far lapel (shrunk x0.6 on 3/4) keeps its stitch.
+- Outer top u .265 (not .25) keeps the lapel centre at u >= .38, so view16 shrinks the far lapel instead of dropping it as a far pocket (|uc-.5| > .12 rule).
+- Other Rick suit roles with stitching: none found in the current libraries (bowlerexpert23 has a plain placket). Rick's insurer tie stripes run diagonally; ours still use the old trace (not changed).

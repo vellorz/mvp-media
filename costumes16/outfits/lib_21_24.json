@@ -483,7 +483,7 @@
   }
  },
  "insurer21": {
-  "src": "#21 t34.0 FRONT (desk cuts torso at v~0.5; lower half INFERRED). MEASURED (38,54,100)",
+  "src": "#21 t34.0 FRONT (desk cuts torso at v~0.5; lower half INFERRED). MEASURED (38,54,100) | Dec 7 C16: lapels traced as inked polys + dashed light-blue stitch 0.024 W inside the outer edge (dash .021 / gap .014 / w .007 W, col (150,180,228)) from t34 at 3x",
   "base": [
    38,
    54,
@@ -600,42 +600,90 @@
     "ink": false
    },
    {
-    "line": [
+    "poly": [
      [
-      0.3,
+      0.265,
       0.0
      ],
      [
-      0.47,
-      0.52
+      0.385,
+      0.0
+     ],
+     [
+      0.497,
+      0.49
+     ],
+     [
+      0.465,
+      0.535
      ]
     ],
-    "w": 0.012,
-    "col": [
-     20,
-     28,
-     60
+    "fill": [
+     44,
+     64,
+     118
     ],
-    "ink": false
+    "ink": 4,
+    "stitch": {
+     "edge": [
+      3,
+      0
+     ],
+     "inset": 0.024,
+     "dash": [
+      0.021,
+      0.014
+     ],
+     "w": 0.007,
+     "col": [
+      150,
+      180,
+      228
+     ]
+    }
    },
    {
-    "line": [
+    "poly": [
      [
-      0.7,
+      0.735,
       0.0
      ],
      [
-      0.53,
-      0.52
+      0.615,
+      0.0
+     ],
+     [
+      0.503,
+      0.49
+     ],
+     [
+      0.535,
+      0.535
      ]
     ],
-    "w": 0.012,
-    "col": [
-     20,
-     28,
-     60
+    "fill": [
+     44,
+     64,
+     118
     ],
-    "ink": false
+    "ink": 4,
+    "stitch": {
+     "edge": [
+      3,
+      0
+     ],
+     "inset": 0.024,
+     "dash": [
+      0.021,
+      0.014
+     ],
+     "w": 0.007,
+     "col": [
+      150,
+      180,
+      228
+     ]
+    }
    },
    {
     "dot": [

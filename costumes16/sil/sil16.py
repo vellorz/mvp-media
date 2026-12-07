@@ -8,7 +8,7 @@ Numbers (C16_SILHOUETTE.md, by eye on 1080 frames, +-0.1 HW): widths are ratios 
 (arm pivots, collar, head seat) is exactly the capsule's; only the outline below the chest changes. Hem rows place the floor at the
 cast foot row (_my(1056) ~ 1006): legs visible below the hem match Rick's (tunic ~0.8 HH, robe_ankle ~0.45 HH, robe_floor/dress feet only).
 """
-import math, numpy as np
+import math, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 # class -> (hem row, [(t, half-width ratio to shoulder w0)] along the side from the shoulder (t=0) to the hem (t=1), hem corner radius
 #           as a share of the hem half-width, hem bulge rows (+ = convex), wavy hem amplitude rows)
@@ -160,6 +160,26 @@ def _dress_body(cast, orig_body):
         if im.size[0] != 800: return im                              # only the front card geometry (turned cards keep the outline only)
         big = im.resize((W, H), Image.LANCZOS); d = ImageDraw.Draw(big)
         line = [(400 - x, y) for x, y in arc] + [(400 + x, y) for x, y in reversed(arc)]   # left corner down, flat bottom, right corner up
+        view = c.get('_view16')
+        if view in ('qL', 'qR'):
+            # Dec 7 (Rick #10 t43, 3/4): the rounded bodice bottom is not drawn at all on a 3/4 card; only the straight waist band
+            # (an outfit detail, remapped by view16) and the skirt seam show.
+            return im
+        if view in ('sL', 'sR'):
+            # slight turn: the arc follows view16's centre-line map and its far half fades out (no Rick slight-view dress frame;
+            # INFERRED from the 3/4 grammar: far details compress, then vanish)
+            import sys as _s; _s.path.insert(0, '/home/user/mm/costumes16/views'); import view16 as V
+            cc = V.CENTRE[view]; hw = max(abs(x - 400) for x, y in line) or 1; far_left = cc < 0.5
+            pts = []
+            for x, y in line:
+                u = (x - 400 + hw) / (2 * hw); un = V._umap(u, cc)
+                far = (u < 0.5) if far_left else (u > 0.5)
+                pts.append((400 + (2 * un - 1) * hw * 1.04, y, far and y < ybot - 3))   # far corner dropped, flat bottom kept
+            seg = [(x, y) for x, y, gone in pts if not gone]
+            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).line([(x * S, y * S) for x, y in seg], fill=cast.K, width=int(cast.BOUT * S * 0.75), joint='curve')
+            m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon([(x * S, y * S) for x, y in cast._sil(kind)[0]], fill=255)   # stays inside the (view-patched) outline
+            lay.putalpha(ImageChops.multiply(lay.getchannel('A'), m)); big.alpha_composite(lay)
+            return big.resize(im.size, Image.LANCZOS)
         d.line([(x * S, y * S) for x, y in line], fill=cast.K, width=int(cast.BOUT * S * 0.75), joint='curve')
         return big.resize(im.size, Image.LANCZOS)
     return body
@@ -188,11 +208,16 @@ def _vmap_outfits(cast):
     except ImportError: return
     if getattr(X, '_sil16_vmap', False): return
     orig = X.rick_outfit
+    try:
+        sys.path.insert(0, '/home/user/mm/costumes16/outfits'); import stitch16 as _ST   # dashed stitching ('stitch' on a poly), Dec 7
+    except ImportError:
+        _ST = None
     def rick_outfit(c):
         of = orig(c)
         cls = CLASSES.get(c.get('sil', '')) if of else None
-        if not cls or 'vmap' not in cls or of.get('_vmapped'): return of
-        o = _vmap_pts(of, cls['vmap']); o['_vmapped'] = True; return o
+        if cls and 'vmap' in cls and not of.get('_vmapped'):
+            of = _vmap_pts(of, cls['vmap']); of['_vmapped'] = True
+        return _ST.expand(of) if (_ST and of) else of
     X.rick_outfit = rick_outfit; X._sil16_vmap = True
 
 def apply(cast):

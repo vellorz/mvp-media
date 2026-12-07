@@ -124,6 +124,18 @@ def paint(cast, im, gm, c, of, fin):
     def pat(a, poly):
         if a.get('pattern') in NEW16: lay.alpha_composite(pattern16((W, H), poly, a, M, Wt, coat)); return
         col = tuple(FB.shade(a.get('on', coat), -9)) + (255,)
+        if a.get('_view'):   # Dec 7: G76 patterns (check/plaid, rib, dots, twill, knit) follow the 3/4 centre-line map like pinstripe/floral:
+            # columns resampled through view16's piecewise u-map (near panel stretched, far panel compressed), rows unchanged
+            sys.path.insert(0, '/home/user/mm/costumes16/views'); import view16 as V
+            c_, u0 = a['_view']; X0 = M((0, 0))[0]; X1 = M((1, 0))[0]; wd = max(1, X1 - X0)
+            flat = FB.pattern_layer((W, H), [(0, 0), (W, 0), (W, H), (0, H)], col, a, Wt)
+            uo = (np.arange(W) - X0) / wd
+            ui = np.where(uo <= c_, uo * u0 / c_, u0 + (uo - c_) * (1 - u0) / (1 - c_))
+            src = np.clip(np.round(X0 + ui * wd).astype(int), 0, W - 1)
+            A = np.asarray(flat)[:, src].copy()
+            m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(poly, fill=255)
+            A[..., 3] = (A[..., 3].astype(int) * np.asarray(m) // 255).astype(np.uint8)
+            lay.alpha_composite(Image.fromarray(A)); return
         lay.alpha_composite(FB.pattern_layer((W, H), poly, col, a, Wt))
 
     def draw_details(dets):   # replica of cast.body's detail loop
@@ -193,7 +205,7 @@ def _remap_finish(of, out, view, V):
         for key in ('fold',):
             if key in a: a[key] = [[V._umap(p[0], c, u0), p[1]] for p in a[key]]
         if isinstance(a.get('region'), list): a['region'] = [[V._umap(p[0], c, u0), p[1]] for p in a['region']]
-        if a.get('pattern') in NEW16: a['_view'] = [c, u0]
+        if a.get('pattern'): a['_view'] = [c, u0]   # Dec 7: every pattern kind follows the 3/4 map (was NEW16 only)
         if 'over' in a:
             a['over'] = idx.get(a['over'], -1)
             if a['over'] < 0: a.pop('over')

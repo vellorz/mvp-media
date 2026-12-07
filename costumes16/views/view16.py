@@ -116,6 +116,7 @@ def q_top(cast, name, view):
     RO = X.RICKOF if X.RICKOF is not None else {}
     orig_sil, new_sil = _sil_patch(cast, view)
     side_saved = c.get('shade16_side', None)
+    c['_view16'] = view                               # Dec 7: lets card add-ons (sil16 dress_long bodice ink) follow the view
     try:
         if view in ('qR', 'sR'): c['shade16_side'] = 'R'     # back band (viewer-left) and core shadow agree
         if rk and RO.get(rk) is not None:
@@ -179,6 +180,7 @@ def q_top(cast, name, view):
     finally:
         cast._sil = orig_sil
         for k_, v_ in saved.items(): RO[k_] = v_
+        c.pop('_view16', None)
         if side_saved is None: c.pop('shade16_side', None)
         else: c['shade16_side'] = side_saved
     return _band(top, view)

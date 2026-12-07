@@ -9,6 +9,13 @@ if not os.path.exists(D+'/001.png'):
     src=glob.glob(f'/root/gap/rick/{v}_*.mp4')[0]
     subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(t),'-i',src,'-t',str(du),'-vf','scale=540:960',D+'/%03d.png'],check=True)
 fs=sorted(glob.glob(D+'/*.png'))
+# G67b: keep only the longest cut-free run (hard cuts and dissolves made fake squash/bob in the first batch)
+_sm=[np.asarray(Image.open(f).convert('L').resize((54,96)),dtype=np.float32) for f in fs]
+_dd=np.array([np.abs(_sm[i]-_sm[i-1]).mean() for i in range(1,len(_sm))]) if len(_sm)>1 else np.array([])
+_med=np.median(_dd) if len(_dd) else 0; _cut=[i+1 for i,v in enumerate(_dd) if v>max(12.0,5*_med)]
+_b=[0]+_cut+[len(fs)]; _seg=max(zip(_b[:-1],_b[1:]),key=lambda ab:ab[1]-ab[0])
+if not os.environ.get('NOCUT'): fs=fs[_seg[0]:_seg[1]]
+CUTS=len(_cut)
 def find(f,near=None):
     a=np.asarray(Image.open(f).convert('RGB')).astype(int); r,g,b=a[...,0],a[...,1],a[...,2]
     mx=np.maximum(np.maximum(r,g),b); mn=np.minimum(np.minimum(r,g),b)
@@ -54,8 +61,16 @@ for i,f in enumerate(fs):
                 s=score(T,xx,yy)
                 if s>best[0]: best=(s,xx,yy,sx,sy)
     s,cx,cy,psx,psy=best; out.append(dict(f=i,x=cx,y=cy,sx=psx,sy=psy,s=round(s,3))); R=int(max(10,W*0.18))
-json.dump(dict(box=[x0,y0,W,H],circ=circ,track=out),open(D+TAG+'_hs.json','w'))
-good=[o for o in out if o['s']>0.35]
+# longest run of confident frames: a run ends after 2 consecutive frames below 0.48 (dissolve, occlusion, lost track)
+_runs=[]; _st=0; _bad=0
+for _i,_o in enumerate(out):
+    if _o['s']<0.48: _bad+=1
+    else: _bad=0
+    if _bad==2: _runs.append((_st,_i-1)); _st=_i+1; _bad=0
+_runs.append((_st,len(out))); _r=max(_runs,key=lambda ab:ab[1]-ab[0])
+good=out[_r[0]:_r[1]]
+json.dump(dict(box=[x0,y0,W,H],circ=circ,track=out,run=list(_r)),open(D+TAG+'_hs.json','w'))
+if len(good)<12: print(f'{lab}: too short ({len(good)} confident frames)'); sys.exit()
 y=np.array([o['y'] for o in good]); sc=np.array([math.sqrt(o['sx']*o['sy']) for o in good]); q=np.array([o['sx']/o['sy'] for o in good])
 HWp=W*np.median(sc)
 # detrend: remove a 9-frame moving average (camera moves/zoom), keep the step-scale wiggle
@@ -68,4 +83,4 @@ sk=float(((yd-yd.mean())**3).mean()/(yd.std()**3+1e-9))
 # dominant period of the bob by autocorrelation (3..20 f)
 ac=[np.corrcoef(yd[:-L],yd[L:])[0,1] if len(yd)>L+5 else -1 for L in range(3,21)]
 P=3+int(np.argmax(ac)) if ac else 0
-print(f'{lab}: frames {len(out)} good {len(good)} headW {HWp:.0f}px circ {circ:.2f} | bob p2p {np.ptp(yd)/HWp:.3f} HW (std {yd.std()/HWp:.3f}) period {P} f (ac {max(ac):.2f}) | squash q min {qd.min():.3f} max {qd.max():.3f} std {qd.std():.3f} | skew {sk:+.2f}')
+print(f'{lab}: cuts {CUTS} frames {len(out)} good {len(good)} headW {HWp:.0f}px circ {circ:.2f} | bob p2p {np.ptp(yd)/HWp:.3f} HW (std {yd.std()/HWp:.3f}) period {P} f (ac {max(ac):.2f}) | squash q min {qd.min():.3f} max {qd.max():.3f} std {qd.std():.3f} | skew {sk:+.2f}')

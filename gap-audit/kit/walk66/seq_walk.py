@@ -45,12 +45,24 @@ def hem_key(o):   # G68: subdivide the torso card and add a 'hem' shape key: the
         w=max(0.0,((zt+zb)/2-v.co.z)/((zt-zb)/2)); k.data[i].co.x=v.co.x-HWm*(w**1.6)
     return k
 HEMK=[hem_key(o) for o in (qR,top)]
+def feat_key(o):   # G68 face: features slide down inside a fixed outline (radial mesh warp; rim stays put)
+    me=o.data; bm=bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.subdivide_edges(bm,edges=bm.edges[:],cuts=16,use_grid_fill=True); bm.to_mesh(me); bm.free()
+    xs=[v.co.x for v in me.vertices]; R=(max(xs)-min(xs))/2*0.92; zc=(-o.location.z+0.2535*L.HS)   # disc centre in card-local z
+    o.shape_key_add(name='Basis'); k=o.shape_key_add(name='featdown'); k.slider_min=-1.5
+    for i,v in enumerate(me.vertices):
+        r=((v.co.x)**2+(v.co.z-zc)**2)**0.5/R; w=max(0.0,1-r*r)**1.5
+        k.data[i].co.z=v.co.z-0.03*HWm*w
+    return k
+FEATK=[feat_key(o) for o in ch['F'].values()]
 for p in P:
     f=p['f']
     L.kloc(root,f,(p['root'][0],p['root'][1],0))
     L.kloc(wh,f,(p['hip'][0]*HWm,0,(p['hip'][1]-1.45)*HWm)); L.krot(ln,f,(0,math.radians(p['lean']),0))
     for i,o in enumerate(legs): hide(o,f,i!=f)
     hide(top,f,p['top']!='F'); hide(qR,f,p['top']!='qR')
+    if 'head' in p and 'feat' in p['head']:
+        for k in FEATK: k.value=p['head']['feat']; k.keyframe_insert('value',frame=f)
     if 'body' in p:
         for k in HEMK: k.value=p['body']['hem']; k.keyframe_insert('value',frame=f)
     if 'head' in p:   # G67 head physics on the head pivot (pivot sits at the neck, so squash keeps the chin on the body)
@@ -66,11 +78,13 @@ if HATON:   # G67 hat follow-through probe: the hat rides the head pivot but tra
     hat=L.plane('S0_hat',(0,0,0),HWH,HWH*0.5,L.card_mat('hatm','/root/g61/seq/out/hat.png',emit=L.HEAD_EMIT,base=L.HEAD_BASE,tint=False),coll=C); hat.parent=HP
     def hz(i): p=P[max(0,min(N-1,i))]; return p['hip'][1]+p.get('head',{}).get('dz',0)
     def ht(i): p=P[max(0,min(N-1,i))]; return p.get('head',{}).get('tilt',0)
-    KH=float(__import__('os').environ.get('HATK','0.7')); LAG=2
+    import sys as _s; _s.path.insert(0,'/root/g61/seq'); import secondary as SEC
+    HZ=[hz(i) for i in range(N)]; HT=[ht(i) for i in range(N)]
+    DZ,DA=SEC.follow_drag(HZ,parent_ang=HT,gz=1.0,ga=1.0,omega=1.2,zeta=0.8)   # G69: hat chases the head (Rick #07: hat lowest on the face at the head's top)
     for p in P:
-        f=p['f']; dz=KH*(hz(f-LAG)-hz(f)); dt=0.8*(ht(f-LAG)-ht(f))
-        hat.location=(0,-0.025,ZH+dz*HWm); hat.keyframe_insert('location',frame=f)
-        hat.rotation_euler=(hat.rotation_euler.x,math.radians(dt),hat.rotation_euler.z); hat.keyframe_insert('rotation_euler',frame=f)
+        f=p['f']
+        hat.location=(0,-0.025,ZH+DZ[f]*HWm); hat.keyframe_insert('location',frame=f)
+        hat.rotation_euler=(hat.rotation_euler.x,math.radians(DA[f]),hat.rotation_euler.z); hat.keyframe_insert('rotation_euler',frame=f)
 for o in (root,wh,ln,cam,tg): L._const(o) if o in (wh,ln) else None
 # arms + ball need evaluated shoulder positions
 for p in P:

@@ -8,7 +8,7 @@ HIP0=1.45; ROWS=400.0; HIPROW=425; W,H=800,1050; SS=2
 K=(50,28,42,255); LEGC=(78,68,80,255); LW=26; LWI=13
 STYLES={
  # P frames/step, S stride HW, kick/reach/knee lift as fraction of leg, A bob HW (high at contact), lean deg, arm swing HW
- 'brisk': dict(P=10.7, S=1.25, kick=0.60, reach=0.40, passz=0.32, A=0.09, lean=15, arm=0.16, top='qR', hsq=0.075, htilt=5.0, hlag=0.03, tbody=4.0, hem=0.08, armbent=1),   # head: Rick #07 21.4 s fold (G67)
+ 'brisk': dict(P=10.7, S=1.25, kick=0.60, reach=0.40, passz=0.32, A=0.09, lean=15, arm=0.16, top='qR', hsq=0.075, htilt=5.0, hlag=0.03, tbody=4.0, hem=0.08, armbent=1, feat=1.0),   # head: Rick #07 21.4 s fold (G67)
  'walk':  dict(P=13, S=1.00, kick=0.40, reach=0.25, passz=0.22, A=0.11, lean=5,  arm=0.22, top='qR'),   # inferred between brisk and stroll
  # traced (low confidence, legs dark) from Rick #19 10.6 s policeman: quick SHORT steps ~5-6 f, feet low, head bob ~0.06 HW, upright, arms hang
  'stroll':dict(P=6, S=0.45, kick=0.14, reach=0.07, passz=0.10, A=0.05, lean=0,  arm=0.05, top='qR'),
@@ -46,7 +46,7 @@ def plan_walk(st,N):
         # G67 head physics (Rick #07 fold, period-normalised): squash in phase with the drop (leads the bottom by 0.04),
         # stretch at the top, forward tilt lagging the drop by 0.12 of a step, a little extra drop (neck give) lagging 0.1
         sq=-math.cos(2*math.pi*(u-0.05)); tl=-math.cos(2*math.pi*(u-0.18)); dl=-math.cos(2*math.pi*(u-0.10))
-        hq=st.get('hsq',0.0); head=dict(sx=1+0.92*hq*sq, sy=1-hq*sq, tilt=st.get('htilt',0.0)*tl, dz=-st.get('hlag',0.0)*dl)
+        hq=st.get('hsq',0.0); head=dict(feat=st.get('feat',0.0)*(-math.cos(2*math.pi*(u-0.04))), sx=1+0.92*hq*sq, sy=1-hq*sq, tilt=st.get('htilt',0.0)*tl, dz=-st.get('hlag',0.0)*dl)
         # G68 body: torso pitch ±tb deg (back at the top, forward at the low, 1 f ahead of the head), hem/coat sway
         # (Rick #07 coat panel: ±5 deg / 0.16 HW behind, furthest back ~0-1 f after the head's low)
         tb=st.get('tbody',0.0)*(-math.cos(2*math.pi*(u-0.08))); hem=st.get('hem',0.0)*(-math.cos(2*math.pi*(u-0.55)))

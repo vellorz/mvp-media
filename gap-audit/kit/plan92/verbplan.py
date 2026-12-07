@@ -27,8 +27,8 @@ T = {
  'shed':    (0, 0, 0, 'phrase_end', 'continuous prop/FX stream (bills, sparks) running from the cut through the phrase; no throw key (G100 O9/O11)'),
  'reveal':  (-1, 6, 0, 'hold', 'camera trucks/pans so the named object enters frame ~1 f before its noun; bodies still (G100 O11)'),
  'strike':  (6, 2, 0, 'overshoot5', 'G144 OOS (n=5): contact = VERB onset +0..+9 f (median +7, = G64 ~0.25 s); the object noun only carries the RESULT event (tree flies, sparks) 0 f. Anchor = the VERB. The G141 object-noun rule FAILED (0/5)'),
- 'list_sign': (1, 0, 0, 'hold', 'spoken list over a sign/board: the board pops each item 0..+2 f, actor still, no point (G141 #16)'),
- 'count_gesture': (0, 3, 1, 'phrase_end', 'counted gesture (one strange rule): lands on the HEAD noun, not the number (G141 #02)'),
+ 'list_sign': (1, 0, 0, 'hold', 'spoken list over a sign/board: the board pops each item 0..+2 f, actor still, no point (G141 #16). G145: a quantity phrase over a board can instead light items CONTINUOUSLY through the phrase (#09 36.0), not per word; n=2, INFERRED'),
+ 'count_gesture': (-2, 3, 1, 'phrase_end', 'G145 OOS: Rick gestures a spoken number only ~1 in 6 (default = NO body move: camera push/dolly to the counted things or a sign reveal ON the noun 0 f). When he does (#06 two fingers) it lands -1..-2 f before the NUMBER word and holds through the phrase; G141 head-noun anchor NOT VALIDATED (1 for, 1 against)'),
  'reveal_pronoun': (2, 0, 0, 'hold', 'camera pans to the person, then a costume/face swap +2 f after the pronoun (G135 #13)'),
  'offer':   (1, 3, 0, 'phrase_end', 'present/open-to-show on the stressed adjective of the object phrase; receiver face +3..+5 f after the noun (G93 O4, G91 #19)'),
 }

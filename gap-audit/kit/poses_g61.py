@@ -3,7 +3,7 @@
 import sys; sys.path.insert(0,'/root/cc/src')
 import cast as CA
 from PIL import Image, ImageDraw
-POSE_D={'crouch':170,'lunge':110,'sneak':120,'wide':20,'kneel':230,'squat':260}
+POSE_D={'crouch':170,'lunge':110,'sneak':120,'wide':20,'kneel':230,'squat':260,'sit':300,'sitside':300}
 def pose_legs(name,pose,side=1):
     c=CA.C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=CA._sil(kind)
     legc=CA.dk(tuple(c.get('legs',(40,36,40))),0.8); LW=32; SS=CA.SS; s_=lambda v:int(v*SS)
@@ -28,8 +28,16 @@ def pose_legs(name,pose,side=1):
         leg(400-side*40,(400-side*80,y1+230),(400-side*150,FY),col=far); leg(400+side*40,(400+side*170,y1+90),(400+side*180,FY-120),lift_toe=0)
     elif pose=='wide':   # planted wide stance for a bend / heavy lift (Rick #25 27.0 picks it up, 57.0 hammer)
         leg(380,(310,y1+250),(250,FY),col=far); leg(420,(490,y1+250),(550,FY))
-    elif pose=='kneel':  # back knee on the floor, front foot planted
-        leg(400-side*40,(400-side*60,1056-20),(400-side*230,1040),col=far); leg(400+side*40,(400+side*190,y1+80),(400+side*200,FY))
+    elif pose=='kneel':  # back knee on the floor (two strokes: thigh down, shin back along the floor), front knee up, foot planted
+        kn=(400-side*30,FY-10); ft=(400-side*210,FY-6)
+        leg(400-side*40,(400-side*70,(y1-120+kn[1])/2),kn,col=far)
+        P=CA._LP([kn,ft]); d.line(CA._S(P),fill=K,width=s_(LW)); d.line(CA._S(P),fill=far,width=s_(LW-12))
+        fx,fy=P[-1]; d.ellipse([s_(fx-34),s_(fy-14),s_(fx+30),s_(fy+18)],fill=K)
+        leg(400+side*40,(400+side*190,y1+40),(400+side*200,FY))
+    elif pose=='sit':    # seated, front: short thighs toward the lens, shins hang from the seat edge (Rick #13 36-39 couch)
+        leg(370,(330,y1+40),(330,FY),col=far); leg(430,(470,y1+40),(470,FY))
+    elif pose=='sitside': # seated in profile: thigh forward, shin down
+        leg(400-side*20,(400+side*150,y1-60),(400+side*190,FY),col=far); leg(400+side*20,(400+side*200,y1-50),(400+side*240,FY))
     return im.resize((800,CA.H1),Image.LANCZOS)
 if __name__=='__main__':
     for n in sys.argv[1:]:

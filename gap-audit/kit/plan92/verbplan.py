@@ -35,6 +35,7 @@ T = {
 STOP = set('a an the he she it they them his her its their we you i to of in on at for and but so then now under with into onto from by as is was are were be been has had have just even also there here that this one'.split())
 def join_after_turn(words, turn_t):
     """G141: after a sentence-initial So/Then/But the join is fully in on the first CONTENT word of the clause (not the turn word).
+    G143 OOS: 1/16 within +-3 f -> NOT VALIDATED; use turn_join() instead.
     Returns (t, word). NOTE G141: #02 'Then, he gives them one' landed on 'one', not the verb 'gives' -> treat as guidance."""
     for t, w in words:
         if t > turn_t + 0.01 and w.lower().strip('.,?!"') not in STOP: return t, w

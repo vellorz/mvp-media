@@ -23,6 +23,17 @@ def apply(cast, force=False):
         c = cast.C[name]; of = X.rick_outfit(c); rc = X.rick_char(c)
         top = [(p, 'poly') for p in ((of or {}).get('top') or [])] + [(p, 'pts') for p in ((rc or {}).get('top') or [])]
         if not top or c.get('hatcard'): return orig(name, fk)
+        # C16 full-cast audit (teen / glassesguy): the auto trace keeps background specks (lavender wall, near-white) as 'top'
+        # pieces. On a hatless head every 'top' piece is hair, and hair is never bluish (B > G) or near-white: drop those.
+        junk = [] if not _is_hair(c, (0, 0, 0)) or any(c.get(k) for k in ('hat3d', 'hat', 'hats')) else \
+            [p for p, k in top if isinstance(p.get('fill'), list) and (p['fill'][2] > p['fill'][1] + 8 or min(p['fill'][:3]) > 200)]
+        if junk:
+            lists = [L for L in ((of or {}).get('top'), (rc or {}).get('top')) if L]
+            saved_l = [(L, list(L)) for L in lists]
+            for L in lists: L[:] = [p for p in L if not any(p is j for j in junk)]
+            try: return head(name, fk)
+            finally:
+                for L, S in saved_l: L[:] = S
         ex = c['faces'][fk][3] if fk in c['faces'] and len(c['faces'][fk]) > 3 else ''
         TD = X.turn_dx(c, ex)
         if not TD: return orig(name, fk)

@@ -117,11 +117,12 @@ def draw_glasses(size, E, spec, HW, TD, PT, tilt=0, egg_half=None):
     if xr - xl < 0.27 * HW:   # a wink / squint trace reads the eyes too close: keep Rick's lens spacing (centres +-0.13..0.165 HW)
         xm = (xl + xr) / 2; xl, xr = xm - 0.135 * HW, xm + 0.135 * HW
     gap = xr - xl
-    if gap < w + 0.02 * HW: w = max(0.16 * HW, gap - 0.02 * HW)   # narrow-set eyes: lenses shrink, never overlap
+    minb = 0.02 * HW if spec['type'] == 'cat' else 0.055 * HW   # v2 (owner 21:48Z archivist): Rick's rect/round bridge is a visible bar ~0.05-0.06 HW
+    if gap < w + minb: w = max(0.16 * HW, gap - minb)   # narrow-set eyes: lenses shrink, never overlap, bridge always shows
     if spec['type'] == 'round': h = w
     C = []
     for (x, y, eh), side in (((xl, yl, hl), -1), ((xr, yr, hr), 1)):
-        cx = (x + TD) * SS; cy = (y - 0.02 * HW + PT) * SS
+        cx = (x + TD) * SS; cy = (y + 0.015 * HW + PT) * SS   # v2: lid line in the lens' upper third (Rick), brows clear above the frame
         C.append((cx, cy))
         P = _lens_poly(spec['type'], cx, cy, w * SS, h * SS, side)
         if spec['type'] == 'sun':
@@ -143,7 +144,7 @@ def draw_glasses(size, E, spec, HW, TD, PT, tilt=0, egg_half=None):
     if br[0] > bl[0]: d.line([bl, br], fill=col + (255,), width=max(2, int(s * T['bs'])))
     # temple arm on a turned face: from the FAR lens' outer edge back to the head outline, rising ~12 deg (Rick #13 49.5)
     if abs(TD) >= 0.075 * HW and egg_half:   # from the L2/R2 turn on (TD 81 px); slight turns (L1/R1, base turn) show no arm, as Rick's fronts
-        far = 1 if TD < 0 else -1   # face slid left -> far side is the right
+        far = 1 if TD > 0 else -1   # v2 (Rick #13 49.5 re-check): the arm runs from the lens on the side the face slid TOWARD, a short bar to that edge (the ear side), not across the head
         cx, cy = C[1] if far > 0 else C[0]
         x0 = cx + far * w * SS / 2; edge = (512 + far * egg_half * 0.97) * SS
         if (edge - x0) * far > 0.04 * HW * SS:
@@ -171,7 +172,16 @@ def apply(cast, force=False):
         ex = c['faces'][fk][3] if len(c['faces'][fk]) > 3 else ''
         TD = X.turn_dx(c, ex); PT, PB = X.pads(c); tilt = X.head_tilt(c, ex)
         if im.size[1] == 1024: PT = 0
-        E = eye_frame(cast, c, fk)
+        # v2 (owner 21:48Z pins on whistle faces): the frame is fixed to the HEAD, not the expression. Rick's glasses keep one place on
+        # the face; the eyes move inside the lenses. Use the character's neutral eye frame for this turn (deadpan, same view).
+        nb = 'deadpan' + ('@' + fk.split('@')[1] if '@' in fk else '')
+        EN = eye_frame(cast, c, nb if cast.TRACES.get('deadpan') is not None else fk)
+        EX = eye_frame(cast, c, fk)
+        # spacing + level from the neutral face; the pair as a whole follows where this expression's eyes sit (mean x, mean y),
+        # clamped to 0.06 HW from neutral so a lop-sided trace (whistle squint) can't drag the frame off the face
+        HW_ = cast.RHW; mxn = (EN[0][0] + EN[1][0]) / 2; myn = (EN[0][1] + EN[1][1]) / 2
+        dx_ = max(-0.06 * HW_, min(0.06 * HW_, (EX[0][0] + EX[1][0]) / 2 - mxn)); dy_ = max(-0.04 * HW_, min(0.06 * HW_, (EX[0][1] + EX[1][1]) / 2 - myn))
+        E = [(EN[0][0] + dx_, myn + dy_, EN[0][2]), (EN[1][0] + dx_, myn + dy_, EN[1][2])]
         im = im.copy(); im.alpha_composite(draw_glasses(im.size, E, spec, cast.RHW, TD, PT, tilt, egg_half=cast.RHW / 2))
         return im
     cast.head = head; cast._GLASSES16 = True; cast._head_pre_glasses16 = orig

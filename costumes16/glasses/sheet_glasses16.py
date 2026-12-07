@@ -1,7 +1,7 @@
 """C16 glasses sheet: rows = characters (Rick crop | ours before x N faces | ours after x N faces)."""
 import sys, os
-sys.path[:0]=['/root/cc/src','/home/user/mm/costumes16/glasses']; os.chdir('/root/cc/src')
-import cast, glasses16
+sys.path[:0]=['/root/cc/src','/home/user/mm/costumes16/glasses','/home/user/mm/costumes16/hair']; os.chdir('/root/cc/src')
+import cast, glasses16, hair16
 from PIL import Image, ImageDraw, ImageFont
 RK='/home/user/c16/gl/rk/'
 FK=sys.argv[2].split(',') if len(sys.argv)>2 else ['deadpan@F','angry@F','surprise@F','whistle@F','side_eye@F','deadpan@R2']
@@ -17,12 +17,12 @@ def card(n,fk):
     return bg.convert('RGB').resize((S_,int(S_*im.height/im.width))),fk
 f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',15); f2=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',11)
 before={(n,fk):card(n,fk) for n,_,_ in ROWS for fk in FK}
-os.environ['GLASSES16']='1'; glasses16.apply(cast)
+os.environ['GLASSES16']='1'; os.environ['HAIR16']='1'; glasses16.apply(cast); hair16.apply(cast)
 after={(n,fk):card(n,fk) for n,_,_ in ROWS for fk in FK}
 RH=S_*1.1+40
 W=200+S_*len(FK)+20
 S=Image.new('RGB',(W,int(len(ROWS)*2*RH)+40),'white'); d=ImageDraw.Draw(S); y=6
-d.text((6,y),'C16 glasses: Rick | ours BEFORE (fixed rings) | ours AFTER (GLASSES16: lens on each eye, slide + temple arm on 3/4)',fill='black',font=f); y+=26
+d.text((6,y),'C16 glasses: Rick | ours BEFORE (fixed rings) | ours AFTER v2 (glasses fixed to the head, lid in the upper third, bridge always shows, arm on the ear side; HAIR16 keeps hair on the skull at 3/4)',fill='black',font=f); y+=26
 for n,rk,lab in ROWS:
     r=Image.open(RK+rk).convert('RGB'); r=r.resize((190,190)); S.paste(r,(4,y+20)); d.text((4,y+212),lab,fill='black',font=f2)
     for k,(tag,D) in enumerate((('BEFORE',before),('AFTER',after))):

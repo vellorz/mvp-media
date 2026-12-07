@@ -70,7 +70,7 @@ def police(name='police', D=0.40):
     gold star on the crown front. Satin navy (soft sheen)."""
     rb,rt,h,sy=0.52*D,0.62*D,0.44*D,0.80
     prof=[(0,h),(rt*0.85,h+0.005*D),(rt,h-0.02*D),(rt*0.98,h-0.06*D),(rb*1.02,0.16*D),(rb,0.10*D),(rb,0.0),(rb*0.96,0.0)]
-    F=M(name+'_navy',NAVY,rough=0.42,spec=0.5,coat=0.15); B=M(name+'_band',BLACK,rough=0.35,spec=0.6)
+    F=M(name+'_navy',(4,22,100),rough=0.42,spec=0.5,coat=0.15); B=M(name+'_band',BLACK,rough=0.35,spec=0.6)
     ob=lathe(name,prof,[F,B],matidx=lambda i:1 if i>=5 else 0,sy=sy)
     P=M(name+'_peak',(14,13,18),rough=0.5,spec=0.3,coat=0.0)
     peak(name+'_peak',rb*0.97,rb*1.30,46,0.015*D,0.09*D,0.025*D,P,sy=sy,parent=ob)
@@ -82,7 +82,7 @@ def conductor(name='conductor', D=0.40):
     big glossy black peak. Crown softer/puffier than police (top 1.18 D)."""
     rb,rt,h,sy=0.52*D,0.68*D,0.40*D,0.82
     prof=[(0,h),(rt*0.8,h+0.01*D),(rt,h-0.04*D),(rt*0.94,h-0.10*D),(rb*1.03,0.20*D),(rb,0.14*D),(rb,0.0),(rb*0.96,0.0)]
-    F=M(name+'_navy',(34,62,140),rough=0.45,spec=0.5,coat=0.1); B=M(name+'_band',BLACK,rough=0.3,spec=0.6)
+    F=M(name+'_navy',(12,46,110),rough=0.45,spec=0.5,coat=0.1); B=M(name+'_band',BLACK,rough=0.3,spec=0.6)
     zf=lambda x,y,z: z-(-y/(rt*sy))*0.06*D*max(0,(z-0.2*D)/(h-0.2*D)) if z>0.2*D else z   # crown droops toward the front
     ob=lathe(name,prof,[F,B],matidx=lambda i:1 if i>=5 else 0,sy=sy,zfun=zf)
     G=M(name+'_gold',(232,186,60),rough=0.3,metal=0.5)
@@ -98,7 +98,7 @@ def kepi(name='kepi', D=0.40):
     gold crossed-cannon X on the front, small black peak tilted down, black band line at the bottom."""
     rb,h,sy=0.55*D,0.56*D,0.82
     prof=[(0,h),(rb*0.92,h),(rb*1.0,h-0.04*D),(rb*1.02,h-0.10*D),(rb*1.0,0.06*D),(rb,0.0),(rb*0.96,0.0)]
-    F=M(name+'_navy',(28,52,132),rough=0.4,spec=0.55,coat=0.2); B=M(name+'_band',(24,26,48),rough=0.4)
+    F=M(name+'_navy',(6,26,94),rough=0.4,spec=0.55,coat=0.2); B=M(name+'_band',(24,26,48),rough=0.4)
     zf=lambda x,y,z: z+(y/(rb*sy))*0.05*D*(z/h) if z>0.02*D else z      # top slopes down to the front (-Y)
     ob=lathe(name,prof,[F,B],matidx=lambda i:1 if i>=4 else 0,sy=sy,zfun=zf)
     P=M(name+'_peak',(14,13,18),rough=0.5,spec=0.3,coat=0.0)

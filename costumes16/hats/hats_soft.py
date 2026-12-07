@@ -7,7 +7,7 @@ import bpy, bmesh, math
 from mathutils import Vector
 from hat3d_base import _mat, _lathe
 
-SEAT = dict(beanie=0.32, toque=0.30, nightcap=0.32, crown=0.22, kettle=0.30, bicorne=0.34, tricorn=0.22, newsboy=0.28, flatcap=0.28, bandana=0.30)
+SEAT = dict(beanie=0.32, toque=0.30, nightcap=0.32, crown=0.22, kettle=0.30, bicorne=0.34, tricorn=0.26, newsboy=0.28, flatcap=0.28, bandana=0.30)
 
 def lin(c): return tuple((v / 255.0) ** 2.2 for v in c)
 def M(name, c, rough=0.5, spec=0.4, metal=0.0, coat=0.0): return _mat(name, lin(c), rough, metal, spec, coat)
@@ -214,29 +214,52 @@ def bicorne(name='bicorne', D=0.40):
     return root
 
 def tricorn(name='tricorn', D=0.40):
-    """Rick #15 13.3 s pirate tricorn: low black crown, wide brim cocked up on three sides so the front shows a wide shallow shape
-    (1.75 D) with up-swept tips and a front point; gold binding on the brim edge; white skull badge on the front."""
-    felt = M(name + '_felt', (44, 38, 40), rough=0.55, spec=0.35); gold = M(name + '_gold', (226, 182, 70), rough=0.3, spec=0.6, metal=0.5)
-    cr = 0.42 * D
-    prof = [(0, 0.40 * D), (0.25 * D, 0.39 * D), (0.38 * D, 0.33 * D), (cr, 0.20 * D), (cr, 0.0)] + [(cr + (0.46 * D) * t, -0.01 * D * t) for t in (0.2, 0.4, 0.6, 0.8, 0.94, 1.0)] + \
-           [(cr + 0.46 * D, 0.012 * D), (cr + 0.44 * D, 0.01 * D), (cr, 0.01 * D)]
-    n = len(prof)
-    ob = _lathe(name, prof, segs=180, mats=[felt, gold], matidx=lambda i: 1 if i >= 9 and i <= 11 else 0)
-    corners = [-math.pi / 2, -math.pi / 2 + 2 * math.pi / 3, -math.pi / 2 - 2 * math.pi / 3]
-    for v in ob.data.vertices:
-        r = math.hypot(v.co.x, v.co.y)
-        if r <= cr * 1.01: continue
-        a = math.atan2(v.co.y, v.co.x); d = min(abs((a - c + math.pi) % (2 * math.pi) - math.pi) for c in corners)
-        g = min(1.0, d / math.radians(75)) ** 0.9   # 0 at a corner, 1 between corners
-        s = (r - cr) / (0.46 * D)
-        ext = 1 + 0.12 * (1 - g) * s
-        v.co.x *= ext; v.co.y *= ext
-        v.co.z += (r - cr) * (0.25 + 0.85 * g) * min(1, s * 1.6)
-    for p in ob.data.polygons: p.use_smooth = True
+    """Rick #15 13.3 s pirate tricorn (H4 rebuild, smooth shell): a low dark-grey dome crown inside a thin brim that is turned up on
+    three sides; from the front the brim reads as a wide smile (1.5 D tip to tip) sweeping up to two tips at the sides, with a low
+    front point; gold binding on the brim edge; white skull badge on the front of the crown."""
+    import bmesh as _bm
+    felt = M(name + '_felt', (58, 56, 62), rough=0.45, spec=0.45, coat=0.15); gold = M(name + '_gold', (228, 186, 64), rough=0.3, spec=0.6, metal=0.5)
+    cr = 0.40 * D; bw = 0.38 * D
+    # crown: low dome (lathe), sits inside the brim ring
+    prof = [(0, 0.50 * D), (0.20 * D, 0.49 * D), (0.34 * D, 0.43 * D), (0.43 * D, 0.30 * D), (0.46 * D, 0.14 * D), (0.46 * D, 0.0), (0.0, 0.0)]
+    root = _lathe(name, prof, segs=128, mats=[felt])
+    for v in root.data.vertices: v.co.y *= 0.82   # v3: crown is an oval dome, deeper side-to-side than front-to-back (Rick #15)
+    for p in root.data.polygons: p.use_smooth = True
+    # brim: parametric surface (angle a, radial t 0..1), corners at front (-90 deg) and the two back corners (+/-30 deg from +Y)
+    corners = [-math.pi / 2, math.pi / 2 - math.radians(60), math.pi / 2 + math.radians(60)]
+    NA, NT = 180, 10; TH = 0.018 * D
+    bm = _bm.new(); top = []; bot = []
+    def P(a, t):
+        # v2: Rick's front view = a low smile in front sweeping up to two high tips at the sides; the back is raised moderately
+        sx = abs(math.cos(a)) ** 1.6                      # 1 at the sides, 0 front/back
+        front = max(0.0, -math.sin(a))                    # 1 at the front point
+        r = cr + bw * t * (1.0 + 0.45 * sx ** 3 + 0.10 * front)   # v3: tips run out to points
+        up = (t ** 1.6) * (0.02 + 0.30 * sx ** 1.3 + 0.12 * max(0.0, math.sin(a))) * D
+        r -= 0.05 * D * sx * t * t                        # tips curl a little back in
+        return r * math.cos(a), r * math.sin(a), 0.03 * D + up - 0.02 * D * front * t
+    for i in range(NA):
+        a = 2 * math.pi * i / NA; rt = []; rb = []
+        for j in range(NT + 1):
+            x, y, z = P(a, j / NT); rt.append(bm.verts.new((x, y, z + TH / 2))); rb.append(bm.verts.new((x, y, z - TH / 2)))
+        top.append(rt); bot.append(rb)
+    for i in range(NA):
+        k = (i + 1) % NA
+        for j in range(NT):
+            bm.faces.new((top[i][j], top[k][j], top[k][j + 1], top[i][j + 1]))
+            bm.faces.new((bot[i][j + 1], bot[k][j + 1], bot[k][j], bot[i][j]))
+        bm.faces.new((top[i][NT], top[k][NT], bot[k][NT], bot[i][NT]))
+        bm.faces.new((bot[i][0], bot[k][0], top[k][0], top[i][0]))
+    brim = _obj(name + '_brim', bm, [felt], root, smooth=True)
+    # gold binding along the brim edge
+    edge = []
+    for i in range(NA + 1):
+        x, y, z = P(2 * math.pi * (i % NA) / NA, 1.0); edge.append((x, y, z))
+    _tube(name + '_bind', edge, [0.014 * D] * len(edge), gold, root, segs=10, cap=False)
+    # skull badge on the crown front
     sk = M(name + '_skull', (246, 244, 238), rough=0.5, spec=0.3); ink = M(name + '_skd', (30, 22, 28), rough=0.6, spec=0.2)
-    _sphere(name + '_sk', 0.09 * D, (0, -0.43 * D, 0.24 * D), sk, ob, scale=(1, 0.45, 0.9), sub=2)
-    for x in (-0.026, 0.026): _sphere(name + f'_ske{x}', 0.017 * D, (x * 1.2 * D, -0.475 * D, 0.25 * D), ink, ob, scale=(1, 0.5, 1), sub=1)
-    return ob
+    _sphere(name + '_sk', 0.085 * D, (0, -0.375 * D, 0.30 * D), sk, root, scale=(1, 0.45, 0.95), sub=2)
+    for x in (-0.026, 0.026): _sphere(name + f'_ske{x}', 0.018 * D, (x * D, -0.414 * D, 0.31 * D), ink, root, scale=(1, 0.5, 1), sub=1)
+    return root
 
 def newsboy(name='newsboy', D=0.40):
     """Rick #03 0.3 s newsboy cap: soft flat crown 1.15 D wide, 0.28 D tall, overhanging the front, blue/white radial panels from a

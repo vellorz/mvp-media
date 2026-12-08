@@ -300,7 +300,7 @@ _sp('look_down', ('down', 'down'), ('lowflat', 'lowflat'), mouth='tick', look=(0
 _sp('queasy', ('low', 'low'), ('sad', 'sad'), mouth='wavy')
 _sp('whistle', ('lid', 'lid'), ('raised', 'raised'), mouth='o', mo=(0.04, 0.02, 0.55))
 _sp('wink_grin', ('dot', 'happy'), ('arch', 'angry'))
-_sp('crazy_wink', ('squeeze', 'ring'), ('angry', 'high'), mx=0.04)
+_sp('crazy_wink', ('squeeze', 'ring'), ('angry', 'high'), mx=0.0)
 _sp('fired_up', ('dot', 'dot'), ('V', 'V'))
 _sp('dot_sweat', ('dot', 'dot'), ('worried', 'worried'))
 _sp('tongue', ('lid', 'lid'), ('flat', 'raised'), mx=0.10)
@@ -417,6 +417,7 @@ def clear_hair(cast, name, t, margin=16, cap=60):
 
 
 _DROP = {}
+FH_EXTRA_GAP = 20
 GLASSES_KINDS = ('archivist', 'teen', 'grandma', 'fishwife')
 HIGH_BROWS = ('shock', 'surprise', 'stunned', 'look_up', 'worried', 'ring_zigzag', 'dot_sweat', 'smile', 'grin', 'nervous')
 
@@ -497,7 +498,7 @@ def chin_clear(cast, name, t, margin=34):
                           if p.get('role') == 'mouth' else p for p in t['polys']])
 
 
-def mouth_floor(cast, name, t, gap=30, chin=880):
+def mouth_floor(cast, name, t, gap=36, chin=880):
     """characters with a hand-traced outfit moustache (guestM): Rick carries the mouth BELOW the moustache, never under it"""
     c = cast.C[name]; of = cast.X.rick_outfit(c) or {}
     fh = of.get('fh') or []
@@ -509,7 +510,7 @@ def mouth_floor(cast, name, t, gap=30, chin=880):
         # is squashed or dropped. Rick's moustached faces carry the mouth lower (17_004, 22_005, 04_007): give it that room.
         ep = [p for p in t['polys'] if p.get('role', '').startswith('eye')]
         if not ep: return t
-        fb = max(q[1] for p in ep for q in p['pts']) + 78 - gap
+        fb = max(q[1] for p in ep for q in p['pts']) + 150 - gap   # room for the moustache well clear of the eyes
     else: return t
     mt = min(q[1] for p in mp for q in p['pts']); mbot = max(q[1] for p in mp for q in p['pts'])
     dy = max(0.0, fb + gap - mt); s_ = 1.0
@@ -537,6 +538,13 @@ def install_classify(cast):
 
 
 def apply(cast, chars=None, skip_glasses=True):
+    # Rick: a drawn moustache sits clearly ABOVE the mouth (rvk cast._fh_fit lands its lower curls on the mouth top): +30 px gap
+    if not getattr(cast, '_F2_FHGAP', False):
+        _fo = cast._fh_fit
+        def _fh_fit(*a, **k):
+            if len(a) < 6: k['gap'] = k.get('gap', 22) + FH_EXTRA_GAP
+            return _fo(*a, **k)
+        cast._fh_fit = _fh_fit; cast._F2_FHGAP = True
     """install face2 for every face key of the given (default: all non-glasses) characters"""
     _load(cast.TRACES)
     chars = chars or [n for n, c in cast.C.items() if not (skip_glasses and (c.get('glasses') or c.get('glasses16') or

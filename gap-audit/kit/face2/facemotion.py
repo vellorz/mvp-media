@@ -117,8 +117,8 @@ def plan(beats, f0, f1, words=(), seed=0, role='featured', talk_mouths=TALK_MOUT
 
     # ---- plain blinks (R5): fill to ~0.9-1 closures/s with swaps counted
     closures = [f for f in F if F[f]['P'].get('open_', 1) == 0.0]
-    want = 0.95 * (f1 - f0 + 1) / 30.0 * (0.8 if role == 'listener' else 1.0)
-    have = len({f // 3 for f in closures})
+    want = 0.95 * (f1 - f0 + 1) / 30.0 * (0.9 if role == 'listener' else 1.0)
+    cs = sorted(closures); have = sum(1 for i, f in enumerate(cs) if i == 0 or cs[i - 1] != f - 1)   # closure RUNS, not frames
     t = f0 + R.randint(8, 30)
     while have < want and t < f1 - 4:
         ok = all(g not in busy for g in range(t - 2, t + 5)) and _eyes_close(F[t]['key'])

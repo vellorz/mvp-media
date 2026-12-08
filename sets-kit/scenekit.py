@@ -96,6 +96,14 @@ PRESETS = {
         notes=["scanned wood floor + plaster walls + white plank ceiling, back-wall window onto a snowy night street (FX snow)",
                "hero = fir tree x3 rotated copies, 70 warm bulbs, baubles, star, presents; Advent candle arch on the sill; wall clock on the back wall",
                "Poly Haven sofa/armchair/bookshelf/ottoman/plant/frames/clock; floor lamp own-built; DAY variant: not built (use EXPO up + no FX)"]),
+    "printshop": dict(
+        script="test_bookshop.py", rick="#23 16.5 s assay office (night interior band); our Reykjavik print shop S09/S10/S23",
+        env=dict(EXPO="-1.05", OUTE="0.9", WALLC=".42,.10,.08", SAT="0.9", WASHW="260", PENDW="150", RUGC=".36,.06,.06", KIT2="1", DETAIL="1", ROOM360="1", FX="1", PRINT="1", CEILT=".30,.18,.11",
+                 CEILTEX="brown_planks_05", CAMFILL="120", CAMLOC="1.9,-1.3,1.6", YAW="28", PITCH="82", LENS="17", CHARL="1.0,0.1,0", NEARL="0.05,-0.45,0"),
+        target=dict(luma=.34, sat=.555, colorful=55), band=dict(luma=.05, sat=.12, colorful=20),
+        notes=["bookshop room + printshop.py: own-built Albion hand press (PRESSL), type-case cabinet (CASEL), work table with paper stacks/ink slab/brayer (PTABLEL)",
+               "tied paper bundles + book stacks on the floor; drying line with own printed sheets (DRYLINES y:z;..., SHEETV darkens paper)",
+               "YAW 42 + CHARL 0.15,0.35,0 = press-centred station; daylight variant: raise EXPO, OUTE (window) and drop FX"]),
 }
 
 def measure(path):

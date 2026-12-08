@@ -221,6 +221,12 @@ if E("ROOM360", "0") == "1":   # S90 rule 657: the room must hold up from every 
         DP.run([("display", "wood_table_worn", (.17, .07, .025), 0.8), ("backdoor", "weathered_planks", (.10, .05, .025), 0.8), ("fdoor", "weathered_planks", (.10, .05, .025), 0.8),
                 ("winframe", "white_planks_clean", (.62, .60, .52), 0.6)])
         DP.book_spines(darken=float(E("BOOKDARK", "0.45")))
+if E("PRINT", "0") == "1":   # S95 print shop (script S09/S10/S23): press, type case, paper stacks, book stacks, drying lines
+    import printshop as PS
+    PS.build(box, rr, ph if E("KIT2", "0") == "1" else None, [bpy.data.materials.get(m.name + "_lth") or m for m in bookm], RH=RH, BY=BY)
+    if E("PRINTHIDE", "1") == "1":   # the shop counter's till/gift props do not belong in a print shop
+        for o in bpy.data.objects:
+            if o.name.startswith(("ph_CashRegister", "ph_Lantern_01", "ph_vintage_binocular")): o.hide_render = True; [setattr(c, "hide_render", True) for c in o.children_recursive]
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "17")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_start = 0.05
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "-0.3,-1.6,1.35"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "0"))))

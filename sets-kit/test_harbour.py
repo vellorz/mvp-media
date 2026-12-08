@@ -38,9 +38,13 @@ gr.color_ramp.elements[0].position = 0.0; gr.color_ramp.elements[0].color = (*f3
 gr.color_ramp.elements[1].position = 0.45; gr.color_ramp.elements[1].color = (*f3("SKYZ", ".010,.030,.20"), 1)
 bg = N_.new("ShaderNodeBackground"); o_ = N_.new("ShaderNodeOutputWorld"); L_.new(gr.outputs[0], bg.inputs[0]); L_.new(bg.outputs[0], o_.inputs[0])
 R.sun(elev_deg=float(E("SUNEL", "20")), az_deg=float(E("SUNAZ", "200")), energy=float(E("MOONE", "0.7")), color=f3("SUNC", "0.55,0.68,1.0"), angle_deg=2.0)
-cm = S.puff_mat("rk_puff_h", lit=(0.40, 0.45, 0.65), shade=(0.15, 0.18, 0.32), emit=0.6)
+cm = S.puff_mat("rk_puff_h", lit=f3("CLOUDL", ".40,.45,.65"), shade=f3("CLOUDSH", ".15,.18,.32"), emit=float(E("CEMIT", "0.6")))
 for i, (cx, cy, cz, sz) in enumerate([(-120, 500, 110, 100), (100, 560, 140, 130)]):
     S.stylised_cloud((cx, cy, cz), size=sz, n=14, seed=i + 31, mat=cm)
+import random as _rnd
+for i in range(int(E("CLOUDN", "0"))):   # S98 day sky: Rick #21 big cumulus band (same recipe as the day street)
+    rc_ = _rnd.Random(300 + i); a_ = rc_.uniform(-0.9, 0.7); d_ = rc_.uniform(260, 700)
+    S.stylised_cloud((d_ * math.sin(a_), d_ * math.cos(a_), d_ * rc_.uniform(*map(float, E("CLOUDEL", "0.12,0.4").split(",")))), size=rc_.uniform(50, 120) * float(E("CLOUDSZ", "2.6")), n=14, seed=400 + i, mat=cm)
 # water: flat stylised teal-blue, fresnel gloss, gentle wave bump
 water = bpy.data.materials.new("rk_harbourwater"); water.use_nodes = True; Nw, Lw = water.node_tree.nodes, water.node_tree.links; pw = Nw["Principled BSDF"]
 pw.inputs["Base Color"].default_value = (*f3("WATERC", ".015,.07,.14"), 1); pw.inputs["Roughness"].default_value = float(E("WROUGH", "0.08")); pw.inputs["Specular IOR Level"].default_value = 0.6

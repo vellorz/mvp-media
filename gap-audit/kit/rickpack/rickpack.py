@@ -146,6 +146,21 @@ def _farm_link(path):
     os.symlink(path, p)
 
 
+def kind_tex(kind):
+    """G172: the G155/G156/G159/G160 action cards for ANY cast kind (the kits drew the teacher only). Builds them once with
+    kinds172/kindcards.py (system python3) into SCRATCH/kind172/KIND/ and links every KIND arm card into the farm. Returns the dir."""
+    d = f"{SCRATCH}kind172/{kind}/"
+    if kind == 'teacher': return None
+    if not os.path.exists(d + f"{kind}_blegsXdangle.png") or not os.path.exists(d + 'legs/sit/plan.json'):
+        r = subprocess.run(['python3', KIT + '/kinds172/kindcards.py', kind, d], capture_output=True, text=True)
+        if r.returncode != 0 or 'KINDCARDS OK' not in r.stdout:
+            raise RickPackError(f'kindcards for {kind} failed:\n' + r.stdout[-1500:] + r.stderr[-2500:])
+    if _S.get('farm'):
+        for fn in os.listdir(d):
+            if fn.startswith(kind + '_arm_pose_'): _farm_link(d + fn)
+    return d
+
+
 def _make_farm():
     """L.TX farm of symlinks, first source wins (scratch, builder tex_dirs, kit dirs, cc/tex). Never touches cc/tex."""
     sig = hashlib.md5(repr(_tex_dirs()).encode()).hexdigest()[:8]
@@ -636,10 +651,12 @@ def _sit(ch, w, legdir='/root/g155/legs/sit', stand=False):
     """G155 sit (or stand = the same plan reversed): per-frame leg drawings + hip drop, lands ON the word; 634: eased push runs
     during the 3-6 f move (cam_action 'sit')"""
     L = _S['L']
-    if ch['kind'] != 'teacher' and legdir.startswith('/root/g155'): _trap(f"sit/stand leg cards exist for teacher only (G155), not {ch['kind']}")
+    if ch['kind'] != 'teacher' and legdir.startswith('/root/g155'): legdir = kind_tex(ch['kind']) + 'legs/sit'   # G172: per-kind cards
     P = json.load(open(f'{legdir}/plan.json'))
-    if stand: P = P[::-1]
-    ch_ = [i for i in range(1, len(P)) if P[i]['hip'] != P[i - 1]['hip']]
+    # G172 fix: the G155 plan holds BOTH moves (rise f4-8, sit-down f43-47). The old code took the first hip change (the rise)
+    # for sit AND reversed the plan for stand, so both played a rise. Pick the move by direction instead.
+    want = (lambda a_, b_: b_ > a_) if stand else (lambda a_, b_: b_ < a_)
+    ch_ = [i for i in range(1, len(P)) if want(P[i - 1]['hip'], P[i]['hip'])]
     m0 = ch_[0]
     seg = P[max(0, m0 - 1):m0 + 6]   # the down (or up) move only, 5-6 f on ones
     key = plan_key('stand' if stand else 'sit', w)[0]   # verbplan: sit lands -2 f before the result word
@@ -650,7 +667,7 @@ def _sit(ch, w, legdir='/root/g155/legs/sit', stand=False):
         i = min(len(seg) - 1, max(0, f - s0)); p = seg[i]; c = p['card']
         if c not in cards:
             o = L.plane(f"{ch['inst']}_body_g155_{c:03d}", (0, 0, 0), 0.8, 1.1 * sy * L.HR,
-                        L.card_mat(f"g155legs_{c}_{stand}", f'{legdir}/legs_{c:03d}.png', emit=L.TORSO_EMIT, base=L.TORSO_BASE, tint=False), coll=Cc)
+                        L.card_mat(f"g155legs_{ch['kind']}_{c}_{stand}", f'{legdir}/legs_{c:03d}.png', emit=L.TORSO_EMIT, base=L.TORSO_BASE, tint=False), coll=Cc)
             o.parent = wh; o.location = (0, 0.0015, ch['split']['zc']); cards[c] = (o, [])
         cards[c][1].append((f, f)); L.kloc(wh, f, (0, 0, (p['hip'] - 1.45) * HW))
     L._const(wh)
@@ -664,10 +681,10 @@ def _airborne(ch, w, travel=(-0.25, -2.35), height=2.05, tex='/root/g156/tex/'):
     """G156 R7 thrown/airborne (w = RESULT word, e.g. 'fired'): lands +2 f after it (verbplan), launch 14 f earlier, rigid flail (arms 'up', legs dangle) 6 f up / 4 f hang / 4 f down,
     lands seated-splay, 1 f squash, hands to the head 3 f, then arms drop. 634: the camera follows the body."""
     L = _S['L']
-    if ch['kind'] != 'teacher': _trap(f"airborne leg cards exist for teacher only (G156), not {ch['kind']}")
+    if ch['kind'] != 'teacher': tex = kind_tex(ch['kind'])   # G172: per-kind cards
     ln = L._lean_rig(ch); wh = ch['split']['whole']; root = ch['root']; sh = ch['shadow']
     sy = L.BSY[L.CI[ch['kind']]['body']]; CH_ = 1.1 * sy * L.HR; DROP = (1026 - 566) * CH_ / 1050.0
-    for key, t in (('Xdangle', 'teacher_blegsXdangle'), ('Xsplay', 'teacher_blegsXsplay')):
+    for key, t in (('Xdangle', f"{ch['kind']}_blegsXdangle"), ('Xsplay', f"{ch['kind']}_blegsXsplay")):
         o = L.plane(f"{ch['inst']}_body_{key}", (0, 0, 0), 0.8, CH_, L.card_mat(t, tex + t + '.png', emit=L.TORSO_EMIT, base=L.TORSO_BASE, tint=False), coll=L.chr_coll(ch['shot']))
         o.parent = wh; o.location = (0, 0.0015, ch['split']['zc']); ch['split']['legs'][key] = o
     LAND = plan_key('airborne', w)[0]; LA = LAND - 14
@@ -693,6 +710,7 @@ def _tool_rotary(ch, w, f0=None, f1=None, tex='/root/g159/tex/', sx=1):
     +-0.05 HW period 18 f with the torso; tool never stops. Returns the crank axis empty (rotate your tool mesh with it).
     634: push 6 f into an ECU of the tool landing ON the result word (cam_action 'tool_rotary')."""
     L = _S['L']; a, b = ch['rng']; f0 = a if f0 is None else f0; f1 = b if f1 is None else f1
+    if not os.path.exists(f"{tex}{ch['kind']}_arm_pose_crank0.png") and ch['kind'] != 'teacher': tex = kind_tex(ch['kind'])   # G172
     if not os.path.exists(f"{tex}{ch['kind']}_arm_pose_crank0.png"): _trap(f"no crank cards for {ch['kind']} in {tex} (G159 drew teacher only)")
     for i in range(9): _farm_link(f"{tex}{ch['kind']}_arm_pose_crank{i}.png"); _farm_link(f"{tex}{ch['kind']}_arm_pose_crank{i}_L.png")
     _farm_link(f"{tex}{ch['kind']}_arm_pose_knob.png"); _farm_link(f"{tex}{ch['kind']}_arm_pose_knob_L.png")

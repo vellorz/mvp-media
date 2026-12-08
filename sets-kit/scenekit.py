@@ -108,7 +108,7 @@ PRESETS = {
         script="test_rvkstreet.py", rick="#21 18 s day (Rick DAY band); our Reykjavik bookshop exterior S02/S03 + snowy street with red postboxes S11",
         env=dict(SEED="7", SHOP="1", SHOPLIT="2", STREETPROPS="1", PHOTO2="1", PHPROPS="1", SKYH=".45,.60,.86", SKYZ=".10,.26,.72", SKYTOP="0.5", SKYS="0.55",
                  MOONE="5", SUNEL="14", MOONAZ="60", SUNC="1,.85,.68", HAZEC=".55,.68,.88", HAZE="0.12", CLOUDL=".95,.95,1", CLOUDSH=".55,.6,.72", CEMIT="0.2",
-                 WINE="0.12", LITP="0.3", LAMPW="0", LAMPE="0.3", STRANDS="0", BULBE="0.3", BULBW="0", SLUSH="0.8", ROADC=".40,.43,.50", WALKTEX="Snow010A", PBY="7",
+                 WINE="0.12", LITP="0.3", LAMPW="0", LAMPE="0.3", STRANDS="0", BULBE="0.3", BULBW="0", CLOUDN="8", CLOUDSZ="2.6", CLOUDEL="0.25,0.6", SLUSH="0.8", ROADC=".40,.43,.50", WALKTEX="Snow010A", PBY="7",
                  CAMLOC="-4.9,-1.4,1.5", YAW="20", PITCH="90", LENS="24", CHX="-5.6", CHY="4.0", EXPO="0.2", SAT="1.2"),
         target=dict(luma=.50, sat=.39, colorful=89), band=dict(luma=.08, sat=.12, colorful=30),
         notes=["buildings.shopfront: painted timber shopfront, bare toy window (2 own-built wooden toys + tags), glazed door, fascia with own lettering (SHOPSIGN)",

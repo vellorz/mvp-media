@@ -54,6 +54,9 @@ R.sun(elev_deg=float(E("SUNEL", "25")), az_deg=float(E("MOONAZ", "200")), energy
 cm = S.puff_mat("rk_puff_bh", lit=f3("CLOUDL", ".40,.45,.65"), shade=f3("CLOUDSH", ".15,.18,.32"), emit=float(E("CEMIT", "0.6")))
 for i, (cx, cy, cz, sz) in enumerate([(-90, 420, 90, 90), (80, 480, 120, 110), (10, 600, 160, 140)]):
     S.stylised_cloud((cx, cy, cz), size=sz, n=14, seed=i + 21, mat=cm)
+for i in range(int(E("CLOUDN", "0"))):   # S98 day sky: Rick #21/#24 big cumulus band above the street end and over the roofs
+    rc_ = random.Random(300 + i); a_ = rc_.uniform(-0.9, 0.5) if i % 3 else rc_.uniform(-2.6, 2.6); d_ = rc_.uniform(260, 700)
+    S.stylised_cloud((d_ * math.sin(a_), d_ * math.cos(a_), d_ * rc_.uniform(*map(float, E("CLOUDEL", "0.3,0.8").split(",")))), size=rc_.uniform(50, 120) * float(E("CLOUDSZ", "1.0")), n=14, seed=400 + i, mat=cm)
 # --- street: packed snow road, snow banks, slab sidewalks ---
 RW = 9.0; L0, L1 = (-130, 130) if E("STREET360", "0") == "1" else (-8, 120)
 road = S.flat_mat("rk_snowroad", f3("ROADC", ".50,.54,.62"), 0.6)

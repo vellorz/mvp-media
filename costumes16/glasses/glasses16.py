@@ -310,13 +310,13 @@ for _k, _v in {
     'wide': 'panic_rings starstruck terrified manic_grin surprise shock startle panic stunned hypnotized',
     'happy': 'beam_open smug_laugh happy laugh open_smile proud_blush',
     'closed': 'content sigh asleep blink closed_annoyed',
-    'squeeze': 'wince_o ouch cry_laugh squeeze wince',
+    'squeeze': 'wince_o ouch squeeze wince',
     'angry': 'angry_teeth shout_teeth snarl determined stern angry shout rage rage_red',
     'angry_low': 'angry_squint',
     'sad': 'sad_tilt worried nervous sad sad_tears',
     'up': 'look_up', 'down': 'look_down', 'side': 'side_eye'}.items():
     for _f in _v.split(): T7[_f] = (_k, _k)
-T7.update({'skeptical': ('half', 'open'), 'wink': ('open', 'happy'), 'wink_grin': ('open', 'happy')})
+T7.update({'cry_laugh': ('happy', 'happy'), 'skeptical': ('half', 'open'), 'wink': ('open', 'happy'), 'wink_grin': ('open', 'happy')})
 STY7 = {'round13': dict(iris=(84, 79, 85), lid=False, d=0.40), 'rect12': dict(iris=(40, 30, 36), lid=True, d=0.46),
         'grey06': dict(iris=(40, 30, 36), lid=True, d=0.44), 'cat06': dict(iris=(40, 30, 36), lid=True, d=0.46)}
 
@@ -380,6 +380,25 @@ def eyes7(kind, side, box, sty, HW):
         tip = (cx + nose * 0.20 * ow, cy); a = (cx - nose * 0.22 * ow, cy - 0.22 * oh); b = (cx - nose * 0.22 * ow, cy + 0.22 * oh)
         out.append({'fill': K, 'pts': _stroke([a, tip, b], w)})
     return out
+
+
+
+
+def _toothy_grin(xc, y, HW):
+    """Rick #14 cry-laugh mouth: wide dark D (flat top, round bottom), a white upper-teeth band with dividers"""
+    w, d = 0.15 * HW, 0.10 * HW
+    D = [(xc - w, y)] + [(xc + w * math.cos(math.radians(a)), y + d * math.sin(math.radians(a))) for a in range(0, 181, 10)][::-1][::-1]
+    D = [(xc - w, y), (xc + w, y)] + [(xc + w * math.cos(math.radians(a)), y + d * math.sin(math.radians(a))) for a in range(0, 181, 10)]
+    out = [{'fill': 'K', 'pts': D}]
+    th = 0.045 * HW; tw = w * 0.95
+    out.append({'fill': [250, 248, 245], 'pts': [(xc - tw, y + 0.008 * HW), (xc + tw, y + 0.008 * HW), (xc + w * 0.84, y + th), (xc - w * 0.84, y + th)]})
+    for k in (-1, 0, 1):
+        x = xc + k * tw / 2.2
+        out.append({'fill': 'K', 'pts': [(x - 0.0025 * HW, y + 0.010 * HW), (x + 0.0025 * HW, y + 0.010 * HW), (x + 0.0025 * HW, y + th), (x - 0.0025 * HW, y + th)]})
+    return out
+
+
+MOUTH8 = {'cry_laugh': _toothy_grin}
 
 
 def _inbox(a, b, m=2):
@@ -504,6 +523,7 @@ def fit_eyes(cast, t, geo, G, HW):
         for side in (0, 1):
             x0, y0, x1, y1 = geo['outers'][side]; cx = (x0 + x1) / 2; L_ = 0.86 * (x1 - x0); nose = 1 if side == 0 else -1
             kind = _k7[side]; bt = BT.get(kind, 'arch')
+            bt = {'cry_laugh': 'arch'}.get(G.get('_face'), bt)   # Rick #14 cry-laugh: soft arcs (high ones vanish under hair)
             if _k7[0] != _k7[1] and kind in ('open',) and G.get('_face') == 'skeptical': bt = 'high'
             base = y0 - ((0.095 if bt == 'high' else 0.060) + (0.02 if G.get('_id') == 'cat06' else 0.0)) * HW
             xo, xn = cx - nose * L_ / 2, cx + nose * L_ / 2
@@ -515,6 +535,11 @@ def fit_eyes(cast, t, geo, G, HW):
                 [((P[1][0] + P[2][0]) / 2, (P[1][1] + P[2][1]) / 2 - 0.004 * HW)] + [P[2]]
             if geo.get('roll'): P = _rot(P, geo['rc'][0], geo['rc'][1], geo['roll'])
             t['polys'].append({'fill': 'K', 'pts': _stroke(P, bw_)})
+        if G.get('_face') in MOUTH8:   # a face whose traced mouth is unusable gets Rick's drawn mouth
+            for p in t['polys']:
+                if id(p) in mids: p['pts'] = [p['pts'][0]] * 3
+            for q in lowq: q[0]['pts'] = [q[0]['pts'][0]] * 3
+            t['polys'].extend(MOUTH8[G['_face']](geo['xc'], botf8 + 0.13 * HW, HW))
         live = [p for p in t['polys'] if id(p) in mids and len(set(map(tuple, p['pts']))) > 1]
         if live:
             botf8 = max(o[3] for o in geo['outers'])

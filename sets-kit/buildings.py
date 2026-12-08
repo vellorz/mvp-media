@@ -246,3 +246,97 @@ def fish_stall(loc, rz=0.0, awning=((.75, .05, .04), (.85, .85, .83))):
     parts.append(_box("fs_board", (x - 1.35, y - 0.3, z + 0.55), (0.04, 0.5, 0.7), DP.colour_pbr("metal_plate", (.02, .02, .025), tile=0.3), rot=(0, math.radians(-12), 0), bevel=0.01))
     for o in parts: o.parent = host
     return host
+
+
+def _text(body, loc, rot, size, rgb, name="rk_txt", extrude=0.004):
+    bpy.ops.object.text_add(location=loc, rotation=rot); t = bpy.context.object; t.data.body = body; t.data.size = size; t.data.extrude = extrude
+    t.data.align_x = "CENTER"; t.data.align_y = "CENTER"
+    f = os.environ.get("SIGNFONT", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf")
+    if os.path.exists(f): t.data.font = bpy.data.fonts.load(f, check_existing=True)
+    m = bpy.data.materials.new(name); m.use_nodes = True; m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb, 1); t.data.materials.append(m)
+    return t
+
+
+def postbox(loc, rz=0.0, kind="pillar", rgb=(.55, .025, .02), word="BRÉF"):
+    """S96 Icelandic-style red letter box (script S11 'snowy street with red postboxes'). kind 'pillar' = kerbside box on a
+    post (box body, domed lid, slot hood, white word plate); 'wall' = same box without the post, for a facade at z=loc.z.
+    Painted-metal scan (rusty_painted_metal at the red, low rust), snow cap on the lid. Own word plate (no postal logo)."""
+    import detailpass as DP
+    red = DP.colour_pbr("rusty_painted_metal", rgb, tile=0.25, keep_hue=0.2)
+    dark = DP.colour_pbr("metal_plate", (.02, .02, .022), tile=0.3)
+    snow = bpy.data.materials.get("rk_snow") or DP.colour_pbr("beige_wall_001", (.80, .84, .92), tile=0.5, keep_hue=0.0)
+    host = bpy.data.objects.new("postbox_root", None); bpy.context.scene.collection.objects.link(host)
+    parts = []; z0 = 0.0
+    if kind == "pillar":
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.045, depth=0.9, location=(0, 0, 0.45)); parts.append(bpy.context.object); bpy.context.object.data.materials.append(dark)
+        z0 = 0.9
+    parts.append(_box("pb_body", (0, 0, z0 + 0.3), (0.42, 0.3, 0.6), red, bevel=0.025))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.21, depth=0.3, location=(0, 0, z0 + 0.6), rotation=(math.radians(90), 0, 0)); lid = bpy.context.object
+    lid.scale = (1.0, 0.55, 1.0); lid.data.materials.append(red); parts.append(lid)
+    parts.append(_box("pb_hood", (0, -0.16, z0 + 0.46), (0.3, 0.05, 0.05), red, bevel=0.01))
+    parts.append(_box("pb_slot", (0, -0.152, z0 + 0.43), (0.24, 0.01, 0.022), dark))
+    parts.append(_box("pb_plate", (0, -0.152, z0 + 0.24), (0.26, 0.008, 0.11), DP.colour_pbr("white_planks_clean", (.78, .76, .70), tile=0.2, keep_hue=0.0), bevel=0.004))
+    t = _text(word, (0, -0.158, z0 + 0.24), (math.radians(90), 0, 0), 0.07, (.50, .02, .02), "rk_pbtext"); parts.append(t)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, location=(0, 0, z0 + 0.72)); sc_ = bpy.context.object; sc_.scale = (1.05, 0.75, 0.25); sc_.data.materials.append(snow); parts.append(sc_)
+    for p in parts: p.parent = host   # host at the origin with identity: no inverse needed, then move the host
+    host.location = loc; host.rotation_euler = (0, 0, math.radians(rz)); return host
+
+
+def shopfront(x_face, y0, width=4.2, side=-1, sign="BÓKABÚÐ", sign_rgb=(.06, .12, .28), frame_rgb=(.06, .16, .12), toys=2, lit=0.6, seed=3):
+    """S96 bookshop exterior (script S02/S03, 'bare toy window'): painted timber shopfront set on a house facade at x=x_face
+    (side -1 = left side of the street, facing +x). Big display window with an almost empty stepped display (only `toys`
+    wooden toys + price tags = 'bare'), glazed door, fascia board with own carved-style lettering, stall riser, awning-less
+    (Reykjavik), snow on the sill. The interior behind the glass is a shallow lit box (shelves) so the window reads deep."""
+    import detailpass as DP, random
+    rr = random.Random(seed); f = -side   # +x facing on the left side
+    paint = DP.colour_pbr("white_planks_clean", frame_rgb, tile=0.5, keep_hue=0.6)
+    signm = DP.colour_pbr("white_planks_clean", sign_rgb, tile=0.6, keep_hue=0.6)
+    wood = DP.colour_pbr("wood_table_001", (.12, .055, .02), tile=0.5)
+    glass = bpy.data.materials.new("rk_shopglass"); glass.use_nodes = True; N = glass.node_tree.nodes; out = N["Material Output"]; N.remove(N["Principled BSDF"])
+    tr = N.new("ShaderNodeBsdfTransparent"); gl = N.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.05; fr = N.new("ShaderNodeFresnel"); fr.inputs["IOR"].default_value = 1.45
+    mx = N.new("ShaderNodeMixShader"); L = glass.node_tree.links; L.new(fr.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(gl.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0])
+    wall_in = DP.colour_pbr("painted_plaster_wall", (.45, .36, .24), tile=1.0)
+    parts = []; xf = x_face + f * 0.12; ww = width * 0.62; wy = y0 + ww / 2 + 0.2; dy = y0 + ww + 0.75
+    # riser + window frame + glass + mullions
+    parts.append(_box("sf_riser", (xf, wy, 0.35), (0.14, ww + 0.2, 0.7), paint, bevel=0.01))
+    for (oy, oz, sy, sz) in ((0, 2.55, ww + 0.2, 0.14), (-ww / 2 - 0.05, 1.6, 0.12, 1.9), (ww / 2 + 0.05, 1.6, 0.12, 1.9), (0, 1.6, 0.06, 1.8), (0, 2.15, ww, 0.05)):
+        parts.append(_box("sf_frame", (xf + f * 0.02, wy + oy, oz), (0.12, sy, sz), paint, bevel=0.008))
+    parts.append(_box("sf_glass", (xf, wy, 1.6), (0.02, ww, 1.8), glass))
+    parts.append(_box("sf_sill", (xf + f * 0.12, wy, 0.72), (0.22, ww + 0.25, 0.05), paint, bevel=0.01))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(xf + f * 0.14, wy, 0.77)); s_ = bpy.context.object; s_.scale = (0.2, ww + 0.2, 0.05); s_.data.materials.append(bpy.data.materials.get("rk_snow") or paint); parts.append(s_)
+    # shallow interior: back wall, two display steps (bare), a shelf, warm light
+    bx = xf - f * 0.9
+    parts.append(_box("sf_back", (bx, wy, 1.5), (0.05, ww + 0.2, 3.0), wall_in))
+    for k, (dz, dd) in enumerate(((0.78, 0.75), (1.0, 0.45))):
+        parts.append(_box("sf_step", (xf - f * (0.1 + dd / 2), wy, dz), (dd, ww - 0.1, 0.05), wood, bevel=0.005))
+    parts.append(_box("sf_shelf", (bx + f * 0.15, wy, 1.75), (0.3, ww - 0.2, 0.04), wood, bevel=0.004))
+    parts.append(_box("sf_ceil", (xf - f * 0.45, wy, 2.75), (0.95, ww + 0.2, 0.05), wall_in))
+    for sy in (-1, 1): parts.append(_box("sf_side", (xf - f * 0.45, wy + sy * (ww / 2 + 0.1), 1.5), (0.95, 0.05, 3.0), wall_in))
+    # the bare display: a few wooden toys (own-built: train engine, spinning top), price tags
+    tm = [DP.colour_pbr("wood_table_001", c, tile=0.2, keep_hue=0.7) for c in ((.45, .05, .03), (.05, .12, .35), (.60, .42, .06))]
+    spots = [(-0.5, 0.8), (0.45, 1.025), (0.1, 0.8)][:toys]
+    for i, (oy, z) in enumerate(spots):
+        cx = xf - f * 0.35; cy = wy + oy
+        if i % 2 == 0:   # toy engine: body, cab, chimney, 4 wheels
+            parts.append(_box("toy", (cx, cy, z + 0.07), (0.1, 0.26, 0.08), tm[0], bevel=0.008)); parts.append(_box("toy", (cx, cy + 0.08, z + 0.14), (0.1, 0.09, 0.1), tm[1], bevel=0.008))
+            bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.018, depth=0.07, location=(cx, cy - 0.08, z + 0.14)); bpy.context.object.data.materials.append(tm[2]); parts.append(bpy.context.object)
+            for wy_ in (-0.08, 0.08):
+                for wx_ in (-0.055, 0.055):
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.03, depth=0.015, location=(cx + wx_, cy + wy_, z + 0.03), rotation=(0, math.radians(90), 0)); bpy.context.object.data.materials.append(tm[2]); parts.append(bpy.context.object)
+        else:   # spinning top
+            bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=0.07, depth=0.1, location=(cx, cy, z + 0.08), rotation=(math.pi, 0, 0)); bpy.context.object.data.materials.append(tm[1]); parts.append(bpy.context.object)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.008, depth=0.06, location=(cx, cy, z + 0.15)); bpy.context.object.data.materials.append(tm[0]); parts.append(bpy.context.object)
+        parts.append(_box("tag", (cx + f * 0.06, cy + 0.12, z + 0.04), (0.005, 0.05, 0.035), DP.colour_pbr("white_planks_clean", (.75, .72, .62), tile=0.1, keep_hue=0.0), rot=(0, 0, 0.3)))
+    ld = bpy.data.lights.new("sf_light", "AREA"); ld.energy = 60 * lit; ld.color = (1.0, .78, .5); ld.size = ww * 0.8
+    lo = bpy.data.objects.new("sf_light", ld); lo.location = (xf - f * 0.4, wy, 2.6); bpy.context.scene.collection.objects.link(lo); parts.append(lo)
+    # door with glazing + step, fascia board with own lettering, two hanging lanterns either side
+    parts.append(_box("sf_door", (xf, dy, 1.1), (0.08, 0.95, 2.2), paint, bevel=0.008))
+    parts.append(_box("sf_doorglass", (xf + f * 0.045, dy, 1.5), (0.01, 0.6, 0.9), glass))
+    parts.append(_box("sf_doorframe", (xf + f * 0.03, dy, 1.15), (0.08, 1.15, 2.4), paint, bevel=0.008))
+    parts.append(_box("sf_step", (xf + f * 0.3, dy, 0.08), (0.55, 1.3, 0.16), DP.colour_pbr("concrete_wall_008", (.40, .40, .42), tile=0.6, keep_hue=0.0), bevel=0.01))
+    fw = width + 0.4; fy = y0 + fw / 2 - 0.1
+    parts.append(_box("sf_fascia", (xf + f * 0.06, fy, 2.95), (0.12, fw, 0.5), signm, bevel=0.012))
+    parts.append(_box("sf_cornice", (xf + f * 0.1, fy, 3.24), (0.22, fw + 0.15, 0.08), paint, bevel=0.01))
+    t = _text(sign, (xf + f * 0.125, fy, 2.95), (math.radians(90), 0, math.radians(90 * f)), 0.3, (.80, .62, .22), "rk_sftext", extrude=0.01); parts.append(t)
+    gm = t.data.materials[0].node_tree.nodes["Principled BSDF"]; gm.inputs["Metallic"].default_value = 0.8; gm.inputs["Roughness"].default_value = 0.3
+    return parts

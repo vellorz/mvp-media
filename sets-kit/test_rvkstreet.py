@@ -50,8 +50,8 @@ gr.color_ramp.elements[0].position = 0.0; gr.color_ramp.elements[0].color = (*f3
 gr.color_ramp.elements[1].position = float(E("SKYTOP", "0.45")); gr.color_ramp.elements[1].color = (*f3("SKYZ", ".010,.030,.20"), 1)
 bg = N_.new("ShaderNodeBackground"); bg.inputs["Strength"].default_value = float(E("SKYS", "1.0")); o_ = N_.new("ShaderNodeOutputWorld")
 L_.new(gr.outputs[0], bg.inputs[0]); L_.new(bg.outputs[0], o_.inputs[0])
-R.sun(elev_deg=25, az_deg=float(E("MOONAZ", "200")), energy=float(E("MOONE", "0.7")), color=(0.55, 0.68, 1.0), angle_deg=2.0)
-cm = S.puff_mat("rk_puff_bh", lit=(0.40, 0.45, 0.65), shade=(0.15, 0.18, 0.32), emit=float(E("CEMIT", "0.6")))
+R.sun(elev_deg=float(E("SUNEL", "25")), az_deg=float(E("MOONAZ", "200")), energy=float(E("MOONE", "0.7")), color=f3("SUNC", ".55,.68,1.0"), angle_deg=2.0)
+cm = S.puff_mat("rk_puff_bh", lit=f3("CLOUDL", ".40,.45,.65"), shade=f3("CLOUDSH", ".15,.18,.32"), emit=float(E("CEMIT", "0.6")))
 for i, (cx, cy, cz, sz) in enumerate([(-90, 420, 90, 90), (80, 480, 120, 110), (10, 600, 160, 140)]):
     S.stylised_cloud((cx, cy, cz), size=sz, n=14, seed=i + 21, mat=cm)
 # --- street: packed snow road, snow banks, slab sidewalks ---
@@ -114,7 +114,7 @@ for k in range(NSTR):
         if j % 4 == 1 and (not S360 or abs(p.y) < float(E("BULBLR", "60"))):   # real lights only near the middle in 360 mode (cost)
             ld = bpy.data.lights.new("b", "POINT"); ld.energy = float(E("BULBW", "25")); ld.color = (1.0, 0.72, 0.42); ld.shadow_soft_size = 0.1
             lo = bpy.data.objects.new("b", ld); lo.location = p - Vector((0, 0, 0.15)); col.objects.link(lo)
-pole = S.flat_mat("rk_pole_rvk", (0.06, 0.07, 0.08), 0.5, 0.6); lamp = emit("rk_lamp_rvk", (1.0, 0.78, 0.5), 12)
+pole = S.flat_mat("rk_pole_rvk", (0.06, 0.07, 0.08), 0.5, 0.6); lamp = emit("rk_lamp_rvk", (1.0, 0.78, 0.5), float(E("LAMPE", "12")))
 for sx in (-1, 1):
     for k in range(int((L1 - L0 - 8) / 14) if S360 else 7):
         y = (L0 + 4 if S360 else 4) + k * 14 + (7 if sx > 0 else 0)
@@ -225,10 +225,19 @@ if E("PHPROPS", "0") == "1":   # DRESSING R1-R8: real CC0 street props, near edg
             ph(rq.choice(kinds), (sx * (RW / 2 + rq.uniform(1.6, 2.6)), y, 0.12), rq.uniform(0, 360)); y += rq.uniform(5, 9)
     for nm, loc, rz in [(E("NEAR1", "planter_box_02"), (float(E("NEARX", "-2.9")), 1.2, 0.0), 10), ("metal_trash_can", (3.3, 1.6, 0.12), 0)]:
         ph(nm, loc, rz)
+if E("SHOP", "0") == "1":   # S96 bookshop exterior (S02/S03): shopfront with a bare toy window on the near left house; red postboxes (S11)
+    import buildings as B
+    SY0 = float(E("SHOPY", "3.0")); SWD = float(E("SHOPW", "4.4")); xf_ = -(RW / 2 + 3.0)
+    for o in list(bpy.data.objects):   # clear the generic windows/door of that stretch of facade
+        if o.type == "MESH" and o.name.split(".")[0] in ("wf", "wg", "mull", "door", "dframe", "step", "wreath") or (o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name == "rk_wreath"):
+            if o.location.x < xf_ + 1.0 and SY0 - 0.8 < o.location.y < SY0 + SWD + 0.8 and o.location.z < 3.3: o.hide_render = True
+    B.shopfront(xf_, SY0, width=SWD, side=-1, sign=E("SHOPSIGN", "BÓKABÚÐ"), lit=float(E("SHOPLIT", "0.6")))
+    for (px, py, rz, kind) in [(-(RW / 2 + 0.35), float(E("PBY", "1.5")), 90, "pillar"), (xf_ + 0.12, SY0 + SWD + 1.9, -90, "wall")]:
+        B.postbox((px, py, 0.12 if kind == "pillar" else 1.05), rz=rz, kind=kind)
 # --- camera ---
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "20")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_end = 5000
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "0.4,-3.0,1.5"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "0"))))
-R.haze(start=60, depth=900, amount=float(E("HAZE", "0.3")), color=(0.10, 0.16, 0.35))
+R.haze(start=60, depth=900, amount=float(E("HAZE", "0.3")), color=f3("HAZEC", ".10,.16,.35"))
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.15")), exposure=float(E("EXPO", "0.0")))
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

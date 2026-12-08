@@ -104,6 +104,17 @@ PRESETS = {
         notes=["bookshop room + printshop.py: own-built Albion hand press (PRESSL), type-case cabinet (CASEL), work table with paper stacks/ink slab/brayer (PTABLEL)",
                "tied paper bundles + book stacks on the floor; drying line with own printed sheets (DRYLINES y:z;..., SHEETV darkens paper)",
                "YAW 42 + CHARL 0.15,0.35,0 = press-centred station; daylight variant: raise EXPO, OUTE (window) and drop FX"]),
+    "street_day_snow": dict(
+        script="test_rvkstreet.py", rick="#21 18 s day (Rick DAY band); our Reykjavik bookshop exterior S02/S03 + snowy street with red postboxes S11",
+        env=dict(SEED="7", SHOP="1", SHOPLIT="2", STREETPROPS="1", PHOTO2="1", PHPROPS="1", SKYH=".45,.60,.86", SKYZ=".10,.26,.72", SKYTOP="0.5", SKYS="0.55",
+                 MOONE="5", SUNEL="14", MOONAZ="60", SUNC="1,.85,.68", HAZEC=".55,.68,.88", HAZE="0.12", CLOUDL=".95,.95,1", CLOUDSH=".55,.6,.72", CEMIT="0.2",
+                 WINE="0.12", LITP="0.3", LAMPW="0", LAMPE="0.3", STRANDS="0", SLUSH="0.8", ROADC=".40,.43,.50", WALKTEX="Snow010A", PBY="7",
+                 CAMLOC="-4.9,-1.4,1.5", YAW="20", PITCH="90", LENS="24", CHX="-5.6", CHY="4.0", EXPO="0.2", SAT="1.2"),
+        target=dict(luma=.50, sat=.39, colorful=89), band=dict(luma=.08, sat=.12, colorful=30),
+        notes=["buildings.shopfront: painted timber shopfront, bare toy window (2 own-built wooden toys + tags), glazed door, fascia with own lettering (SHOPSIGN)",
+               "buildings.postbox: red pillar box at the kerb (PBY) + wall box beside the shop door, own word plate BRÉF (no postal logo)",
+               "sun MOONAZ 60 lights the left facades; SEED picks house colours (7 = yellow shop house); snow sidewalk scan Snow010A",
+               "night variant = drop the day keys (default blue-hour street) and keep SHOP=1"]),
 }
 
 def measure(path):

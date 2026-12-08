@@ -417,6 +417,7 @@ def puff_mat(name="rk_puff", lit=(1.0, 1.0, 1.0), shade=(0.55, 0.62, 0.75), emit
 
 def stylised_cloud(loc, size=40.0, n=14, seed=0, flat=0.45, mat=None):
     """Puffy cumulus = metaball cluster converted to a smooth mesh (flat underside, lumpy top). size = width in metres."""
+    n = int(os.environ.get("CLOUDLOBES", n)); flat = float(os.environ.get("CLOUDFLAT", flat))   # S101: Rick cumulus = many lobes, tall towers
     rnd = random.Random(seed); mb = bpy.data.metaballs.new(f"cl{seed}"); mb.resolution = size / 40.0; mb.render_resolution = size / 60.0
     ob = bpy.data.objects.new(f"cloud{seed}", mb); bpy.context.collection.objects.link(ob); ob.location = loc
     for i in range(n):

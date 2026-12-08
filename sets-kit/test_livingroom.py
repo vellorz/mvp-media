@@ -113,6 +113,17 @@ if E("FRONTDRESS", "1") == "1":   # S97 rule 657 reverse station: the camera-sid
     if pl_:
         bpy.context.view_layer.update(); em_ = pl_[0].parent; zs_ = [(o.matrix_world @ Vector(c)).z for o in pl_ if o.type == "MESH" for c in o.bound_box]; em_.location.z += (RH - 0.01) - max(zs_)
         plight("ceilpend", (0.0, 0.0, RH - 0.01 - (max(zs_) - min(zs_)) + 0.05), float(E("PENDW", "40")))
+if E("BEAMS", "0") == "1":   # S100 blind-reader gap 2: empty ceiling band -> dark timber beams + a warm pendant pool over the coffee table (Rick tent/mine ceilings are always structured)
+    bm_ = DP.colour_pbr("dark_wooden_planks", (.05, .022, .01), tile=1.0)
+    for x_ in (-2.0, -0.7, 0.6, 1.9): box("beam", (x_, 0, RH - 0.09), (0.16, RL, 0.18), bm_, 0.008)
+    box("beam_y", (0, -1.2, RH - 0.2), (RWD, 0.18, 0.04), bm_)
+    cord = DP.colour_pbr("metal_plate", (.02, .02, .02), tile=0.2)
+    PX_, PY_ = f3("PENDL", "-0.9,-0.1,0")[:2]
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.006, depth=0.9, location=(PX_, PY_, RH - 0.45)); bpy.context.object.data.materials.append(cord)
+    sh_ = bpy.data.materials.get("rk_lampshade")
+    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.26, radius2=0.08, depth=0.22, location=(PX_, PY_, RH - 1.0), end_fill_type="NOTHING"); o_ = bpy.context.object; o_.modifiers.new("t", "SOLIDIFY").thickness = 0.006
+    if sh_: o_.data.materials.append(sh_)
+    plight("pendpool", (PX_, PY_, RH - 1.08), float(E("PENDW", "80")))
 # rug under the cast
 rug = DP.colour_pbr("dirty_carpet", f3("RUGC", ".25,.04,.03"), tile=0.6, keep_hue=0.4); bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.4, -0.2, 0.006)); rg = bpy.context.object; rg.scale = (2.6, 1.9, 1); rg.data.materials.append(rug)
 # floor lamp (own-built: weighted base, pole, fabric shade, bulb + light)
@@ -170,6 +181,10 @@ plight("archglow", (WX, RL / 2 - 0.4, WZ0 + 0.3), 18)
 # cool window fill + hidden warm key on the cast (S66 CAMFILL)
 kd = bpy.data.lights.new("winfill", "AREA"); kd.energy = float(E("WINW", "60")); kd.color = (0.55, 0.65, 1.0); kd.size = 1.6
 ko = bpy.data.objects.new("winfill", kd); ko.location = (WX, RL / 2 - 0.3, 1.5); ko.rotation_euler = (math.radians(-90), 0, 0); col.objects.link(ko)
+if E("KEYSPOT", "0") != "0":   # S100 blind-reader gap 1: Rick lights a room with ONE strong warm key = a pool of light on the cast + dark falloff, not an even fill
+    ks = bpy.data.lights.new("keyspot", "SPOT"); ks.energy = float(E("KEYSPOT")); ks.color = f3("KEYC", "1.0,.74,.46"); ks.spot_size = math.radians(float(E("KEYCONE", "55"))); ks.spot_blend = 0.6; ks.shadow_soft_size = 0.25
+    ko = bpy.data.objects.new("keyspot", ks); col.objects.link(ko); ko.location = f3("KEYL", "1.4,1.6,2.55")
+    tgt = Vector(f3("KEYT", "0.2,-0.5,0.3")); ko.rotation_euler = (tgt - ko.location).to_track_quat("-Z", "Y").to_euler(); ko.visible_glossy = False
 if E("CAMFILL", "0") != "0":
     kd = bpy.data.lights.new("camfill", "AREA"); kd.energy = float(E("CAMFILL")); kd.color = (1.0, 0.85, 0.7); kd.size = 1.5
     k2 = bpy.data.objects.new("camfill", kd); k2.location = f3("CAMFILLL", "0.8,-2.6,2.2"); k2.rotation_euler = (math.radians(60), 0, math.radians(20)); col.objects.link(k2)
@@ -186,5 +201,11 @@ if E("FX", "0") == "1":
     FX.snowfall((WX, RL / 2 + 0.3, 0.6), size=(2.6, 0.4, 2.2), count=900, flake=0.008, fall=0.8, drift=(0.2, 0), seed=21)
     for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "POINT"]: FX.lamp_flicker(o, amount=0.04)
     sc.frame_set(int(E("FXFRAME", "120"))); sc.cycles.use_animated_seed = E("ANIMSEED", "0") == "1"
+if E("CASTLINK", "0") == "1" and "camfill" in bpy.data.objects:   # S100: the fill lights ONLY the cast (Cycles light linking), so the room keeps its key pools + dark falloff
+    cc_ = bpy.data.collections.new("castlit")
+    for o in bpy.data.objects:
+        if o.name.startswith("ca") and o.type == "MESH": cc_.objects.link(o)
+    bpy.data.objects["camfill"].light_linking.receiver_collection = cc_
+    print("CASTLINK", [o.name for o in cc_.objects])
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "-0.6")))
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

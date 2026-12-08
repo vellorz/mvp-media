@@ -25,7 +25,7 @@ VP = {
                                                        (256, 14, 'wide', (-10, -140), 4), (262, 24, 'wide', (-10, 25), 3), (273, 14, 'wide', (-10, -140), 4),
                                                        (279, 24, 'wide', (-10, 25), 3), (292, 0, 'body', (-8, -8), 6)]),
     # 10.69 "held up" (f324): wide stance, BOTH arms overhead (the books arm keeps its own shots3 keys)
-    'S06_bookseller': dict(tgt=None, keys=[(316, 0, 'body', (-8, None), 5), (331, -4, 'wide', (-160, None), 8), (360, 0, 'body', (-8, None), 6)]),
+    'S06_bookseller': dict(tgt=None, keys=[(304, -4, 'wide', (-160, None), 1), (360, 0, 'body', (-8, None), 6)]),
     # 12.40 "laughed" (f375): the fisherman throws himself back 30 deg, one hand on the belly, the other flung out
     'S07_fisherman': dict(tgt=None, keys=[(370, 0, 'body', (-8, -8), 4), (381, -30, 'wide', (-70, 40), 8), (396, -8, 'body', (-8, -8), 6)]),
     # 17.09 "didn't budge" (f516): planted wide while the arms cross (combo 503 keeps the arms), still

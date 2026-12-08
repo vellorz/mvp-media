@@ -12,6 +12,7 @@ if HY:
     print('HEMY',HY,'HIP',cast.HIP_ROW)
 if '--nofaces' in sys.argv:
     for c in cast.C.values(): c['faces'] = []
+import details16; _dt = details16.apply(cast.X if hasattr(cast, 'X') else __import__('expressions')); print('DETAIL16', _dt)
 _sh = shade16.apply(cast); _fb = fabric16.apply(cast); print('PATCH', _sh, _fb, bool(sil16.apply(cast)), view16.apply(cast), 'T', cast.T)
 src = open('/root/cc/src/cast.py').read(); body = src.split("if __name__=='__main__':", 1)[1]
 g = cast.__dict__; g['__name__'] = 'regen670'

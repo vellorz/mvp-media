@@ -185,6 +185,6 @@ if E("FX", "0") == "1":
     sc.render.fps = 30; sc.frame_start, sc.frame_end = 1, 250
     FX.snowfall((WX, RL / 2 + 0.3, 0.6), size=(2.6, 0.4, 2.2), count=900, flake=0.008, fall=0.8, drift=(0.2, 0), seed=21)
     for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "POINT"]: FX.lamp_flicker(o, amount=0.04)
-    sc.frame_set(120)
+    sc.frame_set(int(E("FXFRAME", "120"))); sc.cycles.use_animated_seed = E("ANIMSEED", "0") == "1"
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "-0.6")))
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

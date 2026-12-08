@@ -42,3 +42,8 @@ These are references for new settings: `interior_counter` (#23 assay office), `g
 3. Leave FX on, and render with motion blur on.
 4. Check one still per station with `scenekit.py check` before the full render.
 5. Characters, faces, motion and costumes come from the other kits (gap thread and costume thread). This kit only covers the set.
+
+## Video render settings for sets (S99, 2026-12-08, measured on stills)
+- Keep Cycles `use_animated_seed` OFF (Blender default). Same frame rendered with a new seed differs by 1.5 grey levels mean, 3.4 % of pixels by >6 levels, almost all in the Christmas tree, plants, rug pattern and edges: with the seed animated that boils from frame to frame. With a fixed seed the frame-to-frame change is 0.17 (only the real FX: snow, lamp flicker).
+- Denoiser OpenImageDenoise (4.2 default). 96 spp only cuts seed noise from 1.38 to 1.07, so samples are not the fix; a fixed seed is.
+- After the first PC test shot, compare two neighbouring frames in a static stretch (mean abs diff should stay < 0.5 outside the FX).

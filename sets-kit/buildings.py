@@ -293,7 +293,7 @@ def shopfront(x_face, y0, width=4.2, side=-1, sign="BÓKABÚÐ", sign_rgb=(.06, 
     signm = DP.colour_pbr("white_planks_clean", sign_rgb, tile=0.6, keep_hue=0.6)
     wood = DP.colour_pbr("wood_table_001", (.12, .055, .02), tile=0.5)
     glass = bpy.data.materials.new("rk_shopglass"); glass.use_nodes = True; N = glass.node_tree.nodes; out = N["Material Output"]; N.remove(N["Principled BSDF"])
-    tr = N.new("ShaderNodeBsdfTransparent"); gl = N.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.05; fr = N.new("ShaderNodeFresnel"); fr.inputs["IOR"].default_value = 1.45
+    tr = N.new("ShaderNodeBsdfTransparent"); gl = N.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.05; fr = N.new("ShaderNodeFresnel"); fr.inputs["IOR"].default_value = float(os.environ.get("SHOPIOR", "1.45"))
     mx = N.new("ShaderNodeMixShader"); L = glass.node_tree.links; L.new(fr.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(gl.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0])
     wall_in = DP.colour_pbr("painted_plaster_wall", (.45, .36, .24), tile=1.0)
     parts = []; xf = x_face + f * 0.12; ww = width * 0.62; wy = y0 + ww / 2 + 0.2; dy = y0 + ww + 0.75

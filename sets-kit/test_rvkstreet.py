@@ -230,8 +230,14 @@ if E("SHOP", "0") == "1":   # S96 bookshop exterior (S02/S03): shopfront with a 
     SY0 = float(E("SHOPY", "3.0")); SWD = float(E("SHOPW", "4.4")); xf_ = -(RW / 2 + 3.0)
     for o in list(bpy.data.objects):   # clear the generic windows/door of that stretch of facade
         if o.type == "MESH" and o.name.split(".")[0] in ("wf", "wg", "mull", "door", "dframe", "step", "wreath") or (o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name == "rk_wreath"):
-            if o.location.x < xf_ + 1.0 and SY0 - 0.8 < o.location.y < SY0 + SWD + 0.8 and o.location.z < 3.3: o.hide_render = True
+            c_ = sum((o.matrix_world @ Vector(c) for c in o.bound_box), Vector()) / 8
+            if c_.x < xf_ + 1.0 and SY0 - 0.8 < c_.y < SY0 + SWD + 0.8 and c_.z < 3.3: o.hide_render = True
     B.shopfront(xf_, SY0, width=SWD, side=-1, sign=E("SHOPSIGN", "BÓKABÚÐ"), lit=float(E("SHOPLIT", "0.6")))
+    # S97: the house box is solid, so the shop interior behind the glass showed tin facade: cut the window + door volume out of it
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(xf_ - 0.4, SY0 + SWD * 0.5, 1.7)); cut_ = bpy.context.object; cut_.name = "shopcut"; cut_.scale = (1.0, SWD + 0.3, 2.2); cut_.hide_render = True; cut_.display_type = "WIRE"
+    def _ctr(o): bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; return sum((v for v in bb), Vector()) / 8   # houses get their transforms applied (location 0,0,0)
+    for o in [o for o in bpy.data.objects if o.type == "MESH" and o.name.split(".")[0] == "house" and _ctr(o).x < 0 and abs(_ctr(o).y - (SY0 + SWD / 2)) < 6]:
+        bo_ = o.modifiers.new("shopcut", "BOOLEAN"); bo_.operation = "DIFFERENCE"; bo_.object = cut_; bo_.solver = "EXACT"
     for (px, py, rz, kind) in [(-(RW / 2 + 0.35), float(E("PBY", "1.5")), 90, "pillar"), (xf_ + 0.12, SY0 + SWD + 1.9, -90, "wall")]:
         B.postbox((px, py, 0.12 if kind == "pillar" else 1.05), rz=rz, kind=kind)
 # --- camera ---

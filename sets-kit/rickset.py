@@ -434,6 +434,10 @@ def stylised_cloud(loc, size=40.0, n=14, seed=0, flat=0.45, mat=None):
         if v.co.z < 0: v.co.z *= 0.15
     bm.to_mesh(me); bm.free()
     for f in me.polygons: f.use_smooth = True
+    cd_ = float(os.environ.get("CLOUDDISP", "0"))
+    if cd_ > 0:   # S102: break the sphere outlines into billows (blind reader: 'sphere-built blobs')
+        tx_ = bpy.data.textures.get("rk_cloudbillow") or bpy.data.textures.new("rk_cloudbillow", "CLOUDS"); tx_.noise_scale = size * 0.08; tx_.noise_depth = 2
+        dm_ = ob.modifiers.new("billow", "DISPLACE"); dm_.texture = tx_; dm_.strength = size * cd_; dm_.mid_level = 0.5; dm_.texture_coords = "GLOBAL"
     me.materials.clear(); me.materials.append(mat or puff_mat()); return ob
 
 def car_paint(name, rgb):

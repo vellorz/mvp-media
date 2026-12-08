@@ -1,0 +1,174 @@
+"""S94 our Reykjavik family living room on Christmas Eve (script S12/S15/S17/S26), built straight in the kit tier:
+360 room (4 walls + shell), scanned floor/wall/ceiling, Poly Haven furniture, decorated tree (fir + bulbs + baubles + star),
+wall clock (story beat), presents, Advent candle arch on the sill, window onto the snowy night street with falling snow,
+warm practicals (floor lamp, tree lights, candles), cool window fill. usage: blender -b -P test_livingroom.py -- OUT.png [W H spp]"""
+import bpy, sys, os, math, random
+sys.path.insert(0, os.path.dirname(__file__))
+import rickenv as R, rickset as S
+from mathutils import Vector
+argv = sys.argv[sys.argv.index("--") + 1:]; out = argv[0]
+W, H, SPP = (int(argv[1]), int(argv[2]), int(argv[3])) if len(argv) > 3 else (540, 960, 48)
+E = os.environ.get; f3 = lambda k, d: tuple(map(float, E(k, d).split(",")))
+os.environ.setdefault("PH_CACHE", "/home/user/kit/cache")
+import phfetch as P, detailpass as DP
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
+sc.render.resolution_x, sc.render.resolution_y = W, H; R.gpu(); col = sc.collection
+rr = random.Random(int(E("SEED", "5")))
+def box(name, loc, size, mat, bevel=0.0, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); o = bpy.context.object; o.name = name; o.scale = size
+    bpy.ops.object.transform_apply(scale=True); o.data.materials.append(mat)
+    if bevel: b = o.modifiers.new("bv", "BEVEL"); b.width = bevel; b.segments = 2
+    return o
+def emit(name, rgb, strength):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; e = N.new("ShaderNodeEmission")
+    e.inputs["Color"].default_value = (*rgb, 1); e.inputs["Strength"].default_value = strength
+    m.node_tree.links.new(e.outputs[0], N["Material Output"].inputs[0]); return m
+def plight(name, loc, w, rgb=(1.0, 0.70, 0.42), r=0.1):
+    d = bpy.data.lights.new(name, "POINT"); d.energy = w; d.color = rgb; d.shadow_soft_size = r
+    o = bpy.data.objects.new(name, d); o.location = loc; col.objects.link(o); return o
+def ph(name, loc, rz=0.0, s=1.0, top=None):
+    try:
+        c_, objs = R.import_gltf(P.model(name, "1k"), name)
+        emp = bpy.data.objects.new("ph_" + name, None); col.objects.link(emp)
+        for o in objs:
+            if o.parent is None: o.parent = emp
+        emp.location = Vector(loc); emp.rotation_euler = (0, 0, math.radians(rz)); emp.scale = (s, s, s); bpy.context.view_layer.update()
+        zs = [(o.matrix_world @ Vector(c)).z for o in objs if o.type == "MESH" for c in o.bound_box]
+        if zs: emp.location.z += (loc[2] - min(zs)) if top is None else (top - max(zs))
+        return objs
+    except Exception as ex: print("skip", name, ex)
+RWD, RL, RH = 6.0, 6.0, 2.7          # room x -3..3, y -3..3
+# --- shell: scanned floor, painted plaster walls (warm cream / sage), plank ceiling, skirting + crown trims ---
+floor = DP.colour_pbr(E("FLOORTEX", "wood_floor_worn"), f3("FLOORC", ".16,.08,.035"), tile=1.6)
+wallm = DP.colour_pbr("painted_plaster_wall", f3("WALLC", ".40,.30,.20"), tile=1.5, keep_hue=0.0, normal=0.6)
+ceil = DP.colour_pbr("white_planks_clean", f3("CEILC", ".55,.50,.42"), tile=1.0)
+trim = DP.colour_pbr("white_planks_clean", (.62, .60, .54), tile=0.6)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); f = bpy.context.object; f.scale = (RWD, RL, 1); bpy.ops.object.transform_apply(scale=True); f.data.materials.append(floor)
+box("ceiling", (0, 0, RH + 0.1), (RWD, RL, 0.2), ceil)
+WX, WW, WZ0, WZ1 = 0.6, 1.8, 0.85, 2.2   # window in the back wall (y=+3)
+box("bw_l", ((-RWD / 2 + WX - WW / 2) / 2, RL / 2 + 0.1, RH / 2), (WX - WW / 2 + RWD / 2, 0.2, RH), wallm)
+box("bw_r", ((WX + WW / 2 + RWD / 2) / 2, RL / 2 + 0.1, RH / 2), (RWD / 2 - WX - WW / 2, 0.2, RH), wallm)
+box("bw_b", (WX, RL / 2 + 0.1, WZ0 / 2), (WW, 0.2, WZ0), wallm); box("bw_t", (WX, RL / 2 + 0.1, (WZ1 + RH) / 2), (WW, 0.2, RH - WZ1), wallm)
+box("lwall", (-RWD / 2 - 0.1, 0, RH / 2), (0.2, RL, RH), wallm); box("rwall", (RWD / 2 + 0.1, 0, RH / 2), (0.2, RL, RH), wallm)
+box("fwall", (0, -RL / 2 - 0.1, RH / 2), (RWD, 0.2, RH), wallm)
+box("door", (RWD / 2 - 0.02, -1.6, 1.0), (0.06, 0.85, 2.0), DP.colour_pbr("white_planks_clean", (.55, .52, .45), tile=0.8), 0.01)
+for nm_, l_, s_ in (("skirt_b", (0, RL / 2 - 0.02, 0.06), (RWD, 0.04, 0.12)), ("skirt_l", (-RWD / 2 + 0.02, 0, 0.06), (0.04, RL, 0.12)), ("skirt_r", (RWD / 2 - 0.02, 0, 0.06), (0.04, RL, 0.12)),
+                    ("crown_b", (0, RL / 2 - 0.03, RH - 0.05), (RWD, 0.06, 0.1)), ("crown_l", (-RWD / 2 + 0.03, 0, RH - 0.05), (0.06, RL, 0.1)), ("crown_r", (RWD / 2 - 0.03, 0, RH - 0.05), (0.06, RL, 0.1))):
+    box(nm_, l_, s_, trim, 0.01)
+sh = box("shell", (0, 0, RH / 2), (RWD + 1.4, RL + 2.4, RH + 1.2), wallm)
+# window: frame + mullions + sill, glass, night street card behind with lit windows, falling snow between
+for (dx, dz, sx_, sz_) in [(-WW / 2, 0, 0.08, WZ1 - WZ0 + 0.1), (WW / 2, 0, 0.08, WZ1 - WZ0 + 0.1), (0, (WZ1 - WZ0) / 2, WW + 0.1, 0.08), (0, -(WZ1 - WZ0) / 2, WW + 0.1, 0.08), (0, 0, 0.05, WZ1 - WZ0), (0, 0.15, WW, 0.04)]:
+    box("winframe", (WX + dx, RL / 2 + 0.02, (WZ0 + WZ1) / 2 + dz), (sx_, 0.1, sz_), trim, 0.005)
+box("sill", (WX, RL / 2 - 0.08, WZ0 - 0.03), (WW + 0.3, 0.28, 0.05), trim, 0.01)
+out_m = bpy.data.materials.new("rk_lr_out"); out_m.use_nodes = True; No, Lo = out_m.node_tree.nodes, out_m.node_tree.links
+for n in list(No):
+    if n.type != "OUTPUT_MATERIAL": No.remove(n)
+tc = No.new("ShaderNodeTexCoord"); sp = No.new("ShaderNodeSeparateXYZ"); Lo.new(tc.outputs["Generated"], sp.inputs[0])
+cr = No.new("ShaderNodeValToRGB"); Lo.new(sp.outputs["Z"], cr.inputs[0]); cr.color_ramp.elements[0].position = 0.3; cr.color_ramp.elements[0].color = (0.30, 0.36, 0.55, 1); cr.color_ramp.elements[1].position = 0.36; cr.color_ramp.elements[1].color = (0.02, 0.05, 0.22, 1)
+nz = No.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9; Lo.new(tc.outputs["Generated"], nz.inputs["Vector"]); dots = No.new("ShaderNodeValToRGB"); Lo.new(nz.outputs["Fac"], dots.inputs[0])
+dots.color_ramp.elements[0].position = 0.70; dots.color_ramp.elements[1].position = 0.72; dots.color_ramp.elements[1].color = (1.0, 0.68, 0.32, 1)
+ad = No.new("ShaderNodeMixRGB"); ad.blend_type = "ADD"; ad.inputs["Fac"].default_value = 1.0; Lo.new(cr.outputs[0], ad.inputs[1]); Lo.new(dots.outputs[0], ad.inputs[2])
+em = No.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = float(E("OUTE", "0.9")); Lo.new(ad.outputs[0], em.inputs["Color"]); Lo.new(em.outputs[0], No["Material Output"].inputs[0])
+bpy.ops.mesh.primitive_plane_add(size=1, location=(WX, RL / 2 + 0.55, 1.5), rotation=(math.radians(90), 0, 0)); po = bpy.context.object; po.scale = (3.0, 2.6, 1); po.data.materials.append(out_m)
+# curtains: two soft folded panels (wave-displaced planes) in deep red
+cm = DP.colour_pbr(E("CURTTEX", "fabric_pattern_07"), f3("CURTC", ".22,.03,.03"), tile=0.5, keep_hue=0.0)
+for sx in (-1, 1):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(WX + sx * (WW / 2 + 0.25), RL / 2 - 0.12, 1.25), rotation=(math.radians(90), 0, 0)); c_ = bpy.context.object; c_.scale = (0.5, 2.4, 1)
+    bpy.ops.object.transform_apply(scale=True, rotation=True); sd = c_.modifiers.new("s", "SUBSURF"); sd.levels = 3; sd.subdivision_type = "SIMPLE"
+    tx = bpy.data.textures.new("curt", "WOOD"); tx.wood_type = "BANDS"; tx.noise_basis_2 = "SIN"; tx.noise_scale = 0.06
+    d = c_.modifiers.new("d", "DISPLACE"); d.texture = tx; d.direction = "Y"; d.strength = 0.08; d.texture_coords = "LOCAL"; c_.data.materials.append(cm)
+    for p_ in c_.data.polygons: p_.use_smooth = True
+# --- furniture (Poly Haven) ---
+ph("Sofa_01", (-1.3, 1.0, 0), 180 + 0)
+ph(E("ARMCH", "ArmChair_01"), (1.7, -0.6, 0), 130)
+ph("WoodenTable_03", (-1.2, -0.2, 0), 0, 0.55)
+ph("wooden_bookshelf_worn", (-2.75, -1.2, 0), 90)
+ph("Ottoman_01", f3("OTTL", "-0.5,-1.5,0"), 20)
+ph("side_table_01", (2.4, 1.9, 0), 0)
+ph("pachira_aquatica_01", (-2.6, 2.5, 0), 0)
+ph("hanging_picture_frame_03", (-0.95, RL / 2 - 0.02, 1.65), float(E("FRR","0")), top=1.95)
+ph("hanging_picture_frame_03", (-2.98, 0.9, 1.5), float(E("FRL","-90")), top=1.85)
+ph("mantel_clock_01", (-2.75, -1.2, 0), 90, top=None) if False else None
+ph(E("CLOCK", "wall_clock"), (-2.15, RL / 2 - 0.02, 1.8), float(E("CLR","0")), top=2.15)
+ph("vintage_oil_lamp", (2.4, 1.9, 0.62), 0)
+ph("book_encyclopedia_set_01", (-1.2, -0.2, 0.42), 30)
+ph("brass_candleholders", (-1.0, -0.35, 0.42), 0)
+ph("dining_chair_02", (2.5, -2.3, 0), 200)
+# rug under the cast
+rug = DP.colour_pbr("dirty_carpet", f3("RUGC", ".25,.04,.03"), tile=0.6, keep_hue=0.4); bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.4, -0.2, 0.006)); rg = bpy.context.object; rg.scale = (2.6, 1.9, 1); rg.data.materials.append(rug)
+# floor lamp (own-built: weighted base, pole, fabric shade, bulb + light)
+lp = DP.colour_pbr("metal_plate", (.05, .045, .04), tile=0.3)
+bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.16, depth=0.03, location=(1.0, 2.4, 0.015)); bpy.context.object.data.materials.append(lp)
+bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.015, depth=1.45, location=(1.0, 2.4, 0.74)); bpy.context.object.data.materials.append(lp)
+shade_m = bpy.data.materials.new("rk_lampshade"); shade_m.use_nodes = True; sp_ = shade_m.node_tree.nodes["Principled BSDF"]; sp_.inputs["Base Color"].default_value = (0.85, 0.70, 0.45, 1)
+sp_.inputs["Transmission Weight"].default_value = 0.0; sp_.inputs["Emission Color"].default_value = (1.0, 0.68, 0.35, 1); sp_.inputs["Emission Strength"].default_value = 1.2
+bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.24, radius2=0.15, depth=0.28, location=(1.0, 2.4, 1.55), end_fill_type="NOTHING"); s_ = bpy.context.object; s_.data.materials.append(shade_m)
+s_.modifiers.new("t", "SOLIDIFY").thickness = 0.005
+plight("floorlamp", (1.0, 2.4, 1.5), float(E("LAMPW", "90")))
+# --- Christmas tree: fir + warm bulbs spiralled + baubles + star, presents underneath ---
+TX, TY = float(E("TREEX", "2.1")), float(E("TREEY", "2.2"))
+ft = ph("fir_sapling", (TX, TY, 0), 0, float(E("TREES", "1.75")))
+if ft:
+    for o in ft:
+        if o.type == "MESH" and not o.name.startswith("fir_sapling_a"): o.hide_render = True
+    a_ = [o for o in ft if o.name.startswith("fir_sapling_a")]
+    if a_:   # recentre the kept sapling on TX, TY (the gltf keeps it at its own origin)
+        bpy.context.view_layer.update(); pts = [a_[0].matrix_world @ Vector(c) for c in a_[0].bound_box]; cx = sum(p.x for p in pts) / 8; cy = sum(p.y for p in pts) / 8
+        a_[0].parent.location.x += TX - cx; a_[0].parent.location.y += TY - cy
+        for kk in range(int(E("TREEFULL", "2"))):   # fullness: rotated copies of the sapling, slightly scaled
+            dup = a_[0].copy(); bpy.context.collection.objects.link(dup); dup.parent = a_[0].parent; dup.matrix_parent_inverse = a_[0].matrix_parent_inverse.copy()
+            dup.rotation_euler.z += math.radians(55 * (kk + 1)); dup.scale = tuple(v * (0.93 - 0.05 * kk) for v in a_[0].scale)
+TH = 1.29 * float(E("TREES", "1.75"))
+bulb = emit("rk_treebulb", (1.0, 0.72, 0.38), float(E("BULBE", "25")))
+for k in range(int(E("BULBN", "70"))):
+    t = k / 70; z = 0.25 + t * (TH - 0.45); r = 0.62 * (1 - (z / TH)) * 1.05 + 0.04; a = t * 6 * 2 * math.pi
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.018, location=(TX + r * math.cos(a), TY + r * math.sin(a), z), segments=8, ring_count=5); bpy.context.object.data.materials.append(bulb)
+orn = [DP.colour_pbr("metal_plate", c, tile=0.2) for c in ((.55, .03, .02), (.60, .42, .05), (.04, .10, .40))]
+for m_ in orn:
+    p_ = m_.node_tree.nodes["Principled BSDF"]; p_.inputs["Metallic"].default_value = 0.8; p_.inputs["Roughness"].default_value = 0.18
+for k in range(26):
+    z = rr.uniform(0.35, TH - 0.4); r = 0.62 * (1 - z / TH) * 1.0 + 0.02; a = rr.uniform(0, 6.28)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=rr.uniform(0.03, 0.045), location=(TX + r * math.cos(a), TY + r * math.sin(a), z), segments=16, ring_count=10); bpy.context.object.data.materials.append(rr.choice(orn))
+    for p_ in bpy.context.object.data.polygons: p_.use_smooth = True
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=0, radius=0.09, location=(TX, TY, TH + 0.04)); st_ = bpy.context.object; st_.scale = (1, 0.3, 1); st_.data.materials.append(emit("rk_star", (1.0, 0.8, 0.35), 8))
+plight("treeglow", (TX - 0.3, TY - 0.5, 1.0), float(E("TREEW", "35")), r=0.4)
+pres_c = [((.55, .03, .02), (.85, .70, .2)), ((.04, .22, .10), (.8, .8, .78)), ((.06, .12, .40), (.85, .7, .2)), ((.80, .78, .72), (.55, .03, .02))]
+for k in range(6):
+    c1, c2 = rr.choice(pres_c); w_, d_, h_ = rr.uniform(.22, .4), rr.uniform(.2, .35), rr.uniform(.12, .3)
+    a = rr.uniform(-2.6, 0.2); r = rr.uniform(0.5, 0.75); px, py = TX + r * math.cos(a), TY + r * math.sin(a)
+    pm = DP.colour_pbr("fabric_pattern_05" if rr.random() < .5 else "denim_fabric", c1, tile=0.3, keep_hue=0.0)
+    b_ = box("present", (px, py, h_ / 2), (w_, d_, h_), pm, 0.008, rot=(0, 0, rr.uniform(-.5, .5)))
+    rb = emit if False else None
+    ribm = DP.colour_pbr("fabric_leather_02", c2, tile=0.2, keep_hue=0.0)
+    box("ribbon", (px, py, h_ / 2 + 0.002), (w_ + 0.006, 0.04, h_ + 0.006), ribm, 0.0, rot=(0, 0, b_.rotation_euler[2])); box("ribbon", (px, py, h_ / 2 + 0.002), (0.04, d_ + 0.006, h_ + 0.006), ribm, 0.0, rot=(0, 0, b_.rotation_euler[2]))
+# Advent candle arch (Icelandic window light) on the sill: wooden arch with 7 warm bulbs
+arch_m = DP.colour_pbr("wood_table_001", (.10, .045, .015), tile=0.3)
+for k in range(7):
+    t = k / 6; ax = WX - 0.55 + t * 1.1; az = WZ0 + 0.02 + 0.28 * math.sin(t * math.pi)
+    box("arch", (ax, RL / 2 - 0.12, (WZ0 + az) / 2 + 0.02), (0.07, 0.05, az - WZ0 + 0.04), arch_m, 0.005)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(ax, RL / 2 - 0.12, az + 0.08), segments=8, ring_count=6); bpy.context.object.scale = (1, 1, 1.6); bpy.context.object.data.materials.append(bulb)
+plight("archglow", (WX, RL / 2 - 0.4, WZ0 + 0.3), 18)
+# cool window fill + hidden warm key on the cast (S66 CAMFILL)
+kd = bpy.data.lights.new("winfill", "AREA"); kd.energy = float(E("WINW", "60")); kd.color = (0.55, 0.65, 1.0); kd.size = 1.6
+ko = bpy.data.objects.new("winfill", kd); ko.location = (WX, RL / 2 - 0.3, 1.5); ko.rotation_euler = (math.radians(-90), 0, 0); col.objects.link(ko)
+if E("CAMFILL", "0") != "0":
+    kd = bpy.data.lights.new("camfill", "AREA"); kd.energy = float(E("CAMFILL")); kd.color = (1.0, 0.85, 0.7); kd.size = 1.5
+    k2 = bpy.data.objects.new("camfill", kd); k2.location = f3("CAMFILLL", "0.8,-2.6,2.2"); k2.rotation_euler = (math.radians(60), 0, math.radians(20)); col.objects.link(k2)
+    k2.visible_camera = False; k2.visible_glossy = False
+DP.run([("door", "white_planks_clean", (.55, .52, .45), 0.8)])
+if E("CHAR", "1") == "1":
+    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "0.2,-0.7,0"), height=1.3, yaw=math.radians(float(E("CHARYAW", "0"))), name="ca")
+cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "20")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_start = 0.05
+cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
+cam.location = f3("CAMLOC", "1.6,-2.6,1.45"); cam.rotation_euler = (math.radians(float(E("PITCH", "78"))), 0, math.radians(float(E("YAW", "14"))))
+if E("FX", "0") == "1":
+    import fx as FX
+    sc.render.fps = 30; sc.frame_start, sc.frame_end = 1, 250
+    FX.snowfall((WX, RL / 2 + 0.3, 0.6), size=(2.6, 0.4, 2.2), count=900, flake=0.008, fall=0.8, drift=(0.2, 0), seed=21)
+    for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "POINT"]: FX.lamp_flicker(o, amount=0.04)
+    sc.frame_set(120)
+R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "-0.6")))
+sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

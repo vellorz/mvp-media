@@ -89,6 +89,13 @@ PRESETS = {
         target=dict(luma=.50, sat=.39, colorful=89), band=dict(luma=.08, sat=.12, colorful=30),
         notes=["customs hut (buildings.customs_hut, own sign text), boom barrier (buildings.boom_barrier BAROPEN deg), fish stall (buildings.fish_stall)",
                "low December sun 12 deg, warm; snow light; OPEN: day sky needs big 3D cumulus like Rick (CLOUD kit)"]),
+    "livingroom": dict(
+        script="test_livingroom.py", rick="#23 16.5 s assay office (night interior band); our Reykjavik Christmas Eve living room S15/S26 (also S12/S17)",
+        env=dict(CAMFILL="100", FX="1", PITCH="78", LENS="20", YAW="14", CAMLOC="1.6,-2.6,1.45", CHARL="0.2,-0.7,0", TREES="1.75", TREEFULL="2"),
+        target=dict(luma=.34, sat=.555, colorful=55), band=dict(luma=.05, sat=.12, colorful=20),
+        notes=["scanned wood floor + plaster walls + white plank ceiling, back-wall window onto a snowy night street (FX snow)",
+               "hero = fir tree x3 rotated copies, 70 warm bulbs, baubles, star, presents; Advent candle arch on the sill; wall clock on the back wall",
+               "Poly Haven sofa/armchair/bookshelf/ottoman/plant/frames/clock; floor lamp own-built; DAY variant: not built (use EXPO up + no FX)"]),
 }
 
 def measure(path):

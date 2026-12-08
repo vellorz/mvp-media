@@ -298,6 +298,90 @@ def _inside(pt, poly):
     return ins
 
 
+
+# v7 (owner 23:58Z "there are numerous faces with broken eye drawings still"): behind glasses the traced eye scraps are replaced
+# by CLEAN eyes drawn per face type inside each lens (Rick's glasses eyes are simple: #12 lid + big dark iris under it, #13 open
+# grey pupil, #06 lid + iris). Matched pairs unless the face is a wink/skeptical. Brows and mouths stay traced.
+T7 = {}
+for _k, _v in {
+    'open': 'neutral innocent eager oh tongue smile grin cheesy_grin whistle',
+    'half': 'deadpan smug smug_grin frown annoyed queasy dazed proud',
+    'low': 'sleepy hypnotized_lids squint',
+    'wide': 'panic_rings starstruck terrified manic_grin surprise shock startle panic stunned hypnotized',
+    'happy': 'beam_open smug_laugh happy laugh open_smile proud_blush',
+    'closed': 'content sigh asleep blink closed_annoyed',
+    'squeeze': 'wince_o ouch cry_laugh squeeze wince',
+    'angry': 'angry_teeth shout_teeth snarl determined stern angry shout rage rage_red',
+    'angry_low': 'angry_squint',
+    'sad': 'sad_tilt worried nervous sad sad_tears',
+    'up': 'look_up', 'down': 'look_down', 'side': 'side_eye'}.items():
+    for _f in _v.split(): T7[_f] = (_k, _k)
+T7.update({'skeptical': ('half', 'open'), 'wink': ('open', 'happy'), 'wink_grin': ('open', 'happy')})
+STY7 = {'round13': dict(iris=(84, 79, 85), lid=False, d=0.40), 'rect12': dict(iris=(40, 30, 36), lid=True, d=0.46),
+        'grey06': dict(iris=(40, 30, 36), lid=True, d=0.44), 'cat06': dict(iris=(40, 30, 36), lid=True, d=0.46)}
+
+
+def _stroke(P, w):
+    """polyline -> filled outline polygon of width w (square ends)"""
+    L, R = [], []
+    for i, (x, y) in enumerate(P):
+        a = P[max(i - 1, 0)]; b = P[min(i + 1, len(P) - 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]; n = math.hypot(dx, dy) or 1; nx, ny = -dy / n * w / 2, dx / n * w / 2
+        L.append((x + nx, y + ny)); R.append((x - nx, y - ny))
+    return L + R[::-1]
+
+
+def _ell(cx, cy, rx, ry, a0=0, a1=360, n=36):
+    return [(cx + rx * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cy + ry * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
+
+
+def eyes7(kind, side, box, sty, HW):
+    """clean eye polygons for one lens. box = opening bbox; side 0 = screen-left lens (its nose side is +x)."""
+    ox0, oy0, ox1, oy1 = box; ow, oh = ox1 - ox0, oy1 - oy0; cx, cy = (ox0 + ox1) / 2, (oy0 + oy1) / 2
+    w = 0.030 * HW; K = 'K'; ir = sty['d'] * ow / 2; IC = list(sty['iris']); nose = 1 if side == 0 else -1
+    out = []
+    def iris(x, y, r=ir, below=None):
+        P = _ell(x, y, r, r)
+        if below is not None: P = _clip(P, [(ox0 - 50, below), (ox1 + 50, below), (ox1 + 50, oy1 + 50), (ox0 - 50, oy1 + 50)])
+        if len(P) >= 3: out.append({'fill': IC, 'pts': P})
+    def lid(y0, y1):   # y0 at the outer end, y1 at the nose end
+        xa, xb = (ox0 + 0.08 * ow, ox1 - 0.08 * ow)
+        ya, yb = (y0, y1) if nose > 0 else (y1, y0)
+        out.append({'fill': K, 'pts': _stroke([(xa, ya), (xb, yb)], w)})
+    lidded = sty['lid']
+    if kind in ('open', 'up', 'down', 'side', 'half', 'low', 'angry', 'angry_low', 'sad'):
+        dy = {'up': -0.16, 'down': 0.16}.get(kind, 0.0) * oh; dx = (0.16 * ow * -nose if kind == 'side' else 0.0)
+        if kind == 'side': dx = 0.16 * ow   # both irises to screen-right
+        ly = {'open': 0.24, 'up': 0.20, 'down': 0.32, 'side': 0.26, 'half': 0.42, 'low': 0.55, 'angry': 0.36, 'angry_low': 0.50, 'sad': 0.34}[kind]
+        y = oy0 + ly * oh
+        if kind in ('angry', 'angry_low'): y0, y1 = y - 0.10 * oh, y + 0.10 * oh
+        elif kind == 'sad': y0, y1 = y + 0.10 * oh, y - 0.10 * oh
+        else: y0 = y1 = y
+        if not lidded and kind in ('open', 'up', 'down', 'side'):
+            iris(cx + dx, cy + dy)
+        else:
+            iy = max(y0, y1) - 0.02 * oh + ir * 0.75 + dy
+            iris(cx + dx, min(iy, oy1 - ir * 0.6), below=min(y0, y1) if kind not in ('angry', 'angry_low', 'sad') else None)
+            if kind in ('angry', 'angry_low', 'sad'):   # clip the iris under the slanted lid
+                xa, xb = ox0 - 50, ox1 + 50; ya, yb = ((y0, y1) if nose > 0 else (y1, y0))
+                sa = (yb - ya) / max(ox1 - ox0, 1)
+                hp = [(xa, ya - sa * (ox0 - xa)), (xb, yb + sa * (xb - ox1)), (xb, oy1 + 80), (xa, oy1 + 80)]
+                if out: out[-1]['pts'] = _clip(out[-1]['pts'], hp)
+                if out and len(out[-1]['pts']) < 3: out.pop()
+            lid(y0, y1)
+    elif kind == 'wide':
+        out.append({'fill': K, 'pts': _stroke(_ell(cx, cy, 0.34 * ow, 0.34 * ow), w * 0.8)})
+        out.append({'fill': IC if not lidded else K, 'pts': _ell(cx, cy, 0.11 * ow, 0.11 * ow)})
+    elif kind == 'happy':
+        out.append({'fill': K, 'pts': _stroke(_ell(cx, cy + 0.14 * oh, 0.30 * ow, 0.26 * oh, 200, 340, 16), w)})
+    elif kind == 'closed':
+        out.append({'fill': K, 'pts': _stroke(_ell(cx, cy - 0.10 * oh, 0.30 * ow, 0.18 * oh, 20, 160, 16), w)})
+    elif kind == 'squeeze':
+        tip = (cx + nose * 0.20 * ow, cy); a = (cx - nose * 0.22 * ow, cy - 0.22 * oh); b = (cx - nose * 0.22 * ow, cy + 0.22 * oh)
+        out.append({'fill': K, 'pts': _stroke([a, tip, b], w)})
+    return out
+
+
 def _inbox(a, b, m=2):
     return a != b and a[0] >= b[0] - m and a[2] <= b[2] + m and a[1] >= b[1] - m and a[3] <= b[3] + m
 
@@ -313,7 +397,8 @@ def fit_eyes(cast, t, geo, G, HW):
         if id(p) in mids: continue
         x0, y0, x1, y1 = _bb(p['pts']); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; w, h = x1 - x0, y1 - y0
         info.append((p, cx, cy, w, h, (x0, y0, x1, y1)))
-    if os.environ.get('GLASSES16_SYM', '1') == '1':   # v6 (C16 23:50Z, archivist sheet): broken traces left one lens empty or
+    _k7 = T7.get(G.get('_face', '')) if (os.environ.get('GLASSES16_EYE7', '1') == '1' and G.get('_id') in STY7) else None
+    if os.environ.get('GLASSES16_SYM', '1') == '1' and not _k7:   # v6 (C16 23:50Z, archivist sheet): broken traces left one lens empty or
         # with a dot + offset ring; Rick's glasses faces have a matching pair. If one side's eye group is missing or < 35 % of the
         # other's area, drop it and mirror the good side about the face centre. Stray specks in the eye/brow band are dropped.
         grp = []
@@ -351,6 +436,19 @@ def fit_eyes(cast, t, geo, G, HW):
         brows = [q for q in mine if ey - 0.26 * HW < q[2] < ey - 0.045 * HW and q[4] < 0.75 * max(q[3], 1) and q[3] > 0.05 * HW]
         eyep = [q for q in mine if q not in brows and ey - 0.11 * HW < q[2] < ey + 0.12 * HW and q[4] < 0.30 * HW]
         eyep += [q for q in mine if q not in eyep and q not in brows and any(_inbox(q[5], e[5]) for e in eyep)]   # v6: pupils of a raised eye
+        k7 = T7.get(G.get('_face', '')) if os.environ.get('GLASSES16_EYE7', '1') == '1' else None
+        if k7 and G.get('_id') in STY7:
+            botf7 = max(o[3] for o in geo['outers']); topf7 = min(o[1] for o in geo['outers'])
+            mine7 = [q for q in info if (q[1] < mid) == (side == 0) and abs(q[1] - mid) < 0.50 * HW]
+            for q in mine7:   # every traced eye scrap on this side goes (3/4 traces put pupils outside the lens); clean eyes instead
+                if q not in brows and ((topf7 - 0.10 * HW < q[2] < botf7 + 0.10 * HW and q[4] < 0.35 * HW) or
+                                       (topf7 - 0.32 * HW < q[2] <= topf7 - 0.10 * HW and max(q[3], q[4]) < 0.08 * HW and q[4] > 0.5 * q[3])):   # + stray pupils above (round, not brows)
+                    q[0]['pts'] = [q[0]['pts'][0]] * 3
+            for p7 in eyes7(k7[side], side, (ox0, oy0, ox1, oy1), STY7[G['_id']], HW):
+                P_ = _rot(p7['pts'], (ox0 + ox1) / 2, (oy0 + oy1) / 2, geo.get('roll', 0))
+                C_ = _clip(P_, _convex(geo['lenses'][side]['inner']))
+                if len(C_) >= 3: t['polys'].append({'fill': p7['fill'], 'pts': C_})
+            eyep = []
         if eyep:
             # v4 (owner 21:57Z "the lens of the glasses dont properly cover the eyes like Rick has them do"): the eye FILLS the lens to
             # Rick's fraction (EYE4, measured on the Rick lens zooms), uniform scale (the expression's own shape is kept), then shrunk
@@ -466,6 +564,7 @@ def apply_v3(cast, force=False):
         geo = geometry(G, HW, 512, yn)
         roll = (c.get('glasses16') or {}).get('roll', ROLL5.get(G['_id'], 0.0))
         G['_neutral'] = fk.split('@')[0] in ('deadpan', 'neutral')
+        G['_face'] = fk.split('@')[0]
         geo = roll_geo(geo, 512, yn, roll)
         tb = fk.split('@')[0]; t0 = cast.TRACES.get(tb)
         saved = c.pop('glasses', None); of = X.rick_outfit(c); og = of.pop('glasses', None) if of else None

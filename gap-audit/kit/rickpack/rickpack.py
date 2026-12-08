@@ -550,6 +550,7 @@ def _finish_face2(ch):
     for d_ in os.environ.get('RICKPACK_FACE2_PATH', '/root/ext/f2/gap-audit/kit/face2').split(':'):
         if d_ and d_ not in sys.path: sys.path.insert(0, d_)
     import facemotion as FM
+    f2sig = hashlib.md5(b''.join(open(os.path.join(os.path.dirname(FM.__file__), n_), 'rb').read() for n_ in ('face2.py', 'facemotion.py'))).hexdigest()[:6]   # new face2 code = new cards
     FM._eyes_close = lambda k: k.split('@')[0] not in FM.NO_BLINK          # keys carry an angle suffix here
     beats = sorted(set(list(ch['faces']) + [(f, fc + '@F') for f, fc, _st in rp['swaps']]))
     if not beats: raise RickPackError(f"{ch['inst']}: no face keyed (pass face0 to L.char or call rp.listen)")
@@ -562,9 +563,9 @@ def _finish_face2(ch):
     uniq, seq = {}, []
     for f, k, P in frames:
         P = dict(P); ang = k[len(k.split('@')[0]):]
-        if role == 'listener' and ang not in ('', '@F') and 'look' not in P:   # G110: pupils toward the other character, head front
-            P['look'] = (0.03 if ang.startswith('@R') else -0.03, 0.0)
-        sig = k + '|' + json.dumps(P, sort_keys=True)
+        if role == 'listener' and ang not in ('', '@F') and 'look' not in P:   # G110: pupils toward the other character, HEAD FRONT
+            P['look'] = (0.03 if ang.startswith('@R') else -0.03, 0.0); k = k.split('@')[0] + '@F'   # front key: turned face2 cards still have faults (FM2)
+        sig = f2sig + '|' + k + '|' + json.dumps(P, sort_keys=True)
         if sig not in uniq: uniq[sig] = (k, P, 'f2_' + hashlib.md5(sig.encode()).hexdigest()[:10])
         seq.append((f, uniq[sig][2]))
     jobs = [dict(op='head2', kind=kind, fk=k, P=P, name=nm, out=SCRATCH + 'tex/') for k, P, nm in uniq.values()

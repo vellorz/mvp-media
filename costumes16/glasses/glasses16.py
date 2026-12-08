@@ -488,6 +488,56 @@ def fit_eyes(cast, t, geo, G, HW):
             lim = topf - G.get('brow_gap', 0.012) * HW
             if q[5][3] > lim:
                 d = q[5][3] - lim; q[0]['pts'] = [(a, b - d) for a, b in q[0]['pts']]
+    # v8 (owner 01:41Z: brows doubled/missing/broken, extra mouths, "no face"): on glasses kinds with a T7 face type the WHOLE
+    # upper face is drawn: every dark traced scrap except the mouth goes, a clean brow pair is drawn per eye type above the frame,
+    # and the mouth is reduced to one group (the cluster around its largest piece); a missing mouth gets Rick's deadpan tick.
+    if _k7 and os.environ.get('GLASSES16_FACE8', '1') == '1':
+        dark = lambda f: f == 'K' or (isinstance(f, (list, tuple)) and sum(f[:3]) < 260)
+        botf8 = max(o[3] for o in geo['outers']); lowq = []
+        for q in info:
+            if not dark(q[0].get('fill')): continue
+            if q[5][1] > botf8 + 0.04 * HW: lowq.append(q)   # lower face: judged against the mouth below
+            else: q[0]['pts'] = [q[0]['pts'][0]] * 3
+        BT = {'open': 'arch', 'half': 'flat', 'low': 'flat', 'wide': 'high', 'happy': 'arch', 'closed': 'arch', 'squeeze': 'angry',
+              'angry': 'angry', 'angry_low': 'angry', 'sad': 'sad', 'up': 'high', 'down': 'flat', 'side': 'flat'}
+        bw_ = 0.040 * HW
+        for side in (0, 1):
+            x0, y0, x1, y1 = geo['outers'][side]; cx = (x0 + x1) / 2; L_ = 0.86 * (x1 - x0); nose = 1 if side == 0 else -1
+            kind = _k7[side]; bt = BT.get(kind, 'arch')
+            if _k7[0] != _k7[1] and kind in ('open',) and G.get('_face') == 'skeptical': bt = 'high'
+            base = y0 - ((0.095 if bt == 'high' else 0.060) + (0.02 if G.get('_id') == 'cat06' else 0.0)) * HW
+            xo, xn = cx - nose * L_ / 2, cx + nose * L_ / 2
+            if bt == 'angry': P = [(xo, base - 0.035 * HW), (cx, base - 0.005 * HW), (xn, base + 0.030 * HW)]
+            elif bt == 'sad': P = [(xo, base + 0.025 * HW), (cx, base - 0.005 * HW), (xn, base - 0.035 * HW)]
+            elif bt == 'flat': P = [(xo, base + 0.008 * HW), (cx, base - 0.004 * HW), (xn, base + 0.008 * HW)]
+            else: P = [(xo, base + 0.018 * HW), (cx, base - 0.016 * HW), (xn, base + 0.014 * HW)]
+            P = [P[0]] + [((P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2 - 0.004 * HW)] + [P[1]] + \
+                [((P[1][0] + P[2][0]) / 2, (P[1][1] + P[2][1]) / 2 - 0.004 * HW)] + [P[2]]
+            if geo.get('roll'): P = _rot(P, geo['rc'][0], geo['rc'][1], geo['roll'])
+            t['polys'].append({'fill': 'K', 'pts': _stroke(P, bw_)})
+        live = [p for p in t['polys'] if id(p) in mids and len(set(map(tuple, p['pts']))) > 1]
+        if live:
+            botf8 = max(o[3] for o in geo['outers'])
+            low8 = [p for p in live if (_bb(p['pts'])[1] + _bb(p['pts'])[3]) / 2 > botf8 + 0.04 * HW and dark(p.get('fill'))] or live   # a piece up at the lens is never the mouth
+            big = max(low8, key=lambda p: (_bb(p['pts'])[2] - _bb(p['pts'])[0]) * max(_bb(p['pts'])[3] - _bb(p['pts'])[1], 0.02 * HW))
+            bx = _bb(big['pts']); m_ = 0.012 * HW   # only pieces touching the main mouth (teeth, tongue) stay
+            for p in live:
+                b = _bb(p['pts'])
+                if b[2] < bx[0] - m_ or b[0] > bx[2] + m_ or b[3] < bx[1] - m_ or b[1] > bx[3] + m_: p['pts'] = [p['pts'][0]] * 3
+            mouth = [p for p in mouth if len(set(map(tuple, p['pts']))) > 1]
+            for q in lowq:   # teeth lines inside the mouth stay; stray dark pieces elsewhere on the lower face go
+                b = q[5]
+                if b[2] < bx[0] - 0.02 * HW or b[0] > bx[2] + 0.02 * HW or b[3] < bx[1] - 0.02 * HW or b[1] > bx[3] + 0.02 * HW:
+                    q[0]['pts'] = [q[0]['pts'][0]] * 3
+        else:
+            for q in lowq: q[0]['pts'] = [q[0]['pts'][0]] * 3
+            my = botf8 + 0.16 * HW
+            xc8 = geo['xc']; k8 = _k7[0]
+            if k8 in ('happy', 'closed'): P8 = _ell(xc8, my - 0.03 * HW, 0.075 * HW, 0.04 * HW, 20, 160, 12)   # smile arc
+            elif k8 == 'sad': P8 = _ell(xc8, my + 0.03 * HW, 0.06 * HW, 0.03 * HW, 200, 340, 12)              # frown arc
+            else: P8 = [(xc8 - 0.05 * HW, my), (xc8 + 0.05 * HW, my - 0.006 * HW)]                                # deadpan tick
+            if k8 == 'wide': t['polys'].append({'fill': 'K', 'pts': _ell(xc8, my, 0.035 * HW, 0.045 * HW)})
+            else: t['polys'].append({'fill': 'K', 'pts': _stroke(P8, 0.032 * HW)})
     # v6 (C16 23:45Z): the mouth never touches the frame. Rick's glasses faces keep the mouth >= ~0.06 HW under the lens bottom
     # (#12 archivist, #13 teen, #06 grandma/fishwife); a wide nervous grin trace reached the rim. Move the whole mouth group down.
     if mouth and os.environ.get('GLASSES16_MOUTH', '1') == '1':

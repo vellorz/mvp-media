@@ -61,7 +61,7 @@ def _run_jobs(jobs):
     from PIL import Image
     kinds = set(j['kind'] for j in jobs if 'kind' in j)
     cast = FL = None
-    if any(j['op'] in ('head', 'lid', 'comp', 'pose', 'hands', 'split') for j in jobs): cast, FL = _build_cast(kinds)
+    if any(j['op'] in ('head', 'head2', 'lid', 'comp', 'pose', 'hands', 'split') for j in jobs): cast, FL = _build_cast(kinds)
     res = {}; comps = {}
     for i, j in enumerate(jobs):
         op = j['op']
@@ -72,6 +72,10 @@ def _run_jobs(jobs):
                 p = f"{j['out']}{j['kind']}_h_{j['fk']}.png"
                 if j['fk'] not in cast.C[j['kind']]['faces']: res[i] = None; continue
                 cast.head(j['kind'], j['fk']).save(p); res[i] = p
+            elif op == 'head2':   # G174 face2 card with per-frame motion params (facemotion.plan P: open_, bdy, browL/R, look, mouth sizes)
+                P = dict(j['P'])
+                if 'look' in P: P['look'] = tuple(P['look'])
+                p = f"{j['out']}{j['kind']}_h_{j['name']}.png"; cast.head(j['kind'], j['fk'], P).save(p); res[i] = p
             elif op == 'lid':   # facelife161 half / shut drawings for ANY cast member (G163 bug 7: the kit wrote teacher only)
                 fk = j['fk']; b = fk.split('@')[0]; a = fk[len(b):]
                 full = FL.render(fk, name=j['kind']); ne = FL.render(fk, ('eyes',), j['kind'])
@@ -511,6 +515,7 @@ def _finish_rp(ch, blink_every):
     L = _S['L']
     rp = ch['rp']; a, b = ch['rng']
     _resolve_reacts(ch)
+    if os.environ.get('RICKPACK_FACE2') == '1': return _finish_face2(ch)   # rule 636: facemotion is the ONE source of lids/swaps/talk
     rp['comp'] = bool(rp['say'] or rp['swaps'] or rp['acc'])
     if rp['comp']:   # Composer route: one full-opacity composite per frame state, keyed as plain faces (blinks are inside it)
         S = _speaker_plan(ch)
@@ -535,6 +540,48 @@ def _finish_rp(ch, blink_every):
     print('RICKPACK', ch['inst'], f"card route: {len(cl)} closures = {rp['stats']['per_s']}/s, {half} half-lid keys, at {cl}", flush=True)
     return ch
 
+
+def _finish_face2(ch):
+    """G174 rule 636 route: face2 cards driven per frame by face2/facemotion.plan (blinks ~0.95/s, blink-swaps, morphs, talk only on
+    rp.say lines = spoken lines (635), brow lifts on stressed words). No facelife161 lids, no LF/FL blink layer, no Composer.
+    Listeners (rp.listen) get role='listener' (x0.8 blinks) and pupils aimed toward the speaker with P look (G110), except on darts.
+    NOT YET: facemotion's head channel (sway/bob) is not keyed (hp carries react/roll keys)."""
+    L = _S['L']; rp = ch['rp']; a, b = ch['rng']; kind = ch['kind']
+    for d_ in os.environ.get('RICKPACK_FACE2_PATH', '/root/ext/f2/gap-audit/kit/face2').split(':'):
+        if d_ and d_ not in sys.path: sys.path.insert(0, d_)
+    import facemotion as FM
+    FM._eyes_close = lambda k: k.split('@')[0] not in FM.NO_BLINK          # keys carry an angle suffix here
+    beats = sorted(set(list(ch['faces']) + [(f, fc + '@F') for f, fc, _st in rp['swaps']]))
+    if not beats: raise RickPackError(f"{ch['inst']}: no face keyed (pass face0 to L.char or call rp.listen)")
+    words = []
+    for sy in rp['say']:
+        for w0, w1, w in _norm_words(sy['words'], sy['fps'], sy['offset']):
+            words.append((w0, w1, w.endswith(('!', '?')) or (w.isupper() and len(w) > 1), True))   # stress = !/? or CAPS (INFERRED)
+    role = 'listener' if rp.get('listen') else 'featured'
+    frames, _head = FM.plan(beats, a, b, words, seed=zlib.crc32(ch['inst'].encode()), role=role)
+    uniq, seq = {}, []
+    for f, k, P in frames:
+        P = dict(P); ang = k[len(k.split('@')[0]):]
+        if role == 'listener' and ang not in ('', '@F') and 'look' not in P:   # G110: pupils toward the other character, head front
+            P['look'] = (0.03 if ang.startswith('@R') else -0.03, 0.0)
+        sig = k + '|' + json.dumps(P, sort_keys=True)
+        if sig not in uniq: uniq[sig] = (k, P, 'f2_' + hashlib.md5(sig.encode()).hexdigest()[:10])
+        seq.append((f, uniq[sig][2]))
+    jobs = [dict(op='head2', kind=kind, fk=k, P=P, name=nm, out=SCRATCH + 'tex/') for k, P, nm in uniq.values()
+            if not os.path.exists(f"{SCRATCH}tex/{kind}_h_{nm}.png")]
+    os.makedirs(SCRATCH + 'tex/', exist_ok=True); build(jobs)
+    for k, P, nm in uniq.values():
+        p = f"{SCRATCH}tex/{kind}_h_{nm}.png"
+        if not os.path.exists(p): raise RickPackError(f"{ch['inst']} ({kind}): face2 could not draw {k} {P}")
+        if nm not in ch['F']: _add_face_plane(ch, nm, p)
+    ch['faces'] = []; prev = None
+    for f, nm in seq:
+        if nm != prev: ch['faces'].append((f, nm)); prev = nm
+    cl = [f for f, k, P in frames if P.get('open_') == 0.0]
+    n_cl = len([f for i, f in enumerate(cl) if not i or cl[i - 1] != f - 1])
+    rp['stats'] = dict(closures=n_cl, per_s=round(n_cl * 30 / (b - a + 1), 2), cards=len(uniq))
+    print('RICKPACK', ch['inst'], f"face2 route ({role}): {n_cl} closures = {rp['stats']['per_s']}/s, {len(uniq)} cards", flush=True)
+    return L._finish_pre573(ch, blink_every=10 ** 6)
 
 # =============================================================================================== gestures, hand table, props
 def gesture(ch, sx, key, pose, hold_to=None, calm=False, react=None, back=2, prop_ok=False):

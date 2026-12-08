@@ -50,6 +50,11 @@ water = bpy.data.materials.new("rk_harbourwater"); water.use_nodes = True; Nw, L
 pw.inputs["Base Color"].default_value = (*f3("WATERC", ".015,.07,.14"), 1); pw.inputs["Roughness"].default_value = float(E("WROUGH", "0.08")); pw.inputs["Specular IOR Level"].default_value = 0.6
 wv = Nw.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = float(E("WSCALE", "0.35")); wv.inputs["Distortion"].default_value = 6; wv.inputs["Detail"].default_value = 3
 bp = Nw.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = float(E("WBUMP", "0.25")); Lw.new(wv.outputs["Fac"], bp.inputs["Height"]); Lw.new(bp.outputs[0], pw.inputs["Normal"])
+if E("WRIPPLE", "0") == "1":   # S104 blind reader: 'flat turquoise plane': the wave ran on Generated coords of a 3 km plane (km-size waves) -> metre-scale ripples on Object coords + fine noise chop
+    tcw = Nw.new("ShaderNodeTexCoord"); mw_ = Nw.new("ShaderNodeMapping"); mw_.inputs["Scale"].default_value = (1.0, 2.6, 1.0); Lw.new(tcw.outputs["Object"], mw_.inputs[0]); Lw.new(mw_.outputs[0], wv.inputs["Vector"])
+    nzw = Nw.new("ShaderNodeTexNoise"); nzw.inputs["Scale"].default_value = float(E("WCHOP", "2.5")); nzw.inputs["Detail"].default_value = 4; Lw.new(mw_.outputs[0], nzw.inputs["Vector"])
+    mxw = Nw.new("ShaderNodeMath"); mxw.operation = "ADD"; Lw.new(wv.outputs["Fac"], mxw.inputs[0]); Lw.new(nzw.outputs["Fac"], mxw.inputs[1]); Lw.new(mxw.outputs[0], bp.inputs["Height"])
+    bp.inputs["Distance"].default_value = 0.05
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 600, -0.6)); wo = bpy.context.object; wo.scale = (3000, 1300, 1); bpy.ops.object.transform_apply(scale=True); wo.data.materials.append(water)
 # quay: timber deck on the left running away from camera, dark piles, bollards, crates, nets, lamp posts
 deck = bpy.data.materials.new("rk_deck"); deck.use_nodes = True; Nd, Ld = deck.node_tree.nodes, deck.node_tree.links; pd = Nd["Principled BSDF"]

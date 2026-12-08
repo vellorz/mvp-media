@@ -74,7 +74,7 @@ PRESETS = {
                "KIT2: scanned wood_floor_worn + painted_plaster_wall + 13 Poly Haven props, CAMFILL hidden warm key"]),
     "harbour": dict(
         script="test_harbour.py", rick="Rick NIGHT band, newest five (14 frames #21-#25 at luma < .33); our Reykjavik harbour",
-        env=dict(MOOND="1", MOONAZ="-12", MOONEL="16", HAZE="0.5", HAZES="6", HAZED="140", HAZEC=".20,.28,.50", GLOWMIX="-0.2", GLOWTH="0.5", GLOWSIZE="9", NEARDRESS="1", NEARSNOW="4", NDL="-2.25,0.1,0", FX="1", FARSHORE="1", MOREBOATS="1", FARWINE="10", KIT2="1", SHED2="1", DETAIL="1", BOAT2="1", FB1X="2.4", FB1Y="9", BOATRZ="-3", LAMPW="900", EXPO="0.35", SAT="1.0", BOATS="0",
+        env=dict(WRIPPLE="1", WSCALE="1.2", WBUMP="0.5", MOOND="1", MOONAZ="-12", MOONEL="16", HAZE="0.5", HAZES="6", HAZED="140", HAZEC=".20,.28,.50", GLOWMIX="-0.2", GLOWTH="0.5", GLOWSIZE="9", NEARDRESS="1", NEARSNOW="4", NDL="-2.25,0.1,0", FX="1", FARSHORE="1", MOREBOATS="1", FARWINE="10", KIT2="1", SHED2="1", DETAIL="1", BOAT2="1", FB1X="2.4", FB1Y="9", BOATRZ="-3", LAMPW="900", EXPO="0.35", SAT="1.0", BOATS="0",
                  SKYH=".24,.34,.58", SKYZ=".03,.05,.14", NEARH="-2.3,-0.3", YAW="2", PITCH="84", CAMLOC="-0.6,-0.4,1.3", CHX="-0.1", CHY="2.2"),
         target=dict(luma=.26, sat=.43, colorful=41, tex=6.7), band=dict(luma=.07, sat=.22, colorful=30, tex=2.4),
         notes=["buildings.shed tin sheds (red hero first), Poly Haven street_lamp_01 with the light 3.72 m under the head",
@@ -82,7 +82,7 @@ PRESETS = {
                "OPEN: boats (Fab on PC), nets/rope, sky upper third"]),
     "harbour_day": dict(
         script="test_harbour.py", rick="#21 18 s day (Rick DAY band); our Reykjavik customs quay, script S04-S07/S20-S21",
-        env=dict(SKYH=".38,.55,.85", SKYZ=".05,.18,.62", MOONE="6", SUNC="1.0,0.86,0.70", SUNEL="32", SUNAZ="140", HAZE="0.05", HAZEC=".55,.68,.88",
+        env=dict(WRIPPLE="1", WSCALE="1.2", WBUMP="0.5", SKYH=".38,.55,.85", SKYZ=".05,.18,.62", MOONE="6", SUNC="1.0,0.86,0.70", SUNEL="32", SUNAZ="140", HAZE="0.05", HAZEC=".55,.68,.88",
                  LAMPW="0", FARWINE="0.3", WATERC=".03,.08,.11", EXPO="1.2", SAT="1.15", HUB2="1", HUTY="-4.2", FX="1", SNOWN="2000", NEARSNOW="0", CLOUDN="8", CLOUDL=".95,.95,1", CLOUDSH=".42,.48,.64", CEMIT="0.1",
                  FARSHORE="1", MOREBOATS="1", KIT2="1", SHED2="1", DETAIL="1", BOAT2="1", FB1X="2.4", FB1Y="9", BOATRZ="-3", BOATS="0", NEARH="-2.3,-0.3",
                  CHX="-0.4", CHY="-2.4", YAW="24", PITCH="86", CAMLOC="0.6,-5.2,1.45", LENS="17", CLOUDSZ="3.0", CLOUDLOBES="40", CLOUDTALL="1.5", CLOUDFLAT="0.8", CLOUDDISP="0.06", CLOUDEL="0.08,0.3"),

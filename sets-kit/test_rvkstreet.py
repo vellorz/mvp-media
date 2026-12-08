@@ -249,6 +249,20 @@ if E("PHLAMPS", "0") == "1" and E("PHPROPS", "0") == "1":   # S102 blind reader:
     for sx in (-1, 1):
         for k in range(7):
             ph("street_lamp_01", (sx * (RW / 2 + 0.6), 4 + k * 14 + (7 if sx > 0 else 0), 0.12), 90 if sx < 0 else -90, 1.1)
+if E("SNOWLIFE", "0") == "1":   # S103 blind reader: snow sidewalk = uniform plane -> footprint trails, a shovelled strip, drifts against the walls
+    rf_ = random.Random(31); fpm = bpy.data.materials.new("rk_footprint"); fpm.use_nodes = True; pf_ = fpm.node_tree.nodes["Principled BSDF"]
+    pf_.inputs["Base Color"].default_value = (*f3("FPC", ".26,.32,.48"), 1); pf_.inputs["Roughness"].default_value = 0.6
+    for side_x, y0, y1 in ((-6.4, -6, 40), (-5.3, -4, 35), (-4.9, 10, 45)):
+        y = y0; k = 0
+        while y < y1:
+            x = side_x + (0.11 if k % 2 else -0.11) + rf_.uniform(-0.04, 0.04) + 0.25 * math.sin(y * 0.15)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.14, segments=12, ring_count=6, location=(x, y, 0.128)); o = bpy.context.object; o.scale = (0.42, 0.9, 0.015)
+            o.rotation_euler = (0, 0, rf_.uniform(-0.15, 0.15)); o.data.materials.append(fpm); o.visible_shadow = False
+            y += rf_.uniform(0.33, 0.42); k += 1
+    snowm_ = bpy.data.materials.get("rk_psnow") or bpy.data.materials.get("rk_snow")
+    for k in range(int(E("DRIFTN", "40"))):   # drifts against the facades (left side) and the kerb snow already exists
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=rf_.uniform(0.25, 0.5), location=(-(RW / 2 + 2.95), -4 + k * 1.2 + rf_.uniform(-0.3, 0.3), 0.08))
+        o = bpy.context.object; o.scale = (0.9, 2.0, 0.55); o.data.materials.append(snowm_)
 # --- camera ---
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "20")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_end = 5000
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam

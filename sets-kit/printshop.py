@@ -54,7 +54,7 @@ def _img_mat(name, path, rough=0.85):
 
 
 def build(box, rr, ph, bookm, RH=3.2, BY=3.2):
-    iron = DP.colour_pbr("metal_plate", tuple(map(float, E("IRONC", ".025,.024,.024").split(","))), tile=0.4, keep_hue=0.0)
+    iron = DP.colour_pbr("rusty_painted_metal", tuple(map(float, E("IRONC", ".025,.024,.024").split(","))), tile=0.4, keep_hue=0.0)   # cast iron is smooth painted, never tread plate
     gold = DP.colour_pbr("metal_plate", (.45, .30, .08), tile=0.3, keep_hue=0.8); gold.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 1.0
     oak = DP.colour_pbr("wood_table_001", (.12, .055, .02), tile=0.6)
     darkw = DP.colour_pbr("dark_wooden_planks", (.07, .03, .012), tile=0.8)

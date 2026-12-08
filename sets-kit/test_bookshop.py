@@ -230,6 +230,16 @@ if E("PRINT", "0") == "1":   # S95 print shop (script S09/S10/S23): press, type 
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "17")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_start = 0.05
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "-0.3,-1.6,1.35"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "0"))))
+if E("KEYSPOT", "0") != "0":   # S100 blind reader: one strong warm key pool + dark falloff instead of even fill
+    ks = bpy.data.lights.new("keyspot", "SPOT"); ks.energy = float(E("KEYSPOT")); ks.color = f3("KEYC", "1.0,.74,.46"); ks.spot_size = math.radians(float(E("KEYCONE", "55"))); ks.spot_blend = 0.6; ks.shadow_soft_size = 0.25
+    ko_ = bpy.data.objects.new("keyspot", ks); col.objects.link(ko_); ko_.location = f3("KEYL", "-1.5,-1.8,3.0")
+    ko_.rotation_euler = (Vector(f3("KEYT", "0.5,0.8,0.5")) - ko_.location).to_track_quat("-Z", "Y").to_euler(); ko_.visible_glossy = False
+if E("CASTLINK", "0") == "1" and "camfill" in bpy.data.objects:   # S100: fill lights only the cast (Cycles light linking)
+    cc_ = bpy.data.collections.new("castlit")
+    for o in bpy.data.objects:
+        if o.name.startswith("ca") and o.type == "MESH" and not o.name.startswith(("case", "cash")): cc_.objects.link(o)
+    bpy.data.objects["camfill"].light_linking.receiver_collection = cc_
+    print("CASTLINK", [o.name for o in cc_.objects])
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "0.0")))
 if E("FX", "0") == "1":   # S91: snow falling past the shop windows (between glass and street card), breathing practicals
     import fx as FX

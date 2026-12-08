@@ -46,7 +46,11 @@ def _build_cast(kinds):
     # ---- FACE2 HOOK (faces thread, G165 section 7): face2 replaces faces152's face-card drawing and installs AFTER it.
     # OFF by default: with RICKPACK_FACE2 unset this line does nothing and the cards are faces152's, as in int165/smoke165.
     # Turn on with rp.apply(L, face2=True) (sets RICKPACK_FACE2=1, which this build subprocess inherits). Face code is not here.
-    if os.environ.get('RICKPACK_FACE2') == '1': import face2; face2.apply(cast)
+    if os.environ.get('RICKPACK_FACE2') == '1':   # faces thread README load order: faces152 -> hair16 -> glasses16 -> face2 (G174)
+        for d_ in os.environ.get('RICKPACK_FACE2_PATH', '/root/ext/f2/gap-audit/kit/face2:/root/ext/c16/costumes16/hair:/root/ext/c16/costumes16/glasses').split(':'):
+            if d_ and d_ not in sys.path: sys.path.insert(0, d_)
+        import hair16, glasses16, face2
+        hair16.apply(cast); glasses16.apply(cast); face2.apply(cast)
     os.chdir(cwd); FL._CAST = cast
     return cast, FL
 

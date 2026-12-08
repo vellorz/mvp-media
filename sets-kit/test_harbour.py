@@ -194,4 +194,14 @@ cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "-1.0,-2.5,1.6"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "-12"))))
 R.haze(start=80, depth=1200, amount=float(E("HAZE", "0.2")), color=(0.10, 0.16, 0.35))
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.2")), exposure=float(E("EXPO", "0.2")))
+if E("FX", "0") == "1":   # S91 moving FX layer (Rick ~45 % of frames): snowfall, boat exhaust, crawling water, breathing lamps
+    import fx as FX
+    sc.render.fps = 30; sc.frame_start, sc.frame_end = 1, 250
+    FX.snowfall((cam.location.x + 4, cam.location.y + 14, 0), size=(24, 30, 10), count=int(E("SNOWN", "9000")), flake=float(E("FLAKE", "0.02")), fall=1.0, drift=(0.3, 0), near_boost=float(E("NEARSNOW", "12")), cam=cam)
+    for o in [o for o in bpy.data.objects if o.name.startswith("fb") and o.type == "EMPTY" and "_" not in o.name]:
+        FX.chimney_smoke((o.location.x + 0.3, o.location.y - 2.2, 3.6), height=4.5, drift=(2.0, -0.5), r0=0.12, r1=0.7, seed=len(o.name))
+    FX.water_ripples(water)
+    for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "POINT"]: FX.lamp_flicker(o, amount=0.05)
+    sc.render.use_motion_blur = E("MBLUR", "1") == "1"; sc.render.motion_blur_shutter = 0.5
+    sc.frame_set(int(E("FXFRAME", "120")))
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

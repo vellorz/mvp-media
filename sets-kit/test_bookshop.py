@@ -225,4 +225,11 @@ cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "17")); cd.sensor_fi
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "-0.3,-1.6,1.35"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "0"))))
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "0.0")))
+if E("FX", "0") == "1":   # S91: snow falling past the shop windows (between glass and street card), breathing practicals
+    import fx as FX
+    sc.render.fps = 30; sc.frame_start, sc.frame_end = 1, 250
+    FX.snowfall((WX0 + 0.7, BY + 0.17, 0.4), size=(1.6, 0.2, 2.4), count=600, flake=0.008, fall=0.8, drift=(0.2, 0), seed=11)
+    if E("ROOM360", "0") == "1": FX.snowfall((0.0, float(E("FY", "-2.4")) - 0.3, 0.4), size=(2.2, 0.4, 2.4), count=900, flake=0.008, fall=0.8, drift=(0.2, 0), seed=12)
+    for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "POINT"]: FX.lamp_flicker(o, amount=0.04)
+    sc.frame_set(int(E("FXFRAME", "120")))
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

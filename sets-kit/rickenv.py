@@ -1,3 +1,4 @@
+import os
 """rickenv: Rick-look environment kit for our Blender cartoon engine (gap audit Dec 6 2026).
 Rick's sets (newest videos #21-#25 and most of 01-19) are stylised-realistic 3D: CC0-grade PBR surfaces with
 normal maps (cobbles, brick, plaster, planks, roof tiles), real 3D grass and trees, an HDRI sky with real clouds,
@@ -139,7 +140,7 @@ def grade_rick(scene=None, look="AgX - Base Contrast", exposure=0.0, bloom=True,
     if sat != 1.0:
         hs = N.new("CompositorNodeHueSat"); hs.inputs["Saturation"].default_value = sat; L.new(img, hs.inputs["Image"]); img = hs.outputs["Image"]
     if bloom:
-        gl = N.new("CompositorNodeGlare"); gl.glare_type = "FOG_GLOW"; gl.threshold = 0.85; gl.size = 7; gl.mix = -0.7; gl.quality = "MEDIUM"
+        gl = N.new("CompositorNodeGlare"); gl.glare_type = "FOG_GLOW"; gl.threshold = float(os.environ.get("GLOWTH", "0.85")); gl.size = int(os.environ.get("GLOWSIZE", "7")); gl.mix = float(os.environ.get("GLOWMIX", "-0.7")); gl.quality = "MEDIUM"
         L.new(img, gl.inputs["Image"]); img = gl.outputs["Image"]
     L.new(img, comp.inputs["Image"])
 

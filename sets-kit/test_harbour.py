@@ -119,6 +119,27 @@ crm = Nm.new("ShaderNodeValToRGB"); Lm.new(spm.outputs["Z"], crm.inputs[0]); crm
 crm.color_ramp.elements[1].position = 0.70; crm.color_ramp.elements[1].color = (0.70, 0.76, 0.92, 1); Lm.new(crm.outputs[0], pm.inputs["Base Color"]); pm.inputs["Roughness"].default_value = 0.8
 mt.data.materials.append(mm)
 for p in mt.data.polygons: p.use_smooth = True
+if E("FARSHORE", "0") == "1":   # S90 rule 657: the bay must read from every station: far shore with town lights behind and beside the quay
+    hillm = bpy.data.materials.new("rk_farhill"); hillm.use_nodes = True; hp = hillm.node_tree.nodes["Principled BSDF"]; hp.inputs["Base Color"].default_value = (0.05, 0.07, 0.12, 1); hp.inputs["Roughness"].default_value = 0.9
+    winf = emit("rk_farwin", (1.0, 0.68, 0.35), float(E("FARWINE", "6")))
+    housem = [S.flat_mat(f"rk_farhouse{i}", c, 0.7) for i, c in enumerate([(.35, .05, .04), (.6, .6, .58), (.05, .18, .26), (.5, .35, .06)])]
+    for (cx, cy, rz, ln) in ((0, -260, 0, 700), (300, 150, 90, 600), (-320, 120, 90, 500)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(cx, cy, -6), segments=32, ring_count=16); h = bpy.context.object
+        h.scale = (ln / 2, 40, 28) if rz == 0 else (40, ln / 2, 28); h.data.materials.append(hillm)
+        for k in range(70):   # houses along the shoreline, lit windows
+            t = rr.uniform(-0.42, 0.42) * ln; off = 36 + rr.uniform(0, 14)   # on the shore strip in FRONT of the hill, facing the quay
+            hx, hy = (cx + t, cy + (off if cy < 0 else -off)) if rz == 0 else (cx + (-off if cx > 0 else off), cy + t)
+            hh = rr.uniform(5, 9); o = box("farhouse", (hx, hy, hh / 2), (rr.uniform(6, 10), rr.uniform(6, 10), hh), rr.choice(housem))
+            fx_, fy_ = (0, 5.1 if cy < 0 else -5.1) if rz == 0 else ((-5.1 if cx > 0 else 5.1), 0)
+            for wz in ([hh * 0.35, hh * 0.7] if rr.random() < 0.75 else []):
+                box("farwin", (hx + fx_, hy + fy_, wz), (1.4 if rz == 0 else 0.1, 0.1 if rz == 0 else 1.4, 1.3), winf)
+        for k in range(6):   # streetlamps along the far shore read as a string of warm dots
+            t = (k / 5 - 0.5) * ln * 0.8; lx_, ly_ = (cx + t, cy + (33 if cy < 0 else -33)) if rz == 0 else (cx + (-33 if cx > 0 else 33), cy + t)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.9, location=(lx_, ly_, 6)); bpy.context.object.data.materials.append(winf)
+if E("MOREBOATS", "0") == "1" and E("BOAT2", "0") == "1":
+    import buildings as BLD
+    for i_, (bx, by, c_, rzb, ln_) in enumerate(((QX + 6.4, 50, (.05, .22, .40), 3, 12), (QX + 6.0, 40, (.62, .45, .04), -2, 10), (QX + 13.5, 20, (.08, .30, .12), 8, 11))):
+        BLD.fishing_boat((bx, by, -0.9), hull_rgb=c_, rz=rzb, name=f"fbm{i_}", length=ln_, seed=i_)
 if E("CHAR", "1") == "1":
     S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), (float(E("CHX", "-1.5")), float(E("CHY", "3.0")), 0.15), height=1.3, yaw=0.0, name="ca")
 if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow, Poly Haven harbour props by DRESSING R1-R8, near edge-cut stack

@@ -154,7 +154,7 @@ def fishing_boat(loc, length=11.0, beam=3.4, hull_rgb=(.60, .05, .04), rz=0.0, n
     gp = glass.node_tree.nodes["Principled BSDF"]; gp.inputs["Base Color"].default_value = (.02, .03, .05, 1); gp.inputs["Roughness"].default_value = 0.05
     win = bpy.data.materials.get("rk_wwin_lit") or bpy.data.materials.new("rk_wwin_lit"); win.use_nodes = True
     if not win.get("ok"):
-        Nw = win.node_tree.nodes; em = Nw.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1, .68, .35, 1); em.inputs["Strength"].default_value = 2.0
+        Nw = win.node_tree.nodes; em = Nw.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1, .68, .35, 1); em.inputs["Strength"].default_value = 0.9
         win.node_tree.links.new(em.outputs[0], Nw["Material Output"].inputs[0]); win["ok"] = 1
     parts = [hull]
     def b(n, l, s_, mat, bev=0.02): o = _box(f"{name}_{n}", l, s_, mat, bevel=bev); parts.append(o); return o

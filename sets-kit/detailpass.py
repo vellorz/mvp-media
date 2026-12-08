@@ -48,7 +48,8 @@ def book_spines(prefix="rk_book", tex="fabric_leather_02", tile=0.25, darken=0.5
     """S85: plain book boxes -> cloth/leather bound spines: scanned leather grain at the book's colour (darkened, Rick's
     book colours are deep not pastel), two dark bands near top and bottom, one gold title strip. Generated Z = spine height."""
     t = P.tex(tex); k = 1.0 / _mean_luma(t["diff"]); n_ = 0
-    for m in [m for m in bpy.data.materials if m.name.startswith(prefix)]:
+    for m in [m for m in bpy.data.materials if m.name.startswith(prefix) and not m.name.endswith("_lth") and not m.get("spined")]:
+        m["spined"] = 1
         p = m.node_tree.nodes.get("Principled BSDF")
         if p is None: continue
         rgb = tuple(p.inputs["Base Color"].default_value)[:3]

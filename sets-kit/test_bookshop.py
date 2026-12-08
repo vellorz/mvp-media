@@ -151,7 +151,7 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
     if E("DETAIL", "0") == "1":   # S85 detail pass: no plain blocks (owner 21:51Z)
         import detailpass as DP
         if "till" in bpy.data.objects: bpy.data.objects["till"].hide_render = True; ph("CashRegister_01", (1.95, 1.3, 1.045), 200, float(E("TILLS", "0.45")))
-        DP.run([("countertop", "wood_table_worn", (.17, .07, .025), 0.8), ("counter", "dark_wood", (.09, .035, .012), 0.8),
+        DP.run([("countertop", "wood_table_001", (.14, .06, .02), 0.6), ("counter", "dark_wood", (.09, .035, .012), 0.8),
                 ("beam", "dark_wooden_planks", (.06, .025, .01), 1.2), ("shelf", "wood_table_001", (.11, .045, .015), 0.6),
                 ("upright", "wood_table_001", (.09, .035, .012), 0.6), ("winframe", "white_planks_clean", (.62, .60, .52), 0.6),
                 ("ceiling", "brown_planks_05", (.12, .05, .02), 1.2)])
@@ -171,7 +171,7 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
                 for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.name.startswith("pend") and abs(o.location.x - x_) < 0.01]: o.location.z = (RH - 0.02) - 1.40   # just under the 1.34 m lamp's shade, else the shade blocks it
                 print("PENDANT", x_, emp_.name, tuple(round(v, 2) for v in emp_.location), len(objs_))
         for nm_, loc_, rz_ in (("hanging_picture_frame_03", (-2.93, 0.2, 1.7), 90), ("hanging_picture_frame_03", (-2.93, -0.6, 1.55), 90), ("mantel_clock_01", (1.3, 1.35, 1.045), 190),
-                               ("vintage_oil_lamp", (2.3, 1.15, 1.045), 0), ("wooden_bookshelf_worn", (-2.6, -0.9, 0), 90)):
+                               ("vintage_oil_lamp", (2.3, 1.15, 1.045), 0), ("binder_notebook", (1.62, 1.12, 1.045), 75), ("vintage_binocular", (2.15, 1.05, 1.045), 30), ("wooden_bookshelf_worn", (-2.6, -0.9, 0), 90)):
             ph(nm_, loc_, rz_)
     if E("CAMFILL", "0") != "0":
         kd = bpy.data.lights.new("camfill", "AREA"); kd.energy = float(E("CAMFILL")); kd.color = (1.0, 0.85, 0.7); kd.size = 1.5
@@ -184,6 +184,43 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.01, 0.015, 0.04, 1)
 if E("CHAR", "1") == "1":
     S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "-0.5,1.2,0"), height=1.3, yaw=0.0, name="ca")
+if E("ROOM360", "0") == "1":   # S90 rule 657: the room must hold up from every station (Rick shoots a hub from 6-7 stations)
+    FY = float(E("FY", "-2.4"))
+    # walls on the open sides: right wall with a door to the back room, front wall with the street-side shop window + entrance
+    wmat = bpy.data.materials.get("rk_pwall_bs") or wall
+    box("rwall_a", (RWD / 2, 0.6, RH / 2), (0.2, 3.2, RH), wmat); box("rwall_b", (RWD / 2, 2.85, RH / 2), (0.2, 0.9, RH), wmat); box("rwall_t", (RWD / 2, 2.2 + 0.0, 2.6), (0.2, 0.5, RH - 2.1), wmat)
+    box("rwall_c", (RWD / 2, -1.6, RH / 2), (0.2, 1.8, RH), wmat)
+    dmat = S.flat_mat("rk_backdoor", (0.18, 0.08, 0.04), 0.5)
+    box("backdoor", (RWD / 2 - 0.06, 2.2, 1.05), (0.06, 0.9, 2.1), dmat, 0.01)
+    box("fwall_l", (-1.6, FY, RH / 2), (2.8, 0.2, RH), wmat); box("fwall_r", (2.4, FY, RH / 2), (1.2, 0.2, RH), wmat)
+    box("fwall_t", (0.4, FY, 2.85), (2.8, 0.2, 0.7), wmat); box("fwall_b", (0.0, FY, 0.3), (2.0, 0.2, 0.6), wmat)
+    gl = bpy.data.materials.get("rk_glass_t") or S.flat_mat("rk_glass2", (0.05, 0.08, 0.12), 0.05)
+    po2 = None
+    box("fwin_glass", (0.0, FY, 1.55), (2.0, 0.02, 1.9), gl)
+    box("fstreet", (0.0, FY - 0.6, 1.55), (2.6, 0.02, 2.6), bpy.data.materials.get("rk_outside") or gl)
+    box("fdoor", (1.4, FY, 1.05), (0.8, 0.08, 2.1), dmat, 0.01)
+    box("fdoorglass", (1.4, FY - 0.045, 1.45), (0.5, 0.02, 0.9), bpy.data.materials.get("rk_outside") or gl)
+    for (dx, dz, sx_, sz_) in [(-1.0, 0, 0.1, 2.0), (1.0, 0, 0.1, 2.0), (0, 0.95, 2.1, 0.1), (0, -0.95, 2.1, 0.12), (0, 0, 0.06, 1.9)]:
+        box("winframe", (dx, FY + 0.05, 1.55 + dz), (sx_, 0.14, sz_), frm, 0.01)
+    # window display: a low platform with book stacks, and a second shelving run on the right wall (copies of the back-wall units)
+    box("display", (0.0, FY + 0.35, 0.55), (1.9, 0.5, 0.1), wood, 0.01)
+    for k in range(5):
+        zc_ = 0.6
+        for j in range(rr.randint(2, 5)):
+            bh = rr.uniform(0.04, 0.07); box("sbook", (-0.75 + k * 0.38, FY + 0.35, zc_ + bh / 2), (0.28, 0.2, bh), rr.choice(bookm), rot=(0, 0, math.radians(rr.uniform(-10, 10)))); zc_ += bh
+    src = [o for o in bpy.data.objects if o.name.split(".")[0] in ("upright", "shelf", "book") and o.location.x < -0.4]
+    for o in src:
+        c = o.copy(); c.data = o.data; col.objects.link(c)
+        lx, ly = o.location.x, o.location.y - BY   # rotate the left half of the back run onto the right wall, facing -x
+        c.location = (RWD / 2 - 0.15 + ly + 0.15, 0.35 + (lx + 2.8) * 0.95 - 1.6, o.location.z); c.rotation_euler = (o.rotation_euler[0], o.rotation_euler[1], o.rotation_euler[2] + math.radians(90))
+    # ceiling + beams already span y -2.5..3.5; extend floor/ceiling to the front wall
+    sh_ = box("shell", (0, 1.0, RH / 2), (RWD + 1.2, 9.0, RH + 1.2), wmat); sh_.data.flip_normals() if hasattr(sh_.data, "flip_normals") else None   # closes every seam: from inside, gaps show wall not void
+    hb_ = bpy.data.lights.new("doorbell_lamp", "POINT"); hb_.energy = 40; hb_.color = (1, .7, .4); hl_ = bpy.data.objects.new("doorbell_lamp", hb_); hl_.location = (1.4, FY + 0.4, 2.5); col.objects.link(hl_)
+    if E("DETAIL", "0") == "1":
+        import detailpass as DP
+        DP.run([("display", "wood_table_worn", (.17, .07, .025), 0.8), ("backdoor", "weathered_planks", (.10, .05, .025), 0.8), ("fdoor", "weathered_planks", (.10, .05, .025), 0.8),
+                ("winframe", "white_planks_clean", (.62, .60, .52), 0.6)])
+        DP.book_spines(darken=float(E("BOOKDARK", "0.45")))
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "17")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_start = 0.05
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "-0.3,-1.6,1.35"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "0"))))

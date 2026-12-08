@@ -7,3 +7,5 @@ rvk6t: sha 0ae07564 = rvk6s + seat130_patch (fitted hats +0.07 D; hats70 SEAT130
 22:34Z rvk6w sha e5f6dc79: 670/671/673 cards + retraces + HUE16 coats + 3D hats with hatink layer (Freestyle pass, no override). armcheck 0, BACKHEAD PASS. Next: tex674 (674 bodies, ink legs, 633 faces, hair16, glasses) -> rvk6x.
 
 03:09Z rvk6x sha f3b73159: rule 674 bodies (hem 480/hip 455, SIL16W shoulder, ink legs, DETAIL16, ARM16 q_ranges), rule 633 faces (faces152 r2, deadpan rest), hair16 936983e, glasses v8 8be590c, ink INK_RGB 50,40,45, rule 634 S06 prop-show push. armcheck 0, BACKHEAD PASS. Next build: cry_laugh 944faba, sets-kit presets.
+
+Dec 8 ink: compositor ring colour CINK_RGB 45,28,37 (reads 38,22,30 after AgX Punchy, was plum 46,28,54 -> 39,22,48); FX ring same. rvk6s patched in place by ink/cink.py (backup rvk6s_pre_cink). stills6 now scales ring px to still width (540 stills had 2.7x thick lumpy rings; 2K video unaffected).

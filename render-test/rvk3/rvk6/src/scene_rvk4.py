@@ -498,7 +498,7 @@ dl1 = N_('CompositorNodeDilateErode'); dl1.name = 'ink_dil'; dl1.mode = 'DISTANC
 tr = N_('CompositorNodeTranslate'); tr.name = 'ink_tr'; tr.inputs['X'].default_value = 5
 mxm = N_('CompositorNodeMath'); mxm.operation = 'MAXIMUM'
 ring = N_('CompositorNodeMath'); ring.operation = 'SUBTRACT'; ring.use_clamp = True
-inkc = N_('CompositorNodeMixRGB'); inkc.blend_type = 'MIX'; inkc.inputs[2].default_value = (0.027, 0.011, 0.036, 1.0)   # plum ink (46,28,54) linear
+inkc = N_('CompositorNodeMixRGB'); inkc.name = 'ink_col'; inkc.blend_type = 'MIX'; inkc.inputs[2].default_value = (*[(lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)(int(v) / 255) for v in os.environ.get('CINK_RGB', '45,28,37').split(',')], 1.0)   # Dec 8 (costume thread: ring read violet 39-43/21-28/46-49 vs Rick 38,22,30): input 45,28,37 reads 38,22,30 after AgX Punchy (test l607/ink/inktest.py); old plum 46,28,54 = CINK_RGB=46,28,54
 dl2 = N_('CompositorNodeDilateErode'); dl2.name = 'rim_dil'; dl2.mode = 'DISTANCE'; dl2.distance = 4
 rsb = N_('CompositorNodeMath'); rsb.operation = 'SUBTRACT'; rsb.use_clamp = True
 mu = N_('CompositorNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 0.0   # rule 479 (owner Dec 3): no white outline   # r10 (verifier row 12: no visible pale wrap at 0.24 screen): an even cream band
@@ -558,7 +558,7 @@ fgm = N_('CompositorNodeMixRGB'); fgm.blend_type = 'MIX'; lk(i4b.outputs[0], fgm
 id6 = N_('CompositorNodeIDMask'); id6.index = 6; id6.use_antialiasing = True; lk(next(o_ for o_ in rl.outputs if o_.name in ('IndexOB', 'Object Index')), id6.inputs[0])
 fxd = N_('CompositorNodeDilateErode'); fxd.name = 'fx_dil'; fxd.mode = 'DISTANCE'; fxd.distance = 3; lk(id6.outputs[0], fxd.inputs[0])
 fxr = N_('CompositorNodeMath'); fxr.operation = 'SUBTRACT'; fxr.use_clamp = True; lk(fxd.outputs[0], fxr.inputs[0]); lk(id6.outputs[0], fxr.inputs[1])
-fxm = N_('CompositorNodeMixRGB'); fxm.blend_type = 'MIX'; fxm.inputs[2].default_value = (0.027, 0.011, 0.036, 1.0); lk(fxr.outputs[0], fxm.inputs[0]); lk(fgm.outputs[0], fxm.inputs[1])
+fxm = N_('CompositorNodeMixRGB'); fxm.name = 'ink_col_fx'; fxm.blend_type = 'MIX'; fxm.inputs[2].default_value = inkc.inputs[2].default_value[:]; lk(fxr.outputs[0], fxm.inputs[0]); lk(fgm.outputs[0], fxm.inputs[1])
 lk(fxm.outputs[0], co_.inputs['Image'])   # r20 (verifier row 17: steam/POP puffs had no dark border): 3 px plum border around every FX card
 fgo = N_('CompositorNodeOutputFile'); fgo.name = 'fg_mask_out'; fgo.base_path = '//fgmask/'; fgo.format.file_format = 'PNG'; fgo.format.color_mode = 'BW'
 fgo.file_slots[0].path = 'fg_'; lk(i4b.outputs[0], fgo.inputs[0])   # r19b (row 16): the occluder matte per frame, so the grade can keep its delivery sharpen + grain off the defocused hat

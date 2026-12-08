@@ -91,7 +91,7 @@ PRESETS = {
                "low December sun 12 deg, warm; snow light; OPEN: day sky needs big 3D cumulus like Rick (CLOUD kit)"]),
     "livingroom": dict(
         script="test_livingroom.py", rick="#23 16.5 s assay office (night interior band); our Reykjavik Christmas Eve living room S15/S26 (also S12/S17)",
-        env=dict(CAMFILL="150", CASTLINK="1", KEYSPOT="600", KEYL="-1.2,-2.2,2.5", KEYT="0.2,-0.2,0.4", LAMPW="220", TREEW="120", WINW="30", EXPO="-0.2", BEAMS="1", OTTL="0.85,-1.75,0", PENDL="-0.3,0.8,0",
+        env=dict(WALLC=".08,.20,.19", WINW="140", SAT="1.15", CEILC=".32,.24,.16", CAMFILL="150", CASTLINK="1", KEYSPOT="600", KEYL="-1.2,-2.2,2.5", KEYT="0.2,-0.2,0.4", LAMPW="220", TREEW="120", EXPO="-0.2", BEAMS="1", OTTL="0.85,-1.75,0", PENDL="-0.3,0.8,0",
                  FX="1", PITCH="78", LENS="20", YAW="14", CAMLOC="1.6,-2.6,1.45", CHARL="0.2,-0.7,0", TREES="1.75", TREEFULL="2"),
         target=dict(luma=.34, sat=.555, colorful=55), band=dict(luma=.05, sat=.12, colorful=20),
         notes=["scanned wood floor + plaster walls + white plank ceiling, back-wall window onto a snowy night street (FX snow)",

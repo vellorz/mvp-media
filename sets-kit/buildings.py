@@ -2,7 +2,8 @@
 framed windows with mullions + sills, plank or shutter door, downpipe, roof snow that follows the slope, base grime.
 shed(loc=(x,y,0), w (along X = facing direction depth), d (along Y = frontage), h, rgb, face=+1 (front faces +X) ...)"""
 import bpy, math
-import detailpass as DP
+import detailpass as DP, os
+E_ = os.environ.get   # S92 T029: Rick house walls/doors are CLEAN (wear none 22/27): default to clean scans, rust/weathered only on request
 from mathutils import Vector
 def _box(name, loc, size, mat, rot=(0, 0, 0), bevel=0.0, col=None):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); o = bpy.context.object; o.name = name; o.scale = size
@@ -27,7 +28,7 @@ def _ribs(m, pitch=0.076, strength=0.5):
 def shed(loc, w, d, h, rgb, face=1, pitch=22, trim=(.85, .84, .80), roof_rgb=(.20, .20, .22), win_lit=1.0, nwin=2, door=True, snow=True, seed=0):
     x, y, z = loc; parts = []
     wall = DP.colour_pbr("corrugated_iron_02", rgb, tile=0.9, keep_hue=0.15, normal=1.4); _ribs(wall)
-    roofm = DP.colour_pbr("rusty_corrugated_iron", roof_rgb, tile=1.2, keep_hue=0.3, normal=1.4)
+    roofm = DP.colour_pbr(E_("ROOFTEX", "corrugated_iron"), roof_rgb, tile=1.2, keep_hue=0.1, normal=1.4); _ribs(roofm, pitch=0.12)
     trm = DP.colour_pbr("white_planks_clean", trim, tile=0.8)
     darkm = DP.colour_pbr("rusty_metal_02", (.10, .10, .11), tile=0.6)
     # walls: body + gable prism (ridge along Y)
@@ -65,7 +66,7 @@ def shed(loc, w, d, h, rgb, face=1, pitch=22, trim=(.85, .84, .80), roof_rgb=(.2
             parts.append(_box("wframe", (fx + face * 0.03, wy + dy, 2.0 + dz), (0.06, sy, sz), trm))
         parts.append(_box("wsill", (fx + face * 0.08, wy, 1.4), (0.16, 1.24, 0.06), trm, bevel=0.01))
     if door:
-        dm = DP.colour_pbr("weathered_planks", (.28, .20, .14), tile=0.8)
+        dm = DP.colour_pbr(E_("DOORTEX", "white_planks_clean"), (.10, .05, .025), tile=0.8)
         parts.append(_box("sdoor", (fx + face * 0.02, dslot, 1.05), (0.06, 1.1, 2.1), dm, bevel=0.01))
         for dy, dz, sy, sz in ((-0.6, 0, 0.1, 2.2), (0.6, 0, 0.1, 2.2), (0, 1.12, 1.3, 0.1)):
             parts.append(_box("dframe", (fx + face * 0.05, dslot + dy, 1.05 + dz), (0.07, sy, sz), trm))

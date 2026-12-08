@@ -189,3 +189,60 @@ def fishing_boat(loc, length=11.0, beam=3.4, hull_rgb=(.60, .05, .04), rz=0.0, n
     root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
     for o in parts: o.parent = root
     root.location = loc; root.rotation_euler = (0, 0, math.radians(rz)); return root
+
+def _stripes_mat(name, c1, c2, scale=6.0, axis="X"):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sp.inputs[0])
+    mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = scale; L.new(sp.outputs[axis], mu.inputs[0])
+    fr = N.new("ShaderNodeMath"); fr.operation = "FRACT"; L.new(mu.outputs[0], fr.inputs[0]); gt = N.new("ShaderNodeMath"); gt.operation = "GREATER_THAN"; gt.inputs[1].default_value = 0.5; L.new(fr.outputs[0], gt.inputs[0])
+    mx = N.new("ShaderNodeMixRGB"); L.new(gt.outputs[0], mx.inputs["Fac"]); mx.inputs["Color1"].default_value = (*c1, 1); mx.inputs["Color2"].default_value = (*c2, 1); L.new(mx.outputs[0], p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = 0.4; return m
+def boom_barrier(loc, length=4.0, rz=0.0, open_deg=0.0):
+    """customs boom gate: base cabinet + red/white striped round arm (pivot at the cabinet) + rest post. Built in local coords, parented to one host."""
+    host = bpy.data.objects.new("boom_root", None); bpy.context.scene.collection.objects.link(host); host.location = loc; host.rotation_euler = (0, 0, math.radians(rz))
+    piv = bpy.data.objects.new("boom_pivot", None); bpy.context.scene.collection.objects.link(piv); piv.parent = host; piv.location = (0, 0, 0.95); piv.rotation_euler = (0, -math.radians(open_deg), 0)
+    cab = DP.colour_pbr("metal_plate", (.55, .55, .52), tile=0.4)
+    for o in (_box("bb_cab", (0, 0, 0.5), (0.35, 0.35, 1.0), cab, bevel=0.03), _box("bb_cap", (0, 0, 1.03), (0.42, 0.42, 0.06), DP.colour_pbr("metal_plate", (.08, .08, .09), tile=0.3), bevel=0.02)): o.parent = host
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.055, depth=length, location=(length / 2 + 0.2, 0, 0), rotation=(0, math.radians(90), 0))
+    arm = bpy.context.object; arm.name = "bb_arm"; arm.data.materials.append(_stripes_mat("rk_boomstripe", (.75, .03, .02), (.85, .85, .83), scale=2.2, axis="Z")); arm.parent = piv
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.04, depth=0.85, location=(length + 0.2, 0, 0.42)); rp = bpy.context.object; rp.data.materials.append(cab); rp.parent = host
+    return host
+def customs_hut(loc, rgb=(.70, .70, .66), trim_rgb=(.50, .03, .02), sign_text="TOLLUR"):
+    """small customs booth: buildings.shed scaled down (gable, trims, windows on 3 sides, door) + a sign board"""
+    parts = shed(loc, 2.8, 2.6, 2.5, rgb, face=1, pitch=25, trim=trim_rgb, nwin=1, door=True, win_lit=0.6)
+    x, y, z = loc
+    sg = _box("hut_sign", (x + 1.48, y + 1.3, 2.85), (0.06, 1.6, 0.36), DP.colour_pbr("white_planks_clean", (.80, .80, .78), tile=0.5), bevel=0.01); parts.append(sg)
+    try:
+        bpy.ops.object.text_add(location=(x + 1.52, y + 1.3, 2.85), rotation=(math.radians(90), 0, math.radians(90))); t = bpy.context.object; t.data.body = sign_text
+        t.data.align_x = "CENTER"; t.data.align_y = "CENTER"; t.data.size = 0.24; t.data.extrude = 0.005
+        f = os.environ.get("FONT", "/mnt/project-files/modern-vista-social/research/rick-style-spec/new-analysis-14-gap-audit/kit/fonts/Poppins-Bold.ttf")
+        if os.path.exists(f): t.data.font = bpy.data.fonts.load(f, check_existing=True)
+        tm = bpy.data.materials.new("rk_hutsigntext"); tm.use_nodes = True; tm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.05, .08, .25, 1); t.data.materials.append(tm); parts.append(t)
+    except Exception as ex: print("hut sign text skipped", ex)
+    return parts
+def fish_stall(loc, rz=0.0, awning=((.75, .05, .04), (.85, .85, .83))):
+    """quay fish stall: plank table on trestles, ice trays with rows of silver fish, striped awning on poles, chalk price board"""
+    host = bpy.data.objects.new("fishstall_root", None); bpy.context.scene.collection.objects.link(host); host.location = loc; host.rotation_euler = (0, 0, math.radians(rz))
+    x, y, z = 0.0, 0.0, 0.0; parts = []; wood = DP.colour_pbr("wood_table_001", (.12, .05, .02), tile=0.6)
+    parts.append(_box("fs_top", (x, y, z + 0.85), (2.2, 0.9, 0.06), wood, bevel=0.01))
+    for sx in (-0.95, 0.95):
+        for sy in (-0.35, 0.35): parts.append(_box("fs_leg", (x + sx, y + sy, z + 0.42), (0.07, 0.07, 0.84), wood, bevel=0.005))
+    ice = bpy.data.materials.get("rk_ice") or bpy.data.materials.new("rk_ice"); ice.use_nodes = True; ip = ice.node_tree.nodes["Principled BSDF"]; ip.inputs["Base Color"].default_value = (.85, .9, .95, 1); ip.inputs["Roughness"].default_value = 0.15
+    fishm = bpy.data.materials.get("rk_fish") or bpy.data.materials.new("rk_fish"); fishm.use_nodes = True; fp = fishm.node_tree.nodes["Principled BSDF"]; fp.inputs["Base Color"].default_value = (.55, .58, .62, 1); fp.inputs["Metallic"].default_value = 0.6; fp.inputs["Roughness"].default_value = 0.25
+    for k, tx in enumerate((-0.6, 0.15, 0.85)):
+        parts.append(_box("fs_tray", (x + tx, y, z + 0.92), (0.62, 0.7, 0.08), ice, bevel=0.02))
+        for j in range(5):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(x + tx, y - 0.26 + j * 0.13, z + 0.98), segments=12, ring_count=8)
+            f_ = bpy.context.object; f_.scale = (3.8, 1.0, 0.55); f_.rotation_euler = (0, 0, math.radians(8 * (j % 2 * 2 - 1))); f_.data.materials.append(fishm); parts.append(f_)
+            bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.07, depth=0.1, location=(x + tx + 0.25, y - 0.26 + j * 0.13, z + 0.98), rotation=(0, math.radians(90), 0)); bpy.context.object.data.materials.append(fishm); parts.append(bpy.context.object)
+    pole = DP.colour_pbr("metal_plate", (.08, .08, .09), tile=0.3)
+    for sx in (-1.1, 1.1):
+        for sy in (-0.5, 0.5):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.025, depth=2.2, location=(x + sx, y + sy, z + 1.1)); bpy.context.object.data.materials.append(pole); parts.append(bpy.context.object)
+    aw = _box("fs_awning", (x, y - 0.1, z + 2.15), (2.4, 1.3, 0.03), _stripes_mat("rk_awning", awning[0], awning[1], scale=4.0, axis="X"), rot=(math.radians(-12), 0, 0)); parts.append(aw)
+    parts.append(_box("fs_valance", (x, y - 0.75, z + 2.03), (2.4, 0.02, 0.18), _stripes_mat("rk_awning", awning[0], awning[1], scale=4.0, axis="X")))
+    parts.append(_box("fs_board", (x - 1.35, y - 0.3, z + 0.55), (0.04, 0.5, 0.7), DP.colour_pbr("metal_plate", (.02, .02, .025), tile=0.3), rot=(0, math.radians(-12), 0), bevel=0.01))
+    for o in parts: o.parent = host
+    return host

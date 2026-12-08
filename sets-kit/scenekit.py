@@ -80,6 +80,15 @@ PRESETS = {
         notes=["buildings.shed tin sheds (red hero first), Poly Haven street_lamp_01 with the light 3.72 m under the head",
                "scanned deck/snow, Poly Haven barrels/crates/lifebuoy/sea marker; near barrel stack edge-cut",
                "OPEN: boats (Fab on PC), nets/rope, sky upper third"]),
+    "harbour_day": dict(
+        script="test_harbour.py", rick="#21 18 s day (Rick DAY band); our Reykjavik customs quay, script S04-S07/S20-S21",
+        env=dict(SKYH=".45,.60,.86", SKYZ=".10,.26,.72", MOONE="5.0", SUNC="1.0,0.86,0.70", SUNEL="12", SUNAZ="140", HAZE="0.10", HAZEC=".55,.68,.88",
+                 LAMPW="0", FARWINE="0.3", WATERC=".03,.08,.11", EXPO="1.2", SAT="1.1", HUB2="1", HUTY="-4.2", FX="1", SNOWN="2000", NEARSNOW="0",
+                 FARSHORE="1", MOREBOATS="1", KIT2="1", SHED2="1", DETAIL="1", BOAT2="1", FB1X="2.4", FB1Y="9", BOATRZ="-3", BOATS="0", NEARH="-2.3,-0.3",
+                 CHX="-0.4", CHY="-2.4", YAW="24", PITCH="86", CAMLOC="0.6,-5.2,1.45", LENS="17"),
+        target=dict(luma=.50, sat=.39, colorful=89), band=dict(luma=.08, sat=.12, colorful=30),
+        notes=["customs hut (buildings.customs_hut, own sign text), boom barrier (buildings.boom_barrier BAROPEN deg), fish stall (buildings.fish_stall)",
+               "low December sun 12 deg, warm; snow light; OPEN: day sky needs big 3D cumulus like Rick (CLOUD kit)"]),
 }
 
 def measure(path):

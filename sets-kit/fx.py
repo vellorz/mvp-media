@@ -24,6 +24,11 @@ def snowfall(center, size=(30, 40, 12), count=2500, flake=0.018, fall=1.1, drift
     st.effector_weights.gravity = 0.0; st.brownian_factor = 0.15; st.render_type = "OBJECT"; st.instance_object = fl; st.particle_size = 1.0; st.size_random = 0.6
     st.use_rotations = False; ps.seed = seed
     em.show_instancer_for_render = False
+    try: st.use_render_emitter = False
+    except Exception: pass
+    inv = bpy.data.materials.get("fx_invisible") or bpy.data.materials.new("fx_invisible"); inv.use_nodes = True
+    Ni = inv.node_tree.nodes; [Ni.remove(n) for n in list(Ni) if n.type != "OUTPUT_MATERIAL"]; tr = Ni.new("ShaderNodeBsdfTransparent"); inv.node_tree.links.new(tr.outputs[0], Ni["Material Output"].inputs[0])
+    em.data.materials.append(inv); em.visible_shadow = False   # belt and braces: the emitter plane must never show (S93 day harbour showed it as a grey lid)
     if near_boost and cam is not None:   # a few big soft flakes right in front of the lens
         nm = bpy.data.materials.get("fx_snow_near") or _mat_snow().copy(); nm.name = "fx_snow_near"
         for k in range(int(near_boost)):

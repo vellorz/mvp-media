@@ -37,7 +37,7 @@ gr = N_.new("ShaderNodeValToRGB"); L_.new(sp_.outputs["Z"], gr.inputs[0])
 gr.color_ramp.elements[0].position = 0.0; gr.color_ramp.elements[0].color = (*f3("SKYH", ".14,.28,.62"), 1)
 gr.color_ramp.elements[1].position = 0.45; gr.color_ramp.elements[1].color = (*f3("SKYZ", ".010,.030,.20"), 1)
 bg = N_.new("ShaderNodeBackground"); o_ = N_.new("ShaderNodeOutputWorld"); L_.new(gr.outputs[0], bg.inputs[0]); L_.new(bg.outputs[0], o_.inputs[0])
-R.sun(elev_deg=20, az_deg=200, energy=float(E("MOONE", "0.7")), color=(0.55, 0.68, 1.0), angle_deg=2.0)
+R.sun(elev_deg=float(E("SUNEL", "20")), az_deg=float(E("SUNAZ", "200")), energy=float(E("MOONE", "0.7")), color=f3("SUNC", "0.55,0.68,1.0"), angle_deg=2.0)
 cm = S.puff_mat("rk_puff_h", lit=(0.40, 0.45, 0.65), shade=(0.15, 0.18, 0.32), emit=0.6)
 for i, (cx, cy, cz, sz) in enumerate([(-120, 500, 110, 100), (100, 560, 140, 130)]):
     S.stylised_cloud((cx, cy, cz), size=sz, n=14, seed=i + 31, mat=cm)
@@ -119,6 +119,11 @@ crm = Nm.new("ShaderNodeValToRGB"); Lm.new(spm.outputs["Z"], crm.inputs[0]); crm
 crm.color_ramp.elements[1].position = 0.70; crm.color_ramp.elements[1].color = (0.70, 0.76, 0.92, 1); Lm.new(crm.outputs[0], pm.inputs["Base Color"]); pm.inputs["Roughness"].default_value = 0.8
 mt.data.materials.append(mm)
 for p in mt.data.polygons: p.use_smooth = True
+if E("HUB2", "0") == "1":   # S93 the script's customs quay: customs hut + boom barrier at the quay head, fish stall on the quay
+    import buildings as BLD
+    BLD.customs_hut((QX - 1.4, float(E("HUTY", "-3.5")), 0.15), rgb=f3("HUTC", ".70,.70,.66"))
+    BLD.boom_barrier((QX + 0.4, float(E("BARY", "-1.2")), 0.15), length=float(E("BARL", "3.6")), open_deg=float(E("BAROPEN", "0")))
+    BLD.fish_stall((QX - 1.2, float(E("STALLY", "5.5")), 0.15), rz=90)
 if E("FARSHORE", "0") == "1":   # S90 rule 657: the bay must read from every station: far shore with town lights behind and beside the quay
     hillm = bpy.data.materials.new("rk_farhill"); hillm.use_nodes = True; hp = hillm.node_tree.nodes["Principled BSDF"]; hp.inputs["Base Color"].default_value = (0.05, 0.07, 0.12, 1); hp.inputs["Roughness"].default_value = 0.9
     winf = emit("rk_farwin", (1.0, 0.68, 0.35), float(E("FARWINE", "6")))
@@ -192,7 +197,7 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "20")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_end = 5000
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "-1.0,-2.5,1.6"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "-12"))))
-R.haze(start=80, depth=1200, amount=float(E("HAZE", "0.2")), color=(0.10, 0.16, 0.35))
+R.haze(start=80, depth=1200, amount=float(E("HAZE", "0.2")), color=f3("HAZEC", "0.10,0.16,0.35"))
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.2")), exposure=float(E("EXPO", "0.2")))
 if E("FX", "0") == "1":   # S91 moving FX layer (Rick ~45 % of frames): snowfall, boat exhaust, crawling water, breathing lamps
     import fx as FX

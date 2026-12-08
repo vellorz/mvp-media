@@ -243,6 +243,12 @@ if E("SHOP", "0") == "1":   # S96 bookshop exterior (S02/S03): shopfront with a 
         bo_ = o.modifiers.new("shopcut", "BOOLEAN"); bo_.operation = "DIFFERENCE"; bo_.object = cut_; bo_.solver = "EXACT"
     for (px, py, rz, kind) in [(-(RW / 2 + 0.35), float(E("PBY", "1.5")), 90, "pillar"), (xf_ + 0.12, SY0 + SWD + 1.9, -90, "wall")]:
         B.postbox((px, py, 0.12 if kind == "pillar" else 1.05), rz=rz, kind=kind)
+if E("PHLAMPS", "0") == "1" and E("PHPROPS", "0") == "1":   # S102 blind reader: lamp = plain cylinder + ball -> Poly Haven street_lamp_01 at the same spots
+    for o in [o for o in bpy.data.objects if o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name in ("rk_pole_rvk", "rk_lamp_rvk")]:
+        o.hide_render = True
+    for sx in (-1, 1):
+        for k in range(7):
+            ph("street_lamp_01", (sx * (RW / 2 + 0.6), 4 + k * 14 + (7 if sx > 0 else 0), 0.12), 90 if sx < 0 else -90, 1.1)
 # --- camera ---
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "20")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_end = 5000
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam

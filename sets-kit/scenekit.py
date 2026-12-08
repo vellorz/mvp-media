@@ -107,7 +107,7 @@ PRESETS = {
                "YAW 42 + CHARL 0.15,0.35,0 = press-centred station; daylight variant: raise EXPO, OUTE (window) and drop FX"]),
     "street_day_snow": dict(
         script="test_rvkstreet.py", rick="#21 18 s day (Rick DAY band); our Reykjavik bookshop exterior S02/S03 + snowy street with red postboxes S11",
-        env=dict(SEED="7", SHOP="1", SHOPLIT="2", STREETPROPS="1", PHOTO2="1", PHPROPS="1", SKYH=".38,.55,.85", SKYZ=".05,.18,.62", SKYTOP="0.5", SKYS="0.55",
+        env=dict(WALLSWAP="1", TINK="1.3", PHLAMPS="1", SEED="7", SHOP="1", SHOPLIT="2", STREETPROPS="1", PHOTO2="1", PHPROPS="1", SKYH=".38,.55,.85", SKYZ=".05,.18,.62", SKYTOP="0.5", SKYS="0.55",
                  MOONE="5", SUNEL="14", MOONAZ="60", SUNC="1,.85,.68", HAZEC=".55,.68,.88", HAZE="0.12", CLOUDL=".95,.95,1", CLOUDSH=".42,.48,.64", CEMIT="0.1",
                  WINE="0.12", LITP="0.3", LAMPW="0", LAMPE="0.3", STRANDS="0", BULBE="0.3", BULBW="0", CLOUDN="8", CLOUDSZ="3.0", CLOUDEL="0.12,0.4", SLUSH="0.8", ROADC=".40,.43,.50", WALKTEX="Snow010A", PBY="7",
                  CAMLOC="-4.9,-1.4,1.5", YAW="20", PITCH="90", LENS="24", CHX="-5.6", CHY="4.0", EXPO="0.2", SAT="1.2", CLOUDLOBES="34", CLOUDTALL="2.4", CLOUDFLAT="0.8"),

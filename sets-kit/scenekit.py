@@ -74,7 +74,7 @@ PRESETS = {
                "KIT2: scanned wood_floor_worn + painted_plaster_wall + 13 Poly Haven props, CAMFILL hidden warm key"]),
     "harbour": dict(
         script="test_harbour.py", rick="Rick NIGHT band, newest five (14 frames #21-#25 at luma < .33); our Reykjavik harbour",
-        env=dict(WRIPPLE="1", WSCALE="1.2", WBUMP="0.5", MOOND="1", MOONAZ="-12", MOONEL="16", HAZE="0.5", HAZES="6", HAZED="140", HAZEC=".20,.28,.50", GLOWMIX="-0.2", GLOWTH="0.5", GLOWSIZE="9", NEARDRESS="1", NEARSNOW="4", NDL="-2.25,0.1,0", FX="1", FARSHORE="1", MOREBOATS="1", FARWINE="10", KIT2="1", SHED2="1", DETAIL="1", BOAT2="1", FB1X="2.4", FB1Y="9", BOATRZ="-3", LAMPW="900", EXPO="0.35", SAT="1.0", BOATS="0",
+        env=dict(MOONA="3.8", WRIPPLE="1", WSCALE="1.2", WBUMP="0.5", MOOND="1", MOONAZ="-12", MOONEL="16", HAZE="0.5", HAZES="6", HAZED="140", HAZEC=".20,.28,.50", GLOWMIX="-0.2", GLOWTH="0.5", GLOWSIZE="9", NEARDRESS="1", NEARSNOW="4", NDL="-2.25,0.1,0", FX="1", FARSHORE="1", MOREBOATS="1", FARWINE="10", KIT2="1", SHED2="1", DETAIL="1", BOAT2="1", FB1X="2.4", FB1Y="9", BOATRZ="-3", LAMPW="900", EXPO="0.35", SAT="1.0", BOATS="0",
                  SKYH=".24,.34,.58", SKYZ=".03,.05,.14", NEARH="-2.3,-0.3", YAW="2", PITCH="84", CAMLOC="-0.6,-0.4,1.3", CHX="-0.1", CHY="2.2"),
         target=dict(luma=.26, sat=.43, colorful=41, tex=6.7), band=dict(luma=.07, sat=.22, colorful=30, tex=2.4),
         notes=["buildings.shed tin sheds (red hero first), Poly Haven street_lamp_01 with the light 3.72 m under the head",

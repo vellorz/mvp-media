@@ -37,6 +37,14 @@ for name, sp in S.items():
     hair = keep & (dist > 75)
     if sp.get('notyellow'): hair &= ~((R[..., 0] > 150) & (R[..., 1] > 130) & (R[..., 2] < 120))
     if sp.get('notpink'): hair &= ~((R[..., 0] - R[..., 2] > 25) & (Lm > 150))
+    if sp.get('nostraw'):   # the wheat straw and its ink edge, then close the notch it leaves in the lobe
+        yel = (R[..., 0] > 150) & (R[..., 1] > 120) & (R[..., 2] < 140) & (R[..., 0] - R[..., 2] > 50)
+        yel = cv2.dilate(yel.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+        rows = np.nonzero(yel.any(1))[0]
+        hair &= ~yel
+        n2, lab2, st2, _ = cv2.connectedComponentsWithStats(hair.astype(np.uint8))
+        if n2 > 1: hair = lab2 == (1 + np.argmax(st2[1:, 4]))
+        hair = cv2.morphologyEx(hair.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)) > 0
     if 'col' in sp:
         c0, tol = sp['col']; hair &= (np.abs(R - np.array(c0)).sum(2) < tol * 3) | (Lm < 70)
     if 'dark' in sp: hair &= Lm < sp['dark']
@@ -67,7 +75,9 @@ for name, sp in S.items():
     # Rick px -> our head space
     s = 811.0 / hw; hcx = (hx0 + hx1) / 2
     ys, xs = np.nonzero(hair); bx0, by0, bx1, by1 = xs.min(), ys.min(), xs.max(), ys.max()
-    if sp['cls'] == 'stache':   # anchored later to the mouth; store relative to the moustache's own bottom centre
+    if sp['cls'] == 'under_mouth':   # beard hangs from the mouth bottom: origin = its own top centre
+        ox, oy = X0 + (bx0 + bx1) / 2, Y0 + by0; tx, ty = 0, sp.get('ugap', 0) * 811
+    elif sp['cls'] == 'stache':   # anchored later to the mouth; store relative to the moustache's own bottom centre
         ox, oy = X0 + (bx0 + bx1) / 2, Y0 + by1; tx, ty = 0, 0
     else:                        # beards / stubble: head geometry, chin = head box bottom -> our chin 986
         ox, oy = hcx, hy1; tx, ty = 512, 932
@@ -84,7 +94,8 @@ for name, sp in S.items():
         for l in L:
             for p in l['polys']: p['pts'] = [[x, round(y + (by1 - sb1) * s, 1)] for x, y in p['pts']]
     if sp.get('cover'): gap = round(-0.02 * 811, 1)
+    if sp.get('gap_fix') is not None: gap = sp['gap_fix']
     res[name] = dict(cls=sp['cls'], layers=L, gap=gap, src=f"{b['video']}:{b['t']}", rick_hw=hw, note=sp.get('note', ''),
-                     w=round((bx1 - bx0) * s, 1), h=round((by1 - by0) * s, 1))
+                     own_mouth=bool(sp.get('own_mouth')), w=round((bx1 - bx0) * s, 1), h=round((by1 - by0) * s, 1))
     print(name, sp['cls'], [(l['fill'], len(l['polys'])) for l in L], 'w', res[name]['w'], 'h', res[name]['h'], 'gap', gap)
 json.dump(res, open('fh_c16_auto.json', 'w'))

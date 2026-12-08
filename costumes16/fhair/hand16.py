@@ -24,33 +24,20 @@ def build():
         layers=[dict(fill=[240, 240, 244], ink=22, polys=[dict(pts=_P(sage), hole=False)])],
         lines=[dict(col=[190, 190, 198], w=9, pts=_P([(-.2, .08), (-.2, .41)])), dict(col=[190, 190, 198], w=9, pts=_P([(.18, .04), (.18, .26)])),
                dict(col=[190, 190, 198], w=9, pts=_P([(-.05, .12), (-.06, .36)]))])
-    # white_jaw_beard (Rick #17 0:42 king): white jaw beard, blunt point ~0.3 HW below the chin (left half hidden by a shield: mirrored)
-    t, b = jaw(0.24, 0.07, 17)
-    out['white_jaw_beard'] = dict(cls='chin', src='17:42', note='left half hidden by a shield in Rick: mirrored from the right half',
-        layers=[dict(fill=[240, 240, 244], ink=22, polys=[dict(pts=_P(t + b, 512, 932), hole=False)])],
-        lines=[dict(col=[190, 190, 198], w=9, pts=_P([(x, -.02), (x * 0.8, .16)], 512, 932)) for x in (-.22, .0, .2)])
-    # short_jaw_beard_black (Rick #25 0:55 samurai): black jaw-wrap beard from the sideburns, fuzzy lower edge ~0.2 HW below the chin
-    t, _ = jaw(0.2, 0, 25)
-    bot = [(.48, -.04)] + _fuzzy((.48, -.04), (0, .21), 6, .02, 25) + [(0, .21)] + _fuzzy((0, .21), (-.48, -.04), 6, .02, 26) + [(-.48, -.04)]
-    out['short_jaw_beard_black'] = dict(cls='chin', src='25:55', note='low-res source (head 167 px): shape by hand on the grid',
-        layers=[dict(fill=[44, 36, 40], ink=0, polys=[dict(pts=_P(t + bot, 512, 932), hole=False)])],
-        lines=[dict(col=[78, 66, 70], w=7, pts=_P([(x, .0), (x * 0.9, .1)], 512, 932)) for x in (-.3, -.12, .08, .26)])
-    # full_hanging_beard_brown (Rick #22 0:10 soldier; ginger version 0:41): brown beard from ear to ear under the mouth line, rough
-    # hanging bottom ~0.42 HW below the chin, darker comb strokes; the auto trace ran into the blue armour, so it is drawn on the grid
-    t, _ = jaw(0.42, 0, 22, a0=28, a1=152, r=0.47)
-    bot = [(.46, .0)] + _fuzzy((.46, .0), (0, .42), 7, .03, 22) + [(0, .42)] + _fuzzy((0, .42), (-.46, .0), 7, .03, 23) + [(-.46, .0)]
-    out['full_hanging_beard_brown'] = dict(cls='chin', src='22:10', note='hand on the grid; ginger variant (22:41) = fill (176,96,44)',
-        layers=[dict(fill=[104, 72, 50], ink=16, polys=[dict(pts=_P(t + bot, 512, 932), hole=False)])],
-        lines=[dict(col=[70, 48, 36], w=8, pts=_P([(x, -.04), (x * 0.85, .26)], 512, 932)) for x in (-.3, -.15, .0, .15, .3)])
-    # grey_hatched_full_beard (Rick #03 0:12, 3/4 old man): grey full beard from the cheeks (up to the mouth line) round the jaw,
-    # hanging ~0.3 HW below the chin, darker hatch strokes; source is 3/4 and covered by a prop, so drawn on the grid
-    t, _ = jaw(0.3, 0, 3, a0=18, a1=162, r=0.47)
-    bot = [(.47, -.08)] + _fuzzy((.47, -.08), (0, .3), 6, .025, 3) + [(0, .3)] + _fuzzy((0, .3), (-.47, -.08), 6, .025, 4) + [(-.47, -.08)]
-    r_ = random.Random(31)
-    out['grey_hatched_full_beard'] = dict(cls='chin', src='03:12', note='3/4 source partly hidden: shape on the grid, Rick colour + hatch',
-        layers=[dict(fill=[204, 200, 202], ink=16, polys=[dict(pts=_P(t + bot, 512, 932), hole=False)])],
-        lines=[dict(col=[150, 146, 150], w=6, pts=_P([(x, y), (x + .02, y + .07)], 512, 932)) for x, y in
-               [(r_.uniform(-.4, .4), r_.uniform(-.12, .16)) for _ in range(16)]])
+    # white_jaw_beard (Rick #17 0:42 king): white beard from just under the mouth round the jaw, blunt point ~0.3 HW below the chin
+    out['white_jaw_beard'] = dict(cls='jaw', src='17:42', note='left half hidden by a shield in Rick: mirrored from the right half',
+        fill=[240, 240, 244], ink=22, depth=0.24, tip=0.07, fuzz=0, top=0.02, seed=17, strands=dict(col=[190, 190, 198], w=9, xs=[-.22, 0, .2], len=.2))
+    # short_jaw_beard_black (Rick #25 0:55 samurai): black jaw-wrap beard from just under the mouth, fuzzy edge ~0.2 HW below the chin
+    out['short_jaw_beard_black'] = dict(cls='jaw', src='25:55', note='low-res source (head 167 px): shape by hand on the grid',
+        fill=[44, 36, 40], ink=0, depth=0.2, tip=0, fuzz=0.02, top=0.03, seed=25, strands=dict(col=[78, 66, 70], w=7, xs=[-.3, -.12, .08, .26], len=.12))
+    # full_hanging_beard_brown (Rick #22 0:10 soldier; ginger version 0:41): brown beard from right under the mouth line, rough
+    # hanging bottom ~0.42 HW below the chin, darker comb strokes (auto trace ran into the blue armour: drawn on the grid)
+    out['full_hanging_beard_brown'] = dict(cls='jaw', src='22:10', note='hand on the grid; ginger variant (22:41) = fill (176,96,44)',
+        fill=[104, 72, 50], ink=16, depth=0.42, tip=0, fuzz=0.03, top=0.01, seed=22, strands=dict(col=[70, 48, 36], w=8, xs=[-.3, -.15, 0, .15, .3], len=.3))
+    # grey_hatched_full_beard (Rick #03 0:12, 3/4 old man): grey full beard from the mouth line round the jaw, ~0.3 HW below the chin,
+    # darker hatch strokes; source is 3/4 and covered by a prop, so drawn on the grid
+    out['grey_hatched_full_beard'] = dict(cls='jaw', src='03:12', note='3/4 source partly hidden: shape on the grid, Rick colour + hatch',
+        fill=[204, 200, 202], ink=16, depth=0.3, tip=0, fuzz=0.025, top=-0.01, seed=3, hatch=dict(col=[150, 146, 150], w=6, n=16))
     # stubble_dots (Rick #25 0:38 pirate): ~32 small square grey-brown dots over the jaw, below the mouth, inside the outline
     r_ = random.Random(25); dots = []
     while len(dots) < 32:

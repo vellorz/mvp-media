@@ -96,7 +96,7 @@ def put(im, name, PT, front_dx=None):
     sy = 1.0
     if cls == 'stache':
         h = st['h']; gap = st['gap'] if st.get('gap') is not None else 6.0
-        gap = max(gap, -0.35 * h)   # a covering moustache may overlap the mouth top; the mouth is redrawn over it
+        gap = max(gap, -0.35 * h) if h >= 45 else max(gap, 10.0)   # a covering moustache may overlap the mouth top; the mouth is redrawn over it
         need = (eyeb + 14) - (mb[1] - gap - h)
         if need > 0 and M is not None:
             mdy = int(min(70, need, PT + 850 - mb[3]))
@@ -107,19 +107,53 @@ def put(im, name, PT, front_dx=None):
                 mb = [mb[0], mb[1] + mdy, mb[2], mb[3] + mdy]; need -= mdy
         if need > 0: sy = max(0.7, 1 - need / h)
         layer = _draw(st, W, H, mx, mb[1] - gap, fsx, ang, sy, F['ink'])
+    elif cls == 'jaw':
+        layer = _draw(jaw_style(st, mb, mx, PT), W, H, 0, 0, 1.0, 0.0, 1.0, F['ink'])
     elif cls == 'under_mouth':
-        layer = _draw(st, W, H, mx, mb[3] + 8, fsx, ang, 1.0, F['ink'])
+        layer = _draw(st, W, H, mx, max(PT + 741, mb[3] + 6) if st.get('h', 999) < 200 else PT + 741, fsx, ang, 1.0, F['ink'])   # resting mouth line: an open mouth drops over it
     else:   # chin / stubble: head geometry; slides a little with the face on a turn
         dx = (mx - 512) * 0.5 if abs(mx - 512) > 25 else 0
         layer = _draw(st, W, H, dx, PT, fsx, 0.0, 1.0, F['ink'])
     out.alpha_composite(layer)
-    if ML is not None: out.alpha_composite(ML)   # the expression wins: the mouth is redrawn over any hair that reaches it
+    if ML is not None and not st.get('own_mouth'): out.alpha_composite(ML)   # the expression wins: the mouth is redrawn over any hair that reaches it
     return out
+
+def jaw_style(sp, mb, mx, PT, HW=811.0):
+    """Rick beards start right under the mouth: top edge at the mouth bottom (+ sp['top'] HW), across the face to the disc outline,
+    round the jaw, hanging sp['depth'] HW below the chin. On a 3/4 face the hanging part follows the mouth toward the turned side."""
+    import random
+    cx, cy, R = 512.0, PT + 527.0, 0.47 * HW; chin = PT + 932.0
+    ty = PT + 740 + sp.get('top', 0.02) * HW   # the face's resting mouth line (an open shout mouth drops into the beard, as in Rick #22 0:10)
+    a = math.degrees(math.asin(max(-1, min(1, (ty - cy) / R))))
+    sh = (mx - 512) * 0.8
+    d = sp['depth'] * HW; tip = sp.get('tip', 0) * HW; fz = sp.get('fuzz', 0) * HW; rr = random.Random(sp.get('seed', 1))
+    w = R * math.cos(math.radians(a))   # face half-width at the mouth line
+    # Rick's beard silhouettes (#22 0:10/0:41, #03 0:12, #17 0:42, #25 0:55): top edge a shallow arc under the mouth rising toward the
+    # ears, sides nearly straight down (slight taper), rounded or pointed bottom d below the chin; it follows the mouth on a 3/4 turn
+    topc = [(cx + u * w, ty - 0.06 * HW * abs(u) ** 2) for u in np.linspace(-1, 1, 9)]
+    yb = chin + 0.45 * d
+    bot = []
+    for i, u in enumerate(np.linspace(1, -1, 17)):
+        y = yb + (chin + d - yb) * (1 - abs(u) ** 2.2) + (tip if abs(u) < 0.07 else 0)
+        y += (fz if i % 2 else -0.4 * fz) + rr.uniform(-.3, .3) * fz
+        bot.append((cx + sh * (1 - abs(u)) + u * w * 0.9, y))
+    P = topc + [(cx + w * 0.97, (ty + yb) / 2)] + bot + [(cx - w * 0.97, (ty + yb) / 2)]
+    st = dict(layers=[dict(fill=sp['fill'], ink=sp.get('ink', 0), polys=[dict(pts=[list(p) for p in P], hole=False)])], lines=[])
+    if sp.get('strands'):
+        s_ = sp['strands']
+        for x in s_['xs']: st['lines'].append(dict(col=s_['col'], w=s_['w'], pts=[[cx + x * HW + sh * 0.6, ty + 0.06 * HW], [cx + x * HW * 0.85 + sh * 0.8, chin + s_['len'] * HW]]))
+    if sp.get('hatch'):
+        s_ = sp['hatch']; rh = random.Random(31)
+        for _ in range(s_['n']):
+            x = cx + rh.uniform(-.38, .38) * HW + sh * 0.6; y = rh.uniform(ty + 0.05 * HW, chin + 0.15 * HW)
+            st['lines'].append(dict(col=s_['col'], w=s_['w'], pts=[[x, y], [x + 0.02 * HW, y + 0.07 * HW]]))
+    return st
 
 def need_bottom(name):
     """texture rows needed below the 1024 head square"""
     st = load().get(name)
-    if not st or st['cls'] not in ('chin', 'stubble'): return 0 if not st or st['cls'] != 'under_mouth' else 300
+    if st and st['cls'] in ('jaw', 'under_mouth'): return int(st.get('depth', 0.45) * 811 + 60)
+    if not st or st['cls'] not in ('chin', 'stubble'): return 0
     ys = [q[1] for l in st['layers'] for p in l['polys'] for q in p['pts']]
     return int(max(0, max(ys) - 1024 + 30))
 

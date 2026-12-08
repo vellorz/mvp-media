@@ -62,7 +62,9 @@ TIME = ('eventually', 'later', 'that night', 'the next morning', 'next morning',
 STOP = set('a an the he she it they them his her its their we you i to of in on at for and but so then now with into from by as '
            'is was are were be been has had have just that this who which what when where there while because even also still '
            'well instead except "'.split())
-INSERT_KINDS = ('detail', 'sign', 'time', 'prop', 'screen')
+INSERT_KINDS = ('detail', 'sign', 'screen')   # v3 (G170 blind): 'time' and 'prop' no longer push to an insert: Rick shows a held prop / a clock
+                                               # inside the running framing (blind: mirror, beers, bucket, '15 minutes' = 0/4 inserts; G168 OOS '5 minutes' = face swaps)
+ENTRY = ('walks', 'walk', 'comes', 'come', 'enters', 'followed', 'drives', 'rides', 'runs', 'bursts', 'steps')   # v3: a new subject that ENTERS the running frame (G170 b06/b12, rule 9)
 REVEAL_KINDS = ('set', 'count', 'group', 'big')
 MAX_SHOT_S = 7.0
 SIZE_OF = {'person': 'M', 'group': 'W', 'vehicle': 'W', 'place': 'W', 'object': 'I'}
@@ -72,7 +74,8 @@ def _n(w): return w.lower().strip('.,?!"\'')
 
 
 import re as _re
-_DUR = _re.compile(r"\b(go|goes|went|pass|passes|passed) by\b|\blater\b|\bsame (day|week|night)\b|^(but )?at \d|\b\d+ (minutes|hours|days)\b|\bwhole (week|day|night)\b")
+_DUR = _re.compile(r"\b(go|goes|went|pass|passes|passed) by\b|\blater\b|\bsame (day|week|night)\b|^(but )?at \d|\b\d+ (minutes|hours|days)\b|\bwhole (week|day|night)\b"
+                  r"|\bend of the (day|week|month|year|night)\b|\b(days|weeks|months|years) (later|go by|went by)\b|\bwithin a (week|month|year)\b")   # v3: G170 b13
 
 
 def _duration(W):
@@ -184,6 +187,8 @@ def plan_sentence(sent, fps=30, style='dissolve', t_end=None):
                 ev = _ev('drift', None, None, 'ease_in_out', 'subject', 'G74: shot drift / slow push') if joined else \
                      _ev('truck', F(subj_i) - 8, F(subj_i), 'ease_in_out', 'the new subject', 'S2 carry: move from the last framing to the subject')
                 add(SIZE_OF.get(kind, 'M'), f'subject {c.get("subject")}' + (f' + {c.get("verb")}' if c.get('verb') else ''), subj_i, ev, 'S7', shot)
+            elif _n(c.get('verb') or '') in ENTRY or _n(W[i0][1]) in ENTRY:   # v3: the new subject walks into the running frame, no reframing
+                fr[-1].setdefault('enters', []).append(c.get('subject')); fr[-1]['shows'] += f' (+ {c.get("subject")} enters)'
             else:   # new subject in the same place
                 ev = _ev('truck', F(subj_i) - 8, F(subj_i), 'ease_in_out', f'{c.get("subject")}', 'S1: same place, new subject -> truck/pan to them')
                 add(SIZE_OF.get(kind, 'M'), f'subject {c.get("subject")}', subj_i, ev, 'S1', shot)
@@ -209,7 +214,7 @@ def plan_sentence(sent, fps=30, style='dissolve', t_end=None):
                 add('W', f'reveal: {o}', oi, _ev('pull', F(oi) - 12, F(oi) + 4, 'ease_in_out', f'wide on {o}', 'S4 pull/crane out to the set/count noun (G145 counts)'), 'S4', shot)
             elif okind == 'person':
                 add('M', f'person: {o}', oi, _ev('truck', F(oi) - 8, F(oi), 'ease_in_out', o, 'S4 truck/pan to the person'), 'S4', shot)
-        if tone in ('punch', 'react') and k == len(clauses) - 1:
+        if tone == 'react' and k == len(clauses) - 1:   # v3: 'punch' no longer adds a push to C (G170 blind: 0/7 punch tags ended on C)
             li = len(W) - 1
             add('C', f'reaction: {c.get("subject")} face', li, _ev('push', F(li), F(li) + 10, 'slow_build', 'close on the face', 'S5 punch/react push after the last word'), 'S5', shot)
     # shots: from joins

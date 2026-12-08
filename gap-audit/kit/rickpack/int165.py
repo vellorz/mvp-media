@@ -20,12 +20,16 @@ cam, tg = L.cam('S', 35); cam.data.dof.use_dof = False; cam.data.sensor_fit = 'H
 g = L.char('S0', 'teacher', 'S', (0.22, 0, 0), (0, N - 1), 'deadpan_tick@F')
 li = L.char('S1', 'organbuilder', 'S', (-0.48, 0.25, 0), (0, N - 1), None)
 # ------------------------------------------------------------------ acting (was ~60 lines of hand glue in int163)
-rp.say(g, WORDS)                                                       # Composer talk, sentence-split ranges, speaker blinks
+# G169 fix 3: no talk mouth on 'Then,'. Rick #02 opens this beat on the empty corridor (14.24-15.1) and his face arrives deadpan
+# with a small closed mouth (burst f26-f60), so the line starts on 'I' and f0-17 hold deadpan_tick (no open grin at f0).
+rp.say(g, [w for w in WORDS if w[1] != 'Then,'])                       # Composer talk, sentence-split ranges, speaker blinks
 rp.face_change(g, wf('strange'), 'smug')                               # under a blink (half/shut/shut/half + brow dip)
 rp.face_change(g, wf('minutes,') + 2, 'smug_grin', 'pop')
-rp.gesture(g, -1, GK, 'raise', hold_to=wf('Every'))   # 623 rise + react147 (automatic), held to the next phrase
 sw = L.empty('sw_root')                                                # stopwatch (built below), rides the hand table
 ev = rp.action(g, 'prop_show', MIN, sx=1, pose='raise', prop=sw)   # pre-posed (634 default), glint +1..+3
+# G169 fix 2: no 'raise' on the free arm at 'rule.' (G165 had rp.gesture(g, -1, GK, 'raise', hold_to=wf('Every'))). Rick #02
+# 14.24-22.24 holds the stopwatch up the whole beat with the other arm hanging still; rickpack's prop-hold rule now drops such a
+# gesture (and traps one called before the action).
 rp.listen(li, 0, N - 1, toward='R1', darts=[(96, 28), (200, 40)])     # listener: look, darts, blinks (half-lids drawn for him)
 L.finish(g); L.finish(li)
 if os.environ.get('DRY'): print('DRY', g['rp']['stats'], g['rp']['cards'], 'reacts', [r.get('done') for r in g['rp']['reacts']]); sys.exit(0)
@@ -58,7 +62,11 @@ def bg_room():
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(50), 0, math.radians(-25))); s_ = bpy.context.object.data; s_.energy = 2.6; s_.use_shadow = True; s_.angle = math.radians(8)
 bg_room()
 # ------------------------------------------------------------------ camera: G74 hold push, then the 634 prop-show push (G148 ease)
-L.kloc(cam, 0, (-0.10, -1.55, 0.95)); L.kloc(tg, 0, (-0.10, 0, 0.93))   # full figure + the raised prop in frame
+# G169 fix 1: start 0.12 m further right and 0.20 m wider (was cam (-0.10, -1.55, 0.95), tg (-0.10, 0, 0.93)). The G165 start put
+# the raised stopwatch on the right frame edge and the hold push cropped it by f120; Rick keeps it fully inside, just right of the
+# head (burst f30-f140). Checked by projection: watch right edge <= ~0.92 of frame width f0-f142.
+CAM0, TG0 = (0.02, -1.75, 0.95), (0.02, 0, 0.93)
+L.kloc(cam, 0, CAM0); L.kloc(tg, 0, TG0)   # full figure + the raised prop in frame
 rp.cam_hold(cam, tg, 0, N - 1, push=0.10)
 rp.cam_action(cam, tg, 'prop_show', MIN, ev['target'], head=g['hp'])
 for o in bpy.data.objects:

@@ -234,7 +234,7 @@ def _char(inst, kind, shot, loc, rng, face0=None, *a, **k):
     full = L.CI[kind]['faces']; L.CI[kind]['faces'] = {}
     try: ch = _S['char0'](inst, kind, shot, loc, rng, None, *a, **k)
     finally: L.CI[kind]['faces'] = full
-    ch['rp'] = dict(say=[], swaps=[], acc=[], listen=None, reacts=[], returns={-1: [], 1: []}, spec=full)
+    ch['rp'] = dict(say=[], swaps=[], acc=[], listen=None, reacts=[], returns={-1: [], 1: []}, spec=full, holds=[], gests=[], blocked=[])
     if face0: _face(ch, rng[0], face0)
     return ch
 
@@ -259,11 +259,28 @@ def _react_kind(pose, both):
 _QUIET = [0]
 
 
-def _gesture(ch, sx, f, pose, inb=True, settle=0, anticip=0, inb_frames=None, react=None, react_kind=None):
-    """L.gesture + 623 rise (inb_frames) + automatic react147. Returns the frame the pose lands on."""
+def _held(ch, sx, f, hang):
+    """G169 prop-hold rule: the prop_show hold (rp.action('prop_show')) owns BOTH arms over its frames. The prop arm keeps its
+    pose (a swap would carry or drop the prop), and the free arm stays at hang: Rick #02 14.24-22.24 holds the stopwatch up for
+    the whole beat with the other arm hanging still (burst f26-f239, G169). Returns the blocking hold or None."""
+    for h in ch.get('rp', {}).get('holds', ()):
+        if h['f0'] <= f <= h['f1'] and (not hang or sx == h['sx']): return h
+    return None
+
+
+def _gesture(ch, sx, f, pose, inb=True, settle=0, anticip=0, inb_frames=None, react=None, react_kind=None, prop_ok=False):
+    """L.gesture + 623 rise (inb_frames) + automatic react147. Returns the frame the pose lands on, or None when the G169
+    prop-hold rule drops it (a prop_show hold covers f). prop_ok=True = Rick gestures here while holding the prop (cite it)."""
     L = _S['L']
     if inb_frames is None: inb_frames = _S['rise'] if inb else 1
     hang = pose in (None, 'hang')
+    if 'rp' in ch and not _QUIET[0] and not prop_ok:
+        h = _held(ch, sx, f, hang)
+        if h is not None:
+            side = 'prop' if sx == h['sx'] else 'free'
+            _warn(f"{ch['inst']}: gesture {pose!r} on the {side} arm (sx={sx}) at f{f} dropped: prop_show holds f{h['f0']}-{h['f1']} "
+                  f"(G169 rule: Rick keeps the prop arm held and the free arm still; pass prop_ok=True only where Rick gestures)")
+            ch['rp']['blocked'].append((sx, f, pose)); return None
     if not hang:
         if pose == 'point_up': _trap("pose 'point_up' hides behind the big head (G163 bug 9): use 'raise' or 'point_out'")
         need = [f"{ch['kind']}_arm_pose_{pose}.png"] + ([f"{ch['kind']}_arm_pose_{pose}_m.png"] if inb else [])
@@ -273,6 +290,7 @@ def _gesture(ch, sx, f, pose, inb=True, settle=0, anticip=0, inb_frames=None, re
     if not hang and getattr(L, '_g623', False) and not inb: kw = {}
     land = _S['gest0'](ch, sx, f, pose, inb, settle, anticip, **kw)
     if 'rp' not in ch: return land
+    if not hang and not _QUIET[0]: ch['rp']['gests'].append((sx, f, land, pose))
     on = _S['react'] and ch.get('rp_react', True) and react is not False and not _QUIET[0]
     if hang: ch['rp']['returns'][sx].append(f)
     elif on:
@@ -500,12 +518,13 @@ def _finish_rp(ch, blink_every):
 
 
 # =============================================================================================== gestures, hand table, props
-def gesture(ch, sx, key, pose, hold_to=None, calm=False, react=None, back=2):
+def gesture(ch, sx, key, pose, hold_to=None, calm=False, react=None, back=2, prop_ok=False):
     """623 gesture that LANDS on frame `key` (energetic: 3 f rise; calm: 5-6 f), held to `hold_to` (next phrase start), then a
-    2 f return to hang. react147 is added automatically unless react=False."""
+    2 f return to hang. react147 is added automatically unless react=False. Dropped (returns None, RICKPACK WARN) inside a
+    prop_show hold unless prop_ok=True (G169 prop-hold rule)."""
     rise = 4 if calm else _S['rise']
-    land = _gesture(ch, sx, key - rise, pose, inb=True, inb_frames=rise, react=react)
-    if hold_to is not None: _gesture(ch, sx, hold_to, 'hang', inb=True)
+    land = _gesture(ch, sx, key - rise, pose, inb=True, inb_frames=rise, react=react, prop_ok=prop_ok)
+    if land is not None and hold_to is not None: _gesture(ch, sx, hold_to, 'hang', inb=True, prop_ok=prop_ok)
     return land
 
 
@@ -586,10 +605,20 @@ def action(ch, cls, word_frame, **kw):
     return ev
 
 
-def _prop_show(ch, w, sx=1, pose='raise', prepose=True, lift=None, prop=None, do_glint=True, glint_size=0.16):
+def _prop_show(ch, w, sx=1, pose='raise', prepose=True, lift=None, prop=None, do_glint=True, glint_size=0.16, hold_to=None,
+               free_ok=()):
     """634/G156 R5: the prop is PRE-POSED beside the head from the cut (Rick #02, G128 59 %); eased push lands on the noun;
-    glint +1..+3 f. prepose=False + lift=[cards] = in-shot calm lift on ones landing -2 f before the noun (verbplan 'calm')."""
+    glint +1..+3 f. prepose=False + lift=[cards] = in-shot calm lift on ones landing -2 f before the noun (verbplan 'calm').
+    G169 prop-hold rule: from the pose (or lift start) to hold_to (default: the cut) both arms belong to the show: later
+    gestures in that window are dropped, and an EARLIER gesture call that falls in it is a trap (call action before gesture).
+    free_ok: frames (f0, f1) of earlier gestures Rick really makes while holding the prop (cite the clip)."""
     L = _S['L']; RX = _S['RX']; a, b = ch['rng']
+    h0 = a if prepose else plan_key('calm', w)[0] - len(lift or [pose]) + 1; h1 = b if hold_to is None else hold_to
+    bad = [g for g in ch['rp']['gests'] if g[2] >= h0 and g[1] <= h1 and not any(x0 <= g[1] <= x1 for x0, x1 in free_ok)]
+    if bad: _trap(f"{ch['inst']}: gesture(s) {bad} (sx, start, land, pose) fall inside the prop_show hold f{h0}-{h1}: Rick keeps the "
+                  "prop arm held and the free arm still (G169). Drop them, call rp.action('prop_show') before rp.gesture, or pass "
+                  "free_ok=[(f0, f1)] where Rick gestures")
+    ch['rp']['holds'].append(dict(sx=sx, f0=h0, f1=h1))
     if prepose:
         _S['gest0'](ch, sx, a, pose, False); key = a
     else:

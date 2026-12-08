@@ -1,0 +1,5 @@
+[{"t":1.30,"type":"pop","note":"cut arrival"},{"t":2.17,"type":"face"},{"t":2.60,"type":"face"},{"t":2.83,"type":"swish","note":"dissolve"},
+ {"t":4.40,"type":"swish","note":"push-in"},{"t":6.23,"type":"swish","note":"push to bar"},{"t":7.63,"type":"contact","prio":2,"note":"bar lands"},
+ {"t":7.83,"type":"move"},{"t":8.20,"type":"whip","note":"paper to street"},{"t":10.73,"type":"swish","note":"dissolve"},
+ {"t":14.73,"type":"face"},{"t":14.80,"type":"pop"},{"t":15.07,"type":"face"},{"t":15.13,"type":"face"},
+ {"t":18.63,"type":"pop","note":"cut to shop"},{"t":19.50,"type":"whip"},{"t":19.63,"type":"glint","prio":2,"note":"sign"}]

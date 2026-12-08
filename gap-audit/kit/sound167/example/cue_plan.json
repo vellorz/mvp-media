@@ -1,0 +1,48 @@
+{
+ "dur": 20.0,
+ "cues": [
+  {
+   "t0": 0.0,
+   "t1": 10.51,
+   "tone": "explainer",
+   "bpm": 122,
+   "key": "F",
+   "prog": "maj2",
+   "inst": [
+    "pizz",
+    "bass",
+    "drums",
+    "marimba",
+    "keys",
+    "glock"
+   ],
+   "families": 5,
+   "swap_in": "instant"
+  },
+  {
+   "t0": 10.51,
+   "t1": 20.0,
+   "tone": "warm",
+   "bpm": 100,
+   "key": "C",
+   "prog": "maj2",
+   "inst": [
+    "guitar",
+    "bass",
+    "drums",
+    "pad",
+    "keys",
+    "glock"
+   ],
+   "families": 6,
+   "swap_in": "instant"
+  }
+ ],
+ "stingers": [
+  {
+   "t": 18.68,
+   "kind": "chime"
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,116 @@
+{
+ "hits": [
+  {
+   "t": 1.3667,
+   "event_t": 1.3,
+   "offset_f": 2,
+   "kind": "click",
+   "type": "pop",
+   "path": "/root/g167/bank_src/wm/wood_misc_02.ogg",
+   "level_db_vs_vo": -8.5
+  },
+  {
+   "t": 2.2033,
+   "event_t": 2.17,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "face",
+   "path": "synth:pop",
+   "level_db_vs_vo": -9.0
+  },
+  {
+   "t": 2.6333,
+   "event_t": 2.6,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "face",
+   "path": "synth:pop",
+   "level_db_vs_vo": -7.4
+  },
+  {
+   "t": 4.4333,
+   "event_t": 4.4,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/g167/bank_src/books/book_flip.8.ogg",
+   "level_db_vs_vo": -9.3
+  },
+  {
+   "t": 6.2633,
+   "event_t": 6.23,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/g167/bank_src/books/book_flip.4.ogg",
+   "level_db_vs_vo": -9.4
+  },
+  {
+   "t": 7.6967,
+   "event_t": 7.63,
+   "offset_f": 2,
+   "kind": "click",
+   "type": "contact",
+   "path": "/root/g167/bank_src/kenney/metalPot2.ogg",
+   "level_db_vs_vo": -7.4
+  },
+  {
+   "t": 8.2333,
+   "event_t": 8.2,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "whip",
+   "path": "/root/g167/bank_src/kenney/cloth1.ogg",
+   "level_db_vs_vo": -8.8
+  },
+  {
+   "t": 10.7633,
+   "event_t": 10.73,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/g167/bank_src/kenney/bookFlip1.ogg",
+   "level_db_vs_vo": -9.0
+  },
+  {
+   "t": 15.1967,
+   "event_t": 15.13,
+   "offset_f": 2,
+   "kind": "click",
+   "type": "face",
+   "path": "synth:pop",
+   "level_db_vs_vo": -7.3
+  },
+  {
+   "t": 18.6633,
+   "event_t": 18.63,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "pop",
+   "path": "/root/g167/bank_src/wm/keys_01.ogg",
+   "level_db_vs_vo": -8.4
+  },
+  {
+   "t": 19.6967,
+   "event_t": 19.63,
+   "offset_f": 2,
+   "kind": "glint",
+   "type": "glint",
+   "path": "synth:glint",
+   "level_db_vs_vo": -10.2
+  }
+ ],
+ "stats": {
+  "n": 11,
+  "per_min": 33.0,
+  "clicks_pops": 6,
+  "swishes": 4,
+  "glints": 1,
+  "offset_f": [
+   1,
+   2
+  ]
+ },
+ "notes": [],
+ "vo_p90_db": -9.884080479720215
+}

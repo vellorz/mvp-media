@@ -15,8 +15,13 @@ stroke across the middle, pupil kept where it was); ring, almond, arc, chevron -
 its centre, ink re-thickened: Rick R4/R7 ovals, R6 arcs -> lines); closed -> the face itself (no blink); none -> no blink.
 """
 import os, sys, math, random, hashlib, copy
-import numpy as np, cv2
-from PIL import Image, ImageDraw, ImageFilter
+import numpy as np
+# G165 (rickpack): cv2 and PIL are imported LAZILY inside the card-building functions, so the module imports in Blender 4.2's
+# Python (which has neither). plan_face / patch_finish / blink_events / stats need only numpy (G163 bug 1).
+def _cv2():
+    import cv2; return cv2
+def _pil():
+    from PIL import Image, ImageDraw, ImageFilter; return Image, ImageDraw, ImageFilter
 
 TEX = '/root/g164/tex/'                     # G164: regenerated with the turned-card fix (G161 set: /root/g161/tex/)
 SRC_TEX = '/root/g157/tex/'                 # latest faces152 cards (84 faces x 8 angles)
@@ -138,7 +143,7 @@ def layer_mask(full, stripped, thr=10):
 # ------------------------------------------------------------------------------------------------ eye geometry on a card
 def eye_groups(mask, min_area=120):
     """connected eye groups (lid + dot, ring + pupil) -> list of dicts x0 y0 x1 y1 cx cy m (bool mask of the group)"""
-    m8 = mask.astype(np.uint8)
+    cv2 = _cv2(); m8 = mask.astype(np.uint8)
     k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))
     n, lab = cv2.connectedComponents(cv2.dilate(m8, k), 8)
     out = []
@@ -167,6 +172,7 @@ def _paste(dst, src, m):
     o = dst.copy(); o[m] = src[m]; return o
 
 def half_from(full, noeye, mask, typ):
+    cv2 = _cv2(); Image, ImageDraw, _ = _pil()
     op = OP.get(typ, 'cover')
     if op == 'self': return full.copy()
     out = noeye.copy()
@@ -203,6 +209,7 @@ def lid_curve_px(d, cx, cy, wpx, sag=0.018 * W, st=LID_ST * W):
     _ink_line(d, pts, st)
 
 def shut_from(full, noeye, mask, typ):
+    Image, ImageDraw, _ = _pil()
     if OP.get(typ) == 'self': return full.copy()
     im = Image.fromarray(noeye.copy()); d = ImageDraw.Draw(im)
     for g in eye_groups(mask):
@@ -218,7 +225,7 @@ def lid_cards(fk, typ=None):
     return half_from(full, noeye, m, typ), shut_from(full, noeye, m, typ), full, noeye, m
 
 def _one(fk_out):
-    fk, out = fk_out
+    fk, out = fk_out; Image = _pil()[0]
     base = fk.split('@')[0]; ang = fk[len(base):]
     h, s, *_ = lid_cards(fk)
     Image.fromarray(h).save(f'{out}teacher_h_{base}_half{ang}.png'); Image.fromarray(s).save(f'{out}teacher_h_{base}_shut{ang}.png')
@@ -412,9 +419,10 @@ class Composer:
     def layers(self, face):
         if face in self.L: return self.L[face]
         fk = face + self.ang
-        full = render(fk)
-        ne = render(fk, ('eyes',)); nb = render(fk, ('brows',)); nm = render(fk, ('mouth',))
-        bare = render(fk, ('eyes', 'brows', 'mouth'))
+        nmx = self.name   # G165: any cast member with faces152 applied (was teacher-only)
+        full = render(fk, name=nmx)
+        ne = render(fk, ('eyes',), nmx); nb = render(fk, ('brows',), nmx); nm = render(fk, ('mouth',), nmx)
+        bare = render(fk, ('eyes', 'brows', 'mouth'), nmx)
         em = layer_mask(full, ne); typ = eye_type(face)
         half = half_from(full, ne, em, typ); shut = shut_from(full, ne, em, typ)
         hm = layer_mask(half, ne) | em; sm = layer_mask(shut, ne) | em
@@ -426,6 +434,7 @@ class Composer:
         self.L[face] = D; return D
 
     def compose(self, s):
+        cv2 = _cv2()
         F = self.layers(s['face']); M = self.layers(s['ramp'][0] if s.get('ramp') else s['mouth'])
         out = F['bare'].copy()
         # mouth (possibly an in-between: the source mouth scaled about its centre)
@@ -460,6 +469,7 @@ class Composer:
         return out
 
     def accents(self, a, F, acc):
+        Image, ImageDraw, ImageFilter = _pil()
         R = self.layers('neutral')                      # blush and sweat sit at fixed card places, so they never jump with a face swap
         im = Image.fromarray(a); cx, ey = R['cx'], R['eyeline']
         if acc.get('tint'):
@@ -485,6 +495,7 @@ class Composer:
         return np.array(im)
 
     def _overlay(self, im, draw, alpha):
+        Image, ImageDraw, _ = _pil()
         lay = Image.new('RGBA', im.size, (0, 0, 0, 0)); draw(ImageDraw.Draw(lay))
         if alpha < 1:
             A = np.array(lay); A[..., 3] = (A[..., 3].astype(np.float32) * alpha).astype(np.uint8); lay = Image.fromarray(A)
@@ -513,8 +524,8 @@ class Composer:
         """write the composite for state s (if new) and return its key ('c161_<hash>'); textures at out/teacher_h_<key>.png"""
         sig = repr((s['face'], s['mouth'], s.get('eyes'), s.get('bdy'), s.get('ramp'), sorted((s.get('acc') or {}).items()), self.ang))
         key = prefix + '_' + hashlib.md5(sig.encode()).hexdigest()[:10]
-        p = f'{self.out}teacher_h_{key}.png'
-        if not os.path.exists(p): Image.fromarray(self.compose(s)).save(p)
+        p = f'{self.out}{self.name}_h_{key}.png'
+        if not os.path.exists(p): _pil()[0].fromarray(self.compose(s)).save(p)
         return key
 
 # ------------------------------------------------------------------------------------------------ builder hooks (lib.py scenes)

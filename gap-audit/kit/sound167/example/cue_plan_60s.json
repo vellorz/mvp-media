@@ -1,0 +1,88 @@
+{
+ "dur": 59.54,
+ "cues": [
+  {
+   "t0": 0.0,
+   "t1": 16.65,
+   "tone": "upbeat",
+   "bpm": 132,
+   "key": "F",
+   "prog": "maj2",
+   "inst": [
+    "pizz",
+    "bass",
+    "drums",
+    "marimba",
+    "keys",
+    "brass"
+   ],
+   "families": 6,
+   "swap_in": "instant"
+  },
+  {
+   "t0": 16.65,
+   "t1": 29.89,
+   "tone": "upbeat",
+   "bpm": 121,
+   "key": "C",
+   "prog": "maj",
+   "inst": [
+    "guitar",
+    "bass",
+    "drums",
+    "marimba",
+    "keys",
+    "brass"
+   ],
+   "families": 6,
+   "swap_in": "instant"
+  },
+  {
+   "t0": 29.89,
+   "t1": 44.78,
+   "tone": "explainer",
+   "bpm": 109,
+   "key": "D",
+   "prog": "quirky",
+   "inst": [
+    "pizz",
+    "bass",
+    "drums",
+    "marimba",
+    "keys",
+    "glock"
+   ],
+   "families": 5,
+   "swap_in": "instant"
+  },
+  {
+   "t0": 44.78,
+   "t1": 59.54,
+   "tone": "upbeat",
+   "bpm": 131,
+   "key": "F",
+   "prog": "maj2",
+   "inst": [
+    "guitar",
+    "bass",
+    "drums",
+    "marimba",
+    "keys",
+    "brass"
+   ],
+   "families": 6,
+   "swap_in": "instant"
+  }
+ ],
+ "stingers": [
+  {
+   "t": 30.18,
+   "kind": "chime"
+  },
+  {
+   "t": 53.38,
+   "kind": "hit"
+  }
+ ],
+ "notes": []
+}

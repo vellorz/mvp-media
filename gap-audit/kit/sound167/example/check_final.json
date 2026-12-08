@@ -1,0 +1,35 @@
+{
+ "rule628": {
+  "periodicity": 0.052,
+  "lag_s": 0.569,
+  "bpm_if_beat": 105.5,
+  "low_share_db": -15.3,
+  "kick_period": 0.102,
+  "lag": 0.304,
+  "pass_628": false
+ },
+ "g149_truth": {
+  "dur": 20.5,
+  "bed_db": -38.6,
+  "vo_p90_db": -13.1,
+  "sfx_n": 11,
+  "sfx_per_min": 32.2,
+  "sfx_vs_vo_med": -7.9,
+  "sfx_over_bed_med": 18.1,
+  "clicks_lt_0_1s": 6,
+  "swishes_ge_0_15s": 4,
+  "bed_median_dbfs": -39.3,
+  "vo_over_bed_speech_db": 21.5
+ },
+ "g149_demucs": {
+  "dur": 20.5,
+  "bed_db": -41.1,
+  "vo_p90_db": -13.1,
+  "sfx_n": 8,
+  "sfx_per_min": 23.4,
+  "sfx_vs_vo_med": -11.0,
+  "sfx_over_bed_med": 16.3,
+  "clicks_lt_0_1s": 3,
+  "swishes_ge_0_15s": 4
+ }
+}

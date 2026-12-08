@@ -63,10 +63,16 @@ def hv(a,b): return 0.5*math.hypot(b[0]-a[0],b[1]-a[1])
 FEET0={-1:add2(BODY[0],lat(0),-STANCE),1:add2(BODY[0],lat(0),STANCE)}
 # steps quicken: 7, 6, 5 f (Rick: creep steps 6-10 f; travel speeds up over the phrase)
 # sidling diagonal (Rick: 'long sideways steps'): the lead (right) foot steps OUT wide toward the travel, the trail foot closes in
-STEPS=[(1,12,19,add2(add2(BODY[19],DIR,0.03),lat(19),0.16)),
-       (-1,19,25,add2(add2(BODY[25],DIR,0.03),lat(25),-0.03)),
-       (1,25,STOP,add2(add2(BODY[STOP],DIR,0.02),lat(STOP),0.16)),
-       (-1,STOP,STOP+4,add2(BODY[STOP],lat(STOP),-0.12))]      # trail foot comes up wide for the squat (bend f31-f35)
+# G164: Rick #25 f24-41 keeps the bent legs close together (feet about hip width, never splayed). G160 stepped the lead foot
+# 0.16 m out to the side and brought the trail foot up 0.12 m wide for the squat, so at f28-35 the feet were 0.21-0.31 m apart
+# (card px 251-311 vs 565) under hips 0.12 m apart. Now each step lands a little AHEAD on the path (the card keeps gliding, so a
+# foot planted at the current body falls behind), the lead foot only 0.08 m out and the trail foot 0.04 m in; steps 7, 6, 3, 4 f
+# (the last shuffle closes the feet under the hips for the squat: 0.08 m apart from f32).
+LEAD_OUT,TRAIL_IN=0.08,-0.04
+STEPS=[(1,12,19,add2(BODY[23],lat(23),LEAD_OUT)),
+       (-1,19,25,add2(BODY[25],lat(25),TRAIL_IN)),
+       (1,25,28,add2(BODY[28],lat(28),LEAD_OUT)),
+       (-1,28,32,add2(BODY[29],lat(29),TRAIL_IN))]      # trail foot closes in under the hip for the squat (bend f31-f35)
 LIFT=0.07
 def feet(f):
     """{side: (x, y, z)} world foot-bottom points at frame f, plus a flag for the swinging foot"""

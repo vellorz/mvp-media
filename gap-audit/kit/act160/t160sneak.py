@@ -4,12 +4,12 @@
 # quicken 7 -> 6 -> 5 f, travel stops f30, then a forward-and-right reach-bend (torso pitched 34 deg toward the lens + 28 deg roll,
 # squat 16 cm) lands the hand on the bomb ON 'picks' (f36). Rick's spear is left standing where he froze.
 # Words (f0 = 25.80 s): One f0, guy f6, creeps f12, over f24, picks f36.   usage: blender -b -P t160sneak.py -- OUTDIR [stills]
-import sys,os,math,json; sys.path.insert(0,'/root/cc/src'); sys.path.insert(0,'/root/g160/kit')
+import sys,os,math,json; sys.path.insert(0,'/root/cc/src'); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import bpy, lib as L, lib_faces_patch as LF, plan160 as P
 from mathutils import Vector
 LF.apply(L)
 A_=sys.argv[sys.argv.index('--')+1:]; OUT=A_[0]; STILL=[int(a) for a in A_[1:] if a.isdigit()]
-N=P.N; TX2='/root/g160/tex/'; HANDS=json.load(open(TX2+'hands160.json')); CREEPS,PICKS=P.CREEPS,P.PICKS
+N=P.N; TX2=os.environ.get('TX2','/root/g164/sneaktex/'); HANDS=json.load(open(TX2+'hands160.json')); CREEPS,PICKS=P.CREEPS,P.PICKS
 sc=L.init(N); sc.frame_start=0; sc.frame_end=N-1
 cam,tg=L.cam('S',35); cam.data.dof.use_dof=False; cam.data.sensor_fit='HORIZONTAL'; cam.data.sensor_width=36
 R0=P.ROOT[0]

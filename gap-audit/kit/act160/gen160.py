@@ -3,7 +3,7 @@
 #     bent knees bowed a little outward, the swing foot drawn as a short toe-down foot.
 # (2) catch v1: 6 IK arm drawings (left arm, screen-left) from the catch point under the falling phone up to the chest,
 #     plus a seated legs card (thighs end-on under the hem, short shins) for the split rig.
-import sys, math, json; sys.path.insert(0,'/root/cc/src'); sys.path.insert(0,'/root/g160/kit')
+import sys, os, math, json; sys.path.insert(0,'/root/cc/src'); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))   # G164: plan160 from this kit folder (was /root/g160/kit)
 import cast as CA, plan160 as P
 from PIL import Image, ImageDraw
 OUT=sys.argv[1] if len(sys.argv)>1 else '/root/g160/tex/'
@@ -12,14 +12,17 @@ S=lambda pts:[(x*SS,y*SS) for x,y in pts]
 def bez(a,ctl,b,n=30): return [((1-t)**2*a[0]+2*(1-t)*t*ctl[0]+t*t*b[0],(1-t)**2*a[1]+2*(1-t)*t*ctl[1]+t*t*b[1]) for t in [i/n for i in range(n+1)]]
 def m(px): return ((px[0]-400)*0.001,(1026-px[1])*0.001075)          # px -> metres (card space)
 def px(mm): return (400+mm[0]*1000,1026-mm[1]/0.001075)
-def legs_img(spec,bowk=0.8):
+# G164: knees bend toward the travel (screen right, Rick #25 f24-41: both knees point the same way, legs stay parallel and close)
+# instead of bowing out to their own sides; bow 0.8 -> 0.5 of the slack (G160 bowed ~0.17 m per knee in the squat).
+BOW_DIR=1
+def legs_img(spec,bowk=0.5):
     im=Image.new('RGBA',(800*SS,1050*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
     for s in (-1,1):
         sp=spec[s]; h=m(sp['hip']); fb=m(sp['foot']); a=(fb[0],fb[1]+0.014)
         ch=math.hypot(a[0]-h[0],a[1]-h[1]); bow=bowk*math.sqrt(max(0.0,(P.LEG_L/2)**2-(ch/2)**2))
         if sp['lift']: bow*=1.15
         mx,mz=(h[0]+a[0])/2,(h[1]+a[1])/2; tx,tz=(a[0]-h[0])/ch,(a[1]-h[1])/ch; nx,nz=-tz,tx
-        if nx*s<0: nx,nz=-nx,-nz                                        # knee bows outward (toward its own side)
+        if nx*BOW_DIR<0: nx,nz=-nx,-nz                                  # G164: both knees toward the travel side (was outward, nx*s)
         kn=(mx+nx*bow,mz+nz*bow); ctl=(2*kn[0]-mx,2*kn[1]-mz)
         pts=[px(p) for p in bez(h,ctl,a)]
         d.line(S(pts),fill=K,width=LW*SS,joint='curve'); d.line(S(pts),fill=legc,width=(LW-10)*SS,joint='curve')
@@ -34,6 +37,7 @@ for f in range(P.N):
     legs_img(P.legs_spec(f)).save(f'{OUT}teacher_blegs{k}.png'); done[k]=f
 json.dump({f:P.key(f) for f in range(P.N)},open(OUT+'sneak_legs160.json','w'))
 print('sneak legs drawings',len(done))
+if len(sys.argv)>2 and sys.argv[2]=='sneak': sys.exit(0)   # G164: 'gen160.py OUTDIR sneak' writes the sneak legs only
 # ---- catch: IK arm cards (same build as gen159.card), hand px relative to the shoulder pivot (x outward, z up) ----
 U,F=330,372
 def ik(hx,hz,out=1):

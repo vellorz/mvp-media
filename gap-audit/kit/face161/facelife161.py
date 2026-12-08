@@ -18,7 +18,7 @@ import os, sys, math, random, hashlib, copy
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter
 
-TEX = '/root/g161/tex/'
+TEX = '/root/g164/tex/'                     # G164: regenerated with the turned-card fix (G161 set: /root/g161/tex/)
 SRC_TEX = '/root/g157/tex/'                 # latest faces152 cards (84 faces x 8 angles)
 ANGLES = ('@F', '@L1', '@L2', '@L3', '@R1', '@R2', '@R3', '')
 W = 754.0                                   # head skin width on the 1024 card (faces152.W)
@@ -80,29 +80,54 @@ def _parts(cast, k, t):
     E = _eye_polys(cast, k, t); eid = set(id(p) for p in E)
     return [p for p in B if id(p) not in eid], E, [p for p in M if id(p) not in eid]
 
+_MIRROR = []    # cast._mirror_trace before the G164 wrapper (wrapper passes pre-mirrored stripped 3/4 traces through)
 def render(fk, strip=(), name='teacher'):
     """card for face key fk ('smile@L2') with some parts removed: strip subset of ('eyes', 'brows', 'mouth'). RGBA uint8 array."""
     cast = get_cast(); base = fk.split('@')[0]; ang = fk[len(base):]
+    if not _MIRROR:
+        _MIRROR.append(cast._mirror_trace)
+        cast._mirror_trace = lambda tt, side, _f=_MIRROR[0]: tt if tt.get('_g164_mirrored') else _f(tt, side)
     if not strip: return np.array(cast.head(name, fk).convert('RGBA'))
     faces = cast.C[name]['faces']; spec = list(faces[fk])
     tb = base; t = cast.TRACES.get(tb)
     tmp = '__g161_' + '_'.join(sorted(strip))
     keys = [tmp + ang]
+    head = cast.head
     if t is not None and t.get('polys'):
-        def cut(tt, kk):
-            B, E, M = _parts(cast, kk, tt); drop = set()
-            if 'eyes' in strip: drop |= set(id(p) for p in E)
-            if 'brows' in strip: drop |= set(id(p) for p in B)
-            if 'mouth' in strip: drop |= set(id(p) for p in M)
-            return dict(tt, polys=[p for p in tt['polys'] if id(p) not in drop])
-        cast.TRACES[tmp] = cut(t, tb)
-        if cast.TRACES.get(tb + '_3q'): cast.TRACES[tmp + '_3q'] = cut(cast.TRACES[tb + '_3q'], tb + '_3q')
+        # G164 fix: parts are tagged on the untouched trace, then the full trace goes through the same faces152 turn path as the
+        # full card (brow clearance + look(): group slide, narrower look-side eye, mouth re-centred under the eyes), and only then
+        # are the parts dropped. Before G164 the stripped trace went through look() itself, where the missing eyes changed the
+        # classification (brows read as eyes, mouth re-centred on another midpoint), so the "no eyes" card had its mouth and
+        # brows moved and the eye mask caught mouth ink on every look-turned card (@L1-3 / @R1-3 without a _3q trace).
+        def tag(tt, kk):
+            B, E, M = _parts(cast, kk, tt); role = {}
+            for L, r in ((B, 'B'), (E, 'E'), (M, 'M')):
+                for p in L: role[id(p)] = r
+            return dict(tt, polys=[dict(p, _g164=role.get(id(p), 'O')) for p in tt['polys']])
+        drop = set(r for r, part in (('E', 'eyes'), ('B', 'brows'), ('M', 'mouth')) if part in strip)
+        def cut(tt):   # polys look() redrew have no tag: they are eyes
+            return dict(tt, polys=[{k: v for k, v in p.items() if k != '_g164'} for p in tt['polys'] if p.get('_g164', 'E') not in drop])
+        if hasattr(cast, '_g154_head'):
+            import faces152 as F
+            tt = tag(t, tb); tt = F._clear_brows(cast, tt, F.hairline(cast, name), cast.FACES152['dy'])
+            a = ang[1:]
+            if a[:1] in ('L', 'R') and not (a[1:] in ('2', '3') and cast.TRACES.get(tb + '_3q')):
+                tt = F.look(cast, tt, (1 if a[0] == 'R' else -1) * int(a[1:]), tb)
+            cast.TRACES[tmp] = cut(tt); head = cast._g154_head        # already turned: skip the patched head's second pass
+        else:
+            cast.TRACES[tmp] = cut(tag(t, tb))
+        if cast.TRACES.get(tb + '_3q'):
+            # cast._mirror_trace re-centres a 3/4 trace on the mean of its poly centres, so a stripped 3/4 trace would slide too:
+            # mirror the FULL trace here and mark the cut so head() leaves it where it is
+            q = tag(cast.TRACES[tb + '_3q'], tb + '_3q')
+            if ang[1:2] in ('L', 'R'): q = dict(_MIRROR[0](q, ang[1]), _g164_mirrored=True)
+            cast.TRACES[tmp + '_3q'] = cut(q)
     else:   # drawn (untraced) face: blank the spec parts
         for i, part in enumerate(('eyes', 'brows', 'mouth')):
             if part in strip: spec[i] = 'none'
     faces[tmp + ang] = spec
     try:
-        return np.array(cast.head(name, tmp + ang).convert('RGBA'))
+        return np.array(head(name, tmp + ang).convert('RGBA'))
     finally:
         cast.TRACES.pop(tmp, None); cast.TRACES.pop(tmp + '_3q', None); faces.pop(tmp + ang, None)
 

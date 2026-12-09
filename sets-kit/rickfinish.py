@@ -126,14 +126,29 @@ def fire_barrel(loc, power=None):
     bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.29, depth=0.88, location=(x, y, z + 0.44)); d = bpy.context.object; d.name = "firebarrel"; d.data.materials.append(dm)
     for zz in (0.2, 0.68):
         bpy.ops.mesh.primitive_torus_add(major_radius=0.295, minor_radius=0.015, location=(x, y, z + zz)); bpy.context.object.data.materials.append(dm)
-    fm = bpy.data.materials.new("rk_flame"); fm.use_nodes = True; N, L = fm.node_tree.nodes, fm.node_tree.links
+    # flame = 3 crossed cards: vertical gradient (yellow core -> orange -> transparent tip) x stretched noise mask
+    fm = bpy.data.materials.new("rk_flame"); fm.use_nodes = True; fm.blend_method = "BLEND"; N, L = fm.node_tree.nodes, fm.node_tree.links
     for n in list(N): N.remove(n)
-    em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, .45, .08, 1); em.inputs["Strength"].default_value = 18
-    out = N.new("ShaderNodeOutputMaterial"); L.new(em.outputs[0], out.inputs[0])
-    for i in range(7):
-        a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 0.15); h = rnd.uniform(0.25, 0.5)
-        bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=rnd.uniform(.07, .12), depth=h, location=(x + r * math.cos(a), y + r * math.sin(a), z + 0.88 + h / 2))
-        c = bpy.context.object; c.rotation_euler = (rnd.uniform(-.2, .2), rnd.uniform(-.2, .2), 0); c.data.materials.append(fm); c.visible_shadow = False
+    tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["UV"], sp.inputs[0])
+    mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (3.0, 1.2, 1.0); L.new(tc.outputs["UV"], mp.inputs[0])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.5; nz.inputs["Detail"].default_value = 4; nz.inputs["Distortion"].default_value = 1.2; L.new(mp.outputs[0], nz.inputs["Vector"])
+    # shape: wide at bottom, narrow at top -> |u-.5| < .45*(1-v)
+    du = N.new("ShaderNodeMath"); du.operation = "SUBTRACT"; du.inputs[1].default_value = 0.5; L.new(sp.outputs["X"], du.inputs[0])
+    ab = N.new("ShaderNodeMath"); ab.operation = "ABSOLUTE"; L.new(du.outputs[0], ab.inputs[0])
+    iv = N.new("ShaderNodeMath"); iv.operation = "SUBTRACT"; iv.inputs[0].default_value = 1.0; L.new(sp.outputs["Y"], iv.inputs[1])
+    wd = N.new("ShaderNodeMath"); wd.operation = "MULTIPLY"; wd.inputs[1].default_value = 0.5; L.new(iv.outputs[0], wd.inputs[0])
+    sh = N.new("ShaderNodeMath"); sh.operation = "SUBTRACT"; L.new(wd.outputs[0], sh.inputs[0]); L.new(ab.outputs[0], sh.inputs[1])
+    nzm = N.new("ShaderNodeMath"); nzm.operation = "MULTIPLY_ADD"; nzm.inputs[1].default_value = 0.35; nzm.inputs[2].default_value = -0.17; L.new(nz.outputs["Fac"], nzm.inputs[0])
+    sh2 = N.new("ShaderNodeMath"); sh2.operation = "ADD"; L.new(sh.outputs[0], sh2.inputs[0]); L.new(nzm.outputs[0], sh2.inputs[1])
+    mask = N.new("ShaderNodeMath"); mask.operation = "GREATER_THAN"; mask.inputs[1].default_value = 0.0; L.new(sh2.outputs[0], mask.inputs[0])
+    cr = N.new("ShaderNodeValToRGB"); e0, e1 = cr.color_ramp.elements; e0.color = (1.0, .85, .35, 1); e1.position = 0.8; e1.color = (1.0, .28, .03, 1)
+    L.new(sp.outputs["Y"], cr.inputs[0])
+    em = N.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 14; L.new(cr.outputs["Color"], em.inputs["Color"])
+    tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader"); L.new(mask.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2])
+    out = N.new("ShaderNodeOutputMaterial"); L.new(mx.outputs[0], out.inputs[0])
+    for i in range(3):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, z + 0.88 + 0.32), rotation=(math.radians(90), 0, math.radians(60 * i)))
+        c = bpy.context.object; c.scale = (0.55, 0.65, 1); c.data.materials.append(fm); c.visible_shadow = False; c.name = "flamecard"
     ld = bpy.data.lights.new("firelight", "POINT"); ld.energy = power; ld.color = (1.0, .55, .22); ld.shadow_soft_size = 0.25
     lo = bpy.data.objects.new("firelight", ld); lo.location = (x, y, z + 1.15); col.objects.link(lo)
     print("FIREBARREL", loc); return d

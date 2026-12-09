@@ -49,5 +49,6 @@ for sc in bpy.data.scenes:
         if world_ready(w): 
             nb = set(w.node_tree.nodes); RF.painted_sky(w)
             for n in set(w.node_tree.nodes) - nb: n["rkfin"] = 1
+    sc.cycles.light_sampling_threshold = float(os.environ.get("LIGHTTHR", "0.01"))
     comp(sc); print("RKFIN post-pass applied to", sc.name, kv.get("MODE", "day"))
 if "SAVE" in kv: bpy.ops.wm.save_as_mainfile(filepath=kv["SAVE"])

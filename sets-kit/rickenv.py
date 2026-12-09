@@ -140,6 +140,7 @@ def grade_rick(scene=None, look="AgX - Base Contrast", exposure=0.0, bloom=True,
     if os.environ.get("RKFIN") == "1":   # Dec 9 Rick finish layer (rickfinish.py)
         import rickfinish as _rf
         if os.environ.get("PSKY") == "1": _rf.painted_sky(sc.world)
+        sc.cycles.light_sampling_threshold = float(os.environ.get("LIGHTTHR", "0.01"))   # S121: tested 0, did not cause the deck disc; Blender default kept
         img = _rf.comp_finish(N, L, img)
         if os.environ.get("FGD") == "1": _rf.fg_sliver(sc)
         if os.environ.get("FIREB"): _rf.fire_barrel(tuple(float(v) for v in os.environ["FIREB"].split(",")))

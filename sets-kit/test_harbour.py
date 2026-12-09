@@ -80,7 +80,7 @@ for k in range(4):
     y = 3 + k * 12
     bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.07, depth=4.0, location=(QX + 1.8, y, 2.15)); bpy.context.object.data.materials.append(pole)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, location=(QX + 1.8, y, 4.25)); bpy.context.object.data.materials.append(lamp)
-    ld = bpy.data.lights.new("l", "POINT"); ld.energy = float(E("LAMPW", "700")); ld.color = (1.0, 0.72, 0.45); ld.shadow_soft_size = 0.2
+    ld = bpy.data.lights.new("l", "POINT"); ld.energy = float(E("LAMPW", "700")); ld.color = f3("LAMPC", "1.0,0.72,0.45"); ld.shadow_soft_size = float(E("LAMPR", "0.2"))
     lo = bpy.data.objects.new("l", ld); lo.location = (QX + 1.8, y, 4.0); col.objects.link(lo)
 # fish sheds behind the quay (corrugated, red/white), lit windows
 shedm = [tin_mat("rk_shed0", (0.60, 0.05, 0.04), "Y"), tin_mat("rk_shed1", (0.86, 0.86, 0.84), "Y"), tin_mat("rk_shed2", (0.08, 0.30, 0.40), "Y")]
@@ -191,6 +191,12 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
         for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.name.startswith("l") and o.data.type == "POINT" and abs(o.location.z - 4.0) < 0.01]:
             o.location.z = float(E("LAMPZ", "3.72")); o.location.x += 0.0
         for k in range(4): ph("street_lamp_01", (QX + 1.8, 3 + k * 12, 0.15), 90, 1.1)
+        if E("LAMPDISC", "0") != "1":   # S121: the Poly Haven lamp's emissive glass shines through the head's bottom ring = a hard pale disc on the deck; the point light does the pool
+            for o in [o for o in bpy.data.objects if o.type == "MESH" and "street_lamp" in o.name.lower()]:
+                ms = [s_.material for s_ in o.material_slots if s_.material]
+                glassy = any("glass" in m.name.lower() or (m.use_nodes and any(n.type == "BSDF_PRINCIPLED" and n.inputs["Transmission Weight"].default_value > 0.1 for n in m.node_tree.nodes)) for m in ms)
+                if glassy: o.visible_shadow = False; print("LAMPGLASS", o.name, [m.name for m in ms])
+                elif len(bpy.context.scene.objects) and E("LAMPHEADSH", "1") == "0": o.visible_shadow = False
         DP.run([("rk_pile", "dark_wooden_planks", (.12, .09, .07), 0.6), ("rk_bollard", "rusty_metal_02", (.12, .12, .13), 0.4)])
     if E("ROPES", "1") == "1" and E("DETAIL", "0") == "1":   # S86 quay clutter Rick-style: rope coils, nets heaped on crates
         import buildings as BLD
@@ -225,7 +231,7 @@ if E("MOOND", "0") == "1":
     out_ = Nn.new("ShaderNodeOutputMaterial"); Ll.new(em_.outputs[0], out_.inputs[0])
     bpy.ops.mesh.primitive_circle_add(vertices=64, radius=rad, fill_type="NGON", location=tuple(Vector(f3("CAMLOC", "-0.6,-0.4,1.3")) + dvec * dist))
     md = bpy.context.object; md.data.materials.append(mm); md.rotation_euler = dvec.to_track_quat("Z", "Y").to_euler(); md.visible_shadow = False
-    md.visible_diffuse = False; md.visible_glossy = True
+    md.visible_diffuse = False; md.visible_glossy = E("MOONGLOSS", "1") == "1"
     gm = bpy.data.materials.new("rk_moonglow"); gm.use_nodes = True; gn, gl_ = gm.node_tree.nodes, gm.node_tree.links; [gn.remove(n_) for n_ in list(gn)]
     gtc = gn.new("ShaderNodeTexCoord"); gg = gn.new("ShaderNodeTexGradient"); gg.gradient_type = "SPHERICAL"; gl_.new(gtc.outputs["Object"], gg.inputs[0])
     gmap = gn.new("ShaderNodeMapping"); gmap.inputs["Scale"].default_value = (1 / (rad * 2.2), 1 / (rad * 2.2), 1); gl_.new(gtc.outputs["Object"], gmap.inputs[0]); gl_.new(gmap.outputs[0], gg.inputs[0])

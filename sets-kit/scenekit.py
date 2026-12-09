@@ -137,10 +137,20 @@ def check(name, path):
         print(f"{k:9s} ours {m[k]:.3f}  Rick {t:.3f}  diff {d:+.3f}  {'PASS' if pas else 'FAIL'}")
     print("RESULT", "PASS" if ok else "FAIL", "vs", p["rick"]); return ok
 
+_DAY = dict(PSKY="1", PSKYSTR="1.0,1.3", PSKYSC="1.3", PSKYCOV="0.5", FINVIG="0.15", HAZE="0.3", SKYH=".62,.80,.98", SKYZ=".10,.40,1.0", SKYS="0.8", SKYTOP="0.7")
+_NIGHT = dict(PSKY="1", PSKYL=".30,.34,.46", PSKYB=".07,.09,.16", PSKYCOV="0.55", GLOWMIX="0.0", GLOWSIZE="9", FINVIG="0.4", FINLIFT=".96,.98,1.06", FINGAIN="1.07,1.0,.92")
+_INT = dict(FINVIG="0.15", FINLIFT="1.05,1.0,.95", FINGAIN="1.10,1.0,.86", GLOWMIX="-0.3", GLOWSIZE="8", GLOWTH="0.7")
+FINISH = {   # S105-S107 (Dec 9): painted sky + split tone + vignette; street also gets Rick framing + clean snow
+    "street_day_snow": dict(_DAY, CAMLOC="-5.0,1.2,1.2", YAW="12", PITCH="93", SNOWLIFE="0", SNOWN="1.0"),
+    "harbour_day": dict(_DAY), "harbour": dict(_NIGHT), "night_street": dict(_NIGHT),
+    "livingroom": dict(_INT), "bookshop": dict(_INT), "printshop": dict(_INT)}
+
 def build(name, out, w="540", h="960", spp="32", overrides=()):
     p = PRESETS[name]
     if not p.get("script"): sys.exit(f"{name} is PC-only: run mvp-bridge {p.get('pc')}")
     env = dict(os.environ, **p["env"]); env.setdefault("PH_CACHE", os.path.join(HERE, "cache"))
+    fin = FINISH.get(name)   # Dec 9 Rick finish layer on by default (RKFIN=0 override turns it off)
+    if fin: env.update(RKFIN="1", **fin)
     for kv in overrides: k, v = kv.split("=", 1); env[k] = v
     subprocess.run([BLENDER, "-b", "-P", os.path.join(HERE, p["script"]), "--", out, w, h, spp], env=env, check=True)
 

@@ -10,9 +10,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 kv = dict(a.split("=", 1) for a in args if "=" in a)
 MODES = {   # S105 tuning on presets vs Rick #21/#23/#25
-    "day": dict(PSKY="1", PSKYCOV="0.5", PSKYL="1.0,.97,.93", PSKYB=".55,.60,.72", FINVIG="0.22", GLOWMIX="-0.6", GLOWSIZE="7"),
+    "day": dict(PSKY="1", PSKYCOV="0.5", PSKYSTR="1.0,1.3", PSKYSC="1.3", PSKYL="1.0,.97,.93", PSKYB=".55,.60,.72", FINVIG="0.15", GLOWMIX="-0.6", GLOWSIZE="7"),
     "night": dict(PSKY="1", PSKYCOV="0.55", PSKYL=".30,.34,.46", PSKYB=".07,.09,.16", FINVIG="0.4", FINLIFT=".96,.98,1.06", FINGAIN="1.07,1.0,.92", GLOWMIX="0.0", GLOWSIZE="9", GLOWTH="0.5"),
-    "interior": dict(PSKY="0", FINVIG="0.32", FINLIFT=".97,.99,1.04", FINGAIN="1.05,1.0,.93", GLOWMIX="-0.3", GLOWSIZE="8", GLOWTH="0.7"),
+    "interior": dict(PSKY="0", FINVIG="0.15", FINLIFT="1.05,1.0,.95", FINGAIN="1.10,1.0,.86", GLOWMIX="-0.3", GLOWSIZE="8", GLOWTH="0.7"),
 }
 for k, v in MODES.get(kv.get("MODE", "day"), {}).items(): os.environ.setdefault(k, v)
 for k, v in kv.items(): os.environ[k] = v

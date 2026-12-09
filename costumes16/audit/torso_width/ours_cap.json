@@ -1,0 +1,178 @@
+{
+ "priest": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.474,
+  "mid": 0.637,
+  "wide": 0.679,
+  "H": 1.074
+ },
+ "teacher": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.474,
+  "mid": 0.637,
+  "wide": 0.679,
+  "H": 1.074
+ },
+ "choirman": {
+  "body": "round",
+  "sil": "capsule_r",
+  "sh": 0.6,
+  "mid": 0.884,
+  "wide": 0.949,
+  "H": 1.079
+ },
+ "organbuilder": {
+  "body": "round",
+  "sil": "capsule_r",
+  "sh": 0.6,
+  "mid": 0.884,
+  "wide": 0.949,
+  "H": 1.079
+ },
+ "singerW": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.474,
+  "mid": 0.637,
+  "wide": 0.679,
+  "H": 1.074
+ },
+ "singerM": {
+  "body": "short",
+  "sil": "capsule_r",
+  "sh": 0.442,
+  "mid": 0.572,
+  "wide": 0.609,
+  "H": 1.072
+ },
+ "emperor": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.474,
+  "mid": 0.637,
+  "wide": 0.679,
+  "H": 1.074
+ },
+ "tsar": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.474,
+  "mid": 0.637,
+  "wide": 0.679,
+  "H": 1.074
+ },
+ "gent": {
+  "body": "round",
+  "sil": "capsule_r",
+  "sh": 0.6,
+  "mid": 0.884,
+  "wide": 0.949,
+  "H": 1.079
+ },
+ "archivist": {
+  "body": "short",
+  "sil": "capsule_r",
+  "sh": 0.442,
+  "mid": 0.572,
+  "wide": 0.609,
+  "H": 1.072
+ },
+ "kidS": {
+  "body": "kid",
+  "sil": "capsule_r",
+  "sh": 0.465,
+  "mid": 0.614,
+  "wide": 0.656,
+  "H": 1.074
+ },
+ "womanS": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.474,
+  "mid": 0.637,
+  "wide": 0.679,
+  "H": 1.074
+ },
+ "guestM": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.474,
+  "mid": 0.637,
+  "wide": 0.679,
+  "H": 1.074
+ },
+ "guestW": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.474,
+  "mid": 0.637,
+  "wide": 0.679,
+  "H": 1.074
+ },
+ "fishwife": {
+  "body": "round",
+  "sil": "capsule_r",
+  "sh": 0.6,
+  "mid": 0.884,
+  "wide": 0.949,
+  "H": 1.079
+ },
+ "postman": {
+  "body": "short",
+  "sil": "capsule_r",
+  "sh": 0.442,
+  "mid": 0.572,
+  "wide": 0.609,
+  "H": 1.072
+ },
+ "grandma": {
+  "body": "round",
+  "sil": "capsule_r",
+  "sh": 0.6,
+  "mid": 0.884,
+  "wide": 0.949,
+  "H": 1.079
+ },
+ "sailor": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.474,
+  "mid": 0.637,
+  "wide": 0.679,
+  "H": 1.074
+ },
+ "girl": {
+  "body": "kid",
+  "sil": "capsule_r",
+  "sh": 0.465,
+  "mid": 0.614,
+  "wide": 0.656,
+  "H": 1.074
+ },
+ "teen": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.474,
+  "mid": 0.637,
+  "wide": 0.679,
+  "H": 1.074
+ },
+ "boyF": {
+  "body": "kid",
+  "sil": "capsule_r",
+  "sh": 0.465,
+  "mid": 0.614,
+  "wide": 0.656,
+  "H": 1.074
+ },
+ "girlF": {
+  "body": "kid",
+  "sil": "capsule_r",
+  "sh": 0.465,
+  "mid": 0.614,
+  "wide": 0.656,
+  "H": 1.074
+ }
+}

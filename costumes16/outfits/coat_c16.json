@@ -1,0 +1,146 @@
+{
+ "choirman": {
+  "rick": "oldrail",
+  "coat_old": [
+   202,
+   144,
+   37
+  ],
+  "coat": [
+   214,
+   161,
+   41
+  ]
+ },
+ "organbuilder": {
+  "rick": "railman",
+  "coat_old": [
+   48,
+   160,
+   148
+  ],
+  "coat": [
+   46,
+   172,
+   164
+  ]
+ },
+ "singerW": {
+  "rick": "bunmum",
+  "coat_old": [
+   255,
+   159,
+   173
+  ],
+  "coat": [
+   254,
+   161,
+   174
+  ]
+ },
+ "kidS": {
+  "rick": "headband",
+  "coat_old": [
+   30,
+   155,
+   165
+  ],
+  "coat": [
+   45,
+   163,
+   150
+  ]
+ },
+ "guestW": {
+  "rick": "blondbun",
+  "coat_old": [
+   69,
+   127,
+   130
+  ],
+  "coat": [
+   71,
+   144,
+   132
+  ]
+ },
+ "fishwife": {
+  "rick": "cateye",
+  "coat_old": [
+   49,
+   132,
+   116
+  ],
+  "coat": [
+   56,
+   154,
+   141
+  ]
+ },
+ "grandma": {
+  "rick": "greyglasses",
+  "coat_old": [
+   140,
+   167,
+   211
+  ],
+  "coat": [
+   140,
+   170,
+   215
+  ]
+ },
+ "girl": {
+  "rick": "pigtails",
+  "coat_old": [
+   248,
+   195,
+   32
+  ],
+  "coat": [
+   244,
+   196,
+   35
+  ]
+ },
+ "teen": {
+  "rick": "glassesguy",
+  "coat_old": [
+   48,
+   162,
+   143
+  ],
+  "coat": [
+   48,
+   179,
+   161
+  ]
+ },
+ "girlF": {
+  "rick": "lavkid",
+  "coat_old": [
+   204,
+   166,
+   209
+  ],
+  "coat": [
+   196,
+   168,
+   210
+  ]
+ },
+ "guestM": {
+  "rick": "tophat",
+  "coat_old": [
+   249,
+   228,
+   206
+  ],
+  "coat": [
+   238,
+   230,
+   222
+  ],
+  "why": "C16 chroma: white/cream garments C<=6 (Rick 3); was C 13.8"
+ }
+}

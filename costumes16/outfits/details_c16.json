@@ -1,0 +1,823 @@
+{
+ "_readme": "C16 DETAIL16 (Dec 7 2026, audit/C16_GAP_RANK.md items 3+5). Merged by outfits/details16.py into RICKOF at data level. conf TRACED = from the role's own Rick frame; INFERRED = from the closest Rick figure of the same type. Rick plain tops that his own frames confirm stay plain (bunmum #13 52.8, brownbob #18 2.1, blackglasses #12 47.8).",
+ "greyglasses": {
+  "src": "Rick #06 t63 cardigan grammar (cateye, same video, front close): light V + cream buttons with dark centres; grandma's own frame is defocused (ribbed light-blue knit only); replaces the old placket + 2 buttons",
+  "conf": "INFERRED",
+  "add": [
+   {
+    "poly": [
+     [
+      0.38,
+      0.0
+     ],
+     [
+      0.62,
+      0.0
+     ],
+     [
+      0.5,
+      0.3
+     ]
+    ],
+    "fill": [
+     226,
+     228,
+     234
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.38
+    ],
+    "r": 0.032,
+    "fill": [
+     236,
+     232,
+     214
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.38
+    ],
+    "r": 0.012,
+    "fill": [
+     40,
+     30,
+     35
+    ],
+    "ink": 1
+   },
+   {
+    "dot": [
+     0.5,
+     0.53
+    ],
+    "r": 0.032,
+    "fill": [
+     236,
+     232,
+     214
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.53
+    ],
+    "r": 0.012,
+    "fill": [
+     40,
+     30,
+     35
+    ],
+    "ink": 1
+   },
+   {
+    "dot": [
+     0.5,
+     0.68
+    ],
+    "r": 0.032,
+    "fill": [
+     236,
+     232,
+     214
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.68
+    ],
+    "r": 0.012,
+    "fill": [
+     40,
+     30,
+     35
+    ],
+    "ink": 1
+   },
+   {
+    "dot": [
+     0.5,
+     0.83
+    ],
+    "r": 0.032,
+    "fill": [
+     236,
+     232,
+     214
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.83
+    ],
+    "r": 0.012,
+    "fill": [
+     40,
+     30,
+     35
+    ],
+    "ink": 1
+   }
+  ],
+  "drop": [
+   6,
+   7,
+   8
+  ]
+ },
+ "blondbun": {
+  "src": "no Rick front view of this role (#09 side only); closest same-type figure = #06 t30/t63 teal cardigan women: light V + 3 buttons",
+  "conf": "INFERRED",
+  "add": [
+   {
+    "poly": [
+     [
+      0.39,
+      0.0
+     ],
+     [
+      0.61,
+      0.0
+     ],
+     [
+      0.5,
+      0.28
+     ]
+    ],
+    "fill": [
+     226,
+     228,
+     234
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.4
+    ],
+    "r": 0.032,
+    "fill": [
+     236,
+     232,
+     214
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.4
+    ],
+    "r": 0.012,
+    "fill": [
+     40,
+     30,
+     35
+    ],
+    "ink": 1
+   },
+   {
+    "dot": [
+     0.5,
+     0.58
+    ],
+    "r": 0.032,
+    "fill": [
+     236,
+     232,
+     214
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.58
+    ],
+    "r": 0.012,
+    "fill": [
+     40,
+     30,
+     35
+    ],
+    "ink": 1
+   },
+   {
+    "dot": [
+     0.5,
+     0.76
+    ],
+    "r": 0.032,
+    "fill": [
+     236,
+     232,
+     214
+    ],
+    "ink": 3
+   },
+   {
+    "dot": [
+     0.5,
+     0.76
+    ],
+    "r": 0.012,
+    "fill": [
+     40,
+     30,
+     35
+    ],
+    "ink": 1
+   }
+  ]
+ },
+ "lavkid": {
+  "src": "v5 (Dec 7 ~22:25Z): Rick kids' tees show NO neckline or hem line: the head covers the collar (#06 t22 red kid, #21 t8 green kid). The v1 inferred neckline + hem were not Rick, so they are removed; lavkid stays a plain bright tee.",
+  "conf": "TRACED (kid grammar #06 t22, #21 t8)",
+  "add": []
+ },
+ "pigtails": {
+  "src": "v5 (Dec 7 ~22:25Z): Rick #21 t8 yellow kid (this role's source) wears a henley: a short dark placket line from the collar (~0.12 v) with one small light button, no neckline curve, no hem line. v1 neckline + hem removed.",
+  "conf": "TRACED #21 t8",
+  "add": [
+   {
+    "line": [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.16
+     ]
+    ],
+    "w": 0.02,
+    "col": [
+     38,
+     22,
+     30
+    ],
+    "ink": false
+   },
+   {
+    "poly": [
+     [
+      0.542,
+      0.105
+     ],
+     [
+      0.5394670900730082,
+      0.11662868487307274
+     ],
+     [
+      0.5321738666109971,
+      0.12685477872934234
+     ],
+     [
+      0.521,
+      0.1344448637286709
+     ],
+     [
+      0.5072932234620111,
+      0.13848346360241506
+     ],
+     [
+      0.49270677653798894,
+      0.13848346360241506
+     ],
+     [
+      0.479,
+      0.13444486372867093
+     ],
+     [
+      0.4678261333890029,
+      0.12685477872934234
+     ],
+     [
+      0.46053290992699186,
+      0.11662868487307274
+     ],
+     [
+      0.458,
+      0.105
+     ],
+     [
+      0.46053290992699186,
+      0.09337131512692726
+     ],
+     [
+      0.4678261333890029,
+      0.08314522127065767
+     ],
+     [
+      0.479,
+      0.07555513627132909
+     ],
+     [
+      0.49270677653798894,
+      0.07151653639758493
+     ],
+     [
+      0.5072932234620111,
+      0.07151653639758491
+     ],
+     [
+      0.521,
+      0.07555513627132907
+     ],
+     [
+      0.5321738666109971,
+      0.08314522127065765
+     ],
+     [
+      0.5394670900730082,
+      0.09337131512692726
+     ]
+    ],
+    "fill": [
+     250,
+     238,
+     160
+    ],
+    "ink": 4
+   }
+  ]
+ },
+ "capboy": {
+  "src": "Rick #24 t1.0 teal kid top (red tag kept as traced) + kids' neckline grammar; red tag CONFIRMED in #24 t1.0 (small, low centre-left) -> kept, shrunk to ~0.09 u x 0.11 v (was 0.15 x 0.15) | v5: neckline removed (Rick kids show none; the head covers the collar, #06 t22, #21 t8).",
+  "conf": "INFERRED",
+  "add": [
+   {
+    "poly": [
+     [
+      0.44,
+      0.82
+     ],
+     [
+      0.53,
+      0.82
+     ],
+     [
+      0.53,
+      0.93
+     ],
+     [
+      0.44,
+      0.93
+     ]
+    ],
+    "fill": [
+     205,
+     55,
+     60
+    ],
+    "ink": 3
+   }
+  ],
+  "drop": [
+   0
+  ]
+ },
+ "suitguy": {
+  "src": "Rick #19 t23.8 clerk: red bowtie = two rounded lobes + a darker knot under the white collar, ink outlined, ~0.39 W wide",
+  "conf": "TRACED",
+  "drop": [
+   2,
+   3,
+   4
+  ],
+  "add": [
+   {
+    "bow": {
+     "c": [
+      0.5,
+      0.06
+     ],
+     "hw": 0.2,
+     "hh": 0.075,
+     "col": [
+      225,
+      50,
+      40
+     ],
+     "knot": [
+      186,
+      34,
+      30
+     ],
+     "ink": 4
+    }
+   }
+  ],
+  "insert_after": 1
+ },
+ "insurer21": {
+  "src": "Rick #21 t34 (rk_ins): red tie with dense light '/' diagonal stripes + one gold tie-clip bar at v~0.19",
+  "conf": "TRACED",
+  "drop": [
+   2,
+   3,
+   4
+  ],
+  "add": [
+   {
+    "stripes": {
+     "clip": [
+      [
+       0.47,
+       0.02
+      ],
+      [
+       0.53,
+       0.02
+      ],
+      [
+       0.545,
+       0.44
+      ],
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.455,
+       0.44
+      ]
+     ],
+     "slope": -0.45,
+     "spacing": 0.045,
+     "v0": 0.04,
+     "v1": 0.5,
+     "w": 0.014,
+     "col": [
+      238,
+      124,
+      98
+     ]
+    }
+   },
+   {
+    "poly": [
+     [
+      0.435,
+      0.18
+     ],
+     [
+      0.565,
+      0.18
+     ],
+     [
+      0.565,
+      0.205
+     ],
+     [
+      0.435,
+      0.205
+     ]
+    ],
+    "fill": [
+     236,
+     196,
+     64
+    ],
+    "ink": 2,
+    "smooth": false
+   }
+  ],
+  "insert_after": 1
+ },
+ "redtie12": {
+  "new": true,
+  "src": "Rick #12 t54.0 FRONT (electrical panel man): navy suit, white collar points, red tie = knot trapezoid + blade (top .07 W, bottom .13 W, tip v .65), 5 light stripes sloping down to the right every .094 v; base INFERRED from a shadowed frame (measured 14,24,63)",
+  "conf": "TRACED",
+  "base": [
+   30,
+   44,
+   96
+  ],
+  "c16": {
+   "sil": "capsule_r",
+   "hat": null
+  },
+  "add": [
+   {
+    "line": [
+     [
+      0.3,
+      0.0
+     ],
+     [
+      0.44,
+      0.42
+     ]
+    ],
+    "w": 0.012,
+    "col": [
+     14,
+     20,
+     46
+    ],
+    "ink": false
+   },
+   {
+    "line": [
+     [
+      0.7,
+      0.0
+     ],
+     [
+      0.56,
+      0.42
+     ]
+    ],
+    "w": 0.012,
+    "col": [
+     14,
+     20,
+     46
+    ],
+    "ink": false
+   },
+   {
+    "poly": [
+     [
+      0.365,
+      0.07
+     ],
+     [
+      0.405,
+      0.07
+     ],
+     [
+      0.425,
+      0.22
+     ]
+    ],
+    "fill": [
+     236,
+     230,
+     232
+    ],
+    "ink": 3,
+    "smooth": false
+   },
+   {
+    "poly": [
+     [
+      0.615,
+      0.07
+     ],
+     [
+      0.575,
+      0.07
+     ],
+     [
+      0.555,
+      0.22
+     ]
+    ],
+    "fill": [
+     236,
+     230,
+     232
+    ],
+    "ink": 3,
+    "smooth": false
+   },
+   {
+    "tie": {
+     "x": 0.49,
+     "top": 0.06,
+     "knot_h": 0.065,
+     "knot_w": 0.088,
+     "w_top": 0.07,
+     "w_bot": 0.13,
+     "tip": 0.65,
+     "col": [
+      200,
+      40,
+      35
+     ],
+     "ink": 5,
+     "stripes": {
+      "slope": 0.1,
+      "spacing": 0.094,
+      "v0": 0.21,
+      "v1": 0.6,
+      "w": 0.025,
+      "col": [
+       228,
+       128,
+       112
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "police": {
+  "src": "Rick #13 t17.8 FRONT (cap/v13_t17.8_a.png) + #02 t32: belt = near-black navy band across the FULL torso width at v .78-.89 (Rick band y355-400 of torso 50-440), square yellow buckle u .41-.55 slightly left of centre, thin edge; buckle in torso-box units u .39-.60 x v .775-.895 reads ~1.1:1 square on the card (u spans the narrower box side)",
+  "conf": "TRACED",
+  "drop": [
+   3,
+   4
+  ],
+  "add": [
+   {
+    "poly": [
+     [
+      0.0,
+      0.78
+     ],
+     [
+      1.0,
+      0.78
+     ],
+     [
+      1.0,
+      0.89
+     ],
+     [
+      0.0,
+      0.89
+     ]
+    ],
+    "fill": [
+     20,
+     22,
+     40
+    ],
+    "ink": 3
+   },
+   {
+    "poly": [
+     [
+      0.39,
+      0.775
+     ],
+     [
+      0.6,
+      0.775
+     ],
+     [
+      0.6,
+      0.895
+     ],
+     [
+      0.39,
+      0.895
+     ]
+    ],
+    "fill": [
+     240,
+     200,
+     70
+    ],
+    "ink": 3
+   }
+  ]
+ },
+ "camera19": {
+  "new": true,
+  "base": [
+   240,
+   128,
+   20
+  ],
+  "src": "Rick #19 t22 FRONT (gr/fresh/F_v19_t22.png) camera tourist: orange top, camera on a V neck strap (two thin dark lines from the collar to the camera's top corners), dark camera body with grey lens + red dot",
+  "conf": "TRACED",
+  "c16": {
+   "sil": "capsule_r"
+  },
+  "add": [
+   {
+    "strap": {
+     "pts": [
+      [
+       0.44,
+       0.05
+      ],
+      [
+       0.47,
+       0.18
+      ],
+      [
+       0.49,
+       0.3
+      ]
+     ],
+     "w": 0.034
+    }
+   },
+   {
+    "strap": {
+     "pts": [
+      [
+       0.64,
+       0.05
+      ],
+      [
+       0.62,
+       0.18
+      ],
+      [
+       0.59,
+       0.3
+      ]
+     ],
+     "w": 0.034
+    }
+   },
+   {
+    "poly": [
+     [
+      0.37,
+      0.3
+     ],
+     [
+      0.75,
+      0.3
+     ],
+     [
+      0.75,
+      0.49
+     ],
+     [
+      0.37,
+      0.49
+     ]
+    ],
+    "fill": [
+     58,
+     46,
+     52
+    ],
+    "ink": 6
+   },
+   {
+    "dot": [
+     0.56,
+     0.395
+    ],
+    "r": 0.062,
+    "fill": [
+     92,
+     92,
+     100
+    ],
+    "ink": 4
+   },
+   {
+    "dot": [
+     0.56,
+     0.395
+    ],
+    "r": 0.022,
+    "fill": [
+     190,
+     205,
+     215
+    ],
+    "ink": 2
+   },
+   {
+    "poly": [
+     [
+      0.66,
+      0.32
+     ],
+     [
+      0.72,
+      0.32
+     ],
+     [
+      0.72,
+      0.36
+     ],
+     [
+      0.66,
+      0.36
+     ]
+    ],
+    "fill": [
+     220,
+     50,
+     40
+    ],
+    "ink": 2
+   }
+  ]
+ }
+}

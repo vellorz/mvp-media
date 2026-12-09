@@ -1,0 +1,178 @@
+{
+ "priest": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.605,
+  "mid": 0.726,
+  "wide": 0.73,
+  "H": 1.074
+ },
+ "teacher": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.605,
+  "mid": 0.726,
+  "wide": 0.73,
+  "H": 1.074
+ },
+ "choirman": {
+  "body": "round",
+  "sil": "capsule_r",
+  "sh": 0.73,
+  "mid": 0.893,
+  "wide": 0.902,
+  "H": 1.079
+ },
+ "organbuilder": {
+  "body": "round",
+  "sil": "capsule_r",
+  "sh": 0.73,
+  "mid": 0.893,
+  "wide": 0.902,
+  "H": 1.079
+ },
+ "singerW": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.605,
+  "mid": 0.726,
+  "wide": 0.73,
+  "H": 1.074
+ },
+ "singerM": {
+  "body": "short",
+  "sil": "capsule_r",
+  "sh": 0.512,
+  "mid": 0.609,
+  "wide": 0.614,
+  "H": 1.072
+ },
+ "emperor": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.605,
+  "mid": 0.726,
+  "wide": 0.73,
+  "H": 1.074
+ },
+ "tsar": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.605,
+  "mid": 0.726,
+  "wide": 0.73,
+  "H": 1.074
+ },
+ "gent": {
+  "body": "round",
+  "sil": "capsule_r",
+  "sh": 0.73,
+  "mid": 0.893,
+  "wide": 0.902,
+  "H": 1.079
+ },
+ "archivist": {
+  "body": "short",
+  "sil": "capsule_r",
+  "sh": 0.512,
+  "mid": 0.609,
+  "wide": 0.614,
+  "H": 1.072
+ },
+ "kidS": {
+  "body": "kid",
+  "sil": "capsule_r",
+  "sh": 0.53,
+  "mid": 0.633,
+  "wide": 0.637,
+  "H": 1.072
+ },
+ "womanS": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.605,
+  "mid": 0.726,
+  "wide": 0.73,
+  "H": 1.074
+ },
+ "guestM": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.605,
+  "mid": 0.726,
+  "wide": 0.73,
+  "H": 1.074
+ },
+ "guestW": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.605,
+  "mid": 0.726,
+  "wide": 0.73,
+  "H": 1.074
+ },
+ "fishwife": {
+  "body": "round",
+  "sil": "capsule_r",
+  "sh": 0.73,
+  "mid": 0.893,
+  "wide": 0.902,
+  "H": 1.079
+ },
+ "postman": {
+  "body": "short",
+  "sil": "capsule_r",
+  "sh": 0.512,
+  "mid": 0.609,
+  "wide": 0.614,
+  "H": 1.072
+ },
+ "grandma": {
+  "body": "round",
+  "sil": "capsule_r",
+  "sh": 0.73,
+  "mid": 0.893,
+  "wide": 0.902,
+  "H": 1.079
+ },
+ "sailor": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.605,
+  "mid": 0.726,
+  "wide": 0.73,
+  "H": 1.074
+ },
+ "girl": {
+  "body": "kid",
+  "sil": "capsule_r",
+  "sh": 0.53,
+  "mid": 0.633,
+  "wide": 0.637,
+  "H": 1.072
+ },
+ "teen": {
+  "body": "tall",
+  "sil": "capsule_r",
+  "sh": 0.605,
+  "mid": 0.726,
+  "wide": 0.73,
+  "H": 1.074
+ },
+ "boyF": {
+  "body": "kid",
+  "sil": "capsule_r",
+  "sh": 0.53,
+  "mid": 0.633,
+  "wide": 0.637,
+  "H": 1.072
+ },
+ "girlF": {
+  "body": "kid",
+  "sil": "capsule_r",
+  "sh": 0.53,
+  "mid": 0.633,
+  "wide": 0.637,
+  "H": 1.072
+ }
+}

@@ -277,7 +277,7 @@ _sp('starstruck', ('star', 'star'), ('high', 'high'))
 _sp('oh', ('dot', 'dot'), ('raised', 'raised'), mx=0.06)
 _sp('smug smug_grin proud', ('lid', 'lid'), ('flat', 'flat'), mx=0.08)
 _sp('skeptical hmm_curly', ('lid', 'lid'), ('flat', 'high'), mx=0.08)
-_sp('side_eye', ('side', 'side'), ('flat', 'raised'), look=(0.035, 0.0), mx=0.06)
+_sp('side_eye', ('side', 'side'), ('flat', 'raised'), mouth='tick', mo=(0.05, 0.0, 1.0), look=(0.035, 0.0))   # Dec 9: traced mouth was a broken stub; Rick side-eye = short off-centre tick
 _sp('squint', ('low', 'low'), ('lowflat', 'lowflat'), mx=0.05)
 _sp('dazed', ('low', 'low'), ('flat', 'flat'))
 _sp('happy open_smile laugh beam_open cheesy_grin smug_laugh', ('happy', 'happy'), ('arch', 'arch'))
@@ -519,6 +519,112 @@ def mouth_floor(cast, name, t, gap=36, chin=880):
     return dict(t, polys=[dict(p, pts=[[cx + (q[0] - cx) * s_, mt + dy + (q[1] - mt) * s_] for q in p['pts']]) if p.get('role') == 'mouth' else p for p in t['polys']])
 
 
+
+# ---------------------------------------------------------------- per-angle placement (Dec 9 2026, 3/4 faults: FM2 open list)
+# At L/R angles cast.head slides the whole feature group by the turn (face x -> card x + DX) while hair, hats and the head
+# outline slide less, so a placement checked on the FRONT card lets wide mouths reach the outline and brows reach the hair.
+# Rick (G53/G151 3/4 frames): every feature stays inside the head with clear skin round it at every angle; the mouth narrows
+# on the turned side rather than touching the outline. Fixes below use the empty card AT THAT ANGLE, mapped into face coords.
+_DX = {}; _AH = {}; _SK = {}; _PROBE = [False]
+ANG_MARGIN = 30          # px of clear skin between any feature and the outline / hair at a turned angle (front chin rule uses 34)
+
+
+def _empty(cast, name, ang):
+    im = cast.head(name, 'neutral@' + ang, P={'only': '__none__'})
+    c = cast.C[name]; pt = im.size[1] - 1024 - (cast.X.pads(c)[1] or 0) if im.size[1] > 1024 else 0
+    return np.asarray(im.convert('RGBA')).astype(int)[pt:pt + 1024], pt
+
+
+def turn_dx(cast, name, ang):
+    """measured card-x minus face-x of the feature group at this angle (probe: the neutral mouth)"""
+    k = (name, ang)
+    if k in _DX: return _DX[k]
+    if ang in ('', 'F'): _DX[k] = 0; return 0
+    A, pt = _empty(cast, name, ang)
+    _DX[k] = 0     # probe guard: angle_fit inside this head() call sees dx 0 and the probe is not used for placement
+    _PROBE[0] = True
+    try: im = cast.head(name, 'neutral@' + ang, P={'only': 'mouth'})
+    finally: _PROBE[0] = False; M = np.asarray(im.convert('RGBA')).astype(int)[pt:pt + 1024]
+    d = np.abs(M - A).sum(-1) > 60; xs = np.nonzero(d.any(0))[0]
+    t = build('neutral'); q = [p[0] for P in t['polys'] if P.get('role') == 'mouth' for p in P['pts']]
+    _DX[k] = int(round(((xs.min() + xs.max()) / 2) - (min(q) + max(q)) / 2)) if len(xs) and q else 0
+    return _DX[k]
+
+
+def _ang_maps(cast, name, ang):
+    """(hairline H in face coords, distance-to-not-skin map in card coords, dx) for this angle"""
+    k = (name, ang)
+    if k in _AH: return _AH[k]
+    A, pt = _empty(cast, name, ang); c = cast.C[name]; dx = turn_dx(cast, name, ang)
+    sk = np.array(cast.X.skin_rgb(c.get('skin'), cast.SK[:3]))
+    d1 = np.abs(A[..., :3] - sk).sum(-1); d2 = np.abs(A[..., :3] - sk * getattr(cast, 'CREASE', 0.9)).sum(-1)
+    op = A[..., 3] > 128; non = op & (d1 > 60) & (d2 > 30)
+    skin = op & ~non
+    H = np.zeros(1024, int)
+    for x in range(60, 965):
+        o = np.nonzero(op[:560, x])[0]
+        if not len(o): continue
+        y0 = o[0]; col = non[y0:560, x]
+        run = np.convolve((~col).astype(int), np.ones(16, int), 'valid'); st = np.nonzero(run == 16)[0]
+        xf = x - dx
+        if 0 <= xf < 1024: H[xf] = y0 + (st[0] - 1 if len(st) else len(col) - 1)
+    # the face = the largest skin blob (ears / neck strips do not count as room)
+    n_, lab, stt, _ = cv2.connectedComponentsWithStats(skin.astype(np.uint8), 8)
+    if n_ > 1: skin = lab == (1 + int(np.argmax(stt[1:, 4])))
+    D = cv2.distanceTransform(skin.astype(np.uint8), cv2.DIST_L2, 5)
+    _AH[k] = (H, D, dx)
+    return _AH[k]
+
+
+def _pts(t, role_pred):
+    return [q for p in t['polys'] if role_pred(p.get('role', '')) for q in p['pts']]
+
+
+def _room(D, dx, pts):
+    """smallest clear-skin distance over the points (card px); outside the face = 0"""
+    m = 1e9
+    for x, y in pts:
+        xi, yi = int(round(x + dx)), int(round(y))
+        m = min(m, float(D[yi, xi]) if 0 <= xi < 1024 and 0 <= yi < 1024 else 0.0)
+    return m
+
+
+def angle_fit(cast, name, ang, t, margin=ANG_MARGIN):
+    """turned angles only: (1) brows below the hairline measured on this angle's card; (2) every part keeps `margin` px of skin
+    to the outline/hair: slide it toward the face centre (<= 60 px), then narrow it about its centre (mouth >= 0.6, brows/eyes
+    >= 0.8); (3) the mouth keeps 26 px under the eyes (chin_clear rule)"""
+    if ang in ('', 'F') or name in GLASSES_KINDS or _PROBE[0]: return t
+    H, D, dx = _ang_maps(cast, name, ang)
+    if name not in _HL: _HL[name] = hairline(cast, name)
+    Hf = _HL[name]; _HL[name] = np.maximum(Hf, H)
+    try: t = clear_hair(cast, name, t)
+    finally: _HL[name] = Hf
+    cxf = 512 - dx * 0.0       # face-coord centre of the feature group stays at the canvas centre
+    out = list(t['polys'])
+    for role, smin in (('mouth', 0.6), ('browL', 0.8), ('browR', 0.8), ('eyeL', 0.85), ('eyeR', 0.85)):
+        P = [p for p in out if p.get('role') == role]
+        if not P: continue
+        pts = [q for p in P for q in p['pts']]
+        if _room(D, dx, pts) >= margin: continue
+        mx = sum(q[0] for q in pts) / len(pts); my = sum(q[1] for q in pts) / len(pts)
+        best = None
+        for s_ in [1.0, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6]:
+            if s_ < smin: break
+            for sh in range(0, 61, 6):
+                for sy in ((0,) if role != 'mouth' else (0, -6, -12)):
+                    sx_ = sh if mx < cxf else -sh
+                    pp = [[mx + (q[0] - mx) * s_ + sx_, my + (q[1] - my) * (1 - (1 - s_) * 0.4) + sy] for q in pts]
+                    r = _room(D, dx, pp)
+                    if r >= margin: best = (s_, sx_, sy); break
+                    if best is None or (isinstance(best, list) and r > best[0]): best = [r, s_, sx_, sy]
+                if isinstance(best, tuple): break
+            if isinstance(best, tuple): break
+        s_, sx_, sy = best if isinstance(best, tuple) else best[1:]
+        out = [dict(p, pts=[[mx + (q[0] - mx) * s_ + sx_, my + (q[1] - my) * (1 - (1 - s_) * 0.4) + sy] for q in p['pts']])
+               if p.get('role') == role else p for p in out]
+    return dict(t, polys=out)
+
+
 def install_classify(cast):
     """cast._classify for face2 traces reads the role tags instead of guessing (moustache fit, mouth shift, glasses)"""
     if getattr(cast, '_classify_pre_f2', None): return
@@ -561,7 +667,8 @@ def apply(cast, chars=None, skip_glasses=True):
         if t is None: return orig(name, fk)
         if only == '__none__': t = dict(t, polys=[])
         else:
-            t = drop_feats(t, feat_drop(cast, name)); t = clear_hair(cast, name, t); t = mouth_floor(cast, name, t); t = chin_clear(cast, name, t)   # fixes are decided on the WHOLE face, then filtered
+            t = drop_feats(t, feat_drop(cast, name)); t = clear_hair(cast, name, t); t = mouth_floor(cast, name, t); t = chin_clear(cast, name, t)
+            t = angle_fit(cast, name, fk.split('@')[1] if '@' in fk else '', t)   # Dec 9: 3/4 fit on this angle's own card   # fixes are decided on the WHOLE face, then filtered
             if only: t = dict(t, polys=[p for p in t['polys'] if p.get('role') == only])
         old = cast.TRACES.get(tb, None); cast.TRACES[tb] = t
         try: return orig(name, fk)

@@ -1,7 +1,7 @@
 """face QA on FINAL cards (hair, hats, facial hair, glasses on top): every part visible, nothing stray.
 usage: python3 qa.py OUTDIR ANG char1,char2,..   -> OUTDIR/qa_<ANG>_<chars>.json + saves cards"""
 import sys, os, json, numpy as np, cv2
-sys.path[:0]=['/root/fq','/root/cc/src','/root/cc/kits/c16b','/root/cc/kits/faces154']; os.chdir('/root/cc/src')
+sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),'/root/cc/src','/root/cc/kits/c16b','/root/cc/kits/faces154']; os.chdir('/root/cc/src')
 os.environ.setdefault('HAIR16','1'); os.environ.setdefault('GLASSES16','1')
 import cast, hair16, glasses16, faces152, face2
 from PIL import Image
@@ -16,7 +16,7 @@ def blankkey(fk):
     tb=fk.split('@')[0]; return tb
 res={}
 for n in chars:
-    ks=[k for k in cast.C[n]['faces'] if k.endswith('@'+ANG) and k.split('@')[0] in face2.SPEC and k.split('@')[0] not in face2.NO_FACE]
+    ks=[k for k in cast.C[n]['faces'] if k.endswith('@'+ANG) and k.split('@')[0] in face2.SPEC and k.split('@')[0] not in face2.NO_FACE and (not os.environ.get('KEYS') or k.split('@')[0] in os.environ['KEYS'].split(','))]
     for fk in ks:
         full=cast.head(n,fk); full.save(f'{OUT}/{n}__{fk}.png')
         A=arr(full)
@@ -68,5 +68,6 @@ for n in chars:
         big=[int(st[i][4]) for i in range(1,nc) if st[i][4]>120]
         if big: iss.append(f'stray:{len(big)}({max(big)}px)')
         res[f'{n}|{fk}']=dict(issues=iss,vis=vis)
+        if os.environ.get('VERB'): print(fk,iss,flush=True)
     print(n,len(ks),sum(1 for k,v in res.items() if k.startswith(n+'|') and v['issues']),flush=True)
 json.dump(res,open(f'{OUT}/qa_{ANG}_{chars[0]}.json','w'),indent=0)

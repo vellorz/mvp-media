@@ -4,10 +4,10 @@ OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects
 def twins(n): return [O[x] for x in (n, n + '_SHW') if x in O]
 for o in twins('S06_bookseller'): o.location.x -= 0.55
 print('RVK7 S06 bookseller x-0.55 (clear of the crate)')
-for k in ('guestM', 'grandma', 'womanS'):
-    im = bpy.data.images[f'{k}_bodysit.png'] if f'{k}_bodysit.png' in bpy.data.images else bpy.data.images[f'{k}_bodysit']
-    im.filepath = os.path.join(os.environ.get('SITDIR', '/root/cc/p7/sit'), f'{k}_bodysit.png'); im.unpack(method='REMOVE') if im.packed_file else None
-    im.filepath = os.path.join(os.environ.get('SITDIR', '/root/cc/p7/sit'), f'{k}_bodysit.png'); im.reload(); im.pack(); print('RVK7 sit card', k, im.size[:])
+for k in ('guestM', 'grandma', 'womanS'):   # user_remap to a freshly loaded card (in-place filepath swap kept the stale packed card on Windows)
+    old = next(i for i in bpy.data.images if i.name.startswith(f'{k}_bodysit'))
+    new = bpy.data.images.load(os.path.join(os.environ.get('SITDIR', '/root/cc/p7/sit'), f'{k}_bodysit.png')); new.pack()
+    old.user_remap(new); print('RVK7 sit card', k, new.size[:])
 D = 0.126   # (1-K) * leg span: hem lands ~0.45 m = sofa seat top, feet on the floor
 for n in ('S12_dad', 'S12_grandma', 'S12_mum'):
     for o in twins(n):

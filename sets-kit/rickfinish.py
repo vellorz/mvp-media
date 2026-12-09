@@ -114,3 +114,26 @@ def fg_sliver(sc, names=None, side=None, dist=None, frac=None):
         bpy.data.objects.remove(o); print("FGSLIVER none: no solid ground in the lower corners"); return None
     o.location = spot
     o.rotation_euler[2] += float(E("FGROT", "0.4")); print("FGSLIVER", src.name, tuple(round(v, 2) for v in o.location)); return o
+
+def fire_barrel(loc, power=None):
+    """S120 warm ground source (Rick #25 camp fires light the ground from below at night): steel drum with
+    emissive flame tongues + an orange point light just above the rim. FIREB="x,y,z" in env (z = ground)."""
+    import random
+    x, y, z = loc; power = power or float(E("FIREW", "450")); rnd = random.Random(5)
+    col = bpy.context.scene.collection
+    dm = bpy.data.materials.new("rk_drum"); dm.use_nodes = True; p = dm.node_tree.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = (.09, .05, .03, 1); p.inputs["Roughness"].default_value = .7; p.inputs["Metallic"].default_value = .6
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.29, depth=0.88, location=(x, y, z + 0.44)); d = bpy.context.object; d.name = "firebarrel"; d.data.materials.append(dm)
+    for zz in (0.2, 0.68):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.295, minor_radius=0.015, location=(x, y, z + zz)); bpy.context.object.data.materials.append(dm)
+    fm = bpy.data.materials.new("rk_flame"); fm.use_nodes = True; N, L = fm.node_tree.nodes, fm.node_tree.links
+    for n in list(N): N.remove(n)
+    em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, .45, .08, 1); em.inputs["Strength"].default_value = 18
+    out = N.new("ShaderNodeOutputMaterial"); L.new(em.outputs[0], out.inputs[0])
+    for i in range(7):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0, 0.15); h = rnd.uniform(0.25, 0.5)
+        bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=rnd.uniform(.07, .12), depth=h, location=(x + r * math.cos(a), y + r * math.sin(a), z + 0.88 + h / 2))
+        c = bpy.context.object; c.rotation_euler = (rnd.uniform(-.2, .2), rnd.uniform(-.2, .2), 0); c.data.materials.append(fm); c.visible_shadow = False
+    ld = bpy.data.lights.new("firelight", "POINT"); ld.energy = power; ld.color = (1.0, .55, .22); ld.shadow_soft_size = 0.25
+    lo = bpy.data.objects.new("firelight", ld); lo.location = (x, y, z + 1.15); col.objects.link(lo)
+    print("FIREBARREL", loc); return d

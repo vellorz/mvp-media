@@ -142,6 +142,7 @@ def grade_rick(scene=None, look="AgX - Base Contrast", exposure=0.0, bloom=True,
         if os.environ.get("PSKY") == "1": _rf.painted_sky(sc.world)
         img = _rf.comp_finish(N, L, img)
         if os.environ.get("FGD") == "1": _rf.fg_sliver(sc)
+        if os.environ.get("FIREB"): _rf.fire_barrel(tuple(float(v) for v in os.environ["FIREB"].split(",")))
     if sat != 1.0:
         hs = N.new("CompositorNodeHueSat"); hs.inputs["Saturation"].default_value = sat; L.new(img, hs.inputs["Image"]); img = hs.outputs["Image"]
     if bloom:

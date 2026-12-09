@@ -93,6 +93,12 @@ for sx in (-1, 1):
         bw = rr.uniform(6.5, 9.0); bh = rr.choice((5.5, 6.5, 7.5)); m = rr.choice(walls); cy = y + bw / 2; cx = x_face + sx * 4
         box("house", (cx, cy, bh / 2), (8, bw - 0.3, bh), m)
         gable_roof("roof", cx, cy, 8, bw - 0.3, bh, float(E("ROOFH", "2.6")), rr.choice(roofs))
+        if E("TRIMS", "0") == "1":   # S111 blind readers: 'plain boxes' -> Rick house walls carry ~8 sub-parts (T029): corner boards, eave fascia, plinth, sill band
+            hw_ = (bw - 0.3) / 2; plinth = S.flat_mat("rk_plinth", (0.30, 0.30, 0.32), 0.85)
+            for ey in (cy - hw_, cy + hw_): box("trim_corner", (x_face - sx * 0.05, ey, bh / 2), (0.14, 0.22, bh), frame)
+            box("trim_eave", (x_face - sx * 0.12, cy, bh - 0.12), (0.12, bw - 0.1, 0.26), frame)
+            box("trim_plinth", (x_face - sx * 0.05, cy, 0.22), (0.14, bw - 0.25, 0.44), plinth)
+            box("trim_band", (x_face - sx * 0.04, cy, 2.8 if bh > 6 else 2.7), (0.08, bw - 0.3, 0.12), frame)
         # snow on the roof: a thin white slab on the road-facing slope
         bpy.ops.mesh.primitive_cube_add(size=1, location=(cx - sx * 2.15, cy, bh + 1.45)); s_ = bpy.context.object
         s_.scale = (4.4, bw * 0.95, 0.12); s_.rotation_euler = (0, math.radians(-sx * 33), 0); s_.data.materials.append(snow)
@@ -103,6 +109,8 @@ for sx in (-1, 1):
                 box("wf", (x_face + sx * 0.02, wy, z), (0.06, 1.15, 1.45), frame)
                 box("wg", (x_face, wy, z), (0.08, 0.95, 1.25), lit if rr.random() < float(E("LITP", "0.6")) else dark)
                 box("mull", (x_face - sx * 0.02, wy, z), (0.04, 0.06, 1.25), frame)
+                if E("TRIMS", "0") == "1":
+                    box("trim_sill", (x_face - sx * 0.08, wy, z - 0.78), (0.16, 1.3, 0.07), frame); box("trim_head", (x_face - sx * 0.06, wy, z + 0.8), (0.12, 1.3, 0.12), frame)
         door = S.flat_mat("rk_door_rvk", rr.choice([(0.35, 0.05, 0.04), (0.06, 0.12, 0.25), (0.30, 0.18, 0.09)]), 0.5)
         dy = y + bw * rr.choice((0.25, 0.75)); box("door", (x_face - sx * 0.02, dy, 1.05), (0.1, 1.0, 2.1), door); box("dframe", (x_face, dy, 1.1), (0.06, 1.2, 2.3), frame)
         box("step", (x_face - sx * 0.35, dy, 0.18), (0.7, 1.3, 0.12), S.flat_mat("rk_step", (0.45, 0.46, 0.50), 0.7))

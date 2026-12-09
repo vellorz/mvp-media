@@ -52,7 +52,20 @@ def painted_sky(world):
     dd = N.new("ShaderNodeMath"); dd.operation = "MULTIPLY_ADD"; dd.inputs[1].default_value = 4.0; dd.inputs[2].default_value = 0.5
     L.new(dif.outputs[0], dd.inputs[0]); L.new(dd.outputs[0], shade.inputs[0])
     mc = N.new("ShaderNodeMix"); mc.data_type = "RGBA"; L.new(m2.outputs[0], mc.inputs[0]); L.new(src, mc.inputs[6]); L.new(shade.outputs["Color"], mc.inputs[7])
-    L.new(mc.outputs[2], bg.inputs["Color"])
+    out = mc.outputs[2]
+    g = float(E("PSKYGLOW", "0"))   # Rick #24 day sky: warm haze glow around the sun, low in the sky
+    sun = next((o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN" and not o.hide_render), None)
+    if g > 0 and sun is not None:
+        import mathutils
+        d = (sun.matrix_world.to_3x3() @ mathutils.Vector((0, 0, 1))).normalized()
+        nv = N.new("ShaderNodeVectorMath"); nv.operation = "NORMALIZE"; L.new(tc.outputs["Generated"], nv.inputs[0])
+        dt = N.new("ShaderNodeVectorMath"); dt.operation = "DOT_PRODUCT"; dt.inputs[1].default_value = tuple(d); L.new(nv.outputs[0], dt.inputs[0])
+        cl = N.new("ShaderNodeMath"); cl.operation = "MAXIMUM"; cl.inputs[1].default_value = 0.0; L.new(dt.outputs["Value"], cl.inputs[0])
+        pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = float(E("PSKYGLOWK", "6")); L.new(cl.outputs[0], pw.inputs[0])
+        gm = N.new("ShaderNodeMath"); gm.operation = "MULTIPLY"; gm.inputs[1].default_value = g; L.new(pw.outputs[0], gm.inputs[0])
+        ad = N.new("ShaderNodeMix"); ad.data_type = "RGBA"; ad.blend_type = "ADD"; L.new(gm.outputs[0], ad.inputs[0])
+        L.new(out, ad.inputs[6]); ad.inputs[7].default_value = (*f3("PSKYGLOWC", "1.0,.88,.70"), 1); out = ad.outputs[2]
+    L.new(out, bg.inputs["Color"])
     for o in bpy.data.objects:      # metaball puffs read as sphere clouds (S100 readers); the painted layer replaces them
         if o.type in ("META", "MESH") and o.name.startswith("cloud"): o.hide_render = True
 

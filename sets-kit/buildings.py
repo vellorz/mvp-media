@@ -248,13 +248,13 @@ def fish_stall(loc, rz=0.0, awning=((.75, .05, .04), (.85, .85, .83))):
     return host
 
 
-def _text(body, loc, rot, size, rgb, name="rk_txt", extrude=0.004):
+def _text(body, loc, rot, size, rgb, name="rk_txt", extrude=0.004, maxw=None, maxh=None):
     bpy.ops.object.text_add(location=loc, rotation=rot); t = bpy.context.object; t.data.body = body; t.data.size = size; t.data.extrude = extrude
     t.data.align_x = "CENTER"; t.data.align_y = "CENTER"
     f = os.environ.get("SIGNFONT", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf")
     if os.path.exists(f): t.data.font = bpy.data.fonts.load(f, check_existing=True)
     m = bpy.data.materials.new(name); m.use_nodes = True; m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb, 1); t.data.materials.append(m)
-    return t
+    import signs3d; return signs3d.fit_text(t, maxw, maxh)
 
 
 def postbox(loc, rz=0.0, kind="pillar", rgb=(.55, .025, .02), word="BRÉF"):
@@ -337,6 +337,6 @@ def shopfront(x_face, y0, width=4.2, side=-1, sign="BÓKABÚÐ", sign_rgb=(.06, 
     fw = width + 0.4; fy = y0 + fw / 2 - 0.1
     parts.append(_box("sf_fascia", (xf + f * 0.06, fy, 2.95), (0.12, fw, 0.5), signm, bevel=0.012))
     parts.append(_box("sf_cornice", (xf + f * 0.1, fy, 3.24), (0.22, fw + 0.15, 0.08), paint, bevel=0.01))
-    t = _text(sign, (xf + f * 0.125, fy, 2.95), (math.radians(90), 0, math.radians(90 * f)), 0.3, (.80, .62, .22), "rk_sftext", extrude=0.01); parts.append(t)
+    t = _text(sign, (xf + f * 0.125, fy, 2.95), (math.radians(90), 0, math.radians(90 * f)), 0.3, (.80, .62, .22), "rk_sftext", extrude=0.01, maxw=width * 0.85, maxh=0.4); parts.append(t)
     gm = t.data.materials[0].node_tree.nodes["Principled BSDF"]; gm.inputs["Metallic"].default_value = 0.8; gm.inputs["Roughness"].default_value = 0.3
     return parts

@@ -19,11 +19,19 @@ def _box(loc, size, mat, bevel=0.0, name="b"):
     if bevel: b = o.modifiers.new("bv", "BEVEL"); b.width = bevel; b.segments = 2
     return o
 
-def _text(body, loc, size, mat, rot=(90, 0, 0), font=None, extrude=0.004, align="CENTER"):
+def fit_text(t, maxw=None, maxh=None):
+    """Dec 9 owner (sign lettering is monitored): shrink a text object so it never runs past its board.
+    maxw/maxh in metres = board inner size (use ~85 % of the board)."""
+    bpy.context.view_layer.update(); w, h = t.dimensions.x, t.dimensions.y
+    k = min([1.0] + ([maxw / w] if maxw and w > 0 else []) + ([maxh / h] if maxh and h > 0 else []))
+    if k < 1.0: t.data.size *= k
+    return t
+
+def _text(body, loc, size, mat, rot=(90, 0, 0), font=None, extrude=0.004, align="CENTER", maxw=None, maxh=None):
     bpy.ops.object.text_add(location=loc); t = bpy.context.object; t.data.body = body; t.data.size = size
     t.data.align_x = align; t.data.align_y = "CENTER"; t.data.extrude = extrude
     if font: t.data.font = bpy.data.fonts.load(font, check_existing=True)
-    t.rotation_euler = tuple(math.radians(a) for a in rot); t.data.materials.append(mat); return t
+    t.rotation_euler = tuple(math.radians(a) for a in rot); t.data.materials.append(mat); return fit_text(t, maxw, maxh)
 
 def _group(objs, loc, rz):
     piv = Vector(loc); c, s = math.cos(math.radians(rz)), math.sin(math.radians(rz))

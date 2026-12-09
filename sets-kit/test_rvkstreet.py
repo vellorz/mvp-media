@@ -159,11 +159,14 @@ if E("STREETPROPS", "0") == "1":   # Rick frames streets full of near-lens stuff
     ink = S.flat_mat("rk_signcream", (0.85, 0.80, 0.66), 0.5)
     for i, (word, c) in enumerate(shop):
         sx = -1 if i % 2 == 0 else 1; y = 7 + i * 9
+        if sx < 0 and E("SHOP", "0") == "1":   # Dec 9 owner: blade sign was half-hidden behind the shop fascia -> keep clear of the shopfront span
+            _s0, _sw = float(E("SHOPY", "3.0")), float(E("SHOPW", "4.4"))
+            if _s0 - 1.2 < y < _s0 + _sw + 1.2: y = _s0 + _sw + 1.6
         bm_ = S.flat_mat(f"rk_shopsign{i}", c, 0.5)
         bpy.ops.mesh.primitive_cube_add(size=1, location=(sx * (RW / 2 + 2.55), y, 3.1)); o = bpy.context.object; o.scale = (0.9, 0.06, 0.5); o.data.materials.append(bm_)
         bpy.ops.mesh.primitive_cube_add(size=1, location=(sx * (RW / 2 + 2.95), y, 3.42)); o = bpy.context.object; o.scale = (0.9, 0.03, 0.03); o.data.materials.append(S.flat_mat("rk_iron", (0.03, 0.03, 0.03), 0.5))
         for side in (-1, 1):
-            G._text(word, (sx * (RW / 2 + 2.55), y + side * 0.035, 3.1), 0.16, ink, rot=(90, 0, 0 if side < 0 else 180), font=E("FONT", None))
+            G._text(word, (sx * (RW / 2 + 2.55), y + side * 0.035, 3.1), 0.16, ink, rot=(90, 0, 0 if side < 0 else 180), font=E("FONT", None), maxw=0.7, maxh=0.32)
     binm = S.flat_mat("rk_bin", (0.05, 0.20, 0.10), 0.6)
     for sx, y in [(-1, 4.5), (1, 12.0), (-1, 22.0), (1, 30.0)] + ([(1, -9.0), (-1, -17.0), (1, -26.0)] if E("STREET360", "0") == "1" else []):
         bpy.ops.mesh.primitive_cylinder_add(radius=0.3, depth=0.9, location=(sx * (RW / 2 + 0.7), y, 0.57)); bpy.context.object.data.materials.append(binm)

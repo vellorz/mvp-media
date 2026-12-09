@@ -137,11 +137,11 @@ def check(name, path):
         print(f"{k:9s} ours {m[k]:.3f}  Rick {t:.3f}  diff {d:+.3f}  {'PASS' if pas else 'FAIL'}")
     print("RESULT", "PASS" if ok else "FAIL", "vs", p["rick"]); return ok
 
-_DAY = dict(PSKY="1", PSKYSTR="1.0,1.3", PSKYSC="1.3", PSKYCOV="0.5", FINVIG="0.15", HAZE="0.3", SKYH=".62,.80,.98", SKYZ=".10,.40,1.0", SKYS="0.8", SKYTOP="0.7")
+_DAY = dict(PSKY="1", PSKYGLOW="0.6", PSKYSTR="1.0,1.3", PSKYSC="1.3", PSKYCOV="0.5", FINVIG="0.15", HAZE="0.3", SKYH=".62,.80,.98", SKYZ=".10,.40,1.0", SKYS="0.8", SKYTOP="0.7")
 _NIGHT = dict(PSKY="1", PSKYL=".30,.34,.46", PSKYB=".07,.09,.16", PSKYCOV="0.55", GLOWMIX="0.0", GLOWSIZE="9", FINVIG="0.4", FINLIFT=".96,.98,1.06", FINGAIN="1.07,1.0,.92")
 _INT = dict(FINVIG="0.15", FINLIFT="1.05,1.0,.95", FINGAIN="1.10,1.0,.86", GLOWMIX="-0.3", GLOWSIZE="8", GLOWTH="0.7")
 FINISH = {   # S105-S107 (Dec 9): painted sky + split tone + vignette; street also gets Rick framing + clean snow
-    "street_day_snow": dict(_DAY, CAMLOC="-5.0,1.2,1.2", YAW="12", PITCH="93", SNOWLIFE="0", SNOWN="1.0"),
+    "street_day_snow": dict(_DAY, CAMLOC="-5.0,1.2,1.2", YAW="12", PITCH="93", SNOWLIFE="0", SNOWN="1.0", TINK="0.95", HAZE="0.5", HAZEC=".75,.82,.92", SAT="1.05"),
     "harbour_day": dict(_DAY), "harbour": dict(_NIGHT), "night_street": dict(_NIGHT),
     "livingroom": dict(_INT), "bookshop": dict(_INT), "printshop": dict(_INT)}
 

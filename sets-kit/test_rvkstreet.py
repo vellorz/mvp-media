@@ -271,6 +271,19 @@ if E("PHLAMPS", "0") == "1" and E("PHPROPS", "0") == "1":   # S102 blind reader:
     for sx in (-1, 1):
         for k in range(7):
             ph("street_lamp_01", (sx * (RW / 2 + 0.6), 4 + k * 14 + (7 if sx > 0 else 0), 0.12), 90 if sx < 0 else -90, 1.1)
+if E("SNOWPATH", "0") == "1":   # S127 blind readers: 'flat clean white snow' -> a trodden, compacted path down the sidewalk (soft-edged, grey-blue, sheen) instead of stamped footprints
+    for px_, py0_, py1_, pw_ in ((-5.5, -8, 60, 1.3),):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(px_, (py0_ + py1_) / 2, 0.126)); pp_ = bpy.context.object; pp_.scale = (pw_, py1_ - py0_, 1); bpy.ops.object.transform_apply(scale=True)
+        pm_ = bpy.data.materials.new("rk_snowpath"); pm_.use_nodes = True; pm_.blend_method = "BLEND"; Np, Lp = pm_.node_tree.nodes, pm_.node_tree.links; pb_ = Np["Principled BSDF"]
+        pb_.inputs["Base Color"].default_value = (*f3("PATHC", ".50,.56,.68"), 1); pb_.inputs["Roughness"].default_value = 0.35
+        tcp = Np.new("ShaderNodeTexCoord"); sp_ = Np.new("ShaderNodeSeparateXYZ"); Lp.new(tcp.outputs["UV"], sp_.inputs[0])
+        d_ = Np.new("ShaderNodeMath"); d_.operation = "SUBTRACT"; d_.inputs[1].default_value = 0.5; Lp.new(sp_.outputs["X"], d_.inputs[0])
+        a_ = Np.new("ShaderNodeMath"); a_.operation = "ABSOLUTE"; Lp.new(d_.outputs[0], a_.inputs[0])
+        nz_ = Np.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 6.0; nz_.inputs["Detail"].default_value = 6; Lp.new(tcp.outputs["Object"], nz_.inputs["Vector"])
+        mn_ = Np.new("ShaderNodeMath"); mn_.operation = "MULTIPLY_ADD"; mn_.inputs[1].default_value = 0.35; Lp.new(nz_.outputs["Fac"], mn_.inputs[0]); Lp.new(a_.outputs[0], mn_.inputs[2])
+        cr_ = Np.new("ShaderNodeMapRange"); cr_.inputs["From Min"].default_value = 0.55; cr_.inputs["From Max"].default_value = 0.40; Lp.new(mn_.outputs[0], cr_.inputs["Value"])
+        mo_ = Np.new("ShaderNodeMath"); mo_.operation = "MULTIPLY"; mo_.inputs[1].default_value = float(E("PATHA", "0.75")); Lp.new(cr_.outputs[0], mo_.inputs[0])
+        Lp.new(mo_.outputs[0], pb_.inputs["Alpha"]); pp_.data.materials.append(pm_); pp_.visible_shadow = False
 if E("SNOWLIFE", "0") == "1":   # S103 blind reader: snow sidewalk = uniform plane -> footprint trails, a shovelled strip, drifts against the walls
     rf_ = random.Random(31); fpm = bpy.data.materials.new("rk_footprint"); fpm.use_nodes = True; pf_ = fpm.node_tree.nodes["Principled BSDF"]
     pf_.inputs["Base Color"].default_value = (*f3("FPC", ".26,.32,.48"), 1); pf_.inputs["Roughness"].default_value = 0.6

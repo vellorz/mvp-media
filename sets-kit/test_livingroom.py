@@ -106,6 +106,17 @@ if E("WALLDRESS", "0") == "1":   # S125 blind reader: plain walls -> Rick walls 
     for fx_, fz_ in ((-2.35, 1.55), (-1.85, 1.95), (-1.85, 1.3), (-2.35, 2.1)):
         ph("hanging_picture_frame_03", (fx_, RL / 2 - 0.02, fz_), 0.0, 0.8, top=fz_ + 0.3)
     ph("mantel_clock_01", (-2.6, 2.6, 1.02), 180)
+    # S126 picture light: a brass sconce over the cluster with its own warm pool, so the frames read (Rick walls are lit in patches)
+    brass = bpy.data.materials.new("rk_brass"); brass.use_nodes = True; bp_ = brass.node_tree.nodes["Principled BSDF"]
+    bp_.inputs["Base Color"].default_value = (.55, .36, .12, 1); bp_.inputs["Metallic"].default_value = 1.0; bp_.inputs["Roughness"].default_value = 0.3
+    box("sconce_plate", (-2.1, RL / 2 - 0.03, 2.45), (0.12, 0.03, 0.18), brass, bevel=0.01)
+    bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=0.11, radius2=0.05, depth=0.14, location=(-2.1, RL / 2 - 0.14, 2.5)); bpy.context.object.data.materials.append(brass)
+    plight("sconce_l", (-2.1, RL / 2 - 0.2, 2.38), float(E("SCONCEW", "60")), (1.0, .62, .30), 0.05)
+if E("WAINS", "0") == "1":   # S126 bold colour block: cream panelled wainscot under the teal wall + dark rail (Rick: red rug vs navy/cream blocks)
+    wm = DP.colour_pbr("white_planks_clean", f3("WAINC", ".50,.40,.26"), tile=0.6)
+    rail = bpy.data.materials.new("rk_rail"); rail.use_nodes = True; rail.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.06, .025, .01, 1)
+    for (cx_, cy_, sx_, sy_) in ((0, RL / 2 - 0.03, RWD - 0.1, 0.03), (-RWD / 2 + 0.03, 0, 0.03, RL - 0.1), (RWD / 2 - 0.03, 0, 0.03, RL - 0.1)):
+        box("wains", (cx_, cy_, 0.47), (sx_, sy_, 0.94), wm); box("wrail", (cx_ * 0.995, cy_ * 0.995, 0.95), (max(sx_, 0.05), max(sy_, 0.05), 0.05), rail, bevel=0.01)
 if E("FLOORPROPS", "0") == "1":   # S117 blind reader: 'empty rug and floor' -> Rick crowds the lower frame with props (DRESSING_S65 R1)
     ph("wicker_basket_01", f3("BASKL", "1.05,-0.8,0"), 20)
     ph("book_encyclopedia_set_01", f3("BOOKL", "-0.35,-0.45,0"), -30)

@@ -143,7 +143,7 @@ _INT = dict(FINVIG="0.15", FINLIFT="1.05,1.0,.95", FINGAIN="1.10,1.0,.86", GLOWM
 FINISH = {   # S105-S107 (Dec 9): painted sky + split tone + vignette; street also gets Rick framing + clean snow
     "street_day_snow": dict(_DAY, CAMLOC="-5.0,1.2,1.2", YAW="12", PITCH="93", SNOWLIFE="0", SNOWN="1.0", TRIMS="1", TINK="0.95", HAZE="0.5", HAZEC=".75,.82,.92", SAT="1.05"),
     "harbour_day": dict(_DAY, WBUMP="0.15", WATERC=".02,.09,.15", WROUGH="0.03", WCHOP="1.2", NEARDRESS="1", MTH="380", FGD="1", FGNAMES="barrel,rope,bollard,buoy,crate"), "harbour": dict(_NIGHT), "night_street": dict(_NIGHT),
-    "livingroom": dict(_INT, KEYSPOT="1100", KEYCONE="38", LAMPW="500", CAMFILL="70", WINW="60", BULBE="6", EXPO="0.0", FINVIG="0.25", OTTL="-0.6,-1.2,0", CEILC=".14,.09,.05", CAMLOC="0.9,-2.2,1.35", YAW="10", PITCH="84"), "bookshop": dict(_INT), "printshop": dict(_INT)}
+    "livingroom": dict(_INT, FLOORPROPS="1", KEYSPOT="1100", KEYCONE="38", LAMPW="500", CAMFILL="70", WINW="60", BULBE="6", EXPO="0.0", FINVIG="0.25", OTTL="-0.6,-1.2,0", CEILC=".14,.09,.05", CAMLOC="0.9,-2.2,1.35", YAW="10", PITCH="84"), "bookshop": dict(_INT), "printshop": dict(_INT)}
 
 def build(name, out, w="540", h="960", spp="32", overrides=()):
     p = PRESETS[name]

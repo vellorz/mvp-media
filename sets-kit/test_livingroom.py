@@ -84,6 +84,10 @@ for sx in (-1, 1):
 # --- furniture (Poly Haven) ---
 ph("Sofa_01", (-1.3, 1.0, 0), 180 + 0)
 ph(E("ARMCH", "ArmChair_01"), (1.7, -0.6, 0), 130)
+if E("FLOORPROPS", "0") == "1":   # S117 blind reader: 'empty rug and floor' -> Rick crowds the lower frame with props (DRESSING_S65 R1)
+    ph("wicker_basket_01", f3("BASKL", "1.05,-0.8,0"), 20)
+    ph("book_encyclopedia_set_01", f3("BOOKL", "-0.35,-0.45,0"), -30)
+    ph("side_table_01", f3("STBL", "-0.75,-0.35,0"), 0); ph("vintage_oil_lamp", f3("OILL", "-0.75,-0.35,0.62"), 0)
 ph("WoodenTable_03", (-1.2, -0.2, 0), 0, 0.55)
 ph("wooden_bookshelf_worn", (-2.75, -1.2, 0), 90)
 ph("Ottoman_01", f3("OTTL", "-0.5,-1.5,0"), 20)

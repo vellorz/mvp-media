@@ -102,6 +102,10 @@ for sx in (-1, 1):
 # --- furniture (Poly Haven) ---
 ph("Sofa_01", (-1.3, 1.0, 0), 180 + 0)
 ph(E("ARMCH", "ArmChair_01"), (1.7, -0.6, 0), 130)
+if E("WALLDRESS", "0") == "1":   # S125 blind reader: plain walls -> Rick walls carry frames, shelves, clocks, crests (gallery cluster left of the window)
+    for fx_, fz_ in ((-2.35, 1.55), (-1.85, 1.95), (-1.85, 1.3), (-2.35, 2.1)):
+        ph("hanging_picture_frame_03", (fx_, RL / 2 - 0.02, fz_), 0.0, 0.8, top=fz_ + 0.3)
+    ph("mantel_clock_01", (-2.6, 2.6, 1.02), 180)
 if E("FLOORPROPS", "0") == "1":   # S117 blind reader: 'empty rug and floor' -> Rick crowds the lower frame with props (DRESSING_S65 R1)
     ph("wicker_basket_01", f3("BASKL", "1.05,-0.8,0"), 20)
     ph("book_encyclopedia_set_01", f3("BOOKL", "-0.35,-0.45,0"), -30)

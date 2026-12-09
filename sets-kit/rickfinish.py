@@ -84,3 +84,33 @@ def comp_finish(N, L, img):
         mu = N.new("CompositorNodeMixRGB"); mu.blend_type = "MULTIPLY"; mu.inputs[0].default_value = 1.0
         L.new(img, mu.inputs[1]); L.new(mr.outputs[0], mu.inputs[2]); img = mu.outputs[0]
     return img
+
+def fg_sliver(sc, names=None, side=None, dist=None, frac=None):
+    """S110 fuller lower thirds (Rick: near object edge-cut in ~80 % of frames, DRESSING_S65 R1-R8): copy an existing
+    scene prop (first name match) to a camera-relative spot in a lower corner so ~FGFRAC of it is cut by the frame edge.
+    FGD=1 turns it on; FGNAMES=crate,barrel,... FGSIDE=1|-1 FGDIST metres."""
+    import mathutils
+    names = (names or E("FGNAMES", "crate,barrel,bin,bollard,box,chest,lifebuoy,postbox,chair,plant")).split(",")
+    side = side if side is not None else float(E("FGSIDE", "1")); dist = dist or float(E("FGDIST", "1.3"))
+    bpy.context.view_layer.update(); cam = sc.camera; src = None
+    for n in names:
+        src = next((o for o in sc.objects if o.type == "MESH" and n in o.name.lower() and not o.hide_render and o.dimensions.z > 0.25), None)
+        if src: break
+    if not src or not cam: return None
+    o = src.copy(); o.data = src.data; sc.collection.objects.link(o); o.parent = None
+    o.matrix_world = src.matrix_world.copy()
+    m = cam.matrix_world; fwd = (m.to_3x3() @ mathutils.Vector((0, 0, -1))); fwd.z = 0; fwd.normalize()
+    right = mathutils.Vector((fwd.y, -fwd.x, 0))
+    half = dist * math.tan(cam.data.angle_x / 2) if sc.render.resolution_x >= sc.render.resolution_y else dist * math.tan(cam.data.angle / 2) * sc.render.resolution_x / sc.render.resolution_y
+    dg = bpy.context.evaluated_depsgraph_get(); spot = None
+    for sd in (side, -side):   # rule 372: props stand ON a surface -> ray down, never water/void; try the other corner
+        for dd in (dist, dist * 0.8, dist * 1.3):
+            p = m.translation + fwd * dd + right * sd * (half * float(E("FGEDGE", "1.0")))
+            hit, loc, nrm, idx, ho, _ = sc.ray_cast(dg, mathutils.Vector((p.x, p.y, m.translation.z + 3.0)), mathutils.Vector((0, 0, -1)))
+            if hit and ho is not src and nrm.z > 0.8 and not any(w in (ho.name + "".join(s_.material.name for s_ in ho.material_slots if s_.material)).lower() for w in ("water", "sea", "ocean")):
+                spot = loc; break
+        if spot: break
+    if spot is None:
+        bpy.data.objects.remove(o); print("FGSLIVER none: no solid ground in the lower corners"); return None
+    o.location = spot
+    o.rotation_euler[2] += float(E("FGROT", "0.4")); print("FGSLIVER", src.name, tuple(round(v, 2) for v in o.location)); return o

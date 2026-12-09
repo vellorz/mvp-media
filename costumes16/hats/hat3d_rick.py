@@ -17,7 +17,7 @@ import os, sys, math, json
 
 HAT3D = {
     'tophat': dict(fn='tophat23', drop=[(250, 231, 210), (28, 20, 25)], seat=0.17, tilt=0.0, yaw0=0.0),
-    'capboy': dict(fn='trucker24', drop=[(230, 230, 235), (200, 50, 45), (40, 35, 40)], seat=0.30, tilt=-8.0, yaw0=-28.0),
+    'capboy': dict(fn='cap24', drop=[(230, 230, 235), (200, 50, 45), (40, 35, 40)], seat=0.20, tilt=0.0, yaw0=0.0),   # owner NO 20:32Z Dec 9 on the trucker: Rick #24 t20/t21/t34 wears it brim FORWARD
 }
 # by cast KIND (role-correct swaps, costumes16/roles/role16.py): postman = Rick conductor/railman cap shape, navy, no badge [INFERRED]
 HAT3D_KIND = {'postman': dict(fn='postcap', drop=[], seat=0.16, tilt=0.0, yaw0=0.0)}
@@ -35,16 +35,27 @@ def strip(cast):
     def keep(polys, drop):
         return [p for p in polys if not any(_near(p.get('fill'), d) for d in drop)]
 
+    here = os.path.dirname(os.path.abspath(__file__))
+    HH = json.load(open(os.path.join(here, 'hair_hat16.json')))     # hand-built side hair (build_hat_hair.py)
+    OD = json.load(open(os.path.join(here, 'outfit_hat16.json')))    # re-measured Rick outfit details (build_outfit16.py)
+
     def rick_outfit(c):
-        of = ro(c)
-        if of is None or c.get('rick') not in HAT3D: return of
-        return dict(of, top=keep(of.get('top', []), HAT3D[c['rick']]['drop']))
+        of = ro(c); r = c.get('rick')
+        if of is None or r not in HAT3D: return of
+        top = HH[r]['top'] if r in HH else keep(of.get('top', []), HAT3D[r]['drop'])
+        o2 = dict(of, top=top)
+        if r in OD: o2.update({k: v for k, v in OD[r].items() if k not in ('src', 'cast', 'fhfill')})
+        if r in OD and OD[r].get('fhfill') and of.get('fh'):   # Rick's moustache brown (the trace fill renders near-black)
+            o2['fh'] = [dict(p, fill=OD[r]['fhfill']) for p in of['fh']]
+        return o2
 
     def rick_char(c):
         r = rc(c)
         if r is None or c.get('rick') not in HAT3D: return r
-        return dict(r, top=keep(r.get('top', []), HAT3D[c['rick']]['drop']))
+        return dict(r, top=[] if c['rick'] in HH else keep(r.get('top', []), HAT3D[c['rick']]['drop']))
     X.rick_outfit = rick_outfit; X.rick_char = rick_char; cast._HAT3D_RICK = True
+    for c in cast.C.values():   # Rick's measured coat / leg / hair colours for these kinds (legs: Rick's thin BLACK legs)
+        if isinstance(c, dict) and c.get('rick') in OD: c.update(OD[c['rick']].get('cast', {}))
 
 
 # ------------------------------------------------------------------------------------------------ Blender side
@@ -58,7 +69,8 @@ def tophat23(name='tophat23', D=0.40):
             (cw + 0.02 * D, -0.02 * D), (bw * 0.95, -0.018 * D), (bw, 0.008 * D), (bw * 0.98, 0.026 * D), (bw * 0.9, 0.016 * D),
             (cw, 0.016 * D), (cw * 0.97, 0.016 * D), (0.0, 0.04 * D)]
     F = HB.M(name + '_felt', (250, 231, 210), rough=0.45, spec=0.35, coat=0.1); K = HB.M(name + '_band', (28, 20, 25), rough=0.4, spec=0.5)
-    R = HB.M(name + '_brim', (246, 226, 204), rough=0.45, spec=0.35); I = HB.M(name + '_inner', (196, 176, 156), rough=0.9)
+    # owner 20:32Z Dec 9 NO on the cream brim: Rick #23 t36/37/48.8 brim is BLACK like the band
+    R = HB.M(name + '_brim', (30, 24, 28), rough=0.4, spec=0.45); I = HB.M(name + '_inner', (196, 176, 156), rough=0.9)
     n = len(prof)
     def mi(i):
         if i in (3, 4): return 1
@@ -68,6 +80,24 @@ def tophat23(name='tophat23', D=0.40):
     ob = HB.lathe(name, prof, [F, K, R, I], mi)
     HB.brim_curl(ob, cw, bw, 0.05 * D, 0.07 * D, p=1.6)   # front dips so the cream TOP of the brim faces an eye-level camera (Rick draws the brim as a cream ellipse)
     return HB.finish(ob, D)
+
+
+def cap24(name='cap24', D=0.40):
+    """Rick #24 t20/t21 (front, sitting) and t34: all-WHITE crown with a centre seam, a red piping ring round the crown bottom,
+    red top button, RED peak worn straight forward, dipping so its top shows as a red band over the brows (dark stripes on it).
+    Replaces trucker24 (white front + red mesh back + tipped sideways) after the owner's NO 20:32Z Dec 9."""
+    import hats_caps as HC
+    rb, h, sy = 0.53 * D, 0.46 * D, 0.92
+    prof = [(0, h), (rb * 0.45, h - 0.025 * D), (rb * 0.80, h - 0.09 * D), (rb * 0.97, h - 0.22 * D), (rb * 1.01, 0.05 * D), (rb, 0.0), (rb * 0.96, 0.0)]
+    W_ = HC.M(name + '_white', (246, 244, 240), rough=0.7, spec=0.3); R = HC.M(name + '_red', (212, 40, 46), rough=0.5, spec=0.4)
+    Rd = HC.M(name + '_reddk', (150, 26, 34), rough=0.6)
+    ob = HC.lathe(name, prof, [W_], sy=sy)
+    HC.lathe(name + '_pipe', [(rb * 1.035, 0.075 * D), (rb * 1.05, 0.04 * D), (rb * 1.035, 0.0), (rb * 1.0, 0.0), (rb * 1.0, 0.075 * D)], [R], sy=sy, parent=ob, smooth_flat=False)
+    seam = HC.M(name + '_seam', (190, 186, 184), rough=0.8)
+    HC.flat_shape(name + '_seam', [(-0.004 * D, 0.08 * D), (0.004 * D, 0.08 * D), (0.004 * D, 0.40 * D), (-0.004 * D, 0.40 * D)], (0, HC.front_y(rb * 1.03, sy) - 0.002, 0), seam, 0.004 * D, parent=ob, tilt=math.radians(30))
+    HC.lathe(name + '_btn', [(0, h + 0.02 * D), (0.04 * D, h + 0.008 * D), (0.045 * D, h - 0.005 * D), (0, h - 0.01 * D)], [R], parent=ob, segs=24)
+    HC.peak(name + '_peak', rb * 0.97, rb * 1.50, 76, 0.03 * D, 0.10 * D, 0.025 * D, R, sy=sy, parent=ob, curl=-0.03 * D)
+    return ob
 
 
 def bpy_remove(o):
@@ -85,6 +115,8 @@ def build(fn, name, D):
         for o in [ob] + list(ob.children_recursive):   # no badge: drop small front parts (badge/star) the conductor carries
             if any(t in o.name for t in ('_wing', '_disc', 'badge', 'star')): bpy_remove(o)
         return ob
+    if fn == 'cap24':
+        return cap24(name, D)
     if fn == 'trucker24':
         import hats_caps as HC
         return HC.trucker(name, D)

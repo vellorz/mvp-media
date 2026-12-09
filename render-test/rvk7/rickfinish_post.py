@@ -1,6 +1,9 @@
 """Rick finish as a POST-PASS on an existing .blend (Dec 9 2026, sets thread).
   blender -b scene.blend -P rickfinish_post.py -- [KEY=VAL ...]      (then render / save as usual)
   blender -b scene.blend -P rickfinish_post.py -- SAVE=out.blend MODE=day
+Everything is ON by default; flags only turn pieces OFF: SKY=0 (painted sky), GRADE=0 (split tone/vignette/bloom),
+LIGHTS=0 (set-light presets: interiors G,N = fill x.55, bounce x.7, practicals x2 in N (PRACK=N:2), spot key cone <=50 deg;
+exterior lamp lights = warm 1,.5,.2 pools). Pilot: day blend MODE=day, print shop + living room blends MODE=interior.
 Does, for every scene (or SCENES=a,b): painted cloud layer in the world (PSKY=1 default; needs a world whose
 Background colour comes from a node, e.g. a gradient; a plain colour gets a gradient first), warm-key/cool-fill
 split + vignette + bloom inserted just before the Composite node. MODE=day|night|interior picks Rick-measured
@@ -12,7 +15,7 @@ kv = dict(a.split("=", 1) for a in args if "=" in a)
 MODES = {   # S105 tuning on presets vs Rick #21/#23/#25
     "day": dict(PSKY="1", PSKYCOV="0.5", PSKYSTR="1.0,1.3", PSKYSC="1.3", PSKYL="1.0,.97,.93", PSKYB=".55,.60,.72", FINVIG="0.15", GLOWMIX="-0.6", GLOWSIZE="7"),
     "night": dict(PSKY="1", PSKYCOV="0.55", PSKYL=".30,.34,.46", PSKYB=".07,.09,.16", FINVIG="0.4", FINLIFT=".96,.98,1.06", FINGAIN="1.07,1.0,.92", GLOWMIX="0.0", GLOWSIZE="9", GLOWTH="0.5"),
-    "interior": dict(PSKY="0", FINVIG="0.15", FINLIFT="1.05,1.0,.95", FINGAIN="1.10,1.0,.86", GLOWMIX="-0.3", GLOWSIZE="8", GLOWTH="0.7"),
+    "interior": dict(PSKY="0", FINVIG="0.42", FINLIFT="1.0,1.0,.98", FINGAIN="1.05,1.0,.93", GLOWMIX="-0.85", GLOWSIZE="8", GLOWTH="0.7"),  # S128 blind r11: less orange, darker edges
 }
 for k, v in MODES.get(kv.get("MODE", "day"), {}).items(): os.environ.setdefault(k, v)
 for k, v in kv.items(): os.environ[k] = v
@@ -28,8 +31,11 @@ def world_ready(w):
 
 def comp(sc):
     sc.use_nodes = True; N, L = sc.node_tree.nodes, sc.node_tree.links
-    for n in [n for n in N if n.get("rkfin")]: N.remove(n)
+    old = [n for n in N if n.get("rkfin")]
+    up = next((l.from_socket for n in old for i in n.inputs for l in i.links if not l.from_node.get("rkfin")), None)  # re-run: what fed the old finish
+    for n in old: N.remove(n)
     cp = next((n for n in N if n.type == "COMPOSITE"), None)
+    if cp is not None and up is not None and not cp.inputs["Image"].is_linked: L.new(up, cp.inputs["Image"])
     if cp is None:
         rl = N.new("CompositorNodeRLayers"); cp = N.new("CompositorNodeComposite"); L.new(rl.outputs["Image"], cp.inputs["Image"])
     src = cp.inputs["Image"].links[0].from_socket
@@ -41,6 +47,37 @@ def comp(sc):
     for n in set(N) - before: n["rkfin"] = 1
     for v in [n for n in N if n.type == "VIEWER"]: L.new(gl.outputs["Image"], v.inputs[0])
 
+def scale_energy(o, k):   # scales base value AND any keyed values; idempotent via stored original
+    d = o.data
+    if "rkorig" not in d: d["rkorig"] = d.energy
+    d.energy = d["rkorig"] * k
+    ad = d.animation_data
+    for fc in (ad.action.fcurves if ad and ad.action else []):
+        if fc.data_path != "energy": continue
+        for kp in fc.keyframe_points:
+            if "rkorig_%d" % int(kp.co[0]) not in d: d["rkorig_%d" % int(kp.co[0])] = kp.co[1]
+            v = d["rkorig_%d" % int(kp.co[0])] * k; kp.co[1] = v; kp.handle_left[1] = v; kp.handle_right[1] = v
+
+def set_lights(sc):
+    """Rick set-light presets by set prefix (S113/S118/S121/S128). INTSETS = interior set letters (default G,N),
+    NIGHTSETS = exterior sets whose lamps get the warm-pool colour (default all *lampkey/*lampglow/*nlamp lights)."""
+    ints = os.environ.get("INTSETS", "G,N").split(","); n = 0
+    fill_k, bounce_k, prac = float(os.environ.get("FILLK", "0.55")), float(os.environ.get("BOUNCEK", "0.7")), dict(kv.split(":") for kv in os.environ.get("PRACK", "N:2").split(",") if ":" in kv)
+    cone = float(os.environ.get("KEYCONE", "50"))
+    for o in sc.objects:
+        if o.type != "LIGHT": continue
+        pre, nm = o.name.split("_")[0], o.name.split(".")[0]
+        if pre in ints:   # Rick interiors: one warm focused source, little fill, practicals carry the room
+            if nm.endswith(("_fill", "_fill_CHR")): scale_energy(o, fill_k); n += 1
+            elif nm.endswith(("_bounce",)): scale_energy(o, bounce_k); n += 1
+            elif "lampkey" in nm or "treekey" in nm: scale_energy(o, float(prac.get(pre, 1))); n += 1
+            elif nm.endswith(("_key", "_key_CHR")) and o.data.type == "SPOT":
+                if "rkcone" not in o.data: o.data["rkcone"] = o.data.spot_size
+                import math; o.data.spot_size = min(o.data["rkcone"], math.radians(cone)); o.data.spot_blend = max(o.data.spot_blend, 0.4); n += 1
+        elif any(t in nm for t in ("lampkey", "lampglow", "nlamp")):   # S121: warm pools, no AgX white hot spot
+            o.data.color = tuple(float(v) for v in os.environ.get("LAMPC", "1,.5,.2").split(",")); n += 1
+    return n
+
 names = kv.get("SCENES")
 for sc in bpy.data.scenes:
     if names and sc.name not in names.split(","): continue
@@ -49,5 +86,8 @@ for sc in bpy.data.scenes:
         if world_ready(w): 
             nb = set(w.node_tree.nodes); RF.painted_sky(w)
             for n in set(w.node_tree.nodes) - nb: n["rkfin"] = 1
-    comp(sc); print("RKFIN post-pass applied to", sc.name, kv.get("MODE", "day"))
+    sc.cycles.light_sampling_threshold = float(os.environ.get("LIGHTTHR", "0.01"))
+    nl = set_lights(sc) if kv.get("LIGHTS", "1") == "1" else 0
+    if kv.get("GRADE", "1") == "1": comp(sc)
+    print("RKFIN post-pass applied to", sc.name, kv.get("MODE", "day"), "lights changed", nl)
 if "SAVE" in kv: bpy.ops.wm.save_as_mainfile(filepath=kv["SAVE"])

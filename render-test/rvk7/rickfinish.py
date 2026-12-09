@@ -52,7 +52,20 @@ def painted_sky(world):
     dd = N.new("ShaderNodeMath"); dd.operation = "MULTIPLY_ADD"; dd.inputs[1].default_value = 4.0; dd.inputs[2].default_value = 0.5
     L.new(dif.outputs[0], dd.inputs[0]); L.new(dd.outputs[0], shade.inputs[0])
     mc = N.new("ShaderNodeMix"); mc.data_type = "RGBA"; L.new(m2.outputs[0], mc.inputs[0]); L.new(src, mc.inputs[6]); L.new(shade.outputs["Color"], mc.inputs[7])
-    L.new(mc.outputs[2], bg.inputs["Color"])
+    out = mc.outputs[2]
+    g = float(E("PSKYGLOW", "0"))   # Rick #24 day sky: warm haze glow around the sun, low in the sky
+    sun = next((o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN" and not o.hide_render), None)
+    if g > 0 and sun is not None:
+        import mathutils
+        d = (sun.matrix_world.to_3x3() @ mathutils.Vector((0, 0, 1))).normalized()
+        nv = N.new("ShaderNodeVectorMath"); nv.operation = "NORMALIZE"; L.new(tc.outputs["Generated"], nv.inputs[0])
+        dt = N.new("ShaderNodeVectorMath"); dt.operation = "DOT_PRODUCT"; dt.inputs[1].default_value = tuple(d); L.new(nv.outputs[0], dt.inputs[0])
+        cl = N.new("ShaderNodeMath"); cl.operation = "MAXIMUM"; cl.inputs[1].default_value = 0.0; L.new(dt.outputs["Value"], cl.inputs[0])
+        pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = float(E("PSKYGLOWK", "6")); L.new(cl.outputs[0], pw.inputs[0])
+        gm = N.new("ShaderNodeMath"); gm.operation = "MULTIPLY"; gm.inputs[1].default_value = g; L.new(pw.outputs[0], gm.inputs[0])
+        ad = N.new("ShaderNodeMix"); ad.data_type = "RGBA"; ad.blend_type = "ADD"; L.new(gm.outputs[0], ad.inputs[0])
+        L.new(out, ad.inputs[6]); ad.inputs[7].default_value = (*f3("PSKYGLOWC", "1.0,.88,.70"), 1); out = ad.outputs[2]
+    L.new(out, bg.inputs["Color"])
     for o in bpy.data.objects:      # metaball puffs read as sphere clouds (S100 readers); the painted layer replaces them
         if o.type in ("META", "MESH") and o.name.startswith("cloud"): o.hide_render = True
 
@@ -71,3 +84,71 @@ def comp_finish(N, L, img):
         mu = N.new("CompositorNodeMixRGB"); mu.blend_type = "MULTIPLY"; mu.inputs[0].default_value = 1.0
         L.new(img, mu.inputs[1]); L.new(mr.outputs[0], mu.inputs[2]); img = mu.outputs[0]
     return img
+
+def fg_sliver(sc, names=None, side=None, dist=None, frac=None):
+    """S110 fuller lower thirds (Rick: near object edge-cut in ~80 % of frames, DRESSING_S65 R1-R8): copy an existing
+    scene prop (first name match) to a camera-relative spot in a lower corner so ~FGFRAC of it is cut by the frame edge.
+    FGD=1 turns it on; FGNAMES=crate,barrel,... FGSIDE=1|-1 FGDIST metres."""
+    import mathutils
+    names = (names or E("FGNAMES", "crate,barrel,bin,bollard,box,chest,lifebuoy,postbox,chair,plant")).split(",")
+    side = side if side is not None else float(E("FGSIDE", "1")); dist = dist or float(E("FGDIST", "1.3"))
+    bpy.context.view_layer.update(); cam = sc.camera; src = None
+    for n in names:
+        src = next((o for o in sc.objects if o.type == "MESH" and n in o.name.lower() and not o.hide_render and o.dimensions.z > 0.25), None)
+        if src: break
+    if not src or not cam: return None
+    o = src.copy(); o.data = src.data; sc.collection.objects.link(o); o.parent = None
+    o.matrix_world = src.matrix_world.copy()
+    m = cam.matrix_world; fwd = (m.to_3x3() @ mathutils.Vector((0, 0, -1))); fwd.z = 0; fwd.normalize()
+    right = mathutils.Vector((fwd.y, -fwd.x, 0))
+    half = dist * math.tan(cam.data.angle_x / 2) if sc.render.resolution_x >= sc.render.resolution_y else dist * math.tan(cam.data.angle / 2) * sc.render.resolution_x / sc.render.resolution_y
+    dg = bpy.context.evaluated_depsgraph_get(); spot = None
+    for sd in (side, -side):   # rule 372: props stand ON a surface -> ray down, never water/void; try the other corner
+        for dd in (dist, dist * 0.8, dist * 1.3):
+            p = m.translation + fwd * dd + right * sd * (half * float(E("FGEDGE", "1.0")))
+            hit, loc, nrm, idx, ho, _ = sc.ray_cast(dg, mathutils.Vector((p.x, p.y, m.translation.z + float(E("FGRAYZ", "0.0")))), mathutils.Vector((0, 0, -1)))
+            if hit and ho is not src and nrm.z > 0.8 and not any(w in (ho.name + "".join(s_.material.name for s_ in ho.material_slots if s_.material)).lower() for w in ("water", "sea", "ocean")):
+                spot = loc; break
+        if spot: break
+    if spot is None:
+        bpy.data.objects.remove(o); print("FGSLIVER none: no solid ground in the lower corners"); return None
+    o.location = spot
+    o.rotation_euler[2] += float(E("FGROT", "0.4")); print("FGSLIVER", src.name, tuple(round(v, 2) for v in o.location)); return o
+
+def fire_barrel(loc, power=None):
+    """S120 warm ground source (Rick #25 camp fires light the ground from below at night): steel drum with
+    emissive flame tongues + an orange point light just above the rim. FIREB="x,y,z" in env (z = ground)."""
+    import random
+    x, y, z = loc; power = power or float(E("FIREW", "450")); rnd = random.Random(5)
+    col = bpy.context.scene.collection
+    dm = bpy.data.materials.new("rk_drum"); dm.use_nodes = True; p = dm.node_tree.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = (.09, .05, .03, 1); p.inputs["Roughness"].default_value = .7; p.inputs["Metallic"].default_value = .6
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.29, depth=0.88, location=(x, y, z + 0.44)); d = bpy.context.object; d.name = "firebarrel"; d.data.materials.append(dm)
+    for zz in (0.2, 0.68):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.295, minor_radius=0.015, location=(x, y, z + zz)); bpy.context.object.data.materials.append(dm)
+    # flame = 3 crossed cards: vertical gradient (yellow core -> orange -> transparent tip) x stretched noise mask
+    fm = bpy.data.materials.new("rk_flame"); fm.use_nodes = True; fm.blend_method = "BLEND"; N, L = fm.node_tree.nodes, fm.node_tree.links
+    for n in list(N): N.remove(n)
+    tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["UV"], sp.inputs[0])
+    mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (3.0, 1.2, 1.0); L.new(tc.outputs["UV"], mp.inputs[0])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.5; nz.inputs["Detail"].default_value = 4; nz.inputs["Distortion"].default_value = 1.2; L.new(mp.outputs[0], nz.inputs["Vector"])
+    # shape: wide at bottom, narrow at top -> |u-.5| < .45*(1-v)
+    du = N.new("ShaderNodeMath"); du.operation = "SUBTRACT"; du.inputs[1].default_value = 0.5; L.new(sp.outputs["X"], du.inputs[0])
+    ab = N.new("ShaderNodeMath"); ab.operation = "ABSOLUTE"; L.new(du.outputs[0], ab.inputs[0])
+    iv = N.new("ShaderNodeMath"); iv.operation = "SUBTRACT"; iv.inputs[0].default_value = 1.0; L.new(sp.outputs["Y"], iv.inputs[1])
+    wd = N.new("ShaderNodeMath"); wd.operation = "MULTIPLY"; wd.inputs[1].default_value = 0.5; L.new(iv.outputs[0], wd.inputs[0])
+    sh = N.new("ShaderNodeMath"); sh.operation = "SUBTRACT"; L.new(wd.outputs[0], sh.inputs[0]); L.new(ab.outputs[0], sh.inputs[1])
+    nzm = N.new("ShaderNodeMath"); nzm.operation = "MULTIPLY_ADD"; nzm.inputs[1].default_value = 0.35; nzm.inputs[2].default_value = -0.17; L.new(nz.outputs["Fac"], nzm.inputs[0])
+    sh2 = N.new("ShaderNodeMath"); sh2.operation = "ADD"; L.new(sh.outputs[0], sh2.inputs[0]); L.new(nzm.outputs[0], sh2.inputs[1])
+    mask = N.new("ShaderNodeMath"); mask.operation = "GREATER_THAN"; mask.inputs[1].default_value = 0.0; L.new(sh2.outputs[0], mask.inputs[0])
+    cr = N.new("ShaderNodeValToRGB"); e0, e1 = cr.color_ramp.elements; e0.color = (1.0, .85, .35, 1); e1.position = 0.8; e1.color = (1.0, .28, .03, 1)
+    L.new(sp.outputs["Y"], cr.inputs[0])
+    em = N.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 14; L.new(cr.outputs["Color"], em.inputs["Color"])
+    tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader"); L.new(mask.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2])
+    out = N.new("ShaderNodeOutputMaterial"); L.new(mx.outputs[0], out.inputs[0])
+    for i in range(3):
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, z + 0.88 + 0.32), rotation=(math.radians(90), 0, math.radians(60 * i)))
+        c = bpy.context.object; c.scale = (0.55, 0.65, 1); c.data.materials.append(fm); c.visible_shadow = False; c.name = "flamecard"
+    ld = bpy.data.lights.new("firelight", "POINT"); ld.energy = power; ld.color = (1.0, .55, .22); ld.shadow_soft_size = 0.25
+    lo = bpy.data.objects.new("firelight", ld); lo.location = (x, y, z + 1.15); col.objects.link(lo)
+    print("FIREBARREL", loc); return d

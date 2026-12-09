@@ -42,6 +42,12 @@ find /c "RVK7FACES_OK" %LOG% >> %LOG%
 "%B%" -b %W%\rvk7f_night_sit.blend -P %S%\eyeline.py -- apply %W%\rvk7g_night.blend %S%\look >> %LOG% 2>&1
 del %W%\rvk7f_day.blend %W%\rvk7f_interior.blend %W%\rvk7f_night.blend %W%\rvk7f_night_sit.blend
 :render
+if not exist %W%\sets_done.txt (
+"%B%" -b %W%\rvk7g_day.blend -P %S%\rickfinish_post.py -- MODE=day SAVE=%W%\rvk7g_day.blend >> %LOG% 2>&1
+"%B%" -b %W%\rvk7g_interior.blend -P %S%\rickfinish_post.py -- MODE=interior SAVE=%W%\rvk7g_interior.blend >> %LOG% 2>&1
+"%B%" -b %W%\rvk7g_night.blend -P %S%\rickfinish_post.py -- MODE=interior SAVE=%W%\rvk7g_night.blend >> %LOG% 2>&1
+echo sets > %W%\sets_done.txt
+)
 for %%m in (day interior night) do "%B%" -b %W%\rvk7g_%%m.blend -P %S%\nofs.py >> %LOG% 2>&1
 echo %date% %time% RENDER_START >> %LOG%
 "%B%" -b %W%\rvk7g_day.blend --threads 8 --python %R%\pcrender.py -- %W%\frames_7g S04 S06 S07 S08 S11 >> %W%\render_7g.log 2>&1
@@ -55,6 +61,7 @@ if not exist %O% mkdir %O%
 copy /y %W%\clips_7g\*.mp4 %O%\ >> %LOG% 2>&1
 powershell -NoProfile -Command "Get-Content %W%\render_7g.log -Tail 200 | Set-Content %O%\render_7g_tail.log; Get-Content %LOG% | Set-Content %O%\chain_7g.log" >> %LOG% 2>&1
 rmdir /s /q %W%\frames_7g
+del %W%\sets_done.txt
 echo %date% %time% %JOB% done > D:\AI\MVP-render\GPU_FREE_%JOB%.txt
 cd /d %W%\wt
 "%G%" add render-test/rvk7/prev_7g >> %LOG% 2>&1

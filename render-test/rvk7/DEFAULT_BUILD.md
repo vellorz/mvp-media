@@ -7,7 +7,7 @@ approved look; flags exist only to turn a piece OFF for debugging. New work land
 | 0 | Script gate + VO | rules 173-179; ElevenLabs Aq10mIsYczmkxnkgtcvX eleven_v4 [energetic, playful storytelling] -> tools/narrator rickvo.sh (rule 690); measure w/s, rubberband to 3.55-3.75 | 1 gen x2 takes, pick fewest pauses | narrator |
 | 1 | Cast cards | faces152 > hat3d_rick.strip > role16 > body16 > STYLE16 > hair16 > glasses16 > face2 > fh16 > depth16 (ygfz4h; generators rigsheet/genall.py + bodycards16.py) | all approved Dec 9 (rounds 1-3) | faces/costumes |
 | 2 | Scene build | engine scene + rbr shots (rule 630 starts), rickpack.apply(face2=True), camplan | Rick defaults: ~3 framings/sentence, start/end M | motion |
-| 3 | Sets | sets-kit (yzrarr) scenekit + rickfinish; per-set presets day/interior/night | presets ON (warm key/cool fill, painted sky, fog glow, fg sliver) | sets |
+| 3 | Sets | build: sets-kit (yzrarr) scenekit presets (tin ceiling, wainscot, floor props, harbour dressing; fg_sliver FGD=1 for static cams). Finish (ON): blender -b X.blend -P sets-kit/rickfinish_post.py -- MODE=day|night|interior [SAVE=x.blend]; off-flags SKY=0 GRADE=0 LIGHTS=0 (yzrarr f71c543) | ON | sets |
 | 4 | Post-passes | 3D hats hat3d_rick.post (HATFS=0, solidify ink); motion: sitfix.py (seated sets) then eyeline.py apply OUT LOOKDIR (all blends; fresh build: lookcards.py makes LOOKDIR) (7vfm7p b22e8ac) | ON (EYELINE=0 = off) | faces/costumes, motion |
 | 5 | Render prep | nofs.py (Freestyle OFF + bypass C16_hatink_over: a disabled hatink layer paints characters WHITE) | ON | pilot (this) |
 | 6 | Cloud stills check | stills7.py FAST=0 PCT=25 SPP=8 SHOT:frame ... ; lettering 2x; owner-note faults | required before PC | pilot |

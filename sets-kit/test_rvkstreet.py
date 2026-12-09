@@ -67,7 +67,18 @@ snow = S.flat_mat("rk_snow", f3("SNOWC", ".88,.92,1.0"), 0.45)
 walk = R.slab("rk_walk_rvk", size=1.2, c1=(0.48, 0.50, 0.55), c2=(0.44, 0.46, 0.51), mortar=(0.30, 0.31, 0.35), line=0.006, bump=0.05, noise=0.03)
 for sx in (-1, 1):
     plane("walk", 3.0, L1 - L0, (sx * (RW / 2 + 1.5), (L0 + L1) / 2, 0.12), walk)
-    for k in range(int((L1 - L0 - 8) / 2.0) if E("STREET360", "0") == "1" else 60):   # lumpy snow bank along the curb
+    if E("BANKOLD", "0") != "1":   # Dec 9 S109: one continuous ploughed bank (ellipsoid chain read as blobs in the reverse view)
+        bl_ = (L1 - L0 - 8) if E("STREET360", "0") == "1" else 120.0
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(sx * (RW / 2 - 0.1), L0 + 4 + bl_ / 2, 0.08)); o = bpy.context.object
+        o.scale = (0.95, bl_, 0.42); bpy.ops.object.transform_apply(scale=True)
+        bv_ = o.modifiers.new("bv", "BEVEL"); bv_.width = 0.2; bv_.segments = 4
+        sd_ = o.modifiers.new("sd", "SUBSURF"); sd_.levels = sd_.render_levels = 3
+        rm_ = o.modifiers.new("rm", "REMESH"); rm_.mode = "SMOOTH"; rm_.octree_depth = 9 if E("STREET360", "0") == "1" else 8
+        tx_ = bpy.data.textures.new(f"bank{sx}", "CLOUDS"); tx_.noise_scale = 0.6; tx_.noise_depth = 2
+        dp_ = o.modifiers.new("dp", "DISPLACE"); dp_.texture = tx_; dp_.strength = 0.3; dp_.mid_level = 0.5; dp_.texture_coords = "GLOBAL"
+        bpy.ops.object.shade_smooth(); o.data.materials.append(snow)
+        for _k in range(int((L1 - L0 - 8) / 2.0) if E("STREET360", "0") == "1" else 60): rr.uniform(0, 1); rr.uniform(0, 1)   # keep the random stream (house colours per SEED) unchanged
+    for k in (range(0) if E("BANKOLD", "0") != "1" else range(int((L1 - L0 - 8) / 2.0) if E("STREET360", "0") == "1" else 60)):   # lumpy snow bank along the curb (old)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=rr.uniform(0.35, 0.6), location=(sx * (RW / 2 - 0.1), L0 + 4 + k * 2.0 + rr.uniform(-0.5, 0.5), 0.0))
         o = bpy.context.object; o.scale = (0.9, 2.2, 0.45); o.data.materials.append(snow)
 # --- houses: corrugated iron clad, strong colours, contrasting tin roofs ---

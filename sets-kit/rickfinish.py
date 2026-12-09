@@ -1,0 +1,73 @@
+"""Rick finish (Dec 9 2026, sets thread): one shared look layer for every preset, aimed at the blind-reader gap list
+(S100/S104): even lighting -> warm key / cool fill split; flat skies + sphere clouds -> painted cloud layer in the
+world shader; no atmosphere -> depth haze + wide bloom + vignette. Called by rickenv.grade_rick() when RKFIN=1.
+All knobs are env vars so presets stay data. Measured on stills vs Rick #21-#25, see FINDINGS S105+."""
+import bpy, os, math
+
+def E(k, d): return os.environ.get(k, d)
+def f3(k, d): return tuple(float(x) for x in E(k, d).split(","))
+
+def painted_sky(world):
+    """Mix a painted cloud layer into whatever colour feeds the world Background node. Clouds sit on a flat layer
+    (dome projection x/z, y/z) so they flatten and thin toward the horizon like Rick's #24/#25 skies; low-detail noise
+    with soft ramp edges = brushy, not puffy spheres. PSKY=1 also hides metaball puff clouds."""
+    if not world or not world.use_nodes: return
+    N, L = world.node_tree.nodes, world.node_tree.links
+    bg = next((n for n in N if n.type == "BACKGROUND"), None)
+    if bg is None or not bg.inputs["Color"].is_linked: return
+    src = bg.inputs["Color"].links[0].from_socket
+    tc = N.new("ShaderNodeTexCoord"); sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Generated"], sp.inputs[0])
+    zc = N.new("ShaderNodeMath"); zc.operation = "MAXIMUM"; zc.inputs[1].default_value = 0.0; L.new(sp.outputs["Z"], zc.inputs[0])
+    zd = N.new("ShaderNodeMath"); zd.operation = "ADD"; zd.inputs[1].default_value = float(E("PSKYFLAT", "0.12")); L.new(zc.outputs[0], zd.inputs[0])
+    u = N.new("ShaderNodeMath"); u.operation = "DIVIDE"; L.new(sp.outputs["X"], u.inputs[0]); L.new(zd.outputs[0], u.inputs[1])
+    v = N.new("ShaderNodeMath"); v.operation = "DIVIDE"; L.new(sp.outputs["Y"], v.inputs[0]); L.new(zd.outputs[0], v.inputs[1])
+    sx, sy = f3("PSKYSTR", "1.0,2.2")          # stretch: streaky along one axis (Rick night skies are long bands)
+    uu = N.new("ShaderNodeMath"); uu.operation = "MULTIPLY"; uu.inputs[1].default_value = sx; L.new(u.outputs[0], uu.inputs[0])
+    vv = N.new("ShaderNodeMath"); vv.operation = "MULTIPLY"; vv.inputs[1].default_value = sy; L.new(v.outputs[0], vv.inputs[0])
+    cx = N.new("ShaderNodeCombineXYZ"); L.new(uu.outputs[0], cx.inputs[0]); L.new(vv.outputs[0], cx.inputs[1]); cx.inputs[2].default_value = float(E("PSKYSEED", "3.7"))
+    sc = float(E("PSKYSC", "0.9"))
+    big = N.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = sc; big.inputs["Detail"].default_value = 3.0
+    big.inputs["Roughness"].default_value = 0.5; big.inputs["Distortion"].default_value = float(E("PSKYDIST", "0.6")); L.new(cx.outputs[0], big.inputs["Vector"])
+    fine = N.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = sc * 4.0; fine.inputs["Detail"].default_value = 5.0
+    fine.inputs["Roughness"].default_value = 0.55; L.new(cx.outputs[0], fine.inputs["Vector"])
+    mixn = N.new("ShaderNodeMix"); mixn.data_type = "FLOAT"; mixn.inputs[0].default_value = 0.3
+    L.new(big.outputs["Fac"], mixn.inputs[2]); L.new(fine.outputs["Fac"], mixn.inputs[3])
+    cov = float(E("PSKYCOV", "0.5"))            # 0 = clear, 1 = overcast
+    ramp = N.new("ShaderNodeValToRGB"); e0, e1 = ramp.color_ramp.elements
+    e0.position = 0.62 - 0.25 * cov; e1.position = e0.position + float(E("PSKYSOFT", "0.14"))
+    e0.color = (0, 0, 0, 1); e1.color = (1, 1, 1, 1); L.new(mixn.outputs[0], ramp.inputs[0])
+    # horizon fade (clouds vanish into haze at the horizon) and zenith thinning
+    hz = N.new("ShaderNodeMapRange"); hz.inputs["From Min"].default_value = 0.0; hz.inputs["From Max"].default_value = float(E("PSKYHZ", "0.10"))
+    L.new(sp.outputs["Z"], hz.inputs["Value"])
+    m1 = N.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; L.new(ramp.outputs["Color"], m1.inputs[0]); L.new(hz.outputs[0], m1.inputs[1])
+    m2 = N.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; m2.inputs[1].default_value = float(E("PSKYOP", "0.9")); L.new(m1.outputs[0], m2.inputs[0])
+    # cloud shading: lit tops vs blue-grey bellies from a second offset noise sample (fake light direction)
+    shade = N.new("ShaderNodeValToRGB"); s0, s1 = shade.color_ramp.elements
+    s0.position = 0.35; s1.position = 0.7
+    s0.color = (*f3("PSKYB", ".55,.60,.72"), 1); s1.color = (*f3("PSKYL", "1.0,.97,.93"), 1)
+    off = N.new("ShaderNodeVectorMath"); off.operation = "ADD"; off.inputs[1].default_value = (0.08, 0.05, 0.0); L.new(cx.outputs[0], off.inputs[0])
+    big2 = N.new("ShaderNodeTexNoise"); [setattr(big2.inputs[k], "default_value", big.inputs[k].default_value) for k in ("Scale", "Detail", "Roughness", "Distortion")]
+    L.new(off.outputs[0], big2.inputs["Vector"])
+    dif = N.new("ShaderNodeMath"); dif.operation = "SUBTRACT"; L.new(big.outputs["Fac"], dif.inputs[0]); L.new(big2.outputs["Fac"], dif.inputs[1])
+    dd = N.new("ShaderNodeMath"); dd.operation = "MULTIPLY_ADD"; dd.inputs[1].default_value = 4.0; dd.inputs[2].default_value = 0.5
+    L.new(dif.outputs[0], dd.inputs[0]); L.new(dd.outputs[0], shade.inputs[0])
+    mc = N.new("ShaderNodeMix"); mc.data_type = "RGBA"; L.new(m2.outputs[0], mc.inputs[0]); L.new(src, mc.inputs[6]); L.new(shade.outputs["Color"], mc.inputs[7])
+    L.new(mc.outputs[2], bg.inputs["Color"])
+    for o in bpy.data.objects:      # metaball puffs read as sphere clouds (S100 readers); the painted layer replaces them
+        if o.type in ("META", "MESH") and o.name.startswith("cloud"): o.hide_render = True
+
+def comp_finish(N, L, img):
+    """Compositor tail: warm key / cool fill split-tone (lift cool, gain warm), vignette. Returns new image socket."""
+    cb = N.new("CompositorNodeColorBalance"); cb.correction_method = "LIFT_GAMMA_GAIN"
+    cb.lift = f3("FINLIFT", ".975,.99,1.035"); cb.gamma = f3("FINGAMMA", "1.0,1.0,1.0"); cb.gain = f3("FINGAIN", "1.035,1.0,.955")
+    L.new(img, cb.inputs["Image"]); img = cb.outputs["Image"]
+    vig = float(E("FINVIG", "0.28"))
+    if vig > 0:
+        em = N.new("CompositorNodeEllipseMask"); em.width = 1.05; em.height = 1.05
+        bl = N.new("CompositorNodeBlur"); bl.filter_type = "FAST_GAUSS"; bl.use_relative = True; bl.factor_x = bl.factor_y = 0.35; bl.size_x = bl.size_y = 400
+        L.new(em.outputs["Mask"], bl.inputs["Image"])
+        mr = N.new("CompositorNodeMapRange"); mr.inputs["To Min"].default_value = 1.0 - vig; mr.inputs["To Max"].default_value = 1.0
+        L.new(bl.outputs["Image"], mr.inputs["Value"])
+        mu = N.new("CompositorNodeMixRGB"); mu.blend_type = "MULTIPLY"; mu.inputs[0].default_value = 1.0
+        L.new(img, mu.inputs[1]); L.new(mr.outputs[0], mu.inputs[2]); img = mu.outputs[0]
+    return img

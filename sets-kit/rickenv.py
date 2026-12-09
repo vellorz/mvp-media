@@ -137,6 +137,10 @@ def grade_rick(scene=None, look="AgX - Base Contrast", exposure=0.0, bloom=True,
     if tint:   # whole-frame colour cast, e.g. Rick #21 dusk magenta (multiply, before saturation)
         tm = N.new("CompositorNodeMixRGB"); tm.blend_type = "MULTIPLY"; tm.inputs[0].default_value = 1.0; tm.inputs[2].default_value = (*tint, 1)
         L.new(img, tm.inputs[1]); img = tm.outputs[0]
+    if os.environ.get("RKFIN") == "1":   # Dec 9 Rick finish layer (rickfinish.py)
+        import rickfinish as _rf
+        if os.environ.get("PSKY") == "1": _rf.painted_sky(sc.world)
+        img = _rf.comp_finish(N, L, img)
     if sat != 1.0:
         hs = N.new("CompositorNodeHueSat"); hs.inputs["Saturation"].default_value = sat; L.new(img, hs.inputs["Image"]); img = hs.outputs["Image"]
     if bloom:

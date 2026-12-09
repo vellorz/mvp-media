@@ -222,7 +222,7 @@ if E("PHOTO2", "0") == "1":   # S80 scene kit on our own street: scanned CC0 sur
     swap = {}
     for i, c in enumerate(WALLS if E("WALLSWAP", "0") == "1" else []): swap[f"rk_tin{i}"] = R.pbr(f"rk_ptin{i}", tin, tile=1.2, tint=tuple(min(2.0, v / base * float(E("TINK", "1.0"))) for v in c), hue_jitter=0.02)
     for i, c in enumerate(ROOFS if E("WALLSWAP", "0") == "1" else []): swap[f"rk_rooftin{i}"] = R.pbr(f"rk_proof{i}", tin, tile=1.6, tint=tuple(min(2.0, v / base) for v in c), hue_jitter=0.02)
-    swap["rk_snow"] = R.pbr("rk_psnow", A.tex("Snow010A"), tile=1.2, tint=(0.95, 0.97, 1.0), hue_jitter=0.0, normal=float(E("SNOWN", "2.0")))
+    swap["rk_snow"] = R.pbr("rk_psnow", A.tex("Snow010A"), tile=float(E("SNOWTILE", "1.2")), tint=tuple(float(v) for v in E("SNOWT", "0.95,0.97,1.0").split(",")), hue_jitter=0.0, normal=float(E("SNOWN", "2.0")))
     if E("ROADSNOW", "1") == "1":   # packed-snow road from the scan (blue-grey, tyre-polished), replaces the flat slush road
         swap["rk_snowroad"] = R.pbr("rk_psroad", A.tex(E("ROADTEX2", "Snow010A")), tile=float(E("ROADTILE2", "1.0")), tint=f3("ROADT2", ".50,.56,.72"), hue_jitter=0.0, normal=float(E("ROADN", "2.5")), rough_mul=0.7)
     swap["rk_walk_rvk"] = R.pbr("rk_pwalk", A.tex(E("WALKTEX", "PavingStones138")), tile=1.5, tint=(0.75, 0.80, 0.95), hue_jitter=0.02)

@@ -1,0 +1,323 @@
+{
+ "hits": [
+  {
+   "t": 4.1337,
+   "event_t": 4.067,
+   "offset_f": 2,
+   "kind": "click",
+   "type": "pop",
+   "path": "/root/sfxbank/80-CC0-RPG-SFX_0/item_misc_02.ogg",
+   "level_db_vs_vo": -8.5
+  },
+  {
+   "t": 5.9,
+   "event_t": 5.9,
+   "offset_f": 0,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_01.ogg",
+   "level_db_vs_vo": -10.5
+  },
+  {
+   "t": 10.1663,
+   "event_t": 10.133,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "pop",
+   "path": "/root/sfxbank/80-CC0-RPG-SFX_0/lock_01.ogg",
+   "level_db_vs_vo": -7.2
+  },
+  {
+   "t": 11.0333,
+   "event_t": 11.0,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "move",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_03.ogg",
+   "level_db_vs_vo": -9.0
+  },
+  {
+   "t": 12.4667,
+   "event_t": 12.4,
+   "offset_f": 2,
+   "kind": "click",
+   "type": "face",
+   "path": "synth:pop",
+   "level_db_vs_vo": -7.1
+  },
+  {
+   "t": 15.1337,
+   "event_t": 15.067,
+   "offset_f": 2,
+   "kind": "click",
+   "type": "face",
+   "path": "synth:pop",
+   "level_db_vs_vo": -7.4
+  },
+  {
+   "t": 16.8997,
+   "event_t": 16.833,
+   "offset_f": 2,
+   "kind": "click",
+   "type": "face",
+   "path": "synth:pop",
+   "level_db_vs_vo": -7.3
+  },
+  {
+   "t": 17.8,
+   "event_t": 17.8,
+   "offset_f": 0,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_02.ogg",
+   "level_db_vs_vo": -9.0
+  },
+  {
+   "t": 18.7003,
+   "event_t": 18.667,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "press",
+   "path": "/root/sfxbank/80-CC0-RPG-SFX_0/lock_02.ogg",
+   "level_db_vs_vo": -7.3
+  },
+  {
+   "t": 19.2003,
+   "event_t": 19.167,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "contact",
+   "path": "/root/sfxbank/sfx_100_v2/sfx100v2_metal_hit_01.ogg",
+   "level_db_vs_vo": -8.4
+  },
+  {
+   "t": 22.3003,
+   "event_t": 22.267,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "whip",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_03.ogg",
+   "level_db_vs_vo": -10.4
+  },
+  {
+   "t": 24.8333,
+   "event_t": 24.8,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "contact",
+   "path": "/root/sfxbank/sfx_100_v2/sfx100v2_metal_hit_02.ogg",
+   "level_db_vs_vo": -7.7
+  },
+  {
+   "t": 25.7,
+   "event_t": 25.7,
+   "offset_f": 0,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_02.ogg",
+   "level_db_vs_vo": -9.3
+  },
+  {
+   "t": 26.7003,
+   "event_t": 26.667,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_04.ogg",
+   "level_db_vs_vo": -8.5
+  },
+  {
+   "t": 28.0,
+   "event_t": 28.0,
+   "offset_f": 0,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_03.ogg",
+   "level_db_vs_vo": -9.1
+  },
+  {
+   "t": 29.8003,
+   "event_t": 29.767,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_04.ogg",
+   "level_db_vs_vo": -9.1
+  },
+  {
+   "t": 32.0333,
+   "event_t": 32.0,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_03.ogg",
+   "level_db_vs_vo": -10.2
+  },
+  {
+   "t": 34.3663,
+   "event_t": 34.333,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "tick",
+   "path": "/root/sfxbank/100-CC0-SFX_0/key_open_02.ogg",
+   "level_db_vs_vo": -7.9
+  },
+  {
+   "t": 35.6337,
+   "event_t": 35.567,
+   "offset_f": 2,
+   "kind": "click",
+   "type": "pop",
+   "path": "/root/sfxbank/80-CC0-RPG-SFX_0/creature_misc_02.ogg",
+   "level_db_vs_vo": -8.0
+  },
+  {
+   "t": 36.7003,
+   "event_t": 36.667,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "contact",
+   "path": "/root/sfxbank/sfx_100_v2/sfx100v2_wood_hit_02.ogg",
+   "level_db_vs_vo": -7.1
+  },
+  {
+   "t": 38.8003,
+   "event_t": 38.767,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_02.ogg",
+   "level_db_vs_vo": -9.4
+  },
+  {
+   "t": 40.0333,
+   "event_t": 40.0,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "face",
+   "path": "synth:pop",
+   "level_db_vs_vo": -8.4
+  },
+  {
+   "t": 42.0663,
+   "event_t": 42.033,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_03.ogg",
+   "level_db_vs_vo": -9.8
+  },
+  {
+   "t": 43.3997,
+   "event_t": 43.333,
+   "offset_f": 2,
+   "kind": "hit",
+   "type": "impact",
+   "path": "/root/sfxbank/sfx_100_v2/sfx100v2_wood_hit_02.ogg",
+   "level_db_vs_vo": -6.2
+  },
+  {
+   "t": 44.7003,
+   "event_t": 44.667,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "pop",
+   "path": "/root/sfxbank/sfx_100_v2/sfx100v2_misc_06.ogg",
+   "level_db_vs_vo": -7.8
+  },
+  {
+   "t": 47.333,
+   "event_t": 47.333,
+   "offset_f": 0,
+   "kind": "hit",
+   "type": "impact",
+   "path": "/root/sfxbank/sfx_100_v2/sfx100v2_wood_hit_01.ogg",
+   "level_db_vs_vo": -6.3
+  },
+  {
+   "t": 48.3003,
+   "event_t": 48.267,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "pop",
+   "path": "/root/sfxbank/80-CC0-RPG-SFX_0/item_misc_06.ogg",
+   "level_db_vs_vo": -8.5
+  },
+  {
+   "t": 49.3997,
+   "event_t": 49.333,
+   "offset_f": 2,
+   "kind": "click",
+   "type": "contact",
+   "path": "/root/sfxbank/sfx_100_v2/sfx100v2_wood_hit_03.ogg",
+   "level_db_vs_vo": -8.9
+  },
+  {
+   "t": 50.2663,
+   "event_t": 50.233,
+   "offset_f": 1,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_02.ogg",
+   "level_db_vs_vo": -10.2
+  },
+  {
+   "t": 51.0667,
+   "event_t": 51.0,
+   "offset_f": 2,
+   "kind": "click",
+   "type": "contact",
+   "path": "/root/sfxbank/sfx_100_v2/sfx100v2_metal_hit_02.ogg",
+   "level_db_vs_vo": -7.4
+  },
+  {
+   "t": 52.6,
+   "event_t": 52.5,
+   "offset_f": 3,
+   "kind": "glint",
+   "type": "glint",
+   "path": "synth:glint",
+   "level_db_vs_vo": -10.9
+  },
+  {
+   "t": 54.0,
+   "event_t": 54.0,
+   "offset_f": 0,
+   "kind": "swish",
+   "type": "swish",
+   "path": "/root/sfxbank/100-CC0-SFX_0/paper_03.ogg",
+   "level_db_vs_vo": -10.1
+  },
+  {
+   "t": 55.5663,
+   "event_t": 55.533,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "pop",
+   "path": "/root/sfxbank/80-CC0-RPG-SFX_0/misc_02.ogg",
+   "level_db_vs_vo": -7.8
+  },
+  {
+   "t": 57.8663,
+   "event_t": 57.833,
+   "offset_f": 1,
+   "kind": "click",
+   "type": "face",
+   "path": "synth:pop",
+   "level_db_vs_vo": -8.4
+  }
+ ],
+ "stats": {
+  "n": 34,
+  "per_min": 34.3,
+  "clicks_pops": 20,
+  "swishes": 13,
+  "glints": 1,
+  "offset_f": [
+   0,
+   3
+  ]
+ },
+ "notes": [],
+ "vo_p90_db": -12.189932644302424
+}

@@ -1,0 +1,136 @@
+[
+{
+"t0": 0.0,
+"t1": 4.067,
+"tone": "upbeat",
+"note": "S02"
+},
+{
+"t0": 4.067,
+"t1": 5.9,
+"tone": "upbeat",
+"note": "S03"
+},
+{
+"t0": 5.9,
+"t1": 10.133,
+"tone": "explainer",
+"note": "S04",
+"cut": "tone"
+},
+{
+"t0": 10.133,
+"t1": 12.0,
+"tone": "explainer",
+"note": "S06"
+},
+{
+"t0": 12.0,
+"t1": 16.3,
+"tone": "explainer",
+"note": "S07",
+"punch": true
+},
+{
+"t0": 16.3,
+"t1": 17.8,
+"tone": "explainer",
+"note": "S08"
+},
+{
+"t0": 17.8,
+"t1": 19.4,
+"tone": "urgent",
+"note": "S09",
+"cut": "time"
+},
+{
+"t0": 19.4,
+"t1": 23.0,
+"tone": "urgent",
+"note": "S10"
+},
+{
+"t0": 23.0,
+"t1": 25.7,
+"tone": "urgent",
+"note": "S11"
+},
+{
+"t0": 25.7,
+"t1": 29.767,
+"tone": "warm",
+"note": "S12"
+},
+{
+"t0": 29.767,
+"t1": 33.633,
+"tone": "warm",
+"note": "S15",
+"cut": "time"
+},
+{
+"t0": 33.633,
+"t1": 35.567,
+"tone": "upbeat",
+"note": "S16"
+},
+{
+"t0": 35.567,
+"t1": 38.767,
+"tone": "upbeat",
+"note": "S17"
+},
+{
+"t0": 38.767,
+"t1": 42.033,
+"tone": "dark",
+"note": "S19",
+"cut": "tone"
+},
+{
+"t0": 42.033,
+"t1": 44.667,
+"tone": "night",
+"note": "S20"
+},
+{
+"t0": 44.667,
+"t1": 48.267,
+"tone": "night",
+"note": "S21"
+},
+{
+"t0": 48.267,
+"t1": 50.233,
+"tone": "reveal",
+"note": "S23",
+"reveal": true
+},
+{
+"t0": 50.233,
+"t1": 51.833,
+"tone": "upbeat",
+"note": "S24",
+"cut": "time"
+},
+{
+"t0": 51.833,
+"t1": 53.333,
+"tone": "upbeat",
+"note": "S25"
+},
+{
+"t0": 53.333,
+"t1": 55.533,
+"tone": "upbeat",
+"note": "S26"
+},
+{
+"t0": 55.533,
+"t1": 59.533,
+"tone": "upbeat",
+"note": "S27",
+"reveal": true
+}
+]

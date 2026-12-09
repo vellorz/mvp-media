@@ -1,0 +1,228 @@
+[
+{
+"t": 4.067,
+"type": "pop",
+"note": "join S03"
+},
+{
+"t": 5.9,
+"type": "swish",
+"note": "join S04"
+},
+{
+"t": 10.133,
+"type": "pop",
+"note": "join S06"
+},
+{
+"t": 11.0,
+"type": "move",
+"note": "S06 books up",
+"prio": 1
+},
+{
+"t": 12.0,
+"type": "pop",
+"note": "join S07"
+},
+{
+"t": 12.4,
+"type": "face",
+"note": "S07 laugh",
+"prio": 1
+},
+{
+"t": 15.067,
+"type": "face",
+"note": "S07 homework",
+"prio": 1
+},
+{
+"t": 16.3,
+"type": "pop",
+"note": "join S08"
+},
+{
+"t": 16.833,
+"type": "face",
+"note": "S08 budge",
+"prio": 1
+},
+{
+"t": 17.8,
+"type": "swish",
+"note": "join S09"
+},
+{
+"t": 18.667,
+"type": "press",
+"note": "S09 lever",
+"prio": 2
+},
+{
+"t": 19.167,
+"type": "contact",
+"note": "S09 platen",
+"prio": 2
+},
+{
+"t": 19.4,
+"type": "pop",
+"note": "join S10"
+},
+{
+"t": 22.267,
+"type": "whip",
+"note": "S10 toss",
+"prio": 1
+},
+{
+"t": 23.0,
+"type": "pop",
+"note": "join S11"
+},
+{
+"t": 24.8,
+"type": "contact",
+"note": "S11 mail in box",
+"prio": 2
+},
+{
+"t": 25.7,
+"type": "swish",
+"note": "join S12"
+},
+{
+"t": 26.667,
+"type": "swish",
+"note": "S12 page",
+"prio": 1
+},
+{
+"t": 28.0,
+"type": "swish",
+"note": "S12 page",
+"prio": 1
+},
+{
+"t": 29.767,
+"type": "swish",
+"note": "join S15"
+},
+{
+"t": 32.0,
+"type": "swish",
+"note": "S15 wrap tear",
+"prio": 1
+},
+{
+"t": 33.633,
+"type": "pop",
+"note": "join S16"
+},
+{
+"t": 34.333,
+"type": "tick",
+"note": "S16 register",
+"prio": 1
+},
+{
+"t": 35.567,
+"type": "pop",
+"note": "join S17"
+},
+{
+"t": 36.667,
+"type": "contact",
+"note": "S17 book tower",
+"prio": 2
+},
+{
+"t": 38.767,
+"type": "swish",
+"note": "join S19"
+},
+{
+"t": 40.0,
+"type": "face",
+"note": "S19 lean",
+"prio": 1
+},
+{
+"t": 42.033,
+"type": "swish",
+"note": "join S20"
+},
+{
+"t": 43.333,
+"type": "impact",
+"note": "S20 barrier",
+"prio": 2
+},
+{
+"t": 44.667,
+"type": "pop",
+"note": "join S21"
+},
+{
+"t": 47.333,
+"type": "impact",
+"note": "S21 stamp",
+"prio": 2
+},
+{
+"t": 48.267,
+"type": "pop",
+"note": "join S23"
+},
+{
+"t": 49.333,
+"type": "contact",
+"note": "S23 books pile",
+"prio": 2
+},
+{
+"t": 50.233,
+"type": "swish",
+"note": "join S24"
+},
+{
+"t": 51.0,
+"type": "contact",
+"note": "S24 journal drop",
+"prio": 2
+},
+{
+"t": 51.833,
+"type": "pop",
+"note": "join S25"
+},
+{
+"t": 52.5,
+"type": "glint",
+"note": "S25 lights",
+"prio": 1
+},
+{
+"t": 53.333,
+"type": "pop",
+"note": "join S26"
+},
+{
+"t": 54.0,
+"type": "swish",
+"note": "S26 wave",
+"prio": 1
+},
+{
+"t": 55.533,
+"type": "pop",
+"note": "join S27"
+},
+{
+"t": 57.833,
+"type": "face",
+"note": "S27 grin",
+"prio": 1
+}
+]

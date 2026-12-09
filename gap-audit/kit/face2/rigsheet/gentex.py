@@ -5,7 +5,13 @@ import cast,hair16,glasses16,faces152,face2
 from PIL import ImageOps
 faces152.apply(cast,chars=tuple(cast.C))
 if os.environ.get('HAT3D')=='1':
-    sys.path[:0]=['/home/user/c16/costumes16/hats','/home/user/c16/costumes16/roles','/home/user/c16/costumes16/fhair']; import hat3d_rick,role16; hat3d_rick.strip(cast); role16.apply(cast)
+    sys.path[:0]=['/home/user/r31/costumes16/hats','/home/user/r31/costumes16/roles','/home/user/r31/costumes16/fhair']; import hat3d_rick,role16; hat3d_rick.strip(cast); role16.apply(cast)
+if os.environ.get('STYLE16')=='1':   # the same costume switches the Reykjavik build uses (rules 670/671/674, DETAIL16, LEGINK16)
+    for k,v in dict(SIL16CAP='1',SIL16W='shoulder',RULE674='1',SHADE16='1',FABRIC16='1',DETAIL16='1',LEGINK16='1').items(): os.environ.setdefault(k,v)
+    C16='/home/user/r31/costumes16/'; sys.path[:0]=[C16+'sil',C16+'shade',C16+'fabric',C16+'outfits',C16+'limbs']
+    import sil16,shade16,fabric16,details16,legink16
+    sil16.apply(cast); shade16.apply(cast); fabric16.apply(cast); details16.apply(cast.X); legink16.apply(cast)
+sys.path.insert(0,'/home/user/r31/costumes16/roles'); import body16; body16.apply(cast)
 hair16.apply(cast);glasses16.apply(cast);face2.apply(cast)
 T='/root/cc/tex/'; n=sys.argv[1]; angs=sys.argv[2].split(',')
 if not os.path.exists(T+n+'_body.png'):

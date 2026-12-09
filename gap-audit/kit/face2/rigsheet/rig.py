@@ -7,11 +7,14 @@ import bpy, lib as L
 sc=L.init(len(KEYS)); sc.render.engine='CYCLES'; os.makedirs(OUT,exist_ok=True)
 _F0=L.CI[KIND]['faces']; L.CI[KIND]['faces']={k:_F0.get(k,_F0.get('neutral@'+k.split('@')[1],list(_F0.values())[0])) for k in KEYS}
 co,tg=L.cam('s1',85); co.location=(0,-3.4,1.42); tg.location=(0,0,1.12); co.data.dof.use_dof=False
+sys.path.insert(0,'/home/user/r31/costumes16/roles'); import body16
+for _k,_b in body16.BODY16.items():
+    if _k in L.CI: L.CI[_k]['body']=_b
 ch=L.char('a',KIND,'s1',(0,0,0),(0,len(KEYS)),face0=KEYS[0])
 for i,k in enumerate(KEYS): L.face(ch,i,k)
 L.finish(ch,blink_every=10**6)
 sc.view_layers[0].use_pass_object_index=True
-if os.environ.get('HAT3D')=='1': sys.path.insert(0,'/home/user/c16/costumes16/hats'); import hat3d_rick; hat3d_rick.post(None)
+if os.environ.get('HAT3D')=='1': sys.path.insert(0,'/home/user/r31/costumes16/hats'); import hat3d_rick; hat3d_rick.post(None)
 fl=bpy.data.meshes.new('fl'); import bmesh; bm=bmesh.new(); bmesh.ops.create_grid(bm,x_segments=1,y_segments=1,size=6); bm.to_mesh(fl)
 fo=bpy.data.objects.new('floor',fl); sc.collection.objects.link(fo); m=bpy.data.materials.new('flm'); m.use_nodes=True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0.55,0.45,0.32,1); fl.materials.append(m)
 w=sc.world or bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(0.55,0.68,0.85,1); w.node_tree.nodes['Background'].inputs[1].default_value=0.8

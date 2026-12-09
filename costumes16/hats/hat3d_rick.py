@@ -18,9 +18,16 @@ import os, sys, math, json
 HAT3D = {
     'tophat': dict(fn='tophat23', drop=[(250, 231, 210), (28, 20, 25)], seat=0.17, tilt=0.0, yaw0=0.0),
     'capboy': dict(fn='cap24', drop=[(230, 230, 235), (200, 50, 45), (40, 35, 40)], seat=0.20, tilt=0.0, yaw0=0.0),   # owner NO 20:32Z Dec 9 on the trucker: Rick #24 t20/t21/t34 wears it brim FORWARD
+    # Dec 9 21:30Z whole-cast re-measure (coordinator check of the owner's "costumes lack direct copying of Rick"): the pilot drew these
+    # as FLAT hat cards (lib 'hatcard') or no hat; Rick's sources wear 3D hats (rule 672). The build must drop their 'hatcard'.
+    'bandana': dict(fn='bandana', kw=dict(base=(40, 110, 205)), drop=[(40, 110, 205), (250, 250, 252)], seat=0.30, tilt=0.0, yaw0=0.0),   # sailor, Rick #15 t9.5 blue dots
+    'railman': dict(fn='newsboy', drop=[(70, 95, 160), (238, 240, 245), (45, 55, 95)], seat=0.20, tilt=0.0, yaw0=0.0),                    # organbuilder, Rick #03 t55.5 striped cap
+    'customs70': dict(fn='bicorne', drop=[(196, 160, 112), (32, 20, 35)], seat=0.16, tilt=0.0, yaw0=0.0),                               # gent, Rick #04 t8.3 captain
+    'oldrail': dict(fn='bowler', drop=[], seat=0.18, tilt=0.0, yaw0=0.0),                                                                # choirman, Rick #03 t16.6 bowler
 }
 # by cast KIND (role-correct swaps, costumes16/roles/role16.py): postman = Rick conductor/railman cap shape, navy, no badge [INFERRED]
 HAT3D_KIND = {'postman': dict(fn='postcap', drop=[], seat=0.16, tilt=0.0, yaw0=0.0)}
+HAT3D_KW = {'bandana': dict(base=(40, 110, 205))}
 YAW = {'F': 0, 'L1': -20, 'L2': -35, 'L3': -55, 'R1': 20, 'R2': 35, 'R3': 55}
 
 
@@ -56,6 +63,7 @@ def strip(cast):
     X.rick_outfit = rick_outfit; X.rick_char = rick_char; cast._HAT3D_RICK = True
     for c in cast.C.values():   # Rick's measured coat / leg / hair colours for these kinds (legs: Rick's thin BLACK legs)
         if isinstance(c, dict) and c.get('rick') in OD: c.update(OD[c['rick']].get('cast', {}))
+        if isinstance(c, dict) and c.get('rick') in HAT3D: c.pop('hatcard', None)   # the 3D hat replaces the flat hat card
 
 
 # ------------------------------------------------------------------------------------------------ Blender side
@@ -117,6 +125,10 @@ def build(fn, name, D):
         return ob
     if fn == 'cap24':
         return cap24(name, D)
+    for mod in ('hats_soft', 'hats_brims', 'hats_caps'):
+        M_ = __import__(mod)
+        if hasattr(M_, fn) and fn not in ('lathe', 'peak'):
+            return getattr(M_, fn)(name, D, **(HAT3D_KW.get(fn) or {}))
     if fn == 'trucker24':
         import hats_caps as HC
         return HC.trucker(name, D)

@@ -23,5 +23,8 @@ d['tophat'] = {'src': 'Rick #23 t48.8 close-up: curly brown tufts under the brim
 d['capboy'] = {'src': 'Rick #24 t20/t21: brown bob both sides under the cap', 'top': [
     {'poly': side(148, 206, 72, 30, pts=2, amp=12), 'fill': H24, 'ink': 9},
     {'poly': side(32, -14, 58, 26, pts=2, amp=12), 'fill': H24, 'ink': 9}]}
-p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hair_hat16.json')
+d['railman'] = {'src': 'Rick #03 t55.5: brown hair both sides under the striped cap', 'top': [
+    {'poly': side(150, 200, 50, 28, pts=2, amp=10), 'fill': [110, 76, 52], 'ink': 9},
+    {'poly': side(30, -20, 50, 28, pts=2, amp=10), 'fill': [110, 76, 52], 'ink': 9}]}
+p = '/home/user/r31/costumes16/hats/hair_hat16.json'
 json.dump(d, open(p, 'w')); print('ok', p)

@@ -106,7 +106,7 @@ def fg_sliver(sc, names=None, side=None, dist=None, frac=None):
     for sd in (side, -side):   # rule 372: props stand ON a surface -> ray down, never water/void; try the other corner
         for dd in (dist, dist * 0.8, dist * 1.3):
             p = m.translation + fwd * dd + right * sd * (half * float(E("FGEDGE", "1.0")))
-            hit, loc, nrm, idx, ho, _ = sc.ray_cast(dg, mathutils.Vector((p.x, p.y, m.translation.z + 3.0)), mathutils.Vector((0, 0, -1)))
+            hit, loc, nrm, idx, ho, _ = sc.ray_cast(dg, mathutils.Vector((p.x, p.y, m.translation.z + float(E("FGRAYZ", "0.0")))), mathutils.Vector((0, 0, -1)))
             if hit and ho is not src and nrm.z > 0.8 and not any(w in (ho.name + "".join(s_.material.name for s_ in ho.material_slots if s_.material)).lower() for w in ("water", "sea", "ocean")):
                 spot = loc; break
         if spot: break

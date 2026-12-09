@@ -35,8 +35,8 @@ set FACEDIR=%W%\face2cards
 find /c "RVK7PATCH_OK" %LOG% >> %LOG%
 find /c "FACECARDS_OK" %LOG% >> %LOG%
 del %W%\p1.blend %W%\p2.blend %W%\p3.blend %W%\p4.blend %W%\p5d.blend
-for %%m in (day interior night) do "%B%" -b %W%\rvk7_%%m.blend -P %S%\nofs.py >> %LOG% 2>&1
 :render
+for %%m in (day interior night) do "%B%" -b %W%\rvk7_%%m.blend -P %S%\nofs.py >> %LOG% 2>&1
 echo %date% %time% RENDER_START >> %LOG%
 "%B%" -b %W%\rvk7_day.blend --threads 8 --python %R%\pcrender.py -- %W%\frames_7p S04 S06 S07 S08 S11 >> %W%\render_7p.log 2>&1
 "%B%" -b %W%\rvk7_interior.blend --threads 8 --python %R%\pcrender.py -- %W%\frames_7p S09 S10 >> %W%\render_7p.log 2>&1

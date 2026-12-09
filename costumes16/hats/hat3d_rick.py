@@ -52,7 +52,8 @@ def strip(cast):
         top = HH[r]['top'] if r in HH else keep(of.get('top', []), HAT3D[r]['drop'])
         o2 = dict(of, top=top)
         if r in OD: o2.update({k: v for k, v in OD[r].items() if k not in ('src', 'cast', 'fhfill')})
-        if r in OD and OD[r].get('fhfill') and of.get('fh'):   # Rick's moustache brown (the trace fill renders near-black)
+        if c.get('fh16'): o2['fh'] = []   # round 3: Rick's own traced moustache from the fh16 library replaces the outfit trace
+        elif r in OD and OD[r].get('fhfill') and of.get('fh'):   # Rick's moustache brown (the trace fill renders near-black)
             o2['fh'] = [dict(p, fill=OD[r]['fhfill']) for p in of['fh']]
         return o2
 
@@ -72,21 +73,28 @@ def tophat23(name='tophat23', D=0.40):
     black band 72 px (18 % of the crown) sitting on the brim; brim nearly flat (sides lift ~0.04 D), everything cream except the band.
     tophatw (v1 white/black) read wrong here: its 0.14 D curl showed the dark brim underside as a thick black crescent at eye level."""
     import hats_brims as HB
-    cw, ct, ch, bw, bh = 0.45 * D, 0.45 * D, 0.55 * D, 0.66 * D, 0.10 * D   # rendered head disc ~= 1.14 D on the rvk rig (calibrated on tophatw)
+    cw, ct, ch, bw, bh = 0.45 * D, 0.45 * D, 0.58 * D, 0.66 * D, 0.16 * D   # round 3: band 0.16 D (#23 close-up band ~ a quarter of the crown)   # rendered head disc ~= 1.14 D on the rvk rig (calibrated on tophatw)
     prof = [(0.0, ch), (ct * 0.98, ch), (ct, ch - 0.01 * D), (ct * 0.995, bh + 0.01 * D), (cw, bh), (cw, 0.0),
             (cw + 0.02 * D, -0.02 * D), (bw * 0.95, -0.018 * D), (bw, 0.008 * D), (bw * 0.98, 0.026 * D), (bw * 0.9, 0.016 * D),
             (cw, 0.016 * D), (cw * 0.97, 0.016 * D), (0.0, 0.04 * D)]
-    F = HB.M(name + '_felt', (250, 231, 210), rough=0.45, spec=0.35, coat=0.1); K = HB.M(name + '_band', (28, 20, 25), rough=0.4, spec=0.5)
-    # owner 20:32Z Dec 9 NO on the cream brim: Rick #23 t36/37/48.8 brim is BLACK like the band
-    R = HB.M(name + '_brim', (30, 24, 28), rough=0.4, spec=0.45); I = HB.M(name + '_inner', (196, 176, 156), rough=0.9)
+    # round 3 (owner NO 21:35Z, #23 t48.8 close-up): MATTE cream crown, black band with two thin grey stripes, brim TOP cream with a
+    # black bound edge + black underside, sides curled up (the far shots read black: underside/edge; the close-up shows the cream top)
+    F = HB.M(name + '_felt', (248, 236, 216), rough=0.85, spec=0.12); K = HB.M(name + '_band', (30, 22, 28), rough=0.7, spec=0.2)
+    R = HB.M(name + '_brim', (30, 24, 28), rough=0.7, spec=0.2); I = HB.M(name + '_inner', (196, 176, 156), rough=0.9)
+    T = HB.M(name + '_brimtop', (244, 230, 210), rough=0.85, spec=0.12)
     n = len(prof)
     def mi(i):
         if i in (3, 4): return 1
-        if 5 <= i <= 10: return 2
+        if i in (9, 10): return 4
+        if 5 <= i <= 8: return 2
         if i >= n - 3: return 3
         return 0
-    ob = HB.lathe(name, prof, [F, K, R, I], mi)
-    HB.brim_curl(ob, cw, bw, 0.05 * D, 0.07 * D, p=1.6)   # front dips so the cream TOP of the brim faces an eye-level camera (Rick draws the brim as a cream ellipse)
+    ob = HB.lathe(name, prof, [F, K, R, I, T], mi)
+    HB.brim_curl(ob, cw, bw, 0.10 * D, 0.13 * D, p=1.6)
+    G = HB.M(name + '_stripe', (128, 124, 134), rough=0.6, spec=0.2)
+    for k, z in enumerate((0.055 * D, 0.115 * D)):
+        rg = HB.lathe(name + '_st%d' % k, [(cw * 1.012, z + 0.004 * D), (cw * 1.012, z - 0.004 * D), (cw * 0.99, z - 0.004 * D), (cw * 0.99, z + 0.004 * D)], [G], lambda i: 0)
+        rg.parent = ob
     return HB.finish(ob, D)
 
 

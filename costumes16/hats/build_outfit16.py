@@ -28,6 +28,6 @@ c += [poly([[0.26, -0.02], [0.47, 0.0], [0.40, 0.14]], TD, 5), poly([[0.53, 0.0]
 for v in (0.10, 0.32, 0.54, 0.78): c += [dot(0.48, v, 0.04, WH, 5)]
 c += [poly([[0.63, 0.07], [0.67, 0.07], [0.67, 0.20], [0.63, 0.20]], [60, 96, 210], 4), poly([[0.71, 0.09], [0.75, 0.09], [0.75, 0.20], [0.71, 0.20]], WH, 4)]
 c += [poly([[0.58, 0.16], [0.82, 0.16], [0.82, 0.40], [0.58, 0.40]], [24, 150, 142], 5), {'line': [[0.58, 0.22], [0.82, 0.22]], 'w': 0.010, 'col': [16, 100, 100], 'ink': False}, dot(0.70, 0.25, 0.025, WH, 4)]
-d = {'tophat': {'src': '#23 t48.8 re-measure', 'base': [249, 236, 220], 'details': t, 'fhfill': [104, 70, 46], 'cast': {'coat': [249, 236, 220], 'legs': [30, 24, 28], 'hair': [92, 62, 46], 'fhaircol': [69, 47, 37]}},
+d = {'tophat': {'src': '#23 t48.8 re-measure', 'base': [249, 236, 220], 'details': t, 'fhfill': [104, 70, 46], 'cast': {'fh16': 'spiral_handlebar_tycoon', 'coat': [249, 236, 220], 'legs': [30, 24, 28], 'hair': [92, 62, 46], 'fhaircol': [112, 74, 48]}},
      'capboy': {'src': '#24 t20 re-measure', 'base': TE, 'details': c, 'cast': {'coat': TE, 'legs': [30, 24, 28], 'hair': [96, 64, 48]}}}
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'outfit_hat16.json'); json.dump(d, open(p, 'w')); print('ok')

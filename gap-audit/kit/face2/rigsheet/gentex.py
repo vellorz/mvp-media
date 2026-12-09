@@ -13,6 +13,8 @@ if os.environ.get('STYLE16')=='1':   # the same costume switches the Reykjavik b
     sil16.apply(cast); shade16.apply(cast); fabric16.apply(cast); details16.apply(cast.X); legink16.apply(cast)
 sys.path.insert(0,'/home/user/r31/costumes16/roles'); import body16; body16.apply(cast)
 hair16.apply(cast);glasses16.apply(cast);face2.apply(cast)
+sys.path.insert(0,'/home/user/r31/costumes16/fhair'); import fh16; fh16.apply(cast, force=True)
+sys.path.insert(0,'/home/user/r31/costumes16/depth'); import depth16; depth16.apply(cast)
 T='/root/cc/tex/'; n=sys.argv[1]; angs=sys.argv[2].split(',')
 if not os.path.exists(T+n+'_body.png'):
     cast.body(n).save(T+n+'_body.png')

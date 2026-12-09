@@ -93,19 +93,20 @@ def put(im, name, PT, front_dx=None):
     if M is not None: ML = Image.fromarray(np.dstack([np.array(im)[..., :3], (M * 255).astype(np.uint8)]).astype(np.uint8))
     mx = (mb[0] + mb[2]) / 2.0
     eyeb = max(e[3] for e in F['eyes']) if F['eyes'] else PT + 620
+    eyeb = max(eyeb, PT + 650)   # round 3: face2 lid/arc eyes can miss the area filter; never let a moustache climb onto the eyes
     sy = 1.0
     if cls == 'stache':
         h = st['h']; gap = st['gap'] if st.get('gap') is not None else 6.0
         gap = max(gap, -0.35 * h) if h >= 45 else max(gap, 10.0)   # a covering moustache may overlap the mouth top; the mouth is redrawn over it
         need = (eyeb + 14) - (mb[1] - gap - h)
         if need > 0 and M is not None:
-            mdy = int(min(70, need, PT + 850 - mb[3]))
+            mdy = int(min(110, need, PT + 870 - mb[3]))
             if mdy > 0:   # Rick's moustached faces carry the mouth lower: slide the mouth down
                 rgb = cv2.inpaint(np.ascontiguousarray(np.array(out)[..., :3]).astype(np.uint8), M.astype(np.uint8) * 255, 9, cv2.INPAINT_TELEA)
                 base = np.array(out); base[..., :3] = np.where(M[..., None], rgb, base[..., :3]); out = Image.fromarray(base)
                 sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sh.alpha_composite(ML, (0, mdy)); ML = sh; out.alpha_composite(ML)
                 mb = [mb[0], mb[1] + mdy, mb[2], mb[3] + mdy]; need -= mdy
-        if need > 0: sy = max(0.7, 1 - need / h)
+        if need > 0: sy = max(0.6, 1 - need / h)
         layer = _draw(st, W, H, mx, mb[1] - gap, fsx, ang, sy, F['ink'])
     elif cls == 'jaw':
         layer = _draw(jaw_style(st, mb, mx, PT), W, H, 0, 0, 1.0, 0.0, 1.0, F['ink'])
@@ -165,7 +166,8 @@ def apply(cast, force=False):
     def pads(c):
         t, b = opads(c); s = style(c)
         return (t, max(b, need_bottom(s))) if s in LIB else (t, b)
-    def head(name, fk):
+    def head(name, fk, **kw):
+        if kw: return orig(name, fk, **kw)   # face2 probes (P=...) pass straight through
         c = cast.C[name]; s = style(c); spec = c['faces'].get(fk, ['', '', '', '']); ex = spec[3] if len(spec) > 3 else ''
         if s not in LIB or 'backview' in ex or 'back3q' in ex: return orig(name, fk)
         keep = {k: c.pop(k) for k in ('fhair', 'mustache', 'stache_small', 'stubble', 'beard') if k in c}

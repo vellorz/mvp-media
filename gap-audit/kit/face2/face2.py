@@ -202,6 +202,16 @@ def eye(kind, side, open_=1.0, look=(0.0, 0.0), sx=1.0):
         r2 = w(0.062); m2 = m_ell(cx, cy, r2, r2); i2 = ero(m2, w(0.022))
         out += K(np.where(i2 > 127, 0, m2).astype(np.uint8)) + K(m_ell(cx, cy, w(0.018), w(0.018)))
         return out
+    if kind == 'spiral_lid':     # round 3: the APPROVED spiral eye (same sizes/line weights) cut by the approved lid line
+        R = w(0.115) * sx; ly_ = cy - R + 2 * R * (1 - max(0.2, open_))
+        Y = np.arange(1024 * S)[:, None] / S; keep = lambda m: np.where(Y > ly_, m, 0).astype(m.dtype)
+        mk = m_ell(cx, cy, R, R); inner = ero(mk, w(0.026))
+        out = K(keep(np.where(inner > 127, 0, mk).astype(np.uint8))) + C(keep(inner), WHITE)
+        r2 = w(0.062); m2 = m_ell(cx, cy, r2, r2); i2 = ero(m2, w(0.022))
+        out += K(keep(np.where(i2 > 127, 0, m2).astype(np.uint8))) + K(keep(m_ell(cx, cy, w(0.018), w(0.018))))
+        hw = (R * R - (ly_ - cy) ** 2) ** 0.5 if abs(ly_ - cy) < R else R * 0.3
+        lidP = [(cx - hw * 1.08 + 2.16 * hw * t, ly_) for t in np.linspace(0, 1, 12)]
+        return out + K(m_stroke(lidP, w(0.033)))
     if kind in ('ringlid', 'spirallid'):
         # Dec 9 (owner No on dazed/look_down/sleepy/hypnotized_lids "no concrete emotion"): Rick draws these as WHITE eyes with an
         # ink ring and a straight upper lid cutting across (03_01618 dazed, 22_00412 look_down, 03_01332 sleepy, F_24_01621 hypnotized
@@ -230,6 +240,15 @@ def eye(kind, side, open_=1.0, look=(0.0, 0.0), sx=1.0):
         pr = w(0.034); out += K(((m_ell(cx + lx, cy - R * 0.44 + ly * 0, pr, pr) > 127) & (inner > 127)).astype(np.uint8) * 255)
         return out
     raise ValueError(kind)
+
+
+def zzz():
+    """round 3 sleepy cue [INFERRED: Rick has no clean sleepy face]: three ink Zs rising to the upper right of the head"""
+    out = []
+    for i, (zx, zy, zs) in enumerate(((EXR + w(0.30), EY - w(0.02), 0.050), (EXR + w(0.38), EY - w(0.14), 0.065), (EXR + w(0.47), EY - w(0.29), 0.080))):
+        h = w(zs); P = [(zx - h / 2, zy - h / 2), (zx + h / 2, zy - h / 2), (zx - h / 2, zy + h / 2), (zx + h / 2, zy + h / 2)]
+        out += K(m_stroke(P, w(0.018)))
+    return out
 
 
 def sweat(side=1, cx=None, cy=None):
@@ -316,10 +335,10 @@ _sp('starstruck', ('star', 'star'), ('high', 'high'))
 _sp('oh', ('dot', 'dot'), ('raised', 'raised'), mx=0.06)
 _sp('smug smug_grin proud', ('lid', 'lid'), ('flat', 'flat'), mx=0.08)
 _sp('hmm_curly', ('lid', 'lid'), ('flat', 'high'), mx=0.08)
-_sp('skeptical', ('lid', 'lid'), ('lowflat', 'high'), mouth='smirk', mo=(0.05, 0.0, 1.0))   # Dec 9: Rick 03_00420 (one brow pulled down, other up high, small tilted mouth)
+_sp('skeptical', ('lid', 'low'), ('high', 'angry'), mouth='line', mo=(0.07, 0.0, 0.7), browL=-22, browR=4)   # round 3: one brow way up, the other pressed down, flat mouth pushed aside
 _sp('side_eye', ('side', 'side'), ('flat', 'raised'), mouth='tick', mo=(0.05, 0.0, 1.0), look=(0.035, 0.0))   # Dec 9: traced mouth was a broken stub; Rick side-eye = short off-centre tick
 _sp('squint', ('low', 'low'), ('lowflat', 'lowflat'), mx=0.05)
-_sp('dazed', ('ringlid', 'ringlid'), ('none', 'none'), mouth='o', mo=(0.0, 0.0, 1.45), open_=0.5, look=(0.0, 0.01), sweat=True)   # Dec 9: Rick 03_01618 / 04_00628
+_sp('dazed', ('ring', 'ring'), ('high', 'lowflat'), mouth='wavy', openL=0.8, openR=0.8, lookL=(-0.035, -0.035), lookR=(0.04, 0.03), sweat=True)   # round 3: pupils drifting apart, uneven brows, wobbly mouth, sweat
 _sp('happy open_smile laugh beam_open cheesy_grin smug_laugh', ('happy', 'happy'), ('arch', 'arch'))
 _sp('grin_closed_teeth content closed_O asleep blink sigh closed_annoyed', ('closed', 'closed'), ('arch', 'arch'))
 _sp('closed_annoyed', ('closed', 'closed'), ('angry', 'angry'))
@@ -335,8 +354,8 @@ _sp('surprise shock panic terrified stunned startle ring_blush_smile ring_zigzag
 _sp('panic', ('ring', 'ring'), ('worried', 'worried'))
 _sp('terrified', ('ring', 'ring'), ('worried', 'worried'))
 _sp('manic_grin', ('ring', 'ring'), ('high', 'high'), mouth='tr:eager')
-_sp('look_up', ('ringup', 'ringup'), ('high', 'high'), mouth='o', mo=(0.03, 0.01, 1.4))   # Dec 9: Rick 04_01164 / 24_00021 (white eyes, pupils at the top, open o)
-_sp('look_down', ('ringlid', 'ringlid'), ('lowflat', 'lowflat'), mouth='o', mo=(0.02, 0.0, 0.9), open_=0.55, look=(0.01, 0.06))   # Dec 9: Rick 22_00412 / 24_00437
+_sp('look_up', ('ring', 'ring'), ('high', 'high'), mouth='o', look=(0.0, -0.075), mo=(0.0, 0.0, 0.8))   # round 3: approved ring eyes, pupils pinned to the top
+_sp('look_down', ('ring', 'ring'), ('lowflat', 'lowflat'), mouth='line', open_=0.78, look=(0.0, 0.052))   # round 3: approved ring eyes, lids lowered, pupils at the bottom
 _sp('queasy', ('low', 'low'), ('sad', 'sad'), mouth='wavy')
 _sp('whistle', ('lid', 'lid'), ('raised', 'raised'), mouth='o', mo=(0.04, 0.02, 0.55))
 _sp('wink_grin', ('dot', 'happy'), ('arch', 'angry'))
@@ -345,8 +364,8 @@ _sp('fired_up', ('dot', 'dot'), ('V', 'V'))
 _sp('dot_sweat', ('dot', 'dot'), ('worried', 'worried'))
 _sp('tongue', ('lid', 'lid'), ('flat', 'raised'), mx=0.10)
 _sp('hypnotized', ('spiral', 'spiral'), ('flat', 'flat'), mouth='tick')
-_sp('hypnotized_lids', ('spirallid', 'spirallid'), ('flat', 'flat'), mouth='line', open_=0.62)   # Dec 9: Rick F_24_01621 (red spirals under a straight lid)
-_sp('sleepy', ('ringlid', 'ringlid'), ('lowflat', 'flat'), mouth='o', mo=(0.03, 0.01, 1.0), open_=0.38, look=(0.0, 0.05))   # Dec 9: Rick 03_01332 / 03_00352 (heavy lids, pupils low, slack mouth)
+_sp('hypnotized_lids', ('spiral_lid', 'spiral_lid'), ('high', 'high'), mouth='o', open_=0.6, mo=(0.0, 0.0, 0.8))   # round 3: approved spiral eyes under a lid, slack mouth
+_sp('sleepy', ('lid', 'lid'), ('sad', 'sad'), mouth='O', open_=0.12, mo=(0.0, 0.0, 0.85), zzz=True)   # round 3: eyes almost shut, drooping brows, yawn, Zs [INFERRED cue]
 _sp('wink', ('lid', 'happy'), ('arch', 'angry'), mouth='tr:smug', mx=0.08)
 _sp('proud_blush', ('happy', 'happy'), ('arch', 'arch'), mouth='tr:happy')
 _sp('stunned', ('ring', 'ring'), ('high', 'high'), mouth='o')
@@ -396,11 +415,14 @@ def build(key, **P):
     for i, side in enumerate((-1, 1)):
         o = P.get('openL' if side < 0 else 'openR', op)
         sd = 'L' if side < 0 else 'R'
-        if only in (None, 'eye' + sd): out += [dict(p, role='eye' + sd) for p in eye(spec_e['eyes'][i], side, open_=o, look=lk)]
-        bd = P.get('bdy', 0.0) + P.get('browL' if side < 0 else 'browR', 0.0)
+        lk_ = P.get('lookL' if side < 0 else 'lookR', spec_e.get('lookL' if side < 0 else 'lookR', lk))   # round 3: per-eye look (dazed: pupils drift apart)
+        o = P.get('openL' if side < 0 else 'openR', spec_e.get('openL' if side < 0 else 'openR', o))
+        if only in (None, 'eye' + sd): out += [dict(p, role='eye' + sd) for p in eye(spec_e['eyes'][i], side, open_=o, look=lk_)]
+        bd = P.get('bdy', 0.0) + P.get('browL' if side < 0 else 'browR', spec_b.get('browL' if side < 0 else 'browR', 0.0))
         if only in (None, 'brow' + sd): out += [dict(p, role='brow' + sd) for p in brow(spec_b['brows'][i], side, dy=bd, rot=P.get('brot', 0.0), look=lk[0] * 0.25)]
     if only in (None, 'mouth'): out += [dict(p, role='mouth') for p in _mouth(spec_m, mkey, P)]
-    if spec.get('sweat') and only in (None, 'browR'): out += [dict(p, role='browR') for p in sweat()]   # drawn with the brow group (no brows on dazed)
+    if spec.get('sweat') and only in (None, 'browR'): out += [dict(p, role='browR') for p in sweat()]
+    if spec.get('zzz') and only in (None, 'browR'): out += [dict(p, role='browR') for p in zzz()]   # drawn with the brow group (no brows on dazed)
     return dict(polys=out, src='face2:' + key, score=1.0, head_w_px=W)
 
 

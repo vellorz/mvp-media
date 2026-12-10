@@ -123,8 +123,10 @@ co = bpy.data.objects.new("cool", cf); co.location = (WX0 + 0.7, BY - 0.3, 1.6);
 if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, real CC0 props by DRESSING R1-R8, cast key from camera side, motes
     import phfetch as P
     os.environ.setdefault("PH_CACHE", "/home/user/kit/cache")
-    swap = {"rk_floor_bs": R.pbr("rk_pfloor_bs", P.tex("wood_floor_worn"), tile=1.6, tint=f3("FLOORT", "1.0,.80,.62")),
+    swap = {"rk_floor_bs": R.pbr("rk_pfloor_bs", P.tex(E("FLOORTEX", "wood_floor_worn")), tile=float(E("FLOORTILE", "1.6")), tint=f3("FLOORT", "1.0,.80,.62")),
             "rk_wall_bs": R.pbr("rk_pwall_bs", P.tex("painted_plaster_wall"), tile=1.5, tint=f3("WALLT", ".85,.26,.20"))}
+    if E("FLOORSWAP", "1") == "0":   # S135 readers: 'photoreal (scanned) wood floor' -> painted planks (rickfinish.painted_planks)
+        import rickfinish as _RF; swap["rk_floor_bs"] = _RF.painted_planks(c1=f3("PLANKC1", ".30,.15,.06"), c2=f3("PLANKC2", ".22,.10,.04"))
     if E("CEILTEX", ""):   # S84 scanned plank ceiling: Rick interiors carry detail overhead too (tin/boards), never a flat lid
         swap["rk_ceil_bs"] = R.pbr("rk_pceil_bs", P.tex(E("CEILTEX", "")), tile=float(E("CEILTILE", "1.2")), tint=f3("CEILT", ".75,.55,.40"))
     for o in bpy.data.objects:

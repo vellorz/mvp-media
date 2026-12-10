@@ -180,3 +180,22 @@ def stylise_textures(k=0.5, skip=("rk_rugart", "char", "ca")):
             mx.inputs["B"].default_value = (*[float(c) for c in means[im.name]], 1.0)
             L.new(src, mx.inputs["A"]); L.new(mx.outputs["Result"], inp); m["rkstyl"] = 1
     return len(means)
+
+def painted_planks(name="rk_paintplank", c1=(0.30, 0.15, 0.06), c2=(0.22, 0.10, 0.04), seam=(0.05, 0.025, 0.012), plank=0.19, length=1.4, rough=0.55):
+    """S135 readers: 'photoreal (scanned) wood floor' -> Rick-style painted planks: flat two-tone boards, crisp dark seams,
+    soft long grain streaks, low gloss. Object coords (apply scale first). Returns the material."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); L.new(tc.outputs["Object"], mp.inputs[0])
+    mp.inputs["Rotation"].default_value = (0, 0, 1.5708)
+    br = N.new("ShaderNodeTexBrick"); br.offset = 0.5; br.squash = 1.0
+    br.inputs["Color1"].default_value = (*c1, 1); br.inputs["Color2"].default_value = (*c2, 1); br.inputs["Mortar"].default_value = (*seam, 1)
+    br.inputs["Scale"].default_value = 1.0; br.inputs["Mortar Size"].default_value = 0.006; br.inputs["Brick Width"].default_value = length; br.inputs["Row Height"].default_value = plank
+    br.inputs["Bias"].default_value = 0.0; L.new(mp.outputs[0], br.inputs["Vector"])
+    ms = N.new("ShaderNodeMapping"); ms.inputs["Scale"].default_value = (0.15, 6.0, 1.0); L.new(mp.outputs[0], ms.inputs[0])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 3; L.new(ms.outputs[0], nz.inputs["Vector"])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 0.85; mr.inputs["To Max"].default_value = 1.12; L.new(nz.outputs["Fac"], mr.inputs["Value"])
+    mu = N.new("ShaderNodeMix"); mu.data_type = "RGBA"; mu.blend_type = "MULTIPLY"; mu.inputs["Factor"].default_value = 1.0
+    L.new(br.outputs["Color"], mu.inputs["A"]); L.new(mr.outputs[0], mu.inputs["B"]); L.new(mu.outputs["Result"], p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = rough
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3; bp.invert = True; L.new(br.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], p.inputs["Normal"])
+    return m

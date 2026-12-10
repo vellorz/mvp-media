@@ -43,6 +43,8 @@ def ph(name, loc, rz=0.0, s=1.0, top=None):
 RWD, RL, RH = 6.0, 6.0, 2.7          # room x -3..3, y -3..3
 # --- shell: scanned floor, painted plaster walls (warm cream / sage), plank ceiling, skirting + crown trims ---
 floor = DP.colour_pbr(E("FLOORTEX", "wood_floor_worn"), f3("FLOORC", ".16,.08,.035"), tile=1.6)
+if E("FLOORPAINT", "0") == "1":   # S135 painted planks (blind reader fooled on the print shop with them)
+    import rickfinish as _RF; floor = _RF.painted_planks(c1=f3("PLANKC1", ".16,.08,.035"), c2=f3("PLANKC2", ".12,.06,.025"))
 wallm = DP.colour_pbr("painted_plaster_wall", f3("WALLC", ".40,.30,.20"), tile=1.5, keep_hue=0.0, normal=0.6)
 ceil = DP.colour_pbr("white_planks_clean", f3("CEILC", ".55,.50,.42"), tile=1.0)
 if E("CEILTIN", "0") == "1":   # S124 blind reader: Rick #23 interiors have ornate pressed-tin ceiling tiles -> embossed square tiles with a rosette, painted metal

@@ -152,6 +152,7 @@ def post(kinds=None, body_of=None):
     import bpy, re
     body_of = body_of or {}
     O = bpy.data.objects; r8 = math.radians(8); rr = math.radians(-REST); done = []
+    seen = set()   # _SHW twins SHARE actions with their source objects: touch each action's fcurves once (motion thread 02:14Z)
     def kind_of(inst):
         for o in O:
             if not o.name.startswith(inst + '_') or o.type != 'MESH': continue
@@ -164,7 +165,10 @@ def post(kinds=None, body_of=None):
                         if mm: return mm.group(1)
         return None
     def shift(o, dz=0.0, x=None):
-        ad = o.animation_data; fcs = [c for c in (ad.action.fcurves if ad and ad.action else []) if c.data_path == 'location']
+        ad = o.animation_data; act = ad.action if ad and ad.action else None
+        if act is not None and act.name in seen: return
+        if act is not None: seen.add(act.name)
+        fcs = [c for c in (act.fcurves if act else []) if c.data_path == 'location']
         if dz:
             fz = next((c for c in fcs if c.array_index == 2), None)
             if fz:
@@ -186,8 +190,10 @@ def post(kinds=None, body_of=None):
             ap = O.get(f'{inst}_ap{sx}{tw}')
             if not ap: continue
             shift(ap, DROP * q / 1000.0, sx * SHX * W / 1000.0)
-            ad = ap.animation_data
-            for c in (ad.action.fcurves if ad and ad.action else []):
+            ad = ap.animation_data; act = ad.action if ad and ad.action else None
+            if act is not None and ('rot', act.name) in seen: continue
+            if act is not None: seen.add(('rot', act.name))
+            for c in (act.fcurves if act else []):
                 if c.data_path == 'rotation_euler' and c.array_index == 1:
                     for kp in c.keyframe_points:
                         if abs(abs(kp.co[1]) - r8) < 1e-4:

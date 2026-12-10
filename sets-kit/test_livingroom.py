@@ -172,6 +172,11 @@ if E("RUGART", "0") == "1":   # S133 blind readers x4: 'noisy photographic rug' 
     pr_.inputs["Roughness"].default_value = 0.95; pr_.inputs["Sheen Weight"].default_value = 0.4
     nz_ = Nr_.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 400; bm_ = Nr_.new("ShaderNodeBump"); bm_.inputs["Strength"].default_value = 0.08
     Lr_.new(nz_.outputs["Fac"], bm_.inputs["Height"]); Lr_.new(bm_.outputs["Normal"], pr_.inputs["Normal"])
+    if float(E("GRIME", "0")) > 0:   # S140 worn rug: darker trodden patches
+        wn_ = Nr_.new("ShaderNodeTexNoise"); wn_.inputs["Scale"].default_value = 2.5; wn_.inputs["Detail"].default_value = 4
+        wr_ = Nr_.new("ShaderNodeMapRange"); wr_.inputs["To Min"].default_value = 1.0 - float(E("GRIME")); wr_.inputs["To Max"].default_value = 1.05; Lr_.new(wn_.outputs["Fac"], wr_.inputs["Value"])
+        wm_ = Nr_.new("ShaderNodeMix"); wm_.data_type = "RGBA"; wm_.blend_type = "MULTIPLY"; wm_.inputs["Factor"].default_value = 1.0
+        Lr_.new(hs_.outputs["Color"], wm_.inputs["A"]); Lr_.new(wr_.outputs[0], wm_.inputs["B"]); Lr_.new(wm_.outputs["Result"], pr_.inputs["Base Color"])
 bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.4, -0.2, 0.006)); rg = bpy.context.object; rg.scale = (2.6, 1.9, 1); rg.data.materials.append(rug)
 # floor lamp (own-built: weighted base, pole, fabric shade, bulb + light)
 lp = DP.colour_pbr("metal_plate", (.05, .045, .04), tile=0.3)
@@ -254,6 +259,8 @@ if E("CASTLINK", "0") == "1" and "camfill" in bpy.data.objects:   # S100: the fi
         if o.name.startswith("ca") and o.type == "MESH": cc_.objects.link(o)
     bpy.data.objects["camfill"].light_linking.receiver_collection = cc_
     print("CASTLINK", [o.name for o in cc_.objects])
+if float(E("IHAZE", "0")) > 0 and sc.world is None: sc.world = bpy.data.worlds.new("rk_iw"); sc.world.use_nodes = True; sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.0
+if float(E("IHAZE", "0")) > 0: R.haze(start=float(E("IHAZES", "1.5")), depth=float(E("IHAZED", "6")), amount=float(E("IHAZE")), color=f3("IHAZEC", ".45,.32,.20"))   # S139 readers: "no atmospheric haze" in interiors
 sc.cycles.diffuse_bounces = int(E("DIFFB", "4"))   # S133 readers: "photoreal GI" -> fewer bounces = crisper key/shadow contrast
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "-0.6")))
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

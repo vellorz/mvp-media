@@ -195,7 +195,14 @@ def painted_planks(name="rk_paintplank", c1=(0.30, 0.15, 0.06), c2=(0.22, 0.10, 
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 3; L.new(ms.outputs[0], nz.inputs["Vector"])
     mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 0.85; mr.inputs["To Max"].default_value = 1.12; L.new(nz.outputs["Fac"], mr.inputs["Value"])
     mu = N.new("ShaderNodeMix"); mu.data_type = "RGBA"; mu.blend_type = "MULTIPLY"; mu.inputs["Factor"].default_value = 1.0
-    L.new(br.outputs["Color"], mu.inputs["A"]); L.new(mr.outputs[0], mu.inputs["B"]); L.new(mu.outputs["Result"], p.inputs["Base Color"])
+    L.new(br.outputs["Color"], mu.inputs["A"]); L.new(mr.outputs[0], mu.inputs["B"]); out = mu.outputs["Result"]
+    g = float(os.environ.get("GRIME", "0"))
+    if g > 0:   # S140 readers: 'floor lacks wear/grime, too tidy' -> soft dark wear patches + worn lighter traffic lanes
+        gn = N.new("ShaderNodeTexNoise"); gn.inputs["Scale"].default_value = 0.9; gn.inputs["Detail"].default_value = 5; gn.inputs["Roughness"].default_value = 0.65; L.new(tc.outputs["Object"], gn.inputs["Vector"])
+        gr = N.new("ShaderNodeMapRange"); gr.inputs["From Min"].default_value = 0.35; gr.inputs["From Max"].default_value = 0.75; gr.inputs["To Min"].default_value = 1.0 - g; gr.inputs["To Max"].default_value = 1.0 + 0.4 * g; L.new(gn.outputs["Fac"], gr.inputs["Value"])
+        gm = N.new("ShaderNodeMix"); gm.data_type = "RGBA"; gm.blend_type = "MULTIPLY"; gm.inputs["Factor"].default_value = 1.0
+        L.new(out, gm.inputs["A"]); L.new(gr.outputs[0], gm.inputs["B"]); out = gm.outputs["Result"]
+    L.new(out, p.inputs["Base Color"])
     p.inputs["Roughness"].default_value = rough
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3; bp.invert = True; L.new(br.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], p.inputs["Normal"])
     return m

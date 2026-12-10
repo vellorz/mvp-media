@@ -32,6 +32,12 @@
 "prio": 1
 },
 {
+"t": 14.733,
+"type": "whip",
+"prio": 2,
+"note": "camkick whip -> homework"
+},
+{
 "t": 15.067,
 "type": "face",
 "note": "S07 homework",
@@ -47,6 +53,12 @@
 "type": "face",
 "note": "S08 budge",
 "prio": 1
+},
+{
+"t": 16.9,
+"type": "whip",
+"prio": 2,
+"note": "camkick whip -> budge"
 },
 {
 "t": 17.8,
@@ -82,6 +94,12 @@
 "note": "join S11"
 },
 {
+"t": 24.7,
+"type": "whip",
+"prio": 2,
+"note": "camkick whip -> free"
+},
+{
 "t": 24.8,
 "type": "contact",
 "note": "S11 mail in box",
@@ -97,6 +115,12 @@
 "type": "swish",
 "note": "S12 page",
 "prio": 1
+},
+{
+"t": 26.8,
+"type": "whip",
+"prio": 2,
+"note": "camkick whip -> page"
 },
 {
 "t": 28.0,

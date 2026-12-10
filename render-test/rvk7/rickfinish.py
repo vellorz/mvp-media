@@ -76,8 +76,11 @@ def comp_finish(N, L, img):
     L.new(img, cb.inputs["Image"]); img = cb.outputs["Image"]
     vig = float(E("FINVIG", "0.28"))
     if vig > 0:
-        em = N.new("CompositorNodeEllipseMask"); em.width = 1.05; em.height = 1.05
-        bl = N.new("CompositorNodeBlur"); bl.filter_type = "FAST_GAUSS"; bl.use_relative = True; bl.factor_x = bl.factor_y = 0.35; bl.size_x = bl.size_y = 400
+        em = N.new("CompositorNodeEllipseMask"); r_ = bpy.context.scene.render   # S130: mask_width/height (node.width is the UI width! the old line made a tiny sharp centre ellipse)
+        em.mask_width = 0.95; em.mask_height = 0.95 * r_.resolution_y / max(1, r_.resolution_x)
+        z0 = N.new("CompositorNodeMath"); z0.operation = "MULTIPLY"; z0.inputs[1].default_value = 0.0   # Dec 10 S130: the mask needs an input
+        L.new(img, z0.inputs[0]); L.new(z0.outputs[0], em.inputs["Mask"])   # carrying the render size, else it is a tiny sharp ellipse at frame centre
+        bl = N.new("CompositorNodeBlur"); bl.filter_type = "FAST_GAUSS"; bl.use_relative = True; bl.factor_x = bl.factor_y = 30.0; bl.size_x = bl.size_y = 400   # factor is PERCENT (S130)
         L.new(em.outputs["Mask"], bl.inputs["Image"])
         mr = N.new("CompositorNodeMapRange"); mr.inputs["To Min"].default_value = 1.0 - vig; mr.inputs["To Max"].default_value = 1.0
         L.new(bl.outputs["Image"], mr.inputs["Value"])
@@ -152,3 +155,47 @@ def fire_barrel(loc, power=None):
     ld = bpy.data.lights.new("firelight", "POINT"); ld.energy = power; ld.color = (1.0, .55, .22); ld.shadow_soft_size = 0.25
     lo = bpy.data.objects.new("firelight", ld); lo.location = (x, y, z + 1.15); col.objects.link(lo)
     print("FIREBARREL", loc); return d
+
+def stylise_textures(k=0.5, skip=("rk_rugart", "char", "ca")):
+    """S134 readers: 'photographic, game-asset furniture/textures' -> pull every image-textured Base Color toward the
+    texture's own mean colour by k (keeps hue/value, drops high-frequency photo detail; Rick props read as simple colour
+    planes with mild texture). STYLISE=k turns it on (grade_rick hook)."""
+    import numpy as np
+    means = {}
+    for m in bpy.data.materials:
+        if not m.use_nodes or any(m.name.startswith(s) for s in skip) or m.get("rkstyl"): continue
+        N, L = m.node_tree.nodes, m.node_tree.links
+        for n in [n for n in N if n.type == "BSDF_PRINCIPLED"]:
+            inp = n.inputs["Base Color"]
+            if not inp.is_linked: continue
+            src = inp.links[0].from_socket; tex = src.node
+            if tex.type != "TEX_IMAGE" or tex.image is None: continue
+            im = tex.image
+            if im.name not in means:
+                try:
+                    px = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(px)
+                    means[im.name] = px.reshape(-1, 4)[::7, :3].mean(0)
+                except Exception: continue
+            mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs["Factor"].default_value = k
+            mx.inputs["B"].default_value = (*[float(c) for c in means[im.name]], 1.0)
+            L.new(src, mx.inputs["A"]); L.new(mx.outputs["Result"], inp); m["rkstyl"] = 1
+    return len(means)
+
+def painted_planks(name="rk_paintplank", c1=(0.30, 0.15, 0.06), c2=(0.22, 0.10, 0.04), seam=(0.05, 0.025, 0.012), plank=0.19, length=1.4, rough=0.55):
+    """S135 readers: 'photoreal (scanned) wood floor' -> Rick-style painted planks: flat two-tone boards, crisp dark seams,
+    soft long grain streaks, low gloss. Object coords (apply scale first). Returns the material."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; p = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); L.new(tc.outputs["Object"], mp.inputs[0])
+    mp.inputs["Rotation"].default_value = (0, 0, 1.5708)
+    br = N.new("ShaderNodeTexBrick"); br.offset = 0.5; br.squash = 1.0
+    br.inputs["Color1"].default_value = (*c1, 1); br.inputs["Color2"].default_value = (*c2, 1); br.inputs["Mortar"].default_value = (*seam, 1)
+    br.inputs["Scale"].default_value = 1.0; br.inputs["Mortar Size"].default_value = 0.006; br.inputs["Brick Width"].default_value = length; br.inputs["Row Height"].default_value = plank
+    br.inputs["Bias"].default_value = 0.0; L.new(mp.outputs[0], br.inputs["Vector"])
+    ms = N.new("ShaderNodeMapping"); ms.inputs["Scale"].default_value = (0.15, 6.0, 1.0); L.new(mp.outputs[0], ms.inputs[0])
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 3; L.new(ms.outputs[0], nz.inputs["Vector"])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 0.85; mr.inputs["To Max"].default_value = 1.12; L.new(nz.outputs["Fac"], mr.inputs["Value"])
+    mu = N.new("ShaderNodeMix"); mu.data_type = "RGBA"; mu.blend_type = "MULTIPLY"; mu.inputs["Factor"].default_value = 1.0
+    L.new(br.outputs["Color"], mu.inputs["A"]); L.new(mr.outputs[0], mu.inputs["B"]); L.new(mu.outputs["Result"], p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = rough
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3; bp.invert = True; L.new(br.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], p.inputs["Normal"])
+    return m

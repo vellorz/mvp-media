@@ -25,7 +25,7 @@ def rot(p):   # screen-plane rotation about the pivot (image y grows down; + LEA
     dx, dy = p[0] - piv[0], p[1] - piv[1]
     return (piv[0] + dx * math.cos(th) - dy * math.sin(th), piv[1] + dx * math.sin(th) + dy * math.cos(th))
 out = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
-if mode == 'kneel':      # Rick #10: thighs toward the lens (near-vertical, short), knees on the ground, shins splay out along it
+if mode == 'kneel':      # SUPERSEDED (owner Dec 10: Rick #10 is a GROUND SIT, legs out on the terrain) -> tests/groundsit.py. Rick #10: thighs toward the lens (near-vertical, short), knees on the ground, shins splay out along it
     drop = 0.62 * L * MPP; fl = bot - 0.62 * L               # floor row in the card after the drop
     for i, h in enumerate(hips):
         s = -1 if i == 0 else 1; k = (h[0] + s * 0.05 * L, fl); f = (k[0] + s * 0.15 * L, fl - 0.02 * L)

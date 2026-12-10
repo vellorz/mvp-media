@@ -87,6 +87,8 @@ for spec in KICKS.split(','):
     if len(p) >= 2: kick[p[0]] = int(p[1])
 report = []
 npush = 0
+nray = 0
+RAY = os.environ.get('RAY', '1') != '0'
 if os.environ.get('CAMRICK', '1') != '0':
     for si, (S, (a, b)) in enumerate(sorted(shots.items(), key=lambda x: x[1][0])):
         cam = O.get('cam_' + S); tgt = O.get('tgt_' + S)
@@ -107,6 +109,28 @@ if os.environ.get('CAMRICK', '1') != '0':
         pullable = DOPULL and dist[-1] < 0.92 * dist[0] and sum(was[-1]) >= 1 and npush % 2 == 1   # every 2nd dolly-in shot (Rick pull:push ~ 1:2.5)
         if dist[-1] < 0.92 * dist[0]: npush += 1
         segs = plan(n, si)
+        ax0 = (T[0] - C[0]); ax0.z = 0; ax0 = ax0.normalized() if ax0.length > 1e-6 else Vector((0, 1, 0))
+        latm = sum(abs(((C[f + 1] - C[f]) - ax0 * (C[f + 1] - C[f]).dot(ax0)).length) for f in range(n - 1))
+        alm = sum(abs((C[f + 1] - C[f]).dot(ax0)) for f in range(n - 1))
+        tlat = sum(((T[f + 1] - T[f]) - ax0 * (T[f + 1] - T[f]).dot(ax0)).length for f in range(n - 1))
+        panny = RAY and (latm + tlat) > 1.5 * alm and (latm + tlat) > 0.15
+        print("CAMRICK_LAT", S, round(latm, 2), round(tlat, 2), round(alm, 2), panny)
+        def buildray(kind, chain=1.0):
+            g0 = timemap(n, segs); g = [f + chain * (g0[f] - f) for f in range(n)]
+            E, TE = C[-1], T[-1]; u = (E - TE).normalized(); de = (E - TE).length
+            if kind == 'pull':   # start close on the head nearest the end framing's centre, ease back to the end framing (reveal)
+                sc.frame_set(a + n - 1); cam.location = E; tgt.location = TE; bpy.context.view_layer.update()
+                cand = [(abs(w2c(sc, cam, H[-1][k]).x - 0.5), k) for k in range(len(heads)) if was[-1][k]]
+                k = min(cand)[1] if cand else 0
+                NC, NT = [], []
+                for f in range(n):   # pull lands on the BASE path pose by 70 % of the shot, then the base path runs on
+                    w = ease(min(1.0, f / (0.7 * (n - 1))), 'snap'); s0 = C[f] + (H[f][k] - C[f]) * 0.5
+                    NC.append(s0.lerp(C[f], w)); NT.append(H[f][k].lerp(T[f], w))
+                return NC, NT
+            S0 = TE + u * de * 1.35
+            NC = [S0.lerp(E, ease(g[f] / (n - 1), 'build')) for f in range(n)]
+            NT = [T[-1].lerp(T[f], 0.5) for f in range(n)]   # aim drifts half as far laterally (fewer pans)
+            return NC, NT
         def build(lat, tilt, pull, chain=1.0):
             g0 = timemap(n, segs); g = [f + chain * (g0[f] - f) for f in range(n)]
             NC, NT = [], []
@@ -145,9 +169,13 @@ if os.environ.get('CAMRICK', '1') != '0':
                  ('chain+tilt/2', 1.0, tilt0 / 2, False, 1.0), ('halfchain+lat+tilt', LAT, tilt0, False, 0.5), ('halfchain+tilt', 1.0, tilt0, False, 0.5),
                  ('tilt', 1.0, tilt0, False, 0.0), ('tilt/2', 1.0, tilt0 / 2, False, 0.0), ('chain', 1.0, 0, False, 1.0), ('halfchain', 1.0, 0, False, 0.5)]
         done = None
+        if panny:
+            order = ['pull', 'push'] if nray % 2 == 0 else ['push', 'pull']; nray += 1
+            tries = [('ray-' + k + c, 1.0, 0, k == 'pull', ch) for k in order for c, ch in (('', 1.0), ('/half', 0.5))] + tries
         for name, lat, tilt, pull, ch in tries:
-            if pull and not pullable: continue
-            NC, NT = build(lat, tilt, pull, ch)
+            if pull and not pullable and not name.startswith('ray'): continue
+            if name.startswith('ray'): NC, NT = buildray(name[4:8].strip('/'), ch)
+            else: NC, NT = build(lat, tilt, pull, ch)
             nb = check(NC, NT, pull) - base; print('CAMRICK_TRY', S, name, 'new faults', sorted(nb)[:4])
             if not nb: done = (name, NC, NT); break
         if not done: print('CAMRICK', S, 'unchanged (guards)'); continue

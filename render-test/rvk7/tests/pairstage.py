@@ -41,6 +41,24 @@ for tw in ('', '_SHW'):
         for k in fc.keyframe_points: k.co[1] += dv; k.handle_left[1] += dv; k.handle_right[1] += dv
     for i in (0, 1):
         if not any(fc.array_index == i for fc in fcs): r.location[i] += delta[i]
+# CAMFIT (opt-in, CAMFIT=1; dollies the WHOLE shot incl. later pushes and does not re-centre, so S06 lost the speaker at f320 and
+# crashed into him at f340: medium two-shot framing belongs in the camera plan, not a post-pass): Rick's two-shots are medium shots, speaker head ~.27 of the frame width (#22 t10 .30, t12 .30); dolly the
+# shot camera along its view axis (shifting its location keys) so the speaker's head hits HEADW of the width.
+import math
+HEADW = E('HEADW', .27); cur = None
+if os.environ.get('CAMFIT', '0') == '1':
+    rx, ry = sc.render.resolution_x, sc.render.resolution_y
+    vert = cam.data.sensor_fit == 'VERTICAL' or (cam.data.sensor_fit == 'AUTO' and ry > rx)   # portrait AUTO fits the height
+    ang = 2 * math.atan(math.tan(cam.data.angle / 2) * rx / ry) if vert else cam.data.angle
+    cur = HW / (2 * d * math.tan(ang / 2))
+    if cur < HEADW:
+        fwd = (cam.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized(); mv = fwd * (d - d * cur / HEADW)
+        ad = cam.animation_data; fcs = [fc for fc in (ad.action.fcurves if ad and ad.action else []) if fc.data_path == 'location']
+        for fc in fcs:
+            for k in fc.keyframe_points: k.co[1] += mv[fc.array_index]; k.handle_left[1] += mv[fc.array_index]; k.handle_right[1] += mv[fc.array_index]
+        for i in range(3):
+            if not any(fc.array_index == i for fc in fcs): cam.location[i] += mv[i]
+print('CAMFIT head %.3f W -> %.2f' % (cur or 0, HEADW))
 print('PAIRSTAGE', SHOT, SP, LI, 'delta %.2f %.2f' % (delta.x, delta.y), 'side', side, 'speaker dist %.2f' % d,
       'ray hit' if hit[0] else 'clear')
 bpy.ops.wm.save_as_mainfile(filepath=OUT)

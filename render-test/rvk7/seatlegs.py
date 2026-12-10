@@ -4,12 +4,14 @@
 # sofa front. This pass (after sitfix) cuts the legs off each S12 sit card (rows below its hem -> transparent, per-character material
 # copy) and adds two flat-ink curve tubes parented to the sit card, shown only while the sit card shows (hide_render keys copied).
 #   blender -b X.blend -P seatlegs.py -- OUT.blend    env SEATLEGS=0 off, CHARS (S12_grandma,S12_mum,S12_dad), HIPX .06, HIPUP .03,
-#   THIGH .26, KNEEX .07, FEETIN .06, FOOT .07, LEGR .012, FLOORZ (auto: sofa mesh min z)
+#   THIGH .12, KNEEX -.015, FEETIN -.02, YAW 0, FOOT .07, LEGR .009 (~.05 HW, Rick #02), FLOORZ (auto: sofa mesh min z)
+# v1 (Dec 10): Rick #02 = near-frontal camera, thin shins straight down from the seat front, knees together. A 35 deg sideways
+# yaw read as legs swinging off the sofa; sit2's knees-bowed-out was a misread.
 import bpy, sys, os, numpy as np
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = lambda k, d: float(os.environ.get(k, d))
-HIPX = E('HIPX', .06); HIPUP = E('HIPUP', .03); THIGH = E('THIGH', .26); FOOT = E('FOOT', .07); LEGR = E('LEGR', .012)
+HIPX = E('HIPX', .04); HIPUP = E('HIPUP', .03); THIGH = E('THIGH', .12); FOOT = E('FOOT', .07); LEGR = E('LEGR', .009)
 def hem_row(px, w_, h_):
     a = px.reshape(h_, w_, 4)[::-1, :, 3] > 0.16; w = a.sum(1); top = int(np.argmax(w > 0)); mx = w.max()
     return next(r for r in range(top + int(0.2 * (h_ - top)), h_) if w[r] < 0.4 * mx)
@@ -49,12 +51,12 @@ if os.environ.get('SEATLEGS', '1') != '0':
         # legs aim 3/4 to one side (Rick #24/#13: a seated body's legs read from a low camera only when they angle across the frame)
         from mathutils import Matrix
         import math
-        yaw = E('YAW', 35) * (1 if (ctr - cam).dot(side) > 0 else -1)
+        yaw = E('YAW', 0) * (1 if (ctr - cam).dot(side) > 0 else -1)
         lf = (Matrix.Rotation(math.radians(yaw), 3, 'Z') @ fwd).normalized(); ls = Vector((0, 0, 1)).cross(lf).normalized()
         for s in (-1, 1):
             hip = Vector((ctr.x, ctr.y, hz + HIPUP)) + side * (s * HIPX) + fwd * 0.004
-            knee = hip + lf * THIGH + ls * (s * E('KNEEX', .07)); knee.z = hz + 0.01   # knees bow OUT (Rick #02)
-            foot = knee + lf * 0.03 - ls * (s * E('FEETIN', .06)); foot.z = FLOOR + LEGR   # shins converge, feet together
+            knee = hip + lf * THIGH + ls * (s * E('KNEEX', -.015)); knee.z = hz + 0.01   # knees together (Rick #02)
+            foot = knee + lf * 0.03 - ls * (s * E('FEETIN', -.02)); foot.z = FLOOR + LEGR   # feet slightly apart
             toe = foot + lf * FOOT + ls * (s * 0.01)
             cu = bpy.data.curves.new(f'{ch}_seatleg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True
             sp = cu.splines.new('POLY'); pts = [hip, knee, foot, toe]; sp.points.add(len(pts) - 1)

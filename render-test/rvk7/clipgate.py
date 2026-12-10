@@ -122,7 +122,8 @@ def fail(kind, S, f, who, val, msg=''):
 
 SET = set_meshes()
 static = [o for o in SET if not animated(o)]
-moving = [o for o in SET if animated(o) and max(o.dimensions) < 1.2]
+MECH = re.compile(E('MECH', r'platen|lever|clock|hourhand|minutehand|pendulum|door|wheel|gear|crank'), re.I)   # mechanism parts move by themselves
+moving = [o for o in SET if animated(o) and max(o.dimensions) < 1.2 and not MECH.search(o.name)]
 BVH = bvh_of(static)
 props = [o for o in static if o.name.startswith('N_') and 0.01 < max(o.dimensions) < 0.8]
 

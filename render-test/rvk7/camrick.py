@@ -1,3 +1,9 @@
+# camrick pilot wrapper (Reykjavik thread): SHOTS defaults from the blend name (day/interior/night) so the planner budgets only that blend's shots
+import os as _os, bpy as _bpy
+_n = _os.path.basename(_bpy.data.filepath)
+_d = {'day': 'S04,S06,S07,S08,S11', 'interior': 'S09,S10', 'night': 'S12'}
+for _k, _v in _d.items():
+    if _k in _n and not _os.environ.get('SHOTS'): _os.environ['SHOTS'] = _v
 # camrick (thread "Copy Rick's camera movement", Dec 10 2026): reshape every shot camera toward Rick's MEASURED camera grammar
 # (research/rick-style-spec/new-analysis-14-gap-audit/camera/CAM2_TWO_MEASURER.md; two measurers, 24 Rick videos vs pilot v2/v4):
 #  1 CHAIN   one long move per shot -> a chain of ~0.5-1 s eased moves with a short true HOLD (~14 f) in about 1 gap in 3
@@ -17,7 +23,7 @@ import bpy, sys, os, math, json
 from bpy_extras.object_utils import world_to_camera_view as w2c
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
-LAT = float(os.environ.get('LAT', '0.5')); TLAT = float(os.environ.get('TLAT', '0.6')); TILT_H = float(os.environ.get('TILT_H', '0.08')); DOPULL = os.environ.get('PULL', '1') != '0'
+LAT = float(os.environ.get('LAT', '0.3')); TLAT = float(os.environ.get('TLAT', '0.4')); TILT_H = float(os.environ.get('TILT_H', '0.08')); DOPULL = os.environ.get('PULL', '1') != '0'
 KICKS = os.environ.get('KICKS', 'S07:452,S08:517,S11:746,S12:814')
 MOVES = [18, 24, 14, 30, 20, 16, 26, 12, 22]           # Rick move lengths (p10 8, p50 17-20, p90 41-46)
 SHAPES = ['snap', 'inout', 'build']

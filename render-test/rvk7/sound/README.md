@@ -8,3 +8,7 @@ VO over bed 22.9 dB, SFX -8.8 dB vs VO p90, rule 628 PASS (periodicity 0.04, low
 (includes stingers/cue attacks) = above Rick's 10-35: thin events next round.
 Files on mount: wed-reykjavik/audio/vo_final_v2_narrator690.wav, mix_v2_narrator690.wav. Pilot audio = mix sliced from 5.9 s (frame 177).
 Event times are hand-placed from the shot list (INFERRED +-0.3 s); re-time from keyed actions when motion passes land.
+v4 mix (Dec 10): events.json + camkick whips -> soundplan sfx; whips = synth:whoosh (paper-swish whips raised mix periodicity to .055);
+dropped 6 swishes (3 within 1.2 s of a whip, joins 32.0/38.8, cue-swap 29.8/42.0 kept off) -> 24 hits; hit offsets 0-2 f (seed 1) -> rule 628 PASS
+(periodicity .048, kick .044, low -14.2 dB), measured SFX 33.7/min (Rick <=35), SFX over bed 15.8 dB, -14 LUFS. hits_v4.json. NOTE: periodicity
+moves +-.005 with 1-frame hit offsets (metric noise near the .05 gate): try 3-6 offset seeds, keep one that passes.

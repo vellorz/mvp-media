@@ -65,6 +65,7 @@ for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\insertfix.py -- %%f >> %LOG% 2>&
 "%B%" -b %I% -P %S%\pressinsert.py -- %I% >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\hatsleak.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\camkick.py -- %%f >> %LOG% 2>&1
+for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\camrick.py -- %%f >> %LOG% 2>&1
 "%B%" -b %N% -P %S%\listenpass.py -- %N% >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\eyeline.py -- apply %%f %S%\look >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\walkbob.py -- %%f >> %LOG% 2>&1

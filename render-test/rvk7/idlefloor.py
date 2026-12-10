@@ -55,6 +55,17 @@ def owned(hp):   # faces thread headpass.py (ygfz4h b9642cde) owns _hp and tags 
 def hcircle(o, amp, hz, ph, f1, f2):   # idle hand: tiny circle in the card plane (x sine + z cosine) = constant speed, never a dead stop
     sine(o, 'location', 0, amp, hz, ph, f1, f2); sine(o, 'location', 2, amp, hz, ph + math.pi / 2, f1, f2)
 
+PROPS = [o for o in O if o.type == 'MESH' and not re.match(r'S\d\d_', o.name) and o.animation_data and o.animation_data.action and
+         any(fc.data_path == 'location' for fc in o.animation_data.action.fcurves)]
+def holds(h, f1, f2):   # a hand near an animated prop (nearest bbox point in the prop's frame < 10 cm) at 3 frames = it is carrying it
+    for f in (f1, (f1 + f2) // 2, f2):
+        sc.frame_set(f); p = h.matrix_world.translation
+        for o in PROPS:
+            lo = o.matrix_world.inverted() @ p; bb = o.bound_box
+            q = Vector([min(max(lo[i], min(v[i] for v in bb)), max(v[i] for v in bb)) for i in range(3)])
+            if (o.matrix_world @ q - p).length < .10: return True
+    return False
+
 def ppm(cam, p):   # screen px (at 1080 width) per metre at world point p, along the camera's right axis
     r = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
     return ((w2c(sc, cam, p + r * 0.1).to_2d() - w2c(sc, cam, p).to_2d()) * W).length / 0.1
@@ -84,12 +95,14 @@ if os.environ.get('IDLEFLOOR', '1') != '0':
                 sine(lean, 'rotation_euler', 1, th, hz, ph, f1, f2)
                 if not owned(hp): headdrift(n, hp, f1, f2, h)
                 side = '-1' if h & 1 else '1'
-                if O.get(n + '_h3' + side): hcircle(O[n + '_h3' + side], amp_h, hz * 1.3, ph + 1.0, f1, f2)
+                sides = [x for x in (side, '1' if side == '-1' else '-1') if O.get(n + '_h3' + x) and not holds(O[n + '_h3' + x], f1, f2)]
+                sc.frame_set((f1 + f2) // 2)
+                if sides: hcircle(O[n + '_h3' + sides[0]], amp_h, hz * 1.3, ph + 1.0, f1, f2)   # never the hand that carries a prop (S10 page)
                 mode = 'stand %.1f deg' % math.degrees(th)
             else:
                 if not owned(hp): headdrift(n, hp, f1, f2, h)
                 for side in ('-1', '1'):
-                    if O.get(n + '_h3' + side): hcircle(O[n + '_h3' + side], min(amp_h, 0.015), hz * 1.3, ph + 1.0, f1, f2)
+                    if O.get(n + '_h3' + side) and not holds(O[n + '_h3' + side], f1, f2): hcircle(O[n + '_h3' + side], min(amp_h, 0.015), hz * 1.3, ph + 1.0, f1, f2)
                 mode = 'seated'
             print('IDLEFLOOR', n, mode, '%.2f Hz' % hz, 'head %.1f cm' % (amp_m * 100), '%d px/m' % k)
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('IDLEFLOOR_OK', OUT)

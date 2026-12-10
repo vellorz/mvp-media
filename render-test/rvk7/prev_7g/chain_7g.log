@@ -1,0 +1,2852 @@
+Wed 12/09/2026 17:21:38.93 CHAIN_START rvk7g 
+power.limit [W]
+170.00 W
+Wed 12/09/2026 17:21:40.09 D_FREE_GB 367 
+From https://github.com/vellorz/mvp-media
+ * branch              claude/project-thread-ygfz4h -> FETCH_HEAD
+RVK7FACES FACEDIR swapped 266
+RVK7FACES BODYDIR swapped 342
+RVK7FACES drop old hat S01_w1 sailor
+RVK7FACES drop old hat S04_customs gent
+RVK7FACES drop old hat S04_harbourman sailor
+RVK7FACES drop old hat S04_sailor sailor
+RVK7FACES drop old hat S07_sailor sailor
+RVK7FACES drop old hat S09_printer organbuilder
+RVK7FACES drop old hat S10_printer organbuilder
+RVK7FACES drop old hat S11_postman postman
+RVK7FACES drop old hat S20_customs gent
+RVK7FACES drop old hat S20_sailor sailor
+RVK7FACES drop old hat S21_customs gent
+RVK7FACES drop old hat S23_printer organbuilder
+RVK7FACES drop old hat S25_w4 sailor
+RVK7FACES drop old hat S26_postman postman
+RVK7FACES body16 shoulders S01_w0 fishwife 0.626
+RVK7FACES body16 shoulders S04_fishwife fishwife 0.626
+RVK7FACES body16 shoulders S06_fishwife fishwife 0.626
+RVK7FACES body16 shoulders S08_w1 fishwife 0.626
+RVK7FACES body16 shoulders S09_printer organbuilder 0.698
+RVK7FACES body16 shoulders S10_printer organbuilder 0.698
+RVK7FACES body16 shoulders S11_grandma grandma 0.698
+RVK7FACES body16 shoulders S11_postman postman 1.598
+RVK7FACES body16 shoulders S12_grandma grandma 0.698
+RVK7FACES body16 shoulders S15_grandma grandma 0.698
+RVK7FACES body16 shoulders S23_printer organbuilder 0.698
+RVK7FACES body16 shoulders S25_w3 fishwife 0.626
+RVK7FACES body16 shoulders S26_fishwife fishwife 0.626
+RVK7FACES body16 shoulders S26_grandma grandma 0.698
+RVK7FACES body16 shoulders S26_postman postman 1.598
+HAT3D_RICK S01_w1 sailor bandana parts 4
+HAT3D_RICK S04_customs gent customs70 parts 6
+HAT3D_RICK S04_harbourman sailor bandana parts 4
+HAT3D_RICK S04_sailor sailor bandana parts 4
+HAT3D_RICK S04_w0 guestM tophat parts 3
+HAT3D_RICK S07_fisherman choirman oldrail parts 1
+HAT3D_RICK S07_sailor sailor bandana parts 4
+HAT3D_RICK S08_w0 choirman oldrail parts 1
+HAT3D_RICK S09_printer organbuilder railman parts 3
+HAT3D_RICK S10_printer organbuilder railman parts 3
+HAT3D_RICK S11_boy boyF capboy parts 5
+HAT3D_RICK S11_postman postman police parts 3
+HAT3D_RICK S12_dad guestM tophat parts 3
+HAT3D_RICK S17_boy boyF capboy parts 5
+HAT3D_RICK S17_fisherman choirman oldrail parts 1
+HAT3D_RICK S20_customs gent customs70 parts 6
+HAT3D_RICK S20_sailor sailor bandana parts 4
+HAT3D_RICK S21_customs gent customs70 parts 6
+HAT3D_RICK S23_printer organbuilder railman parts 3
+HAT3D_RICK S25_w1 guestM tophat parts 3
+HAT3D_RICK S25_w4 sailor bandana parts 4
+HAT3D_RICK S26_postman postman police parts 3
+HAT3D_RICK S27_fisherman choirman oldrail parts 1
+HAT3D_RICK_OK 23
+RVK7FACES_OK old hats dropped 14 new 23
+Info: Saved "rvk7f_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7_day.blend"
+
+Blender quit
+RVK7FACES FACEDIR swapped 266
+RVK7FACES BODYDIR swapped 342
+RVK7FACES drop old hat S01_w1 sailor
+RVK7FACES drop old hat S04_customs gent
+RVK7FACES drop old hat S04_harbourman sailor
+RVK7FACES drop old hat S04_sailor sailor
+RVK7FACES drop old hat S07_sailor sailor
+RVK7FACES drop old hat S09_printer organbuilder
+RVK7FACES drop old hat S10_printer organbuilder
+RVK7FACES drop old hat S11_postman postman
+RVK7FACES drop old hat S20_customs gent
+RVK7FACES drop old hat S20_sailor sailor
+RVK7FACES drop old hat S21_customs gent
+RVK7FACES drop old hat S23_printer organbuilder
+RVK7FACES drop old hat S25_w4 sailor
+RVK7FACES drop old hat S26_postman postman
+RVK7FACES body16 shoulders S01_w0 fishwife 0.626
+RVK7FACES body16 shoulders S04_fishwife fishwife 0.626
+RVK7FACES body16 shoulders S06_fishwife fishwife 0.626
+RVK7FACES body16 shoulders S08_w1 fishwife 0.626
+RVK7FACES body16 shoulders S09_printer organbuilder 0.698
+RVK7FACES body16 shoulders S10_printer organbuilder 0.698
+RVK7FACES body16 shoulders S11_grandma grandma 0.698
+RVK7FACES body16 shoulders S11_postman postman 1.598
+RVK7FACES body16 shoulders S12_grandma grandma 0.698
+RVK7FACES body16 shoulders S15_grandma grandma 0.698
+RVK7FACES body16 shoulders S23_printer organbuilder 0.698
+RVK7FACES body16 shoulders S25_w3 fishwife 0.626
+RVK7FACES body16 shoulders S26_fishwife fishwife 0.626
+RVK7FACES body16 shoulders S26_grandma grandma 0.698
+RVK7FACES body16 shoulders S26_postman postman 1.598
+HAT3D_RICK S01_w1 sailor bandana parts 4
+HAT3D_RICK S04_customs gent customs70 parts 6
+HAT3D_RICK S04_harbourman sailor bandana parts 4
+HAT3D_RICK S04_sailor sailor bandana parts 4
+HAT3D_RICK S04_w0 guestM tophat parts 3
+HAT3D_RICK S07_fisherman choirman oldrail parts 1
+HAT3D_RICK S07_sailor sailor bandana parts 4
+HAT3D_RICK S08_w0 choirman oldrail parts 1
+HAT3D_RICK S09_printer organbuilder railman parts 3
+HAT3D_RICK S10_printer organbuilder railman parts 3
+HAT3D_RICK S11_boy boyF capboy parts 5
+HAT3D_RICK S11_postman postman police parts 3
+HAT3D_RICK S12_dad guestM tophat parts 3
+HAT3D_RICK S17_boy boyF capboy parts 5
+HAT3D_RICK S17_fisherman choirman oldrail parts 1
+HAT3D_RICK S20_customs gent customs70 parts 6
+HAT3D_RICK S20_sailor sailor bandana parts 4
+HAT3D_RICK S21_customs gent customs70 parts 6
+HAT3D_RICK S23_printer organbuilder railman parts 3
+HAT3D_RICK S25_w1 guestM tophat parts 3
+HAT3D_RICK S25_w4 sailor bandana parts 4
+HAT3D_RICK S26_postman postman police parts 3
+HAT3D_RICK S27_fisherman choirman oldrail parts 1
+HAT3D_RICK_OK 23
+RVK7FACES_OK old hats dropped 14 new 23
+Info: Saved "rvk7f_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7_interior.blend"
+
+Blender quit
+RVK7FACES FACEDIR swapped 266
+RVK7FACES BODYDIR swapped 342
+RVK7FACES drop old hat S01_w1 sailor
+RVK7FACES drop old hat S04_customs gent
+RVK7FACES drop old hat S04_harbourman sailor
+RVK7FACES drop old hat S04_sailor sailor
+RVK7FACES drop old hat S07_sailor sailor
+RVK7FACES drop old hat S09_printer organbuilder
+RVK7FACES drop old hat S10_printer organbuilder
+RVK7FACES drop old hat S11_postman postman
+RVK7FACES drop old hat S20_customs gent
+RVK7FACES drop old hat S20_sailor sailor
+RVK7FACES drop old hat S21_customs gent
+RVK7FACES drop old hat S23_printer organbuilder
+RVK7FACES drop old hat S25_w4 sailor
+RVK7FACES drop old hat S26_postman postman
+RVK7FACES body16 shoulders S01_w0 fishwife 0.626
+RVK7FACES body16 shoulders S04_fishwife fishwife 0.626
+RVK7FACES body16 shoulders S06_fishwife fishwife 0.626
+RVK7FACES body16 shoulders S08_w1 fishwife 0.626
+RVK7FACES body16 shoulders S09_printer organbuilder 0.698
+RVK7FACES body16 shoulders S10_printer organbuilder 0.698
+RVK7FACES body16 shoulders S11_grandma grandma 0.698
+RVK7FACES body16 shoulders S11_postman postman 1.598
+RVK7FACES body16 shoulders S12_grandma grandma 0.698
+RVK7FACES body16 shoulders S15_grandma grandma 0.698
+RVK7FACES body16 shoulders S23_printer organbuilder 0.698
+RVK7FACES body16 shoulders S25_w3 fishwife 0.626
+RVK7FACES body16 shoulders S26_fishwife fishwife 0.626
+RVK7FACES body16 shoulders S26_grandma grandma 0.698
+RVK7FACES body16 shoulders S26_postman postman 1.598
+HAT3D_RICK S01_w1 sailor bandana parts 4
+HAT3D_RICK S04_customs gent customs70 parts 6
+HAT3D_RICK S04_harbourman sailor bandana parts 4
+HAT3D_RICK S04_sailor sailor bandana parts 4
+HAT3D_RICK S04_w0 guestM tophat parts 3
+HAT3D_RICK S07_fisherman choirman oldrail parts 1
+HAT3D_RICK S07_sailor sailor bandana parts 4
+HAT3D_RICK S08_w0 choirman oldrail parts 1
+HAT3D_RICK S09_printer organbuilder railman parts 3
+HAT3D_RICK S10_printer organbuilder railman parts 3
+HAT3D_RICK S11_boy boyF capboy parts 5
+HAT3D_RICK S11_postman postman police parts 3
+HAT3D_RICK S12_dad guestM tophat parts 3
+HAT3D_RICK S17_boy boyF capboy parts 5
+HAT3D_RICK S17_fisherman choirman oldrail parts 1
+HAT3D_RICK S20_customs gent customs70 parts 6
+HAT3D_RICK S20_sailor sailor bandana parts 4
+HAT3D_RICK S21_customs gent customs70 parts 6
+HAT3D_RICK S23_printer organbuilder railman parts 3
+HAT3D_RICK S25_w1 guestM tophat parts 3
+HAT3D_RICK S25_w4 sailor bandana parts 4
+HAT3D_RICK S26_postman postman police parts 3
+HAT3D_RICK S27_fisherman choirman oldrail parts 1
+HAT3D_RICK_OK 23
+RVK7FACES_OK old hats dropped 14 new 23
+Info: Saved "rvk7f_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7_night.blend"
+
+Blender quit
+
+---------- D:\AI\MVP-RENDER\RVK7\CHAIN_7G.LOG: 3
+SITFIX sit2 card guestM (800, 1050)
+SITFIX sit2 card grandma (800, 1050)
+SITFIX sit2 card womanS (800, 1050)
+SITFIX sofa front y 1.718 seat top z 0.496 -> card y 1.698
+SITFIX S12_dad frame 790 hem z 0.416 -> 0.476 (dz +0.060), y +0.300
+SITFIX S12_grandma frame 787 hem z 0.416 -> 0.476 (dz +0.060), y +0.300
+SITFIX S12_mum frame 785 hem z 0.416 -> 0.476 (dz +0.060), y +0.300
+Info: Saved "rvk7f_night_sit.blend"
+SITFIX_OK D:\AI\MVP-render\rvk7\rvk7f_night_sit.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7f_night.blend"
+
+Blender quit
+EYELINE S02 S02_bookseller -> S02_kid L (6, 75) lead
+EYELINE S02 S02_girl -> S02_bookseller R (6, 122) 
+EYELINE S02 S02_kid -> S02_bookseller R (6, 122) 
+EYELINE S03 S03_shopkeeper -> S03_bookseller L (128, 177) 
+EYELINE S03 S03_bookseller -> S03_shopkeeper R (128, 157) lead
+EYELINE S04 single/none on screen, lens kept ['S04_customs']
+EYELINE S06 S06_bookseller -> S06_fishwife R (310, 340) lead
+EYELINE S06 S06_fishwife -> S06_bookseller L (310, 360) 
+EYELINE S07 single/none on screen, lens kept ['S07_fisherman']
+EYELINE S08 single/none on screen, lens kept ['S08_bookseller']
+EYELINE S09 single/none on screen, lens kept ['S09_printer']
+EYELINE S10 single/none on screen, lens kept ['S10_printer']
+EYELINE S11 S11_postman -> S11_grandma R (696, 741) lead
+EYELINE S11 S11_grandma -> S11_postman L (696, 771) 
+EYELINE S11 S11_boy -> S11_postman L (696, 771) 
+EYELINE S12 S12_grandma -> S12_dad R (777, 846) lead
+EYELINE S12 S12_dad -> S12_grandma L (777, 893) 
+EYELINE S15 S15_girl -> S15_kid R (899, 1009) 
+EYELINE S15 S15_kid -> S15_girl L (899, 965) lead
+EYELINE S15 S15_teen -> S15_kid R (899, 1009) 
+EYELINE S16 single/none on screen, lens kept ['S16_bookseller']
+EYELINE S17 S17_c2 -> S17_boy R (1073, 1163) 
+EYELINE S17 S17_boy -> S17_c2 L (1073, 1127) lead
+EYELINE S17 S17_girl -> S17_boy L (1073, 1163) 
+EYELINE S17 S17_fisherman -> S17_boy L (1073, 1163) 
+EYELINE S19 single/none on screen, lens kept ['S19_bookseller']
+EYELINE S20 S20_customs -> S20_sailor R (1267, 1310) lead
+EYELINE S20 S20_sailor -> S20_customs L (1267, 1340) 
+EYELINE S21 single/none on screen, lens kept ['S21_customs']
+EYELINE S23 S23_printer -> S23_apprentice R (1454, 1485) lead
+EYELINE S23 S23_apprentice -> S23_printer L (1454, 1507) 
+EYELINE S24 single/none on screen, lens kept ['S24_kid']
+EYELINE S25 single/none on screen, lens kept ['S25_teen']
+EYELINE S26 S26_girl -> S26_grandma L (1606, 1642) lead
+EYELINE S26 S26_kid -> S26_girl L (1606, 1666) 
+EYELINE S26 S26_grandma -> S26_girl R (1606, 1666) 
+EYELINE S27 single/none on screen, lens kept ['S27_fisherman']
+EYELINE applied 26 drawings, skipped (no variant) 147
+Info: Saved "rvk7g_day.blend"
+EYELINE_OK D:\AI\MVP-render\rvk7\rvk7g_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7f_day.blend"
+
+Blender quit
+EYELINE S02 S02_bookseller -> S02_kid L (6, 75) lead
+EYELINE S02 S02_girl -> S02_bookseller R (6, 122) 
+EYELINE S02 S02_kid -> S02_bookseller R (6, 122) 
+EYELINE S03 S03_shopkeeper -> S03_bookseller L (128, 177) 
+EYELINE S03 S03_bookseller -> S03_shopkeeper R (128, 157) lead
+EYELINE S04 single/none on screen, lens kept ['S04_customs']
+EYELINE S06 S06_bookseller -> S06_fishwife R (310, 340) lead
+EYELINE S06 S06_fishwife -> S06_bookseller L (310, 360) 
+EYELINE S07 single/none on screen, lens kept ['S07_fisherman']
+EYELINE S08 single/none on screen, lens kept ['S08_bookseller']
+EYELINE S09 single/none on screen, lens kept ['S09_printer']
+EYELINE S10 single/none on screen, lens kept ['S10_printer']
+EYELINE S11 S11_postman -> S11_grandma R (696, 741) lead
+EYELINE S11 S11_grandma -> S11_postman L (696, 771) 
+EYELINE S11 S11_boy -> S11_postman L (696, 771) 
+EYELINE S12 S12_grandma -> S12_dad R (777, 846) lead
+EYELINE S12 S12_dad -> S12_grandma L (777, 893) 
+EYELINE S15 S15_girl -> S15_kid R (899, 1009) 
+EYELINE S15 S15_kid -> S15_girl L (899, 965) lead
+EYELINE S15 S15_teen -> S15_kid R (899, 1009) 
+EYELINE S16 single/none on screen, lens kept ['S16_bookseller']
+EYELINE S17 S17_c2 -> S17_boy R (1073, 1163) 
+EYELINE S17 S17_boy -> S17_c2 L (1073, 1127) lead
+EYELINE S17 S17_girl -> S17_boy L (1073, 1163) 
+EYELINE S17 S17_fisherman -> S17_boy L (1073, 1163) 
+EYELINE S19 single/none on screen, lens kept ['S19_bookseller']
+EYELINE S20 S20_customs -> S20_sailor R (1267, 1310) lead
+EYELINE S20 S20_sailor -> S20_customs L (1267, 1340) 
+EYELINE S21 single/none on screen, lens kept ['S21_customs']
+EYELINE S23 S23_printer -> S23_apprentice R (1454, 1485) lead
+EYELINE S23 S23_apprentice -> S23_printer L (1454, 1507) 
+EYELINE S24 single/none on screen, lens kept ['S24_kid']
+EYELINE S25 single/none on screen, lens kept ['S25_teen']
+EYELINE S26 S26_girl -> S26_grandma L (1606, 1642) lead
+EYELINE S26 S26_kid -> S26_girl L (1606, 1666) 
+EYELINE S26 S26_grandma -> S26_girl R (1606, 1666) 
+EYELINE S27 single/none on screen, lens kept ['S27_fisherman']
+EYELINE applied 26 drawings, skipped (no variant) 147
+Info: Saved "rvk7g_interior.blend"
+EYELINE_OK D:\AI\MVP-render\rvk7\rvk7g_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7f_interior.blend"
+
+Blender quit
+EYELINE S02 S02_bookseller -> S02_kid L (6, 75) lead
+EYELINE S02 S02_girl -> S02_bookseller R (6, 122) 
+EYELINE S02 S02_kid -> S02_bookseller R (6, 122) 
+EYELINE S03 S03_shopkeeper -> S03_bookseller L (128, 177) 
+EYELINE S03 S03_bookseller -> S03_shopkeeper R (128, 157) lead
+EYELINE S04 single/none on screen, lens kept ['S04_customs']
+EYELINE S06 S06_bookseller -> S06_fishwife R (310, 340) lead
+EYELINE S06 S06_fishwife -> S06_bookseller L (310, 360) 
+EYELINE S07 single/none on screen, lens kept ['S07_fisherman']
+EYELINE S08 single/none on screen, lens kept ['S08_bookseller']
+EYELINE S09 single/none on screen, lens kept ['S09_printer']
+EYELINE S10 single/none on screen, lens kept ['S10_printer']
+EYELINE S11 S11_postman -> S11_grandma R (696, 741) lead
+EYELINE S11 S11_grandma -> S11_postman L (696, 771) 
+EYELINE S11 S11_boy -> S11_postman L (696, 771) 
+EYELINE S12 S12_grandma -> S12_dad R (777, 846) lead
+EYELINE S12 S12_dad -> S12_grandma L (777, 893) 
+EYELINE S15 S15_girl -> S15_kid R (899, 1009) 
+EYELINE S15 S15_kid -> S15_girl L (899, 965) lead
+EYELINE S15 S15_teen -> S15_kid R (899, 1009) 
+EYELINE S16 single/none on screen, lens kept ['S16_bookseller']
+EYELINE S17 S17_c2 -> S17_boy R (1073, 1163) 
+EYELINE S17 S17_boy -> S17_c2 L (1073, 1127) lead
+EYELINE S17 S17_girl -> S17_boy L (1073, 1163) 
+EYELINE S17 S17_fisherman -> S17_boy L (1073, 1163) 
+EYELINE S19 single/none on screen, lens kept ['S19_bookseller']
+EYELINE S20 S20_customs -> S20_sailor R (1267, 1310) lead
+EYELINE S20 S20_sailor -> S20_customs L (1267, 1340) 
+EYELINE S21 single/none on screen, lens kept ['S21_customs']
+EYELINE S23 S23_printer -> S23_apprentice R (1454, 1485) lead
+EYELINE S23 S23_apprentice -> S23_printer L (1454, 1507) 
+EYELINE S24 single/none on screen, lens kept ['S24_kid']
+EYELINE S25 single/none on screen, lens kept ['S25_teen']
+EYELINE S26 S26_girl -> S26_grandma L (1606, 1642) lead
+EYELINE S26 S26_kid -> S26_girl L (1606, 1666) 
+EYELINE S26 S26_grandma -> S26_girl R (1606, 1666) 
+EYELINE S27 single/none on screen, lens kept ['S27_fisherman']
+EYELINE applied 26 drawings, skipped (no variant) 147
+Info: Saved "rvk7g_night.blend"
+EYELINE_OK D:\AI\MVP-render\rvk7\rvk7g_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7f_night_sit.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_day.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_interior.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_night.blend"
+
+Blender quit
+Wed 12/09/2026 17:23:32.43 RENDER_START 
+Wed 12/09/2026 17:28:07.86 CHAIN_START rvk7g 
+power.limit [W]
+170.00 W
+Wed 12/09/2026 17:28:09.01 D_FREE_GB 365 
+RKFIN post-pass applied to Scene day lights changed 30
+Info: Saved "rvk7g_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_day.blend"
+
+Blender quit
+RKFIN post-pass applied to Scene interior lights changed 30
+Info: Saved "rvk7g_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_interior.blend"
+
+Blender quit
+RKFIN post-pass applied to Scene interior lights changed 30
+Info: Saved "rvk7g_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_night.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_day.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_interior.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_night.blend"
+
+Blender quit
+Wed 12/09/2026 17:28:34.97 RENDER_START 
+Wed 12/09/2026 17:34:18.82 CHAIN_START rvk7g 
+power.limit [W]
+170.00 W
+Wed 12/09/2026 17:34:20.02 D_FREE_GB 365 
+LEVERFIX printer x +0.169 (handle 401.600, head was 401.731)
+LEVERFIX hand side -1 re-keyed 540-589
+Info: Saved "rvk7g_interior.blend"
+LEVERFIX_OK D:\AI\MVP-render\rvk7\rvk7g_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_interior.blend"
+
+Blender quit
+INSERTFIX cam_S10 f/1.8 -> f/5.6
+INSERTFIX cam_S10 key 672 dist 0.43 -> 0.75
+INSERTFIX cam_S10 key 696 dist 0.70 -> 0.75
+Info: Saved "rvk7g_day.blend"
+INSERTFIX_OK D:\AI\MVP-render\rvk7\rvk7g_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_day.blend"
+
+Blender quit
+INSERTFIX cam_S10 f/1.8 -> f/5.6
+INSERTFIX cam_S10 key 672 dist 0.43 -> 0.75
+INSERTFIX cam_S10 key 696 dist 0.70 -> 0.75
+Info: Saved "rvk7g_interior.blend"
+INSERTFIX_OK D:\AI\MVP-render\rvk7\rvk7g_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_interior.blend"
+
+Blender quit
+INSERTFIX cam_S10 f/1.8 -> f/5.6
+INSERTFIX cam_S10 key 672 dist 0.43 -> 0.75
+INSERTFIX cam_S10 key 696 dist 0.70 -> 0.75
+Info: Saved "rvk7g_night.blend"
+INSERTFIX_OK D:\AI\MVP-render\rvk7\rvk7g_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_night.blend"
+
+Blender quit
+RKFIN post-pass applied to Scene day lights changed 30
+Info: Saved "rvk7g_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_day.blend"
+
+Blender quit
+RKFIN post-pass applied to Scene interior lights changed 30
+Info: Saved "rvk7g_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_interior.blend"
+
+Blender quit
+RKFIN post-pass applied to Scene interior lights changed 30
+Info: Saved "rvk7g_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_night.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_day.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_interior.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_night.blend"
+
+Blender quit
+Wed 12/09/2026 17:35:37.82 RENDER_START 
+Wed 12/09/2026 18:06:52.33 CHAIN_START rvk7g 
+power.limit [W]
+170.00 W
+Wed 12/09/2026 18:06:57.47 D_FREE_GB 364 
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_day.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_interior.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7g_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7g_night.blend"
+
+Blender quit
+Wed 12/09/2026 18:07:27.86 RENDER_START 
+Wed 12/09/2026 19:07:04.23 RENDER_END 
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Append frame 1
+Time: 00:00.18 (Saving: 00:00.05)
+
+Append frame 2
+Time: 00:00.27 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.28 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.30 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.28 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.28 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.32 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.32 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.25 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.26 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.29 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.28 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.28 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.26 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.37 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.35 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.25 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.25 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.25 (Saving: 00:00.02)
+
+Append frame 26
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.29 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 36
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 37
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.25 (Saving: 00:00.02)
+
+Append frame 39
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.25 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.25 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.26 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 56
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 57
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 58
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 59
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 60
+Time: 00:00.19 (Saving: 00:00.01)
+
+ENC S04 177 60
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 2
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.27 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.26 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 36
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 37
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 39
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 56
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 57
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 58
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 59
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 60
+Time: 00:00.18 (Saving: 00:00.01)
+
+ENC S04 237 60
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.19 (Saving: 00:00.01)
+
+ENC S04 297 14
+Append frame 1
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 36
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 37
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 39
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.25 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 56
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 57
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 58
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 59
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 60
+Time: 00:00.21 (Saving: 00:00.01)
+
+ENC S06 304 60
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.22 (Saving: 00:00.01)
+
+ENC S06 364 3
+Append frame 1
+Time: 00:00.12 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.25 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.25 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.21 (Saving: 00:00.02)
+
+Append frame 28
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.21 (Saving: 00:00.02)
+
+Append frame 31
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 36
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 37
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.57 (Saving: 00:00.01)
+
+Append frame 39
+Time: 00:00.39 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.31 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.30 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.35 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.28 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.27 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 56
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 57
+Time: 00:00.27 (Saving: 00:00.01)
+
+Append frame 58
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 59
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 60
+Time: 00:00.19 (Saving: 00:00.01)
+
+ENC S07 360 60
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.24 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.19 (Saving: 00:00.02)
+
+Append frame 28
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.21 (Saving: 00:00.02)
+
+Append frame 32
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.19 (Saving: 00:00.02)
+
+Append frame 36
+Time: 00:00.18 (Saving: 00:00.02)
+
+Append frame 37
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 39
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.21 (Saving: 00:00.02)
+
+Append frame 55
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 56
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 57
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 58
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 59
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 60
+Time: 00:00.14 (Saving: 00:00.01)
+
+ENC S07 420 60
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.14 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.16 (Saving: 00:00.01)
+
+ENC S07 480 16
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.23 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.14 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.22 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.15 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.17 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.16 (Saving: 00:00.02)
+
+Append frame 27
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.21 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.14 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.16 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.18 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.20 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.17 (Saving: 00:00.02)
+
+Append frame 36
+Time: 00:00.17 (Saving: 00:00.02)
+
+Append frame 37
+Time: 00:00.19 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.17 (Saving: 00:00.02)
+
+Append frame 39
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.10 (Saving: 00:00.01)
+
+ENC S08 489 52
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.12 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 29
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 36
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 37
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 38
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 39
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 54
+Time: 00:00.12 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.11 (Saving: 00:00.01)
+
+ENC S09 534 55
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 32
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 36
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 37
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 39
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 56
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 57
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 58
+Time: 00:00.08 (Saving: 00:00.02)
+
+Append frame 59
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 60
+Time: 00:00.08 (Saving: 00:00.01)
+
+ENC S10 582 60
+Append frame 1
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 27
+Time: 00:00.09 (Saving: 00:00.02)
+
+Append frame 28
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.08 (Saving: 00:00.02)
+
+Append frame 36
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 37
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 39
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.07 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.06 (Saving: 00:00.01)
+
+ENC S10 642 55
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.08 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 36
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 37
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 39
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 56
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 57
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 58
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 59
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 60
+Time: 00:00.10 (Saving: 00:00.01)
+
+ENC S11 690 60
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 27
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 28
+Time: 00:00.10 (Saving: 00:00.01)
+
+ENC S11 750 28
+Append frame 1
+Time: 00:00.12 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 27
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 30
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 31
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 32
+Time: 00:00.13 (Saving: 00:00.02)
+
+Append frame 33
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 34
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 35
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 36
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 37
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 38
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 39
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 40
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 45
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 47
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 49
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 51
+Time: 00:00.12 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 53
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 56
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 57
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 58
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 59
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 60
+Time: 00:00.11 (Saving: 00:00.01)
+
+ENC S12 771 60
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 10
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 11
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 12
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 13
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 14
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 15
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 16
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 17
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 18
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 19
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 20
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 21
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 22
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 23
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 24
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 25
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 26
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 27
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 28
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 29
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 30
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 31
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 32
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 33
+Time: 00:00.12 (Saving: 00:00.01)
+
+Append frame 34
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 35
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 36
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 37
+Time: 00:00.12 (Saving: 00:00.01)
+
+Append frame 38
+Time: 00:00.12 (Saving: 00:00.02)
+
+Append frame 39
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 40
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 41
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 42
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 43
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 44
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 45
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 46
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 47
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 48
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 49
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 50
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 51
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 52
+Time: 00:00.11 (Saving: 00:00.02)
+
+Append frame 53
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 54
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 55
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 56
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 57
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 58
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 59
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 60
+Time: 00:00.10 (Saving: 00:00.01)
+
+ENC S12 831 60
+Append frame 1
+Time: 00:00.11 (Saving: 00:00.01)
+
+Append frame 2
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 3
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 4
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 5
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 6
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 7
+Time: 00:00.09 (Saving: 00:00.01)
+
+Append frame 8
+Time: 00:00.10 (Saving: 00:00.01)
+
+Append frame 9
+Time: 00:00.10 (Saving: 00:00.01)
+
+ENC S12 891 9
+ENC_DONE
+
+Blender quit
+Wed 12/09/2026 19:09:18.02 ENCODE_END 
+D:\AI\MVP-render\rvk7\clips_7g\S04_0177_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S04_0237_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S04_0297_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S06_0304_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S06_0364_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S07_0360_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S07_0420_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S07_0480_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S08_0489_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S09_0534_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S10_0582_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S10_0642_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S11_0690_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S11_0750_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S12_0771_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S12_0831_.mp4
+D:\AI\MVP-render\rvk7\clips_7g\S12_0891_.mp4
+       17 file(s) copied.

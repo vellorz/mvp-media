@@ -65,6 +65,74 @@ if os.environ.get('SEATLEGS', '1') != '0':
                 for nd in m.node_tree.nodes:
                     if nd.type == 'TEX_IMAGE' and nd.image == im: nd.image = nim
         # 2) tube legs at the seated frame, parented to the sit card
+        # 2a) SETBACK: Rick #02 sits ON the seat, set back from the front edge (the seat's front face shows below the body). Shift the
+        # root's x/y keys from the sit swap on, away from the camera; the move happens on the card-swap frame (CONSTANT before it).
+        SETBACK = E('SETBACK', .16)
+        if SETBACK:
+            sc.frame_set(f_sit); r0 = O[ch]
+            cam0 = O['cam_S12'].matrix_world.translation; bk = r0.matrix_world.translation - cam0; bk.z = 0; bk.normalize()
+            seen_ = set(); fs = f_sit - 6
+            for tw in ('', '_SHW'):
+                r = O.get(ch + tw)
+                if not r: continue
+                ad = r.animation_data; act = ad.action if ad else None
+                if act is None or act.name in seen_: continue
+                seen_.add(act.name)
+                for fc in act.fcurves:
+                    if fc.data_path != 'location' or fc.array_index > 1: continue
+                    if not any(abs(k.co[0] - fs) < .5 for k in fc.keyframe_points):
+                        fc.keyframe_points.insert(fs, fc.evaluate(fs))
+                    for k in fc.keyframe_points:
+                        if k.co[0] < fs - .5 and k.co[0] >= fs - 1.5: pass
+                        if k.co[0] >= fs - .5:
+                            dv = bk[fc.array_index] * SETBACK; k.co[1] += dv; k.handle_left[1] += dv; k.handle_right[1] += dv
+                    prev = [k for k in fc.keyframe_points if k.co[0] < fs - .5]
+                    if prev: max(prev, key=lambda k: k.co[0]).interpolation = 'CONSTANT'
+            bpy.context.view_layer.update()
+            # lift onto the cushion surface at the set-back spot (cushions rise behind the front edge): ray down onto N_sofa
+            sc.frame_set(f_sit); dg = bpy.context.evaluated_depsgraph_get()
+            p0 = sum((O[ch + '_bodysit'].matrix_world @ Vector(c) for c in O[ch + '_bodysit'].bound_box), Vector()) / 8
+            org = Vector((p0.x, p0.y, 3.0)); zs = None
+            # the sofa mesh is hidden in the viewport (scene.ray_cast skips it): cast in each sofa mesh's local space
+            hits_ = []
+            for so in [O['N_sofa']] + list(O['N_sofa'].children_recursive):
+                if so.type != 'MESH': continue
+                mi = so.matrix_world.inverted(); lo = mi @ Vector((p0.x, p0.y, 3.0)); ld = (mi.to_3x3() @ Vector((0, 0, -1))).normalized()
+                ok, loc, nrm, idx = so.ray_cast(lo, ld)
+                if ok:
+                    zw = (so.matrix_world @ loc).z; hits_.append(so.name); zs = zw if zs is None else max(zs, zw)
+            bb0 = [O[ch + '_bodysit'].matrix_world @ Vector(c) for c in O[ch + '_bodysit'].bound_box]
+            z0_, z1_ = min(v.z for v in bb0), max(v.z for v in bb0)
+            lift = 0.0
+            if zs is not None:
+                im_ = next(nd for s_ in O[ch + '_bodysit'].material_slots for nd in s_.material.node_tree.nodes if nd.type == 'TEX_IMAGE').image
+                hr_ = hem_row(np.array(im_.pixels[:]), *im_.size)
+                hzc = z1_ - (hr_ / im_.size[1]) * (z1_ - z0_)
+                lift = zs - hzc + E('SINK', -.01)
+                for tw in ('', '_SHW'):
+                    r = O.get(ch + tw)
+                    if not r: continue
+                    ad = r.animation_data; act = ad.action if ad else None
+                    fz = [fc for fc in (act.fcurves if act else []) if fc.data_path == 'location' and fc.array_index == 2]
+                    if act is not None and ('z' + act.name) in seen_: continue
+                    if act is not None: seen_.add('z' + act.name)
+                    if fz:
+                        fc = fz[0]
+                        if not any(abs(k.co[0] - fs) < .5 for k in fc.keyframe_points): fc.keyframe_points.insert(fs, fc.evaluate(fs))
+                        for k in fc.keyframe_points:
+                            if k.co[0] >= fs - .5: k.co[1] += lift; k.handle_left[1] += lift; k.handle_right[1] += lift
+                        prev = [k for k in fc.keyframe_points if k.co[0] < fs - .5]
+                        if prev: max(prev, key=lambda k: k.co[0]).interpolation = 'CONSTANT'
+                    else:
+                        fc = (act or bpy.data.actions.new(ch + '_seatz')).fcurves.new('location', index=2) if act else None
+                        if fc is None:
+                            r.animation_data_create(); r.animation_data.action = bpy.data.actions.new(ch + '_seatz'); act = r.animation_data.action
+                            fc = act.fcurves.new('location', index=2)
+                        z_ = r.location.z
+                        k1 = fc.keyframe_points.insert(fs - 1, z_); k2 = fc.keyframe_points.insert(fs, z_ + lift)
+                        for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
+                bpy.context.view_layer.update()
+            print('SEATLEGS', ch, 'setback %.2f seat surface %s lift %.3f' % (SETBACK, None if zs is None else round(zs, 3), lift), hits_[:4])
         sc.frame_set(f_sit)
         bb = [b.matrix_world @ Vector(c) for c in b.bound_box]; z0 = min(v.z for v in bb); z1 = max(v.z for v in bb)
         hz = z1 - (hr / h_) * (z1 - z0); ctr = sum(bb, Vector()) / 8
@@ -77,7 +145,7 @@ if os.environ.get('SEATLEGS', '1') != '0':
         lf = (Matrix.Rotation(math.radians(yaw), 3, 'Z') @ fwd).normalized(); ls = Vector((0, 0, 1)).cross(lf).normalized()
         for s in (-1, 1):
             hip = Vector((ctr.x, ctr.y, hz + HIPUP)) + side * (s * HIPX) + fwd * 0.004
-            knee = hip + lf * THIGH + ls * (s * E('KNEEX', -.03)); knee.z = hz + 0.01   # knees together (Rick #02)
+            knee = hip + lf * (THIGH + E('SETBACK', .16)) + ls * (s * E('KNEEX', -.03)); knee.z = hz - E('KNEEDROP', .05)   # knees together over the seat edge (Rick #02)
             foot = knee + lf * 0.03 - ls * (s * E('FEETIN', -.06)); foot.z = FLOOR + LEGR   # knees together, feet apart (Rick #02 inverted V)
             toe = foot + lf * FOOT + ls * (s * 0.01)
             cu = bpy.data.curves.new(f'{ch}_seatleg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True

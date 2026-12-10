@@ -118,8 +118,8 @@ if os.environ.get('SEATLEGS', '1') != '0':
                         if act is not None: seen_.add('x' + act.name)
                         fx = [fc for fc in (act.fcurves if act else []) if fc.data_path == 'location' and fc.array_index == 0]
                         for fc in fx:
-                            for k in fc.keyframe_points:
-                                if k.co[0] >= fs - .5: k.co[1] += dx; k.handle_left[1] += dx; k.handle_right[1] += dx
+                            for k in fc.keyframe_points:   # whole path (owner v4: mum popped 0.53 m sideways at the sit): she walks to the seat
+                                if k.co[0] >= fs - .5 or os.environ.get('SLIDEALL', '1') != '0': k.co[1] += dx; k.handle_left[1] += dx; k.handle_right[1] += dx
                         if not fx: r.location.x += dx
                     bpy.context.view_layer.update(); sc.frame_set(f_sit); p0 = p0 + Vector((dx, 0, 0))
                     for so in SEATS:
@@ -158,6 +158,24 @@ if os.environ.get('SEATLEGS', '1') != '0':
                         z_ = r.location.z
                         k1 = fc.keyframe_points.insert(fs - 1, z_); k2 = fc.keyframe_points.insert(fs, z_ + lift)
                         for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
+                bpy.context.view_layer.update()
+            # SNAPSIT (default on; owner v4 + clipgate AIR/sink, Dec 10): the old sit drop left a 5-frame settle wobble (z +.005/-.002/.007)
+            # after the card swap, so the hem dipped INTO the cushion and bounced. Rick snaps the seated pose: the root holds its settled
+            # f_sit position (x, y, z) from the swap frame on, constant.
+            if os.environ.get('SNAPSIT', '1') != '0':
+                import json as _j2
+                F2s = _j2.loads(sc['shots'])['S12'][1]; seen2 = set()
+                for tw in ('', '_SHW'):
+                    r = O.get(ch + tw); act = r.animation_data.action if r and r.animation_data else None
+                    if not act or act.name in seen2: continue
+                    seen2.add(act.name)
+                    for fc in [f for f in act.fcurves if f.data_path == 'location']:
+                        v = fc.evaluate(f_sit)
+                        for k in [k for k in fc.keyframe_points if fs - .5 <= k.co[0] <= F2s + .5][::-1]: fc.keyframe_points.remove(k)
+                        kk = fc.keyframe_points.insert(fs, v); kk.interpolation = 'CONSTANT'
+                        prev = [k for k in fc.keyframe_points if k.co[0] < fs - .5]
+                        if prev: max(prev, key=lambda k: k.co[0]).interpolation = 'CONSTANT'
+                        fc.update()
                 bpy.context.view_layer.update()
             print('SEATLEGS', ch, 'setback %.2f seat surface %s lift %.3f' % (SETBACK, None if zs is None else round(zs, 3), lift), hits_[:4])
         sc.frame_set(f_sit)
@@ -208,8 +226,8 @@ if os.environ.get('SEATLEGS', '1') != '0':
                         acts.add(bo.animation_data.action.name)
                         for fc in bo.animation_data.action.fcurves:
                             if fc.data_path == 'location':
-                                for k in [k for k in fc.keyframe_points if k.co[0] >= f_sit][::-1]: fc.keyframe_points.remove(k)
-                for f in range(f_sit, F2_ + 1):
+                                for k in [k for k in fc.keyframe_points if k.co[0] >= f_sit - 6][::-1]: fc.keyframe_points.remove(k)
+                for f in range(f_sit - 6, F2_ + 1):   # from the SWAP frame (owner v4: hands sat inside the sofa for 6 f, then snapped)
                     sc.frame_set(f)
                     bb_ = [b.matrix_world @ Vector(c) for c in b.bound_box]; z0b = min(v.z for v in bb_); z1b = max(v.z for v in bb_)
                     c_ = sum(bb_, Vector()) / 8; hzf = z1b - (hr / h_) * (z1b - z0b)

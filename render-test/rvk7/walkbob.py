@@ -3,11 +3,13 @@
 # cards, 6 poses on twos = 2 steps) left the head pivot almost still (S11 postman 0.017 HW p2p). Adds, on ones and ON TOP of any keys
 # already on <ch>_hp (+ _SHW twin): dz = -A/2*HW*cos(2 pi * pose/3) and a +-TILT nod lagging 1.5 f, for every frame a walk card shows.
 # A by gait (INFERRED between the two measured walks): br (brisk) 0.15 HW, any other 0.08 HW. HW = face card width * 754/1024.
+# OWNER v4 (Dec 10 04:09Z): the postman's bob read EXTREME and hasty and he was the only one bobbing -> A cut to 0.04 brisk / 0.03 other
+# (faces thread FM1 walk range 0.02-0.04 HW), TILT 4 -> 2 deg; every non-walker now gets idlefloor sway so walkers don't stand out.
 #   blender -b X.blend -P walkbob.py -- OUT.blend      env WALKBOB=0 off, WALKBOB_GAIN (1.0), TILT (deg, 4)
 import bpy, sys, os, re, math
 from collections import defaultdict
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
-G = float(os.environ.get('WALKBOB_GAIN', 1.0)); TILT = float(os.environ.get('TILT', 4.0))
+G = float(os.environ.get('WALKBOB_GAIN', 1.0)); TILT = float(os.environ.get('TILT', 2.0))
 def onframes(o):
     ad = o.animation_data
     if not (ad and ad.action): return []
@@ -45,7 +47,7 @@ if os.environ.get('WALKBOB', '1') != '0':
                 g, p = fr.get(f, (None, None))
                 if g is None: dz = 0.0; tl = 0.0
                 else:
-                    A = (0.15 if g.startswith('br') else 0.08) * G
+                    A = (0.04 if g.startswith('br') else 0.03) * G
                     k = 1 if fr.get(f - 1, (None, None))[1] == p else 0   # poses hold 2 f: second frame of the hold
                     ph = 2 * math.pi * (2 * p + k) / 6.0                   # 6 poses x 2 f = 12 f cycle = 2 steps -> one bob per 6 f
                     dz = -A / 2 * HW * math.cos(ph); tl = TILT * G * trav * -math.cos(ph - 2 * math.pi * 1.5 / 6.0)

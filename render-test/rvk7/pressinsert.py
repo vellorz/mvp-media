@@ -31,12 +31,15 @@ if os.environ.get('PRESSINSERT', '1') != '0':
             v = sm((u - 0.4) / 0.6); return up.lerp(J2, v), Euler((R2.x * v, 0, R2.z * v))
         return J2 + Vector((0, 0, 0.01 * math.sin((f - THEW) / 9.0))), R2
     clear(J, 'location', F0, F1); clear(J, 'rotation_euler', F0, F1)
-    for f in range(F0 - 1, F1 + 1):
+    for f in range(F0, F1 + 1):   # from the S10 cut on (keying F0-1 moved the sheet inside S09's last frame: clipgate GRIP S09 581)
         p, r = jpos(f); J.location = p; J.rotation_euler = r
         J.keyframe_insert('location', frame=f); J.keyframe_insert('rotation_euler', frame=f)
     J.location = Vector((400.55, 1.15, 0.92)); J.rotation_euler = R0       # back on the bed outside the shot
     J.keyframe_insert('location', frame=F1 + 1); J.keyframe_insert('rotation_euler', frame=F1 + 1)
-    J.keyframe_insert('location', frame=F0 - 2); J.keyframe_insert('rotation_euler', frame=F0 - 2)
+    J.keyframe_insert('location', frame=F0 - 1); J.keyframe_insert('rotation_euler', frame=F0 - 1)
+    for fc in J.animation_data.action.fcurves:
+        for k in fc.keyframe_points:
+            if k.co[0] in (F0 - 1, F1): k.interpolation = 'CONSTANT'   # snap only on the cuts
     # the sheet glowed to pure white in the close-up (emission 0.35 + an emission mix): paper takes the room light only
     for sl in J.material_slots:
         for n in sl.material.node_tree.nodes:
@@ -47,25 +50,8 @@ if os.environ.get('PRESSINSERT', '1') != '0':
         if fc.data_path == 'location' and fc.array_index == 2:
             for k in fc.keyframe_points:
                 if 612 <= k.co[0] <= 622: k.co[1] = 1.25; k.handle_left[1] = 1.25; k.handle_right[1] = 1.25
-    # hand: the press-side hand goes to the journal's near edge and carries it
-    side = -1
-    def grip(f):
-        p, r = jpos(f); M = Euler(r).to_matrix(); return p + M @ Vector((0.14, -0.05, 0.015))
-    for tw in ('', '_SHW'):
-        h = O.get(f'{pr}_h3{side}{tw}'); b1 = O.get(f'{pr}_b3{side}{tw}'); b2 = O.get(f'{pr}_b3b{side}{tw}'); ap = O.get(f'{pr}_ap{side}{tw}')
-        if not h: continue
-        sc.frame_set(F0); rest = h.matrix_world.translation.copy()
-        clear(h, 'location', F0, F1)
-        for b in (b1, b2):
-            if b: clear(b, 'location', F0, F1)
-        for f in range(F0, F1 + 1):
-            g = rest if f < ENTER else lerp(rest, grip(f), (f - ENTER) / 3.0) if f < ENTER + 3 else grip(f)
-            sc.frame_set(f)
-            if tw: g = O[pr + '_SHW'].matrix_world @ (O[pr].matrix_world.inverted() @ g)
-            pinv = h.parent.matrix_world.inverted(); hl = pinv @ g; sh = pinv @ ap.matrix_world.translation if ap else hl
-            h.location = hl; h.keyframe_insert('location', frame=f)
-            for b, s in ((b1, 0.35), (b2, 0.7)):
-                if b: b.location = sh.lerp(hl, s) + Vector((0, 0, -0.03)); b.keyframe_insert('location', frame=f)
+    # ORDER FIX (owner v4 Dec 10: 'his hand isn't even holding the paper'; clipgate GRIP 0.22-0.28 m): the character roots LOCKED_TRACK
+    # the shot camera, so the camera must be final BEFORE hand targets are solved in the parent's space (else the root turns under them).
     # camera: tight top-down on the sheet -> 12 f crane/pull-back -> medium (face ~ upper third, journal held up) -> slow push
     cam = O['cam_S10']; tg = O['tgt_S10']
     for o, p in ((cam, 'location'), (tg, 'location')): clear(o, p, F0, F1)
@@ -81,5 +67,27 @@ if os.environ.get('PRESSINSERT', '1') != '0':
         else: u = (f - THEW) / (F1 - THEW); c, t, L = MED_C.lerp(END_C, u), MED_T, 30.0
         cam.location = c; tg.location = t; cam.data.lens = L
         cam.keyframe_insert('location', frame=f); tg.keyframe_insert('location', frame=f); cam.data.keyframe_insert('lens', frame=f)
+    # hand: the press-side hand goes to the journal's near edge and carries it
+    side = -1
+    def grip(f):
+        p, r = jpos(f); M = Euler(r).to_matrix(); return p + M @ Vector((0.14, -0.05, 0.015))
+    for tw in ('', '_SHW'):
+        h = O.get(f'{pr}_h3{side}{tw}'); b1 = O.get(f'{pr}_b3{side}{tw}'); b2 = O.get(f'{pr}_b3b{side}{tw}'); ap = O.get(f'{pr}_ap{side}{tw}')
+        if not h: continue
+        if tw and O.get(f'{pr}_h3{side}') and h.animation_data and O[f'{pr}_h3{side}'].animation_data and \
+                h.animation_data.action == O[f'{pr}_h3{side}'].animation_data.action:
+            continue   # _SHW twin SHARES the action: keying it again wrote twin-space values into the main hand (S10 f582-588 hand 400 m away)
+        sc.frame_set(F0); rest = h.matrix_world.translation.copy()
+        clear(h, 'location', F0, F1)
+        for b in (b1, b2):
+            if b: clear(b, 'location', F0, F1)
+        for f in range(F0, F1 + 1):
+            g = rest if f < ENTER else lerp(rest, grip(f), (f - ENTER) / 3.0) if f < ENTER + 3 else grip(f)
+            sc.frame_set(f)
+            if tw: g = O[pr + '_SHW'].matrix_world @ (O[pr].matrix_world.inverted() @ g)
+            pinv = h.parent.matrix_world.inverted(); hl = pinv @ g; sh = pinv @ ap.matrix_world.translation if ap else hl
+            h.location = hl; h.keyframe_insert('location', frame=f)
+            for b, s in ((b1, 0.35), (b2, 0.7)):
+                if b: b.location = sh.lerp(hl, s) + Vector((0, 0, -0.03)); b.keyframe_insert('location', frame=f)
     print('PRESSINSERT S10 rebuilt: tight sheet', F0, '-', LIFT0, ', hand enters', ENTER, ', pull ends', OUTW, ', reveal lands', THEW)
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('PRESSINSERT_OK', OUT)

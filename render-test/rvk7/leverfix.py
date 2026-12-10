@@ -20,12 +20,21 @@ for o in [O[x] for x in (pr, pr + '_SHW') if x in O]:
         for k in fs[0].keyframe_points: k.co[1] += mv; k.handle_left[1] += mv; k.handle_right[1] += mv
     else: o.location.x += mv
 print('LEVERFIX printer x %+.3f (handle %.3f, head was %.3f)' % (mv, t.x, hp.x))
+# EASE (Dec 10, clipgate S09 JUMP .045-.054 at 551/554): the lever and the printer's lean were LINEAR 3-frame ramps, so the hand (keyed on
+# the handle) kinked at the start and end of the pull. Ease them (auto-clamped bezier), then solve the hand on the eased handle.
+for o in [x for x in (lever, O.get(pr + '_lean')) if x and x.animation_data and x.animation_data.action]:
+    for fc in o.animation_data.action.fcurves:
+        for k in fc.keyframe_points:
+            if 540 <= k.co[0] <= 590: k.interpolation = 'BEZIER'; k.handle_left_type = k.handle_right_type = 'AUTO_CLAMPED'
+        fc.update()
 sc.frame_set(560)
 side = min((-1, 1), key=lambda s: (O[f'{pr}_ap{s}'].matrix_world.translation - tip()).length)
 sc.frame_set(538); h0 = O[f'{pr}_h3{side}'].matrix_world.translation.copy()
 for tw in ('', '_SHW'):
     h = O.get(f'{pr}_h3{side}{tw}'); b1 = O.get(f'{pr}_b3{side}{tw}'); b2 = O.get(f'{pr}_b3b{side}{tw}'); ap = O.get(f'{pr}_ap{side}{tw}')
     if not h: continue
+    if tw and h.animation_data and O[f'{pr}_h3{side}'].animation_data and h.animation_data.action == O[f'{pr}_h3{side}'].animation_data.action:
+        continue   # _SHW twin SHARES the action: re-keying it in twin space overwrote the main hand (clipgate S09 jumps ~.045 m)
     for f in range(540, 590):
         sc.frame_set(f); g = tip()
         if f < 548: u = (f - 540) / 8.0; u = u * u * (3 - 2 * u); g = h0.lerp(g, u)

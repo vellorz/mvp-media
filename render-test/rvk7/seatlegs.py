@@ -162,5 +162,32 @@ if os.environ.get('SEATLEGS', '1') != '0':
                 for c in par.users_collection: c.objects.link(ob)
                 ob.parent = par; ob.matrix_parent_inverse = par.matrix_world.inverted()
                 ob.animation_data_create(); ob.animation_data.action = par.animation_data.action   # same hide_render keys as the sit card
+        # 3) LAPHANDS (default on): Rick #02 rests both mittens in the lap: h3 targets keyed per frame at the lap from the sit frame
+        if os.environ.get('LAPHANDS', '1') != '0':
+            import json as _j
+            F2_ = _j.loads(sc['shots'])['S12'][1]
+            for sd in ('-1', '1'):
+                h = O.get(ch + '_h3' + sd)
+                if not h: continue
+                sh0 = O.get(ch + '_ap' + sd)
+                acts = set()
+                for nm in ('_h3', '_b3', '_b3b'):
+                    bo = O.get(ch + nm + sd)
+                    if bo and bo.animation_data and bo.animation_data.action and bo.animation_data.action.name not in acts:
+                        acts.add(bo.animation_data.action.name)
+                        for fc in bo.animation_data.action.fcurves:
+                            if fc.data_path == 'location':
+                                for k in [k for k in fc.keyframe_points if k.co[0] >= f_sit][::-1]: fc.keyframe_points.remove(k)
+                for f in range(f_sit, F2_ + 1):
+                    sc.frame_set(f)
+                    bb_ = [b.matrix_world @ Vector(c) for c in b.bound_box]; z0b = min(v.z for v in bb_); z1b = max(v.z for v in bb_)
+                    c_ = sum(bb_, Vector()) / 8; hzf = z1b - (hr / h_) * (z1b - z0b)
+                    lap = Vector((c_.x, c_.y, hzf + E('LAPUP', .05))) + fwd * .05 + side * (float(sd) * E('LAPX', .035))
+                    for nm, t_, dz in (('_h3', 1.0, 0), ('_b3', .35, -.05), ('_b3b', .70, -.03)):
+                        bo = O.get(ch + nm + sd)
+                        if not bo: continue
+                        wp = lap if t_ == 1.0 else sh0.matrix_world.translation.lerp(lap, t_) + Vector((0, 0, dz)) + side * (float(sd) * .04)
+                        bo.location = (bo.parent.matrix_world @ bo.matrix_parent_inverse).inverted() @ wp
+                        bo.keyframe_insert('location', frame=f)
         print('SEATLEGS', ch, 'sit frame', f_sit, 'hem row', hr, 'hip z %.3f floor %.3f' % (hz, FLOOR))
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('SEATLEGS_OK', OUT)

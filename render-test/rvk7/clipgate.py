@@ -59,11 +59,21 @@ def bvh_of(objs):
         ev.to_mesh_clear()
     return BVHTree.FromPolygons(vs, fs) if fs else None
 
+def _parity(bvh, p, dvec):
+    n, q = 0, p.copy()
+    for _ in range(64):
+        loc, nrm, i, d = bvh.ray_cast(q, dvec, 50.0)
+        if loc is None: break
+        n += 1; q = loc + dvec * 1e-4
+    return n % 2
+
 def inside(bvh, p):
+    # nearest-face normal says inside AND ray parity agrees on >= 2 of 3 axes (non-manifold set meshes fool the normal test)
     if bvh is None: return 0.0
     loc, nrm, _, d = bvh.find_nearest(p)
-    if loc is None: return 0.0
-    return d if (p - loc).dot(nrm) < 0 else 0.0
+    if loc is None or (p - loc).dot(nrm) >= 0: return 0.0
+    votes = sum(_parity(bvh, p, Vector(v)) for v in ((0, 0, 1), (1, 0, 0), (0, 1, 0)))
+    return d if votes >= 2 else 0.0
 
 def in_view(cam, p):
     if not CAMONLY: return True
@@ -125,7 +135,7 @@ def fail(kind, S, f, who, val, msg=''):
 
 SET = set_meshes()
 static = [o for o in SET if not animated(o)]
-MECH = re.compile(E('MECH', r'platen|lever|clock|hourhand|minutehand|pendulum|door|wheel|gear|crank'), re.I)   # mechanism parts move by themselves
+MECH = re.compile(E('MECH', r'platen|lever|crane|clock|hourhand|minutehand|pendulum|door|wheel|gear|crank'), re.I)   # mechanism parts move by themselves
 moving = [o for o in SET if animated(o) and max(o.dimensions) < 1.2 and not MECH.search(o.name)]
 BVH = bvh_of(static)
 props = [o for o in static if o.name.startswith('N_') and 0.01 < max(o.dimensions) < 0.8]
@@ -200,8 +210,8 @@ for S, (a, b) in sorted(shots.items()):
             if (p - T[i - 1][1]).length < .002: continue
             if not in_view(cam, p): continue
             sc.frame_set(f)
-            ev = o.evaluated_get(dg); me = ev.to_mesh(); V_ = [o.matrix_world @ v.co for v in me.vertices]; ev.to_mesh_clear()
-            near = min(((h.matrix_world.translation - q).length for c in ch for h in hands[c] for q in V_), default=9.0)   # hand to nearest prop point
+            PB = bvh_of([o])                                # hand to the nearest point ON the prop surface (a sheet is 4 verts)
+            near = min((PB.find_nearest(h.matrix_world.translation)[3] for c in ch for h in hands[c]), default=9.0) if PB else 9.0
             if near > TOL_GRIP: fail('GRIP', S, f, o.name, near, 'moving prop not in a hand')
             worst = max(inside(BVH, q) for q in bbox_w(o))
             if worst > TOL_IN: fail('CLIP', S, f, o.name, worst, 'held prop inside set mesh')
@@ -210,6 +220,8 @@ for S, (a, b) in sorted(shots.items()):
         T = trail[c]
         if len(T) < 12: continue
         z = [t[1] for t in T]; r = [z[i] - sum(z[max(0, i - 4):i + 5]) / len(z[max(0, i - 4):i + 5]) for i in range(len(z))]
+        zc = sum(1 for i in range(1, len(r)) if (r[i - 1] < 0) != (r[i] < 0))
+        if zc < 4: continue                                 # a bob repeats (>= 2 cycles); a one-off head gesture is not a bob
         amp[c] = (max(r) - min(r)) / HW
     if amp:
         med = sorted(amp.values())[len(amp) // 2]

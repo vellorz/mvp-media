@@ -160,7 +160,11 @@ if os.environ.get('SEATLEGS', '1') != '0':
                 if not par: continue
                 ob = bpy.data.objects.new(f'{ch}_seatleg{s}{tw}', cu); ob.data.materials.append(mat)
                 for c in par.users_collection: c.objects.link(ob)
-                ob.parent = par; ob.matrix_parent_inverse = par.matrix_world.inverted()
+                # the _SHW twin is a shadow-only copy placed elsewhere: the leg rides it with the MAIN card's inverse (same offset as
+                # the twin) and copies its ray visibility (camera off) - otherwise it draws a 3rd camera-visible leg line
+                ob.parent = par; ob.matrix_parent_inverse = b.matrix_world.inverted()
+                for a_ in ('visible_camera', 'visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'):
+                    setattr(ob, a_, getattr(par, a_))
                 ob.animation_data_create(); ob.animation_data.action = par.animation_data.action   # same hide_render keys as the sit card
         # 3) LAPHANDS (default on): Rick #02 rests both mittens in the lap: h3 targets keyed per frame at the lap from the sit frame
         if os.environ.get('LAPHANDS', '1') != '0':
@@ -182,8 +186,8 @@ if os.environ.get('SEATLEGS', '1') != '0':
                     sc.frame_set(f)
                     bb_ = [b.matrix_world @ Vector(c) for c in b.bound_box]; z0b = min(v.z for v in bb_); z1b = max(v.z for v in bb_)
                     c_ = sum(bb_, Vector()) / 8; hzf = z1b - (hr / h_) * (z1b - z0b)
-                    # mittens APART on the lap/knees (Rick #02), arms as short lines down the torso sides (no X across the body)
-                    lap = Vector((c_.x, c_.y, hzf + E('LAPUP', .02))) + fwd * .10 + side * (float(sd) * E('LAPX', .075))
+                    # mittens CLASPED at the lap centre (Rick #02 full res), arms as short lines down the torso sides (no X across the body)
+                    lap = Vector((c_.x, c_.y, hzf + E('LAPUP', .02))) + fwd * .10 + side * (float(sd) * E('LAPX', .02))
                     shp = sh0.matrix_world.translation
                     for nm, t_ in (('_h3', 1.0), ('_b3', .45), ('_b3b', .80)):
                         bo = O.get(ch + nm + sd)

@@ -44,7 +44,7 @@ RWD, RL, RH = 6.0, 6.0, 2.7          # room x -3..3, y -3..3
 # --- shell: scanned floor, painted plaster walls (warm cream / sage), plank ceiling, skirting + crown trims ---
 floor = DP.colour_pbr(E("FLOORTEX", "wood_floor_worn"), f3("FLOORC", ".16,.08,.035"), tile=1.6)
 if E("FLOORPAINT", "0") == "1":   # S135 painted planks (blind reader fooled on the print shop with them)
-    import rickfinish as _RF; floor = _RF.painted_planks(c1=f3("PLANKC1", ".16,.08,.035"), c2=f3("PLANKC2", ".12,.06,.025"))
+    import rickfinish as _RF; floor = _RF.painted_planks(c1=f3("PLANKC1", ".16,.08,.035"), c2=f3("PLANKC2", ".12,.06,.025"), rough=float(E("PLANKR", "0.55")))
 wallm = DP.colour_pbr("painted_plaster_wall", f3("WALLC", ".40,.30,.20"), tile=1.5, keep_hue=0.0, normal=0.6)
 ceil = DP.colour_pbr("white_planks_clean", f3("CEILC", ".55,.50,.42"), tile=1.0)
 if E("CEILTIN", "0") == "1":   # S124 blind reader: Rick #23 interiors have ornate pressed-tin ceiling tiles -> embossed square tiles with a rosette, painted metal
@@ -123,6 +123,14 @@ if E("FLOORPROPS", "0") == "1":   # S117 blind reader: 'empty rug and floor' -> 
     ph("wicker_basket_01", f3("BASKL", "1.05,-0.8,0"), 20)
     ph("book_encyclopedia_set_01", f3("BOOKL", "-0.35,-0.45,0"), -30)
     ph("side_table_01", f3("STBL", "-0.75,-0.35,0"), 0); ph("vintage_oil_lamp", f3("OILL", "-0.75,-0.35,0.62"), 0)
+if E("CLUTTER", "0") == "1":   # S143 readers x4: 'empty, sparse, low prop density' vs Rick's lived-in rooms -> fill back wall, corners and midground
+    ph("painted_wooden_cabinet", f3("CABL", "-1.75,2.62,0"), 0)
+    ph("vintage_suitcase", f3("SUITL", "1.35,1.55,0"), 25); ph("vintage_suitcase", f3("SUIT2L", "1.35,1.55,0.22"), 10, 0.85)
+    ph("wooden_stool_02", f3("STOOLL", "0.35,1.45,0"), 15)
+    ph("Lantern_01", f3("LANTL", "-0.35,2.5,0"), 0)
+    ph("dining_chair_02", f3("CHAIRL", "-1.95,0.85,0"), 65)
+    ph("wooden_bucket_01", f3("BUCKL", "1.9,0.6,0"), 0, 0.8)
+    ph("book_encyclopedia_set_01", f3("BOOK2L", "-1.5,2.55,0.9"), 0)
 ph("WoodenTable_03", (-1.2, -0.2, 0), 0, 0.55)
 ph("wooden_bookshelf_worn", (-2.75, -1.2, 0), 90)
 ph("Ottoman_01", f3("OTTL", "-0.5,-1.5,0"), 20)
@@ -163,6 +171,17 @@ if E("BEAMS", "0") == "1":   # S100 blind-reader gap 2: empty ceiling band -> da
     bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.26, radius2=0.08, depth=0.22, location=(PX_, PY_, RH - 1.0), end_fill_type="NOTHING"); o_ = bpy.context.object; o_.modifiers.new("t", "SOLIDIFY").thickness = 0.006
     if sh_: o_.data.materials.append(sh_)
     plight("pendpool", (PX_, PY_, RH - 1.08), float(E("PENDW", "80")))
+if E("STORYBAN", "0") == "1":   # S143 blind readers: Rick sets carry story-specific lettered props (banner, price board) -> own hand-lettered Christmas banner over the window + wrapped book-flood gifts
+    import signs3d as _S3
+    bw_, bh_ = float(E("BANW", "1.7")), 0.30; bz_ = float(E("BANZ", "2.40"))
+    cl_ = _S3._mat("rk_banner", f3("BANC", ".05,.09,.22"), 0.9); tx_ = _S3._mat("rk_bantext", f3("BANT", ".92,.80,.52"), 0.6)
+    box("banner", (WX, 2.96, bz_), (bw_, 0.01, bh_), cl_)
+    for sx_ in (-1, 1): box("banner_cord", (WX + sx_ * (bw_ / 2 + 0.12), 2.97, bz_ + 0.14), (0.26, 0.006, 0.006), tx_, rot=(0, math.radians(-sx_ * 14), 0))
+    _S3._text(E("BANTXT", "GLEÐILEG JÓL"), (WX, 2.948, bz_), 0.17, tx_, rot=(90, 0, 0), font="/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", maxw=bw_ * 0.85, maxh=bh_ * 0.7)
+    pap_ = [_S3._mat("rk_gp%d" % i, c, 0.6) for i, c in enumerate(((.55, .06, .04), (.05, .25, .10), (.75, .62, .35)))]
+    GX_, GY_ = f3("GIFTL", "1.45,1.75,0")[:2]
+    for i_ in range(int(E("GIFTN", "5"))):
+        box("bookgift", (GX_ + 0.05 * math.sin(i_ * 2.1), GY_ + 0.04 * math.cos(i_ * 1.7), 0.035 + 0.07 * i_), (0.30 - 0.02 * (i_ % 3), 0.22, 0.065), pap_[i_ % 3], 0.004, rot=(0, 0, math.radians(17 * i_ - 30)))
 # rug under the cast
 rug = DP.colour_pbr("dirty_carpet", f3("RUGC", ".25,.04,.03"), tile=0.6, keep_hue=0.4)
 if E("RUGART", "0") == "1":   # S133 blind readers x4: 'noisy photographic rug' -> Rick rugs = bold flat motifs (big medallion, navy border, gold stars), own design art/rug_bold.png
@@ -183,7 +202,7 @@ lp = DP.colour_pbr("metal_plate", (.05, .045, .04), tile=0.3)
 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.16, depth=0.03, location=(1.0, 2.4, 0.015)); bpy.context.object.data.materials.append(lp)
 bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.015, depth=1.45, location=(1.0, 2.4, 0.74)); bpy.context.object.data.materials.append(lp)
 shade_m = bpy.data.materials.new("rk_lampshade"); shade_m.use_nodes = True; sp_ = shade_m.node_tree.nodes["Principled BSDF"]; sp_.inputs["Base Color"].default_value = (0.85, 0.70, 0.45, 1)
-sp_.inputs["Transmission Weight"].default_value = 0.0; sp_.inputs["Emission Color"].default_value = (1.0, 0.68, 0.35, 1); sp_.inputs["Emission Strength"].default_value = 1.2
+sp_.inputs["Transmission Weight"].default_value = 0.0; sp_.inputs["Emission Color"].default_value = (1.0, 0.68, 0.35, 1); sp_.inputs["Emission Strength"].default_value = float(E("SHADEE", "1.2"))   # S143 blind: "no glowing practicals"
 bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.24, radius2=0.15, depth=0.28, location=(1.0, 2.4, 1.55), end_fill_type="NOTHING"); s_ = bpy.context.object; s_.data.materials.append(shade_m)
 s_.modifiers.new("t", "SOLIDIFY").thickness = 0.005
 plight("floorlamp", (1.0, 2.4, 1.5), float(E("LAMPW", "90")))
@@ -241,6 +260,9 @@ if E("CAMFILL", "0") != "0":
     kd = bpy.data.lights.new("camfill", "AREA"); kd.energy = float(E("CAMFILL")); kd.color = (1.0, 0.85, 0.7); kd.size = 1.5
     k2 = bpy.data.objects.new("camfill", kd); k2.location = f3("CAMFILLL", "0.8,-2.6,2.2"); k2.rotation_euler = (math.radians(60), 0, math.radians(20)); col.objects.link(k2)
     k2.visible_camera = False; k2.visible_glossy = False
+if E("FLOORFILL", "0") != "0":   # S143 Rick interiors keep the floor/rug lit (lower third luma 56-116 vs ours 26): warm overhead soft fill on the foreground floor
+    kd = bpy.data.lights.new("floorfill", "AREA"); kd.energy = float(E("FLOORFILL")); kd.color = f3("FLOORFC", "1.0,.80,.58"); kd.size = 2.6
+    k3 = bpy.data.objects.new("floorfill", kd); k3.location = f3("FLOORFL", "0.2,-0.9,2.6"); col.objects.link(k3); k3.visible_camera = False; k3.visible_glossy = False
 DP.run([("door", "white_planks_clean", (.55, .52, .45), 0.8)])
 if E("CHAR", "1") == "1":
     S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "0.2,-0.7,0"), height=1.3, yaw=math.radians(float(E("CHARYAW", "0"))), name="ca")

@@ -15,7 +15,7 @@ kv = dict(a.split("=", 1) for a in args if "=" in a)
 MODES = {   # S105 tuning on presets vs Rick #21/#23/#25
     "day": dict(EXPOADJ="-0.2", PSKY="1", PSKYCOV="0.5", PSKYSTR="1.0,1.3", PSKYSC="1.3", PSKYL="1.0,.97,.93", PSKYB=".55,.60,.72", FINVIG="0.15", GLOWMIX="-0.6", GLOWSIZE="7"),
     "night": dict(EXPOADJ="-0.7", PSKY="1", PSKYCOV="0.55", PSKYL=".30,.34,.46", PSKYB=".07,.09,.16", FINVIG="0.4", FINLIFT=".96,.98,1.06", FINGAIN="1.07,1.0,.92", GLOWMIX="0.0", GLOWSIZE="9", GLOWTH="0.5"),
-    "interior": dict(EXPOADJ="-0.2", GRIME="0.45", PSKY="0", FINVIG="0.42", FINLIFT="1.0,1.0,.98", FINGAIN="1.05,1.0,.93", GLOWMIX="-0.85", GLOWSIZE="8", GLOWTH="0.7"),  # S128 blind r11: less orange, darker edges
+    "interior": dict(EXPOADJ="-0.2", GRIME="0.45", PSKY="0", FLOORFILL="0", FINVIG="0.42", FINLIFT="1.0,1.0,.98", FINGAIN="1.05,1.0,.93", GLOWMIX="-0.85", GLOWSIZE="8", GLOWTH="0.7"),  # S128 blind r11: less orange, darker edges
 }
 for k, v in MODES.get(kv.get("MODE", "day"), {}).items(): os.environ.setdefault(k, v)
 for k, v in kv.items(): os.environ[k] = v
@@ -76,6 +76,17 @@ def set_lights(sc):
                 import math; o.data.spot_size = min(o.data["rkcone"], math.radians(cone)); o.data.spot_blend = max(o.data.spot_blend, 0.4); n += 1
         elif any(t in nm for t in ("lampkey", "lampglow", "nlamp")):   # S121: warm pools, no AgX white hot spot
             o.data.color = tuple(float(v) for v in os.environ.get("LAMPC", "1,.5,.2").split(",")); n += 1
+    for L_ in ints:   # S143 opt-in FLOORFILL=W (pilot rooms already sit at bottom luma ~90, inside the Rick band 56-116; use only when the lower third is < 56). Rick interiors keep the floor/rug lit (lower third luma 56-116, ours 26) -> warm soft overhead fill on the cast's floor area
+        key = sc.objects.get(L_ + "_key"); ff = float(os.environ.get("FLOORFILL", "0"))
+        if key is None or ff <= 0: continue
+        kx = key.matrix_world.translation.x
+        cs = [o.matrix_world.translation for o in sc.objects if o.name.startswith("CS_") and abs(o.matrix_world.translation.x - kx) < 4]
+        c = (sum(v.x for v in cs) / len(cs), sum(v.y for v in cs) / len(cs), min(v.z for v in cs)) if cs else tuple(key.matrix_world.translation)
+        o = sc.objects.get(L_ + "_rkfloorfill")
+        if o is None:
+            d = bpy.data.lights.new(L_ + "_rkfloorfill", "AREA"); d.size = 2.6; d.color = (1.0, .80, .58)
+            o = bpy.data.objects.new(L_ + "_rkfloorfill", d); sc.collection.objects.link(o); o.visible_camera = False; o.visible_glossy = False
+        o.data.energy = ff; o.location = (c[0], c[1] - 0.3, c[2] + 2.6); o.rotation_euler = (0, 0, 0); n += 1
     return n
 
 def set_floors(sc):

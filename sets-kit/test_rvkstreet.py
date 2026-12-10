@@ -257,6 +257,12 @@ if E("PHPROPS", "0") == "1":   # DRESSING R1-R8: real CC0 street props, near edg
             ph(rq.choice(kinds), (sx * (RW / 2 + rq.uniform(1.6, 2.6)), y, 0.12), rq.uniform(0, 360)); y += rq.uniform(5, 9)
     for nm, loc, rz in [(E("NEAR1", "planter_box_02"), (float(E("NEARX", "-2.9")), 1.2, 0.0), 10), ("metal_trash_can", (3.3, 1.6, 0.12), 0)]:
         ph(nm, loc, rz)
+    if E("NEARCAM", "0") == "1":   # S131 blind r11/r12 'empty clean pavement, blank foreground': edge-cut props in the camera's lower corners (Rick R1: near object ~80 % of frames)
+        cx_, cy_, _cz = f3("CAMLOC", "-4.9,-1.4,1.5"); yw_ = math.radians(float(E("YAW", "20")))
+        fw_ = (-math.sin(yw_), math.cos(yw_)); rt_ = (math.cos(yw_), math.sin(yw_))
+        for spec in E("NEARCAMP", "wooden_bucket_01:1.5:0.62:20;planter_box_02:2.1:-0.95:80").split(";"):
+            nm_, d_, r_, rz_ = spec.split(":"); d_, r_ = float(d_), float(r_)
+            ph(nm_, (cx_ + fw_[0] * d_ + rt_[0] * r_, cy_ + fw_[1] * d_ + rt_[1] * r_, 0.12), float(rz_))
 if E("SHOP", "0") == "1":   # S96 bookshop exterior (S02/S03): shopfront with a bare toy window on the near left house; red postboxes (S11)
     import buildings as B
     SY0 = float(E("SHOPY", "3.0")); SWD = float(E("SHOPW", "4.4")); xf_ = -(RW / 2 + 3.0)

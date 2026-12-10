@@ -1,5 +1,5 @@
 @echo off
-rem rvk7j pilot v6 = v5 + feetlock (7vfm7p 9864102) + S06 pairstage (d6e3183) + gesthold lead holds (6dd62c6). v5 = v4 + rule 691 bean body (ygfz4h 82e81ce5 bodycards16b + beanpass), seatlegs (7vfm7p 37734f4, SITDIR), sets yzrarr 2eec613f post-pass (painted floors + rug, PLANKC warmer for Standard view). v4 was: rvk7h pilot v4 = full DEFAULT_BUILD step 4 order from rvk7_*.blend (motion 7vfm7p eafc496, sets yzrarr 15c859d, s12fix). was: rvk7g pilot (= rvk7f + motion sitfix/eyeline, 7vfm7p b22e8ac) (Dec 9): rvk7p + owner-approved faces/costumes (faces thread ygfz4h ac5add2: face2cards, bodycards16, hat3d_rick, body16 shoulders).
+rem rvk7j pilot v6 = v5 + feetlock (7vfm7p 9864102) + S06 pairstage (d6e3183) + gesthold lead holds (6dd62c6) + propsettle (standing props onto real surfaces) + CLIPGATE (blocking contact/clip gate before render). v5 = v4 + rule 691 bean body (ygfz4h 82e81ce5 bodycards16b + beanpass), seatlegs (7vfm7p 37734f4, SITDIR), sets yzrarr 2eec613f post-pass (painted floors + rug, PLANKC warmer for Standard view). v4 was: rvk7h pilot v4 = full DEFAULT_BUILD step 4 order from rvk7_*.blend (motion 7vfm7p eafc496, sets yzrarr 15c859d, s12fix). was: rvk7g pilot (= rvk7f + motion sitfix/eyeline, 7vfm7p b22e8ac) (Dec 9): rvk7p + owner-approved faces/costumes (faces thread ygfz4h ac5add2: face2cards, bodycards16, hat3d_rick, body16 shoulders).
 rem Waits for GPU_FREE_rvk7p. Writes only under D:\AI\MVP-render\rvk7. Launch via WMI.
 set JOB=rvk7j
 set B=D:\AI\MVP-render\blender-4.2.23-windows-x64\blender.exe
@@ -48,6 +48,7 @@ set C16HATS=%W%\c16\costumes16\hats
 set CASTJSON=%S%\cast.json
 for %%m in (day interior night) do "%B%" -b %W%\rvk7_%%m.blend -P %S%\rvk7faces.py -- %W%\rvk7j_%%m.blend >> %LOG% 2>&1
 for %%m in (day interior night) do "%B%" -b %W%\rvk7j_%%m.blend -P %S%\beanpass.py -- %W%\rvk7j_%%m.blend >> %LOG% 2>&1
+for %%m in (day interior night) do "%B%" -b %W%\rvk7j_%%m.blend -P %S%\propsettle.py -- %W%\rvk7j_%%m.blend >> %LOG% 2>&1
 set N=%W%\rvk7j_night.blend
 set I=%W%\rvk7j_interior.blend
 set D=%W%\rvk7j_day.blend
@@ -75,6 +76,11 @@ set PLANKC2=.15,.075,.03
 "%B%" -b %N% -P %S%\rickfinish_post.py -- MODE=interior SAVE=%N% >> %LOG% 2>&1
 :render
 for %%m in (day interior night) do "%B%" -b %W%\rvk7j_%%m.blend -P %S%\nofs.py >> %LOG% 2>&1
+set GATEFAIL=0
+"%B%" -b %W%\rvk7j_day.blend -P %S%\clipgate.py -- %W%\gate_7j_day.json S04 S06 S07 S08 S11 >> %LOG% 2>&1 || set GATEFAIL=1
+"%B%" -b %W%\rvk7j_interior.blend -P %S%\clipgate.py -- %W%\gate_7j_interior.json S09 S10 >> %LOG% 2>&1 || set GATEFAIL=1
+"%B%" -b %W%\rvk7j_night.blend -P %S%\clipgate.py -- %W%\gate_7j_night.json S12 >> %LOG% 2>&1 || set GATEFAIL=1
+if "%GATEFAIL%"=="1" (echo %date% %time% CLIPGATE_BLOCKED >> %LOG% & echo CLIPGATE_BLOCKED > D:\AI\MVP-render\GPU_FREE_%JOB%.txt & exit /b 3)
 echo %date% %time% RENDER_START >> %LOG%
 "%B%" -b %W%\rvk7j_day.blend --threads 8 --python %R%\pcrender.py -- %W%\frames_7j S04 S06 S07 S08 S11 >> %W%\render_7j.log 2>&1
 "%B%" -b %W%\rvk7j_interior.blend --threads 8 --python %R%\pcrender.py -- %W%\frames_7j S09 S10 >> %W%\render_7j.log 2>&1

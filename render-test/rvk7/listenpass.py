@@ -10,6 +10,14 @@ OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context
 LW = os.environ.get('LWORDS', 'S12:847,868')   # "books" "Christmas" (narrator 690); NOT on "read"/"page": there the listeners are reading (look_down is the action)
 HOLD = int(os.environ.get('HOLD', 10)); LAG = int(os.environ.get('LAG', 4))
 PREF = ['happy', 'smile', 'open_smile', 'content', 'proud', 'grin', 'surprise', 'look_down', 'smug', 'wink']
+def _key(fc, f, v):   # insert() returns None in 4.2 on some hide_render curves (locked/discrete): fall back to editing/adding the point
+    kp = fc.keyframe_points.insert(f, v, options={'REPLACE'})
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if int(round(k.co[0])) == int(f)), None)
+        if kp is None:
+            fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = kp.handle_right = (f, v)
+    kp.interpolation = 'CONSTANT'; return kp
 if os.environ.get('LISTEN', '1') != '0':
     shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
     for spec in LW.split(';'):
@@ -37,9 +45,10 @@ if os.environ.get('LISTEN', '1') != '0':
                 new = cand[(words.index(w)) % len(cand)]
                 after = {k: fc.evaluate(E) for k, fc in fcs.items()}
                 for k, fc in fcs.items():
-                    fc.keyframe_points.insert(F, 0.0 if k == new else 1.0, options={'REPLACE'}).interpolation = 'CONSTANT'
+                    _key(fc, F, 0.0 if k == new else 1.0)
                     for f in range(F + 1, E):   # clear planned switches inside the reaction window
                         for kp in [kp for kp in fc.keyframe_points if int(round(kp.co[0])) == f]: fc.keyframe_points.remove(kp)
-                    fc.keyframe_points.insert(E, after[k], options={'REPLACE'}).interpolation = 'CONSTANT'
+                    _key(fc, E, after[k])
+                for fc in fcs.values(): fc.keyframe_points.sort(); fc.update()
                 print('LISTEN', S, ch.split('_', 1)[1], 'word', w, 'react', F, '->', E, cur[0], '->', new, '(lead %s)' % lead.split('_', 1)[1])
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('LISTEN_OK', OUT)

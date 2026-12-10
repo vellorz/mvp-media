@@ -16,6 +16,7 @@ import bpy, sys, os, math, re, zlib
 E = lambda k, d: float(os.environ.get(k, d))
 AX, AZ, AR, HZ = E('HP_AX', .010), E('HP_AZ', .007), E('HP_AR', 1.2), E('HP_HZ', .50)
 WALK = E('HP_WALK', .05)
+SEATX, SEATZ = E('HP_SEATX', .025), E('HP_SEATZ', .025)   # seated heads carry rule 461 alone (no _lean): 2.5 cm circle (motion thread S12: >= 1.5 px/f at 525-610 px/m)
 
 
 def _fc(ob, path, i):
@@ -51,6 +52,28 @@ def still_segments(root, f0, f1):
             if f - s >= 12: segs.append((s, f - 1))
             s = None
     return segs
+
+
+def _seatf(inst):
+    """frame -> True while <inst>_bodysit renders (its hide_render fcurve, else its static flag); None if no sit card"""
+    o = bpy.data.objects.get(inst + '_bodysit')
+    if o is None: return None
+    ad = o.animation_data
+    fc = ad.action.fcurves.find('hide_render') if ad and ad.action else None
+    if fc is None: return (lambda f: not o.hide_render)
+    return lambda f: fc.evaluate(f) < 0.5
+
+
+def _split_seated(segs, st):
+    out = []
+    for a, b in segs:
+        s0 = a; cur = st(a) if st else False
+        for f in range(a + 1, b + 2):
+            v = st(f) if (st and f <= b) else None
+            if f > b or v != cur:
+                if f - 1 - s0 >= 11: out.append((s0, f - 1, bool(cur)))
+                s0 = f; cur = v
+    return out
 
 
 def _shots(sc):
@@ -116,6 +139,7 @@ def run():
         twins = [hp] + ([O[inst + '_hp_SHW']] if O.get(inst + '_hp_SHW') else [])
         rnd = zlib.crc32(inst.encode()) / 2**32
         hz = HZ * (0.9 + 0.2 * rnd); ph = rnd * 2 * math.pi
+        segs = _split_seated(segs, _seatf(inst))
         for ob in twins:
             for path, i, amp, off in (('location', 0, AX, 0.0), ('location', 2, AZ, math.pi / 2), ('rotation_euler', 1, math.radians(AR), math.pi / 3)):
                 act, fc = _fc(ob, path, i)
@@ -123,15 +147,16 @@ def run():
                 seen.add((act.name, path, i))
                 for m in [m for m in fc.modifiers if m.type == 'FNGENERATOR' and getattr(m, 'name', '').startswith('headpass')]:
                     fc.modifiers.remove(m)
-                for a, b in segs:
+                for a, b, seated in segs:
                     m = fc.modifiers.new('FNGENERATOR')
                     try: m.name = 'headpass'
                     except Exception: pass
-                    m.function_type = 'SIN'; m.use_additive = True; m.amplitude = amp
+                    m.function_type = 'SIN'; m.use_additive = True
+                    m.amplitude = (SEATX if i == 0 else SEATZ) if (seated and path == 'location') else amp
                     m.phase_multiplier = 2 * math.pi * hz / sc.render.fps; m.phase_offset = ph + off; m.value_offset = 0.0
                     m.use_restricted_range = True; m.frame_start = a; m.frame_end = b; m.blend_in = 4; m.blend_out = 4
                 act['headbob'] = 1
-        done.append((inst, len(segs)))
+        done.append((inst, len(segs), sum(1 for x in segs if x[2])))
     print('HEADPASS_OK', len(done), done[:8])
 
 

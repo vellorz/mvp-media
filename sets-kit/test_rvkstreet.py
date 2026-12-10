@@ -243,7 +243,7 @@ if E("PHOTO2", "0") == "1":   # S80 scene kit on our own street: scanned CC0 sur
     swap["rk_snow"] = R.pbr("rk_psnow", A.tex("Snow010A"), tile=float(E("SNOWTILE", "1.2")), tint=tuple(float(v) for v in E("SNOWT", "0.95,0.97,1.0").split(",")), hue_jitter=0.0, normal=float(E("SNOWN", "2.0")))
     if E("ROADSNOW", "1") == "1":   # packed-snow road from the scan (blue-grey, tyre-polished), replaces the flat slush road
         swap["rk_snowroad"] = R.pbr("rk_psroad", A.tex(E("ROADTEX2", "Snow010A")), tile=float(E("ROADTILE2", "1.0")), tint=f3("ROADT2", ".50,.56,.72"), hue_jitter=0.0, normal=float(E("ROADN", "2.5")), rough_mul=0.7)
-    swap["rk_walk_rvk"] = R.pbr("rk_pwalk", A.tex(E("WALKTEX", "PavingStones138")), tile=1.5, tint=(0.75, 0.80, 0.95), hue_jitter=0.02)
+    swap["rk_walk_rvk"] = R.pbr("rk_pwalk", A.tex(E("WALKTEX", "PavingStones138")), tile=1.5, tint=f3("WALKT", ".75,.80,.95"), hue_jitter=0.02)   # S145 WALKT: darker night walk keeps warm pools orange (AgX whites out bright snow)
     for o in bpy.data.objects:
         if o.type == "MESH":
             for sl in o.material_slots:
@@ -326,6 +326,29 @@ if E("SNOWLIFE", "0") == "1":   # S103 blind reader: snow sidewalk = uniform pla
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "20")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_end = 5000
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "0.4,-3.0,1.5"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "0"))))
+# S145 (ported from test_harbour S101; strict blind: night street "plain gradient sky, no moon"): ---- MOOND=1: Rick #25 big full moon disc low over the horizon (pale, faint maria, soft glow ring), placed along a view direction
+if E("MOOND", "0") == "1":
+    ma = math.radians(float(E("MOONAZ", "-14"))); me_ = math.radians(float(E("MOONEL", "9"))); dist = 900.0
+    dvec = Vector((-math.sin(ma) * math.cos(me_), math.cos(ma) * math.cos(me_), math.sin(me_)))
+    rad = dist * math.tan(math.radians(float(E("MOONA", "6.5")) / 2))
+    mm = bpy.data.materials.new("rk_moondisc"); mm.use_nodes = True; Nn, Ll = mm.node_tree.nodes, mm.node_tree.links; [Nn.remove(n_) for n_ in list(Nn)]
+    tc_ = Nn.new("ShaderNodeTexCoord"); nz_ = Nn.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 3.0; nz_.inputs["Detail"].default_value = 2.0; Ll.new(tc_.outputs["Object"], nz_.inputs["Vector"])
+    cr_ = Nn.new("ShaderNodeValToRGB"); Ll.new(nz_.outputs["Fac"], cr_.inputs[0]); cr_.color_ramp.elements[0].position = 0.5; cr_.color_ramp.elements[0].color = (0.80, 0.82, 0.86, 1); cr_.color_ramp.elements[1].position = 0.62; cr_.color_ramp.elements[1].color = (1, 1, 1, 1)
+    em_ = Nn.new("ShaderNodeEmission"); em_.inputs["Strength"].default_value = float(E("MOONDE", "6")); Ll.new(cr_.outputs["Color"], em_.inputs[0])
+    out_ = Nn.new("ShaderNodeOutputMaterial"); Ll.new(em_.outputs[0], out_.inputs[0])
+    bpy.ops.mesh.primitive_circle_add(vertices=64, radius=rad, fill_type="NGON", location=tuple(Vector(f3("CAMLOC", "-0.6,-0.4,1.3")) + dvec * dist))
+    md = bpy.context.object; md.data.materials.append(mm); md.rotation_euler = dvec.to_track_quat("Z", "Y").to_euler(); md.visible_shadow = False
+    md.visible_diffuse = False; md.visible_glossy = E("MOONGLOSS", "1") == "1"
+    gm = bpy.data.materials.new("rk_moonglow"); gm.use_nodes = True; gn, gl_ = gm.node_tree.nodes, gm.node_tree.links; [gn.remove(n_) for n_ in list(gn)]
+    gtc = gn.new("ShaderNodeTexCoord"); gg = gn.new("ShaderNodeTexGradient"); gg.gradient_type = "SPHERICAL"; gl_.new(gtc.outputs["Object"], gg.inputs[0])
+    gmap = gn.new("ShaderNodeMapping"); gmap.inputs["Scale"].default_value = (1 / (rad * 2.2), 1 / (rad * 2.2), 1); gl_.new(gtc.outputs["Object"], gmap.inputs[0]); gl_.new(gmap.outputs[0], gg.inputs[0])
+    gp = gn.new("ShaderNodeMath"); gp.operation = "POWER"; gl_.new(gg.outputs["Fac"], gp.inputs[0]); gp.inputs[1].default_value = float(E("GLOWP", "4.0"))
+    ge = gn.new("ShaderNodeEmission"); ge.inputs["Color"].default_value = (0.75, 0.80, 0.95, 1); gl_.new(gp.outputs[0], ge.inputs["Strength"])
+    gtr = gn.new("ShaderNodeBsdfTransparent"); gmx = gn.new("ShaderNodeAddShader"); gl_.new(ge.outputs[0], gmx.inputs[0]); gl_.new(gtr.outputs[0], gmx.inputs[1])
+    gout = gn.new("ShaderNodeOutputMaterial"); gl_.new(gmx.outputs[0], gout.inputs[0])
+    bpy.ops.mesh.primitive_plane_add(size=rad * 4.4, location=tuple(Vector(f3("CAMLOC", "-0.6,-0.4,1.3")) + dvec * (dist + 5)))
+    gw = bpy.context.object; gw.data.materials.append(gm); gw.rotation_euler = md.rotation_euler; gw.visible_shadow = False; gw.visible_diffuse = False
+    gw.hide_render = E("MOONCARD", "1") == "0"
 R.haze(start=60, depth=900, amount=float(E("HAZE", "0.3")), color=f3("HAZEC", ".10,.16,.35"))
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.15")), exposure=float(E("EXPO", "0.0")))
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

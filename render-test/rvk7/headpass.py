@@ -1,4 +1,4 @@
-# vendored from ygfz4h b9642cde gap-audit/kit/face2/headpass.py (faces thread owns it; re-vendor on update)
+# vendored from ygfz4h 88b27c1f gap-audit/kit/face2/headpass.py (faces thread owns it; re-vendor on update)
 """headpass (faces thread, Dec 10 2026; owner v4 note: only the postman bobbed, hasty): ONE head-motion pass for every standing or
 seated character on a BUILT blend, so all heads live the same way (Rick FM1: the head drifts/bobs on most face-frames).
 Split with the motion thread: this pass owns <inst>_hp (head pivot: hair, hats, face cards ride it); idlefloor.py owns _lean/hands
@@ -9,7 +9,7 @@ x +-AX m, z +-AZ m, roll +-AR deg, phase/freq seeded per character so heads neve
 (.023/.016 HW at the 0.43 m head: inside Rick's 0.02-0.04 HW talk bob, above his 0.005-0.02 drift), AR 1.2 deg.
 Implemented as additive SIN F-modifiers restricted to each still segment (>= 12 f, 4 f blend in/out) on hp location x/z +
 rotation y; existing keys (react, eyeline, sit) stay underneath.
-   blender -b X.blend -P headpass.py -- OUT.blend      env HEADPASS=0 off; HP_AX/HP_AZ/HP_AR/HP_HZ override; HP_WALK=.05 m/16 f
+   blender -b X.blend -P headpass.py -- OUT.blend      env SHOTS=S12,S13 (default: scene['shots']); HEADPASS=0 off; HP_AX/HP_AZ/HP_AR/HP_HZ override; HP_WALK=.05 m/16 f
 Talk bob on spoken lines (rule 635) is not in the pilot (narration only); add facemotion R8 keys via headbob.key() when a
 character speaks."""
 import bpy, sys, os, math, re, zlib
@@ -30,11 +30,20 @@ def _fc(ob, path, i):
     return act, fc
 
 
+def _locf(root):
+    """root location as a function of frame from its own fcurves (no frame_set: ~1000x faster than depsgraph stepping)"""
+    ad = root.animation_data; base = list(root.location)
+    fcs = {c.array_index: c for c in (ad.action.fcurves if ad and ad.action else []) if c.data_path == 'location'}
+    if not fcs: return None
+    return lambda f: [fcs[i].evaluate(f) if i in fcs else base[i] for i in range(3)]
+
+
 def still_segments(root, f0, f1):
-    sc = bpy.context.scene; P = {}
-    for f in range(f0, f1 + 1):
-        sc.frame_set(f); P[f] = root.matrix_world.translation.copy()
-    mov = {f: (P[min(f1, f + 8)] - P[max(f0, f - 8)]).length > WALK for f in P}
+    L = _locf(root)
+    if L is None: return [(f0, f1)] if f1 - f0 >= 11 else []
+    P = {f: L(f) for f in range(f0, f1 + 1)}
+    d = lambda p, q: math.sqrt(sum((x - y) ** 2 for x, y in zip(p, q)))
+    mov = {f: d(P[min(f1, f + 8)], P[max(f0, f - 8)]) > WALK for f in P}
     segs = []; s = None
     for f in range(f0, f1 + 2):
         still = f <= f1 and not mov[f]
@@ -45,15 +54,36 @@ def still_segments(root, f0, f1):
     return segs
 
 
+def _shots(sc):
+    """{shot: (f0, f1)} from scene['shots'] (pilot layout), else one range = the scene; env SHOTS=S12,S13 restricts"""
+    import json
+    raw = sc.get('shots')
+    if raw is None: sh = {'ALL': (sc.frame_start, sc.frame_end)}
+    else:
+        sh = json.loads(raw) if isinstance(raw, str) else {k: list(v) for k, v in raw.items()}
+        sh = {k: (int(v[0]), int(v[1])) for k, v in sh.items()}
+    only = [x for x in os.environ.get('SHOTS', '').split(',') if x]
+    return {k: v for k, v in sh.items() if not only or k in only}
+
+
+def _chars(S):
+    O = bpy.data.objects
+    if S == 'ALL': return sorted(o.name[:-3] for o in O if re.search(r'_hp$', o.name) and o.name[:-3] in O)
+    c = bpy.data.collections.get('CHR_' + S)
+    names = {o.name for o in c.all_objects} if c else {o.name for o in O if o.name.startswith(S + '_')}
+    return sorted(n for n in names if re.match(re.escape(S) + r'_[^_]+$', n) and (n + '_hp') in O)
+
+
 def run():
     if os.environ.get('HEADPASS', '1') == '0': print('HEADPASS off'); return
-    sc = bpy.context.scene; f0, f1 = sc.frame_start, sc.frame_end; O = bpy.data.objects
+    sc = bpy.context.scene; O = bpy.data.objects
+    SEGS = {}
+    for S, (a, b) in sorted(_shots(sc).items()):
+        for inst in _chars(S): SEGS.setdefault(inst, []).extend(still_segments(O[inst], a, b))
     done = []; seen = set()
-    for hp in [o for o in O if re.search(r'_hp$', o.name)]:
-        inst = hp.name[:-3]; root = O.get(inst)
-        if root is None: continue
+    for inst, segs in SEGS.items():
+        hp = O[inst + '_hp']
         twins = [hp] + ([O[inst + '_hp_SHW']] if O.get(inst + '_hp_SHW') else [])
-        segs = still_segments(root, f0, f1)
         rnd = zlib.crc32(inst.encode()) / 2**32
         hz = HZ * (0.9 + 0.2 * rnd); ph = rnd * 2 * math.pi
         for ob in twins:
@@ -64,7 +94,9 @@ def run():
                 for m in [m for m in fc.modifiers if m.type == 'FNGENERATOR' and getattr(m, 'name', '').startswith('headpass')]:
                     fc.modifiers.remove(m)
                 for a, b in segs:
-                    m = fc.modifiers.new('FNGENERATOR'); m.name = 'headpass'
+                    m = fc.modifiers.new('FNGENERATOR')
+                    try: m.name = 'headpass'
+                    except Exception: pass
                     m.function_type = 'SIN'; m.use_additive = True; m.amplitude = amp
                     m.phase_multiplier = 2 * math.pi * hz / sc.render.fps; m.phase_offset = ph + off; m.value_offset = 0.0
                     m.use_restricted_range = True; m.frame_start = a; m.frame_end = b; m.blend_in = 4; m.blend_out = 4

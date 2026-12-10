@@ -12,6 +12,7 @@ if os.environ.get('STYLE16')=='1':   # the same costume switches the Reykjavik b
     import sil16,shade16,fabric16,details16,legink16
     sil16.apply(cast); shade16.apply(cast); fabric16.apply(cast); details16.apply(cast.X); legink16.apply(cast)
     import bean16; bean16.apply(cast)   # Dec 10 Rick bean torso (round bottom, legs inside, wider, gloss)
+    sys.path.insert(0,'/home/user/r31/costumes16/views'); import view16; os.environ.setdefault('VIEW16','1'); view16.apply(cast)   # rule 673 3/4 grammar (was missing from STYLE16)
 sys.path.insert(0,'/home/user/r31/costumes16/roles'); import body16; body16.apply(cast)
 hair16.apply(cast);glasses16.apply(cast);face2.apply(cast)
 sys.path.insert(0,'/home/user/r31/costumes16/fhair'); import fh16; fh16.apply(cast, force=True)

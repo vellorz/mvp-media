@@ -21,6 +21,7 @@ LEGU = 0.30                                                 # leg centre offset 
 LEGW = 22                                                   # leg tube px (.051 HW; Rick .05, was 28)
 BOUT = 15                                                   # body outline px (was 11)
 REST = -2.0                                                 # idle hang angle, deg (lib default -8 splayed the arms out)
+KIDARM = 0.80                                               # kid arm pivots scaled (kid body BSY .82 but arm cards adult size: mittens hung .2 HW low)
 SHX = 0.80                                                  # shoulder pivot x as a share of W
 KEEP = ('robe_ankle', 'robe_floor', 'dress_long', 'cape', 'tunic_flare', 'skirt_flare')
 
@@ -141,6 +142,16 @@ def lib_apply(L):
         except Exception: pass
         return ok(o, f, rot, *a, **kw)
     L.krot = krot
+    oc = L.char
+
+    def char(inst, kind, *a, **kw):
+        ch = oc(inst, kind, *a, **kw)
+        try:
+            if L.CI[kind].get('body') == 'kid':
+                for sx in (-1, 1): ch['A'][sx]['piv'].scale = (KIDARM,) * 3
+        except Exception as e: print('BEAN16 kidarm skip', e)
+        return ch
+    L.char = char
     L._BEAN16 = True
     return L
 
@@ -190,6 +201,7 @@ def post(kinds=None, body_of=None):
             ap = O.get(f'{inst}_ap{sx}{tw}')
             if not ap: continue
             shift(ap, 0.0, sx * SHX * W / 1000.0)
+            if b == 'kid': ap.scale = (KIDARM,) * 3
             ad = ap.animation_data; act = ad.action if ad and ad.action else None
             if act is not None and ('rot', act.name) in seen: continue
             if act is not None: seen.add(('rot', act.name))

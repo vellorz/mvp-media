@@ -16,7 +16,11 @@ def still(o):
 sc.frame_set(F)
 camv = O['cam_S11'].matrix_world.translation - O[ch].matrix_world.translation; camv.z = 0; camv.normalize()
 side = Vector((0, 0, 1)).cross(camv).normalized()
-for n in [o.name for o in O if o.name.startswith(ch) and o.animation_data]: still(O[n])
+def notrans(o):   # freeze transforms only; hide_render keys (which drawing/card shows) must keep working
+    ad = o.animation_data
+    if ad and ad.action:
+        for fc in [fc for fc in ad.action.fcurves if fc.data_path in ('location', 'rotation_euler', 'scale', 'rotation_quaternion')]: ad.action.fcurves.remove(fc)
+for n in [o.name for o in O if o.name.startswith(ch) and o.animation_data]: notrans(O[n])
 sc.frame_set(F)
 for tw in ('', '_SHW'):   # the root billboards to the camera (LOCKED_TRACK): bake it, then drop the constraint so the pitch holds
     r = O.get(ch + tw)

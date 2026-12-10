@@ -4,14 +4,16 @@
 # sofa front. This pass (after sitfix) cuts the legs off each S12 sit card (rows below its hem -> transparent, per-character material
 # copy) and adds two flat-ink curve tubes parented to the sit card, shown only while the sit card shows (hide_render keys copied).
 #   blender -b X.blend -P seatlegs.py -- OUT.blend    env SEATLEGS=0 off, CHARS (S12_grandma,S12_mum,S12_dad), HIPX .06, HIPUP .03,
-#   THIGH .12, KNEEX -.015, FEETIN -.02, YAW 0, FOOT .07, LEGR .009 (~.05 HW, Rick #02), FLOORZ (auto: sofa mesh min z)
+#   THIGH .18, KNEEX -.03, FEETIN -.06, YAW 0, FOOT .07, LEGR .011 (bean leg tube 22 px), FLOORZ (auto: sofa mesh min z)
+#   SITDIR=<bodycards dir> (e.g. bodycards16b): first swap each sit card's image to <kind>_btop.png from there (bean torso; the
+#   legs are drawn by this pass, so the sit card only needs the torso). Kind = the character's own body/btop/blegs texture name.
 # v1 (Dec 10): Rick #02 = near-frontal camera, thin shins straight down from the seat front, knees together. A 35 deg sideways
 # yaw read as legs swinging off the sofa; sit2's knees-bowed-out was a misread.
 import bpy, sys, os, numpy as np
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = lambda k, d: float(os.environ.get(k, d))
-HIPX = E('HIPX', .04); HIPUP = E('HIPUP', .03); THIGH = E('THIGH', .12); FOOT = E('FOOT', .07); LEGR = E('LEGR', .009)
+HIPX = E('HIPX', .04); HIPUP = E('HIPUP', .03); THIGH = E('THIGH', .18); FOOT = E('FOOT', .07); LEGR = E('LEGR', .011)
 def hem_row(px, w_, h_):
     a = px.reshape(h_, w_, 4)[::-1, :, 3] > 0.16; w = a.sum(1); top = int(np.argmax(w > 0)); mx = w.max()
     return next(r for r in range(top + int(0.2 * (h_ - top)), h_) if w[r] < 0.4 * mx)
@@ -30,6 +32,26 @@ if os.environ.get('SEATLEGS', '1') != '0':
         fcb = next(f for f in b.animation_data.action.fcurves if f.data_path == 'hide_render')
         f_sit = min(int(k.co[0]) for k in fcb.keyframe_points if k.co[0] > 0 and k.co[1] == 0) + 6
         # 1) torso-only sit card: rows below the hem cleared, on a per-character material copy (the twin shares the mesh/material slot)
+        SITDIR = os.environ.get('SITDIR')
+        if SITDIR:
+            import re
+            kind = None
+            for o in O:
+                if not o.name.startswith(ch + '_') or o.type != 'MESH' or 'bodysit' in o.name: continue
+                for s_ in o.material_slots:
+                    if not (s_.material and s_.material.use_nodes): continue
+                    for n in s_.material.node_tree.nodes:
+                        if n.type == 'TEX_IMAGE' and n.image:
+                            m_ = re.match(r'(.+?)_(btop|body|blegs)', os.path.basename(n.image.filepath or n.image.name)); kind = kind or (m_ and m_.group(1))
+            fp = os.path.join(SITDIR, f'{kind}_btop.png')
+            if kind and os.path.exists(fp):
+                bim = bpy.data.images.load(fp); bim.pack()
+                for tw in ('', '_SHW'):
+                    bo = O.get(ch + '_bodysit' + tw)
+                    for s_ in (bo.material_slots if bo else []):
+                        for n in s_.material.node_tree.nodes:
+                            if n.type == 'TEX_IMAGE': n.image = bim
+                print('SEATLEGS sit card <-', fp)
         tex = next(nd for s in b.material_slots for nd in s.material.node_tree.nodes if nd.type == 'TEX_IMAGE'); im = tex.image
         w_, h_ = im.size; px = np.array(im.pixels[:]); hr = hem_row(px, w_, h_)
         a = px.reshape(h_, w_, 4).copy(); cut = h_ - 1 - (hr + 4)          # pixel rows are bottom-up
@@ -55,8 +77,8 @@ if os.environ.get('SEATLEGS', '1') != '0':
         lf = (Matrix.Rotation(math.radians(yaw), 3, 'Z') @ fwd).normalized(); ls = Vector((0, 0, 1)).cross(lf).normalized()
         for s in (-1, 1):
             hip = Vector((ctr.x, ctr.y, hz + HIPUP)) + side * (s * HIPX) + fwd * 0.004
-            knee = hip + lf * THIGH + ls * (s * E('KNEEX', -.015)); knee.z = hz + 0.01   # knees together (Rick #02)
-            foot = knee + lf * 0.03 - ls * (s * E('FEETIN', -.02)); foot.z = FLOOR + LEGR   # feet slightly apart
+            knee = hip + lf * THIGH + ls * (s * E('KNEEX', -.03)); knee.z = hz + 0.01   # knees together (Rick #02)
+            foot = knee + lf * 0.03 - ls * (s * E('FEETIN', -.06)); foot.z = FLOOR + LEGR   # knees together, feet apart (Rick #02 inverted V)
             toe = foot + lf * FOOT + ls * (s * 0.01)
             cu = bpy.data.curves.new(f'{ch}_seatleg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True
             # noodle leg (guide l.1426: curved limbs, no fixed knee): bezier, AUTO handles at hip/knee, VECTOR at the heel/toe

@@ -59,8 +59,12 @@ if os.environ.get('SEATLEGS', '1') != '0':
             foot = knee + lf * 0.03 - ls * (s * E('FEETIN', -.02)); foot.z = FLOOR + LEGR   # feet slightly apart
             toe = foot + lf * FOOT + ls * (s * 0.01)
             cu = bpy.data.curves.new(f'{ch}_seatleg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True
-            sp = cu.splines.new('POLY'); pts = [hip, knee, foot, toe]; sp.points.add(len(pts) - 1)
-            for p_, v in zip(sp.points, pts): p_.co = (v.x, v.y, v.z, 1)
+            # noodle leg (guide l.1426: curved limbs, no fixed knee): bezier, AUTO handles at hip/knee, VECTOR at the heel/toe
+            sp = cu.splines.new('BEZIER'); pts = [hip, knee, foot, toe]; sp.bezier_points.add(len(pts) - 1)
+            for i, (bp, v) in enumerate(zip(sp.bezier_points, pts)):
+                bp.co = v
+                bp.handle_left_type = bp.handle_right_type = ('AUTO' if (i < 2 and os.environ.get('NOODLE', '1') != '0') else 'VECTOR')
+            cu.resolution_u = 8
             for tw in ('', '_SHW'):
                 par = O.get(ch + '_bodysit' + tw)
                 if not par: continue

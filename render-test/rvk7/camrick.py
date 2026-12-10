@@ -89,6 +89,55 @@ report = []
 npush = 0
 nray = 0
 RAY = os.environ.get('RAY', '1') != '0'
+def fcv(ob, f):
+    ad = ob.animation_data; v = Vector(ob.location)
+    if ad and ad.action:
+        for fc in ad.action.fcurves:
+            if fc.data_path == 'location': v[fc.array_index] = fc.evaluate(f)
+    return v
+def falling(a, b):
+    """props whose keyed z drops >= 0.25 m inside the shot (poured/dropped/falling things): (name, f_start, f_end)."""
+    out = []; castp = tuple(o.name[:-3] + '_' for o in O if o.name.endswith('_hp'))
+    for ob in O:
+        if ob.name.startswith(castp) or ob.name.endswith('_hp') or ob.name + '_hp' in O: continue   # character parts are not props
+        ad = ob.animation_data
+        if not ad or not ad.action or ob.name.startswith(('cam_', 'tgt_')) or ob.type not in ('MESH', 'EMPTY', 'CURVE'): continue
+        fz = [fc for fc in ad.action.fcurves if fc.data_path == 'location' and fc.array_index == 2]
+        if not fz: continue
+        z = [fz[0].evaluate(f) for f in range(a, b + 1)]
+        i0 = max(range(len(z)), key=lambda i: z[i]); i1 = min(range(i0, len(z)), key=lambda i: z[i])
+        if z[i0] - z[i1] >= 0.25 and i1 - i0 >= 6: out.append((ob.name, a + i0, a + i1, z[i0] - z[i1]))
+    return sorted(out, key=lambda x: -x[3])
+ROLE = {}
+if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('PLAN', '1') != '0':
+    cand = []
+    for S, (a, b) in sorted(shots.items(), key=lambda x: x[1][0]):
+        cam = O.get('cam_' + S); tgt = O.get('tgt_' + S)
+        if not cam or not tgt or (want and S not in want.split(',')): continue
+        if not any(o.name.startswith(S + '_') and (o.name + '_hp') in O for o in O): continue
+        b2 = max(a, kick[S] - 16) if S in kick else b
+        if b2 - a < 23: continue
+        C0 = [fcv(cam, f) for f in range(a, b2 + 1)]; T0 = [fcv(tgt, f) for f in range(a, b2 + 1)]
+        ax = T0[0] - C0[0]; ax.z = 0; ax = ax.normalized() if ax.length > 1e-6 else Vector((0, 1, 0))
+        lat = sum(((C0[i + 1] - C0[i]) - ax * (C0[i + 1] - C0[i]).dot(ax)).length + ((T0[i + 1] - T0[i]) - ax * (T0[i + 1] - T0[i]).dot(ax)).length for i in range(len(C0) - 1))
+        alg = sum(abs((C0[i + 1] - C0[i]).dot(ax)) for i in range(len(C0) - 1))
+        dolly_in = (T0[-1] - C0[-1]).length < 0.92 * (T0[0] - C0[0]).length
+        cand.append(dict(S=S, ratio=lat / max(alg, 1e-3), lat=lat, dolly_in=dolly_in, fall=falling(a, b2)))
+    N = len(cand); pans = [c for c in cand if c['ratio'] > 1.5 and c['lat'] > 0.15]
+    keep_pan = max(0, round(0.18 * N))                    # Rick: pans ~18 % of moving frames -> keep about 1 shot in 5 as a pan
+    for c in cand:
+        if c['fall']: ROLE[c['S']] = ('tiltfollow', c['fall'][0][0])
+    pans = [c for c in pans if c['S'] not in ROLE]
+    pans.sort(key=lambda c: c['ratio'])                    # the least pan-led shots are cheapest to convert; keep the strongest tracks
+    for c in pans[:len(pans) - keep_pan]: ROLE[c['S']] = ('ray', None)
+    for c in pans[len(pans) - keep_pan:]: ROLE[c['S']] = ('pan', None)
+    want_pull = max(1, round(N / 4))
+    rays = [c['S'] for c in cand if ROLE.get(c['S'], ('',))[0] == 'ray']
+    npl = (len(rays) + 1) // 2                             # rays alternate pull/push starting with pull
+    for c in cand:
+        if npl >= want_pull: break
+        if c['S'] not in ROLE and c['dolly_in']: ROLE[c['S']] = ('pull', None); npl += 1
+    print('CAMRICK_PLAN', N, 'shots', {k: v[0] + ('' if not v[1] else ':' + str(v[1][0] if isinstance(v[1], tuple) else v[1])) for k, v in ROLE.items()}, 'keep_pan', keep_pan)
 if os.environ.get('CAMRICK', '1') != '0':
     for si, (S, (a, b)) in enumerate(sorted(shots.items(), key=lambda x: x[1][0])):
         cam = O.get('cam_' + S); tgt = O.get('tgt_' + S)
@@ -113,7 +162,8 @@ if os.environ.get('CAMRICK', '1') != '0':
         latm = sum(abs(((C[f + 1] - C[f]) - ax0 * (C[f + 1] - C[f]).dot(ax0)).length) for f in range(n - 1))
         alm = sum(abs((C[f + 1] - C[f]).dot(ax0)) for f in range(n - 1))
         tlat = sum(((T[f + 1] - T[f]) - ax0 * (T[f + 1] - T[f]).dot(ax0)).length for f in range(n - 1))
-        panny = RAY and (latm + tlat) > 1.5 * alm and (latm + tlat) > 0.15
+        role = ROLE.get(S, (None, None))
+        panny = RAY and ((role[0] == 'ray') if ROLE else ((latm + tlat) > 1.5 * alm and (latm + tlat) > 0.15))
         print("CAMRICK_LAT", S, round(latm, 2), round(tlat, 2), round(alm, 2), panny)
         def buildray(kind, chain=1.0):
             g0 = timemap(n, segs); g = [f + chain * (g0[f] - f) for f in range(n)]
@@ -169,12 +219,23 @@ if os.environ.get('CAMRICK', '1') != '0':
                  ('chain+tilt/2', 1.0, tilt0 / 2, False, 1.0), ('halfchain+lat+tilt', LAT, tilt0, False, 0.5), ('halfchain+tilt', 1.0, tilt0, False, 0.5),
                  ('tilt', 1.0, tilt0, False, 0.0), ('tilt/2', 1.0, tilt0 / 2, False, 0.0), ('chain', 1.0, 0, False, 1.0), ('halfchain', 1.0, 0, False, 0.5)]
         done = None
+        if role[0] == 'tiltfollow':   # aim follows the falling thing down to where it lands, then eases back to the framing
+            fo = O[role[1]]; zz = []
+            for f in range(n): sc.frame_set(a + f); zz.append(fo.matrix_world.translation.z)
+            def buildtf(k):
+                NC, NT = build(1.0, 0, False, 0.0); top = max(zz)
+                for f in range(n): NT[f] = Vector((NT[f].x, NT[f].y, NT[f].z + k * (zz[f] - top)))
+                return NC, NT
+            tries = [('tiltfollow', 1.0, 0, False, 1.0), ('tiltfollow/2', 1.0, 0, False, 0.5)] + tries
+        if role[0] == 'pull': tries = [('ray-pull', 1.0, 0, True, 1.0)] + tries
+        if role[0] == 'pan': tries = [t for t in tries if 'lat' not in t[0]]
         if panny:
             order = ['pull', 'push'] if nray % 2 == 0 else ['push', 'pull']; nray += 1
             tries = [('ray-' + k + c, 1.0, 0, k == 'pull', ch) for k in order for c, ch in (('', 1.0), ('/half', 0.5))] + tries
         for name, lat, tilt, pull, ch in tries:
             if pull and not pullable and not name.startswith('ray'): continue
-            if name.startswith('ray'): NC, NT = buildray(name[4:8].strip('/'), ch)
+            if name.startswith('tiltfollow'): NC, NT = buildtf(1.0 if ch == 1.0 else 0.5)
+            elif name.startswith('ray'): NC, NT = buildray(name[4:8].strip('/'), ch)
             else: NC, NT = build(lat, tilt, pull, ch)
             nb = check(NC, NT, pull) - base; print('CAMRICK_TRY', S, name, 'new faults', sorted(nb)[:4])
             if not nb: done = (name, NC, NT); break

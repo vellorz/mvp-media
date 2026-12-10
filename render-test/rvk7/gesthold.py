@@ -1,5 +1,4 @@
-# NOT A PILOT PASS (Dec 10): on the pilot it flattened story beats (S06 bookseller lifting the books, S07 fisherman) because
-# "lead = nearest the camera" picks the wrong character; gesture budgets belong in the build planner (combo assignment), see AX.21.
+# PILOT PASS with LEADS = the character the narration names per shot (nearest-camera picked wrong leads, AX.21).
 # gesthold (motion thread, Dec 10): fewer, held gestures like Rick.
 # Probe (/root/gest.py, gap AX.21): the pilot plays ~25 arm gestures (walk swings and drops excluded) in ~28 s across S04-S12 = ~2.5x
 # Rick's rate (guide bj: 144 labelled arm actions in 7 videos ~ 1 per 3 s per VIDEO; usually ONE arm/character acts, the others
@@ -25,7 +24,9 @@ if os.environ.get('GESTHOLD', '1') != '0':
                  and not o.name.endswith('_SHW') and O.get(o.name + '_h3-1')]
         if not roots: continue
         sc.frame_set((f1 + f2) // 2)
-        lead = min(roots, key=lambda r: (r.matrix_world.translation - cam.matrix_world.translation).length)
+        LM = dict(x.split(':') for x in os.environ.get('LEADS', 'S04:customs,S06:bookseller,S07:fisherman,S08:bookseller,S11:postman').split(',') if x)
+        lead = O.get(s + '_' + LM[s]) if s in LM else None   # the character the NARRATION names (nearest-camera picked wrong ones)
+        lead = lead or min(roots, key=lambda r: (r.matrix_world.translation - cam.matrix_world.translation).length)
         # sample hand-vs-shoulder per frame, plus walk state
         tr = {}
         for r in roots:

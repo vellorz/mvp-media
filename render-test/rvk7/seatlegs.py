@@ -94,13 +94,40 @@ if os.environ.get('SEATLEGS', '1') != '0':
             p0 = sum((O[ch + '_bodysit'].matrix_world @ Vector(c) for c in O[ch + '_bodysit'].bound_box), Vector()) / 8
             org = Vector((p0.x, p0.y, 3.0)); zs = None
             # the sofa mesh is hidden in the viewport (scene.ray_cast skips it): cast in each sofa mesh's local space
-            hits_ = []
-            for so in [O['N_sofa']] + list(O['N_sofa'].children_recursive):
-                if so.type != 'MESH': continue
-                mi = so.matrix_world.inverted(); lo = mi @ Vector((p0.x, p0.y, 3.0)); ld = (mi.to_3x3() @ Vector((0, 0, -1))).normalized()
-                ok, loc, nrm, idx = so.ray_cast(lo, ld)
-                if ok:
-                    zw = (so.matrix_world @ loc).z; hits_.append(so.name); zs = zw if zs is None else max(zs, zw)
+            # seat = highest prop surface under the body (any N_* mesh, so chairs/armchairs work too, e.g. S12 mum); hidden meshes
+            # need a local-space Object.ray_cast. If the set-back spot misses, step back toward the front edge.
+            hits_ = []; SEATS = [o for o in O if o.type == 'MESH' and o.name.startswith('N_')]
+            for stp in (0.0, .04, .08, .12, .16, .24):
+                q = p0 - bk * stp if SETBACK else p0
+                for so in SEATS:
+                    mi = so.matrix_world.inverted(); lo = mi @ Vector((q.x, q.y, p0.z + .2)); ld = (mi.to_3x3() @ Vector((0, 0, -1))).normalized()
+                    ok, loc, nrm, idx = so.ray_cast(lo, ld)
+                    if ok:
+                        zw = (so.matrix_world @ loc).z
+                        if zw > .2 and (zs is None or zw > zs): zs = zw; hits_ = [so.name, stp]
+                if zs is not None: break
+            if zs is None and O.get('N_sofa'):
+                # sitter placed past the sofa end (S12 mum at x 601.20, sofa x 598.65-600.95): slide her along the sofa onto its end seat
+                Sb = [so.matrix_world @ Vector(c) for so in [O['N_sofa']] + list(O['N_sofa'].children_recursive) if so.type == 'MESH' for c in so.bound_box]
+                lox, hix = min(v.x for v in Sb) + E('ENDPAD', .28), max(v.x for v in Sb) - E('ENDPAD', .28)
+                dx = min(max(p0.x, lox), hix) - p0.x
+                if abs(dx) > 1e-4:
+                    for tw in ('', '_SHW'):
+                        r = O.get(ch + tw); act = r.animation_data.action if r and r.animation_data else None
+                        if r is None or (act is not None and ('x' + act.name) in seen_): continue
+                        if act is not None: seen_.add('x' + act.name)
+                        fx = [fc for fc in (act.fcurves if act else []) if fc.data_path == 'location' and fc.array_index == 0]
+                        for fc in fx:
+                            for k in fc.keyframe_points:
+                                if k.co[0] >= fs - .5: k.co[1] += dx; k.handle_left[1] += dx; k.handle_right[1] += dx
+                        if not fx: r.location.x += dx
+                    bpy.context.view_layer.update(); sc.frame_set(f_sit); p0 = p0 + Vector((dx, 0, 0))
+                    for so in SEATS:
+                        mi = so.matrix_world.inverted(); lo = mi @ Vector((p0.x, p0.y, p0.z + .2)); ld = (mi.to_3x3() @ Vector((0, 0, -1))).normalized()
+                        ok, loc, nrm, idx = so.ray_cast(lo, ld)
+                        if ok:
+                            zw = (so.matrix_world @ loc).z
+                            if zw > .2 and (zs is None or zw > zs): zs = zw; hits_ = [so.name, 'slid %.2f' % dx]
             bb0 = [O[ch + '_bodysit'].matrix_world @ Vector(c) for c in O[ch + '_bodysit'].bound_box]
             z0_, z1_ = min(v.z for v in bb0), max(v.z for v in bb0)
             lift = 0.0
@@ -141,11 +168,11 @@ if os.environ.get('SEATLEGS', '1') != '0':
         # legs aim 3/4 to one side (Rick #24/#13: a seated body's legs read from a low camera only when they angle across the frame)
         from mathutils import Matrix
         import math
-        yaw = E('YAW', 0) * (1 if (ctr - cam).dot(side) > 0 else -1)
+        yaw = E('YAW', 30) * (1 if (ctr - cam).dot(side) > 0 else -1)
         lf = (Matrix.Rotation(math.radians(yaw), 3, 'Z') @ fwd).normalized(); ls = Vector((0, 0, 1)).cross(lf).normalized()
         for s in (-1, 1):
             hip = Vector((ctr.x, ctr.y, hz + HIPUP)) + side * (s * HIPX) + fwd * 0.004
-            knee = hip + lf * (THIGH + E('SETBACK', .16)) + ls * (s * E('KNEEX', .05)); knee.z = hz - E('KNEEDROP', .10)   # front camera: thighs read as short diagonals down-out to a bent knee
+            knee = hip + lf * (E('SETBACK', .16) + E('OVER', .05)) + ls * (s * E('KNEEX', .035)); knee.z = hz + LEGR + .01   # thighs LIE on the cushion to a knee just past the front edge, then the shin drops (real sitting geometry)
             foot = knee + lf * 0.03 - ls * (s * E('FEETIN', 0.0)); foot.z = FLOOR + LEGR   # shins hang straight down (no tripod)
             toe = foot + lf * FOOT + ls * (s * 0.01)
             cu = bpy.data.curves.new(f'{ch}_seatleg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True

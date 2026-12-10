@@ -10,7 +10,7 @@ lib_apply(L) BEFORE building characters (GEO shoulder pivots + rest-hang angle).
 import math, os, inspect
 
 
-W16 = {'kid': 128, 'short': 140, 'tall': 155, 'round': 194}   # half-width px (head 430): .60/.65/.72/.90 HW
+W16 = {'kid': 116, 'short': 130, 'tall': 139, 'round': 185}   # half-width px (head disc 430 + ink): rig pixel scan Dec 10 02:40Z torso/head fishwife .66, teacher .70, choirman .84 vs Rick .64/.72/.90 (v1 140/155/194 read .73+); v3 grid read short .61 round .82 -> 130/185
 DROP = 34                                                   # upper body moved down 34 rows (legs 1.26 -> ~1.18 HW; Rick 1.09-1.30, C16 n=13 1.20 HH)
 Y0 = 98 + DROP
 Y1 = 500 + DROP                                                    # lowest row of the round bottom (1050-row card)
@@ -131,7 +131,7 @@ def lib_apply(L):
     """shoulder pivots on the bean sides + near-vertical idle hang (call before L.char)"""
     if getattr(L, '_BEAN16', False): return L
     for k, W in W16.items():
-        if k in L.GEO: t, _, z = L.GEO[k]; L.GEO[k] = (round(t - DROP / 1000.0, 4), round(SHX * W / 1000.0, 4), round(z - DROP / 1000.0, 4))
+        if k in L.GEO: t, _, z = L.GEO[k]; L.GEO[k] = (round(t - DROP / 1000.0, 4), round(SHX * W / 1000.0, 4), z)   # shoulder z kept: mittens land at the bottom row (Rick)
     ok = L.krot; r8 = math.radians(8)
 
     def krot(o, f, rot, *a, **kw):
@@ -189,7 +189,7 @@ def post(kinds=None, body_of=None):
         for sx in (-1, 1):
             ap = O.get(f'{inst}_ap{sx}{tw}')
             if not ap: continue
-            shift(ap, DROP * q / 1000.0, sx * SHX * W / 1000.0)
+            shift(ap, 0.0, sx * SHX * W / 1000.0)
             ad = ap.animation_data; act = ad.action if ad and ad.action else None
             if act is not None and ('rot', act.name) in seen: continue
             if act is not None: seen.add(('rot', act.name))

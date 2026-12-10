@@ -34,7 +34,18 @@ def tin_mat(name, rgb, axis="Y", pitch=0.076):
     mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = 2 * math.pi / pitch; L.new(sp.outputs[axis], mu.inputs[0])
     sn = N.new("ShaderNodeMath"); sn.operation = "SINE"; L.new(mu.outputs[0], sn.inputs[0])
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; bp.inputs["Distance"].default_value = 0.01; L.new(sn.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], p.inputs["Normal"])
-    p.inputs["Base Color"].default_value = (*rgb, 1); p.inputs["Roughness"].default_value = 0.45; p.inputs["Metallic"].default_value = 0.1; return m
+    p.inputs["Base Color"].default_value = (*rgb, 1); p.inputs["Roughness"].default_value = 0.45; p.inputs["Metallic"].default_value = 0.1
+    d_ = float(E("TINDIRT", "0"))
+    if d_ > 0:   # S142 readers: 'clean uniform corrugated siding' -> weathering: vertical rain streaks + darker grime band at the foot
+        ms_ = N.new("ShaderNodeMapping"); ms_.inputs["Scale"].default_value = (4.0, 4.0, 0.35); L.new(tc.outputs["Object"], ms_.inputs[0])
+        nz_ = N.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 3.0; nz_.inputs["Detail"].default_value = 4; L.new(ms_.outputs[0], nz_.inputs["Vector"])
+        mr_ = N.new("ShaderNodeMapRange"); mr_.inputs["From Min"].default_value = 0.4; mr_.inputs["From Max"].default_value = 0.7; mr_.inputs["To Min"].default_value = 1.0 - d_; L.new(nz_.outputs["Fac"], mr_.inputs["Value"])
+        tw_ = N.new("ShaderNodeNewGeometry"); sw_ = N.new("ShaderNodeSeparateXYZ"); L.new(tw_.outputs["Position"], sw_.inputs[0])
+        fb_ = N.new("ShaderNodeMapRange"); fb_.inputs["From Min"].default_value = 0.15; fb_.inputs["From Max"].default_value = 0.9; fb_.inputs["To Min"].default_value = 1.0 - 0.8 * d_; L.new(sw_.outputs["Z"], fb_.inputs["Value"])
+        m1_ = N.new("ShaderNodeMath"); m1_.operation = "MULTIPLY"; L.new(mr_.outputs[0], m1_.inputs[0]); L.new(fb_.outputs[0], m1_.inputs[1])
+        cm_ = N.new("ShaderNodeMix"); cm_.data_type = "RGBA"; cm_.blend_type = "MULTIPLY"; cm_.inputs["Factor"].default_value = 1.0; cm_.inputs["A"].default_value = (*rgb, 1)
+        L.new(m1_.outputs[0], cm_.inputs["B"]); L.new(cm_.outputs["Result"], p.inputs["Base Color"])
+    return m
 def gable_roof(name, cx, cy, w, d, z, h, mat, along="Y"):
     me = bpy.data.meshes.new(name); x, y = w / 2 + 0.35, d / 2 + 0.35
     vs = [(-x, -y, 0), (x, -y, 0), (x, y, 0), (-x, y, 0), (0, -y, h), (0, y, h)]   # ridge along Y

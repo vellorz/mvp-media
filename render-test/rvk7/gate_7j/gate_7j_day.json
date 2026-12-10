@@ -1,0 +1,81 @@
+{
+ "fails": [
+  {
+   "kind": "BOB",
+   "shot": "S08",
+   "frame": 511,
+   "who": "S08_bookseller",
+   "val": 0.238,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 511
+  },
+  {
+   "kind": "BOB",
+   "shot": "S11",
+   "frame": 730,
+   "who": "S11_boy",
+   "val": 0.104,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 730
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S06",
+   "frame": 355,
+   "who": "S06_bookseller_h3-1",
+   "val": 0.038,
+   "msg": "single-frame hand jump",
+   "to": 355
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S06",
+   "frame": 332,
+   "who": "S06_fishwife_h3-1",
+   "val": 0.039,
+   "msg": "single-frame hand jump",
+   "to": 334
+  }
+ ],
+ "notes": [
+  {
+   "shot": "S04",
+   "bob_hw": {
+    "S04_customs": 0.017
+   }
+  },
+  {
+   "shot": "S06",
+   "bob_hw": {
+    "S06_fishwife": 0.036
+   }
+  },
+  {
+   "shot": "S07",
+   "bob_hw": {
+    "S07_fisherman": 0.094
+   }
+  },
+  {
+   "shot": "S08",
+   "bob_hw": {
+    "S08_bookseller": 0.238
+   }
+  },
+  {
+   "shot": "S11",
+   "bob_hw": {
+    "S11_boy": 0.104,
+    "S11_postman": 0.076
+   }
+  }
+ ],
+ "tol": {
+  "TOL_IN": 0.02,
+  "TOL_GAP": 0.015,
+  "TOL_SEAT": 0.04,
+  "TOL_GRIP": 0.09,
+  "TOL_JUMP": 0.035,
+  "BOBMAX": 0.1
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "fails": [],
+ "notes": [
+  {
+   "shot": "S12",
+   "bob_hw": {
+    "S12_dad": 0.041,
+    "S12_grandma": 0.04,
+    "S12_mum": 0.05
+   }
+  }
+ ],
+ "tol": {
+  "TOL_IN": 0.02,
+  "TOL_GAP": 0.015,
+  "TOL_SEAT": 0.04,
+  "TOL_GRIP": 0.09,
+  "TOL_JUMP": 0.035,
+  "BOBMAX": 0.1
+ }
+}

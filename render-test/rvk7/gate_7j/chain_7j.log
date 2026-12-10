@@ -1,0 +1,1912 @@
+Wed 12/09/2026 23:07:35.71 CHAIN_START rvk7j 
+power.limit [W]
+170.00 W
+Wed 12/09/2026 23:07:36.85 D_FREE_GB 362 
+From https://github.com/vellorz/mvp-media
+ * branch              claude/project-thread-ygfz4h -> FETCH_HEAD
+   82e81ce5..bf2f7aa2  claude/project-thread-ygfz4h -> origin/claude/project-thread-ygfz4h
+RVK7FACES FACEDIR swapped 266
+RVK7FACES BODYDIR swapped 342
+RVK7FACES drop old hat S01_w1 sailor
+RVK7FACES drop old hat S04_customs gent
+RVK7FACES drop old hat S04_harbourman sailor
+RVK7FACES drop old hat S04_sailor sailor
+RVK7FACES drop old hat S07_sailor sailor
+RVK7FACES drop old hat S09_printer organbuilder
+RVK7FACES drop old hat S10_printer organbuilder
+RVK7FACES drop old hat S11_postman postman
+RVK7FACES drop old hat S20_customs gent
+RVK7FACES drop old hat S20_sailor sailor
+RVK7FACES drop old hat S21_customs gent
+RVK7FACES drop old hat S23_printer organbuilder
+RVK7FACES drop old hat S25_w4 sailor
+RVK7FACES drop old hat S26_postman postman
+HAT3D_RICK S01_w1 sailor bandana parts 4
+HAT3D_RICK S04_customs gent customs70 parts 6
+HAT3D_RICK S04_harbourman sailor bandana parts 4
+HAT3D_RICK S04_sailor sailor bandana parts 4
+HAT3D_RICK S04_w0 guestM tophat parts 3
+HAT3D_RICK S07_fisherman choirman oldrail parts 1
+HAT3D_RICK S07_sailor sailor bandana parts 4
+HAT3D_RICK S08_w0 choirman oldrail parts 1
+HAT3D_RICK S09_printer organbuilder railman parts 3
+HAT3D_RICK S10_printer organbuilder railman parts 3
+HAT3D_RICK S11_boy boyF capboy parts 5
+HAT3D_RICK S11_postman postman police parts 3
+HAT3D_RICK S12_dad guestM tophat parts 3
+HAT3D_RICK S17_boy boyF capboy parts 5
+HAT3D_RICK S17_fisherman choirman oldrail parts 1
+HAT3D_RICK S20_customs gent customs70 parts 6
+HAT3D_RICK S20_sailor sailor bandana parts 4
+HAT3D_RICK S21_customs gent customs70 parts 6
+HAT3D_RICK S23_printer organbuilder railman parts 3
+HAT3D_RICK S25_w1 guestM tophat parts 3
+HAT3D_RICK S25_w4 sailor bandana parts 4
+HAT3D_RICK S26_postman postman police parts 3
+HAT3D_RICK S27_fisherman choirman oldrail parts 1
+HAT3D_RICK_OK 23
+RVK7FACES_OK old hats dropped 14 new 23
+Info: Saved "rvk7j_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7_day.blend"
+
+Blender quit
+RVK7FACES FACEDIR swapped 266
+RVK7FACES BODYDIR swapped 342
+RVK7FACES drop old hat S01_w1 sailor
+RVK7FACES drop old hat S04_customs gent
+RVK7FACES drop old hat S04_harbourman sailor
+RVK7FACES drop old hat S04_sailor sailor
+RVK7FACES drop old hat S07_sailor sailor
+RVK7FACES drop old hat S09_printer organbuilder
+RVK7FACES drop old hat S10_printer organbuilder
+RVK7FACES drop old hat S11_postman postman
+RVK7FACES drop old hat S20_customs gent
+RVK7FACES drop old hat S20_sailor sailor
+RVK7FACES drop old hat S21_customs gent
+RVK7FACES drop old hat S23_printer organbuilder
+RVK7FACES drop old hat S25_w4 sailor
+RVK7FACES drop old hat S26_postman postman
+HAT3D_RICK S01_w1 sailor bandana parts 4
+HAT3D_RICK S04_customs gent customs70 parts 6
+HAT3D_RICK S04_harbourman sailor bandana parts 4
+HAT3D_RICK S04_sailor sailor bandana parts 4
+HAT3D_RICK S04_w0 guestM tophat parts 3
+HAT3D_RICK S07_fisherman choirman oldrail parts 1
+HAT3D_RICK S07_sailor sailor bandana parts 4
+HAT3D_RICK S08_w0 choirman oldrail parts 1
+HAT3D_RICK S09_printer organbuilder railman parts 3
+HAT3D_RICK S10_printer organbuilder railman parts 3
+HAT3D_RICK S11_boy boyF capboy parts 5
+HAT3D_RICK S11_postman postman police parts 3
+HAT3D_RICK S12_dad guestM tophat parts 3
+HAT3D_RICK S17_boy boyF capboy parts 5
+HAT3D_RICK S17_fisherman choirman oldrail parts 1
+HAT3D_RICK S20_customs gent customs70 parts 6
+HAT3D_RICK S20_sailor sailor bandana parts 4
+HAT3D_RICK S21_customs gent customs70 parts 6
+HAT3D_RICK S23_printer organbuilder railman parts 3
+HAT3D_RICK S25_w1 guestM tophat parts 3
+HAT3D_RICK S25_w4 sailor bandana parts 4
+HAT3D_RICK S26_postman postman police parts 3
+HAT3D_RICK S27_fisherman choirman oldrail parts 1
+HAT3D_RICK_OK 23
+RVK7FACES_OK old hats dropped 14 new 23
+Info: Saved "rvk7j_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7_interior.blend"
+
+Blender quit
+RVK7FACES FACEDIR swapped 266
+RVK7FACES BODYDIR swapped 342
+RVK7FACES drop old hat S01_w1 sailor
+RVK7FACES drop old hat S04_customs gent
+RVK7FACES drop old hat S04_harbourman sailor
+RVK7FACES drop old hat S04_sailor sailor
+RVK7FACES drop old hat S07_sailor sailor
+RVK7FACES drop old hat S09_printer organbuilder
+RVK7FACES drop old hat S10_printer organbuilder
+RVK7FACES drop old hat S11_postman postman
+RVK7FACES drop old hat S20_customs gent
+RVK7FACES drop old hat S20_sailor sailor
+RVK7FACES drop old hat S21_customs gent
+RVK7FACES drop old hat S23_printer organbuilder
+RVK7FACES drop old hat S25_w4 sailor
+RVK7FACES drop old hat S26_postman postman
+HAT3D_RICK S01_w1 sailor bandana parts 4
+HAT3D_RICK S04_customs gent customs70 parts 6
+HAT3D_RICK S04_harbourman sailor bandana parts 4
+HAT3D_RICK S04_sailor sailor bandana parts 4
+HAT3D_RICK S04_w0 guestM tophat parts 3
+HAT3D_RICK S07_fisherman choirman oldrail parts 1
+HAT3D_RICK S07_sailor sailor bandana parts 4
+HAT3D_RICK S08_w0 choirman oldrail parts 1
+HAT3D_RICK S09_printer organbuilder railman parts 3
+HAT3D_RICK S10_printer organbuilder railman parts 3
+HAT3D_RICK S11_boy boyF capboy parts 5
+HAT3D_RICK S11_postman postman police parts 3
+HAT3D_RICK S12_dad guestM tophat parts 3
+HAT3D_RICK S17_boy boyF capboy parts 5
+HAT3D_RICK S17_fisherman choirman oldrail parts 1
+HAT3D_RICK S20_customs gent customs70 parts 6
+HAT3D_RICK S20_sailor sailor bandana parts 4
+HAT3D_RICK S21_customs gent customs70 parts 6
+HAT3D_RICK S23_printer organbuilder railman parts 3
+HAT3D_RICK S25_w1 guestM tophat parts 3
+HAT3D_RICK S25_w4 sailor bandana parts 4
+HAT3D_RICK S26_postman postman police parts 3
+HAT3D_RICK S27_fisherman choirman oldrail parts 1
+HAT3D_RICK_OK 23
+RVK7FACES_OK old hats dropped 14 new 23
+Info: Saved "rvk7j_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7_night.blend"
+
+Blender quit
+BEAN16_POST 138 [('S01_w0', 'fishwife', 'short'), ('S01_w0_SHW', 'fishwife', 'short'), ('S01_w1', 'sailor', 'tall'), ('S01_w1_SHW', 'sailor', 'tall'), ('S01_w2', 'guestW', 'tall'), ('S01_w2_SHW', 'guestW', 'tall')]
+Info: Saved "rvk7j_day.blend"
+BEANPASS_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+BEAN16_POST 138 [('S01_w0', 'fishwife', 'short'), ('S01_w0_SHW', 'fishwife', 'short'), ('S01_w1', 'sailor', 'tall'), ('S01_w1_SHW', 'sailor', 'tall'), ('S01_w2', 'guestW', 'tall'), ('S01_w2_SHW', 'guestW', 'tall')]
+Info: Saved "rvk7j_interior.blend"
+BEANPASS_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+BEAN16_POST 138 [('S01_w0', 'fishwife', 'short'), ('S01_w0_SHW', 'fishwife', 'short'), ('S01_w1', 'sailor', 'tall'), ('S01_w1_SHW', 'sailor', 'tall'), ('S01_w2', 'guestW', 'tall'), ('S01_w2_SHW', 'guestW', 'tall')]
+Info: Saved "rvk7j_night.blend"
+BEANPASS_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+PROPSETTLE floor z 0.0
+PROPSETTLE no surface for N_lampshade
+Info: Saved "rvk7j_day.blend"
+PROPSETTLE_OK 2 [('N_candles_brass_candleholder_01', 0.33, 0.004), ('N_candles_brass_candleholder_02', 0.22, 0.005)]
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+PROPSETTLE floor z 0.0
+PROPSETTLE no surface for N_lampshade
+Info: Saved "rvk7j_interior.blend"
+PROPSETTLE_OK 2 [('N_candles_brass_candleholder_01', 0.33, 0.004), ('N_candles_brass_candleholder_02', 0.22, 0.005)]
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+PROPSETTLE floor z 0.0
+PROPSETTLE no surface for N_lampshade
+Info: Saved "rvk7j_night.blend"
+PROPSETTLE_OK 2 [('N_candles_brass_candleholder_01', 0.33, 0.004), ('N_candles_brass_candleholder_02', 0.22, 0.005)]
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+SITFIX sit2 card guestM (800, 1050)
+SITFIX sit2 card grandma (800, 1050)
+SITFIX sit2 card womanS (800, 1050)
+SITFIX sofa front y 1.718 seat top z 0.496 -> card y 1.698
+SITFIX S12_dad frame 790 hem z 0.416 -> 0.476 (dz +0.060), y +0.300
+SITFIX S12_grandma frame 787 hem z 0.416 -> 0.476 (dz +0.060), y +0.300
+SITFIX S12_mum frame 785 hem z 0.416 -> 0.476 (dz +0.060), y +0.300
+Info: Saved "rvk7j_night.blend"
+SITFIX_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+S12FIX journal lifted 0.012
+S12FIX matte coffee table nodes 1
+S12FIX_OK held 36 targets from 779 at rest 777 ; blobs hidden 3
+Info: Saved "rvk7j_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+S12CALM smoothed 36 hand/handle tracks (sigma 4.0 f, cap 0.06 m/f)
+S12CALM S12_circ0 '?' lifted to z 0.491 (table top 0.374)
+S12CALM S12_circ1 '?' lifted to z 0.491 (table top 0.374)
+Info: Saved "rvk7j_night.blend"
+S12CALM_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+SEATLEGS sit card <- D:\AI\MVP-render\rvk7\c16v\render-test\rvk3\bodycards16b\grandma_btop.png
+SEATLEGS S12_grandma setback 0.16 seat surface 0.554 lift 0.073 ['N_sofa_sofa_Sofa_01', 0.0]
+SEATLEGS S12_grandma sit frame 787 hem row 529 hip z 0.544 floor 0.000
+SEATLEGS sit card <- D:\AI\MVP-render\rvk7\c16v\render-test\rvk3\bodycards16b\womanS_btop.png
+SEATLEGS S12_mum setback 0.16 seat surface 0.554 lift 0.072 ['N_sofa_sofa_Sofa_01', 'slid -0.53']
+SEATLEGS S12_mum sit frame 785 hem row 529 hip z 0.544 floor 0.000
+SEATLEGS sit card <- D:\AI\MVP-render\rvk7\c16v\render-test\rvk3\bodycards16b\guestM_btop.png
+SEATLEGS S12_dad setback 0.16 seat surface 0.553 lift 0.071 ['N_sofa_sofa_Sofa_01', 0.0]
+SEATLEGS S12_dad sit frame 790 hem row 529 hip z 0.543 floor 0.000
+Info: Saved "rvk7j_night.blend"
+SEATLEGS_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+FEETLOCK fixed 28 ['S02_girl', 'S03_shopkeeper', 'S04_fishwife', 'S04_harbourman', 'S04_sailor', 'S06_bookseller', 'S06_fishwife', 'S07_fisherman', 'S07_singerM', 'S08_bookseller', 'S10_printer', 'S11_boy', 'S11_grandma', 'S15_girl', 'S15_kid', 'S16_bookseller', 'S17_boy', 'S17_c2', 'S17_girl', 'S20_customs', 'S20_sailor', 'S23_apprentice', 'S23_printer', 'S26_fishwife', 'S26_girl', 'S26_grandma', 'S26_kid', 'S26_postman']
+Info: Saved "rvk7j_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+FEETLOCK fixed 28 ['S02_girl', 'S03_shopkeeper', 'S04_fishwife', 'S04_harbourman', 'S04_sailor', 'S06_bookseller', 'S06_fishwife', 'S07_fisherman', 'S07_singerM', 'S08_bookseller', 'S10_printer', 'S11_boy', 'S11_grandma', 'S15_girl', 'S15_kid', 'S16_bookseller', 'S17_boy', 'S17_c2', 'S17_girl', 'S20_customs', 'S20_sailor', 'S23_apprentice', 'S23_printer', 'S26_fishwife', 'S26_girl', 'S26_grandma', 'S26_kid', 'S26_postman']
+Info: Saved "rvk7j_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+FEETLOCK fixed 28 ['S02_girl', 'S03_shopkeeper', 'S04_fishwife', 'S04_harbourman', 'S04_sailor', 'S06_bookseller', 'S06_fishwife', 'S07_fisherman', 'S07_singerM', 'S08_bookseller', 'S10_printer', 'S11_boy', 'S11_grandma', 'S15_girl', 'S15_kid', 'S16_bookseller', 'S17_boy', 'S17_c2', 'S17_girl', 'S20_customs', 'S20_sailor', 'S23_apprentice', 'S23_printer', 'S26_fishwife', 'S26_girl', 'S26_grandma', 'S26_kid', 'S26_postman']
+Info: Saved "rvk7j_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+CAMFIT head 0.000 W -> 0.27
+PAIRSTAGE S06 S06_bookseller S06_fishwife delta -1.19 1.79 side 1 speaker dist 4.19 ray hit
+Info: Saved "rvk7j_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+LEVERFIX printer x +0.158 (handle 401.600, head was 401.742)
+LEVERFIX hand side -1 re-keyed 540-589
+Info: Saved "rvk7j_interior.blend"
+LEVERFIX_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+INSERTFIX cam_S10 f/1.8 -> f/5.6
+INSERTFIX cam_S10 key 672 dist 0.43 -> 0.75
+INSERTFIX cam_S10 key 696 dist 0.70 -> 0.75
+Info: Saved "rvk7j_day.blend"
+INSERTFIX_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+INSERTFIX cam_S10 f/1.8 -> f/5.6
+INSERTFIX cam_S10 key 672 dist 0.43 -> 0.75
+INSERTFIX cam_S10 key 696 dist 0.70 -> 0.75
+Info: Saved "rvk7j_interior.blend"
+INSERTFIX_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+INSERTFIX cam_S10 f/1.8 -> f/5.6
+INSERTFIX cam_S10 key 672 dist 0.43 -> 0.75
+INSERTFIX cam_S10 key 696 dist 0.70 -> 0.75
+Info: Saved "rvk7j_night.blend"
+INSERTFIX_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+PRESSINSERT S10 rebuilt: tight sheet 582 - 638 , hand enters 587 , pull ends 636 , reveal lands 650
+Info: Saved "rvk7j_interior.blend"
+PRESSINSERT_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+HATSLEAK excluded HATS70 in ViewLayer
+HATSLEAK excluded HATS70 in hatink
+Info: Saved "rvk7j_day.blend"
+HATSLEAK_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+HATSLEAK excluded HATS70 in ViewLayer
+HATSLEAK excluded HATS70 in hatink
+Info: Saved "rvk7j_interior.blend"
+HATSLEAK_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+HATSLEAK excluded HATS70 in ViewLayer
+HATSLEAK excluded HATS70 in hatink
+Info: Saved "rvk7j_night.blend"
+HATSLEAK_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+CAMKICK S07 start 442 land 452 ang +24 push 0.1 dur 10
+CAMKICK S08 start 507 land 517 ang -24 push 0.1 dur 10
+CAMKICK S11 start 741 land 746 ang -12 push 0.1 dur 10
+CAMKICK S12 start 804 land 814 ang +24 push 0.1 dur 10
+Info: Saved "rvk7j_day.blend"
+CAMKICK_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+CAMKICK S07 start 442 land 452 ang +24 push 0.1 dur 10
+CAMKICK S08 start 507 land 517 ang -24 push 0.1 dur 10
+CAMKICK S11 start 741 land 746 ang -12 push 0.1 dur 10
+CAMKICK S12 start 804 land 814 ang +24 push 0.1 dur 10
+Info: Saved "rvk7j_interior.blend"
+CAMKICK_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+CAMKICK S07 start 442 land 452 ang +24 push 0.1 dur 10
+CAMKICK S08 start 507 land 517 ang -24 push 0.1 dur 10
+CAMKICK S11 start 741 land 746 ang -12 push 0.1 dur 10
+CAMKICK blocked S12:814
+Info: Saved "rvk7j_night.blend"
+CAMKICK_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+CAMRICK_PLAN 4 shots {'S04': 'tiltfollow:J3b_0', 'S11': 'tiltfollow:S11_fl40', 'S06': 'pull'} keep_pan 1
+CAMRICK_LAT S04 2.43 1.48 3.19 False
+CAMRICK_BASE S04 bad 3
+CAMRICK_TRY S04 tiltfollow new faults []
+CAMRICK S04 177 310 mode tiltfollow moves 7 holds [(215, 229)] shapes bshibsib
+CAMRICK_LAT S06 1.18 0.91 2.62 False
+CAMRICK_BASE S06 bad 6
+CAMRICK_TRY S06 ray-pull new faults []
+CAMRICK S06 304 366 mode ray-pull moves 3 holds [] shapes sib
+CAMRICK_LAT S07 0.66 0.0 0.63 False
+CAMRICK_BASE S07 bad 0
+CAMRICK_TRY S07 chain+lat+tilt new faults []
+CAMRICK S07 360 436 mode chain+lat+tilt moves 5 holds [(383, 397)] shapes ibhsib
+CAMRICK S08 skip short 13
+CAMRICK_LAT S11 1.06 1.06 0.03 False
+CAMRICK_BASE S11 bad 2
+CAMRICK_TRY S11 tiltfollow new faults [('frame', 30, 1)]
+CAMRICK_TRY S11 tiltfollow/2 new faults []
+CAMRICK S11 690 730 mode tiltfollow/2 moves 3 holds [] shapes bsi
+Info: Saved "rvk7j_day.blend"
+CAMRICK_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+CAMRICK_PLAN 2 shots {'S09': 'tiltfollow:G_platen', 'S10': 'tiltfollow:G_journal'} keep_pan 0
+CAMRICK_LAT S09 0.95 0.0 0.26 False
+CAMRICK_BASE S09 bad 0
+CAMRICK_TRY S09 tiltfollow new faults []
+CAMRICK S09 534 588 mode tiltfollow moves 3 holds [] shapes sib
+CAMRICK_LAT S10 0.84 0.45 1.5 False
+CAMRICK_BASE S10 bad 0
+CAMRICK_TRY S10 tiltfollow new faults []
+CAMRICK S10 582 696 mode tiltfollow moves 6 holds [(611, 625)] shapes ibhsibs
+Info: Saved "rvk7j_interior.blend"
+CAMRICK_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+CAMRICK_PLAN 1 shots {'S12': 'ray'} keep_pan 0
+CAMRICK_LAT S12 0.7 0.5 0.35 True
+CAMRICK_BASE S12 bad 0
+CAMRICK_TRY S12 ray-pull new faults []
+CAMRICK S12 771 798 mode ray-pull moves 2 holds [] shapes si
+Info: Saved "rvk7j_night.blend"
+CAMRICK_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+LISTEN S12 grandma word 847 react 851 -> 861 look_down -> happy (lead dad)
+LISTEN S12 mum word 847 react 854 -> 864 look_down -> smile (lead dad)
+LISTEN S12 mum word 868 react 875 -> 885 wink -> open_smile (lead dad)
+Info: Saved "rvk7j_night.blend"
+LISTEN_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+EYELINE S02 S02_bookseller -> S02_kid L (6, 75) lead
+EYELINE S02 S02_girl -> S02_bookseller R (6, 122) 
+EYELINE S02 S02_kid -> S02_bookseller R (6, 122) 
+EYELINE S03 S03_shopkeeper -> S03_bookseller L (128, 177) 
+EYELINE S03 S03_bookseller -> S03_shopkeeper R (128, 157) lead
+EYELINE S04 single/none on screen, lens kept ['S04_customs']
+EYELINE S06 S06_bookseller -> S06_fishwife R (310, 340) lead
+EYELINE S06 S06_fishwife -> S06_bookseller L (310, 360) 
+EYELINE S07 single/none on screen, lens kept ['S07_fisherman']
+EYELINE S08 single/none on screen, lens kept ['S08_bookseller']
+EYELINE S09 single/none on screen, lens kept ['S09_printer']
+EYELINE S10 single/none on screen, lens kept ['S10_printer']
+EYELINE S11 S11_postman -> S11_grandma R (696, 741) lead
+EYELINE S11 S11_grandma -> S11_postman L (696, 771) 
+EYELINE S11 S11_boy -> S11_postman L (696, 771) 
+EYELINE S12 S12_grandma -> S12_dad R (777, 846) lead
+EYELINE S12 S12_dad -> S12_grandma L (777, 893) 
+EYELINE S15 S15_girl -> S15_kid R (899, 1009) 
+EYELINE S15 S15_kid -> S15_girl L (899, 965) lead
+EYELINE S15 S15_teen -> S15_kid R (899, 1009) 
+EYELINE S16 single/none on screen, lens kept ['S16_bookseller']
+EYELINE S17 S17_c2 -> S17_boy R (1073, 1163) 
+EYELINE S17 S17_boy -> S17_c2 L (1073, 1127) lead
+EYELINE S17 S17_girl -> S17_boy L (1073, 1163) 
+EYELINE S17 S17_fisherman -> S17_boy L (1073, 1163) 
+EYELINE S19 single/none on screen, lens kept ['S19_bookseller']
+EYELINE S20 S20_customs -> S20_sailor R (1267, 1310) lead
+EYELINE S20 S20_sailor -> S20_customs L (1267, 1340) 
+EYELINE S21 single/none on screen, lens kept ['S21_customs']
+EYELINE S23 S23_printer -> S23_apprentice R (1454, 1485) lead
+EYELINE S23 S23_apprentice -> S23_printer L (1454, 1507) 
+EYELINE S24 single/none on screen, lens kept ['S24_kid']
+EYELINE S25 single/none on screen, lens kept ['S25_teen']
+EYELINE S26 S26_girl -> S26_grandma L (1606, 1642) lead
+EYELINE S26 S26_kid -> S26_girl L (1606, 1666) 
+EYELINE S26 S26_grandma -> S26_girl R (1606, 1666) 
+EYELINE S27 single/none on screen, lens kept ['S27_fisherman']
+EYELINE applied 26 drawings, skipped (no variant) 147
+Info: Saved "rvk7j_day.blend"
+EYELINE_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+EYELINE S02 S02_bookseller -> S02_kid L (6, 75) lead
+EYELINE S02 S02_girl -> S02_bookseller R (6, 122) 
+EYELINE S02 S02_kid -> S02_bookseller R (6, 122) 
+EYELINE S03 S03_shopkeeper -> S03_bookseller L (128, 177) 
+EYELINE S03 S03_bookseller -> S03_shopkeeper R (128, 157) lead
+EYELINE S04 single/none on screen, lens kept ['S04_customs']
+EYELINE S06 S06_bookseller -> S06_fishwife R (310, 340) lead
+EYELINE S06 S06_fishwife -> S06_bookseller L (310, 360) 
+EYELINE S07 single/none on screen, lens kept ['S07_fisherman']
+EYELINE S08 single/none on screen, lens kept ['S08_bookseller']
+EYELINE S09 single/none on screen, lens kept ['S09_printer']
+EYELINE S10 single/none on screen, lens kept ['S10_printer']
+EYELINE S11 S11_postman -> S11_grandma R (696, 741) lead
+EYELINE S11 S11_grandma -> S11_postman L (696, 771) 
+EYELINE S11 S11_boy -> S11_postman L (696, 771) 
+EYELINE S12 S12_grandma -> S12_dad R (777, 846) lead
+EYELINE S12 S12_dad -> S12_grandma L (777, 893) 
+EYELINE S15 S15_girl -> S15_kid R (899, 1009) 
+EYELINE S15 S15_kid -> S15_girl L (899, 965) lead
+EYELINE S15 S15_teen -> S15_kid R (899, 1009) 
+EYELINE S16 single/none on screen, lens kept ['S16_bookseller']
+EYELINE S17 S17_c2 -> S17_boy R (1073, 1163) 
+EYELINE S17 S17_boy -> S17_c2 L (1073, 1127) lead
+EYELINE S17 S17_girl -> S17_boy L (1073, 1163) 
+EYELINE S17 S17_fisherman -> S17_boy L (1073, 1163) 
+EYELINE S19 single/none on screen, lens kept ['S19_bookseller']
+EYELINE S20 S20_customs -> S20_sailor R (1267, 1310) lead
+EYELINE S20 S20_sailor -> S20_customs L (1267, 1340) 
+EYELINE S21 single/none on screen, lens kept ['S21_customs']
+EYELINE S23 S23_printer -> S23_apprentice R (1454, 1485) lead
+EYELINE S23 S23_apprentice -> S23_printer L (1454, 1507) 
+EYELINE S24 single/none on screen, lens kept ['S24_kid']
+EYELINE S25 single/none on screen, lens kept ['S25_teen']
+EYELINE S26 S26_girl -> S26_grandma L (1606, 1642) lead
+EYELINE S26 S26_kid -> S26_girl L (1606, 1666) 
+EYELINE S26 S26_grandma -> S26_girl R (1606, 1666) 
+EYELINE S27 single/none on screen, lens kept ['S27_fisherman']
+EYELINE applied 26 drawings, skipped (no variant) 147
+Info: Saved "rvk7j_interior.blend"
+EYELINE_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+EYELINE S02 S02_bookseller -> S02_kid L (6, 75) lead
+EYELINE S02 S02_girl -> S02_bookseller R (6, 122) 
+EYELINE S02 S02_kid -> S02_bookseller R (6, 122) 
+EYELINE S03 S03_shopkeeper -> S03_bookseller L (128, 177) 
+EYELINE S03 S03_bookseller -> S03_shopkeeper R (128, 157) lead
+EYELINE S04 single/none on screen, lens kept ['S04_customs']
+EYELINE S06 S06_bookseller -> S06_fishwife R (310, 340) lead
+EYELINE S06 S06_fishwife -> S06_bookseller L (310, 360) 
+EYELINE S07 single/none on screen, lens kept ['S07_fisherman']
+EYELINE S08 single/none on screen, lens kept ['S08_bookseller']
+EYELINE S09 single/none on screen, lens kept ['S09_printer']
+EYELINE S10 single/none on screen, lens kept ['S10_printer']
+EYELINE S11 S11_postman -> S11_grandma R (696, 741) lead
+EYELINE S11 S11_grandma -> S11_postman L (696, 771) 
+EYELINE S11 S11_boy -> S11_postman L (696, 771) 
+EYELINE S12 S12_grandma -> S12_dad R (777, 846) lead
+EYELINE S12 S12_dad -> S12_grandma L (777, 893) 
+EYELINE S12 S12_mum -> S12_grandma L (777, 893) 
+EYELINE S15 S15_girl -> S15_kid R (899, 1009) 
+EYELINE S15 S15_kid -> S15_girl L (899, 965) lead
+EYELINE S15 S15_teen -> S15_kid R (899, 1009) 
+EYELINE S16 single/none on screen, lens kept ['S16_bookseller']
+EYELINE S17 S17_c2 -> S17_boy R (1073, 1163) 
+EYELINE S17 S17_boy -> S17_c2 L (1073, 1127) lead
+EYELINE S17 S17_girl -> S17_boy L (1073, 1163) 
+EYELINE S17 S17_fisherman -> S17_boy L (1073, 1163) 
+EYELINE S19 single/none on screen, lens kept ['S19_bookseller']
+EYELINE S20 S20_customs -> S20_sailor R (1267, 1310) lead
+EYELINE S20 S20_sailor -> S20_customs L (1267, 1340) 
+EYELINE S21 single/none on screen, lens kept ['S21_customs']
+EYELINE S23 S23_printer -> S23_apprentice R (1454, 1485) lead
+EYELINE S23 S23_apprentice -> S23_printer L (1454, 1507) 
+EYELINE S24 single/none on screen, lens kept ['S24_kid']
+EYELINE S25 single/none on screen, lens kept ['S25_teen']
+EYELINE S26 S26_girl -> S26_grandma L (1606, 1642) lead
+EYELINE S26 S26_kid -> S26_girl L (1606, 1666) 
+EYELINE S26 S26_grandma -> S26_girl R (1606, 1666) 
+EYELINE S27 single/none on screen, lens kept ['S27_fisherman']
+EYELINE applied 26 drawings, skipped (no variant) 152
+Info: Saved "rvk7j_night.blend"
+EYELINE_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+WALKBOB S01_w0 frames 60 HW 0.405 gaits ['st']
+WALKBOB S01_w1 frames 58 HW 0.405 gaits ['nm']
+WALKBOB S01_w2 frames 55 HW 0.405 gaits ['nm']
+WALKBOB S01_w3 frames 52 HW 0.405 gaits ['st']
+WALKBOB S04_w0 frames 121 HW 0.405 gaits ['nm']
+WALKBOB S04_w1 frames 118 HW 0.405 gaits ['st']
+WALKBOB S08_w0 frames 42 HW 0.405 gaits ['st']
+WALKBOB S08_w1 frames 39 HW 0.405 gaits ['nm']
+WALKBOB S11_postman frames 78 HW 0.405 gaits ['br']
+WALKBOB S16_custA frames 24 HW 0.405 gaits ['nm']
+WALKBOB S25_w0 frames 49 HW 0.405 gaits ['st']
+WALKBOB S25_w1 frames 46 HW 0.405 gaits ['nm']
+WALKBOB S25_w2 frames 43 HW 0.405 gaits ['nm']
+WALKBOB S25_w3 frames 40 HW 0.405 gaits ['st']
+WALKBOB S25_w4 frames 37 HW 0.405 gaits ['br']
+WALKBOB S26_w0 frames 66 HW 0.405 gaits ['st']
+WALKBOB S26_w1 frames 64 HW 0.405 gaits ['nm']
+WALKBOB characters 17
+Info: Saved "rvk7j_day.blend"
+WALKBOB_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+WALKBOB S01_w0 frames 60 HW 0.405 gaits ['st']
+WALKBOB S01_w1 frames 58 HW 0.405 gaits ['nm']
+WALKBOB S01_w2 frames 55 HW 0.405 gaits ['nm']
+WALKBOB S01_w3 frames 52 HW 0.405 gaits ['st']
+WALKBOB S04_w0 frames 121 HW 0.405 gaits ['nm']
+WALKBOB S04_w1 frames 118 HW 0.405 gaits ['st']
+WALKBOB S08_w0 frames 42 HW 0.405 gaits ['st']
+WALKBOB S08_w1 frames 39 HW 0.405 gaits ['nm']
+WALKBOB S11_postman frames 78 HW 0.405 gaits ['br']
+WALKBOB S16_custA frames 24 HW 0.405 gaits ['nm']
+WALKBOB S25_w0 frames 49 HW 0.405 gaits ['st']
+WALKBOB S25_w1 frames 46 HW 0.405 gaits ['nm']
+WALKBOB S25_w2 frames 43 HW 0.405 gaits ['nm']
+WALKBOB S25_w3 frames 40 HW 0.405 gaits ['st']
+WALKBOB S25_w4 frames 37 HW 0.405 gaits ['br']
+WALKBOB S26_w0 frames 66 HW 0.405 gaits ['st']
+WALKBOB S26_w1 frames 64 HW 0.405 gaits ['nm']
+WALKBOB characters 17
+Info: Saved "rvk7j_interior.blend"
+WALKBOB_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+WALKBOB S01_w0 frames 60 HW 0.405 gaits ['st']
+WALKBOB S01_w1 frames 58 HW 0.405 gaits ['nm']
+WALKBOB S01_w2 frames 55 HW 0.405 gaits ['nm']
+WALKBOB S01_w3 frames 52 HW 0.405 gaits ['st']
+WALKBOB S04_w0 frames 121 HW 0.405 gaits ['nm']
+WALKBOB S04_w1 frames 118 HW 0.405 gaits ['st']
+WALKBOB S08_w0 frames 42 HW 0.405 gaits ['st']
+WALKBOB S08_w1 frames 39 HW 0.405 gaits ['nm']
+WALKBOB S11_postman frames 78 HW 0.405 gaits ['br']
+WALKBOB S16_custA frames 24 HW 0.405 gaits ['nm']
+WALKBOB S25_w0 frames 49 HW 0.405 gaits ['st']
+WALKBOB S25_w1 frames 46 HW 0.405 gaits ['nm']
+WALKBOB S25_w2 frames 43 HW 0.405 gaits ['nm']
+WALKBOB S25_w3 frames 40 HW 0.405 gaits ['st']
+WALKBOB S25_w4 frames 37 HW 0.405 gaits ['br']
+WALKBOB S26_w0 frames 66 HW 0.405 gaits ['st']
+WALKBOB S26_w1 frames 64 HW 0.405 gaits ['nm']
+WALKBOB characters 17
+Info: Saved "rvk7j_night.blend"
+WALKBOB_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+GESTSNAP S02_bookseller 1 f 77 rise 12 -> 5 hold + 7
+GESTSNAP S02_girl -1 f 84 rise 15 -> 5 hold + 10
+GESTSNAP S02_girl 1 f 84 rise 12 -> 5 hold + 7
+GESTSNAP S03_shopkeeper -1 f 154 rise 16 -> 5 hold + 11
+GESTSNAP S04_customs 1 f 279 rise 13 -> 5 hold + 8
+GESTSNAP S04_fishwife -1 f 273 rise 11 -> 5 hold + 6
+GESTSNAP S04_fishwife 1 f 192 rise 16 -> 5 hold + 11
+GESTSNAP S04_fishwife 1 f 268 rise 16 -> 5 hold + 11
+GESTSNAP S04_harbourman 1 f 177 rise 9 -> 5 hold + 4
+GESTSNAP S04_harbourman 1 f 193 rise 8 -> 5 hold + 3
+GESTSNAP S04_sailor -1 f 241 rise 6 -> 5 hold + 1
+GESTSNAP S04_sailor -1 f 250 rise 7 -> 5 hold + 2
+GESTSNAP S06_bookseller -1 f 346 rise 7 -> 5 hold + 2
+GESTSNAP S06_fishwife -1 f 331 rise 6 -> 5 hold + 1
+GESTSNAP S06_fishwife -1 f 340 rise 7 -> 5 hold + 2
+GESTSNAP S06_fishwife 1 f 315 rise 15 -> 5 hold + 10
+GESTSNAP S06_fishwife 1 f 331 rise 14 -> 5 hold + 9
+GESTSNAP S07_fisherman -1 f 409 rise 10 -> 5 hold + 5
+GESTSNAP S07_fisherman -1 f 434 rise 10 -> 5 hold + 5
+GESTSNAP S07_fisherman -1 f 463 rise 8 -> 5 hold + 3
+GESTSNAP S07_sailor -1 f 454 rise 11 -> 5 hold + 6
+GESTSNAP S07_teen -1 f 454 rise 15 -> 5 hold + 10
+GESTSNAP S07_teen -1 f 470 rise 11 -> 5 hold + 6
+GESTSNAP S07_teen -1 f 482 rise 8 -> 5 hold + 3
+GESTSNAP S07_teen 1 f 454 rise 12 -> 5 hold + 7
+GESTSNAP S07_teen 1 f 470 rise 11 -> 5 hold + 6
+GESTSNAP S07_teen 1 f 482 rise 10 -> 5 hold + 5
+GESTSNAP S08_bookseller -1 f 492 rise 11 -> 5 hold + 6
+GESTSNAP S08_bookseller 1 f 492 rise 11 -> 5 hold + 6
+GESTSNAP S11_boy -1 f 742 rise 7 -> 5 hold + 2
+GESTSNAP S11_boy 1 f 742 rise 11 -> 5 hold + 6
+GESTSNAP S11_grandma -1 f 753 rise 8 -> 5 hold + 3
+GESTSNAP S15_grandma -1 f 976 rise 12 -> 5 hold + 7
+GESTSNAP S15_grandma -1 f 992 rise 11 -> 5 hold + 6
+GESTSNAP S15_grandma -1 f 1004 rise 11 -> 5 hold + 6
+GESTSNAP S15_grandma 1 f 976 rise 12 -> 5 hold + 7
+GESTSNAP S15_grandma 1 f 989 rise 8 -> 5 hold + 3
+GESTSNAP S15_grandma 1 f 998 rise 11 -> 5 hold + 6
+GESTSNAP S15_teen 1 f 945 rise 11 -> 5 hold + 6
+GESTSNAP S16_bookseller -1 f 1009 rise 10 -> 5 hold + 5
+GESTSNAP S16_bookseller 1 f 1009 rise 12 -> 5 hold + 7
+GESTSNAP S16_bookseller 1 f 1031 rise 8 -> 5 hold + 3
+GESTSNAP S17_boy -1 f 1136 rise 9 -> 5 hold + 4
+GESTSNAP S17_boy -1 f 1162 rise 6 -> 5 hold + 1
+GESTSNAP S17_c0 -1 f 1084 rise 10 -> 5 hold + 5
+GESTSNAP S17_c0 1 f 1084 rise 13 -> 5 hold + 8
+GESTSNAP S17_c2 -1 f 1089 rise 12 -> 5 hold + 7
+GESTSNAP S17_fisherman 1 f 1124 rise 6 -> 5 hold + 1
+GESTSNAP S17_girl 1 f 1136 rise 10 -> 5 hold + 5
+GESTSNAP S17_girl 1 f 1162 rise 6 -> 5 hold + 1
+GESTSNAP S19_bookseller -1 f 1222 rise 16 -> 5 hold + 11
+GESTSNAP S19_bookseller 1 f 1169 rise 7 -> 5 hold + 2
+GESTSNAP S19_bookseller 1 f 1193 rise 13 -> 5 hold + 8
+GESTSNAP S20_sailor -1 f 1317 rise 7 -> 5 hold + 2
+GESTSNAP S21_customs 1 f 1340 rise 10 -> 5 hold + 5
+GESTSNAP S23_apprentice 1 f 1463 rise 7 -> 5 hold + 2
+GESTSNAP S23_apprentice 1 f 1477 rise 8 -> 5 hold + 3
+GESTSNAP S23_apprentice 1 f 1486 rise 14 -> 5 hold + 9
+GESTSNAP S23_printer -1 f 1464 rise 6 -> 5 hold + 1
+GESTSNAP S24_kid -1 f 1537 rise 7 -> 5 hold + 2
+GESTSNAP S24_kid 1 f 1537 rise 7 -> 5 hold + 2
+GESTSNAP S26_guestW 1 f 1602 rise 13 -> 5 hold + 8
+GESTSNAP S26_kid -1 f 1640 rise 6 -> 5 hold + 1
+GESTSNAP S26_kid 1 f 1640 rise 14 -> 5 hold + 9
+GESTSNAP S27_fisherman 1 f 1678 rise 7 -> 5 hold + 2
+GESTSNAP gestures 65
+Info: Saved "rvk7j_day.blend"
+GESTSNAP_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+GESTHOLD 3 [('S06_bookseller', '-1', 'hold', 347, 355), ('S07_fisherman', '-1', 'hold', 392, 410), ('S07_fisherman', '1', 'hold', 392, 394)]
+Info: Saved "rvk7j_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+WALKARMS S04_w0_h3-1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_h31 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b31 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_h3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_h31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 251-310 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_h31 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b31 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_h31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 250-310 gesture peaks []
+WALKARMS S08_w0_h3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_h31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b1 walk 496-540 gesture peaks []
+WALKARMS S08_w1_h3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_h31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b1 walk 499-540 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 691-756 gesture peaks [707, 720, 739, 752]
+WALKARMS S11_postman_b3-1 walk 691-756 gesture peaks [705, 719, 737, 751]
+WALKARMS S11_postman_b3b-1 walk 691-756 gesture peaks [704, 720, 736, 752]
+WALKARMS S11_postman_h31 walk 691-756 gesture peaks []
+WALKARMS S11_postman_b31 walk 691-756 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 691-756 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_h31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 755-777 gesture peaks []
+WALKARMS S16_custA_h3-1 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b3-1 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b3b-1 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_h31 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b31 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b3b1 walk 1011-1040 gesture peaks []
+WALKARMS S25_w0_h3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_h31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w1_h3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_h31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w2_h3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_h31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w3_h3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_h31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w4_h3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_h31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b1 walk 1567-1606 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_h31 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b31 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_h31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w1_h3-1 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b3-1 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b3b-1 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_h31 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b31 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b3b1 walk 1603-1672 gesture peaks []
+Info: Saved "rvk7j_day.blend"
+WALKARMS_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+WALKARMS S04_w0_h3-1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_h31 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b31 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_h3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_h31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 251-310 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_h31 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b31 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_h31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 250-310 gesture peaks []
+WALKARMS S08_w0_h3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_h31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b1 walk 496-540 gesture peaks []
+WALKARMS S08_w1_h3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_h31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b1 walk 499-540 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 691-756 gesture peaks [707, 720, 739, 752]
+WALKARMS S11_postman_b3-1 walk 691-756 gesture peaks [705, 719, 737, 751]
+WALKARMS S11_postman_b3b-1 walk 691-756 gesture peaks [704, 720, 736, 752]
+WALKARMS S11_postman_h31 walk 691-756 gesture peaks []
+WALKARMS S11_postman_b31 walk 691-756 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 691-756 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_h31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 755-777 gesture peaks []
+WALKARMS S16_custA_h3-1 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b3-1 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b3b-1 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_h31 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b31 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b3b1 walk 1011-1040 gesture peaks []
+WALKARMS S25_w0_h3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_h31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w1_h3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_h31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w2_h3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_h31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w3_h3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_h31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w4_h3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_h31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b1 walk 1567-1606 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_h31 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b31 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_h31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w1_h3-1 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b3-1 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b3b-1 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_h31 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b31 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b3b1 walk 1603-1672 gesture peaks []
+Info: Saved "rvk7j_interior.blend"
+WALKARMS_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+WALKARMS S04_w0_h3-1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_h31 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b31 walk 183-252 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 183-252 gesture peaks []
+WALKARMS S04_w0_h3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_h31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 251-310 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_h31 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b31 walk 186-251 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 186-251 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_h31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 250-310 gesture peaks []
+WALKARMS S08_w0_h3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_h31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b1 walk 496-540 gesture peaks []
+WALKARMS S08_w1_h3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_h31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b1 walk 499-540 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 691-756 gesture peaks [707, 720, 739, 752]
+WALKARMS S11_postman_b3-1 walk 691-756 gesture peaks [705, 719, 737, 751]
+WALKARMS S11_postman_b3b-1 walk 691-756 gesture peaks [704, 720, 736, 752]
+WALKARMS S11_postman_h31 walk 691-756 gesture peaks []
+WALKARMS S11_postman_b31 walk 691-756 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 691-756 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_h31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 755-777 gesture peaks []
+WALKARMS S16_custA_h3-1 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b3-1 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b3b-1 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_h31 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b31 walk 1011-1040 gesture peaks []
+WALKARMS S16_custA_b3b1 walk 1011-1040 gesture peaks []
+WALKARMS S25_w0_h3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_h31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w1_h3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_h31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w2_h3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_h31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w3_h3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_h31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w4_h3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_h31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b1 walk 1567-1606 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_h31 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b31 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1600-1665 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_h31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w1_h3-1 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b3-1 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b3b-1 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_h31 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b31 walk 1603-1672 gesture peaks []
+WALKARMS S26_w1_b3b1 walk 1603-1672 gesture peaks []
+Info: Saved "rvk7j_night.blend"
+WALKARMS_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+HANDSMOOTH S02_bookseller_h3-1 frames 29-53 n 3 worst was 0.071
+HANDSMOOTH S02_bookseller_h31 frames 28-82 n 18 worst was 0.106
+HANDSMOOTH S02_bookseller_b3-1 frames 53-53 n 1 worst was 0.044
+HANDSMOOTH S02_bookseller_b31 frames 29-90 n 5 worst was 0.038
+HANDSMOOTH S02_bookseller_b3b-1 frames 29-53 n 3 worst was 0.067
+HANDSMOOTH S02_bookseller_b3b1 frames 29-102 n 8 worst was 0.063
+HANDSMOOTH S02_girl_h3-1 frames 83-87 n 5 worst was 0.113
+HANDSMOOTH S02_girl_h31 frames 84-87 n 4 worst was 0.078
+HANDSMOOTH S02_girl_b3-1 frames 84-86 n 3 worst was 0.060
+HANDSMOOTH S02_girl_b31 frames 84-87 n 4 worst was 0.053
+HANDSMOOTH S02_girl_b3b-1 frames 83-86 n 3 worst was 0.085
+HANDSMOOTH S02_girl_b3b1 frames 84-87 n 4 worst was 0.059
+HANDSMOOTH S02_kid_h3-1 frames 64-83 n 7 worst was 0.126
+HANDSMOOTH S02_kid_b3-1 frames 67-82 n 3 worst was 0.038
+HANDSMOOTH S02_kid_b3b-1 frames 64-82 n 6 worst was 0.082
+HANDSMOOTH S03_bookseller_h3-1 frames 147-159 n 3 worst was 0.039
+HANDSMOOTH S03_shopkeeper_h3-1 frames 153-157 n 5 worst was 0.129
+HANDSMOOTH S03_shopkeeper_h31 frames 154-154 n 1 worst was 0.034
+HANDSMOOTH S03_shopkeeper_b3-1 frames 154-157 n 4 worst was 0.092
+HANDSMOOTH S03_shopkeeper_b3b-1 frames 153-157 n 5 worst was 0.110
+HANDSMOOTH S04_customs_h31 frames 278-283 n 6 worst was 0.108
+HANDSMOOTH S04_customs_b31 frames 279-281 n 3 worst was 0.062
+HANDSMOOTH S04_customs_b3b1 frames 278-282 n 5 worst was 0.111
+HANDSMOOTH S04_fishwife_h3-1 frames 273-277 n 4 worst was 0.064
+HANDSMOOTH S04_fishwife_h31 frames 191-272 n 12 worst was 0.169
+HANDSMOOTH S04_fishwife_b3-1 frames 275-276 n 2 worst was 0.070
+HANDSMOOTH S04_fishwife_b31 frames 192-273 n 10 worst was 0.117
+HANDSMOOTH S04_fishwife_b3b-1 frames 273-275 n 2 worst was 0.068
+HANDSMOOTH S04_fishwife_b3b1 frames 191-273 n 13 worst was 0.122
+HANDSMOOTH S04_harbourman_h31 frames 179-196 n 9 worst was 0.147
+HANDSMOOTH S04_harbourman_b31 frames 194-196 n 3 worst was 0.034
+HANDSMOOTH S04_harbourman_b3b1 frames 179-196 n 8 worst was 0.068
+HANDSMOOTH S04_sailor_h3-1 frames 240-247 n 8 worst was 0.195
+HANDSMOOTH S04_sailor_h31 frames 225-249 n 9 worst was 0.083
+HANDSMOOTH S04_sailor_b3-1 frames 241-244 n 4 worst was 0.064
+HANDSMOOTH S04_sailor_b31 frames 244-244 n 1 worst was 0.032
+HANDSMOOTH S04_sailor_b3b-1 frames 240-245 n 6 worst was 0.134
+HANDSMOOTH S04_sailor_b3b1 frames 227-247 n 7 worst was 0.065
+HANDSMOOTH S06_bookseller_h3-1 frames 353-360 n 5 worst was 0.240
+HANDSMOOTH S06_bookseller_h31 frames 359-360 n 2 worst was 0.072
+HANDSMOOTH S06_bookseller_b3-1 frames 354-355 n 2 worst was 0.113
+HANDSMOOTH S06_bookseller_b31 frames 360-360 n 1 worst was 0.032
+HANDSMOOTH S06_bookseller_b3b-1 frames 353-359 n 4 worst was 0.188
+HANDSMOOTH S06_bookseller_b3b1 frames 359-364 n 3 worst was 0.048
+HANDSMOOTH S06_fishwife_h3-1 frames 330-363 n 13 worst was 0.191
+HANDSMOOTH S06_fishwife_h31 frames 314-335 n 13 worst was 0.255
+HANDSMOOTH S06_fishwife_b3-1 frames 331-359 n 5 worst was 0.064
+HANDSMOOTH S06_fishwife_b31 frames 315-334 n 7 worst was 0.074
+HANDSMOOTH S06_fishwife_b3b-1 frames 330-363 n 12 worst was 0.138
+HANDSMOOTH S06_fishwife_b3b1 frames 314-335 n 9 worst was 0.150
+HANDSMOOTH S07_fisherman_h3-1 frames 373-466 n 14 worst was 0.153
+HANDSMOOTH S07_fisherman_h31 frames 373-396 n 5 worst was 0.176
+HANDSMOOTH S07_fisherman_b3-1 frames 413-435 n 5 worst was 0.055
+HANDSMOOTH S07_fisherman_b31 frames 390-395 n 3 worst was 0.050
+HANDSMOOTH S07_fisherman_b3b-1 frames 373-464 n 15 worst was 0.069
+HANDSMOOTH S07_fisherman_b3b1 frames 373-395 n 4 worst was 0.091
+HANDSMOOTH S07_sailor_h3-1 frames 454-454 n 1 worst was 0.056
+HANDSMOOTH S07_sailor_b3-1 frames 455-457 n 3 worst was 0.050
+HANDSMOOTH S07_sailor_b3b-1 frames 454-457 n 4 worst was 0.060
+HANDSMOOTH S07_teen_h3-1 frames 453-487 n 15 worst was 0.086
+HANDSMOOTH S07_teen_h31 frames 454-486 n 14 worst was 0.088
+HANDSMOOTH S07_teen_b3-1 frames 454-483 n 7 worst was 0.050
+HANDSMOOTH S07_teen_b31 frames 456-483 n 4 worst was 0.051
+HANDSMOOTH S07_teen_b3b-1 frames 454-487 n 15 worst was 0.122
+HANDSMOOTH S07_teen_b3b1 frames 467-486 n 11 worst was 0.128
+HANDSMOOTH S08_bookseller_h3-1 frames 492-496 n 4 worst was 0.064
+HANDSMOOTH S08_bookseller_h31 frames 492-496 n 4 worst was 0.062
+HANDSMOOTH S08_bookseller_b3-1 frames 494-495 n 2 worst was 0.071
+HANDSMOOTH S08_bookseller_b31 frames 493-495 n 3 worst was 0.051
+HANDSMOOTH S08_bookseller_b3b-1 frames 492-494 n 2 worst was 0.069
+HANDSMOOTH S08_bookseller_b3b1 frames 492-495 n 3 worst was 0.046
+HANDSMOOTH S09_printer_h3-1 frames 540-558 n 16 worst was 0.044
+HANDSMOOTH S09_printer_b3-1 frames 540-540 n 1 worst was 0.033
+HANDSMOOTH S09_printer_b3b-1 frames 540-551 n 5 worst was 0.046
+HANDSMOOTH S10_printer_h3-1 frames 627-680 n 12 worst was 0.095
+HANDSMOOTH S10_printer_h31 frames 627-657 n 8 worst was 0.127
+HANDSMOOTH S10_printer_b3-1 frames 628-665 n 3 worst was 0.052
+HANDSMOOTH S10_printer_b31 frames 628-655 n 2 worst was 0.041
+HANDSMOOTH S10_printer_b3b-1 frames 627-680 n 10 worst was 0.083
+HANDSMOOTH S10_printer_b3b1 frames 628-657 n 4 worst was 0.080
+HANDSMOOTH S11_boy_h3-1 frames 749-753 n 4 worst was 0.127
+HANDSMOOTH S11_boy_h31 frames 742-748 n 6 worst was 0.139
+HANDSMOOTH S11_boy_b3-1 frames 746-752 n 2 worst was 0.036
+HANDSMOOTH S11_boy_b31 frames 743-743 n 1 worst was 0.032
+HANDSMOOTH S11_boy_b3b-1 frames 746-753 n 5 worst was 0.077
+HANDSMOOTH S11_boy_b3b1 frames 745-748 n 4 worst was 0.098
+HANDSMOOTH S11_grandma_h3-1 frames 726-756 n 7 worst was 0.056
+HANDSMOOTH S11_grandma_b3-1 frames 730-756 n 5 worst was 0.041
+HANDSMOOTH S11_grandma_b3b-1 frames 728-756 n 9 worst was 0.056
+HANDSMOOTH S11_postman_h3-1 frames 705-752 n 16 worst was 0.062
+HANDSMOOTH S11_postman_b3b-1 frames 720-752 n 4 worst was 0.043
+HANDSMOOTH S12_dad_b3-1 frames 773-897 n 122 worst was 0.054
+HANDSMOOTH S12_dad_b31 frames 773-897 n 122 worst was 0.211
+HANDSMOOTH S12_dad_b3b-1 frames 773-897 n 122 worst was 0.061
+HANDSMOOTH S12_dad_b3b1 frames 773-897 n 122 worst was 0.171
+HANDSMOOTH S12_grandma_h31 frames 795-853 n 33 worst was 0.115
+HANDSMOOTH S12_grandma_b3-1 frames 773-897 n 122 worst was 0.209
+HANDSMOOTH S12_grandma_b31 frames 773-897 n 122 worst was 0.060
+HANDSMOOTH S12_grandma_b3b-1 frames 773-897 n 122 worst was 0.172
+HANDSMOOTH S12_grandma_b3b1 frames 773-897 n 122 worst was 0.083
+HANDSMOOTH S12_mum_h3-1 frames 801-859 n 33 worst was 0.115
+HANDSMOOTH S12_mum_b3-1 frames 773-897 n 122 worst was 0.065
+HANDSMOOTH S12_mum_b31 frames 773-897 n 122 worst was 0.214
+HANDSMOOTH S12_mum_b3b-1 frames 773-897 n 120 worst was 0.089
+HANDSMOOTH S12_mum_b3b1 frames 773-897 n 122 worst was 0.176
+HANDSMOOTH S15_girl_h3-1 frames 951-999 n 21 worst was 0.135
+HANDSMOOTH S15_girl_h31 frames 951-999 n 20 worst was 0.140
+HANDSMOOTH S15_girl_b3-1 frames 952-996 n 10 worst was 0.059
+HANDSMOOTH S15_girl_b31 frames 952-996 n 11 worst was 0.059
+HANDSMOOTH S15_girl_b3b-1 frames 951-999 n 20 worst was 0.103
+HANDSMOOTH S15_girl_b3b1 frames 951-999 n 19 worst was 0.106
+HANDSMOOTH S15_grandma_h3-1 frames 976-1006 n 12 worst was 0.089
+HANDSMOOTH S15_grandma_h31 frames 976-1011 n 15 worst was 0.088
+HANDSMOOTH S15_grandma_b3-1 frames 977-1006 n 6 worst was 0.066
+HANDSMOOTH S15_grandma_b31 frames 978-999 n 3 worst was 0.048
+HANDSMOOTH S15_grandma_b3b-1 frames 976-1007 n 11 worst was 0.134
+HANDSMOOTH S15_grandma_b3b1 frames 980-1010 n 12 worst was 0.127
+HANDSMOOTH S15_kid_h3-1 frames 954-1002 n 20 worst was 0.139
+HANDSMOOTH S15_kid_h31 frames 954-1002 n 21 worst was 0.133
+HANDSMOOTH S15_kid_b3-1 frames 955-999 n 12 worst was 0.059
+HANDSMOOTH S15_kid_b31 frames 955-999 n 10 worst was 0.059
+HANDSMOOTH S15_kid_b3b-1 frames 955-1002 n 18 worst was 0.107
+HANDSMOOTH S15_kid_b3b1 frames 954-1002 n 20 worst was 0.102
+HANDSMOOTH S15_teen_h31 frames 944-957 n 7 worst was 0.092
+HANDSMOOTH S15_teen_b31 frames 945-948 n 4 worst was 0.057
+HANDSMOOTH S15_teen_b3b1 frames 945-948 n 4 worst was 0.076
+HANDSMOOTH S16_bookseller_h3-1 frames 1011-1015 n 5 worst was 0.225
+HANDSMOOTH S16_bookseller_h31 frames 1011-1014 n 4 worst was 0.237
+HANDSMOOTH S16_bookseller_b3-1 frames 1012-1013 n 2 worst was 0.056
+HANDSMOOTH S16_bookseller_b31 frames 1011-1012 n 2 worst was 0.052
+HANDSMOOTH S16_bookseller_b3b-1 frames 1011-1015 n 5 worst was 0.154
+HANDSMOOTH S16_bookseller_b3b1 frames 1011-1014 n 4 worst was 0.156
+HANDSMOOTH S16_custA_h3-1 frames 1041-1071 n 17 worst was 0.036
+HANDSMOOTH S16_custA_h31 frames 1044-1071 n 16 worst was 0.036
+HANDSMOOTH S17_boy_h3-1 frames 1137-1162 n 4 worst was 0.064
+HANDSMOOTH S17_boy_b3b-1 frames 1137-1165 n 4 worst was 0.056
+HANDSMOOTH S17_c0_h3-1 frames 1084-1116 n 5 worst was 0.049
+HANDSMOOTH S17_c0_h31 frames 1084-1116 n 7 worst was 0.083
+HANDSMOOTH S17_c0_b31 frames 1084-1087 n 3 worst was 0.041
+HANDSMOOTH S17_c0_b3b-1 frames 1098-1116 n 7 worst was 0.042
+HANDSMOOTH S17_c0_b3b1 frames 1084-1116 n 11 worst was 0.046
+HANDSMOOTH S17_c2_h3-1 frames 1089-1096 n 7 worst was 0.223
+HANDSMOOTH S17_c2_h31 frames 1097-1102 n 6 worst was 0.128
+HANDSMOOTH S17_c2_b3-1 frames 1090-1094 n 3 worst was 0.066
+HANDSMOOTH S17_c2_b3b-1 frames 1089-1095 n 7 worst was 0.156
+HANDSMOOTH S17_c2_b3b1 frames 1098-1101 n 4 worst was 0.071
+HANDSMOOTH S17_fisherman_h3-1 frames 1164-1165 n 2 worst was 0.036
+HANDSMOOTH S17_fisherman_h31 frames 1132-1167 n 4 worst was 0.045
+HANDSMOOTH S17_fisherman_b31 frames 1132-1155 n 2 worst was 0.037
+HANDSMOOTH S17_fisherman_b3b1 frames 1166-1166 n 1 worst was 0.043
+HANDSMOOTH S17_girl_h31 frames 1138-1139 n 2 worst was 0.072
+HANDSMOOTH S17_girl_b3b1 frames 1138-1162 n 3 worst was 0.048
+HANDSMOOTH S19_bookseller_h3-1 frames 1221-1226 n 6 worst was 0.144
+HANDSMOOTH S19_bookseller_h31 frames 1192-1197 n 6 worst was 0.123
+HANDSMOOTH S19_bookseller_b3-1 frames 1222-1224 n 3 worst was 0.068
+HANDSMOOTH S19_bookseller_b31 frames 1173-1195 n 2 worst was 0.049
+HANDSMOOTH S19_bookseller_b3b-1 frames 1221-1226 n 6 worst was 0.117
+HANDSMOOTH S19_bookseller_b3b1 frames 1173-1198 n 7 worst was 0.068
+HANDSMOOTH S20_customs_h3-1 frames 1315-1315 n 1 worst was 0.075
+HANDSMOOTH S20_customs_h31 frames 1304-1315 n 9 worst was 0.164
+HANDSMOOTH S20_customs_b3-1 frames 1315-1315 n 1 worst was 0.039
+HANDSMOOTH S20_customs_b31 frames 1305-1315 n 5 worst was 0.082
+HANDSMOOTH S20_customs_b3b-1 frames 1315-1315 n 1 worst was 0.056
+HANDSMOOTH S20_customs_b3b1 frames 1304-1315 n 8 worst was 0.135
+HANDSMOOTH S20_sailor_h3-1 frames 1316-1341 n 12 worst was 0.218
+HANDSMOOTH S20_sailor_h31 frames 1301-1324 n 8 worst was 0.082
+HANDSMOOTH S20_sailor_b3-1 frames 1317-1337 n 4 worst was 0.064
+HANDSMOOTH S20_sailor_b31 frames 1320-1320 n 1 worst was 0.035
+HANDSMOOTH S20_sailor_b3b-1 frames 1316-1341 n 12 worst was 0.137
+HANDSMOOTH S20_sailor_b3b1 frames 1303-1320 n 3 worst was 0.066
+HANDSMOOTH S21_customs_h31 frames 1342-1428 n 17 worst was 0.135
+HANDSMOOTH S21_customs_b31 frames 1343-1424 n 5 worst was 0.049
+HANDSMOOTH S21_customs_b3b1 frames 1343-1428 n 16 worst was 0.092
+HANDSMOOTH S23_apprentice_h31 frames 1458-1491 n 15 worst was 0.212
+HANDSMOOTH S23_apprentice_b31 frames 1486-1490 n 5 worst was 0.086
+HANDSMOOTH S23_apprentice_b3b1 frames 1458-1491 n 9 worst was 0.121
+HANDSMOOTH S23_printer_h3-1 frames 1450-1482 n 9 worst was 0.114
+HANDSMOOTH S23_printer_h31 frames 1464-1468 n 3 worst was 0.048
+HANDSMOOTH S23_printer_b3-1 frames 1450-1482 n 7 worst was 0.071
+HANDSMOOTH S23_printer_b31 frames 1464-1468 n 3 worst was 0.042
+HANDSMOOTH S23_printer_b3b-1 frames 1450-1482 n 8 worst was 0.090
+HANDSMOOTH S23_printer_b3b1 frames 1465-1465 n 1 worst was 0.032
+HANDSMOOTH S24_kid_h3-1 frames 1539-1545 n 2 worst was 0.036
+HANDSMOOTH S24_kid_h31 frames 1539-1545 n 2 worst was 0.038
+HANDSMOOTH S24_kid_b3-1 frames 1545-1545 n 1 worst was 0.030
+HANDSMOOTH S24_kid_b31 frames 1545-1545 n 1 worst was 0.031
+HANDSMOOTH S24_kid_b3b-1 frames 1545-1545 n 1 worst was 0.032
+HANDSMOOTH S24_kid_b3b1 frames 1545-1545 n 1 worst was 0.036
+HANDSMOOTH S26_fishwife_h3-1 frames 1635-1640 n 3 worst was 0.127
+HANDSMOOTH S26_fishwife_h31 frames 1635-1640 n 3 worst was 0.134
+HANDSMOOTH S26_fishwife_b3-1 frames 1636-1636 n 1 worst was 0.063
+HANDSMOOTH S26_fishwife_b31 frames 1636-1636 n 1 worst was 0.064
+HANDSMOOTH S26_fishwife_b3b-1 frames 1635-1636 n 2 worst was 0.105
+HANDSMOOTH S26_fishwife_b3b1 frames 1635-1640 n 3 worst was 0.108
+HANDSMOOTH S26_girl_h31 frames 1638-1639 n 2 worst was 0.106
+HANDSMOOTH S26_girl_b31 frames 1639-1639 n 1 worst was 0.047
+HANDSMOOTH S26_girl_b3b1 frames 1638-1639 n 2 worst was 0.083
+HANDSMOOTH S26_grandma_h3-1 frames 1636-1641 n 3 worst was 0.126
+HANDSMOOTH S26_grandma_h31 frames 1636-1641 n 3 worst was 0.134
+HANDSMOOTH S26_grandma_b3-1 frames 1637-1637 n 1 worst was 0.063
+HANDSMOOTH S26_grandma_b31 frames 1637-1637 n 1 worst was 0.064
+HANDSMOOTH S26_grandma_b3b-1 frames 1636-1637 n 2 worst was 0.104
+HANDSMOOTH S26_grandma_b3b1 frames 1636-1637 n 2 worst was 0.108
+HANDSMOOTH S26_guestW_h31 frames 1602-1605 n 4 worst was 0.121
+HANDSMOOTH S26_guestW_b31 frames 1602-1605 n 2 worst was 0.057
+HANDSMOOTH S26_guestW_b3b1 frames 1602-1606 n 3 worst was 0.093
+HANDSMOOTH S26_kid_h3-1 frames 1647-1651 n 4 worst was 0.129
+HANDSMOOTH S26_kid_h31 frames 1640-1646 n 6 worst was 0.268
+HANDSMOOTH S26_kid_b3-1 frames 1642-1650 n 2 worst was 0.039
+HANDSMOOTH S26_kid_b31 frames 1642-1644 n 3 worst was 0.058
+HANDSMOOTH S26_kid_b3b-1 frames 1642-1651 n 4 worst was 0.081
+HANDSMOOTH S26_kid_b3b1 frames 1640-1645 n 5 worst was 0.170
+HANDSMOOTH S26_postman_h31 frames 1668-1670 n 3 worst was 0.129
+HANDSMOOTH S26_postman_b31 frames 1669-1670 n 2 worst was 0.064
+HANDSMOOTH S26_postman_b3b1 frames 1668-1670 n 3 worst was 0.107
+HANDSMOOTH total frames smoothed 2758
+Info: Saved "rvk7j_day.blend"
+HANDSMOOTH_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+HANDSMOOTH S02_bookseller_h3-1 frames 29-53 n 3 worst was 0.071
+HANDSMOOTH S02_bookseller_h31 frames 28-57 n 11 worst was 0.106
+HANDSMOOTH S02_bookseller_b3-1 frames 53-53 n 1 worst was 0.044
+HANDSMOOTH S02_bookseller_b31 frames 29-90 n 2 worst was 0.038
+HANDSMOOTH S02_bookseller_b3b-1 frames 29-53 n 3 worst was 0.067
+HANDSMOOTH S02_bookseller_b3b1 frames 29-102 n 4 worst was 0.063
+HANDSMOOTH S02_girl_h3-1 frames 84-84 n 1 worst was 0.035
+HANDSMOOTH S02_girl_h31 frames 84-84 n 1 worst was 0.034
+HANDSMOOTH S02_kid_h3-1 frames 64-83 n 7 worst was 0.126
+HANDSMOOTH S02_kid_b3-1 frames 67-82 n 3 worst was 0.038
+HANDSMOOTH S02_kid_b3b-1 frames 64-82 n 6 worst was 0.082
+HANDSMOOTH S03_bookseller_h3-1 frames 147-159 n 3 worst was 0.039
+HANDSMOOTH S03_shopkeeper_h3-1 frames 154-155 n 2 worst was 0.035
+HANDSMOOTH S03_shopkeeper_h31 frames 154-154 n 1 worst was 0.034
+HANDSMOOTH S04_fishwife_h31 frames 192-269 n 4 worst was 0.040
+HANDSMOOTH S04_fishwife_b31 frames 197-269 n 3 worst was 0.038
+HANDSMOOTH S04_fishwife_b3b1 frames 197-268 n 2 worst was 0.043
+HANDSMOOTH S04_harbourman_h31 frames 179-196 n 8 worst was 0.067
+HANDSMOOTH S04_harbourman_b31 frames 179-179 n 1 worst was 0.048
+HANDSMOOTH S04_harbourman_b3b1 frames 179-196 n 6 worst was 0.063
+HANDSMOOTH S04_sailor_h3-1 frames 240-247 n 8 worst was 0.129
+HANDSMOOTH S04_sailor_h31 frames 225-249 n 9 worst was 0.083
+HANDSMOOTH S04_sailor_b3-1 frames 241-242 n 2 worst was 0.064
+HANDSMOOTH S04_sailor_b31 frames 244-244 n 1 worst was 0.032
+HANDSMOOTH S04_sailor_b3b-1 frames 240-247 n 8 worst was 0.101
+HANDSMOOTH S04_sailor_b3b1 frames 227-247 n 7 worst was 0.065
+HANDSMOOTH S06_bookseller_h3-1 frames 353-360 n 5 worst was 0.128
+HANDSMOOTH S06_bookseller_h31 frames 359-360 n 2 worst was 0.072
+HANDSMOOTH S06_bookseller_b3-1 frames 354-355 n 2 worst was 0.058
+HANDSMOOTH S06_bookseller_b31 frames 360-360 n 1 worst was 0.032
+HANDSMOOTH S06_bookseller_b3b-1 frames 353-359 n 4 worst was 0.102
+HANDSMOOTH S06_bookseller_b3b1 frames 359-364 n 3 worst was 0.048
+HANDSMOOTH S06_fishwife_h3-1 frames 330-363 n 13 worst was 0.130
+HANDSMOOTH S06_fishwife_h31 frames 315-339 n 9 worst was 0.083
+HANDSMOOTH S06_fishwife_b3-1 frames 331-359 n 3 worst was 0.064
+HANDSMOOTH S06_fishwife_b31 frames 319-334 n 2 worst was 0.034
+HANDSMOOTH S06_fishwife_b3b-1 frames 330-363 n 12 worst was 0.100
+HANDSMOOTH S06_fishwife_b3b1 frames 317-337 n 7 worst was 0.066
+HANDSMOOTH S07_fisherman_h3-1 frames 373-465 n 6 worst was 0.080
+HANDSMOOTH S07_fisherman_h31 frames 373-391 n 4 worst was 0.103
+HANDSMOOTH S07_fisherman_b3-1 frames 391-416 n 3 worst was 0.039
+HANDSMOOTH S07_fisherman_b31 frames 390-391 n 2 worst was 0.050
+HANDSMOOTH S07_fisherman_b3b-1 frames 373-463 n 7 worst was 0.047
+HANDSMOOTH S07_fisherman_b3b1 frames 373-391 n 3 worst was 0.083
+HANDSMOOTH S07_teen_h3-1 frames 470-489 n 11 worst was 0.042
+HANDSMOOTH S07_teen_h31 frames 470-489 n 11 worst was 0.041
+HANDSMOOTH S07_teen_b3b-1 frames 467-489 n 11 worst was 0.056
+HANDSMOOTH S07_teen_b3b1 frames 467-488 n 10 worst was 0.054
+HANDSMOOTH S09_printer_h3-1 frames 540-558 n 16 worst was 0.045
+HANDSMOOTH S09_printer_b3-1 frames 539-540 n 2 worst was 0.040
+HANDSMOOTH S09_printer_b3b-1 frames 540-551 n 5 worst was 0.048
+HANDSMOOTH S10_printer_h3-1 frames 586-591 n 6 worst was 0.086
+HANDSMOOTH S10_printer_h31 frames 627-657 n 8 worst was 0.127
+HANDSMOOTH S10_printer_b3-1 frames 587-590 n 4 worst was 0.030
+HANDSMOOTH S10_printer_b31 frames 628-655 n 2 worst was 0.041
+HANDSMOOTH S10_printer_b3b-1 frames 586-591 n 6 worst was 0.060
+HANDSMOOTH S10_printer_b3b1 frames 628-657 n 4 worst was 0.080
+HANDSMOOTH S11_boy_h3-1 frames 749-753 n 4 worst was 0.127
+HANDSMOOTH S11_boy_h31 frames 749-753 n 5 worst was 0.133
+HANDSMOOTH S11_boy_b3-1 frames 752-752 n 1 worst was 0.036
+HANDSMOOTH S11_boy_b31 frames 750-752 n 2 worst was 0.041
+HANDSMOOTH S11_boy_b3b-1 frames 750-753 n 3 worst was 0.077
+HANDSMOOTH S11_boy_b3b1 frames 749-753 n 5 worst was 0.085
+HANDSMOOTH S11_grandma_h3-1 frames 726-756 n 5 worst was 0.039
+HANDSMOOTH S11_grandma_b3-1 frames 730-730 n 1 worst was 0.041
+HANDSMOOTH S11_grandma_b3b-1 frames 728-756 n 7 worst was 0.044
+HANDSMOOTH S11_postman_h3-1 frames 705-752 n 16 worst was 0.062
+HANDSMOOTH S11_postman_b3b-1 frames 720-752 n 4 worst was 0.043
+HANDSMOOTH S12_dad_b3-1 frames 773-897 n 122 worst was 0.054
+HANDSMOOTH S12_dad_b31 frames 773-897 n 122 worst was 0.211
+HANDSMOOTH S12_dad_b3b-1 frames 773-897 n 122 worst was 0.061
+HANDSMOOTH S12_dad_b3b1 frames 773-897 n 122 worst was 0.171
+HANDSMOOTH S12_grandma_h31 frames 795-853 n 33 worst was 0.115
+HANDSMOOTH S12_grandma_b3-1 frames 773-897 n 122 worst was 0.209
+HANDSMOOTH S12_grandma_b31 frames 773-897 n 122 worst was 0.060
+HANDSMOOTH S12_grandma_b3b-1 frames 773-897 n 122 worst was 0.172
+HANDSMOOTH S12_grandma_b3b1 frames 773-897 n 122 worst was 0.083
+HANDSMOOTH S12_mum_h3-1 frames 801-859 n 33 worst was 0.115
+HANDSMOOTH S12_mum_b3-1 frames 773-897 n 122 worst was 0.065
+HANDSMOOTH S12_mum_b31 frames 773-897 n 122 worst was 0.214
+HANDSMOOTH S12_mum_b3b-1 frames 773-897 n 120 worst was 0.089
+HANDSMOOTH S12_mum_b3b1 frames 773-897 n 122 worst was 0.176
+HANDSMOOTH S15_girl_h3-1 frames 951-999 n 21 worst was 0.135
+HANDSMOOTH S15_girl_h31 frames 951-999 n 20 worst was 0.140
+HANDSMOOTH S15_girl_b3-1 frames 952-996 n 10 worst was 0.059
+HANDSMOOTH S15_girl_b31 frames 952-996 n 11 worst was 0.059
+HANDSMOOTH S15_girl_b3b-1 frames 951-999 n 20 worst was 0.103
+HANDSMOOTH S15_girl_b3b1 frames 951-999 n 19 worst was 0.106
+HANDSMOOTH S15_grandma_h3-1 frames 992-1011 n 11 worst was 0.041
+HANDSMOOTH S15_grandma_h31 frames 989-1011 n 12 worst was 0.040
+HANDSMOOTH S15_grandma_b3b-1 frames 989-1010 n 9 worst was 0.059
+HANDSMOOTH S15_grandma_b3b1 frames 989-1010 n 9 worst was 0.055
+HANDSMOOTH S15_kid_h3-1 frames 954-1002 n 20 worst was 0.139
+HANDSMOOTH S15_kid_h31 frames 954-1002 n 21 worst was 0.133
+HANDSMOOTH S15_kid_b3-1 frames 955-999 n 12 worst was 0.059
+HANDSMOOTH S15_kid_b31 frames 955-999 n 10 worst was 0.059
+HANDSMOOTH S15_kid_b3b-1 frames 955-1002 n 18 worst was 0.107
+HANDSMOOTH S15_kid_b3b1 frames 954-1002 n 20 worst was 0.102
+HANDSMOOTH S15_teen_h31 frames 945-957 n 3 worst was 0.040
+HANDSMOOTH S16_bookseller_h3-1 frames 1013-1018 n 5 worst was 0.124
+HANDSMOOTH S16_bookseller_h31 frames 1013-1018 n 6 worst was 0.136
+HANDSMOOTH S16_bookseller_b31 frames 1017-1017 n 1 worst was 0.039
+HANDSMOOTH S16_bookseller_b3b-1 frames 1014-1017 n 3 worst was 0.063
+HANDSMOOTH S16_bookseller_b3b1 frames 1013-1018 n 6 worst was 0.083
+HANDSMOOTH S16_custA_h3-1 frames 1041-1071 n 17 worst was 0.036
+HANDSMOOTH S16_custA_h31 frames 1044-1071 n 16 worst was 0.036
+HANDSMOOTH S17_boy_h3-1 frames 1162-1162 n 1 worst was 0.031
+HANDSMOOTH S17_boy_b3b-1 frames 1162-1162 n 1 worst was 0.034
+HANDSMOOTH S17_c0_h3-1 frames 1098-1116 n 4 worst was 0.031
+HANDSMOOTH S17_c0_h31 frames 1104-1116 n 2 worst was 0.032
+HANDSMOOTH S17_c0_b3b-1 frames 1098-1116 n 7 worst was 0.042
+HANDSMOOTH S17_c0_b3b1 frames 1095-1116 n 8 worst was 0.039
+HANDSMOOTH S17_c2_h3-1 frames 1097-1102 n 6 worst was 0.132
+HANDSMOOTH S17_c2_h31 frames 1097-1102 n 6 worst was 0.128
+HANDSMOOTH S17_c2_b3-1 frames 1101-1101 n 1 worst was 0.033
+HANDSMOOTH S17_c2_b3b-1 frames 1098-1102 n 5 worst was 0.080
+HANDSMOOTH S17_c2_b3b1 frames 1098-1101 n 4 worst was 0.071
+HANDSMOOTH S17_fisherman_h3-1 frames 1164-1165 n 2 worst was 0.036
+HANDSMOOTH S17_fisherman_h31 frames 1132-1167 n 4 worst was 0.045
+HANDSMOOTH S17_fisherman_b31 frames 1132-1155 n 2 worst was 0.037
+HANDSMOOTH S17_fisherman_b3b1 frames 1166-1166 n 1 worst was 0.043
+HANDSMOOTH S17_girl_b3b1 frames 1162-1162 n 1 worst was 0.031
+HANDSMOOTH S19_bookseller_h3-1 frames 1222-1223 n 2 worst was 0.033
+HANDSMOOTH S19_bookseller_b31 frames 1194-1194 n 1 worst was 0.031
+HANDSMOOTH S19_bookseller_b3b1 frames 1194-1194 n 1 worst was 0.037
+HANDSMOOTH S20_customs_h3-1 frames 1315-1315 n 1 worst was 0.075
+HANDSMOOTH S20_customs_h31 frames 1304-1315 n 9 worst was 0.164
+HANDSMOOTH S20_customs_b3-1 frames 1315-1315 n 1 worst was 0.039
+HANDSMOOTH S20_customs_b31 frames 1305-1315 n 5 worst was 0.082
+HANDSMOOTH S20_customs_b3b-1 frames 1315-1315 n 1 worst was 0.056
+HANDSMOOTH S20_customs_b3b1 frames 1304-1315 n 8 worst was 0.135
+HANDSMOOTH S20_sailor_h3-1 frames 1316-1341 n 13 worst was 0.130
+HANDSMOOTH S20_sailor_h31 frames 1301-1324 n 8 worst was 0.082
+HANDSMOOTH S20_sailor_b3-1 frames 1317-1337 n 3 worst was 0.064
+HANDSMOOTH S20_sailor_b31 frames 1320-1320 n 1 worst was 0.035
+HANDSMOOTH S20_sailor_b3b-1 frames 1316-1341 n 11 worst was 0.101
+HANDSMOOTH S20_sailor_b3b1 frames 1303-1320 n 3 worst was 0.066
+HANDSMOOTH S21_customs_h31 frames 1384-1428 n 14 worst was 0.135
+HANDSMOOTH S21_customs_b31 frames 1408-1424 n 3 worst was 0.044
+HANDSMOOTH S21_customs_b3b1 frames 1349-1428 n 15 worst was 0.092
+HANDSMOOTH S23_apprentice_h31 frames 1458-1492 n 13 worst was 0.075
+HANDSMOOTH S23_apprentice_b31 frames 1490-1490 n 1 worst was 0.039
+HANDSMOOTH S23_apprentice_b3b1 frames 1458-1494 n 8 worst was 0.053
+HANDSMOOTH S23_printer_h3-1 frames 1450-1482 n 9 worst was 0.114
+HANDSMOOTH S23_printer_h31 frames 1464-1468 n 3 worst was 0.048
+HANDSMOOTH S23_printer_b3-1 frames 1450-1482 n 7 worst was 0.071
+HANDSMOOTH S23_printer_b31 frames 1464-1468 n 3 worst was 0.042
+HANDSMOOTH S23_printer_b3b-1 frames 1450-1482 n 8 worst was 0.090
+HANDSMOOTH S23_printer_b3b1 frames 1465-1465 n 1 worst was 0.032
+HANDSMOOTH S24_kid_h3-1 frames 1545-1545 n 1 worst was 0.036
+HANDSMOOTH S24_kid_h31 frames 1545-1545 n 1 worst was 0.038
+HANDSMOOTH S24_kid_b3-1 frames 1545-1545 n 1 worst was 0.030
+HANDSMOOTH S24_kid_b31 frames 1545-1545 n 1 worst was 0.031
+HANDSMOOTH S24_kid_b3b-1 frames 1545-1545 n 1 worst was 0.032
+HANDSMOOTH S24_kid_b3b1 frames 1545-1545 n 1 worst was 0.036
+HANDSMOOTH S26_fishwife_h3-1 frames 1635-1640 n 3 worst was 0.127
+HANDSMOOTH S26_fishwife_h31 frames 1635-1640 n 3 worst was 0.134
+HANDSMOOTH S26_fishwife_b3-1 frames 1636-1636 n 1 worst was 0.063
+HANDSMOOTH S26_fishwife_b31 frames 1636-1636 n 1 worst was 0.064
+HANDSMOOTH S26_fishwife_b3b-1 frames 1635-1636 n 2 worst was 0.105
+HANDSMOOTH S26_fishwife_b3b1 frames 1635-1640 n 3 worst was 0.108
+HANDSMOOTH S26_girl_h31 frames 1638-1639 n 2 worst was 0.106
+HANDSMOOTH S26_girl_b31 frames 1639-1639 n 1 worst was 0.047
+HANDSMOOTH S26_girl_b3b1 frames 1638-1639 n 2 worst was 0.083
+HANDSMOOTH S26_grandma_h3-1 frames 1636-1641 n 3 worst was 0.126
+HANDSMOOTH S26_grandma_h31 frames 1636-1641 n 3 worst was 0.134
+HANDSMOOTH S26_grandma_b3-1 frames 1637-1637 n 1 worst was 0.063
+HANDSMOOTH S26_grandma_b31 frames 1637-1637 n 1 worst was 0.064
+HANDSMOOTH S26_grandma_b3b-1 frames 1636-1637 n 2 worst was 0.104
+HANDSMOOTH S26_grandma_b3b1 frames 1636-1637 n 2 worst was 0.108
+HANDSMOOTH S26_guestW_h31 frames 1602-1602 n 1 worst was 0.035
+HANDSMOOTH S26_kid_h3-1 frames 1647-1651 n 4 worst was 0.129
+HANDSMOOTH S26_kid_h31 frames 1647-1651 n 5 worst was 0.131
+HANDSMOOTH S26_kid_b3-1 frames 1650-1650 n 1 worst was 0.039
+HANDSMOOTH S26_kid_b31 frames 1650-1650 n 1 worst was 0.038
+HANDSMOOTH S26_kid_b3b-1 frames 1648-1651 n 3 worst was 0.081
+HANDSMOOTH S26_kid_b3b1 frames 1648-1651 n 4 worst was 0.081
+HANDSMOOTH S26_postman_h31 frames 1668-1670 n 3 worst was 0.129
+HANDSMOOTH S26_postman_b31 frames 1669-1670 n 2 worst was 0.064
+HANDSMOOTH S26_postman_b3b1 frames 1668-1670 n 3 worst was 0.107
+HANDSMOOTH total frames smoothed 2443
+Info: Saved "rvk7j_interior.blend"
+HANDSMOOTH_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+HANDSMOOTH S02_bookseller_h3-1 frames 29-53 n 3 worst was 0.071
+HANDSMOOTH S02_bookseller_h31 frames 28-57 n 11 worst was 0.106
+HANDSMOOTH S02_bookseller_b3-1 frames 53-53 n 1 worst was 0.044
+HANDSMOOTH S02_bookseller_b31 frames 29-90 n 2 worst was 0.038
+HANDSMOOTH S02_bookseller_b3b-1 frames 29-53 n 3 worst was 0.067
+HANDSMOOTH S02_bookseller_b3b1 frames 29-102 n 4 worst was 0.063
+HANDSMOOTH S02_girl_h3-1 frames 84-84 n 1 worst was 0.035
+HANDSMOOTH S02_girl_h31 frames 84-84 n 1 worst was 0.034
+HANDSMOOTH S02_kid_h3-1 frames 64-83 n 7 worst was 0.126
+HANDSMOOTH S02_kid_b3-1 frames 67-82 n 3 worst was 0.038
+HANDSMOOTH S02_kid_b3b-1 frames 64-82 n 6 worst was 0.082
+HANDSMOOTH S03_bookseller_h3-1 frames 147-159 n 3 worst was 0.039
+HANDSMOOTH S03_shopkeeper_h3-1 frames 154-155 n 2 worst was 0.035
+HANDSMOOTH S03_shopkeeper_h31 frames 154-154 n 1 worst was 0.034
+HANDSMOOTH S04_fishwife_h31 frames 192-269 n 4 worst was 0.040
+HANDSMOOTH S04_fishwife_b31 frames 197-269 n 3 worst was 0.038
+HANDSMOOTH S04_fishwife_b3b1 frames 197-268 n 2 worst was 0.043
+HANDSMOOTH S04_harbourman_h31 frames 179-196 n 8 worst was 0.067
+HANDSMOOTH S04_harbourman_b31 frames 179-179 n 1 worst was 0.048
+HANDSMOOTH S04_harbourman_b3b1 frames 179-196 n 6 worst was 0.063
+HANDSMOOTH S04_sailor_h3-1 frames 240-247 n 8 worst was 0.129
+HANDSMOOTH S04_sailor_h31 frames 225-249 n 9 worst was 0.083
+HANDSMOOTH S04_sailor_b3-1 frames 241-242 n 2 worst was 0.064
+HANDSMOOTH S04_sailor_b31 frames 244-244 n 1 worst was 0.032
+HANDSMOOTH S04_sailor_b3b-1 frames 240-247 n 8 worst was 0.101
+HANDSMOOTH S04_sailor_b3b1 frames 227-247 n 7 worst was 0.065
+HANDSMOOTH S06_bookseller_h3-1 frames 353-360 n 5 worst was 0.128
+HANDSMOOTH S06_bookseller_h31 frames 359-360 n 2 worst was 0.072
+HANDSMOOTH S06_bookseller_b3-1 frames 354-355 n 2 worst was 0.058
+HANDSMOOTH S06_bookseller_b31 frames 360-360 n 1 worst was 0.032
+HANDSMOOTH S06_bookseller_b3b-1 frames 353-359 n 4 worst was 0.102
+HANDSMOOTH S06_bookseller_b3b1 frames 359-364 n 3 worst was 0.048
+HANDSMOOTH S06_fishwife_h3-1 frames 330-363 n 13 worst was 0.130
+HANDSMOOTH S06_fishwife_h31 frames 315-339 n 9 worst was 0.083
+HANDSMOOTH S06_fishwife_b3-1 frames 331-359 n 3 worst was 0.064
+HANDSMOOTH S06_fishwife_b31 frames 319-334 n 2 worst was 0.034
+HANDSMOOTH S06_fishwife_b3b-1 frames 330-363 n 12 worst was 0.100
+HANDSMOOTH S06_fishwife_b3b1 frames 317-337 n 7 worst was 0.066
+HANDSMOOTH S07_fisherman_h3-1 frames 373-465 n 6 worst was 0.080
+HANDSMOOTH S07_fisherman_h31 frames 373-391 n 4 worst was 0.103
+HANDSMOOTH S07_fisherman_b3-1 frames 391-416 n 3 worst was 0.039
+HANDSMOOTH S07_fisherman_b31 frames 390-391 n 2 worst was 0.050
+HANDSMOOTH S07_fisherman_b3b-1 frames 373-463 n 7 worst was 0.047
+HANDSMOOTH S07_fisherman_b3b1 frames 373-391 n 3 worst was 0.083
+HANDSMOOTH S07_teen_h3-1 frames 470-489 n 11 worst was 0.042
+HANDSMOOTH S07_teen_h31 frames 470-489 n 11 worst was 0.041
+HANDSMOOTH S07_teen_b3b-1 frames 467-489 n 11 worst was 0.056
+HANDSMOOTH S07_teen_b3b1 frames 467-488 n 10 worst was 0.054
+HANDSMOOTH S09_printer_h3-1 frames 540-558 n 16 worst was 0.044
+HANDSMOOTH S09_printer_b3-1 frames 540-540 n 1 worst was 0.033
+HANDSMOOTH S09_printer_b3b-1 frames 540-551 n 5 worst was 0.046
+HANDSMOOTH S10_printer_h3-1 frames 627-680 n 12 worst was 0.095
+HANDSMOOTH S10_printer_h31 frames 627-657 n 8 worst was 0.127
+HANDSMOOTH S10_printer_b3-1 frames 628-665 n 3 worst was 0.052
+HANDSMOOTH S10_printer_b31 frames 628-655 n 2 worst was 0.041
+HANDSMOOTH S10_printer_b3b-1 frames 627-680 n 10 worst was 0.083
+HANDSMOOTH S10_printer_b3b1 frames 628-657 n 4 worst was 0.080
+HANDSMOOTH S11_boy_h3-1 frames 749-753 n 4 worst was 0.127
+HANDSMOOTH S11_boy_h31 frames 749-753 n 5 worst was 0.133
+HANDSMOOTH S11_boy_b3-1 frames 752-752 n 1 worst was 0.036
+HANDSMOOTH S11_boy_b31 frames 750-752 n 2 worst was 0.041
+HANDSMOOTH S11_boy_b3b-1 frames 750-753 n 3 worst was 0.077
+HANDSMOOTH S11_boy_b3b1 frames 749-753 n 5 worst was 0.085
+HANDSMOOTH S11_grandma_h3-1 frames 726-756 n 5 worst was 0.039
+HANDSMOOTH S11_grandma_b3-1 frames 730-730 n 1 worst was 0.041
+HANDSMOOTH S11_grandma_b3b-1 frames 728-756 n 7 worst was 0.044
+HANDSMOOTH S11_postman_h3-1 frames 705-752 n 16 worst was 0.062
+HANDSMOOTH S11_postman_b3b-1 frames 720-752 n 4 worst was 0.043
+HANDSMOOTH S12_grandma_h31 frames 779-779 n 1 worst was 0.051
+HANDSMOOTH S12_grandma_b3b1 frames 779-779 n 1 worst was 0.033
+HANDSMOOTH S15_girl_h3-1 frames 951-999 n 21 worst was 0.135
+HANDSMOOTH S15_girl_h31 frames 951-999 n 20 worst was 0.140
+HANDSMOOTH S15_girl_b3-1 frames 952-996 n 10 worst was 0.059
+HANDSMOOTH S15_girl_b31 frames 952-996 n 11 worst was 0.059
+HANDSMOOTH S15_girl_b3b-1 frames 951-999 n 20 worst was 0.103
+HANDSMOOTH S15_girl_b3b1 frames 951-999 n 19 worst was 0.106
+HANDSMOOTH S15_grandma_h3-1 frames 992-1011 n 11 worst was 0.041
+HANDSMOOTH S15_grandma_h31 frames 989-1011 n 12 worst was 0.040
+HANDSMOOTH S15_grandma_b3b-1 frames 989-1010 n 9 worst was 0.059
+HANDSMOOTH S15_grandma_b3b1 frames 989-1010 n 9 worst was 0.055
+HANDSMOOTH S15_kid_h3-1 frames 954-1002 n 20 worst was 0.139
+HANDSMOOTH S15_kid_h31 frames 954-1002 n 21 worst was 0.133
+HANDSMOOTH S15_kid_b3-1 frames 955-999 n 12 worst was 0.059
+HANDSMOOTH S15_kid_b31 frames 955-999 n 10 worst was 0.059
+HANDSMOOTH S15_kid_b3b-1 frames 955-1002 n 18 worst was 0.107
+HANDSMOOTH S15_kid_b3b1 frames 954-1002 n 20 worst was 0.102
+HANDSMOOTH S15_teen_h31 frames 945-957 n 3 worst was 0.040
+HANDSMOOTH S16_bookseller_h3-1 frames 1013-1018 n 5 worst was 0.124
+HANDSMOOTH S16_bookseller_h31 frames 1013-1018 n 6 worst was 0.136
+HANDSMOOTH S16_bookseller_b31 frames 1017-1017 n 1 worst was 0.039
+HANDSMOOTH S16_bookseller_b3b-1 frames 1014-1017 n 3 worst was 0.063
+HANDSMOOTH S16_bookseller_b3b1 frames 1013-1018 n 6 worst was 0.083
+HANDSMOOTH S16_custA_h3-1 frames 1041-1071 n 17 worst was 0.036
+HANDSMOOTH S16_custA_h31 frames 1044-1071 n 16 worst was 0.036
+HANDSMOOTH S17_boy_h3-1 frames 1162-1162 n 1 worst was 0.031
+HANDSMOOTH S17_boy_b3b-1 frames 1162-1162 n 1 worst was 0.034
+HANDSMOOTH S17_c0_h3-1 frames 1098-1116 n 4 worst was 0.031
+HANDSMOOTH S17_c0_h31 frames 1104-1116 n 2 worst was 0.032
+HANDSMOOTH S17_c0_b3b-1 frames 1098-1116 n 7 worst was 0.042
+HANDSMOOTH S17_c0_b3b1 frames 1095-1116 n 8 worst was 0.039
+HANDSMOOTH S17_c2_h3-1 frames 1097-1102 n 6 worst was 0.132
+HANDSMOOTH S17_c2_h31 frames 1097-1102 n 6 worst was 0.128
+HANDSMOOTH S17_c2_b3-1 frames 1101-1101 n 1 worst was 0.033
+HANDSMOOTH S17_c2_b3b-1 frames 1098-1102 n 5 worst was 0.080
+HANDSMOOTH S17_c2_b3b1 frames 1098-1101 n 4 worst was 0.071
+HANDSMOOTH S17_fisherman_h3-1 frames 1164-1165 n 2 worst was 0.036
+HANDSMOOTH S17_fisherman_h31 frames 1132-1167 n 4 worst was 0.045
+HANDSMOOTH S17_fisherman_b31 frames 1132-1155 n 2 worst was 0.037
+HANDSMOOTH S17_fisherman_b3b1 frames 1166-1166 n 1 worst was 0.043
+HANDSMOOTH S17_girl_b3b1 frames 1162-1162 n 1 worst was 0.031
+HANDSMOOTH S19_bookseller_h3-1 frames 1222-1223 n 2 worst was 0.033
+HANDSMOOTH S19_bookseller_b31 frames 1194-1194 n 1 worst was 0.031
+HANDSMOOTH S19_bookseller_b3b1 frames 1194-1194 n 1 worst was 0.037
+HANDSMOOTH S20_customs_h3-1 frames 1315-1315 n 1 worst was 0.075
+HANDSMOOTH S20_customs_h31 frames 1304-1315 n 9 worst was 0.164
+HANDSMOOTH S20_customs_b3-1 frames 1315-1315 n 1 worst was 0.039
+HANDSMOOTH S20_customs_b31 frames 1305-1315 n 5 worst was 0.082
+HANDSMOOTH S20_customs_b3b-1 frames 1315-1315 n 1 worst was 0.056
+HANDSMOOTH S20_customs_b3b1 frames 1304-1315 n 8 worst was 0.135
+HANDSMOOTH S20_sailor_h3-1 frames 1316-1341 n 13 worst was 0.130
+HANDSMOOTH S20_sailor_h31 frames 1301-1324 n 8 worst was 0.082
+HANDSMOOTH S20_sailor_b3-1 frames 1317-1337 n 3 worst was 0.064
+HANDSMOOTH S20_sailor_b31 frames 1320-1320 n 1 worst was 0.035
+HANDSMOOTH S20_sailor_b3b-1 frames 1316-1341 n 11 worst was 0.101
+HANDSMOOTH S20_sailor_b3b1 frames 1303-1320 n 3 worst was 0.066
+HANDSMOOTH S21_customs_h31 frames 1384-1428 n 14 worst was 0.135
+HANDSMOOTH S21_customs_b31 frames 1408-1424 n 3 worst was 0.044
+HANDSMOOTH S21_customs_b3b1 frames 1349-1428 n 15 worst was 0.092
+HANDSMOOTH S23_apprentice_h31 frames 1458-1492 n 13 worst was 0.075
+HANDSMOOTH S23_apprentice_b31 frames 1490-1490 n 1 worst was 0.039
+HANDSMOOTH S23_apprentice_b3b1 frames 1458-1494 n 8 worst was 0.053
+HANDSMOOTH S23_printer_h3-1 frames 1450-1482 n 9 worst was 0.114
+HANDSMOOTH S23_printer_h31 frames 1464-1468 n 3 worst was 0.048
+HANDSMOOTH S23_printer_b3-1 frames 1450-1482 n 7 worst was 0.071
+HANDSMOOTH S23_printer_b31 frames 1464-1468 n 3 worst was 0.042
+HANDSMOOTH S23_printer_b3b-1 frames 1450-1482 n 8 worst was 0.090
+HANDSMOOTH S23_printer_b3b1 frames 1465-1465 n 1 worst was 0.032
+HANDSMOOTH S24_kid_h3-1 frames 1545-1545 n 1 worst was 0.036
+HANDSMOOTH S24_kid_h31 frames 1545-1545 n 1 worst was 0.038
+HANDSMOOTH S24_kid_b3-1 frames 1545-1545 n 1 worst was 0.030
+HANDSMOOTH S24_kid_b31 frames 1545-1545 n 1 worst was 0.031
+HANDSMOOTH S24_kid_b3b-1 frames 1545-1545 n 1 worst was 0.032
+HANDSMOOTH S24_kid_b3b1 frames 1545-1545 n 1 worst was 0.036
+HANDSMOOTH S26_fishwife_h3-1 frames 1635-1640 n 3 worst was 0.127
+HANDSMOOTH S26_fishwife_h31 frames 1635-1640 n 3 worst was 0.134
+HANDSMOOTH S26_fishwife_b3-1 frames 1636-1636 n 1 worst was 0.063
+HANDSMOOTH S26_fishwife_b31 frames 1636-1636 n 1 worst was 0.064
+HANDSMOOTH S26_fishwife_b3b-1 frames 1635-1636 n 2 worst was 0.105
+HANDSMOOTH S26_fishwife_b3b1 frames 1635-1640 n 3 worst was 0.108
+HANDSMOOTH S26_girl_h31 frames 1638-1639 n 2 worst was 0.106
+HANDSMOOTH S26_girl_b31 frames 1639-1639 n 1 worst was 0.047
+HANDSMOOTH S26_girl_b3b1 frames 1638-1639 n 2 worst was 0.083
+HANDSMOOTH S26_grandma_h3-1 frames 1636-1641 n 3 worst was 0.126
+HANDSMOOTH S26_grandma_h31 frames 1636-1641 n 3 worst was 0.134
+HANDSMOOTH S26_grandma_b3-1 frames 1637-1637 n 1 worst was 0.063
+HANDSMOOTH S26_grandma_b31 frames 1637-1637 n 1 worst was 0.064
+HANDSMOOTH S26_grandma_b3b-1 frames 1636-1637 n 2 worst was 0.104
+HANDSMOOTH S26_grandma_b3b1 frames 1636-1637 n 2 worst was 0.108
+HANDSMOOTH S26_guestW_h31 frames 1602-1602 n 1 worst was 0.035
+HANDSMOOTH S26_kid_h3-1 frames 1647-1651 n 4 worst was 0.129
+HANDSMOOTH S26_kid_h31 frames 1647-1651 n 5 worst was 0.131
+HANDSMOOTH S26_kid_b3-1 frames 1650-1650 n 1 worst was 0.039
+HANDSMOOTH S26_kid_b31 frames 1650-1650 n 1 worst was 0.038
+HANDSMOOTH S26_kid_b3b-1 frames 1648-1651 n 3 worst was 0.081
+HANDSMOOTH S26_kid_b3b1 frames 1648-1651 n 4 worst was 0.081
+HANDSMOOTH S26_postman_h31 frames 1668-1670 n 3 worst was 0.129
+HANDSMOOTH S26_postman_b31 frames 1669-1670 n 2 worst was 0.064
+HANDSMOOTH S26_postman_b3b1 frames 1668-1670 n 3 worst was 0.107
+HANDSMOOTH total frames smoothed 925
+Info: Saved "rvk7j_night.blend"
+HANDSMOOTH_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+HEADCAP gesture S02 S02_girl pp 0.118 -> 0.100 HW 26 keys f73-114
+HEADCAP S04 S04_fishwife pp 0.055 -> 0.050 HW 33 keys
+HEADCAP S11 S11_postman pp 0.051 -> 0.050 HW 87 keys
+HEADCAP S16 S16_bookseller pp 0.065 -> 0.050 HW 53 keys
+HEADPASS_OK 65 [('S02_bookseller', 1, 0), ('S02_girl', 1, 0), ('S02_kid', 1, 0), ('S03_bookseller', 1, 0), ('S03_shopkeeper', 1, 0), ('S04_customs', 1, 0), ('S04_fishwife', 1, 0), ('S04_harbourman', 1, 0)]
+Info: Saved "rvk7j_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+HEADCAP gesture S02 S02_girl pp 0.118 -> 0.100 HW 26 keys f73-114
+HEADCAP S04 S04_fishwife pp 0.055 -> 0.050 HW 33 keys
+HEADCAP S11 S11_postman pp 0.051 -> 0.050 HW 87 keys
+HEADCAP S16 S16_bookseller pp 0.065 -> 0.050 HW 53 keys
+HEADPASS_OK 65 [('S02_bookseller', 1, 0), ('S02_girl', 1, 0), ('S02_kid', 1, 0), ('S03_bookseller', 1, 0), ('S03_shopkeeper', 1, 0), ('S04_customs', 1, 0), ('S04_fishwife', 1, 0), ('S04_harbourman', 1, 0)]
+Info: Saved "rvk7j_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+HEADCAP gesture S02 S02_girl pp 0.118 -> 0.100 HW 26 keys f73-114
+HEADCAP S04 S04_fishwife pp 0.055 -> 0.050 HW 33 keys
+HEADCAP S11 S11_postman pp 0.051 -> 0.050 HW 87 keys
+HEADCAP S16 S16_bookseller pp 0.065 -> 0.050 HW 53 keys
+HEADPASS_OK 65 [('S02_bookseller', 1, 0), ('S02_girl', 1, 0), ('S02_kid', 1, 0), ('S03_bookseller', 1, 0), ('S03_shopkeeper', 1, 0), ('S04_customs', 1, 0), ('S04_fishwife', 1, 0), ('S04_harbourman', 1, 0)]
+Info: Saved "rvk7j_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+IDLEFLOOR S02_bookseller stand 3.0 deg 0.48 Hz head 4.0 cm 489 px/m
+IDLEFLOOR S02_girl stand 3.0 deg 0.67 Hz head 3.6 cm 477 px/m
+IDLEFLOOR S02_kid stand 3.0 deg 0.61 Hz head 4.0 cm 473 px/m
+IDLEFLOOR S03_bookseller stand 3.0 deg 0.46 Hz head 3.0 cm 823 px/m
+IDLEFLOOR S03_shopkeeper stand 3.0 deg 0.60 Hz head 3.2 cm 588 px/m
+IDLEFLOOR S04_customs stand 3.0 deg 0.54 Hz head 4.0 cm 355 px/m
+IDLEFLOOR S04_fishwife stand 3.0 deg 0.61 Hz head 4.0 cm 386 px/m
+IDLEFLOOR S04_harbourman stand 3.0 deg 0.36 Hz head 4.0 cm 207 px/m
+IDLEFLOOR S04_sailor stand 3.0 deg 0.52 Hz head 4.0 cm 297 px/m
+IDLEFLOOR S04_w0 stand 3.0 deg 0.52 Hz head 3.0 cm 722 px/m
+IDLEFLOOR S04_w1 stand 3.0 deg 0.58 Hz head 2.3 cm 874 px/m
+IDLEFLOOR S06_bookseller stand 3.0 deg 0.66 Hz head 3.5 cm 494 px/m
+IDLEFLOOR S06_fishwife stand 3.0 deg 0.43 Hz head 4.0 cm 356 px/m
+IDLEFLOOR S06_guestW stand 3.0 deg 0.40 Hz head 3.7 cm 777 px/m
+IDLEFLOOR S07_fisherman stand 3.0 deg 0.68 Hz head 2.3 cm 743 px/m
+IDLEFLOOR S07_sailor stand 1.0 deg 0.63 Hz head 0.6 cm 3227 px/m
+IDLEFLOOR S07_singerM stand 1.0 deg 0.37 Hz head 0.4 cm 23633 px/m
+IDLEFLOOR S07_teen stand 1.0 deg 0.65 Hz head 0.4 cm 5575 px/m
+IDLEFLOOR S08_bookseller stand 3.0 deg 0.48 Hz head 2.5 cm 973 px/m
+IDLEFLOOR S08_w0 stand 3.0 deg 0.59 Hz head 1.9 cm 1024 px/m
+IDLEFLOOR S08_w1 stand 3.0 deg 0.67 Hz head 2.5 cm 696 px/m
+IDLEFLOOR S09_apprentice stand 3.0 deg 0.54 Hz head 4.0 cm 449 px/m
+IDLEFLOOR S09_printer stand 3.0 deg 0.54 Hz head 4.0 cm 386 px/m
+IDLEFLOOR S10_printer stand 1.6 deg 0.59 Hz head 1.0 cm 1913 px/m
+IDLEFLOOR S11_boy stand 3.0 deg 0.66 Hz head 4.0 cm 291 px/m
+IDLEFLOOR S11_grandma stand 3.0 deg 0.40 Hz head 4.0 cm 278 px/m
+IDLEFLOOR S11_postman stand 3.0 deg 0.48 Hz head 4.0 cm 527 px/m
+IDLEFLOOR S12_dad seated 0.67 Hz head 2.4 cm 720 px/m
+IDLEFLOOR S12_grandma seated 0.49 Hz head 4.0 cm 448 px/m
+IDLEFLOOR S12_mum seated 0.67 Hz head 2.9 cm 584 px/m
+IDLEFLOOR S15_girl stand 3.0 deg 0.52 Hz head 4.0 cm 496 px/m
+IDLEFLOOR S15_grandma stand 3.0 deg 0.42 Hz head 4.0 cm 333 px/m
+IDLEFLOOR S15_kid stand 3.0 deg 0.62 Hz head 3.4 cm 541 px/m
+IDLEFLOOR S15_teen stand 3.0 deg 0.61 Hz head 4.0 cm 349 px/m
+IDLEFLOOR S16_bookseller stand 3.0 deg 0.38 Hz head 2.8 cm 1057 px/m
+IDLEFLOOR S16_custA stand 1.5 deg 0.68 Hz head 0.9 cm 1873 px/m
+IDLEFLOOR S16_custB seated 0.43 Hz head 1.9 cm 1450 px/m
+IDLEFLOOR S17_boy stand 3.0 deg 0.37 Hz head 4.0 cm 391 px/m
+IDLEFLOOR S17_c0 stand 3.0 deg 0.66 Hz head 4.0 cm 416 px/m
+IDLEFLOOR S17_c1 seated 0.36 Hz head 4.0 cm 461 px/m
+IDLEFLOOR S17_c2 stand 3.0 deg 0.52 Hz head 3.0 cm 733 px/m
+IDLEFLOOR S17_fisherman stand 3.0 deg 0.69 Hz head 4.0 cm 336 px/m
+IDLEFLOOR S17_girl stand 3.0 deg 0.68 Hz head 4.0 cm 399 px/m
+IDLEFLOOR S19_bookseller stand 3.0 deg 0.37 Hz head 4.0 cm 739 px/m
+IDLEFLOOR S20_customs stand 3.0 deg 0.48 Hz head 4.0 cm 542 px/m
+IDLEFLOOR S20_sailor stand 3.0 deg 0.48 Hz head 4.0 cm 511 px/m
+IDLEFLOOR S21_customs stand 3.0 deg 0.63 Hz head 2.8 cm 657 px/m
+IDLEFLOOR S23_apprentice stand 3.0 deg 0.44 Hz head 4.0 cm 434 px/m
+IDLEFLOOR S23_printer stand 3.0 deg 0.61 Hz head 3.3 cm 567 px/m
+IDLEFLOOR S24_kid stand 3.0 deg 0.37 Hz head 3.4 cm 915 px/m
+IDLEFLOOR S25_teen stand 3.0 deg 0.47 Hz head 4.0 cm 352 px/m
+IDLEFLOOR S25_w0 stand 3.0 deg 0.46 Hz head 4.0 cm 345 px/m
+IDLEFLOOR S25_w1 stand 3.0 deg 0.38 Hz head 4.0 cm 471 px/m
+IDLEFLOOR S25_w2 stand 3.0 deg 0.62 Hz head 4.0 cm 231 px/m
+IDLEFLOOR S25_w3 stand 3.0 deg 0.40 Hz head 2.8 cm 1000 px/m
+IDLEFLOOR S25_w4 stand 3.0 deg 0.55 Hz head 4.0 cm 524 px/m
+IDLEFLOOR S26_fishwife stand 3.0 deg 0.39 Hz head 4.0 cm 697 px/m
+IDLEFLOOR S26_girl stand 3.0 deg 0.50 Hz head 4.0 cm 542 px/m
+IDLEFLOOR S26_grandma stand 3.0 deg 0.70 Hz head 3.7 cm 441 px/m
+IDLEFLOOR S26_guestW stand 3.0 deg 0.56 Hz head 3.0 cm 686 px/m
+IDLEFLOOR S26_kid stand 3.0 deg 0.68 Hz head 3.4 cm 489 px/m
+IDLEFLOOR S26_postman stand 3.0 deg 0.59 Hz head 4.0 cm 490 px/m
+IDLEFLOOR S26_w0 stand 3.0 deg 0.39 Hz head 4.0 cm 377 px/m
+IDLEFLOOR S26_w1 stand 3.0 deg 0.53 Hz head 4.0 cm 328 px/m
+IDLEFLOOR S27_fisherman stand 3.0 deg 0.46 Hz head 4.0 cm 582 px/m
+Info: Saved "rvk7j_day.blend"
+IDLEFLOOR_OK D:\AI\MVP-render\rvk7\rvk7j_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+IDLEFLOOR S02_bookseller stand 3.0 deg 0.48 Hz head 4.0 cm 489 px/m
+IDLEFLOOR S02_girl stand 3.0 deg 0.67 Hz head 3.6 cm 477 px/m
+IDLEFLOOR S02_kid stand 3.0 deg 0.61 Hz head 4.0 cm 473 px/m
+IDLEFLOOR S03_bookseller stand 3.0 deg 0.46 Hz head 3.0 cm 823 px/m
+IDLEFLOOR S03_shopkeeper stand 3.0 deg 0.60 Hz head 3.2 cm 588 px/m
+IDLEFLOOR S04_customs stand 3.0 deg 0.54 Hz head 4.0 cm 353 px/m
+IDLEFLOOR S04_fishwife stand 3.0 deg 0.61 Hz head 4.0 cm 384 px/m
+IDLEFLOOR S04_harbourman stand 3.0 deg 0.36 Hz head 4.0 cm 206 px/m
+IDLEFLOOR S04_sailor stand 3.0 deg 0.52 Hz head 4.0 cm 295 px/m
+IDLEFLOOR S04_w0 stand 3.0 deg 0.52 Hz head 3.0 cm 718 px/m
+IDLEFLOOR S04_w1 stand 3.0 deg 0.58 Hz head 2.3 cm 870 px/m
+IDLEFLOOR S06_bookseller stand 3.0 deg 0.66 Hz head 3.6 cm 489 px/m
+IDLEFLOOR S06_fishwife stand 3.0 deg 0.43 Hz head 4.0 cm 557 px/m
+IDLEFLOOR S06_guestW stand 3.0 deg 0.40 Hz head 3.8 cm 765 px/m
+IDLEFLOOR S07_fisherman stand 3.0 deg 0.68 Hz head 2.3 cm 735 px/m
+IDLEFLOOR S07_sailor stand 1.0 deg 0.63 Hz head 0.4 cm 7259 px/m
+IDLEFLOOR S07_singerM stand 1.0 deg 0.37 Hz head 0.4 cm 12257 px/m
+IDLEFLOOR S07_teen stand 1.0 deg 0.65 Hz head 0.4 cm 4289 px/m
+IDLEFLOOR S08_bookseller stand 3.0 deg 0.48 Hz head 2.5 cm 973 px/m
+IDLEFLOOR S08_w0 stand 3.0 deg 0.59 Hz head 1.9 cm 1024 px/m
+IDLEFLOOR S08_w1 stand 3.0 deg 0.67 Hz head 2.5 cm 696 px/m
+IDLEFLOOR S09_apprentice stand 3.0 deg 0.54 Hz head 4.0 cm 448 px/m
+IDLEFLOOR S09_printer stand 3.0 deg 0.54 Hz head 4.0 cm 385 px/m
+IDLEFLOOR S10_printer stand 1.0 deg 0.59 Hz head 0.6 cm 3355 px/m
+IDLEFLOOR S11_boy stand 3.0 deg 0.66 Hz head 4.0 cm 292 px/m
+IDLEFLOOR S11_grandma stand 3.0 deg 0.40 Hz head 4.0 cm 278 px/m
+IDLEFLOOR S11_postman stand 3.0 deg 0.48 Hz head 4.0 cm 529 px/m
+IDLEFLOOR S12_dad seated 0.67 Hz head 2.4 cm 720 px/m
+IDLEFLOOR S12_grandma seated 0.49 Hz head 4.0 cm 448 px/m
+IDLEFLOOR S12_mum seated 0.67 Hz head 2.9 cm 584 px/m
+IDLEFLOOR S15_girl stand 3.0 deg 0.52 Hz head 4.0 cm 496 px/m
+IDLEFLOOR S15_grandma stand 3.0 deg 0.42 Hz head 4.0 cm 333 px/m
+IDLEFLOOR S15_kid stand 3.0 deg 0.62 Hz head 3.4 cm 541 px/m
+IDLEFLOOR S15_teen stand 3.0 deg 0.61 Hz head 4.0 cm 349 px/m
+IDLEFLOOR S16_bookseller stand 3.0 deg 0.38 Hz head 2.8 cm 1057 px/m
+IDLEFLOOR S16_custA stand 1.5 deg 0.68 Hz head 0.9 cm 1873 px/m
+IDLEFLOOR S16_custB seated 0.43 Hz head 1.9 cm 1450 px/m
+IDLEFLOOR S17_boy stand 3.0 deg 0.37 Hz head 4.0 cm 391 px/m
+IDLEFLOOR S17_c0 stand 3.0 deg 0.66 Hz head 4.0 cm 416 px/m
+IDLEFLOOR S17_c1 seated 0.36 Hz head 4.0 cm 461 px/m
+IDLEFLOOR S17_c2 stand 3.0 deg 0.52 Hz head 3.0 cm 733 px/m
+IDLEFLOOR S17_fisherman stand 3.0 deg 0.69 Hz head 4.0 cm 336 px/m
+IDLEFLOOR S17_girl stand 3.0 deg 0.68 Hz head 4.0 cm 399 px/m
+IDLEFLOOR S19_bookseller stand 3.0 deg 0.37 Hz head 4.0 cm 739 px/m
+IDLEFLOOR S20_customs stand 3.0 deg 0.48 Hz head 4.0 cm 542 px/m
+IDLEFLOOR S20_sailor stand 3.0 deg 0.48 Hz head 4.0 cm 511 px/m
+IDLEFLOOR S21_customs stand 3.0 deg 0.63 Hz head 2.8 cm 657 px/m
+IDLEFLOOR S23_apprentice stand 3.0 deg 0.44 Hz head 4.0 cm 434 px/m
+IDLEFLOOR S23_printer stand 3.0 deg 0.61 Hz head 3.3 cm 567 px/m
+IDLEFLOOR S24_kid stand 3.0 deg 0.37 Hz head 3.4 cm 915 px/m
+IDLEFLOOR S25_teen stand 3.0 deg 0.47 Hz head 4.0 cm 352 px/m
+IDLEFLOOR S25_w0 stand 3.0 deg 0.46 Hz head 4.0 cm 345 px/m
+IDLEFLOOR S25_w1 stand 3.0 deg 0.38 Hz head 4.0 cm 471 px/m
+IDLEFLOOR S25_w2 stand 3.0 deg 0.62 Hz head 4.0 cm 231 px/m
+IDLEFLOOR S25_w3 stand 3.0 deg 0.40 Hz head 2.8 cm 1000 px/m
+IDLEFLOOR S25_w4 stand 3.0 deg 0.55 Hz head 4.0 cm 524 px/m
+IDLEFLOOR S26_fishwife stand 3.0 deg 0.39 Hz head 4.0 cm 697 px/m
+IDLEFLOOR S26_girl stand 3.0 deg 0.50 Hz head 4.0 cm 542 px/m
+IDLEFLOOR S26_grandma stand 3.0 deg 0.70 Hz head 3.7 cm 441 px/m
+IDLEFLOOR S26_guestW stand 3.0 deg 0.56 Hz head 3.0 cm 686 px/m
+IDLEFLOOR S26_kid stand 3.0 deg 0.68 Hz head 3.4 cm 489 px/m
+IDLEFLOOR S26_postman stand 3.0 deg 0.59 Hz head 4.0 cm 490 px/m
+IDLEFLOOR S26_w0 stand 3.0 deg 0.39 Hz head 4.0 cm 377 px/m
+IDLEFLOOR S26_w1 stand 3.0 deg 0.53 Hz head 4.0 cm 328 px/m
+IDLEFLOOR S27_fisherman stand 3.0 deg 0.46 Hz head 4.0 cm 582 px/m
+Info: Saved "rvk7j_interior.blend"
+IDLEFLOOR_OK D:\AI\MVP-render\rvk7\rvk7j_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+IDLEFLOOR S02_bookseller stand 3.0 deg 0.48 Hz head 4.0 cm 489 px/m
+IDLEFLOOR S02_girl stand 3.0 deg 0.67 Hz head 3.6 cm 477 px/m
+IDLEFLOOR S02_kid stand 3.0 deg 0.61 Hz head 4.0 cm 473 px/m
+IDLEFLOOR S03_bookseller stand 3.0 deg 0.46 Hz head 3.0 cm 823 px/m
+IDLEFLOOR S03_shopkeeper stand 3.0 deg 0.60 Hz head 3.2 cm 588 px/m
+IDLEFLOOR S04_customs stand 3.0 deg 0.54 Hz head 4.0 cm 353 px/m
+IDLEFLOOR S04_fishwife stand 3.0 deg 0.61 Hz head 4.0 cm 384 px/m
+IDLEFLOOR S04_harbourman stand 3.0 deg 0.36 Hz head 4.0 cm 206 px/m
+IDLEFLOOR S04_sailor stand 3.0 deg 0.52 Hz head 4.0 cm 295 px/m
+IDLEFLOOR S04_w0 stand 3.0 deg 0.52 Hz head 3.0 cm 718 px/m
+IDLEFLOOR S04_w1 stand 3.0 deg 0.58 Hz head 2.3 cm 870 px/m
+IDLEFLOOR S06_bookseller stand 3.0 deg 0.66 Hz head 3.6 cm 489 px/m
+IDLEFLOOR S06_fishwife stand 3.0 deg 0.43 Hz head 4.0 cm 557 px/m
+IDLEFLOOR S06_guestW stand 3.0 deg 0.40 Hz head 3.8 cm 765 px/m
+IDLEFLOOR S07_fisherman stand 3.0 deg 0.68 Hz head 2.3 cm 735 px/m
+IDLEFLOOR S07_sailor stand 1.0 deg 0.63 Hz head 0.4 cm 7259 px/m
+IDLEFLOOR S07_singerM stand 1.0 deg 0.37 Hz head 0.4 cm 12257 px/m
+IDLEFLOOR S07_teen stand 1.0 deg 0.65 Hz head 0.4 cm 4289 px/m
+IDLEFLOOR S08_bookseller stand 3.0 deg 0.48 Hz head 2.5 cm 973 px/m
+IDLEFLOOR S08_w0 stand 3.0 deg 0.59 Hz head 1.9 cm 1024 px/m
+IDLEFLOOR S08_w1 stand 3.0 deg 0.67 Hz head 2.5 cm 696 px/m
+IDLEFLOOR S09_apprentice stand 3.0 deg 0.54 Hz head 4.0 cm 449 px/m
+IDLEFLOOR S09_printer stand 3.0 deg 0.54 Hz head 4.0 cm 386 px/m
+IDLEFLOOR S10_printer stand 1.6 deg 0.59 Hz head 1.0 cm 1913 px/m
+IDLEFLOOR S11_boy stand 3.0 deg 0.66 Hz head 4.0 cm 292 px/m
+IDLEFLOOR S11_grandma stand 3.0 deg 0.40 Hz head 4.0 cm 278 px/m
+IDLEFLOOR S11_postman stand 3.0 deg 0.48 Hz head 4.0 cm 529 px/m
+IDLEFLOOR S12_dad seated 0.67 Hz head 3.3 cm 526 px/m
+IDLEFLOOR S12_grandma seated 0.49 Hz head 4.0 cm 407 px/m
+IDLEFLOOR S12_mum seated 0.67 Hz head 4.0 cm 412 px/m
+IDLEFLOOR S15_girl stand 3.0 deg 0.52 Hz head 4.0 cm 496 px/m
+IDLEFLOOR S15_grandma stand 3.0 deg 0.42 Hz head 4.0 cm 333 px/m
+IDLEFLOOR S15_kid stand 3.0 deg 0.62 Hz head 3.4 cm 541 px/m
+IDLEFLOOR S15_teen stand 3.0 deg 0.61 Hz head 4.0 cm 349 px/m
+IDLEFLOOR S16_bookseller stand 3.0 deg 0.38 Hz head 2.8 cm 1057 px/m
+IDLEFLOOR S16_custA stand 1.5 deg 0.68 Hz head 0.9 cm 1873 px/m
+IDLEFLOOR S16_custB seated 0.43 Hz head 1.9 cm 1450 px/m
+IDLEFLOOR S17_boy stand 3.0 deg 0.37 Hz head 4.0 cm 391 px/m
+IDLEFLOOR S17_c0 stand 3.0 deg 0.66 Hz head 4.0 cm 416 px/m
+IDLEFLOOR S17_c1 seated 0.36 Hz head 4.0 cm 461 px/m
+IDLEFLOOR S17_c2 stand 3.0 deg 0.52 Hz head 3.0 cm 733 px/m
+IDLEFLOOR S17_fisherman stand 3.0 deg 0.69 Hz head 4.0 cm 336 px/m
+IDLEFLOOR S17_girl stand 3.0 deg 0.68 Hz head 4.0 cm 399 px/m
+IDLEFLOOR S19_bookseller stand 3.0 deg 0.37 Hz head 4.0 cm 739 px/m
+IDLEFLOOR S20_customs stand 3.0 deg 0.48 Hz head 4.0 cm 542 px/m
+IDLEFLOOR S20_sailor stand 3.0 deg 0.48 Hz head 4.0 cm 511 px/m
+IDLEFLOOR S21_customs stand 3.0 deg 0.63 Hz head 2.8 cm 657 px/m
+IDLEFLOOR S23_apprentice stand 3.0 deg 0.44 Hz head 4.0 cm 434 px/m
+IDLEFLOOR S23_printer stand 3.0 deg 0.61 Hz head 3.3 cm 567 px/m
+IDLEFLOOR S24_kid stand 3.0 deg 0.37 Hz head 3.4 cm 915 px/m
+IDLEFLOOR S25_teen stand 3.0 deg 0.47 Hz head 4.0 cm 352 px/m
+IDLEFLOOR S25_w0 stand 3.0 deg 0.46 Hz head 4.0 cm 345 px/m
+IDLEFLOOR S25_w1 stand 3.0 deg 0.38 Hz head 4.0 cm 471 px/m
+IDLEFLOOR S25_w2 stand 3.0 deg 0.62 Hz head 4.0 cm 231 px/m
+IDLEFLOOR S25_w3 stand 3.0 deg 0.40 Hz head 2.8 cm 1000 px/m
+IDLEFLOOR S25_w4 stand 3.0 deg 0.55 Hz head 4.0 cm 524 px/m
+IDLEFLOOR S26_fishwife stand 3.0 deg 0.39 Hz head 4.0 cm 697 px/m
+IDLEFLOOR S26_girl stand 3.0 deg 0.50 Hz head 4.0 cm 542 px/m
+IDLEFLOOR S26_grandma stand 3.0 deg 0.70 Hz head 3.7 cm 441 px/m
+IDLEFLOOR S26_guestW stand 3.0 deg 0.56 Hz head 3.0 cm 686 px/m
+IDLEFLOOR S26_kid stand 3.0 deg 0.68 Hz head 3.4 cm 489 px/m
+IDLEFLOOR S26_postman stand 3.0 deg 0.59 Hz head 4.0 cm 490 px/m
+IDLEFLOOR S26_w0 stand 3.0 deg 0.39 Hz head 4.0 cm 377 px/m
+IDLEFLOOR S26_w1 stand 3.0 deg 0.53 Hz head 4.0 cm 328 px/m
+IDLEFLOOR S27_fisherman stand 3.0 deg 0.46 Hz head 4.0 cm 582 px/m
+Info: Saved "rvk7j_night.blend"
+IDLEFLOOR_OK D:\AI\MVP-render\rvk7\rvk7j_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+RKFIN post-pass applied to Scene day lights changed 33
+Info: Saved "rvk7j_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+RKFIN post-pass applied to Scene interior lights changed 33
+Info: Saved "rvk7j_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+RKFIN post-pass applied to Scene interior lights changed 33
+Info: Saved "rvk7j_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7j_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7j_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+NOFS_OK [('Scene', False)]
+Info: Saved "rvk7j_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_day.blend"
+CLIPGATE BOB S08 511-511 S08_bookseller 0.238 head bob above cap (HW p-p)
+CLIPGATE BOB S11 730-730 S11_boy 0.104 head bob above cap (HW p-p)
+CLIPGATE JUMP S06 355-355 S06_bookseller_h3-1 0.038 single-frame hand jump
+CLIPGATE JUMP S06 332-334 S06_fishwife_h3-1 0.039 single-frame hand jump
+CLIPGATE_BOB S04 {'S04_customs': 0.017}
+CLIPGATE_BOB S06 {'S06_fishwife': 0.036}
+CLIPGATE_BOB S07 {'S07_fisherman': 0.094}
+CLIPGATE_BOB S08 {'S08_bookseller': 0.238}
+CLIPGATE_BOB S11 {'S11_boy': 0.104, 'S11_postman': 0.076}
+CLIPGATE_FAIL 4 D:\AI\MVP-render\rvk7\gate_7j_day.json
+CLIPGATE_BOB S09 {'S09_printer': 0.041}
+CLIPGATE_BOB S10 {'S10_printer': 0.007}
+CLIPGATE_PASS D:\AI\MVP-render\rvk7\gate_7j_interior.json
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_interior.blend"
+
+Blender quit
+CLIPGATE_BOB S12 {'S12_dad': 0.041, 'S12_grandma': 0.04, 'S12_mum': 0.05}
+CLIPGATE_PASS D:\AI\MVP-render\rvk7\gate_7j_night.json
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7j_night.blend"
+
+Blender quit
+Wed 12/09/2026 23:47:52.10 CLIPGATE_BLOCKED  

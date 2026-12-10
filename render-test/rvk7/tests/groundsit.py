@@ -1,45 +1,56 @@
-# ground sit (owner Dec 10 01:12Z on Rick #10: "his legs come out fully, as if seated, simply protruded onto the terrain in front of him").
-# RECIPE (Rick #10 ground sit): groundsit.py -- "-0.10,0.16;0.10,0.16" "0.05,-1.25,0.45,0.25,35" OUT  (LEGK .6, camera low at ~0.45 m so the legs foreshorten)
-# Replaces the mkpose 'kneel' reading. The character SITS on the ground: root drops so the hips touch the floor, and the straight legs
-# card (<ch>_body_blegs + _SHW) is laid flat on the ground about the hip line, feet toward the lens, so the legs run out over the terrain.
-#   blender -b rvk7f_day.blend -P groundsit.py -- HANDS(x,z;x,z) CAM(dx,dy,dz,lookz,lens) OUT.blend   [env HIPROW 360, CARDH 1050, LIFT .02, LEGK .6 = leg length on the ground]
+# ground sit v2 (owner Dec 10 01:12Z + 01:26Z on Rick #10 24.1-25.0 "Bodies ... twitch."): the character SITS on the snow. Rick: the
+# whole capsule torso is visible with its round bottom ON the ground; the legs start in two round HOLES inside the lower torso (~15 % up
+# from its bottom), are round 3D TUBES that run out toward the lens over the ground, and end in feet that POINT UP (heel down, toe up).
+# This test: hide the flat legs card, drop the root so the torso card's bottom row touches the floor, add two bevelled curve tubes
+# (radius = drawn leg half-width) from hip holes just in front of the torso card, out along the ground toward the camera, foot up.
+#   blender -b rvk7f_day.blend -P groundsit.py -- HANDS(x,z;x,z) CAM(dx,dy,dz,lookz,lens) OUT.blend
+#   env TORSOROW (505 = torso card bottom row), HOLEUP .10 (m), HOLEX .055, LEGLEN .38, SPLAY .12, FOOT .09, LEGR .013 (tuned v2a-v2f vs #10)
+#   RECIPE: groundsit.py -- "-0.05,0.30;0.05,0.30" "0.0,-0.95,0.85,0.25,35" OUT  (close, Rick #10 24.6); legs = flat-ink emission tubes
 import bpy, sys, os, math
-from mathutils import Vector, Matrix
+from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]
 hands = [tuple(map(float, p.split(','))) for p in a[0].split(';')]; cam = list(map(float, a[1].split(','))); OUT = a[2]
-HIPROW = float(os.environ.get('HIPROW', 360)); CARDH = float(os.environ.get('CARDH', 1050)); LIFT = float(os.environ.get('LIFT', 0.02)); LEGK = float(os.environ.get('LEGK', 0.6))
+E = lambda k, d: float(os.environ.get(k, d))
+TROW = E('TORSOROW', 505); CARDH = 1050.0; HOLEUP = E('HOLEUP', .10); HOLEX = E('HOLEX', .055); LEGLEN = E('LEGLEN', .38)
+SPLAY = E('SPLAY', .12); FOOT = E('FOOT', .09); LEGR = E('LEGR', .013)
 O = bpy.data.objects; sc = bpy.context.scene; F = 740; ch = 'S11_grandma'
 def still(o):
     if o and o.animation_data: o.animation_data_clear()
     return o
 sc.frame_set(F)
-b = O[ch + '_body_blegs']
-ws = [b.matrix_world @ Vector(c) for c in b.bound_box]; zmax = max(v.z for v in ws); zmin = min(v.z for v in ws)
-floor = O[ch].matrix_world.translation.z
-hipz = zmax - HIPROW / CARDH * (zmax - zmin); drop = hipz - floor - LIFT
-camdir = (O['cam_S11'].matrix_world.translation - O[ch].matrix_world.translation); camdir.z = 0; camdir.normalize()
+b = O[ch + '_body_blegs']; ws = [b.matrix_world @ Vector(c) for c in b.bound_box]
+zmax = max(v.z for v in ws); zmin = min(v.z for v in ws); floor = O[ch].matrix_world.translation.z
+tbot = zmax - TROW / CARDH * (zmax - zmin)                      # torso card bottom (same card frame as the legs card)
+drop = tbot - floor - 0.005
+camv = O['cam_S11'].matrix_world.translation - O[ch].matrix_world.translation; camv.z = 0; camv.normalize()
 for tw in ('', '_SHW'):
     r = still(O.get(ch + tw))
     if not r: continue
     r.location.y -= 0.9; r.location.z -= drop
-    for k in ('_lean', '_hp', '_whole'): still(O.get(f'{ch}{k}{tw}'))
-sc.frame_set(F)
-for tw in ('', '_SHW'):
+    for k in ('_whole', '_hp'): still(O.get(f'{ch}{k}{tw}'))
+    ln = still(O.get(f'{ch}_lean{tw}'))
+    if ln: ln.rotation_euler = (0, 0, 0)
     bl = O.get(ch + '_body_blegs' + tw)
-    if not bl: continue
-    still(bl); sc.frame_set(F)
-    ws = [bl.matrix_world @ Vector(c) for c in bl.bound_box]; zx = max(v.z for v in ws); zn = min(v.z for v in ws)
-    cx = sum(v.x for v in ws) / 8; cy = sum(v.y for v in ws) / 8
-    piv = Vector((cx, cy, zx - HIPROW / CARDH * (zx - zn)))
-    ax = Vector((0, 0, 1)).cross(camdir).normalized()          # hinge = hip line; rotating the feet toward the lens
-    ang = math.radians(90)
-    for s in (1, -1):
-        R = Matrix.Translation(piv) @ Matrix.Rotation(s * ang, 4, ax) @ Matrix.Translation(-piv)
-        foot = R @ Vector((cx, cy, zn))
-        if (foot - piv).dot(camdir) > 0: break
-    K = Matrix.Translation(piv) @ Matrix.Scale(LEGK, 4, Vector((0, 0, 1))) @ Matrix.Translation(-piv)   # Rick's legs out front read short
-    bl.matrix_world = R @ K @ bl.matrix_world
-sc.frame_set(F); gp = O[ch].matrix_world.translation.copy() + Vector((0, 0, drop))   # floor point under the sitter
+    if bl: still(bl); bl.hide_render = True; bl.hide_viewport = True
+sc.frame_set(F)
+gp = O[ch].matrix_world.translation.copy() + Vector((0, 0, drop))   # floor point under the sitter
+side = Vector((0, 0, 1)).cross(camv).normalized()
+bt = O[ch + '_btop'].matrix_world.translation
+front = gp + camv * (max(0.0, (bt - gp).dot(camv)) + 0.004)
+mat = bpy.data.materials.new('gsit_leg'); mat.use_nodes = True; nt = mat.node_tree   # flat ink like Rick's legs: no shading highlight
+for n in list(nt.nodes): nt.nodes.remove(n)
+em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.012, 0.012, 0.024, 1); em.inputs['Strength'].default_value = 1.0
+mo = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(em.outputs[0], mo.inputs[0])
+coll = O[ch].users_collection[0]
+for s in (-1, 1):
+    hole = front + side * (s * HOLEX) + Vector((0, 0, HOLEUP))
+    out = (camv + side * (s * SPLAY)).normalized()
+    heel = hole + out * LEGLEN; heel.z = gp.z + LEGR
+    toe = heel + out * 0.015 + Vector((0, 0, FOOT))
+    cu = bpy.data.curves.new(f'gsit_leg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True
+    sp = cu.splines.new('POLY'); pts = [hole, heel, toe]; sp.points.add(len(pts) - 1)
+    for p, v in zip(sp.points, pts): p.co = (v.x, v.y, v.z, 1)
+    ob = bpy.data.objects.new(f'{ch}_gsitleg{s}', cu); ob.data.materials.append(mat); coll.objects.link(ob)
 for i, s in enumerate((-1, 1)):
     h = still(O.get(f'{ch}_h3{s}'))
     if not h: continue
@@ -47,9 +58,9 @@ for i, s in enumerate((-1, 1)):
     for nm, k in ((f'{ch}_b3{s}', 0.35), (f'{ch}_b3b{s}', 0.7)):
         bb = still(O.get(nm))
         if bb: ap = O[f'{ch}_ap{s}'].matrix_world.translation; bb.location = bb.parent.matrix_world.inverted() @ (ap.lerp(t, k) + Vector((0, 0, -0.03)))
-c = O['cam_S11']; c.animation_data_clear(); c.constraints.clear()
+cm = O['cam_S11']; cm.animation_data_clear(); cm.constraints.clear()
 look = gp + Vector((0, 0, cam[3]))
-c.location = gp + Vector(cam[:3]); dv = look - c.location
-c.rotation_euler = dv.to_track_quat('-Z', 'Y').to_euler(); c.data.lens = cam[4]; c.data.dof.use_dof = False
-print('GROUNDSIT drop %.3f hipz %.3f' % (drop, hipz))
+cm.location = gp + Vector(cam[:3]); dv = look - cm.location
+cm.rotation_euler = dv.to_track_quat('-Z', 'Y').to_euler(); cm.data.lens = cam[4]; cm.data.dof.use_dof = False
+print('GROUNDSIT drop %.3f tbot %.3f' % (drop, tbot))
 bpy.ops.wm.save_as_mainfile(filepath=OUT); print('GROUNDSIT_OK', OUT)

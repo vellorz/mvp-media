@@ -214,7 +214,7 @@ for k in range(7):
     t = k / 6; ax = WX - 0.55 + t * 1.1; az = WZ0 + 0.02 + 0.28 * math.sin(t * math.pi)
     box("arch", (ax, RL / 2 - 0.12, (WZ0 + az) / 2 + 0.02), (0.07, 0.05, az - WZ0 + 0.04), arch_m, 0.005)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(ax, RL / 2 - 0.12, az + 0.08), segments=8, ring_count=6); bpy.context.object.scale = (1, 1, 1.6); bpy.context.object.data.materials.append(bulb)
-plight("archglow", (WX, RL / 2 - 0.4, WZ0 + 0.3), 18)
+plight("archglow", (WX, RL / 2 - 0.4, WZ0 + 0.3), float(E("ARCHW", "18")), r=float(E("ARCHR", "0.1")))
 # cool window fill + hidden warm key on the cast (S66 CAMFILL)
 kd = bpy.data.lights.new("winfill", "AREA"); kd.energy = float(E("WINW", "60")); kd.color = (0.55, 0.65, 1.0); kd.size = 1.6
 ko = bpy.data.objects.new("winfill", kd); ko.location = (WX, RL / 2 - 0.3, 1.5); ko.rotation_euler = (math.radians(-90), 0, 0); col.objects.link(ko)

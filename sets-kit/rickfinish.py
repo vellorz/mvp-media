@@ -76,8 +76,11 @@ def comp_finish(N, L, img):
     L.new(img, cb.inputs["Image"]); img = cb.outputs["Image"]
     vig = float(E("FINVIG", "0.28"))
     if vig > 0:
-        em = N.new("CompositorNodeEllipseMask"); em.width = 1.05; em.height = 1.05
-        bl = N.new("CompositorNodeBlur"); bl.filter_type = "FAST_GAUSS"; bl.use_relative = True; bl.factor_x = bl.factor_y = 0.35; bl.size_x = bl.size_y = 400
+        em = N.new("CompositorNodeEllipseMask"); r_ = bpy.context.scene.render   # S130: mask_width/height (node.width is the UI width! the old line made a tiny sharp centre ellipse)
+        em.mask_width = 0.95; em.mask_height = 0.95 * r_.resolution_y / max(1, r_.resolution_x)
+        z0 = N.new("CompositorNodeMath"); z0.operation = "MULTIPLY"; z0.inputs[1].default_value = 0.0   # Dec 10 S130: the mask needs an input
+        L.new(img, z0.inputs[0]); L.new(z0.outputs[0], em.inputs["Mask"])   # carrying the render size, else it is a tiny sharp ellipse at frame centre
+        bl = N.new("CompositorNodeBlur"); bl.filter_type = "FAST_GAUSS"; bl.use_relative = True; bl.factor_x = bl.factor_y = 30.0; bl.size_x = bl.size_y = 400   # factor is PERCENT (S130)
         L.new(em.outputs["Mask"], bl.inputs["Image"])
         mr = N.new("CompositorNodeMapRange"); mr.inputs["To Min"].default_value = 1.0 - vig; mr.inputs["To Max"].default_value = 1.0
         L.new(bl.outputs["Image"], mr.inputs["Value"])

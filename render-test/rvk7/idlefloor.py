@@ -5,7 +5,7 @@
 # This pass ADDS (fcurve FNGENERATOR modifiers, additive, restricted to the shot, 6 f blend in/out) on top of every existing key, so it
 # survives later key edits and never moves a planted foot:
 #   standing (has _lean): _lean rot y sine (in-plane torso sway, 1-3 deg) + one hand target (h3) loc z sine at 1.3x freq (idle arm).
-#   seated   (no _lean):  both hand targets circle together (<= 1.5 cm, clasped lap hands).  Hands circle (x sine + z cosine).
+#   seated   (no _lean):  both hand targets circle together (<= SEATHAND 3.5 cm, clasped lap hands; with headpass 21aacca1 S12 = 3/3 PASS).  Hands circle (x sine + z cosine).
 #   HEAD: owned by the faces thread's headpass.py (ygfz4h b9642cde, run it BEFORE idlefloor; it tags _hp actions headbob=1). Only an
 #   untagged _hp gets the FM1 idle drift here (NOISE on loc x/z + roll, ~0.015/0.009 HW, ~2 deg, 30 f scale; never a periodic bob).
 # Amplitude per character from its on-screen scale (px per metre at the head, camera at mid-shot) to reach TGT px/f, clamped to Rick's
@@ -102,7 +102,7 @@ if os.environ.get('IDLEFLOOR', '1') != '0':
             else:
                 if not owned(hp): headdrift(n, hp, f1, f2, h)
                 for side in ('-1', '1'):
-                    if O.get(n + '_h3' + side) and not holds(O[n + '_h3' + side], f1, f2): hcircle(O[n + '_h3' + side], min(amp_h, 0.015), hz * 1.3, ph + 1.0, f1, f2)
+                    if O.get(n + '_h3' + side) and not holds(O[n + '_h3' + side], f1, f2): hcircle(O[n + '_h3' + side], min(amp_h, float(os.environ.get('SEATHAND', .035))), hz * 1.3, ph + 1.0, f1, f2)
                 mode = 'seated'
             print('IDLEFLOOR', n, mode, '%.2f Hz' % hz, 'head %.1f cm' % (amp_m * 100), '%d px/m' % k)
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('IDLEFLOOR_OK', OUT)

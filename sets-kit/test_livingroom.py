@@ -162,7 +162,15 @@ if E("BEAMS", "0") == "1":   # S100 blind-reader gap 2: empty ceiling band -> da
     if sh_: o_.data.materials.append(sh_)
     plight("pendpool", (PX_, PY_, RH - 1.08), float(E("PENDW", "80")))
 # rug under the cast
-rug = DP.colour_pbr("dirty_carpet", f3("RUGC", ".25,.04,.03"), tile=0.6, keep_hue=0.4); bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.4, -0.2, 0.006)); rg = bpy.context.object; rg.scale = (2.6, 1.9, 1); rg.data.materials.append(rug)
+rug = DP.colour_pbr("dirty_carpet", f3("RUGC", ".25,.04,.03"), tile=0.6, keep_hue=0.4)
+if E("RUGART", "0") == "1":   # S133 blind readers x4: 'noisy photographic rug' -> Rick rugs = bold flat motifs (big medallion, navy border, gold stars), own design art/rug_bold.png
+    rug = bpy.data.materials.new("rk_rugart"); rug.use_nodes = True; Nr_, Lr_ = rug.node_tree.nodes, rug.node_tree.links; pr_ = Nr_["Principled BSDF"]
+    ti_ = Nr_.new("ShaderNodeTexImage"); ti_.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art", "rug_bold.png")); ti_.interpolation = "Cubic"
+    hs_ = Nr_.new("ShaderNodeHueSaturation"); hs_.inputs["Value"].default_value = float(E("RUGV", "0.55")); Lr_.new(ti_.outputs["Color"], hs_.inputs["Color"]); Lr_.new(hs_.outputs["Color"], pr_.inputs["Base Color"])
+    pr_.inputs["Roughness"].default_value = 0.95; pr_.inputs["Sheen Weight"].default_value = 0.4
+    nz_ = Nr_.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 400; bm_ = Nr_.new("ShaderNodeBump"); bm_.inputs["Strength"].default_value = 0.08
+    Lr_.new(nz_.outputs["Fac"], bm_.inputs["Height"]); Lr_.new(bm_.outputs["Normal"], pr_.inputs["Normal"])
+bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.4, -0.2, 0.006)); rg = bpy.context.object; rg.scale = (2.6, 1.9, 1); rg.data.materials.append(rug)
 # floor lamp (own-built: weighted base, pole, fabric shade, bulb + light)
 lp = DP.colour_pbr("metal_plate", (.05, .045, .04), tile=0.3)
 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.16, depth=0.03, location=(1.0, 2.4, 0.015)); bpy.context.object.data.materials.append(lp)
@@ -244,5 +252,6 @@ if E("CASTLINK", "0") == "1" and "camfill" in bpy.data.objects:   # S100: the fi
         if o.name.startswith("ca") and o.type == "MESH": cc_.objects.link(o)
     bpy.data.objects["camfill"].light_linking.receiver_collection = cc_
     print("CASTLINK", [o.name for o in cc_.objects])
+sc.cycles.diffuse_bounces = int(E("DIFFB", "4"))   # S133 readers: "photoreal GI" -> fewer bounces = crisper key/shadow contrast
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "-0.6")))
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

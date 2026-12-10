@@ -23,6 +23,9 @@ HW = float(E('HW', .35)); STEP = int(E('STEP', 1)); CAMONLY = E('CAMONLY', '1') 
 sc = bpy.context.scene; O = bpy.data.objects
 shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else {k: list(v) for k, v in sc['shots'].items()}
 dg = bpy.context.evaluated_depsgraph_get()
+_st = sorted(shots.items(), key=lambda kv: kv[1][0])
+for i, (k, (a_, b_)) in enumerate(_st):            # overlapping ranges (joins): each shot ends where the next one starts
+    if i + 1 < len(_st) and _st[i + 1][1][0] <= b_: shots[k] = [a_, _st[i + 1][1][0] - 1]
 
 def chars_of(S):
     c = bpy.data.collections.get('CHR_' + S)
@@ -173,6 +176,15 @@ for S, (a, b) in sorted(shots.items()):
                     if g is None or g > TOL_SEAT: fail('AIR', S, f, c, g if g is not None else 9.0, 'seated hem above seat')
         for o in moving:
             p = o.matrix_world.translation.copy(); ptr[o.name].append((f, p))
+    swaps = {}                                              # pose-card swap frames (Rick-style snaps): f-1..f+1 exempt from JUMP
+    for c in ch:
+        fs_ = set()
+        for o in O:
+            if o.name.startswith(c + '_') and re.search(r'_(body|blegs|bodysit|btop)\w*$', o.name) and o.animation_data and o.animation_data.action:
+                for fc in o.animation_data.action.fcurves:
+                    if fc.data_path == 'hide_render':
+                        for kp in fc.keyframe_points: fs_.update({int(kp.co[0]) - 1, int(kp.co[0]), int(kp.co[0]) + 1})
+        swaps[c] = fs_
     for c in ch:                                            # JUMP: single-frame hand outliers
         for h in hands[c]:
             T = htr[(c, h.name)]
@@ -180,7 +192,7 @@ for S, (a, b) in sorted(shots.items()):
                 (f0, p0), (f1, p1), (f2, p2) = T[i - 1], T[i], T[i + 1]
                 if f2 - f0 != 2 * STEP: continue
                 dev = (p1 - (p0 + p2) / 2).length
-                if dev > TOL_JUMP: fail('JUMP', S, f1, h.name, dev, 'single-frame hand jump')
+                if dev > TOL_JUMP and f1 not in swaps[c]: fail('JUMP', S, f1, h.name, dev, 'single-frame hand jump')
     for o in moving:                                        # GRIP + held-prop CLIP
         T = ptr[o.name]
         for i in range(1, len(T)):
@@ -188,7 +200,8 @@ for S, (a, b) in sorted(shots.items()):
             if (p - T[i - 1][1]).length < .002: continue
             if not in_view(cam, p): continue
             sc.frame_set(f)
-            near = min(((h.matrix_world.translation - p).length for c in ch for h in hands[c]), default=9.0)
+            ev = o.evaluated_get(dg); me = ev.to_mesh(); V_ = [o.matrix_world @ v.co for v in me.vertices]; ev.to_mesh_clear()
+            near = min(((h.matrix_world.translation - q).length for c in ch for h in hands[c] for q in V_), default=9.0)   # hand to nearest prop point
             if near > TOL_GRIP: fail('GRIP', S, f, o.name, near, 'moving prop not in a hand')
             worst = max(inside(BVH, q) for q in bbox_w(o))
             if worst > TOL_IN: fail('CLIP', S, f, o.name, worst, 'held prop inside set mesh')

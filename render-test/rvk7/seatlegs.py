@@ -1,0 +1,70 @@
+# seatlegs (motion thread, Dec 10): seated legs in 3D like Rick (#02 48.2 bench, #24 19.9 chair, #13 56.8 couch). Rick's sitter: torso
+# bottom ON the seat, thin legs from the torso bottom run FORWARD over the seat edge (thighs toward the lens, foreshortened), knees at
+# the seat front, shins straight down to the floor, small feet forward. Our sit cards (sit2, mksit2) draw the legs flat hanging down the
+# sofa front. This pass (after sitfix) cuts the legs off each S12 sit card (rows below its hem -> transparent, per-character material
+# copy) and adds two flat-ink curve tubes parented to the sit card, shown only while the sit card shows (hide_render keys copied).
+#   blender -b X.blend -P seatlegs.py -- OUT.blend    env SEATLEGS=0 off, CHARS (S12_grandma,S12_mum,S12_dad), HIPX .06, HIPUP .03,
+#   THIGH .26, KNEEX .07, FEETIN .06, FOOT .07, LEGR .012, FLOORZ (auto: sofa mesh min z)
+import bpy, sys, os, numpy as np
+from mathutils import Vector
+OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
+E = lambda k, d: float(os.environ.get(k, d))
+HIPX = E('HIPX', .06); HIPUP = E('HIPUP', .03); THIGH = E('THIGH', .26); FOOT = E('FOOT', .07); LEGR = E('LEGR', .012)
+def hem_row(px, w_, h_):
+    a = px.reshape(h_, w_, 4)[::-1, :, 3] > 0.16; w = a.sum(1); top = int(np.argmax(w > 0)); mx = w.max()
+    return next(r for r in range(top + int(0.2 * (h_ - top)), h_) if w[r] < 0.4 * mx)
+if os.environ.get('SEATLEGS', '1') != '0':
+    P = []
+    for ob in [O['N_sofa']] + list(O['N_sofa'].children_recursive):
+        if ob.type == 'MESH': P += [tuple(ob.matrix_world @ v.co) for v in ob.data.vertices]
+    P = np.array(P); FLOOR = E('FLOORZ', P[:, 2].min())
+    mat = bpy.data.materials.new('seatleg_ink'); mat.use_nodes = True; nt = mat.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.004, 0.004, 0.009, 1)
+    nt.links.new(em.outputs[0], nt.nodes.new('ShaderNodeOutputMaterial').inputs[0])
+    for ch in os.environ.get('CHARS', 'S12_grandma,S12_mum,S12_dad').split(','):
+        b = O.get(ch + '_bodysit')
+        if not b: continue
+        fcb = next(f for f in b.animation_data.action.fcurves if f.data_path == 'hide_render')
+        f_sit = min(int(k.co[0]) for k in fcb.keyframe_points if k.co[0] > 0 and k.co[1] == 0) + 6
+        # 1) torso-only sit card: rows below the hem cleared, on a per-character material copy (the twin shares the mesh/material slot)
+        tex = next(nd for s in b.material_slots for nd in s.material.node_tree.nodes if nd.type == 'TEX_IMAGE'); im = tex.image
+        w_, h_ = im.size; px = np.array(im.pixels[:]); hr = hem_row(px, w_, h_)
+        a = px.reshape(h_, w_, 4).copy(); cut = h_ - 1 - (hr + 4)          # pixel rows are bottom-up
+        a[:max(cut, 0), :, 3] = 0.0
+        nim = bpy.data.images.new(f'{ch}_bodysit_torso', w_, h_, alpha=True); nim.pixels = a.ravel().tolist(); nim.pack()
+        for tw in ('', '_SHW'):
+            bo = O.get(ch + '_bodysit' + tw)
+            if not bo: continue
+            for s in bo.material_slots:
+                m = s.material.copy(); s.link = 'OBJECT'; s.material = m
+                for nd in m.node_tree.nodes:
+                    if nd.type == 'TEX_IMAGE' and nd.image == im: nd.image = nim
+        # 2) tube legs at the seated frame, parented to the sit card
+        sc.frame_set(f_sit)
+        bb = [b.matrix_world @ Vector(c) for c in b.bound_box]; z0 = min(v.z for v in bb); z1 = max(v.z for v in bb)
+        hz = z1 - (hr / h_) * (z1 - z0); ctr = sum(bb, Vector()) / 8
+        cam = O['cam_S12'].matrix_world.translation; fwd = cam - ctr; fwd.z = 0; fwd.normalize()
+        side = Vector((0, 0, 1)).cross(fwd).normalized()
+        # legs aim 3/4 to one side (Rick #24/#13: a seated body's legs read from a low camera only when they angle across the frame)
+        from mathutils import Matrix
+        import math
+        yaw = E('YAW', 35) * (1 if (ctr - cam).dot(side) > 0 else -1)
+        lf = (Matrix.Rotation(math.radians(yaw), 3, 'Z') @ fwd).normalized(); ls = Vector((0, 0, 1)).cross(lf).normalized()
+        for s in (-1, 1):
+            hip = Vector((ctr.x, ctr.y, hz + HIPUP)) + side * (s * HIPX) + fwd * 0.004
+            knee = hip + lf * THIGH + ls * (s * E('KNEEX', .07)); knee.z = hz + 0.01   # knees bow OUT (Rick #02)
+            foot = knee + lf * 0.03 - ls * (s * E('FEETIN', .06)); foot.z = FLOOR + LEGR   # shins converge, feet together
+            toe = foot + lf * FOOT + ls * (s * 0.01)
+            cu = bpy.data.curves.new(f'{ch}_seatleg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True
+            sp = cu.splines.new('POLY'); pts = [hip, knee, foot, toe]; sp.points.add(len(pts) - 1)
+            for p_, v in zip(sp.points, pts): p_.co = (v.x, v.y, v.z, 1)
+            for tw in ('', '_SHW'):
+                par = O.get(ch + '_bodysit' + tw)
+                if not par: continue
+                ob = bpy.data.objects.new(f'{ch}_seatleg{s}{tw}', cu); ob.data.materials.append(mat)
+                for c in par.users_collection: c.objects.link(ob)
+                ob.parent = par; ob.matrix_parent_inverse = par.matrix_world.inverted()
+                ob.animation_data_create(); ob.animation_data.action = par.animation_data.action   # same hide_render keys as the sit card
+        print('SEATLEGS', ch, 'sit frame', f_sit, 'hem row', hr, 'hip z %.3f floor %.3f' % (hz, FLOOR))
+sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('SEATLEGS_OK', OUT)

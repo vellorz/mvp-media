@@ -3,10 +3,11 @@
 # over S07 end-S10. This pass adds a short eased ARC + PUSH (whip-arc) that LANDS on a stressed narration word: the camera swings ANG deg
 # about its target's vertical axis and closes PUSH of the distance over DUR frames (smoothstep), then keeps the new angle for the rest of
 # the shot (the target track still runs). Each kick checks the line of sight target->camera at the end pose (scene.ray_cast); a blocked
-# side flips direction, then halves the angle; every cast head (<S>_<name>_hp) must stay in clear view too. Run BEFORE eyeline (eyeline picks the lead by camera distance).
+# side flips direction, then halves the angle; every cast head (<S>_<name>_hp) must stay in clear view and, if it was in frame, in frame. Run BEFORE eyeline (eyeline picks the lead by camera distance).
 # Whooshes: the printed KICK lines (frame where the move starts) are the cue list for the sound mix (a whoosh leads each move, rule 386).
 #   blender -b X.blend -P camkick.py -- OUT.blend      env CAMKICK=0 off, KICKS="S08:517,..." (shot:land frame[:ang[:dur[:push]]])
 import bpy, sys, os, math, json
+from bpy_extras.object_utils import world_to_camera_view as w2c
 from mathutils import Vector, Matrix
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 # default landings = stressed words (narrator 690 timing): "homework." 452, "budge." 517, "free." 746, "page," 814 (S12 868 already pushes to the table; a kick there cut mum and grandma out)
@@ -36,13 +37,19 @@ if os.environ.get('CAMKICK', '1') != '0':
         for f in range(a, b + 1):
             sc.frame_set(f); base[f] = cam.matrix_world.translation.copy(); tg[f] = tgt.matrix_world.translation.copy()
         def pos(f, sgn, A):
-            u = ss((f - fs) / dur); r = base[f] - tg[f]
+            D = max(5, round(dur * A / ang)); u = ss((f - (fe - D)) / D); r = base[f] - tg[f]   # a smaller swing keeps the whip speed (shorter)
             r = Matrix.Rotation(math.radians(sgn * A * u), 3, 'Z') @ r
             return tg[f] + r * (1 - push * u)
         heads = [O[n + '_hp'] for n in [o.name for o in O if o.name.startswith(S + '_') and (o.name + '_hp') in O and o.name.count('_') == 1]]
-        def seen(f, cp):   # target AND every cast head stay in clear view (a lamp or post must not swing across a face)
+        def inframe(f, cp):   # every head that was in frame before the kick stays inside the frame (5 % margin)
+            sc.frame_set(f); hs = [h.matrix_world.translation.copy() for h in heads]
+            was = [all(0.05 < c < 0.95 for c in w2c(sc, cam, p)[:2]) for p in hs]
+            cam.location = (cam.parent.matrix_world.inverted() if cam.parent else Matrix.Identity(4)) @ cp; bpy.context.view_layer.update()
+            now = [all(0.05 < c < 0.95 for c in w2c(sc, cam, p)[:2]) for p in hs]
+            return all(n or not w for w, n in zip(was, now))
+        def seen(f, cp):   # target AND every cast head stay in clear view (a lamp or post must not swing across a face) and in frame
             sc.frame_set(f)
-            return clear(tg[f], cp, set()) and all(clear(h.matrix_world.translation.copy(), cp, set()) for h in heads)
+            return clear(tg[f], cp, set()) and all(clear(h.matrix_world.translation.copy(), cp, set()) for h in heads) and inframe(f, cp)
         sel = None
         for sgn, A in ((side, ang), (-side, ang), (side, ang / 2), (-side, ang / 2)):
             if all(seen(f, pos(f, sgn, A)) for f in (fs + dur // 2, fe, min(b, fe + 15), b)): sel = (sgn, A); break
@@ -57,5 +64,5 @@ if os.environ.get('CAMKICK', '1') != '0':
         for fc in cam.animation_data.action.fcurves:
             if fc.data_path == 'location':
                 for k in fc.keyframe_points: k.interpolation = 'LINEAR'
-        print('CAMKICK', S, 'start', fs, 'land', fe, 'ang %+.0f' % (sgn * A), 'push', push, 'dur', dur)
+        print('CAMKICK', S, 'start', fe - max(5, round(dur * A / ang)), 'land', fe, 'ang %+.0f' % (sgn * A), 'push', push, 'dur', dur)
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('CAMKICK_OK', OUT)

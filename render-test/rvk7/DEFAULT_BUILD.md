@@ -22,3 +22,5 @@ step 4 kneel/hunch + framing passes pending (motion thread); step 3 set presets 
 LESSONS (Dec 9): never set .location on an animated object in a post-pass, shift its fcurve keys; flat props (paper, journal, rugs) must sit >= 10 mm above the surface they lie on (z-fight read as a 'glitch'); seated characters hold still (page-turn flicks of 0.2 m in 3 f read as twitching).
 Staged for pilot v4 (after owner reviews v3): pressinsert f4444db, walkbob 82a8775, gestsnap f79e9a8, camkick f1b0991 (7vfm7p) + whoosh cues in sound/events.json; day-blend vignette fix yzrarr 15c859d.
 Pilot v4 chain = chain_rvk7h.bat (exact step-4 order; cloud mirror p7/run_h.sh verified all *_OK on day/interior/night, stills OK, 0 hat leaks).
+
+PENDING OWNER (not in the default path until approved): bean body (faces thread ygfz4h d1675359, render-test/rvk3/bodycards16b, costumes16/sil/bean16.py). On approval: copy cards into BODYDIR, run bean16.post(body_of=cast body map) on the built blend (or bean16.lib_apply(L) before build), and DROP the body16 shoulder x-scale (SH table) from rvk7faces.py.

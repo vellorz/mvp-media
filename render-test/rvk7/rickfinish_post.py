@@ -8,14 +8,14 @@ Does, for every scene (or SCENES=a,b): painted cloud layer in the world (PSKY=1 
 Background colour comes from a node, e.g. a gradient; a plain colour gets a gradient first), warm-key/cool-fill
 split + vignette + bloom inserted just before the Composite node. MODE=day|night|interior picks Rick-measured
 defaults (env/args still override). Idempotent: nodes are tagged rkfin and replaced on a re-run."""
-import bpy, os, sys
+import bpy, os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 kv = dict(a.split("=", 1) for a in args if "=" in a)
 MODES = {   # S105 tuning on presets vs Rick #21/#23/#25
     "day": dict(EXPOADJ="-0.2", PSKY="1", PSKYCOV="0.5", PSKYSTR="1.0,1.3", PSKYSC="1.3", PSKYL="1.0,.97,.93", PSKYB=".55,.60,.72", FINVIG="0.15", GLOWMIX="-0.6", GLOWSIZE="7"),
     "night": dict(EXPOADJ="-0.7", PSKY="1", PSKYCOV="0.55", PSKYL=".30,.34,.46", PSKYB=".07,.09,.16", FINVIG="0.4", FINLIFT=".96,.98,1.06", FINGAIN="1.07,1.0,.92", GLOWMIX="0.0", GLOWSIZE="9", GLOWTH="0.5"),
-    "interior": dict(EXPOADJ="-0.2", PSKY="0", FINVIG="0.42", FINLIFT="1.0,1.0,.98", FINGAIN="1.05,1.0,.93", GLOWMIX="-0.85", GLOWSIZE="8", GLOWTH="0.7"),  # S128 blind r11: less orange, darker edges
+    "interior": dict(EXPOADJ="-0.2", GRIME="0.45", PSKY="0", FINVIG="0.42", FINLIFT="1.0,1.0,.98", FINGAIN="1.05,1.0,.93", GLOWMIX="-0.85", GLOWSIZE="8", GLOWTH="0.7"),  # S128 blind r11: less orange, darker edges
 }
 for k, v in MODES.get(kv.get("MODE", "day"), {}).items(): os.environ.setdefault(k, v)
 for k, v in kv.items(): os.environ[k] = v
@@ -78,6 +78,38 @@ def set_lights(sc):
             o.data.color = tuple(float(v) for v in os.environ.get("LAMPC", "1,.5,.2").split(",")); n += 1
     return n
 
+def set_floors(sc):
+    """S135/S141: interior set floors -> painted planks (scanned/photo wood reads photoreal); a bold own-design rug under
+    the cast in RUGSETS. Floors are found by bbox containing the set's <L>_key light. Idempotent (rkfloor tag)."""
+    from mathutils import Vector
+    ints = os.environ.get("INTSETS", "G,N").split(","); rugs = os.environ.get("RUGSETS", "N").split(","); n = 0
+    floors = [o for o in sc.objects if o.type == "MESH" and "floor" in o.name.lower()]
+    for L_ in ints:
+        key = sc.objects.get(L_ + "_key")
+        if key is None: continue
+        kx, ky = key.matrix_world.translation.x, key.matrix_world.translation.y
+        for f in floors:
+            bb = [f.matrix_world @ Vector(c) for c in f.bound_box]
+            if not (min(v.x for v in bb) <= kx <= max(v.x for v in bb) and min(v.y for v in bb) <= ky <= max(v.y for v in bb)): continue
+            if f.get("rkfloor") is None:
+                f["rkfloor"] = f.material_slots[0].material.name if f.material_slots and f.material_slots[0].material else ""
+            m = RF.painted_planks(name="rk_paintplank_" + f.name, c1=tuple(float(v) for v in os.environ.get("PLANKC1", ".16,.08,.035").split(",")), c2=tuple(float(v) for v in os.environ.get("PLANKC2", ".12,.06,.025").split(",")))
+            mpn = next(nd for nd in m.node_tree.nodes if nd.type == "MAPPING"); mpn.inputs["Scale"].default_value = tuple(f.scale)   # object coords of an unapplied scale
+            for sl in f.material_slots: sl.material = m
+            n += 1
+            if L_ in rugs and os.environ.get("RUG", "1") == "1" and sc.objects.get("rk_rug_" + L_) is None:
+                cs = [o.matrix_world.translation for o in sc.objects if o.name.startswith("CS_") and abs(o.matrix_world.translation.x - kx) < 4]
+                cx = sum(v.x for v in cs) / len(cs) if cs else kx; cy = sum(v.y for v in cs) / len(cs) if cs else ky
+                bpy.ops.mesh.primitive_plane_add(size=1, location=(cx + float(os.environ.get("RUGDX", "0")), cy + float(os.environ.get("RUGDY", "0")), max(v.z for v in bb) + 0.004))
+                rg = bpy.context.object; rg.name = "rk_rug_" + L_; rg.scale = (2.6, 1.9, 1); rg.rotation_euler.z = math.radians(float(os.environ.get("RUGRZ", "0")))
+                rm = bpy.data.materials.new("rk_rugart_post"); rm.use_nodes = True; Nn, Ll = rm.node_tree.nodes, rm.node_tree.links; pb = Nn["Principled BSDF"]
+                ti = Nn.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art", "rug_bold.png")); ti.image.pack()
+                hs = Nn.new("ShaderNodeHueSaturation"); hs.inputs["Value"].default_value = 0.55; Ll.new(ti.outputs["Color"], hs.inputs["Color"]); Ll.new(hs.outputs["Color"], pb.inputs["Base Color"]); pb.inputs["Roughness"].default_value = 0.95
+                rg.data.materials.append(rm)
+                for c in list(rg.users_collection): c.objects.unlink(rg)
+                (f.users_collection[0] if f.users_collection else sc.collection).objects.link(rg); n += 1
+    return n
+
 names = kv.get("SCENES")
 for sc in bpy.data.scenes:
     if names and sc.name not in names.split(","): continue
@@ -88,6 +120,7 @@ for sc in bpy.data.scenes:
             for n in set(w.node_tree.nodes) - nb: n["rkfin"] = 1
     sc.cycles.light_sampling_threshold = float(os.environ.get("LIGHTTHR", "0.01"))
     nl = set_lights(sc) if kv.get("LIGHTS", "1") == "1" else 0
+    if kv.get("FLOORS", "1") == "1": nl += set_floors(sc)
     if kv.get("GRADE", "1") == "1":
         comp(sc)
         if "rkexp0" not in sc: sc["rkexp0"] = sc.view_settings.exposure   # S130: the fixed vignette no longer darkens the whole frame; keep the old overall brightness

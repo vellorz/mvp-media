@@ -1,4 +1,4 @@
-# vendored from ygfz4h bf2f7aa2 gap-audit/kit/face2/headpass.py (faces thread owns it; re-vendor on update)
+# vendored from ygfz4h aa8afac0 gap-audit/kit/face2/headpass.py (faces thread owns it; re-vendor on update)
 """headpass (faces thread, Dec 10 2026; owner v4 note: only the postman bobbed, hasty): ONE head-motion pass for every standing or
 seated character on a BUILT blend, so all heads live the same way (Rick FM1: the head drifts/bobs on most face-frames).
 Split with the motion thread: this pass owns <inst>_hp (head pivot: hair, hats, face cards ride it); idlefloor.py owns _lean/hands
@@ -83,7 +83,7 @@ def run():
     # headcap: keyed CYCLIC head bobs (jog/run bob on hp z, >= 6 alternating extrema in a shot) scaled down to CAP head widths
     # peak-to-peak (detrended), so no character bobs far more than the rest (owner v4: "only the postman bobs ... extreme").
     # One-off gestures (nod, startle) are left alone and only reported.
-    CAP = E('HP_CAP', .05); HWm = E('HW', .35)
+    CAP = E('HP_CAP', .05); GCAP = E('HP_GCAP', .10); HWm = E('HW', .35)
     for S, (fa, fb) in sorted(_shots(sc).items()):
         for inst in _chars(S):
             hp = O[inst + '_hp']; ad = hp.animation_data
@@ -91,7 +91,7 @@ def run():
             tag = 'headcap_' + S
             if fz is None or ad.action.get(tag): continue
             ks = [k for k in fz.keyframe_points if fa <= k.co[0] <= fb]
-            if len(ks) < 6: continue
+            if len(ks) < 4: continue
             v = [k.co[1] for k in ks]
             base = [sum(v[max(0, i - 2):i + 3]) / len(v[max(0, i - 2):i + 3]) for i in range(len(v))]
             dev = [x - y for x, y in zip(v, base)]
@@ -104,8 +104,13 @@ def run():
                     kp.co[1] = nv; kp.handle_left[1] += d_; kp.handle_right[1] += d_
                 ad.action[tag] = 1
                 print('HEADCAP', S, inst, 'pp %.3f -> %.3f HW' % (pp, CAP), len(ks), 'keys')
-            elif pp > CAP:
-                print('HEADCAP_SKIP gesture', S, inst, 'pp %.3f HW' % pp, len(ks), 'keys', 'f%d-%d' % (ks[0].co[0], ks[-1].co[0]))
+            elif pp > GCAP:   # one-off head gesture (nod/pop on a face swap, S08 bookseller f514-516 0.244 HW): Rick nods ~10 deg,
+                k_ = GCAP / pp    # feature slides 0.05-0.10 HW (FM1) -> cap at 0.10 HW
+                for kp, b, dv in zip(ks, base, dev):
+                    nv = b + dv * k_; d_ = nv - kp.co[1]
+                    kp.co[1] = nv; kp.handle_left[1] += d_; kp.handle_right[1] += d_
+                ad.action[tag] = 1
+                print('HEADCAP gesture', S, inst, 'pp %.3f -> %.3f HW' % (pp, GCAP), len(ks), 'keys', 'f%d-%d' % (ks[0].co[0], ks[-1].co[0]))
     done = []; seen = set()
     for inst, segs in SEGS.items():
         hp = O[inst + '_hp']

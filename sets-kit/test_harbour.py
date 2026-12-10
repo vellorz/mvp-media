@@ -225,8 +225,8 @@ if E("MOOND", "0") == "1":
     dvec = Vector((-math.sin(ma) * math.cos(me_), math.cos(ma) * math.cos(me_), math.sin(me_)))
     rad = dist * math.tan(math.radians(float(E("MOONA", "6.5")) / 2))
     mm = bpy.data.materials.new("rk_moondisc"); mm.use_nodes = True; Nn, Ll = mm.node_tree.nodes, mm.node_tree.links; [Nn.remove(n_) for n_ in list(Nn)]
-    tc_ = Nn.new("ShaderNodeTexCoord"); nz_ = Nn.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 3.0; nz_.inputs["Detail"].default_value = 2.0; Ll.new(tc_.outputs["Object"], nz_.inputs["Vector"])
-    cr_ = Nn.new("ShaderNodeValToRGB"); Ll.new(nz_.outputs["Fac"], cr_.inputs[0]); cr_.color_ramp.elements[0].position = 0.5; cr_.color_ramp.elements[0].color = (0.80, 0.82, 0.86, 1); cr_.color_ramp.elements[1].position = 0.62; cr_.color_ramp.elements[1].color = (1, 1, 1, 1)
+    tc_ = Nn.new("ShaderNodeTexCoord"); nz_ = Nn.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = float(E("MOONNS", "3.0")) / (rad if E("MOONNS", "") else 1.0); nz_.inputs["Detail"].default_value = 2.0; Ll.new(tc_.outputs["Object"], nz_.inputs["Vector"])
+    cr_ = Nn.new("ShaderNodeValToRGB"); Ll.new(nz_.outputs["Fac"], cr_.inputs[0]); cr_.color_ramp.elements[0].position = 0.5; cr_.color_ramp.elements[0].color = (*f3("MOONMAR", ".80,.82,.86"), 1); cr_.color_ramp.elements[1].position = 0.62; cr_.color_ramp.elements[1].color = (1, 1, 1, 1)
     em_ = Nn.new("ShaderNodeEmission"); em_.inputs["Strength"].default_value = float(E("MOONDE", "6")); Ll.new(cr_.outputs["Color"], em_.inputs[0])
     out_ = Nn.new("ShaderNodeOutputMaterial"); Ll.new(em_.outputs[0], out_.inputs[0])
     bpy.ops.mesh.primitive_circle_add(vertices=64, radius=rad, fill_type="NGON", location=tuple(Vector(f3("CAMLOC", "-0.6,-0.4,1.3")) + dvec * dist))

@@ -1,5 +1,5 @@
 @echo off
-rem rvk7i pilot v5 = v4 + rule 691 bean body (ygfz4h 9cda74f9 bodycards16b + beanpass), seatlegs (7vfm7p 37734f4, SITDIR), sets yzrarr 2eec613f post-pass (painted floors + rug, PLANKC warmer for Standard view). v4 was: rvk7h pilot v4 = full DEFAULT_BUILD step 4 order from rvk7_*.blend (motion 7vfm7p eafc496, sets yzrarr 15c859d, s12fix). was: rvk7g pilot (= rvk7f + motion sitfix/eyeline, 7vfm7p b22e8ac) (Dec 9): rvk7p + owner-approved faces/costumes (faces thread ygfz4h ac5add2: face2cards, bodycards16, hat3d_rick, body16 shoulders).
+rem rvk7i pilot v5 = v4 + rule 691 bean body (ygfz4h 82e81ce5 bodycards16b + beanpass), seatlegs (7vfm7p 37734f4, SITDIR), sets yzrarr 2eec613f post-pass (painted floors + rug, PLANKC warmer for Standard view). v4 was: rvk7h pilot v4 = full DEFAULT_BUILD step 4 order from rvk7_*.blend (motion 7vfm7p eafc496, sets yzrarr 15c859d, s12fix). was: rvk7g pilot (= rvk7f + motion sitfix/eyeline, 7vfm7p b22e8ac) (Dec 9): rvk7p + owner-approved faces/costumes (faces thread ygfz4h ac5add2: face2cards, bodycards16, hat3d_rick, body16 shoulders).
 rem Waits for GPU_FREE_rvk7p. Writes only under D:\AI\MVP-render\rvk7. Launch via WMI.
 set JOB=rvk7i
 set B=D:\AI\MVP-render\blender-4.2.23-windows-x64\blender.exe
@@ -34,7 +34,7 @@ del %W%\c16.tar
 if exist %W%\c16v\costumes16 goto c16vok
 if not exist %W%\c16v mkdir %W%\c16v
 cd /d %W%\wt
-"%G%" archive --format=tar -o %W%\c16v.tar 9cda74f9 costumes16 render-test/rvk3/bodycards16b >> %LOG% 2>&1
+"%G%" archive --format=tar -o %W%\c16v.tar 82e81ce5 costumes16 render-test/rvk3/bodycards16b >> %LOG% 2>&1
 cd /d %W%\c16v
 tar -xf %W%\c16v.tar >> %LOG% 2>&1
 del %W%\c16v.tar

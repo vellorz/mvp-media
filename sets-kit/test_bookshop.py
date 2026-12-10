@@ -126,7 +126,7 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
     swap = {"rk_floor_bs": R.pbr("rk_pfloor_bs", P.tex(E("FLOORTEX", "wood_floor_worn")), tile=float(E("FLOORTILE", "1.6")), tint=f3("FLOORT", "1.0,.80,.62")),
             "rk_wall_bs": R.pbr("rk_pwall_bs", P.tex("painted_plaster_wall"), tile=1.5, tint=f3("WALLT", ".85,.26,.20"))}
     if E("FLOORSWAP", "1") == "0":   # S135 readers: 'photoreal (scanned) wood floor' -> painted planks (rickfinish.painted_planks)
-        import rickfinish as _RF; swap["rk_floor_bs"] = _RF.painted_planks(c1=f3("PLANKC1", ".30,.15,.06"), c2=f3("PLANKC2", ".22,.10,.04"))
+        import rickfinish as _RF; swap["rk_floor_bs"] = _RF.painted_planks(c1=f3("PLANKC1", ".30,.15,.06"), c2=f3("PLANKC2", ".22,.10,.04"), rough=float(E("PLANKR", "0.55")))
     if E("CEILTEX", ""):   # S84 scanned plank ceiling: Rick interiors carry detail overhead too (tin/boards), never a flat lid
         swap["rk_ceil_bs"] = R.pbr("rk_pceil_bs", P.tex(E("CEILTEX", "")), tile=float(E("CEILTILE", "1.2")), tint=f3("CEILT", ".75,.55,.40"))
     for o in bpy.data.objects:
@@ -242,6 +242,9 @@ if E("CASTLINK", "0") == "1" and "camfill" in bpy.data.objects:   # S100: fill l
         if o.name.startswith("ca") and o.type == "MESH" and not o.name.startswith(("case", "cash")): cc_.objects.link(o)
     bpy.data.objects["camfill"].light_linking.receiver_collection = cc_
     print("CASTLINK", [o.name for o in cc_.objects])
+if E("COOLFILL", "0") != "0":   # S147 blind (Rick tent r25_008): deliberate blue/orange split -> cool window-side fill into the warm room
+    kd_ = bpy.data.lights.new("coolfill", "AREA"); kd_.energy = float(E("COOLFILL")); kd_.color = f3("COOLC", ".45,.60,1.0"); kd_.size = 1.6
+    ko_ = bpy.data.objects.new("coolfill", kd_); ko_.location = (WX0 + 0.7, BY - 0.4, 1.6); ko_.rotation_euler = (math.radians(-90), 0, 0); col.objects.link(ko_); ko_.visible_camera = False; ko_.visible_glossy = False
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "0.0")))
 if E("FX", "0") == "1":   # S91: snow falling past the shop windows (between glass and street card), breathing practicals
     import fx as FX

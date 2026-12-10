@@ -66,7 +66,14 @@ for x in (-2.6, -1.2, 1.2, 2.6): plane("track", 0.45, L1 - L0, (x, (L0 + L1) / 2
 snow = S.flat_mat("rk_snow", f3("SNOWC", ".88,.92,1.0"), 0.45)
 walk = R.slab("rk_walk_rvk", size=1.2, c1=(0.48, 0.50, 0.55), c2=(0.44, 0.46, 0.51), mortar=(0.30, 0.31, 0.35), line=0.006, bump=0.05, noise=0.03)
 for sx in (-1, 1):
-    plane("walk", 3.0, L1 - L0, (sx * (RW / 2 + 1.5), (L0 + L1) / 2, 0.12), walk)
+    wk_ = plane("walk", 3.0, L1 - L0, (sx * (RW / 2 + 1.5), (L0 + L1) / 2, 0.12), walk)
+    if E("WALKUND", "0") == "1":   # S129 blind r11 'snow floor flat': soft wind-blown undulation the low sun can model (Rick #21 lower third always has relief)
+        bpy.ops.mesh.primitive_grid_add(x_subdivisions=36, y_subdivisions=int((L1 - L0) * 8), size=1, location=wk_.location); g_ = bpy.context.object
+        g_.scale = (3.0, L1 - L0, 1); bpy.ops.object.transform_apply(scale=True); g_.data.materials.append(walk); g_.name = "walk_und"
+        bpy.data.objects.remove(wk_)
+        tu_ = bpy.data.textures.new(f"walkund{sx}", "CLOUDS"); tu_.noise_scale = float(E("UNDSC", "0.7")); tu_.noise_depth = 2
+        du_ = g_.modifiers.new("dp", "DISPLACE"); du_.texture = tu_; du_.strength = float(E("UNDH", "0.09")); du_.mid_level = 0.5; du_.texture_coords = "GLOBAL"
+        bpy.ops.object.shade_smooth()
     if E("BANKOLD", "0") != "1":   # Dec 9 S109: one continuous ploughed bank (ellipsoid chain read as blobs in the reverse view)
         bl_ = (L1 - L0 - 8) if E("STREET360", "0") == "1" else 120.0
         bpy.ops.mesh.primitive_cube_add(size=1, location=(sx * (RW / 2 - 0.1), L0 + 4 + bl_ / 2, 0.08)); o = bpy.context.object

@@ -22,7 +22,7 @@ LEGW = 22                                                   # leg tube px (.051 
 BOUT = 15                                                   # body outline px (was 11)
 REST = -2.0                                                 # idle hang angle, deg (lib default -8 splayed the arms out)
 KIDARM = 0.80                                               # kid arm pivots scaled (kid body BSY .82 but arm cards adult size: mittens hung .2 HW low)
-SHX = 0.80                                                  # shoulder pivot x as a share of W
+SHX = 0.70                                                  # shoulder pivot x as a share of W
 KEEP = ('robe_ankle', 'robe_floor', 'dress_long', 'cape', 'tunic_flare', 'skirt_flare')
 
 

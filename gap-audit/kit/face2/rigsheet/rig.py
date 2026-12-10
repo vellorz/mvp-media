@@ -7,9 +7,11 @@ import bpy, lib as L
 sc=L.init(len(KEYS)); sc.render.engine='CYCLES'; os.makedirs(OUT,exist_ok=True)
 _F0=L.CI[KIND]['faces']; L.CI[KIND]['faces']={k:_F0.get(k,_F0.get('neutral@'+k.split('@')[1],list(_F0.values())[0])) for k in KEYS}
 co,tg=L.cam('s1',85); co.location=(0,-3.4,1.42); tg.location=(0,0,1.12); co.data.dof.use_dof=False
+if os.environ.get('RIGFULL')=='1': co.location=(0,-5.6,1.0); tg.location=(0,0,0.92)
 sys.path.insert(0,'/home/user/r31/costumes16/roles'); import body16
 for _k,_b in body16.BODY16.items():
     if _k in L.CI: L.CI[_k]['body']=_b
+if os.environ.get('BEAN16','1')=='1': sys.path.insert(0,'/home/user/r31/costumes16/sil'); import bean16; bean16.lib_apply(L)
 ch=L.char('a',KIND,'s1',(0,0,0),(0,len(KEYS)),face0=KEYS[0])
 for i,k in enumerate(KEYS): L.face(ch,i,k)
 L.finish(ch,blink_every=10**6)

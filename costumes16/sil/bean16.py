@@ -1,0 +1,198 @@
+"""BEAN16 (Dec 10 2026, owner: "copy Rick's body shape 100%"). Rick's torso is a BEAN, not our flat-bottomed capsule:
+  - rounded shoulders, near-straight sides, FULLY ROUND bottom (bottom corner ellipse ~0.95 W across, ~0.75 W tall);
+  - wider: front width / head width short .65 (fishwife #06 t62.5), regular .72 (teacher/organbuilder), round .90 (choirman #22);
+  - chin-to-bottom ~0.94 HW at the lowest point (fishwife .96, choirman .90; rule 674 .90 was read at the flat hem side);
+  - legs come out INSIDE the round bottom, close together: centres at +-0.30 of the half-width (u .35/.65), thin (~.055 HW);
+  - idle arms hug the sides: mittens beside the bottom corners (not an A-splay);
+  - heavy outline (~.035 HW) and a glossy highlight streak inside the lit (screen-left) edge.
+Card space: 800 px wide = 0.8 m, head 430 px. apply(cast) AFTER sil16/shade16/fabric16/details16/legink16 (wraps _sil + body).
+lib_apply(L) BEFORE building characters (GEO shoulder pivots + rest-hang angle). Robe/dress/cape classes keep sil16's outline."""
+import math, os, inspect
+
+
+W16 = {'kid': 128, 'short': 140, 'tall': 155, 'round': 194}   # half-width px (head 430): .60/.65/.72/.90 HW
+DROP = 34                                                   # upper body moved down 34 rows (legs 1.26 -> ~1.18 HW; Rick 1.09-1.30, C16 n=13 1.20 HH)
+Y0 = 98 + DROP
+Y1 = 500 + DROP                                                    # lowest row of the round bottom (1050-row card)
+RT = (0.62, 0.62)                                           # shoulder corner ellipse (x, y) as a share of W
+RB = (1.00, 0.92)                                           # bottom corner ellipse (x, y) as a share of W
+BULGE = 5
+LEGU = 0.30                                                 # leg centre offset as a share of W
+LEGW = 22                                                   # leg tube px (.051 HW; Rick .05, was 28)
+BOUT = 15                                                   # body outline px (was 11)
+REST = -2.0                                                 # idle hang angle, deg (lib default -8 splayed the arms out)
+SHX = 0.80                                                  # shoulder pivot x as a share of W
+KEEP = ('robe_ankle', 'robe_floor', 'dress_long', 'cape', 'tunic_flare', 'skirt_flare')
+
+
+def pts_bean(W, y0=Y0, y1=Y1):
+    rtx, rty = RT[0] * W, RT[1] * W; rbx, rby = RB[0] * W, RB[1] * W
+    R = []
+    for i in range(0, 13):                                  # shoulder: (W-rtx, y0) -> (W, y0+rty)
+        a = math.radians(-90 + i * 7.5); R.append((W - rtx + rtx * math.cos(a), y0 + rty + rty * math.sin(a)))
+    ys, ye = y0 + rty, y1 - rby
+    for i in range(1, 20):
+        t = i / 20; R.append((W + BULGE * math.sin(math.pi * t), ys + (ye - ys) * t))
+    for i in range(0, 25):                                  # bottom: (W, ye) -> (W-rbx, y1)
+        a = math.radians(i * 90 / 24); R.append((W - rbx + rbx * math.cos(a), ye + rby * math.sin(a)))
+    right = [(400 + x, y) for x, y in R]
+    left = [(800 - x, y) for x, y in reversed(right)]
+    return right + left
+
+
+def leg_x(kind): return int(round(LEGU * W16.get(kind, 155)))
+
+
+def gloss(im, pts, W, y0, y1, ss=1.0):
+    from PIL import Image, ImageDraw, ImageFilter
+    """glossy streak inside the lit (left) edge + a short low tick (Rick #06/#22/#25 vests and coats)"""
+    w, h = im.size; s = w / 800.0
+    m = Image.new('L', im.size, 0); d = ImageDraw.Draw(m)
+    xin = 400 - W + 0.17 * W
+    P = [((xin + 0.05 * W * math.sin(math.pi * t)) * s, (y0 + 0.55 * RT[1] * W + (y1 - y0 - 1.25 * RB[1] * W) * t) * s) for t in [i / 20 for i in range(21)]]
+    d.line(P, fill=150, width=max(2, int(0.065 * W * s)), joint='curve')
+    yb = y1 - 0.62 * RB[1] * W; xb = 400 - W * 0.62
+    d.arc([(xb - 0.25 * W) * s, (yb - 0.30 * W) * s, (xb + 0.25 * W) * s, (yb + 0.30 * W) * s], 120, 175, fill=110, width=max(2, int(0.04 * W * s)))
+    m = m.filter(ImageFilter.GaussianBlur(max(1, 2.5 * s)))
+    gm = Image.new('L', im.size, 0); ImageDraw.Draw(gm).polygon([(x * s, y * s) for x, y in pts], fill=255)
+    gm = gm.filter(ImageFilter.MinFilter(int(2 * BOUT * s) | 1))
+    from PIL import ImageChops
+    m = ImageChops.multiply(m, gm)
+    im.paste(Image.new('RGBA', im.size, (255, 255, 255, 255)), (0, 0), m)
+    return im
+
+
+def apply(cast, force=False):
+    if getattr(cast, '_BEAN16', False): return cast
+    if not force and os.environ.get('BEAN16') != '1': return cast
+    try:
+        import sil16; cur = sil16._CUR; cls_of = lambda: (cast.C.get(cur[0], {}) if cur[0] else {}).get('sil')
+    except Exception:
+        cls_of = lambda: None
+    prev = cast._sil
+
+    def _sil(kind):
+        if cls_of() in KEEP: return prev(kind)
+        W = W16.get(kind, 155); P = pts_bean(W)
+        return P, Y0, int(W * 0.93), int(W * 0.82), Y1
+    cast._sil = _sil
+    cast.BOUT = BOUT; cast.BEAN_LW = LEGW; cast.BEAN_LW32 = round(LEGW * 32 / 28)
+    # legs inside the round bottom: body/split_body draw them at 400+-62
+    cast.LEGHX = leg_x
+    _patch_raw(cast)
+    ob = cast.body
+
+    def body(name, *a, **k):
+        im = ob(name, *a, **k)
+        kind = cast.C[name].get('body', 'tall')
+        if cls_of() in KEEP or os.environ.get('BEAN16GLOSS', '1') != '1': return im
+        return gloss(im, pts_bean(W16.get(kind, 155)), W16.get(kind, 155), Y0, Y1)
+    cast.body = body
+    cast._BEAN16 = True
+    return cast
+
+
+def _find_raw(f, cast, nm, seen=None):
+    seen = seen if seen is not None else set()
+    if id(f) in seen or not hasattr(f, '__code__'): return None
+    seen.add(id(f))
+    if f.__code__.co_filename == cast.__file__ and f.__name__ == nm: return f
+    for c in (f.__closure__ or ()):
+        try: v = c.cell_contents
+        except ValueError: continue
+        if callable(v):
+            r = _find_raw(v, cast, nm, seen)
+            if r is not None: return r
+    return None
+
+
+PATCH = {   # function -> literal swaps (all leg-tube widths follow LEGW; body/split_body legs move inside the bottom)
+    'body': [('x=400+sx*62', "x=400+sx*LEGHX(C[name].get('body','tall'))"), ('LW=28', 'LW=BEAN_LW'), ("hemh=34 if cue not in('apron',) else 0", 'hemh=0')],
+    'split_body': [('x=400+sx*62', "x=400+sx*LEGHX(C[name].get('body','tall'))"), ('LW=28', 'LW=BEAN_LW')],
+    'run_legs': [('LW=32', 'LW=BEAN_LW32')], 'turned_legs': [('LW=32', 'LW=BEAN_LW32')],
+    'walk_legs': [('LW=32', 'LW=BEAN_LW32')], 'walk2_legs': [('LW=32', 'LW=BEAN_LW32')]}
+
+
+def _patch_raw(cast):
+    """swap literals in the raw cast.py functions (wrappers keep the raw functions in closures: patch __code__ in place)"""
+    for nm, pairs in PATCH.items():
+        if not hasattr(cast, nm): continue
+        raw = _find_raw(getattr(cast, nm), cast, nm)
+        if raw is None: raise RuntimeError('bean16: raw ' + nm + ' not found')
+        src = inspect.getsource(raw)
+        for x, y in pairs:
+            if x not in src: raise RuntimeError(f'bean16: {nm} has no {x!r}')
+            src = src.replace(x, y)
+        ns = {}; exec(compile(src, cast.__file__, 'exec'), cast.__dict__, ns)
+        raw.__code__ = ns[nm].__code__
+
+
+def lib_apply(L):
+    """shoulder pivots on the bean sides + near-vertical idle hang (call before L.char)"""
+    if getattr(L, '_BEAN16', False): return L
+    for k, W in W16.items():
+        if k in L.GEO: t, _, z = L.GEO[k]; L.GEO[k] = (round(t - DROP / 1000.0, 4), round(SHX * W / 1000.0, 4), round(z - DROP / 1000.0, 4))
+    ok = L.krot; r8 = math.radians(8)
+
+    def krot(o, f, rot, *a, **kw):
+        try:
+            if '_ap' in o.name and abs(rot[0]) < 1e-9 and abs(rot[2]) < 1e-9 and abs(abs(rot[1]) - r8) < 1e-6:
+                rot = (0, math.copysign(math.radians(-REST), rot[1]), 0)
+        except Exception: pass
+        return ok(o, f, rot, *a, **kw)
+    L.krot = krot
+    L._BEAN16 = True
+    return L
+
+
+def post(kinds=None, body_of=None):
+    """Blender post-pass for an ALREADY BUILT blend (Reykjavik): move every character's head pivot down DROP rows, set the shoulder
+    pivots on the bean sides and turn the idle -8 deg hang keys into REST. body_of: {kind: 'short'|'tall'|'round'|'kid'} (the cast.json
+    body + body16 map). Swap the body/leg cards to bean cards separately (same file names, bodycards16 BEAN16=1)."""
+    import bpy, re
+    body_of = body_of or {}
+    O = bpy.data.objects; r8 = math.radians(8); rr = math.radians(-REST); done = []
+    def kind_of(inst):
+        for o in O:
+            if not o.name.startswith(inst + '_') or o.type != 'MESH': continue
+            for ms in o.material_slots:
+                m = ms.material
+                if not (m and m.use_nodes): continue
+                for n in m.node_tree.nodes:
+                    if n.type == 'TEX_IMAGE' and n.image:
+                        mm = re.match(r'(.+?)_(btop|body|blegs)', os.path.basename(n.image.filepath or n.image.name))
+                        if mm: return mm.group(1)
+        return None
+    def shift(o, dz=0.0, x=None):
+        ad = o.animation_data; fcs = [c for c in (ad.action.fcurves if ad and ad.action else []) if c.data_path == 'location']
+        if dz:
+            fz = next((c for c in fcs if c.array_index == 2), None)
+            if fz:
+                for kp in fz.keyframe_points: kp.co[1] -= dz; kp.handle_left[1] -= dz; kp.handle_right[1] -= dz
+            else: o.location.z -= dz
+        if x is not None:
+            fx_ = next((c for c in fcs if c.array_index == 0), None)
+            if fx_:
+                d = x - o.location.x
+                for kp in fx_.keyframe_points: kp.co[1] += d; kp.handle_left[1] += d; kp.handle_right[1] += d
+            else: o.location.x = x
+    for hp in [o for o in O if re.search(r'_hp(_SHW)?$', o.name)]:
+        inst = re.sub(r'_hp(_SHW)?$', '', hp.name); tw = '_SHW' if hp.name.endswith('_SHW') else ''
+        k = kind_of(inst)
+        if k is None or (kinds and k not in kinds): continue
+        b = body_of.get(k, 'tall'); q = 0.82 if b == 'kid' else 1.075; W = W16.get(b, 155)
+        shift(hp, DROP * q / 1000.0)
+        for sx in (-1, 1):
+            ap = O.get(f'{inst}_ap{sx}{tw}')
+            if not ap: continue
+            shift(ap, DROP * q / 1000.0, sx * SHX * W / 1000.0)
+            ad = ap.animation_data
+            for c in (ad.action.fcurves if ad and ad.action else []):
+                if c.data_path == 'rotation_euler' and c.array_index == 1:
+                    for kp in c.keyframe_points:
+                        if abs(abs(kp.co[1]) - r8) < 1e-4:
+                            v = math.copysign(rr, kp.co[1]); dv = v - kp.co[1]
+                            kp.co[1] = v; kp.handle_left[1] += dv; kp.handle_right[1] += dv
+        done.append((inst + tw, k, b))
+    print('BEAN16_POST', len(done), done[:6])
+    return done

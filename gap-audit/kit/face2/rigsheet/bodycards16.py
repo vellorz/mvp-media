@@ -1,13 +1,14 @@
 # python3 bodycards16.py NAMES.txt OUTDIR  -> every non-head card in the list, drawn with the approved Dec 9 stack
 # (faces152, hat3d_rick.strip, role16, body16, STYLE16 switches, hair16, glasses16, face2, fh16, depth16 last). Same file names.
 import sys,os,re
-for k,v in dict(SIL16CAP='1',SIL16W='shoulder',RULE674='1',SHADE16='1',FABRIC16='1',DETAIL16='1',LEGINK16='1',HAIR16='1',GLASSES16='1').items(): os.environ.setdefault(k,v)
+for k,v in dict(SIL16CAP='1',SIL16W='shoulder',RULE674='1',SHADE16='1',FABRIC16='1',DETAIL16='1',LEGINK16='1',BEAN16='1',HAIR16='1',GLASSES16='1').items(): os.environ.setdefault(k,v)
 C16='/home/user/r31/costumes16/'
 sys.path[:0]=['/home/user/r31/gap-audit/kit/face2','/root/cc/src','/root/cc/kits/c16b','/root/cc/kits/faces154',C16+'hats',C16+'roles',C16+'fhair',C16+'sil',C16+'shade',C16+'fabric',C16+'outfits',C16+'limbs',C16+'depth','/home/user/r31/gap-audit/kit']
 os.chdir('/root/cc/src')
 import cast,hair16,glasses16,faces152,face2,hat3d_rick,role16,body16,fh16,sil16,shade16,fabric16,details16,legink16,depth16
 faces152.apply(cast,chars=tuple(cast.C)); hat3d_rick.strip(cast); role16.apply(cast); body16.apply(cast)
 sil16.apply(cast); shade16.apply(cast); fabric16.apply(cast); details16.apply(cast.X); legink16.apply(cast)
+import bean16; bean16.apply(cast)   # Dec 10 Rick bean torso (BEAN16=1 default)
 hair16.apply(cast); glasses16.apply(cast); face2.apply(cast); fh16.apply(cast,force=True); depth16.apply(cast)
 import poses_g61 as PG
 from PIL import Image

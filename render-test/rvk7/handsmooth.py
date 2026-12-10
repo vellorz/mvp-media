@@ -14,7 +14,7 @@ TOL = float(os.environ.get('TOL', .03)); ITER = int(os.environ.get('ITER', 6))
 def swaps(ch):   # frames where any body / legs / sit card of the character toggles visibility = pose snaps
     out = set()
     for o in O:
-        if not o.name.startswith(ch + '_') or o.type != 'MESH' or not re.search(r'_body|blegs|bodysit', o.name): continue
+        if not o.name.startswith(ch + '_') or o.type != 'MESH' or not re.search(r'_body|blegs|bodysit', o.name) or 'blegswk' in o.name: continue   # walk-cycle cards flip every 2 f: not a pose snap
         ad = o.animation_data
         fc = ad.action.fcurves.find('hide_render') if ad and ad.action else None
         if fc: out |= {int(round(k.co[0])) for k in fc.keyframe_points}

@@ -1,4 +1,4 @@
-# PILOT PASS with LEADS = the character the narration names per shot (nearest-camera picked wrong leads, AX.21).
+# PILOT PASS (hold-through only by default; BGREST=1 opt-in) with LEADS = the character the narration names per shot (nearest-camera picked wrong leads, AX.21).
 # gesthold (motion thread, Dec 10): fewer, held gestures like Rick.
 # Probe (/root/gest.py, gap AX.21): the pilot plays ~25 arm gestures (walk swings and drops excluded) in ~28 s across S04-S12 = ~2.5x
 # Rick's rate (guide bj: 144 labelled arm actions in 7 videos ~ 1 per 3 s per VIDEO; usually ONE arm/character acts, the others
@@ -80,7 +80,9 @@ if os.environ.get('GESTHOLD', '1') != '0':
                 for (a0, b0), (a1, b1) in zip(wins, wins[1:]):
                     if a1 - b0 <= HOLDGAP:
                         flatten(f1 + b0 - 1, f1 + a1, f1 + b0 - 1); log.append((rn, sd, 'hold', f1 + b0, f1 + a1))
-            else:
+            elif os.environ.get('BGREST', '0') == '1':   # OFF by default: guide l.1444 (Antigravity, required by rule 432): gesture
+                # phrases run 0.6-1.3/s with no return to rest, and the idle floor never freezes; resting background gestures
+                # contradicts that. Kept opt-in only.
                 for a0, b0 in wins:
                     if b0 - a0 > E('MAXGEST', 45) or b0 >= len(ps) - 1 or a0 == 0: continue   # long holds / held props / start pose: keep
                     a_, b_ = f1 + max(a0 - 6, 0), f1 + min(b0 + 6, len(ps) - 1)   # include the rise and the drop

@@ -33,7 +33,7 @@ for hp in [o for o in bpy.data.objects if o.name.endswith('_hp')]:
     kind = next((m.name.split('_h_')[0] for c in hp.children if c.name.startswith(inst + '_d_') and c.type == 'MESH'
                  for m in c.data.materials if m and '_h_' in m.name), None)
     f = SH.get(kind)
-    if not f: continue
+    if not f or os.environ.get('BEAN16') == '1': continue   # rule 691 bean cards carry the widths; beanpass.py sets the pivots
     for o in [o for o in bpy.data.objects if o.name.startswith(inst + '_ap') and '_ap' in o.name[len(inst):len(inst) + 3]]:
         o.location.x *= f
         ad = o.animation_data

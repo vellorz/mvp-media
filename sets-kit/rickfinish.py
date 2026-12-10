@@ -155,3 +155,28 @@ def fire_barrel(loc, power=None):
     ld = bpy.data.lights.new("firelight", "POINT"); ld.energy = power; ld.color = (1.0, .55, .22); ld.shadow_soft_size = 0.25
     lo = bpy.data.objects.new("firelight", ld); lo.location = (x, y, z + 1.15); col.objects.link(lo)
     print("FIREBARREL", loc); return d
+
+def stylise_textures(k=0.5, skip=("rk_rugart", "char", "ca")):
+    """S134 readers: 'photographic, game-asset furniture/textures' -> pull every image-textured Base Color toward the
+    texture's own mean colour by k (keeps hue/value, drops high-frequency photo detail; Rick props read as simple colour
+    planes with mild texture). STYLISE=k turns it on (grade_rick hook)."""
+    import numpy as np
+    means = {}
+    for m in bpy.data.materials:
+        if not m.use_nodes or any(m.name.startswith(s) for s in skip) or m.get("rkstyl"): continue
+        N, L = m.node_tree.nodes, m.node_tree.links
+        for n in [n for n in N if n.type == "BSDF_PRINCIPLED"]:
+            inp = n.inputs["Base Color"]
+            if not inp.is_linked: continue
+            src = inp.links[0].from_socket; tex = src.node
+            if tex.type != "TEX_IMAGE" or tex.image is None: continue
+            im = tex.image
+            if im.name not in means:
+                try:
+                    px = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(px)
+                    means[im.name] = px.reshape(-1, 4)[::7, :3].mean(0)
+                except Exception: continue
+            mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs["Factor"].default_value = k
+            mx.inputs["B"].default_value = (*[float(c) for c in means[im.name]], 1.0)
+            L.new(src, mx.inputs["A"]); L.new(mx.outputs["Result"], inp); m["rkstyl"] = 1
+    return len(means)

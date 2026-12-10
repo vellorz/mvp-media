@@ -4,14 +4,14 @@
 # This test: hide the flat legs card, drop the root so the torso card's bottom row touches the floor, add two bevelled curve tubes
 # (radius = drawn leg half-width) from hip holes just in front of the torso card, out along the ground toward the camera, foot up.
 #   blender -b rvk7f_day.blend -P groundsit.py -- HANDS(x,z;x,z) CAM(dx,dy,dz,lookz,lens) OUT.blend
-#   env TORSOROW (505 = torso card bottom row), HOLEUP .10 (m), HOLEX .055, LEGLEN .38, SPLAY .12, FOOT .09, LEGR .013 (tuned v2a-v2f vs #10)
+#   env TORSOROW (505 = torso card bottom row), HOLEUP .14 (m), HOLEX .065, LEGLEN .30, SPLAY .12, FOOT .09, LEGR .013 (tuned v2a-v2h vs #10)
 #   RECIPE: groundsit.py -- "-0.05,0.30;0.05,0.30" "0.0,-0.95,0.85,0.25,35" OUT  (close, Rick #10 24.6); legs = flat-ink emission tubes
 import bpy, sys, os, math
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]
 hands = [tuple(map(float, p.split(','))) for p in a[0].split(';')]; cam = list(map(float, a[1].split(','))); OUT = a[2]
 E = lambda k, d: float(os.environ.get(k, d))
-TROW = E('TORSOROW', 505); CARDH = 1050.0; HOLEUP = E('HOLEUP', .10); HOLEX = E('HOLEX', .055); LEGLEN = E('LEGLEN', .38)
+TROW = E('TORSOROW', 505); CARDH = 1050.0; HOLEUP = E('HOLEUP', .14); HOLEX = E('HOLEX', .065); LEGLEN = E('LEGLEN', .30)
 SPLAY = E('SPLAY', .12); FOOT = E('FOOT', .09); LEGR = E('LEGR', .013)
 O = bpy.data.objects; sc = bpy.context.scene; F = 740; ch = 'S11_grandma'
 def still(o):

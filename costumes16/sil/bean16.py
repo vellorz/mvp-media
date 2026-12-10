@@ -166,8 +166,8 @@ def post(kinds=None, body_of=None):
         return None
     def shift(o, dz=0.0, x=None):
         ad = o.animation_data; act = ad.action if ad and ad.action else None
-        if act is not None and act.name in seen: return
-        if act is not None: seen.add(act.name)
+        if act is not None and act.name in seen: act = None   # shared action already shifted: static values only (keys override them)
+        elif act is not None: seen.add(act.name)
         fcs = [c for c in (act.fcurves if act else []) if c.data_path == 'location']
         if dz:
             fz = next((c for c in fcs if c.array_index == 2), None)

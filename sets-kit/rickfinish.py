@@ -228,3 +228,19 @@ def warm_ground(sc, energy=None, dist=None, color=None, size=None, height=None):
     o.location = (p.x, p.y, float(height if height is not None else E("GROUNDH", "4")))
     o.visible_camera = False; o.visible_glossy = False
     return o
+
+
+def dof(sc, fstop=None, dist=None):
+    """S148 strict blind: Rick night/camp frames keep a heavily blurred near foreground band (lens DOF focused on the cast);
+    ours are sharp to the bottom edge. Focus on the nearest character card (name 'ca*'/'char*') unless DOFD is given."""
+    import bpy
+    cam = sc.camera
+    if cam is None: return None
+    bpy.context.view_layer.update()
+    d = float(dist if dist is not None else E("DOFD", "0"))
+    if d <= 0:
+        cs = [o for o in sc.objects if o.type == "MESH" and o.name.lower().startswith(("ca", "char"))]
+        if not cs: return None
+        d = min((o.matrix_world.translation - cam.matrix_world.translation).length for o in cs)
+    cam.data.dof.use_dof = True; cam.data.dof.focus_distance = d; cam.data.dof.aperture_fstop = float(fstop if fstop is not None else E("DOFF", "2.8"))
+    return d

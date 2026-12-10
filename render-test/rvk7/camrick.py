@@ -1,0 +1,166 @@
+# camrick (thread "Copy Rick's camera movement", Dec 10 2026): reshape every shot camera toward Rick's MEASURED camera grammar
+# (research/rick-style-spec/new-analysis-14-gap-audit/camera/CAM2_TWO_MEASURER.md; two measurers, 24 Rick videos vs pilot v2/v4):
+#  1 CHAIN   one long move per shot -> a chain of ~0.5-1 s eased moves with a short true HOLD (~14 f) in about 1 gap in 3
+#            (Rick: moves p10/50/90 8/17-20/41-46 f, holds p50 14-16 f, camera moving 87-90 % of frames, enters moving ~90 %).
+#  2 EASE    shapes rotate snap / in-out / build (Rick ~1/3 each, ours build-heavy and too linear: full-speed share .50 vs .35).
+#  3 ROTATE  lateral camera travel damped (LAT, default 0.5): Rick's lateral moves are mostly aim rotations (far = near motion
+#            79-81 %, ours 60-69 %), and ours pan 28-47 % of moving frames vs Rick 16-21 %.
+#  4 TILT    one eased tilt per shot (TILT_H of the frame height, Rick tilt p50 .04 / p75 .11 H): Rick tilts 13-18 %, ours 2-5 %.
+#  5 PULL    shots with 2+ heads whose base move is a dolly-in become a PULL that reveals the group (Rick pulls 15-17 %, ours 6-10 %).
+# Guards: every cast head that is in frame before stays in frame (5 % margin) and in clear view on sampled frames; on failure the
+# shot falls back step by step (no pull -> no tilt -> no lateral damp -> chain only -> untouched). camkick windows are kept as they are.
+# Keys are written per frame (LINEAR) on cam_<S> and tgt_<S> location; nothing else is touched. Run AFTER camkick + seatlegs,
+# BEFORE listenpass/eyeline. Env: CAMRICK=0 off, SHOTS="S04,S06" (default every shot with a cam_ and heads), LAT, TILT_H, PULL=0/1,
+# KICKS (same string as camkick, to protect its windows). Prints a CAMRICK line per shot.
+#   blender -b X.blend -P camrick.py -- OUT.blend
+import bpy, sys, os, math, json
+from bpy_extras.object_utils import world_to_camera_view as w2c
+from mathutils import Vector
+OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
+LAT = float(os.environ.get('LAT', '0.5')); TLAT = float(os.environ.get('TLAT', '0.6')); TILT_H = float(os.environ.get('TILT_H', '0.08')); DOPULL = os.environ.get('PULL', '1') != '0'
+KICKS = os.environ.get('KICKS', 'S07:452,S08:517,S11:746,S12:814')
+MOVES = [18, 24, 14, 30, 20, 16, 26, 12, 22]           # Rick move lengths (p10 8, p50 17-20, p90 41-46)
+SHAPES = ['snap', 'inout', 'build']
+HOLD = 14
+
+def ease(u, shape):
+    u = min(max(u, 0.0), 1.0)
+    if shape == 'snap': return 1 - (1 - u) ** 3            # fast start, long glide (G148: ease-in 1-2 f)
+    if shape == 'build': return u ** 3                     # slow build, hard stop on the landing
+    return u * u * (3 - 2 * u)
+
+def plan(n, seed):
+    """frames 0..n-1 -> list of (kind, start, end, shape). Moves fill ~89 % of the shot; holds 14 f between moves."""
+    segs = []; f = 0; i = seed; nh = int(round(0.11 * n / HOLD)); gaps = []
+    lens = []
+    while sum(lens) < n: lens.append(MOVES[i % len(MOVES)]); i += 1
+    room = n - nh * HOLD
+    if room < 16: nh = 0; room = n
+    # rescale move lengths to fill the room exactly
+    k = room / sum(lens); lens = [max(8, round(l * k)) for l in lens]
+    while sum(lens) > room and len(lens) > 1: lens[-1] -= 1; lens = [l for l in lens if l > 0]
+    lens[-1] += room - sum(lens)
+    holds_after = set(range(1, len(lens) - 1, max(1, (len(lens) - 1) // max(nh, 1)))) if nh else set()
+    holds_after = set(sorted(holds_after)[:nh])
+    for j, L in enumerate(lens):
+        segs.append(('move', f, f + L, SHAPES[(seed + j) % 3])); f += L
+        if j in holds_after and f + HOLD < n: segs.append(('hold', f, f + HOLD, None)); f += HOLD
+    if f < n: segs[-1] = (segs[-1][0], segs[-1][1], n, segs[-1][3])
+    return segs
+
+def timemap(n, segs):
+    """new frame index -> source path time in [0, n-1]: moves advance the path, holds freeze it."""
+    mv = [s for s in segs if s[0] == 'move']; tot = sum(e - s for _, s, e, _ in mv); g = [0.0] * n; p = 0.0
+    for kind, s, e, shp in segs:
+        if kind == 'hold':
+            for f in range(s, min(e, n)): g[f] = p
+            continue
+        d = (n - 1) * (e - s) / tot
+        for f in range(s, min(e, n)): g[f] = p + d * ease((f - s + 1) / (e - s), shp)
+        p += d
+    g[-1] = n - 1
+    return g
+
+def lerp(arr, t):
+    i = int(math.floor(t)); j = min(i + 1, len(arr) - 1); w = t - i
+    return arr[i].lerp(arr[j], w)
+
+def clear(tp, cp):
+    d = cp - tp; dg = bpy.context.evaluated_depsgraph_get(); p = tp + d.normalized() * 0.3
+    while True:
+        hit, loc, nor, idx, ob, mtx = sc.ray_cast(dg, p, d.normalized(), distance=max((cp - p).length, 0.0))
+        if not hit: return True
+        if ob is None or ob.hide_render or any(k in ob.name for k in ('_d_', '_body', '_btop', '_hand', 'tgt_', 'fx_', 'SHW', '_hp')):
+            p = loc + d.normalized() * 0.02
+            if (cp - p).dot(d) <= 0: return True
+            continue
+        return False
+
+def inview(cam, p, m=0.05):
+    c = w2c(sc, cam, p); return c.z > 0 and m < c.x < 1 - m and m < c.y < 1 - m
+
+shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
+want = os.environ.get('SHOTS')
+kick = {}
+for spec in KICKS.split(','):
+    p = spec.split(':')
+    if len(p) >= 2: kick[p[0]] = int(p[1])
+report = []
+npush = 0
+if os.environ.get('CAMRICK', '1') != '0':
+    for si, (S, (a, b)) in enumerate(sorted(shots.items(), key=lambda x: x[1][0])):
+        cam = O.get('cam_' + S); tgt = O.get('tgt_' + S)
+        if not cam or not tgt or (want and S not in want.split(',')): continue
+        heads = [O[o.name + '_hp'] for o in O if o.name.startswith(S + '_') and o.name.count('_') == 1 and (o.name + '_hp') in O]
+        if not heads: continue
+        # protect a camkick window: reshape only the part BEFORE the kick starts (kick start = land - 12 f, then 4 f margin)
+        b2 = b
+        if S in kick: b2 = max(a, kick[S] - 16)
+        n = b2 - a + 1
+        if n < 24: print('CAMRICK', S, 'skip short', n); continue
+        C, T, H, was = [], [], [], []
+        for f in range(a, b2 + 1):
+            sc.frame_set(f); C.append(cam.matrix_world.translation.copy()); T.append(tgt.matrix_world.translation.copy())
+            hp = [h.matrix_world.translation.copy() for h in heads]; H.append(hp); was.append([inview(cam, p) for p in hp])
+        vfov = 2 * math.atan(cam.data.sensor_width / 2 / cam.data.lens)   # portrait AUTO fits the HEIGHT
+        d0 = (T[0] - C[0]); dist = [(t - c).length for c, t in zip(C, T)]
+        pullable = DOPULL and dist[-1] < 0.92 * dist[0] and sum(was[-1]) >= 1 and npush % 2 == 1   # every 2nd dolly-in shot (Rick pull:push ~ 1:2.5)
+        if dist[-1] < 0.92 * dist[0]: npush += 1
+        segs = plan(n, si)
+        def build(lat, tilt, pull, chain=1.0):
+            g0 = timemap(n, segs); g = [f + chain * (g0[f] - f) for f in range(n)]
+            NC, NT = [], []
+            for f in range(n):
+                t = g[f]; c = lerp(C, t); tg = lerp(T, t)
+                if lat < 1:   # damp lateral (horizontal, across the view) camera travel: keep along-view + height
+                    ax = (T[0] - C[0]); ax.z = 0; ax = ax.normalized() if ax.length > 1e-6 else Vector((0, 1, 0))
+                    dv = c - C[0]; along = ax * dv.dot(ax); side = dv - along; side.z = 0; up = Vector((0, 0, dv.z))
+                    c = C[0] + along + up + side * lat
+                    tv = tg - T[0]; ta = ax * tv.dot(ax); ts = tv - ta; ts.z = 0; tg = T[0] + ta + Vector((0, 0, tv.z)) + ts * TLAT
+                if pull:      # reverse the dolly distance: start close, end on the base opening distance (the wide)
+                    v = (c - tg)
+                    if v.length > 1e-6: c = tg + v.normalized() * (dist[-1] + (dist[0] - dist[-1]) * ease(f / (n - 1), 'snap'))
+                if tilt:      # eased tilt-in over the first move: aim starts tilt rad above/below, lands on the framing
+                    s0, e0 = segs[0][1], segs[0][2]
+                    if f < e0:
+                        u = ease((f - s0) / max(1, e0 - s0), 'inout'); dd = (tg - c).length
+                        tg = tg + Vector((0, 0, math.tan(tilt * (1 - u)) * dd))
+                NC.append(c); NT.append(tg)
+            return NC, NT
+        def check(NC, NT, pull):
+            bad = set()
+            sc.frame_set(a)
+            for f in range(0, n, 3):
+                cam.location = NC[f]; tgt.location = NT[f]; bpy.context.view_layer.update()
+                early = pull and f < n * 0.6
+                if early and any(was[f]) and not any(inview(cam, p) for k, p in enumerate(H[f]) if was[f][k]): bad.add(('frame', f, -1))
+                for k, p in enumerate(H[f]):
+                    if was[f][k] and not early and not inview(cam, p): bad.add(('frame', f, k))
+                    if f % 12 == 0 and was[f][k] and not clear(p, NC[f]): bad.add(('block', f, k))
+            return bad
+        base = check(C, T, False); print('CAMRICK_BASE', S, 'bad', len(base))
+        tilt0 = TILT_H * vfov * (1 if si % 2 == 0 else -1)
+        tries = [('chain+lat+tilt+pull', LAT, tilt0, True, 1.0), ('chain+tilt+pull', 1.0, tilt0, True, 1.0), ('halfchain+tilt+pull', 1.0, tilt0, True, 0.5),
+                 ('tilt+pull', 1.0, tilt0, True, 0.0), ('pull', 1.0, 0, True, 0.0), ('chain+lat+tilt', LAT, tilt0, False, 1.0), ('chain+tilt', 1.0, tilt0, False, 1.0),
+                 ('chain+tilt/2', 1.0, tilt0 / 2, False, 1.0), ('halfchain+lat+tilt', LAT, tilt0, False, 0.5), ('halfchain+tilt', 1.0, tilt0, False, 0.5),
+                 ('tilt', 1.0, tilt0, False, 0.0), ('tilt/2', 1.0, tilt0 / 2, False, 0.0), ('chain', 1.0, 0, False, 1.0), ('halfchain', 1.0, 0, False, 0.5)]
+        done = None
+        for name, lat, tilt, pull, ch in tries:
+            if pull and not pullable: continue
+            NC, NT = build(lat, tilt, pull, ch)
+            nb = check(NC, NT, pull) - base; print('CAMRICK_TRY', S, name, 'new faults', sorted(nb)[:4])
+            if not nb: done = (name, NC, NT); break
+        if not done: print('CAMRICK', S, 'unchanged (guards)'); continue
+        name, NC, NT = done
+        for ob, arr in ((cam, NC), (tgt, NT)):
+            for f in range(n):
+                ob.location = arr[f]; ob.keyframe_insert('location', frame=a + f)
+            for fc in ob.animation_data.action.fcurves:
+                if fc.data_path == 'location':
+                    for kp in fc.keyframe_points:
+                        if a <= kp.co.x <= b2: kp.interpolation = 'LINEAR'
+        holds = [(a + s, a + e) for k, s, e, _ in segs if k == 'hold']
+        print('CAMRICK', S, a, b2, 'mode', name, 'moves', sum(1 for s in segs if s[0] == 'move'), 'holds', holds, 'shapes', ''.join((s[3] or 'h')[0] for s in segs))
+        report.append(dict(shot=S, a=a, b=b2, mode=name, segs=[(k, a + s, a + e, shp) for k, s, e, shp in segs]))
+sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=OUT)
+json.dump(report, open(OUT + '.camrick.json', 'w'), indent=0); print('CAMRICK_OK', OUT)

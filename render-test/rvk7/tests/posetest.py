@@ -1,6 +1,9 @@
 # pre-posed deep pose test on the pilot rig (S11 grandma, frame 740): swap the legs card, lean, drop, head counter-tilt, hands, close camera
 #   blender -b rvk7f_day.blend -P posetest.py -- LEGS.png LEAN DROP HEADK HANDS(x,z;x,z) CAM(dx,dy,dz,lookz,lens) OUT.blend
 import bpy, sys, math
+#   HUNCH (Rick #25 sneak, #03 shout, G159 tool work; ~65 %, judgement): python3 mkpose.py blegs.png g_hunchM.png hunch -20 (DROP 0.057)
+#     then posetest.py -- g_hunchM.png -20 0.057 0.5 "0.12,0.58;0.26,0.62" "0.05,-2.0,0.65,0.55,35"  (hands in front at the belly, toward the lean).
+#     The card lean SIGN here matched the rig lean (check the knees bend UNDER the torso lean on a still; flip the sign if they bow the other way).
 from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]
 legs, lean, drop, headk = a[0], float(a[1]), float(a[2]), float(a[3])

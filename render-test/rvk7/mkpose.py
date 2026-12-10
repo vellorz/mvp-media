@@ -1,11 +1,11 @@
 # mkpose (motion thread, Dec 10): PRE-POSED deep poses (Rick G134: deep kneel/crouch are held from the cut, never animated in) as a
 # LEGS card for the rig's <ch>_body_blegs mesh (the torso card btop rotates with <ch>_lean about the hip pivot; legs stay put, which
 # opened a gap at the hip past ~40 deg). This card draws the legs FROM the rotated hip points, so torso and legs stay joined.
-#   python3 mkpose.py BLEGS.png OUT.png kneel|crouch [LEAN_DEG]      -> prints DROP_M (root z drop) and LEAN (deg, + = screen right)
+#   python3 mkpose.py BLEGS.png OUT.png kneel|crouch|hunch [LEAN_DEG]      -> prints DROP_M (root z drop) and LEAN (deg, + = screen right)
 # Card space: 800x1050 px over 0.8 x 1.13 m (rig card), pivot = lean origin 0.62 m above the root.
 import sys, math, numpy as np
 from PIL import Image, ImageDraw
-src, dst, mode = sys.argv[1:4]; LEAN = float(sys.argv[4]) if len(sys.argv) > 4 else (0.0 if mode == 'kneel' else 55.0)
+src, dst, mode = sys.argv[1:4]; LEAN = float(sys.argv[4]) if len(sys.argv) > 4 else (0.0 if mode == 'kneel' else 20.0 if mode == 'hunch' else 55.0)
 im = Image.open(src).convert('RGBA'); a = np.array(im); al = a[:, :, 3] > 40; H, W = al.shape
 MPP = 1.13 / H; PIV_Z = 0.62
 def runs(r):
@@ -30,6 +30,15 @@ if mode == 'kneel':      # Rick #10: thighs toward the lens (near-vertical, shor
     for i, h in enumerate(hips):
         s = -1 if i == 0 else 1; k = (h[0] + s * 0.05 * L, fl); f = (k[0] + s * 0.15 * L, fl - 0.02 * L)
         d.line([(h[0], h[1] - 4), k, f], fill=col, width=lw, joint='curve'); d.ellipse([k[0] - lw * .7, k[1] - lw * .7, k[0] + lw * .7, k[1] + lw * .7], fill=col)
+elif mode == 'hunch':    # Rick #25 sneak / #03 shout / G159 tool work: torso ~20 deg over, knees softly bent forward, feet planted
+    drop = 0.08 * L * MPP; fl = bot - 0.08 * L
+    dirx = 1 if LEAN > 0 else -1
+    for i, h in enumerate(hips):
+        hp = rot(h); s = -1 if i == 0 else 1
+        f = (h[0] + s * 0.03 * L, fl)                                                  # feet stay under the original hips
+        k = ((hp[0] + f[0]) / 2 + dirx * 0.13 * L, (hp[1] + f[1]) / 2)                 # knee pushed forward, mid-height
+        d.line([hp, k, f], fill=col, width=lw, joint='curve'); d.ellipse([k[0] - lw * .55, k[1] - lw * .55, k[0] + lw * .55, k[1] + lw * .55], fill=col)
+        d.ellipse([f[0] - lw * 1.6, f[1] - lw * 0.6, f[0] + lw * 1.6 + dirx * lw, f[1] + lw * 0.6], fill=col)
 else:                    # Rick #13 crouch: torso pitched over; thighs run forward from the hip, knees up, shins back down to the feet
     drop = 0.38 * L * MPP; fl = bot - 0.0                   # the card is drawn so that the feet stay on the floor after the drop
     fl = bot - 0.38 * L

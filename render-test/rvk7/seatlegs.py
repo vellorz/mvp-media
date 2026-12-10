@@ -13,7 +13,7 @@ import bpy, sys, os, numpy as np
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = lambda k, d: float(os.environ.get(k, d))
-HIPX = E('HIPX', .04); HIPUP = E('HIPUP', .03); THIGH = E('THIGH', .18); FOOT = E('FOOT', .07); LEGR = E('LEGR', .011)
+HIPX = E('HIPX', .035); HIPUP = E('HIPUP', .03); THIGH = E('THIGH', .18); FOOT = E('FOOT', .07); LEGR = E('LEGR', .009)
 def hem_row(px, w_, h_):
     a = px.reshape(h_, w_, 4)[::-1, :, 3] > 0.16; w = a.sum(1); top = int(np.argmax(w > 0)); mx = w.max()
     return next(r for r in range(top + int(0.2 * (h_ - top)), h_) if w[r] < 0.4 * mx)
@@ -145,8 +145,8 @@ if os.environ.get('SEATLEGS', '1') != '0':
         lf = (Matrix.Rotation(math.radians(yaw), 3, 'Z') @ fwd).normalized(); ls = Vector((0, 0, 1)).cross(lf).normalized()
         for s in (-1, 1):
             hip = Vector((ctr.x, ctr.y, hz + HIPUP)) + side * (s * HIPX) + fwd * 0.004
-            knee = hip + lf * (THIGH + E('SETBACK', .16)) + ls * (s * E('KNEEX', -.03)); knee.z = hz - E('KNEEDROP', .05)   # knees together over the seat edge (Rick #02)
-            foot = knee + lf * 0.03 - ls * (s * E('FEETIN', -.06)); foot.z = FLOOR + LEGR   # knees together, feet apart (Rick #02 inverted V)
+            knee = hip + lf * (THIGH + E('SETBACK', .16)) + ls * (s * E('KNEEX', .05)); knee.z = hz - E('KNEEDROP', .10)   # front camera: thighs read as short diagonals down-out to a bent knee
+            foot = knee + lf * 0.03 - ls * (s * E('FEETIN', 0.0)); foot.z = FLOOR + LEGR   # shins hang straight down (no tripod)
             toe = foot + lf * FOOT + ls * (s * 0.01)
             cu = bpy.data.curves.new(f'{ch}_seatleg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True
             # noodle leg (guide l.1426: curved limbs, no fixed knee): bezier, AUTO handles at hip/knee, VECTOR at the heel/toe
@@ -182,11 +182,16 @@ if os.environ.get('SEATLEGS', '1') != '0':
                     sc.frame_set(f)
                     bb_ = [b.matrix_world @ Vector(c) for c in b.bound_box]; z0b = min(v.z for v in bb_); z1b = max(v.z for v in bb_)
                     c_ = sum(bb_, Vector()) / 8; hzf = z1b - (hr / h_) * (z1b - z0b)
-                    lap = Vector((c_.x, c_.y, hzf + E('LAPUP', .05))) + fwd * .05 + side * (float(sd) * E('LAPX', .035))
-                    for nm, t_, dz in (('_h3', 1.0, 0), ('_b3', .35, -.05), ('_b3b', .70, -.03)):
+                    # mittens APART on the lap/knees (Rick #02), arms as short lines down the torso sides (no X across the body)
+                    lap = Vector((c_.x, c_.y, hzf + E('LAPUP', .02))) + fwd * .10 + side * (float(sd) * E('LAPX', .075))
+                    shp = sh0.matrix_world.translation
+                    for nm, t_ in (('_h3', 1.0), ('_b3', .45), ('_b3b', .80)):
                         bo = O.get(ch + nm + sd)
                         if not bo: continue
-                        wp = lap if t_ == 1.0 else sh0.matrix_world.translation.lerp(lap, t_) + Vector((0, 0, dz)) + side * (float(sd) * .04)
+                        if t_ == 1.0: wp = lap
+                        else:   # down the side: keep the shoulder's x, drop toward the lap height, then curl in to the mitten
+                            zz = shp.z + (lap.z - shp.z) * t_; wp = Vector((shp.x, shp.y, zz)) + fwd * (.10 * t_)
+                            if t_ > .7: wp = wp.lerp(lap, .35)
                         bo.location = (bo.parent.matrix_world @ bo.matrix_parent_inverse).inverted() @ wp
                         bo.keyframe_insert('location', frame=f)
         print('SEATLEGS', ch, 'sit frame', f_sit, 'hem row', hr, 'hip z %.3f floor %.3f' % (hz, FLOOR))

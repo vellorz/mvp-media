@@ -43,6 +43,7 @@ find /c "RVK7FACES_OK" %LOG% >> %LOG%
 del %W%\rvk7f_day.blend %W%\rvk7f_interior.blend %W%\rvk7f_night.blend %W%\rvk7f_night_sit.blend
 :render
 if not exist %W%\sets_done.txt (
+"%B%" -b %W%\rvk7g_night.blend -P %S%\s12fix.py -- %W%\rvk7g_night.blend >> %LOG% 2>&1
 "%B%" -b %W%\rvk7g_interior.blend -P %S%\leverfix.py -- %W%\rvk7g_interior.blend >> %LOG% 2>&1
 "%B%" -b %W%\rvk7g_day.blend -P %S%\insertfix.py -- %W%\rvk7g_day.blend >> %LOG% 2>&1
 "%B%" -b %W%\rvk7g_interior.blend -P %S%\insertfix.py -- %W%\rvk7g_interior.blend >> %LOG% 2>&1

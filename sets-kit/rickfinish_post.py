@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 kv = dict(a.split("=", 1) for a in args if "=" in a)
 MODES = {   # S105 tuning on presets vs Rick #21/#23/#25
-    "day": dict(EXPOADJ="-0.2", PSKY="1", PSKYCOV="0.5", PSKYSTR="1.0,1.3", PSKYSC="1.3", PSKYL="1.0,.97,.93", PSKYB=".55,.60,.72", FINVIG="0.15", GLOWMIX="-0.6", GLOWSIZE="7"),
+    "day": dict(EXPOADJ="-0.2", PSKY="1", PSKYCOV="0.5", PSKYSTR="1.0,1.3", PSKYSC="1.3", PSKYL="1.0,.97,.93", PSKYB=".55,.60,.72", FINVIG="0.15", GLOWMIX="-0.3", GLOWTH="0.7", FINGAIN="1.08,1.0,.90", GLOWSIZE="7"),   # S154/S155 day bloom + warm gain (blind day street 1/3 -> 2/3)
     "night": dict(EXPOADJ="-0.7", PSKY="1", PSKYCOV="0.55", PSKYL=".30,.34,.46", PSKYB=".07,.09,.16", FINVIG="0.4", FINLIFT=".96,.98,1.06", FINGAIN="1.07,1.0,.92", GLOWMIX="0.0", GLOWSIZE="9", GLOWTH="0.5"),
     "interior": dict(EXPOADJ="-0.2", GRIME="0.45", PSKY="0", FLOORFILL="0", FINVIG="0.42", FINLIFT="1.0,1.0,.98", FINGAIN="1.05,1.0,.93", GLOWMIX="-0.85", GLOWSIZE="8", GLOWTH="0.7"),  # S128 blind r11: less orange, darker edges
 }

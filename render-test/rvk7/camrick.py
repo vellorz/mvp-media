@@ -147,6 +147,9 @@ if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('PLAN', '1') != '0':
     for c in cand:
         if npl >= want_pull: break
         if c['S'] not in ROLE and c['dolly_in']: ROLE[c['S']] = ('pull', None); npl += 1
+    for c in cand:                                          # v11: Rick pulls ~15 % of moving frames (ours 8-9 % on the v6/v7 renders); fill the
+        if npl >= want_pull: break                          # pull budget from any free shot (ray-pull starts close on the lead head, lands on the base path)
+        if c['S'] not in ROLE and c['S'] != cand[0]['S']: ROLE[c['S']] = ('pull', None); npl += 1
     if cand and os.environ.get('CRASH', '1') != '0':   # Rick snap/crash push entering a new place (#03 f796 +110 %, push p90 +100-140 %)
         c0 = cand[0]['S']
         if ROLE.get(c0, ('',))[0] not in ('pull', 'ray', 'pan'): ROLE[c0] = ('crash', ROLE.get(c0, (None, None))[1] if ROLE.get(c0, ('',))[0] == 'tiltfollow' else None)

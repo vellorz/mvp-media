@@ -445,8 +445,8 @@ def car_paint(name, rgb):
     m = bpy.data.materials.get(name)
     if m: return m
     m = bpy.data.materials.new(name); m.use_nodes = True; p = m.node_tree.nodes["Principled BSDF"]
-    p.inputs["Base Color"].default_value = (*rgb, 1); p.inputs["Roughness"].default_value = 0.32; p.inputs["Metallic"].default_value = 0.15
-    for k, v in (("Coat Weight", 1.0), ("Coat Roughness", 0.06)):
+    p.inputs["Base Color"].default_value = (*rgb, 1); p.inputs["Roughness"].default_value = float(os.environ.get("CARROUGH", "0.32")); p.inputs["Metallic"].default_value = 0.15
+    for k, v in (("Coat Weight", float(os.environ.get("CARCOAT", "1.0"))), ("Coat Roughness", float(os.environ.get("CARCOATR", "0.06")))):   # S189 CARCOAT/CARCOATR: tame the hood sun glint
         try: p.inputs[k].default_value = v
         except KeyError: pass
     return m
@@ -678,7 +678,7 @@ def stylised_car2(loc, kind="sedan", color=(0.42, 0.004, 0.025), rz=0.0, lights_
     if os.environ.get("CARDETAIL", "0") == "1":   # S68: Rick game-car detail: LED strip lamps in dark housings, slatted grille, lower intake, door seams, sills, black window trim
         dk = bpy.data.materials.get("rk_cardark") or flat_mat("rk_cardark", (0.012, 0.012, 0.014), 0.25, 0.3)
         chrome = bpy.data.materials.get("rk_chrome") or flat_mat("rk_chrome", (0.8, 0.8, 0.82), 0.12, 1.0)
-        led = lamp("rk_led", (1.0, 0.98, 0.95), 25 if lights_on else 6.0); ledr = lamp("rk_ledr", (0.9, 0.02, 0.03), 12 if lights_on else 3.0)
+        led = lamp("rk_led", (1.0, 0.98, 0.95), 25 if lights_on else float(os.environ.get("CARLED", "6.0"))); ledr = lamp("rk_ledr", (0.9, 0.02, 0.03), 12 if lights_on else float(os.environ.get("CARLED", "6.0")) * 0.5)   # S189 CARLED: day DRL glare
         def bx(nm, loc_, sc_, mat, bev=0.01):
             bpy.ops.mesh.primitive_cube_add(size=1, location=loc_); o = bpy.context.object; o.name = nm; o.scale = sc_
             if bev: bb_ = o.modifiers.new("bv", "BEVEL"); bb_.width = bev; bb_.segments = 2

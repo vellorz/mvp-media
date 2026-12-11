@@ -36,6 +36,24 @@ def hold(o, path, idx, fa, fb, v):   # CONSTANT v on fa..fb, original curve valu
         for k in [k for k in fc.keyframe_points if fa - .5 <= k.co[0] <= fb + .5][::-1]: fc.keyframe_points.remove(k)
     key(o, path, idx, fa - 1, before); key(o, path, idx, fa, v); key(o, path, idx, fb + 1, after)
 
+def lean_screen_sign(ch, f):
+    """+1 if a positive _lean rot y moves the head to SCREEN RIGHT for this character at frame f (roots track the camera, so the
+    sign differs per character/shot); measured, not assumed."""
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    ln = O.get(ch + '_lean'); hp = O.get(ch + '_hp'); cam = O.get('cam_' + ch.split('_')[0])
+    if not (ln and hp and cam): return 1
+    sc.frame_set(f); x0 = w2c(sc, cam, hp.matrix_world.translation).x
+    old = ln.rotation_euler.y; muted = []
+    ad = ln.animation_data
+    if ad and ad.action:
+        for fc in ad.action.fcurves:
+            if fc.data_path == 'rotation_euler' and fc.array_index == 1 and not fc.mute: fc.mute = True; muted.append(fc)
+    ln.rotation_euler.y = old + 0.2; bpy.context.view_layer.update(); x1 = w2c(sc, cam, hp.matrix_world.translation).x
+    ln.rotation_euler.y = old
+    for fc in muted: fc.mute = False
+    sc.frame_set(f)
+    return 1 if x1 >= x0 else -1
+
 def card_png(ob):
     im = next((n.image for s in ob.material_slots for n in s.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
     p = os.path.join(TMP, re.sub(r'\W', '_', ob.name) + '.png'); im2 = im.copy(); im2.filepath_raw = p; im2.file_format = 'PNG'; im2.save()
@@ -44,6 +62,7 @@ def card_png(ob):
 def apply(ch, kind, fa, fb, lean):
     legs = O.get(ch + '_body_blegs')
     if not legs or kind not in DEF: print('POSEPASS skip', ch, kind, '(no legs card or unknown kind)'); return
+    lean = lean * lean_screen_sign(ch, fa)   # Dec 11: + = screen right MEASURED per character (roots track the camera; a fixed sign tipped the run backwards)
     src = card_png(legs); dst = os.path.join(TMP, ch + '_' + kind + '.png')
     cl = -lean if kind == 'crouch' else lean
     out = subprocess.run([os.environ.get('PY', 'python3'), os.path.join(HERE, 'mkpose.py'), src, dst, kind, str(cl)],

@@ -5,6 +5,9 @@
 #   push    #12 f217-222 B (door): arm draws back 2 f, then extends STRAIGHT to the target in 2 f and holds on it (door swings after).
 #   pull    #10 f218-250 C (bell string): arm straight to the thing, the HAND JERKS back toward the body every ~8 f (2 f out of 8), the
 #           body stays rigid; #12 f1620 Boss: one snap pull, the arm swings out with the door. JERK m (.07), EVERY f (8).
+#   run     library legs/run (MEASURED, #startle_dash): stride drawings every 4 f with the torso leaned 25-30 deg INTO the travel
+#           direction; #14 f1119-1167 inventor runs toward the lens (no leg read). Here: lean keyed into the screen travel direction
+#           over the span (eased in/out 3 f); the stride drawings come from walkcad (foot-locked) at the walker's speed. RUNLEAN deg (26).
 #   stumble #12 f179-197 C (pulled/shoved): torso tilts 30-35 deg toward DIR over ~6 f, head jerks with it, one leg kicked back
 #           (stride drawing), recovers upright in ~3 f at the end.
 # Requests: ACTS="CH:kind:F1-F2[:arg]" comma-separated, or scene['acts'] (same string). arg: point -> 'up' | object name; push -> object
@@ -62,6 +65,24 @@ def arm_line(ch, sd, a, b, target_fn, ramp=0):
     sc.frame_set(b + 1)
     return True
 
+def lean_screen_sign(ch, f):
+    """+1 if a positive _lean rot y moves the head to SCREEN RIGHT for this character at frame f (roots track the camera, so the
+    sign differs per character/shot); measured, not assumed."""
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    ln = O.get(ch + '_lean'); hp = O.get(ch + '_hp'); cam = O.get('cam_' + ch.split('_')[0])
+    if not (ln and hp and cam): return 1
+    sc.frame_set(f); x0 = w2c(sc, cam, hp.matrix_world.translation).x
+    old = ln.rotation_euler.y; muted = []
+    ad = ln.animation_data
+    if ad and ad.action:
+        for fc in ad.action.fcurves:
+            if fc.data_path == 'rotation_euler' and fc.array_index == 1 and not fc.mute: fc.mute = True; muted.append(fc)
+    ln.rotation_euler.y = old + 0.2; bpy.context.view_layer.update(); x1 = w2c(sc, cam, hp.matrix_world.translation).x
+    ln.rotation_euler.y = old
+    for fc in muted: fc.mute = False
+    sc.frame_set(f)
+    return 1 if x1 >= x0 else -1
+
 def nearest_side(ch, tp):
     best = None
     for sd in ('-1', '1'):
@@ -107,8 +128,21 @@ def act(ch, kind, a, b, arg):
             ph = (f - a) % EV
             return d, 1 - (J / .45) * (1.0 if ph in (2, 3) else .5 if ph in (1, 4) else 0.0)   # 2-f jerk back toward the body, eased edges
         ok = arm_line(ch, sd, a, b, aimj, ramp=3)
+    elif kind == 'run':
+        ln = O.get(ch + '_lean'); r = O[ch]
+        if not ln or not cam: print('ACTPASS run: no _lean/camera', ch); return
+        sc.frame_set(a); p0 = r.matrix_world.translation.copy(); sc.frame_set(b); p1 = r.matrix_world.translation.copy()
+        right = cam.matrix_world.to_quaternion() @ Vector((1, 0, 0)); sgn = (1 if (p1 - p0).dot(right) >= 0 else -1) * lean_screen_sign(ch, a)   # head leads INTO the travel
+        if not ln.animation_data: ln.animation_data_create()
+        if not ln.animation_data.action: ln.animation_data.action = bpy.data.actions.new(ln.name + 'Action')
+        fc = ln.animation_data.action.fcurves.find('rotation_euler', index=1) or ln.animation_data.action.fcurves.new('rotation_euler', index=1)
+        base0, base1 = fc.evaluate(a - 1), fc.evaluate(b + 1); th = math.radians(float(os.environ.get('RUNLEAN', 26))) * sgn
+        for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fc.keyframe_points.remove(k)
+        for f, v in ((a - 1, base0), (a + 3, base0 + th), (b - 3, base0 + th), (b + 1, base1)):
+            kp = fc.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
+        fc.update(); ok = True
     elif kind == 'stumble':
-        ln = O.get(ch + '_lean'); sg = (1 if (arg or 'R').upper().startswith('R') else -1) * float(os.environ.get('LEANSIGN', 1))
+        ln = O.get(ch + '_lean'); sg = (1 if (arg or 'R').upper().startswith('R') else -1) * lean_screen_sign(ch, a)
         if not ln: print('ACTPASS stumble: no _lean', ch); return
         if not ln.animation_data: ln.animation_data_create()
         if not ln.animation_data.action: ln.animation_data.action = bpy.data.actions.new(ln.name + 'Action')

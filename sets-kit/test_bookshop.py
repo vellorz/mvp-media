@@ -237,6 +237,14 @@ if E("PRINT", "0") == "1":   # S95 print shop (script S09/S10/S23): press, type 
             if o.name.startswith(("ph_CashRegister", "ph_Lantern_01", "ph_vintage_binocular")): o.hide_render = True; [setattr(c, "hide_render", True) for c in o.children_recursive]
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "17")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_start = 0.05
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
+if E("WALLBAN", "0") == "1":   # S162 tent r25_008: Rick interiors carry big graphic textiles (folding screen with wave motif, banners); own art/banner_wave.png on the left wall
+    bm2_ = bpy.data.materials.new("rk_wallban"); bm2_.use_nodes = True; Nb_, Lb_ = bm2_.node_tree.nodes, bm2_.node_tree.links; pb_ = Nb_["Principled BSDF"]
+    tb_ = Nb_.new("ShaderNodeTexImage"); tb_.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art", "banner_wave.png")); Lb_.new(tb_.outputs["Color"], pb_.inputs["Base Color"])
+    pb_.inputs["Roughness"].default_value = 0.9; pb_.inputs["Sheen Weight"].default_value = 0.5
+    bx_, by_, bz_ = f3("WALLBANL", "-2.96,0.9,1.75"); bpy.ops.mesh.primitive_plane_add(size=1, location=(bx_, by_, bz_)); wb_ = bpy.context.object
+    wb_.rotation_euler = (math.radians(90), 0, math.radians(float(E("WALLBANR", "90")))); wb_.scale = (float(E("WALLBANW", "1.1")), float(E("WALLBANW", "1.1")) * 1.5, 1); wb_.data.materials.append(bm2_)
+    for c_ in list(wb_.users_collection): c_.objects.unlink(wb_)
+    col.objects.link(wb_)
 cam.location = f3("CAMLOC", "-0.3,-1.6,1.35"); cam.rotation_euler = (math.radians(float(E("PITCH", "88"))), 0, math.radians(float(E("YAW", "0"))))
 if E("KEYSPOT", "0") != "0":   # S100 blind reader: one strong warm key pool + dark falloff instead of even fill
     ks = bpy.data.lights.new("keyspot", "SPOT"); ks.energy = float(E("KEYSPOT")); ks.color = f3("KEYC", "1.0,.74,.46"); ks.spot_size = math.radians(float(E("KEYCONE", "55"))); ks.spot_blend = 0.6; ks.shadow_soft_size = 0.25

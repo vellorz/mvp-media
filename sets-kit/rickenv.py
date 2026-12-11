@@ -144,6 +144,7 @@ def grade_rick(scene=None, look="AgX - Base Contrast", exposure=0.0, bloom=True,
         img = _rf.comp_finish(N, L, img)
         if os.environ.get("FGD") == "1": _rf.fg_sliver(sc)
         if float(os.environ.get("GROUNDW", "0")) > 0: _rf.warm_ground(sc)
+        if os.environ.get("FLATMAT", "0") == "1": _rf.flatten_mats(sc)
         if float(os.environ.get("DOFF", "0")) > 0: print("RKDOF focus", _rf.dof(sc))
         if float(os.environ.get("STYLISE", "0")) > 0: print("STYLISED", _rf.stylise_textures(float(os.environ["STYLISE"])))
         if os.environ.get("FIREB"): _rf.fire_barrel(tuple(float(v) for v in os.environ["FIREB"].split(",")))

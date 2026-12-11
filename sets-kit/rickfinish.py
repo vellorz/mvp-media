@@ -244,3 +244,55 @@ def dof(sc, fstop=None, dist=None):
         d = min((o.matrix_world.translation - cam.matrix_world.translation).length for o in cs)
     cam.data.dof.use_dof = True; cam.data.dof.focus_distance = d; cam.data.dof.aperture_fstop = float(fstop if fstop is not None else E("DOFF", "2.8"))
     return d
+
+
+def flatten_mats(sc=None, k=None, skip=None):
+    """S165 blind readers vs tent r25_008: 'photoreal scanned PBR' vs Rick 'flat graphic painted surfaces'. Generalises the
+    painted_planks win: every scanned colour image on set objects is pulled toward its own mean colour (FLATK 0..1; 1 = flat
+    paint), and bump/normal detail is cut by the same factor. Characters, lettering/art images and alpha cut-outs are left alone."""
+    import bpy, re
+    import numpy as np
+    sc = sc or bpy.context.scene
+    k = float(os.environ.get("FLATK", "0.75")) if k is None else k
+    skip = re.compile(skip or os.environ.get("FLATSKIP", r"sign|text|font|art|rug|banner|poster|label|spine|book|face|char|card|ink|leaf|leaves|grass|hdr|sky|moon|cloud|decal|crest"), re.I)
+    mats = set()
+    for o in sc.objects:
+        if o.type != "MESH" or o.name.lower().startswith(("ca", "char")): continue
+        for s in o.material_slots:
+            if s.material and s.material.use_nodes and not skip.search(s.material.name): mats.add(s.material)
+    mean_cache, n_tex = {}, 0
+    for m in mats:
+        N, L = m.node_tree.nodes, m.node_tree.links
+        for t in [n for n in N if n.type == "TEX_IMAGE" and n.image]:
+            im = t.image
+            if skip.search(im.name) or im.colorspace_settings.name.lower().startswith("non"): continue
+            if any(l.from_socket.name == "Alpha" for l in t.outputs["Alpha"].links): continue
+            if im.name not in mean_cache:
+                try:
+                    px = np.array(im.pixels[:], dtype=np.float32)
+                    if px.size == 0: continue
+                    px = px.reshape(-1, 4)[:: max(1, px.size // 4 // 20000)]
+                    c3 = px[:, :3]
+                    if not im.is_float:   # byte images hand back sRGB-encoded values: linearise before averaging
+                        c3 = np.where(c3 <= 0.04045, c3 / 12.92, ((c3 + 0.055) / 1.055) ** 2.4)
+                    mean_cache[im.name] = tuple(c3.mean(0))
+                except Exception:
+                    continue
+            outs = [l for l in t.outputs["Color"].links]
+            if not outs: continue
+            rgb = N.new("ShaderNodeRGB"); rgb.outputs[0].default_value = (*mean_cache[im.name], 1)
+            mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs["Factor"].default_value = k
+            L.new(t.outputs["Color"], mx.inputs["A"]); L.new(rgb.outputs[0], mx.inputs["B"])
+            for l in outs:
+                to = l.to_socket; L.remove(l); L.new(mx.outputs["Result"], to)
+            n_tex += 1
+        fr = float(os.environ.get("FLATR", "0"))
+        for n in N:
+            if fr > 0 and n.type == "BSDF_PRINCIPLED" and not n.inputs["Metallic"].is_linked and n.inputs["Transmission Weight"].default_value < 0.1:   # matte paint: no glossy GI sheen
+                rs = n.inputs["Roughness"]
+                for l in list(rs.links): L.remove(l)
+                rs.default_value = max(rs.default_value, fr); n.inputs["Coat Weight"].default_value = 0.0
+            if n.type == "NORMAL_MAP": n.inputs["Strength"].default_value *= (1 - k)
+            elif n.type == "BUMP": n.inputs["Strength"].default_value *= (1 - k)
+    print("FLATMAT", len(mats), "materials", n_tex, "textures flattened k", k)
+    return n_tex

@@ -248,6 +248,23 @@ if E("PHOTO2", "0") == "1":   # S80 scene kit on our own street: scanned CC0 sur
         if o.type == "MESH":
             for sl in o.material_slots:
                 if sl.material and sl.material.name in swap: sl.material = swap[sl.material.name]
+    _fg = float(E("FACGRIME", "0"))
+    if _fg > 0:   # S178: WALLSWAP replaced the tin_mat walls AFTER TINDIRT, so facades carried no weathering; readers: 'clean uniform pastel facades' vs Rick grit -> rain streaks + dark foot band + soot under eaves on the swapped PBR walls
+        for _mn in [k for k in swap if k.startswith("rk_tin") or k.startswith("rk_rooftin")]:
+            _m = swap[_mn]; _N, _L = _m.node_tree.nodes, _m.node_tree.links; _p = [n for n in _N if n.type == "BSDF_PRINCIPLED"][0]
+            _src = _p.inputs["Base Color"].links[0].from_socket if _p.inputs["Base Color"].is_linked else None
+            _tc = _N.new("ShaderNodeTexCoord"); _ms = _N.new("ShaderNodeMapping"); _ms.inputs["Scale"].default_value = (5.0, 5.0, 0.3); _L.new(_tc.outputs["Object"], _ms.inputs[0])
+            _nz = _N.new("ShaderNodeTexNoise"); _nz.inputs["Scale"].default_value = 3.0; _nz.inputs["Detail"].default_value = 6; _L.new(_ms.outputs[0], _nz.inputs["Vector"])
+            _mr = _N.new("ShaderNodeMapRange"); _mr.inputs["From Min"].default_value = 0.42; _mr.inputs["From Max"].default_value = 0.68; _mr.inputs["To Min"].default_value = 1.0 - _fg; _L.new(_nz.outputs["Fac"], _mr.inputs["Value"])
+            _gm = _N.new("ShaderNodeNewGeometry"); _sz = _N.new("ShaderNodeSeparateXYZ"); _L.new(_gm.outputs["Position"], _sz.inputs[0])
+            _fb = _N.new("ShaderNodeMapRange"); _fb.inputs["From Min"].default_value = 0.1; _fb.inputs["From Max"].default_value = 1.1; _fb.inputs["To Min"].default_value = 1.0 - 0.9 * _fg; _L.new(_sz.outputs["Z"], _fb.inputs["Value"])
+            _mu = _N.new("ShaderNodeMath"); _mu.operation = "MULTIPLY"; _L.new(_mr.outputs[0], _mu.inputs[0]); _L.new(_fb.outputs[0], _mu.inputs[1])
+            _cm = _N.new("ShaderNodeMix"); _cm.data_type = "RGBA"; _cm.blend_type = "MULTIPLY"; _cm.inputs["Factor"].default_value = 1.0
+            if _src is not None: _L.new(_src, _cm.inputs["A"])
+            else: _cm.inputs["A"].default_value = _p.inputs["Base Color"].default_value[:]
+            _gc = _N.new("ShaderNodeCombineColor"); [_L.new(_mu.outputs[0], _gc.inputs[i]) for i in range(3)]
+            _L.new(_gc.outputs[0], _cm.inputs["B"]); _L.new(_cm.outputs["Result"], _p.inputs["Base Color"])
+        print("FACGRIME", _fg, "on", sum(1 for k in swap if k.startswith("rk_tin") or k.startswith("rk_rooftin")), "materials")
     print("SWAPPED", sorted({sl.material.name for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("house") for sl in o.material_slots}))
 if E("PHPROPS", "0") == "1":   # DRESSING R1-R8: real CC0 street props, near edge-cut objects, small clutter by the doors
     import phfetch as P

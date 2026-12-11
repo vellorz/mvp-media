@@ -7,7 +7,10 @@
 import bpy, sys, os, re, json
 from collections import defaultdict
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
-LW = os.environ.get('LWORDS', 'S12:847,868')   # "books" "Christmas" (narrator 690); NOT on "read"/"page": there the listeners are reading (look_down is the action)
+LEADS = dict(x.split(':') for x in os.environ.get('LEADS', 'S04:customs,S06:bookseller,S07:fisherman,S08:bookseller,S09:printer,S11:postman,S12:dad').split(','))   # Dec 11: narration-named speaker (same as pairturn); nearest-camera picked guestW/teen
+# Dec 11 talking pairs: listeners react in every pilot dialogue shot. Words (narrator 690, frame = t*30): S06 stack 335 books 347; S07 (fisherman speaks) book? 401
+# Christmas? 423 homework 452; S08 budge 517; S11 home 710 free 746; S12 books 847 Christmas 868.
+LW = os.environ.get('LWORDS', 'S06:335,347;S07:401,423,452;S08:517;S11:710,746;S12:847,868')   # "books" "Christmas" (narrator 690); NOT on "read"/"page": there the listeners are reading (look_down is the action)
 HOLD = int(os.environ.get('HOLD', 10)); LAG = int(os.environ.get('LAG', 4))
 PREF = ['happy', 'smile', 'open_smile', 'content', 'proud', 'grin', 'surprise', 'look_down', 'smug', 'wink']
 def _key(fc, f, v):   # insert() returns None in 4.2 on some hide_render curves (locked/discrete): fall back to editing/adding the point
@@ -18,13 +21,51 @@ def _key(fc, f, v):   # insert() returns None in 4.2 on some hide_render curves 
             fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
         kp.co = (f, v); kp.handle_left = kp.handle_right = (f, v)
     kp.interpolation = 'CONSTANT'; return kp
+
+GROUPS = [['happy', 'smile', 'open_smile', 'grin', 'content', 'proud', 'beam_open'], ['skeptical', 'side_eye', 'smug', 'hmm_curly', 'deadpan', 'stern', 'annoyed'],
+          ['shock', 'surprise', 'oh', 'startle', 'stunned'], ['laugh', 'laugh_squeeze', 'smug_laugh', 'cry_laugh', 'grin'], ['worried', 'nervous', 'dot_sweat', 'wince']]
+REACT = {k: [x for x in g if x != k] for g in GROUPS for k in g}
+def _tex(o):
+    m = o.material_slots[0].material if o.material_slots else None
+    return m, (next((n for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None) if m else None)
+
+def newface(ch, curk, ang, fcs, a, b, group_only=False):
+    """Copy the current face drawing (+ _SHW twin) with the first PREF face that exists as an approved face2card at the same angle."""
+    src = O.get(ch + '_d_' + curk)
+    if not src: return None
+    m, nd = _tex(src)
+    if not nd: return None
+    p = bpy.path.abspath(nd.image.filepath) if nd.image.filepath else ''
+    stem = os.path.splitext(os.path.basename(p or nd.image.name))[0].split('@')[0]; base = curk.split('@')[0]
+    if not stem.endswith(base): return None
+    pre = stem[:-len(base)]
+    D = next((d for d in (os.environ.get('FACEDIR'), os.path.dirname(p), '/home/user/r31/render-test/rvk3/face2cards') if d and os.path.isdir(d)), '')
+    for k in REACT.get(base, []) + ([] if group_only else PREF):   # same feeling first: a listener's reaction intensifies its planned face (G94), never flips the story
+        if k == base or k == 'look_down': continue
+        f = next((os.path.join(D, pre + k + x + '.png') for x in (('@' + ang,) if ang else ('', '@F')) if os.path.exists(os.path.join(D, pre + k + x + '.png'))), None)
+        if not f: continue
+        im = bpy.data.images.load(f, check_existing=True); im.pack()
+        nk = k + ('@' + ang if ang else '')
+        for tw in ('', '_SHW'):
+            so = O.get(src.name + tw)
+            if not so: continue
+            no = so.copy(); no.name = ch + '_d_' + nk + tw; no.animation_data_clear()
+            for c in so.users_collection: c.objects.link(no)
+            mm, _ = _tex(no); mc = mm.copy(); no.material_slots[0].link = 'OBJECT'; no.material_slots[0].material = mc; _tex(no)[1].image = im
+            no.animation_data_create(); no.animation_data.action = bpy.data.actions.new(no.name + 'Action') if tw == '' else O[ch + '_d_' + nk].animation_data.action
+            if tw == '':
+                fc = no.animation_data.action.fcurves.new('hide_render'); _key(fc, a - 1, 1.0); _key(fc, b + 1, 1.0)
+        fcs[nk] = O[ch + '_d_' + nk].animation_data.action.fcurves.find('hide_render')
+        print('LISTEN new face', ch, nk, os.path.basename(f)); return nk
+    return None
+
 if os.environ.get('LISTEN', '1') != '0':
     shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
     for spec in LW.split(';'):
         S, fr = spec.split(':'); words = [int(x) for x in fr.split(',')]; a, b = shots[S]
         cam = O['cam_' + S]; sc.frame_set((a + b) // 2)
         chars = [o.name for o in O if re.match(S + r'_[^_]+$', o.name) and (o.name + '_hp') in O]
-        lead = min(chars, key=lambda c: (O[c].matrix_world.translation - cam.matrix_world.translation).length)
+        lead = S + '_' + LEADS[S] if S in LEADS and S + '_' + LEADS[S] in chars else min(chars, key=lambda c: (O[c].matrix_world.translation - cam.matrix_world.translation).length)
         for li, ch in enumerate(c for c in chars if c != lead):   # stagger listeners 3 f apart (G95 groups: 2-5 f)
             dr = {}
             for o in O:
@@ -40,7 +81,13 @@ if os.environ.get('LISTEN', '1') != '0':
                 if not cur or any(k.startswith('blink') for k in cur): continue
                 ang = cur[0].split('@')[1] if '@' in cur[0] else None
                 cand = [k for k in fcs if (k.split('@')[1] if '@' in k else None) == ang and k.split('@')[0] in PREF and k not in cur]
-                cand.sort(key=lambda k: PREF.index(k.split('@')[0]))
+                cb = cur[0].split('@')[0]; cand.sort(key=lambda k: (k.split('@')[0] not in REACT.get(cb, []), PREF.index(k.split('@')[0])))
+                if cand and cand[0].split('@')[0] not in REACT.get(cb, []) and os.environ.get('LNEW', '1') != '0':   # only cross-feeling faces in the shot -> try a same-feeling approved card first
+                    nk = newface(ch, cur[0], ang, fcs, a, b, group_only=True)
+                    if nk: cand = [nk] + cand
+                if not cand and os.environ.get('LNEW', '1') != '0':   # Dec 11: no other approved face in the shot -> add one from FACEDIR (face2cards, all approved)
+                    nk = newface(ch, cur[0], ang, fcs, a, b)
+                    if nk: cand = [nk]
                 if not cand: continue
                 new = cand[(words.index(w)) % len(cand)]
                 after = {k: fc.evaluate(E) for k, fc in fcs.items()}

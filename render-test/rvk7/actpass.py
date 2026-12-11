@@ -12,6 +12,8 @@
 #           edge with both hands on it, then lies/stands on top. arg = object; the root ends on its top at the near side + CLIMBIN m.
 #   carry   #22 f377-389 C1: a big object held in FRONT of the torso with both hands (it hides most of the body), walk unchanged.
 #           arg = object (moved with the character each frame; hands on its left/right sides). CARRYZ (.62 m, chest height like Rick #22).
+#   show    #12 f385-391 (show phone): one straight arm snaps the prop up to face height toward the lens in 2 f, held; arg = prop
+#   read    #03 f938-1009: prop held upright toward the lens, top edge just under the eyes, mittens on its sides, 5 f up/down; arg = prop
 #   stumble #12 f179-197 C (pulled/shoved): torso tilts 30-35 deg toward DIR over ~6 f, head jerks with it, one leg kicked back
 #           (stride drawing), recovers upright in ~3 f at the end.
 # Requests: ACTS="CH:kind:F1-F2[:arg]" comma-separated, or scene['acts'] (same string). arg: point -> 'up' | object name; push -> object
@@ -90,7 +92,45 @@ def lean_screen_sign(ch, f):
 def hand_card(ch, sd, a, b, card='hand_open'):
     """Show <ch>_h3<sd>_<card> (+_SHW) instead of the planned hand drawing over a..b (Rick: flat palm on a push, open hand on a point)."""
     on = O.get(ch + '_h3' + sd + '_' + card)
+    if not on and card != 'hand_open':   # Dec 11: faces thread hand_point cards (ygfz4h ba2121c5 bodycards16b): build from the hand_open card + its twin
+        base = O.get(ch + '_h3' + sd + '_hand_open')
+        im0 = next((n.image for s in base.material_slots for n in s.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None) if base else None
+        if im0:
+            fn = im0.name.replace('hand_open', card)
+            d0 = os.path.dirname(bpy.path.abspath(im0.filepath)) if im0.filepath else ''
+            path = next((os.path.join(d, fn) for d in (os.environ.get('BODYDIR'), d0, '/home/user/r31/render-test/rvk3/bodycards16b', '/root/bc16b_pt') if d and os.path.exists(os.path.join(d, fn))), None)
+            if path:
+                im = bpy.data.images.load(path, check_existing=True); im.pack()
+                for tw in ('', '_SHW'):
+                    bo = O.get(base.name + tw)
+                    if not bo: continue
+                    no = bo.copy(); no.name = ch + '_h3' + sd + '_' + card + tw; no.animation_data_clear(); no.hide_render = True
+                    for c in bo.users_collection: c.objects.link(no)
+                    for sl in no.material_slots:
+                        mt = sl.material.copy(); sl.link = 'OBJECT'; sl.material = mt
+                        for n in mt.node_tree.nodes:
+                            if n.type == 'TEX_IMAGE': n.image = im
+                on = O.get(ch + '_h3' + sd + '_' + card)
+            else: print('ACTPASS no', fn, '-> hand_open'); card = 'hand_open'; on = base
     if not on: return
+    if card == 'hand_point' and on.parent and os.environ.get('POINTAIM', '1') != '0':
+        # the finger runs card-DOWN; turn the card about its normal (local Y) so it runs along shoulder->hand, pivoting on the mitten
+        im = next((n.image for s_ in on.material_slots for n in s_.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
+        ap, h = O.get(ch + '_ap' + sd), O.get(ch + '_h3' + sd)
+        if im and ap and h:
+            import numpy as np
+            w_, h_ = im.size; al = np.array(im.pixels[:]).reshape(h_, w_, 4)[::-1, :, 3] > .4   # rows top-down
+            rows = np.nonzero(al.any(1))[0]; cols = np.nonzero(al.any(0))[0]
+            r_top = rows[0] + (cols[-1] - cols[0]) / 2.0                                     # mitten centre row (finger hangs below it)
+            zs = [v.co.z for v in on.data.vertices]; z0, z1 = min(zs), max(zs); pz = z1 - r_top / h_ * (z1 - z0)
+            sc.frame_set(min(a + 3, b)); dw = h.matrix_world.translation - ap.matrix_world.translation
+            dl = on.parent.matrix_world.to_3x3().inverted() @ dw; th = math.atan2(-dl.x, -dl.z)
+            base_loc = on.location.copy(); nl = base_loc + Vector((0, 0, pz)) - Vector((pz * math.sin(th), 0, pz * math.cos(th)))
+            for tw in ('', '_SHW'):
+                oo = O.get(on.name + tw)
+                if not oo: continue
+                oo.rotation_euler.y = th; oo.location = nl
+            print('ACTPASS point card aim %.0f deg' % math.degrees(th))
     others = [o for o in O if o.name.startswith(ch + '_h3' + sd + '_hand') and not o.name.endswith('_SHW') and o != on]
     for o, vis in [(on, True)] + [(x, False) for x in others]:
         for tw in ('', '_SHW'):
@@ -139,13 +179,13 @@ def act(ch, kind, a, b, arg):
         else:
             def fn(f, s0):   # straight up, a touch outward on the arm's own side (Rick #04: vertical line, mitten up)
                 r = O[ch].matrix_world.translation; out = s0 - r; out.z = 0
-                return Vector((0, 0, 1)) + (out.normalized() * float(os.environ.get('OUTW', .22)) if out.length > 1e-4 else Vector())
+                return Vector((0, 0, 1)) + (out.normalized() * float(os.environ.get('OUTW', .06)) if out.length > 1e-4 else Vector())
         hd = O.get(ch + '_head'); sc.frame_set(a)
         rm = 0.0
         if hd and not tgt:   # body thread: Rick's pointing arm ends ABOVE the head (a long one-line arm), not at its crown
             top = max((hd.matrix_world @ Vector(c)).z for c in hd.bound_box); rm = top + float(os.environ.get('ABOVE', .12)) - O[ch + '_ap' + sd].matrix_world.translation.z
         ok = arm_line(ch, sd, a, b, fn, ramp=0, reach_min=rm)
-        hand_card(ch, sd, a, b + 4, os.environ.get('POINTCARD', 'hand_open'))
+        hand_card(ch, sd, a, b + 4, os.environ.get('POINTCARD', 'hand_point'))
     elif kind == 'push':
         tgt = O.get(arg)
         if not tgt: print('ACTPASS push: no target', arg); return
@@ -237,6 +277,59 @@ def act(ch, kind, a, b, arg):
         for sd in ('-1', '1'):
             arm_line(ch, sd, a, b, lambda f, s0, sd=sd: (O[ch].matrix_world.translation + Vector((0, 0, CZ)) +
                      ((cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))) if cam else Vector((1, 0, 0))) * (float(sd) * bbw)) - s0, ramp=2)
+    elif kind == 'show':   # Rick #12 f385-391 'show phone' (snap, 2 f up): one straight arm lifts the prop to face height toward the lens
+        prop = O.get(arg); r = O[ch]
+        if not prop: print('ACTPASS show: no prop', arg); return
+        sc.frame_set(a); right = (cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))) if cam else Vector((1, 0, 0))
+        sd = os.environ.get('SIDE') or '1'
+        ap = O.get(ch + '_ap' + sd); sx = (1 if ap and (ap.matrix_world.translation - r.matrix_world.translation).dot(right) > 0 else -1)
+        SZ = float(os.environ.get('SHOWZ', .95)); SF = float(os.environ.get('SHOWFWD', .30)); SO = float(os.environ.get('SHOWOUT', .22))
+        def spot(f):
+            g = O[ch].matrix_world.translation; toc = ((cam.matrix_world.translation - g) * Vector((1, 1, 0))).normalized() if cam else Vector((0, -1, 0))
+            return g + toc * SF + right * (sx * SO) + Vector((0, 0, SZ))
+        ok = arm_line(ch, sd, a, b, lambda f, s0: spot(f) - s0, ramp=2)
+        hp = O.get(ch + '_h3' + sd)
+        for f in range(a, b + 1):
+            sc.frame_set(f); key_world(prop, f, (hp.matrix_world.translation if hp else spot(f)) + Vector((0, 0, prop.dimensions.z * .45)))
+    elif kind == 'read':   # Rick #03 f938-1009: newspaper held UPRIGHT facing the lens, top edge just under the eyes (eyes read over it),
+        # mittens on its side edges, body still; lowered in a 5 f tween (slides down + tilts ~15 deg). Owner v6 0:21: 'Rick would have them
+        # hold the paper up to their face and read it'. arg = prop (a flat card: local x = width, y = height, +z = printed face).
+        prop = O.get(arg); r = O[ch]; hd = O.get(ch + '_head')
+        if not prop or not hd: print('ACTPASS read: no prop/head', arg); return
+        from mathutils import Matrix, Quaternion
+        ss = lambda u: 0.0 if u <= 0 else 1.0 if u >= 1 else u * u * (3 - 2 * u)
+        RT = int(os.environ.get('READRAMP', 5)); TILT = math.radians(float(os.environ.get('READTILT', 8)))
+        vs = [v.co for v in prop.data.vertices]; ph = (max(v.y for v in vs) - min(v.y for v in vs)) * prop.scale.y
+        pw = (max(v.x for v in vs) - min(v.x for v in vs)) * prop.scale.x
+        sc.frame_set(a - 1); M0 = prop.matrix_world.copy(); sc.frame_set(b + 1); M1 = prop.matrix_world.copy()
+        def held(f):
+            sc.frame_set(f); g = O[ch].matrix_world.translation
+            fcd = next((o for o in O if o.name.startswith(ch + '_d_') and not o.name.endswith('_SHW') and not o.hide_render and o.type == 'MESH'), None)
+            src_ = fcd or hd; hb = [src_.matrix_world @ Vector(c) for c in src_.bound_box]
+            wd = max((v - hb[0]).length for v in hb if abs(v.z - hb[0].z) < 1e-4) if fcd else 0.4
+            E_ = Vector((sum(v.x for v in hb) / 8, sum(v.y for v in hb) / 8, min(v.z for v in hb) + wd * float(os.environ.get('READEYE', .42))))   # eye line on the face card
+            Cc = cam.matrix_world.translation
+            rt = cam.matrix_world.to_quaternion() @ Vector((1, 0, 0)); rt.z = 0; rt.normalize()
+            tc = (cam.matrix_world.translation - g); tc.z = 0; tc.normalize()
+            up = (Vector((0, 0, 1)) * math.cos(TILT) - tc * math.sin(TILT)).normalized(); nz = rt.cross(up).normalized()
+            pp = Vector((E_.x, E_.y, 0)) + tc * float(os.environ.get('READFWD', .16))          # paper plane point, in front of the face
+            k_ = ((pp - Cc) * Vector((1, 1, 0))).length / max(((E_ - Cc) * Vector((1, 1, 0))).length, 1e-6)
+            top = Cc + (E_ - Cc) * k_ - Vector((0, 0, float(os.environ.get('READUNDER', .02))))     # top edge ON the camera ray to the eyes
+            c = Vector((top.x, top.y, top.z - ph / 2 * math.cos(TILT)))
+            R = Matrix((rt, up, nz)).transposed(); return c, R, rt, up, tc
+        def setm(f, loc, q, sc_):
+            prop.matrix_world = Matrix.LocRotScale(loc, q, sc_)
+            prop.keyframe_insert('location', frame=f); prop.keyframe_insert('rotation_euler', frame=f)
+        sc0 = M0.to_scale(); setm(a - 1, M0.translation, M0.to_quaternion(), sc0)   # hold the table pose up to the span (no pre-drift)
+        for f in range(a, b + 1):
+            c, R, rt, up, tc = held(f); q = R.to_quaternion()
+            if f < a + RT: u = ss((f - a + 1) / RT); loc = M0.translation.lerp(c, u); q = M0.to_quaternion().slerp(q, u)
+            elif f > b - RT: u = ss((b - f) / RT); loc = M1.translation.lerp(c, u); q = M1.to_quaternion().slerp(q, u)
+            else: loc = c
+            setm(f, loc, q, sc0)
+        sc.frame_set(b + 1); setm(b + 1, M1.translation, M1.to_quaternion(), sc0)
+        for sd in ('-1', '1'):   # mittens on the side edges, a touch below the middle (Rick #03 f1000)
+            ok = arm_line(ch, sd, a, b, lambda f, s0, sd=sd: (prop.matrix_world @ Vector((float(sd) * (pw / 2 / max(prop.scale.x, 1e-6) + .012), -0.08 / max(prop.scale.y, 1e-6), 0.01))) - s0, ramp=RT)
     elif kind == 'stumble':
         ln = O.get(ch + '_lean'); sg = (1 if (arg or 'R').upper().startswith('R') else -1) * lean_screen_sign(ch, a)
         if not ln: print('ACTPASS stumble: no _lean', ch); return
@@ -263,6 +356,32 @@ def act(ch, kind, a, b, arg):
                     for t, v in ((a + 2, 0.0 if on else 1.0), (b - 2, after if on else before)):
                         kp = hf.keyframe_points.insert(t, v); kp.interpolation = 'CONSTANT'
                     hf.update()
+        elif st and os.environ.get('STRIDECARD', '1') != '0':   # no walk cards in this blend: draw a stride legs card (mkpose 'stride') from the own blegs
+            import subprocess, tempfile, re as _re
+            tmp = tempfile.mkdtemp(prefix='actstride_'); img = next((n.image for sl in st.material_slots for n in sl.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
+            if img:
+                src = os.path.join(tmp, 'blegs.png'); i2 = img.copy(); i2.filepath_raw = src; i2.file_format = 'PNG'; i2.save()
+                dst = os.path.join(tmp, 'stride.png')
+                out = subprocess.run([os.environ.get('PY', 'python3'), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mkpose.py'), src, dst, 'stride',
+                                      str(-float(os.environ.get('TILT', 32)) * (1 if sg > 0 else -1) * int(os.environ.get('CARDMIR', -1)))], capture_output=True, text=True).stdout
+                im = bpy.data.images.load(dst); im.pack()
+                for tw in ('', '_SHW'):
+                    Lg = O.get(ch + '_body_blegs' + tw)
+                    if not Lg: continue
+                    P = Lg.copy(); P.data = Lg.data; P.animation_data_clear(); P.name = ch + '_body_bstride' + tw
+                    for c in Lg.users_collection: c.objects.link(P)
+                    for sl in P.material_slots:
+                        mt = sl.material.copy(); sl.link = 'OBJECT'; sl.material = mt
+                        for n in mt.node_tree.nodes:
+                            if n.type == 'TEX_IMAGE': n.image = im
+                    for o, seq in ((P, ((a - 1, 1.0), (a + 2, 0.0), (b - 2, 1.0))), (Lg, ())):
+                        if not o.animation_data: o.animation_data_create()
+                        if not o.animation_data.action: o.animation_data.action = bpy.data.actions.new(o.name + 'Action')
+                        hf = o.animation_data.action.fcurves.find('hide_render') or o.animation_data.action.fcurves.new('hide_render')
+                        if o is Lg: v0, v1 = hf.evaluate(a + 1), hf.evaluate(b - 2); seq = ((a + 2, 1.0), (b - 2, v1)); hf.keyframe_points.insert(a + 1, v0).interpolation = 'CONSTANT'
+                        for t, v in seq: hf.keyframe_points.insert(t, v).interpolation = 'CONSTANT'
+                        hf.update()
+                    P.hide_render = True
         ok = True
     else:
         print('ACTPASS unknown kind', kind); return

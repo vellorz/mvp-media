@@ -20,15 +20,19 @@ if os.environ.get('PRESSINSERT', '1') != '0':
     for o in [O[x] for x in (pr, pr + '_SHW') if x in O]:            # beside the press, in front of its side post
         o.location.x = 401.22; o.location.y = 1.05
     J = O['G_journal']; J.rotation_mode = 'XYZ'
-    J0 = Vector((400.62, 0.95, 0.918)); J1 = Vector((400.86, 0.80, 0.918)); J2 = Vector((401.02, 0.93, 0.80))
+    J0 = Vector((400.62, 0.95, 0.926)); J1 = Vector((400.86, 0.80, 0.926)); J2 = Vector((401.20, 0.70, 0.88))
+    # Dec 11 (owner v6 0:15): J2 (401.02, 0.93, 0.80) held the upright sheet INSIDE G_pressbed (x<=401.0, y>=0.8, z .79-.91): the black bed
+    # bar crossed the page all through the medium. Now held clear of the bed: past its x end and in front of its front face, toward the lens.
+    # z .918 sat ON the bed ink hull top (.918) -> .926.
     R0 = Euler((0, 0, 0)); R2 = Euler((math.radians(80), 0, math.radians(-8)))
     def jpos(f):
         if f <= PULL0: return J0, R0
         if f <= OUTW: return lerp(J0, J1, (f - PULL0) / (OUTW - PULL0)), R0
         if f <= THEW:   # rise clear of the bed edge first, then swing up to the lens (no pass through the press bed)
-            u = (f - LIFT0) / (THEW - LIFT0); up = J1 + Vector((0.04, -0.06, 0.20))
+            u = (f - LIFT0) / (THEW - LIFT0); up = J1 + Vector((0.04, -0.06, float(os.environ.get('LIFTZ', .07))))   # Dec 11: .20 swept the flat sheet across the printer's face
             if u < 0.4: return lerp(J1, up, u / 0.4), R0
-            v = sm((u - 0.4) / 0.6); return up.lerp(J2, v), Euler((R2.x * v, 0, R2.z * v))
+            v = sm((u - 0.4) / 0.6); mid = Vector((J2.x, up.y, up.z))   # across ABOVE the bed first, then down in front of it
+            p = up.lerp(mid, min(1, v * 2)) if v < 0.5 else mid.lerp(J2, (v - 0.5) * 2); return p, Euler((R2.x * v, 0, R2.z * v))
         return J2 + Vector((0, 0, 0.01 * math.sin((f - THEW) / 9.0))), R2
     clear(J, 'location', F0, F1); clear(J, 'rotation_euler', F0, F1)
     for f in range(F0, F1 + 1):   # from the S10 cut on (keying F0-1 moved the sheet inside S09's last frame: clipgate GRIP S09 581)

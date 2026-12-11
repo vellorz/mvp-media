@@ -48,6 +48,16 @@ elif mode == 'hunch' and __import__('os').environ.get('HUNCHV', '3') == '3':
     f = (k[0] - dirx * E('SHINBACK', 0.04) * L, k[1] + SL)                     # shin hangs down, foot lifted
     d.line([l, k, f], fill=col, width=lw, joint='curve'); d.ellipse([k[0] - lw * .55, k[1] - lw * .55, k[0] + lw * .55, k[1] + lw * .55], fill=col)
     d.ellipse([f[0] - lw * 1.4 + min(0, dirx) * lw, f[1] - lw * 0.55, f[0] + lw * 1.4 + max(0, dirx) * lw, f[1] + lw * 0.55], fill=col)
+elif mode == 'stride':   # stumble/trip (Rick #12 f185-195): wide stride, front leg straight forward, back leg kicked back with a bent knee
+    E = lambda k, v: float(__import__('os').environ.get(k, v))
+    HD = E('SDROP', 0.08); drop = HD * L * MPP; fl = bot - HD * L; dirx = 1 if LEAN > 0 else -1
+    hp2 = sorted([rot(h) for h in hips], key=lambda p: p[0] * dirx)
+    fwd, back = hp2[1], hp2[0]
+    f1 = (fwd[0] + dirx * E('SFWD', 0.34) * L, fl); d.line([fwd, f1], fill=col, width=lw)
+    d.ellipse([f1[0] - lw * 1.6 + min(0, dirx) * lw, f1[1] - lw * .6, f1[0] + lw * 1.6 + max(0, dirx) * lw, f1[1] + lw * .6], fill=col)
+    kb = (back[0] - dirx * 0.16 * L, back[1] + 0.48 * L); f2 = (kb[0] - dirx * 0.20 * L, kb[1] + 0.22 * L)   # foot lifted behind
+    d.line([back, kb, f2], fill=col, width=lw, joint='curve'); d.ellipse([kb[0] - lw * .55, kb[1] - lw * .55, kb[0] + lw * .55, kb[1] + lw * .55], fill=col)
+    d.ellipse([f2[0] - lw * 1.4, f2[1] - lw * .55, f2[0] + lw * 1.4, f2[1] + lw * .55], fill=col)
 elif mode == 'hunch':    # v2 (HUNCHV=2). Rick #25 sneak / #03 shout / G159 tool work: torso ~20 deg over, knees softly bent forward, feet planted
     HD = float(__import__('os').environ.get('HDROP', 0.14))   # Dec 11: Rick #25 sneak knees bend deeper than 0.08 L
     drop = HD * L * MPP; fl = bot - HD * L

@@ -315,6 +315,17 @@ if E("CTRSIGN", "0") == "1":   # S191 readers vs r23_009: Rick's shop has letter
     try: _t.data.font = bpy.data.fonts.load("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf")
     except Exception: pass
     _t.data.extrude = 0.002; _t.rotation_euler = (math.radians(90), 0, 0); _t.data.materials.append(S.flat_mat("rk_ctrsigngold", (0.75, 0.52, 0.16), 0.35, 0.9)); _t.visible_shadow = False
+if E("PAPCRATE", "0") == "1":   # S195 near-foreground lettered prop (S194 recipe): paper crate with PAPPÍR stencil on the empty lower-right floor, turned to the camera
+    _bx, _by = map(float, E("PAPL", "1.65,0.35").split(",")); _rz = math.atan2(1.9 - _bx, _by + 1.3)   # box -y face normal (sin rz, -cos rz) points at the camera
+    _cw = S.pine_mat("rk_papcrate", c1=(.46, .30, .15), c2=(.38, .24, .11), boards=0.01)
+    _c = box("pap_crate", (_bx, _by, 0.19), (0.62, 0.44, 0.38), _cw, 0.012, rot=(0, 0, _rz))
+    box("pap_ream", (_bx - 0.05, _by + 0.02, 0.43), (0.42, 0.30, 0.10), S.flat_mat("rk_papream", (0.80, 0.76, 0.66), 0.7), 0.004, rot=(0, 0, _rz + 0.12))
+    box("pap_ream2", (_bx + 0.02, _by, 0.52), (0.40, 0.28, 0.08), S.flat_mat("rk_papream2", (0.70, 0.62, 0.48), 0.7), 0.004, rot=(0, 0, _rz - 0.08))
+    bpy.ops.object.text_add(location=(_bx + 0.224 * math.sin(_rz), _by - 0.224 * math.cos(_rz), 0.19)); _t = bpy.context.object; _t.name = "pap_text"
+    _t.data.body = E("PAPT", "PAPPÍR"); _t.data.align_x = "CENTER"; _t.data.align_y = "CENTER"; _t.data.size = float(E("PAPS", "0.11"))
+    try: _t.data.font = bpy.data.fonts.load("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+    except Exception: pass
+    _t.rotation_euler = (math.radians(90), 0, _rz); _t.data.materials.append(S.flat_mat("rk_papink", (0.05, 0.05, 0.06), 0.8)); _t.visible_shadow = False
 if E("CEILTIN", "0") == "1":   # S181 matched shop ref r23_009 has a pressed-tin ceiling
     import rickfinish as _RF2; _tm = _RF2.tin_ceiling_mat("rk_ceiltin_bs")
     for _o in [o for o in bpy.data.objects if o.name.startswith("ceiling")]: _o.data.materials.clear(); _o.data.materials.append(_tm)

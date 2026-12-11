@@ -26,7 +26,8 @@ from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 LAT = float(os.environ.get('LAT', '0.3')); TLAT = float(os.environ.get('TLAT', '0.4')); TILT_H = float(os.environ.get('TILT_H', '0.08')); DOPULL = os.environ.get('PULL', '1') != '0'
 KICKS = os.environ.get('KICKS', 'S07:452,S08:517,S11:746,S12:814')
-MOVES = [18, 24, 14, 30, 20, 16, 26, 12, 22]           # Rick move lengths (p10 8, p50 17-20, p90 41-46)
+MOVESCALE = float(os.environ.get('MOVESCALE', '1.6'))   # v8: measured chain moves were 11-15 f / 15-17 per 10 s vs Rick 17-20 f / 10-12 (eased joins split moves)
+MOVES = [round(m * MOVESCALE) for m in [18, 24, 14, 30, 20, 16, 26, 12, 22]]           # Rick move lengths (p10 8, p50 17-20, p90 41-46)
 SHAPES = ['snap', 'inout', 'build']
 HOLD = 14
 

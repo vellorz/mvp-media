@@ -182,6 +182,7 @@ if os.environ.get('CAMRICK', '1') != '0':
         role = ROLE.get(S, (None, None))
         panny = RAY and ((role[0] == 'ray') if ROLE else ((latm + tlat) > 1.5 * alm and (latm + tlat) > 0.15))
         print("CAMRICK_LAT", S, round(latm, 2), round(tlat, 2), round(alm, 2), panny)
+        RAYK = [1.35]
         def buildray(kind, chain=1.0):
             g0 = timemap(n, segs); g = [f + chain * (g0[f] - f) for f in range(n)]
             E, TE = C[-1], T[-1]; u = (E - TE).normalized(); de = (E - TE).length
@@ -194,7 +195,7 @@ if os.environ.get('CAMRICK', '1') != '0':
                     w = ease(min(1.0, f / (0.7 * (n - 1))), 'snap'); s0 = C[f] + (H[f][k] - C[f]) * 0.5
                     NC.append(s0.lerp(C[f], w)); NT.append(H[f][k].lerp(T[f], w))
                 return NC, NT
-            S0 = TE + u * de * 1.35
+            S0 = TE + u * de * RAYK[0]
             NC = [S0.lerp(E, ease(g[f] / (n - 1), 'build')) for f in range(n)]
             NT = [T[-1].lerp(T[f], 0.5) for f in range(n)]   # aim drifts half as far laterally (fewer pans)
             return NC, NT
@@ -244,7 +245,7 @@ if os.environ.get('CAMRICK', '1') != '0':
                 for f in range(n): NT[f] = Vector((NT[f].x, NT[f].y, NT[f].z + k * (zz[f] - top)))
                 return NC, NT
             tries = [('tiltfollow+lat', LAT, 0, False, 1.0), ('tiltfollow', 1.0, 0, False, 1.0), ('tiltfollow/2', 1.0, 0, False, 0.5)] + \
-                    ([('ray-push', 1.0, 0, False, 1.0), ('ray-pull', 1.0, 0, True, 1.0), ('ray-push/half', 1.0, 0, False, 0.5)] if S in PANLED else []) + tries
+                    ([('ray-push+big', 1.0, 0, False, 1.0), ('ray-push', 1.0, 0, False, 1.0), ('ray-pull', 1.0, 0, True, 1.0), ('ray-push/half', 1.0, 0, False, 0.5)] if S in PANLED else []) + tries
         if role[0] == 'crash':
             def buildcrash(K, L=13, lat=1.0):
                 NC, NT = build(lat, 0, False, 1.0)
@@ -253,26 +254,35 @@ if os.environ.get('CAMRICK', '1') != '0':
                 return NC, NT
             tries = [('crash2.0+lat', LAT, 0, False, 2.0), ('crash1.6+lat', LAT, 0, False, 1.6), ('crash2.0', 1.0, 0, False, 2.0), ('crash1.6', 1.0, 0, False, 1.6), ('crash1.35', 1.0, 0, False, 1.35)] + tries
         if role[0] == 'punch':
-            def buildpunch(K, lat, tilt):
-                NC, NT = build(lat, tilt, False, 1.0)
+            def buildpunch(K, lat, tilt, head=False, chain=1.0):
+                NC, NT = build(lat, tilt, False, chain)
                 mv = [sg for sg in segs if sg[0] == 'move' and sg[1] >= 0.3 * n and sg[2] - sg[1] >= 10] or [sg for sg in segs if sg[0] == 'move']
                 s0 = mv[0][1]; L = min(14, max(8, mv[0][2] - mv[0][1]))
+                hk = None
+                if head:   # v10: punch onto the lead head (in view, nearest frame centre at the punch start), Rick punches land on a face
+                    vis = [k for k in range(len(heads)) if was[s0][k]]
+                    if vis:
+                        sc.frame_set(a + s0); cam.location = NC[s0]; tgt.location = NT[s0]; bpy.context.view_layer.update()
+                        hk = min(vis, key=lambda k: abs(w2c(sc, cam, H[s0][k]).x - 0.5) + abs(w2c(sc, cam, H[s0][k]).y - 0.55))
                 for f in range(s0, n):
-                    w = ease((f - s0) / L, 'snap'); NC[f] = NT[f] + (NC[f] - NT[f]) * (1 - K * w)
+                    w = ease((f - s0) / L, 'snap')
+                    if hk is not None: NT[f] = NT[f].lerp(H[f][hk], 0.6 * w)
+                    NC[f] = NT[f] + (NC[f] - NT[f]) * (1 - K * w)
                 return NC, NT
-            tries = [('punch%.2f%s' % (K, sfx), K, lt, tl) for K in (0.45, 0.35, 0.25) for sfx, lt, tl in (('+lat+tilt', LAT, tilt0), ('', 1.0, 0))]
+            tries = [('punch%.2f%s' % (K, sfx), K, lt, tl) for K in (0.5, 0.45, 0.35, 0.25) for sfx, lt, tl in (('+lat+tilt', LAT, tilt0), ('', 1.0, 0), ('+tilt/nochain', 1.0, tilt0), ('/nochain', 1.0, 0), ('+head/nochain', 1.0, 0))]
             tries = [(nm, lt, tl, False, K) for nm, K, lt, tl in tries] + [t for t in [('chain+lat+tilt', LAT, tilt0, False, 1.0)]] + ROLE_FALLBACK
         if role[0] == 'pull': tries = [('ray-pull', 1.0, 0, True, 1.0)] + tries
         if role[0] == 'pan': tries = [t for t in tries if 'lat' not in t[0]]
         if panny:
             order = ['pull', 'push'] if nray % 2 == 0 else ['push', 'pull']; nray += 1
-            tries = [('ray-' + k + c, 1.0, 0, k == 'pull', ch) for k in order for c, ch in (('', 1.0), ('/half', 0.5))] + tries
+            tries = [('ray-' + k + c, 1.0, 0, k == 'pull', ch) for k in order for c, ch in ((('+big', 1.0),) if k == 'push' else ()) + (('', 1.0), ('/half', 0.5))] + tries
         for name, lat, tilt, pull, ch in tries:
             if pull and not pullable and not name.startswith('ray'): continue
-            if name.startswith('punch'): NC, NT = buildpunch(ch, lat, tilt)
+            if name.startswith('punch'): NC, NT = buildpunch(ch, lat, tilt, '+head' in name, 0.0 if name.endswith('/nochain') else 1.0)
             elif name.startswith('crash'): NC, NT = buildcrash(ch, 13, lat)
             elif name.startswith('tiltfollow'): NC, NT = buildtf(1.0 if ch == 1.0 else 0.5, lat)
-            elif name.startswith('ray'): NC, NT = buildray(name[4:8].strip('/'), ch)
+            elif name.startswith('ray'):
+                RAYK[0] = 1.8 if name.endswith('+big') else 1.35; NC, NT = buildray(name[4:8].strip('/'), ch)
             else: NC, NT = build(lat, tilt, pull, ch)
             nb = check(NC, NT, pull) - base; print('CAMRICK_TRY', S, name, 'new faults', sorted(nb)[:4])
             if not nb: done = (name, NC, NT); break

@@ -8,3 +8,7 @@ Rig numbers (card 800x1050, 1 px = 1 mm across, rows x BSY):
 Build: bean16.lib_apply(L) before L.char (GEO top -0.034 (shoulder z kept so mittens land at the bottom row), shx 0.70 W, idle hang -8 -> -2 deg).
 Already-built blend: bean16.post(body_of={'fishwife':'short',...}) moves hp down, ap x to the bean side, hang keys (shared _SHW actions once); swap cards to this dir;
 DROP any body16 shoulder x-scale post-pass (bean widths are in the cards).
+
+Dec 11 01:55Z (faces/costumes thread): regenerated with walk16 (blegswk* = walkcards16, Rick side-walk legs; needs motion walkcad
+7vfm7p 01150f6, default in v7+) and seam16 (13 pose/turn leg cards lost pale seam ticks along diagonal legs). The other 209 cards
+are byte-identical in pixels. Generator skips existing files: delete before regenerating.

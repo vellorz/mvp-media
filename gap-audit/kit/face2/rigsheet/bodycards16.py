@@ -9,10 +9,12 @@ import cast,hair16,glasses16,faces152,face2,hat3d_rick,role16,body16,fh16,sil16,
 faces152.apply(cast,chars=tuple(cast.C)); hat3d_rick.strip(cast); role16.apply(cast); body16.apply(cast)
 sil16.apply(cast); shade16.apply(cast); fabric16.apply(cast); details16.apply(cast.X); legink16.apply(cast)
 import bean16; bean16.apply(cast)   # Dec 10 Rick bean torso (BEAN16=1 default)
-sys.path.insert(0,C16+'walk'); import walk16; walk16.apply(cast)   # Dec 11 Rick side-walk legs (WALK16=1 default)
+sys.path.insert(0,C16+'walk'); import walk16; walk16.apply(cast)
 sys.path.insert(0,'/home/user/r31/costumes16/views'); import view16; os.environ.setdefault('VIEW16','1'); view16.apply(cast)   # rule 673 3/4 grammar (was missing from STYLE16)
 hair16.apply(cast); glasses16.apply(cast); face2.apply(cast); fh16.apply(cast,force=True); depth16.apply(cast)
 import poses_g61 as PG
+import seam16
+if os.environ.get('SEAM16','1')=='1': seam16.apply_legs(cast,PG)   # Dec 11: no pale joint ticks on diagonal leg cards (leg functions only)
 from PIL import Image
 names=[l.strip() for l in open(sys.argv[1]) if l.strip()]; O=sys.argv[2]; os.makedirs(O,exist_ok=True)
 ONLY=os.environ.get('ONLY','').split(',') if os.environ.get('ONLY') else None

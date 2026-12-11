@@ -9,7 +9,7 @@
 #   - hands (h3, both sides) keyed in front of the belly toward the lean; bezier mids b3/b3b on the shoulder->hand line.
 #   - the head is NOT touched (faces thread owns _hp).
 # NOTE Dec 11: Rick has NO crouch reference: #13 'crouch' is a PRONE PEEK (tests/prone.py, AX.10). crouch here is INFERRED; for 'looks under/low' use the prone recipe.
-# STATUS Dec 11: hunch v2 ~70 % (1db924c); crouch default lean 35 + faces headpass posetilt (ygfz4h 47b08d8b, head -0.5 x lean) ~60 % (lean 55 was ~50 %):
+# STATUS Dec 11 (late): hunch v3 ~80 % vs Rick #25 17.8 (HUNCHV=3 default; HUNCHV=2 = old). Was: hunch v2 ~70 % (1db924c); crouch default lean 35 + faces headpass posetilt (ygfz4h 47b08d8b, head -0.5 x lean) ~60 % (lean 55 was ~50 %):
 #   use it only on a close framing at a cut (AX.3) and check a still; prone/groundsit recipes are better for Rick #10/#13.
 # Lean sign: hunch card lean = rig lean; crouch card is mirrored (card -LEAN for rig +LEAN) (AX.3/AX.5). LEAN + = screen right.
 #   blender -b X.blend -P posepass.py -- OUT.blend     env POSES="S11_grandma:hunch:740-760:20", POSEPASS=0 off
@@ -91,10 +91,16 @@ def apply(ch, kind, fa, fb, lean):
     sc.frame_set(fa); gp = O[ch].matrix_world.translation.copy(); sgn = 1 if lean >= 0 else -1
     cam = O.get('cam_' + ch.split('_')[0]) or sc.camera; right = (cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))) if cam else Vector((1, 0, 0))
     toc = (cam.matrix_world.translation - gp).normalized() if cam else Vector((0, -1, 0))
+    v3 = kind == 'hunch' and os.environ.get('HUNCHV', '3') == '3'
     for i, s in enumerate(('-1', '1')):
         h = O.get(f'{ch}_h3{s}')
         if not h: continue
-        x, z = HANDS[kind][i]; t = gp + right * (sgn * x) + toc * (0.10 if kind == 'hunch' else 0.06) + Vector((0, 0, z + drop))   # gp = dropped root; + drop = the floor
+        x, z = HANDS[kind][i]
+        if v3:   # Rick #25 17.8: near (lead-side) arm long + bent, forearm forward past the outline; far fist tucked behind the torso
+            apw = O.get(f'{ch}_ap{s}'); lead = apw and ((apw.matrix_world.translation - gp).dot(right) * sgn > 0)
+            x, z = (float(os.environ.get('NEARX', .30)), float(os.environ.get('NEARZ', .80))) if lead else (0.0, 0.62)
+        else: lead = True
+        t = gp + right * (sgn * x) + toc * ((-0.08 if (v3 and not lead) else 0.10) if kind == 'hunch' else 0.06) + Vector((0, 0, z + drop))   # gp = dropped root; + drop = the floor
         loc = h.parent.matrix_world.inverted() @ t if h.parent else t
         for ax in range(3): hold(h, 'location', ax, fa, fb, loc[ax])
         ap = O.get(f'{ch}_ap{s}')

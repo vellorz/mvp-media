@@ -8,8 +8,10 @@ them (no seam). Inserted just before the Composite node; existing tree untouched
 PX = .029 x on-screen head width in px (rig test: head 240 px, PX 7 -> shadow edge .054-.063 HW = Rick .058, lit unchanged, no seam). Env INKSH_PX overrides px."""
 import bpy, os
 
-def apply(sc, px=10, sign=1, keys=None, er=3, index=(7, 10), protect=9, ink=(0.019, 0.0074, 0.012, 1.0)):
-    px = float(os.environ.get('INKSH_PX', px)) * sc.render.resolution_percentage / 100.0
+def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, index=(7, 10), protect=9, ink=(0.019, 0.0074, 0.012, 1.0)):
+    pc = sc.render.resolution_percentage / 100.0; px = float(os.environ.get('INKSH_PX', px)) * pc
+    SOFT = soft * pc; FL = -1 if os.environ.get('INKSH_FLIP') == '1' else 1   # FLIP: if the thick edge lands on the KEY side, set INKSH_FLIP=1
+    sign *= FL; keys = {f: v * FL for f, v in keys.items()} if keys else None
     sc.use_nodes = True; nt = sc.node_tree; N = nt.nodes; L = nt.links
     rl = next((n for n in N if n.bl_idname == 'CompositorNodeRLayers'), None) or N.new('CompositorNodeRLayers')
     comp = next((n for n in N if n.bl_idname == 'CompositorNodeComposite'), None)
@@ -22,8 +24,11 @@ def apply(sc, px=10, sign=1, keys=None, er=3, index=(7, 10), protect=9, ink=(0.0
         if m is None: m = idm.outputs[0]
         else:
             mx = N.new('CompositorNodeMath'); mx.operation = 'MAXIMUM'; L.new(m, mx.inputs[0]); L.new(idm.outputs[0], mx.inputs[1]); m = mx.outputs[0]
-    hd = N.new('CompositorNodeMapRange'); hd.use_clamp = True; hd.inputs['From Min'].default_value = 0.45; hd.inputs['From Max'].default_value = 0.55
-    L.new(m, hd.inputs['Value'])
+    # v2 (Reykjavik S12 test: stair-steps/dropouts under DOF): soften the per-sample index matte 2 px and threshold softly, so the
+    # ring follows the DOF-softened card edge instead of the aliased index edge
+    sb = N.new('CompositorNodeBlur'); sb.filter_type = 'GAUSS'; sb.size_x = sb.size_y = max(1, int(round(SOFT))); L.new(m, sb.inputs['Image'])
+    hd = N.new('CompositorNodeMapRange'); hd.use_clamp = True; hd.inputs['From Min'].default_value = 0.3; hd.inputs['From Max'].default_value = 0.7
+    L.new(sb.outputs[0], hd.inputs['Value'])
     tr = N.new('CompositorNodeTranslate'); tr.name = 'inksh_tr'; L.new(hd.outputs[0], tr.inputs['Image'])
     if keys:
         for f, s in sorted(keys.items()):
@@ -31,7 +36,7 @@ def apply(sc, px=10, sign=1, keys=None, er=3, index=(7, 10), protect=9, ink=(0.0
         for fc in (nt.animation_data.action.fcurves if nt.animation_data and nt.animation_data.action else []):
             for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
     else: tr.inputs['X'].default_value = sign * px
-    ero = N.new('CompositorNodeDilateErode'); ero.mode = 'STEP'; ero.distance = -int(er); L.new(hd.outputs[0], ero.inputs[0])
+    ero = N.new('CompositorNodeDilateErode'); ero.mode = 'DISTANCE'; ero.distance = -int(er); L.new(hd.outputs[0], ero.inputs[0])
     sub = N.new('CompositorNodeMath'); sub.operation = 'SUBTRACT'; sub.use_clamp = True; L.new(tr.outputs[0], sub.inputs[0]); L.new(ero.outputs[0], sub.inputs[1])
     ring = sub.outputs[0]
     if protect is not None:
@@ -39,7 +44,7 @@ def apply(sc, px=10, sign=1, keys=None, er=3, index=(7, 10), protect=9, ink=(0.0
         pd = N.new('CompositorNodeDilateErode'); pd.mode = 'STEP'; pd.distance = 2; L.new(p.outputs[0], pd.inputs[0])
         inv = N.new('CompositorNodeMath'); inv.operation = 'SUBTRACT'; inv.use_clamp = True; inv.inputs[0].default_value = 1.0; L.new(pd.outputs[0], inv.inputs[1])
         mu = N.new('CompositorNodeMath'); mu.operation = 'MULTIPLY'; mu.use_clamp = True; L.new(ring, mu.inputs[0]); L.new(inv.outputs[0], mu.inputs[1]); ring = mu.outputs[0]
-    bl = N.new('CompositorNodeBlur'); bl.filter_type = 'GAUSS'; bl.size_x = 1; bl.size_y = 1; L.new(ring, bl.inputs['Image'])
+    bl = N.new('CompositorNodeBlur'); bl.filter_type = 'GAUSS'; bl.size_x = bl.size_y = max(1, int(round(SOFT))); L.new(ring, bl.inputs['Image'])
     mix = N.new('CompositorNodeMixRGB'); mix.name = 'inksh_mix'; mix.blend_type = 'MIX'; mix.inputs[2].default_value = ink
     L.new(bl.outputs[0], mix.inputs[0]); L.new(fin, mix.inputs[1]); L.new(mix.outputs[0], comp.inputs['Image'])
     sc.view_layers[0].use_pass_object_index = True

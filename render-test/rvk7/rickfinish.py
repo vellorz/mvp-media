@@ -206,3 +206,41 @@ def painted_planks(name="rk_paintplank", c1=(0.30, 0.15, 0.06), c2=(0.22, 0.10, 
     p.inputs["Roughness"].default_value = rough
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3; bp.invert = True; L.new(br.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], p.inputs["Normal"])
     return m
+
+
+def warm_ground(sc, energy=None, dist=None, color=None, size=None, height=None):
+    """S144 strict blind round: Rick night exteriors = WARM orange-lit ground under a cool navy sky (r25_004/012);
+    ours read 'cold uniform blue-white'. Warm soft area light over the ground in front of the camera, hidden from camera/glossy."""
+    import bpy, math
+    from mathutils import Vector
+    cam = sc.camera
+    if cam is None: return None
+    bpy.context.view_layer.update()
+    e = float(energy if energy is not None else E("GROUNDW", "0"))
+    if e <= 0: return None
+    fwd = cam.matrix_world.to_quaternion() @ Vector((0, 0, -1)); fwd.z = 0
+    if fwd.length < 1e-6: fwd = Vector((0, 1, 0))
+    fwd.normalize(); d = float(dist if dist is not None else E("GROUNDD", "3.5"))
+    p = cam.matrix_world.translation + fwd * d
+    ld = bpy.data.lights.new("rk_groundwarm", "AREA"); ld.energy = e; ld.size = float(size if size is not None else E("GROUNDS", "5"))
+    ld.color = color or f3("GROUNDC", "1,.55,.25")
+    o = bpy.data.objects.new("rk_groundwarm", ld); sc.collection.objects.link(o)
+    o.location = (p.x, p.y, float(height if height is not None else E("GROUNDH", "4")))
+    o.visible_camera = False; o.visible_glossy = False
+    return o
+
+
+def dof(sc, fstop=None, dist=None):
+    """S148 strict blind: Rick night/camp frames keep a heavily blurred near foreground band (lens DOF focused on the cast);
+    ours are sharp to the bottom edge. Focus on the nearest character card (name 'ca*'/'char*') unless DOFD is given."""
+    import bpy
+    cam = sc.camera
+    if cam is None: return None
+    bpy.context.view_layer.update()
+    d = float(dist if dist is not None else E("DOFD", "0"))
+    if d <= 0:
+        cs = [o for o in sc.objects if o.type == "MESH" and o.name.lower().startswith(("ca", "char"))]
+        if not cs: return None
+        d = min((o.matrix_world.translation - cam.matrix_world.translation).length for o in cs)
+    cam.data.dof.use_dof = True; cam.data.dof.focus_distance = d; cam.data.dof.aperture_fstop = float(fstop if fstop is not None else E("DOFF", "2.8"))
+    return d

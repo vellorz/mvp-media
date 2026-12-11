@@ -116,7 +116,7 @@ def falling(a, b):
         i0 = max(range(len(z)), key=lambda i: z[i]); i1 = min(range(i0, len(z)), key=lambda i: z[i])
         if z[i0] - z[i1] >= 0.25 and i1 - i0 >= 6: out.append((ob.name, a + i0, a + i1, z[i0] - z[i1]))
     return sorted(out, key=lambda x: -x[3])
-ROLE = {}
+ROLE = {}; PANLED = set()
 if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('PLAN', '1') != '0':
     cand = []
     for S, (a, b) in sorted(shots.items(), key=lambda x: x[1][0]):
@@ -131,8 +131,10 @@ if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('PLAN', '1') != '0':
         alg = sum(abs((C0[i + 1] - C0[i]).dot(ax)) for i in range(len(C0) - 1))
         dolly_in = (T0[-1] - C0[-1]).length < 0.92 * (T0[0] - C0[0]).length
         cand.append(dict(S=S, ratio=lat / max(alg, 1e-3), lat=lat, dolly_in=dolly_in, fall=falling(a, b2)))
-    N = len(cand); pans = [c for c in cand if c['ratio'] > 1.5 and c['lat'] > 0.15]
-    keep_pan = max(0, round(0.18 * N))                    # Rick: pans ~18 % of moving frames -> keep about 1 shot in 5 as a pan
+    N = len(cand); PANR = float(os.environ.get('PANR', '1.0'))   # v9: lat already sums camera + aim travel; bench: S04 (ratio 1.23) measured 39-64 % pan
+    pans = [c for c in cand if c['ratio'] > PANR and c['lat'] > 0.15]; PANLED.update(c['S'] for c in pans)
+    nkick = sum(1 for c in cand if c['S'] in kick)       # v9: camkick whips are pans too and spend the same budget
+    keep_pan = max(0, round(0.18 * N) - nkick)           # Rick: pans ~18 % of moving frames -> about 1 shot in 5 incl. whips
     for c in cand:
         if c['fall']: ROLE[c['S']] = ('tiltfollow', c['fall'][0][0])
     pans = [c for c in pans if c['S'] not in ROLE]
@@ -151,7 +153,8 @@ if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('PLAN', '1') != '0':
     if os.environ.get('PUNCH', '1') != '0':   # v7: Rick push p90 zoom +90-140 % vs ours +45-56 %; fast frames 19-27 % vs 14-20 % -> mid-shot snap push-in on every 2nd plain shot
         free = [c['S'] for c in cand if c['S'] not in ROLE]
         for S in free[::2]: ROLE[S] = ('punch', None)
-    print('CAMRICK_PLAN', N, 'shots', {k: v[0] + ('' if not v[1] else ':' + str(v[1][0] if isinstance(v[1], tuple) else v[1])) for k, v in ROLE.items()}, 'keep_pan', keep_pan)
+    print('CAMRICK_PLAN', N, 'shots', {k: v[0] + ('' if not v[1] else ':' + str(v[1][0] if isinstance(v[1], tuple) else v[1])) for k, v in ROLE.items()}, 'keep_pan', keep_pan, 'kicks', nkick)
+    if nkick > max(1, round(N / 4.5)): print('CAMRICK_WARN whips', nkick, 'in', N, 'shots: Rick ~1 per 4-5 shots, cap KICKS at build time')
 if os.environ.get('CAMRICK', '1') != '0':
     for si, (S, (a, b)) in enumerate(sorted(shots.items(), key=lambda x: x[1][0])):
         cam = O.get('cam_' + S); tgt = O.get('tgt_' + S)
@@ -236,11 +239,12 @@ if os.environ.get('CAMRICK', '1') != '0':
         if role[0] == 'tiltfollow':   # aim follows the falling thing down to where it lands, then eases back to the framing
             fo = O[role[1]]; zz = []
             for f in range(n): sc.frame_set(a + f); zz.append(fo.matrix_world.translation.z)
-            def buildtf(k):
-                NC, NT = build(1.0, 0, False, 0.0); top = max(zz)
+            def buildtf(k, lat=1.0):
+                NC, NT = build(lat, 0, False, 0.0); top = max(zz)
                 for f in range(n): NT[f] = Vector((NT[f].x, NT[f].y, NT[f].z + k * (zz[f] - top)))
                 return NC, NT
-            tries = [('tiltfollow', 1.0, 0, False, 1.0), ('tiltfollow/2', 1.0, 0, False, 0.5)] + tries
+            tries = [('tiltfollow+lat', LAT, 0, False, 1.0), ('tiltfollow', 1.0, 0, False, 1.0), ('tiltfollow/2', 1.0, 0, False, 0.5)] + \
+                    ([('ray-push', 1.0, 0, False, 1.0), ('ray-pull', 1.0, 0, True, 1.0), ('ray-push/half', 1.0, 0, False, 0.5)] if S in PANLED else []) + tries
         if role[0] == 'crash':
             def buildcrash(K, L=13, lat=1.0):
                 NC, NT = build(lat, 0, False, 1.0)
@@ -267,13 +271,17 @@ if os.environ.get('CAMRICK', '1') != '0':
             if pull and not pullable and not name.startswith('ray'): continue
             if name.startswith('punch'): NC, NT = buildpunch(ch, lat, tilt)
             elif name.startswith('crash'): NC, NT = buildcrash(ch, 13, lat)
-            elif name.startswith('tiltfollow'): NC, NT = buildtf(1.0 if ch == 1.0 else 0.5)
+            elif name.startswith('tiltfollow'): NC, NT = buildtf(1.0 if ch == 1.0 else 0.5, lat)
             elif name.startswith('ray'): NC, NT = buildray(name[4:8].strip('/'), ch)
             else: NC, NT = build(lat, tilt, pull, ch)
             nb = check(NC, NT, pull) - base; print('CAMRICK_TRY', S, name, 'new faults', sorted(nb)[:4])
             if not nb: done = (name, NC, NT); break
         if not done: print('CAMRICK', S, 'unchanged (guards)'); continue
         name, NC, NT = done
+        if b2 < b:   # v9 FIX: a camkick window follows; blend back onto the base pose over the last 10 f so there is no pop at b2 -> b2+1
+            L = min(10, n - 1)
+            for f in range(n - L, n):
+                u = ease((f - (n - L) + 1) / L, 'inout'); NC[f] = NC[f].lerp(C[f], u); NT[f] = NT[f].lerp(T[f], u)
         for ob, arr in ((cam, NC), (tgt, NT)):
             for f in range(n):
                 ob.location = arr[f]; ob.keyframe_insert('location', frame=a + f)

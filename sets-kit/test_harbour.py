@@ -226,7 +226,7 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
             for px_ in (-0.55, 0.55):
                 bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=sz_ + 0.2, location=(sx_ + px_ * math.cos(math.radians(yr_)), sy_ + px_ * math.sin(math.radians(yr_)), (sz_ + 0.2) / 2 - 0.05)); bpy.context.object.data.materials.append(S.flat_mat("rk_hpost", (0.15, 0.08, 0.03), 0.6))
             off_ = 0.035
-            G._text("FISKMARKAÐUR", (sx_ + off_ * math.sin(math.radians(yr_)), sy_ - off_ * math.cos(math.radians(yr_)), sz_), 0.16, S.flat_mat("rk_hsign_t", (0.92, 0.88, 0.75), 0.5), rot=(90, 0, yr_), font=FB_, maxw=1.15, maxh=0.3)
+            G._text(E("HSIGNT", "FISKMARKAÐUR"), (sx_ + off_ * math.sin(math.radians(yr_)), sy_ - off_ * math.cos(math.radians(yr_)), sz_), float(E("HSIGNS", "0.16")), S.flat_mat("rk_hsign_t", (0.92, 0.88, 0.75), 0.5), rot=(90, 0, yr_), font=FB_, maxw=1.15, maxh=0.3)
             G._text("FISKUR", (-0.98, -3.97, 0.36), 0.10, S.flat_mat("rk_stencil", (0.85, 0.82, 0.74), 0.8), rot=(90, 0, 12), font=FB_, maxw=0.5, maxh=0.12)
             for o_ in [o for o in bpy.data.objects if o.type == "FONT" and o.name not in nf0_]: o_.visible_shadow = False
     if E("BOAT2", "0") == "1":   # S86 own-built lofted fishing boats (fallback until Fab boats arrive)
@@ -274,4 +274,5 @@ if E("FX", "0") == "1":   # S91 moving FX layer (Rick ~45 % of frames): snowfall
     for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "POINT"]: FX.lamp_flicker(o, amount=0.05)
     sc.render.use_motion_blur = E("MBLUR", "1") == "1"; sc.render.motion_blur_shutter = 0.5
     sc.frame_set(int(E("FXFRAME", "120")))
+if E("SAVEBLEND", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVEBLEND", ""))   # S187 probe hook
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

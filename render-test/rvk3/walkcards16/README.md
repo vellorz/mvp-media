@@ -9,3 +9,4 @@ Measured full-res Rick #24 f733-757 + #03 f1022-1039 (n = 2, guidance):
 FOOT PLANT: the stance foot slides back `stride` px over half a cycle (st 10 f, nm 8 f, br 6 f), so planted feet need root speed
 st 1.29 / nm 2.10 / br 3.45 m/s (was .29/.53/.93). Slower walkers must advance the drawings slower (drawing step = root speed / that
 speed), never keep the old cadence (feet would slide backwards = moonwalk). OPT-IN until the motion thread syncs walk cadence.
+- Dec 11 01:45Z v2: legs drawn as ONE polygon per leg (walk16._thick); PIL line joints left pale seam ticks across diagonal legs (also in the old v2 cards). NOTE bodycards16.py SKIPS existing files: delete before regenerating.

@@ -26,7 +26,7 @@ from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 LAT = float(os.environ.get('LAT', '0.3')); TLAT = float(os.environ.get('TLAT', '0.4')); TILT_H = float(os.environ.get('TILT_H', '0.08')); DOPULL = os.environ.get('PULL', '1') != '0'
 KICKS = os.environ.get('KICKS', 'S07:452,S08:517,S11:746,S12:814')
-MOVESCALE = float(os.environ.get('MOVESCALE', '1.6'))   # v8: measured chain moves were 11-15 f / 15-17 per 10 s vs Rick 17-20 f / 10-12 (eased joins split moves)
+MOVESCALE = float(os.environ.get('MOVESCALE', '1.0'))   # v8: measured chain moves were 11-15 f / 15-17 per 10 s vs Rick 17-20 f / 10-12 (eased joins split moves)
 MOVES = [round(m * MOVESCALE) for m in [18, 24, 14, 30, 20, 16, 26, 12, 22]]           # Rick move lengths (p10 8, p50 17-20, p90 41-46)
 SHAPES = ['snap', 'inout', 'build']
 HOLD = 14
@@ -284,5 +284,48 @@ if os.environ.get('CAMRICK', '1') != '0':
         holds = [(a + s, a + e) for k, s, e, _ in segs if k == 'hold']
         print('CAMRICK', S, a, b2, 'mode', name, 'moves', sum(1 for s in segs if s[0] == 'move'), 'holds', holds, 'shapes', ''.join((s[3] or 'h')[0] for s in segs))
         report.append(dict(shot=S, a=a, b=b2, mode=name, segs=[(k, a + s, a + e, shp) for k, s, e, shp in segs]))
+# v8 TAIL: after a camkick lands (+4 f) the base path ran on untouched; on the bench that tail is most of the extra pan share
+# (S07, S11). Damp the tail's lateral travel and aim drift about its first pose, same guards as above. TAIL=0 off.
+if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('TAIL', '1') != '0':
+    for S, land in kick.items():
+        if S not in shots or (want and S not in want.split(',')): continue
+        cam = O.get('cam_' + S); tgt = O.get('tgt_' + S)
+        if not cam or not tgt: continue
+        a, b = shots[S]; t0 = land + 4; n = b - t0 + 1
+        if n < 16: continue
+        heads = [O[o.name + '_hp'] for o in O if o.name.startswith(S + '_') and o.name.count('_') == 1 and (o.name + '_hp') in O]
+        C, T, H, was = [], [], [], []
+        for f in range(t0, b + 1):
+            sc.frame_set(f); C.append(cam.matrix_world.translation.copy()); T.append(tgt.matrix_world.translation.copy())
+            hp = [h.matrix_world.translation.copy() for h in heads]; H.append(hp); was.append([inview(cam, q) for q in hp])
+        ax = T[0] - C[0]; ax.z = 0; ax = ax.normalized() if ax.length > 1e-6 else Vector((0, 1, 0))
+        def damp(k, tk):
+            NC, NT = [], []
+            for f in range(n):
+                dv = C[f] - C[0]; al = ax * dv.dot(ax); sd = dv - al; sd.z = 0
+                tv = T[f] - T[0]; ta = ax * tv.dot(ax); ts = tv - ta; ts.z = 0
+                NC.append(C[0] + al + Vector((0, 0, dv.z)) + sd * k); NT.append(T[0] + ta + Vector((0, 0, tv.z)) + ts * tk)
+            return NC, NT
+        def faults(NC, NT):
+            bad = set()
+            for f in range(0, n, 3):
+                cam.location = NC[f]; tgt.location = NT[f]; bpy.context.view_layer.update()
+                for k, q in enumerate(H[f]):
+                    if was[f][k] and not inview(cam, q): bad.add(('frame', f, k))
+                    if f % 12 == 0 and was[f][k] and not clear(q, NC[f]): bad.add(('block', f, k))
+            return bad
+        sc.frame_set(t0); base = faults(C, T); done = None
+        for nm, k, tk in (('tail.3', 0.3, 0.4), ('tail.5', 0.5, 0.6), ('tail.7', 0.7, 0.8)):
+            NC, NT = damp(k, tk); nb = faults(NC, NT) - base; print('CAMRICK_TRY', S, nm, 'new faults', sorted(nb)[:4])
+            if not nb: done = (nm, NC, NT); break
+        if not done: print('CAMRICK_TAIL', S, 'unchanged (guards)'); continue
+        nm, NC, NT = done
+        for ob, arr in ((cam, NC), (tgt, NT)):
+            for f in range(n): ob.location = arr[f]; ob.keyframe_insert('location', frame=t0 + f)
+            for fc in ob.animation_data.action.fcurves:
+                if fc.data_path == 'location':
+                    for kp in fc.keyframe_points:
+                        if t0 <= kp.co.x <= b: kp.interpolation = 'LINEAR'
+        print('CAMRICK_TAIL', S, t0, b, nm); report.append(dict(shot=S, a=t0, b=b, mode=nm, segs=[]))
 sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=OUT)
 json.dump(report, open(OUT + '.camrick.json', 'w'), indent=0); print('CAMRICK_OK', OUT)

@@ -298,5 +298,18 @@ if E("CALENDAR", "0") == "1":   # S186 Rick plank interiors carry period paper o
     bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=0.03, location=(_kx, _ky - 0.01, _kz + 0.235 * _cs), rotation=(math.radians(90), 0, 0)); bpy.context.object.data.materials.append(_cm)
 if E("STOVE", "0") == "1":   # S183 shared stove (rickfinish.stove): warm practical glow the matched interior refs have
     import rickfinish as _RFS; _RFS.stove(tuple(map(float, E("STOVEL", "-2.2,1.6").split(","))), (cam.location.x, cam.location.y), RH)
+if E("SKRAUT", "0") == "1":   # S196 near-foreground lettered prop (S194/S195 recipe): wooden box of Christmas ornaments, SKRAUT stencil turned to the camera
+    _cx0, _cy0 = cam.location.x, cam.location.y
+    _bx, _by = map(float, E("SKRL", "0.62,-0.72").split(",")); _rz = math.atan2(_cx0 - _bx, _by - _cy0)
+    _c = box("skr_box", (_bx, _by, 0.15), (0.56, 0.38, 0.30), S.pine_mat("rk_skrwood", c1=(.44, .28, .14), c2=(.36, .22, .10), boards=0.01), 0.012, rot=(0, 0, _rz))
+    for _i, (_ox, _oy, _col) in enumerate(((-0.14, 0.02, (0.6, 0.03, 0.03)), (0.0, -0.04, (0.75, 0.55, 0.08)), (0.14, 0.03, (0.05, 0.30, 0.12)), (-0.04, 0.08, (0.55, 0.55, 0.6)))):
+        _px = _bx + _ox * math.cos(_rz) - _oy * math.sin(_rz); _py = _by + _ox * math.sin(_rz) + _oy * math.cos(_rz)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.05, location=(_px, _py, 0.31)); _o = bpy.context.object; _o.data.materials.append(S.flat_mat("rk_bauble%d" % _i, _col, 0.15, 0.9))
+        bpy.ops.object.shade_smooth()
+    bpy.ops.object.text_add(location=(_bx + 0.194 * math.sin(_rz), _by - 0.194 * math.cos(_rz), 0.15)); _t = bpy.context.object; _t.name = "skr_text"
+    _t.data.body = E("SKRT", "SKRAUT"); _t.data.align_x = "CENTER"; _t.data.align_y = "CENTER"; _t.data.size = float(E("SKRS", "0.10"))
+    try: _t.data.font = bpy.data.fonts.load("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+    except Exception: pass
+    _t.rotation_euler = (math.radians(90), 0, _rz); _t.data.materials.append(S.flat_mat("rk_skrink", (0.45, 0.04, 0.03), 0.8)); _t.visible_shadow = False
 if E("SAVEBLEND", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVEBLEND", ""))
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

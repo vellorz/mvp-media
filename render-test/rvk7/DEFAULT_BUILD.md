@@ -30,6 +30,6 @@ Step 5a (v6 lesson, Dec 11): run `HP_MODE=fit blender -b X.blend -P headpass.py 
 After nofs, before ANY render (cloud stills or PC), run on every blend with its shot list:
 `blender -b X.blend -P clipgate.py -- gate.json S..`  -> CLIPGATE_PASS, or CLIPGATE_FAIL n (exit 3; the PC chain writes CLIPGATE_BLOCKED and does not render).
 Blocks on: CLIP (hand / seated leg / held prop inside a set mesh > 2 cm), FLOAT (standing prop's centroid over nothing, no contact),
-AIR (seated hem > 4 cm above the seat), GRIP (moving prop > 9 cm from every hand), JUMP (one-frame hand outlier > 3.5 cm),
+CAMPOP (Dec 11: a camera position/aim step > 4x both neighbouring steps and > 8 cm / 2.5 deg, or an out-and-back one-frame spike; whips/crash snaps that ramp pass; v6 S07 f437 camrick seam pop), AIR (seated hem > 4 cm above the seat), GRIP (moving prop > 9 cm from every hand), JUMP (one-frame hand outlier > 3.5 cm),
 BOB (head bob > 0.10 HW p-p, or one character bobbing > 3x the shot median). Fix the pass that caused it; never raise a tolerance
 to get green without the owner's OK. Only what the shot camera sees counts (CAMONLY=1). Joins (first/last 3 f) are skipped.

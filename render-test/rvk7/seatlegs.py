@@ -186,7 +186,9 @@ if os.environ.get('SEATLEGS', '1') != '0':
         # legs aim 3/4 to one side (Rick #24/#13: a seated body's legs read from a low camera only when they angle across the frame)
         from mathutils import Matrix
         import math
-        yaw = E('YAW', 30) * (1 if (ctr - cam).dot(side) > 0 else -1)
+        # Dec 11 v6 review (S12 f839): yawing each sitter toward the frame centre CROSSED dad's and mum's legs into an X between them
+        # once the camera pushed in; legs now angle AWAY from the centre (YAWOUT=1, default), so neighbours splay apart.
+        yaw = E('YAW', 0) * (1 if (ctr - cam).dot(side) > 0 else -1) * (-1 if os.environ.get('YAWOUT', '1') == '1' else 1)
         lf = (Matrix.Rotation(math.radians(yaw), 3, 'Z') @ fwd).normalized(); ls = Vector((0, 0, 1)).cross(lf).normalized()
         for s in (-1, 1):
             hip = Vector((ctr.x, ctr.y, hz + HIPUP)) + side * (s * HIPX) + fwd * 0.004
@@ -238,7 +240,14 @@ if os.environ.get('SEATLEGS', '1') != '0':
                         bo = O.get(ch + nm + sd)
                         if not bo: continue
                         if t_ == 1.0: wp = lap
-                        else:   # down the side: keep the shoulder's x, drop toward the lap height, then curl in to the mitten
+                        elif os.environ.get('ARMOUTLINE', '1') == '1':   # Dec 11 (body thread, Rick #02 vs v6 f840): arms read as SUSPENDERS
+                            # when they run straight down inset from the edge. Rick: upper arm ON the bean outline (mid at 0.98 half-width,
+                            # 55 % down), elbow at the bottom corner (0.85, ~82 %), only the forearm turns in to the clasped mittens.
+                            off = (shp - c_).dot(side); sg = 1 if off >= 0 else -1; HWd = max(abs(off) / E('SHX', .45), .05)   # shoulders (ap) sit at ~0.45 half-width on the bean card
+                            u, vv = ((E('ARMU', .98), .55) if t_ < .7 else (E('ELBU', .85), .82))
+                            zz = z1b - vv * (z1b - hzf)
+                            wp = Vector((c_.x, c_.y, zz)) + side * (sg * u * HWd) + fwd * (.10 * t_)
+                        else:   # old: down the side: keep the shoulder's x, drop toward the lap height, then curl in to the mitten
                             zz = shp.z + (lap.z - shp.z) * t_; wp = Vector((shp.x, shp.y, zz)) + fwd * (.10 * t_)
                             if t_ > .7: wp = wp.lerp(lap, .35)
                         bo.location = (bo.parent.matrix_world @ bo.matrix_parent_inverse).inverted() @ wp

@@ -12,3 +12,4 @@ v4 mix (Dec 10): events.json + camkick whips -> soundplan sfx; whips = synth:who
 dropped 6 swishes (3 within 1.2 s of a whip, joins 32.0/38.8, cue-swap 29.8/42.0 kept off) -> 24 hits; hit offsets 0-2 f (seed 1) -> rule 628 PASS
 (periodicity .048, kick .044, low -14.2 dB), measured SFX 33.7/min (Rick <=35), SFX over bed 15.8 dB, -14 LUFS. hits_v4.json. NOTE: periodicity
 moves +-.005 with 1-frame hit offsets (metric noise near the .05 gate): try 3-6 offset seeds, keep one that passes.
+v8 mix (Dec 11): hits_v8.json = hits_v4 minus camkick whooshes at 16.9/26.8 s (KICKMAX drops S08 517 / S12 814 kicks); soundplan mix vo.wav cues/cues.json hits_v8.json -> mount audio/mix_v8_narrator690.wav; rule 628 PASS (periodicity .049, kick .044, low -14.2 dB), -14 LUFS.

@@ -326,6 +326,24 @@ if E("STORYPROPS", "0") == "1":   # S171 blind readers: Rick props carry their o
         bpy.ops.mesh.primitive_cube_add(size=1, location=(px_, py_ - 0.05, 2.45)); pl_ = bpy.context.object; pl_.scale = (1.05, 0.03, 0.26); pl_.data.materials.append(S.flat_mat("rk_snplate", (0.02, 0.08, 0.35), 0.4))
         bpy.ops.mesh.primitive_cube_add(size=1, location=(px_, py_ - 0.067, 2.45)); pb_ = bpy.context.object; pb_.scale = (0.98, 0.005, 0.20); pb_.data.materials.append(S.flat_mat("rk_snplate_in", (0.02, 0.08, 0.35), 0.4))
         G._text("LAUGAVEGUR", (px_, py_ - 0.075, 2.45), 0.14, S.flat_mat("rk_sntext", (0.92, 0.92, 0.90), 0.4), rot=(90, 0, 0), font="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", maxw=0.9, maxh=0.17)
+    if E("FLAGCRATE", "0") == "1":   # S188 Rick town frames carry narrative clutter (flag, lettered crates) -> Icelandic flag on a facade bracket + stencilled MJOLK milk crates by the bakery
+        _fy, _fz = map(float, E("FLAGL", "12,3.5").split(",")); _fx0 = -7.36
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.025, depth=1.05, location=(_fx0 + 0.52, _fy, _fz), rotation=(0, math.radians(90), 0)); bpy.context.object.data.materials.append(S.flat_mat("rk_flagpole", (0.75, 0.72, 0.66), 0.4, 0.6))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(_fx0 + 1.05, _fy, _fz)); bpy.context.object.data.materials.append(S.flat_mat("rk_flagknob", (0.6, 0.45, 0.1), 0.3, 0.9))
+        _fim = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art", "flag_is.png"))
+        _fm = bpy.data.materials.new("rk_flag_is"); _fm.use_nodes = True; _fn = _fm.node_tree.nodes; _fp = _fn["Principled BSDF"]
+        _ft = _fn.new("ShaderNodeTexImage"); _ft.image = _fim; _fm.node_tree.links.new(_ft.outputs["Color"], _fp.inputs["Base Color"]); _fp.inputs["Roughness"].default_value = 0.85; _fp.inputs["Sheen Weight"].default_value = 0.3
+        _fm.use_backface_culling = False
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(_fx0 + 0.55, _fy, _fz - 0.34), rotation=(math.radians(90), 0, 0)); _fl = bpy.context.object; _fl.name = "flag_is"; _fl.scale = (0.9, 0.65, 1)
+        bpy.ops.object.transform_apply(scale=True, rotation=True); _sd = _fl.modifiers.new("s", "SUBSURF"); _sd.levels = 4; _sd.subdivision_type = "SIMPLE"
+        _tx = bpy.data.textures.new("flagwave", "WOOD"); _tx.wood_type = "BANDS"; _tx.noise_basis_2 = "SIN"; _tx.noise_scale = 0.12
+        _dm = _fl.modifiers.new("d", "DISPLACE"); _dm.texture = _tx; _dm.direction = "Y"; _dm.strength = 0.05; _dm.texture_coords = "LOCAL"; _fl.data.materials.append(_fm)
+        for _p in _fl.data.polygons: _p.use_smooth = True
+        _cx, _cy = map(float, E("CRATEL", "-6.75,6.4").split(",")); _cw = S.pine_mat("rk_cratewood", c1=(.42, .27, .13), c2=(.34, .21, .10), boards=0.01)
+        for _k, (_dx, _dz, _rz) in enumerate(((0, 0.17, 4), (0.02, 0.51, -6), (0.55, 0.17, -10))):
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(_cx + _dx, _cy, _dz), rotation=(0, 0, math.radians(_rz))); _cr = bpy.context.object; _cr.scale = (0.52, 0.36, 0.33)
+            _bv = _cr.modifiers.new("bv", "BEVEL"); _bv.width = 0.015; _bv.segments = 2; _cr.data.materials.append(_cw)
+            if _k == 1 or E("CRATEALL", "0") == "1": G._text("MJÓLK", (_cx + _dx + 0.19 * math.sin(math.radians(_rz)) * 0, _cy - 0.185, _dz), 0.10, S.flat_mat("rk_cratestencil", (0.15, 0.22, 0.45), 0.8), rot=(90, 0, _rz), font="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", maxw=0.42, maxh=0.12)
     for o_ in [o for o in bpy.data.objects if o.type == "FONT" and o.name not in nf0_]: o_.visible_shadow = False   # chalk sits ON the slate: no floating shadow copy
 if E("PHLAMPS", "0") == "1" and E("PHPROPS", "0") == "1":   # S102 blind reader: lamp = plain cylinder + ball -> Poly Haven street_lamp_01 at the same spots
     for o in [o for o in bpy.data.objects if o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name in ("rk_pole_rvk", "rk_lamp_rvk")]:

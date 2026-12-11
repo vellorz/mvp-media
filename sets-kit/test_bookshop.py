@@ -104,6 +104,12 @@ c2 = Nr.new("ShaderNodeMix"); c2.data_type = "RGBA"; Lr.new(c1.outputs[2], c2.in
 c3 = Nr.new("ShaderNodeMix"); c3.data_type = "RGBA"; Lr.new(c2.outputs[2], c3.inputs[6]); c3.inputs[7].default_value = (0.06, 0.10, 0.25, 1); Lr.new(med.outputs[0], c3.inputs["Factor"])
 Lr.new(c3.outputs[2], pr.inputs["Base Color"])
 bpy.ops.mesh.primitive_plane_add(size=1, location=(-0.3, 0.9, 0.005)); rg = bpy.context.object; rg.scale = (2.6, 1.8, 1); rg.data.materials.append(rug)
+if E("RUGART", "0") == "1":   # S160 tent r25_008: Rick rugs = big bold flat-motif textile filling the floor (own art/rug_bold.png, as livingroom S133)
+    ra_ = bpy.data.materials.new("rk_rugart"); ra_.use_nodes = True; Na_, La_ = ra_.node_tree.nodes, ra_.node_tree.links; pa_ = Na_["Principled BSDF"]
+    ta_ = Na_.new("ShaderNodeTexImage"); ta_.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art", "rug_bold.png")); ta_.interpolation = "Cubic"
+    ha_ = Na_.new("ShaderNodeHueSaturation"); ha_.inputs["Value"].default_value = float(E("RUGV", "0.7")); La_.new(ta_.outputs["Color"], ha_.inputs["Color"]); La_.new(ha_.outputs["Color"], pa_.inputs["Base Color"])
+    pa_.inputs["Roughness"].default_value = 0.95; pa_.inputs["Sheen Weight"].default_value = 0.4
+    rg.data.materials[0] = ra_; sk_ = float(E("RUGSC", "1.3")); rg.scale = (rg.scale.x * sk_, rg.scale.y * sk_, 1)
 # practicals: 2 pendant lamps + string lights along the top shelf + warm wash on the shelves
 shade = S.flat_mat("rk_shade", (0.12, 0.25, 0.18), 0.4, 0.5); bulbm = emit("rk_pend", (1.0, 0.78, 0.5), float(E("PENDE", "20")))
 for x in (-1.6, 0.6):

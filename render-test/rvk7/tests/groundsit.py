@@ -13,6 +13,13 @@ hands = [tuple(map(float, p.split(','))) for p in a[0].split(';')]; cam = list(m
 E = lambda k, d: float(os.environ.get(k, d))
 TROW = E('TORSOROW', 505); CARDH = 1050.0; HOLEUP = E('HOLEUP', .14); HOLEX = E('HOLEX', .065); LEGLEN = E('LEGLEN', .30)
 SPLAY = E('SPLAY', .12); FOOT = E('FOOT', .09); LEGR = E('LEGR', .013)
+KNEES = E('KNEES', 0); KNEEZ = E('KNEEZ', .17); BACK = E('BACK', 0)
+# Dec 11 (faces/body thread ref Rick #24 t4.0 capboy kid, handoff/2026-12-11_body/rick24_t4_groundsit_kid.png): Rick's SECOND ground sit =
+#   KNEES-UP: torso leans back ~25 deg (BACK=25, in-plane lean, + = screen right), one arm props straight down behind on the ground (pass that
+#   hand as x,z with z ~0.02), legs leave from inside the round bottom, thigh rising to a knee KNEEZ above the floor, shin down to a FLAT foot.
+#   KNEES=1 -> knees-up legs; KNEES=0 (default) -> #10 legs straight out, toes up.
+#   RECIPE #24 (~70 %, sheet handoff/2026-12-09_motion/groundsit_kneesup_vs_rick24.jpg): KNEES=1 BACK=-25 LEGSIDE=1 LEGLEN=.45 KNEEZ=.24
+#     groundsit.py -- "0.12,0.36;-0.24,0.02" "0.15,-1.5,0.55,0.35,35" OUT   (2nd hand = prop arm, straight, mitten on the ground)
 O = bpy.data.objects; sc = bpy.context.scene; F = 740; ch = 'S11_grandma'
 def still(o):
     if o and o.animation_data: o.animation_data_clear()
@@ -29,7 +36,7 @@ for tw in ('', '_SHW'):
     r.location.y -= 0.9; r.location.z -= drop
     for k in ('_whole', '_hp'): still(O.get(f'{ch}{k}{tw}'))
     ln = still(O.get(f'{ch}_lean{tw}'))
-    if ln: ln.rotation_euler = (0, 0, 0)
+    if ln: ln.rotation_euler = (0, math.radians(BACK), 0)
     bl = O.get(ch + '_body_blegs' + tw)
     if bl: still(bl); bl.hide_render = True; bl.hide_viewport = True
 sc.frame_set(F)
@@ -45,10 +52,18 @@ coll = O[ch].users_collection[0]
 for s in (-1, 1):
     hole = front + side * (s * HOLEX) + Vector((0, 0, HOLEUP))
     out = (camv + side * (s * SPLAY)).normalized()
+    if KNEES and E('LEGSIDE', 1):   # Rick #24: legs run out to SCREEN SIDE (+ = right), slightly toward the lens; the torso leans back the other way (BACK < 0)
+        sg = 1 if E('LEGSIDE', 1) > 0 else -1; out = (side * sg + camv * 0.35 + side * sg * 0).normalized()
     heel = hole + out * LEGLEN; heel.z = gp.z + LEGR
     toe = heel + out * 0.015 + Vector((0, 0, FOOT))
+    if KNEES:   # Rick #24: knee up, shin down, flat foot forward
+        knee = hole + out * (0.55 * LEGLEN); knee.z = gp.z + KNEEZ
+        heel = hole + out * (0.80 * LEGLEN); heel.z = gp.z + LEGR
+        toe = heel + out * FOOT; toe.z = gp.z + LEGR
+        pts_ = [hole, knee, heel, toe]
+    else: pts_ = [hole, heel, toe]
     cu = bpy.data.curves.new(f'gsit_leg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True
-    sp = cu.splines.new('POLY'); pts = [hole, heel, toe]; sp.points.add(len(pts) - 1)
+    sp = cu.splines.new('POLY'); pts = pts_; sp.points.add(len(pts) - 1)
     for p, v in zip(sp.points, pts): p.co = (v.x, v.y, v.z, 1)
     ob = bpy.data.objects.new(f'{ch}_gsitleg{s}', cu); ob.data.materials.append(mat); coll.objects.link(ob)
 for i, s in enumerate((-1, 1)):
@@ -57,7 +72,7 @@ for i, s in enumerate((-1, 1)):
     t = gp + Vector((hands[i][0], -0.06, hands[i][1])); h.location = h.parent.matrix_world.inverted() @ t
     for nm, k in ((f'{ch}_b3{s}', 0.35), (f'{ch}_b3b{s}', 0.7)):
         bb = still(O.get(nm))
-        if bb: ap = O[f'{ch}_ap{s}'].matrix_world.translation; bb.location = bb.parent.matrix_world.inverted() @ (ap.lerp(t, k) + Vector((0, 0, -0.03)))
+        if bb: ap = O[f'{ch}_ap{s}'].matrix_world.translation; bb.location = bb.parent.matrix_world.inverted() @ (ap.lerp(t, k) + (Vector((0, 0, -0.03)) if hands[i][1] > 0.06 else Vector()))   # a prop arm (hand on the ground) stays STRAIGHT
 cm = O['cam_S11']; cm.animation_data_clear(); cm.constraints.clear()
 look = gp + Vector((0, 0, cam[3]))
 cm.location = gp + Vector(cam[:3]); dv = look - cm.location

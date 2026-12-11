@@ -9,11 +9,14 @@
 #   legs are drawn by this pass, so the sit card only needs the torso). Kind = the character's own body/btop/blegs texture name.
 # v1 (Dec 10): Rick #02 = near-frontal camera, thin shins straight down from the seat front, knees together. A 35 deg sideways
 # yaw read as legs swinging off the sofa; sit2's knees-bowed-out was a misread.
+# v3 (Dec 11, owner 05:33Z 'weird kneecap'): Rick #02 48.2 legs leave near the bottom CENTRE (HIPX .018), bow out into a SOFT knee just
+# below the hem (KNEEX .045 out, KNEEDROP .035 down; AUTO bezier = rounded, no joint blob), long shins straight down. v6 yaw 30 = sideways
+# hook (the 'kneecap'); v8 = sticks with no knee. Chair seats (Rick #24) spread the knees: KNEEX .08+.
 import bpy, sys, os, numpy as np
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = lambda k, d: float(os.environ.get(k, d))
-HIPX = E('HIPX', .035); HIPUP = E('HIPUP', .03); THIGH = E('THIGH', .18); FOOT = E('FOOT', .07); LEGR = E('LEGR', .009)
+HIPX = E('HIPX', .018); HIPUP = E('HIPUP', .03); THIGH = E('THIGH', .18); FOOT = E('FOOT', .07); LEGR = E('LEGR', .009)
 def hem_row(px, w_, h_):
     a = px.reshape(h_, w_, 4)[::-1, :, 3] > 0.16; w = a.sum(1); top = int(np.argmax(w > 0)); mx = w.max()
     return next(r for r in range(top + int(0.2 * (h_ - top)), h_) if w[r] < 0.4 * mx)
@@ -192,7 +195,7 @@ if os.environ.get('SEATLEGS', '1') != '0':
         lf = (Matrix.Rotation(math.radians(yaw), 3, 'Z') @ fwd).normalized(); ls = Vector((0, 0, 1)).cross(lf).normalized()
         for s in (-1, 1):
             hip = Vector((ctr.x, ctr.y, hz + HIPUP)) + side * (s * HIPX) + fwd * 0.004
-            knee = hip + lf * (E('SETBACK', .16) + E('OVER', .05)) + ls * (s * E('KNEEX', .035)); knee.z = hz + LEGR + .01   # thighs LIE on the cushion to a knee just past the front edge, then the shin drops (real sitting geometry)
+            knee = hip + lf * (E('SETBACK', .16) + E('OVER', .05)) + ls * (s * E('KNEEX', .045)); knee.z = hz + LEGR + .01 - E('KNEEDROP', .035)   # thighs LIE on the cushion to a knee just past the front edge, then the shin drops (real sitting geometry)
             foot = knee + lf * 0.03 - ls * (s * E('FEETIN', 0.0)); foot.z = FLOOR + LEGR   # shins hang straight down (no tripod)
             toe = foot + lf * FOOT + ls * (s * 0.01)
             cu = bpy.data.curves.new(f'{ch}_seatleg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True

@@ -8,6 +8,8 @@
 #   - <CH>_lean rot y keyed to the pose lean, root z dropped by the card's DROP_M, both CONSTANT from FA (pre-posed) and back at FB+1.
 #   - hands (h3, both sides) keyed in front of the belly toward the lean; bezier mids b3/b3b on the shoulder->hand line.
 #   - the head is NOT touched (faces thread owns _hp).
+# STATUS Dec 11: hunch reads right (~65 %, still S11 grandma). crouch at lean 55 reads as a torso tipped over a stub of legs (~50 %):
+#   use it only on a close framing at a cut (AX.3) and check a still; prone/groundsit recipes are better for Rick #10/#13.
 # Lean sign: hunch card lean = rig lean; crouch card is mirrored (card -LEAN for rig +LEAN) (AX.3/AX.5). LEAN + = screen right.
 #   blender -b X.blend -P posepass.py -- OUT.blend     env POSES="S11_grandma:hunch:740-760:20", POSEPASS=0 off
 import bpy, sys, os, math, subprocess, tempfile, re

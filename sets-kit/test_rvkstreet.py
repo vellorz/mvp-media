@@ -294,7 +294,7 @@ if E("PHLAMPS", "0") == "1" and E("PHPROPS", "0") == "1":   # S102 blind reader:
         o.hide_render = True
     for sx in (-1, 1):
         for k in range(7):
-            ph("street_lamp_01", (sx * (RW / 2 + 0.6), 4 + k * 14 + (7 if sx > 0 else 0), 0.12), 90 if sx < 0 else -90, 1.1)
+            ph("street_lamp_01", (sx * (RW / 2 + 0.6), float(E("LAMPY0", "4")) + k * 14 + (7 if sx > 0 else 0), 0.12), 90 if sx < 0 else -90, 1.1)
 if E("SNOWPATH", "0") == "1":   # S127 blind readers: 'flat clean white snow' -> a trodden, compacted path down the sidewalk (soft-edged, grey-blue, sheen) instead of stamped footprints
     for px_, py0_, py1_, pw_ in ((-5.5, -8, 60, 1.3),):
         bpy.ops.mesh.primitive_plane_add(size=1, location=(px_, (py0_ + py1_) / 2, 0.126)); pp_ = bpy.context.object; pp_.scale = (pw_, py1_ - py0_, 1); bpy.ops.object.transform_apply(scale=True)

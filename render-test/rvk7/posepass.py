@@ -9,7 +9,7 @@
 #   - hands (h3, both sides) keyed in front of the belly toward the lean; bezier mids b3/b3b on the shoulder->hand line.
 #   - the head is NOT touched (faces thread owns _hp).
 # NOTE Dec 11: Rick has NO crouch reference: #13 'crouch' is a PRONE PEEK (tests/prone.py, AX.10). crouch here is INFERRED; for 'looks under/low' use the prone recipe.
-# STATUS Dec 11: hunch v2 ~70 % (1db924c); crouch default lean 35 + faces headpass posetilt (ygfz4h 47b08d8b, head -0.5 x lean) ~60 % (lean 55 was ~50 %):
+# STATUS Dec 11 (late): hunch v3 ~80 % vs Rick #25 17.8 (HUNCHV=3 default; HUNCHV=2 = old). Was: hunch v2 ~70 % (1db924c); crouch default lean 35 + faces headpass posetilt (ygfz4h 47b08d8b, head -0.5 x lean) ~60 % (lean 55 was ~50 %):
 #   use it only on a close framing at a cut (AX.3) and check a still; prone/groundsit recipes are better for Rick #10/#13.
 # Lean sign: hunch card lean = rig lean; crouch card is mirrored (card -LEAN for rig +LEAN) (AX.3/AX.5). LEAN + = screen right.
 #   blender -b X.blend -P posepass.py -- OUT.blend     env POSES="S11_grandma:hunch:740-760:20", POSEPASS=0 off
@@ -36,6 +36,24 @@ def hold(o, path, idx, fa, fb, v):   # CONSTANT v on fa..fb, original curve valu
         for k in [k for k in fc.keyframe_points if fa - .5 <= k.co[0] <= fb + .5][::-1]: fc.keyframe_points.remove(k)
     key(o, path, idx, fa - 1, before); key(o, path, idx, fa, v); key(o, path, idx, fb + 1, after)
 
+def lean_screen_sign(ch, f):
+    """+1 if a positive _lean rot y moves the head to SCREEN RIGHT for this character at frame f (roots track the camera, so the
+    sign differs per character/shot); measured, not assumed."""
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    ln = O.get(ch + '_lean'); hp = O.get(ch + '_hp'); cam = O.get('cam_' + ch.split('_')[0])
+    if not (ln and hp and cam): return 1
+    sc.frame_set(f); x0 = w2c(sc, cam, hp.matrix_world.translation).x
+    old = ln.rotation_euler.y; muted = []
+    ad = ln.animation_data
+    if ad and ad.action:
+        for fc in ad.action.fcurves:
+            if fc.data_path == 'rotation_euler' and fc.array_index == 1 and not fc.mute: fc.mute = True; muted.append(fc)
+    ln.rotation_euler.y = old + 0.2; bpy.context.view_layer.update(); x1 = w2c(sc, cam, hp.matrix_world.translation).x
+    ln.rotation_euler.y = old
+    for fc in muted: fc.mute = False
+    sc.frame_set(f)
+    return 1 if x1 >= x0 else -1
+
 def card_png(ob):
     im = next((n.image for s in ob.material_slots for n in s.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
     p = os.path.join(TMP, re.sub(r'\W', '_', ob.name) + '.png'); im2 = im.copy(); im2.filepath_raw = p; im2.file_format = 'PNG'; im2.save()
@@ -44,6 +62,7 @@ def card_png(ob):
 def apply(ch, kind, fa, fb, lean):
     legs = O.get(ch + '_body_blegs')
     if not legs or kind not in DEF: print('POSEPASS skip', ch, kind, '(no legs card or unknown kind)'); return
+    lean = lean * lean_screen_sign(ch, fa)   # Dec 11: + = screen right MEASURED per character (roots track the camera; a fixed sign tipped the run backwards)
     src = card_png(legs); dst = os.path.join(TMP, ch + '_' + kind + '.png')
     cl = -lean if kind == 'crouch' else lean
     out = subprocess.run([os.environ.get('PY', 'python3'), os.path.join(HERE, 'mkpose.py'), src, dst, kind, str(cl)],
@@ -72,10 +91,16 @@ def apply(ch, kind, fa, fb, lean):
     sc.frame_set(fa); gp = O[ch].matrix_world.translation.copy(); sgn = 1 if lean >= 0 else -1
     cam = O.get('cam_' + ch.split('_')[0]) or sc.camera; right = (cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))) if cam else Vector((1, 0, 0))
     toc = (cam.matrix_world.translation - gp).normalized() if cam else Vector((0, -1, 0))
+    v3 = kind == 'hunch' and os.environ.get('HUNCHV', '3') == '3'
     for i, s in enumerate(('-1', '1')):
         h = O.get(f'{ch}_h3{s}')
         if not h: continue
-        x, z = HANDS[kind][i]; t = gp + right * (sgn * x) + toc * (0.10 if kind == 'hunch' else 0.06) + Vector((0, 0, z + drop))   # gp = dropped root; + drop = the floor
+        x, z = HANDS[kind][i]
+        if v3:   # Rick #25 17.8: near (lead-side) arm long + bent, forearm forward past the outline; far fist tucked behind the torso
+            apw = O.get(f'{ch}_ap{s}'); lead = apw and ((apw.matrix_world.translation - gp).dot(right) * sgn > 0)
+            x, z = (float(os.environ.get('NEARX', .30)), float(os.environ.get('NEARZ', .80))) if lead else (0.0, 0.62)
+        else: lead = True
+        t = gp + right * (sgn * x) + toc * ((-0.08 if (v3 and not lead) else 0.10) if kind == 'hunch' else 0.06) + Vector((0, 0, z + drop))   # gp = dropped root; + drop = the floor
         loc = h.parent.matrix_world.inverted() @ t if h.parent else t
         for ax in range(3): hold(h, 'location', ax, fa, fb, loc[ax])
         ap = O.get(f'{ch}_ap{s}')

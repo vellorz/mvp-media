@@ -11,7 +11,9 @@ from bpy_extras.object_utils import world_to_camera_view as w2c
 from mathutils import Vector, Matrix
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 # default landings = stressed words (narrator 690 timing): "homework." 452, "budge." 517, "free." 746, "page," 814 (S12 868 already pushes to the table; a kick there cut mum and grandma out)
-KICKS = os.environ.get('KICKS', 'S07:452,S08:517,S11:746,S12:814')
+KICKS = os.environ.get('KICKS', 'S11:746,S07:452,S12:814,S08:517')   # listed STRONGEST BEAT FIRST (KICKMAX keeps the head of the list)
+# KICKMAX (Dec 11, camera thread bench, INFERRED guidance): pilot pans were 33 % of moving frames vs Rick ~17 %; whips count as pans,
+# so at most ~1 whip per 4.5 shots: KICKMAX = round(Nshots / 4.5) unless set (KICKMAX=0 = no cap). Shots in the blend's 'shots'.
 DEF = dict(ang=24.0, dur=10, push=0.10)
 ss = lambda u: 0.0 if u <= 0 else 1.0 if u >= 1 else u * u * (3 - 2 * u)
 def clear(tp, cp, skip):
@@ -26,8 +28,11 @@ def clear(tp, cp, skip):
         return False
 if os.environ.get('CAMKICK', '1') != '0':
     shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
-    side = 1
-    for spec in KICKS.split(','):
+    side = 1; specs = [x for x in KICKS.split(',') if x.strip()]
+    km = int(os.environ.get('KICKMAX', '-1')); kr = [int(v) for v in os.environ.get('KRANGE', '%d-%d' % (sc.frame_start, sc.frame_end)).split('-')]   # rendered span (pilot: KRANGE=177-893)
+    nsh = sum(1 for v in shots.values() if v[0] < kr[1] and v[1] > kr[0]); km = max(1, round(nsh / 4.5)) if km < 0 else km
+    if km and len(specs) > km: print('CAMKICK cap', km, 'of', len(specs), '(dropped', ','.join(specs[km:]) + ')'); specs = specs[:km]
+    for spec in specs:
         p = spec.split(':'); S = p[0]; fe = int(p[1])
         ang = float(p[2]) if len(p) > 2 else DEF['ang']; dur = int(p[3]) if len(p) > 3 else DEF['dur']; push = float(p[4]) if len(p) > 4 else DEF['push']
         cam = O.get('cam_' + S); tgt = O.get('tgt_' + S)

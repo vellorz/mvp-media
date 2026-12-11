@@ -6,6 +6,8 @@
 #   AIR    a seated card (_bodysit visible) has its hem > TOL_SEAT above the surface below it, or nothing below but the floor.
 #   GRIP   a moving prop (world position changes > 2 mm/f) is farther than TOL_GRIP from the nearest visible hand target.
 #   JUMP   a hand target leaves its neighbours' midpoint by > TOL_JUMP m for one frame (single-frame limb glitch), away from cuts.
+#   CAMPOP a camera position/aim step > CAMPOP_K x both neighbouring steps (no ramp in or out), or an out-and-back spike, and > TOL_CAMP m / TOL_CAMA deg (one-frame camera pop;
+#          camrick/camkick seam bug Dec 11, v6/v7 S07 f437). Smooth whips and snaps spread over several frames pass.
 #   BOB    head pivot bob (z minus 9-frame mean, peak-to-peak) above BOBMAX head widths, or one character bobbing > 3x the
 #          shot median while others sit still (owner: "only the postman bobs").
 # Exit: prints CLIPGATE_PASS / CLIPGATE_FAIL n; with GATE=block a FAIL raises SystemExit(3) so a chain can stop before render.
@@ -19,6 +21,7 @@ OUT = A[0] if A else '/tmp/clipgate.json'; ONLY = A[1:]
 E = os.environ.get
 TOL_IN, TOL_GAP, TOL_SEAT = float(E('TOL_IN', .02)), float(E('TOL_GAP', .015)), float(E('TOL_SEAT', .04))
 TOL_GRIP, TOL_JUMP, BOBMAX = float(E('TOL_GRIP', .09)), float(E('TOL_JUMP', .035)), float(E('BOBMAX', .10))
+TOL_CAMP, TOL_CAMA, CAMPOP_K = float(E('TOL_CAMP', .08)), float(E('TOL_CAMA', 2.5)), float(E('CAMPOP_K', 4))
 HW = float(E('HW', .35)); STEP = int(E('STEP', 1)); CAMONLY = E('CAMONLY', '1') == '1'
 sc = bpy.context.scene; O = bpy.data.objects
 shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else {k: list(v) for k, v in sc['shots'].items()}
@@ -160,8 +163,10 @@ for S, (a, b) in sorted(shots.items()):
         if not bv or not flat_base(pts): continue            # hanging/round things are not 'standing' props
         bad, g = unsupported(bv, pts)
         if bad: fail('FLOAT', S, mid, o.name, g, 'standing prop over nothing (centroid gap)')
+    ctr = []
     for f in range(lo, hi + 1, STEP):
         sc.frame_set(f)
+        ctr.append((f, cam.matrix_world.translation.copy(), (cam.matrix_world.to_quaternion() @ Vector((0, 0, -1))).normalized()))
         for c in ch:
             if not in_view(cam, hp[c].matrix_world.translation): continue
             trail[c].append((f, hp[c].matrix_world.translation.z - O[c].matrix_world.translation.z))
@@ -186,6 +191,14 @@ for S, (a, b) in sorted(shots.items()):
                     if g is None or g > TOL_SEAT: fail('AIR', S, f, c, g if g is not None else 9.0, 'seated hem above seat')
         for o in moving:
             p = o.matrix_world.translation.copy(); ptr[o.name].append((f, p))
+    stp = [(ctr[j][0], (ctr[j][1] - ctr[j - 1][1]).length, math.degrees(ctr[j][2].angle(ctr[j - 1][2], 0.0)), ctr[j][1] - ctr[j - 1][1])
+           for j in range(1, len(ctr)) if ctr[j][0] - ctr[j - 1][0] == STEP]
+    for i in range(1, len(stp) - 1):                        # CAMPOP: a step the frames on either side don't ramp into (whips, crash snaps,
+        (_, p0, a0, d0), (f, p1, a1, d1), (_, p2, a2, d2) = stp[i - 1], stp[i], stp[i + 1]   # punches ease in/out over several frames)
+        for v, nb, tol, unit in ((p1, max(p0, p2), TOL_CAMP, 'm'), (a1, max(a0, a2), TOL_CAMA, 'deg')):
+            if v > tol and v > CAMPOP_K * max(nb, tol / 10): fail('CAMPOP', S, f, cam.name, v, 'one-frame camera step (' + unit + ')')
+        if p1 > TOL_CAMP and p2 > TOL_CAMP and (d1 + d2).length < 0.25 * min(p1, p2) and max(p0, stp[i + 2][1] if i + 2 < len(stp) else 0) < 0.25 * p1:
+            fail('CAMPOP', S, f, cam.name, p1, 'one-frame camera spike (out and back)')
     swaps = {}                                              # pose-card swap frames (Rick-style snaps): f-1..f+1 exempt from JUMP
     for c in ch:
         fs_ = set()
@@ -239,7 +252,7 @@ def dedupe(fl):                                             # one line per (kind
         y = dict(x, to=x['frame']); out.append(y); last[k] = y
     return out
 runs = dedupe(fails)
-json.dump(dict(fails=runs, notes=notes, tol=dict(TOL_IN=TOL_IN, TOL_GAP=TOL_GAP, TOL_SEAT=TOL_SEAT, TOL_GRIP=TOL_GRIP, TOL_JUMP=TOL_JUMP, BOBMAX=BOBMAX)),
+json.dump(dict(fails=runs, notes=notes, tol=dict(TOL_IN=TOL_IN, TOL_GAP=TOL_GAP, TOL_SEAT=TOL_SEAT, TOL_GRIP=TOL_GRIP, TOL_JUMP=TOL_JUMP, BOBMAX=BOBMAX, TOL_CAMP=TOL_CAMP, TOL_CAMA=TOL_CAMA)),
           open(OUT, 'w'), indent=1)
 for x in runs: print('CLIPGATE', x['kind'], x['shot'], '%d-%d' % (x['frame'], x['to']), x['who'], x['val'], x['msg'])
 for n in notes: print('CLIPGATE_BOB', n['shot'], n['bob_hw'])

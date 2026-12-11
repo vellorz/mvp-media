@@ -30,7 +30,25 @@ if mode == 'kneel':      # SUPERSEDED (owner Dec 10: Rick #10 is a GROUND SIT, l
     for i, h in enumerate(hips):
         s = -1 if i == 0 else 1; k = (h[0] + s * 0.05 * L, fl); f = (k[0] + s * 0.15 * L, fl - 0.02 * L)
         d.line([(h[0], h[1] - 4), k, f], fill=col, width=lw, joint='curve'); d.ellipse([k[0] - lw * .7, k[1] - lw * .7, k[0] + lw * .7, k[1] + lw * .7], fill=col)
-elif mode == 'hunch':    # Rick #25 sneak / #03 shout / G159 tool work: torso ~20 deg over, knees softly bent forward, feet planted
+elif mode == 'hunch' and __import__('os').environ.get('HUNCHV', '3') == '3':
+    # hunch v3 (Dec 11, Rick #25 17.8 sneak, full-res strip): the LEAD leg lifts, thigh near horizontal forward, knee ~90 deg, shin hangs
+    # straight down with the foot off the floor; the BACK leg is near straight and carries the weight. Legs leave the back half of the
+    # bottom (hips shifted back along the lean). Small drop (the back leg stays long).
+    E = lambda k, v: float(__import__('os').environ.get(k, v))
+    HD = E('HDROP3', 0.04); drop = HD * L * MPP; fl = bot - HD * L
+    dirx = (1 if LEAN > 0 else -1) * int(E('CARDMIR', -1)); HB = E('HIPBACK', 0.07) * L   # card x mirrored vs the rig lean (checked on a still, Dec 11)
+    hp2 = sorted([rot(h) for h in hips], key=lambda p: p[0] * dirx)          # [back, lead] along the travel
+    hp2 = [(p[0] - dirx * HB, p[1]) for p in hp2]
+    b = hp2[0]; fb_ = (b[0] - dirx * E('BACKFOOT', 0.06) * L, fl)             # back leg: near straight, foot a little behind
+    kb = ((b[0] + fb_[0]) / 2 + dirx * 0.02 * L, (b[1] + fb_[1]) / 2)
+    d.line([b, kb, fb_], fill=col, width=lw, joint='curve')
+    d.ellipse([fb_[0] - lw * 1.6 + min(0, dirx) * lw, fb_[1] - lw * 0.6, fb_[0] + lw * 1.6 + max(0, dirx) * lw, fb_[1] + lw * 0.6], fill=col)
+    l = hp2[1]; TH = math.radians(E('THIGHUP', 0)); TL = E('THIGH3', 0.58) * L; SL = E('SHIN3', 0.32) * L
+    k = (l[0] + dirx * TL * math.cos(TH), l[1] - TL * math.sin(TH) + 0.0)     # knee forward, a touch above the hip
+    f = (k[0] - dirx * E('SHINBACK', 0.04) * L, k[1] + SL)                     # shin hangs down, foot lifted
+    d.line([l, k, f], fill=col, width=lw, joint='curve'); d.ellipse([k[0] - lw * .55, k[1] - lw * .55, k[0] + lw * .55, k[1] + lw * .55], fill=col)
+    d.ellipse([f[0] - lw * 1.4 + min(0, dirx) * lw, f[1] - lw * 0.55, f[0] + lw * 1.4 + max(0, dirx) * lw, f[1] + lw * 0.55], fill=col)
+elif mode == 'hunch':    # v2 (HUNCHV=2). Rick #25 sneak / #03 shout / G159 tool work: torso ~20 deg over, knees softly bent forward, feet planted
     HD = float(__import__('os').environ.get('HDROP', 0.14))   # Dec 11: Rick #25 sneak knees bend deeper than 0.08 L
     drop = HD * L * MPP; fl = bot - HD * L
     dirx = 1 if LEAN > 0 else -1

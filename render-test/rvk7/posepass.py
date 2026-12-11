@@ -1,0 +1,90 @@
+# posepass (motion thread, Dec 11): DEEP POSES (hunch / crouch) as a default-chain pass instead of single-still tests.
+# Rick G134: deep crouch/kneel are PRE-POSED at a cut (held from the first frame of the span, never animated in); Rick #25/#03/G159
+# hunch (sneak, shout, tool work) = torso pitched ~20 deg with the legs bent under it. Recipes = tests/posetest.py (AX.3/AX.5).
+# Ground sit / prone / sneak tube legs stay test recipes (tests/groundsit.py, prone.py, sneak.py): they rebuild the body, not a pass.
+# For each request CH:KIND:FA-FB[:LEAN] (env POSES, comma-separated, or scene['poses'] = same string):
+#   - legs card: mkpose.py draws the pose legs from the character's own packed blegs drawing (torso and legs stay joined at the hip);
+#     a copy of <CH>_body_blegs (+ its _SHW twin) carries it and shows only on FA..FB, the standing legs hide there.
+#   - <CH>_lean rot y keyed to the pose lean, root z dropped by the card's DROP_M, both CONSTANT from FA (pre-posed) and back at FB+1.
+#   - hands (h3, both sides) keyed in front of the belly toward the lean; bezier mids b3/b3b on the shoulder->hand line.
+#   - the head is NOT touched (faces thread owns _hp).
+# Lean sign: hunch card lean = rig lean; crouch card is mirrored (card -LEAN for rig +LEAN) (AX.3/AX.5). LEAN + = screen right.
+#   blender -b X.blend -P posepass.py -- OUT.blend     env POSES="S11_grandma:hunch:740-760:20", POSEPASS=0 off
+import bpy, sys, os, math, subprocess, tempfile, re
+from mathutils import Vector
+OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
+HERE = os.path.dirname(os.path.abspath(__file__)); TMP = tempfile.mkdtemp(prefix='posepass_')
+DEF = {'hunch': 20.0, 'crouch': 55.0}
+HANDS = {'hunch': ((0.12, 0.58), (0.26, 0.62)), 'crouch': ((0.18, 0.42), (0.30, 0.46))}   # (forward x along the lean, z above floor) m
+
+def key(o, path, idx, f, v, interp='CONSTANT'):
+    if not o.animation_data: o.animation_data_create()
+    if not o.animation_data.action: o.animation_data.action = bpy.data.actions.new(o.name + 'Action')
+    fc = o.animation_data.action.fcurves.find(path, index=idx) or o.animation_data.action.fcurves.new(path, index=idx)
+    kp = fc.keyframe_points.insert(f, v)
+    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
+    kp.interpolation = interp; fc.update(); return fc
+
+def hold(o, path, idx, fa, fb, v):   # CONSTANT v on fa..fb, original curve value restored at fb+1 (and kept up to fa-1)
+    fc = o.animation_data.action.fcurves.find(path, index=idx) if o.animation_data and o.animation_data.action else None
+    before = fc.evaluate(fa - 1) if fc else getattr(o, path)[idx]; after = fc.evaluate(fb + 1) if fc else getattr(o, path)[idx]
+    if fc:
+        for k in [k for k in fc.keyframe_points if fa - .5 <= k.co[0] <= fb + .5][::-1]: fc.keyframe_points.remove(k)
+    key(o, path, idx, fa - 1, before); key(o, path, idx, fa, v); key(o, path, idx, fb + 1, after)
+
+def card_png(ob):
+    im = next((n.image for s in ob.material_slots for n in s.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
+    p = os.path.join(TMP, re.sub(r'\W', '_', ob.name) + '.png'); im2 = im.copy(); im2.filepath_raw = p; im2.file_format = 'PNG'; im2.save()
+    return p
+
+def apply(ch, kind, fa, fb, lean):
+    legs = O.get(ch + '_body_blegs')
+    if not legs or kind not in DEF: print('POSEPASS skip', ch, kind, '(no legs card or unknown kind)'); return
+    src = card_png(legs); dst = os.path.join(TMP, ch + '_' + kind + '.png')
+    cl = -lean if kind == 'crouch' else lean
+    out = subprocess.run([os.environ.get('PY', 'python3'), os.path.join(HERE, 'mkpose.py'), src, dst, kind, str(cl)],
+                         capture_output=True, text=True).stdout
+    m = re.search(r'DROP_M ([\d.]+)', out)
+    if not m: print('POSEPASS mkpose failed', ch, out[-300:]); return
+    drop = float(m.group(1)); im = bpy.data.images.load(dst); im.pack()
+    for tw in ('', '_SHW'):
+        L = O.get(ch + '_body_blegs' + tw)
+        if not L: continue
+        P = L.copy(); P.data = L.data; P.animation_data_clear(); P.name = ch + '_body_bpose' + kind + tw
+        for c in L.users_collection: c.objects.link(P)
+        for s in P.material_slots:
+            mt = s.material.copy(); s.link = 'OBJECT'; s.material = mt
+            for n in mt.node_tree.nodes:
+                if n.type == 'TEX_IMAGE': n.image = im
+        P.hide_render = True; key(P, 'hide_render', 0, fa - 1, 1.0); key(P, 'hide_render', 0, fa, 0.0); key(P, 'hide_render', 0, fb + 1, 1.0)
+        hfc = L.animation_data.action.fcurves.find('hide_render') if L.animation_data and L.animation_data.action else None
+        st = [hfc.evaluate(f) if hfc else float(L.hide_render) for f in (fa - 1, fb + 1)]
+        if hfc:
+            for k in [k for k in hfc.keyframe_points if fa - .5 <= k.co[0] <= fb + .5][::-1]: hfc.keyframe_points.remove(k)
+        key(L, 'hide_render', 0, fa - 1, st[0]); key(L, 'hide_render', 0, fa, 1.0); key(L, 'hide_render', 0, fb + 1, st[1])
+        r = O.get(ch + tw); ln = O.get(ch + '_lean' + tw)
+        if r: z0 = (r.animation_data.action.fcurves.find('location', index=2).evaluate(fa) if r.animation_data and r.animation_data.action and r.animation_data.action.fcurves.find('location', index=2) else r.location.z); hold(r, 'location', 2, fa, fb, z0 - drop)
+        if ln: hold(ln, 'rotation_euler', 1, fa, fb, math.radians(lean))
+    sc.frame_set(fa); gp = O[ch].matrix_world.translation.copy(); sgn = 1 if lean >= 0 else -1
+    cam = O.get('cam_' + ch.split('_')[0]) or sc.camera; right = (cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))) if cam else Vector((1, 0, 0))
+    toc = (cam.matrix_world.translation - gp).normalized() if cam else Vector((0, -1, 0))
+    for i, s in enumerate(('-1', '1')):
+        h = O.get(f'{ch}_h3{s}')
+        if not h: continue
+        x, z = HANDS[kind][i]; t = gp + right * (sgn * x) + toc * 0.06 + Vector((0, 0, z + drop))   # gp = dropped root; + drop = the floor
+        loc = h.parent.matrix_world.inverted() @ t if h.parent else t
+        for ax in range(3): hold(h, 'location', ax, fa, fb, loc[ax])
+        ap = O.get(f'{ch}_ap{s}')
+        for nm, k in ((f'{ch}_b3{s}', 0.35), (f'{ch}_b3b{s}', 0.7)):
+            bb = O.get(nm)
+            if bb and ap:
+                w = ap.matrix_world.translation.lerp(t, k) + Vector((0, 0, -0.03)); l2 = bb.parent.matrix_world.inverted() @ w if bb.parent else w
+                for ax in range(3): hold(bb, 'location', ax, fa, fb, l2[ax])
+    print('POSEPASS %s %s %d-%d lean %.0f drop %.3f m' % (ch, kind, fa, fb, lean, drop))
+
+if os.environ.get('POSEPASS', '1') != '0':
+    req = os.environ.get('POSES') or sc.get('poses', '')
+    for item in [x for x in req.split(',') if x.strip()]:
+        p = item.strip().split(':'); fa, fb = map(int, p[2].split('-'))
+        apply(p[0], p[1], fa, fb, float(p[3]) if len(p) > 3 else DEF.get(p[1], 20.0))
+sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('POSEPASS_OK', OUT)

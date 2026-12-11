@@ -175,18 +175,25 @@ def posetilt():
         p = item.strip().split(':'); ch = p[0]; fa, fb = map(int, p[2].split('-'))
         lean = float(p[3]) if len(p) > 3 else POSEDEF.get(p[1], 20.0)
         if (ch + '_hp') not in O: print('POSETILT skip (no hp)', ch); continue
+        # motion posepass measures the lean SIGN per character (roots track the camera), so counter the lean actually keyed on
+        # <ch>_lean (rot y at FA minus FA-1); the POSES number is only a fallback when no _lean / no change is found
+        ln = O.get(ch + '_lean'); rad = None
+        if ln is not None:
+            sc.frame_set(fa - 1); r0 = ln.rotation_euler[1]; sc.frame_set(fa); r1 = ln.rotation_euler[1]
+            if abs(r1 - r0) > math.radians(1.0): rad = r1 - r0
+        tilt = -K * rad if rad is not None else math.radians(-K * lean)
         seen = set()
         for ob in [O[ch + '_hp']] + ([O[ch + '_hp_SHW']] if O.get(ch + '_hp_SHW') else []):
             act, fc = _fc(ob, 'delta_rotation_euler', 1)
             if act.name in seen: continue
             seen.add(act.name)
             for k in [k for k in fc.keyframe_points if fa - 1.5 <= k.co[0] <= fb + 1.5][::-1]: fc.keyframe_points.remove(k)
-            for f, v in ((fa - 1, 0.0), (fa, math.radians(-K * lean)), (fb + 1, 0.0)):
+            for f, v in ((fa - 1, 0.0), (fa, tilt), (fb + 1, 0.0)):
                 kp = fc.keyframe_points.insert(f, v)
                 if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
                 kp.interpolation = 'CONSTANT'
             fc.update()
-        done.append((ch, fa, fb, -K * lean))
+        done.append((ch, fa, fb, round(math.degrees(tilt), 1), 'measured' if rad is not None else 'POSES'))
     if done: print('POSETILT_OK', done)
 
 

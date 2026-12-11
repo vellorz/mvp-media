@@ -8,6 +8,7 @@
 # spans nothing changes. _SHW twin cards share the actions (keyed once).
 #   blender -b X.blend -P walkcad.py -- OUT.blend     env WALKCAD=0 off, SHOTS, STRIDE="st:430,nm:560,br:690" (card px per half cycle,
 #   WALKSPEED (default ON, Dec 11: rule 604 + owner 'copy Rick as identically as possible'; WALKSPEED=0 off) retimes walk spans to Rick's foot-locked speed (see retime()).
+#   ARMSYNC (default ON, ARMSYNC=0 off, GEST .06 m): arm swing follows the new leg phase, see armsync().
 #   STRIDE must match the card set: walkcards16; the old bodycards16b strides were ~0.33-0.43 HW -> STRIDE="st:140,nm:160,br:180" INFERRED)
 import bpy, sys, os, re, json, math
 from collections import defaultdict
@@ -74,6 +75,53 @@ def retime(ch, a, b, f1, f2, P, vt, cards, fcs, idx):
     print('WALKSPEED', ch, 'span %d-%d x%.2f -> walks %d-%d, stands on the mark %d-%d (same arrival mark)' % (a, b, k, a, e0, e0 + 1, b))
     return a, e0
 
+ARMDONE = set()
+def armsync(ch, a, b0, b1, bh, vis_old, ph_new, N):
+    """ARMSYNC (default on, Dec 11): walk arm swing locked to the foot-locked leg phase. Per hand target (h3/b3/b3b, both sides)
+    fit the old walk span as trend + swing (cos/sin of the OLD drawing phase, least squares): that keeps each hand's swing axis,
+    size, side (contralateral) and phase offset as drawn. Rewrite the span with the same swing on the NEW phase, fading to rest
+    over 4 f when the walker stands on the mark (WALKSPEED mid-shot spans), and keep every gesture (residual > GEST m, e.g. a mail
+    throw) at its original frame, so a throw lands where the walker now stands. LINEAR keys on ones."""
+    import numpy as np
+    G = float(os.environ.get('GEST', .06))
+    chg = sum(1 for f in range(a + 1, b0 + 1) if vis_old[f] != vis_old[f - 1])
+    if chg < N - 1: print('ARMSYNC', ch, 'skip: old span %d-%d has under one cycle' % (a, b0)); return
+    for sd in ('-1', '1'):
+        for nm in ('_h3', '_b3', '_b3b'):
+            o = O.get(ch + nm + sd); act = o.animation_data.action if o and o.animation_data else None
+            if not act or (act.name, a) in ARMDONE: continue
+            fcs = [act.fcurves.find('location', index=i) for i in range(3)]
+            if not all(fcs): continue
+            ARMDONE.add((act.name, a))
+            F = list(range(a, b0 + 1)); Y = np.array([[fc.evaluate(f) for fc in fcs] for f in F])
+            ph = np.array([2 * math.pi * vis_old[f] / N for f in F]); t = np.array(F, float) - a
+            X = np.stack([np.ones_like(t), t, np.cos(ph), np.sin(ph)], 1); C = np.linalg.lstsq(X, Y, rcond=None)[0]
+            osc = X[:, 2:] @ C[2:]; res = Y - X @ C
+            share = osc.var(0).sum() / max(1e-12, osc.var(0).sum() + res.var(0).sum())
+            if share < .25: print('ARMSYNC', o.name, 'skip: swing share %.2f' % share); continue
+            R = {f: res[i] for i, f in enumerate(F)}
+            gest = {f for f in F if np.linalg.norm(R[f]) > G}
+            gest = {g for f in gest for g in range(f - 3, f + 4) if a <= g <= b0}
+            orig = {f: np.array([fc.evaluate(f) for fc in fcs]) for f in range(a, bh + 1)}
+            V = {}
+            for f in range(a, bh + 1):
+                to = a + (f - a) * (b0 - a) / max(1, b1 - a) if f <= b1 else b0
+                env = 1.0 if f <= b1 else max(0.0, 1 - (f - b1) / 4.0)
+                v = C[0] + C[1] * (to - a) + env * (math.cos(ph_new[f]) * C[2] + math.sin(ph_new[f]) * C[3]) if f in ph_new else C[0] + C[1] * (to - a)
+                if f in gest: v = v + R[f]
+                w = min(1.0, (f - a) / 3.0); v = (1 - w) * orig[f] + w * v
+                if bh == b0 == b1 and bh - f < 3: w2 = (bh - f) / 3.0; v = (1 - w2) * orig[f] + w2 * v
+                V[f] = v
+            for i, fc in enumerate(fcs):
+                for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= bh + .5][::-1]: fc.keyframe_points.remove(k)
+                for f in range(a, bh + 1):
+                    kp = fc.keyframe_points.insert(f, float(V[f][i]), options={'FAST'})
+                    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, float(V[f][i]))
+                    kp.interpolation = 'LINEAR'
+                fc.update()
+            print('ARMSYNC %s old %d-%d -> walk %d-%d rest to %d swing %.3f m share %.2f gesture frames %d'
+                  % (o.name, a, b0, a, b1, bh, float(np.abs(osc).max()), share, len(gest)))
+
 if os.environ.get('WALKCAD', '1') != '0':
     SH = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
     want = os.environ.get('SHOTS')
@@ -102,6 +150,7 @@ if os.environ.get('WALKCAD', '1') != '0':
                     sc.frame_set(f); P[f] = c0.matrix_world.translation.copy()
                 xs = [v.co.x for v in c0.data.vertices]; mpp = abs(c0.matrix_world.to_scale().x) * (max(xs) - min(xs)) / pxw   # metres per card px (world)
                 step = STRIDE[g] * mpp / (N / 2.0)
+                a0, b0 = a, b
                 if os.environ.get('WALKSPEED', '1') == '1':
                     a, b = retime(ch, a, b, f1, f2, P, STRIDE[g] * mpp / HALF[g], cards, fcs, idx)
                     P = {}
@@ -111,6 +160,12 @@ if os.environ.get('WALKCAD', '1') != '0':
                 for f in range(a, b + 1):
                     if f > a: d += math.hypot(P[f].x - P[f - 1].x, P[f].y - P[f - 1].y)
                     new[f] = (i0 + int(d / step)) % N
+                if os.environ.get('ARMSYNC', '1') != '0':
+                    ph = {}; dd = 0.0
+                    for f in range(a, b + 1):
+                        if f > a: dd += math.hypot(P[f].x - P[f - 1].x, P[f].y - P[f - 1].y)
+                        ph[f] = 2 * math.pi * (i0 + dd / step) / N
+                    armsync(ch, a0, b0, b, max(b, b0), vis, ph, N)
                 after = {i: fcs[i].evaluate(b + 1) for i in idx}
                 for i in idx:
                     fc = fcs[i]

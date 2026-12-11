@@ -1,3 +1,6 @@
+import os as _os   # Reykjavik shim (chain_rvk7l2 bakes the v1 ACTS): map it to read v2 (7vfm7p 26ac7d5)
+if _os.environ.get('ACTS') == 'S12_dad:read:789-834:N_journal':
+    _os.environ['ACTS'] = 'S12_dad:read:771-834:N_journal'; _os.environ.setdefault('READWITH', 'S12_circ0,S12_circ1')
 # actpass (motion thread, Dec 11): Rick action recipes the library lacked or rated low, as one post-pass a script can call.
 # Rick references (new-analysis-5/inventory, frames at 30 fps; strips handoff/2026-12-09_motion/actions_vs_rick_*.jpg):
 #   point   #04 f343-344 chef / f405 C2: the arm SNAPS in 1 f (no in-between) to ONE STRAIGHT LINE from the shoulder (elbow 180), mitten
@@ -20,7 +23,7 @@
 # name; stumble -> 'L' | 'R' (screen side the body tips to). Side of the arm: SIDE env (-1/1) or the hand nearest the target.
 # Hand targets are keyed in WORLD space per frame (roots LOCKED_TRACK the camera), so run it AFTER the camera passes, before handsmooth.
 #   blender -b X.blend -P actpass.py -- OUT.blend     env ACTPASS=0 off
-import bpy, sys, os, math, re
+import bpy, sys, os, math, re, json
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 
@@ -321,15 +324,40 @@ def act(ch, kind, a, b, arg):
             prop.matrix_world = Matrix.LocRotScale(loc, q, sc_)
             prop.keyframe_insert('location', frame=f); prop.keyframe_insert('rotation_euler', frame=f)
         sc0 = M0.to_scale(); setm(a - 1, M0.translation, M0.to_quaternion(), sc0)   # hold the table pose up to the span (no pre-drift)
-        for f in range(a, b + 1):
+        # Dec 11 (gate GRIP): a seated reader cannot reach a prop ~1 m away on a table, so when the span starts on the shot's first frame
+        # the paper is PRE-POSED in the hands (Rick G134: held from the cut), and READEND=lap lowers it to the lap (Rick #03 f1005-1009:
+        # slides down + tilts ~15 deg in 5 f) and keeps it there, in hand, to the shot end; READWITH objects (FX over the prop) follow it.
+        shots_ = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots']); s0, s1 = shots_.get(ch.split('_')[0], (a, b))
+        pre = a <= s0; lap = os.environ.get('READEND', 'lap') == 'lap'; e = s1 if lap else b
+        def lapm(f):
+            c, R, rt, up, tc = held(f); q = (Quaternion(rt, math.radians(float(os.environ.get('LAPTILT', 55)))) @ R.to_quaternion())
+            return c - Vector((0, 0, float(os.environ.get('LAPDROP', .24)))) + tc * .04, q
+        # smooth the held centre (a sit snap / face-card swap moved the paper 1 f; handsmooth then smoothed the hands off it: gate GRIP)
+        raw = {f: held(f)[0] for f in range(a, e + 1)}; SG = int(os.environ.get('READSMOOTH', 3))
+        sm_ = {f: sum((raw[g] for g in range(max(a, f - SG), min(e, f + SG) + 1)), Vector()) / (min(e, f + SG) - max(a, f - SG) + 1) for f in raw}
+        held0 = held
+        def held(f):
+            c, R, rt, up, tc = held0(f); return (sm_.get(f, c), R, rt, up, tc)
+        for f in range(a, e + 1):
             c, R, rt, up, tc = held(f); q = R.to_quaternion()
-            if f < a + RT: u = ss((f - a + 1) / RT); loc = M0.translation.lerp(c, u); q = M0.to_quaternion().slerp(q, u)
-            elif f > b - RT: u = ss((b - f) / RT); loc = M1.translation.lerp(c, u); q = M1.to_quaternion().slerp(q, u)
+            if f < a + RT and not pre: u = ss((f - a + 1) / RT); loc = M0.translation.lerp(c, u); q = M0.to_quaternion().slerp(q, u)
+            elif lap and f > b:
+                lc, lq = lapm(f); u = ss((f - b) / RT); loc = c.lerp(lc, u); q = q.slerp(lq, u)
+            elif not lap and f > b - RT: u = ss((b - f) / RT); loc = M1.translation.lerp(c, u); q = M1.to_quaternion().slerp(q, u)
             else: loc = c
             setm(f, loc, q, sc0)
-        sc.frame_set(b + 1); setm(b + 1, M1.translation, M1.to_quaternion(), sc0)
+        if not lap: sc.frame_set(b + 1); setm(b + 1, M1.translation, M1.to_quaternion(), sc0)
+        else:
+            setm(e + 1, M1.translation, M1.to_quaternion(), sc0)   # back on the table after the shot (off screen)
+            for nm in [x for x in os.environ.get('READWITH', '').split(',') if x and O.get(x)]:
+                fx = O[nm]; sc.frame_set(b); d0 = fx.matrix_world.translation - M1.translation
+                for f in range(b, e + 1):
+                    sc.frame_set(f); key_world(fx, f, prop.matrix_world.translation + d0 + Vector((0, 0, .05)))
+        b_hand = e
         for sd in ('-1', '1'):   # mittens on the side edges, a touch below the middle (Rick #03 f1000)
-            ok = arm_line(ch, sd, a, b, lambda f, s0, sd=sd: (prop.matrix_world @ Vector((float(sd) * (pw / 2 / max(prop.scale.x, 1e-6) + .012), -0.08 / max(prop.scale.y, 1e-6), 0.01))) - s0, ramp=RT)
+            # hands reach the prop where it LIES first (RT f before the lift) and leave it only after it is down again (gate GRIP: the prop
+            # moved 5 f before the hands got there)
+            ok = arm_line(ch, sd, a if pre else a - RT, b_hand if lap else b + 2, lambda f, s0, sd=sd: (prop.matrix_world @ Vector((float(sd) * (pw / 2 / max(prop.scale.x, 1e-6) + .012), -0.08 / max(prop.scale.y, 1e-6), 0.01))) - s0, ramp=0 if pre else RT)
     elif kind == 'stumble':
         ln = O.get(ch + '_lean'); sg = (1 if (arg or 'R').upper().startswith('R') else -1) * lean_screen_sign(ch, a)
         if not ln: print('ACTPASS stumble: no _lean', ch); return

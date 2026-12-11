@@ -41,11 +41,11 @@ def clear(o, a, b):
                 for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fc.keyframe_points.remove(k)
                 fc.update()
 
-def arm_line(ch, sd, a, b, target_fn, ramp=0):
+def arm_line(ch, sd, a, b, target_fn, ramp=0, reach_min=0.0):
     """Straight arm (Rick one-line arm): hand = shoulder + dir * reach, b3/b3b ON the line. ramp>0 eases in over ramp frames."""
     h = O.get(ch + '_h3' + sd); ap = O.get(ch + '_ap' + sd)
     if not h or not ap: return False
-    sc.frame_set(a - 1); rest = h.matrix_world.translation.copy(); reach = max((rest - ap.matrix_world.translation).length * 1.05, .25)
+    sc.frame_set(a - 1); rest = h.matrix_world.translation.copy(); reach = max((rest - ap.matrix_world.translation).length * 1.05, .25, reach_min)
     mids = [(O.get(ch + '_b3' + sd), .35), (O.get(ch + '_b3b' + sd), .7)]
     pre = {o: None for o in [h] + [m for m, _ in mids] if o}
     RET = int(os.environ.get('RET', 4))   # ease back to the planned track over RET f after the beat (a 1-f return read as a JUMP)
@@ -87,6 +87,39 @@ def lean_screen_sign(ch, f):
     sc.frame_set(f)
     return 1 if x1 >= x0 else -1
 
+def hand_card(ch, sd, a, b, card='hand_open'):
+    """Show <ch>_h3<sd>_<card> (+_SHW) instead of the planned hand drawing over a..b (Rick: flat palm on a push, open hand on a point)."""
+    on = O.get(ch + '_h3' + sd + '_' + card)
+    if not on: return
+    others = [o for o in O if o.name.startswith(ch + '_h3' + sd + '_hand') and not o.name.endswith('_SHW') and o != on]
+    for o, vis in [(on, True)] + [(x, False) for x in others]:
+        for tw in ('', '_SHW'):
+            oo = O.get(o.name + tw)
+            if not oo: continue
+            if not oo.animation_data: oo.animation_data_create()
+            if not oo.animation_data.action: oo.animation_data.action = bpy.data.actions.new(oo.name + 'Action')
+            hf = oo.animation_data.action.fcurves.find('hide_render') or oo.animation_data.action.fcurves.new('hide_render')
+            before, after = hf.evaluate(a - 1) if hf.keyframe_points else float(oo.hide_render), hf.evaluate(b + 1) if hf.keyframe_points else float(oo.hide_render)
+            for k in [k for k in hf.keyframe_points if a - .5 <= k.co[0] <= b + 1.5][::-1]: hf.keyframe_points.remove(k)
+            for t, v in ((a - 1, before), (a, 0.0 if vis else 1.0), (b + 1, after)):
+                kp = hf.keyframe_points.insert(t, v); kp.interpolation = 'CONSTANT'
+            hf.update()
+
+def lean_into(ch, a, b, deg, toward, ramp=3):
+    """Body leans deg into a world point (Rick #12 push: ~10 deg into the door)."""
+    ln = O.get(ch + '_lean'); cam = O.get('cam_' + ch.split('_')[0])
+    if not ln or not cam: return
+    sc.frame_set(a); right = cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))
+    sg = (1 if (toward - O[ch].matrix_world.translation).dot(right) >= 0 else -1) * lean_screen_sign(ch, a)
+    if not ln.animation_data: ln.animation_data_create()
+    if not ln.animation_data.action: ln.animation_data.action = bpy.data.actions.new(ln.name + 'Action')
+    fr = ln.animation_data.action.fcurves.find('rotation_euler', index=1) or ln.animation_data.action.fcurves.new('rotation_euler', index=1)
+    b0, b1 = fr.evaluate(a - 1), fr.evaluate(b + 1); th = math.radians(deg) * sg
+    for k in [k for k in fr.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fr.keyframe_points.remove(k)
+    for f, v in ((a - 1, b0), (a + ramp, b0 + th), (b, b0 + th), (b + 4, b1)):
+        kp = fr.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
+    fr.update()
+
 def nearest_side(ch, tp):
     best = None
     for sd in ('-1', '1'):
@@ -107,7 +140,12 @@ def act(ch, kind, a, b, arg):
             def fn(f, s0):   # straight up, a touch outward on the arm's own side (Rick #04: vertical line, mitten up)
                 r = O[ch].matrix_world.translation; out = s0 - r; out.z = 0
                 return Vector((0, 0, 1)) + (out.normalized() * float(os.environ.get('OUTW', .22)) if out.length > 1e-4 else Vector())
-        ok = arm_line(ch, sd, a, b, fn, ramp=0)
+        hd = O.get(ch + '_head'); sc.frame_set(a)
+        rm = 0.0
+        if hd and not tgt:   # body thread: Rick's pointing arm ends ABOVE the head (a long one-line arm), not at its crown
+            top = max((hd.matrix_world @ Vector(c)).z for c in hd.bound_box); rm = top + float(os.environ.get('ABOVE', .12)) - O[ch + '_ap' + sd].matrix_world.translation.z
+        ok = arm_line(ch, sd, a, b, fn, ramp=0, reach_min=rm)
+        hand_card(ch, sd, a, b + 4, os.environ.get('POINTCARD', 'hand_open'))
     elif kind == 'push':
         tgt = O.get(arg)
         if not tgt: print('ACTPASS push: no target', arg); return
@@ -120,7 +158,10 @@ def act(ch, kind, a, b, arg):
         def aim(f, s0):   # Rick #12: the push lands at CHEST height on the object's near face (not at its origin)
             bb = [tgt.matrix_world @ Vector(c) for c in tgt.bound_box]; z0, z1 = min(v.z for v in bb), max(v.z for v in bb)
             c = sum(bb, Vector()) / 8; return Vector((c.x, c.y, min(max(s0.z, z0), z1))) - s0
-        ok = arm_line(ch, sd, a + 2, b, aim, ramp=3)
+        sc.frame_set(a + 2); s0 = O[ch + '_ap' + sd].matrix_world.translation.copy(); dd = aim(a + 2, s0).length
+        ok = arm_line(ch, sd, a + 2, b, aim, ramp=3, reach_min=min(dd, .9))   # palm reaches the surface (Rick: almost full arm length)
+        hand_card(ch, sd, a + 2, b + 4, 'hand_open')
+        lean_into(ch, a + 2, b, float(os.environ.get('PUSHLEAN', 10)), tgt.matrix_world.translation)
     elif kind == 'pull':
         tgt = O.get(arg)
         if not tgt: print('ACTPASS pull: no target', arg); return

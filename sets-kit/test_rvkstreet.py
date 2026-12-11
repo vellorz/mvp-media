@@ -303,6 +303,12 @@ if E("STORYPROPS", "0") == "1":   # S171 blind readers: Rick props carry their o
     G._text("JÓLA", (bx_, fy_ + 0.05, 0.80), 0.13, chalk_, rot=tr_, font=FB_, maxw=0.48, maxh=0.15)
     G._text("BÆKUR", (bx_, fy_ - 0.0, 0.62), 0.13, chalk_, rot=tr_, font=FB_, maxw=0.48, maxh=0.15)
     G._text("TILBOÐ", (bx_, fy_ - 0.05, 0.40), 0.09, chalkr_, rot=tr_, font=FB_, maxw=0.40, maxh=0.11)
+    if E("STREETNAME", "1") == "1":   # S174 street-name enamel plate on a post facing the camera (Rick: plates, shop signs, speed sign)
+        px_, py_ = f3("SNAMEL", "-3.95,7.6,0")[:2]
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.04, depth=2.6, location=(px_, py_, 1.3)); bpy.context.object.data.materials.append(S.flat_mat("rk_snpost", (0.02, 0.02, 0.02), 0.5))
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(px_, py_ - 0.05, 2.45)); pl_ = bpy.context.object; pl_.scale = (1.05, 0.03, 0.26); pl_.data.materials.append(S.flat_mat("rk_snplate", (0.02, 0.08, 0.35), 0.4))
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(px_, py_ - 0.067, 2.45)); pb_ = bpy.context.object; pb_.scale = (0.98, 0.005, 0.20); pb_.data.materials.append(S.flat_mat("rk_snplate_in", (0.02, 0.08, 0.35), 0.4))
+        G._text("LAUGAVEGUR", (px_, py_ - 0.075, 2.45), 0.14, S.flat_mat("rk_sntext", (0.92, 0.92, 0.90), 0.4), rot=(90, 0, 0), font="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", maxw=0.9, maxh=0.17)
     for o_ in [o for o in bpy.data.objects if o.type == "FONT" and o.name not in nf0_]: o_.visible_shadow = False   # chalk sits ON the slate: no floating shadow copy
 if E("PHLAMPS", "0") == "1" and E("PHPROPS", "0") == "1":   # S102 blind reader: lamp = plain cylinder + ball -> Poly Haven street_lamp_01 at the same spots
     for o in [o for o in bpy.data.objects if o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name in ("rk_pole_rvk", "rk_lamp_rvk")]:

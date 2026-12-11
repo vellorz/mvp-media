@@ -209,6 +209,15 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
                             ("metal_jerrycan", (0.95 + dx_, 2.6 + dy_, top), 70)):
             ph(nm, loc, rz)
         BLD.rope_coil((-0.45 + dx_, 1.9 + dy_, top), r1=0.3, rgb=(.66, .52, .30)); BLD.net_drape((1.3 + dx_, 2.2 + dy_, 0.5), size=(1.2, 0.9), sag=0.3, rgb=(.10, .30, .28), seed=5)
+    if E("HARBDRESS", "0") == "1":   # S168 blind readers: 'tidy toy dock, generic stock props' -> Rick themed working clutter in frame: fish stall, rope, nets on crates, floats
+        import buildings as BLD
+        hx_, hy_ = f3("HDL", "-2.3,0.6,0")[:2]
+        BLD.fish_stall((hx_, hy_, top), rz=float(E("HDRZ", "-70")))
+        BLD.rope_coil((-0.15, -3.1, top), r1=0.3, rgb=(.28, .20, .10)); BLD.rope_coil((-0.9, -1.2, top), r1=0.24, rgb=(.62, .20, .10))
+        BLD.net_drape((-1.3, -3.6, 0.98), size=(1.0, 0.8), sag=0.3, rgb=(.08, .32, .30), seed=7)
+        for j_, (fx_, fy_) in enumerate(((0.12, -0.9), (0.15, 0.7), (0.1, 2.4))):   # orange floats strung along the quay edge
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16, location=(fx_, fy_, top + 0.16)); fl_ = bpy.context.object
+            fl_.data.materials.append(S.flat_mat(f"rk_float{j_}", (.85, .22, .04) if j_ % 2 == 0 else (.9, .85, .8), 0.45))
     if E("BOAT2", "0") == "1":   # S86 own-built lofted fishing boats (fallback until Fab boats arrive)
         import buildings as BLD
         BLD.fishing_boat((float(E("FB1X", str(QX + 6.2))), float(E("FB1Y", "16")), -0.9), hull_rgb=f3("BOAT1", ".60,.05,.04"), rz=float(E("BOATRZ", "4")), name="fb1")

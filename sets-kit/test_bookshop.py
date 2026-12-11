@@ -276,7 +276,38 @@ if E("FX", "0") == "1":   # S91: snow falling past the shop windows (between gla
     if E("ROOM360", "0") == "1": FX.snowfall((0.0, float(E("FY", "-2.4")) - 0.3, 0.4), size=(2.2, 0.4, 2.4), count=900, flake=0.008, fall=0.8, drift=(0.2, 0), seed=12)
     for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "POINT"]: FX.lamp_flicker(o, amount=0.04)
     sc.frame_set(int(E("FXFRAME", "120")))
+if E("STOVE", "0") == "1":   # S182 readers: Rick's matched shop r23_009 has chunky themed props (pot-belly stove glow, wall clock) -> own cast-iron stove + pipe + wall clock
+    _sx, _sy = map(float, E("STOVEL", "-0.35,0.75").split(",")); _cx, _cy = (1.9, -1.3); _ang = math.atan2(_cy - _sy, _cx - _sx)
+    _iron = S.flat_mat("rk_stoveiron", (0.025, 0.025, 0.03), 0.45, 0.6); _brass = S.flat_mat("rk_stovebrass", (0.28, 0.17, 0.05), 0.35, 0.9)
+    def _cyl(nm, r, d, loc, mat, rot=(0, 0, 0)):
+        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d, location=loc, rotation=rot, vertices=32); o = bpy.context.object; o.name = nm; o.data.materials.append(mat); return o
+    for _i in range(4):
+        _a = math.radians(45 + 90 * _i); _cyl("stove_leg", 0.025, 0.18, (_sx + 0.17 * math.cos(_a), _sy + 0.17 * math.sin(_a), 0.09), _iron)
+    _cyl("stove_base", 0.27, 0.06, (_sx, _sy, 0.21), _iron); _b = _cyl("stove_body", 0.23, 0.52, (_sx, _sy, 0.50), _iron)
+    _bv = _b.modifiers.new("bv", "BEVEL"); _bv.width = 0.02; _bv.segments = 3
+    _cyl("stove_band", 0.245, 0.04, (_sx, _sy, 0.70), _brass); _cyl("stove_band2", 0.245, 0.03, (_sx, _sy, 0.30), _brass)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.25, location=(_sx, _sy, 0.76)); _d = bpy.context.object; _d.name = "stove_dome"; _d.scale = (1, 1, 0.45); _d.data.materials.append(_iron)
+    _cyl("stove_knob", 0.05, 0.06, (_sx, _sy, 0.89), _brass)
+    _cyl("stove_pipe", 0.065, RH - 0.9, (_sx, _sy, 0.9 + (RH - 0.9) / 2), _iron)
+    _cyl("stove_pipering", 0.075, 0.04, (_sx, _sy, RH - 0.6), _brass)
+    _glow = emit("rk_stoveglow", (1.0, 0.22, 0.02), float(E("STOVEE", "1.6")))
+    _dx, _dy = math.cos(_ang), math.sin(_ang)
+    _cyl("stove_door", 0.085, 0.02, (_sx + _dx * 0.235, _sy + _dy * 0.235, 0.47), _glow, rot=(math.radians(90), 0, _ang + math.radians(90)))
+    _cyl("stove_doorrim", 0.10, 0.015, (_sx + _dx * 0.228, _sy + _dy * 0.228, 0.47), _brass, rot=(math.radians(90), 0, _ang + math.radians(90)))
+    bpy.ops.object.light_add(type="POINT", location=(_sx + _dx * 0.40, _sy + _dy * 0.40, 0.42)); _l = bpy.context.object; _l.data.energy = float(E("STOVEW", "60")); _l.data.color = (1.0, 0.45, 0.15); _l.data.shadow_soft_size = 0.1
+    # wall clock on the pink wall between shelves and window
+    _kx, _kz = map(float, E("CLOCKL", "1.6,2.8").split(",")); _ky = BY - 0.04
+    _cyl("clock_rim", 0.19, 0.06, (_kx, _ky, _kz), S.flat_mat("rk_clockwood", (0.16, 0.07, 0.03), 0.4), rot=(math.radians(90), 0, 0))
+    _cyl("clock_face", 0.16, 0.065, (_kx, _ky, _kz), S.flat_mat("rk_clockface", (0.85, 0.80, 0.66), 0.5), rot=(math.radians(90), 0, 0))
+    _ink = S.flat_mat("rk_clockink", (0.02, 0.02, 0.02), 0.5)
+    for _t in range(12):
+        _a = math.radians(30 * _t); _r = 0.135
+        box("clock_tick", (_kx + _r * math.sin(_a), _ky - 0.036, _kz + _r * math.cos(_a)), (0.008, 0.004, 0.025 if _t % 3 else 0.04), _ink, rot=(0, -_a, 0))
+    box("clock_hr", (_kx + 0.035, _ky - 0.04, _kz + 0.02), (0.012, 0.004, 0.08), _ink, rot=(0, math.radians(-60), 0))
+    box("clock_min", (_kx - 0.02, _ky - 0.042, _kz + 0.05), (0.008, 0.004, 0.12), _ink, rot=(0, math.radians(20), 0))
+    print("STOVE at", _sx, _sy, "CLOCK at", _kx, _kz)
 if E("CEILTIN", "0") == "1":   # S181 matched shop ref r23_009 has a pressed-tin ceiling
     import rickfinish as _RF2; _tm = _RF2.tin_ceiling_mat("rk_ceiltin_bs")
     for _o in [o for o in bpy.data.objects if o.name.startswith("ceiling")]: _o.data.materials.clear(); _o.data.materials.append(_tm)
+if E("SAVEBLEND", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVEBLEND", ""))   # S182 probe hook
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

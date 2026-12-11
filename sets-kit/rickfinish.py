@@ -296,3 +296,48 @@ def flatten_mats(sc=None, k=None, skip=None):
             elif n.type == "BUMP": n.inputs["Strength"].default_value *= (1 - k)
     print("FLATMAT", len(mats), "materials", n_tex, "textures flattened k", k)
     return n_tex
+
+
+def hero_cumulus(sc=None, dist=None, side=None, z=None, size=None, dens=None, seed=None):
+    """S176 blind readers (day street vs Rick #24 town): Rick's day sky carries ONE big lit volumetric cumulus; ours is a flat
+    saturated blue with painted streaks. Metaball cluster -> mesh, displaced edge, Principled Volume with noise density,
+    placed relative to the camera (dist m ahead, side m to the right, z m up). HEROCU=1 turns it on (grade_rick hook)."""
+    import bpy, random
+    from mathutils import Vector
+    sc = sc or bpy.context.scene; cam = sc.camera; bpy.context.view_layer.update()
+    dist = dist or float(E("HEROD", "160")); side = side if side is not None else float(E("HEROX", "40"))
+    z = z or float(E("HEROZ", "38")); size = size or float(E("HEROS", "26")); dens = dens or float(E("HERODEN", "0.06"))
+    rnd = random.Random(seed or int(E("HEROSEED", "3")))
+    f = cam.matrix_world.to_3x3() @ Vector((0, 0, -1)); f.z = 0; f.normalize(); r = Vector((f.y, -f.x, 0))
+    c = cam.matrix_world.translation.copy(); c.z = 0; c = c + f * dist + r * side; c.z = z
+    mb = bpy.data.metaballs.new("cloudhero_mb"); mb.resolution = size / 14; mb.threshold = 0.6
+    ob = bpy.data.objects.new("hero_cu", mb); sc.collection.objects.link(ob); ob.location = c
+    for i in range(int(E("HERON", "14"))):   # flat-ish base, piled taller lobes on top
+        e = mb.elements.new(); u = rnd.uniform(-1, 1); v = rnd.uniform(-0.4, 0.4)
+        e.co = (u * size * 0.9, v * size * 0.5, abs(rnd.gauss(0, 0.35)) * size * (1.2 - abs(u) * 0.7)); e.radius = size * rnd.uniform(0.35, 0.6)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    mo = bpy.data.objects.new("hero_cu_mesh", me); sc.collection.objects.link(mo); mo.location = c
+    bpy.data.objects.remove(ob)
+    m = bpy.data.materials.new("rk_herocu"); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links
+    for n in list(N):
+        if n.type != "OUTPUT_MATERIAL": N.remove(n)
+    out = [n for n in N if n.type == "OUTPUT_MATERIAL"][0]
+    pv = N.new("ShaderNodeVolumePrincipled"); pv.inputs["Color"].default_value = (*f3("HEROC", "1,.98,.96"), 1)
+    pv.inputs["Anisotropy"].default_value = 0.35
+    pv.inputs["Emission Color"].default_value = (*f3("HEROEC", "1,.97,.92"), 1)   # cheap multiple-scatter: keeps lit tops white under a low sun
+    tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0 / size * 4; nz.inputs["Detail"].default_value = 6
+    L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.38; mr.inputs["From Max"].default_value = 0.62
+    mr.inputs["To Min"].default_value = 0.0; mr.inputs["To Max"].default_value = dens
+    L.new(nz.outputs["Fac"], mr.inputs["Value"]); L.new(mr.outputs["Result"], pv.inputs["Density"])
+    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; em.inputs[1].default_value = float(E("HEROE", "6")); L.new(mr.outputs["Result"], em.inputs[0])
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])   # belly darker: emission ramps up with height
+    hz = N.new("ShaderNodeMapRange"); hz.inputs["From Min"].default_value = -size * 0.2; hz.inputs["From Max"].default_value = size * 0.6
+    hz.inputs["To Min"].default_value = 0.35; hz.inputs["To Max"].default_value = 1.0; L.new(sep.outputs["Z"], hz.inputs["Value"])
+    em2 = N.new("ShaderNodeMath"); em2.operation = "MULTIPLY"; L.new(em.outputs[0], em2.inputs[0]); L.new(hz.outputs["Result"], em2.inputs[1])
+    L.new(em2.outputs[0], pv.inputs["Emission Strength"])
+    L.new(pv.outputs["Volume"], out.inputs["Volume"]); me.materials.append(m)
+    mo.visible_shadow = False
+    print("HEROCU at", tuple(round(x, 1) for x in c))
+    return mo

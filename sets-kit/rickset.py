@@ -708,6 +708,19 @@ def stylised_car2(loc, kind="sedan", color=(0.42, 0.004, 0.025), rz=0.0, lights_
         bx("intake", (fx - 0.02, 0, k["bot"] + 0.12), (0.06, W * 0.55, 0.09), dk, 0.02)
         bx("rdiff", (rx_ - 0.01, 0, k["bot"] + 0.09), (0.05, W * 0.55, 0.07), dk, 0.02)
         bx("plate_f", (fx + 0.035, 0, k["bot"] + 0.22), (0.01, 0.36, 0.09), flat_mat("rk_plate", (0.85, 0.85, 0.8), 0.5), 0.0)
+        if os.environ.get("PLATETXT", "0") == "1":   # S175 blind readers praise Rick's 'detailed car with plate': own Icelandic-style plate (blue rim, black letters), front + rear
+            _rq = random.Random(name); _pt = os.environ.get("PLATESTR") or "%s%s %d" % (_rq.choice("ARKSYTUM"), _rq.choice("BEHJLNPZ"), _rq.randint(100, 999)); _pf = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+            bx("plate_r", (rx_ - 0.035, 0, k["bot"] + 0.30), (0.01, 0.36, 0.09), flat_mat("rk_plate", (0.85, 0.85, 0.8), 0.5), 0.0)
+            for _fr in (True, False):
+                _z = k["bot"] + (0.22 if _fr else 0.30); _sg = 1 if _fr else -1
+                bx("platerim", ((fx + 0.034) if _fr else (rx_ - 0.034), 0, _z), (0.008, 0.38, 0.105), flat_mat("rk_platerim", (0.02, 0.10, 0.45), 0.5), 0.0)
+                bpy.ops.object.text_add(location=(surf(0, _z, _fr) + _sg * 0.032, 0, _z)); _t = bpy.context.object
+                _t.data.body = _pt; _t.data.size = 0.075; _t.data.align_x = "CENTER"; _t.data.align_y = "CENTER"; _t.data.extrude = 0.001
+                _t.data.font = bpy.data.fonts.load(_pf, check_existing=True); _t.rotation_euler = (math.radians(90), 0, math.radians(90 * _sg))
+                _t.data.materials.append(flat_mat("rk_platetxt", (0.01, 0.01, 0.01), 0.5)); _t.visible_shadow = False
+                bpy.context.view_layer.update()
+                if _t.dimensions.x > 0.30: _t.data.size *= 0.30 / _t.dimensions.x
+                objs.append(_t)
         # door seams + door handles via the paint material (object X bands under the beltline)
         pm = paint.copy(); pm.name = paint.name + "_seam"; body.data.materials[0] = pm
         N_, L_ = pm.node_tree.nodes, pm.node_tree.links; pb = N_["Principled BSDF"]

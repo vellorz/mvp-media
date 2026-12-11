@@ -364,3 +364,34 @@ def tin_ceiling_mat(name="rk_ceiltin"):
     hh = Nc.new("ShaderNodeMath"); hh.operation = "ADD"; Lc.new(sn.outputs[0], hh.inputs[0]); Lc.new(rr2.outputs[0], hh.inputs[1])
     bpc = Nc.new("ShaderNodeBump"); bpc.inputs["Strength"].default_value = 0.6; bpc.inputs["Distance"].default_value = 0.01; Lc.new(hh.outputs[0], bpc.inputs["Height"]); Lc.new(bpc.outputs[0], pc.inputs["Normal"])
     return ceil
+
+
+def stove(loc, cam_xy, ceil_h=3.0, glow=None, watts=None, name="stove"):
+    """S183: own pot-belly stove (S182 print shop) as a shared builder: iron body + brass bands + dome + pipe to the
+    ceiling + deep-orange glowing door turned to the camera + warm point light. AgX whites out strong emission: keep ~1.6."""
+    import bpy, math
+    sx, sy = loc; ang = math.atan2(cam_xy[1] - sy, cam_xy[0] - sx); dx, dy = math.cos(ang), math.sin(ang)
+    def mat(nm, rgb, r, m=0.0):
+        x = bpy.data.materials.get(nm)
+        if x: return x
+        x = bpy.data.materials.new(nm); x.use_nodes = True; p = x.node_tree.nodes["Principled BSDF"]
+        p.inputs["Base Color"].default_value = (*rgb, 1); p.inputs["Roughness"].default_value = r; p.inputs["Metallic"].default_value = m; return x
+    iron = mat("rk_stoveiron", (0.025, 0.025, 0.03), 0.45, 0.6); brass = mat("rk_stovebrass", (0.28, 0.17, 0.05), 0.35, 0.9)
+    g = bpy.data.materials.new(name + "_glow"); g.use_nodes = True; N = g.node_tree.nodes; e = N.new("ShaderNodeEmission")
+    e.inputs["Color"].default_value = (1.0, 0.22, 0.02, 1); e.inputs["Strength"].default_value = glow or float(E("STOVEE", "1.6"))
+    g.node_tree.links.new(e.outputs[0], N["Material Output"].inputs[0])
+    def cyl(nm, r, d, l, m, rot=(0, 0, 0)):
+        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d, location=l, rotation=rot, vertices=32); o = bpy.context.object; o.name = nm; o.data.materials.append(m); return o
+    for i in range(4):
+        a = math.radians(45 + 90 * i); cyl(name + "_leg", 0.025, 0.18, (sx + 0.17 * math.cos(a), sy + 0.17 * math.sin(a), 0.09), iron)
+    cyl(name + "_base", 0.27, 0.06, (sx, sy, 0.21), iron); b = cyl(name + "_body", 0.23, 0.52, (sx, sy, 0.50), iron)
+    bv = b.modifiers.new("bv", "BEVEL"); bv.width = 0.02; bv.segments = 3
+    cyl(name + "_band", 0.245, 0.04, (sx, sy, 0.70), brass); cyl(name + "_band2", 0.245, 0.03, (sx, sy, 0.30), brass)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.25, location=(sx, sy, 0.76)); d = bpy.context.object; d.name = name + "_dome"; d.scale = (1, 1, 0.45); d.data.materials.append(iron)
+    cyl(name + "_knob", 0.05, 0.06, (sx, sy, 0.89), brass)
+    cyl(name + "_pipe", 0.065, ceil_h - 0.9, (sx, sy, 0.9 + (ceil_h - 0.9) / 2), iron); cyl(name + "_pipering", 0.075, 0.04, (sx, sy, ceil_h - 0.6), brass)
+    rr = (math.radians(90), 0, ang + math.radians(90))
+    cyl(name + "_door", 0.085, 0.02, (sx + dx * 0.235, sy + dy * 0.235, 0.47), g, rot=rr); cyl(name + "_doorrim", 0.10, 0.015, (sx + dx * 0.228, sy + dy * 0.228, 0.47), brass, rot=rr)
+    bpy.ops.object.light_add(type="POINT", location=(sx + dx * 0.40, sy + dy * 0.40, 0.42)); l = bpy.context.object
+    l.data.energy = watts or float(E("STOVEW", "60")); l.data.color = (1.0, 0.45, 0.15); l.data.shadow_soft_size = 0.1
+    print("STOVE", name, "at", sx, sy)

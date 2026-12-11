@@ -285,4 +285,7 @@ if float(E("IHAZE", "0")) > 0 and sc.world is None: sc.world = bpy.data.worlds.n
 if float(E("IHAZE", "0")) > 0: R.haze(start=float(E("IHAZES", "1.5")), depth=float(E("IHAZED", "6")), amount=float(E("IHAZE")), color=f3("IHAZEC", ".45,.32,.20"))   # S139 readers: "no atmospheric haze" in interiors
 sc.cycles.diffuse_bounces = int(E("DIFFB", "4"))   # S133 readers: "photoreal GI" -> fewer bounces = crisper key/shadow contrast
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "-0.6")))
+if E("STOVE", "0") == "1":   # S183 shared stove (rickfinish.stove): warm practical glow the matched interior refs have
+    import rickfinish as _RFS; _RFS.stove(tuple(map(float, E("STOVEL", "-2.2,1.6").split(","))), (cam.location.x, cam.location.y), RH)
+if E("SAVEBLEND", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVEBLEND", ""))
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

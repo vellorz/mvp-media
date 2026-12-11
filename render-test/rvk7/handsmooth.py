@@ -5,11 +5,11 @@
 # additive layer is not baked in), find frames whose point leaves its neighbours' midpoint by > TOL, pull them toward the midpoint (1-2-1), repeat
 # up to ITER times, and write per-frame keys only where something changed. Frames next to a shot cut or a body/leg/sit card swap (a pose
 # snap) are left alone. _SHW twins share actions: one pass per action. Run AFTER gestsnap, BEFORE idlefloor.
-#   blender -b X.blend -P handsmooth.py -- OUT.blend    env HANDSMOOTH=0 off, TOL (.03), ITER (6), SHOTS
+#   blender -b X.blend -P handsmooth.py -- OUT.blend    env HANDSMOOTH=0 off, TOL (.025), ITER (6), SHOTS
 import bpy, sys, os, re, json
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
-TOL = float(os.environ.get('TOL', .03)); ITER = int(os.environ.get('ITER', 6))
+TOL = float(os.environ.get('TOL', .025)); ITER = int(os.environ.get('ITER', 6))
 
 def swaps(ch):   # frames where any body / legs / sit card of the character toggles visibility = pose snaps
     out = set()

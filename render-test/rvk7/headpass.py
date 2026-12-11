@@ -1,4 +1,4 @@
-# vendored from ygfz4h 21aacca1 gap-audit/kit/face2/headpass.py (faces thread owns it; re-vendor on update)
+# vendored from ygfz4h 04a79ed8 gap-audit/kit/face2/headpass.py (faces thread owns it; re-vendor on update). HP_MODE=fit runs LAST before clipgate.
 """headpass (faces thread, Dec 10 2026; owner v4 note: only the postman bobbed, hasty): ONE head-motion pass for every standing or
 seated character on a BUILT blend, so all heads live the same way (Rick FM1: the head drifts/bobs on most face-frames).
 Split with the motion thread: this pass owns <inst>_hp (head pivot: hair, hats, face cards ride it); idlefloor.py owns _lean/hands
@@ -9,10 +9,11 @@ x +-AX m, z +-AZ m, roll +-AR deg, phase/freq seeded per character so heads neve
 (.023/.016 HW at the 0.43 m head: inside Rick's 0.02-0.04 HW talk bob, above his 0.005-0.02 drift), AR 1.2 deg.
 Implemented as additive SIN F-modifiers restricted to each still segment (>= 12 f, 4 f blend in/out) on hp location x/z +
 rotation y; existing keys (react, eyeline, sit) stay underneath.
-   blender -b X.blend -P headpass.py -- OUT.blend      env SHOTS=S12,S13 (default: scene['shots']); HEADPASS=0 off; HP_AX/HP_AZ/HP_AR/HP_HZ override; HP_WALK=.05 m/16 f
+   blender -b X.blend -P headpass.py -- OUT.blend      env HP_MODE=all|drift|fit (fit = gate-metric cap, run it LAST, right before clipgate); SHOTS=S12,S13 (default: scene['shots']); HEADPASS=0 off; HP_AX/HP_AZ/HP_AR/HP_HZ override; HP_WALK=.05 m/16 f
 Talk bob on spoken lines (rule 635) is not in the pilot (narration only); add facemotion R8 keys via headbob.key() when a
 character speaks."""
 import bpy, sys, os, math, re, zlib
+from mathutils import Vector
 
 E = lambda k, d: float(os.environ.get(k, d))
 AX, AZ, AR, HZ = E('HP_AX', .010), E('HP_AZ', .007), E('HP_AR', 1.2), E('HP_HZ', .50)
@@ -161,7 +162,80 @@ def run():
     print('HEADPASS_OK', len(done), done[:8])
 
 
+def _inview(cam, p):
+    from bpy_extras.object_utils import world_to_camera_view
+    v = world_to_camera_view(bpy.context.scene, cam, p)
+    return 0 <= v.x <= 1 and 0 <= v.y <= 1 and v.z > 0
+
+
+def _measure(S, lo, hi, ch, cam):
+    """the clipgate BOB metric itself: hp world z - root world z on in-view frames, 9-frame detrend; + hp parent-space 3x3 inverse"""
+    sc = bpy.context.scene; O = bpy.data.objects; T = {c: [] for c in ch}
+    for f in range(lo, hi + 1):
+        sc.frame_set(f)
+        for c in ch:
+            hp = O[c + '_hp']; w = hp.matrix_world.translation
+            if cam and not _inview(cam, w): continue
+            pm = (hp.parent.matrix_world @ hp.matrix_parent_inverse) if hp.parent else None
+            T[c].append((f, w.z - O[c].matrix_world.translation.z, pm.to_3x3().inverted() if pm else None))
+    R = {}
+    for c, t in T.items():
+        if len(t) < 12: continue
+        z = [x[1] for x in t]
+        r = [z[i] - sum(z[max(0, i - 4):i + 5]) / len(z[max(0, i - 4):i + 5]) for i in range(len(z))]
+        R[c] = (t, r, (max(r) - min(r)) / HWG)
+    return R
+
+
+HWG = E('HW', .35)
+
+
+def fit():
+    """HEADFIT (run LAST, after idlefloor and every pass that moves _lean/_whole/roots, right before clipgate): measures the gate's own
+    BOB metric (hp world z minus root z, 9-frame detrend, HW .35) and scales the residual down where it is over the cap, with keyed
+    delta_location on <inst>_hp (its own channel: keys, react, drift modifiers stay). Targets: absolute HP_FITMAX .08 HW (gate .10),
+    relative: never above max(.03, 2.5 x shot median) (gate: 3x). Why: headcap edited only hp's OWN z keys, but the v6 day pops
+    (S08 bookseller .238 f511, S11 boy .104 f730) ride the parent chain, so the gate still failed."""
+    if os.environ.get('HEADFIT', '1') == '0': print('HEADFIT off'); return
+    sc = bpy.context.scene; O = bpy.data.objects
+    FMAX = E('HP_FITMAX', .08); REL = E('HP_FITREL', 2.5)
+    fixed = []
+    for S, (a, b) in sorted(_shots(sc).items()):
+        ch = _chars(S); cam = O.get('cam_' + S)
+        if not ch: continue
+        lo, hi = a + 3, b - 3
+        for it in range(3):
+            R = _measure(S, lo, hi, ch, cam)
+            if not R: break
+            amps = sorted(v[2] for v in R.values()); med = amps[len(amps) // 2]
+            lim = lambda v: min(FMAX, max(.03, REL * max(med, .005))) if len(R) > 1 else FMAX
+            bad = {c: v for c, v in R.items() if v[2] > lim(v[2]) + 1e-4}
+            if not bad: break
+            for c, (t, r, amp) in bad.items():
+                k = lim(amp) / amp
+                hp = O[c + '_hp']; obs = [hp] + ([O[c + '_hp_SHW']] if O.get(c + '_hp_SHW') else []); seen = set()
+                for ob in obs:
+                    act, fc = _fc(ob, 'delta_location', 2)
+                    acts = [(_fc(ob, 'delta_location', i)) for i in (0, 1)]
+                    if act.name in seen: continue
+                    seen.add(act.name)
+                    fcs = [acts[0][1], acts[1][1], fc]
+                    for (f, _, M), dv in zip(t, r):
+                        dz = (k - 1.0) * dv
+                        loc = (M @ Vector((0, 0, dz))) if M is not None else Vector((0, 0, dz))
+                        for i in range(3):
+                            v0 = fcs[i].evaluate(f) + loc[i]
+                            kp = fcs[i].keyframe_points.insert(f, v0, options={'FAST'})
+                            if kp is not None: kp.interpolation = 'LINEAR'
+                    for x in fcs: x.update()
+                if it == 0: fixed.append((S, c, round(amp, 3), round(lim(amp), 3)))
+        R = _measure(S, lo, hi, ch, cam) if any(x[0] == S for x in fixed) else None
+        if R: print('HEADFIT', S, {c: round(v[2], 3) for c, v in R.items()})
+    print('HEADFIT_OK', fixed)
+
+
 if __name__ == '__main__':
-    run()
+    if os.environ.get('HP_MODE', 'all') in ('all', 'drift'): run()
+    if os.environ.get('HP_MODE', 'all') in ('all', 'fit'): fit()
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     if a and a[0].endswith('.blend'): bpy.ops.wm.save_as_mainfile(filepath=a[0])

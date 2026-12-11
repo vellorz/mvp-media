@@ -17,7 +17,8 @@ from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 HERE = os.path.dirname(os.path.abspath(__file__)); TMP = tempfile.mkdtemp(prefix='posepass_')
 DEF = {'hunch': 20.0, 'crouch': 35.0}   # crouch 55 tipped the torso flat over stub legs (~50 %); 35 + headpass posetilt ~60 % (Dec 11)
-HANDS = {'hunch': ((0.12, 0.58), (0.26, 0.62)), 'crouch': ((0.18, 0.42), (0.30, 0.46))}   # (forward x along the lean, z above floor) m
+HANDS = {'hunch': ((0.02, 0.70), (0.20, 0.68)),   # Rick #25/#03: both forearms up in front of the chest
+          'crouch': ((0.18, 0.42), (0.30, 0.46))}   # (forward x along the lean, z above floor) m
 
 def key(o, path, idx, f, v, interp='CONSTANT'):
     if not o.animation_data: o.animation_data_create()
@@ -73,14 +74,15 @@ def apply(ch, kind, fa, fb, lean):
     for i, s in enumerate(('-1', '1')):
         h = O.get(f'{ch}_h3{s}')
         if not h: continue
-        x, z = HANDS[kind][i]; t = gp + right * (sgn * x) + toc * 0.06 + Vector((0, 0, z + drop))   # gp = dropped root; + drop = the floor
+        x, z = HANDS[kind][i]; t = gp + right * (sgn * x) + toc * (0.10 if kind == 'hunch' else 0.06) + Vector((0, 0, z + drop))   # gp = dropped root; + drop = the floor
         loc = h.parent.matrix_world.inverted() @ t if h.parent else t
         for ax in range(3): hold(h, 'location', ax, fa, fb, loc[ax])
         ap = O.get(f'{ch}_ap{s}')
         for nm, k in ((f'{ch}_b3{s}', 0.35), (f'{ch}_b3b{s}', 0.7)):
             bb = O.get(nm)
             if bb and ap:
-                w = ap.matrix_world.translation.lerp(t, k) + Vector((0, 0, -0.03)); l2 = bb.parent.matrix_world.inverted() @ w if bb.parent else w
+                ew = (1 if (ap.matrix_world.translation - gp).dot(right) > 0 else -1) * float(os.environ.get('ELBOW', .07)) * (k / 0.7)   # elbows out (Rick #25 bent forearms read beside the torso)
+                w = ap.matrix_world.translation.lerp(t, k) + Vector((0, 0, -0.03)) + right * ew; l2 = bb.parent.matrix_world.inverted() @ w if bb.parent else w
                 for ax in range(3): hold(bb, 'location', ax, fa, fb, l2[ax])
     print('POSEPASS %s %s %d-%d lean %.0f drop %.3f m' % (ch, kind, fa, fb, lean, drop))
 

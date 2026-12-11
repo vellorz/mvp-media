@@ -91,7 +91,45 @@ def lean_screen_sign(ch, f):
 def hand_card(ch, sd, a, b, card='hand_open'):
     """Show <ch>_h3<sd>_<card> (+_SHW) instead of the planned hand drawing over a..b (Rick: flat palm on a push, open hand on a point)."""
     on = O.get(ch + '_h3' + sd + '_' + card)
+    if not on and card != 'hand_open':   # Dec 11: faces thread hand_point cards (ygfz4h ba2121c5 bodycards16b): build from the hand_open card + its twin
+        base = O.get(ch + '_h3' + sd + '_hand_open')
+        im0 = next((n.image for s in base.material_slots for n in s.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None) if base else None
+        if im0:
+            fn = im0.name.replace('hand_open', card)
+            d0 = os.path.dirname(bpy.path.abspath(im0.filepath)) if im0.filepath else ''
+            path = next((os.path.join(d, fn) for d in (os.environ.get('BODYDIR'), d0, '/home/user/r31/render-test/rvk3/bodycards16b', '/root/bc16b_pt') if d and os.path.exists(os.path.join(d, fn))), None)
+            if path:
+                im = bpy.data.images.load(path, check_existing=True); im.pack()
+                for tw in ('', '_SHW'):
+                    bo = O.get(base.name + tw)
+                    if not bo: continue
+                    no = bo.copy(); no.name = ch + '_h3' + sd + '_' + card + tw; no.animation_data_clear(); no.hide_render = True
+                    for c in bo.users_collection: c.objects.link(no)
+                    for sl in no.material_slots:
+                        mt = sl.material.copy(); sl.link = 'OBJECT'; sl.material = mt
+                        for n in mt.node_tree.nodes:
+                            if n.type == 'TEX_IMAGE': n.image = im
+                on = O.get(ch + '_h3' + sd + '_' + card)
+            else: print('ACTPASS no', fn, '-> hand_open'); card = 'hand_open'; on = base
     if not on: return
+    if card == 'hand_point' and on.parent and os.environ.get('POINTAIM', '1') != '0':
+        # the finger runs card-DOWN; turn the card about its normal (local Y) so it runs along shoulder->hand, pivoting on the mitten
+        im = next((n.image for s_ in on.material_slots for n in s_.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
+        ap, h = O.get(ch + '_ap' + sd), O.get(ch + '_h3' + sd)
+        if im and ap and h:
+            import numpy as np
+            w_, h_ = im.size; al = np.array(im.pixels[:]).reshape(h_, w_, 4)[::-1, :, 3] > .4   # rows top-down
+            rows = np.nonzero(al.any(1))[0]; cols = np.nonzero(al.any(0))[0]
+            r_top = rows[0] + (cols[-1] - cols[0]) / 2.0                                     # mitten centre row (finger hangs below it)
+            zs = [v.co.z for v in on.data.vertices]; z0, z1 = min(zs), max(zs); pz = z1 - r_top / h_ * (z1 - z0)
+            sc.frame_set(min(a + 3, b)); dw = h.matrix_world.translation - ap.matrix_world.translation
+            dl = on.parent.matrix_world.to_3x3().inverted() @ dw; th = math.atan2(-dl.x, -dl.z)
+            base_loc = on.location.copy(); nl = base_loc + Vector((0, 0, pz)) - Vector((pz * math.sin(th), 0, pz * math.cos(th)))
+            for tw in ('', '_SHW'):
+                oo = O.get(on.name + tw)
+                if not oo: continue
+                oo.rotation_euler.y = th; oo.location = nl
+            print('ACTPASS point card aim %.0f deg' % math.degrees(th))
     others = [o for o in O if o.name.startswith(ch + '_h3' + sd + '_hand') and not o.name.endswith('_SHW') and o != on]
     for o, vis in [(on, True)] + [(x, False) for x in others]:
         for tw in ('', '_SHW'):
@@ -146,7 +184,7 @@ def act(ch, kind, a, b, arg):
         if hd and not tgt:   # body thread: Rick's pointing arm ends ABOVE the head (a long one-line arm), not at its crown
             top = max((hd.matrix_world @ Vector(c)).z for c in hd.bound_box); rm = top + float(os.environ.get('ABOVE', .12)) - O[ch + '_ap' + sd].matrix_world.translation.z
         ok = arm_line(ch, sd, a, b, fn, ramp=0, reach_min=rm)
-        hand_card(ch, sd, a, b + 4, os.environ.get('POINTCARD', 'hand_open'))
+        hand_card(ch, sd, a, b + 4, os.environ.get('POINTCARD', 'hand_point'))
     elif kind == 'push':
         tgt = O.get(arg)
         if not tgt: print('ACTPASS push: no target', arg); return

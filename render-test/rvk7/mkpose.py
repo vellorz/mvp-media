@@ -31,12 +31,13 @@ if mode == 'kneel':      # SUPERSEDED (owner Dec 10: Rick #10 is a GROUND SIT, l
         s = -1 if i == 0 else 1; k = (h[0] + s * 0.05 * L, fl); f = (k[0] + s * 0.15 * L, fl - 0.02 * L)
         d.line([(h[0], h[1] - 4), k, f], fill=col, width=lw, joint='curve'); d.ellipse([k[0] - lw * .7, k[1] - lw * .7, k[0] + lw * .7, k[1] + lw * .7], fill=col)
 elif mode == 'hunch':    # Rick #25 sneak / #03 shout / G159 tool work: torso ~20 deg over, knees softly bent forward, feet planted
-    drop = 0.08 * L * MPP; fl = bot - 0.08 * L
+    HD = float(__import__('os').environ.get('HDROP', 0.14))   # Dec 11: Rick #25 sneak knees bend deeper than 0.08 L
+    drop = HD * L * MPP; fl = bot - HD * L
     dirx = 1 if LEAN > 0 else -1
     for i, h in enumerate(hips):
         hp = rot(h); s = -1 if i == 0 else 1
         f = (h[0] + s * 0.03 * L, fl)                                                  # feet stay under the original hips
-        k = ((hp[0] + f[0]) / 2 + dirx * 0.13 * L, (hp[1] + f[1]) / 2)                 # knee pushed forward, mid-height
+        k = ((hp[0] + f[0]) / 2 + dirx * float(__import__('os').environ.get('HKNEE', 0.18)) * L, (hp[1] + f[1]) / 2)                 # knee pushed forward, mid-height
         d.line([hp, k, f], fill=col, width=lw, joint='curve'); d.ellipse([k[0] - lw * .55, k[1] - lw * .55, k[0] + lw * .55, k[1] + lw * .55], fill=col)
         d.ellipse([f[0] - lw * 1.6, f[1] - lw * 0.6, f[0] + lw * 1.6 + dirx * lw, f[1] + lw * 0.6], fill=col)
 else:                    # Rick #13 crouch: torso pitched over; thighs run forward from the hip, knees up, shins back down to the feet

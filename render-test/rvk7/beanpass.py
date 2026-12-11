@@ -11,4 +11,5 @@ if os.environ.get('BEAN16', '1') != '0':
     body_of.update(BODY16)
     done = bean16.post(body_of=body_of)
     if not done: raise SystemExit('BEANPASS found no characters')
+    if os.environ.get('KIDS'): print('KIDPOST', bean16.kidpost())   # ygfz4h 61d7dbc5+: Rick kids = adult bean rows, whole kid x .72
 bpy.ops.wm.save_as_mainfile(filepath=OUT); print('BEANPASS_OK', OUT)

@@ -12,6 +12,7 @@
 #           edge with both hands on it, then lies/stands on top. arg = object; the root ends on its top at the near side + CLIMBIN m.
 #   carry   #22 f377-389 C1: a big object held in FRONT of the torso with both hands (it hides most of the body), walk unchanged.
 #           arg = object (moved with the character each frame; hands on its left/right sides). CARRYZ (.62 m, chest height like Rick #22).
+#   show    #12 f385-391 (show phone): one straight arm snaps the prop up to face height toward the lens in 2 f, held; arg = prop
 #   stumble #12 f179-197 C (pulled/shoved): torso tilts 30-35 deg toward DIR over ~6 f, head jerks with it, one leg kicked back
 #           (stride drawing), recovers upright in ~3 f at the end.
 # Requests: ACTS="CH:kind:F1-F2[:arg]" comma-separated, or scene['acts'] (same string). arg: point -> 'up' | object name; push -> object
@@ -237,6 +238,20 @@ def act(ch, kind, a, b, arg):
         for sd in ('-1', '1'):
             arm_line(ch, sd, a, b, lambda f, s0, sd=sd: (O[ch].matrix_world.translation + Vector((0, 0, CZ)) +
                      ((cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))) if cam else Vector((1, 0, 0))) * (float(sd) * bbw)) - s0, ramp=2)
+    elif kind == 'show':   # Rick #12 f385-391 'show phone' (snap, 2 f up): one straight arm lifts the prop to face height toward the lens
+        prop = O.get(arg); r = O[ch]
+        if not prop: print('ACTPASS show: no prop', arg); return
+        sc.frame_set(a); right = (cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))) if cam else Vector((1, 0, 0))
+        sd = os.environ.get('SIDE') or '1'
+        ap = O.get(ch + '_ap' + sd); sx = (1 if ap and (ap.matrix_world.translation - r.matrix_world.translation).dot(right) > 0 else -1)
+        SZ = float(os.environ.get('SHOWZ', .95)); SF = float(os.environ.get('SHOWFWD', .30)); SO = float(os.environ.get('SHOWOUT', .22))
+        def spot(f):
+            g = O[ch].matrix_world.translation; toc = ((cam.matrix_world.translation - g) * Vector((1, 1, 0))).normalized() if cam else Vector((0, -1, 0))
+            return g + toc * SF + right * (sx * SO) + Vector((0, 0, SZ))
+        ok = arm_line(ch, sd, a, b, lambda f, s0: spot(f) - s0, ramp=2)
+        hp = O.get(ch + '_h3' + sd)
+        for f in range(a, b + 1):
+            sc.frame_set(f); key_world(prop, f, (hp.matrix_world.translation if hp else spot(f)) + Vector((0, 0, prop.dimensions.z * .45)))
     elif kind == 'stumble':
         ln = O.get(ch + '_lean'); sg = (1 if (arg or 'R').upper().startswith('R') else -1) * lean_screen_sign(ch, a)
         if not ln: print('ACTPASS stumble: no _lean', ch); return

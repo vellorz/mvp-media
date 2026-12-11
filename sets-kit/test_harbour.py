@@ -218,6 +218,17 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
         for j_, (fx_, fy_) in enumerate(((0.12, -0.9), (0.15, 0.7), (0.1, 2.4))):   # orange floats strung along the quay edge
             bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16, location=(fx_, fy_, top + 0.16)); fl_ = bpy.context.object
             fl_.data.materials.append(S.flat_mat(f"rk_float{j_}", (.85, .22, .04) if j_ % 2 == 0 else (.9, .85, .8), 0.45))
+        if E("HARBTEXT", "1") == "1":   # S173 own story lettering in frame (Rick: NELLIE crate, plates, signs): harbour board + stencilled fish crates
+            import signs3d as G
+            FB_ = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; nf0_ = {o.name for o in bpy.data.objects if o.type == "FONT"}
+            sx_, sy_, sz_ = f3("HSIGNL", "-2.05,-0.75,1.75"); yr_ = float(E("HSIGNR", "24"))
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(sx_, sy_, sz_)); sb_ = bpy.context.object; sb_.scale = (1.3, 0.05, 0.42); sb_.rotation_euler = (0, 0, math.radians(yr_)); sb_.data.materials.append(S.flat_mat("rk_hsign", (0.03, 0.10, 0.25), 0.6))
+            for px_ in (-0.55, 0.55):
+                bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=sz_ + 0.2, location=(sx_ + px_ * math.cos(math.radians(yr_)), sy_ + px_ * math.sin(math.radians(yr_)), (sz_ + 0.2) / 2 - 0.05)); bpy.context.object.data.materials.append(S.flat_mat("rk_hpost", (0.15, 0.08, 0.03), 0.6))
+            off_ = 0.035
+            G._text("FISKMARKAÐUR", (sx_ + off_ * math.sin(math.radians(yr_)), sy_ - off_ * math.cos(math.radians(yr_)), sz_), 0.16, S.flat_mat("rk_hsign_t", (0.92, 0.88, 0.75), 0.5), rot=(90, 0, yr_), font=FB_, maxw=1.15, maxh=0.3)
+            G._text("FISKUR", (-0.98, -3.97, 0.36), 0.10, S.flat_mat("rk_stencil", (0.85, 0.82, 0.74), 0.8), rot=(90, 0, 12), font=FB_, maxw=0.5, maxh=0.12)
+            for o_ in [o for o in bpy.data.objects if o.type == "FONT" and o.name not in nf0_]: o_.visible_shadow = False
     if E("BOAT2", "0") == "1":   # S86 own-built lofted fishing boats (fallback until Fab boats arrive)
         import buildings as BLD
         BLD.fishing_boat((float(E("FB1X", str(QX + 6.2))), float(E("FB1Y", "16")), -0.9), hull_rgb=f3("BOAT1", ".60,.05,.04"), rz=float(E("BOATRZ", "4")), name="fb1")

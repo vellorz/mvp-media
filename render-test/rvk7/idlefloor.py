@@ -97,7 +97,10 @@ if os.environ.get('IDLEFLOOR', '1') != '0':
                 side = '-1' if h & 1 else '1'
                 sides = [x for x in (side, '1' if side == '-1' else '-1') if O.get(n + '_h3' + x) and not holds(O[n + '_h3' + x], f1, f2)]
                 sc.frame_set((f1 + f2) // 2)
-                if sides: hcircle(O[n + '_h3' + sides[0]], amp_h, hz * 1.3, ph + 1.0, f1, f2)   # never the hand that carries a prop (S10 page)
+                hzh = hz * 1.3
+                if amp_h >= float(os.environ.get('HANDMAX', .07)) - 1e-6:   # far character (Dec 11, S04 harbourman 77 %): the clamped circle is too slow,
+                    hzh = min(max(hzh, 1.5 * TGT * FPS / (2 * math.pi * amp_h * k)), float(os.environ.get('HANDHZMAX', 1.1)))   # so turn it faster (<= 1.1 Hz)
+                if sides: hcircle(O[n + '_h3' + sides[0]], amp_h, hzh, ph + 1.0, f1, f2)   # never the hand that carries a prop (S10 page)
                 mode = 'stand %.1f deg' % math.degrees(th)
             else:
                 if not owned(hp): headdrift(n, hp, f1, f2, h)

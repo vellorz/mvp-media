@@ -263,6 +263,32 @@ def act(ch, kind, a, b, arg):
                     for t, v in ((a + 2, 0.0 if on else 1.0), (b - 2, after if on else before)):
                         kp = hf.keyframe_points.insert(t, v); kp.interpolation = 'CONSTANT'
                     hf.update()
+        elif st and os.environ.get('STRIDECARD', '1') != '0':   # no walk cards in this blend: draw a stride legs card (mkpose 'stride') from the own blegs
+            import subprocess, tempfile, re as _re
+            tmp = tempfile.mkdtemp(prefix='actstride_'); img = next((n.image for sl in st.material_slots for n in sl.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
+            if img:
+                src = os.path.join(tmp, 'blegs.png'); i2 = img.copy(); i2.filepath_raw = src; i2.file_format = 'PNG'; i2.save()
+                dst = os.path.join(tmp, 'stride.png')
+                out = subprocess.run([os.environ.get('PY', 'python3'), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mkpose.py'), src, dst, 'stride',
+                                      str(-float(os.environ.get('TILT', 32)) * (1 if sg > 0 else -1) * int(os.environ.get('CARDMIR', -1)))], capture_output=True, text=True).stdout
+                im = bpy.data.images.load(dst); im.pack()
+                for tw in ('', '_SHW'):
+                    Lg = O.get(ch + '_body_blegs' + tw)
+                    if not Lg: continue
+                    P = Lg.copy(); P.data = Lg.data; P.animation_data_clear(); P.name = ch + '_body_bstride' + tw
+                    for c in Lg.users_collection: c.objects.link(P)
+                    for sl in P.material_slots:
+                        mt = sl.material.copy(); sl.link = 'OBJECT'; sl.material = mt
+                        for n in mt.node_tree.nodes:
+                            if n.type == 'TEX_IMAGE': n.image = im
+                    for o, seq in ((P, ((a - 1, 1.0), (a + 2, 0.0), (b - 2, 1.0))), (Lg, ())):
+                        if not o.animation_data: o.animation_data_create()
+                        if not o.animation_data.action: o.animation_data.action = bpy.data.actions.new(o.name + 'Action')
+                        hf = o.animation_data.action.fcurves.find('hide_render') or o.animation_data.action.fcurves.new('hide_render')
+                        if o is Lg: v0, v1 = hf.evaluate(a + 1), hf.evaluate(b - 2); seq = ((a + 2, 1.0), (b - 2, v1)); hf.keyframe_points.insert(a + 1, v0).interpolation = 'CONSTANT'
+                        for t, v in seq: hf.keyframe_points.insert(t, v).interpolation = 'CONSTANT'
+                        hf.update()
+                    P.hide_render = True
         ok = True
     else:
         print('ACTPASS unknown kind', kind); return

@@ -9,7 +9,7 @@
 #   - hands (h3, both sides) keyed in front of the belly toward the lean; bezier mids b3/b3b on the shoulder->hand line.
 #   - the head is NOT touched (faces thread owns _hp).
 # NOTE Dec 11: Rick has NO crouch reference: #13 'crouch' is a PRONE PEEK (tests/prone.py, AX.10). crouch here is INFERRED; for 'looks under/low' use the prone recipe.
-# STATUS Dec 11 (late): hunch v3 ~80 % vs Rick #25 17.8 (HUNCHV=3 default; HUNCHV=2 = old). Was: hunch v2 ~70 % (1db924c); crouch default lean 35 + faces headpass posetilt (ygfz4h 47b08d8b, head -0.5 x lean) ~60 % (lean 55 was ~50 %):
+# STATUS Dec 11 (late): hunch v3b ~85 % (faces thread: v3 78 % + startle face; lean 24 default, POSEFACE=0 off). v3 ~80 % vs Rick #25 17.8 (HUNCHV=3 default; HUNCHV=2 = old). Was: hunch v2 ~70 % (1db924c); crouch default lean 35 + faces headpass posetilt (ygfz4h 47b08d8b, head -0.5 x lean) ~60 % (lean 55 was ~50 %):
 #   use it only on a close framing at a cut (AX.3) and check a still; prone/groundsit recipes are better for Rick #10/#13.
 # Lean sign: hunch card lean = rig lean; crouch card is mirrored (card -LEAN for rig +LEAN) (AX.3/AX.5). LEAN + = screen right.
 #   blender -b X.blend -P posepass.py -- OUT.blend     env POSES="S11_grandma:hunch:740-760:20", POSEPASS=0 off
@@ -17,7 +17,7 @@ import bpy, sys, os, math, subprocess, tempfile, re
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 HERE = os.path.dirname(os.path.abspath(__file__)); TMP = tempfile.mkdtemp(prefix='posepass_')
-DEF = {'hunch': 20.0, 'crouch': 35.0}   # crouch 55 tipped the torso flat over stub legs (~50 %); 35 + headpass posetilt ~60 % (Dec 11)
+DEF = {'hunch': float(os.environ.get('HUNCHLEAN', 24)), 'crouch': 35.0}   # crouch 55 tipped the torso flat over stub legs (~50 %); 35 + headpass posetilt ~60 % (Dec 11)
 HANDS = {'hunch': ((0.02, 0.70), (0.20, 0.68)),   # Rick #25/#03: both forearms up in front of the chest
           'crouch': ((0.18, 0.42), (0.30, 0.46))}   # (forward x along the lean, z above floor) m
 
@@ -112,9 +112,34 @@ def apply(ch, kind, fa, fb, lean):
                 for ax in range(3): hold(bb, 'location', ax, fa, fb, l2[ax])
     print('POSEPASS %s %s %d-%d lean %.0f drop %.3f m' % (ch, kind, fa, fb, lean, drop))
 
+def pose_face(ch, fa, fb, want):
+    """Key an approved face (face2cards) on fa..fb: Rick #25 sneak = 'startle' (wide eyes + 'o' mouth, faces thread Dec 11).
+    Reuses listenpass's newface/_key (same face2card loader, + _SHW twin); restores the planned faces at fb+1."""
+    src = open(os.path.join(HERE, 'listenpass.py')).read(); src = src[src.index('def _key'):src.index("if os.environ.get('LISTEN'")]
+    ns = dict(bpy=bpy, os=os, O=O, sc=sc, PREF=[want]); exec(src, ns); ns['REACT'] = {}
+    fcs = {}
+    for o in O:
+        m = re.match(re.escape(ch) + r'_d_([^~]+)$', o.name)
+        if m and o.animation_data and o.animation_data.action:
+            fc = next((f for f in o.animation_data.action.fcurves if f.data_path == 'hide_render'), None)
+            if fc and fc not in fcs.values(): fcs[m.group(1)] = fc
+    cur = [k for k, fc in fcs.items() if fc.evaluate(fa) < 0.5 and not k.startswith('blink')]
+    if not cur: print('POSEPASS face: no visible face', ch); return
+    ang = cur[0].split('@')[1] if '@' in cur[0] else None; nk = want + ('@' + ang if ang else '')
+    if nk not in fcs:
+        nk = ns['newface'](ch, cur[0], ang, fcs, fa, fb)
+        if not nk or nk.split('@')[0] != want: print('POSEPASS face: no', want, 'card for', ch); return
+    after = {k: fc.evaluate(fb + 1) for k, fc in fcs.items()}
+    for k, fc in fcs.items():
+        for kp in [kp for kp in fc.keyframe_points if fa - .5 <= kp.co[0] <= fb + .5][::-1]: fc.keyframe_points.remove(kp)
+        ns['_key'](fc, fa, 0.0 if k == nk else 1.0); ns['_key'](fc, fb + 1, after[k]); fc.update()
+    print('POSEPASS face', ch, cur[0], '->', nk, fa, fb)
+
+FACES = {'hunch': 'startle'}
 if os.environ.get('POSEPASS', '1') != '0':
     req = os.environ.get('POSES') or sc.get('poses', '')
     for item in [x for x in req.split(',') if x.strip()]:
         p = item.strip().split(':'); fa, fb = map(int, p[2].split('-'))
         apply(p[0], p[1], fa, fb, float(p[3]) if len(p) > 3 else DEF.get(p[1], 20.0))
+        if p[1] in FACES and os.environ.get('POSEFACE', '1') != '0': pose_face(p[0], fa, fb, FACES[p[1]])
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('POSEPASS_OK', OUT)

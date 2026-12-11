@@ -289,6 +289,21 @@ if E("SHOP", "0") == "1":   # S96 bookshop exterior (S02/S03): shopfront with a 
         bo_ = o.modifiers.new("shopcut", "BOOLEAN"); bo_.operation = "DIFFERENCE"; bo_.object = cut_; bo_.solver = "EXACT"
     for (px, py, rz, kind) in [(-(RW / 2 + 0.35), float(E("PBY", "1.5")), 90, "pillar"), (xf_ + 0.12, SY0 + SWD + 1.9, -90, "wall")]:
         B.postbox((px, py, 0.12 if kind == "pillar" else 1.05), rz=rz, kind=kind)
+if E("STORYPROPS", "0") == "1":   # S171 blind readers: Rick props carry their own story lettering (NELLIE crate, plate, speed sign) -> own lettered sandwich board by the bookshop
+    import signs3d as G
+    FB_ = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+    bx_, by_ = f3("BOARDL", "-4.75,4.9,0")[:2]; nf0_ = {o.name for o in bpy.data.objects if o.type == "FONT"}; tilt_ = math.radians(14)
+    wood_ = S.flat_mat("rk_board_wood", (0.20, 0.10, 0.04), 0.6); slate_ = S.flat_mat("rk_board_slate", (0.03, 0.05, 0.05), 0.85)
+    chalk_ = S.flat_mat("rk_chalk", (0.85, 0.82, 0.72), 0.9); chalkr_ = S.flat_mat("rk_chalk_red", (0.75, 0.10, 0.06), 0.9)
+    for side_ in (-1, 1):   # A-frame: two slanted panels leaning on each other
+        cy_ = by_ + side_ * 0.16
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(bx_, cy_, 0.52)); pn_ = bpy.context.object; pn_.scale = (0.62, 0.03, 1.0); pn_.rotation_euler = (side_ * tilt_, 0, 0); pn_.data.materials.append(wood_)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(bx_, cy_ + side_ * 0.017, 0.54)); sl_ = bpy.context.object; sl_.scale = (0.54, 0.01, 0.86); sl_.rotation_euler = (side_ * tilt_, 0, 0); sl_.data.materials.append(slate_)
+    fy_ = by_ - 0.16 - 0.025; tr_ = (90 - 14, 0, 0)
+    G._text("JÓLA", (bx_, fy_ + 0.05, 0.80), 0.13, chalk_, rot=tr_, font=FB_, maxw=0.48, maxh=0.15)
+    G._text("BÆKUR", (bx_, fy_ - 0.0, 0.62), 0.13, chalk_, rot=tr_, font=FB_, maxw=0.48, maxh=0.15)
+    G._text("TILBOÐ", (bx_, fy_ - 0.05, 0.40), 0.09, chalkr_, rot=tr_, font=FB_, maxw=0.40, maxh=0.11)
+    for o_ in [o for o in bpy.data.objects if o.type == "FONT" and o.name not in nf0_]: o_.visible_shadow = False   # chalk sits ON the slate: no floating shadow copy
 if E("PHLAMPS", "0") == "1" and E("PHPROPS", "0") == "1":   # S102 blind reader: lamp = plain cylinder + ball -> Poly Haven street_lamp_01 at the same spots
     for o in [o for o in bpy.data.objects if o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name in ("rk_pole_rvk", "rk_lamp_rvk")]:
         o.hide_render = True

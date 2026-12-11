@@ -161,6 +161,35 @@ def run():
     print('HEADPASS_OK', len(done), done[:8])
 
 
+POSEDEF = {'hunch': 20.0, 'crouch': 55.0}   # = motion posepass DEF
+
+
+def posetilt():
+    """deep-pose head counter-tilt (motion thread posepass 7vfm7p 476d4f7, gap AX.26): for every POSES / scene['poses'] item
+    CH:KIND:FA-FB[:LEAN], hold <CH>_hp delta_rotation_euler y = -HP_POSEK (0.5) x LEAN on FA..FB (CONSTANT, pre-posed from the cut like
+    the lean), 0 outside, so the face stays near upright while the torso leans. Own channel: keys, react and drift stay."""
+    sc = bpy.context.scene; O = bpy.data.objects
+    req = os.environ.get('POSES') or sc.get('poses', '')
+    K = E('HP_POSEK', .5); done = []
+    for item in [x for x in req.split(',') if x.strip()]:
+        p = item.strip().split(':'); ch = p[0]; fa, fb = map(int, p[2].split('-'))
+        lean = float(p[3]) if len(p) > 3 else POSEDEF.get(p[1], 20.0)
+        if (ch + '_hp') not in O: print('POSETILT skip (no hp)', ch); continue
+        seen = set()
+        for ob in [O[ch + '_hp']] + ([O[ch + '_hp_SHW']] if O.get(ch + '_hp_SHW') else []):
+            act, fc = _fc(ob, 'delta_rotation_euler', 1)
+            if act.name in seen: continue
+            seen.add(act.name)
+            for k in [k for k in fc.keyframe_points if fa - 1.5 <= k.co[0] <= fb + 1.5][::-1]: fc.keyframe_points.remove(k)
+            for f, v in ((fa - 1, 0.0), (fa, math.radians(-K * lean)), (fb + 1, 0.0)):
+                kp = fc.keyframe_points.insert(f, v)
+                if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
+                kp.interpolation = 'CONSTANT'
+            fc.update()
+        done.append((ch, fa, fb, -K * lean))
+    if done: print('POSETILT_OK', done)
+
+
 def _inview(cam, p):
     from bpy_extras.object_utils import world_to_camera_view
     v = world_to_camera_view(bpy.context.scene, cam, p)
@@ -234,7 +263,7 @@ def fit():
 
 
 if __name__ == '__main__':
-    if os.environ.get('HP_MODE', 'all') in ('all', 'drift'): run()
+    if os.environ.get('HP_MODE', 'all') in ('all', 'drift'): run(); posetilt()
     if os.environ.get('HP_MODE', 'all') in ('all', 'fit'): fit()
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     if a and a[0].endswith('.blend'): bpy.ops.wm.save_as_mainfile(filepath=a[0])

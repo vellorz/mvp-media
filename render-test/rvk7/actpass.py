@@ -8,6 +8,10 @@
 #   run     library legs/run (MEASURED, #startle_dash): stride drawings every 4 f with the torso leaned 25-30 deg INTO the travel
 #           direction; #14 f1119-1167 inventor runs toward the lens (no leg read). Here: lean keyed into the screen travel direction
 #           over the span (eased in/out 3 f); the stride drawings come from walkcad (foot-locked) at the walker's speed. RUNLEAN deg (26).
+#   climb   #22 f939-958 C1 (over the cart): ~18 f tween, the body rises straight up the side, leans ~30 deg forward over the top
+#           edge with both hands on it, then lies/stands on top. arg = object; the root ends on its top at the near side + CLIMBIN m.
+#   carry   #22 f377-389 C1: a big object held in FRONT of the torso with both hands (it hides most of the body), walk unchanged.
+#           arg = object (moved with the character each frame; hands on its left/right sides). CARRYZ (.62 m, chest height like Rick #22).
 #   stumble #12 f179-197 C (pulled/shoved): torso tilts 30-35 deg toward DIR over ~6 f, head jerks with it, one leg kicked back
 #           (stride drawing), recovers upright in ~3 f at the end.
 # Requests: ACTS="CH:kind:F1-F2[:arg]" comma-separated, or scene['acts'] (same string). arg: point -> 'up' | object name; push -> object
@@ -141,6 +145,54 @@ def act(ch, kind, a, b, arg):
         for f, v in ((a - 1, base0), (a + 3, base0 + th), (b - 3, base0 + th), (b + 1, base1)):
             kp = fc.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
         fc.update(); ok = True
+    elif kind == 'climb':
+        tgt = O.get(arg); r = O[ch]
+        if not tgt: print('ACTPASS climb: no target', arg); return
+        sc.frame_set(a); bb = [tgt.matrix_world @ Vector(c) for c in tgt.bound_box]; top = max(v.z for v in bb); c = sum(bb, Vector()) / 8
+        p0 = r.matrix_world.translation.copy(); dxy = Vector((c.x - p0.x, c.y - p0.y, 0))
+        edge = p0 + dxy * max(0.0, 1 - (float(os.environ.get('EDGE', .35)) / max(dxy.length, .01)))   # near edge, where the hands go
+        p1 = edge + dxy.normalized() * float(os.environ.get('CLIMBIN', .15)); p1.z = top
+        ad = r.animation_data.action if r.animation_data and r.animation_data.action else None
+        fcs = [ad.fcurves.find('location', index=i) if ad else None for i in range(3)]
+        pm = r.parent.matrix_world if r.parent else None
+        l0 = r.location.copy() if not all(fcs) else Vector([fc.evaluate(a) for fc in fcs]); l1 = (pm.inverted() @ p1) if pm else p1.copy()
+        if not all(fcs):
+            for i in range(3): r.keyframe_insert('location', index=i, frame=a)
+            ad = r.animation_data.action; fcs = [ad.fcurves.find('location', index=i) for i in range(3)]
+        for i, fc in enumerate(fcs):
+            for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= b + 30.5][::-1]: fc.keyframe_points.remove(k)
+            mid = l0[i] if i < 2 else l1[i] + .02                       # rise straight up the side first (Rick), then over the top
+            for f, v in ((a, l0[i]), (a + int((b - a) * .6), mid if i == 2 else l0[i] + (l1[i] - l0[i]) * .25), (b, l1[i])):
+                kp = fc.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
+            fc.update()
+        ln = O.get(ch + '_lean')
+        if ln:
+            sc.frame_set(a); right = cam.matrix_world.to_quaternion() @ Vector((1, 0, 0)) if cam else Vector((1, 0, 0))
+            sg = (1 if dxy.dot(right) >= 0 else -1) * lean_screen_sign(ch, a)
+            if not ln.animation_data: ln.animation_data_create()
+            if not ln.animation_data.action: ln.animation_data.action = bpy.data.actions.new(ln.name + 'Action')
+            fr = ln.animation_data.action.fcurves.find('rotation_euler', index=1) or ln.animation_data.action.fcurves.new('rotation_euler', index=1)
+            b0 = fr.evaluate(a - 1); th = math.radians(float(os.environ.get('CLIMBLEAN', 30))) * sg
+            for k in [k for k in fr.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fr.keyframe_points.remove(k)
+            for f, v in ((a - 1, b0), (a + int((b - a) * .5), b0 + th), (b, b0 + th * .5)):
+                kp = fr.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
+            fr.update()
+        hand_pt = Vector((edge.x, edge.y, top + .02))
+        for sd in ('-1', '1'):   # both mittens on the top edge (beside each other) while he hauls himself up
+            ok = arm_line(ch, sd, a, b, lambda f, s0, sd=sd: (hand_pt + (s0 - O[ch].matrix_world.translation) * Vector((.5, .5, 0))) - s0, ramp=2)
+    elif kind == 'carry':
+        prop = O.get(arg); r = O[ch]
+        if not prop: print('ACTPASS carry: no prop', arg); return
+        CZ = float(os.environ.get('CARRYZ', .62)); ok = True
+        for f in range(a, b + 1):
+            sc.frame_set(f); g = r.matrix_world.translation.copy()
+            toc = ((cam.matrix_world.translation - g) * Vector((1, 1, 0))).normalized() if cam else Vector((0, -1, 0))
+            wp = g + toc * float(os.environ.get('CARRYFWD', .14)) + Vector((0, 0, CZ))
+            key_world(prop, f, wp)
+        bbw = max(prop.dimensions.x, prop.dimensions.y) * .5
+        for sd in ('-1', '1'):
+            arm_line(ch, sd, a, b, lambda f, s0, sd=sd: (O[ch].matrix_world.translation + Vector((0, 0, CZ)) +
+                     ((cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))) if cam else Vector((1, 0, 0))) * (float(sd) * bbw)) - s0, ramp=2)
     elif kind == 'stumble':
         ln = O.get(ch + '_lean'); sg = (1 if (arg or 'R').upper().startswith('R') else -1) * lean_screen_sign(ch, a)
         if not ln: print('ACTPASS stumble: no _lean', ch); return

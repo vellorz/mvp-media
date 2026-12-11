@@ -62,4 +62,13 @@ if _os.environ.get('HEADDISK', '0') == '0':
                     for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
         _hd += 1; _gf += len(g)
     print('HEADDISK hidden', _hd, 'shots', len(SH), 'no-face frames kept', _gf, {k: len(v) for k, v in gaps.items() if v})
+# TUBENOMB (Dec 11, bead A/B on S12 f840): rule 574 turned motion blur off on character CARDS only; the emission-ink arm/leg
+# TUBES (curves) kept object motion blur, so a moving 12 mm tube smeared into a pale see-through streak and its IndexOB went
+# stippled -> the comp ring inked every speck ("beads"). Blur off on character curves = solid clean ink tube (cloud A/B panel H).
+if _os.environ.get('TUBENOMB', '1') != '0':
+    _tn = 0
+    for _o in bpy.data.objects:
+        if _o.type == 'CURVE' and (_re.match(r'S\d\d_', _o.name) or any(_m and _m.name.startswith('arm2ink') for _m in getattr(_o.data, 'materials', []))):
+            _o.cycles.use_motion_blur = False; _o.cycles.use_deform_motion = False; _tn += 1
+    print('TUBENOMB', _tn)
 print('NOFS_OK', [(s.name, s.render.use_freestyle) for s in bpy.data.scenes]); bpy.ops.wm.save_mainfile()

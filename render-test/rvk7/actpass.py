@@ -8,7 +8,7 @@
 #   run     library legs/run (MEASURED, #startle_dash): stride drawings every 4 f with the torso leaned 25-30 deg INTO the travel
 #           direction; #14 f1119-1167 inventor runs toward the lens (no leg read). Here: lean keyed into the screen travel direction
 #           over the span (eased in/out 3 f); the stride drawings come from walkcad (foot-locked) at the walker's speed. RUNLEAN deg (26).
-#   climb   #22 f939-958 C1 (over the cart): ~18 f tween, the body rises straight up the side, leans ~30 deg forward over the top
+#   climb   (v2 Dec 11 ~80 %: chest at the edge mid-climb, lean grows to CLIMBTOP 55; needs the object BETWEEN climber and lens so it hides the legs) #22 f939-958 C1 (over the cart): ~18 f tween, the body rises straight up the side, leans ~30 deg forward over the top
 #           edge with both hands on it, then lies/stands on top. arg = object; the root ends on its top at the near side + CLIMBIN m.
 #   carry   #22 f377-389 C1: a big object held in FRONT of the torso with both hands (it hides most of the body), walk unchanged.
 #           arg = object (moved with the character each frame; hands on its left/right sides). CARRYZ (.62 m, chest height like Rick #22).
@@ -202,7 +202,9 @@ def act(ch, kind, a, b, arg):
             ad = r.animation_data.action; fcs = [ad.fcurves.find('location', index=i) for i in range(3)]
         for i, fc in enumerate(fcs):
             for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= b + 30.5][::-1]: fc.keyframe_points.remove(k)
-            mid = l0[i] if i < 2 else l1[i] + .02                       # rise straight up the side first (Rick), then over the top
+            rise = l1[2] - l0[2]; mid = l0[i] if i < 2 else l0[2] + max(rise - float(os.environ.get('CLIMBCHEST', .55)), rise * .35)
+            # Rick #22 f939-950: hauls up the near side with the CHEST at the top edge (legs hidden behind the object), then over the top;
+            # the feet never stand on air (Dec 11: mid key at the full top height stood her on nothing behind the crate)
             for f, v in ((a, l0[i]), (a + int((b - a) * .6), mid if i == 2 else l0[i] + (l1[i] - l0[i]) * .25), (b, l1[i])):
                 kp = fc.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
             fc.update()
@@ -215,7 +217,8 @@ def act(ch, kind, a, b, arg):
             fr = ln.animation_data.action.fcurves.find('rotation_euler', index=1) or ln.animation_data.action.fcurves.new('rotation_euler', index=1)
             b0 = fr.evaluate(a - 1); th = math.radians(float(os.environ.get('CLIMBLEAN', 30))) * sg
             for k in [k for k in fr.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fr.keyframe_points.remove(k)
-            for f, v in ((a - 1, b0), (a + int((b - a) * .5), b0 + th), (b, b0 + th * .5)):
+            tt = math.radians(float(os.environ.get('CLIMBTOP', 55))) * sg   # Rick #22 f950-958: the lean keeps GROWING over the top edge (ends lying on it), never eases back
+            for f, v in ((a - 1, b0), (a + int((b - a) * .6), b0 + th), (b, b0 + tt)):
                 kp = fr.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
             fr.update()
         hand_pt = Vector((edge.x, edge.y, top + .02))

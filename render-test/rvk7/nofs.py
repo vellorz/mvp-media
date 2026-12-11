@@ -26,4 +26,16 @@ if _os.environ.get('INKRING', '1') != '0':
                 for i in nd.inputs:
                     if i.name in ('X', 'Y'): i.default_value = 0
     print('INKRING single line (ink_dil 0, ink_tr 0)')
+# HEADDISK (Dec 11, faces thread: grandma head edge still double after INKRING): the legacy <inst>_head skin disk sits ~10 px off the
+# face2 card, whose drawing already carries the full head + its 22 px ring -> a second outline. face2 cards are whole heads: hide the disk.
+import re as _re
+if _os.environ.get('HEADDISK', '0') == '0':
+    _hd = 0
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and _re.match(r'S\d\d_[A-Za-z0-9]+_head$', o.name) and o.active_material and o.active_material.name.startswith('skin_'):
+            ad = o.animation_data
+            if ad and ad.action:
+                for fc in [f for f in ad.action.fcurves if f.data_path == 'hide_render']: ad.action.fcurves.remove(fc)
+            o.hide_render = True; _hd += 1
+    print('HEADDISK hidden', _hd)
 print('NOFS_OK', [(s.name, s.render.use_freestyle) for s in bpy.data.scenes]); bpy.ops.wm.save_mainfile()

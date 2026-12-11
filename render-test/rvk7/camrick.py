@@ -143,6 +143,9 @@ if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('PLAN', '1') != '0':
     for c in cand:
         if npl >= want_pull: break
         if c['S'] not in ROLE and c['dolly_in']: ROLE[c['S']] = ('pull', None); npl += 1
+    if cand and os.environ.get('CRASH', '1') != '0':   # Rick snap/crash push entering a new place (#03 f796 +110 %, push p90 +100-140 %)
+        c0 = cand[0]['S']
+        if ROLE.get(c0, ('',))[0] not in ('pull', 'ray', 'pan'): ROLE[c0] = ('crash', ROLE.get(c0, (None, None))[1] if ROLE.get(c0, ('',))[0] == 'tiltfollow' else None)
     print('CAMRICK_PLAN', N, 'shots', {k: v[0] + ('' if not v[1] else ':' + str(v[1][0] if isinstance(v[1], tuple) else v[1])) for k, v in ROLE.items()}, 'keep_pan', keep_pan)
 if os.environ.get('CAMRICK', '1') != '0':
     for si, (S, (a, b)) in enumerate(sorted(shots.items(), key=lambda x: x[1][0])):
@@ -233,6 +236,13 @@ if os.environ.get('CAMRICK', '1') != '0':
                 for f in range(n): NT[f] = Vector((NT[f].x, NT[f].y, NT[f].z + k * (zz[f] - top)))
                 return NC, NT
             tries = [('tiltfollow', 1.0, 0, False, 1.0), ('tiltfollow/2', 1.0, 0, False, 0.5)] + tries
+        if role[0] == 'crash':
+            def buildcrash(K, L=13):
+                NC, NT = build(1.0, 0, False, 1.0)
+                for f in range(min(L, n)):
+                    w = ease(f / L, 'snap'); s0 = NT[f] + (NC[f] - NT[f]) * K; NC[f] = s0.lerp(NC[f], w)
+                return NC, NT
+            tries = [('crash2.0', 1.0, 0, False, 2.0), ('crash1.6', 1.0, 0, False, 1.6), ('crash1.35', 1.0, 0, False, 1.35)] + tries
         if role[0] == 'pull': tries = [('ray-pull', 1.0, 0, True, 1.0)] + tries
         if role[0] == 'pan': tries = [t for t in tries if 'lat' not in t[0]]
         if panny:
@@ -240,7 +250,8 @@ if os.environ.get('CAMRICK', '1') != '0':
             tries = [('ray-' + k + c, 1.0, 0, k == 'pull', ch) for k in order for c, ch in (('', 1.0), ('/half', 0.5))] + tries
         for name, lat, tilt, pull, ch in tries:
             if pull and not pullable and not name.startswith('ray'): continue
-            if name.startswith('tiltfollow'): NC, NT = buildtf(1.0 if ch == 1.0 else 0.5)
+            if name.startswith('crash'): NC, NT = buildcrash(ch)
+            elif name.startswith('tiltfollow'): NC, NT = buildtf(1.0 if ch == 1.0 else 0.5)
             elif name.startswith('ray'): NC, NT = buildray(name[4:8].strip('/'), ch)
             else: NC, NT = build(lat, tilt, pull, ch)
             nb = check(NC, NT, pull) - base; print('CAMRICK_TRY', S, name, 'new faults', sorted(nb)[:4])

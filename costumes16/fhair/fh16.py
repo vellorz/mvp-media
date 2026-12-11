@@ -167,15 +167,17 @@ def apply(cast, force=False):
         t, b = opads(c); s = style(c)
         return (t, max(b, need_bottom(s))) if s in LIB else (t, b)
     def head(name, fk, **kw):
-        if kw: return orig(name, fk, **kw)   # face2 probes (P=...) pass straight through
+        # face2 probes (P={'only': ...}) pass straight through; any other P (eyeline look cards: P={'look': ...}) keeps the
+        # moustache (Dec 11 fix: v6 S12 gent lost his approved handlebar because lookcards passed P and skipped fh16)
+        if kw and (set(kw) != {'P'} or 'only' in (kw.get('P') or {})): return orig(name, fk, **kw)
         c = cast.C[name]; s = style(c); spec = c['faces'].get(fk, ['', '', '', '']); ex = spec[3] if len(spec) > 3 else ''
-        if s not in LIB or 'backview' in ex or 'back3q' in ex: return orig(name, fk)
+        if s not in LIB or 'backview' in ex or 'back3q' in ex: return orig(name, fk, **kw)
         keep = {k: c.pop(k) for k in ('fhair', 'mustache', 'stache_small', 'stubble', 'beard') if k in c}
         of = X.rick_outfit(c); rc = X.rick_char(c); sv = []
         for D_ in (of, rc):
             if D_ and D_.get('fh'): sv.append((D_, D_['fh'])); D_['fh'] = []
         X.pads = opads
-        try: im = orig(name, fk)
+        try: im = orig(name, fk, **kw)
         finally:
             X.pads = pads; c.update(keep)
             for D_, v in sv: D_['fh'] = v

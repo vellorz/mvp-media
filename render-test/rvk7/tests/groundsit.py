@@ -19,7 +19,8 @@ KNEES = E('KNEES', 0); KNEEZ = E('KNEEZ', .17); BACK = E('BACK', 0)
 #   hand as x,z with z ~0.02), legs leave from inside the round bottom, thigh rising to a knee KNEEZ above the floor, shin down to a FLAT foot.
 #   KNEES=1 -> knees-up legs; KNEES=0 (default) -> #10 legs straight out, toes up.
 #   RECIPE #24 (~70 %, sheet handoff/2026-12-09_motion/groundsit_kneesup_vs_rick24.jpg): KNEES=1 BACK=-25 LEGSIDE=1 LEGLEN=.45 KNEEZ=.24
-#     groundsit.py -- "0.12,0.36;-0.24,0.02" "0.15,-1.5,0.55,0.35,35" OUT   (2nd hand = prop arm, straight, mitten on the ground)
+#     groundsit.py -- "-0.24,0.02;0.20,0.25" "0.15,-1.5,0.55,0.35,35" OUT   (side -1 hand = prop arm, straight, mitten on the ground; side 1 rests by the knee)
+#     v2 (body thread review): the bean torso mesh (<ch>_body) hangs off the ROOT, so BACK reparents it under _lean (head stays on the neck).
 O = bpy.data.objects; sc = bpy.context.scene; F = 740; ch = 'S11_grandma'
 def still(o):
     if o and o.animation_data: o.animation_data_clear()
@@ -36,7 +37,11 @@ for tw in ('', '_SHW'):
     r.location.y -= 0.9; r.location.z -= drop
     for k in ('_whole', '_hp'): still(O.get(f'{ch}{k}{tw}'))
     ln = still(O.get(f'{ch}_lean{tw}'))
-    if ln: ln.rotation_euler = (0, math.radians(BACK), 0)
+    if ln:
+        bd = O.get(f'{ch}_body{tw}')   # bean torso mesh hangs off the ROOT, not _lean: without this the head leans and the torso stays (head off the neck)
+        if BACK and bd and bd.parent != ln:
+            sc.frame_set(F); mw = bd.matrix_world.copy(); still(bd); bd.parent = ln; bd.matrix_parent_inverse = ln.matrix_world.inverted(); bd.matrix_world = mw
+        ln.rotation_euler = (0, math.radians(BACK), 0)
     bl = O.get(ch + '_body_blegs' + tw)
     if bl: still(bl); bl.hide_render = True; bl.hide_viewport = True
 sc.frame_set(F)

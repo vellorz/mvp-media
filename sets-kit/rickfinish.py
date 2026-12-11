@@ -341,3 +341,26 @@ def hero_cumulus(sc=None, dist=None, side=None, z=None, size=None, dens=None, se
     mo.visible_shadow = False
     print("HEROCU at", tuple(round(x, 1) for x in c))
     return mo
+
+
+def tin_ceiling_mat(name="rk_ceiltin"):
+    """S181: pressed-tin ceiling (S124 living room) shared with the shop interiors (Rick #23 assay office r23_009)."""
+    import bpy
+    ceil = bpy.data.materials.new(name); ceil.use_nodes = True; Nc, Lc = ceil.node_tree.nodes, ceil.node_tree.links; pc = Nc["Principled BSDF"]
+    pc.inputs["Base Color"].default_value = (*f3("CEILTC", ".42,.33,.20"), 1); pc.inputs["Metallic"].default_value = 0.55; pc.inputs["Roughness"].default_value = 0.42
+    tcc = Nc.new("ShaderNodeTexCoord"); mpc = Nc.new("ShaderNodeMapping"); _ct = float(E("CEILTILE", "0.3")); mpc.inputs["Scale"].default_value = (1 / _ct, 1 / _ct, 1); Lc.new(tcc.outputs["Object"], mpc.inputs[0])
+    frc = Nc.new("ShaderNodeVectorMath"); frc.operation = "FRACTION"; Lc.new(mpc.outputs[0], frc.inputs[0])
+    off = Nc.new("ShaderNodeVectorMath"); off.operation = "SUBTRACT"; off.inputs[1].default_value = (0.5, 0.5, 0); Lc.new(frc.outputs[0], off.inputs[0])
+    sep = Nc.new("ShaderNodeSeparateXYZ"); Lc.new(off.outputs[0], sep.inputs[0])
+    ax = Nc.new("ShaderNodeMath"); ax.operation = "ABSOLUTE"; Lc.new(sep.outputs["X"], ax.inputs[0]); ay = Nc.new("ShaderNodeMath"); ay.operation = "ABSOLUTE"; Lc.new(sep.outputs["Y"], ay.inputs[0])
+    mxx = Nc.new("ShaderNodeMath"); mxx.operation = "MAXIMUM"; Lc.new(ax.outputs[0], mxx.inputs[0]); Lc.new(ay.outputs[0], mxx.inputs[1])   # square rings
+    sq = Nc.new("ShaderNodeMath"); sq.operation = "MULTIPLY"; sq.inputs[1].default_value = 14.0; Lc.new(mxx.outputs[0], sq.inputs[0])
+    sn = Nc.new("ShaderNodeMath"); sn.operation = "SINE"; Lc.new(sq.outputs[0], sn.inputs[0])
+    ln = Nc.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; Lc.new(off.outputs[0], ln.inputs[0])
+    ro = Nc.new("ShaderNodeMath"); ro.operation = "MULTIPLY"; ro.inputs[1].default_value = 30.0; Lc.new(ln.outputs[0], ro.inputs[0])
+    rs = Nc.new("ShaderNodeMath"); rs.operation = "SINE"; Lc.new(ro.outputs[0], rs.inputs[0])
+    msk = Nc.new("ShaderNodeMath"); msk.operation = "LESS_THAN"; msk.inputs[1].default_value = 0.2; Lc.new(ln.outputs[0], msk.inputs[0])
+    rr2 = Nc.new("ShaderNodeMath"); rr2.operation = "MULTIPLY"; Lc.new(rs.outputs[0], rr2.inputs[0]); Lc.new(msk.outputs[0], rr2.inputs[1])
+    hh = Nc.new("ShaderNodeMath"); hh.operation = "ADD"; Lc.new(sn.outputs[0], hh.inputs[0]); Lc.new(rr2.outputs[0], hh.inputs[1])
+    bpc = Nc.new("ShaderNodeBump"); bpc.inputs["Strength"].default_value = 0.6; bpc.inputs["Distance"].default_value = 0.01; Lc.new(hh.outputs[0], bpc.inputs["Height"]); Lc.new(bpc.outputs[0], pc.inputs["Normal"])
+    return ceil

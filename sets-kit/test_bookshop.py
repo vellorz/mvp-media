@@ -276,4 +276,7 @@ if E("FX", "0") == "1":   # S91: snow falling past the shop windows (between gla
     if E("ROOM360", "0") == "1": FX.snowfall((0.0, float(E("FY", "-2.4")) - 0.3, 0.4), size=(2.2, 0.4, 2.4), count=900, flake=0.008, fall=0.8, drift=(0.2, 0), seed=12)
     for o in [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "POINT"]: FX.lamp_flicker(o, amount=0.04)
     sc.frame_set(int(E("FXFRAME", "120")))
+if E("CEILTIN", "0") == "1":   # S181 matched shop ref r23_009 has a pressed-tin ceiling
+    import rickfinish as _RF2; _tm = _RF2.tin_ceiling_mat("rk_ceiltin_bs")
+    for _o in [o for o in bpy.data.objects if o.name.startswith("ceiling")]: _o.data.materials.clear(); _o.data.materials.append(_tm)
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

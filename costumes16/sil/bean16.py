@@ -21,6 +21,9 @@ LEGU = 0.30                                                 # leg centre offset 
 LEGW = 22                                                   # leg tube px (.051 HW; Rick .05, was 28)
 BOUT = 15                                                   # body outline px (was 11)
 REST = -2.0                                                 # idle hang angle, deg (lib default -8 splayed the arms out)
+KID16 = os.environ.get('KID16', '1') == '1'   # Dec 11 Rick kids (#06 lavkid, #24 capboy, #13 pigtails): ADULT bean proportions (torso .60 W, chin-bottom .94 HW,
+#   legs ~1.1 HW) scaled down whole: head .70-.75 of the adults' heads in the same shot -> KIDSCALE .72 (was BSY .82 shorter body + same head)
+KIDSCALE = float(os.environ.get('KIDSCALE', .72))
 KIDARM = 0.80                                               # kid arm pivots scaled (kid body BSY .82 but arm cards adult size: mittens hung .2 HW low)
 SHX = 0.70                                                  # shoulder pivot x as a share of W
 KEEP = ('robe_ankle', 'robe_floor', 'dress_long', 'cape', 'tunic_flare', 'skirt_flare')
@@ -142,12 +145,15 @@ def lib_apply(L):
         except Exception: pass
         return ok(o, f, rot, *a, **kw)
     L.krot = krot
+    if KID16: L.BSY['kid'] = L.BSY.get('tall', 1.075)   # kid body rows = adult (whole character scaled by KIDSCALE instead)
     oc = L.char
 
     def char(inst, kind, *a, **kw):
+        kid = L.CI.get(kind, {}).get('body') == 'kid'
+        if kid and KID16 and len(a) < 6 and kw.get('scale', 1.0) == 1.0: kw['scale'] = KIDSCALE
         ch = oc(inst, kind, *a, **kw)
         try:
-            if L.CI[kind].get('body') == 'kid':
+            if kid and not KID16:
                 for sx in (-1, 1): ch['A'][sx]['piv'].scale = (KIDARM,) * 3
         except Exception as e: print('BEAN16 kidarm skip', e)
         return ch
@@ -213,4 +219,39 @@ def post(kinds=None, body_of=None):
                             kp.co[1] = v; kp.handle_left[1] += dv; kp.handle_right[1] += dv
         done.append((inst + tw, k, b))
     print('BEAN16_POST', len(done), done[:6])
+    return done
+
+
+def kidpost(insts=None, scale=None):
+    """Blender post-pass for an ALREADY BUILT blend: turn old kids (BSY .82 short body, adult-size head) into Rick kids (KID16: adult
+    body rows, whole character x KIDSCALE). Per kid instance (<inst>_body*/btop*/blegs*/bodysit cards found by texture <kind>_body...):
+    every body-card plane under the root is stretched in z by 1.075/.82 about its own bottom row (feet stay on the floor); hp and the
+    arm pivots ride the stretch (z about the card bottom, keyed or static); the root is scaled by KIDSCALE. insts: names to touch
+    (default: every instance whose kind has body 'kid' in body_of, or env KIDS=S11_boy,...). Shared _SHW actions are touched once."""
+    import bpy, re
+    O = bpy.data.objects; k = 1.075 / 0.82; s = scale or KIDSCALE; seen = set(); done = []
+    insts = insts or [x for x in os.environ.get('KIDS', '').split(',') if x]
+    for inst in insts:
+        for tw in ('', '_SHW'):
+            root = O.get(inst + tw)
+            if root is None: continue
+            cards = [o for o in O if o.parent is root and o.type == 'MESH' and re.search(r'_(body\w*|btop\w*|blegs\w*|bodysit)$', o.name)]
+            if not cards: continue
+            bot = min(c.location.z - c.dimensions.z / 2 for c in cards)   # card bottom (feet) in root space
+            for c in cards:
+                h = c.dimensions.z; b0 = c.location.z - h / 2
+                c.scale.z *= k; c.location.z = b0 + h * k / 2
+            for o in [O.get(inst + '_hp' + tw)] + [O.get(f'{inst}_ap{sx}{tw}') for sx in (-1, 1)]:
+                if o is None: continue
+                ad = o.animation_data; act = ad.action if ad and ad.action else None
+                fz = act.fcurves.find('location', index=2) if act else None
+                if fz is not None and act.name not in seen:
+                    seen.add(act.name)
+                    for kp in fz.keyframe_points:
+                        for p in (kp.co, kp.handle_left, kp.handle_right): p[1] = bot + (p[1] - bot) * k
+                elif fz is None: o.location.z = bot + (o.location.z - bot) * k
+                if '_ap' in o.name: o.scale = (1.0,) * 3   # kid arm pivots back to adult (body rows are adult now)
+            root.scale = tuple(v * s for v in root.scale)
+            done.append(inst + tw)
+    print('KIDPOST', done)
     return done

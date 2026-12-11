@@ -1,4 +1,4 @@
-import os as _os   # Reykjavik shim (chain_rvk7l2 bakes the v1 ACTS): map it to read v2 (7vfm7p 26ac7d5)
+import os as _os   # Reykjavik shim (chain_rvk7l2 bakes the v1 ACTS): map it to read v2 (7vfm7p 07eadc7)
 if _os.environ.get('ACTS') == 'S12_dad:read:789-834:N_journal':
     _os.environ['ACTS'] = 'S12_dad:read:771-834:N_journal'; _os.environ.setdefault('READWITH', 'S12_circ0,S12_circ1')
 # actpass (motion thread, Dec 11): Rick action recipes the library lacked or rated low, as one post-pass a script can call.
@@ -46,7 +46,7 @@ def clear(o, a, b):
                 for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fc.keyframe_points.remove(k)
                 fc.update()
 
-def arm_line(ch, sd, a, b, target_fn, ramp=0, reach_min=0.0):
+def arm_line(ch, sd, a, b, target_fn, ramp=0, reach_min=0.0, exact=False):
     """Straight arm (Rick one-line arm): hand = shoulder + dir * reach, b3/b3b ON the line. ramp>0 eases in over ramp frames."""
     h = O.get(ch + '_h3' + sd); ap = O.get(ch + '_ap' + sd)
     if not h or not ap: return False
@@ -64,7 +64,7 @@ def arm_line(ch, sd, a, b, target_fn, ramp=0, reach_min=0.0):
         sc.frame_set(f); s0 = ap.matrix_world.translation.copy(); d = target_fn(f, s0); kr = 1.0
         if isinstance(d, tuple): d, kr = d   # (direction, reach factor) e.g. the pull jerk
         w = 1.0 if ramp == 0 else min(1.0, (f - a + 1) / float(ramp))
-        hp = s0 + d.normalized() * reach * kr
+        hp = (s0 + d) if exact else (s0 + d.normalized() * reach * kr)   # exact: the hand ON the target (held props: gate GRIP)
         key_world(h, f, pre[h].lerp(hp, w) if w < 1 else hp, 'CONSTANT' if ramp == 0 else 'LINEAR')
         for m, k in mids:
             if m: key_world(m, f, s0.lerp(hp, k) if w >= 1 else pre[m].lerp(s0.lerp(hp, k), w), 'CONSTANT' if ramp == 0 else 'LINEAR')
@@ -357,7 +357,7 @@ def act(ch, kind, a, b, arg):
         for sd in ('-1', '1'):   # mittens on the side edges, a touch below the middle (Rick #03 f1000)
             # hands reach the prop where it LIES first (RT f before the lift) and leave it only after it is down again (gate GRIP: the prop
             # moved 5 f before the hands got there)
-            ok = arm_line(ch, sd, a if pre else a - RT, b_hand if lap else b + 2, lambda f, s0, sd=sd: (prop.matrix_world @ Vector((float(sd) * (pw / 2 / max(prop.scale.x, 1e-6) + .012), -0.08 / max(prop.scale.y, 1e-6), 0.01))) - s0, ramp=0 if pre else RT)
+            ok = arm_line(ch, sd, a if pre else a - RT, b_hand if lap else b + 2, lambda f, s0, sd=sd: (prop.matrix_world @ Vector((float(sd) * (pw / 2 / max(prop.scale.x, 1e-6) + .012), -0.08 / max(prop.scale.y, 1e-6), 0.01))) - s0, ramp=0 if pre else RT, exact=True)
     elif kind == 'stumble':
         ln = O.get(ch + '_lean'); sg = (1 if (arg or 'R').upper().startswith('R') else -1) * lean_screen_sign(ch, a)
         if not ln: print('ACTPASS stumble: no _lean', ch); return

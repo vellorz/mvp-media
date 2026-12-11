@@ -13,6 +13,7 @@
 #   carry   #22 f377-389 C1: a big object held in FRONT of the torso with both hands (it hides most of the body), walk unchanged.
 #           arg = object (moved with the character each frame; hands on its left/right sides). CARRYZ (.62 m, chest height like Rick #22).
 #   show    #12 f385-391 (show phone): one straight arm snaps the prop up to face height toward the lens in 2 f, held; arg = prop
+#   read    #03 f938-1009: prop held upright toward the lens, top edge just under the eyes, mittens on its sides, 5 f up/down; arg = prop
 #   stumble #12 f179-197 C (pulled/shoved): torso tilts 30-35 deg toward DIR over ~6 f, head jerks with it, one leg kicked back
 #           (stride drawing), recovers upright in ~3 f at the end.
 # Requests: ACTS="CH:kind:F1-F2[:arg]" comma-separated, or scene['acts'] (same string). arg: point -> 'up' | object name; push -> object
@@ -290,6 +291,45 @@ def act(ch, kind, a, b, arg):
         hp = O.get(ch + '_h3' + sd)
         for f in range(a, b + 1):
             sc.frame_set(f); key_world(prop, f, (hp.matrix_world.translation if hp else spot(f)) + Vector((0, 0, prop.dimensions.z * .45)))
+    elif kind == 'read':   # Rick #03 f938-1009: newspaper held UPRIGHT facing the lens, top edge just under the eyes (eyes read over it),
+        # mittens on its side edges, body still; lowered in a 5 f tween (slides down + tilts ~15 deg). Owner v6 0:21: 'Rick would have them
+        # hold the paper up to their face and read it'. arg = prop (a flat card: local x = width, y = height, +z = printed face).
+        prop = O.get(arg); r = O[ch]; hd = O.get(ch + '_head')
+        if not prop or not hd: print('ACTPASS read: no prop/head', arg); return
+        from mathutils import Matrix, Quaternion
+        ss = lambda u: 0.0 if u <= 0 else 1.0 if u >= 1 else u * u * (3 - 2 * u)
+        RT = int(os.environ.get('READRAMP', 5)); TILT = math.radians(float(os.environ.get('READTILT', 8)))
+        vs = [v.co for v in prop.data.vertices]; ph = (max(v.y for v in vs) - min(v.y for v in vs)) * prop.scale.y
+        pw = (max(v.x for v in vs) - min(v.x for v in vs)) * prop.scale.x
+        sc.frame_set(a - 1); M0 = prop.matrix_world.copy(); sc.frame_set(b + 1); M1 = prop.matrix_world.copy()
+        def held(f):
+            sc.frame_set(f); g = O[ch].matrix_world.translation
+            fcd = next((o for o in O if o.name.startswith(ch + '_d_') and not o.name.endswith('_SHW') and not o.hide_render and o.type == 'MESH'), None)
+            src_ = fcd or hd; hb = [src_.matrix_world @ Vector(c) for c in src_.bound_box]
+            wd = max((v - hb[0]).length for v in hb if abs(v.z - hb[0].z) < 1e-4) if fcd else 0.4
+            E_ = Vector((sum(v.x for v in hb) / 8, sum(v.y for v in hb) / 8, min(v.z for v in hb) + wd * float(os.environ.get('READEYE', .42))))   # eye line on the face card
+            Cc = cam.matrix_world.translation
+            rt = cam.matrix_world.to_quaternion() @ Vector((1, 0, 0)); rt.z = 0; rt.normalize()
+            tc = (cam.matrix_world.translation - g); tc.z = 0; tc.normalize()
+            up = (Vector((0, 0, 1)) * math.cos(TILT) - tc * math.sin(TILT)).normalized(); nz = rt.cross(up).normalized()
+            pp = Vector((E_.x, E_.y, 0)) + tc * float(os.environ.get('READFWD', .16))          # paper plane point, in front of the face
+            k_ = ((pp - Cc) * Vector((1, 1, 0))).length / max(((E_ - Cc) * Vector((1, 1, 0))).length, 1e-6)
+            top = Cc + (E_ - Cc) * k_ - Vector((0, 0, float(os.environ.get('READUNDER', .02))))     # top edge ON the camera ray to the eyes
+            c = Vector((top.x, top.y, top.z - ph / 2 * math.cos(TILT)))
+            R = Matrix((rt, up, nz)).transposed(); return c, R, rt, up, tc
+        def setm(f, loc, q, sc_):
+            prop.matrix_world = Matrix.LocRotScale(loc, q, sc_)
+            prop.keyframe_insert('location', frame=f); prop.keyframe_insert('rotation_euler', frame=f)
+        sc0 = M0.to_scale(); setm(a - 1, M0.translation, M0.to_quaternion(), sc0)   # hold the table pose up to the span (no pre-drift)
+        for f in range(a, b + 1):
+            c, R, rt, up, tc = held(f); q = R.to_quaternion()
+            if f < a + RT: u = ss((f - a + 1) / RT); loc = M0.translation.lerp(c, u); q = M0.to_quaternion().slerp(q, u)
+            elif f > b - RT: u = ss((b - f) / RT); loc = M1.translation.lerp(c, u); q = M1.to_quaternion().slerp(q, u)
+            else: loc = c
+            setm(f, loc, q, sc0)
+        sc.frame_set(b + 1); setm(b + 1, M1.translation, M1.to_quaternion(), sc0)
+        for sd in ('-1', '1'):   # mittens on the side edges, a touch below the middle (Rick #03 f1000)
+            ok = arm_line(ch, sd, a, b, lambda f, s0, sd=sd: (prop.matrix_world @ Vector((float(sd) * (pw / 2 / max(prop.scale.x, 1e-6) + .012), -0.08 / max(prop.scale.y, 1e-6), 0.01))) - s0, ramp=RT)
     elif kind == 'stumble':
         ln = O.get(ch + '_lean'); sg = (1 if (arg or 'R').upper().startswith('R') else -1) * lean_screen_sign(ch, a)
         if not ln: print('ACTPASS stumble: no _lean', ch); return

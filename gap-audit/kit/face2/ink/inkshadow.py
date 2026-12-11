@@ -1,0 +1,47 @@
+"""inkshadow (faces thread, Dec 11, gap AU.14-16): Rick's outline is ONE line, thin on the lit side (~.021 HW) and heavy on the
+shadow side (~.058 HW, #06 t62.5). The bean/face cards carry a uniform ~.027 HW ring, so add ink ONLY on the shadow side:
+    ring = clamp( Translate(hard matte, X = sign*PX) - Erode(hard matte, ER px) ) * (1 - Dilate(legs/tubes mask 9, 2 px))
+The ring is cut by an ERODED matte, so it overlaps ER px into the card's own dark outline: no background pixel can sit between
+them (no seam). Inserted just before the Composite node; existing tree untouched.
+    import inkshadow; inkshadow.apply(sc, px=10, sign=+1)       # sign +1 = ink pushed to screen-right (shadow on the right)
+    per-shot sign: inkshadow.apply(sc, px=10, keys={frame: sign, ...})  (CONSTANT keys on the Translate X)
+PX = .029 x on-screen head width in px (rig test: head 240 px, PX 7 -> shadow edge .054-.063 HW = Rick .058, lit unchanged, no seam). Env INKSH_PX overrides px."""
+import bpy, os
+
+def apply(sc, px=10, sign=1, keys=None, er=3, index=(7, 10), protect=9, ink=(0.019, 0.0074, 0.012, 1.0)):
+    px = float(os.environ.get('INKSH_PX', px)) * sc.render.resolution_percentage / 100.0
+    sc.use_nodes = True; nt = sc.node_tree; N = nt.nodes; L = nt.links
+    rl = next((n for n in N if n.bl_idname == 'CompositorNodeRLayers'), None) or N.new('CompositorNodeRLayers')
+    comp = next((n for n in N if n.bl_idname == 'CompositorNodeComposite'), None)
+    if comp is None: comp = N.new('CompositorNodeComposite'); L.new(rl.outputs['Image'], comp.inputs['Image'])
+    fin = comp.inputs['Image'].links[0].from_socket if comp.inputs['Image'].links else rl.outputs['Image']
+    ix = next(o for o in rl.outputs if o.name in ('IndexOB', 'Object Index'))
+    m = None
+    for i in index:
+        idm = N.new('CompositorNodeIDMask'); idm.index = i; idm.use_antialiasing = True; L.new(ix, idm.inputs[0])
+        if m is None: m = idm.outputs[0]
+        else:
+            mx = N.new('CompositorNodeMath'); mx.operation = 'MAXIMUM'; L.new(m, mx.inputs[0]); L.new(idm.outputs[0], mx.inputs[1]); m = mx.outputs[0]
+    hd = N.new('CompositorNodeMapRange'); hd.use_clamp = True; hd.inputs['From Min'].default_value = 0.45; hd.inputs['From Max'].default_value = 0.55
+    L.new(m, hd.inputs['Value'])
+    tr = N.new('CompositorNodeTranslate'); tr.name = 'inksh_tr'; L.new(hd.outputs[0], tr.inputs['Image'])
+    if keys:
+        for f, s in sorted(keys.items()):
+            tr.inputs['X'].default_value = s * px; tr.inputs['X'].keyframe_insert('default_value', frame=f)
+        for fc in (nt.animation_data.action.fcurves if nt.animation_data and nt.animation_data.action else []):
+            for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
+    else: tr.inputs['X'].default_value = sign * px
+    ero = N.new('CompositorNodeDilateErode'); ero.mode = 'STEP'; ero.distance = -int(er); L.new(hd.outputs[0], ero.inputs[0])
+    sub = N.new('CompositorNodeMath'); sub.operation = 'SUBTRACT'; sub.use_clamp = True; L.new(tr.outputs[0], sub.inputs[0]); L.new(ero.outputs[0], sub.inputs[1])
+    ring = sub.outputs[0]
+    if protect is not None:
+        p = N.new('CompositorNodeIDMask'); p.index = protect; p.use_antialiasing = False; L.new(ix, p.inputs[0])
+        pd = N.new('CompositorNodeDilateErode'); pd.mode = 'STEP'; pd.distance = 2; L.new(p.outputs[0], pd.inputs[0])
+        inv = N.new('CompositorNodeMath'); inv.operation = 'SUBTRACT'; inv.use_clamp = True; inv.inputs[0].default_value = 1.0; L.new(pd.outputs[0], inv.inputs[1])
+        mu = N.new('CompositorNodeMath'); mu.operation = 'MULTIPLY'; mu.use_clamp = True; L.new(ring, mu.inputs[0]); L.new(inv.outputs[0], mu.inputs[1]); ring = mu.outputs[0]
+    bl = N.new('CompositorNodeBlur'); bl.filter_type = 'GAUSS'; bl.size_x = 1; bl.size_y = 1; L.new(ring, bl.inputs['Image'])
+    mix = N.new('CompositorNodeMixRGB'); mix.name = 'inksh_mix'; mix.blend_type = 'MIX'; mix.inputs[2].default_value = ink
+    L.new(bl.outputs[0], mix.inputs[0]); L.new(fin, mix.inputs[1]); L.new(mix.outputs[0], comp.inputs['Image'])
+    sc.view_layers[0].use_pass_object_index = True
+    print('INKSHADOW_OK px', round(px, 1), 'sign', sign if not keys else 'keyed', 'erode', er)
+    return mix

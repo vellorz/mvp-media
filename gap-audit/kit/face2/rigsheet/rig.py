@@ -21,6 +21,10 @@ fl=bpy.data.meshes.new('fl'); import bmesh; bm=bmesh.new(); bmesh.ops.create_gri
 fo=bpy.data.objects.new('floor',fl); sc.collection.objects.link(fo); m=bpy.data.materials.new('flm'); m.use_nodes=True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0.55,0.45,0.32,1); fl.materials.append(m)
 w=sc.world or bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(0.55,0.68,0.85,1); w.node_tree.nodes['Background'].inputs[1].default_value=0.8
 ld=bpy.data.lights.new('key','SUN'); ld.energy=3.0; lo=bpy.data.objects.new('key',ld); sc.collection.objects.link(lo); lo.rotation_euler=(math.radians(50),0,math.radians(-35))
+if os.environ.get('INKSH'):   # inkshadow test: char cards index 7, legs 9, then the shadow-side ring
+    for o in bpy.data.objects:
+        if o.type in ('MESH','CURVE') and o.name.startswith('a_'): o.pass_index = 9 if ('blegs' in o.name or o.type=='CURVE') else 7
+    sys.path.insert(0,'/home/user/r31/gap-audit/kit/face2/ink'); import inkshadow; inkshadow.apply(sc, px=float(os.environ['INKSH']), sign=int(os.environ.get('INKSIGN','1')))
 sc.view_settings.view_transform='Standard'; sc.camera=co; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=16; sc.cycles.use_denoising=False; r.resolution_x=PX; r.resolution_y=int(PX*1.25); r.film_transparent=False
 for i,k in enumerate(KEYS):
     sc.frame_set(i); r.filepath=f'{OUT}/{KIND}__{k}.png'; bpy.ops.render.render(write_still=True)

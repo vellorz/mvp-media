@@ -306,6 +306,15 @@ if E("STOVE", "0") == "1":   # S182 readers: Rick's matched shop r23_009 has chu
     box("clock_hr", (_kx + 0.035, _ky - 0.04, _kz + 0.02), (0.012, 0.004, 0.08), _ink, rot=(0, math.radians(-60), 0))
     box("clock_min", (_kx - 0.02, _ky - 0.042, _kz + 0.05), (0.008, 0.004, 0.12), _ink, rot=(0, math.radians(20), 0))
     print("STOVE at", _sx, _sy, "CLOCK at", _kx, _kz)
+if E("CTRSIGN", "0") == "1":   # S191 readers vs r23_009: Rick's shop has lettered story boards (price board) -> painted name board on the counter front
+    _px, _pz = map(float, E("CTRSIGNL", "1.47,0.62").split(",")); _py = 1.0 - 0.012
+    box("ctrsign_board", (_px, _py, _pz), (1.15, 0.02, 0.30), S.flat_mat("rk_ctrsign", (0.03, 0.09, 0.06), 0.6), 0.008)
+    box("ctrsign_rim", (_px, _py + 0.004, _pz), (1.21, 0.02, 0.36), S.flat_mat("rk_ctrsignrim", (0.30, 0.19, 0.06), 0.4, 0.8), 0.008)
+    bpy.ops.object.text_add(location=(_px, _py - 0.013, _pz)); _t = bpy.context.object; _t.name = "ctrsign_text"
+    _t.data.body = E("CTRSIGNT", "PRENTSMIÐJA"); _t.data.align_x = "CENTER"; _t.data.align_y = "CENTER"; _t.data.size = float(E("CTRSIGNS", "0.13"))
+    try: _t.data.font = bpy.data.fonts.load("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf")
+    except Exception: pass
+    _t.data.extrude = 0.002; _t.rotation_euler = (math.radians(90), 0, 0); _t.data.materials.append(S.flat_mat("rk_ctrsigngold", (0.75, 0.52, 0.16), 0.35, 0.9)); _t.visible_shadow = False
 if E("CEILTIN", "0") == "1":   # S181 matched shop ref r23_009 has a pressed-tin ceiling
     import rickfinish as _RF2; _tm = _RF2.tin_ceiling_mat("rk_ceiltin_bs")
     for _o in [o for o in bpy.data.objects if o.name.startswith("ceiling")]: _o.data.materials.clear(); _o.data.materials.append(_tm)

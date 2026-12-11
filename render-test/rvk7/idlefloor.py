@@ -87,7 +87,7 @@ if os.environ.get('IDLEFLOOR', '1') != '0':
             w = 2 * math.pi * hz / FPS; hp = O[n + '_hp']; k = ppm(cam, hp.matrix_world.translation)
             if k < 1: continue
             amp_m = min(max(TGT / (w * k), 0.004), 0.04)      # metres of head travel per axis for ~TGT px/f
-            amp_h = min(max(TGT / (1.3 * w * k), 0.012), 0.05)  # idle-arm oscillator carries the floor on small (far) characters
+            amp_h = min(max(TGT / (1.3 * w * k), 0.012), float(os.environ.get('HANDMAX', .07)))  # idle-arm oscillator carries the floor on small (far) characters
             lean = O.get(n + '_lean')
             if lean:
                 rr = max((hp.matrix_world.translation - lean.matrix_world.translation).length, 0.2)

@@ -68,6 +68,15 @@ add = No.new("ShaderNodeMix"); add.data_type = "RGBA"; add.blend_type = "ADD"; a
 Lo.new(cro.outputs[0], add.inputs[6]); Lo.new(dots.outputs[0], add.inputs[7])
 emo = No.new("ShaderNodeEmission"); emo.inputs["Strength"].default_value = float(E("OUTE", "1.6")); Lo.new(add.outputs[2], emo.inputs[0]); Lo.new(emo.outputs[0], No["Material Output"].inputs[0])
 bpy.ops.mesh.primitive_plane_add(size=1, location=(WX0 + 0.7, BY + 0.3, 1.55), rotation=(math.radians(90), 0, 0)); po = bpy.context.object; po.scale = (1.3, 1.85, 1); po.data.materials.append(outside)
+if E("WINBACK", "0") == "1":   # S167 tent r25_008 readers: 'painted sky through the opening' -> own painted dusk backdrop (art/backdrop_rvk_dusk.png) behind the window
+    wbk_ = bpy.data.materials.new("rk_winback"); wbk_.use_nodes = True; Nw_, Lw_ = wbk_.node_tree.nodes, wbk_.node_tree.links
+    for n in list(Nw_):
+        if n.type != "OUTPUT_MATERIAL": Nw_.remove(n)
+    tw_ = Nw_.new("ShaderNodeTexImage"); tw_.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art", "backdrop_rvk_dusk.png")); tw_.extension = "EXTEND"
+    mpw_ = Nw_.new("ShaderNodeMapping"); tcw_ = Nw_.new("ShaderNodeTexCoord"); Lw_.new(tcw_.outputs["UV"], mpw_.inputs[0]); Lw_.new(mpw_.outputs[0], tw_.inputs[0])
+    mpw_.inputs["Scale"].default_value = (float(E("WINBS", "0.55")), float(E("WINBS", "0.55")) * 1.6, 1); mpw_.inputs["Location"].default_value = (float(E("WINBX", "0.2")), float(E("WINBY", "0.0")), 0)
+    ew_ = Nw_.new("ShaderNodeEmission"); ew_.inputs["Strength"].default_value = float(E("WINBE", "1.2")); Lw_.new(tw_.outputs["Color"], ew_.inputs[0]); Lw_.new(ew_.outputs[0], Nw_["Material Output"].inputs[0])
+    po.data.materials[0] = wbk_
 glass = bpy.data.materials.get("rk_glass_t") or bpy.data.materials.new("rk_glass_t"); glass.use_nodes = True; Ng = glass.node_tree.nodes; Lg = glass.node_tree.links
 for n in list(Ng):
     if n.type != "OUTPUT_MATERIAL": Ng.remove(n)

@@ -161,7 +161,7 @@ def run():
     print('HEADPASS_OK', len(done), done[:8])
 
 
-POSEDEF = {'hunch': 20.0, 'crouch': 55.0}   # = motion posepass DEF
+POSEDEF = {'hunch': 20.0, 'crouch': 35.0}   # = motion posepass DEF (7vfm7p a533af6: crouch 35)
 
 
 def posetilt():

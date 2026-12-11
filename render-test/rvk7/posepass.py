@@ -112,7 +112,7 @@ def apply(ch, kind, fa, fb, lean):
                 for ax in range(3): hold(bb, 'location', ax, fa, fb, l2[ax])
     print('POSEPASS %s %s %d-%d lean %.0f drop %.3f m' % (ch, kind, fa, fb, lean, drop))
 
-def pose_face(ch, fa, fb, want):
+def pose_face(ch, fa, fb, want, look=None):
     """Key an approved face (face2cards) on fa..fb: Rick #25 sneak = 'startle' (wide eyes + 'o' mouth, faces thread Dec 11).
     Reuses listenpass's newface/_key (same face2card loader, + _SHW twin); restores the planned faces at fb+1."""
     src = open(os.path.join(HERE, 'listenpass.py')).read(); src = src[src.index('def _key'):src.index("if os.environ.get('LISTEN'")]
@@ -129,6 +129,14 @@ def pose_face(ch, fa, fb, want):
     if nk not in fcs:
         nk = ns['newface'](ch, cur[0], ang, fcs, fa, fb)
         if not nk or nk.split('@')[0] != want: print('POSEPASS face: no', want, 'card for', ch); return
+        if look and os.environ.get('POSELOOK', '1') != '0':   # faces thread Dec 11: eyes toward the travel side (look/ cards, lookcards.py)
+            for tw in ('', '_SHW'):
+                o = O.get(ch + '_d_' + nk + tw)
+                nd = next((n for n in o.material_slots[0].material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None) if o else None
+                if not nd: continue
+                stem = os.path.splitext(os.path.basename(bpy.path.abspath(nd.image.filepath) or nd.image.name))[0]
+                lp = os.path.join(HERE, 'look', stem + '~lk' + look + '.png')
+                if os.path.exists(lp): im = bpy.data.images.load(lp, check_existing=True); im.pack(); nd.image = im; print('POSEPASS look', ch, stem, look)
     after = {k: fc.evaluate(fb + 1) for k, fc in fcs.items()}
     for k, fc in fcs.items():
         for kp in [kp for kp in fc.keyframe_points if fa - .5 <= kp.co[0] <= fb + .5][::-1]: fc.keyframe_points.remove(kp)
@@ -141,5 +149,7 @@ if os.environ.get('POSEPASS', '1') != '0':
     for item in [x for x in req.split(',') if x.strip()]:
         p = item.strip().split(':'); fa, fb = map(int, p[2].split('-'))
         apply(p[0], p[1], fa, fb, float(p[3]) if len(p) > 3 else DEF.get(p[1], 20.0))
-        if p[1] in FACES and os.environ.get('POSEFACE', '1') != '0': pose_face(p[0], fa, fb, FACES[p[1]])
+        if p[1] in FACES and os.environ.get('POSEFACE', '1') != '0':
+            ln_ = float(p[3]) if len(p) > 3 else DEF.get(p[1], 20.0)
+            pose_face(p[0], fa, fb, FACES[p[1]], look='R' if ln_ * lean_screen_sign(p[0], fa) > 0 else 'L')
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('POSEPASS_OK', OUT)

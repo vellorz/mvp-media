@@ -285,6 +285,17 @@ if float(E("IHAZE", "0")) > 0 and sc.world is None: sc.world = bpy.data.worlds.n
 if float(E("IHAZE", "0")) > 0: R.haze(start=float(E("IHAZES", "1.5")), depth=float(E("IHAZED", "6")), amount=float(E("IHAZE")), color=f3("IHAZEC", ".45,.32,.20"))   # S139 readers: "no atmospheric haze" in interiors
 sc.cycles.diffuse_bounces = int(E("DIFFB", "4"))   # S133 readers: "photoreal GI" -> fewer bounces = crisper key/shadow contrast
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.0")), exposure=float(E("EXPO", "-0.6")))
+if E("CALENDAR", "0") == "1":   # S186 Rick plank interiors carry period paper on the walls (r23_021 1909 calendar) -> own DESEMBER wall calendar (Icelandic weekday initials, 24th circled)
+    _kx, _kz = map(float, E("CALL", "-1.0,1.55").split(",")); _ky = RL / 2 - 0.015
+    _im = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art", "calendar_des.png"))
+    _cm = bpy.data.materials.new("rk_calendar"); _cm.use_nodes = True; _cn = _cm.node_tree.nodes; _cp = _cn["Principled BSDF"]
+    _ct = _cn.new("ShaderNodeTexImage"); _ct.image = _im; _cm.node_tree.links.new(_ct.outputs["Color"], _cp.inputs["Base Color"]); _cp.inputs["Roughness"].default_value = 0.8
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(_kx, _ky, _kz), rotation=(math.radians(90), 0, 0)); _cal = bpy.context.object; _cal.name = "calendar"
+    _cs = float(E("CALS", "1.0")); _cal.scale = (0.30 * _cs, 0.43 * _cs, 1); _cal.data.materials.append(_cm)
+    bpy.context.view_layer.update()
+    for _o in [o for o in bpy.data.objects if o.type == "MESH" and o.name != "calendar" and max(o.dimensions) < 0.6 and (o.matrix_world.translation - _cal.location).length < float(E("CALCLR", "0.32"))]:
+        _o.hide_render = True; print("CALENDAR hides", _o.name)   # the wall piece the calendar replaces
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=0.03, location=(_kx, _ky - 0.01, _kz + 0.235 * _cs), rotation=(math.radians(90), 0, 0)); bpy.context.object.data.materials.append(_cm)
 if E("STOVE", "0") == "1":   # S183 shared stove (rickfinish.stove): warm practical glow the matched interior refs have
     import rickfinish as _RFS; _RFS.stove(tuple(map(float, E("STOVEL", "-2.2,1.6").split(","))), (cam.location.x, cam.location.y), RH)
 if E("SAVEBLEND", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVEBLEND", ""))

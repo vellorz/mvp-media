@@ -25,6 +25,9 @@ Pilot v4 chain = chain_rvk7h.bat (exact step-4 order; cloud mirror p7/run_h.sh v
 
 APPROVED Dec 10 02:39Z (rule 691, gap AU.6): bean body is in the default path. Swap on a built blend: copy bodycards16b into BODYDIR, run bean16.post(body_of=cast body map) (ygfz4h 82e81ce5: shared _SHW actions once), or bean16.lib_apply(L) before a fresh build; DROP the body16 shoulder x-scale (SH table) from rvk7faces.py.
 
+Step 4 note (Dec 11, owner v6): run csoff.py right after beanpass on every blend: it hides the CS_<inst>_shadow contact-shadow planes, which rendered as dark rectangles + foot haze; the _SHW twins give the real lamp shadow. clipgate SHADOWCARD blocks if any come back.
+Held props: clipgate samples the prop SURFACE (a sheet can cross a bed mid-face with all corners outside) against static meshes AND animated machine parts (platen/press).
+
 ## Step 5b: CLIPGATE (BLOCKING, rule 692 draft, owner v4 review Dec 10 04:09Z)
 Step 5a (v6 lesson, Dec 11): run `HP_MODE=fit blender -b X.blend -P headpass.py -- X.blend` (faces ygfz4h 04a79ed8) as the LAST motion pass, after idlefloor and nofs, right before the gate: it caps head bob with the gate's own metric (pops ride the parent chain, not hp keys). handsmooth TOL is .025 (7vfm7p aa8ccc0) so idlefloor sway stays under the .035 JUMP limit. v6 day gate: 4 fails -> PASS with these two.
 After nofs, before ANY render (cloud stills or PC), run on every blend with its shot list:

@@ -1,4 +1,4 @@
-import os as _os   # Reykjavik shim (chain_rvk7l2 bakes the v1 ACTS): map it to read v2 (7vfm7p 07eadc7)
+import os as _os   # Reykjavik shim (chain_rvk7l2 bakes the v1 ACTS): map it to read v2 (7vfm7p 80f4e98)
 if _os.environ.get('ACTS') == 'S12_dad:read:789-834:N_journal':
     _os.environ['ACTS'] = 'S12_dad:read:771-834:N_journal'; _os.environ.setdefault('READWITH', 'S12_circ0,S12_circ1')
 # actpass (motion thread, Dec 11): Rick action recipes the library lacked or rated low, as one post-pass a script can call.
@@ -330,8 +330,8 @@ def act(ch, kind, a, b, arg):
         shots_ = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots']); s0, s1 = shots_.get(ch.split('_')[0], (a, b))
         pre = a <= s0; lap = os.environ.get('READEND', 'lap') == 'lap'; e = s1 if lap else b
         def lapm(f):
-            c, R, rt, up, tc = held(f); q = (Quaternion(rt, math.radians(float(os.environ.get('LAPTILT', 55)))) @ R.to_quaternion())
-            return c - Vector((0, 0, float(os.environ.get('LAPDROP', .24)))) + tc * .04, q
+            c, R, rt, up, tc = held(f); q = (Quaternion(rt, math.radians(float(os.environ.get('LAPTILT', 45)))) @ R.to_quaternion())
+            return c - Vector((0, 0, float(os.environ.get('LAPDROP', .15)))) + tc * .04, q
         # smooth the held centre (a sit snap / face-card swap moved the paper 1 f; handsmooth then smoothed the hands off it: gate GRIP)
         raw = {f: held(f)[0] for f in range(a, e + 1)}; SG = int(os.environ.get('READSMOOTH', 3))
         sm_ = {f: sum((raw[g] for g in range(max(a, f - SG), min(e, f + SG) + 1)), Vector()) / (min(e, f + SG) - max(a, f - SG) + 1) for f in raw}

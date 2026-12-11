@@ -205,7 +205,7 @@ if E("STREETPROPS", "0") == "1":   # Rick frames streets full of near-lens stuff
         for side in (-1, 1):
             G._text(word, (sx * (RW / 2 + 2.55), y + side * 0.035, 3.1), 0.16, ink, rot=(90, 0, 0 if side < 0 else 180), font=E("FONT", None), maxw=0.7, maxh=0.32)
     binm = S.flat_mat("rk_bin", (0.05, 0.20, 0.10), 0.6)
-    for sx, y in [(-1, 4.5), (1, 12.0), (-1, 22.0), (1, 30.0)] + ([(1, -9.0), (-1, -17.0), (1, -26.0)] if E("STREET360", "0") == "1" else []):
+    for sx, y in ([] if E("BINS", "1") == "0" else [(-1, 4.5), (1, 12.0), (-1, 22.0), (1, 30.0)] + ([(1, -9.0), (-1, -17.0), (1, -26.0)] if E("STREET360", "0") == "1" else [])):   # S154 BINS=0: plain green cylinder = blind tell x2
         bpy.ops.mesh.primitive_cylinder_add(radius=0.3, depth=0.9, location=(sx * (RW / 2 + 0.7), y, 0.57)); bpy.context.object.data.materials.append(binm)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.32, location=(sx * (RW / 2 + 0.7), y, 1.03)); o = bpy.context.object; o.scale = (1, 1, 0.3); o.data.materials.append(snow)
 if E("STREET360", "0") == "1":   # S43/S48: the street hub must hold up from the reverse and the aerial: town blocks all round

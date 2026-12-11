@@ -28,14 +28,38 @@ if _os.environ.get('INKRING', '1') != '0':
     print('INKRING single line (ink_dil 0, ink_tr 0)')
 # HEADDISK (Dec 11, faces thread: grandma head edge still double after INKRING): the legacy <inst>_head skin disk sits ~10 px off the
 # face2 card, whose drawing already carries the full head + its 22 px ring -> a second outline. face2 cards are whole heads: hide the disk.
-import re as _re
+import re as _re, json as _json
 if _os.environ.get('HEADDISK', '0') == '0':
-    _hd = 0
-    for o in bpy.data.objects:
-        if o.type == 'MESH' and _re.match(r'S\d\d_[A-Za-z0-9]+_head$', o.name) and o.active_material and o.active_material.name.startswith('skin_'):
-            ad = o.animation_data
-            if ad and ad.action:
-                for fc in [f for f in ad.action.fcurves if f.data_path == 'hide_render']: ad.action.fcurves.remove(fc)
-            o.hide_render = True; _hd += 1
-    print('HEADDISK hidden', _hd)
+    # probe (faces thread): keep the disk ONLY on frames where no face card (<inst>_d_*, incl. look twins) renders
+    sc0 = bpy.context.scene
+    try: SH = {k: (int(v[0]), int(v[1])) for k, v in _json.loads(sc0['shots']).items()} if isinstance(_json.loads(sc0['shots']), dict) else {}
+    except Exception: SH = {}
+    if not SH:
+        try: SH = {x['name']: (int(x['f0']), int(x['f1'])) for x in _json.loads(sc0['shots'])}
+        except Exception: SH = {}
+    disks = [o for o in bpy.data.objects if o.type == 'MESH' and _re.match(r'S\d\d_[A-Za-z0-9]+_head$', o.name)
+             and o.active_material and o.active_material.name.startswith('skin_')]
+    faces = {d.name: [o for o in bpy.data.objects if o.name.startswith(d.name[:-5] + '_d_') and o.type == 'MESH' and not o.name.endswith('_SHW')] for d in disks}
+    gaps = {d.name: [] for d in disks}
+    for shot, (f0, f1) in sorted(SH.items()):
+        ds = [d for d in disks if d.name.startswith(shot + '_')]
+        if not ds: continue
+        for f in range(f0, f1 + 1):
+            sc0.frame_set(f)
+            for d in ds:
+                if not any(not o.hide_render for o in faces[d.name]): gaps[d.name].append(f)
+    _hd = 0; _gf = 0
+    for d in disks:
+        ad = d.animation_data
+        if ad and ad.action:
+            for fc in [x for x in ad.action.fcurves if x.data_path == 'hide_render']: ad.action.fcurves.remove(fc)
+        g = set(gaps[d.name]); d.hide_render = True
+        if g:
+            for f in sorted(g | {x + 1 for x in g}):
+                d.hide_render = f not in g; d.keyframe_insert('hide_render', frame=f)
+            for fc in d.animation_data.action.fcurves:
+                if fc.data_path == 'hide_render':
+                    for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+        _hd += 1; _gf += len(g)
+    print('HEADDISK hidden', _hd, 'shots', len(SH), 'no-face frames kept', _gf, {k: len(v) for k, v in gaps.items() if v})
 print('NOFS_OK', [(s.name, s.render.use_freestyle) for s in bpy.data.scenes]); bpy.ops.wm.save_mainfile()

@@ -178,7 +178,7 @@ def act(ch, kind, a, b, arg):
         else:
             def fn(f, s0):   # straight up, a touch outward on the arm's own side (Rick #04: vertical line, mitten up)
                 r = O[ch].matrix_world.translation; out = s0 - r; out.z = 0
-                return Vector((0, 0, 1)) + (out.normalized() * float(os.environ.get('OUTW', .22)) if out.length > 1e-4 else Vector())
+                return Vector((0, 0, 1)) + (out.normalized() * float(os.environ.get('OUTW', .06)) if out.length > 1e-4 else Vector())
         hd = O.get(ch + '_head'); sc.frame_set(a)
         rm = 0.0
         if hd and not tgt:   # body thread: Rick's pointing arm ends ABOVE the head (a long one-line arm), not at its crown

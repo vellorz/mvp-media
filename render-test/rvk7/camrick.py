@@ -4,6 +4,7 @@ _n = _os.path.basename(_bpy.data.filepath)
 _d = {'day': 'S04,S06,S07,S08,S11', 'interior': 'S09,S10', 'night': 'S12'}
 for _k, _v in _d.items():
     if _k in _n and not _os.environ.get('SHOTS'): _os.environ['SHOTS'] = _v
+# v7 (Dec 11): PUNCH role = mid-shot snap push-in (distance -45/-35/-25 % over <=14 f) on every 2nd plain shot; PUNCH=0 off.
 # camrick (thread "Copy Rick's camera movement", Dec 10 2026): reshape every shot camera toward Rick's MEASURED camera grammar
 # (research/rick-style-spec/new-analysis-14-gap-audit/camera/CAM2_TWO_MEASURER.md; two measurers, 24 Rick videos vs pilot v2/v4):
 #  1 CHAIN   one long move per shot -> a chain of ~0.5-1 s eased moves with a short true HOLD (~14 f) in about 1 gap in 3
@@ -146,6 +147,9 @@ if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('PLAN', '1') != '0':
     if cand and os.environ.get('CRASH', '1') != '0':   # Rick snap/crash push entering a new place (#03 f796 +110 %, push p90 +100-140 %)
         c0 = cand[0]['S']
         if ROLE.get(c0, ('',))[0] not in ('pull', 'ray', 'pan'): ROLE[c0] = ('crash', ROLE.get(c0, (None, None))[1] if ROLE.get(c0, ('',))[0] == 'tiltfollow' else None)
+    if os.environ.get('PUNCH', '1') != '0':   # v7: Rick push p90 zoom +90-140 % vs ours +45-56 %; fast frames 19-27 % vs 14-20 % -> mid-shot snap push-in on every 2nd plain shot
+        free = [c['S'] for c in cand if c['S'] not in ROLE]
+        for S in free[::2]: ROLE[S] = ('punch', None)
     print('CAMRICK_PLAN', N, 'shots', {k: v[0] + ('' if not v[1] else ':' + str(v[1][0] if isinstance(v[1], tuple) else v[1])) for k, v in ROLE.items()}, 'keep_pan', keep_pan)
 if os.environ.get('CAMRICK', '1') != '0':
     for si, (S, (a, b)) in enumerate(sorted(shots.items(), key=lambda x: x[1][0])):
@@ -227,7 +231,7 @@ if os.environ.get('CAMRICK', '1') != '0':
                  ('tilt+pull', 1.0, tilt0, True, 0.0), ('pull', 1.0, 0, True, 0.0), ('chain+lat+tilt', LAT, tilt0, False, 1.0), ('chain+tilt', 1.0, tilt0, False, 1.0),
                  ('chain+tilt/2', 1.0, tilt0 / 2, False, 1.0), ('halfchain+lat+tilt', LAT, tilt0, False, 0.5), ('halfchain+tilt', 1.0, tilt0, False, 0.5),
                  ('tilt', 1.0, tilt0, False, 0.0), ('tilt/2', 1.0, tilt0 / 2, False, 0.0), ('chain', 1.0, 0, False, 1.0), ('halfchain', 1.0, 0, False, 0.5)]
-        done = None
+        done = None; ROLE_FALLBACK = list(tries)
         if role[0] == 'tiltfollow':   # aim follows the falling thing down to where it lands, then eases back to the framing
             fo = O[role[1]]; zz = []
             for f in range(n): sc.frame_set(a + f); zz.append(fo.matrix_world.translation.z)
@@ -243,6 +247,16 @@ if os.environ.get('CAMRICK', '1') != '0':
                     w = ease(f / L, 'snap'); s0 = NT[f] + (NC[f] - NT[f]) * K; NC[f] = s0.lerp(NC[f], w)
                 return NC, NT
             tries = [('crash2.0', 1.0, 0, False, 2.0), ('crash1.6', 1.0, 0, False, 1.6), ('crash1.35', 1.0, 0, False, 1.35)] + tries
+        if role[0] == 'punch':
+            def buildpunch(K, lat, tilt):
+                NC, NT = build(lat, tilt, False, 1.0)
+                mv = [sg for sg in segs if sg[0] == 'move' and sg[1] >= 0.3 * n and sg[2] - sg[1] >= 10] or [sg for sg in segs if sg[0] == 'move']
+                s0 = mv[0][1]; L = min(14, max(8, mv[0][2] - mv[0][1]))
+                for f in range(s0, n):
+                    w = ease((f - s0) / L, 'snap'); NC[f] = NT[f] + (NC[f] - NT[f]) * (1 - K * w)
+                return NC, NT
+            tries = [('punch%.2f%s' % (K, sfx), K, lt, tl) for K in (0.45, 0.35, 0.25) for sfx, lt, tl in (('+lat+tilt', LAT, tilt0), ('', 1.0, 0))]
+            tries = [(nm, lt, tl, False, K) for nm, K, lt, tl in tries] + [t for t in [('chain+lat+tilt', LAT, tilt0, False, 1.0)]] + ROLE_FALLBACK
         if role[0] == 'pull': tries = [('ray-pull', 1.0, 0, True, 1.0)] + tries
         if role[0] == 'pan': tries = [t for t in tries if 'lat' not in t[0]]
         if panny:
@@ -250,7 +264,8 @@ if os.environ.get('CAMRICK', '1') != '0':
             tries = [('ray-' + k + c, 1.0, 0, k == 'pull', ch) for k in order for c, ch in (('', 1.0), ('/half', 0.5))] + tries
         for name, lat, tilt, pull, ch in tries:
             if pull and not pullable and not name.startswith('ray'): continue
-            if name.startswith('crash'): NC, NT = buildcrash(ch)
+            if name.startswith('punch'): NC, NT = buildpunch(ch, lat, tilt)
+            elif name.startswith('crash'): NC, NT = buildcrash(ch)
             elif name.startswith('tiltfollow'): NC, NT = buildtf(1.0 if ch == 1.0 else 0.5)
             elif name.startswith('ray'): NC, NT = buildray(name[4:8].strip('/'), ch)
             else: NC, NT = build(lat, tilt, pull, ch)

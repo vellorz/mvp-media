@@ -49,6 +49,7 @@ def make(n,s):
     elif b.startswith('arm_'): im=cast.arm(n,b[4:])
     elif b=='hand': im=cast.arm(n,None,raw=True)
     elif b=='hand_open': return 'OPEN'
+    elif b=='hand_point': return 'POINT'
     elif b.startswith('hand_'): im=cast.arm(n,b[5:],raw=True)
     if im is None: return None
     return im.transpose(Image.FLIP_LEFT_RIGHT) if mir else im
@@ -62,6 +63,11 @@ for fn in names:
         if im=='OPEN':   # lib._open_hand_tex: plain bigger mitten (rule 607), unchanged by costume
             from PIL import ImageDraw
             im=Image.new('RGBA',(400,900),(0,0,0,0)); d=ImageDraw.Draw(im); K=(30,22,30,255); d.ellipse([162,674,238,750],fill=K); d.ellipse([150,662,250,762],fill=K)
+            if s.endswith('_L'): im=im.transpose(Image.FLIP_LEFT_RIGHT)
+        if im=='POINT':  # Rick #04 f343/f405 point: plain mitten + one index-finger capsule along the arm line (Dec 11, faces thread)
+            from PIL import ImageDraw
+            im=Image.new('RGBA',(400,900),(0,0,0,0)); d=ImageDraw.Draw(im); K=(30,22,30,255)
+            d.ellipse([158,650,242,734],fill=K); d.rounded_rectangle([183,690,217,808],radius=17,fill=K)
             if s.endswith('_L'): im=im.transpose(Image.FLIP_LEFT_RIGHT)
         if im is None: bad.append(fn); continue
         im.save(p)

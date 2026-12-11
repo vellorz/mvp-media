@@ -1,0 +1,146 @@
+# actpass (motion thread, Dec 11): Rick action recipes the library lacked or rated low, as one post-pass a script can call.
+# Rick references (new-analysis-5/inventory, frames at 30 fps; strips handoff/2026-12-09_motion/actions_vs_rick_*.jpg):
+#   point   #04 f343-344 chef / f405 C2: the arm SNAPS in 1 f (no in-between) to ONE STRAIGHT LINE from the shoulder (elbow 180), mitten
+#           at the end, held to the end of the beat; head/body hold. DIR up (default) or toward a target object (TGT).
+#   push    #12 f217-222 B (door): arm draws back 2 f, then extends STRAIGHT to the target in 2 f and holds on it (door swings after).
+#   pull    #10 f218-250 C (bell string): arm straight to the thing, the HAND JERKS back toward the body every ~8 f (2 f out of 8), the
+#           body stays rigid; #12 f1620 Boss: one snap pull, the arm swings out with the door. JERK m (.07), EVERY f (8).
+#   stumble #12 f179-197 C (pulled/shoved): torso tilts 30-35 deg toward DIR over ~6 f, head jerks with it, one leg kicked back
+#           (stride drawing), recovers upright in ~3 f at the end.
+# Requests: ACTS="CH:kind:F1-F2[:arg]" comma-separated, or scene['acts'] (same string). arg: point -> 'up' | object name; push -> object
+# name; stumble -> 'L' | 'R' (screen side the body tips to). Side of the arm: SIDE env (-1/1) or the hand nearest the target.
+# Hand targets are keyed in WORLD space per frame (roots LOCKED_TRACK the camera), so run it AFTER the camera passes, before handsmooth.
+#   blender -b X.blend -P actpass.py -- OUT.blend     env ACTPASS=0 off
+import bpy, sys, os, math, re
+from mathutils import Vector
+OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
+
+def key_world(o, f, wp, interp='LINEAR'):
+    sc.frame_set(f)
+    pm = o.parent.matrix_world @ o.matrix_parent_inverse if o.parent else None
+    loc = pm.inverted() @ wp if pm else wp
+    if not o.animation_data: o.animation_data_create()
+    if not o.animation_data.action: o.animation_data.action = bpy.data.actions.new(o.name + 'Action')
+    for i in range(3):
+        fc = o.animation_data.action.fcurves.find('location', index=i) or o.animation_data.action.fcurves.new('location', index=i)
+        kp = fc.keyframe_points.insert(f, loc[i])
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, loc[i])
+        kp.interpolation = interp; fc.update()
+
+def clear(o, a, b):
+    if o and o.animation_data and o.animation_data.action:
+        for fc in o.animation_data.action.fcurves:
+            if fc.data_path == 'location':
+                for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fc.keyframe_points.remove(k)
+                fc.update()
+
+def arm_line(ch, sd, a, b, target_fn, ramp=0):
+    """Straight arm (Rick one-line arm): hand = shoulder + dir * reach, b3/b3b ON the line. ramp>0 eases in over ramp frames."""
+    h = O.get(ch + '_h3' + sd); ap = O.get(ch + '_ap' + sd)
+    if not h or not ap: return False
+    sc.frame_set(a - 1); rest = h.matrix_world.translation.copy(); reach = max((rest - ap.matrix_world.translation).length * 1.05, .25)
+    mids = [(O.get(ch + '_b3' + sd), .35), (O.get(ch + '_b3b' + sd), .7)]
+    pre = {o: None for o in [h] + [m for m, _ in mids] if o}
+    RET = int(os.environ.get('RET', 4))   # ease back to the planned track over RET f after the beat (a 1-f return read as a JUMP)
+    post = {}
+    for o in pre:
+        sc.frame_set(a - 1); pre[o] = o.matrix_world.translation.copy()
+        for i in range(1, RET + 1): sc.frame_set(b + i); post[(o, i)] = o.matrix_world.translation.copy()
+    for o in pre: clear(o, a, b + RET)
+    for o in pre: key_world(o, a - 1, pre[o])
+    for f in range(a, b + 1):
+        sc.frame_set(f); s0 = ap.matrix_world.translation.copy(); d = target_fn(f, s0); kr = 1.0
+        if isinstance(d, tuple): d, kr = d   # (direction, reach factor) e.g. the pull jerk
+        w = 1.0 if ramp == 0 else min(1.0, (f - a + 1) / float(ramp))
+        hp = s0 + d.normalized() * reach * kr
+        key_world(h, f, pre[h].lerp(hp, w) if w < 1 else hp, 'CONSTANT' if ramp == 0 else 'LINEAR')
+        for m, k in mids:
+            if m: key_world(m, f, s0.lerp(hp, k) if w >= 1 else pre[m].lerp(s0.lerp(hp, k), w), 'CONSTANT' if ramp == 0 else 'LINEAR')
+    for o in pre:
+        sc.frame_set(b); end = o.matrix_world.translation.copy()
+        for i in range(1, RET + 1): key_world(o, b + i, end.lerp(post[(o, i)], i / float(RET)))
+    sc.frame_set(b + 1)
+    return True
+
+def nearest_side(ch, tp):
+    best = None
+    for sd in ('-1', '1'):
+        ap = O.get(ch + '_ap' + sd)
+        if ap:
+            d = (ap.matrix_world.translation - tp).length
+            if best is None or d < best[0]: best = (d, sd)
+    return best[1] if best else '1'
+
+def act(ch, kind, a, b, arg):
+    cam = O.get('cam_' + ch.split('_')[0])
+    if kind == 'point':
+        tgt = O.get(arg) if arg and arg != 'up' else None
+        sc.frame_set(a)
+        sd = os.environ.get('SIDE') or (nearest_side(ch, tgt.matrix_world.translation) if tgt else '1')
+        if tgt: fn = lambda f, s0: tgt.matrix_world.translation - s0
+        else:
+            def fn(f, s0):   # straight up, a touch outward on the arm's own side (Rick #04: vertical line, mitten up)
+                r = O[ch].matrix_world.translation; out = s0 - r; out.z = 0
+                return Vector((0, 0, 1)) + (out.normalized() * float(os.environ.get('OUTW', .22)) if out.length > 1e-4 else Vector())
+        ok = arm_line(ch, sd, a, b, fn, ramp=0)
+    elif kind == 'push':
+        tgt = O.get(arg)
+        if not tgt: print('ACTPASS push: no target', arg); return
+        sc.frame_set(a); sd = os.environ.get('SIDE') or nearest_side(ch, tgt.matrix_world.translation)
+        # 2 f draw-back (hand toward the chest), then the straight arm in 2 f, held
+        h = O.get(ch + '_h3' + sd); r = O[ch]
+        if h:
+            sc.frame_set(a); back = h.matrix_world.translation.lerp(r.matrix_world.translation + Vector((0, 0, .45)), .5)
+            clear(h, a, a + 1); key_world(h, a, back); key_world(h, a + 1, back)
+        def aim(f, s0):   # Rick #12: the push lands at CHEST height on the object's near face (not at its origin)
+            bb = [tgt.matrix_world @ Vector(c) for c in tgt.bound_box]; z0, z1 = min(v.z for v in bb), max(v.z for v in bb)
+            c = sum(bb, Vector()) / 8; return Vector((c.x, c.y, min(max(s0.z, z0), z1))) - s0
+        ok = arm_line(ch, sd, a + 2, b, aim, ramp=3)
+    elif kind == 'pull':
+        tgt = O.get(arg)
+        if not tgt: print('ACTPASS pull: no target', arg); return
+        sc.frame_set(a); sd = os.environ.get('SIDE') or nearest_side(ch, tgt.matrix_world.translation)
+        J = float(os.environ.get('JERK', .07)); EV = int(os.environ.get('EVERY', 8))
+        def aimj(f, s0):
+            bb = [tgt.matrix_world @ Vector(c) for c in tgt.bound_box]; z0, z1 = min(v.z for v in bb), max(v.z for v in bb)
+            c = sum(bb, Vector()) / 8; d = Vector((c.x, c.y, min(max(s0.z, z0), z1))) - s0
+            ph = (f - a) % EV
+            return d, 1 - (J / .45) * (1.0 if ph in (2, 3) else .5 if ph in (1, 4) else 0.0)   # 2-f jerk back toward the body, eased edges
+        ok = arm_line(ch, sd, a, b, aimj, ramp=3)
+    elif kind == 'stumble':
+        ln = O.get(ch + '_lean'); sg = (1 if (arg or 'R').upper().startswith('R') else -1) * float(os.environ.get('LEANSIGN', 1))
+        if not ln: print('ACTPASS stumble: no _lean', ch); return
+        if not ln.animation_data: ln.animation_data_create()
+        if not ln.animation_data.action: ln.animation_data.action = bpy.data.actions.new(ln.name + 'Action')
+        fc = ln.animation_data.action.fcurves.find('rotation_euler', index=1) or ln.animation_data.action.fcurves.new('rotation_euler', index=1)
+        base = fc.evaluate(a - 1); th = math.radians(float(os.environ.get('TILT', 32))) * sg
+        for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fc.keyframe_points.remove(k)
+        for f, v in ((a - 1, base), (a + 6, base + th), (b - 3, base + th * .85), (b, base)):   # tip in ~6 f, hold, recover in 3 f
+            kp = fc.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
+        fc.update()
+        # one leg kicked: show a stride drawing (walk card) over the tilt if the character has one, standing legs hidden
+        st = O.get(ch + '_body_blegs'); wk = sorted([o for o in O if o.name.startswith(ch + '_body_blegswk') and not o.name.endswith('_SHW')], key=lambda o: o.name)
+        if st and wk:
+            stride = next((o for o in wk if o.name.endswith('2')), wk[0])
+            for o, on in ((stride, True), (st, False)):
+                for tw in ('', '_SHW'):
+                    oo = O.get(o.name + tw)
+                    if not oo: continue
+                    if not oo.animation_data: oo.animation_data_create()
+                    if not oo.animation_data.action: oo.animation_data.action = bpy.data.actions.new(oo.name + 'Action')
+                    hf = oo.animation_data.action.fcurves.find('hide_render') or oo.animation_data.action.fcurves.new('hide_render')
+                    before, after = hf.evaluate(a + 1), hf.evaluate(b - 2)
+                    for t, v in ((a + 2, 0.0 if on else 1.0), (b - 2, after if on else before)):
+                        kp = hf.keyframe_points.insert(t, v); kp.interpolation = 'CONSTANT'
+                    hf.update()
+        ok = True
+    else:
+        print('ACTPASS unknown kind', kind); return
+    print('ACTPASS %s %s %d-%d %s %s' % (ch, kind, a, b, arg or '', 'OK' if ok else 'FAILED (rig parts missing)'))
+
+if os.environ.get('ACTPASS', '1') != '0':
+    req = os.environ.get('ACTS') or sc.get('acts', '')
+    for item in [x for x in req.split(',') if x.strip()]:
+        p = item.strip().split(':'); a, b = map(int, p[2].split('-'))
+        act(p[0], p[1], a, b, p[3] if len(p) > 3 else None)
+sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('ACTPASS_OK', OUT)

@@ -1,5 +1,5 @@
 @echo off
-rem rvk7k pilot v7 = v6 + camrick v6 (alpiq3 2b590d7, sha 32087ec4: v5 damping + crash entry push) + headpass HP_MODE=fit LAST before the gate (ygfz4h 04a79ed8) + handsmooth .025 (7vfm7p aa8ccc0). v6 = v5 + owner v4 fixes (motion 7vfm7p 8c446b1 walkarms/handsmooth, c2b6d43 seatlegs/pressinsert/leverfix/walkbob, idlefloor) + feetlock (7vfm7p 9864102) + S06 pairstage (d6e3183) + gesthold lead holds (6dd62c6) + propsettle (standing props onto real surfaces) + CLIPGATE (blocking contact/clip gate before render). v5 = v4 + rule 691 bean body (ygfz4h 82e81ce5 bodycards16b + beanpass), seatlegs (7vfm7p 37734f4, SITDIR), sets yzrarr 2eec613f post-pass (painted floors + rug, PLANKC warmer for Standard view). v4 was: rvk7h pilot v4 = full DEFAULT_BUILD step 4 order from rvk7_*.blend (motion 7vfm7p eafc496, sets yzrarr 15c859d, s12fix). was: rvk7g pilot (= rvk7f + motion sitfix/eyeline, 7vfm7p b22e8ac) (Dec 9): rvk7p + owner-approved faces/costumes (faces thread ygfz4h ac5add2: face2cards, bodycards16, hat3d_rick, body16 shoulders).
+rem rvk7k pilot v7 = v6 + camrick v6 (alpiq3 2b590d7, sha 32087ec4: v5 damping + crash entry push) + headpass HP_MODE=fit LAST before the gate (ygfz4h 04a79ed8) + handsmooth .025 (7vfm7p aa8ccc0) + motion batch 7vfm7p 01150f6 (walkcad after feetlock with walkcards16 ygfz4h 469bb553 in BODYDIR, pairturn before eyeline, idlefloor HANDMAX .07). v6 = v5 + owner v4 fixes (motion 7vfm7p 8c446b1 walkarms/handsmooth, c2b6d43 seatlegs/pressinsert/leverfix/walkbob, idlefloor) + feetlock (7vfm7p 9864102) + S06 pairstage (d6e3183) + gesthold lead holds (6dd62c6) + propsettle (standing props onto real surfaces) + CLIPGATE (blocking contact/clip gate before render). v5 = v4 + rule 691 bean body (ygfz4h 82e81ce5 bodycards16b + beanpass), seatlegs (7vfm7p 37734f4, SITDIR), sets yzrarr 2eec613f post-pass (painted floors + rug, PLANKC warmer for Standard view). v4 was: rvk7h pilot v4 = full DEFAULT_BUILD step 4 order from rvk7_*.blend (motion 7vfm7p eafc496, sets yzrarr 15c859d, s12fix). was: rvk7g pilot (= rvk7f + motion sitfix/eyeline, 7vfm7p b22e8ac) (Dec 9): rvk7p + owner-approved faces/costumes (faces thread ygfz4h ac5add2: face2cards, bodycards16, hat3d_rick, body16 shoulders).
 rem Waits for GPU_FREE_rvk7p. Writes only under D:\AI\MVP-render\rvk7. Launch via WMI.
 set JOB=rvk7k
 set B=D:\AI\MVP-render\blender-4.2.23-windows-x64\blender.exe
@@ -39,9 +39,21 @@ cd /d %W%\c16v
 tar -xf %W%\c16v.tar >> %LOG% 2>&1
 del %W%\c16v.tar
 :c16vok
+if exist %W%\bc16w\README_bc16w.txt goto bc16wok
+cd /d %W%\wt
+"%G%" fetch origin claude/project-thread-ygfz4h >> %LOG% 2>&1
+"%G%" archive --format=tar -o %W%\wc16.tar 469bb553 render-test/rvk3/walkcards16 >> %LOG% 2>&1
+if not exist %W%\wc16 mkdir %W%\wc16
+cd /d %W%\wc16
+tar -xf %W%\wc16.tar >> %LOG% 2>&1
+del %W%\wc16.tar
+xcopy /e /i /y /q %W%\c16v\render-test\rvk3\bodycards16b %W%\bc16w >> %LOG% 2>&1
+copy /y %W%\wc16\render-test\rvk3\walkcards16\*.png %W%\bc16w\ >> %LOG% 2>&1
+echo bodycards16b + walkcards16 469bb553 > %W%\bc16w\README_bc16w.txt
+:bc16wok
 cd /d %W%
 set FACEDIR=%W%\c16\render-test\rvk3\face2cards
-set BODYDIR=%W%\c16v\render-test\rvk3\bodycards16b
+set BODYDIR=%W%\bc16w
 set BEAN16=1
 set C16=%W%\c16v
 set C16HATS=%W%\c16\costumes16\hats
@@ -58,6 +70,7 @@ set D=%W%\rvk7k_day.blend
 set SITDIR=%BODYDIR%
 "%B%" -b %N% -P %S%\seatlegs.py -- %N% >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\feetlock.py -- %%f >> %LOG% 2>&1
+for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\walkcad.py -- %%f >> %LOG% 2>&1
 "%B%" -b %D% -P %S%\tests\pairstage.py -- %D% S06 S06_bookseller S06_fishwife 320 >> %LOG% 2>&1
 "%B%" -b %I% -P %S%\leverfix.py -- %I% >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\insertfix.py -- %%f >> %LOG% 2>&1
@@ -66,6 +79,7 @@ for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\hatsleak.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\camkick.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\camrick6.py -- %%f >> %LOG% 2>&1
 "%B%" -b %N% -P %S%\listenpass.py -- %N% >> %LOG% 2>&1
+for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\pairturn.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\eyeline.py -- apply %%f %S%\look >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\walkbob.py -- %%f >> %LOG% 2>&1
 "%B%" -b %D% -P %S%\gestsnap.py -- %D% >> %LOG% 2>&1

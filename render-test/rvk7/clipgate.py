@@ -8,6 +8,8 @@
 #   JUMP   a hand target leaves its neighbours' midpoint by > TOL_JUMP m for one frame (single-frame limb glitch), away from cuts.
 #   CAMPOP a camera position/aim step > CAMPOP_K x both neighbouring steps (no ramp in or out), or an out-and-back spike, and > TOL_CAMP m / TOL_CAMA deg (one-frame camera pop;
 #          camrick/camkick seam bug Dec 11, v6/v7 S07 f437). Smooth whips and snaps spread over several frames pass.
+#   SHADOWCARD a fake contact-shadow / blob plane (CS_*, *_shadow, material contact_sh|shadowblob) renders in the shot (owner v6:
+#          rectangular shadows + haze under the feet); only the _SHW twins' lamp shadow is allowed (csoff.py).
 #   BOB    head pivot bob (z minus 9-frame mean, peak-to-peak) above BOBMAX head widths, or one character bobbing > 3x the
 #          shot median while others sit still (owner: "only the postman bobs").
 # Exit: prints CLIPGATE_PASS / CLIPGATE_FAIL n; with GATE=block a FAIL raises SystemExit(3) so a chain can stop before render.
@@ -34,6 +36,20 @@ def chars_of(S):
     c = bpy.data.collections.get('CHR_' + S)
     if not c: return []
     return sorted({o.name for o in c.all_objects if re.match(S + r'_[^_]+$', o.name) and (o.name + '_hp') in O})
+
+def surf_pts(o, n=6):
+    """points spread over the prop's faces (fan triangles, n-step barycentric grid) so a thin sheet crossing a surface mid-face is caught"""
+    ev = o.evaluated_get(dg); me = ev.to_mesh(); mw = o.matrix_world; out = []
+    big = len(me.polygons) > 40
+    for p in me.polygons:
+        vs = [mw @ me.vertices[i].co for i in p.vertices]; c = sum(vs, Vector()) / len(vs)
+        if big: out.append(c); continue
+        for k in range(len(vs)):
+            v1, v2 = vs[k], vs[(k + 1) % len(vs)]
+            for i in range(n + 1):
+                for j in range(n + 1 - i):
+                    out.append(c + (v1 - c) * (i / n) + (v2 - c) * (j / n))
+    ev.to_mesh_clear(); return out
 
 def is_char(o): return re.match(r'S\d\d_', o.name) is not None
 
@@ -139,6 +155,7 @@ def fail(kind, S, f, who, val, msg=''):
 SET = set_meshes()
 static = [o for o in SET if not animated(o)]
 MECH = re.compile(E('MECH', r'platen|lever|crane|clock|hourhand|minutehand|pendulum|door|wheel|gear|crank'), re.I)   # mechanism parts move by themselves
+MECHS = [o for o in SET if animated(o) and MECH.search(o.name)]
 moving = [o for o in SET if animated(o) and max(o.dimensions) < 1.2 and not MECH.search(o.name)]
 BVH = bvh_of(static)
 props = [o for o in static if o.name.startswith('N_') and 0.01 < max(o.dimensions) < 0.8]
@@ -164,6 +181,12 @@ for S, (a, b) in sorted(shots.items()):
         bad, g = unsupported(bv, pts)
         if bad: fail('FLOAT', S, mid, o.name, g, 'standing prop over nothing (centroid gap)')
     ctr = []
+    SHC = [o for o in O if o.type == 'MESH' and (o.name.startswith('CS_') or re.match(r'S\d\d_.+_shadow$', o.name) or
+           (o.active_material and re.search(r'contact_sh|shadowblob', o.active_material.name)))]
+    for f in range(lo, hi + 1, max(STEP, 6)):              # SHADOWCARD
+        sc.frame_set(f)
+        for o in SHC:
+            if not o.hide_render and o.visible_camera and in_view(cam, o.matrix_world.translation): fail('SHADOWCARD', S, f, o.name, 1.0, 'fake contact-shadow plane renders')
     for f in range(lo, hi + 1, STEP):
         sc.frame_set(f)
         ctr.append((f, cam.matrix_world.translation.copy(), (cam.matrix_world.to_quaternion() @ Vector((0, 0, -1))).normalized()))
@@ -226,8 +249,15 @@ for S, (a, b) in sorted(shots.items()):
             PB = bvh_of([o])                                # hand to the nearest point ON the prop surface (a sheet is 4 verts)
             near = min((PB.find_nearest(h.matrix_world.translation)[3] for c in ch for h in hands[c]), default=9.0) if PB else 9.0
             if near > TOL_GRIP: fail('GRIP', S, f, o.name, near, 'moving prop not in a hand')
-            worst = max(inside(BVH, q) for q in bbox_w(o))
+            gp = surf_pts(o)                                 # owner v6: the page's MIDDLE cut through the press bed (corners outside)
+            worst = max(inside(BVH, q) for q in bbox_w(o) + gp)
             if worst > TOL_IN: fail('CLIP', S, f, o.name, worst, 'held prop inside set mesh')
+            if MECHS:                                        # owner v6: the page went through the PRESS (animated mechanism, not in BVH)
+                MB = bvh_of(MECHS)
+                if MB:
+                    ev = o.evaluated_get(dg); me = ev.to_mesh(); pts = surf_pts(o) + bbox_w(o); ev.to_mesh_clear()
+                    w2 = max(inside(MB, q) for q in pts)
+                    if w2 > TOL_IN: fail('CLIP', S, f, o.name, w2, 'held prop inside a moving machine part')
     amp = {}                                                # BOB
     for c in ch:
         T = trail[c]

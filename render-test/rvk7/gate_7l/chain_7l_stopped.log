@@ -1,0 +1,1816 @@
+Thu 12/10/2026 21:56:32.39 CHAIN_START rvk7l 
+Thu 12/10/2026 22:43:52.56 CHAIN_START rvk7l 
+power.limit [W]
+170.00 W
+Thu 12/10/2026 22:47:53.42 D_FREE_GB 358 
+From https://github.com/vellorz/mvp-media
+ * branch              claude/project-thread-ygfz4h -> FETCH_HEAD
+   908b0bbd..ba2121c5  claude/project-thread-ygfz4h -> origin/claude/project-thread-ygfz4h
+RVK7FACES FACEDIR swapped 266
+RVK7FACES BODYDIR swapped 342
+RVK7FACES drop old hat S01_w1 sailor
+RVK7FACES drop old hat S04_customs gent
+RVK7FACES drop old hat S04_harbourman sailor
+RVK7FACES drop old hat S04_sailor sailor
+RVK7FACES drop old hat S07_sailor sailor
+RVK7FACES drop old hat S09_printer organbuilder
+RVK7FACES drop old hat S10_printer organbuilder
+RVK7FACES drop old hat S11_postman postman
+RVK7FACES drop old hat S20_customs gent
+RVK7FACES drop old hat S20_sailor sailor
+RVK7FACES drop old hat S21_customs gent
+RVK7FACES drop old hat S23_printer organbuilder
+RVK7FACES drop old hat S25_w4 sailor
+RVK7FACES drop old hat S26_postman postman
+HAT3D_RICK S01_w1 sailor bandana parts 4
+HAT3D_RICK S04_customs gent customs70 parts 6
+HAT3D_RICK S04_harbourman sailor bandana parts 4
+HAT3D_RICK S04_sailor sailor bandana parts 4
+HAT3D_RICK S04_w0 guestM tophat parts 3
+HAT3D_RICK S07_fisherman choirman oldrail parts 1
+HAT3D_RICK S07_sailor sailor bandana parts 4
+HAT3D_RICK S08_w0 choirman oldrail parts 1
+HAT3D_RICK S09_printer organbuilder railman parts 3
+HAT3D_RICK S10_printer organbuilder railman parts 3
+HAT3D_RICK S11_boy boyF capboy parts 5
+HAT3D_RICK S11_postman postman police parts 3
+HAT3D_RICK S12_dad guestM tophat parts 3
+HAT3D_RICK S17_boy boyF capboy parts 5
+HAT3D_RICK S17_fisherman choirman oldrail parts 1
+HAT3D_RICK S20_customs gent customs70 parts 6
+HAT3D_RICK S20_sailor sailor bandana parts 4
+HAT3D_RICK S21_customs gent customs70 parts 6
+HAT3D_RICK S23_printer organbuilder railman parts 3
+HAT3D_RICK S25_w1 guestM tophat parts 3
+HAT3D_RICK S25_w4 sailor bandana parts 4
+HAT3D_RICK S26_postman postman police parts 3
+HAT3D_RICK S27_fisherman choirman oldrail parts 1
+HAT3D_RICK_OK 23
+RVK7FACES_OK old hats dropped 14 new 23
+Info: Saved "rvk7l_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7_day.blend"
+
+Blender quit
+RVK7FACES FACEDIR swapped 266
+RVK7FACES BODYDIR swapped 342
+RVK7FACES drop old hat S01_w1 sailor
+RVK7FACES drop old hat S04_customs gent
+RVK7FACES drop old hat S04_harbourman sailor
+RVK7FACES drop old hat S04_sailor sailor
+RVK7FACES drop old hat S07_sailor sailor
+RVK7FACES drop old hat S09_printer organbuilder
+RVK7FACES drop old hat S10_printer organbuilder
+RVK7FACES drop old hat S11_postman postman
+RVK7FACES drop old hat S20_customs gent
+RVK7FACES drop old hat S20_sailor sailor
+RVK7FACES drop old hat S21_customs gent
+RVK7FACES drop old hat S23_printer organbuilder
+RVK7FACES drop old hat S25_w4 sailor
+RVK7FACES drop old hat S26_postman postman
+HAT3D_RICK S01_w1 sailor bandana parts 4
+HAT3D_RICK S04_customs gent customs70 parts 6
+HAT3D_RICK S04_harbourman sailor bandana parts 4
+HAT3D_RICK S04_sailor sailor bandana parts 4
+HAT3D_RICK S04_w0 guestM tophat parts 3
+HAT3D_RICK S07_fisherman choirman oldrail parts 1
+HAT3D_RICK S07_sailor sailor bandana parts 4
+HAT3D_RICK S08_w0 choirman oldrail parts 1
+HAT3D_RICK S09_printer organbuilder railman parts 3
+HAT3D_RICK S10_printer organbuilder railman parts 3
+HAT3D_RICK S11_boy boyF capboy parts 5
+HAT3D_RICK S11_postman postman police parts 3
+HAT3D_RICK S12_dad guestM tophat parts 3
+HAT3D_RICK S17_boy boyF capboy parts 5
+HAT3D_RICK S17_fisherman choirman oldrail parts 1
+HAT3D_RICK S20_customs gent customs70 parts 6
+HAT3D_RICK S20_sailor sailor bandana parts 4
+HAT3D_RICK S21_customs gent customs70 parts 6
+HAT3D_RICK S23_printer organbuilder railman parts 3
+HAT3D_RICK S25_w1 guestM tophat parts 3
+HAT3D_RICK S25_w4 sailor bandana parts 4
+HAT3D_RICK S26_postman postman police parts 3
+HAT3D_RICK S27_fisherman choirman oldrail parts 1
+HAT3D_RICK_OK 23
+RVK7FACES_OK old hats dropped 14 new 23
+Info: Saved "rvk7l_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7_interior.blend"
+
+Blender quit
+RVK7FACES FACEDIR swapped 266
+RVK7FACES BODYDIR swapped 342
+RVK7FACES drop old hat S01_w1 sailor
+RVK7FACES drop old hat S04_customs gent
+RVK7FACES drop old hat S04_harbourman sailor
+RVK7FACES drop old hat S04_sailor sailor
+RVK7FACES drop old hat S07_sailor sailor
+RVK7FACES drop old hat S09_printer organbuilder
+RVK7FACES drop old hat S10_printer organbuilder
+RVK7FACES drop old hat S11_postman postman
+RVK7FACES drop old hat S20_customs gent
+RVK7FACES drop old hat S20_sailor sailor
+RVK7FACES drop old hat S21_customs gent
+RVK7FACES drop old hat S23_printer organbuilder
+RVK7FACES drop old hat S25_w4 sailor
+RVK7FACES drop old hat S26_postman postman
+HAT3D_RICK S01_w1 sailor bandana parts 4
+HAT3D_RICK S04_customs gent customs70 parts 6
+HAT3D_RICK S04_harbourman sailor bandana parts 4
+HAT3D_RICK S04_sailor sailor bandana parts 4
+HAT3D_RICK S04_w0 guestM tophat parts 3
+HAT3D_RICK S07_fisherman choirman oldrail parts 1
+HAT3D_RICK S07_sailor sailor bandana parts 4
+HAT3D_RICK S08_w0 choirman oldrail parts 1
+HAT3D_RICK S09_printer organbuilder railman parts 3
+HAT3D_RICK S10_printer organbuilder railman parts 3
+HAT3D_RICK S11_boy boyF capboy parts 5
+HAT3D_RICK S11_postman postman police parts 3
+HAT3D_RICK S12_dad guestM tophat parts 3
+HAT3D_RICK S17_boy boyF capboy parts 5
+HAT3D_RICK S17_fisherman choirman oldrail parts 1
+HAT3D_RICK S20_customs gent customs70 parts 6
+HAT3D_RICK S20_sailor sailor bandana parts 4
+HAT3D_RICK S21_customs gent customs70 parts 6
+HAT3D_RICK S23_printer organbuilder railman parts 3
+HAT3D_RICK S25_w1 guestM tophat parts 3
+HAT3D_RICK S25_w4 sailor bandana parts 4
+HAT3D_RICK S26_postman postman police parts 3
+HAT3D_RICK S27_fisherman choirman oldrail parts 1
+HAT3D_RICK_OK 23
+RVK7FACES_OK old hats dropped 14 new 23
+Info: Saved "rvk7l_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7_night.blend"
+
+Blender quit
+BEAN16_POST 138 [('S01_w0', 'fishwife', 'short'), ('S01_w0_SHW', 'fishwife', 'short'), ('S01_w1', 'sailor', 'tall'), ('S01_w1_SHW', 'sailor', 'tall'), ('S01_w2', 'guestW', 'tall'), ('S01_w2_SHW', 'guestW', 'tall')]
+KIDPOST ['S11_boy', 'S11_boy_SHW']
+KIDPOST ['S11_boy', 'S11_boy_SHW']
+Info: Saved "rvk7l_day.blend"
+BEANPASS_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+BEAN16_POST 138 [('S01_w0', 'fishwife', 'short'), ('S01_w0_SHW', 'fishwife', 'short'), ('S01_w1', 'sailor', 'tall'), ('S01_w1_SHW', 'sailor', 'tall'), ('S01_w2', 'guestW', 'tall'), ('S01_w2_SHW', 'guestW', 'tall')]
+KIDPOST ['S11_boy', 'S11_boy_SHW']
+KIDPOST ['S11_boy', 'S11_boy_SHW']
+Info: Saved "rvk7l_interior.blend"
+BEANPASS_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+BEAN16_POST 138 [('S01_w0', 'fishwife', 'short'), ('S01_w0_SHW', 'fishwife', 'short'), ('S01_w1', 'sailor', 'tall'), ('S01_w1_SHW', 'sailor', 'tall'), ('S01_w2', 'guestW', 'tall'), ('S01_w2_SHW', 'guestW', 'tall')]
+KIDPOST ['S11_boy', 'S11_boy_SHW']
+KIDPOST ['S11_boy', 'S11_boy_SHW']
+Info: Saved "rvk7l_night.blend"
+BEANPASS_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+Info: Saved "rvk7l_day.blend"
+CSOFF_OK 138 D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+Info: Saved "rvk7l_interior.blend"
+CSOFF_OK 138 D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+Info: Saved "rvk7l_night.blend"
+CSOFF_OK 138 D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+PROPSETTLE floor z 0.0
+PROPSETTLE no surface for N_lampshade
+Info: Saved "rvk7l_day.blend"
+PROPSETTLE_OK 2 [('N_candles_brass_candleholder_01', 0.33, 0.004), ('N_candles_brass_candleholder_02', 0.22, 0.005)]
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+PROPSETTLE floor z 0.0
+PROPSETTLE no surface for N_lampshade
+Info: Saved "rvk7l_interior.blend"
+PROPSETTLE_OK 2 [('N_candles_brass_candleholder_01', 0.33, 0.004), ('N_candles_brass_candleholder_02', 0.22, 0.005)]
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+PROPSETTLE floor z 0.0
+PROPSETTLE no surface for N_lampshade
+Info: Saved "rvk7l_night.blend"
+PROPSETTLE_OK 2 [('N_candles_brass_candleholder_01', 0.33, 0.004), ('N_candles_brass_candleholder_02', 0.22, 0.005)]
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+SITFIX sit2 card guestM (800, 1050)
+SITFIX sit2 card grandma (800, 1050)
+SITFIX sit2 card womanS (800, 1050)
+SITFIX sofa front y 1.718 seat top z 0.496 -> card y 1.698
+SITFIX S12_dad frame 790 hem z 0.416 -> 0.476 (dz +0.060), y +0.300
+SITFIX S12_grandma frame 787 hem z 0.416 -> 0.476 (dz +0.060), y +0.300
+SITFIX S12_mum frame 785 hem z 0.416 -> 0.476 (dz +0.060), y +0.300
+Info: Saved "rvk7l_night.blend"
+SITFIX_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+S12FIX journal lifted 0.012
+S12FIX matte coffee table nodes 1
+S12FIX_OK held 36 targets from 779 at rest 777 ; blobs hidden 3
+Info: Saved "rvk7l_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+S12CALM smoothed 36 hand/handle tracks (sigma 4.0 f, cap 0.06 m/f)
+S12CALM S12_circ0 '?' lifted to z 0.491 (table top 0.374)
+S12CALM S12_circ1 '?' lifted to z 0.491 (table top 0.374)
+Info: Saved "rvk7l_night.blend"
+S12CALM_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+SEATLEGS sit card <- D:\AI\MVP-render\rvk7\c16k\render-test\rvk3\bodycards16b\grandma_btop.png
+SEATLEGS S12_grandma setback 0.16 seat surface 0.554 lift 0.073 ['N_sofa_sofa_Sofa_01', 0.0]
+SEATLEGS S12_grandma sit frame 787 hem row 529 hip z 0.544 floor 0.000
+SEATLEGS sit card <- D:\AI\MVP-render\rvk7\c16k\render-test\rvk3\bodycards16b\womanS_btop.png
+SEATLEGS S12_mum setback 0.16 seat surface 0.554 lift 0.072 ['N_sofa_sofa_Sofa_01', 'slid -0.53']
+SEATLEGS S12_mum sit frame 785 hem row 529 hip z 0.544 floor 0.000
+SEATLEGS sit card <- D:\AI\MVP-render\rvk7\c16k\render-test\rvk3\bodycards16b\guestM_btop.png
+SEATLEGS S12_dad setback 0.16 seat surface 0.553 lift 0.071 ['N_sofa_sofa_Sofa_01', 0.0]
+SEATLEGS S12_dad sit frame 790 hem row 529 hip z 0.543 floor 0.000
+Info: Saved "rvk7l_night.blend"
+SEATLEGS_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+FEETLOCK fixed 28 ['S02_girl', 'S03_shopkeeper', 'S04_fishwife', 'S04_harbourman', 'S04_sailor', 'S06_bookseller', 'S06_fishwife', 'S07_fisherman', 'S07_singerM', 'S08_bookseller', 'S10_printer', 'S11_boy', 'S11_grandma', 'S15_girl', 'S15_kid', 'S16_bookseller', 'S17_boy', 'S17_c2', 'S17_girl', 'S20_customs', 'S20_sailor', 'S23_apprentice', 'S23_printer', 'S26_fishwife', 'S26_girl', 'S26_grandma', 'S26_kid', 'S26_postman']
+Info: Saved "rvk7l_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+FEETLOCK fixed 28 ['S02_girl', 'S03_shopkeeper', 'S04_fishwife', 'S04_harbourman', 'S04_sailor', 'S06_bookseller', 'S06_fishwife', 'S07_fisherman', 'S07_singerM', 'S08_bookseller', 'S10_printer', 'S11_boy', 'S11_grandma', 'S15_girl', 'S15_kid', 'S16_bookseller', 'S17_boy', 'S17_c2', 'S17_girl', 'S20_customs', 'S20_sailor', 'S23_apprentice', 'S23_printer', 'S26_fishwife', 'S26_girl', 'S26_grandma', 'S26_kid', 'S26_postman']
+Info: Saved "rvk7l_interior.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+FEETLOCK fixed 28 ['S02_girl', 'S03_shopkeeper', 'S04_fishwife', 'S04_harbourman', 'S04_sailor', 'S06_bookseller', 'S06_fishwife', 'S07_fisherman', 'S07_singerM', 'S08_bookseller', 'S10_printer', 'S11_boy', 'S11_grandma', 'S15_girl', 'S15_kid', 'S16_bookseller', 'S17_boy', 'S17_c2', 'S17_girl', 'S20_customs', 'S20_sailor', 'S23_apprentice', 'S23_printer', 'S26_fishwife', 'S26_girl', 'S26_grandma', 'S26_kid', 'S26_postman']
+Info: Saved "rvk7l_night.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+WALKSPEED S04_w0 span 186-249 x4.19 -> walks 186-201, stands on the mark 202-249 (same arrival mark)
+ARMSYNC S04_w0_h3-1 old 186-249 -> walk 186-201 rest to 249 swing 0.107 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_b3-1 old 186-249 -> walk 186-201 rest to 249 swing 0.035 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b3b-1 old 186-249 -> walk 186-201 rest to 249 swing 0.071 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_h31 old 186-249 -> walk 186-201 rest to 249 swing 0.106 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_b31 old 186-249 -> walk 186-201 rest to 249 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_b3b1 old 186-249 -> walk 186-201 rest to 249 swing 0.074 m share 0.87 gesture frames 0
+WALKCAD S04_w0 Rnm span 186-201 travel 1.05 m speed 2.10 m/s step 0.140 m drawings changed 7 (was 7)
+WALKSPEED S04_w0 span 254-310 x4.19 (exit)
+ARMSYNC S04_w0_h3-1 old 254-310 -> walk 254-310 rest to 310 swing 0.106 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b3-1 old 254-310 -> walk 254-310 rest to 310 swing 0.036 m share 0.85 gesture frames 0
+ARMSYNC S04_w0_b3b-1 old 254-310 -> walk 254-310 rest to 310 swing 0.071 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_h31 old 254-310 -> walk 254-310 rest to 310 swing 0.105 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b31 old 254-310 -> walk 254-310 rest to 310 swing 0.039 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b3b1 old 254-310 -> walk 254-310 rest to 310 swing 0.074 m share 0.86 gesture frames 0
+WALKCAD S04_w0 Rnm span 254-310 travel 3.92 m speed 2.10 m/s step 0.140 m drawings changed 28 (was 28)
+WALKSPEED S04_w1 span 189-248 x4.69 -> walks 189-202, stands on the mark 203-248 (same arrival mark)
+ARMSYNC S04_w1_h3-1 old 189-248 -> walk 189-202 rest to 248 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b3-1 old 189-248 -> walk 189-202 rest to 248 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_b3b-1 old 189-248 -> walk 189-202 rest to 248 swing 0.054 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_h31 old 189-248 -> walk 189-202 rest to 248 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b31 old 189-248 -> walk 189-202 rest to 248 swing 0.026 m share 0.86 gesture frames 0
+ARMSYNC S04_w1_b3b1 old 189-248 -> walk 189-202 rest to 248 swing 0.051 m share 0.88 gesture frames 0
+WALKCAD S04_w1 Lst span 189-202 travel 0.54 m speed 1.25 m/s step 0.086 m drawings changed 6 (was 6)
+WALKSPEED S04_w1 span 253-310 x4.69 (exit)
+ARMSYNC S04_w1_h3-1 old 253-310 -> walk 253-310 rest to 310 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b3-1 old 253-310 -> walk 253-310 rest to 310 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_b3b-1 old 253-310 -> walk 253-310 rest to 310 swing 0.054 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_h31 old 253-310 -> walk 253-310 rest to 310 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b31 old 253-310 -> walk 253-310 rest to 310 swing 0.026 m share 0.87 gesture frames 0
+ARMSYNC S04_w1_b3b1 old 253-310 -> walk 253-310 rest to 310 swing 0.051 m share 0.88 gesture frames 0
+WALKCAD S04_w1 Lst span 253-310 travel 2.45 m speed 1.29 m/s step 0.086 m drawings changed 28 (was 28)
+WALKSPEED S08_w0 span 499-540 x4.69 (exit)
+ARMSYNC S08_w0_h3-1 old 499-540 -> walk 499-540 rest to 540 swing 0.075 m share 0.87 gesture frames 0
+ARMSYNC S08_w0_b3-1 old 499-540 -> walk 499-540 rest to 540 swing 0.029 m share 0.88 gesture frames 0
+ARMSYNC S08_w0_b3b-1 old 499-540 -> walk 499-540 rest to 540 swing 0.054 m share 0.88 gesture frames 0
+ARMSYNC S08_w0_h31 old 499-540 -> walk 499-540 rest to 540 swing 0.077 m share 0.87 gesture frames 0
+ARMSYNC S08_w0_b31 old 499-540 -> walk 499-540 rest to 540 swing 0.024 m share 0.84 gesture frames 0
+ARMSYNC S08_w0_b3b1 old 499-540 -> walk 499-540 rest to 540 swing 0.050 m share 0.86 gesture frames 0
+WALKCAD S08_w0 Lst span 499-540 travel 1.76 m speed 1.29 m/s step 0.086 m drawings changed 20 (was 20)
+WALKSPEED S08_w1 span 502-540 x4.19 (exit)
+ARMSYNC S08_w1_h3-1 old 502-540 -> walk 502-540 rest to 540 swing 0.106 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_b3-1 old 502-540 -> walk 502-540 rest to 540 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_b3b-1 old 502-540 -> walk 502-540 rest to 540 swing 0.074 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_h31 old 502-540 -> walk 502-540 rest to 540 swing 0.107 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_b31 old 502-540 -> walk 502-540 rest to 540 swing 0.034 m share 0.85 gesture frames 0
+ARMSYNC S08_w1_b3b1 old 502-540 -> walk 502-540 rest to 540 swing 0.070 m share 0.86 gesture frames 0
+WALKCAD S08_w1 Lnm span 502-540 travel 2.66 m speed 2.10 m/s step 0.140 m drawings changed 19 (was 19)
+WALKSPEED S11_postman span 694-700 x3.89 -> walks 694-698, stands on the mark 699-700 (same arrival mark)
+ARMSYNC S11_postman skip: old span 694-700 has under one cycle
+WALKCAD S11_postman Rbr span 694-698 travel 0.18 m speed 1.33 m/s step 0.230 m drawings changed 0 (was 2)
+WALKSPEED S11_postman span 702-732 x3.89 -> walks 702-710, stands on the mark 711-732 (same arrival mark)
+ARMSYNC S11_postman_h3-1 skip: swing share 0.24
+ARMSYNC S11_postman_b3-1 old 702-732 -> walk 702-710 rest to 732 swing 0.036 m share 0.27 gesture frames 27
+ARMSYNC S11_postman_b3b-1 skip: swing share 0.24
+ARMSYNC S11_postman_h31 old 702-732 -> walk 702-710 rest to 732 swing 0.142 m share 0.81 gesture frames 31
+ARMSYNC S11_postman_b31 old 702-732 -> walk 702-710 rest to 732 swing 0.050 m share 0.80 gesture frames 0
+ARMSYNC S11_postman_b3b1 old 702-732 -> walk 702-710 rest to 732 swing 0.098 m share 0.81 gesture frames 0
+WALKCAD S11_postman Rbr span 702-710 travel 0.89 m speed 3.33 m/s step 0.230 m drawings changed 3 (was 4)
+WALKSPEED S11_postman span 734-753 x3.89 -> walks 734-739, stands on the mark 740-753 (same arrival mark)
+ARMSYNC S11_postman_h3-1 old 734-753 -> walk 734-739 rest to 753 swing 0.200 m share 0.52 gesture frames 20
+ARMSYNC S11_postman_b3-1 old 734-753 -> walk 734-739 rest to 753 swing 0.076 m share 0.58 gesture frames 20
+ARMSYNC S11_postman_b3b-1 old 734-753 -> walk 734-739 rest to 753 swing 0.153 m share 0.57 gesture frames 20
+ARMSYNC S11_postman_h31 old 734-753 -> walk 734-739 rest to 753 swing 0.144 m share 0.80 gesture frames 18
+ARMSYNC S11_postman_b31 old 734-753 -> walk 734-739 rest to 753 swing 0.051 m share 0.79 gesture frames 0
+ARMSYNC S11_postman_b3b1 old 734-753 -> walk 734-739 rest to 753 swing 0.099 m share 0.79 gesture frames 0
+WALKCAD S11_postman Rbr span 734-739 travel 0.56 m speed 3.37 m/s step 0.230 m drawings changed 2 (was 2)
+WALKSPEED S11_postman span 758-777 x3.89 (exit)
+ARMSYNC S11_postman_h3-1 old 758-777 -> walk 758-777 rest to 777 swing 0.140 m share 0.77 gesture frames 20
+ARMSYNC S11_postman_b3-1 old 758-777 -> walk 758-777 rest to 777 swing 0.048 m share 0.76 gesture frames 0
+ARMSYNC S11_postman_b3b-1 old 758-777 -> walk 758-777 rest to 777 swing 0.095 m share 0.76 gesture frames 0
+ARMSYNC S11_postman_h31 old 758-777 -> walk 758-777 rest to 777 swing 0.135 m share 0.76 gesture frames 20
+ARMSYNC S11_postman_b31 old 758-777 -> walk 758-777 rest to 777 swing 0.049 m share 0.76 gesture frames 0
+ARMSYNC S11_postman_b3b1 old 758-777 -> walk 758-777 rest to 777 swing 0.094 m share 0.76 gesture frames 0
+WALKCAD S11_postman Rbr span 758-777 travel 2.19 m speed 3.45 m/s step 0.230 m drawings changed 9 (was 9)
+WALKSPEED S16_custA span 1014-1037 x4.20 -> walks 1014-1019, stands on the mark 1020-1037 (same arrival mark)
+ARMSYNC S16_custA_h3-1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.105 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_b3-1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.040 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_b3b-1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.075 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_h31 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.107 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_b31 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.036 m share 0.83 gesture frames 0
+ARMSYNC S16_custA_b3b1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.071 m share 0.84 gesture frames 0
+WALKCAD S16_custA Lnm span 1014-1019 travel 0.38 m speed 2.31 m/s step 0.140 m drawings changed 2 (was 2)
+WALKSPEED S25_w0 span 1558-1606 x4.69 (exit)
+ARMSYNC S25_w0_h3-1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.077 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_b3-1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.026 m share 0.87 gesture frames 0
+ARMSYNC S25_w0_b3b-1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.052 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_h31 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_b31 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.029 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_b3b1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.054 m share 0.88 gesture frames 0
+WALKCAD S25_w0 Rst span 1558-1606 travel 2.06 m speed 1.29 m/s step 0.086 m drawings changed 24 (was 24)
+WALKSPEED S25_w1 span 1561-1606 x4.19 (exit)
+ARMSYNC S25_w1_h3-1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.105 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b3-1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b3b-1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.074 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_h31 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.105 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b31 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b3b1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.074 m share 0.87 gesture frames 0
+WALKCAD S25_w1 Lnm span 1561-1606 travel 3.15 m speed 2.10 m/s step 0.140 m drawings changed 22 (was 22)
+WALKSPEED S25_w2 span 1564-1606 x4.19 (exit)
+ARMSYNC S25_w2_h3-1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.105 m share 0.86 gesture frames 0
+ARMSYNC S25_w2_b3-1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.035 m share 0.85 gesture frames 0
+ARMSYNC S25_w2_b3b-1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.070 m share 0.86 gesture frames 0
+ARMSYNC S25_w2_h31 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.105 m share 0.86 gesture frames 0
+ARMSYNC S25_w2_b31 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.039 m share 0.85 gesture frames 0
+ARMSYNC S25_w2_b3b1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.074 m share 0.86 gesture frames 0
+WALKCAD S25_w2 Rnm span 1564-1606 travel 2.94 m speed 2.10 m/s step 0.140 m drawings changed 21 (was 21)
+WALKSPEED S25_w3 span 1567-1606 x4.69 (exit)
+ARMSYNC S25_w3_h3-1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.075 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_b3-1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S25_w3_b3b-1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.054 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_h31 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_b31 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.029 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_b3b1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.054 m share 0.88 gesture frames 0
+WALKCAD S25_w3 Lst span 1567-1606 travel 1.68 m speed 1.29 m/s step 0.086 m drawings changed 19 (was 19)
+WALKSPEED S25_w4 span 1570-1606 x3.89 (exit)
+ARMSYNC S25_w4_h3-1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.139 m share 0.79 gesture frames 37
+ARMSYNC S25_w4_b3-1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.046 m share 0.78 gesture frames 0
+ARMSYNC S25_w4_b3b-1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.093 m share 0.79 gesture frames 0
+ARMSYNC S25_w4_h31 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.137 m share 0.78 gesture frames 37
+ARMSYNC S25_w4_b31 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.049 m share 0.78 gesture frames 0
+ARMSYNC S25_w4_b3b1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.095 m share 0.78 gesture frames 0
+WALKCAD S25_w4 Rbr span 1570-1606 travel 4.14 m speed 3.45 m/s step 0.230 m drawings changed 18 (was 18)
+WALKSPEED S26_w0 span 1603-1662 x4.69 -> walks 1603-1616, stands on the mark 1617-1662 (same arrival mark)
+ARMSYNC S26_w0_h3-1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S26_w0_b3-1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.026 m share 0.86 gesture frames 0
+ARMSYNC S26_w0_b3b-1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.052 m share 0.88 gesture frames 0
+ARMSYNC S26_w0_h31 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S26_w0_b31 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S26_w0_b3b1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.054 m share 0.89 gesture frames 0
+WALKCAD S26_w0 Rst span 1603-1616 travel 0.54 m speed 1.25 m/s step 0.086 m drawings changed 6 (was 6)
+WALKSPEED S26_w0 span 1667-1672 x4.70 (exit)
+ARMSYNC S26_w0 skip: old span 1667-1672 has under one cycle
+WALKCAD S26_w0 Rst span 1667-1672 travel 0.21 m speed 1.29 m/s step 0.086 m drawings changed 2 (was 2)
+WALKSPEED S26_w1 span 1606-1669 x4.19 -> walks 1606-1621, stands on the mark 1622-1669 (same arrival mark)
+ARMSYNC S26_w1_h3-1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.107 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_b3-1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_b3b-1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.075 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_h31 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.106 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_b31 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.035 m share 0.86 gesture frames 0
+ARMSYNC S26_w1_b3b1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.070 m share 0.86 gesture frames 0
+WALKCAD S26_w1 Lnm span 1606-1621 travel 1.05 m speed 2.10 m/s step 0.140 m drawings changed 7 (was 7)
+Info: Saved "rvk7l_day.blend"
+WALKCAD_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+WALKSPEED S04_w0 span 186-249 x4.19 -> walks 186-201, stands on the mark 202-249 (same arrival mark)
+ARMSYNC S04_w0_h3-1 old 186-249 -> walk 186-201 rest to 249 swing 0.107 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_b3-1 old 186-249 -> walk 186-201 rest to 249 swing 0.035 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b3b-1 old 186-249 -> walk 186-201 rest to 249 swing 0.071 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_h31 old 186-249 -> walk 186-201 rest to 249 swing 0.106 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_b31 old 186-249 -> walk 186-201 rest to 249 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_b3b1 old 186-249 -> walk 186-201 rest to 249 swing 0.074 m share 0.87 gesture frames 0
+WALKCAD S04_w0 Rnm span 186-201 travel 1.05 m speed 2.10 m/s step 0.140 m drawings changed 7 (was 7)
+WALKSPEED S04_w0 span 254-310 x4.19 (exit)
+ARMSYNC S04_w0_h3-1 old 254-310 -> walk 254-310 rest to 310 swing 0.106 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b3-1 old 254-310 -> walk 254-310 rest to 310 swing 0.036 m share 0.85 gesture frames 0
+ARMSYNC S04_w0_b3b-1 old 254-310 -> walk 254-310 rest to 310 swing 0.071 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_h31 old 254-310 -> walk 254-310 rest to 310 swing 0.105 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b31 old 254-310 -> walk 254-310 rest to 310 swing 0.039 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b3b1 old 254-310 -> walk 254-310 rest to 310 swing 0.074 m share 0.86 gesture frames 0
+WALKCAD S04_w0 Rnm span 254-310 travel 3.92 m speed 2.10 m/s step 0.140 m drawings changed 28 (was 28)
+WALKSPEED S04_w1 span 189-248 x4.69 -> walks 189-202, stands on the mark 203-248 (same arrival mark)
+ARMSYNC S04_w1_h3-1 old 189-248 -> walk 189-202 rest to 248 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b3-1 old 189-248 -> walk 189-202 rest to 248 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_b3b-1 old 189-248 -> walk 189-202 rest to 248 swing 0.054 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_h31 old 189-248 -> walk 189-202 rest to 248 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b31 old 189-248 -> walk 189-202 rest to 248 swing 0.026 m share 0.86 gesture frames 0
+ARMSYNC S04_w1_b3b1 old 189-248 -> walk 189-202 rest to 248 swing 0.051 m share 0.88 gesture frames 0
+WALKCAD S04_w1 Lst span 189-202 travel 0.54 m speed 1.25 m/s step 0.086 m drawings changed 6 (was 6)
+WALKSPEED S04_w1 span 253-310 x4.69 (exit)
+ARMSYNC S04_w1_h3-1 old 253-310 -> walk 253-310 rest to 310 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b3-1 old 253-310 -> walk 253-310 rest to 310 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_b3b-1 old 253-310 -> walk 253-310 rest to 310 swing 0.054 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_h31 old 253-310 -> walk 253-310 rest to 310 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b31 old 253-310 -> walk 253-310 rest to 310 swing 0.026 m share 0.87 gesture frames 0
+ARMSYNC S04_w1_b3b1 old 253-310 -> walk 253-310 rest to 310 swing 0.051 m share 0.88 gesture frames 0
+WALKCAD S04_w1 Lst span 253-310 travel 2.45 m speed 1.29 m/s step 0.086 m drawings changed 28 (was 28)
+WALKSPEED S08_w0 span 499-540 x4.69 (exit)
+ARMSYNC S08_w0_h3-1 old 499-540 -> walk 499-540 rest to 540 swing 0.075 m share 0.87 gesture frames 0
+ARMSYNC S08_w0_b3-1 old 499-540 -> walk 499-540 rest to 540 swing 0.029 m share 0.88 gesture frames 0
+ARMSYNC S08_w0_b3b-1 old 499-540 -> walk 499-540 rest to 540 swing 0.054 m share 0.88 gesture frames 0
+ARMSYNC S08_w0_h31 old 499-540 -> walk 499-540 rest to 540 swing 0.077 m share 0.87 gesture frames 0
+ARMSYNC S08_w0_b31 old 499-540 -> walk 499-540 rest to 540 swing 0.024 m share 0.84 gesture frames 0
+ARMSYNC S08_w0_b3b1 old 499-540 -> walk 499-540 rest to 540 swing 0.050 m share 0.86 gesture frames 0
+WALKCAD S08_w0 Lst span 499-540 travel 1.76 m speed 1.29 m/s step 0.086 m drawings changed 20 (was 20)
+WALKSPEED S08_w1 span 502-540 x4.19 (exit)
+ARMSYNC S08_w1_h3-1 old 502-540 -> walk 502-540 rest to 540 swing 0.106 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_b3-1 old 502-540 -> walk 502-540 rest to 540 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_b3b-1 old 502-540 -> walk 502-540 rest to 540 swing 0.074 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_h31 old 502-540 -> walk 502-540 rest to 540 swing 0.107 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_b31 old 502-540 -> walk 502-540 rest to 540 swing 0.034 m share 0.85 gesture frames 0
+ARMSYNC S08_w1_b3b1 old 502-540 -> walk 502-540 rest to 540 swing 0.070 m share 0.86 gesture frames 0
+WALKCAD S08_w1 Lnm span 502-540 travel 2.66 m speed 2.10 m/s step 0.140 m drawings changed 19 (was 19)
+WALKSPEED S11_postman span 694-700 x3.89 -> walks 694-698, stands on the mark 699-700 (same arrival mark)
+ARMSYNC S11_postman skip: old span 694-700 has under one cycle
+WALKCAD S11_postman Rbr span 694-698 travel 0.18 m speed 1.33 m/s step 0.230 m drawings changed 0 (was 2)
+WALKSPEED S11_postman span 702-732 x3.89 -> walks 702-710, stands on the mark 711-732 (same arrival mark)
+ARMSYNC S11_postman_h3-1 skip: swing share 0.24
+ARMSYNC S11_postman_b3-1 old 702-732 -> walk 702-710 rest to 732 swing 0.036 m share 0.27 gesture frames 27
+ARMSYNC S11_postman_b3b-1 skip: swing share 0.24
+ARMSYNC S11_postman_h31 old 702-732 -> walk 702-710 rest to 732 swing 0.142 m share 0.81 gesture frames 31
+ARMSYNC S11_postman_b31 old 702-732 -> walk 702-710 rest to 732 swing 0.050 m share 0.80 gesture frames 0
+ARMSYNC S11_postman_b3b1 old 702-732 -> walk 702-710 rest to 732 swing 0.098 m share 0.81 gesture frames 0
+WALKCAD S11_postman Rbr span 702-710 travel 0.89 m speed 3.33 m/s step 0.230 m drawings changed 3 (was 4)
+WALKSPEED S11_postman span 734-753 x3.89 -> walks 734-739, stands on the mark 740-753 (same arrival mark)
+ARMSYNC S11_postman_h3-1 old 734-753 -> walk 734-739 rest to 753 swing 0.200 m share 0.52 gesture frames 20
+ARMSYNC S11_postman_b3-1 old 734-753 -> walk 734-739 rest to 753 swing 0.076 m share 0.58 gesture frames 20
+ARMSYNC S11_postman_b3b-1 old 734-753 -> walk 734-739 rest to 753 swing 0.153 m share 0.57 gesture frames 20
+ARMSYNC S11_postman_h31 old 734-753 -> walk 734-739 rest to 753 swing 0.144 m share 0.80 gesture frames 18
+ARMSYNC S11_postman_b31 old 734-753 -> walk 734-739 rest to 753 swing 0.051 m share 0.79 gesture frames 0
+ARMSYNC S11_postman_b3b1 old 734-753 -> walk 734-739 rest to 753 swing 0.099 m share 0.79 gesture frames 0
+WALKCAD S11_postman Rbr span 734-739 travel 0.56 m speed 3.37 m/s step 0.230 m drawings changed 2 (was 2)
+WALKSPEED S11_postman span 758-777 x3.89 (exit)
+ARMSYNC S11_postman_h3-1 old 758-777 -> walk 758-777 rest to 777 swing 0.140 m share 0.77 gesture frames 20
+ARMSYNC S11_postman_b3-1 old 758-777 -> walk 758-777 rest to 777 swing 0.048 m share 0.76 gesture frames 0
+ARMSYNC S11_postman_b3b-1 old 758-777 -> walk 758-777 rest to 777 swing 0.095 m share 0.76 gesture frames 0
+ARMSYNC S11_postman_h31 old 758-777 -> walk 758-777 rest to 777 swing 0.135 m share 0.76 gesture frames 20
+ARMSYNC S11_postman_b31 old 758-777 -> walk 758-777 rest to 777 swing 0.049 m share 0.76 gesture frames 0
+ARMSYNC S11_postman_b3b1 old 758-777 -> walk 758-777 rest to 777 swing 0.094 m share 0.76 gesture frames 0
+WALKCAD S11_postman Rbr span 758-777 travel 2.19 m speed 3.45 m/s step 0.230 m drawings changed 9 (was 9)
+WALKSPEED S16_custA span 1014-1037 x4.20 -> walks 1014-1019, stands on the mark 1020-1037 (same arrival mark)
+ARMSYNC S16_custA_h3-1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.105 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_b3-1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.040 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_b3b-1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.075 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_h31 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.107 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_b31 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.036 m share 0.83 gesture frames 0
+ARMSYNC S16_custA_b3b1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.071 m share 0.84 gesture frames 0
+WALKCAD S16_custA Lnm span 1014-1019 travel 0.38 m speed 2.31 m/s step 0.140 m drawings changed 2 (was 2)
+WALKSPEED S25_w0 span 1558-1606 x4.69 (exit)
+ARMSYNC S25_w0_h3-1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.077 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_b3-1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.026 m share 0.87 gesture frames 0
+ARMSYNC S25_w0_b3b-1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.052 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_h31 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_b31 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.029 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_b3b1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.054 m share 0.88 gesture frames 0
+WALKCAD S25_w0 Rst span 1558-1606 travel 2.06 m speed 1.29 m/s step 0.086 m drawings changed 24 (was 24)
+WALKSPEED S25_w1 span 1561-1606 x4.19 (exit)
+ARMSYNC S25_w1_h3-1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.105 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b3-1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b3b-1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.074 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_h31 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.105 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b31 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b3b1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.074 m share 0.87 gesture frames 0
+WALKCAD S25_w1 Lnm span 1561-1606 travel 3.15 m speed 2.10 m/s step 0.140 m drawings changed 22 (was 22)
+WALKSPEED S25_w2 span 1564-1606 x4.19 (exit)
+ARMSYNC S25_w2_h3-1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.105 m share 0.86 gesture frames 0
+ARMSYNC S25_w2_b3-1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.035 m share 0.85 gesture frames 0
+ARMSYNC S25_w2_b3b-1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.070 m share 0.86 gesture frames 0
+ARMSYNC S25_w2_h31 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.105 m share 0.86 gesture frames 0
+ARMSYNC S25_w2_b31 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.039 m share 0.85 gesture frames 0
+ARMSYNC S25_w2_b3b1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.074 m share 0.86 gesture frames 0
+WALKCAD S25_w2 Rnm span 1564-1606 travel 2.94 m speed 2.10 m/s step 0.140 m drawings changed 21 (was 21)
+WALKSPEED S25_w3 span 1567-1606 x4.69 (exit)
+ARMSYNC S25_w3_h3-1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.075 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_b3-1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S25_w3_b3b-1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.054 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_h31 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_b31 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.029 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_b3b1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.054 m share 0.88 gesture frames 0
+WALKCAD S25_w3 Lst span 1567-1606 travel 1.68 m speed 1.29 m/s step 0.086 m drawings changed 19 (was 19)
+WALKSPEED S25_w4 span 1570-1606 x3.89 (exit)
+ARMSYNC S25_w4_h3-1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.139 m share 0.79 gesture frames 37
+ARMSYNC S25_w4_b3-1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.046 m share 0.78 gesture frames 0
+ARMSYNC S25_w4_b3b-1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.093 m share 0.79 gesture frames 0
+ARMSYNC S25_w4_h31 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.137 m share 0.78 gesture frames 37
+ARMSYNC S25_w4_b31 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.049 m share 0.78 gesture frames 0
+ARMSYNC S25_w4_b3b1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.095 m share 0.78 gesture frames 0
+WALKCAD S25_w4 Rbr span 1570-1606 travel 4.14 m speed 3.45 m/s step 0.230 m drawings changed 18 (was 18)
+WALKSPEED S26_w0 span 1603-1662 x4.69 -> walks 1603-1616, stands on the mark 1617-1662 (same arrival mark)
+ARMSYNC S26_w0_h3-1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S26_w0_b3-1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.026 m share 0.86 gesture frames 0
+ARMSYNC S26_w0_b3b-1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.052 m share 0.88 gesture frames 0
+ARMSYNC S26_w0_h31 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S26_w0_b31 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S26_w0_b3b1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.054 m share 0.89 gesture frames 0
+WALKCAD S26_w0 Rst span 1603-1616 travel 0.54 m speed 1.25 m/s step 0.086 m drawings changed 6 (was 6)
+WALKSPEED S26_w0 span 1667-1672 x4.70 (exit)
+ARMSYNC S26_w0 skip: old span 1667-1672 has under one cycle
+WALKCAD S26_w0 Rst span 1667-1672 travel 0.21 m speed 1.29 m/s step 0.086 m drawings changed 2 (was 2)
+WALKSPEED S26_w1 span 1606-1669 x4.19 -> walks 1606-1621, stands on the mark 1622-1669 (same arrival mark)
+ARMSYNC S26_w1_h3-1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.107 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_b3-1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_b3b-1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.075 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_h31 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.106 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_b31 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.035 m share 0.86 gesture frames 0
+ARMSYNC S26_w1_b3b1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.070 m share 0.86 gesture frames 0
+WALKCAD S26_w1 Lnm span 1606-1621 travel 1.05 m speed 2.10 m/s step 0.140 m drawings changed 7 (was 7)
+Info: Saved "rvk7l_interior.blend"
+WALKCAD_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+WALKSPEED S04_w0 span 186-249 x4.19 -> walks 186-201, stands on the mark 202-249 (same arrival mark)
+ARMSYNC S04_w0_h3-1 old 186-249 -> walk 186-201 rest to 249 swing 0.107 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_b3-1 old 186-249 -> walk 186-201 rest to 249 swing 0.035 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b3b-1 old 186-249 -> walk 186-201 rest to 249 swing 0.071 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_h31 old 186-249 -> walk 186-201 rest to 249 swing 0.106 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_b31 old 186-249 -> walk 186-201 rest to 249 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S04_w0_b3b1 old 186-249 -> walk 186-201 rest to 249 swing 0.074 m share 0.87 gesture frames 0
+WALKCAD S04_w0 Rnm span 186-201 travel 1.05 m speed 2.10 m/s step 0.140 m drawings changed 7 (was 7)
+WALKSPEED S04_w0 span 254-310 x4.19 (exit)
+ARMSYNC S04_w0_h3-1 old 254-310 -> walk 254-310 rest to 310 swing 0.106 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b3-1 old 254-310 -> walk 254-310 rest to 310 swing 0.036 m share 0.85 gesture frames 0
+ARMSYNC S04_w0_b3b-1 old 254-310 -> walk 254-310 rest to 310 swing 0.071 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_h31 old 254-310 -> walk 254-310 rest to 310 swing 0.105 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b31 old 254-310 -> walk 254-310 rest to 310 swing 0.039 m share 0.86 gesture frames 0
+ARMSYNC S04_w0_b3b1 old 254-310 -> walk 254-310 rest to 310 swing 0.074 m share 0.86 gesture frames 0
+WALKCAD S04_w0 Rnm span 254-310 travel 3.92 m speed 2.10 m/s step 0.140 m drawings changed 28 (was 28)
+WALKSPEED S04_w1 span 189-248 x4.69 -> walks 189-202, stands on the mark 203-248 (same arrival mark)
+ARMSYNC S04_w1_h3-1 old 189-248 -> walk 189-202 rest to 248 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b3-1 old 189-248 -> walk 189-202 rest to 248 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_b3b-1 old 189-248 -> walk 189-202 rest to 248 swing 0.054 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_h31 old 189-248 -> walk 189-202 rest to 248 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b31 old 189-248 -> walk 189-202 rest to 248 swing 0.026 m share 0.86 gesture frames 0
+ARMSYNC S04_w1_b3b1 old 189-248 -> walk 189-202 rest to 248 swing 0.051 m share 0.88 gesture frames 0
+WALKCAD S04_w1 Lst span 189-202 travel 0.54 m speed 1.25 m/s step 0.086 m drawings changed 6 (was 6)
+WALKSPEED S04_w1 span 253-310 x4.69 (exit)
+ARMSYNC S04_w1_h3-1 old 253-310 -> walk 253-310 rest to 310 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b3-1 old 253-310 -> walk 253-310 rest to 310 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_b3b-1 old 253-310 -> walk 253-310 rest to 310 swing 0.054 m share 0.89 gesture frames 0
+ARMSYNC S04_w1_h31 old 253-310 -> walk 253-310 rest to 310 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S04_w1_b31 old 253-310 -> walk 253-310 rest to 310 swing 0.026 m share 0.87 gesture frames 0
+ARMSYNC S04_w1_b3b1 old 253-310 -> walk 253-310 rest to 310 swing 0.051 m share 0.88 gesture frames 0
+WALKCAD S04_w1 Lst span 253-310 travel 2.45 m speed 1.29 m/s step 0.086 m drawings changed 28 (was 28)
+WALKSPEED S08_w0 span 499-540 x4.69 (exit)
+ARMSYNC S08_w0_h3-1 old 499-540 -> walk 499-540 rest to 540 swing 0.075 m share 0.87 gesture frames 0
+ARMSYNC S08_w0_b3-1 old 499-540 -> walk 499-540 rest to 540 swing 0.029 m share 0.88 gesture frames 0
+ARMSYNC S08_w0_b3b-1 old 499-540 -> walk 499-540 rest to 540 swing 0.054 m share 0.88 gesture frames 0
+ARMSYNC S08_w0_h31 old 499-540 -> walk 499-540 rest to 540 swing 0.077 m share 0.87 gesture frames 0
+ARMSYNC S08_w0_b31 old 499-540 -> walk 499-540 rest to 540 swing 0.024 m share 0.84 gesture frames 0
+ARMSYNC S08_w0_b3b1 old 499-540 -> walk 499-540 rest to 540 swing 0.050 m share 0.86 gesture frames 0
+WALKCAD S08_w0 Lst span 499-540 travel 1.76 m speed 1.29 m/s step 0.086 m drawings changed 20 (was 20)
+WALKSPEED S08_w1 span 502-540 x4.19 (exit)
+ARMSYNC S08_w1_h3-1 old 502-540 -> walk 502-540 rest to 540 swing 0.106 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_b3-1 old 502-540 -> walk 502-540 rest to 540 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_b3b-1 old 502-540 -> walk 502-540 rest to 540 swing 0.074 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_h31 old 502-540 -> walk 502-540 rest to 540 swing 0.107 m share 0.87 gesture frames 0
+ARMSYNC S08_w1_b31 old 502-540 -> walk 502-540 rest to 540 swing 0.034 m share 0.85 gesture frames 0
+ARMSYNC S08_w1_b3b1 old 502-540 -> walk 502-540 rest to 540 swing 0.070 m share 0.86 gesture frames 0
+WALKCAD S08_w1 Lnm span 502-540 travel 2.66 m speed 2.10 m/s step 0.140 m drawings changed 19 (was 19)
+WALKSPEED S11_postman span 694-700 x3.89 -> walks 694-698, stands on the mark 699-700 (same arrival mark)
+ARMSYNC S11_postman skip: old span 694-700 has under one cycle
+WALKCAD S11_postman Rbr span 694-698 travel 0.18 m speed 1.33 m/s step 0.230 m drawings changed 0 (was 2)
+WALKSPEED S11_postman span 702-732 x3.89 -> walks 702-710, stands on the mark 711-732 (same arrival mark)
+ARMSYNC S11_postman_h3-1 skip: swing share 0.24
+ARMSYNC S11_postman_b3-1 old 702-732 -> walk 702-710 rest to 732 swing 0.036 m share 0.27 gesture frames 27
+ARMSYNC S11_postman_b3b-1 skip: swing share 0.24
+ARMSYNC S11_postman_h31 old 702-732 -> walk 702-710 rest to 732 swing 0.142 m share 0.81 gesture frames 31
+ARMSYNC S11_postman_b31 old 702-732 -> walk 702-710 rest to 732 swing 0.050 m share 0.80 gesture frames 0
+ARMSYNC S11_postman_b3b1 old 702-732 -> walk 702-710 rest to 732 swing 0.098 m share 0.81 gesture frames 0
+WALKCAD S11_postman Rbr span 702-710 travel 0.89 m speed 3.33 m/s step 0.230 m drawings changed 3 (was 4)
+WALKSPEED S11_postman span 734-753 x3.89 -> walks 734-739, stands on the mark 740-753 (same arrival mark)
+ARMSYNC S11_postman_h3-1 old 734-753 -> walk 734-739 rest to 753 swing 0.200 m share 0.52 gesture frames 20
+ARMSYNC S11_postman_b3-1 old 734-753 -> walk 734-739 rest to 753 swing 0.076 m share 0.58 gesture frames 20
+ARMSYNC S11_postman_b3b-1 old 734-753 -> walk 734-739 rest to 753 swing 0.153 m share 0.57 gesture frames 20
+ARMSYNC S11_postman_h31 old 734-753 -> walk 734-739 rest to 753 swing 0.144 m share 0.80 gesture frames 18
+ARMSYNC S11_postman_b31 old 734-753 -> walk 734-739 rest to 753 swing 0.051 m share 0.79 gesture frames 0
+ARMSYNC S11_postman_b3b1 old 734-753 -> walk 734-739 rest to 753 swing 0.099 m share 0.79 gesture frames 0
+WALKCAD S11_postman Rbr span 734-739 travel 0.56 m speed 3.37 m/s step 0.230 m drawings changed 2 (was 2)
+WALKSPEED S11_postman span 758-777 x3.89 (exit)
+ARMSYNC S11_postman_h3-1 old 758-777 -> walk 758-777 rest to 777 swing 0.140 m share 0.77 gesture frames 20
+ARMSYNC S11_postman_b3-1 old 758-777 -> walk 758-777 rest to 777 swing 0.048 m share 0.76 gesture frames 0
+ARMSYNC S11_postman_b3b-1 old 758-777 -> walk 758-777 rest to 777 swing 0.095 m share 0.76 gesture frames 0
+ARMSYNC S11_postman_h31 old 758-777 -> walk 758-777 rest to 777 swing 0.135 m share 0.76 gesture frames 20
+ARMSYNC S11_postman_b31 old 758-777 -> walk 758-777 rest to 777 swing 0.049 m share 0.76 gesture frames 0
+ARMSYNC S11_postman_b3b1 old 758-777 -> walk 758-777 rest to 777 swing 0.094 m share 0.76 gesture frames 0
+WALKCAD S11_postman Rbr span 758-777 travel 2.19 m speed 3.45 m/s step 0.230 m drawings changed 9 (was 9)
+WALKSPEED S16_custA span 1014-1037 x4.20 -> walks 1014-1019, stands on the mark 1020-1037 (same arrival mark)
+ARMSYNC S16_custA_h3-1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.105 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_b3-1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.040 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_b3b-1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.075 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_h31 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.107 m share 0.85 gesture frames 0
+ARMSYNC S16_custA_b31 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.036 m share 0.83 gesture frames 0
+ARMSYNC S16_custA_b3b1 old 1014-1037 -> walk 1014-1019 rest to 1037 swing 0.071 m share 0.84 gesture frames 0
+WALKCAD S16_custA Lnm span 1014-1019 travel 0.38 m speed 2.31 m/s step 0.140 m drawings changed 2 (was 2)
+WALKSPEED S25_w0 span 1558-1606 x4.69 (exit)
+ARMSYNC S25_w0_h3-1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.077 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_b3-1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.026 m share 0.87 gesture frames 0
+ARMSYNC S25_w0_b3b-1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.052 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_h31 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_b31 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.029 m share 0.88 gesture frames 0
+ARMSYNC S25_w0_b3b1 old 1558-1606 -> walk 1558-1606 rest to 1606 swing 0.054 m share 0.88 gesture frames 0
+WALKCAD S25_w0 Rst span 1558-1606 travel 2.06 m speed 1.29 m/s step 0.086 m drawings changed 24 (was 24)
+WALKSPEED S25_w1 span 1561-1606 x4.19 (exit)
+ARMSYNC S25_w1_h3-1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.105 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b3-1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b3b-1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.074 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_h31 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.105 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b31 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S25_w1_b3b1 old 1561-1606 -> walk 1561-1606 rest to 1606 swing 0.074 m share 0.87 gesture frames 0
+WALKCAD S25_w1 Lnm span 1561-1606 travel 3.15 m speed 2.10 m/s step 0.140 m drawings changed 22 (was 22)
+WALKSPEED S25_w2 span 1564-1606 x4.19 (exit)
+ARMSYNC S25_w2_h3-1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.105 m share 0.86 gesture frames 0
+ARMSYNC S25_w2_b3-1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.035 m share 0.85 gesture frames 0
+ARMSYNC S25_w2_b3b-1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.070 m share 0.86 gesture frames 0
+ARMSYNC S25_w2_h31 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.105 m share 0.86 gesture frames 0
+ARMSYNC S25_w2_b31 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.039 m share 0.85 gesture frames 0
+ARMSYNC S25_w2_b3b1 old 1564-1606 -> walk 1564-1606 rest to 1606 swing 0.074 m share 0.86 gesture frames 0
+WALKCAD S25_w2 Rnm span 1564-1606 travel 2.94 m speed 2.10 m/s step 0.140 m drawings changed 21 (was 21)
+WALKSPEED S25_w3 span 1567-1606 x4.69 (exit)
+ARMSYNC S25_w3_h3-1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.075 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_b3-1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S25_w3_b3b-1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.054 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_h31 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_b31 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.029 m share 0.88 gesture frames 0
+ARMSYNC S25_w3_b3b1 old 1567-1606 -> walk 1567-1606 rest to 1606 swing 0.054 m share 0.88 gesture frames 0
+WALKCAD S25_w3 Lst span 1567-1606 travel 1.68 m speed 1.29 m/s step 0.086 m drawings changed 19 (was 19)
+WALKSPEED S25_w4 span 1570-1606 x3.89 (exit)
+ARMSYNC S25_w4_h3-1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.139 m share 0.79 gesture frames 37
+ARMSYNC S25_w4_b3-1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.046 m share 0.78 gesture frames 0
+ARMSYNC S25_w4_b3b-1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.093 m share 0.79 gesture frames 0
+ARMSYNC S25_w4_h31 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.137 m share 0.78 gesture frames 37
+ARMSYNC S25_w4_b31 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.049 m share 0.78 gesture frames 0
+ARMSYNC S25_w4_b3b1 old 1570-1606 -> walk 1570-1606 rest to 1606 swing 0.095 m share 0.78 gesture frames 0
+WALKCAD S25_w4 Rbr span 1570-1606 travel 4.14 m speed 3.45 m/s step 0.230 m drawings changed 18 (was 18)
+WALKSPEED S26_w0 span 1603-1662 x4.69 -> walks 1603-1616, stands on the mark 1617-1662 (same arrival mark)
+ARMSYNC S26_w0_h3-1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S26_w0_b3-1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.026 m share 0.86 gesture frames 0
+ARMSYNC S26_w0_b3b-1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.052 m share 0.88 gesture frames 0
+ARMSYNC S26_w0_h31 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.076 m share 0.88 gesture frames 0
+ARMSYNC S26_w0_b31 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.029 m share 0.89 gesture frames 0
+ARMSYNC S26_w0_b3b1 old 1603-1662 -> walk 1603-1616 rest to 1662 swing 0.054 m share 0.89 gesture frames 0
+WALKCAD S26_w0 Rst span 1603-1616 travel 0.54 m speed 1.25 m/s step 0.086 m drawings changed 6 (was 6)
+WALKSPEED S26_w0 span 1667-1672 x4.70 (exit)
+ARMSYNC S26_w0 skip: old span 1667-1672 has under one cycle
+WALKCAD S26_w0 Rst span 1667-1672 travel 0.21 m speed 1.29 m/s step 0.086 m drawings changed 2 (was 2)
+WALKSPEED S26_w1 span 1606-1669 x4.19 -> walks 1606-1621, stands on the mark 1622-1669 (same arrival mark)
+ARMSYNC S26_w1_h3-1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.107 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_b3-1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.039 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_b3b-1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.075 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_h31 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.106 m share 0.87 gesture frames 0
+ARMSYNC S26_w1_b31 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.035 m share 0.86 gesture frames 0
+ARMSYNC S26_w1_b3b1 old 1606-1669 -> walk 1606-1621 rest to 1669 swing 0.070 m share 0.86 gesture frames 0
+WALKCAD S26_w1 Lnm span 1606-1621 travel 1.05 m speed 2.10 m/s step 0.140 m drawings changed 7 (was 7)
+Info: Saved "rvk7l_night.blend"
+WALKCAD_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+Info: Saved "rvk7l_day.blend"
+POSEPASS_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+Info: Saved "rvk7l_interior.blend"
+POSEPASS_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+Info: Saved "rvk7l_night.blend"
+POSEPASS_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+CAMFIT head 0.000 W -> 0.27
+PAIRSTAGE S06 S06_bookseller S06_fishwife delta -1.19 1.79 side 1 speaker dist 4.19 ray hit
+Info: Saved "rvk7l_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+LEVERFIX printer x +0.158 (handle 401.600, head was 401.742)
+LEVERFIX hand side -1 re-keyed 540-589
+Info: Saved "rvk7l_interior.blend"
+LEVERFIX_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+INSERTFIX cam_S10 f/1.8 -> f/5.6
+INSERTFIX cam_S10 key 672 dist 0.43 -> 0.75
+INSERTFIX cam_S10 key 696 dist 0.70 -> 0.75
+Info: Saved "rvk7l_day.blend"
+INSERTFIX_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+INSERTFIX cam_S10 f/1.8 -> f/5.6
+INSERTFIX cam_S10 key 672 dist 0.43 -> 0.75
+INSERTFIX cam_S10 key 696 dist 0.70 -> 0.75
+Info: Saved "rvk7l_interior.blend"
+INSERTFIX_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+INSERTFIX cam_S10 f/1.8 -> f/5.6
+INSERTFIX cam_S10 key 672 dist 0.43 -> 0.75
+INSERTFIX cam_S10 key 696 dist 0.70 -> 0.75
+Info: Saved "rvk7l_night.blend"
+INSERTFIX_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+PRESSINSERT S10 rebuilt: tight sheet 582 - 638 , hand enters 587 , pull ends 636 , reveal lands 650
+Info: Saved "rvk7l_interior.blend"
+PRESSINSERT_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+HATSLEAK excluded HATS70 in ViewLayer
+HATSLEAK excluded HATS70 in hatink
+Info: Saved "rvk7l_day.blend"
+HATSLEAK_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+HATSLEAK excluded HATS70 in ViewLayer
+HATSLEAK excluded HATS70 in hatink
+Info: Saved "rvk7l_interior.blend"
+HATSLEAK_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+HATSLEAK excluded HATS70 in ViewLayer
+HATSLEAK excluded HATS70 in hatink
+Info: Saved "rvk7l_night.blend"
+HATSLEAK_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+CAMKICK blocked S11:746
+CAMKICK S07 start 442 land 452 ang +24 push 0.1 dur 10
+Info: Saved "rvk7l_day.blend"
+CAMKICK_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+CAMKICK blocked S11:746
+CAMKICK S07 start 442 land 452 ang +24 push 0.1 dur 10
+Info: Saved "rvk7l_interior.blend"
+CAMKICK_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+CAMKICK blocked S11:746
+CAMKICK S07 start 442 land 452 ang +24 push 0.1 dur 10
+Info: Saved "rvk7l_night.blend"
+CAMKICK_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+CAMRICK_PLAN 5 shots {'S04': 'crash:J3b_0', 'S08': 'tiltfollow:S08_fl18', 'S11': 'tiltfollow:S11_fl40', 'S07': 'ray', 'S06': 'punch'} keep_pan 0 kicks 2
+CAMRICK_WARN whips 2 in 5 shots: Rick ~1 per 4-5 shots, cap KICKS at build time
+CAMRICK_LAT S04 2.43 1.48 3.19 False
+CAMRICK_BASE S04 bad 3
+CAMRICK_TRY S04 crash2.0+lat new faults [('block', 36, 0), ('block', 48, 0), ('block', 60, 0), ('block', 72, 0)]
+CAMRICK_TRY S04 crash1.6+lat new faults [('block', 36, 0), ('block', 48, 0), ('block', 60, 0), ('block', 72, 0)]
+CAMRICK_TRY S04 crash2.0 new faults []
+CAMRICK S04 177 310 mode crash2.0 moves 7 holds [(215, 229)] shapes bshibsib
+CAMRICK_LAT S06 1.18 0.91 2.62 False
+CAMRICK_BASE S06 bad 6
+CAMRICK_TRY S06 punch0.50+lat+tilt new faults [('frame', 33, 0), ('frame', 36, 0), ('frame', 39, 0), ('frame', 42, 0)]
+CAMRICK_TRY S06 punch0.50 new faults []
+CAMRICK S06 304 366 mode punch0.50 moves 3 holds [] shapes sib
+CAMRICK_LAT S07 0.66 0.0 0.63 True
+CAMRICK_BASE S07 bad 0
+CAMRICK_TRY S07 ray-pull new faults []
+CAMRICK S07 360 436 mode ray-pull moves 5 holds [(383, 397)] shapes ibhsib
+CAMRICK_LAT S08 0.51 0.0 0.28 False
+CAMRICK_BASE S08 bad 0
+CAMRICK_TRY S08 tiltfollow+lat new faults [('frame', 42, 0), ('frame', 45, 0), ('frame', 48, 0), ('frame', 51, 0)]
+CAMRICK_TRY S08 tiltfollow new faults [('frame', 42, 0), ('frame', 45, 0), ('frame', 48, 0), ('frame', 51, 0)]
+CAMRICK_TRY S08 tiltfollow/2 new faults []
+CAMRICK S08 489 540 mode tiltfollow/2 moves 3 holds [] shapes bsi
+CAMRICK_LAT S11 1.06 1.06 0.03 False
+CAMRICK_BASE S11 bad 2
+CAMRICK_TRY S11 tiltfollow+lat new faults [('block', 24, 2), ('block', 36, 1), ('block', 36, 2), ('frame', 30, 1)]
+CAMRICK_TRY S11 tiltfollow new faults [('frame', 30, 1)]
+CAMRICK_TRY S11 tiltfollow/2 new faults []
+CAMRICK S11 690 730 mode tiltfollow/2 moves 3 holds [] shapes bsi
+CAMRICK_TRY S11 tail.3 new faults [('frame', 3, 0), ('frame', 6, 0), ('frame', 24, 2), ('frame', 27, 2)]
+CAMRICK_TRY S11 tail.5 new faults [('frame', 3, 0), ('frame', 27, 2)]
+CAMRICK_TRY S11 tail.7 new faults [('frame', 3, 0), ('frame', 27, 2)]
+CAMRICK_TAIL S11 unchanged (guards)
+CAMRICK_TRY S07 tail.3 new faults []
+CAMRICK_TAIL S07 456 495 tail.3
+Info: Saved "rvk7l_day.blend"
+CAMRICK_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+CAMRICK_PLAN 2 shots {'S09': 'crash:G_platen', 'S10': 'tiltfollow:J10b'} keep_pan 0 kicks 0
+CAMRICK_LAT S09 0.95 0.0 0.26 False
+CAMRICK_BASE S09 bad 0
+CAMRICK_TRY S09 crash2.0+lat new faults [('block', 0, 1)]
+CAMRICK_TRY S09 crash1.6+lat new faults [('block', 0, 1)]
+CAMRICK_TRY S09 crash2.0 new faults [('block', 0, 1)]
+CAMRICK_TRY S09 crash1.6 new faults [('block', 0, 1)]
+CAMRICK_TRY S09 crash1.35 new faults [('block', 0, 1)]
+CAMRICK_TRY S09 chain+lat+tilt new faults []
+CAMRICK S09 534 588 mode chain+lat+tilt moves 3 holds [] shapes sib
+CAMRICK_LAT S10 0.85 0.45 1.5 False
+CAMRICK_BASE S10 bad 0
+CAMRICK_TRY S10 tiltfollow+lat new faults [('frame', 63, 0)]
+CAMRICK_TRY S10 tiltfollow new faults []
+CAMRICK S10 582 696 mode tiltfollow moves 6 holds [(611, 625)] shapes ibhsibs
+Info: Saved "rvk7l_interior.blend"
+CAMRICK_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+CAMRICK_PLAN 1 shots {'S12': 'ray'} keep_pan 0 kicks 0
+CAMRICK_LAT S12 2.32 2.01 3.29 True
+CAMRICK_BASE S12 bad 0
+CAMRICK_TRY S12 ray-pull new faults []
+CAMRICK S12 771 899 mode ray-pull moves 7 holds [(804, 818)] shapes sihbsibs
+Info: Saved "rvk7l_night.blend"
+CAMRICK_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+ACTPASS S12_dad read 789-834 N_journal OK
+Info: Saved "rvk7l_night.blend"
+ACTPASS_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+LISTEN new face S06_fishwife surprise@F fishwife_h_surprise@F.png
+LISTEN S06 fishwife word 335 react 339 -> 349 shock@F -> surprise@F (lead bookseller)
+LISTEN new face S06_fishwife side_eye fishwife_h_side_eye.png
+LISTEN S06 fishwife word 347 react 351 -> 361 skeptical -> side_eye (lead bookseller)
+LISTEN new face S06_guestW hmm_curly@R2 guestW_h_hmm_curly@R2.png
+LISTEN S06 guestW word 335 react 342 -> 352 skeptical@R2 -> hmm_curly@R2 (lead bookseller)
+LISTEN new face S06_guestW hmm_curly@F guestW_h_hmm_curly@F.png
+LISTEN S06 guestW word 347 react 354 -> 364 skeptical@F -> hmm_curly@F (lead bookseller)
+LISTEN new face S07_sailor happy sailor_h_happy.png
+LISTEN S07 sailor word 423 react 427 -> 437 smile -> surprise (lead fisherman)
+LISTEN S07 sailor word 452 react 456 -> 466 smile -> happy (lead fisherman)
+LISTEN S07 singerM word 401 react 408 -> 418 smile -> happy (lead fisherman)
+LISTEN S07 singerM word 423 react 430 -> 440 smile -> happy (lead fisherman)
+LISTEN S07 singerM word 452 react 459 -> 469 happy -> smile (lead fisherman)
+LISTEN new face S07_teen happy teen_h_happy.png
+LISTEN S07 teen word 401 react 411 -> 421 smile -> happy (lead fisherman)
+LISTEN S07 teen word 423 react 433 -> 443 smile -> happy (lead fisherman)
+LISTEN new face S07_teen laugh_squeeze teen_h_laugh_squeeze.png
+LISTEN S07 teen word 452 react 462 -> 472 laugh -> smile (lead fisherman)
+LISTEN new face S08_w0 skeptical choirman_h_skeptical.png
+LISTEN S08 w0 word 517 react 521 -> 531 deadpan -> skeptical (lead bookseller)
+LISTEN new face S08_w1 skeptical fishwife_h_skeptical.png
+LISTEN S08 w1 word 517 react 524 -> 534 side_eye -> skeptical (lead bookseller)
+LISTEN new face S11_boy shock boyF_h_shock.png
+LISTEN S11 boy word 710 react 714 -> 724 surprise -> shock (lead postman)
+LISTEN new face S11_boy smile@F boyF_h_smile@F.png
+LISTEN S11 boy word 746 react 750 -> 760 happy@F -> smile@F (lead postman)
+LISTEN S11 grandma word 710 react 717 -> 727 smile -> happy (lead postman)
+LISTEN S11 grandma word 746 react 753 -> 763 open_smile -> smile (lead postman)
+LISTEN S12 grandma word 847 react 851 -> 861 look_down -> happy (lead dad)
+LISTEN S12 mum word 847 react 854 -> 864 look_down -> smile (lead dad)
+LISTEN S12 mum word 868 react 875 -> 885 wink -> open_smile (lead dad)
+Info: Saved "rvk7l_day.blend"
+LISTEN_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+LISTEN new face S06_fishwife surprise@F fishwife_h_surprise@F.png
+LISTEN S06 fishwife word 335 react 339 -> 349 shock@F -> surprise@F (lead bookseller)
+LISTEN new face S06_fishwife side_eye fishwife_h_side_eye.png
+LISTEN S06 fishwife word 347 react 351 -> 361 skeptical -> side_eye (lead bookseller)
+LISTEN new face S06_guestW hmm_curly@R2 guestW_h_hmm_curly@R2.png
+LISTEN S06 guestW word 335 react 342 -> 352 skeptical@R2 -> hmm_curly@R2 (lead bookseller)
+LISTEN new face S06_guestW hmm_curly@F guestW_h_hmm_curly@F.png
+LISTEN S06 guestW word 347 react 354 -> 364 skeptical@F -> hmm_curly@F (lead bookseller)
+LISTEN new face S07_sailor happy sailor_h_happy.png
+LISTEN S07 sailor word 423 react 427 -> 437 smile -> surprise (lead fisherman)
+LISTEN S07 sailor word 452 react 456 -> 466 smile -> happy (lead fisherman)
+LISTEN S07 singerM word 401 react 408 -> 418 smile -> happy (lead fisherman)
+LISTEN S07 singerM word 423 react 430 -> 440 smile -> happy (lead fisherman)
+LISTEN S07 singerM word 452 react 459 -> 469 happy -> smile (lead fisherman)
+LISTEN new face S07_teen happy teen_h_happy.png
+LISTEN S07 teen word 401 react 411 -> 421 smile -> happy (lead fisherman)
+LISTEN S07 teen word 423 react 433 -> 443 smile -> happy (lead fisherman)
+LISTEN new face S07_teen laugh_squeeze teen_h_laugh_squeeze.png
+LISTEN S07 teen word 452 react 462 -> 472 laugh -> smile (lead fisherman)
+LISTEN new face S08_w0 skeptical choirman_h_skeptical.png
+LISTEN S08 w0 word 517 react 521 -> 531 deadpan -> skeptical (lead bookseller)
+LISTEN new face S08_w1 skeptical fishwife_h_skeptical.png
+LISTEN S08 w1 word 517 react 524 -> 534 side_eye -> skeptical (lead bookseller)
+LISTEN new face S11_boy shock boyF_h_shock.png
+LISTEN S11 boy word 710 react 714 -> 724 surprise -> shock (lead postman)
+LISTEN new face S11_boy smile@F boyF_h_smile@F.png
+LISTEN S11 boy word 746 react 750 -> 760 happy@F -> smile@F (lead postman)
+LISTEN S11 grandma word 710 react 717 -> 727 smile -> happy (lead postman)
+LISTEN S11 grandma word 746 react 753 -> 763 open_smile -> smile (lead postman)
+LISTEN S12 grandma word 847 react 851 -> 861 look_down -> happy (lead dad)
+LISTEN S12 mum word 847 react 854 -> 864 look_down -> smile (lead dad)
+LISTEN S12 mum word 868 react 875 -> 885 wink -> open_smile (lead dad)
+Info: Saved "rvk7l_interior.blend"
+LISTEN_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+LISTEN new face S06_fishwife surprise@F fishwife_h_surprise@F.png
+LISTEN S06 fishwife word 335 react 339 -> 349 shock@F -> surprise@F (lead bookseller)
+LISTEN new face S06_fishwife side_eye fishwife_h_side_eye.png
+LISTEN S06 fishwife word 347 react 351 -> 361 skeptical -> side_eye (lead bookseller)
+LISTEN new face S06_guestW hmm_curly@R2 guestW_h_hmm_curly@R2.png
+LISTEN S06 guestW word 335 react 342 -> 352 skeptical@R2 -> hmm_curly@R2 (lead bookseller)
+LISTEN new face S06_guestW hmm_curly@F guestW_h_hmm_curly@F.png
+LISTEN S06 guestW word 347 react 354 -> 364 skeptical@F -> hmm_curly@F (lead bookseller)
+LISTEN new face S07_sailor happy sailor_h_happy.png
+LISTEN S07 sailor word 423 react 427 -> 437 smile -> surprise (lead fisherman)
+LISTEN S07 sailor word 452 react 456 -> 466 smile -> happy (lead fisherman)
+LISTEN S07 singerM word 401 react 408 -> 418 smile -> happy (lead fisherman)
+LISTEN S07 singerM word 423 react 430 -> 440 smile -> happy (lead fisherman)
+LISTEN S07 singerM word 452 react 459 -> 469 happy -> smile (lead fisherman)
+LISTEN new face S07_teen happy teen_h_happy.png
+LISTEN S07 teen word 401 react 411 -> 421 smile -> happy (lead fisherman)
+LISTEN S07 teen word 423 react 433 -> 443 smile -> happy (lead fisherman)
+LISTEN new face S07_teen laugh_squeeze teen_h_laugh_squeeze.png
+LISTEN S07 teen word 452 react 462 -> 472 laugh -> smile (lead fisherman)
+LISTEN new face S08_w0 skeptical choirman_h_skeptical.png
+LISTEN S08 w0 word 517 react 521 -> 531 deadpan -> skeptical (lead bookseller)
+LISTEN new face S08_w1 skeptical fishwife_h_skeptical.png
+LISTEN S08 w1 word 517 react 524 -> 534 side_eye -> skeptical (lead bookseller)
+LISTEN new face S11_boy shock boyF_h_shock.png
+LISTEN S11 boy word 710 react 714 -> 724 surprise -> shock (lead postman)
+LISTEN new face S11_boy smile@F boyF_h_smile@F.png
+LISTEN S11 boy word 746 react 750 -> 760 happy@F -> smile@F (lead postman)
+LISTEN S11 grandma word 710 react 717 -> 727 smile -> happy (lead postman)
+LISTEN S11 grandma word 746 react 753 -> 763 open_smile -> smile (lead postman)
+LISTEN S12 grandma word 847 react 851 -> 861 look_down -> happy (lead dad)
+LISTEN S12 mum word 847 react 854 -> 864 look_down -> smile (lead dad)
+LISTEN S12 mum word 868 react 875 -> 885 wink -> open_smile (lead dad)
+Info: Saved "rvk7l_night.blend"
+LISTEN_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+PAIRTURN skip (planned angles) S04_fishwife
+PAIRTURN S04 S04_harbourman -> L2 toward customs (7 drawings, 0 missing cards)
+PAIRTURN S04 S04_sailor -> L2 toward customs (12 drawings, 0 missing cards)
+PAIRTURN skip walker S04_w0
+PAIRTURN skip walker S04_w1
+PAIRTURN S06 S06_fishwife -> L2 toward bookseller (11 drawings, 0 missing cards)
+PAIRTURN skip (planned angles) S06_guestW
+PAIRTURN S07 S07_sailor -> L2 toward fisherman (10 drawings, 0 missing cards)
+PAIRTURN S07 S07_singerM -> R2 toward fisherman (5 drawings, 0 missing cards)
+PAIRTURN S07 S07_teen -> R2 toward fisherman (9 drawings, 0 missing cards)
+PAIRTURN skip walker S08_w0
+PAIRTURN skip walker S08_w1
+PAIRTURN S09 S09_apprentice -> R2 toward printer (3 drawings, 0 missing cards)
+PAIRTURN S11 S11_boy -> L2 toward postman (9 drawings, 0 missing cards)
+PAIRTURN S11 S11_grandma -> L2 toward postman (6 drawings, 0 missing cards)
+PAIRTURN S12 S12_grandma -> R2 toward dad (5 drawings, 0 missing cards)
+PAIRTURN S12 S12_mum -> L2 toward dad (5 drawings, 0 missing cards)
+Info: Saved "rvk7l_day.blend"
+PAIRTURN_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+PAIRTURN skip (planned angles) S04_fishwife
+PAIRTURN S04 S04_harbourman -> L2 toward customs (7 drawings, 0 missing cards)
+PAIRTURN S04 S04_sailor -> L2 toward customs (12 drawings, 0 missing cards)
+PAIRTURN skip walker S04_w0
+PAIRTURN skip walker S04_w1
+PAIRTURN S06 S06_fishwife -> L2 toward bookseller (11 drawings, 0 missing cards)
+PAIRTURN skip (planned angles) S06_guestW
+PAIRTURN S07 S07_sailor -> L2 toward fisherman (10 drawings, 0 missing cards)
+PAIRTURN S07 S07_singerM -> R2 toward fisherman (5 drawings, 0 missing cards)
+PAIRTURN S07 S07_teen -> R2 toward fisherman (9 drawings, 0 missing cards)
+PAIRTURN skip walker S08_w0
+PAIRTURN skip walker S08_w1
+PAIRTURN S09 S09_apprentice -> R2 toward printer (3 drawings, 0 missing cards)
+PAIRTURN S11 S11_boy -> L2 toward postman (9 drawings, 0 missing cards)
+PAIRTURN S11 S11_grandma -> L2 toward postman (6 drawings, 0 missing cards)
+PAIRTURN S12 S12_grandma -> R2 toward dad (5 drawings, 0 missing cards)
+PAIRTURN S12 S12_mum -> L2 toward dad (5 drawings, 0 missing cards)
+Info: Saved "rvk7l_interior.blend"
+PAIRTURN_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+PAIRTURN skip (planned angles) S04_fishwife
+PAIRTURN S04 S04_harbourman -> L2 toward customs (7 drawings, 0 missing cards)
+PAIRTURN S04 S04_sailor -> L2 toward customs (12 drawings, 0 missing cards)
+PAIRTURN skip walker S04_w0
+PAIRTURN skip walker S04_w1
+PAIRTURN S06 S06_fishwife -> L2 toward bookseller (11 drawings, 0 missing cards)
+PAIRTURN skip (planned angles) S06_guestW
+PAIRTURN S07 S07_sailor -> L2 toward fisherman (10 drawings, 0 missing cards)
+PAIRTURN S07 S07_singerM -> R2 toward fisherman (5 drawings, 0 missing cards)
+PAIRTURN S07 S07_teen -> R2 toward fisherman (9 drawings, 0 missing cards)
+PAIRTURN skip walker S08_w0
+PAIRTURN skip walker S08_w1
+PAIRTURN S09 S09_apprentice -> R2 toward printer (3 drawings, 0 missing cards)
+PAIRTURN S11 S11_boy -> L2 toward postman (9 drawings, 0 missing cards)
+PAIRTURN S11 S11_grandma -> L2 toward postman (6 drawings, 0 missing cards)
+PAIRTURN S12 S12_grandma -> R2 toward dad (5 drawings, 0 missing cards)
+PAIRTURN S12 S12_mum -> L2 toward dad (5 drawings, 0 missing cards)
+Info: Saved "rvk7l_night.blend"
+PAIRTURN_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+EYELINE S02 S02_bookseller -> S02_kid L (6, 75) lead
+EYELINE S02 S02_girl -> S02_bookseller R (6, 122) 
+EYELINE S02 S02_kid -> S02_bookseller R (6, 122) 
+EYELINE S03 S03_shopkeeper -> S03_bookseller L (128, 177) 
+EYELINE S03 S03_bookseller -> S03_shopkeeper R (128, 157) lead
+EYELINE S04 single/none on screen, lens kept ['S04_customs']
+EYELINE S06 S06_bookseller -> S06_fishwife R (310, 340) lead
+EYELINE S06 S06_fishwife -> S06_bookseller L (310, 360) 
+EYELINE S07 single/none on screen, lens kept ['S07_fisherman']
+EYELINE S08 single/none on screen, lens kept ['S08_bookseller']
+EYELINE S09 single/none on screen, lens kept ['S09_printer']
+EYELINE S10 single/none on screen, lens kept ['S10_printer']
+EYELINE S11 S11_postman -> S11_grandma R (696, 741) lead
+EYELINE S11 S11_grandma -> S11_postman L (696, 771) 
+EYELINE S11 S11_boy -> S11_postman L (696, 771) 
+EYELINE S12 S12_grandma -> S12_dad R (777, 846) lead
+EYELINE S12 S12_dad -> S12_grandma L (777, 893) 
+EYELINE S15 S15_girl -> S15_kid R (899, 1009) 
+EYELINE S15 S15_kid -> S15_girl L (899, 965) lead
+EYELINE S15 S15_teen -> S15_kid R (899, 1009) 
+EYELINE S16 single/none on screen, lens kept ['S16_bookseller']
+EYELINE S17 S17_c2 -> S17_boy R (1073, 1163) 
+EYELINE S17 S17_boy -> S17_c2 L (1073, 1127) lead
+EYELINE S17 S17_girl -> S17_boy L (1073, 1163) 
+EYELINE S17 S17_fisherman -> S17_boy L (1073, 1163) 
+EYELINE S19 single/none on screen, lens kept ['S19_bookseller']
+EYELINE S20 S20_customs -> S20_sailor R (1267, 1310) lead
+EYELINE S20 S20_sailor -> S20_customs L (1267, 1340) 
+EYELINE S21 single/none on screen, lens kept ['S21_customs']
+EYELINE S23 S23_printer -> S23_apprentice R (1454, 1485) lead
+EYELINE S23 S23_apprentice -> S23_printer L (1454, 1507) 
+EYELINE S24 single/none on screen, lens kept ['S24_kid']
+EYELINE S25 single/none on screen, lens kept ['S25_teen']
+EYELINE S26 S26_girl -> S26_grandma L (1606, 1642) lead
+EYELINE S26 S26_kid -> S26_girl L (1606, 1666) 
+EYELINE S26 S26_grandma -> S26_girl R (1606, 1666) 
+EYELINE S27 single/none on screen, lens kept ['S27_fisherman']
+EYELINE applied 19 drawings, skipped (no variant) 158
+Info: Saved "rvk7l_day.blend"
+EYELINE_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+EYELINE S02 S02_bookseller -> S02_kid L (6, 75) lead
+EYELINE S02 S02_girl -> S02_bookseller R (6, 122) 
+EYELINE S02 S02_kid -> S02_bookseller R (6, 122) 
+EYELINE S03 S03_shopkeeper -> S03_bookseller L (128, 177) 
+EYELINE S03 S03_bookseller -> S03_shopkeeper R (128, 157) lead
+EYELINE S04 single/none on screen, lens kept ['S04_customs']
+EYELINE S06 S06_bookseller -> S06_fishwife R (310, 340) lead
+EYELINE S06 S06_fishwife -> S06_bookseller L (310, 360) 
+EYELINE S07 single/none on screen, lens kept ['S07_fisherman']
+EYELINE S08 single/none on screen, lens kept ['S08_bookseller']
+EYELINE S09 single/none on screen, lens kept ['S09_printer']
+EYELINE S10 single/none on screen, lens kept ['S10_printer']
+EYELINE S11 S11_postman -> S11_grandma R (696, 741) lead
+EYELINE S11 S11_grandma -> S11_postman L (696, 771) 
+EYELINE S11 S11_boy -> S11_postman L (696, 771) 
+EYELINE S12 S12_grandma -> S12_dad R (777, 846) lead
+EYELINE S12 S12_dad -> S12_grandma L (777, 893) 
+EYELINE S15 S15_girl -> S15_kid R (899, 1009) 
+EYELINE S15 S15_kid -> S15_girl L (899, 965) lead
+EYELINE S15 S15_teen -> S15_kid R (899, 1009) 
+EYELINE S16 single/none on screen, lens kept ['S16_bookseller']
+EYELINE S17 S17_c2 -> S17_boy R (1073, 1163) 
+EYELINE S17 S17_boy -> S17_c2 L (1073, 1127) lead
+EYELINE S17 S17_girl -> S17_boy L (1073, 1163) 
+EYELINE S17 S17_fisherman -> S17_boy L (1073, 1163) 
+EYELINE S19 single/none on screen, lens kept ['S19_bookseller']
+EYELINE S20 S20_customs -> S20_sailor R (1267, 1310) lead
+EYELINE S20 S20_sailor -> S20_customs L (1267, 1340) 
+EYELINE S21 single/none on screen, lens kept ['S21_customs']
+EYELINE S23 S23_printer -> S23_apprentice R (1454, 1485) lead
+EYELINE S23 S23_apprentice -> S23_printer L (1454, 1507) 
+EYELINE S24 single/none on screen, lens kept ['S24_kid']
+EYELINE S25 single/none on screen, lens kept ['S25_teen']
+EYELINE S26 S26_girl -> S26_grandma L (1606, 1642) lead
+EYELINE S26 S26_kid -> S26_girl L (1606, 1666) 
+EYELINE S26 S26_grandma -> S26_girl R (1606, 1666) 
+EYELINE S27 single/none on screen, lens kept ['S27_fisherman']
+EYELINE applied 19 drawings, skipped (no variant) 158
+Info: Saved "rvk7l_interior.blend"
+EYELINE_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+EYELINE S02 S02_bookseller -> S02_kid L (6, 75) lead
+EYELINE S02 S02_girl -> S02_bookseller R (6, 122) 
+EYELINE S02 S02_kid -> S02_bookseller R (6, 122) 
+EYELINE S03 S03_shopkeeper -> S03_bookseller L (128, 177) 
+EYELINE S03 S03_bookseller -> S03_shopkeeper R (128, 157) lead
+EYELINE S04 single/none on screen, lens kept ['S04_customs']
+EYELINE S06 S06_bookseller -> S06_fishwife R (310, 340) lead
+EYELINE S06 S06_fishwife -> S06_bookseller L (310, 360) 
+EYELINE S07 single/none on screen, lens kept ['S07_fisherman']
+EYELINE S08 single/none on screen, lens kept ['S08_bookseller']
+EYELINE S09 single/none on screen, lens kept ['S09_printer']
+EYELINE S10 single/none on screen, lens kept ['S10_printer']
+EYELINE S11 S11_postman -> S11_grandma R (696, 741) lead
+EYELINE S11 S11_grandma -> S11_postman L (696, 771) 
+EYELINE S11 S11_boy -> S11_postman L (696, 771) 
+EYELINE S12 S12_grandma -> S12_dad R (777, 846) lead
+EYELINE S12 S12_dad -> S12_grandma L (777, 893) 
+EYELINE S12 S12_mum -> S12_grandma L (777, 893) 
+EYELINE S15 S15_girl -> S15_kid R (899, 1009) 
+EYELINE S15 S15_kid -> S15_girl L (899, 965) lead
+EYELINE S15 S15_teen -> S15_kid R (899, 1009) 
+EYELINE S16 single/none on screen, lens kept ['S16_bookseller']
+EYELINE S17 S17_c2 -> S17_boy R (1073, 1163) 
+EYELINE S17 S17_boy -> S17_c2 L (1073, 1127) lead
+EYELINE S17 S17_girl -> S17_boy L (1073, 1163) 
+EYELINE S17 S17_fisherman -> S17_boy L (1073, 1163) 
+EYELINE S19 single/none on screen, lens kept ['S19_bookseller']
+EYELINE S20 S20_customs -> S20_sailor R (1267, 1310) lead
+EYELINE S20 S20_sailor -> S20_customs L (1267, 1340) 
+EYELINE S21 single/none on screen, lens kept ['S21_customs']
+EYELINE S23 S23_printer -> S23_apprentice R (1454, 1485) lead
+EYELINE S23 S23_apprentice -> S23_printer L (1454, 1507) 
+EYELINE S24 single/none on screen, lens kept ['S24_kid']
+EYELINE S25 single/none on screen, lens kept ['S25_teen']
+EYELINE S26 S26_girl -> S26_grandma L (1606, 1642) lead
+EYELINE S26 S26_kid -> S26_girl L (1606, 1666) 
+EYELINE S26 S26_grandma -> S26_girl R (1606, 1666) 
+EYELINE S27 single/none on screen, lens kept ['S27_fisherman']
+EYELINE applied 19 drawings, skipped (no variant) 163
+Info: Saved "rvk7l_night.blend"
+EYELINE_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+WALKBOB S01_w0 frames 60 HW 0.405 gaits ['st']
+WALKBOB S01_w1 frames 58 HW 0.405 gaits ['nm']
+WALKBOB S01_w2 frames 55 HW 0.405 gaits ['nm']
+WALKBOB S01_w3 frames 52 HW 0.405 gaits ['st']
+WALKBOB S04_w0 frames 119 HW 0.405 gaits ['nm']
+WALKBOB S04_w1 frames 116 HW 0.405 gaits ['st']
+WALKBOB S08_w0 frames 42 HW 0.405 gaits ['st']
+WALKBOB S08_w1 frames 39 HW 0.405 gaits ['nm']
+WALKBOB S11_postman frames 74 HW 0.405 gaits ['br']
+WALKBOB S16_custA frames 22 HW 0.405 gaits ['nm']
+WALKBOB S25_w0 frames 49 HW 0.405 gaits ['st']
+WALKBOB S25_w1 frames 46 HW 0.405 gaits ['nm']
+WALKBOB S25_w2 frames 43 HW 0.405 gaits ['nm']
+WALKBOB S25_w3 frames 40 HW 0.405 gaits ['st']
+WALKBOB S25_w4 frames 37 HW 0.405 gaits ['br']
+WALKBOB S26_w0 frames 64 HW 0.405 gaits ['st']
+WALKBOB S26_w1 frames 62 HW 0.405 gaits ['nm']
+WALKBOB characters 17
+Info: Saved "rvk7l_day.blend"
+WALKBOB_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+WALKBOB S01_w0 frames 60 HW 0.405 gaits ['st']
+WALKBOB S01_w1 frames 58 HW 0.405 gaits ['nm']
+WALKBOB S01_w2 frames 55 HW 0.405 gaits ['nm']
+WALKBOB S01_w3 frames 52 HW 0.405 gaits ['st']
+WALKBOB S04_w0 frames 119 HW 0.405 gaits ['nm']
+WALKBOB S04_w1 frames 116 HW 0.405 gaits ['st']
+WALKBOB S08_w0 frames 42 HW 0.405 gaits ['st']
+WALKBOB S08_w1 frames 39 HW 0.405 gaits ['nm']
+WALKBOB S11_postman frames 74 HW 0.405 gaits ['br']
+WALKBOB S16_custA frames 22 HW 0.405 gaits ['nm']
+WALKBOB S25_w0 frames 49 HW 0.405 gaits ['st']
+WALKBOB S25_w1 frames 46 HW 0.405 gaits ['nm']
+WALKBOB S25_w2 frames 43 HW 0.405 gaits ['nm']
+WALKBOB S25_w3 frames 40 HW 0.405 gaits ['st']
+WALKBOB S25_w4 frames 37 HW 0.405 gaits ['br']
+WALKBOB S26_w0 frames 64 HW 0.405 gaits ['st']
+WALKBOB S26_w1 frames 62 HW 0.405 gaits ['nm']
+WALKBOB characters 17
+Info: Saved "rvk7l_interior.blend"
+WALKBOB_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+WALKBOB S01_w0 frames 60 HW 0.405 gaits ['st']
+WALKBOB S01_w1 frames 58 HW 0.405 gaits ['nm']
+WALKBOB S01_w2 frames 55 HW 0.405 gaits ['nm']
+WALKBOB S01_w3 frames 52 HW 0.405 gaits ['st']
+WALKBOB S04_w0 frames 119 HW 0.405 gaits ['nm']
+WALKBOB S04_w1 frames 116 HW 0.405 gaits ['st']
+WALKBOB S08_w0 frames 42 HW 0.405 gaits ['st']
+WALKBOB S08_w1 frames 39 HW 0.405 gaits ['nm']
+WALKBOB S11_postman frames 74 HW 0.405 gaits ['br']
+WALKBOB S16_custA frames 22 HW 0.405 gaits ['nm']
+WALKBOB S25_w0 frames 49 HW 0.405 gaits ['st']
+WALKBOB S25_w1 frames 46 HW 0.405 gaits ['nm']
+WALKBOB S25_w2 frames 43 HW 0.405 gaits ['nm']
+WALKBOB S25_w3 frames 40 HW 0.405 gaits ['st']
+WALKBOB S25_w4 frames 37 HW 0.405 gaits ['br']
+WALKBOB S26_w0 frames 64 HW 0.405 gaits ['st']
+WALKBOB S26_w1 frames 62 HW 0.405 gaits ['nm']
+WALKBOB characters 17
+Info: Saved "rvk7l_night.blend"
+WALKBOB_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+GESTSNAP S02_bookseller 1 f 77 rise 12 -> 5 hold + 7
+GESTSNAP S02_girl -1 f 84 rise 15 -> 5 hold + 10
+GESTSNAP S02_girl 1 f 84 rise 12 -> 5 hold + 7
+GESTSNAP S03_shopkeeper -1 f 154 rise 16 -> 5 hold + 11
+GESTSNAP S04_customs 1 f 279 rise 13 -> 5 hold + 8
+GESTSNAP S04_fishwife -1 f 273 rise 11 -> 5 hold + 6
+GESTSNAP S04_fishwife 1 f 192 rise 16 -> 5 hold + 11
+GESTSNAP S04_fishwife 1 f 268 rise 16 -> 5 hold + 11
+GESTSNAP S04_harbourman 1 f 177 rise 9 -> 5 hold + 4
+GESTSNAP S04_harbourman 1 f 193 rise 8 -> 5 hold + 3
+GESTSNAP S04_sailor -1 f 241 rise 6 -> 5 hold + 1
+GESTSNAP S04_sailor -1 f 250 rise 7 -> 5 hold + 2
+GESTSNAP S06_bookseller -1 f 346 rise 7 -> 5 hold + 2
+GESTSNAP S06_fishwife -1 f 331 rise 6 -> 5 hold + 1
+GESTSNAP S06_fishwife -1 f 340 rise 7 -> 5 hold + 2
+GESTSNAP S06_fishwife 1 f 315 rise 15 -> 5 hold + 10
+GESTSNAP S06_fishwife 1 f 331 rise 14 -> 5 hold + 9
+GESTSNAP S07_fisherman -1 f 409 rise 10 -> 5 hold + 5
+GESTSNAP S07_fisherman -1 f 434 rise 10 -> 5 hold + 5
+GESTSNAP S07_fisherman -1 f 463 rise 8 -> 5 hold + 3
+GESTSNAP S07_sailor -1 f 454 rise 11 -> 5 hold + 6
+GESTSNAP S07_teen -1 f 454 rise 15 -> 5 hold + 10
+GESTSNAP S07_teen -1 f 470 rise 11 -> 5 hold + 6
+GESTSNAP S07_teen -1 f 482 rise 8 -> 5 hold + 3
+GESTSNAP S07_teen 1 f 454 rise 12 -> 5 hold + 7
+GESTSNAP S07_teen 1 f 470 rise 11 -> 5 hold + 6
+GESTSNAP S07_teen 1 f 482 rise 10 -> 5 hold + 5
+GESTSNAP S08_bookseller -1 f 492 rise 11 -> 5 hold + 6
+GESTSNAP S08_bookseller 1 f 492 rise 11 -> 5 hold + 6
+GESTSNAP S11_boy -1 f 742 rise 7 -> 5 hold + 2
+GESTSNAP S11_boy 1 f 742 rise 11 -> 5 hold + 6
+GESTSNAP S11_grandma -1 f 753 rise 8 -> 5 hold + 3
+GESTSNAP S15_grandma -1 f 976 rise 12 -> 5 hold + 7
+GESTSNAP S15_grandma -1 f 992 rise 11 -> 5 hold + 6
+GESTSNAP S15_grandma -1 f 1004 rise 11 -> 5 hold + 6
+GESTSNAP S15_grandma 1 f 976 rise 12 -> 5 hold + 7
+GESTSNAP S15_grandma 1 f 989 rise 8 -> 5 hold + 3
+GESTSNAP S15_grandma 1 f 998 rise 11 -> 5 hold + 6
+GESTSNAP S15_teen 1 f 945 rise 11 -> 5 hold + 6
+GESTSNAP S16_bookseller -1 f 1009 rise 10 -> 5 hold + 5
+GESTSNAP S16_bookseller 1 f 1009 rise 12 -> 5 hold + 7
+GESTSNAP S16_bookseller 1 f 1031 rise 8 -> 5 hold + 3
+GESTSNAP S17_boy -1 f 1136 rise 9 -> 5 hold + 4
+GESTSNAP S17_boy -1 f 1162 rise 6 -> 5 hold + 1
+GESTSNAP S17_c0 -1 f 1084 rise 10 -> 5 hold + 5
+GESTSNAP S17_c0 1 f 1084 rise 13 -> 5 hold + 8
+GESTSNAP S17_c2 -1 f 1089 rise 12 -> 5 hold + 7
+GESTSNAP S17_fisherman 1 f 1124 rise 6 -> 5 hold + 1
+GESTSNAP S17_girl 1 f 1136 rise 10 -> 5 hold + 5
+GESTSNAP S17_girl 1 f 1162 rise 6 -> 5 hold + 1
+GESTSNAP S19_bookseller -1 f 1222 rise 16 -> 5 hold + 11
+GESTSNAP S19_bookseller 1 f 1169 rise 7 -> 5 hold + 2
+GESTSNAP S19_bookseller 1 f 1193 rise 13 -> 5 hold + 8
+GESTSNAP S20_sailor -1 f 1317 rise 7 -> 5 hold + 2
+GESTSNAP S21_customs 1 f 1340 rise 10 -> 5 hold + 5
+GESTSNAP S23_apprentice 1 f 1463 rise 7 -> 5 hold + 2
+GESTSNAP S23_apprentice 1 f 1477 rise 8 -> 5 hold + 3
+GESTSNAP S23_apprentice 1 f 1486 rise 14 -> 5 hold + 9
+GESTSNAP S23_printer -1 f 1464 rise 6 -> 5 hold + 1
+GESTSNAP S24_kid -1 f 1537 rise 7 -> 5 hold + 2
+GESTSNAP S24_kid 1 f 1537 rise 7 -> 5 hold + 2
+GESTSNAP S26_guestW 1 f 1602 rise 13 -> 5 hold + 8
+GESTSNAP S26_kid -1 f 1640 rise 6 -> 5 hold + 1
+GESTSNAP S26_kid 1 f 1640 rise 14 -> 5 hold + 9
+GESTSNAP S27_fisherman 1 f 1678 rise 7 -> 5 hold + 2
+GESTSNAP gestures 65
+Info: Saved "rvk7l_day.blend"
+GESTSNAP_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+GESTHOLD 3 [('S06_bookseller', '-1', 'hold', 347, 355), ('S07_fisherman', '-1', 'hold', 392, 410), ('S07_fisherman', '1', 'hold', 392, 394)]
+Info: Saved "rvk7l_day.blend"
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+WALKARMS S04_w0_h3-1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_h31 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b31 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_h3-1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_h31 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b31 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_h3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_h31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 251-310 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_h31 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b31 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_h31 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b31 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_h31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 250-310 gesture peaks []
+WALKARMS S08_w0_h3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_h31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b1 walk 496-540 gesture peaks []
+WALKARMS S08_w1_h3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_h31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b1 walk 499-540 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 691-742 gesture peaks [707, 720, 739]
+WALKARMS S11_postman_b3-1 walk 691-742 gesture peaks [705, 719, 737]
+WALKARMS S11_postman_b3b-1 walk 691-742 gesture peaks [704, 720, 739]
+WALKARMS S11_postman_h31 walk 691-742 gesture peaks []
+WALKARMS S11_postman_b31 walk 691-742 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 691-742 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 739-756 gesture peaks [743, 752]
+WALKARMS S11_postman_b3-1 walk 739-756 gesture peaks [739, 751]
+WALKARMS S11_postman_b3b-1 walk 739-756 gesture peaks [743, 752]
+WALKARMS S11_postman_h31 walk 739-756 gesture peaks []
+WALKARMS S11_postman_b31 walk 739-756 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 739-756 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_h31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 755-777 gesture peaks []
+WALKARMS S16_custA_h3-1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b3-1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b3b-1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_h31 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b31 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b3b1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_h3-1 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b3-1 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b3b-1 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_h31 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b31 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b3b1 walk 1019-1040 gesture peaks []
+WALKARMS S25_w0_h3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_h31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w1_h3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_h31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w2_h3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_h31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w3_h3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_h31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w4_h3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_h31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b1 walk 1567-1606 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_h31 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b31 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_h31 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b31 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_h31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w1_h3-1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b3-1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b3b-1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_h31 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b31 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b3b1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_h3-1 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b3-1 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b3b-1 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_h31 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b31 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b3b1 walk 1621-1672 gesture peaks []
+Info: Saved "rvk7l_day.blend"
+WALKARMS_OK D:\AI\MVP-render\rvk7\rvk7l_day.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_day.blend"
+
+Blender quit
+WALKARMS S04_w0_h3-1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_h31 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b31 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_h3-1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_h31 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b31 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_h3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_h31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 251-310 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_h31 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b31 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_h31 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b31 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_h31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 250-310 gesture peaks []
+WALKARMS S08_w0_h3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_h31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b1 walk 496-540 gesture peaks []
+WALKARMS S08_w1_h3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_h31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b1 walk 499-540 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 691-742 gesture peaks [707, 720, 739]
+WALKARMS S11_postman_b3-1 walk 691-742 gesture peaks [705, 719, 737]
+WALKARMS S11_postman_b3b-1 walk 691-742 gesture peaks [704, 720, 739]
+WALKARMS S11_postman_h31 walk 691-742 gesture peaks []
+WALKARMS S11_postman_b31 walk 691-742 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 691-742 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 739-756 gesture peaks [743, 752]
+WALKARMS S11_postman_b3-1 walk 739-756 gesture peaks [739, 751]
+WALKARMS S11_postman_b3b-1 walk 739-756 gesture peaks [743, 752]
+WALKARMS S11_postman_h31 walk 739-756 gesture peaks []
+WALKARMS S11_postman_b31 walk 739-756 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 739-756 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_h31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 755-777 gesture peaks []
+WALKARMS S16_custA_h3-1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b3-1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b3b-1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_h31 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b31 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b3b1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_h3-1 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b3-1 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b3b-1 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_h31 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b31 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b3b1 walk 1019-1040 gesture peaks []
+WALKARMS S25_w0_h3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_h31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w1_h3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_h31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w2_h3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_h31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w3_h3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_h31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w4_h3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_h31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b1 walk 1567-1606 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_h31 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b31 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_h31 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b31 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_h31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w1_h3-1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b3-1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b3b-1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_h31 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b31 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b3b1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_h3-1 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b3-1 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b3b-1 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_h31 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b31 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b3b1 walk 1621-1672 gesture peaks []
+Info: Saved "rvk7l_interior.blend"
+WALKARMS_OK D:\AI\MVP-render\rvk7\rvk7l_interior.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_interior.blend"
+
+Blender quit
+WALKARMS S04_w0_h3-1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_h31 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b31 walk 183-204 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 183-204 gesture peaks []
+WALKARMS S04_w0_h3-1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_h31 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b31 walk 201-252 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 201-252 gesture peaks []
+WALKARMS S04_w0_h3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b-1 walk 251-310 gesture peaks []
+WALKARMS S04_w0_h31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b31 walk 251-310 gesture peaks []
+WALKARMS S04_w0_b3b1 walk 251-310 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_h31 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b31 walk 186-205 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 186-205 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_h31 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b31 walk 202-251 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 202-251 gesture peaks []
+WALKARMS S04_w1_h3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b-1 walk 250-310 gesture peaks []
+WALKARMS S04_w1_h31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b31 walk 250-310 gesture peaks []
+WALKARMS S04_w1_b3b1 walk 250-310 gesture peaks []
+WALKARMS S08_w0_h3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b-1 walk 496-540 gesture peaks []
+WALKARMS S08_w0_h31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b31 walk 496-540 gesture peaks []
+WALKARMS S08_w0_b3b1 walk 496-540 gesture peaks []
+WALKARMS S08_w1_h3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b-1 walk 499-540 gesture peaks []
+WALKARMS S08_w1_h31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b31 walk 499-540 gesture peaks []
+WALKARMS S08_w1_b3b1 walk 499-540 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 691-742 gesture peaks [707, 720, 739]
+WALKARMS S11_postman_b3-1 walk 691-742 gesture peaks [705, 719, 737]
+WALKARMS S11_postman_b3b-1 walk 691-742 gesture peaks [704, 720, 739]
+WALKARMS S11_postman_h31 walk 691-742 gesture peaks []
+WALKARMS S11_postman_b31 walk 691-742 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 691-742 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 739-756 gesture peaks [743, 752]
+WALKARMS S11_postman_b3-1 walk 739-756 gesture peaks [739, 751]
+WALKARMS S11_postman_b3b-1 walk 739-756 gesture peaks [743, 752]
+WALKARMS S11_postman_h31 walk 739-756 gesture peaks []
+WALKARMS S11_postman_b31 walk 739-756 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 739-756 gesture peaks []
+WALKARMS S11_postman_h3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b-1 walk 755-777 gesture peaks []
+WALKARMS S11_postman_h31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b31 walk 755-777 gesture peaks []
+WALKARMS S11_postman_b3b1 walk 755-777 gesture peaks []
+WALKARMS S16_custA_h3-1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b3-1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b3b-1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_h31 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b31 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_b3b1 walk 1011-1022 gesture peaks []
+WALKARMS S16_custA_h3-1 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b3-1 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b3b-1 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_h31 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b31 walk 1019-1040 gesture peaks []
+WALKARMS S16_custA_b3b1 walk 1019-1040 gesture peaks []
+WALKARMS S25_w0_h3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b-1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_h31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b31 walk 1555-1606 gesture peaks []
+WALKARMS S25_w0_b3b1 walk 1555-1606 gesture peaks []
+WALKARMS S25_w1_h3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b-1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_h31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b31 walk 1558-1606 gesture peaks []
+WALKARMS S25_w1_b3b1 walk 1558-1606 gesture peaks []
+WALKARMS S25_w2_h3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b-1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_h31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b31 walk 1561-1606 gesture peaks []
+WALKARMS S25_w2_b3b1 walk 1561-1606 gesture peaks []
+WALKARMS S25_w3_h3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b-1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_h31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b31 walk 1564-1606 gesture peaks []
+WALKARMS S25_w3_b3b1 walk 1564-1606 gesture peaks []
+WALKARMS S25_w4_h3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b-1 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_h31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b31 walk 1567-1606 gesture peaks []
+WALKARMS S25_w4_b3b1 walk 1567-1606 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_h31 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b31 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1600-1619 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_h31 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b31 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1616-1665 gesture peaks []
+WALKARMS S26_w0_h3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b-1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_h31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b31 walk 1664-1672 gesture peaks []
+WALKARMS S26_w0_b3b1 walk 1664-1672 gesture peaks []
+WALKARMS S26_w1_h3-1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b3-1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b3b-1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_h31 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b31 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_b3b1 walk 1603-1624 gesture peaks []
+WALKARMS S26_w1_h3-1 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b3-1 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b3b-1 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_h31 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b31 walk 1621-1672 gesture peaks []
+WALKARMS S26_w1_b3b1 walk 1621-1672 gesture peaks []
+Info: Saved "rvk7l_night.blend"
+WALKARMS_OK D:\AI\MVP-render\rvk7\rvk7l_night.blend
+Blender 4.2.23 LTS (hash d0cbe84903e8 built 2026-07-21 01:34:46)
+Read blend: "D:\AI\MVP-render\rvk7\rvk7l_night.blend"
+
+Blender quit
+Thu 12/10/2026 23:23:42.24 STOPPED for the night (owner), v8 not built

@@ -196,7 +196,14 @@ if os.environ.get('SEATLEGS', '1') != '0':
         for s in (-1, 1):
             hip = Vector((ctr.x, ctr.y, hz + HIPUP)) + side * (s * HIPX) + fwd * 0.004
             knee = hip + lf * (E('SETBACK', .16) + E('OVER', .05)) + ls * (s * E('KNEEX', .045)); knee.z = hz + LEGR + .01 - E('KNEEDROP', .035)   # thighs LIE on the cushion to a knee just past the front edge, then the shin drops (real sitting geometry)
-            foot = knee + lf * 0.03 - ls * (s * E('FEETIN', 0.0)); foot.z = FLOOR + LEGR   # shins hang straight down (no tripod)
+            # v3b (faces thread read, Rick #02): legs are NOT mirror twins: per character one shin angles in/out by +-6-10 deg and one
+            # foot sits a little ahead (stable hash of the name, ASYM=0 off)
+            import zlib
+            hs = zlib.crc32(ch.encode()); rnd = lambda k: ((hs >> (k * 7)) % 1000) / 999.0
+            shin = max(knee.z - FLOOR, .05); lead = 1 if (hs & 1) else -1
+            ang = (6 + 4 * rnd(1 + (s > 0))) * (1 if rnd(3 + (s > 0)) > .45 else -1) if os.environ.get('ASYM', '1') != '0' else 0.0
+            foot = knee + lf * (0.03 + (E('LEADF', .05) if s == lead and os.environ.get('ASYM', '1') != '0' else 0.0)) \
+                   - ls * (s * E('FEETIN', 0.0)) + ls * (s * math.tan(math.radians(ang)) * shin); foot.z = FLOOR + LEGR   # shins hang down, each its own angle
             toe = foot + lf * FOOT + ls * (s * 0.01)
             cu = bpy.data.curves.new(f'{ch}_seatleg{s}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = LEGR; cu.bevel_resolution = 4; cu.use_fill_caps = True
             # noodle leg (guide l.1426: curved limbs, no fixed knee): bezier, AUTO handles at hip/knee, VECTOR at the heel/toe
@@ -205,9 +212,25 @@ if os.environ.get('SEATLEGS', '1') != '0':
                 bp.co = v
                 bp.handle_left_type = bp.handle_right_type = ('AUTO' if (i < 2 and os.environ.get('NOODLE', '1') != '0') else 'VECTOR')
             cu.resolution_u = 8
+            # v3b: Rick's small forward FOOT OVAL on the floor (faces thread: ~0.22 HW long, not a stick tip); FOOTOVAL=0 off
+            fm = None
+            if os.environ.get('FOOTOVAL', '1') != '0':
+                import bmesh
+                from mathutils import Matrix as _M
+                bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=8, radius=1.0)
+                FL = E('FOOTL', .085); M_ = _M.Translation(foot + lf * (FL * .35) + Vector((0, 0, E('FOOTH', .016) - LEGR))) @ \
+                     _M((lf.to_4d(), ls.to_4d(), Vector((0, 0, 1, 0)), Vector((0, 0, 0, 1)))).transposed() @ _M.Diagonal((FL / 2, E('FOOTW', .022), E('FOOTH', .016), 1))
+                bmesh.ops.transform(bm, matrix=M_, verts=bm.verts); fm = bpy.data.meshes.new(f'{ch}_seatfoot{s}'); bm.to_mesh(fm); bm.free()
             for tw in ('', '_SHW'):
                 par = O.get(ch + '_bodysit' + tw)
                 if not par: continue
+                if fm:
+                    fo = bpy.data.objects.new(f'{ch}_seatfoot{s}{tw}', fm); fo.data.materials.append(mat) if not fm.materials else None
+                    for c in par.users_collection: c.objects.link(fo)
+                    fo.parent = par; fo.matrix_parent_inverse = b.matrix_world.inverted()
+                    for a_ in ('visible_camera', 'visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'):
+                        setattr(fo, a_, getattr(par, a_))
+                    fo.animation_data_create(); fo.animation_data.action = par.animation_data.action
                 ob = bpy.data.objects.new(f'{ch}_seatleg{s}{tw}', cu); ob.data.materials.append(mat)
                 for c in par.users_collection: c.objects.link(ob)
                 # the _SHW twin is a shadow-only copy placed elsewhere: the leg rides it with the MAIN card's inverse (same offset as

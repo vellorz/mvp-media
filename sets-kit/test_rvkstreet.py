@@ -389,4 +389,5 @@ if E("MOOND", "0") == "1":
     gw.hide_render = E("MOONCARD", "1") == "0"
 R.haze(start=60, depth=900, amount=float(E("HAZE", "0.3")), color=f3("HAZEC", ".10,.16,.35"))
 R.grade_rick(sc, look=E("LOOK", "AgX - Medium High Contrast"), sat=float(E("SAT", "1.15")), exposure=float(E("EXPO", "0.0")))
+if E("SAVEBLEND", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVEBLEND", ""))   # S180 probe hook
 sc.render.filepath = out; bpy.ops.render.render(write_still=True); print("DONE", out)

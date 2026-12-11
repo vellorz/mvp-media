@@ -19,7 +19,7 @@ BACK = E('BACK', 0)
 #   KNEES-UP: torso leans back ~25 deg (BACK=25, in-plane lean, + = screen right), one arm props straight down behind on the ground (pass that
 #   hand as x,z with z ~0.02), legs leave from inside the round bottom, thigh rising to a knee KNEEZ above the floor, shin down to a FLAT foot.
 #   KNEES=1 -> knees-up legs; KNEES=0 (default) -> #10 legs straight out, toes up.
-#   RECIPE #24 (~70 %, sheet handoff/2026-12-09_motion/groundsit_kneesup_vs_rick24.jpg): KNEES=1 BACK=-25 LEGSIDE=1 LEGLEN=.45 KNEEZ=.20 (v3: low hip holes KHOLE .06, THIGH 18, rounded knee)
+#   RECIPE #24 (~80 % per body thread Dec 11, sheet handoff/2026-12-09_motion/groundsit_kneesup_vs_rick24.jpg): KNEES=1 BACK=-25 LEGSIDE=1 LEGLEN=.45 KNEEZ=.20 (v3: low hip holes KHOLE .06, THIGH 18, rounded knee)
 #     groundsit.py -- "-0.24,0.02;0.20,0.23" "0.15,-1.5,0.55,0.35,35" OUT   (side -1 hand = prop arm, straight, mitten on the ground; side 1 rests by the knee)
 #     v2 (body thread review): the bean torso mesh (<ch>_body) hangs off the ROOT, so BACK reparents it under _lean (head stays on the neck).
 O = bpy.data.objects; sc = bpy.context.scene; F = 740; ch = 'S11_grandma'

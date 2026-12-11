@@ -227,11 +227,13 @@ if os.environ.get('SEATLEGS', '1') != '0':
                 if fm:
                     fo = bpy.data.objects.new(f'{ch}_seatfoot{s}{tw}', fm); fo.data.materials.append(mat) if not fm.materials else None
                     for c in par.users_collection: c.objects.link(fo)
+                    fo.cycles.use_motion_blur = False
                     fo.parent = par; fo.matrix_parent_inverse = b.matrix_world.inverted()
                     for a_ in ('visible_camera', 'visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'):
                         setattr(fo, a_, getattr(par, a_))
                     fo.animation_data_create(); fo.animation_data.action = par.animation_data.action
                 ob = bpy.data.objects.new(f'{ch}_seatleg{s}{tw}', cu); ob.data.materials.append(mat)
+                ob.cycles.use_motion_blur = False   # Reykjavik TUBENOMB: moving ink tubes smeared pale under motion blur
                 for c in par.users_collection: c.objects.link(ob)
                 # the _SHW twin is a shadow-only copy placed elsewhere: the leg rides it with the MAIN card's inverse (same offset as
                 # the twin) and copies its ray visibility (camera off) - otherwise it draws a 3rd camera-visible leg line

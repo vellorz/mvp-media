@@ -8,7 +8,7 @@
 #   - <CH>_lean rot y keyed to the pose lean, root z dropped by the card's DROP_M, both CONSTANT from FA (pre-posed) and back at FB+1.
 #   - hands (h3, both sides) keyed in front of the belly toward the lean; bezier mids b3/b3b on the shoulder->hand line.
 #   - the head is NOT touched (faces thread owns _hp).
-# STATUS Dec 11: hunch reads right (~65 %, still S11 grandma). crouch at lean 55 reads as a torso tipped over a stub of legs (~50 %):
+# STATUS Dec 11: hunch ~65 %; crouch default lean 35 + faces headpass posetilt (ygfz4h 47b08d8b, head -0.5 x lean) ~60 % (lean 55 was ~50 %):
 #   use it only on a close framing at a cut (AX.3) and check a still; prone/groundsit recipes are better for Rick #10/#13.
 # Lean sign: hunch card lean = rig lean; crouch card is mirrored (card -LEAN for rig +LEAN) (AX.3/AX.5). LEAN + = screen right.
 #   blender -b X.blend -P posepass.py -- OUT.blend     env POSES="S11_grandma:hunch:740-760:20", POSEPASS=0 off
@@ -16,7 +16,7 @@ import bpy, sys, os, math, subprocess, tempfile, re
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 HERE = os.path.dirname(os.path.abspath(__file__)); TMP = tempfile.mkdtemp(prefix='posepass_')
-DEF = {'hunch': 20.0, 'crouch': 55.0}
+DEF = {'hunch': 20.0, 'crouch': 35.0}   # crouch 55 tipped the torso flat over stub legs (~50 %); 35 + headpass posetilt ~60 % (Dec 11)
 HANDS = {'hunch': ((0.12, 0.58), (0.26, 0.62)), 'crouch': ((0.18, 0.42), (0.30, 0.46))}   # (forward x along the lean, z above floor) m
 
 def key(o, path, idx, f, v, interp='CONSTANT'):

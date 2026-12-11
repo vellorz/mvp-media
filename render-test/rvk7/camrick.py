@@ -241,12 +241,12 @@ if os.environ.get('CAMRICK', '1') != '0':
                 return NC, NT
             tries = [('tiltfollow', 1.0, 0, False, 1.0), ('tiltfollow/2', 1.0, 0, False, 0.5)] + tries
         if role[0] == 'crash':
-            def buildcrash(K, L=13):
-                NC, NT = build(1.0, 0, False, 1.0)
+            def buildcrash(K, L=13, lat=1.0):
+                NC, NT = build(lat, 0, False, 1.0)
                 for f in range(min(L, n)):
                     w = ease(f / L, 'snap'); s0 = NT[f] + (NC[f] - NT[f]) * K; NC[f] = s0.lerp(NC[f], w)
                 return NC, NT
-            tries = [('crash2.0', 1.0, 0, False, 2.0), ('crash1.6', 1.0, 0, False, 1.6), ('crash1.35', 1.0, 0, False, 1.35)] + tries
+            tries = [('crash2.0+lat', LAT, 0, False, 2.0), ('crash1.6+lat', LAT, 0, False, 1.6), ('crash2.0', 1.0, 0, False, 2.0), ('crash1.6', 1.0, 0, False, 1.6), ('crash1.35', 1.0, 0, False, 1.35)] + tries
         if role[0] == 'punch':
             def buildpunch(K, lat, tilt):
                 NC, NT = build(lat, tilt, False, 1.0)
@@ -265,7 +265,7 @@ if os.environ.get('CAMRICK', '1') != '0':
         for name, lat, tilt, pull, ch in tries:
             if pull and not pullable and not name.startswith('ray'): continue
             if name.startswith('punch'): NC, NT = buildpunch(ch, lat, tilt)
-            elif name.startswith('crash'): NC, NT = buildcrash(ch)
+            elif name.startswith('crash'): NC, NT = buildcrash(ch, 13, lat)
             elif name.startswith('tiltfollow'): NC, NT = buildtf(1.0 if ch == 1.0 else 0.5)
             elif name.startswith('ray'): NC, NT = buildray(name[4:8].strip('/'), ch)
             else: NC, NT = build(lat, tilt, pull, ch)

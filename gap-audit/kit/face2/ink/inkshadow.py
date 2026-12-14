@@ -10,11 +10,13 @@ import bpy, os
 
 def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, base=None, index=(7, 10), protect=9, ink=(0.019, 0.0074, 0.012, 1.0)):
     pc = sc.render.resolution_percentage / 100.0; px = float(os.environ.get('INKSH_PX', px)) * pc
-    BASE = float(os.environ.get('INKSH_BASE', base if base is not None else px * 0.7)) * pc   # default .7 x PX ~ .02 HW
+    BASE = float(os.environ['INKSH_BASE']) * pc if 'INKSH_BASE' in os.environ else (base * pc if base is not None else px * 0.7)   # default .7 x PX ~ .02 HW (Dec 14: px already carries pc; was scaled twice)
+    er = max(1, int(round(er * pc))); PROT = max(1, int(round(float(os.environ.get('INKSH_PROTECT', 3)) * pc)))   # Codex T093: erode/protect scale with resolution too
     SOFT = soft * pc; FL = -1 if os.environ.get('INKSH_FLIP') == '1' else 1   # FLIP: if the thick edge lands on the KEY side, set INKSH_FLIP=1
     sign *= FL; keys = {f: v * FL for f, v in keys.items()} if keys else None
     sc.use_nodes = True; nt = sc.node_tree; N = nt.nodes; L = nt.links
     rl = next((n for n in N if n.bl_idname == 'CompositorNodeRLayers'), None) or N.new('CompositorNodeRLayers')
+    vl = sc.view_layers.get(rl.layer) or sc.view_layers[0]; vl.use_pass_object_index = True   # Codex T093: enable on the layer this node reads, before reading the socket
     comp = next((n for n in N if n.bl_idname == 'CompositorNodeComposite'), None)
     if comp is None: comp = N.new('CompositorNodeComposite'); L.new(rl.outputs['Image'], comp.inputs['Image'])
     fin = comp.inputs['Image'].links[0].from_socket if comp.inputs['Image'].links else rl.outputs['Image']
@@ -34,8 +36,8 @@ def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, base=None, index=(7, 10)
     if keys:
         for f, s in sorted(keys.items()):
             tr.inputs['X'].default_value = s * px; tr.inputs['X'].keyframe_insert('default_value', frame=f)
-        for fc in (nt.animation_data.action.fcurves if nt.animation_data and nt.animation_data.action else []):
-            for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
+        fc = nt.animation_data.action.fcurves.find(tr.inputs['X'].path_from_id('default_value'))   # Codex T093: only this curve (was every compositor fcurve)
+        for k in (fc.keyframe_points if fc else []): k.interpolation = 'CONSTANT'
     else: tr.inputs['X'].default_value = sign * px
     ero = N.new('CompositorNodeDilateErode'); ero.mode = 'DISTANCE'; ero.distance = -int(er); L.new(hd.outputs[0], ero.inputs[0])
     sub = N.new('CompositorNodeMath'); sub.operation = 'SUBTRACT'; sub.use_clamp = True; L.new(tr.outputs[0], sub.inputs[0]); L.new(ero.outputs[0], sub.inputs[1])
@@ -55,12 +57,11 @@ def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, base=None, index=(7, 10)
         bm = N.new('CompositorNodeMath'); bm.operation = 'MAXIMUM'; L.new(ring, bm.inputs[0]); L.new(bs.outputs[0], bm.inputs[1]); ring = bm.outputs[0]
     if protect is not None:
         p = N.new('CompositorNodeIDMask'); p.index = protect; p.use_antialiasing = False; L.new(ix, p.inputs[0])
-        pd = N.new('CompositorNodeDilateErode'); pd.mode = 'STEP'; pd.distance = int(os.environ.get('INKSH_PROTECT', 3)); L.new(p.outputs[0], pd.inputs[0])
+        pd = N.new('CompositorNodeDilateErode'); pd.mode = 'STEP'; pd.distance = PROT; L.new(p.outputs[0], pd.inputs[0])
         inv = N.new('CompositorNodeMath'); inv.operation = 'SUBTRACT'; inv.use_clamp = True; inv.inputs[0].default_value = 1.0; L.new(pd.outputs[0], inv.inputs[1])
         mu = N.new('CompositorNodeMath'); mu.operation = 'MULTIPLY'; mu.use_clamp = True; L.new(ring, mu.inputs[0]); L.new(inv.outputs[0], mu.inputs[1]); ring = mu.outputs[0]
     bl = N.new('CompositorNodeBlur'); bl.filter_type = 'GAUSS'; bl.size_x = bl.size_y = max(1, int(round(SOFT))); L.new(ring, bl.inputs['Image'])
     mix = N.new('CompositorNodeMixRGB'); mix.name = 'inksh_mix'; mix.blend_type = 'MIX'; mix.inputs[2].default_value = ink
     L.new(bl.outputs[0], mix.inputs[0]); L.new(fin, mix.inputs[1]); L.new(mix.outputs[0], comp.inputs['Image'])
-    sc.view_layers[0].use_pass_object_index = True
     print('INKSHADOW_OK px', round(px, 1), 'sign', sign if not keys else 'keyed', 'erode', er)
     return mix

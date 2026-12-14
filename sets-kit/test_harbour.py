@@ -155,7 +155,7 @@ if E("MOREBOATS", "0") == "1" and E("BOAT2", "0") == "1":
     for i_, (bx, by, c_, rzb, ln_) in enumerate(((QX + 6.4, 50, (.05, .22, .40), 3, 12), (QX + 6.0, 40, (.62, .45, .04), -2, 10), (QX + 13.5, 20, (.08, .30, .12), 8, 11))):
         BLD.fishing_boat((bx, by, -0.9), hull_rgb=c_, rz=rzb, name=f"fbm{i_}", length=ln_, seed=i_)
 if E("CHAR", "1") == "1":
-    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), (float(E("CHX", "-1.5")), float(E("CHY", "3.0")), 0.15), height=1.3, yaw=0.0, name="ca")
+    S.char_card(E("CHARPNG", "") or os.path.join(os.path.dirname(__file__), "char_a.png"), (float(E("CHX", "-1.5")), float(E("CHY", "3.0")), 0.15), height=1.3, yaw=0.0, name="ca")
 if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow, Poly Haven harbour props by DRESSING R1-R8, near edge-cut stack
     import phfetch as P, acgfetch as A
     os.environ.setdefault("PH_CACHE", "/home/user/kit/cache")

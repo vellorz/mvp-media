@@ -213,7 +213,7 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
         bpy.context.object.data.materials.append(mote)
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.01, 0.015, 0.04, 1)
 if E("CHAR", "1") == "1":
-    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "-0.5,1.2,0"), height=1.3, yaw=0.0, name="ca")
+    S.char_card(E("CHARPNG", "") or os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "-0.5,1.2,0"), height=1.3, yaw=0.0, name="ca")
 if E("ROOM360", "0") == "1":   # S90 rule 657: the room must hold up from every station (Rick shoots a hub from 6-7 stations)
     FY = float(E("FY", "-2.4"))
     # walls on the open sides: right wall with a door to the back room, front wall with the street-side shop window + entrance

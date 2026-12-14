@@ -230,14 +230,14 @@ if E("COOLWIN", "0") == "1":   # S66: Rick #23 16.5 s warm/cool split: blue nigh
     bo = bpy.data.objects.new("coolfill", bd); bo.location = (-RWD / 2 + 0.6, BY - 3.0, 2.2); bo.rotation_euler = (0, math.radians(-90), 0); col.objects.link(bo)
     bo.visible_camera = False; bo.visible_glossy = False
 if E("CHAR2", "0") == "1":
-    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHAR2L", "-1.9,0.5,0.0"), height=1.5, yaw=math.radians(float(E("CHAR2YAW", "20"))))
+    S.char_card(E("CHARPNG", "") or os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHAR2L", "-1.9,0.5,0.0"), height=1.5, yaw=math.radians(float(E("CHAR2YAW", "20"))))
 if E("CAMFILL", "0") != "0":   # S66: Rick lights the cast from the camera side (warm soft key), set stays in pools
     kd = bpy.data.lights.new("camfill", "AREA"); kd.energy = float(E("CAMFILL")); kd.color = (1.0, 0.85, 0.7); kd.size = 1.5
     ko = bpy.data.objects.new("camfill", kd); ko.location = f3("CAMFILLL", "0.3,-1.2,2.0"); ko.rotation_euler = (math.radians(70), 0, 0); col.objects.link(ko)
     ko.visible_camera = False; ko.visible_glossy = False
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.01, 0.012, 0.02, 1)
 if E("CHAR", "1") == "1":
-    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "0.2,2.6,0.75"), height=1.5, yaw=0.0)
+    S.char_card(E("CHARPNG", "") or os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "0.2,2.6,0.75"), height=1.5, yaw=0.0)
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "18")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_start = 0.05
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "-0.3,0.9,1.75"); cam.rotation_euler = (math.radians(float(E("PITCH", "80"))), 0, math.radians(float(E("YAW", "-4"))))

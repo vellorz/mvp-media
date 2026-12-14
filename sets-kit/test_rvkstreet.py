@@ -173,7 +173,7 @@ crm.color_ramp.elements[1].position = 0.70; crm.color_ramp.elements[1].color = (
 mt.data.materials.append(mm)
 for p in mt.data.polygons: p.use_smooth = True
 if E("CHAR", "1") == "1":
-    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), (float(E("CHX", "0.6")), float(E("CHY", "3.0")), 0), height=1.3, yaw=0.0, name="ca")
+    S.char_card(E("CHARPNG", "") or os.path.join(os.path.dirname(__file__), "char_a.png"), (float(E("CHX", "0.6")), float(E("CHY", "3.0")), 0), height=1.3, yaw=0.0, name="ca")
 if E("STREETPROPS", "0") == "1":   # Rick frames streets full of near-lens stuff (T2 lesson): parked cars, shop signs, slush, bins
     import signs3d as G
     rp = random.Random(77)

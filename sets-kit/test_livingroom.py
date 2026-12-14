@@ -267,7 +267,7 @@ if E("FLOORFILL", "0") != "0":   # S143 Rick interiors keep the floor/rug lit (l
     k3 = bpy.data.objects.new("floorfill", kd); k3.location = f3("FLOORFL", "0.2,-0.9,2.6"); col.objects.link(k3); k3.visible_camera = False; k3.visible_glossy = False
 DP.run([("door", "white_planks_clean", (.55, .52, .45), 0.8)])
 if E("CHAR", "1") == "1":
-    S.char_card(os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "0.2,-0.7,0"), height=1.3, yaw=math.radians(float(E("CHARYAW", "0"))), name="ca")
+    S.char_card(E("CHARPNG", "") or os.path.join(os.path.dirname(__file__), "char_a.png"), f3("CHARL", "0.2,-0.7,0"), height=1.3, yaw=math.radians(float(E("CHARYAW", "0"))), name="ca")
 cd = bpy.data.cameras.new("cam"); cd.lens = float(E("LENS", "20")); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 36; cd.clip_start = 0.05
 cam = bpy.data.objects.new("cam", cd); col.objects.link(cam); sc.camera = cam
 cam.location = f3("CAMLOC", "1.6,-2.6,1.45"); cam.rotation_euler = (math.radians(float(E("PITCH", "78"))), 0, math.radians(float(E("YAW", "14"))))

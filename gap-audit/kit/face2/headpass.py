@@ -106,7 +106,7 @@ def run():
     # headcap: keyed CYCLIC head bobs (jog/run bob on hp z, >= 6 alternating extrema in a shot) scaled down to CAP head widths
     # peak-to-peak (detrended), so no character bobs far more than the rest (owner v4: "only the postman bobs ... extreme").
     # One-off gestures (nod, startle) are left alone and only reported.
-    CAP = E('HP_CAP', .05); GCAP = E('HP_GCAP', .10); HWm = E('HW', .35)
+    CAP = E('HP_CAP', .08); GCAP = E('HP_GCAP', .10); HWm = E('HW', .35)   # CAP Dec 14: Rick walk bob .04-.37 HW p-p (Codex T092, 9 walkers); .05 clipped walkbob brisk .07
     for S, (fa, fb) in sorted(_shots(sc).items()):
         for inst in _chars(S):
             hp = O[inst + '_hp']; ad = hp.animation_data

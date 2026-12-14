@@ -92,7 +92,10 @@ if _os.environ.get('TUBENOMB', '1') != '0':
 # INKSHADOW (v9, faces thread ygfz4h inkshadow v4 + protect 3): Rick's one line = thin lit side + heavy shadow side. Needs env
 # INKSHDIR (dir holding inkshadow.py). Sign per shot = -inkside (Dec 11/14 S12 A/B: -inkside puts the band on the screen side away
 # from the key). Idempotent (skips if inksh_mix exists). INKSH_PX overrides px (default 10 at 1440 w).
-if _os.environ.get('INKSHDIR') and _os.environ.get('INKSHADOW', '1') != '0':
+# sidecar inkshadow_off.txt next to the blend = INKSHADOW=0 (Antigravity T096: Rick's outline is uniform lit vs shadow, median ratio 1.00 in 6/9 frames)
+_ishoff = _os.path.exists(_os.path.join(_os.path.dirname(bpy.data.filepath), 'inkshadow_off.txt'))
+if _ishoff: print('INKSHADOW_OFF sidecar', flush=True)
+if _os.environ.get('INKSHDIR') and _os.environ.get('INKSHADOW', '1') != '0' and not _ishoff:
     import sys as _sys; _sys.path.insert(0, _os.environ['INKSHDIR']); import inkshadow as _ish
     for _sc in bpy.data.scenes:
         if not _sc.node_tree or _sc.node_tree.nodes.get('inksh_mix'): continue

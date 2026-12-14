@@ -198,6 +198,8 @@ def main():
         crs = chars(shot)
         if not crs: print("STORYPROP_SKIP", shot, "no_characters_here"); continue
         letter = set_letter(cam); kind, word = KIND.get(letter, DEFAULT)
+        if letter not in KIND:   # unknown set: vary the word per shot so one video does not repeat VÖRUR (all short, Í/Ö safe)
+            word = ("VÖRUR", "KAFFI", "EPLI", "KOL", "SALT", "TE", "SÍLD")[sum(map(ord, shot)) % 7]
         kind = E("SPKIND_" + shot, kind); word = E("SPTEXT_" + shot, word)
         cands = []
         for fq in (mid, f0 + (f1 - f0) // 4, f0 + 3 * (f1 - f0) // 4):

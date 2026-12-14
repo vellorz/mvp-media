@@ -68,7 +68,7 @@ if E("CEILTIN", "0") == "1":   # S124 blind reader: Rick #23 interiors have orna
 trim = DP.colour_pbr("white_planks_clean", (.62, .60, .54), tile=0.6)
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); f = bpy.context.object; f.scale = (RWD, RL, 1); bpy.ops.object.transform_apply(scale=True); f.data.materials.append(floor)
 box("ceiling", (0, 0, RH + 0.1), (RWD, RL, 0.2), ceil)
-WX, WW, WZ0, WZ1 = 0.6, 1.8, 0.85, 2.2   # window in the back wall (y=+3)
+WX, WW, WZ0, WZ1 = float(E("LRWINX", "0.6")), float(E("LRWINW", "1.8")), float(E("LRWINZ0", "0.85")), float(E("LRWINZ1", "2.2"))   # window in the back wall (y=+3)
 box("bw_l", ((-RWD / 2 + WX - WW / 2) / 2, RL / 2 + 0.1, RH / 2), (WX - WW / 2 + RWD / 2, 0.2, RH), wallm)
 box("bw_r", ((WX + WW / 2 + RWD / 2) / 2, RL / 2 + 0.1, RH / 2), (RWD / 2 - WX - WW / 2, 0.2, RH), wallm)
 box("bw_b", (WX, RL / 2 + 0.1, WZ0 / 2), (WW, 0.2, WZ0), wallm); box("bw_t", (WX, RL / 2 + 0.1, (WZ1 + RH) / 2), (WW, 0.2, RH - WZ1), wallm)
@@ -92,7 +92,7 @@ nz = No.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9; Lo.new(
 dots.color_ramp.elements[0].position = 0.70; dots.color_ramp.elements[1].position = 0.72; dots.color_ramp.elements[1].color = (1.0, 0.68, 0.32, 1)
 ad = No.new("ShaderNodeMixRGB"); ad.blend_type = "ADD"; ad.inputs["Fac"].default_value = 1.0; Lo.new(cr.outputs[0], ad.inputs[1]); Lo.new(dots.outputs[0], ad.inputs[2])
 em = No.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = float(E("OUTE", "0.9")); Lo.new(ad.outputs[0], em.inputs["Color"]); Lo.new(em.outputs[0], No["Material Output"].inputs[0])
-bpy.ops.mesh.primitive_plane_add(size=1, location=(WX, RL / 2 + 0.55, 1.5), rotation=(math.radians(90), 0, 0)); po = bpy.context.object; po.scale = (3.0, 2.6, 1); po.data.materials.append(out_m)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(WX, RL / 2 + 0.55, 1.5), rotation=(math.radians(90), 0, 0)); po = bpy.context.object; po.scale = (max(3.0, WW + 1.4), 2.8, 1); po.data.materials.append(out_m)
 # curtains: two soft folded panels (wave-displaced planes) in deep red
 cm = DP.colour_pbr(E("CURTTEX", "fabric_pattern_07"), f3("CURTC", ".22,.03,.03"), tile=0.5, keep_hue=0.0)
 for sx in (-1, 1):

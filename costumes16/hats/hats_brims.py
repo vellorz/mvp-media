@@ -56,15 +56,17 @@ def part(name, mesh_fn, mat, parent, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 
 # ---------------------------------------------------------------- bowler (Rick #03 14.3 s / #23 24.5 s)
 def bowler(name='bowler', D=0.40, felt=(20, 18, 22), band=(104, 102, 110)):
     """round glossy black dome ~0.92 D wide, 0.46 D tall over the band; brim 1.40 D curled up hard at the sides; grey band 0.07 D"""
-    cw = 0.50 * D; bw = 0.74 * D; h = 0.54 * D
+    # v4 (Dec 14, Rick #03 t16.6 measured in head widths): brim 1.11 HW (ours was 1.28), crown .83 HW, crown .31 HW tall,
+    # brim a thick (~.08 HW) gently curled band, not thin up-turned wings
+    cw = 0.50 * D; bw = 0.64 * D; h = 0.54 * D; t = 0.045 * D
     prof = [(0.0, h), (0.20 * D, h - 0.02 * D), (0.35 * D, h - 0.08 * D), (0.46 * D, h - 0.20 * D), (0.505 * D, h - 0.34 * D),
-            (cw, 0.075 * D), (cw, 0.0), (cw + 0.02 * D, -0.02 * D), (bw * 0.93, -0.02 * D), (bw, 0.0), (bw * 0.99, 0.022 * D),
-            (bw * 0.92, 0.012 * D), (cw + 0.01 * D, 0.012 * D), (cw * 0.96, 0.02 * D), (0.0, 0.04 * D)]
+            (cw, 0.075 * D), (cw, 0.0), (cw + 0.02 * D, -t), (bw * 0.95, -t), (bw, -t * 0.4), (bw * 0.995, t * 0.5),
+            (bw * 0.93, t * 0.5), (cw + 0.01 * D, t * 0.5), (cw * 0.96, t * 0.5), (0.0, 0.04 * D)]
     F = M(name + '_felt', felt, rough=0.28, spec=0.45, coat=0.25); G = M(name + '_band', band, rough=0.5)   # v3: less coat (v2 mirrored the sky grey)
     I = M(name + '_inner', (30, 20, 22), rough=0.9)
     n = len(prof)
     ob = lathe(name, prof, [F, G, I], lambda i: 1 if i == 5 else (2 if i >= n - 3 else 0))
-    brim_curl(ob, cw, bw, 0.15 * D, 0.03 * D, p=2.0)
+    brim_curl(ob, cw, bw, 0.07 * D, 0.015 * D, p=2.0)
     return finish(ob, D)
 
 # ---------------------------------------------------------------- white top hat (Rick #23 20.8 s rich man)

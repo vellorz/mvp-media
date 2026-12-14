@@ -87,7 +87,7 @@ if _os.environ.get('TUBENOMB', '1') != '0':
     for _o in bpy.data.objects:
         if _o.type == 'CURVE' and (_re.match(r'S\d\d_', _o.name) or any(_m and _m.name.startswith('arm2ink') for _m in getattr(_o.data, 'materials', []))):
             _o.cycles.use_motion_blur = False; _o.cycles.use_deform_motion = False; _tn += 1
-            if _os.environ.get('INKSHDIR'): _o.pass_index = 9      # v9: tubes are protected from the inkshadow ring (index 9)
+            if _os.environ.get('INKSHDIR') and not _os.path.exists(_os.path.join(_os.path.dirname(bpy.data.filepath), 'inkshadow_off.txt')): _o.pass_index = 9      # v9: tubes are protected from the inkshadow ring (index 9)
     print('TUBENOMB', _tn)
 # INKSHADOW (v9, faces thread ygfz4h inkshadow v4 + protect 3): Rick's one line = thin lit side + heavy shadow side. Needs env
 # INKSHDIR (dir holding inkshadow.py). Sign per shot = -inkside (Dec 11/14 S12 A/B: -inkside puts the band on the screen side away

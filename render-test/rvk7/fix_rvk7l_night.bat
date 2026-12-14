@@ -1,5 +1,5 @@
 @echo off
-rem fix_rvk7l_night.bat: v8 night rebuild with actpass read v3 (7vfm7p 07eadc7 via 5kt6vs 200cd8a4) after chain_rvk7l2 ran the old read (gate GRIP S12). Waits: runs if chain_rvk7l2 writes CLIPGATE_BLOCKED, exits if it writes rvk7l done (launch only while GPU_FREE_rvk7l.txt does not exist). Rebuilds rvk7l_night from rvk7_night with the exact l2 night pass list, then nofs+headpass fit on night only (day/interior already have them), gate on all 3, render/encode/push as chain_rvk7l2 :render. Launch via WMI.
+rem fix_rvk7l_night.bat (run 2, Dec 14: + actpass 80f4e98 lap pose + seatlegs v3b d9311c7): v8 night rebuild with actpass read v3 (7vfm7p 07eadc7 via 5kt6vs 200cd8a4) after chain_rvk7l2 ran the old read (gate GRIP S12). Waits: runs if chain_rvk7l2 writes CLIPGATE_BLOCKED, exits if it writes rvk7l done (launch only while GPU_FREE_rvk7l.txt does not exist). Rebuilds rvk7l_night from rvk7_night with the exact l2 night pass list, then nofs+headpass fit on night only (day/interior already have them), gate on all 3, render/encode/push as chain_rvk7l2 :render. Launch via WMI.
 set JOB=rvk7l
 set B=D:\AI\MVP-render\blender-4.2.23-windows-x64\blender.exe
 set G=D:\AI\tools\PortableGit\cmd\git.exe

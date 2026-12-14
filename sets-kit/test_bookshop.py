@@ -46,9 +46,20 @@ for z in (0.07, 0.64, 1.21, 1.78, 2.35):
     while x < SX1 - 0.08:
         bw = rr.uniform(0.035, 0.07); bh = rr.uniform(0.30, 0.48)
         if any(abs(x - u) < 0.06 for u in [SX0 + k * (SX1 - SX0) / 4 for k in range(5)]): x += 0.08; continue
-        tilt = math.radians(rr.uniform(-12, 12)) if rr.random() < 0.08 else 0
-        box("book", (x + bw / 2, BY - 0.12 + rr.uniform(-0.03, 0.03), z + bh / 2), (bw, rr.uniform(0.24, 0.30), bh), rr.choice(bookm), rot=(0, tilt, 0))
-        x += bw + 0.004
+        if E("BOOKMESS", "0") == "1":   # S198 readers: 'tidy, evenly spaced, uniform book spines' -> gaps, lying stacks, leaners, mixed sizes
+            _r = rr.random()
+            if _r < 0.035: x += rr.uniform(0.10, 0.22); continue   # empty stretch
+            if _r < 0.06 and x < SX1 - 0.45:   # horizontal stack of 3-5 books lying flat
+                zc_ = z
+                for _k in range(rr.randint(3, 5)):
+                    _bh = rr.uniform(0.035, 0.06); box("book", (x + 0.16, BY - 0.12, zc_ + _bh / 2), (rr.uniform(0.24, 0.32), rr.uniform(0.18, 0.24), _bh), rr.choice(bookm), rot=(0, 0, math.radians(rr.uniform(-6, 6)))); zc_ += _bh
+                x += 0.36; continue
+            bw = rr.uniform(0.03, 0.09); bh = rr.uniform(0.22, 0.50)
+            tilt = math.radians(rr.uniform(8, 20) * rr.choice((-1, 1))) if rr.random() < 0.12 else 0
+        else:
+            tilt = math.radians(rr.uniform(-12, 12)) if rr.random() < 0.08 else 0
+        box("book", (x + bw / 2, BY - 0.12 + rr.uniform(-0.03, 0.03), z + bh / 2 + (abs(math.sin(tilt)) * bw / 2 if tilt else 0)), (bw, rr.uniform(0.24, 0.30), bh), rr.choice(bookm), rot=(0, tilt, 0))
+        x += bw + (abs(math.sin(tilt)) * bh + 0.01 if tilt and E("BOOKMESS", "0") == "1" else 0.004)
 # right of the shelves: shop window onto the blue-hour street (outside lit, emission card + snowy sill)
 WX0 = 1.5
 frm = S.flat_mat("rk_winfr", (0.90, 0.88, 0.82), 0.5)

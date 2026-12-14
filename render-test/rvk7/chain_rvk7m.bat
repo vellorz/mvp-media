@@ -86,6 +86,7 @@ set READWITH=S12_circ0,S12_circ1
 set ACTS=
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\listenpass.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\pairturn.py -- %%f >> %LOG% 2>&1
+for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\reactpass.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\eyeline.py -- apply %%f %S%\look >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\turnpass.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\walkbob.py -- %%f >> %LOG% 2>&1

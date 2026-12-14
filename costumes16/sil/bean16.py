@@ -26,7 +26,7 @@ KID16 = os.environ.get('KID16', '1') == '1'   # Dec 11 Rick kids (#06 lavkid, #2
 KIDSCALE = float(os.environ.get('KIDSCALE', .72))
 KIDARM = 0.80                                               # kid arm pivots scaled (kid body BSY .82 but arm cards adult size: mittens hung .2 HW low)
 SHX = 0.70                                                  # shoulder pivot x as a share of W
-V3 = os.environ.get('BEAN16V', '2') == '3'           # Dec 14 v3 shape (needs owner yes; rule 691 approved v2)
+V3 = os.environ.get('BEAN16V', '3') == '3'           # Dec 14 v3 shape: OWNER APPROVED Dec 14 21:31Z (default; BEAN16V=2 = old v2)
 TOPK = float(os.environ.get('BEAN_TOPK', .80))       # shoulder half-width / full half-width
 WIDEST = float(os.environ.get('BEAN_WIDEST', .68))   # height share of the widest row
 CAP = float(os.environ.get('BEAN_CAP', .14))         # height share of the rounded shoulder cap
@@ -139,6 +139,15 @@ PATCH = {   # function -> literal swaps (all leg-tube widths follow LEGW; body/s
     'walk_legs': [('LW=32', 'LW=BEAN_LW32')], 'walk2_legs': [('LW=32', 'LW=BEAN_LW32')]}
 
 
+# FOOT16 (Dec 14 audit, gap AU.20): Rick standing feet .19-.20 HW long, ours .15-.19 -> ovals ~14 % longer, bottom row kept
+# (FOOT_LIFT calibration), toe end grows outward. Lenient: a literal another kit already rewrote (walk16 FOOTL) is skipped.
+FOOTP = {
+    'body': [("d.ellipse([s(fx-30+sx*16),s(fy-14),s(fx+34+sx*16),s(fy+18)],fill=K)", "d.ellipse([s(fx-35+sx*16),s(fy-16),s(fx+38+sx*16),s(fy+18)],fill=K)")],
+    'run_legs': [("d.ellipse([s_(fx-30+side*16),s_(fy-14-lift_toe),s_(fx+34+side*16),s_(fy+18-lift_toe)],fill=K)", "d.ellipse([s_(fx-35+side*16),s_(fy-16-lift_toe),s_(fx+38+side*16),s_(fy+18-lift_toe)],fill=K)")],
+    'walk_legs': [("d.ellipse([s_(fx-30+side*16),s_(fy-14-lift_toe),s_(fx+34+side*16),s_(fy+18-lift_toe)],fill=K)", "d.ellipse([s_(fx-35+side*16),s_(fy-16-lift_toe),s_(fx+38+side*16),s_(fy+18-lift_toe)],fill=K)")],
+    'walk2_legs': [("d.ellipse([s_(fx_-28),s_(fy-14-toe),s_(fx_+28),s_(fy+16-toe)],fill=K)", "d.ellipse([s_(fx_-32),s_(fy-16-toe),s_(fx_+32),s_(fy+16-toe)],fill=K)")]}
+
+
 def _patch_raw(cast):
     """swap literals in the raw cast.py functions (wrappers keep the raw functions in closures: patch __code__ in place)"""
     for nm, pairs in PATCH.items():
@@ -149,6 +158,8 @@ def _patch_raw(cast):
         for x, y in pairs:
             if x not in src: raise RuntimeError(f'bean16: {nm} has no {x!r}')
             src = src.replace(x, y)
+        if os.environ.get('FOOT16', '1') == '1':
+            for x, y in FOOTP.get(nm, []): src = src.replace(x, y)
         ns = {}; exec(compile(src, cast.__file__, 'exec'), cast.__dict__, ns)
         raw.__code__ = ns[nm].__code__
 

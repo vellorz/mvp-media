@@ -26,19 +26,41 @@ KID16 = os.environ.get('KID16', '1') == '1'   # Dec 11 Rick kids (#06 lavkid, #2
 KIDSCALE = float(os.environ.get('KIDSCALE', .72))
 KIDARM = 0.80                                               # kid arm pivots scaled (kid body BSY .82 but arm cards adult size: mittens hung .2 HW low)
 SHX = 0.70                                                  # shoulder pivot x as a share of W
+V3 = os.environ.get('BEAN16V', '2') == '3'           # Dec 14 v3 shape (needs owner yes; rule 691 approved v2)
+TOPK = float(os.environ.get('BEAN_TOPK', .80))       # shoulder half-width / full half-width
+WIDEST = float(os.environ.get('BEAN_WIDEST', .68))   # height share of the widest row
+CAP = float(os.environ.get('BEAN_CAP', .14))         # height share of the rounded shoulder cap
 KEEP = ('robe_ankle', 'robe_floor', 'dress_long', 'cape', 'tunic_flare', 'skirt_flare')
 
 
 def pts_bean(W, y0=Y0, y1=Y1):
+    if V3: return pts_bean3(W, y0, y1)
     rtx, rty = RT[0] * W, RT[1] * W; rbx, rby = RB[0] * W, RB[1] * W
     R = []
     for i in range(0, 13):                                  # shoulder: (W-rtx, y0) -> (W, y0+rty)
         a = math.radians(-90 + i * 7.5); R.append((W - rtx + rtx * math.cos(a), y0 + rty + rty * math.sin(a)))
     ys, ye = y0 + rty, y1 - rby
     for i in range(1, 20):
-        t = i / 20; R.append((W + BULGE * math.sin(math.pi * t), ys + (ye - ys) * t))
+        t = i / 20
+        R.append((W + BULGE * math.sin(math.pi * t), ys + (ye - ys) * t))
     for i in range(0, 25):                                  # bottom: (W, ye) -> (W-rbx, y1)
         a = math.radians(i * 90 / 24); R.append((W - rbx + rbx * math.cos(a), ye + rby * math.sin(a)))
+    right = [(400 + x, y) for x, y in R]
+    left = [(800 - x, y) for x, y in reversed(right)]
+    return right + left
+
+
+def pts_bean3(W, y0=Y0, y1=Y1):
+    """v3 (Dec 14 bodies audit, Rick n=26 torsos): rounded narrow shoulders (top half-width TOPK x W), sides widen smoothly to full W at
+    WIDEST of the height, then a full round bottom (ellipse) -> w20/w80 ~.86, widest row 65-75 %."""
+    H = y1 - y0; ft = CAP; fw = WIDEST
+    def hw(f):
+        if f < ft:   # top cap: quarter ellipse from the centre-top to the shoulder width
+            u = (ft - f) / ft; return TOPK * W * math.sqrt(max(0.0, 1 - u * u)) ** 0.6
+        if f < fw:
+            u = (f - ft) / (fw - ft); return W * (TOPK + (1 - TOPK) * math.sin(u * math.pi / 2))
+        u = (f - fw) / (1 - fw); return W * math.sqrt(max(0.0, 1 - u * u))
+    n = 80; R = [(hw(i / n), y0 + H * i / n) for i in range(n + 1)]
     right = [(400 + x, y) for x, y in R]
     left = [(800 - x, y) for x, y in reversed(right)]
     return right + left

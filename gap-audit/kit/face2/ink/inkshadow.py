@@ -55,7 +55,7 @@ def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, base=None, index=(7, 10)
         bm = N.new('CompositorNodeMath'); bm.operation = 'MAXIMUM'; L.new(ring, bm.inputs[0]); L.new(bs.outputs[0], bm.inputs[1]); ring = bm.outputs[0]
     if protect is not None:
         p = N.new('CompositorNodeIDMask'); p.index = protect; p.use_antialiasing = False; L.new(ix, p.inputs[0])
-        pd = N.new('CompositorNodeDilateErode'); pd.mode = 'STEP'; pd.distance = 2; L.new(p.outputs[0], pd.inputs[0])
+        pd = N.new('CompositorNodeDilateErode'); pd.mode = 'STEP'; pd.distance = int(os.environ.get('INKSH_PROTECT', 3)); L.new(p.outputs[0], pd.inputs[0])
         inv = N.new('CompositorNodeMath'); inv.operation = 'SUBTRACT'; inv.use_clamp = True; inv.inputs[0].default_value = 1.0; L.new(pd.outputs[0], inv.inputs[1])
         mu = N.new('CompositorNodeMath'); mu.operation = 'MULTIPLY'; mu.use_clamp = True; L.new(ring, mu.inputs[0]); L.new(inv.outputs[0], mu.inputs[1]); ring = mu.outputs[0]
     bl = N.new('CompositorNodeBlur'); bl.filter_type = 'GAUSS'; bl.size_x = bl.size_y = max(1, int(round(SOFT))); L.new(ring, bl.inputs['Image'])

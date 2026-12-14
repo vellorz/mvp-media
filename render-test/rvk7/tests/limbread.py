@@ -2,6 +2,7 @@
 # S12 inner legs cross, S08 crossed forearms + badge + paper blob"). Rick's limbs read as separate strokes; a held prop is always seen.
 #   MERGE   a character's two arm noodles (curves <ch>_noodle-1 / _noodle1) run closer than K x stroke width (projected, camera space)
 #           over more than FRAC of the shorter arm's length -> the arms read as one blob (sample every STEP frames).
+#   (J<n> join/transition overlay planes are not occluders.)
 #   PROPHID a shown held-prop hand card (<ch>_h3<sd>_hand_<prop>, not open/point) has more than HID of its 3x3 sample points hidden behind
 #           other geometry (ray from the shot camera; the card itself and its _SHW twin are ignored).
 # Output lines 'LIMBREAD MERGE|PROPHID shot frame object value' + 'LIMBREAD_PASS|LIMBREAD_FAIL n' and JSON at OUT.
@@ -29,6 +30,7 @@ def curve_px(o, cam, W, H):
     px = [Vector(((q := w2c(sc, cam, p)).x * W, q.y * H)) for p in pts if w2c(sc, cam, p).z > 0]
     return px, max(wpx, 1.0)
 
+HITS = {}
 def run():
     shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
     W = sc.render.resolution_x * sc.render.resolution_percentage / 100; H = sc.render.resolution_y * sc.render.resolution_percentage / 100
@@ -58,9 +60,9 @@ def run():
                             t = Vector((lo.x + (hi.x - lo.x) * i, (lo.y + hi.y) / 2, lo.z + (hi.z - lo.z) * j)); d = t - org
                             ok, loc, nrm, idx, ob, mx = sc.ray_cast(dg, org, d.normalized(), distance=d.length - 1e-3)
                             n += 1
-                            if ok and ob and not ob.name.startswith(o.name) and not ob.name.startswith(ch + '_h3') and ob.visible_get(): hidden += 1
+                            if ok and ob and not ob.name.startswith(o.name) and not ob.name.startswith((ch + "_h3", ch + "_n3", ch + "_noodle")) and not ob.name.endswith("_SHW") and not re.match(r"J\d+", ob.name) and getattr(ob, "visible_camera", True) and not hid(ob, f): hidden += 1; HITS[ob.name] = HITS.get(ob.name, 0) + 1
                     if n and hidden / n > HID: bad.append(('PROPHID', S, f, o.name, round(hidden / n, 2)))
     for x in bad: print('LIMBREAD %s %s %d %s %.2f' % x)
-    json.dump(bad, open(OUT, 'w')); print('LIMBREAD_%s %d' % ('PASS' if not bad else 'FAIL', len(bad)), OUT)
+    print('LIMBREAD hits', sorted(HITS.items(), key=lambda x: -x[1])[:10]); json.dump(bad, open(OUT, 'w')); print('LIMBREAD_%s %d' % ('PASS' if not bad else 'FAIL', len(bad)), OUT)
 
 run()

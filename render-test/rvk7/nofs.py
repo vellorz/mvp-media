@@ -2,6 +2,23 @@
 # FIX Dec 9: a disabled hatink layer feeds WHITE into C16_hatink_over (alpha = character mask) -> blank white characters.
 # So the overlay node is bypassed too (passes the main image through).
 import bpy
+# FACERELINK (v9, Dec 14): if <blend dir>/facerelink.txt lists card dirs (one per line), every image whose file name exists in one of
+# them is relinked there and repacked (faces thread ygfz4h d44c9533: owner-approved black eye centres + guestM moustache-safe mouths).
+# Node-based passes (skinpass, bodypass) are untouched; only the pixels change. Idempotent.
+import os as _o0
+_rl = _o0.path.join(_o0.path.dirname(bpy.data.filepath), 'facerelink.txt')
+if _o0.path.exists(_rl):
+    _dirs = [l.strip() for l in open(_rl) if l.strip() and _o0.path.isdir(l.strip())]
+    _have = {}
+    for _d in _dirs:
+        for _f in _o0.listdir(_d): _have.setdefault(_f, _o0.path.join(_d, _f))
+    _n = 0
+    for _im in bpy.data.images:
+        _b = _o0.path.basename(bpy.path.abspath(_im.filepath)) if _im.filepath else _im.name
+        if _b in _have and _o0.path.normcase(bpy.path.abspath(_im.filepath)) != _o0.path.normcase(_have[_b]):
+            if _im.packed_file: _im.unpack(method='REMOVE')
+            _im.filepath = _have[_b]; _im.reload(); _im.pack(); _n += 1
+    print('FACERELINK', _dirs, 'relinked', _n, flush=True)
 for sc in bpy.data.scenes:
     sc.render.use_freestyle = False
     for v in sc.view_layers:

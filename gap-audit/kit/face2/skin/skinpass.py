@@ -23,8 +23,8 @@ def _tint_map(s):
     return out
 
 def apply(E=None, B=None, G=None, sides=None, tints=None):
-    E = float(os.environ.get('SK_E', E if E is not None else .93)); B = float(os.environ.get('SK_B', B if B is not None else .06))
-    G = float(os.environ.get('SK_G', G if G is not None else .12))
+    E = float(os.environ.get('SK_E', E if E is not None else .88)); B = float(os.environ.get('SK_B', B if B is not None else .06))
+    G = float(os.environ.get('SK_G', G if G is not None else .22))   # Dec 14 PC test: G .12 gave only 1-4 % lit-vs-shadow (Rick 5-12 %)
     sides = sides or _side_map(os.environ.get('SIDES', '')); tints = tints or _tint_map(os.environ.get('TINTS', ''))
     done = {}; nobj = 0
     for o in bpy.data.objects:

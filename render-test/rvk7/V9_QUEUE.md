@@ -17,4 +17,5 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 | story prop (auto) | sets thread (pending) | after rickfinish_post | STORYPROP_OK n |
 | set ink / colour hierarchy / depth | sets thread (pending, Codex T095 #1/#3/#6/#7) | | |
 | limb readability gate | motion thread (pending, T095 #8) | clipgate | |
+| bodycards16b bean v3 (rule 691a, owner approved Dec 14) | ygfz4h 08e5362b | BODYDIR (c16k extraction) | BEAN16V=2 = old; check standing/seated on first still |
 | clipgate review diffs | Codex T097 (pending) | clipgate | |

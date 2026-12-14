@@ -16,6 +16,9 @@ if os.environ.get('BEAN16','1')=='1': sys.path.insert(0,'/home/user/r31/costumes
 if os.environ.get('RIGARM2')=='1': L.ARM2=True
 ch=L.char('a',KIND,'s1',(0,0,0),(0,len(KEYS)),face0=KEYS[0])
 for i,k in enumerate(KEYS): L.face(ch,i,k)
+if os.environ.get('RIGMIR')=='1':
+    for _o in bpy.data.objects:
+        if _o.name.startswith('a_body'): _o.scale[0]*=-1   # mirrored torso card (pilot right-facing roots show it at world scale -1)   # whole-character mirror like the pilot's right-facing roots
 L.finish(ch,blink_every=10**6)
 sc.view_layers[0].use_pass_object_index=True
 if os.environ.get('HAT3D')=='1': sys.path.insert(0,'/home/user/r31/costumes16/hats'); import hat3d_rick; hat3d_rick.post(None)

@@ -24,20 +24,25 @@ def _side_map(s):
         k, v = it.split(':'); out[k.strip()] = float(v)
     return out
 
-def _extent(img):
-    """alpha x extent of the torso card (u0, u1), from the middle 40 % of rows"""
+def _extent(img, lit=False):
+    """alpha x extent of the torso card (u0, u1), from the middle 40 % of rows; lit=True also returns +1 if the texture's
+    left third is brighter (baked left key) else -1"""
     import numpy as np
     w, h = img.size
-    if not w or not h: return 0.0, 1.0
-    a = np.asarray(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[int(h * .3):int(h * .7), :, 3]
-    cols = np.where(a.max(0) > .5)[0]
-    return (cols.min() / w, (cols.max() + 1) / w) if len(cols) else (0.0, 1.0)
+    if not w or not h: return (0.0, 1.0, 1) if lit else (0.0, 1.0)
+    px = np.asarray(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[int(h * .3):int(h * .7)]
+    cols = np.where(px[..., 3].max(0) > .5)[0]
+    u0, u1 = (cols.min(), cols.max() + 1) if len(cols) else (0, w)
+    if not lit: return u0 / w, u1 / w
+    W = u1 - u0; lum = px[..., :3].mean(2); ok = px[..., 3] > .5
+    def third(a, b): sl = slice(u0 + int(W * a), u0 + int(W * b)); v = lum[:, sl][ok[:, sl]]; return float(v.mean()) if v.size else 0.0
+    return u0 / w, u1 / w, (1 if third(.08, .30) >= third(.70, .92) else -1)
 
 def apply(sides=None):
     E = float(os.environ.get('BP_E', 1.1)); B = float(os.environ.get('BP_B', .12)); P = float(os.environ.get('BP_POW', 1.0))
     G = float(os.environ.get('BP_G', 0.0)); GL = float(os.environ.get('BP_GL', 0.0))
     sides = sides or _side_map(os.environ.get('SIDES', ''))
-    done = {}; nobj = 0
+    done = {}; nobj = 0; bpy.context.view_layer.update()   # fresh world matrices for the mirror test
     for o in bpy.data.objects:
         if o.type != 'MESH': continue
         sgn = sides.get(o.name[:3], 1.0)
@@ -46,14 +51,33 @@ def apply(sides=None):
             if m is None or not m.use_nodes: continue
             it = next((n for n in m.node_tree.nodes if n.bl_idname == 'ShaderNodeTexImage' and n.image), None)
             if it is None or not PAT.search(os.path.basename(it.image.filepath or it.image.name)): continue
-            key = (m.name, sgn)
+            neg = o.matrix_world.determinant() < 0
+            lit = _extent(it.image, lit=True)[2]
+            mir = os.environ.get('BP_MIRFIX', '1') == '1' and ((lit > 0) == neg)   # baked key lands on screen-right -> flip it
+            key = (m.name, sgn, mir)
             if m.name in done and done[m.name] != key: m = m.copy(); sl.link = 'OBJECT'; sl.material = m
             if m.get('bodypass'): continue
-            _patch(m, it, E, B, P, G, GL, sgn); m['bodypass'] = 1; done[m.name] = key; nobj += 1
+            _patch(m, it, E, B, P, G, GL, sgn, mir); m['bodypass'] = 1; done[m.name] = key; nobj += 1
     print('BODYPASS_OK materials', len(done), 'E', E, 'B', B, 'POW', P, 'G', G, 'GL', GL)
     return len(done)
 
-def _patch(m, it, E, B, P, G, GL, sgn):
+def _mirfix_curve(N, L, uin):
+    """mirrored card (negative world scale, Reykjavik S06 bookseller): the baked shade16 left key lands on screen-RIGHT.
+    Multiply by min(1.8, (P(1-u)/P(u))**2) in texture torso-space u (P = shade16 L profile; ^2 ~ L -> linear, softened)
+    so the lit side is screen-left again (Rick 81 %)."""
+    import math
+    def _ss(e0, e1, x): t = min(1.0, max(0.0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t)
+    def profile(u): return 1.0 - .25 * _ss(.55, .98, u) + .12 * (1 - _ss(0.0, .24, u))   # shade16.P (core .25, c0 .55, c1 .98, rim .12, rimw .24)
+    fc = N.new('ShaderNodeFloatCurve'); L.new(uin, fc.inputs['Value']); cu = fc.mapping.curves[0]
+    pts = [i / 16 for i in range(17)]
+    vals = [min(1.8, (profile(1 - u) / max(1e-3, profile(u))) ** 2.0) / 2.0 for u in pts]   # curve range 0..1: store half
+    while len(cu.points) < len(pts): cu.points.new(0, 0)
+    for pt, u, v in zip(cu.points, pts, vals): pt.location = (u, v)
+    fc.mapping.clip_max_y = 1.0; fc.mapping.update()
+    x2 = N.new('ShaderNodeMath'); x2.operation = 'MULTIPLY'; x2.inputs[1].default_value = 2.0; L.new(fc.outputs[0], x2.inputs[0])
+    return x2.outputs[0]
+
+def _patch(m, it, E, B, P, G, GL, sgn, mir=False):
     N = m.node_tree.nodes; L = m.node_tree.links
     p = next((n for n in N if n.bl_idname == 'ShaderNodeBsdfPrincipled'), None)
     if p is None: return
@@ -73,6 +97,9 @@ def _patch(m, it, E, B, P, G, GL, sgn):
     gm = N.new('ShaderNodeMath'); gm.operation = 'MULTIPLY'; L.new(g1.outputs[0], gm.inputs[0]); L.new(g2.outputs[0], gm.inputs[1])
     ga = N.new('ShaderNodeMath'); ga.operation = 'MULTIPLY_ADD'; L.new(gm.outputs[0], ga.inputs[0]); ga.inputs[1].default_value = GL; ga.inputs[2].default_value = 1.0
     f = N.new('ShaderNodeMath'); f.operation = 'MULTIPLY'; L.new(sh.outputs['Result'], f.inputs[0]); L.new(ga.outputs[0], f.inputs[1])
+    if mir:
+        mu = N.new('ShaderNodeMapRange'); mu.inputs['From Min'].default_value = u0; mu.inputs['From Max'].default_value = u1; L.new(sx.outputs['X'], mu.inputs['Value'])
+        f2 = N.new('ShaderNodeMath'); f2.operation = 'MULTIPLY'; L.new(f.outputs[0], f2.inputs[0]); L.new(_mirfix_curve(N, L, mu.outputs['Result']), f2.inputs[1]); f = f2
     cv = N.new('ShaderNodeCombineXYZ'); [L.new(f.outputs[0], cv.inputs[i]) for i in range(3)]
     col = N.new('ShaderNodeVectorMath'); col.operation = 'MULTIPLY'; L.new(pw.outputs[0], col.inputs[0]); L.new(cv.outputs[0], col.inputs[1])
     L.new(col.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = E

@@ -110,7 +110,81 @@ def propclear():
         if fixed: n += 1; print('PROPCLEAR %s prop %s cleared of the face on %d frames f%d-%d' % (ch + '_h3' + sd, m.group(3), len(fixed), fixed[0], fixed[-1]))
     print('PROPCLEAR props', n)
 
-import math
+# FACECLEAR (Dec 14, v8 review: S10 printer's printed page covers his mouth f652): Rick presents a shown object BESIDE the face, the face
+# stays readable (Codex T104 #12 f95-134 key tag, #04 f1377-1383). Where a held prop (hand prop card, or a top-level prop within .3 m of
+# a hand) covers more than COVER (.35) of its holder's shown face card (3x3 rays from the camera), hand + mids + prop slide sideways
+# on screen, away from the face, until clear. ACTS 'read' spans are exempt (reading holds the paper up to the face on purpose).
+COVER = float(os.environ.get('COVER', .35)); OVER = float(os.environ.get('OVER', .5))   # or > OVER of the prop's box sits on the face, in front
+def covers(prop, face, cam):
+    dg = bpy.context.evaluated_depsgraph_get(); org = cam.matrix_world.translation
+    bb = [face.matrix_world @ Vector(v) for v in face.bound_box]; lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
+    n = h = 0
+    for i in (.25, .5, .75):
+        for j in (.25, .5, .75):
+            t = Vector((lo.x + (hi.x - lo.x) * i, (lo.y + hi.y) / 2, lo.z + (hi.z - lo.z) * j)); d = t - org
+            ok, loc, nrm, idx, ob, mx = sc.ray_cast(dg, org, d.normalized(), distance=d.length + .05); n += 1
+            if ok and ob and (ob == prop or ob.parent == prop or (prop.parent and ob == prop.parent)): h += 1
+    return h / max(1, n)
+
+def faceclear():
+    if os.environ.get('FACECLEAR', '1') == '0': return
+    reads = []
+    for x in os.environ.get('ACTS', '').split(','):
+        q = x.split(':')
+        if len(q) >= 3 and q[1] == 'read' and '-' in q[2]: a_, b_ = (int(v) for v in q[2].split('-')[:2]); reads.append((q[0], a_ - 6, b_ + 6))
+    shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
+    tops = [o for o in O if o.type == 'MESH' and not o.parent and o.animation_data and o.animation_data.action and max(o.dimensions) > .08
+            and not re.match(r'(S\d\d_|fl|J\d|cam_)', o.name)]
+    n = 0
+    for S, (a, b) in sorted(shots.items()):
+        if SHOTS and S not in SHOTS: continue
+        cam = O.get('cam_' + S)
+        if not cam: continue
+        chars = [o.name for o in O if re.match(S + r'_[^_]+$', o.name) and O.get(o.name + '_hp')]
+        arms = []
+        for ch in chars:
+            faces = [x for x in O if x.name.startswith(ch + '_d_') and x.type == 'MESH' and not x.name.endswith('_SHW')]
+            for sd in ('-1', '1'):
+                h3 = O.get(ch + '_h3' + sd)
+                if not h3 or not h3.animation_data or not faces: continue
+                cards = [o for o in O if re.match(re.escape(ch) + '_h3' + re.escape(sd) + r'_hand_(?!open$|point$)[a-z0-9]+$', o.name)]
+                mids = [x for x in (O.get(ch + '_b3' + sd), O.get(ch + '_b3b' + sd)) if x and x.animation_data]
+                arms.append((ch, sd, h3, faces, cards, mids))
+        stops = [t for t in tops if (lambda fc: fc is None or any(fc.evaluate(f) < .5 for f in range(a, b + 1, 4)))(t.animation_data.action.fcurves.find('hide_render'))]
+        todo = []   # pass 1: detect on the original poses (one frame_set per frame)
+        for f in range(a, b + 1):
+            sc.frame_set(f)
+            for ch, sd, h3, faces, cards, mids in arms:
+                if any(r[0] == ch and r[1] <= f <= r[2] for r in reads): continue
+                hp = h3.matrix_world.translation
+                cand = [c for c in cards if not c.hide_render] + [t for t in stops if not t.hide_render and (t.matrix_world.translation - hp).length < .3]
+                if not cand: continue
+                fc_ = next((x for x in faces if not x.hide_render), None)
+                if not fc_: continue
+                def front_over(c):   # most of the prop's screen box lies on the face AND the prop is nearer the lens (blocks eyes/mouth)
+                    P = box2d(c, cam); F = box2d(fc_, cam); ix = max(0, min(P[2], F[2]) - max(P[0], F[0])) * max(0, min(P[3], F[3]) - max(P[1], F[1]))
+                    co = cam.matrix_world.translation
+                    return ix / max(1e-9, (P[2] - P[0]) * (P[3] - P[1])) > OVER and (c.matrix_world.translation - co).length < (fc_.matrix_world.translation - co).length
+                pr = next((c for c in cand if front_over(c) or covers(c, fc_, cam) > COVER), None)
+                if not pr: continue
+                P = box2d(pr, cam); F = box2d(fc_, cam); ap_ = O.get(ch + '_ap' + sd)
+                ref = w2c(sc, cam, ap_.matrix_world.translation).x if ap_ else (P[0] + P[2]) / 2
+                away = 1 if ref >= (F[0] + F[2]) / 2 else -1   # toward the holding shoulder's side: the arm never crosses the face
+                need = (F[2] - P[0] - .5 * (P[2] - P[0]) + .02) if away > 0 else (P[2] - F[0] - .5 * (P[2] - P[0]) + .02)   # half the prop may overlap the face edge   # half the prop may overlap the face edge (held beside it), never more
+                cr = cam.matrix_world.to_3x3() @ Vector((1, 0, 0)); d = (hp - cam.matrix_world.translation).length
+                wv = cr * away * need * 2 * d * math.tan(cam.data.angle / 2) * (1.0 if sc.render.resolution_x >= sc.render.resolution_y else sc.render.resolution_x / sc.render.resolution_y)
+                todo.append((f, ch, sd, h3, mids, pr, wv, {t.name: t.matrix_world.translation.copy() for t in [h3] + mids + [pr]}))
+        for f, ch, sd, h3, mids, pr, wv, w0 in todo:   # pass 2: key
+            for t in [h3] + mids + ([pr] if pr in tops else []):
+                key_world(t, f, w0[t.name] + wv * (.6 if t in mids else 1.0))
+        got = {}
+        for f, ch, sd, h3, mids, pr, wv, w0 in todo: got.setdefault((ch, sd, pr.name), []).append(f)
+        for (ch, sd, pn), fr in got.items():
+            n += 1; print('FACECLEAR %s_h3%s %s uncovered the face on %d frames f%d-%d' % (ch, sd, pn, len(fr), fr[0], fr[-1]))
+    print('FACECLEAR hands', n)
+
+import math, json
 run()
 propclear()
+faceclear()
 sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('PROPKEEP_OK', OUT)

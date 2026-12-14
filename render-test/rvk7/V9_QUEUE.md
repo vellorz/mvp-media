@@ -26,3 +26,5 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 ## v10 candidates
 - asset library v1 (ajqd7l 8008f04b asset-lib/): alib.place / place_class, 75 Rick-calibrated props; swap raw Poly Haven set props by id (needs system python numpy + opencv-python-headless for rebuilds). Gap AZ.1, guide v2.76.
 - sets: S12 floor lamp hides grandma book f797-817 (limbread PROPHID) -> sets thread fix.
+- motion 7vfm7p bd6c691: reactpass (after pairturn, +8 deg lean), idlefloor HOLDSWAY, turnpass MINHOLD 3; S10 page off the printer mouth f652 (propkeep, motion thread).
+- faces d44c9533 black eyes + guestM mouths: v9 gets them via nofs FACERELINK; v10 should set FACEDIR/look to d44c9533+ directly.

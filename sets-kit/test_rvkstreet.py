@@ -347,12 +347,12 @@ if E("STORYPROPS", "0") == "1":   # S171 blind readers: Rick props carry their o
     if E("SILDBAR", "0") == "1":   # S194 Rick town frames: lettered barrels/crates in the near foreground -> own herring barrel with SÍLD stencil, front facing the camera
         _bx, _by = map(float, E("SILDL", "-4.0,4.7").split(","))
         _rz = math.degrees(math.atan2((-5.3 - _bx), -(1.2 - _by)))
-        _nx, _ny = math.sin(math.radians(_rz)), -math.cos(math.radians(_rz)); _r = 0.30
-        bpy.ops.mesh.primitive_cylinder_add(radius=_r, depth=0.78, location=(_bx, _by, 0.39 + 0.12), vertices=40); _b = bpy.context.object; _b.name = "sild_barrel"
+        _nx, _ny = math.sin(math.radians(_rz)), -math.cos(math.radians(_rz)); _r = float(E("SILDR", "0.30")); _h = float(E("SILDH", "0.78"))
+        bpy.ops.mesh.primitive_cylinder_add(radius=_r, depth=_h, location=(_bx, _by, _h / 2 + 0.12), vertices=40); _b = bpy.context.object; _b.name = "sild_barrel"
         _b.data.materials.append(S.pine_mat("rk_sildwood", c1=(.40, .26, .13), c2=(.30, .19, .09), boards=0.01)); _bv = _b.modifiers.new("bv", "BEVEL"); _bv.width = 0.02
-        for _hz in (0.20, 0.82):
+        for _hz in (0.12 + 0.1 * _h, 0.12 + 0.9 * _h):
             bpy.ops.mesh.primitive_torus_add(major_radius=_r + 0.004, minor_radius=0.012, location=(_bx, _by, _hz)); bpy.context.object.data.materials.append(S.flat_mat("rk_hoop", (0.05, 0.05, 0.055), 0.5, 0.5))
-        G._text(E("SILDT", "SÍLD"), (_bx + _nx * (_r + 0.006), _by + _ny * (_r + 0.006), 0.53), 0.13, S.flat_mat("rk_sildink", (0.55, 0.06, 0.04), 0.8), rot=(90, 0, _rz), font="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", maxw=0.34, maxh=0.16)
+        G._text(E("SILDT", "SÍLD"), (_bx + _nx * (_r + 0.006), _by + _ny * (_r + 0.006), 0.12 + 0.53 * _h), 0.13, S.flat_mat("rk_sildink", (0.55, 0.06, 0.04), 0.8), rot=(90, 0, _rz), font="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", maxw=0.34, maxh=0.16)
     for o_ in [o for o in bpy.data.objects if o.type == "FONT" and o.name not in nf0_]: o_.visible_shadow = False   # chalk sits ON the slate: no floating shadow copy
 if E("PHLAMPS", "0") == "1" and E("PHPROPS", "0") == "1":   # S102 blind reader: lamp = plain cylinder + ball -> Poly Haven street_lamp_01 at the same spots
     for o in [o for o in bpy.data.objects if o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name in ("rk_pole_rvk", "rk_lamp_rvk")]:

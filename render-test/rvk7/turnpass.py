@@ -8,12 +8,12 @@
 # (WIDE=1 also maps @L1/@R1 to 3/4). The view must hold >= MINHOLD f (shorter flickers keep the previous body view). hide_render is keyed
 # CONSTANT only where the view changes; _SHW twins follow. Missing view objects are made from the btop object (+ twin) with the image
 # <kind>_btop<qL|qR|back>.png from BODYDIR (else the btop image's own folder). Walk spans (blegswk shown) and seated cards are left alone.
-#   blender -b X.blend -P turnpass.py -- OUT.blend   env TURNPASS=0 off, SHOTS, BODYDIR, MINHOLD 6, WIDE 0.
+#   blender -b X.blend -P turnpass.py -- OUT.blend   env TURNPASS=0 off, SHOTS, BODYDIR, MINHOLD 3 (was 6; Codex T105), WIDE 0.
 # Run AFTER every pass that keys face drawings (pairturn, listenpass, eyeline, posepass) and BEFORE headpass (it reads the face-angle runs).
 import bpy, sys, os, re, json
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get
-MINHOLD = int(E('MINHOLD', 6)); WIDE = E('WIDE', '0') == '1'
+MINHOLD = int(E('MINHOLD', 3)); WIDE = E('WIDE', '0') == '1'   # MINHOLD: Codex T105 (Dec 14) Rick facing holds as short as 3 f (#12 f690-692); head+torso change on the same frame
 SHOTS = [s for s in E('SHOTS', '').split(',') if s]
 VIEW = {'L2': 'qL', 'L3': 'qL', 'R2': 'qR', 'R3': 'qR'}
 if WIDE: VIEW.update({'L1': 'qL', 'R1': 'qR'})

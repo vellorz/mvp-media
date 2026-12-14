@@ -101,6 +101,10 @@ if os.environ.get('IDLEFLOOR', '1') != '0':
                 if amp_h >= float(os.environ.get('HANDMAX', .07)) - 1e-6:   # far character (Dec 11, S04 harbourman 77 %): the clamped circle is too slow,
                     hzh = min(max(hzh, 1.5 * TGT * FPS / (2 * math.pi * amp_h * k)), float(os.environ.get('HANDHZMAX', 1.1)))   # so turn it faster (<= 1.1 Hz)
                 if sides: hcircle(O[n + '_h3' + sides[0]], amp_h, hzh, ph + 1.0, f1, f2)   # never the hand that carries a prop (S10 page)
+                for x in sides[1:]:   # Dec 14 v7 audit gap #8 'dead holds' (books overhead 1.7 s, grandma fist .5 s frozen): a RAISED free hand
+                    hx = O[n + '_h3' + x]; ax = O.get(n + '_ap' + x)   # (above shoulder -.1 m at mid-shot) also sways, half size, own phase
+                    if ax and hx.matrix_world.translation.z > ax.matrix_world.translation.z - .1 and os.environ.get('HOLDSWAY', '1') != '0':
+                        hcircle(hx, .5 * amp_h, hzh * .8, ph + 2.6, f1, f2); print('IDLEFLOOR', n, 'raised-hold sway', x)
                 mode = 'stand %.1f deg' % math.degrees(th)
             else:
                 if not owned(hp): headdrift(n, hp, f1, f2, h)

@@ -4,7 +4,9 @@
 # 0.6-1.3 phrases/s, stroke apex 0..+2 f on the stressed word, one arm anchored / one gesturing (75 % single arm), no return to rest
 # when the next stroke is < 15 f away (co-articulated melt 3-5 f), alternate the dominant side, never the same silhouette within 90 f,
 # soft elbow (two near-straight segments, faces-thread limbs audit item 4), hand-to-chin / hand-on-chest contact poses (Rick ~9/50
-# character frames touch the face or an object; ours 1/43). Talk bodies stay upright (G132): no lean here.
+# character frames touch the face or an object; ours 1/43). Talk bodies stay upright (G132) except ONE quick lean accent per shot on the
+# strongest anchor (score >= 3: hinge/number): LEANDEG 20 toward the gesture, 4 f in, peak word+1, 3 f hold, 5 f out (G132 n=8).
+# Chin/chest strokes show hand_open (round mitten; faces thread).
 # Words: narrator words json [[word, t0, t1], ...]; blend frame = t0 * FPS + WOFF. Anchors scored (contrast hinge 3, number/year 3,
 # Capitalised 2, content word >= 5 letters 2, sentence end +1), picked greedily with a MINGAP-frame spacing, capped at RATE per second
 # per shot, >= 6 f inside the shot. Only the LEADS character gestures; an arm holding a prop card (h3<sd>_hand_<prop>) is the anchor
@@ -18,7 +20,7 @@ from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get
 FPS = float(E('FPS', 30)); WOFF = float(E('WOFF', 0)); RATE = float(E('RATE', .9)); MINGAP = int(E('MINGAP', 20))
-ACTV = float(E('ACTV', .03)); RISE = int(E('RISE', 4)); HOLD = int(E('HOLD', 7)); BACK = int(E('BACK', 6)); MELT = int(E('MELT', 15))
+ACTV = float(E('ACTV', .03)); LEANDEG = float(E('LEANDEG', 20)); RISE = int(E('RISE', 4)); HOLD = int(E('HOLD', 7)); BACK = int(E('BACK', 6)); MELT = int(E('MELT', 15))
 SHOTS = [s for s in E('SHOTS', '').split(',') if s]
 LEADS = dict(x.split(':') for x in E('LEADS', 'S04:customs,S06:bookseller,S07:fisherman,S08:bookseller,S09:printer,S11:postman,S12:dad').split(',') if x)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,6 +61,49 @@ def key_world(o, f, wp):
         kp = fc.keyframe_points.insert(f, loc[i])
         if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, loc[i])
         kp.interpolation = 'LINEAR'
+
+
+def key_hide(o, f, v):
+    if not o.animation_data: o.animation_data_create()
+    if not o.animation_data.action: o.animation_data.action = bpy.data.actions.new(o.name + 'Action')
+    fc = o.animation_data.action.fcurves.find('hide_render') or o.animation_data.action.fcurves.new('hide_render')
+    kp = fc.keyframe_points.insert(f, v)
+    if kp: kp.interpolation = 'CONSTANT'
+    return fc
+
+def hide_at(o, f):
+    ad = o.animation_data; fc = ad.action.fcurves.find('hide_render') if ad and ad.action else None
+    return fc.evaluate(f) if fc else float(o.hide_render)
+
+def open_hand(ch, sd, a, b):
+    """contact strokes (chin/chest) show the round open mitten hand_open (+_SHW) instead of the fist card (faces thread, Dec 14)."""
+    for tw in ('', '_SHW'):
+        fist = O.get(ch + '_h3' + sd + '_hand' + tw); op = O.get(ch + '_h3' + sd + '_hand_open' + tw)
+        if not fist or not op: continue
+        fa, fb = hide_at(fist, a - 1), hide_at(fist, b + 1); oa, ob = hide_at(op, a - 1), hide_at(op, b + 1)
+        if any(hide_at(fist, g) > .5 for g in range(a, b + 1)): continue   # the fist is not the drawing shown: leave it
+        key_hide(fist, a - 1, fa); key_hide(op, a - 1, oa)
+        for g in range(a, b + 1): pass
+        key_hide(fist, a, 1); key_hide(op, a, 0); key_hide(fist, b + 1, fb); key_hide(op, b + 1, ob)
+
+def lean_accent(ch, f, deg, sidevec):
+    """G132: quick in-shot lean accent toward the gesture: 4 f in, peak on the word (+1), 3 f hold, 5 f out (BEZIER)."""
+    ln = O.get(ch + '_lean'); hp = O.get(ch + '_hp')
+    if not ln or not hp: return False
+    if not ln.animation_data: ln.animation_data_create()
+    if not ln.animation_data.action: ln.animation_data.action = bpy.data.actions.new(ln.name + 'Action')
+    fr = ln.animation_data.action.fcurves.find('rotation_euler', index=1) or ln.animation_data.action.fcurves.new('rotation_euler', index=1)
+    sc.frame_set(f); p0 = hp.matrix_world.translation.copy(); fr.mute = True; old = ln.rotation_euler.y
+    ln.rotation_euler.y = old + .2; bpy.context.view_layer.update(); p1 = hp.matrix_world.translation.copy()
+    ln.rotation_euler.y = old; fr.mute = False
+    sg = 1 if (p1 - p0).dot(sidevec) >= 0 else -1
+    a, apex, h, z = f - 3, f + 1, f + 4, f + 9
+    base = {g: fr.evaluate(g) for g in (a, apex, h, z)}
+    th = math.radians(deg) * sg
+    for g in [k.co[0] for k in fr.keyframe_points if a < k.co[0] < z]: pass
+    for g, v in ((a, base[a]), (apex, base[apex] + th), (h, base[h] + th), (z, base[z])):
+        kp = fr.keyframe_points.insert(g, v); kp.interpolation = 'BEZIER'
+    fr.update(); return True
 
 def ease(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
 
@@ -119,7 +164,7 @@ def run():
         mv = {sd: {f for f in range(a + 1, b + 1) if tg[sd][0] and (orig[(tg[sd][0].name, f)] - orig[(tg[sd][0].name, f - 1)]).length > ACTV}
               for sd in ('-1', '1')}   # the arm already acts (throw, reach, point): leave it
         # assign arms: alternate, skip prop arms and repeat silhouettes within 90 f
-        last = {}; side = '1'; strokes = []
+        last = {}; side = '1'; strokes = []; SCORE = {}
         for s_, f, kind, w in pick:
             win = set(range(f + 1 - RISE, f + HOLD + BACK + 2))
             if win & busy: continue
@@ -127,10 +172,10 @@ def run():
             if not opts or not all(tg[sd][0] for sd in opts): continue
             sd = opts[0]
             if kind in ('out', 'present') and f - last.get((sd, kind), -999) < 90: kind = 'up' if kind == 'out' else 'out'
-            last[(sd, kind)] = f; strokes.append((f, sd, kind, w)); side = '-1' if sd == '1' else '1'
+            last[(sd, kind)] = f; strokes.append((f, sd, kind, w)); SCORE[(f, sd)] = s_; side = '-1' if sd == '1' else '1'
         # per-arm weight + target timeline
         for sd in ('-1', '1'):
-            mine = [s for s in strokes if s[1] == sd]
+            mine = [s_ for s_ in strokes if s_[1] == sd]
             if not mine: continue
             h3, b3, b3b = tg[sd]
             W = {}; T = {}
@@ -165,6 +210,13 @@ def run():
                 key_world(h3, g, hpos)
                 if b3: key_world(b3, g, orig[(b3.name, g)].lerp(s0.lerp(elbow, .75), W[g]))
                 if b3b: key_world(b3b, g, orig[(b3b.name, g)].lerp(elbow.lerp(hpos, .35), W[g]))
+        for f, sd, kind, w in strokes:
+            if kind in ('chin', 'chest'): open_hand(ch, sd, f + 1 - RISE, min(b, f + 1 + HOLD))
+        top = max(strokes, key=lambda x: SCORE[(x[0], x[1])]) if strokes else None
+        if top and SCORE[(top[0], top[1])] >= 3 and LEANDEG > 0:
+            f, sd, kind, w = top; X = orig[('X', f)]; s0 = orig[('ap' + sd, f)]
+            sv = X * (1.0 if (s0 - orig[('C', f)]).dot(X) >= 0 else -1.0)
+            if lean_accent(ch, f, LEANDEG, sv): print('GESTPHRASE', ch, 'lean accent %d deg on "%s" f%d' % (LEANDEG, w, f + 1))
         total += len(strokes)
         print('GESTPHRASE %s %d-%d: %d strokes %s' % (ch, a, b, len(strokes), ' '.join('%s@%d:%s%s' % (w, f, k, sd) for f, sd, k, w in strokes)))
     print('GESTPHRASE strokes', total)

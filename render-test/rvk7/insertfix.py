@@ -1,12 +1,18 @@
 # insertfix (motion thread, Dec 9): close-up inserts must read (Rick G104: hand + prop sharp, background soft). Pilot S10 pushed the
 # camera to 0.43 m from its target at f/1.8, 55 mm, so ~1.5 s of the shot was an unreadable gold blur. For every cam_<shot>:
 # f-stop below FMIN -> FMIN, and any camera location key closer than MIND to its DOF target is pushed back along the same line.
-#   blender -b X.blend -P insertfix.py -- OUT.blend          env FMIN (5.6) MIND (m, 0.75); INSERTFIX=0 = off
+# Dec 14 (Rick blur measure, 27 Rick frames / 8 videos vs pilot v7, 10-90 % edge width at 1080 w): Rick's sets are nearly SHARP (extra
+# blur near .3 / mid .45 / far .15 px; ours 1.9 / 1.2 / 1.1 px at f/5.6) and he has NO motion blur (streak/motion 0.00-0.03 on 25-44 px/f
+# pans; ours .26-.36 = ~7 px smears, stair-stepped ink). Codex T095 #7 agrees on the direction (f/8-11). -> FMIN 16 (thin-lens: <=.5 px at
+# 35 mm, 3 m) and MBLUR=0: scene motion blur OFF. Old: FMIN=5.6 MBLUR=1.
+#   blender -b X.blend -P insertfix.py -- OUT.blend          env FMIN (16; was 5.6) MIND (m, 0.75) MBLUR (0 = render motion blur off); INSERTFIX=0 = off
 import bpy, sys, os
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; sc = bpy.context.scene
-FMIN = float(os.environ.get('FMIN', 5.6)); MIND = float(os.environ.get('MIND', 0.75))
+FMIN = float(os.environ.get('FMIN', 16)); MIND = float(os.environ.get('MIND', 0.75))
 if os.environ.get('INSERTFIX', '1') != '0':
+    if os.environ.get('MBLUR', '0') == '0' and sc.render.use_motion_blur:
+        sc.render.use_motion_blur = False; print('INSERTFIX motion blur OFF (Rick has none)')
     for c in [o for o in bpy.data.objects if o.name.startswith('cam_') and o.type == 'CAMERA']:
         d = c.data; tg = d.dof.focus_object
         if d.dof.use_dof and d.dof.aperture_fstop < FMIN:

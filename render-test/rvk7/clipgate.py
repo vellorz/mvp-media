@@ -273,6 +273,12 @@ for S, (a, b) in sorted(shots.items()):
             elif len(amp) > 1 and v > 0.03 and v > 3 * max(med, 0.005): fail('BOB', S, mid, c, v, 'only this character bobs')
         notes.append(dict(shot=S, bob_hw={k: round(v, 3) for k, v in amp.items()}))
 
+if E('FRAMECHECK', '1') != '0':                         # camera thread framecheck (alpiq3 c320d1d): FRAME_PAIR / FRAME_EDGE
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from framecheck import framing; framing(sc, O, shots, chars_of, fail, E, only=ONLY or None)
+    except ImportError as e: print('CLIPGATE framecheck missing', e)
+
 def dedupe(fl):                                             # one line per (kind, who, run of frames)
     out, last = [], {}
     for x in sorted(fl, key=lambda x: (x['kind'], x['who'], x['frame'])):

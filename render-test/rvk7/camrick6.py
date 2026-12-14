@@ -4,6 +4,13 @@ _n = _os.path.basename(_bpy.data.filepath)
 _d = {'day': 'S04,S06,S07,S08,S11', 'interior': 'S09,S10', 'night': 'S12'}
 for _k, _v in _d.items():
     if _k in _n and not _os.environ.get('SHOTS'): _os.environ['SHOTS'] = _v
+# v13 (Dec 14, alpiq3 fd9712a sha 5930ea4b): v12 crash entry 3x/2.5x/2x + bigger pull-backs; CENTER pair option off
+# camrick pilot wrapper (Reykjavik thread): SHOTS defaults from the blend name (day/interior/night) so the planner budgets only that blend's shots
+import os as _os, bpy as _bpy
+_n = _os.path.basename(_bpy.data.filepath)
+_d = {'day': 'S04,S06,S07,S08,S11', 'interior': 'S09,S10', 'night': 'S12'}
+for _k, _v in _d.items():
+    if _k in _n and not _os.environ.get('SHOTS'): _os.environ['SHOTS'] = _v
 # v7 (Dec 11): PUNCH role = mid-shot snap push-in (distance -45/-35/-25 % over <=14 f) on every 2nd plain shot; PUNCH=0 off.
 # camrick (thread "Copy Rick's camera movement", Dec 10 2026): reshape every shot camera toward Rick's MEASURED camera grammar
 # (research/rick-style-spec/new-analysis-14-gap-audit/camera/CAM2_TWO_MEASURER.md; two measurers, 24 Rick videos vs pilot v2/v4):
@@ -147,6 +154,9 @@ if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('PLAN', '1') != '0':
     for c in cand:
         if npl >= want_pull: break
         if c['S'] not in ROLE and c['dolly_in']: ROLE[c['S']] = ('pull', None); npl += 1
+    for c in cand:                                          # v11: Rick pulls ~15 % of moving frames (ours 8-9 % on the v6/v7 renders); fill the
+        if npl >= want_pull: break                          # pull budget from any free shot (ray-pull starts close on the lead head, lands on the base path)
+        if c['S'] not in ROLE and c['S'] != cand[0]['S']: ROLE[c['S']] = ('pull', None); npl += 1
     if cand and os.environ.get('CRASH', '1') != '0':   # Rick snap/crash push entering a new place (#03 f796 +110 %, push p90 +100-140 %)
         c0 = cand[0]['S']
         if ROLE.get(c0, ('',))[0] not in ('pull', 'ray', 'pan'): ROLE[c0] = ('crash', ROLE.get(c0, (None, None))[1] if ROLE.get(c0, ('',))[0] == 'tiltfollow' else None)
@@ -182,7 +192,7 @@ if os.environ.get('CAMRICK', '1') != '0':
         role = ROLE.get(S, (None, None))
         panny = RAY and ((role[0] == 'ray') if ROLE else ((latm + tlat) > 1.5 * alm and (latm + tlat) > 0.15))
         print("CAMRICK_LAT", S, round(latm, 2), round(tlat, 2), round(alm, 2), panny)
-        RAYK = [1.35]
+        RAYK = [1.35]; PULLK = [0.5]
         def buildray(kind, chain=1.0):
             g0 = timemap(n, segs); g = [f + chain * (g0[f] - f) for f in range(n)]
             E, TE = C[-1], T[-1]; u = (E - TE).normalized(); de = (E - TE).length
@@ -192,7 +202,7 @@ if os.environ.get('CAMRICK', '1') != '0':
                 k = min(cand)[1] if cand else 0
                 NC, NT = [], []
                 for f in range(n):   # pull lands on the BASE path pose by 70 % of the shot, then the base path runs on
-                    w = ease(min(1.0, f / (0.7 * (n - 1))), 'snap'); s0 = C[f] + (H[f][k] - C[f]) * 0.5
+                    w = ease(min(1.0, f / (0.7 * (n - 1))), 'snap'); s0 = C[f] + (H[f][k] - C[f]) * PULLK[0]
                     NC.append(s0.lerp(C[f], w)); NT.append(H[f][k].lerp(T[f], w))
                 return NC, NT
             S0 = TE + u * de * RAYK[0]
@@ -245,14 +255,14 @@ if os.environ.get('CAMRICK', '1') != '0':
                 for f in range(n): NT[f] = Vector((NT[f].x, NT[f].y, NT[f].z + k * (zz[f] - top)))
                 return NC, NT
             tries = [('tiltfollow+lat', LAT, 0, False, 1.0), ('tiltfollow', 1.0, 0, False, 1.0), ('tiltfollow/2', 1.0, 0, False, 0.5)] + \
-                    ([('ray-push+big', 1.0, 0, False, 1.0), ('ray-push', 1.0, 0, False, 1.0), ('ray-pull', 1.0, 0, True, 1.0), ('ray-push/half', 1.0, 0, False, 0.5)] if S in PANLED else []) + tries
+                    ([('ray-push+big', 1.0, 0, False, 1.0), ('ray-push', 1.0, 0, False, 1.0), ('ray-pull+big', 1.0, 0, True, 1.0), ('ray-pull', 1.0, 0, True, 1.0), ('ray-push/half', 1.0, 0, False, 0.5)] if S in PANLED else []) + tries
         if role[0] == 'crash':
             def buildcrash(K, L=13, lat=1.0):
                 NC, NT = build(lat, 0, False, 1.0)
                 for f in range(min(L, n)):
                     w = ease(f / L, 'snap'); s0 = NT[f] + (NC[f] - NT[f]) * K; NC[f] = s0.lerp(NC[f], w)
                 return NC, NT
-            tries = [('crash2.0+lat', LAT, 0, False, 2.0), ('crash1.6+lat', LAT, 0, False, 1.6), ('crash2.0', 1.0, 0, False, 2.0), ('crash1.6', 1.0, 0, False, 1.6), ('crash1.35', 1.0, 0, False, 1.35)] + tries
+            tries = [('crash3.0', 1.0, 0, False, 3.0), ('crash2.5', 1.0, 0, False, 2.5), ('crash2.0+lat', LAT, 0, False, 2.0), ('crash1.6+lat', LAT, 0, False, 1.6), ('crash2.0', 1.0, 0, False, 2.0), ('crash1.6', 1.0, 0, False, 1.6), ('crash1.35', 1.0, 0, False, 1.35)] + tries
         if role[0] == 'punch':
             def buildpunch(K, lat, tilt, head=False, chain=1.0):
                 NC, NT = build(lat, tilt, False, chain)
@@ -271,23 +281,44 @@ if os.environ.get('CAMRICK', '1') != '0':
                 return NC, NT
             tries = [('punch%.2f%s' % (K, sfx), K, lt, tl) for K in (0.5, 0.45, 0.35, 0.25) for sfx, lt, tl in (('+lat+tilt', LAT, tilt0), ('', 1.0, 0), ('+tilt/nochain', 1.0, tilt0), ('/nochain', 1.0, 0), ('+head/nochain', 1.0, 0))]
             tries = [(nm, lt, tl, False, K) for nm, K, lt, tl in tries] + [t for t in [('chain+lat+tilt', LAT, tilt0, False, 1.0)]] + ROLE_FALLBACK
-        if role[0] == 'pull': tries = [('ray-pull', 1.0, 0, True, 1.0)] + tries
+        if role[0] == 'pull': tries = [('ray-pull+big', 1.0, 0, True, 1.0), ('ray-pull', 1.0, 0, True, 1.0)] + tries
         if role[0] == 'pan': tries = [t for t in tries if 'lat' not in t[0]]
         if panny:
             order = ['pull', 'push'] if nray % 2 == 0 else ['push', 'pull']; nray += 1
-            tries = [('ray-' + k + c, 1.0, 0, k == 'pull', ch) for k in order for c, ch in ((('+big', 1.0),) if k == 'push' else ()) + (('', 1.0), ('/half', 0.5))] + tries
+            tries = [('ray-' + k + c, 1.0, 0, k == 'pull', ch) for k in order for c, ch in (('+big', 1.0),) + (('', 1.0), ('/half', 0.5))] + tries
         for name, lat, tilt, pull, ch in tries:
             if pull and not pullable and not name.startswith('ray'): continue
             if name.startswith('punch'): NC, NT = buildpunch(ch, lat, tilt, '+head' in name, 0.0 if name.endswith('/nochain') else 1.0)
             elif name.startswith('crash'): NC, NT = buildcrash(ch, 13, lat)
             elif name.startswith('tiltfollow'): NC, NT = buildtf(1.0 if ch == 1.0 else 0.5, lat)
             elif name.startswith('ray'):
-                RAYK[0] = 1.8 if name.endswith('+big') else 1.35; NC, NT = buildray(name[4:8].strip('/'), ch)
+                RAYK[0] = 1.8 if name.endswith('+big') else 1.35; PULLK[0] = 0.68 if name.endswith('+big') else 0.5; NC, NT = buildray(name[4:8].strip('/'), ch)
             else: NC, NT = build(lat, tilt, pull, ch)
             nb = check(NC, NT, pull) - base; print('CAMRICK_TRY', S, name, 'new faults', sorted(nb)[:4])
             if not nb: done = (name, NC, NT); break
         if not done: print('CAMRICK', S, 'unchanged (guards)'); continue
         name, NC, NT = done
+        if os.environ.get('CENTER', '0') == '1' and len(heads) >= 2:
+            # v14 CENTER: Rick two-shots sit at .32/.64 W (midpoint ~.48; head-blob probe, newest five), ours at .41/.72.
+            # Measure the in-view pair midpoint over the shot; if it is off by > .05 W, slide the aim sideways (constant, in the
+            # camera's right axis) to put it at .48. Same guards; skipped if they fail.
+            mids = []
+            for f in range(0, n, 4):
+                sc.frame_set(a + f); cam.location = NC[f]; tgt.location = NT[f]; bpy.context.view_layer.update()
+                xs = [w2c(sc, cam, q).x for k, q in enumerate(H[f]) if inview(cam, q)]
+                if len(xs) >= 2: xs.sort(); mids.append((xs[0] + xs[-1]) / 2)
+            if len(mids) >= max(3, n // 12):
+                mids.sort(); off = mids[len(mids) // 2] - 0.48
+                if abs(off) > 0.05:
+                    sc.frame_set(a); right = cam.matrix_world.to_3x3().col[0].normalized()
+                    vw = 2 * math.tan(vfov / 2) * cam.data.sensor_width / max(cam.data.sensor_height, 1e-6) if cam.data.sensor_fit == 'VERTICAL' else None
+                    CC, TT = list(NC), list(NT)
+                    for f in range(n):
+                        dd = (NT[f] - NC[f]).length; wv = 2 * math.tan(vfov / 2) * dd * (sc.render.resolution_x / sc.render.resolution_y)
+                        TT[f] = NT[f] + right * (off * wv); CC[f] = NC[f] + right * (off * wv) * 0.0
+                    nb = check(CC, TT, 'pull' in name) - base
+                    print('CAMRICK_CENTER', S, 'pair mid %.2f -> .48' % (off + 0.48), 'new faults', sorted(nb)[:3])
+                    if not nb: NC, NT = CC, TT
         if b2 < b:   # v9 FIX: a camkick window follows; blend back onto the base pose over the last 10 f so there is no pop at b2 -> b2+1
             L = min(10, n - 1)
             for f in range(n - L, n):

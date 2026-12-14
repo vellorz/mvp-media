@@ -1,4 +1,4 @@
-# vendored from ygfz4h 5b20ec68 gap-audit/kit/face2/headpass.py (faces thread owns it; re-vendor on update). HP_MODE=fit runs LAST before clipgate; posetilt counters keyed _lean.
+# vendored from ygfz4h 80ae407a+ (aa395a95) gap-audit/kit/face2/headpass.py (faces thread owns it; re-vendor on update). HP_MODE=fit
 """headpass (faces thread, Dec 10 2026; owner v4 note: only the postman bobbed, hasty): ONE head-motion pass for every standing or
 seated character on a BUILT blend, so all heads live the same way (Rick FM1: the head drifts/bobs on most face-frames).
 Split with the motion thread: this pass owns <inst>_hp (head pivot: hair, hats, face cards ride it); idlefloor.py owns _lean/hands
@@ -107,7 +107,7 @@ def run():
     # headcap: keyed CYCLIC head bobs (jog/run bob on hp z, >= 6 alternating extrema in a shot) scaled down to CAP head widths
     # peak-to-peak (detrended), so no character bobs far more than the rest (owner v4: "only the postman bobs ... extreme").
     # One-off gestures (nod, startle) are left alone and only reported.
-    CAP = E('HP_CAP', .05); GCAP = E('HP_GCAP', .10); HWm = E('HW', .35)
+    CAP = E('HP_CAP', .08); GCAP = E('HP_GCAP', .10); HWm = E('HW', .35)   # CAP Dec 14: Rick walk bob .04-.37 HW p-p (Codex T092, 9 walkers); .05 clipped walkbob brisk .07
     for S, (fa, fb) in sorted(_shots(sc).items()):
         for inst in _chars(S):
             hp = O[inst + '_hp']; ad = hp.animation_data

@@ -70,5 +70,16 @@ if _os.environ.get('TUBENOMB', '1') != '0':
     for _o in bpy.data.objects:
         if _o.type == 'CURVE' and (_re.match(r'S\d\d_', _o.name) or any(_m and _m.name.startswith('arm2ink') for _m in getattr(_o.data, 'materials', []))):
             _o.cycles.use_motion_blur = False; _o.cycles.use_deform_motion = False; _tn += 1
+            if _os.environ.get('INKSHDIR'): _o.pass_index = 9      # v9: tubes are protected from the inkshadow ring (index 9)
     print('TUBENOMB', _tn)
+# INKSHADOW (v9, faces thread ygfz4h inkshadow v4 + protect 3): Rick's one line = thin lit side + heavy shadow side. Needs env
+# INKSHDIR (dir holding inkshadow.py). Sign per shot = -inkside (Dec 11/14 S12 A/B: -inkside puts the band on the screen side away
+# from the key). Idempotent (skips if inksh_mix exists). INKSH_PX overrides px (default 10 at 1440 w).
+if _os.environ.get('INKSHDIR') and _os.environ.get('INKSHADOW', '1') != '0':
+    import sys as _sys; _sys.path.insert(0, _os.environ['INKSHDIR']); import inkshadow as _ish
+    for _sc in bpy.data.scenes:
+        if not _sc.node_tree or _sc.node_tree.nodes.get('inksh_mix'): continue
+        _INK = _json.loads(_sc.get('inkside', '{}')); _SH = _json.loads(_sc['shots']) if isinstance(_sc.get('shots'), str) else {}
+        _keys = {int(v[0]): -int(_INK.get(k, 1)) for k, v in _SH.items()}
+        _ish.apply(_sc, px=float(_os.environ.get('INKSH_PX', 10)), keys=_keys or None); print('INKSHADOW_ON', _sc.name, len(_keys))
 print('NOFS_OK', [(s.name, s.render.use_freestyle) for s in bpy.data.scenes]); bpy.ops.wm.save_mainfile()

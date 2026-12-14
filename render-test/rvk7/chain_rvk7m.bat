@@ -108,6 +108,11 @@ set PLANKC1=.20,.10,.04
 set PLANKC2=.15,.075,.03
 "%B%" -b %I% -P %S%\rickfinish_post.py -- MODE=interior SAVE=%I% >> %LOG% 2>&1
 "%B%" -b %N% -P %S%\rickfinish_post.py -- MODE=interior SAVE=%N% >> %LOG% 2>&1
+rem sets yzrarr fc5352b: lettered near-foreground story prop per shot + practicals out of camera-to-character lines (S12 lamp/book)
+"%B%" -b %D% -P %S%\storyprop.py -- MODE=day SAVE=%D% >> %LOG% 2>&1
+"%B%" -b %I% -P %S%\storyprop.py -- MODE=interior SAVE=%I% >> %LOG% 2>&1
+"%B%" -b %N% -P %S%\storyprop.py -- MODE=night SAVE=%N% >> %LOG% 2>&1
+"%B%" -b %N% -P %S%\propclear.py -- SAVE=%N% SHOTS=S12 >> %LOG% 2>&1
 set SK_E=.95
 rem PC calibration (faces thread: PC heads clip ~+8 luma vs cloud stills): sk_e.txt one line overrides SK_E
 if exist %W%\sk_e.txt set /p SK_E=<%W%\sk_e.txt

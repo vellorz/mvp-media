@@ -26,7 +26,7 @@ def fix(im):
         comp = lab[sl] == i; ar = comp.sum(); ys, xs = sl; ch = ys.stop - ys.start; cw = xs.stop - xs.start
         cy = (ys.start + ys.stop) / 2; asp = cw / max(1, ch)
         if ar < 150: continue
-        if 300 <= cy <= 560 and asp >= 2.2 and ar < 6000:   # brow
+        if os.environ.get('EYEK_BROW', '0') == '1' and 300 <= cy <= 560 and asp >= 2.2 and ar < 6000:   # brow (OFF by default: owner approved eye colour only)
             thick = ar / max(1, cw); want = BROWT * HEADPX
             if thick < want:
                 k = int(min(8, round((want - thick) / 2)))

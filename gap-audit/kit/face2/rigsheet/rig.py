@@ -33,6 +33,9 @@ if os.environ.get('INKSH'):   # inkshadow test: char cards index 7, legs 9, then
 if os.environ.get('MITT16'): sys.path.insert(0,'/home/user/r31/costumes16/arms'); import mitt16; mitt16.apply()
 if os.environ.get('BODYPASS'): sys.path.insert(0,'/home/user/r31/costumes16/shade'); import bodypass; bodypass.apply()
 if os.environ.get('SKINPASS'): sys.path.insert(0,'/home/user/r31/gap-audit/kit/face2/skin'); import skinpass; skinpass.apply()
+if os.environ.get('RIGKEY')=='1':   # flat neutral-grey world, no floor: for cut-out character cards (PIL keys the green out)
+    bpy.data.objects.remove(fo); w.node_tree.nodes['Background'].inputs[0].default_value=(0.5,0.5,0.5,1)   # neutral grey: a green key world tinted hats/skin
+    for _o in [o for o in bpy.data.objects if any(t in o.name.lower() for t in ('blob','gshadow','_sh'))]: bpy.data.objects.remove(_o)
 sc.view_settings.view_transform=os.environ.get('RIGVT','Standard'); sc.camera=co; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=16; sc.cycles.use_denoising=False; r.resolution_x=PX; r.resolution_y=int(PX*1.25); r.film_transparent=False
 for i,k in enumerate(KEYS):
     sc.frame_set(i); r.filepath=f'{OUT}/{KIND}__{k}.png'; bpy.ops.render.render(write_still=True)

@@ -243,15 +243,14 @@ if os.environ.get('CAMRICK', '1') != '0':
                 NC.append(c); NT.append(tg)
             return NC, NT
         def check(NC, NT, pull):
-            bad = set()
-            sc.frame_set(a)
+            bad = set()   # v15 (Codex T101 P0): evaluate the scene at EACH sampled frame (was frozen at frame a: animated props/doors never moved)
             for f in range(0, n, 3):
-                cam.location = NC[f]; tgt.location = NT[f]; bpy.context.view_layer.update()
+                sc.frame_set(a + f); cam.location = NC[f]; tgt.location = NT[f]; bpy.context.view_layer.update()
                 early = pull and f < n * 0.6
                 if early and any(was[f]) and not any(inview(cam, p) for k, p in enumerate(H[f]) if was[f][k]): bad.add(('frame', f, -1))
                 for k, p in enumerate(H[f]):
                     if was[f][k] and not early and not inview(cam, p): bad.add(('frame', f, k))
-                    if f % 12 == 0 and was[f][k] and not clear(p, NC[f]): bad.add(('block', f, k))
+                    if f % 6 == 0 and was[f][k] and not clear(p, NC[f]): bad.add(('block', f, k))   # v15: LOS every 6 f (was 12)
             return bad
         base = check(C, T, False); print('CAMRICK_BASE', S, 'bad', len(base))
         tilt0 = TILT_H * vfov * (1 if si % 2 == 0 else -1)
@@ -310,7 +309,7 @@ if os.environ.get('CAMRICK', '1') != '0':
             else: NC, NT = build(lat, tilt, pull, ch)
             nb = check(NC, NT, pull) - base
             if name.startswith(('crash', 'ray-push')):   # v14: far starts must not sit behind/inside set geometry
-                nb |= {('lens', f, -1) for f in range(0, min(n, 36), 3) if (lambda q, r: q is not None and q != r)(lensblock(NC[f], NT[f]), lensblock(C[f], T[f]))}
+                nb |= {('lens', f, -1) for f in range(0, min(n, 36), 3) if (sc.frame_set(a + f) or True) and (lambda q, r: q is not None and q != r)(lensblock(NC[f], NT[f]), lensblock(C[f], T[f]))}   # v15: scene at that frame
             print('CAMRICK_TRY', S, name, 'new faults', sorted(nb)[:4])
             if not nb: done = (name, NC, NT); break
         if not done: print('CAMRICK', S, 'unchanged (guards)'); continue
@@ -340,6 +339,8 @@ if os.environ.get('CAMRICK', '1') != '0':
             L = min(10, n - 1)
             for f in range(n - L, n):
                 u = ease((f - (n - L) + 1) / L, 'inout'); NC[f] = NC[f].lerp(C[f], u); NT[f] = NT[f].lerp(T[f], u)
+            pb = check(NC, NT, 'pull' in name) - base   # v15 (T101 P0): the written path itself must pass the guards
+            if pb: print('CAMRICK_WARN', S, 'kick blend adds faults', sorted(pb)[:3])
         for ob, arr in ((cam, NC), (tgt, NT)):
             for f in range(n):
                 ob.location = arr[f]; ob.keyframe_insert('location', frame=a + f)

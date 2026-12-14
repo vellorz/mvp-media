@@ -169,6 +169,8 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
         import buildings as BLD
         for (cx_, y_, d_, h_, c_) in SHEDS: BLD.shed((cx_, y_, 0), 8, d_, h_, c_, face=1, nwin=2, door=True, win_lit=1.2)
     def ph(name, loc, rz=0.0, s=1.0):
+        import alibhook as _AH
+        if _AH.place(name, loc, rz, s): return
         try:
             c_, objs = R.import_gltf(P.model(name, "1k"), name)
             emp = bpy.data.objects.new("ph_" + name, None); col.objects.link(emp)

@@ -160,6 +160,8 @@ if E("KIT2", "0") == "1":   # S83 scene kit on our bookshop: scanned surfaces, r
             for sl in o.material_slots:
                 if sl.material and sl.material.name in swap: sl.material = swap[sl.material.name]
     def ph(name, loc, rz=0.0, s=1.0):
+        import alibhook as _AH
+        if _AH.place(name, loc, rz, s): return
         try:
             c_, objs = R.import_gltf(P.model(name, "1k"), name)
             emp = bpy.data.objects.new("ph_" + name, None); col.objects.link(emp)

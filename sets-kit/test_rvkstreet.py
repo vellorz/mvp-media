@@ -269,6 +269,8 @@ if E("PHOTO2", "0") == "1":   # S80 scene kit on our own street: scanned CC0 sur
 if E("PHPROPS", "0") == "1":   # DRESSING R1-R8: real CC0 street props, near edge-cut objects, small clutter by the doors
     import phfetch as P
     def ph(name, loc, rz=0.0, s=1.0):
+        import alibhook as _AH
+        if _AH.place(name, loc, rz, s): return
         try:
             c_, objs = R.import_gltf(P.model(name, "1k"), name)
             emp = bpy.data.objects.new("ph_" + name, None); col.objects.link(emp)

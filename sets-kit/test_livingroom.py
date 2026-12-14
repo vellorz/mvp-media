@@ -30,6 +30,8 @@ def plight(name, loc, w, rgb=(1.0, 0.70, 0.42), r=0.1):
     d = bpy.data.lights.new(name, "POINT"); d.energy = w; d.color = rgb; d.shadow_soft_size = r
     o = bpy.data.objects.new(name, d); o.location = loc; col.objects.link(o); return o
 def ph(name, loc, rz=0.0, s=1.0, top=None):
+    import alibhook as _AH
+    if (top is None) and _AH.place(name, loc, rz, s): return
     try:
         c_, objs = R.import_gltf(P.model(name, "1k"), name)
         emp = bpy.data.objects.new("ph_" + name, None); col.objects.link(emp)

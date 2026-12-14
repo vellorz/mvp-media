@@ -181,6 +181,8 @@ if E("DRESS", "0") == "1":   # S62: Rick packs the back third of an interior wit
 
 if E("PHPROPS", "0") == "1":   # S65: real scanned props (Poly Haven CC0) dressed by DRESSING_S65 rules (>=10 props, near edge-cut objects, small clutter, back wall >=60 % covered)
     def ph(name, loc, rz=0.0, s=1.0, drop=True):
+        import alibhook as _AH
+        if drop and _AH.place(name, loc, rz, s): return
         # S67 fix: multi-part Poly Haven models import as several root objects; parent them all to one empty so parts keep their offsets, then drop to loc z
         try:
             c_, objs = R.import_gltf(P.model(name, "1k"), name)

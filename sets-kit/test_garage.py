@@ -107,6 +107,8 @@ if E("PHPROPS", "0") == "1":   # S67: DRESSING_S65 rules with real Poly Haven CC
     import phfetch as P
     from mathutils import Vector
     def ph(name, loc, rz=0.0, s=1.0, drop=True):
+        import alibhook as _AH
+        if drop and _AH.place(name, loc, rz, s): return
         # S67 fix: multi-part Poly Haven models import as several root objects; parent them all to one empty so parts keep their offsets, then drop to loc z
         try:
             c_, objs = R.import_gltf(P.model(name, "1k"), name)

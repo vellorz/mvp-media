@@ -22,3 +22,7 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 | gestphrase (speech-locked lead gestures) | 7vfm7p 8f0af35 | after gesthold, before propkeep | GESTPHRASE=0; ACTS + LEADS; needs sound/vo_v2_narrator690.words.json |
 | framecheck (FRAME_PAIR / FRAME_EDGE) | alpiq3 c320d1d cam2/framecheck.py (sha cb29cc61) | clipgate after shot loop | PAIR_LO .42 PAIR_HI .54 EDGE .05/.95 |
 | clipgate review diffs | Codex T097 (pending) | clipgate | |
+
+## v10 candidates
+- asset library v1 (ajqd7l 8008f04b asset-lib/): alib.place / place_class, 75 Rick-calibrated props; swap raw Poly Haven set props by id (needs system python numpy + opencv-python-headless for rebuilds). Gap AZ.1, guide v2.76.
+- sets: S12 floor lamp hides grandma book f797-817 (limbread PROPHID) -> sets thread fix.

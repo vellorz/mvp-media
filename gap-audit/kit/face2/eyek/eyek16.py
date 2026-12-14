@@ -1,4 +1,6 @@
-"""eyek16 (faces thread, Dec 14 2026, faces audit gap #7, gap AU.22): Rick's eyes have a BLACK core (p10 luma 0-16, n=5) and brows
+"""OWNER APPROVED Dec 14 22:29Z: black eye centres on every face (colour only). Brow thickening is OFF (EYEK_BROW=1 opt-in, needs its own yes).
+
+eyek16 (faces thread, Dec 14 2026, faces audit gap #7, gap AU.22): Rick's eyes have a BLACK core (p10 luma 0-16, n=5) and brows
 ~.033 HW thick (area/length; ours .018-.026 in expression cards); ours are flat plum (p10 31-38).
 Card post-process on face2 head cards (1024 px, head disc ~810 px = 1 HW):
   eyes : dark components in the eye band (rows 400-700), compact (w/h < 2.2), not touching the head outline ring or the card edge ->

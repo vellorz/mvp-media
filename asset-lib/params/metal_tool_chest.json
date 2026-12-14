@@ -1,0 +1,32 @@
+{
+ "rick_class": "chest",
+ "materials": {
+  "metal_tool_chest": {
+   "cls": "painted metal",
+   "Lgain": 1.11,
+   "Cgain": 0.774,
+   "Dgain": 0.704,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 41.57,
+    "C": 40.72,
+    "hf": 4.93,
+    "Lsd": 14.57
+   },
+   "meas_r1": {
+    "L": 41.96,
+    "C": 36.06,
+    "hf": 5.5,
+    "Lsd": 15.42
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "rick_class": "lamp post",
+ "materials": {
+  "street_lamp_01": {
+   "cls": "painted metal",
+   "Lgain": 3.5,
+   "Cgain": 2.4,
+   "Dgain": 0.55,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 10.98,
+    "C": 2.24,
+    "hf": 4.73,
+    "Lsd": 6.38
+   },
+   "meas_r1": {
+    "L": 15.29,
+    "C": 3.16,
+    "hf": 15.95,
+    "Lsd": 26.1
+   }
+  },
+  "street_lamp_01_glass": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 18.04,
+    "C": 2.0,
+    "hf": 0.13,
+    "Lsd": 0.23
+   },
+   "meas_r1": {
+    "L": 20.0,
+    "C": 1.41,
+    "hf": 0.24,
+    "Lsd": 0.5
+   }
+  },
+  "street_lamp_01_bulb": {
+   "cls": "glass"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

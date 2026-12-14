@@ -1,0 +1,33 @@
+{
+ "rick_class": "shelf",
+ "materials": {
+  "wooden_bookshelf_worn": {
+   "cls": "raw wood",
+   "Lgain": 1.337,
+   "Cgain": 2.4,
+   "Dgain": 0.675,
+   "hue": 21.359,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 48.63,
+    "C": 8.49,
+    "hf": 9.57,
+    "Lsd": 17.63
+   },
+   "meas_r1": {
+    "L": 56.08,
+    "C": 21.19,
+    "hf": 8.39,
+    "Lsd": 18.82
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "rick_class": "clock",
+ "materials": {
+  "vintage_grandfather_clock_01": {
+   "cls": "painted wood",
+   "Lgain": 3.5,
+   "Cgain": 1.86,
+   "Dgain": 0.715,
+   "smooth": 0.8,
+   "meas_r0": {
+    "L": 29.02,
+    "C": 16.28,
+    "hf": 2.12,
+    "Lsd": 4.95
+   },
+   "meas_r1": {
+    "L": 43.92,
+    "C": 42.52,
+    "hf": 2.27,
+    "Lsd": 7.06
+   }
+  },
+  "vintage_grandfather_clock_01_glass": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 20.78,
+    "C": 3.16,
+    "hf": 0.45,
+    "Lsd": 2.79
+   },
+   "meas_r1": {
+    "L": 32.16,
+    "C": 1.0,
+    "hf": 0.38,
+    "Lsd": 3.43
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

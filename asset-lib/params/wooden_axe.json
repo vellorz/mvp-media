@@ -1,0 +1,33 @@
+{
+ "rick_class": "tool",
+ "materials": {
+  "wooden_axe": {
+   "cls": "raw wood",
+   "Lgain": 1.161,
+   "Cgain": 1.244,
+   "Dgain": 0.707,
+   "hue": -0.853,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 52.16,
+    "C": 26.57,
+    "hf": 9.3,
+    "Lsd": 13.12
+   },
+   "meas_r1": {
+    "L": 56.47,
+    "C": 32.89,
+    "hf": 7.98,
+    "Lsd": 12.85
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

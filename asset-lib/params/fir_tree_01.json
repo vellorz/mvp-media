@@ -1,0 +1,33 @@
+{
+ "rick_class": "tree",
+ "materials": {
+  "fir_tree_01_twig": {
+   "cls": "foliage",
+   "Lgain": 3.5,
+   "Cgain": 2.158,
+   "Dgain": 1.265,
+   "hue": 1.119,
+   "smooth": 0,
+   "meas_r0": {
+    "L": 15.29,
+    "C": 13.6,
+    "hf": 5.69,
+    "Lsd": 6.82
+   },
+   "meas_r1": {
+    "L": 40.39,
+    "C": 42.19,
+    "hf": 9.43,
+    "Lsd": 11.18
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "tree trunk"
+ }
+}

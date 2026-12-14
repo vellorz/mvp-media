@@ -1,0 +1,33 @@
+{
+ "rick_class": "barrel",
+ "materials": {
+  "wine_barrel_01": {
+   "cls": "raw wood",
+   "Lgain": 3.244,
+   "Cgain": 2.062,
+   "Dgain": 1.0,
+   "hue": 7.555,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 34.12,
+    "C": 13.45,
+    "hf": 3.11,
+    "Lsd": 10.93
+   },
+   "meas_r1": {
+    "L": 48.24,
+    "C": 33.12,
+    "hf": 3.17,
+    "Lsd": 9.13
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "rick_class": "bench",
+ "materials": {
+  "painted_wooden_bench": {
+   "cls": "painted wood",
+   "Lgain": 3.5,
+   "Cgain": 2.4,
+   "Dgain": 0.828,
+   "smooth": 0.8,
+   "meas_r0": {
+    "L": 25.49,
+    "C": 12.08,
+    "hf": 2.27,
+    "Lsd": 8.53
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

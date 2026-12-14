@@ -1,0 +1,32 @@
+{
+ "rick_class": "crate",
+ "materials": {
+  "military_crate_m_01": {
+   "cls": "painted wood",
+   "Lgain": 1.772,
+   "Cgain": 2.4,
+   "Dgain": 0.454,
+   "smooth": 0.8,
+   "meas_r0": {
+    "L": 42.75,
+    "C": 13.04,
+    "hf": 3.51,
+    "Lsd": 5.12
+   },
+   "meas_r1": {
+    "L": 53.73,
+    "C": 32.25,
+    "hf": 2.93,
+    "Lsd": 6.28
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

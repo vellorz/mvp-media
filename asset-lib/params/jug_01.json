@@ -1,0 +1,32 @@
+{
+ "rick_class": "jar",
+ "materials": {
+  "jug_01": {
+   "cls": "plastic",
+   "Lgain": 0.522,
+   "Cgain": 1.927,
+   "Dgain": 0.3,
+   "smooth": 0.8,
+   "meas_r0": {
+    "L": 85.88,
+    "C": 17.03,
+    "hf": 11.11,
+    "Lsd": 19.72
+   },
+   "meas_r1": {
+    "L": 79.22,
+    "C": 30.02,
+    "hf": 4.83,
+    "Lsd": 12.36
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "plastic"
+ }
+}

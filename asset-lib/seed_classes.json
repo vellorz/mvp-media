@@ -1,0 +1,432 @@
+{
+"barrel_03": [
+"barrel",
+"painted metal",
+{}
+],
+"wine_barrel_01": [
+"barrel",
+"raw wood",
+{}
+],
+"wooden_crate_01": [
+"crate",
+"raw wood",
+{}
+],
+"wooden_crate_02": [
+"crate",
+"raw wood",
+{}
+],
+"old_military_crate": [
+"crate",
+"painted wood",
+{}
+],
+"treasure_chest": [
+"chest",
+"raw wood",
+{}
+],
+"vintage_suitcase": [
+"chest",
+"leather",
+{}
+],
+"wooden_bucket_01": [
+"washtub",
+"raw wood",
+{}
+],
+"wicker_basket_01": [
+"basket",
+"raw wood",
+{}
+],
+"wooden_ladder": [
+"ladder",
+"raw wood",
+{}
+],
+"wooden_lantern_01": [
+"lantern",
+"raw wood",
+{
+"wooden_lantern_01_glass": "glass"
+}
+],
+"vintage_oil_lamp": [
+"lantern",
+"bare metal",
+{
+"vintage_oil_lamp_glass": "glass",
+"vintage_oil_lamp_flame": "glass"
+}
+],
+"street_lamp_01": [
+"lamp post",
+"painted metal",
+{
+"street_lamp_01_glass": "glass",
+"street_lamp_01_bulb": "glass"
+}
+],
+"street_lamp_02": [
+"lamp post",
+"painted metal",
+{
+"street_lamp_02_glass": "glass",
+"street_lamp_02_bulb": "glass"
+}
+],
+"fire_hydrant": [
+"street prop",
+"painted metal",
+{}
+],
+"tool_cart": [
+"tool rack",
+"painted metal",
+{}
+],
+"metal_tool_chest": [
+"chest",
+"painted metal",
+{}
+],
+"hand_truck": [
+"cart",
+"painted metal",
+{}
+],
+"wooden_axe": [
+"tool",
+"raw wood",
+{}
+],
+"jug_01": [
+"jar",
+"plastic",
+{}
+],
+"brass_pot_01": [
+"pot",
+"bare metal",
+{}
+],
+"wine_bottles_01": [
+"bottle",
+"glass",
+{}
+],
+"mantel_clock_01": [
+"clock",
+"painted wood",
+{
+"mantel_clock_01_glass": "glass"
+}
+],
+"vintage_radio_transceiver": [
+"radio",
+"painted metal",
+{}
+],
+"painted_wooden_chair_01": [
+"chair",
+"painted wood",
+{}
+],
+"dining_chair_02": [
+"chair",
+"leather",
+{}
+],
+"painted_wooden_table": [
+"table",
+"painted wood",
+{}
+],
+"round_wooden_table_01": [
+"table",
+"raw wood",
+{}
+],
+"metal_office_desk": [
+"desk",
+"painted metal",
+{}
+],
+"painted_wooden_bench": [
+"bench",
+"painted wood",
+{}
+],
+"painted_wooden_cabinet": [
+"cabinet",
+"painted wood",
+{}
+],
+"painted_wooden_sofa": [
+"sofa",
+"painted wood",
+{}
+],
+"wooden_stool_01": [
+"stool",
+"raw wood",
+{}
+],
+"old_bed_frame": [
+"bed",
+"painted metal",
+{}
+],
+"wooden_bookshelf_worn": [
+"shelf",
+"raw wood",
+{}
+],
+"vintage_grandfather_clock_01": [
+"clock",
+"painted wood",
+{
+"vintage_grandfather_clock_01_glass": "glass"
+}
+],
+"large_castle_door": [
+"door",
+"raw wood",
+{}
+],
+"jacaranda_tree": [
+"tree",
+"tree trunk",
+{
+"jacaranda_tree_leaves": "foliage"
+}
+],
+"island_tree_02": [
+"tree",
+"tree trunk",
+{
+"island_tree_02_leaves": "foliage"
+}
+],
+"fir_tree_01": [
+"tree",
+"tree trunk",
+{
+"fir_tree_01_twig": "foliage"
+}
+],
+"pine_tree_01": [
+"tree",
+"tree trunk",
+{
+"pine_tree_01_twig": "foliage"
+}
+],
+"tree_small_02": [
+"tree",
+"tree trunk",
+{
+"tree_small_02_leaves": "foliage"
+}
+],
+"cement_bag": [
+"sack",
+"fabric",
+{}
+],
+"rusted_spade_01": [
+"tool",
+"painted metal",
+{}
+],
+"large_iron_gate": [
+"gate",
+"painted metal",
+{}
+],
+"potted_plant_01": [
+"potted plant",
+"plastic",
+{
+"potted_plant_01_leaves": "foliage"
+}
+],
+"potted_plant_02": [
+"potted plant",
+"plastic",
+{
+"potted_plant_02_leaves": "foliage"
+}
+],
+"planter_pot_clay": [
+"pot",
+"plastic",
+{}
+],
+"television_02": [
+"monitor",
+"plastic",
+{}
+],
+"brass_candleholders": [
+"candle",
+"bare metal",
+{
+"brass_candleholders_flame": "glass",
+"brass_candleholders_candles": "paper"
+}
+],
+"book_encyclopedia_set_01": [
+"books",
+"leather",
+{
+"book_encyclopedia_set_01_paper": "paper"
+}
+],
+"cannon_01": [
+"cannon",
+"painted metal",
+{}
+],
+"kite_shield": [
+"armor stand",
+"painted wood",
+{
+"kite_shield_clamps_and_trim": "bare metal"
+}
+],
+"tree_stump_01": [
+"tree",
+"tree trunk",
+{}
+],
+"boulder_01": [
+"rock",
+"stone",
+{}
+],
+"wooden_military_crate": [
+"crate",
+"painted wood",
+{}
+],
+"metal_jerrycan": [
+"jar",
+"painted metal",
+{}
+],
+"metal_trash_can": [
+"street prop",
+"painted metal",
+{}
+],
+"old_tyre": [
+"tire",
+"rubber",
+{}
+],
+"lifebuoy": [
+"harbour prop",
+"plastic",
+{}
+],
+"ocean_buoy": [
+"harbour prop",
+"painted metal",
+{}
+],
+"wooden_ladder_02": [
+"ladder",
+"raw wood",
+{}
+],
+"horse_statue_01": [
+"statue",
+"bare metal",
+{
+"horse_statue_01_base": "stone"
+}
+],
+"plastic_crate_01": [
+"crate",
+"plastic",
+{}
+],
+"wooden_bucket_02": [
+"washtub",
+"raw wood",
+{}
+],
+"wicker_basket_02": [
+"basket",
+"raw wood",
+{}
+],
+"lantern_chandelier_01": [
+"lantern",
+"bare metal",
+{
+"lantern_chandelier_01_glass": "glass",
+"lantern_chandelier_01_lamp": "glass"
+}
+],
+"vintage_telephone_wall_clock": [
+"phone",
+"painted wood",
+{
+"vintage_telephone_wall_clock_glass": "glass"
+}
+],
+"hanging_industrial_lamp": [
+"lantern",
+"painted metal",
+{
+"hanging_industrial_lamp_glass": "glass"
+}
+],
+"wooden_candlestick": [
+"candle",
+"raw wood",
+{}
+],
+"small_oil_can_01": [
+"jar",
+"painted metal",
+{}
+],
+"handcart": [
+"cart",
+"raw wood",
+{},
+"own-built"
+],
+"ridge_tent": [
+"tent",
+"fabric",
+{},
+"own-built"
+],
+"banner_hanging": [
+"banner",
+"fabric",
+{},
+"own-built"
+],
+"minecart": [
+"minecart",
+"painted wood",
+{},
+"own-built"
+],
+"rail_track_4m": [
+"rail track",
+"raw wood",
+{},
+"own-built"
+]
+}

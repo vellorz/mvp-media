@@ -1,0 +1,33 @@
+{
+ "rick_class": "basket",
+ "materials": {
+  "wicker_basket_01": {
+   "cls": "raw wood",
+   "Lgain": 3.305,
+   "Cgain": 2.283,
+   "Dgain": 0.35,
+   "hue": 3.615,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 33.73,
+    "C": 11.7,
+    "hf": 15.74,
+    "Lsd": 15.56
+   },
+   "meas_r1": {
+    "L": 48.24,
+    "C": 33.24,
+    "hf": 17.89,
+    "Lsd": 17.96
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "rick_class": "ladder",
+ "materials": {
+  "wooden_ladder": {
+   "cls": "raw wood",
+   "Lgain": 2.628,
+   "Cgain": 2.4,
+   "Dgain": 1.0,
+   "hue": 7.045,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 36.47,
+    "C": 11.18,
+    "hf": 4.07,
+    "Lsd": 8.01
+   },
+   "meas_r1": {
+    "L": 50.98,
+    "C": 30.08,
+    "hf": 4.25,
+    "Lsd": 10.42
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

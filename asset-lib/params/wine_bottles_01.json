@@ -1,0 +1,148 @@
+{
+ "rick_class": "bottle",
+ "materials": {
+  "wine_bottles_01_clearwater": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 99.61,
+    "C": 0.0,
+    "hf": 12.2,
+    "Lsd": 15.73
+   },
+   "meas_r1": {
+    "L": 99.22,
+    "C": 0.0,
+    "hf": 13.44,
+    "Lsd": 16.88
+   }
+  },
+  "wine_bottles_01_ftero_vinea_01": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 95.69,
+    "C": 1.0,
+    "hf": 8.48,
+    "Lsd": 7.27
+   },
+   "meas_r1": {
+    "L": 93.33,
+    "C": 0.0,
+    "hf": 9.25,
+    "Lsd": 8.69
+   }
+  },
+  "wine_bottles_01_ftero_vinea_02": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 93.73,
+    "C": 1.0,
+    "hf": 16.56,
+    "Lsd": 15.74
+   },
+   "meas_r1": {
+    "L": 93.73,
+    "C": 1.0,
+    "hf": 12.56,
+    "Lsd": 10.35
+   }
+  },
+  "wine_bottles_01_glass_clear": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 28.63,
+    "C": 24.35,
+    "hf": 1.98,
+    "Lsd": 5.17
+   },
+   "meas_r1": {
+    "L": 28.63,
+    "C": 27.31,
+    "hf": 2.49,
+    "Lsd": 6.47
+   }
+  },
+  "wine_bottles_01_glass_green": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 19.22,
+    "C": 10.3,
+    "hf": 0.73,
+    "Lsd": 1.85
+   },
+   "meas_r1": {
+    "L": 19.61,
+    "C": 12.17,
+    "hf": 0.77,
+    "Lsd": 2.71
+   }
+  },
+  "wine_bottles_01_glass_orange": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 19.61,
+    "C": 15.81,
+    "hf": 5.01,
+    "Lsd": 9.01
+   },
+   "meas_r1": {
+    "L": 22.75,
+    "C": 23.26,
+    "hf": 4.12,
+    "Lsd": 6.47
+   }
+  },
+  "wine_bottles_01_glass_yellow": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 48.24,
+    "C": 14.56,
+    "hf": 2.03,
+    "Lsd": 3.28
+   },
+   "meas_r1": {
+    "L": 49.02,
+    "C": 14.56,
+    "hf": 2.52,
+    "Lsd": 3.56
+   }
+  },
+  "wine_bottles_01_intertwine": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 21.57,
+    "C": 1.41,
+    "hf": 36.74,
+    "Lsd": 36.46
+   },
+   "meas_r1": {
+    "L": 15.29,
+    "C": 2.24,
+    "hf": 37.46,
+    "Lsd": 39.04
+   }
+  },
+  "wine_bottles_01_seal_cork": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 43.92,
+    "C": 26.93,
+    "hf": 8.16,
+    "Lsd": 24.81
+   },
+   "meas_r1": {
+    "L": 43.14,
+    "C": 27.46,
+    "hf": 9.25,
+    "Lsd": 17.38
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "glass"
+ }
+}

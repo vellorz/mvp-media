@@ -1,0 +1,33 @@
+{
+ "rick_class": "crate",
+ "materials": {
+  "wooden_crate_01": {
+   "cls": "raw wood",
+   "Lgain": 2.613,
+   "Cgain": 1.308,
+   "Dgain": 1.0,
+   "hue": 16.283,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 35.69,
+    "C": 24.08,
+    "hf": 2.33,
+    "Lsd": 4.52
+   },
+   "meas_r1": {
+    "L": 52.16,
+    "C": 33.96,
+    "hf": 2.21,
+    "Lsd": 6.15
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

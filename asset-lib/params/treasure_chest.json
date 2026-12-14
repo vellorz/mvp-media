@@ -1,0 +1,33 @@
+{
+ "rick_class": "chest",
+ "materials": {
+  "treasure_chest": {
+   "cls": "raw wood",
+   "Lgain": 2.293,
+   "Cgain": 1.821,
+   "Dgain": 1.0,
+   "hue": 22.117,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 37.65,
+    "C": 16.28,
+    "hf": 3.7,
+    "Lsd": 6.91
+   },
+   "meas_r1": {
+    "L": 53.33,
+    "C": 32.31,
+    "hf": 3.56,
+    "Lsd": 9.16
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

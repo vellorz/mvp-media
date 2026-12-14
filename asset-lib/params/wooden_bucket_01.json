@@ -1,0 +1,33 @@
+{
+ "rick_class": "washtub",
+ "materials": {
+  "wooden_bucket_01": {
+   "cls": "raw wood",
+   "Lgain": 3.106,
+   "Cgain": 1.409,
+   "Dgain": 1.0,
+   "hue": 14.922,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 32.94,
+    "C": 21.1,
+    "hf": 2.51,
+    "Lsd": 6.23
+   },
+   "meas_r1": {
+    "L": 50.98,
+    "C": 35.11,
+    "hf": 2.53,
+    "Lsd": 8.9
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

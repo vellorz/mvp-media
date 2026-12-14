@@ -1,0 +1,33 @@
+{
+ "rick_class": "door",
+ "materials": {
+  "large_castle_door": {
+   "cls": "raw wood",
+   "Lgain": 3.5,
+   "Cgain": 2.4,
+   "Dgain": 1.0,
+   "hue": 13.438,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 29.41,
+    "C": 8.6,
+    "hf": 3.78,
+    "Lsd": 6.51
+   },
+   "meas_r1": {
+    "L": 47.06,
+    "C": 25.63,
+    "hf": 4.65,
+    "Lsd": 10.42
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

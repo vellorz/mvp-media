@@ -1,0 +1,1600 @@
+[
+ {
+  "frame": "r21_002.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "bright red",
+  "side": "lit",
+  "box": [
+   300,
+   600,
+   420,
+   635
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "hood top"
+ },
+ {
+  "frame": "r21_002.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "dark red",
+  "side": "shade",
+  "box": [
+   110,
+   605,
+   160,
+   655
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "side door, shaded"
+ },
+ {
+  "frame": "r21_004.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "bright red",
+  "side": "lit",
+  "box": [
+   430,
+   770,
+   620,
+   960
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "door, close-up"
+ },
+ {
+  "frame": "r21_004.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "white",
+  "side": "lit",
+  "box": [
+   90,
+   318,
+   210,
+   365
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "white SUV hood"
+ },
+ {
+  "frame": "r21_004.jpg",
+  "cls": "car",
+  "material": "glass",
+  "colour": "pale blue-grey",
+  "side": "flat",
+  "box": [
+   405,
+   410,
+   450,
+   480
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "side window with reflections"
+ },
+ {
+  "frame": "r21_004.jpg",
+  "cls": "car",
+  "material": "glass",
+  "colour": "dark blue-grey",
+  "side": "flat",
+  "box": [
+   60,
+   160,
+   220,
+   230
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "SUV windshield, interior visible"
+ },
+ {
+  "frame": "r21_005.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "white",
+  "side": "lit",
+  "box": [
+   80,
+   335,
+   500,
+   390
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "SUV hood front"
+ },
+ {
+  "frame": "r21_005.jpg",
+  "cls": "car",
+  "material": "plastic",
+  "colour": "dark navy",
+  "side": "shade",
+  "box": [
+   180,
+   440,
+   350,
+   520
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "SUV grille panel"
+ },
+ {
+  "frame": "r21_005.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "red",
+  "side": "lit",
+  "box": [
+   580,
+   960,
+   700,
+   1180
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "rear quarter panel"
+ },
+ {
+  "frame": "r21_011.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "red",
+  "side": "lit",
+  "box": [
+   20,
+   665,
+   190,
+   770
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "front door in sun"
+ },
+ {
+  "frame": "r21_011.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "red",
+  "side": "lit",
+  "box": [
+   390,
+   700,
+   480,
+   770
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "rear quarter"
+ },
+ {
+  "frame": "r21_011.jpg",
+  "cls": "tree canopy",
+  "material": "foliage",
+  "colour": "light green",
+  "side": "lit",
+  "box": [
+   560,
+   480,
+   630,
+   530
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "round lumpy canopy"
+ },
+ {
+  "frame": "r21_014.jpg",
+  "cls": "bed",
+  "material": "plastic",
+  "colour": "white",
+  "side": "lit",
+  "box": [
+   340,
+   745,
+   460,
+   785
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "hospital bed footboard"
+ },
+ {
+  "frame": "r21_014.jpg",
+  "cls": "bed",
+  "material": "fabric",
+  "colour": "pale blue",
+  "side": "lit",
+  "box": [
+   285,
+   700,
+   375,
+   726
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "bed blanket"
+ },
+ {
+  "frame": "r21_014.jpg",
+  "cls": "bed",
+  "material": "painted metal",
+  "colour": "near black",
+  "side": "shade",
+  "box": [
+   300,
+   830,
+   410,
+   858
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "shadowed underside of bed"
+ },
+ {
+  "frame": "r21_014.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "red",
+  "side": "lit",
+  "box": [
+   525,
+   650,
+   570,
+   700
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "door"
+ },
+ {
+  "frame": "r21_014.jpg",
+  "cls": "tool",
+  "material": "plastic",
+  "colour": "yellow-green",
+  "side": "lit",
+  "box": [
+   225,
+   1035,
+   285,
+   1052
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "lawn sprinkler"
+ },
+ {
+  "frame": "r21_017.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "bright red",
+  "side": "lit",
+  "box": [
+   250,
+   770,
+   520,
+   860
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "door, near"
+ },
+ {
+  "frame": "r21_017.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "red",
+  "side": "lit",
+  "box": [
+   20,
+   900,
+   150,
+   1020
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "front fender with highlight streak"
+ },
+ {
+  "frame": "r21_017.jpg",
+  "cls": "car",
+  "material": "glass",
+  "colour": "dark grey",
+  "side": "flat",
+  "box": [
+   435,
+   610,
+   500,
+   665
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "rear side window"
+ },
+ {
+  "frame": "r21_017.jpg",
+  "cls": "tree canopy",
+  "material": "foliage",
+  "colour": "mid green",
+  "side": "lit",
+  "box": [
+   10,
+   300,
+   90,
+   380
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "roadside tree"
+ },
+ {
+  "frame": "r21_019.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "teal",
+  "side": "lit",
+  "box": [
+   505,
+   648,
+   675,
+   700
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "side doors"
+ },
+ {
+  "frame": "r21_019.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "red",
+  "side": "shade",
+  "box": [
+   120,
+   700,
+   205,
+   790
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "rear panel facing camera"
+ },
+ {
+  "frame": "r21_019.jpg",
+  "cls": "tree canopy",
+  "material": "foliage",
+  "colour": "bright green",
+  "side": "lit",
+  "box": [
+   455,
+   305,
+   530,
+   330
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r21_020.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "pink-red",
+  "side": "lit",
+  "box": [
+   230,
+   715,
+   640,
+   790
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "hood, dusk light"
+ },
+ {
+  "frame": "r21_020.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "red",
+  "side": "shade",
+  "box": [
+   490,
+   855,
+   610,
+   935
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "front face below grille"
+ },
+ {
+  "frame": "r21_020.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "red",
+  "side": "shade",
+  "box": [
+   175,
+   870,
+   235,
+   990
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "front corner"
+ },
+ {
+  "frame": "r21_020.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "blue-grey",
+  "side": "lit",
+  "box": [
+   10,
+   670,
+   90,
+   720
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "adjacent car hood"
+ },
+ {
+  "frame": "r21_026.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "teal-green",
+  "side": "lit",
+  "box": [
+   350,
+   665,
+   520,
+   720
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "hood, dusk"
+ },
+ {
+  "frame": "r21_026.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "black",
+  "side": "lit",
+  "box": [
+   60,
+   510,
+   200,
+   550
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "black pickup hood"
+ },
+ {
+  "frame": "r21_026.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "red",
+  "side": "shade",
+  "box": [
+   10,
+   1000,
+   130,
+   1120
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "foreground car door lower"
+ },
+ {
+  "frame": "r21_026.jpg",
+  "cls": "tree canopy",
+  "material": "foliage",
+  "colour": "green",
+  "side": "lit",
+  "box": [
+   325,
+   72,
+   400,
+   112
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r21_034.jpg",
+  "cls": "sign board",
+  "material": "painted metal",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   90,
+   785,
+   250,
+   845
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "desk plaque, has engraved text"
+ },
+ {
+  "frame": "r21_034.jpg",
+  "cls": "sign board",
+  "material": "raw wood",
+  "colour": "light tan",
+  "side": "lit",
+  "box": [
+   85,
+   856,
+   262,
+   872
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "plaque wooden base"
+ },
+ {
+  "frame": "r21_034.jpg",
+  "cls": "desk",
+  "material": "leather",
+  "colour": "teal green",
+  "side": "lit",
+  "box": [
+   60,
+   960,
+   640,
+   1030
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "desk top inlay, pen excluded"
+ },
+ {
+  "frame": "r21_034.jpg",
+  "cls": "desk",
+  "material": "painted wood",
+  "colour": "orange-brown",
+  "side": "shade",
+  "box": [
+   300,
+   1170,
+   700,
+   1270
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "yes",
+  "note": "desk front"
+ },
+ {
+  "frame": "r21_034.jpg",
+  "cls": "desk",
+  "material": "painted wood",
+  "colour": "orange-brown",
+  "side": "lit",
+  "box": [
+   400,
+   1075,
+   700,
+   1115
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "yes",
+  "note": "desk front upper band"
+ },
+ {
+  "frame": "r21_034.jpg",
+  "cls": "phone",
+  "material": "plastic",
+  "colour": "black",
+  "side": "shade",
+  "box": [
+   520,
+   855,
+   640,
+   895
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "desk telephone body"
+ },
+ {
+  "frame": "r21_038.jpg",
+  "cls": "toy",
+  "material": "plastic",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   510,
+   965,
+   620,
+   1005
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "rubber duck body"
+ },
+ {
+  "frame": "r21_038.jpg",
+  "cls": "cushion",
+  "material": "plastic",
+  "colour": "rainbow striped",
+  "side": "lit",
+  "box": [
+   70,
+   790,
+   180,
+   835
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "stacked pool float"
+ },
+ {
+  "frame": "r21_038.jpg",
+  "cls": "lantern",
+  "material": "painted metal",
+  "colour": "warm grey-brown",
+  "side": "lit",
+  "box": [
+   495,
+   535,
+   535,
+   590
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "wall sconce"
+ },
+ {
+  "frame": "r21_038.jpg",
+  "cls": "fence",
+  "material": "painted wood",
+  "colour": "brown",
+  "side": "lit",
+  "box": [
+   145,
+   665,
+   210,
+   712
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "night, warm lights"
+ },
+ {
+  "frame": "r21_040.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "lime green",
+  "side": "lit",
+  "box": [
+   625,
+   685,
+   700,
+   750
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "sports car body, night"
+ },
+ {
+  "frame": "r21_045.jpg",
+  "cls": "car",
+  "material": "other",
+  "colour": "dark brown woodgrain",
+  "side": "lit",
+  "box": [
+   40,
+   885,
+   230,
+   965
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "woodgrain vinyl panel, rainy"
+ },
+ {
+  "frame": "r21_045.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "cream",
+  "side": "lit",
+  "box": [
+   100,
+   805,
+   240,
+   836
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "door strip above wood panel"
+ },
+ {
+  "frame": "r21_045.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "cream",
+  "side": "lit",
+  "box": [
+   330,
+   460,
+   600,
+   500
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "roof"
+ },
+ {
+  "frame": "r21_048.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "dark red",
+  "side": "shade",
+  "box": [
+   180,
+   655,
+   340,
+   715
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "rear, rainy, light bar above"
+ },
+ {
+  "frame": "r21_048.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "white",
+  "side": "lit",
+  "box": [
+   150,
+   790,
+   380,
+   825
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "own hood seen from inside"
+ },
+ {
+  "frame": "r21_048.jpg",
+  "cls": "dashboard",
+  "material": "plastic",
+  "colour": "dark grey",
+  "side": "shade",
+  "box": [
+   440,
+   940,
+   700,
+   1000
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r21_061.jpg",
+  "cls": "seat",
+  "material": "fabric",
+  "colour": "grey-green",
+  "side": "lit",
+  "box": [
+   30,
+   700,
+   140,
+   880
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "seat back seen through windshield"
+ },
+ {
+  "frame": "r21_061.jpg",
+  "cls": "camera",
+  "material": "plastic",
+  "colour": "black",
+  "side": "shade",
+  "box": [
+   245,
+   450,
+   295,
+   540
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "dash camera body"
+ },
+ {
+  "frame": "r21_062.jpg",
+  "cls": "seat",
+  "material": "fabric",
+  "colour": "tan",
+  "side": "lit",
+  "box": [
+   30,
+   700,
+   140,
+   880
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "quilted seat back"
+ },
+ {
+  "frame": "r21_062.jpg",
+  "cls": "seat",
+  "material": "fabric",
+  "colour": "tan",
+  "side": "shade",
+  "box": [
+   168,
+   700,
+   205,
+   880
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "seat bolster"
+ },
+ {
+  "frame": "r22_001.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   525,
+   835,
+   595,
+   895
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "device box front face"
+ },
+ {
+  "frame": "r22_001.jpg",
+  "cls": "crate",
+  "material": "raw wood",
+  "colour": "tan",
+  "side": "shade",
+  "box": [
+   420,
+   800,
+   490,
+   950
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "perforated side"
+ },
+ {
+  "frame": "r22_001.jpg",
+  "cls": "crate",
+  "material": "raw wood",
+  "colour": "light tan",
+  "side": "lit",
+  "box": [
+   525,
+   1005,
+   600,
+   1030
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "base block"
+ },
+ {
+  "frame": "r22_002.jpg",
+  "cls": "board",
+  "material": "raw wood",
+  "colour": "tan",
+  "side": "lit",
+  "box": [
+   420,
+   700,
+   560,
+   860
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "big wooden panel"
+ },
+ {
+  "frame": "r22_002.jpg",
+  "cls": "tool",
+  "material": "painted metal",
+  "colour": "black",
+  "side": "lit",
+  "box": [
+   230,
+   580,
+   300,
+   650
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "nozzle/igniter head"
+ },
+ {
+  "frame": "r22_002.jpg",
+  "cls": "board",
+  "material": "painted wood",
+  "colour": "black",
+  "side": "shade",
+  "box": [
+   560,
+   300,
+   700,
+   620
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "dark panel"
+ },
+ {
+  "frame": "r22_003.jpg",
+  "cls": "pavilion roof",
+  "material": "other",
+  "colour": "grey",
+  "side": "lit",
+  "box": [
+   400,
+   560,
+   560,
+   620
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "ceramic roof tiles"
+ },
+ {
+  "frame": "r22_003.jpg",
+  "cls": "post",
+  "material": "painted wood",
+  "colour": "red",
+  "side": "shade",
+  "box": [
+   578,
+   800,
+   598,
+   940
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "pavilion pillar"
+ },
+ {
+  "frame": "r22_003.jpg",
+  "cls": "banner",
+  "material": "fabric",
+  "colour": "royal blue",
+  "side": "lit",
+  "box": [
+   180,
+   684,
+   228,
+   706
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_007.jpg",
+  "cls": "grindstone",
+  "material": "stone",
+  "colour": "beige",
+  "side": "lit",
+  "box": [
+   395,
+   715,
+   450,
+   790
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_007.jpg",
+  "cls": "bench",
+  "material": "raw wood",
+  "colour": "tan",
+  "side": "lit",
+  "box": [
+   380,
+   815,
+   450,
+   838
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_015.jpg",
+  "cls": "board",
+  "material": "raw wood",
+  "colour": "golden tan",
+  "side": "lit",
+  "box": [
+   150,
+   520,
+   350,
+   605
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "perforated panel"
+ },
+ {
+  "frame": "r22_015.jpg",
+  "cls": "crate",
+  "material": "raw wood",
+  "colour": "golden",
+  "side": "lit",
+  "box": [
+   140,
+   475,
+   350,
+   495
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "frame top bar"
+ },
+ {
+  "frame": "r22_015.jpg",
+  "cls": "cart",
+  "material": "raw wood",
+  "colour": "dark brown",
+  "side": "shade",
+  "box": [
+   130,
+   690,
+   360,
+   712
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_016.jpg",
+  "cls": "board",
+  "material": "raw wood",
+  "colour": "golden tan",
+  "side": "lit",
+  "box": [
+   110,
+   520,
+   360,
+   630
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "perforated panel"
+ },
+ {
+  "frame": "r22_016.jpg",
+  "cls": "cart",
+  "material": "raw wood",
+  "colour": "tan",
+  "side": "lit",
+  "box": [
+   90,
+   700,
+   320,
+   722
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_017.jpg",
+  "cls": "board",
+  "material": "raw wood",
+  "colour": "golden tan",
+  "side": "lit",
+  "box": [
+   570,
+   270,
+   640,
+   520
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "close-up, hole-free strip"
+ },
+ {
+  "frame": "r22_017.jpg",
+  "cls": "board",
+  "material": "raw wood",
+  "colour": "golden tan",
+  "side": "shade",
+  "box": [
+   200,
+   300,
+   500,
+   600
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "perforated area"
+ },
+ {
+  "frame": "r22_023.jpg",
+  "cls": "rope",
+  "material": "other",
+  "colour": "straw yellow",
+  "side": "lit",
+  "box": [
+   520,
+   930,
+   580,
+   952
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "coil"
+ },
+ {
+  "frame": "r22_032.jpg",
+  "cls": "lantern",
+  "material": "paper",
+  "colour": "warm yellow",
+  "side": "lit",
+  "box": [
+   182,
+   335,
+   208,
+   365
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "emissive, night"
+ },
+ {
+  "frame": "r22_036.jpg",
+  "cls": "lantern",
+  "material": "paper",
+  "colour": "warm yellow",
+  "side": "lit",
+  "box": [
+   390,
+   930,
+   430,
+   995
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "emissive, night rain"
+ },
+ {
+  "frame": "r22_036.jpg",
+  "cls": "rug",
+  "material": "fabric",
+  "colour": "purple",
+  "side": "lit",
+  "box": [
+   440,
+   735,
+   660,
+   755
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "quilted cover"
+ },
+ {
+  "frame": "r22_036.jpg",
+  "cls": "rods",
+  "material": "raw wood",
+  "colour": "golden",
+  "side": "lit",
+  "box": [
+   450,
+   790,
+   640,
+   860
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "bamboo rod bundle"
+ },
+ {
+  "frame": "r22_049.jpg",
+  "cls": "rug",
+  "material": "fabric",
+  "colour": "magenta",
+  "side": "lit",
+  "box": [
+   440,
+   575,
+   600,
+   625
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "yes",
+  "note": "quilted cover"
+ },
+ {
+  "frame": "r22_049.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   460,
+   655,
+   605,
+   698
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "scale pattern"
+ },
+ {
+  "frame": "r22_050.jpg",
+  "cls": "crate",
+  "material": "raw wood",
+  "colour": "orange",
+  "side": "lit",
+  "box": [
+   457,
+   600,
+   475,
+   680
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_053.jpg",
+  "cls": "cart",
+  "material": "raw wood",
+  "colour": "orange",
+  "side": "lit",
+  "box": [
+   130,
+   700,
+   420,
+   745
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_053.jpg",
+  "cls": "cart",
+  "material": "raw wood",
+  "colour": "orange",
+  "side": "lit",
+  "box": [
+   500,
+   862,
+   640,
+   912
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_053.jpg",
+  "cls": "rope",
+  "material": "other",
+  "colour": "dark grey",
+  "side": "shade",
+  "box": [
+   445,
+   720,
+   470,
+   840
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "fuse"
+ },
+ {
+  "frame": "r22_057.jpg",
+  "cls": "rocket",
+  "material": "raw wood",
+  "colour": "golden yellow",
+  "side": "lit",
+  "box": [
+   322,
+   620,
+   342,
+   760
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "bamboo shaft"
+ },
+ {
+  "frame": "r22_057.jpg",
+  "cls": "rocket",
+  "material": "paper",
+  "colour": "brown",
+  "side": "lit",
+  "box": [
+   360,
+   470,
+   400,
+   580
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_057.jpg",
+  "cls": "rocket",
+  "material": "paper",
+  "colour": "cream",
+  "side": "lit",
+  "box": [
+   412,
+   470,
+   450,
+   580
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_057.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "orange",
+  "side": "lit",
+  "box": [
+   50,
+   850,
+   230,
+   918
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_057.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "orange",
+  "side": "lit",
+  "box": [
+   490,
+   845,
+   670,
+   915
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_057.jpg",
+  "cls": "rocket",
+  "material": "bare metal/chrome",
+  "colour": "black",
+  "side": "lit",
+  "box": [
+   315,
+   220,
+   345,
+   280
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "arrowhead"
+ },
+ {
+  "frame": "r21_006.jpg",
+  "cls": "dashboard",
+  "material": "plastic",
+  "colour": "light grey",
+  "side": "lit",
+  "box": [
+   500,
+   725,
+   700,
+   790
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "dash top right of gauges"
+ },
+ {
+  "frame": "r21_006.jpg",
+  "cls": "seat",
+  "material": "leather",
+  "colour": "white",
+  "side": "lit",
+  "box": [
+   60,
+   1160,
+   260,
+   1260
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "front seat top"
+ },
+ {
+  "frame": "r22_047.jpg",
+  "cls": "flag",
+  "material": "fabric",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   400,
+   255,
+   530,
+   300
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_047.jpg",
+  "cls": "flag",
+  "material": "fabric",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   395,
+   400,
+   500,
+   425
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": ""
+ },
+ {
+  "frame": "r22_040.jpg",
+  "cls": "umbrella",
+  "material": "paper",
+  "colour": "ochre",
+  "side": "lit",
+  "box": [
+   500,
+   335,
+   560,
+   375
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "parasol top, ribs visible"
+ },
+ {
+  "frame": "r22_059.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "orange",
+  "side": "lit",
+  "box": [
+   40,
+   515,
+   560,
+   575
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "box back wall above rod heads"
+ }
+]

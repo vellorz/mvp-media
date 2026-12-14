@@ -1,0 +1,32 @@
+{
+ "rick_class": "cart",
+ "materials": {
+  "hand_truck": {
+   "cls": "painted metal",
+   "Lgain": 1.281,
+   "Cgain": 1.195,
+   "Dgain": 0.53,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 36.47,
+    "C": 17.03,
+    "hf": 10.97,
+    "Lsd": 14.9
+   },
+   "meas_r1": {
+    "L": 38.82,
+    "C": 20.25,
+    "hf": 8.0,
+    "Lsd": 14.05
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

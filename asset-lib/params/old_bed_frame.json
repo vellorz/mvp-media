@@ -1,0 +1,32 @@
+{
+ "rick_class": "bed",
+ "materials": {
+  "old_bed_frame": {
+   "cls": "painted metal",
+   "Lgain": 0.928,
+   "Cgain": 2.061,
+   "Dgain": 0.82,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 48.24,
+    "C": 6.08,
+    "hf": 3.36,
+    "Lsd": 26.41
+   },
+   "meas_r1": {
+    "L": 46.67,
+    "C": 9.22,
+    "hf": 4.25,
+    "Lsd": 24.03
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

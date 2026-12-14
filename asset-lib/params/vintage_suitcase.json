@@ -1,0 +1,51 @@
+{
+ "rick_class": "chest",
+ "materials": {
+  "vintage_suitcase_01": {
+   "cls": "leather",
+   "Lgain": 3.086,
+   "Cgain": 2.4,
+   "Dgain": 0.3,
+   "smooth": 0.7,
+   "meas_r0": {
+    "L": 27.84,
+    "C": 9.22,
+    "hf": 2.25,
+    "Lsd": 8.95
+   },
+   "meas_r1": {
+    "L": 40.78,
+    "C": 27.89,
+    "hf": 1.35,
+    "Lsd": 4.19
+   }
+  },
+  "vintage_suitcase_02": {
+   "cls": "leather",
+   "Lgain": 2.227,
+   "Cgain": 2.4,
+   "Dgain": 0.3,
+   "smooth": 0.7,
+   "meas_r0": {
+    "L": 32.55,
+    "C": 8.94,
+    "hf": 7.36,
+    "Lsd": 10.82
+   },
+   "meas_r1": {
+    "L": 42.75,
+    "C": 24.35,
+    "hf": 6.36,
+    "Lsd": 12.53
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "leather"
+ }
+}

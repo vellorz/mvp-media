@@ -1,0 +1,32 @@
+{
+ "rick_class": "sofa",
+ "materials": {
+  "painted_wooden_sofa": {
+   "cls": "painted wood",
+   "Lgain": 1.558,
+   "Cgain": 2.4,
+   "Dgain": 0.463,
+   "smooth": 0.8,
+   "meas_r0": {
+    "L": 42.35,
+    "C": 3.0,
+    "hf": 2.75,
+    "Lsd": 9.59
+   },
+   "meas_r1": {
+    "L": 58.04,
+    "C": 8.06,
+    "hf": 3.61,
+    "Lsd": 9.88
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

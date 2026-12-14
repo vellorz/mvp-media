@@ -1,0 +1,35 @@
+{
+ "rick_class": "clock",
+ "materials": {
+  "mantel_clock_01": {
+   "cls": "painted wood",
+   "Lgain": 3.5,
+   "Cgain": 2.4,
+   "Dgain": 0.301,
+   "smooth": 0.8,
+   "meas_r0": {
+    "L": 25.49,
+    "C": 7.21,
+    "hf": 4.89,
+    "Lsd": 9.07
+   },
+   "meas_r1": {
+    "L": 38.82,
+    "C": 22.2,
+    "hf": 4.17,
+    "Lsd": 7.68
+   }
+  },
+  "mantel_clock_01_glass": {
+   "cls": "glass"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

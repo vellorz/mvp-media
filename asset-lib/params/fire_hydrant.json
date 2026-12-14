@@ -1,0 +1,53 @@
+{
+ "rick_class": "street prop",
+ "materials": {
+  "fire_hydrant": {
+   "cls": "painted metal",
+   "Lgain": 1.891,
+   "Cgain": 0.896,
+   "Dgain": 0.676,
+   "smooth": 0.6,
+   "paint": 1,
+   "meas_r0": {
+    "L": 41.18,
+    "C": 41.05,
+    "hf": 2.14,
+    "Lsd": 8.25
+   },
+   "meas_r1": {
+    "L": 53.73,
+    "C": 44.65,
+    "hf": 2.47,
+    "Lsd": 8.46
+   }
+  },
+  "fire_hydrant_aged": {
+   "cls": "painted metal",
+   "Lgain": 1.444,
+   "Cgain": 1.103,
+   "Dgain": 0.603,
+   "smooth": 0.6,
+   "paint": 1,
+   "meas_r0": {
+    "L": 45.88,
+    "C": 34.48,
+    "hf": 2.4,
+    "Lsd": 8.12
+   },
+   "meas_r1": {
+    "L": 56.08,
+    "C": 40.31,
+    "hf": 2.67,
+    "Lsd": 10.11
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

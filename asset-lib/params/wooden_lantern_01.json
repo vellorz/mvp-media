@@ -1,0 +1,48 @@
+{
+ "rick_class": "lantern",
+ "materials": {
+  "wooden_lantern_01": {
+   "cls": "raw wood",
+   "Lgain": 1.875,
+   "Cgain": 1.417,
+   "Dgain": 1.0,
+   "hue": 9.361,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 42.35,
+    "C": 22.47,
+    "hf": 3.09,
+    "Lsd": 6.13
+   },
+   "meas_r1": {
+    "L": 53.33,
+    "C": 32.7,
+    "hf": 2.49,
+    "Lsd": 7.26
+   }
+  },
+  "wooden_lantern_01_glass": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 12.16,
+    "C": 2.0,
+    "hf": 0.94,
+    "Lsd": 4.87
+   },
+   "meas_r1": {
+    "L": 12.16,
+    "C": 2.0,
+    "hf": 0.89,
+    "Lsd": 5.01
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

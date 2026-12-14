@@ -1,0 +1,1379 @@
+[
+ {
+  "frame": "r23_005.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "pale yellow",
+  "side": "lit",
+  "box": [
+   75,
+   952,
+   240,
+   1030
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "CANDLES crate front below stencil"
+ },
+ {
+  "frame": "r23_005.jpg",
+  "cls": "beam",
+  "material": "raw wood",
+  "colour": "golden tan",
+  "side": "lit",
+  "box": [
+   258,
+   240,
+   282,
+   330
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "vertical mine support post"
+ },
+ {
+  "frame": "r23_005.jpg",
+  "cls": "kettle",
+  "material": "painted metal",
+  "colour": "grey-blue enamel",
+  "side": "lit",
+  "box": [
+   95,
+   725,
+   140,
+   770
+  ],
+  "wear": "light",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "coffee pot body"
+ },
+ {
+  "frame": "r23_005.jpg",
+  "cls": "tree trunk",
+  "material": "raw wood",
+  "colour": "brown",
+  "side": "shade",
+  "box": [
+   330,
+   1005,
+   395,
+   1060
+  ],
+  "wear": "light",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "log stump seat side"
+ },
+ {
+  "frame": "r23_008.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "pale yellow",
+  "side": "lit",
+  "box": [
+   20,
+   1015,
+   230,
+   1100
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "CANDLES crate front"
+ },
+ {
+  "frame": "r23_008.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "pale yellow",
+  "side": "shade",
+  "box": [
+   260,
+   1035,
+   340,
+   1130
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "TIMBERLINE crate front"
+ },
+ {
+  "frame": "r23_008.jpg",
+  "cls": "kettle",
+  "material": "painted metal",
+  "colour": "grey-blue enamel",
+  "side": "lit",
+  "box": [
+   20,
+   800,
+   80,
+   870
+  ],
+  "wear": "light",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "coffee pot body"
+ },
+ {
+  "frame": "r23_008.jpg",
+  "cls": "cup",
+  "material": "painted metal",
+  "colour": "dark blue enamel",
+  "side": "lit",
+  "box": [
+   72,
+   950,
+   118,
+   990
+  ],
+  "wear": "light",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "tin cup"
+ },
+ {
+  "frame": "r23_008.jpg",
+  "cls": "jar",
+  "material": "glass",
+  "colour": "clear/dark contents",
+  "side": "lit",
+  "box": [
+   145,
+   935,
+   172,
+   975
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "salt/pepper shaker"
+ },
+ {
+  "frame": "r23_008.jpg",
+  "cls": "lantern",
+  "material": "painted metal",
+  "colour": "dark red",
+  "side": "lit",
+  "box": [
+   148,
+   398,
+   190,
+   420
+  ],
+  "wear": "light",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "lantern base"
+ },
+ {
+  "frame": "r23_008.jpg",
+  "cls": "beam",
+  "material": "raw wood",
+  "colour": "golden tan",
+  "side": "lit",
+  "box": [
+   256,
+   230,
+   292,
+   440
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "vertical support post"
+ },
+ {
+  "frame": "r23_008.jpg",
+  "cls": "tree trunk",
+  "material": "raw wood",
+  "colour": "pale tan",
+  "side": "lit",
+  "box": [
+   385,
+   1175,
+   450,
+   1255
+  ],
+  "wear": "none",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "stump top rings"
+ },
+ {
+  "frame": "r23_012.jpg",
+  "cls": "minecart",
+  "material": "painted wood",
+  "colour": "red-orange",
+  "side": "lit",
+  "box": [
+   230,
+   525,
+   285,
+   605
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "NELLIE cart side planks"
+ },
+ {
+  "frame": "r23_012.jpg",
+  "cls": "rail track",
+  "material": "raw wood",
+  "colour": "tan",
+  "side": "lit",
+  "box": [
+   20,
+   722,
+   700,
+   760
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "giant foreground rail"
+ },
+ {
+  "frame": "r23_013.jpg",
+  "cls": "minecart",
+  "material": "painted wood",
+  "colour": "red-orange",
+  "side": "lit",
+  "box": [
+   215,
+   560,
+   285,
+   680
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "cart side"
+ },
+ {
+  "frame": "r23_013.jpg",
+  "cls": "minecart",
+  "material": "painted wood",
+  "colour": "red-orange",
+  "side": "lit",
+  "box": [
+   425,
+   555,
+   495,
+   600
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "cart side right panel"
+ },
+ {
+  "frame": "r23_013.jpg",
+  "cls": "minecart",
+  "material": "raw wood",
+  "colour": "brown",
+  "side": "shade",
+  "box": [
+   260,
+   700,
+   480,
+   725
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "chassis beam"
+ },
+ {
+  "frame": "r23_013.jpg",
+  "cls": "rail track",
+  "material": "raw wood",
+  "colour": "tan",
+  "side": "lit",
+  "box": [
+   50,
+   1005,
+   700,
+   1040
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "foreground rail beam"
+ },
+ {
+  "frame": "r23_014.jpg",
+  "cls": "minecart",
+  "material": "painted wood",
+  "colour": "red-orange",
+  "side": "lit",
+  "box": [
+   135,
+   640,
+   228,
+   840
+  ],
+  "wear": "heavy",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "cart side with chipped paint"
+ },
+ {
+  "frame": "r23_014.jpg",
+  "cls": "minecart",
+  "material": "painted wood",
+  "colour": "red-orange",
+  "side": "lit",
+  "box": [
+   5,
+   798,
+   88,
+   845
+  ],
+  "wear": "heavy",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "cart side below lettering"
+ },
+ {
+  "frame": "r23_014.jpg",
+  "cls": "minecart",
+  "material": "raw wood",
+  "colour": "brown",
+  "side": "shade",
+  "box": [
+   20,
+   874,
+   170,
+   892
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "chassis beam"
+ },
+ {
+  "frame": "r23_017.jpg",
+  "cls": "counter",
+  "material": "painted wood",
+  "colour": "warm brown varnish",
+  "side": "lit",
+  "box": [
+   60,
+   950,
+   380,
+   1250
+  ],
+  "wear": "light",
+  "grain": "strong",
+  "gloss": "yes",
+  "note": "assay counter top planks"
+ },
+ {
+  "frame": "r23_019.jpg",
+  "cls": "counter",
+  "material": "painted wood",
+  "colour": "warm brown varnish",
+  "side": "lit",
+  "box": [
+   40,
+   980,
+   400,
+   1260
+  ],
+  "wear": "light",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "counter top planks"
+ },
+ {
+  "frame": "r23_019.jpg",
+  "cls": "counter",
+  "material": "painted wood",
+  "colour": "warm brown varnish",
+  "side": "lit",
+  "box": [
+   150,
+   100,
+   400,
+   280
+  ],
+  "wear": "light",
+  "grain": "strong",
+  "gloss": "yes",
+  "note": "counter top under lamp"
+ },
+ {
+  "frame": "r23_019.jpg",
+  "cls": "banknote",
+  "material": "paper",
+  "colour": "green",
+  "side": "flat",
+  "box": [
+   450,
+   345,
+   535,
+   395
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "printed $100 bill"
+ },
+ {
+  "frame": "r23_019.jpg",
+  "cls": "plate",
+  "material": "bare metal/chrome",
+  "colour": "gold brass",
+  "side": "lit",
+  "box": [
+   104,
+   740,
+   134,
+   785
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "brass dish rim"
+ },
+ {
+  "frame": "r23_019.jpg",
+  "cls": "rug",
+  "material": "fabric",
+  "colour": "dark green",
+  "side": "flat",
+  "box": [
+   60,
+   8,
+   540,
+   45
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "green felt mat"
+ },
+ {
+  "frame": "r23_021.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "white",
+  "side": "lit",
+  "box": [
+   145,
+   695,
+   183,
+   738
+  ],
+  "wear": "light",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "car side panel"
+ },
+ {
+  "frame": "r23_021.jpg",
+  "cls": "car",
+  "material": "car paint",
+  "colour": "white",
+  "side": "lit",
+  "box": [
+   310,
+   715,
+   400,
+   742
+  ],
+  "wear": "light",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "car hood"
+ },
+ {
+  "frame": "r23_021.jpg",
+  "cls": "car",
+  "material": "leather",
+  "colour": "red",
+  "side": "lit",
+  "box": [
+   245,
+   645,
+   295,
+   685
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "car seat"
+ },
+ {
+  "frame": "r23_021.jpg",
+  "cls": "car",
+  "material": "bare metal/chrome",
+  "colour": "brass",
+  "side": "lit",
+  "box": [
+   395,
+   770,
+   425,
+   800
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "headlamp"
+ },
+ {
+  "frame": "r23_021.jpg",
+  "cls": "car",
+  "material": "painted metal",
+  "colour": "black slats, brass frame",
+  "side": "lit",
+  "box": [
+   460,
+   720,
+   540,
+   810
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "yes",
+  "note": "radiator grille (black slats)"
+ },
+ {
+  "frame": "r23_023.jpg",
+  "cls": "sign board",
+  "material": "painted wood",
+  "colour": "cream",
+  "side": "lit",
+  "box": [
+   160,
+   348,
+   340,
+   385
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "SURE THING MINE sign"
+ },
+ {
+  "frame": "r23_023.jpg",
+  "cls": "sign board",
+  "material": "painted wood",
+  "colour": "cream",
+  "side": "lit",
+  "box": [
+   460,
+   348,
+   620,
+   380
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "sign right"
+ },
+ {
+  "frame": "r23_028.jpg",
+  "cls": "washtub",
+  "material": "raw wood",
+  "colour": "golden",
+  "side": "lit",
+  "box": [
+   250,
+   885,
+   282,
+   920
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "tub staves"
+ },
+ {
+  "frame": "r23_028.jpg",
+  "cls": "beam",
+  "material": "raw wood",
+  "colour": "golden brown",
+  "side": "lit",
+  "box": [
+   558,
+   300,
+   585,
+   580
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "support post"
+ },
+ {
+  "frame": "r23_028.jpg",
+  "cls": "crate",
+  "material": "raw wood",
+  "colour": "pale yellow",
+  "side": "lit",
+  "box": [
+   595,
+   470,
+   640,
+   520
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "crate stack"
+ },
+ {
+  "frame": "r23_028.jpg",
+  "cls": "lantern",
+  "material": "glass",
+  "colour": "glowing yellow",
+  "side": "lit",
+  "box": [
+   550,
+   905,
+   590,
+   955
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "lantern glass"
+ },
+ {
+  "frame": "r23_028.jpg",
+  "cls": "paper",
+  "material": "paper",
+  "colour": "cream",
+  "side": "flat",
+  "box": [
+   433,
+   225,
+   458,
+   275
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "wall calendar"
+ },
+ {
+  "frame": "r23_030.jpg",
+  "cls": "pan",
+  "material": "painted metal",
+  "colour": "speckled blue-grey",
+  "side": "lit",
+  "box": [
+   120,
+   630,
+   220,
+   690
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "yes",
+  "note": "enamel gold pan slope"
+ },
+ {
+  "frame": "r23_030.jpg",
+  "cls": "pan",
+  "material": "painted metal",
+  "colour": "speckled blue-grey",
+  "side": "lit",
+  "box": [
+   505,
+   620,
+   600,
+   690
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "yes",
+  "note": "gold pan right"
+ },
+ {
+  "frame": "r23_030.jpg",
+  "cls": "washtub",
+  "material": "painted metal",
+  "colour": "dark navy",
+  "side": "shade",
+  "box": [
+   270,
+   835,
+   450,
+   862
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "tub under pan"
+ },
+ {
+  "frame": "r23_030.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "pale yellow",
+  "side": "lit",
+  "box": [
+   370,
+   150,
+   485,
+   192
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "crate"
+ },
+ {
+  "frame": "r23_030.jpg",
+  "cls": "barrel",
+  "material": "raw wood",
+  "colour": "brown",
+  "side": "shade",
+  "box": [
+   130,
+   30,
+   260,
+   100
+  ],
+  "wear": "light",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "barrel staves"
+ },
+ {
+  "frame": "r23_031.jpg",
+  "cls": "knife",
+  "material": "raw wood",
+  "colour": "tan orange",
+  "side": "lit",
+  "box": [
+   20,
+   575,
+   170,
+   660
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "knife handle"
+ },
+ {
+  "frame": "r23_031.jpg",
+  "cls": "knife",
+  "material": "bare metal/chrome",
+  "colour": "silver",
+  "side": "lit",
+  "box": [
+   262,
+   445,
+   290,
+   465
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "blade"
+ },
+ {
+  "frame": "r23_031.jpg",
+  "cls": "pan",
+  "material": "painted metal",
+  "colour": "blue-grey",
+  "side": "lit",
+  "box": [
+   300,
+   760,
+   500,
+   860
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "yes",
+  "note": "pan base, gold specks"
+ },
+ {
+  "frame": "r23_031.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "pale yellow",
+  "side": "lit",
+  "box": [
+   265,
+   105,
+   410,
+   140
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "CANDLES crate"
+ },
+ {
+  "frame": "r23_031.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "pale yellow",
+  "side": "lit",
+  "box": [
+   430,
+   110,
+   540,
+   185
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "TIMBERLINE crate"
+ },
+ {
+  "frame": "r23_031.jpg",
+  "cls": "barrel",
+  "material": "raw wood",
+  "colour": "brown",
+  "side": "shade",
+  "box": [
+   10,
+   20,
+   130,
+   80
+  ],
+  "wear": "light",
+  "grain": "strong",
+  "gloss": "no",
+  "note": "barrel staves"
+ },
+ {
+  "frame": "r23_036.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   70,
+   1010,
+   210,
+   1140
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "TIMBERLINE POWDER crate front"
+ },
+ {
+  "frame": "r23_036.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   80,
+   870,
+   190,
+   900
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "crate top"
+ },
+ {
+  "frame": "r23_038.jpg",
+  "cls": "beam",
+  "material": "raw wood",
+  "colour": "golden brown",
+  "side": "lit",
+  "box": [
+   530,
+   420,
+   590,
+   700
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "timber post"
+ },
+ {
+  "frame": "r23_038.jpg",
+  "cls": "crate",
+  "material": "painted wood",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   5,
+   830,
+   40,
+   920
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "crate edge"
+ },
+ {
+  "frame": "r23_044.jpg",
+  "cls": "lantern",
+  "material": "painted metal",
+  "colour": "red",
+  "side": "lit",
+  "box": [
+   650,
+   215,
+   695,
+   260
+  ],
+  "wear": "light",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "lantern base"
+ },
+ {
+  "frame": "r23_044.jpg",
+  "cls": "paper",
+  "material": "paper",
+  "colour": "cream",
+  "side": "flat",
+  "box": [
+   415,
+   480,
+   465,
+   520
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "calendar"
+ },
+ {
+  "frame": "r23_044.jpg",
+  "cls": "chest",
+  "material": "leather",
+  "colour": "tan brown",
+  "side": "shade",
+  "box": [
+   245,
+   845,
+   410,
+   862
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "case front"
+ },
+ {
+  "frame": "r23_045.jpg",
+  "cls": "chest",
+  "material": "leather",
+  "colour": "tan",
+  "side": "lit",
+  "box": [
+   250,
+   790,
+   430,
+   840
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "case lid"
+ },
+ {
+  "frame": "r23_045.jpg",
+  "cls": "chest",
+  "material": "leather",
+  "colour": "tan",
+  "side": "lit",
+  "box": [
+   260,
+   745,
+   420,
+   785
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "case lid top"
+ },
+ {
+  "frame": "r23_045.jpg",
+  "cls": "chest",
+  "material": "leather",
+  "colour": "dark brown",
+  "side": "shade",
+  "box": [
+   200,
+   856,
+   300,
+   880
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "case front band"
+ },
+ {
+  "frame": "r23_045.jpg",
+  "cls": "lantern",
+  "material": "glass",
+  "colour": "white",
+  "side": "lit",
+  "box": [
+   662,
+   155,
+   686,
+   200
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "lantern globe"
+ },
+ {
+  "frame": "r23_046.jpg",
+  "cls": "sign board",
+  "material": "painted wood",
+  "colour": "cream",
+  "side": "lit",
+  "box": [
+   210,
+   355,
+   320,
+   390
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "mine sign"
+ },
+ {
+  "frame": "r23_046.jpg",
+  "cls": "beam",
+  "material": "painted wood",
+  "colour": "grey-white",
+  "side": "lit",
+  "box": [
+   252,
+   600,
+   285,
+   850
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "door post"
+ },
+ {
+  "frame": "r23_047.jpg",
+  "cls": "washtub",
+  "material": "raw wood",
+  "colour": "golden",
+  "side": "lit",
+  "box": [
+   100,
+   875,
+   155,
+   895
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "tub"
+ },
+ {
+  "frame": "r23_047.jpg",
+  "cls": "chest",
+  "material": "leather",
+  "colour": "red-brown",
+  "side": "lit",
+  "box": [
+   480,
+   870,
+   700,
+   925
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "trunk lid"
+ },
+ {
+  "frame": "r23_047.jpg",
+  "cls": "chest",
+  "material": "leather",
+  "colour": "red-brown",
+  "side": "shade",
+  "box": [
+   520,
+   945,
+   680,
+   990
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "trunk front"
+ },
+ {
+  "frame": "r23_047.jpg",
+  "cls": "paper",
+  "material": "paper",
+  "colour": "cream",
+  "side": "flat",
+  "box": [
+   615,
+   330,
+   685,
+   395
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "no",
+  "note": "calendar"
+ },
+ {
+  "frame": "r23_048.jpg",
+  "cls": "chest",
+  "material": "leather",
+  "colour": "red-brown",
+  "side": "lit",
+  "box": [
+   470,
+   955,
+   700,
+   1015
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "trunk lid"
+ },
+ {
+  "frame": "r23_048.jpg",
+  "cls": "chest",
+  "material": "leather",
+  "colour": "dark red-brown",
+  "side": "shade",
+  "box": [
+   560,
+   1060,
+   710,
+   1130
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "trunk front"
+ },
+ {
+  "frame": "r23_048.jpg",
+  "cls": "washtub",
+  "material": "raw wood",
+  "colour": "golden",
+  "side": "lit",
+  "box": [
+   35,
+   955,
+   125,
+   985
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "tub"
+ },
+ {
+  "frame": "r23_048.jpg",
+  "cls": "beam",
+  "material": "raw wood",
+  "colour": "brown",
+  "side": "shade",
+  "box": [
+   180,
+   450,
+   225,
+   850
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "post"
+ },
+ {
+  "frame": "r23_052.jpg",
+  "cls": "firecracker",
+  "material": "paper",
+  "colour": "red",
+  "side": "lit",
+  "box": [
+   340,
+   620,
+   530,
+   680
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "yes",
+  "note": "dynamite stick"
+ },
+ {
+  "frame": "r23_052.jpg",
+  "cls": "firecracker",
+  "material": "paper",
+  "colour": "dark red",
+  "side": "shade",
+  "box": [
+   340,
+   695,
+   530,
+   725
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "dynamite underside"
+ },
+ {
+  "frame": "r23_052.jpg",
+  "cls": "firecracker",
+  "material": "paper",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   565,
+   660,
+   710,
+   720
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "label"
+ },
+ {
+  "frame": "r23_053.jpg",
+  "cls": "minecart",
+  "material": "painted metal",
+  "colour": "red",
+  "side": "lit",
+  "box": [
+   450,
+   780,
+   500,
+   845
+  ],
+  "wear": "light",
+  "grain": "none",
+  "gloss": "no",
+  "note": "distant cart"
+ },
+ {
+  "frame": "r23_053.jpg",
+  "cls": "lantern",
+  "material": "glass",
+  "colour": "white",
+  "side": "lit",
+  "box": [
+   668,
+   615,
+   692,
+   650
+  ],
+  "wear": "none",
+  "grain": "none",
+  "gloss": "yes",
+  "note": "lantern"
+ },
+ {
+  "frame": "r23_054.jpg",
+  "cls": "firecracker",
+  "material": "paper",
+  "colour": "red",
+  "side": "lit",
+  "box": [
+   440,
+   660,
+   520,
+   692
+  ],
+  "wear": "none",
+  "grain": "fine",
+  "gloss": "yes",
+  "note": "dynamite"
+ },
+ {
+  "frame": "r23_054.jpg",
+  "cls": "crate",
+  "material": "raw wood",
+  "colour": "yellow",
+  "side": "lit",
+  "box": [
+   255,
+   440,
+   320,
+   570
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "crate side"
+ },
+ {
+  "frame": "r23_054.jpg",
+  "cls": "crate",
+  "material": "raw wood",
+  "colour": "brown",
+  "side": "shade",
+  "box": [
+   350,
+   470,
+   470,
+   600
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "board"
+ },
+ {
+  "frame": "r23_002.jpg",
+  "cls": "rifle",
+  "material": "bare metal/chrome",
+  "colour": "silver",
+  "side": "lit",
+  "box": [
+   20,
+   870,
+   100,
+   930
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "yes",
+  "note": "receiver"
+ },
+ {
+  "frame": "r23_048.jpg",
+  "cls": "washtub",
+  "material": "raw wood",
+  "colour": "golden",
+  "side": "lit",
+  "box": [
+   35,
+   912,
+   125,
+   930
+  ],
+  "wear": "light",
+  "grain": "fine",
+  "gloss": "no",
+  "note": "tub staves above band"
+ }
+]

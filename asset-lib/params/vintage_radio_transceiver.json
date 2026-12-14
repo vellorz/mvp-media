@@ -1,0 +1,51 @@
+{
+ "rick_class": "radio",
+ "materials": {
+  "vintage_radio_transceiver": {
+   "cls": "painted metal",
+   "Lgain": 1.236,
+   "Cgain": 1.64,
+   "Dgain": 0.787,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 37.25,
+    "C": 9.22,
+    "hf": 4.43,
+    "Lsd": 6.79
+   },
+   "meas_r1": {
+    "L": 40.0,
+    "C": 13.04,
+    "hf": 3.84,
+    "Lsd": 6.09
+   }
+  },
+  "vintage_radio_transceiver_accessories": {
+   "cls": "painted metal",
+   "Lgain": 1.187,
+   "Cgain": 2.07,
+   "Dgain": 1.246,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 38.82,
+    "C": 5.83,
+    "hf": 1.71,
+    "Lsd": 10.94
+   },
+   "meas_r1": {
+    "L": 40.78,
+    "C": 9.49,
+    "hf": 1.47,
+    "Lsd": 11.1
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "rick_class": "stool",
+ "materials": {
+  "wooden_stool_01": {
+   "cls": "raw wood",
+   "Lgain": 2.247,
+   "Cgain": 2.4,
+   "Dgain": 1.0,
+   "hue": 20.642,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 40.0,
+    "C": 6.4,
+    "hf": 5.56,
+    "Lsd": 11.5
+   },
+   "meas_r1": {
+    "L": 50.98,
+    "C": 12.37,
+    "hf": 5.98,
+    "Lsd": 14.87
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

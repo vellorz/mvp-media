@@ -1,0 +1,27 @@
+{
+ "rick_class": "tool rack",
+ "materials": {
+  "tool_cart": {
+   "cls": "painted metal",
+   "Lgain": 1.443,
+   "Cgain": 1.725,
+   "Dgain": 0.634,
+   "smooth": 0.6,
+   "paint": 1,
+   "meas_r0": {
+    "L": 45.88,
+    "C": 19.24,
+    "hf": 3.55,
+    "Lsd": 15.68
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

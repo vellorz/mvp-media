@@ -1,0 +1,53 @@
+{
+ "rick_class": "tree",
+ "materials": {
+  "tree_small_02_leaves": {
+   "cls": "foliage",
+   "Lgain": 3.5,
+   "Cgain": 2.068,
+   "Dgain": 0.5,
+   "hue": -7.756,
+   "smooth": 0,
+   "meas_r0": {
+    "L": 21.96,
+    "C": 12.73,
+    "hf": 14.01,
+    "Lsd": 13.82
+   },
+   "meas_r1": {
+    "L": 48.63,
+    "C": 47.71,
+    "hf": 22.4,
+    "Lsd": 19.72
+   }
+  },
+  "tree_small_02_trunk": {
+   "cls": "tree trunk",
+   "Lgain": 2.684,
+   "Cgain": 2.283,
+   "Dgain": 1.237,
+   "hue": -0.94,
+   "smooth": 0.3,
+   "meas_r0": {
+    "L": 30.98,
+    "C": 6.08,
+    "hf": 8.36,
+    "Lsd": 9.88
+   },
+   "meas_r1": {
+    "L": 54.51,
+    "C": 17.72,
+    "hf": 13.92,
+    "Lsd": 15.09
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "tree trunk"
+ }
+}

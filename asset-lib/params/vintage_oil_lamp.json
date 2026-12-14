@@ -1,0 +1,50 @@
+{
+ "rick_class": "lantern",
+ "materials": {
+  "vintage_oil_lamp": {
+   "cls": "bare metal",
+   "Lgain": 1.595,
+   "Cgain": 0.663,
+   "Dgain": 0.3,
+   "smooth": 0,
+   "meas_r0": {
+    "L": 37.65,
+    "C": 13.42,
+    "hf": 7.98,
+    "Lsd": 17.32
+   },
+   "meas_r1": {
+    "L": 45.1,
+    "C": 12.37,
+    "hf": 7.67,
+    "Lsd": 17.72
+   }
+  },
+  "vintage_oil_lamp_glass": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 11.37,
+    "C": 3.61,
+    "hf": 5.72,
+    "Lsd": 6.07
+   },
+   "meas_r1": {
+    "L": 10.98,
+    "C": 2.24,
+    "hf": 6.24,
+    "Lsd": 5.47
+   }
+  },
+  "vintage_oil_lamp_flame": {
+   "cls": "glass"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "bare metal"
+ }
+}

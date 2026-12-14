@@ -8,9 +8,9 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 | camkick whip cap newest-five | 7vfm7p 5e5929a | camkick slot | KICKBASIS=shots = old cap |
 | throwfix | 7vfm7p dabe17a | after camrick/actpass, before handsmooth | THROWFIX=0 |
 | propkeep | 7vfm7p 837476b | after gesthold, before walkarms | PROPKEEP=0; same ACTS env |
-| camrick v12 | alpiq3 e073ee5 (sha 543d8e62) | camrick6.py slot | same KICKS |
+| camrick v13 | alpiq3 fd9712a (sha 5930ea4b; v12 + bigger pull-backs) | camrick6.py slot | same KICKS |
 | inkshadow v4 | ygfz4h 492b3ee5 (fc2fcbdb + protect 3) | nofs (comp), sign = -inkside | tubes pass_index 9 in TUBENOMB |
-| skinpass | ygfz4h 7525d7d4 | late, before gate | SK_E/SK_B/SK_G, SIDES=-inkside, TINTS S12 (values after A/B) |
+| skinpass | ygfz4h b5a7b42c (E .93 default) | late, before gate | SIDES from key lamp (+1 = shade screen-right; S12 +1), TINTS S12:1.0,.93,.85; round-2 A/B E .93/.95 |
 | bodypass | ygfz4h 0e680d3c | with skinpass | BP_E/BP_B (A/B 1.1 vs .9) |
 | HATFLAT + bowler v4 | ygfz4h 873b427e / 14dfd730 | hat3d_rick.post (rvk7faces) | |
 | mitt16 | ygfz4h 25764414 | after chars built, before gate | idempotent |
@@ -18,4 +18,7 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 | set ink / colour hierarchy / depth | sets thread (pending, Codex T095 #1/#3/#6/#7) | | |
 | limb readability gate | motion thread (pending, T095 #8) | clipgate | |
 | bodycards16b bean v3 (rule 691a, owner approved Dec 14) | ygfz4h 08e5362b | BODYDIR (c16k extraction) | BEAN16V=2 = old; check standing/seated on first still |
+| insertfix f/16 floor + render motion blur OFF | 7vfm7p 5f38f2c | insertfix slot | FMIN=5.6 / MBLUR=1 restore; Rick sets ~sharp, no motion blur (27 frames, 8 videos); check pcrender does not re-enable MB |
+| gestphrase (speech-locked lead gestures) | 7vfm7p 8f0af35 | after gesthold, before propkeep | GESTPHRASE=0; ACTS + LEADS; needs sound/vo_v2_narrator690.words.json |
+| framecheck (FRAME_PAIR / FRAME_EDGE) | alpiq3 c320d1d cam2/framecheck.py (sha cb29cc61) | clipgate after shot loop | PAIR_LO .42 PAIR_HI .54 EDGE .05/.95 |
 | clipgate review diffs | Codex T097 (pending) | clipgate | |

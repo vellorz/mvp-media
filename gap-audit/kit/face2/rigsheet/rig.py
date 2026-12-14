@@ -26,7 +26,8 @@ if os.environ.get('INKSH'):   # inkshadow test: char cards index 7, legs 9, then
     for o in bpy.data.objects:
         if o.type in ('MESH','CURVE') and o.name.startswith('a_'): o.pass_index = 9 if ('blegs' in o.name or o.type=='CURVE') else 7
     sys.path.insert(0,'/home/user/r31/gap-audit/kit/face2/ink'); import inkshadow; inkshadow.apply(sc, px=float(os.environ['INKSH']), sign=int(os.environ.get('INKSIGN','1')))
-sc.view_settings.view_transform='Standard'; sc.camera=co; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=16; sc.cycles.use_denoising=False; r.resolution_x=PX; r.resolution_y=int(PX*1.25); r.film_transparent=False
+if os.environ.get('SKINPASS'): sys.path.insert(0,'/home/user/r31/gap-audit/kit/face2/skin'); import skinpass; skinpass.apply()
+sc.view_settings.view_transform=os.environ.get('RIGVT','Standard'); sc.camera=co; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=16; sc.cycles.use_denoising=False; r.resolution_x=PX; r.resolution_y=int(PX*1.25); r.film_transparent=False
 for i,k in enumerate(KEYS):
     sc.frame_set(i); r.filepath=f'{OUT}/{KIND}__{k}.png'; bpy.ops.render.render(write_still=True)
 print('RIG_OK',len(KEYS))

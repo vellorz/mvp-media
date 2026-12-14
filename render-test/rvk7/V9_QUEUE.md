@@ -30,3 +30,5 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 - faces d44c9533 black eyes + guestM mouths: v9 gets them via nofs FACERELINK; v10 should set FACEDIR/look to d44c9533+ directly.
 - camera camrick v14 alpiq3 dccf83f (sha b2d11b12): crash push 30 f / punch 22 f, lens-block guard; KICKS same.
 - motion propkeep 73e9e03 FACECLEAR (S10 page off printer mouth f652; pass ACTS to propkeep on all blends in v10; check S10 f652 still).
+- clipgate T097 (Codex, bridge outbox T097_R1): render-test/rvk7/clipgate_t097.py = clipgate + CROSS (stationary prop vs moving mechanism triangle crossing), support-penetration CLIP for resting props, SHADOWCARD every frame. Cloud nf.blend S12: 20 records vs 53 (same faults, shadow runs merged, +1 CLIP), 60 s. v10: run as GATE=warn beside clipgate, then promote.
+- faces inkhead ygfz4h 00118cd8 (uniform head ring .030 HW, INKH_KEYS per shot) replaces inkshadow at the nofs slot in v10.

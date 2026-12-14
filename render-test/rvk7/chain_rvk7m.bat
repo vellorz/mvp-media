@@ -108,7 +108,10 @@ set PLANKC1=.20,.10,.04
 set PLANKC2=.15,.075,.03
 "%B%" -b %I% -P %S%\rickfinish_post.py -- MODE=interior SAVE=%I% >> %LOG% 2>&1
 "%B%" -b %N% -P %S%\rickfinish_post.py -- MODE=interior SAVE=%N% >> %LOG% 2>&1
-set SK_E=.93
+set SK_E=.95
+rem PC calibration (faces thread: PC heads clip ~+8 luma vs cloud stills): sk_e.txt one line overrides SK_E
+if exist %W%\sk_e.txt set /p SK_E=<%W%\sk_e.txt
+echo %date% %time% SK_E=%SK_E% >> %LOG%
 set SK_B=.06
 set SK_G=.12
 set SIDES=S04:1,S06:1,S07:1,S08:1,S09:1,S10:1,S11:1,S12:1
@@ -126,6 +129,8 @@ set GATEFAIL=0
 "%B%" -b %W%\rvk7m_day.blend -P %S%\clipgate.py -- %W%\gate_7m_day.json S04 S06 S07 S08 S11 >> %LOG% 2>&1 || set GATEFAIL=1
 "%B%" -b %W%\rvk7m_interior.blend -P %S%\clipgate.py -- %W%\gate_7m_interior.json S09 S10 >> %LOG% 2>&1 || set GATEFAIL=1
 "%B%" -b %W%\rvk7m_night.blend -P %S%\clipgate.py -- %W%\gate_7m_night.json S12 >> %LOG% 2>&1 || set GATEFAIL=1
+rem limbread (motion 7vfm7p 92466204, Codex T095 #8): WARN only in v9, results pushed with the clips
+for %%m in (day interior night) do "%B%" -b %W%\rvk7m_%%m.blend -P %S%\limbread.py -- %W%\limb_7m_%%m.json >> %LOG% 2>&1
 if "%GATEFAIL%"=="1" (echo %date% %time% CLIPGATE_BLOCKED >> %LOG% & echo CLIPGATE_BLOCKED > D:\AI\MVP-render\GPU_FREE_%JOB%.txt & exit /b 3)
 echo %date% %time% RENDER_START >> %LOG%
 "%B%" -b %W%\rvk7m_day.blend --threads 8 --python %R%\pcrender.py -- %W%\frames_7m S04 S06 S07 S08 S11 >> %W%\render_7m.log 2>&1
@@ -137,6 +142,8 @@ echo %date% %time% ENCODE_END >> %LOG%
 set O=%W%\wt\render-test\rvk7\prev_7m
 if not exist %O% mkdir %O%
 copy /y %W%\clips_7m\*.mp4 %O%\ >> %LOG% 2>&1
+copy /y %W%\limb_7m_*.json %O%\ >> %LOG% 2>&1
+copy /y %W%\gate_7m_*.json %O%\ >> %LOG% 2>&1
 powershell -NoProfile -Command "Get-Content %W%\render_7m.log -Tail 200 | Set-Content %O%\render_7m_tail.log; Get-Content %LOG% | Set-Content %O%\chain_7m.log" >> %LOG% 2>&1
 echo %date% %time% %JOB% done > D:\AI\MVP-render\GPU_FREE_%JOB%.txt
 cd /d %W%\wt

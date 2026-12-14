@@ -15,6 +15,11 @@ from collections import defaultdict
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 G = float(os.environ.get('WALKBOB_GAIN', 1.0)); TILT = float(os.environ.get('TILT', 2.0))
 PHASE_OLD = os.environ.get('BOBPHASE', 'step') == 'old'
+# Dec 14 amplitude: Codex T092 (independent measurer, 9 Rick walkers): p-p 0.04-0.10 HW (#12 calm suited walker), 0.10-0.15 (#22),
+# 0.25-0.37 (#24, #03 C8); lowest within +-1-2 f of the contact (agrees with this phase); slow rise / fast drop in #12 and #03 C8, rounder in #22.
+# Owner v4 (Dec 10) called 0.08-0.15 'extreme and hasty' when the bob was OFF the footfalls; now on the steps -> the low end of Rick's calmest
+# walker: 0.05 stroll/normal, 0.07 brisk (BOBST/BOBBR; old 0.03/0.04).
+BOBST = float(os.environ.get('BOBST', .05)); BOBBR = float(os.environ.get('BOBBR', .07))
 UPK = float(os.environ.get('BOBPEAK', 0.75))   # Rick #12 f145-205 (B walker): rise a slow ~7 f tween, drop a 2 f snap into the contact
 def bobh(u):
     """head height 0..1 over one STEP, u = 0 at the contact drawing (feet at the extreme, lowest), slow ease up to the peak at UPK, snap down."""
@@ -69,7 +74,7 @@ if os.environ.get('WALKBOB', '1') != '0':
                 g, p = fr.get(f, (None, None))
                 if g is None: dz = 0.0; tl = 0.0
                 else:
-                    A = (0.04 if g.startswith('br') else 0.03) * G
+                    A = (BOBBR if g.startswith('br') else BOBST) * G
                     if PHASE_OLD:
                         k = 1 if fr.get(f - 1, (None, None))[1] == p else 0
                         ph = 2 * math.pi * (2 * p + k) / 6.0

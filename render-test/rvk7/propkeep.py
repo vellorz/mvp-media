@@ -50,5 +50,67 @@ def run():
             hand_done = hand_done or nm == '_h3'; n += 1; print('PROPKEEP %s%s%s prop %s: %d frames held on its own side (x >= %.2f), f%d-%d' % (ch, nm, sd, m.group(3), len(bad), xm, bad[0], bad[-1]))
     print('PROPKEEP targets clamped', n)
 
+
+# PROPCLEAR (Dec 14, limbread probe): a held prop must not sit behind its owner's head (S06 books overhead f312-324 were 44-100 %
+# hidden by the bookseller's face card: "books float beside the head"). Where the prop card's screen box overlaps the shown face card's
+# box by more than CLEAR of its area, the hand target (and the arm mids) slide sideways on screen, away from the face, until clear + 4 %.
+from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view as w2c
+CLEAR = float(os.environ.get('CLEAR', .25))
+
+def box2d(o, cam):
+    pts = [w2c(sc, cam, o.matrix_world @ Vector(v)) for v in o.bound_box]
+    return min(p.x for p in pts), min(p.y for p in pts), max(p.x for p in pts), max(p.y for p in pts)
+
+def hidden_by(o, cam, ch):
+    dg = bpy.context.evaluated_depsgraph_get(); org = cam.matrix_world.translation
+    bb = [o.matrix_world @ Vector(v) for v in o.bound_box]; lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
+    n = h = 0
+    for i in (.2, .5, .8):
+        for j in (.2, .5, .8):
+            t = Vector((lo.x + (hi.x - lo.x) * i, (lo.y + hi.y) / 2, lo.z + (hi.z - lo.z) * j)); d = t - org
+            ok, loc, nrm, idx, ob, mx = sc.ray_cast(dg, org, d.normalized(), distance=d.length - 1e-3); n += 1
+            if ok and ob and (ob.name.startswith(ch + '_d_') or ob.name.startswith(ch + '_head')) and not ob.name.endswith('_SHW'): h += 1
+    return h / max(1, n)
+
+def key_world(o, f, wp):
+    sc.frame_set(f); pm = o.parent.matrix_world @ o.matrix_parent_inverse if o.parent else None
+    loc = pm.inverted() @ wp if pm else wp
+    for i in range(3):
+        fc = o.animation_data.action.fcurves.find('location', index=i) or o.animation_data.action.fcurves.new('location', index=i)
+        kp = fc.keyframe_points.insert(f, loc[i]); kp.interpolation = 'LINEAR'
+
+def propclear():
+    if os.environ.get('PROPCLEAR', '1') == '0': return
+    n = 0
+    for o in O:
+        m = re.match(r'(S\d\d_[^_]+)_h3(-?1)_hand_([a-z0-9]+)$', o.name)
+        if not m or m.group(3) in ('open', 'point'): continue
+        ch, sd = m.group(1), m.group(2); S = ch[:3]
+        if SHOTS and S not in SHOTS: continue
+        cam = O.get('cam_' + S); h3 = O.get(ch + '_h3' + sd)
+        if not cam or not h3 or not h3.animation_data: continue
+        faces = [x for x in O if x.name.startswith(ch + '_d_') and x.type == 'MESH' and not x.name.endswith('_SHW')]
+        mids = [x for x in (O.get(ch + '_b3' + sd), O.get(ch + '_b3b' + sd)) if x and x.animation_data]
+        right = None; fixed = []
+        for f in sorted(shown(o)):
+            sc.frame_set(f)
+            fc_ = next((x for x in faces if not x.hide_render), None)
+            if not fc_: continue
+            if hidden_by(o, cam, ch) <= CLEAR: continue   # rays, as tests/limbread.py (boxes over-pushed props that only sat beside the head)
+            P = box2d(o, cam); F = box2d(fc_, cam)
+            pc = (P[0] + P[2]) / 2; fcx = (F[0] + F[2]) / 2; away = 1 if pc >= fcx else -1
+            need = (F[2] - P[0] + .04) if away > 0 else (P[2] - F[0] + .04)   # screen fraction to slide
+            cr = cam.matrix_world.to_3x3() @ Vector((1, 0, 0)); d = (h3.matrix_world.translation - cam.matrix_world.translation).length
+            wv = cr * away * need * 2 * d * math.tan(cam.data.angle / 2) * (1.0 if sc.render.resolution_x >= sc.render.resolution_y else sc.render.resolution_x / sc.render.resolution_y)
+            for t in [h3] + mids:
+                k = 1.0 if t is h3 else .6
+                key_world(t, f, t.matrix_world.translation + wv * k)
+            fixed.append(f)
+        if fixed: n += 1; print('PROPCLEAR %s prop %s cleared of the face on %d frames f%d-%d' % (ch + '_h3' + sd, m.group(3), len(fixed), fixed[0], fixed[-1]))
+    print('PROPCLEAR props', n)
+
+import math
 run()
+propclear()
 sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('PROPKEEP_OK', OUT)

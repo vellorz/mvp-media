@@ -19,7 +19,7 @@ def hfc(o):
     ad = o.animation_data
     return ad.action.fcurves.find('hide_render') if ad and ad.action else None
 
-HALF = {'st': 10, 'nm': 8, 'br': 6}   # frames per half cycle at Rick's cadence (walkcards16 README)
+HALF = {k: int(v) for k, v in (x.split(':') for x in os.environ.get('HALF', 'st:12,nm:10,br:8').split(','))}   # frames per STEP (half cycle). Dec 14: Codex T092 (9 Rick walkers: 8-16 f/step, #24 11-12) + faces thread -> st 12 / nm 10 / br 8 (was 10/8/6, faster than any Rick walker)
 
 def retime(ch, a, b, f1, f2, P, vt, cards, fcs, idx):
     """WALKSPEED (default on, Dec 11): Rick's walkers move at the foot-locked speed of his stride + cadence (vt m/f).

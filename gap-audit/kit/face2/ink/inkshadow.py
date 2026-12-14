@@ -8,8 +8,9 @@ them (no seam). Inserted just before the Composite node; existing tree untouched
 PX = .029 x on-screen head width in px (rig test: head 240 px, PX 7 -> shadow edge .054-.063 HW = Rick .058, lit unchanged, no seam). Env INKSH_PX overrides px."""
 import bpy, os
 
-def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, index=(7, 10), protect=9, ink=(0.019, 0.0074, 0.012, 1.0)):
+def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, base=None, index=(7, 10), protect=9, ink=(0.019, 0.0074, 0.012, 1.0)):
     pc = sc.render.resolution_percentage / 100.0; px = float(os.environ.get('INKSH_PX', px)) * pc
+    BASE = float(os.environ.get('INKSH_BASE', base if base is not None else px * 0.7)) * pc   # default .7 x PX ~ .02 HW
     SOFT = soft * pc; FL = -1 if os.environ.get('INKSH_FLIP') == '1' else 1   # FLIP: if the thick edge lands on the KEY side, set INKSH_FLIP=1
     sign *= FL; keys = {f: v * FL for f, v in keys.items()} if keys else None
     sc.use_nodes = True; nt = sc.node_tree; N = nt.nodes; L = nt.links
@@ -46,6 +47,12 @@ def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, index=(7, 10), protect=9
     dd = N.new('CompositorNodeDilateErode'); dd.mode = 'DISTANCE'; dd.distance = int(er) + 2; L.new(dg.outputs[0], dd.inputs[0])
     sm = N.new('CompositorNodeMath'); sm.operation = 'MULTIPLY'; sm.use_clamp = True; L.new(sub.outputs[0], sm.inputs[0]); L.new(dd.outputs[0], sm.inputs[1])
     ring = sm.outputs[0]
+    # v4 (Reykjavik v3 test: under DOF the card's own line goes faint, so the lit side read as NO outline; Rick always keeps a thin
+    # continuous line): base ring everywhere = m - Erode(m, BASE px), BASE ~ .02 x head px (Rick lit edge .021 HW); env INKSH_BASE
+    if BASE > 0:
+        be = N.new('CompositorNodeDilateErode'); be.mode = 'DISTANCE'; be.distance = -max(1, int(round(BASE))); L.new(hd.outputs[0], be.inputs[0])
+        bs = N.new('CompositorNodeMath'); bs.operation = 'SUBTRACT'; bs.use_clamp = True; L.new(hd.outputs[0], bs.inputs[0]); L.new(be.outputs[0], bs.inputs[1])
+        bm = N.new('CompositorNodeMath'); bm.operation = 'MAXIMUM'; L.new(ring, bm.inputs[0]); L.new(bs.outputs[0], bm.inputs[1]); ring = bm.outputs[0]
     if protect is not None:
         p = N.new('CompositorNodeIDMask'); p.index = protect; p.use_antialiasing = False; L.new(ix, p.inputs[0])
         pd = N.new('CompositorNodeDilateErode'); pd.mode = 'STEP'; pd.distance = 2; L.new(p.outputs[0], pd.inputs[0])

@@ -699,5 +699,50 @@
 "modular_street_seating_connectors": "painted metal",
 "modular_street_seating_armrests": "painted metal"
 }
+],
+"picket_fence_2m": [
+"fence",
+"raw wood",
+{},
+"own-built"
+],
+"rail_fence_3m": [
+"fence",
+"raw wood",
+{},
+"own-built"
+],
+"market_stall": [
+"market stall",
+"raw wood",
+{
+"ob_stripe_red": "red paint",
+"ob_cream": "trim"
+},
+"own-built"
+],
+"signpost": [
+"sign board",
+"raw wood",
+{
+"ob_signpaint": "paper"
+},
+"own-built"
+],
+"grain_sack": [
+"sack",
+"canvas",
+{
+"ob_rope": "trim"
+},
+"own-built"
+],
+"hay_bale": [
+"hay",
+"raw wood",
+{
+"ob_rope": "trim"
+},
+"own-built"
 ]
 }

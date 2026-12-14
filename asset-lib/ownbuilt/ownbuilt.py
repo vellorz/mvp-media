@@ -124,7 +124,61 @@ def rail_track():
         P.append(box('rail_web',(4.0,.03,.1),(0,y,.15),Rl,bev=.004)); P.append(box('rail_head',(4.0,.07,.03),(0,y,.215),Rl,bev=.006))
         P.append(box('rail_foot',(4.0,.11,.02),(0,y,.11),Rl,bev=.004))
     return P
-B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track}
+def picket_fence():   # 2 m section, golden raw wood like Rick #22/#24 village fences (clean planks, pointed tops)
+    W=mat('wood',COL['wood'],.65,.22); P=[]
+    for x in (-1.0,1.0): P.append(box('post',(.09,.09,1.15),(x,0,.575),W))
+    for z in (.3,.8): P.append(box('rail',(2.0,.04,.08),(0,.045,z),W))
+    for i in range(11):
+        x=-.9+i*.18; P.append(box('picket',(.09,.025,.85),(x,.08,.5),W,bev=.006))
+        bm=bmesh.new(); vs=[bm.verts.new(v) for v in ((x-.045,.08,.925),(x+.045,.08,.925),(x,.08,1.0))]; bm.faces.new(vs)
+        me=bpy.data.meshes.new('tip'); bm.to_mesh(me); o=bpy.data.objects.new('tip',me); bpy.context.scene.collection.objects.link(o)
+        so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.025; so.offset=0; me.materials.append(W); P.append(o)
+    return P
+def rail_fence():   # rustic 3 m post-and-two-rail fence (farm/harbour edges)
+    W=mat('wood',COL['wood'],.7,.25); P=[]
+    for x in (-1.5,0,1.5): P.append(cyl('post',.07,1.1,(x,0,.55),W,verts=10))
+    for z in (.45,.9): P.append(cyl('rail',.045,3.1,(0,0,z),W,rot=(0,math.radians(90),0),verts=10))
+    return P
+def market_stall():   # 2.2 m wooden stall, striped red/cream awning, counter with crates (Rick market/harbour stalls)
+    W=mat('wood',COL['wood'],.65,.22); R=mat('stripe_red',(.55,.04,.02),.85,cloth=True); Cr=mat('cream',COL['cream'],.85,cloth=True); P=[]
+    for x in (-1.05,1.05):
+        for y,h in ((-.55,2.3),(.55,2.0)): P.append(box('post',(.08,.08,h),(x,y,h/2),W))
+    P.append(box('counter',(2.25,1.1,.06),(0,0,.95),W)); P.append(box('front',(2.25,.04,.9),(0,-.57,.48),W))
+    for x in (-1.06,1.06): P.append(box('side',(.04,1.1,.9),(x,0,.48),W))
+    ang=math.atan2(.3,1.3)
+    for i in range(8):   # awning: 8 alternating stripes, sloped front-down
+        x=-1.125+.28125*(i+.5); P.append(box('awn',(.28125,1.35,.02),(x,-.15,2.16),R if i%2==0 else Cr,bev=.004,rot=(-ang,0,0)))
+    for i in range(8):   # scalloped valance
+        x=-1.125+.28125*(i+.5); P.append(box('val',(.28125,.02,.16),(x,-.83,1.95),R if i%2==0 else Cr,bev=.004))
+    for x in (-.6,.1,.7): P.append(box('crate',(.45,.35,.22),(x,-.1,1.09),W,bev=.01))
+    return P
+def signpost():   # village direction sign: post + 2 arrow boards (cream painted faces, golden wood post)
+    W=mat('wood',COL['wood'],.65,.22); Cr=mat('signpaint',(.40,.31,.13),.7); P=[]
+    P.append(box('post',(.1,.1,2.3),(0,0,1.15),W))
+    for z,d in ((1.95,1),(1.6,-1)):
+        P.append(box('board',(.9,.03,.2),(d*.5,.06,z),Cr,bev=.008))
+        bm=bmesh.new(); x0=d*.95; vs=[bm.verts.new(v) for v in ((x0,.06,z-.1),(x0+d*.15,.06,z),(x0,.06,z+.1))]; bm.faces.new(vs)
+        me=bpy.data.meshes.new('tip'); bm.to_mesh(me); o=bpy.data.objects.new('tip',me); bpy.context.scene.collection.objects.link(o)
+        so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.03; so.offset=0; me.materials.append(Cr); P.append(o)
+    P.append(cyl('cap',.07,.04,(0,0,2.32),W,verts=12))
+    return P
+def grain_sack():   # tied burlap sack (Rick harbour/market sacks), lumpy rounded body
+    S_=mat('burlap',(.30,.22,.12),.95,cloth=True); Rp=mat('rope',(.35,.27,.15),.9); P=[]
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.3,location=(0,0,.32),segments=24,ring_count=16); o=bpy.context.active_object; o.name='sack'
+    for v in o.data.vertices:
+        z=v.co.z; v.co.x*=1.0+.08*math.sin(v.co.z*11); v.co.y*=.85
+        if z<-.2: v.co.z=-.2-(-.2-z)*.3
+        if z>.1: v.co.x*=1-(z-.1)*2.2; v.co.y*=1-(z-.1)*2.2; v.co.z=.1+(z-.1)*1.5
+    o.data.materials.append(S_); bpy.ops.object.shade_smooth(); P.append(o)
+    P.append(cyl('tie',.07,.04,(0,0,.73),Rp,verts=12))
+    bpy.ops.mesh.primitive_cone_add(radius1=.06,radius2=.035,depth=.08,location=(0,0,.78)); t=bpy.context.active_object; t.data.materials.append(S_); P.append(t)
+    return P
+def hay_bale():   # rectangular hay bale, golden straw, two twine bands
+    H=mat('straw',(.33,.22,.055),.95,.3); Tw=mat('rope',(.35,.27,.15),.9); P=[]
+    P.append(box('bale',(.9,.45,.4),(0,0,.2),H,bev=.05))
+    for x in (-.22,.22): P.append(box('twine',(.02,.46,.41),(x,0,.2),Tw,bev=.004))
+    return P
+B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale}
 for aid in (IDS or list(B)):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     objs=B[aid](); finish(aid,objs)

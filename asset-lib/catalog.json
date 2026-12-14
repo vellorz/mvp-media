@@ -2699,6 +2699,117 @@
    "status": "ok",
    "blueprint": "blueprints/modular_street_seating.md",
    "sheet": "sheets/modular_street_seating.jpg"
+  },
+  "picket_fence_2m": {
+   "rick_class": "fence",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "picket_fence_2m",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT picket_fence_2m",
+   "params": "params/picket_fence_2m.json",
+   "status": "ok",
+   "blueprint": "blueprints/picket_fence_2m.md",
+   "sheet": "sheets/picket_fence_2m.jpg"
+  },
+  "rail_fence_3m": {
+   "rick_class": "fence",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "rail_fence_3m",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT rail_fence_3m",
+   "params": "params/rail_fence_3m.json",
+   "status": "ok",
+   "blueprint": "blueprints/rail_fence_3m.md",
+   "sheet": "sheets/rail_fence_3m.jpg"
+  },
+  "market_stall": {
+   "rick_class": "market stall",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "market_stall",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "raw wood",
+   "material_classes": {
+    "ob_stripe_red": "red paint",
+    "ob_cream": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT market_stall",
+   "params": "params/market_stall.json",
+   "status": "ok",
+   "blueprint": "blueprints/market_stall.md",
+   "sheet": "sheets/market_stall.jpg"
+  },
+  "signpost": {
+   "rick_class": "sign board",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "signpost",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "raw wood",
+   "material_classes": {
+    "ob_signpaint": "paper"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT signpost",
+   "params": "params/signpost.json",
+   "status": "ok",
+   "blueprint": "blueprints/signpost.md",
+   "sheet": "sheets/signpost.jpg"
+  },
+  "grain_sack": {
+   "rick_class": "sack",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "grain_sack",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "canvas",
+   "material_classes": {
+    "ob_rope": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT grain_sack",
+   "params": "params/grain_sack.json",
+   "status": "ok",
+   "blueprint": "blueprints/grain_sack.md",
+   "sheet": "sheets/grain_sack.jpg"
+  },
+  "hay_bale": {
+   "rick_class": "hay",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "hay_bale",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "raw wood",
+   "material_classes": {
+    "ob_rope": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT hay_bale",
+   "params": "params/hay_bale.json",
+   "status": "ok",
+   "blueprint": "blueprints/hay_bale.md",
+   "sheet": "sheets/hay_bale.jpg"
   }
  }
 }

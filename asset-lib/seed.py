@@ -59,3 +59,8 @@ json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
 # shrub_01/02 dropped: scattered multi-plant sets (unmeasurable at look-dev scale), shrub_02 = dry twigs, not Rick foliage
 for k in ('shrub_01','shrub_02'): S.pop(k,None)
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+# own-built batch 2 (Dec 14 ~23:45Z): fences, market stall, signpost, sack, hay
+OWN2={'picket_fence_2m':('fence',W,{}),'rail_fence_3m':('fence',W,{}),'market_stall':('market stall',W,{'ob_stripe_red':'red paint','ob_cream':'trim'}),
+'signpost':('sign board',W,{'ob_signpaint':'paper'}),'grain_sack':('sack','canvas',{'ob_rope':'trim'}),'hay_bale':('hay','raw wood',{'ob_rope':'trim'})}
+S.update({k:v+('own-built',) for k,v in OWN2.items()})
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)

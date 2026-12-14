@@ -38,7 +38,14 @@ def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, index=(7, 10), protect=9
     else: tr.inputs['X'].default_value = sign * px
     ero = N.new('CompositorNodeDilateErode'); ero.mode = 'DISTANCE'; ero.distance = -int(er); L.new(hd.outputs[0], ero.inputs[0])
     sub = N.new('CompositorNodeMath'); sub.operation = 'SUBTRACT'; sub.use_clamp = True; L.new(tr.outputs[0], sub.inputs[0]); L.new(ero.outputs[0], sub.inputs[1])
-    ring = sub.outputs[0]
+    # v3 (Reykjavik v2 test: dashed ink on the LIT/top edges under DOF): the eroded-matte cut leaves a 3 px inner band on EVERY edge,
+    # invisible over a sharp card outline but dashed where DOF softens it. Keep ink only near where the shifted matte actually
+    # leaves the original (the shadow side): side = Dilate(T(m) - m > .05, er+2 px)
+    df = N.new('CompositorNodeMath'); df.operation = 'SUBTRACT'; df.use_clamp = True; L.new(tr.outputs[0], df.inputs[0]); L.new(hd.outputs[0], df.inputs[1])
+    dg = N.new('CompositorNodeMath'); dg.operation = 'GREATER_THAN'; dg.inputs[1].default_value = 0.05; L.new(df.outputs[0], dg.inputs[0])
+    dd = N.new('CompositorNodeDilateErode'); dd.mode = 'DISTANCE'; dd.distance = int(er) + 2; L.new(dg.outputs[0], dd.inputs[0])
+    sm = N.new('CompositorNodeMath'); sm.operation = 'MULTIPLY'; sm.use_clamp = True; L.new(sub.outputs[0], sm.inputs[0]); L.new(dd.outputs[0], sm.inputs[1])
+    ring = sm.outputs[0]
     if protect is not None:
         p = N.new('CompositorNodeIDMask'); p.index = protect; p.use_antialiasing = False; L.new(ix, p.inputs[0])
         pd = N.new('CompositorNodeDilateErode'); pd.mode = 'STEP'; pd.distance = 2; L.new(p.outputs[0], pd.inputs[0])

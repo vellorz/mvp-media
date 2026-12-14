@@ -8,6 +8,7 @@ sc=L.init(len(KEYS)); sc.render.engine='CYCLES'; os.makedirs(OUT,exist_ok=True)
 _F0=L.CI[KIND]['faces']; L.CI[KIND]['faces']={k:_F0.get(k,_F0.get('neutral@'+k.split('@')[1],list(_F0.values())[0])) for k in KEYS}
 co,tg=L.cam('s1',85); co.location=(0,-3.4,1.42); tg.location=(0,0,1.12); co.data.dof.use_dof=False
 if os.environ.get('RIGFULL')=='1': co.location=(0,-5.6,1.0); tg.location=(0,0,0.92)
+if os.environ.get('RIGDOF'): co.data.dof.use_dof=True; co.data.dof.focus_object=tg; co.data.dof.aperture_fstop=float(os.environ['RIGDOF']); tg.location=(0,-0.6,0.92)   # focus 0.6 m in front: the card is soft
 sys.path.insert(0,'/home/user/r31/costumes16/roles'); import body16
 for _k,_b in body16.BODY16.items():
     if _k in L.CI: L.CI[_k]['body']=_b

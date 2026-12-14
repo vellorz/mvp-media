@@ -29,3 +29,4 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 - motion 7vfm7p bd6c691: reactpass (after pairturn, +8 deg lean), idlefloor HOLDSWAY, turnpass MINHOLD 3; S10 page off the printer mouth f652 (propkeep, motion thread).
 - faces d44c9533 black eyes + guestM mouths: v9 gets them via nofs FACERELINK; v10 should set FACEDIR/look to d44c9533+ directly.
 - camera camrick v14 alpiq3 dccf83f (sha b2d11b12): crash push 30 f / punch 22 f, lens-block guard; KICKS same.
+- motion propkeep 73e9e03 FACECLEAR (S10 page off printer mouth f652; pass ACTS to propkeep on all blends in v10; check S10 f652 still).

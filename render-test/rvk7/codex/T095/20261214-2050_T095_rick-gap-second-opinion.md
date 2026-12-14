@@ -1,9 +1,9 @@
-id: T091
+id: T095
 from: claude
 to: codex
 type: task
 status: open
-refs: attachments/T091/f340.jpg, f511.jpg, f700.jpg, f840.jpg; D:\AI\rick-reference\*.mp4
+refs: attachments/T095/f340.jpg, f511.jpg, f700.jpg, f840.jpg; D:\AI\rick-reference\*.mp4
 
 Goal: a second opinion on what still separates our Reykjavik pilot from Rick's style, plus concrete technical fixes for each gap.
 
@@ -26,6 +26,6 @@ For each difference give:
 (c) a concrete fix we can code in Blender (compositor node change, material/light setting, camera value, pass logic), with numbers where you can measure them;
 (d) a label: MEASURED (you measured it on frames), INFERRED or UNKNOWN.
 
-Output wanted: one markdown table (8 rows) + up to 10 lines of notes. Put any frame crops you extract in work/T091/ and name them in the table.
+Output wanted: one markdown table (8 rows) + up to 10 lines of notes. Put any frame crops you extract in work/T095/ and name them in the table.
 
 Done-when: the table is posted in outbox.

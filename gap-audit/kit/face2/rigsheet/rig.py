@@ -13,6 +13,7 @@ sys.path.insert(0,'/home/user/r31/costumes16/roles'); import body16
 for _k,_b in body16.BODY16.items():
     if _k in L.CI: L.CI[_k]['body']=_b
 if os.environ.get('BEAN16','1')=='1': sys.path.insert(0,'/home/user/r31/costumes16/sil'); import bean16; bean16.lib_apply(L)
+if os.environ.get('RIGARM2')=='1': L.ARM2=True
 ch=L.char('a',KIND,'s1',(0,0,0),(0,len(KEYS)),face0=KEYS[0])
 for i,k in enumerate(KEYS): L.face(ch,i,k)
 L.finish(ch,blink_every=10**6)
@@ -26,6 +27,7 @@ if os.environ.get('INKSH'):   # inkshadow test: char cards index 7, legs 9, then
     for o in bpy.data.objects:
         if o.type in ('MESH','CURVE') and o.name.startswith('a_'): o.pass_index = 9 if ('blegs' in o.name or o.type=='CURVE') else 7
     sys.path.insert(0,'/home/user/r31/gap-audit/kit/face2/ink'); import inkshadow; inkshadow.apply(sc, px=float(os.environ['INKSH']), sign=int(os.environ.get('INKSIGN','1')))
+if os.environ.get('MITT16'): sys.path.insert(0,'/home/user/r31/costumes16/arms'); import mitt16; mitt16.apply()
 if os.environ.get('SKINPASS'): sys.path.insert(0,'/home/user/r31/gap-audit/kit/face2/skin'); import skinpass; skinpass.apply()
 sc.view_settings.view_transform=os.environ.get('RIGVT','Standard'); sc.camera=co; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=16; sc.cycles.use_denoising=False; r.resolution_x=PX; r.resolution_y=int(PX*1.25); r.film_transparent=False
 for i,k in enumerate(KEYS):

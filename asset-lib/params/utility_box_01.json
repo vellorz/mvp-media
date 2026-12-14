@@ -1,0 +1,36 @@
+{
+ "rick_class": "street prop",
+ "materials": {
+  "utility_box_01": {
+   "cls": "painted metal",
+   "Lgain": 0.413,
+   "Cgain": 0.86,
+   "Dgain": 1.5,
+   "smooth": 0.6,
+   "tgt": [
+    33.9,
+    7.2
+   ],
+   "meas_r0": {
+    "L": 50.59,
+    "C": 9.06,
+    "hf": 1.95,
+    "Lsd": 5.91
+   },
+   "meas_r1": {
+    "L": 38.04,
+    "C": 7.0,
+    "hf": 1.08,
+    "Lsd": 4.08
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

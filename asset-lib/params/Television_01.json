@@ -1,0 +1,36 @@
+{
+ "rick_class": "monitor",
+ "materials": {
+  "Television_01": {
+   "cls": "painted wood",
+   "Lgain": 1.7,
+   "Cgain": 1.001,
+   "Dgain": 0.625,
+   "smooth": 0.8,
+   "tgt": [
+    43.0,
+    2.2
+   ],
+   "meas_r0": {
+    "L": 29.8,
+    "C": 2.24,
+    "hf": 3.3,
+    "Lsd": 12.85
+   },
+   "meas_r1": {
+    "L": 36.47,
+    "C": 2.24,
+    "hf": 3.09,
+    "Lsd": 15.17
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

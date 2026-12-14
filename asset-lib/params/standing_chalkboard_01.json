@@ -1,0 +1,52 @@
+{
+ "rick_class": "sign board",
+ "materials": {
+  "standing_chalkboard_01_board": {
+   "cls": "trim",
+   "meas_r0": {
+    "L": 24.31,
+    "C": 0.0,
+    "hf": 0.52,
+    "Lsd": 3.52
+   },
+   "meas_r1": {
+    "L": 27.45,
+    "C": 0.0,
+    "hf": 0.29,
+    "Lsd": 4.18
+   }
+  },
+  "standing_chalkboard_01_frame": {
+   "cls": "raw wood",
+   "Lgain": 1.302,
+   "Cgain": 1.087,
+   "Dgain": 1.0,
+   "hue": 15.865,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 48.63,
+    "C": 32.02,
+    "hf": 1.99,
+    "Lsd": 18.55
+   },
+   "meas_r1": {
+    "L": 56.86,
+    "C": 32.7,
+    "hf": 1.29,
+    "Lsd": 21.12
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

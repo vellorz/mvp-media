@@ -1,0 +1,61 @@
+{
+ "rick_class": "table",
+ "materials": {
+  "wooden_picnic_table_bottom": {
+   "cls": "raw wood",
+   "Lgain": 2.169,
+   "Cgain": 2.157,
+   "Dgain": 1.0,
+   "hue": 10.928,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 39.22,
+    "C": 13.0,
+    "hf": 2.57,
+    "Lsd": 6.61
+   },
+   "meas_r1": {
+    "L": 52.94,
+    "C": 32.28,
+    "hf": 2.88,
+    "Lsd": 8.88
+   }
+  },
+  "wooden_picnic_table_table": {
+   "cls": "raw wood",
+   "Lgain": 2.279,
+   "Cgain": 2.595,
+   "Dgain": 1.0,
+   "hue": 12.156,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 40.0,
+    "C": 9.9,
+    "hf": 3.84,
+    "Lsd": 4.04
+   },
+   "meas_r1": {
+    "L": 50.59,
+    "C": 33.14,
+    "hf": 5.16,
+    "Lsd": 5.53
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

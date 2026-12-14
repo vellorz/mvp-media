@@ -22,7 +22,10 @@ def target(cls,raw):
     t=T.get(cls)
     if t is None: return None,0
     if cls=='painted metal':
+        if raw['C']<=15 and raw['L']>60: return (T['painted wood'][0]*.5+raw['L']*.5, raw['C'], T['painted wood'][2]),.6  # white/cream enamel (cash register) stays light
         return (T['painted wood'],1.) if raw['C']>15 else ((33.9,7.2,3.3),1.)
+    if cls=='car paint':   # held-out Rick #35 (Dec 14): city cars are vivid, lit C IQR 32-88, L 46-94 -> keep the car's own colour,
+        return (t[0]*.5+raw['L']*.5, max(raw['C'],t[1]), t[2]),.6   # chroma never below Rick median 32, L pulled halfway
     if cls=='bare metal' and raw['C']>15: return (t[0],raw['C'],t[2]),1.   # brass/copper/gold keep their hue+chroma
     if raw['C']<12 and cls not in ('foliage','tree trunk','raw wood','glass'):
         return (t[0]*.5+raw['L']*.5, raw['C'], t[2]),.6

@@ -1,0 +1,36 @@
+{
+ "rick_class": "sofa",
+ "materials": {
+  "Sofa_01": {
+   "cls": "fabric",
+   "Lgain": 0.771,
+   "Cgain": 1.0,
+   "Dgain": 1.468,
+   "smooth": 0,
+   "tgt": [
+    56.6,
+    6.7
+   ],
+   "meas_r0": {
+    "L": 65.1,
+    "C": 6.71,
+    "hf": 1.14,
+    "Lsd": 3.22
+   },
+   "meas_r1": {
+    "L": 61.96,
+    "C": 6.71,
+    "hf": 1.21,
+    "Lsd": 3.51
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "fabric"
+ }
+}

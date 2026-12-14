@@ -1,0 +1,37 @@
+{
+ "rick_class": "shelf",
+ "materials": {
+  "wooden_display_shelves_01": {
+   "cls": "raw wood",
+   "Lgain": 0.76,
+   "Cgain": 0.901,
+   "Dgain": 1.0,
+   "hue": 8.428,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 62.75,
+    "C": 38.91,
+    "hf": 1.52,
+    "Lsd": 21.19
+   },
+   "meas_r1": {
+    "L": 58.82,
+    "C": 34.54,
+    "hf": 0.83,
+    "Lsd": 20.87
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

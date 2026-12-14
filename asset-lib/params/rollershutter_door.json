@@ -1,0 +1,51 @@
+{
+ "rick_class": "door",
+ "materials": {
+  "rollershutter_door": {
+   "cls": "painted metal",
+   "Lgain": 0.3,
+   "Cgain": 2.6,
+   "Dgain": 0.458,
+   "smooth": 0.6,
+   "tgt": [
+    33.9,
+    7.2
+   ],
+   "meas_r0": {
+    "L": 78.82,
+    "C": 3.61,
+    "hf": 17.97,
+    "Lsd": 15.17
+   },
+   "meas_r1": {
+    "L": 35.69,
+    "C": 2.24,
+    "hf": 2.23,
+    "Lsd": 3.32
+   }
+  },
+  "rollershutter_door_graffiti": {
+   "cls": "trim",
+   "meas_r0": {
+    "L": 69.02,
+    "C": 4.12,
+    "hf": 22.72,
+    "Lsd": 21.03
+   },
+   "meas_r1": {
+    "L": 63.53,
+    "C": 3.61,
+    "hf": 14.92,
+    "Lsd": 14.39
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

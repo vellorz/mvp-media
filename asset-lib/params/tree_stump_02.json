@@ -1,0 +1,37 @@
+{
+ "rick_class": "tree",
+ "materials": {
+  "tree_stump_02": {
+   "cls": "tree trunk",
+   "Lgain": 1.853,
+   "Cgain": 1.227,
+   "Dgain": 1.3,
+   "hue": 0.434,
+   "smooth": 0.3,
+   "tgt": [
+    54.7,
+    18.0
+   ],
+   "meas_r0": {
+    "L": 40.39,
+    "C": 13.42,
+    "hf": 5.68,
+    "Lsd": 5.37
+   },
+   "meas_r1": {
+    "L": 52.55,
+    "C": 18.38,
+    "hf": 7.25,
+    "Lsd": 6.86
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "tree trunk"
+ }
+}

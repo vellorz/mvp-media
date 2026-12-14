@@ -1,0 +1,36 @@
+{
+ "rick_class": "shelf",
+ "materials": {
+  "painted_wooden_shelves": {
+   "cls": "painted wood",
+   "Lgain": 2.098,
+   "Cgain": 0.928,
+   "Dgain": 1.0,
+   "smooth": 0.8,
+   "tgt": [
+    40.6,
+    7.8
+   ],
+   "meas_r0": {
+    "L": 25.1,
+    "C": 7.81,
+    "hf": 1.58,
+    "Lsd": 12.58
+   },
+   "meas_r1": {
+    "L": 30.59,
+    "C": 9.22,
+    "hf": 1.39,
+    "Lsd": 14.22
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

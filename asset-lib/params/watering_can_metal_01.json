@@ -1,0 +1,36 @@
+{
+ "rick_class": "jar",
+ "materials": {
+  "watering_can_metal_01": {
+   "cls": "painted metal",
+   "Lgain": 0.622,
+   "Cgain": 1.47,
+   "Dgain": 1.5,
+   "smooth": 0.6,
+   "tgt": [
+    33.9,
+    7.2
+   ],
+   "meas_r0": {
+    "L": 48.63,
+    "C": 5.1,
+    "hf": 3.3,
+    "Lsd": 13.19
+   },
+   "meas_r1": {
+    "L": 30.98,
+    "C": 6.08,
+    "hf": 1.0,
+    "Lsd": 6.5
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

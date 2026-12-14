@@ -1,4 +1,4 @@
-# Hanging Industrial Lamp (`hanging_industrial_lamp`)  status: **ok**
+# Hanging Industrial Lamp (`hanging_industrial_lamp`)  status: **near**
 
 - Source: https://polyhaven.com/a/hanging_industrial_lamp (CC0 1.0, by Kuutti Siitonen); fetch: `phfetch.py model hanging_industrial_lamp 1k`
 - Size (mm): [549.6065020561218, 549.606442451477, 1355.3501134738326]; polycount 9530

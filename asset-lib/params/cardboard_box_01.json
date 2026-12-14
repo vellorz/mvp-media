@@ -1,0 +1,36 @@
+{
+ "rick_class": "crate",
+ "materials": {
+  "cardboard_box_01": {
+   "cls": "paper",
+   "Lgain": 1.306,
+   "Cgain": 1.232,
+   "Dgain": 1.5,
+   "smooth": 0.5,
+   "tgt": [
+    72.5,
+    36.7
+   ],
+   "meas_r0": {
+    "L": 63.14,
+    "C": 28.16,
+    "hf": 2.0,
+    "Lsd": 5.08
+   },
+   "meas_r1": {
+    "L": 72.55,
+    "C": 36.22,
+    "hf": 1.41,
+    "Lsd": 5.88
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "paper"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "rick_class": "clock",
+ "materials": {
+  "wall_clock": {
+   "cls": "painted wood",
+   "Lgain": 1.076,
+   "Cgain": 0.995,
+   "Dgain": 0.399,
+   "smooth": 0.8,
+   "tgt": [
+    54.5,
+    11.1
+   ],
+   "meas_r0": {
+    "L": 52.94,
+    "C": 11.05,
+    "hf": 7.63,
+    "Lsd": 24.74
+   },
+   "meas_r1": {
+    "L": 52.55,
+    "C": 11.18,
+    "hf": 4.63,
+    "Lsd": 24.12
+   }
+  },
+  "wall_clock_glass": {
+   "cls": "glass"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

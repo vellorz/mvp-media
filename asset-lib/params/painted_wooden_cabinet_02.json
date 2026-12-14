@@ -1,0 +1,36 @@
+{
+ "rick_class": "cabinet",
+ "materials": {
+  "painted_wooden_cabinet_02": {
+   "cls": "painted wood",
+   "Lgain": 1.683,
+   "Cgain": 0.995,
+   "Dgain": 1.0,
+   "smooth": 0.8,
+   "tgt": [
+    43.7,
+    7.0
+   ],
+   "meas_r0": {
+    "L": 31.37,
+    "C": 7.0,
+    "hf": 1.7,
+    "Lsd": 10.54
+   },
+   "meas_r1": {
+    "L": 36.47,
+    "C": 7.07,
+    "hf": 1.5,
+    "Lsd": 11.4
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "rick_class": "harbour prop",
+ "materials": {
+  "life_jacket": {
+   "cls": "fabric",
+   "Lgain": 0.527,
+   "Cgain": 0.952,
+   "Dgain": 1.5,
+   "smooth": 0,
+   "tgt": [
+    48.2,
+    53.9
+   ],
+   "meas_r0": {
+    "L": 64.31,
+    "C": 56.4,
+    "hf": 1.16,
+    "Lsd": 5.75
+   },
+   "meas_r1": {
+    "L": 50.98,
+    "C": 55.0,
+    "hf": 1.21,
+    "Lsd": 5.17
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "fabric"
+ }
+}

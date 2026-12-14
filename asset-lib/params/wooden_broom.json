@@ -1,0 +1,52 @@
+{
+ "rick_class": "tool",
+ "materials": {
+  "wooden_broom": {
+   "cls": "raw wood",
+   "Lgain": 1.1,
+   "Cgain": 1.906,
+   "Dgain": 0.687,
+   "hue": 6.611,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 53.33,
+    "C": 15.81,
+    "hf": 8.97,
+    "Lsd": 8.75
+   },
+   "meas_r1": {
+    "L": 56.86,
+    "C": 31.32,
+    "hf": 8.7,
+    "Lsd": 8.55
+   }
+  },
+  "wooden_broom_bristles": {
+   "cls": "trim",
+   "meas_r0": {
+    "L": 28.24,
+    "C": 3.16,
+    "hf": 12.64,
+    "Lsd": 9.38
+   },
+   "meas_r1": {
+    "L": 27.84,
+    "C": 4.12,
+    "hf": 13.04,
+    "Lsd": 9.03
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

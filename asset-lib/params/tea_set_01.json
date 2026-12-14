@@ -1,0 +1,36 @@
+{
+ "rick_class": "dishes",
+ "materials": {
+  "tea_set_01": {
+   "cls": "plastic",
+   "Lgain": 0.83,
+   "Cgain": 0.986,
+   "Dgain": 0.326,
+   "smooth": 0.8,
+   "tgt": [
+    76.6,
+    4.0
+   ],
+   "meas_r0": {
+    "L": 83.14,
+    "C": 4.0,
+    "hf": 9.83,
+    "Lsd": 12.29
+   },
+   "meas_r1": {
+    "L": 82.35,
+    "C": 4.12,
+    "hf": 9.14,
+    "Lsd": 12.38
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "plastic"
+ }
+}

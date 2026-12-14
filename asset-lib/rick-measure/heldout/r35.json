@@ -1,0 +1,631 @@
+[
+{
+"frame": "f_001.jpg",
+"cls": "car door trim",
+"material": "leather",
+"colour": "brown",
+"side": "shade",
+"box": [
+38,
+78,
+54,
+94
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "car door trim"
+},
+{
+"frame": "f_002.jpg",
+"cls": "crash barrel",
+"material": "plastic",
+"colour": "yellow",
+"side": "lit",
+"box": [
+170,
+447,
+186,
+463
+],
+"wear": "light",
+"grain": "none",
+"gloss": "yes",
+"note": "crash barrel"
+},
+{
+"frame": "f_002.jpg",
+"cls": "car",
+"material": "car paint",
+"colour": "teal",
+"side": "lit",
+"box": [
+359,
+551,
+375,
+567
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "car"
+},
+{
+"frame": "f_004.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "teal",
+"side": "lit",
+"box": [
+336,
+408,
+360,
+432
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_005.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "teal",
+"side": "lit",
+"box": [
+93,
+383,
+117,
+407
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_006.jpg",
+"cls": "car",
+"material": "car paint",
+"colour": "green",
+"side": "lit",
+"box": [
+88,
+550,
+104,
+566
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "car"
+},
+{
+"frame": "f_006.jpg",
+"cls": "car door",
+"material": "car paint",
+"colour": "dark red",
+"side": "lit",
+"box": [
+380,
+570,
+420,
+610
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "car door"
+},
+{
+"frame": "f_007.jpg",
+"cls": "taxi door",
+"material": "car paint",
+"colour": "yellow",
+"side": "lit",
+"box": [
+490,
+597,
+506,
+613
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "taxi door"
+},
+{
+"frame": "f_007.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "dark red brick",
+"side": "lit",
+"box": [
+400,
+200,
+430,
+230
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_008.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "red brick",
+"side": "lit",
+"box": [
+272,
+262,
+305,
+300
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_008.jpg",
+"cls": "taxi door",
+"material": "car paint",
+"colour": "yellow",
+"side": "lit",
+"box": [
+498,
+474,
+522,
+498
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "taxi door"
+},
+{
+"frame": "f_009.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "red brick",
+"side": "lit",
+"box": [
+340,
+215,
+376,
+250
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_009.jpg",
+"cls": "taxi rear",
+"material": "car paint",
+"colour": "yellow",
+"side": "lit",
+"box": [
+513,
+615,
+537,
+639
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "taxi rear"
+},
+{
+"frame": "f_010.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "night red brick",
+"side": "shade",
+"box": [
+30,
+200,
+70,
+235
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_010.jpg",
+"cls": "car",
+"material": "car paint",
+"colour": "dark blue",
+"side": "shade",
+"box": [
+190,
+524,
+206,
+540
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "car"
+},
+{
+"frame": "f_011.jpg",
+"cls": "handle",
+"material": "plastic",
+"colour": "orange",
+"side": "lit",
+"box": [
+60,
+390,
+110,
+430
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "handle"
+},
+{
+"frame": "f_014.jpg",
+"cls": "desk",
+"material": "painted wood",
+"colour": "dark brown",
+"side": "shade",
+"box": [
+455,
+650,
+505,
+720
+],
+"wear": "none",
+"grain": "none",
+"gloss": "no",
+"note": "desk"
+},
+{
+"frame": "f_014.jpg",
+"cls": "carpet",
+"material": "fabric",
+"colour": "maroon",
+"side": "lit",
+"box": [
+330,
+800,
+370,
+830
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "carpet"
+},
+{
+"frame": "f_015.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "teal",
+"side": "lit",
+"box": [
+211,
+21,
+235,
+45
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_016.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "teal",
+"side": "lit",
+"box": [
+290,
+600,
+340,
+650
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_016.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "teal",
+"side": "shade",
+"box": [
+120,
+590,
+170,
+640
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_017.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "teal",
+"side": "lit",
+"box": [
+300,
+775,
+340,
+800
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_017.jpg",
+"cls": "sign frame",
+"material": "painted metal",
+"colour": "green",
+"side": "lit",
+"box": [
+109,
+306,
+125,
+322
+],
+"wear": "light",
+"grain": "none",
+"gloss": "yes",
+"note": "sign frame"
+},
+{
+"frame": "f_019.jpg",
+"cls": "sign frame",
+"material": "painted metal",
+"colour": "green",
+"side": "lit",
+"box": [
+86,
+102,
+102,
+118
+],
+"wear": "heavy",
+"grain": "none",
+"gloss": "yes",
+"note": "sign frame"
+},
+{
+"frame": "f_020.jpg",
+"cls": "sign frame",
+"material": "painted metal",
+"colour": "green",
+"side": "lit",
+"box": [
+390,
+230,
+406,
+246
+],
+"wear": "heavy",
+"grain": "none",
+"gloss": "yes",
+"note": "sign frame"
+},
+{
+"frame": "f_024.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "teal",
+"side": "lit",
+"box": [
+308,
+427,
+332,
+451
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_024.jpg",
+"cls": "taxi",
+"material": "car paint",
+"colour": "yellow",
+"side": "lit",
+"box": [
+242,
+614,
+266,
+638
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "taxi"
+},
+{
+"frame": "f_025.jpg",
+"cls": "taxi",
+"material": "car paint",
+"colour": "yellow",
+"side": "lit",
+"box": [
+174,
+638,
+198,
+662
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "taxi"
+},
+{
+"frame": "f_025.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "teal",
+"side": "lit",
+"box": [
+488,
+231,
+512,
+255
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_026.jpg",
+"cls": "taxi hood",
+"material": "car paint",
+"colour": "yellow",
+"side": "lit",
+"box": [
+150,
+505,
+200,
+545
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "taxi hood"
+},
+{
+"frame": "f_026.jpg",
+"cls": "blue car",
+"material": "car paint",
+"colour": "blue",
+"side": "lit",
+"box": [
+475,
+222,
+500,
+240
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "blue car"
+},
+{
+"frame": "f_026.jpg",
+"cls": "grey car",
+"material": "car paint",
+"colour": "dark grey",
+"side": "lit",
+"box": [
+30,
+850,
+80,
+900
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "grey car"
+},
+{
+"frame": "f_026.jpg",
+"cls": "tree",
+"material": "foliage",
+"colour": "green",
+"side": "lit",
+"box": [
+100,
+60,
+140,
+90
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "tree"
+},
+{
+"frame": "f_027.jpg",
+"cls": "tree",
+"material": "foliage",
+"colour": "green",
+"side": "lit",
+"box": [
+370,
+410,
+400,
+440
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "tree"
+},
+{
+"frame": "f_030.jpg",
+"cls": "tree",
+"material": "foliage",
+"colour": "green",
+"side": "lit",
+"box": [
+65,
+380,
+95,
+410
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "tree"
+},
+{
+"frame": "f_030.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "dark teal",
+"side": "shade",
+"box": [
+278,
+566,
+302,
+590
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+},
+{
+"frame": "f_003.jpg",
+"cls": "building wall",
+"material": "stone",
+"colour": "red brick",
+"side": "lit",
+"box": [
+370,
+524,
+394,
+548
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "building wall"
+}
+]

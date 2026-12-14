@@ -1,0 +1,88 @@
+{
+ "rick_class": "cabinet",
+ "materials": {
+  "vintage_cabinet_01_a": {
+   "cls": "raw wood",
+   "Lgain": 5.0,
+   "Cgain": 2.6,
+   "Dgain": 1.0,
+   "hue": 39.091,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 20.0,
+    "C": 7.62,
+    "hf": 2.19,
+    "Lsd": 8.73
+   },
+   "meas_r1": {
+    "L": 30.2,
+    "C": 22.8,
+    "hf": 2.01,
+    "Lsd": 5.36
+   },
+   "meas_r2": {
+    "L": 30.2,
+    "C": 21.19,
+    "hf": 1.99,
+    "Lsd": 5.33
+   },
+   "meas_r3": {
+    "L": 30.2,
+    "C": 21.19,
+    "hf": 1.98,
+    "Lsd": 5.33
+   }
+  },
+  "vintage_cabinet_01_b": {
+   "cls": "raw wood",
+   "Lgain": 5.0,
+   "Cgain": 2.6,
+   "Dgain": 1.0,
+   "hue": 40,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 16.86,
+    "C": 2.24,
+    "hf": 1.52,
+    "Lsd": 5.07
+   },
+   "meas_r1": {
+    "L": 16.08,
+    "C": 5.39,
+    "hf": 0.48,
+    "Lsd": 3.83
+   },
+   "meas_r2": {
+    "L": 16.08,
+    "C": 5.39,
+    "hf": 0.5,
+    "Lsd": 3.86
+   },
+   "meas_r3": {
+    "L": 16.08,
+    "C": 5.39,
+    "hf": 0.5,
+    "Lsd": 3.86
+   }
+  },
+  "vintage_cabinet_01_glass": {
+   "cls": "glass"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

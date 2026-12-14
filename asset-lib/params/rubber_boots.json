@@ -1,0 +1,59 @@
+{
+ "rick_class": "boots",
+ "materials": {
+  "rubber_boots": {
+   "cls": "rubber",
+   "Lgain": 0.94,
+   "Cgain": 0.4,
+   "Dgain": 0.517,
+   "smooth": 0,
+   "tgt": [
+    22.0,
+    3.0
+   ],
+   "meas_r0": {
+    "L": 20.39,
+    "C": 13.0,
+    "hf": 3.95,
+    "Lsd": 5.43
+   },
+   "meas_r1": {
+    "L": 24.71,
+    "C": 5.1,
+    "hf": 1.71,
+    "Lsd": 3.98
+   }
+  },
+  "rubber_boots_dirty": {
+   "cls": "rubber",
+   "Lgain": 0.721,
+   "Cgain": 0.4,
+   "Dgain": 0.811,
+   "smooth": 0,
+   "tgt": [
+    22.0,
+    3.0
+   ],
+   "meas_r0": {
+    "L": 23.53,
+    "C": 12.37,
+    "hf": 4.0,
+    "Lsd": 3.61
+   },
+   "meas_r1": {
+    "L": 25.88,
+    "C": 4.47,
+    "hf": 0.8,
+    "Lsd": 3.4
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "rubber"
+ }
+}

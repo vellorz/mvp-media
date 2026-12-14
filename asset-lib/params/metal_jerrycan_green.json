@@ -1,0 +1,36 @@
+{
+ "rick_class": "jar",
+ "materials": {
+  "metal_jerrycan_green": {
+   "cls": "painted metal",
+   "Lgain": 1.752,
+   "Cgain": 1.602,
+   "Dgain": 1.5,
+   "smooth": 0.6,
+   "tgt": [
+    33.9,
+    7.2
+   ],
+   "meas_r0": {
+    "L": 26.67,
+    "C": 4.12,
+    "hf": 1.51,
+    "Lsd": 3.76
+   },
+   "meas_r1": {
+    "L": 30.2,
+    "C": 6.71,
+    "hf": 1.37,
+    "Lsd": 3.94
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

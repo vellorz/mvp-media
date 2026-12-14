@@ -1,0 +1,66 @@
+{
+ "rick_class": "bench",
+ "materials": {
+  "modular_street_seating_connectors": {
+   "cls": "painted metal",
+   "Lgain": 2.754,
+   "Cgain": 0.655,
+   "Dgain": 0.581,
+   "smooth": 0.6,
+   "tgt": [
+    33.9,
+    7.2
+   ],
+   "meas_r0": {
+    "L": 21.57,
+    "C": 8.25,
+    "hf": 4.34,
+    "Lsd": 3.24
+   },
+   "meas_r1": {
+    "L": 27.45,
+    "C": 11.05,
+    "hf": 6.21,
+    "Lsd": 4.48
+   }
+  },
+  "modular_street_seating_timber": {
+   "cls": "raw wood",
+   "Lgain": 2.646,
+   "Cgain": 1.793,
+   "Dgain": 0.737,
+   "hue": 23.668,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 37.25,
+    "C": 15.26,
+    "hf": 7.43,
+    "Lsd": 7.46
+   },
+   "meas_r1": {
+    "L": 49.8,
+    "C": 35.17,
+    "hf": 9.35,
+    "Lsd": 11.44
+   }
+  },
+  "modular_street_seating_supports": {
+   "cls": "painted metal"
+  },
+  "modular_street_seating_armrests": {
+   "cls": "painted metal"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

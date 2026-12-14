@@ -1,0 +1,39 @@
+{
+ "rick_class": "lantern",
+ "materials": {
+  "basecolor_classic_chandelier_1": {
+   "cls": "bare metal",
+   "Lgain": 0.66,
+   "Cgain": 1.0,
+   "Dgain": 1.5,
+   "smooth": 0,
+   "tgt": [
+    66.9,
+    8.2
+   ],
+   "meas_r0": {
+    "L": 86.67,
+    "C": 8.25,
+    "hf": 0.79,
+    "Lsd": 8.99
+   },
+   "meas_r1": {
+    "L": 73.33,
+    "C": 8.25,
+    "hf": 0.95,
+    "Lsd": 9.69
+   }
+  },
+  "lamps_classic_chandelier_1": {
+   "cls": "glass"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "bare metal"
+ }
+}

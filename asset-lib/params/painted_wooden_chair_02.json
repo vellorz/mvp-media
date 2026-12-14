@@ -1,0 +1,36 @@
+{
+ "rick_class": "chair",
+ "materials": {
+  "painted_wooden_chair_02": {
+   "cls": "painted wood",
+   "Lgain": 0.992,
+   "Cgain": 0.987,
+   "Dgain": 0.548,
+   "smooth": 0.8,
+   "tgt": [
+    56.1,
+    5.7
+   ],
+   "meas_r0": {
+    "L": 56.08,
+    "C": 5.66,
+    "hf": 5.27,
+    "Lsd": 10.43
+   },
+   "meas_r1": {
+    "L": 56.47,
+    "C": 5.83,
+    "hf": 2.78,
+    "Lsd": 9.73
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

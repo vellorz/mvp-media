@@ -1,0 +1,988 @@
+[
+{
+"frame": "f_001.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "grey-brown",
+"side": "lit",
+"box": [
+150,
+330,
+185,
+365
+],
+"wear": "light",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_001.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "dark grey-brown",
+"side": "shade",
+"box": [
+100,
+500,
+130,
+530
+],
+"wear": "light",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_002.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "tan",
+"side": "lit",
+"box": [
+130,
+400,
+170,
+440
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_004.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "off-white",
+"side": "lit",
+"box": [
+335,
+555,
+370,
+578
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_004.jpg",
+"cls": "wall",
+"material": "stone",
+"colour": "grey",
+"side": "shade",
+"box": [
+380,
+700,
+440,
+740
+],
+"wear": "none",
+"grain": "none",
+"gloss": "no",
+"note": "wall"
+},
+{
+"frame": "f_004.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "grey-white",
+"side": "shade",
+"box": [
+30,
+850,
+90,
+880
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_005.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "off-white",
+"side": "lit",
+"box": [
+165,
+565,
+210,
+582
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_006.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "yellow tan",
+"side": "lit",
+"box": [
+40,
+850,
+100,
+880
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_006.jpg",
+"cls": "plank wall",
+"material": "raw wood",
+"colour": "orange brown",
+"side": "lit",
+"box": [
+440,
+600,
+500,
+650
+],
+"wear": "light",
+"grain": "fine",
+"gloss": "no",
+"note": "plank wall"
+},
+{
+"frame": "f_006.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "tan",
+"side": "lit",
+"box": [
+235,
+420,
+285,
+440
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_008.jpg",
+"cls": "pole",
+"material": "painted wood",
+"colour": "dark brown",
+"side": "shade",
+"box": [
+460,
+400,
+472,
+440
+],
+"wear": "none",
+"grain": "none",
+"gloss": "no",
+"note": "pole"
+},
+{
+"frame": "f_009.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "orange brown",
+"side": "lit",
+"box": [
+235,
+430,
+275,
+470
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_010.jpg",
+"cls": "stump",
+"material": "raw wood",
+"colour": "orange",
+"side": "lit",
+"box": [
+225,
+500,
+260,
+525
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "stump"
+},
+{
+"frame": "f_010.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "blue grey",
+"side": "shade",
+"box": [
+250,
+30,
+290,
+70
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_011.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "tan",
+"side": "lit",
+"box": [
+420,
+150,
+470,
+200
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_011.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "blue grey",
+"side": "shade",
+"box": [
+370,
+600,
+410,
+640
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_012.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "blue grey",
+"side": "shade",
+"box": [
+130,
+160,
+170,
+200
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_013.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "beige",
+"side": "lit",
+"box": [
+45,
+515,
+85,
+530
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_014.jpg",
+"cls": "wall",
+"material": "painted metal",
+"colour": "pale blue",
+"side": "lit",
+"box": [
+30,
+720,
+100,
+770
+],
+"wear": "none",
+"grain": "none",
+"gloss": "no",
+"note": "wall"
+},
+{
+"frame": "f_014.jpg",
+"cls": "board",
+"material": "painted wood",
+"colour": "grey",
+"side": "shade",
+"box": [
+280,
+820,
+340,
+850
+],
+"wear": "light",
+"grain": "fine",
+"gloss": "no",
+"note": "board"
+},
+{
+"frame": "f_014.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "beige",
+"side": "lit",
+"box": [
+505,
+520,
+535,
+540
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_016.jpg",
+"cls": "wall",
+"material": "raw wood",
+"colour": "brown",
+"side": "lit",
+"box": [
+440,
+420,
+490,
+450
+],
+"wear": "light",
+"grain": "fine",
+"gloss": "no",
+"note": "wall"
+},
+{
+"frame": "f_016.jpg",
+"cls": "roof",
+"material": "bare metal",
+"colour": "grey",
+"side": "shade",
+"box": [
+20,
+312,
+60,
+328
+],
+"wear": "none",
+"grain": "none",
+"gloss": "no",
+"note": "roof"
+},
+{
+"frame": "f_016.jpg",
+"cls": "floor",
+"material": "raw wood",
+"colour": "orange brown",
+"side": "lit",
+"box": [
+120,
+750,
+180,
+785
+],
+"wear": "light",
+"grain": "fine",
+"gloss": "no",
+"note": "floor"
+},
+{
+"frame": "f_016.jpg",
+"cls": "rail",
+"material": "raw wood",
+"colour": "brown",
+"side": "lit",
+"box": [
+150,
+815,
+230,
+828
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "rail"
+},
+{
+"frame": "f_017.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "grey green",
+"side": "shade",
+"box": [
+40,
+640,
+100,
+670
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_017.jpg",
+"cls": "plunger",
+"material": "rubber",
+"colour": "red",
+"side": "lit",
+"box": [
+388,
+378,
+412,
+395
+],
+"wear": "none",
+"grain": "none",
+"gloss": "no",
+"note": "plunger"
+},
+{
+"frame": "f_017.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "grey green",
+"side": "shade",
+"box": [
+150,
+730,
+210,
+760
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_018.jpg",
+"cls": "map",
+"material": "paper",
+"colour": "cream",
+"side": "lit",
+"box": [
+120,
+735,
+170,
+760
+],
+"wear": "light",
+"grain": "none",
+"gloss": "no",
+"note": "map"
+},
+{
+"frame": "f_018.jpg",
+"cls": "wall",
+"material": "raw wood",
+"colour": "orange brown",
+"side": "lit",
+"box": [
+30,
+230,
+90,
+280
+],
+"wear": "light",
+"grain": "fine",
+"gloss": "no",
+"note": "wall"
+},
+{
+"frame": "f_018.jpg",
+"cls": "box",
+"material": "paper",
+"colour": "tan",
+"side": "lit",
+"box": [
+135,
+312,
+185,
+335
+],
+"wear": "none",
+"grain": "none",
+"gloss": "no",
+"note": "box"
+},
+{
+"frame": "f_019.jpg",
+"cls": "box",
+"material": "paper",
+"colour": "tan",
+"side": "lit",
+"box": [
+20,
+65,
+80,
+100
+],
+"wear": "none",
+"grain": "none",
+"gloss": "no",
+"note": "box"
+},
+{
+"frame": "f_019.jpg",
+"cls": "wall",
+"material": "raw wood",
+"colour": "orange brown",
+"side": "lit",
+"box": [
+335,
+180,
+380,
+230
+],
+"wear": "light",
+"grain": "fine",
+"gloss": "no",
+"note": "wall"
+},
+{
+"frame": "f_019.jpg",
+"cls": "map",
+"material": "paper",
+"colour": "cream",
+"side": "lit",
+"box": [
+60,
+820,
+110,
+850
+],
+"wear": "light",
+"grain": "none",
+"gloss": "no",
+"note": "map"
+},
+{
+"frame": "f_020.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "grey brown",
+"side": "lit",
+"box": [
+30,
+200,
+70,
+260
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_021.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "dark grey brown",
+"side": "shade",
+"box": [
+150,
+740,
+230,
+780
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_021.jpg",
+"cls": "tent",
+"material": "canvas",
+"colour": "khaki",
+"side": "lit",
+"box": [
+360,
+410,
+400,
+440
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "tent"
+},
+{
+"frame": "f_022.jpg",
+"cls": "bullet",
+"material": "bare metal",
+"colour": "brass",
+"side": "lit",
+"box": [
+150,
+530,
+200,
+555
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "bullet"
+},
+{
+"frame": "f_023.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "tan",
+"side": "lit",
+"box": [
+170,
+280,
+215,
+330
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_023.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "orange tan",
+"side": "lit",
+"box": [
+300,
+740,
+350,
+765
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_024.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "tan",
+"side": "lit",
+"box": [
+60,
+300,
+100,
+340
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_024.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "orange tan",
+"side": "lit",
+"box": [
+370,
+830,
+440,
+860
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+},
+{
+"frame": "f_025.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "tan",
+"side": "lit",
+"box": [
+380,
+250,
+420,
+310
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_025.jpg",
+"cls": "tube",
+"material": "bare metal",
+"colour": "grey",
+"side": "shade",
+"box": [
+215,
+430,
+265,
+500
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "tube"
+},
+{
+"frame": "f_026.jpg",
+"cls": "tube",
+"material": "painted metal",
+"colour": "blue",
+"side": "shade",
+"box": [
+250,
+420,
+290,
+460
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "tube"
+},
+{
+"frame": "f_026.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "tan",
+"side": "lit",
+"box": [
+160,
+350,
+200,
+400
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_027.jpg",
+"cls": "tube",
+"material": "painted metal",
+"colour": "blue",
+"side": "shade",
+"box": [
+225,
+400,
+265,
+450
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "tube"
+},
+{
+"frame": "f_027.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "tan",
+"side": "lit",
+"box": [
+105,
+300,
+145,
+350
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_028.jpg",
+"cls": "wall",
+"material": "raw wood",
+"colour": "orange",
+"side": "lit",
+"box": [
+160,
+580,
+210,
+620
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "wall"
+},
+{
+"frame": "f_029.jpg",
+"cls": "trunk",
+"material": "tree trunk",
+"colour": "brown",
+"side": "lit",
+"box": [
+135,
+300,
+170,
+340
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "trunk"
+},
+{
+"frame": "f_029.jpg",
+"cls": "wall",
+"material": "raw wood",
+"colour": "orange",
+"side": "lit",
+"box": [
+165,
+590,
+215,
+625
+],
+"wear": "none",
+"grain": "fine",
+"gloss": "no",
+"note": "wall"
+},
+{
+"frame": "f_030.jpg",
+"cls": "cylinder",
+"material": "painted metal",
+"colour": "beige grey",
+"side": "lit",
+"box": [
+135,
+560,
+175,
+600
+],
+"wear": "light",
+"grain": "none",
+"gloss": "no",
+"note": "cylinder"
+},
+{
+"frame": "f_030.jpg",
+"cls": "cap",
+"material": "bare metal",
+"colour": "brass",
+"side": "lit",
+"box": [
+175,
+105,
+225,
+135
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "cap"
+},
+{
+"frame": "f_031.jpg",
+"cls": "cylinder",
+"material": "painted metal",
+"colour": "beige grey",
+"side": "lit",
+"box": [
+140,
+220,
+200,
+280
+],
+"wear": "light",
+"grain": "none",
+"gloss": "no",
+"note": "cylinder"
+},
+{
+"frame": "f_031.jpg",
+"cls": "cap",
+"material": "bare metal",
+"colour": "brass",
+"side": "lit",
+"box": [
+190,
+75,
+260,
+110
+],
+"wear": "none",
+"grain": "none",
+"gloss": "yes",
+"note": "cap"
+},
+{
+"frame": "f_032.jpg",
+"cls": "wall",
+"material": "stone",
+"colour": "white grey",
+"side": "shade",
+"box": [
+60,
+700,
+110,
+740
+],
+"wear": "none",
+"grain": "none",
+"gloss": "no",
+"note": "wall"
+},
+{
+"frame": "f_032.jpg",
+"cls": "roof",
+"material": "painted metal",
+"colour": "grey",
+"side": "shade",
+"box": [
+350,
+810,
+420,
+850
+],
+"wear": "none",
+"grain": "none",
+"gloss": "no",
+"note": "roof"
+},
+{
+"frame": "f_032.jpg",
+"cls": "sandbag",
+"material": "canvas",
+"colour": "white",
+"side": "lit",
+"box": [
+105,
+605,
+140,
+625
+],
+"wear": "none",
+"grain": "coarse",
+"gloss": "no",
+"note": "sandbag"
+}
+]

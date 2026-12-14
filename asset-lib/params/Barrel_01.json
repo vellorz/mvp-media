@@ -1,0 +1,37 @@
+{
+ "rick_class": "barrel",
+ "materials": {
+  "Barrel_01": {
+   "cls": "raw wood",
+   "Lgain": 2.879,
+   "Cgain": 0.702,
+   "Dgain": 1.0,
+   "hue": 40,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 34.51,
+    "C": 47.01,
+    "hf": 3.18,
+    "Lsd": 10.25
+   },
+   "meas_r1": {
+    "L": 50.98,
+    "C": 39.92,
+    "hf": 3.76,
+    "Lsd": 11.85
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "rick_class": "wall frame",
+ "materials": {
+  "hanging_picture_frame_01": {
+   "cls": "painted wood",
+   "Lgain": 5.0,
+   "Cgain": 1.0,
+   "Dgain": 0.3,
+   "smooth": 0.8,
+   "tgt": [
+    37.1,
+    1.0
+   ],
+   "meas_r0": {
+    "L": 18.04,
+    "C": 1.0,
+    "hf": 4.21,
+    "Lsd": 3.23
+   },
+   "meas_r1": {
+    "L": 16.86,
+    "C": 1.41,
+    "hf": 3.71,
+    "Lsd": 3.22
+   },
+   "meas_r2": {
+    "L": 16.86,
+    "C": 1.41,
+    "hf": 3.71,
+    "Lsd": 3.22
+   },
+   "meas_r3": {
+    "L": 16.86,
+    "C": 1.41,
+    "hf": 3.71,
+    "Lsd": 3.22
+   }
+  },
+  "hanging_picture_frame_01_glass": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 20.0,
+    "C": 1.41,
+    "hf": 0.12,
+    "Lsd": 2.63
+   },
+   "meas_r1": {
+    "L": 20.78,
+    "C": 1.41,
+    "hf": 0.14,
+    "Lsd": 2.95
+   },
+   "meas_r2": {
+    "L": 20.78,
+    "C": 1.41,
+    "hf": 0.14,
+    "Lsd": 2.95
+   },
+   "meas_r3": {
+    "L": 20.78,
+    "C": 1.41,
+    "hf": 0.14,
+    "Lsd": 2.95
+   }
+  },
+  "hanging_picture_frame_01_artwork": {
+   "cls": "trim"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

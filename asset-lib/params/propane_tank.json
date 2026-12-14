@@ -1,0 +1,37 @@
+{
+ "rick_class": "street prop",
+ "materials": {
+  "propane_tank": {
+   "cls": "painted metal",
+   "Lgain": 2.426,
+   "Cgain": 0.979,
+   "Dgain": 0.788,
+   "smooth": 0.6,
+   "tgt": [
+    56.1,
+    39.8
+   ],
+   "paint": 1,
+   "meas_r0": {
+    "L": 37.65,
+    "C": 37.58,
+    "hf": 2.27,
+    "Lsd": 8.18
+   },
+   "meas_r1": {
+    "L": 50.98,
+    "C": 43.38,
+    "hf": 1.81,
+    "Lsd": 8.79
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "rick_class": "dishes",
+ "materials": {
+  "wooden_bowl_01": {
+   "cls": "raw wood",
+   "Lgain": 1.49,
+   "Cgain": 1.61,
+   "Dgain": 1.0,
+   "hue": 8.437,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 47.84,
+    "C": 18.44,
+    "hf": 4.84,
+    "Lsd": 9.21
+   },
+   "meas_r1": {
+    "L": 53.73,
+    "C": 33.62,
+    "hf": 3.66,
+    "Lsd": 9.62
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

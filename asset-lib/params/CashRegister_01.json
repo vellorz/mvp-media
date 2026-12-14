@@ -1,0 +1,51 @@
+{
+ "rick_class": "shop counter prop",
+ "materials": {
+  "CashRegister_01": {
+   "cls": "painted metal",
+   "Lgain": 0.749,
+   "Cgain": 0.856,
+   "Dgain": 0.419,
+   "smooth": 0.6,
+   "tgt": [
+    65.5,
+    2.2
+   ],
+   "meas_r0": {
+    "L": 74.9,
+    "C": 2.24,
+    "hf": 5.41,
+    "Lsd": 22.81
+   },
+   "meas_r1": {
+    "L": 73.33,
+    "C": 3.16,
+    "hf": 5.73,
+    "Lsd": 22.71
+   }
+  },
+  "CashRegister_01_glass": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 25.88,
+    "C": 4.12,
+    "hf": 2.22,
+    "Lsd": 3.72
+   },
+   "meas_r1": {
+    "L": 45.1,
+    "C": 3.16,
+    "hf": 2.7,
+    "Lsd": 3.68
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

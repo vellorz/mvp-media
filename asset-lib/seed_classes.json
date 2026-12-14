@@ -445,5 +445,259 @@
 "ob_tie": "raw wood"
 },
 "own-built"
+],
+"wooden_barrels_01": [
+"barrel",
+"raw wood",
+{}
+],
+"Barrel_01": [
+"barrel",
+"raw wood",
+{}
+],
+"Barrel_02": [
+"barrel",
+"raw wood",
+{}
+],
+"cardboard_box_01": [
+"crate",
+"paper",
+{}
+],
+"wooden_picnic_table": [
+"table",
+"raw wood",
+{}
+],
+"WoodenChair_01": [
+"chair",
+"raw wood",
+{}
+],
+"WoodenTable_01": [
+"table",
+"raw wood",
+{}
+],
+"ArmChair_01": [
+"armchair",
+"fabric",
+{}
+],
+"Sofa_01": [
+"sofa",
+"fabric",
+{}
+],
+"Rockingchair_01": [
+"chair",
+"raw wood",
+{}
+],
+"CoffeeTable_01": [
+"table",
+"painted wood",
+{}
+],
+"Shelf_01": [
+"shelf",
+"painted wood",
+{}
+],
+"vintage_cabinet_01": [
+"cabinet",
+"raw wood",
+{
+"vintage_cabinet_01_glass": "glass"
+}
+],
+"painted_wooden_shelves": [
+"shelf",
+"painted wood",
+{}
+],
+"painted_wooden_chair_02": [
+"chair",
+"painted wood",
+{}
+],
+"painted_wooden_cabinet_02": [
+"cabinet",
+"painted wood",
+{}
+],
+"wooden_display_shelves_01": [
+"shelf",
+"raw wood",
+{}
+],
+"standing_chalkboard_01": [
+"sign board",
+"raw wood",
+{
+"standing_chalkboard_01_board": "trim"
+}
+],
+"modular_wooden_pier": [
+"pier",
+"raw wood",
+{
+"modular_wooden_pier_poles.001": "tree trunk"
+}
+],
+"life_jacket": [
+"harbour prop",
+"fabric",
+{}
+],
+"lateral_sea_marker": [
+"harbour prop",
+"painted metal",
+{}
+],
+"Television_01": [
+"monitor",
+"painted wood",
+{}
+],
+"CashRegister_01": [
+"shop counter prop",
+"painted metal",
+{
+"CashRegister_01_glass": "glass"
+}
+],
+"wall_clock": [
+"clock",
+"painted wood",
+{
+"wall_clock_glass": "glass"
+}
+],
+"Lantern_01": [
+"lantern",
+"bare metal",
+{
+"Lantern_01_glass": "glass"
+}
+],
+"tea_set_01": [
+"dishes",
+"plastic",
+{}
+],
+"potted_plant_04": [
+"potted plant",
+"trim",
+{}
+],
+"planter_box_01": [
+"planter",
+"raw wood",
+{}
+],
+"fir_sapling_medium": [
+"tree",
+"tree trunk",
+{
+"fir_sapling_medium_twigs": "foliage"
+}
+],
+"island_tree_01": [
+"tree",
+"tree trunk",
+{
+"island_tree_01_leaves": "foliage"
+}
+],
+"tree_stump_02": [
+"tree",
+"tree trunk",
+{}
+],
+"wooden_broom": [
+"tool",
+"raw wood",
+{
+"wooden_broom_bristles": "trim"
+}
+],
+"watering_can_metal_01": [
+"jar",
+"painted metal",
+{}
+],
+"Chandelier_01": [
+"lantern",
+"bare metal",
+{
+"lamps_classic_chandelier_1": "glass"
+}
+],
+"hanging_picture_frame_01": [
+"wall frame",
+"painted wood",
+{
+"hanging_picture_frame_01_glass": "glass",
+"hanging_picture_frame_01_artwork": "trim"
+}
+],
+"rubber_boots": [
+"boots",
+"rubber",
+{}
+],
+"metal_jerrycan_green": [
+"jar",
+"painted metal",
+{}
+],
+"propane_tank": [
+"street prop",
+"painted metal",
+{}
+],
+"utility_box_01": [
+"street prop",
+"painted metal",
+{}
+],
+"wooden_bowl_01": [
+"dishes",
+"raw wood",
+{}
+],
+"rock_moss_set_01": [
+"rock",
+"stone",
+{}
+],
+"sofa_02": [
+"sofa",
+"fabric",
+{}
+],
+"side_table_01": [
+"table",
+"raw wood",
+{}
+],
+"rollershutter_door": [
+"door",
+"painted metal",
+{
+"rollershutter_door_graffiti": "trim"
+}
+],
+"modular_street_seating": [
+"bench",
+"raw wood",
+{
+"modular_street_seating_supports": "painted metal",
+"modular_street_seating_connectors": "painted metal",
+"modular_street_seating_armrests": "painted metal"
+}
 ]
 }

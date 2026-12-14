@@ -32,3 +32,30 @@ S.update({'cement_bag':('sack','fabric',{}),'rusted_spade_01':('tool',PM,{}),'la
 OWN={'handcart':('cart',W,{'ob_iron':'iron'}),'ridge_tent':('tent','canvas',{'ob_trim':'trim','ob_bamboo':'trim','ob_dark':'trim','ob_rope':'trim'}),'banner_hanging':('banner','fabric',{'ob_gold':'trim','ob_iron':'iron','ob_cream':'trim'}),'minecart':('minecart','red paint',{'ob_iron':'iron','ob_wood_dark':'trim'}),'rail_track_4m':('rail track',W,{'ob_rail':'iron','ob_tie':W})}
 S.update({k:v+('own-built',) for k,v in OWN.items()})
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+# batch 2 (Dec 14 ~22:45Z): furniture, harbour, interiors, plants, street
+S.update({'wooden_barrels_01':('barrel',W,{}),'Barrel_01':('barrel',W,{}),'Barrel_02':('barrel',W,{}),'cardboard_box_01':('crate','paper',{}),
+'wooden_picnic_table':('table',W,{}),'WoodenChair_01':('chair',W,{}),'WoodenTable_01':('table',W,{}),'ArmChair_01':('armchair','fabric',{}),
+'Sofa_01':('sofa','fabric',{}),'Rockingchair_01':('chair',W,{}),'CoffeeTable_01':('table',W,{}),'Shelf_01':('shelf',W,{}),
+'vintage_cabinet_01':('cabinet',W,{'vintage_cabinet_01_glass':G}),'painted_wooden_shelves':('shelf',P,{}),'painted_wooden_chair_02':('chair',P,{}),
+'painted_wooden_cabinet_02':('cabinet',P,{}),'wooden_display_shelves_01':('shelf',W,{}),
+'standing_chalkboard_01':('sign board',W,{'standing_chalkboard_01_board':'trim'}),'modular_wooden_pier':('pier',W,{}),
+'life_jacket':('harbour prop','fabric',{}),'lateral_sea_marker':('harbour prop',PM,{}),'Television_01':('monitor',P,{}),
+'CashRegister_01':('shop counter prop',PM,{'CashRegister_01_glass':G}),'wall_clock':('clock',P,{'wall_clock_glass':G}),
+'Lantern_01':('lantern',BM,{'Lantern_01_glass':G}),'tea_set_01':('dishes','plastic',{}),'potted_plant_04':('potted plant',F,{}),
+'planter_box_01':('planter',W,{}),'shrub_01':('shrub',F,{}),'shrub_02':('shrub',F,{}),
+'fir_sapling_medium':('tree',T,{'fir_sapling_medium_twigs':F}),'island_tree_01':('tree',T,{'island_tree_01_leaves':F}),
+'tree_stump_02':('tree',T,{}),'wooden_broom':('tool',W,{'wooden_broom_bristles':'trim'}),'watering_can_metal_01':('jar',PM,{}),
+'Chandelier_01':('lantern',BM,{'lamps_classic_chandelier_1':G}),
+'hanging_picture_frame_01':('wall frame',P,{'hanging_picture_frame_01_glass':G,'hanging_picture_frame_01_artwork':'trim'}),
+'rubber_boots':('boots','rubber',{}),'metal_jerrycan_green':('jar',PM,{}),'propane_tank':('street prop',PM,{}),
+'utility_box_01':('street prop',PM,{}),'wooden_bowl_01':('dishes',W,{}),'rock_moss_set_01':('rock','stone',{}),
+'sofa_02':('sofa','fabric',{}),'side_table_01':('table',W,{}),'rollershutter_door':('door',PM,{'rollershutter_door_graffiti':'trim'}),
+'modular_street_seating':('bench',W,{'modular_street_seating_supports':PM,'modular_street_seating_connectors':PM,'modular_street_seating_armrests':PM})})
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+# batch 2 fixes after first pass: black/white painted furniture is painted, not raw wood; potted plant one mixed material -> untouched
+S.update({'CoffeeTable_01':('table',P,{}),'Shelf_01':('shelf',P,{}),'potted_plant_04':('potted plant','trim',{}),
+'modular_wooden_pier':('pier',W,{'modular_wooden_pier_poles.001':T})})
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+# shrub_01/02 dropped: scattered multi-plant sets (unmeasurable at look-dev scale), shrub_02 = dry twigs, not Rick foliage
+for k in ('shrub_01','shrub_02'): S.pop(k,None)
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)

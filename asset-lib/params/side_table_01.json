@@ -1,0 +1,37 @@
+{
+ "rick_class": "table",
+ "materials": {
+  "side_table_01": {
+   "cls": "raw wood",
+   "Lgain": 1.304,
+   "Cgain": 1.017,
+   "Dgain": 1.0,
+   "hue": 11.759,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 48.24,
+    "C": 32.25,
+    "hf": 2.26,
+    "Lsd": 11.66
+   },
+   "meas_r1": {
+    "L": 57.25,
+    "C": 35.44,
+    "hf": 1.9,
+    "Lsd": 15.4
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

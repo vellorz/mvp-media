@@ -1,0 +1,36 @@
+{
+ "rick_class": "rock",
+ "materials": {
+  "rock_moss_set_01": {
+   "cls": "stone",
+   "Lgain": 2.062,
+   "Cgain": 0.945,
+   "Dgain": 0.617,
+   "smooth": 0,
+   "tgt": [
+    55.0,
+    15.0
+   ],
+   "meas_r0": {
+    "L": 40.0,
+    "C": 15.03,
+    "hf": 5.51,
+    "Lsd": 7.8
+   },
+   "meas_r1": {
+    "L": 50.59,
+    "C": 16.12,
+    "hf": 10.13,
+    "Lsd": 12.96
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "stone"
+ }
+}

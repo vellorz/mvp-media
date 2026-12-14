@@ -1,0 +1,28 @@
+{
+ "rick_class": "potted plant",
+ "materials": {
+  "potted_plant_04": {
+   "cls": "trim",
+   "meas_r0": {
+    "L": 77.25,
+    "C": 3.16,
+    "hf": 0.92,
+    "Lsd": 10.57
+   },
+   "meas_r1": {
+    "L": 77.65,
+    "C": 3.16,
+    "hf": 0.94,
+    "Lsd": 10.81
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "trim"
+ }
+}

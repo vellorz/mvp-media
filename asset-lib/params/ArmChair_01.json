@@ -1,0 +1,36 @@
+{
+ "rick_class": "armchair",
+ "materials": {
+  "Armchair_01": {
+   "cls": "fabric",
+   "Lgain": 0.755,
+   "Cgain": 1.0,
+   "Dgain": 0.688,
+   "smooth": 0,
+   "tgt": [
+    58.4,
+    1.0
+   ],
+   "meas_r0": {
+    "L": 68.63,
+    "C": 1.0,
+    "hf": 4.27,
+    "Lsd": 15.55
+   },
+   "meas_r1": {
+    "L": 63.53,
+    "C": 1.0,
+    "hf": 2.64,
+    "Lsd": 11.51
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "fabric"
+ }
+}

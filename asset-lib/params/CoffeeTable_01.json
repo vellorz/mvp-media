@@ -1,0 +1,48 @@
+{
+ "rick_class": "table",
+ "materials": {
+  "CoffeeTable_01": {
+   "cls": "painted wood",
+   "Lgain": 5.0,
+   "Cgain": 1.0,
+   "Dgain": 0.828,
+   "smooth": 0.8,
+   "tgt": [
+    38.6,
+    1.0
+   ],
+   "meas_r0": {
+    "L": 21.18,
+    "C": 1.0,
+    "hf": 3.04,
+    "Lsd": 12.58
+   },
+   "meas_r1": {
+    "L": 22.75,
+    "C": 1.0,
+    "hf": 1.62,
+    "Lsd": 9.58
+   },
+   "meas_r2": {
+    "L": 22.75,
+    "C": 1.0,
+    "hf": 1.62,
+    "Lsd": 9.58
+   },
+   "meas_r3": {
+    "L": 22.75,
+    "C": 1.0,
+    "hf": 1.62,
+    "Lsd": 9.58
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

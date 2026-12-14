@@ -1,0 +1,37 @@
+{
+ "rick_class": "tree",
+ "materials": {
+  "fir_sapling_medium_twigs": {
+   "cls": "foliage",
+   "Lgain": 5.0,
+   "Cgain": 2.252,
+   "Dgain": 0.906,
+   "hue": 2.185,
+   "smooth": 0,
+   "tgt": [
+    56.9,
+    40.0
+   ],
+   "meas_r0": {
+    "L": 17.65,
+    "C": 12.21,
+    "hf": 7.09,
+    "Lsd": 6.77
+   },
+   "meas_r1": {
+    "L": 51.76,
+    "C": 44.42,
+    "hf": 13.19,
+    "Lsd": 11.93
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "tree trunk"
+ }
+}

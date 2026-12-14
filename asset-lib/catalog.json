@@ -1068,7 +1068,7 @@
    },
    "fetch": "phfetch.py model pine_tree_01 1k",
    "params": "params/pine_tree_01.json",
-   "status": "pending",
+   "status": "ok",
    "blueprint": "blueprints/pine_tree_01.md",
    "sheet": "sheets/pine_tree_01.jpg"
   },

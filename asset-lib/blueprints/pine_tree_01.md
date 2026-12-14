@@ -1,4 +1,4 @@
-# Pine Tree 01 (`pine_tree_01`)  status: **pending**
+# Pine Tree 01 (`pine_tree_01`)  status: **ok**
 
 - Source: https://polyhaven.com/a/pine_tree_01 (CC0 1.0, by Rob Tuytel, Rico Cilliers); fetch: `phfetch.py model pine_tree_01 1k`
 - Size (mm): [26719.930171966553, 1300.55171251297, 17577.758572995663]; polycount 17427094
@@ -15,6 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
+| pine_tree_01_twig | foliage | 57/40/8.9 | 10.2/5.4/5.5/111.8 | 34.5/20.0/8.2/126.9 |
 
 ## Adjustment applied (params/pine_tree_01.json)
 

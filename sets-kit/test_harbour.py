@@ -217,8 +217,9 @@ if E("KIT2", "0") == "1":   # S84 scene kit on our harbour: scanned deck + snow,
         BLD.fish_stall((hx_, hy_, top), rz=float(E("HDRZ", "-70")))
         BLD.rope_coil((-0.15, -3.1, top), r1=0.3, rgb=(.28, .20, .10)); BLD.rope_coil((-0.9, -1.2, top), r1=0.24, rgb=(.62, .20, .10))
         BLD.net_drape((-1.3, -3.6, 0.98), size=(1.0, 0.8), sag=0.3, rgb=(.08, .32, .30), seed=7)
-        for j_, (fx_, fy_) in enumerate(((0.12, -0.9), (0.15, 0.7), (0.1, 2.4))):   # orange floats strung along the quay edge
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16, location=(fx_, fy_, top + 0.16)); fl_ = bpy.context.object
+        _fl = ((0.12, -0.9, .16), (0.15, 0.7, .16), (0.1, 2.4, .16)) if E("FLOATMESS", "0") != "1" else ((0.10, -1.05, .18), (0.30, -0.80, .13), (0.05, -0.62, .11), (-0.35, 1.9, .15), (0.18, 3.6, .21))   # S212 readers: 'evenly spaced buoys' -> clustered, mixed sizes
+        for j_, (fx_, fy_, fr_) in enumerate(_fl):   # orange floats strung along the quay edge
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=fr_, location=(fx_, fy_, top + fr_)); fl_ = bpy.context.object
             fl_.data.materials.append(S.flat_mat(f"rk_float{j_}", (.85, .22, .04) if j_ % 2 == 0 else (.9, .85, .8), 0.45))
         if E("HARBTEXT", "1") == "1":   # S173 own story lettering in frame (Rick: NELLIE crate, plates, signs): harbour board + stencilled fish crates
             import signs3d as G

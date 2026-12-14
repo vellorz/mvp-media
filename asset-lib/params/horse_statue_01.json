@@ -1,0 +1,83 @@
+{
+ "rick_class": "statue",
+ "materials": {
+  "horse_statue_01": {
+   "cls": "bare metal",
+   "Lgain": 0.503,
+   "Cgain": 1.464,
+   "Dgain": 1.076,
+   "smooth": 0,
+   "tgt": [
+    69.4,
+    2.0
+   ],
+   "meas_r0": {
+    "L": 91.76,
+    "C": 2.0,
+    "hf": 1.72,
+    "Lsd": 5.44
+   },
+   "meas_r1": {
+    "L": 56.08,
+    "C": 4.0,
+    "hf": 2.06,
+    "Lsd": 6.92
+   },
+   "meas_r2": {
+    "L": 56.08,
+    "C": 4.0,
+    "hf": 2.06,
+    "Lsd": 6.92
+   },
+   "meas_r3": {
+    "L": 62.75,
+    "C": 3.0,
+    "hf": 2.05,
+    "Lsd": 6.71
+   }
+  },
+  "horse_statue_01_base": {
+   "cls": "stone",
+   "Lgain": 5.0,
+   "Cgain": 0.4,
+   "Dgain": 1.5,
+   "smooth": 0,
+   "tgt": [
+    55.0,
+    15.0
+   ],
+   "meas_r0": {
+    "L": 36.08,
+    "C": 28.43,
+    "hf": 2.31,
+    "Lsd": 3.46
+   },
+   "meas_r1": {
+    "L": 33.33,
+    "C": 50.0,
+    "hf": 1.63,
+    "Lsd": 3.47
+   },
+   "meas_r2": {
+    "L": 33.33,
+    "C": 50.0,
+    "hf": 1.62,
+    "Lsd": 3.46
+   },
+   "meas_r3": {
+    "L": 35.69,
+    "C": 43.93,
+    "hf": 1.64,
+    "Lsd": 3.6
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "bare metal"
+ }
+}

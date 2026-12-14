@@ -1,0 +1,57 @@
+{
+ "rick_class": "candle",
+ "materials": {
+  "brass_candleholders_02": {
+   "cls": "bare metal",
+   "Lgain": 3.071,
+   "Cgain": 0.838,
+   "Dgain": 0.3,
+   "smooth": 0,
+   "meas_r0": {
+    "L": 24.31,
+    "C": 10.0,
+    "hf": 15.86,
+    "Lsd": 15.47
+   },
+   "meas_r1": {
+    "L": 45.88,
+    "C": 12.17,
+    "hf": 22.76,
+    "Lsd": 20.55
+   }
+  },
+  "brass_candleholders_03": {
+   "cls": "bare metal",
+   "Lgain": 1.665,
+   "Cgain": 0.963,
+   "Dgain": 0.3,
+   "smooth": 0,
+   "meas_r0": {
+    "L": 34.12,
+    "C": 10.05,
+    "hf": 7.28,
+    "Lsd": 7.66
+   },
+   "meas_r1": {
+    "L": 48.24,
+    "C": 10.05,
+    "hf": 5.48,
+    "Lsd": 6.23
+   }
+  },
+  "brass_candleholders_flame": {
+   "cls": "glass"
+  },
+  "brass_candleholders_candles": {
+   "cls": "paper"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "bare metal"
+ }
+}

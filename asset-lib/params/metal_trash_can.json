@@ -1,0 +1,64 @@
+{
+ "rick_class": "street prop",
+ "materials": {
+  "metal_trash_can": {
+   "cls": "painted metal",
+   "Lgain": 1.27,
+   "Cgain": 2.4,
+   "Dgain": 0.676,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 38.04,
+    "C": 2.24,
+    "hf": 7.2,
+    "Lsd": 5.34
+   },
+   "meas_r1": {
+    "L": 37.65,
+    "C": 3.0,
+    "hf": 4.44,
+    "Lsd": 4.92
+   }
+  },
+  "metal_trash_can_rust": {
+   "cls": "painted metal",
+   "Lgain": 1.385,
+   "Cgain": 2.08,
+   "Dgain": 0.747,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 34.9,
+    "C": 6.32,
+    "hf": 4.59,
+    "Lsd": 4.26
+   },
+   "meas_r1": {
+    "L": 36.08,
+    "C": 8.6,
+    "hf": 4.57,
+    "Lsd": 6.93
+   }
+  },
+  "metal_trash_can_rust.001": {
+   "cls": "painted metal",
+   "Lgain": 1.108,
+   "Cgain": 1.621,
+   "Dgain": 0.666,
+   "smooth": 0.6,
+   "meas_r1": {
+    "L": 38.82,
+    "C": 5.0,
+    "hf": 13.62,
+    "Lsd": 22.1
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

@@ -37,26 +37,39 @@ for aid,sv in SEED.items():
     final={}
     rickexr=f'{A}/ld/own/{aid}.exr' if own else f'{A}/ld/rick/{aid}.exr'
     if os.path.exists(rickexr) and (own or os.path.exists(f'{A}/ld/rick/{aid}.r1.done')):
-        import measure_asset as MA; final=MA.run(rickexr)
+        import measure_asset as MA
+        try: final=MA.run(rickexr)
+        except Exception: final={}
     rawm={}
     if os.path.exists(f'{A}/ld/raw/{aid}.exr'):
-        import measure_asset as MA; rawm=MA.run(f'{A}/ld/raw/{aid}.exr')
+        import measure_asset as MA
+        try: rawm=MA.run(f'{A}/ld/raw/{aid}.exr')
+        except Exception: rawm={}
     mats={}
     for key,v in final.items():
         mat,side=key.split('|')
         if side!='lit': continue
         cls=over.get(mat,dflt); t=CAL.T.get(cls)
         r=rawm.get(key,{})
-        mats[mat]=dict(cls=cls,target=dict(zip(('L','C','hf'),t)) if t else None,raw={k:round(r[k],1) for k in('L','C','hf','hue')} if r else None,
+        mats[mat]=dict(mat=mat,cls=cls,target=dict(zip(('L','C','hf'),t)) if t else None,raw={k:round(r[k],1) for k in('L','C','hf','hue')} if r else None,
                        rick={k:round(v[k],1) for k in('L','C','hf','hue')})
     def close(m):
         t=m['target']; r=m['rick']
+        tg=(pr or {}).get('materials',{}).get(m['mat'],{}).get('tgt')
+        if tg: t=dict(L=tg[0],C=tg[1],hf=t['hf'] if t else 0); m['target']=t
         if not t: return True
         return abs(r['L']-t['L'])<=8 and abs(r['C']-t['C'])<=max(8,.25*t['C'])
-    status='ok' if mats and all(close(m) for m in mats.values()) else ('pending' if not mats else 'check')
+    import subprocess
+    if not mats: status='pending'
+    elif own: status='ok' if all(close(m) for m in mats.values()) else 'near'
+    else:
+        ib=subprocess.run([sys.executable,A+'/tools/inband.py',aid],capture_output=True,text=True).stdout.strip()
+        status='ok' if ib=='ok' else 'near'
+        if ib!='ok': e_note=ib
     e=dict(rick_class=rc,source='own-built' if own else 'Poly Haven',url=('ownbuilt/ownbuilt.py' if own else f'https://polyhaven.com/a/{aid}'),license='own (MVP), no credit needed' if own else 'CC0 1.0',authors=list(info.get('authors',{}).keys()),
            name=info.get('name',aid),dimensions_mm=info.get('dimensions'),polycount=info.get('polycount'),default_material_class=dflt,material_classes=over,
            fetch=(f'blender -b -P ownbuilt/ownbuilt.py -- BUILT {aid}' if own else f'phfetch.py model {aid} 1k'),params=f'params/{aid}.json',status=status,blueprint=f'blueprints/{aid}.md',sheet=f'sheets/{aid}.jpg')
+    if status=='near': e['near_note']='outside Rick band after 3 rounds (kept own identity or clamp): '+ib
     cat['assets'][aid]=e
     R=refs(rc)
     # sheet: raw | rick | up to 4 Rick refs (2x2)

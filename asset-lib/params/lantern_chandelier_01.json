@@ -1,0 +1,66 @@
+{
+ "rick_class": "lantern",
+ "materials": {
+  "lantern_chandelier_01": {
+   "cls": "bare metal",
+   "Lgain": 2.221,
+   "Cgain": 1.048,
+   "Dgain": 0.704,
+   "smooth": 0,
+   "tgt": [
+    34.3,
+    8.9
+   ],
+   "meas_r0": {
+    "L": 21.57,
+    "C": 8.94,
+    "hf": 2.7,
+    "Lsd": 6.43
+   },
+   "meas_r1": {
+    "L": 22.75,
+    "C": 8.06,
+    "hf": 4.0,
+    "Lsd": 19.55
+   }
+  },
+  "lantern_chandelier_01_glass": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 17.25,
+    "C": 2.0,
+    "hf": 7.13,
+    "Lsd": 5.14
+   },
+   "meas_r1": {
+    "L": 27.45,
+    "C": 3.16,
+    "hf": 16.78,
+    "Lsd": 21.26
+   }
+  },
+  "lantern_chandelier_01_lamp": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 100.0,
+    "C": 1.41,
+    "hf": 1.77,
+    "Lsd": 0.96
+   },
+   "meas_r1": {
+    "L": 100.0,
+    "C": 1.41,
+    "hf": 1.83,
+    "Lsd": 0.91
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "bare metal"
+ }
+}

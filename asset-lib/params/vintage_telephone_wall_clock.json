@@ -1,0 +1,75 @@
+{
+ "rick_class": "phone",
+ "materials": {
+  "vintage_telephone_wall_clock": {
+   "cls": "painted wood",
+   "Lgain": 5.0,
+   "Cgain": 1.185,
+   "Dgain": 0.74,
+   "smooth": 0.8,
+   "tgt": [
+    56.1,
+    39.8
+   ],
+   "meas_r0": {
+    "L": 35.29,
+    "C": 36.4,
+    "hf": 2.92,
+    "Lsd": 11.69
+   },
+   "meas_r1": {
+    "L": 34.9,
+    "C": 38.01,
+    "hf": 1.63,
+    "Lsd": 8.73
+   },
+   "meas_r2": {
+    "L": 34.9,
+    "C": 38.01,
+    "hf": 1.63,
+    "Lsd": 8.73
+   },
+   "meas_r3": {
+    "L": 34.9,
+    "C": 38.01,
+    "hf": 1.63,
+    "Lsd": 8.73
+   }
+  },
+  "vintage_telephone_wall_clock_glass": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 20.39,
+    "C": 1.0,
+    "hf": 0.08,
+    "Lsd": 0.39
+   },
+   "meas_r1": {
+    "L": 25.49,
+    "C": 1.41,
+    "hf": 0.26,
+    "Lsd": 1.31
+   },
+   "meas_r2": {
+    "L": 25.49,
+    "C": 1.41,
+    "hf": 0.26,
+    "Lsd": 1.31
+   },
+   "meas_r3": {
+    "L": 25.49,
+    "C": 1.41,
+    "hf": 0.26,
+    "Lsd": 1.31
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

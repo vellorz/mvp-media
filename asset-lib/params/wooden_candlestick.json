@@ -1,0 +1,33 @@
+{
+ "rick_class": "candle",
+ "materials": {
+  "wooden_candlestick": {
+   "cls": "raw wood",
+   "Lgain": 2.185,
+   "Cgain": 2.096,
+   "Dgain": 1.0,
+   "hue": 15.57,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 40.0,
+    "C": 13.89,
+    "hf": 3.13,
+    "Lsd": 7.06
+   },
+   "meas_r1": {
+    "L": 51.76,
+    "C": 31.38,
+    "hf": 2.62,
+    "Lsd": 8.26
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "rick_class": "jar",
+ "materials": {
+  "small_oil_can_01": {
+   "cls": "painted metal",
+   "Lgain": 5.0,
+   "Cgain": 1.701,
+   "Dgain": 1.323,
+   "smooth": 0.6,
+   "tgt": [
+    56.1,
+    39.8
+   ],
+   "paint": 1,
+   "meas_r0": {
+    "L": 22.75,
+    "C": 16.12,
+    "hf": 1.16,
+    "Lsd": 5.06
+   },
+   "meas_r1": {
+    "L": 36.47,
+    "C": 43.38,
+    "hf": 1.25,
+    "Lsd": 5.66
+   },
+   "meas_r2": {
+    "L": 36.08,
+    "C": 41.15,
+    "hf": 1.45,
+    "Lsd": 5.64
+   },
+   "meas_r3": {
+    "L": 41.96,
+    "C": 42.95,
+    "hf": 2.05,
+    "Lsd": 6.28
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

@@ -3,15 +3,31 @@
  "materials": {
   "painted_wooden_bench": {
    "cls": "painted wood",
-   "Lgain": 3.5,
-   "Cgain": 2.4,
-   "Dgain": 0.828,
+   "Lgain": 5.0,
+   "Cgain": 2.176,
+   "Dgain": 0.562,
    "smooth": 0.8,
+   "tgt": [
+    56.1,
+    39.8
+   ],
    "meas_r0": {
     "L": 25.49,
     "C": 12.08,
     "hf": 2.27,
     "Lsd": 8.53
+   },
+   "meas_r1": {
+    "L": 44.71,
+    "C": 44.2,
+    "hf": 2.31,
+    "Lsd": 12.51
+   },
+   "meas_r2": {
+    "L": 44.71,
+    "C": 40.82,
+    "hf": 2.28,
+    "Lsd": 12.58
    }
   }
  },

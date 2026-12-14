@@ -1,0 +1,71 @@
+{
+ "rick_class": "armor stand",
+ "materials": {
+  "kite_shield_body": {
+   "cls": "painted wood",
+   "Lgain": 0.842,
+   "Cgain": 1.624,
+   "Dgain": 0.3,
+   "smooth": 0.8,
+   "tgt": [
+    60.4,
+    3.6
+   ],
+   "meas_r0": {
+    "L": 64.71,
+    "C": 3.61,
+    "hf": 11.26,
+    "Lsd": 23.33
+   },
+   "meas_r1": {
+    "L": 55.69,
+    "C": 8.6,
+    "hf": 4.6,
+    "Lsd": 17.49
+   },
+   "meas_r2": {
+    "L": 56.08,
+    "C": 8.6,
+    "hf": 4.6,
+    "Lsd": 17.63
+   }
+  },
+  "kite_shield_clamps_and_trim": {
+   "cls": "bare metal",
+   "Lgain": 2.768,
+   "Cgain": 1.697,
+   "Dgain": 0.3,
+   "smooth": 0,
+   "tgt": [
+    35.9,
+    5.1
+   ],
+   "meas_r0": {
+    "L": 24.71,
+    "C": 5.1,
+    "hf": 6.61,
+    "Lsd": 9.58
+   },
+   "meas_r1": {
+    "L": 40.39,
+    "C": 7.07,
+    "hf": 5.9,
+    "Lsd": 15.38
+   },
+   "meas_r2": {
+    "L": 45.1,
+    "C": 8.06,
+    "hf": 5.86,
+    "Lsd": 15.73
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

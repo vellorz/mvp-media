@@ -7,7 +7,7 @@ import sys,json,os,math,numpy as np
 sys.path.insert(0,W+'/tools'); import stylise, measure_asset as MA
 T={'raw wood':(56.5,34.2,6.46),'painted wood':(56.1,39.8,1.66),'painted metal':(45.0,25.0,2.5),'bare metal':(47.1,9.8,2.02),
    'car paint':(58.2,32.0,.87),'fabric':(48.2,53.9,2.0),'leather':(47.1,46.0,.58),'paper':(72.5,36.7,2.64),'plastic':(70.0,35.0,2.0),
-   'foliage':(56.9,40.0,8.91),'stone':(55.0,15.0,5.0),'rubber':(22.0,3.0,1.5),'tree trunk':(54.7,18.0,12.88),'glass':None}
+   'foliage':(56.9,40.0,8.91),'stone':(55.0,15.0,5.0),'canvas':(60.0,13.0,.6),'red paint':(55.0,75.0,3.0),'iron':(30.0,3.0,1.0),'trim':None,'rubber':(22.0,3.0,1.5),'tree trunk':(54.7,18.0,12.88),'glass':None}
 # painted metal: Rick median L33.9 C7.2 is dominated by black bombs/iron (n=17); use a softer, mid target (INFERRED) and low pull.
 PULL={'L':.8,'C':.75,'hf':.6}; PULLPM=.4
 HUE={'raw wood':72.5,'tree trunk':72.0,'foliage':125.0}   # Rick tight-IQR hue targets (deg, LAB a*b* angle); other classes keep own hue
@@ -15,23 +15,32 @@ DCAP={'raw wood':(.35,1.0),'tree trunk':(.5,1.3),'painted wood':(.3,1.),'leather
 SMOOTH={'raw wood':.6,'painted wood':.8,'leather':.7,'car paint':1.,'painted metal':.6,'plastic':.8,'paper':.5,'tree trunk':.3}
 SEED=json.load(open(W+'/seed_classes.json'))
 def Y(L): return ((L+16)/116)**3
-def gains(meas,cls,prev=None):
+def target(cls,raw):
+    """Effective Rick target for one material given its RAW measurement (keeps colour identity where Rick would).
+    painted metal: coloured (C>15) = Rick painted surfaces 56/40; dark/neutral = Rick measured dark metal 34/7 (n=17).
+    neutral surfaces (raw C<12: whites, greys, blacks) keep their own chroma and pull L only halfway."""
     t=T.get(cls)
+    if t is None: return None,0
+    if cls=='painted metal':
+        return (T['painted wood'],1.) if raw['C']>15 else ((33.9,7.2,3.3),1.)
+    if cls=='bare metal' and raw['C']>15: return (t[0],raw['C'],t[2]),1.   # brass/copper/gold keep their hue+chroma
+    if raw['C']<12 and cls not in ('foliage','tree trunk','raw wood','glass'):
+        return (t[0]*.5+raw['L']*.5, raw['C'], t[2]),.6
+    return t,1.
+def gains(meas,cls,prev=None,raw=None):
+    t,pull=target(cls,raw or meas)
     if t is None: return {}
-    pull=PULLPM if cls=='painted metal' else 1
-    if cls=='painted metal' and meas['C']>15 and not prev:   # coloured paint on metal = paint: Rick painted surfaces L56 C40 (triad test Dec 14: hydrant 'neither close')
-        t=T['painted wood']; pull=1
-    if cls=='painted metal' and prev and prev.get('paint'): t=T['painted wood']; pull=1
     g={k:v for k,v in (prev or {'Lgain':1,'Cgain':1,'Dgain':1}).items() if k in ('Lgain','Cgain','Dgain','hue')}
     g['Lgain']*= (Y(t[0])/max(Y(meas['L']),1e-3))**(PULL['L']*pull)
-    g['Cgain']*= (t[1]/max(meas['C'],2))**(PULL['C']*pull)
+    g['Cgain']*= (max(t[1],2)/max(meas['C'],2))**(PULL['C']*pull)
     g['Dgain']*= (t[2]/max(meas['hf'],.2))**(PULL['hf']*pull)
-    g['Lgain']=min(max(g['Lgain'],.35),3.5); g['Cgain']=min(max(g['Cgain'],.5),2.4)
+    g['Lgain']=min(max(g['Lgain'],.3),5.); g['Cgain']=min(max(g['Cgain'],.4),2.6)
     lo,hi=DCAP.get(cls,(.3,1.5)); g['Dgain']=min(max(g['Dgain'],lo),hi)
     g['smooth']=SMOOTH.get(cls,0)
     if cls in HUE and 'hue' in meas:
         dh=(HUE[cls]-meas['hue']+180)%360-180; g['hue']=g.get('hue',0)+.8*dh if prev else .8*dh
         g['hue']=max(-40,min(40,g['hue']))
+    g['tgt']=[round(t[0],1),round(t[1],1)]
     return g
 def run(aid,rnd):
     rc,dflt,over=SEED[aid]
@@ -43,8 +52,10 @@ def run(aid,rnd):
         mat,side=key.split('|')
         if side!='lit': continue
         cls=over.get(mat,dflt)
-        g=gains(v,cls,prev['materials'].get(mat,{}) if rnd>0 else None)
-        params['materials'][mat]=dict(cls=cls,**{k:round(x,3) for k,x in g.items()})
+        pm=prev['materials'].get(mat,{}) if rnd>0 else {}
+        raw0=pm.get('meas_r0') if rnd>0 else v
+        g=gains(v,cls,pm if rnd>0 else None,raw0)
+        params['materials'][mat]=dict(cls=cls,**{k:(round(x,3) if not isinstance(x,list) else x) for k,x in g.items()})
         if cls=='painted metal' and ((rnd==0 and v['C']>15) or (rnd>0 and prev['materials'].get(mat,{}).get('paint'))): params['materials'][mat]['paint']=1
         params['materials'][mat].update({k:v for k,v in prev['materials'].get(mat,{}).items() if k.startswith('meas_')} if rnd>0 else {})
         params['materials'][mat]['meas_r%d'%rnd]={k:round(v[k],2) for k in ('L','C','hf','Lsd')}

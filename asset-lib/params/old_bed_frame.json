@@ -3,10 +3,14 @@
  "materials": {
   "old_bed_frame": {
    "cls": "painted metal",
-   "Lgain": 0.928,
-   "Cgain": 2.061,
-   "Dgain": 0.82,
+   "Lgain": 0.545,
+   "Cgain": 1.323,
+   "Dgain": 0.702,
    "smooth": 0.6,
+   "tgt": [
+    33.9,
+    7.2
+   ],
    "meas_r0": {
     "L": 48.24,
     "C": 6.08,
@@ -18,6 +22,12 @@
     "C": 9.22,
     "hf": 4.25,
     "Lsd": 24.03
+   },
+   "meas_r2": {
+    "L": 46.27,
+    "C": 13.0,
+    "hf": 4.27,
+    "Lsd": 23.84
    }
   }
  },

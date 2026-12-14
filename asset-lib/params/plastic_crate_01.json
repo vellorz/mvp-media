@@ -1,0 +1,48 @@
+{
+ "rick_class": "crate",
+ "materials": {
+  "plastic_crate_01": {
+   "cls": "plastic",
+   "Lgain": 5.0,
+   "Cgain": 1.194,
+   "Dgain": 0.379,
+   "smooth": 0.8,
+   "tgt": [
+    70.0,
+    35.0
+   ],
+   "meas_r0": {
+    "L": 27.06,
+    "C": 22.36,
+    "hf": 2.87,
+    "Lsd": 8.8
+   },
+   "meas_r1": {
+    "L": 47.45,
+    "C": 39.92,
+    "hf": 3.08,
+    "Lsd": 13.42
+   },
+   "meas_r2": {
+    "L": 47.45,
+    "C": 36.06,
+    "hf": 2.9,
+    "Lsd": 13.37
+   },
+   "meas_r3": {
+    "L": 55.69,
+    "C": 36.77,
+    "hf": 3.17,
+    "Lsd": 14.78
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "plastic"
+ }
+}

@@ -3,10 +3,14 @@
  "materials": {
   "vintage_grandfather_clock_01": {
    "cls": "painted wood",
-   "Lgain": 3.5,
-   "Cgain": 1.86,
-   "Dgain": 0.715,
+   "Lgain": 4.975,
+   "Cgain": 1.786,
+   "Dgain": 0.579,
    "smooth": 0.8,
+   "tgt": [
+    56.1,
+    39.8
+   ],
    "meas_r0": {
     "L": 29.02,
     "C": 16.28,
@@ -18,6 +22,12 @@
     "C": 42.52,
     "hf": 2.27,
     "Lsd": 7.06
+   },
+   "meas_r2": {
+    "L": 46.27,
+    "C": 42.01,
+    "hf": 2.36,
+    "Lsd": 7.43
    }
   },
   "vintage_grandfather_clock_01_glass": {
@@ -33,6 +43,12 @@
     "C": 1.0,
     "hf": 0.38,
     "Lsd": 3.43
+   },
+   "meas_r2": {
+    "L": 33.33,
+    "C": 1.0,
+    "hf": 0.39,
+    "Lsd": 3.77
    }
   }
  },

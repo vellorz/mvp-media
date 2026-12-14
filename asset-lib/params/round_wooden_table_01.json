@@ -1,0 +1,49 @@
+{
+ "rick_class": "table",
+ "materials": {
+  "round_wooden_table_01": {
+   "cls": "raw wood",
+   "Lgain": 5.0,
+   "Cgain": 2.6,
+   "Dgain": 1.0,
+   "hue": 36.714,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 29.8,
+    "C": 11.7,
+    "hf": 2.85,
+    "Lsd": 11.54
+   },
+   "meas_r1": {
+    "L": 32.94,
+    "C": 13.6,
+    "hf": 0.98,
+    "Lsd": 6.75
+   },
+   "meas_r2": {
+    "L": 34.12,
+    "C": 15.81,
+    "hf": 1.05,
+    "Lsd": 7.02
+   },
+   "meas_r3": {
+    "L": 38.04,
+    "C": 21.84,
+    "hf": 1.29,
+    "Lsd": 7.71
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

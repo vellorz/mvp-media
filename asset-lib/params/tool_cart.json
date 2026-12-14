@@ -3,9 +3,9 @@
  "materials": {
   "tool_cart": {
    "cls": "painted metal",
-   "Lgain": 1.443,
-   "Cgain": 1.725,
-   "Dgain": 0.634,
+   "Lgain": 1.543,
+   "Cgain": 1.921,
+   "Dgain": 0.422,
    "smooth": 0.6,
    "paint": 1,
    "meas_r0": {
@@ -13,6 +13,12 @@
     "C": 19.24,
     "hf": 3.55,
     "Lsd": 15.68
+   },
+   "meas_r1": {
+    "L": 54.12,
+    "C": 34.48,
+    "hf": 3.27,
+    "Lsd": 17.38
    }
   }
  },

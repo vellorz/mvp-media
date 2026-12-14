@@ -1,0 +1,32 @@
+{
+ "rick_class": "pot",
+ "materials": {
+  "planter_pot_clay": {
+   "cls": "plastic",
+   "Lgain": 2.677,
+   "Cgain": 1.417,
+   "Dgain": 0.824,
+   "smooth": 0.8,
+   "meas_r0": {
+    "L": 43.92,
+    "C": 22.67,
+    "hf": 2.85,
+    "Lsd": 7.29
+   },
+   "meas_r1": {
+    "L": 65.88,
+    "C": 33.94,
+    "hf": 1.94,
+    "Lsd": 8.94
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "plastic"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "rick_class": "sack",
+ "materials": {
+  "cement_bag": {
+   "cls": "fabric",
+   "Lgain": 0.417,
+   "Cgain": 1.076,
+   "Dgain": 0.621,
+   "smooth": 0,
+   "meas_r0": {
+    "L": 65.88,
+    "C": 47.85,
+    "hf": 3.46,
+    "Lsd": 6.55
+   },
+   "meas_r1": {
+    "L": 56.47,
+    "C": 55.01,
+    "hf": 2.56,
+    "Lsd": 4.62
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "fabric"
+ }
+}

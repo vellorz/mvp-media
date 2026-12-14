@@ -1,0 +1,42 @@
+{
+ "rick_class": "chair",
+ "materials": {
+  "dining_chair_02": {
+   "cls": "leather",
+   "Lgain": 3.807,
+   "Cgain": 1.365,
+   "Dgain": 0.475,
+   "smooth": 0.7,
+   "tgt": [
+    36.3,
+    4.2
+   ],
+   "meas_r0": {
+    "L": 25.49,
+    "C": 4.24,
+    "hf": 1.02,
+    "Lsd": 9.56
+   },
+   "meas_r1": {
+    "L": 30.98,
+    "C": 13.6,
+    "hf": 0.88,
+    "Lsd": 8.45
+   },
+   "meas_r2": {
+    "L": 33.33,
+    "C": 14.87,
+    "hf": 0.9,
+    "Lsd": 8.42
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "leather"
+ }
+}

@@ -402,31 +402,48 @@
 "handcart": [
 "cart",
 "raw wood",
-{},
+{
+"ob_iron": "iron"
+},
 "own-built"
 ],
 "ridge_tent": [
 "tent",
-"fabric",
-{},
+"canvas",
+{
+"ob_trim": "trim",
+"ob_bamboo": "trim",
+"ob_dark": "trim",
+"ob_rope": "trim"
+},
 "own-built"
 ],
 "banner_hanging": [
 "banner",
 "fabric",
-{},
+{
+"ob_gold": "trim",
+"ob_iron": "iron",
+"ob_cream": "trim"
+},
 "own-built"
 ],
 "minecart": [
 "minecart",
-"painted wood",
-{},
+"red paint",
+{
+"ob_iron": "iron",
+"ob_wood_dark": "trim"
+},
 "own-built"
 ],
 "rail_track_4m": [
 "rail track",
 "raw wood",
-{},
+{
+"ob_rail": "iron",
+"ob_tie": "raw wood"
+},
 "own-built"
 ]
 }

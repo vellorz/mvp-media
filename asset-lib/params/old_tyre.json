@@ -1,0 +1,32 @@
+{
+ "rick_class": "tire",
+ "materials": {
+  "old_tyre": {
+   "cls": "rubber",
+   "Lgain": 1.651,
+   "Cgain": 1.837,
+   "Dgain": 0.879,
+   "smooth": 0,
+   "meas_r0": {
+    "L": 17.65,
+    "C": 1.0,
+    "hf": 1.86,
+    "Lsd": 6.81
+   },
+   "meas_r1": {
+    "L": 18.82,
+    "C": 1.0,
+    "hf": 1.5,
+    "Lsd": 6.62
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "rubber"
+ }
+}

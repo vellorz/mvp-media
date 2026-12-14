@@ -1,0 +1,52 @@
+{
+ "rick_class": "potted plant",
+ "materials": {
+  "potted_plant_02_leaves": {
+   "cls": "foliage",
+   "Lgain": 0.871,
+   "Cgain": 1.414,
+   "Dgain": 0.709,
+   "hue": -7.206,
+   "smooth": 0,
+   "meas_r0": {
+    "L": 58.43,
+    "C": 28.32,
+    "hf": 14.48,
+    "Lsd": 13.04
+   },
+   "meas_r1": {
+    "L": 59.61,
+    "C": 35.61,
+    "hf": 9.71,
+    "Lsd": 9.68
+   }
+  },
+  "potted_plant_02_pot": {
+   "cls": "plastic",
+   "Lgain": 1.852,
+   "Cgain": 0.93,
+   "Dgain": 0.863,
+   "smooth": 0.8,
+   "meas_r0": {
+    "L": 52.55,
+    "C": 35.23,
+    "hf": 2.92,
+    "Lsd": 5.96
+   },
+   "meas_r1": {
+    "L": 67.45,
+    "C": 38.29,
+    "hf": 1.75,
+    "Lsd": 7.34
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "plastic"
+ }
+}

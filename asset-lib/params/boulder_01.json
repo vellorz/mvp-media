@@ -1,0 +1,42 @@
+{
+ "rick_class": "rock",
+ "materials": {
+  "boulder_01": {
+   "cls": "stone",
+   "Lgain": 1.957,
+   "Cgain": 1.121,
+   "Dgain": 0.871,
+   "smooth": 0,
+   "tgt": [
+    45.0,
+    8.9
+   ],
+   "meas_r0": {
+    "L": 34.9,
+    "C": 8.94,
+    "hf": 4.19,
+    "Lsd": 18.45
+   },
+   "meas_r1": {
+    "L": 52.16,
+    "C": 15.81,
+    "hf": 6.62,
+    "Lsd": 23.73
+   },
+   "meas_r2": {
+    "L": 55.29,
+    "C": 15.03,
+    "hf": 6.17,
+    "Lsd": 24.46
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "stone"
+ }
+}

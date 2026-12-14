@@ -1,0 +1,32 @@
+{
+ "rick_class": "monitor",
+ "materials": {
+  "television_02": {
+   "cls": "plastic",
+   "Lgain": 3.5,
+   "Cgain": 2.4,
+   "Dgain": 0.382,
+   "smooth": 0.8,
+   "meas_r0": {
+    "L": 25.88,
+    "C": 1.41,
+    "hf": 4.22,
+    "Lsd": 14.87
+   },
+   "meas_r1": {
+    "L": 45.1,
+    "C": 6.32,
+    "hf": 4.71,
+    "Lsd": 18.2
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "plastic"
+ }
+}

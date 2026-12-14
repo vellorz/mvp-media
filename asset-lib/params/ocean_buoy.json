@@ -1,0 +1,49 @@
+{
+ "rick_class": "harbour prop",
+ "materials": {
+  "buoy": {
+   "cls": "painted metal",
+   "Lgain": 1.173,
+   "Cgain": 0.74,
+   "Dgain": 0.3,
+   "smooth": 0.6,
+   "tgt": [
+    56.1,
+    39.8
+   ],
+   "paint": 1,
+   "meas_r0": {
+    "L": 47.84,
+    "C": 48.26,
+    "hf": 4.38,
+    "Lsd": 16.18
+   },
+   "meas_r1": {
+    "L": 59.22,
+    "C": 41.4,
+    "hf": 3.55,
+    "Lsd": 15.72
+   },
+   "meas_r3": {
+    "L": 65.49,
+    "C": 97.1,
+    "hf": 1.37,
+    "Lsd": 3.32
+   },
+   "meas_r2": {
+    "L": 48.63,
+    "C": 19.31,
+    "hf": 3.2,
+    "Lsd": 14.37
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

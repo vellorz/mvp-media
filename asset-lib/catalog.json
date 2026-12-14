@@ -1,0 +1,1895 @@
+{
+ "version": 1,
+ "about": "Rick-matched asset library: free downloaded 3D assets, each Rick-adjusted by measured calibration. Use api/alib.py.",
+ "targets": {
+  "raw wood": {
+   "L": 56.5,
+   "C": 34.2,
+   "hf": 6.46
+  },
+  "painted wood": {
+   "L": 56.1,
+   "C": 39.8,
+   "hf": 1.66
+  },
+  "painted metal": {
+   "L": 45.0,
+   "C": 25.0,
+   "hf": 2.5
+  },
+  "bare metal": {
+   "L": 47.1,
+   "C": 9.8,
+   "hf": 2.02
+  },
+  "car paint": {
+   "L": 58.2,
+   "C": 32.0,
+   "hf": 0.87
+  },
+  "fabric": {
+   "L": 48.2,
+   "C": 53.9,
+   "hf": 2.0
+  },
+  "leather": {
+   "L": 47.1,
+   "C": 46.0,
+   "hf": 0.58
+  },
+  "paper": {
+   "L": 72.5,
+   "C": 36.7,
+   "hf": 2.64
+  },
+  "plastic": {
+   "L": 70.0,
+   "C": 35.0,
+   "hf": 2.0
+  },
+  "foliage": {
+   "L": 56.9,
+   "C": 40.0,
+   "hf": 8.91
+  },
+  "stone": {
+   "L": 55.0,
+   "C": 15.0,
+   "hf": 5.0
+  },
+  "canvas": {
+   "L": 60.0,
+   "C": 13.0,
+   "hf": 0.6
+  },
+  "red paint": {
+   "L": 55.0,
+   "C": 75.0,
+   "hf": 3.0
+  },
+  "iron": {
+   "L": 30.0,
+   "C": 3.0,
+   "hf": 1.0
+  },
+  "trim": null,
+  "rubber": {
+   "L": 22.0,
+   "C": 3.0,
+   "hf": 1.5
+  },
+  "tree trunk": {
+   "L": 54.7,
+   "C": 18.0,
+   "hf": 12.88
+  },
+  "glass": null
+ },
+ "hue_targets": {
+  "raw wood": 72.5,
+  "tree trunk": 72.0,
+  "foliage": 125.0
+ },
+ "assets": {
+  "barrel_03": {
+   "rick_class": "barrel",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/barrel_03",
+   "license": "CC0 1.0",
+   "authors": [
+    "Serhii Khromov"
+   ],
+   "name": "Barrel 03",
+   "dimensions_mm": [
+    633.943498134613,
+    638.5995149612427,
+    930.4736243899824
+   ],
+   "polycount": 1473,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model barrel_03 1k",
+   "params": "params/barrel_03.json",
+   "status": "ok",
+   "blueprint": "blueprints/barrel_03.md",
+   "sheet": "sheets/barrel_03.jpg"
+  },
+  "wine_barrel_01": {
+   "rick_class": "barrel",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wine_barrel_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "name": "Wine Barrel 01",
+   "dimensions_mm": [
+    741.9015169143677,
+    756.035715341568,
+    871.2633550167084
+   ],
+   "polycount": 10820,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wine_barrel_01 1k",
+   "params": "params/wine_barrel_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/wine_barrel_01.md",
+   "sheet": "sheets/wine_barrel_01.jpg"
+  },
+  "wooden_crate_01": {
+   "rick_class": "crate",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_crate_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "name": "Wooden Crate 01",
+   "dimensions_mm": [
+    825.2729177474976,
+    408.9537411928177,
+    349.6182831004262
+   ],
+   "polycount": 6576,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_crate_01 1k",
+   "params": "params/wooden_crate_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/wooden_crate_01.md",
+   "sheet": "sheets/wooden_crate_01.jpg"
+  },
+  "wooden_crate_02": {
+   "rick_class": "crate",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_crate_02",
+   "license": "CC0 1.0",
+   "authors": [
+    "James Ray Cock",
+    "Jurita Burger"
+   ],
+   "name": "Wooden Crate 02",
+   "dimensions_mm": [
+    1166.325867176056,
+    529.1010439395905,
+    463.95453810691833
+   ],
+   "polycount": 5176,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_crate_02 1k",
+   "params": "params/wooden_crate_02.json",
+   "status": "ok",
+   "blueprint": "blueprints/wooden_crate_02.md",
+   "sheet": "sheets/wooden_crate_02.jpg"
+  },
+  "old_military_crate": {
+   "rick_class": "crate",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/old_military_crate",
+   "license": "CC0 1.0",
+   "authors": [
+    "Jack Mava"
+   ],
+   "name": "Old Military Crate",
+   "dimensions_mm": [
+    1815.3856992721558,
+    979.0960550308228,
+    300.932839512825
+   ],
+   "polycount": 10476,
+   "default_material_class": "painted wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model old_military_crate 1k",
+   "params": "params/old_military_crate.json",
+   "status": "ok",
+   "blueprint": "blueprints/old_military_crate.md",
+   "sheet": "sheets/old_military_crate.jpg"
+  },
+  "treasure_chest": {
+   "rick_class": "chest",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/treasure_chest",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "name": "Treasure Chest",
+   "dimensions_mm": [
+    959.0365290641785,
+    522.853434085846,
+    618.9745217561722
+   ],
+   "polycount": 103330,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model treasure_chest 1k",
+   "params": "params/treasure_chest.json",
+   "status": "ok",
+   "blueprint": "blueprints/treasure_chest.md",
+   "sheet": "sheets/treasure_chest.jpg"
+  },
+  "vintage_suitcase": {
+   "rick_class": "chest",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/vintage_suitcase",
+   "license": "CC0 1.0",
+   "authors": [
+    "Maximilian Schuster"
+   ],
+   "name": "Vintage Suitcase",
+   "dimensions_mm": [
+    1608.1829071044922,
+    239.17551338672638,
+    567.9050989929237
+   ],
+   "polycount": 16474,
+   "default_material_class": "leather",
+   "material_classes": {},
+   "fetch": "phfetch.py model vintage_suitcase 1k",
+   "params": "params/vintage_suitcase.json",
+   "status": "ok",
+   "blueprint": "blueprints/vintage_suitcase.md",
+   "sheet": "sheets/vintage_suitcase.jpg"
+  },
+  "wooden_bucket_01": {
+   "rick_class": "washtub",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_bucket_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "name": "Wooden Bucket 01",
+   "dimensions_mm": [
+    366.97085201740265,
+    342.2211855649948,
+    549.862340092659
+   ],
+   "polycount": 5116,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_bucket_01 1k",
+   "params": "params/wooden_bucket_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/wooden_bucket_01.md",
+   "sheet": "sheets/wooden_bucket_01.jpg"
+  },
+  "wicker_basket_01": {
+   "rick_class": "basket",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wicker_basket_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "name": "Wicker Basket 01",
+   "dimensions_mm": [
+    383.2242637872696,
+    295.01520097255707,
+    117.42293369024992
+   ],
+   "polycount": 22276,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wicker_basket_01 1k",
+   "params": "params/wicker_basket_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/wicker_basket_01.md",
+   "sheet": "sheets/wicker_basket_01.jpg"
+  },
+  "wooden_ladder": {
+   "rick_class": "ladder",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_ladder",
+   "license": "CC0 1.0",
+   "authors": [
+    "Miroslav Turura"
+   ],
+   "name": "Wooden Ladder",
+   "dimensions_mm": [
+    959.1718018054962,
+    500.0000149011612,
+    1334.923267364502
+   ],
+   "polycount": 8492,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_ladder 1k",
+   "params": "params/wooden_ladder.json",
+   "status": "ok",
+   "blueprint": "blueprints/wooden_ladder.md",
+   "sheet": "sheets/wooden_ladder.jpg"
+  },
+  "wooden_lantern_01": {
+   "rick_class": "lantern",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_lantern_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "name": "Wooden Lantern 01",
+   "dimensions_mm": [
+    221.04809433221817,
+    234.72441732883453,
+    530.1365610212088
+   ],
+   "polycount": 8321,
+   "default_material_class": "raw wood",
+   "material_classes": {
+    "wooden_lantern_01_glass": "glass"
+   },
+   "fetch": "phfetch.py model wooden_lantern_01 1k",
+   "params": "params/wooden_lantern_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/wooden_lantern_01.md",
+   "sheet": "sheets/wooden_lantern_01.jpg"
+  },
+  "vintage_oil_lamp": {
+   "rick_class": "lantern",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/vintage_oil_lamp",
+   "license": "CC0 1.0",
+   "authors": [
+    "Monsta3D"
+   ],
+   "name": "Vintage Oil Lamp",
+   "dimensions_mm": [
+    219.9999988079071,
+    219.9999913573265,
+    801.6371909276536
+   ],
+   "polycount": 7208,
+   "default_material_class": "bare metal",
+   "material_classes": {
+    "vintage_oil_lamp_glass": "glass",
+    "vintage_oil_lamp_flame": "glass"
+   },
+   "fetch": "phfetch.py model vintage_oil_lamp 1k",
+   "params": "params/vintage_oil_lamp.json",
+   "status": "ok",
+   "blueprint": "blueprints/vintage_oil_lamp.md",
+   "sheet": "sheets/vintage_oil_lamp.jpg"
+  },
+  "street_lamp_01": {
+   "rick_class": "lamp post",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/street_lamp_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Josh Dean"
+   ],
+   "name": "Street Lamp 01",
+   "dimensions_mm": [
+    704.3362259864807,
+    386.49316132068634,
+    3870.5554008483887
+   ],
+   "polycount": 30610,
+   "default_material_class": "painted metal",
+   "material_classes": {
+    "street_lamp_01_glass": "glass",
+    "street_lamp_01_bulb": "glass"
+   },
+   "fetch": "phfetch.py model street_lamp_01 1k",
+   "params": "params/street_lamp_01.json",
+   "status": "near",
+   "blueprint": "blueprints/street_lamp_01.md",
+   "sheet": "sheets/street_lamp_01.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): street_lamp_01:L26/34,C4/7"
+  },
+  "street_lamp_02": {
+   "rick_class": "lamp post",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/street_lamp_02",
+   "license": "CC0 1.0",
+   "authors": [
+    "Josh Dean"
+   ],
+   "name": "Street Lamp 02",
+   "dimensions_mm": [
+    386.49316132068634,
+    806.7893021069672,
+    1675.0419437885284
+   ],
+   "polycount": 20338,
+   "default_material_class": "painted metal",
+   "material_classes": {
+    "street_lamp_02_glass": "glass",
+    "street_lamp_02_bulb": "glass"
+   },
+   "fetch": "phfetch.py model street_lamp_02 1k",
+   "params": "params/street_lamp_02.json",
+   "status": "ok",
+   "blueprint": "blueprints/street_lamp_02.md",
+   "sheet": "sheets/street_lamp_02.jpg"
+  },
+  "fire_hydrant": {
+   "rick_class": "street prop",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/fire_hydrant",
+   "license": "CC0 1.0",
+   "authors": [
+    "Gon\u00e7alo Fel\u00edcio"
+   ],
+   "name": "Fire Hydrant",
+   "dimensions_mm": [
+    874.623566865921,
+    317.74356961250305,
+    799.4560238003032
+   ],
+   "polycount": 86316,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model fire_hydrant 1k",
+   "params": "params/fire_hydrant.json",
+   "status": "ok",
+   "blueprint": "blueprints/fire_hydrant.md",
+   "sheet": "sheets/fire_hydrant.jpg"
+  },
+  "tool_cart": {
+   "rick_class": "tool rack",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/tool_cart",
+   "license": "CC0 1.0",
+   "authors": [
+    "Savva Zakharov"
+   ],
+   "name": "Tool Cart",
+   "dimensions_mm": [
+    1273.4254002571106,
+    753.6306381225586,
+    964.644730091095
+   ],
+   "polycount": 29394,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model tool_cart 1k",
+   "params": "params/tool_cart.json",
+   "status": "ok",
+   "blueprint": "blueprints/tool_cart.md",
+   "sheet": "sheets/tool_cart.jpg"
+  },
+  "metal_tool_chest": {
+   "rick_class": "chest",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/metal_tool_chest",
+   "license": "CC0 1.0",
+   "authors": [
+    "Yann Kervran",
+    "John Hutcheson"
+   ],
+   "name": "Metal Tool Chest",
+   "dimensions_mm": [
+    685.3884160518646,
+    407.15324878692627,
+    651.8355906009674
+   ],
+   "polycount": 14576,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model metal_tool_chest 1k",
+   "params": "params/metal_tool_chest.json",
+   "status": "ok",
+   "blueprint": "blueprints/metal_tool_chest.md",
+   "sheet": "sheets/metal_tool_chest.jpg"
+  },
+  "hand_truck": {
+   "rick_class": "cart",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/hand_truck",
+   "license": "CC0 1.0",
+   "authors": [
+    "Mutanzom3D"
+   ],
+   "name": "Hand Truck",
+   "dimensions_mm": [
+    593.2528674602509,
+    692.5271153450012,
+    1402.51275151968
+   ],
+   "polycount": 13220,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model hand_truck 1k",
+   "params": "params/hand_truck.json",
+   "status": "ok",
+   "blueprint": "blueprints/hand_truck.md",
+   "sheet": "sheets/hand_truck.jpg"
+  },
+  "wooden_axe": {
+   "rick_class": "tool",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_axe",
+   "license": "CC0 1.0",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "name": "Wooden Axe",
+   "dimensions_mm": [
+    47.16496914625168,
+    214.3455445766449,
+    630.3347498178482
+   ],
+   "polycount": 3348,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_axe 1k",
+   "params": "params/wooden_axe.json",
+   "status": "ok",
+   "blueprint": "blueprints/wooden_axe.md",
+   "sheet": "sheets/wooden_axe.jpg"
+  },
+  "jug_01": {
+   "rick_class": "jar",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/jug_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "name": "Jug 01",
+   "dimensions_mm": [
+    275.3216624259949,
+    167.5262302160263,
+    211.31345149478875
+   ],
+   "polycount": 5770,
+   "default_material_class": "plastic",
+   "material_classes": {},
+   "fetch": "phfetch.py model jug_01 1k",
+   "params": "params/jug_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/jug_01.md",
+   "sheet": "sheets/jug_01.jpg"
+  },
+  "brass_pot_01": {
+   "rick_class": "pot",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/brass_pot_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "name": "Brass Pot 01",
+   "dimensions_mm": [
+    301.94565653800964,
+    301.69259011745453,
+    290.94765486661345
+   ],
+   "polycount": 3760,
+   "default_material_class": "bare metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model brass_pot_01 1k",
+   "params": "params/brass_pot_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/brass_pot_01.md",
+   "sheet": "sheets/brass_pot_01.jpg"
+  },
+  "wine_bottles_01": {
+   "rick_class": "bottle",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wine_bottles_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rico Cilliers",
+    "Jurita Burger"
+   ],
+   "name": "Wine Bottles 01",
+   "dimensions_mm": [
+    676.3246953487396,
+    80.56290075182915,
+    331.367195234634
+   ],
+   "polycount": 28848,
+   "default_material_class": "glass",
+   "material_classes": {},
+   "fetch": "phfetch.py model wine_bottles_01 1k",
+   "params": "params/wine_bottles_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/wine_bottles_01.md",
+   "sheet": "sheets/wine_bottles_01.jpg"
+  },
+  "mantel_clock_01": {
+   "rick_class": "clock",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/mantel_clock_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Yann Kervran",
+    "Rico Cilliers"
+   ],
+   "name": "Mantel Clock 01",
+   "dimensions_mm": [
+    483.6633503437042,
+    250.80496072769165,
+    160.9499454498291
+   ],
+   "polycount": 29742,
+   "default_material_class": "painted wood",
+   "material_classes": {
+    "mantel_clock_01_glass": "glass"
+   },
+   "fetch": "phfetch.py model mantel_clock_01 1k",
+   "params": "params/mantel_clock_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/mantel_clock_01.md",
+   "sheet": "sheets/mantel_clock_01.jpg"
+  },
+  "vintage_radio_transceiver": {
+   "rick_class": "radio",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/vintage_radio_transceiver",
+   "license": "CC0 1.0",
+   "authors": [
+    "Mateusz Sadek"
+   ],
+   "name": "Vintage Radio Transceiver",
+   "dimensions_mm": [
+    618.1803643703461,
+    417.8741127252579,
+    434.39279100857675
+   ],
+   "polycount": 42350,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model vintage_radio_transceiver 1k",
+   "params": "params/vintage_radio_transceiver.json",
+   "status": "ok",
+   "blueprint": "blueprints/vintage_radio_transceiver.md",
+   "sheet": "sheets/vintage_radio_transceiver.jpg"
+  },
+  "painted_wooden_chair_01": {
+   "rick_class": "chair",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/painted_wooden_chair_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "name": "Painted Wooden Chair 01",
+   "dimensions_mm": [
+    431.75144493579865,
+    539.8241728544235,
+    956.4821355743334
+   ],
+   "polycount": 724,
+   "default_material_class": "painted wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model painted_wooden_chair_01 1k",
+   "params": "params/painted_wooden_chair_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/painted_wooden_chair_01.md",
+   "sheet": "sheets/painted_wooden_chair_01.jpg"
+  },
+  "dining_chair_02": {
+   "rick_class": "chair",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/dining_chair_02",
+   "license": "CC0 1.0",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "name": "Dining Chair 02",
+   "dimensions_mm": [
+    433.5707724094391,
+    576.4201134443283,
+    973.3776897192001
+   ],
+   "polycount": 22013,
+   "default_material_class": "leather",
+   "material_classes": {},
+   "fetch": "phfetch.py model dining_chair_02 1k",
+   "params": "params/dining_chair_02.json",
+   "status": "ok",
+   "blueprint": "blueprints/dining_chair_02.md",
+   "sheet": "sheets/dining_chair_02.jpg"
+  },
+  "painted_wooden_table": {
+   "rick_class": "table",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/painted_wooden_table",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "name": "Painted Wooden Table",
+   "dimensions_mm": [
+    2405.603766441345,
+    1136.9839906692505,
+    958.6371183395386
+   ],
+   "polycount": 600,
+   "default_material_class": "painted wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model painted_wooden_table 1k",
+   "params": "params/painted_wooden_table.json",
+   "status": "ok",
+   "blueprint": "blueprints/painted_wooden_table.md",
+   "sheet": "sheets/painted_wooden_table.jpg"
+  },
+  "round_wooden_table_01": {
+   "rick_class": "table",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/round_wooden_table_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "name": "Round Wooden Table 01",
+   "dimensions_mm": [
+    1399.3489742279053,
+    1399.3489146232605,
+    1005.0213932991028
+   ],
+   "polycount": 8640,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model round_wooden_table_01 1k",
+   "params": "params/round_wooden_table_01.json",
+   "status": "near",
+   "blueprint": "blueprints/round_wooden_table_01.md",
+   "sheet": "sheets/round_wooden_table_01.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): round_wooden_table_01:L38/56,C23/34"
+  },
+  "metal_office_desk": {
+   "rick_class": "desk",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/metal_office_desk",
+   "license": "CC0 1.0",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "name": "Metal Office Desk",
+   "dimensions_mm": [
+    2000.0003576278687,
+    947.2135305404663,
+    787.5000089406967
+   ],
+   "polycount": 6898,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model metal_office_desk 1k",
+   "params": "params/metal_office_desk.json",
+   "status": "ok",
+   "blueprint": "blueprints/metal_office_desk.md",
+   "sheet": "sheets/metal_office_desk.jpg"
+  },
+  "painted_wooden_bench": {
+   "rick_class": "bench",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/painted_wooden_bench",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "name": "Painted Wooden Bench",
+   "dimensions_mm": [
+    1164.9435758590698,
+    496.5430945158005,
+    889.2914750613272
+   ],
+   "polycount": 630,
+   "default_material_class": "painted wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model painted_wooden_bench 1k",
+   "params": "params/painted_wooden_bench.json",
+   "status": "ok",
+   "blueprint": "blueprints/painted_wooden_bench.md",
+   "sheet": "sheets/painted_wooden_bench.jpg"
+  },
+  "painted_wooden_cabinet": {
+   "rick_class": "cabinet",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/painted_wooden_cabinet",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "name": "Painted Wooden Cabinet",
+   "dimensions_mm": [
+    1194.674551486969,
+    616.6356205940247,
+    1181.8697528215125
+   ],
+   "polycount": 2227,
+   "default_material_class": "painted wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model painted_wooden_cabinet 1k",
+   "params": "params/painted_wooden_cabinet.json",
+   "status": "ok",
+   "blueprint": "blueprints/painted_wooden_cabinet.md",
+   "sheet": "sheets/painted_wooden_cabinet.jpg"
+  },
+  "painted_wooden_sofa": {
+   "rick_class": "sofa",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/painted_wooden_sofa",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "name": "Painted Wooden Sofa",
+   "dimensions_mm": [
+    2451.7107009887695,
+    787.3162031173706,
+    1281.0335159301758
+   ],
+   "polycount": 5826,
+   "default_material_class": "painted wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model painted_wooden_sofa 1k",
+   "params": "params/painted_wooden_sofa.json",
+   "status": "ok",
+   "blueprint": "blueprints/painted_wooden_sofa.md",
+   "sheet": "sheets/painted_wooden_sofa.jpg"
+  },
+  "wooden_stool_01": {
+   "rick_class": "stool",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_stool_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "name": "Wooden Stool 01",
+   "dimensions_mm": [
+    425.3551661968231,
+    442.36281514167786,
+    437.35266576914
+   ],
+   "polycount": 10946,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_stool_01 1k",
+   "params": "params/wooden_stool_01.json",
+   "status": "near",
+   "blueprint": "blueprints/wooden_stool_01.md",
+   "sheet": "sheets/wooden_stool_01.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): wooden_stool_01:L56/56,C14/34"
+  },
+  "old_bed_frame": {
+   "rick_class": "bed",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/old_bed_frame",
+   "license": "CC0 1.0",
+   "authors": [
+    "Luca B"
+   ],
+   "name": "Old Bed Frame",
+   "dimensions_mm": [
+    904.6578407287598,
+    2001.7260313034058,
+    1201.4837953575998
+   ],
+   "polycount": 49990,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model old_bed_frame 1k",
+   "params": "params/old_bed_frame.json",
+   "status": "ok",
+   "blueprint": "blueprints/old_bed_frame.md",
+   "sheet": "sheets/old_bed_frame.jpg"
+  },
+  "wooden_bookshelf_worn": {
+   "rick_class": "shelf",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_bookshelf_worn",
+   "license": "CC0 1.0",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "name": "Wooden Bookshelf Worn",
+   "dimensions_mm": [
+    1373.95179271698,
+    581.3020169734955,
+    2063.442051410675
+   ],
+   "polycount": 10106,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_bookshelf_worn 1k",
+   "params": "params/wooden_bookshelf_worn.json",
+   "status": "near",
+   "blueprint": "blueprints/wooden_bookshelf_worn.md",
+   "sheet": "sheets/wooden_bookshelf_worn.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): wooden_bookshelf_worn:L56/56,C23/34"
+  },
+  "vintage_grandfather_clock_01": {
+   "rick_class": "clock",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/vintage_grandfather_clock_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Yann Kervran",
+    "James Ray Cock"
+   ],
+   "name": "Vintage Grandfather Clock 01",
+   "dimensions_mm": [
+    996.6365396976471,
+    795.2136099338531,
+    2190.5919313430786
+   ],
+   "polycount": 12604,
+   "default_material_class": "painted wood",
+   "material_classes": {
+    "vintage_grandfather_clock_01_glass": "glass"
+   },
+   "fetch": "phfetch.py model vintage_grandfather_clock_01 1k",
+   "params": "params/vintage_grandfather_clock_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/vintage_grandfather_clock_01.md",
+   "sheet": "sheets/vintage_grandfather_clock_01.jpg"
+  },
+  "large_castle_door": {
+   "rick_class": "door",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/large_castle_door",
+   "license": "CC0 1.0",
+   "authors": [
+    "Tina"
+   ],
+   "name": "Large Castle Door",
+   "dimensions_mm": [
+    2012.115716934204,
+    338.9068990945816,
+    2964.752435684204
+   ],
+   "polycount": 12640,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model large_castle_door 1k",
+   "params": "params/large_castle_door.json",
+   "status": "ok",
+   "blueprint": "blueprints/large_castle_door.md",
+   "sheet": "sheets/large_castle_door.jpg"
+  },
+  "jacaranda_tree": {
+   "rick_class": "tree",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/jacaranda_tree",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "name": "Jacaranda Tree",
+   "dimensions_mm": [
+    24169.849395751953,
+    18028.766632080078,
+    19829.095542430878
+   ],
+   "polycount": 312356,
+   "default_material_class": "tree trunk",
+   "material_classes": {
+    "jacaranda_tree_leaves": "foliage"
+   },
+   "fetch": "phfetch.py model jacaranda_tree 1k",
+   "params": "params/jacaranda_tree.json",
+   "status": "near",
+   "blueprint": "blueprints/jacaranda_tree.md",
+   "sheet": "sheets/jacaranda_tree.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): jacaranda_tree_leaves:L33/57,C34/40"
+  },
+  "island_tree_02": {
+   "rick_class": "tree",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/island_tree_02",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "name": "Island Tree 02",
+   "dimensions_mm": [
+    8485.51321029663,
+    4078.6155462265015,
+    3408.9039135724306
+   ],
+   "polycount": 1762064,
+   "default_material_class": "tree trunk",
+   "material_classes": {
+    "island_tree_02_leaves": "foliage"
+   },
+   "fetch": "phfetch.py model island_tree_02 1k",
+   "params": "params/island_tree_02.json",
+   "status": "near",
+   "blueprint": "blueprints/island_tree_02.md",
+   "sheet": "sheets/island_tree_02.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): island_tree_02:L48/55,C6/18"
+  },
+  "fir_tree_01": {
+   "rick_class": "tree",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/fir_tree_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "name": "Fir Tree 01",
+   "dimensions_mm": [
+    26732.96093940735,
+    6541.954040527344,
+    19267.957717180252
+   ],
+   "polycount": 7853731,
+   "default_material_class": "tree trunk",
+   "material_classes": {
+    "fir_tree_01_twig": "foliage"
+   },
+   "fetch": "phfetch.py model fir_tree_01 1k",
+   "params": "params/fir_tree_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/fir_tree_01.md",
+   "sheet": "sheets/fir_tree_01.jpg"
+  },
+  "pine_tree_01": {
+   "rick_class": "tree",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/pine_tree_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "name": "Pine Tree 01",
+   "dimensions_mm": [
+    26719.930171966553,
+    1300.55171251297,
+    17577.758572995663
+   ],
+   "polycount": 17427094,
+   "default_material_class": "tree trunk",
+   "material_classes": {
+    "pine_tree_01_twig": "foliage"
+   },
+   "fetch": "phfetch.py model pine_tree_01 1k",
+   "params": "params/pine_tree_01.json",
+   "status": "pending",
+   "blueprint": "blueprints/pine_tree_01.md",
+   "sheet": "sheets/pine_tree_01.jpg"
+  },
+  "tree_small_02": {
+   "rick_class": "tree",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/tree_small_02",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "name": "Tree Small 02",
+   "dimensions_mm": [
+    2921.434998512268,
+    4292.873501777649,
+    4649.933725595474
+   ],
+   "polycount": 4652585,
+   "default_material_class": "tree trunk",
+   "material_classes": {
+    "tree_small_02_leaves": "foliage"
+   },
+   "fetch": "phfetch.py model tree_small_02 1k",
+   "params": "params/tree_small_02.json",
+   "status": "ok",
+   "blueprint": "blueprints/tree_small_02.md",
+   "sheet": "sheets/tree_small_02.jpg"
+  },
+  "cement_bag": {
+   "rick_class": "sack",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/cement_bag",
+   "license": "CC0 1.0",
+   "authors": [
+    "PierreB3D"
+   ],
+   "name": "Cement Bag",
+   "dimensions_mm": [
+    462.4738246202469,
+    699.5841264724731,
+    179.9098700284958
+   ],
+   "polycount": 844,
+   "default_material_class": "fabric",
+   "material_classes": {},
+   "fetch": "phfetch.py model cement_bag 1k",
+   "params": "params/cement_bag.json",
+   "status": "ok",
+   "blueprint": "blueprints/cement_bag.md",
+   "sheet": "sheets/cement_bag.jpg"
+  },
+  "rusted_spade_01": {
+   "rick_class": "tool",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/rusted_spade_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Blemonade"
+   ],
+   "name": "Rusted Spade 01",
+   "dimensions_mm": [
+    168.1148111820221,
+    45.56426405906677,
+    1100.9047627449036
+   ],
+   "polycount": 11436,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model rusted_spade_01 1k",
+   "params": "params/rusted_spade_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/rusted_spade_01.md",
+   "sheet": "sheets/rusted_spade_01.jpg"
+  },
+  "large_iron_gate": {
+   "rick_class": "gate",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/large_iron_gate",
+   "license": "CC0 1.0",
+   "authors": [
+    "Josh Dean"
+   ],
+   "name": "Large Iron Gate",
+   "dimensions_mm": [
+    2950.09183883667,
+    97.33648598194122,
+    2928.6537868902087
+   ],
+   "polycount": 38140,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model large_iron_gate 1k",
+   "params": "params/large_iron_gate.json",
+   "status": "ok",
+   "blueprint": "blueprints/large_iron_gate.md",
+   "sheet": "sheets/large_iron_gate.jpg"
+  },
+  "potted_plant_01": {
+   "rick_class": "potted plant",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/potted_plant_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "name": "Potted Plant 01",
+   "dimensions_mm": [
+    588.9185070991516,
+    636.6117596626282,
+    1350.7787585258484
+   ],
+   "polycount": 96030,
+   "default_material_class": "plastic",
+   "material_classes": {
+    "potted_plant_01_leaves": "foliage"
+   },
+   "fetch": "phfetch.py model potted_plant_01 1k",
+   "params": "params/potted_plant_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/potted_plant_01.md",
+   "sheet": "sheets/potted_plant_01.jpg"
+  },
+  "potted_plant_02": {
+   "rick_class": "potted plant",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/potted_plant_02",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "name": "Potted Plant 02",
+   "dimensions_mm": [
+    701.1570334434509,
+    657.3865860700607,
+    841.1787391305552
+   ],
+   "polycount": 69806,
+   "default_material_class": "plastic",
+   "material_classes": {
+    "potted_plant_02_leaves": "foliage"
+   },
+   "fetch": "phfetch.py model potted_plant_02 1k",
+   "params": "params/potted_plant_02.json",
+   "status": "ok",
+   "blueprint": "blueprints/potted_plant_02.md",
+   "sheet": "sheets/potted_plant_02.jpg"
+  },
+  "planter_pot_clay": {
+   "rick_class": "pot",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/planter_pot_clay",
+   "license": "CC0 1.0",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "name": "Planter Pot Clay",
+   "dimensions_mm": [
+    265.9967243671417,
+    263.4630501270294,
+    221.87034250237048
+   ],
+   "polycount": 3080,
+   "default_material_class": "plastic",
+   "material_classes": {},
+   "fetch": "phfetch.py model planter_pot_clay 1k",
+   "params": "params/planter_pot_clay.json",
+   "status": "ok",
+   "blueprint": "blueprints/planter_pot_clay.md",
+   "sheet": "sheets/planter_pot_clay.jpg"
+  },
+  "television_02": {
+   "rick_class": "monitor",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/television_02",
+   "license": "CC0 1.0",
+   "authors": [
+    "Benny Weimer"
+   ],
+   "name": "Television 02",
+   "dimensions_mm": [
+    399.74847435951233,
+    350.19391775131226,
+    411.41476929375244
+   ],
+   "polycount": 2310,
+   "default_material_class": "plastic",
+   "material_classes": {},
+   "fetch": "phfetch.py model television_02 1k",
+   "params": "params/television_02.json",
+   "status": "ok",
+   "blueprint": "blueprints/television_02.md",
+   "sheet": "sheets/television_02.jpg"
+  },
+  "brass_candleholders": {
+   "rick_class": "candle",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/brass_candleholders",
+   "license": "CC0 1.0",
+   "authors": [
+    "Tina"
+   ],
+   "name": "Brass Candleholders",
+   "dimensions_mm": [
+    1052.9398620128632,
+    364.6823465824127,
+    835.2597653865814
+   ],
+   "polycount": 41936,
+   "default_material_class": "bare metal",
+   "material_classes": {
+    "brass_candleholders_flame": "glass",
+    "brass_candleholders_candles": "paper"
+   },
+   "fetch": "phfetch.py model brass_candleholders 1k",
+   "params": "params/brass_candleholders.json",
+   "status": "ok",
+   "blueprint": "blueprints/brass_candleholders.md",
+   "sheet": "sheets/brass_candleholders.jpg"
+  },
+  "book_encyclopedia_set_01": {
+   "rick_class": "books",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "John Malcolm"
+   ],
+   "name": "Book Encyclopedia Set 01",
+   "dimensions_mm": [
+    551.2974057346582,
+    163.06233406066895,
+    237.41818653931634
+   ],
+   "polycount": 67306,
+   "default_material_class": "leather",
+   "material_classes": {
+    "book_encyclopedia_set_01_paper": "paper"
+   },
+   "fetch": "phfetch.py model book_encyclopedia_set_01 1k",
+   "params": "params/book_encyclopedia_set_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/book_encyclopedia_set_01.md",
+   "sheet": "sheets/book_encyclopedia_set_01.jpg"
+  },
+  "cannon_01": {
+   "rick_class": "cannon",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/cannon_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Yann Kervran",
+    "James Ray Cock"
+   ],
+   "name": "Cannon 01",
+   "dimensions_mm": [
+    1233.32679271698,
+    2302.3523092269897,
+    786.8735939264297
+   ],
+   "polycount": 41444,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model cannon_01 1k",
+   "params": "params/cannon_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/cannon_01.md",
+   "sheet": "sheets/cannon_01.jpg"
+  },
+  "kite_shield": {
+   "rick_class": "armor stand",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/kite_shield",
+   "license": "CC0 1.0",
+   "authors": [
+    "Ulan Cabanilla"
+   ],
+   "name": "Kite Shield",
+   "dimensions_mm": [
+    543.2499945163727,
+    134.73660126328468,
+    1394.1335678100586
+   ],
+   "polycount": 10306,
+   "default_material_class": "painted wood",
+   "material_classes": {
+    "kite_shield_clamps_and_trim": "bare metal"
+   },
+   "fetch": "phfetch.py model kite_shield 1k",
+   "params": "params/kite_shield.json",
+   "status": "ok",
+   "blueprint": "blueprints/kite_shield.md",
+   "sheet": "sheets/kite_shield.jpg"
+  },
+  "tree_stump_01": {
+   "rick_class": "tree",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/tree_stump_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "name": "Tree Stump 01",
+   "dimensions_mm": [
+    1425.5504608154297,
+    1590.3143286705017,
+    572.6675391197205
+   ],
+   "polycount": 41046,
+   "default_material_class": "tree trunk",
+   "material_classes": {},
+   "fetch": "phfetch.py model tree_stump_01 1k",
+   "params": "params/tree_stump_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/tree_stump_01.md",
+   "sheet": "sheets/tree_stump_01.jpg"
+  },
+  "boulder_01": {
+   "rick_class": "rock",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/boulder_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "name": "Boulder 01",
+   "dimensions_mm": [
+    1272.6830840110779,
+    1830.7338953018188,
+    1003.8918256759644
+   ],
+   "polycount": 123976,
+   "default_material_class": "stone",
+   "material_classes": {},
+   "fetch": "phfetch.py model boulder_01 1k",
+   "params": "params/boulder_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/boulder_01.md",
+   "sheet": "sheets/boulder_01.jpg"
+  },
+  "wooden_military_crate": {
+   "rick_class": "crate",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_military_crate",
+   "license": "CC0 1.0",
+   "authors": [
+    "Prabhjinder Singh"
+   ],
+   "name": "Wooden Military Crate",
+   "dimensions_mm": [
+    1242.0655488967896,
+    519.7786092758179,
+    464.8151993751526
+   ],
+   "polycount": 22986,
+   "default_material_class": "painted wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_military_crate 1k",
+   "params": "params/wooden_military_crate.json",
+   "status": "ok",
+   "blueprint": "blueprints/wooden_military_crate.md",
+   "sheet": "sheets/wooden_military_crate.jpg"
+  },
+  "metal_jerrycan": {
+   "rick_class": "jar",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/metal_jerrycan",
+   "license": "CC0 1.0",
+   "authors": [
+    "Sean Buckley"
+   ],
+   "name": "Metal Jerrycan",
+   "dimensions_mm": [
+    350.3298610448837,
+    171.74389213323593,
+    455.1599698197606
+   ],
+   "polycount": 20022,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model metal_jerrycan 1k",
+   "params": "params/metal_jerrycan.json",
+   "status": "ok",
+   "blueprint": "blueprints/metal_jerrycan.md",
+   "sheet": "sheets/metal_jerrycan.jpg"
+  },
+  "metal_trash_can": {
+   "rick_class": "street prop",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/metal_trash_can",
+   "license": "CC0 1.0",
+   "authors": [
+    "GurJas Studios"
+   ],
+   "name": "Metal Trash Can",
+   "dimensions_mm": [
+    1846.9352722167969,
+    556.2898814678192,
+    906.1697272554738
+   ],
+   "polycount": 13960,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model metal_trash_can 1k",
+   "params": "params/metal_trash_can.json",
+   "status": "ok",
+   "blueprint": "blueprints/metal_trash_can.md",
+   "sheet": "sheets/metal_trash_can.jpg"
+  },
+  "old_tyre": {
+   "rick_class": "tire",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/old_tyre",
+   "license": "CC0 1.0",
+   "authors": [
+    "MP"
+   ],
+   "name": "Old Tyre",
+   "dimensions_mm": [
+    600.0000238418579,
+    164.99999910593033,
+    600.0000238418579
+   ],
+   "polycount": 2880,
+   "default_material_class": "rubber",
+   "material_classes": {},
+   "fetch": "phfetch.py model old_tyre 1k",
+   "params": "params/old_tyre.json",
+   "status": "ok",
+   "blueprint": "blueprints/old_tyre.md",
+   "sheet": "sheets/old_tyre.jpg"
+  },
+  "lifebuoy": {
+   "rick_class": "harbour prop",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/lifebuoy",
+   "license": "CC0 1.0",
+   "authors": [
+    "Hank Kaamura"
+   ],
+   "name": "Lifebuoy",
+   "dimensions_mm": [
+    783.1282019615173,
+    155.11851012706757,
+    841.1934077739716
+   ],
+   "polycount": 10728,
+   "default_material_class": "plastic",
+   "material_classes": {},
+   "fetch": "phfetch.py model lifebuoy 1k",
+   "params": "params/lifebuoy.json",
+   "status": "ok",
+   "blueprint": "blueprints/lifebuoy.md",
+   "sheet": "sheets/lifebuoy.jpg"
+  },
+  "ocean_buoy": {
+   "rick_class": "harbour prop",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/ocean_buoy",
+   "license": "CC0 1.0",
+   "authors": [
+    "Mateusz Sadek"
+   ],
+   "name": "Ocean Buoy",
+   "dimensions_mm": [
+    1066.6102766990662,
+    952.1479606628418,
+    2656.234323978424
+   ],
+   "polycount": 12240,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model ocean_buoy 1k",
+   "params": "params/ocean_buoy.json",
+   "status": "ok",
+   "blueprint": "blueprints/ocean_buoy.md",
+   "sheet": "sheets/ocean_buoy.jpg"
+  },
+  "wooden_ladder_02": {
+   "rick_class": "ladder",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_ladder_02",
+   "license": "CC0 1.0",
+   "authors": [
+    "JN_3DPRINTINGNERD"
+   ],
+   "name": "Wooden Ladder 02",
+   "dimensions_mm": [
+    989.5061254501343,
+    618.1379556655884,
+    1722.179728676565
+   ],
+   "polycount": 6126,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_ladder_02 1k",
+   "params": "params/wooden_ladder_02.json",
+   "status": "ok",
+   "blueprint": "blueprints/wooden_ladder_02.md",
+   "sheet": "sheets/wooden_ladder_02.jpg"
+  },
+  "horse_statue_01": {
+   "rick_class": "statue",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/horse_statue_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "name": "Horse Statue 01",
+   "dimensions_mm": [
+    163.80367428064346,
+    107.79086500406265,
+    219.97890953571186
+   ],
+   "polycount": 22388,
+   "default_material_class": "bare metal",
+   "material_classes": {
+    "horse_statue_01_base": "stone"
+   },
+   "fetch": "phfetch.py model horse_statue_01 1k",
+   "params": "params/horse_statue_01.json",
+   "status": "near",
+   "blueprint": "blueprints/horse_statue_01.md",
+   "sheet": "sheets/horse_statue_01.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): horse_statue_01_base:L37/55,C40/15"
+  },
+  "plastic_crate_01": {
+   "rick_class": "crate",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/plastic_crate_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "PierreB3D"
+   ],
+   "name": "Plastic Crate 01",
+   "dimensions_mm": [
+    298.00063371658325,
+    408.00413489341736,
+    264.1694247722626
+   ],
+   "polycount": 18320,
+   "default_material_class": "plastic",
+   "material_classes": {},
+   "fetch": "phfetch.py model plastic_crate_01 1k",
+   "params": "params/plastic_crate_01.json",
+   "status": "near",
+   "blueprint": "blueprints/plastic_crate_01.md",
+   "sheet": "sheets/plastic_crate_01.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): plastic_crate_01:L56/70,C35/35"
+  },
+  "wooden_bucket_02": {
+   "rick_class": "washtub",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_bucket_02",
+   "license": "CC0 1.0",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "name": "Wooden Bucket 02",
+   "dimensions_mm": [
+    615.3266429901123,
+    616.3034439086914,
+    350.42548179626465
+   ],
+   "polycount": 7252,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_bucket_02 1k",
+   "params": "params/wooden_bucket_02.json",
+   "status": "ok",
+   "blueprint": "blueprints/wooden_bucket_02.md",
+   "sheet": "sheets/wooden_bucket_02.jpg"
+  },
+  "wicker_basket_02": {
+   "rick_class": "basket",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wicker_basket_02",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "name": "Wicker Basket 02",
+   "dimensions_mm": [
+    374.6650815010071,
+    270.6727311015129,
+    218.15226320177317
+   ],
+   "polycount": 17850,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wicker_basket_02 1k",
+   "params": "params/wicker_basket_02.json",
+   "status": "ok",
+   "blueprint": "blueprints/wicker_basket_02.md",
+   "sheet": "sheets/wicker_basket_02.jpg"
+  },
+  "lantern_chandelier_01": {
+   "rick_class": "lantern",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/lantern_chandelier_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "name": "Lantern Chandelier 01",
+   "dimensions_mm": [
+    579.170286655426,
+    574.6368169784546,
+    877.587977796793
+   ],
+   "polycount": 5971,
+   "default_material_class": "bare metal",
+   "material_classes": {
+    "lantern_chandelier_01_glass": "glass",
+    "lantern_chandelier_01_lamp": "glass"
+   },
+   "fetch": "phfetch.py model lantern_chandelier_01 1k",
+   "params": "params/lantern_chandelier_01.json",
+   "status": "ok",
+   "blueprint": "blueprints/lantern_chandelier_01.md",
+   "sheet": "sheets/lantern_chandelier_01.jpg"
+  },
+  "vintage_telephone_wall_clock": {
+   "rick_class": "phone",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/vintage_telephone_wall_clock",
+   "license": "CC0 1.0",
+   "authors": [
+    "Adrian C"
+   ],
+   "name": "Vintage Telephone Wall Clock",
+   "dimensions_mm": [
+    342.80551970005035,
+    192.5630047917366,
+    501.2321323156357
+   ],
+   "polycount": 15864,
+   "default_material_class": "painted wood",
+   "material_classes": {
+    "vintage_telephone_wall_clock_glass": "glass"
+   },
+   "fetch": "phfetch.py model vintage_telephone_wall_clock 1k",
+   "params": "params/vintage_telephone_wall_clock.json",
+   "status": "near",
+   "blueprint": "blueprints/vintage_telephone_wall_clock.md",
+   "sheet": "sheets/vintage_telephone_wall_clock.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): vintage_telephone_wall_clock:L35/56,C38/40"
+  },
+  "hanging_industrial_lamp": {
+   "rick_class": "lantern",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/hanging_industrial_lamp",
+   "license": "CC0 1.0",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "name": "Hanging Industrial Lamp",
+   "dimensions_mm": [
+    549.6065020561218,
+    549.606442451477,
+    1355.3501134738326
+   ],
+   "polycount": 9530,
+   "default_material_class": "painted metal",
+   "material_classes": {
+    "hanging_industrial_lamp_glass": "glass"
+   },
+   "fetch": "phfetch.py model hanging_industrial_lamp 1k",
+   "params": "params/hanging_industrial_lamp.json",
+   "status": "ok",
+   "blueprint": "blueprints/hanging_industrial_lamp.md",
+   "sheet": "sheets/hanging_industrial_lamp.jpg"
+  },
+  "wooden_candlestick": {
+   "rick_class": "candle",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_candlestick",
+   "license": "CC0 1.0",
+   "authors": [
+    "Josh Dean"
+   ],
+   "name": "Wooden Candlestick",
+   "dimensions_mm": [
+    98.3029305934906,
+    99.87897053360939,
+    219.74407136440277
+   ],
+   "polycount": 3328,
+   "default_material_class": "raw wood",
+   "material_classes": {},
+   "fetch": "phfetch.py model wooden_candlestick 1k",
+   "params": "params/wooden_candlestick.json",
+   "status": "ok",
+   "blueprint": "blueprints/wooden_candlestick.md",
+   "sheet": "sheets/wooden_candlestick.jpg"
+  },
+  "small_oil_can_01": {
+   "rick_class": "jar",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/small_oil_can_01",
+   "license": "CC0 1.0",
+   "authors": [
+    "Raven van de Werken"
+   ],
+   "name": "Small Oil Can 01",
+   "dimensions_mm": [
+    266.0944238305092,
+    103.84923219680786,
+    236.79310083389282
+   ],
+   "polycount": 16746,
+   "default_material_class": "painted metal",
+   "material_classes": {},
+   "fetch": "phfetch.py model small_oil_can_01 1k",
+   "params": "params/small_oil_can_01.json",
+   "status": "near",
+   "blueprint": "blueprints/small_oil_can_01.md",
+   "sheet": "sheets/small_oil_can_01.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): small_oil_can_01:L42/56,C41/40"
+  },
+  "handcart": {
+   "rick_class": "cart",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "handcart",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "raw wood",
+   "material_classes": {
+    "ob_iron": "iron"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT handcart",
+   "params": "params/handcart.json",
+   "status": "ok",
+   "blueprint": "blueprints/handcart.md",
+   "sheet": "sheets/handcart.jpg"
+  },
+  "ridge_tent": {
+   "rick_class": "tent",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "ridge_tent",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "canvas",
+   "material_classes": {
+    "ob_trim": "trim",
+    "ob_bamboo": "trim",
+    "ob_dark": "trim",
+    "ob_rope": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT ridge_tent",
+   "params": "params/ridge_tent.json",
+   "status": "ok",
+   "blueprint": "blueprints/ridge_tent.md",
+   "sheet": "sheets/ridge_tent.jpg"
+  },
+  "banner_hanging": {
+   "rick_class": "banner",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "banner_hanging",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "fabric",
+   "material_classes": {
+    "ob_gold": "trim",
+    "ob_iron": "iron",
+    "ob_cream": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT banner_hanging",
+   "params": "params/banner_hanging.json",
+   "status": "ok",
+   "blueprint": "blueprints/banner_hanging.md",
+   "sheet": "sheets/banner_hanging.jpg"
+  },
+  "minecart": {
+   "rick_class": "minecart",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "minecart",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "red paint",
+   "material_classes": {
+    "ob_iron": "iron",
+    "ob_wood_dark": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT minecart",
+   "params": "params/minecart.json",
+   "status": "ok",
+   "blueprint": "blueprints/minecart.md",
+   "sheet": "sheets/minecart.jpg"
+  },
+  "rail_track_4m": {
+   "rick_class": "rail track",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "rail_track_4m",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "raw wood",
+   "material_classes": {
+    "ob_rail": "iron",
+    "ob_tie": "raw wood"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT rail_track_4m",
+   "params": "params/rail_track_4m.json",
+   "status": "ok",
+   "blueprint": "blueprints/rail_track_4m.md",
+   "sheet": "sheets/rail_track_4m.jpg"
+  }
+ }
+}

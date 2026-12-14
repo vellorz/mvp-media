@@ -3,10 +3,14 @@
  "materials": {
   "painted_wooden_cabinet": {
    "cls": "painted wood",
-   "Lgain": 0.422,
-   "Cgain": 2.4,
-   "Dgain": 0.42,
+   "Lgain": 0.545,
+   "Cgain": 1.622,
+   "Dgain": 0.378,
    "smooth": 0.8,
+   "tgt": [
+    70.6,
+    5.8
+   ],
    "meas_r0": {
     "L": 85.1,
     "C": 5.83,
@@ -18,6 +22,12 @@
     "C": 14.14,
     "hf": 2.32,
     "Lsd": 10.74
+   },
+   "meas_r2": {
+    "L": 56.47,
+    "C": 13.93,
+    "hf": 2.22,
+    "Lsd": 10.46
    }
   }
  },

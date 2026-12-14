@@ -3,10 +3,14 @@
  "materials": {
   "vintage_radio_transceiver": {
    "cls": "painted metal",
-   "Lgain": 1.236,
-   "Cgain": 1.64,
-   "Dgain": 0.787,
+   "Lgain": 0.877,
+   "Cgain": 0.86,
+   "Dgain": 0.692,
    "smooth": 0.6,
+   "tgt": [
+    33.9,
+    7.2
+   ],
    "meas_r0": {
     "L": 37.25,
     "C": 9.22,
@@ -18,14 +22,24 @@
     "C": 13.04,
     "hf": 3.84,
     "Lsd": 6.09
+   },
+   "meas_r2": {
+    "L": 41.57,
+    "C": 17.03,
+    "hf": 4.09,
+    "Lsd": 6.27
    }
   },
   "vintage_radio_transceiver_accessories": {
    "cls": "painted metal",
-   "Lgain": 1.187,
-   "Cgain": 2.07,
-   "Dgain": 1.246,
+   "Lgain": 0.815,
+   "Cgain": 1.357,
+   "Dgain": 1.5,
    "smooth": 0.6,
+   "tgt": [
+    33.9,
+    7.2
+   ],
    "meas_r0": {
     "L": 38.82,
     "C": 5.83,
@@ -37,6 +51,12 @@
     "C": 9.49,
     "hf": 1.47,
     "Lsd": 11.1
+   },
+   "meas_r2": {
+    "L": 42.35,
+    "C": 12.65,
+    "hf": 1.47,
+    "Lsd": 11.29
    }
   }
  },

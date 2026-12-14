@@ -1,0 +1,42 @@
+{
+ "rick_class": "table",
+ "materials": {
+  "painted_wooden_table": {
+   "cls": "painted wood",
+   "Lgain": 1.686,
+   "Cgain": 1.7,
+   "Dgain": 1.0,
+   "smooth": 0.8,
+   "tgt": [
+    49.2,
+    11.1
+   ],
+   "meas_r0": {
+    "L": 42.35,
+    "C": 11.05,
+    "hf": 1.1,
+    "Lsd": 3.82
+   },
+   "meas_r1": {
+    "L": 52.16,
+    "C": 23.54,
+    "hf": 1.12,
+    "Lsd": 3.48
+   },
+   "meas_r2": {
+    "L": 54.9,
+    "C": 23.77,
+    "hf": 1.21,
+    "Lsd": 3.56
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

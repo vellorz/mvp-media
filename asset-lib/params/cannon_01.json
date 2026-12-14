@@ -1,0 +1,32 @@
+{
+ "rick_class": "cannon",
+ "materials": {
+  "cannon_01": {
+   "cls": "painted metal",
+   "Lgain": 2.61,
+   "Cgain": 2.4,
+   "Dgain": 0.753,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 17.65,
+    "C": 4.24,
+    "hf": 5.06,
+    "Lsd": 15.6
+   },
+   "meas_r1": {
+    "L": 24.71,
+    "C": 7.81,
+    "hf": 4.04,
+    "Lsd": 15.95
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

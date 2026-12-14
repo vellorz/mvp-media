@@ -3,10 +3,14 @@
  "materials": {
   "mantel_clock_01": {
    "cls": "painted wood",
-   "Lgain": 3.5,
-   "Cgain": 2.4,
-   "Dgain": 0.301,
+   "Lgain": 3.683,
+   "Cgain": 1.447,
+   "Dgain": 0.3,
    "smooth": 0.8,
+   "tgt": [
+    40.8,
+    7.2
+   ],
    "meas_r0": {
     "L": 25.49,
     "C": 7.21,
@@ -18,6 +22,12 @@
     "C": 22.2,
     "hf": 4.17,
     "Lsd": 7.68
+   },
+   "meas_r2": {
+    "L": 38.82,
+    "C": 22.2,
+    "hf": 4.12,
+    "Lsd": 7.65
    }
   },
   "mantel_clock_01_glass": {

@@ -29,6 +29,6 @@ S.update({'cement_bag':('sack','fabric',{}),'rusted_spade_01':('tool',PM,{}),'la
 'lantern_chandelier_01':('lantern',BM,{'lantern_chandelier_01_glass':G,'lantern_chandelier_01_lamp':G}),
 'vintage_telephone_wall_clock':('phone',P,{'vintage_telephone_wall_clock_glass':G}),'hanging_industrial_lamp':('lantern',PM,{'hanging_industrial_lamp_glass':G}),
 'wooden_candlestick':('candle',W,{}),'small_oil_can_01':('jar',PM,{})})
-OWN={'handcart':('cart',W,{}),'ridge_tent':('tent','fabric',{}),'banner_hanging':('banner','fabric',{}),'minecart':('minecart',P,{}),'rail_track_4m':('rail track',W,{})}
+OWN={'handcart':('cart',W,{'ob_iron':'iron'}),'ridge_tent':('tent','canvas',{'ob_trim':'trim','ob_bamboo':'trim','ob_dark':'trim','ob_rope':'trim'}),'banner_hanging':('banner','fabric',{'ob_gold':'trim','ob_iron':'iron','ob_cream':'trim'}),'minecart':('minecart','red paint',{'ob_iron':'iron','ob_wood_dark':'trim'}),'rail_track_4m':('rail track',W,{'ob_rail':'iron','ob_tie':W})}
 S.update({k:v+('own-built',) for k,v in OWN.items()})
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)

@@ -92,6 +92,10 @@ def run(aid,params,src_dir=None,dst_root=W+'/rick',variant=None):
             else: fn(f'{src_dir}/{uri}',f'{dst}/{uri}',p)
             done[uri]=m['name']
         if 'roughnessFactor' in pbr and 'metallicRoughnessTexture' not in pbr: pbr['roughnessFactor']=p['rough']
+    for im in G.get('images',[]):   # copy every texture we did not process (emissive, occlusion, extra maps)
+        u=im.get('uri')
+        if u and not os.path.exists(f'{dst}/{u}'):
+            os.makedirs(os.path.dirname(f'{dst}/{u}'),exist_ok=True); shutil.copy(f'{src_dir}/{u}',f'{dst}/{u}')
     G.setdefault('asset',{}).setdefault('extras',{})['rickify']=params
     json.dump(G,open(f'{dst}/{aid}.gltf','w'))
     return dst

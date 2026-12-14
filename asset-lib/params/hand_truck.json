@@ -3,10 +3,11 @@
  "materials": {
   "hand_truck": {
    "cls": "painted metal",
-   "Lgain": 1.281,
-   "Cgain": 1.195,
-   "Dgain": 0.53,
+   "Lgain": 2.454,
+   "Cgain": 2.027,
+   "Dgain": 0.3,
    "smooth": 0.6,
+   "paint": 1,
    "meas_r0": {
     "L": 36.47,
     "C": 17.03,
@@ -14,10 +15,10 @@
     "Lsd": 14.9
    },
    "meas_r1": {
-    "L": 38.82,
-    "C": 20.25,
-    "hf": 8.0,
-    "Lsd": 14.05
+    "L": 52.16,
+    "C": 36.25,
+    "hf": 8.35,
+    "Lsd": 14.32
    }
   }
  },

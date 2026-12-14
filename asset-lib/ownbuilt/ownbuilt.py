@@ -5,8 +5,8 @@ Rick look: clean bevelled simple parts, saturated golden wood with grain LINES (
 import bpy,bmesh,sys,os,math,mathutils
 a=sys.argv[sys.argv.index('--')+1:]; ROOT=a[0]; IDS=a[1:]
 # Rick colours (linear albedo), tuned in look-dev to hit Rick lit L/C (see blueprints)
-COL=dict(wood=(.36,.185,.052),wood_dark=(.17,.078,.028),canvas=(.36,.34,.44),trim=(.004,.09,.27),red=(.52,.028,.018),
-         iron=(.045,.05,.055),banner=(.0,.045,.30),gold=(.45,.28,.06),cream=(.55,.48,.36),rail=(.12,.11,.10))
+COL=dict(wood=(.36,.185,.052),wood_dark=(.17,.078,.028),canvas=(.22,.205,.27),trim=(.004,.09,.27),red=(.60,.035,.016),
+         iron=(.045,.05,.055),banner=(.0,.075,.42),gold=(.45,.28,.06),cream=(.55,.48,.36),rail=(.12,.11,.10))
 def mat(name,col,rough=.6,grain=0.,metal=0.,cloth=False):
     m=bpy.data.materials.get('ob_'+name)
     if m: return m
@@ -118,7 +118,7 @@ def minecart():
         for y in (-.36,.36): P.append(cyl('wheel',.16,.06,(x,y,.16),I,rot=(math.radians(90),0,0),verts=24))
     return P
 def rail_track():
-    Wd=mat('tie',COL['wood_dark'],.75,.25); Rl=mat('rail',COL['rail'],.35,metal=.8); P=[]
+    Wd=mat('tie',(.40,.21,.07),.75,.25); Rl=mat('rail',COL['rail'],.35,metal=.8); P=[]
     for i in range(8): P.append(box('tie',(.18,1.2,.1),(-1.75+i*.5,0,.05),Wd))
     for y in (-.36,.36):
         P.append(box('rail_web',(4.0,.03,.1),(0,y,.15),Rl,bev=.004)); P.append(box('rail_head',(4.0,.07,.03),(0,y,.215),Rl,bev=.006))

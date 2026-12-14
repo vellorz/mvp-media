@@ -3,10 +3,11 @@
  "materials": {
   "metal_tool_chest": {
    "cls": "painted metal",
-   "Lgain": 1.11,
-   "Cgain": 0.774,
-   "Dgain": 0.704,
+   "Lgain": 1.964,
+   "Cgain": 0.901,
+   "Dgain": 0.3,
    "smooth": 0.6,
+   "paint": 1,
    "meas_r0": {
     "L": 41.57,
     "C": 40.72,
@@ -14,10 +15,10 @@
     "Lsd": 14.57
    },
    "meas_r1": {
-    "L": 41.96,
-    "C": 36.06,
-    "hf": 5.5,
-    "Lsd": 15.42
+    "L": 52.16,
+    "C": 44.72,
+    "hf": 5.82,
+    "Lsd": 16.79
    }
   }
  },

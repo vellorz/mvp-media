@@ -1,0 +1,32 @@
+{
+ "rick_class": "tool",
+ "materials": {
+  "rusted_spade_01": {
+   "cls": "painted metal",
+   "Lgain": 1.768,
+   "Cgain": 2.4,
+   "Dgain": 0.91,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 26.67,
+    "C": 1.41,
+    "hf": 2.85,
+    "Lsd": 7.04
+   },
+   "meas_r1": {
+    "L": 32.16,
+    "C": 3.0,
+    "hf": 3.25,
+    "Lsd": 8.33
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

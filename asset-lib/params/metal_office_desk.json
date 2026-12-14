@@ -1,0 +1,32 @@
+{
+ "rick_class": "desk",
+ "materials": {
+  "metal_office_desk": {
+   "cls": "painted metal",
+   "Lgain": 1.194,
+   "Cgain": 2.4,
+   "Dgain": 1.244,
+   "smooth": 0.6,
+   "meas_r0": {
+    "L": 39.22,
+    "C": 3.0,
+    "hf": 1.74,
+    "Lsd": 21.49
+   },
+   "meas_r1": {
+    "L": 40.0,
+    "C": 4.12,
+    "hf": 1.45,
+    "Lsd": 22.81
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

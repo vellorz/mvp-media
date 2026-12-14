@@ -1,0 +1,42 @@
+{
+ "rick_class": "gate",
+ "materials": {
+  "large_iron_gate": {
+   "cls": "painted metal",
+   "Lgain": 4.83,
+   "Cgain": 2.6,
+   "Dgain": 0.497,
+   "smooth": 0.6,
+   "tgt": [
+    33.9,
+    7.2
+   ],
+   "meas_r0": {
+    "L": 20.0,
+    "C": 1.41,
+    "hf": 5.12,
+    "Lsd": 3.36
+   },
+   "meas_r1": {
+    "L": 20.78,
+    "C": 2.0,
+    "hf": 5.52,
+    "Lsd": 4.79
+   },
+   "meas_r2": {
+    "L": 23.14,
+    "C": 2.0,
+    "hf": 5.79,
+    "Lsd": 5.6
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

@@ -2,9 +2,9 @@
 is cream with a side-to-side shade (luma thirds ~238/222 lit/shadow, <=4 % clipped) and picks up the scene colour.
 Cause: face cards = Principled with Emission 1.0 of the cream PLUS lamp-lit diffuse (base .12), then AgX + set grade -> clip.
 Pass (built blends, run late, before render): for every head card material (objects <inst>_d_* and eyeline look twins):
-  emission strength  -> SK_E (default .80)       lamp-lit diffuse base -> SK_B (default .06)
+  emission strength  -> SK_E (default .93; Reykjavik A/B Dec 14: .80 drops the lit third to 207-220, base cloud renders already 238-243)       lamp-lit diffuse base -> SK_B (default .06)
   baked shade: colour x (1 - SK_G * t), t = 0 at the lit edge .. 1 at the shadow edge (screen x of the card), SK_G default .12
-  shadow side per shot = sign (+1 = shadow on screen-right, same convention as inkshadow; pass -inkside)
+  shadow side per shot = sign (+1 = shadow on screen-RIGHT, i.e. key lamp on the left; set it from the key lamp side, NOT from inkshadow's sign (A/B: -inkside put the shade on the lit side))
   scene tint: colour x mix(1, SK_TINT_RGB, SK_TINT) per shot (optional, default off)
     blender -b X.blend -P skinpass.py -- X.blend   env SK_E SK_B SK_G SIDES='S12:+1,S06:-1' TINTS='S12:1.0,.93,.85'
 Measure with skinmeasure.py on a still: clip % (>=253) and lit/shadow luma thirds."""
@@ -23,7 +23,7 @@ def _tint_map(s):
     return out
 
 def apply(E=None, B=None, G=None, sides=None, tints=None):
-    E = float(os.environ.get('SK_E', E if E is not None else .80)); B = float(os.environ.get('SK_B', B if B is not None else .06))
+    E = float(os.environ.get('SK_E', E if E is not None else .93)); B = float(os.environ.get('SK_B', B if B is not None else .06))
     G = float(os.environ.get('SK_G', G if G is not None else .12))
     sides = sides or _side_map(os.environ.get('SIDES', '')); tints = tints or _tint_map(os.environ.get('TINTS', ''))
     done = {}; nobj = 0

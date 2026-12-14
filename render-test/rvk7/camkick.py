@@ -14,6 +14,8 @@ OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context
 KICKS = os.environ.get('KICKS', 'S11:746,S07:452,S12:814,S08:517')   # listed STRONGEST BEAT FIRST (KICKMAX keeps the head of the list)
 # KICKMAX (Dec 11, camera thread bench, INFERRED guidance): pilot pans were 33 % of moving frames vs Rick ~17 %; whips count as pans,
 # so at most ~1 whip per 4.5 shots: KICKMAX = round(Nshots / 4.5) unless set (KICKMAX=0 = no cap). Shots in the blend's 'shots'.
+# Dec 14 default KICKBASIS=newest: KICKMAX = max(1, round(seconds * KICKRATE(.1) / 10)) = Rick #21-25 whip rate -> 1 per pilot/video;
+# KICKBASIS=shots = the Dec 11 rule.
 DEF = dict(ang=24.0, dur=10, push=0.10)
 ss = lambda u: 0.0 if u <= 0 else 1.0 if u >= 1 else u * u * (3 - 2 * u)
 def clear(tp, cp, skip):
@@ -30,7 +32,11 @@ if os.environ.get('CAMKICK', '1') != '0':
     shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
     side = 1; specs = [x for x in KICKS.split(',') if x.strip()]
     km = int(os.environ.get('KICKMAX', '-1')); kr = [int(v) for v in os.environ.get('KRANGE', '%d-%d' % (sc.frame_start, sc.frame_end)).split('-')]   # rendered span (pilot: KRANGE=177-893)
-    nsh = sum(1 for v in shots.values() if v[0] < kr[1] and v[1] > kr[0]); km = max(1, round(nsh / 4.5)) if km < 0 else km
+    nsh = sum(1 for v in shots.values() if v[0] < kr[1] and v[1] > kr[0])
+    if km < 0:
+        if os.environ.get('KICKBASIS', 'newest') == 'shots': km = max(1, round(nsh / 4.5))
+        else:   # Dec 14 camera thread (single measurer, Codex T100 checking): Rick's NEWEST five (#21-25) whip ~0.1 per 10 s (0,1,1,1,0)
+            dur = (kr[1] - kr[0] + 1) / (sc.render.fps / sc.render.fps_base); km = max(1, round(dur * float(os.environ.get('KICKRATE', 0.1)) / 10))
     if km and len(specs) > km: print('CAMKICK cap', km, 'of', len(specs), '(dropped', ','.join(specs[km:]) + ')'); specs = specs[:km]
     for spec in specs:
         p = spec.split(':'); S = p[0]; fe = int(p[1])

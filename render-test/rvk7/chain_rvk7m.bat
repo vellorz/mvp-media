@@ -98,6 +98,7 @@ set ACTS=S12_dad:read:771-834:N_journal
 "%B%" -b %N% -P %S%\propkeep.py -- %N% >> %LOG% 2>&1
 set ACTS=
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\throwfix.py -- %%f >> %LOG% 2>&1
+for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\elbowpass.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\walkarms.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\handsmooth.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\headpass.py -- %%f >> %LOG% 2>&1

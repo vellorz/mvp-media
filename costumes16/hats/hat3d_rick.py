@@ -157,6 +157,29 @@ def _angle_runs(bpy, inst, hp):
     return runs
 
 
+def flat(mats, E=None):
+    """Rick hats (gap AU.19, #03 t16.6 bowler luma p10/50/90 40/58/104 vs ours 20/41/102): soft broad sheen, no hard
+    plastic highlight, darks lifted to charcoal. Rough .6, spec .3, dark base floor .045 linear, emission of base E."""
+    E = float(os.environ.get('HATFLAT_E', '.35')) if E is None else E
+    R = float(os.environ.get('HATFLAT_R', '.6')); S = float(os.environ.get('HATFLAT_S', '.3')); FL = float(os.environ.get('HATFLAT_FLOOR', '.045'))
+    n = 0
+    for m in mats:
+        if not m or not m.use_nodes: continue
+        nt = m.node_tree
+        for nd in nt.nodes:
+            if nd.type != 'BSDF_PRINCIPLED': continue
+            I = nd.inputs
+            for k, v in (('Roughness', R), ('Metallic', 0.0), ('Specular IOR Level', S), ('Coat Weight', 0.0), ('Sheen Weight', 0.0)):
+                if k in I and not I[k].is_linked: I[k].default_value = v
+            bc = I['Base Color']
+            if bc.is_linked: nt.links.new(bc.links[0].from_socket, I['Emission Color'])
+            else:
+                c = list(bc.default_value); c[:3] = [max(x, FL) for x in c[:3]]; bc.default_value = c
+                I['Emission Color'].default_value = c
+            I['Emission Strength'].default_value = E; n += 1
+    return n
+
+
 def post(out):
     import bpy
     sc = bpy.context.scene
@@ -194,6 +217,8 @@ def post(out):
                 if c_.data_path == 'rotation_euler':
                     for kp in c_.keyframe_points: kp.interpolation = 'CONSTANT'
         n += 1; print('HAT3D_RICK', inst, kind, rk, 'parts', len(parts))
+    if os.environ.get('HATFLAT', '1') == '1' and n:
+        print('HATFLAT', flat({m for o in hcoll.all_objects if o.type in ('MESH', 'CURVE') for m in o.data.materials}))
     if os.environ.get('HATFS', '1') == '1' and n:
         import hatink_layer
         r = sc.render; px = float(os.environ.get('HATPX', '5')) * r.resolution_x * r.resolution_percentage / 100 / 1440

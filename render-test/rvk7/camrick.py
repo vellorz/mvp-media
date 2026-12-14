@@ -255,7 +255,7 @@ if os.environ.get('CAMRICK', '1') != '0':
                 for f in range(min(L, n)):
                     w = ease(f / L, 'snap'); s0 = NT[f] + (NC[f] - NT[f]) * K; NC[f] = s0.lerp(NC[f], w)
                 return NC, NT
-            tries = [('crash2.0+lat', LAT, 0, False, 2.0), ('crash1.6+lat', LAT, 0, False, 1.6), ('crash2.0', 1.0, 0, False, 2.0), ('crash1.6', 1.0, 0, False, 1.6), ('crash1.35', 1.0, 0, False, 1.35)] + tries
+            tries = [('crash3.0', 1.0, 0, False, 3.0), ('crash2.5', 1.0, 0, False, 2.5), ('crash2.0+lat', LAT, 0, False, 2.0), ('crash1.6+lat', LAT, 0, False, 1.6), ('crash2.0', 1.0, 0, False, 2.0), ('crash1.6', 1.0, 0, False, 1.6), ('crash1.35', 1.0, 0, False, 1.35)] + tries
         if role[0] == 'punch':
             def buildpunch(K, lat, tilt, head=False, chain=1.0):
                 NC, NT = build(lat, tilt, False, chain)

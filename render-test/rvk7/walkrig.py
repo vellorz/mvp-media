@@ -33,7 +33,8 @@ for x in filter(None, E('PROFILE', '').split(',')):
 def profile(ch, w0, HW, bl):
     rnd = __import__('random').Random(zlib.crc32(('%s:%d' % (ch, w0)).encode()))
     u = lambda: rnd.uniform(-1, 1)
-    pr = dict(stride=1 + .10 * u(), bob=1 + .25 * u(), lift=1 + .20 * u(), kick=1 + .12 * u(), lead=.45 + .05 * u(), slow=0, crouch=0.0,
+    bobhw = min(.45, max(.06, math.exp(rnd.gauss(math.log(.27), .4))))   # Rick bob p-p: swarm .06-.41 (median ~.2), capture thread #24 ~.45, Codex #10 .05-.13
+    pr = dict(stride=1 + .10 * u(), bob=1.0, bobhw=bobhw, inc=math.radians(4 + 2 * u()), incosc=math.radians(4 + 2 * u()), lift=1 + .20 * u(), kick=1 + .12 * u(), lead=.45 + .05 * u(), slow=0, crouch=0.0,
               jit_land=.05 + .03 * rnd.random(), jit_lift=.12 + .08 * rnd.random(), jit_bob=.12 + .08 * rnd.random(), rnd=rnd)
     k = ch.split('_', 1)[1]
     wide = (bl.dimensions.x / HW) if bl else 1.0
@@ -180,8 +181,10 @@ if E('WALKRIG', '1') != '0':
                 v_ = D / max(1, n_)   # Rick steps ~1.15 HW whatever the speed: cadence follows speed (slow 16 f ... run 4 f)
                 P = int(max(4, min(int(E('PMAX', 16)), round(float(E('STRIDE', 1.15)) * PR['stride'] * HW / max(v_, 1e-6)) + PR['slow'])))
                 # 2) bob: lowest 1 f after each contact, drop over 3 f, slow rise (sawtooth)
-                A = BOBA[gait] * HW * PR['bob']
-                BJ = [1 + PR['jit_bob'] * RN.uniform(-1, 1) for _ in range(len(frames) // max(1, P) + 3)]   # each step bobs a little differently
+                A = (PR['bobhw'] if E('BOB') is None else BOBA[gait]) * HW * PR['bob']
+                BJ = [1 + PR['jit_bob'] * RN.uniform(-1, 1) for _ in range(len(frames) // max(1, P) + 3)]
+                ALT = 1 - min(.6, max(.15, .4 + .12 * RN.uniform(-1, 1)))   # Codex T125: left/right steps bob unequally (.33/.20 HW)
+                BJ = [b_ * (1.0 if k % 2 == 0 else ALT) * 2 / (1 + ALT) for k, b_ in enumerate(BJ)]   # each step bobs a little differently
                 def bob(i, _A=None):   # contact at ph 0 (still high), lowest at ph 2, slow rise to the peak 1 f before the next contact
                     ph = i % P; Ak = A * BJ[i // P]
                     if ph <= 2: return Ak * .5 - Ak * (ph / 2.0) - PR['crouch'] * HW
@@ -191,6 +194,25 @@ if E('WALKRIG', '1') != '0':
                     for k in range(3):
                         kp = rc[k].keyframe_points.insert(f, v[k], options={'REPLACE'}); kp.interpolation = 'LINEAR'
                 for c in rc: c.update()
+                # 2b) torso incline through the step (Codex T118 #07: the whole upper body inclines and recovers each step): forward lean in
+                # screen space toward the travel, deepest at the low point of the bob; additive on _lean rotation_euler[1]
+                lnO = O.get(ch + '_lean')
+                if lnO and E('INCLINE', '1') != '0':
+                    sc.frame_set(w0); hp0 = O.get(ch + '_hp') or lnO
+                    camR0 = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
+                    trav = 1 if camR0.dot(tdir) > 0 else -1
+                    r0 = lnO.rotation_euler[1]; x0 = hp0.matrix_world.translation.dot(camR0)
+                    lnO.rotation_euler[1] = r0 + .1; bpy.context.view_layer.update(); x1 = hp0.matrix_world.translation.dot(camR0); lnO.rotation_euler[1] = r0
+                    sg = trav * (1 if x1 > x0 else -1)
+                    ad = lnO.animation_data or lnO.animation_data_create()
+                    if not ad.action: ad.action = bpy.data.actions.new(lnO.name + 'Action')
+                    fcl = ad.action.fcurves.find('rotation_euler', index=1) or ad.action.fcurves.new('rotation_euler', index=1)
+                    base = {f: fcl.evaluate(f) for f in frames}
+                    for i, f in enumerate(frames):
+                        low = (A * .5 - bob(i)) / max(A, 1e-6)        # 0 at the high point, 1 at the low point
+                        ez = min(1.0, i / 4.0, (len(frames) - 1 - i) / 4.0)
+                        kp = fcl.keyframe_points.insert(f, base[f] + sg * ez * (PR['inc'] + PR['incosc'] * low), options={'REPLACE'}); kp.interpolation = 'LINEAR'
+                    fcl.update()
                 # 3) feet: contacts every P f alternating legs; planted foot locked; swing along Rick's table
                 sc.frame_set(w0)
                 camR = (cam.matrix_world.to_3x3() @ Vector((1, 0, 0))); camR.z = 0; camR.normalize()
@@ -270,6 +292,6 @@ if E('WALKRIG', '1') != '0':
                 nf = face_turn(ch, frames, side + '2') if E('FACE', '1') != '0' else 0
                 # body stays 3/4 toward the travel for the WHOLE walk (Rick: torso 3/4/profile while walking, head may look front); turnpass reads this
                 ws = json.loads(root.get('walkspans', '[]')); ws.append([min(frames), max(frames), 'q' + side]); root['walkspans'] = json.dumps(ws)
-                print('WALKRIG %s %s f%d-%d gait %s P %d speed %.3f HW/f step %.2f HW bob %.2f HW, face %s%s (%d drawings), near leg %+d'
-                      % (S, ch, w0, w1, gait, P, D / max(1, n_) / HW, D / max(1, n_) * P / HW, BOBA[gait], side, '2', nf, near_sign))
+                print('WALKRIG %s %s f%d-%d gait %s P %d speed %.3f HW/f step %.2f HW bob %.2f HW p-p, face %s%s (%d drawings), near leg %+d'
+                      % (S, ch, w0, w1, gait, P, D / max(1, n_) / HW, D / max(1, n_) * P / HW, A / HW, side, '2', nf, near_sign))
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('WALKRIG_OK', OUT)

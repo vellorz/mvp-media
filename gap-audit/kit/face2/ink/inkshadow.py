@@ -13,6 +13,10 @@ def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, base=None, index=(7, 10)
     BASE = float(os.environ['INKSH_BASE']) * pc if 'INKSH_BASE' in os.environ else (base * pc if base is not None else px * 0.7)   # default .7 x PX ~ .02 HW (Dec 14: px already carries pc; was scaled twice)
     er = max(1, int(round(er * pc))); PROT = max(1, int(round(float(os.environ.get('INKSH_PROTECT', 3)) * pc)))   # Codex T093: erode/protect scale with resolution too
     SOFT = soft * pc; FL = -1 if os.environ.get('INKSH_FLIP') == '1' else 1   # FLIP: if the thick edge lands on the KEY side, set INKSH_FLIP=1
+    if keys is None and os.environ.get('INKSH_AUTO', '1') == '1' and sc.get('shots') is not None:   # Dec 15 AU.27: side per shot from the key lamp
+        import sys as _s; _s.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lightside, json as _j
+        _sd = lightside.sides(sc); _sh = lightside._shots(sc); keys = {_sh[k][0]: float(v) for k, v in _sd.items()} or None
+        if keys: print('INKSHADOW_AUTO', ','.join('%s:%+d' % kv for kv in sorted(_sd.items())))
     sign *= FL; keys = {f: v * FL for f, v in keys.items()} if keys else None
     sc.use_nodes = True; nt = sc.node_tree; N = nt.nodes; L = nt.links
     rl = next((n for n in N if n.bl_idname == 'CompositorNodeRLayers'), None) or N.new('CompositorNodeRLayers')

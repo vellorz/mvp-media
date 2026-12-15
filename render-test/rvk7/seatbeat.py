@@ -79,6 +79,8 @@ def run():
         for k, ch in enumerate(sitters):
             RN = random.Random(zlib.crc32((ch + ':seat').encode()))
             busy = set()
+            objs = [o for o in O if o.name.startswith(ch + '_') and not o.name.endswith('_SHW')]
+            seated = set().union(*[shown(o, a, b) for o in objs if re.search(r'(_bodysit|blegsS|_sit)', o.name)])   # only frames where a sit card is SHOWN (S12 family stands until ~f839)
             for q in acts:
                 if q[0] == ch and '-' in q[2]:
                     a0, a1 = (int(v) for v in q[2].split('-')[:2]); busy |= set(range(a0 - 4, a1 + 5))
@@ -86,7 +88,7 @@ def run():
             for sco, f in anchors:
                 f2 = f + k * RN.randint(2, 5)                    # stagger sitters
                 if any(abs(f2 - g) < MINGAP for g in mine) or any(abs(f2 - g) < 8 for g in taken): continue
-                if any(x in busy for x in range(f2 - 2, f2 + 14)): continue
+                if any(x in busy for x in range(f2 - 2, f2 + 14)) or not all(x in seated for x in range(f2 - 2, f2 + 16)): continue
                 mine.append(f2)
             if not mine: continue
             ln = O.get(ch + '_lean') or make_lean(ch)

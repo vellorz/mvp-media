@@ -196,10 +196,16 @@ def headroll():
             lfc = ln.animation_data.action.fcurves.find('rotation_euler', index=1) if ln and ln.animation_data and ln.animation_data.action else None
             lean = (lambda f: lfc.evaluate(f)) if lfc else (lambda f: 0.0)
             rd = reads.get(inst, set())
+            snap = []   # motion snaphold (7vfm7p 1f430191): body poses snap on these frames; Rick lands head + body on the same frame 57-87 %
+            if sc.get('snaphold'):
+                try: SH_ = json.loads(sc['snaphold']) if isinstance(sc['snaphold'], str) else dict(sc['snaphold'])
+                except Exception: SH_ = {}
+                snap = sorted(int(x) for x in SH_.get(inst, []) if a <= int(x) <= b)
+            lag = 0 if snap else LAG
             h = zlib.crc32((inst + 'roll').encode()); sgn = 1 if h & 1 else -1
             seg = []   # (f0, f1, extra) per beat inside still segments
             for s0, s1 in still_segments(O[inst], a, b):
-                bs = [s0] + [x for x in bnd if s0 + 12 <= x <= s1 - 12]
+                bs = [s0] + [x for x in (snap or bnd) if s0 + 12 <= x <= s1 - 12]
                 for i, f0 in enumerate(bs):
                     f1 = (bs[i + 1] - 1) if i + 1 < len(bs) else s1
                     mid = (f0 + f1) // 2; L = lean(min(f1, f0 + 8))
@@ -216,11 +222,11 @@ def headroll():
             for k_, (f0, f1, ex, s0, s1) in enumerate(seg):
                 st = seg[k_ - 1][2] if (k_ and seg[k_ - 1][3] == s0) else 0.0
                 for x in range(f0, f1 + 1):
-                    tv[x] = st + (ex - st) * sm(min(1.0, max(0.0, (x - f0 - LAG) / EASE)))
+                    tv[x] = st + (ex - st) * sm(min(1.0, max(0.0, (x - f0 - lag) / EASE)))
                 if f1 == s1:
                     for x in range(s1 + 1, s1 + EASE + 1): tv.setdefault(x, ex * (1 - sm((x - s1) / EASE)))
             off = lambda x: tv.get(int(round(x)), 0.0)
-            marks = sorted({x for f0, f1, ex, s0, s1 in seg for x in (f0 + LAG, f0 + LAG + EASE, f1, s1 + EASE) if a <= x <= b + EASE})
+            marks = sorted({x for f0, f1, ex, s0, s1 in seg for x in (f0 + lag, f0 + lag + EASE, f1, s1 + EASE) if a <= x <= b + EASE})
             for ob in [O[inst + '_hp']] + ([O[inst + '_hp_SHW']] if O.get(inst + '_hp_SHW') else []):
                 act, fc = _fc(ob, 'rotation_euler', 1)
                 if (act.name, S) in seen or act.get('headroll_' + S): continue

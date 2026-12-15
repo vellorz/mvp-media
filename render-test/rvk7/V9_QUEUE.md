@@ -33,3 +33,6 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 - clipgate T097 (Codex, bridge outbox T097_R1): render-test/rvk7/clipgate_t097.py = clipgate + CROSS (stationary prop vs moving mechanism triangle crossing), support-penetration CLIP for resting props, SHADOWCARD every frame. Cloud nf.blend S12: 20 records vs 53 (same faults, shadow runs merged, +1 CLIP), 60 s. v10: run as GATE=warn beside clipgate, then promote.
 - faces inkhead ygfz4h 00118cd8 (uniform head ring .030 HW, INKH_KEYS per shot) replaces inkshadow at the nofs slot in v10.
 - motion armclear 7vfm7p 9fddc55 (after elbowpass, before handsmooth; ~10 min/blend; FIX=0 probe).
+- faces skinpass SK_AUTO ygfz4h d30ed9d9 (lamp/world tint per side; drop S12 TINTS when on); A/B S06/S11/S12 SK_AUTO 0/1 on PC.
+- face-state variety pass (T113 s6): cap half-lidded keys (deadpan/annoyed/neutral/smug) <=1 in 3 states per char per shot; >=1 round-eye or teeth state per reaction beat (keys mapped by faces thread 01:38Z).
+- Codex T113 ranked gaps routed: sets s1 harbour light + s3 foreground; motion s2 poses + s7 props; faces s4/s6/s8; camera s5.

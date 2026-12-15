@@ -1,0 +1,36 @@
+{
+ "rick_class": "pot",
+ "materials": {
+  "pot_enamel_01": {
+   "cls": "painted metal",
+   "Lgain": 2.503,
+   "Cgain": 0.614,
+   "Dgain": 1.5,
+   "smooth": 0.6,
+   "tgt": [
+    33.9,
+    7.2
+   ],
+   "meas_r0": {
+    "L": 22.75,
+    "C": 10.77,
+    "hf": 1.5,
+    "Lsd": 7.39
+   },
+   "meas_r1": {
+    "L": 27.84,
+    "C": 9.22,
+    "hf": 1.21,
+    "Lsd": 8.2
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

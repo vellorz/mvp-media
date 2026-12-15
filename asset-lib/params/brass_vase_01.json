@@ -1,0 +1,48 @@
+{
+ "rick_class": "vase",
+ "materials": {
+  "brass_vase_001": {
+   "cls": "bare metal",
+   "Lgain": 0.936,
+   "Cgain": 0.4,
+   "Dgain": 0.3,
+   "smooth": 0,
+   "tgt": [
+    47.1,
+    9.8
+   ],
+   "meas_r0": {
+    "L": 45.88,
+    "C": 14.87,
+    "hf": 4.66,
+    "Lsd": 13.19
+   },
+   "meas_r1": {
+    "L": 50.2,
+    "C": 20.4,
+    "hf": 3.2,
+    "Lsd": 16.49
+   },
+   "meas_r2": {
+    "L": 47.06,
+    "C": 20.62,
+    "hf": 3.17,
+    "Lsd": 16.65
+   },
+   "meas_r3": {
+    "L": 47.06,
+    "C": 20.62,
+    "hf": 3.13,
+    "Lsd": 16.65
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "bare metal"
+ }
+}

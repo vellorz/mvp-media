@@ -74,3 +74,15 @@ S.pop('wooden_barrels_01',None)   # scattered set, unmeasurable
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
 S.update({'horse_statue_01':('statue','stone',{'horse_statue_01_base':'stone'}),'cement_bag':('sack','paper',{})})
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+# batch 3 (Dec 15 ~02Z): living room / print shop interior props, classes checked on raw renders first
+S.update({'ClassicNightstand_01':('cabinet',P,{}),'GreenChair_01':('armchair','leather',{}),'Ottoman_01':('stool','leather',{}),
+'coffee_table_round_01':('table',PM,{}),'painted_wooden_nightstand':('cabinet',P,{}),'vintage_wooden_drawer_01':('cabinet',W,{}),
+'painted_wooden_stool':('stool',P,{}),'fancy_picture_frame_01':('wall frame',BM,{'fancy_picture_frame_01_canvas':'trim'}),
+'standing_picture_frame_01':('wall frame',P,{'standing_picture_frame_01_glass':G,'standing_picture_frame_01_artwork':'trim'}),
+'ornate_mirror_01':('wall frame',BM,{}),'ceramic_vase_01':('vase','plastic',{}),'ceramic_vase_03':('vase','plastic',{}),
+'antique_ceramic_vase_01':('vase','plastic',{}),'brass_vase_01':('vase',BM,{}),'throw_pillows_01':('cushion','fabric',{}),
+'alarm_clock_01':('clock',PM,{'alarm_clock_01_Glass':G}),'desk_lamp_arm_01':('lamp',PM,{'desk_lamp_arm_01_light':G}),
+'pot_enamel_01':('pot',PM,{}),'wooden_cutting_board':('dishes',W,{}),'clipboard':('paper prop',W,{}),'vintage_stapler':('office prop',PM,{}),
+'food_apple_01':('food','plastic',{}),'carved_wooden_plate':('dishes',W,{}),'wooden_bowl_02':('dishes',W,{}),
+'chess_set':('game',P,{'chess_set_pieces_white':'plastic','chess_set_pieces_black':'plastic'}),'spinning_wheel_01':('tool',W,{})})
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)

@@ -1,0 +1,118 @@
+{
+ "rick_class": "game",
+ "materials": {
+  "chess_set_board": {
+   "cls": "painted wood",
+   "Lgain": 3.308,
+   "Cgain": 2.019,
+   "Dgain": 0.3,
+   "smooth": 0.8,
+   "tgt": [
+    46.1,
+    4.0
+   ],
+   "meas_r0": {
+    "L": 36.08,
+    "C": 4.0,
+    "hf": 12.47,
+    "Lsd": 25.58
+   },
+   "meas_r1": {
+    "L": 30.59,
+    "C": 3.0,
+    "hf": 10.07,
+    "Lsd": 25.69
+   },
+   "meas_r2": {
+    "L": 34.12,
+    "C": 2.24,
+    "hf": 10.57,
+    "Lsd": 25.17
+   },
+   "meas_r3": {
+    "L": 37.25,
+    "C": 1.41,
+    "hf": 11.06,
+    "Lsd": 24.63
+   }
+  },
+  "chess_set_pieces_black": {
+   "cls": "plastic",
+   "Lgain": 5.689,
+   "Cgain": 1.0,
+   "Dgain": 0.3,
+   "smooth": 0.8,
+   "tgt": [
+    44.8,
+    2.0
+   ],
+   "meas_r0": {
+    "L": 19.61,
+    "C": 2.0,
+    "hf": 11.46,
+    "Lsd": 12.26
+   },
+   "meas_r1": {
+    "L": 27.06,
+    "C": 1.41,
+    "hf": 10.9,
+    "Lsd": 12.53
+   },
+   "meas_r2": {
+    "L": 33.33,
+    "C": 1.0,
+    "hf": 10.51,
+    "Lsd": 11.69
+   },
+   "meas_r3": {
+    "L": 38.04,
+    "C": 1.0,
+    "hf": 10.29,
+    "Lsd": 11.16
+   }
+  },
+  "chess_set_pieces_white": {
+   "cls": "plastic",
+   "Lgain": 0.846,
+   "Cgain": 1.0,
+   "Dgain": 0.3,
+   "smooth": 0.8,
+   "tgt": [
+    93.7,
+    1.4
+   ],
+   "meas_r0": {
+    "L": 93.73,
+    "C": 1.41,
+    "hf": 18.18,
+    "Lsd": 12.07
+   },
+   "meas_r1": {
+    "L": 99.22,
+    "C": 1.0,
+    "hf": 13.58,
+    "Lsd": 9.07
+   },
+   "meas_r2": {
+    "L": 98.43,
+    "C": 1.0,
+    "hf": 14.04,
+    "Lsd": 9.75
+   },
+   "meas_r3": {
+    "L": 96.47,
+    "C": 1.41,
+    "hf": 14.49,
+    "Lsd": 10.37
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

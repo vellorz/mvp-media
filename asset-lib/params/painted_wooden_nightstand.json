@@ -1,0 +1,36 @@
+{
+ "rick_class": "cabinet",
+ "materials": {
+  "painted_wooden_nightstand": {
+   "cls": "painted wood",
+   "Lgain": 1.479,
+   "Cgain": 1.091,
+   "Dgain": 1.0,
+   "smooth": 0.8,
+   "tgt": [
+    46.1,
+    5.0
+   ],
+   "meas_r0": {
+    "L": 36.08,
+    "C": 5.0,
+    "hf": 1.89,
+    "Lsd": 11.46
+   },
+   "meas_r1": {
+    "L": 40.39,
+    "C": 4.12,
+    "hf": 1.25,
+    "Lsd": 11.68
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

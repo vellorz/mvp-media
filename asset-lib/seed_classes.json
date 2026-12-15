@@ -739,5 +739,147 @@
 "ob_rope": "trim"
 },
 "own-built"
+],
+"ClassicNightstand_01": [
+"cabinet",
+"painted wood",
+{}
+],
+"GreenChair_01": [
+"armchair",
+"leather",
+{}
+],
+"Ottoman_01": [
+"stool",
+"leather",
+{}
+],
+"coffee_table_round_01": [
+"table",
+"painted metal",
+{}
+],
+"painted_wooden_nightstand": [
+"cabinet",
+"painted wood",
+{}
+],
+"vintage_wooden_drawer_01": [
+"cabinet",
+"raw wood",
+{}
+],
+"painted_wooden_stool": [
+"stool",
+"painted wood",
+{}
+],
+"fancy_picture_frame_01": [
+"wall frame",
+"bare metal",
+{
+"fancy_picture_frame_01_canvas": "trim"
+}
+],
+"standing_picture_frame_01": [
+"wall frame",
+"painted wood",
+{
+"standing_picture_frame_01_glass": "glass",
+"standing_picture_frame_01_artwork": "trim"
+}
+],
+"ornate_mirror_01": [
+"wall frame",
+"bare metal",
+{}
+],
+"ceramic_vase_01": [
+"vase",
+"plastic",
+{}
+],
+"ceramic_vase_03": [
+"vase",
+"plastic",
+{}
+],
+"antique_ceramic_vase_01": [
+"vase",
+"plastic",
+{}
+],
+"brass_vase_01": [
+"vase",
+"bare metal",
+{}
+],
+"throw_pillows_01": [
+"cushion",
+"fabric",
+{}
+],
+"alarm_clock_01": [
+"clock",
+"painted metal",
+{
+"alarm_clock_01_Glass": "glass"
+}
+],
+"desk_lamp_arm_01": [
+"lamp",
+"painted metal",
+{
+"desk_lamp_arm_01_light": "glass"
+}
+],
+"pot_enamel_01": [
+"pot",
+"painted metal",
+{}
+],
+"wooden_cutting_board": [
+"dishes",
+"raw wood",
+{}
+],
+"clipboard": [
+"paper prop",
+"raw wood",
+{}
+],
+"vintage_stapler": [
+"office prop",
+"painted metal",
+{}
+],
+"food_apple_01": [
+"food",
+"plastic",
+{}
+],
+"carved_wooden_plate": [
+"dishes",
+"raw wood",
+{}
+],
+"wooden_bowl_02": [
+"dishes",
+"raw wood",
+{}
+],
+"chess_set": [
+"game",
+"painted wood",
+{
+"chess_set_pieces_white": "plastic",
+"chess_set_pieces_black": "plastic"
+}
+],
+"spinning_wheel_01": [
+"tool",
+"raw wood",
+{}
 ]
 }

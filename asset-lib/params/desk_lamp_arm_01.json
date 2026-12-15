@@ -1,0 +1,40 @@
+{
+ "rick_class": "lamp",
+ "materials": {
+  "desk_lamp_arm_01": {
+   "cls": "painted metal",
+   "Lgain": 0.964,
+   "Cgain": 0.612,
+   "Dgain": 0.543,
+   "smooth": 0.6,
+   "tgt": [
+    56.1,
+    39.8
+   ],
+   "paint": 1,
+   "meas_r0": {
+    "L": 54.9,
+    "C": 63.64,
+    "hf": 3.41,
+    "Lsd": 15.59
+   },
+   "meas_r1": {
+    "L": 58.43,
+    "C": 47.87,
+    "hf": 2.24,
+    "Lsd": 20.48
+   }
+  },
+  "desk_lamp_arm_01_light": {
+   "cls": "glass"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

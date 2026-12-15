@@ -1,0 +1,36 @@
+{
+ "rick_class": "armchair",
+ "materials": {
+  "GreenChair_01": {
+   "cls": "leather",
+   "Lgain": 1.297,
+   "Cgain": 1.0,
+   "Dgain": 0.485,
+   "smooth": 0.7,
+   "tgt": [
+    41.2,
+    4.2
+   ],
+   "meas_r0": {
+    "L": 35.29,
+    "C": 4.24,
+    "hf": 2.21,
+    "Lsd": 5.25
+   },
+   "meas_r1": {
+    "L": 37.25,
+    "C": 4.24,
+    "hf": 1.14,
+    "Lsd": 6.26
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "leather"
+ }
+}

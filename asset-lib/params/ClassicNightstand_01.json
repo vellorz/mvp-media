@@ -1,0 +1,48 @@
+{
+ "rick_class": "cabinet",
+ "materials": {
+  "ClassicNightstand_01": {
+   "cls": "painted wood",
+   "Lgain": 9.0,
+   "Cgain": 0.734,
+   "Dgain": 1.0,
+   "smooth": 0.8,
+   "tgt": [
+    34.5,
+    2.2
+   ],
+   "meas_r0": {
+    "L": 12.94,
+    "C": 2.24,
+    "hf": 1.87,
+    "Lsd": 9.89
+   },
+   "meas_r1": {
+    "L": 17.25,
+    "C": 2.24,
+    "hf": 1.24,
+    "Lsd": 11.02
+   },
+   "meas_r2": {
+    "L": 19.61,
+    "C": 3.16,
+    "hf": 1.34,
+    "Lsd": 13.77
+   },
+   "meas_r3": {
+    "L": 21.96,
+    "C": 3.16,
+    "hf": 1.48,
+    "Lsd": 16.95
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

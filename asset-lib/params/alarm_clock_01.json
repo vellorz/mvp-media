@@ -1,0 +1,51 @@
+{
+ "rick_class": "clock",
+ "materials": {
+  "alarm_clock_01": {
+   "cls": "painted metal",
+   "Lgain": 1.026,
+   "Cgain": 1.051,
+   "Dgain": 0.467,
+   "smooth": 0.6,
+   "tgt": [
+    53.7,
+    9.0
+   ],
+   "meas_r0": {
+    "L": 51.37,
+    "C": 9.0,
+    "hf": 5.03,
+    "Lsd": 13.65
+   },
+   "meas_r1": {
+    "L": 54.9,
+    "C": 8.06,
+    "hf": 4.54,
+    "Lsd": 14.11
+   }
+  },
+  "alarm_clock_01_Glass": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 12.16,
+    "C": 1.41,
+    "hf": 0.36,
+    "Lsd": 5.42
+   },
+   "meas_r1": {
+    "L": 26.67,
+    "C": 0.0,
+    "hf": 0.33,
+    "Lsd": 5.84
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

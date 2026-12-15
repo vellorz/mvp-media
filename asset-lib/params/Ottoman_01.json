@@ -1,0 +1,36 @@
+{
+ "rick_class": "stool",
+ "materials": {
+  "Ottoman_01": {
+   "cls": "leather",
+   "Lgain": 1.868,
+   "Cgain": 1.0,
+   "Dgain": 0.433,
+   "smooth": 0.7,
+   "tgt": [
+    35.5,
+    3.2
+   ],
+   "meas_r0": {
+    "L": 23.92,
+    "C": 3.16,
+    "hf": 3.01,
+    "Lsd": 11.2
+   },
+   "meas_r1": {
+    "L": 27.06,
+    "C": 3.16,
+    "hf": 1.15,
+    "Lsd": 7.66
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "leather"
+ }
+}

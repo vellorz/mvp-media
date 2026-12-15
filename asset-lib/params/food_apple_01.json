@@ -1,0 +1,36 @@
+{
+ "rick_class": "food",
+ "materials": {
+  "food_apple_01": {
+   "cls": "plastic",
+   "Lgain": 1.5,
+   "Cgain": 0.953,
+   "Dgain": 1.259,
+   "smooth": 0.8,
+   "tgt": [
+    44.1,
+    39.4
+   ],
+   "meas_r0": {
+    "L": 32.94,
+    "C": 39.4,
+    "hf": 2.06,
+    "Lsd": 11.57
+   },
+   "meas_r1": {
+    "L": 39.61,
+    "C": 43.86,
+    "hf": 1.03,
+    "Lsd": 11.32
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "plastic"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "rick_class": "stool",
+ "materials": {
+  "painted_wooden_stool": {
+   "cls": "painted wood",
+   "Lgain": 0.985,
+   "Cgain": 0.939,
+   "Dgain": 1.0,
+   "smooth": 0.8,
+   "tgt": [
+    55.5,
+    6.1
+   ],
+   "meas_r0": {
+    "L": 54.9,
+    "C": 6.08,
+    "hf": 1.66,
+    "Lsd": 19.29
+   },
+   "meas_r1": {
+    "L": 56.86,
+    "C": 7.0,
+    "hf": 0.93,
+    "Lsd": 18.28
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "rick_class": "cushion",
+ "materials": {
+  "throw_pillows_01": {
+   "cls": "fabric",
+   "Lgain": 1.158,
+   "Cgain": 1.158,
+   "Dgain": 0.3,
+   "smooth": 0,
+   "tgt": [
+    48.2,
+    53.9
+   ],
+   "meas_r0": {
+    "L": 45.49,
+    "C": 48.08,
+    "hf": 11.77,
+    "Lsd": 18.74
+   },
+   "meas_r1": {
+    "L": 47.06,
+    "C": 49.66,
+    "hf": 10.02,
+    "Lsd": 19.08
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "fabric"
+ }
+}

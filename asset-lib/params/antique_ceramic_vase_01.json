@@ -1,0 +1,36 @@
+{
+ "rick_class": "vase",
+ "materials": {
+  "antique_ceramic_vase_01": {
+   "cls": "plastic",
+   "Lgain": 0.912,
+   "Cgain": 1.132,
+   "Dgain": 0.774,
+   "smooth": 0.8,
+   "tgt": [
+    68.9,
+    10.6
+   ],
+   "meas_r0": {
+    "L": 67.84,
+    "C": 10.63,
+    "hf": 6.02,
+    "Lsd": 16.0
+   },
+   "meas_r1": {
+    "L": 75.69,
+    "C": 8.06,
+    "hf": 1.36,
+    "Lsd": 13.04
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "plastic"
+ }
+}

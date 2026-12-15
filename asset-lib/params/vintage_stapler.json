@@ -1,0 +1,37 @@
+{
+ "rick_class": "office prop",
+ "materials": {
+  "vintage_stapler": {
+   "cls": "painted metal",
+   "Lgain": 1.407,
+   "Cgain": 1.667,
+   "Dgain": 0.3,
+   "smooth": 0.6,
+   "tgt": [
+    56.1,
+    39.8
+   ],
+   "paint": 1,
+   "meas_r0": {
+    "L": 45.88,
+    "C": 26.0,
+    "hf": 7.34,
+    "Lsd": 13.48
+   },
+   "meas_r1": {
+    "L": 56.86,
+    "C": 30.81,
+    "hf": 7.48,
+    "Lsd": 12.96
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

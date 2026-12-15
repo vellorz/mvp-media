@@ -1,0 +1,43 @@
+{
+ "rick_class": "table",
+ "materials": {
+  "coffee_table_round_01": {
+   "cls": "painted metal",
+   "Lgain": 0.427,
+   "Cgain": 3.2,
+   "Dgain": 1.264,
+   "smooth": 0.6,
+   "tgt": [
+    56.1,
+    39.8
+   ],
+   "paint": 1,
+   "meas_r0": {
+    "L": 75.69,
+    "C": 16.03,
+    "hf": 1.63,
+    "Lsd": 12.62
+   },
+   "meas_r1": {
+    "L": 62.75,
+    "C": 23.19,
+    "hf": 1.38,
+    "Lsd": 8.74
+   },
+   "meas_r2": {
+    "L": 58.04,
+    "C": 29.27,
+    "hf": 1.37,
+    "Lsd": 7.96
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted metal"
+ }
+}

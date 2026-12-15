@@ -1,0 +1,54 @@
+{
+ "rick_class": "wall frame",
+ "materials": {
+  "standing_picture_frame_01": {
+   "cls": "painted wood",
+   "Lgain": 9.0,
+   "Cgain": 1.0,
+   "Dgain": 1.0,
+   "smooth": 0.8,
+   "tgt": [
+    37.1,
+    1.0
+   ],
+   "meas_r0": {
+    "L": 18.04,
+    "C": 1.0,
+    "hf": 0.06,
+    "Lsd": 0.67
+   },
+   "meas_r1": {
+    "L": 20.39,
+    "C": 1.41,
+    "hf": 0.21,
+    "Lsd": 2.75
+   },
+   "meas_r2": {
+    "L": 20.39,
+    "C": 1.41,
+    "hf": 0.21,
+    "Lsd": 2.75
+   },
+   "meas_r3": {
+    "L": 20.39,
+    "C": 1.41,
+    "hf": 0.21,
+    "Lsd": 2.75
+   }
+  },
+  "standing_picture_frame_01_glass": {
+   "cls": "glass"
+  },
+  "standing_picture_frame_01_artwork": {
+   "cls": "trim"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "painted wood"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "rick_class": "wall frame",
+ "materials": {
+  "fancy_picture_frame_01": {
+   "cls": "bare metal",
+   "Lgain": 0.558,
+   "Cgain": 1.011,
+   "Dgain": 0.3,
+   "smooth": 0,
+   "tgt": [
+    47.1,
+    28.9
+   ],
+   "meas_r0": {
+    "L": 61.18,
+    "C": 28.86,
+    "hf": 15.42,
+    "Lsd": 9.69
+   },
+   "meas_r1": {
+    "L": 49.8,
+    "C": 28.46,
+    "hf": 10.84,
+    "Lsd": 9.53
+   }
+  },
+  "fancy_picture_frame_01_canvas": {
+   "cls": "trim",
+   "meas_r0": {
+    "L": 57.65,
+    "C": 9.43,
+    "hf": 2.07,
+    "Lsd": 19.28
+   },
+   "meas_r1": {
+    "L": 70.2,
+    "C": 10.2,
+    "hf": 2.31,
+    "Lsd": 13.15
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "bare metal"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "rick_class": "vase",
+ "materials": {
+  "ceramic_vase_03": {
+   "cls": "plastic",
+   "Lgain": 1.011,
+   "Cgain": 1.001,
+   "Dgain": 1.434,
+   "smooth": 0.8,
+   "tgt": [
+    92.2,
+    3.6
+   ],
+   "meas_r0": {
+    "L": 92.16,
+    "C": 3.61,
+    "hf": 2.05,
+    "Lsd": 1.7
+   },
+   "meas_r1": {
+    "L": 91.37,
+    "C": 3.61,
+    "hf": 0.72,
+    "Lsd": 1.1
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "plastic"
+ }
+}

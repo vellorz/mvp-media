@@ -1,0 +1,49 @@
+{
+ "rick_class": "tool",
+ "materials": {
+  "spinning_wheel_01": {
+   "cls": "raw wood",
+   "Lgain": 9.0,
+   "Cgain": 3.2,
+   "Dgain": 0.598,
+   "hue": 2.26,
+   "smooth": 0.6,
+   "tgt": [
+    56.5,
+    34.2
+   ],
+   "meas_r0": {
+    "L": 18.43,
+    "C": 3.16,
+    "hf": 3.53,
+    "Lsd": 8.98
+   },
+   "meas_r1": {
+    "L": 30.98,
+    "C": 7.0,
+    "hf": 7.88,
+    "Lsd": 18.31
+   },
+   "meas_r2": {
+    "L": 35.29,
+    "C": 8.06,
+    "hf": 9.17,
+    "Lsd": 20.44
+   },
+   "meas_r3": {
+    "L": 35.29,
+    "C": 8.06,
+    "hf": 8.8,
+    "Lsd": 20.25
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "raw wood"
+ }
+}

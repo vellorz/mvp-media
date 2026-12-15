@@ -1,0 +1,36 @@
+{
+ "rick_class": "wall frame",
+ "materials": {
+  "ornate_mirror_01": {
+   "cls": "bare metal",
+   "Lgain": 1.03,
+   "Cgain": 1.001,
+   "Dgain": 1.286,
+   "smooth": 0,
+   "tgt": [
+    80.8,
+    2.2
+   ],
+   "meas_r0": {
+    "L": 80.78,
+    "C": 2.24,
+    "hf": 1.55,
+    "Lsd": 9.78
+   },
+   "meas_r1": {
+    "L": 78.82,
+    "C": 2.24,
+    "hf": 1.31,
+    "Lsd": 5.9
+   }
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "bare metal"
+ }
+}

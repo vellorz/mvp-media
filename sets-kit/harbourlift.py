@@ -196,5 +196,18 @@ for _spec in [x for x in E("HLRECOL", "D_h1_wall:.70,.20,.14:.75").split(";") if
         _mt.node_tree.links.new(_mx.outputs["Color"], _in)
     _mx.inputs["Fac"].default_value = _fac; _mx.inputs["Color2"].default_value = (*_col, 1)
     print("HARBOURLIFT recol", _mt.name, _col, _fac)
+# S235 HLVAL="mat:value;..." lift/lower a set material's albedo value (HueSat Value), e.g. the near-black pilot coffee table.
+for _spec in [x for x in E("HLVAL", "").split(";") if x]:
+    _mn, _v = _spec.split(":"); _mt = bpy.data.materials.get(_mn)
+    if not _mt or not _mt.use_nodes: continue
+    _bs = next((n for n in _mt.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if _bs is None: continue
+    _hv = _mt.node_tree.nodes.get("rkHL_val")
+    if _hv is None:
+        _in = _bs.inputs["Base Color"]; _hv = _mt.node_tree.nodes.new("ShaderNodeHueSaturation"); _hv.name = "rkHL_val"
+        if _in.links: _mt.node_tree.links.new(_in.links[0].from_socket, _hv.inputs["Color"])
+        else: _hv.inputs["Color"].default_value = _in.default_value
+        _mt.node_tree.links.new(_hv.outputs["Color"], _in)
+    _hv.inputs["Value"].default_value = float(_v); print("HARBOURLIFT val", _mn, _v)
 print("HARBOURLIFT_OK", len(want))
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))

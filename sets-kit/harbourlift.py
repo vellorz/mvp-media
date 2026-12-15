@@ -110,10 +110,12 @@ if mist > 0 and want:
     for vl in sc.view_layers: vl.use_pass_mist = True
     w = sc.world; w.mist_settings.start = float(E("HLM0", "12")); w.mist_settings.depth = float(E("HLMD", "88")); w.mist_settings.falloff = "QUADRATIC"
     sc.use_nodes = True; nt = sc.node_tree; N, L = nt.nodes, nt.links
-    for n in [n for n in N if n.name.startswith("rkHL")]: N.remove(n)
     rl = next((n for n in N if n.type == "R_LAYERS" and n.layer == bpy.context.view_layer.name), None) or next(n for n in N if n.type == "R_LAYERS")
     comp = next(n for n in N if n.type == "COMPOSITE")
-    src = comp.inputs["Image"].links[0].from_socket if comp.inputs["Image"].links else rl.outputs["Image"]
+    _old = N.get("rkHL_mix")   # S228 idempotency fix: a re-run must re-attach to what fed the OLD mix (the rickfinish grade), not the raw render
+    src = (_old.inputs[1].links[0].from_socket if _old and _old.inputs[1].links else
+           comp.inputs["Image"].links[0].from_socket if comp.inputs["Image"].links else rl.outputs["Image"])
+    for n in [n for n in N if n.name.startswith("rkHL")]: N.remove(n)
     mul = N.new("CompositorNodeMath"); mul.name = "rkHL_mistfac"; mul.operation = "MULTIPLY"; mul.use_clamp = True
     L.new(rl.outputs["Mist"], mul.inputs[0]); mul.inputs[1].default_value = 0.0
     mix = N.new("CompositorNodeMixRGB"); mix.name = "rkHL_mix"; mix.blend_type = "MIX"
@@ -131,5 +133,29 @@ if mist > 0 and want:
     if nt.animation_data and nt.animation_data.action:
         for fc in nt.animation_data.action.fcurves:
             for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
+# S228 set-only saturation (Reykjavik audit: harbour sat .24-.30 vs Rick .51-.63; cloud stills median .22 vs Rick .27-.42).
+# Applied in the MATERIALS of set objects with the harbour letter (W*) only, so character cards/skin are never recoloured (rule 355).
+# Materials shared with any non-W object are skipped. HLSETSAT=1.0 turns it off. Idempotent (rkHL_sat tag holds the value).
+_sat = float(E("HLSETSAT", "1.6"))   # S229: 1.45 and 2.0 both won 6/6 two-order reads vs off; 2.0 reads orange-cast on S07; _users = {}
+for _o in bpy.data.objects:
+    if _o.type != "MESH": continue
+    for _sl in _o.material_slots:
+        if _sl.material: _users.setdefault(_sl.material.name, set()).add(_o.name[:1] if not _is_char(_o) else "#")
+_nsat = 0
+for _mn, _ls in _users.items():
+    if _ls != {"W"}: continue
+    _mt = bpy.data.materials[_mn]
+    if not _mt.use_nodes: continue
+    _bs = next((n for n in _mt.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if _bs is None: continue
+    _hs = _mt.node_tree.nodes.get("rkHL_sat")
+    if _hs is None:
+        if _sat == 1.0: continue
+        _in = _bs.inputs["Base Color"]; _hs = _mt.node_tree.nodes.new("ShaderNodeHueSaturation"); _hs.name = "rkHL_sat"
+        if _in.links: _mt.node_tree.links.new(_in.links[0].from_socket, _hs.inputs["Color"])
+        else: _hs.inputs["Color"].default_value = _in.default_value
+        _mt.node_tree.links.new(_hs.outputs["Color"], _in)
+    _hs.inputs["Saturation"].default_value = _sat; _nsat += 1
+print("HARBOURLIFT setsat", _sat, "materials", _nsat)
 print("HARBOURLIFT_OK", len(want))
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))

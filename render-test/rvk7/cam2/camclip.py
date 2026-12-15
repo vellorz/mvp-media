@@ -37,6 +37,29 @@ def summary(S):
                 curve=np.abs(lz) / max(np.abs(lz).max(), 1e-9) + np.abs(px) / max(np.abs(px).max(), 1e-9), mag=mag)
 
 
+def endpoints(mp4):
+    """Direct first->last frame similarity fit (ORB + RANSAC), independent of per-frame flow integration.
+    Integrated flow under-reads generated clips (bodies morph, drift accumulates); FLF clips land on the end frame."""
+    import cv2
+    cap = cv2.VideoCapture(mp4); fr = []
+    while True:
+        ok, f = cap.read()
+        if not ok: break
+        fr.append(f)
+    if len(fr) < 2: return None
+    g = [cv2.cvtColor(cv2.resize(x, (W * 2, H * 2)), cv2.COLOR_BGR2GRAY) for x in (fr[0], fr[-1])]
+    orb = cv2.ORB_create(4000); k0, d0 = orb.detectAndCompute(g[0], None); k1, d1 = orb.detectAndCompute(g[1], None)
+    if d0 is None or d1 is None: return None
+    m = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True).match(d0, d1)
+    if len(m) < 12: return None
+    p0 = np.float32([k0[x.queryIdx].pt for x in m]); p1 = np.float32([k1[x.trainIdx].pt for x in m])
+    M, inl = cv2.estimateAffinePartial2D(p0, p1, method=cv2.RANSAC, ransacReprojThreshold=4)
+    if M is None: return None
+    sc = float(np.hypot(M[0, 0], M[1, 0])); c = np.array([W, H], float)   # centre in the 2x image
+    t = M[:, :2] @ c + M[:, 2] - c
+    return dict(zoom=round(sc, 3), pan=round(float(t[0] / (2 * W)), 3), tilt=round(float(t[1] / (2 * H)), 3), inliers=int(inl.sum()))
+
+
 def resample(x, n):
     return np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(x)), x)
 
@@ -68,7 +91,23 @@ def main():
     res = {}
     for key in ('B', 'A'):
         res[key] = compare(summary(series(gn, key)), summary(series(rn, key)))
+    if a[0] != '--npz':
+        eg, er = endpoints(a[0]), endpoints(a[1]); res['E'] = dict(gen=eg, ref=er)
+        if eg and er and eg['inliers'] >= 10 and er['inliers'] >= 10:
+            ef = []
+            if abs(np.log(eg['zoom'] / er['zoom'])) > np.log(1.25): ef.append('endpoint zoom %.2fx vs %.2fx' % (eg['zoom'], er['zoom']))
+            for k in ('pan', 'tilt'):
+                if abs(eg[k] - er[k]) > 0.08: ef.append('endpoint %s %.2f vs %.2f' % (k, eg[k], er[k]))
+            res['E']['fails'] = ef; res['E']['verdict'] = 'PASS' if not ef else 'FAIL'
+            print('CAMCLIP_E', res['E']['verdict'], json.dumps(ef), eg, er)
+    # verdict: B primary; if B fails ONLY on magnitude (zoom/pan/tilt) but the endpoint fit and A both pass, the
+    # magnitude miss is a flow-integration under-read -> PASS* (timing/extra-motion failures still fail)
     res['verdict'] = res['B']['verdict']
+    if res['verdict'] == 'FAIL' and res.get('E', {}).get('verdict') == 'PASS' and res['A']['verdict'] == 'PASS' \
+            and all(f.split()[0] in ('zoom', 'pan', 'tilt') for f in res['B']['fails']):
+        res['verdict'] = 'PASS*'
+        res['note'] = 'B magnitude under-read; endpoint fit + A agree with the asked move'
+    print('CAMCLIP_VERDICT', res['verdict'])
     print('CAMCLIP', res['verdict'], json.dumps(res['B']['fails']), '| B', {k: v for k, v in res['B'].items() if k not in ('fails', 'verdict')})
     print('CAMCLIP_A', res['A']['verdict'], json.dumps(res['A']['fails']))
     if out: json.dump(res, open(out, 'w'), indent=1)

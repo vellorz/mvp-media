@@ -15,6 +15,16 @@ if src.endswith('.blend'):
 else:
     bpy.ops.import_scene.gltf(filepath=src)
 objs=[o for o in sc.objects if o.type=='MESH']
+if kv.get('NOSPEC')=='1' or 'ROUGH' in kv:   # gloss probes: NOSPEC=1 kills specular (diffuse-only baseline); ROUGH=x floors roughness
+    for m in bpy.data.materials:
+        if not m.use_nodes: continue
+        for nd in m.node_tree.nodes:
+            if nd.type!='BSDF_PRINCIPLED': continue
+            if kv.get('NOSPEC')=='1': nd.inputs['Specular IOR Level'].default_value=0; nd.inputs['Coat Weight'].default_value=0; nd.inputs['Metallic'].default_value=0
+            if 'ROUGH' in kv:
+                ri=nd.inputs['Roughness']
+                for l in list(ri.links): m.node_tree.links.remove(l)
+                ri.default_value=float(kv['ROUGH'])
 for i,m in enumerate(bpy.data.materials): m.pass_index=i+1
 mn=mathutils.Vector((1e9,)*3); mx=-mn
 for o in objs:

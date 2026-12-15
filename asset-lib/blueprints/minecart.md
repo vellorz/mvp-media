@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| ob_iron | iron | 30/3/1.0 | - | 22.7/3.2/0.7/-71.6 |
+| ob_iron | iron | 26/3/1.0 | - | 22.7/3.2/0.7/-71.6 |
 | ob_red | red paint | 55/75/3.0 | - | 51.4/73.0/0.4/35.0 |
 | ob_wood_dark | trim | - | - | 42.7/20.6/2.1/59.5 |
 

@@ -13,7 +13,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| ob_rail | iron | 30/3/1.0 | - | 29.4/3.6/7.6/71.6 |
+| ob_rail | iron | 30/4/1.0 | - | 29.4/3.6/7.6/71.6 |
 | ob_tie | raw wood | 56/34/6.5 | - | 60.0/35.1/8.5/70.0 |
 
 ## Notes

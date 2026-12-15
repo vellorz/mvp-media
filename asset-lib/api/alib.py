@@ -119,8 +119,9 @@ def place(aid, loc=(0, 0, 0), rot=0.0, height=None, scale=1.0, name=None, collec
         e.select_set(True); bpy.context.view_layer.objects.active = e
         bpy.ops.object.duplicates_make_real(use_base_parent=True, use_hierarchy=True)
     return e
-def place_class(rick_class, seed=0, vary_tone=True, **kw):
-    """Random library asset of a Rick class; vary_tone also picks rick / rick_dark / rick_light (Rick's own spread)."""
+def place_class(rick_class, seed=0, vary_tone=False, **kw):
+    """Random library asset of a Rick class (default in-set variant rick_deep). vary_tone=True also picks the STUDIO tone variants
+    rick / rick_dark / rick_light; off by default since Dec 15 (studio lift read washed out in the harbour blind, 0/3)."""
     ids = sorted(list_ids(rick_class, status='ok')) or sorted(list_ids(rick_class))
     if not ids: raise KeyError(f'no library asset for Rick class {rick_class!r}')
     r = random.Random(seed); aid = r.choice(ids)

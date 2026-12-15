@@ -178,7 +178,65 @@ def hay_bale():   # rectangular hay bale, golden straw, two twine bands
     P.append(box('bale',(.9,.45,.4),(0,0,.2),H,bev=.05))
     for x in (-.22,.22): P.append(box('twine',(.02,.46,.41),(x,0,.2),Tw,bev=.004))
     return P
-B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale}
+def type_case():   # INFERRED print-shop hero: compositor's type cabinet, golden wood, slanted top case, 10 shallow drawers with brass pulls
+    W=mat('wood',COL['wood'],.65,.22); Wd=mat('wood_dark',COL['wood_dark'],.7,.15); G=mat('gold',COL['gold'],.4,metal=.6); P=[]
+    P.append(box('carcass',(1.1,.6,1.0),(0,0,.5),W))
+    for i in range(10):
+        z=.1+i*.088; P.append(box('drawer',(1.0,.02,.072),(0,-.305,z),Wd if i%2 else W,bev=.004))
+        P.append(box('pull',(.12,.025,.02),(0,-.32,z),G,bev=.004))
+    ang=math.radians(18); P.append(box('topcase',(1.1,.62,.05),(0,0,1.07),W,rot=(ang,0,0)))
+    for x in (-.36,-.12,.12,.36):   # open type case compartments on the slanted top
+        P.append(box('div',(.015,.56,.03),(x,0,1.105),Wd,bev=.003,rot=(ang,0,0)))
+    return P
+def paper_reams():   # INFERRED print-shop prop: stack of cream paper reams tied with string, one printed sheet on top
+    Pp=mat('ream',(.50,.36,.15),.85); Tw=mat('rope',(.35,.27,.15),.9); Ink=mat('ink',(.02,.02,.025),.6); P=[]
+    z=0
+    for i,(dx,r) in enumerate(((0,0),(.02,4),(-.015,-3),(.01,7))):
+        P.append(box('ream',(.45,.32,.11),(dx,0,z+.055),Pp,bev=.006,rot=(0,0,math.radians(r)))); z+=.11
+    P.append(box('string',(.012,.33,.45),(0,0,.22),Tw,bev=.002))
+    P.append(box('sheet',(.38,.27,.004),(0,0,z+.002),Pp,bev=.001))
+    for k in range(5): P.append(box('line',(.30 if k else .32,.012 if k else .03,.002),(0,.09-k*.045,z+.005),Ink,bev=0))
+    return P
+def ink_tins():   # INFERRED print-shop prop: three printer's ink tins (red/blue/black lids) on a small board
+    W=mat('wood',COL['wood'],.65,.22); T=mat('tin',(.5,.5,.48),.35,metal=.8); P=[]
+    P.append(box('board',(.5,.22,.025),(0,0,.0125),W,bev=.005))
+    for x,col,nm in ((-.15,(.6,.035,.016),'red'),(0,(.0,.075,.42),'blue'),(.15,(.02,.02,.025),'black')):
+        L=mat('lid_'+nm,col,.45); P.append(cyl('tin',.06,.09,(x,0,.07),T,verts=24)); P.append(cyl('lid',.063,.02,(x,0,.125),L,verts=24))
+        P.append(cyl('label',.0605,.04,(x,0,.065),L,verts=24))
+    return P
+def post_box():   # INFERRED street/postman hero: red pillar post box, black base, gold slot plate (pilot S11 postman)
+    R=mat('red',COL['red'],.45); K=mat('base_black',(.03,.03,.035),.5); G=mat('gold',COL['gold'],.4,metal=.6); P=[]
+    P.append(cyl('base',.27,.12,(0,0,.06),K,verts=32)); P.append(cyl('body',.24,1.1,(0,0,.67),R,verts=32))
+    P.append(cyl('band',.255,.06,(0,0,1.1),R,verts=32))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.255,location=(0,0,1.22),segments=32,ring_count=12); c=bpy.context.active_object
+    c.scale=(1,1,.55); c.data.materials.append(R); bpy.ops.object.shade_smooth(); P.append(c)
+    P.append(box('slot',(.22,.02,.05),(0,-.24,1.0),K,bev=.004)); P.append(box('plate',(.16,.02,.12),(0,-.24,.75),G,bev=.006))
+    return P
+def newspaper_stand():   # INFERRED street hero: slatted wooden news rack with folded paper bundles and a cream header board
+    W=mat('wood',COL['wood'],.65,.22); Pp=mat('paper',(.72,.66,.52),.85); Ink=mat('ink',(.02,.02,.025),.6); Cr=mat('signpaint',(.40,.31,.13),.7); P=[]
+    for x in (-.45,.45):
+        for y in (-.2,.2): P.append(box('leg',(.05,.05,1.2),(x,y,.6),W))
+    for i,z in enumerate((.35,.65,.95)):
+        ang=math.radians(25); P.append(box('shelf',(.95,.3,.03),(0,-.02*i,z),W,rot=(ang,0,0)))
+        for x in (-.28,0,.28): P.append(box('paper',(.25,.22,.035),(x,-.03-.02*i,z+.035),Pp,bev=.004,rot=(ang,0,0)))
+        for x in (-.28,0,.28): P.append(box('head',(.2,.03,.002),(x,-.12-.02*i,z+.08),Ink,bev=0,rot=(ang,0,0)))
+    P.append(box('header',(1.0,.03,.22),(0,.21,1.33),Cr,bev=.008))
+    return P
+def bicycle_rack_bike():   # INFERRED street prop: simple upright city bicycle (Rick-like chunky tubes), crimson frame, black tyres
+    F=mat('frame_crimson',(.55,.13,.10),.45); K=mat('base_black',(.03,.03,.035),.5); I=mat('iron',COL['iron'],.45,metal=.6); P=[]
+    for x in (-.52,.52):
+        bpy.ops.mesh.primitive_torus_add(major_radius=.33,minor_radius=.03,location=(x,0,.36),rotation=(math.radians(90),0,0),major_segments=40,minor_segments=10)
+        t=bpy.context.active_object; t.data.materials.append(K); P.append(t)
+        for i in range(8):
+            a=math.pi*i/8; s=cyl('spoke',.004,.62,(x,0,.36),I,rot=(0,a,0),verts=6,bev=0); P.append(s)
+    def tube(a,b,r=.022,m=F):
+        a=mathutils.Vector(a); b=mathutils.Vector(b); c=(a+b)/2; d=b-a
+        o=cyl('tube',r,d.length,c,m,verts=12,bev=0); o.rotation_mode='QUATERNION'; o.rotation_quaternion=d.to_track_quat('Z','Y'); return o
+    S=(-.08,0,.82); H=(.38,0,.86); BB=(0,0,.36)
+    for a,b in ((S,BB),(S,H),(BB,(.36,0,.74)),(BB,(-.52,0,.36)),(S,(-.52,0,.36)),(H,(.52,0,.36)),(H,(.42,0,1.0))): P.append(tube(a,b))
+    P.append(tube((.42,-.25,1.0),(.42,.25,1.0),.018,K)); P.append(box('saddle',(.22,.1,.05),(-.1,0,.88),K,bev=.02))
+    return P
+B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale,'type_case':type_case,'paper_reams':paper_reams,'ink_tins':ink_tins,'post_box':post_box,'newspaper_stand':newspaper_stand,'city_bicycle':bicycle_rack_bike}
 for aid in (IDS or list(B)):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     objs=B[aid](); finish(aid,objs)

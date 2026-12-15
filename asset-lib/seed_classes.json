@@ -991,5 +991,63 @@
 "wheel-brake-disc": "bare metal",
 "wipers": "rubber"
 }
+],
+"type_case": [
+"cabinet",
+"raw wood",
+{
+"ob_wood_dark": "trim",
+"ob_gold": "trim"
+},
+"own-built"
+],
+"paper_reams": [
+"paper prop",
+"paper",
+{
+"ob_rope": "trim",
+"ob_ink": "trim",
+"ob_ream": "paper"
+},
+"own-built"
+],
+"ink_tins": [
+"jar",
+"bare metal",
+{
+"ob_wood": "raw wood",
+"ob_lid_red": "red paint",
+"ob_lid_blue": "trim",
+"ob_lid_black": "trim"
+},
+"own-built"
+],
+"post_box": [
+"street prop",
+"red paint",
+{
+"ob_base_black": "trim",
+"ob_gold": "trim"
+},
+"own-built"
+],
+"newspaper_stand": [
+"shelf",
+"raw wood",
+{
+"ob_paper": "paper",
+"ob_ink": "trim",
+"ob_signpaint": "paper"
+},
+"own-built"
+],
+"city_bicycle": [
+"street prop",
+"painted metal",
+{
+"ob_base_black": "trim",
+"ob_iron": "trim"
+},
+"own-built"
 ]
 }

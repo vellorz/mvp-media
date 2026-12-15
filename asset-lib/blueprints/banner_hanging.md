@@ -16,7 +16,7 @@
 | ob_banner | fabric | 48/54/2.0 | - | 40.8/61.4/0.5/-70.1 |
 | ob_cream | trim | - | - | 82.4/13.0/0.0/90.0 |
 | ob_gold | trim | - | - | 63.1/43.3/0.5/83.4 |
-| ob_iron | iron | 30/3/1.0 | - | 32.5/3.2/13.5/-90.0 |
+| ob_iron | iron | 32/3/1.0 | - | 32.5/3.2/13.5/-90.0 |
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

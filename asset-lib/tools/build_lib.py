@@ -57,11 +57,16 @@ for aid,sv in SEED.items():
         t=m['target']; r=m['rick']
         tg=(pr or {}).get('materials',{}).get(m['mat'],{}).get('tgt')
         if tg: t=dict(L=tg[0],C=tg[1],hf=t['hf'] if t else 0); m['target']=t
+        if own and t:   # own-built: effective target (calibrate.target: whites stay white, brass/coloured paint keep chroma)
+            et,_=CAL.target(m['cls'],dict(L=r['L'],C=r['C'],hf=r['hf'],hue=r['hue']))
+            if et: t=dict(L=et[0],C=et[1],hf=et[2]); m['target']=t
         if not t: return True
         return abs(r['L']-t['L'])<=8 and abs(r['C']-t['C'])<=max(8,.25*t['C'])
     import subprocess
     if not mats: status='pending'
-    elif own: status='ok' if all(close(m) for m in mats.values()) else 'near'
+    elif own:
+        miss=[f"{m['mat']}:L{m['rick']['L']:.0f}/{m['target']['L']:.0f},C{m['rick']['C']:.0f}/{m['target']['C']:.0f}" for m in mats.values() if not close(m)]
+        status='ok' if not miss else 'near'; ib=' '.join(miss)
     else:
         ib=subprocess.run([sys.executable,A+'/tools/inband.py',aid],capture_output=True,text=True).stdout.strip()
         status='ok' if ib=='ok' else 'near'

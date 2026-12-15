@@ -104,7 +104,9 @@ def run():
                         v = [None if V[p0][i] is None else V[p0][i] + (V[p1][i] - V[p0][i]) * w for i in range(3)]
                     for i, c in enumerate(cs):
                         if c is None or v[i] is None: continue
-                        kp = c.keyframe_points.insert(g, v[i], options={'REPLACE', 'FAST'}); kp.interpolation = 'LINEAR'; nkeys += 1
+                        kp = c.keyframe_points.insert(g, v[i], options={'REPLACE', 'FAST'})
+                        if kp is None: c.keyframe_points.add(1); kp = c.keyframe_points[-1]; kp.co = (g, v[i])
+                        kp.interpolation = 'LINEAR'; nkeys += 1
                 for c in cs:
                     if c: c.update()
             # stats: held frames of the hands after re-timing

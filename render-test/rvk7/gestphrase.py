@@ -124,7 +124,7 @@ def run():
         if S not in LEADS or ch not in O: continue
         objs = [o for o in O if o.name.startswith(ch + '_')]
         if any(re.search(r'(sit|blegsS)', o.name) and shown(o, a, b) for o in objs): print('GESTPHRASE', ch, 'seated: skip'); continue
-        walk = set().union(*[shown(o, a, b) for o in objs if 'blegswk' in o.name]) if any('blegswk' in o.name for o in objs) else set()
+        walk = set().union(*[shown(o, a, b) for o in objs if ('blegswk' in o.name or '_wleg' in o.name)]) if any(('blegswk' in o.name or '_wleg' in o.name) for o in objs) else set()
         busy = set(walk)
         for q in acts:
             if q[0] == ch and '-' in q[2]:

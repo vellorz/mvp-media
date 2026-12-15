@@ -42,7 +42,7 @@ if os.environ.get('WALKARMS', '1') != '0':
         for r in [o for o in O if re.match(S + r'_[^_]+$', o.name) and O.get(o.name + '_hp')]:
             ch = r.name; wk = set()
             for o in O:
-                if o.name.startswith(ch + '_') and 'blegswk' in o.name and not o.name.endswith('_SHW'): wk |= vis_frames(o, f1, f2)
+                if o.name.startswith(ch + '_') and ('blegswk' in o.name or '_wleg' in o.name) and not o.name.endswith('_SHW'): wk |= vis_frames(o, f1, f2)
             if not wk: continue
             for a, b in spans(wk):
                 a, b = max(f1, a - 3), min(f2, b + 3)

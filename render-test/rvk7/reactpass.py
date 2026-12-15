@@ -90,7 +90,7 @@ if os.environ.get('REACT', '1') != '0':
             nev += 1; sc.frame_set(w0)
             for ch in chars:
                 if ch in thrower or ch in done: continue
-                if any(o.name.startswith(ch + '_') and 'blegswk' in o.name and hfc(o) and hfc(o).evaluate(w0) < .5 for o in O): continue
+                if any(o.name.startswith(ch + '_') and ('blegswk' in o.name or '_wleg' in o.name) and hfc(o) and hfc(o).evaluate(w0) < .5 for o in O): continue
                 dr = [o for o in O if re.match(re.escape(ch) + r'_d_[^~]+$', o.name) and o.type == 'MESH' and not o.name.endswith('_SHW') and hfc(o)]
                 shown = [o for o in dr if hfc(o).evaluate(w0) < .5]
                 if not shown or any(re.search(r'@[LR]\d$', o.name) or '@L' in (tex(o)[1].image.name if tex(o)[1] else '') or '@R' in (tex(o)[1].image.name if tex(o)[1] else '') for o in shown): continue

@@ -11,7 +11,7 @@
 #   blender -b X.blend -P snaphold.py -- OUT.blend   env SNAPHOLD=0 off, SHOTS, ACTS, THR .05, VSET .006, MAXSEG 12, SNAPF 4
 # Order: after idlefloor/handsmooth (last motion pass), before headpass/clipgate. Writes sc['snaphold'] = {char: [snap frames]} so the
 # faces thread can land head moves on the same frames.
-import bpy, sys, os, re, json, math
+import bpy, sys, os, re, json, math, random, zlib
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get
@@ -78,6 +78,7 @@ def run():
             def dist(p, q): return max((x - y).length for x, y in zip(p, q)) / HW
             # walk the plan
             out = {f: None for f in fr}; snaps = []; f = a; held = f
+            RN = random.Random(zlib.crc32(ch.encode()))   # varied, not one fixed timing: Rick transitions 2-6 f, median 4, bigger moves longer
             while f <= b:
                 if f in busy: held = f; f += 1; continue
                 if dist(hv(f), hv(held)) <= THR: out[f] = held; f += 1; continue
@@ -86,7 +87,8 @@ def run():
                 e = f
                 while e < b and e - s0 < MAXSEG and not (dist(hv(e + 1), hv(e)) < VSET and (e + 2 > b or dist(hv(e + 2), hv(e + 1)) < VSET)) and e + 1 not in busy:
                     e += 1
-                Tn = max(1, min(SNAPF, e - s0))
+                big = dist(hv(e), hv(held)) > .35
+                Tn = max(1, min(e - s0, RN.choice((3, 4, 4, 5, 6) if big else (2, 3, 3, 4, 4, 5)) if SNAPF == 4 else SNAPF))
                 for g in range(s0 + 1, e + 1): out[g] = ('snap', held, e, (g - s0) / Tn)
                 snaps.append(s0 + 1); held = e; f = e + 1
             # write: every frame of the shot (outside busy) = held pose, or a cubic-out blend into the next pose

@@ -148,12 +148,12 @@ if E('WALKRIG', '1') != '0':
             gm = re.search(r'blegswk[LR](st|nm|br)', wk[0].name); gait = gm.group(1) if gm else 'nm'
             root = O[ch]; bl = O.get(ch + '_body_blegs'); bt = O.get(ch + '_btop')
             d = next((x for x in O if x.name.startswith(ch + '_d_') and x.type == 'MESH'), None)
-            HW = d.dimensions.x * 754 / 1024 if d else .3
+            HW = d.dimensions.x * 810 / 1024 if d else .3
             hz = hem_z_local(bt) if bt else None
             if not bl or hz is None: print('WALKRIG', ch, 'no blegs/btop hem: skip'); continue
             coll = bl.users_collection[0]
             for (w0, w1) in spans:
-                PR = profile(ch, w0, d.dimensions.x * 754 / 1024 if d else .3, bl); RN = PR['rnd']
+                PR = profile(ch, w0, d.dimensions.x * 810 / 1024 if d else .3, bl); RN = PR['rnd']
                 L = LEGL * HW; frames = list(range(w0, w1 + 1))
                 # 1) constant-speed travel along the original path (v8 postman surged 55-70 px/f then drifted back), 4 f ease at the ends
                 rc = [root.animation_data.action.fcurves.find('location', index=i) for i in range(3)]
@@ -199,10 +199,11 @@ if E('WALKRIG', '1') != '0':
                 camF = (cam.matrix_world.to_3x3() @ Vector((0, 0, -1)))
                 near_sign = 1 if lat.dot(camF) < 0 else -1      # +lat leg is nearer the lens when lat points back toward the camera
                 hips = {}; grd = {}
+                FZ = hem_z_local(bl); FZ = min(v[2] for v in bl.bound_box) if FZ is None else FZ   # drawn feet, not the plane edge
                 for f in frames:
                     sc.frame_set(f); mw = bl.matrix_world
-                    hc = mw @ Vector((0, 0, hz))                    # hem centre on the card plane (world)
-                    hips[f] = hc; g = hc.copy(); g.z = (mw @ Vector((0, 0, min(v[2] for v in bl.bound_box)))).z; grd[f] = g
+                    hc = bt.matrix_world @ Vector((0, 0, hz))                    # hem centre on the card plane (world)
+                    hips[f] = hc; g = hc.copy(); g.z = (mw @ Vector((0, 0, FZ))).z; grd[f] = g
                 floorz = sum(g.z for g in grd.values()) / len(grd)
                 hemh = sum((hips[f].z - floorz) for f in frames) / len(frames)
                 L = max(L, hemh * float(E('SLACK', 1.02)))

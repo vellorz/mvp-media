@@ -255,7 +255,83 @@ def _books(seed,n,lean=True,stack=False):   # Rick-style varied spines: saturate
 def book_row(): return _books(7,24)
 def book_row_b(): return _books(19,18)
 def book_stack(): return _books(3,7,stack=True)
-B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale,'type_case':type_case,'paper_reams':paper_reams,'ink_tins':ink_tins,'post_box':post_box,'newspaper_stand':newspaper_stand,'city_bicycle':bicycle_rack_bike,'book_row':book_row,'book_row_b':book_row_b,'book_stack':book_stack}
+def _hw(u,B): return B/2*max(.06,(1-abs(2*u-1)**2.2)**.65) if u>.5 else B/2*max(.55,(1-abs(2*u-1)**3)**.5)
+def _hull(name,L,B,D,sheer=.15,stern_h=0.,mats=None,bands=None,ns=56,nr=16,open_top=False):
+    """Lofted hull: length L along X (bow +X), beam B, depth D, keel at z=0. Faces get a material by height band
+    (Rick T135: dark/charcoal bottom, terracotta band, gold or white trim stripe, wood rail)."""
+    bm=bmesh.new(); rings=[]
+    for i in range(ns+1):
+        u=i/ns; x=(u-.5)*L
+        w=_hw(u,B)   # fine bow, full stern
+        top=D+sheer*D*(2*u-1)**2+(stern_h if u<.18 else stern_h*max(0,(.28-u)/.10) if u<.28 else 0)
+        ring=[]
+        for j in range(nr+1):
+            t=j/nr; a=math.pi*t   # 0 -> port gunwale, pi/2 keel, pi -> starboard
+            yy=-math.cos(a)*w; zz=top*(1-math.sin(a)**1.6) if t not in (0,1) else top
+            if 0<t<1: zz=max(0,zz)
+            ring.append(bm.verts.new((x,yy,zz if 0<t<1 else top)))
+        rings.append(ring)
+    for i in range(ns):
+        for j in range(nr): bm.faces.new((rings[i][j],rings[i+1][j],rings[i+1][j+1],rings[i][j+1]))
+    bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
+    for i in range(ns if not open_top else 0):   # deck (open_top: open boat, solidified shell)
+        bm.faces.new((rings[i][0],rings[i][-1],rings[i+1][-1],rings[i+1][0]))
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    me=bpy.data.meshes.new(name); bm.to_mesh(me); o=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(o)
+    for m in mats: me.materials.append(m)
+    for f in me.polygons:
+        zc=f.center.z/max(D,1e-3); k=0
+        for bi,b in enumerate(bands):
+            if zc>=b: k=bi+1
+        f.material_index=min(k,len(mats)-1)
+        if abs(f.normal.z)>.9 and f.center.z>D*.6: f.material_index=len(mats)-1   # deck = wood
+    if open_top: so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.05
+    bpy.context.view_layer.objects.active=o; o.select_set(True); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
+    return o
+def _sail(name,w,h,loc,m,belly=.12,rot_z=0.):
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=8,y_subdivisions=8,size=1,location=(0,0,0)); o=bpy.context.active_object; o.name=name
+    for v in o.data.vertices:
+        u,t=v.co.x+.5,v.co.y+.5; v.co=(math.sin(math.pi*u)*math.sin(math.pi*min(t*1.1,1))*belly*w, (u-.5)*w*(1-.12*(1-t)), (t-.5)*h)
+    o.location=loc; o.rotation_euler=(0,0,rot_z); o.data.materials.append(m)
+    so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.03; bpy.ops.object.shade_smooth(); return o
+def _stay(name,a,b,r,m):
+    a=mathutils.Vector(a); b=mathutils.Vector(b); d=b-a
+    o=cyl(name,r,d.length,(a+b)/2,m,verts=8,bev=0); o.rotation_mode='QUATERNION'; o.rotation_quaternion=d.to_track_quat('Z','Y'); return o
+def rick_galleon():   # INFERRED from Rick quay/ship census T135: chunky banded hull, cream matte sails, 3-5 THICK stays per mast
+    Ch=mat('hull_charcoal',(.035,.032,.03),.7); Tc=mat('hull_terracotta',(.42,.10,.04),.65); Gd=mat('trim_gold',(.50,.33,.07),.5)
+    Wd=mat('wood',COL['wood'],.65,.22); Wk=mat('wood_dark',COL['wood_dark'],.7,.15); Sl=mat('sail_cream',(.62,.52,.33),.9,cloth=True)
+    Rp=mat('rope',(.30,.22,.12),.9); P=[]
+    L,B,D=25.,7.,4.2
+    P.append(_hull('hull',L,B,D,sheer=.12,stern_h=2.2,mats=[Ch,Tc,Gd,Wd],bands=[.42,.70,.84]))
+    for x in (-7.5,-4.5,-1.5,1.5,4.5):   # gun ports / window row on the terracotta band
+        zz=D*.6; u=x/L+.5; t=math.asin(min(1,(1-zz/D)**(1/1.6))); yy=_hw(u,B)*math.cos(t)   # hull surface at that height
+        for sd in (-1,1): P.append(box('port',(.55,.10,.42),(x,sd*(yy+.02),zz),Wk,bev=.03))
+    for sd in (-1,1): P.append(box('sternwin',(.06,1.6,.6),(-L/2+.35,0,D+1.4),Gd,bev=.03))
+    P.append(_stay('bowsprit',(L/2-1,0,D*.95),(L/2+5,0,D+2.3),.22,Wd))
+    masts=[(5.5,19,11.5),(-.5,22,13.),(-7.,15,9.)]   # x, height above deck, yard width
+    for i,(x,h,yw) in enumerate(masts):
+        z0=D; P.append(cyl('mast',.32,h,(x,0,z0+h/2),Wd,verts=12))
+        for k,(zf,wf,hf) in enumerate(((.30,1.,.30),(.62,.8,.26),(.88,.55,.14))):
+            if i==2 and k==2: continue
+            zy=z0+h*zf+h*hf; ww=yw*wf
+            P.append(_stay('yard',(x,-ww/2,zy),(x,ww/2,zy),.16,Wd))
+            P.append(_sail('sail',ww*.95,h*hf*.95,(x+.25,0,zy-h*hf/2),Sl,rot_z=0))
+        # 3-5 thick stays per mast (T135): fore stay, two shrouds per side
+        top=(x,0,z0+h*.97)
+        P.append(_stay('stay',top,(x+5.5 if i<2 else x+6.5,0,D+.4) if i else (L/2+4.5,0,D+2.1),.06,Rp))
+        for sd in (-1,1): P.append(_stay('shroud',(x,0,z0+h*.62),(x-1.,sd*B/2*.92,D+.3),.06,Rp)); P.append(_stay('shroud',(x,0,z0+h*.62),(x+1.,sd*B/2*.92,D+.3),.06,Rp))
+    P.append(box('flagpole',(.08,.08,2.),(-L/2+.8,0,D+3.2),Wd)); P.append(box('flag',(1.4,.03,.8),(-L/2+.1,0,D+3.8),Tc,bev=.01))
+    for o in P: o.location.z+=0
+    return P
+def rick_rowboat():   # INFERRED small harbour boat, same Rick bands, two oars, one thwart
+    Ch=mat('hull_charcoal',(.035,.032,.03),.7); Tc=mat('hull_terracotta',(.42,.10,.04),.65); Wh=mat('trim_white',(.70,.66,.58),.5)
+    Wd=mat('wood',COL['wood'],.65,.22); P=[]
+    P.append(_hull('hull',4.2,1.5,.7,sheer=.18,mats=[Ch,Tc,Wh,Wd],bands=[.35,.70,.86],open_top=True))
+    P.append(box('floor',(2.6,.75,.04),(0,0,.34),Wd,bev=.01))
+    for x in (-.8,.6): P.append(box('thwart',(.28,1.3,.05),(x,0,.55),Wd,bev=.01))
+    for sd in (-1,1): P.append(_stay('oar',(0,sd*.6,.75),(-.6,sd*2.1,.2),.035,Wd)); P.append(box('blade',(.5,.16,.025),(-.75,sd*2.3,.15),Wd,bev=.01,rot=(0,0,math.radians(sd*-70))))
+    return P
+B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale,'type_case':type_case,'paper_reams':paper_reams,'ink_tins':ink_tins,'post_box':post_box,'newspaper_stand':newspaper_stand,'city_bicycle':bicycle_rack_bike,'book_row':book_row,'book_row_b':book_row_b,'book_stack':book_stack,'rick_galleon':rick_galleon,'rick_rowboat':rick_rowboat}
 for aid in (IDS or list(B)):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     objs=B[aid](); finish(aid,objs)

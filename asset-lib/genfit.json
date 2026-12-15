@@ -1,0 +1,1496 @@
+{
+"ArmChair_01": {
+"solidity": 0.79,
+"thin": 0.007,
+"parts": 1,
+"fine": 3.41,
+"sep": 2.8,
+"score": 75,
+"band": "keyframe-safe"
+},
+"Barrel_01": {
+"solidity": 0.982,
+"thin": 0.001,
+"parts": 1,
+"fine": 1.45,
+"sep": 18.0,
+"score": 90,
+"band": "keyframe-safe"
+},
+"Barrel_02": {
+"solidity": 0.994,
+"thin": 0.001,
+"parts": 1,
+"fine": 0.9,
+"sep": 22.7,
+"score": 94,
+"band": "keyframe-safe"
+},
+"CashRegister_01": {
+"solidity": 0.866,
+"thin": 0.003,
+"parts": 1,
+"fine": 8.19,
+"sep": 9.2,
+"score": 74,
+"band": "keyframe-safe"
+},
+"Chandelier_01": {
+"solidity": 0.481,
+"thin": 0.097,
+"parts": 1,
+"fine": 4.96,
+"sep": 7.1,
+"score": 56,
+"band": "check"
+},
+"ClassicNightstand_01": {
+"solidity": 0.817,
+"thin": 0.009,
+"parts": 1,
+"fine": 1.65,
+"sep": 40.5,
+"score": 94,
+"band": "keyframe-safe"
+},
+"CoffeeTable_01": {
+"solidity": 0.721,
+"thin": 0.001,
+"parts": 1,
+"fine": 3.52,
+"sep": 34.1,
+"score": 87,
+"band": "keyframe-safe"
+},
+"GreenChair_01": {
+"solidity": 0.624,
+"thin": 0.052,
+"parts": 1,
+"fine": 2.04,
+"sep": 17.4,
+"score": 77,
+"band": "keyframe-safe"
+},
+"Lantern_01": {
+"solidity": 0.691,
+"thin": 0.099,
+"parts": 1,
+"fine": 5.5,
+"sep": 31.5,
+"score": 74,
+"band": "keyframe-safe"
+},
+"Ottoman_01": {
+"solidity": 0.929,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.42,
+"sep": 26.8,
+"score": 95,
+"band": "keyframe-safe"
+},
+"Rockingchair_01": {
+"solidity": 0.42,
+"thin": 0.357,
+"parts": 1,
+"fine": 4.84,
+"sep": 16.0,
+"score": 41,
+"band": "avoid near camera / simplify"
+},
+"Shelf_01": {
+"solidity": 0.987,
+"thin": 0.001,
+"parts": 1,
+"fine": 3.26,
+"sep": 13.0,
+"score": 83,
+"band": "keyframe-safe"
+},
+"Sofa_01": {
+"solidity": 0.833,
+"thin": 0.006,
+"parts": 1,
+"fine": 3.87,
+"sep": 12.8,
+"score": 81,
+"band": "keyframe-safe"
+},
+"Television_01": {
+"solidity": 0.993,
+"thin": 0.0,
+"parts": 1,
+"fine": 4.35,
+"sep": 13.8,
+"score": 81,
+"band": "keyframe-safe"
+},
+"WoodenChair_01": {
+"solidity": 0.51,
+"thin": 0.513,
+"parts": 1,
+"fine": 7.74,
+"sep": 10.0,
+"score": 38,
+"band": "avoid near camera / simplify"
+},
+"WoodenTable_01": {
+"solidity": 0.49,
+"thin": 0.001,
+"parts": 1,
+"fine": 7.71,
+"sep": 14.1,
+"score": 64,
+"band": "check"
+},
+"alarm_clock_01": {
+"solidity": 0.902,
+"thin": 0.023,
+"parts": 1,
+"fine": 2.66,
+"sep": 24.0,
+"score": 89,
+"band": "keyframe-safe"
+},
+"antique_ceramic_vase_01": {
+"solidity": 0.971,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.34,
+"sep": 1.6,
+"score": 82,
+"band": "keyframe-safe"
+},
+"banner_hanging": {
+"solidity": 0.631,
+"thin": 0.01,
+"parts": 2,
+"fine": 2.79,
+"sep": 24.6,
+"score": 80,
+"band": "keyframe-safe"
+},
+"barrel_03": {
+"solidity": 0.971,
+"thin": 0.001,
+"parts": 1,
+"fine": 1.02,
+"sep": 16.4,
+"score": 91,
+"band": "keyframe-safe"
+},
+"book_encyclopedia_set_01": {
+"solidity": 0.994,
+"thin": 0.001,
+"parts": 1,
+"fine": 7.73,
+"sep": 22.3,
+"score": 81,
+"band": "keyframe-safe"
+},
+"book_row": {
+"solidity": 0.93,
+"thin": 0.001,
+"parts": 1,
+"fine": 8.93,
+"sep": 11.4,
+"score": 76,
+"band": "keyframe-safe"
+},
+"book_row_b": {
+"solidity": 0.95,
+"thin": 0.001,
+"parts": 1,
+"fine": 7.11,
+"sep": 12.2,
+"score": 76,
+"band": "keyframe-safe"
+},
+"book_stack": {
+"solidity": 0.925,
+"thin": 0.001,
+"parts": 1,
+"fine": 1.43,
+"sep": 16.0,
+"score": 89,
+"band": "keyframe-safe"
+},
+"boulder_01": {
+"solidity": 0.924,
+"thin": 0.002,
+"parts": 1,
+"fine": 7.95,
+"sep": 22.0,
+"score": 81,
+"band": "keyframe-safe"
+},
+"brass_candleholders": {
+"solidity": 0.2,
+"thin": 0.536,
+"parts": 3,
+"fine": 13.18,
+"sep": 8.7,
+"score": 23,
+"band": "avoid near camera / simplify"
+},
+"brass_pot_01": {
+"solidity": 0.941,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.75,
+"sep": 16.5,
+"score": 89,
+"band": "keyframe-safe"
+},
+"brass_vase_01": {
+"solidity": 0.54,
+"thin": 0.006,
+"parts": 1,
+"fine": 2.28,
+"sep": 16.1,
+"score": 76,
+"band": "keyframe-safe"
+},
+"cannon_01": {
+"solidity": 0.8,
+"thin": 0.002,
+"parts": 2,
+"fine": 4.03,
+"sep": 31.1,
+"score": 86,
+"band": "keyframe-safe"
+},
+"cardboard_box_01": {
+"solidity": 0.987,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.72,
+"sep": 16.6,
+"score": 89,
+"band": "keyframe-safe"
+},
+"carved_wooden_plate": {
+"solidity": 0.997,
+"thin": 0.0,
+"parts": 1,
+"fine": 5.13,
+"sep": 14.0,
+"score": 79,
+"band": "keyframe-safe"
+},
+"cement_bag": {
+"solidity": 0.993,
+"thin": 0.0,
+"parts": 1,
+"fine": 2.1,
+"sep": 20.5,
+"score": 90,
+"band": "keyframe-safe"
+},
+"ceramic_vase_01": {
+"solidity": 0.764,
+"thin": 0.002,
+"parts": 1,
+"fine": 0.49,
+"sep": 20.0,
+"score": 91,
+"band": "keyframe-safe"
+},
+"ceramic_vase_03": {
+"solidity": 1.0,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.09,
+"sep": 37.3,
+"score": 97,
+"band": "keyframe-safe"
+},
+"chess_set": {
+"solidity": 0.835,
+"thin": 0.01,
+"parts": 1,
+"fine": 14.79,
+"sep": 11.8,
+"score": 75,
+"band": "keyframe-safe"
+},
+"city_bicycle": {
+"solidity": 0.357,
+"thin": 0.226,
+"parts": 2,
+"fine": 6.65,
+"sep": 26.3,
+"score": 48,
+"band": "avoid near camera / simplify"
+},
+"clipboard": {
+"solidity": 0.938,
+"thin": 0.002,
+"parts": 1,
+"fine": 1.79,
+"sep": 15.1,
+"score": 88,
+"band": "keyframe-safe"
+},
+"coffee_table_round_01": {
+"solidity": 0.511,
+"thin": 0.014,
+"parts": 1,
+"fine": 1.49,
+"sep": 8.2,
+"score": 72,
+"band": "keyframe-safe"
+},
+"desk_lamp_arm_01": {
+"solidity": 0.3,
+"thin": 0.536,
+"parts": 1,
+"fine": 6.55,
+"sep": 24.2,
+"score": 38,
+"band": "avoid near camera / simplify"
+},
+"dining_chair_02": {
+"solidity": 0.658,
+"thin": 0.015,
+"parts": 1,
+"fine": 1.3,
+"sep": 21.6,
+"score": 85,
+"band": "keyframe-safe"
+},
+"fancy_picture_frame_01": {
+"solidity": 1.0,
+"thin": 0.0,
+"parts": 1,
+"fine": 5.38,
+"sep": 8.5,
+"score": 76,
+"band": "keyframe-safe"
+},
+"fir_sapling_medium": {
+"solidity": 0.284,
+"thin": 0.99,
+"parts": 3,
+"fine": 0.0,
+"sep": 13.6,
+"score": 43,
+"band": "avoid near camera / simplify"
+},
+"fir_tree_01": {
+"solidity": 0.29,
+"thin": 0.954,
+"parts": 5,
+"fine": 10.52,
+"sep": 16.1,
+"score": 26,
+"band": "avoid near camera / simplify"
+},
+"fire_hydrant": {
+"solidity": 0.516,
+"thin": 0.004,
+"parts": 2,
+"fine": 4.39,
+"sep": 15.9,
+"score": 68,
+"band": "check"
+},
+"food_apple_01": {
+"solidity": 0.995,
+"thin": 0.001,
+"parts": 1,
+"fine": 0.97,
+"sep": 26.6,
+"score": 96,
+"band": "keyframe-safe"
+},
+"grain_sack": {
+"solidity": 0.948,
+"thin": 0.001,
+"parts": 1,
+"fine": 0.54,
+"sep": 8.0,
+"score": 88,
+"band": "keyframe-safe"
+},
+"hand_truck": {
+"solidity": 0.284,
+"thin": 0.796,
+"parts": 1,
+"fine": 6.33,
+"sep": 12.4,
+"score": 31,
+"band": "avoid near camera / simplify"
+},
+"handcart": {
+"solidity": 0.628,
+"thin": 0.042,
+"parts": 2,
+"fine": 6.12,
+"sep": 14.0,
+"score": 64,
+"band": "check"
+},
+"hanging_industrial_lamp": {
+"solidity": 0.515,
+"thin": 0.087,
+"parts": 1,
+"fine": 3.6,
+"sep": 12.4,
+"score": 64,
+"band": "check"
+},
+"hanging_picture_frame_01": {
+"solidity": 1.0,
+"thin": 0.001,
+"parts": 1,
+"fine": 0.75,
+"sep": 32.6,
+"score": 98,
+"band": "keyframe-safe"
+},
+"hay_bale": {
+"solidity": 0.964,
+"thin": 0.0,
+"parts": 1,
+"fine": 2.28,
+"sep": 15.7,
+"score": 87,
+"band": "keyframe-safe"
+},
+"horse_statue_01": {
+"solidity": 0.642,
+"thin": 0.037,
+"parts": 1,
+"fine": 4.58,
+"sep": 27.9,
+"score": 77,
+"band": "keyframe-safe"
+},
+"ink_tins": {
+"solidity": 0.895,
+"thin": 0.0,
+"parts": 1,
+"fine": 4.06,
+"sep": 10.2,
+"score": 80,
+"band": "keyframe-safe"
+},
+"island_tree_01": {
+"solidity": 0.513,
+"thin": 0.646,
+"parts": 1,
+"fine": 17.44,
+"sep": 16.0,
+"score": 41,
+"band": "avoid near camera / simplify"
+},
+"island_tree_02": {
+"solidity": 0.541,
+"thin": 0.517,
+"parts": 2,
+"fine": 17.0,
+"sep": 15.0,
+"score": 40,
+"band": "avoid near camera / simplify"
+},
+"jacaranda_tree": {
+"solidity": 0.59,
+"thin": 0.483,
+"parts": 1,
+"fine": 19.68,
+"sep": 24.9,
+"score": 48,
+"band": "avoid near camera / simplify"
+},
+"jug_01": {
+"solidity": 0.914,
+"thin": 0.001,
+"parts": 1,
+"fine": 1.67,
+"sep": 4.6,
+"score": 83,
+"band": "keyframe-safe"
+},
+"kite_shield": {
+"solidity": 0.992,
+"thin": 0.001,
+"parts": 1,
+"fine": 4.35,
+"sep": 7.5,
+"score": 78,
+"band": "keyframe-safe"
+},
+"lantern_chandelier_01": {
+"solidity": 0.59,
+"thin": 0.102,
+"parts": 1,
+"fine": 6.23,
+"sep": 32.3,
+"score": 68,
+"band": "check"
+},
+"large_castle_door": {
+"solidity": 0.98,
+"thin": 0.008,
+"parts": 1,
+"fine": 7.19,
+"sep": 12.4,
+"score": 76,
+"band": "keyframe-safe"
+},
+"large_iron_gate": {
+"solidity": 0.28,
+"thin": 0.982,
+"parts": 1,
+"fine": 8.38,
+"sep": 26.7,
+"score": 38,
+"band": "avoid near camera / simplify"
+},
+"lateral_sea_marker": {
+"solidity": 0.699,
+"thin": 0.036,
+"parts": 1,
+"fine": 3.37,
+"sep": 18.0,
+"score": 78,
+"band": "keyframe-safe"
+},
+"life_jacket": {
+"solidity": 0.842,
+"thin": 0.019,
+"parts": 1,
+"fine": 1.94,
+"sep": 22.4,
+"score": 90,
+"band": "keyframe-safe"
+},
+"lifebuoy": {
+"solidity": 0.659,
+"thin": 0.035,
+"parts": 1,
+"fine": 2.93,
+"sep": 15.6,
+"score": 76,
+"band": "keyframe-safe"
+},
+"mantel_clock_01": {
+"solidity": 0.894,
+"thin": 0.001,
+"parts": 1,
+"fine": 4.73,
+"sep": 15.6,
+"score": 81,
+"band": "keyframe-safe"
+},
+"market_stall": {
+"solidity": 0.703,
+"thin": 0.062,
+"parts": 1,
+"fine": 3.42,
+"sep": 15.3,
+"score": 74,
+"band": "keyframe-safe"
+},
+"metal_jerrycan": {
+"solidity": 0.983,
+"thin": 0.001,
+"parts": 1,
+"fine": 1.43,
+"sep": 15.8,
+"score": 89,
+"band": "keyframe-safe"
+},
+"metal_jerrycan_green": {
+"solidity": 0.955,
+"thin": 0.006,
+"parts": 1,
+"fine": 1.4,
+"sep": 22.3,
+"score": 92,
+"band": "keyframe-safe"
+},
+"metal_office_desk": {
+"solidity": 0.797,
+"thin": 0.007,
+"parts": 1,
+"fine": 3.01,
+"sep": 17.3,
+"score": 84,
+"band": "keyframe-safe"
+},
+"metal_tool_chest": {
+"solidity": 0.941,
+"thin": 0.003,
+"parts": 1,
+"fine": 5.46,
+"sep": 11.9,
+"score": 77,
+"band": "keyframe-safe"
+},
+"metal_trash_can": {
+"solidity": 0.805,
+"thin": 0.004,
+"parts": 2,
+"fine": 4.31,
+"sep": 24.9,
+"score": 83,
+"band": "keyframe-safe"
+},
+"minecart": {
+"solidity": 0.877,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.97,
+"sep": 18.0,
+"score": 89,
+"band": "keyframe-safe"
+},
+"modular_street_seating": {
+"solidity": 0.512,
+"thin": 0.03,
+"parts": 6,
+"fine": 10.55,
+"sep": 13.6,
+"score": 53,
+"band": "check"
+},
+"modular_wooden_pier": {
+"solidity": 0.366,
+"thin": 0.307,
+"parts": 1,
+"fine": 8.77,
+"sep": 20.0,
+"score": 41,
+"band": "avoid near camera / simplify"
+},
+"newspaper_stand": {
+"solidity": 0.604,
+"thin": 0.158,
+"parts": 2,
+"fine": 6.92,
+"sep": 9.7,
+"score": 53,
+"band": "check"
+},
+"ocean_buoy": {
+"solidity": 0.631,
+"thin": 0.157,
+"parts": 1,
+"fine": 4.49,
+"sep": 19.4,
+"score": 65,
+"band": "check"
+},
+"old_bed_frame": {
+"solidity": 0.265,
+"thin": 0.651,
+"parts": 1,
+"fine": 3.57,
+"sep": 27.5,
+"score": 44,
+"band": "avoid near camera / simplify"
+},
+"old_military_crate": {
+"solidity": 0.899,
+"thin": 0.0,
+"parts": 1,
+"fine": 5.39,
+"sep": 13.8,
+"score": 78,
+"band": "keyframe-safe"
+},
+"old_tyre": {
+"solidity": 0.823,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.36,
+"sep": 35.3,
+"score": 96,
+"band": "keyframe-safe"
+},
+"ornate_mirror_01": {
+"solidity": 1.0,
+"thin": 0.001,
+"parts": 1,
+"fine": 5.08,
+"sep": 25.6,
+"score": 85,
+"band": "keyframe-safe"
+},
+"painted_wooden_bench": {
+"solidity": 0.734,
+"thin": 0.001,
+"parts": 1,
+"fine": 2.84,
+"sep": 14.3,
+"score": 81,
+"band": "keyframe-safe"
+},
+"painted_wooden_cabinet": {
+"solidity": 0.947,
+"thin": 0.002,
+"parts": 1,
+"fine": 4.17,
+"sep": 28.5,
+"score": 89,
+"band": "keyframe-safe"
+},
+"painted_wooden_cabinet_02": {
+"solidity": 0.963,
+"thin": 0.001,
+"parts": 1,
+"fine": 1.89,
+"sep": 17.7,
+"score": 89,
+"band": "keyframe-safe"
+},
+"painted_wooden_chair_01": {
+"solidity": 0.505,
+"thin": 0.167,
+"parts": 1,
+"fine": 3.81,
+"sep": 45.9,
+"score": 66,
+"band": "check"
+},
+"painted_wooden_chair_02": {
+"solidity": 0.445,
+"thin": 0.401,
+"parts": 1,
+"fine": 2.74,
+"sep": 1.6,
+"score": 40,
+"band": "avoid near camera / simplify"
+},
+"painted_wooden_nightstand": {
+"solidity": 0.503,
+"thin": 0.01,
+"parts": 1,
+"fine": 2.07,
+"sep": 24.3,
+"score": 79,
+"band": "keyframe-safe"
+},
+"painted_wooden_shelves": {
+"solidity": 0.937,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.75,
+"sep": 30.4,
+"score": 96,
+"band": "keyframe-safe"
+},
+"painted_wooden_sofa": {
+"solidity": 0.806,
+"thin": 0.009,
+"parts": 1,
+"fine": 4.09,
+"sep": 1.3,
+"score": 73,
+"band": "keyframe-safe"
+},
+"painted_wooden_stool": {
+"solidity": 0.655,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.81,
+"sep": 19.0,
+"score": 83,
+"band": "keyframe-safe"
+},
+"painted_wooden_table": {
+"solidity": 0.436,
+"thin": 0.001,
+"parts": 1,
+"fine": 2.38,
+"sep": 4.6,
+"score": 67,
+"band": "check"
+},
+"paper_reams": {
+"solidity": 0.974,
+"thin": 0.001,
+"parts": 1,
+"fine": 2.39,
+"sep": 23.8,
+"score": 91,
+"band": "keyframe-safe"
+},
+"picket_fence_2m": {
+"solidity": 0.552,
+"thin": 0.011,
+"parts": 1,
+"fine": 5.59,
+"sep": 15.9,
+"score": 68,
+"band": "check"
+},
+"pine_tree_01": {
+"solidity": 0.306,
+"thin": 1.0,
+"parts": 1,
+"fine": 7.74,
+"sep": 16.9,
+"score": 34,
+"band": "avoid near camera / simplify"
+},
+"planter_box_01": {
+"solidity": 0.966,
+"thin": 0.0,
+"parts": 1,
+"fine": 4.48,
+"sep": 13.8,
+"score": 81,
+"band": "keyframe-safe"
+},
+"planter_pot_clay": {
+"solidity": 0.966,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.05,
+"sep": 22.5,
+"score": 94,
+"band": "keyframe-safe"
+},
+"plastic_crate_01": {
+"solidity": 0.971,
+"thin": 0.051,
+"parts": 1,
+"fine": 4.1,
+"sep": 33.7,
+"score": 86,
+"band": "keyframe-safe"
+},
+"post_box": {
+"solidity": 0.944,
+"thin": 0.001,
+"parts": 1,
+"fine": 1.01,
+"sep": 28.5,
+"score": 97,
+"band": "keyframe-safe"
+},
+"pot_enamel_01": {
+"solidity": 0.899,
+"thin": 0.005,
+"parts": 1,
+"fine": 2.51,
+"sep": 29.2,
+"score": 93,
+"band": "keyframe-safe"
+},
+"potted_plant_01": {
+"solidity": 0.608,
+"thin": 0.338,
+"parts": 1,
+"fine": 5.74,
+"sep": 18.2,
+"score": 47,
+"band": "avoid near camera / simplify"
+},
+"potted_plant_02": {
+"solidity": 0.746,
+"thin": 0.069,
+"parts": 1,
+"fine": 5.41,
+"sep": 18.6,
+"score": 72,
+"band": "keyframe-safe"
+},
+"potted_plant_04": {
+"solidity": 0.763,
+"thin": 0.082,
+"parts": 1,
+"fine": 3.35,
+"sep": 8.6,
+"score": 72,
+"band": "keyframe-safe"
+},
+"propane_tank": {
+"solidity": 0.924,
+"thin": 0.013,
+"parts": 1,
+"fine": 1.23,
+"sep": 16.1,
+"score": 89,
+"band": "keyframe-safe"
+},
+"rail_fence_3m": {
+"solidity": 0.292,
+"thin": 0.001,
+"parts": 1,
+"fine": 5.3,
+"sep": 14.1,
+"score": 59,
+"band": "check"
+},
+"rail_track_4m": {
+"solidity": 0.875,
+"thin": 0.002,
+"parts": 1,
+"fine": 8.78,
+"sep": 21.8,
+"score": 81,
+"band": "keyframe-safe"
+},
+"rick_galleon": {
+"solidity": 0.512,
+"thin": 0.099,
+"parts": 1,
+"fine": 3.13,
+"sep": 10.7,
+"score": 63,
+"band": "check"
+},
+"rick_rowboat": {
+"solidity": 0.718,
+"thin": 0.001,
+"parts": 2,
+"fine": 6.17,
+"sep": 14.2,
+"score": 70,
+"band": "keyframe-safe"
+},
+"ridge_tent": {
+"solidity": 0.852,
+"thin": 0.005,
+"parts": 1,
+"fine": 1.55,
+"sep": 7.6,
+"score": 85,
+"band": "keyframe-safe"
+},
+"rock_moss_set_01": {
+"solidity": 0.765,
+"thin": 0.001,
+"parts": 1,
+"fine": 7.67,
+"sep": 12.5,
+"score": 73,
+"band": "keyframe-safe"
+},
+"rollershutter_door": {
+"solidity": 0.706,
+"thin": 0.002,
+"parts": 2,
+"fine": 9.41,
+"sep": 10.3,
+"score": 68,
+"band": "check"
+},
+"round_wooden_table_01": {
+"solidity": 0.288,
+"thin": 0.005,
+"parts": 1,
+"fine": 2.07,
+"sep": 25.6,
+"score": 72,
+"band": "keyframe-safe"
+},
+"rubber_boots": {
+"solidity": 0.519,
+"thin": 0.002,
+"parts": 3,
+"fine": 0.98,
+"sep": 42.8,
+"score": 82,
+"band": "keyframe-safe"
+},
+"rusted_spade_01": {
+"solidity": 0.428,
+"thin": 0.456,
+"parts": 1,
+"fine": 3.54,
+"sep": 19.1,
+"score": 46,
+"band": "avoid near camera / simplify"
+},
+"shrub_01": {
+"solidity": 0.129,
+"thin": 0.678,
+"parts": 39,
+"fine": 0.0,
+"sep": 12.0,
+"score": 26,
+"band": "avoid near camera / simplify"
+},
+"shrub_02": {
+"solidity": 0.108,
+"thin": 0.988,
+"parts": 25,
+"fine": 0.0,
+"sep": 12.5,
+"score": 25,
+"band": "avoid near camera / simplify"
+},
+"side_table_01": {
+"solidity": 0.747,
+"thin": 0.001,
+"parts": 1,
+"fine": 2.31,
+"sep": 14.7,
+"score": 83,
+"band": "keyframe-safe"
+},
+"signpost": {
+"solidity": 0.275,
+"thin": 0.008,
+"parts": 2,
+"fine": 2.89,
+"sep": 14.4,
+"score": 62,
+"band": "check"
+},
+"small_oil_can_01": {
+"solidity": 0.495,
+"thin": 0.047,
+"parts": 1,
+"fine": 5.25,
+"sep": 19.6,
+"score": 66,
+"band": "check"
+},
+"sofa_02": {
+"solidity": 0.813,
+"thin": 0.001,
+"parts": 1,
+"fine": 2.3,
+"sep": 27.9,
+"score": 92,
+"band": "keyframe-safe"
+},
+"spinning_wheel_01": {
+"solidity": 0.444,
+"thin": 0.505,
+"parts": 1,
+"fine": 7.13,
+"sep": 25.0,
+"score": 43,
+"band": "avoid near camera / simplify"
+},
+"standing_chalkboard_01": {
+"solidity": 0.852,
+"thin": 0.001,
+"parts": 1,
+"fine": 1.72,
+"sep": 24.4,
+"score": 93,
+"band": "keyframe-safe"
+},
+"standing_picture_frame_01": {
+"solidity": 1.0,
+"thin": 0.0,
+"parts": 1,
+"fine": 0.65,
+"sep": 41.2,
+"score": 98,
+"band": "keyframe-safe"
+},
+"street_lamp_01": {
+"solidity": 0.349,
+"thin": 0.39,
+"parts": 1,
+"fine": 6.38,
+"sep": 27.5,
+"score": 41,
+"band": "avoid near camera / simplify"
+},
+"street_lamp_02": {
+"solidity": 0.555,
+"thin": 0.131,
+"parts": 1,
+"fine": 4.02,
+"sep": 29.0,
+"score": 70,
+"band": "check"
+},
+"tea_set_01": {
+"solidity": 0.504,
+"thin": 0.002,
+"parts": 4,
+"fine": 6.69,
+"sep": 17.8,
+"score": 61,
+"band": "check"
+},
+"television_02": {
+"solidity": 0.989,
+"thin": 0.0,
+"parts": 1,
+"fine": 3.57,
+"sep": 13.9,
+"score": 83,
+"band": "keyframe-safe"
+},
+"throw_pillows_01": {
+"solidity": 0.861,
+"thin": 0.001,
+"parts": 1,
+"fine": 8.29,
+"sep": 22.6,
+"score": 81,
+"band": "keyframe-safe"
+},
+"tool_cart": {
+"solidity": 0.592,
+"thin": 0.058,
+"parts": 1,
+"fine": 4.3,
+"sep": 14.6,
+"score": 68,
+"band": "check"
+},
+"treasure_chest": {
+"solidity": 0.992,
+"thin": 0.0,
+"parts": 1,
+"fine": 5.71,
+"sep": 9.6,
+"score": 76,
+"band": "keyframe-safe"
+},
+"tree_small_02": {
+"solidity": 0.434,
+"thin": 0.914,
+"parts": 1,
+"fine": 16.4,
+"sep": 16.1,
+"score": 38,
+"band": "avoid near camera / simplify"
+},
+"tree_stump_01": {
+"solidity": 0.95,
+"thin": 0.001,
+"parts": 1,
+"fine": 11.19,
+"sep": 8.0,
+"score": 74,
+"band": "keyframe-safe"
+},
+"tree_stump_02": {
+"solidity": 0.965,
+"thin": 0.001,
+"parts": 1,
+"fine": 9.19,
+"sep": 7.8,
+"score": 74,
+"band": "keyframe-safe"
+},
+"type_case": {
+"solidity": 0.985,
+"thin": 0.001,
+"parts": 1,
+"fine": 4.51,
+"sep": 16.1,
+"score": 82,
+"band": "keyframe-safe"
+},
+"utility_box_01": {
+"solidity": 0.971,
+"thin": 0.003,
+"parts": 1,
+"fine": 1.66,
+"sep": 2.8,
+"score": 82,
+"band": "keyframe-safe"
+},
+"vintage_cabinet_01": {
+"solidity": 0.951,
+"thin": 0.002,
+"parts": 1,
+"fine": 4.82,
+"sep": 23.3,
+"score": 84,
+"band": "keyframe-safe"
+},
+"vintage_grandfather_clock_01": {
+"solidity": 0.811,
+"thin": 0.02,
+"parts": 1,
+"fine": 4.97,
+"sep": 18.7,
+"score": 79,
+"band": "keyframe-safe"
+},
+"vintage_oil_lamp": {
+"solidity": 0.612,
+"thin": 0.128,
+"parts": 1,
+"fine": 5.11,
+"sep": 14.5,
+"score": 62,
+"band": "check"
+},
+"vintage_radio_transceiver": {
+"solidity": 0.532,
+"thin": 0.087,
+"parts": 1,
+"fine": 7.05,
+"sep": 19.8,
+"score": 62,
+"band": "check"
+},
+"vintage_stapler": {
+"solidity": 0.813,
+"thin": 0.002,
+"parts": 2,
+"fine": 6.78,
+"sep": 11.9,
+"score": 73,
+"band": "keyframe-safe"
+},
+"vintage_suitcase": {
+"solidity": 0.89,
+"thin": 0.003,
+"parts": 2,
+"fine": 2.77,
+"sep": 15.5,
+"score": 84,
+"band": "keyframe-safe"
+},
+"vintage_telephone_wall_clock": {
+"solidity": 0.925,
+"thin": 0.001,
+"parts": 1,
+"fine": 2.4,
+"sep": 25.4,
+"score": 92,
+"band": "keyframe-safe"
+},
+"vintage_wooden_drawer_01": {
+"solidity": 0.979,
+"thin": 0.0,
+"parts": 1,
+"fine": 4.83,
+"sep": 14.2,
+"score": 80,
+"band": "keyframe-safe"
+},
+"wall_clock": {
+"solidity": 1.001,
+"thin": 0.0,
+"parts": 1,
+"fine": 3.77,
+"sep": 36.9,
+"score": 91,
+"band": "keyframe-safe"
+},
+"watering_can_metal_01": {
+"solidity": 0.848,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.99,
+"sep": 15.8,
+"score": 88,
+"band": "keyframe-safe"
+},
+"wicker_basket_01": {
+"solidity": 0.954,
+"thin": 0.037,
+"parts": 1,
+"fine": 17.53,
+"sep": 22.4,
+"score": 79,
+"band": "keyframe-safe"
+},
+"wicker_basket_02": {
+"solidity": 0.904,
+"thin": 0.0,
+"parts": 1,
+"fine": 5.51,
+"sep": 19.0,
+"score": 81,
+"band": "keyframe-safe"
+},
+"wine_barrel_01": {
+"solidity": 0.997,
+"thin": 0.0,
+"parts": 1,
+"fine": 3.78,
+"sep": 14.0,
+"score": 83,
+"band": "keyframe-safe"
+},
+"wine_bottles_01": {
+"solidity": 0.397,
+"thin": 0.002,
+"parts": 4,
+"fine": 9.12,
+"sep": 25.9,
+"score": 61,
+"band": "check"
+},
+"wooden_axe": {
+"solidity": 0.497,
+"thin": 0.092,
+"parts": 1,
+"fine": 3.67,
+"sep": 27.6,
+"score": 71,
+"band": "keyframe-safe"
+},
+"wooden_barrels_01": {
+"solidity": 0.337,
+"thin": 0.123,
+"parts": 14,
+"fine": 10.91,
+"sep": 15.1,
+"score": 36,
+"band": "avoid near camera / simplify"
+},
+"wooden_bookshelf_worn": {
+"solidity": 0.786,
+"thin": 0.021,
+"parts": 1,
+"fine": 9.12,
+"sep": 23.7,
+"score": 78,
+"band": "keyframe-safe"
+},
+"wooden_bowl_01": {
+"solidity": 0.924,
+"thin": 0.0,
+"parts": 1,
+"fine": 3.38,
+"sep": 15.6,
+"score": 84,
+"band": "keyframe-safe"
+},
+"wooden_bowl_02": {
+"solidity": 0.915,
+"thin": 0.0,
+"parts": 1,
+"fine": 3.51,
+"sep": 21.5,
+"score": 87,
+"band": "keyframe-safe"
+},
+"wooden_broom": {
+"solidity": 0.237,
+"thin": 0.488,
+"parts": 1,
+"fine": 10.37,
+"sep": 19.6,
+"score": 33,
+"band": "avoid near camera / simplify"
+},
+"wooden_bucket_01": {
+"solidity": 0.752,
+"thin": 0.041,
+"parts": 1,
+"fine": 3.24,
+"sep": 18.3,
+"score": 80,
+"band": "keyframe-safe"
+},
+"wooden_bucket_02": {
+"solidity": 0.989,
+"thin": 0.001,
+"parts": 1,
+"fine": 3.62,
+"sep": 21.5,
+"score": 87,
+"band": "keyframe-safe"
+},
+"wooden_candlestick": {
+"solidity": 0.653,
+"thin": 0.004,
+"parts": 1,
+"fine": 2.87,
+"sep": 14.3,
+"score": 78,
+"band": "keyframe-safe"
+},
+"wooden_crate_01": {
+"solidity": 0.994,
+"thin": 0.0,
+"parts": 1,
+"fine": 3.52,
+"sep": 14.2,
+"score": 83,
+"band": "keyframe-safe"
+},
+"wooden_crate_02": {
+"solidity": 1.001,
+"thin": 0.0,
+"parts": 1,
+"fine": 1.89,
+"sep": 17.3,
+"score": 89,
+"band": "keyframe-safe"
+},
+"wooden_cutting_board": {
+"solidity": 0.989,
+"thin": 0.0,
+"parts": 1,
+"fine": 6.3,
+"sep": 13.7,
+"score": 77,
+"band": "keyframe-safe"
+},
+"wooden_display_shelves_01": {
+"solidity": 0.985,
+"thin": 0.001,
+"parts": 1,
+"fine": 1.56,
+"sep": 20.7,
+"score": 91,
+"band": "keyframe-safe"
+},
+"wooden_ladder": {
+"solidity": 0.378,
+"thin": 0.33,
+"parts": 1,
+"fine": 7.23,
+"sep": 13.1,
+"score": 36,
+"band": "avoid near camera / simplify"
+},
+"wooden_ladder_02": {
+"solidity": 0.509,
+"thin": 0.209,
+"parts": 1,
+"fine": 5.44,
+"sep": 13.3,
+"score": 51,
+"band": "check"
+},
+"wooden_lantern_01": {
+"solidity": 0.751,
+"thin": 0.02,
+"parts": 1,
+"fine": 4.14,
+"sep": 28.0,
+"score": 84,
+"band": "keyframe-safe"
+},
+"wooden_military_crate": {
+"solidity": 0.956,
+"thin": 0.001,
+"parts": 1,
+"fine": 4.17,
+"sep": 18.1,
+"score": 84,
+"band": "keyframe-safe"
+},
+"wooden_picnic_table": {
+"solidity": 0.624,
+"thin": 0.002,
+"parts": 1,
+"fine": 5.81,
+"sep": 14.8,
+"score": 70,
+"band": "check"
+},
+"wooden_stool_01": {
+"solidity": 0.316,
+"thin": 0.145,
+"parts": 1,
+"fine": 4.28,
+"sep": 15.1,
+"score": 53,
+"band": "check"
+}
+}

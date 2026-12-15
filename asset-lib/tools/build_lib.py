@@ -74,6 +74,10 @@ for aid,sv in SEED.items():
     e=dict(rick_class=rc,source='own-built' if own else 'Poly Haven',url=('ownbuilt/ownbuilt.py' if own else f'https://polyhaven.com/a/{aid}'),license='own (MVP), no credit needed' if own else 'CC0 1.0',authors=list(info.get('authors',{}).keys()),
            name=info.get('name',aid),dimensions_mm=info.get('dimensions'),polycount=info.get('polycount'),default_material_class=dflt,material_classes=over,
            fetch=(f'blender -b -P ownbuilt/ownbuilt.py -- BUILT {aid}' if own else f'phfetch.py model {aid} 1k'),params=f'params/{aid}.json',status=status,blueprint=f'blueprints/{aid}.md',sheet=f'sheets/{aid}.jpg')
+    gfp=f'{A}/genfit.json'
+    if os.path.exists(gfp):
+        gf=json.load(open(gfp)).get(aid)
+        if gf: e['genfit']=gf   # INFERRED survival-in-AI-video score (tools/genfit.py), keyframe-safe >= 70
     if status=='near': e['near_note']='outside Rick band after 3 rounds (kept own identity or clamp): '+ib
     cat['assets'][aid]=e
     R=refs(rc)

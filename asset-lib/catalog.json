@@ -112,7 +112,16 @@
    "params": "params/barrel_03.json",
    "status": "ok",
    "blueprint": "blueprints/barrel_03.md",
-   "sheet": "sheets/barrel_03.jpg"
+   "sheet": "sheets/barrel_03.jpg",
+   "genfit": {
+    "solidity": 0.971,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 1.02,
+    "sep": 16.4,
+    "score": 91,
+    "band": "keyframe-safe"
+   }
   },
   "wine_barrel_01": {
    "rick_class": "barrel",
@@ -135,7 +144,16 @@
    "params": "params/wine_barrel_01.json",
    "status": "ok",
    "blueprint": "blueprints/wine_barrel_01.md",
-   "sheet": "sheets/wine_barrel_01.jpg"
+   "sheet": "sheets/wine_barrel_01.jpg",
+   "genfit": {
+    "solidity": 0.997,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 3.78,
+    "sep": 14.0,
+    "score": 83,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_crate_01": {
    "rick_class": "crate",
@@ -158,7 +176,16 @@
    "params": "params/wooden_crate_01.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_crate_01.md",
-   "sheet": "sheets/wooden_crate_01.jpg"
+   "sheet": "sheets/wooden_crate_01.jpg",
+   "genfit": {
+    "solidity": 0.994,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 3.52,
+    "sep": 14.2,
+    "score": 83,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_crate_02": {
    "rick_class": "crate",
@@ -182,7 +209,16 @@
    "params": "params/wooden_crate_02.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_crate_02.md",
-   "sheet": "sheets/wooden_crate_02.jpg"
+   "sheet": "sheets/wooden_crate_02.jpg",
+   "genfit": {
+    "solidity": 1.001,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.89,
+    "sep": 17.3,
+    "score": 89,
+    "band": "keyframe-safe"
+   }
   },
   "old_military_crate": {
    "rick_class": "crate",
@@ -205,7 +241,16 @@
    "params": "params/old_military_crate.json",
    "status": "ok",
    "blueprint": "blueprints/old_military_crate.md",
-   "sheet": "sheets/old_military_crate.jpg"
+   "sheet": "sheets/old_military_crate.jpg",
+   "genfit": {
+    "solidity": 0.899,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 5.39,
+    "sep": 13.8,
+    "score": 78,
+    "band": "keyframe-safe"
+   }
   },
   "treasure_chest": {
    "rick_class": "chest",
@@ -228,7 +273,16 @@
    "params": "params/treasure_chest.json",
    "status": "ok",
    "blueprint": "blueprints/treasure_chest.md",
-   "sheet": "sheets/treasure_chest.jpg"
+   "sheet": "sheets/treasure_chest.jpg",
+   "genfit": {
+    "solidity": 0.992,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 5.71,
+    "sep": 9.6,
+    "score": 76,
+    "band": "keyframe-safe"
+   }
   },
   "vintage_suitcase": {
    "rick_class": "chest",
@@ -251,7 +305,16 @@
    "params": "params/vintage_suitcase.json",
    "status": "ok",
    "blueprint": "blueprints/vintage_suitcase.md",
-   "sheet": "sheets/vintage_suitcase.jpg"
+   "sheet": "sheets/vintage_suitcase.jpg",
+   "genfit": {
+    "solidity": 0.89,
+    "thin": 0.003,
+    "parts": 2,
+    "fine": 2.77,
+    "sep": 15.5,
+    "score": 84,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_bucket_01": {
    "rick_class": "washtub",
@@ -274,7 +337,16 @@
    "params": "params/wooden_bucket_01.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_bucket_01.md",
-   "sheet": "sheets/wooden_bucket_01.jpg"
+   "sheet": "sheets/wooden_bucket_01.jpg",
+   "genfit": {
+    "solidity": 0.752,
+    "thin": 0.041,
+    "parts": 1,
+    "fine": 3.24,
+    "sep": 18.3,
+    "score": 80,
+    "band": "keyframe-safe"
+   }
   },
   "wicker_basket_01": {
    "rick_class": "basket",
@@ -297,7 +369,16 @@
    "params": "params/wicker_basket_01.json",
    "status": "ok",
    "blueprint": "blueprints/wicker_basket_01.md",
-   "sheet": "sheets/wicker_basket_01.jpg"
+   "sheet": "sheets/wicker_basket_01.jpg",
+   "genfit": {
+    "solidity": 0.954,
+    "thin": 0.037,
+    "parts": 1,
+    "fine": 17.53,
+    "sep": 22.4,
+    "score": 79,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_ladder": {
    "rick_class": "ladder",
@@ -320,7 +401,16 @@
    "params": "params/wooden_ladder.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_ladder.md",
-   "sheet": "sheets/wooden_ladder.jpg"
+   "sheet": "sheets/wooden_ladder.jpg",
+   "genfit": {
+    "solidity": 0.378,
+    "thin": 0.33,
+    "parts": 1,
+    "fine": 7.23,
+    "sep": 13.1,
+    "score": 36,
+    "band": "avoid near camera / simplify"
+   }
   },
   "wooden_lantern_01": {
    "rick_class": "lantern",
@@ -345,7 +435,16 @@
    "params": "params/wooden_lantern_01.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_lantern_01.md",
-   "sheet": "sheets/wooden_lantern_01.jpg"
+   "sheet": "sheets/wooden_lantern_01.jpg",
+   "genfit": {
+    "solidity": 0.751,
+    "thin": 0.02,
+    "parts": 1,
+    "fine": 4.14,
+    "sep": 28.0,
+    "score": 84,
+    "band": "keyframe-safe"
+   }
   },
   "vintage_oil_lamp": {
    "rick_class": "lantern",
@@ -371,7 +470,16 @@
    "params": "params/vintage_oil_lamp.json",
    "status": "ok",
    "blueprint": "blueprints/vintage_oil_lamp.md",
-   "sheet": "sheets/vintage_oil_lamp.jpg"
+   "sheet": "sheets/vintage_oil_lamp.jpg",
+   "genfit": {
+    "solidity": 0.612,
+    "thin": 0.128,
+    "parts": 1,
+    "fine": 5.11,
+    "sep": 14.5,
+    "score": 62,
+    "band": "check"
+   }
   },
   "street_lamp_01": {
    "rick_class": "lamp post",
@@ -397,7 +505,16 @@
    "params": "params/street_lamp_01.json",
    "status": "ok",
    "blueprint": "blueprints/street_lamp_01.md",
-   "sheet": "sheets/street_lamp_01.jpg"
+   "sheet": "sheets/street_lamp_01.jpg",
+   "genfit": {
+    "solidity": 0.349,
+    "thin": 0.39,
+    "parts": 1,
+    "fine": 6.38,
+    "sep": 27.5,
+    "score": 41,
+    "band": "avoid near camera / simplify"
+   }
   },
   "street_lamp_02": {
    "rick_class": "lamp post",
@@ -423,7 +540,16 @@
    "params": "params/street_lamp_02.json",
    "status": "ok",
    "blueprint": "blueprints/street_lamp_02.md",
-   "sheet": "sheets/street_lamp_02.jpg"
+   "sheet": "sheets/street_lamp_02.jpg",
+   "genfit": {
+    "solidity": 0.555,
+    "thin": 0.131,
+    "parts": 1,
+    "fine": 4.02,
+    "sep": 29.0,
+    "score": 70,
+    "band": "check"
+   }
   },
   "fire_hydrant": {
    "rick_class": "street prop",
@@ -446,7 +572,16 @@
    "params": "params/fire_hydrant.json",
    "status": "ok",
    "blueprint": "blueprints/fire_hydrant.md",
-   "sheet": "sheets/fire_hydrant.jpg"
+   "sheet": "sheets/fire_hydrant.jpg",
+   "genfit": {
+    "solidity": 0.516,
+    "thin": 0.004,
+    "parts": 2,
+    "fine": 4.39,
+    "sep": 15.9,
+    "score": 68,
+    "band": "check"
+   }
   },
   "tool_cart": {
    "rick_class": "tool rack",
@@ -469,7 +604,16 @@
    "params": "params/tool_cart.json",
    "status": "ok",
    "blueprint": "blueprints/tool_cart.md",
-   "sheet": "sheets/tool_cart.jpg"
+   "sheet": "sheets/tool_cart.jpg",
+   "genfit": {
+    "solidity": 0.592,
+    "thin": 0.058,
+    "parts": 1,
+    "fine": 4.3,
+    "sep": 14.6,
+    "score": 68,
+    "band": "check"
+   }
   },
   "metal_tool_chest": {
    "rick_class": "chest",
@@ -493,7 +637,16 @@
    "params": "params/metal_tool_chest.json",
    "status": "ok",
    "blueprint": "blueprints/metal_tool_chest.md",
-   "sheet": "sheets/metal_tool_chest.jpg"
+   "sheet": "sheets/metal_tool_chest.jpg",
+   "genfit": {
+    "solidity": 0.941,
+    "thin": 0.003,
+    "parts": 1,
+    "fine": 5.46,
+    "sep": 11.9,
+    "score": 77,
+    "band": "keyframe-safe"
+   }
   },
   "hand_truck": {
    "rick_class": "cart",
@@ -516,7 +669,16 @@
    "params": "params/hand_truck.json",
    "status": "ok",
    "blueprint": "blueprints/hand_truck.md",
-   "sheet": "sheets/hand_truck.jpg"
+   "sheet": "sheets/hand_truck.jpg",
+   "genfit": {
+    "solidity": 0.284,
+    "thin": 0.796,
+    "parts": 1,
+    "fine": 6.33,
+    "sep": 12.4,
+    "score": 31,
+    "band": "avoid near camera / simplify"
+   }
   },
   "wooden_axe": {
    "rick_class": "tool",
@@ -539,7 +701,16 @@
    "params": "params/wooden_axe.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_axe.md",
-   "sheet": "sheets/wooden_axe.jpg"
+   "sheet": "sheets/wooden_axe.jpg",
+   "genfit": {
+    "solidity": 0.497,
+    "thin": 0.092,
+    "parts": 1,
+    "fine": 3.67,
+    "sep": 27.6,
+    "score": 71,
+    "band": "keyframe-safe"
+   }
   },
   "jug_01": {
    "rick_class": "jar",
@@ -562,7 +733,16 @@
    "params": "params/jug_01.json",
    "status": "ok",
    "blueprint": "blueprints/jug_01.md",
-   "sheet": "sheets/jug_01.jpg"
+   "sheet": "sheets/jug_01.jpg",
+   "genfit": {
+    "solidity": 0.914,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 1.67,
+    "sep": 4.6,
+    "score": 83,
+    "band": "keyframe-safe"
+   }
   },
   "brass_pot_01": {
    "rick_class": "pot",
@@ -585,7 +765,16 @@
    "params": "params/brass_pot_01.json",
    "status": "ok",
    "blueprint": "blueprints/brass_pot_01.md",
-   "sheet": "sheets/brass_pot_01.jpg"
+   "sheet": "sheets/brass_pot_01.jpg",
+   "genfit": {
+    "solidity": 0.941,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.75,
+    "sep": 16.5,
+    "score": 89,
+    "band": "keyframe-safe"
+   }
   },
   "wine_bottles_01": {
    "rick_class": "bottle",
@@ -609,7 +798,16 @@
    "params": "params/wine_bottles_01.json",
    "status": "ok",
    "blueprint": "blueprints/wine_bottles_01.md",
-   "sheet": "sheets/wine_bottles_01.jpg"
+   "sheet": "sheets/wine_bottles_01.jpg",
+   "genfit": {
+    "solidity": 0.397,
+    "thin": 0.002,
+    "parts": 4,
+    "fine": 9.12,
+    "sep": 25.9,
+    "score": 61,
+    "band": "check"
+   }
   },
   "mantel_clock_01": {
    "rick_class": "clock",
@@ -635,7 +833,16 @@
    "params": "params/mantel_clock_01.json",
    "status": "ok",
    "blueprint": "blueprints/mantel_clock_01.md",
-   "sheet": "sheets/mantel_clock_01.jpg"
+   "sheet": "sheets/mantel_clock_01.jpg",
+   "genfit": {
+    "solidity": 0.894,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 4.73,
+    "sep": 15.6,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
   },
   "vintage_radio_transceiver": {
    "rick_class": "radio",
@@ -658,7 +865,16 @@
    "params": "params/vintage_radio_transceiver.json",
    "status": "ok",
    "blueprint": "blueprints/vintage_radio_transceiver.md",
-   "sheet": "sheets/vintage_radio_transceiver.jpg"
+   "sheet": "sheets/vintage_radio_transceiver.jpg",
+   "genfit": {
+    "solidity": 0.532,
+    "thin": 0.087,
+    "parts": 1,
+    "fine": 7.05,
+    "sep": 19.8,
+    "score": 62,
+    "band": "check"
+   }
   },
   "painted_wooden_chair_01": {
    "rick_class": "chair",
@@ -681,7 +897,16 @@
    "params": "params/painted_wooden_chair_01.json",
    "status": "ok",
    "blueprint": "blueprints/painted_wooden_chair_01.md",
-   "sheet": "sheets/painted_wooden_chair_01.jpg"
+   "sheet": "sheets/painted_wooden_chair_01.jpg",
+   "genfit": {
+    "solidity": 0.505,
+    "thin": 0.167,
+    "parts": 1,
+    "fine": 3.81,
+    "sep": 45.9,
+    "score": 66,
+    "band": "check"
+   }
   },
   "dining_chair_02": {
    "rick_class": "chair",
@@ -704,7 +929,16 @@
    "params": "params/dining_chair_02.json",
    "status": "ok",
    "blueprint": "blueprints/dining_chair_02.md",
-   "sheet": "sheets/dining_chair_02.jpg"
+   "sheet": "sheets/dining_chair_02.jpg",
+   "genfit": {
+    "solidity": 0.658,
+    "thin": 0.015,
+    "parts": 1,
+    "fine": 1.3,
+    "sep": 21.6,
+    "score": 85,
+    "band": "keyframe-safe"
+   }
   },
   "painted_wooden_table": {
    "rick_class": "table",
@@ -727,7 +961,16 @@
    "params": "params/painted_wooden_table.json",
    "status": "ok",
    "blueprint": "blueprints/painted_wooden_table.md",
-   "sheet": "sheets/painted_wooden_table.jpg"
+   "sheet": "sheets/painted_wooden_table.jpg",
+   "genfit": {
+    "solidity": 0.436,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 2.38,
+    "sep": 4.6,
+    "score": 67,
+    "band": "check"
+   }
   },
   "round_wooden_table_01": {
    "rick_class": "table",
@@ -751,6 +994,15 @@
    "status": "near",
    "blueprint": "blueprints/round_wooden_table_01.md",
    "sheet": "sheets/round_wooden_table_01.jpg",
+   "genfit": {
+    "solidity": 0.288,
+    "thin": 0.005,
+    "parts": 1,
+    "fine": 2.07,
+    "sep": 25.6,
+    "score": 72,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): round_wooden_table_01:L47/56,C35/34"
   },
   "metal_office_desk": {
@@ -774,7 +1026,16 @@
    "params": "params/metal_office_desk.json",
    "status": "ok",
    "blueprint": "blueprints/metal_office_desk.md",
-   "sheet": "sheets/metal_office_desk.jpg"
+   "sheet": "sheets/metal_office_desk.jpg",
+   "genfit": {
+    "solidity": 0.797,
+    "thin": 0.007,
+    "parts": 1,
+    "fine": 3.01,
+    "sep": 17.3,
+    "score": 84,
+    "band": "keyframe-safe"
+   }
   },
   "painted_wooden_bench": {
    "rick_class": "bench",
@@ -797,7 +1058,16 @@
    "params": "params/painted_wooden_bench.json",
    "status": "ok",
    "blueprint": "blueprints/painted_wooden_bench.md",
-   "sheet": "sheets/painted_wooden_bench.jpg"
+   "sheet": "sheets/painted_wooden_bench.jpg",
+   "genfit": {
+    "solidity": 0.734,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 2.84,
+    "sep": 14.3,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
   },
   "painted_wooden_cabinet": {
    "rick_class": "cabinet",
@@ -820,7 +1090,16 @@
    "params": "params/painted_wooden_cabinet.json",
    "status": "ok",
    "blueprint": "blueprints/painted_wooden_cabinet.md",
-   "sheet": "sheets/painted_wooden_cabinet.jpg"
+   "sheet": "sheets/painted_wooden_cabinet.jpg",
+   "genfit": {
+    "solidity": 0.947,
+    "thin": 0.002,
+    "parts": 1,
+    "fine": 4.17,
+    "sep": 28.5,
+    "score": 89,
+    "band": "keyframe-safe"
+   }
   },
   "painted_wooden_sofa": {
    "rick_class": "sofa",
@@ -843,7 +1122,16 @@
    "params": "params/painted_wooden_sofa.json",
    "status": "ok",
    "blueprint": "blueprints/painted_wooden_sofa.md",
-   "sheet": "sheets/painted_wooden_sofa.jpg"
+   "sheet": "sheets/painted_wooden_sofa.jpg",
+   "genfit": {
+    "solidity": 0.806,
+    "thin": 0.009,
+    "parts": 1,
+    "fine": 4.09,
+    "sep": 1.3,
+    "score": 73,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_stool_01": {
    "rick_class": "stool",
@@ -867,6 +1155,15 @@
    "status": "near",
    "blueprint": "blueprints/wooden_stool_01.md",
    "sheet": "sheets/wooden_stool_01.jpg",
+   "genfit": {
+    "solidity": 0.316,
+    "thin": 0.145,
+    "parts": 1,
+    "fine": 4.28,
+    "sep": 15.1,
+    "score": 53,
+    "band": "check"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): wooden_stool_01:L56/56,C16/34"
   },
   "old_bed_frame": {
@@ -890,7 +1187,16 @@
    "params": "params/old_bed_frame.json",
    "status": "ok",
    "blueprint": "blueprints/old_bed_frame.md",
-   "sheet": "sheets/old_bed_frame.jpg"
+   "sheet": "sheets/old_bed_frame.jpg",
+   "genfit": {
+    "solidity": 0.265,
+    "thin": 0.651,
+    "parts": 1,
+    "fine": 3.57,
+    "sep": 27.5,
+    "score": 44,
+    "band": "avoid near camera / simplify"
+   }
   },
   "wooden_bookshelf_worn": {
    "rick_class": "shelf",
@@ -913,7 +1219,16 @@
    "params": "params/wooden_bookshelf_worn.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_bookshelf_worn.md",
-   "sheet": "sheets/wooden_bookshelf_worn.jpg"
+   "sheet": "sheets/wooden_bookshelf_worn.jpg",
+   "genfit": {
+    "solidity": 0.786,
+    "thin": 0.021,
+    "parts": 1,
+    "fine": 9.12,
+    "sep": 23.7,
+    "score": 78,
+    "band": "keyframe-safe"
+   }
   },
   "vintage_grandfather_clock_01": {
    "rick_class": "clock",
@@ -939,7 +1254,16 @@
    "params": "params/vintage_grandfather_clock_01.json",
    "status": "ok",
    "blueprint": "blueprints/vintage_grandfather_clock_01.md",
-   "sheet": "sheets/vintage_grandfather_clock_01.jpg"
+   "sheet": "sheets/vintage_grandfather_clock_01.jpg",
+   "genfit": {
+    "solidity": 0.811,
+    "thin": 0.02,
+    "parts": 1,
+    "fine": 4.97,
+    "sep": 18.7,
+    "score": 79,
+    "band": "keyframe-safe"
+   }
   },
   "large_castle_door": {
    "rick_class": "door",
@@ -962,7 +1286,16 @@
    "params": "params/large_castle_door.json",
    "status": "ok",
    "blueprint": "blueprints/large_castle_door.md",
-   "sheet": "sheets/large_castle_door.jpg"
+   "sheet": "sheets/large_castle_door.jpg",
+   "genfit": {
+    "solidity": 0.98,
+    "thin": 0.008,
+    "parts": 1,
+    "fine": 7.19,
+    "sep": 12.4,
+    "score": 76,
+    "band": "keyframe-safe"
+   }
   },
   "jacaranda_tree": {
    "rick_class": "tree",
@@ -989,6 +1322,15 @@
    "status": "near",
    "blueprint": "blueprints/jacaranda_tree.md",
    "sheet": "sheets/jacaranda_tree.jpg",
+   "genfit": {
+    "solidity": 0.59,
+    "thin": 0.483,
+    "parts": 1,
+    "fine": 19.68,
+    "sep": 24.9,
+    "score": 48,
+    "band": "avoid near camera / simplify"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): jacaranda_tree_leaves:L36/57,C39/40"
   },
   "island_tree_02": {
@@ -1016,6 +1358,15 @@
    "status": "near",
    "blueprint": "blueprints/island_tree_02.md",
    "sheet": "sheets/island_tree_02.jpg",
+   "genfit": {
+    "solidity": 0.541,
+    "thin": 0.517,
+    "parts": 2,
+    "fine": 17.0,
+    "sep": 15.0,
+    "score": 40,
+    "band": "avoid near camera / simplify"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): island_tree_02:L53/55,C5/18"
   },
   "fir_tree_01": {
@@ -1042,7 +1393,16 @@
    "params": "params/fir_tree_01.json",
    "status": "ok",
    "blueprint": "blueprints/fir_tree_01.md",
-   "sheet": "sheets/fir_tree_01.jpg"
+   "sheet": "sheets/fir_tree_01.jpg",
+   "genfit": {
+    "solidity": 0.29,
+    "thin": 0.954,
+    "parts": 5,
+    "fine": 10.52,
+    "sep": 16.1,
+    "score": 26,
+    "band": "avoid near camera / simplify"
+   }
   },
   "pine_tree_01": {
    "rick_class": "tree",
@@ -1068,7 +1428,16 @@
    "params": "params/pine_tree_01.json",
    "status": "ok",
    "blueprint": "blueprints/pine_tree_01.md",
-   "sheet": "sheets/pine_tree_01.jpg"
+   "sheet": "sheets/pine_tree_01.jpg",
+   "genfit": {
+    "solidity": 0.306,
+    "thin": 1.0,
+    "parts": 1,
+    "fine": 7.74,
+    "sep": 16.9,
+    "score": 34,
+    "band": "avoid near camera / simplify"
+   }
   },
   "tree_small_02": {
    "rick_class": "tree",
@@ -1093,7 +1462,16 @@
    "params": "params/tree_small_02.json",
    "status": "ok",
    "blueprint": "blueprints/tree_small_02.md",
-   "sheet": "sheets/tree_small_02.jpg"
+   "sheet": "sheets/tree_small_02.jpg",
+   "genfit": {
+    "solidity": 0.434,
+    "thin": 0.914,
+    "parts": 1,
+    "fine": 16.4,
+    "sep": 16.1,
+    "score": 38,
+    "band": "avoid near camera / simplify"
+   }
   },
   "cement_bag": {
    "rick_class": "sack",
@@ -1116,7 +1494,16 @@
    "params": "params/cement_bag.json",
    "status": "ok",
    "blueprint": "blueprints/cement_bag.md",
-   "sheet": "sheets/cement_bag.jpg"
+   "sheet": "sheets/cement_bag.jpg",
+   "genfit": {
+    "solidity": 0.993,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 2.1,
+    "sep": 20.5,
+    "score": 90,
+    "band": "keyframe-safe"
+   }
   },
   "rusted_spade_01": {
    "rick_class": "tool",
@@ -1139,7 +1526,16 @@
    "params": "params/rusted_spade_01.json",
    "status": "ok",
    "blueprint": "blueprints/rusted_spade_01.md",
-   "sheet": "sheets/rusted_spade_01.jpg"
+   "sheet": "sheets/rusted_spade_01.jpg",
+   "genfit": {
+    "solidity": 0.428,
+    "thin": 0.456,
+    "parts": 1,
+    "fine": 3.54,
+    "sep": 19.1,
+    "score": 46,
+    "band": "avoid near camera / simplify"
+   }
   },
   "large_iron_gate": {
    "rick_class": "gate",
@@ -1162,7 +1558,16 @@
    "params": "params/large_iron_gate.json",
    "status": "ok",
    "blueprint": "blueprints/large_iron_gate.md",
-   "sheet": "sheets/large_iron_gate.jpg"
+   "sheet": "sheets/large_iron_gate.jpg",
+   "genfit": {
+    "solidity": 0.28,
+    "thin": 0.982,
+    "parts": 1,
+    "fine": 8.38,
+    "sep": 26.7,
+    "score": 38,
+    "band": "avoid near camera / simplify"
+   }
   },
   "potted_plant_01": {
    "rick_class": "potted plant",
@@ -1187,7 +1592,16 @@
    "params": "params/potted_plant_01.json",
    "status": "ok",
    "blueprint": "blueprints/potted_plant_01.md",
-   "sheet": "sheets/potted_plant_01.jpg"
+   "sheet": "sheets/potted_plant_01.jpg",
+   "genfit": {
+    "solidity": 0.608,
+    "thin": 0.338,
+    "parts": 1,
+    "fine": 5.74,
+    "sep": 18.2,
+    "score": 47,
+    "band": "avoid near camera / simplify"
+   }
   },
   "potted_plant_02": {
    "rick_class": "potted plant",
@@ -1212,7 +1626,16 @@
    "params": "params/potted_plant_02.json",
    "status": "ok",
    "blueprint": "blueprints/potted_plant_02.md",
-   "sheet": "sheets/potted_plant_02.jpg"
+   "sheet": "sheets/potted_plant_02.jpg",
+   "genfit": {
+    "solidity": 0.746,
+    "thin": 0.069,
+    "parts": 1,
+    "fine": 5.41,
+    "sep": 18.6,
+    "score": 72,
+    "band": "keyframe-safe"
+   }
   },
   "planter_pot_clay": {
    "rick_class": "pot",
@@ -1235,7 +1658,16 @@
    "params": "params/planter_pot_clay.json",
    "status": "ok",
    "blueprint": "blueprints/planter_pot_clay.md",
-   "sheet": "sheets/planter_pot_clay.jpg"
+   "sheet": "sheets/planter_pot_clay.jpg",
+   "genfit": {
+    "solidity": 0.966,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.05,
+    "sep": 22.5,
+    "score": 94,
+    "band": "keyframe-safe"
+   }
   },
   "television_02": {
    "rick_class": "monitor",
@@ -1258,7 +1690,16 @@
    "params": "params/television_02.json",
    "status": "ok",
    "blueprint": "blueprints/television_02.md",
-   "sheet": "sheets/television_02.jpg"
+   "sheet": "sheets/television_02.jpg",
+   "genfit": {
+    "solidity": 0.989,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 3.57,
+    "sep": 13.9,
+    "score": 83,
+    "band": "keyframe-safe"
+   }
   },
   "brass_candleholders": {
    "rick_class": "candle",
@@ -1284,7 +1725,16 @@
    "params": "params/brass_candleholders.json",
    "status": "ok",
    "blueprint": "blueprints/brass_candleholders.md",
-   "sheet": "sheets/brass_candleholders.jpg"
+   "sheet": "sheets/brass_candleholders.jpg",
+   "genfit": {
+    "solidity": 0.2,
+    "thin": 0.536,
+    "parts": 3,
+    "fine": 13.18,
+    "sep": 8.7,
+    "score": 23,
+    "band": "avoid near camera / simplify"
+   }
   },
   "book_encyclopedia_set_01": {
    "rick_class": "books",
@@ -1309,7 +1759,16 @@
    "params": "params/book_encyclopedia_set_01.json",
    "status": "ok",
    "blueprint": "blueprints/book_encyclopedia_set_01.md",
-   "sheet": "sheets/book_encyclopedia_set_01.jpg"
+   "sheet": "sheets/book_encyclopedia_set_01.jpg",
+   "genfit": {
+    "solidity": 0.994,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 7.73,
+    "sep": 22.3,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
   },
   "cannon_01": {
    "rick_class": "cannon",
@@ -1333,7 +1792,16 @@
    "params": "params/cannon_01.json",
    "status": "ok",
    "blueprint": "blueprints/cannon_01.md",
-   "sheet": "sheets/cannon_01.jpg"
+   "sheet": "sheets/cannon_01.jpg",
+   "genfit": {
+    "solidity": 0.8,
+    "thin": 0.002,
+    "parts": 2,
+    "fine": 4.03,
+    "sep": 31.1,
+    "score": 86,
+    "band": "keyframe-safe"
+   }
   },
   "kite_shield": {
    "rick_class": "armor stand",
@@ -1358,7 +1826,16 @@
    "params": "params/kite_shield.json",
    "status": "ok",
    "blueprint": "blueprints/kite_shield.md",
-   "sheet": "sheets/kite_shield.jpg"
+   "sheet": "sheets/kite_shield.jpg",
+   "genfit": {
+    "solidity": 0.992,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 4.35,
+    "sep": 7.5,
+    "score": 78,
+    "band": "keyframe-safe"
+   }
   },
   "tree_stump_01": {
    "rick_class": "tree",
@@ -1381,7 +1858,16 @@
    "params": "params/tree_stump_01.json",
    "status": "ok",
    "blueprint": "blueprints/tree_stump_01.md",
-   "sheet": "sheets/tree_stump_01.jpg"
+   "sheet": "sheets/tree_stump_01.jpg",
+   "genfit": {
+    "solidity": 0.95,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 11.19,
+    "sep": 8.0,
+    "score": 74,
+    "band": "keyframe-safe"
+   }
   },
   "boulder_01": {
    "rick_class": "rock",
@@ -1404,7 +1890,16 @@
    "params": "params/boulder_01.json",
    "status": "ok",
    "blueprint": "blueprints/boulder_01.md",
-   "sheet": "sheets/boulder_01.jpg"
+   "sheet": "sheets/boulder_01.jpg",
+   "genfit": {
+    "solidity": 0.924,
+    "thin": 0.002,
+    "parts": 1,
+    "fine": 7.95,
+    "sep": 22.0,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_military_crate": {
    "rick_class": "crate",
@@ -1427,7 +1922,16 @@
    "params": "params/wooden_military_crate.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_military_crate.md",
-   "sheet": "sheets/wooden_military_crate.jpg"
+   "sheet": "sheets/wooden_military_crate.jpg",
+   "genfit": {
+    "solidity": 0.956,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 4.17,
+    "sep": 18.1,
+    "score": 84,
+    "band": "keyframe-safe"
+   }
   },
   "metal_jerrycan": {
    "rick_class": "jar",
@@ -1450,7 +1954,16 @@
    "params": "params/metal_jerrycan.json",
    "status": "ok",
    "blueprint": "blueprints/metal_jerrycan.md",
-   "sheet": "sheets/metal_jerrycan.jpg"
+   "sheet": "sheets/metal_jerrycan.jpg",
+   "genfit": {
+    "solidity": 0.983,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 1.43,
+    "sep": 15.8,
+    "score": 89,
+    "band": "keyframe-safe"
+   }
   },
   "metal_trash_can": {
    "rick_class": "street prop",
@@ -1473,7 +1986,16 @@
    "params": "params/metal_trash_can.json",
    "status": "ok",
    "blueprint": "blueprints/metal_trash_can.md",
-   "sheet": "sheets/metal_trash_can.jpg"
+   "sheet": "sheets/metal_trash_can.jpg",
+   "genfit": {
+    "solidity": 0.805,
+    "thin": 0.004,
+    "parts": 2,
+    "fine": 4.31,
+    "sep": 24.9,
+    "score": 83,
+    "band": "keyframe-safe"
+   }
   },
   "old_tyre": {
    "rick_class": "tire",
@@ -1496,7 +2018,16 @@
    "params": "params/old_tyre.json",
    "status": "ok",
    "blueprint": "blueprints/old_tyre.md",
-   "sheet": "sheets/old_tyre.jpg"
+   "sheet": "sheets/old_tyre.jpg",
+   "genfit": {
+    "solidity": 0.823,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.36,
+    "sep": 35.3,
+    "score": 96,
+    "band": "keyframe-safe"
+   }
   },
   "lifebuoy": {
    "rick_class": "harbour prop",
@@ -1519,7 +2050,16 @@
    "params": "params/lifebuoy.json",
    "status": "ok",
    "blueprint": "blueprints/lifebuoy.md",
-   "sheet": "sheets/lifebuoy.jpg"
+   "sheet": "sheets/lifebuoy.jpg",
+   "genfit": {
+    "solidity": 0.659,
+    "thin": 0.035,
+    "parts": 1,
+    "fine": 2.93,
+    "sep": 15.6,
+    "score": 76,
+    "band": "keyframe-safe"
+   }
   },
   "ocean_buoy": {
    "rick_class": "harbour prop",
@@ -1542,7 +2082,16 @@
    "params": "params/ocean_buoy.json",
    "status": "ok",
    "blueprint": "blueprints/ocean_buoy.md",
-   "sheet": "sheets/ocean_buoy.jpg"
+   "sheet": "sheets/ocean_buoy.jpg",
+   "genfit": {
+    "solidity": 0.631,
+    "thin": 0.157,
+    "parts": 1,
+    "fine": 4.49,
+    "sep": 19.4,
+    "score": 65,
+    "band": "check"
+   }
   },
   "wooden_ladder_02": {
    "rick_class": "ladder",
@@ -1565,7 +2114,16 @@
    "params": "params/wooden_ladder_02.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_ladder_02.md",
-   "sheet": "sheets/wooden_ladder_02.jpg"
+   "sheet": "sheets/wooden_ladder_02.jpg",
+   "genfit": {
+    "solidity": 0.509,
+    "thin": 0.209,
+    "parts": 1,
+    "fine": 5.44,
+    "sep": 13.3,
+    "score": 51,
+    "band": "check"
+   }
   },
   "horse_statue_01": {
    "rick_class": "statue",
@@ -1591,6 +2149,15 @@
    "status": "near",
    "blueprint": "blueprints/horse_statue_01.md",
    "sheet": "sheets/horse_statue_01.jpg",
+   "genfit": {
+    "solidity": 0.642,
+    "thin": 0.037,
+    "parts": 1,
+    "fine": 4.58,
+    "sep": 27.9,
+    "score": 77,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): horse_statue_01_base:L47/55,C32/15"
   },
   "plastic_crate_01": {
@@ -1614,7 +2181,16 @@
    "params": "params/plastic_crate_01.json",
    "status": "ok",
    "blueprint": "blueprints/plastic_crate_01.md",
-   "sheet": "sheets/plastic_crate_01.jpg"
+   "sheet": "sheets/plastic_crate_01.jpg",
+   "genfit": {
+    "solidity": 0.971,
+    "thin": 0.051,
+    "parts": 1,
+    "fine": 4.1,
+    "sep": 33.7,
+    "score": 86,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_bucket_02": {
    "rick_class": "washtub",
@@ -1637,7 +2213,16 @@
    "params": "params/wooden_bucket_02.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_bucket_02.md",
-   "sheet": "sheets/wooden_bucket_02.jpg"
+   "sheet": "sheets/wooden_bucket_02.jpg",
+   "genfit": {
+    "solidity": 0.989,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 3.62,
+    "sep": 21.5,
+    "score": 87,
+    "band": "keyframe-safe"
+   }
   },
   "wicker_basket_02": {
    "rick_class": "basket",
@@ -1660,7 +2245,16 @@
    "params": "params/wicker_basket_02.json",
    "status": "ok",
    "blueprint": "blueprints/wicker_basket_02.md",
-   "sheet": "sheets/wicker_basket_02.jpg"
+   "sheet": "sheets/wicker_basket_02.jpg",
+   "genfit": {
+    "solidity": 0.904,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 5.51,
+    "sep": 19.0,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
   },
   "lantern_chandelier_01": {
    "rick_class": "lantern",
@@ -1686,7 +2280,16 @@
    "params": "params/lantern_chandelier_01.json",
    "status": "ok",
    "blueprint": "blueprints/lantern_chandelier_01.md",
-   "sheet": "sheets/lantern_chandelier_01.jpg"
+   "sheet": "sheets/lantern_chandelier_01.jpg",
+   "genfit": {
+    "solidity": 0.59,
+    "thin": 0.102,
+    "parts": 1,
+    "fine": 6.23,
+    "sep": 32.3,
+    "score": 68,
+    "band": "check"
+   }
   },
   "vintage_telephone_wall_clock": {
    "rick_class": "phone",
@@ -1712,6 +2315,15 @@
    "status": "near",
    "blueprint": "blueprints/vintage_telephone_wall_clock.md",
    "sheet": "sheets/vintage_telephone_wall_clock.jpg",
+   "genfit": {
+    "solidity": 0.925,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 2.4,
+    "sep": 25.4,
+    "score": 92,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): vintage_telephone_wall_clock:L35/56,C38/40"
   },
   "hanging_industrial_lamp": {
@@ -1737,7 +2349,16 @@
    "params": "params/hanging_industrial_lamp.json",
    "status": "ok",
    "blueprint": "blueprints/hanging_industrial_lamp.md",
-   "sheet": "sheets/hanging_industrial_lamp.jpg"
+   "sheet": "sheets/hanging_industrial_lamp.jpg",
+   "genfit": {
+    "solidity": 0.515,
+    "thin": 0.087,
+    "parts": 1,
+    "fine": 3.6,
+    "sep": 12.4,
+    "score": 64,
+    "band": "check"
+   }
   },
   "wooden_candlestick": {
    "rick_class": "candle",
@@ -1760,7 +2381,16 @@
    "params": "params/wooden_candlestick.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_candlestick.md",
-   "sheet": "sheets/wooden_candlestick.jpg"
+   "sheet": "sheets/wooden_candlestick.jpg",
+   "genfit": {
+    "solidity": 0.653,
+    "thin": 0.004,
+    "parts": 1,
+    "fine": 2.87,
+    "sep": 14.3,
+    "score": 78,
+    "band": "keyframe-safe"
+   }
   },
   "small_oil_can_01": {
    "rick_class": "jar",
@@ -1783,7 +2413,16 @@
    "params": "params/small_oil_can_01.json",
    "status": "ok",
    "blueprint": "blueprints/small_oil_can_01.md",
-   "sheet": "sheets/small_oil_can_01.jpg"
+   "sheet": "sheets/small_oil_can_01.jpg",
+   "genfit": {
+    "solidity": 0.495,
+    "thin": 0.047,
+    "parts": 1,
+    "fine": 5.25,
+    "sep": 19.6,
+    "score": 66,
+    "band": "check"
+   }
   },
   "handcart": {
    "rick_class": "cart",
@@ -1802,7 +2441,16 @@
    "params": "params/handcart.json",
    "status": "ok",
    "blueprint": "blueprints/handcart.md",
-   "sheet": "sheets/handcart.jpg"
+   "sheet": "sheets/handcart.jpg",
+   "genfit": {
+    "solidity": 0.628,
+    "thin": 0.042,
+    "parts": 2,
+    "fine": 6.12,
+    "sep": 14.0,
+    "score": 64,
+    "band": "check"
+   }
   },
   "ridge_tent": {
    "rick_class": "tent",
@@ -1824,7 +2472,16 @@
    "params": "params/ridge_tent.json",
    "status": "ok",
    "blueprint": "blueprints/ridge_tent.md",
-   "sheet": "sheets/ridge_tent.jpg"
+   "sheet": "sheets/ridge_tent.jpg",
+   "genfit": {
+    "solidity": 0.852,
+    "thin": 0.005,
+    "parts": 1,
+    "fine": 1.55,
+    "sep": 7.6,
+    "score": 85,
+    "band": "keyframe-safe"
+   }
   },
   "banner_hanging": {
    "rick_class": "banner",
@@ -1845,7 +2502,16 @@
    "params": "params/banner_hanging.json",
    "status": "ok",
    "blueprint": "blueprints/banner_hanging.md",
-   "sheet": "sheets/banner_hanging.jpg"
+   "sheet": "sheets/banner_hanging.jpg",
+   "genfit": {
+    "solidity": 0.631,
+    "thin": 0.01,
+    "parts": 2,
+    "fine": 2.79,
+    "sep": 24.6,
+    "score": 80,
+    "band": "keyframe-safe"
+   }
   },
   "minecart": {
    "rick_class": "minecart",
@@ -1865,7 +2531,16 @@
    "params": "params/minecart.json",
    "status": "ok",
    "blueprint": "blueprints/minecart.md",
-   "sheet": "sheets/minecart.jpg"
+   "sheet": "sheets/minecart.jpg",
+   "genfit": {
+    "solidity": 0.877,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.97,
+    "sep": 18.0,
+    "score": 89,
+    "band": "keyframe-safe"
+   }
   },
   "rail_track_4m": {
    "rick_class": "rail track",
@@ -1885,7 +2560,16 @@
    "params": "params/rail_track_4m.json",
    "status": "ok",
    "blueprint": "blueprints/rail_track_4m.md",
-   "sheet": "sheets/rail_track_4m.jpg"
+   "sheet": "sheets/rail_track_4m.jpg",
+   "genfit": {
+    "solidity": 0.875,
+    "thin": 0.002,
+    "parts": 1,
+    "fine": 8.78,
+    "sep": 21.8,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
   },
   "Barrel_01": {
    "rick_class": "barrel",
@@ -1902,7 +2586,16 @@
    "params": "params/Barrel_01.json",
    "status": "ok",
    "blueprint": "blueprints/Barrel_01.md",
-   "sheet": "sheets/Barrel_01.jpg"
+   "sheet": "sheets/Barrel_01.jpg",
+   "genfit": {
+    "solidity": 0.982,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 1.45,
+    "sep": 18.0,
+    "score": 90,
+    "band": "keyframe-safe"
+   }
   },
   "Barrel_02": {
    "rick_class": "barrel",
@@ -1919,7 +2612,16 @@
    "params": "params/Barrel_02.json",
    "status": "ok",
    "blueprint": "blueprints/Barrel_02.md",
-   "sheet": "sheets/Barrel_02.jpg"
+   "sheet": "sheets/Barrel_02.jpg",
+   "genfit": {
+    "solidity": 0.994,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 0.9,
+    "sep": 22.7,
+    "score": 94,
+    "band": "keyframe-safe"
+   }
   },
   "cardboard_box_01": {
    "rick_class": "crate",
@@ -1936,7 +2638,16 @@
    "params": "params/cardboard_box_01.json",
    "status": "ok",
    "blueprint": "blueprints/cardboard_box_01.md",
-   "sheet": "sheets/cardboard_box_01.jpg"
+   "sheet": "sheets/cardboard_box_01.jpg",
+   "genfit": {
+    "solidity": 0.987,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.72,
+    "sep": 16.6,
+    "score": 89,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_picnic_table": {
    "rick_class": "table",
@@ -1953,7 +2664,16 @@
    "params": "params/wooden_picnic_table.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_picnic_table.md",
-   "sheet": "sheets/wooden_picnic_table.jpg"
+   "sheet": "sheets/wooden_picnic_table.jpg",
+   "genfit": {
+    "solidity": 0.624,
+    "thin": 0.002,
+    "parts": 1,
+    "fine": 5.81,
+    "sep": 14.8,
+    "score": 70,
+    "band": "check"
+   }
   },
   "WoodenChair_01": {
    "rick_class": "chair",
@@ -1970,7 +2690,16 @@
    "params": "params/WoodenChair_01.json",
    "status": "ok",
    "blueprint": "blueprints/WoodenChair_01.md",
-   "sheet": "sheets/WoodenChair_01.jpg"
+   "sheet": "sheets/WoodenChair_01.jpg",
+   "genfit": {
+    "solidity": 0.51,
+    "thin": 0.513,
+    "parts": 1,
+    "fine": 7.74,
+    "sep": 10.0,
+    "score": 38,
+    "band": "avoid near camera / simplify"
+   }
   },
   "WoodenTable_01": {
    "rick_class": "table",
@@ -1987,7 +2716,16 @@
    "params": "params/WoodenTable_01.json",
    "status": "ok",
    "blueprint": "blueprints/WoodenTable_01.md",
-   "sheet": "sheets/WoodenTable_01.jpg"
+   "sheet": "sheets/WoodenTable_01.jpg",
+   "genfit": {
+    "solidity": 0.49,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 7.71,
+    "sep": 14.1,
+    "score": 64,
+    "band": "check"
+   }
   },
   "ArmChair_01": {
    "rick_class": "armchair",
@@ -2004,7 +2742,16 @@
    "params": "params/ArmChair_01.json",
    "status": "ok",
    "blueprint": "blueprints/ArmChair_01.md",
-   "sheet": "sheets/ArmChair_01.jpg"
+   "sheet": "sheets/ArmChair_01.jpg",
+   "genfit": {
+    "solidity": 0.79,
+    "thin": 0.007,
+    "parts": 1,
+    "fine": 3.41,
+    "sep": 2.8,
+    "score": 75,
+    "band": "keyframe-safe"
+   }
   },
   "Sofa_01": {
    "rick_class": "sofa",
@@ -2021,7 +2768,16 @@
    "params": "params/Sofa_01.json",
    "status": "ok",
    "blueprint": "blueprints/Sofa_01.md",
-   "sheet": "sheets/Sofa_01.jpg"
+   "sheet": "sheets/Sofa_01.jpg",
+   "genfit": {
+    "solidity": 0.833,
+    "thin": 0.006,
+    "parts": 1,
+    "fine": 3.87,
+    "sep": 12.8,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
   },
   "Rockingchair_01": {
    "rick_class": "chair",
@@ -2038,7 +2794,16 @@
    "params": "params/Rockingchair_01.json",
    "status": "ok",
    "blueprint": "blueprints/Rockingchair_01.md",
-   "sheet": "sheets/Rockingchair_01.jpg"
+   "sheet": "sheets/Rockingchair_01.jpg",
+   "genfit": {
+    "solidity": 0.42,
+    "thin": 0.357,
+    "parts": 1,
+    "fine": 4.84,
+    "sep": 16.0,
+    "score": 41,
+    "band": "avoid near camera / simplify"
+   }
   },
   "CoffeeTable_01": {
    "rick_class": "table",
@@ -2056,6 +2821,15 @@
    "status": "near",
    "blueprint": "blueprints/CoffeeTable_01.md",
    "sheet": "sheets/CoffeeTable_01.jpg",
+   "genfit": {
+    "solidity": 0.721,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 3.52,
+    "sep": 34.1,
+    "score": 87,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): CoffeeTable_01:L23/39,C1/1"
   },
   "Shelf_01": {
@@ -2073,7 +2847,16 @@
    "params": "params/Shelf_01.json",
    "status": "ok",
    "blueprint": "blueprints/Shelf_01.md",
-   "sheet": "sheets/Shelf_01.jpg"
+   "sheet": "sheets/Shelf_01.jpg",
+   "genfit": {
+    "solidity": 0.987,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 3.26,
+    "sep": 13.0,
+    "score": 83,
+    "band": "keyframe-safe"
+   }
   },
   "vintage_cabinet_01": {
    "rick_class": "cabinet",
@@ -2093,6 +2876,15 @@
    "status": "near",
    "blueprint": "blueprints/vintage_cabinet_01.md",
    "sheet": "sheets/vintage_cabinet_01.jpg",
+   "genfit": {
+    "solidity": 0.951,
+    "thin": 0.002,
+    "parts": 1,
+    "fine": 4.82,
+    "sep": 23.3,
+    "score": 84,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): vintage_cabinet_01_a:L37/56,C31/34 vintage_cabinet_01_b:L17/56,C9/34"
   },
   "painted_wooden_shelves": {
@@ -2110,7 +2902,16 @@
    "params": "params/painted_wooden_shelves.json",
    "status": "ok",
    "blueprint": "blueprints/painted_wooden_shelves.md",
-   "sheet": "sheets/painted_wooden_shelves.jpg"
+   "sheet": "sheets/painted_wooden_shelves.jpg",
+   "genfit": {
+    "solidity": 0.937,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.75,
+    "sep": 30.4,
+    "score": 96,
+    "band": "keyframe-safe"
+   }
   },
   "painted_wooden_chair_02": {
    "rick_class": "chair",
@@ -2127,7 +2928,16 @@
    "params": "params/painted_wooden_chair_02.json",
    "status": "ok",
    "blueprint": "blueprints/painted_wooden_chair_02.md",
-   "sheet": "sheets/painted_wooden_chair_02.jpg"
+   "sheet": "sheets/painted_wooden_chair_02.jpg",
+   "genfit": {
+    "solidity": 0.445,
+    "thin": 0.401,
+    "parts": 1,
+    "fine": 2.74,
+    "sep": 1.6,
+    "score": 40,
+    "band": "avoid near camera / simplify"
+   }
   },
   "painted_wooden_cabinet_02": {
    "rick_class": "cabinet",
@@ -2144,7 +2954,16 @@
    "params": "params/painted_wooden_cabinet_02.json",
    "status": "ok",
    "blueprint": "blueprints/painted_wooden_cabinet_02.md",
-   "sheet": "sheets/painted_wooden_cabinet_02.jpg"
+   "sheet": "sheets/painted_wooden_cabinet_02.jpg",
+   "genfit": {
+    "solidity": 0.963,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 1.89,
+    "sep": 17.7,
+    "score": 89,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_display_shelves_01": {
    "rick_class": "shelf",
@@ -2161,7 +2980,16 @@
    "params": "params/wooden_display_shelves_01.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_display_shelves_01.md",
-   "sheet": "sheets/wooden_display_shelves_01.jpg"
+   "sheet": "sheets/wooden_display_shelves_01.jpg",
+   "genfit": {
+    "solidity": 0.985,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 1.56,
+    "sep": 20.7,
+    "score": 91,
+    "band": "keyframe-safe"
+   }
   },
   "standing_chalkboard_01": {
    "rick_class": "sign board",
@@ -2180,7 +3008,16 @@
    "params": "params/standing_chalkboard_01.json",
    "status": "ok",
    "blueprint": "blueprints/standing_chalkboard_01.md",
-   "sheet": "sheets/standing_chalkboard_01.jpg"
+   "sheet": "sheets/standing_chalkboard_01.jpg",
+   "genfit": {
+    "solidity": 0.852,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 1.72,
+    "sep": 24.4,
+    "score": 93,
+    "band": "keyframe-safe"
+   }
   },
   "modular_wooden_pier": {
    "rick_class": "pier",
@@ -2200,6 +3037,15 @@
    "status": "near",
    "blueprint": "blueprints/modular_wooden_pier.md",
    "sheet": "sheets/modular_wooden_pier.jpg",
+   "genfit": {
+    "solidity": 0.366,
+    "thin": 0.307,
+    "parts": 1,
+    "fine": 8.77,
+    "sep": 20.0,
+    "score": 41,
+    "band": "avoid near camera / simplify"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): modular_wooden_pier_planks:L56/56,C20/34 modular_wooden_pier_poles.001:L22/55,C4/18"
   },
   "life_jacket": {
@@ -2217,7 +3063,16 @@
    "params": "params/life_jacket.json",
    "status": "ok",
    "blueprint": "blueprints/life_jacket.md",
-   "sheet": "sheets/life_jacket.jpg"
+   "sheet": "sheets/life_jacket.jpg",
+   "genfit": {
+    "solidity": 0.842,
+    "thin": 0.019,
+    "parts": 1,
+    "fine": 1.94,
+    "sep": 22.4,
+    "score": 90,
+    "band": "keyframe-safe"
+   }
   },
   "lateral_sea_marker": {
    "rick_class": "harbour prop",
@@ -2234,7 +3089,16 @@
    "params": "params/lateral_sea_marker.json",
    "status": "ok",
    "blueprint": "blueprints/lateral_sea_marker.md",
-   "sheet": "sheets/lateral_sea_marker.jpg"
+   "sheet": "sheets/lateral_sea_marker.jpg",
+   "genfit": {
+    "solidity": 0.699,
+    "thin": 0.036,
+    "parts": 1,
+    "fine": 3.37,
+    "sep": 18.0,
+    "score": 78,
+    "band": "keyframe-safe"
+   }
   },
   "Television_01": {
    "rick_class": "monitor",
@@ -2251,7 +3115,16 @@
    "params": "params/Television_01.json",
    "status": "ok",
    "blueprint": "blueprints/Television_01.md",
-   "sheet": "sheets/Television_01.jpg"
+   "sheet": "sheets/Television_01.jpg",
+   "genfit": {
+    "solidity": 0.993,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 4.35,
+    "sep": 13.8,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
   },
   "CashRegister_01": {
    "rick_class": "shop counter prop",
@@ -2270,7 +3143,16 @@
    "params": "params/CashRegister_01.json",
    "status": "ok",
    "blueprint": "blueprints/CashRegister_01.md",
-   "sheet": "sheets/CashRegister_01.jpg"
+   "sheet": "sheets/CashRegister_01.jpg",
+   "genfit": {
+    "solidity": 0.866,
+    "thin": 0.003,
+    "parts": 1,
+    "fine": 8.19,
+    "sep": 9.2,
+    "score": 74,
+    "band": "keyframe-safe"
+   }
   },
   "wall_clock": {
    "rick_class": "clock",
@@ -2289,7 +3171,16 @@
    "params": "params/wall_clock.json",
    "status": "ok",
    "blueprint": "blueprints/wall_clock.md",
-   "sheet": "sheets/wall_clock.jpg"
+   "sheet": "sheets/wall_clock.jpg",
+   "genfit": {
+    "solidity": 1.001,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 3.77,
+    "sep": 36.9,
+    "score": 91,
+    "band": "keyframe-safe"
+   }
   },
   "Lantern_01": {
    "rick_class": "lantern",
@@ -2308,7 +3199,16 @@
    "params": "params/Lantern_01.json",
    "status": "ok",
    "blueprint": "blueprints/Lantern_01.md",
-   "sheet": "sheets/Lantern_01.jpg"
+   "sheet": "sheets/Lantern_01.jpg",
+   "genfit": {
+    "solidity": 0.691,
+    "thin": 0.099,
+    "parts": 1,
+    "fine": 5.5,
+    "sep": 31.5,
+    "score": 74,
+    "band": "keyframe-safe"
+   }
   },
   "tea_set_01": {
    "rick_class": "dishes",
@@ -2325,7 +3225,16 @@
    "params": "params/tea_set_01.json",
    "status": "ok",
    "blueprint": "blueprints/tea_set_01.md",
-   "sheet": "sheets/tea_set_01.jpg"
+   "sheet": "sheets/tea_set_01.jpg",
+   "genfit": {
+    "solidity": 0.504,
+    "thin": 0.002,
+    "parts": 4,
+    "fine": 6.69,
+    "sep": 17.8,
+    "score": 61,
+    "band": "check"
+   }
   },
   "potted_plant_04": {
    "rick_class": "potted plant",
@@ -2342,7 +3251,16 @@
    "params": "params/potted_plant_04.json",
    "status": "ok",
    "blueprint": "blueprints/potted_plant_04.md",
-   "sheet": "sheets/potted_plant_04.jpg"
+   "sheet": "sheets/potted_plant_04.jpg",
+   "genfit": {
+    "solidity": 0.763,
+    "thin": 0.082,
+    "parts": 1,
+    "fine": 3.35,
+    "sep": 8.6,
+    "score": 72,
+    "band": "keyframe-safe"
+   }
   },
   "planter_box_01": {
    "rick_class": "planter",
@@ -2359,7 +3277,16 @@
    "params": "params/planter_box_01.json",
    "status": "ok",
    "blueprint": "blueprints/planter_box_01.md",
-   "sheet": "sheets/planter_box_01.jpg"
+   "sheet": "sheets/planter_box_01.jpg",
+   "genfit": {
+    "solidity": 0.966,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 4.48,
+    "sep": 13.8,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
   },
   "fir_sapling_medium": {
    "rick_class": "tree",
@@ -2378,7 +3305,16 @@
    "params": "params/fir_sapling_medium.json",
    "status": "ok",
    "blueprint": "blueprints/fir_sapling_medium.md",
-   "sheet": "sheets/fir_sapling_medium.jpg"
+   "sheet": "sheets/fir_sapling_medium.jpg",
+   "genfit": {
+    "solidity": 0.284,
+    "thin": 0.99,
+    "parts": 3,
+    "fine": 0.0,
+    "sep": 13.6,
+    "score": 43,
+    "band": "avoid near camera / simplify"
+   }
   },
   "island_tree_01": {
    "rick_class": "tree",
@@ -2397,7 +3333,16 @@
    "params": "params/island_tree_01.json",
    "status": "ok",
    "blueprint": "blueprints/island_tree_01.md",
-   "sheet": "sheets/island_tree_01.jpg"
+   "sheet": "sheets/island_tree_01.jpg",
+   "genfit": {
+    "solidity": 0.513,
+    "thin": 0.646,
+    "parts": 1,
+    "fine": 17.44,
+    "sep": 16.0,
+    "score": 41,
+    "band": "avoid near camera / simplify"
+   }
   },
   "tree_stump_02": {
    "rick_class": "tree",
@@ -2414,7 +3359,16 @@
    "params": "params/tree_stump_02.json",
    "status": "ok",
    "blueprint": "blueprints/tree_stump_02.md",
-   "sheet": "sheets/tree_stump_02.jpg"
+   "sheet": "sheets/tree_stump_02.jpg",
+   "genfit": {
+    "solidity": 0.965,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 9.19,
+    "sep": 7.8,
+    "score": 74,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_broom": {
    "rick_class": "tool",
@@ -2433,7 +3387,16 @@
    "params": "params/wooden_broom.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_broom.md",
-   "sheet": "sheets/wooden_broom.jpg"
+   "sheet": "sheets/wooden_broom.jpg",
+   "genfit": {
+    "solidity": 0.237,
+    "thin": 0.488,
+    "parts": 1,
+    "fine": 10.37,
+    "sep": 19.6,
+    "score": 33,
+    "band": "avoid near camera / simplify"
+   }
   },
   "watering_can_metal_01": {
    "rick_class": "jar",
@@ -2450,7 +3413,16 @@
    "params": "params/watering_can_metal_01.json",
    "status": "ok",
    "blueprint": "blueprints/watering_can_metal_01.md",
-   "sheet": "sheets/watering_can_metal_01.jpg"
+   "sheet": "sheets/watering_can_metal_01.jpg",
+   "genfit": {
+    "solidity": 0.848,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.99,
+    "sep": 15.8,
+    "score": 88,
+    "band": "keyframe-safe"
+   }
   },
   "Chandelier_01": {
    "rick_class": "lantern",
@@ -2469,7 +3441,16 @@
    "params": "params/Chandelier_01.json",
    "status": "ok",
    "blueprint": "blueprints/Chandelier_01.md",
-   "sheet": "sheets/Chandelier_01.jpg"
+   "sheet": "sheets/Chandelier_01.jpg",
+   "genfit": {
+    "solidity": 0.481,
+    "thin": 0.097,
+    "parts": 1,
+    "fine": 4.96,
+    "sep": 7.1,
+    "score": 56,
+    "band": "check"
+   }
   },
   "hanging_picture_frame_01": {
    "rick_class": "wall frame",
@@ -2490,6 +3471,15 @@
    "status": "near",
    "blueprint": "blueprints/hanging_picture_frame_01.md",
    "sheet": "sheets/hanging_picture_frame_01.jpg",
+   "genfit": {
+    "solidity": 1.0,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 0.75,
+    "sep": 32.6,
+    "score": 98,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): hanging_picture_frame_01:L17/37,C1/1"
   },
   "rubber_boots": {
@@ -2507,7 +3497,16 @@
    "params": "params/rubber_boots.json",
    "status": "ok",
    "blueprint": "blueprints/rubber_boots.md",
-   "sheet": "sheets/rubber_boots.jpg"
+   "sheet": "sheets/rubber_boots.jpg",
+   "genfit": {
+    "solidity": 0.519,
+    "thin": 0.002,
+    "parts": 3,
+    "fine": 0.98,
+    "sep": 42.8,
+    "score": 82,
+    "band": "keyframe-safe"
+   }
   },
   "metal_jerrycan_green": {
    "rick_class": "jar",
@@ -2524,7 +3523,16 @@
    "params": "params/metal_jerrycan_green.json",
    "status": "ok",
    "blueprint": "blueprints/metal_jerrycan_green.md",
-   "sheet": "sheets/metal_jerrycan_green.jpg"
+   "sheet": "sheets/metal_jerrycan_green.jpg",
+   "genfit": {
+    "solidity": 0.955,
+    "thin": 0.006,
+    "parts": 1,
+    "fine": 1.4,
+    "sep": 22.3,
+    "score": 92,
+    "band": "keyframe-safe"
+   }
   },
   "propane_tank": {
    "rick_class": "street prop",
@@ -2541,7 +3549,16 @@
    "params": "params/propane_tank.json",
    "status": "ok",
    "blueprint": "blueprints/propane_tank.md",
-   "sheet": "sheets/propane_tank.jpg"
+   "sheet": "sheets/propane_tank.jpg",
+   "genfit": {
+    "solidity": 0.924,
+    "thin": 0.013,
+    "parts": 1,
+    "fine": 1.23,
+    "sep": 16.1,
+    "score": 89,
+    "band": "keyframe-safe"
+   }
   },
   "utility_box_01": {
    "rick_class": "street prop",
@@ -2558,7 +3575,16 @@
    "params": "params/utility_box_01.json",
    "status": "ok",
    "blueprint": "blueprints/utility_box_01.md",
-   "sheet": "sheets/utility_box_01.jpg"
+   "sheet": "sheets/utility_box_01.jpg",
+   "genfit": {
+    "solidity": 0.971,
+    "thin": 0.003,
+    "parts": 1,
+    "fine": 1.66,
+    "sep": 2.8,
+    "score": 82,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_bowl_01": {
    "rick_class": "dishes",
@@ -2575,7 +3601,16 @@
    "params": "params/wooden_bowl_01.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_bowl_01.md",
-   "sheet": "sheets/wooden_bowl_01.jpg"
+   "sheet": "sheets/wooden_bowl_01.jpg",
+   "genfit": {
+    "solidity": 0.924,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 3.38,
+    "sep": 15.6,
+    "score": 84,
+    "band": "keyframe-safe"
+   }
   },
   "rock_moss_set_01": {
    "rick_class": "rock",
@@ -2592,7 +3627,16 @@
    "params": "params/rock_moss_set_01.json",
    "status": "ok",
    "blueprint": "blueprints/rock_moss_set_01.md",
-   "sheet": "sheets/rock_moss_set_01.jpg"
+   "sheet": "sheets/rock_moss_set_01.jpg",
+   "genfit": {
+    "solidity": 0.765,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 7.67,
+    "sep": 12.5,
+    "score": 73,
+    "band": "keyframe-safe"
+   }
   },
   "sofa_02": {
    "rick_class": "sofa",
@@ -2609,7 +3653,16 @@
    "params": "params/sofa_02.json",
    "status": "ok",
    "blueprint": "blueprints/sofa_02.md",
-   "sheet": "sheets/sofa_02.jpg"
+   "sheet": "sheets/sofa_02.jpg",
+   "genfit": {
+    "solidity": 0.813,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 2.3,
+    "sep": 27.9,
+    "score": 92,
+    "band": "keyframe-safe"
+   }
   },
   "side_table_01": {
    "rick_class": "table",
@@ -2626,7 +3679,16 @@
    "params": "params/side_table_01.json",
    "status": "ok",
    "blueprint": "blueprints/side_table_01.md",
-   "sheet": "sheets/side_table_01.jpg"
+   "sheet": "sheets/side_table_01.jpg",
+   "genfit": {
+    "solidity": 0.747,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 2.31,
+    "sep": 14.7,
+    "score": 83,
+    "band": "keyframe-safe"
+   }
   },
   "rollershutter_door": {
    "rick_class": "door",
@@ -2645,7 +3707,16 @@
    "params": "params/rollershutter_door.json",
    "status": "ok",
    "blueprint": "blueprints/rollershutter_door.md",
-   "sheet": "sheets/rollershutter_door.jpg"
+   "sheet": "sheets/rollershutter_door.jpg",
+   "genfit": {
+    "solidity": 0.706,
+    "thin": 0.002,
+    "parts": 2,
+    "fine": 9.41,
+    "sep": 10.3,
+    "score": 68,
+    "band": "check"
+   }
   },
   "modular_street_seating": {
    "rick_class": "bench",
@@ -2666,7 +3737,16 @@
    "params": "params/modular_street_seating.json",
    "status": "ok",
    "blueprint": "blueprints/modular_street_seating.md",
-   "sheet": "sheets/modular_street_seating.jpg"
+   "sheet": "sheets/modular_street_seating.jpg",
+   "genfit": {
+    "solidity": 0.512,
+    "thin": 0.03,
+    "parts": 6,
+    "fine": 10.55,
+    "sep": 13.6,
+    "score": 53,
+    "band": "check"
+   }
   },
   "picket_fence_2m": {
    "rick_class": "fence",
@@ -2683,7 +3763,16 @@
    "params": "params/picket_fence_2m.json",
    "status": "ok",
    "blueprint": "blueprints/picket_fence_2m.md",
-   "sheet": "sheets/picket_fence_2m.jpg"
+   "sheet": "sheets/picket_fence_2m.jpg",
+   "genfit": {
+    "solidity": 0.552,
+    "thin": 0.011,
+    "parts": 1,
+    "fine": 5.59,
+    "sep": 15.9,
+    "score": 68,
+    "band": "check"
+   }
   },
   "rail_fence_3m": {
    "rick_class": "fence",
@@ -2700,7 +3789,16 @@
    "params": "params/rail_fence_3m.json",
    "status": "ok",
    "blueprint": "blueprints/rail_fence_3m.md",
-   "sheet": "sheets/rail_fence_3m.jpg"
+   "sheet": "sheets/rail_fence_3m.jpg",
+   "genfit": {
+    "solidity": 0.292,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 5.3,
+    "sep": 14.1,
+    "score": 59,
+    "band": "check"
+   }
   },
   "market_stall": {
    "rick_class": "market stall",
@@ -2720,7 +3818,16 @@
    "params": "params/market_stall.json",
    "status": "ok",
    "blueprint": "blueprints/market_stall.md",
-   "sheet": "sheets/market_stall.jpg"
+   "sheet": "sheets/market_stall.jpg",
+   "genfit": {
+    "solidity": 0.703,
+    "thin": 0.062,
+    "parts": 1,
+    "fine": 3.42,
+    "sep": 15.3,
+    "score": 74,
+    "band": "keyframe-safe"
+   }
   },
   "signpost": {
    "rick_class": "sign board",
@@ -2739,7 +3846,16 @@
    "params": "params/signpost.json",
    "status": "ok",
    "blueprint": "blueprints/signpost.md",
-   "sheet": "sheets/signpost.jpg"
+   "sheet": "sheets/signpost.jpg",
+   "genfit": {
+    "solidity": 0.275,
+    "thin": 0.008,
+    "parts": 2,
+    "fine": 2.89,
+    "sep": 14.4,
+    "score": 62,
+    "band": "check"
+   }
   },
   "grain_sack": {
    "rick_class": "sack",
@@ -2758,7 +3874,16 @@
    "params": "params/grain_sack.json",
    "status": "ok",
    "blueprint": "blueprints/grain_sack.md",
-   "sheet": "sheets/grain_sack.jpg"
+   "sheet": "sheets/grain_sack.jpg",
+   "genfit": {
+    "solidity": 0.948,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 0.54,
+    "sep": 8.0,
+    "score": 88,
+    "band": "keyframe-safe"
+   }
   },
   "hay_bale": {
    "rick_class": "hay",
@@ -2777,7 +3902,16 @@
    "params": "params/hay_bale.json",
    "status": "ok",
    "blueprint": "blueprints/hay_bale.md",
-   "sheet": "sheets/hay_bale.jpg"
+   "sheet": "sheets/hay_bale.jpg",
+   "genfit": {
+    "solidity": 0.964,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 2.28,
+    "sep": 15.7,
+    "score": 87,
+    "band": "keyframe-safe"
+   }
   },
   "ClassicNightstand_01": {
    "rick_class": "cabinet",
@@ -2795,6 +3929,15 @@
    "status": "near",
    "blueprint": "blueprints/ClassicNightstand_01.md",
    "sheet": "sheets/ClassicNightstand_01.jpg",
+   "genfit": {
+    "solidity": 0.817,
+    "thin": 0.009,
+    "parts": 1,
+    "fine": 1.65,
+    "sep": 40.5,
+    "score": 94,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): ClassicNightstand_01:L24/35,C3/2"
   },
   "GreenChair_01": {
@@ -2812,7 +3955,16 @@
    "params": "params/GreenChair_01.json",
    "status": "ok",
    "blueprint": "blueprints/GreenChair_01.md",
-   "sheet": "sheets/GreenChair_01.jpg"
+   "sheet": "sheets/GreenChair_01.jpg",
+   "genfit": {
+    "solidity": 0.624,
+    "thin": 0.052,
+    "parts": 1,
+    "fine": 2.04,
+    "sep": 17.4,
+    "score": 77,
+    "band": "keyframe-safe"
+   }
   },
   "Ottoman_01": {
    "rick_class": "stool",
@@ -2829,7 +3981,16 @@
    "params": "params/Ottoman_01.json",
    "status": "ok",
    "blueprint": "blueprints/Ottoman_01.md",
-   "sheet": "sheets/Ottoman_01.jpg"
+   "sheet": "sheets/Ottoman_01.jpg",
+   "genfit": {
+    "solidity": 0.929,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.42,
+    "sep": 26.8,
+    "score": 95,
+    "band": "keyframe-safe"
+   }
   },
   "coffee_table_round_01": {
    "rick_class": "table",
@@ -2846,7 +4007,16 @@
    "params": "params/coffee_table_round_01.json",
    "status": "ok",
    "blueprint": "blueprints/coffee_table_round_01.md",
-   "sheet": "sheets/coffee_table_round_01.jpg"
+   "sheet": "sheets/coffee_table_round_01.jpg",
+   "genfit": {
+    "solidity": 0.511,
+    "thin": 0.014,
+    "parts": 1,
+    "fine": 1.49,
+    "sep": 8.2,
+    "score": 72,
+    "band": "keyframe-safe"
+   }
   },
   "painted_wooden_nightstand": {
    "rick_class": "cabinet",
@@ -2863,7 +4033,16 @@
    "params": "params/painted_wooden_nightstand.json",
    "status": "ok",
    "blueprint": "blueprints/painted_wooden_nightstand.md",
-   "sheet": "sheets/painted_wooden_nightstand.jpg"
+   "sheet": "sheets/painted_wooden_nightstand.jpg",
+   "genfit": {
+    "solidity": 0.503,
+    "thin": 0.01,
+    "parts": 1,
+    "fine": 2.07,
+    "sep": 24.3,
+    "score": 79,
+    "band": "keyframe-safe"
+   }
   },
   "vintage_wooden_drawer_01": {
    "rick_class": "cabinet",
@@ -2880,7 +4059,16 @@
    "params": "params/vintage_wooden_drawer_01.json",
    "status": "ok",
    "blueprint": "blueprints/vintage_wooden_drawer_01.md",
-   "sheet": "sheets/vintage_wooden_drawer_01.jpg"
+   "sheet": "sheets/vintage_wooden_drawer_01.jpg",
+   "genfit": {
+    "solidity": 0.979,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 4.83,
+    "sep": 14.2,
+    "score": 80,
+    "band": "keyframe-safe"
+   }
   },
   "painted_wooden_stool": {
    "rick_class": "stool",
@@ -2897,7 +4085,16 @@
    "params": "params/painted_wooden_stool.json",
    "status": "ok",
    "blueprint": "blueprints/painted_wooden_stool.md",
-   "sheet": "sheets/painted_wooden_stool.jpg"
+   "sheet": "sheets/painted_wooden_stool.jpg",
+   "genfit": {
+    "solidity": 0.655,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.81,
+    "sep": 19.0,
+    "score": 83,
+    "band": "keyframe-safe"
+   }
   },
   "fancy_picture_frame_01": {
    "rick_class": "wall frame",
@@ -2916,7 +4113,16 @@
    "params": "params/fancy_picture_frame_01.json",
    "status": "ok",
    "blueprint": "blueprints/fancy_picture_frame_01.md",
-   "sheet": "sheets/fancy_picture_frame_01.jpg"
+   "sheet": "sheets/fancy_picture_frame_01.jpg",
+   "genfit": {
+    "solidity": 1.0,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 5.38,
+    "sep": 8.5,
+    "score": 76,
+    "band": "keyframe-safe"
+   }
   },
   "standing_picture_frame_01": {
    "rick_class": "wall frame",
@@ -2937,6 +4143,15 @@
    "status": "near",
    "blueprint": "blueprints/standing_picture_frame_01.md",
    "sheet": "sheets/standing_picture_frame_01.jpg",
+   "genfit": {
+    "solidity": 1.0,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 0.65,
+    "sep": 41.2,
+    "score": 98,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): standing_picture_frame_01:L20/37,C1/1"
   },
   "ornate_mirror_01": {
@@ -2954,7 +4169,16 @@
    "params": "params/ornate_mirror_01.json",
    "status": "ok",
    "blueprint": "blueprints/ornate_mirror_01.md",
-   "sheet": "sheets/ornate_mirror_01.jpg"
+   "sheet": "sheets/ornate_mirror_01.jpg",
+   "genfit": {
+    "solidity": 1.0,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 5.08,
+    "sep": 25.6,
+    "score": 85,
+    "band": "keyframe-safe"
+   }
   },
   "ceramic_vase_01": {
    "rick_class": "vase",
@@ -2971,7 +4195,16 @@
    "params": "params/ceramic_vase_01.json",
    "status": "ok",
    "blueprint": "blueprints/ceramic_vase_01.md",
-   "sheet": "sheets/ceramic_vase_01.jpg"
+   "sheet": "sheets/ceramic_vase_01.jpg",
+   "genfit": {
+    "solidity": 0.764,
+    "thin": 0.002,
+    "parts": 1,
+    "fine": 0.49,
+    "sep": 20.0,
+    "score": 91,
+    "band": "keyframe-safe"
+   }
   },
   "ceramic_vase_03": {
    "rick_class": "vase",
@@ -2988,7 +4221,16 @@
    "params": "params/ceramic_vase_03.json",
    "status": "ok",
    "blueprint": "blueprints/ceramic_vase_03.md",
-   "sheet": "sheets/ceramic_vase_03.jpg"
+   "sheet": "sheets/ceramic_vase_03.jpg",
+   "genfit": {
+    "solidity": 1.0,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.09,
+    "sep": 37.3,
+    "score": 97,
+    "band": "keyframe-safe"
+   }
   },
   "antique_ceramic_vase_01": {
    "rick_class": "vase",
@@ -3005,7 +4247,16 @@
    "params": "params/antique_ceramic_vase_01.json",
    "status": "ok",
    "blueprint": "blueprints/antique_ceramic_vase_01.md",
-   "sheet": "sheets/antique_ceramic_vase_01.jpg"
+   "sheet": "sheets/antique_ceramic_vase_01.jpg",
+   "genfit": {
+    "solidity": 0.971,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 1.34,
+    "sep": 1.6,
+    "score": 82,
+    "band": "keyframe-safe"
+   }
   },
   "brass_vase_01": {
    "rick_class": "vase",
@@ -3023,6 +4274,15 @@
    "status": "near",
    "blueprint": "blueprints/brass_vase_01.md",
    "sheet": "sheets/brass_vase_01.jpg",
+   "genfit": {
+    "solidity": 0.54,
+    "thin": 0.006,
+    "parts": 1,
+    "fine": 2.28,
+    "sep": 16.1,
+    "score": 76,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): brass_vase_001:L47/47,C21/10"
   },
   "throw_pillows_01": {
@@ -3040,7 +4300,16 @@
    "params": "params/throw_pillows_01.json",
    "status": "ok",
    "blueprint": "blueprints/throw_pillows_01.md",
-   "sheet": "sheets/throw_pillows_01.jpg"
+   "sheet": "sheets/throw_pillows_01.jpg",
+   "genfit": {
+    "solidity": 0.861,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 8.29,
+    "sep": 22.6,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
   },
   "alarm_clock_01": {
    "rick_class": "clock",
@@ -3059,7 +4328,16 @@
    "params": "params/alarm_clock_01.json",
    "status": "ok",
    "blueprint": "blueprints/alarm_clock_01.md",
-   "sheet": "sheets/alarm_clock_01.jpg"
+   "sheet": "sheets/alarm_clock_01.jpg",
+   "genfit": {
+    "solidity": 0.902,
+    "thin": 0.023,
+    "parts": 1,
+    "fine": 2.66,
+    "sep": 24.0,
+    "score": 89,
+    "band": "keyframe-safe"
+   }
   },
   "desk_lamp_arm_01": {
    "rick_class": "lamp",
@@ -3078,7 +4356,16 @@
    "params": "params/desk_lamp_arm_01.json",
    "status": "ok",
    "blueprint": "blueprints/desk_lamp_arm_01.md",
-   "sheet": "sheets/desk_lamp_arm_01.jpg"
+   "sheet": "sheets/desk_lamp_arm_01.jpg",
+   "genfit": {
+    "solidity": 0.3,
+    "thin": 0.536,
+    "parts": 1,
+    "fine": 6.55,
+    "sep": 24.2,
+    "score": 38,
+    "band": "avoid near camera / simplify"
+   }
   },
   "pot_enamel_01": {
    "rick_class": "pot",
@@ -3095,7 +4382,16 @@
    "params": "params/pot_enamel_01.json",
    "status": "ok",
    "blueprint": "blueprints/pot_enamel_01.md",
-   "sheet": "sheets/pot_enamel_01.jpg"
+   "sheet": "sheets/pot_enamel_01.jpg",
+   "genfit": {
+    "solidity": 0.899,
+    "thin": 0.005,
+    "parts": 1,
+    "fine": 2.51,
+    "sep": 29.2,
+    "score": 93,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_cutting_board": {
    "rick_class": "dishes",
@@ -3112,7 +4408,16 @@
    "params": "params/wooden_cutting_board.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_cutting_board.md",
-   "sheet": "sheets/wooden_cutting_board.jpg"
+   "sheet": "sheets/wooden_cutting_board.jpg",
+   "genfit": {
+    "solidity": 0.989,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 6.3,
+    "sep": 13.7,
+    "score": 77,
+    "band": "keyframe-safe"
+   }
   },
   "clipboard": {
    "rick_class": "paper prop",
@@ -3129,7 +4434,16 @@
    "params": "params/clipboard.json",
    "status": "ok",
    "blueprint": "blueprints/clipboard.md",
-   "sheet": "sheets/clipboard.jpg"
+   "sheet": "sheets/clipboard.jpg",
+   "genfit": {
+    "solidity": 0.938,
+    "thin": 0.002,
+    "parts": 1,
+    "fine": 1.79,
+    "sep": 15.1,
+    "score": 88,
+    "band": "keyframe-safe"
+   }
   },
   "vintage_stapler": {
    "rick_class": "office prop",
@@ -3146,7 +4460,16 @@
    "params": "params/vintage_stapler.json",
    "status": "ok",
    "blueprint": "blueprints/vintage_stapler.md",
-   "sheet": "sheets/vintage_stapler.jpg"
+   "sheet": "sheets/vintage_stapler.jpg",
+   "genfit": {
+    "solidity": 0.813,
+    "thin": 0.002,
+    "parts": 2,
+    "fine": 6.78,
+    "sep": 11.9,
+    "score": 73,
+    "band": "keyframe-safe"
+   }
   },
   "food_apple_01": {
    "rick_class": "food",
@@ -3163,7 +4486,16 @@
    "params": "params/food_apple_01.json",
    "status": "ok",
    "blueprint": "blueprints/food_apple_01.md",
-   "sheet": "sheets/food_apple_01.jpg"
+   "sheet": "sheets/food_apple_01.jpg",
+   "genfit": {
+    "solidity": 0.995,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 0.97,
+    "sep": 26.6,
+    "score": 96,
+    "band": "keyframe-safe"
+   }
   },
   "carved_wooden_plate": {
    "rick_class": "dishes",
@@ -3180,7 +4512,16 @@
    "params": "params/carved_wooden_plate.json",
    "status": "ok",
    "blueprint": "blueprints/carved_wooden_plate.md",
-   "sheet": "sheets/carved_wooden_plate.jpg"
+   "sheet": "sheets/carved_wooden_plate.jpg",
+   "genfit": {
+    "solidity": 0.997,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 5.13,
+    "sep": 14.0,
+    "score": 79,
+    "band": "keyframe-safe"
+   }
   },
   "wooden_bowl_02": {
    "rick_class": "dishes",
@@ -3197,7 +4538,16 @@
    "params": "params/wooden_bowl_02.json",
    "status": "ok",
    "blueprint": "blueprints/wooden_bowl_02.md",
-   "sheet": "sheets/wooden_bowl_02.jpg"
+   "sheet": "sheets/wooden_bowl_02.jpg",
+   "genfit": {
+    "solidity": 0.915,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 3.51,
+    "sep": 21.5,
+    "score": 87,
+    "band": "keyframe-safe"
+   }
   },
   "chess_set": {
    "rick_class": "game",
@@ -3217,7 +4567,16 @@
    "params": "params/chess_set.json",
    "status": "ok",
    "blueprint": "blueprints/chess_set.md",
-   "sheet": "sheets/chess_set.jpg"
+   "sheet": "sheets/chess_set.jpg",
+   "genfit": {
+    "solidity": 0.835,
+    "thin": 0.01,
+    "parts": 1,
+    "fine": 14.79,
+    "sep": 11.8,
+    "score": 75,
+    "band": "keyframe-safe"
+   }
   },
   "spinning_wheel_01": {
    "rick_class": "tool",
@@ -3235,6 +4594,15 @@
    "status": "near",
    "blueprint": "blueprints/spinning_wheel_01.md",
    "sheet": "sheets/spinning_wheel_01.jpg",
+   "genfit": {
+    "solidity": 0.444,
+    "thin": 0.505,
+    "parts": 1,
+    "fine": 7.13,
+    "sep": 25.0,
+    "score": 43,
+    "band": "avoid near camera / simplify"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): spinning_wheel_01:L36/56,C8/34"
   },
   "fab_taxi": {
@@ -3449,7 +4817,16 @@
    "params": "params/type_case.json",
    "status": "ok",
    "blueprint": "blueprints/type_case.md",
-   "sheet": "sheets/type_case.jpg"
+   "sheet": "sheets/type_case.jpg",
+   "genfit": {
+    "solidity": 0.985,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 4.51,
+    "sep": 16.1,
+    "score": 82,
+    "band": "keyframe-safe"
+   }
   },
   "paper_reams": {
    "rick_class": "paper prop",
@@ -3470,7 +4847,16 @@
    "params": "params/paper_reams.json",
    "status": "ok",
    "blueprint": "blueprints/paper_reams.md",
-   "sheet": "sheets/paper_reams.jpg"
+   "sheet": "sheets/paper_reams.jpg",
+   "genfit": {
+    "solidity": 0.974,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 2.39,
+    "sep": 23.8,
+    "score": 91,
+    "band": "keyframe-safe"
+   }
   },
   "ink_tins": {
    "rick_class": "jar",
@@ -3492,7 +4878,16 @@
    "params": "params/ink_tins.json",
    "status": "ok",
    "blueprint": "blueprints/ink_tins.md",
-   "sheet": "sheets/ink_tins.jpg"
+   "sheet": "sheets/ink_tins.jpg",
+   "genfit": {
+    "solidity": 0.895,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 4.06,
+    "sep": 10.2,
+    "score": 80,
+    "band": "keyframe-safe"
+   }
   },
   "post_box": {
    "rick_class": "street prop",
@@ -3512,7 +4907,16 @@
    "params": "params/post_box.json",
    "status": "ok",
    "blueprint": "blueprints/post_box.md",
-   "sheet": "sheets/post_box.jpg"
+   "sheet": "sheets/post_box.jpg",
+   "genfit": {
+    "solidity": 0.944,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 1.01,
+    "sep": 28.5,
+    "score": 97,
+    "band": "keyframe-safe"
+   }
   },
   "newspaper_stand": {
    "rick_class": "shelf",
@@ -3533,7 +4937,16 @@
    "params": "params/newspaper_stand.json",
    "status": "ok",
    "blueprint": "blueprints/newspaper_stand.md",
-   "sheet": "sheets/newspaper_stand.jpg"
+   "sheet": "sheets/newspaper_stand.jpg",
+   "genfit": {
+    "solidity": 0.604,
+    "thin": 0.158,
+    "parts": 2,
+    "fine": 6.92,
+    "sep": 9.7,
+    "score": 53,
+    "band": "check"
+   }
   },
   "city_bicycle": {
    "rick_class": "street prop",
@@ -3553,7 +4966,16 @@
    "params": "params/city_bicycle.json",
    "status": "ok",
    "blueprint": "blueprints/city_bicycle.md",
-   "sheet": "sheets/city_bicycle.jpg"
+   "sheet": "sheets/city_bicycle.jpg",
+   "genfit": {
+    "solidity": 0.357,
+    "thin": 0.226,
+    "parts": 2,
+    "fine": 6.65,
+    "sep": 26.3,
+    "score": 48,
+    "band": "avoid near camera / simplify"
+   }
   },
   "book_row": {
    "rick_class": "books",
@@ -3573,6 +4995,15 @@
    "status": "near",
    "blueprint": "blueprints/book_row.md",
    "sheet": "sheets/book_row.jpg",
+   "genfit": {
+    "solidity": 0.93,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 8.93,
+    "sep": 11.4,
+    "score": 76,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): ob_spine1:L44/48,C38/54 ob_spine2:L49/48,C36/54 ob_spine3:L66/48,C50/54 ob_spine5:L36/48,C43/54 ob_spine7:L53/48,C20/54 ob_spine8:L77/48,C29/54"
   },
   "book_row_b": {
@@ -3593,6 +5024,15 @@
    "status": "near",
    "blueprint": "blueprints/book_row_b.md",
    "sheet": "sheets/book_row_b.jpg",
+   "genfit": {
+    "solidity": 0.95,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 7.11,
+    "sep": 12.2,
+    "score": 76,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): ob_spine1:L45/48,C39/54 ob_spine2:L49/48,C36/54 ob_spine3:L67/48,C50/54 ob_spine6:L64/48,C56/54 ob_spine7:L52/48,C20/54 ob_spine8:L76/48,C29/54"
   },
   "book_stack": {
@@ -3613,7 +5053,81 @@
    "status": "near",
    "blueprint": "blueprints/book_stack.md",
    "sheet": "sheets/book_stack.jpg",
+   "genfit": {
+    "solidity": 0.925,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 1.43,
+    "sep": 16.0,
+    "score": 89,
+    "band": "keyframe-safe"
+   },
    "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): ob_spine3:L68/48,C52/54 ob_spine4:L47/48,C40/54 ob_spine6:L64/48,C54/54 ob_spine7:L54/48,C20/54 ob_spine8:L77/48,C32/54"
+  },
+  "rick_galleon": {
+   "rick_class": "ship",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "rick_galleon",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "painted wood",
+   "material_classes": {
+    "ob_hull_charcoal": "trim",
+    "ob_hull_terracotta": "painted wood",
+    "ob_trim_gold": "trim",
+    "ob_wood": "raw wood",
+    "ob_wood_dark": "trim",
+    "ob_sail_cream": "canvas",
+    "ob_rope": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT rick_galleon",
+   "params": "params/rick_galleon.json",
+   "status": "ok",
+   "blueprint": "blueprints/rick_galleon.md",
+   "sheet": "sheets/rick_galleon.jpg",
+   "genfit": {
+    "solidity": 0.512,
+    "thin": 0.099,
+    "parts": 1,
+    "fine": 3.13,
+    "sep": 10.7,
+    "score": 63,
+    "band": "check"
+   }
+  },
+  "rick_rowboat": {
+   "rick_class": "boat",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "rick_rowboat",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "painted wood",
+   "material_classes": {
+    "ob_hull_charcoal": "trim",
+    "ob_hull_terracotta": "painted wood",
+    "ob_trim_white": "trim",
+    "ob_wood": "raw wood"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT rick_rowboat",
+   "params": "params/rick_rowboat.json",
+   "status": "ok",
+   "blueprint": "blueprints/rick_rowboat.md",
+   "sheet": "sheets/rick_rowboat.jpg",
+   "genfit": {
+    "solidity": 0.718,
+    "thin": 0.001,
+    "parts": 2,
+    "fine": 6.17,
+    "sep": 14.2,
+    "score": 70,
+    "band": "keyframe-safe"
+   }
   }
  }
 }

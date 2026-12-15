@@ -1073,5 +1073,30 @@
 "ob_titleband": "trim"
 },
 "own-built"
+],
+"rick_galleon": [
+"ship",
+"painted wood",
+{
+"ob_hull_charcoal": "trim",
+"ob_hull_terracotta": "painted wood",
+"ob_trim_gold": "trim",
+"ob_wood": "raw wood",
+"ob_wood_dark": "trim",
+"ob_sail_cream": "canvas",
+"ob_rope": "trim"
+},
+"own-built"
+],
+"rick_rowboat": [
+"boat",
+"painted wood",
+{
+"ob_hull_charcoal": "trim",
+"ob_hull_terracotta": "painted wood",
+"ob_trim_white": "trim",
+"ob_wood": "raw wood"
+},
+"own-built"
 ]
 }

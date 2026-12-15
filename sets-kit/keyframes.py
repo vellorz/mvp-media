@@ -149,7 +149,7 @@ for shot, (f0, f1) in sorted(shots.items()):
             if FIX:
                 d = _fix(sc, cam, _heads(shot), f)
                 if d: _commit(cam, d); sc.frame_set(f); print("KFFIX", shot, f, {q: v for q, v in d.items() if q in ("lead", "x0", "x1", "yaw_deg")}, flush=True)
-            if not (E("KFSKIP", "1") == "1" and os.path.exists(path)):
+            if E("KFSTILLS", "1") == "1" and not (E("KFSKIP", "1") == "1" and os.path.exists(path)):
                 sc.render.filepath = path; bpy.ops.render.render(write_still=True)
             if FIX and d: _restore(cam, d)
             names[tag or "end"] = fn; names.setdefault("start", fn) if not tag else None
@@ -166,3 +166,44 @@ if E("KFCLIPS"):
         for c in _cl: clips.append(dict(c, shot=_s, start_file="%s_%04d.png" % (_s, c["start"]), end_file="%s_%04d.png" % (_s, c["end"])))
 json.dump(dict(size=[W, H], fps=FPS, step_s=STEP, source={k: ("list" if k in LIST else "grid") for k in shots if not want or k in want}, keyframes=man, clips=clips), open(os.path.join(OUT, "kf.json"), "w"), indent=1)
 print("KF_OK", n)
+# S246 PLATE mode (owner Dec 15: zero AI anomalies -> the background never comes from the generator; the AI clip supplies only the
+# characters, composited over a true Blender plate). KFPLATE=1: per clip (kf.json clips), render plate_<shot>_<a>_<b>/<frame>.png
+# for every PLSTEP-th frame a..b with the shot's characters invisible to camera but still casting shadows (visible_camera off keeps
+# shadow rays), plus mask_<a>.png / mask_<b>.png = character alpha at the two keyframes (film transparent, everything else hidden
+# from camera, compositor off, PLMSPP spp). PLSPP sets plate samples (default KFSPP). KFSTILLS=0 skips the keyframe stills.
+def _chars(shot):   # character instances (roots with a _hp head) + their parts + HELD_<shot>_* held props; shot props (mailboxes) stay
+    O = bpy.data.objects
+    roots = [o.name for o in O if re.match(r"^%s_[A-Za-z0-9]+$" % shot, o.name) and (o.name + "_hp") in O]
+    out = [o for o in O if any(o.name == r or o.name.startswith(r + "_") for r in roots) and not o.name.endswith("_SHW")]
+    for c in bpy.data.collections:
+        if c.name.startswith("HELD_" + shot + "_"): out += [o for o in c.all_objects if o not in out]
+    return out
+if E("KFPLATE", "0") == "1":
+    PST = int(E("PLSTEP", "1")); sc.cycles.samples = int(E("PLSPP", E("KFSPP", "48")))
+    for cl in clips:
+        shot = cl["shot"]
+        if isinstance(cl.get("start"), int): a, b = cl["start"], cl["end"]
+        else: a, b = (int(re.search(r"_(\d{4})", cl[k]).group(1)) for k in ("start", "end"))
+        cam = bpy.data.objects["cam_" + shot]; shot_setup(shot); sc.camera = cam
+        pd = os.path.join(OUT, "plate_%s_%04d_%04d" % (shot, a, b)); os.makedirs(pd, exist_ok=True)
+        ch = _chars(shot); vis = {o.name: o.visible_camera for o in ch}
+        for o in ch: o.visible_camera = False
+        fr = list(range(a, b + 1, PST)); fr += [b] if fr[-1] != b else []
+        for f in fr:
+            path = os.path.join(pd, "%04d.png" % f)
+            if os.path.exists(path): continue
+            sc.frame_set(f); sc.render.filepath = path; bpy.ops.render.render(write_still=True); print("PLATE", shot, f, flush=True)
+        for o in ch: o.visible_camera = vis[o.name]
+        # character masks at the two keys
+        keep = set(o.name for o in ch); hid = []
+        for o in bpy.data.objects:
+            if o.type in ("MESH", "CURVE", "FONT", "SURFACE", "META") and o.name not in keep and o.visible_camera: o.visible_camera = False; hid.append(o)
+        st = (sc.render.film_transparent, sc.render.use_compositing, sc.cycles.samples, sc.render.image_settings.color_mode, sc.cycles.use_denoising)
+        sc.render.film_transparent = True; sc.render.use_compositing = False; sc.cycles.samples = int(E("PLMSPP", "8")); sc.render.image_settings.color_mode = "RGBA"; sc.cycles.use_denoising = False
+        for f in (a, b):
+            sc.frame_set(f); sc.render.filepath = os.path.join(pd, "mask_%04d.png" % f); bpy.ops.render.render(write_still=True); print("PLATEMASK", shot, f, flush=True)
+        sc.render.film_transparent, sc.render.use_compositing, sc.cycles.samples, sc.render.image_settings.color_mode, sc.cycles.use_denoising = st
+        for o in hid: o.visible_camera = True
+        cl["plate"] = os.path.basename(pd)
+    json.dump(dict(size=[W, H], fps=FPS, keyframes=man, clips=clips), open(os.path.join(OUT, "kf.json"), "w"), indent=1)
+    print("PLATE_OK", len(clips))

@@ -1,4 +1,4 @@
-# rick_galleon_v2 (`rick_galleon_v2`)  status: **near**
+# rick_galleon_v2 (`rick_galleon_v2`)  status: **ok**
 
 - Source: ownbuilt/ownbuilt.py (own (MVP), no credit needed, by ?); fetch: `blender -b -P ownbuilt/ownbuilt.py -- BUILT rick_galleon_v2`
 - Size (mm): None; polycount None
@@ -12,9 +12,9 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| ob_hull_terracotta_pl | painted wood | 56/40/1.7 | - | 41.2/38.9/4.4/44.0 |
-| ob_trim_gold | trim | - | - | 56.9/41.1/4.1/85.8 |
-| ob_wood_pl | raw wood | 56/34/6.5 | - | 46.3/29.2/9.1/69.7 |
+| ob_hull_terracotta_pl | painted wood | 56/40/1.7 | - | 49.4/46.0/5.3/45.0 |
+| ob_trim_gold | trim | - | - | 56.9/41.1/3.7/85.8 |
+| ob_wood_pl | raw wood | 56/34/6.5 | - | 53.7/35.4/10.5/71.6 |
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

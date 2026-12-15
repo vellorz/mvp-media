@@ -460,8 +460,8 @@ def _railrun(L,B,D,sheer,stern_h,h,t,m,cap,ns=30,xmin=-.5,xmax=.5):
 def rick_galleon_v2():   # v2 after sets readers (scan won 8/8 vs v1 'flat untextured box'): planked banded hull, bulwarks + gold rail,
     # carved stern transom with windows + lantern, quarter galleries, gold-framed gun ports, beakhead, mast tops + crow's nest,
     # bellied seamed sails with reef band; rigging stays sparse + thick (Rick T135)
-    Ch=pmat('hull_charcoal_pl',(.04,.036,.032),.7,board=5.,weather=.22); Tc=pmat('hull_terracotta_pl',(.42,.10,.04),.65,board=5.,line=.62)
-    Gd=mat('trim_gold',(.50,.33,.07),.45,metal=.35); Wd=pmat('wood_pl',COL['wood'],.65,plank=.24,board=5.,line=.70)
+    Ch=pmat('hull_charcoal_pl',(.04,.036,.032),.7,board=5.,weather=.22); Tc=pmat('hull_terracotta_pl',(.62,.155,.06),.65,board=5.,line=.62)
+    Gd=mat('trim_gold',(.50,.33,.07),.45,metal=.35); Wd=pmat('wood_pl',(.50,.26,.072),.65,plank=.24,board=5.,line=.70)
     Wk=mat('wood_dark',COL['wood_dark'],.7,.15); Dk=mat('window_dark',(.02,.025,.035),.3)
     Sl=pmat('sail_cream_seam',(.62,.52,.33),.9,plank=.75,line=.78,weather=.10,axes='YZ',seam_only=True)
     Rf=mat('sail_reef',(.50,.40,.24),.9,cloth=True); Rp=mat('rope',(.30,.22,.12),.9); Lm=mat('lantern_glow',(1.,.7,.3),.4); P=[]

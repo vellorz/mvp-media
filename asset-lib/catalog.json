@@ -5392,19 +5392,18 @@
    },
    "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT rick_galleon_v2",
    "params": "params/rick_galleon_v2.json",
-   "status": "near",
+   "status": "ok",
    "blueprint": "blueprints/rick_galleon_v2.md",
    "sheet": "sheets/rick_galleon_v2.jpg",
    "genfit": {
     "solidity": 0.553,
     "thin": 0.1,
     "parts": 1,
-    "fine": 4.76,
-    "sep": 15.1,
-    "score": 63,
+    "fine": 4.95,
+    "sep": 14.2,
+    "score": 62,
     "band": "check"
-   },
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): ob_hull_terracotta_pl:L41/56,C39/40 ob_wood_pl:L46/56,C29/34"
+   }
   }
  }
 }

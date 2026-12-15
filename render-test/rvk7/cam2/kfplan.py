@@ -55,7 +55,7 @@ def classify(S, a, b):
     return mv, dict(zoom=round(big, 2), yaw=round(yaw, 1), pitch=round(pitch, 1), lateral_m=round(latm, 2)), hw0, hw1
 
 
-SPEED = {'snap': 'quickly', 'build': 'accelerating', 'inout': 'smoothly', None: ''}
+SPEED = {'snap': 'quickly', 'build': '', 'inout': 'smoothly', None: ''}
 
 
 def phrase(mv, sz, shape, hw1):
@@ -84,8 +84,15 @@ for p in plan:
         b = min(b, p['b']);
         if b <= a: continue
         mv, sz, hw0, hw1 = classify(S, a, b)
+        ph = phrase(mv, sz, shape, hw1); tail = ''
+        if ', following' in ph: ph, tail = ph.split(', following', 1); tail = ', following' + tail
+        if mv in ('pan', 'push', 'pull') and abs(sz.get('pitch', 0)) >= 4 and abs(sz.get('pitch', 0)) >= 0.4 * max(abs(sz.get('yaw', 0)), 1):
+            ph += ' and tilts ' + ('up' if sz['pitch'] > 0 else 'down')   # combined moves (tilt-follow on a pan) are said in one phrase
+        if mv in ('tilt', 'push', 'pull') and abs(sz.get('yaw', 0)) >= 6:
+            ph += ' while panning ' + ('left' if sz['yaw'] > 0 else 'right')
+        ph += tail + (', gathering speed' if shape == 'build' and mv != 'hold' else '')
         clips.append(dict(a=a, b=b, frames=b - a, move=mv, size=sz, shape=shape, lead_w_start=hw0 and round(hw0[0], 3),
-                          lead_w_end=hw1 and round(hw1[0], 3), lead=hw1 and hw1[1], phrase=phrase(mv, sz, shape, hw1)))
+                          lead_w_end=hw1 and round(hw1[0], 3), lead=hw1 and hw1[1], phrase=ph))
         kfs += [a, b]
     # merge consecutive pushes that add up to a DIVE (>= 2.5x) into one clip: Rick dives are one continuous 20-37 f move
     out = []

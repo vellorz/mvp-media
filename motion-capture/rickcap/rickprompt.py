@@ -17,12 +17,13 @@ Rick motion grammar behind the wording (MEASURED unless marked):
 - the camera does most motion in Rick, but camera moves are added in post (rickretime --camera post), so the
   generated clip keeps a locked camera: fewer warps, and the snap retime stays clean.
 """
-import argparse, json, random, re
+import argparse, json, os, random, re
 
 FPS_OUT = 30
 NEG = ("morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, "
        "slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, "
        "character turning around, motion blur, blur, text, watermark, photorealistic")
+NEG_MOUTH = "talking, lip sync, mouth moving"   # rule 635: Rick never flaps mouths on narration
 STYLE = ("flat 2D cartoon characters with thick black ink outlines, round white heads and simple bean bodies, "
          "standing in a colourful 3D storybook set")
 
@@ -31,7 +32,7 @@ ARM_WORDS = {
     'out to the side': 'flicks {pos} arm out to the side', 'out low': 'drops {pos} arm out low',
     'down at the side': 'drops {pos} arm down to the side', 'forward': 'thrusts {pos} arm forward',
     'pointing': 'points with {pos} arm', 'on hip': 'plants {pos} hand on the hip',
-    'to face': 'brings {pos} hand up to the face', 'holding': 'lifts {pos} arm holding the prop',
+    'to face': 'brings {pos} hand up to the face', 'clasped': 'clasps {pos} hand at the belly', 'holding': 'lifts {pos} arm holding the prop',
 }
 
 ING = {'drops': 'is dropping', 'tips': 'is tipping', 'flicks': 'is flicking', 'swings': 'is swinging', 'shoots': 'is shooting',
@@ -96,7 +97,7 @@ def plan_for(label, n, rnd):
     if rest > 0: out.append(('hold', rest))
     return out
 
-def build(kf, scene, model='wan', names=None, seed=0, fps_out=FPS_OUT):
+def build(kf, scene, model='wan', names=None, seed=0, fps_out=FPS_OUT, talk=()):
     names = names or {}
     keys = kf[scene]; res = []
     rnd = random.Random(seed)
@@ -135,6 +136,8 @@ def build(kf, scene, model='wan', names=None, seed=0, fps_out=FPS_OUT):
                 parts.append('holds still')
             if parts:
                 sents.append(name_of(c, names) + ' ' + ', '.join(parts))
+            else:
+                still.append(c)   # tiny lean only: reads as still
         lab = min(labels, key=lambda l: PRIO.index(l) if l in PRIO else 99) if labels else 'hold'
         if lab == 'lean' and not sents: lab = 'hold'
         plan = plan_for(lab, n, rnd) if lab != 'hold' else [('hold', n)]
@@ -154,10 +157,17 @@ def build(kf, scene, model='wan', names=None, seed=0, fps_out=FPS_OUT):
                       "Each move happens in one quick snap followed by a still hold. The camera is static. Flat 2D cartoon with crisp ink outlines.")
         moving = [x for x in sents if not x.endswith('holds still')]
         no_gen = not moving  # only facing swaps / tiny leans: no AI clip, Rick-style hard swap A->B at the snap frame
+        if talk:
+            mouth = ' and '.join(name_of(c, names) for c in talk) + ' talks; everyone else keeps the mouth closed.'
+            neg = NEG
+        else:
+            mouth = 'Mouths stay closed, nobody talks or lip-syncs.'
+            neg = NEG + ', ' + NEG_MOUTH
+        prompt += ' ' + cap(mouth)
         gen_frames = 49  # 3 s at 16 fps (Wan 4n+1, LTX 8n+1): enough room for one snap; retimed down to n
         res.append(dict(scene=scene, pair=i, kf_a=A['frame'], kf_b=B['frame'], dur_s=dur, out_frames=n,
                         model=model, gen_frames=gen_frames, gen_fps=16 if model == 'wan' else 24,
-                        prompt=prompt, negative=NEG, words=len(prompt.split()),
+                        prompt=prompt, negative=neg, words=len(prompt.split()),
                         action=lab, retime_plan=','.join(f'{k}:{v}' for k, v in plan),
                         retime_cmd=f"python3 rickretime.py CLIP.mp4 OUT.mp4 --frames {n} --plan {','.join(f'{k}:{v}' for k, v in plan)} --label {lab} --camera post",
                         facing_swaps=swaps, no_gen=no_gen,
@@ -169,9 +179,11 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('kf'); ap.add_argument('scene')
     ap.add_argument('--model', default='wan'); ap.add_argument('--names'); ap.add_argument('--fps', type=int, default=FPS_OUT)
     ap.add_argument('--seed', type=int, default=0); ap.add_argument('--out')
+    ap.add_argument('--talk', default=os.environ.get('TALK', ''), help='quoted speakers, e.g. "S04:customs,S11:postman" (same as the TALK env of keypose.py)')
     a = ap.parse_args()
     names = json.load(open(a.names)) if a.names else {}
-    res = build(json.load(open(a.kf)), a.scene, a.model, names, a.seed, a.fps)
+    talk = [x.split(':', 1)[1] for x in a.talk.split(',') if ':' in x and x.split(':', 1)[0] == a.scene]
+    res = build(json.load(open(a.kf)), a.scene, a.model, names, a.seed, a.fps, talk)
     if a.out: json.dump(res, open(a.out, 'w'), indent=1)
     for r in res:
         print(f"--- {r['scene']} pair {r['pair']} ({r['kf_a']}->{r['kf_b']}, {r['dur_s']} s, {r['out_frames']} f) action={r['action']} plan={r['retime_plan']} words={r['words']}")

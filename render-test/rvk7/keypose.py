@@ -99,7 +99,8 @@ def sample(S, a, b, chs, cam):
             if seen:   # camera inside / behind a set object (S11 f690 showed only a wood plank): ray from the lens to the head
                 cp = cam.matrix_world.translation; dv = hpw - cp
                 hit, loc, nrm, idx, ob, mx = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), cp, dv.normalized(), distance=dv.length * .97)
-                if hit and ob and not ob.name.startswith(ch) and (loc - cp).length < dv.length * .6: seen = False
+                oth = ob and re.match(r'^(S\d\d)_', ob.name) and not ob.name.startswith(S + '_')   # other shot's object in a shared collection (sets S248): ignore
+                if hit and ob and not oth and not ob.name.startswith(ch) and (loc - cp).length < dv.length * .6: seen = False
             row[ch] = dict(seen=seen, rx=rx, pts=pts, roll=roll, HW=HW, walking=walking, stride=stride, kbend=kbend, seated=seated, facing=facing, arms=arms)
         D[f] = row
     return D

@@ -8,12 +8,12 @@
 # (WIDE=1 also maps @L1/@R1 to 3/4). The view must hold >= MINHOLD f (shorter flickers keep the previous body view). hide_render is keyed
 # CONSTANT only where the view changes; _SHW twins follow. Missing view objects are made from the btop object (+ twin) with the image
 # <kind>_btop<qL|qR|back>.png from BODYDIR (else the btop image's own folder). Walk spans (blegswk shown) and seated cards are left alone.
-#   blender -b X.blend -P turnpass.py -- OUT.blend   env TURNPASS=0 off, SHOTS, BODYDIR, MINHOLD 6, WIDE 0.
+#   blender -b X.blend -P turnpass.py -- OUT.blend   env TURNPASS=0 off, SHOTS, BODYDIR, MINHOLD 3 (was 6; Codex T105), WIDE 0.
 # Run AFTER every pass that keys face drawings (pairturn, listenpass, eyeline, posepass) and BEFORE headpass (it reads the face-angle runs).
 import bpy, sys, os, re, json
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get
-MINHOLD = int(E('MINHOLD', 6)); WIDE = E('WIDE', '0') == '1'
+MINHOLD = int(E('MINHOLD', 3)); WIDE = E('WIDE', '0') == '1'   # MINHOLD: Codex T105 (Dec 14) Rick facing holds as short as 3 f (#12 f690-692); head+torso change on the same frame
 SHOTS = [s for s in E('SHOTS', '').split(',') if s]
 VIEW = {'L2': 'qL', 'L3': 'qL', 'R2': 'qR', 'R3': 'qR'}
 if WIDE: VIEW.update({'L1': 'qL', 'R1': 'qR'})
@@ -71,7 +71,10 @@ def run():
                     [o for o in O if o.name.startswith(ch + '_h_back') and o.type == 'MESH' and not o.name.endswith('_SHW')]
             walks = [o for o in O if o.name.startswith(ch + '_body_blegswk') and not o.name.endswith('_SHW')]
             want = {}
+            wspan = json.loads(r.get('walkspans', '[]'))   # walkrig: body 3/4 toward travel over the whole walk, whatever the head does
             for f in range(a, b + 1):
+                wv = next((v for f0, f1, v in wspan if f0 <= f <= f1), None)
+                if wv: want[f] = wv; continue
                 if hid(bt, f) and not any(not hid(O[ch + '_btop_' + v], f) for v in ('qL', 'qR', 'back') if ch + '_btop_' + v in O): continue
                 if any(not hid(w, f) for w in walks): continue
                 vis = next((o for o in faces if not hid(o, f)), None)

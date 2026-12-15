@@ -70,6 +70,19 @@ def ppm(cam, p):   # screen px (at 1080 width) per metre at world point p, along
     r = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
     return ((w2c(sc, cam, p + r * 0.1).to_2d() - w2c(sc, cam, p).to_2d()) * W).length / 0.1
 
+# Dec 15 BODY_SPEC (swarm, Rick static shots P10/P13/P14/P15): the BODY is fully held between poses (48-80 % of frames), no breathing
+# sine, no idle-hand circle; only face, mouth, blinks (+ the faces thread's head drift) move. Rule 461's always-moving floor matched Rick's
+# CAMERA, not his bodies -> BODYIDLE=0 by default (rule 604: Rick wins). BODYIDLE=1 restores the old lean sway + hand circles.
+BODYIDLE = os.environ.get('BODYIDLE', '0') != '0'
+def strip_body_idle():   # a blend that already went through the old idlefloor: drop its additive SIN sway/hand circles on _lean and arm targets
+    n = 0
+    for o in O:
+        if not re.search(r'_(lean|h3-?1)$', o.name) or not (o.animation_data and o.animation_data.action): continue
+        for fc in o.animation_data.action.fcurves:
+            for m in [m for m in fc.modifiers if m.type == 'FNGENERATOR' and m.function_type == 'SIN' and m.use_additive]:
+                fc.modifiers.remove(m); n += 1
+    print('IDLEFLOOR stripped old body-idle modifiers', n)
+if not BODYIDLE and os.environ.get('IDLEFLOOR', '1') != '0': strip_body_idle()
 if os.environ.get('IDLEFLOOR', '1') != '0':
     SH = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
     want = os.environ.get('SHOTS')
@@ -92,19 +105,23 @@ if os.environ.get('IDLEFLOOR', '1') != '0':
             if lean:
                 rr = max((hp.matrix_world.translation - lean.matrix_world.translation).length, 0.2)
                 th = min(max(amp_m / rr, math.radians(1)), math.radians(3))
-                sine(lean, 'rotation_euler', 1, th, hz, ph, f1, f2)
+                if BODYIDLE: sine(lean, 'rotation_euler', 1, th, hz, ph, f1, f2)
                 if not owned(hp): headdrift(n, hp, f1, f2, h)
                 side = '-1' if h & 1 else '1'
-                sides = [x for x in (side, '1' if side == '-1' else '-1') if O.get(n + '_h3' + x) and not holds(O[n + '_h3' + x], f1, f2)]
+                sides = [] if not BODYIDLE else [x for x in (side, '1' if side == '-1' else '-1') if O.get(n + '_h3' + x) and not holds(O[n + '_h3' + x], f1, f2)]
                 sc.frame_set((f1 + f2) // 2)
                 hzh = hz * 1.3
                 if amp_h >= float(os.environ.get('HANDMAX', .07)) - 1e-6:   # far character (Dec 11, S04 harbourman 77 %): the clamped circle is too slow,
                     hzh = min(max(hzh, 1.5 * TGT * FPS / (2 * math.pi * amp_h * k)), float(os.environ.get('HANDHZMAX', 1.1)))   # so turn it faster (<= 1.1 Hz)
                 if sides: hcircle(O[n + '_h3' + sides[0]], amp_h, hzh, ph + 1.0, f1, f2)   # never the hand that carries a prop (S10 page)
-                mode = 'stand %.1f deg' % math.degrees(th)
+                for x in sides[1:]:   # Dec 14 v7 audit gap #8 'dead holds' (books overhead 1.7 s, grandma fist .5 s frozen): a RAISED free hand
+                    hx = O[n + '_h3' + x]; ax = O.get(n + '_ap' + x)   # (above shoulder -.1 m at mid-shot) also sways, half size, own phase
+                    if ax and hx.matrix_world.translation.z > ax.matrix_world.translation.z - .1 and os.environ.get('HOLDSWAY', '1') != '0':
+                        hcircle(hx, .5 * amp_h, hzh * .8, ph + 2.6, f1, f2); print('IDLEFLOOR', n, 'raised-hold sway', x)
+                mode = ('stand %.1f deg' % math.degrees(th)) if BODYIDLE else 'stand HELD (head drift only)'
             else:
                 if not owned(hp): headdrift(n, hp, f1, f2, h)
-                for side in ('-1', '1'):
+                for side in (('-1', '1') if BODYIDLE else ()):
                     if O.get(n + '_h3' + side) and not holds(O[n + '_h3' + side], f1, f2): hcircle(O[n + '_h3' + side], min(amp_h, float(os.environ.get('SEATHAND', .035))), hz * 1.3, ph + 1.0, f1, f2)
                 mode = 'seated'
             print('IDLEFLOOR', n, mode, '%.2f Hz' % hz, 'head %.1f cm' % (amp_m * 100), '%d px/m' % k)

@@ -230,6 +230,7 @@ for S, (a, b) in sorted(shots.items()):
                 for fc in o.animation_data.action.fcurves:
                     if fc.data_path == 'hide_render':
                         for kp in fc.keyframe_points: fs_.update({int(kp.co[0]) - 1, int(kp.co[0]), int(kp.co[0]) + 1})
+        for s_ in json.loads(sc.get('snaphold', '{}')).get(c, []): fs_.update({s_ - 1, s_, s_ + 1, s_ + 2})   # motion snaphold: Rick snap starts are not JUMPs
         swaps[c] = fs_
     for c in ch:                                            # JUMP: single-frame hand outliers
         for h in hands[c]:

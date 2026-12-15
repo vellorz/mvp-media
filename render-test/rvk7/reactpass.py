@@ -5,13 +5,15 @@
 # event frame = pop-in frame, or the landing frame if the prop flies (> .5 m). Year calendars (A_cal*) are set dressing. The prop's thrower (hand within HANDR .35 m at pop-in) and
 # walkers do not react. The reaction swaps each shown face drawing for the APPROVED face2 angle card of the same key (@L2/@R2 toward
 # the event, as pairturn) on a twin drawing named <drawing>~rx@<ang> (turnpass then turns the torso; eyeline skips it, no look card).
+# The whole body joins in: one quick lean accent RLEAN (8) deg toward the event (gestphrase G132 shape: 4 f in, 3 f hold, 5 f out;
+# Rick #03 f420-470 whole-body lean, v7 audit gap #1 'rigid bodies').
 # Characters already on an angle card at the event are left alone. No new drawings.
 # Run AFTER pairturn/listenpass, BEFORE eyeline and turnpass.
 #   blender -b X.blend -P reactpass.py -- OUT.blend    env REACT=0 off, LAG (3), HOLD (18), ANG (2), FACEDIR, SHOTS
 import bpy, sys, os, re, json
 from bpy_extras.object_utils import world_to_camera_view as w2c
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
-LAG = int(os.environ.get('LAG', 3)); HOLD = int(os.environ.get('HOLD', 18)); ANG = os.environ.get('ANG', '2'); HANDR = float(os.environ.get('HANDR', .35))
+LAG = int(os.environ.get('LAG', 3)); HOLD = int(os.environ.get('HOLD', 18)); ANG = os.environ.get('ANG', '2'); RLEAN = float(os.environ.get('RLEAN', 8)); HANDR = float(os.environ.get('HANDR', .35))
 ONLY = set(filter(None, os.environ.get('SHOTS', '').split(',')))
 def hfc(o):
     ad = o.animation_data
@@ -28,6 +30,26 @@ def pos(o, f):
         v = [ad.action.fcurves.find('location', index=i) for i in range(3)]
         if all(v) and not o.parent: return __import__('mathutils').Vector([c.evaluate(f) for c in v])
     sc.frame_set(f); return o.matrix_world.translation.copy()
+import math
+def lean_accent(ch, f, deg, sidevec):
+    """G132: quick in-shot lean accent toward the gesture: 4 f in, peak on the word (+1), 3 f hold, 5 f out (BEZIER)."""
+    ln = O.get(ch + '_lean'); hp = O.get(ch + '_hp')
+    if not ln or not hp: return False
+    if not ln.animation_data: ln.animation_data_create()
+    if not ln.animation_data.action: ln.animation_data.action = bpy.data.actions.new(ln.name + 'Action')
+    fr = ln.animation_data.action.fcurves.find('rotation_euler', index=1) or ln.animation_data.action.fcurves.new('rotation_euler', index=1)
+    sc.frame_set(f); p0 = hp.matrix_world.translation.copy(); fr.mute = True; old = ln.rotation_euler.y
+    ln.rotation_euler.y = old + .2; bpy.context.view_layer.update(); p1 = hp.matrix_world.translation.copy()
+    ln.rotation_euler.y = old; fr.mute = False
+    sg = 1 if (p1 - p0).dot(sidevec) >= 0 else -1
+    a, apex, h, z = f - 3, f + 1, f + 4, f + 9
+    base = {g: fr.evaluate(g) for g in (a, apex, h, z)}
+    th = math.radians(deg) * sg
+    for g in [k.co[0] for k in fr.keyframe_points if a < k.co[0] < z]: pass
+    for g, v in ((a, base[a]), (apex, base[apex] + th), (h, base[h] + th), (z, base[z])):
+        kp = fr.keyframe_points.insert(g, v); kp.interpolation = 'BEZIER'
+    fr.update(); return True
+
 if os.environ.get('REACT', '1') != '0':
     SH = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
     imgs = {}; nev = 0; nre = 0
@@ -52,9 +74,17 @@ if os.environ.get('REACT', '1') != '0':
             thrower = {ch for ch in chars for sd in ('-1', '1') if O.get(ch + '_h3' + sd) and (O[ch + '_h3' + sd].matrix_world.translation - p0).length < HANDR}
             sc.frame_set(fe); v = w2c(sc, cam, pos(p, fe))
             if not (0 < v.x < 1 and 0 < v.y < 1 and v.z > 0): continue
-            evs.append((fe, p.name, v.x, thrower)); print('REACT event', S, p.name, 'pop', fa, 'event', fe, 'thrower', sorted(thrower))
+            evs.append((fe, p.name, v.x, thrower, pos(p, fe))); print('REACT event', S, p.name, 'pop', fa, 'event', fe, 'thrower', sorted(thrower))
+        # Codex T113 sec.7 (Rick #35 f_005): a READ is shared: the nearest other on-screen character turns 3/4 toward the reader and leans in
+        for q in [x.split(':') for x in os.environ.get('ACTS', '').split(',') if x.count(':') >= 2]:
+            if q[1] == 'read' and q[0].startswith(S + '_') and O.get(q[0] + '_hp') and '-' in q[2]:
+                r0 = int(q[2].split('-')[0]); sc.frame_set(r0); rp = O[q[0] + '_hp'].matrix_world.translation.copy()
+                others = sorted((c for c in chars if c != q[0]), key=lambda c: (O[c + '_hp'].matrix_world.translation - rp).length)
+                if others:
+                    evs.append((r0 - LAG, q[0] + ' (read)', w2c(sc, cam, rp).x, {c for c in chars if c not in others[:1]}, rp))
+                    print('REACT share-read', S, q[0], '->', others[0], 'f', r0)
         done = set()
-        for fe, pn, ex, thrower in sorted(evs):
+        for fe, pn, ex, thrower, ep in sorted(evs, key=lambda e: e[0]):
             w0 = fe + LAG; w1 = min(b - 2, w0 + HOLD)
             if w1 - w0 < 6: continue
             nev += 1; sc.frame_set(w0)
@@ -91,6 +121,11 @@ if os.environ.get('REACT', '1') != '0':
                     for ff in (hfc(o), hfc(t)):
                         for k in ff.keyframe_points: k.interpolation = 'CONSTANT'
                     n += 1
-                if n: done.add(ch); nre += 1; print('REACT', S, ch, '->', ang, 'toward', pn, 'f', w0, '-', w1, '(%d drawings)' % n)
+                if n:
+                    done.add(ch); nre += 1; ln = ''
+                    sv = (cam.matrix_world.to_3x3() @ __import__('mathutils').Vector((1, 0, 0))) * (1 if ex > cx else -1)   # screen side of the event
+                    seated = any(re.search(r'(sit|blegsS)', o.name) and hfc(o) and hfc(o).evaluate(w0) < .5 for o in O if o.name.startswith(ch + '_'))
+                    if RLEAN > 0 and not seated and sv.length > 1e-3 and lean_accent(ch, w0 + 1, RLEAN, sv.normalized()): ln = ' + lean %d deg' % RLEAN
+                    print('REACT', S, ch, '->', ang, 'toward', pn, 'f', w0, '-', w1, '(%d drawings)%s' % (n, ln))
     print('REACT events', nev, 'reactions', nre)
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('REACT_OK', OUT)

@@ -244,3 +244,154 @@ def dof(sc, fstop=None, dist=None):
         d = min((o.matrix_world.translation - cam.matrix_world.translation).length for o in cs)
     cam.data.dof.use_dof = True; cam.data.dof.focus_distance = d; cam.data.dof.aperture_fstop = float(fstop if fstop is not None else E("DOFF", "2.8"))
     return d
+
+
+def flatten_mats(sc=None, k=None, skip=None):
+    """S165 blind readers vs tent r25_008: 'photoreal scanned PBR' vs Rick 'flat graphic painted surfaces'. Generalises the
+    painted_planks win: every scanned colour image on set objects is pulled toward its own mean colour (FLATK 0..1; 1 = flat
+    paint), and bump/normal detail is cut by the same factor. Characters, lettering/art images and alpha cut-outs are left alone."""
+    import bpy, re
+    import numpy as np
+    sc = sc or bpy.context.scene
+    k = float(os.environ.get("FLATK", "0.75")) if k is None else k
+    skip = re.compile(skip or os.environ.get("FLATSKIP", r"sign|text|font|art|rug|banner|poster|label|spine|book|face|char|card|ink|leaf|leaves|grass|hdr|sky|moon|cloud|decal|crest"), re.I)
+    mats = set()
+    for o in sc.objects:
+        if o.type != "MESH" or o.name.lower().startswith(("ca", "char")): continue
+        for s in o.material_slots:
+            if s.material and s.material.use_nodes and not skip.search(s.material.name): mats.add(s.material)
+    mean_cache, n_tex = {}, 0
+    for m in mats:
+        N, L = m.node_tree.nodes, m.node_tree.links
+        for t in [n for n in N if n.type == "TEX_IMAGE" and n.image]:
+            im = t.image
+            if skip.search(im.name) or im.colorspace_settings.name.lower().startswith("non"): continue
+            if any(l.from_socket.name == "Alpha" for l in t.outputs["Alpha"].links): continue
+            if im.name not in mean_cache:
+                try:
+                    px = np.array(im.pixels[:], dtype=np.float32)
+                    if px.size == 0: continue
+                    px = px.reshape(-1, 4)[:: max(1, px.size // 4 // 20000)]
+                    c3 = px[:, :3]
+                    if not im.is_float:   # byte images hand back sRGB-encoded values: linearise before averaging
+                        c3 = np.where(c3 <= 0.04045, c3 / 12.92, ((c3 + 0.055) / 1.055) ** 2.4)
+                    mean_cache[im.name] = tuple(c3.mean(0))
+                except Exception:
+                    continue
+            outs = [l for l in t.outputs["Color"].links]
+            if not outs: continue
+            rgb = N.new("ShaderNodeRGB"); rgb.outputs[0].default_value = (*mean_cache[im.name], 1)
+            mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs["Factor"].default_value = k
+            L.new(t.outputs["Color"], mx.inputs["A"]); L.new(rgb.outputs[0], mx.inputs["B"])
+            for l in outs:
+                to = l.to_socket; L.remove(l); L.new(mx.outputs["Result"], to)
+            n_tex += 1
+        fr = float(os.environ.get("FLATR", "0"))
+        for n in N:
+            if fr > 0 and n.type == "BSDF_PRINCIPLED" and not n.inputs["Metallic"].is_linked and n.inputs["Transmission Weight"].default_value < 0.1:   # matte paint: no glossy GI sheen
+                rs = n.inputs["Roughness"]
+                for l in list(rs.links): L.remove(l)
+                rs.default_value = max(rs.default_value, fr); n.inputs["Coat Weight"].default_value = 0.0
+            if n.type == "NORMAL_MAP": n.inputs["Strength"].default_value *= (1 - k)
+            elif n.type == "BUMP": n.inputs["Strength"].default_value *= (1 - k)
+    print("FLATMAT", len(mats), "materials", n_tex, "textures flattened k", k)
+    return n_tex
+
+
+def hero_cumulus(sc=None, dist=None, side=None, z=None, size=None, dens=None, seed=None):
+    """S176 blind readers (day street vs Rick #24 town): Rick's day sky carries ONE big lit volumetric cumulus; ours is a flat
+    saturated blue with painted streaks. Metaball cluster -> mesh, displaced edge, Principled Volume with noise density,
+    placed relative to the camera (dist m ahead, side m to the right, z m up). HEROCU=1 turns it on (grade_rick hook)."""
+    import bpy, random
+    from mathutils import Vector
+    sc = sc or bpy.context.scene; cam = sc.camera; bpy.context.view_layer.update()
+    dist = dist or float(E("HEROD", "160")); side = side if side is not None else float(E("HEROX", "40"))
+    z = z or float(E("HEROZ", "38")); size = size or float(E("HEROS", "26")); dens = dens or float(E("HERODEN", "0.06"))
+    rnd = random.Random(seed or int(E("HEROSEED", "3")))
+    f = cam.matrix_world.to_3x3() @ Vector((0, 0, -1)); f.z = 0; f.normalize(); r = Vector((f.y, -f.x, 0))
+    c = cam.matrix_world.translation.copy(); c.z = 0; c = c + f * dist + r * side; c.z = z
+    mb = bpy.data.metaballs.new("cloudhero_mb"); mb.resolution = size / 14; mb.threshold = 0.6
+    ob = bpy.data.objects.new("hero_cu", mb); sc.collection.objects.link(ob); ob.location = c
+    for i in range(int(E("HERON", "14"))):   # flat-ish base, piled taller lobes on top
+        e = mb.elements.new(); u = rnd.uniform(-1, 1); v = rnd.uniform(-0.4, 0.4)
+        e.co = (u * size * 0.9, v * size * 0.5, abs(rnd.gauss(0, 0.35)) * size * (1.2 - abs(u) * 0.7)); e.radius = size * rnd.uniform(0.35, 0.6)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    mo = bpy.data.objects.new("hero_cu_mesh", me); sc.collection.objects.link(mo); mo.location = c
+    bpy.data.objects.remove(ob)
+    m = bpy.data.materials.new("rk_herocu"); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links
+    for n in list(N):
+        if n.type != "OUTPUT_MATERIAL": N.remove(n)
+    out = [n for n in N if n.type == "OUTPUT_MATERIAL"][0]
+    pv = N.new("ShaderNodeVolumePrincipled"); pv.inputs["Color"].default_value = (*f3("HEROC", "1,.98,.96"), 1)
+    pv.inputs["Anisotropy"].default_value = 0.35
+    pv.inputs["Emission Color"].default_value = (*f3("HEROEC", "1,.97,.92"), 1)   # cheap multiple-scatter: keeps lit tops white under a low sun
+    tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0 / size * 4; nz.inputs["Detail"].default_value = 6
+    L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.38; mr.inputs["From Max"].default_value = 0.62
+    mr.inputs["To Min"].default_value = 0.0; mr.inputs["To Max"].default_value = dens
+    L.new(nz.outputs["Fac"], mr.inputs["Value"]); L.new(mr.outputs["Result"], pv.inputs["Density"])
+    em = N.new("ShaderNodeMath"); em.operation = "MULTIPLY"; em.inputs[1].default_value = float(E("HEROE", "6")); L.new(mr.outputs["Result"], em.inputs[0])
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])   # belly darker: emission ramps up with height
+    hz = N.new("ShaderNodeMapRange"); hz.inputs["From Min"].default_value = -size * 0.2; hz.inputs["From Max"].default_value = size * 0.6
+    hz.inputs["To Min"].default_value = 0.35; hz.inputs["To Max"].default_value = 1.0; L.new(sep.outputs["Z"], hz.inputs["Value"])
+    em2 = N.new("ShaderNodeMath"); em2.operation = "MULTIPLY"; L.new(em.outputs[0], em2.inputs[0]); L.new(hz.outputs["Result"], em2.inputs[1])
+    L.new(em2.outputs[0], pv.inputs["Emission Strength"])
+    L.new(pv.outputs["Volume"], out.inputs["Volume"]); me.materials.append(m)
+    mo.visible_shadow = False
+    print("HEROCU at", tuple(round(x, 1) for x in c))
+    return mo
+
+
+def tin_ceiling_mat(name="rk_ceiltin"):
+    """S181: pressed-tin ceiling (S124 living room) shared with the shop interiors (Rick #23 assay office r23_009)."""
+    import bpy
+    ceil = bpy.data.materials.new(name); ceil.use_nodes = True; Nc, Lc = ceil.node_tree.nodes, ceil.node_tree.links; pc = Nc["Principled BSDF"]
+    pc.inputs["Base Color"].default_value = (*f3("CEILTC", ".42,.33,.20"), 1); pc.inputs["Metallic"].default_value = 0.55; pc.inputs["Roughness"].default_value = 0.42
+    tcc = Nc.new("ShaderNodeTexCoord"); mpc = Nc.new("ShaderNodeMapping"); _ct = float(E("CEILTILE", "0.3")); mpc.inputs["Scale"].default_value = (1 / _ct, 1 / _ct, 1); Lc.new(tcc.outputs["Object"], mpc.inputs[0])
+    frc = Nc.new("ShaderNodeVectorMath"); frc.operation = "FRACTION"; Lc.new(mpc.outputs[0], frc.inputs[0])
+    off = Nc.new("ShaderNodeVectorMath"); off.operation = "SUBTRACT"; off.inputs[1].default_value = (0.5, 0.5, 0); Lc.new(frc.outputs[0], off.inputs[0])
+    sep = Nc.new("ShaderNodeSeparateXYZ"); Lc.new(off.outputs[0], sep.inputs[0])
+    ax = Nc.new("ShaderNodeMath"); ax.operation = "ABSOLUTE"; Lc.new(sep.outputs["X"], ax.inputs[0]); ay = Nc.new("ShaderNodeMath"); ay.operation = "ABSOLUTE"; Lc.new(sep.outputs["Y"], ay.inputs[0])
+    mxx = Nc.new("ShaderNodeMath"); mxx.operation = "MAXIMUM"; Lc.new(ax.outputs[0], mxx.inputs[0]); Lc.new(ay.outputs[0], mxx.inputs[1])   # square rings
+    sq = Nc.new("ShaderNodeMath"); sq.operation = "MULTIPLY"; sq.inputs[1].default_value = 14.0; Lc.new(mxx.outputs[0], sq.inputs[0])
+    sn = Nc.new("ShaderNodeMath"); sn.operation = "SINE"; Lc.new(sq.outputs[0], sn.inputs[0])
+    ln = Nc.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; Lc.new(off.outputs[0], ln.inputs[0])
+    ro = Nc.new("ShaderNodeMath"); ro.operation = "MULTIPLY"; ro.inputs[1].default_value = 30.0; Lc.new(ln.outputs[0], ro.inputs[0])
+    rs = Nc.new("ShaderNodeMath"); rs.operation = "SINE"; Lc.new(ro.outputs[0], rs.inputs[0])
+    msk = Nc.new("ShaderNodeMath"); msk.operation = "LESS_THAN"; msk.inputs[1].default_value = 0.2; Lc.new(ln.outputs[0], msk.inputs[0])
+    rr2 = Nc.new("ShaderNodeMath"); rr2.operation = "MULTIPLY"; Lc.new(rs.outputs[0], rr2.inputs[0]); Lc.new(msk.outputs[0], rr2.inputs[1])
+    hh = Nc.new("ShaderNodeMath"); hh.operation = "ADD"; Lc.new(sn.outputs[0], hh.inputs[0]); Lc.new(rr2.outputs[0], hh.inputs[1])
+    bpc = Nc.new("ShaderNodeBump"); bpc.inputs["Strength"].default_value = 0.6; bpc.inputs["Distance"].default_value = 0.01; Lc.new(hh.outputs[0], bpc.inputs["Height"]); Lc.new(bpc.outputs[0], pc.inputs["Normal"])
+    return ceil
+
+
+def stove(loc, cam_xy, ceil_h=3.0, glow=None, watts=None, name="stove"):
+    """S183: own pot-belly stove (S182 print shop) as a shared builder: iron body + brass bands + dome + pipe to the
+    ceiling + deep-orange glowing door turned to the camera + warm point light. AgX whites out strong emission: keep ~1.6."""
+    import bpy, math
+    sx, sy = loc; ang = math.atan2(cam_xy[1] - sy, cam_xy[0] - sx); dx, dy = math.cos(ang), math.sin(ang)
+    def mat(nm, rgb, r, m=0.0):
+        x = bpy.data.materials.get(nm)
+        if x: return x
+        x = bpy.data.materials.new(nm); x.use_nodes = True; p = x.node_tree.nodes["Principled BSDF"]
+        p.inputs["Base Color"].default_value = (*rgb, 1); p.inputs["Roughness"].default_value = r; p.inputs["Metallic"].default_value = m; return x
+    iron = mat("rk_stoveiron", (0.025, 0.025, 0.03), 0.45, 0.6); brass = mat("rk_stovebrass", (0.28, 0.17, 0.05), 0.35, 0.9)
+    g = bpy.data.materials.new(name + "_glow"); g.use_nodes = True; N = g.node_tree.nodes; e = N.new("ShaderNodeEmission")
+    e.inputs["Color"].default_value = (1.0, 0.22, 0.02, 1); e.inputs["Strength"].default_value = glow or float(E("STOVEE", "1.6"))
+    g.node_tree.links.new(e.outputs[0], N["Material Output"].inputs[0])
+    def cyl(nm, r, d, l, m, rot=(0, 0, 0)):
+        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d, location=l, rotation=rot, vertices=32); o = bpy.context.object; o.name = nm; o.data.materials.append(m); return o
+    for i in range(4):
+        a = math.radians(45 + 90 * i); cyl(name + "_leg", 0.025, 0.18, (sx + 0.17 * math.cos(a), sy + 0.17 * math.sin(a), 0.09), iron)
+    cyl(name + "_base", 0.27, 0.06, (sx, sy, 0.21), iron); b = cyl(name + "_body", 0.23, 0.52, (sx, sy, 0.50), iron)
+    bv = b.modifiers.new("bv", "BEVEL"); bv.width = 0.02; bv.segments = 3
+    cyl(name + "_band", 0.245, 0.04, (sx, sy, 0.70), brass); cyl(name + "_band2", 0.245, 0.03, (sx, sy, 0.30), brass)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.25, location=(sx, sy, 0.76)); d = bpy.context.object; d.name = name + "_dome"; d.scale = (1, 1, 0.45); d.data.materials.append(iron)
+    cyl(name + "_knob", 0.05, 0.06, (sx, sy, 0.89), brass)
+    cyl(name + "_pipe", 0.065, ceil_h - 0.9, (sx, sy, 0.9 + (ceil_h - 0.9) / 2), iron); cyl(name + "_pipering", 0.075, 0.04, (sx, sy, ceil_h - 0.6), brass)
+    rr = (math.radians(90), 0, ang + math.radians(90))
+    cyl(name + "_door", 0.085, 0.02, (sx + dx * 0.235, sy + dy * 0.235, 0.47), g, rot=rr); cyl(name + "_doorrim", 0.10, 0.015, (sx + dx * 0.228, sy + dy * 0.228, 0.47), brass, rot=rr)
+    bpy.ops.object.light_add(type="POINT", location=(sx + dx * 0.40, sy + dy * 0.40, 0.42)); l = bpy.context.object
+    l.data.energy = watts or float(E("STOVEW", "60")); l.data.color = (1.0, 0.45, 0.15); l.data.shadow_soft_size = 0.1
+    print("STOVE", name, "at", sx, sy)

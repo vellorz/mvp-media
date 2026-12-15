@@ -1,4 +1,3 @@
-# vendored from ygfz4h 80ae407a+ (aa395a95) gap-audit/kit/face2/headpass.py (faces thread owns it; re-vendor on update). HP_MODE=fit
 """headpass (faces thread, Dec 10 2026; owner v4 note: only the postman bobbed, hasty): ONE head-motion pass for every standing or
 seated character on a BUILT blend, so all heads live the same way (Rick FM1: the head drifts/bobs on most face-frames).
 Split with the motion thread: this pass owns <inst>_hp (head pivot: hair, hats, face cards ride it); idlefloor.py owns _lean/hands
@@ -162,6 +161,94 @@ def run():
     print('HEADPASS_OK', len(done), done[:8])
 
 
+def headroll():
+    """beat head roll (motion thread ask Dec 15, Codex T113 sec.2 poses 48 %): Rick's head tilts per beat and HOLDS (T104 hold 27 f),
+    total head roll 4-8 deg (HR_LO/HR_HI), 8-15 deg on ACTS read spans (HR_RLO/HR_RHI). hp rides <ch>_lean, so the torso roll that
+    posebeat keyed (3-6 deg) is already on the head: this pass reads the lean y at each beat hold and keys only the REST on hp
+    rotation_euler y (same side as the lean = follow; seated/no-lean characters alternate side), |extra| <= HR_MAX 10 deg.
+    The head eases HR_EASE 5 f, starting HR_LAG 2 f after the torso (overlap). Only inside still segments (walkers keep walkbob);
+    eases to 0 at segment ends. Beats = narration clause ends (HR_WORDS / WORDS json) or every HR_BEAT 60 f, like posebeat.
+    Additive over existing hp keys; the drift SIN modifiers stay on top. Env HEADROLL=0 off, ACTS as posebeat."""
+    if os.environ.get('HEADROLL', '1') == '0': print('HEADROLL off'); return
+    import json
+    sc = bpy.context.scene; O = bpy.data.objects; FPS = sc.render.fps
+    LO, HI, RLO, RHI, MX = (math.radians(E(k, d)) for k, d in (('HR_LO', 4), ('HR_HI', 8), ('HR_RLO', 8), ('HR_RHI', 15), ('HR_MAX', 10)))
+    BEAT = int(E('HR_BEAT', 60)); EASE = int(E('HR_EASE', 5)); LAG = int(E('HR_LAG', 2))
+    W = os.environ.get('HR_WORDS') or os.environ.get('WORDS', '')
+    ends = []
+    if W and os.path.exists(W):
+        for w, t0, t1 in json.load(open(W)):
+            if re.search(r'[.,;:!?]$', w): ends.append(int(round(t1 * FPS)))
+    reads = {}
+    for q in [x.split(':') for x in os.environ.get('ACTS', '').split(',') if x.count(':') >= 2]:
+        if q[1] == 'read' and '-' in q[2]:
+            a0, a1 = (int(v) for v in q[2].split('-')[:2]); reads.setdefault(q[0], set()).update(range(a0, a1 + 1))
+    done = []; seen = set()
+    for S, (a, b) in sorted(_shots(sc).items()):
+        cuts = [a] + [e for e in ends if a + 20 <= e <= b - 20]
+        bnd = []
+        for i, c in enumerate(cuts):
+            nxt = cuts[i + 1] if i + 1 < len(cuts) else b + 1
+            bnd += list(range(c, nxt, BEAT))
+        bnd = sorted(set(bnd))
+        for inst in _chars(S):
+            ln = O.get(inst + '_lean')
+            lfc = ln.animation_data.action.fcurves.find('rotation_euler', index=1) if ln and ln.animation_data and ln.animation_data.action else None
+            lean = (lambda f: lfc.evaluate(f)) if lfc else (lambda f: 0.0)
+            rd = reads.get(inst, set())
+            snap = []   # motion snaphold (7vfm7p 1f430191): body poses snap on these frames; Rick lands head + body on the same frame 57-87 %
+            if sc.get('snaphold'):
+                try: SH_ = json.loads(sc['snaphold']) if isinstance(sc['snaphold'], str) else dict(sc['snaphold'])
+                except Exception: SH_ = {}
+                snap = sorted(int(x) for x in SH_.get(inst, []) if a <= int(x) <= b)
+            lag = 0 if snap else LAG
+            h = zlib.crc32((inst + 'roll').encode()); sgn = 1 if h & 1 else -1
+            seg = []   # (f0, f1, extra) per beat inside still segments
+            for s0, s1 in still_segments(O[inst], a, b):
+                bs = [s0] + [x for x in (snap or bnd) if s0 + 12 <= x <= s1 - 12]
+                for i, f0 in enumerate(bs):
+                    f1 = (bs[i + 1] - 1) if i + 1 < len(bs) else s1
+                    mid = (f0 + f1) // 2; L = lean(min(f1, f0 + 8))
+                    u = ((h >> (3 * (len(seg) % 9))) % 997) / 996.0
+                    big = len(rd & set(range(f0, f1 + 1))) > (f1 - f0) / 2
+                    T = (RLO + (RHI - RLO) * u) if big else (LO + (HI - LO) * u)
+                    side = (1 if L > 0 else -1) if abs(L) > math.radians(1) else sgn
+                    if abs(L) <= math.radians(1): sgn = -sgn
+                    ex = max(-MX, min(MX, side * T - L))
+                    seg.append((f0, f1, ex, s0, s1))
+            if not seg: continue
+            tv = {}
+            sm = lambda t: t * t * (3 - 2 * t)
+            for k_, (f0, f1, ex, s0, s1) in enumerate(seg):
+                st = seg[k_ - 1][2] if (k_ and seg[k_ - 1][3] == s0) else 0.0
+                for x in range(f0, f1 + 1):
+                    tv[x] = st + (ex - st) * sm(min(1.0, max(0.0, (x - f0 - lag) / EASE)))
+                if f1 == s1:
+                    for x in range(s1 + 1, s1 + EASE + 1): tv.setdefault(x, ex * (1 - sm((x - s1) / EASE)))
+            off = lambda x: tv.get(int(round(x)), 0.0)
+            marks = sorted({x for f0, f1, ex, s0, s1 in seg for x in (f0 + lag, f0 + lag + EASE, f1, s1 + EASE) if a <= x <= b + EASE})
+            for ob in [O[inst + '_hp']] + ([O[inst + '_hp_SHW']] if O.get(inst + '_hp_SHW') else []):
+                act, fc = _fc(ob, 'rotation_euler', 1)
+                if (act.name, S) in seen or act.get('headroll_' + S): continue
+                seen.add((act.name, S))
+                mods = [m for m in fc.modifiers if not m.mute]
+                for m in mods: m.mute = True   # drift SIN modifiers must not be baked into the keys
+                base = {x: fc.evaluate(x) for x in marks}
+                for m in mods: m.mute = False
+                for k in fc.keyframe_points:
+                    x = k.co[0]
+                    if a <= x <= b + EASE and x not in base:
+                        d = off(x); k.co[1] += d; k.handle_left[1] += d; k.handle_right[1] += d
+                for x in marks:
+                    kp = fc.keyframe_points.insert(x, base[x] + off(x), options={'REPLACE'})
+                    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (x, base[x] + off(x))
+                    kp.interpolation = 'BEZIER'
+                fc.update(); act['headroll_' + S] = 1
+            done.append((inst, len(seg), ' '.join('%d:%+.0f' % (f0, math.degrees(ex + lean(min(f1, f0 + 8)))) for f0, f1, ex, s0, s1 in seg[:6])))
+    for d in done: print('HEADROLL', *d)
+    print('HEADROLL_OK', len(done))
+
+
 POSEDEF = {'hunch': 20.0, 'crouch': 35.0}   # = motion posepass DEF (7vfm7p a533af6: crouch 35)
 
 
@@ -271,7 +358,7 @@ def fit():
 
 
 if __name__ == '__main__':
-    if os.environ.get('HP_MODE', 'all') in ('all', 'drift'): run(); posetilt()
+    if os.environ.get('HP_MODE', 'all') in ('all', 'drift'): run(); headroll(); posetilt()
     if os.environ.get('HP_MODE', 'all') in ('all', 'fit'): fit()
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     if a and a[0].endswith('.blend'): bpy.ops.wm.save_as_mainfile(filepath=a[0])

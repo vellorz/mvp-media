@@ -1,0 +1,65 @@
+{
+ "fails": [
+  {
+   "kind": "FRAME_PAIR",
+   "shot": "S06",
+   "frame": 304,
+   "who": "pair",
+   "val": 0.287,
+   "msg": "two-shot midpoint 0.29 W (Rick ~.48, band 0.42-0.54)",
+   "to": 304
+  },
+  {
+   "kind": "FRAME_PAIR",
+   "shot": "S11",
+   "frame": 690,
+   "who": "pair",
+   "val": 0.576,
+   "msg": "two-shot midpoint 0.58 W (Rick ~.48, band 0.42-0.54)",
+   "to": 690
+  }
+ ],
+ "notes": [
+  {
+   "shot": "S04",
+   "bob_hw": {
+    "S04_customs": 0.052
+   }
+  },
+  {
+   "shot": "S06",
+   "bob_hw": {
+    "S06_fishwife": 0.036
+   }
+  },
+  {
+   "shot": "S07",
+   "bob_hw": {
+    "S07_fisherman": 0.08
+   }
+  },
+  {
+   "shot": "S08",
+   "bob_hw": {
+    "S08_bookseller": 0.074
+   }
+  },
+  {
+   "shot": "S11",
+   "bob_hw": {
+    "S11_boy": 0.08,
+    "S11_postman": 0.077
+   }
+  }
+ ],
+ "tol": {
+  "TOL_IN": 0.02,
+  "TOL_GAP": 0.015,
+  "TOL_SEAT": 0.04,
+  "TOL_GRIP": 0.09,
+  "TOL_JUMP": 0.035,
+  "BOBMAX": 0.1,
+  "TOL_CAMP": 0.08,
+  "TOL_CAMA": 2.5
+ }
+}

@@ -22,10 +22,41 @@ def _tint_map(s):
         k, v = it.split(':'); out[k.strip()] = tuple(float(c) for c in v.split(','))
     return out
 
+def _norm(c):
+    l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+    return tuple(x / l for x in c[:3]) if l > 1e-6 else (1.0, 1.0, 1.0)
+
+def scene_tints(sc=None):
+    """SK_AUTO (Codex T113 sec.4, Rick #34/#35: faces take the scene light colour - warm ivory by day, lavender/blue-grey in shade
+    and at night, warm/cool split across one face). Key = colour of the strongest lamp (energy x luminance), fill = world colour.
+    Returns (lit_tint, shadow_tint), each luminance-normalised and mixed toward white by SK_KT (.30) / SK_FT (.45)."""
+    sc = sc or bpy.context.scene
+    KT = float(os.environ.get('SK_KT', .30)); FT = float(os.environ.get('SK_FT', .45))
+    best, bw = None, 0.0
+    for o in sc.objects:
+        if o.type != 'LIGHT' or o.hide_render: continue
+        d = o.data; c = tuple(d.color); w = d.energy * (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) * (50 if d.type == 'SUN' else 1)
+        if getattr(d, 'use_temperature', False) and hasattr(d, 'temperature'): pass
+        if w > bw: best, bw = c, w
+    key = _norm(best) if best else (1.0, 1.0, 1.0)
+    fill = (1.0, 1.0, 1.0)
+    w = sc.world
+    if w and w.use_nodes:
+        bgn = next((n for n in w.node_tree.nodes if n.bl_idname == 'ShaderNodeBackground'), None)
+        if bgn is not None and not bgn.inputs[0].is_linked: fill = _norm(tuple(bgn.inputs[0].default_value))
+        elif bgn is not None:   # sky texture etc.: sample nothing, assume a cool sky fill
+            fill = _norm((0.80, 0.88, 1.0))
+    mixw = lambda c, k: tuple(1 - k + k * x for x in c)
+    lit, sh = mixw(key, KT), mixw(fill, FT)
+    lit = tuple(x / max(lit) for x in lit); sh = tuple(x / max(sh) for x in sh)   # each capped at 1 per channel: never brightens (no new clipping)
+    return lit, sh
+
 def apply(E=None, B=None, G=None, sides=None, tints=None):
     E = float(os.environ.get('SK_E', E if E is not None else .88)); B = float(os.environ.get('SK_B', B if B is not None else .06))
     G = float(os.environ.get('SK_G', G if G is not None else .22))   # Dec 14 PC test: G .12 gave only 1-4 % lit-vs-shadow (Rick 5-12 %)
     sides = sides or _side_map(os.environ.get('SIDES', '')); tints = tints or _tint_map(os.environ.get('TINTS', ''))
+    auto = scene_tints() if os.environ.get('SK_AUTO', '1') == '1' else None
+    if auto: print('SKINPASS_AUTO lit', tuple(round(x, 3) for x in auto[0]), 'shadow', tuple(round(x, 3) for x in auto[1]))
     done = {}; nobj = 0
     for o in bpy.data.objects:
         if o.type != 'MESH' or not re.search(r'_d_', o.name): continue
@@ -37,11 +68,11 @@ def apply(E=None, B=None, G=None, sides=None, tints=None):
             if m.name in done and done[m.name] != key:   # shared by shots with different sides: give this object its own copy
                 m = m.copy(); sl.link = 'OBJECT'; sl.material = m
             if m.get('skinpass'): continue
-            _patch(m, E, B, G, sgn, tint); m['skinpass'] = 1; done[m.name] = key
+            _patch(m, E, B, G, sgn, tint, auto); m['skinpass'] = 1; done[m.name] = key
         nobj += 1
     print('SKINPASS_OK objects', nobj, 'materials', len(done), 'E', E, 'B', B, 'G', G)
 
-def _patch(m, E, B, G, sgn, tint):
+def _patch(m, E, B, G, sgn, tint, auto=None):
     N = m.node_tree.nodes; L = m.node_tree.links
     p = next((n for n in N if n.bl_idname == 'ShaderNodeBsdfPrincipled'), None)
     if p is None: return
@@ -69,6 +100,10 @@ def _patch(m, E, B, G, sgn, tint):
         mm = N.new('ShaderNodeVectorMath'); mm.operation = 'MULTIPLY'; L.new(s0, mm.inputs[0])
         cv = N.new('ShaderNodeCombineXYZ'); [L.new(fac, cv.inputs[i]) for i in range(3)]
         L.new(cv.outputs[0], mm.inputs[1]); out = mm.outputs[0]
+        if auto is not None:   # lit-side key colour -> shadow-side fill colour along the same ramp
+            mc = N.new('ShaderNodeMix'); mc.data_type = 'RGBA'; L.new(t, mc.inputs['Factor'])
+            mc.inputs[6].default_value = (*auto[0], 1); mc.inputs[7].default_value = (*auto[1], 1)
+            ma = N.new('ShaderNodeVectorMath'); ma.operation = 'MULTIPLY'; L.new(out, ma.inputs[0]); L.new(mc.outputs[2], ma.inputs[1]); out = ma.outputs[0]
         if extra is not None:
             mt = N.new('ShaderNodeVectorMath'); mt.operation = 'MULTIPLY'; mt.inputs[1].default_value = extra; L.new(out, mt.inputs[0]); out = mt.outputs[0]
         L.new(out, sock)

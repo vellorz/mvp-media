@@ -78,8 +78,17 @@ for _cn in ("LL_chr_cards", "LL_chr_only", "LL_twins"):
     _c = bpy.data.collections.get(_cn)
     if _c: _LLF[_cn] = list(_c.objects)
 PCT_ = float(E("KFPCT", str(W / 1440 * 100)))
+_OTHER = {}
 def shot_setup(n):
     if E("KFSETUP", "1") != "1": return
+    # S248: objects of OTHER shots that also sit in shared collections (HATS70 3D hats) survive the CHR_ exclude and float in frame
+    # (S07 fisherman's bowler in the S06 dive plate): take them off camera + shadow for this shot.
+    for o in bpy.data.objects:
+        m = re.match(r"^(S\d\d)_", o.name)
+        if not m: continue
+        if o.name not in _OTHER: _OTHER[o.name] = (o.visible_camera, o.visible_shadow)
+        if m.group(1) != n: o.visible_camera = False; o.visible_shadow = False
+        else: o.visible_camera, o.visible_shadow = _OTHER[o.name]
     vl = bpy.context.view_layer
     for lc in vl.layer_collection.children:
         if lc.name.startswith("CHR_"): lc.exclude = (lc.name != "CHR_" + n)
@@ -217,58 +226,93 @@ if E("KFPLATE", "0") == "1":
 #                          invisible to camera but casting, film transparent -> alpha = character shadow (multiply onto plate)
 # Choice (pipeline asked): shadowless static plate + per-frame shadow pass, because walkers' shadows move.
 if E("KFLOCK", "0") == "1":
-    LST = int(E("LKSTEP", "1")); OS = float(E("LKOS", "0.15")); SSPP = int(E("LKSSPP", "8"))
+    LST = int(E("LKSTEP", "1")); OS0 = float(E("LKOS", "0.15")); SSPP = int(E("LKSSPP", "8")); RB = float(E("LKROUTEB", "1.3"))
+    MESHT = ("MESH", "CURVE", "FONT", "SURFACE", "META")
     def _render(path, f):
         sc.frame_set(f); sc.render.filepath = path; bpy.ops.render.render(write_still=True)
+    def _lockcam(cam, f, shot):
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); ce = cam.evaluated_get(dg)
+        ld = bpy.data.cameras.get("rkLOCK_" + shot) or cam.data.copy(); ld.name = "rkLOCK_" + shot
+        lk = bpy.data.objects.get("rkLOCK") or bpy.data.objects.new("rkLOCK", ld); lk.data = ld
+        if lk.name not in sc.collection.objects: sc.collection.objects.link(lk)
+        lk.animation_data_clear(); ld.animation_data_clear(); lk.constraints.clear()
+        lk.matrix_world = ce.matrix_world.copy(); ld.lens = ce.data.lens; ld.shift_x, ld.shift_y = ce.data.shift_x, ce.data.shift_y
+        ld.sensor_width, ld.sensor_height = cam.data.sensor_width, cam.data.sensor_height
+        try: ld.dof.focus_distance = ce.data.dof.focus_distance
+        except Exception: pass
+        return lk, ld
+    def _shadowpass(pd, ch, keep, fr):
+        st = (sc.render.film_transparent, sc.render.use_compositing, sc.cycles.samples, sc.render.image_settings.color_mode, sc.cycles.use_denoising)
+        vis = {o.name: o.visible_camera for o in ch}
+        sc.render.film_transparent = True; sc.render.use_compositing = False; sc.render.image_settings.color_mode = "RGBA"
+        catch = [o for o in bpy.data.objects if o.type in MESHT and o.name not in keep and o.visible_camera and not o.hide_render and not o.is_shadow_catcher]
+        for o in catch: o.is_shadow_catcher = True
+        for o in ch: o.visible_camera = False
+        sc.cycles.samples = SSPP; sc.cycles.use_denoising = True; os.makedirs(os.path.join(pd, "shadow"), exist_ok=True)
+        for f in fr:
+            pth = os.path.join(pd, "shadow", "%04d.png" % f)
+            if not os.path.exists(pth): _render(pth, f); print("LOCKSHADOW", f, flush=True)
+        for o in catch: o.is_shadow_catcher = False
+        for o in ch: o.visible_camera = vis[o.name]
+        sc.render.film_transparent, sc.render.use_compositing, sc.cycles.samples, sc.render.image_settings.color_mode, sc.cycles.use_denoising = st
+    def _masks(pd, ch, keep, a, b):
+        st = (sc.render.film_transparent, sc.render.use_compositing, sc.cycles.samples, sc.render.image_settings.color_mode, sc.cycles.use_denoising)
+        sc.render.film_transparent = True; sc.render.use_compositing = False; sc.render.image_settings.color_mode = "RGBA"
+        sc.cycles.samples = int(E("PLMSPP", "8")); sc.cycles.use_denoising = False
+        hid = [o for o in bpy.data.objects if o.type in MESHT and o.name not in keep and o.visible_camera]
+        for o in hid: o.visible_camera = False
+        _render(os.path.join(pd, "mask_A.png"), a); _render(os.path.join(pd, "mask_B.png"), b)
+        for o in hid: o.visible_camera = True
+        sc.render.film_transparent, sc.render.use_compositing, sc.cycles.samples, sc.render.image_settings.color_mode, sc.cycles.use_denoising = st
     for cl in clips:
         shot = cl["shot"]
         if isinstance(cl.get("start"), int): a, b = cl["start"], cl["end"]
         else: a, b = (int(re.search(r"_(\d{4})", cl[k]).group(1)) for k in ("start", "end"))
-        cam = bpy.data.objects["cam_" + shot]; shot_setup(shot)
-        sc.frame_set(a); dg = bpy.context.evaluated_depsgraph_get(); ce = cam.evaluated_get(dg)
-        ld = cam.data.copy(); ld.name = "rkLOCK_" + shot
-        lk = bpy.data.objects.get("rkLOCK") or bpy.data.objects.new("rkLOCK", ld)
-        lk.data = ld
-        if lk.name not in sc.collection.objects: sc.collection.objects.link(lk)
-        lk.animation_data_clear(); ld.animation_data_clear(); lk.constraints.clear()
-        lk.matrix_world = ce.matrix_world.copy(); ld.lens = ce.data.lens; ld.shift_x, ld.shift_y = ce.data.shift_x, ce.data.shift_y
-        sc.camera = lk
-        ld_dof = ld.dof.focus_object   # keep DOF focus on the actor if keyed to an object
+        cam = bpy.data.objects["cam_" + shot]; shot_setup(shot); sc.camera = cam
         pd = os.path.join(OUT, "lock_%s_%04d_%04d" % (shot, a, b)); os.makedirs(pd, exist_ok=True)
-        st = dict(ft=sc.render.film_transparent, comp=sc.render.use_compositing, spp=sc.cycles.samples, cm=sc.render.image_settings.color_mode, dn=sc.cycles.use_denoising, rx=sc.render.resolution_x, ry=sc.render.resolution_y, sw=ld.sensor_width, sh=ld.sensor_height)
+        # S248 camera thread post2d fit (vendored sets-kit/post2d.py): overscan per clip; dives/pulls -> route B
+        fit = {}
+        if E("LKFIT", "1") == "1":
+            try:
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import post2d; post2d.blender_fit([shot, str(a), str(b), os.path.join(pd, "fit.json"), str(1 + OS0)])
+                fit = json.load(open(os.path.join(pd, "fit.json")))["summary"]
+            except Exception as ex: print("LOCK fit failed", ex, flush=True)
+            sc.camera = cam
+        need_os = float(fit.get("need_overscan", 1.0)); need_res = float(fit.get("need_res", 1.0))
+        route = E("LKROUTE", "") or ("B" if (need_res > RB or need_os > RB) else "A")
+        OS = max(OS0, need_os * 1.02 - 1)
+        ch = _chars(shot); keep = set(o.name for o in ch); vis = {o.name: (o.visible_camera, o.visible_shadow) for o in ch}
+        rx, ry = sc.render.resolution_x, sc.render.resolution_y
+        lockf = a if route == "A" else b   # route B: characters keyed at the END (close-up) framing, so the layer only shrinks
+        lk, ld = _lockcam(cam, lockf, shot); sc.camera = lk
         _render(os.path.join(pd, "key_A.png"), a); _render(os.path.join(pd, "key_B.png"), b)
-        ch = _chars(shot); vis = {o.name: (o.visible_camera, o.visible_shadow) for o in ch}
-        # static plate (no characters at all), normal + overscan
-        for o in ch: o.visible_camera = False; o.visible_shadow = False
-        _render(os.path.join(pd, "plate.png"), a)
-        sc.render.resolution_x, sc.render.resolution_y = int(round(W * (1 + OS) / 2) * 2), int(round(H * (1 + OS) / 2) * 2)
-        ld.sensor_width, ld.sensor_height = st["sw"] * (1 + OS), st["sh"] * (1 + OS)
-        _render(os.path.join(pd, "plate_os.png"), a)
-        sc.render.resolution_x, sc.render.resolution_y = st["rx"], st["ry"]; ld.sensor_width, ld.sensor_height = st["sw"], st["sh"]
-        # masks + shadow pass: transparent film, compositor off
-        sc.render.film_transparent = True; sc.render.use_compositing = False; sc.render.image_settings.color_mode = "RGBA"
-        keep = set(o.name for o in ch); hid = []
-        for o in bpy.data.objects:
-            if o.type in ("MESH", "CURVE", "FONT", "SURFACE", "META") and o.name not in keep and o.visible_camera: o.visible_camera = False; hid.append(o)
-        for o in ch: o.visible_camera, o.visible_shadow = vis[o.name]
-        sc.cycles.samples = int(E("PLMSPP", "8")); sc.cycles.use_denoising = False
-        _render(os.path.join(pd, "mask_A.png"), a); _render(os.path.join(pd, "mask_B.png"), b)
-        for o in hid: o.visible_camera = True
-        catch = []
-        for o in bpy.data.objects:
-            if o.type in ("MESH", "CURVE", "FONT", "SURFACE", "META") and o.name not in keep and o.visible_camera and not o.hide_render and not o.is_shadow_catcher:
-                o.is_shadow_catcher = True; catch.append(o)
-        for o in ch: o.visible_camera = False
-        sc.cycles.samples = SSPP; sc.cycles.use_denoising = True
-        os.makedirs(os.path.join(pd, "shadow"), exist_ok=True)
+        _masks(pd, ch, keep, a, b)
         fr = list(range(a, b + 1, LST)); fr += [b] if fr[-1] != b else []
-        for f in fr:
-            pth = os.path.join(pd, "shadow", "%04d.png" % f)
-            if not os.path.exists(pth): _render(pth, f); print("LOCKSHADOW", shot, f, flush=True)
-        for o in catch: o.is_shadow_catcher = False
+        shw = [o for o in bpy.data.objects if o.name.endswith("_SHW") and any(o.name.startswith(c.name) for c in ch if not c.name.endswith("_SHW"))] if E("LKSHW", "1") == "1" else []
+        shwv = {o.name: o.visible_shadow for o in shw}
+        for o in ch + shw: o.visible_camera = o.visible_camera if o in shw else False; o.visible_shadow = False
+        _render(os.path.join(pd, "plate.png"), lockf)
+        if route == "A":
+            sw, sh = ld.sensor_width, ld.sensor_height
+            sc.render.resolution_x, sc.render.resolution_y = int(round(W * (1 + OS) / 2) * 2), int(round(H * (1 + OS) / 2) * 2)
+            ld.sensor_width, ld.sensor_height = sw * (1 + OS), sh * (1 + OS)
+            _render(os.path.join(pd, "plate_os.png"), a)
+            sc.render.resolution_x, sc.render.resolution_y = rx, ry; ld.sensor_width, ld.sensor_height = sw, sh
+            for o in ch: o.visible_camera, o.visible_shadow = vis[o.name]
+            for o in shw: o.visible_shadow = shwv[o.name]
+            _shadowpass(pd, ch, keep, fr)
+        else:   # route B: plate sequence + shadow pass along the REAL camera path
+            sc.camera = cam; os.makedirs(os.path.join(pd, "plateseq"), exist_ok=True)
+            for f in fr:
+                pth = os.path.join(pd, "plateseq", "%04d.png" % f)
+                if not os.path.exists(pth): _render(pth, f); print("LOCKPLATE", f, flush=True)
+            for o in ch: o.visible_camera, o.visible_shadow = vis[o.name]
+            for o in shw: o.visible_shadow = shwv[o.name]
+            _shadowpass(pd, ch, keep, fr)
+        for o in shw: o.visible_shadow = shwv[o.name]
         for o in ch: o.visible_camera, o.visible_shadow = vis[o.name]
-        sc.render.film_transparent, sc.render.use_compositing, sc.cycles.samples, sc.render.image_settings.color_mode, sc.cycles.use_denoising = st["ft"], st["comp"], st["spp"], st["cm"], st["dn"]
-        cl["lock"] = dict(dir=os.path.basename(pd), camera_frame=a, lens=round(ld.lens, 2), overscan=OS, shadow_frames=[fr[0], fr[-1], LST])
-        print("LOCK", shot, a, b, flush=True)
+        cl["lock"] = dict(dir=os.path.basename(pd), route=route, camera_frame=lockf, lens=round(ld.lens, 2), overscan=round(OS, 3) if route == "A" else None,
+                          need_overscan=need_os, need_res=need_res, verdict=fit.get("verdict"), frames=[fr[0], fr[-1], LST])
+        print("LOCK", shot, a, b, "route", route, "os", round(OS, 3), flush=True)
     json.dump(dict(size=[W, H], fps=FPS, keyframes=man, clips=clips), open(os.path.join(OUT, "kf.json"), "w"), indent=1)
     print("LOCK_OK", len(clips))

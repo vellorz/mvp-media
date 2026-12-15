@@ -169,7 +169,8 @@ def flat(mats, E=None):
         for nd in nt.nodes:
             if nd.type != 'BSDF_PRINCIPLED': continue
             I = nd.inputs
-            for k, v in (('Roughness', R), ('Metallic', 0.0), ('Specular IOR Level', S), ('Coat Weight', 0.0), ('Sheen Weight', 0.0)):
+            CW = float(os.environ.get('HATFLAT_COAT', '0')); CR = float(os.environ.get('HATFLAT_COATR', '.08'))
+            for k, v in (('Roughness', R), ('Metallic', 0.0), ('Specular IOR Level', S), ('Coat Weight', CW), ('Coat Roughness', CR), ('Sheen Weight', 0.0)):
                 if k in I and not I[k].is_linked: I[k].default_value = v
             bc = I['Base Color']
             if bc.is_linked: nt.links.new(bc.links[0].from_socket, I['Emission Color'])
@@ -177,6 +178,69 @@ def flat(mats, E=None):
                 c = list(bc.default_value); c[:3] = [max(x, FL) for x in c[:3]]; bc.default_value = c
                 I['Emission Color'].default_value = c
             I['Emission Strength'].default_value = E; n += 1
+    return n
+
+
+def streak(mats, side=None, k=None):
+    """Rick hat highlight (T115 sec.5, #03 t16.6 bowler, #34 f_017/f_033 helmets): a NARROW curved light streak along the upper
+    lit edge of the crown, not a round gloss dot (a sharp coat on a point lamp gives exactly that dot). Built in the shader: the
+    camera-space normal's dot with an up-and-to-the-lit-side direction, kept in a thin band (crescent), mixed toward white into
+    the emission. side -1 = lit from screen-left (HATSTREAK_SIDE), strength k (HATSTREAK .7), band HATSTREAK_LO/HI .90/.985 (rig A/B Dec 15: thin crescent like Rick #03)."""
+    side = float(os.environ.get('HATSTREAK_SIDE', '-1')) if side is None else side
+    k = float(os.environ.get('HATSTREAK', '.55')) if k is None else k
+    lo, hi = float(os.environ.get('HATSTREAK_LO', '.92')), float(os.environ.get('HATSTREAK_HI', '.985'))
+    n = 0
+    for m in mats:
+        if not m or not m.use_nodes or m.node_tree.nodes.get('hs_mix'): continue
+        nt = m.node_tree; N = nt.nodes; L = nt.links
+        bs = next((x for x in N if x.type == 'BSDF_PRINCIPLED'), None)
+        if bs is None: continue
+        geo = N.new('ShaderNodeNewGeometry'); vt = N.new('ShaderNodeVectorTransform'); vt.vector_type = 'NORMAL'
+        vt.convert_from = 'WORLD'; vt.convert_to = 'CAMERA'; L.new(geo.outputs['Normal'], vt.inputs[0])
+        dt = N.new('ShaderNodeVectorMath'); dt.operation = 'DOT_PRODUCT'; dt.inputs[1].default_value = (side * .30, .66, -.69)
+        L.new(vt.outputs[0], dt.inputs[0])
+        def mr(a, b, inv=False):
+            r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = a
+            r.inputs['From Max'].default_value = b; r.inputs['To Min'].default_value = 1.0 if inv else 0.0
+            r.inputs['To Max'].default_value = 0.0 if inv else 1.0; L.new(dt.outputs['Value'], r.inputs['Value']); return r
+        up = mr(lo, lo + (hi - lo) * .45); dn = mr(hi - (hi - lo) * .2, hi, inv=True)
+        mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L.new(up.outputs[0], mu.inputs[0]); L.new(dn.outputs[0], mu.inputs[1])
+        sx = N.new('ShaderNodeSeparateXYZ'); L.new(vt.outputs[0], sx.inputs[0])   # keep only the OUTER half of the ring = arc along the crown edge
+        oz = N.new('ShaderNodeMapRange'); oz.interpolation_type = 'SMOOTHSTEP'; L.new(sx.outputs['Z'], oz.inputs['Value'])
+        oz.inputs['From Min'].default_value = -.74; oz.inputs['From Max'].default_value = -.62   # cam z of a front-facing normal is -1
+        mo = N.new('ShaderNodeMath'); mo.operation = 'MULTIPLY'; L.new(mu.outputs[0], mo.inputs[0]); L.new(oz.outputs[0], mo.inputs[1])
+        mk = N.new('ShaderNodeMath'); mk.operation = 'MULTIPLY'; mk.inputs[1].default_value = k; L.new(mo.outputs[0], mk.inputs[0])
+        ec = bs.inputs['Emission Color']; src = ec.links[0].from_socket if ec.is_linked else None
+        mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.name = 'hs_mix'; L.new(mk.outputs[0], mx.inputs['Factor'])
+        if src is not None: L.new(src, mx.inputs['A'])
+        else: mx.inputs['A'].default_value = ec.default_value
+        mx.inputs['B'].default_value = (1.0, 1.0, 1.0, 1.0); L.new(mx.outputs['Result'], ec)
+        st = N.new('ShaderNodeMath'); st.operation = 'MULTIPLY_ADD'; L.new(mk.outputs[0], st.inputs[0]); st.inputs[1].default_value = 2.0
+        st.inputs[2].default_value = bs.inputs['Emission Strength'].default_value; L.new(st.outputs[0], bs.inputs['Emission Strength'])
+        n += 1
+    return n
+
+
+def streak_shots(objs):
+    """streak on every hat, lit side per shot from lightside (sign +1 = shadow right = lit LEFT -> streak side -1); hats named
+    <shot>_... take their shot's side, others HATSTREAK_SIDE. Materials shared across sides are copied per side."""
+    import bpy, sys as _s
+    sides = {}
+    try:
+        _s.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'gap-audit', 'kit', 'face2'))
+        import lightside
+        if bpy.context.scene.get('shots') is not None: sides = lightside.sides()
+    except Exception as e: print('HATSTREAK lightside skipped', e)
+    dflt = float(os.environ.get('HATSTREAK_SIDE', '-1')); bymat = {}; n = 0
+    FNS = set(os.environ.get('HATSTREAK_FNS', 'bowler,postcap').split(','))   # hard/glossy hats only: owner-approved top hat is matte, felt bicorne, cloth caps
+    for o in [o for o in objs if o.get('hatfn', 'bowler') in FNS]:
+        sd = -float(sides[o.name[:3]]) if o.name[:3] in sides else dflt
+        for i, m in enumerate(o.data.materials):
+            if m is None: continue
+            if m.name in bymat and bymat[m.name] != sd:
+                m2 = m.copy(); o.data.materials[i] = m2; m = m2
+            bymat[m.name] = sd
+            if not m.node_tree.nodes.get('hs_mix'): n += streak([m], side=sd)
     return n
 
 
@@ -201,7 +265,7 @@ def post(out):
         for o in parts:
             for c in list(o.users_collection): c.objects.unlink(o)
             for c in colls: c.objects.link(o)
-            hcoll.objects.link(o); o.pass_index = 7; o.visible_shadow = False
+            hcoll.objects.link(o); o.pass_index = 7; o.visible_shadow = False; o['hatfn'] = H['fn']
             for md in o.modifiers:
                 if md.type == 'SOLIDIFY' and md.name == 'ink': md.show_render = md.show_viewport = False
             if ad: o.animation_data_create(); o.animation_data.action = ad.copy()
@@ -219,6 +283,7 @@ def post(out):
         n += 1; print('HAT3D_RICK', inst, kind, rk, 'parts', len(parts))
     if os.environ.get('HATFLAT', '1') == '1' and n:
         print('HATFLAT', flat({m for o in hcoll.all_objects if o.type in ('MESH', 'CURVE') for m in o.data.materials}))
+        if os.environ.get('HATSTREAK', '.55') not in ('0', ''): print('HATSTREAK', streak_shots([o for o in hcoll.all_objects if o.type in ('MESH', 'CURVE')]))
     if os.environ.get('HATFS', '1') == '1' and n:
         import hatink_layer
         r = sc.render; px = float(os.environ.get('HATPX', '5')) * r.resolution_x * r.resolution_percentage / 100 / 1440

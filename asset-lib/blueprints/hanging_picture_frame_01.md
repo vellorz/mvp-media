@@ -17,7 +17,7 @@
 
 ## Adjustment applied (params/hanging_picture_frame_01.json)
 
-- hanging_picture_frame_01: cls painted wood, Lgain 5.0, Cgain 1.0, Dgain 0.3, smooth 0.8
+- hanging_picture_frame_01: cls painted wood, Lgain 9.0, Cgain 1.0, Dgain 0.3, smooth 0.8
 - hanging_picture_frame_01_glass: cls glass
 - hanging_picture_frame_01_artwork: cls trim
 

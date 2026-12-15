@@ -1,4 +1,4 @@
-# Street Lamp 01 (`street_lamp_01`)  status: **near**
+# Street Lamp 01 (`street_lamp_01`)  status: **ok**
 
 - Source: https://polyhaven.com/a/street_lamp_01 (CC0 1.0, by Josh Dean); fetch: `phfetch.py model street_lamp_01 1k`
 - Size (mm): [704.3362259864807, 386.49316132068634, 3870.5554008483887]; polycount 30610
@@ -13,12 +13,12 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| street_lamp_01 | painted metal | 45/25/2.5 | 11.0/2.2/4.7/-90.0 | 25.9/3.2/17.0/-90.0 |
-| street_lamp_01_glass | glass | - | 18.0/2.0/0.1/90.0 | 23.1/1.4/0.3/135.0 |
+| street_lamp_01 | painted metal | 45/25/2.5 | 11.0/2.2/4.7/-90.0 | 33.3/4.0/16.1/-90.0 |
+| street_lamp_01_glass | glass | - | 18.0/2.0/0.1/90.0 | 25.5/0.0/0.3/0.0 |
 
 ## Adjustment applied (params/street_lamp_01.json)
 
-- street_lamp_01: cls painted metal, Lgain 5.0, Cgain 2.6, Dgain 0.3, smooth 0.6
+- street_lamp_01: cls painted metal, Lgain 7.613, Cgain 3.2, Dgain 0.3, smooth 0.6
 - street_lamp_01_glass: cls glass
 - street_lamp_01_bulb: cls glass
 

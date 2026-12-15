@@ -39,7 +39,7 @@ def gains(meas,cls,prev=None,raw=None):
     g['Lgain']*= (Y(t[0])/max(Y(meas['L']),1e-3))**(PULL['L']*pull)
     g['Cgain']*= (max(t[1],2)/max(meas['C'],2))**(PULL['C']*pull)
     g['Dgain']*= (t[2]/max(meas['hf'],.2))**(PULL['hf']*pull)
-    g['Lgain']=min(max(g['Lgain'],.3),5.); g['Cgain']=min(max(g['Cgain'],.4),2.6)
+    g['Lgain']=min(max(g['Lgain'],.3),9.); g['Cgain']=min(max(g['Cgain'],.4),3.2)   # caps raised Dec 15 (dark mahogany/black scans sat at 5/2.6)
     lo,hi=DCAP.get(cls,(.3,1.5)); g['Dgain']=min(max(g['Dgain'],lo),hi)
     g['smooth']=SMOOTH.get(cls,0)
     if cls in HUE and 'hue' in meas:

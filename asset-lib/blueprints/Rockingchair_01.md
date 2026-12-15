@@ -1,4 +1,4 @@
-# Rockingchair_01 (`Rockingchair_01`)  status: **near**
+# Rockingchair_01 (`Rockingchair_01`)  status: **ok**
 
 - Source: https://polyhaven.com/a/Rockingchair_01 (CC0 1.0, by ?); fetch: `phfetch.py model Rockingchair_01 1k`
 - Size (mm): None; polycount None
@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| Rockingchair_01 | raw wood | 56/34/6.5 | 26.7/9.1/1.2/35.5 | 41.6/32.6/2.0/72.1 |
+| Rockingchair_01 | raw wood | 56/34/6.5 | 26.7/9.1/1.2/35.5 | 52.5/41.8/2.9/74.6 |
 
 ## Adjustment applied (params/Rockingchair_01.json)
 
-- Rockingchair_01: cls raw wood, Lgain 5.0, Cgain 2.6, Dgain 1.0, smooth 0.6, hue 27.38
+- Rockingchair_01: cls raw wood, Lgain 9.0, Cgain 2.188, Dgain 1.0, smooth 0.6, hue 24.719
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

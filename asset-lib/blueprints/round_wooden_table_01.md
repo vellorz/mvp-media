@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| round_wooden_table_01 | raw wood | 56/34/6.5 | 29.8/11.7/2.9/-45.0 | 38.0/22.1/1.3/71.6 |
+| round_wooden_table_01 | raw wood | 56/34/6.5 | 29.8/11.7/2.9/-45.0 | 47.1/35.4/1.9/73.6 |
 
 ## Adjustment applied (params/round_wooden_table_01.json)
 
-- round_wooden_table_01: cls raw wood, Lgain 5.0, Cgain 2.6, Dgain 1.0, smooth 0.6, hue 38.154
+- round_wooden_table_01: cls raw wood, Lgain 9.0, Cgain 3.028, Dgain 1.0, smooth 0.6, hue 37.298
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

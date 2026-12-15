@@ -74,7 +74,15 @@ def normal(path,out,p):
 TONES={'dark':(40.,.72),'light':(69.,1.3)}   # Rick wood/paint IQR ends (raw wood lit L 38-69, C 23-44): (target L, chroma mult)
 def tone(params,name):
     """Tone variant: shift every non-glass material from its class median toward Rick's IQR end."""
-    import copy; p=copy.deepcopy(params); tl,cm=TONES[name]; Y=lambda L:((L+16)/116)**3
+    import copy; p=copy.deepcopy(params)
+    if name=='deep':   # IN-SET variant (sets blind Dec 15 harbour: readers 3/3 picked raw scans over the studio-calibrated ones as
+        # 'washed out, pale tan/olive'; Rick props read deep + saturated). Never lighten (set grade already lifts), keep chroma >= raw.
+        for m,v in p.get('materials',{}).items():
+            if v.get('cls')=='glass': continue
+            v['Lgain']=min(v.get('Lgain',1),1.0); v['Cgain']=min(max(v.get('Cgain',1),1.15),1.6)
+            if v.get('cls') not in ('raw wood','tree trunk','foliage'): v.pop('hue',None)
+        return p
+    tl,cm=TONES[name]; Y=lambda L:((L+16)/116)**3
     for m,v in p.get('materials',{}).items():
         if v.get('cls')=='glass': continue
         v['Lgain']=v.get('Lgain',1)*(Y(tl)/Y(56.))**.85; v['Cgain']=v.get('Cgain',1)*cm

@@ -1,4 +1,4 @@
-# sofa_02 (`sofa_02`)  status: **near**
+# sofa_02 (`sofa_02`)  status: **ok**
 
 - Source: https://polyhaven.com/a/sofa_02 (CC0 1.0, by ?); fetch: `phfetch.py model sofa_02 1k`
 - Size (mm): None; polycount None
@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| sofa_02 | fabric | 48/54/2.0 | 20.8/1.4/1.9/90.0 | 23.1/2.0/2.2/135.0 |
+| sofa_02 | fabric | 48/54/2.0 | 20.8/1.4/1.9/90.0 | 27.8/2.2/2.9/116.6 |
 
 ## Adjustment applied (params/sofa_02.json)
 
-- sofa_02: cls fabric, Lgain 5.0, Cgain 0.951, Dgain 1.268, smooth 0
+- sofa_02: cls fabric, Lgain 9.0, Cgain 0.86, Dgain 1.052, smooth 0
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

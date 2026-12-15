@@ -12,13 +12,13 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| vintage_cabinet_01_a | raw wood | 56/34/6.5 | 20.0/7.6/2.2/33.7 | 30.2/21.2/2.0/73.3 |
-| vintage_cabinet_01_b | raw wood | 56/34/6.5 | 16.9/2.2/1.5/26.6 | 16.1/5.4/0.5/68.2 |
+| vintage_cabinet_01_a | raw wood | 56/34/6.5 | 20.0/7.6/2.2/33.7 | 37.3/30.7/2.7/72.8 |
+| vintage_cabinet_01_b | raw wood | 56/34/6.5 | 16.9/2.2/1.5/26.6 | 16.9/9.5/0.6/71.6 |
 
 ## Adjustment applied (params/vintage_cabinet_01.json)
 
-- vintage_cabinet_01_a: cls raw wood, Lgain 5.0, Cgain 2.6, Dgain 1.0, smooth 0.6, hue 37.809
-- vintage_cabinet_01_b: cls raw wood, Lgain 5.0, Cgain 2.6, Dgain 1.0, smooth 0.6, hue 40
+- vintage_cabinet_01_a: cls raw wood, Lgain 9.0, Cgain 3.2, Dgain 1.0, smooth 0.6, hue 38.331
+- vintage_cabinet_01_b: cls raw wood, Lgain 9.0, Cgain 3.2, Dgain 1.0, smooth 0.6, hue 40
 - vintage_cabinet_01_glass: cls glass
 
 ## Notes

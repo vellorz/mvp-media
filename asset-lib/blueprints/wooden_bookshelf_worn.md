@@ -1,4 +1,4 @@
-# Wooden Bookshelf Worn (`wooden_bookshelf_worn`)  status: **near**
+# Wooden Bookshelf Worn (`wooden_bookshelf_worn`)  status: **ok**
 
 - Source: https://polyhaven.com/a/wooden_bookshelf_worn (CC0 1.0, by Ulan Cabanilla); fetch: `phfetch.py model wooden_bookshelf_worn 1k`
 - Size (mm): [1373.95179271698, 581.3020169734955, 2063.442051410675]; polycount 10106
@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wooden_bookshelf_worn | raw wood | 56/34/6.5 | 48.6/8.5/9.6/45.0 | 56.5/23.4/7.4/72.3 |
+| wooden_bookshelf_worn | raw wood | 56/34/6.5 | 48.6/8.5/9.6/45.0 | 56.5/28.5/7.2/71.6 |
 
 ## Adjustment applied (params/wooden_bookshelf_worn.json)
 
-- wooden_bookshelf_worn: cls raw wood, Lgain 1.414, Cgain 2.6, Dgain 0.441, smooth 0.6, hue 21.078
+- wooden_bookshelf_worn: cls raw wood, Lgain 1.437, Cgain 3.2, Dgain 0.35, smooth 0.6, hue 20.98
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

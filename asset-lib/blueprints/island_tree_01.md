@@ -1,4 +1,4 @@
-# island_tree_01 (`island_tree_01`)  status: **near**
+# island_tree_01 (`island_tree_01`)  status: **ok**
 
 - Source: https://polyhaven.com/a/island_tree_01 (CC0 1.0, by ?); fetch: `phfetch.py model island_tree_01 1k`
 - Size (mm): None; polycount None
@@ -15,13 +15,13 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| island_tree_01 | tree trunk | 55/18/12.9 | 32.9/3.0/10.9/90.0 | 54.5/8.2/15.5/76.0 |
-| island_tree_01_leaves | foliage | 57/40/8.9 | 24.3/15.2/15.2/116.6 | 56.1/40.2/28.6/124.9 |
+| island_tree_01 | tree trunk | 55/18/12.9 | 32.9/3.0/10.9/90.0 | 54.9/10.4/15.4/73.3 |
+| island_tree_01_leaves | foliage | 57/40/8.9 | 24.3/15.2/15.2/116.6 | 56.9/40.0/28.9/124.9 |
 
 ## Adjustment applied (params/island_tree_01.json)
 
-- island_tree_01: cls tree trunk, Lgain 2.75, Cgain 2.6, Dgain 0.6, smooth 0.3, hue -23.238
-- island_tree_01_leaves: cls foliage, Lgain 5.0, Cgain 1.496, Dgain 0.5, smooth 0, hue 11.237
+- island_tree_01: cls tree trunk, Lgain 2.785, Cgain 3.2, Dgain 0.5, smooth 0.3, hue -21.262
+- island_tree_01_leaves: cls foliage, Lgain 5.138, Cgain 1.478, Dgain 0.5, smooth 0, hue 10.972
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

@@ -1,4 +1,4 @@
-# Small Oil Can 01 (`small_oil_can_01`)  status: **near**
+# Small Oil Can 01 (`small_oil_can_01`)  status: **ok**
 
 - Source: https://polyhaven.com/a/small_oil_can_01 (CC0 1.0, by Raven van de Werken); fetch: `phfetch.py model small_oil_can_01 1k`
 - Size (mm): [266.0944238305092, 103.84923219680786, 236.79310083389282]; polycount 16746
@@ -14,11 +14,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| small_oil_can_01 | painted metal | 45/25/2.5 | 22.7/16.1/1.2/21.8 | 41.6/39.9/1.1/28.5 |
+| small_oil_can_01 | painted metal | 45/25/2.5 | 22.7/16.1/1.2/21.8 | 52.5/43.0/1.6/28.9 |
 
 ## Adjustment applied (params/small_oil_can_01.json)
 
-- small_oil_can_01: cls painted metal, Lgain 5.0, Cgain 1.759, Dgain 1.5, smooth 0.6
+- small_oil_can_01: cls painted metal, Lgain 8.582, Cgain 1.749, Dgain 1.5, smooth 0.6
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

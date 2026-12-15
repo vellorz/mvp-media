@@ -15,13 +15,13 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| island_tree_02 | tree trunk | 55/18/12.9 | 18.0/2.0/5.5/0.0 | 47.8/6.1/10.8/68.2 |
-| island_tree_02_leaves | foliage | 57/40/8.9 | 25.1/15.8/15.2/116.6 | 56.9/40.2/28.8/124.9 |
+| island_tree_02 | tree trunk | 55/18/12.9 | 18.0/2.0/5.5/0.0 | 52.9/5.4/9.8/76.0 |
+| island_tree_02_leaves | foliage | 57/40/8.9 | 25.1/15.8/15.2/116.6 | 56.9/39.8/28.7/124.9 |
 
 ## Adjustment applied (params/island_tree_02.json)
 
-- island_tree_02: cls tree trunk, Lgain 5.0, Cgain 2.6, Dgain 1.3, smooth 0.3, hue -29.456
-- island_tree_02_leaves: cls foliage, Lgain 4.862, Cgain 1.465, Dgain 0.5, smooth 0, hue 10.788
+- island_tree_02: cls tree trunk, Lgain 7.721, Cgain 3.2, Dgain 1.3, smooth 0.3, hue -40
+- island_tree_02_leaves: cls foliage, Lgain 4.835, Cgain 1.469, Dgain 0.5, smooth 0, hue 10.723
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

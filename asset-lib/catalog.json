@@ -395,10 +395,9 @@
    },
    "fetch": "phfetch.py model street_lamp_01 1k",
    "params": "params/street_lamp_01.json",
-   "status": "near",
+   "status": "ok",
    "blueprint": "blueprints/street_lamp_01.md",
-   "sheet": "sheets/street_lamp_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): street_lamp_01:L26/34,C3/7"
+   "sheet": "sheets/street_lamp_01.jpg"
   },
   "street_lamp_02": {
    "rick_class": "lamp post",
@@ -752,7 +751,7 @@
    "status": "near",
    "blueprint": "blueprints/round_wooden_table_01.md",
    "sheet": "sheets/round_wooden_table_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): round_wooden_table_01:L38/56,C22/34"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): round_wooden_table_01:L47/56,C35/34"
   },
   "metal_office_desk": {
    "rick_class": "desk",
@@ -868,7 +867,7 @@
    "status": "near",
    "blueprint": "blueprints/wooden_stool_01.md",
    "sheet": "sheets/wooden_stool_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): wooden_stool_01:L56/56,C14/34"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): wooden_stool_01:L56/56,C16/34"
   },
   "old_bed_frame": {
    "rick_class": "bed",
@@ -912,10 +911,9 @@
    "material_classes": {},
    "fetch": "phfetch.py model wooden_bookshelf_worn 1k",
    "params": "params/wooden_bookshelf_worn.json",
-   "status": "near",
+   "status": "ok",
    "blueprint": "blueprints/wooden_bookshelf_worn.md",
-   "sheet": "sheets/wooden_bookshelf_worn.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): wooden_bookshelf_worn:L56/56,C23/34"
+   "sheet": "sheets/wooden_bookshelf_worn.jpg"
   },
   "vintage_grandfather_clock_01": {
    "rick_class": "clock",
@@ -991,7 +989,7 @@
    "status": "near",
    "blueprint": "blueprints/jacaranda_tree.md",
    "sheet": "sheets/jacaranda_tree.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): jacaranda_tree_leaves:L33/57,C34/40"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): jacaranda_tree_leaves:L36/57,C39/40"
   },
   "island_tree_02": {
    "rick_class": "tree",
@@ -1018,7 +1016,7 @@
    "status": "near",
    "blueprint": "blueprints/island_tree_02.md",
    "sheet": "sheets/island_tree_02.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): island_tree_02:L48/55,C6/18"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): island_tree_02:L53/55,C5/18"
   },
   "fir_tree_01": {
    "rick_class": "tree",
@@ -1593,7 +1591,7 @@
    "status": "near",
    "blueprint": "blueprints/horse_statue_01.md",
    "sheet": "sheets/horse_statue_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): horse_statue_01_base:L38/55,C38/15"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): horse_statue_01_base:L38/55,C30/15"
   },
   "plastic_crate_01": {
    "rick_class": "crate",
@@ -1783,10 +1781,9 @@
    "material_classes": {},
    "fetch": "phfetch.py model small_oil_can_01 1k",
    "params": "params/small_oil_can_01.json",
-   "status": "near",
+   "status": "ok",
    "blueprint": "blueprints/small_oil_can_01.md",
-   "sheet": "sheets/small_oil_can_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): small_oil_can_01:L42/56,C40/40"
+   "sheet": "sheets/small_oil_can_01.jpg"
   },
   "handcart": {
    "rick_class": "cart",
@@ -2062,10 +2059,9 @@
    "material_classes": {},
    "fetch": "phfetch.py model Rockingchair_01 1k",
    "params": "params/Rockingchair_01.json",
-   "status": "near",
+   "status": "ok",
    "blueprint": "blueprints/Rockingchair_01.md",
-   "sheet": "sheets/Rockingchair_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): Rockingchair_01:L42/56,C33/34"
+   "sheet": "sheets/Rockingchair_01.jpg"
   },
   "CoffeeTable_01": {
    "rick_class": "table",
@@ -2120,7 +2116,7 @@
    "status": "near",
    "blueprint": "blueprints/vintage_cabinet_01.md",
    "sheet": "sheets/vintage_cabinet_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): vintage_cabinet_01_a:L30/56,C21/34 vintage_cabinet_01_b:L16/56,C5/34"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): vintage_cabinet_01_a:L37/56,C31/34 vintage_cabinet_01_b:L17/56,C9/34"
   },
   "painted_wooden_shelves": {
    "rick_class": "shelf",
@@ -2227,7 +2223,7 @@
    "status": "near",
    "blueprint": "blueprints/modular_wooden_pier.md",
    "sheet": "sheets/modular_wooden_pier.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): modular_wooden_pier_planks:L56/56,C16/34 modular_wooden_pier_poles.001:L22/55,C4/18"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): modular_wooden_pier_planks:L56/56,C20/34 modular_wooden_pier_poles.001:L22/55,C4/18"
   },
   "life_jacket": {
    "rick_class": "harbour prop",
@@ -2422,10 +2418,9 @@
    },
    "fetch": "phfetch.py model island_tree_01 1k",
    "params": "params/island_tree_01.json",
-   "status": "near",
+   "status": "ok",
    "blueprint": "blueprints/island_tree_01.md",
-   "sheet": "sheets/island_tree_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): island_tree_01:L55/55,C8/18"
+   "sheet": "sheets/island_tree_01.jpg"
   },
   "tree_stump_02": {
    "rick_class": "tree",
@@ -2635,10 +2630,9 @@
    "material_classes": {},
    "fetch": "phfetch.py model sofa_02 1k",
    "params": "params/sofa_02.json",
-   "status": "near",
+   "status": "ok",
    "blueprint": "blueprints/sofa_02.md",
-   "sheet": "sheets/sofa_02.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): sofa_02:L23/34,C2/1"
+   "sheet": "sheets/sofa_02.jpg"
   },
   "side_table_01": {
    "rick_class": "table",

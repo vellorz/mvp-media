@@ -403,6 +403,33 @@ if os.environ.get('CAMRICK', '1') != '0':
                     nb = {x for x in nb if not (x[0] == 'frame' and x[2] >= 0 and x[2] not in prom2)}
                     print('CAMRICK_CENTER', S, 'pair mid %.2f -> .48' % (off + 0.48), 'new faults', sorted(nb)[:3])
                     if not nb: NC, NT = CC, TT
+        # v16 KEEPLEAD: the most prominent head (by screen size over the shot) must not leave the frame mid-shot (Reykjavik
+        # audit: S12 dad exits f845-875 on the base path). Ease the aim toward that head over each exit window (+-10 f) and
+        # re-check; skipped if it adds faults. KEEPLEAD=0 off.
+        if os.environ.get('KEEPLEAD', '1') != '0' and heads:
+            lead = max(range(len(heads)), key=lambda k: sum(1.0 / max((H[f][k] - NC[f]).length, 0.1) for f in range(n) if was[f][k]))
+            # KEEP='S12:dad+grandma,...' names who must stay in frame (others may leave); default = the lead where the base showed it
+            kspec = dict(x.split(':') for x in os.environ.get('KEEP', 'S12:dad+grandma').split(',') if ':' in x)
+            KS = [k for k, h in enumerate(heads) if S in kspec and h.name[len(S) + 1:-3] in kspec[S].split('+')] or [lead]
+            forced = S in kspec and len(KS) > 0 and KS != [lead] or S in kspec
+            out = []
+            for f in range(n):
+                sc.frame_set(a + f); cam.location = NC[f]; tgt.location = NT[f]; bpy.context.view_layer.update()
+                out.append(not ('pull' in name and f < 0.6 * n) and any((forced or was[f][k]) and not inview(cam, H[f][k], 0.08) for k in KS))   # a pull reveal may start on one face
+            if 0 < sum(out) < 0.6 * n and any(out[n // 6: n - n // 6]):
+                wv = [0.0] * n
+                for f in range(n):
+                    if out[f]:
+                        for g in range(max(0, f - 10), min(n, f + 11)): wv[g] = max(wv[g], ease(1 - abs(g - f) / 11, 'inout'))
+                for kk in (1.0, 0.8, 0.6, 0.4):
+                    def kmid(f): m = sum((H[f][k] for k in KS), Vector()) / len(KS); return Vector((m.x, m.y, NT[f].z))
+                    TT = [NT[f].lerp(kmid(f), kk * wv[f]) for f in range(n)]
+                    sp = [max((abs(w2c(sc, cam, H[f][i]).x - w2c(sc, cam, H[f][j]).x) for i in KS for j in KS), default=0) if (sc.frame_set(a + f) or True) and (setattr(cam, 'location', NC[f]) or setattr(tgt, 'location', NT[f]) or bpy.context.view_layer.update() or True) else 0 for f in range(n)]
+                    CCk = [TT[f] + (NC[f] - TT[f]) * (1 + wv[f] * max(0.0, sp[f] / 0.62 - 1)) for f in range(n)]   # back off so the kept spread fits ~.62 W
+                    nb = {x for x in check(CCk, TT, 'pull' in name) - base if not (x[0] == 'frame' and (x[2] in KS or (forced and x[2] >= 0)))}
+                    still = sum(1 for f in range(0, n, 3) if (sc.frame_set(a + f) or True) and (setattr(cam, 'location', CCk[f]) or setattr(tgt, 'location', TT[f]) or bpy.context.view_layer.update() or True) and any((forced or was[f][k]) and not inview(cam, H[f][k], 0.05) for k in KS))
+                    print('CAMRICK_KEEPLEAD', S, [heads[k].name for k in KS], 'out frames', sum(out), 'k', kk, 'still out (sampled)', still, 'new faults', sorted(nb)[:3])
+                    if not nb: NT = TT; NC = CCk; break
         if b2 < b:   # v9 FIX: a camkick window follows; blend back onto the base pose over the last 10 f so there is no pop at b2 -> b2+1
             L = min(10, n - 1)
             for f in range(n - L, n):

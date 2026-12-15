@@ -1,8 +1,8 @@
 @echo off
 rem rvk7n pilot v10 (Dec 15): owner v8 review (walk/body not Rick) + agent audit 2026-12-15_swarm + Codex T113. V9_QUEUE.md v10 list.
 rem motion 7vfm7p 137ae1ae (+ seatbeat) (walkrig, turnpass 3/4 travel, gestphrase SNAP, posebeat, idlefloor BODYIDLE=0, snaphold, reactpass/propkeep ACTS, armclear),
-rem camera alpiq3 9217fc2c (camrick v16 SIZE/CENTER, framecheck v2 blocking, camkick S11 only), sets yzrarr 6a71f892 (rickfinish a3acceee, harbourlift, storyprop, fgdress, propclear faed9935),
-rem faces ygfz4h ae0534ea (c419920d + lightside/skinpass skip char-excluded lamps) (face2cards/look16 black eyes + brows, bodycards16b stance cards, skinpass SK_AUTO E .88 G .22, inkshadow v4.1 auto side + lightside SIDES, headpass headroll),
+rem camera alpiq3 93d23fb (camrick v16.1 KEEP S12:dad+grandma, v16 SIZE/CENTER, framecheck v2 blocking, camkick S11 only), sets yzrarr 6a71f892 (rickfinish a3acceee, harbourlift, storyprop, fgdress, propclear faed9935),
+rem faces ygfz4h 4de08bc0 (inkshadow auto side + head-sized px) (c419920d + lightside/skinpass skip char-excluded lamps) (face2cards/look16 black eyes + brows, bodycards16b stance cards, skinpass SK_AUTO E .88 G .22, inkshadow v4.1 auto side + lightside SIDES, headpass headroll),
 rem nojoins (no J* wipes), clipgate snaphold exemption + clipgate_t097 WARN, limbread WARN. Waits for rvk7m done. Launch via WMI.
 rem Waits for GPU_FREE_rvk7p. Writes only under D:\AI\MVP-render\rvk7. Launch via WMI.
 set JOB=rvk7n
@@ -51,14 +51,15 @@ cd /d %W%\wt
 cd /d %W%\c16m
 tar -xf %W%\c16m.tar >> %LOG% 2>&1
 del %W%\c16m.tar
-if exist %W%\c16n\costumes16 goto c16nok
+if exist %W%\c16n\4de08bc0.ok goto c16nok
 if not exist %W%\c16n mkdir %W%\c16n
 cd /d %W%\wt
 "%G%" fetch origin claude/project-thread-ygfz4h >> %LOG% 2>&1
-"%G%" archive --format=tar -o %W%\c16n.tar ae0534ea costumes16 render-test/rvk3/bodycards16b render-test/rvk3/face2cards render-test/rvk3/look16 gap-audit/kit/face2 >> %LOG% 2>&1
+"%G%" archive --format=tar -o %W%\c16n.tar 4de08bc0 costumes16 render-test/rvk3/bodycards16b render-test/rvk3/face2cards render-test/rvk3/look16 gap-audit/kit/face2 >> %LOG% 2>&1
 cd /d %W%\c16n
 tar -xf %W%\c16n.tar >> %LOG% 2>&1
 del %W%\c16n.tar
+echo ok> %W%\c16n\4de08bc0.ok
 :c16nok
 rem v9-only sidecars renamed (never deleted) so v10 runs on defaults
 for %%x in (inkshadow_off.txt expoadd.txt framecheck_warn.txt facerelink.txt) do if exist %W%\%%x ren %W%\%%x %%x.v9
@@ -114,9 +115,7 @@ for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\turnpass.py -- %%f >> %LOG% 2>&1
 "%B%" -b %D% -P %S%\gesthold.py -- %D% >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\gestphrase.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\posebeat.py -- %%f >> %LOG% 2>&1
-set SEATBEAT=0
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\seatbeat.py -- %%f >> %LOG% 2>&1
-set SEATBEAT=
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\propkeep.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\throwfix.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\elbowpass.py -- %%f >> %LOG% 2>&1
@@ -150,7 +149,9 @@ for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\skinside.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %C16%\costumes16\shade\bodypass.py -- %%f >> %LOG% 2>&1
 :render
 set INKSHDIR=%W%\c16n\gap-audit\kit\face2\ink
+set INKSH_AUTO=1
 for %%m in (day interior night) do "%B%" -b %W%\rvk7n_%%m.blend -P %S%\nofs.py >> %LOG% 2>&1
+set INKSH_AUTO=
 set HP_MODE=fit
 for %%m in (day interior night) do "%B%" -b %W%\rvk7n_%%m.blend -P %S%\headpass.py -- %W%\rvk7n_%%m.blend >> %LOG% 2>&1
 set HP_MODE=

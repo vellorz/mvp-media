@@ -14,6 +14,13 @@
 # hook (the 'kneecap'); v8 = sticks with no knee. Chair seats (Rick #24) spread the knees: KNEEX .08+.
 import bpy, sys, os, numpy as np
 from mathutils import Vector
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = lambda k, d: float(os.environ.get(k, d))
 HIPX = E('HIPX', .018); HIPUP = E('HIPUP', .03); THIGH = E('THIGH', .18); FOOT = E('FOOT', .07); LEGR = E('LEGR', .009)
@@ -84,7 +91,7 @@ if os.environ.get('SEATLEGS', '1') != '0':
                 for fc in act.fcurves:
                     if fc.data_path != 'location' or fc.array_index > 1: continue
                     if not any(abs(k.co[0] - fs) < .5 for k in fc.keyframe_points):
-                        fc.keyframe_points.insert(fs, fc.evaluate(fs))
+                        _kins(fc, fs, fc.evaluate(fs))
                     for k in fc.keyframe_points:
                         if k.co[0] < fs - .5 and k.co[0] >= fs - 1.5: pass
                         if k.co[0] >= fs - .5:
@@ -148,7 +155,7 @@ if os.environ.get('SEATLEGS', '1') != '0':
                     if act is not None: seen_.add('z' + act.name)
                     if fz:
                         fc = fz[0]
-                        if not any(abs(k.co[0] - fs) < .5 for k in fc.keyframe_points): fc.keyframe_points.insert(fs, fc.evaluate(fs))
+                        if not any(abs(k.co[0] - fs) < .5 for k in fc.keyframe_points): _kins(fc, fs, fc.evaluate(fs))
                         for k in fc.keyframe_points:
                             if k.co[0] >= fs - .5: k.co[1] += lift; k.handle_left[1] += lift; k.handle_right[1] += lift
                         prev = [k for k in fc.keyframe_points if k.co[0] < fs - .5]
@@ -159,7 +166,7 @@ if os.environ.get('SEATLEGS', '1') != '0':
                             r.animation_data_create(); r.animation_data.action = bpy.data.actions.new(ch + '_seatz'); act = r.animation_data.action
                             fc = act.fcurves.new('location', index=2)
                         z_ = r.location.z
-                        k1 = fc.keyframe_points.insert(fs - 1, z_); k2 = fc.keyframe_points.insert(fs, z_ + lift)
+                        k1 = _kins(fc, fs - 1, z_); k2 = _kins(fc, fs, z_ + lift)
                         for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
                 bpy.context.view_layer.update()
             # SNAPSIT (default on; owner v4 + clipgate AIR/sink, Dec 10): the old sit drop left a 5-frame settle wobble (z +.005/-.002/.007)
@@ -175,7 +182,7 @@ if os.environ.get('SEATLEGS', '1') != '0':
                     for fc in [f for f in act.fcurves if f.data_path == 'location']:
                         v = fc.evaluate(f_sit)
                         for k in [k for k in fc.keyframe_points if fs - .5 <= k.co[0] <= F2s + .5][::-1]: fc.keyframe_points.remove(k)
-                        kk = fc.keyframe_points.insert(fs, v); kk.interpolation = 'CONSTANT'
+                        kk = _kins(fc, fs, v); kk.interpolation = 'CONSTANT'
                         prev = [k for k in fc.keyframe_points if k.co[0] < fs - .5]
                         if prev: max(prev, key=lambda k: k.co[0]).interpolation = 'CONSTANT'
                         fc.update()

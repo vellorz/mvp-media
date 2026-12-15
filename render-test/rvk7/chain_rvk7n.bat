@@ -1,6 +1,6 @@
 @echo off
 rem rvk7n pilot v10 (Dec 15): owner v8 review (walk/body not Rick) + agent audit 2026-12-15_swarm + Codex T113. V9_QUEUE.md v10 list.
-rem motion 7vfm7p a8ff8692 (walkrig, turnpass 3/4 travel, gestphrase SNAP, posebeat, idlefloor BODYIDLE=0, snaphold, reactpass/propkeep ACTS, armclear),
+rem motion 7vfm7p e2beec8e (walkrig, turnpass 3/4 travel, gestphrase SNAP, posebeat, idlefloor BODYIDLE=0, snaphold, reactpass/propkeep ACTS, armclear),
 rem camera alpiq3 9217fc2c (camrick v16 SIZE/CENTER, framecheck v2 blocking, camkick S11 only), sets yzrarr 6a71f892 (rickfinish a3acceee, harbourlift, storyprop, fgdress, propclear faed9935),
 rem faces ygfz4h ae0534ea (c419920d + lightside/skinpass skip char-excluded lamps) (face2cards/look16 black eyes + brows, bodycards16b stance cards, skinpass SK_AUTO E .88 G .22, inkshadow v4.1 auto side + lightside SIDES, headpass headroll),
 rem nojoins (no J* wipes), clipgate snaphold exemption + clipgate_t097 WARN, limbread WARN. Waits for rvk7m done. Launch via WMI.
@@ -88,7 +88,6 @@ set SITDIR=%BODYDIR%
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\feetlock.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\walkcad.py -- %%f >> %LOG% 2>&1
 set WALKBOB=0
-for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\walkrig.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\posepass.py -- %%f >> %LOG% 2>&1
 "%B%" -b %D% -P %S%\tests\pairstage.py -- %D% S06 S06_bookseller S06_fishwife 320 >> %LOG% 2>&1
 "%B%" -b %I% -P %S%\leverfix.py -- %I% >> %LOG% 2>&1
@@ -99,6 +98,8 @@ set KRANGE=177-893
 set KICKS=S11:746
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\camkick.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\camrick6.py -- %%f >> %LOG% 2>&1
+rem walkrig after the final camera (near/far leg + 3/4 side from camrick v16), before actpass
+for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\walkrig.py -- %%f >> %LOG% 2>&1
 set ACTS=S12_dad:read:771-834:N_journal,S10_printer:read:652-700:G_journal
 set READWITH=S12_circ0,S12_circ1
 "%B%" -b %N% -P %S%\actpass.py -- %N% >> %LOG% 2>&1

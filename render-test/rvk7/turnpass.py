@@ -18,6 +18,13 @@ SHOTS = [s for s in E('SHOTS', '').split(',') if s]
 VIEW = {'L2': 'qL', 'L3': 'qL', 'R2': 'qR', 'R3': 'qR'}
 if WIDE: VIEW.update({'L1': 'qL', 'R1': 'qR'})
 
+def _kins(fc, f, v, mode, opts=None):
+    # Blender 4.2: insert() can return None; add the key by hand then
+    kp = fc.keyframe_points.insert(f, v, options=opts) if opts else fc.keyframe_points.insert(f, v)
+    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
+    kp.interpolation = mode
+    return kp
+
 def hfc(o, make=False):
     ad = o.animation_data
     if make:
@@ -103,7 +110,7 @@ def run():
                     for vv, o in objs.items():
                         for tw in ('', '_SHW'):
                             oo = O.get(o.name + tw)
-                            if oo: k = hfc(oo, True).keyframe_points.insert(f, 0.0 if vv == v else 1.0); k.interpolation = 'CONSTANT'
+                            if oo: k = _kins(hfc(oo, True), f, 0.0 if vv == v else 1.0, 'CONSTANT')
                     if prev is not None: changes += 1
                     prev = v
                 # restore the planned state right after the run (the next run, or the original keys outside our frames)
@@ -111,7 +118,7 @@ def run():
                     for tw in ('', '_SHW'):
                         oo = O.get(o.name + tw)
                         if oo and (f1 + 1) not in want:
-                            k = hfc(oo, True).keyframe_points.insert(f1 + 1, ORIG.get((oo.name, f1 + 1), 1.0)); k.interpolation = 'CONSTANT'
+                            k = _kins(hfc(oo, True), f1 + 1, ORIG.get((oo.name, f1 + 1), 1.0), 'CONSTANT')
                 if (f1 + 1) not in want: prev = None
             nsw += changes
             print('TURNPASS %s %s' % (ch, ' '.join('%d-%d:%s' % tuple(r_) for r_ in runs)))

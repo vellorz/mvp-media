@@ -33,6 +33,13 @@ THINK = {'wonder', 'maybe', 'think', 'thought', 'see', 'why', 'how', 'know', 'kn
 # poses: (outward HW along the arm's own side, up HW from the shoulder); 'chin' = hand to the chin, 'chest' = palm on own chest
 POSES = {'out': (.55, -.20), 'up': (.40, .22), 'present': (.75, -.50), 'chest': (.02, -.42), 'chin': None}
 
+def _kins(fc, f, v, mode, opts=None):
+    # Blender 4.2: insert() can return None; add the key by hand then
+    kp = fc.keyframe_points.insert(f, v, options=opts) if opts else fc.keyframe_points.insert(f, v)
+    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
+    kp.interpolation = mode
+    return kp
+
 def score(w, nxt):
     s = re.sub(r'[^\w]', '', w); lw = s.lower()
     if not s or lw in STOP: return 0, 'out'
@@ -103,7 +110,7 @@ def lean_accent(ch, f, deg, sidevec):
     th = math.radians(deg) * sg
     for g in [k.co[0] for k in fr.keyframe_points if a < k.co[0] < z]: pass
     for g, v in ((a, base[a]), (apex, base[apex] + th), (h, base[h] + th), (z, base[z])):
-        kp = fr.keyframe_points.insert(g, v); kp.interpolation = 'BEZIER'
+        kp = _kins(fr, g, v, 'BEZIER')
     fr.update(); return True
 
 def ease(t):
@@ -124,7 +131,7 @@ def run():
         if S not in LEADS or ch not in O: continue
         objs = [o for o in O if o.name.startswith(ch + '_')]
         if any(re.search(r'(sit|blegsS)', o.name) and shown(o, a, b) for o in objs): print('GESTPHRASE', ch, 'seated: skip'); continue
-        walk = set().union(*[shown(o, a, b) for o in objs if 'blegswk' in o.name]) if any('blegswk' in o.name for o in objs) else set()
+        walk = set().union(*[shown(o, a, b) for o in objs if ('blegswk' in o.name or '_wleg' in o.name)]) if any(('blegswk' in o.name or '_wleg' in o.name) for o in objs) else set()
         busy = set(walk)
         for q in acts:
             if q[0] == ch and '-' in q[2]:

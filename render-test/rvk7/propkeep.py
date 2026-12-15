@@ -10,6 +10,13 @@ import bpy, sys, os, re
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 XMIN = float(os.environ.get('XMIN', .05)); SHOTS = [s for s in os.environ.get('SHOTS', '').split(',') if s]
 
+def _kins(fc, f, v, mode, opts=None):
+    # Blender 4.2: insert() can return None; add the key by hand then
+    kp = fc.keyframe_points.insert(f, v, options=opts) if opts else fc.keyframe_points.insert(f, v)
+    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
+    kp.interpolation = mode
+    return kp
+
 def shown(o):
     ad = o.animation_data; fc = ad.action.fcurves.find('hide_render') if ad and ad.action else None
     if not fc: return set() if o.hide_render else set(range(sc.frame_start, sc.frame_end + 1))
@@ -45,8 +52,8 @@ def run():
             bad = [f for f in F if fc.evaluate(f) * side < xm]
             vals = {f: fc.evaluate(f) for f in range(F[0], F[-1] + 1)}
             for f in range(F[0], F[-1] + 1):
-                if f in F and vals[f] * side < xm: fc.keyframe_points.insert(f, side * xm).interpolation = 'LINEAR'
-                elif f in F: fc.keyframe_points.insert(f, vals[f]).interpolation = 'LINEAR'
+                if f in F and vals[f] * side < xm: _kins(fc, f, side * xm, 'LINEAR')
+                elif f in F: _kins(fc, f, vals[f], 'LINEAR')
             hand_done = hand_done or nm == '_h3'; n += 1; print('PROPKEEP %s%s%s prop %s: %d frames held on its own side (x >= %.2f), f%d-%d' % (ch, nm, sd, m.group(3), len(bad), xm, bad[0], bad[-1]))
     print('PROPKEEP targets clamped', n)
 
@@ -78,7 +85,7 @@ def key_world(o, f, wp):
     loc = pm.inverted() @ wp if pm else wp
     for i in range(3):
         fc = o.animation_data.action.fcurves.find('location', index=i) or o.animation_data.action.fcurves.new('location', index=i)
-        kp = fc.keyframe_points.insert(f, loc[i]); kp.interpolation = 'LINEAR'
+        kp = _kins(fc, f, loc[i], 'LINEAR')
 
 def propclear():
     if os.environ.get('PROPCLEAR', '1') == '0': return

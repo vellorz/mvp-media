@@ -15,6 +15,13 @@ from bpy_extras.object_utils import world_to_camera_view as w2c
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 LAG = int(os.environ.get('LAG', 3)); HOLD = int(os.environ.get('HOLD', 18)); ANG = os.environ.get('ANG', '2'); RLEAN = float(os.environ.get('RLEAN', 8)); HANDR = float(os.environ.get('HANDR', .35))
 ONLY = set(filter(None, os.environ.get('SHOTS', '').split(',')))
+def _kins(fc, f, v, mode, opts=None):
+    # Blender 4.2: insert() can return None; add the key by hand then
+    kp = fc.keyframe_points.insert(f, v, options=opts) if opts else fc.keyframe_points.insert(f, v)
+    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
+    kp.interpolation = mode
+    return kp
+
 def hfc(o):
     ad = o.animation_data
     return ad.action.fcurves.find('hide_render') if ad and ad.action else None
@@ -47,7 +54,7 @@ def lean_accent(ch, f, deg, sidevec):
     th = math.radians(deg) * sg
     for g in [k.co[0] for k in fr.keyframe_points if a < k.co[0] < z]: pass
     for g, v in ((a, base[a]), (apex, base[apex] + th), (h, base[h] + th), (z, base[z])):
-        kp = fr.keyframe_points.insert(g, v); kp.interpolation = 'BEZIER'
+        kp = _kins(fr, g, v, 'BEZIER')
     fr.update(); return True
 
 if os.environ.get('REACT', '1') != '0':
@@ -90,7 +97,7 @@ if os.environ.get('REACT', '1') != '0':
             nev += 1; sc.frame_set(w0)
             for ch in chars:
                 if ch in thrower or ch in done: continue
-                if any(o.name.startswith(ch + '_') and 'blegswk' in o.name and hfc(o) and hfc(o).evaluate(w0) < .5 for o in O): continue
+                if any(o.name.startswith(ch + '_') and ('blegswk' in o.name or '_wleg' in o.name) and hfc(o) and hfc(o).evaluate(w0) < .5 for o in O): continue
                 dr = [o for o in O if re.match(re.escape(ch) + r'_d_[^~]+$', o.name) and o.type == 'MESH' and not o.name.endswith('_SHW') and hfc(o)]
                 shown = [o for o in dr if hfc(o).evaluate(w0) < .5]
                 if not shown or any(re.search(r'@[LR]\d$', o.name) or '@L' in (tex(o)[1].image.name if tex(o)[1] else '') or '@R' in (tex(o)[1].image.name if tex(o)[1] else '') for o in shown): continue

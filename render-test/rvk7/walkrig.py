@@ -16,10 +16,10 @@ import bpy, sys, os, re, json, math, zlib
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene; E = os.environ.get
 ONLY = set(filter(None, E('SHOTS', '').split(','))); CHS = set(filter(None, E('CHARS', '').split(',')))
-def _lin(kp):
-    # 4.2: insert can return None (e.g. hidden curves); key still lands
-    if kp is not None: kp.interpolation = 'LINEAR'
-
+def _lin(fc, f, v):   # Blender 4.2: keyframe_points.insert can return None (Reykjavik smoke test) -> fall back to add()
+    kp = fc.keyframe_points.insert(f, v, options={'REPLACE'})
+    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
+    kp.interpolation = 'LINEAR'; return kp
 def kv(s): return {k: float(v) for k, v in (x.split(':') for x in s.split(','))}
 PER = kv(E('P', 'st:12,nm:10,br:8')); BOBA = kv(E('BOB', 'st:.12,nm:.18,br:.22')); LIFT = kv(E('LIFT', 'st:.45,nm:.7,br:1.0'))
 LEGL = float(E('LEGL', 1.15)); LEGR = float(E('LEGR', .04)); FOOTL = float(E('FOOTL', .25)); FARGREY = float(E('FARGREY', .12))
@@ -196,7 +196,7 @@ if E('WALKRIG', '1') != '0':
                 for i, f in enumerate(frames):
                     v = newp[i] + Vector((0, 0, bob(i)))
                     for k in range(3):
-                        kp = rc[k].keyframe_points.insert(f, v[k], options={'REPLACE'}); _lin(kp)
+                        _lin(rc[k], f, v[k])
                 for c in rc: c.update()
                 # 2b) torso incline through the step (Codex T118 #07: the whole upper body inclines and recovers each step): forward lean in
                 # screen space toward the travel, deepest at the low point of the bob; additive on _lean rotation_euler[1]
@@ -215,7 +215,7 @@ if E('WALKRIG', '1') != '0':
                     for i, f in enumerate(frames):
                         low = (A * .5 - bob(i)) / max(A, 1e-6)        # 0 at the high point, 1 at the low point
                         ez = min(1.0, i / 4.0, (len(frames) - 1 - i) / 4.0)
-                        kp = fcl.keyframe_points.insert(f, base[f] + sg * ez * (PR['inc'] + PR['incosc'] * low), options={'REPLACE'}); _lin(kp)
+                        _lin(fcl, f, base[f] + sg * ez * (PR['inc'] + PR['incosc'] * low))
                     fcl.update()
                 # 3) feet: contacts every P f alternating legs; planted foot locked; swing along Rick's table
                 sc.frame_set(w0)

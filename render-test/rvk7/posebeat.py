@@ -15,6 +15,13 @@ SNAP = E('SNAP', '1') != '0'   # Dec 15 BODY_SPEC: Rick pose changes 1.53/s, 2-6
 BEAT = int(E('BEAT', 30 if SNAP else 60)); EASE = int(E('EASE', 4 if SNAP else 5)); ONLY = set(filter(None, E('SHOTS', '').split(',')))
 LEGS = E('LEGS', '1') != '0'
 LEGDIRS = [d for d in (E('LEGDIR'), E('BODYDIR'), '/home/user/r31/render-test/rvk3/bodycards16b', '/tmp/legv') if d and os.path.isdir(d)]
+def _kins(fc, f, v, mode, opts=None):
+    # Blender 4.2: insert() can return None; add the key by hand then
+    kp = fc.keyframe_points.insert(f, v, options=opts) if opts else fc.keyframe_points.insert(f, v)
+    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
+    kp.interpolation = mode
+    return kp
+
 def hfc(o):
     ad = o.animation_data; return ad.action.fcurves.find('hide_render') if ad and ad.action else None
 def tex(o):
@@ -76,7 +83,7 @@ if E('POSEBEAT', '1') != '0':
         for ch in [o.name for o in O if re.match(S + r'_[^_]+$', o.name) and O.get(o.name + '_hp') and O.get(o.name + '_lean')]:
             objs = [o for o in O if o.name.startswith(ch + '_') and not o.name.endswith('_SHW')]
             if any(re.search(r'(sit|blegsS)', o.name) and shown(o, a, b) for o in objs): continue
-            walk = set().union(*[shown(o, a, b) for o in objs if 'blegswk' in o.name]) if any('blegswk' in o.name for o in objs) else set()
+            walk = set().union(*[shown(o, a, b) for o in objs if ('blegswk' in o.name or '_wleg' in o.name)]) if any(('blegswk' in o.name or '_wleg' in o.name) for o in objs) else set()
             if len(walk) > .4 * (b - a + 1): continue
             pt = set()
             for q in acts:
@@ -113,7 +120,7 @@ if E('POSEBEAT', '1') != '0':
                 if a <= x <= b + EASE:
                     d = off(x); k.co[1] += d; k.handle_left[1] += d; k.handle_right[1] += d
             for x in marks:
-                kp = fc.keyframe_points.insert(x, base[x] + off(x), options={'REPLACE'}); kp.interpolation = 'BEZIER'
+                kp = _kins(fc, x, base[x] + off(x), 'BEZIER', {'REPLACE'})
             fc.update()
             nl = legswap(ch, legs) if LEGS else 0
             if desc: n += 1; print('POSEBEAT', ch, ' '.join(desc), '| legs', ' '.join('%s@%d' % (v, sp[0]) for v, sp in legs), '(%d swapped)' % nl)

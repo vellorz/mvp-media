@@ -44,3 +44,4 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 - sets propclear faed9935 (lamp group, support check) replaces fc5352b; drop proprevert. faces brows 009efe75 (FACEDIR/look16).
 - captions567.py at assembly (rule 567).
 - sets fgdress yzrarr 99341523: day order rickfinish_post day -> harbourlift -> storyprop -> fgdress -> propclear.
+- sets rickfinish_post a3acceee (interior EXPOADJ +0.3, FINVIG .25): REMOVE expoadd.txt sidecar on PC for v10 (else double lift).

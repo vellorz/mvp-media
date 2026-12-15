@@ -114,7 +114,9 @@ for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\turnpass.py -- %%f >> %LOG% 2>&1
 "%B%" -b %D% -P %S%\gesthold.py -- %D% >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\gestphrase.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\posebeat.py -- %%f >> %LOG% 2>&1
+set SEATBEAT=0
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\seatbeat.py -- %%f >> %LOG% 2>&1
+set SEATBEAT=
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\propkeep.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\throwfix.py -- %%f >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\elbowpass.py -- %%f >> %LOG% 2>&1

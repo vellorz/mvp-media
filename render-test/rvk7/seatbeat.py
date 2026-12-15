@@ -4,7 +4,7 @@
 # pose variety). For every seated character (sit/blegsS cards shown) this adds additive _lean roll beats on the strongest narration
 # anchors (punctuation ends / long content words) at most one per MINGAP f per sitter, staggered between sitters so they don't move in
 # unison. Angle, side, hold and return are sampled per beat (no fixed pattern; owner Dec 15). ACTS spans of the sitter are skipped.
-#   blender -b X.blend -P seatbeat.py -- OUT.blend   env SEATBEAT=0 off, SHOTS, ACTS, WORDS, MINGAP 45, DEG 12-28
+#   blender -b X.blend -P seatbeat.py -- OUT.blend   env SEATBEAT=0 off, SHOTS, ACTS, WORDS, MINGAP 45, DEG 10-22
 # Slot: after posebeat (it skips seated characters), before snaphold.
 import bpy, sys, os, re, json, math, random, zlib
 def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
@@ -17,7 +17,7 @@ def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can r
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get; HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30.0
 WORDS = E('WORDS', os.path.join(HERE, 'sound', 'vo_v2_narrator690.words.json'))
-MINGAP = int(E('MINGAP', 45)); DLO, DHI = (float(x) for x in E('DEG', '12-28').split('-'))
+MINGAP = int(E('MINGAP', 45)); DLO, DHI = (float(x) for x in E('DEG', '10-22').split('-'))
 SHOTS = [s for s in E('SHOTS', '').split(',') if s]
 
 def shown(o, a, b):
@@ -29,6 +29,33 @@ def ins(fc, f, v, interp='LINEAR'):
     kp = _kins(fc, f, v, options={'REPLACE'})
     if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
     kp.interpolation = interp
+
+def hem_local(card):   # lowest opaque row of a card's image as a local z (seatlegs cuts sit cards at the hem)
+    try:
+        nd = next(n for n in card.active_material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image)
+        import numpy as np
+        im = nd.image; w, h = im.size
+        a = np.array(im.pixels[:]).reshape(h, w, 4)[:, :, 3] > .3; rows = np.where(a.any(1))[0]
+        bb = card.bound_box; z0 = min(v[2] for v in bb); z1 = max(v[2] for v in bb)
+        return z0 + (z1 - z0) * (rows.min() / h)
+    except Exception:
+        bb = card.bound_box; z0 = min(v[2] for v in bb); z1 = max(v[2] for v in bb); return z0 + .3 * (z1 - z0)
+
+def make_lean(ch):   # old seat() rigs (S12 family) have no _lean: build a hip pivot under the root and hang the upper body on it
+    r = O[ch]; sit = next((o for o in r.children if re.search(r'_bodysit$', o.name)), None)
+    if not sit: return None
+    sc.frame_set(sc.frame_start)
+    piv = (r.matrix_world.inverted() @ sit.matrix_world) @ __import__('mathutils').Vector((0, 0, hem_local(sit)))
+    ln = bpy.data.objects.new(ch + '_lean', None); ln.empty_display_size = .05
+    for c in r.users_collection: c.objects.link(ln)
+    ln.parent = r; ln.location = piv
+    bpy.context.view_layer.update()
+    n = 0
+    for o in list(r.children):
+        if o is ln or re.search(r'(shadow|^CS_|leg|tube|shin|thigh|foot)', o.name, re.I): continue
+        mw = o.matrix_world.copy(); o.parent = ln; o.matrix_parent_inverse = ln.matrix_basis.inverted(); n += 1
+    print('SEATBEAT', ch, 'built _lean pivot at hem', tuple(round(x, 3) for x in piv), 'children', n)
+    return ln
 
 def run():
     if E('SEATBEAT', '1') == '0': print('SEATBEAT off'); return
@@ -45,7 +72,7 @@ def run():
             if sco and a + 8 <= f <= b - 12: anchors.append((sco, f))
         anchors.sort(key=lambda x: (-x[0], x[1]))
         sitters = []
-        for r in [o for o in O if re.match(S + r'_[^_]+$', o.name) and O.get(o.name + '_lean')]:
+        for r in [o for o in O if re.match(S + r'_[^_]+$', o.name) and o.type == 'EMPTY' and (O.get(o.name + '_lean') or any(c.name.endswith('_bodysit') for c in o.children))]:
             objs = [o for o in O if o.name.startswith(r.name + '_') and not o.name.endswith('_SHW')]
             if any(re.search(r'(sit|blegsS)', o.name) and len(shown(o, a, b)) > .5 * (b - a + 1) for o in objs): sitters.append(r.name)
         taken = []
@@ -62,7 +89,9 @@ def run():
                 if any(x in busy for x in range(f2 - 2, f2 + 14)): continue
                 mine.append(f2)
             if not mine: continue
-            ln = O[ch + '_lean']; ad = ln.animation_data or ln.animation_data_create()
+            ln = O.get(ch + '_lean') or make_lean(ch)
+            if not ln: continue
+            ad = ln.animation_data or ln.animation_data_create()
             if not ad.action: ad.action = bpy.data.actions.new(ln.name + 'Action')
             fc = ad.action.fcurves.find('rotation_euler', index=1) or ad.action.fcurves.new('rotation_euler', index=1)
             desc = []

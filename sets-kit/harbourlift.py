@@ -1,0 +1,135 @@
+"""S222 harbourlift: post-pass for built pilot blends, Codex T113 section 1 (harbour exteriors merge into black).
+Per harbour shot (set letter W by camera-ray majority, or SHOTS=S04,S07):
+  1) camera-side sky fill: AREA light riding with the shot camera (0.4 m above, aimed down the view axis),
+     blue-white, energy HLFILL W, visible only inside that shot (hide_render keyed, CONSTANT).
+  2) depth haze: compositor Mist pass -> mix toward the horizon colour HLHZ by HLMIST (0.30) between
+     HLM0 (12 m) and HLM0+HLMD (100 m); factor keyed per shot so other shots are untouched.
+Usage: blender -b X.blend -P sets-kit/harbourlift.py -- [SAVE=X.blend] [SHOTS=..] [HLFILL=450] [HLSIZE=6] [HLUP=1.0] [HLCHARS=0]
+       [HLBACK=0 plate light, opt-in] [HLPLATE=1.0 plate material value lift, opt-in: ray can hit water/mountain]
+       [HLMIST=0.30] [HLM0=12] [HLMD=88] [HLHZ=.72,.80,.90] [HLSET=W]
+Idempotent: removes earlier rkHL_* lights and the rkHL mist nodes first. Prints HARBOURLIFT_OK n."""
+import bpy, sys, json, math
+from mathutils import Vector
+a = dict(x.split("=", 1) for x in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []) if "=" in x)
+E = lambda k, d: a.get(k, d)
+sc = bpy.context.scene
+shots = json.loads(sc["shots"]) if isinstance(sc.get("shots"), str) else dict(sc["shots"])
+SET = E("HLSET", "W")
+
+def set_letter(shot):
+    cam = bpy.data.objects.get("cam_" + shot)
+    if cam is None: return None
+    f0, f1 = shots[shot]; sc.frame_set((f0 + f1) // 2); dg = bpy.context.evaluated_depsgraph_get()
+    mw = cam.matrix_world; o = mw.translation; fr = [mw @ v for v in cam.data.view_frame(scene=sc)]
+    cnt = {}
+    for u in (.2, .35, .5, .65, .8):
+        for v in (.2, .35, .5, .65, .8):
+            p = fr[2].lerp(fr[1], u).lerp(fr[3].lerp(fr[0], u), v)
+            hit, loc, n, i, ob, m = sc.ray_cast(dg, o, (p - o).normalized(), distance=300)
+            if hit and ob and ob.name[:1].isupper() and not (ob.name[:1] == "S" and ob.name[1:3].isdigit()) and not ob.name.startswith("CS_"):
+                cnt[ob.name[0]] = cnt.get(ob.name[0], 0) + 1
+    return max(cnt, key=cnt.get) if cnt else None
+
+want = [s for s in E("SHOTS", "").split(",") if s] or [s for s in shots if set_letter(s) == SET]
+print("HARBOURLIFT shots", want)
+for ob in [o for o in bpy.data.objects if o.name.startswith("rkHL_")]: bpy.data.objects.remove(ob, do_unlink=True)
+
+def key_vis(ob, f0, f1):
+    ob.hide_render = True; ob.keyframe_insert("hide_render", frame=0)
+    ob.hide_render = False; ob.keyframe_insert("hide_render", frame=f0)
+    ob.hide_render = True; ob.keyframe_insert("hide_render", frame=f1 + 1)
+    if ob.animation_data and ob.animation_data.action:
+        for fc in ob.animation_data.action.fcurves:
+            for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
+
+fill = float(E("HLFILL", "450")); size = float(E("HLSIZE", "6"))
+import re as _re
+_cp = _re.compile(r"^S\d\d_")
+_chars = bpy.data.collections.get("rkHL_chars") or bpy.data.collections.new("rkHL_chars")
+for o in list(_chars.objects): _chars.objects.unlink(o)
+def _is_char(o):
+    p = o
+    while p is not None:
+        if _cp.match(p.name): return True
+        p = p.parent
+    return False
+for o in sc.objects:
+    if o.type in ("MESH", "CURVE", "FONT", "SURFACE") and _is_char(o): _chars.objects.link(o)
+print("HARBOURLIFT char objects excluded", len(_chars.objects))
+for s in want:
+    cam = bpy.data.objects["cam_" + s]; f0, f1 = shots[s]
+    ld = bpy.data.lights.new("rkHL_fill_" + s, "AREA"); ld.energy = fill; ld.size = size; ld.color = (0.85, 0.92, 1.0)
+    try: ld.cycles.cast_shadow = False
+    except Exception: pass
+    lo = bpy.data.objects.new("rkHL_fill_" + s, ld); sc.collection.objects.link(lo)
+    lo.parent = cam; lo.location = (0, float(E("HLUP", "1.0")), 0.3); lo.rotation_euler = (0, 0, 0)   # camera local: area light faces -Z = view axis
+    lo.visible_camera = False; lo.visible_glossy = False
+    if E("HLCHARS", "0") != "1":   # light linking: the fill never touches character cards (they keep their drawn values)
+        lo.light_linking.receiver_collection = _chars
+        for it in _chars.collection_objects: it.light_linking.link_state = "EXCLUDE"
+    key_vis(lo, f0, f1)
+    bk = float(E("HLBACK", "0"))   # S223 plate fill: lights the background behind the actor (faces: Rick keeps the plate behind a character mid-value)
+    sc.frame_set((f0 + f1) // 2); _dg = bpy.context.evaluated_depsgraph_get(); _mw = cam.matrix_world
+    _dir = (_mw.to_3x3() @ Vector((0, 0, -1))).normalized(); _o = _mw.translation.copy(); _d = 0.0
+    for _k in range(12):   # skip character cards / their shadows: we want the set plate behind the actor
+        _hit, _loc, _n, _i, _ob, _m = sc.ray_cast(_dg, _o, _dir, distance=200)
+        if not _hit: _d = 0.0; break
+        _oo = _ob.original if hasattr(_ob, "original") else _ob
+        _solid = any(sl.material and sl.material.use_nodes and any(n.type == "BSDF_PRINCIPLED" for n in sl.material.node_tree.nodes) for sl in getattr(_oo, "material_slots", []))
+        if _is_char(_oo) or _oo.name.startswith("CS_") or _oo.name.startswith("rkSP_") or "fog" in _oo.name.lower() or not _solid: _o = _loc + _dir * 0.02; continue
+        _d = (_loc - _mw.translation).length; break
+    _plate = _oo if _d > 0 else None
+    if _plate is not None and _d >= 6.0 and float(E("HLPLATE", "1.0")) != 1.0:   # S224 lift the plate material behind the actor (very dark hull albedo ignores fill light)
+        for _sl in getattr(_plate, "material_slots", []):
+            _mt = _sl.material
+            if not _mt or not _mt.use_nodes or _mt.get("rkHL_plate"): continue
+            _bs = next((n for n in _mt.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if _bs is None: continue
+            _in = _bs.inputs["Base Color"]; _hs = _mt.node_tree.nodes.new("ShaderNodeHueSaturation"); _hs.name = "rkHL_plate"
+            _hs.inputs["Value"].default_value = float(E("HLPLATE", "1.0"))
+            if _in.links: _mt.node_tree.links.new(_in.links[0].from_socket, _hs.inputs["Color"])
+            else: _hs.inputs["Color"].default_value = _in.default_value
+            _mt.node_tree.links.new(_hs.outputs["Color"], _in); _mt["rkHL_plate"] = 1
+            print("HARBOURLIFT plate", s, _plate.name, _mt.name)
+    if _d < 6.0: bk = 0.0   # background already close (S07 ship): no plate light
+    _pos = _d * 0.6; bk = bk * max(1.0, ((_d - _pos) / 4.0) ** 2)
+    print("HARBOURLIFT back", s, "plate dist", round(_d, 1), "light at", round(_pos, 1), "W", round(bk))
+    if bk > 0:
+        bd = bpy.data.lights.new("rkHL_back_" + s, "AREA"); bd.energy = bk; bd.size = 8; bd.color = (0.9, 0.94, 1.0)
+        try: bd.cycles.cast_shadow = False
+        except Exception: pass
+        bo = bpy.data.objects.new("rkHL_back_" + s, bd); sc.collection.objects.link(bo)
+        bo.parent = cam; bo.location = (0, 1.2, -_pos)
+        bo.visible_camera = False; bo.visible_glossy = False
+        if E("HLCHARS", "0") != "1": bo.light_linking.receiver_collection = _chars
+        key_vis(bo, f0, f1)
+
+# depth haze
+mist = float(E("HLMIST", "0.30"))
+if mist > 0 and want:
+    for vl in sc.view_layers: vl.use_pass_mist = True
+    w = sc.world; w.mist_settings.start = float(E("HLM0", "12")); w.mist_settings.depth = float(E("HLMD", "88")); w.mist_settings.falloff = "QUADRATIC"
+    sc.use_nodes = True; nt = sc.node_tree; N, L = nt.nodes, nt.links
+    for n in [n for n in N if n.name.startswith("rkHL")]: N.remove(n)
+    rl = next((n for n in N if n.type == "R_LAYERS" and n.layer == bpy.context.view_layer.name), None) or next(n for n in N if n.type == "R_LAYERS")
+    comp = next(n for n in N if n.type == "COMPOSITE")
+    src = comp.inputs["Image"].links[0].from_socket if comp.inputs["Image"].links else rl.outputs["Image"]
+    mul = N.new("CompositorNodeMath"); mul.name = "rkHL_mistfac"; mul.operation = "MULTIPLY"; mul.use_clamp = True
+    L.new(rl.outputs["Mist"], mul.inputs[0]); mul.inputs[1].default_value = 0.0
+    mix = N.new("CompositorNodeMixRGB"); mix.name = "rkHL_mix"; mix.blend_type = "MIX"
+    hz = [float(x) for x in E("HLHZ", ".72,.80,.90").split(",")]; mix.inputs[2].default_value = (*hz, 1)
+    L.new(mul.outputs[0], mix.inputs[0]); L.new(src, mix.inputs[1])
+    for tgt in [n for n in N if n.type in ("COMPOSITE", "VIEWER")]:
+        if tgt.inputs["Image"].links and tgt.inputs["Image"].links[0].from_socket == src or not tgt.inputs["Image"].links:
+            L.new(mix.outputs[0], tgt.inputs["Image"])
+    # per-shot factor keys (CONSTANT): mist only inside the harbour shots
+    sk = mul.inputs[1]; sk.default_value = 0.0; sk.keyframe_insert("default_value", frame=0)
+    for s in want:
+        f0, f1 = shots[s]
+        sk.default_value = mist; sk.keyframe_insert("default_value", frame=f0)
+        sk.default_value = 0.0; sk.keyframe_insert("default_value", frame=f1 + 1)
+    if nt.animation_data and nt.animation_data.action:
+        for fc in nt.animation_data.action.fcurves:
+            for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
+print("HARBOURLIFT_OK", len(want))
+if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))

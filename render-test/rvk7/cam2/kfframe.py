@@ -7,7 +7,8 @@
 import math
 from bpy_extras.object_utils import world_to_camera_view as w2c
 from mathutils import Matrix
-LO, HI, HR = .12, .88, .06   # lead centre band (Rick lead p10/p90 ~.10-.24/.76) and head half-width for edge contact
+import os
+LO, HI, HR = float(os.environ.get("KF_LO", .12)), float(os.environ.get("KF_HI", .88)), .06   # lead centre band (Rick lead p10/p90 ~.10-.24/.76) and head half-width for edge contact
 
 def proj(sc, cam, heads):
     out = []

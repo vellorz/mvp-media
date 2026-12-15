@@ -36,3 +36,4 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 - faces skinpass SK_AUTO ygfz4h d30ed9d9 (lamp/world tint per side; drop S12 TINTS when on); A/B S06/S11/S12 SK_AUTO 0/1 on PC.
 - face-state variety pass (T113 s6): cap half-lidded keys (deadpan/annoyed/neutral/smug) <=1 in 3 states per char per shot; >=1 round-eye or teeth state per reaction beat (keys mapped by faces thread 01:38Z).
 - Codex T113 ranked gaps routed: sets s1 harbour light + s3 foreground; motion s2 poses + s7 props; faces s4/s6/s8; camera s5.
+- motion 7vfm7p 7e4bd9b: posebeat.py (after posepass/actpass, before listenpass; ACTS), reactpass needs ACTS (shared read); add ACTS S10_printer:read:652-700:G_journal (page obj per pressinsert).

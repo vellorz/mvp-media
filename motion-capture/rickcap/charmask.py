@@ -16,7 +16,12 @@ outputs (OUTDIR):
   alpha_%04d.png  soft alpha 0-255 (mask grown by --grow px for the ink line, feathered by --feather px)
   ids_%04d.png    hard label per object (1..N) for debugging
   preview.mp4     clip with masks tinted + outline, contact.jpg (every 8th frame)
-  anomaly.json / anomaly.mp4 (with --plate): plate aligned to each frame by a homography fitted OUTSIDE the mask
+  gate.json / gate.mp4 (with --plate STILL.png, locked camera): exact diff vs the static plate outside the characters
+                  (after removing the clip's median colour offset); a blob > --gate-area of the frame differing by > --gate-thr
+                  for >= --gate-persist consecutive frames = FAIL, exit code 2 (reroll). Plate bigger than the clip =
+                  overscan, centre-cropped by --overscan (default 1.15).
+                  Animated set (water, flags, smoke): --locked --plate PLATE.mp4|DIR compares frame by frame, same gate.
+  anomaly.json / anomaly.mp4 (with --plate VIDEO without --locked, moving camera): plate aligned to each frame by a homography fitted OUTSIDE the mask
                   (camera moves differ between AI and Blender), then |clip - plate| outside the mask; blobs that are
                   big and persistent = AI anomalies (a buoy that starts walking, props that morph, extra people).
 """
@@ -100,6 +105,67 @@ def load_frames(path):
         F.append(f)
     return F
 
+def read_plates(path):
+    ext = os.path.splitext(path)[1].lower()
+    if os.path.isdir(path): return [cv2.imread(p) for p in sorted(glob.glob(os.path.join(path, '*.png')) + glob.glob(os.path.join(path, '*.jpg')))]
+    if ext in ('.png', '.jpg', '.jpeg', '.tif', '.tiff'): return [cv2.imread(path)]
+    return load_frames(path)
+
+def static_gate(F, A, plate_path, outdir, fps, overscan, thr, min_area, persist):
+    """locked-camera gate: per-pixel diff vs the Blender plate outside the (grown) character masks.
+    plate = one still (static set) or a video / frame folder (animated set: water, flags, smoke...; frame i of the clip
+    is compared to plate frame round(i * (Np-1)/(N-1))). One global alignment (ECC affine on frame 0, outside the
+    characters) absorbs overscan crop / sub-pixel offsets; locked camera means it holds for every frame.
+    FAIL if any blob > min_area (fraction of frame) stays different for >= persist consecutive frames."""
+    P = read_plates(plate_path); H, W = F[0].shape[:2]
+    def fit(p):
+        ph, pw = p.shape[:2]
+        if (ph, pw) != (H, W):
+            os_ = overscan if overscan else 1.0
+            ch, cw = round(ph / os_), round(pw / os_); y0, x0 = (ph - ch) // 2, (pw - cw) // 2
+            p = cv2.resize(p[y0:y0 + ch, x0:x0 + cw], (W, H), interpolation=cv2.INTER_AREA)
+        return p
+    P = [fit(p) for p in P]
+    keep0 = (cv2.dilate((A[0] > 20).astype(np.uint8), np.ones((15, 15), np.uint8)) == 0).astype(np.uint8)
+    Wm = np.eye(2, 3, dtype=np.float32)
+    try:
+        g1 = cv2.GaussianBlur(cv2.cvtColor(F[0], cv2.COLOR_BGR2GRAY), (5, 5), 0).astype(np.float32)
+        g0 = cv2.GaussianBlur(cv2.cvtColor(P[0], cv2.COLOR_BGR2GRAY), (5, 5), 0).astype(np.float32)
+        _, Wm = cv2.findTransformECC(g1, g0, Wm, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), keep0, 5)
+    except cv2.error:
+        pass
+    align = dict(scale=round(float(np.sqrt(abs(np.linalg.det(Wm[:, :2])))), 4), tx=round(float(Wm[0, 2]), 2), ty=round(float(Wm[1, 2]), 2))
+    rep = []; run = np.zeros((H, W), np.int32)
+    vw = cv2.VideoWriter(os.path.join(outdir, 'gate.mp4'), cv2.VideoWriter_fourcc(*'mp4v'), fps, (W, H))
+    fail_frames = []
+    for i, f in enumerate(F):
+        p = P[round(i * (len(P) - 1) / max(1, len(F) - 1))] if len(P) > 1 else P[0]
+        p = cv2.warpAffine(p, Wm, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+        pb = cv2.GaussianBlur(p, (7, 7), 0).astype(np.int16)
+        keep = cv2.dilate((A[i] > 20).astype(np.uint8), np.ones((15, 15), np.uint8)) == 0
+        keep[:8] = keep[-8:] = False; keep[:, :8] = keep[:, -8:] = False
+        fb = cv2.GaussianBlur(f, (7, 7), 0).astype(np.int16)
+        off = np.median((fb - pb)[keep], axis=0) if keep.any() else 0   # global colour drift of the AI clip (VAE)
+        d = np.abs(fb - pb - off).max(2).astype(np.float32); d[~keep] = 0
+        if i == 0:   # frame 0 = the start keyframe itself: its residual is render/alignment error, not an anomaly
+            base = cv2.dilate(d, np.ones((5, 5), np.uint8)); keep0b = keep.copy()
+        d = np.where(keep0b, np.maximum(0, d - base), d)
+        bad = cv2.morphologyEx((d > thr).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        run = np.where(bad > 0, run + 1, 0)
+        n, lab, st, _ = cv2.connectedComponentsWithStats((run >= persist).astype(np.uint8))
+        blobs = [dict(x=int(st[j][0]), y=int(st[j][1]), w=int(st[j][2]), h=int(st[j][3]), area=int(st[j][4])) for j in range(1, n) if st[j][4] > min_area * H * W]
+        if blobs: fail_frames.append(i)
+        rep.append(dict(frame=i, mean_diff=round(float(d[keep].mean()), 2) if keep.any() else None, colour_offset=[int(x) for x in np.atleast_1d(off)], blobs=blobs))
+        vis = f.copy(); vis[bad > 0] = (0, 0, 255)
+        for bb in blobs: cv2.rectangle(vis, (bb['x'], bb['y']), (bb['x'] + bb['w'], bb['y'] + bb['h']), (0, 255, 255), 2)
+        vw.write(vis)
+    vw.release()
+    verdict = 'FAIL' if fail_frames else 'PASS'
+    json.dump(dict(verdict=verdict, fail_frames=fail_frames, align=align, plate_frames=len(P), thr=thr, min_area=min_area, persist=persist, frames=rep),
+              open(os.path.join(outdir, 'gate.json'), 'w'), indent=1)
+    print('GATE', verdict, 'align', align, 'fail frames:', fail_frames[:20])
+    return verdict
+
 def anomaly(F, A, plate, outdir, fps):
     P = load_frames(plate) if os.path.isfile(plate) else [cv2.imread(p) for p in sorted(glob.glob(os.path.join(plate, '*.png')) + glob.glob(os.path.join(plate, '*.jpg')))]
     orb = cv2.ORB_create(3000); bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
@@ -135,6 +201,9 @@ def anomaly(F, A, plate, outdir, fps):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('clip'); ap.add_argument('out')
     for k in ('key0', 'key1', 'mask0', 'mask1', 'plate'): ap.add_argument('--' + k)
+    ap.add_argument('--locked', action='store_true', help='locked camera with an ANIMATED plate (video or frame folder): exact per-frame gate')
+    ap.add_argument('--overscan', type=float, default=1.15, help='plate still bigger than the clip: centre-crop 1/overscan')
+    ap.add_argument('--gate-thr', type=int, default=40); ap.add_argument('--gate-area', type=float, default=0.0003); ap.add_argument('--gate-persist', type=int, default=3)
     ap.add_argument('--from-ids', action='store_true', help='reuse OUTDIR/ids_*.png from an earlier run (skip SAM)')
     ap.add_argument('--feather', type=float, default=2); ap.add_argument('--grow', type=int, default=2); ap.add_argument('--shadow', action='store_true')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
@@ -172,8 +241,13 @@ def main():
         if i % 8 == 0 or i == n - 1: tiles.append(cv2.resize(v, (W // 2, H // 2)))
     vw.release(); cv2.imwrite(os.path.join(a.out, 'contact.jpg'), np.hstack(tiles))
     json.dump(dict(clip=a.clip, frames=n, seeds_first=len(s0), seeds_last=len(s1), seed_mode='mask' if a.mask0 else 'auto-heads', per_frame=meta), open(os.path.join(a.out, 'charmask.json'), 'w'), indent=1)
-    if a.plate: anomaly(F, A, a.plate, a.out, fps)
     print('done', a.out)
+    if a.plate:
+        if a.locked or os.path.splitext(a.plate)[1].lower() in ('.png', '.jpg', '.jpeg', '.tif', '.tiff'):
+            if static_gate(F, A, a.plate, a.out, fps, a.overscan, a.gate_thr, a.gate_area, a.gate_persist) == 'FAIL':
+                raise SystemExit(2)   # PC rerolls the clip
+        else:
+            anomaly(F, A, a.plate, a.out, fps)
 
 if __name__ == '__main__':
     main()

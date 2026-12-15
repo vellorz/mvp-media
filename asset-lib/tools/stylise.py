@@ -55,6 +55,10 @@ def _alb(path,p):
     if p.get('Lgain',1)!=1:
         Y=srgb2lin(np.clip(L/100,0,1)); L=lin2srgb(Y*p['Lgain'])*100   # approx: treat L/100 as display value
     a=a*p.get('Cgain',1); b=b*p.get('Cgain',1)
+    if 'recolor' in p:   # Rick-style recolour of a neutral upholstery/fabric area: pixels with L>Lmin and C<Cmax get target a/b (and mean L)
+        rc=p['recolor']; C0=np.sqrt(a*a+b*b); m=((L>rc.get('Lmin',45))&(C0<rc.get('Cmax',14))).astype(np.float32)
+        m=cv2.GaussianBlur(m,(0,0),max(1.,s/400)); lm=float(L[m>.5].mean()) if (m>.5).any() else 50.
+        Lr=rc['L']+(L-lm)*.4; L=L*(1-m)+Lr*m; a=a*(1-m)+rc['a']*m; b=b*(1-m)+rc['b']*m   # L variation compressed (Rick upholstery is flat)
     if 'hue' in p:   # rotate a*/b* by degrees
         t=np.radians(p['hue']); a,b=a*np.cos(t)-b*np.sin(t),a*np.sin(t)+b*np.cos(t)
     o=cv2.cvtColor(cv2.merge([np.clip(L,0,100).astype(np.float32),a.astype(np.float32),b.astype(np.float32)]),cv2.COLOR_LAB2BGR); o=(np.clip(o,0,1)*255+.5).astype(np.uint8)
@@ -71,6 +75,10 @@ def arm(path,out,p,mp=None):
 def normal(path,out,p):
     im=cv2.imread(path).astype(np.float32); flat=np.array([255,128,128],np.float32)  # BGR
     k=p.get('nor',.6); cv2.imwrite(out,(flat+(im-flat)*k).clip(0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,95])
+RECOLOR={   # Rick fabric/leather seat colours (patch notes #21/#23: teal-green, tan, red-brown; rugs crimson); LAB L,a,b
+ 'recolor_teal':{'Armchair_01':dict(L=50,a=-24,b=-4,Lmin=48,Cmax=14)},
+ 'recolor_tan':{'Armchair_01':dict(L=58,a=10,b=30,Lmin=48,Cmax=14)},
+ 'recolor_crimson':{'Armchair_01':dict(L=40,a=48,b=22,Lmin=48,Cmax=14)}}
 TONES={'dark':(40.,.72),'light':(69.,1.3)}   # Rick wood/paint IQR ends (raw wood lit L 38-69, C 23-44): (target L, chroma mult)
 def tone(params,name):
     """Tone variant: shift every non-glass material from its class median toward Rick's IQR end."""
@@ -81,6 +89,11 @@ def tone(params,name):
             if v.get('cls')=='glass': continue
             v['Lgain']=min(v.get('Lgain',1),1.0); v['Cgain']=min(max(v.get('Cgain',1),1.15),1.6)
             if v.get('cls') not in ('raw wood','tree trunk','foliage'): v.pop('hue',None)
+        return p
+    if name.startswith('recolor'):   # recolor_<asset-specific key>: RECOLOR[name] = {material: {L,a,b,Lmin,Cmax}} on top of deep
+        p=tone(p,'deep')
+        for m,rc in RECOLOR.get(name,{}).items():
+            if m in p.get('materials',{}): p['materials'][m]['recolor']=rc
         return p
     tl,cm=TONES[name]; Y=lambda L:((L+16)/116)**3
     for m,v in p.get('materials',{}).items():

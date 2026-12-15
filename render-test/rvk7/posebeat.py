@@ -2,6 +2,8 @@
 # stood upright with neutral bodies (v8 t02-t16). Every STANDING, non-walking character gets a held torso roll per beat (beats = narration
 # sentence/clause ends, or every BEAT 60 f), alternating side, 3-6 deg (T113 'neutral conversational'), 7-13 deg on ACTS point/push/pull
 # spans ('pointing/explaining'). The lean eases to the new roll in EASE 5 f at each beat change, then holds (Rick holds, T104 hold 27 f).
+# Legs (Dec 15, faces thread legs16 ygfz4h e6a51077): each beat also picks a stance card: neutral beats cycle normal/W1/K1, point beats
+# W2/K2 (T113 foot spacing .30-.75 D, knee bend .02-.30 D); swap 2 f into the roll ease, twins <blegs>~<v> with keyed hide_render. LEGS=0 off.
 # Gate rule (T113): no 3 beats in a row with roll < 3 deg -> this pass guarantees it. Runs BEFORE gestphrase/reactpass (their accents
 # add on top of these keys) and after posepass/actpass. Seated (sit cards) and walkers are skipped (seatlegs / walkcad own them).
 #   blender -b X.blend -P posebeat.py -- OUT.blend    env POSEBEAT=0 off, LO (3), HI (6), PLO (7), PHI (13), BEAT (60), EASE (5), SHOTS, ACTS, WORDS
@@ -10,6 +12,45 @@ OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context
 E = os.environ.get; HERE = os.path.dirname(os.path.abspath(__file__))
 LO, HI, PLO, PHI = (float(E(k, d)) for k, d in (('LO', 3), ('HI', 6), ('PLO', 7), ('PHI', 13)))
 BEAT = int(E('BEAT', 60)); EASE = int(E('EASE', 5)); ONLY = set(filter(None, E('SHOTS', '').split(',')))
+LEGS = E('LEGS', '1') != '0'
+LEGDIRS = [d for d in (E('LEGDIR'), E('BODYDIR'), '/home/user/r31/render-test/rvk3/bodycards16b', '/tmp/legv') if d and os.path.isdir(d)]
+def hfc(o):
+    ad = o.animation_data; return ad.action.fcurves.find('hide_render') if ad and ad.action else None
+def tex(o):
+    m = o.material_slots[0].material if o.material_slots else None
+    return m, (next((n for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None) if m and m.node_tree else None)
+IMG = {}
+def legswap(ch, spans):   # faces thread legs16 (ygfz4h e6a51077): <kind>_blegsW1/W2 (feet .45/.70 HW) K1/K2 (knees .06/.18 HW) on the beat
+    lg = O.get(ch + '_body_blegs')
+    if not lg or not LEGDIRS: return 0
+    m, nd = tex(lg)
+    if not nd: return 0
+    kind = re.sub(r'_blegs.*$', '', os.path.splitext(os.path.basename(nd.image.filepath or nd.image.name))[0])
+    n = 0
+    for v, (f0, f1) in spans:
+        fp = next((os.path.join(d, kind + '_blegs' + v + '.png') for d in LEGDIRS if os.path.exists(os.path.join(d, kind + '_blegs' + v + '.png'))), None)
+        if not fp: continue
+        if fp not in IMG: IMG[fp] = bpy.data.images.load(fp, check_existing=True); IMG[fp].pack()
+        for o in [lg] + [x for x in (O.get(lg.name + '_SHW'),) if x]:
+            fc0 = hfc(o); vals = {f: (fc0.evaluate(f) if fc0 else float(o.hide_render)) for f in range(f0 - 1, f1 + 2)}
+            if all(vals[f] > .5 for f in range(f0, f1 + 1)): continue
+            t = o.copy(); t.name = o.name + '~' + v
+            if t.animation_data and t.animation_data.action:   # keep any transform keys (feetlock/pairstage), own hide curve
+                ac = t.animation_data.action.copy(); t.animation_data.action = ac
+                for c in [c for c in ac.fcurves if c.data_path == 'hide_render']: ac.fcurves.remove(c)
+            for col in o.users_collection: col.objects.link(t)
+            mm, _ = tex(o); mc = mm.copy(); mc.name = mm.name + '~' + v; t.material_slots[0].link = o.material_slots[0].link; t.material_slots[0].material = mc; tex(t)[1].image = IMG[fp]
+            t.hide_render = True; t.keyframe_insert('hide_render', frame=f0 - 1)
+            if not fc0: o.hide_render = False; o.keyframe_insert('hide_render', frame=f0 - 1)
+            for f in range(f0, f1 + 1):
+                t.hide_render = vals[f] > .5; t.keyframe_insert('hide_render', frame=f)
+                o.hide_render = True; o.keyframe_insert('hide_render', frame=f)
+            t.hide_render = True; t.keyframe_insert('hide_render', frame=f1 + 1)
+            o.hide_render = vals[f1 + 1] > .5; o.keyframe_insert('hide_render', frame=f1 + 1)
+            for ff in (hfc(o), hfc(t)):
+                for k in ff.keyframe_points: k.interpolation = 'CONSTANT'
+        n += 1
+    return n
 WORDS = E('WORDS', os.path.join(HERE, 'sound', 'vo_v2_narrator690.words.json')); FPS = 30.0
 def shown(o, a, b):
     ad = o.animation_data; fc = ad.action.fcurves.find('hide_render') if ad and ad.action else None
@@ -44,7 +85,7 @@ if E('POSEBEAT', '1') != '0':
             ad = ln.animation_data or ln.animation_data_create()
             if not ad.action: ad.action = bpy.data.actions.new(ln.name + 'Action')
             fc = ad.action.fcurves.find('rotation_euler', index=1) or ad.action.fcurves.new('rotation_euler', index=1)
-            h = zlib.crc32(ch.encode()); sgn = 1 if h & 1 else -1; prev = 0.0; desc = []; seg = []
+            h = zlib.crc32(ch.encode()); sgn = 1 if h & 1 else -1; prev = 0.0; desc = []; seg = []; legs = []
             for i, (f0, f1) in enumerate(beats):
                 if any(f in walk for f in range(f0, f1 + 1)): seg.append((f0, f1, prev, 0.0)); prev = 0.0; continue
                 u = ((h >> (3 * i)) % 997) / 996.0
@@ -52,6 +93,8 @@ if E('POSEBEAT', '1') != '0':
                 deg = (PLO + (PHI - PLO) * u) if big else (LO + (HI - LO) * u)
                 th = math.radians(deg) * sgn; sgn = -sgn
                 seg.append((f0, f1, prev, th)); prev = th; desc.append('%d:%+.0f' % (f0, math.degrees(th)))
+                lv = (('W2', 'K2')[(h >> i) & 1]) if big else ('', 'W1', 'K1')[(h + i) % 3]   # Rick #34/#35: stance changes with the beat
+                if lv: legs.append((lv + '', (f0 + 2, f1 + 2 if i + 1 < len(beats) else f1)))
             seg.append((b + 1, b + 1 + EASE, prev, 0.0))   # back to the pose the next shot expects
             def off(x):
                 for f0, f1, p0, p1 in seg:
@@ -67,6 +110,7 @@ if E('POSEBEAT', '1') != '0':
             for x in marks:
                 kp = fc.keyframe_points.insert(x, base[x] + off(x), options={'REPLACE'}); kp.interpolation = 'BEZIER'
             fc.update()
-            if desc: n += 1; print('POSEBEAT', ch, ' '.join(desc))
+            nl = legswap(ch, legs) if LEGS else 0
+            if desc: n += 1; print('POSEBEAT', ch, ' '.join(desc), '| legs', ' '.join('%s@%d' % (v, sp[0]) for v, sp in legs), '(%d swapped)' % nl)
     print('POSEBEAT characters', n)
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('POSEBEAT_OK', OUT)

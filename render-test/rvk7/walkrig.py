@@ -1,0 +1,245 @@
+# walkrig (motion thread, Dec 15; owner v8 review: "the walk is horrible", copy Rick exactly). Replaces the drawn walk-leg CARDS during
+# walks with Rick's construction, measured frame by frame (handoff/2026-12-15_walk/trace_*.md + census.md, Reykjavik
+# handoff/2026-12-15_swarm/WALK_SPEC.md; 8 measurers agree):
+#   * on ONES (every frame a new leg pose); step P = 10 f normal (12 unhurried, 8 brisk), cycle 2P; root travels at CONSTANT speed
+#   * legs = thin ink noodle lines ~1.1-1.2 HW long (radius LEGR = .03 HW), no knee corner: a quadratic curve through an IK knee that
+#     bends FORWARD; stance leg near straight, swing leg folds 60-100 deg and kicks the foot up behind (#07 f647-657 key table)
+#   * feet = short bars ~.25 HW pointing along the walk, toe hangs down in the swing, heel lands first; planted foot LOCKED to the ground
+#   * swing foot lands .45 L ahead of the hip; far leg drawn grey (~45 % ink, #12/#24)
+#   * head/body bob: fast drop over 3 f after contact, slow rise for the rest of the step, BOB HW p-p by gait (Rick .06-.41, median ~.2)
+#   * body and face turned 3/4 toward the travel (face @L2/@R2 twins; turnpass then shows btop_qL/qR) - FACE=0 off
+# Walk windows = frames where the character's walk cards (blegswk*) are shown (walkcad). Cards and their _SHW twins are hidden there.
+# Run AFTER walkcad (and feetlock), INSTEAD of walkbob (WALKBOB=0 in the chain), before turnpass/eyeline.
+#   blender -b X.blend -P walkrig.py -- OUT.blend   env WALKRIG=0 off, SHOTS, CHARS, P (by gait st:12,nm:10,br:8), BOB (st:.12,nm:.18,br:.22),
+#   LIFT (st:.45,nm:.7,br:1.0 x Rick's brisk foot-lift table), LEGL (1.15 HW), LEGR (.03 HW), FOOTL (.25 HW), FARGREY (.45), FACE (1)
+import bpy, sys, os, re, json, math, zlib
+from mathutils import Vector
+OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene; E = os.environ.get
+ONLY = set(filter(None, E('SHOTS', '').split(','))); CHS = set(filter(None, E('CHARS', '').split(',')))
+def kv(s): return {k: float(v) for k, v in (x.split(':') for x in s.split(','))}
+PER = kv(E('P', 'st:12,nm:10,br:8')); BOBA = kv(E('BOB', 'st:.12,nm:.18,br:.22')); LIFT = kv(E('LIFT', 'st:.45,nm:.7,br:1.0'))
+LEGL = float(E('LEGL', 1.15)); LEGR = float(E('LEGR', .04)); FOOTL = float(E('FOOTL', .25)); FARGREY = float(E('FARGREY', .12))
+# Rick #07 f647-657 (WALK_SPEC sec.2): swing foot relative to the hip along the walk (L) and its height (L), u = 0..1 over the swing
+XT = [-.60, -.60, -.55, -.45, -.30, .00, .20, .40, .50, .45, .45]
+HT = [.15, .30, .47, .60, .60, .49, .35, .25, .17, .02, .00]
+def tab(T, u):
+    u = max(0.0, min(1.0, u)) * (len(T) - 1); i = min(int(u), len(T) - 2); return T[i] + (T[i + 1] - T[i]) * (u - i)
+def hfc(o):
+    ad = o.animation_data; return ad.action.fcurves.find('hide_render') if ad and ad.action else None
+def hid(o, f):
+    c = hfc(o); return (c.evaluate(f) > .5) if c else o.hide_render
+def tex(o):
+    m = o.material_slots[0].material if o.material_slots else None
+    return m, (next((n for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None) if m and m.node_tree else None)
+def keyhide(o, frames, val):
+    c = hfc(o); old = {f: hid(o, f) for f in range(min(frames) - 1, max(frames) + 2)}
+    for f in sorted(frames):
+        o.hide_render = val; o.keyframe_insert('hide_render', frame=f)
+    for f in (min(frames) - 1, max(frames) + 1):
+        if f not in frames: o.hide_render = old[f]; o.keyframe_insert('hide_render', frame=f)
+    for k in hfc(o).keyframe_points: k.interpolation = 'CONSTANT'
+def inkmat(name, grey):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    em = nt.nodes.new('ShaderNodeEmission'); c = .004 + grey * .55
+    em.inputs['Color'].default_value = (c, c, c * 1.03 + .005, 1); out = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(em.outputs[0], out.inputs[0]); return m
+def hem_z_local(card):
+    """lowest opaque row of the torso card (= hem), as a local z on the card plane"""
+    m, nd = tex(card)
+    if not nd: return None
+    im = nd.image; w, h = im.size
+    if not w: return None
+    import numpy as np
+    a = np.array(im.pixels[:]).reshape(h, w, 4)[:, :, 3] > .3     # row 0 = bottom
+    rows = np.where(a.any(1))[0]
+    if not len(rows): return None
+    bb = card.bound_box; z0 = min(v[2] for v in bb); z1 = max(v[2] for v in bb)
+    return z0 + (z1 - z0) * (rows.min() / h)
+def make_leg(name, mat, coll, R):
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = R; cu.bevel_resolution = 4; cu.use_fill_caps = True
+    sp = cu.splines.new('NURBS'); sp.points.add(2); sp.order_u = 3; sp.use_endpoint_u = True; cu.resolution_u = 10
+    ob = bpy.data.objects.new(name, cu); ob.data.materials.append(mat); coll.objects.link(ob)
+    fcu = bpy.data.curves.new(name + 'F', 'CURVE'); fcu.dimensions = '3D'; fcu.bevel_depth = R * 1.15; fcu.bevel_resolution = 4; fcu.use_fill_caps = True
+    fsp = fcu.splines.new('POLY'); fsp.points.add(1)
+    fo = bpy.data.objects.new(name + 'F', fcu); fo.data.materials.append(mat); coll.objects.link(fo)
+    for o in (ob, fo):
+        o.cycles.use_motion_blur = False   # Reykjavik TUBENOMB lesson
+    return ob, fo
+def key_pts(ob, fo, f, hip, kc, ank, toe):
+    for i, v in enumerate((hip, kc, ank)):
+        p = ob.data.splines[0].points[i]; p.co = (v.x, v.y, v.z, 1); p.keyframe_insert('co', frame=f)
+    for i, v in enumerate((ank, toe)):
+        p = fo.data.splines[0].points[i]; p.co = (v.x, v.y, v.z, 1); p.keyframe_insert('co', frame=f)
+def face_turn(ch, frames, ang):
+    """face drawings -> approved face2 angle card twins (<drawing>~wk@<ang>) over the walk, as reactpass/pairturn"""
+    n = 0
+    for o in [o for o in O if re.match(re.escape(ch) + r'_d_[^~]+$', o.name) and o.type == 'MESH' and not o.name.endswith('_SHW') and hfc(o)]:
+        vals = {f: hfc(o).evaluate(f) for f in range(min(frames) - 1, max(frames) + 2)}
+        if all(vals[f] > .5 for f in frames) or '@' in o.name: continue
+        m, nd = tex(o)
+        if not nd: continue
+        pth = bpy.path.abspath(nd.image.filepath) if nd.image.filepath else ''
+        stem = os.path.splitext(os.path.basename(pth or nd.image.name))[0].split('@')[0]
+        if '@' in (nd.image.name or ''): continue
+        D = next((d for d in (E('FACEDIR'), os.path.dirname(pth), '/home/user/r31/render-test/rvk3/face2cards') if d and os.path.isdir(d)), '')
+        fp = os.path.join(D, stem + '@' + ang + '.png')
+        if not os.path.exists(fp): continue
+        im = bpy.data.images.load(fp, check_existing=True); im.pack()
+        t = o.copy(); t.animation_data_clear(); t.name = o.name + '~wk@' + ang
+        for col in o.users_collection: col.objects.link(t)
+        mc = m.copy(); mc.name = m.name + '~wk@' + ang; t.material_slots[0].link = o.material_slots[0].link; t.material_slots[0].material = mc; tex(t)[1].image = im
+        f0, f1 = min(frames), max(frames)
+        t.hide_render = True; t.keyframe_insert('hide_render', frame=f0 - 1)
+        for f in range(f0, f1 + 1):
+            t.hide_render = vals[f] > .5; t.keyframe_insert('hide_render', frame=f)
+            o.hide_render = True; o.keyframe_insert('hide_render', frame=f)
+        t.hide_render = True; t.keyframe_insert('hide_render', frame=f1 + 1)
+        o.hide_render = vals[f1 + 1] > .5; o.keyframe_insert('hide_render', frame=f1 + 1)
+        for ff in (hfc(o), hfc(t)):
+            for k in ff.keyframe_points: k.interpolation = 'CONSTANT'
+        n += 1
+    return n
+
+if E('WALKRIG', '1') != '0':
+    SH = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else dict(sc['shots'])
+    for S, (a, b) in sorted(SH.items()):
+        if ONLY and S not in ONLY: continue
+        cam = O.get('cam_' + S)
+        if not cam: continue
+        for ch in [o.name for o in O if re.match(S + r'_[^_]+$', o.name) and O.get(o.name + '_hp')]:
+            if CHS and ch not in CHS: continue
+            wk = [o for o in O if o.name.startswith(ch + '_') and 'blegswk' in o.name and not o.name.endswith('_SHW')]
+            if not wk: continue
+            on = sorted(f for f in range(a, b + 1) if any(not hid(o, f) for o in wk))
+            if len(on) < 8: continue
+            spans = []; s0 = on[0]; pv = on[0]
+            for f in on[1:] + [None]:
+                if f is None or f - pv > 3:
+                    if pv - s0 >= 7: spans.append((s0, pv))
+                    if f is not None: s0 = f
+                if f is not None: pv = f
+            gm = re.search(r'blegswk[LR](st|nm|br)', wk[0].name); gait = gm.group(1) if gm else 'nm'
+            root = O[ch]; bl = O.get(ch + '_body_blegs'); bt = O.get(ch + '_btop')
+            d = next((x for x in O if x.name.startswith(ch + '_d_') and x.type == 'MESH'), None)
+            HW = d.dimensions.x * 754 / 1024 if d else .3
+            hz = hem_z_local(bt) if bt else None
+            if not bl or hz is None: print('WALKRIG', ch, 'no blegs/btop hem: skip'); continue
+            coll = bl.users_collection[0]
+            for (w0, w1) in spans:
+                L = LEGL * HW; frames = list(range(w0, w1 + 1))
+                # 1) constant-speed travel along the original path (v8 postman surged 55-70 px/f then drifted back), 4 f ease at the ends
+                rc = [root.animation_data.action.fcurves.find('location', index=i) for i in range(3)]
+                path = [Vector([c.evaluate(f) for c in rc]) for f in frames]
+                cum = [0.0]
+                for i in range(1, len(path)): cum.append(cum[-1] + (path[i] - path[i - 1]).length)
+                D = cum[-1]; n_ = len(frames) - 1; EZ = min(4, n_ // 3)
+                def prog(i):
+                    # trapezoid speed profile: ease in/out over EZ frames
+                    T = n_ - EZ; t = float(i)
+                    if EZ == 0: return t / max(1, n_)
+                    if t < EZ: s = .5 * t * t / EZ
+                    elif t > T: s = (EZ / 2 + (T - EZ)) + (t - T) - .5 * (t - T) ** 2 / EZ
+                    else: s = EZ / 2 + (t - EZ)
+                    return s / (EZ / 2 + (T - EZ) + EZ / 2)
+                def at(s):
+                    s *= D; j = next((k for k in range(1, len(cum)) if cum[k] >= s), len(cum) - 1)
+                    seg = cum[j] - cum[j - 1]; u = 0 if seg < 1e-9 else (s - cum[j - 1]) / seg
+                    return path[j - 1].lerp(path[j], u)
+                newp = [at(prog(i)) for i in range(len(frames))]
+                tdir = (path[-1] - path[0]); tdir.z = 0
+                if tdir.length < .05: print('WALKRIG', ch, 'span', w0, w1, 'no travel: skip'); continue
+                tdir.normalize()
+                v_ = D / max(1, n_)   # Rick steps ~1.15 HW whatever the speed: cadence follows speed (slow 16 f ... run 4 f)
+                P = int(max(4, min(PER[gait] + 4, 16, round(float(E('STRIDE', 1.15)) * HW / max(v_, 1e-6)))))
+                # 2) bob: lowest 1 f after each contact, drop over 3 f, slow rise (sawtooth)
+                A = BOBA[gait] * HW
+                def bob(i):   # contact at ph 0 (still high), lowest at ph 2, slow rise to the peak 1 f before the next contact
+                    ph = i % P
+                    if ph <= 2: return A * .5 - A * (ph / 2.0)
+                    return min(A * .5, -A * .5 + A * ((ph - 2) / float(P - 3)))
+                for i, f in enumerate(frames):
+                    v = newp[i] + Vector((0, 0, bob(i)))
+                    for k in range(3):
+                        kp = rc[k].keyframe_points.insert(f, v[k], options={'REPLACE'}); kp.interpolation = 'LINEAR'
+                for c in rc: c.update()
+                # 3) feet: contacts every P f alternating legs; planted foot locked; swing along Rick's table
+                sc.frame_set(w0)
+                camR = (cam.matrix_world.to_3x3() @ Vector((1, 0, 0))); camR.z = 0; camR.normalize()
+                side = 'R' if camR.dot(tdir) > 0 else 'L'
+                lat = Vector((0, 0, 1)).cross(tdir).normalize() if False else Vector((0, 0, 1)).cross(tdir).normalized()
+                camF = (cam.matrix_world.to_3x3() @ Vector((0, 0, -1)))
+                near_sign = 1 if lat.dot(camF) < 0 else -1      # +lat leg is nearer the lens when lat points back toward the camera
+                hips = {}; grd = {}
+                for f in frames:
+                    sc.frame_set(f); mw = bl.matrix_world
+                    hc = mw @ Vector((0, 0, hz))                    # hem centre on the card plane (world)
+                    hips[f] = hc; g = hc.copy(); g.z = (mw @ Vector((0, 0, min(v[2] for v in bl.bound_box)))).z; grd[f] = g
+                floorz = sum(g.z for g in grd.values()) / len(grd)
+                hemh = sum((hips[f].z - floorz) for f in frames) / len(frames)
+                L = max(L, hemh * float(E('SLACK', 1.02)))   # our hem sits ~1.4 HW up (Rick legs 1.0-1.2 HW): legs never longer than reach, soft knee at contact
+                HIPX = .12 * HW
+                mats = {+1: inkmat('walkleg_ink', 0.0), -1: inkmat('walkleg_far', FARGREY)}
+                legs = {}
+                for lg in (+1, -1):
+                    nearf = (lg == near_sign)
+                    ob, fo = make_leg(f'{ch}_wleg{lg:+d}', mats[+1] if nearf else mats[-1], coll, LEGR * HW * (1.0 if nearf else .9))
+                    keyhide(ob, frames, False); keyhide(fo, frames, False)
+                    ob.hide_render = True; ob.keyframe_insert('hide_render', frame=a); fo.hide_render = True; fo.keyframe_insert('hide_render', frame=a)
+                    for f in (w0 - 1, w1 + 1):
+                        ob.hide_render = True; ob.keyframe_insert('hide_render', frame=f); fo.hide_render = True; fo.keyframe_insert('hide_render', frame=f)
+                    for o in (ob, fo):
+                        for k in hfc(o).keyframe_points: k.interpolation = 'CONSTANT'
+                    legs[lg] = (ob, fo)
+                def hipg(f, lg):
+                    h = hips[f] + lat * (lg * HIPX); g = h.copy(); g.z = floorz; return h, g
+                lift = LIFT[gait] * min(1.0, max(.35, (v_ / HW) / .12)) * float(E('LIFTK', .6))   # Rick: brisk .12 HW/f kicks .6 L (#07), normal .10 HW/f ~.15-.35 L (#24, #12)
+                for lg, ph0 in ((+1, 0), (-1, P)):
+                    # contacts of this leg: w0 + ph0 + 2kP (and one before the span so the first frames have a planted foot)
+                    cons = [w0 + ph0 + 2 * k * P for k in range(-1, (len(frames) // (2 * P)) + 3)]
+                    land = {}
+                    for c in cons:
+                        cf = max(w0, min(w1, c)); h, g = hipg(cf, lg); land[c] = g + tdir * (.45 * L) + tdir * ((c - cf) * (D / max(1, n_)))
+                    ob, fo = legs[lg]
+                    for f in frames:
+                        h, g = hipg(f, lg)
+                        c = max(x for x in cons if x <= f)            # last contact of this leg
+                        if f - c < P:                                  # stance: planted
+                            ank = land[c].copy(); ank.z = floorz + LEGR * HW; sw = None
+                        else:                                          # swing from lift-off (c+P) to next contact (c+2P)
+                            u = (f - (c + P)) / float(P); nxt = c + 2 * P
+                            lo = land[c]; ln = land[nxt]
+                            gl = g + tdir * (XT[0] * L); gn = g + tdir * (XT[-1] * L)
+                            base = g + tdir * (tab(XT, u) * L)
+                            corr = (lo - (gl)) * (1 - u) + (ln - gn) * u; corr.z = 0
+                            ank = base + corr; ank.z = floorz + LEGR * HW + tab(HT, u) * L * lift; sw = u
+                        # IK knee in the plane of (hip->ankle, walk direction): bends FORWARD
+                        v = ank - h; dd = v.length; l2 = L / 2
+                        mid = h + v * .5
+                        if dd < 2 * l2 - 1e-4:
+                            fwd = tdir - v.normalized() * tdir.dot(v.normalized())
+                            fwd = fwd.normalized() if fwd.length > 1e-5 else tdir
+                            knee = mid + fwd * math.sqrt(max(0.0, l2 * l2 - (dd / 2) ** 2))
+                        else:
+                            knee = mid + tdir * (.04 * L)              # stretched: soft bow, never a stick
+                        kc = knee * 2 - (h + ank) * .5                # quadratic NURBS passes THROUGH the knee at its middle
+                        # foot bar: heel at the ankle, toe along the walk; toe hangs down in the swing, up just before landing
+                        if sw is None: tilt = 0.0
+                        else: tilt = math.radians(70) * math.sin(math.pi * min(1, sw / .7)) - (math.radians(15) if sw > .85 else 0)   # kicked foot hangs toe-down
+                        toe = ank + tdir * (FOOTL * HW * math.cos(tilt)) - Vector((0, 0, FOOTL * HW * math.sin(tilt)))
+                        key_pts(ob, fo, f, h, kc, ank, toe)
+                    for o in (ob, fo):
+                        ad = o.data.animation_data
+                        if ad and ad.action:
+                            for c_ in ad.action.fcurves:
+                                for k in c_.keyframe_points: k.interpolation = 'LINEAR'
+                # 4) hide the leg cards (and shadow twins) over the walk
+                for o in [bl] + wk + [O.get(x.name + '_SHW') for x in [bl] + wk]:
+                    if o: keyhide(o, frames, True)
+                # shadows: the tubes cast their own (visible_shadow default on)
+                nf = face_turn(ch, frames, side + '2') if E('FACE', '1') != '0' else 0
+                print('WALKRIG %s %s f%d-%d gait %s P %d speed %.3f HW/f step %.2f HW bob %.2f HW, face %s%s (%d drawings), near leg %+d'
+                      % (S, ch, w0, w1, gait, P, D / max(1, n_) / HW, D / max(1, n_) * P / HW, BOBA[gait], side, '2', nf, near_sign))
+sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('WALKRIG_OK', OUT)

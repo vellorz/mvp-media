@@ -67,11 +67,11 @@ def seeds_from_mask(path, shape):
         comps = [(lab == i) for i in range(1, n) if (lab == i).sum() > 50]
     return [dict(mask=c) for c in comps]
 
-def run_sam(frames_dir, n, seeds, frame_idx, reverse):
+def run_sam(frames_dir, n, seeds, frame_idx, reverse, device='cpu', ckpt='/home/user/models/sam2.1_hiera_small.pt'):
     from sam2.build_sam import build_sam2_video_predictor
-    pred = build_sam2_video_predictor('configs/sam2.1/sam2.1_hiera_s.yaml', '/home/user/models/sam2.1_hiera_small.pt', device='cpu')
+    pred = build_sam2_video_predictor('configs/sam2.1/sam2.1_hiera_s.yaml', ckpt, device=device)
     res = {}
-    with torch.inference_mode():
+    with torch.inference_mode(), torch.autocast(device, dtype=torch.bfloat16, enabled=(device == 'cuda')):
         st = pred.init_state(video_path=frames_dir, offload_video_to_cpu=True)
         for k, s in enumerate(seeds, 1):
             if 'mask' in s: pred.add_new_mask(st, frame_idx=frame_idx, obj_id=k, mask=s['mask'])
@@ -201,6 +201,7 @@ def anomaly(F, A, plate, outdir, fps):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('clip'); ap.add_argument('out')
     for k in ('key0', 'key1', 'mask0', 'mask1', 'plate'): ap.add_argument('--' + k)
+    ap.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu'); ap.add_argument('--ckpt', default=os.environ.get('SAM2_CKPT', '/home/user/models/sam2.1_hiera_small.pt'))
     ap.add_argument('--locked', action='store_true', help='locked camera with an ANIMATED plate (video or frame folder): exact per-frame gate')
     ap.add_argument('--overscan', type=float, default=1.15, help='plate still bigger than the clip: centre-crop 1/overscan')
     ap.add_argument('--gate-thr', type=int, default=40); ap.add_argument('--gate-area', type=float, default=0.0003); ap.add_argument('--gate-persist', type=int, default=3)
@@ -218,8 +219,8 @@ def main():
     if a.from_ids:
         R0 = {i: {k: (cv2.imread(os.path.join(a.out, 'ids_%04d.png' % i), 0) == k) for k in range(1, 16)} for i in range(n)}; R1 = {}
     else:
-        R0 = run_sam(td, n, s0, 0, False) if s0 else {}
-        R1 = run_sam(td, n, s1, n - 1, True) if s1 else {}
+        R0 = run_sam(td, n, s0, 0, False, a.device, a.ckpt) if s0 else {}
+        R1 = run_sam(td, n, s1, n - 1, True, a.device, a.ckpt) if s1 else {}
     A = []; meta = []
     for i in range(n):
         ids = np.zeros(shp, np.uint8); m = np.zeros(shp, bool); k = 0

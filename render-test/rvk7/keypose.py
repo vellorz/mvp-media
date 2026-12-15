@@ -48,6 +48,11 @@ def swaps(ch, a, b):   # frames where any face/body drawing of the character swi
 def sample(S, a, b, chs, cam):
     """per frame per character: root-space points of hands/mids/head + lean roll + walk stride + pose features"""
     R = cam.matrix_world.to_3x3(); cr = R @ Vector((1, 0, 0)); cu = R @ Vector((0, 1, 0))
+    vl = bpy.context.view_layer   # same per-shot setup as stills7 / sets keyframes.py: other shots' characters + shadow twins out (occlusion rays)
+    for lc in vl.layer_collection.children:
+        if lc.name.startswith(('CHR_', 'SHC_')): lc.exclude = lc.name not in ('CHR_' + S, 'SHC_' + S)
+        if lc.name == 'CHR_' + S:
+            for c_ in lc.children: c_.exclude = False
     D = {}
     for f in range(a, b + 1):
         sc.frame_set(f); row = {}

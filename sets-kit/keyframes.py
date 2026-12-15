@@ -124,6 +124,14 @@ for o in bpy.data.objects:
         if v is not None: getattr(o, dp)[i] = v
     print("KF pin", o.name, tuple(round(x, 2) for x in o.scale), flush=True)
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.transparent_max_bounces = 16
+# S244 KFFIX=1 (camera thread kfframe, AY.24): when the lead head is cut at a frame edge in a keyframe, swing the camera so the lead
+# sits in Rick's .35/.65 slot for that still only (keys restored after). KFCLIPS=kf_clips.json (motion facelock) replaces the
+# auto clip pairing in kf.json.
+FIX = E("KFFIX", "1") == "1"
+if FIX:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kfframe import fix as _fix, restore as _restore, commit as _commit
+def _heads(S):
+    return [(o.name, bpy.data.objects[o.name + "_hp"]) for o in bpy.data.objects if re.match(S + r"_[^_]+$", o.name) and (o.name + "_hp") in bpy.data.objects and not o.hide_render]
 man = []; clips = []; n = 0
 for shot, (f0, f1) in sorted(shots.items()):
     if want and shot not in want: continue
@@ -137,8 +145,13 @@ for shot, (f0, f1) in sorted(shots.items()):
         for tag, f in vars_:
             sc.frame_set(f); fn = "%s_%04d%s.png" % (shot, k["frame"], ("_" + tag) if tag else "")
             path = os.path.join(OUT, fn)
+            d = None
+            if FIX:
+                d = _fix(sc, cam, _heads(shot), f)
+                if d: _commit(cam, d); sc.frame_set(f); print("KFFIX", shot, f, {q: v for q, v in d.items() if q in ("lead", "x0", "x1", "yaw_deg")}, flush=True)
             if not (E("KFSKIP", "1") == "1" and os.path.exists(path)):
                 sc.render.filepath = path; bpy.ops.render.render(write_still=True)
+            if FIX and d: _restore(cam, d)
             names[tag or "end"] = fn; names.setdefault("start", fn) if not tag else None
             man.append(dict(shot=shot, frame=k["frame"], render_frame=f, variant=tag or "both", t=round((k["frame"] - ks[0]["frame"]) / FPS, 3),
                             file=fn, camera=cam.name, lens=round(cam.data.lens, 1), chars=chars_on(shot, cam)))
@@ -146,5 +159,10 @@ for shot, (f0, f1) in sorted(shots.items()):
         names.setdefault("start", names.get("end")); names.setdefault("end", names.get("start")); imgs.append(names)
     for i in range(len(ks) - 1):
         clips.append(dict(shot=shot, start=imgs[i]["start"], end=imgs[i + 1]["end"], clip_s=round((ks[i + 1]["frame"] - ks[i]["frame"]) / FPS, 3)))
+if E("KFCLIPS"):
+    _cj = json.load(open(E("KFCLIPS"))); clips = []
+    for _s, _cl in _cj.items():
+        if want and _s not in want: continue
+        for c in _cl: clips.append(dict(c, shot=_s, start_file="%s_%04d.png" % (_s, c["start"]), end_file="%s_%04d.png" % (_s, c["end"])))
 json.dump(dict(size=[W, H], fps=FPS, step_s=STEP, source={k: ("list" if k in LIST else "grid") for k in shots if not want or k in want}, keyframes=man, clips=clips), open(os.path.join(OUT, "kf.json"), "w"), indent=1)
 print("KF_OK", n)

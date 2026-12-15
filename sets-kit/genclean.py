@@ -6,7 +6,7 @@ characters, never CS_ contact items) that are long and very thin, plus anything 
 Props stay put (same in every keyframe of a shot), so the generator sees stable silhouettes.
 usage: import genclean; genclean.run()   or   blender -b x.blend -P sets-kit/genclean.py -- [SAVE=y.blend]
 flags: GCTHIN=0.03 (m, max of the two smallest dims), GCLEN=0.5 (m), GCNAMES=cable,wire,line,string,strand,bulbs
-       GCKEEP=crossbar,leg (substrings never hidden), GCMB=0 (scene motion blur off), GCSNOW=1 (falling snow S##_fl# off), GC=0 (do nothing)
+       GCKEEP=crossbar,leg (substrings never hidden), GCMB=0 (scene motion blur off), GCSNOW=1 (falling snow S##_fl# off), GCCS=1 (csoff: CS_ contact-shadow planes off), GC=0 (do nothing)
 Prints GC hide <name> and GC_OK n.
 """
 import bpy, sys, os, re
@@ -34,6 +34,14 @@ def run():
                     for fc in [fc for fc in ad.action.fcurves if fc.data_path == "hide_render"]: ad.action.fcurves.remove(fc)
                 o.hide_render = True; n += 1
         print("GC snow off", flush=True)
+    if E("GCCS", "1") == "1":   # csoff (Reykjavik v8, owner v6 note): CS_<inst>_shadow planes + <shot>_<ch>_shadow cards = dark rectangle + dirt haze at the feet
+        for o in bpy.data.objects:
+            if o.type == "MESH" and (o.name.startswith("CS_") or re.match(r"S\d\d_.+_shadow$", o.name)):
+                ad = o.animation_data
+                if ad and ad.action:
+                    for fc in [fc for fc in ad.action.fcurves if fc.data_path in ("hide_render", "hide_viewport")]: ad.action.fcurves.remove(fc)
+                o.hide_render = True; o.visible_camera = False; n += 1
+        print("GC contact shadows off", flush=True)
     if E("GCMB", "0") == "0": sc.render.use_motion_blur = False
     print("GC_OK", n); return n
 if __name__ == "__main__":

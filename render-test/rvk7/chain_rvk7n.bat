@@ -25,6 +25,12 @@ nvidia-smi --query-gpu=power.limit --format=csv >> %LOG% 2>&1
 for /f %%g in ('powershell -NoProfile -Command "[math]::Floor((Get-PSDrive D).Free/1GB)"') do set FREEGB=%%g
 echo %date% %time% D_FREE_GB %FREEGB% >> %LOG%
 if %FREEGB% lss 210 (echo DISK_GUARD_STOP >> %LOG% & echo DISK_GUARD_STOP > D:\AI\MVP-render\GPU_FREE_%JOB%.txt & exit /b 1)
+rem pull late .py drop-ins (the .bat itself is already loaded)
+cd /d %W%\wt
+"%G%" pull --rebase origin claude/project-thread-5kt6vs >> %LOG% 2>&1
+echo %date% %time% WT_HEAD >> %LOG%
+"%G%" log -1 --format=%%h >> %LOG% 2>&1
+cd /d %W%
 if exist %W%\rvk7n_night.blend goto render
 cd /d %W%\wt
 "%G%" fetch origin claude/project-thread-ygfz4h >> %LOG% 2>&1

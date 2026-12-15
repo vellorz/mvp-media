@@ -15,7 +15,7 @@ if _o0.path.exists(_rl):
     _n = 0
     for _im in bpy.data.images:
         _b = _o0.path.basename(bpy.path.abspath(_im.filepath)) if _im.filepath else _im.name
-        if _b in _have and _o0.path.normcase(bpy.path.abspath(_im.filepath)) != _o0.path.normcase(_have[_b]):
+        if _b in _have and (_im.packed_file or _o0.path.normcase(bpy.path.abspath(_im.filepath)) != _o0.path.normcase(_have[_b])):   # packed = repack from disk (cards updated in place)
             if _im.packed_file: _im.unpack(method='REMOVE')
             _im.filepath = _have[_b]; _im.reload(); _im.pack(); _n += 1
     print('FACERELINK', _dirs, 'relinked', _n, flush=True)

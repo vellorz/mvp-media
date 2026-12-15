@@ -105,7 +105,7 @@ def load(aid, variant='rick'):
     return c
 def place(aid, loc=(0, 0, 0), rot=0.0, height=None, scale=1.0, name=None, collection=None, variant=None, make_real=False):
     """Place one copy. rot = degrees about Z. height (m) rescales uniformly to that height."""
-    variant = variant or os.environ.get('ALIB_VARIANT', 'rick')   # 'rick_deep' = in-set variant (no lift, chroma kept/boosted)
+    variant = variant or os.environ.get('ALIB_VARIANT', 'rick_deep')   # default IN-SET variant (Dec 15 harbour blind: studio 'rick' lift read washed out 3/3); 'rick' = studio-calibrated
     c = load(aid, variant)
     s = scale
     if height: s = height / max(c['alib_size'][2], 1e-4)

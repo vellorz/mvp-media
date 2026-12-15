@@ -1919,7 +1919,7 @@
    "name": "Barrel_01",
    "dimensions_mm": null,
    "polycount": null,
-   "default_material_class": "raw wood",
+   "default_material_class": "painted metal",
    "material_classes": {},
    "fetch": "phfetch.py model Barrel_01 1k",
    "params": "params/Barrel_01.json",

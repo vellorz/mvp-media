@@ -2,7 +2,7 @@
 
 - Source: https://polyhaven.com/a/Barrel_01 (CC0 1.0, by ?); fetch: `phfetch.py model Barrel_01 1k`
 - Size (mm): None; polycount None
-- Rick parallel: **barrel** (T029 census class); default material class `raw wood`
+- Rick parallel: **barrel** (T029 census class); default material class `painted metal`
 - Use: `alib.place("Barrel_01", loc=(x,y,0), rot=deg)` or `alib.place_class("barrel", ...)`
 
 ## Rick reference frames (patches marked on Rick #21-#25, 1 fps, 720x1280)
@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| Barrel_01 | raw wood | 56/34/6.5 | 34.5/47.0/3.2/29.9 | 55.3/37.1/3.4/72.6 |
+| Barrel_01 | painted metal | 45/25/2.5 | 34.5/47.0/3.2/29.9 | 54.5/43.3/1.4/34.8 |
 
 ## Adjustment applied (params/Barrel_01.json)
 
-- Barrel_01: cls raw wood, Lgain 2.879, Cgain 0.702, Dgain 1.0, smooth 0.6, hue 40
+- Barrel_01: cls painted metal, Lgain 2.925, Cgain 0.745, Dgain 0.781, smooth 0.6
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

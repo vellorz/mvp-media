@@ -136,7 +136,7 @@ if mist > 0 and want:
 # S228 set-only saturation (Reykjavik audit: harbour sat .24-.30 vs Rick .51-.63; cloud stills median .22 vs Rick .27-.42).
 # Applied in the MATERIALS of set objects with the harbour letter (W*) only, so character cards/skin are never recoloured (rule 355).
 # Materials shared with any non-W object are skipped. HLSETSAT=1.0 turns it off. Idempotent (rkHL_sat tag holds the value).
-_sat = float(E("HLSETSAT", "1.6"))   # S229: 1.45 and 2.0 both won 6/6 two-order reads vs off; 2.0 reads orange-cast on S07; _users = {}
+_sat = float(E("HLSETSAT", "1.6")); _users = {}   # S229: 1.45 and 2.0 both won 6/6 two-order reads vs off; 2.0 reads orange-cast on S07
 for _o in bpy.data.objects:
     if _o.type != "MESH": continue
     for _sl in _o.material_slots:

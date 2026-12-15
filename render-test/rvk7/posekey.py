@@ -14,7 +14,7 @@ import bpy, sys, os, re, json, math, random, zlib
 from mathutils import Vector
 args = sys.argv[sys.argv.index('--') + 1:]; KFJ, OUT = args[0], args[1]
 O = bpy.data.objects; sc = bpy.context.scene; E = os.environ.get
-HOLD = int(E('HOLD', 2)); FRONT = float(E('FRONT', .35)); ARMW = float(E('ARMW', 1.5)); SHOTS = [s for s in E('SHOTS', '').split(',') if s]
+HOLD = int(E('HOLD', 2)); FRONT = float(E('FRONT', .35)); ELB = float(E('ELB', .93)); LEANMAX = float(E('LEANMAX', 4)); ARMW = float(E('ARMW', 1.5)); SHOTS = [s for s in E('SHOTS', '').split(',') if s]
 LEADS = dict(x.split(':') for x in E('LEADS', 'S04:customs,S06:bookseller,S07:fisherman,S08:bookseller,S09:printer,S11:postman,S12:dad').split(',') if x)
 # pose -> (hand x out, hand y up) from the shoulder in HW, elbow (x, y), open hand?, in front of body?
 P = {
@@ -31,7 +31,7 @@ P = {
     'prop_chest': ((-.12, -.30), (.32, -.40), False, True),
 }
 LEAD_G = ['palm_up', 'out_hip', 'point', 'palm_up', 'out_hip', 'chin', 'tada']
-LEAD_R = ['down', 'hip', 'chest', 'clasp']
+LEAD_R = ['hip', 'hip', 'down', 'chest']   # AG T174: Rick talkers anchor one bent elbow on the hip (#13 police, #23 tophat)
 LIST = ['clasp', 'hip', 'down', 'chest', 'chin', 'hip', 'chest']
 
 def hfc(o):
@@ -97,6 +97,10 @@ def run():
                     else: want[sd] = new
                     sig = tuple(sorted(want.items()))
                     if len(hist) >= 2 and hist[-1] == sig and hist[-2] == sig: want[sd] = RN.choice([p for p in (LEAD_G if isl else LIST) if p != want[sd] and p != 'clasp'])
+                # AG T174: no symmetric arms (both down / both splayed / both up); a lead pairs a gesture with a hip anchor
+                if want.get('-1') == want.get('1') and want.get('1') != 'clasp':
+                    sd2 = RN.choice(('-1', '1'))
+                    if not props[sd2]: want[sd2] = 'hip' if isl or want[sd2] != 'hip' else 'down'
                 cur = want; hist.append(tuple(sorted(cur.items())))
                 for sd in ('-1', '1'):
                     ap, h3, b3, b3b = (O.get(ch + n + sd) for n in ('_ap', '_h3', '_b3', '_b3b'))
@@ -115,14 +119,22 @@ def run():
                     if front: hp_ = hp_ + cf * (FRONT * HW); el = el + cf * (.5 * FRONT * HW)
                     for g in range(f - HOLD, f + HOLD + 1):
                         key_world(h3, g, hp_)
-                        if b3: key_world(b3, g, s0.lerp(el, .75))
-                        if b3b: key_world(b3b, g, el.lerp(hp_, .35))
+                        if b3: key_world(b3, g, s0.lerp(el, ELB))   # AG T174: crisp elbows, not rubber-hose C-arcs: both inner
+                        if b3b: key_world(b3b, g, el.lerp(hp_, 1 - ELB))   # Bezier handles sit near the elbow
                     ho = O.get(ch + '_h3' + sd + '_hand_open'); hn = O.get(ch + '_h3' + sd + '_hand')
                     if ho and hn and not props[sd]:
                         for o, hidden in ((ho, not opn), (hn, opn)):
                             for tw in ('', '_SHW'):
                                 oo = O.get(o.name + tw)
                                 if oo: key_hide(oo, f - HOLD, hidden); key_hide(oo, f + HOLD + 1, hidden)
+                ln = O.get(ch + '_lean')   # AG T174 / T147: Rick's standing talkers stay ~vertical (lean median 0): clamp roll at the key
+                if ln:
+                    sc.frame_set(f); r0 = ln.rotation_euler[1]; lim = math.radians(LEANMAX)
+                    if abs(r0) > lim:
+                        if not ln.animation_data: ln.animation_data_create()
+                        if not ln.animation_data.action: ln.animation_data.action = bpy.data.actions.new(ln.name + 'Action')
+                        fc = ln.animation_data.action.fcurves.find('rotation_euler', index=1) or ln.animation_data.action.fcurves.new('rotation_euler', index=1)
+                        for g in range(f - HOLD, f + HOLD + 1): kins(fc, g, max(-lim, min(lim, r0)), 'CONSTANT')
                 log.append('%d:%s/%s' % (f, cur['-1'], cur['1'])); PK[f] = [cur['-1'], cur['1']]
             pk = json.loads(sc.get('posekey', '{}')); pk[ch] = {str(f_): v for f_, v in PK.items()}; sc['posekey'] = json.dumps(pk)
             print('POSEKEY %s%s %s' % (ch, ' (lead)' if isl else '', ' '.join(log)))

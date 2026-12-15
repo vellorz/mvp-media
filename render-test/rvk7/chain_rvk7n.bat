@@ -34,7 +34,6 @@ cd /d %W%
 if exist %W%\rvk7n_night.blend goto render
 cd /d %W%\wt
 "%G%" fetch origin claude/project-thread-ygfz4h >> %LOG% 2>&1
-"%G%" fetch origin claude/project-thread-ygfz4h aa395a95 >> %LOG% 2>&1
 if exist %W%\c16\costumes16 goto c16ok
 if not exist %W%\c16 mkdir %W%\c16
 "%G%" archive --format=tar -o %W%\c16.tar ac5add2 costumes16 render-test/rvk3/face2cards render-test/rvk3/bodycards16 >> %LOG% 2>&1

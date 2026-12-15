@@ -39,7 +39,7 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 - motion 7vfm7p 7e4bd9b: posebeat.py (after posepass/actpass, before listenpass; ACTS), reactpass needs ACTS (shared read); add ACTS S10_printer:read:652-700:G_journal (page obj per pressinsert).
 - faces outline REVERSAL (AU.27): inkshadow v4.1 ON again (ygfz4h 954e2048, INKSH_AUTO side from lamp via lightside.py), NO inkhead; run lightside.py per blend and feed its signs to skinpass SIDES. Remove inkshadow_off.txt on PC.
 - faces headpass 6491bab3 headroll (pass WORDS + ACTS to headpass); BODYDIR >= e6a51077 (stance cards blegsW1/W2/K1/K2).
-- sets harbourlift yzrarr 75a05402 (HLSETSAT 1.6, HLQUAY flags, rerun-safe) after rickfinish on day.
+- sets harbourlift yzrarr 6a71f892 (HLSETSAT 1.6 on W+D, HLQUAY flags, S11 wall recol, rerun-safe) after rickfinish on day.
 - agent specs 2026-12-15_swarm: WALK_SPEC, BODY_SPEC, SHOT_AUDIT (captions missing, sat .24-.30 vs .51-.63, heads 13% vs 22% W, transitions mixed).
 - sets propclear faed9935 (lamp group, support check) replaces fc5352b; drop proprevert. faces brows 009efe75 (FACEDIR/look16).
 - captions567.py at assembly (rule 567).

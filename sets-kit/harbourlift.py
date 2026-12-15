@@ -157,5 +157,28 @@ for _mn, _ls in _users.items():
         _mt.node_tree.links.new(_hs.outputs["Color"], _in)
     _hs.inputs["Saturation"].default_value = _sat; _nsat += 1
 print("HARBOURLIFT setsat", _sat, "materials", _nsat)
+# S231 HLQUAY=flags: the pilot quay's hex tiles with thick dark-purple joints read as a game asset (Reykjavik audit). Rick's
+# dock/yard ground (r22_019, r23_007) = large rectangular stone flags, thin joints only a little darker than the stone, soft
+# value variation. Swaps the material of HLQUAYOBJ (default W_quay) for a procedural flagstone; HLQUAY=0 keeps the original.
+if E("HLQUAY", "flags") == "flags" and bpy.data.objects.get(E("HLQUAYOBJ", "W_quay")):
+    _q = bpy.data.objects[E("HLQUAYOBJ", "W_quay")]
+    _m = bpy.data.materials.get("rkHL_flags")
+    if _m is None:
+        _m = bpy.data.materials.new("rkHL_flags"); _m.use_nodes = True; _N, _L = _m.node_tree.nodes, _m.node_tree.links; _p = _N["Principled BSDF"]
+        _tc = _N.new("ShaderNodeTexCoord"); _br = _N.new("ShaderNodeTexBrick"); _br.offset = 0.5; _br.squash = 1.0
+        _c1 = [float(x) for x in E("HLQC1", ".46,.43,.39").split(",")]; _c2 = [float(x) for x in E("HLQC2", ".36,.34,.31").split(",")]
+        _br.inputs["Color1"].default_value = (*_c1, 1); _br.inputs["Color2"].default_value = (*_c2, 1)
+        _br.inputs["Mortar"].default_value = (*[c * 0.62 for c in _c2], 1); _br.inputs["Scale"].default_value = 1.0
+        _br.inputs["Mortar Size"].default_value = float(E("HLQJOINT", "0.012")); _br.inputs["Brick Width"].default_value = float(E("HLQW", "1.1"))
+        _br.inputs["Row Height"].default_value = float(E("HLQH", "0.7")); _br.inputs["Mortar Smooth"].default_value = 0.3
+        _L.new(_tc.outputs["Object"], _br.inputs["Vector"])
+        _nz = _N.new("ShaderNodeTexNoise"); _nz.inputs["Scale"].default_value = 2.5; _nz.inputs["Detail"].default_value = 8; _L.new(_tc.outputs["Object"], _nz.inputs["Vector"])
+        _mr = _N.new("ShaderNodeMapRange"); _mr.inputs["To Min"].default_value = 0.82; _mr.inputs["To Max"].default_value = 1.15; _L.new(_nz.outputs["Fac"], _mr.inputs["Value"])
+        _mx = _N.new("ShaderNodeMixRGB"); _mx.blend_type = "MULTIPLY"; _mx.inputs["Fac"].default_value = 1.0
+        _L.new(_br.outputs["Color"], _mx.inputs["Color1"]); _L.new(_mr.outputs["Result"], _mx.inputs["Color2"])
+        _L.new(_mx.outputs["Color"], _p.inputs["Base Color"]); _p.inputs["Roughness"].default_value = 0.85
+        _bm = _N.new("ShaderNodeBump"); _bm.inputs["Strength"].default_value = 0.25; _L.new(_br.outputs["Fac"], _bm.inputs["Height"]); _L.new(_bm.outputs["Normal"], _p.inputs["Normal"])
+    for _sl in _q.material_slots: _sl.material = _m
+    print("HARBOURLIFT quay flags", _q.name)
 print("HARBOURLIFT_OK", len(want))
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))

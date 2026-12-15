@@ -13,7 +13,7 @@ def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, base=None, index=(7, 10)
     BASE = float(os.environ['INKSH_BASE']) * pc if 'INKSH_BASE' in os.environ else (base * pc if base is not None else px * 0.7)   # default .7 x PX ~ .02 HW (Dec 14: px already carries pc; was scaled twice)
     er = max(1, int(round(er * pc))); PROT = max(1, int(round(float(os.environ.get('INKSH_PROTECT', 3)) * pc)))   # Codex T093: erode/protect scale with resolution too
     SOFT = soft * pc; FL = -1 if os.environ.get('INKSH_FLIP') == '1' else 1   # FLIP: if the thick edge lands on the KEY side, set INKSH_FLIP=1
-    if keys is None and os.environ.get('INKSH_AUTO', '1') == '1' and sc.get('shots') is not None:   # Dec 15 AU.27: side per shot from the key lamp
+    if (keys is None or os.environ.get('INKSH_AUTO') == '1') and os.environ.get('INKSH_AUTO', '1') == '1' and sc.get('shots') is not None:   # explicit INKSH_AUTO=1 overrides caller keys (nofs -inkside)   # Dec 15 AU.27: side per shot from the key lamp
         import sys as _s; _s.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lightside, json as _j
         _sd = lightside.sides(sc); _sh = lightside._shots(sc); keys = {_sh[k][0]: float(v) for k, v in _sd.items()} or None
         if keys: print('INKSHADOW_AUTO', ','.join('%s:%+d' % kv for kv in sorted(_sd.items())))
@@ -37,9 +37,17 @@ def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, base=None, index=(7, 10)
     hd = N.new('CompositorNodeMapRange'); hd.use_clamp = True; hd.inputs['From Min'].default_value = 0.3; hd.inputs['From Max'].default_value = 0.7
     L.new(sb.outputs[0], hd.inputs['Value'])
     tr = N.new('CompositorNodeTranslate'); tr.name = 'inksh_tr'; L.new(hd.outputs[0], tr.inputs['Image'])
+    HWK = {}
+    if keys and os.environ.get('INKSH_HW', '1') == '1' and sc.get('shots') is not None:   # Dec 15 (Codex T131): widths in HEAD WIDTHS per shot
+        import sys as _s; _s.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lightside
+        _hp = lightside.head_px(sc); _sh = lightside._shots(sc)
+        HWK = {_sh[k][0]: v * pc for k, v in _hp.items()}
+        if HWK: print('INKSHADOW_HEADPX', {k: round(v / pc) for k, v in sorted(_hp.items())})
+    TK, TB = float(os.environ.get('INKSH_THICK', .070)), float(os.environ.get('INKSH_THIN', .031))   # gives rendered .024/.064 HW = Rick #34/#35 medians .025/.0625 (T131); matte threshold + 2 px soften eat ~20 %
     if keys:
         for f, s in sorted(keys.items()):
-            tr.inputs['X'].default_value = s * px; tr.inputs['X'].keyframe_insert('default_value', frame=f)
+            pxf = (TK - TB) * HWK[f] if f in HWK else px
+            tr.inputs['X'].default_value = s * pxf; tr.inputs['X'].keyframe_insert('default_value', frame=f)
         fc = nt.animation_data.action.fcurves.find(tr.inputs['X'].path_from_id('default_value'))   # Codex T093: only this curve (was every compositor fcurve)
         for k in (fc.keyframe_points if fc else []): k.interpolation = 'CONSTANT'
     else: tr.inputs['X'].default_value = sign * px
@@ -57,6 +65,11 @@ def apply(sc, px=10, sign=1, keys=None, er=3, soft=2.0, base=None, index=(7, 10)
     # continuous line): base ring everywhere = m - Erode(m, BASE px), BASE ~ .02 x head px (Rick lit edge .021 HW); env INKSH_BASE
     if BASE > 0:
         be = N.new('CompositorNodeDilateErode'); be.mode = 'DISTANCE'; be.distance = -max(1, int(round(BASE))); L.new(hd.outputs[0], be.inputs[0])
+        if HWK:   # thin (lit-side) ring = TB x head px per shot
+            for f, hpx in sorted(HWK.items()):
+                be.distance = -max(1, int(round(TB * hpx))); be.keyframe_insert('distance', frame=f)
+            fcb = nt.animation_data.action.fcurves.find(be.path_from_id('distance'))
+            for k in (fcb.keyframe_points if fcb else []): k.interpolation = 'CONSTANT'
         bs = N.new('CompositorNodeMath'); bs.operation = 'SUBTRACT'; bs.use_clamp = True; L.new(hd.outputs[0], bs.inputs[0]); L.new(be.outputs[0], bs.inputs[1])
         bm = N.new('CompositorNodeMath'); bm.operation = 'MAXIMUM'; L.new(ring, bm.inputs[0]); L.new(bs.outputs[0], bm.inputs[1]); ring = bm.outputs[0]
     if protect is not None:

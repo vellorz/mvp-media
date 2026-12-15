@@ -64,3 +64,25 @@ def sides(sc=None):
 
 if __name__ == '__main__':
     s = sides(); print('LIGHTSIDE', ','.join('%s:%+d' % kv for kv in sorted(s.items())))
+
+
+def head_px(sc=None):
+    """{shot: median on-screen head width in px at 100 % (render resolution_x)} at each shot's middle frame. HW = the face card's
+    world width x 810/1024 (head disc of the 1024 px face card), projected along the camera's right axis."""
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    import statistics
+    sc = sc or bpy.context.scene; O = bpy.data.objects; out = {}
+    for S, (a, b) in sorted(_shots(sc).items()):
+        f = (a + b) // 2; sc.frame_set(f); cam = _cam(sc, S, f)
+        if cam is None: continue
+        R = (cam.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized(); ws = []
+        for n in [n for n in O.keys() if re.match(re.escape(S) + r'_[^_]+$', n) and (n + '_hp') in O]:
+            cards = [o for o in O if o.name.startswith(n + '_d_') and o.type == 'MESH']
+            if not cards: continue
+            c = cards[0]; hw = c.dimensions.x * 810 / 1024
+            p = O[n + '_hp'].matrix_world.translation
+            u0 = w2c(sc, cam, p - R * hw / 2); u1 = w2c(sc, cam, p + R * hw / 2)
+            if u0.z <= 0 or not (-.2 < (u0.x + u1.x) / 2 < 1.2): continue
+            ws.append(abs(u1.x - u0.x) * sc.render.resolution_x)
+        if ws: out[S] = statistics.median(ws)
+    return out

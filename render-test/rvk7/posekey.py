@@ -19,6 +19,7 @@ LEADS = dict(x.split(':') for x in E('LEADS', 'S04:customs,S06:bookseller,S07:fi
 # pose -> (hand x out, hand y up) from the shoulder in HW, elbow (x, y), open hand?, in front of body?
 P = {
     'down':      ((.22, -1.00), (.20, -.50), False, False),
+    'tuck':      ((-.22, -.72), (.14, -.42), False, True),    # walker's free arm: bent forearm in front of the belly (Rick #24/#07 walks: no backward arm)
     'hip':       ((.10, -.62), (.48, -.30), False, False),   # akimbo: hand on the hip, elbow well out
     'out_hip':   ((.62, -.55), (.30, -.42), True, False),    # hand out at hip height, palm open
     'palm_up':   ((.55, .08), (.38, -.40), True, False),    # raised palm-up at shoulder height
@@ -75,18 +76,21 @@ def run():
             cur = {}; hist = []; log = []; PK = {}
             for i, f in enumerate(frames):
                 sc.frame_set(f)
-                if any(o.name.startswith(ch + '_') and re.search(r'(_bodysit$|blegsS|_wleg)', o.name) and vis(o, f) for o in O): log.append('%d:skip' % f); continue
+                if any(o.name.startswith(ch + '_') and re.search(r'(_bodysit$|blegsS)', o.name) and vis(o, f) for o in O): log.append('%d:skip' % f); continue
+                walker = any(o.name.startswith(ch + '_wleg') and vis(o, f) for o in O)   # AG T174 #3: walkers' free arms tuck at the side, no backward twigs
                 R = cam.matrix_world.to_3x3(); cr = R @ Vector((1, 0, 0)); cu = R @ Vector((0, 1, 0)); cf = R @ Vector((0, 0, 1))   # cf points back to the lens
                 C = (O.get(ch + '_lean') or r).matrix_world.translation
                 props = {sd: [o.name.split('_hand_')[-1] for o in O if o.name.startswith(ch + '_h3' + sd + '_hand_') and o.type == 'MESH' and not o.name.endswith('_SHW')
                               and vis(o, f) and o.name.split('_hand_')[-1] not in ('open', 'point')] for sd in ('-1', '1')}
                 # choose: one arm changes per keyframe
                 want = dict(cur)
-                if not cur:
+                if walker:
+                    want = {sd: ('prop_waist' if props[sd] else 'tuck') for sd in ('-1', '1')}
+                if not cur and not walker:
                     for sd in ('-1', '1'):
                         want[sd] = 'prop_waist' if props[sd] else RN.choice(LEAD_R if isl else LIST)
                     if want['-1'] == 'clasp' or want['1'] == 'clasp': want['-1'] = want['1'] = 'clasp'
-                if i > 0 and RN.random() < (.8 if isl else .35):
+                if not walker and i > 0 and RN.random() < (.8 if isl else .35):
                     sd = RN.choice(('-1', '1'))
                     if props[sd]: new = RN.choice(['prop_waist', 'prop_chest'])
                     elif isl: new = RN.choice(LEAD_G if cur.get('-1' if sd == '1' else '1') not in LEAD_G else LEAD_R)
@@ -98,7 +102,7 @@ def run():
                     sig = tuple(sorted(want.items()))
                     if len(hist) >= 2 and hist[-1] == sig and hist[-2] == sig: want[sd] = RN.choice([p for p in (LEAD_G if isl else LIST) if p != want[sd] and p != 'clasp'])
                 # AG T174: no symmetric arms (both down / both splayed / both up); a lead pairs a gesture with a hip anchor
-                if want.get('-1') == want.get('1') and want.get('1') != 'clasp':
+                if not walker and want.get('-1') == want.get('1') and want.get('1') != 'clasp':
                     sd2 = RN.choice(('-1', '1'))
                     if not props[sd2]: want[sd2] = 'hip' if isl or want[sd2] != 'hip' else 'down'
                 cur = want; hist.append(tuple(sorted(cur.items())))
@@ -116,6 +120,9 @@ def run():
                     if cur[sd] == 'clasp':   # both hands meet just off the body centre line at belly height
                         hp_ = C + cu * ((s0 - C).dot(cu) - .70 * HW) + cr * (out * .07 * HW)
                     el = s0 + cr * (out * elb[0] * HW) + cu * (elb[1] * HW)
+                    if cur[sd] == 'tuck':   # walker's free hand rests just in front of the belly near the centre line, elbow under the shoulder
+                        hp_ = C + cu * ((s0 - C).dot(cu) - .68 * HW) + cr * (out * .12 * HW)
+                        el = s0 + cu * (-.42 * HW) + cr * (out * .04 * HW)
                     if front: hp_ = hp_ + cf * (FRONT * HW); el = el + cf * (.5 * FRONT * HW)
                     for g in range(f - HOLD, f + HOLD + 1):
                         key_world(h3, g, hp_)
@@ -139,7 +146,34 @@ def run():
             pk = json.loads(sc.get('posekey', '{}')); pk[ch] = {str(f_): v for f_, v in PK.items()}; sc['posekey'] = json.dumps(pk)
             print('POSEKEY %s%s %s' % (ch, ' (lead)' if isl else '', ' '.join(log)))
 
+def crispknee():   # AG T174 #1: Rick's walk legs bend at a crisp knee (two near-straight segments, #24 f745 / #07 f649), not a
+    # rounded noodle: turn walkrig's quadratic legs (points hip, kc, ankle; curve passes the knee at its middle) into order-2
+    # polylines through the knee itself = .5 kc + .25 (hip + ankle), on every key. CRISP=0 skips.
+    n = 0
+    for o in O:
+        if o.type != 'CURVE' or not re.search(r'_wleg[+-]1$', o.name): continue
+        if SHOTS and o.name.split('_')[0] not in SHOTS: continue
+        sp = o.data.splines[0]
+        if sp.order_u == 2 or len(sp.points) != 3: continue
+        ad = o.data.animation_data; fcs = {}
+        if ad and ad.action:
+            for fc in ad.action.fcurves:
+                m_ = re.match(r'splines\[0\]\.points\[(\d)\]\.co', fc.data_path)
+                if m_: fcs[(int(m_.group(1)), fc.array_index)] = fc
+        if (1, 0) in fcs:
+            for ax in range(3):
+                f1 = fcs[(1, ax)]; f0 = fcs.get((0, ax)); f2 = fcs.get((2, ax))
+                for k in f1.keyframe_points:
+                    t = k.co[0]; v0 = f0.evaluate(t) if f0 else sp.points[0].co[ax]; v2 = f2.evaluate(t) if f2 else sp.points[2].co[ax]
+                    nv = .5 * k.co[1] + .25 * (v0 + v2); dv = nv - k.co[1]
+                    k.co[1] = nv; k.handle_left[1] += dv; k.handle_right[1] += dv
+        else:
+            c = sp.points[1].co; c0 = sp.points[0].co; c2 = sp.points[2].co
+            sp.points[1].co = tuple(.5 * c[i] + .25 * (c0[i] + c2[i]) for i in range(3)) + (1,)
+        sp.order_u = 2; n += 1
+    print('CRISPKNEE legs', n)
 run()
+if E('CRISP', '1') == '1': crispknee()
 if ARMW != 1.0:   # keyframe-only look knob: Rick's arm ink reads ~1.5x our tube width in stills (INFERRED by eye vs Rick #23; Codex/AG to measure)
     for o in O:
         if o.type == 'CURVE' and re.search(r'_(n3|noodle)-?1$', o.name): o.data.bevel_depth *= ARMW

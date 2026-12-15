@@ -5,6 +5,7 @@
 # card so the mitten overlaps it and reads as a grip.
 #   blender -b X.blend -P heldprop.py -- KF_FRAMES.json ASSET.blend OUT.blend
 #   ARM chest (default) re-keys the holding arm every frame to a locked carry at the chest in front of the torso; ARM=keep leaves it.
+#   TWOHAND 1 (default): the free hand also holds the far end of the prop (walkers' free arm otherwise pokes off the body).
 #   env HELD "S11_postman:letter_bundle:1:bag" (shot_char:asset id:side:card to replace), HOLD 2, GAP .02, SCALE 1, TILT 12 (deg, roll)
 # ASSET.blend = asset-lib ownbuilt output (blender -b -P asset-lib/ownbuilt/ownbuilt.py -- ROOT letter_bundle) or any blend whose
 # collection ALIB_<id> holds the prop and a grip_hand (or grip_R/grip_L) empty.
@@ -12,7 +13,7 @@ import bpy, sys, os, json, math
 from mathutils import Vector, Matrix
 args = sys.argv[sys.argv.index('--') + 1:]; KFJ, ASSET, OUT = args
 E = os.environ.get; sc = bpy.context.scene; O = bpy.data.objects
-HOLD = int(E('HOLD', 2)); GAP = float(E('GAP', .02)); SCALE = float(E('SCALE', 1)); TILT = math.radians(float(E('TILT', 12))); ARM = E('ARM', 'chest'); FRONT = float(E('FRONT', .35))
+HOLD = int(E('HOLD', 2)); GAP = float(E('GAP', .02)); SCALE = float(E('SCALE', 1)); TILT = math.radians(float(E('TILT', 12))); ARM = E('ARM', 'chest'); TWOHAND = E('TWOHAND', '1') == '1'; FRONT = float(E('FRONT', .35))
 HELD = [h.split(':') for h in E('HELD', 'S11_postman:letter_bundle:1:bag').split(',') if h]
 kf = json.load(open(KFJ))
 
@@ -62,6 +63,16 @@ for ch, aid, sd, card in HELD:
                     fc = aa.fcurves.find('location', index=i) or aa.fcurves.new('location', index=i); kins(fc, f, o_.location[i], 'LINEAR')
             sc.frame_set(f)
         hp = h3.matrix_world.translation - cf * GAP
+        osd = '-1' if sd == '1' else '1'; oap, oh3 = O.get(ch + '_ap' + osd), O.get(ch + '_h3' + osd)
+        if TWOHAND and oap and oh3:   # free hand joins the carry on the far end of the prop (Rick #07: both hands on the held thing)
+            s1 = oap.matrix_world.translation.copy(); oo = 1.0 if (s1 - lean.matrix_world.translation).dot(cr) >= 0 else -1.0
+            hand2 = hp + cr * (oo * .16 * HW) + cf * (GAP + .02); el2 = s1 + cu * (-.40 * HW) + cr * (oo * .06 * HW) + cf * (.10 * HW)
+            for o_, w in ((oh3, hand2), (O.get(ch + '_b3' + osd), s1.lerp(el2, .93)), (O.get(ch + '_b3b' + osd), el2.lerp(hand2, .07))):
+                if not o_: continue
+                pm = o_.parent.matrix_world @ o_.matrix_parent_inverse if o_.parent else Matrix()
+                o_.location = pm.inverted() @ w; aa = act(o_)
+                for i in range(3):
+                    fc = aa.fcurves.find('location', index=i) or aa.fcurves.new('location', index=i); kins(fc, f, o_.location[i], 'LINEAR')
         rot = R @ Matrix.Rotation(TILT * (1 if sd == '1' else -1), 3, 'Z')   # prop +z = toward the lens, slight roll like a held stack
         piv.matrix_world = Matrix.Translation(hp) @ rot.to_4x4()
         a = act(piv)

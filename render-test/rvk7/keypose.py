@@ -6,7 +6,7 @@
 #   * grid: one keyframe every STEP f (30 = 1/s) from the shot start to its end (or FRAMES env "S04:177,207,...;S06:...")
 #   * each keyframe moves up to +-WIN f (8) to the frame with the least body motion over all characters in view (hands/mids/lean in
 #     root space, head), never inside a snaphold transition (sc['snaphold'] snap starts .. +5), never within 2 f of a face/body card swap;
-#     walkers prefer the widest-stride frame (Rick contact/stride poses read clearly); shot first/last frames stay put
+#     walkers prefer the frame with the most-bent swing knee (AG T174: Rick's walk keys never show straight /\ stilts); shot first/last frames stay put
 #   * one beat per clip: if any character snaps more than MAXSNAP (1) times between two keyframes, a keyframe is inserted between them
 #     (on the quietest frame there), so each clip carries one move per character
 #   * keyframes stay >= MINGAP f (12) apart
@@ -65,7 +65,7 @@ def sample(S, a, b, chs, cam):
             ln = O.get(ch + '_lean'); roll = ln.matrix_world.to_euler()[1] if ln else 0.0
             d = next((x for x in O if x.name.startswith(ch + '_d_') and x.type == 'MESH'), None)
             HW = d.dimensions.x * 810 / 1024 if d else .3
-            stride = None
+            stride = None; kbend = None
             l1 = O.get(ch + '_wleg+1'); l2 = O.get(ch + '_wleg-1')
             walking = bool(l1 and vis(l1, f))
             if walking:
@@ -73,6 +73,12 @@ def sample(S, a, b, chs, cam):
                     sp = o.data.splines[0]; p = sp.points[len(sp.points) - 1].co
                     return o.matrix_world @ Vector((p[0], p[1], p[2]))
                 stride = (ank(l1) - ank(l2)).dot(cr) / HW
+                def bend(o):   # knee bend (deg) of the drawn quadratic leg: knee = curve middle = .5 kc + .25 (hip + ankle)
+                    sp = o.data.splines[0]; P_ = [o.matrix_world @ Vector(q.co[:3]) for q in sp.points]
+                    if len(P_) < 3: return 0.0
+                    kn = P_[1] if sp.order_u == 2 else P_[1] * .5 + (P_[0] + P_[-1]) * .25; a_, b_ = kn - P_[0], P_[-1] - kn   # order 2 = posekey crisp knee
+                    return math.degrees(a_.angle(b_)) if a_.length > 1e-6 and b_.length > 1e-6 else 0.0
+                kbend = max(bend(l1), bend(l2))
             seated = any(o.name.startswith(ch + '_') and re.search(r'(_bodysit$|blegsS|_sit)', o.name) and o.type == 'MESH' and vis(o, f) for o in O)
             # facing: visible face drawing tag / body view
             face = next((o.name for o in O if o.name.startswith(ch + '_d_') and o.type == 'MESH' and not o.name.endswith('_SHW') and vis(o, f)), '')
@@ -94,7 +100,7 @@ def sample(S, a, b, chs, cam):
                 cp = cam.matrix_world.translation; dv = hpw - cp
                 hit, loc, nrm, idx, ob, mx = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), cp, dv.normalized(), distance=dv.length * .97)
                 if hit and ob and not ob.name.startswith(ch) and (loc - cp).length < dv.length * .6: seen = False
-            row[ch] = dict(seen=seen, rx=rx, pts=pts, roll=roll, HW=HW, walking=walking, stride=stride, seated=seated, facing=facing, arms=arms)
+            row[ch] = dict(seen=seen, rx=rx, pts=pts, roll=roll, HW=HW, walking=walking, stride=stride, kbend=kbend, seated=seated, facing=facing, arms=arms)
         D[f] = row
     return D
 
@@ -129,8 +135,8 @@ def run():
                 v += abs(p2['roll'] - p0['roll']) * 2
                 if f in snapz[ch]: v += 1.0
                 if any(abs(f - s) <= 2 for s in sw[ch]): v += .5
-                if p1['walking'] and p1['stride'] is not None:   # prefer the widest stride
-                    v += .3 * max(0.0, 1.0 - abs(p1['stride']) / .9)
+                if p1['walking'] and p1.get('kbend') is not None:   # AG T174: Rick walk keys show a bent trailing/lifted knee (#24 f745,
+                    v += .3 * max(0.0, 1.0 - p1['kbend'] / 60.0)     # #07 f649), never straight /\ stilts: prefer the most-bent swing knee
                 m += v
             return m
         if E('KFFRAMES'):   # exact frames (after posekey): no search, no splitting

@@ -41,3 +41,5 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 - faces headpass 6491bab3 headroll (pass WORDS + ACTS to headpass); BODYDIR >= e6a51077 (stance cards blegsW1/W2/K1/K2).
 - sets harbourlift yzrarr cafcdecc after rickfinish+storyprop on day.
 - agent specs 2026-12-15_swarm: WALK_SPEC, BODY_SPEC, SHOT_AUDIT (captions missing, sat .24-.30 vs .51-.63, heads 13% vs 22% W, transitions mixed).
+- sets propclear faed9935 (lamp group, support check) replaces fc5352b; drop proprevert. faces brows 009efe75 (FACEDIR/look16).
+- captions567.py at assembly (rule 567).

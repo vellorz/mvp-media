@@ -1,4 +1,4 @@
-"""OWNER APPROVED Dec 14 22:29Z: black eye centres on every face (colour only). Brow thickening is OFF (EYEK_BROW=1 opt-in, needs its own yes).
+"""OWNER APPROVED Dec 14 22:29Z: black eye centres on every face (colour only). Brows ON too (owner yes Dec 15 01:49Z, BROWT .040 HW = Rick #34/#35 median).
 
 eyek16 (faces thread, Dec 14 2026, faces audit gap #7, gap AU.22): Rick's eyes have a BLACK core (p10 luma 0-16, n=5) and brows
 ~.033 HW thick (area/length; ours .018-.026 in expression cards); ours are flat plum (p10 31-38).
@@ -11,7 +11,7 @@ Card post-process on face2 head cards (1024 px, head disc ~810 px = 1 HW):
 import sys, os, glob, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-K_CORE = (12, 8, 12); BROWT = float(os.environ.get('BROWT', .033)); HEADPX = 810.0
+K_CORE = (12, 8, 12); BROWT = float(os.environ.get('BROWT', .040)); HEADPX = 810.0
 
 def fix(im):
     a = np.asarray(im.convert('RGBA')).copy(); h, w = a.shape[:2]
@@ -26,7 +26,7 @@ def fix(im):
         comp = lab[sl] == i; ar = comp.sum(); ys, xs = sl; ch = ys.stop - ys.start; cw = xs.stop - xs.start
         cy = (ys.start + ys.stop) / 2; asp = cw / max(1, ch)
         if ar < 150: continue
-        if os.environ.get('EYEK_BROW', '0') == '1' and 300 <= cy <= 560 and asp >= 2.2 and ar < 6000:   # brow (OFF by default: owner approved eye colour only)
+        if os.environ.get('EYEK_BROW', '1') == '1' and 300 <= cy <= 560 and asp >= 2.2 and ar < 6000:   # brow (OFF by default: owner approved eye colour only)
             thick = ar / max(1, cw); want = BROWT * HEADPX
             if thick < want:
                 k = int(min(8, round((want - thick) / 2)))

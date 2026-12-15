@@ -3,12 +3,12 @@
  "materials": {
   "watering_can_metal_01": {
    "cls": "bare metal",
-   "Lgain": 1.067,
+   "Lgain": 1.094,
    "Cgain": 0.863,
-   "Dgain": 0.867,
+   "Dgain": 0.864,
    "smooth": 0,
    "tgt": [
-    47.9,
+    48.6,
     5.1
    ],
    "meas_r0": {
@@ -18,10 +18,10 @@
     "Lsd": 13.19
    },
    "meas_r1": {
-    "L": 44.31,
+    "L": 44.71,
     "C": 7.07,
-    "hf": 1.84,
-    "Lsd": 8.33
+    "hf": 1.86,
+    "Lsd": 8.39
    }
   }
  },

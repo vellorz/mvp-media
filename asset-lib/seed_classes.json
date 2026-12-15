@@ -236,7 +236,7 @@
 ],
 "cement_bag": [
 "sack",
-"fabric",
+"paper",
 {}
 ],
 "rusted_spade_01": [
@@ -347,7 +347,7 @@
 ],
 "horse_statue_01": [
 "statue",
-"bare metal",
+"stone",
 {
 "horse_statue_01_base": "stone"
 }

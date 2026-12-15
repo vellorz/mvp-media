@@ -4,8 +4,8 @@
   "CashRegister_01": {
    "cls": "painted metal",
    "Lgain": 0.749,
-   "Cgain": 0.856,
-   "Dgain": 0.419,
+   "Cgain": 0.877,
+   "Dgain": 0.431,
    "smooth": 0.6,
    "tgt": [
     65.5,
@@ -19,9 +19,9 @@
    },
    "meas_r1": {
     "L": 73.33,
-    "C": 3.16,
-    "hf": 5.73,
-    "Lsd": 22.71
+    "C": 3.0,
+    "hf": 5.27,
+    "Lsd": 22.68
    }
   },
   "CashRegister_01_glass": {
@@ -35,8 +35,8 @@
    "meas_r1": {
     "L": 45.1,
     "C": 3.16,
-    "hf": 2.7,
-    "Lsd": 3.68
+    "hf": 2.72,
+    "Lsd": 3.69
    }
   }
  },

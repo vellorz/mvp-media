@@ -30,7 +30,7 @@ def target(cls,raw):
         return (t[0]*.5+raw['L']*.5, max(raw['C'],t[1]), t[2]),.6   # chroma never below Rick median 32, L pulled halfway
     if cls=='bare metal' and raw['C']>15: return (t[0],raw['C'],t[2]),1.   # brass/copper/gold keep their hue+chroma
     if raw['C']<12 and cls not in ('foliage','tree trunk','raw wood','glass'):
-        return (t[0]*.5+raw['L']*.5, raw['C'], t[2]),.6
+        return (max(t[0]*.5+raw['L']*.5, raw['L']) if raw['L']>t[0] else t[0]*.5+raw['L']*.5, raw['C'], t[2]),.6   # whites stay white (Rick whites L95-99)
     return t,1.
 def gains(meas,cls,prev=None,raw=None):
     t,pull=target(cls,raw or meas)

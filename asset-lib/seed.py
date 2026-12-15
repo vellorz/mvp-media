@@ -72,3 +72,5 @@ json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
 S.update({'Television_01':('monitor','plastic',{}),'wall_clock':('clock','plastic',{'wall_clock_glass':G}),'watering_can_metal_01':('jar',BM,{}),'sofa_02':('sofa','leather',{})})
 S.pop('wooden_barrels_01',None)   # scattered set, unmeasurable
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+S.update({'horse_statue_01':('statue','stone',{'horse_statue_01_base':'stone'}),'cement_bag':('sack','paper',{})})
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)

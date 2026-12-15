@@ -3,12 +3,12 @@
  "materials": {
   "basecolor_classic_chandelier_1": {
    "cls": "bare metal",
-   "Lgain": 0.66,
+   "Lgain": 1.017,
    "Cgain": 1.0,
    "Dgain": 1.5,
    "smooth": 0,
    "tgt": [
-    66.9,
+    86.7,
     8.2
    ],
    "meas_r0": {
@@ -18,10 +18,10 @@
     "Lsd": 8.99
    },
    "meas_r1": {
-    "L": 73.33,
+    "L": 85.49,
     "C": 8.25,
-    "hf": 0.95,
-    "Lsd": 9.69
+    "hf": 1.04,
+    "Lsd": 10.53
    }
   },
   "lamps_classic_chandelier_1": {

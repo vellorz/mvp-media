@@ -14,11 +14,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| watering_can_metal_01 | bare metal | 47/10/2.0 | 48.6/5.1/3.3/-78.7 | 46.7/7.1/2.0/-81.9 |
+| watering_can_metal_01 | bare metal | 47/10/2.0 | 48.6/5.1/3.3/-78.7 | 47.1/7.1/2.0/-81.9 |
 
 ## Adjustment applied (params/watering_can_metal_01.json)
 
-- watering_can_metal_01: cls bare metal, Lgain 1.067, Cgain 0.863, Dgain 0.867, smooth 0
+- watering_can_metal_01: cls bare metal, Lgain 1.094, Cgain 0.863, Dgain 0.864, smooth 0
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

@@ -1110,7 +1110,7 @@
     179.9098700284958
    ],
    "polycount": 844,
-   "default_material_class": "fabric",
+   "default_material_class": "paper",
    "material_classes": {},
    "fetch": "phfetch.py model cement_bag 1k",
    "params": "params/cement_bag.json",
@@ -1582,7 +1582,7 @@
     219.97890953571186
    ],
    "polycount": 22388,
-   "default_material_class": "bare metal",
+   "default_material_class": "stone",
    "material_classes": {
     "horse_statue_01_base": "stone"
    },
@@ -1591,7 +1591,7 @@
    "status": "near",
    "blueprint": "blueprints/horse_statue_01.md",
    "sheet": "sheets/horse_statue_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): horse_statue_01_base:L38/55,C30/15"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): horse_statue_01_base:L47/55,C32/15"
   },
   "plastic_crate_01": {
    "rick_class": "crate",

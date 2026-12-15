@@ -12,11 +12,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| painted_wooden_cabinet | painted wood | 56/40/1.7 | 85.1/5.8/5.0/101.3 | 63.1/9.8/2.2/102.5 |
+| painted_wooden_cabinet | painted wood | 56/40/1.7 | 85.1/5.8/5.0/101.3 | 84.3/6.1/3.1/99.5 |
 
 ## Adjustment applied (params/painted_wooden_cabinet.json)
 
-- painted_wooden_cabinet: cls painted wood, Lgain 0.545, Cgain 1.622, Dgain 0.378, smooth 0.8
+- painted_wooden_cabinet: cls painted wood, Lgain 1.017, Cgain 0.981, Dgain 0.532, smooth 0.8
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

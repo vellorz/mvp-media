@@ -12,11 +12,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| Armchair_01 | fabric | 48/54/2.0 | 68.6/1.0/4.3/0.0 | 60.8/1.0/2.4/90.0 |
+| Armchair_01 | fabric | 48/54/2.0 | 68.6/1.0/4.3/0.0 | 69.0/1.0/2.6/90.0 |
 
 ## Adjustment applied (params/ArmChair_01.json)
 
-- Armchair_01: cls fabric, Lgain 0.755, Cgain 1.0, Dgain 0.688, smooth 0
+- Armchair_01: cls fabric, Lgain 0.974, Cgain 1.0, Dgain 0.675, smooth 0
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

@@ -3,12 +3,12 @@
  "materials": {
   "kite_shield_body": {
    "cls": "painted wood",
-   "Lgain": 0.842,
-   "Cgain": 1.624,
-   "Dgain": 0.3,
+   "Lgain": 1.014,
+   "Cgain": 0.908,
+   "Dgain": 0.382,
    "smooth": 0.8,
    "tgt": [
-    60.4,
+    64.7,
     3.6
    ],
    "meas_r0": {
@@ -18,23 +18,17 @@
     "Lsd": 23.33
    },
    "meas_r1": {
-    "L": 55.69,
-    "C": 8.6,
-    "hf": 4.6,
-    "Lsd": 17.49
-   },
-   "meas_r2": {
-    "L": 56.08,
-    "C": 8.6,
-    "hf": 4.6,
-    "Lsd": 17.63
+    "L": 63.92,
+    "C": 4.47,
+    "hf": 3.55,
+    "Lsd": 21.88
    }
   },
   "kite_shield_clamps_and_trim": {
    "cls": "bare metal",
-   "Lgain": 2.768,
-   "Cgain": 1.697,
-   "Dgain": 0.3,
+   "Lgain": 1.809,
+   "Cgain": 0.976,
+   "Dgain": 0.472,
    "smooth": 0,
    "tgt": [
     35.9,
@@ -47,16 +41,10 @@
     "Lsd": 9.58
    },
    "meas_r1": {
-    "L": 40.39,
-    "C": 7.07,
-    "hf": 5.9,
-    "Lsd": 15.38
-   },
-   "meas_r2": {
-    "L": 45.1,
-    "C": 8.06,
-    "hf": 5.86,
-    "Lsd": 15.73
+    "L": 27.84,
+    "C": 5.39,
+    "hf": 4.98,
+    "Lsd": 13.42
    }
   }
  },

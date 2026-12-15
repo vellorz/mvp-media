@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| painted_wooden_chair_01 | painted wood | 56/40/1.7 | 94.5/1.0/1.6/0.0 | 70.6/2.2/1.7/116.6 |
+| painted_wooden_chair_01 | painted wood | 56/40/1.7 | 94.5/1.0/1.6/0.0 | 100.0/0.0/1.6/0.0 |
 
 ## Adjustment applied (params/painted_wooden_chair_01.json)
 
-- painted_wooden_chair_01: cls painted wood, Lgain 0.409, Cgain 2.053, Dgain 0.942, smooth 0.8
+- painted_wooden_chair_01: cls painted wood, Lgain 0.933, Cgain 1.0, Dgain 1.0, smooth 0.8
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

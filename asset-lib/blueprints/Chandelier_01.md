@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| basecolor_classic_chandelier_1 | bare metal | 47/10/2.0 | 86.7/8.2/0.8/104.0 | 69.8/8.2/0.9/104.0 |
+| basecolor_classic_chandelier_1 | bare metal | 47/10/2.0 | 86.7/8.2/0.8/104.0 | 86.3/8.2/1.0/104.0 |
 
 ## Adjustment applied (params/Chandelier_01.json)
 
-- basecolor_classic_chandelier_1: cls bare metal, Lgain 0.66, Cgain 1.0, Dgain 1.5, smooth 0
+- basecolor_classic_chandelier_1: cls bare metal, Lgain 1.017, Cgain 1.0, Dgain 1.5, smooth 0
 - lamps_classic_chandelier_1: cls glass
 
 ## Notes

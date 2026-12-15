@@ -2,11 +2,15 @@
  "rick_class": "sack",
  "materials": {
   "cement_bag": {
-   "cls": "fabric",
-   "Lgain": 0.417,
-   "Cgain": 1.076,
-   "Dgain": 0.621,
-   "smooth": 0,
+   "cls": "paper",
+   "Lgain": 1.118,
+   "Cgain": 0.86,
+   "Dgain": 0.908,
+   "smooth": 0.5,
+   "tgt": [
+    72.5,
+    36.7
+   ],
    "meas_r0": {
     "L": 65.88,
     "C": 47.85,
@@ -14,10 +18,10 @@
     "Lsd": 6.55
    },
    "meas_r1": {
-    "L": 56.47,
-    "C": 55.01,
-    "hf": 2.56,
-    "Lsd": 4.62
+    "L": 75.29,
+    "C": 34.44,
+    "hf": 2.37,
+    "Lsd": 6.64
    }
   }
  },
@@ -27,6 +31,6 @@
   "Cgain": 1.1
  },
  "default": {
-  "cls": "fabric"
+  "cls": "paper"
  }
 }

@@ -12,11 +12,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| tea_set_01 | plastic | 70/35/2.0 | 83.1/4.0/9.8/71.6 | 79.2/4.1/8.1/76.0 |
+| tea_set_01 | plastic | 70/35/2.0 | 83.1/4.0/9.8/71.6 | 84.3/4.1/8.4/76.0 |
 
 ## Adjustment applied (params/tea_set_01.json)
 
-- tea_set_01: cls plastic, Lgain 0.83, Cgain 0.986, Dgain 0.337, smooth 0.8
+- tea_set_01: cls plastic, Lgain 0.956, Cgain 0.986, Dgain 0.334, smooth 0.8
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

@@ -3,12 +3,12 @@
  "materials": {
   "painted_wooden_chair_01": {
    "cls": "painted wood",
-   "Lgain": 0.409,
-   "Cgain": 2.053,
-   "Dgain": 0.942,
+   "Lgain": 0.933,
+   "Cgain": 1.0,
+   "Dgain": 1.0,
    "smooth": 0.8,
    "tgt": [
-    75.3,
+    94.5,
     1.0
    ],
    "meas_r0": {
@@ -18,16 +18,10 @@
     "Lsd": 8.63
    },
    "meas_r1": {
-    "L": 66.27,
-    "C": 2.83,
-    "hf": 1.77,
-    "Lsd": 9.7
-   },
-   "meas_r2": {
-    "L": 65.88,
-    "C": 2.83,
-    "hf": 1.76,
-    "Lsd": 9.64
+    "L": 100.0,
+    "C": 0.0,
+    "hf": 1.28,
+    "Lsd": 10.56
    }
   }
  },

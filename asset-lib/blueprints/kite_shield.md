@@ -13,13 +13,13 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| kite_shield_body | painted wood | 56/40/1.7 | 64.7/3.6/11.3/18.4 | 58.8/7.2/3.1/26.6 |
-| kite_shield_clamps_and_trim | bare metal | 47/10/2.0 | 24.7/5.1/6.6/53.1 | 39.6/7.1/5.7/56.3 |
+| kite_shield_body | painted wood | 56/40/1.7 | 64.7/3.6/11.3/18.4 | 64.1/4.1/3.5/33.7 |
+| kite_shield_clamps_and_trim | bare metal | 47/10/2.0 | 24.7/5.1/6.6/53.1 | 31.8/5.1/5.2/53.1 |
 
 ## Adjustment applied (params/kite_shield.json)
 
-- kite_shield_body: cls painted wood, Lgain 0.842, Cgain 1.624, Dgain 0.3, smooth 0.8
-- kite_shield_clamps_and_trim: cls bare metal, Lgain 2.768, Cgain 1.697, Dgain 0.3, smooth 0
+- kite_shield_body: cls painted wood, Lgain 1.014, Cgain 0.908, Dgain 0.382, smooth 0.8
+- kite_shield_clamps_and_trim: cls bare metal, Lgain 1.809, Cgain 0.976, Dgain 0.472, smooth 0
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

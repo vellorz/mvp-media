@@ -12,12 +12,12 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| rollershutter_door | painted metal | 45/25/2.5 | 78.8/3.6/18.0/-33.7 | 61.2/2.2/3.6/-26.6 |
+| rollershutter_door | painted metal | 45/25/2.5 | 78.8/3.6/18.0/-33.7 | 65.5/2.8/3.8/-26.6 |
 | rollershutter_door_graffiti | trim | - | 69.0/4.1/22.7/-26.6 | 63.1/3.6/12.6/0.0 |
 
 ## Adjustment applied (params/rollershutter_door.json)
 
-- rollershutter_door: cls painted metal, Lgain 0.794, Cgain 2.6, Dgain 0.329, smooth 0.6
+- rollershutter_door: cls painted metal, Lgain 0.905, Cgain 1.116, Dgain 0.318, smooth 0.6
 - rollershutter_door_graffiti: cls trim
 
 ## Notes

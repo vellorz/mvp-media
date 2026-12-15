@@ -37,3 +37,7 @@ Order = slot in the chain. Each item has an env off-switch unless noted.
 - face-state variety pass (T113 s6): cap half-lidded keys (deadpan/annoyed/neutral/smug) <=1 in 3 states per char per shot; >=1 round-eye or teeth state per reaction beat (keys mapped by faces thread 01:38Z).
 - Codex T113 ranked gaps routed: sets s1 harbour light + s3 foreground; motion s2 poses + s7 props; faces s4/s6/s8; camera s5.
 - motion 7vfm7p 7e4bd9b: posebeat.py (after posepass/actpass, before listenpass; ACTS), reactpass needs ACTS (shared read); add ACTS S10_printer:read:652-700:G_journal (page obj per pressinsert).
+- faces outline REVERSAL (AU.27): inkshadow v4.1 ON again (ygfz4h 954e2048, INKSH_AUTO side from lamp via lightside.py), NO inkhead; run lightside.py per blend and feed its signs to skinpass SIDES. Remove inkshadow_off.txt on PC.
+- faces headpass 6491bab3 headroll (pass WORDS + ACTS to headpass); BODYDIR >= e6a51077 (stance cards blegsW1/W2/K1/K2).
+- sets harbourlift yzrarr cafcdecc after rickfinish+storyprop on day.
+- agent specs 2026-12-15_swarm: WALK_SPEC, BODY_SPEC, SHOT_AUDIT (captions missing, sat .24-.30 vs .51-.63, heads 13% vs 22% W, transitions mixed).

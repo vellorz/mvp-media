@@ -19,6 +19,18 @@ if _o0.path.exists(_rl):
             if _im.packed_file: _im.unpack(method='REMOVE')
             _im.filepath = _have[_b]; _im.reload(); _im.pack(); _n += 1
     print('FACERELINK', _dirs, 'relinked', _n, flush=True)
+# EXPOADD (v9 sidecar, sets thread yzrarr df5eef21: Rick interiors mean luma 78-137, #34/#35 115-124; our print shop 83-85):
+# <blend dir>/expoadd.txt lines '<substring of blend name> <stops>' add stops to every scene's view exposure once (idempotent via sc['expoadd']).
+_ea = _o0.path.join(_o0.path.dirname(bpy.data.filepath), 'expoadd.txt')
+if _o0.path.exists(_ea):
+    _bn = _o0.path.basename(bpy.data.filepath)
+    for _l in open(_ea):
+        _p = _l.split()
+        if len(_p) == 2 and _p[0] in _bn:
+            for _sc in bpy.data.scenes:
+                _v = float(_p[1]); _old = float(_sc.get('expoadd', 0.0))
+                _sc.view_settings.exposure += _v - _old; _sc['expoadd'] = _v
+                print('EXPOADD', _bn, _sc.name, _v, 'exposure now', round(_sc.view_settings.exposure, 3), flush=True)
 for sc in bpy.data.scenes:
     sc.render.use_freestyle = False
     for v in sc.view_layers:

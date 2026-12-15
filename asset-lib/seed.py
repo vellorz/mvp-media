@@ -98,3 +98,7 @@ OWN3={'type_case':('cabinet',W,{'ob_wood_dark':'trim','ob_gold':'trim'}),'paper_
 'city_bicycle':('street prop',PM,{'ob_base_black':'trim','ob_iron':'trim'})}
 S.update({k:v+('own-built',) for k,v in OWN3.items()})
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+# own-built batch 4 (Dec 15 ~04:30Z): varied book spines (sets tell "uniform book spines"), INFERRED palette
+OWN4={'book_row':('books','fabric',{'ob_titleband':'trim'}),'book_row_b':('books','fabric',{'ob_titleband':'trim'}),'book_stack':('books','fabric',{'ob_titleband':'trim'})}
+S.update({k:v+('own-built',) for k,v in OWN4.items()})
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)

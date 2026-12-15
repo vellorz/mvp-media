@@ -1049,5 +1049,29 @@
 "ob_iron": "trim"
 },
 "own-built"
+],
+"book_row": [
+"books",
+"fabric",
+{
+"ob_titleband": "trim"
+},
+"own-built"
+],
+"book_row_b": [
+"books",
+"fabric",
+{
+"ob_titleband": "trim"
+},
+"own-built"
+],
+"book_stack": [
+"books",
+"fabric",
+{
+"ob_titleband": "trim"
+},
+"own-built"
 ]
 }

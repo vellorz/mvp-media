@@ -3554,6 +3554,66 @@
    "status": "ok",
    "blueprint": "blueprints/city_bicycle.md",
    "sheet": "sheets/city_bicycle.jpg"
+  },
+  "book_row": {
+   "rick_class": "books",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "book_row",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "fabric",
+   "material_classes": {
+    "ob_titleband": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT book_row",
+   "params": "params/book_row.json",
+   "status": "near",
+   "blueprint": "blueprints/book_row.md",
+   "sheet": "sheets/book_row.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): ob_spine1:L44/48,C38/54 ob_spine2:L49/48,C36/54 ob_spine3:L66/48,C50/54 ob_spine5:L36/48,C43/54 ob_spine7:L53/48,C20/54 ob_spine8:L77/48,C29/54"
+  },
+  "book_row_b": {
+   "rick_class": "books",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "book_row_b",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "fabric",
+   "material_classes": {
+    "ob_titleband": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT book_row_b",
+   "params": "params/book_row_b.json",
+   "status": "near",
+   "blueprint": "blueprints/book_row_b.md",
+   "sheet": "sheets/book_row_b.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): ob_spine1:L45/48,C39/54 ob_spine2:L49/48,C36/54 ob_spine3:L67/48,C50/54 ob_spine6:L64/48,C56/54 ob_spine7:L52/48,C20/54 ob_spine8:L76/48,C29/54"
+  },
+  "book_stack": {
+   "rick_class": "books",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "book_stack",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "fabric",
+   "material_classes": {
+    "ob_titleband": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT book_stack",
+   "params": "params/book_stack.json",
+   "status": "near",
+   "blueprint": "blueprints/book_stack.md",
+   "sheet": "sheets/book_stack.jpg",
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): ob_spine3:L68/48,C52/54 ob_spine4:L47/48,C40/54 ob_spine6:L64/48,C54/54 ob_spine7:L54/48,C20/54 ob_spine8:L77/48,C32/54"
   }
  }
 }

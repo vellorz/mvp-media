@@ -236,7 +236,26 @@ def bicycle_rack_bike():   # INFERRED street prop: simple upright city bicycle (
     for a,b in ((S,BB),(S,H),(BB,(.36,0,.74)),(BB,(-.52,0,.36)),(S,(-.52,0,.36)),(H,(.52,0,.36)),(H,(.42,0,1.0))): P.append(tube(a,b))
     P.append(tube((.42,-.25,1.0),(.42,.25,1.0),.018,K)); P.append(box('saddle',(.22,.1,.05),(-.1,0,.88),K,bev=.02))
     return P
-B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale,'type_case':type_case,'paper_reams':paper_reams,'ink_tins':ink_tins,'post_box':post_box,'newspaper_stand':newspaper_stand,'city_bicycle':bicycle_rack_bike}
+def _books(seed,n,lean=True,stack=False):   # Rick-style varied spines: saturated cloth colours, 3 heights, pale title bands (INFERRED from Rick #21-#25 shelves)
+    import random; r=random.Random(seed); P=[]
+    pal=[(.42,.03,.03),(.02,.12,.32),(.04,.18,.06),(.45,.28,.04),(.30,.10,.02),(.12,.04,.20),(.50,.22,.02),(.05,.20,.22),(.55,.40,.20)]
+    band=mat('titleband',(.50,.38,.15),.6); x=0
+    for i in range(n):
+        c=r.choice(pal); m=mat(f'spine{pal.index(c)}',c,.7)
+        w=r.uniform(.025,.055); h=r.choice((.20,.23,.26,.29))*r.uniform(.95,1.05); d=r.uniform(.15,.19)
+        if stack:
+            z=x; P.append(box('book',(d*1.3,h,w),(r.uniform(-.02,.02),0,z+w/2),m,bev=.004,rot=(0,0,math.radians(r.uniform(-12,12))))); x+=w; continue
+        t=math.radians(r.uniform(-4,4)) if lean and i<n-1 else 0
+        P.append(box('book',(w,d,h),(x+w/2,0,h/2),m,bev=.004,rot=(0,t,0)))
+        for zz in (h*.8,h*.25): P.append(box('band',(w*1.02,.004,.018),(x+w/2,-d/2-.001,zz),band,bev=0,rot=(0,t,0)))
+        x+=w+.002
+    if not stack:
+        for o in P: o.location.x-=x/2
+    return P
+def book_row(): return _books(7,24)
+def book_row_b(): return _books(19,18)
+def book_stack(): return _books(3,7,stack=True)
+B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale,'type_case':type_case,'paper_reams':paper_reams,'ink_tins':ink_tins,'post_box':post_box,'newspaper_stand':newspaper_stand,'city_bicycle':bicycle_rack_bike,'book_row':book_row,'book_row_b':book_row_b,'book_stack':book_stack}
 for aid in (IDS or list(B)):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     objs=B[aid](); finish(aid,objs)

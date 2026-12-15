@@ -68,3 +68,7 @@ S.update({'Barrel_02':('barrel','plastic',{})})
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
 S.update({'Barrel_01':('barrel',PM,{})})   # red oil drum, NOT wood (hue pull had turned it ochre; sets harbour blind Dec 15)
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+# class check on raw renders (Dec 15): fixes
+S.update({'Television_01':('monitor','plastic',{}),'wall_clock':('clock','plastic',{'wall_clock_glass':G}),'watering_can_metal_01':('jar',BM,{}),'sofa_02':('sofa','leather',{})})
+S.pop('wooden_barrels_01',None)   # scattered set, unmeasurable
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)

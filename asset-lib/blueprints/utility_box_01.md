@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| utility_box_01 | painted metal | 45/25/2.5 | 50.6/9.1/1.9/-96.3 | 35.3/7.0/0.6/-98.1 |
+| utility_box_01 | painted metal | 45/25/2.5 | 50.6/9.1/1.9/-96.3 | 52.9/9.0/0.8/-96.3 |
 
 ## Adjustment applied (params/utility_box_01.json)
 
-- utility_box_01: cls painted metal, Lgain 0.413, Cgain 0.86, Dgain 1.5, smooth 0.6
+- utility_box_01: cls painted metal, Lgain 1.078, Cgain 1.003, Dgain 1.261, smooth 0.6
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

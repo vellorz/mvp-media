@@ -2,7 +2,7 @@
 
 - Source: https://polyhaven.com/a/watering_can_metal_01 (CC0 1.0, by ?); fetch: `phfetch.py model watering_can_metal_01 1k`
 - Size (mm): None; polycount None
-- Rick parallel: **jar** (T029 census class); default material class `painted metal`
+- Rick parallel: **jar** (T029 census class); default material class `bare metal`
 - Use: `alib.place("watering_can_metal_01", loc=(x,y,0), rot=deg)` or `alib.place_class("jar", ...)`
 
 ## Rick reference frames (patches marked on Rick #21-#25, 1 fps, 720x1280)
@@ -14,11 +14,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| watering_can_metal_01 | painted metal | 45/25/2.5 | 48.6/5.1/3.3/-78.7 | 34.5/6.1/1.0/-80.5 |
+| watering_can_metal_01 | bare metal | 47/10/2.0 | 48.6/5.1/3.3/-78.7 | 46.7/7.1/2.0/-81.9 |
 
 ## Adjustment applied (params/watering_can_metal_01.json)
 
-- watering_can_metal_01: cls painted metal, Lgain 0.622, Cgain 1.47, Dgain 1.5, smooth 0.6
+- watering_can_metal_01: cls bare metal, Lgain 1.067, Cgain 0.863, Dgain 0.867, smooth 0
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

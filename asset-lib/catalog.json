@@ -1887,29 +1887,6 @@
    "blueprint": "blueprints/rail_track_4m.md",
    "sheet": "sheets/rail_track_4m.jpg"
   },
-  "wooden_barrels_01": {
-   "rick_class": "barrel",
-   "source": "Poly Haven",
-   "url": "https://polyhaven.com/a/wooden_barrels_01",
-   "license": "CC0 1.0",
-   "authors": [
-    "James Ray Cock"
-   ],
-   "name": "Wooden Barrels 01",
-   "dimensions_mm": [
-    4440.432071685791,
-    3344.5359468460083,
-    956.7059241235256
-   ],
-   "polycount": 33142,
-   "default_material_class": "raw wood",
-   "material_classes": {},
-   "fetch": "phfetch.py model wooden_barrels_01 1k",
-   "params": "params/wooden_barrels_01.json",
-   "status": "ok",
-   "blueprint": "blueprints/wooden_barrels_01.md",
-   "sheet": "sheets/wooden_barrels_01.jpg"
-  },
   "Barrel_01": {
    "rick_class": "barrel",
    "source": "Poly Haven",
@@ -2268,7 +2245,7 @@
    "name": "Television_01",
    "dimensions_mm": null,
    "polycount": null,
-   "default_material_class": "painted wood",
+   "default_material_class": "plastic",
    "material_classes": {},
    "fetch": "phfetch.py model Television_01 1k",
    "params": "params/Television_01.json",
@@ -2304,7 +2281,7 @@
    "name": "wall_clock",
    "dimensions_mm": null,
    "polycount": null,
-   "default_material_class": "painted wood",
+   "default_material_class": "plastic",
    "material_classes": {
     "wall_clock_glass": "glass"
    },
@@ -2467,7 +2444,7 @@
    "name": "watering_can_metal_01",
    "dimensions_mm": null,
    "polycount": null,
-   "default_material_class": "painted metal",
+   "default_material_class": "bare metal",
    "material_classes": {},
    "fetch": "phfetch.py model watering_can_metal_01 1k",
    "params": "params/watering_can_metal_01.json",
@@ -2626,7 +2603,7 @@
    "name": "sofa_02",
    "dimensions_mm": null,
    "polycount": null,
-   "default_material_class": "fabric",
+   "default_material_class": "leather",
    "material_classes": {},
    "fetch": "phfetch.py model sofa_02 1k",
    "params": "params/sofa_02.json",

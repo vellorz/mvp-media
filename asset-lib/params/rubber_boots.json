@@ -5,7 +5,7 @@
    "cls": "rubber",
    "Lgain": 0.94,
    "Cgain": 0.4,
-   "Dgain": 0.517,
+   "Dgain": 0.518,
    "smooth": 0,
    "tgt": [
     22.0,
@@ -20,15 +20,15 @@
    "meas_r1": {
     "L": 24.71,
     "C": 5.1,
-    "hf": 1.71,
-    "Lsd": 3.98
+    "hf": 1.7,
+    "Lsd": 3.97
    }
   },
   "rubber_boots_dirty": {
    "cls": "rubber",
    "Lgain": 0.721,
    "Cgain": 0.4,
-   "Dgain": 0.811,
+   "Dgain": 0.816,
    "smooth": 0,
    "tgt": [
     22.0,
@@ -43,8 +43,8 @@
    "meas_r1": {
     "L": 25.88,
     "C": 4.47,
-    "hf": 0.8,
-    "Lsd": 3.4
+    "hf": 0.79,
+    "Lsd": 3.3
    }
   }
  },

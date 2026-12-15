@@ -17,8 +17,8 @@
 
 ## Adjustment applied (params/rubber_boots.json)
 
-- rubber_boots: cls rubber, Lgain 0.94, Cgain 0.4, Dgain 0.517, smooth 0
-- rubber_boots_dirty: cls rubber, Lgain 0.721, Cgain 0.4, Dgain 0.811, smooth 0
+- rubber_boots: cls rubber, Lgain 0.94, Cgain 0.4, Dgain 0.518, smooth 0
+- rubber_boots_dirty: cls rubber, Lgain 0.721, Cgain 0.4, Dgain 0.816, smooth 0
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

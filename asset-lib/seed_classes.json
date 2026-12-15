@@ -446,11 +446,6 @@
 },
 "own-built"
 ],
-"wooden_barrels_01": [
-"barrel",
-"raw wood",
-{}
-],
 "Barrel_01": [
 "barrel",
 "painted metal",
@@ -559,7 +554,7 @@
 ],
 "Television_01": [
 "monitor",
-"painted wood",
+"plastic",
 {}
 ],
 "CashRegister_01": [
@@ -571,7 +566,7 @@
 ],
 "wall_clock": [
 "clock",
-"painted wood",
+"plastic",
 {
 "wall_clock_glass": "glass"
 }
@@ -626,7 +621,7 @@
 ],
 "watering_can_metal_01": [
 "jar",
-"painted metal",
+"bare metal",
 {}
 ],
 "Chandelier_01": [
@@ -676,7 +671,7 @@
 ],
 "sofa_02": [
 "sofa",
-"fabric",
+"leather",
 {}
 ],
 "side_table_01": [

@@ -2,7 +2,7 @@
 
 - Source: https://polyhaven.com/a/sofa_02 (CC0 1.0, by ?); fetch: `phfetch.py model sofa_02 1k`
 - Size (mm): None; polycount None
-- Rick parallel: **sofa** (T029 census class); default material class `fabric`
+- Rick parallel: **sofa** (T029 census class); default material class `leather`
 - Use: `alib.place("sofa_02", loc=(x,y,0), rot=deg)` or `alib.place_class("sofa", ...)`
 
 ## Rick reference frames (patches marked on Rick #21-#25, 1 fps, 720x1280)
@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| sofa_02 | fabric | 48/54/2.0 | 20.8/1.4/1.9/90.0 | 27.8/2.2/2.9/116.6 |
+| sofa_02 | leather | 47/46/0.6 | 20.8/1.4/1.9/90.0 | 26.3/1.4/1.5/90.0 |
 
 ## Adjustment applied (params/sofa_02.json)
 
-- sofa_02: cls fabric, Lgain 9.0, Cgain 0.86, Dgain 1.052, smooth 0
+- sofa_02: cls leather, Lgain 4.269, Cgain 1.0, Dgain 0.3, smooth 0.7
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

@@ -17,6 +17,13 @@
 #   SHOTS, RATE .9, MINGAP 20, RISE 4, HOLD 7, BACK 6, MELT 15, ACTS. Run after actpass/listenpass/gesthold, before propkeep/walkarms/handsmooth.
 import bpy, sys, os, re, json, math
 from mathutils import Vector
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get
 SNAP = E('SNAP', '1') != '0'   # Dec 15 BODY_SPEC (swarm, 16 Rick passages): pose every ~11 f (1.53/s), 2-6 f FRONT-LOADED transition, then an EXACT hold
@@ -32,13 +39,6 @@ HINGE = {'but', 'yet', 'instead', 'until', 'only', 'so', 'then', 'suddenly', 'be
 THINK = {'wonder', 'maybe', 'think', 'thought', 'see', 'why', 'how', 'know', 'knew', 'idea'}
 # poses: (outward HW along the arm's own side, up HW from the shoulder); 'chin' = hand to the chin, 'chest' = palm on own chest
 POSES = {'out': (.55, -.20), 'up': (.40, .22), 'present': (.75, -.50), 'chest': (.02, -.42), 'chin': None}
-
-def _kins(fc, f, v, mode, opts=None):
-    # Blender 4.2: insert() can return None; add the key by hand then
-    kp = fc.keyframe_points.insert(f, v, options=opts) if opts else fc.keyframe_points.insert(f, v)
-    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
-    kp.interpolation = mode
-    return kp
 
 def score(w, nxt):
     s = re.sub(r'[^\w]', '', w); lw = s.lower()
@@ -66,7 +66,7 @@ def key_world(o, f, wp):
     if not o.animation_data.action: o.animation_data.action = bpy.data.actions.new(o.name + 'Action')
     for i in range(3):
         fc = o.animation_data.action.fcurves.find('location', index=i) or o.animation_data.action.fcurves.new('location', index=i)
-        kp = fc.keyframe_points.insert(f, loc[i])
+        kp = _kins(fc, f, loc[i])
         if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, loc[i])
         kp.interpolation = 'LINEAR'
 
@@ -75,7 +75,7 @@ def key_hide(o, f, v):
     if not o.animation_data: o.animation_data_create()
     if not o.animation_data.action: o.animation_data.action = bpy.data.actions.new(o.name + 'Action')
     fc = o.animation_data.action.fcurves.find('hide_render') or o.animation_data.action.fcurves.new('hide_render')
-    kp = fc.keyframe_points.insert(f, v)
+    kp = _kins(fc, f, v)
     if kp: kp.interpolation = 'CONSTANT'
     return fc
 
@@ -110,7 +110,7 @@ def lean_accent(ch, f, deg, sidevec):
     th = math.radians(deg) * sg
     for g in [k.co[0] for k in fr.keyframe_points if a < k.co[0] < z]: pass
     for g, v in ((a, base[a]), (apex, base[apex] + th), (h, base[h] + th), (z, base[z])):
-        kp = _kins(fr, g, v, 'BEZIER')
+        kp = _kins(fr, g, v); kp.interpolation = 'BEZIER'
     fr.update(); return True
 
 def ease(t):

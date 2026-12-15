@@ -14,10 +14,17 @@
 #   LIFT (st:.45,nm:.7,br:1.0 x Rick's brisk foot-lift table), LEGL (1.15 HW), LEGR (.03 HW), FOOTL (.25 HW), FARGREY (.45), FACE (1)
 import bpy, sys, os, re, json, math, zlib
 from mathutils import Vector
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene; E = os.environ.get
 ONLY = set(filter(None, E('SHOTS', '').split(','))); CHS = set(filter(None, E('CHARS', '').split(',')))
 def _lin(fc, f, v):   # Blender 4.2: keyframe_points.insert can return None (Reykjavik smoke test) -> fall back to add()
-    kp = fc.keyframe_points.insert(f, v, options={'REPLACE'})
+    kp = _kins(fc, f, v, options={'REPLACE'})
     if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
     kp.interpolation = 'LINEAR'; return kp
 def kv(s): return {k: float(v) for k, v in (x.split(':') for x in s.split(','))}

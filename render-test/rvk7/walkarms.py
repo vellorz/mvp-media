@@ -9,6 +9,13 @@
 #   blender -b X.blend -P walkarms.py -- OUT.blend     env WALKARMS=0 off, SIGMA (1.6), BUMP (3.0), PEAK (.12), SHOTS
 import bpy, sys, os, re, json, math
 from mathutils import Vector
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 SIG = float(os.environ.get('SIGMA', 1.6)); BUMP = float(os.environ.get('BUMP', 3.0)); PEAK = float(os.environ.get('PEAK', .12))
 
@@ -74,7 +81,7 @@ if os.environ.get('WALKARMS', '1') != '0':
                         for i, fc in enumerate(fcs):
                             for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fc.keyframe_points.remove(k)
                             for f in range(a, b + 1):
-                                kp = fc.keyframe_points.insert(f, R[f][i], options={'FAST'})
+                                kp = _kins(fc, f, R[f][i], options={'FAST'})
                                 if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, R[f][i])
                                 kp.interpolation = 'LINEAR'
                             fc.update()

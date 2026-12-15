@@ -11,19 +11,19 @@
 #   blender -b X.blend -P turnpass.py -- OUT.blend   env TURNPASS=0 off, SHOTS, BODYDIR, MINHOLD 3 (was 6; Codex T105), WIDE 0.
 # Run AFTER every pass that keys face drawings (pairturn, listenpass, eyeline, posepass) and BEFORE headpass (it reads the face-angle runs).
 import bpy, sys, os, re, json
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get
 MINHOLD = int(E('MINHOLD', 3)); WIDE = E('WIDE', '0') == '1'   # MINHOLD: Codex T105 (Dec 14) Rick facing holds as short as 3 f (#12 f690-692); head+torso change on the same frame
 SHOTS = [s for s in E('SHOTS', '').split(',') if s]
 VIEW = {'L2': 'qL', 'L3': 'qL', 'R2': 'qR', 'R3': 'qR'}
 if WIDE: VIEW.update({'L1': 'qL', 'R1': 'qR'})
-
-def _kins(fc, f, v, mode, opts=None):
-    # Blender 4.2: insert() can return None; add the key by hand then
-    kp = fc.keyframe_points.insert(f, v, options=opts) if opts else fc.keyframe_points.insert(f, v)
-    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
-    kp.interpolation = mode
-    return kp
 
 def hfc(o, make=False):
     ad = o.animation_data
@@ -110,7 +110,7 @@ def run():
                     for vv, o in objs.items():
                         for tw in ('', '_SHW'):
                             oo = O.get(o.name + tw)
-                            if oo: k = _kins(hfc(oo, True), f, 0.0 if vv == v else 1.0, 'CONSTANT')
+                            if oo: k = _kins(hfc(oo, True), f, 0.0 if vv == v else 1.0); k.interpolation = 'CONSTANT'
                     if prev is not None: changes += 1
                     prev = v
                 # restore the planned state right after the run (the next run, or the original keys outside our frames)
@@ -118,7 +118,7 @@ def run():
                     for tw in ('', '_SHW'):
                         oo = O.get(o.name + tw)
                         if oo and (f1 + 1) not in want:
-                            k = _kins(hfc(oo, True), f1 + 1, ORIG.get((oo.name, f1 + 1), 1.0), 'CONSTANT')
+                            k = _kins(hfc(oo, True), f1 + 1, ORIG.get((oo.name, f1 + 1), 1.0)); k.interpolation = 'CONSTANT'
                 if (f1 + 1) not in want: prev = None
             nsw += changes
             print('TURNPASS %s %s' % (ch, ' '.join('%d-%d:%s' % tuple(r_) for r_ in runs)))

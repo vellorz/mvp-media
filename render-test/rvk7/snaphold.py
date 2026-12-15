@@ -13,6 +13,13 @@
 # faces thread can land head moves on the same frames.
 import bpy, sys, os, re, json, math, random, zlib
 from mathutils import Vector
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get
 THR = float(E('THR', .05)); VSET = float(E('VSET', .006)); MAXSEG = int(E('MAXSEG', 12)); SNAPF = int(E('SNAPF', 4))
@@ -91,6 +98,10 @@ def run():
                 Tn = max(1, min(e - s0, RN.choice((3, 4, 4, 5, 6) if big else (2, 3, 3, 4, 4, 5)) if SNAPF == 4 else SNAPF))
                 for g in range(s0 + 1, e + 1): out[g] = ('snap', held, e, (g - s0) / Tn)
                 snaps.append(s0 + 1); held = e; f = e + 1
+            for t in T:   # the plan above was sampled WITH any F-modifiers; they are baked into the keys now, so drop them (no double motion)
+                for c in t[2]:
+                    if c:
+                        for m in list(c.modifiers): c.modifiers.remove(m)
             # write: every frame of the shot (outside busy) = held pose, or a cubic-out blend into the next pose
             nkeys = 0
             for t in T:
@@ -104,7 +115,7 @@ def run():
                         v = [None if V[p0][i] is None else V[p0][i] + (V[p1][i] - V[p0][i]) * w for i in range(3)]
                     for i, c in enumerate(cs):
                         if c is None or v[i] is None: continue
-                        kp = c.keyframe_points.insert(g, v[i], options={'REPLACE', 'FAST'})
+                        kp = _kins(c, g, v[i], options={'REPLACE', 'FAST'})
                         if kp is None: c.keyframe_points.add(1); kp = c.keyframe_points[-1]; kp.co = (g, v[i])
                         kp.interpolation = 'LINEAR'; nkeys += 1
                 for c in cs:

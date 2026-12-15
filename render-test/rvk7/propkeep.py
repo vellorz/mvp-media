@@ -7,15 +7,15 @@
 # the chest on its own side, z kept); the bezier mids b3/b3b of that arm are clamped the same way at side*XMIN/2.
 #   blender -b X.blend -P propkeep.py -- OUT.blend   env PROPKEEP=0 off, SHOTS, XMIN .05 (m); ACTS (same as actpass) spans +-6 f are left alone. Run after gestsnap/gesthold/actpass, before walkarms/handsmooth.
 import bpy, sys, os, re
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 XMIN = float(os.environ.get('XMIN', .05)); SHOTS = [s for s in os.environ.get('SHOTS', '').split(',') if s]
-
-def _kins(fc, f, v, mode, opts=None):
-    # Blender 4.2: insert() can return None; add the key by hand then
-    kp = fc.keyframe_points.insert(f, v, options=opts) if opts else fc.keyframe_points.insert(f, v)
-    if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
-    kp.interpolation = mode
-    return kp
 
 def shown(o):
     ad = o.animation_data; fc = ad.action.fcurves.find('hide_render') if ad and ad.action else None
@@ -52,8 +52,8 @@ def run():
             bad = [f for f in F if fc.evaluate(f) * side < xm]
             vals = {f: fc.evaluate(f) for f in range(F[0], F[-1] + 1)}
             for f in range(F[0], F[-1] + 1):
-                if f in F and vals[f] * side < xm: _kins(fc, f, side * xm, 'LINEAR')
-                elif f in F: _kins(fc, f, vals[f], 'LINEAR')
+                if f in F and vals[f] * side < xm: _kins(fc, f, side * xm).interpolation = 'LINEAR'
+                elif f in F: _kins(fc, f, vals[f]).interpolation = 'LINEAR'
             hand_done = hand_done or nm == '_h3'; n += 1; print('PROPKEEP %s%s%s prop %s: %d frames held on its own side (x >= %.2f), f%d-%d' % (ch, nm, sd, m.group(3), len(bad), xm, bad[0], bad[-1]))
     print('PROPKEEP targets clamped', n)
 
@@ -85,7 +85,7 @@ def key_world(o, f, wp):
     loc = pm.inverted() @ wp if pm else wp
     for i in range(3):
         fc = o.animation_data.action.fcurves.find('location', index=i) or o.animation_data.action.fcurves.new('location', index=i)
-        kp = _kins(fc, f, loc[i], 'LINEAR')
+        kp = _kins(fc, f, loc[i]); kp.interpolation = 'LINEAR'
 
 def propclear():
     if os.environ.get('PROPCLEAR', '1') == '0': return

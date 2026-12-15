@@ -293,5 +293,27 @@ def post(out):
     return n
 
 
+def streak_built(out=None):
+    """BUILT blends (hats already made by post): tag each <inst>_hat3r tree with its fn (same kind lookup as post), then streak.
+       blender -b X.blend -P hat3d_rick.py -- X.blend STREAK"""
+    import bpy
+    CJ = json.load(open(os.environ.get('CASTJSON', '/root/cc/src/cast.json'))); CJ = CJ.get('chars', CJ); objs = []
+    for h in [o for o in bpy.data.objects if o.name.endswith('_hat3r')]:
+        inst = h.name[:-6]; hp = bpy.data.objects.get(inst + '_hp')
+        kind = next((m.name.split('_h_')[0] for o in (hp.children if hp else []) if o.name.startswith(inst + '_d_') and o.type == 'MESH'
+                     for m in o.data.materials if m and '_h_' in m.name), None)
+        rk = (CJ.get(kind) or {}).get('rick')
+        H = HAT3D_KIND.get(kind) or HAT3D.get(rk)
+        if not H: continue
+        for o in [h] + list(h.children_recursive):
+            o['hatfn'] = H['fn']
+            if o.type in ('MESH', 'CURVE'): objs.append(o)
+    n = streak_shots(objs); print('HATSTREAK_BUILT', n, 'objects', len(objs))
+    if out: bpy.ops.wm.save_as_mainfile(filepath=out)
+    return n
+
+
 if __name__ == '__main__' and '--' in sys.argv:
-    post(sys.argv[sys.argv.index('--') + 1])
+    _a = sys.argv[sys.argv.index('--') + 1:]
+    if len(_a) > 1 and _a[1] == 'STREAK': streak_built(_a[0])
+    else: post(_a[0])

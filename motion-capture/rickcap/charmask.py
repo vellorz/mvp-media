@@ -127,6 +127,17 @@ def static_gate(F, A, plate_path, outdir, fps, overscan, thr, min_area, persist,
         return p
     P = [fit(p) for p in P]
     SH = []
+    if shadows and shadow_strength in (None, 'auto'):
+        # calibrate on clip frame 0 (= key A) vs plate where the first shadow pass is solid and no character covers it
+        q0 = sorted(glob.glob(os.path.join(shadows, '*.png')))[0]; im = cv2.imread(q0, cv2.IMREAD_UNCHANGED)
+        al = fit(im[..., 3] if im.ndim == 3 and im.shape[2] == 4 else 255 - (im if im.ndim == 2 else cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2GRAY)))
+        sel = (al > 200) & (A[0] < 20)
+        if sel.sum() > 50:
+            r = F[0].astype(np.float32).mean(2)[sel] / np.maximum(P[0].astype(np.float32).mean(2)[sel], 1)
+            shadow_strength = float(np.clip(1 - np.median(r), 0, 0.95))
+        else:
+            shadow_strength = 0.5
+        print('shadow strength (auto, from frame 0 vs plate):', round(shadow_strength, 3), 'px', int(sel.sum()))
     if shadows:   # per-frame Blender character-shadow passes: RGBA -> alpha darkens the plate by shadow_strength; grey/RGB -> multiply (white = no shadow)
         for q in sorted(glob.glob(os.path.join(shadows, '*.png'))):
             im = cv2.imread(q, cv2.IMREAD_UNCHANGED)
@@ -171,7 +182,7 @@ def static_gate(F, A, plate_path, outdir, fps, overscan, thr, min_area, persist,
         vw.write(vis)
     vw.release()
     verdict = 'FAIL' if fail_frames else 'PASS'
-    json.dump(dict(verdict=verdict, fail_frames=fail_frames, align=align, plate_frames=len(P), thr=thr, min_area=min_area, persist=persist, frames=rep),
+    json.dump(dict(verdict=verdict, fail_frames=fail_frames, align=align, shadow_strength=shadow_strength if shadows else None, plate_frames=len(P), thr=thr, min_area=min_area, persist=persist, frames=rep),
               open(os.path.join(outdir, 'gate.json'), 'w'), indent=1)
     print('GATE', verdict, 'align', align, 'fail frames:', fail_frames[:20])
     return verdict
@@ -213,7 +224,7 @@ def main():
     for k in ('key0', 'key1', 'mask0', 'mask1', 'plate'): ap.add_argument('--' + k)
     ap.add_argument('--device', default='cpu', help='cuda on the PC'); ap.add_argument('--ckpt', default=os.environ.get('SAM2_CKPT', '/home/user/models/sam2.1_hiera_small.pt'))
     ap.add_argument('--shadows', help='folder of per-frame Blender shadow passes (NNNN.png), multiplied onto the plate before the gate diff')
-    ap.add_argument('--shadow-strength', type=float, default=0.5, help='darkening for RGBA shadow alpha (grey/RGB passes multiply directly)')
+    ap.add_argument('--shadow-strength', default='auto', help="darkening for RGBA shadow alpha: number, or auto = measured on clip frame 0 (key A) vs plate (grey/RGB passes multiply directly)")
     ap.add_argument('--locked', action='store_true', help='locked camera with an ANIMATED plate (video or frame folder): exact per-frame gate')
     ap.add_argument('--overscan', type=float, default=1.15, help='plate still bigger than the clip: centre-crop 1/overscan')
     ap.add_argument('--gate-thr', type=int, default=40); ap.add_argument('--gate-area', type=float, default=0.0003); ap.add_argument('--gate-persist', type=int, default=3)
@@ -257,7 +268,7 @@ def main():
     print('done', a.out)
     if a.plate:
         if a.locked or os.path.splitext(a.plate)[1].lower() in ('.png', '.jpg', '.jpeg', '.tif', '.tiff'):
-            if static_gate(F, A, a.plate, a.out, fps, a.overscan, a.gate_thr, a.gate_area, a.gate_persist, a.shadows, a.shadow_strength) == 'FAIL':
+            if static_gate(F, A, a.plate, a.out, fps, a.overscan, a.gate_thr, a.gate_area, a.gate_persist, a.shadows, a.shadow_strength if a.shadow_strength == 'auto' else float(a.shadow_strength)) == 'FAIL':
                 raise SystemExit(2)   # PC rerolls the clip
         else:
             anomaly(F, A, a.plate, a.out, fps)

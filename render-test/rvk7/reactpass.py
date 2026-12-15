@@ -75,6 +75,14 @@ if os.environ.get('REACT', '1') != '0':
             sc.frame_set(fe); v = w2c(sc, cam, pos(p, fe))
             if not (0 < v.x < 1 and 0 < v.y < 1 and v.z > 0): continue
             evs.append((fe, p.name, v.x, thrower, pos(p, fe))); print('REACT event', S, p.name, 'pop', fa, 'event', fe, 'thrower', sorted(thrower))
+        # Codex T113 sec.7 (Rick #35 f_005): a READ is shared: the nearest other on-screen character turns 3/4 toward the reader and leans in
+        for q in [x.split(':') for x in os.environ.get('ACTS', '').split(',') if x.count(':') >= 2]:
+            if q[1] == 'read' and q[0].startswith(S + '_') and O.get(q[0] + '_hp') and '-' in q[2]:
+                r0 = int(q[2].split('-')[0]); sc.frame_set(r0); rp = O[q[0] + '_hp'].matrix_world.translation.copy()
+                others = sorted((c for c in chars if c != q[0]), key=lambda c: (O[c + '_hp'].matrix_world.translation - rp).length)
+                if others:
+                    evs.append((r0 - LAG, q[0] + ' (read)', w2c(sc, cam, rp).x, {c for c in chars if c not in others[:1]}, rp))
+                    print('REACT share-read', S, q[0], '->', others[0], 'f', r0)
         done = set()
         for fe, pn, ex, thrower, ep in sorted(evs, key=lambda e: e[0]):
             w0 = fe + LAG; w1 = min(b - 2, w0 + HOLD)
@@ -116,7 +124,8 @@ if os.environ.get('REACT', '1') != '0':
                 if n:
                     done.add(ch); nre += 1; ln = ''
                     sv = (cam.matrix_world.to_3x3() @ __import__('mathutils').Vector((1, 0, 0))) * (1 if ex > cx else -1)   # screen side of the event
-                    if RLEAN > 0 and sv.length > 1e-3 and lean_accent(ch, w0 + 1, RLEAN, sv.normalized()): ln = ' + lean %d deg' % RLEAN
+                    seated = any(re.search(r'(sit|blegsS)', o.name) and hfc(o) and hfc(o).evaluate(w0) < .5 for o in O if o.name.startswith(ch + '_'))
+                    if RLEAN > 0 and not seated and sv.length > 1e-3 and lean_accent(ch, w0 + 1, RLEAN, sv.normalized()): ln = ' + lean %d deg' % RLEAN
                     print('REACT', S, ch, '->', ang, 'toward', pn, 'f', w0, '-', w1, '(%d drawings)%s' % (n, ln))
     print('REACT events', nev, 'reactions', nre)
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('REACT_OK', OUT)

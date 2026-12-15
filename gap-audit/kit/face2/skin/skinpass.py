@@ -35,6 +35,10 @@ def scene_tints(sc=None):
     best, bw = None, 0.0
     for o in sc.objects:
         if o.type != 'LIGHT' or o.hide_render: continue
+        try:
+            import lightside as _ls
+            if not _ls.lights_chars(o): continue   # set-only fills (harbourlift light linking) are not the face key
+        except ImportError: pass
         d = o.data; c = tuple(d.color); w = d.energy * (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) * (50 if d.type == 'SUN' else 1)
         if getattr(d, 'use_temperature', False) and hasattr(d, 'temperature'): pass
         if w > bw: best, bw = c, w

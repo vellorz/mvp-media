@@ -9,6 +9,16 @@ import bpy, json, os, re
 from mathutils import Vector
 
 
+def lights_chars(o):
+    """False when light linking keeps this lamp OFF the character cards (sets harbourlift rkHL_* fills/backs exclude rkHL_chars):
+    such a lamp lights the set only, so it must not pick the face shade side or the skin key colour."""
+    ll = getattr(o, 'light_linking', None); rc = ll.receiver_collection if ll else None
+    if rc is None: return True
+    states = [it.light_linking.link_state for it in rc.collection_objects] + [it.light_linking.link_state for it in rc.collection_children]
+    if not states: return True
+    return not all(st == 'EXCLUDE' for st in states)   # receivers listed only to EXCLUDE them = the characters (harbourlift)
+
+
 def _shots(sc):
     raw = sc.get('shots')
     if raw is None: return {'ALL': (sc.frame_start, sc.frame_end)}
@@ -38,7 +48,7 @@ def sides(sc=None):
         c = _centroid(S, f) or (cam.matrix_world @ Vector((0, 0, -5)))
         best, bw = None, 0.0
         for o in sc.objects:
-            if o.type != 'LIGHT' or o.hide_render: continue
+            if o.type != 'LIGHT' or o.hide_render or not lights_chars(o): continue
             d = o.data; col = d.color; lum = .2126 * col[0] + .7152 * col[1] + .0722 * col[2]
             if d.type == 'SUN':
                 w = d.energy * lum * 50; v = (o.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized()

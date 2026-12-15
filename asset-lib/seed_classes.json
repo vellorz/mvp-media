@@ -1177,5 +1177,22 @@
 "ob_red": "red paint"
 },
 "own-built"
+],
+"rick_galleon_v2": [
+"ship",
+"painted wood",
+{
+"ob_hull_charcoal_pl": "trim",
+"ob_hull_terracotta_pl": "painted wood",
+"ob_trim_gold": "trim",
+"ob_wood_pl": "raw wood",
+"ob_wood_dark": "trim",
+"ob_sail_cream_seam": "canvas",
+"ob_sail_reef": "trim",
+"ob_rope": "trim",
+"ob_window_dark": "trim",
+"ob_lantern_glow": "trim"
+},
+"own-built"
 ]
 }

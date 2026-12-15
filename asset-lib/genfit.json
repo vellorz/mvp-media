@@ -1016,6 +1016,15 @@
 "score": 63,
 "band": "check"
 },
+"rick_galleon_v2": {
+"solidity": 0.553,
+"thin": 0.1,
+"parts": 1,
+"fine": 4.76,
+"sep": 15.1,
+"score": 63,
+"band": "check"
+},
 "rick_rowboat": {
 "solidity": 0.718,
 "thin": 0.001,

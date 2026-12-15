@@ -419,7 +419,97 @@ def printed_sheet():   # HELD/PRESS (S10): single fresh printed sheet, slight cu
         for k in range(8): P.append(box('col',(.11,.007,.002),(cx,.07-k*.03,.004+.02*(cx/.15)**2),Ink,bev=0))
     P.append(_grip('L',(-.14,0,.01))); P.append(_grip('R',(.14,0,.01)))
     return P
-B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale,'type_case':type_case,'paper_reams':paper_reams,'ink_tins':ink_tins,'post_box':post_box,'newspaper_stand':newspaper_stand,'city_bicycle':bicycle_rack_bike,'book_row':book_row,'book_row_b':book_row_b,'book_stack':book_stack,'rick_galleon':rick_galleon,'rick_rowboat':rick_rowboat,'letter_bundle':letter_bundle,'folded_newspaper':folded_newspaper,'held_book_open':held_book_open,'hand_lantern':hand_lantern,'candelabra_bold':candelabra_bold,'catalogue_booklet':catalogue_booklet,'catalogue_open':catalogue_open,'printed_sheet':printed_sheet}
+def pmat(name,col,rough=.65,plank=.32,board=3.2,line=.55,weather=.18,axes='XZ',seam_only=False):
+    """Planked / seamed surface (sets readers Dec 15: smooth own-built hull read as 'flat untextured box' vs a scan).
+    Brick texture on two object axes = plank rows (height `plank`) with butt joints every `board` m; dark seam lines
+    (multiply `line`), low-frequency noise weathering (+-weather), fine grain streaks. Rick look: clean, readable lines, no grime."""
+    m=bpy.data.materials.get('ob_'+name)
+    if m: return m
+    m=bpy.data.materials.new('ob_'+name); m.use_nodes=True; nt=m.node_tree; N=nt.nodes; Lk=nt.links; p=N['Principled BSDF']
+    p.inputs['Roughness'].default_value=rough
+    tc=N.new('ShaderNodeTexCoord'); sx=N.new('ShaderNodeSeparateXYZ'); cb=N.new('ShaderNodeCombineXYZ'); Lk.new(tc.outputs['Object'],sx.inputs[0])
+    Lk.new(sx.outputs[axes[0]],cb.inputs['X']); Lk.new(sx.outputs[axes[1]],cb.inputs['Y'])
+    br=N.new('ShaderNodeTexBrick'); br.offset=.5; br.squash=1
+    br.inputs['Color1'].default_value=(1,1,1,1); br.inputs['Color2'].default_value=(.93,.93,.93,1); br.inputs['Mortar'].default_value=(line,line,line,1)
+    br.inputs['Scale'].default_value=1; br.inputs['Mortar Size'].default_value=.018; br.inputs['Mortar Smooth'].default_value=.3
+    br.inputs['Brick Width'].default_value=board if not seam_only else plank; br.inputs['Row Height'].default_value=plank if not seam_only else 50.
+    Lk.new(cb.outputs[0],br.inputs['Vector'])
+    nz=N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=.35; nz.inputs['Detail'].default_value=3; Lk.new(tc.outputs['Object'],nz.inputs['Vector'])
+    mr=N.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value=1-weather; mr.inputs['To Max'].default_value=1+weather*.6; Lk.new(nz.outputs['Fac'],mr.inputs['Value'])
+    gr=N.new('ShaderNodeTexWave'); gr.wave_type='BANDS'; gr.bands_direction='X'; gr.inputs['Scale'].default_value=2.5; gr.inputs['Distortion'].default_value=8
+    gr.inputs['Detail'].default_value=2; Lk.new(cb.outputs[0],gr.inputs['Vector'])
+    gm=N.new('ShaderNodeMapRange'); gm.inputs['To Min'].default_value=.90; gm.inputs['To Max'].default_value=1.; Lk.new(gr.outputs['Fac'],gm.inputs['Value'])
+    m1=N.new('ShaderNodeMix'); m1.data_type='RGBA'; m1.blend_type='MULTIPLY'; m1.inputs['Factor'].default_value=1
+    m1.inputs[6].default_value=(*col,1); Lk.new(br.outputs['Color'],m1.inputs[7])
+    m2=N.new('ShaderNodeVectorMath'); m2.operation='SCALE'; Lk.new(m1.outputs[2],m2.inputs[0]); Lk.new(mr.outputs[0],m2.inputs['Scale'])
+    m3=N.new('ShaderNodeVectorMath'); m3.operation='SCALE'; Lk.new(m2.outputs[0],m3.inputs[0]); Lk.new(gm.outputs[0],m3.inputs['Scale'])
+    Lk.new(m3.outputs[0],p.inputs['Base Color'])
+    bp=N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.25; Lk.new(br.outputs['Fac'],bp.inputs['Height']); Lk.new(bp.outputs['Normal'],p.inputs['Normal'])
+    m['alib_col']=list(col); return m
+def _railrun(L,B,D,sheer,stern_h,h,t,m,cap,ns=30,xmin=-.5,xmax=.5):
+    P=[]
+    for i in range(ns):
+        u0=.5+xmin+(xmax-xmin)*i/ns; u1=.5+xmin+(xmax-xmin)*(i+1)/ns; u=(u0+u1)/2
+        top=D+sheer*D*(2*u-1)**2+(stern_h if u<.18 else stern_h*max(0,(.28-u)/.10) if u<.28 else 0)
+        w=_hw(u,B); x=(u-.5)*L; ln=(u1-u0)*L*1.04
+        dw=(_hw(u1,B)-_hw(u0,B)); ang=math.atan2(dw,(u1-u0)*L)
+        for sd in (-1,1):
+            P.append(box('bulwark',(ln,t,h),(x,sd*(w-t/2),top+h/2),m,bev=.01,rot=(0,0,sd*ang)))
+            P.append(box('railcap',(ln,t*1.6,.09),(x,sd*(w-t/2),top+h+.045),cap,bev=.015,rot=(0,0,sd*ang)))
+    return P
+def rick_galleon_v2():   # v2 after sets readers (scan won 8/8 vs v1 'flat untextured box'): planked banded hull, bulwarks + gold rail,
+    # carved stern transom with windows + lantern, quarter galleries, gold-framed gun ports, beakhead, mast tops + crow's nest,
+    # bellied seamed sails with reef band; rigging stays sparse + thick (Rick T135)
+    Ch=pmat('hull_charcoal_pl',(.04,.036,.032),.7,board=5.,weather=.22); Tc=pmat('hull_terracotta_pl',(.42,.10,.04),.65,board=5.,line=.62)
+    Gd=mat('trim_gold',(.50,.33,.07),.45,metal=.35); Wd=pmat('wood_pl',COL['wood'],.65,plank=.24,board=5.,line=.70)
+    Wk=mat('wood_dark',COL['wood_dark'],.7,.15); Dk=mat('window_dark',(.02,.025,.035),.3)
+    Sl=pmat('sail_cream_seam',(.62,.52,.33),.9,plank=.75,line=.78,weather=.10,axes='YZ',seam_only=True)
+    Rf=mat('sail_reef',(.50,.40,.24),.9,cloth=True); Rp=mat('rope',(.30,.22,.12),.9); Lm=mat('lantern_glow',(1.,.7,.3),.4); P=[]
+    Lm.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.6,.2,1); Lm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=4
+    L,B,D=25.,7.,4.2; SH=.12; ST=2.2
+    P.append(_hull('hull',L,B,D,sheer=SH,stern_h=ST,mats=[Ch,Tc,Gd,Wd],bands=[.42,.70,.84]))
+    P+=_railrun(L,B,D,SH,ST,.85,.14,Tc,Gd,xmin=-.47,xmax=.40)
+    for x in (-7.5,-4.5,-1.5,1.5,4.5):
+        zz=D*.6; u=x/L+.5; t=math.asin(min(1,(1-zz/D)**(1/1.6))); yy=_hw(u,B)*math.cos(t)
+        for sd in (-1,1):
+            P.append(box('portframe',(.75,.08,.6),(x,sd*(yy+.01),zz),Gd,bev=.03)); P.append(box('port',(.52,.12,.38),(x,sd*(yy+.03),zz),Dk,bev=.02))
+    # stern transom (carved look = layered gold frames), windows, lantern, quarter galleries
+    xs=-L/2+.25; zt=D+ST
+    P.append(box('transom',(.35,B*.62,ST+1.6),(xs,0,D+(ST+1.6)/2-.3),Tc,bev=.06))
+    P.append(box('transom_trim',(.40,B*.66,.18),(xs,0,zt+1.25),Gd,bev=.05)); P.append(box('transom_trim2',(.40,B*.66,.14),(xs,0,D+.15),Gd,bev=.04))
+    for y in (-1.2,0,1.2):
+        P.append(box('swin_frame',(.42,.85,.85),(xs-.03,y,zt+.35),Gd,bev=.05)); P.append(box('swin',(.46,.6,.6),(xs-.04,y,zt+.35),Dk,bev=.03))
+    P.append(cyl('lantern_post',.06,.9,(xs+.3,0,zt+1.8),Wk,verts=8)); P.append(box('lantern',(.35,.35,.5),(xs+.3,0,zt+2.4),Lm,bev=.05))
+    P.append(cyl('lantern_cap',.24,.12,(xs+.3,0,zt+2.72),Gd,verts=4))
+    for sd in (-1,1):
+        w=_hw(.08,B); P.append(box('gallery',(1.6,.7,1.3),(-L/2+1.4,sd*(w+.15),zt+.2),Tc,bev=.08))
+        P.append(box('gallery_trim',(1.7,.75,.14),(-L/2+1.4,sd*(w+.15),zt+.9),Gd,bev=.04))
+        P.append(box('gallery_win',(1.1,.05,.5),(-L/2+1.4,sd*(w+.51),zt+.25),Dk,bev=.02))
+    # beakhead + bowsprit
+    bpy.ops.mesh.primitive_cone_add(radius1=.55,radius2=.12,depth=2.2,location=(L/2+.6,0,D*.9),rotation=(0,math.radians(78),0),vertices=12)
+    c=bpy.context.active_object; c.data.materials.append(Gd); P.append(c)
+    P.append(_stay('bowsprit',(L/2-1,0,D*.95),(L/2+5,0,D+2.3),.24,Wd))
+    masts=[(5.5,19,11.5),(-.5,22,13.),(-7.,15,9.)]
+    for i,(x,h,yw) in enumerate(masts):
+        z0=D; P.append(cyl('mast',.34,h,(x,0,z0+h/2),Wd,verts=16))
+        for k,(zf,wf,hf) in enumerate(((.30,1.,.30),(.62,.8,.26),(.88,.55,.14))):
+            if i==2 and k==2: continue
+            zy=z0+h*zf+h*hf; ww=yw*wf
+            P.append(_stay('yard',(x,-ww/2,zy),(x,ww/2,zy),.17,Wd))
+            sl=_sail('sail',ww*.95,h*hf*.95,(x+.35,0,zy-h*hf/2),Sl,belly=.20); P.append(sl)
+            P.append(box('reef',(.05,ww*.93,.22),(x+.30,0,zy-.35),Rf,bev=.01))
+            if k<2:   # top platform at the mast head of this section
+                P.append(cyl('top',1.05 if k==0 else .75,.16,(x,0,zy+.35),Wk,verts=20))
+        if i==1:   # crow's nest on the main mast
+            zc=z0+h*.88+.2; P.append(cyl('nest',.75,.85,(x,0,zc),Wk,verts=20)); P.append(cyl('nest_rim',.80,.12,(x,0,zc+.45),Gd,verts=20))
+        top=(x,0,z0+h*.97)
+        P.append(_stay('stay',top,(x+5.5 if i<2 else x+6.5,0,D+.4) if i else (L/2+4.5,0,D+2.1),.07,Rp))
+        for sd in (-1,1):
+            w=_hw(x/L+.5,B)
+            P.append(_stay('shroud',(x,0,z0+h*.62),(x-1.,sd*w*.95,D+.9),.07,Rp)); P.append(_stay('shroud',(x,0,z0+h*.62),(x+1.,sd*w*.95,D+.9),.07,Rp))
+    P.append(box('flagpole',(.1,.1,2.2),(-L/2+.6,0,zt+2.9),Wd)); P.append(box('flag',(1.5,.04,.85),(-L/2-.2,0,zt+3.6),Tc,bev=.01))
+    return P
+B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale,'type_case':type_case,'paper_reams':paper_reams,'ink_tins':ink_tins,'post_box':post_box,'newspaper_stand':newspaper_stand,'city_bicycle':bicycle_rack_bike,'book_row':book_row,'book_row_b':book_row_b,'book_stack':book_stack,'rick_galleon':rick_galleon,'rick_rowboat':rick_rowboat,'rick_galleon_v2':rick_galleon_v2,'letter_bundle':letter_bundle,'folded_newspaper':folded_newspaper,'held_book_open':held_book_open,'hand_lantern':hand_lantern,'candelabra_bold':candelabra_bold,'catalogue_booklet':catalogue_booklet,'catalogue_open':catalogue_open,'printed_sheet':printed_sheet}
 for aid in (IDS or list(B)):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     objs=B[aid](); finish(aid,objs)

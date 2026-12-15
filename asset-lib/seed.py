@@ -117,3 +117,6 @@ OWN6={'letter_bundle':('paper prop','paper',{'ob_envelope':'paper','ob_string_re
 'printed_sheet':('paper prop','paper',{'ob_newsprint':'paper','ob_ink':'trim','ob_red':'red paint'})}
 S.update({k:v+('own-built',) for k,v in OWN6.items()})
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+OWN7={'rick_galleon_v2':('ship','painted wood',{'ob_hull_charcoal_pl':'trim','ob_hull_terracotta_pl':'painted wood','ob_trim_gold':'trim','ob_wood_pl':W,'ob_wood_dark':'trim','ob_sail_cream_seam':'canvas','ob_sail_reef':'trim','ob_rope':'trim','ob_window_dark':'trim','ob_lantern_glow':'trim'})}
+S.update({k:v+('own-built',) for k,v in OWN7.items()})
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)

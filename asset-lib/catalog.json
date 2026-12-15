@@ -5367,6 +5367,44 @@
     "score": 85,
     "band": "keyframe-safe"
    }
+  },
+  "rick_galleon_v2": {
+   "rick_class": "ship",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "rick_galleon_v2",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "painted wood",
+   "material_classes": {
+    "ob_hull_charcoal_pl": "trim",
+    "ob_hull_terracotta_pl": "painted wood",
+    "ob_trim_gold": "trim",
+    "ob_wood_pl": "raw wood",
+    "ob_wood_dark": "trim",
+    "ob_sail_cream_seam": "canvas",
+    "ob_sail_reef": "trim",
+    "ob_rope": "trim",
+    "ob_window_dark": "trim",
+    "ob_lantern_glow": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT rick_galleon_v2",
+   "params": "params/rick_galleon_v2.json",
+   "status": "near",
+   "blueprint": "blueprints/rick_galleon_v2.md",
+   "sheet": "sheets/rick_galleon_v2.jpg",
+   "genfit": {
+    "solidity": 0.553,
+    "thin": 0.1,
+    "parts": 1,
+    "fine": 4.76,
+    "sep": 15.1,
+    "score": 63,
+    "band": "check"
+   },
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): ob_hull_terracotta_pl:L41/56,C39/40 ob_wood_pl:L46/56,C29/34"
   }
  }
 }

@@ -1,0 +1,158 @@
+{
+ "source": "Codex T108 (mvp-bridge outbox 20261214-2116_T108_R1), Rick #21/#23/#24 measured panels + INFERRED Principled values",
+ "measured": {
+  "red_body_L": [
+   45.2,
+   59.4
+  ],
+  "red_body_C": [
+   79.0,
+   101.4
+  ],
+  "white_body_L": [
+   93.8,
+   98.8
+  ],
+  "note": "Rick cars: glossy, broad simplified reflections, no fine reflections; dark tyres, selective chrome; reduce micro detail before reducing saturation"
+ },
+ "paint": {
+  "red": {
+   "base": "#E81424",
+   "metallic": 0,
+   "roughness": 0.32,
+   "coat_weight": 0.32,
+   "coat_roughness": 0.22
+  },
+  "mint": {
+   "base": "#16BC91",
+   "metallic": 0.05,
+   "roughness": 0.34,
+   "coat_weight": 0.3,
+   "coat_roughness": 0.23
+  },
+  "blue": {
+   "base": "#2278CF",
+   "metallic": 0.05,
+   "roughness": 0.33,
+   "coat_weight": 0.3,
+   "coat_roughness": 0.22
+  },
+  "orange": {
+   "base": "#F36A19",
+   "metallic": 0,
+   "roughness": 0.34,
+   "coat_weight": 0.28,
+   "coat_roughness": 0.24
+  },
+  "white": {
+   "base": "#F1F0EA",
+   "metallic": 0,
+   "roughness": 0.36,
+   "coat_weight": 0.25,
+   "coat_roughness": 0.25
+  },
+  "sheriff_green": {
+   "base": "#318843",
+   "metallic": 0,
+   "roughness": 0.36,
+   "coat_weight": 0.25,
+   "coat_roughness": 0.24
+  },
+  "taxi_yellow": {
+   "base": "#F5B820",
+   "metallic": 0,
+   "roughness": 0.35,
+   "coat_weight": 0.28,
+   "coat_roughness": 0.24
+  },
+  "police_dark": {
+   "base": "#202B39",
+   "metallic": 0,
+   "roughness": 0.35,
+   "coat_weight": 0.27,
+   "coat_roughness": 0.24
+  },
+  "black_trim": {
+   "base": "#262A30",
+   "metallic": 0,
+   "roughness": 0.48,
+   "coat_weight": 0.05,
+   "coat_roughness": 0.35
+  },
+  "tyre": {
+   "base": "#242529",
+   "metallic": 0,
+   "roughness": 0.68,
+   "coat_weight": 0,
+   "coat_roughness": null
+  },
+  "alloy_dark": {
+   "base": "#424954",
+   "metallic": 0.75,
+   "roughness": 0.33,
+   "coat_weight": 0.05,
+   "coat_roughness": 0.28
+  },
+  "alloy_bright": {
+   "base": "#B2B9C3",
+   "metallic": 0.9,
+   "roughness": 0.26,
+   "coat_weight": 0,
+   "coat_roughness": null
+  },
+  "chrome": {
+   "base": "#D2D7DD",
+   "metallic": 1,
+   "roughness": 0.23,
+   "coat_weight": 0,
+   "coat_roughness": null
+  },
+  "antique_gold_wheel": {
+   "base": "#D8A649",
+   "metallic": 0.65,
+   "roughness": 0.35,
+   "coat_weight": 0.08,
+   "coat_roughness": 0.28
+  },
+  "upholstery": {
+   "base": "#383A43",
+   "metallic": 0,
+   "roughness": 0.72,
+   "coat_weight": 0,
+   "coat_roughness": null
+  },
+  "dashboard": {
+   "base": "#252832",
+   "metallic": 0,
+   "roughness": 0.62,
+   "coat_weight": 0,
+   "coat_roughness": null
+  }
+ },
+ "glass": {
+  "windshield": {
+   "tint": "#CFDFF5",
+   "transmission": 0.85,
+   "roughness": 0.08,
+   "ior": 1.45
+  },
+  "front_side": {
+   "tint": "#C3D7ED",
+   "transmission": 0.8,
+   "roughness": 0.09,
+   "ior": 1.45
+  },
+  "rear_side": {
+   "tint": "#8DA6C2",
+   "transmission": 0.6,
+   "roughness": 0.12,
+   "ior": 1.45
+  },
+  "rear_windshield": {
+   "tint": "#8197AE",
+   "transmission": 0.55,
+   "roughness": 0.13,
+   "ior": 1.45
+  }
+ }
+}

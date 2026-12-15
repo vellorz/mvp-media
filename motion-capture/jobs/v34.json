@@ -1,0 +1,1396 @@
+[
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_0_other_axe",
+  "char": "axe soldier (brown hat, khaki)",
+  "label": "other",
+  "label_detail": "chops: raises axe overhead and strikes, wood chips fly",
+  "f0": 0,
+  "f1": 46,
+  "hw_px": 165,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "static (slight drift)",
+  "occlusion": "axe overlaps right arm/hand",
+  "pos": [
+   [
+    815,
+    985
+   ],
+   [
+    845,
+    1110
+   ],
+   [
+    790,
+    1290
+   ],
+   [
+    925,
+    1290
+   ],
+   [
+    880,
+    1050
+   ],
+   [
+    905,
+    1025
+   ]
+  ],
+  "neg": [
+   [
+    650,
+    900
+   ],
+   [
+    650,
+    1450
+   ],
+   [
+    1000,
+    1250
+   ],
+   [
+    905,
+    840
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_94_idle_axe",
+  "char": "axe soldier leaning on axe handle",
+  "label": "idle",
+  "label_detail": "smirking lean on axe, small body sway",
+  "f0": 94,
+  "f1": 110,
+  "hw_px": 140,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "pan",
+  "occlusion": "huge tree at left edge",
+  "pos": [
+   [
+    715,
+    1140
+   ],
+   [
+    705,
+    1290
+   ],
+   [
+    665,
+    1480
+   ],
+   [
+    745,
+    1480
+   ],
+   [
+    690,
+    1320
+   ],
+   [
+    660,
+    1330
+   ]
+  ],
+  "neg": [
+   [
+    900,
+    1300
+   ],
+   [
+    850,
+    1600
+   ],
+   [
+    1000,
+    1150
+   ],
+   [
+    600,
+    1700
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_208_gesture_right",
+  "char": "right German soldier on crate (grey helmet)",
+  "label": "gesture",
+  "label_detail": "small arm lift / glasses gag while standing on crate",
+  "f0": 208,
+  "f1": 235,
+  "hw_px": 175,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "left soldier next to him; legs partly hidden by caption",
+  "pos": [
+   [
+    475,
+    1080
+   ],
+   [
+    475,
+    1220
+   ],
+   [
+    440,
+    1410
+   ],
+   [
+    505,
+    1410
+   ],
+   [
+    385,
+    1230
+   ],
+   [
+    375,
+    1300
+   ],
+   [
+    560,
+    1270
+   ],
+   [
+    570,
+    1310
+   ]
+  ],
+  "neg": [
+   [
+    235,
+    1060
+   ],
+   [
+    230,
+    1230
+   ],
+   [
+    650,
+    1170
+   ],
+   [
+    650,
+    1400
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_315_lift_british",
+  "char": "British soldier B (centre) holding dummy-head stick",
+  "label": "lift",
+  "label_detail": "raises helmet-dummy on a stick above the parapet",
+  "f0": 315,
+  "f1": 333,
+  "hw_px": 235,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "dummy head right of him; post at x~455",
+  "pos": [
+   [
+    690,
+    1160
+   ],
+   [
+    680,
+    1330
+   ],
+   [
+    640,
+    1460
+   ],
+   [
+    715,
+    1460
+   ],
+   [
+    800,
+    1300
+   ],
+   [
+    835,
+    1330
+   ]
+  ],
+  "neg": [
+   [
+    900,
+    1180
+   ],
+   [
+    215,
+    1180
+   ],
+   [
+    455,
+    1300
+   ],
+   [
+    650,
+    900
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_339_react_british",
+  "char": "British soldier A (left, moustache)",
+  "label": "react",
+  "label_detail": "sweat drop, eyes widen, wince as dummy is shot",
+  "f0": 339,
+  "f1": 357,
+  "hw_px": 230,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "legs cut by bottom sandbags",
+  "pos": [
+   [
+    215,
+    1170
+   ],
+   [
+    230,
+    1350
+   ],
+   [
+    320,
+    1440
+   ]
+  ],
+  "neg": [
+   [
+    690,
+    1150
+   ],
+   [
+    455,
+    1300
+   ],
+   [
+    300,
+    900
+   ],
+   [
+    900,
+    800
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_354_crouch_british",
+  "char": "British soldier B (centre)",
+  "label": "crouch",
+  "label_detail": "ducks down as the dummy explodes",
+  "f0": 354,
+  "f1": 369,
+  "hw_px": 235,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "shake",
+  "occlusion": "flying debris",
+  "pos": [
+   [
+    690,
+    1170
+   ],
+   [
+    680,
+    1340
+   ],
+   [
+    810,
+    1290
+   ],
+   [
+    850,
+    1295
+   ]
+  ],
+  "neg": [
+   [
+    215,
+    1170
+   ],
+   [
+    455,
+    1300
+   ],
+   [
+    900,
+    800
+   ],
+   [
+    650,
+    900
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_354_crouch_british_2",
+  "char": "British soldier A (left)",
+  "label": "crouch",
+  "label_detail": "ducks down as debris flies",
+  "f0": 354,
+  "f1": 369,
+  "hw_px": 230,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "shake",
+  "occlusion": "flying debris, helmet overlaps",
+  "pos": [
+   [
+    215,
+    1170
+   ],
+   [
+    230,
+    1350
+   ],
+   [
+    320,
+    1440
+   ]
+  ],
+  "neg": [
+   [
+    690,
+    1170
+   ],
+   [
+    455,
+    1300
+   ],
+   [
+    300,
+    900
+   ],
+   [
+    100,
+    1450
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_412_react_gunner",
+  "char": "gunner beside field cannon",
+  "label": "react",
+  "label_detail": "covers ear with hand as cannon fires (flash at ~414)",
+  "f0": 412,
+  "f1": 440,
+  "hw_px": 245,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "pull",
+  "occlusion": "cannon wheel overlaps legs and arm",
+  "pos": [
+   [
+    650,
+    800
+   ],
+   [
+    640,
+    950
+   ],
+   [
+    610,
+    1150
+   ],
+   [
+    690,
+    1150
+   ],
+   [
+    770,
+    800
+   ]
+  ],
+  "neg": [
+   [
+    880,
+    1000
+   ],
+   [
+    900,
+    820
+   ],
+   [
+    500,
+    500
+   ],
+   [
+    450,
+    950
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_462_gesture_seated",
+  "char": "seated soldier on crate (tan face)",
+  "label": "gesture",
+  "label_detail": "raises hand to ear/forehead, holds, then drops arm and grins",
+  "f0": 462,
+  "f1": 496,
+  "hw_px": 270,
+  "facing": "3/4R",
+  "facing_end": "front",
+  "camera": "push",
+  "occlusion": "lamp post at left; small soldier background left",
+  "pos": [
+   [
+    440,
+    760
+   ],
+   [
+    445,
+    990
+   ],
+   [
+    320,
+    915
+   ],
+   [
+    600,
+    1150
+   ],
+   [
+    625,
+    1180
+   ]
+  ],
+  "neg": [
+   [
+    260,
+    720
+   ],
+   [
+    185,
+    1000
+   ],
+   [
+    650,
+    980
+   ],
+   [
+    750,
+    500
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_512_walk_left",
+  "char": "left soldier with glasses (tree-saw scene)",
+  "label": "walk",
+  "label_detail": "steps in from left frame edge and settles",
+  "f0": 512,
+  "f1": 530,
+  "hw_px": 210,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "edge of frame early",
+  "pos": [
+   [
+    155,
+    810
+   ],
+   [
+    155,
+    990
+   ],
+   [
+    150,
+    1120
+   ],
+   [
+    215,
+    1130
+   ]
+  ],
+  "neg": [
+   [
+    385,
+    850
+   ],
+   [
+    500,
+    900
+   ],
+   [
+    300,
+    700
+   ],
+   [
+    300,
+    1250
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_504_other_right",
+  "char": "right soldier sawing tree",
+  "label": "other",
+  "label_detail": "leans and pushes/pulls two-man saw at base of tree",
+  "f0": 504,
+  "f1": 556,
+  "hw_px": 210,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "static",
+  "occlusion": "saw frame crosses arm; tree left",
+  "pos": [
+   [
+    690,
+    920
+   ],
+   [
+    770,
+    1060
+   ],
+   [
+    780,
+    1170
+   ],
+   [
+    830,
+    1200
+   ],
+   [
+    720,
+    1045
+   ],
+   [
+    685,
+    1040
+   ]
+  ],
+  "neg": [
+   [
+    530,
+    900
+   ],
+   [
+    400,
+    880
+   ],
+   [
+    900,
+    800
+   ],
+   [
+    600,
+    1110
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_611_other_painter",
+  "char": "painter soldier",
+  "label": "other",
+  "label_detail": "paints tree trunk with small brush, lantern in other hand",
+  "f0": 611,
+  "f1": 652,
+  "hw_px": 340,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "static",
+  "occlusion": "tree trunk right; head partly off left edge",
+  "pos": [
+   [
+    425,
+    780
+   ],
+   [
+    380,
+    1060
+   ],
+   [
+    320,
+    1300
+   ],
+   [
+    380,
+    1300
+   ],
+   [
+    480,
+    900
+   ],
+   [
+    595,
+    855
+   ],
+   [
+    480,
+    1045
+   ]
+  ],
+  "neg": [
+   [
+    800,
+    1000
+   ],
+   [
+    700,
+    700
+   ],
+   [
+    450,
+    1290
+   ],
+   [
+    270,
+    1450
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_775_lift_german",
+  "char": "German soldier with steaming mug",
+  "label": "lift",
+  "label_detail": "lifts mug up to mouth to drink",
+  "f0": 775,
+  "f1": 790,
+  "hw_px": 310,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "static then push",
+  "occlusion": "pole at right; second soldier behind left",
+  "pos": [
+   [
+    785,
+    760
+   ],
+   [
+    700,
+    1000
+   ],
+   [
+    700,
+    960
+   ],
+   [
+    740,
+    1020
+   ]
+  ],
+  "neg": [
+   [
+    430,
+    780
+   ],
+   [
+    950,
+    700
+   ],
+   [
+    950,
+    1100
+   ],
+   [
+    400,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1004_other_british",
+  "char": "British soldier with plunger at parapet",
+  "label": "other",
+  "label_detail": "swings plunger down onto German helmet and back",
+  "f0": 1004,
+  "f1": 1016,
+  "hw_px": 240,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "static",
+  "occlusion": "second soldier below-right; sandbags lower body",
+  "pos": [
+   [
+    780,
+    1050
+   ],
+   [
+    860,
+    1230
+   ],
+   [
+    880,
+    1140
+   ]
+  ],
+  "neg": [
+   [
+    370,
+    1040
+   ],
+   [
+    970,
+    1500
+   ],
+   [
+    300,
+    1300
+   ],
+   [
+    600,
+    1500
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1004_react_german",
+  "char": "German soldier peeking over sandbags",
+  "label": "react",
+  "label_detail": "bonked (eyes shut), then shot: x-eyes and drops",
+  "f0": 1004,
+  "f1": 1032,
+  "hw_px": 290,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "sandbags hide body; explosion overlay",
+  "pos": [
+   [
+    360,
+    1060
+   ],
+   [
+    360,
+    960
+   ]
+  ],
+  "neg": [
+   [
+    200,
+    1250
+   ],
+   [
+    780,
+    1050
+   ],
+   [
+    300,
+    850
+   ],
+   [
+    600,
+    1250
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1044_lift_german",
+  "char": "German general (spiked helmet) at map table",
+  "label": "lift",
+  "label_detail": "raises tree model overhead then slams it down onto map",
+  "f0": 1044,
+  "f1": 1062,
+  "hw_px": 300,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "table hides legs; officers either side",
+  "pos": [
+   [
+    590,
+    980
+   ],
+   [
+    600,
+    1200
+   ],
+   [
+    420,
+    1120
+   ],
+   [
+    345,
+    1080
+   ],
+   [
+    765,
+    1230
+   ],
+   [
+    755,
+    1305
+   ]
+  ],
+  "neg": [
+   [
+    150,
+    1030
+   ],
+   [
+    890,
+    1000
+   ],
+   [
+    500,
+    1450
+   ],
+   [
+    380,
+    880
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1316_react_left",
+  "char": "left German soldier behind sandbags",
+  "label": "react",
+  "label_detail": "ducks low as bark flies, peeks back up",
+  "f0": 1316,
+  "f1": 1376,
+  "hw_px": 230,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "sandbags hide body; bark debris",
+  "pos": [
+   [
+    610,
+    1230
+   ],
+   [
+    600,
+    1130
+   ]
+  ],
+  "neg": [
+   [
+    790,
+    1210
+   ],
+   [
+    380,
+    1200
+   ],
+   [
+    550,
+    1420
+   ],
+   [
+    700,
+    1060
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1381_react_right",
+  "char": "right German soldier behind sandbags",
+  "label": "react",
+  "label_detail": "flinches, squints and raises arm/fist to shoulder",
+  "f0": 1381,
+  "f1": 1394,
+  "hw_px": 240,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push",
+  "occlusion": "overlaps left soldier",
+  "pos": [
+   [
+    740,
+    1240
+   ],
+   [
+    880,
+    1240
+   ],
+   [
+    895,
+    1185
+   ]
+  ],
+  "neg": [
+   [
+    440,
+    1250
+   ],
+   [
+    500,
+    1470
+   ],
+   [
+    950,
+    1100
+   ],
+   [
+    320,
+    1000
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1406_gesture_back",
+  "char": "back German soldier standing on sandbags",
+  "label": "gesture",
+  "label_detail": "holds arm out to side, stiff stance, small sway",
+  "f0": 1406,
+  "f1": 1435,
+  "hw_px": 280,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push",
+  "occlusion": "front soldier's helmet overlaps lower left",
+  "pos": [
+   [
+    670,
+    995
+   ],
+   [
+    675,
+    1150
+   ],
+   [
+    645,
+    1320
+   ],
+   [
+    720,
+    1320
+   ],
+   [
+    590,
+    1190
+   ],
+   [
+    820,
+    1190
+   ],
+   [
+    860,
+    1190
+   ]
+  ],
+  "neg": [
+   [
+    420,
+    1290
+   ],
+   [
+    600,
+    1550
+   ],
+   [
+    950,
+    1100
+   ],
+   [
+    330,
+    950
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1436_gesture_front",
+  "char": "front German soldier (big helmet)",
+  "label": "gesture",
+  "label_detail": "lowers raised hand from beside helmet",
+  "f0": 1436,
+  "f1": 1450,
+  "hw_px": 360,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push",
+  "occlusion": "body hidden by sandbags; tree left",
+  "pos": [
+   [
+    380,
+    1390
+   ],
+   [
+    330,
+    1620
+   ],
+   [
+    150,
+    1350
+   ],
+   [
+    135,
+    1300
+   ]
+  ],
+  "neg": [
+   [
+    580,
+    1050
+   ],
+   [
+    150,
+    1100
+   ],
+   [
+    500,
+    1750
+   ],
+   [
+    630,
+    1550
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1719_other_observer",
+  "char": "observer soldier in hollow tree tube",
+  "label": "other",
+  "label_detail": "rises up into the tube to the seat (climb)",
+  "f0": 1719,
+  "f1": 1744,
+  "hw_px": 160,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "push",
+  "occlusion": "tube edge cuts body",
+  "pos": [
+   [
+    440,
+    400
+   ],
+   [
+    460,
+    540
+   ]
+  ],
+  "neg": [
+   [
+    560,
+    400
+   ],
+   [
+    700,
+    500
+   ],
+   [
+    450,
+    250
+   ],
+   [
+    600,
+    650
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1749_bend_observer",
+  "char": "observer soldier with binoculars",
+  "label": "bend",
+  "label_detail": "leans into binoculars, head tilts, settles",
+  "f0": 1749,
+  "f1": 1820,
+  "hw_px": 385,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "push",
+  "occlusion": "binoculars cover hands",
+  "pos": [
+   [
+    640,
+    640
+   ],
+   [
+    690,
+    1020
+   ],
+   [
+    460,
+    750
+   ],
+   [
+    425,
+    680
+   ],
+   [
+    445,
+    620
+   ],
+   [
+    660,
+    1160
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    900
+   ],
+   [
+    350,
+    1100
+   ],
+   [
+    1000,
+    800
+   ],
+   [
+    680,
+    1230
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1908_carry_german",
+  "char": "German soldier carrying ladder (left)",
+  "label": "carry",
+  "label_detail": "walks carrying ladder at hip",
+  "f0": 1908,
+  "f1": 1926,
+  "hw_px": 150,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "follows",
+  "occlusion": "ladder crosses legs",
+  "pos": [
+   [
+    350,
+    840
+   ],
+   [
+    395,
+    950
+   ],
+   [
+    365,
+    1120
+   ],
+   [
+    425,
+    1120
+   ]
+  ],
+  "neg": [
+   [
+    760,
+    1050
+   ],
+   [
+    500,
+    1300
+   ],
+   [
+    775,
+    850
+   ],
+   [
+    620,
+    830
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1908_carry_german_2",
+  "char": "German soldier carrying ladder (centre)",
+  "label": "carry",
+  "label_detail": "walks carrying ladder",
+  "f0": 1908,
+  "f1": 1926,
+  "hw_px": 150,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "follows",
+  "occlusion": "ladder crosses legs",
+  "pos": [
+   [
+    620,
+    830
+   ],
+   [
+    640,
+    940
+   ],
+   [
+    620,
+    1100
+   ],
+   [
+    670,
+    1100
+   ]
+  ],
+  "neg": [
+   [
+    760,
+    1050
+   ],
+   [
+    350,
+    840
+   ],
+   [
+    500,
+    1300
+   ],
+   [
+    880,
+    850
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1936_walk_german",
+  "char": "German soldier pulling cannon",
+  "label": "walk",
+  "label_detail": "walks pulling gun carriage by rope",
+  "f0": 1936,
+  "f1": 1952,
+  "hw_px": 200,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "follows",
+  "occlusion": "other soldiers overlap; rope crosses torso",
+  "pos": [
+   [
+    390,
+    840
+   ],
+   [
+    470,
+    940
+   ],
+   [
+    465,
+    1100
+   ],
+   [
+    500,
+    1060
+   ]
+  ],
+  "neg": [
+   [
+    900,
+    1000
+   ],
+   [
+    650,
+    940
+   ],
+   [
+    600,
+    1300
+   ],
+   [
+    280,
+    950
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "34_uvpU0esVoKc.mp4",
+  "id": "34_1978_gesture_german",
+  "char": "German general standing at trench",
+  "label": "gesture",
+  "label_detail": "raises fist and shakes it angrily (steam puffs)",
+  "f0": 1978,
+  "f1": 1999,
+  "hw_px": 330,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static/slight push",
+  "occlusion": "none",
+  "pos": [
+   [
+    540,
+    950
+   ],
+   [
+    540,
+    1200
+   ],
+   [
+    450,
+    1550
+   ],
+   [
+    585,
+    1550
+   ],
+   [
+    355,
+    1100
+   ],
+   [
+    700,
+    1150
+   ],
+   [
+    675,
+    1265
+   ]
+  ],
+  "neg": [
+   [
+    850,
+    1150
+   ],
+   [
+    850,
+    900
+   ],
+   [
+    800,
+    1700
+   ],
+   [
+    515,
+    1650
+   ]
+  ],
+  "quality": 3
+ }
+]

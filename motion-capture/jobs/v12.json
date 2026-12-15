@@ -1,0 +1,1396 @@
+[
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_44_fall_glasses-employee",
+  "char": "glasses employee light-blue (black hair, round glasses)",
+  "label": "fall",
+  "label_detail": "chair drops in from above; arms flung up, then snap down to grip armrests on landing",
+  "f0": 44,
+  "f1": 54,
+  "hw_px": 300,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static (slight shake on landing)",
+  "occlusion": "chair frame overlaps legs",
+  "pos": [
+   [
+    450,
+    610
+   ],
+   [
+    450,
+    850
+   ],
+   [
+    215,
+    640
+   ],
+   [
+    690,
+    640
+   ],
+   [
+    175,
+    540
+   ],
+   [
+    705,
+    540
+   ],
+   [
+    385,
+    900
+   ],
+   [
+    505,
+    900
+   ]
+  ],
+  "neg": [
+   [
+    150,
+    300
+   ],
+   [
+    450,
+    1050
+   ],
+   [
+    800,
+    1000
+   ],
+   [
+    250,
+    850
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_94_lift_boss-grey",
+  "char": "boss grey hair navy suit red tie (seated)",
+  "label": "lift",
+  "label_detail": "raises screen-right hand holding STORAGE keyring up beside shoulder and holds it out",
+  "f0": 94,
+  "f1": 116,
+  "hw_px": 445,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push (slow)",
+  "occlusion": "seated in chair, lower body hidden by desk; arm emerges from behind torso",
+  "pos": [
+   [
+    465,
+    835
+   ],
+   [
+    450,
+    1230
+   ]
+  ],
+  "neg": [
+   [
+    900,
+    800
+   ],
+   [
+    130,
+    1000
+   ],
+   [
+    780,
+    1200
+   ],
+   [
+    600,
+    1520
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_144_walk_boss-grey",
+  "char": "boss grey hair navy suit",
+  "label": "walk",
+  "label_detail": "walks side by side with employee through office toward the door",
+  "f0": 144,
+  "f1": 198,
+  "hw_px": 300,
+  "facing": "front",
+  "facing_end": "3/4L",
+  "camera": "follows (truck/pan with walkers)",
+  "occlusion": "overlaps employee on right; desks/monitors cover lower legs at times",
+  "pos": [
+   [
+    290,
+    805
+   ],
+   [
+    320,
+    1130
+   ],
+   [
+    245,
+    1450
+   ],
+   [
+    345,
+    1450
+   ],
+   [
+    220,
+    1280
+   ]
+  ],
+  "neg": [
+   [
+    605,
+    785
+   ],
+   [
+    610,
+    1100
+   ],
+   [
+    100,
+    1000
+   ],
+   [
+    500,
+    1600
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_144_walk_employee-light-blue",
+  "char": "employee light-blue shirt black hair lanyard",
+  "label": "walk",
+  "label_detail": "walks beside boss through office",
+  "f0": 144,
+  "f1": 176,
+  "hw_px": 370,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "follows (truck/pan)",
+  "occlusion": "overlaps boss on left; desk partitions in front of legs",
+  "pos": [
+   [
+    605,
+    785
+   ],
+   [
+    610,
+    1100
+   ],
+   [
+    545,
+    1300
+   ],
+   [
+    650,
+    1300
+   ],
+   [
+    525,
+    1275
+   ]
+  ],
+  "neg": [
+   [
+    290,
+    805
+   ],
+   [
+    320,
+    1130
+   ],
+   [
+    850,
+    1050
+   ],
+   [
+    500,
+    1600
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_176_react_employee-light-blue",
+  "char": "employee light-blue shirt black hair lanyard",
+  "label": "react",
+  "label_detail": "double take at his old desk: head turns, sweat drop, arm flung out",
+  "f0": 176,
+  "f1": 192,
+  "hw_px": 240,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "follows (truck)",
+  "occlusion": "boss head overlaps on left; monitor hides legs",
+  "pos": [
+   [
+    490,
+    780
+   ],
+   [
+    480,
+    1000
+   ],
+   [
+    490,
+    1130
+   ]
+  ],
+  "neg": [
+   [
+    320,
+    790
+   ],
+   [
+    330,
+    990
+   ],
+   [
+    640,
+    850
+   ],
+   [
+    300,
+    1300
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_206_reach_boss-grey",
+  "char": "boss grey hair navy suit",
+  "label": "reach",
+  "label_detail": "extends screen-left arm to door handle and pushes the door open",
+  "f0": 206,
+  "f1": 224,
+  "hw_px": 300,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "push + pan",
+  "occlusion": "employee head/torso overlaps boss right side",
+  "pos": [
+   [
+    720,
+    920
+   ],
+   [
+    740,
+    1250
+   ],
+   [
+    610,
+    1150
+   ],
+   [
+    535,
+    1170
+   ],
+   [
+    780,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    960,
+    890
+   ],
+   [
+    960,
+    1300
+   ],
+   [
+    350,
+    1100
+   ],
+   [
+    500,
+    1700
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_322_other_guy-teal",
+  "char": "guy teal shirt brown hair (seated)",
+  "label": "other",
+  "label_detail": "swings both feet up onto desk while seated (feet-up pose)",
+  "f0": 322,
+  "f1": 334,
+  "hw_px": 405,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "pull (fast pull-back)",
+  "occlusion": "desk covers legs at start",
+  "pos": [
+   [
+    587,
+    958
+   ],
+   [
+    580,
+    1300
+   ],
+   [
+    415,
+    1270
+   ],
+   [
+    710,
+    1280
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    600
+   ],
+   [
+    900,
+    700
+   ],
+   [
+    290,
+    1430
+   ],
+   [
+    900,
+    1300
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_370_walk_employee-light-blue",
+  "char": "employee light-blue shirt black hair",
+  "label": "walk",
+  "label_detail": "enters from screen-right and leans/bends toward the seated guy, then straightens",
+  "f0": 370,
+  "f1": 390,
+  "hw_px": 240,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "static",
+  "occlusion": "cut off by right frame edge at start; legs below frame",
+  "pos": [
+   [
+    1040,
+    820
+   ],
+   [
+    1030,
+    1150
+   ],
+   [
+    1005,
+    1305
+   ]
+  ],
+  "neg": [
+   [
+    800,
+    800
+   ],
+   [
+    470,
+    1040
+   ],
+   [
+    600,
+    1350
+   ],
+   [
+    900,
+    1500
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_385_lift_guy-teal",
+  "char": "guy teal shirt brown hair (seated, feet on desk)",
+  "label": "lift",
+  "label_detail": "swaps phone for brochure and raises it up beside face",
+  "f0": 385,
+  "f1": 394,
+  "hw_px": 230,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "static",
+  "occlusion": "feet on desk; blue employee leaning in on right",
+  "pos": [
+   [
+    430,
+    840
+   ],
+   [
+    400,
+    1070
+   ],
+   [
+    300,
+    1030
+   ],
+   [
+    340,
+    1080
+   ],
+   [
+    510,
+    1025
+   ],
+   [
+    300,
+    1145
+   ],
+   [
+    230,
+    1160
+   ]
+  ],
+  "neg": [
+   [
+    740,
+    980
+   ],
+   [
+    300,
+    1350
+   ],
+   [
+    150,
+    800
+   ],
+   [
+    100,
+    1100
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_458_lift_boss-grey",
+  "char": "boss grey hair navy suit holding gift box",
+  "label": "lift",
+  "label_detail": "lifts/flips the gift-box lid open with one hand, revealing empty box",
+  "f0": 458,
+  "f1": 474,
+  "hw_px": 510,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push (slow)",
+  "occlusion": "box held in front of torso hides body",
+  "pos": [
+   [
+    540,
+    720
+   ],
+   [
+    420,
+    950
+   ],
+   [
+    330,
+    1100
+   ],
+   [
+    360,
+    1190
+   ],
+   [
+    820,
+    1210
+   ],
+   [
+    465,
+    1600
+   ],
+   [
+    590,
+    1600
+   ]
+  ],
+  "neg": [
+   [
+    520,
+    1350
+   ],
+   [
+    150,
+    900
+   ],
+   [
+    950,
+    1000
+   ],
+   [
+    700,
+    1700
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_490_gesture_boss-grey",
+  "char": "boss grey hair navy suit in doorway",
+  "label": "gesture",
+  "label_detail": "open-palm welcome gesture with screen-left arm, lowers, raises again, lowers",
+  "f0": 490,
+  "f1": 520,
+  "hw_px": 200,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push (slow, over-shoulder)",
+  "occlusion": "foreground character head covers boss lower body/legs",
+  "pos": [
+   [
+    560,
+    830
+   ],
+   [
+    555,
+    1000
+   ],
+   [
+    430,
+    985
+   ],
+   [
+    372,
+    978
+   ]
+  ],
+  "neg": [
+   [
+    600,
+    1350
+   ],
+   [
+    630,
+    680
+   ],
+   [
+    750,
+    900
+   ],
+   [
+    420,
+    880
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_680_turn_coworker-purple",
+  "char": "coworker purple shirt black hair",
+  "label": "turn",
+  "label_detail": "turns from back view to face camera (stare)",
+  "f0": 680,
+  "f1": 690,
+  "hw_px": 250,
+  "facing": "back",
+  "facing_end": "front",
+  "camera": "follows (dolly forward POV)",
+  "occlusion": "none",
+  "pos": [
+   [
+    290,
+    900
+   ],
+   [
+    295,
+    1100
+   ],
+   [
+    265,
+    1400
+   ],
+   [
+    300,
+    1400
+   ]
+  ],
+  "neg": [
+   [
+    130,
+    1000
+   ],
+   [
+    450,
+    1050
+   ],
+   [
+    400,
+    1200
+   ],
+   [
+    550,
+    1550
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_680_turn_coworker-white",
+  "char": "coworker white shirt brown hair (seated, right)",
+  "label": "turn",
+  "label_detail": "turns head round to stare at camera",
+  "f0": 680,
+  "f1": 700,
+  "hw_px": 230,
+  "facing": "back",
+  "facing_end": "3/4L",
+  "camera": "follows (dolly forward POV)",
+  "occlusion": "green-shirt coworker behind; desk/cup in front",
+  "pos": [
+   [
+    870,
+    950
+   ],
+   [
+    830,
+    1120
+   ]
+  ],
+  "neg": [
+   [
+    740,
+    1000
+   ],
+   [
+    800,
+    1450
+   ],
+   [
+    1000,
+    1300
+   ],
+   [
+    650,
+    1100
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_830_turn_man-green",
+  "char": "man green tie seated at old desk",
+  "label": "turn",
+  "label_detail": "turns head toward standing employee on screen-left and holds",
+  "f0": 830,
+  "f1": 846,
+  "hw_px": 230,
+  "facing": "front",
+  "facing_end": "3/4L",
+  "camera": "static (slight drift)",
+  "occlusion": "chair and desk overlap lower body",
+  "pos": [
+   [
+    580,
+    900
+   ],
+   [
+    585,
+    1100
+   ],
+   [
+    470,
+    1400
+   ],
+   [
+    540,
+    1420
+   ]
+  ],
+  "neg": [
+   [
+    160,
+    1000
+   ],
+   [
+    750,
+    1130
+   ],
+   [
+    800,
+    1500
+   ],
+   [
+    850,
+    870
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_900_other_boss-grey",
+  "char": "boss grey hair (head popping round door)",
+  "label": "other",
+  "label_detail": "pops head in round door frame (snap on 898-900) then head bobs/tilts while talking",
+  "f0": 900,
+  "f1": 944,
+  "hw_px": 360,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "push (slow)",
+  "occlusion": "door frame cuts body; only head and shoulder visible",
+  "pos": [
+   [
+    530,
+    1050
+   ],
+   [
+    420,
+    1350
+   ],
+   [
+    500,
+    1430
+   ]
+  ],
+  "neg": [
+   [
+    320,
+    1200
+   ],
+   [
+    150,
+    1100
+   ],
+   [
+    950,
+    1300
+   ],
+   [
+    780,
+    1150
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1055_other_guy-teal",
+  "char": "guy teal shirt (reclined, feet on desk)",
+  "label": "other",
+  "label_detail": "lifts/taps feet on desk while reclined",
+  "f0": 1055,
+  "f1": 1078,
+  "hw_px": 300,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "pull (slow pull-back)",
+  "occlusion": "head partly off right edge",
+  "pos": [
+   [
+    1040,
+    950
+   ],
+   [
+    970,
+    1030
+   ],
+   [
+    650,
+    970
+   ],
+   [
+    650,
+    1050
+   ],
+   [
+    455,
+    1020
+   ],
+   [
+    940,
+    1110
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    1000
+   ],
+   [
+    400,
+    600
+   ],
+   [
+    850,
+    1300
+   ],
+   [
+    790,
+    920
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1239_lift_employee-light-blue",
+  "char": "employee light-blue shirt black hair (seated with drink)",
+  "label": "lift",
+  "label_detail": "snaps cup up to mouth to sip (2-3 frames), holds, lowers cup",
+  "f0": 1239,
+  "f1": 1260,
+  "hw_px": 400,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push (slow)",
+  "occlusion": "teal guy overlaps on left; feet/desk in front",
+  "pos": [
+   [
+    660,
+    900
+   ],
+   [
+    750,
+    1300
+   ],
+   [
+    520,
+    1160
+   ],
+   [
+    575,
+    1165
+   ],
+   [
+    840,
+    1200
+   ],
+   [
+    630,
+    1400
+   ]
+  ],
+  "neg": [
+   [
+    380,
+    950
+   ],
+   [
+    950,
+    1000
+   ],
+   [
+    500,
+    1600
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1300_walk_employee-light-blue",
+  "char": "employee light-blue shirt black hair",
+  "label": "walk",
+  "label_detail": "walks in through door toward camera",
+  "f0": 1300,
+  "f1": 1320,
+  "hw_px": 180,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "follows (pan + push)",
+  "occlusion": "desk in foreground covers feet later",
+  "pos": [
+   [
+    600,
+    890
+   ],
+   [
+    600,
+    1060
+   ],
+   [
+    570,
+    1200
+   ],
+   [
+    620,
+    1200
+   ],
+   [
+    555,
+    1130
+   ]
+  ],
+  "neg": [
+   [
+    750,
+    950
+   ],
+   [
+    500,
+    1450
+   ],
+   [
+    450,
+    1050
+   ],
+   [
+    900,
+    1200
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1320_bend_employee-light-blue",
+  "char": "employee light-blue shirt black hair",
+  "label": "bend",
+  "label_detail": "turns and bends forward over the empty desk",
+  "f0": 1320,
+  "f1": 1336,
+  "hw_px": 300,
+  "facing": "3/4R",
+  "facing_end": "profileR",
+  "camera": "pan",
+  "occlusion": "desk overlaps lower body",
+  "pos": [
+   [
+    780,
+    870
+   ],
+   [
+    770,
+    1130
+   ],
+   [
+    790,
+    1400
+   ],
+   [
+    740,
+    1350
+   ]
+  ],
+  "neg": [
+   [
+    600,
+    1000
+   ],
+   [
+    1050,
+    1000
+   ],
+   [
+    900,
+    1200
+   ],
+   [
+    450,
+    1450
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1430_walk_coworker-purple",
+  "char": "coworker purple shirt glasses",
+  "label": "walk",
+  "label_detail": "walks across foreground past camera",
+  "f0": 1430,
+  "f1": 1446,
+  "hw_px": 340,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "truck (lateral)",
+  "occlusion": "yellow coworker crosses/overlaps",
+  "pos": [
+   [
+    180,
+    920
+   ],
+   [
+    180,
+    1230
+   ],
+   [
+    130,
+    1600
+   ],
+   [
+    225,
+    1600
+   ],
+   [
+    100,
+    1250
+   ],
+   [
+    265,
+    1250
+   ]
+  ],
+  "neg": [
+   [
+    485,
+    920
+   ],
+   [
+    40,
+    1300
+   ],
+   [
+    400,
+    1700
+   ],
+   [
+    500,
+    1200
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1430_walk_coworker-yellow",
+  "char": "coworker yellow shirt black hair",
+  "label": "walk",
+  "label_detail": "walks across foreground past camera",
+  "f0": 1430,
+  "f1": 1446,
+  "hw_px": 350,
+  "facing": "front",
+  "facing_end": "3/4L",
+  "camera": "truck (lateral)",
+  "occlusion": "purple coworker crosses/overlaps",
+  "pos": [
+   [
+    850,
+    890
+   ],
+   [
+    850,
+    1230
+   ],
+   [
+    815,
+    1600
+   ],
+   [
+    895,
+    1600
+   ],
+   [
+    775,
+    1250
+   ],
+   [
+    925,
+    1250
+   ]
+  ],
+  "neg": [
+   [
+    1060,
+    900
+   ],
+   [
+    600,
+    1100
+   ],
+   [
+    700,
+    1700
+   ],
+   [
+    485,
+    920
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1430_walk_employee-light-blue",
+  "char": "employee light-blue shirt (background in doorway)",
+  "label": "walk",
+  "label_detail": "walks out through the career-room door",
+  "f0": 1430,
+  "f1": 1466,
+  "hw_px": 170,
+  "facing": "3/4R",
+  "facing_end": "back",
+  "camera": "truck then push",
+  "occlusion": "passes behind the two foreground coworkers",
+  "pos": [
+   [
+    485,
+    920
+   ],
+   [
+    560,
+    1080
+   ],
+   [
+    590,
+    1200
+   ],
+   [
+    520,
+    1125
+   ]
+  ],
+  "neg": [
+   [
+    180,
+    920
+   ],
+   [
+    850,
+    890
+   ],
+   [
+    620,
+    850
+   ],
+   [
+    420,
+    1150
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1588_walk_boss-grey",
+  "char": "boss grey hair navy suit",
+  "label": "walk",
+  "label_detail": "small step/leg swing turning toward electrical panel",
+  "f0": 1588,
+  "f1": 1604,
+  "hw_px": 345,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "pan (slow)",
+  "occlusion": "none",
+  "pos": [
+   [
+    555,
+    830
+   ],
+   [
+    550,
+    1160
+   ],
+   [
+    490,
+    1500
+   ],
+   [
+    590,
+    1500
+   ]
+  ],
+  "neg": [
+   [
+    120,
+    1300
+   ],
+   [
+    790,
+    850
+   ],
+   [
+    330,
+    1250
+   ],
+   [
+    800,
+    1600
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1606_reach_boss-grey",
+  "char": "boss grey hair navy suit",
+  "label": "reach",
+  "label_detail": "raises screen-right arm and swings electrical panel door open (fast 4-frame swing 1617-1621)",
+  "f0": 1606,
+  "f1": 1624,
+  "hw_px": 420,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "pan",
+  "occlusion": "none",
+  "pos": [
+   [
+    350,
+    820
+   ],
+   [
+    340,
+    1200
+   ],
+   [
+    300,
+    1600
+   ],
+   [
+    420,
+    1600
+   ],
+   [
+    215,
+    1460
+   ]
+  ],
+  "neg": [
+   [
+    650,
+    1050
+   ],
+   [
+    60,
+    1300
+   ],
+   [
+    800,
+    1700
+   ],
+   [
+    800,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1718_sit_boss-grey",
+  "char": "boss grey hair navy suit",
+  "label": "sit",
+  "label_detail": "walks two steps to chair and sits down",
+  "f0": 1718,
+  "f1": 1744,
+  "hw_px": 300,
+  "facing": "3/4R",
+  "facing_end": "front",
+  "camera": "push + pan",
+  "occlusion": "head top cut by frame at start",
+  "pos": [
+   [
+    310,
+    780
+   ],
+   [
+    320,
+    1080
+   ],
+   [
+    240,
+    1350
+   ],
+   [
+    290,
+    1320
+   ],
+   [
+    345,
+    1265
+   ]
+  ],
+  "neg": [
+   [
+    60,
+    1200
+   ],
+   [
+    530,
+    900
+   ],
+   [
+    950,
+    1300
+   ],
+   [
+    600,
+    1700
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "12_0m6G8pDtzNs.mp4",
+  "id": "v12_1744_react_boss-grey",
+  "char": "boss grey hair navy suit (seated)",
+  "label": "react",
+  "label_detail": "startle: eyes pop wide, body stiffens while seated",
+  "f0": 1744,
+  "f1": 1762,
+  "hw_px": 350,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push (fast)",
+  "occlusion": "chair frame around legs",
+  "pos": [
+   [
+    630,
+    890
+   ],
+   [
+    620,
+    1160
+   ],
+   [
+    480,
+    1500
+   ],
+   [
+    625,
+    1600
+   ],
+   [
+    455,
+    1340
+   ]
+  ],
+  "neg": [
+   [
+    770,
+    1200
+   ],
+   [
+    300,
+    1100
+   ],
+   [
+    970,
+    900
+   ],
+   [
+    850,
+    1700
+   ]
+  ],
+  "quality": 1
+ }
+]

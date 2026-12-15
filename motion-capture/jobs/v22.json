@@ -1,0 +1,1230 @@
+[
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_0_other_inventor-red",
+  "char": "inventor red quilted coat headband",
+  "label": "other",
+  "label_detail": "cranks a hand drill into the device panel, body leaning in, arms pumping",
+  "f0": 0,
+  "f1": 24,
+  "hw_px": 330,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "push (slow)",
+  "occlusion": "device box in front of hands; grass covers feet",
+  "pos": [
+   [
+    415,
+    830
+   ],
+   [
+    290,
+    1120
+   ],
+   [
+    460,
+    1110
+   ],
+   [
+    530,
+    1100
+   ],
+   [
+    255,
+    1450
+   ],
+   [
+    360,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    700,
+    800
+   ],
+   [
+    750,
+    1300
+   ],
+   [
+    100,
+    1300
+   ],
+   [
+    600,
+    1550
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_100_walk_foreground-soldier",
+  "char": "foreground soldier yellow tabard grey helmet",
+  "label": "walk",
+  "label_detail": "marches toward camera at front of army (one leg kicked up per step)",
+  "f0": 100,
+  "f1": 150,
+  "hw_px": 130,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "follows (drone glide)",
+  "occlusion": "other soldiers behind; lower leg sometimes cut by frame",
+  "pos": [
+   [
+    265,
+    1555
+   ],
+   [
+    265,
+    1690
+   ],
+   [
+    245,
+    1830
+   ]
+  ],
+  "neg": [
+   [
+    130,
+    1500
+   ],
+   [
+    400,
+    1300
+   ],
+   [
+    620,
+    1450
+   ],
+   [
+    350,
+    1850
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_100_walk_second-soldier",
+  "char": "second soldier yellow tabard right of palanquin",
+  "label": "walk",
+  "label_detail": "marches toward camera beside palanquin",
+  "f0": 100,
+  "f1": 150,
+  "hw_px": 90,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "follows (drone glide)",
+  "occlusion": "palanquin and crowd behind",
+  "pos": [
+   [
+    470,
+    1340
+   ],
+   [
+    470,
+    1440
+   ],
+   [
+    440,
+    1530
+   ],
+   [
+    490,
+    1490
+   ]
+  ],
+  "neg": [
+   [
+    560,
+    1250
+   ],
+   [
+    380,
+    1350
+   ],
+   [
+    620,
+    1450
+   ],
+   [
+    470,
+    1650
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_208_gesture_soldier-ginger",
+  "char": "soldier ginger beard green tunic navy cap",
+  "label": "gesture",
+  "label_detail": "raises sword arm and brandishes sword while talking",
+  "f0": 208,
+  "f1": 222,
+  "hw_px": 250,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "truck (slow)",
+  "occlusion": "blue soldier on left, chainmail soldier on right",
+  "pos": [
+   [
+    480,
+    850
+   ],
+   [
+    490,
+    1150
+   ],
+   [
+    440,
+    1060
+   ],
+   [
+    515,
+    1090
+   ],
+   [
+    455,
+    1450
+   ],
+   [
+    515,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    180,
+    1000
+   ],
+   [
+    850,
+    1100
+   ],
+   [
+    300,
+    1500
+   ],
+   [
+    700,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_238_carry_inventor-red",
+  "char": "inventor red quilted coat headband",
+  "label": "carry",
+  "label_detail": "pushes/wheels the device round the corner, body leaning forward",
+  "f0": 238,
+  "f1": 270,
+  "hw_px": 240,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "pan + follows",
+  "occlusion": "device box covers lower body and hands",
+  "pos": [
+   [
+    490,
+    1050
+   ],
+   [
+    425,
+    1200
+   ],
+   [
+    480,
+    1205
+   ],
+   [
+    530,
+    1210
+   ],
+   [
+    430,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    700,
+    1200
+   ],
+   [
+    960,
+    950
+   ],
+   [
+    150,
+    1300
+   ],
+   [
+    600,
+    1600
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_290_walk_commander-navy",
+  "char": "commander navy studded armour plumed helmet",
+  "label": "walk",
+  "label_detail": "walks with the inventor, beside device",
+  "f0": 290,
+  "f1": 340,
+  "hw_px": 300,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "follows",
+  "occlusion": "inventor and device on right; grass hides feet",
+  "pos": [
+   [
+    365,
+    880
+   ],
+   [
+    360,
+    1250
+   ],
+   [
+    330,
+    1600
+   ],
+   [
+    370,
+    1600
+   ]
+  ],
+  "neg": [
+   [
+    710,
+    1050
+   ],
+   [
+    150,
+    1200
+   ],
+   [
+    600,
+    1700
+   ],
+   [
+    870,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_290_carry_inventor-red",
+  "char": "inventor red quilted coat headband",
+  "label": "carry",
+  "label_detail": "walks behind commander pushing the device",
+  "f0": 290,
+  "f1": 340,
+  "hw_px": 210,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "follows",
+  "occlusion": "commander overlaps on left; device box on right",
+  "pos": [
+   [
+    710,
+    1050
+   ],
+   [
+    660,
+    1260
+   ],
+   [
+    670,
+    1290
+   ]
+  ],
+  "neg": [
+   [
+    365,
+    880
+   ],
+   [
+    360,
+    1250
+   ],
+   [
+    900,
+    1200
+   ],
+   [
+    870,
+    800
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_392_carry_inventor-red",
+  "char": "inventor red quilted coat headband",
+  "label": "carry",
+  "label_detail": "carries/pushes the device frame forward (seen behind device)",
+  "f0": 392,
+  "f1": 432,
+  "hw_px": 250,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "follows (low angle)",
+  "occlusion": "device box covers torso and arms; only head and legs visible",
+  "pos": [
+   [
+    750,
+    860
+   ],
+   [
+    760,
+    1310
+   ],
+   [
+    745,
+    1450
+   ],
+   [
+    815,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    650,
+    1200
+   ],
+   [
+    300,
+    850
+   ],
+   [
+    900,
+    1000
+   ],
+   [
+    1000,
+    1400
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_392_walk_commander-navy",
+  "char": "commander navy studded armour",
+  "label": "walk",
+  "label_detail": "walks beside the device (low angle)",
+  "f0": 392,
+  "f1": 432,
+  "hw_px": 260,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "follows (low angle)",
+  "occlusion": "head cut by top of crop; device on right",
+  "pos": [
+   [
+    200,
+    1050
+   ],
+   [
+    130,
+    1450
+   ],
+   [
+    235,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    400,
+    1000
+   ],
+   [
+    650,
+    1200
+   ],
+   [
+    50,
+    1700
+   ],
+   [
+    300,
+    1700
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_432_lift_inventor-red",
+  "char": "inventor red quilted coat headband",
+  "label": "lift",
+  "label_detail": "reaches up and lifts/tilts the device frame (fast 2-frame snaps at 440 and 449)",
+  "f0": 432,
+  "f1": 470,
+  "hw_px": 190,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "push + pan",
+  "occlusion": "cart frame in front of legs",
+  "pos": [
+   [
+    720,
+    870
+   ],
+   [
+    740,
+    1050
+   ],
+   [
+    650,
+    920
+   ],
+   [
+    610,
+    870
+   ],
+   [
+    710,
+    1180
+   ]
+  ],
+  "neg": [
+   [
+    400,
+    900
+   ],
+   [
+    900,
+    850
+   ],
+   [
+    500,
+    1200
+   ],
+   [
+    900,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_620_other_inventor-red",
+  "char": "inventor red quilted coat (close-up)",
+  "label": "other",
+  "label_detail": "twists the bowstring windlass with both arms",
+  "f0": 620,
+  "f1": 650,
+  "hw_px": 700,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push (close)",
+  "occlusion": "wooden frame and wheel overlap arms; head cut at top",
+  "pos": [
+   [
+    650,
+    560
+   ],
+   [
+    700,
+    900
+   ],
+   [
+    510,
+    760
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    500
+   ],
+   [
+    350,
+    1000
+   ],
+   [
+    900,
+    1300
+   ],
+   [
+    800,
+    500
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_656_walk_inventor-red",
+  "char": "inventor red quilted coat",
+  "label": "walk",
+  "label_detail": "walks forward through the grass toward spilled arrows",
+  "f0": 656,
+  "f1": 700,
+  "hw_px": 200,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "pull (slow)",
+  "occlusion": "head cut at top; cart pole crosses",
+  "pos": [
+   [
+    510,
+    1000
+   ],
+   [
+    500,
+    1150
+   ],
+   [
+    565,
+    1150
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    900
+   ],
+   [
+    830,
+    1000
+   ],
+   [
+    500,
+    1400
+   ],
+   [
+    700,
+    1200
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_735_bend_soldier-green",
+  "char": "soldier green tunic wide-brim helmet",
+  "label": "bend",
+  "label_detail": "bends down and reaches for the rope coil on the ground",
+  "f0": 735,
+  "f1": 756,
+  "hw_px": 300,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "push (slow)",
+  "occlusion": "grass and spilled arrows at feet; red soldier right",
+  "pos": [
+   [
+    500,
+    780
+   ],
+   [
+    440,
+    1000
+   ],
+   [
+    520,
+    1030
+   ],
+   [
+    550,
+    1030
+   ]
+  ],
+  "neg": [
+   [
+    850,
+    950
+   ],
+   [
+    150,
+    950
+   ],
+   [
+    650,
+    1150
+   ],
+   [
+    300,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_764_other_inventor-red",
+  "char": "inventor red quilted coat (angry, red outline)",
+  "label": "other",
+  "label_detail": "slaps the soldier hand away from the rope",
+  "f0": 764,
+  "f1": 778,
+  "hw_px": 280,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "shake",
+  "occlusion": "other soldiers left; debris flying",
+  "pos": [
+   [
+    650,
+    790
+   ],
+   [
+    640,
+    1000
+   ],
+   [
+    580,
+    870
+   ]
+  ],
+  "neg": [
+   [
+    250,
+    900
+   ],
+   [
+    100,
+    800
+   ],
+   [
+    900,
+    700
+   ],
+   [
+    850,
+    1250
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_880_idle_inventor-red",
+  "char": "inventor red quilted coat (night rain)",
+  "label": "idle",
+  "label_detail": "standing idle, head bob, deadpan blink",
+  "f0": 880,
+  "f1": 905,
+  "hw_px": 420,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push (slow)",
+  "occlusion": "none",
+  "pos": [
+   [
+    420,
+    1040
+   ],
+   [
+    360,
+    1450
+   ],
+   [
+    420,
+    1260
+   ]
+  ],
+  "neg": [
+   [
+    700,
+    800
+   ],
+   [
+    650,
+    1700
+   ],
+   [
+    200,
+    1700
+   ],
+   [
+    800,
+    1400
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_905_throw_inventor-red",
+  "char": "inventor red quilted coat (night rain)",
+  "label": "throw",
+  "label_detail": "throws his coat over the device cart",
+  "f0": 905,
+  "f1": 925,
+  "hw_px": 300,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "pan (whip)",
+  "occlusion": "none at start",
+  "pos": [
+   [
+    530,
+    900
+   ],
+   [
+    515,
+    1250
+   ],
+   [
+    460,
+    1200
+   ],
+   [
+    430,
+    1200
+   ],
+   [
+    520,
+    1700
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    1100
+   ],
+   [
+    750,
+    1050
+   ],
+   [
+    700,
+    1500
+   ],
+   [
+    300,
+    1700
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_941_other_inventor-beige",
+  "char": "inventor beige undershirt",
+  "label": "other",
+  "label_detail": "climbs onto the cart and lies down on top of it",
+  "f0": 941,
+  "f1": 975,
+  "hw_px": 230,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "static",
+  "occlusion": "cart and coat in front of whole body",
+  "pos": [
+   [
+    570,
+    880
+   ],
+   [
+    650,
+    1080
+   ]
+  ],
+  "neg": [
+   [
+    330,
+    950
+   ],
+   [
+    900,
+    900
+   ],
+   [
+    400,
+    1300
+   ],
+   [
+    800,
+    1300
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_1070_gesture_inventor-beige",
+  "char": "inventor beige undershirt (on cart, low angle)",
+  "label": "gesture",
+  "label_detail": "leans over the cart talking to soldier below, small head bobs",
+  "f0": 1070,
+  "f1": 1100,
+  "hw_px": 330,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "push (slow)",
+  "occlusion": "body cut by right edge; soldier head in foreground",
+  "pos": [
+   [
+    745,
+    700
+   ],
+   [
+    900,
+    880
+   ],
+   [
+    700,
+    820
+   ],
+   [
+    685,
+    820
+   ]
+  ],
+  "neg": [
+   [
+    350,
+    1100
+   ],
+   [
+    500,
+    500
+   ],
+   [
+    700,
+    1000
+   ],
+   [
+    300,
+    800
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_1176_run_foreground-soldier",
+  "char": "foreground soldier yellow tabard grey helmet",
+  "label": "run",
+  "label_detail": "charges toward camera with army",
+  "f0": 1176,
+  "f1": 1212,
+  "hw_px": 140,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "pull (backing up)",
+  "occlusion": "other soldiers overlapping; grass at feet",
+  "pos": [
+   [
+    505,
+    1100
+   ],
+   [
+    470,
+    1250
+   ],
+   [
+    480,
+    1330
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    1100
+   ],
+   [
+    700,
+    1150
+   ],
+   [
+    600,
+    800
+   ],
+   [
+    350,
+    1450
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_1217_gesture_soldier-ginger",
+  "char": "soldier ginger beard green tunic navy cap",
+  "label": "gesture",
+  "label_detail": "shouts with arm flung out to the side",
+  "f0": 1217,
+  "f1": 1270,
+  "hw_px": 230,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "static then push",
+  "occlusion": "inventor overlaps on left",
+  "pos": [
+   [
+    855,
+    890
+   ],
+   [
+    850,
+    1080
+   ],
+   [
+    1000,
+    960
+   ],
+   [
+    1060,
+    930
+   ],
+   [
+    830,
+    1300
+   ],
+   [
+    860,
+    1330
+   ]
+  ],
+  "neg": [
+   [
+    590,
+    1000
+   ],
+   [
+    1000,
+    1150
+   ],
+   [
+    700,
+    1400
+   ],
+   [
+    1030,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_1250_bend_commander-navy",
+  "char": "commander navy studded armour plumed helmet",
+  "label": "bend",
+  "label_detail": "leans in toward inventor while scolding, holds",
+  "f0": 1250,
+  "f1": 1272,
+  "hw_px": 230,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "static",
+  "occlusion": "inventor overlaps on right; cart wheel behind",
+  "pos": [
+   [
+    400,
+    880
+   ],
+   [
+    360,
+    1150
+   ],
+   [
+    360,
+    1400
+   ],
+   [
+    390,
+    1330
+   ]
+  ],
+  "neg": [
+   [
+    580,
+    880
+   ],
+   [
+    150,
+    1100
+   ],
+   [
+    480,
+    1300
+   ],
+   [
+    250,
+    1500
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_1324_other_grinning-soldier",
+  "char": "grinning soldier grey helmet behind wall",
+  "label": "other",
+  "label_detail": "rises up behind a low wall, grips its top with both hands, grins (snap rise over 3 frames)",
+  "f0": 1324,
+  "f1": 1340,
+  "hw_px": 350,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "wall hides body below shoulders",
+  "pos": [
+   [
+    450,
+    1630
+   ],
+   [
+    300,
+    1700
+   ],
+   [
+    215,
+    1760
+   ],
+   [
+    660,
+    1760
+   ]
+  ],
+  "neg": [
+   [
+    450,
+    1300
+   ],
+   [
+    150,
+    1600
+   ],
+   [
+    800,
+    1600
+   ],
+   [
+    450,
+    1900
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_1456_grab_inventor-white",
+  "char": "inventor white undershirt headband",
+  "label": "grab",
+  "label_detail": "grabs the pink cover and rips it off the device cart",
+  "f0": 1456,
+  "f1": 1476,
+  "hw_px": 200,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "static",
+  "occlusion": "cart and cover overlap arm; commander left",
+  "pos": [
+   [
+    510,
+    970
+   ],
+   [
+    470,
+    1080
+   ],
+   [
+    560,
+    950
+   ],
+   [
+    600,
+    960
+   ],
+   [
+    480,
+    1300
+   ],
+   [
+    520,
+    1290
+   ]
+  ],
+  "neg": [
+   [
+    210,
+    1050
+   ],
+   [
+    800,
+    1000
+   ],
+   [
+    650,
+    1300
+   ],
+   [
+    350,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "id": "v22_1762_turn_commander-navy",
+  "char": "commander navy studded armour",
+  "label": "turn",
+  "label_detail": "glances sideways toward device then back (head tilt only)",
+  "f0": 1762,
+  "f1": 1800,
+  "hw_px": 220,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static then slow push",
+  "occlusion": "inventor on left overlaps slightly",
+  "pos": [
+   [
+    410,
+    890
+   ],
+   [
+    400,
+    1150
+   ],
+   [
+    340,
+    1500
+   ],
+   [
+    440,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    150,
+    950
+   ],
+   [
+    700,
+    900
+   ],
+   [
+    560,
+    1300
+   ],
+   [
+    250,
+    1500
+   ]
+  ],
+  "quality": 2
+ }
+]

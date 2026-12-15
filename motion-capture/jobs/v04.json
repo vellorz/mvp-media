@@ -1,0 +1,1329 @@
+[
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_0_other_chef",
+  "char": "chef",
+  "label": "other",
+  "label_detail": "holds tilted pot and pours oil over rail; body static, pot tilt only, camera tilts down from ~18",
+  "f0": 0,
+  "f1": 24,
+  "hw_px": 465,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "tilt down",
+  "occlusion": "pot covers lower torso and left arm",
+  "pos": [
+   [
+    590,
+    740
+   ],
+   [
+    760,
+    1250
+   ],
+   [
+    225,
+    1015
+   ],
+   [
+    760,
+    1160
+   ]
+  ],
+  "neg": [
+   [
+    150,
+    600
+   ],
+   [
+    800,
+    650
+   ],
+   [
+    450,
+    1180
+   ],
+   [
+    950,
+    1100
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_150_react_eyepatch",
+  "char": "eyepatch pirate",
+  "label": "react",
+  "label_detail": "eyepatch pirate laughing: whole card bobs up/down on twos, eyes squint",
+  "f0": 150,
+  "f1": 176,
+  "hw_px": 150,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static (slight drift)",
+  "occlusion": "small; bandana pirate overlaps right shoulder",
+  "pos": [
+   [
+    260,
+    930
+   ],
+   [
+    265,
+    1080
+   ]
+  ],
+  "neg": [
+   [
+    450,
+    965
+   ],
+   [
+    400,
+    830
+   ],
+   [
+    440,
+    1080
+   ],
+   [
+    180,
+    830
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_150_react_bandana",
+  "char": "bandana pirate (orange shirt)",
+  "label": "react",
+  "label_detail": "bandana pirate laughing: head/torso bob, arms akimbo",
+  "f0": 150,
+  "f1": 176,
+  "hw_px": 140,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static (slight drift)",
+  "occlusion": "small; eyepatch pirate overlaps left",
+  "pos": [
+   [
+    450,
+    965
+   ],
+   [
+    440,
+    1070
+   ],
+   [
+    395,
+    1075
+   ],
+   [
+    420,
+    1112
+   ],
+   [
+    495,
+    1080
+   ],
+   [
+    470,
+    1118
+   ]
+  ],
+  "neg": [
+   [
+    260,
+    930
+   ],
+   [
+    400,
+    830
+   ],
+   [
+    640,
+    950
+   ],
+   [
+    270,
+    1090
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_186_walk_captain",
+  "char": "captain (blue coat, bicorne)",
+  "label": "walk",
+  "label_detail": "captain walks screen-right toward chef, stick legs scissor",
+  "f0": 186,
+  "f1": 199,
+  "hw_px": 155,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "follows (pan right)",
+  "occlusion": "none",
+  "pos": [
+   [
+    500,
+    800
+   ],
+   [
+    500,
+    930
+   ],
+   [
+    462,
+    1065
+   ],
+   [
+    505,
+    1090
+   ]
+  ],
+  "neg": [
+   [
+    650,
+    850
+   ],
+   [
+    600,
+    1100
+   ],
+   [
+    380,
+    1000
+   ],
+   [
+    700,
+    700
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_199_grab_captain",
+  "char": "captain (blue coat, bicorne)",
+  "label": "grab",
+  "label_detail": "captain reaches out and grabs chef by the collar, turns toward chef",
+  "f0": 199,
+  "f1": 214,
+  "hw_px": 185,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "push in",
+  "occlusion": "hand overlaps chef apron; chef stands right next to him",
+  "pos": [
+   [
+    550,
+    800
+   ],
+   [
+    530,
+    950
+   ],
+   [
+    650,
+    973
+   ],
+   [
+    685,
+    972
+   ],
+   [
+    530,
+    1110
+   ],
+   [
+    553,
+    1110
+   ]
+  ],
+  "neg": [
+   [
+    770,
+    1000
+   ],
+   [
+    790,
+    820
+   ],
+   [
+    380,
+    800
+   ],
+   [
+    400,
+    1150
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_214_idle_captain",
+  "char": "captain (blue coat, bicorne)",
+  "label": "idle",
+  "label_detail": "captain holds chef's collar while talking; small head bobs only",
+  "f0": 214,
+  "f1": 300,
+  "hw_px": 190,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "slow push",
+  "occlusion": "overlaps chef",
+  "pos": [
+   [
+    560,
+    800
+   ],
+   [
+    540,
+    950
+   ]
+  ],
+  "neg": [
+   [
+    780,
+    820
+   ],
+   [
+    770,
+    1000
+   ],
+   [
+    380,
+    800
+   ],
+   [
+    400,
+    1150
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_341_point_chef",
+  "char": "chef",
+  "label": "point",
+  "label_detail": "chef snaps arm up beside head to point (\"he just points\"), drops it",
+  "f0": 341,
+  "f1": 348,
+  "hw_px": 380,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static then pull starts 346",
+  "occlusion": "captain overlaps left edge; pot right",
+  "pos": [
+   [
+    560,
+    575
+   ],
+   [
+    530,
+    870
+   ],
+   [
+    680,
+    722
+   ]
+  ],
+  "neg": [
+   [
+    130,
+    960
+   ],
+   [
+    150,
+    760
+   ],
+   [
+    850,
+    900
+   ],
+   [
+    200,
+    450
+   ],
+   [
+    950,
+    600
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_390_turn_captain",
+  "char": "captain (blue coat, bicorne)",
+  "label": "turn",
+  "label_detail": "captain turns from back-to-camera to front facing (head swings around)",
+  "f0": 390,
+  "f1": 396,
+  "hw_px": 330,
+  "facing": "back",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "foreground counter covers lower body; chef overlaps right; 390 still has slight dissolve ghost",
+  "pos": [
+   [
+    215,
+    1080
+   ],
+   [
+    210,
+    1300
+   ]
+  ],
+  "neg": [
+   [
+    640,
+    900
+   ],
+   [
+    620,
+    1250
+   ],
+   [
+    430,
+    1150
+   ],
+   [
+    100,
+    700
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_403_point_chef",
+  "char": "chef",
+  "label": "point",
+  "label_detail": "chef raises arm behind captain's hat and points/gestures while talking",
+  "f0": 403,
+  "f1": 424,
+  "hw_px": 370,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "arm partly hidden behind captain hat",
+  "pos": [
+   [
+    650,
+    985
+   ],
+   [
+    640,
+    1250
+   ],
+   [
+    745,
+    1125
+   ]
+  ],
+  "neg": [
+   [
+    230,
+    1080
+   ],
+   [
+    250,
+    860
+   ],
+   [
+    930,
+    1100
+   ],
+   [
+    300,
+    600
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_428_other_chef",
+  "char": "chef",
+  "label": "other",
+  "label_detail": "chef head tilts back smugly, hat tips right, eyes close",
+  "f0": 428,
+  "f1": 438,
+  "hw_px": 390,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "static",
+  "occlusion": "counter covers lower torso",
+  "pos": [
+   [
+    660,
+    975
+   ],
+   [
+    640,
+    1180
+   ]
+  ],
+  "neg": [
+   [
+    230,
+    1050
+   ],
+   [
+    250,
+    820
+   ],
+   [
+    950,
+    900
+   ],
+   [
+    300,
+    500
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_499_walk_captain",
+  "char": "captain (blue coat, bicorne)",
+  "label": "walk",
+  "label_detail": "captain walks off screen-left",
+  "f0": 499,
+  "f1": 511,
+  "hw_px": 230,
+  "facing": "front",
+  "facing_end": "profileL",
+  "camera": "pan right",
+  "occlusion": "499 has dissolve ghost; exits frame",
+  "pos": [
+   [
+    270,
+    960
+   ],
+   [
+    260,
+    1150
+   ],
+   [
+    222,
+    1360
+   ],
+   [
+    255,
+    1345
+   ]
+  ],
+  "neg": [
+   [
+    550,
+    1100
+   ],
+   [
+    560,
+    850
+   ],
+   [
+    100,
+    1200
+   ],
+   [
+    400,
+    1350
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_518_idle_chef",
+  "char": "chef",
+  "label": "idle",
+  "label_detail": "chef talks alone, small head bob / mouth",
+  "f0": 518,
+  "f1": 554,
+  "hw_px": 300,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "pot right",
+  "pos": [
+   [
+    570,
+    840
+   ],
+   [
+    545,
+    1100
+   ],
+   [
+    510,
+    1300
+   ],
+   [
+    580,
+    1300
+   ],
+   [
+    680,
+    1000
+   ]
+  ],
+  "neg": [
+   [
+    900,
+    1250
+   ],
+   [
+    300,
+    1100
+   ],
+   [
+    800,
+    900
+   ],
+   [
+    350,
+    700
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_569_throw_parrothat",
+  "char": "parrot-hat pirate",
+  "label": "throw",
+  "label_detail": "parrot-hat pirate whips arm up and throws grappling hook",
+  "f0": 569,
+  "f1": 577,
+  "hw_px": 225,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "static then whip pan right after 576",
+  "occlusion": "hook leaves frame",
+  "pos": [
+   [
+    387,
+    1120
+   ],
+   [
+    390,
+    1350
+   ],
+   [
+    395,
+    1600
+   ],
+   [
+    415,
+    1600
+   ],
+   [
+    500,
+    1240
+   ],
+   [
+    580,
+    1245
+   ]
+  ],
+  "neg": [
+   [
+    750,
+    1250
+   ],
+   [
+    600,
+    1650
+   ],
+   [
+    700,
+    800
+   ],
+   [
+    210,
+    950
+   ],
+   [
+    380,
+    940
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_630_turn_captain",
+  "char": "captain (blue coat, bicorne)",
+  "label": "turn",
+  "label_detail": "captain at wheel looks back over shoulder and back",
+  "f0": 630,
+  "f1": 648,
+  "hw_px": 150,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "slow push",
+  "occlusion": "wheel right",
+  "pos": [
+   [
+    275,
+    1250
+   ],
+   [
+    290,
+    1400
+   ],
+   [
+    277,
+    1600
+   ],
+   [
+    307,
+    1600
+   ]
+  ],
+  "neg": [
+   [
+    450,
+    1450
+   ],
+   [
+    200,
+    1700
+   ],
+   [
+    100,
+    1300
+   ],
+   [
+    150,
+    1050
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_656_grab_captain",
+  "char": "captain (blue coat, bicorne)",
+  "label": "grab",
+  "label_detail": "captain grabs the wheel and spins it",
+  "f0": 656,
+  "f1": 680,
+  "hw_px": 160,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "push in",
+  "occlusion": "hand on wheel rim; wheel overlaps arm",
+  "pos": [
+   [
+    285,
+    1335
+   ],
+   [
+    280,
+    1470
+   ],
+   [
+    365,
+    1455
+   ],
+   [
+    378,
+    1440
+   ],
+   [
+    265,
+    1690
+   ],
+   [
+    305,
+    1690
+   ]
+  ],
+  "neg": [
+   [
+    470,
+    1560
+   ],
+   [
+    500,
+    1460
+   ],
+   [
+    150,
+    1700
+   ],
+   [
+    100,
+    1250
+   ],
+   [
+    200,
+    1050
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_686_gesture_bandana",
+  "char": "bandana pirate (orange shirt)",
+  "label": "gesture",
+  "label_detail": "bandana pirate laughs, bobs and raises mug in toast",
+  "f0": 686,
+  "f1": 714,
+  "hw_px": 235,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push / crane up past 712",
+  "occlusion": "686 dissolve; mugs overlap",
+  "pos": [
+   [
+    277,
+    1062
+   ],
+   [
+    270,
+    1270
+   ],
+   [
+    160,
+    1260
+   ],
+   [
+    370,
+    1265
+   ],
+   [
+    395,
+    1275
+   ],
+   [
+    240,
+    1470
+   ],
+   [
+    330,
+    1470
+   ]
+  ],
+  "neg": [
+   [
+    790,
+    1170
+   ],
+   [
+    80,
+    1450
+   ],
+   [
+    100,
+    900
+   ],
+   [
+    620,
+    1160
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_686_gesture_eyepatch",
+  "char": "eyepatch pirate (black coat)",
+  "label": "gesture",
+  "label_detail": "eyepatch pirate laughs and raises mug in toast",
+  "f0": 686,
+  "f1": 714,
+  "hw_px": 235,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push / crane up past 712",
+  "occlusion": "686 dissolve",
+  "pos": [
+   [
+    795,
+    940
+   ],
+   [
+    790,
+    1170
+   ],
+   [
+    690,
+    1150
+   ],
+   [
+    655,
+    1140
+   ],
+   [
+    880,
+    1130
+   ],
+   [
+    750,
+    1430
+   ],
+   [
+    800,
+    1430
+   ]
+  ],
+  "neg": [
+   [
+    280,
+    1060
+   ],
+   [
+    600,
+    1450
+   ],
+   [
+    950,
+    900
+   ],
+   [
+    450,
+    900
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_722_idle_pirate",
+  "char": "pirate captain (red coat)",
+  "label": "idle",
+  "label_detail": "pirate captain (red coat) talking with head bob/lean",
+  "f0": 722,
+  "f1": 795,
+  "hw_px": 210,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "slow push",
+  "occlusion": "cannon right overlaps",
+  "pos": [
+   [
+    450,
+    730
+   ],
+   [
+    430,
+    920
+   ],
+   [
+    415,
+    1200
+   ],
+   [
+    465,
+    1200
+   ]
+  ],
+  "neg": [
+   [
+    620,
+    850
+   ],
+   [
+    810,
+    850
+   ],
+   [
+    250,
+    1100
+   ],
+   [
+    200,
+    450
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_741_lift_parrothat",
+  "char": "parrot-hat pirate",
+  "label": "lift",
+  "label_detail": "parrot-hat pirate brings long pipe up to mouth, other hand on hip",
+  "f0": 741,
+  "f1": 748,
+  "hw_px": 195,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "slow push",
+  "occlusion": "pipe crosses face",
+  "pos": [
+   [
+    920,
+    830
+   ],
+   [
+    900,
+    1000
+   ],
+   [
+    870,
+    950
+   ],
+   [
+    885,
+    1200
+   ],
+   [
+    940,
+    1200
+   ]
+  ],
+  "neg": [
+   [
+    700,
+    950
+   ],
+   [
+    1000,
+    900
+   ],
+   [
+    560,
+    1000
+   ],
+   [
+    800,
+    1300
+   ],
+   [
+    900,
+    620
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_942_run_yellow",
+  "char": "yellow raincoat sailor",
+  "label": "run",
+  "label_detail": "yellow-raincoat sailor runs in from right flailing arms, stops beside chef",
+  "f0": 942,
+  "f1": 953,
+  "hw_px": 230,
+  "facing": "3/4L",
+  "facing_end": "front",
+  "camera": "static (storm shake)",
+  "occlusion": "enters from right edge; chef hat at left",
+  "pos": [
+   [
+    965,
+    720
+   ],
+   [
+    925,
+    920
+   ],
+   [
+    810,
+    860
+   ],
+   [
+    765,
+    815
+   ],
+   [
+    1040,
+    960
+   ],
+   [
+    840,
+    1150
+   ],
+   [
+    885,
+    1180
+   ]
+  ],
+  "neg": [
+   [
+    530,
+    650
+   ],
+   [
+    700,
+    550
+   ],
+   [
+    650,
+    1150
+   ],
+   [
+    880,
+    450
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_1140_other_bandana",
+  "char": "bandana pirate (orange shirt)",
+  "label": "other",
+  "label_detail": "bandana pirate swings in on a rope onto the ship (legs kick)",
+  "f0": 1140,
+  "f1": 1170,
+  "hw_px": 165,
+  "facing": "3/4R",
+  "facing_end": "front",
+  "camera": "follows / push",
+  "occlusion": "dark night; rope in hand",
+  "pos": [
+   [
+    640,
+    1000
+   ],
+   [
+    700,
+    1150
+   ]
+  ],
+  "neg": [
+   [
+    850,
+    1000
+   ],
+   [
+    550,
+    1350
+   ],
+   [
+    1000,
+    1250
+   ],
+   [
+    1010,
+    820
+   ],
+   [
+    740,
+    850
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_1294_walk_chef",
+  "char": "chef",
+  "label": "walk",
+  "label_detail": "chef slides in from right to counter (pan) and starts stirring",
+  "f0": 1294,
+  "f1": 1302,
+  "hw_px": 330,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "pan left",
+  "occlusion": "chef mostly off right edge at f0",
+  "pos": [
+   [
+    1030,
+    950
+   ]
+  ],
+  "neg": [
+   [
+    500,
+    800
+   ],
+   [
+    650,
+    1450
+   ],
+   [
+    800,
+    600
+   ],
+   [
+    400,
+    1200
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_1302_other_chef",
+  "char": "chef",
+  "label": "other",
+  "label_detail": "chef stirs pot with ladle (cyclic arm), head bobs",
+  "f0": 1302,
+  "f1": 1368,
+  "hw_px": 330,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "slow push",
+  "occlusion": "pot left, counter covers legs",
+  "pos": [
+   [
+    755,
+    890
+   ],
+   [
+    745,
+    1100
+   ],
+   [
+    535,
+    1020
+   ],
+   [
+    530,
+    955
+   ],
+   [
+    820,
+    1120
+   ],
+   [
+    915,
+    1205
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    700
+   ],
+   [
+    380,
+    1200
+   ],
+   [
+    1000,
+    650
+   ],
+   [
+    830,
+    1230
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_1370_crouch_chef",
+  "char": "chef",
+  "label": "crouch",
+  "label_detail": "chef ducks below counter and pops back up holding oil can",
+  "f0": 1370,
+  "f1": 1388,
+  "hw_px": 280,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push in",
+  "occlusion": "counter covers lower body; can appears in front of chest",
+  "pos": [
+   [
+    550,
+    790
+   ],
+   [
+    540,
+    980
+   ],
+   [
+    410,
+    960
+   ],
+   [
+    360,
+    900
+   ],
+   [
+    620,
+    990
+   ]
+  ],
+  "neg": [
+   [
+    260,
+    1020
+   ],
+   [
+    240,
+    700
+   ],
+   [
+    750,
+    1150
+   ],
+   [
+    900,
+    700
+   ],
+   [
+    570,
+    1050
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "04_Mz72MuPgnGY.mp4",
+  "id": "v04_1412_setdown_chef",
+  "char": "chef",
+  "label": "setdown",
+  "label_detail": "chef sets the oil can down to his right",
+  "f0": 1412,
+  "f1": 1420,
+  "hw_px": 420,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push in",
+  "occlusion": "can in front of torso",
+  "pos": [
+   [
+    600,
+    780
+   ],
+   [
+    500,
+    1080
+   ],
+   [
+    375,
+    1130
+   ],
+   [
+    775,
+    1180
+   ]
+  ],
+  "neg": [
+   [
+    650,
+    1050
+   ],
+   [
+    530,
+    1250
+   ],
+   [
+    950,
+    700
+   ],
+   [
+    900,
+    1320
+   ]
+  ],
+  "quality": 2
+ }
+]

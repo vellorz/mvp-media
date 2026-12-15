@@ -1,0 +1,1005 @@
+[
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_0_bend_tow-guy",
+  "char": "tow guy teal shirt red-white cap",
+  "label": "bend",
+  "label_detail": "swings acorn hand down, bends over and drops acorn into hole, straightens",
+  "f0": 0,
+  "f1": 20,
+  "hw_px": 190,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push (slow)",
+  "occlusion": "none",
+  "pos": [
+   [
+    380,
+    720
+   ],
+   [
+    395,
+    910
+   ],
+   [
+    392,
+    1100
+   ],
+   [
+    432,
+    1100
+   ],
+   [
+    250,
+    860
+   ],
+   [
+    170,
+    860
+   ],
+   [
+    515,
+    890
+   ],
+   [
+    548,
+    925
+   ]
+  ],
+  "neg": [
+   [
+    640,
+    1180
+   ],
+   [
+    100,
+    1000
+   ],
+   [
+    250,
+    1300
+   ],
+   [
+    600,
+    800
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_26_fall_tow-guy",
+  "char": "tow guy teal shirt red-white cap",
+  "label": "fall",
+  "label_detail": "tree bursts up beside him; startled, knocked backwards off his feet into the air",
+  "f0": 26,
+  "f1": 40,
+  "hw_px": 170,
+  "facing": "3/4L",
+  "facing_end": "profileL",
+  "camera": "pull (fast)",
+  "occlusion": "tree trunk on right; dust cloud at feet",
+  "pos": [
+   [
+    420,
+    830
+   ],
+   [
+    450,
+    1020
+   ],
+   [
+    430,
+    1200
+   ],
+   [
+    515,
+    1190
+   ],
+   [
+    530,
+    970
+   ]
+  ],
+  "neg": [
+   [
+    700,
+    1000
+   ],
+   [
+    600,
+    1300
+   ],
+   [
+    250,
+    900
+   ],
+   [
+    300,
+    1350
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_114_groundsit_tow-guy",
+  "char": "tow guy teal shirt red-white cap",
+  "label": "groundsit",
+  "label_detail": "sitting on ground against tree, head turns as tyre rolls past and lands",
+  "f0": 114,
+  "f1": 135,
+  "hw_px": 100,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "tall grass covers lower body; tyre passes to right",
+  "pos": [
+   [
+    305,
+    1010
+   ],
+   [
+    330,
+    1110
+   ],
+   [
+    400,
+    1130
+   ],
+   [
+    450,
+    1155
+   ],
+   [
+    275,
+    1125
+   ],
+   [
+    275,
+    1168
+   ]
+  ],
+  "neg": [
+   [
+    200,
+    1250
+   ],
+   [
+    150,
+    1000
+   ],
+   [
+    600,
+    1100
+   ],
+   [
+    400,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_136_stand_tow-guy",
+  "char": "tow guy teal shirt red-white cap",
+  "label": "stand",
+  "label_detail": "stands up from ground sit (legs fold under, body rises in ~10 frames)",
+  "f0": 136,
+  "f1": 152,
+  "hw_px": 100,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "tall grass covers feet",
+  "pos": [
+   [
+    305,
+    1010
+   ],
+   [
+    330,
+    1110
+   ],
+   [
+    400,
+    1130
+   ],
+   [
+    450,
+    1155
+   ],
+   [
+    275,
+    1125
+   ]
+  ],
+  "neg": [
+   [
+    200,
+    1250
+   ],
+   [
+    150,
+    1000
+   ],
+   [
+    600,
+    1100
+   ],
+   [
+    400,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_366_other_sign-man",
+  "char": "sign man green shirt orange hard hat on ladder",
+  "label": "other",
+  "label_detail": "hammers/nails sign to tree while standing on ladder",
+  "f0": 366,
+  "f1": 392,
+  "hw_px": 165,
+  "facing": "front",
+  "facing_end": "3/4L",
+  "camera": "static then pull",
+  "occlusion": "ladder rungs cross legs; tree trunk left",
+  "pos": [
+   [
+    620,
+    950
+   ],
+   [
+    620,
+    1100
+   ],
+   [
+    540,
+    1000
+   ],
+   [
+    590,
+    1220
+   ],
+   [
+    650,
+    1200
+   ]
+  ],
+  "neg": [
+   [
+    450,
+    1000
+   ],
+   [
+    800,
+    900
+   ],
+   [
+    700,
+    1250
+   ],
+   [
+    620,
+    750
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_398_gesture_worker-hi-vis",
+  "char": "worker hi-vis vest white hard hat",
+  "label": "gesture",
+  "label_detail": "presents the giant arrow sign: arm swings out, open palm, holds",
+  "f0": 398,
+  "f1": 446,
+  "hw_px": 125,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push (slow)",
+  "occlusion": "sign box behind left; arrow sign overlaps above",
+  "pos": [
+   [
+    155,
+    1225
+   ],
+   [
+    165,
+    1340
+   ],
+   [
+    205,
+    1315
+   ],
+   [
+    180,
+    1345
+   ],
+   [
+    150,
+    1440
+   ],
+   [
+    185,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    1150
+   ],
+   [
+    30,
+    1200
+   ],
+   [
+    300,
+    1400
+   ],
+   [
+    250,
+    1550
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_552_other_tow-guy",
+  "char": "tow guy teal shirt red-white cap",
+  "label": "other",
+  "label_detail": "climbs out of tow-truck cab door holding folded lawn chair",
+  "f0": 552,
+  "f1": 570,
+  "hw_px": 140,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static then push",
+  "occlusion": "truck door frame and cab cover lower body",
+  "pos": [
+   [
+    565,
+    835
+   ],
+   [
+    570,
+    960
+   ]
+  ],
+  "neg": [
+   [
+    350,
+    1000
+   ],
+   [
+    750,
+    950
+   ],
+   [
+    450,
+    1250
+   ],
+   [
+    800,
+    600
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_570_carry_tow-guy",
+  "char": "tow guy teal shirt red-white cap",
+  "label": "carry",
+  "label_detail": "walks forward from truck carrying folded lawn chair",
+  "f0": 570,
+  "f1": 590,
+  "hw_px": 230,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "pull",
+  "occlusion": "chair overlaps right arm and leg",
+  "pos": [
+   [
+    570,
+    900
+   ],
+   [
+    560,
+    1100
+   ],
+   [
+    465,
+    1070
+   ],
+   [
+    680,
+    1070
+   ],
+   [
+    690,
+    1120
+   ],
+   [
+    500,
+    1400
+   ],
+   [
+    590,
+    1400
+   ]
+  ],
+  "neg": [
+   [
+    710,
+    1200
+   ],
+   [
+    330,
+    1180
+   ],
+   [
+    850,
+    1350
+   ],
+   [
+    300,
+    1500
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_594_sit_tow-guy",
+  "char": "tow guy teal shirt red-white cap",
+  "label": "sit",
+  "label_detail": "settles back into lawn chair, legs sprawl out, smug grin",
+  "f0": 594,
+  "f1": 612,
+  "hw_px": 200,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push",
+  "occlusion": "lawn chair behind body",
+  "pos": [
+   [
+    760,
+    1030
+   ],
+   [
+    730,
+    1220
+   ],
+   [
+    620,
+    1190
+   ],
+   [
+    585,
+    1205
+   ],
+   [
+    820,
+    1220
+   ],
+   [
+    845,
+    1265
+   ],
+   [
+    660,
+    1450
+   ],
+   [
+    730,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    500,
+    1300
+   ],
+   [
+    1000,
+    850
+   ],
+   [
+    900,
+    1500
+   ],
+   [
+    450,
+    1600
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_612_gesture_tow-guy",
+  "char": "tow guy teal shirt red-white cap (seated in lawn chair)",
+  "label": "gesture",
+  "label_detail": "laughs, bounces in chair while money piles up at his feet",
+  "f0": 612,
+  "f1": 656,
+  "hw_px": 230,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "push (slow)",
+  "occlusion": "money pile grows over legs late in span; crashed car behind left",
+  "pos": [
+   [
+    840,
+    1040
+   ],
+   [
+    780,
+    1250
+   ],
+   [
+    660,
+    1200
+   ],
+   [
+    625,
+    1212
+   ],
+   [
+    880,
+    1310
+   ],
+   [
+    870,
+    1335
+   ],
+   [
+    630,
+    1480
+   ],
+   [
+    730,
+    1500
+   ]
+  ],
+  "neg": [
+   [
+    400,
+    900
+   ],
+   [
+    300,
+    1300
+   ],
+   [
+    1000,
+    900
+   ],
+   [
+    500,
+    1600
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_732_walk_grandma-purple",
+  "char": "grandma purple tracksuit sun visor",
+  "label": "walk",
+  "label_detail": "slow walk across road in front of sheriff car",
+  "f0": 732,
+  "f1": 768,
+  "hw_px": 140,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "truck (follows slowly) then push",
+  "occlusion": "sheriff car behind; passes off screen-left / close to lens at end",
+  "pos": [
+   [
+    870,
+    1140
+   ],
+   [
+    880,
+    1230
+   ],
+   [
+    825,
+    1215
+   ],
+   [
+    805,
+    1185
+   ],
+   [
+    825,
+    1380
+   ],
+   [
+    885,
+    1380
+   ]
+  ],
+  "neg": [
+   [
+    950,
+    1200
+   ],
+   [
+    700,
+    1450
+   ],
+   [
+    1050,
+    1200
+   ],
+   [
+    750,
+    1100
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_862_other_sheriff-tan",
+  "char": "sheriff tan uniform brown hat",
+  "label": "other",
+  "label_detail": "climbs out of car door, steps down onto road",
+  "f0": 862,
+  "f1": 882,
+  "hw_px": 230,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "pull",
+  "occlusion": "car door overlaps legs and arm",
+  "pos": [
+   [
+    660,
+    910
+   ],
+   [
+    690,
+    1080
+   ],
+   [
+    620,
+    1260
+   ],
+   [
+    600,
+    1250
+   ],
+   [
+    760,
+    1030
+   ]
+  ],
+  "neg": [
+   [
+    500,
+    1200
+   ],
+   [
+    850,
+    1000
+   ],
+   [
+    300,
+    1300
+   ],
+   [
+    550,
+    1000
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_900_react_sheriff-tan",
+  "char": "sheriff tan uniform brown hat (glowing eyes)",
+  "label": "react",
+  "label_detail": "furious stomp, ground cracks; fists clench",
+  "f0": 900,
+  "f1": 914,
+  "hw_px": 300,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push + shake",
+  "occlusion": "none",
+  "pos": [
+   [
+    590,
+    900
+   ],
+   [
+    580,
+    1150
+   ],
+   [
+    510,
+    1450
+   ],
+   [
+    650,
+    1450
+   ],
+   [
+    480,
+    1100
+   ],
+   [
+    720,
+    1130
+   ],
+   [
+    740,
+    1290
+   ]
+  ],
+  "neg": [
+   [
+    200,
+    1050
+   ],
+   [
+    950,
+    800
+   ],
+   [
+    300,
+    1600
+   ],
+   [
+    900,
+    1150
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_915_grab_sheriff-tan",
+  "char": "sheriff tan uniform brown hat (glowing eyes)",
+  "label": "grab",
+  "label_detail": "grabs axe (snap into hand) and raises it over shoulder",
+  "f0": 915,
+  "f1": 938,
+  "hw_px": 300,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push + shake",
+  "occlusion": "debris flying; seeds from frame 900 (pose nearly identical)",
+  "pos": [
+   [
+    590,
+    900
+   ],
+   [
+    580,
+    1150
+   ],
+   [
+    510,
+    1450
+   ],
+   [
+    650,
+    1450
+   ],
+   [
+    480,
+    1100
+   ],
+   [
+    720,
+    1130
+   ]
+  ],
+  "neg": [
+   [
+    200,
+    1050
+   ],
+   [
+    950,
+    800
+   ],
+   [
+    300,
+    1600
+   ],
+   [
+    900,
+    1150
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_940_other_sheriff-tan",
+  "char": "sheriff tan uniform brown hat",
+  "label": "other",
+  "label_detail": "chops the tree with axe (big swings, lightning FX)",
+  "f0": 940,
+  "f1": 968,
+  "hw_px": 140,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "static then shake",
+  "occlusion": "tree trunk overlaps; FX flashes; tow guy seated in background",
+  "pos": [
+   [
+    540,
+    990
+   ],
+   [
+    490,
+    1120
+   ],
+   [
+    550,
+    1080
+   ],
+   [
+    520,
+    1240
+   ]
+  ],
+  "neg": [
+   [
+    255,
+    1130
+   ],
+   [
+    650,
+    1100
+   ],
+   [
+    200,
+    980
+   ],
+   [
+    400,
+    1400
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_1036_fall_tow-guy",
+  "char": "tow guy teal shirt red-white cap (in lawn chair)",
+  "label": "fall",
+  "label_detail": "tree falls nearby; lawn chair tips over backwards and he tumbles out",
+  "f0": 1036,
+  "f1": 1068,
+  "hw_px": 240,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push",
+  "occlusion": "chair frame wraps body",
+  "pos": [
+   [
+    580,
+    1140
+   ],
+   [
+    620,
+    1320
+   ],
+   [
+    760,
+    1295
+   ],
+   [
+    805,
+    1270
+   ],
+   [
+    750,
+    1390
+   ],
+   [
+    870,
+    1460
+   ]
+  ],
+  "neg": [
+   [
+    470,
+    1280
+   ],
+   [
+    300,
+    900
+   ],
+   [
+    40,
+    1300
+   ],
+   [
+    900,
+    1500
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "24_aD73kaL_PtY.mp4",
+  "id": "v24_1080_gesture_tow-guy",
+  "char": "tow guy teal shirt red-white cap (garage)",
+  "label": "gesture",
+  "label_detail": "proud pose by the fixed cruiser: arm raise / thumb, hand to hip",
+  "f0": 1080,
+  "f1": 1121,
+  "hw_px": 160,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static (car swaps at 1100-1112)",
+  "occlusion": "stands on red step stool; car on left",
+  "pos": [
+   [
+    825,
+    810
+   ],
+   [
+    840,
+    960
+   ],
+   [
+    805,
+    1100
+   ],
+   [
+    855,
+    1100
+   ],
+   [
+    765,
+    960
+   ],
+   [
+    750,
+    990
+   ],
+   [
+    895,
+    960
+   ],
+   [
+    905,
+    990
+   ]
+  ],
+  "neg": [
+   [
+    600,
+    1000
+   ],
+   [
+    820,
+    1280
+   ],
+   [
+    1000,
+    700
+   ],
+   [
+    700,
+    1100
+   ]
+  ],
+  "quality": 3
+ }
+]

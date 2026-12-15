@@ -1,0 +1,622 @@
+[
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_436_turn_nightcap",
+  "char": "nightcap man (in bed)",
+  "label": "turn",
+  "label_detail": "nightcap man in bed swings head from frowning 3/4 to front, eyes close, settles (\"probably the wind\")",
+  "f0": 436,
+  "f1": 444,
+  "hw_px": 400,
+  "facing": "3/4R",
+  "facing_end": "front",
+  "camera": "slow push",
+  "occlusion": "quilt covers legs; hat on bedpost right",
+  "pos": [
+   [
+    640,
+    870
+   ],
+   [
+    640,
+    1150
+   ],
+   [
+    420,
+    1230
+   ],
+   [
+    345,
+    1240
+   ],
+   [
+    760,
+    1150
+   ]
+  ],
+  "neg": [
+   [
+    990,
+    1000
+   ],
+   [
+    400,
+    600
+   ],
+   [
+    220,
+    1200
+   ],
+   [
+    600,
+    1400
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_455_other_nightcap",
+  "char": "nightcap man (in bed)",
+  "label": "other",
+  "label_detail": "nightcap man leans back and lies down, hands behind head (lie back)",
+  "f0": 455,
+  "f1": 462,
+  "hw_px": 420,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push in",
+  "occlusion": "quilt covers lower body; cut at ~463",
+  "pos": [
+   [
+    660,
+    860
+   ],
+   [
+    680,
+    1150
+   ],
+   [
+    475,
+    1000
+   ]
+  ],
+  "neg": [
+   [
+    450,
+    700
+   ],
+   [
+    300,
+    600
+   ],
+   [
+    600,
+    1350
+   ],
+   [
+    350,
+    1150
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_599_handover_porch",
+  "char": "porch man (red shirt, mustache)",
+  "label": "handover",
+  "label_detail": "porch man in red shirt pushes the shovel over to the woman (\"you go check\")",
+  "f0": 599,
+  "f1": 609,
+  "hw_px": 380,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "orbit pan + push",
+  "occlusion": "woman overlaps right; shovel and lantern in front",
+  "pos": [
+   [
+    420,
+    770
+   ],
+   [
+    380,
+    1150
+   ],
+   [
+    540,
+    1110
+   ],
+   [
+    340,
+    1450
+   ],
+   [
+    420,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    600,
+    1400
+   ],
+   [
+    590,
+    850
+   ],
+   [
+    880,
+    620
+   ],
+   [
+    150,
+    600
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_611_gesture_porch",
+  "char": "porch woman (headscarf, pink skirt)",
+  "label": "gesture",
+  "label_detail": "porch woman leans in toward man, angry talking (\"No, you go\")",
+  "f0": 611,
+  "f1": 628,
+  "hw_px": 360,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "push in",
+  "occlusion": "shovel in front; man at left; lantern lower right",
+  "pos": [
+   [
+    860,
+    800
+   ],
+   [
+    860,
+    1150
+   ],
+   [
+    960,
+    830
+   ],
+   [
+    1000,
+    1380
+   ]
+  ],
+  "neg": [
+   [
+    290,
+    1050
+   ],
+   [
+    690,
+    1300
+   ],
+   [
+    560,
+    1000
+   ],
+   [
+    1040,
+    650
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_664_carry_porch",
+  "char": "porch woman (headscarf, pink skirt)",
+  "label": "carry",
+  "label_detail": "woman walks backward dragging the doctor across the snow with the shovel",
+  "f0": 664,
+  "f1": 708,
+  "hw_px": 130,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "static wide",
+  "occlusion": "small; doctor lying behind",
+  "pos": [
+   [
+    195,
+    1060
+   ],
+   [
+    200,
+    1300
+   ],
+   [
+    255,
+    1195
+   ],
+   [
+    215,
+    1500
+   ]
+  ],
+  "neg": [
+   [
+    640,
+    1370
+   ],
+   [
+    380,
+    1250
+   ],
+   [
+    100,
+    1450
+   ],
+   [
+    450,
+    1100
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_768_gesture_doctor",
+  "char": "doctor (pajamas, glasses)",
+  "label": "gesture",
+  "label_detail": "doctor sitting in snow: hands to chest, right hand raised to swear, then shows certificate",
+  "f0": 768,
+  "f1": 800,
+  "hw_px": 410,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push in",
+  "occlusion": "certificate in front of chest; lanterns right; man behind",
+  "pos": [
+   [
+    270,
+    725
+   ],
+   [
+    260,
+    1000
+   ],
+   [
+    110,
+    1060
+   ],
+   [
+    210,
+    1065
+   ],
+   [
+    410,
+    1060
+   ],
+   [
+    280,
+    1065
+   ],
+   [
+    150,
+    1400
+   ],
+   [
+    275,
+    1420
+   ]
+  ],
+  "neg": [
+   [
+    580,
+    450
+   ],
+   [
+    570,
+    1160
+   ],
+   [
+    450,
+    1220
+   ],
+   [
+    710,
+    1350
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_1474_idle_widow",
+  "char": "widow (purple dress, hair bun)",
+  "label": "idle",
+  "label_detail": "widow rocking in rocking chair, slow sway",
+  "f0": 1474,
+  "f1": 1538,
+  "hw_px": 380,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "static/slow push",
+  "occlusion": "chair arm and teacup in front; heavy blue night grade; rock sway not verified frame by frame",
+  "pos": [
+   [
+    640,
+    685
+   ],
+   [
+    600,
+    1000
+   ]
+  ],
+  "neg": [
+   [
+    250,
+    1000
+   ],
+   [
+    800,
+    450
+   ],
+   [
+    880,
+    900
+   ],
+   [
+    300,
+    1500
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_1334_jump_buried",
+  "char": "buried man (red hair, black suit)",
+  "label": "jump",
+  "label_detail": "buried man pops up out of the grave in one snap, dirt flying",
+  "f0": 1334,
+  "f1": 1340,
+  "hw_px": 300,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "shovel blade covers face on f0; in hole, dirt particles",
+  "pos": [
+   [
+    890,
+    800
+   ],
+   [
+    880,
+    960
+   ]
+  ],
+  "neg": [
+   [
+    850,
+    860
+   ],
+   [
+    700,
+    1050
+   ],
+   [
+    600,
+    920
+   ],
+   [
+    700,
+    400
+   ],
+   [
+    600,
+    700
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_1346_walk_buried",
+  "char": "buried man (red hair, black suit)",
+  "label": "walk",
+  "label_detail": "buried man stretches up tall and skips off to town on long stick legs",
+  "f0": 1346,
+  "f1": 1366,
+  "hw_px": 290,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "follows / tilt",
+  "occlusion": "dirt particles; woman left",
+  "pos": [
+   [
+    845,
+    145
+   ],
+   [
+    850,
+    450
+   ],
+   [
+    700,
+    380
+   ],
+   [
+    675,
+    340
+   ],
+   [
+    990,
+    300
+   ],
+   [
+    810,
+    720
+   ],
+   [
+    870,
+    720
+   ]
+  ],
+  "neg": [
+   [
+    200,
+    700
+   ],
+   [
+    390,
+    600
+   ],
+   [
+    1000,
+    520
+   ],
+   [
+    700,
+    1000
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_1668_throw_widow",
+  "char": "widow (purple dress, hair bun)",
+  "label": "throw",
+  "label_detail": "widow drops the IOU papers into the grave",
+  "f0": 1668,
+  "f1": 1686,
+  "hw_px": 250,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "pan",
+  "occlusion": "head cropped by top; holds shovel",
+  "pos": [
+   [
+    690,
+    590
+   ],
+   [
+    700,
+    800
+   ],
+   [
+    555,
+    760
+   ],
+   [
+    520,
+    720
+   ]
+  ],
+  "neg": [
+   [
+    510,
+    900
+   ],
+   [
+    490,
+    1130
+   ],
+   [
+    900,
+    750
+   ],
+   [
+    900,
+    1100
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_1686_other_widow",
+  "char": "widow (purple dress, hair bun)",
+  "label": "other",
+  "label_detail": "shovel throws snow/dirt onto the grave mound (widow arm on shovel)",
+  "f0": 1686,
+  "f1": 1704,
+  "hw_px": 250,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "pan",
+  "occlusion": "widow partly off-frame right; mostly shovel",
+  "pos": [
+   [
+    760,
+    700
+   ]
+  ],
+  "neg": [
+   [
+    400,
+    1400
+   ],
+   [
+    200,
+    900
+   ],
+   [
+    600,
+    1500
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "10_GM9UKnZ6JFw.mp4",
+  "id": "v10_1750_idle_widow",
+  "char": "widow (purple dress, hair bun)",
+  "label": "idle",
+  "label_detail": "widow standing with shovel, slight sway and eyebrow raise as camera pushes in",
+  "f0": 1750,
+  "f1": 1782,
+  "hw_px": 285,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push in / pan",
+  "occlusion": "shovel in front left",
+  "pos": [
+   [
+    648,
+    875
+   ],
+   [
+    655,
+    1180
+   ],
+   [
+    560,
+    1050
+   ],
+   [
+    465,
+    1045
+   ]
+  ],
+  "neg": [
+   [
+    480,
+    1300
+   ],
+   [
+    890,
+    1150
+   ],
+   [
+    330,
+    800
+   ],
+   [
+    900,
+    1000
+   ],
+   [
+    800,
+    1500
+   ]
+  ],
+  "quality": 2
+ }
+]

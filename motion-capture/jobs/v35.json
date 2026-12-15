@@ -1,0 +1,1075 @@
+[
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_222_gesture_cop",
+  "char": "traffic cop (hi-vis vest, white cap) at stop sign",
+  "label": "gesture",
+  "label_detail": "raises right arm, hand to head/face in exasperation ('tried'), arm back down",
+  "f0": 222,
+  "f1": 253,
+  "hw_px": 95,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "slow push",
+  "occlusion": "PLEASE sign and stop pole to left; small figure",
+  "pos": [
+   [
+    640,
+    970
+   ],
+   [
+    645,
+    1065
+   ],
+   [
+    630,
+    1180
+   ],
+   [
+    660,
+    1180
+   ],
+   [
+    590,
+    1070
+   ],
+   [
+    705,
+    1040
+   ],
+   [
+    730,
+    1010
+   ]
+  ],
+  "neg": [
+   [
+    520,
+    1070
+   ],
+   [
+    410,
+    900
+   ],
+   [
+    860,
+    1020
+   ],
+   [
+    410,
+    1060
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_254_other_cop",
+  "char": "traffic cop beside red car",
+  "label": "other",
+  "label_detail": "stands by red car, arms shift/hand onto car while talking; minimal leg motion",
+  "f0": 254,
+  "f1": 279,
+  "hw_px": 330,
+  "facing": "front",
+  "facing_end": "3/4R",
+  "camera": "slow pan",
+  "occlusion": "red car overlaps right arm; subtitle across mid-torso/legs",
+  "pos": [
+   [
+    750,
+    960
+   ],
+   [
+    760,
+    1180
+   ],
+   [
+    722,
+    1500
+   ],
+   [
+    795,
+    1500
+   ],
+   [
+    640,
+    1150
+   ],
+   [
+    930,
+    1250
+   ]
+  ],
+  "neg": [
+   [
+    980,
+    1400
+   ],
+   [
+    450,
+    1100
+   ],
+   [
+    200,
+    1170
+   ],
+   [
+    500,
+    1800
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_290_reach_driverRed",
+  "char": "red-shirt driver with blue backwards cap, in car seat",
+  "label": "reach",
+  "label_detail": "pulls seatbelt across chest and buckles (296-308), then head tilts/turn 312-318",
+  "f0": 290,
+  "f1": 318,
+  "hw_px": 420,
+  "facing": "front",
+  "facing_end": "3/4L",
+  "camera": "static",
+  "occlusion": "cop head visible through window behind right; arms mostly hidden behind torso/belt",
+  "pos": [
+   [
+    370,
+    870
+   ],
+   [
+    430,
+    1150
+   ],
+   [
+    480,
+    1300
+   ]
+  ],
+  "neg": [
+   [
+    760,
+    880
+   ],
+   [
+    130,
+    1200
+   ],
+   [
+    700,
+    350
+   ],
+   [
+    750,
+    1200
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_322_other_cop",
+  "char": "traffic cop leaning at red car window",
+  "label": "other",
+  "label_detail": "leans toward driver window, arm on door; small body sway",
+  "f0": 322,
+  "f1": 351,
+  "hw_px": 220,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "pan settling",
+  "occlusion": "red car door overlaps hand; driver in car at right",
+  "pos": [
+   [
+    320,
+    860
+   ],
+   [
+    310,
+    1050
+   ],
+   [
+    345,
+    1110
+   ],
+   [
+    410,
+    1040
+   ],
+   [
+    290,
+    1370
+   ],
+   [
+    340,
+    1380
+   ]
+  ],
+  "neg": [
+   [
+    550,
+    1250
+   ],
+   [
+    740,
+    1000
+   ],
+   [
+    100,
+    1100
+   ],
+   [
+    520,
+    900
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_386_carry_cop",
+  "char": "traffic cop carrying a brake disc",
+  "label": "carry",
+  "label_detail": "walks toward camera between taxis holding brake disc on right, settles standing",
+  "f0": 386,
+  "f1": 416,
+  "hw_px": 130,
+  "facing": "3/4L",
+  "facing_end": "front",
+  "camera": "follows / pull",
+  "occlusion": "taxi on right overlaps disc hand; boxes behind",
+  "pos": [
+   [
+    540,
+    915
+   ],
+   [
+    520,
+    1020
+   ],
+   [
+    515,
+    1120
+   ],
+   [
+    565,
+    1110
+   ],
+   [
+    475,
+    1020
+   ],
+   [
+    595,
+    985
+   ]
+  ],
+  "neg": [
+   [
+    720,
+    1020
+   ],
+   [
+    445,
+    970
+   ],
+   [
+    600,
+    1200
+   ],
+   [
+    380,
+    900
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_446_reach_cop",
+  "char": "traffic cop at taxi wheel",
+  "label": "reach",
+  "label_detail": "presses new brake disc/drill onto taxi hub with right arm",
+  "f0": 446,
+  "f1": 464,
+  "hw_px": 345,
+  "facing": "3/4L",
+  "facing_end": "3/4L",
+  "camera": "slow push",
+  "occlusion": "disc and wheel right of hand; big close-up, feet cut off",
+  "pos": [
+   [
+    543,
+    850
+   ],
+   [
+    470,
+    1100
+   ],
+   [
+    570,
+    1005
+   ],
+   [
+    695,
+    1015
+   ],
+   [
+    500,
+    1340
+   ]
+  ],
+  "neg": [
+   [
+    770,
+    1170
+   ],
+   [
+    250,
+    1150
+   ],
+   [
+    900,
+    900
+   ],
+   [
+    300,
+    650
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_506_walk_cop",
+  "char": "traffic cop holding power drill by taxi",
+  "label": "walk",
+  "label_detail": "walks forward toward camera from taxi; camera pushes in",
+  "f0": 506,
+  "f1": 524,
+  "hw_px": 95,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "push",
+  "occlusion": "taxi body behind; driver inside taxi near head",
+  "pos": [
+   [
+    548,
+    1135
+   ],
+   [
+    555,
+    1220
+   ],
+   [
+    500,
+    1230
+   ],
+   [
+    465,
+    1240
+   ],
+   [
+    550,
+    1300
+   ],
+   [
+    580,
+    1300
+   ]
+  ],
+  "neg": [
+   [
+    750,
+    1150
+   ],
+   [
+    540,
+    1050
+   ],
+   [
+    600,
+    1350
+   ],
+   [
+    450,
+    1100
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_558_walk_cop",
+  "char": "traffic cop at night (lamp-lit, cap)",
+  "label": "walk",
+  "label_detail": "walks right along dark car toward driver door, camera tracks",
+  "f0": 558,
+  "f1": 592,
+  "hw_px": 270,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "follows",
+  "occlusion": "night lighting low contrast; car wheel behind legs",
+  "pos": [
+   [
+    630,
+    870
+   ],
+   [
+    670,
+    1120
+   ],
+   [
+    740,
+    1150
+   ],
+   [
+    650,
+    1300
+   ]
+  ],
+  "neg": [
+   [
+    900,
+    1050
+   ],
+   [
+    900,
+    850
+   ],
+   [
+    1000,
+    1350
+   ],
+   [
+    950,
+    1250
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_750_react_cop",
+  "char": "traffic cop driving, sweating",
+  "label": "react",
+  "label_detail": "head tilt/wince then smug grin while gripping wheel with spike; small body bob",
+  "f0": 750,
+  "f1": 770,
+  "hw_px": 440,
+  "facing": "front",
+  "facing_end": "3/4L",
+  "camera": "push",
+  "occlusion": "steering wheel and spike in front of arm; head top cropped",
+  "pos": [
+   [
+    620,
+    760
+   ],
+   [
+    600,
+    1100
+   ],
+   [
+    420,
+    1040
+   ],
+   [
+    200,
+    1000
+   ]
+  ],
+  "neg": [
+   [
+    130,
+    1150
+   ],
+   [
+    300,
+    1130
+   ],
+   [
+    900,
+    1300
+   ],
+   [
+    100,
+    850
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_780_idle_cop",
+  "char": "traffic cop reclined in office chair",
+  "label": "idle",
+  "label_detail": "reclined in chair with arm on desk, small sway/settle",
+  "f0": 780,
+  "f1": 809,
+  "hw_px": 270,
+  "facing": "3/4R",
+  "facing_end": "3/4R",
+  "camera": "static",
+  "occlusion": "chair back behind; desk under hand",
+  "pos": [
+   [
+    430,
+    800
+   ],
+   [
+    520,
+    1050
+   ],
+   [
+    760,
+    1050
+   ],
+   [
+    900,
+    1070
+   ],
+   [
+    560,
+    1010
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    950
+   ],
+   [
+    650,
+    700
+   ],
+   [
+    985,
+    1060
+   ],
+   [
+    150,
+    1450
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_840_point_oldman",
+  "char": "old man in green jacket and flat cap being interviewed",
+  "label": "point",
+  "label_detail": "index finger raised, jabbing arm while shouting 'Are you insane?'",
+  "f0": 840,
+  "f1": 873,
+  "hw_px": 350,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "reporter (red, brown hair) right, mic in front of torso",
+  "pos": [
+   [
+    375,
+    965
+   ],
+   [
+    380,
+    1260
+   ],
+   [
+    110,
+    1120
+   ],
+   [
+    125,
+    1030
+   ],
+   [
+    565,
+    1400
+   ],
+   [
+    330,
+    1600
+   ],
+   [
+    405,
+    1600
+   ]
+  ],
+  "neg": [
+   [
+    790,
+    990
+   ],
+   [
+    790,
+    1300
+   ],
+   [
+    540,
+    1100
+   ],
+   [
+    60,
+    940
+   ]
+  ],
+  "quality": 3
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_876_walk_cop",
+  "char": "traffic cop holding coffee mug in doorway",
+  "label": "walk",
+  "label_detail": "steps out of doorway onto balcony holding mug",
+  "f0": 876,
+  "f1": 905,
+  "hw_px": 300,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "head top cropped; door frame left",
+  "pos": [
+   [
+    530,
+    980
+   ],
+   [
+    580,
+    1150
+   ],
+   [
+    740,
+    1150
+   ],
+   [
+    800,
+    1200
+   ],
+   [
+    500,
+    1200
+   ],
+   [
+    500,
+    1450
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    1100
+   ],
+   [
+    160,
+    1200
+   ],
+   [
+    500,
+    1700
+   ],
+   [
+    860,
+    1400
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_970_walk_cop",
+  "char": "traffic cop on sign balcony with mug",
+  "label": "walk",
+  "label_detail": "walks right along balcony to the counter sign, camera trucks with him",
+  "f0": 970,
+  "f1": 1018,
+  "hw_px": 110,
+  "facing": "profileR",
+  "facing_end": "3/4R",
+  "camera": "follows",
+  "occlusion": "foreground railing bars cross legs/torso",
+  "pos": [
+   [
+    455,
+    990
+   ],
+   [
+    450,
+    1100
+   ],
+   [
+    430,
+    1240
+   ],
+   [
+    500,
+    1240
+   ],
+   [
+    395,
+    1100
+   ],
+   [
+    480,
+    1130
+   ]
+  ],
+  "neg": [
+   [
+    250,
+    900
+   ],
+   [
+    550,
+    850
+   ],
+   [
+    200,
+    1250
+   ],
+   [
+    445,
+    880
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_1044_wave_cop",
+  "char": "traffic cop beside crash counter",
+  "label": "wave",
+  "label_detail": "raised left arm waving at sign then drops arm to side",
+  "f0": 1044,
+  "f1": 1053,
+  "hw_px": 190,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "slow push",
+  "occlusion": "railing crosses legs; digit panel left",
+  "pos": [
+   [
+    725,
+    820
+   ],
+   [
+    725,
+    970
+   ],
+   [
+    610,
+    890
+   ],
+   [
+    560,
+    835
+   ],
+   [
+    810,
+    990
+   ],
+   [
+    690,
+    1200
+   ],
+   [
+    750,
+    1200
+   ]
+  ],
+  "neg": [
+   [
+    900,
+    900
+   ],
+   [
+    560,
+    650
+   ],
+   [
+    750,
+    1350
+   ],
+   [
+    950,
+    1100
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_1116_react_cop",
+  "char": "traffic cop beside crash counter",
+  "label": "react",
+  "label_detail": "deadpan to big grin; small upward body bob",
+  "f0": 1116,
+  "f1": 1127,
+  "hw_px": 285,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "railing across thighs/arms",
+  "pos": [
+   [
+    695,
+    875
+   ],
+   [
+    720,
+    1080
+   ],
+   [
+    665,
+    1300
+   ],
+   [
+    760,
+    1300
+   ],
+   [
+    845,
+    1060
+   ]
+  ],
+  "neg": [
+   [
+    900,
+    800
+   ],
+   [
+    500,
+    700
+   ],
+   [
+    1000,
+    1050
+   ],
+   [
+    1050,
+    1300
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_1196_gesture_oldman",
+  "char": "old man in green jacket in cheering crowd",
+  "label": "gesture",
+  "label_detail": "raised fist pumping/waving above shoulder while grinning",
+  "f0": 1196,
+  "f1": 1211,
+  "hw_px": 230,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static after pan",
+  "occlusion": "granny left, blue-cap man right, sign above; crowd overlaps",
+  "pos": [
+   [
+    780,
+    1290
+   ],
+   [
+    790,
+    1500
+   ],
+   [
+    640,
+    1320
+   ],
+   [
+    605,
+    1200
+   ],
+   [
+    870,
+    1450
+   ],
+   [
+    770,
+    1750
+   ],
+   [
+    830,
+    1750
+   ]
+  ],
+  "neg": [
+   [
+    370,
+    1270
+   ],
+   [
+    590,
+    1000
+   ],
+   [
+    990,
+    1250
+   ],
+   [
+    1000,
+    1800
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_1236_react_driverYoung",
+  "char": "young driver with brown hair and sunglasses on head",
+  "label": "react",
+  "label_detail": "smiling then airbag inflates: mouth opens, both arms fly up (1238-1250)",
+  "f0": 1236,
+  "f1": 1256,
+  "hw_px": 520,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "steering wheel and airbag cover lower body",
+  "pos": [
+   [
+    530,
+    780
+   ],
+   [
+    540,
+    1200
+   ],
+   [
+    360,
+    1220
+   ],
+   [
+    650,
+    1150
+   ]
+  ],
+  "neg": [
+   [
+    300,
+    1100
+   ],
+   [
+    900,
+    800
+   ],
+   [
+    800,
+    1450
+   ],
+   [
+    950,
+    1500
+   ]
+  ],
+  "quality": 2
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_1590_turn_granny",
+  "char": "granny with purple dress and red handbag on crosswalk",
+  "label": "turn",
+  "label_detail": "head turns from left-facing to front/right while talking",
+  "f0": 1590,
+  "f1": 1611,
+  "hw_px": 95,
+  "facing": "3/4L",
+  "facing_end": "3/4R",
+  "camera": "static",
+  "occlusion": "subtitle covers torso; small figure",
+  "pos": [
+   [
+    452,
+    1280
+   ],
+   [
+    460,
+    1480
+   ],
+   [
+    510,
+    1425
+   ],
+   [
+    455,
+    1530
+   ]
+  ],
+  "neg": [
+   [
+    360,
+    1250
+   ],
+   [
+    600,
+    1300
+   ],
+   [
+    600,
+    1550
+   ],
+   [
+    560,
+    1400
+   ]
+  ],
+  "quality": 1
+ },
+ {
+  "video": "35_fRiuArwaa5E.mp4",
+  "id": "35_1700_reach_driverYoung",
+  "char": "young driver with brown hair, sweating",
+  "label": "reach",
+  "label_detail": "brings both hands up onto steering wheel, face goes stern",
+  "f0": 1700,
+  "f1": 1716,
+  "hw_px": 540,
+  "facing": "front",
+  "facing_end": "front",
+  "camera": "static",
+  "occlusion": "steering spike & wheel at left; lower body hidden",
+  "pos": [
+   [
+    735,
+    740
+   ],
+   [
+    630,
+    1180
+   ],
+   [
+    400,
+    1215
+   ],
+   [
+    760,
+    1200
+   ]
+  ],
+  "neg": [
+   [
+    350,
+    1150
+   ],
+   [
+    350,
+    850
+   ],
+   [
+    950,
+    1300
+   ],
+   [
+    260,
+    1300
+   ]
+  ],
+  "quality": 2
+ }
+]

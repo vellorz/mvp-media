@@ -1,0 +1,43 @@
+{
+"label": "other",
+"frames": [
+455,
+462
+],
+"fps": 30,
+"units": "HW, hip origin, y up",
+"rows": [
+{
+"f": 455,
+"ok": false
+},
+{
+"f": 456,
+"ok": false
+},
+{
+"f": 457,
+"ok": false
+},
+{
+"f": 458,
+"ok": false
+},
+{
+"f": 459,
+"ok": false
+},
+{
+"f": 460,
+"ok": false
+},
+{
+"f": 461,
+"ok": false
+},
+{
+"f": 462,
+"ok": false
+}
+]
+}

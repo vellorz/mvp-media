@@ -125,6 +125,10 @@ if E("FLOORPROPS", "0") == "1":   # S117 blind reader: 'empty rug and floor' -> 
     ph("wicker_basket_01", f3("BASKL", "1.05,-0.8,0"), 20)
     ph("book_encyclopedia_set_01", f3("BOOKL", "-0.35,-0.45,0"), -30)
     ph("side_table_01", f3("STBL", "-0.75,-0.35,0"), 0); ph("vintage_oil_lamp", f3("OILL", "-0.75,-0.35,0.62"), 0)
+if E("LRNEAR", "0") == "1":   # S230 asset batch 3 hero props 1-3 m from camera (asset thread A/B request): armchair right, chess set on the ottoman, vase on the side table
+    ph("GreenChair_01", f3("GCHL", "1.6,0.0,0"), float(E("GCHR", "225")))
+    ph("chess_set", f3("CHESSL", "-0.3,-0.95,0"), 15, 0.9)
+    ph("antique_ceramic_vase_01", f3("VASEL", "-0.55,-0.32,0.62"), 0)
 if E("CLUTTER", "0") == "1":   # S143 readers x4: 'empty, sparse, low prop density' vs Rick's lived-in rooms -> fill back wall, corners and midground
     ph("painted_wooden_cabinet", f3("CABL", "-1.75,2.62,0"), 0)
     ph("vintage_suitcase", f3("SUITL", "1.35,1.55,0"), 25); ph("vintage_suitcase", f3("SUIT2L", "1.35,1.55,0.22"), 10, 0.85)

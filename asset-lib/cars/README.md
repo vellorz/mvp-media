@@ -8,5 +8,6 @@ Two outputs per car: `rick/<id>/` (studio-calibrated) and `rick/<id>__deep/` (th
 Grime, scratches and baked AO are removed by `stylise.py`. Binaries (glTF, textures, EXR) are not in git; rebuild with the tools.
 Sheets: `sheets/cars/<id>.jpg` = raw | Rick-adjusted | in-set rick_deep. Per-material measured lit L/C: `params/fab_*.json` (`meas_r0` raw, `meas_r1` after round 0).
 
-## Status
+## Status`n- fab_overland, fab_police_ew, fab_coupe: done (sheets + params).`n- fab_aligned: body done; the four wheel meshes do not appear in the glTF/render (wheel nodes lost in export, to investigate).`n- fab_taxi/police/classic: see T134 (explicit FBX matrix reconstruction).`n
 See the commit message / thread report. Known issue: the American Sedans FBX (taxi, police, classic, `Assets/*.fbx`) are a Unity-style hierarchy (every node carries -90 deg X, nested empties); Blender's importer leaves wheels, doors, hood and trunk scattered, so those three are NOT ready (seed classes are in place).
+

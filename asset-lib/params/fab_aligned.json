@@ -1,0 +1,102 @@
+{
+ "rick_class": "car",
+ "materials": {
+  "sedan_car_body_1": {
+   "cls": "car paint",
+   "Lgain": 2.207,
+   "Cgain": 1.142,
+   "Dgain": 1.0,
+   "smooth": 1.0,
+   "tgt": [
+    44.8,
+    32.0
+   ],
+   "meas_r0": {
+    "L": 31.37,
+    "C": 29.15,
+    "hf": 0.67,
+    "Lsd": 14.79
+   },
+   "meas_r1": {
+    "L": 29.02,
+    "C": 26.17,
+    "hf": 0.54,
+    "Lsd": 13.24
+   },
+   "rough": 0.344
+  },
+  "sedan_car_body_2": {
+   "cls": "car paint",
+   "Lgain": 1.455,
+   "Cgain": 2.144,
+   "Dgain": 1.0,
+   "smooth": 1.0,
+   "tgt": [
+    57.9,
+    32.0
+   ],
+   "meas_r0": {
+    "L": 57.65,
+    "C": 10.44,
+    "hf": 0.3,
+    "Lsd": 4.32
+   },
+   "meas_r1": {
+    "L": 41.18,
+    "C": 18.0,
+    "hf": 0.27,
+    "Lsd": 1.98
+   },
+   "rough": 0.344
+  },
+  "sedan_car_body_3": {
+   "cls": "car paint",
+   "rough": 0.344
+  },
+  "sedan_car_wheel_lb_1": {
+   "cls": "rubber",
+   "rough": 0.68
+  },
+  "sedan_car_wheel_lb_2": {
+   "cls": "bare metal",
+   "rough": 0.26
+  },
+  "sedan_car_wheel_lf_1": {
+   "cls": "rubber",
+   "rough": 0.68
+  },
+  "sedan_car_wheel_lf_2": {
+   "cls": "bare metal",
+   "rough": 0.26
+  },
+  "sedan_car_wheel_rb_1": {
+   "cls": "rubber",
+   "rough": 0.68
+  },
+  "sedan_car_wheel_rb_2": {
+   "cls": "bare metal",
+   "rough": 0.26
+  },
+  "sedan_car_wheel_rf_1": {
+   "cls": "rubber",
+   "rough": 0.68
+  },
+  "sedan_car_wheel_rf_2": {
+   "cls": "bare metal",
+   "rough": 0.26
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "car paint"
+ },
+ "car_table": {
+  "rough": 0.344,
+  "coat": 0.281,
+  "coatr": 0.235
+ }
+}

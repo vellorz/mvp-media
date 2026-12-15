@@ -1,0 +1,213 @@
+{
+ "rick_class": "car",
+ "materials": {
+  "car-body": {
+   "cls": "car paint",
+   "Lgain": 2.509,
+   "Cgain": 2.09,
+   "Dgain": 1.0,
+   "smooth": 1.0,
+   "tgt": [
+    41.1,
+    32.0
+   ],
+   "meas_r0": {
+    "L": 23.92,
+    "C": 13.04,
+    "hf": 0.59,
+    "Lsd": 4.81
+   },
+   "meas_r1": {
+    "L": 27.06,
+    "C": 15.26,
+    "hf": 0.41,
+    "Lsd": 3.08
+   },
+   "rough": 0.344
+  },
+  "car-body.001": {
+   "cls": "car paint",
+   "Lgain": 3.283,
+   "Cgain": 1.144,
+   "Dgain": 0.875,
+   "smooth": 1.0,
+   "tgt": [
+    36.6,
+    32.0
+   ],
+   "meas_r0": {
+    "L": 14.9,
+    "C": 23.77,
+    "hf": 1.18,
+    "Lsd": 9.21
+   },
+   "meas_r1": {
+    "L": 23.14,
+    "C": 31.95,
+    "hf": 0.93,
+    "Lsd": 7.53
+   },
+   "rough": 0.344
+  },
+  "front-grille-texture": {
+   "cls": "plastic",
+   "Lgain": 5.618,
+   "Cgain": 1.0,
+   "Dgain": 0.878,
+   "smooth": 0.8,
+   "tgt": [
+    43.8,
+    1.0
+   ],
+   "meas_r0": {
+    "L": 17.65,
+    "C": 1.0,
+    "hf": 3.49,
+    "Lsd": 4.48
+   },
+   "meas_r1": {
+    "L": 16.08,
+    "C": 1.0,
+    "hf": 1.65,
+    "Lsd": 1.78
+   },
+   "rough": 0.48
+  },
+  "Glass_-_Clear": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 100.0,
+    "C": 0.0,
+    "hf": 0.12,
+    "Lsd": 0.05
+   },
+   "meas_r1": {
+    "L": 100.0,
+    "C": 0.0,
+    "hf": 0.14,
+    "Lsd": 0.07
+   }
+  },
+  "Glass_ext": {
+   "cls": "glass",
+   "meas_r0": {
+    "L": 12.94,
+    "C": 8.0,
+    "hf": 0.77,
+    "Lsd": 3.81
+   },
+   "meas_r1": {
+    "L": 12.94,
+    "C": 8.0,
+    "hf": 0.65,
+    "Lsd": 3.79
+   }
+  },
+  "tire-low.001": {
+   "cls": "rubber",
+   "Lgain": 3.37,
+   "Cgain": 0.951,
+   "Dgain": 0.729,
+   "smooth": 0,
+   "tgt": [
+    12.0,
+    2.0
+   ],
+   "meas_r0": {
+    "L": 1.96,
+    "C": 2.0,
+    "hf": 2.47,
+    "Lsd": 2.18
+   },
+   "meas_r1": {
+    "L": 2.75,
+    "C": 2.24,
+    "hf": 2.2,
+    "Lsd": 2.03
+   },
+   "rough": 0.68
+  },
+  "wheel-brake-disc": {
+   "cls": "bare metal",
+   "Lgain": 3.145,
+   "Cgain": 0.588,
+   "Dgain": 0.361,
+   "smooth": 0,
+   "tgt": [
+    24.9,
+    2.8
+   ],
+   "meas_r0": {
+    "L": 2.75,
+    "C": 2.83,
+    "hf": 7.23,
+    "Lsd": 10.23
+   },
+   "meas_r1": {
+    "L": 24.31,
+    "C": 9.22,
+    "hf": 9.57,
+    "Lsd": 17.1
+   },
+   "rough": 0.26
+  },
+  "black-metal": {
+   "cls": "plastic",
+   "rough": 0.48
+  },
+  "Glass_-_Clear_-_Bumps": {
+   "cls": "glass"
+  },
+  "Glass_-_Clear_-_Ridged": {
+   "cls": "glass"
+  },
+  "Glass_-_Clear_-_Ridged_-_UV": {
+   "cls": "glass"
+  },
+  "Glass_-_Red": {
+   "cls": "glass"
+  },
+  "Glass_-_Red_-_Rough": {
+   "cls": "glass"
+  },
+  "Glass_ext-tinted": {
+   "cls": "glass"
+  },
+  "interior": {
+   "cls": "fabric",
+   "rough": 0.72
+  },
+  "mechanics": {
+   "cls": "bare metal",
+   "rough": 0.26
+  },
+  "media": {
+   "cls": "glass"
+  },
+  "mirror": {
+   "cls": "bare metal",
+   "rough": 0.26
+  },
+  "Rubber_-_Black": {
+   "cls": "rubber",
+   "rough": 0.68
+  },
+  "wipers": {
+   "cls": "rubber",
+   "rough": 0.68
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "car paint"
+ },
+ "car_table": {
+  "rough": 0.344,
+  "coat": 0.281,
+  "coatr": 0.235
+ }
+}

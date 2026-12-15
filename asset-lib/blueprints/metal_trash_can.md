@@ -15,9 +15,9 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| metal_trash_can | painted metal | 45/25/2.5 | 38.0/2.2/7.2/0.0 | 40.0/3.2/4.6/63.4 |
-| metal_trash_can_rust | painted metal | 45/25/2.5 | 34.9/6.3/4.6/59.0 | 38.8/11.4/4.9/63.4 |
-| metal_trash_can_rust.001 | painted metal | 45/25/2.5 | - | 42.0/6.7/14.1/56.3 |
+| metal_trash_can | painted metal | 45/25/2.5 | 38.0/2.2/7.2/0.0 | 40.4/3.0/4.1/63.4 |
+| metal_trash_can_rust | painted metal | 45/25/2.5 | 34.9/6.3/4.6/59.0 | 38.8/11.4/3.4/63.4 |
+| metal_trash_can_rust.001 | painted metal | 45/25/2.5 | - | 43.1/7.9/14.6/60.3 |
 
 ## Adjustment applied (params/metal_trash_can.json)
 

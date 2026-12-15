@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| CashRegister_01 | painted metal | 45/25/2.5 | 74.9/2.2/5.4/90.0 | 68.6/3.2/5.7/90.0 |
+| CashRegister_01 | painted metal | 45/25/2.5 | 74.9/2.2/5.4/90.0 | 68.2/3.0/5.4/90.0 |
 | CashRegister_01_glass | glass | - | 25.9/4.1/2.2/-104.0 | 44.7/3.2/2.7/-108.4 |
 
 ## Adjustment applied (params/CashRegister_01.json)

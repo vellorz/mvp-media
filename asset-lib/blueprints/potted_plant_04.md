@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| potted_plant_04 | trim | - | 77.3/3.2/0.9/90.0 | 77.6/3.2/0.9/90.0 |
+| potted_plant_04 | trim | - | 77.3/3.2/0.9/90.0 | 77.6/3.0/0.9/90.0 |
 
 ## Adjustment applied (params/potted_plant_04.json)
 

@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| lateral_sea_marker | painted metal | 45/25/2.5 | 51.8/58.0/3.0/35.9 | 55.7/41.4/3.0/37.1 |
+| lateral_sea_marker | painted metal | 45/25/2.5 | 51.8/58.0/3.0/35.9 | 55.7/41.2/2.8/37.1 |
 
 ## Adjustment applied (params/lateral_sea_marker.json)
 

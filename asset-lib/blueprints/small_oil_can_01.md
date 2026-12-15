@@ -14,11 +14,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| small_oil_can_01 | painted metal | 45/25/2.5 | 22.7/16.1/1.2/21.8 | 41.6/41.1/1.9/27.8 |
+| small_oil_can_01 | painted metal | 45/25/2.5 | 22.7/16.1/1.2/21.8 | 41.6/39.9/1.1/28.5 |
 
 ## Adjustment applied (params/small_oil_can_01.json)
 
-- small_oil_can_01: cls painted metal, Lgain 5.0, Cgain 1.701, Dgain 1.323, smooth 0.6
+- small_oil_can_01: cls painted metal, Lgain 5.0, Cgain 1.759, Dgain 1.5, smooth 0.6
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

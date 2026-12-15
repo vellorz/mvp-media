@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wooden_military_crate | painted wood | 56/40/1.7 | 26.3/15.6/2.7/45.0 | 48.6/44.6/3.0/48.7 |
+| wooden_military_crate | painted wood | 56/40/1.7 | 26.3/15.6/2.7/45.0 | 48.6/45.0/1.7/49.5 |
 
 ## Adjustment applied (params/wooden_military_crate.json)
 

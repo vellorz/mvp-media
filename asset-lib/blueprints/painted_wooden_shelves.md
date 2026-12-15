@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| painted_wooden_shelves | painted wood | 56/40/1.7 | 25.1/7.8/1.6/33.7 | 33.7/8.9/1.5/35.5 |
+| painted_wooden_shelves | painted wood | 56/40/1.7 | 25.1/7.8/1.6/33.7 | 33.7/9.2/1.4/35.5 |
 
 ## Adjustment applied (params/painted_wooden_shelves.json)
 

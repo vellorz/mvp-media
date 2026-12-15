@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| old_bed_frame | painted metal | 45/25/2.5 | 48.2/6.1/3.4/68.2 | 36.9/7.2/4.9/74.1 |
+| old_bed_frame | painted metal | 45/25/2.5 | 48.2/6.1/3.4/68.2 | 36.5/7.1/4.8/71.6 |
 
 ## Adjustment applied (params/old_bed_frame.json)
 

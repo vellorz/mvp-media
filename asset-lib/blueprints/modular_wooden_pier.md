@@ -12,12 +12,12 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| modular_wooden_pier_planks | raw wood | 56/34/6.5 | 31.0/2.8/4.8/63.4 | 56.5/16.1/10.7/75.1 |
+| modular_wooden_pier_planks | raw wood | 56/34/6.5 | 31.0/2.8/4.8/63.4 | 56.5/15.8/10.6/71.6 |
 | modular_wooden_pier_poles.001 | tree trunk | 55/18/12.9 | 21.2/3.6/5.5/90.0 | 22.4/4.5/5.6/90.0 |
 
 ## Adjustment applied (params/modular_wooden_pier.json)
 
-- modular_wooden_pier_planks: cls raw wood, Lgain 4.358, Cgain 2.6, Dgain 0.463, smooth 0.6, hue 1.252
+- modular_wooden_pier_planks: cls raw wood, Lgain 4.366, Cgain 2.6, Dgain 0.35, smooth 0.6, hue -0.055
 - modular_wooden_pier_poles.001: cls tree trunk, Lgain 5.0, Cgain 2.6, Dgain 1.3, smooth 0.3, hue -40
 
 ## Notes

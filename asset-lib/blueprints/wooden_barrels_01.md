@@ -15,9 +15,9 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wooden_barrels_01_barrel01 | raw wood | 56/34/6.5 | 32.2/15.6/7.7/50.2 | 54.5/37.9/9.8/73.0 |
-| wooden_barrels_01_barrel02 | raw wood | 56/34/6.5 | 32.9/16.1/8.6/52.4 | 54.9/37.4/14.1/73.0 |
-| wooden_barrels_01_pieces | raw wood | 56/34/6.5 | 36.5/15.6/9.7/50.2 | 55.7/37.0/15.2/72.6 |
+| wooden_barrels_01_barrel01 | raw wood | 56/34/6.5 | 32.2/15.6/7.7/50.2 | 54.5/37.9/9.9/73.0 |
+| wooden_barrels_01_barrel02 | raw wood | 56/34/6.5 | 32.9/16.1/8.6/52.4 | 54.7/36.9/14.1/74.1 |
+| wooden_barrels_01_pieces | raw wood | 56/34/6.5 | 36.5/15.6/9.7/50.2 | 55.7/36.4/15.1/72.6 |
 
 ## Adjustment applied (params/wooden_barrels_01.json)
 

@@ -13,8 +13,8 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| kite_shield_body | painted wood | 56/40/1.7 | 64.7/3.6/11.3/18.4 | 58.4/6.3/4.8/21.8 |
-| kite_shield_clamps_and_trim | bare metal | 47/10/2.0 | 24.7/5.1/6.6/53.1 | 39.6/7.2/5.7/56.3 |
+| kite_shield_body | painted wood | 56/40/1.7 | 64.7/3.6/11.3/18.4 | 58.8/7.2/3.1/26.6 |
+| kite_shield_clamps_and_trim | bare metal | 47/10/2.0 | 24.7/5.1/6.6/53.1 | 39.6/7.1/5.7/56.3 |
 
 ## Adjustment applied (params/kite_shield.json)
 

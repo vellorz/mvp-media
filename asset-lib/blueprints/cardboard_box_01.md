@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| cardboard_box_01 | paper | 72/37/2.6 | 63.1/28.2/2.0/85.9 | 72.5/36.7/1.6/86.8 |
+| cardboard_box_01 | paper | 72/37/2.6 | 63.1/28.2/2.0/85.9 | 72.5/36.7/1.6/85.2 |
 
 ## Adjustment applied (params/cardboard_box_01.json)
 

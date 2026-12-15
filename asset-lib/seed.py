@@ -64,3 +64,5 @@ OWN2={'picket_fence_2m':('fence',W,{}),'rail_fence_3m':('fence',W,{}),'market_st
 'signpost':('sign board',W,{'ob_signpaint':'paper'}),'grain_sack':('sack','canvas',{'ob_rope':'trim'}),'hay_bale':('hay','raw wood',{'ob_rope':'trim'})}
 S.update({k:v+('own-built',) for k,v in OWN2.items()})
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+S.update({'Barrel_02':('barrel','plastic',{})})
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)

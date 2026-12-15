@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| book_encyclopedia_set_01_cover | leather | 47/46/0.6 | 45.1/32.3/8.5/61.8 | 46.7/44.3/2.4/61.1 |
+| book_encyclopedia_set_01_cover | leather | 47/46/0.6 | 45.1/32.3/8.5/61.8 | 46.3/42.2/1.4/58.6 |
 
 ## Adjustment applied (params/book_encyclopedia_set_01.json)
 

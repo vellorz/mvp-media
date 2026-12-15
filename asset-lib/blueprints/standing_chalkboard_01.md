@@ -16,7 +16,7 @@
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
 | standing_chalkboard_01_board | trim | - | 24.3/0.0/0.5/0.0 | 27.5/0.0/0.3/0.0 |
-| standing_chalkboard_01_frame | raw wood | 56/34/6.5 | 48.6/32.0/2.0/55.3 | 56.5/33.5/1.3/72.6 |
+| standing_chalkboard_01_frame | raw wood | 56/34/6.5 | 48.6/32.0/2.0/55.3 | 56.5/33.2/1.3/72.1 |
 
 ## Adjustment applied (params/standing_chalkboard_01.json)
 

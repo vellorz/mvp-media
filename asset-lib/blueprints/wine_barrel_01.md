@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wine_barrel_01 | raw wood | 56/34/6.5 | 34.1/13.5/3.1/63.4 | 55.7/36.4/3.5/74.1 |
+| wine_barrel_01 | raw wood | 56/34/6.5 | 34.1/13.5/3.1/63.4 | 55.7/35.7/3.5/73.6 |
 
 ## Adjustment applied (params/wine_barrel_01.json)
 

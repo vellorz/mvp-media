@@ -15,8 +15,8 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| fire_hydrant | painted metal | 45/25/2.5 | 41.2/41.0/2.1/34.1 | 55.7/41.1/2.5/34.1 |
-| fire_hydrant_aged | painted metal | 45/25/2.5 | 45.9/34.5/2.4/37.9 | 56.1/40.0/2.6/38.9 |
+| fire_hydrant | painted metal | 45/25/2.5 | 41.2/41.0/2.1/34.1 | 55.7/40.3/2.1/34.9 |
+| fire_hydrant_aged | painted metal | 45/25/2.5 | 45.9/34.5/2.4/37.9 | 55.7/38.2/2.0/40.8 |
 
 ## Adjustment applied (params/fire_hydrant.json)
 

@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| Rockingchair_01 | raw wood | 56/34/6.5 | 26.7/9.1/1.2/35.5 | 41.6/32.3/2.0/73.8 |
+| Rockingchair_01 | raw wood | 56/34/6.5 | 26.7/9.1/1.2/35.5 | 41.6/32.6/2.0/72.1 |
 
 ## Adjustment applied (params/Rockingchair_01.json)
 
-- Rockingchair_01: cls raw wood, Lgain 5.0, Cgain 2.6, Dgain 1.0, smooth 0.6, hue 28.126
+- Rockingchair_01: cls raw wood, Lgain 5.0, Cgain 2.6, Dgain 1.0, smooth 0.6, hue 27.38
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

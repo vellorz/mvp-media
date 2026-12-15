@@ -12,8 +12,8 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| vintage_grandfather_clock_01 | painted wood | 56/40/1.7 | 29.0/16.3/2.1/49.8 | 53.7/43.6/2.8/52.4 |
-| vintage_grandfather_clock_01_glass | glass | - | 20.8/3.2/0.4/-90.0 | 37.6/1.0/0.4/-90.0 |
+| vintage_grandfather_clock_01 | painted wood | 56/40/1.7 | 29.0/16.3/2.1/49.8 | 53.7/42.8/2.1/52.6 |
+| vintage_grandfather_clock_01_glass | glass | - | 20.8/3.2/0.4/-90.0 | 36.5/1.0/0.3/-90.0 |
 
 ## Adjustment applied (params/vintage_grandfather_clock_01.json)
 

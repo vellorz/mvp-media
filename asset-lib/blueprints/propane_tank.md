@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| propane_tank | painted metal | 45/25/2.5 | 37.6/37.6/2.3/25.2 | 55.3/41.1/1.9/25.9 |
+| propane_tank | painted metal | 45/25/2.5 | 37.6/37.6/2.3/25.2 | 55.3/40.7/1.1/25.9 |
 
 ## Adjustment applied (params/propane_tank.json)
 

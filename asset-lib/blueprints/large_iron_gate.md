@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| large_iron_gate | painted metal | 45/25/2.5 | 20.0/1.4/5.1/0.0 | 27.5/2.2/6.5/0.0 |
+| large_iron_gate | painted metal | 45/25/2.5 | 20.0/1.4/5.1/0.0 | 27.5/2.2/6.2/45.0 |
 
 ## Adjustment applied (params/large_iron_gate.json)
 

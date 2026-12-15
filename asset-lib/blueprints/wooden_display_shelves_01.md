@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wooden_display_shelves_01 | raw wood | 56/34/6.5 | 62.7/38.9/1.5/63.4 | 56.9/33.8/0.8/72.6 |
+| wooden_display_shelves_01 | raw wood | 56/34/6.5 | 62.7/38.9/1.5/63.4 | 56.9/34.2/0.8/72.6 |
 
 ## Adjustment applied (params/wooden_display_shelves_01.json)
 

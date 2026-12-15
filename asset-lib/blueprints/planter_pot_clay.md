@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| planter_pot_clay | plastic | 70/35/2.0 | 43.9/22.7/2.8/46.8 | 69.8/33.8/2.0/53.8 |
+| planter_pot_clay | plastic | 70/35/2.0 | 43.9/22.7/2.8/46.8 | 49.4/30.6/1.1/47.6 |
 
 ## Adjustment applied (params/planter_pot_clay.json)
 
-- planter_pot_clay: cls plastic, Lgain 2.677, Cgain 1.417, Dgain 0.824, smooth 0.8
+- planter_pot_clay: cls plastic, Lgain 1.311, Cgain 1.366, Dgain 1.106, smooth 0.8
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

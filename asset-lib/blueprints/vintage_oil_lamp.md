@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| vintage_oil_lamp | bare metal | 47/10/2.0 | 37.6/13.4/8.0/76.0 | 47.1/11.7/7.5/78.7 |
+| vintage_oil_lamp | bare metal | 47/10/2.0 | 37.6/13.4/8.0/76.0 | 47.1/11.4/7.2/78.7 |
 | vintage_oil_lamp_glass | glass | - | 11.4/3.6/5.7/-90.0 | 11.0/2.2/6.2/0.0 |
 
 ## Adjustment applied (params/vintage_oil_lamp.json)

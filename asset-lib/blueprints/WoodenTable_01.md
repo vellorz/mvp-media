@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| WoodenTable_01 | raw wood | 56/34/6.5 | 38.4/7.3/3.6/45.0 | 56.1/38.3/8.7/73.0 |
+| WoodenTable_01 | raw wood | 56/34/6.5 | 38.4/7.3/3.6/45.0 | 56.1/38.3/8.7/73.4 |
 
 ## Adjustment applied (params/WoodenTable_01.json)
 

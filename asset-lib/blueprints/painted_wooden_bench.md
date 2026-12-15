@@ -14,7 +14,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| painted_wooden_bench | painted wood | 56/40/1.7 | 25.5/12.1/2.3/24.4 | 52.2/41.0/2.4/36.9 |
+| painted_wooden_bench | painted wood | 56/40/1.7 | 25.5/12.1/2.3/24.4 | 52.5/41.3/2.0/36.9 |
 
 ## Adjustment applied (params/painted_wooden_bench.json)
 

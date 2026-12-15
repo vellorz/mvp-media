@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| painted_wooden_cabinet | painted wood | 56/40/1.7 | 85.1/5.8/5.0/101.3 | 63.5/9.8/2.5/102.5 |
+| painted_wooden_cabinet | painted wood | 56/40/1.7 | 85.1/5.8/5.0/101.3 | 63.1/9.8/2.2/102.5 |
 
 ## Adjustment applied (params/painted_wooden_cabinet.json)
 

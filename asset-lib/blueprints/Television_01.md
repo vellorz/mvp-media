@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| Television_01 | painted wood | 56/40/1.7 | 29.8/2.2/3.3/0.0 | 38.8/3.0/3.2/90.0 |
+| Television_01 | painted wood | 56/40/1.7 | 29.8/2.2/3.3/0.0 | 38.8/2.2/2.9/90.0 |
 
 ## Adjustment applied (params/Television_01.json)
 

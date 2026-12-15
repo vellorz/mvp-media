@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| mantel_clock_01 | painted wood | 56/40/1.7 | 25.5/7.2/4.9/38.7 | 39.6/14.1/4.2/42.0 |
+| mantel_clock_01 | painted wood | 56/40/1.7 | 25.5/7.2/4.9/38.7 | 38.8/13.5/3.7/42.0 |
 
 ## Adjustment applied (params/mantel_clock_01.json)
 

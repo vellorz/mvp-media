@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| hand_truck | painted metal | 45/25/2.5 | 36.5/17.0/11.0/29.7 | 55.7/38.9/8.3/33.3 |
+| hand_truck | painted metal | 45/25/2.5 | 36.5/17.0/11.0/29.7 | 55.7/41.3/6.3/32.9 |
 
 ## Adjustment applied (params/hand_truck.json)
 

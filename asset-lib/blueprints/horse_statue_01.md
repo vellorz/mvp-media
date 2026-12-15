@@ -12,12 +12,12 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| horse_statue_01 | bare metal | 47/10/2.0 | 91.8/2.0/1.7/0.0 | 66.7/2.2/2.1/45.0 |
-| horse_statue_01_base | stone | 55/15/5.0 | 36.1/28.4/2.3/53.5 | 37.3/40.5/1.9/50.0 |
+| horse_statue_01 | bare metal | 47/10/2.0 | 91.8/2.0/1.7/0.0 | 69.0/2.2/2.0/45.0 |
+| horse_statue_01_base | stone | 55/15/5.0 | 36.1/28.4/2.3/53.5 | 38.4/37.6/1.9/51.6 |
 
 ## Adjustment applied (params/horse_statue_01.json)
 
-- horse_statue_01: cls bare metal, Lgain 0.503, Cgain 1.464, Dgain 1.076, smooth 0
+- horse_statue_01: cls bare metal, Lgain 0.541, Cgain 1.324, Dgain 1.061, smooth 0
 - horse_statue_01_base: cls stone, Lgain 5.0, Cgain 0.4, Dgain 1.5, smooth 0
 
 ## Notes

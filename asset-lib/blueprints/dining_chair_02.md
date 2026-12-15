@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| dining_chair_02 | leather | 47/46/0.6 | 25.5/4.2/1.0/45.0 | 34.1/9.2/0.9/49.4 |
+| dining_chair_02 | leather | 47/46/0.6 | 25.5/4.2/1.0/45.0 | 34.1/9.2/0.8/49.4 |
 
 ## Adjustment applied (params/dining_chair_02.json)
 

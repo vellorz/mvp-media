@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| cannon_01 | painted metal | 45/25/2.5 | 17.6/4.2/5.1/45.0 | 30.2/11.0/4.8/50.2 |
+| cannon_01 | painted metal | 45/25/2.5 | 17.6/4.2/5.1/45.0 | 29.4/10.8/4.1/50.2 |
 
 ## Adjustment applied (params/cannon_01.json)
 

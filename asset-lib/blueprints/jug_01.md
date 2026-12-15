@@ -14,11 +14,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| jug_01 | plastic | 70/35/2.0 | 85.9/17.0/11.1/105.9 | 70.6/36.3/4.4/106.4 |
+| jug_01 | plastic | 70/35/2.0 | 85.9/17.0/11.1/105.9 | 70.6/36.4/2.1/102.8 |
 
 ## Adjustment applied (params/jug_01.json)
 
-- jug_01: cls plastic, Lgain 0.522, Cgain 1.927, Dgain 0.3, smooth 0.8
+- jug_01: cls plastic, Lgain 0.522, Cgain 1.79, Dgain 0.331, smooth 0.8
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

@@ -14,8 +14,8 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| modular_street_seating_connectors | painted metal | 45/25/2.5 | 21.6/8.2/4.3/-90.0 | 27.8/11.0/6.1/-90.0 |
-| modular_street_seating_timber | raw wood | 56/34/6.5 | 37.3/15.3/7.4/42.3 | 55.3/37.3/10.6/74.1 |
+| modular_street_seating_connectors | painted metal | 45/25/2.5 | 21.6/8.2/4.3/-90.0 | 27.8/11.0/6.2/-84.8 |
+| modular_street_seating_timber | raw wood | 56/34/6.5 | 37.3/15.3/7.4/42.3 | 54.9/37.2/10.6/74.1 |
 
 ## Adjustment applied (params/modular_street_seating.json)
 

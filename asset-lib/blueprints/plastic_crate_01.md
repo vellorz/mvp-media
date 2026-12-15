@@ -1,4 +1,4 @@
-# Plastic Crate 01 (`plastic_crate_01`)  status: **near**
+# Plastic Crate 01 (`plastic_crate_01`)  status: **ok**
 
 - Source: https://polyhaven.com/a/plastic_crate_01 (CC0 1.0, by PierreB3D); fetch: `phfetch.py model plastic_crate_01 1k`
 - Size (mm): [298.00063371658325, 408.00413489341736, 264.1694247722626]; polycount 18320
@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| plastic_crate_01 | plastic | 70/35/2.0 | 27.1/22.4/2.9/20.9 | 55.7/35.5/3.1/23.6 |
+| plastic_crate_01 | plastic | 70/35/2.0 | 27.1/22.4/2.9/20.9 | 35.7/33.6/1.6/22.8 |
 
 ## Adjustment applied (params/plastic_crate_01.json)
 
-- plastic_crate_01: cls plastic, Lgain 5.0, Cgain 1.194, Dgain 0.379, smooth 0.8
+- plastic_crate_01: cls plastic, Lgain 1.788, Cgain 1.304, Dgain 0.994, smooth 0.8
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

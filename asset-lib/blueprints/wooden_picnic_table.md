@@ -16,7 +16,7 @@
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
 | wooden_picnic_table_bottom | raw wood | 56/34/6.5 | 39.2/13.0/2.6/57.5 | 56.1/34.8/3.1/73.1 |
-| wooden_picnic_table_table | raw wood | 56/34/6.5 | 40.0/9.9/3.8/45.0 | 54.9/37.9/5.8/73.0 |
+| wooden_picnic_table_table | raw wood | 56/34/6.5 | 40.0/9.9/3.8/45.0 | 54.9/37.6/5.8/73.0 |
 
 ## Adjustment applied (params/wooden_picnic_table.json)
 

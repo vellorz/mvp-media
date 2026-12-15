@@ -13,12 +13,12 @@
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
 | potted_plant_02_leaves | foliage | 57/40/8.9 | 58.4/28.3/14.5/132.1 | 57.3/36.4/9.2/125.0 |
-| potted_plant_02_pot | plastic | 70/35/2.0 | 52.5/35.2/2.9/50.8 | 69.4/37.0/1.7/52.8 |
+| potted_plant_02_pot | plastic | 70/35/2.0 | 52.5/35.2/2.9/50.8 | 56.5/37.4/1.9/51.6 |
 
 ## Adjustment applied (params/potted_plant_02.json)
 
-- potted_plant_02_leaves: cls foliage, Lgain 0.871, Cgain 1.414, Dgain 0.709, smooth 0, hue -7.206
-- potted_plant_02_pot: cls plastic, Lgain 1.852, Cgain 0.93, Dgain 0.863, smooth 0.8
+- potted_plant_02_leaves: cls foliage, Lgain 0.871, Cgain 1.414, Dgain 0.71, smooth 0, hue -7.206
+- potted_plant_02_pot: cls plastic, Lgain 1.178, Cgain 0.971, Dgain 0.888, smooth 0.8
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

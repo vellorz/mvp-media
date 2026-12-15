@@ -398,7 +398,7 @@
    "status": "near",
    "blueprint": "blueprints/street_lamp_01.md",
    "sheet": "sheets/street_lamp_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): street_lamp_01:L26/34,C4/7"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): street_lamp_01:L26/34,C3/7"
   },
   "street_lamp_02": {
    "rick_class": "lamp post",
@@ -752,7 +752,7 @@
    "status": "near",
    "blueprint": "blueprints/round_wooden_table_01.md",
    "sheet": "sheets/round_wooden_table_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): round_wooden_table_01:L38/56,C23/34"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): round_wooden_table_01:L38/56,C22/34"
   },
   "metal_office_desk": {
    "rick_class": "desk",
@@ -1593,7 +1593,7 @@
    "status": "near",
    "blueprint": "blueprints/horse_statue_01.md",
    "sheet": "sheets/horse_statue_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): horse_statue_01_base:L37/55,C40/15"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): horse_statue_01_base:L38/55,C38/15"
   },
   "plastic_crate_01": {
    "rick_class": "crate",
@@ -1614,10 +1614,9 @@
    "material_classes": {},
    "fetch": "phfetch.py model plastic_crate_01 1k",
    "params": "params/plastic_crate_01.json",
-   "status": "near",
+   "status": "ok",
    "blueprint": "blueprints/plastic_crate_01.md",
-   "sheet": "sheets/plastic_crate_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): plastic_crate_01:L56/70,C35/35"
+   "sheet": "sheets/plastic_crate_01.jpg"
   },
   "wooden_bucket_02": {
    "rick_class": "washtub",
@@ -1738,10 +1737,9 @@
    },
    "fetch": "phfetch.py model hanging_industrial_lamp 1k",
    "params": "params/hanging_industrial_lamp.json",
-   "status": "near",
+   "status": "ok",
    "blueprint": "blueprints/hanging_industrial_lamp.md",
-   "sheet": "sheets/hanging_industrial_lamp.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): hanging_industrial_lamp:L36/59,C7/13"
+   "sheet": "sheets/hanging_industrial_lamp.jpg"
   },
   "wooden_candlestick": {
    "rick_class": "candle",
@@ -1788,7 +1786,7 @@
    "status": "near",
    "blueprint": "blueprints/small_oil_can_01.md",
    "sheet": "sheets/small_oil_can_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): small_oil_can_01:L42/56,C41/40"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): small_oil_can_01:L42/56,C40/40"
   },
   "handcart": {
    "rick_class": "cart",
@@ -1941,7 +1939,7 @@
    "name": "Barrel_02",
    "dimensions_mm": null,
    "polycount": null,
-   "default_material_class": "raw wood",
+   "default_material_class": "plastic",
    "material_classes": {},
    "fetch": "phfetch.py model Barrel_02 1k",
    "params": "params/Barrel_02.json",
@@ -2067,7 +2065,7 @@
    "status": "near",
    "blueprint": "blueprints/Rockingchair_01.md",
    "sheet": "sheets/Rockingchair_01.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): Rockingchair_01:L42/56,C32/34"
+   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): Rockingchair_01:L42/56,C33/34"
   },
   "CoffeeTable_01": {
    "rick_class": "table",
@@ -2674,10 +2672,9 @@
    },
    "fetch": "phfetch.py model rollershutter_door 1k",
    "params": "params/rollershutter_door.json",
-   "status": "near",
+   "status": "ok",
    "blueprint": "blueprints/rollershutter_door.md",
-   "sheet": "sheets/rollershutter_door.jpg",
-   "near_note": "outside Rick band after 3 rounds (kept own identity or clamp): rollershutter_door:L36/67,C2/4"
+   "sheet": "sheets/rollershutter_door.jpg"
   },
   "modular_street_seating": {
    "rick_class": "bench",

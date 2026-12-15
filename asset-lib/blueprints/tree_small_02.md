@@ -16,7 +16,7 @@
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
 | tree_small_02_leaves | foliage | 57/40/8.9 | 22.0/12.7/14.0/135.0 | 56.5/43.6/23.8/124.8 |
-| tree_small_02_trunk | tree trunk | 55/18/12.9 | 31.0/6.1/8.4/71.6 | 54.9/18.4/13.9/73.6 |
+| tree_small_02_trunk | tree trunk | 55/18/12.9 | 31.0/6.1/8.4/71.6 | 54.9/18.2/13.8/70.6 |
 
 ## Adjustment applied (params/tree_small_02.json)
 

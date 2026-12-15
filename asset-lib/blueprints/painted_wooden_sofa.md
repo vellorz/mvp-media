@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| painted_wooden_sofa | painted wood | 56/40/1.7 | 42.4/3.0/2.8/-90.0 | 56.1/8.1/3.5/-108.4 |
+| painted_wooden_sofa | painted wood | 56/40/1.7 | 42.4/3.0/2.8/-90.0 | 55.7/7.0/3.1/-116.6 |
 
 ## Adjustment applied (params/painted_wooden_sofa.json)
 

@@ -14,7 +14,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| metal_jerrycan_green | painted metal | 45/25/2.5 | 26.7/4.1/1.5/146.3 | 32.2/7.6/1.5/146.3 |
+| metal_jerrycan_green | painted metal | 45/25/2.5 | 26.7/4.1/1.5/146.3 | 32.5/7.2/1.0/146.3 |
 
 ## Adjustment applied (params/metal_jerrycan_green.json)
 

@@ -2,15 +2,14 @@
  "rick_class": "barrel",
  "materials": {
   "Barrel_02": {
-   "cls": "raw wood",
-   "Lgain": 2.097,
-   "Cgain": 0.75,
-   "Dgain": 1.0,
-   "hue": 40,
-   "smooth": 0.6,
+   "cls": "plastic",
+   "Lgain": 1.393,
+   "Cgain": 0.99,
+   "Dgain": 1.5,
+   "smooth": 0.8,
    "tgt": [
-    56.5,
-    34.2
+    49.0,
+    44.9
    ],
    "meas_r0": {
     "L": 40.0,
@@ -19,10 +18,10 @@
     "Lsd": 10.39
    },
    "meas_r1": {
-    "L": 52.94,
-    "C": 38.21,
-    "hf": 0.93,
-    "Lsd": 7.96
+    "L": 43.92,
+    "C": 45.89,
+    "hf": 0.84,
+    "Lsd": 11.66
    }
   }
  },
@@ -32,6 +31,6 @@
   "Cgain": 1.1
  },
  "default": {
-  "cls": "raw wood"
+  "cls": "plastic"
  }
 }

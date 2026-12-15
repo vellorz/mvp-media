@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| Barrel_01 | raw wood | 56/34/6.5 | 34.5/47.0/3.2/29.9 | 55.3/37.3/3.8/73.0 |
+| Barrel_01 | raw wood | 56/34/6.5 | 34.5/47.0/3.2/29.9 | 55.3/37.1/3.4/72.6 |
 
 ## Adjustment applied (params/Barrel_01.json)
 

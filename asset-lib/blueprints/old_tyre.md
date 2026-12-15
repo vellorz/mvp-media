@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| old_tyre | rubber | 22/3/1.5 | 17.6/1.0/1.9/0.0 | 19.6/1.4/1.7/90.0 |
+| old_tyre | rubber | 22/3/1.5 | 17.6/1.0/1.9/0.0 | 19.6/1.4/1.0/90.0 |
 
 ## Adjustment applied (params/old_tyre.json)
 

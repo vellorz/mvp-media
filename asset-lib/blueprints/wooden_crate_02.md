@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wooden_crate_02 | raw wood | 56/34/6.5 | 37.3/19.4/1.9/55.5 | 56.1/34.5/2.3/73.1 |
+| wooden_crate_02 | raw wood | 56/34/6.5 | 37.3/19.4/1.9/55.5 | 56.1/34.2/2.3/73.1 |
 
 ## Adjustment applied (params/wooden_crate_02.json)
 

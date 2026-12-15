@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wicker_basket_01 | raw wood | 56/34/6.5 | 33.7/11.7/15.7/70.0 | 55.3/36.5/19.9/72.6 |
+| wicker_basket_01 | raw wood | 56/34/6.5 | 33.7/11.7/15.7/70.0 | 55.3/36.1/19.9/72.1 |
 
 ## Adjustment applied (params/wicker_basket_01.json)
 

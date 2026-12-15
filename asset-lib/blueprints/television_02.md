@@ -12,11 +12,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| television_02 | plastic | 70/35/2.0 | 25.9/1.4/4.2/90.0 | 45.1/6.3/4.0/90.0 |
+| television_02 | plastic | 70/35/2.0 | 25.9/1.4/4.2/90.0 | 40.0/2.2/2.7/90.0 |
 
 ## Adjustment applied (params/television_02.json)
 
-- television_02: cls plastic, Lgain 3.5, Cgain 2.4, Dgain 0.382, smooth 0.8
+- television_02: cls plastic, Lgain 2.582, Cgain 0.951, Dgain 0.683, smooth 0.8
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

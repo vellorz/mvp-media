@@ -16,7 +16,7 @@
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
 | lantern_chandelier_01 | bare metal | 47/10/2.0 | 21.6/8.9/2.7/54.5 | 28.6/8.5/4.3/54.5 |
-| lantern_chandelier_01_glass | glass | - | 17.3/2.0/7.1/90.0 | 28.2/3.2/16.9/71.6 |
+| lantern_chandelier_01_glass | glass | - | 17.3/2.0/7.1/90.0 | 27.8/3.2/16.9/71.6 |
 | lantern_chandelier_01_lamp | glass | - | 100.0/1.4/1.8/135.0 | 100.0/1.4/1.8/90.0 |
 
 ## Adjustment applied (params/lantern_chandelier_01.json)

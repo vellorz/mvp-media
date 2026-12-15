@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wooden_bucket_01 | raw wood | 56/34/6.5 | 32.9/21.1/2.5/54.8 | 56.1/35.7/2.7/72.1 |
+| wooden_bucket_01 | raw wood | 56/34/6.5 | 32.9/21.1/2.5/54.8 | 56.1/35.7/2.8/72.1 |
 
 ## Adjustment applied (params/wooden_bucket_01.json)
 

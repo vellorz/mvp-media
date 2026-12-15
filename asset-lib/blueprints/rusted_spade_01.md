@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| rusted_spade_01 | painted metal | 45/25/2.5 | 26.7/1.4/2.9/45.0 | 35.7/3.2/3.5/63.4 |
+| rusted_spade_01 | painted metal | 45/25/2.5 | 26.7/1.4/2.9/45.0 | 36.5/2.2/3.6/63.4 |
 
 ## Adjustment applied (params/rusted_spade_01.json)
 

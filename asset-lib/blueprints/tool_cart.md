@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| tool_cart | painted metal | 45/25/2.5 | 45.9/19.2/3.5/152.1 | 55.7/38.6/3.3/148.8 |
+| tool_cart | painted metal | 45/25/2.5 | 45.9/19.2/3.5/152.1 | 54.9/35.8/2.9/147.7 |
 
 ## Adjustment applied (params/tool_cart.json)
 

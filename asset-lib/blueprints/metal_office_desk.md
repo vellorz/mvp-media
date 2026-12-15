@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| metal_office_desk | painted metal | 45/25/2.5 | 39.2/3.0/1.7/-90.0 | 41.6/6.1/1.5/-71.6 |
+| metal_office_desk | painted metal | 45/25/2.5 | 39.2/3.0/1.7/-90.0 | 40.4/5.4/1.2/-68.2 |
 
 ## Adjustment applied (params/metal_office_desk.json)
 

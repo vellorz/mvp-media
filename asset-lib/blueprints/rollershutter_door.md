@@ -1,4 +1,4 @@
-# rollershutter_door (`rollershutter_door`)  status: **near**
+# rollershutter_door (`rollershutter_door`)  status: **ok**
 
 - Source: https://polyhaven.com/a/rollershutter_door (CC0 1.0, by ?); fetch: `phfetch.py model rollershutter_door 1k`
 - Size (mm): None; polycount None
@@ -12,12 +12,12 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| rollershutter_door | painted metal | 45/25/2.5 | 78.8/3.6/18.0/-33.7 | 35.7/2.2/2.3/-26.6 |
-| rollershutter_door_graffiti | trim | - | 69.0/4.1/22.7/-26.6 | 63.5/3.6/14.9/0.0 |
+| rollershutter_door | painted metal | 45/25/2.5 | 78.8/3.6/18.0/-33.7 | 61.2/2.2/3.6/-26.6 |
+| rollershutter_door_graffiti | trim | - | 69.0/4.1/22.7/-26.6 | 63.1/3.6/12.6/0.0 |
 
 ## Adjustment applied (params/rollershutter_door.json)
 
-- rollershutter_door: cls painted metal, Lgain 0.3, Cgain 2.6, Dgain 0.458, smooth 0.6
+- rollershutter_door: cls painted metal, Lgain 0.794, Cgain 2.6, Dgain 0.329, smooth 0.6
 - rollershutter_door_graffiti: cls trim
 
 ## Notes

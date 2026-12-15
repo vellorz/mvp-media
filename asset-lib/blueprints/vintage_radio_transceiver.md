@@ -12,8 +12,8 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| vintage_radio_transceiver | painted metal | 45/25/2.5 | 37.3/9.2/4.4/110.6 | 35.7/7.6/3.4/105.9 |
-| vintage_radio_transceiver_accessories | painted metal | 45/25/2.5 | 38.8/5.8/1.7/126.9 | 34.9/7.6/1.3/123.7 |
+| vintage_radio_transceiver | painted metal | 45/25/2.5 | 37.3/9.2/4.4/110.6 | 36.1/7.1/3.3/108.4 |
+| vintage_radio_transceiver_accessories | painted metal | 45/25/2.5 | 38.8/5.8/1.7/126.9 | 34.9/7.6/1.1/116.6 |
 
 ## Adjustment applied (params/vintage_radio_transceiver.json)
 

@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| sofa_02 | fabric | 48/54/2.0 | 20.8/1.4/1.9/90.0 | 23.1/2.2/2.3/135.0 |
+| sofa_02 | fabric | 48/54/2.0 | 20.8/1.4/1.9/90.0 | 23.1/2.0/2.2/135.0 |
 
 ## Adjustment applied (params/sofa_02.json)
 
-- sofa_02: cls fabric, Lgain 5.0, Cgain 1.0, Dgain 1.383, smooth 0
+- sofa_02: cls fabric, Lgain 5.0, Cgain 0.951, Dgain 1.268, smooth 0
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

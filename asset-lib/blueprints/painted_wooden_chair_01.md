@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| painted_wooden_chair_01 | painted wood | 56/40/1.7 | 94.5/1.0/1.6/0.0 | 70.6/2.8/1.9/116.6 |
+| painted_wooden_chair_01 | painted wood | 56/40/1.7 | 94.5/1.0/1.6/0.0 | 70.6/2.2/1.7/116.6 |
 
 ## Adjustment applied (params/painted_wooden_chair_01.json)
 

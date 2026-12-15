@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| metal_tool_chest | painted metal | 45/25/2.5 | 41.6/40.7/4.9/27.8 | 55.3/41.6/5.8/28.4 |
+| metal_tool_chest | painted metal | 45/25/2.5 | 41.6/40.7/4.9/27.8 | 55.3/40.2/5.4/28.5 |
 
 ## Adjustment applied (params/metal_tool_chest.json)
 

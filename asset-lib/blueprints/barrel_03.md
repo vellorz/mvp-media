@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| barrel_03 | painted metal | 45/25/2.5 | 38.0/20.0/1.1/-90.0 | 55.3/38.1/1.2/-90.0 |
+| barrel_03 | painted metal | 45/25/2.5 | 38.0/20.0/1.1/-90.0 | 55.3/38.0/0.8/-90.0 |
 
 ## Adjustment applied (params/barrel_03.json)
 

@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| Shelf_01 | painted wood | 56/40/1.7 | 48.6/2.2/3.3/0.0 | 54.5/2.2/2.7/0.0 |
+| Shelf_01 | painted wood | 56/40/1.7 | 48.6/2.2/3.3/0.0 | 56.1/2.2/2.5/0.0 |
 
 ## Adjustment applied (params/Shelf_01.json)
 

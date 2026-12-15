@@ -12,11 +12,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| lifebuoy | plastic | 70/35/2.0 | 43.5/42.9/7.0/24.8 | 69.8/35.8/3.7/26.6 |
+| lifebuoy | plastic | 70/35/2.0 | 43.5/42.9/7.0/24.8 | 50.6/44.7/2.5/26.6 |
 
 ## Adjustment applied (params/lifebuoy.json)
 
-- lifebuoy: cls plastic, Lgain 2.57, Cgain 0.786, Dgain 0.317, smooth 0.8
+- lifebuoy: cls plastic, Lgain 1.253, Cgain 0.972, Dgain 0.584, smooth 0.8
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

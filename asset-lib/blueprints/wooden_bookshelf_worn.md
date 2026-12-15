@@ -15,11 +15,11 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wooden_bookshelf_worn | raw wood | 56/34/6.5 | 48.6/8.5/9.6/45.0 | 56.1/23.1/7.7/72.3 |
+| wooden_bookshelf_worn | raw wood | 56/34/6.5 | 48.6/8.5/9.6/45.0 | 56.5/23.4/7.4/72.3 |
 
 ## Adjustment applied (params/wooden_bookshelf_worn.json)
 
-- wooden_bookshelf_worn: cls raw wood, Lgain 1.375, Cgain 2.6, Dgain 0.524, smooth 0.6, hue 20.838
+- wooden_bookshelf_worn: cls raw wood, Lgain 1.414, Cgain 2.6, Dgain 0.441, smooth 0.6, hue 21.078
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

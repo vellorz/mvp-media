@@ -13,8 +13,8 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| street_lamp_02 | painted metal | 45/25/2.5 | 15.7/2.2/1.9/-90.0 | 29.0/5.1/6.4/-90.0 |
-| street_lamp_02_glass | glass | - | 16.9/1.0/0.1/90.0 | 24.7/0.0/0.4/0.0 |
+| street_lamp_02 | painted metal | 45/25/2.5 | 15.7/2.2/1.9/-90.0 | 29.0/5.0/6.4/-90.0 |
+| street_lamp_02_glass | glass | - | 16.9/1.0/0.1/90.0 | 25.5/0.0/0.3/0.0 |
 
 ## Adjustment applied (params/street_lamp_02.json)
 

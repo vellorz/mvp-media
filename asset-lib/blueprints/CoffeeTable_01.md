@@ -19,7 +19,7 @@
 
 ## Adjustment applied (params/CoffeeTable_01.json)
 
-- CoffeeTable_01: cls painted wood, Lgain 5.0, Cgain 1.0, Dgain 0.828, smooth 0.8
+- CoffeeTable_01: cls painted wood, Lgain 5.0, Cgain 1.0, Dgain 0.844, smooth 0.8
 
 ## Notes
 - Rick props read clean (wear none/light 2/3 of patches): de-grime + bilateral smoothing remove scan stains/scratches; baked AO halved; roughness pulled to the class profile.

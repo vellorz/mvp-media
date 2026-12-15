@@ -10,6 +10,8 @@ PROF={ # class: rough, roughflat, nor, degrime  (Rick gloss/wear shares from 265
  'raw wood':(.75,.5,.85,.6),'painted wood':(.55,.7,.5,.65),'car paint':(.18,.9,.2,1.),'painted metal':(.38,.6,.45,.5),
  'bare metal':(.22,.6,.5,.5),'fabric':(.9,.6,.6,.8),'leather':(.6,.6,.6,.6),'paper':(.85,.8,.3,.9),'plastic':(.35,.8,.3,.9),
  'glass':(.05,1.,.1,1.),'foliage':(.6,.4,.8,.2),'stone':(.8,.4,.8,.4),'rope':(.9,.4,.85,.3),'rubber':(.8,.6,.6,.8)}
+CLEAN={'painted wood':.8,'painted metal':.85,'plastic':.85,'car paint':1.,'leather':.6,'fabric':.5,'paper':.6,'bare metal':.5,
+       'raw wood':.5,'tree trunk':.3,'foliage':0.,'stone':.3,'rubber':.7,'glass':0.}
 def srgb2lin(x): return np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4)
 def lin2srgb(x): x=np.clip(x,0,1); return np.where(x<=.0031308,x*12.92,1.055*x**(1/2.4)-.055)
 def albedo(path,out,p,mask=None,mp=None):
@@ -27,6 +29,24 @@ def _alb(path,p):
     if p.get('degrime',0)>0:
         low=cv2.GaussianBlur(L,(0,0),s*.06); med=np.median(L)
         L=L-p['degrime']*(low-med)*(low<med)   # lift only DARK blotches (grime/AO stains), keep bright paint
+    if p.get('clean',0)>0:   # v2 (Dec 14, in-context tells): Rick props are clean painterly surfaces -> remove rust/stain/chip
+        k=p['clean']; sm_=max(3,int(s*.004)|1)
+        def lmed(x):   # edge-preserving base: median at 512 px, kernel 11 (~2 %): removes thin rust streaks, chips, speckle;
+            h,w_=x.shape; sm=cv2.resize(x,(512,512),interpolation=cv2.INTER_AREA); lo,hi=float(sm.min()),float(sm.max())   # keeps UV-island step edges
+            u=((sm-lo)/max(hi-lo,1e-3)*255).astype(np.uint8); u=cv2.medianBlur(cv2.medianBlur(u,11),7)
+            return cv2.resize(u.astype(np.float32)/255*(hi-lo)+lo,(w_,h),interpolation=cv2.INTER_LINEAR)
+        bL,ba,bb=lmed(L),lmed(a),lmed(b)
+        hue=np.degrees(np.arctan2(b,a)); C=np.sqrt(a*a+b*b); h0=np.degrees(np.arctan2(bb,ba)); dh=np.abs((hue-h0+180)%360-180)
+        stain=((C>12)&(hue>15)&(hue<75)&(dh>30))|(np.abs(L-bL)>14)
+        if p.get('cls') in ('raw wood','tree trunk','foliage','stone'): stain=np.abs(L-bL)>25
+        st=cv2.GaussianBlur(stain.astype(np.float32),(0,0),sm_)*k
+        L=L*(1-st)+bL*st; a=a*(1-st)+ba*st; b=b*(1-st)+bb*st
+        if p.get('cls') in ('painted wood','painted metal','plastic','car paint','leather','rubber'):   # flatten soft mottling inside each paint area
+            h,w_=L.shape; lab3=cv2.resize(cv2.merge([L,a+128,b+128]).astype(np.float32),(512,512),interpolation=cv2.INTER_AREA)
+            for _ in range(3): lab3=cv2.bilateralFilter(lab3,15,10,12)
+            fl=cv2.resize(lab3,(w_,h),interpolation=cv2.INTER_LINEAR); kf=k*.7
+            L=L*(1-kf)+fl[...,0]*kf; a=a*(1-kf)+(fl[...,1]-128)*kf; b=b*(1-kf)+(fl[...,2]-128)*kf
+        ab_s=max(2.,s/200); a=a*(1-k*.6)+cv2.GaussianBlur(a,(0,0),ab_s)*k*.6; b=b*(1-k*.6)+cv2.GaussianBlur(b,(0,0),ab_s)*k*.6   # unify hue mottling
     if p.get('smooth',0)>0:   # edge-preserving: removes scan scratches/speckle, keeps plank seams
         k=p['smooth']; d=max(3,int(s/256)*2+1)
         sm=cv2.bilateralFilter(L,d,8+20*k,d*2); L=L*(1-k)+sm*k
@@ -72,6 +92,7 @@ def run(aid,params,src_dir=None,dst_root=W+'/rick',variant=None):
         p=dict(params.get('default',{})); p.update(params.get('materials',{}).get(m['name'],{}))
         cls=p.get('cls','raw wood'); pr=PROF.get(cls,PROF['raw wood'])
         for k,v in zip(('rough','roughflat','nor','degrime'),pr): p.setdefault(k,v)
+        p.setdefault('clean',CLEAN.get(cls,.5) if os.environ.get('ALIB_CLEAN','1')=='1' else 0); p['cls']=cls
         pbr=m.get('pbrMetallicRoughness',{})
         jobs=[]
         if 'baseColorTexture' in pbr: jobs.append((texuri(pbr['baseColorTexture']['index']),albedo))

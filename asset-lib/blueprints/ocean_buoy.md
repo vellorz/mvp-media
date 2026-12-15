@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| buoy | painted metal | 45/25/2.5 | 47.8/48.3/4.4/31.4 | 55.7/37.7/3.4/32.0 |
+| buoy | painted metal | 45/25/2.5 | 47.8/48.3/4.4/31.4 | 56.1/37.7/3.0/32.0 |
 
 ## Adjustment applied (params/ocean_buoy.json)
 

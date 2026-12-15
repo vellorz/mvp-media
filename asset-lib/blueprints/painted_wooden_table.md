@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| painted_wooden_table | painted wood | 56/40/1.7 | 42.4/11.0/1.1/-100.3 | 52.2/17.5/1.1/-103.2 |
+| painted_wooden_table | painted wood | 56/40/1.7 | 42.4/11.0/1.1/-100.3 | 52.5/16.2/0.9/-104.9 |
 
 ## Adjustment applied (params/painted_wooden_table.json)
 

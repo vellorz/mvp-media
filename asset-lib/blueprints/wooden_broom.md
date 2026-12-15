@@ -15,8 +15,8 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wooden_broom | raw wood | 56/34/6.5 | 53.3/15.8/9.0/63.4 | 56.5/33.2/8.6/72.6 |
-| wooden_broom_bristles | trim | - | 28.2/3.2/12.6/71.6 | 27.8/4.1/13.0/76.0 |
+| wooden_broom | raw wood | 56/34/6.5 | 53.3/15.8/9.0/63.4 | 56.5/33.0/8.6/72.6 |
+| wooden_broom_bristles | trim | - | 28.2/3.2/12.6/71.6 | 25.9/3.2/11.8/71.6 |
 
 ## Adjustment applied (params/wooden_broom.json)
 

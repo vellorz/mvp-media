@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wooden_ladder_02 | raw wood | 56/34/6.5 | 35.3/12.5/3.6/65.6 | 55.7/33.7/3.8/72.6 |
+| wooden_ladder_02 | raw wood | 56/34/6.5 | 35.3/12.5/3.6/65.6 | 55.7/33.8/3.8/72.6 |
 
 ## Adjustment applied (params/wooden_ladder_02.json)
 

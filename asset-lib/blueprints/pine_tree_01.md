@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| pine_tree_01_twig | foliage | 57/40/8.9 | 10.2/5.4/5.5/111.8 | 34.5/20.0/8.2/126.9 |
+| pine_tree_01_twig | foliage | 57/40/8.9 | 10.2/5.4/5.5/111.8 | 34.1/20.0/9.0/126.9 |
 
 ## Adjustment applied (params/pine_tree_01.json)
 

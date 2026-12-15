@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| cement_bag | fabric | 48/54/2.0 | 65.9/47.9/3.5/27.6 | 50.2/52.4/2.1/29.0 |
+| cement_bag | fabric | 48/54/2.0 | 65.9/47.9/3.5/27.6 | 50.2/51.6/1.9/30.0 |
 
 ## Adjustment applied (params/cement_bag.json)
 

@@ -17,7 +17,7 @@
 
 ## Adjustment applied (params/vintage_telephone_wall_clock.json)
 
-- vintage_telephone_wall_clock: cls painted wood, Lgain 5.0, Cgain 1.185, Dgain 0.74, smooth 0.8
+- vintage_telephone_wall_clock: cls painted wood, Lgain 5.0, Cgain 1.27, Dgain 0.758, smooth 0.8
 - vintage_telephone_wall_clock_glass: cls glass
 
 ## Notes

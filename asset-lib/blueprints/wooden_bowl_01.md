@@ -12,7 +12,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| wooden_bowl_01 | raw wood | 56/34/6.5 | 47.8/18.4/4.8/60.6 | 56.1/34.8/3.8/72.6 |
+| wooden_bowl_01 | raw wood | 56/34/6.5 | 47.8/18.4/4.8/60.6 | 56.1/34.5/3.8/72.6 |
 
 ## Adjustment applied (params/wooden_bowl_01.json)
 

@@ -15,8 +15,8 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| vintage_suitcase_01 | leather | 47/46/0.6 | 27.8/9.2/2.3/108.4 | 40.0/12.4/1.3/104.0 |
-| vintage_suitcase_02 | leather | 47/46/0.6 | 32.5/8.9/7.4/104.0 | 41.6/12.4/6.3/104.0 |
+| vintage_suitcase_01 | leather | 47/46/0.6 | 27.8/9.2/2.3/108.4 | 39.6/12.4/1.0/104.0 |
+| vintage_suitcase_02 | leather | 47/46/0.6 | 32.5/8.9/7.4/104.0 | 41.6/12.4/4.5/99.5 |
 
 ## Adjustment applied (params/vintage_suitcase.json)
 

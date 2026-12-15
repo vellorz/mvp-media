@@ -15,7 +15,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| utility_box_01 | painted metal | 45/25/2.5 | 50.6/9.1/1.9/-96.3 | 35.3/7.0/1.0/-98.1 |
+| utility_box_01 | painted metal | 45/25/2.5 | 50.6/9.1/1.9/-96.3 | 35.3/7.0/0.6/-98.1 |
 
 ## Adjustment applied (params/utility_box_01.json)
 

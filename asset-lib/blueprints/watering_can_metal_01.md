@@ -14,7 +14,7 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| watering_can_metal_01 | painted metal | 45/25/2.5 | 48.6/5.1/3.3/-78.7 | 34.1/6.1/1.2/-80.5 |
+| watering_can_metal_01 | painted metal | 45/25/2.5 | 48.6/5.1/3.3/-78.7 | 34.5/6.1/1.0/-80.5 |
 
 ## Adjustment applied (params/watering_can_metal_01.json)
 

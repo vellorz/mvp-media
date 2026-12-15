@@ -12,8 +12,8 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| brass_candleholders_02 | bare metal | 47/10/2.0 | 24.3/10.0/15.9/83.7 | 47.5/12.0/22.8/90.0 |
-| brass_candleholders_03 | bare metal | 47/10/2.0 | 34.1/10.0/7.3/84.3 | 47.1/10.2/5.1/84.3 |
+| brass_candleholders_02 | bare metal | 47/10/2.0 | 24.3/10.0/15.9/83.7 | 46.7/12.0/22.3/90.0 |
+| brass_candleholders_03 | bare metal | 47/10/2.0 | 34.1/10.0/7.3/84.3 | 46.7/10.2/4.5/84.3 |
 
 ## Adjustment applied (params/brass_candleholders.json)
 

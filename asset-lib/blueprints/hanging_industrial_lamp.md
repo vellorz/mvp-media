@@ -1,4 +1,4 @@
-# Hanging Industrial Lamp (`hanging_industrial_lamp`)  status: **near**
+# Hanging Industrial Lamp (`hanging_industrial_lamp`)  status: **ok**
 
 - Source: https://polyhaven.com/a/hanging_industrial_lamp (CC0 1.0, by Kuutti Siitonen); fetch: `phfetch.py model hanging_industrial_lamp 1k`
 - Size (mm): [549.6065020561218, 549.606442451477, 1355.3501134738326]; polycount 9530
@@ -15,12 +15,12 @@
 
 | material | class | target L/C/hf | raw L/C/hf/hue | Rick-adjusted L/C/hf/hue |
 |---|---|---|---|---|
-| hanging_industrial_lamp | painted metal | 45/25/2.5 | 61.6/13.4/3.2/116.6 | 36.1/7.1/1.8/116.6 |
-| hanging_industrial_lamp_glass | glass | - | 38.0/2.0/10.3/90.0 | 21.6/1.4/12.0/-90.0 |
+| hanging_industrial_lamp | painted metal | 45/25/2.5 | 61.6/13.4/3.2/116.6 | 51.8/12.1/1.8/114.4 |
+| hanging_industrial_lamp_glass | glass | - | 38.0/2.0/10.3/90.0 | 25.9/1.4/11.0/0.0 |
 
 ## Adjustment applied (params/hanging_industrial_lamp.json)
 
-- hanging_industrial_lamp: cls painted metal, Lgain 0.3, Cgain 0.622, Dgain 1.5, smooth 0.6
+- hanging_industrial_lamp: cls painted metal, Lgain 0.684, Cgain 0.935, Dgain 1.498, smooth 0.6
 - hanging_industrial_lamp_glass: cls glass
 
 ## Notes

@@ -124,18 +124,22 @@ def run():
                     v += .3 * max(0.0, 1.0 - abs(p1['stride']) / .9)
                 m += v
             return m
+        if E('KFFRAMES'):   # exact frames (after posekey): no search, no splitting
+            fixed = json.load(open(E('KFFRAMES'))).get(S)
+            if fixed: FR[S] = fixed
         grid = FR.get(S) or list(range(a, b + 1, STEP))
         if grid[-1] != b and b - grid[-1] >= MINGAP: grid.append(b)
         elif grid[-1] != b: grid[-1] = b
         kf = []
         for i, t in enumerate(grid):
+            if E('KFFRAMES') and S in FR: kf.append(t); continue
             if t == a: lo, hi = a, a + WIN
             elif t == b: lo, hi = max(b - WIN, (kf[-1] + MINGAP) if kf else a), b
             else: lo = max(a + MINGAP, t - WIN, (kf[-1] + MINGAP) if kf else a); hi = min(b - MINGAP, t + WIN)
             if lo > hi: continue
             kf.append(min(range(lo, hi + 1), key=lambda f: (motion(f), abs(f - t))))
         # one beat per clip: split clips where a character snaps > MAXSNAP times
-        changed = True
+        changed = not (E('KFFRAMES') and S in FR)
         while changed:
             changed = False
             for i in range(len(kf) - 1):
@@ -152,7 +156,14 @@ def run():
                 p = D[f][ch]
                 st = 'walking' if p['walking'] else 'seated' if p['seated'] else 'standing'
                 arms = {}
-                for lab, (x, y, held) in p['arms'].items():
+                PKN = {'down': 'down at the side', 'chest': 'forearm across the chest, elbow bent', 'hip': 'hand on the hip, elbow out', 'out_hip': 'out at hip height, palm open', 'palm_up': 'raised palm-up at shoulder height',
+                       'point': 'pointing straight out', 'tada': 'flung out wide, palm open', 'chin': 'hand at the chin', 'clasp': 'hands clasped at the belly',
+                       'prop_waist': 'holding the prop at the waist', 'prop_chest': 'holding the prop up at the chest'}
+                pkf = json.loads(sc.get('posekey', '{}')).get(ch, {}).get(str(f))
+                if pkf:
+                    for k_, (lab, (x, y, held)) in enumerate(sorted(p['arms'].items())):
+                        arms['screen-' + ('right' if x >= 0 else 'left') + '_' + lab] = PKN.get(pkf[k_], pkf[k_]) + ((' (' + held[0] + ')') if held else '')
+                for lab, (x, y, held) in ([] if pkf else p['arms'].items()):
                     so = 1 if (lab == 'B') else -1   # side 1 = character's right on screen-left when facing camera: refined by x sign at rest
                     nm = arm_name(x, y, so if abs(x) < .05 else (1 if x > 0 else -1))
                     arms['screen-' + ('right' if x >= 0 else 'left') + '_' + lab] = nm + ((' holding ' + held[0]) if held else '')

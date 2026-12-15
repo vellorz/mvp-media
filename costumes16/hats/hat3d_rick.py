@@ -293,11 +293,16 @@ def post(out):
     return n
 
 
+PILOT_RICK = {'choirman': 'oldrail', 'organbuilder': 'railman', 'gent': 'customs70', 'guestM': 'tophat', 'sailor': 'bandana', 'boyF': 'capboy'}   # kind -> cast.json 'rick' id (pilot cast, read from /root/cc/src/cast.json Dec 15)
+
+
 def streak_built(out=None):
     """BUILT blends (hats already made by post): tag each <inst>_hat3r tree with its fn (same kind lookup as post), then streak.
        blender -b X.blend -P hat3d_rick.py -- X.blend STREAK"""
     import bpy
-    CJ = json.load(open(os.environ.get('CASTJSON', '/root/cc/src/cast.json'))); CJ = CJ.get('chars', CJ); objs = []
+    _cj = os.environ.get('CASTJSON', '/root/cc/src/cast.json')
+    CJ = json.load(open(_cj)) if os.path.exists(_cj) else {k: {'rick': v} for k, v in PILOT_RICK.items()}   # no cast.json on the PC: pilot map
+    CJ = CJ.get('chars', CJ); objs = []
     for h in [o for o in bpy.data.objects if o.name.endswith('_hat3r')]:
         inst = h.name[:-6]; hp = bpy.data.objects.get(inst + '_hp')
         kind = next((m.name.split('_h_')[0] for o in (hp.children if hp else []) if o.name.startswith(inst + '_d_') and o.type == 'MESH'

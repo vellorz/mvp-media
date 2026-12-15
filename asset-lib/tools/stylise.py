@@ -56,7 +56,13 @@ def _alb(path,p):
         Y=srgb2lin(np.clip(L/100,0,1)); L=lin2srgb(Y*p['Lgain'])*100   # approx: treat L/100 as display value
     a=a*p.get('Cgain',1); b=b*p.get('Cgain',1)
     if 'recolor' in p:   # Rick-style recolour of a neutral upholstery/fabric area: pixels with L>Lmin and C<Cmax get target a/b (and mean L)
-        rc=p['recolor']; C0=np.sqrt(a*a+b*b); m=((L>rc.get('Lmin',45))&(C0<rc.get('Cmax',14))).astype(np.float32)
+        rc=p['recolor']; C0=np.sqrt(a*a+b*b); lmin=rc.get('Lmin',45)
+        if lmin=='auto':   # Otsu split of a bimodal texture (light upholstery vs dark frame); unimodal -> whole map
+            u=np.clip(L*2.55,0,255).astype(np.uint8); th,_=cv2.threshold(u,0,255,cv2.THRESH_BINARY+cv2.THRESH_OTSU); th=th/2.55
+            lo,hi=L[L<=th],L[L>th]; split=lo.size>.08*L.size and hi.size>.08*L.size and hi.mean()-lo.mean()>18
+            sel=(L>th if hi.size>=lo.size else L<=th) if split else np.ones(L.shape,bool)   # recolour the MAJORITY group (upholstery), keep the frame
+        else: sel=L>lmin
+        m=(sel&(C0<rc.get('Cmax',14))).astype(np.float32)
         m=cv2.GaussianBlur(m,(0,0),max(1.,s/400)); lm=float(L[m>.5].mean()) if (m>.5).any() else 50.
         Lr=rc['L']+(L-lm)*.4; L=L*(1-m)+Lr*m; a=a*(1-m)+rc['a']*m; b=b*(1-m)+rc['b']*m   # L variation compressed (Rick upholstery is flat)
     if 'hue' in p:   # rotate a*/b* by degrees
@@ -79,6 +85,9 @@ RECOLOR={   # Rick fabric/leather seat colours (patch notes #21/#23: teal-green,
  'recolor_teal':{'Armchair_01':dict(L=50,a=-24,b=-4,Lmin=48,Cmax=14)},
  'recolor_tan':{'Armchair_01':dict(L=58,a=10,b=30,Lmin=48,Cmax=14)},
  'recolor_crimson':{'Armchair_01':dict(L=40,a=48,b=22,Lmin=48,Cmax=14)}}
+GENCOL={   # generic Rick upholstery/paint colours (sets blind Dec 15: coloured seats beat grey 12/12; readers ranked crimson > teal > tan)
+ 'crimson':dict(L=40,a=48,b=22),'teal':dict(L=50,a=-24,b=-4),'tan':dict(L=58,a=10,b=30),'green':dict(L=38,a=-26,b=16),
+ 'mustard':dict(L=66,a=6,b=52),'royal':dict(L=38,a=8,b=-44),'burgundy':dict(L=30,a=34,b=10)}
 TONES={'dark':(40.,.72),'light':(69.,1.3)}   # Rick wood/paint IQR ends (raw wood lit L 38-69, C 23-44): (target L, chroma mult)
 def tone(params,name):
     """Tone variant: shift every non-glass material from its class median toward Rick's IQR end."""
@@ -92,7 +101,9 @@ def tone(params,name):
         return p
     if name.startswith('recolor'):   # recolor_<asset-specific key>: RECOLOR[name] = {material: {L,a,b,Lmin,Cmax}} on top of deep
         p=tone(p,'deep')
-        for m,rc in RECOLOR.get(name,{}).items():
+        spec={m:dict(GENCOL[name.split('_',1)[1]],Lmin='auto',Cmax=16) for m,v in p.get('materials',{}).items() if v.get('cls') not in ('glass','trim')}
+        spec.update({m:rc for m,rc in RECOLOR.get(name,{}).items() if m in spec})   # hand-tuned per-asset entries win
+        for m,rc in spec.items():
             if m in p.get('materials',{}): p['materials'][m]['recolor']=rc
         return p
     tl,cm=TONES[name]; Y=lambda L:((L+16)/116)**3

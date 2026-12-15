@@ -1,0 +1,123 @@
+{
+ "rick_class": "car",
+ "materials": {
+  "body_paint": {
+   "cls": "car paint",
+   "Lgain": 0.587,
+   "Cgain": 3.2,
+   "Dgain": 0.746,
+   "smooth": 1.0,
+   "tgt": [
+    76.9,
+    32.0
+   ],
+   "meas_r0": {
+    "L": 95.69,
+    "C": 5.39,
+    "hf": 1.76,
+    "Lsd": 4.47
+   },
+   "meas_r1": {
+    "L": 96.08,
+    "C": 5.39,
+    "hf": 0.97,
+    "Lsd": 3.89
+   },
+   "rough": 0.344
+  },
+  "body_primary": {
+   "cls": "car paint",
+   "Lgain": 4.01,
+   "Cgain": 3.2,
+   "Dgain": 0.59,
+   "smooth": 1.0,
+   "tgt": [
+    36.2,
+    32.0
+   ],
+   "meas_r0": {
+    "L": 14.12,
+    "C": 3.16,
+    "hf": 1.59,
+    "Lsd": 2.49
+   },
+   "meas_r1": {
+    "L": 18.43,
+    "C": 3.61,
+    "hf": 2.06,
+    "Lsd": 2.97
+   },
+   "rough": 0.344
+  },
+  "interior": {
+   "cls": "fabric",
+   "Lgain": 8.243,
+   "Cgain": 1.0,
+   "Dgain": 0.826,
+   "smooth": 0,
+   "tgt": [
+    26.3,
+    2.0
+   ],
+   "meas_r0": {
+    "L": 4.31,
+    "C": 2.0,
+    "hf": 3.14,
+    "Lsd": 12.08
+   },
+   "meas_r1": {
+    "L": 4.31,
+    "C": 2.0,
+    "hf": 2.17,
+    "Lsd": 9.24
+   },
+   "rough": 0.72
+  },
+  "wheel_mat_3": {
+   "cls": "bare metal",
+   "Lgain": 6.058,
+   "Cgain": 1.0,
+   "Dgain": 0.723,
+   "smooth": 0,
+   "tgt": [
+    25.3,
+    2.0
+   ],
+   "meas_r0": {
+    "L": 3.53,
+    "C": 2.0,
+    "hf": 1.9,
+    "Lsd": 4.09
+   },
+   "meas_r1": {
+    "L": 9.02,
+    "C": 2.0,
+    "hf": 5.3,
+    "Lsd": 8.83
+   },
+   "rough": 0.26
+  },
+  "glass": {
+   "cls": "glass"
+  },
+  "Int_display": {
+   "cls": "glass"
+  },
+  "lights": {
+   "cls": "glass"
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "car paint"
+ },
+ "car_table": {
+  "rough": 0.344,
+  "coat": 0.281,
+  "coatr": 0.235
+ }
+}

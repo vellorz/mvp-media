@@ -1,0 +1,42 @@
+{
+ "rick_class": "car",
+ "materials": {
+  "tripo_material_8da0e96e-899c-4960-ab67-d82c5a4dde4f": {
+   "cls": "car paint",
+   "Lgain": 3.084,
+   "Cgain": 0.948,
+   "Dgain": 0.296,
+   "smooth": 1.0,
+   "tgt": [
+    37.9,
+    32.0
+   ],
+   "meas_r0": {
+    "L": 17.65,
+    "C": 30.87,
+    "hf": 5.0,
+    "Lsd": 12.73
+   },
+   "meas_r1": {
+    "L": 23.53,
+    "C": 37.34,
+    "hf": 4.47,
+    "Lsd": 13.28
+   },
+   "rough": 0.344
+  }
+ },
+ "metal": {
+  "cls": "bare metal",
+  "rough": 0.3,
+  "Cgain": 1.1
+ },
+ "default": {
+  "cls": "car paint"
+ },
+ "car_table": {
+  "rough": 0.344,
+  "coat": 0.281,
+  "coatr": 0.235
+ }
+}

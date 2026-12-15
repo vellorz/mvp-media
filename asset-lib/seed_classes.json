@@ -881,5 +881,115 @@
 "tool",
 "raw wood",
 {}
+],
+"fab_taxi": [
+"car",
+"car paint",
+{
+"Car_detail": "bare metal",
+"Car_number": "plastic",
+"Car_LightForward": "glass",
+"Car_backLight": "glass",
+"Car_stopLight": "glass",
+"Car_Turnlight_L": "glass",
+"Car_Turnlight_R": "glass",
+"Glass": "glass",
+"Car_base_color": "car paint",
+"Car_taxi": "car paint"
+}
+],
+"fab_police": [
+"car",
+"car paint",
+{
+"Car_detail": "bare metal",
+"Car_number": "plastic",
+"Car_LightForward": "glass",
+"Car_backLight": "glass",
+"Car_stopLight": "glass",
+"Car_Turnlight_L": "glass",
+"Car_Turnlight_R": "glass",
+"Glass": "glass",
+"Car_police": "car paint",
+"Police_light_blue": "glass",
+"Police_light_red": "glass",
+"Police_light_Deteail": "plastic",
+"Police_searchLight": "glass"
+}
+],
+"fab_classic": [
+"car",
+"car paint",
+{
+"Car_detail": "bare metal",
+"Car_number": "plastic",
+"Car_LightForward": "glass",
+"Car_backLight": "glass",
+"Car_stopLight": "glass",
+"Car_Turnlight_L": "glass",
+"Car_Turnlight_R": "glass",
+"Glass": "glass",
+"Car_base_color": "car paint"
+}
+],
+"fab_overland": [
+"car",
+"car paint",
+{
+"body_paint": "car paint",
+"body_primary": "car paint",
+"glass": "glass",
+"Int_display": "glass",
+"interior": "fabric",
+"lights": "glass",
+"wheel_mat_3": "bare metal"
+}
+],
+"fab_police_ew": [
+"car",
+"car paint",
+{}
+],
+"fab_aligned": [
+"car",
+"car paint",
+{
+"sedan_car_body_1": "car paint",
+"sedan_car_body_2": "car paint",
+"sedan_car_body_3": "car paint",
+"sedan_car_wheel_lb_1": "rubber",
+"sedan_car_wheel_lb_2": "bare metal",
+"sedan_car_wheel_lf_1": "rubber",
+"sedan_car_wheel_lf_2": "bare metal",
+"sedan_car_wheel_rb_1": "rubber",
+"sedan_car_wheel_rb_2": "bare metal",
+"sedan_car_wheel_rf_1": "rubber",
+"sedan_car_wheel_rf_2": "bare metal"
+}
+],
+"fab_coupe": [
+"car",
+"car paint",
+{
+"black-metal": "plastic",
+"car-body": "car paint",
+"front-grille-texture": "plastic",
+"Glass_-_Clear": "glass",
+"Glass_-_Clear_-_Bumps": "glass",
+"Glass_-_Clear_-_Ridged": "glass",
+"Glass_-_Clear_-_Ridged_-_UV": "glass",
+"Glass_-_Red": "glass",
+"Glass_-_Red_-_Rough": "glass",
+"Glass_ext": "glass",
+"Glass_ext-tinted": "glass",
+"interior": "fabric",
+"mechanics": "bare metal",
+"media": "glass",
+"mirror": "bare metal",
+"Rubber_-_Black": "rubber",
+"tire-low.001": "rubber",
+"wheel-brake-disc": "bare metal",
+"wipers": "rubber"
+}
 ]
 }

@@ -43,15 +43,26 @@ LIST = {}
 if E("KFFRAMES"):
     for k, v in json.load(open(E("KFFRAMES"))).items():
         if isinstance(v, dict): v = v.get("frames", v.get("keyframes", []))
-        LIST[k] = [int(x["frame"] if isinstance(x, dict) else x) for x in v]
+        LIST[k] = v
 for part in [p for p in E("FRAMES").split(";") if ":" in p]:
     k, v = part.split(":", 1); LIST[k.strip()] = [int(x) for x in v.split(",") if x.strip()]
 if LIST and not want: want = list(LIST)
+# S243 face-variant keys (faces rule Dec 15: never interpolate an expression inside a clip): a list entry may be a dict
+# {"frame":F, "end":Fe, "start":Fs} -> renders <shot>_<F>_end.png at Fe (old face, ends the previous clip) and _start.png at Fs
+# (new face, starts the next clip). Plain ints render one image used for both. kf.json "clips" pairs start(i) -> end(i+1).
+def norm(x, f0, f1):
+    cl = lambda f: min(max(int(f), f0), f1)
+    if isinstance(x, dict):
+        F = cl(x.get("frame", x.get("start", x.get("end"))))
+        return dict(frame=F, end=cl(x["end"]) if "end" in x else None, start=cl(x["start"]) if "start" in x else None)
+    return dict(frame=cl(x), end=None, start=None)
 def pick(shot, f0, f1):
-    if shot in LIST:
-        fr = sorted({min(max(int(f), f0), f1) for f in LIST[shot]})
-        if fr: return fr
-    return frames_for(f0, f1)
+    if shot in LIST and LIST[shot]:
+        d = {}
+        for x in LIST[shot]:
+            e = norm(x, f0, f1); d[e["frame"]] = e
+        return [d[k] for k in sorted(d)]
+    return [dict(frame=f, end=None, start=None) for f in frames_for(f0, f1)]
 def chars_on(shot, cam):
     out = []
     for c in bpy.data.objects:
@@ -113,19 +124,27 @@ for o in bpy.data.objects:
         if v is not None: getattr(o, dp)[i] = v
     print("KF pin", o.name, tuple(round(x, 2) for x in o.scale), flush=True)
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.transparent_max_bounces = 16
-man = []; n = 0
+man = []; clips = []; n = 0
 for shot, (f0, f1) in sorted(shots.items()):
     if want and shot not in want: continue
     cam = bpy.data.objects.get("cam_" + shot)
     if not cam: continue
-    shot_setup(shot); sc.camera = cam; fr = pick(shot, f0, f1)
-    for i, f in enumerate(fr):
-        sc.frame_set(f); path = os.path.join(OUT, "%s_%04d.png" % (shot, f))
-        if not (E("KFSKIP", "1") == "1" and os.path.exists(path)):
-            sc.render.filepath = path; bpy.ops.render.render(write_still=True)
-        man.append(dict(shot=shot, frame=f, t=round((f - fr[0]) / FPS, 3), file=os.path.basename(path), camera=cam.name,
-                        lens=round(cam.data.lens, 1), chars=chars_on(shot, cam), next=("%s_%04d.png" % (shot, fr[i + 1])) if i + 1 < len(fr) else None,
-                        clip_s=round((fr[i + 1] - f) / FPS, 3) if i + 1 < len(fr) else None))
-        n += 1; print("KF", shot, f)
-json.dump(dict(size=[W, H], fps=FPS, step_s=STEP, source={k: ("list" if k in LIST else "grid") for k in shots if not want or k in want}, keyframes=man), open(os.path.join(OUT, "kf.json"), "w"), indent=1)
+    shot_setup(shot); sc.camera = cam; ks = pick(shot, f0, f1); imgs = []
+    for i, k in enumerate(ks):
+        vars_ = [("", k["frame"])] if k["end"] is None and k["start"] is None else \
+                [(tag, k[tag] if k[tag] is not None else k["frame"]) for tag in ("end", "start") if not ((tag == "end" and i == 0) or (tag == "start" and i == len(ks) - 1))]
+        names = {}
+        for tag, f in vars_:
+            sc.frame_set(f); fn = "%s_%04d%s.png" % (shot, k["frame"], ("_" + tag) if tag else "")
+            path = os.path.join(OUT, fn)
+            if not (E("KFSKIP", "1") == "1" and os.path.exists(path)):
+                sc.render.filepath = path; bpy.ops.render.render(write_still=True)
+            names[tag or "end"] = fn; names.setdefault("start", fn) if not tag else None
+            man.append(dict(shot=shot, frame=k["frame"], render_frame=f, variant=tag or "both", t=round((k["frame"] - ks[0]["frame"]) / FPS, 3),
+                            file=fn, camera=cam.name, lens=round(cam.data.lens, 1), chars=chars_on(shot, cam)))
+            n += 1; print("KF", shot, f, fn, flush=True)
+        names.setdefault("start", names.get("end")); names.setdefault("end", names.get("start")); imgs.append(names)
+    for i in range(len(ks) - 1):
+        clips.append(dict(shot=shot, start=imgs[i]["start"], end=imgs[i + 1]["end"], clip_s=round((ks[i + 1]["frame"] - ks[i]["frame"]) / FPS, 3)))
+json.dump(dict(size=[W, H], fps=FPS, step_s=STEP, source={k: ("list" if k in LIST else "grid") for k in shots if not want or k in want}, keyframes=man, clips=clips), open(os.path.join(OUT, "kf.json"), "w"), indent=1)
 print("KF_OK", n)

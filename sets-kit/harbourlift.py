@@ -209,5 +209,60 @@ for _spec in [x for x in E("HLVAL", "").split(";") if x]:
         else: _hv.inputs["Color"].default_value = _in.default_value
         _mt.node_tree.links.new(_hv.outputs["Color"], _in)
     _hv.inputs["Value"].default_value = float(_v); print("HARBOURLIFT val", _mn, _v)
+# S239 HLSHIP=1 opt-in (S239 visual: weak hull change, gold band streaks on S07 deck; not baked) (AG T135: Rick ships = chunky painted-band hulls, cream/ochre matte sails, bright turquoise water,
+# lifted blacks). Material passes only (the galleon's masts live in its rigging mesh, so rigging stays; asset thread asked
+# for an own-built Rick ship). Hull: object-Z band ramp (charcoal wood / terracotta / gold trim) OVERLAY-mixed over the
+# texture + value lift; sails: cream COLOR blend + value lift; water (HLWATER objects' materials): turquoise COLOR blend.
+def _mixin(mt, tag, build):
+    if not mt or not mt.use_nodes: return False
+    bs = next((n for n in mt.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bs is None or mt.node_tree.nodes.get(tag): return False
+    N, L = mt.node_tree.nodes, mt.node_tree.links; inp = bs.inputs["Base Color"]
+    src = inp.links[0].from_socket if inp.links else None
+    out = build(N, L, src, tuple(inp.default_value)); out.node.name = tag if out.node.name != tag else out.node.name
+    L.new(out, inp); return True
+if E("HLSHIP", "0") == "1":
+    for _o in [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(("W_ship", "W_boat"))]:
+        _hull = _o.name.endswith(("_hull", "_aft", "_deck")); _sail = _o.name.endswith("_sails")
+        if not (_hull or _sail): continue
+        _bb = [_o.matrix_world @ Vector(c) for c in _o.bound_box]; _z0, _z1 = min(v.z for v in _bb), max(v.z for v in _bb)
+        for _sl in _o.material_slots:
+            _mt = _sl.material
+            if _hull:
+                def _b(N, L, src, dv, _z0=_z0, _z1=_z1):
+                    tc = N.new("ShaderNodeNewGeometry"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Position"], sep.inputs[0])
+                    mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = _z0; mr.inputs["From Max"].default_value = _z1; L.new(sep.outputs["Z"], mr.inputs["Value"])
+                    cr = N.new("ShaderNodeValToRGB"); e = cr.color_ramp; e.interpolation = "CONSTANT"
+                    e.elements[0].position = 0.0; e.elements[0].color = (.42, .12, .07, 1)          # terracotta below the wale
+                    e.elements[1].position = 0.30; e.elements[1].color = (.80, .62, .22, 1)         # gold trim stripe
+                    e.elements.new(0.34).color = (.24, .15, .09, 1)                                  # warm wood upper hull
+                    e.elements.new(0.80).color = (.80, .62, .22, 1); e.elements.new(0.83).color = (.30, .18, .10, 1)
+                    L.new(mr.outputs["Result"], cr.inputs["Fac"])
+                    mx = N.new("ShaderNodeMixRGB"); mx.blend_type = "OVERLAY"; mx.inputs["Fac"].default_value = float(E("HLSHIPF", "0.85"))
+                    if src: L.new(cr.outputs["Color"], mx.inputs["Color1"]); hv = N.new("ShaderNodeHueSaturation"); hv.inputs["Value"].default_value = float(E("HLSHIPV", "2.2")); L.new(src, hv.inputs["Color"]); L.new(hv.outputs["Color"], mx.inputs["Color2"])
+                    else: L.new(cr.outputs["Color"], mx.inputs["Color1"]); mx.inputs["Color2"].default_value = (.5, .5, .5, 1)
+                    mx.name = "rkHL_ship"; return mx.outputs["Color"]
+                _mixin(_mt, "rkHL_ship", _b)
+            else:
+                def _b(N, L, src, dv):
+                    mx = N.new("ShaderNodeMixRGB"); mx.blend_type = "COLOR"; mx.inputs["Fac"].default_value = 0.8; mx.inputs["Color2"].default_value = (.86, .74, .52, 1)
+                    hv = N.new("ShaderNodeHueSaturation"); hv.inputs["Value"].default_value = 1.35
+                    if src: L.new(src, mx.inputs["Color1"])
+                    else: mx.inputs["Color1"].default_value = dv
+                    L.new(mx.outputs["Color"], hv.inputs["Color"]); hv.name = "rkHL_ship"; return hv.outputs["Color"]
+                _mixin(_mt, "rkHL_ship", _b)
+        print("HARBOURLIFT ship", _o.name)
+    for _wn in [x for x in E("HLWATER", "W_water").split(",") if x]:
+        _wo = bpy.data.objects.get(_wn)
+        if not _wo: continue
+        for _sl in _wo.material_slots:
+            def _b(N, L, src, dv):
+                mx = N.new("ShaderNodeMixRGB"); mx.blend_type = "COLOR"; mx.inputs["Fac"].default_value = float(E("HLWATERF", "0.8"))
+                mx.inputs["Color2"].default_value = tuple(float(x) for x in E("HLWATERC", ".10,.62,.72").split(",")) + (1,)
+                if src: L.new(src, mx.inputs["Color1"])
+                else: mx.inputs["Color1"].default_value = dv
+                hv = N.new("ShaderNodeHueSaturation"); hv.inputs["Value"].default_value = float(E("HLWATERV", "1.4")); L.new(mx.outputs["Color"], hv.inputs["Color"]); hv.name = "rkHL_ship"
+                return hv.outputs["Color"]
+            if _mixin(_sl.material, "rkHL_ship", _b): print("HARBOURLIFT water", _wn, _sl.material.name)
 print("HARBOURLIFT_OK", len(want))
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))

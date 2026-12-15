@@ -1,0 +1,33 @@
+"""S240 genclean.py: make a built blend generator-friendly before keyframe stills (video-generator pivot, Dec 15).
+
+AI start/end-frame clips (LTX / Wan) flicker or melt thin detail that is only 1-3 px wide at 544x960:
+hanging cables, wire lines, string lights, thin poles. This hides SET objects (letter prefix X_, never S## shot
+characters, never CS_ contact items) that are long and very thin, plus anything named like a wire.
+Props stay put (same in every keyframe of a shot), so the generator sees stable silhouettes.
+usage: import genclean; genclean.run()   or   blender -b x.blend -P sets-kit/genclean.py -- [SAVE=y.blend]
+flags: GCTHIN=0.03 (m, max of the two smallest dims), GCLEN=0.5 (m), GCNAMES=cable,wire,line,string,strand,bulbs
+       GCKEEP=crossbar,leg (substrings never hidden), GCMB=0 (scene motion blur off), GC=0 (do nothing)
+Prints GC hide <name> and GC_OK n.
+"""
+import bpy, sys, os, re
+ARGS = dict(a.split("=", 1) for a in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []) if "=" in a)
+def E(k, d=""): return ARGS.get(k, os.environ.get(k, d))
+def run():
+    if E("GC", "1") != "1": print("GC_OK 0 (off)"); return 0
+    sc = bpy.context.scene; thin = float(E("GCTHIN", "0.03")); ln = float(E("GCLEN", "0.5"))
+    names = [x for x in E("GCNAMES", "cable,wire,line,string,strand,bulbs").split(",") if x]
+    keep = [x for x in E("GCKEEP", "crossbar,leg").split(",") if x]
+    n = 0
+    for o in bpy.data.objects:
+        if o.type not in ("MESH", "CURVE") or o.hide_render: continue
+        if not re.match(r"^[A-Z]_", o.name) or re.match(r"^S\d", o.name) or o.name.startswith("CS_"): continue
+        if any(k in o.name for k in keep): continue
+        d = sorted(o.dimensions); low = o.name.lower()
+        named = any(re.search(r"(^|_)%s(_|\d|$)" % re.escape(k), low[2:]) for k in names)
+        if (d[2] > ln and d[1] < thin) or (named and d[1] < 0.1):
+            o.hide_render = True; o.hide_viewport = True; n += 1; print("GC hide", o.name, [round(x, 3) for x in d])
+    if E("GCMB", "0") == "0": sc.render.use_motion_blur = False
+    print("GC_OK", n); return n
+if __name__ == "__main__":
+    run()
+    if E("SAVE"): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE"))

@@ -19,6 +19,8 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
 OUTD = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene; E = os.environ.get
 STEP = int(E('STEP', 30)); WIN = int(E('WIN', 8)); MINGAP = int(E('MINGAP', 12)); MAXSNAP = int(E('MAXSNAP', 1)); FPS = float(E('FPS', 30))
+TALK = {}
+for _t in [x for x in E('TALK', '').split(',') if ':' in x]: TALK.setdefault(_t.split(':')[0], []).append(_t.split(':')[1])   # quoted-speech speakers
 SHOTS = [s for s in E('SHOTS', '').split(',') if s]
 FR = {}
 for part in filter(None, E('FRAMES', '').split(';')):
@@ -78,6 +80,8 @@ def sample(S, a, b, chs, cam):
                 x, y = v.dot(cr) / HW, v.dot(cu) / HW
                 held = [o.name.split('_hand_')[-1] for o in O if o.name.startswith(ch + '_h3' + sd + '_hand_') and o.type == 'MESH' and vis(o, f)
                         and not o.name.endswith('_SHW') and o.name.split('_hand_')[-1] not in ('open', 'point')]
+                hpa = json.loads(sc.get('heldprop', '{}')).get(ch, {}).get(sd)   # asset-lib prop placed by heldprop.py
+                if hpa and O.get('HELD_' + ch) and vis(O['HELD_' + ch], f): held = ['HP:' + hpa.replace('_', ' ')]
                 arms[lab] = (round(x, 2), round(y, 2), held)
             rx = r.matrix_world.translation.dot(cr) / HW
             hpw = O[ch + '_hp'].matrix_world.translation; q = w2c(sc, cam, hpw); seen = 0 < q.x < 1 and 0 < q.y < 1 and q.z > 0
@@ -162,10 +166,11 @@ def run():
                 pkf = json.loads(sc.get('posekey', '{}')).get(ch, {}).get(str(f))
                 if pkf:
                     for k_, (lab, (x, y, held)) in enumerate(sorted(p['arms'].items())):
-                        arms['screen-' + ('right' if x >= 0 else 'left') + '_' + lab] = PKN.get(pkf[k_], pkf[k_]) + ((' (' + held[0] + ')') if held else '')
+                        arms['screen-' + ('right' if x >= 0 else 'left') + '_' + lab] = PKN.get(pkf[k_], pkf[k_]) + ((' (' + held[0].replace('HP:', '') + ')') if held else '')
                 for lab, (x, y, held) in ([] if pkf else p['arms'].items()):
                     so = 1 if (lab == 'B') else -1   # side 1 = character's right on screen-left when facing camera: refined by x sign at rest
                     nm = arm_name(x, y, so if abs(x) < .05 else (1 if x > 0 else -1))
+                    if held and held[0].startswith('HP:'): nm, held = 'carries the %s at the chest, arm locked' % held[0][3:], []
                     arms['screen-' + ('right' if x >= 0 else 'left') + '_' + lab] = nm + ((' holding ' + held[0]) if held else '')
                 cs[ch.split('_', 1)[1]] = dict(state=st, facing={'F': 'front', 'L1': 'slight left', 'R1': 'slight right', 'L2': '3/4 left', 'R2': '3/4 right',
                                                'L3': 'profile left', 'R3': 'profile right', 'back': 'back'}.get(p['facing'], p['facing']),
@@ -202,8 +207,11 @@ def run():
                 dl = c1['lean_deg'] - c0['lean_deg']
                 if abs(dl) >= 4: bits.append('body tilts %d degrees %s' % (abs(round(dl)), 'one way' if dl > 0 else 'the other way'))
                 if bits: parts.append('%s %s' % (n, ', '.join(bits)))
-            rows[i]['motion'] = ('%.1f s: ' % dur) + ('; '.join(parts) if parts else 'everyone holds still, only faces and mouths change') + \
-                '. Snappy cartoon timing: each move lands fast and then holds still.'
+            # Rick rule 635: mouths never flap on narration; only a character with a quoted line (TALK env "S04:customs,...") may talk
+            tk = [c for c in TALK.get(S, []) if c in rows[i + 1]['chars']]
+            mouth = (' %s talks; everyone else keeps the mouth closed.' % ' and '.join(tk)) if tk else ' Mouths stay closed, nobody talks or lip-syncs.'
+            rows[i]['motion'] = ('%.1f s: ' % dur) + ('; '.join(parts) if parts else 'everyone holds still, only faces change') + \
+                '. Snappy cartoon timing: each move lands fast and then holds still.' + mouth
         for r_ in rows: r_.pop('_rx', None)
         POSE[S] = rows
         print('KEYPOSE %s %d-%d: %d keyframes %s' % (S, a, b, len(kf), kf))

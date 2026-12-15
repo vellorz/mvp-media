@@ -105,7 +105,8 @@ def hair(im, hcol=None, skin=(251, 244, 241), seed=3):
     ys, xs = np.where(m); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
     yy, xx = np.mgrid[0:A.shape[0], 0:A.shape[1]]
     g = ((xx - x0) / max(1, x1 - x0) * 0.4 + (yy - y0) / max(1, y1 - y0) * 0.6)
-    f = 1.20 - 0.42 * g
+    R16 = os.environ.get('HAIR16R', '0') == '1'   # Rick-measured hair (AG T154, #35): flat colour, few thin darker strands, NO sheen
+    f = (1.06 - 0.12 * g) if R16 else (1.20 - 0.42 * g)
     out = rgb.copy(); out[m] = np.clip(rgb[m] * f[m][:, None], 0, 255); A[..., :3] = out
     im2 = Image.fromarray(A.astype(np.uint8), 'RGBA')
     L = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L)
@@ -113,15 +114,15 @@ def hair(im, hcol=None, skin=(251, 244, 241), seed=3):
     dark = sum(hcol) < 200   # black hair: Rick draws grey sheen strands instead of darker ones
     dk = (_tone(hcol, 0.50) if not dark else tuple(min(255, v + 34) for v in hcol)) + (255,)
     lt = (_tone(hcol, 1.35) if not dark else tuple(min(255, v + 70) for v in hcol)) + (255,)
-    wd = max(5, int(0.026 * (x1 - x0)))
-    for k, ang in enumerate(np.linspace(200, 340, 9)):      # strands fanning from the crown, bending with the skull
+    wd = max(4, int(0.012 * (x1 - x0))) if R16 else max(5, int(0.026 * (x1 - x0)))
+    for k, ang in enumerate(np.linspace(215, 325, 4) if R16 else np.linspace(200, 340, 9)):      # strands fanning from the crown, bending with the skull
         a0 = math.radians(ang); pts = []
         for t in np.linspace(0.35, 1.6, 14):
             r = R0 + t * (y1 - y0) * 0.75; bend = 0.18 * t * (1 if ang < 270 else -1)
             pts.append((cx + r * math.cos(a0 - bend) * 1.15, cy - r * math.sin(a0 - bend)))
         d.line(pts, fill=dk, width=wd, joint='curve')
     sh = [(cx + (0.30 * (x1 - x0)) * math.cos(math.radians(a)), cy + 0.45 * (y1 - y0) - 0.32 * (y1 - y0) * math.sin(math.radians(a))) for a in np.linspace(150, 95, 10)]
-    d.line(sh, fill=lt, width=int(wd * 1.8), joint='curve')
+    if not R16: d.line(sh, fill=lt, width=int(wd * 1.8), joint='curve')
     mm = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9))
     La = np.array(L); La[..., 3] = (La[..., 3].astype(np.float32) * (np.array(mm) / 255.0)).astype(np.uint8)
     im2.alpha_composite(Image.fromarray(La, 'RGBA'))

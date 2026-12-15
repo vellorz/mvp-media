@@ -8,6 +8,13 @@
 # so a lowered pose snaps on the frame its pose card shows. Only touched curves are rebaked (per-frame CONSTANT keys).
 #   blender -b X.blend -P feetlock.py -- OUT.blend      env FEETLOCK=0 off, SHOTS (default all), KEEPHOP (characters to skip)
 import bpy, sys, os, json
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]
 O = bpy.data.objects; sc = bpy.context.scene; SH = json.loads(sc['shots'])
 keep = set(filter(None, os.environ.get('KEEPHOP', '').split(',')))
@@ -65,7 +72,7 @@ if os.environ.get('FEETLOCK', '1') != '0':
                 keep_keys = [(k.co[0], k.co[1]) for k in fc.keyframe_points if not (f1 - .5 <= k.co[0] <= f2 + .5)]
                 fc.keyframe_points.clear()
                 for fr, v in sorted(list(new.items()) + keep_keys):
-                    k = fc.keyframe_points.insert(fr, v); k.interpolation = 'CONSTANT'
+                    k = _kins(fc, fr, v); k.interpolation = 'CONSTANT'
                 changed = True
             if changed: seen.add(j['act'].name); n_fix.append(j['r'].name)
 print('FEETLOCK fixed', len(n_fix), n_fix)

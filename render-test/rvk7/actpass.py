@@ -22,6 +22,13 @@
 #   blender -b X.blend -P actpass.py -- OUT.blend     env ACTPASS=0 off
 import bpy, sys, os, math, re, json
 from mathutils import Vector
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 
 def key_world(o, f, wp, interp='LINEAR'):
@@ -32,7 +39,7 @@ def key_world(o, f, wp, interp='LINEAR'):
     if not o.animation_data.action: o.animation_data.action = bpy.data.actions.new(o.name + 'Action')
     for i in range(3):
         fc = o.animation_data.action.fcurves.find('location', index=i) or o.animation_data.action.fcurves.new('location', index=i)
-        kp = fc.keyframe_points.insert(f, loc[i])
+        kp = _kins(fc, f, loc[i])
         if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, loc[i])
         kp.interpolation = interp; fc.update()
 
@@ -142,7 +149,7 @@ def hand_card(ch, sd, a, b, card='hand_open'):
             before, after = hf.evaluate(a - 1) if hf.keyframe_points else float(oo.hide_render), hf.evaluate(b + 1) if hf.keyframe_points else float(oo.hide_render)
             for k in [k for k in hf.keyframe_points if a - .5 <= k.co[0] <= b + 1.5][::-1]: hf.keyframe_points.remove(k)
             for t, v in ((a - 1, before), (a, 0.0 if vis else 1.0), (b + 1, after)):
-                kp = hf.keyframe_points.insert(t, v); kp.interpolation = 'CONSTANT'
+                kp = _kins(hf, t, v); kp.interpolation = 'CONSTANT'
             hf.update()
 
 def lean_into(ch, a, b, deg, toward, ramp=3):
@@ -157,7 +164,7 @@ def lean_into(ch, a, b, deg, toward, ramp=3):
     b0, b1 = fr.evaluate(a - 1), fr.evaluate(b + 1); th = math.radians(deg) * sg
     for k in [k for k in fr.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fr.keyframe_points.remove(k)
     for f, v in ((a - 1, b0), (a + ramp, b0 + th), (b, b0 + th), (b + 4, b1)):
-        kp = fr.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
+        kp = _kins(fr, f, v); kp.interpolation = 'BEZIER'
     fr.update()
 
 def nearest_side(ch, tp):
@@ -224,7 +231,7 @@ def act(ch, kind, a, b, arg):
         base0, base1 = fc.evaluate(a - 1), fc.evaluate(b + 1); th = math.radians(float(os.environ.get('RUNLEAN', 26))) * sgn
         for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fc.keyframe_points.remove(k)
         for f, v in ((a - 1, base0), (a + 3, base0 + th), (b - 3, base0 + th), (b + 1, base1)):
-            kp = fc.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
+            kp = _kins(fc, f, v); kp.interpolation = 'BEZIER'
         fc.update(); ok = True
     elif kind == 'climb':
         tgt = O.get(arg); r = O[ch]
@@ -246,7 +253,7 @@ def act(ch, kind, a, b, arg):
             # Rick #22 f939-950: hauls up the near side with the CHEST at the top edge (legs hidden behind the object), then over the top;
             # the feet never stand on air (Dec 11: mid key at the full top height stood her on nothing behind the crate)
             for f, v in ((a, l0[i]), (a + int((b - a) * .6), mid if i == 2 else l0[i] + (l1[i] - l0[i]) * .25), (b, l1[i])):
-                kp = fc.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
+                kp = _kins(fc, f, v); kp.interpolation = 'BEZIER'
             fc.update()
         ln = O.get(ch + '_lean')
         if ln:
@@ -259,7 +266,7 @@ def act(ch, kind, a, b, arg):
             for k in [k for k in fr.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fr.keyframe_points.remove(k)
             tt = math.radians(float(os.environ.get('CLIMBTOP', 55))) * sg   # Rick #22 f950-958: the lean keeps GROWING over the top edge (ends lying on it), never eases back
             for f, v in ((a - 1, b0), (a + int((b - a) * .6), b0 + th), (b, b0 + tt)):
-                kp = fr.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
+                kp = _kins(fr, f, v); kp.interpolation = 'BEZIER'
             fr.update()
         hand_pt = Vector((edge.x, edge.y, top + .02))
         for sd in ('-1', '1'):   # both mittens on the top edge (beside each other) while he hauls himself up
@@ -364,7 +371,7 @@ def act(ch, kind, a, b, arg):
         base = fc.evaluate(a - 1); th = math.radians(float(os.environ.get('TILT', 32))) * sg
         for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= b + .5][::-1]: fc.keyframe_points.remove(k)
         for f, v in ((a - 1, base), (a + 6, base + th), (b - 3, base + th * .85), (b, base)):   # tip in ~6 f, hold, recover in 3 f
-            kp = fc.keyframe_points.insert(f, v); kp.interpolation = 'BEZIER'
+            kp = _kins(fc, f, v); kp.interpolation = 'BEZIER'
         fc.update()
         # one leg kicked: show a stride drawing (walk card) over the tilt if the character has one, standing legs hidden
         st = O.get(ch + '_body_blegs'); wk = sorted([o for o in O if o.name.startswith(ch + '_body_blegswk') and not o.name.endswith('_SHW')], key=lambda o: o.name)
@@ -379,7 +386,7 @@ def act(ch, kind, a, b, arg):
                     hf = oo.animation_data.action.fcurves.find('hide_render') or oo.animation_data.action.fcurves.new('hide_render')
                     before, after = hf.evaluate(a + 1), hf.evaluate(b - 2)
                     for t, v in ((a + 2, 0.0 if on else 1.0), (b - 2, after if on else before)):
-                        kp = hf.keyframe_points.insert(t, v); kp.interpolation = 'CONSTANT'
+                        kp = _kins(hf, t, v); kp.interpolation = 'CONSTANT'
                     hf.update()
         elif st and os.environ.get('STRIDECARD', '1') != '0':   # no walk cards in this blend: draw a stride legs card (mkpose 'stride') from the own blegs
             import subprocess, tempfile, re as _re
@@ -403,8 +410,8 @@ def act(ch, kind, a, b, arg):
                         if not o.animation_data: o.animation_data_create()
                         if not o.animation_data.action: o.animation_data.action = bpy.data.actions.new(o.name + 'Action')
                         hf = o.animation_data.action.fcurves.find('hide_render') or o.animation_data.action.fcurves.new('hide_render')
-                        if o is Lg: v0, v1 = hf.evaluate(a + 1), hf.evaluate(b - 2); seq = ((a + 2, 1.0), (b - 2, v1)); hf.keyframe_points.insert(a + 1, v0).interpolation = 'CONSTANT'
-                        for t, v in seq: hf.keyframe_points.insert(t, v).interpolation = 'CONSTANT'
+                        if o is Lg: v0, v1 = hf.evaluate(a + 1), hf.evaluate(b - 2); seq = ((a + 2, 1.0), (b - 2, v1)); _kins(hf, a + 1, v0).interpolation = 'CONSTANT'
+                        for t, v in seq: _kins(hf, t, v).interpolation = 'CONSTANT'
                         hf.update()
                     P.hide_render = True
         ok = True

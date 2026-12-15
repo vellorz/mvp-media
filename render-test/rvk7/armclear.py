@@ -7,6 +7,13 @@
 #   blender -b X.blend -P armclear.py -- OUT.blend    env ARMCLEAR=0 off, FIX (1), SHOTS, GAP (.03), TOUCH (.05), MAXD (.6)
 import bpy, sys, os, re, json
 from mathutils import Vector
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 FIX = os.environ.get('FIX', '1') != '0'; GAP = float(os.environ.get('GAP', .03)); TOUCH = float(os.environ.get('TOUCH', .05))
 MAXD = float(os.environ.get('MAXD', .6)); EASE = int(os.environ.get('EASE', 3)); ONLY = set(filter(None, os.environ.get('SHOTS', '').split(',')))
@@ -23,7 +30,7 @@ def key_world(o, f, wp):
     if not ad.action: ad.action = bpy.data.actions.new(o.name + 'Action')
     for i in range(3):
         fc = ad.action.fcurves.find('location', index=i) or ad.action.fcurves.new('location', index=i)
-        kp = fc.keyframe_points.insert(f, loc[i], options={'REPLACE'})
+        kp = _kins(fc, f, loc[i], options={'REPLACE'})
         if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, loc[i])
         kp.interpolation = 'LINEAR'
 if os.environ.get('ARMCLEAR', '1') != '0':

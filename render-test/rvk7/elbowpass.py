@@ -8,6 +8,13 @@
 import bpy, sys, os, re, json, math
 from mathutils import Vector
 from mathutils.geometry import intersect_point_line as ipl
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 SAG = float(os.environ.get('SAG', .12)); A0 = math.radians(float(os.environ.get('A0', 35))); A1 = math.radians(float(os.environ.get('A1', 60)))
 ONLY = set(filter(None, os.environ.get('SHOTS', '').split(',')))
@@ -74,7 +81,7 @@ if os.environ.get('ELBOW', '1') != '0':
                 for f in sorted(ks):
                     v = new[o.name].get(f, base[f])
                     for i, fc in enumerate(fcs):
-                        kp = fc.keyframe_points.insert(f, v[i], options={'REPLACE', 'FAST'})
+                        kp = _kins(fc, f, v[i], options={'REPLACE', 'FAST'})
                         if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v[i])
                         kp.interpolation = 'LINEAR'; nk += 1
                 for fc in fcs: fc.update()

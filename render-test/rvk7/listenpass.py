@@ -6,6 +6,13 @@
 #   blender -b X.blend -P listenpass.py -- OUT.blend     env LISTEN=0 off, LWORDS="S12:795,814,835,847,868" (key-word frames), HOLD (10), LAG (4)
 import bpy, sys, os, re, json
 from collections import defaultdict
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 LEADS = dict(x.split(':') for x in os.environ.get('LEADS', 'S04:customs,S06:bookseller,S07:fisherman,S08:bookseller,S09:printer,S11:postman,S12:dad').split(','))   # Dec 11: narration-named speaker (same as pairturn); nearest-camera picked guestW/teen
 # Dec 11 talking pairs: listeners react in every pilot dialogue shot. Words (narrator 690, frame = t*30): S06 stack 335 books 347; S07 (fisherman speaks) book? 401
@@ -14,7 +21,7 @@ LW = os.environ.get('LWORDS', 'S06:335,347;S07:401,423,452;S08:517;S11:710,746;S
 HOLD = int(os.environ.get('HOLD', 10)); LAG = int(os.environ.get('LAG', 4))
 PREF = ['happy', 'smile', 'open_smile', 'content', 'proud', 'grin', 'surprise', 'look_down', 'smug', 'wink']
 def _key(fc, f, v):   # insert() returns None in 4.2 on some hide_render curves (locked/discrete): fall back to editing/adding the point
-    kp = fc.keyframe_points.insert(f, v, options={'REPLACE'})
+    kp = _kins(fc, f, v, options={'REPLACE'})
     if kp is None:
         kp = next((k for k in fc.keyframe_points if int(round(k.co[0])) == int(f)), None)
         if kp is None:

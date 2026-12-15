@@ -11,6 +11,13 @@
 #   functional: lever, press, family), HOLDGAP 30, REST .10 (m from the rest hand = still "at rest")
 import bpy, sys, os, json
 from mathutils import Vector
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]
 O = bpy.data.objects; sc = bpy.context.scene; SH = json.loads(sc['shots'])
 E = lambda k, d: float(os.environ.get(k, d))
@@ -73,7 +80,7 @@ if os.environ.get('GESTHOLD', '1') != '0':
                             if a - .5 <= k.co[0] <= b + .5: k.co[1] = v; k.handle_left[1] = v; k.handle_right[1] = v
                         for fr in (a, b):
                             if not any(abs(k.co[0] - fr) < .5 for k in fc.keyframe_points):
-                                k = fc.keyframe_points.insert(fr, v)
+                                k = _kins(fc, fr, v)
                                 if k is not None: k.interpolation = 'CONSTANT'   # insert can return None in 4.2 (listenpass lesson)
             if rn == lead.name:
                 # hold through short drops between two raises

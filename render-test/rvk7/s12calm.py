@@ -6,6 +6,13 @@
 #   blender -b rvk7f_night.blend -P s12calm.py -- OUT.blend     env SIGMA (4.0) VMAX (0.06) LIFT (0.06); S12CALM=0 = off
 import bpy, sys, os, math
 from mathutils import Vector
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; sc = bpy.context.scene; O = bpy.data.objects
 SIG = float(os.environ.get('SIGMA', 4.0)); VMAX = float(os.environ.get('VMAX', 0.06)); LIFT = float(os.environ.get('LIFT', 0.06))
 F0, F1 = 771, 899
@@ -27,7 +34,7 @@ def smooth_obj(o):
         if d.length > VMAX: Q[i] = Q[i - 1] + d.normalized() * VMAX
     for i, f in enumerate(range(F0, F1 + 1)):
         for ax in range(3):
-            fc = fcs[ax]; fc.keyframe_points.insert(f, Q[i][ax], options={'REPLACE', 'FAST'})
+            fc = fcs[ax]; _kins(fc, f, Q[i][ax], options={'REPLACE', 'FAST'})
     for fc in fcs.values(): fc.update()
     return 1
 if os.environ.get('S12CALM', '1') != '0':

@@ -12,6 +12,13 @@
 #   blender -b X.blend -P reactpass.py -- OUT.blend    env REACT=0 off, LAG (3), HOLD (18), ANG (2), FACEDIR, SHOTS
 import bpy, sys, os, re, json
 from bpy_extras.object_utils import world_to_camera_view as w2c
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 LAG = int(os.environ.get('LAG', 3)); HOLD = int(os.environ.get('HOLD', 18)); ANG = os.environ.get('ANG', '2'); RLEAN = float(os.environ.get('RLEAN', 8)); HANDR = float(os.environ.get('HANDR', .35))
 ONLY = set(filter(None, os.environ.get('SHOTS', '').split(',')))
@@ -47,7 +54,7 @@ def lean_accent(ch, f, deg, sidevec):
     th = math.radians(deg) * sg
     for g in [k.co[0] for k in fr.keyframe_points if a < k.co[0] < z]: pass
     for g, v in ((a, base[a]), (apex, base[apex] + th), (h, base[h] + th), (z, base[z])):
-        kp = fr.keyframe_points.insert(g, v); kp.interpolation = 'BEZIER'
+        kp = _kins(fr, g, v); kp.interpolation = 'BEZIER'
     fr.update(); return True
 
 if os.environ.get('REACT', '1') != '0':

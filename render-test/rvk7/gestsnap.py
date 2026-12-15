@@ -8,6 +8,13 @@
 # raised/out pose, 6..MAXDUR f, root not walking) into LRISE 5 f with slow-in slow-out, end pose held (Rick #03 f462-472).
 #   blender -b X.blend -P gestsnap.py -- OUT.blend     env GESTSNAP=0 off, RISE (5), MAXDUR (16), SKIP (S09,S10,S12), LOWER=0 off, LRISE (5), LMIN (.25)
 import bpy, sys, os, re, json
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 RISE = int(os.environ.get('RISE', 5)); LOWER = os.environ.get('LOWER', '1') != '0'; LRISE = int(os.environ.get('LRISE', 5)); LMIN = float(os.environ.get('LMIN', .25)); WALKV = float(os.environ.get('WALKV', .02)); MAXDUR = int(os.environ.get('MAXDUR', 16)); SKIP = set(os.environ.get('SKIP', 'S09,S10,S12').split(','))
 def track_objs(ch, side):
@@ -61,7 +68,7 @@ if os.environ.get('GESTSNAP', '1') != '0':
                                 if kd == 'rise': src = f0 + min(d, round(k * d / RISE)) if k <= RISE else f0 + d
                                 else:  # Rick #03 f462-472: big lowering / pose change = 4-6 f eased (slow-in slow-out), then hold
                                     u = min(1.0, k / LRISE); src = f0 + round(d * u * u * (3 - 2 * u))
-                                fc.keyframe_points.insert(f0 + k, old[src], options={'REPLACE', 'FAST'}).interpolation = 'CONSTANT'
+                                _kins(fc, f0 + k, old[src], options={'REPLACE', 'FAST'}).interpolation = 'CONSTANT'
                         fc.update()
                 for f0, d, kd in evs: print('GESTSNAP', ch, side, kd, 'f', f0, 'dur', d, '->', RISE if kd == 'rise' else LRISE, 'hold +', d - (RISE if kd == 'rise' else LRISE))
                 n += len(evs)

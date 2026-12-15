@@ -12,6 +12,13 @@
 #   STRIDE must match the card set: walkcards16; the old bodycards16b strides were ~0.33-0.43 HW -> STRIDE="st:140,nm:160,br:180" INFERRED)
 import bpy, sys, os, re, json, math
 from collections import defaultdict
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 STRIDE = {k: float(v) for k, v in (x.split(':') for x in os.environ.get('STRIDE', 'st:430,nm:560,br:690').split(','))}
 
@@ -38,14 +45,14 @@ def retime(ch, a, b, f1, f2, P, vt, cards, fcs, idx):
     for act in acts:   # anchor the span ends with keys so scaling/remapping acts on the span, not on far-away keys
         for fc in [x for x in act.fcurves if x.data_path == 'location']:
             for t in (a, b):
-                if not any(abs(kp.co[0] - t) < .5 for kp in fc.keyframe_points): fc.keyframe_points.insert(t, fc.evaluate(t))
+                if not any(abs(kp.co[0] - t) < .5 for kp in fc.keyframe_points): _kins(fc, t, fc.evaluate(t))
             fc.update()
     if a <= f1 + 1 or b >= f2 - 1:
         piv = b if a <= f1 + 1 and b < f2 - 1 else a   # enter -> pivot on the end mark; exit -> pivot on the start
         for act in acts:
             for fc in [x for x in act.fcurves if x.data_path == 'location' and x.array_index < 2]:
                 c = fc.evaluate(piv)
-                if not any(abs(kp.co[0] - piv) < .5 for kp in fc.keyframe_points): fc.keyframe_points.insert(piv, c)
+                if not any(abs(kp.co[0] - piv) < .5 for kp in fc.keyframe_points): _kins(fc, piv, c)
                 for kp in fc.keyframe_points:
                     if a - .5 <= kp.co[0] <= b + .5:
                         dv = (kp.co[1] - c) * (k - 1); kp.co[1] += dv; kp.handle_left[1] += dv; kp.handle_right[1] += dv
@@ -60,7 +67,7 @@ def retime(ch, a, b, f1, f2, P, vt, cards, fcs, idx):
                 if a - .5 <= kp.co[0] <= b + .5:
                     t = kp.co[0]; nt = a + (t - a) * T2 / (b - a); dt = nt - t
                     kp.co[0] = nt; kp.handle_left[0] += dt; kp.handle_right[0] += dt
-            kp = fc.keyframe_points.insert(b, c); kp.interpolation = 'LINEAR'   # motion after the span resumes (only e0..b holds)
+            kp = _kins(fc, b, c); kp.interpolation = 'LINEAR'   # motion after the span resumes (only e0..b holds)
             fc.keyframe_points.sort() if hasattr(fc.keyframe_points, 'sort') else None
             for kp in fc.keyframe_points:
                 if abs(kp.co[0] - e0) < .5: kp.interpolation = 'CONSTANT'
@@ -68,10 +75,10 @@ def retime(ch, a, b, f1, f2, P, vt, cards, fcs, idx):
     st = O.get(ch + '_body_blegs'); sf = hfc(st) if st else None
     if sf:
         for t, v in ((e0 + 1, 0.0), (b + 1, sf.evaluate(b + 1))):
-            kp = sf.keyframe_points.insert(t, v); kp.interpolation = 'CONSTANT'
+            kp = _kins(sf, t, v); kp.interpolation = 'CONSTANT'
         sf.update()
     for i in idx:
-        kp = fcs[i].keyframe_points.insert(e0 + 1, 1.0); kp.interpolation = 'CONSTANT'; fcs[i].update()
+        kp = _kins(fcs[i], e0 + 1, 1.0); kp.interpolation = 'CONSTANT'; fcs[i].update()
     print('WALKSPEED', ch, 'span %d-%d x%.2f -> walks %d-%d, stands on the mark %d-%d (same arrival mark)' % (a, b, k, a, e0, e0 + 1, b))
     return a, e0
 
@@ -115,7 +122,7 @@ def armsync(ch, a, b0, b1, bh, vis_old, ph_new, N):
             for i, fc in enumerate(fcs):
                 for k in [k for k in fc.keyframe_points if a - .5 <= k.co[0] <= bh + .5][::-1]: fc.keyframe_points.remove(k)
                 for f in range(a, bh + 1):
-                    kp = fc.keyframe_points.insert(f, float(V[f][i]), options={'FAST'})
+                    kp = _kins(fc, f, float(V[f][i]), options={'FAST'})
                     if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, float(V[f][i]))
                     kp.interpolation = 'LINEAR'
                 fc.update()
@@ -174,10 +181,10 @@ if os.environ.get('WALKCAD', '1') != '0':
                     for f in range(a, b + 1):
                         v = 0.0 if new[f] == i else 1.0
                         if v != prev:
-                            kp = fc.keyframe_points.insert(f, v)
+                            kp = _kins(fc, f, v)
                             if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
                             kp.interpolation = 'CONSTANT'; prev = v
-                    kp = fc.keyframe_points.insert(b + 1, after[i])
+                    kp = _kins(fc, b + 1, after[i])
                     if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (b + 1, after[i])
                     kp.interpolation = 'CONSTANT'; fc.update()
                 chg = sum(1 for f in range(a + 1, b + 1) if new[f] != new[f - 1])

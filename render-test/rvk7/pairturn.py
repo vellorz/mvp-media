@@ -9,6 +9,13 @@
 #   blender -b X.blend -P pairturn.py -- OUT.blend    env PAIRTURN=0 off, ANG (2), LEADS, FACEDIR (default: the card's own folder if it exists, else the ygfz4h face2cards checkout)
 import bpy, sys, os, re, json
 from bpy_extras.object_utils import world_to_camera_view as w2c
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 ANG = os.environ.get('ANG', '2')
 LEADS = dict(x.split(':') for x in os.environ.get('LEADS', 'S04:customs,S06:bookseller,S07:fisherman,S08:bookseller,S09:printer,S11:postman,S12:dad').split(','))
@@ -67,7 +74,7 @@ if os.environ.get('PAIRTURN', '1') != '0':
                 if fz:
                     for k in [k for k in fz.keyframe_points if f1 - .5 <= k.co[0] <= f2 + .5][::-1]: fz.keyframe_points.remove(k)
                     for fr_ in (f1, f2):
-                        kp = fz.keyframe_points.insert(fr_, __import__('math').radians(YAW[ang])); kp.interpolation = 'CONSTANT'
+                        kp = _kins(fz, fr_, __import__('math').radians(YAW[ang])); kp.interpolation = 'CONSTANT'
                     fz.update()
                 else:
                     hn.rotation_euler.z = __import__('math').radians(YAW[ang])

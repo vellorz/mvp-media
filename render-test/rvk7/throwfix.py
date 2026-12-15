@@ -12,6 +12,13 @@
 #   blender -b X.blend -P throwfix.py -- OUT.blend   env THROWFIX=0 off, SHOTS=S11, PROPS=S11_j0,S11_j1 (else auto), WIND 4,
 #   BLEND 5, SPIN 60, HANDR 1.6, TRAV .5, HOFF .03, RISE .08 (hand wind-up), MAXFLY 40 (frames shown), ARCH .18 m (new parabola hand -> landing; 0 = keep the old path, blended). Run after walkcad/WALKSPEED, camrick and actpass (hands final), before handsmooth.
 import bpy, sys, os, re, math
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get
 WIND = int(E('WIND', 4)); BLEND = int(E('BLEND', 5)); SPIN = float(E('SPIN', 60)); HANDR = float(E('HANDR', 1.6))
@@ -89,12 +96,12 @@ def run():
             try: p.cycles.use_motion_blur = False   # crisp spinning drawing (Rick), no pale smear (cf. nofs TUBENOMB)
             except Exception: pass
             for f, v in sorted(new.items()):
-                for i in range(3): lfc[i].keyframe_points.insert(f, v[i]).interpolation = 'LINEAR'
+                for i in range(3): _kins(lfc[i], f, v[i]).interpolation = 'LINEAR'
             # shown from the wind-up on
             for k in list(fc.keyframe_points):
                 if int(k.co[0]) == fa: fc.keyframe_points.remove(k)
-            fc.keyframe_points.insert(fa - WIND, 0).interpolation = 'CONSTANT'
-            if fa - WIND - 1 >= sc.frame_start: fc.keyframe_points.insert(fa - WIND - 1, 1).interpolation = 'CONSTANT'
+            _kins(fc, fa - WIND, 0).interpolation = 'CONSTANT'
+            if fa - WIND - 1 >= sc.frame_start: _kins(fc, fa - WIND - 1, 1).interpolation = 'CONSTANT'
             # spin about the card's thin axis
             ax = min(range(3), key=lambda i: p.dimensions[i])
             r0 = p.rotation_euler[ax]

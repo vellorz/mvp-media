@@ -15,6 +15,13 @@
 #   blender -b X.blend -P posepass.py -- OUT.blend     env POSES="S11_grandma:hunch:740-760:20", POSEPASS=0 off
 import bpy, sys, os, math, subprocess, tempfile, re
 from mathutils import Vector
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 HERE = os.path.dirname(os.path.abspath(__file__)); TMP = tempfile.mkdtemp(prefix='posepass_')
 DEF = {'hunch': float(os.environ.get('HUNCHLEAN', 24)), 'crouch': 35.0}   # crouch 55 tipped the torso flat over stub legs (~50 %); 35 + headpass posetilt ~60 % (Dec 11)
@@ -25,7 +32,7 @@ def key(o, path, idx, f, v, interp='CONSTANT'):
     if not o.animation_data: o.animation_data_create()
     if not o.animation_data.action: o.animation_data.action = bpy.data.actions.new(o.name + 'Action')
     fc = o.animation_data.action.fcurves.find(path, index=idx) or o.animation_data.action.fcurves.new(path, index=idx)
-    kp = fc.keyframe_points.insert(f, v)
+    kp = _kins(fc, f, v)
     if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]; kp.co = (f, v)
     kp.interpolation = interp; fc.update(); return fc
 

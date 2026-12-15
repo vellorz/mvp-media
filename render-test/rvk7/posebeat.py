@@ -8,6 +8,13 @@
 # add on top of these keys) and after posepass/actpass. Seated (sit cards) and walkers are skipped (seatlegs / walkcad own them).
 #   blender -b X.blend -P posebeat.py -- OUT.blend    env POSEBEAT=0 off, LO (3), HI (6), PLO (7), PHI (13), BEAT (60), EASE (5), SHOTS, ACTS, WORDS
 import bpy, sys, os, re, json, math, zlib
+def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
+    kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
+    if kp is None:
+        kp = next((k for k in fc.keyframe_points if abs(k.co[0] - f) < .01), None)
+        if kp is None: fc.keyframe_points.add(1); kp = fc.keyframe_points[-1]
+        kp.co = (f, v); kp.handle_left = (f - .5, v); kp.handle_right = (f + .5, v)
+    return kp
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get; HERE = os.path.dirname(os.path.abspath(__file__))
 LO, HI, PLO, PHI = (float(E(k, d)) for k, d in (('LO', 3), ('HI', 6), ('PLO', 7), ('PHI', 13)))
@@ -113,7 +120,7 @@ if E('POSEBEAT', '1') != '0':
                 if a <= x <= b + EASE:
                     d = off(x); k.co[1] += d; k.handle_left[1] += d; k.handle_right[1] += d
             for x in marks:
-                kp = fc.keyframe_points.insert(x, base[x] + off(x), options={'REPLACE'}); kp.interpolation = 'BEZIER'
+                kp = _kins(fc, x, base[x] + off(x), options={'REPLACE'}); kp.interpolation = 'BEZIER'
             fc.update()
             nl = legswap(ch, legs) if LEGS else 0
             if desc: n += 1; print('POSEBEAT', ch, ' '.join(desc), '| legs', ' '.join('%s@%d' % (v, sp[0]) for v, sp in legs), '(%d swapped)' % nl)

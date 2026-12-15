@@ -18,7 +18,7 @@ def framing(sc, O, shots, chars_of, fail, E, only=None):
         if only and S not in only: continue
         cam = O.get('cam_' + S); ch = chars_of(S)
         if not cam or not ch: continue
-        hp = [(c, O[c + '_hp']) for c in ch]; mids, edge, nprin, nfr = [], 0, 0, 0
+        hp = [(c, O[c + '_hp']) for c in ch]; mids, solo, edge, nprin, nfr = [], [], 0, 0, 0
         for f in range(int(a) + SKIP, int(b) - SKIP + 1, FSTEP):
             sc.frame_set(f); nfr += 1; vis = []
             for c, h in hp:
@@ -29,8 +29,12 @@ def framing(sc, O, shots, chars_of, fail, E, only=None):
             if not vis: continue
             vis.sort(); nprin += 1
             if not (ELO <= vis[0][1] <= EHI): edge += 1
-            if len(vis) >= 2: mids.append((vis[0][1] + vis[1][1]) / 2)
+            if len(vis) >= 2 and abs(vis[0][1] - vis[1][1]) <= 0.5: mids.append((vis[0][1] + vis[1][1]) / 2)
+            elif len(vis) >= 2: solo.append(vis[0][1])   # v2: lead + far figure (spread > .5 W) is not a two-shot
         r = dict(frames=nfr, pair_frames=len(mids), edge_frac=round(edge / max(nprin, 1), 2))
+        if solo and len(solo) >= PMIN * max(nfr, 1):
+            solo.sort(); m = solo[len(solo) // 2]; r['lead_wide'] = round(m, 3)
+            if not (0.25 <= m <= 0.75): print('FRAMECHECK_WARN FRAME_LEAD', S, round(m, 3), 'lead head with a far figure (Rick pair slots .32/.64); warn only')
         if mids and len(mids) >= PMIN * max(nfr, 1):
             mids.sort(); m = mids[len(mids) // 2]; r['pair_mid'] = round(m, 3)
             if not (LO <= m <= HI): fail('FRAME_PAIR', S, int(a), 'pair', m, 'two-shot midpoint %.2f W (Rick ~.48, band %.2f-%.2f)' % (m, LO, HI))

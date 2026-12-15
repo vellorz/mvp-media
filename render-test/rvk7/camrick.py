@@ -25,6 +25,7 @@ from bpy_extras.object_utils import world_to_camera_view as w2c
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 LAT = float(os.environ.get('LAT', '0.3')); TLAT = float(os.environ.get('TLAT', '0.4')); TILT_H = float(os.environ.get('TILT_H', '0.08')); DOPULL = os.environ.get('PULL', '1') != '0'
+HEADW = float(os.environ.get('HEADW', '0.35')); HMAX = float(os.environ.get('HMAX', '0.66'))   # v16: bean head width (m, calibrated on a v16 preview: S06 bookseller head .46 W at 1.13 m)
 KICKS = os.environ.get('KICKS', 'S07:452,S08:517,S11:746,S12:814')
 MOVESCALE = float(os.environ.get('MOVESCALE', '1.0'))   # v8: measured chain moves were 11-15 f / 15-17 per 10 s vs Rick 17-20 f / 10-12 (eased joins split moves)
 MOVES = [round(m * MOVESCALE) for m in [18, 24, 14, 30, 20, 16, 26, 12, 22]]           # Rick move lengths (p10 8, p50 17-20, p90 41-46)
@@ -194,6 +195,15 @@ if os.environ.get('CAMRICK', '1') != '0':
             sc.frame_set(f); C.append(cam.matrix_world.translation.copy()); T.append(tgt.matrix_world.translation.copy())
             hp = [h.matrix_world.translation.copy() for h in heads]; H.append(hp); was.append([inview(cam, p) for p in hp])
         vfov = 2 * math.atan(cam.data.sensor_width / 2 / cam.data.lens)   # portrait AUTO fits the HEIGHT
+        ASP = sc.render.resolution_x / sc.render.resolution_y
+        def capclose(NC, NT):
+            dmin = HEADW / (HMAX * 2 * math.tan(vfov / 2) * ASP); out = list(NC)
+            for f in range(n):
+                for k, hp in enumerate(H[f]):
+                    if not was[f][k]: continue
+                    dv = out[f] - hp; d = dv.length
+                    if 1e-6 < d < dmin: out[f] = hp + dv * (dmin / d)
+            return out
         d0 = (T[0] - C[0]); dist = [(t - c).length for c, t in zip(C, T)]
         pullable = DOPULL and dist[-1] < 0.92 * dist[0] and sum(was[-1]) >= 1 and npush % 2 == 1   # every 2nd dolly-in shot (Rick pull:push ~ 1:2.5)
         if dist[-1] < 0.92 * dist[0]: npush += 1
@@ -253,6 +263,31 @@ if os.environ.get('CAMRICK', '1') != '0':
                     if f % 6 == 0 and was[f][k] and not clear(p, NC[f]): bad.add(('block', f, k))   # v15: LOS every 6 f (was 12)
             return bad
         base = check(C, T, False); print('CAMRICK_BASE', S, 'bad', len(base))
+        # v16 SIZE floor (Reykjavik swarm audit of v8: lead head median ~13 % W vs Rick ~22 %; Codex T113 presets
+        # character-in-environment .16-.28, action .27-.40). Bring the whole base path closer along the aim so the shot's
+        # median nearest-visible-head width is SIZETGT (no frame over HMAX). Same guards vs the original base; halfway fallback.
+        if os.environ.get('SIZE', '1') != '0':
+            def hwf(cp, hp): return HEADW / (2 * max((hp - cp).length, 1e-6) * math.tan(vfov / 2) * ASP)
+            hws = [max(hwf(C[f], H[f][k]) for k in range(len(heads)) if was[f][k]) for f in range(n) if any(was[f])]
+            if len(hws) >= n // 3:
+                med = sorted(hws)[len(hws) // 2]; tgtw = float(os.environ.get('SIZETGT', '0.22'))
+                if med < float(os.environ.get('SIZEMIN', '0.19')):
+                    k0 = max(med / tgtw, max(hws) / HMAX)
+                    # Rick frames bigger by cropping extras: only the two most prominent heads must stay in frame; the aim moves
+                    # onto their midpoint (Rick pair mid ~.48 W), height kept
+                    prom = sorted(range(len(heads)), key=lambda k: -sum(hwf(C[f], H[f][k]) for f in range(n) if was[f][k]))[:2]
+                    def pmid(f):
+                        v = [H[f][k] for k in prom if was[f][k]]
+                        if not v: return T[f]
+                        m = sum(v, Vector()) / len(v); return Vector((m.x, m.y, T[f].z))
+                    for k_, aw in [(k0 + (0.92 - k0) * i / 5, aw) for i in range(5) for aw in (0.8, 0.0)]:   # biggest size the guards allow
+                        if k_ > 0.92: break
+                        TT = [T[f].lerp(pmid(f), aw) for f in range(n)]
+                        CC = [TT[f] + (C[f] - T[f]) * k_ for f in range(n)]
+                        nb = check(CC, TT, False) - base
+                        nb = {x for x in nb if not (x[0] == 'frame' and x[2] >= 0 and x[2] not in prom)}
+                        print('CAMRICK_SIZE', S, 'aim', aw, 'head med %.2f -> %.2f' % (med, med / k_), 'new faults', sorted(nb)[:3])
+                        if not nb: C[:] = CC; T[:] = TT; break
         tilt0 = TILT_H * vfov * (1 if si % 2 == 0 else -1)
         tries = [('chain+lat+tilt+pull', LAT, tilt0, True, 1.0), ('chain+tilt+pull', 1.0, tilt0, True, 1.0), ('halfchain+tilt+pull', 1.0, tilt0, True, 0.5),
                  ('tilt+pull', 1.0, tilt0, True, 0.0), ('pull', 1.0, 0, True, 0.0), ('chain+lat+tilt', LAT, tilt0, False, 1.0), ('chain+tilt', 1.0, tilt0, False, 1.0),
@@ -292,8 +327,27 @@ if os.environ.get('CAMRICK', '1') != '0':
                     if hk is not None: NT[f] = NT[f].lerp(H[f][hk], 0.6 * w)
                     NC[f] = NT[f] + (NC[f] - NT[f]) * (1 - K * w)
                 return NC, NT
+            DIVEINFO = []
+            def builddive(wend, lat=1.0, chain=1.0):
+                # v16 DIVE (Rick #34/#35 4-5x push-ins, Codex T112): a late mid-shot push that ends on the lead face at wend of the
+                # frame width (Rick reaction close-up .45-.60 W, Codex T113 s5), running DIVEL f into the cut.
+                NC, NT = build(lat, 0, False, chain)
+                L = int(os.environ.get('DIVEL', '28'))
+                if n < L + 12: return None
+                s0 = max(int(0.4 * n), n - L - 6)
+                vis = [k for k in range(len(heads)) if was[s0][k]]
+                if not vis: return None
+                sc.frame_set(a + s0); cam.location = NC[s0]; tgt.location = NT[s0]; bpy.context.view_layer.update()
+                hk = min(vis, key=lambda k: (NC[s0] - H[s0][k]).length); DIVEINFO[:] = [s0, hk]
+                dend = HEADW / (wend * 2 * math.tan(vfov / 2) * ASP)
+                if (NC[s0] - H[s0][hk]).length < 1.8 * dend: return None   # needs at least ~1.8x to be a dive
+                for f in range(s0, n):
+                    w = ease(min(1.0, (f - s0) / L), 'build')
+                    aim = NT[f].lerp(H[f][hk], w); dv = NC[f] - aim; d0 = dv.length
+                    NT[f] = aim; NC[f] = aim + dv / max(d0, 1e-6) * (d0 + (dend - d0) * w)
+                return NC, NT
             tries = [('punch%.2f%s' % (K, sfx), K, lt, tl) for K in (0.5, 0.45, 0.35, 0.25) for sfx, lt, tl in (('+lat+tilt', LAT, tilt0), ('', 1.0, 0), ('+tilt/nochain', 1.0, tilt0), ('/nochain', 1.0, 0), ('+head/nochain', 1.0, 0))]
-            tries = [(nm, lt, tl, False, K) for nm, K, lt, tl in tries] + [t for t in [('chain+lat+tilt', LAT, tilt0, False, 1.0)]] + ROLE_FALLBACK
+            tries = ([('dive%.2f%s' % (W_, sf), 1.0, 0, False, W_) for W_ in (0.55, 0.48) for sf in ('', '/nochain')] if os.environ.get('DIVE', '1') != '0' else []) + [(nm, lt, tl, False, K) for nm, K, lt, tl in tries] + [t for t in [('chain+lat+tilt', LAT, tilt0, False, 1.0)]] + ROLE_FALLBACK
         if role[0] == 'pull': tries = [('ray-pull+big', 1.0, 0, True, 1.0), ('ray-pull', 1.0, 0, True, 1.0)] + tries
         if role[0] == 'pan': tries = [t for t in tries if 'lat' not in t[0]]
         if panny:
@@ -301,31 +355,40 @@ if os.environ.get('CAMRICK', '1') != '0':
             tries = [('ray-' + k + c, 1.0, 0, k == 'pull', ch) for k in order for c, ch in (('+big', 1.0),) + (('', 1.0), ('/half', 0.5))] + tries
         for name, lat, tilt, pull, ch in tries:
             if pull and not pullable and not name.startswith('ray'): continue
-            if name.startswith('punch'): NC, NT = buildpunch(ch, lat, tilt, '+head' in name, 0.0 if name.endswith('/nochain') else 1.0)
+            if name.startswith('dive'):
+                r_ = builddive(ch, lat, 0.0 if name.endswith('/nochain') else 1.0)
+                if r_ is None: continue
+                NC, NT = r_
+            elif name.startswith('punch'): NC, NT = buildpunch(ch, lat, tilt, '+head' in name, 0.0 if name.endswith('/nochain') else 1.0)
             elif name.startswith('crash'): NC, NT = buildcrash(ch, None, lat)
             elif name.startswith('tiltfollow'): NC, NT = buildtf(1.0 if ch == 1.0 else 0.5, lat)
             elif name.startswith('ray'):
                 RAYK[0] = 1.8 if name.endswith('+big') else 1.35; PULLK[0] = 0.68 if name.endswith('+big') else 0.5; NC, NT = buildray(name[4:8].strip('/'), ch)
             else: NC, NT = build(lat, tilt, pull, ch)
+            NC = capclose(NC, NT)   # v16: no face wider than HMAX of the frame (Codex T113: v8 S06 punch hit 82 % W; Rick reaction .45-.60, max ~.72)
             nb = check(NC, NT, pull) - base
+            if name.startswith('dive') and DIVEINFO:   # a dive frames ONE face; the others may leave the frame after it starts
+                nb = {x for x in nb if not (x[0] == 'frame' and x[2] != DIVEINFO[1] and x[1] >= DIVEINFO[0] + 4)}
             if name.startswith(('crash', 'ray-push')):   # v14: far starts must not sit behind/inside set geometry
                 nb |= {('lens', f, -1) for f in range(0, min(n, 36), 3) if (sc.frame_set(a + f) or True) and (lambda q, r: q is not None and q != r)(lensblock(NC[f], NT[f]), lensblock(C[f], T[f]))}   # v15: scene at that frame
             print('CAMRICK_TRY', S, name, 'new faults', sorted(nb)[:4])
             if not nb: done = (name, NC, NT); break
         if not done: print('CAMRICK', S, 'unchanged (guards)'); continue
         name, NC, NT = done
-        if os.environ.get('CENTER', '0') == '1' and len(heads) >= 2:
+        dname = (name, DIVEINFO[1] if name.startswith('dive') and DIVEINFO else None) if role[0] == 'punch' else None
+        if os.environ.get('CENTER', '1') == '1' and len(heads) >= 2:
             # v14 CENTER: Rick two-shots sit at .32/.64 W (midpoint ~.48; head-blob probe, newest five), ours at .41/.72.
             # Measure the in-view pair midpoint over the shot; if it is off by > .05 W, slide the aim sideways (constant, in the
             # camera's right axis) to put it at .48. Same guards; skipped if they fail.
-            mids = []
+            mids = []; nsolo = 0
             for f in range(0, n, 4):
                 sc.frame_set(a + f); cam.location = NC[f]; tgt.location = NT[f]; bpy.context.view_layer.update()
-                xs = [w2c(sc, cam, q).x for k, q in enumerate(H[f]) if inview(cam, q)]
-                if len(xs) >= 2: xs.sort(); mids.append((xs[0] + xs[-1]) / 2)
+                vv = sorted((w2c(sc, cam, q).z, w2c(sc, cam, q).x) for k, q in enumerate(H[f]) if inview(cam, q))   # v16: same pair as framecheck (two nearest heads)
+                if len(vv) >= 2 and abs(vv[0][1] - vv[1][1]) <= 0.5: mids.append((vv[0][1] + vv[1][1]) / 2 - 0.48)
+                elif vv: mids.append(vv[0][1] - (0.35 if vv[0][1] < 0.5 else 0.65)); nsolo += 1   # v16: lead + far figure is not a two-shot; lead sits at Rick's pair slot
             if len(mids) >= max(3, n // 12):
-                mids.sort(); off = mids[len(mids) // 2] - 0.48
-                if abs(off) > 0.05:
+                mids.sort(); off = mids[len(mids) // 2]
+                if abs(off) > 0.04:
                     sc.frame_set(a); right = cam.matrix_world.to_3x3().col[0].normalized()
                     vw = 2 * math.tan(vfov / 2) * cam.data.sensor_width / max(cam.data.sensor_height, 1e-6) if cam.data.sensor_fit == 'VERTICAL' else None
                     CC, TT = list(NC), list(NT)
@@ -333,6 +396,11 @@ if os.environ.get('CAMRICK', '1') != '0':
                         dd = (NT[f] - NC[f]).length; wv = 2 * math.tan(vfov / 2) * dd * (sc.render.resolution_x / sc.render.resolution_y)
                         TT[f] = NT[f] + right * (off * wv); CC[f] = NC[f] + right * (off * wv) * 0.0
                     nb = check(CC, TT, 'pull' in name) - base
+                    # v16: only the two most prominent heads must stay in frame (Rick crops far extras)
+                    prom2 = sorted(range(len(heads)), key=lambda k: -sum(1.0 / max((H[f][k] - NC[f]).length, 0.1) for f in range(n) if was[f][k]))[:2]
+                    if nsolo * 2 > len(mids): prom2 = [min(range(len(heads)), key=lambda k: sum((H[f][k] - NC[f]).length for f in range(n)))]   # lead-slot mode: only the lead must stay
+                    if dname and dname[1] is not None: prom2 = [dname[1]]
+                    nb = {x for x in nb if not (x[0] == 'frame' and x[2] >= 0 and x[2] not in prom2)}
                     print('CAMRICK_CENTER', S, 'pair mid %.2f -> .48' % (off + 0.48), 'new faults', sorted(nb)[:3])
                     if not nb: NC, NT = CC, TT
         if b2 < b:   # v9 FIX: a camkick window follows; blend back onto the base pose over the last 10 f so there is no pop at b2 -> b2+1

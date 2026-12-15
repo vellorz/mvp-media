@@ -59,12 +59,66 @@ def chars_on(shot, cam):
         v = w2c(sc, cam, c.matrix_world.translation + Vector((0, 0, 1.0)))
         if v.z > 0 and -0.05 < v.x < 1.05 and -0.05 < v.y < 1.1: out.append(c.name)
     return out
+# S241 per-shot setup copied from Reykjavik stills7.py (5kt6vs): only this shot's CHR_/SHC_ collections enabled (other shots' cast and
+# shadow twins otherwise block light: S11 street rendered dark), LL_* light-link collections trimmed to the shot, compositor pixel
+# widths (ink/rim) scaled to the keyframe width (KFPCT, default KFW/1440*100). KFSETUP=0 skips it.
+_LLF = {}
+for _cn in ("LL_chr_cards", "LL_chr_only", "LL_twins"):
+    _c = bpy.data.collections.get(_cn)
+    if _c: _LLF[_cn] = list(_c.objects)
+PCT_ = float(E("KFPCT", str(W / 1440 * 100)))
+def shot_setup(n):
+    if E("KFSETUP", "1") != "1": return
+    vl = bpy.context.view_layer
+    for lc in vl.layer_collection.children:
+        if lc.name.startswith("CHR_"): lc.exclude = (lc.name != "CHR_" + n)
+        if lc.name.startswith("SHC_"): lc.exclude = (lc.name != "SHC_" + n)
+    for lc in vl.layer_collection.children:
+        if lc.name == "CHR_" + n:
+            for ch in lc.children: ch.exclude = False
+    keep = set()
+    for _cn in ("CHR_" + n, "SHC_" + n):
+        _c = bpy.data.collections.get(_cn)
+        if _c: keep.update(_c.all_objects)
+    for _cn, objs in _LLF.items():
+        _c = bpy.data.collections[_cn]
+        for o in list(_c.objects): _c.objects.unlink(o)
+        for o in objs:
+            if o in keep: _c.objects.link(o)
+        if _cn != "LL_chr_only":
+            for k in _c.collection_objects: k.light_linking.link_state = "EXCLUDE"
+    NT = sc.node_tree
+    if NT and PCT_ < 100:
+        INK = json.loads(sc.get("inkside", "{}")); IPX = json.loads(sc.get("inkpx", "{}"))
+        if NT.animation_data: NT.animation_data_clear()
+        for k, v in IPX.items():
+            nd = NT.nodes.get(k)
+            if nd is None: continue
+            if k in ("ink_tr", "key_tr"): nd.inputs["X"].default_value = INK.get(n, 1) * v * PCT_ / 100
+            elif k in ("ink_tr10", "key_tr10"): nd.inputs["X"].default_value = -INK.get(n, 1) * v * PCT_ / 100
+            else: nd.distance = (1 if v > 0 else -1) * max(1, int(round(abs(v) * PCT_ / 100)))
+        for nd in NT.nodes:
+            if nd.name.startswith("r31_") and nd.bl_idname == "CompositorNodeDilateErode" and not nd.get("pct_done"):
+                d = nd.distance; nd.distance = (1 if d > 0 else -1 if d < 0 else 0) * max(1 if d else 0, int(round(abs(d) * PCT_ / 100))); nd["pct_done"] = 1
+    print("KF setup", n, "LL", len(bpy.data.collections["LL_chr_cards"].objects) if "LL_chr_cards" in bpy.data.collections else 0, flush=True)
+# S241 KFPIN: set reveals (year boards that pop in by scale) are pinned at their final value; an edge-on half-scaled board in a
+# start keyframe smears in AI clips. Substring list, default yearboard; KFPIN= (empty) keeps the animation.
+for o in bpy.data.objects:
+    if not any(k and k in o.name for k in E("KFPIN", "yearboard").split(",")): continue
+    ad = o.animation_data
+    if not (ad and ad.action): continue
+    for fc in [fc for fc in ad.action.fcurves if fc.data_path in ("scale", "rotation_euler", "location")]:
+        v = fc.keyframe_points[-1].co[1] if len(fc.keyframe_points) else None
+        dp, i = fc.data_path, fc.array_index; ad.action.fcurves.remove(fc)
+        if v is not None: getattr(o, dp)[i] = v
+    print("KF pin", o.name, tuple(round(x, 2) for x in o.scale), flush=True)
+sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.transparent_max_bounces = 16
 man = []; n = 0
 for shot, (f0, f1) in sorted(shots.items()):
     if want and shot not in want: continue
     cam = bpy.data.objects.get("cam_" + shot)
     if not cam: continue
-    sc.camera = cam; fr = pick(shot, f0, f1)
+    shot_setup(shot); sc.camera = cam; fr = pick(shot, f0, f1)
     for i, f in enumerate(fr):
         sc.frame_set(f); path = os.path.join(OUT, "%s_%04d.png" % (shot, f))
         if not (E("KFSKIP", "1") == "1" and os.path.exists(path)):

@@ -12,7 +12,8 @@ from the previous frame; body box follows the head's offset and scale):
   PAL   costume/skin palette drift: weighted symmetric Lab distance between the 6-colour palettes of key and clip body crops
   EYES  dark compact blobs in the head's eye band (brows/eyes/mouth): FAIL if the count differs by >= 2 or drops to 0
   INK   outline crispness at the face-disk rim (gradient / contrast) as a ratio to the keyframe; < .7 median = WARN soft
-  SSIM  head crop structure vs the nearer keyframe (128 px, light blur)
+  SSIM  head crop structure vs the BETTER of the two keys (128 px, light blur): low = face matches neither key (morph)
+  FLIP  start/end swaps of the better-matching key over time (>= 2 = expression flicker; Rick swaps a face once)
   MERGE two characters' tracked boxes overlapping > 50 % (identity swap / merge)
 FAIL limits (env): FD_PAL 10 dE, FD_SSIM .45, FD_INK .35 x keyframe (each on > 15 % of frames), EYES on > 20 % (FD_EYEFRAC).
 Calibrated Dec 15 on the v8 S04 guard (camera push, 1.5 s): clean PASS, sigma 2.5 soft PASS (+WARN-free), hue +80 deg FAIL PAL,
@@ -23,6 +24,7 @@ import numpy as np, cv2
 
 E = lambda k, d: float(os.environ.get(k, d))
 LIM_PAL, LIM_SSIM, LIM_INK, LIM_EYE = E('FD_PAL', 10), E('FD_SSIM', .45), E('FD_INK', .35), E('FD_EYEFRAC', .20)
+LIM_FLIP, LIM_FLIPM = E('FD_FLIP', 2), E('FD_FLIPM', .08)
 
 
 def lab(img): return cv2.cvtColor(img, cv2.COLOR_BGR2LAB).astype(np.float32) * np.array([100 / 255, 1, 1], np.float32) - np.array([0, 128, 128], np.float32)
@@ -151,7 +153,12 @@ def run(clip, k0p, k1p, cj, out, step=None):
             B, Hc = crop(fr, bb), crop(fr, hb)
             if B is None or Hc is None: rows.append(dict(f=f, ch=ch, gone=True)); continue
             m = dict(f=f, ch=ch, match=round(score, 3), pal=round(pal_drift(R['pal'], B), 1), eyes=eyes(Hc), eyes_key=R['eyes'],
-                     ink=round(ink(Hc) / max(1e-3, R['ink']), 2), ssim=round(ssim(R['head'], Hc), 3))
+                     ink=round(ink(Hc) / max(1e-3, R['ink']), 2))
+            # a planned expression swap between the keys is not drift: score the face against BOTH keys, keep the better
+            s0, s1 = ssim(ref[ch]['start']['head'], Hc), ssim(ref[ch]['end']['head'], Hc)
+            m['ssim'] = round(max(s0, s1), 3); m['ssim01'] = [round(s0, 3), round(s1, 3)]
+            e0, e1 = ref[ch]['start']['eyes'], ref[ch]['end']['eyes']
+            m['eyes_key'] = e0 if abs(m['eyes'] - e0) <= abs(m['eyes'] - e1) else e1
             m['bad'] = [k for k, v in (('PAL', m['pal'] > LIM_PAL), ('SSIM', m['ssim'] < LIM_SSIM), ('INK', m['ink'] < LIM_INK),
                                        ('EYES', abs(m['eyes'] - m['eyes_key']) >= 2 or (m['eyes'] == 0 < m['eyes_key']))) if v]
             rows.append(m); boxes[ch] = bb
@@ -170,13 +177,17 @@ def run(clip, k0p, k1p, cj, out, step=None):
         why = []
         for k in ('PAL', 'SSIM', 'INK'):
             frac = sum(1 for r in R if k in r['bad']) / len(R)
-            if frac > .15: why.append('%s %.0f%% of frames' % (k, 100 * frac))
+            if frac > .15: why.append(('face matches neither key (morph) on %.0f%% of frames' if k == 'SSIM' else k + ' %.0f%% of frames') % (100 * frac))
         ef = sum(1 for r in R if 'EYES' in r['bad']) / len(R)
         if ef > LIM_EYE: why.append('EYES count changed on %.0f%% of frames' % (100 * ef))
+        # Rick swaps a face ONCE (hard cut between drawings); a generator that flips back and forth start<->end is morphing
+        seq = [0 if r['ssim01'][0] > r['ssim01'][1] else 1 for r in R if abs(r['ssim01'][0] - r['ssim01'][1]) > LIM_FLIPM]
+        flips = sum(1 for a, b in zip(seq, seq[1:]) if a != b)
+        if flips >= LIM_FLIP: why.append('expression flicker (%d start/end swaps, Rick swaps once)' % flips)
         if any(r.get('gone') for r in rows if r.get('ch') == ch): why.append('lost')
         if any('MERGE' in r.get('bad', []) and ch in r['ch'] for r in rows): why.append('MERGE with another character')
         warn = ['outline softer than keyframe (ink p50 %.2f x)' % np.median([r['ink'] for r in R])] if np.median([r['ink'] for r in R]) < .7 else []
-        verdict[ch] = dict(result='FAIL' if why else 'PASS', why=why, warn=warn, pal_p90=float(np.percentile([r['pal'] for r in R], 90)),
+        verdict[ch] = dict(result='FAIL' if why else 'PASS', why=why, warn=warn, flips=flips, pal_p90=float(np.percentile([r['pal'] for r in R], 90)),
                            ssim_p10=float(np.percentile([r['ssim'] for r in R], 10)), ink_p10=float(np.percentile([r['ink'] for r in R], 10)))
     allpass = all(v['result'] == 'PASS' for v in verdict.values())
     json.dump(dict(clip=clip, result='PASS' if allpass else 'FAIL', chars=verdict, frames=rows), open(os.path.join(out, 'facedrift.json'), 'w'), indent=1)

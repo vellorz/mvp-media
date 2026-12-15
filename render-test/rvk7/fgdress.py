@@ -45,7 +45,7 @@ def _own(o, col, root, parts):
     for c in o.users_collection: c.objects.unlink(o)
     col.objects.link(o); o.parent = root; parts.append(o)
 
-def build(kind, col):
+def build(kind, col, letter="?"):
     """Local frame, base at origin. Returns root, radius, height."""
     root = bpy.data.objects.new("rkFG_root", None); col.objects.link(root); parts = []
     if kind == "bollard":
@@ -68,9 +68,26 @@ def build(kind, col):
         for hz in (.08, .72):
             bpy.ops.mesh.primitive_torus_add(major_radius=.305, minor_radius=.012, location=(0, 0, hz)); bpy.context.object.data.materials.append(mat("rkFG_hoop", (.05, .05, .055), .5, .5)); _own(bpy.context.object, col, root, parts)
         return root, parts, .32, .82
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, .22)); b = bpy.context.object; b.scale = (.66, .48, .44)
-    b.data.materials.append(grimy("rkFG_crate", (.46, .30, .15), (.30, .19, .09), 20)); bv = b.modifiers.new("bv", "BEVEL"); bv.width = .015; _own(b, col, root, parts)
-    return root, parts, .42, .46
+    # S236 slatted wooden crate (v1 plain box read as a cork/cheese block): dark inner box, 3 boards per side, corner posts,
+    # and a stack of paper reams + twine on top in the print shop (FGTOP=paper), else a rope coil.
+    W_, D_, H_ = .66, .48, .44; wd = grimy("rkFG_board", (.50, .32, .16), (.30, .18, .08), 18); dk = mat("rkFG_dark", (.06, .04, .03), .9)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, H_ / 2)); b = bpy.context.object; b.scale = (W_ - .03, D_ - .03, H_ - .02); b.data.materials.append(dk); _own(b, col, root, parts)
+    for k in range(3):
+        z = .07 + k * .145
+        for (sx, sy, lx, ly) in ((W_, .02, 0, -D_ / 2), (W_, .02, 0, D_ / 2), (.02, D_, -W_ / 2, 0), (.02, D_, W_ / 2, 0)):
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(lx, ly, z)); o = bpy.context.object; o.scale = (sx, sy, .12); o.data.materials.append(wd)
+            bv = o.modifiers.new("bv", "BEVEL"); bv.width = .008; _own(o, col, root, parts)
+    for cx in (-1, 1):
+        for cy in (-1, 1):
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(cx * (W_ / 2 - .02), cy * (D_ / 2 - .02), H_ / 2)); o = bpy.context.object; o.scale = (.05, .05, H_)
+            o.data.materials.append(grimy("rkFG_post", (.36, .22, .10), (.22, .13, .06), 18)); _own(o, col, root, parts)
+    if E("FGTOP", "paper" if letter == "G" else "none") == "paper":
+        for k, (c, rz) in enumerate((((.86, .83, .74), .05), ((.80, .74, .60), -.12), ((.90, .88, .82), .18))):
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(.02 * k - .02, 0, H_ + .045 + .09 * k)); o = bpy.context.object; o.scale = (.42, .30, .085); o.rotation_euler.z = rz
+            o.data.materials.append(mat("rkFG_ream%d" % k, c, .8)); bv = o.modifiers.new("bv", "BEVEL"); bv.width = .006; _own(o, col, root, parts)
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(.02 * k - .02, 0, H_ + .045 + .09 * k)); t = bpy.context.object; t.scale = (.012, .31, .088); t.rotation_euler.z = rz
+            t.data.materials.append(mat("rkFG_twine", (.55, .40, .22), .9)); _own(t, col, root, parts)
+    return root, parts, .42, .46 + (.27 if E("FGTOP", "paper" if letter == "G" else "none") == "paper" else 0)
 
 def shot_frames(f0, f1, n=6):
     f0, f1 = f0 + 6, f1 - 6; return sorted({int(round(f0 + (f1 - f0) * i / (n - 1))) for i in range(n)})
@@ -132,7 +149,7 @@ def main():
     col = bpy.data.collections.get("rkFG") or bpy.data.collections.new("rkFG")
     if col.name not in sc.collection.children: sc.collection.children.link(col)
     shots = json.loads(sc.get("shots", "{}")); want = [s for s in E("SHOTS", "").split(",") if s]
-    off = set(s for s in E("FGOFF", "").split(",") if s); sets = E("SETS", "W")
+    off = set(s for s in E("FGOFF", "").split(",") if s); sets = E("SETS", "WG")   # S236: print shop (G) slatted crate + paper reams won 4/4
     dg = bpy.context.evaluated_depsgraph_get(); ok = 0; keep = sc.frame_current
     for shot, (f0, f1) in sorted(shots.items()):
         if (want and shot not in want) or shot in off: continue
@@ -148,7 +165,7 @@ def main():
         ad = min((c.matrix_world.translation - org).xy.length for c in inview)   # nearest ON-SCREEN actor
         kind = E("FGKIND_" + shot, {"W": "bollard", "D": "barrel"}.get(letter, "crate"))
         obs = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(shot + "_") and not o.name.endswith("_SHW") and "_fl" not in o.name
-               and not any(o in c.children_recursive for c in crs)]
+               and not any(o in c.children_recursive for c in crs)] + [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("rkSP_" + shot)]   # keep clear of storyprop's lettered prop
         M = cam.matrix_world; tr, br, bl, tl = [M @ p for p in cam.data.view_frame(scene=sc)]
         cands = []
         for v in (0.06, 0.12, 0.02, 0.18, 0.25):
@@ -163,7 +180,7 @@ def main():
             fd = cam.data.dof.focus_distance if not cam.data.dof.focus_object else (cam.data.dof.focus_object.matrix_world.translation - org).length
             cands = [c for c in cands if c[4] >= float(E("FGFOCUS", "0.55")) * fd]
         if not cands: print("FGDRESS_SKIP", shot, "no_floor_in_band actor %.1fm set %s" % (ad, letter)); continue
-        root, parts, rad, hgt = build(kind, col); frames = sorted(set(shot_frames(f0, f1)) | {mid}); placed = None; last = ""
+        root, parts, rad, hgt = build(kind, col, letter); frames = sorted(set(shot_frames(f0, f1)) | {mid}); placed = None; last = ""
         for _, u, v, loc, d in cands:
             # push the prop outward by ~half its radius so the frame edge crops it
             side = (loc - org).cross(Vector((0, 0, 1))).normalized() * (1 if u < .5 else -1)

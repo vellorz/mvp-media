@@ -134,6 +134,7 @@ set PLANKC2=.15,.075,.03
 "%B%" -b %I% -P %S%\storyprop.py -- MODE=interior SAVE=%I% >> %LOG% 2>&1
 "%B%" -b %N% -P %S%\storyprop.py -- MODE=night SAVE=%N% >> %LOG% 2>&1
 "%B%" -b %D% -P %S%\fgdress.py -- SAVE=%D% >> %LOG% 2>&1
+"%B%" -b %I% -P %S%\fgdress.py -- SAVE=%I% >> %LOG% 2>&1
 for %%f in (%D% %I% %N%) do "%B%" -b %%f -P %S%\propclear.py -- SAVE=%%f >> %LOG% 2>&1
 set SK_E=.88
 set SK_B=.06

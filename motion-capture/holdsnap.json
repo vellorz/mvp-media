@@ -1,0 +1,636 @@
+{
+ "spans": {
+  "34_0_other_axe": {
+   "label": "other",
+   "frames": 46,
+   "runs": [
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     4
+    ],
+    [
+     "snap",
+     3
+    ],
+    [
+     "hold",
+     4
+    ],
+    [
+     "snap",
+     3
+    ],
+    [
+     "hold",
+     2
+    ],
+    [
+     "snap",
+     2
+    ],
+    [
+     "hold",
+     3
+    ],
+    [
+     "snap",
+     5
+    ],
+    [
+     "hold",
+     6
+    ],
+    [
+     "snap",
+     13
+    ]
+   ],
+   "active_frac": 0.59
+  },
+  "34_1044_lift_german": {
+   "label": "lift",
+   "frames": 18,
+   "runs": [
+    [
+     "snap",
+     2
+    ],
+    [
+     "hold",
+     2
+    ],
+    [
+     "snap",
+     5
+    ],
+    [
+     "hold",
+     2
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     4
+    ],
+    [
+     "snap",
+     2
+    ]
+   ],
+   "active_frac": 0.56
+  },
+  "34_1749_bend_observer": {
+   "label": "bend",
+   "frames": 71,
+   "runs": [
+    [
+     "hold",
+     5
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     25
+    ],
+    [
+     "snap",
+     3
+    ],
+    [
+     "hold",
+     12
+    ],
+    [
+     "snap",
+     3
+    ],
+    [
+     "hold",
+     7
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     14
+    ]
+   ],
+   "active_frac": 0.11
+  },
+  "34_1978_gesture_german": {
+   "label": "gesture",
+   "frames": 21,
+   "runs": [
+    [
+     "hold",
+     2
+    ],
+    [
+     "snap",
+     3
+    ],
+    [
+     "hold",
+     5
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     10
+    ]
+   ],
+   "active_frac": 0.19
+  },
+  "34_315_lift_british": {
+   "label": "lift",
+   "frames": 18,
+   "runs": [
+    [
+     "hold",
+     15
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     2
+    ]
+   ],
+   "active_frac": 0.06
+  },
+  "34_339_react_british": {
+   "label": "react",
+   "frames": 18,
+   "runs": [
+    [
+     "hold",
+     14
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     2
+    ],
+    [
+     "snap",
+     1
+    ]
+   ],
+   "active_frac": 0.11
+  },
+  "34_462_gesture_seated": {
+   "label": "gesture",
+   "frames": 34,
+   "runs": [
+    [
+     "snap",
+     6
+    ],
+    [
+     "hold",
+     7
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     7
+    ],
+    [
+     "snap",
+     4
+    ],
+    [
+     "hold",
+     9
+    ]
+   ],
+   "active_frac": 0.32
+  },
+  "35_840_point_oldman": {
+   "label": "point",
+   "frames": 33,
+   "runs": [
+    [
+     "hold",
+     19
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     1
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     3
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     2
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     4
+    ]
+   ],
+   "active_frac": 0.12
+  },
+  "v04_1302_other_chef": {
+   "label": "other",
+   "frames": 66,
+   "runs": [
+    [
+     "snap",
+     4
+    ],
+    [
+     "hold",
+     12
+    ],
+    [
+     "snap",
+     2
+    ],
+    [
+     "hold",
+     5
+    ],
+    [
+     "snap",
+     2
+    ],
+    [
+     "hold",
+     5
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     16
+    ],
+    [
+     "snap",
+     4
+    ],
+    [
+     "hold",
+     12
+    ],
+    [
+     "snap",
+     3
+    ]
+   ],
+   "active_frac": 0.24
+  },
+  "v04_1370_crouch_chef": {
+   "label": "crouch",
+   "frames": 18,
+   "runs": [
+    [
+     "snap",
+     6
+    ],
+    [
+     "hold",
+     1
+    ],
+    [
+     "snap",
+     4
+    ],
+    [
+     "hold",
+     7
+    ]
+   ],
+   "active_frac": 0.56
+  },
+  "v04_199_grab_captain": {
+   "label": "grab",
+   "frames": 15,
+   "runs": [
+    [
+     "snap",
+     7
+    ],
+    [
+     "hold",
+     8
+    ]
+   ],
+   "active_frac": 0.47
+  },
+  "v04_341_point_chef": {
+   "label": "point",
+   "frames": 7,
+   "runs": [
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     1
+    ],
+    [
+     "snap",
+     5
+    ]
+   ],
+   "active_frac": 0.86
+  },
+  "v04_390_turn_captain": {
+   "label": "turn",
+   "frames": 6,
+   "runs": [
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     1
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     3
+    ]
+   ],
+   "active_frac": 0.33
+  },
+  "v04_656_grab_captain": {
+   "label": "grab",
+   "frames": 24,
+   "runs": [
+    [
+     "hold",
+     24
+    ]
+   ],
+   "active_frac": 0.0
+  },
+  "v04_741_lift_parrothat": {
+   "label": "lift",
+   "frames": 7,
+   "runs": [
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     1
+    ],
+    [
+     "snap",
+     3
+    ],
+    [
+     "hold",
+     2
+    ]
+   ],
+   "active_frac": 0.57
+  },
+  "v10_1334_jump_buried": {
+   "label": "jump",
+   "frames": 6,
+   "runs": [
+    [
+     "snap",
+     2
+    ],
+    [
+     "hold",
+     4
+    ]
+   ],
+   "active_frac": 0.33
+  },
+  "v10_436_turn_nightcap": {
+   "label": "turn",
+   "frames": 8,
+   "runs": [
+    [
+     "hold",
+     5
+    ],
+    [
+     "snap",
+     1
+    ],
+    [
+     "hold",
+     2
+    ]
+   ],
+   "active_frac": 0.12
+  }
+ },
+ "summary": {
+  "thresholds": [
+   0.2,
+   0.1,
+   0.12
+  ],
+  "hold": {
+   "n": 30,
+   "med": 4.0,
+   "p25": 2.0,
+   "p75": 7.0
+  },
+  "snap": {
+   "n": 30,
+   "med": 2.0,
+   "p25": 1.0,
+   "p75": 3.0
+  },
+  "per_label": {
+   "other": {
+    "hold": {
+     "n": 10,
+     "med": 5.0,
+     "p25": 4.0,
+     "p75": 10.5
+    },
+    "snap": {
+     "n": 8,
+     "med": 2.5,
+     "p25": 2.0,
+     "p75": 3.25
+    }
+   },
+   "lift": {
+    "hold": {
+     "n": 4,
+     "med": 2.0,
+     "p25": 1.75,
+     "p75": 2.5
+    },
+    "snap": {
+     "n": 4,
+     "med": 2.0,
+     "p25": 1.0,
+     "p75": 3.5
+    }
+   },
+   "bend": {
+    "hold": {
+     "n": 3,
+     "med": 12.0,
+     "p25": 9.5,
+     "p75": 18.5
+    },
+    "snap": {
+     "n": 4,
+     "med": 2.0,
+     "p25": 1.0,
+     "p75": 3.0
+    }
+   },
+   "gesture": {
+    "hold": {
+     "n": 3,
+     "med": 7.0,
+     "p25": 6.0,
+     "p75": 7.0
+    },
+    "snap": {
+     "n": 4,
+     "med": 2.0,
+     "p25": 1.0,
+     "p75": 3.25
+    }
+   },
+   "react": {
+    "hold": {
+     "n": 1,
+     "med": 2.0,
+     "p25": 2.0,
+     "p75": 2.0
+    },
+    "snap": {
+     "n": 1,
+     "med": 1.0,
+     "p25": 1.0,
+     "p75": 1.0
+    }
+   },
+   "point": {
+    "hold": {
+     "n": 4,
+     "med": 1.5,
+     "p25": 1.0,
+     "p75": 2.25
+    },
+    "snap": {
+     "n": 4,
+     "med": 1.0,
+     "p25": 1.0,
+     "p75": 1.0
+    }
+   },
+   "crouch": {
+    "hold": {
+     "n": 1,
+     "med": 1.0,
+     "p25": 1.0,
+     "p75": 1.0
+    },
+    "snap": {
+     "n": 1,
+     "med": 4.0,
+     "p25": 4.0,
+     "p75": 4.0
+    }
+   },
+   "grab": {
+    "hold": {
+     "n": 2,
+     "med": 16.0,
+     "p25": 12.0,
+     "p75": 20.0
+    },
+    "snap": {
+     "n": 1,
+     "med": 7.0,
+     "p25": 7.0,
+     "p75": 7.0
+    }
+   },
+   "turn": {
+    "hold": {
+     "n": 1,
+     "med": 1.0,
+     "p25": 1.0,
+     "p75": 1.0
+    },
+    "snap": {
+     "n": 2,
+     "med": 1.0,
+     "p25": 1.0,
+     "p75": 1.0
+    }
+   },
+   "jump": {
+    "hold": {
+     "n": 1,
+     "med": 4.0,
+     "p25": 4.0,
+     "p75": 4.0
+    },
+    "snap": {
+     "n": 1,
+     "med": 2.0,
+     "p25": 2.0,
+     "p75": 2.0
+    }
+   }
+  }
+ }
+}

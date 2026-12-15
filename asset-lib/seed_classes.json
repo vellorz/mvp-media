@@ -1098,5 +1098,84 @@
 "ob_wood": "raw wood"
 },
 "own-built"
+],
+"letter_bundle": [
+"paper prop",
+"paper",
+{
+"ob_envelope": "paper",
+"ob_string_red": "red paint",
+"ob_stamp_blue": "trim"
+},
+"own-built"
+],
+"folded_newspaper": [
+"paper prop",
+"paper",
+{
+"ob_newsprint": "paper",
+"ob_ink": "trim",
+"ob_photo_grey": "trim"
+},
+"own-built"
+],
+"held_book_open": [
+"books",
+"fabric",
+{
+"ob_ream": "paper",
+"ob_ink": "trim"
+},
+"own-built"
+],
+"hand_lantern": [
+"lantern",
+"dark metal",
+{
+"ob_glow": "trim",
+"ob_iron_black": "trim"
+},
+"own-built"
+],
+"candelabra_bold": [
+"candle",
+"bare metal",
+{
+"ob_candle": "trim",
+"ob_flame": "trim",
+"ob_gold": "trim"
+},
+"own-built"
+],
+"catalogue_booklet": [
+"paper prop",
+"paper",
+{
+"ob_cover_cream": "paper",
+"ob_red": "red paint",
+"ob_stamp_blue": "trim",
+"ob_ink": "trim"
+},
+"own-built"
+],
+"catalogue_open": [
+"paper prop",
+"paper",
+{
+"ob_cover_cream": "paper",
+"ob_red": "red paint",
+"ob_ink": "trim"
+},
+"own-built"
+],
+"printed_sheet": [
+"paper prop",
+"paper",
+{
+"ob_newsprint": "paper",
+"ob_ink": "trim",
+"ob_red": "red paint"
+},
+"own-built"
 ]
 }

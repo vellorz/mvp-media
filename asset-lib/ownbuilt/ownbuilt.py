@@ -331,7 +331,95 @@ def rick_rowboat():   # INFERRED small harbour boat, same Rick bands, two oars, 
     for x in (-.8,.6): P.append(box('thwart',(.28,1.3,.05),(x,0,.55),Wd,bev=.01))
     for sd in (-1,1): P.append(_stay('oar',(0,sd*.6,.75),(-.6,sd*2.1,.2),.035,Wd)); P.append(box('blade',(.5,.16,.025),(-.75,sd*2.3,.15),Wd,bev=.01,rot=(0,0,math.radians(sd*-70))))
     return P
-B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale,'type_case':type_case,'paper_reams':paper_reams,'ink_tins':ink_tins,'post_box':post_box,'newspaper_stand':newspaper_stand,'city_bicycle':bicycle_rack_bike,'book_row':book_row,'book_row_b':book_row_b,'book_stack':book_stack,'rick_galleon':rick_galleon,'rick_rowboat':rick_rowboat}
+def _grip(name,loc):   # empty at the hand contact point (rig snaps the mitten here); parented via collection only
+    e=bpy.data.objects.new('grip_'+name,None); e.empty_display_type='SPHERE'; e.empty_display_size=.03; e.location=loc
+    bpy.context.scene.collection.objects.link(e); return e
+def letter_bundle():   # HELD (postman S11): 6 chunky cream envelopes, red string cross, one red stamp each visible; bold, few parts
+    En=mat('envelope',(.52,.38,.17),.8); Rs=mat('string_red',COL['red'],.7); St=mat('stamp_blue',(.0,.075,.42),.6); P=[]
+    for i in range(6): P.append(box('env',(.22,.11,.012),(0,0,.006+i*.013),En,bev=.003,rot=(0,0,math.radians((i%3-1)*3))))
+    P.append(box('str_a',(.012,.115,.085),(0,0,.04),Rs,bev=.002)); P.append(box('str_b',(.225,.012,.085),(0,0,.04),Rs,bev=.002))
+    P.append(box('stamp',(.035,.03,.003),(.08,.03,.0815),St,bev=0)); P.append(_grip('hand',(-.06,0,.04)))
+    return P
+def folded_newspaper():   # HELD (reader S12): open broadsheet in a shallow V, bold black headline bars + 2 grey photo blocks
+    Pp=mat('newsprint',(.66,.62,.52),.85); Ink=mat('ink',(.02,.02,.025),.6); Gy=mat('photo_grey',(.18,.18,.17),.7); P=[]
+    for sd in (-1,1):
+        a=math.radians(sd*12); cx=sd*.19
+        P.append(box('page',(.38,.006,.55),(cx,0,.3),Pp,bev=.002,rot=(0,0,a)))
+        P.append(box('head',(.30,.008,.06),(cx,-.006,.51),Ink,bev=0,rot=(0,0,a)))
+        P.append(box('photo',(.16,.008,.14),(cx-sd*.05,-.006,.36),Gy,bev=0,rot=(0,0,a)))
+        for k in range(4): P.append(box('col',(.30,.007,.012),(cx,-.005,.22-k*.04),Ink,bev=0,rot=(0,0,a)))
+    P.append(_grip('L',(-.36,0,.30))); P.append(_grip('R',(.36,0,.30)))
+    return P
+def held_book_open():   # HELD: open book, thick crimson covers, cream page block with 2 bold text blocks per page
+    Cv=mat('cover_crimson',(.42,.03,.03),.7); Pp=mat('ream',(.50,.36,.15),.85); Ink=mat('ink',(.02,.02,.025),.6); P=[]
+    for sd in (-1,1):
+        a=math.radians(sd*-10)
+        P.append(box('cover',(.17,.24,.012),(sd*.085,0,.006),Cv,bev=.004,rot=(0,a,0)))
+        P.append(box('pages',(.155,.225,.022),(sd*.08,0,.022),Pp,bev=.004,rot=(0,a,0)))
+        for k in range(7): P.append(box('txt',(.11,.006,.002),(sd*.08,.085-k*.028,.034),Ink,bev=0,rot=(0,a,0)))
+    P.append(_grip('L',(-.16,0,.01))); P.append(_grip('R',(.16,0,.01)))
+    return P
+def hand_lantern():   # HELD: chunky black iron frame, 4 thick posts, warm glowing glass block, top ring handle
+    Ir=mat('iron_black',(.03,.03,.035),.5,metal=.3); P=[]
+    gl=bpy.data.materials.new('ob_glow'); gl.use_nodes=True; pb=gl.node_tree.nodes['Principled BSDF']
+    pb.inputs['Base Color'].default_value=(1,.62,.22,1); pb.inputs['Emission Color'].default_value=(1,.55,.18,1); pb.inputs['Emission Strength'].default_value=6
+    P.append(box('base',(.16,.16,.03),(0,0,.015),Ir,bev=.008)); P.append(box('glass',(.12,.12,.16),(0,0,.11),gl,bev=.01))
+    for x in (-.065,.065):
+        for y in (-.065,.065): P.append(box('post',(.022,.022,.18),(x,y,.11),Ir,bev=.004))
+    bpy.ops.mesh.primitive_cone_add(radius1=.11,radius2=.03,depth=.07,location=(0,0,.235),vertices=4,rotation=(0,0,math.radians(45))); c=bpy.context.active_object; c.data.materials.append(Ir); P.append(c)
+    bpy.ops.mesh.primitive_torus_add(major_radius=.045,minor_radius=.01,location=(0,0,.30),rotation=(math.radians(90),0,0)); t=bpy.context.active_object; t.data.materials.append(Ir); P.append(t)
+    P.append(_grip('hand',(0,0,.33)))
+    return P
+def candelabra_bold():   # TABLE/HELD (S12): thick brass 3-arm candelabra, chunky cream candles, flame blobs (bold, no thin scrolls)
+    Br=mat('gold',COL['gold'],.4,metal=.6); Cd=mat('candle',(.70,.64,.50),.7); P=[]
+    fl=bpy.data.materials.new('ob_flame'); fl.use_nodes=True; pb=fl.node_tree.nodes['Principled BSDF']
+    pb.inputs['Base Color'].default_value=(1,.7,.25,1); pb.inputs['Emission Color'].default_value=(1,.6,.2,1); pb.inputs['Emission Strength'].default_value=8
+    P.append(cyl('foot',.09,.03,(0,0,.015),Br,verts=24)); P.append(cyl('stem',.025,.26,(0,0,.16),Br,verts=12))
+    P.append(box('arm',(.30,.04,.035),(0,0,.27),Br,bev=.012))
+    for x in (-.15,0,.15):
+        P.append(cyl('cup',.035,.03,(x,0,.30),Br,verts=16)); P.append(cyl('candle',.022,.14,(x,0,.385),Cd,verts=16))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.016,location=(x,0,.475),segments=12,ring_count=8); f=bpy.context.active_object; f.scale=(1,1,1.7); f.data.materials.append(fl); P.append(f)
+    P.append(_grip('hand',(0,0,.12)))
+    return P
+def _text(body,size,loc,m,rot=(math.radians(90),0,0),extrude=.0015):
+    bpy.ops.object.text_add(location=loc,rotation=rot); t=bpy.context.active_object; t.data.body=body; t.data.size=size
+    t.data.align_x='CENTER'; t.data.extrude=extrude; t.data.materials.append(m); bpy.ops.object.convert(target='MESH'); return bpy.context.active_object
+def catalogue_booklet():   # HELD (S08/S12 book-flood catalogue): A5 softcover, cream cover, bold red title band + title text, red/blue book icons
+    Cr=mat('cover_cream',(.52,.38,.17),.8); Rd=mat('red',COL['red'],.6); Bl=mat('stamp_blue',(.0,.075,.42),.6); Ink=mat('ink',(.02,.02,.025),.6); P=[]
+    P.append(box('block',(.15,.21,.012),(0,0,.006),Cr,bev=.002))
+    P.append(box('band',(.152,.05,.002),(0,.06,.0125),Rd,bev=0))
+    P.append(_text('BÓKATÍÐINDI',.018,(0,.054,.0135),Cr,rot=(0,0,0)))
+    for x,m in ((-.035,Rd),(0,Bl),(.035,Rd)): P.append(box('icon',(.025,.002,.06),(x,-.03,.0135),m,bev=0,rot=(math.radians(90),0,0)) if False else box('icon',(.025,.06,.002),(x,-.03,.0135),m,bev=0))
+    P.append(box('year',(.06,.012,.002),(0,-.085,.0135),Ink,bev=0))
+    P.append(_grip('hand',(-.07,0,.006)))
+    return P
+def catalogue_open():   # HELD reading pose: the booklet open in a shallow V, cream pages with bold list rows + small red book icons
+    Pp=mat('cover_cream',(.52,.38,.17),.8); Rd=mat('red',COL['red'],.6); Ink=mat('ink',(.02,.02,.025),.6); P=[]
+    for sd in (-1,1):
+        side=[]; cx=sd*.075
+        side.append(box('page',(.15,.21,.006),(cx,0,.003),Pp,bev=.002))
+        for k in range(5):
+            side.append(box('icon',(.018,.024,.002),(cx-.05,.07-k*.037,.0075),Rd,bev=0))
+            side.append(box('row',(.08,.006,.002),(cx+.015,.075-k*.037,.0075),Ink,bev=0))
+            side.append(box('row2',(.06,.005,.002),(cx+.005,.064-k*.037,.0075),Ink,bev=0))
+        piv=bpy.data.objects.new('spine',None); bpy.context.scene.collection.objects.link(piv)
+        for o in side: o.parent=piv
+        piv.rotation_euler=(0,math.radians(sd*-8),0); bpy.context.view_layer.update()
+        for o in side: mw=o.matrix_world.copy(); o.parent=None; o.matrix_world=mw
+        bpy.data.objects.remove(piv); P+=side
+    P.append(_grip('L',(-.15,0,.003))); P.append(_grip('R',(.15,0,.003)))
+    return P
+def printed_sheet():   # HELD/PRESS (S10): single fresh printed sheet, slight curl, bold black title + 2 columns + one red ornament
+    Pp=mat('newsprint',(.66,.62,.52),.85); Ink=mat('ink',(.02,.02,.025),.6); Rd=mat('red',COL['red'],.6); P=[]
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=10,y_subdivisions=2,size=1); o=bpy.context.active_object; o.name='sheet'
+    for v in o.data.vertices: x,y=v.co.x,v.co.y; v.co=(x*.30,y*.42,.02*(2*x)**2)
+    o.data.materials.append(Pp); so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.002; P.append(o)
+    P.append(box('title',(.22,.035,.002),(0,.15,.0045),Ink,bev=0)); P.append(box('orn',(.05,.02,.002),(0,.11,.004),Rd,bev=0))
+    for cx in (-.07,.07):
+        for k in range(8): P.append(box('col',(.11,.007,.002),(cx,.07-k*.03,.004+.02*(cx/.15)**2),Ink,bev=0))
+    P.append(_grip('L',(-.14,0,.01))); P.append(_grip('R',(.14,0,.01)))
+    return P
+B={'handcart':handcart,'ridge_tent':ridge_tent,'banner_hanging':banner,'minecart':minecart,'rail_track_4m':rail_track,'picket_fence_2m':picket_fence,'rail_fence_3m':rail_fence,'market_stall':market_stall,'signpost':signpost,'grain_sack':grain_sack,'hay_bale':hay_bale,'type_case':type_case,'paper_reams':paper_reams,'ink_tins':ink_tins,'post_box':post_box,'newspaper_stand':newspaper_stand,'city_bicycle':bicycle_rack_bike,'book_row':book_row,'book_row_b':book_row_b,'book_stack':book_stack,'rick_galleon':rick_galleon,'rick_rowboat':rick_rowboat,'letter_bundle':letter_bundle,'folded_newspaper':folded_newspaper,'held_book_open':held_book_open,'hand_lantern':hand_lantern,'candelabra_bold':candelabra_bold,'catalogue_booklet':catalogue_booklet,'catalogue_open':catalogue_open,'printed_sheet':printed_sheet}
 for aid in (IDS or list(B)):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     objs=B[aid](); finish(aid,objs)

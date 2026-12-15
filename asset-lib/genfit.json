@@ -251,6 +251,15 @@
 "score": 76,
 "band": "keyframe-safe"
 },
+"candelabra_bold": {
+"solidity": 0.443,
+"thin": 0.003,
+"parts": 1,
+"fine": 2.1,
+"sep": 10.6,
+"score": 70,
+"band": "keyframe-safe"
+},
 "cannon_01": {
 "solidity": 0.8,
 "thin": 0.002,
@@ -276,6 +285,24 @@
 "fine": 5.13,
 "sep": 14.0,
 "score": 79,
+"band": "keyframe-safe"
+},
+"catalogue_booklet": {
+"solidity": 0.992,
+"thin": 0.0,
+"parts": 1,
+"fine": 4.61,
+"sep": 17.2,
+"score": 82,
+"band": "keyframe-safe"
+},
+"catalogue_open": {
+"solidity": 0.881,
+"thin": 0.0,
+"parts": 1,
+"fine": 14.86,
+"sep": 16.7,
+"score": 78,
 "band": "keyframe-safe"
 },
 "cement_bag": {
@@ -395,6 +422,15 @@
 "score": 68,
 "band": "check"
 },
+"folded_newspaper": {
+"solidity": 0.987,
+"thin": 0.001,
+"parts": 2,
+"fine": 5.21,
+"sep": 32.1,
+"score": 85,
+"band": "keyframe-safe"
+},
 "food_apple_01": {
 "solidity": 0.995,
 "thin": 0.001,
@@ -411,6 +447,15 @@
 "fine": 0.54,
 "sep": 8.0,
 "score": 88,
+"band": "keyframe-safe"
+},
+"hand_lantern": {
+"solidity": 0.872,
+"thin": 0.001,
+"parts": 1,
+"fine": 3.38,
+"sep": 8.3,
+"score": 81,
 "band": "keyframe-safe"
 },
 "hand_truck": {
@@ -456,6 +501,15 @@
 "fine": 2.28,
 "sep": 15.7,
 "score": 87,
+"band": "keyframe-safe"
+},
+"held_book_open": {
+"solidity": 0.901,
+"thin": 0.0,
+"parts": 1,
+"fine": 14.08,
+"sep": 15.1,
+"score": 78,
 "band": "keyframe-safe"
 },
 "horse_statue_01": {
@@ -554,6 +608,15 @@
 "parts": 1,
 "fine": 3.37,
 "sep": 18.0,
+"score": 78,
+"band": "keyframe-safe"
+},
+"letter_bundle": {
+"solidity": 0.956,
+"thin": 0.0,
+"parts": 1,
+"fine": 7.68,
+"sep": 15.1,
 "score": 78,
 "band": "keyframe-safe"
 },
@@ -906,6 +969,15 @@
 "fine": 3.35,
 "sep": 8.6,
 "score": 72,
+"band": "keyframe-safe"
+},
+"printed_sheet": {
+"solidity": 0.936,
+"thin": 0.0,
+"parts": 1,
+"fine": 14.24,
+"sep": 33.0,
+"score": 85,
 "band": "keyframe-safe"
 },
 "propane_tank": {

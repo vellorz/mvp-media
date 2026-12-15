@@ -107,3 +107,13 @@ OWN5={'rick_galleon':('ship','painted wood',{'ob_hull_charcoal':'trim','ob_hull_
 'rick_rowboat':('boat','painted wood',{'ob_hull_charcoal':'trim','ob_hull_terracotta':'painted wood','ob_trim_white':'trim','ob_wood':W})}
 S.update({k:v+('own-built',) for k,v in OWN5.items()})
 json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)
+# own-built batch 6 (Dec 15 ~21Z): bold HELD props for generator keyframes (grip_* empties = hand contact points)
+OWN6={'letter_bundle':('paper prop','paper',{'ob_envelope':'paper','ob_string_red':'red paint','ob_stamp_blue':'trim'}),
+'folded_newspaper':('paper prop','paper',{'ob_newsprint':'paper','ob_ink':'trim','ob_photo_grey':'trim'}),
+'held_book_open':('books','fabric',{'ob_ream':'paper','ob_ink':'trim'}),'hand_lantern':('lantern','dark metal',{'ob_glow':'trim','ob_iron_black':'trim'}),
+'candelabra_bold':('candle','bare metal',{'ob_candle':'trim','ob_flame':'trim','ob_gold':'trim'}),
+'catalogue_booklet':('paper prop','paper',{'ob_cover_cream':'paper','ob_red':'red paint','ob_stamp_blue':'trim','ob_ink':'trim'}),
+'catalogue_open':('paper prop','paper',{'ob_cover_cream':'paper','ob_red':'red paint','ob_ink':'trim'}),
+'printed_sheet':('paper prop','paper',{'ob_newsprint':'paper','ob_ink':'trim','ob_red':'red paint'})}
+S.update({k:v+('own-built',) for k,v in OWN6.items()})
+json.dump(S,open('/home/user/alib/seed_classes.json','w'),indent=0)

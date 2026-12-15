@@ -5128,6 +5128,245 @@
     "score": 70,
     "band": "keyframe-safe"
    }
+  },
+  "letter_bundle": {
+   "rick_class": "paper prop",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "letter_bundle",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "paper",
+   "material_classes": {
+    "ob_envelope": "paper",
+    "ob_string_red": "red paint",
+    "ob_stamp_blue": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT letter_bundle",
+   "params": "params/letter_bundle.json",
+   "status": "ok",
+   "blueprint": "blueprints/letter_bundle.md",
+   "sheet": "sheets/letter_bundle.jpg",
+   "genfit": {
+    "solidity": 0.956,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 7.68,
+    "sep": 15.1,
+    "score": 78,
+    "band": "keyframe-safe"
+   }
+  },
+  "folded_newspaper": {
+   "rick_class": "paper prop",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "folded_newspaper",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "paper",
+   "material_classes": {
+    "ob_newsprint": "paper",
+    "ob_ink": "trim",
+    "ob_photo_grey": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT folded_newspaper",
+   "params": "params/folded_newspaper.json",
+   "status": "ok",
+   "blueprint": "blueprints/folded_newspaper.md",
+   "sheet": "sheets/folded_newspaper.jpg",
+   "genfit": {
+    "solidity": 0.987,
+    "thin": 0.001,
+    "parts": 2,
+    "fine": 5.21,
+    "sep": 32.1,
+    "score": 85,
+    "band": "keyframe-safe"
+   }
+  },
+  "held_book_open": {
+   "rick_class": "books",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "held_book_open",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "fabric",
+   "material_classes": {
+    "ob_ream": "paper",
+    "ob_ink": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT held_book_open",
+   "params": "params/held_book_open.json",
+   "status": "ok",
+   "blueprint": "blueprints/held_book_open.md",
+   "sheet": "sheets/held_book_open.jpg",
+   "genfit": {
+    "solidity": 0.901,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 14.08,
+    "sep": 15.1,
+    "score": 78,
+    "band": "keyframe-safe"
+   }
+  },
+  "hand_lantern": {
+   "rick_class": "lantern",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "hand_lantern",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "dark metal",
+   "material_classes": {
+    "ob_glow": "trim",
+    "ob_iron_black": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT hand_lantern",
+   "params": "params/hand_lantern.json",
+   "status": "ok",
+   "blueprint": "blueprints/hand_lantern.md",
+   "sheet": "sheets/hand_lantern.jpg",
+   "genfit": {
+    "solidity": 0.872,
+    "thin": 0.001,
+    "parts": 1,
+    "fine": 3.38,
+    "sep": 8.3,
+    "score": 81,
+    "band": "keyframe-safe"
+   }
+  },
+  "candelabra_bold": {
+   "rick_class": "candle",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "candelabra_bold",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "bare metal",
+   "material_classes": {
+    "ob_candle": "trim",
+    "ob_flame": "trim",
+    "ob_gold": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT candelabra_bold",
+   "params": "params/candelabra_bold.json",
+   "status": "ok",
+   "blueprint": "blueprints/candelabra_bold.md",
+   "sheet": "sheets/candelabra_bold.jpg",
+   "genfit": {
+    "solidity": 0.443,
+    "thin": 0.003,
+    "parts": 1,
+    "fine": 2.1,
+    "sep": 10.6,
+    "score": 70,
+    "band": "keyframe-safe"
+   }
+  },
+  "catalogue_booklet": {
+   "rick_class": "paper prop",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "catalogue_booklet",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "paper",
+   "material_classes": {
+    "ob_cover_cream": "paper",
+    "ob_red": "red paint",
+    "ob_stamp_blue": "trim",
+    "ob_ink": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT catalogue_booklet",
+   "params": "params/catalogue_booklet.json",
+   "status": "ok",
+   "blueprint": "blueprints/catalogue_booklet.md",
+   "sheet": "sheets/catalogue_booklet.jpg",
+   "genfit": {
+    "solidity": 0.992,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 4.61,
+    "sep": 17.2,
+    "score": 82,
+    "band": "keyframe-safe"
+   }
+  },
+  "catalogue_open": {
+   "rick_class": "paper prop",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "catalogue_open",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "paper",
+   "material_classes": {
+    "ob_cover_cream": "paper",
+    "ob_red": "red paint",
+    "ob_ink": "trim"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT catalogue_open",
+   "params": "params/catalogue_open.json",
+   "status": "ok",
+   "blueprint": "blueprints/catalogue_open.md",
+   "sheet": "sheets/catalogue_open.jpg",
+   "genfit": {
+    "solidity": 0.881,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 14.86,
+    "sep": 16.7,
+    "score": 78,
+    "band": "keyframe-safe"
+   }
+  },
+  "printed_sheet": {
+   "rick_class": "paper prop",
+   "source": "own-built",
+   "url": "ownbuilt/ownbuilt.py",
+   "license": "own (MVP), no credit needed",
+   "authors": [],
+   "name": "printed_sheet",
+   "dimensions_mm": null,
+   "polycount": null,
+   "default_material_class": "paper",
+   "material_classes": {
+    "ob_newsprint": "paper",
+    "ob_ink": "trim",
+    "ob_red": "red paint"
+   },
+   "fetch": "blender -b -P ownbuilt/ownbuilt.py -- BUILT printed_sheet",
+   "params": "params/printed_sheet.json",
+   "status": "ok",
+   "blueprint": "blueprints/printed_sheet.md",
+   "sheet": "sheets/printed_sheet.jpg",
+   "genfit": {
+    "solidity": 0.936,
+    "thin": 0.0,
+    "parts": 1,
+    "fine": 14.24,
+    "sep": 33.0,
+    "score": 85,
+    "band": "keyframe-safe"
+   }
   }
  }
 }

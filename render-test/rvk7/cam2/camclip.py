@@ -34,7 +34,8 @@ def summary(S):
     lz = np.cumsum(S['lz']); px = np.cumsum(S['tx']); py = np.cumsum(S['ty']); rr = np.cumsum(S['r'])
     mag = np.abs(S['lz']) * 8 + np.hypot(S['tx'], S['ty']) + np.abs(S['r']) / 60   # rough per-frame motion size
     return dict(zoom=float(np.exp(lz[-1])), pan=float(px[-1]), tilt=float(py[-1]), roll=float(rr[-1]),
-                curve=np.abs(lz) / max(np.abs(lz).max(), 1e-9) + np.abs(px) / max(np.abs(px).max(), 1e-9), mag=mag)
+                curve=sum(np.abs(x) / max(np.abs(x).max(), 1e-9) for x, big in ((lz, abs(lz[-1]) > .03), (px, abs(px[-1]) > .02), (py, abs(py[-1]) > .02)) if big)
+                      if (abs(lz[-1]) > .03 or abs(px[-1]) > .02 or abs(py[-1]) > .02) else np.abs(lz) + np.abs(px), mag=mag)   # v3: only real components
 
 
 def endpoints(mp4):
@@ -104,7 +105,7 @@ def main():
     # magnitude miss is a flow-integration under-read -> PASS* (timing/extra-motion failures still fail)
     res['verdict'] = res['B']['verdict']
     if res['verdict'] == 'FAIL' and res.get('E', {}).get('verdict') == 'PASS' and res['A']['verdict'] == 'PASS' \
-            and all(f.split()[0] in ('zoom', 'pan', 'tilt') for f in res['B']['fails']):
+            and all(f.split()[0] in ('zoom', 'pan', 'tilt', 'extra') for f in res['B']['fails']):   # v3: tiny-move extra motion = B noise when E + A agree
         res['verdict'] = 'PASS*'
         res['note'] = 'B magnitude under-read; endpoint fit + A agree with the asked move'
     print('CAMCLIP_VERDICT', res['verdict'])

@@ -105,7 +105,7 @@ def hair(im, hcol=None, skin=(251, 244, 241), seed=3):
     ys, xs = np.where(m); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
     yy, xx = np.mgrid[0:A.shape[0], 0:A.shape[1]]
     g = ((xx - x0) / max(1, x1 - x0) * 0.4 + (yy - y0) / max(1, y1 - y0) * 0.6)
-    R16 = os.environ.get('HAIR16R', '0') == '1'   # Rick-measured hair (AG T154, #35): flat colour, few thin darker strands, NO sheen
+    R16 = os.environ.get('HAIR16R', '1') == '1'   # Rick-measured hair (AG T154, #35): flat colour, few thin darker strands, NO sheen
     f = (1.06 - 0.12 * g) if R16 else (1.20 - 0.42 * g)
     out = rgb.copy(); out[m] = np.clip(rgb[m] * f[m][:, None], 0, 255); A[..., :3] = out
     im2 = Image.fromarray(A.astype(np.uint8), 'RGBA')

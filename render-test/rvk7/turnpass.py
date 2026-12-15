@@ -71,7 +71,10 @@ def run():
                     [o for o in O if o.name.startswith(ch + '_h_back') and o.type == 'MESH' and not o.name.endswith('_SHW')]
             walks = [o for o in O if o.name.startswith(ch + '_body_blegswk') and not o.name.endswith('_SHW')]
             want = {}
+            wspan = json.loads(r.get('walkspans', '[]'))   # walkrig: body 3/4 toward travel over the whole walk, whatever the head does
             for f in range(a, b + 1):
+                wv = next((v for f0, f1, v in wspan if f0 <= f <= f1), None)
+                if wv: want[f] = wv; continue
                 if hid(bt, f) and not any(not hid(O[ch + '_btop_' + v], f) for v in ('qL', 'qR', 'back') if ch + '_btop_' + v in O): continue
                 if any(not hid(w, f) for w in walks): continue
                 vis = next((o for o in faces if not hid(o, f)), None)

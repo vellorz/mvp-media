@@ -19,8 +19,9 @@ import bpy, sys, os, re, json, math
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get
-FPS = float(E('FPS', 30)); WOFF = float(E('WOFF', 0)); RATE = float(E('RATE', .9)); MINGAP = int(E('MINGAP', 20))
-ACTV = float(E('ACTV', .03)); LEANDEG = float(E('LEANDEG', 20)); RISE = int(E('RISE', 4)); HOLD = int(E('HOLD', 7)); BACK = int(E('BACK', 6)); MELT = int(E('MELT', 15))
+SNAP = E('SNAP', '1') != '0'   # Dec 15 BODY_SPEC (swarm, 16 Rick passages): pose every ~11 f (1.53/s), 2-6 f FRONT-LOADED transition, then an EXACT hold
+FPS = float(E('FPS', 30)); WOFF = float(E('WOFF', 0)); RATE = float(E('RATE', 1.5 if SNAP else .9)); MINGAP = int(E('MINGAP', 11 if SNAP else 20))
+ACTV = float(E('ACTV', .03)); LEANDEG = float(E('LEANDEG', 20)); RISE = int(E('RISE', 4)); HOLD = int(E('HOLD', 7)); BACK = int(E('BACK', 3 if SNAP else 6)); MELT = int(E('MELT', 44 if SNAP else 15)); HOLDMAX = int(E('HOLDMAX', 44))
 SHOTS = [s for s in E('SHOTS', '').split(',') if s]
 LEADS = dict(x.split(':') for x in E('LEADS', 'S04:customs,S06:bookseller,S07:fisherman,S08:bookseller,S09:printer,S11:postman,S12:dad').split(',') if x)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -105,7 +106,10 @@ def lean_accent(ch, f, deg, sidevec):
         kp = fr.keyframe_points.insert(g, v); kp.interpolation = 'BEZIER'
     fr.update(); return True
 
-def ease(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
+def ease(t):
+    t = max(0.0, min(1.0, t))
+    if SNAP: return 1 - (1 - t) ** 3   # Rick: ~60 % of the travel in frame 1, ~90 % by frame 2, settle, hold (no symmetric ease-in-out)
+    return t * t * (3 - 2 * t)
 
 def run():
     if E('GESTPHRASE', '1') == '0': print('GESTPHRASE off'); return
@@ -178,18 +182,28 @@ def run():
             mine = [s_ for s_ in strokes if s_[1] == sd]
             if not mine: continue
             h3, b3, b3b = tg[sd]
-            W = {}; T = {}
+            W = {}; T = {}; MELTED = {}
             for i, (f, _, kind, w) in enumerate(mine):
                 apex = f + 1; f0 = apex - RISE; nxt = mine[i + 1][0] + 1 - RISE if i + 1 < len(mine) else None
-                hold_end = min(apex + HOLD, b)
-                melt = nxt is not None and nxt - hold_end <= MELT
+                if SNAP:   # hold the pose until the next stroke (either arm: one arm gestures, the other rests), max HOLDMAX f
+                    oth = [x[0] + 1 - RISE for x in strokes if x[0] > f]
+                    hold_end = min(b, apex + HOLDMAX, (min(oth) - 1) if oth else b)
+                    melt = nxt is not None and nxt - 1 <= hold_end
+                    if melt: hold_end = nxt - 1
+                else:
+                    hold_end = min(apex + HOLD, b)
+                    melt = nxt is not None and nxt - hold_end <= MELT
                 end = (nxt - 1) if melt else min(b, hold_end + BACK)
+                fromk = mine[i - 1][2] if (SNAP and i > 0 and MELTED.get(i - 1)) else None
+                MELTED[i] = melt
                 for g in range(max(a, f0), end + 1):
                     if g in busy: continue
-                    if g < apex: wgt = ease((g - f0) / RISE)
+                    if g < apex: wgt = 1.0 if fromk else ease((g - f0) / RISE)
                     elif g <= hold_end or melt: wgt = 1.0
                     else: wgt = 1.0 - ease((g - hold_end) / BACK)
-                    if melt and g > hold_end:   # co-articulated: slide toward the next pose instead of the rest
+                    if fromk and g < apex:   # snap straight from the previous held pose to this one
+                        T[g] = (fromk, kind, ease((g - f0) / RISE))
+                    elif melt and g > hold_end and not SNAP:   # co-articulated: slide toward the next pose instead of the rest
                         k = ease((g - hold_end) / max(1, nxt - hold_end)); T[g] = (kind, mine[i + 1][2], k)
                     else: T[g] = (kind, kind, 0.0)
                     W[g] = max(W.get(g, 0.0), wgt)
@@ -197,7 +211,7 @@ def run():
                 s0 = orig[('ap' + sd, g)]; X = orig[('X', g)]
                 out = 1.0 if (s0 - orig[('C', g)]).dot(X) >= 0 else -1.0   # the arm's own side = shoulder vs body centre
                 if kind == 'chin': return orig[('hp', g)] - Vector((0, 0, .40 * HW)) + X * out * .12 * HW   # mitten under the chin, own side
-                ox, oz = POSES[kind]; pulse = 1.0 + .02 * math.sin(g * .9)
+                ox, oz = POSES[kind]; pulse = 1.0 if SNAP else 1.0 + .02 * math.sin(g * .9)   # Rick holds are exact
                 return s0 + X * out * ox * HW * pulse + Vector((0, 0, oz * HW))
             for g in sorted(W):
                 k0, k1, k = T[g]; P = pose_pt(k0, g).lerp(pose_pt(k1, g), k) if k0 != k1 else pose_pt(k0, g)
@@ -218,6 +232,7 @@ def run():
             sv = X * (1.0 if (s0 - orig[('C', f)]).dot(X) >= 0 else -1.0)
             if lean_accent(ch, f, LEANDEG, sv): print('GESTPHRASE', ch, 'lean accent %d deg on "%s" f%d' % (LEANDEG, w, f + 1))
         total += len(strokes)
+        gs = json.loads(sc.get('gest_strokes', '{}')); gs[ch] = [f + 1 - RISE for f, sd, k, w in strokes]; sc['gest_strokes'] = json.dumps(gs)   # posebeat: torso+head on the same frame
         print('GESTPHRASE %s %d-%d: %d strokes %s' % (ch, a, b, len(strokes), ' '.join('%s@%d:%s%s' % (w, f, k, sd) for f, sd, k, w in strokes)))
     print('GESTPHRASE strokes', total)
 

@@ -11,7 +11,8 @@ import bpy, sys, os, re, json, math, zlib
 OUT = sys.argv[sys.argv.index('--') + 1]; O = bpy.data.objects; sc = bpy.context.scene
 E = os.environ.get; HERE = os.path.dirname(os.path.abspath(__file__))
 LO, HI, PLO, PHI = (float(E(k, d)) for k, d in (('LO', 3), ('HI', 6), ('PLO', 7), ('PHI', 13)))
-BEAT = int(E('BEAT', 60)); EASE = int(E('EASE', 5)); ONLY = set(filter(None, E('SHOTS', '').split(',')))
+SNAP = E('SNAP', '1') != '0'   # Dec 15 BODY_SPEC: Rick pose changes 1.53/s, 2-6 f front-loaded snap, exact hold; listeners hold 20-44 f
+BEAT = int(E('BEAT', 30 if SNAP else 60)); EASE = int(E('EASE', 4 if SNAP else 5)); ONLY = set(filter(None, E('SHOTS', '').split(',')))
 LEGS = E('LEGS', '1') != '0'
 LEGDIRS = [d for d in (E('LEGDIR'), E('BODYDIR'), '/home/user/r31/render-test/rvk3/bodycards16b', '/tmp/legv') if d and os.path.isdir(d)]
 def hfc(o):
@@ -81,12 +82,16 @@ if E('POSEBEAT', '1') != '0':
             for q in acts:
                 if q[0] == ch and q[1] in ('point', 'push', 'pull') and '-' in q[2]:
                     a0, a1 = (int(v) for v in q[2].split('-')[:2]); pt |= set(range(a0, a1 + 1))
+            gst = json.loads(sc.get('gest_strokes', '{}')).get(ch)
+            beats_c = beats
+            if gst:   # the lead: torso roll changes on the SAME frame as each gesture stroke (Rick: head+torso+arm together 57-87 %)
+                bb = sorted({a} | {x for x in gst if a < x <= b}); beats_c = [(bb[i], (bb[i + 1] - 1) if i + 1 < len(bb) else b) for i in range(len(bb))]
             ln = O[ch + '_lean']
             ad = ln.animation_data or ln.animation_data_create()
             if not ad.action: ad.action = bpy.data.actions.new(ln.name + 'Action')
             fc = ad.action.fcurves.find('rotation_euler', index=1) or ad.action.fcurves.new('rotation_euler', index=1)
             h = zlib.crc32(ch.encode()); sgn = 1 if h & 1 else -1; prev = 0.0; desc = []; seg = []; legs = []
-            for i, (f0, f1) in enumerate(beats):
+            for i, (f0, f1) in enumerate(beats_c):
                 if any(f in walk for f in range(f0, f1 + 1)): seg.append((f0, f1, prev, 0.0)); prev = 0.0; continue
                 u = ((h >> (3 * i)) % 997) / 996.0
                 big = any(f in pt for f in range(f0, f1 + 1))
@@ -94,14 +99,14 @@ if E('POSEBEAT', '1') != '0':
                 th = math.radians(deg) * sgn; sgn = -sgn
                 seg.append((f0, f1, prev, th)); prev = th; desc.append('%d:%+.0f' % (f0, math.degrees(th)))
                 lv = (('W2', 'K2')[(h >> i) & 1]) if big else ('', 'W1', 'K1')[(h + i) % 3]   # Rick #34/#35: stance changes with the beat
-                if lv: legs.append((lv + '', (f0 + 2, f1 + 2 if i + 1 < len(beats) else f1)))
+                if lv: legs.append((lv + '', (f0 + 2, f1 + 2 if i + 1 < len(beats_c) else f1)))
             seg.append((b + 1, b + 1 + EASE, prev, 0.0))   # back to the pose the next shot expects
             def off(x):
                 for f0, f1, p0, p1 in seg:
                     if f0 <= x <= f1 or (f0 == b + 1 and x >= f0):
-                        t = min(1.0, max(0.0, (x - f0) / EASE)); t = t * t * (3 - 2 * t); return p0 + (p1 - p0) * t
+                        t = min(1.0, max(0.0, (x - f0) / EASE)); t = (1 - (1 - t) ** 3) if SNAP else t * t * (3 - 2 * t); return p0 + (p1 - p0) * t
                 return 0.0
-            marks = sorted({x for f0, f1, p0, p1 in seg for x in (f0, f0 + EASE, f1) if a <= x <= b + 1 + EASE})
+            marks = sorted({x for f0, f1, p0, p1 in seg for x in ((tuple(range(f0, f0 + EASE + 1)) + (f1,)) if SNAP else (f0, f0 + EASE, f1)) if a <= x <= b + 1 + EASE})
             base = {x: fc.evaluate(x) for x in marks}
             for k in fc.keyframe_points:   # existing keys (camkick/actpass/posepass leans) keep their shape on top of the beat roll
                 x = k.co[0]

@@ -19,6 +19,30 @@ ONLY = set(filter(None, E('SHOTS', '').split(','))); CHS = set(filter(None, E('C
 def kv(s): return {k: float(v) for k, v in (x.split(':') for x in s.split(','))}
 PER = kv(E('P', 'st:12,nm:10,br:8')); BOBA = kv(E('BOB', 'st:.12,nm:.18,br:.22')); LIFT = kv(E('LIFT', 'st:.45,nm:.7,br:1.0'))
 LEGL = float(E('LEGL', 1.15)); LEGR = float(E('LEGR', .04)); FOOTL = float(E('FOOTL', .25)); FARGREY = float(E('FARGREY', .12))
+# VARIATION (owner Dec 15: no fixed pattern, natural like Rick): every walk gets its own profile from (a) a per-character+span seed,
+# (b) build (body width vs head, kids), (c) MOOD env "S11_postman:hurry,S04_sailor:tired" (hurry/tired/sneaky/proud/happy/sad), and
+# (d) step-to-step jitter (landing distance, lift, bob). Ranges are INFERRED until the capture thread's measured Rick distributions land;
+# PROFILE env "ch:stride=1.1:bob=.8" overrides any field.
+MOODS = {'hurry': dict(stride=1.1, bob=1.2, lift=1.3, kick=1.1), 'tired': dict(stride=.85, bob=.6, lift=.5, kick=.7, slow=2),
+         'sneaky': dict(stride=.9, bob=.4, lift=1.25, kick=.8, crouch=.12), 'proud': dict(stride=1.05, bob=.8, lift=.9, kick=1.0),
+         'happy': dict(stride=1.0, bob=1.4, lift=1.15, kick=1.1), 'sad': dict(stride=.85, bob=.5, lift=.6, kick=.7, slow=2)}
+MOOD = dict(x.split(':', 1) for x in E('MOOD', '').split(',') if ':' in x)
+POVR = {}
+for x in filter(None, E('PROFILE', '').split(',')):
+    k, *kv_ = x.split(':'); POVR[k] = {a: float(b) for a, b in (y.split('=') for y in kv_)}
+def profile(ch, w0, HW, bl):
+    rnd = __import__('random').Random(zlib.crc32(('%s:%d' % (ch, w0)).encode()))
+    u = lambda: rnd.uniform(-1, 1)
+    pr = dict(stride=1 + .10 * u(), bob=1 + .25 * u(), lift=1 + .20 * u(), kick=1 + .12 * u(), lead=.45 + .05 * u(), slow=0, crouch=0.0,
+              jit_land=.05 + .03 * rnd.random(), jit_lift=.12 + .08 * rnd.random(), jit_bob=.12 + .08 * rnd.random(), rnd=rnd)
+    k = ch.split('_', 1)[1]
+    wide = (bl.dimensions.x / HW) if bl else 1.0
+    if wide > 1.25: pr['stride'] *= .9; pr['bob'] *= 1.2; pr['lift'] *= .8          # heavy build: shorter steps, more body bounce
+    if re.search(r'(boy|girl|kid|child)', k): pr['slow'] -= 2; pr['bob'] *= 1.2; pr['lift'] *= 1.15
+    m = MOODS.get(MOOD.get(ch, MOOD.get(k, '')), {})
+    for f_, v in m.items(): pr[f_] = pr[f_] + v if f_ in ('slow', 'crouch') else pr[f_] * v
+    pr.update(POVR.get(ch, POVR.get(k, {})))
+    return pr
 # Rick #07 f647-657 (WALK_SPEC sec.2): swing foot relative to the hip along the walk (L) and its height (L), u = 0..1 over the swing
 XT = [-.60, -.60, -.55, -.45, -.30, .00, .20, .40, .50, .45, .45]
 HT = [.15, .30, .47, .60, .60, .49, .35, .25, .17, .02, .00]
@@ -129,6 +153,7 @@ if E('WALKRIG', '1') != '0':
             if not bl or hz is None: print('WALKRIG', ch, 'no blegs/btop hem: skip'); continue
             coll = bl.users_collection[0]
             for (w0, w1) in spans:
+                PR = profile(ch, w0, d.dimensions.x * 754 / 1024 if d else .3, bl); RN = PR['rnd']
                 L = LEGL * HW; frames = list(range(w0, w1 + 1))
                 # 1) constant-speed travel along the original path (v8 postman surged 55-70 px/f then drifted back), 4 f ease at the ends
                 rc = [root.animation_data.action.fcurves.find('location', index=i) for i in range(3)]
@@ -153,13 +178,14 @@ if E('WALKRIG', '1') != '0':
                 if tdir.length < .05: print('WALKRIG', ch, 'span', w0, w1, 'no travel: skip'); continue
                 tdir.normalize()
                 v_ = D / max(1, n_)   # Rick steps ~1.15 HW whatever the speed: cadence follows speed (slow 16 f ... run 4 f)
-                P = int(max(4, min(PER[gait] + 4, 16, round(float(E('STRIDE', 1.15)) * HW / max(v_, 1e-6)))))
+                P = int(max(4, min(int(E('PMAX', 16)), round(float(E('STRIDE', 1.15)) * PR['stride'] * HW / max(v_, 1e-6)) + PR['slow'])))
                 # 2) bob: lowest 1 f after each contact, drop over 3 f, slow rise (sawtooth)
-                A = BOBA[gait] * HW
-                def bob(i):   # contact at ph 0 (still high), lowest at ph 2, slow rise to the peak 1 f before the next contact
-                    ph = i % P
-                    if ph <= 2: return A * .5 - A * (ph / 2.0)
-                    return min(A * .5, -A * .5 + A * ((ph - 2) / float(P - 3)))
+                A = BOBA[gait] * HW * PR['bob']
+                BJ = [1 + PR['jit_bob'] * RN.uniform(-1, 1) for _ in range(len(frames) // max(1, P) + 3)]   # each step bobs a little differently
+                def bob(i, _A=None):   # contact at ph 0 (still high), lowest at ph 2, slow rise to the peak 1 f before the next contact
+                    ph = i % P; Ak = A * BJ[i // P]
+                    if ph <= 2: return Ak * .5 - Ak * (ph / 2.0) - PR['crouch'] * HW
+                    return min(Ak * .5, -Ak * .5 + Ak * ((ph - 2) / float(P - 3))) - PR['crouch'] * HW
                 for i, f in enumerate(frames):
                     v = newp[i] + Vector((0, 0, bob(i)))
                     for k in range(3):
@@ -179,7 +205,8 @@ if E('WALKRIG', '1') != '0':
                     hips[f] = hc; g = hc.copy(); g.z = (mw @ Vector((0, 0, min(v[2] for v in bl.bound_box)))).z; grd[f] = g
                 floorz = sum(g.z for g in grd.values()) / len(grd)
                 hemh = sum((hips[f].z - floorz) for f in frames) / len(frames)
-                L = max(L, hemh * float(E('SLACK', 1.02)))   # our hem sits ~1.4 HW up (Rick legs 1.0-1.2 HW): legs never longer than reach, soft knee at contact
+                L = max(L, hemh * float(E('SLACK', 1.02)))
+                print('WALKRIG', ch, 'hem %.2f HW, leg %.2f HW, profile' % (hemh / HW, L / HW), {k_: round(v, 2) for k_, v in PR.items() if k_ != 'rnd'}, 'mood', MOOD.get(ch, MOOD.get(ch.split('_', 1)[1], '-')))   # our hem sits ~1.4 HW up (Rick legs 1.0-1.2 HW): legs never longer than reach, soft knee at contact
                 HIPX = .12 * HW
                 mats = {+1: inkmat('walkleg_ink', 0.0), -1: inkmat('walkleg_far', FARGREY)}
                 legs = {}
@@ -195,13 +222,13 @@ if E('WALKRIG', '1') != '0':
                     legs[lg] = (ob, fo)
                 def hipg(f, lg):
                     h = hips[f] + lat * (lg * HIPX); g = h.copy(); g.z = floorz; return h, g
-                lift = LIFT[gait] * min(1.0, max(.35, (v_ / HW) / .12)) * float(E('LIFTK', .6))   # Rick: brisk .12 HW/f kicks .6 L (#07), normal .10 HW/f ~.15-.35 L (#24, #12)
+                lift = LIFT[gait] * min(1.0, max(.35, (v_ / HW) / .12)) * float(E('LIFTK', .6)) * PR['lift']   # Rick: brisk .12 HW/f kicks .6 L (#07), normal .10 HW/f ~.15-.35 L (#24, #12)
                 for lg, ph0 in ((+1, 0), (-1, P)):
                     # contacts of this leg: w0 + ph0 + 2kP (and one before the span so the first frames have a planted foot)
                     cons = [w0 + ph0 + 2 * k * P for k in range(-1, (len(frames) // (2 * P)) + 3)]
-                    land = {}
+                    land = {}; LJ = {c: 1 + PR['jit_lift'] * RN.uniform(-1, 1) for c in cons}
                     for c in cons:
-                        cf = max(w0, min(w1, c)); h, g = hipg(cf, lg); land[c] = g + tdir * (.45 * L) + tdir * ((c - cf) * (D / max(1, n_)))
+                        cf = max(w0, min(w1, c)); h, g = hipg(cf, lg); land[c] = g + tdir * ((PR['lead'] + PR['jit_land'] * RN.uniform(-1, 1)) * L) + tdir * ((c - cf) * (D / max(1, n_)))
                     ob, fo = legs[lg]
                     for f in frames:
                         h, g = hipg(f, lg)
@@ -214,7 +241,7 @@ if E('WALKRIG', '1') != '0':
                             gl = g + tdir * (XT[0] * L); gn = g + tdir * (XT[-1] * L)
                             base = g + tdir * (tab(XT, u) * L)
                             corr = (lo - (gl)) * (1 - u) + (ln - gn) * u; corr.z = 0
-                            ank = base + corr; ank.z = floorz + LEGR * HW + tab(HT, u) * L * lift; sw = u
+                            ank = base + corr; ank.z = floorz + LEGR * HW + tab(HT, u) * L * lift * LJ[c]; sw = u
                         # IK knee in the plane of (hip->ankle, walk direction): bends FORWARD
                         v = ank - h; dd = v.length; l2 = L / 2
                         mid = h + v * .5
@@ -227,7 +254,7 @@ if E('WALKRIG', '1') != '0':
                         kc = knee * 2 - (h + ank) * .5                # quadratic NURBS passes THROUGH the knee at its middle
                         # foot bar: heel at the ankle, toe along the walk; toe hangs down in the swing, up just before landing
                         if sw is None: tilt = 0.0
-                        else: tilt = math.radians(70) * math.sin(math.pi * min(1, sw / .7)) - (math.radians(15) if sw > .85 else 0)   # kicked foot hangs toe-down
+                        else: tilt = math.radians(min(85, 70 * PR['kick'])) * math.sin(math.pi * min(1, sw / .7)) - (math.radians(15) if sw > .85 else 0)   # kicked foot hangs toe-down
                         toe = ank + tdir * (FOOTL * HW * math.cos(tilt)) - Vector((0, 0, FOOTL * HW * math.sin(tilt)))
                         key_pts(ob, fo, f, h, kc, ank, toe)
                     for o in (ob, fo):
@@ -240,6 +267,8 @@ if E('WALKRIG', '1') != '0':
                     if o: keyhide(o, frames, True)
                 # shadows: the tubes cast their own (visible_shadow default on)
                 nf = face_turn(ch, frames, side + '2') if E('FACE', '1') != '0' else 0
+                # body stays 3/4 toward the travel for the WHOLE walk (Rick: torso 3/4/profile while walking, head may look front); turnpass reads this
+                ws = json.loads(root.get('walkspans', '[]')); ws.append([min(frames), max(frames), 'q' + side]); root['walkspans'] = json.dumps(ws)
                 print('WALKRIG %s %s f%d-%d gait %s P %d speed %.3f HW/f step %.2f HW bob %.2f HW, face %s%s (%d drawings), near leg %+d'
                       % (S, ch, w0, w1, gait, P, D / max(1, n_) / HW, D / max(1, n_) * P / HW, BOBA[gait], side, '2', nf, near_sign))
 sc.frame_set(0); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('WALKRIG_OK', OUT)

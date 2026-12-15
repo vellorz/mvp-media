@@ -143,7 +143,7 @@ for _o in bpy.data.objects:
         if _sl.material: _users.setdefault(_sl.material.name, set()).add(_o.name[:1] if not _is_char(_o) else "#")
 _nsat = 0
 for _mn, _ls in _users.items():
-    if _ls != {"W"}: continue
+    if not _ls or not _ls <= set(E("HLSATSETS", "WD")): continue   # S234: other set letters opt-in (e.g. WD = harbour + street)
     _mt = bpy.data.materials[_mn]
     if not _mt.use_nodes: continue
     _bs = next((n for n in _mt.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
@@ -180,5 +180,21 @@ if E("HLQUAY", "flags") == "flags" and bpy.data.objects.get(E("HLQUAYOBJ", "W_qu
         _bm = _N.new("ShaderNodeBump"); _bm.inputs["Strength"].default_value = 0.25; _L.new(_br.outputs["Fac"], _bm.inputs["Height"]); _L.new(_bm.outputs["Normal"], _p.inputs["Normal"])
     for _sl in _q.material_slots: _sl.material = _m
     print("HARBOURLIFT quay flags", _q.name)
+# S234 HLRECOL="mat:r,g,b[:fac];..." recolour grey set materials (COLOR blend keeps the texture's values, sets hue/chroma).
+# Rick's Reykjavik-like streets have painted coloured houses, never a blank grey wall (pilot S11 D_h1_wall).
+for _spec in [x for x in E("HLRECOL", "D_h1_wall:.70,.20,.14:.75").split(";") if x]:
+    _parts = _spec.split(":"); _mt = bpy.data.materials.get(_parts[0])
+    if not _mt or not _mt.use_nodes: continue
+    _col = [float(x) for x in _parts[1].split(",")]; _fac = float(_parts[2]) if len(_parts) > 2 else 0.75
+    _bs = next((n for n in _mt.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if _bs is None: continue
+    _mx = _mt.node_tree.nodes.get("rkHL_recol")
+    if _mx is None:
+        _in = _bs.inputs["Base Color"]; _mx = _mt.node_tree.nodes.new("ShaderNodeMixRGB"); _mx.name = "rkHL_recol"; _mx.blend_type = "COLOR"
+        if _in.links: _mt.node_tree.links.new(_in.links[0].from_socket, _mx.inputs["Color1"])
+        else: _mx.inputs["Color1"].default_value = _in.default_value
+        _mt.node_tree.links.new(_mx.outputs["Color"], _in)
+    _mx.inputs["Fac"].default_value = _fac; _mx.inputs["Color2"].default_value = (*_col, 1)
+    print("HARBOURLIFT recol", _mt.name, _col, _fac)
 print("HARBOURLIFT_OK", len(want))
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))

@@ -12,7 +12,7 @@ Args: FGBAND=0.20,0.70 (x actor distance); FGCOV=0.05,0.15 (frame-area target); 
       FGOFF=S06 skip; FGDEBUG=1. Default SETS=W (harbour, the Codex priority); SETS=all for every set.
 Prints FGDRESS_PLACED / FGDRESS_SKIP <shot> <why> / FGDRESS_OK n. Idempotent (removes rkFG_* first).
 """
-import bpy, sys, os, math, json
+import bpy, sys, os, math, json, re
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
 
@@ -90,7 +90,11 @@ def build(kind, col, letter="?"):
     return root, parts, .42, .46 + (.27 if E("FGTOP", "paper" if letter == "G" else "none") == "paper" else 0)
 
 def shot_frames(f0, f1, n=6):
-    f0, f1 = f0 + 6, f1 - 6; return sorted({int(round(f0 + (f1 - f0) * i / (n - 1))) for i in range(n)})
+    """Codex T136: sample the whole keyed interval incl. both dissolve edges (old version trimmed 6 f and broke short shots)."""
+    # S237: the outer 6 f are the cross-dissolve (other shot dominant); judge from f0+3/f1-3 so the reader-winning
+    # placements stay legal, and clamp so short shots never sample outside themselves (Codex T136 table).
+    a, b = (f0 + 3, f1 - 3) if f1 - f0 > 12 else (f0, f1)
+    n = max(2, n); return sorted({int(round(a + (b - a) * i / (n - 1))) for i in range(n)})
 def chars(shot):
     return [o for o in bpy.data.objects if o.type == "EMPTY" and o.name.startswith(shot + "_") and not o.name.endswith("_SHW") and "_fl" not in o.name
             and (o.parent is None or not o.parent.name.startswith(shot + "_"))]
@@ -102,14 +106,33 @@ def sbox(cam, objs):
             v = w2c(sc, cam, o.matrix_world @ Vector(c))
             if v.z > 0: xs.append(v.x); ys.append(v.y)
     return (min(xs), min(ys), max(xs), max(ys)) if xs else None
+def _skip(o, dg):
+    """Codex T136: other shots' cards, shadow planes, our own dressing and render-hidden objects never stop a probe ray."""
+    if o is None: return True
+    n = o.name
+    if n.startswith(("CS_", "rkFG_", "rkSP_")) or n.endswith("_SHW") or "shadow" in n.lower() or re.match(r"^S\d\d_", n): return True
+    k = o.parent
+    while k is not None:
+        if re.match(r"^S\d\d_", k.name): return True
+        k = k.parent
+    try: return o.original.hide_render if hasattr(o, "original") else o.hide_render
+    except Exception: return False
+def cast(dg, org, d, tries=8):
+    for _ in range(tries):
+        hit, loc, n, idx, o, m = sc.ray_cast(dg, org, d)
+        if not hit: return False, None, None, None
+        oo = o.original if hasattr(o, "original") else o
+        if not _skip(oo, dg): return True, loc, n, oo
+        org = loc + d * 0.01
+    return False, None, None, None
 def set_letter(cam):
     dg = bpy.context.evaluated_depsgraph_get(); cnt = {}; M = cam.matrix_world
     tr, br, bl, tl = [M @ p for p in cam.data.view_frame(scene=sc)]
     for i in range(7):
         for j in range(7):
             p = bl + (br - bl) * (0.1 + 0.8 * i / 6) + (tl - bl) * (0.05 + 0.6 * j / 6)
-            hit, loc, n, idx, o, _ = sc.ray_cast(dg, M.translation, (p - M.translation).normalized())
-            if hit and o and not o.name.startswith("S") and o.name[:1].isupper(): cnt[o.name[0]] = cnt.get(o.name[0], 0) + 1
+            hit, loc, n, o = cast(dg, M.translation, (p - M.translation).normalized())
+            if hit and o and o.name[:1].isupper() and not o.name.startswith("CS_"): cnt[o.name[0]] = cnt.get(o.name[0], 0) + 1
     return max(cnt, key=cnt.get) if cnt else "?"
 def clipped_area(b):
     x0, y0, x1, y1 = max(b[0], 0), max(b[1], 0), min(b[2], 1), min(b[3], 1)
@@ -126,11 +149,13 @@ def check(parts, cam, frames, crs, obs, f_mid):
         if f == f_mid:
             cov = clipped_area(b)
             if not (b[0] < 0 or b[2] > 1 or b[1] < 0): return "not_edge_cropped"
+            ba = max(1e-6, (b[2] - b[0]) * (b[3] - b[1]))
+            if clipped_area(b) / ba < float(E("FGVIS", "0.6")): return "mostly_off_frame %.2f" % (clipped_area(b) / ba)   # readers want it readable (S226/S237)
         for c in crs:
             cb = sbox(cam, [k for k in c.children_recursive])
             if not cb: continue
             legs = cb[1] + PROT * (cb[3] - cb[1])   # protect face, torso, hands (hands hang at ~0.45 of height)
-            if not (b[2] < cb[0] - MARGIN or b[0] > cb[2] + MARGIN or b[3] < legs or b[1] > cb[3] + MARGIN): return "protect %s f%d" % (c.name, f)
+            if not (b[2] < cb[0] - MARGIN or b[0] > cb[2] + MARGIN or b[3] < legs - MARGIN or b[1] > cb[3] + MARGIN): return "protect %s f%d" % (c.name, f)
         for o in obs:
             ob = sbox(cam, [o])
             if ob and not (b[2] < ob[0] - MARGIN or b[0] > ob[2] + MARGIN or b[3] < ob[1] - MARGIN or b[1] > ob[3] + MARGIN): return "prop %s f%d" % (o.name, f)
@@ -145,7 +170,8 @@ def key_visible(objs, f0, f1):
         for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
 
 def main():
-    for o in [o for o in bpy.data.objects if o.name.startswith("rkFG_")]: bpy.data.objects.remove(o, do_unlink=True)
+    _w = [x for x in E("SHOTS", "").split(",") if x]
+    for o in [o for o in bpy.data.objects if o.name.startswith("rkFG_") and (not _w or any(o.name.startswith("rkFG_%s_" % x) for x in _w) or o.name.startswith("rkFG_root"))]: bpy.data.objects.remove(o, do_unlink=True)
     col = bpy.data.collections.get("rkFG") or bpy.data.collections.new("rkFG")
     if col.name not in sc.collection.children: sc.collection.children.link(col)
     shots = json.loads(sc.get("shots", "{}")); want = [s for s in E("SHOTS", "").split(",") if s]
@@ -155,7 +181,7 @@ def main():
         if (want and shot not in want) or shot in off: continue
         cam = bpy.data.objects.get("cam_" + shot)
         if not cam: continue
-        mid = (f0 + f1) // 2; sc.frame_set(mid); bpy.context.view_layer.update()
+        mid = (f0 + f1) // 2; sc.frame_set(mid); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()   # Codex T136: depsgraph at the query frame
         letter = set_letter(cam)
         if sets != "all" and letter not in sets: continue
         crs = chars(shot)
@@ -171,7 +197,7 @@ def main():
         for v in (0.06, 0.12, 0.02, 0.18, 0.25):
             for u in (0.04, 0.96, 0.10, 0.90, 0.16, 0.84):
                 p = bl + (br - bl) * u + (tl - bl) * v
-                hit, loc, n, idx, o, _ = sc.ray_cast(dg, org, (p - org).normalized())
+                hit, loc, n, o = cast(dg, org, (p - org).normalized())
                 if not hit or n.z < 0.7 or not o or not SUPRE.search(o.name): continue   # v2: only real set ground (not a ship deck by the water)
                 d = (loc - org).xy.length
                 if BAND[0] * ad <= d <= BAND[1] * ad and d >= FGMIN: cands.append((abs(d - 0.62 * ad), u, v, loc.copy(), d))
@@ -183,8 +209,9 @@ def main():
         root, parts, rad, hgt = build(kind, col, letter); frames = sorted(set(shot_frames(f0, f1)) | {mid}); placed = None; last = ""
         for _, u, v, loc, d in cands:
             # push the prop outward by ~half its radius so the frame edge crops it
-            side = (loc - org).cross(Vector((0, 0, 1))).normalized() * (1 if u < .5 else -1)
-            for push in (0.0, 0.5, 0.9):
+            cr = (cam.matrix_world.to_3x3() @ Vector((1, 0, 0))); cr.z = 0; cr.normalize()
+            side = cr * (-1 if u < .5 else 1)   # Codex T136: push OUTWARD (left corner -> camera-left)
+            for push in (0.0, 0.3):
                 for k in (1.0, 1.25, 0.8, 1.5):
                     root.location = loc + side * (push * rad * k); root.rotation_euler.z = math.atan2(org.x - loc.x, loc.y - org.y) + (0.6 if u < .5 else -0.6)
                     root.scale = (k, k, k); sc.frame_set(mid); bpy.context.view_layer.update()

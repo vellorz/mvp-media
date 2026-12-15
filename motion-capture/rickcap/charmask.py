@@ -111,7 +111,7 @@ def read_plates(path):
     if ext in ('.png', '.jpg', '.jpeg', '.tif', '.tiff'): return [cv2.imread(path)]
     return load_frames(path)
 
-def static_gate(F, A, plate_path, outdir, fps, overscan, thr, min_area, persist):
+def static_gate(F, A, plate_path, outdir, fps, overscan, thr, min_area, persist, shadows=None, shadow_strength=0.5):
     """locked-camera gate: per-pixel diff vs the Blender plate outside the (grown) character masks.
     plate = one still (static set) or a video / frame folder (animated set: water, flags, smoke...; frame i of the clip
     is compared to plate frame round(i * (Np-1)/(N-1))). One global alignment (ECC affine on frame 0, outside the
@@ -126,6 +126,15 @@ def static_gate(F, A, plate_path, outdir, fps, overscan, thr, min_area, persist)
             p = cv2.resize(p[y0:y0 + ch, x0:x0 + cw], (W, H), interpolation=cv2.INTER_AREA)
         return p
     P = [fit(p) for p in P]
+    SH = []
+    if shadows:   # per-frame Blender character-shadow passes: RGBA -> alpha darkens the plate by shadow_strength; grey/RGB -> multiply (white = no shadow)
+        for q in sorted(glob.glob(os.path.join(shadows, '*.png'))):
+            im = cv2.imread(q, cv2.IMREAD_UNCHANGED)
+            if im.ndim == 3 and im.shape[2] == 4: mul = 1 - shadow_strength * im[..., 3:4].astype(np.float32) / 255
+            else:
+                g = im if im.ndim == 2 else cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2GRAY)
+                mul = g.astype(np.float32)[..., None] / 255
+            SH.append(fit(np.repeat(mul, 3, 2) if mul.shape[2] == 1 else mul))
     keep0 = (cv2.dilate((A[0] > 20).astype(np.uint8), np.ones((15, 15), np.uint8)) == 0).astype(np.uint8)
     Wm = np.eye(2, 3, dtype=np.float32)
     try:
@@ -140,6 +149,7 @@ def static_gate(F, A, plate_path, outdir, fps, overscan, thr, min_area, persist)
     fail_frames = []
     for i, f in enumerate(F):
         p = P[round(i * (len(P) - 1) / max(1, len(F) - 1))] if len(P) > 1 else P[0]
+        if SH: p = np.clip(p.astype(np.float32) * SH[round(i * (len(SH) - 1) / max(1, len(F) - 1))], 0, 255).astype(np.uint8)
         p = cv2.warpAffine(p, Wm, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
         pb = cv2.GaussianBlur(p, (7, 7), 0).astype(np.int16)
         keep = cv2.dilate((A[i] > 20).astype(np.uint8), np.ones((15, 15), np.uint8)) == 0
@@ -201,7 +211,9 @@ def anomaly(F, A, plate, outdir, fps):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('clip'); ap.add_argument('out')
     for k in ('key0', 'key1', 'mask0', 'mask1', 'plate'): ap.add_argument('--' + k)
-    ap.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu'); ap.add_argument('--ckpt', default=os.environ.get('SAM2_CKPT', '/home/user/models/sam2.1_hiera_small.pt'))
+    ap.add_argument('--device', default='cpu', help='cuda on the PC'); ap.add_argument('--ckpt', default=os.environ.get('SAM2_CKPT', '/home/user/models/sam2.1_hiera_small.pt'))
+    ap.add_argument('--shadows', help='folder of per-frame Blender shadow passes (NNNN.png), multiplied onto the plate before the gate diff')
+    ap.add_argument('--shadow-strength', type=float, default=0.5, help='darkening for RGBA shadow alpha (grey/RGB passes multiply directly)')
     ap.add_argument('--locked', action='store_true', help='locked camera with an ANIMATED plate (video or frame folder): exact per-frame gate')
     ap.add_argument('--overscan', type=float, default=1.15, help='plate still bigger than the clip: centre-crop 1/overscan')
     ap.add_argument('--gate-thr', type=int, default=40); ap.add_argument('--gate-area', type=float, default=0.0003); ap.add_argument('--gate-persist', type=int, default=3)
@@ -245,7 +257,7 @@ def main():
     print('done', a.out)
     if a.plate:
         if a.locked or os.path.splitext(a.plate)[1].lower() in ('.png', '.jpg', '.jpeg', '.tif', '.tiff'):
-            if static_gate(F, A, a.plate, a.out, fps, a.overscan, a.gate_thr, a.gate_area, a.gate_persist) == 'FAIL':
+            if static_gate(F, A, a.plate, a.out, fps, a.overscan, a.gate_thr, a.gate_area, a.gate_persist, a.shadows, a.shadow_strength) == 'FAIL':
                 raise SystemExit(2)   # PC rerolls the clip
         else:
             anomaly(F, A, a.plate, a.out, fps)

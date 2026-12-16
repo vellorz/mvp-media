@@ -67,44 +67,55 @@ def fix_s09():
     ang = max(abs(k.co[1]) for fc in fcs for k in fc.keyframe_points)
     axis = max(fcs, key=lambda fc: max(abs(k.co[1]) for k in fc.keyframe_points))
     sgn = 1 if max(k.co[1] for k in axis.keyframe_points) >= ang - 1e-6 else -1
+    axis.update(); pin_sorted(h, 530, 588)
     for k in list(axis.keyframe_points)[::-1]:
         if 545 <= k.co[0] <= 570: axis.keyframe_points.remove(k)
-    for f, v in ((550, 0.), (552, .55), (553, .85), (554, 1.), (560, 1.), (561, .7), (562, .25), (563, 0.)):
+    # Rick lever (AG T199): pull in 2 f, hold 6-10 f, release in 2-4 f, on ones, no smear
+    # T206 (Rick #35 18.4-20.1 s vs our 18 s): ~5 f smooth pull, 6 f hold
+    for f, v in ((550, 0.), (551, .10), (552, .35), (553, .65), (554, .90), (555, 1.), (561, 1.), (562, .60), (563, .20), (564, 0.)):
         k = axis.keyframe_points.insert(f, sgn * ang * v); k.interpolation = 'LINEAR'
     axis.update()
     # hand rides the knob: grip offset measured where the hand first reaches it
     g0 = 540
     off = wp(h, g0) - wp(kn, g0)
-    path = [(f, wp(kn, f) + off) for f in range(g0, 563)]
-    clear_keys(h, g0, 562, ('location',))
+    path = [(f, wp(kn, f) + off) for f in range(g0, 565)]
+    clear_keys(h, g0, 564, ('location',))
     for f, p in path: key_world_loc(h, f, p)
     sort_keys(h)
-    register_snaps({'S09_printer_h3-1': [[550, 554], [560, 563]]})
-    LOG.append('S09 lever retimed 550-554 snap / hold / 560-563 snap, hand keyed on knob 540-562 (offset %.3f m)' % off.length)
+    register_snaps({'S09_printer_h3-1': [[550, 555], [561, 564]]})
+    LOG.append('S09 lever retimed 550-555 pull / hold 6 f / 561-564 release, hand keyed on knob 540-562 (offset %.3f m)' % off.length)
 
 # ---------------- S10 paper ----------------
 def fix_s10():
     j, h = O.get('G_journal'), O.get('S10_printer_h3-1')
     if not (j and h): LOG.append('S10 skip (objects missing)'); return
+    pin_sorted(j, 582, 696); pin_sorted(h, 582, 696)
     bed = wm(j, 618); held = wm(j, 651)
-    # (1) slide out of the press 613 -> 618 instead of popping in at 618
-    start = wp(j, 612)
+    # (1) Rick machine output (AG T199): the whole rigid sheet slides out of the slot lip over ~10 f (SLIDE_F), never a pop-in
+    SF = int(E('SLIDE_F', 10)); a0 = 618 - SF
+    start = wp(j, a0 - 1)
     s_from = bed.translation + (start - bed.translation).normalized() * .35
-    clear_keys(j, 613, 650)
-    for f in range(613, 619):
-        M = bed.copy(); M.translation = s_from.lerp(bed.translation, cubic_out((f - 613) / 5)); key_world_mat(j, f, M)
+    clear_keys(j, a0, 650)
+    for f in range(a0, 619):
+        M = bed.copy(); M.translation = s_from.lerp(bed.translation, cubic_out((f - a0) / SF)); key_world_mat(j, f, M)
     for f in range(619, 639): key_world_mat(j, f, bed)          # lies on the bed (insert)
     # (2) hand onto the sheet edge 630 -> 634 (snap), grip until 639
-    near = bed.translation + (wp(h, 630) - bed.translation).normalized() * .10
-    near.z = bed.translation.z + .01
+    # mitten over the sheet's NEAR EDGE (Rick hands_props_ink: never on the page face): the hand's side of the sheet, local x = +-half
+    hl = bed.inverted() @ wp(h, 630); hx = .15 * (1 if hl.x >= 0 else -1)
+    if j.type == 'MESH':
+        bb = [Vector(b) for b in j.bound_box]; hx = (max(b.x for b in bb) if hl.x >= 0 else min(b.x for b in bb))
+        hy = max(min(b.y for b in bb) * .6, min(max(b.y for b in bb) * .6, hl.y))
+    else: hy = 0.
+    near = bed @ Vector((hx, hy, 0.)); near.z = bed.translation.z + .01
     h0 = wp(h, 629)
     clear_keys(h, 630, 647, ('location',))
     for f in range(630, 640): key_world_loc(h, f, h0.lerp(near, cubic_out((f - 629) / 4)))
     hend = wp(h, 648)
     # (3) lift: hand snaps from the bed grip to its held position 639 -> 648; sheet follows it, rotating flat -> upright
     qa, qb = bed.to_quaternion(), held.to_quaternion()
+    LF = int(E('LIFT_F', 3))                       # Rick: hand snap 2 f + short pull; the lift reads as a snap, not a 9 f slide
     for f in range(639, 649):
-        t = cubic_out((f - 639) / 9)
+        t = cubic_out(min(1., (f - 639) / LF))
         hp = near.lerp(hend, t); key_world_loc(h, f, hp)
         rel_a = bed.translation - near; rel_b = held.translation - hend
         loc = hp + rel_a.lerp(rel_b, t)
@@ -112,10 +123,86 @@ def fix_s10():
         key_world_mat(j, f, M)
     for f in (649, 650): key_world_mat(j, f, held)
     sort_keys(h); sort_keys(j)
-    register_snaps({'S10_printer_h3-1': [[630, 634], [639, 648]]})
-    LOG.append('S10 sheet slides out 613-618, hand grips 630-639, lifts with sheet 639-648 (no unheld flip)')
+    cam = O.get('cam_S10')
+    if cam and E('GRIPS', '1') == '1':                 # held pose (upstream heldprop) put the mitten mid-sheet: move it to the edge
+        LOG.append('S10 sheet: ' + fix_grips('S10', j, 639 + LF, 696, cam, covers=[j], ch='S10_printer', hands=('_h3-1',)))
+    register_snaps({'S10_printer_h3-1': [[630, 634], [639, 639 + LF]]})
+    LOG.append('S10 sheet slides out %d-618,' % a0 + ' hand grips the near edge 630-639, lifts with the sheet in a %d f snap 639-%d, holds (no unheld flip)' % (LF, 639 + LF))
 
 # ---------------- books S17 / S26 ----------------
+def pin_sorted(o, f0, f1, paths=('location', 'rotation_euler', 'rotation_quaternion', 'scale')):
+    """v3 key arrays can be UNSORTED (FAST inserts upstream); Blender evaluates them as stored. Capture what renders now
+    (modifiers muted), sort, and pin per frame over f0..f1 so later keyframe_insert calls land where they should."""
+    ad = o.animation_data
+    if not ad or not ad.action: return
+    for fc in ad.action.fcurves:
+        if fc.data_path not in paths: continue
+        fr = [k.co[0] for k in fc.keyframe_points]
+        if fr == sorted(fr): continue
+        mm = [(m, m.mute) for m in fc.modifiers]
+        for m, _ in mm: m.mute = True
+        ev = {x: fc.evaluate(x) for x in range(f0 - 1, f1 + 2)}
+        for m, mu in mm: m.mute = mu
+        fc.update()
+        for x, v in ev.items():
+            k = fc.keyframe_points.insert(x, v, options={'REPLACE'}); k.interpolation = 'LINEAR'
+        fc.update()
+
+def fix_grips(S, hb, f0, f1, cam, covers=None, ch=None, hands=('_h31', '_h3-1')):
+    """Rick (gap thread hands_props_ink, 12 held-prop moments): mittens grip only the prop's OUTER side edges, overlapping it by at
+    most half a dot; the arm line never crosses the prop face (draw order body, arm, prop, hand). Ours had both mitten dots in the
+    middle of the pages. Per visible frame: each hand goes to the book's outer edge on its own side (screen), at GRIP_Y of the
+    book height below its centre, in front of the book by HAND_GAP; its elbow (b3) moves just outside the same edge, behind the
+    book. Eased EASE f from the original at visibility changes."""
+    ch = ch or hb.name[5:]; HG = float(E('HAND_GAP', .02)); GY = float(E('GRIP_Y', .10)); EZ = int(E('EASE', 3))
+    covers = covers or [c for c in hb.children if c.type == 'MESH' and c.name.startswith('cover')]
+    parts = {k: O.get(ch + k) for k in tuple(hands) + tuple('_b3' + x[3:] for x in hands)}
+    if not covers or not all(parts.get(x) for x in hands): return 'no covers/hands'
+    for o in parts.values():
+        if o: pin_sorted(o, f0, f1)
+    Ci = None; plan = {}
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        if not any(c.visible_get() for c in covers): continue
+        Mc = cam.matrix_world; Ci = Mc.inverted()
+        pts = [Ci @ (c.matrix_world @ Vector(b)) for c in covers for b in c.bound_box]
+        sx = [p.x / -p.z for p in pts]; sy = [p.y / -p.z for p in pts]; dfront = min(-p.z for p in pts)
+        xl, xr, yb, yt = min(sx), max(sx), min(sy), max(sy); ym = (yb + yt) / 2 - GY * (yt - yb); w = xr - xl
+        cur = {k: (Ci @ o.matrix_world.translation) for k, o in parts.items() if o}
+        if len(hands) == 2:
+            right, left = ('_h31', '_h3-1') if (cur['_h31'].x / -cur['_h31'].z) >= (cur['_h3-1'].x / -cur['_h3-1'].z) else ('_h3-1', '_h31')
+            sides = ((right, xr, 1), (left, xl, -1))
+        else:                                          # one-hand hold: the edge on the side of that arm's shoulder
+            hk = hands[0]; ap = O.get(ch + '_ap' + hk[3:]); sp = Ci @ (ap.matrix_world.translation if ap else parts[hk].matrix_world.translation)
+            sxp = sp.x / -sp.z; sides = ((hk, xr, 1),) if abs(sxp - xr) <= abs(sxp - xl) else ((hk, xl, -1),)
+            hy = cur[hk].y / -cur[hk].z; ym = max(yb + .15 * (yt - yb), min(yt - .15 * (yt - yb), hy))
+        tgt = {}
+        for hk, xe, sgn in sides:
+            d = dfront - HG
+            tgt[hk] = Mc @ Vector((xe * d, ym * d, -d))
+            bk = '_b3' + hk[3:]
+            if parts.get(bk):
+                cb = cur[bk]; db = -cb.z; bx = cb.x / db
+                if (bx - xe) * sgn < .06 * w:                    # elbow on or over the book face -> just outside the edge
+                    bx = xe + sgn * .06 * w
+                tgt[bk] = Mc @ Vector((bx * db, cb.y, -db))
+        plan[f] = tgt
+    if not plan: return 'not visible'
+    fr = sorted(plan)
+    for k, o in parts.items():
+        if not o: continue
+        orig = {}
+        for f in range(f0, f1 + 1): sc.frame_set(f); orig[f] = o.matrix_world.translation.copy()
+        for f in range(f0, f1 + 1):
+            if f in plan and k in plan[f]:
+                dist = min(abs(f - g) for g in range(f0, f1 + 1) if g not in plan) if len(plan) < f1 - f0 + 1 else 99
+                t = min(1., dist / max(EZ, 1)) if dist < 99 else 1.
+                p = orig[f].lerp(plan[f][k], cubic_out(t))
+            else: p = orig[f]
+            key_world_loc(o, f, p)
+        sort_keys(o)
+    return 'grips on the outer edges %d frames' % len(plan)
+
 def fix_books(S):
     """hands in front of the book, arm noodles behind it -> the arms read as going THROUGH the book face. Rick: the book is held
     in front of the body, mittens over its edges. Move each HELD_<S>_* book along the camera ray so its centre sits just behind
@@ -127,6 +214,7 @@ def fix_books(S):
     books = [o for o in O if o.name.startswith('HELD_' + S + '_')]
     if not books: LOG.append(S + ' books: none'); return
     for hb in books:
+        pin_sorted(hb, f0, f1)
         ch = hb.name[5:]
         hands = [O[ch + s] for s in ('_h31', '_h3-1') if ch + s in O]
         curves = [O[ch + s] for s in ('_n31', '_n3-1', '_noodle1', '_noodle-1') if ch + s in O and O[ch + s].type == 'CURVE']
@@ -146,12 +234,16 @@ def fix_books(S):
             Mn = M.copy(); Mn.translation = nb
             Mn = Matrix.Translation(nb) @ M.to_quaternion().to_matrix().to_4x4() @ Matrix.Diagonal((M.to_scale() * (want / db)).to_4d())
             plan.append((f, Mn, True)); moved += 1
-        if not moved: LOG.append('%s %s: already clear' % (S, hb.name)); continue
+        if not moved:
+            LOG.append('%s %s: already clear' % (S, hb.name))
+            if E('GRIPS', '1') == '1': LOG.append('%s %s: %s' % (S, hb.name, fix_grips(S, hb, f0, f1, cam)))
+            continue
         clear_keys(hb, f0, f1)
         for f, Mk, _ in plan:      # original matrices were captured BEFORE the keys were cleared
             key_world_mat(hb, f, Mk); hb.keyframe_insert('scale', frame=f)
         sort_keys(hb)
         LOG.append('%s %s: moved in front of the arms on %d/%d frames' % (S, hb.name, moved, f1 - f0 + 1))
+        if E('GRIPS', '1') == '1': LOG.append('%s %s: %s' % (S, hb.name, fix_grips(S, hb, f0, f1, cam)))
 
 PATHS_HS = ('location', 'rotation_euler', 'rotation_quaternion', 'delta_location', 'delta_rotation_euler')
 def fix_holdsnap(S):
@@ -166,11 +258,12 @@ def fix_holdsnap(S):
     if S not in SH: LOG.append(S + ' holdsnap skip'); return
     s0, s1 = SH[S]
     w0, w1 = [int(x) for x in E('HS_WIN_' + S, '%d,%d' % (SH[S][0] + 2, SH[S][1] - 2)).split(',')]
+    IDLE0 = E('IDLE0', '1') == '1'
     MT, DF, DM, JM = float(E('MOVE_T', .006)), int(E('DRIFT_F', 6)), float(E('DRIFT_M', .06)), float(E('JUMP_M', .15))
     chars = sorted({o.name[:len(S) + 1] + o.name[len(S) + 1:].split('_')[0] for o in O
                     if o.name.startswith(S + '_') and o.name.endswith('_h31') and not o.name.endswith('_SHW')})
     chars = [c for c in chars if (c + '_h31') in O]
-    spans = {}
+    spans = {}; info = {}
     for ch in chars:
         meas = [O[ch + p] for p in ('_h31', '_h3-1', '_b31', '_b3-1', '_hp', '_whole') if ch + p in O]
         P = {}
@@ -191,36 +284,66 @@ def fix_holdsnap(S):
                 if m[x] > 2.5 * med and m[x] > 3 * MT and x - 1 >= cur: moves.append((cur, x - 1)); cur = x
                 elif m[x - 1] > 2.5 * med and m[x - 1] > 3 * MT and x - 1 >= cur: moves.append((cur, x - 1)); cur = x
             moves.append((cur, b))
-        plan = []                                      # (frame, t-weights dict) per modified frame
+        plan = {}; ends = []                           # plan: frame -> (pose a, pose b, t); ends: (onset, end of move)
         for a, b in moves:
             L = b - a + 1
             trav = max((P[b][i] - P[a - 1][i]).length for i in range(len(meas)))
             if L >= DF and trav > DM:
                 sn = 3 if trav < .30 else 4
-                for x in range(a, b + 1):
-                    plan.append((x, a - 1, b, cubic_out((x - a + 1) / sn)))
-                spans.setdefault(ch, []).append([a, min(b, a + sn - 1)])
+                for x in range(a, b + 1): plan[x] = (a - 1, b, cubic_out((x - a + 1) / sn))
+                spans.setdefault(ch, []).append([a, min(b, a + sn - 1)]); ends.append((a, a + sn - 1, trav))
             elif L == 1 and trav > JM and m.get(a + 1, 0) <= MT:
-                plan.append((a, a - 1, a, .70)); spans.setdefault(ch, []).append([a, a + 1])
-        if not plan: LOG.append('%s %s: already hold/snap' % (S, ch)); continue
+                plan[a] = (a - 1, a, .70); spans.setdefault(ch, []).append([a, a + 1]); ends.append((a, a + 1, trav))
+            elif trav > .03: ends.append((a, b, trav))
+        ev_ = []                                       # moves 0-2 f apart are one action for staggering
+        for e in sorted(ends):
+            if ev_ and e[0] <= ev_[-1][1] + 2: ev_[-1] = (ev_[-1][0], max(ev_[-1][1], e[1]), ev_[-1][2] + e[2])
+            else: ev_.append(e)
+        info[ch] = (plan, ev_)
+    # Rick ensemble (AG T206 #06, Codex T201 #34/#35): one character acts, the others react 2-3 f LATER, never on the same frame.
+    # A move whose onset lands within STAG-1 f after another character's onset is delayed to onset+STAG; the delay is absorbed by
+    # the hold that follows it (needs a hold >= delay + 2 f, else the move is left alone).
+    STAG = int(E('STAGGER', 3)); warp = {ch: {} for ch in chars}; acc = []
+    for on, ch, end in sorted((e[0], ch, e[1]) for ch in chars for e in info[ch][1]):
+        prev = [o for o, c in acc if c != ch and 0 <= on - o < STAG]
+        if prev and STAG > 0:
+            D = max(prev) + STAG - on
+            nxt = min([e[0] for e in info[ch][1] if e[0] > end] + [w1 + 1])
+            if nxt - end - 1 >= D + 2:
+                for x in range(on, nxt):
+                    if x - on < D: warp[ch][x] = on - 1                 # still holding the previous pose
+                    elif x <= end + D: warp[ch][x] = x - D              # the move, D frames late
+                    else: warp[ch][x] = x if x >= end + 2 * D + 1 else end  # back in sync inside the hold
+                spans.setdefault(ch, []).append([on + D, end + D]); on = on + D
+                LOG.append('%s %s: onset %d delayed %d f (react after another character)' % (S, ch, on - D, D))
+        acc.append((on, ch))
+    for ch in chars:
+        plan = info[ch][0]; wp_ = warp[ch]
+        frames = set(plan) | set(wp_)
+        if not frames: LOG.append('%s %s: already hold/snap' % (S, ch)); continue
         objs = [o for o in O if o.name.startswith(ch + '_') and o.animation_data and o.animation_data.action and '_hand' not in o.name]
         if ch in O and O[ch].animation_data and O[ch].animation_data.action: objs.append(O[ch])
-        nfc = 0
+        nfc = 0; done = set()
         for o in objs:
             for fc in o.animation_data.action.fcurves:
-                if fc.data_path not in PATHS_HS: continue
+                if fc.data_path not in PATHS_HS or fc.as_pointer() in done: continue
+                done.add(fc.as_pointer())                    # shadow twins share the action: process each curve once
                 # the v3 key arrays are UNSORTED (earlier passes used FAST inserts): Blender evaluates them as they are, so first
-                # capture what renders now for every frame of the shot, then sort and pin it per frame, changing only the plan frames
-                mm = [(md, md.mute) for md in fc.modifiers]          # head NOISE/FNGENERATOR stay on top: pin the keyed base only
+                # capture what renders now for every frame of the shot, then sort and pin it per frame, changing only planned frames
+                mm = [(md, md.mute) for md in fc.modifiers]      # head NOISE/FNGENERATOR stay on top: pin the keyed base only
                 for md, _ in mm: md.mute = True
                 ev = {x: fc.evaluate(x) for x in range(s0 - 1, s1 + 2)}
                 for md, mu in mm: md.mute = mu
-                new = {x: ev[pa] + (ev[pb] - ev[pa]) * t for x, pa, pb, t in plan}
+                if IDLE0:                                        # Rick background figures: zero idle bounce (T206: 0 px / 12 f)
+                    for md in fc.modifiers:
+                        if md.type == 'NOISE': md.mute = True
+                V = lambda y: (ev[plan[y][0]] + (ev[plan[y][1]] - ev[plan[y][0]]) * plan[y][2]) if y in plan else ev[y]
+                new = {x: V(wp_.get(x, x)) for x in frames}
                 fc.update()
                 for x in range(s0 - 1, s1 + 2):
                     k = fc.keyframe_points.insert(x, new.get(x, ev[x]), options={'REPLACE'}); k.interpolation = 'LINEAR'
                 fc.update(); nfc += 1
-        LOG.append('%s %s: %d drift/jump moves -> snap+hold %s (%d curves)' % (S, ch, len(spans.get(ch, [])), spans.get(ch, []), nfc))
+        LOG.append('%s %s: snaps %s (%d curves)' % (S, ch, spans.get(ch, []), nfc))
     if spans: register_snaps(spans)
 
 

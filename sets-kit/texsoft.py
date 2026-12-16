@@ -6,6 +6,7 @@ A) scanned albedo images (PolyHaven/ambientCG names: _diff _col albedo basecolor
    downscaled by TSDIFF (bilinear upsample at render = blur ~TSDIFF texels); their normal maps by TSDIFF*2.
    Never touches lettering/poster/painted own images (no scan suffix), nor any material used by a character (S##_, CHR, SHC).
 B) Normal Map / Bump strength x TSNOR on set materials (fine shading grain).
+D) TSPROC=1: procedural Noise textures on set materials Detail <= TSDETAIL 1.5, Roughness <= TSROUGH .4 (street walls).
 C) snow materials (name has 'snow'): normal/bump x TSSNOW, roughness >= .85 (no sparkle); sea/water: normal x TSSEA, roughness >= .35.
 Idempotent (images tagged ts_done, materials ts_k). Restores the current frame before save. Prints TEXSOFT_OK."""
 import bpy, sys, re
@@ -26,7 +27,8 @@ for o in bpy.data.objects:
     if o.type != "MESH": continue
     for sl in o.material_slots:
         if sl.material and sl.material.name not in charm and sl.material.use_nodes: setm.add(sl.material.name)
-nimg = nnor = nsnow = nsea = 0; done = set()
+PROC = E("TSPROC", "1") == "1"
+nimg = nnor = nsnow = nsea = nproc = 0; done = set()
 def shrink(img, f):
     global nimg
     if img is None or img.get("ts_done") or img.name in done or f <= 1: return
@@ -52,6 +54,11 @@ for mn in sorted(setm):
             n.inputs["Strength"].default_value *= kn; nnor += 1
         elif n.type == "BUMP" and not n.inputs["Strength"].is_linked:
             n.inputs["Strength"].default_value *= kn; nnor += 1
+        elif n.type == "TEX_NOISE" and PROC:   # procedural walls/podiums: drop the fine octaves (1-3 px grain), keep the pattern size
+            d_, r_ = n.inputs["Detail"], n.inputs["Roughness"]
+            if not d_.is_linked: d_.default_value = min(d_.default_value, float(E("TSDETAIL", "1.5")))
+            if not r_.is_linked: r_.default_value = min(r_.default_value, float(E("TSROUGH", ".4")))
+            nproc += 1
         elif n.type == "BSDF_PRINCIPLED" and (snow or sea) and not n.inputs["Roughness"].is_linked:
             r = n.inputs["Roughness"]; r.default_value = max(r.default_value, .85 if snow else .35)
     if snow: nsnow += 1
@@ -59,4 +66,4 @@ for mn in sorted(setm):
     mt["ts_k"] = kn
 sc.frame_set(F_ORIG)
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))
-print("TEXSOFT_OK images", nimg, "normal/bump", nnor, "snow mats", nsnow, "sea mats", nsea, "set mats", len(setm), "char mats", len(charm))
+print("TEXSOFT_OK images", nimg, "normal/bump", nnor, "snow mats", nsnow, "sea mats", nsea, "noise nodes", nproc, "set mats", len(setm), "char mats", len(charm))

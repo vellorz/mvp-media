@@ -1,0 +1,1 @@
+s21grip.py on rvk7r_interior_f3 (headseat a1cf4af0); S21 gate PASS, headseat 0 fail-frames

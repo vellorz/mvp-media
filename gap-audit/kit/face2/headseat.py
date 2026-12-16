@@ -25,7 +25,8 @@ FIX (arg), before the check:
   3) arm roots off the body -> moved onto the torso just under the head, inside the opaque row.
   4) every frame FACE would flag: the arm's hook empties b3, b3b, h3 get a location key pushed out sideways until the drawn
      curve clears (up to 4 tries per frame).
-  5) stale v10 head-fit keys (<inst>_hp delta_location inside the shot) dropped and headpass fit re-run on the current motion
+  5) (runs FIRST) characters whose head bob is over HP_FITMAX: stale v10 head-fit keys (<inst>_hp delta_location in the shot)
+     dropped and headpass fit re-run on the current motion
      (BOB; HS_REFIT=0 off)."""
 import bpy, sys, os, re, json, runpy
 import numpy as np
@@ -222,10 +223,16 @@ if FIX:
     # delta_location keys and re-fit against the motion as it is now (headpass fit = the clipgate BOB metric itself).
     if G('HS_REFIT', 1):
         nd = 0
+        os.environ['SHOTS'] = ','.join(S for S in want if S in sh)
+        hpmod = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'headpass.py'), run_name='headpass_lib')
         for S in want:
             if S not in sh: continue
             a, b = sh[S]
-            for n in insts(S):
+            ch_ = hpmod['_chars'](S)
+            Rb = hpmod['_measure'](S, a + 3, b - 3, ch_, O.get('cam_' + S)) if ch_ else {}
+            over = {c for c, v in Rb.items() if v[2] > G('HP_FITMAX', .08)}   # only heads over the cap: a good v10 fit stays
+            if over: print('HEADSEAT refit (BOB over cap)', S, {c: round(Rb[c][2], 3) for c in over})
+            for n in [x for x in insts(S) if x in over]:
                 for tw in ('_hp', '_hp_SHW'):
                     o = O.get(n + tw); ad = o.animation_data if o else None
                     if not (ad and ad.action): continue
@@ -233,8 +240,6 @@ if FIX:
                         ks = [k for k in fc.keyframe_points if a <= k.co.x <= b]
                         for k in reversed(ks): fc.keyframe_points.remove(k, fast=True)
                         nd += len(ks); fc.update()
-        os.environ['SHOTS'] = ','.join(S for S in want if S in sh)
-        hpmod = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'headpass.py'), run_name='headpass_lib')
         print('HEADSEAT stale head-fit keys removed', nd); hpmod['fit']()
     nasp = 0
     for S in want:

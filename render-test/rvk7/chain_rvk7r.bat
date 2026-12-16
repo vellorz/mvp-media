@@ -98,6 +98,8 @@ for %%f in (%D% %I% %X%) do "%B%" -b %%f -P %S%\cam2\divehold.py -- %%f >> %LOG%
 "%B%" -b %I% -P %S%\cam2\pairfix.py -- %I% S15 >> %LOG% 2>&1
 "%B%" -b %X% -P %S%\cam2\pairfix.py -- %X% S26 >> %LOG% 2>&1
 "%B%" -b %I% -P %S%\cam2\keepwin.py -- %I% "S03:140-156:bookseller+shopkeeper" >> %LOG% 2>&1
+rem csoff again after restcards/heldprop (capture final gate SHADOWCARD; idempotent)
+for %%f in (%D% %I% %X%) do "%B%" -b %%f -P %S%\csoff.py -- %%f >> %LOG% 2>&1
 echo ok> %W%\rest_prep.ok
 :gate
 set INKSHDIR=%W%\c16n\gap-audit\kit\face2\ink

@@ -19,10 +19,10 @@ FAULT 2 "kid outlines too thick" (owner 37/53 s): all ink widths are fixed pixel
 import bpy, os, re, sys
 S = bpy.context.scene
 nt = S.node_tree
-K = float(os.environ.get('V4K', '.37'))      # kid ink vs ORIGINAL widths (gap thread: Rick .6*sqrt(head px), kids x.37)
-A = float(os.environ.get('V4A', '.45'))      # adult ink vs original (x.45)
+K = float(os.environ.get('V4K', '.24'))      # kid ink vs ORIGINAL widths (gap thread: Rick .6*sqrt(head px), kids x.37)
+A = float(os.environ.get('V4A', '.30'))      # adult ink vs original (x.45)
 LEGS = os.environ.get('V4LEGS', '1') == '1'   # legs (id 9) get the same fill + exact cut (46 s bottom-outline notches)
-ARMW = float(os.environ.get('V4ARMW', '.5')) # arm line bevel factor (Rick arm = 1.0-1.3x torso ink)
+ARMW = float(os.environ.get('V4ARMW', '.85')) # arm line bevel factor (Rick arm = 1.0-1.3x torso ink)
 FILL = int(os.environ.get('V4FILL', '10'))
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 SAVE = os.environ.get('V4SAVE') == '1' or 'SAVE' in argv
@@ -51,6 +51,32 @@ print('V4INK ids: arms->14', na, '| kids', kids, 'objs', nk)
 if S.get('v4ink'):
     print('V4INK nodes already patched')
     N = nt.nodes; L = nt.links
+    act = nt.animation_data.action if nt.animation_data else None
+    def resc(names, f, dil):
+        if abs(f - 1) < 1e-6: return
+        for n in names:
+            if n not in N: continue
+            nd = N[n]
+            if dil:
+                o = nd.get('v4_orig', nd.distance / (S.get('v4A_used', .45) if not n.startswith('v4_') else S.get('v4K_used', .37)))
+                nd['v4_orig'] = o
+                nd.distance = int(round(o * (A if not n.startswith('v4_') else K))) or (1 if o > 0 else -1)
+            else:
+                nd.inputs[1].default_value *= f; nd.inputs[2].default_value *= f
+            if act:
+                for fc in act.fcurves:
+                    if fc.data_path.startswith('nodes["%s"].' % n):
+                        for k in fc.keyframe_points:
+                            for at in ('co', 'handle_left', 'handle_right'):
+                                v = getattr(k, at); v[1] = round(v[1] * f) if dil else v[1] * f
+    fa = A / S.get('v4A_used', .45); fk = K / S.get('v4K_used', .37)
+    if abs(fa - 1) > 1e-6 or abs(fk - 1) > 1e-6:
+        resc(['ink_tr', 'ink_tr10', 'inksh_tr'], fa, False)
+        resc(['Dilate/Erode.003', 'Dilate/Erode.004', 'Dilate/Erode.005', 'Dilate/Erode.002'], fa, True)
+        resc(['v4_ink_trK', 'v4_ink_tr10K', 'v4_inksh_trK'], fk, False)
+        resc(['v4_d3K', 'v4_d4K', 'v4_d5K'], fk, True)
+        print('V4INK rescaled widths A x%.3f K x%.3f' % (fa, fk))
+    S['v4A_used'] = A; S['v4K_used'] = K
     if LEGS and not S.get('v4legs') and 'v4_armfill' in N and 'v4_cut' in N:   # upgrade 15658738 trees: leg fill + exact leg cut
         lm = N.new('CompositorNodeMath'); lm.name = lm.label = 'v4_limbs'; lm.operation = 'MAXIMUM'
         L.new(N['v4_arm'].outputs[0], lm.inputs[0]); L.new(N['ID Mask.008'].outputs[0], lm.inputs[1])
@@ -163,7 +189,7 @@ else:
     for n in ('Dilate/Erode.003', 'Dilate/Erode.004', 'Dilate/Erode.005', 'Dilate/Erode.002'):
         d = need(n); d.distance = int(round(d.distance * A)) or (1 if d.distance > 0 else -1)
     scalefc('Dilate/Erode.005', 'distance', True)
-    S['v4ink'] = 1
+    S['v4ink'] = 1; S['v4A_used'] = A; S['v4K_used'] = K
     if LEGS: S['v4legs'] = 1
     print('V4INK nodes patched K', K, 'A', A, 'ARMW', ARMW, 'FILL', FILL)
 if SAVE:

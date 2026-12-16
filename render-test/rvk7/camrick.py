@@ -124,8 +124,11 @@ def fcv(ob, f):
         for fc in ad.action.fcurves:
             if fc.data_path == 'location': v[fc.array_index] = fc.evaluate(f)
     return v
-def falling(a, b):
-    """props whose keyed z drops >= 0.25 m inside the shot (poured/dropped/falling things): (name, f_start, f_end)."""
+def falling(a, b, S=None):
+    """props whose keyed z drops >= 0.25 m inside the shot (poured/dropped/falling things): (name, f_start, f_end).
+    v16.2 (Dec 16): skips scene-build join objects J<n>* (nojoins hides them), render-hidden objects and props not in this
+    shot's view when they start to fall (rest shots followed J3a_4 / S14_fl36)."""
+    import re as _re
     out = []; castp = tuple(o.name[:-3] + '_' for o in O if o.name.endswith('_hp'))
     for ob in O:
         if ob.name.startswith(castp) or ob.name.endswith('_hp') or ob.name + '_hp' in O: continue   # character parts are not props
@@ -135,7 +138,12 @@ def falling(a, b):
         if not fz: continue
         z = [fz[0].evaluate(f) for f in range(a, b + 1)]
         i0 = max(range(len(z)), key=lambda i: z[i]); i1 = min(range(i0, len(z)), key=lambda i: z[i])
-        if z[i0] - z[i1] >= 0.25 and i1 - i0 >= 6: out.append((ob.name, a + i0, a + i1, z[i0] - z[i1]))
+        if z[i0] - z[i1] >= 0.25 and i1 - i0 >= 6:
+            if _re.match(r'^J\d+', ob.name) or (ob.parent and _re.match(r'^J\d+', ob.parent.name)) or ob.hide_render: continue
+            if S and O.get('cam_' + S):
+                sc.frame_set(a + i0); v = w2c(sc, O['cam_' + S], ob.matrix_world.translation)
+                if not (v.z > 0 and -0.05 <= v.x <= 1.05 and -0.05 <= v.y <= 1.05): continue
+            out.append((ob.name, a + i0, a + i1, z[i0] - z[i1]))
     return sorted(out, key=lambda x: -x[3])
 ROLE = {}; PANLED = set()
 if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('PLAN', '1') != '0':
@@ -151,7 +159,7 @@ if os.environ.get('CAMRICK', '1') != '0' and os.environ.get('PLAN', '1') != '0':
         lat = sum(((C0[i + 1] - C0[i]) - ax * (C0[i + 1] - C0[i]).dot(ax)).length + ((T0[i + 1] - T0[i]) - ax * (T0[i + 1] - T0[i]).dot(ax)).length for i in range(len(C0) - 1))
         alg = sum(abs((C0[i + 1] - C0[i]).dot(ax)) for i in range(len(C0) - 1))
         dolly_in = (T0[-1] - C0[-1]).length < 0.92 * (T0[0] - C0[0]).length
-        cand.append(dict(S=S, ratio=lat / max(alg, 1e-3), lat=lat, dolly_in=dolly_in, fall=falling(a, b2)))
+        cand.append(dict(S=S, ratio=lat / max(alg, 1e-3), lat=lat, dolly_in=dolly_in, fall=falling(a, b2, S)))
     N = len(cand); PANR = float(os.environ.get('PANR', '1.0'))   # v9: lat already sums camera + aim travel; bench: S04 (ratio 1.23) measured 39-64 % pan
     pans = [c for c in cand if c['ratio'] > PANR and c['lat'] > 0.15]; PANLED.update(c['S'] for c in pans)
     nkick = sum(1 for c in cand if c['S'] in kick)       # v9: camkick whips are pans too and spend the same budget
@@ -333,8 +341,10 @@ if os.environ.get('CAMRICK', '1') != '0':
                 # frame width (Rick reaction close-up .45-.60 W, Codex T113 s5), running DIVEL f into the cut.
                 NC, NT = build(lat, 0, False, chain)
                 L = int(os.environ.get('DIVEL', '28'))
-                if n < L + 12: return None
-                s0 = max(int(0.4 * n), n - L - 6)
+                HOLDD = int(os.environ.get('DIVEHOLD', '16'))   # v16.3: Rick ends 0/21 dives within 3 f of a cut (Codex T145; closest 14 f): settle HOLDD f before the cut
+                if n < L + 12 + HOLDD: L = max(18, n - 12 - HOLDD)
+                if n < L + 12 + HOLDD: return None
+                s0 = max(int(0.4 * n), n - L - 6 - HOLDD)
                 vis = [k for k in range(len(heads)) if was[s0][k]]
                 if not vis: return None
                 sc.frame_set(a + s0); cam.location = NC[s0]; tgt.location = NT[s0]; bpy.context.view_layer.update()

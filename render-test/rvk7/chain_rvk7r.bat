@@ -14,10 +14,10 @@ set LOG=%W%\chain_7r.log
 set FAST=1
 set PCT=100
 set SPP=16
-set DAYSH=S02 S17
+set DAYSH=S02 S11 S17
 set INTSH=S03 S15 S16 S19 S21 S23 S24
 set NXSH=S20 S25 S26 S27
-set FACESHA=de8b3458
+set FACESHA=6bafb156
 cd /d %W%
 echo %date% %time% CHAIN_START %JOB% >> %LOG%
 :wait
@@ -49,7 +49,7 @@ rem ---- 4th blend: night exteriors (sets yzrarr 248adb65) ----
 rem day street S02/S17: hex ground -> stone (sets optional line)
 "%B%" -b %D% -P %S%\nightext.py -- NXSHOTS=S02,S17 NXMATTE=0 NXQC1=.46,.43,.39 NXQC2=.36,.34,.31 NXFLOOROBJ= SAVE=%D% >> %LOG% 2>&1
 rem ---- faces: Rick flat hair + new kinds + kid sizing (faces ygfz4h restcards; c16r archive below) ----
-if exist %W%\c16r\restcards_de8b.ok goto c16rok
+if exist %W%\c16r\restcards_6baf.ok goto c16rok
 if not exist %W%\c16r mkdir %W%\c16r
 cd /d %W%\wt
 "%G%" fetch origin claude/project-thread-ygfz4h >> %LOG% 2>&1
@@ -57,7 +57,7 @@ cd /d %W%\wt
 cd /d %W%\c16r
 tar -xf %W%\c16r.tar >> %LOG% 2>&1
 del %W%\c16r.tar
-echo ok> %W%\c16r\restcards_de8b.ok
+echo ok> %W%\c16r\restcards_6baf.ok
 :c16rok
 cd /d %W%
 set FACEDIR=%W%\c16r\render-test\rvk3\face2cards
@@ -70,6 +70,14 @@ rem ---- REST DROP-INS (motion / camera / QA threads) ----
 rem REST_DROPINS
 rem ---- motion thread 7vfm7p 20a25987 restmotion.sh (vendored): readers hold real open books, story beats hold-and-snap, capture QA fixes ----
 for %%f in (%D% %I% %X%) do call :restmotion %%f
+rem ---- faces headseat v2 FIX (ygfz4h 6bafb156): re-aspect kid split cards, seat heads + arm roots on the body (S11_boy floated +.25 HW in v10 -> S11 re-rendered here) ----
+set HS_SHOTS=S02,S11,S17
+"%B%" -b %D% -P %W%\c16r\gap-audit\kit\face2\headseat.py -- %D% FIX >> %LOG% 2>&1
+set HS_SHOTS=S03,S15,S16,S19,S21,S23,S24
+"%B%" -b %I% -P %W%\c16r\gap-audit\kit\face2\headseat.py -- %I% FIX >> %LOG% 2>&1
+set HS_SHOTS=S20,S25,S26,S27
+"%B%" -b %X% -P %W%\c16r\gap-audit\kit\face2\headseat.py -- %X% FIX >> %LOG% 2>&1
+set HS_SHOTS=
 rem REST_DROPINS_CAMERA
 rem ---- camera thread alpiq3 5212c5e (vendored): camrick v16.3 on the rest shots only, dives land 16 f before the cut, pair framing, S03 keep-in-view ----
 set DIVEHOLD=0

@@ -78,6 +78,8 @@ set HS_SHOTS=S03,S15,S16,S19,S21,S23,S24
 set HS_SHOTS=S20,S25,S26,S27
 "%B%" -b %X% -P %W%\c16r\gap-audit\kit\face2\headseat.py -- %X% FIX >> %LOG% 2>&1
 set HS_SHOTS=
+rem ---- sets yzrarr d92088b9 restage: S02 bookseller -0.45 m screen-left so the pair centres (camera FRAME_PAIR .60) ----
+"%B%" -b %D% -P %S%\restage.py -- SAVE=%D% >> %LOG% 2>&1
 rem REST_DROPINS_CAMERA
 rem ---- camera thread alpiq3 5212c5e (vendored): camrick v16.3 on the rest shots only, dives land 16 f before the cut, pair framing, S03 keep-in-view ----
 set DIVEHOLD=0

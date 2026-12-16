@@ -49,7 +49,14 @@ for d in {o.data for o in bpy.data.objects if o.type == 'CURVE' and o.pass_index
 print('V4INK ids: arms->14', na, '| kids', kids, 'objs', nk)
 
 if S.get('v4ink'):
-    print('V4INK nodes already patched'); 
+    print('V4INK nodes already patched')
+    N = nt.nodes; L = nt.links
+    if LEGS and not S.get('v4legs') and 'v4_armfill' in N and 'v4_cut' in N:   # upgrade 15658738 trees: leg fill + exact leg cut
+        lm = N.new('CompositorNodeMath'); lm.name = lm.label = 'v4_limbs'; lm.operation = 'MAXIMUM'
+        L.new(N['v4_arm'].outputs[0], lm.inputs[0]); L.new(N['ID Mask.008'].outputs[0], lm.inputs[1])
+        L.new(lm.outputs[0], N['v4_armfill'].inputs[0])
+        L.new(N['ID Mask.008'].outputs[0], N['v4_cut'].inputs[0])
+        S['v4legs'] = 1; print('V4INK upgraded: leg fill + exact leg cut')
 else:
     N = nt.nodes; L = nt.links
     def need(n):
@@ -157,6 +164,7 @@ else:
         d = need(n); d.distance = int(round(d.distance * A)) or (1 if d.distance > 0 else -1)
     scalefc('Dilate/Erode.005', 'distance', True)
     S['v4ink'] = 1
+    if LEGS: S['v4legs'] = 1
     print('V4INK nodes patched K', K, 'A', A, 'ARMW', ARMW, 'FILL', FILL)
 if SAVE:
     bpy.ops.wm.save_mainfile(); print('V4INK saved', bpy.data.filepath)

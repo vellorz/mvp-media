@@ -14,10 +14,10 @@ set LOG=%W%\chain_7r.log
 set FAST=1
 set PCT=100
 set SPP=16
-set DAYSH=S02 S07 S11 S17
+set DAYSH=S02 S06 S07 S11 S17
 set INTSH=S03 S10 S15 S16 S19 S21 S23 S24
 set NXSH=S20 S25 S26 S27
-set FACESHA=6b86c014
+set FACESHA=6f7c16ad
 cd /d %W%
 echo %date% %time% CHAIN_START %JOB% >> %LOG%
 :wait
@@ -49,7 +49,7 @@ rem ---- 4th blend: night exteriors (sets yzrarr 248adb65) ----
 rem day street S02/S17: hex ground -> stone (sets optional line)
 "%B%" -b %D% -P %S%\nightext.py -- NXSHOTS=S02,S17 NXMATTE=0 NXQC1=.46,.43,.39 NXQC2=.36,.34,.31 NXFLOOROBJ= SAVE=%D% >> %LOG% 2>&1
 rem ---- faces: Rick flat hair + new kinds + kid sizing (faces ygfz4h restcards; c16r archive below) ----
-if exist %W%\c16r\restcards_6b86.ok goto c16rok
+if exist %W%\c16r\restcards_6f7c.ok goto c16rok
 if not exist %W%\c16r mkdir %W%\c16r
 cd /d %W%\wt
 "%G%" fetch origin claude/project-thread-ygfz4h >> %LOG% 2>&1
@@ -57,7 +57,7 @@ cd /d %W%\wt
 cd /d %W%\c16r
 tar -xf %W%\c16r.tar >> %LOG% 2>&1
 del %W%\c16r.tar
-echo ok> %W%\c16r\restcards_6b86.ok
+echo ok> %W%\c16r\restcards_6f7c.ok
 :c16rok
 cd /d %W%
 set FACEDIR=%W%\c16r\render-test\rvk3\face2cards
@@ -70,10 +70,10 @@ rem ---- REST DROP-INS (motion / camera / QA threads) ----
 rem REST_DROPINS
 rem ---- motion thread 7vfm7p ebc80f39 restmotion.sh v2 (vendored; leanguard also fixes pilot S07/S10 lean -> re-rendered): readers hold real open books, story beats hold-and-snap, capture QA fixes ----
 for %%f in (%D% %I% %X%) do call :restmotion %%f
-rem ---- faces headseat v2 FIX (ygfz4h 6b86c014 v2.1: worst-frame seat, arm roots onto torso, raised arms off faces): re-aspect kid split cards, seat heads + arm roots on the body (S11_boy floated +.25 HW in v10 -> S11 re-rendered here) ----
-set HS_SHOTS=S02,S11,S17
+rem ---- faces headseat v2 FIX (ygfz4h 6f7c16ad v2.1: worst-frame seat, arm roots onto torso, raised arms off faces): re-aspect kid split cards, seat heads + arm roots on the body (S11_boy floated +.25 HW in v10 -> S11 re-rendered here) ----
+set HS_SHOTS=S02,S06,S07,S11,S17
 "%B%" -b %D% -P %W%\c16r\gap-audit\kit\face2\headseat.py -- %D% FIX >> %LOG% 2>&1
-set HS_SHOTS=S03,S15,S16,S19,S21,S23,S24
+set HS_SHOTS=S03,S10,S15,S16,S19,S21,S23,S24
 "%B%" -b %I% -P %W%\c16r\gap-audit\kit\face2\headseat.py -- %I% FIX >> %LOG% 2>&1
 set HS_SHOTS=S20,S25,S26,S27
 "%B%" -b %X% -P %W%\c16r\gap-audit\kit\face2\headseat.py -- %X% FIX >> %LOG% 2>&1
@@ -100,7 +100,7 @@ for %%f in (%D% %I% %X%) do "%B%" -b %%f -P %S%\cam2\divehold.py -- %%f >> %LOG%
 "%B%" -b %I% -P %S%\cam2\keepwin.py -- %I% "S03:140-156:bookseller+shopkeeper" >> %LOG% 2>&1
 rem armclear (motion 7vfm7p) limited to the shots rendered from each copy: v10 ran it over ALL 1786 frames per blend (~1 h+ each) and the PC
 rem killed those runs Dec 16 ~22:05 CT, so the pilot S11 grandma/mailbox fix lands here (S11 re-rendered); after camera passes (rays use the final cameras)
-set SHOTS=S02,S07,S11,S17
+set SHOTS=S02,S06,S07,S11,S17
 "%B%" -b %D% -P %S%\armclear.py -- %D% >> %LOG% 2>&1
 set SHOTS=S03,S10,S15,S16,S19,S21,S23,S24
 "%B%" -b %I% -P %S%\armclear.py -- %I% >> %LOG% 2>&1

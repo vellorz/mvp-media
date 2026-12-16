@@ -12,9 +12,9 @@ B=${B:-/tmp/bl/blender-4.2.23-linux-x64/blender}
 S=$(dirname "$(readlink -f "$0")")
 REPO=$(git -C "$S" rev-parse --show-toplevel)
 R=$W/rvk3; LOG=$W/chain_7r_cloud.log
-FACESHA=${FACESHA:-6b86c014}; INKSHA=${INKSHA:-bbe12c42}; T=${T:-4}
+FACESHA=${FACESHA:-6f7c16ad}; INKSHA=${INKSHA:-bbe12c42}; T=${T:-4}
 export FAST=0 PCT=${PCT:-75} SPP=${SPP:-16}
-DAYSH="S02 S07 S11 S17"; INTSH="S03 S10 S15 S16 S19 S21 S23 S24"; NXSH="S20 S25 S26 S27"
+DAYSH="S02 S06 S07 S11 S17"; INTSH="S03 S10 S15 S16 S19 S21 S23 S24"; NXSH="S20 S25 S26 S27"
 D=$W/rvk7r_day.blend; I=$W/rvk7r_interior.blend; N=$W/rvk7n_night.blend; X=$W/rvk7n_nightx.blend
 log(){ echo "$(date -u +%FT%TZ) $*" >> "$LOG"; }
 bl(){ "$B" -b "$1" -t $T -P "${@:2}" >> "$LOG" 2>&1; }
@@ -36,8 +36,8 @@ prep(){
   export FACEDIR=$W/c16r/render-test/rvk3/face2cards LOOKDIR=$W/c16r/render-test/rvk3/look16 BODYDIR=$W/c16r/render-test/rvk3/bodycards16b C16=$W/c16r CASTJSON=$S/cast.json
   for f in "$D" "$I" "$X"; do bl "$f" "$W/c16r/gap-audit/kit/face2/restcards.py" -- "$f"; done
   for f in "$D" "$I" "$X"; do restmotion "$f"; done
-  HS_SHOTS=S02,S11,S17 bl "$D" "$HS" -- "$D" FIX
-  HS_SHOTS=S03,S15,S16,S19,S21,S23,S24 bl "$I" "$HS" -- "$I" FIX
+  HS_SHOTS=S02,S06,S07,S11,S17 bl "$D" "$HS" -- "$D" FIX
+  HS_SHOTS=S03,S10,S15,S16,S19,S21,S23,S24 bl "$I" "$HS" -- "$I" FIX
   HS_SHOTS=S20,S25,S26,S27 bl "$X" "$HS" -- "$X" FIX
   bl "$D" "$S/restage.py" -- SAVE="$D"
   export DIVEHOLD=0 KEEP= KICKS=S11:746
@@ -49,7 +49,7 @@ prep(){
   bl "$D" "$S/cam2/pairfix.py" -- "$D" S02; bl "$I" "$S/cam2/pairfix.py" -- "$I" S15; bl "$X" "$S/cam2/pairfix.py" -- "$X" S26
   bl "$I" "$S/cam2/keepwin.py" -- "$I" "S03:140-156:bookseller+shopkeeper"
   INKSHDIR=$W/c16n/gap-audit/kit/face2/ink INKSH_AUTO=1 bl "$X" "$S/nofs.py"
-  SHOTS=S02,S07,S11,S17 bl "$D" "$S/armclear.py" -- "$D"; SHOTS=S03,S10,S15,S16,S19,S21,S23,S24 bl "$I" "$S/armclear.py" -- "$I"; SHOTS=S20,S25,S26,S27 bl "$X" "$S/armclear.py" -- "$X"
+  SHOTS=S02,S06,S07,S11,S17 bl "$D" "$S/armclear.py" -- "$D"; SHOTS=S03,S10,S15,S16,S19,S21,S23,S24 bl "$I" "$S/armclear.py" -- "$I"; SHOTS=S20,S25,S26,S27 bl "$X" "$S/armclear.py" -- "$X"
   for f in "$D" "$I" "$X"; do bl "$f" "$S/csoff.py" -- "$f"; done
   echo ok > "$W/rest_prep.ok"; log PREP_DONE
 }

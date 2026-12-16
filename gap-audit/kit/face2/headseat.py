@@ -92,10 +92,15 @@ def measure(n):
         if ap is None: continue
         u, v = card_uv(t, ap.matrix_world.translation); r = HS_ARMTOL
         arms.append(any(opaque(t, u + du, v + dv) for du in (0, -r / 2, r / 2, -r, r) for dv in (0, -.03)))
-    side = (t.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized(); cross = {}
+    side = (t.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized(); cross = {}; dbl = []
     for sx in (-1, 1) if head_in_view(n, H) else ():   # FACE only where the shot camera sees the face (S10 journal insert)
         ap, n3 = O.get(f'{n}_ap{sx}'), O.get(f'{n}_n3{sx}')
         if ap is None or n3 is None or n3.hide_render: continue
+        rb = [o for o in O if o.name.startswith(n + '_') and '_SHW' not in o.name and '_readbook' in o.name and not o.hide_render
+              and (f'arm{sx}_' in o.name or f'h3{sx}_' in o.name or f'h{sx}_' in o.name)]
+        if rb:   # heldprop ARM=read: the arm is the drawn readbook card (book under the face, Rick); a noodle on top = double arm
+            if not n3.hide_render: dbl.append(sx)
+            continue
         if gripping(n, sx): continue   # hand on a prop (stamp, journal, held book): a gesture with the prop, not a free raised arm
         sg = 1 if (ap.matrix_world.translation - H).dot(side) >= 0 else -1
         hand = next((c for c in O if c.name.startswith(f'{n}_h3{sx}_hand') and '_SHW' not in c.name and not c.hide_render), None)
@@ -109,7 +114,7 @@ def measure(n):
                 xc = (HS_CLEAR ** 2 - u * u) ** .5     # head disc (radius HS_CLEAR) edge at this height
                 if x < xc: need = max(need, xc + .04 - x)
         if need > 0: cross[sx] = need
-    return dict(gap=(along - hw / 2) / hw, lat=lat / hw, arms=arms, hw=hw, H=H, T=T, up=up, side=side, cross=cross, sg={sx: (1 if (O[f'{n}_ap{sx}'].matrix_world.translation - H).dot(side) >= 0 else -1) for sx in (-1, 1) if O.get(f'{n}_ap{sx}')})
+    return dict(gap=(along - hw / 2) / hw, lat=lat / hw, arms=arms, hw=hw, H=H, T=T, up=up, side=side, cross=cross, dbl=dbl, sg={sx: (1 if (O[f'{n}_ap{sx}'].matrix_world.translation - H).dot(side) >= 0 else -1) for sx in (-1, 1) if O.get(f'{n}_ap{sx}')})
 def _anim(o):
     while o:
         if (o.animation_data and o.animation_data.action) or o.constraints: return True
@@ -127,6 +132,8 @@ def gripping(n, sx):
     h = O.get(f'{n}_h3{sx}')
     if h is None: return False
     p = h.matrix_world.translation
+    hd = O.get('HELD_' + n)
+    if hd is not None and (hd.matrix_world.translation - p).length < .15: return True
     for o in PROPS:
         bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
         lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
@@ -324,6 +331,7 @@ for S in want:
             if m['gap'] > HS_MAX: why.append('SEAT gap %+.3f' % m['gap'])
             if m['lat'] > HS_LAT: why.append('SIDE %.2f' % m['lat'])
             if m['arms'] and not all(m['arms']): why.append('ARM root off body')
+            if m['dbl']: why.append('ARM double (readbook card + noodle) side ' + ','.join('%+d' % x for x in m['dbl']))
             if m['cross'] and max(m['cross'].values()) >= HS_FACETOL: why.append('FACE arm across head ' + ','.join('%+d:%.2f' % kv for kv in m['cross'].items()))
             sev = max(m['gap'], m['lat'] - HS_LAT + HS_MAX) + (1 if 'ARM root off body' in why else 0) + (.5 if any(w.startswith('FACE') for w in why) else 0)
             if sev > worst[0]: worst = (sev, f, n)

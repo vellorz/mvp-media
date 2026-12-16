@@ -12,7 +12,7 @@ B=${B:-/tmp/bl/blender-4.2.23-linux-x64/blender}
 S=$(dirname "$(readlink -f "$0")")
 REPO=$(git -C "$S" rev-parse --show-toplevel)
 R=$W/rvk3; LOG=$W/chain_7r_cloud.log
-FACESHA=${FACESHA:-6bafb156}; INKSHA=${INKSHA:-bbe12c42}; T=${T:-4}
+FACESHA=${FACESHA:-f808783a}; INKSHA=${INKSHA:-bbe12c42}; T=${T:-4}
 export FAST=0 PCT=${PCT:-75} SPP=${SPP:-16}
 DAYSH="S02 S07 S11 S17"; INTSH="S03 S10 S15 S16 S19 S21 S23 S24"; NXSH="S20 S25 S26 S27"
 D=$W/rvk7r_day.blend; I=$W/rvk7r_interior.blend; N=$W/rvk7n_night.blend; X=$W/rvk7n_nightx.blend
@@ -21,8 +21,8 @@ bl(){ "$B" -b "$1" -t $T -P "${@:2}" >> "$LOG" 2>&1; }
 mkdir -p "$R"
 for f in pcrender.py pcencode.py; do [ -s "$R/$f" ] || git -C "$REPO" show origin/claude/project-thread-tegld4:render-test/rvk3/$f > "$R/$f"; done
 arch(){ # $1 sha $2 dir $3.. paths  (faces branch ygfz4h)
-  [ -f "$2/.ok" ] && return; mkdir -p "$2"; git -C "$REPO" fetch -q origin claude/project-thread-ygfz4h
-  git -C "$REPO" archive --format=tar "$1" "${@:3}" | tar -x -C "$2" && echo ok > "$2/.ok"; }
+  [ -f "$2/.ok_$1" ] && return; mkdir -p "$2"; git -C "$REPO" fetch -q origin claude/project-thread-ygfz4h
+  git -C "$REPO" archive --format=tar "$1" "${@:3}" | tar -x -C "$2" && echo ok > "$2/.ok_$1"; }
 arch $FACESHA "$W/c16r" costumes16 render-test/rvk3/bodycards16b render-test/rvk3/face2cards render-test/rvk3/look16 gap-audit/kit/face2
 arch $INKSHA "$W/c16n" gap-audit/kit/face2/ink
 HS=$W/c16r/gap-audit/kit/face2/headseat.py

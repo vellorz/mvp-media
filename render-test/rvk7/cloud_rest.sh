@@ -68,7 +68,11 @@ render(){ # render BLEND SHOT...  (or RANGES env)
   f=$1; shift; log RENDER_START $f $* ${RANGES:-}
   "$B" -b "$f" -t $T --python "$S/pcrender_cloud.py" -- "$W/frames_7r" "$@" >> "$W/render_7r.log" 2>&1; log RENDER_END $f $*
 }
+pack(){ # prepped blends -> render-test/rvk7/pack_7r parts for cloud_worker.sh (compressed, 95 MB parts, sha256)
+  for f in "$D" "$I" "$X" "$N"; do n=$(basename "$f" .blend); "$B" -b "$f" -t $T -P "$S/pack7.py" -- "$S/pack_7r" "$n" >> "$LOG" 2>&1; done
+  cp "$W/gate_ok.txt" "$S/pack_7r/"; log PACK_DONE; }
 case $STEP in
+  pack) pack;;
   prep) prep;; gate) gate;; render) render "$@";;
   all) prep; gate; for f in "$D" "$I" "$X" "$N"; do sh=$(awk -v f="$f" '$1==f{printf "%s ",$2}' "$W/gate_ok.txt"); [ -n "$sh" ] && render "$f" $sh; done;;
 esac

@@ -12,7 +12,7 @@ B=${B:-/tmp/bl/blender-4.2.23-linux-x64/blender}
 S=$(dirname "$(readlink -f "$0")")
 REPO=$(git -C "$S" rev-parse --show-toplevel)
 R=$W/rvk3; LOG=$W/chain_7r_cloud.log
-FACESHA=${FACESHA:-f808783a}; INKSHA=${INKSHA:-bbe12c42}; T=${T:-4}
+FACESHA=${FACESHA:-6b86c014}; INKSHA=${INKSHA:-bbe12c42}; T=${T:-4}
 export FAST=0 PCT=${PCT:-75} SPP=${SPP:-16}
 DAYSH="S02 S07 S11 S17"; INTSH="S03 S10 S15 S16 S19 S21 S23 S24"; NXSH="S20 S25 S26 S27"
 D=$W/rvk7r_day.blend; I=$W/rvk7r_interior.blend; N=$W/rvk7n_night.blend; X=$W/rvk7n_nightx.blend

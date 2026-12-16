@@ -7,7 +7,10 @@
 #   camera-only motion moves all parts together -> we subtract the root/body step, leaving the character's own limb/head motion).
 # Rick (MEASURED, capture + Codex T104/T105/T137/T138): limb snaps 2-6 f, holds 5-15+ f, no anticipation, facing swaps 1 f,
 # head bob on walk ~0.45 HW drop at widest stride, step ~10-12 f.
-# Flags (INFERRED thresholds from those numbers):
+# Rick (T187/T188 Dec 16, 12 native-fps strips): poses HELD, body/arm snaps in 1 f, face cards hold 2-16 f, 1.5-2.5 pose
+# changes/s, snaps 2/4/6/5 f, holds 6-16 f; walks + reaches interpolate smoothly; camera moves every frame.
+#   RATE     pose changes per second outside .75-3.5 (target 1.5-2.5) on shots >= 2 s
+# Flags (thresholds from those numbers; LONGMOVE > 7 f, NOHOLD < 6 f):
 # Motion is measured in WORLD space relative to the character root (camera and locomotion removed), in head widths (HW .35 m) per frame;
 # moving = > MOVE (.01 HW/f). Walkers (root moves > .02 HW/f) are judged by WALKBOB (head bob < .15 HW; Rick ~.33-.45) and WALKSTEP (step not 8-14 f).
 #   DRIFT    a moving run >= 10 f whose median speed < SLOW (.025 HW/f) (slow continuous float; Rick holds dead still or snaps)
@@ -18,7 +21,7 @@ import bpy, json, sys, os, re, statistics as st
 from bpy_extras.object_utils import world_to_camera_view as w2c
 A = sys.argv[sys.argv.index('--') + 1:]
 OUT = A[0]; SHOTS = A[1].split(',')
-E = os.environ.get; HW = float(E('HW', .35)); MOVE = float(E('MOVE', .01)); SLOW = float(E('SLOW', .025)); W = 1080
+E = os.environ.get; HW = float(E('HW', .35)); LONG = int(E('LONG', 7)); RATE_LO = float(E('RATE_LO', .75)); RATE_HI = float(E('RATE_HI', 3.5)); HOLDMIN = int(E('HOLDMIN', 6)); MOVE = float(E('MOVE', .01)); SLOW = float(E('SLOW', .025)); W = 1080
 sc = bpy.context.scene; O = bpy.data.objects
 SH = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else {k: list(v) for k, v in sc['shots'].items()}
 
@@ -78,9 +81,11 @@ for s in SHOTS:
                 seg = sp[i0 - f1:i0 - f1 + k]; wk = sum(walking[i0 - f1:i0 - f1 + k]) > k / 2
                 if wk: pass                                              # walking: judged by cadence/bob below
                 elif k >= 10 and st.median(seg) < SLOW: flags.append(dict(kind='DRIFT', shot=s, who=rn, frame=i0, to=i0 + k - 1, val=round(st.median(seg), 3)))
-                elif k > 8: flags.append(dict(kind='LONGMOVE', shot=s, who=rn, frame=i0, to=i0 + k - 1, val=k))
+                elif k > LONG: flags.append(dict(kind='LONGMOVE', shot=s, who=rn, frame=i0, to=i0 + k - 1, val=k))
             i0 += k
-        if n >= 45 and sum(walking) < n / 2 and (max(holds) if holds else 0) < 5: flags.append(dict(kind='NOHOLD', shot=s, who=rn, frame=f1, to=f2, val=max(holds) if holds else 0))
+        rate = sum(1 for m, k in R if m) / (n / 30.0); res[s][rn]['pose_rate'] = round(rate, 2)
+        if n >= 60 and sum(walking) < n / 2 and not RATE_LO <= rate <= RATE_HI: flags.append(dict(kind='RATE', shot=s, who=rn, frame=f1, to=f2, val=round(rate, 2)))
+        if n >= 45 and sum(walking) < n / 2 and (max(holds) if holds else 0) < HOLDMIN: flags.append(dict(kind='NOHOLD', shot=s, who=rn, frame=f1, to=f2, val=max(holds) if holds else 0))
         alt = 0; i0 = f1
         for m, k in R:
             alt = alt + 1 if k == 1 else 0

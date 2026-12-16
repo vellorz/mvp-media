@@ -1,5 +1,5 @@
 """facefront.py - v4 drop-in (faces thread, Dec 16). Run after headseat/headpass, before v4ink/render:
-  blender -b X.blend -P facefront.py [-- SAVE]     env FF_MIN=.02 (m face ahead of torso), FF_SHOTS=S17,S25 (default all), FF_SAVE=1
+  blender -b X.blend -P facefront.py [-- SAVE]     env FF_MIN=.02 (m face ahead of torso), FF_MAX=.15 (skip bigger), FF_SHOTS=S17,S25 (default all), FF_SAVE=1
 FAULT (owner 36/37 s): face cards sat up to .1-.28 m BEHIND the torso card (camera depth); the torso's
   shadow twin (_SHW, hashed alpha) then threw a noisy grey veil over the face, and a torso in front could
   cover it. FIX: per frame of the char's shot, where face depth - torso depth < FF_MIN, slide the head pivot
@@ -11,6 +11,7 @@ import bpy, os, re, sys, json
 from mathutils import Vector
 S = bpy.context.scene
 MIN = float(os.environ.get('FF_MIN', '.02'))
+MAXP = float(os.environ.get('FF_MAX', '.15'))  # bigger need = card-origin offset (turned/side rigs, S25 .3 m): no veil seen, skip
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 SAVE = os.environ.get('FF_SAVE') == '1' or 'SAVE' in argv
 want = [x for x in os.environ.get('FF_SHOTS', '').split(',') if x]
@@ -69,6 +70,7 @@ for shot, (a, b) in sorted(sh.items()):
     for i in mine:
         nd = need[i]
         if max(nd.values() or [0]) <= .003: continue
+        if max(nd.values()) > MAXP: print('FF skip', i, 'need %.3f > FF_MAX' % max(nd.values()), flush=True); continue
         hp = bpy.data.objects[i + '_hp']
         fr = sorted(nd)
         mx = {f: max(nd.get(g, 0) for g in range(f - 3, f + 4)) for f in fr}

@@ -21,6 +21,7 @@ S = bpy.context.scene
 nt = S.node_tree
 K = float(os.environ.get('V4K', '.37'))      # kid ink vs ORIGINAL widths (gap thread: Rick .6*sqrt(head px), kids x.37)
 A = float(os.environ.get('V4A', '.45'))      # adult ink vs original (x.45)
+LEGS = os.environ.get('V4LEGS', '1') == '1'   # legs (id 9) get the same fill + exact cut (46 s bottom-outline notches)
 ARMW = float(os.environ.get('V4ARMW', '.5')) # arm line bevel factor (Rick arm = 1.0-1.3x torso ink)
 FILL = int(os.environ.get('V4FILL', '10'))
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -116,7 +117,8 @@ else:
     m17 = need('Math.017')
     Ua = math('MAXIMUM', m17, math('MAXIMUM', k11, k12, 'v4_kU'), 'v4_U')
     C = dil(dil(Ua, FILL, 'STEP', 'v4_closeD'), -FILL, 'STEP', 'v4_closeE')
-    U2 = math('MAXIMUM', Ua, math('MULTIPLY', Am, C, 'v4_armfill'), 'v4_U2')
+    FM = math('MAXIMUM', Am, need('ID Mask.008'), 'v4_limbs') if LEGS else Am
+    U2 = math('MAXIMUM', Ua, math('MULTIPLY', FM, C, 'v4_armfill'), 'v4_U2')
     L.new(U2.outputs[0], need('Blur.006').inputs[0])
     MR4 = need('Map Range.004')
     # ---- kid band chain (x K) ----
@@ -138,7 +140,7 @@ else:
     band = math('ADD', m23, math('MULTIPLY', diff, KF, 'v4_bk'), 'v4_band', clamp=True)
     m25 = need('Math.025'); L.new(band.outputs[0], m25.inputs[0])
     # ---- cut-out: legs dilated 3 (as before) | arms exact ----
-    cut = math('MAXIMUM', need('Dilate/Erode.006'), Am, 'v4_cut')
+    cut = math('MAXIMUM', need('ID Mask.008') if LEGS else need('Dilate/Erode.006'), Am, 'v4_cut')
     L.new(cut.outputs[0], need('Math.024').inputs[1])
     # ---- adult widths x A (after the kid copies were taken from the originals) ----
     def scalefc(n, path, rnd):

@@ -46,14 +46,22 @@ def key_world(o, f, wp, interp='LINEAR'):
 def key_hide(o, f, hidden):
     a = act(o); fc = a.fcurves.find('hide_render') or a.fcurves.new('hide_render'); kins(fc, f, 1.0 if hidden else 0.0, 'CONSTANT')
 
+import json
+SH = json.loads(sc.get('snaphold', '{}')) if isinstance(sc.get('snaphold', '{}'), str) else {}
+def reg(ch, *fs):   # clipgate exempts JUMP at s-1..s+2 for every frame listed in sc['snaphold'][ch] (Rick snap corners, not glitches)
+    SH.setdefault(ch, []); SH[ch] = sorted(set(SH[ch]) | {int(f) for f in fs})
+
+OUT_ = {}
 def target(ch, sd, pose, f, cam, HW, d):
     sc.frame_set(f)
     R = cam.matrix_world.to_3x3(); cr = R @ Vector((1, 0, 0)); cu = R @ Vector((0, 1, 0)); cf = R @ Vector((0, 0, 1))
     C = (O.get(ch + '_lean') or O[ch]).matrix_world.translation
-    s0 = O[ch + '_ap' + sd].matrix_world.translation.copy(); out = 1.0 if (s0 - C).dot(cr) >= 0 else -1.0
+    s0 = O[ch + '_ap' + sd].matrix_world.translation.copy()
+    out = OUT_.setdefault((ch, sd), 1.0 if (s0 - C).dot(cr) >= 0 else -1.0)   # side fixed per beat (S20 1329: a shoulder near the body centre flipped sides for 1 f)
     if pose.startswith('grab='):   # hand ON a moving set prop every frame (QA GRIP: a stamp that moves with no hand on it)
         ob = O[pose[5:]]; bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
-        hp_ = sum(bb, Vector()) / 8; hp_.z = max(v.z for v in bb); el = s0.lerp(hp_, .5) + cr * (out * .25 * HW) - cu * (.10 * HW)
+        hp_ = sum(bb, Vector()) / 8; hp_.z = max(v.z for v in bb) + float(E('GRABUP', .02))   # mitten rests ON the knob, not in it
+        el = s0.lerp(hp_, .5) + cr * (out * .25 * HW) - cu * (.10 * HW)
         return hp_, s0.lerp(el, ELB), el.lerp(hp_, 1 - ELB), False
     hand, elb, opn, front = P[pose]
     if hand is None:
@@ -67,6 +75,33 @@ def target(ch, sd, pose, f, cam, HW, d):
     if front: hp_ = hp_ + cf * (FRONT * HW); el = el + cf * (.5 * FRONT * HW)
     return hp_, s0.lerp(el, ELB), el.lerp(hp_, 1 - ELB), opn
 
+# CALM runs FIRST (before the beats): hands are keyed in world space and parented under _lean, so a lean change after
+# the beats would swing the held hands (capture re-probe 2: JUMP .30 m S15 girl 950). CALM "CH:a-b": a standing character's body holds still over the span (QA BOB > .10 HW on standing kids: base-combo dips/leans):
+# _whole z held at its value at a-SNAP, _lean roll clamped to +-LEANMAX deg; snap back after b.
+LEANMAX = math.radians(float(E('LEANMAX', 6)))
+for spec in [x for x in E('CALM', '').split(',') if x.strip()]:
+    ch, span = spec.strip().split(':'); a, b = (int(v) for v in span.split('-'))
+    wh = O.get(ch + '_whole'); ln = O.get(ch + '_lean')
+    if wh and wh.animation_data and wh.animation_data.action:
+        fc = wh.animation_data.action.fcurves.find('location', index=2)
+        if fc:
+            z0 = fc.evaluate(a - SNAP); z1 = fc.evaluate(b + SNAP)
+            for k in [k for k in fc.keyframe_points if a - SNAP < k.co[0] < b + SNAP][::-1]: fc.keyframe_points.remove(k)
+            for f_, v in ((a - SNAP, z0), (a, z0), (b, z0), (b + SNAP, z1)): kins(fc, f_, v, 'LINEAR')
+    hp = O.get(ch + '_hp')   # head pivot nods/bobs (listenpass/gestphrase keys) also hold: Rick's held body keeps the head still
+    if hp and hp.animation_data and hp.animation_data.action and E('CALMHEAD', '1') == '1':
+        fc = hp.animation_data.action.fcurves.find('location', index=2)
+        if fc:
+            z0 = fc.evaluate(a - SNAP); z1 = fc.evaluate(b + SNAP)
+            for k in [k for k in fc.keyframe_points if a - SNAP < k.co[0] < b + SNAP][::-1]: fc.keyframe_points.remove(k)
+            for f_, v in ((a - SNAP, z0), (a, z0), (b, z0), (b + SNAP, z1)): kins(fc, f_, v, 'LINEAR')
+    if ln and ln.animation_data and ln.animation_data.action:
+        fc = ln.animation_data.action.fcurves.find('rotation_euler', index=1)
+        if fc:
+            vals = {f_: max(-LEANMAX, min(LEANMAX, fc.evaluate(f_))) for f_ in range(a, b + 1)}
+            for f_, v in vals.items(): kins(fc, f_, v, 'LINEAR')
+    reg(ch, a - SNAP, a, b, b + SNAP)
+    print('BEATPOSE calm', ch, a, b)
 for spec in [x for x in E('BEATS', '').split(',') if x.strip()]:
     ch, span, pl, pr = spec.strip().split(':'); a, b = (int(v) for v in span.split('-'))
     S = ch.split('_')[0]; cam = O.get('cam_' + S)
@@ -74,7 +109,7 @@ for spec in [x for x in E('BEATS', '').split(',') if x.strip()]:
     d = next((x for x in O if x.name.startswith(ch + '_d_') and x.type == 'MESH'), None); HW = d.dimensions.x * 810 / 1024 if d else .3
     for sd, pose in (('-1', pl), ('1', pr)):
         if pose == '-' or (pose not in P and not (pose.startswith('grab=') and O.get(pose[5:]))) or not O.get(ch + '_ap' + sd): continue
-        objs = [O.get(ch + n + sd) for n in ('_h3', '_b3', '_b3b')]
+        OUT_.pop((ch, sd), None); objs = [O.get(ch + n + sd) for n in ('_h3', '_b3', '_b3b')]
         before, after = {}, {}
         for o in objs:   # the pose just outside the snap window, read before wiping
             if o: sc.frame_set(a - SNAP); before[o.name] = o.matrix_world.translation.copy(); sc.frame_set(b + SNAP); after[o.name] = o.matrix_world.translation.copy()
@@ -96,23 +131,23 @@ for spec in [x for x in E('BEATS', '').split(',') if x.strip()]:
                     if o_: key_hide(o_, a, hid)
                 for o_, hid in ((O.get(ho.name + tw), True), (O.get(hn.name + tw), False)):
                     if o_: key_hide(o_, b + SNAP, hid)
+        reg(ch, a - SNAP, a, a + 1, b, b + SNAP)
         print('BEATPOSE %s side %s %s %d-%d (snap %d f)' % (ch, sd, pose, a, b, SNAP))
-# CALM "CH:a-b": a standing character's body holds still over the span (QA BOB > .10 HW on standing kids: base-combo dips/leans):
-# _whole z held at its value at a-SNAP, _lean roll clamped to +-LEANMAX deg; snap back after b.
-LEANMAX = math.radians(float(E('LEANMAX', 6)))
-for spec in [x for x in E('CALM', '').split(',') if x.strip()]:
-    ch, span = spec.strip().split(':'); a, b = (int(v) for v in span.split('-'))
-    wh = O.get(ch + '_whole'); ln = O.get(ch + '_lean')
-    if wh and wh.animation_data and wh.animation_data.action:
-        fc = wh.animation_data.action.fcurves.find('location', index=2)
-        if fc:
-            z0 = fc.evaluate(a - SNAP); z1 = fc.evaluate(b + SNAP)
-            for k in [k for k in fc.keyframe_points if a - SNAP < k.co[0] < b + SNAP][::-1]: fc.keyframe_points.remove(k)
-            for f_, v in ((a - SNAP, z0), (a, z0), (b, z0), (b + SNAP, z1)): kins(fc, f_, v, 'LINEAR')
-    if ln and ln.animation_data and ln.animation_data.action:
-        fc = ln.animation_data.action.fcurves.find('rotation_euler', index=1)
-        if fc:
-            vals = {f_: max(-LEANMAX, min(LEANMAX, fc.evaluate(f_))) for f_ in range(a, b + 1)}
-            for f_, v in vals.items(): kins(fc, f_, v, 'LINEAR')
-    print('BEATPOSE calm', ch, a, b)
+# NOD "CH:a-b:step:deg": a held reader/listener gets Rick body snaps (rickprobe RATE: Rick 1.5-2.5 pose changes/s; S27 reader
+# frozen 120 f): the torso lean snaps (2 f) between alternating small angles every `step` frames and holds dead still between.
+import random
+for spec in [x for x in E('NOD', '').split(',') if x.strip()]:
+    ch, span, step, deg = spec.strip().split(':'); a, b = (int(v) for v in span.split('-')); step = int(step); deg = math.radians(float(deg))
+    ln = O.get(ch + '_lean')
+    if not ln: continue
+    a_ = act(ln); fc = a_.fcurves.find('rotation_euler', index=1) or a_.fcurves.new('rotation_euler', index=1)
+    base = fc.evaluate(a); rnd = random.Random(hash(ch) & 0xffff); f = a; sgn = 1; v = base
+    for k in [k for k in fc.keyframe_points if a < k.co[0] < b][::-1]: fc.keyframe_points.remove(k)
+    kins(fc, a, base, 'LINEAR'); fs = [a]
+    while f + step + 2 < b:
+        f += step + rnd.randint(-3, 3); nv = base + sgn * deg * rnd.uniform(.6, 1.0); sgn = -sgn
+        kins(fc, f, v, 'LINEAR'); kins(fc, f + 2, nv, 'LINEAR'); v = nv; fs += [f, f + 2]
+    kins(fc, b, v, 'LINEAR'); reg(ch, *fs)
+    print('BEATPOSE nod', ch, a, b, len(fs), 'snaps')
+sc['snaphold'] = json.dumps(SH)
 sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('BEATPOSE_OK', OUT)

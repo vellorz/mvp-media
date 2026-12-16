@@ -14,7 +14,7 @@ REPO=$(git -C "$S" rev-parse --show-toplevel)
 R=$W/rvk3; LOG=$W/chain_7r_cloud.log
 FACESHA=${FACESHA:-6bafb156}; INKSHA=${INKSHA:-bbe12c42}; T=${T:-4}
 export FAST=0 PCT=${PCT:-75} SPP=${SPP:-16}
-DAYSH="S02 S11 S17"; INTSH="S03 S15 S16 S19 S21 S23 S24"; NXSH="S20 S25 S26 S27"
+DAYSH="S02 S07 S11 S17"; INTSH="S03 S10 S15 S16 S19 S21 S23 S24"; NXSH="S20 S25 S26 S27"
 D=$W/rvk7r_day.blend; I=$W/rvk7r_interior.blend; N=$W/rvk7n_night.blend; X=$W/rvk7n_nightx.blend
 log(){ echo "$(date -u +%FT%TZ) $*" >> "$LOG"; }
 bl(){ "$B" -b "$1" -t $T -P "${@:2}" >> "$LOG" 2>&1; }
@@ -26,14 +26,7 @@ arch(){ # $1 sha $2 dir $3.. paths  (faces branch ygfz4h)
 arch $FACESHA "$W/c16r" costumes16 render-test/rvk3/bodycards16b render-test/rvk3/face2cards render-test/rvk3/look16 gap-audit/kit/face2
 arch $INKSHA "$W/c16n" gap-audit/kit/face2/ink
 HS=$W/c16r/gap-audit/kit/face2/headseat.py
-restmotion(){
-  HELD=S17_boy:held_book_open:-1:readbook,S17_fisherman:held_book_open:1:readbook,S17_girl:held_book_open:1:readbook,S23_apprentice:held_book_open:-1:readbook,S26_girl:held_book_open:-1:readbook,S27_fisherman:held_book_open:-1:readbook \
-  ARM=read HOLD=0 bl "$1" "$S/heldprop.py" -- "$S/restspans.json" "$S/assets/held_book_open/held_book_open.blend" "$1"
-  SNAP=3 BEATS=S02_bookseller:34-70:-:palm_up,S15_kid:948-970:tada:tada,S15_girl:950-972:tada:tada,S15_teen:952-972:palm_up:tada,S15_kid:978-1005:chest:chest,S15_girl:980-1005:clasp:clasp,S15_teen:983-1005:chest:hip,S19_bookseller:1176-1200:-:point,S19_bookseller:1225-1255:clasp:clasp,S20_customs:1313-1335:out_hip:hip,S21_customs:1360-1392:-:point,S21_customs:1398-1440:hip:palm_up,S23_printer:1472-1505:tada:tada,S24_kid:1544-1560:tada:tada,S26_grandma:1646-1668:tada:tada,S26_kid:1648-1670:tada:palm_up \
-  bl "$1" "$S/beatpose.py" -- "$1"
-  SNAP=3 BEATS=S21_customs:1385-1444:-:grab=O_stamp,S03_bookseller:134-165:hip:palm_up,S03_shopkeeper:146-182:out_hip:out_hip,S17_c2:1105-1130:clasp:clasp \
-  CALM=S15_girl:940-980,S15_kid:940-980,S17_boy:1130-1150,S17_girl:1130-1160,S02_girl:90-115,S26_kid:1640-1672 bl "$1" "$S/beatpose.py" -- "$1"
-}
+restmotion(){ bash "$S/restmotion.sh" "$B" "$1" "$S/assets" >> "$LOG" 2>&1; } # 7vfm7p ebc80f39 v2 vendored
 prep(){
   [ -f "$W/rest_prep.ok" ] && { log PREP_SKIP; return; }
   log PREP_START; cp -f "$W/rvk7n_day.blend" "$D"; cp -f "$W/rvk7n_interior.blend" "$I"

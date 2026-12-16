@@ -14,8 +14,8 @@ set LOG=%W%\chain_7r.log
 set FAST=1
 set PCT=100
 set SPP=16
-set DAYSH=S02 S11 S17
-set INTSH=S03 S15 S16 S19 S21 S23 S24
+set DAYSH=S02 S07 S11 S17
+set INTSH=S03 S10 S15 S16 S19 S21 S23 S24
 set NXSH=S20 S25 S26 S27
 set FACESHA=6bafb156
 cd /d %W%
@@ -68,7 +68,7 @@ set CASTJSON=%S%\cast.json
 for %%f in (%D% %I% %X%) do "%B%" -b %%f -P %W%\c16r\gap-audit\kit\face2\restcards.py -- %%f >> %LOG% 2>&1
 rem ---- REST DROP-INS (motion / camera / QA threads) ----
 rem REST_DROPINS
-rem ---- motion thread 7vfm7p 20a25987 restmotion.sh (vendored): readers hold real open books, story beats hold-and-snap, capture QA fixes ----
+rem ---- motion thread 7vfm7p ebc80f39 restmotion.sh v2 (vendored; leanguard also fixes pilot S07/S10 lean -> re-rendered): readers hold real open books, story beats hold-and-snap, capture QA fixes ----
 for %%f in (%D% %I% %X%) do call :restmotion %%f
 rem ---- faces headseat v2 FIX (ygfz4h 6bafb156): re-aspect kid split cards, seat heads + arm roots on the body (S11_boy floated +.25 HW in v10 -> S11 re-rendered here) ----
 set HS_SHOTS=S02,S11,S17
@@ -145,6 +145,11 @@ for /f %%c in ('"%G%" rev-parse --short HEAD') do set C=%%c
 echo %date% %time% CHAIN_DONE %C% >> %LOG%
 goto :eof
 :restmotion
+rem motion thread 7vfm7p ebc80f39 restmotion.sh v2 (vendored, same order): leanguard default, S21 stamp propsnap, held books, CALM+beats+NOD, S03 shopkeeper 1-f snap
+"%B%" -b %1 -P %S%\leanguard.py -- %1 >> %LOG% 2>&1
+set "PROPSNAP=O_stamp|1384:1000.35,0.9,0.676|1387:999.85,1.0,0.84|1391:999.85,1.0,0.84|1393:999.85,1.0,0.772|1396:999.85,1.0,0.772|1398:999.85,1.0,0.84|1414:999.85,1.0,0.84|1418:1000.55,1.4,1.11|1423:1000.55,1.4,1.11|1425:1000.55,1.4,1.036|1428:1000.55,1.4,1.036|1430:1000.55,1.4,1.11|1437:1000.55,1.4,1.11|1441:1000.35,0.9,1.11|1444:1000.35,0.9,0.676"
+"%B%" -b %1 -P %S%\propsnap.py -- %1 >> %LOG% 2>&1
+set PROPSNAP=
 set HELD=S17_boy:held_book_open:-1:readbook,S17_fisherman:held_book_open:1:readbook,S17_girl:held_book_open:1:readbook,S23_apprentice:held_book_open:-1:readbook,S26_girl:held_book_open:-1:readbook,S27_fisherman:held_book_open:-1:readbook
 set ARM=read
 set HOLD=0
@@ -152,13 +157,16 @@ set HOLD=0
 set HELD=
 set ARM=
 set HOLD=
+set CALM=S03_bookseller:125-183,S03_shopkeeper:125-183,S15_girl:940-1005,S15_kid:940-1005,S15_teen:940-1005,S16_bookseller:1005-1045,S17_fisherman:1105-1135,S20_customs:1305-1340,S24_kid:1510-1561,S17_boy:1130-1150,S17_girl:1130-1160,S17_c2:1095-1140,S02_girl:4-124,S26_kid:1604-1668
+set BEATS=S02_bookseller:34-70:-:palm_up,S03_bookseller:134-165:hip:palm_up,S15_kid:948-970:tada:tada,S15_girl:950-972:tada:tada,S15_teen:952-972:palm_up:tada,S15_kid:978-1005:chest:chest,S15_girl:980-1005:clasp:clasp,S15_teen:983-1005:chest:hip,S17_c2:1105-1130:clasp:clasp,S19_bookseller:1176-1200:-:point,S19_bookseller:1225-1255:clasp:clasp,S20_customs:1313-1335:out_hip:hip,S21_customs:1360-1378:-:point,S21_customs:1385-1444:hip:grab=O_stamp,S23_printer:1472-1505:tada:tada,S24_kid:1544-1560:tada:tada,S26_grandma:1646-1668:tada:tada,S26_kid:1648-1670:tada:palm_up
+set NOD=S27_fisherman:1670-1786:14:4,S02_kid:10-124:16:4
 set SNAP=3
-set BEATS=S02_bookseller:34-70:-:palm_up,S15_kid:948-970:tada:tada,S15_girl:950-972:tada:tada,S15_teen:952-972:palm_up:tada,S15_kid:978-1005:chest:chest,S15_girl:980-1005:clasp:clasp,S15_teen:983-1005:chest:hip,S19_bookseller:1176-1200:-:point,S19_bookseller:1225-1255:clasp:clasp,S20_customs:1313-1335:out_hip:hip,S21_customs:1360-1392:-:point,S21_customs:1398-1440:hip:palm_up,S23_printer:1472-1505:tada:tada,S24_kid:1544-1560:tada:tada,S26_grandma:1646-1668:tada:tada,S26_kid:1648-1670:tada:palm_up
 "%B%" -b %1 -P %S%\beatpose.py -- %1 >> %LOG% 2>&1
-set BEATS=S21_customs:1385-1444:-:grab=O_stamp,S03_bookseller:134-165:hip:palm_up,S03_shopkeeper:146-182:out_hip:out_hip,S17_c2:1105-1130:clasp:clasp
-set CALM=S15_girl:940-980,S15_kid:940-980,S17_boy:1130-1150,S17_girl:1130-1160,S02_girl:90-115,S26_kid:1640-1672
+set CALM=
+set NOD=
+set BEATS=S03_shopkeeper:146-182:-:tada
+set SNAP=1
 "%B%" -b %1 -P %S%\beatpose.py -- %1 >> %LOG% 2>&1
 set BEATS=
-set CALM=
 set SNAP=
 goto :eof

@@ -42,6 +42,11 @@ if kids and os.environ.get('RC_KIDS', '1') != '0':
     import bean16
     done = bean16.kidpost(kids)
     print('RESTCARDS kidpost', kids, '->', done)
+    # kidpost lets hp ride the body stretch -> kid heads float +.06..+.13 HW; re-seat them (headseat FIX, same shots only)
+    import runpy
+    os.environ['HS_SHOTS'] = ','.join(sorted({k[:3] for k in kids})); sys.argv = [sys.argv[0], '--', 'FIX']
+    try: runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'headseat.py'), run_name='headseat')
+    except SystemExit as e: print('RESTCARDS headseat exit', e.code)
 sc['restcards'] = 1
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print('RESTCARDS done', OUT, 'images', tot, 'kids', len(kids))

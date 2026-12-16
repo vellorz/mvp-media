@@ -22,7 +22,8 @@ nt = S.node_tree
 K = float(os.environ.get('V4K', '.24'))      # kid ink vs ORIGINAL widths (gap thread: Rick .6*sqrt(head px), kids x.37)
 A = float(os.environ.get('V4A', '.30'))      # adult ink vs original (x.45)
 LEGS = os.environ.get('V4LEGS', '1') == '1'   # legs (id 9) get the same fill + exact cut (46 s bottom-outline notches)
-ARMW = float(os.environ.get('V4ARMW', '.85')) # arm line bevel factor (Rick arm = 1.0-1.3x torso ink)
+ARMW = float(os.environ.get('V4ARMW', '.85'))
+MATTE = os.environ.get('V4MATTE', '1') == '1'  # AG T252: Rick torsos have NO specular strip (0/9) -> char card Principled specular 0 # arm line bevel factor (Rick arm = 1.0-1.3x torso ink)
 FILL = int(os.environ.get('V4FILL', '10'))
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 SAVE = os.environ.get('V4SAVE') == '1' or 'SAVE' in argv
@@ -46,6 +47,13 @@ for i in kids:
 for d in {o.data for o in bpy.data.objects if o.type == 'CURVE' and o.pass_index == 14 and o.data.bevel_depth > 0}:
     if not d.get('v4_bev'): d['v4_bev'] = d.bevel_depth
     d.bevel_depth = d['v4_bev'] * ARMW
+nm = 0
+if MATTE:
+    for m in {sl.material for i in insts for o in bpy.data.objects if o.name.startswith(i + '_') for sl in getattr(o, 'material_slots', []) if sl.material and sl.material.node_tree}:
+        for nd in m.node_tree.nodes:
+            if nd.type == 'BSDF_PRINCIPLED' and nd.inputs['Specular IOR Level'].default_value > 0:
+                nd.inputs['Specular IOR Level'].default_value = 0.0; nm += 1
+print('V4INK matte materials', nm)
 print('V4INK ids: arms->14', na, '| kids', kids, 'objs', nk)
 
 if S.get('v4ink'):

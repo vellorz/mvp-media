@@ -71,6 +71,23 @@ rem REST_DROPINS
 rem ---- motion thread 7vfm7p 20a25987 restmotion.sh (vendored): readers hold real open books, story beats hold-and-snap, capture QA fixes ----
 for %%f in (%D% %I% %X%) do call :restmotion %%f
 rem REST_DROPINS_CAMERA
+rem ---- camera thread alpiq3 5212c5e (vendored): camrick v16.3 on the rest shots only, dives land 16 f before the cut, pair framing, S03 keep-in-view ----
+set DIVEHOLD=0
+set KEEP=
+set KICKS=S11:746
+set SHOTS=S02,S17
+"%B%" -b %D% -P %S%\camrick163.py -- %D% >> %LOG% 2>&1
+set SHOTS=S03,S15,S16,S19,S21,S23,S24
+"%B%" -b %I% -P %S%\camrick163.py -- %I% >> %LOG% 2>&1
+set SHOTS=S20,S25,S26,S27
+"%B%" -b %X% -P %S%\camrick163.py -- %X% >> %LOG% 2>&1
+set SHOTS=
+set DIVEHOLD=
+for %%f in (%D% %I% %X%) do "%B%" -b %%f -P %S%\cam2\divehold.py -- %%f >> %LOG% 2>&1
+"%B%" -b %D% -P %S%\cam2\pairfix.py -- %D% S02 >> %LOG% 2>&1
+"%B%" -b %I% -P %S%\cam2\pairfix.py -- %I% S15 >> %LOG% 2>&1
+"%B%" -b %X% -P %S%\cam2\pairfix.py -- %X% S26 >> %LOG% 2>&1
+"%B%" -b %I% -P %S%\cam2\keepwin.py -- %I% "S03:140-156:bookseller+shopkeeper" >> %LOG% 2>&1
 echo ok> %W%\rest_prep.ok
 :gate
 set INKSHDIR=%W%\c16n\gap-audit\kit\face2\ink

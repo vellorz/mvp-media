@@ -187,6 +187,20 @@ def _chars(shot):   # character instances (roots with a _hp head) + their parts 
     for c in bpy.data.collections:
         if c.name.startswith("HELD_" + shot + "_"): out += [o for o in c.all_objects if o not in out]
     return out
+def _movers(shot, ch, a, b):   # S251: shot props that MOVE within the clip (postman's letter entering the mailbox) belong to the
+    c = bpy.data.collections.get("CHR_" + shot)   # character layer: in the masks, out of the static plate
+    if not c: return []
+    keep = set(o.name for o in ch); cand = [o for o in c.all_objects if o.name not in keep and not o.name.endswith("_SHW") and o.type in ("MESH", "CURVE", "FONT", "SURFACE", "EMPTY")]
+    fs = sorted(set([a, (a + b) // 2, b] + list(range(a, b + 1, 4)))); M = {}
+    for f in fs:
+        sc.frame_set(f)
+        for o in cand: M.setdefault(o.name, []).append(o.matrix_world.copy())
+    out = []
+    for o in cand:
+        m = M[o.name]
+        if any(max(abs(m[i][r][k] - m[0][r][k]) for r in range(3) for k in range(4)) > 1e-3 for i in range(1, len(m))): out.append(o)
+    if out: print("KF movers", shot, a, b, [o.name for o in out][:12], flush=True)
+    return out
 if E("KFPLATE", "0") == "1":
     PST = int(E("PLSTEP", "1")); sc.cycles.samples = int(E("PLSPP", E("KFSPP", "48")))
     for cl in clips:
@@ -322,7 +336,7 @@ if E("KFLOCK", "0") == "1":
         need_os = float(fit.get("need_overscan", 1.0)); need_res = float(fit.get("need_res", 1.0))
         route = E("LKROUTE", "") or ("B" if (need_res > RB or need_os > RB) else "A")
         OS = max(OS0, need_os * 1.02 - 1)
-        ch = _chars(shot); keep = set(o.name for o in ch); vis = {o.name: (o.visible_camera, o.visible_shadow) for o in ch}
+        ch = _chars(shot); ch += _movers(shot, ch, a, b); keep = set(o.name for o in ch); vis = {o.name: (o.visible_camera, o.visible_shadow) for o in ch}
         rx, ry = sc.render.resolution_x, sc.render.resolution_y
         lockf = a if route == "A" else b   # route B: characters keyed at the END (close-up) framing, so the layer only shrinks
         lk, ld = _lockcam(cam, lockf, shot); sc.camera = lk; _sv = []; _bind(cam, lk, True, _sv)

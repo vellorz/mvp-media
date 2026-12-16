@@ -130,6 +130,14 @@ def fix_s10():
         key_world_mat(j, f, M)
     for f in (649, 650): key_world_mat(j, f, held)
     sort_keys(h); sort_keys(j)
+    o31 = O.get('S10_printer_h31')                     # free hand: 17 cm one-frame out-and-back spike at 678 (clipgate JUMP)
+    if o31:
+        pin_sorted(o31, 582, 696)
+        for f in range(660, 694):
+            p0, p1, p2 = wp(o31, f), wp(o31, f + 1), wp(o31, f + 2)
+            if (p1 - p0).length > .10 and (p2 - p1).length > .10 and (p2 - p0).length < .5 * (p1 - p0).length:
+                key_world_loc(o31, f + 1, p0.lerp(p2, .5)); sort_keys(o31)   # one-frame out-and-back spike = glitch, not a pose
+                LOG.append('S10 free hand one-frame spike at %d removed (%.2f m out and back)' % (f + 1, (p1 - p0).length)); break
     cam = O.get('cam_S10')
     if cam and E('GRIPS', '1') == '1':                 # held pose (upstream heldprop) put the mitten mid-sheet: move it to the edge
         LOG.append('S10 sheet: ' + fix_grips('S10', j, 639 + LF, 696, cam, covers=[j], ch='S10_printer', hands=('_h3-1',)))

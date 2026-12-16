@@ -51,11 +51,13 @@ SH = json.loads(sc.get('snaphold', '{}')) if isinstance(sc.get('snaphold', '{}')
 def reg(ch, *fs):   # clipgate exempts JUMP at s-1..s+2 for every frame listed in sc['snaphold'][ch] (Rick snap corners, not glitches)
     SH.setdefault(ch, []); SH[ch] = sorted(set(SH[ch]) | {int(f) for f in fs})
 
+OUT_ = {}
 def target(ch, sd, pose, f, cam, HW, d):
     sc.frame_set(f)
     R = cam.matrix_world.to_3x3(); cr = R @ Vector((1, 0, 0)); cu = R @ Vector((0, 1, 0)); cf = R @ Vector((0, 0, 1))
     C = (O.get(ch + '_lean') or O[ch]).matrix_world.translation
-    s0 = O[ch + '_ap' + sd].matrix_world.translation.copy(); out = 1.0 if (s0 - C).dot(cr) >= 0 else -1.0
+    s0 = O[ch + '_ap' + sd].matrix_world.translation.copy()
+    out = OUT_.setdefault((ch, sd), 1.0 if (s0 - C).dot(cr) >= 0 else -1.0)   # side fixed per beat (S20 1329: a shoulder near the body centre flipped sides for 1 f)
     if pose.startswith('grab='):   # hand ON a moving set prop every frame (QA GRIP: a stamp that moves with no hand on it)
         ob = O[pose[5:]]; bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
         hp_ = sum(bb, Vector()) / 8; hp_.z = max(v.z for v in bb) + float(E('GRABUP', .02))   # mitten rests ON the knob, not in it
@@ -107,7 +109,7 @@ for spec in [x for x in E('BEATS', '').split(',') if x.strip()]:
     d = next((x for x in O if x.name.startswith(ch + '_d_') and x.type == 'MESH'), None); HW = d.dimensions.x * 810 / 1024 if d else .3
     for sd, pose in (('-1', pl), ('1', pr)):
         if pose == '-' or (pose not in P and not (pose.startswith('grab=') and O.get(pose[5:]))) or not O.get(ch + '_ap' + sd): continue
-        objs = [O.get(ch + n + sd) for n in ('_h3', '_b3', '_b3b')]
+        OUT_.pop((ch, sd), None); objs = [O.get(ch + n + sd) for n in ('_h3', '_b3', '_b3b')]
         before, after = {}, {}
         for o in objs:   # the pose just outside the snap window, read before wiping
             if o: sc.frame_set(a - SNAP); before[o.name] = o.matrix_world.translation.copy(); sc.frame_set(b + SNAP); after[o.name] = o.matrix_world.translation.copy()
@@ -131,5 +133,21 @@ for spec in [x for x in E('BEATS', '').split(',') if x.strip()]:
                     if o_: key_hide(o_, b + SNAP, hid)
         reg(ch, a - SNAP, a, a + 1, b, b + SNAP)
         print('BEATPOSE %s side %s %s %d-%d (snap %d f)' % (ch, sd, pose, a, b, SNAP))
+# NOD "CH:a-b:step:deg": a held reader/listener gets Rick body snaps (rickprobe RATE: Rick 1.5-2.5 pose changes/s; S27 reader
+# frozen 120 f): the torso lean snaps (2 f) between alternating small angles every `step` frames and holds dead still between.
+import random
+for spec in [x for x in E('NOD', '').split(',') if x.strip()]:
+    ch, span, step, deg = spec.strip().split(':'); a, b = (int(v) for v in span.split('-')); step = int(step); deg = math.radians(float(deg))
+    ln = O.get(ch + '_lean')
+    if not ln: continue
+    a_ = act(ln); fc = a_.fcurves.find('rotation_euler', index=1) or a_.fcurves.new('rotation_euler', index=1)
+    base = fc.evaluate(a); rnd = random.Random(hash(ch) & 0xffff); f = a; sgn = 1; v = base
+    for k in [k for k in fc.keyframe_points if a < k.co[0] < b][::-1]: fc.keyframe_points.remove(k)
+    kins(fc, a, base, 'LINEAR'); fs = [a]
+    while f + step + 2 < b:
+        f += step + rnd.randint(-3, 3); nv = base + sgn * deg * rnd.uniform(.6, 1.0); sgn = -sgn
+        kins(fc, f, v, 'LINEAR'); kins(fc, f + 2, nv, 'LINEAR'); v = nv; fs += [f, f + 2]
+    kins(fc, b, v, 'LINEAR'); reg(ch, *fs)
+    print('BEATPOSE nod', ch, a, b, len(fs), 'snaps')
 sc['snaphold'] = json.dumps(SH)
 sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('BEATPOSE_OK', OUT)

@@ -18,10 +18,11 @@
 #   NOHOLD   shot >= 45 f and the character never holds >= 5 f (constant motion)
 #   FLICKER  >= 3 alternating 1-frame move/hold pairs in a row (jitter, not a snap)
 import bpy, json, sys, os, re, statistics as st
+from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
 A = sys.argv[sys.argv.index('--') + 1:]
 OUT = A[0]; SHOTS = A[1].split(',')
-E = os.environ.get; HW = float(E('HW', .35)); LONG = int(E('LONG', 7)); RATE_LO = float(E('RATE_LO', .75)); RATE_HI = float(E('RATE_HI', 3.5)); HOLDMIN = int(E('HOLDMIN', 6)); MOVE = float(E('MOVE', .01)); SLOW = float(E('SLOW', .025)); W = 1080
+E = os.environ.get; SPACE = E('SPACE', 'world'); HW = float(E('HW', .35)); LONG = int(E('LONG', 7)); RATE_LO = float(E('RATE_LO', .75)); RATE_HI = float(E('RATE_HI', 3.5)); HOLDMIN = int(E('HOLDMIN', 6)); MOVE = float(E('MOVE', .01)); SLOW = float(E('SLOW', .025)); W = 1080
 sc = bpy.context.scene; O = bpy.data.objects
 SH = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else {k: list(v) for k, v in sc['shots'].items()}
 
@@ -54,7 +55,13 @@ for s in SHOTS:
             inview = False
             for k, o in P[r.name].items():
                 wp = o.matrix_world.translation
-                tr[r.name][k].append(wp - rp)            # world, relative to the character root: camera + locomotion removed
+                if SPACE == 'screen':   # card-plane: 2D offset from the body on screen, in projected head widths (removes camera swing, billboard turn, parallax)
+                    bw = (P[r.name].get('_lean') or P[r.name]['_hp']).matrix_world.translation
+                    c0 = w2c(sc, cam, bw); c1 = w2c(sc, cam, bw + cam.matrix_world.to_3x3() @ Vector((HW, 0, 0)))
+                    sx = max(abs(c1.x - c0.x), 1e-6); v2 = w2c(sc, cam, wp)
+                    tr[r.name][k].append(Vector(((v2.x - c0.x) / sx, (v2.y - c0.y) * 9 / 16 / sx, 0)) if k != '_lean' else (wp - rp) / HW * HW)
+                else:
+                    tr[r.name][k].append(wp - rp)            # world, relative to the character root: camera + locomotion removed
                 v = w2c(sc, cam, wp); inview |= (0 <= v.x <= 1 and 0 <= v.y <= 1 and v.z > 0)
             vis[r.name].append(inview)
     res[s] = {}
@@ -67,13 +74,15 @@ for s in SHOTS:
             db = base[i] - base[i - 1]; m = 0.0
             for k, t in T.items():
                 d = t[i] - t[i - 1]
+                if SPACE == 'screen' and k != '_lean':
+                    m = max(m, d.length); continue                  # already body-relative, in head widths
                 if k not in ('_lean', '_hp'): d = d - db             # limbs relative to the body
                 m = max(m, d.length / HW)
             sp.append(round(m, 4)); loco.append(round((rootp[rn][i] - rootp[rn][i - 1]).length / HW, 4))
         walking = [l > .02 for l in loco]
         mv = [x > MOVE for x in sp]; R = runs(mv)
         holds = [k for m, k in R if not m]; moves = [k for m, k in R if m]
-        hz = [round(p.z / HW, 3) for p in T['_hp']]
+        hz = [round((p.y if SPACE == 'screen' else p.z / HW), 3) for p in T['_hp']]
         res[s][rn] = dict(frames=n, active=round(sum(mv) / n, 2), walk_frac=round(sum(walking) / n, 2), holds=holds, moves=moves, speed=sp, loco=loco, head_z_hw=hz)
         i0 = f1
         for m, k in R:

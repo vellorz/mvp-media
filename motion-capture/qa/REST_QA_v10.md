@@ -21,3 +21,20 @@ v10 is close to Rick overall: median move 3-5 f, longest holds 9-15 f per charac
 - LONG MOVES (one gesture eased over > 8 f): S03 bookseller 135-163 (29 f) + 171-183, S03 shopkeeper 143-162 + 166-183 (S03 is the worst shot: both characters moving 61-68 % of the time), S21 customs 1393-1413 (21 f), S17 c2 1109-1127 and fisherman 1108-1125 (18-19 f), S27 fisherman 1671-1683, S15 girl/kid 951-963, S16 bookseller 1033-1042. Fix: snaphold on these spans (split into 3-5 f snaps between holds).
 - DRIFT (slow continuous float > 10 f): S15 teen 972-981, S19 bookseller 1233-1243, S23 printer 1472-1491, S24 kid 1532-1552. Fix: idlefloor/HOLDSWAY off or hold dead still there.
 - No walkers in the rest shots on this copy (all roots still), so walk cadence/bob doesn't apply. If S24-S26 crowd should walk, walkrig didn't fire.
+
+## Re-probe 2: rvk7n_cloud_rest_motion.blend (motion 7vfm7p 20a25987, ~02:50Z). GRIP exempt: H_jdrop pages, W_barw (FX)
+FIXED: GRIP S21 stamp, all PROPHID (limbread PASS), BOB S15 girl/kid + S17 boy/girl.
+STILL BLOCKING:
+- CLIP S03 shopkeeper h31 144-150 (13.5 cm, worse); S21 O_stamp/knob 1436-1437 in set mesh; NEW S21 customs h31 1383 (2.5 cm).
+- BOB S02 girl .15, S17 c2 .11, S26 kid .10; NEW S15 teen "only this character bobs" .08.
+- JUMP REGRESSION 3 -> 32 single-frame hand spikes, often in pairs 3 f apart (S15 girl 947/950-953/980, kid 970/973, teen 949/952, S19 bookseller 1173/1176 + 1255, S24 kid 1541/1544, S02 bookseller 34, S03 shopkeeper 143, S17 c2 1105, S20 customs 1335, S26 kid 1645). Looks like the new pose/CALM keys leave a one-frame out-and-back on the hand targets.
+- FRAME_PAIR S02/S15/S26 + SHADOWCARD x301: unchanged (camera/sets, not in copy).
+UN-RICK (rickprobe 18 -> 14): S03 still worst (bookseller 132-164 33 f, shopkeeper 143-164 + 167-183). rickprobe measures in WORLD space relative to the character root, so camera swing can't cause it: the S03 characters' heads/hands really move for 20-33 f. NEW: S21 customs moves continuously 1383-1447 (65 f) with the stamp: Rick would snap stamp down / hold / snap up. Drifts left: S15 kid/teen 963-983, S24 kid 1532-1555. Long: S20 customs 1320-1333, S15 girl 967-980.
+
+## FINAL GATE: rvk7n_cloud_rest_motion_v2.blend (motion 7vfm7p ebc80f39, ~04:15Z)
+- clipgate: CLIP 0, GRIP 0 (pages/bars FX exempt), JUMP 0, BOB 0. Left: FRAME_PAIR S02/S15/S26 (camera passes not in copy) + SHADOWCARD x301 (csoff not in copy) -> must clear in chain_rvk7r.
+- limbread: PASS (0).
+- rickprobe, two measurements: WORLD (body-relative, world) 15 flags; SCREEN (SPACE=screen: 2D offset from the body in projected head widths, removes camera swing/billboard/parallax) 13 flags.
+  CONFIRMED in both (real, un-Rick long moves; Rick snaps 1-6 f): S03 shopkeeper 166-183 (18 f), S03 bookseller ~172-183 (10-12 f), S21 customs 1438-1447 (10 f) + stamping motion 1383-1418, S17 c2 ~1117-1127, S17 fisherman 1117-1125, S20 customs 1320-1331 (12 f), S16 bookseller 1033-1042 (10 f), S15 girl 973-980, S02 girl 82-89 (8 f, marginal).
+  NOT confirmed (artefact of one measurement): S03 bookseller 132-164 and shopkeeper 143-164 long moves (world only -> card/parallax, motion thread was right), S15 kid/teen + S24 kid drifts (world only), S17 boy/girl 1117-1125 (screen only, all 4 chars move together = camera/billboard).
+- Verdict: motion side PASSES the blocking gates. Rick-timing polish (optional, non-blocking): snaphold the confirmed spans above.

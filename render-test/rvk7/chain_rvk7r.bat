@@ -45,6 +45,8 @@ set D=%W%\rvk7r_day.blend
 set I=%W%\rvk7r_interior.blend
 rem ---- 4th blend: night exteriors (sets yzrarr 248adb65) ----
 "%B%" -b %N% -P %S%\rickfinish_post.py -- MODE=night GLOWMIX=-0.35 SAVE=%X% >> %LOG% 2>&1
+rem nightxcomp: rickfinish re-run after nofs cut the image feed of inksh_mix (white frames, cloud Dec 16)
+"%B%" -b %X% -P %S%\nightxcomp.py >> %LOG% 2>&1
 "%B%" -b %X% -P %S%\nightext.py -- SAVE=%X% >> %LOG% 2>&1
 rem day street S02/S17: hex ground -> stone (sets optional line)
 "%B%" -b %D% -P %S%\nightext.py -- NXSHOTS=S02,S17 NXMATTE=0 NXQC1=.46,.43,.39 NXQC2=.36,.34,.31 NXFLOOROBJ= SAVE=%D% >> %LOG% 2>&1

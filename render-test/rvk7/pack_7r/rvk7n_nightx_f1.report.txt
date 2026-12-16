@@ -1,5 +1,0 @@
-libs []
-made_local 0
-missing_images 0 []
-sequence_or_movie_images []
-parts 3

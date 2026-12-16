@@ -37,7 +37,7 @@ prep_one(){ # $1 = D | I | X ; each blend independent (run the three in parallel
        bl "$D" "$S/nightext.py" -- NXSHOTS=S02,S17 NXMATTE=0 NXQC1=.46,.43,.39 NXQC2=.36,.34,.31 NXFLOOROBJ= SAVE="$D";;
     I) f=$I; HSS=S03,S10,S15,S16,S19,S21,S23,S24; CAMS=S03,S15,S16,S19,S21,S23,S24; PAIR=S15; cp -f "$W/rvk7n_interior.blend" "$I";;
     X) f=$X; HSS=S20,S25,S26,S27; CAMS=S20,S25,S26,S27; PAIR=S26
-       bl "$N" "$S/rickfinish_post.py" -- MODE=night GLOWMIX=-0.35 SAVE="$X"; bl "$X" "$S/nightext.py" -- SAVE="$X";;
+       bl "$N" "$S/rickfinish_post.py" -- MODE=night GLOWMIX=-0.35 SAVE="$X"; bl "$X" "$S/nightxcomp.py"; bl "$X" "$S/nightext.py" -- SAVE="$X";;
   esac
   log PREP_START $k
   ( unset CASTJSON; bl "$f" "$W/c16r/gap-audit/kit/face2/restcards.py" -- "$f" )   # CASTJSON unset: restcards uses its own restcards_kinds.json (cast.json made it find 0 kids)

@@ -24,8 +24,10 @@ FIX (arg), before the check:
      get the same move (they hang just under the head). _SHW twins and shared actions handled once. Seated on the WORST frame.
   3) arm roots off the body -> moved onto the torso just under the head, inside the opaque row.
   4) every frame FACE would flag: the arm's hook empties b3, b3b, h3 get a location key pushed out sideways until the drawn
-     curve clears (up to 4 tries per frame)."""
-import bpy, sys, os, re, json
+     curve clears (up to 4 tries per frame).
+  5) stale v10 head-fit keys (<inst>_hp delta_location inside the shot) dropped and headpass fit re-run on the current motion
+     (BOB; HS_REFIT=0 off)."""
+import bpy, sys, os, re, json, runpy
 import numpy as np
 from mathutils import Vector
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -93,6 +95,7 @@ def measure(n):
     for sx in (-1, 1):
         ap, n3 = O.get(f'{n}_ap{sx}'), O.get(f'{n}_n3{sx}')
         if ap is None or n3 is None or n3.hide_render: continue
+        if gripping(n, sx): continue   # hand on a prop (stamp, journal, held book): a gesture with the prop, not a free raised arm
         sg = 1 if (ap.matrix_world.translation - H).dot(side) >= 0 else -1
         hand = next((c for c in O if c.name.startswith(f'{n}_h3{sx}_hand') and '_SHW' not in c.name and not c.hide_render), None)
         if hand is not None:   # hand ON the face (mouth/cheek/chin touch) = a deliberate gesture, not an arm across the face
@@ -106,6 +109,42 @@ def measure(n):
                 if x < xc: need = max(need, xc + .04 - x)
         if need > 0: cross[sx] = need
     return dict(gap=(along - hw / 2) / hw, lat=lat / hw, arms=arms, hw=hw, H=H, T=T, up=up, side=side, cross=cross, sg={sx: (1 if (O[f'{n}_ap{sx}'].matrix_world.translation - H).dot(side) >= 0 else -1) for sx in (-1, 1) if O.get(f'{n}_ap{sx}')})
+def _anim(o):
+    while o:
+        if (o.animation_data and o.animation_data.action) or o.constraints: return True
+        o = o.parent
+    return False
+PROPS = [o for o in O if o.type == 'MESH' and not re.match(r'S\d\d_', o.name) and max(o.dimensions) < 1.2 and _anim(o)]
+def gripping(n, sx):
+    """the raised hand holds / touches a moving prop (clipgate GRIP .09 m): never push it off the prop"""
+    h = O.get(f'{n}_h3{sx}')
+    if h is None: return False
+    p = h.matrix_world.translation
+    for o in PROPS:
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
+        q = Vector([min(max(p[i], lo[i]), hi[i]) for i in range(3)])
+        if (q - p).length < .12: return True
+    return False
+def keep_orig(o):
+    """first touch: store the hook's own location keys, so a later FIX starts from the motion pass's keys, not from old pushes"""
+    if 'hs_orig' in o or not (o.animation_data and o.animation_data.action): return
+    o['hs_orig'] = json.dumps([[fc.array_index, [[k.co.x, k.co.y, k.handle_left.x, k.handle_left.y, k.handle_right.x, k.handle_right.y,
+        k.interpolation, k.handle_left_type, k.handle_right_type] for k in fc.keyframe_points]]
+        for fc in o.animation_data.action.fcurves if fc.data_path == 'location'])
+def restore_orig(o):
+    if 'hs_orig' not in o: return False
+    act = o.animation_data.action
+    for i, ks in json.loads(o['hs_orig']):
+        fc = act.fcurves.find('location', index=i)
+        if fc is None: continue
+        while len(fc.keyframe_points): fc.keyframe_points.remove(fc.keyframe_points[0], fast=True)
+        fc.keyframe_points.add(len(ks))
+        for kp, (x, y, lx, ly, rx, ry, ip, lt, rt) in zip(fc.keyframe_points, ks):
+            kp.co = (x, y); kp.interpolation = ip; kp.handle_left_type = lt; kp.handle_right_type = rt
+            kp.handle_left = (lx, ly); kp.handle_right = (rx, ry)
+        fc.update()
+    return True
 def curve_pts(o):
     dg = bpy.context.evaluated_depsgraph_get(); oe = o.evaluated_get(dg)
     try: me = oe.to_mesh()
@@ -116,7 +155,9 @@ def armclear(S, n):
     on its own side): its hook empties b3, b3b, h3 are pushed out sideways (keys at that frame, or a new key) until the drawn
     curve clears. Rick: a raised arm goes up BESIDE the head, never across the face."""
     hooks = {sx: [o for o in (O.get(f'{n}_{pn}{sx}') for pn in ('b3', 'b3b', 'h3')) if o is not None] for sx in (-1, 1)}
-    moved = 0
+    moved = 0; push = {}
+    nres = sum(restore_orig(o) for sx in hooks for o in hooks[sx])   # re-run: start from the motion keys (no stacked pushes)
+    if nres: print('HEADSEAT restored hook keys', n, nres)
     for f in range(sh[S][0], sh[S][1] + 1):
         for it in range(4):
             sc.frame_set(f)
@@ -126,8 +167,36 @@ def armclear(S, n):
             for sx, need in m['cross'].items():
                 dw = m['side'] * m['sg'][sx] * need * m['hw']
                 for o in hooks[sx]:
+                    keep_orig(o)
                     dl = (o.parent.matrix_world.inverted().to_3x3() @ dw) if o.parent else dw
                     o.location = o.location + dl; o.keyframe_insert('location', frame=f); moved += 1
+                push.setdefault(sx, {}); push[sx][f] = push[sx].get(f, Vector()) + dw
+    # ease: the per-frame pushes become a smooth envelope (smoothstep ramps over HS_EASE frames each side), so the hand never
+    # jumps on the first/last pushed frame (clipgate JUMP .035 m)
+    R = int(G('HS_EASE', 5)); a0, a1 = sh[S][0], sh[S][1]
+    for sx, P in push.items():
+        if not P: continue
+        dv = sum(P.values(), Vector()); dv = dv.normalized() if dv.length > 1e-9 else Vector((1, 0, 0))
+        mag = {f: v.dot(dv) for f, v in P.items()}
+        env = {}
+        for g, mg in mag.items():
+            for f in range(max(a0, g - R), min(a1, g + R) + 1):
+                t = 1 - abs(f - g) / (R + 1); w = t * t * (3 - 2 * t)
+                env[f] = max(env.get(f, 0.0), mg * w)
+        grip = set()
+        for f in range(a0, a1 + 1):
+            sc.frame_set(f)
+            if gripping(n, sx): grip.add(f)
+        for f in list(env) + [g for g in grip if g not in env]:
+            dg_ = min((abs(f - g) for g in grip), default=99)
+            t = min(1.0, dg_ / (R + 1)); env[f] = env.get(f, 0.0) * t * t * (3 - 2 * t)
+        extra = {f: e - mag.get(f, 0.0) for f, e in env.items() if abs(e - mag.get(f, 0.0)) > 1e-5}
+        base = {}
+        for f in sorted(extra):
+            sc.frame_set(f); base[f] = [(o, o.location.copy(), (o.parent.matrix_world.inverted().to_3x3() @ dv) if o.parent else dv) for o in hooks[sx]]
+        for f in sorted(extra):
+            for o, loc, dlu in base[f]:
+                o.location = loc + dlu * extra[f]; o.keyframe_insert('location', frame=f); moved += 1
     return moved
 def shift(o_name, dw, seen):
     for tw in ('', '_SHW'):
@@ -148,6 +217,25 @@ def shift(o_name, dw, seen):
 def insts(S):
     return sorted(k for k in O.keys() if re.match(re.escape(S) + r'_[^_]+$', k) and (k + '_hp') in O)
 if FIX:
+    # stale head fit: v10's headpass HEADFIT keyed <inst>_hp delta_location against the v10 lean/whole motion; restmotion replaced
+    # that motion, so the old compensation now rides on top as a sawtooth (S17 kids .33 HW, S15 .26 BOB). Drop the in-shot
+    # delta_location keys and re-fit against the motion as it is now (headpass fit = the clipgate BOB metric itself).
+    if G('HS_REFIT', 1):
+        nd = 0
+        for S in want:
+            if S not in sh: continue
+            a, b = sh[S]
+            for n in insts(S):
+                for tw in ('_hp', '_hp_SHW'):
+                    o = O.get(n + tw); ad = o.animation_data if o else None
+                    if not (ad and ad.action): continue
+                    for fc in [c for c in ad.action.fcurves if c.data_path == 'delta_location']:
+                        ks = [k for k in fc.keyframe_points if a <= k.co.x <= b]
+                        for k in reversed(ks): fc.keyframe_points.remove(k, fast=True)
+                        nd += len(ks); fc.update()
+        os.environ['SHOTS'] = ','.join(S for S in want if S in sh)
+        hpmod = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'headpass.py'), run_name='headpass_lib')
+        print('HEADSEAT stale head-fit keys removed', nd); hpmod['fit']()
     nasp = 0
     for S in want:
         for n in insts(S):

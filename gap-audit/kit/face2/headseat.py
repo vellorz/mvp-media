@@ -9,9 +9,9 @@ CHECK, every HS_STEP-th frame of each shot, per visible character with a head ca
   SIDE  head centre off the torso's up line by more than HS_LAT (.45 HW) = head beside the body. FAIL.
   ARM   each arm root (<inst>_ap-1 / _ap1) must fall on an opaque torso pixel (Rick: root just under the head, always ON the
         body). FAIL if in empty space.
-  FACE  a raised arm (visible <inst>_n3+-1 curve) with a control point (b3, b3b, h3) above the mouth line (HS_CHIN -.35 HW
-        from the head centre) closer than HS_CLEAR (.58 HW) to the head's vertical on its own side = arm drawn across the
-        face (Rick: raised arms go up BESIDE the head). FAIL.
+  FACE  the DRAWN raised arm (evaluated <inst>_n3+-1 curve incl. bevel) has a point above the mouth line (HS_CHIN -.35 HW
+        from the head centre) inside the head disc (radius HS_CLEAR .54 HW, measured toward its own side) =
+        arm drawn across the face (Rick: raised arms go up BESIDE the head). FAIL.
   Worst frame per shot -> HEADSEAT WORST lines (for stills). Exit 3 on any FAIL.
 FIX (arg), before the check:
   1) kid split cards: <inst>_btop*/_blegs* planes whose texture aspect is > 10 % taller than the plane (old BSY .82 kid planes
@@ -21,7 +21,8 @@ FIX (arg), before the check:
      location keys, or the static location) so the disc sits on the torso up line at HS_TARGET (-.078); the arm pivots _ap+-1
      get the same move (they hang just under the head). _SHW twins and shared actions handled once. Seated on the WORST frame.
   3) arm roots off the body -> moved onto the torso just under the head, inside the opaque row.
-  4) raised-arm keys (b3, b3b, h3 location keys) that FACE would flag are pushed out to HS_CLEAR on their own side."""
+  4) every frame FACE would flag: the arm's hook empties b3, b3b, h3 get a location key pushed out sideways until the drawn
+     curve clears (up to 4 tries per frame)."""
 import bpy, sys, os, re, json
 import numpy as np
 from mathutils import Vector
@@ -29,7 +30,7 @@ argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 FIX = 'FIX' in argv; OUT = next((a for a in argv if a.endswith('.blend')), None)
 G = lambda k, d: float(os.environ.get(k, d))
 HS_MAX, HS_TARGET, HS_FIXFROM, HS_LAT = G('HS_MAX', .02), G('HS_TARGET', -.078), G('HS_FIXFROM', -.05), G('HS_LAT', .45)
-HS_CLEAR, HS_CHIN = G('HS_CLEAR', .58), G('HS_CHIN', -.35)   # raised-arm points above HS_CHIN (HW from head centre) must sit >= HS_CLEAR HW out on their own side
+HS_CLEAR, HS_CHIN = G('HS_CLEAR', .54), G('HS_CHIN', -.35)   # drawn raised-arm points above HS_CHIN (HW from head centre) must stay outside the head disc (radius HS_CLEAR HW)
 STEP = int(G('HS_STEP', 2)); HS_ARMTOL = G('HS_ARMTOL', .12)   # card-width units, sideways only: a raised arm's root may sit on the shoulder outline
 sc = bpy.context.scene; O = bpy.data.objects
 sh = json.loads(sc['shots']) if isinstance(sc['shots'], str) else {k: list(v) for k, v in sc['shots'].items()}
@@ -86,59 +87,42 @@ def measure(n):
         if ap is None: continue
         u, v = card_uv(t, ap.matrix_world.translation); r = HS_ARMTOL
         arms.append(any(opaque(t, u + du, v + dv) for du in (0, -r / 2, r / 2, -r, r) for dv in (0, -.03)))
-    side = (t.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized(); cross = []
+    side = (t.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized(); cross = {}
     for sx in (-1, 1):
         ap, n3 = O.get(f'{n}_ap{sx}'), O.get(f'{n}_n3{sx}')
         if ap is None or n3 is None or n3.hide_render: continue
         sg = 1 if (ap.matrix_world.translation - H).dot(side) >= 0 else -1
-        for pn in ('b3', 'b3b', 'h3'):
-            P = O.get(f'{n}_{pn}{sx}')
-            if P is None: continue
-            d = P.matrix_world.translation - H
-            if d.dot(up) / hw > HS_CHIN and d.dot(side) * sg / hw < HS_CLEAR - .03: cross.append(f'{pn}{sx}')
-    return dict(gap=(along - hw / 2) / hw, lat=lat / hw, arms=arms, hw=hw, H=H, T=T, up=up, side=side, cross=cross)
+        need = 0.0
+        for P in curve_pts(n3):   # the DRAWN arm (evaluated hooks + bevel), not the hook empties
+            d = P - H; u = d.dot(up) / hw; x = d.dot(side) * sg / hw
+            if u > HS_CHIN and u * u < HS_CLEAR ** 2:
+                xc = (HS_CLEAR ** 2 - u * u) ** .5     # head disc (radius HS_CLEAR) edge at this height
+                if x < xc: need = max(need, xc + .04 - x)
+        if need > 0: cross[sx] = need
+    return dict(gap=(along - hw / 2) / hw, lat=lat / hw, arms=arms, hw=hw, H=H, T=T, up=up, side=side, cross=cross, sg={sx: (1 if (O[f'{n}_ap{sx}'].matrix_world.translation - H).dot(side) >= 0 else -1) for sx in (-1, 1) if O.get(f'{n}_ap{sx}')})
+def curve_pts(o):
+    dg = bpy.context.evaluated_depsgraph_get(); oe = o.evaluated_get(dg)
+    try: me = oe.to_mesh()
+    except RuntimeError: return []
+    pts = [oe.matrix_world @ v.co for v in me.vertices]; oe.to_mesh_clear(); return pts
 def armclear(S, n):
-    """raised-arm curve points (b3, b3b, h3 keys) above the mouth line pushed out beside the head on their own side
-    (Rick: a raised arm goes up BESIDE the head, never across the face)."""
-    objs = [(sx, O.get(f'{n}_{pn}{sx}')) for sx in (-1, 1) for pn in ('b3', 'b3b', 'h3')]
-    objs = [(sx, o) for sx, o in objs if o is not None and o.animation_data and o.animation_data.action and O.get(f'{n}_ap{sx}')]
-    frames = sorted({int(round(k.co.x)) for sx, o in objs for fc in o.animation_data.action.fcurves if fc.data_path == 'location'
-                     for k in fc.keyframe_points if sh[S][0] - 2 <= k.co.x <= sh[S][1] + 2})
-    todo = []
-    for f in frames:
-        sc.frame_set(f); m = measure(n)
-        if not m: continue
-        for sx, o in objs:
-            if not any(abs(k.co.x - f) < .5 for fc in o.animation_data.action.fcurves if fc.data_path == 'location' for k in fc.keyframe_points): continue
-            H, up, side, hw = m['H'], m['up'], m['side'], m['hw']
-            sg = 1 if (O[f'{n}_ap{sx}'].matrix_world.translation - H).dot(side) >= 0 else -1
-            d = o.matrix_world.translation - H; x = d.dot(side) * sg / hw
-            if d.dot(up) / hw > HS_CHIN and x < HS_CLEAR:
-                dw = side * sg * (HS_CLEAR - x) * hw
-                todo.append((o, f, (o.parent.matrix_world.inverted().to_3x3() @ dw) if o.parent else dw))
-    for o, f, dl in todo:
-        for fc in o.animation_data.action.fcurves:
-            if fc.data_path != 'location': continue
-            for k in fc.keyframe_points:
-                if abs(k.co.x - f) < .5: k.co.y += dl[fc.array_index]; k.handle_left.y += dl[fc.array_index]; k.handle_right.y += dl[fc.array_index]
-            fc.update()
-    # between moved and unmoved keys the curve can still swing across the face: key the in-between frames that do
-    ins = 0
-    if not todo: return 0
+    """drawn raised arm (<inst>_n3+-1 curve) crossing the face (above the mouth line, inside HS_CLEAR of the head's vertical
+    on its own side): its hook empties b3, b3b, h3 are pushed out sideways (keys at that frame, or a new key) until the drawn
+    curve clears. Rick: a raised arm goes up BESIDE the head, never across the face."""
+    hooks = {sx: [o for o in (O.get(f'{n}_{pn}{sx}') for pn in ('b3', 'b3b', 'h3')) if o is not None] for sx in (-1, 1)}
+    moved = 0
     for f in range(sh[S][0], sh[S][1] + 1):
-        sc.frame_set(f)
-        if not visible(O[n]): continue
-        m = measure(n)
-        if not m or not m['cross']: continue
-        for sx, o in objs:
-            if f'{o.name[len(n) + 1:]}' not in m['cross']: continue
-            H, up, side, hw = m['H'], m['up'], m['side'], m['hw']
-            sg = 1 if (O[f'{n}_ap{sx}'].matrix_world.translation - H).dot(side) >= 0 else -1
-            d = o.matrix_world.translation - H; x = d.dot(side) * sg / hw
-            dw = side * sg * (HS_CLEAR - x) * hw
-            dl = (o.parent.matrix_world.inverted().to_3x3() @ dw) if o.parent else dw
-            o.location = o.location + dl; o.keyframe_insert('location', frame=f); ins += 1
-    return len(todo) + ins
+        for it in range(4):
+            sc.frame_set(f)
+            if not visible(O[n]): break
+            m = measure(n)
+            if not m or not m['cross']: break
+            for sx, need in m['cross'].items():
+                dw = m['side'] * m['sg'][sx] * need * m['hw']
+                for o in hooks[sx]:
+                    dl = (o.parent.matrix_world.inverted().to_3x3() @ dw) if o.parent else dw
+                    o.location = o.location + dl; o.keyframe_insert('location', frame=f); moved += 1
+    return moved
 def shift(o_name, dw, seen):
     for tw in ('', '_SHW'):
         o = O.get(o_name + tw)
@@ -235,7 +219,7 @@ for S in want:
             if m['gap'] > HS_MAX: why.append('SEAT gap %+.3f' % m['gap'])
             if m['lat'] > HS_LAT: why.append('SIDE %.2f' % m['lat'])
             if m['arms'] and not all(m['arms']): why.append('ARM root off body')
-            if m['cross']: why.append('FACE arm across head ' + ','.join(m['cross']))
+            if m['cross']: why.append('FACE arm across head ' + ','.join('%+d:%.2f' % kv for kv in m['cross'].items()))
             sev = max(m['gap'], m['lat'] - HS_LAT + HS_MAX) + (1 if 'ARM root off body' in why else 0) + (.5 if m['cross'] else 0)
             if sev > worst[0]: worst = (sev, f, n)
             if why:

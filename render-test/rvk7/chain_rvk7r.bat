@@ -17,7 +17,7 @@ set SPP=16
 set DAYSH=S02 S17
 set INTSH=S03 S15 S16 S19 S21 S23 S24
 set NXSH=S20 S25 S26 S27
-set FACESHA=f1c390e8
+set FACESHA=24c5fab6
 cd /d %W%
 echo %date% %time% CHAIN_START %JOB% >> %LOG%
 :wait

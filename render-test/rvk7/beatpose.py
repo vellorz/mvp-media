@@ -73,7 +73,15 @@ def target(ch, sd, pose, f, cam, HW, d):
     if pose == 'tuck':
         hp_ = C + cu * ((s0 - C).dot(cu) - .68 * HW) + cr * (out * .12 * HW); el = s0 + cu * (-.42 * HW) + cr * (out * .04 * HW)
     if front: hp_ = hp_ + cf * (FRONT * HW); el = el + cf * (.5 * FRONT * HW)
-    return hp_, s0.lerp(el, ELB), el.lerp(hp_, 1 - ELB), opn
+    m1, m2 = s0.lerp(el, ELB), el.lerp(hp_, 1 - ELB)
+    # faces headseat v2.1: Rick raises arms BESIDE the head. Any arm point at head height sits >= HEADCLR HW from the head's
+    # vertical, on its own side (seated heads sat lower and raised n3 arms crossed the kids' faces).
+    hd = O[ch + '_hp'].matrix_world.translation; clr = float(E('HEADCLR', .58)) * HW
+    def side(q):
+        if (q - hd).dot(cu) < -.55 * HW: return q
+        dx = (q - hd).dot(cr) * out
+        return q + cr * (out * (clr - dx)) if dx < clr else q
+    return side(hp_), side(m1), side(m2), opn
 
 # CALM runs FIRST (before the beats): hands are keyed in world space and parented under _lean, so a lean change after
 # the beats would swing the held hands (capture re-probe 2: JUMP .30 m S15 girl 950). CALM "CH:a-b": a standing character's body holds still over the span (QA BOB > .10 HW on standing kids: base-combo dips/leans):

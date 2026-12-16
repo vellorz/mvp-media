@@ -4,6 +4,7 @@
 # its grip empty sits on the mitten, its broad face turns to the lens (Rick shows held paper face-on), tucked GAP m behind the mitten
 # card so the mitten overlaps it and reads as a grip.
 #   blender -b X.blend -P heldprop.py -- KF_FRAMES.json ASSET.blend OUT.blend
+#   ARM read: book centred on the body just under the chin (READY HW below the shoulders), mittens on both edges (READW HW out).
 #   ARM chest (default) re-keys the holding arm every frame to a locked carry at the chest in front of the torso; ARM=keep leaves it.
 #   TWOHAND 1 (default): the free hand also holds the far end of the prop (walkers' free arm otherwise pokes off the body).
 #   env HELD "S11_postman:letter_bundle:1:bag" (shot_char:asset id:side:card to replace), HOLD 2, GAP .02, SCALE 1, TILT 12 (deg, roll)
@@ -13,7 +14,7 @@ import bpy, sys, os, json, math
 from mathutils import Vector, Matrix
 args = sys.argv[sys.argv.index('--') + 1:]; KFJ, ASSET, OUT = args
 E = os.environ.get; sc = bpy.context.scene; O = bpy.data.objects
-HOLD = int(E('HOLD', 2)); GAP = float(E('GAP', .02)); SCALE = float(E('SCALE', 1)); TILT = math.radians(float(E('TILT', 12))); ARM = E('ARM', 'chest'); TWOHAND = E('TWOHAND', '1') == '1'; FRONT = float(E('FRONT', .35))
+HOLD = int(E('HOLD', 2)); GAP = float(E('GAP', .02)); SCALE = float(E('SCALE', 1)); TILT = math.radians(float(E('TILT', 12))); ARM = E('ARM', 'chest'); READY = float(E('READY', .20)); READW = float(E('READW', .34)); TWOHAND = E('TWOHAND', '1') == '1'; FRONT = float(E('FRONT', .35))
 HELD = [h.split(':') for h in E('HELD', 'S11_postman:letter_bundle:1:bag').split(',') if h]
 kf = json.load(open(KFJ))
 
@@ -40,7 +41,8 @@ for ch, aid, sd, card in HELD:
     col = dst.collections[0]; sc.collection.children.link(col); col.name = 'HELD_' + ch + '_' + aid
     objs = list(col.objects); grip = next((o for o in objs if o.name.startswith('grip_hand')), None) or next((o for o in objs if o.name.startswith('grip_')), None)
     piv = O.new('HELD_' + ch, None); col.objects.link(piv)
-    g0 = grip.location.copy() if grip else Vector()
+    grips = [o for o in objs if o.name.startswith('grip_')]
+    g0 = (sum((o.location for o in grips), Vector()) / len(grips)) if len(grips) > 1 else (grip.location.copy() if grip else Vector())   # 2-grip props: centre between the hands
     for o in objs:
         if o.parent is None: o.parent = piv; o.location = (o.location - g0) * SCALE; o.scale = o.scale * SCALE
     f0, f1 = min(frames) - HOLD, max(frames) + HOLD
@@ -50,6 +52,19 @@ for ch, aid, sd, card in HELD:
     for f in range(f0, f1 + 1):
         sc.frame_set(f)
         R = cam.matrix_world.to_3x3().normalized(); cf = R @ Vector((0, 0, 1)); cr = R @ Vector((1, 0, 0)); cu = R @ Vector((0, 1, 0))
+        BC = None
+        if ARM == 'read' and ap:   # Rick #03 f938 / #23: book held up in front of the chest-chin, open face to the lens, both mittens on its edges
+            s0 = ap.matrix_world.translation.copy(); C = lean.matrix_world.translation; out = 1.0 if (s0 - C).dot(cr) >= 0 else -1.0
+            BC = C + cr * ((s0 - C).dot(cr) * 0) + cu * ((s0 - C).dot(cu) - READY * HW) + cf * (FRONT * HW)
+            BC = BC - cr * (BC - C).dot(cr)   # centred on the body
+            hand = BC + cr * (out * READW * HW); el = s0 + cr * (out * .30 * HW) + cu * (-.50 * HW) + cf * (.4 * FRONT * HW)
+            for o_, w in ((h3, hand), (b3, s0.lerp(el, .93)), (b3b, el.lerp(hand, .07))):
+                if not o_: continue
+                pm = o_.parent.matrix_world @ o_.matrix_parent_inverse if o_.parent else Matrix()
+                o_.location = pm.inverted() @ w; aa = act(o_)
+                for i in range(3):
+                    fc = aa.fcurves.find('location', index=i) or aa.fcurves.new('location', index=i); kins(fc, f, o_.location[i], 'LINEAR')
+            sc.frame_set(f)
         if ARM == 'chest' and ap:   # Rick carriers hold the prop in front at the chest, arm locked, also while walking (AG T147/T150)
             s0 = ap.matrix_world.translation.copy(); C = lean.matrix_world.translation
             out = 1.0 if (s0 - C).dot(cr) >= 0 else -1.0
@@ -62,18 +77,18 @@ for ch, aid, sd, card in HELD:
                 for i in range(3):
                     fc = aa.fcurves.find('location', index=i) or aa.fcurves.new('location', index=i); kins(fc, f, o_.location[i], 'LINEAR')
             sc.frame_set(f)
-        hp = h3.matrix_world.translation - cf * GAP
+        hp = (BC - cf * GAP) if BC is not None else h3.matrix_world.translation - cf * GAP
         osd = '-1' if sd == '1' else '1'; oap, oh3 = O.get(ch + '_ap' + osd), O.get(ch + '_h3' + osd)
         if TWOHAND and oap and oh3:   # free hand joins the carry on the far end of the prop (Rick #07: both hands on the held thing)
             s1 = oap.matrix_world.translation.copy(); oo = 1.0 if (s1 - lean.matrix_world.translation).dot(cr) >= 0 else -1.0
-            hand2 = hp + cr * (oo * .16 * HW) + cf * (GAP + .02); el2 = s1 + cu * (-.40 * HW) + cr * (oo * .06 * HW) + cf * (.10 * HW)
+            hand2 = (BC + cr * (oo * READW * HW)) if BC is not None else hp + cr * (oo * .16 * HW) + cf * (GAP + .02); el2 = s1 + cu * (-.40 * HW) + cr * (oo * .06 * HW) + cf * (.10 * HW)
             for o_, w in ((oh3, hand2), (O.get(ch + '_b3' + osd), s1.lerp(el2, .93)), (O.get(ch + '_b3b' + osd), el2.lerp(hand2, .07))):
                 if not o_: continue
                 pm = o_.parent.matrix_world @ o_.matrix_parent_inverse if o_.parent else Matrix()
                 o_.location = pm.inverted() @ w; aa = act(o_)
                 for i in range(3):
                     fc = aa.fcurves.find('location', index=i) or aa.fcurves.new('location', index=i); kins(fc, f, o_.location[i], 'LINEAR')
-        rot = R @ Matrix.Rotation(TILT * (1 if sd == '1' else -1), 3, 'Z')   # prop +z = toward the lens, slight roll like a held stack
+        rot = (R @ Matrix.Rotation(-math.radians(10), 3, 'X')) if BC is not None else R @ Matrix.Rotation(TILT * (1 if sd == '1' else -1), 3, 'Z')   # read: top tipped back 10 deg   # prop +z = toward the lens, slight roll like a held stack
         piv.matrix_world = Matrix.Translation(hp) @ rot.to_4x4()
         a = act(piv)
         for path, n, val in (('location', 3, piv.location), ('rotation_euler', 3, piv.rotation_euler)):

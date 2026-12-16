@@ -17,7 +17,7 @@ set SPP=16
 set DAYSH=S02 S17
 set INTSH=S03 S15 S16 S19 S21 S23 S24
 set NXSH=S20 S25 S26 S27
-set FACESHA=24c5fab6
+set FACESHA=de8b3458
 cd /d %W%
 echo %date% %time% CHAIN_START %JOB% >> %LOG%
 :wait
@@ -49,7 +49,7 @@ rem ---- 4th blend: night exteriors (sets yzrarr 248adb65) ----
 rem day street S02/S17: hex ground -> stone (sets optional line)
 "%B%" -b %D% -P %S%\nightext.py -- NXSHOTS=S02,S17 NXMATTE=0 NXQC1=.46,.43,.39 NXQC2=.36,.34,.31 NXFLOOROBJ= SAVE=%D% >> %LOG% 2>&1
 rem ---- faces: Rick flat hair + new kinds + kid sizing (faces ygfz4h restcards; c16r archive below) ----
-if exist %W%\c16r\restcards.ok goto c16rok
+if exist %W%\c16r\restcards_de8b.ok goto c16rok
 if not exist %W%\c16r mkdir %W%\c16r
 cd /d %W%\wt
 "%G%" fetch origin claude/project-thread-ygfz4h >> %LOG% 2>&1
@@ -57,7 +57,7 @@ cd /d %W%\wt
 cd /d %W%\c16r
 tar -xf %W%\c16r.tar >> %LOG% 2>&1
 del %W%\c16r.tar
-echo ok> %W%\c16r\restcards.ok
+echo ok> %W%\c16r\restcards_de8b.ok
 :c16rok
 cd /d %W%
 set FACEDIR=%W%\c16r\render-test\rvk3\face2cards
@@ -79,9 +79,10 @@ set I=%W%\rvk7r_interior.blend
 set OKD=
 set OKI=
 set OKX=
-for %%s in (%DAYSH%) do ("%B%" -b %D% -P %S%\clipgate.py -- %W%\gate_7r_%%s.json %%s >> %LOG% 2>&1 && call set OKD=%%OKD%% %%s || echo %date% %time% CLIPGATE_BLOCKED_SHOT %%s >> %LOG%)
-for %%s in (%INTSH%) do ("%B%" -b %I% -P %S%\clipgate.py -- %W%\gate_7r_%%s.json %%s >> %LOG% 2>&1 && call set OKI=%%OKI%% %%s || echo %date% %time% CLIPGATE_BLOCKED_SHOT %%s >> %LOG%)
-for %%s in (%NXSH%) do ("%B%" -b %X% -P %S%\clipgate.py -- %W%\gate_7r_%%s.json %%s >> %LOG% 2>&1 && call set OKX=%%OKX%% %%s || echo %date% %time% CLIPGATE_BLOCKED_SHOT %%s >> %LOG%)
+for %%s in (%DAYSH%) do (set HS_SHOTS=%%s& "%B%" -b %D% -P %W%\c16r\gap-audit\kit\face2\headseat.py >> %LOG% 2>&1 && "%B%" -b %D% -P %S%\clipgate.py -- %W%\gate_7r_%%s.json %%s >> %LOG% 2>&1 && call set OKD=%%OKD%% %%s || echo %date% %time% GATE_BLOCKED_SHOT %%s headseat-or-clipgate >> %LOG%)
+for %%s in (%INTSH%) do (set HS_SHOTS=%%s& "%B%" -b %I% -P %W%\c16r\gap-audit\kit\face2\headseat.py >> %LOG% 2>&1 && "%B%" -b %I% -P %S%\clipgate.py -- %W%\gate_7r_%%s.json %%s >> %LOG% 2>&1 && call set OKI=%%OKI%% %%s || echo %date% %time% GATE_BLOCKED_SHOT %%s headseat-or-clipgate >> %LOG%)
+for %%s in (%NXSH%) do (set HS_SHOTS=%%s& "%B%" -b %X% -P %W%\c16r\gap-audit\kit\face2\headseat.py >> %LOG% 2>&1 && "%B%" -b %X% -P %S%\clipgate.py -- %W%\gate_7r_%%s.json %%s >> %LOG% 2>&1 && call set OKX=%%OKX%% %%s || echo %date% %time% GATE_BLOCKED_SHOT %%s headseat-or-clipgate >> %LOG%)
+set HS_SHOTS=
 set GATE=warn
 "%B%" -b %D% -P %S%\limbread.py -- %W%\limb_7r_day.json >> %LOG% 2>&1
 "%B%" -b %I% -P %S%\limbread.py -- %W%\limb_7r_interior.json >> %LOG% 2>&1

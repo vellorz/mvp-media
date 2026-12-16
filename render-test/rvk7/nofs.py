@@ -114,4 +114,17 @@ if _os.environ.get('INKSHDIR') and _os.environ.get('INKSHADOW', '1') != '0' and 
         _INK = _json.loads(_sc.get('inkside', '{}')); _SH = _json.loads(_sc['shots']) if isinstance(_sc.get('shots'), str) else {}
         _keys = {int(v[0]): -int(_INK.get(k, 1)) for k, v in _SH.items()}
         _ish.apply(_sc, px=float(_os.environ.get('INKSH_PX', 10)), keys=_keys or None); print('INKSHADOW_ON', _sc.name, len(_keys))
+# RESTCARDS sidecar (Dec 16, owner-approved flat hair ygfz4h bbd03a69 after v10 started on bbe12c42): restcards.txt next to the blend,
+# KEY=VALUE lines (RCPY=...restcards.py, FACEDIR=..., LOOKDIR=..., RC_KIDS=0 ...) -> relink packed face/look cards before the save.
+_rcf = _os.path.join(_os.path.dirname(bpy.data.filepath), 'restcards.txt')
+if _os.path.exists(_rcf):
+    _rc = dict(l.strip().split('=', 1) for l in open(_rcf) if '=' in l)
+    for _k, _v in _rc.items():
+        if _k != 'RCPY': _os.environ[_k] = _v
+    print('RESTCARDS_SIDECAR', _rc, flush=True)
+    try:
+        exec(compile(open(_rc['RCPY']).read(), _rc['RCPY'], 'exec'), {'__name__': '__main__', '__file__': _rc['RCPY']})
+    except BaseException as _e: print('RESTCARDS_SIDECAR_END', repr(_e), flush=True)   # restcards sys.exit(0)s when already applied
+    for _s in bpy.data.scenes:
+        if 'restcards' in _s: del _s['restcards']   # cards-only here; chain_rvk7r's full restcards (kids) must still run
 print('NOFS_OK', [(s.name, s.render.use_freestyle) for s in bpy.data.scenes]); bpy.ops.wm.save_mainfile()

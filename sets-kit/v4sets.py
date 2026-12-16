@@ -13,6 +13,8 @@ B) BRIGHTNESS (V4INT=1): per shot V4ROOM "SHOT:kind=k,..." (kinds ceil/wall/floo
    V4GLOW "mat:k" Principled emission trims (S27 payoff poster). V4LNAME "light:k" (S15 N_treekey .5).
    Measured target (gap thread LIGHT_FINDINGS, Rick #34/#35): clipped share L>.92 <= ~.10, top brighter than bottom.
 C) The current frame is restored before saving: a v3 blend saved on another frame renders characters as dark ink smears.
+E) V4EXPO "SHOT:stops,...": scene exposure keyed (constant) per shot from the stored base (S20 night harbour +1, S26 +.6,
+   S02/S17 day street +.5, S07 +.25: Codex T210 CDF says our day shadows and night are too dark; interiors only blown highlights).
 Prints V4SETS_OK."""
 import bpy, sys, re, json
 from mathutils import Vector
@@ -73,13 +75,14 @@ if E("V4SUP", "1") == "1":
 # (normal z > .7, includes desk tops) covering >= V4MINSHARE (4 %) get their albedo multiplied (shared room materials: the whole
 # room changes consistently). Walls/ceilings only when light (base value > .5). Lights: "near" = within V4LR of the camera.
 ROOM = E("V4ROOM", "S24:wall=.5,floor=.70;S21:floor=.70,wall=.85,near=.55;S03:ceil=.40,floor=.78;S16:ceil=.40,floor=.78;"
-         "S19:floor=.72;S15:ceil=.40,floor=.85;S24:near=.35;S27:near=.5;S03:near=.7;S10:near=.8;S16:near=.75")
+         "S19:floor=.72;S15:ceil=.40,floor=.85;S24:near=.35;S27:near=.5;S03:near=.7;S10:near=.8;S16:near=.75;"
+         "S26:wall=.5,near=.6")   # S26 floor rkNX_flags is shared with S20: never trim it
 MATTE = E("V4MATTE", "doorblue=.85")
 # Rick interiors: ONE directional key, fill ~1/4 (Codex T197 / AG T202). Fill/bounce lights of the interior sets x V4FILL k
 FILL = E("V4FILL", "Y,A,O,G,H,N:.5")
 GLOW = E("V4GLOW", "poster:0.3")   # S27 payoff poster: Principled emission (texture-driven) x .3 so the sky/top keep their colour
 MATS = E("V4MATS", "metal_office_desk=.55,reamwhite=.62,clipboard=.8,pagecream=.8")   # S21 desk top + paper reams (white, clip under the lamp)
-LNAME = E("V4LNAME", "N_treekey:.5")
+LNAME = E("V4LNAME", "N_treekey:.5,WN_key:2.2,W_lampkey0:2.2,W_lampkey2:2.2")   # S20 night harbour ~1 stop dark (Codex T210)
 nl = npl = npap = 0
 
 def _base(mt):
@@ -176,6 +179,55 @@ if E("V4INT", "1") == "1":
         n, r = t.split("="); mt = bpy.data.materials.get(n); p_, bc_ = _base(mt)
         if p_ is not None and not p_.inputs["Roughness"].is_linked:
             p_.inputs["Roughness"].default_value = max(p_.inputs["Roughness"].default_value, float(r)); npl += 1; print("V4INT matte", n, r)
+# ---------- D1) day ambient: world lighting strength keys 0.45@0 -> 0.12@1261 are BEZIER, so day shots fade ~.45 (S02) -> ~.15 (S17 f1100):
+# day street shadows go muddy-dark (Codex T210: day p50 .32 vs Rick .49). In the DAY blend hold the day value (CONSTANT keys).
+import os
+if E("V4AMB", "off") == "1":   # OPT-IN: tested x2 = S11 clip .08 -> .16, S02 p50 +.02 only (day street darkness is dark facades + ink, not ambient)
+    wa = sc.world.node_tree.animation_data if sc.world and sc.world.node_tree else None
+    if wa and wa.action:
+        for fc in wa.action.fcurves:
+            if "v4amb" not in fc.keyframe_points[0].__class__.__name__ and "v4amb0" not in sc: sc["v4amb0"] = fc.keyframe_points[0].co[1]
+            for k in fc.keyframe_points: k.interpolation = "CONSTANT"
+            k0 = fc.keyframe_points[0]; k0.co[1] = sc["v4amb0"] * float(E("V4AMBK", "1.0"))   # day sky fill x2 (shadows p50 toward Rick .49)
+            print("V4AMB world keys constant", fc.data_path, [(int(k.co[0]), round(k.co[1], 3)) for k in fc.keyframe_points])
+# night blend: night ambient ~1 stop low (Codex T210 night p50 .08 vs Rick .18): world lighting key at the S20 start x V4AMBN
+if "night" in os.path.basename(bpy.data.filepath).lower() or E("V4AMB", "off") == "night":
+    wa = sc.world.node_tree.animation_data if sc.world and sc.world.node_tree else None
+    if wa and wa.action:
+        for fc in wa.action.fcurves:
+            for t in [x for x in E("V4AMBN", "1261:2.5").split(",") if ":" in x]:
+                f_, k_ = t.split(":"); kp = next((k for k in fc.keyframe_points if int(k.co[0]) == int(f_)), None)
+                if kp is None: continue
+                key = "v4ambn_%s" % f_
+                if key not in sc: sc[key] = kp.co[1]
+                kp.co[1] = sc[key] * float(k_); kp.handle_left[1] = kp.handle_right[1] = kp.co[1]
+                print("V4AMBN key", f_, round(sc[key], 3), "->", round(kp.co[1], 3))
+# ---------- D2) hide hanging props whose cable does not read (S20 night: crane crate looks like it floats, owner 13 s note) ----------
+for n in [x for x in E("V4HIDE", "W_cranecrate").split(",") if x]:
+    o = O.get(n)
+    if o:
+        for c in [o] + list(o.children_recursive):
+            c.hide_render = True
+            ad = c.animation_data
+            if ad and ad.action:
+                fc = ad.action.fcurves.find("hide_render")
+                if fc: ad.action.fcurves.remove(fc)
+        print("V4HIDE", n, 1 + len(o.children_recursive))
+# ---------- E) per-shot exposure (gap thread Codex T210 luma CDF: day shadows + night ~1 stop too dark) ----------
+EXPO = E("V4EXPO", "")   # OFF: shot render ranges overlap (handles), a keyed exposure leaks into the next shot; use lights
+if EXPO:
+    vs = sc.view_settings
+    if "v4expo0" not in sc: sc["v4expo0"] = vs.exposure
+    base = sc["v4expo0"]; ex = dict((t.split(":")[0], float(t.split(":")[1])) for t in EXPO.split(",") if ":" in t)
+    if sc.animation_data and sc.animation_data.action:
+        fc = sc.animation_data.action.fcurves.find("view_settings.exposure")
+        if fc: sc.animation_data.action.fcurves.remove(fc)
+    vs.exposure = base; nexp = 0
+    for shot, (f0, f1) in sorted(shots.items(), key=lambda t: t[1][0]):
+        vs.exposure = base + ex.get(shot, 0.0); vs.keyframe_insert("exposure", frame=f0); nexp += ex.get(shot, 0) != 0
+    fc = sc.animation_data.action.fcurves.find("view_settings.exposure")
+    for k in fc.keyframe_points: k.interpolation = "CONSTANT"
+    print("V4EXPO base %.2f" % base, {k: v for k, v in ex.items() if k in shots})
 sc.frame_set(F_ORIG)
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))
 print("V4SETS_OK support_fixed", nsup, "planes", npl, "lights", nl, "paper", npap)

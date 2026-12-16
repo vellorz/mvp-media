@@ -68,6 +68,9 @@ set CASTJSON=%S%\cast.json
 for %%f in (%D% %I% %X%) do "%B%" -b %%f -P %W%\c16r\gap-audit\kit\face2\restcards.py -- %%f >> %LOG% 2>&1
 rem ---- REST DROP-INS (motion / camera / QA threads) ----
 rem REST_DROPINS
+rem ---- motion thread 7vfm7p 20a25987 restmotion.sh (vendored): readers hold real open books, story beats hold-and-snap, capture QA fixes ----
+for %%f in (%D% %I% %X%) do call :restmotion %%f
+rem REST_DROPINS_CAMERA
 echo ok> %W%\rest_prep.ok
 :gate
 set INKSHDIR=%W%\c16n\gap-audit\kit\face2\ink
@@ -79,10 +82,13 @@ set I=%W%\rvk7r_interior.blend
 set OKD=
 set OKI=
 set OKX=
+rem FX props move by themselves (motion thread: S24 H_jdrop pages, S20 W_barw barrier weights): GRIP-exempt like mechanisms
+set MECH=platen^|lever^|crane^|clock^|hourhand^|minutehand^|pendulum^|door^|wheel^|gear^|crank^|jdrop^|barw
 for %%s in (%DAYSH%) do (set HS_SHOTS=%%s& "%B%" -b %D% -P %W%\c16r\gap-audit\kit\face2\headseat.py >> %LOG% 2>&1 && "%B%" -b %D% -P %S%\clipgate.py -- %W%\gate_7r_%%s.json %%s >> %LOG% 2>&1 && call set OKD=%%OKD%% %%s || echo %date% %time% GATE_BLOCKED_SHOT %%s headseat-or-clipgate >> %LOG%)
 for %%s in (%INTSH%) do (set HS_SHOTS=%%s& "%B%" -b %I% -P %W%\c16r\gap-audit\kit\face2\headseat.py >> %LOG% 2>&1 && "%B%" -b %I% -P %S%\clipgate.py -- %W%\gate_7r_%%s.json %%s >> %LOG% 2>&1 && call set OKI=%%OKI%% %%s || echo %date% %time% GATE_BLOCKED_SHOT %%s headseat-or-clipgate >> %LOG%)
 for %%s in (%NXSH%) do (set HS_SHOTS=%%s& "%B%" -b %X% -P %W%\c16r\gap-audit\kit\face2\headseat.py >> %LOG% 2>&1 && "%B%" -b %X% -P %S%\clipgate.py -- %W%\gate_7r_%%s.json %%s >> %LOG% 2>&1 && call set OKX=%%OKX%% %%s || echo %date% %time% GATE_BLOCKED_SHOT %%s headseat-or-clipgate >> %LOG%)
 set HS_SHOTS=
+set MECH=
 set GATE=warn
 "%B%" -b %D% -P %S%\limbread.py -- %W%\limb_7r_day.json >> %LOG% 2>&1
 "%B%" -b %I% -P %S%\limbread.py -- %W%\limb_7r_interior.json >> %LOG% 2>&1
@@ -110,3 +116,22 @@ for /L %%i in (1,1,4) do ("%G%" pull --rebase origin claude/project-thread-5kt6v
 :pushed
 for /f %%c in ('"%G%" rev-parse --short HEAD') do set C=%%c
 echo %date% %time% CHAIN_DONE %C% >> %LOG%
+goto :eof
+:restmotion
+set HELD=S17_boy:held_book_open:-1:readbook,S17_fisherman:held_book_open:1:readbook,S17_girl:held_book_open:1:readbook,S23_apprentice:held_book_open:-1:readbook,S26_girl:held_book_open:-1:readbook,S27_fisherman:held_book_open:-1:readbook
+set ARM=read
+set HOLD=0
+"%B%" -b %1 -P %S%\heldprop.py -- %S%\restspans.json %S%\assets\held_book_open\held_book_open.blend %1 >> %LOG% 2>&1
+set HELD=
+set ARM=
+set HOLD=
+set SNAP=3
+set BEATS=S02_bookseller:34-70:-:palm_up,S15_kid:948-970:tada:tada,S15_girl:950-972:tada:tada,S15_teen:952-972:palm_up:tada,S15_kid:978-1005:chest:chest,S15_girl:980-1005:clasp:clasp,S15_teen:983-1005:chest:hip,S19_bookseller:1176-1200:-:point,S19_bookseller:1225-1255:clasp:clasp,S20_customs:1313-1335:out_hip:hip,S21_customs:1360-1392:-:point,S21_customs:1398-1440:hip:palm_up,S23_printer:1472-1505:tada:tada,S24_kid:1544-1560:tada:tada,S26_grandma:1646-1668:tada:tada,S26_kid:1648-1670:tada:palm_up
+"%B%" -b %1 -P %S%\beatpose.py -- %1 >> %LOG% 2>&1
+set BEATS=S21_customs:1385-1444:-:grab=O_stamp,S03_bookseller:134-165:hip:palm_up,S03_shopkeeper:146-182:out_hip:out_hip,S17_c2:1105-1130:clasp:clasp
+set CALM=S15_girl:940-980,S15_kid:940-980,S17_boy:1130-1150,S17_girl:1130-1160,S02_girl:90-115,S26_kid:1640-1672
+"%B%" -b %1 -P %S%\beatpose.py -- %1 >> %LOG% 2>&1
+set BEATS=
+set CALM=
+set SNAP=
+goto :eof

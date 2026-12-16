@@ -65,7 +65,10 @@ set LOOKDIR=%W%\c16r\render-test\rvk3\look16
 set BODYDIR=%W%\c16r\render-test\rvk3\bodycards16b
 set C16=%W%\c16r
 set CASTJSON=%S%\cast.json
+rem CASTJSON cleared: restcards uses its own restcards_kinds.json (render-test/rvk7/cast.json made it find 0 kids, cloud run Dec 16)
+set CASTJSON=
 for %%f in (%D% %I% %X%) do "%B%" -b %%f -P %W%\c16r\gap-audit\kit\face2\restcards.py -- %%f >> %LOG% 2>&1
+set CASTJSON=%S%\cast.json
 rem ---- REST DROP-INS (motion / camera / QA threads) ----
 rem REST_DROPINS
 rem ---- motion thread 7vfm7p ebc80f39 restmotion.sh v2 (vendored; leanguard also fixes pilot S07/S10 lean -> re-rendered): readers hold real open books, story beats hold-and-snap, capture QA fixes ----

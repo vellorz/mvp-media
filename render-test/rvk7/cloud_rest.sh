@@ -40,7 +40,7 @@ prep_one(){ # $1 = D | I | X ; each blend independent (run the three in parallel
        bl "$N" "$S/rickfinish_post.py" -- MODE=night GLOWMIX=-0.35 SAVE="$X"; bl "$X" "$S/nightext.py" -- SAVE="$X";;
   esac
   log PREP_START $k
-  bl "$f" "$W/c16r/gap-audit/kit/face2/restcards.py" -- "$f"
+  ( unset CASTJSON; bl "$f" "$W/c16r/gap-audit/kit/face2/restcards.py" -- "$f" )   # CASTJSON unset: restcards uses its own restcards_kinds.json (cast.json made it find 0 kids)
   restmotion "$f"
   HS_SHOTS=$HSS bl "$f" "$HS" -- "$f" FIX
   [ $k = D ] && bl "$D" "$S/restage.py" -- SAVE="$D"

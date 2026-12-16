@@ -74,14 +74,14 @@ if E("V4SUP", "1") == "1":
 # Per shot: camera ray grid at the mid frame finds the surfaces that fill the frame; ceilings (normal z < -.7), walls and floors
 # (normal z > .7, includes desk tops) covering >= V4MINSHARE (4 %) get their albedo multiplied (shared room materials: the whole
 # room changes consistently). Walls/ceilings only when light (base value > .5). Lights: "near" = within V4LR of the camera.
-ROOM = E("V4ROOM", "S24:wall=.5,floor=.70;S21:floor=.70,wall=.85,near=.55;S03:ceil=.40,floor=.78;S16:ceil=.40,floor=.78;"
-         "S19:floor=.72;S15:ceil=.40,floor=.85;S24:near=.35;S27:near=.5;S03:near=.7;S10:near=.8;S16:near=.75;"
+ROOM = E("V4ROOM", "S24:wall=.35,floor=.70;S21:floor=.70,wall=.85,near=.55;S03:ceil=.40,floor=.78;S16:ceil=.40,floor=.78;"
+         "S19:floor=.72;S15:ceil=.40,floor=.85;S24:near=.3;S27:near=.2,wall=.55;S03:near=.7;S10:near=.8;S16:near=.75;"
          "S26:wall=.5,near=.6")   # S26 floor rkNX_flags is shared with S20: never trim it
 MATTE = E("V4MATTE", "doorblue=.85")
 # Rick interiors: ONE directional key, fill ~1/4 (Codex T197 / AG T202). Fill/bounce lights of the interior sets x V4FILL k
-FILL = E("V4FILL", "Y,A,O,G,H,N:.5")
+FILL = E("V4FILL", "Y,O,H:.5;A,G,N:.6")   # T243: S09/S15/S19/S23 shadows deeper than Rick at .5 -> .6
 GLOW = E("V4GLOW", "poster:0.3")   # S27 payoff poster: Principled emission (texture-driven) x .3 so the sky/top keep their colour
-MATS = E("V4MATS", "metal_office_desk=.55,reamwhite=.62,clipboard=.8,pagecream=.8")   # S21 desk top + paper reams (white, clip under the lamp)
+MATS = E("V4MATS", "metal_office_desk=.4,reamwhite=.45,clipboard=.8,pagecream=.8")   # S21 desk top + paper reams (white, clip under the lamp)
 LNAME = E("V4LNAME", "N_treekey:.5,WN_key:2.2,W_lampkey0:2.2,W_lampkey2:2.2")   # S20 night harbour ~1 stop dark (Codex T210)
 nl = npl = npap = 0
 
@@ -92,7 +92,15 @@ def _base(mt):
 
 def darken(mt, k):
     p, bc = _base(mt)
-    if bc is None or mt.get("v4k"): return False
+    if bc is None: return False
+    if mt.get("v4k"):   # already trimmed: re-apply the new factor relative to the original (T243), never compound
+        k0 = mt["v4k"]
+        if abs(k0 - k) < 1e-6: return False
+        mx = next((n for n in mt.node_tree.nodes if n.get("v4")), None)
+        if mx is not None: mx.inputs[7].default_value = (k, k, k, 1)
+        elif not bc.is_linked:
+            c = bc.default_value; r = k / k0; bc.default_value = (c[0] * r, c[1] * r, c[2] * r, c[3])
+        mt["v4k"] = k; return True
     if bc.is_linked:
         N, L = mt.node_tree.nodes, mt.node_tree.links; src = bc.links[0].from_socket
         mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.0
@@ -121,7 +129,7 @@ if E("V4INT", "1") == "1":
                 pt = fr[2].lerp(fr[1], u).lerp(fr[3].lerp(fr[0], u), v)
                 h, loc, nrm, idx, ob, m = sc.ray_cast(dg, org, (pt - org).normalized(), distance=60)
                 if not h or not solid(ob.original): continue
-                ob = ob.original; slot = ob.material_slots[ob.data.polygons[idx].material_index] if ob.type == "MESH" and len(ob.material_slots) and idx < len(ob.data.polygons) else None
+                ob = ob.original; slot = ob.material_slots[ob.data.polygons[idx].material_index] if ob.type == "MESH" and len(ob.material_slots) and 0 <= idx < len(ob.data.polygons) else None
                 mt = slot.material if slot else None
                 if mt is None: continue
                 kind = "ceil" if nrm.z < -.7 else "floor" if nrm.z > .7 else "wall"
@@ -171,9 +179,18 @@ if E("V4INT", "1") == "1":
         d.energy = d["v4orig"] * f; nl += 1; print("V4INT light", n, round(d["v4orig"], 1), "x %.2f" % f, "->", round(d.energy, 1))
         fc = d.animation_data.action.fcurves.find("energy") if d.animation_data and d.animation_data.action else None
         if fc:   # keyed energy (S15 dim/ramp keys, s15hold moves them later): scale every key from its stored original
-            if "v4keys" not in d: d["v4keys"] = [k.co[1] for k in fc.keyframe_points]
-            for k, v0 in zip(fc.keyframe_points, d["v4keys"]):
-                k.co[1] = v0 * f; k.handle_left[1] = v0 * f; k.handle_right[1] = v0 * f
+            kp_ = fc.keyframe_points
+            if "v4keys" in d and len(d["v4keys"]) == len(kp_):   # blend processed by the older S254b (co only): restore originals
+                old = list(d["v4keys"]); tri = []
+                for k, o_ in zip(kp_, old):
+                    r_ = o_ / k.co[1] if abs(k.co[1]) > 1e-9 else 1.0
+                    tri += [o_, k.handle_left[1] * r_, k.handle_right[1] * r_]
+                d["v4keys"] = tri
+            if "v4keys" not in d or len(d["v4keys"]) != 3 * len(fc.keyframe_points):
+                d["v4keys"] = [v for k in fc.keyframe_points for v in (k.co[1], k.handle_left[1], k.handle_right[1])]   # T243: keep tangents
+            for i, k in enumerate(fc.keyframe_points):
+                k.co[1], k.handle_left[1], k.handle_right[1] = (d["v4keys"][3 * i] * f, d["v4keys"][3 * i + 1] * f, d["v4keys"][3 * i + 2] * f)
+            fc.update()
             print("V4INT keyed", n, len(fc.keyframe_points), "keys x %.2f" % f)
     for t in [x for x in MATTE.split(",") if "=" in x]:   # glossy hot spots (S24 blue door): roughness up
         n, r = t.split("="); mt = bpy.data.materials.get(n); p_, bc_ = _base(mt)

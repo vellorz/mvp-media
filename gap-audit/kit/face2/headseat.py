@@ -202,7 +202,7 @@ if FIX:
                     if len(xs): u = min(max(u, xs.min() / a.shape[1] + .03), xs.max() / a.shape[1] - .03)
                 x0, x1, z0, z1 = vbox(t)
                 tgt = t.matrix_world @ Vector((x0 + (x1 - x0) * u, 0, z0 + (z1 - z0) * vt))
-                shift(f'{n}_ap{sx}', tgt - ap.matrix_world.translation, seen); armfix.append('%s_ap%d@%d' % (n, sx, f))
+                shift(f'{n}_ap{sx}', tgt - ap.matrix_world.translation, set()); armfix.append('%s_ap%d@%d' % (n, sx, f))   # fresh set: seating already marked these actions seen
     print('HEADSEAT arm roots moved', armfix)
     clr = {}
     for S in want:

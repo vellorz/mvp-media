@@ -130,6 +130,9 @@ for spec in [x for x in E('BEATS', '').split(',') if x.strip()]:
             h_, m1, m2, opn = target(ch, sd, pose, f, cam, HW, d)
             for o, w in zip(objs, (h_, m1, m2)):
                 if o: key_world(o, f, w)
+        for o in objs:   # keys added by the 4.2 insert fallback land unsorted: re-sort or the curve evaluates wrong (S21 1385-1390)
+            if o and o.animation_data and o.animation_data.action:
+                for fc_ in o.animation_data.action.fcurves: fc_.update()
         ho = O.get(ch + '_h3' + sd + '_hand_open'); hn = O.get(ch + '_h3' + sd + '_hand')
         held = any(o.name.startswith(ch + '_h3' + sd + '_hand_') and o.type == 'MESH' and not o.hide_render and not o.name.endswith(('_open', '_SHW', '_point')) for o in O)
         if ho and hn and opn and not held:

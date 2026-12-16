@@ -3,6 +3,7 @@
 import bpy, os, math
 from mathutils import Vector
 sc=bpy.context.scene
+F_ORIG=sc.frame_current
 cam=bpy.data.objects['cam_S27']
 K0=int(os.environ.get('K0',1713)); K1=int(os.environ.get('K1',1734)); END=1786
 # camera aims via Track To tgt_S27: animate camera AND target
@@ -34,4 +35,5 @@ for f in range(K0+1,END+1):
     cam.location=loc; tgt.location=aim
     cam.keyframe_insert('location',frame=f); tgt.keyframe_insert('location',frame=f)
 print('S27END',K0,K1,tuple(L0),tuple(A0),'->',tuple(T),tuple(A))
+sc.frame_set(F_ORIG)   # sets thread 21:09Z: saving on another frame renders chars as ink smears
 if os.environ.get('S27SAVE'): bpy.ops.wm.save_as_mainfile(filepath=os.environ['S27SAVE'],compress=True)

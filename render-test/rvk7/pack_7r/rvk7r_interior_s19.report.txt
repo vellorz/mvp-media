@@ -1,0 +1,1 @@
+rvk7r_interior_s21 + motion beatpose 422a43e6 S19 beats re-keyed + headseat FIX S19 (a1cf4af0); gate S19+S21 PASS, headseat 0 fail-frames. Superset of interior_s21 (S21 identical).

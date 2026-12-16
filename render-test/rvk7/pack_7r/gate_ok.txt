@@ -9,3 +9,5 @@
 /tmp/cr/rvk7r_day.blend S08
 /tmp/cr/rvk7r_day.blend S11
 /tmp/cr2/rvk7r_interior_s21.blend S21
+/tmp/cr2/rvk7r_interior_s19.blend S19
+/tmp/cr2/rvk7r_interior_s19.blend S21

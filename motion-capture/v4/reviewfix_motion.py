@@ -80,7 +80,7 @@ def fix_s09():
     # Rick lever (AG T199): pull in 2 f, hold 6-10 f, release in 2-4 f, on ones, no smear
     # T206 (Rick #35 18.4-20.1 s vs our 18 s): ~5 f smooth pull, 6 f hold
     for f, v in ((550, 0.), (551, .10), (552, .35), (553, .65), (554, .90), (555, 1.), (561, 1.), (562, .60), (563, .20), (564, 0.)):
-        k = axis.keyframe_points.insert(f, sgn * ang * v); k.interpolation = 'LINEAR'
+        set_key(axis, f, sgn * ang * v)
     axis.update()
     # hand rides the knob: grip offset measured where the hand first reaches it
     g0 = 540
@@ -137,6 +137,20 @@ def fix_s10():
     LOG.append('S10 sheet slides out %d-618,' % a0 + ' hand grips the near edge 630-639, lifts with the sheet in a %d f snap 639-%d, holds (no unheld flip)' % (LF, 639 + LF))
 
 # ---------------- books S17 / S26 ----------------
+def set_key(fc, x, v, interp='LINEAR'):
+    """insert/replace a key; on v4 blends keyframe_points.insert can return None (locked group / odd flags): fall back to
+    editing the existing key at that frame or adding one directly, so a pass never dies half-way through a character."""
+    k = None
+    try: k = fc.keyframe_points.insert(x, v, options={'REPLACE'})
+    except Exception: k = None
+    if k is None:
+        k = next((kp for kp in fc.keyframe_points if abs(kp.co[0] - x) < 1e-3), None)
+        if k is None:
+            fc.keyframe_points.add(1); k = fc.keyframe_points[-1]; k.co = (x, v)
+        k.co[1] = v; k.handle_left = (x - .3, v); k.handle_right = (x + .3, v)
+    k.interpolation = interp
+    return k
+
 def pin_sorted(o, f0, f1, paths=('location', 'rotation_euler', 'rotation_quaternion', 'scale')):
     """v3 key arrays can be UNSORTED (FAST inserts upstream); Blender evaluates them as stored. Capture what renders now
     (modifiers muted), sort, and pin per frame over f0..f1 so later keyframe_insert calls land where they should."""
@@ -152,7 +166,7 @@ def pin_sorted(o, f0, f1, paths=('location', 'rotation_euler', 'rotation_quatern
         for m, mu in mm: m.mute = mu
         fc.update()
         for x, v in ev.items():
-            k = fc.keyframe_points.insert(x, v, options={'REPLACE'}); k.interpolation = 'LINEAR'
+            set_key(fc, x, v)
         fc.update()
 
 def fix_grips(S, hb, f0, f1, cam, covers=None, ch=None, hands=('_h31', '_h3-1')):
@@ -348,7 +362,7 @@ def fix_holdsnap(S):
                 new = {x: V(wp_.get(x, x)) for x in frames}
                 fc.update()
                 for x in range(s0 - 1, s1 + 2):
-                    k = fc.keyframe_points.insert(x, new.get(x, ev[x]), options={'REPLACE'}); k.interpolation = 'LINEAR'
+                    set_key(fc, x, new.get(x, ev[x]))
                 fc.update(); nfc += 1
         LOG.append('%s %s: snaps %s (%d curves)' % (S, ch, spans.get(ch, []), nfc))
     if spans: register_snaps(spans)

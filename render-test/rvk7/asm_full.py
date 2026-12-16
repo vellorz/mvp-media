@@ -5,7 +5,8 @@ import glob, os, re, subprocess, sys
 R, OUT, AUD = sys.argv[1:4]
 ST = [('S02',0),('S03',122),('S04',177),('S06',304),('S07',360),('S08',489),('S09',534),('S10',582),('S11',690),('S12',771),('S15',893),('S16',1009),
       ('S17',1067),('S19',1163),('S20',1261),('S21',1340),('S23',1448),('S24',1507),('S25',1555),('S26',1600),('S27',1666)]
-DISS = {'S04', 'S09', 'S12', 'S15', 'S19', 'S20', 'S24'}; END = 1787; D = 6; T = '/tmp/asmfull'; os.makedirs(T, exist_ok=True)
+DISS = set(os.environ['DISS'].split(',')) if os.environ.get('DISS') else set()   # v4: Rick rule 655, hard cuts (was S04 S09 S12 S15 S19 S20 S24 = ghost faces)
+END = 1787; D = 6; T = '/tmp/asmfull'; os.makedirs(T, exist_ok=True)
 parts = {}
 for p in glob.glob(f'{R}/*/S??_*-*.mp4'):
     m = re.search(r'(S\d\d)_(\d+)-(\d+)\.mp4$', p); parts.setdefault(m.group(1), []).append((int(m.group(2)), int(m.group(3)), p))

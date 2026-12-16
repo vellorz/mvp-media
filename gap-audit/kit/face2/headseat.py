@@ -11,7 +11,7 @@ CHECK, every HS_STEP-th frame of each shot, per visible character with a head ca
         body). FAIL if in empty space.
   FACE  the DRAWN raised arm (evaluated <inst>_n3+-1 curve incl. bevel) has a point above the mouth line (HS_CHIN -.35 HW
         from the head centre) inside the head disc (radius HS_CLEAR .54 HW, measured toward its own side) =
-        arm drawn across the face (Rick: raised arms go up BESIDE the head). FAIL when the push needed is >= HS_FACETOL (.12 HW;
+        arm drawn across the face (Rick: raised arms go up BESIDE the head). Only when cam_<shot> sees the head centre. FAIL when the push needed is >= HS_FACETOL (.12 HW;
         smaller = the arm grazing the chin edge, which FIX still clears). A hand AT the face (hand-card centre within 1.15 HW of the head centre and
         below +.15 HW: mouth/cheek/chin touch, blowing into hands) is a deliberate gesture and is skipped.
   Worst frame per shot -> HEADSEAT WORST lines (for stills). Exit 3 on any FAIL.
@@ -93,7 +93,7 @@ def measure(n):
         u, v = card_uv(t, ap.matrix_world.translation); r = HS_ARMTOL
         arms.append(any(opaque(t, u + du, v + dv) for du in (0, -r / 2, r / 2, -r, r) for dv in (0, -.03)))
     side = (t.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized(); cross = {}
-    for sx in (-1, 1):
+    for sx in (-1, 1) if head_in_view(n, H) else ():   # FACE only where the shot camera sees the face (S10 journal insert)
         ap, n3 = O.get(f'{n}_ap{sx}'), O.get(f'{n}_n3{sx}')
         if ap is None or n3 is None or n3.hide_render: continue
         if gripping(n, sx): continue   # hand on a prop (stamp, journal, held book): a gesture with the prop, not a free raised arm
@@ -116,6 +116,12 @@ def _anim(o):
         o = o.parent
     return False
 PROPS = [o for o in O if o.type == 'MESH' and not re.match(r'S\d\d_', o.name) and max(o.dimensions) < 1.2 and _anim(o)]
+def head_in_view(n, H):
+    from bpy_extras.object_utils import world_to_camera_view
+    S = n.split('_')[0]; cam = O.get('cam_' + S) or sc.camera
+    if cam is None: return True
+    v = world_to_camera_view(sc, cam, H)
+    return -.05 <= v.x <= 1.05 and -.05 <= v.y <= 1.05 and v.z > 0
 def gripping(n, sx):
     """the raised hand holds / touches a moving prop (clipgate GRIP .09 m): never push it off the prop"""
     h = O.get(f'{n}_h3{sx}')

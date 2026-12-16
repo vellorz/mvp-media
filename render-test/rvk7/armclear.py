@@ -45,7 +45,7 @@ if os.environ.get('ARMCLEAR', '1') != '0':
             for sd in ('-1', '1'):
                 ob = [O.get(ch + n + sd) for n in ('_ap', '_b3', '_b3b', '_h3')]; n3 = O.get(ch + '_n3' + sd)
                 if all(ob) and n3: arms.append((ch, sd, ob, n3))
-        hits = {}
+        hits = {}; print('ARMCLEAR_SHOT', S, a, b, len(arms), 'arms', flush=True)
         for f in range(a, b + 1):
             sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); co = cam.matrix_world.translation
             for ch, sd, ob, n3 in arms:

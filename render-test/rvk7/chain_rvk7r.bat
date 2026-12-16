@@ -98,6 +98,15 @@ for %%f in (%D% %I% %X%) do "%B%" -b %%f -P %S%\cam2\divehold.py -- %%f >> %LOG%
 "%B%" -b %I% -P %S%\cam2\pairfix.py -- %I% S15 >> %LOG% 2>&1
 "%B%" -b %X% -P %S%\cam2\pairfix.py -- %X% S26 >> %LOG% 2>&1
 "%B%" -b %I% -P %S%\cam2\keepwin.py -- %I% "S03:140-156:bookseller+shopkeeper" >> %LOG% 2>&1
+rem armclear (motion 7vfm7p) limited to the shots rendered from each copy: v10 ran it over ALL 1786 frames per blend (~1 h+ each) and the PC
+rem killed those runs Dec 16 ~22:05 CT, so the pilot S11 grandma/mailbox fix lands here (S11 re-rendered); after camera passes (rays use the final cameras)
+set SHOTS=S02,S07,S11,S17
+"%B%" -b %D% -P %S%\armclear.py -- %D% >> %LOG% 2>&1
+set SHOTS=S03,S10,S15,S16,S19,S21,S23,S24
+"%B%" -b %I% -P %S%\armclear.py -- %I% >> %LOG% 2>&1
+set SHOTS=S20,S25,S26,S27
+"%B%" -b %X% -P %S%\armclear.py -- %X% >> %LOG% 2>&1
+set SHOTS=
 rem csoff again after restcards/heldprop (capture final gate SHADOWCARD; idempotent)
 for %%f in (%D% %I% %X%) do "%B%" -b %%f -P %S%\csoff.py -- %%f >> %LOG% 2>&1
 echo ok> %W%\rest_prep.ok

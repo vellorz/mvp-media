@@ -49,6 +49,7 @@ prep(){
   bl "$D" "$S/cam2/pairfix.py" -- "$D" S02; bl "$I" "$S/cam2/pairfix.py" -- "$I" S15; bl "$X" "$S/cam2/pairfix.py" -- "$X" S26
   bl "$I" "$S/cam2/keepwin.py" -- "$I" "S03:140-156:bookseller+shopkeeper"
   INKSHDIR=$W/c16n/gap-audit/kit/face2/ink INKSH_AUTO=1 bl "$X" "$S/nofs.py"
+  SHOTS=S02,S07,S11,S17 bl "$D" "$S/armclear.py" -- "$D"; SHOTS=S03,S10,S15,S16,S19,S21,S23,S24 bl "$I" "$S/armclear.py" -- "$I"; SHOTS=S20,S25,S26,S27 bl "$X" "$S/armclear.py" -- "$X"
   for f in "$D" "$I" "$X"; do bl "$f" "$S/csoff.py" -- "$f"; done
   echo ok > "$W/rest_prep.ok"; log PREP_DONE
 }

@@ -1,0 +1,1 @@
+interior_s19 + propdrop S10 printer G_journal 648-689 .7R + s15night (tree key 902->910 300 W). S10 gate = v1 (pre-existing GRIP 619-629/JUMP 678), S15 PASS

@@ -37,7 +37,7 @@ G = lambda k, d: float(os.environ.get(k, d))
 HS_MAX, HS_TARGET, HS_FIXFROM, HS_LAT = G('HS_MAX', .02), G('HS_TARGET', -.078), G('HS_FIXFROM', -.05), G('HS_LAT', .45)
 HS_CLEAR, HS_CHIN, HS_FACETOL = G('HS_CLEAR', .54), G('HS_CHIN', -.35), G('HS_FACETOL', .12)   # drawn raised-arm points above HS_CHIN (HW from head centre) must stay outside the head disc (radius HS_CLEAR HW)
 STEP = int(G('HS_STEP', 2)); HS_ARMTOL = G('HS_ARMTOL', .12)   # card-width units, sideways only: a raised arm's root may sit on the shoulder outline
-sc = bpy.context.scene; O = bpy.data.objects
+sc = bpy.context.scene; O = bpy.data.objects; F0 = sc.frame_current   # saved frame: restored before save (clipgate reads hide_render at load)
 sh = json.loads(sc['shots']) if isinstance(sc['shots'], str) else {k: list(v) for k, v in sc['shots'].items()}
 want = [s for s in os.environ.get('HS_SHOTS', '').split(',') if s] or sorted(sh)
 _alpha = {}
@@ -104,8 +104,9 @@ def measure(n):
         if gripping(n, sx): continue   # hand on a prop (stamp, journal, held book): a gesture with the prop, not a free raised arm
         sg = 1 if (ap.matrix_world.translation - H).dot(side) >= 0 else -1
         hand = next((c for c in O if c.name.startswith(f'{n}_h3{sx}_hand') and '_SHW' not in c.name and not c.hide_render), None)
-        if hand is not None:   # hand ON the face (mouth/cheek/chin touch) = a deliberate gesture, not an arm across the face
-            hc = sum((hand.matrix_world @ Vector(v) for v in hand.bound_box), Vector()) / 8
+        h3o = O.get(f'{n}_h3{sx}')
+        if hand is not None or h3o is not None:   # hand ON the face (mouth/cheek/chin/nose touch) = a deliberate gesture
+            hc = (sum((hand.matrix_world @ Vector(v) for v in hand.bound_box), Vector()) / 8) if hand is not None else h3o.matrix_world.translation   # hand card hidden (prop in hand): the hand target
             if (hc - H).length / hw < 1.15 and (hc - H).dot(up) / hw < .15: continue   # hand at face height, within a hand of the face
         need = 0.0
         for P in curve_pts(n3):   # the DRAWN arm (evaluated hooks + bevel), not the hook empties
@@ -146,8 +147,14 @@ def keep_orig(o):
     o['hs_orig'] = json.dumps([[fc.array_index, [[k.co.x, k.co.y, k.handle_left.x, k.handle_left.y, k.handle_right.x, k.handle_right.y,
         k.interpolation, k.handle_left_type, k.handle_right_type] for k in fc.keyframe_points]]
         for fc in o.animation_data.action.fcurves if fc.data_path == 'location'])
+def keyhash(o):
+    ad = o.animation_data
+    if not (ad and ad.action): return ''
+    return '%.5f' % sum((k.co.x * 1.37 + k.co.y) * (fc.array_index + 1) for fc in ad.action.fcurves if fc.data_path == 'location' for k in fc.keyframe_points)
 def restore_orig(o):
     if 'hs_orig' not in o: return False
+    if o.get('hs_post') != keyhash(o):   # keys changed since our pushes (a motion pass re-keyed): those keys are the new original
+        del o['hs_orig']; return False
     act = o.animation_data.action
     for i, ks in json.loads(o['hs_orig']):
         fc = act.fcurves.find('location', index=i)
@@ -165,15 +172,24 @@ def curve_pts(o):
     except RuntimeError: return []
     pts = [oe.matrix_world @ v.co for v in me.vertices]; oe.to_mesh_clear(); return pts
 def armclear(S, n):
-    """drawn raised arm (<inst>_n3+-1 curve) crossing the face (above the mouth line, inside HS_CLEAR of the head's vertical
-    on its own side): its hook empties b3, b3b, h3 are pushed out sideways (keys at that frame, or a new key) until the drawn
-    curve clears. Rick: a raised arm goes up BESIDE the head, never across the face."""
+    """drawn raised arm (<inst>_n3+-1 curve) crossing the face (above the mouth line, inside the head disc on its own side):
+    its hook empties b3, b3b, h3 are pushed out sideways until the drawn curve clears. Rick: a raised arm goes up BESIDE the
+    head, never across the face. Near a prop grip (hand within .12 m of a moving prop / HELD anchor, +-HS_EASE+1 f) only the
+    ELBOWS (b3, b3b) move, the hand stays on the prop. Every push is eased (smoothstep over HS_EASE f each side: no JUMP)."""
     hooks = {sx: [o for o in (O.get(f'{n}_{pn}{sx}') for pn in ('b3', 'b3b', 'h3')) if o is not None] for sx in (-1, 1)}
     moved = 0; push = {}
     nres = sum(restore_orig(o) for sx in hooks for o in hooks[sx])   # re-run: start from the motion keys (no stacked pushes)
     if nres: print('HEADSEAT restored hook keys', n, nres)
-    for f in range(sh[S][0], sh[S][1] + 1):
-        for it in range(4):
+    R = int(G('HS_EASE', 5)); a0, a1 = sh[S][0], sh[S][1]
+    grip = {sx: set() for sx in hooks}; near = {}
+    if any(O.get(f'{n}_n3{sx}') for sx in hooks):
+        for f in range(a0, a1 + 1):
+            sc.frame_set(f)
+            for sx in hooks:
+                if gripping(n, sx): grip[sx].add(f)
+    for sx in hooks: near[sx] = {f for g in grip[sx] for f in range(g - R - 1, g + R + 2)}
+    for f in range(a0, a1 + 1):
+        for it in range(6):
             sc.frame_set(f)
             if not visible(O[n]): break
             m = measure(n)
@@ -181,36 +197,31 @@ def armclear(S, n):
             for sx, need in m['cross'].items():
                 dw = m['side'] * m['sg'][sx] * need * m['hw']
                 for o in hooks[sx]:
+                    if f in near[sx] and o.name.endswith(f'_h3{sx}'): continue   # hand stays on the prop
                     keep_orig(o)
                     dl = (o.parent.matrix_world.inverted().to_3x3() @ dw) if o.parent else dw
                     o.location = o.location + dl; o.keyframe_insert('location', frame=f); moved += 1
-                push.setdefault(sx, {}); push[sx][f] = push[sx].get(f, Vector()) + dw
-    # ease: the per-frame pushes become a smooth envelope (smoothstep ramps over HS_EASE frames each side), so the hand never
-    # jumps on the first/last pushed frame (clipgate JUMP .035 m)
-    R = int(G('HS_EASE', 5)); a0, a1 = sh[S][0], sh[S][1]
-    for sx, P in push.items():
-        if not P: continue
+                    P = push.setdefault((sx, o.name), {}); P[f] = P.get(f, Vector()) + dw
+    # ease each hook's pushes into a smooth envelope; the hand's envelope fades to 0 at grip frames
+    for (sx, on), P in push.items():
+        o = O[on]; ish = on.endswith(f'_h3{sx}')
         dv = sum(P.values(), Vector()); dv = dv.normalized() if dv.length > 1e-9 else Vector((1, 0, 0))
-        mag = {f: v.dot(dv) for f, v in P.items()}
-        env = {}
+        mag = {f: v.dot(dv) for f, v in P.items()}; env = {}
         for g, mg in mag.items():
             for f in range(max(a0, g - R), min(a1, g + R) + 1):
-                t = 1 - abs(f - g) / (R + 1); w = t * t * (3 - 2 * t)
-                env[f] = max(env.get(f, 0.0), mg * w)
-        grip = set()
-        for f in range(a0, a1 + 1):
-            sc.frame_set(f)
-            if gripping(n, sx): grip.add(f)
-        for f in list(env) + [g for g in grip if g not in env]:
-            dg_ = min((abs(f - g) for g in grip), default=99)
-            t = min(1.0, dg_ / (R + 1)); env[f] = env.get(f, 0.0) * t * t * (3 - 2 * t)
-        extra = {f: e - mag.get(f, 0.0) for f, e in env.items() if abs(e - mag.get(f, 0.0)) > 1e-5}
+                t = 1 - abs(f - g) / (R + 1); env[f] = max(env.get(f, 0.0), mg * t * t * (3 - 2 * t))
+        if ish:
+            for f in list(env):
+                d_ = min((abs(f - g) for g in grip[sx]), default=99); t = min(1.0, d_ / (R + 1)); env[f] *= t * t * (3 - 2 * t)
+        ex = {f: e - mag.get(f, 0.0) for f, e in env.items() if abs(e - mag.get(f, 0.0)) > 1e-5}
         base = {}
-        for f in sorted(extra):
-            sc.frame_set(f); base[f] = [(o, o.location.copy(), (o.parent.matrix_world.inverted().to_3x3() @ dv) if o.parent else dv) for o in hooks[sx]]
-        for f in sorted(extra):
-            for o, loc, dlu in base[f]:
-                o.location = loc + dlu * extra[f]; o.keyframe_insert('location', frame=f); moved += 1
+        for f in sorted(ex):
+            sc.frame_set(f); base[f] = (o.location.copy(), (o.parent.matrix_world.inverted().to_3x3() @ dv) if o.parent else dv)
+        for f in sorted(ex):
+            loc, dlu = base[f]; o.location = loc + dlu * ex[f]; o.keyframe_insert('location', frame=f); moved += 1
+    for sx in hooks:
+        for o in hooks[sx]:
+            if 'hs_orig' in o: o['hs_post'] = keyhash(o)
     return moved
 def shift(o_name, dw, seen):
     for tw in ('', '_SHW'):
@@ -242,7 +253,7 @@ if FIX:
             if S not in sh: continue
             a, b = sh[S]
             ch_ = hpmod['_chars'](S)
-            Rb = hpmod['_measure'](S, a + 3, b - 3, ch_, O.get('cam_' + S)) if ch_ else {}
+            Rb = hpmod['_measure'](S, a + 3, b - 3, ch_, None) if ch_ else {}   # no camera: camrick runs AFTER this and changes what is in view
             over = {c for c, v in Rb.items() if v[2] > G('HP_FITMAX', .08)}   # only heads over the cap: a good v10 fit stays
             if over: print('HEADSEAT refit (BOB over cap)', S, {c: round(Rb[c][2], 3) for c in over})
             for n in [x for x in insts(S) if x in over]:
@@ -253,6 +264,7 @@ if FIX:
                         ks = [k for k in fc.keyframe_points if a <= k.co.x <= b]
                         for k in reversed(ks): fc.keyframe_points.remove(k, fast=True)
                         nd += len(ks); fc.update()
+        hpmod['_inview'] = lambda cam, p: True   # fit every frame, not only the pre-camrick view
         print('HEADSEAT stale head-fit keys removed', nd); hpmod['fit']()
     nasp = 0
     for S in want:
@@ -340,5 +352,5 @@ for S in want:
                 if bad <= int(G('HS_PRINT', 80)): print('HEADSEAT FAIL %s f%d %s' % (n, f, ', '.join(why)))
     print('HEADSEAT WORST %s f%s %s sev %+.3f' % (S, worst[1], worst[2], worst[0]))
 print('HEADSEAT SUMMARY chars %d fail-frames %d' % (len(nchar), bad))
-if OUT and not bad: bpy.ops.wm.save_as_mainfile(filepath=OUT)
+if OUT and not bad: sc.frame_set(F0); bpy.ops.wm.save_as_mainfile(filepath=OUT)
 sys.exit(3 if bad else 0)

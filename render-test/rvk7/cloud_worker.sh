@@ -13,7 +13,7 @@ S=$(dirname "$(readlink -f "$0")")
 [ -s $W/$BL.blend ] || { cat $S/pack_7r/$BL.blend.part* > $W/$BL.blend; (cd $W && sed "s#  .*#  $BL.blend#" $S/pack_7r/$BL.sha256 | sha256sum -c) || { echo SHA_FAIL; exit 1; }; }
 export PCT=${PCT:-75} SPP=${SPP:-16} RANGES=$RG
 $B -b $W/$BL.blend -t ${T:-4} --python $S/pcrender_cloud.py -- $W/frames_7r >> $W/render_$NAME.log 2>&1
-O=/mnt/project-files/handoff/2026-12-16_full/render/$NAME; mkdir -p $O
+O=${OUTROOT:-/mnt/project-files/handoff/2026-12-16_full/render}/$NAME; mkdir -p $O
 for t in ${RG//,/ }; do s=${t%%:*}; r=${t#*:}; [ "$r" = "$t" ] && r=""
   fs=$(ls $W/frames_7r/$s/f_*.png 2>/dev/null | sort); [ -z "$fs" ] && continue
   if [ -n "$r" ]; then a=${r%-*}; b=${r#*-}; fs=$(for f in $fs; do n=$(basename $f .png); n=$((10#${n#f_})); [ $n -ge $a ] && [ $n -le $b ] && echo $f; done); fi

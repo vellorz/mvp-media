@@ -21,7 +21,7 @@ touch "$W/v10_done.txt"
 STEPS="storyprop_D storyprop_I storyprop_N fgdress_D fgdress_I propclear_D propclear_I propclear_N skinside_D skinside_I skinside_N hat_D hat_I hat_N bodypass_D bodypass_I bodypass_N nofs_D nofs_I nofs_N headfit_D headfit_I headfit_N"
 if [ -n "$FIRST" ] && [ ! -s "$W/v10_done.txt" ]; then for s in $STEPS; do [ "$s" = "$FIRST" ] && break; echo "$s" >> "$W/v10_done.txt"; done; fi
 bf(){ case ${1##*_} in D) echo "$D";; I) echo "$I";; N) echo "$N";; esac; }
-run(){ local id=$1 f; f=$(bf "$id"); grep -qx "$id" "$W/v10_done.txt" && return 0
+run(){ local id=$1 f; f=$(bf "$id"); [ -n "${ONLY:-}" ] && [ "${id##*_}" != "$ONLY" ] && return 0; grep -qx "$id" "$W/v10_done.txt" && return 0
   echo "$(date -u +%FT%TZ) STEP $id" >> "$LOG"
   case ${id%_*} in
     storyprop) m=day; [ "$f" = "$I" ] && m=interior; [ "$f" = "$N" ] && m=night; "$B" -b "$f" -t $T -P "$S/storyprop.py" -- MODE=$m SAVE="$f";;
@@ -34,4 +34,4 @@ run(){ local id=$1 f; f=$(bf "$id"); grep -qx "$id" "$W/v10_done.txt" && return 
     headfit) HP_MODE=fit "$B" -b "$f" -t $T -P "$S/headpass.py" -- "$f";;
   esac >> "$LOG" 2>&1 && echo "$id" >> "$W/v10_done.txt" || echo "$(date -u +%FT%TZ) STEP_FAIL $id" >> "$LOG"; }
 for s in $STEPS; do run $s; done
-echo "$(date -u +%FT%TZ) V10_PREP_DONE" >> "$LOG"
+echo "$(date -u +%FT%TZ) V10_PREP_DONE ${ONLY:-all}" >> "$LOG"

@@ -28,39 +28,40 @@ arch $FACESHA "$W/c16r" costumes16 render-test/rvk3/bodycards16b render-test/rvk
 arch $INKSHA "$W/c16n" gap-audit/kit/face2/ink
 HS=$W/c16r/gap-audit/kit/face2/headseat.py
 restmotion(){ bash "$S/restmotion.sh" "$B" "$1" "$S/assets" >> "$LOG" 2>&1; } # 7vfm7p ebc80f39 v2 vendored
-prep(){
-  [ -f "$W/rest_prep.ok" ] && { log PREP_SKIP; return; }
-  log PREP_START; cp -f "$W/rvk7n_day.blend" "$D"; cp -f "$W/rvk7n_interior.blend" "$I"
-  bl "$N" "$S/rickfinish_post.py" -- MODE=night GLOWMIX=-0.35 SAVE="$X"
-  bl "$X" "$S/nightext.py" -- SAVE="$X"
-  bl "$D" "$S/nightext.py" -- NXSHOTS=S02,S17 NXMATTE=0 NXQC1=.46,.43,.39 NXQC2=.36,.34,.31 NXFLOOROBJ= SAVE="$D"
+prep_one(){ # $1 = D | I | X ; each blend independent (run the three in parallel), marker rest_prep_$1.ok
+  local k=$1 f; [ -f "$W/rest_prep_$k.ok" ] && { log PREP_SKIP $k; return; }
   export FACEDIR=$W/c16r/render-test/rvk3/face2cards LOOKDIR=$W/c16r/render-test/rvk3/look16 BODYDIR=$W/c16r/render-test/rvk3/bodycards16b C16=$W/c16r CASTJSON=$S/cast.json
-  for f in "$D" "$I" "$X"; do bl "$f" "$W/c16r/gap-audit/kit/face2/restcards.py" -- "$f"; done
-  for f in "$D" "$I" "$X"; do restmotion "$f"; done
-  HS_SHOTS=S02,S06,S07,S11,S17 bl "$D" "$HS" -- "$D" FIX
-  HS_SHOTS=S03,S10,S15,S16,S19,S21,S23,S24 bl "$I" "$HS" -- "$I" FIX
-  HS_SHOTS=S20,S25,S26,S27 bl "$X" "$HS" -- "$X" FIX
-  bl "$D" "$S/restage.py" -- SAVE="$D"
   export DIVEHOLD=0 KEEP= KICKS=S11:746
-  SHOTS=S02,S17 bl "$D" "$S/camrick163.py" -- "$D"
-  SHOTS=S03,S15,S16,S19,S21,S23,S24 bl "$I" "$S/camrick163.py" -- "$I"
-  SHOTS=S20,S25,S26,S27 bl "$X" "$S/camrick163.py" -- "$X"
-  unset DIVEHOLD
-  for f in "$D" "$I" "$X"; do bl "$f" "$S/cam2/divehold.py" -- "$f"; done
-  bl "$D" "$S/cam2/pairfix.py" -- "$D" S02; bl "$I" "$S/cam2/pairfix.py" -- "$I" S15; bl "$X" "$S/cam2/pairfix.py" -- "$X" S26
-  bl "$I" "$S/cam2/keepwin.py" -- "$I" "S03:140-156:bookseller+shopkeeper"
-  INKSHDIR=$W/c16n/gap-audit/kit/face2/ink INKSH_AUTO=1 bl "$X" "$S/nofs.py"
-  SHOTS=S02,S06,S07,S11,S17 bl "$D" "$S/armclear.py" -- "$D"; SHOTS=S03,S10,S15,S16,S19,S21,S23,S24 bl "$I" "$S/armclear.py" -- "$I"; SHOTS=S20,S25,S26,S27 bl "$X" "$S/armclear.py" -- "$X"
-  for f in "$D" "$I" "$X"; do bl "$f" "$S/csoff.py" -- "$f"; done
-  echo ok > "$W/rest_prep.ok"; log PREP_DONE
+  case $k in
+    D) f=$D; HSS=S02,S06,S07,S11,S17; CAMS=S02,S17; PAIR=S02; cp -f "$W/rvk7n_day.blend" "$D"
+       bl "$D" "$S/nightext.py" -- NXSHOTS=S02,S17 NXMATTE=0 NXQC1=.46,.43,.39 NXQC2=.36,.34,.31 NXFLOOROBJ= SAVE="$D";;
+    I) f=$I; HSS=S03,S10,S15,S16,S19,S21,S23,S24; CAMS=S03,S15,S16,S19,S21,S23,S24; PAIR=S15; cp -f "$W/rvk7n_interior.blend" "$I";;
+    X) f=$X; HSS=S20,S25,S26,S27; CAMS=S20,S25,S26,S27; PAIR=S26
+       bl "$N" "$S/rickfinish_post.py" -- MODE=night GLOWMIX=-0.35 SAVE="$X"; bl "$X" "$S/nightext.py" -- SAVE="$X";;
+  esac
+  log PREP_START $k
+  bl "$f" "$W/c16r/gap-audit/kit/face2/restcards.py" -- "$f"
+  restmotion "$f"
+  HS_SHOTS=$HSS bl "$f" "$HS" -- "$f" FIX
+  [ $k = D ] && bl "$D" "$S/restage.py" -- SAVE="$D"
+  SHOTS=$CAMS bl "$f" "$S/camrick163.py" -- "$f"
+  DIVEHOLD= bl "$f" "$S/cam2/divehold.py" -- "$f"
+  bl "$f" "$S/cam2/pairfix.py" -- "$f" $PAIR
+  [ $k = I ] && bl "$I" "$S/cam2/keepwin.py" -- "$I" "S03:140-156:bookseller+shopkeeper"
+  [ $k = X ] && INKSHDIR=$W/c16n/gap-audit/kit/face2/ink INKSH_AUTO=1 bl "$X" "$S/nofs.py"
+  SHOTS=$HSS bl "$f" "$S/armclear.py" -- "$f"
+  bl "$f" "$S/csoff.py" -- "$f"
+  echo ok > "$W/rest_prep_$k.ok"; log PREP_DONE $k
 }
+prep(){ prep_one D & prep_one I & prep_one X & wait; }
 gate(){
   export MECH='platen|lever|crane|clock|hourhand|minutehand|pendulum|door|wheel|gear|crank|jdrop|barw'
   : > "$W/gate_ok.txt"
   for pair in "$D:$DAYSH" "$I:$INTSH" "$X:$NXSH" "$N:$NSH"; do f=${pair%%:*}
-    for s in ${pair#*:}; do
+    ( for s in ${pair#*:}; do
       if HS_SHOTS=$s bl "$f" "$HS" && bl "$f" "$S/clipgate.py" -- "$W/gate_7r_$s.json" $s; then echo "$f $s" >> "$W/gate_ok.txt"; else log GATE_BLOCKED_SHOT $s; fi
-    done; done
+    done ) &
+  done; wait
   for f in day:"$D" interior:"$I" nightx:"$X"; do GATE=warn bl "${f#*:}" "$S/limbread.py" -- "$W/limb_7r_${f%%:*}.json"; done
   log GATE_PASS_SHOTS $(awk '{print $2}' "$W/gate_ok.txt" | tr '\n' ' ')
 }
@@ -73,6 +74,7 @@ pack(){ # prepped blends -> render-test/rvk7/pack_7r parts for cloud_worker.sh (
   cp "$W/gate_ok.txt" "$S/pack_7r/"; log PACK_DONE; }
 case $STEP in
   pack) pack;;
-  prep) prep;; gate) gate;; render) render "$@";;
+  prep) prep;;
+  prep1) prep_one "$1";; gate) gate;; render) render "$@";;
   all) prep; gate; for f in "$D" "$I" "$X" "$N"; do sh=$(awk -v f="$f" '$1==f{printf "%s ",$2}' "$W/gate_ok.txt"); [ -n "$sh" ] && render "$f" $sh; done;;
 esac

@@ -14,7 +14,8 @@ REPO=$(git -C "$S" rev-parse --show-toplevel)
 R=$W/rvk3; LOG=$W/chain_7r_cloud.log
 FACESHA=${FACESHA:-56393cfc}; INKSHA=${INKSHA:-bbe12c42}; T=${T:-4}
 export FAST=0 PCT=${PCT:-75} SPP=${SPP:-16}
-DAYSH="S02 S06 S07 S11 S17"; INTSH="S03 S10 S15 S16 S19 S21 S23 S24"; NXSH="S20 S25 S26 S27"
+# cloud takeover: the pilot shots render here too (PC freed before the v10 render): S04 S08 day, S09 interior, S12 night (rvk7n_night)
+DAYSH="S02 S04 S06 S07 S08 S11 S17"; INTSH="S03 S09 S10 S15 S16 S19 S21 S23 S24"; NXSH="S20 S25 S26 S27"; NSH="S12"
 D=$W/rvk7r_day.blend; I=$W/rvk7r_interior.blend; N=$W/rvk7n_night.blend; X=$W/rvk7n_nightx.blend
 log(){ echo "$(date -u +%FT%TZ) $*" >> "$LOG"; }
 bl(){ "$B" -b "$1" -t $T -P "${@:2}" >> "$LOG" 2>&1; }
@@ -56,7 +57,7 @@ prep(){
 gate(){
   export MECH='platen|lever|crane|clock|hourhand|minutehand|pendulum|door|wheel|gear|crank|jdrop|barw'
   : > "$W/gate_ok.txt"
-  for pair in "$D:$DAYSH" "$I:$INTSH" "$X:$NXSH"; do f=${pair%%:*}
+  for pair in "$D:$DAYSH" "$I:$INTSH" "$X:$NXSH" "$N:$NSH"; do f=${pair%%:*}
     for s in ${pair#*:}; do
       if HS_SHOTS=$s bl "$f" "$HS" && bl "$f" "$S/clipgate.py" -- "$W/gate_7r_$s.json" $s; then echo "$f $s" >> "$W/gate_ok.txt"; else log GATE_BLOCKED_SHOT $s; fi
     done; done
@@ -69,5 +70,5 @@ render(){ # render BLEND SHOT...  (or RANGES env)
 }
 case $STEP in
   prep) prep;; gate) gate;; render) render "$@";;
-  all) prep; gate; for f in "$D" "$I" "$X"; do sh=$(awk -v f="$f" '$1==f{printf "%s ",$2}' "$W/gate_ok.txt"); [ -n "$sh" ] && render "$f" $sh; done;;
+  all) prep; gate; for f in "$D" "$I" "$X" "$N"; do sh=$(awk -v f="$f" '$1==f{printf "%s ",$2}' "$W/gate_ok.txt"); [ -n "$sh" ] && render "$f" $sh; done;;
 esac

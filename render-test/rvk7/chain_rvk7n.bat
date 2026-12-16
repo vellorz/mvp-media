@@ -56,6 +56,7 @@ cd /d %W%\wt
 cd /d %W%\c16m
 tar -xf %W%\c16m.tar >> %LOG% 2>&1
 del %W%\c16m.tar
+:c16mok
 if exist %W%\c16n\bbe12c42.ok goto c16nok
 if not exist %W%\c16n mkdir %W%\c16n
 cd /d %W%\wt

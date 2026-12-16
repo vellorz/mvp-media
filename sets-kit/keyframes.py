@@ -277,6 +277,7 @@ if E("KFLOCK", "0") == "1":
                 if kind == "p": x.parent = cam; x.matrix_parent_inverse = m
                 else: x.target = cam
             saved.clear()
+    _RAYS = {}; _RAYN = ("visible_camera", "visible_shadow", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter")
     def _plate_on(shot, ch):   # S249: flags alone leave foot shadow dots (S06); exclude the shot's CHR_/SHC_/HELD_ collections and
         keep = set(o.name for o in ch)   # re-link the shot's PROPS (mailboxes etc.) into a temp collection
         pc = bpy.data.collections.get("rkPLATEPROPS") or bpy.data.collections.new("rkPLATEPROPS")
@@ -286,7 +287,17 @@ if E("KFLOCK", "0") == "1":
             if o.name not in keep and not o.name.endswith("_SHW") and o.name not in pc.objects: pc.objects.link(o)
         for lc in bpy.context.view_layer.layer_collection.children:
             if lc.name in ("CHR_" + shot, "SHC_" + shot) or lc.name.startswith("HELD_" + shot + "_"): lc.exclude = True
+        _RAYS.clear()   # S251: own-shot objects also linked in shared collections (HATS70 3D hats) survive the exclude -> all rays off
+        for o in ch:
+            if o.name in pc.objects: continue
+            _RAYS[o.name] = [getattr(o, r) for r in _RAYN]
+            for r in _RAYN: setattr(o, r, False)
     def _plate_off(shot):
+        for n, v in _RAYS.items():
+            o = bpy.data.objects.get(n)
+            if o:
+                for r, x in zip(_RAYN, v): setattr(o, r, x)
+        _RAYS.clear()
         pc = bpy.data.collections.get("rkPLATEPROPS")
         if pc:
             for o in list(pc.objects): pc.objects.unlink(o)

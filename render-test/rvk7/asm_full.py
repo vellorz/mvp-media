@@ -18,27 +18,31 @@ for i, (n, f0) in enumerate(ST):
     if miss: bad.append((n, miss[0], miss[-1], len(miss)))
 print('MISSING', bad, flush=True)
 if bad and os.environ.get('FORCE') != '1': sys.exit(2)
-def part(n, a, b, o):
-    ps = sorted(parts.get(n, [])); segs = []
+def black(n, s, e):   # FORCE=1: black frames for a missing range (keeps the timeline in sync with the mix)
+    so = f'{T}/{n}_{s}_blk.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=black:s=1080x1920:r=30', '-frames:v', str(e - s + 1),
+                    '-c:v', 'libx264', '-crf', '8', '-pix_fmt', 'yuv420p', so], check=True); return so
+def part(n, a, b, o):   # frames a..b-1 of shot n from its rendered parts (near-lossless intermediate, one final encode)
+    ps = sorted(parts.get(n, [])); segs = []; f = a
     for pa, pb, p in ps:
-        s, e = max(a, pa), min(b - 1, pb)
+        s, e = max(f, pa), min(b - 1, pb)
         if s > e: continue
+        if s > f: segs.append(black(n, f, s - 1))
         so = f'{T}/{n}_{s}.mp4'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-vf', f'trim=start_frame={s - pa}:end_frame={e - pa + 1},setpts=PTS-STARTPTS,fps=30',
-                        '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', so], check=True); segs.append(so)
+                        '-c:v', 'libx264', '-crf', '8', '-pix_fmt', 'yuv420p', so], check=True); segs.append(so); f = e + 1
+    if f <= b - 1: segs.append(black(n, f, b - 1))
     lst = f'{T}/{n}.txt'; open(lst, 'w').write(''.join(f"file '{s}'\n" for s in segs))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', o], check=True)
-acc = None; acc_len = 0
+ins, fg, L, prev = [], [], 0, None
 for i, (n, f0) in enumerate(ST):
-    a, b = need[n]; o = f'{T}/{n}.mp4'; part(n, a, b, o); ln = b - a
-    if acc is None: acc, acc_len = o, ln; continue
-    out = f'{T}/acc_{i:02d}.mp4'
-    if n in DISS:
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', acc, '-i', o, '-filter_complex', f'[0][1]xfade=transition=fade:duration={D/30}:offset={(acc_len - D)/30},format=yuv420p',
-                        '-c:v', 'libx264', '-crf', '14', out], check=True); acc_len += ln - D
-    else:
-        lst = f'{T}/cat_{i:02d}.txt'; open(lst, 'w').write(f"file '{acc}'\nfile '{o}'\n")
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', out], check=True); acc_len += ln
-    acc = out; print('JOIN', n, 'dissolve' if n in DISS else 'cut', 'len', acc_len, flush=True)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', acc, '-i', AUD, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-shortest', OUT], check=True)
-print('ASM_FULL_OK', OUT, acc_len, 'frames')
+    a, b = need[n]; o = f'{T}/{n}.mp4'; part(n, a, b, o); ln = b - a; ins += ['-i', o]
+    fg.append(f'[{i}:v]fps=30,settb=1/30,setpts=PTS-STARTPTS,format=yuv420p[s{i}]')
+    if prev is None: prev, L = f's{i}', ln; continue
+    if n in DISS: fg.append(f'[{prev}][s{i}]xfade=transition=fade:duration={D/30}:offset={(L - D)/30},settb=1/30[j{i}]'); L += ln - D
+    else: fg.append(f'[{prev}][s{i}]concat=n=2:v=1:a=0,settb=1/30[j{i}]'); L += ln
+    prev = f'j{i}'; print('JOIN', n, 'dissolve' if n in DISS else 'cut', 'len', L, flush=True)
+k = len(ST)
+subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-i', AUD, '-filter_complex', ';'.join(fg), '-map', f'[{prev}]', '-map', f'{k}:a',
+                '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '320k', '-shortest', OUT], check=True)
+print('ASM_FULL_OK', OUT, L, 'frames (END %d)' % END)

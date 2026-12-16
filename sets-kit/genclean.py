@@ -37,10 +37,8 @@ def run():
     if E("GCCS", "1") == "1":   # csoff (Reykjavik v8, owner v6 note): CS_<inst>_shadow planes + <shot>_<ch>_shadow cards = dark rectangle + dirt haze at the feet
         for o in bpy.data.objects:
             if o.type == "MESH" and (o.name.startswith("CS_") or re.match(r"S\d\d_.+_shadow$", o.name)):
-                ad = o.animation_data
-                if ad and ad.action:
-                    for fc in [fc for fc in ad.action.fcurves if fc.data_path in ("hide_render", "hide_viewport")]: ad.action.fcurves.remove(fc)
-                o.hide_render = True; o.visible_camera = False; n += 1
+                o.animation_data_clear()   # S249: CS visibility also lives in NLA/shared actions; curve removal alone let them return
+                o.hide_render = True; o.visible_camera = False; o.visible_shadow = False; n += 1
         print("GC contact shadows off", flush=True)
     if E("GCMB", "0") == "0": sc.render.use_motion_blur = False
     print("GC_OK", n); return n

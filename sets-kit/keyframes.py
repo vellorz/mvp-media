@@ -264,6 +264,23 @@ if E("KFLOCK", "0") == "1":
         _render(os.path.join(pd, "mask_A.png"), a); _render(os.path.join(pd, "mask_B.png"), b)
         for o in hid: o.visible_camera = True
         sc.render.film_transparent, sc.render.use_compositing, sc.cycles.samples, sc.render.image_settings.color_mode, sc.cycles.use_denoising = st
+    def _plate_on(shot, ch):   # S249: flags alone leave foot shadow dots (S06); exclude the shot's CHR_/SHC_/HELD_ collections and
+        keep = set(o.name for o in ch)   # re-link the shot's PROPS (mailboxes etc.) into a temp collection
+        pc = bpy.data.collections.get("rkPLATEPROPS") or bpy.data.collections.new("rkPLATEPROPS")
+        if pc.name not in sc.collection.children: sc.collection.children.link(pc)
+        c = bpy.data.collections.get("CHR_" + shot)
+        for o in (c.all_objects if c else []):
+            if o.name not in keep and not o.name.endswith("_SHW") and o.name not in pc.objects: pc.objects.link(o)
+        for lc in bpy.context.view_layer.layer_collection.children:
+            if lc.name in ("CHR_" + shot, "SHC_" + shot) or lc.name.startswith("HELD_" + shot + "_"): lc.exclude = True
+    def _plate_off(shot):
+        pc = bpy.data.collections.get("rkPLATEPROPS")
+        if pc:
+            for o in list(pc.objects): pc.objects.unlink(o)
+            sc.collection.children.unlink(pc)
+        for lc in bpy.context.view_layer.layer_collection.children:
+            if lc.name.startswith("HELD_" + shot + "_"): lc.exclude = False
+        shot_setup(shot)
     for cl in clips:
         shot = cl["shot"]
         if isinstance(cl.get("start"), int): a, b = cl["start"], cl["end"]
@@ -288,9 +305,7 @@ if E("KFLOCK", "0") == "1":
         _render(os.path.join(pd, "key_A.png"), a); _render(os.path.join(pd, "key_B.png"), b)
         _masks(pd, ch, keep, a, b)
         fr = list(range(a, b + 1, LST)); fr += [b] if fr[-1] != b else []
-        shw = [o for o in bpy.data.objects if o.name.endswith("_SHW") and any(o.name.startswith(c.name) for c in ch if not c.name.endswith("_SHW"))] if E("LKSHW", "1") == "1" else []
-        shwv = {o.name: o.visible_shadow for o in shw}
-        for o in ch + shw: o.visible_camera = o.visible_camera if o in shw else False; o.visible_shadow = False
+        _plate_on(shot, ch); sc.camera = lk
         _render(os.path.join(pd, "plate.png"), lockf)
         if route == "A":
             sw, sh = ld.sensor_width, ld.sensor_height
@@ -298,18 +313,15 @@ if E("KFLOCK", "0") == "1":
             ld.sensor_width, ld.sensor_height = sw * (1 + OS), sh * (1 + OS)
             _render(os.path.join(pd, "plate_os.png"), a)
             sc.render.resolution_x, sc.render.resolution_y = rx, ry; ld.sensor_width, ld.sensor_height = sw, sh
-            for o in ch: o.visible_camera, o.visible_shadow = vis[o.name]
-            for o in shw: o.visible_shadow = shwv[o.name]
+            _plate_off(shot); sc.camera = lk
             _shadowpass(pd, ch, keep, fr)
         else:   # route B: plate sequence + shadow pass along the REAL camera path
             sc.camera = cam; os.makedirs(os.path.join(pd, "plateseq"), exist_ok=True)
             for f in fr:
                 pth = os.path.join(pd, "plateseq", "%04d.png" % f)
                 if not os.path.exists(pth): _render(pth, f); print("LOCKPLATE", f, flush=True)
-            for o in ch: o.visible_camera, o.visible_shadow = vis[o.name]
-            for o in shw: o.visible_shadow = shwv[o.name]
+            _plate_off(shot); sc.camera = cam
             _shadowpass(pd, ch, keep, fr)
-        for o in shw: o.visible_shadow = shwv[o.name]
         for o in ch: o.visible_camera, o.visible_shadow = vis[o.name]
         cl["lock"] = dict(dir=os.path.basename(pd), route=route, camera_frame=lockf, lens=round(ld.lens, 2), overscan=round(OS, 3) if route == "A" else None,
                           need_overscan=need_os, need_res=need_res, verdict=fit.get("verdict"), frames=[fr[0], fr[-1], LST])

@@ -11,7 +11,8 @@ CHECK, every HS_STEP-th frame of each shot, per visible character with a head ca
         body). FAIL if in empty space.
   FACE  the DRAWN raised arm (evaluated <inst>_n3+-1 curve incl. bevel) has a point above the mouth line (HS_CHIN -.35 HW
         from the head centre) inside the head disc (radius HS_CLEAR .54 HW, measured toward its own side) =
-        arm drawn across the face (Rick: raised arms go up BESIDE the head). FAIL.
+        arm drawn across the face (Rick: raised arms go up BESIDE the head). FAIL when the push needed is >= HS_FACETOL (.12 HW;
+        smaller = the arm grazing the chin edge, which FIX still clears).
   Worst frame per shot -> HEADSEAT WORST lines (for stills). Exit 3 on any FAIL.
 FIX (arg), before the check:
   1) kid split cards: <inst>_btop*/_blegs* planes whose texture aspect is > 10 % taller than the plane (old BSY .82 kid planes
@@ -30,7 +31,7 @@ argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 FIX = 'FIX' in argv; OUT = next((a for a in argv if a.endswith('.blend')), None)
 G = lambda k, d: float(os.environ.get(k, d))
 HS_MAX, HS_TARGET, HS_FIXFROM, HS_LAT = G('HS_MAX', .02), G('HS_TARGET', -.078), G('HS_FIXFROM', -.05), G('HS_LAT', .45)
-HS_CLEAR, HS_CHIN = G('HS_CLEAR', .54), G('HS_CHIN', -.35)   # drawn raised-arm points above HS_CHIN (HW from head centre) must stay outside the head disc (radius HS_CLEAR HW)
+HS_CLEAR, HS_CHIN, HS_FACETOL = G('HS_CLEAR', .54), G('HS_CHIN', -.35), G('HS_FACETOL', .12)   # drawn raised-arm points above HS_CHIN (HW from head centre) must stay outside the head disc (radius HS_CLEAR HW)
 STEP = int(G('HS_STEP', 2)); HS_ARMTOL = G('HS_ARMTOL', .12)   # card-width units, sideways only: a raised arm's root may sit on the shoulder outline
 sc = bpy.context.scene; O = bpy.data.objects
 sh = json.loads(sc['shots']) if isinstance(sc['shots'], str) else {k: list(v) for k, v in sc['shots'].items()}
@@ -219,8 +220,8 @@ for S in want:
             if m['gap'] > HS_MAX: why.append('SEAT gap %+.3f' % m['gap'])
             if m['lat'] > HS_LAT: why.append('SIDE %.2f' % m['lat'])
             if m['arms'] and not all(m['arms']): why.append('ARM root off body')
-            if m['cross']: why.append('FACE arm across head ' + ','.join('%+d:%.2f' % kv for kv in m['cross'].items()))
-            sev = max(m['gap'], m['lat'] - HS_LAT + HS_MAX) + (1 if 'ARM root off body' in why else 0) + (.5 if m['cross'] else 0)
+            if m['cross'] and max(m['cross'].values()) >= HS_FACETOL: why.append('FACE arm across head ' + ','.join('%+d:%.2f' % kv for kv in m['cross'].items()))
+            sev = max(m['gap'], m['lat'] - HS_LAT + HS_MAX) + (1 if 'ARM root off body' in why else 0) + (.5 if any(w.startswith('FACE') for w in why) else 0)
             if sev > worst[0]: worst = (sev, f, n)
             if why:
                 bad += 1

@@ -11,7 +11,7 @@
 #        never unheld in the air.
 # Books (S17, S26: owner 38 s / 53 s "hands through the book"): see fix_books(): pushes the open book forward along the camera ray
 #     until no mitten / arm-noodle sample point is behind its front face, keeps grips on the book edge.
-import bpy, sys, os, json, math
+import bpy, sys, os, json, math, re
 from mathutils import Vector, Matrix, Quaternion
 sc = bpy.context.scene; O = bpy.data.objects; E = os.environ.get
 A = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -50,10 +50,17 @@ def sort_keys(o):
             fc.update()
 
 def register_snaps(spans):
+    """sc['snaphold'] = {character: [snap frames]} (snaphold.py / beatpose.reg format; clipgate exempts JUMP at s-1..s+2).
+    Keys may be object names (S09_printer_h3-1) or characters; spans [a, b] are expanded to every frame a..b."""
     cur = sc.get('snaphold')
     try: d = json.loads(cur) if isinstance(cur, str) else (dict(cur) if cur else {})
     except Exception: d = {}
-    for k, v in spans.items(): d.setdefault(k, []); d[k] = list(d[k]) + [list(x) for x in v]
+    for k in list(d):                                  # repair any older [a, b] entries
+        d[k] = sorted({int(x) for v in d[k] for x in (range(int(v[0]), int(v[1]) + 1) if isinstance(v, (list, tuple)) else [v])})
+    for k, v in spans.items():
+        m = re.match(r'(S\d+[a-z]?_[A-Za-z0-9]+)', k); ch = m.group(1) if m else k
+        fr = {int(x) for sp in v for x in (range(int(sp[0]), int(sp[1]) + 1) if isinstance(sp, (list, tuple)) else [sp])}
+        d[ch] = sorted(set(d.get(ch, [])) | fr)
     sc['snaphold'] = json.dumps(d)
 
 def wp(o, f): sc.frame_set(f); return o.matrix_world.translation.copy()

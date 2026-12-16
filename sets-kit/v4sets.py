@@ -1,7 +1,7 @@
 """S254 v4sets: owner review Dec 16 20:42Z, set notes for Reykjavik v4 (drop-in, headless, idempotent, saves only with SAVE=).
   blender -b rvk7r_day_v3.blend      -P sets-kit/v4sets.py -- [SAVE=out.blend]      (13 s: floating FISKUR crate, S07)
   blender -b rvk7r_interior_v3.blend -P sets-kit/v4sets.py -- [SAVE=out.blend]      (46 s: interiors too bright, S21 lamp)
-  blender -b rvk7n_nightx_v3.blend   -P sets-kit/v4sets.py -- [SAVE=out.blend]      (support check only)
+  blender -b rvk7n_nightx_v3.blend   -P sets-kit/v4sets.py -- [SAVE=out.blend]      (S27 poster glow, night lamps near camera)
 Run AFTER everything else, before the gates.
 A) SUPPORT CHECK (V4SUP=1): every storyprop group rkSP_<shot>_* is ray-tested straight down from its lowest point on every 4th
    frame of its shot. A gap > V4GAP (0.08 m) to set geometry = floating (S07: the FISKUR crate hung 2.2 m over the water beside the
@@ -72,8 +72,11 @@ if E("V4SUP", "1") == "1":
 # Per shot: camera ray grid at the mid frame finds the surfaces that fill the frame; ceilings (normal z < -.7), walls and floors
 # (normal z > .7, includes desk tops) covering >= V4MINSHARE (4 %) get their albedo multiplied (shared room materials: the whole
 # room changes consistently). Walls/ceilings only when light (base value > .5). Lights: "near" = within V4LR of the camera.
-ROOM = E("V4ROOM", "S24:wall=.62,floor=.70;S21:floor=.70,wall=.85,near=.55;S03:ceil=.40,floor=.78;S16:ceil=.40,floor=.78;"
-         "S19:floor=.72;S15:ceil=.40,floor=.85;S24:near=.6;S27:near=.7")
+ROOM = E("V4ROOM", "S24:wall=.5,floor=.70;S21:floor=.70,wall=.85,near=.55;S03:ceil=.40,floor=.78;S16:ceil=.40,floor=.78;"
+         "S19:floor=.72;S15:ceil=.40,floor=.85;S24:near=.35;S27:near=.5;S03:near=.7;S10:near=.8;S16:near=.75")
+MATTE = E("V4MATTE", "doorblue=.85")
+# Rick interiors: ONE directional key, fill ~1/4 (Codex T197 / AG T202). Fill/bounce lights of the interior sets x V4FILL k
+FILL = E("V4FILL", "Y,A,O,G,H,N:.5")
 GLOW = E("V4GLOW", "poster:0.3")   # S27 payoff poster: Principled emission (texture-driven) x .3 so the sky/top keep their colour
 MATS = E("V4MATS", "metal_office_desk=.55,reamwhite=.62,clipboard=.8,pagecream=.8")   # S21 desk top + paper reams (white, clip under the lamp)
 LNAME = E("V4LNAME", "N_treekey:.5")
@@ -101,6 +104,7 @@ def light_val(mt):
     if bc.is_linked: return 0.6   # textured: assume mid-light, wallpaper/planks
     c = bc.default_value; return max(c[0], c[1], c[2])
 
+FAC = {}   # light name -> factor on the stored original energy (idempotent: always from d["v4orig"])
 if E("V4INT", "1") == "1":
     for spec in [x for x in ROOM.split(";") if ":" in x]:
         shot, kv = spec.split(":", 1); kv = dict(t.split("=") for t in kv.split(","))
@@ -129,9 +133,7 @@ if E("V4INT", "1") == "1":
             for o in O:
                 if o.type != "LIGHT" or o.name.startswith("rkHL") or (o.matrix_world.translation - cp).length > float(E("V4LR", "6")): continue
                 if "_CHR" in o.name or o.name.endswith("CHR"): continue   # character key lights keep the drawn card values (cut them = dark faces)
-                d = o.data
-                if "v4orig" not in d: d["v4orig"] = d.energy
-                d.energy = d["v4orig"] * float(kv["near"]); nl += 1; print("V4INT light", shot, o.name, round(d["v4orig"], 1), "->", round(d.energy, 1))
+                FAC[o.name] = min(FAC.get(o.name, 1.0), float(kv["near"])); print("V4INT near", shot, o.name, kv["near"])
         if shot in E("V4PAPERSHOTS", "S21").split(","):
             for o in O:
                 if o.type != "MESH" or o.hide_render or not solid(o) or (o.matrix_world.translation - org).length > float(E("V4LR", "6")): continue
@@ -153,10 +155,27 @@ if E("V4INT", "1") == "1":
         if mt and darken(mt, float(k)): npl += 1; print("V4INT mat", n, "x", k)
     for t in [x for x in LNAME.split(",") if ":" in x]:
         n, k = t.split(":"); o = O.get(n)
-        if o and o.type == "LIGHT":
-            d = o.data
-            if "v4orig" not in d: d["v4orig"] = d.energy
-            d.energy = d["v4orig"] * float(k); nl += 1; print("V4INT light", n, round(d.energy, 1))
+        if o and o.type == "LIGHT": FAC[n] = FAC.get(n, 1.0) * float(k)
+    for t in [x for x in FILL.split(";") if ":" in x]:
+        pre, k = t.split(":"); pre = tuple(pre.split(","))
+        for o in O:
+            nm = o.name.lower()
+            if o.type == "LIGHT" and o.name.startswith(pre) and o.name[1:2] == "_" and ("fill" in nm or "bounce" in nm) and "chr" not in nm:
+                FAC[o.name] = FAC.get(o.name, 1.0) * float(k)
+    for n, f in FAC.items():
+        d = O[n].data
+        if "v4orig" not in d: d["v4orig"] = d.energy
+        d.energy = d["v4orig"] * f; nl += 1; print("V4INT light", n, round(d["v4orig"], 1), "x %.2f" % f, "->", round(d.energy, 1))
+        fc = d.animation_data.action.fcurves.find("energy") if d.animation_data and d.animation_data.action else None
+        if fc:   # keyed energy (S15 dim/ramp keys, s15hold moves them later): scale every key from its stored original
+            if "v4keys" not in d: d["v4keys"] = [k.co[1] for k in fc.keyframe_points]
+            for k, v0 in zip(fc.keyframe_points, d["v4keys"]):
+                k.co[1] = v0 * f; k.handle_left[1] = v0 * f; k.handle_right[1] = v0 * f
+            print("V4INT keyed", n, len(fc.keyframe_points), "keys x %.2f" % f)
+    for t in [x for x in MATTE.split(",") if "=" in x]:   # glossy hot spots (S24 blue door): roughness up
+        n, r = t.split("="); mt = bpy.data.materials.get(n); p_, bc_ = _base(mt)
+        if p_ is not None and not p_.inputs["Roughness"].is_linked:
+            p_.inputs["Roughness"].default_value = max(p_.inputs["Roughness"].default_value, float(r)); npl += 1; print("V4INT matte", n, r)
 sc.frame_set(F_ORIG)
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))
 print("V4SETS_OK support_fixed", nsup, "planes", npl, "lights", nl, "paper", npap)

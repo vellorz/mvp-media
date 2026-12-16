@@ -1,0 +1,1 @@
+nightx(f2 local) + WIDE S20 .88, S26 .88x.88; gates PASS

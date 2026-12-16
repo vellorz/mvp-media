@@ -12,8 +12,8 @@ CHECK, every HS_STEP-th frame of each shot, per visible character with a head ca
   FACE  the DRAWN raised arm (evaluated <inst>_n3+-1 curve incl. bevel) has a point above the mouth line (HS_CHIN -.35 HW
         from the head centre) inside the head disc (radius HS_CLEAR .54 HW, measured toward its own side) =
         arm drawn across the face (Rick: raised arms go up BESIDE the head). FAIL when the push needed is >= HS_FACETOL (.12 HW;
-        smaller = the arm grazing the chin edge, which FIX still clears). A hand ON the face (hand centre inside the disc + .10:
-        mouth/cheek/chin touch) is a deliberate gesture and is skipped.
+        smaller = the arm grazing the chin edge, which FIX still clears). A hand AT the face (hand-card centre within 1.15 HW of the head centre and
+        below +.15 HW: mouth/cheek/chin touch, blowing into hands) is a deliberate gesture and is skipped.
   Worst frame per shot -> HEADSEAT WORST lines (for stills). Exit 3 on any FAIL.
 FIX (arg), before the check:
   1) kid split cards: <inst>_btop*/_blegs* planes whose texture aspect is > 10 % taller than the plane (old BSY .82 kid planes
@@ -97,7 +97,7 @@ def measure(n):
         hand = next((c for c in O if c.name.startswith(f'{n}_h3{sx}_hand') and '_SHW' not in c.name and not c.hide_render), None)
         if hand is not None:   # hand ON the face (mouth/cheek/chin touch) = a deliberate gesture, not an arm across the face
             hc = sum((hand.matrix_world @ Vector(v) for v in hand.bound_box), Vector()) / 8
-            if (hc - H).length / hw < HS_CLEAR + .10: continue
+            if (hc - H).length / hw < 1.15 and (hc - H).dot(up) / hw < .15: continue   # hand at face height, within a hand of the face
         need = 0.0
         for P in curve_pts(n3):   # the DRAWN arm (evaluated hooks + bevel), not the hook empties
             d = P - H; u = d.dot(up) / hw; x = d.dot(side) * sg / hw

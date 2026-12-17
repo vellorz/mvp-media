@@ -111,7 +111,7 @@ def apply(cast, force=False):
     def body(name, *a, **k):
         im = ob(name, *a, **k)
         kind = cast.C[name].get('body', 'tall')
-        if cls_of() in KEEP or os.environ.get('BEAN16GLOSS', '1') != '1': return im
+        if cls_of() in KEEP or os.environ.get('BEAN16GLOSS', '0') != '1': return im
         return gloss(im, pts_bean(W16.get(kind, 155)), W16.get(kind, 155), Y0, Y1)
     cast.body = body
     cast._BEAN16 = True

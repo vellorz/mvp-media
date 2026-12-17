@@ -274,6 +274,25 @@ def fix_books(S):
         LOG.append('%s %s: moved in front of the arms on %d/%d frames' % (S, hb.name, moved, f1 - f0 + 1))
         if E('GRIPS', '1') == '1': LOG.append('%s %s: %s' % (S, hb.name, fix_grips(S, hb, f0, f1, cam)))
 
+_PROPS = None
+def held_during(ch, a, b):
+    """True if a prop that moves during a-1..b sits within .2 m of one of ch's hands at a-1 (a carried stamp, book, sheet):
+    retiming the hand alone would tear it off the prop (S21 stamp)."""
+    global _PROPS
+    if _PROPS is None:
+        _PROPS = [o for o in O if o.animation_data and o.animation_data.action and o.type in ('MESH', 'EMPTY')
+                  and not re.match(r'S\d+[a-z]?_', o.name) and not o.name.startswith(('cam_', 'CS_'))
+                  and (o.type == 'EMPTY' or max(o.dimensions) < 1.2)]
+    hands = [O[ch + k] for k in ('_h31', '_h3-1') if ch + k in O]
+    if not hands: return False
+    for g in (a - 1, b, b + 2):                         # carried at the start, grabbed at the end, or picked up right after
+        sc.frame_set(g); h0 = [h.matrix_world.translation.copy() for h in hands]
+        near = [p for p in _PROPS if min((p.matrix_world.translation - x).length for x in h0) < .2]
+        if not near: continue
+        sc.frame_set(a - 1); p0 = [p.matrix_world.translation.copy() for p in near]; sc.frame_set(b + 4)
+        if any((p.matrix_world.translation - q).length > .02 for p, q in zip(near, p0)): return True
+    return False
+
 PATHS_HS = ('location', 'rotation_euler', 'rotation_quaternion', 'delta_location', 'delta_rotation_euler')
 def fix_holdsnap(S):
     """Owner 32 s note (S15 kids 'trying to get the hang of Rick'): the CALM beats drift. Hands and elbows slide 1-1.5 cm EVERY frame
@@ -287,7 +306,7 @@ def fix_holdsnap(S):
     if S not in SH: LOG.append(S + ' holdsnap skip'); return
     s0, s1 = SH[S]
     w0, w1 = [int(x) for x in E('HS_WIN_' + S, '%d,%d' % (SH[S][0] + 2, SH[S][1] - 2)).split(',')]
-    IDLE0 = E('IDLE0', '1') == '1'
+    WALK_M = float(E('WALK_M', .25)); IDLE0 = E('IDLE0', '1') == '1'; DRY = E('DRY', '0') == '1'
     MT, DF, DM, JM = float(E('MOVE_T', .006)), int(E('DRIFT_F', 6)), float(E('DRIFT_M', .06)), float(E('JUMP_M', .15))
     chars = sorted({o.name[:len(S) + 1] + o.name[len(S) + 1:].split('_')[0] for o in O
                     if o.name.startswith(S + '_') and o.name.endswith('_h31') and not o.name.endswith('_SHW')})
@@ -317,6 +336,10 @@ def fix_holdsnap(S):
         for a, b in moves:
             L = b - a + 1
             trav = max((P[b][i] - P[a - 1][i]).length for i in range(len(meas)))
+            wi = [i for i, o in enumerate(meas) if o.name.endswith('_whole')]
+            rtr = max([(P[b][i] - P[a - 1][i]).length for i in wi] + [0.])
+            if rtr > WALK_M: continue                   # whole-body travel = a walk: Rick interpolates walks, leave it
+            if held_during(ch, a, b): LOG.append('%s %s %d-%d: hand carries a prop, left alone' % (S, ch, a, b)); continue
             if L >= DF and trav > DM:
                 sn = 3 if trav < .30 else 4
                 for x in range(a, b + 1): plan[x] = (a - 1, b, cubic_out((x - a + 1) / sn))
@@ -329,9 +352,17 @@ def fix_holdsnap(S):
             if ev_ and e[0] <= ev_[-1][1] + 2: ev_[-1] = (ev_[-1][0], max(ev_[-1][1], e[1]), ev_[-1][2] + e[2])
             else: ev_.append(e)
         info[ch] = (plan, ev_)
+        if DRY:
+            for a_, b_ in moves:
+                L = b_ - a_ + 1; tr = max((P[b_][i] - P[a_ - 1][i]).length for i in range(len(meas)))
+                wi = [i for i, o in enumerate(meas) if o.name.endswith('_whole')]
+                rt = max([(P[b_][i] - P[a_ - 1][i]).length for i in wi] + [0.])
+                if L >= DF and tr > DM: print('HSPROBE %s %s %s %d-%d %d f %.2f m root %.2f' % ('WALK ' if rt > .25 else 'DRIFT', S, ch, a_, b_, L, tr, rt))
+                elif L == 1 and tr > JM: print('HSPROBE POP %s %s %d %.2f m' % (S, ch, a_, tr))
     # Rick ensemble (AG T206 #06, Codex T201 #34/#35): one character acts, the others react 2-3 f LATER, never on the same frame.
     # A move whose onset lands within STAG-1 f after another character's onset is delayed to onset+STAG; the delay is absorbed by
     # the hold that follows it (needs a hold >= delay + 2 f, else the move is left alone).
+    if DRY: return
     STAG = int(E('STAGGER', 3)); warp = {ch: {} for ch in chars}; acc = []
     for on, ch, end in sorted((e[0], ch, e[1]) for ch in chars for e in info[ch][1]):
         prev = [o for o, c in acc if c != ch and 0 <= on - o < STAG]
@@ -376,8 +407,14 @@ def fix_holdsnap(S):
     if spans: register_snaps(spans)
 
 
-for S, fn in (('S09', fix_s09), ('S10', fix_s10), ('S17', lambda: fix_books('S17')), ('S25', lambda: fix_books('S25')), ('S26', lambda: fix_books('S26')), ('S15', lambda: fix_holdsnap('S15'))):
-    if S in FIX:
+if E('PROBE_ALL', '0') == '1':                      # Thursday research: list Rick-breaking drifts/pops in every shot, change nothing
+    os.environ['DRY'] = '1'; _sh = sc['shots']; _sh = json.loads(_sh) if isinstance(_sh, str) else dict(_sh)
+    for _S in sorted(_sh):
+        try: fix_holdsnap(_S)
+        except Exception as e: print('HSPROBE ERROR', _S, repr(e))
+    FIX = []; OUT = None
+for S, fn in (('S09', fix_s09), ('S10', fix_s10), ('S17', lambda: fix_books('S17')), ('S25', lambda: fix_books('S25')), ('S26', lambda: fix_books('S26')), ('S15', lambda: fix_holdsnap('S15'))) + tuple((x, (lambda x=x: fix_holdsnap(x))) for x in E('HOLDSNAP', '').split(',') if x and x != 'S15'):
+    if S in FIX or S in E('HOLDSNAP', '').split(','):
         try: fn()
         except Exception as e: LOG.append('%s ERROR %r' % (S, e))
 for l in LOG: print('REVIEWFIX', l)

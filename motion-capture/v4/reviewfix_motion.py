@@ -363,8 +363,12 @@ def fix_holdsnap(S):
     # A move whose onset lands within STAG-1 f after another character's onset is delayed to onset+STAG; the delay is absorbed by
     # the hold that follows it (needs a hold >= delay + 2 f, else the move is left alone).
     if DRY: return
-    STAG = int(E('STAGGER', 3)); warp = {ch: {} for ch in chars}; acc = []
+    # Rick kids (AG T222, #06/#13/#18): body reactions staggered 4-16 f, at most 1/3 of a group moving at once. The delay is drawn
+    # per reaction from STAG_MIN..STAG_MAX (seeded by shot + character + onset), so it never repeats as a fixed pattern.
+    import random
+    SMIN, SMAX = int(E('STAG_MIN', 4)), int(E('STAG_MAX', 8)); warp = {ch: {} for ch in chars}; acc = []
     for on, ch, end in sorted((e[0], ch, e[1]) for ch in chars for e in info[ch][1]):
+        STAG = random.Random('%s|%s|%d' % (S, ch, on)).randint(SMIN, SMAX) if SMAX > 0 else 0
         prev = [o for o, c in acc if c != ch and 0 <= on - o < STAG]
         if prev and STAG > 0:
             D = max(prev) + STAG - on

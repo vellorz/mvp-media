@@ -98,6 +98,49 @@ def planks(mt, w):
 for t in [x for x in E("V5PLANK", "hutred:.13").split(",") if ":" in x]:
     n_, w_ = t.split(":"); mt = bpy.data.materials.get(n_)
     if mt and mt.use_nodes and planks(mt, float(w_)): print("V5PLANK", n_, w_)
+# F) flat yellow window fills on the painted facade cards (fac*.png; T225 23/53 s): per window a warm top-lit gradient,
+#    side curtains and a darker lower band (Rick lit windows read as lit rooms, not flat yellow). V5WIN=0 off.
+import numpy as np
+def runpos(m, axis):
+    if axis == 0: return runpos(m.T, 1).T
+    H, W = m.shape; idx = np.broadcast_to(np.arange(W), (H, W))
+    prev = np.zeros_like(m); prev[:, 1:] = m[:, :-1]; nxt = np.zeros_like(m); nxt[:, :-1] = m[:, 1:]
+    st = np.maximum.accumulate(np.where(m & ~prev, idx, -1), axis=1)
+    en = np.minimum.accumulate(np.where(m & ~nxt, idx, W + 1)[:, ::-1], axis=1)[:, ::-1]
+    return np.clip((idx - st) / np.maximum(en - st, 1), 0, 1)
+def litwin(a):   # a: HxWx3 float 0..1 (sRGB), row 0 = TOP
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    m = (r > .72) & (g > .55) & (b < .62) & (r - b > .25) & (g < r + .02)
+    # open small gaps (speckle inside panes) by a 3x3 majority
+    def mx(x, r, ax, op):
+        p = np.pad(x, [(r, r) if i == ax else (0, 0) for i in (0, 1)], constant_values=(op is np.logical_and))
+        o = x.copy()
+        for d in range(-r, r + 1):
+            sl = [slice(None), slice(None)]; sl[ax] = slice(r + d, r + d + x.shape[ax]); o = op(o, p[tuple(sl)])
+        return o
+    R = 5
+    for ax in (0, 1): m = mx(m, R, ax, np.logical_or)
+    for ax in (0, 1): m = mx(m, R, ax, np.logical_and)
+    u = runpos(m, 1); v = runpos(m, 0)
+    m &= (r - b > .12) & (b < .7)   # shade only warm pane pixels (specks inside panes keep the run, frames stay white)
+    f = (0.72 + 0.38 * (1 - v)) * (1 - 0.30 * (2 * u - 1) ** 2)
+    cur = (u < .16) | (u > .84); f = np.where(cur, f * .62, f)
+    low = v > .80; f = np.where(low, f * .62, f)
+    out = a.copy(); tint = np.stack([np.ones_like(f), np.where(cur | low, .86, .97), np.where(cur | low, .70, .90)], -1)
+    out[m] = np.clip(a[m] * (f[m, None] * tint[m]), 0, 1)
+    return out, int(m.sum())
+
+nwin = 0
+if E("V5WIN", "1") == "1":
+    for im in bpy.data.images:
+        if not re.match(E("V5WINIMG", r"^fac"), im.name) or im.get("v5win") or im.size[0] == 0: continue
+        W_, H_ = im.size; px = np.empty(W_ * H_ * 4, np.float32); im.pixels.foreach_get(px); px = px.reshape(H_, W_, 4)
+        rgb = px[::-1, :, :3].astype(np.float64); out, c = litwin(rgb)
+        if c < 2000 or c > .30 * W_ * H_:   # specks only, or a YELLOW-PAINTED facade (facR1/facRN1): leave the image alone
+            print("V5WIN skip", im.name, c); continue
+        px[::-1, :, :3] = out; im.pixels.foreach_set(px.ravel())
+        if im.packed_file is not None: im.pack()
+        im["v5win"] = 1; nwin += 1; print("V5WIN", im.name, c)
 sc.frame_set(F)
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))
 print("V5SETS_OK ink_off", nink, "flakes", nfl)

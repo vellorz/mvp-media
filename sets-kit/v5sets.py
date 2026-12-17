@@ -74,6 +74,30 @@ if E("V5BOOKS", "1") == "1":
         for c in sh.users_collection: c.objects.link(ob)
         sh.data.materials[0] = mats[7] if sh.data.materials else None
     print("V5BOOKS", nbk)
+# E) flat painted booth (T225 "untextured red booth" 8/43 s): vertical painted planks with dark seams (~.04 HW) + broad tonal
+#    patches (.2-.6 HW, AG T211), multiplied into the base colour before the set saturation node. V5PLANK="mat:plank_m,...".
+def planks(mt, w):
+    nt = mt.node_tree; N, L = nt.nodes, nt.links
+    if any(n.get("v5plank") for n in N): return False
+    p = next((n for n in N if n.type == "BSDF_PRINCIPLED"), None); bc = p.inputs["Base Color"] if p else None
+    if bc is None or not bc.is_linked: return False
+    src = bc.links[0].from_socket
+    tc = N.new("ShaderNodeTexCoord"); wv = N.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "X"
+    wv.wave_profile = "SAW"; wv.inputs["Scale"].default_value = 1.0 / w; wv.inputs["Distortion"].default_value = .6
+    wv.inputs["Detail"].default_value = 0.0
+    mr = N.new("ShaderNodeMapRange"); mr.inputs[1].default_value = .90; mr.inputs[2].default_value = .97; mr.inputs[3].default_value = 1.0; mr.inputs[4].default_value = .45
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.2; nz.inputs["Detail"].default_value = 1.0
+    mr2 = N.new("ShaderNodeMapRange"); mr2.inputs[3].default_value = .78; mr2.inputs[4].default_value = 1.12
+    mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
+    mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.0; mx["v5plank"] = 1
+    L.new(tc.outputs["Object"], wv.inputs["Vector"]); L.new(wv.outputs["Fac"], mr.inputs[0])
+    L.new(tc.outputs["Object"], nz.inputs["Vector"]); L.new(nz.outputs["Fac"], mr2.inputs[0])
+    L.new(mr.outputs[0], mul.inputs[0]); L.new(mr2.outputs[0], mul.inputs[1])
+    L.new(src, mx.inputs[6]); L.new(mul.outputs[0], mx.inputs[7]); L.new(mx.outputs[2], bc)
+    return True
+for t in [x for x in E("V5PLANK", "hutred:.13").split(",") if ":" in x]:
+    n_, w_ = t.split(":"); mt = bpy.data.materials.get(n_)
+    if mt and mt.use_nodes and planks(mt, float(w_)): print("V5PLANK", n_, w_)
 sc.frame_set(F)
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))
 print("V5SETS_OK ink_off", nink, "flakes", nfl)

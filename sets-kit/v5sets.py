@@ -34,6 +34,46 @@ if fill not in (0, 1) and "day" in os.path.basename(bpy.data.filepath).lower():
         if "v5fill0" not in sc: sc["v5fill0"] = k0.co[1]
         d = sc["v5fill0"] * fill - k0.co[1]; k0.co[1] += d; k0.handle_left[1] += d; k0.handle_right[1] += d; fc.update()
         print("V5FILL world key0", round(sc["v5fill0"], 3), "->", round(k0.co[1], 3))
+# D) S27 bookshop window: M_shopshelf0-2 are solid 1 x .3 x 2.2 m boxes = "blank brown monolith slabs" behind the payoff poster
+#    (T225, 58 s). Turn each into a filled bookcase: 5 shelf boards + rows of books (seeded, Rick muted spines), one mesh per case.
+import bmesh, random
+def _mat(name, rgb, rough=.7):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes.get("Principled BSDF"); b.inputs["Base Color"].default_value = rgb + (1,); b.inputs["Roughness"].default_value = rough
+    return m
+nbk = 0
+if E("V5BOOKS", "1") == "1":
+    SPINE = [(.42, .08, .06), (.10, .22, .14), (.08, .12, .30), (.55, .38, .12), (.30, .10, .18), (.62, .55, .42), (.18, .16, .14)]
+    mats = [_mat("v5_spine%d" % i, c) for i, c in enumerate(SPINE)] + [_mat("v5_board", (.20, .11, .06), .8)]
+    for i in range(3):
+        sh = O.get("M_shopshelf%d" % i)
+        if not sh or ("v5books_%d" % i) in O: continue
+        from mathutils import Vector
+        bb = [sh.matrix_world @ Vector(c) for c in sh.bound_box]
+        x0, x1 = min(v.x for v in bb), max(v.x for v in bb); y0 = min(v.y for v in bb); z1 = max(v.z for v in bb)
+        rnd = random.Random(27 + i); bm = bmesh.new(); mi = []
+        def box(xa, xb, ya, yb, za, zb, m):
+            vs = [bm.verts.new((x, y, z)) for x in (xa, xb) for y in (ya, yb) for z in (za, zb)]
+            for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+                bm.faces.new([vs[j] for j in f]); mi.append(m)
+        rows = [0.08 + r * (z1 - 0.2) / 5 for r in range(5)]
+        for z in rows:
+            box(x0, x1, y0 - .04, y0 + .25, z - .03, z, 7)                       # board, a little proud of the case
+            x = x0 + .03
+            while x < x1 - .05:
+                if rnd.random() < .07: x += rnd.uniform(.04, .12); continue      # gaps
+                w = rnd.uniform(.025, .06); h = rnd.uniform(.17, .30) * min(1, (z1 - .2) / 5 / .32)
+                lean = 0
+                box(x, x + w, y0 - .01 - rnd.uniform(0, .02), y0 + .2, z, z + h, rnd.randrange(7)); x += w + .003; nbk += 1
+        me = bpy.data.meshes.new("v5books_%d" % i); bm.to_mesh(me); bm.free()
+        for m in mats: me.materials.append(m)
+        for f, m in zip(me.polygons, mi): f.material_index = m
+        ob = bpy.data.objects.new("v5books_%d" % i, me)
+        for c in sh.users_collection: c.objects.link(ob)
+        sh.data.materials[0] = mats[7] if sh.data.materials else None
+    print("V5BOOKS", nbk)
 sc.frame_set(F)
 if E("SAVE", ""): bpy.ops.wm.save_as_mainfile(filepath=E("SAVE", ""))
 print("V5SETS_OK ink_off", nink, "flakes", nfl)

@@ -12,7 +12,7 @@ Story gate: STORY_GATE/lisbon_custard_tart.md (YouTube PASS as ADJACENT with new
 | 175 | roles, not names | PASS | monk, shop man, boy, bakers; no names |
 | 176 | 1-4 concrete numbers | PASS | "two hundred years" (sourced: 1837 -> 2026 = 189, said "almost"); "six" removed |
 | 177/H4 | no CTA / "on your wall"; payoff last line | PASS | last line = doubter payoff gag; poster visible in scene during it |
-| 178 | poster ending inside scene, whole poster with border | PLAN | Lisbon poster framed on the bakery wall behind the counter, shot S30 lands on it full frame incl. border |
+| 178 | poster ending inside scene, whole poster with border | PLAN | Lisbon poster framed on the bakery wall behind the counter, shot S25 lands on it full frame incl. border |
 | 323-325/337 | facts sourced, nothing contested stated | PASS | 1834 closure, sold pastries next door in the refinery shop, baking from 1837, recipe secret, hand-made in a secret room (pasteisdebelem.pt/en/history; Wikipedia Pastel de nata). Dramatised beats (days 1-3, boy, family) are story beats, not fact claims [INFERRED OK, Rick dramatises] |
 | 533 | earning word per cut | PLAN | in SHOTPLAN.md |
 | H1 | 4-6 joke beats, none >15 s apart | PASS | spoon (0-5 s), "No soup" (8 s), doubter (21 s), "Burnt." (31 s), whole family (37 s), "Big ones. Hot ones." (46 s), "Still burnt on top" (63 s), last line (65 s) |

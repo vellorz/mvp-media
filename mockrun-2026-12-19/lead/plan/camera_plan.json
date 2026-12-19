@@ -1,0 +1,626 @@
+{
+ "_doc": "make_camera_plan.py - track K camera plan for the mock-run Lisbon video, built on the lead's shotplan.json.",
+ "subjects": {},
+ "shots": [
+  {
+   "shot": "S01",
+   "cam": "cam_S01",
+   "f0": 0,
+   "f1": 96,
+   "line": "One morning, soldiers locked the big monastery gate, and a monk stood in the street holding a spoon.",
+   "lead_camera": "push-in following gate swing (crash zoom on slam); then tilt down following key turn",
+   "follow": [
+    {
+     "subject": "gate_leaf",
+     "f0": 3,
+     "f1": 38,
+     "class": "carry",
+     "push": 0.25
+    },
+    {
+     "subject": "key",
+     "f0": 60,
+     "f1": 91,
+     "class": "fall",
+     "track": 0.6,
+     "push": 0.15
+    }
+   ],
+   "crash": [
+    {
+     "f": 40,
+     "scale": 1.8,
+     "frames": 8
+    }
+   ],
+   "nochain": [],
+   "note": "push following the gate swing, crash on the slam (G162 startle: always a move); then tilt down with the key into the lock (guide 842)"
+  },
+  {
+   "shot": "S02",
+   "cam": "cam_S02",
+   "f0": 96,
+   "f1": 231,
+   "line": "The country had closed every monastery in the land.",
+   "lead_camera": "slow pull back reveal; then pan following soldiers marching off; leaves blow",
+   "follow": [
+    {
+     "subject": "soldiers",
+     "f0": 170,
+     "f1": 227,
+     "class": "walk"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "slow pull reveal on the monk (chain); then pan follows the soldiers marching off"
+  },
+  {
+   "shot": "S03",
+   "cam": "cam_S03",
+   "f0": 231,
+   "f1": 285,
+   "line": "No home. No bed. No soup.",
+   "lead_camera": "3 snap punch-ins on No/No/No",
+   "follow": [],
+   "crash": [
+    {
+     "f": 236,
+     "scale": 1.35,
+     "frames": 6
+    },
+    {
+     "f": 254,
+     "scale": 1.35,
+     "frames": 6
+    },
+    {
+     "f": 272,
+     "scale": 1.35,
+     "frames": 6
+    }
+   ],
+   "nochain": [],
+   "note": "3 snap punch-ins on No/No/No (land on each word)",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S04",
+   "cam": "cam_S04",
+   "f0": 285,
+   "f1": 366,
+   "line": "But the monk had one thing in his head.",
+   "lead_camera": "push-in to head",
+   "follow": [],
+   "crash": [
+    {
+     "f": 326,
+     "scale": 1.6,
+     "frames": 9
+    }
+   ],
+   "nochain": [],
+   "note": "push-in to the head, snap on the tap"
+  },
+  {
+   "shot": "S05",
+   "cam": "cam_S05",
+   "f0": 366,
+   "f1": 438,
+   "line": "A secret recipe that only the monks knew.",
+   "lead_camera": "dive into robe pocket",
+   "follow": [
+    {
+     "subject": "recipe",
+     "f0": 377,
+     "f1": 416,
+     "class": "reach"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "dive into the robe pocket = G162 reach push +30 %",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S06",
+   "cam": "cam_S06",
+   "f0": 438,
+   "f1": 516,
+   "line": "Next door was a sugar shop by the river.",
+   "lead_camera": "truck-follow side walk (HARDEST SHOT: turn front->profile + walk + camera follow)",
+   "follow": [
+    {
+     "subject": "monk",
+     "f0": 461,
+     "f1": 516,
+     "class": "walk",
+     "push": 0.1
+    }
+   ],
+   "crash": [],
+   "nochain": [
+    [
+     438,
+     461
+    ]
+   ],
+   "note": "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 10 % push",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S07",
+   "cam": "cam_S07",
+   "f0": 516,
+   "f1": 597,
+   "line": "The monk knocked.",
+   "lead_camera": "small push; then hold then pan to door opening",
+   "follow": [
+    {
+     "subject": "shop_door",
+     "f0": 556,
+     "f1": 585,
+     "class": "point"
+    }
+   ],
+   "crash": [
+    {
+     "f": 522,
+     "scale": 1.4,
+     "frames": 6
+    }
+   ],
+   "nochain": [],
+   "note": "snap push on the first knock; then pan to the opening door",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S08",
+   "cam": "cam_S08",
+   "f0": 597,
+   "f1": 636,
+   "line": "The shop man laughed.",
+   "lead_camera": "crash zoom on laugh",
+   "follow": [],
+   "crash": [
+    {
+     "f": 607,
+     "scale": 2.0,
+     "frames": 8
+    }
+   ],
+   "nochain": [],
+   "note": "crash zoom on the laugh"
+  },
+  {
+   "shot": "S09",
+   "cam": "cam_S09",
+   "f0": 636,
+   "f1": 708,
+   "line": "\"Sweets? From a monk? Nobody will buy that.\"",
+   "lead_camera": "pan across with pointing finger",
+   "follow": [
+    {
+     "subject": "hand_point",
+     "f0": 643,
+     "f1": 672,
+     "class": "point"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "pan along the pointing finger (G162 point)",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S10",
+   "cam": "cam_S10",
+   "f0": 708,
+   "f1": 804,
+   "line": "So the monk baked anyway.",
+   "lead_camera": "push-in as monk rolls sleeves; then tilt following tray",
+   "follow": [
+    {
+     "subject": "tray",
+     "f0": 766,
+     "f1": 799,
+     "class": "slide",
+     "track": 0.6
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "push-in on the sleeve roll (chain); then top-down tilt following the tray of tins",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S11",
+   "cam": "cam_S11",
+   "f0": 804,
+   "f1": 858,
+   "line": "Tiny cups of crispy pastry. Yellow cream inside. Black spots on top.",
+   "lead_camera": "dive into oven mouth then pull",
+   "follow": [
+    {
+     "subject": "tray",
+     "f0": 823,
+     "f1": 850,
+     "class": "slide",
+     "push": -0.25
+    }
+   ],
+   "crash": [
+    {
+     "f": 809,
+     "scale": 1.7,
+     "frames": 9
+    }
+   ],
+   "nochain": [],
+   "note": "dive into the oven mouth (crash), then pull with the tray coming out",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S12",
+   "cam": "cam_S12",
+   "f0": 858,
+   "f1": 930,
+   "line": "On the first day, people walked right past.",
+   "lead_camera": "pan following passers-by",
+   "follow": [
+    {
+     "subject": "passer1",
+     "f0": 865,
+     "f1": 923,
+     "class": "walk"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "pan follows the passers-by (line says 'walked': must follow)",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S13",
+   "cam": "cam_S13",
+   "f0": 930,
+   "f1": 984,
+   "line": "\"See?\" said the shop man. \"Burnt.\"",
+   "lead_camera": "snap punch-in on 'Burnt'",
+   "follow": [],
+   "crash": [
+    {
+     "f": 960,
+     "scale": 1.6,
+     "frames": 6
+    }
+   ],
+   "nochain": [],
+   "note": "snap punch-in on 'Burnt'"
+  },
+  {
+   "shot": "S14",
+   "cam": "cam_S14",
+   "f0": 984,
+   "f1": 1071,
+   "line": "On the second day, one little boy took a bite.",
+   "lead_camera": "push following boy's approach; then push to face",
+   "follow": [
+    {
+     "subject": "boy",
+     "f0": 988,
+     "f1": 1032,
+     "class": "walk",
+     "push": 0.15
+    }
+   ],
+   "crash": [
+    {
+     "f": 1049,
+     "scale": 1.5,
+     "frames": 7
+    }
+   ],
+   "nochain": [],
+   "note": "push following the boy's approach; push to the face on the bite"
+  },
+  {
+   "shot": "S15",
+   "cam": "cam_S15",
+   "f0": 1071,
+   "f1": 1125,
+   "line": "He stopped. He chewed. He ran home and came back with his whole family.",
+   "lead_camera": "hold then crash zoom",
+   "follow": [],
+   "crash": [
+    {
+     "f": 1103,
+     "scale": 2.0,
+     "frames": 8
+    }
+   ],
+   "nochain": [],
+   "note": "hold, then crash zoom on the huge eyes"
+  },
+  {
+   "shot": "S16",
+   "cam": "cam_S16",
+   "f0": 1125,
+   "f1": 1191,
+   "line": "He stopped. He chewed. He ran home and came back with his whole family.",
+   "lead_camera": "whip-follow run left then right",
+   "follow": [
+    {
+     "subject": "boy",
+     "f0": 1128,
+     "f1": 1155,
+     "class": "run"
+    },
+    {
+     "subject": "boy",
+     "f0": 1161,
+     "f1": 1188,
+     "class": "run"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "whip-follow the run off left, then back with the family (line: 'ran home and came back')"
+  },
+  {
+   "shot": "S17",
+   "cam": "cam_S17",
+   "f0": 1191,
+   "f1": 1311,
+   "line": "On the third day, the line went out the door and down the street.",
+   "lead_camera": "crane pull-back following the queue down the street (reveal)",
+   "follow": [
+    {
+     "subject": "queue_tracker",
+     "f0": 1197,
+     "f1": 1305,
+     "class": "walk",
+     "push": -0.35,
+     "track": 0.8
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "crane pull-back following the queue down the street; queue_tracker = an empty the builder keys along the queue"
+  },
+  {
+   "shot": "S18",
+   "cam": "cam_S18",
+   "f0": 1311,
+   "f1": 1359,
+   "line": "The shop man stopped laughing.",
+   "lead_camera": "slow push",
+   "follow": [],
+   "crash": [
+    {
+     "f": 1333,
+     "scale": 1.5,
+     "frames": 6
+    }
+   ],
+   "nochain": [],
+   "note": "slow push (chain); snap on the face drop"
+  },
+  {
+   "shot": "S19",
+   "cam": "cam_S19",
+   "f0": 1359,
+   "f1": 1431,
+   "line": "He built new ovens. Big ones. Hot ones.",
+   "lead_camera": "push following new oven doors swinging open",
+   "follow": [
+    {
+     "subject": "oven1",
+     "f0": 1366,
+     "f1": 1417,
+     "class": "carry"
+    }
+   ],
+   "crash": [
+    {
+     "f": 1384,
+     "scale": 1.4,
+     "frames": 6
+    },
+    {
+     "f": 1406,
+     "scale": 1.4,
+     "frames": 6
+    }
+   ],
+   "nochain": [],
+   "note": "follow the wheeled ovens; two snaps on 'Big ones' / 'Hot ones'",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S20",
+   "cam": "cam_S20",
+   "f0": 1431,
+   "f1": 1572,
+   "line": "He hid the recipe in a locked room.",
+   "lead_camera": "tilt following key into lock; then pan along bakers",
+   "follow": [
+    {
+     "subject": "key",
+     "f0": 1445,
+     "f1": 1487,
+     "class": "fall",
+     "track": 0.6
+    },
+    {
+     "subject": "baker1",
+     "f0": 1509,
+     "f1": 1558,
+     "class": "walk"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "tilt with the key into the lock; then pan following the bakers in",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S21",
+   "cam": "cam_S21",
+   "f0": 1572,
+   "f1": 1644,
+   "line": "You see, the monk was not selling sweets.",
+   "lead_camera": "slow push (turn beat, 6 f early cut)",
+   "follow": [],
+   "crash": [],
+   "nochain": [],
+   "note": "slow push (chain); turn beat",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S22",
+   "cam": "cam_S22",
+   "f0": 1644,
+   "f1": 1755,
+   "line": "He was selling the custard tart that Lisbon still lines up for today.",
+   "lead_camera": "dissolve (time word) + push down a modern queue",
+   "follow": [
+    {
+     "subject": "tram",
+     "f0": 1666,
+     "f1": 1733,
+     "class": "vehicle",
+     "track": 0.5
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "dissolve in, push down the modern queue, pan with the passing tram"
+  },
+  {
+   "shot": "S23",
+   "cam": "cam_S23",
+   "f0": 1755,
+   "f1": 1851,
+   "line": "Almost two hundred years later, the recipe is still a secret.",
+   "lead_camera": "dive toward a door marked private",
+   "follow": [],
+   "crash": [
+    {
+     "f": 1793,
+     "scale": 1.7,
+     "frames": 8
+    }
+   ],
+   "nochain": [],
+   "note": "dive toward the private door (crash)"
+  },
+  {
+   "shot": "S24",
+   "cam": "cam_S24",
+   "f0": 1851,
+   "f1": 1932,
+   "line": "Still made by hand.",
+   "lead_camera": "tilt along tins; then snap punch-in",
+   "follow": [
+    {
+     "subject": "tray",
+     "f0": 1896,
+     "f1": 1920,
+     "class": "slide",
+     "track": 0.6
+    }
+   ],
+   "crash": [
+    {
+     "f": 1924,
+     "scale": 1.5,
+     "frames": 6
+    }
+   ],
+   "nochain": [],
+   "note": "tilt along the tins; tray out; snap punch-in on the callback"
+  },
+  {
+   "shot": "S25",
+   "cam": "cam_S25",
+   "f0": 1932,
+   "f1": 2019,
+   "line": "And the shop man never laughed at a monk again.",
+   "lead_camera": "pull from the two men to the framed Lisbon poster on the bakery wall (whole poster + border in frame >= last 30 f)",
+   "follow": [
+    {
+     "subject": "monk",
+     "f0": 1936,
+     "f1": 1967,
+     "class": "walk"
+    }
+   ],
+   "crash": [],
+   "nochain": [
+    [
+     1967,
+     2019
+    ]
+   ],
+   "note": "follow the monk walking in; then the builder's own keyed pull to the framed poster owns 40-100 % (whole poster + border in frame for the last >= 30 f)",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   }
+  }
+ ],
+ "_budget": {
+  "planned_crashes": 16,
+  "minutes": 1.12,
+  "planned_crashes_per_min": 14.3,
+  "follow_windows": 20,
+  "whips": 12,
+  "rick_crash_band_per_min": "p10..p90 15.6..30.1 (7 videos); chain snaps add the rest"
+ }
+}

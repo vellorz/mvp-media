@@ -65,8 +65,8 @@ def main():
         merged.append(e)
     dur_min = (max(e['f'] for e in merged) / fps + 3) / 60 if merged else 1
     def rate(): return len(merged) / dur_min
-    if rate() > 30:   # thin footsteps: keep first+last of each run, then every other
-        steps = [e for e in merged if e['kind'] == 'step']; runs, cur = [], []
+    while rate() > 30:   # thin footsteps: keep first+last of each run, drop every other inner step; repeat until <= 30/min or nothing left to drop
+        steps = sorted((e for e in merged if e['kind'] == 'step'), key=lambda e: (str(e.get('char')), e['f'])); runs, cur = [], []   # runs per character (walkers interleave)
         for s in steps:
             if cur and (s['f'] - cur[-1]['f'] > 30 or s.get('char') != cur[-1].get('char')): runs.append(cur); cur = []
             cur.append(s)
@@ -75,6 +75,7 @@ def main():
         for r in runs:
             for j, s in enumerate(r[1:-1], 1):
                 if j % 2 == 1: drop.add(id(s))
+        if not drop: break
         merged = [e for e in merged if id(e) not in drop]
     edl, prompts = [], {}
     for e in merged:

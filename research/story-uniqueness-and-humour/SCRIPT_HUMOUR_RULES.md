@@ -21,8 +21,24 @@ H6 No meme/Rick-lines copy: lines are original; scan against Rick transcripts fo
 H7 Humour does not override facts: names/numbers still need two sources (rule 337); the joke goes on top of the fact, never replaces it.
 Probe: SCRIPT_GATE.md gets rows H1-H7 with estimated second marks, dated before VO.
 
-## C. Video lessons (placeholder)
-Table to be filled when findings arrive: claim | video | adopt/adapt/ignore | agrees with Rick? | test run? Only rows marked "agrees with Rick" or "test passed" enter section B.
+## C. Video lessons (received 2026-12-19 from the video-analysis thread; transcripts: mvp-bridge branch claude/project-thread-mqwli3, research/yt-workflow-2026-12-18/v*/transcript.txt)
+| # | Lesson | Video | Verdict | Agrees with Rick? | Becomes |
+|---|---|---|---|---|---|
+| 1 | Hook is a picture, one run-on sentence (and/so/until), no year or place-list in line 1 | v2 | ADOPT | yes (dragon-ball hook) | H8 |
+| 2 | Doubter's quoted mockery is the joke engine; call it back in an escalation | v2 | ADOPT | yes (#14 "Did your frogs get hungry again?") | H9 |
+| 3 | Never explain the trick early; hold it for "You see," at 50-85 % | v2 | ADOPT | yes | H10 |
+| 4 | No moral/summary after payoff; sharpest twist in last 3 s; end 0.3-0.9 s after last word; last-words loop into line 1 optional | v2 | ADOPT (loop optional) | yes (Rick ends 0.27-0.89 s) | H4 extended |
+| 5 | Fit script to voice: cut words, never speed the VO (247 to 221 words) | v3 | ADOPT | yes (rule 338) | H11 |
+| 6 | Anchor every gag to a WORD in the shot table; one direction line per gag: slow before, fast during, wobble/react after | v3 | ADOPT | yes | H12 |
+| 7 | "Salted cows" model: mocking doubters, physical escalation with similes, bodily punchline, last-line twist on a modern phrase | v1 | ADOPT as reference model | yes | example |
+| 8 | Retention % claims | v2 | LOG ONLY (unverified) | n/a | none |
+| 9 | Change expression every 1.5 s | v2 | IGNORE | conflicts: Rick deadpan holds 2.8-6.4 s | none |
+| 10 | Search for stories no short covered before choosing | v1 | supports gate | yes | gate step 0 |
+H8 Line 1 is a picture: one run-on sentence, no year or place-list.
+H9 Doubter's quoted line returns once as a callback inside an escalation.
+H10 The mechanism is withheld until the "You see," reveal (50-85 %).
+H11 Over-length scripts are cut in words, never fixed by faster VO.
+H12 Each gag has a shot-table row: spoken word anchor plus slow-before / fast-during / react-after direction.
 
 ## D. Test plan (to keep a lesson that conflicts with Rick)
 Write the same story two ways (Rick-pattern vs lesson-pattern), run both through SCRIPT_GATE, then compare on VO pace, joke-beat count and an owner's-eye read on one 15 s animatic; keep the winner, log the loser.

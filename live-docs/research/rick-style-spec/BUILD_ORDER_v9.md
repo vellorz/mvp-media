@@ -358,3 +358,4 @@ Rules 715-722 (RULES_ADDENDUM_715-722_2026-12-19.md). Gates: step 4 cast sheet s
 Samples (owner request): A = our Blender style + adoptions (PC, mvp-bridge research/yt-workflow-2026-12-18/sampleA/); B = skill style (Remotion) + our rules (sampleB/: hookgate PASS 13.8 / 37 % / 11 f; rickcam PASS, warns dark L50 20.8, C90 64.4, shadow 66 %, sudden zooms 16/min; collisions none in 450 f).
 - Sample A final (Dec 19 08:45Z): hookgate PASS; rickcam FAIL (no crash zooms, too quiet: slow poster push). Gap BE.5.
 - Dec 19 08:50Z: rule 716 REVISED (owner): head and face turn with the body (front/3-4/profile/back face views swapped by body yaw); camera-facing-only head dropped. Turned face2 views + profile/back cards are a to-do before the next video.
+- Dec 19 09:00Z: 715/716 CLARIFIED by owner: the turn is 2D (flat card, sliding outfit texture, door narrowing, face card swaps); no 3D mesh rotation. Sample A's mesh yaw is wrong.

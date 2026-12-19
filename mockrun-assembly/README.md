@@ -1,0 +1,17 @@
+# mockrun-assembly (track B, mock run 2026-12-19, Lisbon custard tart)
+Builds the shot .blends from: sets (S occupu mockrun-sets/, S2 27tbj3 mockrun-interiors/), cast cards (C 8lsacm charfix/),
+motion chain (M 8no9kp mockrun/motion/), camera (K nomqq7 camfollow/), light (S lightonchar_pass), per
+lead/plan/shotplan.json + lead/vo/take1_final.words.json (L rnzi6r). Builds run on the PC (CPU only; GPU = track R).
+PC work dir: D:\AI\MVP-render\mockrun\assembly. Hand-off to R: render/QUEUE.md line per blend.
+
+## Per-blend chain (order is binding; each step names its owner)
+| # | step | owner | notes |
+|---|---|---|---|
+| 1 | build: scene builder (lib + rickpack), shot cameras cam_SXX, timeline markers, res 1440x2560 30 fps, sets appended per loc | B | shotspec.json (Astra job) drives cast/actions/turn keys |
+| 2 | walk + arms: walkrig, walkarms, heldprop (rvk7) | M | |
+| 3 | walkphase_fix.py, bodyfix.py (per-character seeded profiles, contact hands world-locked) | M | before snaphold |
+| 4 | face/lip passes, bl_facealive, bl_turnsync (ONE yaw per frame), headseat/facefront/v4ink | C | TURNPLAN json from shotspec |
+| 5 | camfollow.apply_plan(camera_plan.json, subjects filled) | K | keys on delta transforms + lens; S25 poster pull is B's (nochain 40-100 %) |
+| 6 | lightonchar_pass.py (rule 723) | S | after face/turn passes |
+| 7 | nofs, csoff; grips re-keyed LAST (BUILD_ORDER I.3); headpass HP_MODE=fit | M/B | |
+| 8 | gates (all must PASS before R): clipgate, faceclear, blcollide --contacts + handprop, walkphase, bodymotion, turnsync, facealive, facesanity, camfollow_check, lightonchar_check | all | failing shot is not queued |

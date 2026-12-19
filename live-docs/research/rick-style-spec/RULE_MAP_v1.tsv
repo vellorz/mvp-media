@@ -1,0 +1,717 @@
+old_rule	status	new_rule	ref	note
+S1	LIVE	QA1		[C] Owner approves the finished video (Gate 2) before anything is scheduled; script approval never covers posting.
+S2	LIVE	PP2		[C] Show the whole poster incl. border and bottom text whenever shown; no crop-zooms (use magnifier circles for details).
+S3	AMENDED	VO1;VO4	690	[C] Narrator = ElevenLabs "MVP Narrator (Rick-style)" Aq10mIsYczmkxnkgtcvX on eleven_v4, tag [energetic, playful storytelling], never [warm, intrigued]/[cozy]/[soft]; run rickvo.sh; never uniform-speed a VO.
+S4	LIVE	RP1		Master 1440x2560 (PC), 30 fps, crf 16, AAC 320k; upload the full-quality file.
+S5	AMENDED	AU2;AU3	571, 604f, 702	Music is ElevenLabs Music (eleven_music_v2_5, key-checked) or CC0 fallback; no chart songs; owner does nothing music-related; bed may rise gently in pauses, no audible pumping.
+S6	LIVE	PO1		Post text = SEO title, keyword description, tags and hashtags only (FB keeps the Etsy link); no story-style captions; buyer tags only.
+S7	LIVE	PO2		Pinterest: up to 10 tagged topics per pin; Pinterest/YouTube schedule clicks need the owner's own words.
+S8	LIVE	IP1		[C] No official logos, uniforms, real people or implied endorsement; trend names/hashtags allowed in text.
+S9	AMENDED	CF1	558	[C] Copy characters, outfits, hair, facial hair, faces, expressions, bodies and limb motion from Rick as exactly as possible; story, script, shot list and names stay ours.
+S10	LIVE	IP2		[C] Never publish Rick reference frames, videos or transcripts.
+1	AMENDED	CF16	289, 636, 672	Hats sit on the head (3D hat, seated 0.22-0.36 D under head top), peak/band end above brow line; both brows always visible, never under the hat.
+2	LIVE	SP15		Held props are instantly readable and fully inside the frame/card, never clipped.
+3	LIVE	SP8		Towns look planned: houses never in roads, roads fully marked (dashes + edges), trees on lawns not pavement.
+4	OBSOLETE	-		Old three.js sight-line culler; see rule 18.
+5	AMENDED	CJ5	565	No push into a character's torso on a narration beat; pushes land on a face, a hand with a prop, or the hero prop.
+6	SUPERSEDED	-	490, 592	Sets carry 0 px ink; capIn only for inked sets.
+7	LIVE	CJ20		Check crowd/bystander positions against every camera; no person ~1 m from the lens.
+8	AMENDED	AU1	571, 690, 704	[C] Mix -14 LUFS, -2 dBTP, LRA <= 3.2; voice 17.4-21.4 dB over bed (aim 20), bed swing 8-14.5 dB; SFX per 192/704; no character-noise spikes.
+9	RETIRED	-	572 -> 567	Montserrat caption spec retired; captions follow 567.
+10	DUPLICATE	PP1	178	Poster inside payoff scene; same as 178.
+11	LIVE	CJ20		Characters fully in frame (low camera, slightly up, landmark whole behind); check every still for cut-off people or half-off signs.
+12	LIVE	CJ15		No sub-second shot flashes: never start a retimed segment inside a cut dissolve; scrub every shot change frame by frame.
+13	LIVE	SP13		[C] Nothing floats: every sign, prop and person rests on something with a contact shadow; no mid-air pop-up cards.
+14	LIVE	SP15		Hand-held big signs show no card/frame outline around the body; the hands hold the sign.
+15	LIVE	BM18		Impact marks land exactly on the struck object.
+16	AMENDED	CJ17	503, 611	Vary angles every beat (close-ups, low/high, moving cameras); use about 5-8 places with one hub set; never repeat an earlier scene's look.
+17	LIVE	SP8		Landmarks are detailed and well defined (lattice, levels, ornament), never smooth low-detail shapes.
+18	LIVE	SP6		Backgrounds never empty: fill with town, trees, people and props.
+19	LIVE	SP15		Props read at first glance and are attached correctly (carried, never dragged).
+20	DUPLICATE	-	540	Walkers face their walk direction; see 540.
+21	LIVE	CF15		No stray lines on faces or hair (check partings, artifacts).
+22	AMENDED	CF3	604i, 621	Costumes fit the story role and are traced from a Rick frame of the same role; no random colours, no post recolouring.
+23	LIVE	BM18		Action scenes show the action: the worker touches the thing worked on, with visible contact and result (paint, mark).
+24	LIVE	CT10		Text on any prop stays fully inside the prop's border; fit long words with measured width.
+25	LIVE	QA11		[C] No black glitches/ink z-fighting on grass, ground, water, floors or far buildings; offset coplanar surfaces; scrub pans and pull-outs before render.
+26	LIVE	SP8		One landmark per scene: never two copies visible.
+27	LIVE	SP16		Wall props hang on a wall/nail/hook; no stray extra decorations on them.
+28	LIVE	SP16		Easel legs stand behind/beside the board, never across its face; measuring lines stay outside the object.
+29	LIVE	BM18		Tools touch their target at every frame (shovel in soil, jack under beam, brush on surface); nobody works on air.
+30	LIVE	SP15		Hands grip held props (no levitating props); clipboards show readable lines of text.
+31	SUPERSEDED	-	636	Face parts built by face2; brows rule in 636.
+32	SUPERSEDED	-	621, 672	Hats from 3D hat library, traced per role.
+33	AMENDED	BM14	614	Crouch/lower through bent knees with lowered hips (Rick body recipe, lean 20-26 deg), never stiff stick legs.
+34	LIVE	SP20		Furniture reads as what it is (seat + legs) and sits in a believable place.
+35	DUPLICATE	CJ11	153	Camera never passes through objects; see 153.
+36	DUPLICATE	CT9	84	Sign lettering never crossed; see 84.
+37	LIVE	CT7		Signs/labels that repeat the narration are fully in frame while the line is spoken.
+38	SUPERSEDED	-	656	No floating overlay diagrams/arrows at all.
+39	DUPLICATE	-	91	Small fixes re-render named moments only; see 91.
+40	AMENDED	BM15	383	Seated people show a visible seat (thighs level, shins down, soles on floor, back on chair back); body stays wholly behind/beside furniture, only forearms over the top.
+41	LIVE	CF15		No hair-parting strokes and no brows drawn on hair; never two ground/paving layers at the same height.
+42	RETIRED	-	Nov 21 retire list	Varied round/3-4 head forms retired.
+43	LIVE	QA11		[C] Grass flicker routine before every render: every ground quad >= 2.5 cm from other ground layers, polygonOffset, frame-by-frame ink-diff scrub of every grass shot.
+44	DUPLICATE	-	29	Jack screws under the beam; see 29.
+45	DUPLICATE	-	29	Shovels dig into soil; see 29.
+46	LIVE	SP18		Set props exist from the first frame of a cut; nothing pops in after the cut (check cut + dissolve frames).
+47	DUPLICATE	CJ11	153	Entry moves clear of ledges; see 153.
+48	LIVE	BM15		Seated bodies: chair back stays behind the torso and below the head, never across the face.
+49	DUPLICATE	-	54	Held clipboards never cross face; see 54.
+50	LIVE	SP16		Sign boards are attached to their posts (posts reach board edges) at every frame, including pop-in animation.
+51	AMENDED	SP4	572 (559-571)	Apply DETAIL_STANDARD.md and run detail_metrics.py except where 559-571 set look, grade and joins; report numbers in the Gate 2 note.
+52	AMENDED	RP13	564, 572, S4	Master 1440x2560 crf 16; cold open in motion, no outro, warm light in night shots, facts as in-world documents; joins per 564; run QA Q9-Q14.
+53	AMENDED	BM21	489	No character card cuts into a wall: keep >= 0.4 m clearance across the whole billboard sweep; check stills for half-hidden bodies at walls, tables, counters.
+54	AMENDED	QA2	489, 723	[C] Zero object mistakes (glitches, floating items, half bodies); held props never cross faces or the caption band (65-75 % H); review every still before sending, with a written list.
+55	SUPERSEDED	-	492, 603, 691a	Character construction now 603/691a; camera per 565.
+56	LIVE	CJ20		Nobody peeks round a frame-filling prop; edge characters fully in or out for the whole move; foreground decor reads as a thing; subject sits above the caption band.
+57	AMENDED	LC8	651, 653	Keep FG/MG/BG depth layers; set shots render DOF off or f/11+ (soft background only ~10 %: macro/close-up); haze none ~55 %, light ~40 %; acting plane sharp.
+58	LIVE	SP16		Every handle, strap, string or loop joins its object, ends running into the body.
+59	LIVE	SP15		A held prop reads against a clear background; nothing crosses its silhouette at any frame.
+60	LIVE	BM21		Soles sit exactly on the surface beneath; meeting surfaces are level or visibly stepped.
+61	DUPLICATE	-	88	Clearance under raised floors; see 88.
+62	DUPLICATE	SP13	79	Grounded foreground objects; see 79.
+63	LIVE	CT9		Signs/posters never cut by doors, windows or frames; hanging signs: both cords meet one hook on a visible bracket.
+64	DUPLICATE	CT8	206	Lettering fully in or out; see 206.
+65	LIVE	BM18		A tool points AT its target with the worker facing it; no tool part crosses a body.
+66	SUPERSEDED	-	268	Arms sit behind face disc now (268).
+67	LIVE	SP13		Every small prop stands inside the footprint of its support surface (check x/z bounds, not just y).
+68	LIVE	BM15		Seated front-on people show lap, shins and feet in front of the seat (kids' feet dangle), hips at seat top; show a pose sheet before re-rendering a new seated pose.
+69	LIVE	CJ20		No rail, fence, beam or table edge runs behind a character at waist/chest height in close or medium shots.
+70	AMENDED	QA2	owner Dec 19, 368	Zero corrections: review every full-size still against all rules before render; after render run frame QA (black/frozen/pop frames, loudness) plus a still per shot; fix everything; render on PC.
+71	LIVE	SP20		No lid/rail/rod drawn across a moving object; small table props read as named things; extras never stack head-over-head.
+72	RETIRED	-	572 -> 560, 563	Edge-density >= 28 % gate retired.
+73	LIVE	CJ11		Cranes/pans never sweep past large near objects; no blurred kit trees at high-camera edges or bird cards in blurred skies.
+74	AMENDED	SP9	572, 652	Foliage is real 3D grass and stylised trees (rounded shapes), never block-shaped bushes.
+75	DUPLICATE	-	76	Nothing passes through solids; see 76.
+76	AMENDED	QA9	708	[C] No person or prop passes through any object at any frame; run blcollide.py every frame before render, 0 unlisted hits.
+77	AMENDED	CJ10	Nov 21 revision	No orphan camera key around cuts; shortest shot 10 f; check frame-diff at every cut +-3 f and view those frames.
+78	LIVE	CT7		A poster, newspaper or document insert stays fully visible >= 1.0 s excluding dissolves.
+79	LIVE	SP13		Grounded foreground props (barrels, pots, crates) stand on the real floor; never camera-pinned cards in the air.
+80	LIVE	BM21		A character sunk in mud/water/snow shows the material ring around the legs.
+81	LIVE	SP21		Drape/curtain foreground cards only at the frame edge, <= ~12 % of width, never over the subject; when in doubt leave out.
+82	LIVE	CJ18		Models, plans, maps and displays are shot front-on, camera within ~20 deg of face normal.
+83	LIVE	SP8		Posters/pictures never overlap windows, doors or glass; place on clear wall piers.
+84	LIVE	CT9		Nothing (bands, beams, awnings, posts, props) crosses sign lettering in camera view; draw the board in front or cut the band.
+85	LIVE	QA11		Surfaces at the same height get >= 2 cm separation plus polygonOffset; never share faces; scrub every pan across boards for flicker.
+86	LIVE	SP8		Awnings mount above the door head, lowest edge >= 0.15 m above the door top.
+87	AMENDED	CJ11	153	Sample every camera path every frame: >= 1 m from walls/trees (153), >= 0.3 m from awnings/ceilings/floors; indoors stay below the ceiling.
+88	LIVE	BM21		No body crosses floors, porches, ceilings or beams; >= 5 cm head clearance under raised floors; lower-street people fully visible or fully hidden.
+89	LIVE	SP13		Props rest on their supports (cups on saucers, plates on table); check every base against its support.
+90	SUPERSEDED	-	489	Yaw-lock replaced by billboard clearance (489).
+91	AMENDED	PD5	701	Fix only what the owner names: re-render only affected segments, everything else frame-identical (locked with sha per 701); turn every note into a rule.
+92	AMENDED	VO4;VO5;VO7	339, 453, 597	[C] Never cut voice: remove only silence (<= -45 dBFS) or breath; voiced seconds unchanged; <= 4 silences >= 250 ms, no gap > 600 ms; stretch only 1.0-1.08; retime captions/picture/SFX.
+93	LIVE	CF15		One mouth per face: no dark costume blob (knot, collar, button, beard) near the mouth or chin.
+94	LIVE	SP14		Held, lowered or set-down props stay above surfaces at every frame; never sink through furniture.
+95	LIVE	SP19		Map tokens move only over their painted feature (ships on water, armies on land); token and goal both in shot.
+96	DUPLICATE	-	29	Tool touches material every frame; see 29.
+97	DUPLICATE	-	142	Mounted parts attached; see 142.
+98	LIVE	BM21		People keep clear of every convoy vehicle: crew zone ends >= 1 m before the next stern.
+99	LIVE	SP17		Flags, banners, sails and pennants are double-sided.
+100	LIVE	BM22		Gags show cause and effect in frame; props never appear or fall from mid-air or through floors.
+101	LIVE	SP8		Roofs closed from every camera: both slopes and gable ends, no sky through roofs.
+102	AMENDED	BM10	373	A root moving > 0.15 head-widths within a shot runs a walk/jog combo, stride-locked within 15 %; rigcheck SLIDE blocks render (deliberate glides explained).
+103	LIVE	BM21		On stairs every foot rests on a real tread at every frame; descents follow step heights, never a ramp.
+104	LIVE	ST14		A place reads in one second: add unmistakable cues until a viewer can name it at a glance.
+105	LIVE	ST13		No filler shots: every shot shows what its line says; beats under 1.5 s must still read.
+106	DUPLICATE	-	85	No shared faces, 2 cm gap; see 85.
+107	LIVE	SP8		Buildings stay whole from every angle (domes, drums, roofs meet cleanly); scrub every move past a landmark.
+108	DUPLICATE	-	142	Lamps attached to brackets; see 142.
+109	LIVE	CJ20		Nobody vanishes in front of the camera mid-shot; cull whole cards, never pop a person near the lens.
+110	DUPLICATE	SP13	13	Small props rest with contact shadow; see 13.
+111	LIVE	SP8		Undersides closed: pedestals, ledges, arches and vaults seen from below have bottom faces; arches are one solid.
+112	SUPERSEDED	-	547, 549	Women are traced Rick characters now.
+113	LIVE	SP20		Food is 3D, lying flat on plate/table, never an upright card; frame food 30-40 deg from above.
+114	DUPLICATE	-	118	Animals on ground; see 118.
+115	LIVE	BM23		Crowds look alive: groups of 2-4, couples, kids, walkers both ways at mixed speeds, spread wide; festival streets have stalls both sides and garlands.
+116	LIVE	CJ17		Frame famous landmarks far enough back that the silhouette reads against the sky, people in front.
+117	AMENDED	SP2	572 (560)	No blank walls, but near walls/floors are calm PBR with thin dark joints, no grit or painted grime; pattern and clutter only at distance.
+118	LIVE	BM21		Animals touch the ground in every frame: check each sprite's contact point against floor height on every shot.
+119	DUPLICATE	-	142	Structural parts attached at both ends; see 142.
+120	LIVE	SP8		Bridge and street lamps stand inside the walkway on rail or deck, never outside the parapet.
+121	DUPLICATE	SP15	30	Hand closes around the handle; see 30.
+122	SUPERSEDED	-	491, 723	Shadow mode per scene; light-matched shadows (723).
+123	LIVE	QA11		Check every large surface in a moving 2K test clip for z-fighting, moire and swimming tiles before full render; coplanar layers >= 0.015 m apart.
+124	LIVE	SP8		Floors and decks are opaque from every camera angle.
+125	AMENDED	SP2	572 (560, 592)	Walls read as walls (brick/stone, lit, distinct from water/sky) using calm PBR with thin dark joints, 0 px set ink; no flat unpainted sides.
+126	SUPERSEDED	-	490	Sets are true 3D (490).
+127	LIVE	CF13		[C] Every on-screen person has a full face (eyes, brows, mouth), background included.
+128	LIVE	CJ20		No half-body cut-offs that read as a floating torso; frame naturally by edge or foreground, or show whole.
+129	AMENDED	CF17	713	Same-role extras may share outfit and body; near (readable) extras each get a different face, neighbours never share a face; vary age, build, hair.
+130	DUPLICATE	-	115	Crowds in clusters, not rows; see 115.
+131	LIVE	CF19		Expression changes are motivated by the line/action and in sync; a face swap never changes the audio.
+132	LIVE	CF24		Animals get the same ink detail and features as people (eyes, texture, shading), never flat blobs.
+133	LIVE	ST13		Every shot has a purpose the viewer gets in 1 s; if it can't be said in one line, cut or redesign.
+134	AMENDED	CJ1	565, 585	Never a dead shot: scenes over 5.5 s carry a continuous camera move and 2-4 action beats; camera energy per 565.
+135	DUPLICATE	ST12	566	Picture matches narration; see 566.
+136	DUPLICATE	CJ11	153	Camera never through geometry; see 153.
+137	RETIRED	-	572 -> 564	Every-join-dissolve grammar retired.
+138	DUPLICATE	-	76	No passing through set pieces; see 76.
+139	DUPLICATE	-	29	Tool marks land where aimed; see 29.
+140	LIVE	QA1		Gate 2 compares the video side by side with Rick references; passing the checklist alone is not finished.
+141	AMENDED	PD3	490, 330	Before shot lists read the guides/rules; model every shot on a named Rick reference shot; side-by-side pages for stills and video; watch full 2K in motion; redesign mismatches.
+142	LIVE	QA10		[C] Nothing floats: only fly=1 objects (birds >= ~25 px long at 1440 W) leave the ground; check_float.py first/middle/last frame of every shot prints CHECK_FLOAT PASS.
+143	LIVE	QA10		[C] Swung props never pass through the body; arc on camera side; check_clip.py on every swing frame prints CHECK_CLIP PASS, then watch at full rate.
+153	LIVE	CJ11		Camera paths stay >= 1 m from walls and trees for the whole move; move the set piece, not the beat; check_campath.py prints no NEAR line.
+154	LIVE	CJ19		Two-person shots keep both heads and upper bodies in frame; check first/middle/last frame for each named character.
+155	LIVE	BM18		Hands doing a job are in view and touch the material (dough, paper, strings).
+156	LIVE	BM22		Effects (glow, beam, highlight) arrive on the same frame as their object or moment.
+157	DUPLICATE	CT9	84	Nothing cuts sign lettering; see 84.
+158	DUPLICATE	-	76	Movers never walk through objects; see 76/708.
+159	DUPLICATE	-	204	No covered faces; see 204/276.
+160	AMENDED	CF7	489, 691a	No box bodies: bodies are Rick bean cards (short/regular/round/kid); check every new cast member on a turnaround still.
+161	LIVE	CF15		Long hair runs continuously from crown to behind shoulders, framing the face; never a lump under the chin reading as a beard.
+162	DUPLICATE	-	102	Walking means stepping; see 102/540.
+163	DUPLICATE	-	85	No overlapping coplanar meshes; see 85.
+164	LIVE	SP8		Doors have a frame, leaf no bigger than the opening; opening shows a lit or dark interior, never a flat wall.
+165	LIVE	BM22		Nobody pops in: characters enter from a doorway, behind a set piece or the frame edge.
+166	LIVE	BM18		Pen/quill tip rests on the paper while writing with small strokes; solve arm vs table height; verify tip-to-paper distance in Blender.
+167	LIVE	BM18		Instruments are played: strumming hand over sound hole with quick small strokes, fretting hand on the neck.
+168	LIVE	CF13		[C] Every visible head shows exactly one face every frame; check_faces.py prints CHECK_FACES PASS.
+169	LIVE	SP8		Building bases sink into terrain, never sit on curved ground with gaps; check base line in a low-angle still.
+170	RETIRED	-	Nov 21 retire list	Dresden context note.
+171	LIVE	VO7		When a VO is re-recorded, warp every keyframe through an old-to-new word-time map (salwarp.py); re-run all checks.
+172	LIVE	PD3		Plan every short from rick-master-guide.md; the pre-render checklist must be all YES before a 2K render.
+173	AMENDED	ST5	325, 450, 452, 694	[C] Hook = strange act in sentence 1 from t=0; "You see," world rule; doubter (Template A); 2-3 escalations; turn 70-75 %, reveal 70-90 %; payoff on the last word.
+174	LIVE	ST5;ST9		No date-first or place-first openings, no "did you know"; dates live inside the story.
+175	LIVE	ST9		Use roles, not names ("a young priest"); a real name at most once.
+176	LIVE	ST9		1-4 concrete spoken numbers per script, never a list of statistics.
+177	LIVE	ST5		No "[place], on your wall" tag line or any CTA; the last line is the payoff.
+178	AMENDED	PP1	546, 694	[C] Poster is an in-world object in the payoff scene, whole (border + text), >= 35 % frame height, held >= 4 s; video ends 0.3-0.9 s after the last word.
+179	AMENDED	VO3;VO4	453, 597	Raw-take pace 3.35-4.08 w/s (target 3.55-3.75); no speech gap over 600 ms; <= 4 silences >= 250 ms; measured from word times before building scenes.
+180	RETIRED	-	572 -> 564	Dissolve-only join grammar retired.
+181	AMENDED	CJ12	564, 630	Joins sit on sentence/key-noun onsets; match/bridge objects optional (no quota); hard cut -3..+4 f of sentence's first word.
+182	AMENDED	CJ1	565, 707	Camera moving 16-41 % of frames, fast 1-12 % (aim ~8 %), slow drift on nearly every shot; hook still run <= 15 f.
+183	AMENDED	CJ5	Nov 21 revision, 615, 634	Eased moves start on word starts and peak on the stressed noun within 0-3 f; one crash push (9-25 f) on the climax key word.
+184	SUPERSEDED	-	492, 603, 691a	Construction now per 603/691a/715-716.
+185	SUPERSEDED	-	573-577, 602, 635	Face timing now 573-577; mouths 635.
+186	RETIRED	-	572 -> 567	Montserrat caption spec retired.
+187	RETIRED	-	572 -> 561	Grade window retired.
+188	AMENDED	AU1;AU3;AU4	571, 622, 628, 702	[C] -14 LUFS, -2 dBTP, LRA <= 3.2; voice 17.4-21.4 dB over bed; swing 8-14.5 dB; Rick-style cues (86-138 BPM, plucked), no readable kick grid under VO.
+189	LIVE	CT5		Facts appear on in-world props (signs, certificates, boards, labels), never as overlays, arrows or date cards.
+190	AMENDED	QA4	559, 706	Before Gate 2 run rickcheck.py (24-video band + newest-five median) and rickcam.py on the final; fix any dimension outside Rick's band.
+191	LIVE	CJ17		At least 4 of: low, high, top-down, macro/ECU hero prop, through-object, orbit per video; no frontal row-of-characters stage shot.
+192	AMENDED	AU8	586, 704, 705	[C] SFX: 4th-order low-pass ~6 kHz, no pure tones > 2 kHz, no screech; each event's 400 ms loudness >= 8 LU under VO; SFX_WORST PASS; listen once.
+193	SUPERSEDED	-	547-554	Rick characters traced; cast gate sheet 554.
+194	SUPERSEDED	-	715/716, 540	Turns drawn on card; walk facing 540.
+195	LIVE	SP17		Turnable card props (placards, papers) have a printed back; edge-on never reads as bare pole; stick between faces, never over lettering.
+196	LIVE	CT11		Hero text (headlines, totals, slogans) sits outside 66-73 % H whenever on screen; check with regionprobe.py.
+197	LIVE	CT7;CT8;CT10		Every hero in-world text is shown whole for >= 12 f at least once; signs fully in or out during moves; text fits its border.
+198	LIVE	SP19		Prop totals equal the sum of their lines; printed dates match the cited source.
+199	LIVE	CJ10		[C] No camera/target key within 10 f of an existing path key; camprobe.py: no unplanned view change > 0.8 deg/f at > 2.5x shot median.
+200	LIVE	PP5		Poster close-up gets its own grade, no highlight stretch: < 2 % poster pixels clipped at 250+, greyscale similarity to shop file >= 0.9.
+201	AMENDED	LC13	398, 415	Vignette measured on graded frames: interiors 0.33-0.42 corner/centre, daylight exteriors 0.70-0.90, lit-pool beats 0.15-0.40.
+202	LIVE	BM18		Chalk/pen writing reveals one letter at a time under the tool; no letters while the hand is off the board.
+203	AMENDED	RP11	272	Before a GPU render, render first/middle/last frame of every shot (and every alpha card type) on GPU and compare to CPU stills.
+204	AMENDED	CF14	218, 276	[C] occprobe.py (MIN 0.08) reports nothing: no face covered > 8 % by any object, prop, arm or character; move or remove extras.
+205	SUPERSEDED	-	Nov 21, 670, 691a	Garment column numbers retired; bean body 691a.
+206	LIVE	CT8		[C] signprobe.py every frame: lettering > 2 % H crossing a frame edge during a move is reframed or becomes a pictogram; shop signs default to pictograms.
+207	AMENDED	SP2	572 (560)	Interior walls full of props (notice board, clock, pictures, shelf) but near walls calm PBR; pattern and clutter at distance.
+208	AMENDED	LC6	711, 719, 653	Every lamp/screen/window is a real light throwing a warm pool and cast shadow, with halo; never whole-frame post-bloom.
+209	LIVE	SP20		No head-like shapes in decor: headless dress forms, no faced dolls/posters reading as extra faces.
+210	LIVE	SP6		Close every vista: street views see buildings at the end and across; no grey void at frame edges.
+211	DUPLICATE	SP19	198	Ledger columns sum; see 198.
+212	LIVE	CT3		Captions use the script's punctuation: hyphenated compounds one token, quote marks on quotes, scripted "!" kept, no capital after a comma break.
+213	LIVE	SP21		Foreground objects stay in their corner all shot (proj.py): never sweep across, never enter mid-shot, no lettering facing camera.
+214	LIVE	BM23		Run crowdopt.py on crowd shots: no face covered > 15 % by a nearer face, no face in caption band, extras >= 0.85 m apart.
+215	RETIRED	-	651	Medium-shot background blur retired (651).
+K-list	OBSOLETE	-	572;604	Nov 21 keep-list; later audits govern instead
+8/188(R)	AMENDED	AU1	571;604f;628	Mix -14 LUFS, LRA <=3.2 LU, TP -1.9 to -2.2 dBTP; voice 17.4-21.4 dB over bed (aim ~20, stem probe); bed swing 8-14.5 dB; no pumping.
+9/186(R)	AMENDED	CT1;CT2	567;314	Captions per 567 look; timing on the word or 0-1 f before, never later than +2 f; hard swaps, no gaps; dwell median ~10 f.
+55(R)	SUPERSEDED	-	547;549;568;603	Traced Rick characters, 568 framing, 603 ink
+77(R)	LIVE	CJ10		No orphan camera key; check frame difference at every cut +-3 f; shortest shot 10 f.
+102/162(R)	SUPERSEDED	-	373;522	373: travellers step, sliding banned
+134/182(R)	SUPERSEDED	-	302;565	Camera energy now rule 565
+137/180/181(R)	AMENDED	CJ12	564;630;655	Joins 2.0-3.6 per 10 s, mostly hard cuts; dissolves ~8-9 f (4-16 f) smoothstep for time/place shifts; pick dissolve-led or cut-led per video; no quotas.
+183(R)	AMENDED	CJ5	303;615;634	Camera moves start on word starts and peak on the stressed word within 0-3 f; crash push 8-13 f; big move goes to the aftermath (615).
+184/193/205(R)	SUPERSEDED	-	547-555;691;691a	Traced Rick cast and bean body replace it
+185(R)	SUPERSEDED	-	573-577;635;636	Face timing now 573-577, mouths 635, 636
+187(R)	RETIRED	-	572;561	Grade window retired; grade per 561
+42(R)	RETIRED	-	§4 Nov21	Varied round/3/4 heads retired
+200/201(R)	DUPLICATE	PP5	200;201	Unchanged; see original rules 200, 201
+v1.6hdr	SUPERSEDED	-	571;622;691a;607	Header numbers replaced by later rules
+C-hands	AMENDED	CF8	607	[C] No fingers: hands are solid dark mittens 0.09-0.12 head width; fingers only when gripping or presenting a prop; never an empty splayed claw.
+C-torso	SUPERSEDED	-	674;691;691a	Bean v3 body proportions replace it
+C-arms	AMENDED	CF8	551;607	Arms are one smooth curved hose stroke, no fixed elbow (ARM3+ARM3_ARC), 0.055-0.065 head width measured across the whole stroke.
+C-headfill	SUPERSEDED	-	549;562;603;723	Traced head; face fill (253,244,243)
+C-outline	SUPERSEDED	-	603	One outline 0.05-0.065 HW, ink ~(36,25,30)
+C-poses	SUPERSEDED	-	463;608;623;438	On-ones acting, holds, 623 gesture timing
+230(5)	SUPERSEDED	-	564;525;572a	Scene length follows narration (564)
+232(5)	AMENDED	CJ3	696;707	Opening may be one take with >=3 eased camera beats in 0-3 s; must pass hookgate.py (>=8.3 picture change, still <=54 %, dead rest <=15 f).
+233(5)	LIVE	PP3		Ending is either a burst of short shots or one long reveal take of 6.8-10.9 s; the last shot need not be shortest.
+237(5)	LIVE	QA4		Aim for 151-214 visual changes per minute (guidance; confirm with rickcam.py envelope).
+241(5)	LIVE	CT2		Captions run 2.7-3.1 cards per second, dwell median 10 f.
+243(5)	SUPERSEDED	-	571	Bed swing now 8-14.5 dB (571)
+246(5)	SUPERSEDED	-	571;622;702	Music key/tempo per 622/702
+248(5)	LIVE	AU1		True peak -1.9 to -2.2 dBTP on the final mix.
+250(5)	SUPERSEDED	-	592;650	Sets and props carry no ink
+251(5)	SUPERSEDED	-	561;563;572	Night = deep blue, <=2 % under 0.25
+252(5)	SUPERSEDED	-	547-555;691a	Traced cast and bean body
+253(5)	RETIRED	-	§4 Nov21	Jointed always-bent limbs reversed
+254(5)	LIVE	BM7		Tilt median 5 degrees (n 106), guidance; original rule text not in rulebook.
+255(5)	SUPERSEDED	-	463;623	Pose timing now 463/623
+256(5)	LIVE	CJ6		Impact = one-frame punch-in +3 to +7 %, eased back over 6-10 f; shakes only on real impacts (697).
+282(5)	LIVE	CT2		Caption on-frame timing method is rule-grade (measured on-frame, not estimated).
+295	LIVE	CJ13		Dissolve weight follows a smoothstep (ease-in-out) curve, linear only as exception; check blend-weight fit on our render. [guidance]
+296	AMENDED	CJ13	630	Sentence-join dissolve starts 3-7 f after the sentence's first word, fully in on its first content noun (0..+5 f); hard cuts -3..+4 f of the word.
+297	SUPERSEDED	-	630;655	Dissolves 4-8 f (630) / 9 f (655)
+298	LIVE	PD13		Every measured timing states its window (e.g. start +-3 f, end +-4 f); a timing without a window is not a rule.
+299	LIVE	QA22		Never measure a quiet bed from a vocal-removed stem (+-4 dB leakage); on our mixes measure the bed from our own bed stem.
+300	LIVE	PD13		If per-item agreement <75 % but measurers' population medians agree, publish median with window labelled population-level, never as item-level fact.
+301	LIVE	QA3	698	Tools that fail their known answers are reported, not used; calibrate every check on Rick first (698).
+302	AMENDED	CJ1	565;706;724	Camera moving (>0.5 px/f at 240 px) on 16-41 % of frames, fast 1-12 %; slow drift ~80 % of frames; ending hold 23-86 f; rickcam/camgate within Rick min..max.
+303	LIVE	CJ8		Move durations: push-in 23-142 f (median 57), pull-out 25-120, orbit/truck/pan 11-70, drift 5-34, crash push 8-13, jolt 6-7 f. [guidance]
+304	LIVE	CJ8		Pan/tilt sizes follow the recipe table (guidance); scale and roll are soft targets only; use the 3D scene's own parallax.
+305	LIVE	CJ8		Push-ins linear or ease-in-out; pull-outs ease-out. [guidance]
+216	OBSOLETE	-	592	Set/prop ink hulls retired (592)
+217	LIVE	BM10		A walk cycle never overrides a working arm: walk swing keys only free arms.
+218	LIVE	QA12	276	[C] occprobe.py on every shot before render: no face covered >8 % by any object, prop, arm or character (MINW 0.06 tiny heads).
+219	LIVE	SP17	316	Nothing shows its blank back or blank placeholder for more than 12 frames before its reveal.
+220	LIVE	SP17		Moving or blurred prints (presses, flying sheets) carry no legible fake text; use blurred paper textures only.
+221	LIVE	QA18		Lettering probe (signprobe rects) covers ledger totals and every on-screen figure, not only signs.
+222	AMENDED	CJ22	492	A crane/rise that would reveal a seated head from behind objects becomes a hard cut; past ~60 deg pitch a 6-10 f dissolve to a top-down sprite is allowed.
+223	LIVE	SP21		Place every foreground depth layer with fgcheck.py: its screen range stays in frame and never sweeps across a face.
+224	OBSOLETE	-		Black Friday rebuild.sh markers; one-off build
+225	LIVE	CJ6		Payoff crash push lands on the payoff noun (+-2 f), preceded by a slow drift; never settles on a filler word.
+226	SUPERSEDED	-	560;572;650;691	Bean body; calm PBR sets, no grime
+227	LIVE	SP23	713	Place crowd extras with crowdopt.py, then re-check with occprobe (props and arms too).
+228	LIVE	QA11		[C] coplanar.py before every render: no two overlapping boxes share a face plane; fix by removing the piece or offsetting >=3 mm.
+229	AMENDED	QA17	317;563	Scan stills for black voids: pixels under luma 0.07 outside ink/intended shadow <=3 % per frame (317).
+267	DUPLICATE	-	709;366	Owner note -> probe; see 709
+268	AMENDED	QA13	354b	[C] Hands never pass through faces: arm cards behind face disc (depths per 354b); armprobe.py every 2 frames vs every head disc reports 0 before render.
+269	SUPERSEDED	-	551;583	Rubber-hose ARM3 arms (551)
+270	LIVE	SP15	505;513	[C] Held prop attached at the computed hand centre, fist/mitten over handle, counter-rotated every frame; raised sign board fully above head.
+271	LIVE	BM19		Two-hand holds are solved from shoulder position and arm length so each hand centre lands within 0.02 m of its grip.
+272	LIVE	RP11		[C] No negative-scale objects (mirror textures instead); before a GPU render compare first/middle/last frame of every shot with CPU stills.
+273	LIVE	CT12		Ledger/notebook writing sits on ruled lines, totals in own band; ledgercheck.py reports 0 glyph-rule crossings.
+274	RETIRED	-	572	p98 soft-knee highlight floor retired
+275	LIVE	QA24		Every crowd extra gets a unique name base (x20+); no ".001" duplicate names.
+276	LIVE	QA12	218	[C] occprobe.py MIN=0.08 reports nothing before render; hidden extras leave at a hard cut; set dressing moves off faces.
+277	SUPERSEDED	-	674;691;691a	Body proportions now bean v3
+278	LIVE	CJ21		No shot opens on a blank surface (mostly one flat colour); open wider on the set and its machinery first.
+279	LIVE	SP21	311	Each insert camera set-up gets its own near foreground object fixed in a corner, on the real surface (corners.py/fgcheck.py).
+288	LIVE	QA12		[C] No face disc touches a caption box in any frame: capboxes.py + capprobe.py print CAPPROBE 0.
+289	SUPERSEDED	-	636;672	Both brows always visible; 3D hats
+290	AMENDED	CJ12	564	Hard cuts have no fixed max (gate 0.46-2.7 per 10 s); an in-shot reframe may be a 7-8 f rigid eased move (softcut).
+291	AMENDED	CJ16	572;568	Avoid heads sharing one screen row: lens 0.7-1.1 m, level or slightly up, and stagger 3+ characters in depth.
+292	AMENDED	PP4	572;561	Payoff brightness comes from the set (bright frame, lit bulbs, warm light); final frames p98 >=0.98 outside the poster quad.
+293	LIVE	CJ5	315	Eased camera stops land on nouns or names; remove intermediate keys landing on function words.
+294	AMENDED	SP2	572;650;589	Large near surfaces are calm stylised PBR with thin dark joints, no grime; pattern and clutter only at distance; no flat untextured slab.
+170	RETIRED	-	§4 Nov21	Dresden context note retired
+§4-list	OBSOLETE	-		History list of Nov 21 retirements
+306	LIVE	CJ10		[C] Last 20 f of a shot and first 20 f of next never both push the same way; joincheck flags spikes >3x local median.
+307	RETIRED	-	572	Laplacian >=75 detail floor retired
+308	AMENDED	CF9	603;341	[C] Character ink renders near (36,25,30) warm dark brown, never violet/magenta; shot tint and saturation never applied to ink pixels; check with ink sampler.
+309	AMENDED	CJ16	568;406	Framing: biggest head per frame p50 ~0.22 W, p75 ~0.29 W; ~25 % face close-ups/MCU; medium shots 15-36 % W soft target.
+310	AMENDED	CJ16	572;568	On full-body frames measured legs <=1.40 H and total <=3.5 H; lens 0.7-1.1 m, level or slightly up.
+311	LIVE	SP21		Every shot over 60 f has a near object in the nearest 15 % of depth crossing >=4 % of frame edge, never a face or poster (fgcheck.py).
+312	AMENDED	CJ4	572-audit	Plan one packed 8-12 s take with >=10 events only where one narration passage carries 8-12 s.
+313	LIVE	BM1	608	At least 1.5 character/prop/FX events per second overall and >=1 per 2 s per shot (face changes count; no idle fidget, 608).
+314	AMENDED	CT1;CT2	567;572	Single-word captions may be 3 f; two words share a card only when <=7 characters; mean dwell 0.32-0.35 s, P90 <=0.57 s.
+315	LIVE	CJ5		>=12 of 14 eased stops (and every stop >20 f) land within 2 f of a noun/name onset; camlanding.py with 0.1 s mix delay.
+316	LIVE	SP17		[C] Card props face camera within 60 deg or show content on both faces; back-facing frames <=12.
+317	LIVE	LC11	563	[C] Per frame, pixels under luma 0.07 outside ink and intended shadows <=3 %; light or texture dark rooms instead.
+318	AMENDED	CJ1	565;706;707	Camera drifts >=0.05 % W/frame on nearly every shot or is a declared hold <=30 f (hook dead rest <=15 f); ending hold up to 86 f.
+319	SUPERSEDED	-	704;705	SFX mixer 704 sets SFX levels
+320	LIVE	PP4;PP5		Poster mean luma >= rest-of-frame mean at the end; paste gain <=1.25, p98 <=0.95, gilt ring <=0.9.
+321	LIVE	QA18		Before verifiers, run joincheck, ink sampler, black-share, camlanding, poster brightness and camstill on every render.
+322	LIVE	QA21		Average stereo channels (never ffmpeg -ac 1 sum) in bed/SFX checks; always quote which metric produced a gap.
+323	AMENDED	ST4	450;451;452;694;692;337	[C] Before any VO, SCRIPT_GATE.md: template named, hook from t=0, one protagonist role, 1-4 numbers, payoff last word, no CTA, humour rows H1-H12; any FAIL = rewrite.
+324	AMENDED	VO3;VO4	453;597;690	[C] Right after recording: raw pace 3.35-4.08 w/s, no gap >600 ms, <=4 silences >=250 ms; else re-record/trim; VO_PACE.txt before scene work.
+325	AMENDED	ST5;ST6;ST8	450;452	[C] Lay beats at 3.75 w/s: hook 0-3 s; Template A doubter 8-15 s (4-19 ok); "You see," Slot A/B/omitted; turn 70-75 %, reveal 70-90 %.
+326	SUPERSEDED	-	555;604g	Traced Rick looks replace look menu
+327	LIVE	SP18		[C] When narration runs through years/dates, the in-world marker changes to each year within 2 f of the word and stays in frame.
+328	AMENDED	AU6	604e;702	If owner rejects a music bed, offer >=2 Rick-style options (702 ElevenLabs music) under the real VO; owner picks before final mix.
+326a	SUPERSEDED	-	555	Traced Rick cast replaces D1-D3/M1-M3
+329	AMENDED	QA7	554;691;691a	[C] Cast sheet shows every character whole beside its Rick source frame; limbcheck all parts exist; any missing part = no render, no preview.
+330	AMENDED	QA7	547;554	[C] New cast/asset/set gets side-by-side sheet with >=2 Rick frames, PASS/FAIL rows before build; re-read docs each run; loop findings into rules after each render.
+331	SUPERSEDED	-	438a;607;691	Limb/torso targets replaced
+332	AMENDED	CF18	549;602	[C] Faces from the traced library; >=14 distinct faces per video, >=4 per featured character; main character 6-12 distinct; fear/doubter/reveal face families.
+333	AMENDED	CF6;CF16	555;672	Mouths sit off-centre toward the lean/look side; hats and worn items sit tilted with depth; looks traced from Rick.
+333a	AMENDED	CF6;CF16;CF17	555;605;672	In 2+ character shots >=half are turned with mouth_side matching; hats are 3D, tilted (~15 deg); no two featured share hair+facial hair+hat.
+333b	SUPERSEDED	-	555	Item lists replaced by traced looks
+333c	SUPERSEDED	-	555	Item lists replaced by traced looks
+334	LIVE	CF2	555	[C] Every build takes faces, hair, hats, props from the library; missing items are added first from >=2 Rick frames on a 330 sheet.
+335	SUPERSEDED	-	549;562	Face fill (253,244,243) replaces skin presets
+335a	AMENDED	LC3	572;562	Tune head fill on the rendered frame (Standard + Medium High Contrast): face disc (253,244,243) +-8, G/R and B/R ~0.96.
+336	SUPERSEDED	-	674;691;691a	Body numbers now 674/691/691a
+336a	SUPERSEDED	-	607;691	Limb width 607; bean torso 691
+337	LIVE	ST9		[C] Script gate: each real name spoken at most once; 1-4 numbers (aim 3); every fact has two sources; disputed figures not stated.
+338	AMENDED	ST11;VO3	453;690	[C] Measure pace on the raw take (new narrator, 690): 3.35-4.08 w/s, target 3.55-3.75; shorten script, not pauses.
+339	AMENDED	VO5	453;597	[C] Pause cuts remove only silence (<=-45 dBFS) or breath, never sibilants; 20 ms min silence, 10 ms guards/crossfade; <=4 silences >=250 ms final.
+340	LIVE	QA14		[C] A retime re-keys every mutually exclusive card group (faces, arms, strides) so exactly one card shows each frame.
+341	AMENDED	CF9	603	[C] Line material is unlit emissive ink near (36,25,30) so light cannot tint it; post ink keys only as patch on raw frames.
+342	AMENDED	AU2;AU8	396a;604f;704	[C] Never lower the bed for an SFX; level SFX with the 704 mixer and prefer low or low-passed effects.
+343	LIVE	QA21		Probe hygiene: bedcheck excludes end hold; 320 probe reads true last 10 frames; never read a log older than the mix; name every metric.
+344	LIVE	CT4	567	[C] Captions clear faces by staging: faces meeting centre column 0.37-0.63 W end above 0.665 H (facebox.py); move baseline only last; FACECUT list empty.
+345	AMENDED	CJ19	572;568;336b	[C] Group shots in real depth: one character near (head size per 568), rest >=1 m back; stagger in depth; lens 0.7-1.1 m; no arm crosses a face.
+346	LIVE	BM20	629	[C] Script only contact the card rig can sell (prop parented to mitten or within reach); narrated props visible whole beat.
+347	LIVE	CT8		Signs and lettering fully in frame or fully out on first, middle, last frame of their shot.
+348	LIVE	PD10	371	[C] Never add a comment by replacing a line prefix; lint scripted edits and assert matching list lengths before pack.
+349	AMENDED	QA14	674	[C] Measure bodies one way (674, on rendered rig); torso changes re-place shoulder pivots on the side outline; arm cards cast no body shadow line.
+350	SUPERSEDED	-	551;691	One-off rig merge; ARM3 arms now
+351	AMENDED	PD11	577	Name needed faces per character (not "all") to keep texture counts low; expressions.py imports nothing Blender lacks; face holds per 577 (1-2.5 s).
+352	LIVE	RP4		PC writes only to absolute D: paths; cloud post passes run as tracked background tasks, 2 h timeout; neck takes head colour.
+353	SUPERSEDED	-	353a	Replaced by measured 353a
+354	SUPERSEDED	-	354a	Replaced by measured 354a
+353a	AMENDED	CF5	576;616;715/716	Face turns step through angle levels (1-frame swaps, front frame between L/R); small re-angles slide features 8-12 f; >=1 angle change per 10 s; turns pair with body move.
+354a	AMENDED	BM4	361;463;551;623	Arms change by drawn poses, not shoulder rotation >30 deg; >=12 arm actions of >=7 poses per video; same pose <=3 per character.
+355	AMENDED	LC3	572;604h	Post grade saturation gain <=1.0 on skin pixels; graded face medians within 0.04 of G/R, B/R ~0.96 and vs raw; misses block render.
+356	LIVE	BM7	632	Head turn/tilt and torso lean in one beat start on the same frame (lib.combo); no keyed talk lean (632).
+357	LIVE	BM7		The arm move belonging to a head turn/tilt starts within 3 f of the head's first change, either leading.
+358	AMENDED	BM9	466	Legs stay planted while upper body moves (only walk/sit/step shift moves them); torso leans over legs; hips may bob +-1-2 px (466).
+359	AMENDED	BM7	632;614	Leans 10-30 deg drawn in 2-3 f for reach/laugh/run accents only; no keyed talk lean (632).
+360	LIVE	BM7		Head tilts (5-8 deg) are the most common head change during gestures; pair with talk, laugh, point, reach.
+361	AMENDED	BM5	623;463	Arm gestures rise on ones in 3 f (energetic) or 5-6 f (calm) within +-3 f of the word; one arm moves in ~75 %; settles <=1 in 8.
+362	AMENDED	BM3	462;366b	Featured turns/gestures/leans come from named combos used as anchors (lib.combo), chained into following strokes; new/inferred combos previewed per 366b.
+363	LIVE	PD8		Motion library only grows: each run adds missing moves with >=2 Rick frames, preview, PASS/INFERRED label; never remove or rewrite entries.
+364	OBSOLETE	-		Open research list; later rules measured these
+354b	LIVE	QA14		[C] Rig cards >=1 mm apart in depth, drawings >=20 px inside canvas, blob shadow casts no sun shadow, feet 0-6 mm above ground; rigcheck 0 faults.
+365	LIVE	RP12	701	One full render per video unless verifiers find render-level criticals; approvals mid-render go to fix round or next video; fix smallest unit first.
+366	AMENDED	BM3	366a;366b	A needed move missing from the library is made from >=2 Rick frames (or labelled INFERRED), added to the library, and self-checked frame by frame.
+367	AMENDED	QA15	367a;491;723	[C] Overlapping contact shadows stay one continuous shape, no hole/flicker/popping; checked by the 367a shadows-only probe.
+366a	AMENDED	PD9	366b	New, inferred or changed moves get a 2D sheet + low-sample clip beside Rick frames, posted before render; rejected moves reworked.
+366b	LIVE	PD9		[C] Post new-move preview early; never hold the render; answer before start decides; unanswered = render with move marked NEW at Gate 2.
+367a	AMENDED	QA15	491	[C] In blob-mode scenes, blobs sit 1.3 mm apart (rigcheck SHADOW_OVERLAP); shadowcheck on shadows-only pass, limit 10 %, jumps <10 points.
+368	LIVE	RP9	368a	PC "parked" is idle, not offline; 5 min after dispatch check remote_control_status; never say PC asleep/offline; report real queue state.
+368a	LIVE	RP8		[C] If a render does not start, the sender troubleshoots it (re-dispatch, logs, package, D: paths, GPU/RAM) and logs tries; alert owner only if unfixable.
+369	LIVE	LC4	604h;604i	Warm pixels: saturation gain falls to 1.0 as pixel saturation rises 0.30-0.62; hot-orange <0.5 % per face/garment; no clothing recolour.
+370	LIVE	QA21		[C] Every probe line is 0 or explained in FINDINGS before pushing; a line repeated in two rounds blocks; keep figures out of push paths.
+371	LIVE	PD10	348	[C] Never put code after '#'; after any shot edit re-count features (lipsync, combos, faces, props, captions); unexplained drop blocks pack.
+367b	LIVE	QA15		shadowcheck tests a pair only where a camera ray reaches the overlap; hidden pairs N/A; coplanar blobs remain rigcheck faults.
+372	AMENDED	QA9	708;440	[C] Nothing passes through anything; every standing foot rests on a surface; blcollide.py every frame, 0 unlisted hits, blocks render.
+373	LIVE	BM10		[C] Root travel >0.15 head widths runs a walk/jog/sprint at stride/frames-per-step within 15 %; rigcheck SLIDE blocks render.
+374	LIVE	BM18	619;447	[C] Tools held and used as they work: writing tip on paper within 2 mm; two-handed objects in both hands; strikes contact within 2 f of sound.
+375	LIVE	SP15	538	[C] Prop sheet: each held prop at in-shot size named correctly by a fresh verifier; else redesign/enlarge/remove; empty hand = plain mitt.
+376	LIVE	SP13		[C] Supports sit behind/beside what they carry; every post, leg and stake meets ground; contactcheck lists floating supports and blocks render.
+377	LIVE	CJ10		Boat, crew and camera follow one smooth curve; crew parented to deck; no camera second-difference spike >3x median; bob cycle >=2 s.
+367c	SUPERSEDED	-	491;494;717;723	Cards now cast light-matched shadows (723)
+378	LIVE	QA20		[C] Before Gate 2 a non-builder verifier does the eye pass (2 fps sheets + contact crops, questions 1-12, pose changes frame by frame); list every "no".
+379	AMENDED	SP1	604d	Environment details follow Rick's environments (painted sky, calm ground, colour rules); creative freedom only in what the story needs.
+380	LIVE	SP16		[C] Every hung object hangs from a visible line/hook anchored at both ends (>=3 px at 2K); untraced = blocking.
+381	LIVE	QA14		[C] Body/clothing cards keep fixed depth order >=1 mm apart; card swaps never show wrong/missing garment; >15 % colour-area jump blocks.
+382	LIVE	SP18		[C] Every loose moving object has a visible source and ends resting, held, contained or exiting a frame edge; never appears/vanishes mid-air.
+383	LIVE	QA13		[C] At furniture, torso and legs stay behind/beside it; only forearms and hands rest on top; re-check every shot reusing the set-up.
+374f	LIVE	BM18		[C] Handled tools gripped by the handle, working end outward; lenses held between eye and target; checked on the 374 sheet.
+EYEPASS-note	DUPLICATE	-	378	Questions 9-12 folded into 378
+336b	SUPERSEDED	-	674;691	Body measured on rendered rig (674)
+384	RETIRED	-	572; 565	Camera-moving >=80% floor retired; camera energy per 565.
+385	RETIRED	-	572; 565	Fast-move 12-25% budget retired; use 565.
+386	SUPERSEDED	-	565; 706	Still-hold limits now from rickcam Rick envelope.
+387	SUPERSEDED	-	564; 565; 706	State-change cadence replaced by Rick join/camera bands.
+388	SUPERSEDED	-	416; 565; 696	Hook flip >=40 px/f replaced by 416/hookgate.
+389	SUPERSEDED	-	564; 565	40-55% uncut camera bridges quota dropped.
+390	AMENDED	CJ7	565; 578	Each whip (one of only 1-3 fast moves/video) lasts 10-25 f, bell-shaped ease, ease-out settle on the noun; never through geometry; no motion blur over featured faces.
+391	SUPERSEDED	-	564; 630; 655	Dissolve length/share now per 564/630/655.
+392	SUPERSEDED	-	564	Portal/prop-wipe quota dropped; portals optional.
+393	AMENDED	CJ12	564	Hard cuts allowed within 564 band (0.46-2.7 per 10 s); cut detectors skip frames whose neighbours move >=20 px/f; any unplanned isolated frame jump is a pop: fix it.
+394	LIVE	AU11		SFX peaks land -130 to +150 ms around their event; whooshes lead peak camera speed by 20-180 ms; dissolve pops +15-200 ms; impacts 0-2 f after contact.
+395	SUPERSEDED	-	571; 586; 565	Whoosh-per-fast-move count replaced by 586 density.
+396	SUPERSEDED	-	571	Loudness/bed values replaced by 571 stem probe.
+396a	AMENDED	AU2	571; 572; 604(f)	Bed swings with the story within 8-14.5 dB; pre-twist dip is a written beat, ramps >=150 ms; 3-7 dB pause rise OK; no pumping, sidechain or SFX dips.
+396b	AMENDED	AU3	604(e); 622; 702	Bed instruments fit the story era/place; generated with ElevenLabs Music eleven_music_v2_5 per 702; no chart songs; house/garage default retired.
+397	RETIRED	-	572; 561; 563	Tone bands by beat retired; grade per 561/563.
+398	SUPERSEDED	-	415	Vignette bands widened and restated in 415.
+399	SUPERSEDED	-	592; 572	Set ink tiers gone: sets 0 px ink.
+400	AMENDED	LC12	563	1-2 in-shot relights per video, 15-33 f uncut, sky/ambient -40% to +60% with hero lamps hot, on a time skip or emotional turn; keep dark frames (<0.25 luma) <=2%.
+401	AMENDED	SP21	434(e); 651	Soft foreground occluder (sigma 6-14 px @1080) on >=1 and <=25% of shots, close-up/OTS only; never on a face or caption band.
+402	AMENDED	SP22	593; 631	2D flat FX cards only for emotion marks on/near a face (sweat, tears, stress dashes, steam, spiral eyes), pop in 1 f, hold ~1 s; each named in shot list.
+403	AMENDED	CT5;CT6	567; 656	Numbers/explanations become animated 3D props or readable world artifacts, never overlay text; world type uses serif/stencil/mono/cursive/chalk classes; captions per 567.
+404	AMENDED	LC3;LC9	604(b); 653	Hero vehicles, metal, wet streets, clearcoat use roughness 0.08-0.22 so p98 0.93-1.0 highlights are real; emissives get halo; bloom only where Rick uses it; skin checks after bloom.
+405	LIVE	PP2;PP6		Place 1-2 persistent props/signs per act linking setup to payoff, named in shot list; never hide or crop the poster.
+406	AMENDED	CF23	568; 572	Biggest head per frame p50 ~0.22 W, p75 ~0.29 W; ~25% face close-ups/MCU.
+407	SUPERSEDED	-	560; 567; 589	Not-adopted record; detail/captions/grain now 560/567/589.
+408	SUPERSEDED	-	564; 565; 655	Kinetic/hook/portal/hard-cut modes replaced by 564/565/655.
+409	SUPERSEDED	-	571; 622	Measurement record; bed values now 571/622.
+410	SUPERSEDED	-	491; 717; 723	Outdoor shadow split replaced by one-mode-per-scene/card shadows.
+411	SUPERSEDED	-	562; 621; 670; 723	Shaded-cast spec replaced by 670 torso shade, 723.
+412	SUPERSEDED	-	555; 674; 691a	Tall build retired; bean body per 691/691a.
+413	SUPERSEDED	-	592; 572	Explainer ink tier dropped; sets PBR, 0 px ink.
+414	RETIRED	-	572; 561; 563	Genre tone envelopes retired; grade per 561/563.
+415	AMENDED	LC13	563	Vignette corner/centre ratio: day 0.70-0.90; scripted lit-pool/iris beats 0.05-0.40; open sea/sky <=1.05; never a grade accident; dark frames stay <=2%.
+416	AMENDED	CJ3	565; 696; 707	[C] By 2.5 s the hook shows a scale/POV flip >=25 px/f or a state shock done in 0.5-3.0 s; open in medias res, word 1 on frame 0-3; pass hookgate.py.
+417	RETIRED	-	572; 564	Classic/modern edit presets retired; joins per 564/655.
+418	AMENDED	CJ14	564	A 10-15 f portal extraction may peak 250-360 px/f and is not a pop if >=3 frames track one way and next framing matches; portal library optional, no quota.
+419	LIVE	CJ23		At most 2 prop macros per video: f/1.4-2.0, camera 0.35-0.6 m, no sharp face, Dutch roll <=12 deg, written reason in shot list.
+420	LIVE	SP12		Every PBR/dark build has one reflective hero surface, roughness 0.04-0.12, card ghost <=20% strength, never flickering; named in shot list.
+421	SUPERSEDED	-	565; 706	Hold lengths now gated by rickcam Rick envelope.
+422	SUPERSEDED	-	593	Blasts/smoke/debris are 3D FX on ones now.
+423	LIVE	SP18		Shot list has PROP_STATE and ORIGIN_PROPS columns; verifier checks each change appears once on a cut/beat and never flickers back.
+424	AMENDED	CT6	569; 656	One scale-breaking physical data prop per number-heavy video; readable world text (>=24 px cap @1080, >=2K texture) on ~25% of frames where narration needs it.
+425	SUPERSEDED	-	457	Opener transient tightened to <=60 ms in 457.
+426	SUPERSEDED	-	434(g); 561; 567	Print lines became 434(g) gates; AgX/scrim parts dropped.
+427	SUPERSEDED	-	434; 565; 571	Not-adopted record; items resolved by 434/565/571.
+428	OBSOLETE	-	429; 430; 433	Held questions H4-H6, since answered.
+429	AMENDED	LC5	491; 717; 723	Scenes lit by a visible window/lamp/blinds: one card-shaped directional shadow per character, no blob; gobo may cross characters; soft ambient/night keep blob; never both; no flicker >3 f.
+430	AMENDED	BM24	497; 593	At most 2 comic colour/rubber-limb gags per video, 2-4 s each, named FX cards drawn in, never by grade, never in speaking shots; stretched limbs must not read wacky-long.
+431	LIVE	PD4	559; 604	[C] Build every approved look; each gate is finished before render, failures fixed and re-run, never shipped with old look; unused looks marked 'not needed'.
+432	AMENDED	QA3	572; 698	Adopted Antigravity findings are blocking except where 559+ supersede; any gate must pass Rick himself (698) or is guidance only.
+433	SUPERSEDED	-	479	Pale sticker rim banned: no white outline.
+434a	RETIRED	-	572; 560	lap_var detail gates retired; sets per 560.
+434b	RETIRED	-	572; 565	Kinetic floors retired; camera per 565.
+434c	AMENDED	RP2	572; 561	Encode GOP <=15 f (x264 -g 15 -keyint_min 1, crf 16) or VP9 all-intra; red emissive panels HSV sat <=0.88, 2-5 px dark trim; Cr p90 <=6.0.
+434d	RETIRED	-	572; 567	Caption shadow/scrim gate retired; captions per 567.
+434e	DUPLICATE	SP21	401	Bokeh min 1 per video; merged into 401.
+434f	SUPERSEDED	-	492; 592; 603	Fixed ink px replaced: sets 0 px, character outline 603.
+434g	AMENDED	QA8	457; 415; 698	Gate: thumbnail lap120/lap1080 >=1.5; faces out of top 14%/right 16%; opener per 457; vignette per 415; relative pause detector; colour-blind shifts print-only (Rick fails 8%).
+434h	SUPERSEDED	-	437; 571	Held bed-dip item, answered then re-banded by 571.
+435	RETIRED	-	572a	Higher-activity-end rule retired by owner Dec 6.
+436	AMENDED	QA8	572; 559; 699	[C] Style-frame sheet has one line per matrix row (re-based on rickcheck bands): our frame beside 2+ Rick frames, PASS/FAIL with value; zero FAIL to hand off.
+437	SUPERSEDED	-	571; 396a	20-26 dB dips re-banded to 8-14.5 dB.
+438	SUPERSEDED	-	473; 551; 593; 607; 608	Limb spec replaced by rubber-hose arms, 607 widths, 608.
+438a	SUPERSEDED	-	607; 691	Limb widths now 0.055-0.065 HW (607).
+439	AMENDED	RP3	572; 560	One unsharp mask at encode after grade/vignette, before captions: sigma 0.8 px x (W/1080), amount 0.6, halo clamp +-0.03; only if 560 edge band holds and no caption halo.
+440	AMENDED	QA9	708; 709	[C] Every-frame collision check (blcollide.py) before render; any body/prop through furniture, wall or character blocks; log carry clearance >=0; each found fault becomes a test case.
+441	LIVE	BM19		[C] Undocumented actions are built as real people do them: prop sized to characters first, carrying hands closed on load, weight shown, held props angle out of fist, contacts named.
+442	LIVE	CT10		[C] Text in any bordered box is centred: margins >=8% of the box each side, opposite-side imbalance <=8% (text_margin check).
+443	LIVE	QA16		[C] Placement/framing helpers solve once per shot at the style-still frame, then stay fixed; camera moves only by keys; propcheck MOVER=0, CAMJUMP=0.
+444	LIVE	CT7		[C] Every numeral, year, sign or tag is fully in frame, >=3% frame height, for >=30 frames and the whole line it illustrates; propcheck DWELL=0.
+445	LIVE	SP13		[C] Every prop's lowest point is within 3 cm of its surface (5 mm on tabletops, 537) and never through it, or a hand holds it every frame; propcheck FLOAT=0.
+446	LIVE	QA17		[C] No 2-14 frame colour jumps away from both neighbours; floods/bursts last >=20 f eased, or cut; flashcheck.py PASS on the finished video.
+447	LIVE	BM18		[C] Tools move as they work every frame (saw strokes, hands on grips 0 px gap, bodies rock, partners in opposite phase); judge on >=3 frames per stroke.
+448	LIVE	SP14		[C] Cargo rests on deck/cradles, lashed with visible ropes; nothing passes through it; every vehicle set piece has a nameable purpose.
+449	LIVE	PD3		Read new-analysis-10 README_FOR_CLAUDE.md and named files before scripting, VO, rigging or limb animation; INFERRED items print, not block.
+450	AMENDED	ST6	471; 694	Doubter only required in Template A: one quoted joke line of 6-12 words, target 8-15 s (accepted 4-19 s); miss is flagged yellow to owner.
+451	LIVE	ST4	471	Each script picks one template A-D (SCRIPT_WRITING_RECIPES.md) in SCRIPT_GATE and is checked against its beat list.
+452	LIVE	ST7		SCRIPT_GATE records 'You see,' as Slot A (3.7-14.3% of words), Slot B (64.4-86.6%, with 250-370 ms breath before) or omitted.
+453	AMENDED	VO3;VO4	597; 690	Raw VO 3.35-4.08 w/s (target 3.55-3.75); no gap >600 ms; final VO <=4 silences >=250 ms (gaps.py); tighten raw then stretch, tempo 1.0-1.08.
+454	LIVE	VO6	690	VO p5-p95 pitch span >=15 st (target 18-23) or re-record; check parselmouth at 60-500 and 65-450 Hz bounds.
+455	LIVE	ST8;ST9		[C] Script 160-245 words, 13-18 sentences, median 11-16 words, >=2 lines <=6 words, none >32, FK grade 3.5-6.0, >=25% hinge openers, 1-4 spoken numbers.
+456	LIVE	ST4;ST9		Narrator mode is third-person past (default), second-person experiencer, or zero-hero system explainer, named in SCRIPT_GATE; role nouns, one proper name max.
+457	LIVE	AU13		[C] VO starts 0.00-0.10 s with an SFX transient within 60 ms (2 f) of frames 0-2, spectral-flux z >=10; no greeting or date-first opener.
+458	AMENDED	ST4;PP1;PP3	694	No CTA; video ends 0.3-0.9 s after the last word (694 H4); framed wall poster stays (MVP brand insertion); ending type named in SCRIPT_GATE.
+459	LIVE	PD12		Never trust raw .en-orig.json3 end times: clamp speech span to WAV duration and verify last tokens; TTS scripts spell numbers out.
+460	AMENDED	AU2	571; 572	Mid-speech pause pocket (8-12 dB under VO p75) printed for info only; gate is 571 stem probe.
+461	SUPERSEDED	-	608	Always-moving floor reversed: characters hold still between actions.
+462	AMENDED	BM3	608; 623	Place catalogue combos as beat anchors; skip retraction when beats <15 f apart; no gesture silhouette repeat within 3.0 s; alternate dominant side; no idle noise drift.
+463	SUPERSEDED	-	470	Acting on ones restated and strengthened by 470.
+464	AMENDED	BM9;BM11	721	Forearm/prop trails shoulder +1-3 f on fast sweeps; stopped props get damped wobble (decay ~7 f); 2 f knee dip on landings; reactions chain +3..+9 f.
+465	AMENDED	BM11	593	Limb ghost smear 2-3 f (max 4) above 25 px/f sweep, optional 3 f impact ring; at most 1 smear per video.
+466	SUPERSEDED	-	473; 608	Leg bow/hip noise replaced by straight planted legs.
+467	SUPERSEDED	-	529; 573; 575; 632	Lead-lag/blink/lean spec replaced by face and pose rules.
+468	AMENDED	BM19	497; 573; 608	Prop trades use baton relay: A retracts, >=2 f clearance, B reaches; limbcheck_v2 runs pre-pack (motion-floor and blink checks dropped).
+469	LIVE	PD7	709	After every render/review that teaches something, update rules (backup), gap report, guide addendum, change report and memory in the same work.
+470	AMENDED	BM2	608; 506	[C] All limb/head/torso animation keyed on ones at 30 fps, Bezier, no 2s holds except flagged POP_GAG_2S (<=2 per 60 s, <=12 f); still holds between actions allowed (608).
+471	OBSOLETE	-		Owner Q&A record, folded into 450/451/458/470.
+472	RETIRED	-	604(a)	Owner-taste-over-Rick reversed: Rick wins.
+473	AMENDED	BM9	691; 691a	[C] Standing legs straight: sagitta <=2% leg length, feet splay <=0.10 HW; legs bend only along travel when moving; landing dip 1-3 px; legcheck blocking.
+474	RETIRED	-	572a	Drone-join rule retired by owner Dec 6.
+475	RETIRED	-	572a	Short-scene rule retired by owner Dec 6.
+476	SUPERSEDED	-	604; 509; 545; 713	Owner-taste counts replaced by Rick prop/crowd rules.
+477	AMENDED	SP7	654	City sets at human scale: adult ~0.70-0.75x doorway, storey 3.0-3.5 m, street 6-12 m; no empty ground span >6 character heights; scalecheck +-15%.
+478	AMENDED	SP1	604(b); 650; 653	Full-quality Rick-style sets: stylised semi-real 3D, no photo textures/skies, no grain; effects only where Rick uses them; longer PC render time accepted.
+478(d-e)	AMENDED	SP1	604(b)	Render cost is never a reason to cut a Rick-look feature; "high quality" means Rick's calm stylised look, not extra effects.
+474(a')	RETIRED	-	572a	Drone/device join on every scene change; retired.
+474(b')	RETIRED	-	572a	Plain cut = FAIL join check; retired.
+479	LIVE	CF10		[C] No white/pale/cream outline, rim or halo on characters; 3 px band outside ink never >8 % luma lighter than adjacent background; black ink stays.
+480	AMENDED	SP10	517, 604(c)	Downloaded 3D assets allowed only if CC0/public domain, restyled to Rick's calm materials (no photo textures, no prop ink); log URL+licence in ASSETS_LICENSES.md.
+P1	AMENDED	CF4	604(b), 723	Characters stay flat 2D cards (no PBR, 3D rims or white outline); world quality follows Rick's look; scene light may shade cards per 723.
+481	LIVE	CF4		Characters are flat 2D cards at true world coordinates inside the 3D scene (occluded, reflected, lit by 3D light), never a 2D overlay.
+482	SUPERSEDED	-	493, 584	Billboard yaw/pitch limits; replaced by 493/584.
+483	SUPERSEDED	-	510, 592	Prop split and prop ink tiers; see 510/592.
+484	LIVE	SP12		3D props occlude and pass behind cards via Z-buffer; glass/chrome/polished floors reflect cards; seated characters sit inside 3D seats behind windshield, arms before wheel.
+485	SUPERSEDED	-	572, 650	Painted far plates per setting; now 3D + stylised sky.
+486	SUPERSEDED	-	491, 494, 723	Blob vs proxy shadow tiers; replaced.
+487	AMENDED	CJ23	651, 479	Camera is a real 3D rig (dolly/crane/orbit, Dutch roll <=12 deg); DOF optical but mostly off (651); macro inserts 50-85 mm f/1.4-2; no sticker rim.
+488	LIVE	QA19		[C] Run apicheck.py (key MVP_CLAUDE_KEY) on 2K style frames and 2K master before Gate 2; fix/explain blocking FAILs; REPORT.md in build folder; budget $100/month.
+489	AMENDED	CF4	715/716, 723	Cards billboard to camera, >=0.4 m wall clearance; scene light may fall on cards; turns per 715/716 2D card turn; proportions in head-width units.
+490	AMENDED	SP1	572, 592, 650	Sets are true 3D with 3D backdrop + stylised sky (no painted plates); no set ink; flat consumables may be 2D cards, hero food stays 3D.
+491	AMENDED	LC5	494, 717, 723	Each scene picks ONE shadow mode per character (soft blob or card-silhouette cast shadow), never both; hard/motivated lights cast card-shaped shadows matching light direction.
+492	SUPERSEDED	-	603, 592, 493	Ink widths and steep-pitch dissolve; replaced.
+493	AMENDED	CJ22	584	For camera pitch >60 deg use foreshortening body + billboard head, 1-frame top-down sprite snap, or 6-10 f dissolve; card tilts to lens >20 deg (584); never edge-on.
+494	LIVE	LC5	717, 723	Cast shadow is the card's own flat silhouette sheared along each light's direction; one shadow per visible light; no 3D capsule proxy needed.
+495	LIVE	LC2	723	Cards are lit by real scene point/area lights (lit materials, roughness ~0.85+); luminance/tint change smoothly with lamp distance, no sprite swap; keep skin guard 355.
+496	AMENDED	AU7;AU9	703, 704, 586	Every sounding on-screen action gets a non-synth SFX (ElevenLabs SFX v3, CC0 backup) plus ambience; explosions layered 3-4 (cause, body, sub, tail); log licence.
+497	AMENDED	BM8;BM19	504, 551, 583	[C] Arms never stretch (reach max 1.10x relaxed); two-hand held objects keyed to mitten tips every frame, mittens over edges, object moves with pull; no hovering hands.
+498	LIVE	CF9	603	Character outlines never pixelated or doubled; grow ink ring from a hard matte eroded 2 px so no light fringe shows.
+499	AMENDED	SP10	509, 708	[C] Every set has its own semi-real 3D props at Rick's density; no prop intersects another prop or character; blcollide.py every-frame check reads 0.
+500	AMENDED	ST16	613, 630	[C] Every join and key visual change lands on the VO word naming it, using real VO word timings (cuts -3..+4 f; verb timing per 613).
+501	LIVE	CJ14	564	When a join uses a device, both sides show the identical object at matching apparent size; join check compares both sides of every cut before review.
+502	AMENDED	CF18	577, 602, 636	Each featured character has a library of 30+ faces; expressions change like Rick per 573-576/636 (sibling flicks and 1 s fail retired).
+503	AMENDED	SP5	611, 657	No scene repeats an earlier one's look: returns to the hub set use a new angle, composition or light; same room+light+framing repeated fails.
+504	AMENDED	BM8	583, 551	Arms keep fixed segment length (arm 0.26-0.36 x body height, never >0.36); reach sold by lean/step/bend; point/reach 0.90-1.10x relaxed length (583).
+505	AMENDED	CF8	607	Hands are fingerless dark mittens 0.09-0.12 HW, fingers only gripping/presenting; mitten over object edge by default (object over hand only for wide flat sheets); held objects rigid.
+506	AMENDED	BM4	608, 623	Dialogue 0-1.5 key arm poses/s with long holds, action 1.5-3.0/s; arms on ones, zero smear frames; faces carry dialogue, arms mostly rest.
+507	SUPERSEDED	-	626	Tug cycle recipe; effort verbs never cycles now.
+508	AMENDED	AU1;AU2;AU9;AU10	571, 586, 704	Final mix -14 LUFS, LRA <=3.2 LU, true peak about -1.7..-3.6 dBFS, constant bed never silent, explosions 3-4 layers with 1.1-1.8 s tail; strong hits 6.5-8 per 10 s.
+509	LIVE	SP10		Aim ~20 distinct 3D prop classes per video (8-36); per shot wide 6-9, medium 4-6, close 1-2; cluster 3-6 small props in focal zones, keep floor lanes open.
+510	LIVE	SP11		Vehicles, furniture, machines, reflective/glass, tools, containers are 3D meshes (~75-80 %); flat paper, loose leaves/VFX and close-up inked fruit are 2D inked cards.
+511	AMENDED	SP3	592, 650	Props carry 0 px ink (no exceptions for wood/vehicles); hero gadgets are detailed stylised PBR with real emissive LEDs, screws; no photo-scan textures.
+512	LIVE	SP12		Glass roughness 0.02-0.04, transmission 0.92-0.95, IOR 1.5; chrome metallic 1.0, roughness 0.03-0.06, UV sphere 48x24+subsurf; vehicles hollow with driver card inside.
+513	DUPLICATE	-	505	Hand-over-object grip default; same as 505.
+514	AMENDED	IP4	517	Free prop sources: Poly Haven, Kenney, Quaternius, KayKit, Tiny Treats, Poly Pizza, Khronos, ambientCG, ShareTextures, Smithsonian 3D; CC0/public domain only; log licence.
+515	AMENDED	SP10	516, 708	Per video: prop list from script, assign 3D/2D per 510, source from inventory first then build before animatic, run blcollide for 0 overlaps.
+516	LIVE	SP10		Build each prop list from the existing inventory (D:\AI\prop-lab, used Poly Haven props, earlier builds) first; obtain only missing props; log licence; add new props to inventory.
+517	LIVE	IP4		[C] Never use CC-BY or attribution-required assets; only CC0/public domain or self-modelled (CC-BY models are look reference only).
+518	SUPERSEDED	-	536, 708	Per-frame propcheck on moving props; now blcollide.
+519	AMENDED	CJ12	564, 655	Join variety: carried-element and throw-at-lens joins allowed but optional; mostly hard cuts on story beats; diversity is the test.
+520	LIVE	ST15	535	Each visual beat lasts as long as the words that describe it; picture never outpaces the VO.
+521	LIVE	ST17	635	A character whose line is quoted is on screen speaking (lipsync) for the whole line; no cut before the line ends.
+522	LIVE	BM10		Characters pulling apart step with planted feet, never slide as one unit; held paper sits naturally in mittens.
+523	DUPLICATE	-	540	No backwards walking; same as 540.
+524	AMENDED	CF8;CF17	545, 607, 608	No repeated stance across cast; equal limb stroke 0.055-0.065 HW across characters at same scale; expressive poses on action beats, still between.
+525	LIVE	ST15		Scene length varies with the narration content; no fixed range (1.5-2 s action, 5-6 s dialogue only loose reference).
+526	OBSOLETE	-	703	Antigravity budget/SFX-improve instruction; superseded process.
+527	AMENDED	CJ14	564, 655	Never the same fancy join device twice back to back, max 2 fancy joins of one type in a row; join mix per 564/655.
+528	AMENDED	CJ14	655	Device-join ideas (pupil zoom, window push-through, match cut, carried prop) drawn from script objects; no whip pans or 2D wipes at place changes.
+529	AMENDED	BM6	608, 623	Talkers show 2-4 distinct arm poses per 5 s, mostly asymmetric; poses rise 3-6 f and hold still between (608/623).
+530	LIVE	BM6		Listeners hold 1-2 poses per 5 s, holds 2.5-5 s, 75-85 % symmetric (sides, belly clasp, desk/lap rest).
+531	AMENDED	BM6	544, 580	Each character has one anchor rest pose (sides, belly clasp, desk rest) returned to 1-3 times per 8-12 s scene; no akimbo default; hands at hip or higher.
+532	RETIRED	-	572, 572a	Scene count >=20 and mean <3.2 s; retired.
+533	AMENDED	ST15	572, 564	[C] A new scene needs new action in the narration (verb, object, place, character); otherwise extend or move the camera; no scene-count/mean target; list the earning word per cut.
+534	LIVE	ST18		Year/era beats hold >=2.5 s with the date legible >=1.5 s, mounted on a 3D object, never floating.
+535	AMENDED	BM12	609, 612	[C] When VO names an action, the named character performs it on screen on that word (props in hand) by its action mode; build a VO-action table.
+536	AMENDED	QA9	708	[C] No prop/set/character clipping at any frame (sails, press platen, desks, paper); blcollide.py every frame on all moving objects, 0 unlisted hits.
+537	LIVE	SP13		[C] Every tabletop prop base sits on the surface (gap <5 mm), nothing floats; check with tools/restcheck.py.
+538	LIVE	SP15		Story objects read in under 1 s (paper rolls look like paper); page turns use a multi-page book turning in sequence.
+539	LIVE	SP10		No repeated clutter; prop counts match the story, repeats need a reason.
+540	LIVE	BM10		[C] Walk cycle facing matches path direction on every frame; walk_far checks the sign.
+541	LIVE	CJ14	564	Any device join passes through a recognisable object from the outgoing scene, never a flat coloured slab; textured to read at 30 % size.
+542	LIVE	SP2		No stretched/glitched/moire wall or floor textures: texel stretch <1.5 px/texel, render each wall at 50 % for moire before shipping.
+543	SUPERSEDED	-	549	1.18:1 egg heads; replaced by traced v4 head.
+544	AMENDED	BM6	551, 608	Bowed-out elbow rest pose banned as default; arms hang loose, Rick-style arcs on action beats; still between actions (608).
+545	LIVE	CF17	554	No two on-screen characters share head shape, hair, colours and build (or Rick id in one scene); mix heights, widths, silhouettes.
+546	AMENDED	AU1;AU9;PP1;PP7	571, 572	[C] Payoff holds >=4 s, poster >=35 % frame height, full border visible, with a reason to look; voice ~20 dB over bed; recorded layered foley SFX.
+547	LIVE	CF1	604(g)	[C] Every on-screen person is a traced Rick character (head, face, hair, facial hair, glasses, outfit, build); cast.json roles carry "rick" and "rick_src"; never copy his footage/lines/music.
+548	LIVE	CF2		Cast from the 19 traced Rick ids first; trace new ones with handtrace.py, sample colours, log rick_src, add to both json files; variation only on Rick's axes.
+549	AMENDED	CF12	633, 636	[C] Heads use v4 traced template (H/W 0.965, no nose); faces from traced/face2 library; both brows always visible; audit/qa zero faults before render.
+550	AMENDED	CF15	636	Facial hair only from the Rick trace; moustache sits above the mouth, follows face angle (+-25 deg), never covers it; shrink or drop when no room.
+551	AMENDED	BM8	607, 583	Arms: ARM3+ARM3_ARC fixed-length hose curve, never stretch or kink; stroke 0.055-0.065 HW; working arms bow outward, no inward elbow; roots per measured root map.
+552	LIVE	QA13		[C] Run L.armcheck over every frame before style frames, animatic, 2K or PC pack: 0 faults; arm-code changes rerun fuzz.py 0/5; Gate 2 prints ARMCHECK line.
+553	SUPERSEDED	-	608	lib.alive on every character; now off.
+554	AMENDED	QA7	605(e)	[C] Cast gate sheet before any build: each role front and 3/4 beside Rick source frame, PASS rows (hair, outfit hex +-10 %, build, brows, limbs, armcheck 0).
+555	AMENDED	CF1	604(g)	Old look menus (326/326a/333b-c/335 presets, egg ratio) unused; any look Rick's characters have is allowed when traced; invented-only designs stay out.
+556	OBSOLETE	-		Scope note for Dec 5 Reykjavik rebuild.
+557	OBSOLETE	-		Dec 5 cast commit gate; later kits supersede.
+558	LIVE	IP3		[C] Characters, outfits, faces, bodies and motion copied from Rick; story, script, shot list and names stay ours; S8 and S10 unchanged.
+559	AMENDED	QA4	706, 724, 698	[C] Every look/cut/camera number aims at Rick's newest-five median; gate FAILs on Rick min..max (+10 % margin), p10-p90 misses are warnings checked by eye.
+560	AMENDED	SP1	650, 589	Sets stylised-real 3D, no photo-scan or procedural grit; calm big shapes near lens; style-frame non-edge texture 3.6-5.7 and edge density 0.047-0.093.
+561	LIVE	LC10		Grade: Standard view + Medium High Contrast, saturation 1.05-1.12, p98 >=0.98; per video luma 0.51-0.69, colourfulness 54-84, p2 0.12-0.24.
+562	AMENDED	CF11	603(d), 723	Faces read near-white (target RGB 253,244,243 +-8 on lit side), never grey/beige; features ink-dark, indoor card emission <=0.35; scene-light shade allowed per 723.
+563	LIVE	LC11		[C] At most 5 % of frames below 0.02 edge density and 2 % below 0.25 luma; night = deep saturated blue with warm windows.
+564	AMENDED	CJ12	630, 655	Joins 2.0-3.6 per 10 s, mostly hard cuts on sentence/key-noun onsets; never split a <2 s sentence; dissolves for time/place; rickcheck hard cuts 0.46-2.7 per 10 s.
+565	LIVE	CJ1	724	Camera moving 16-41 % of frames, fast 1-12 % (aim ~8 %); slow drift nearly every shot; pans/tilts lead, roll <=0.07; 1-3 fast moves per video each with a whoosh.
+566	AMENDED	ST12	656	[C] Write a beat table (every VO phrase -> on-screen picture) before building; abstract lines shown by in-world sign/prop, insert, reaction or POV, never diagrams/maps.
+567	LIVE	CT1		[C] Captions Poppins Bold white, black stroke 0.0072 W, no halo/box/shadow, x-height 0.0205 H, centre y 0.703 H, one word per card (two if <=7 chars); captions_rick.py.
+568	LIVE	CJ16		Biggest head per frame p50 ~0.22 W, p75 ~0.29 W; head centres ~0.44 H; lens 0.7-1.1 m, level or slightly up; ~25 % face close-ups/MCU.
+569	AMENDED	CJ17	656, 594	Shot mix: ~25 % face close-ups, ~20 % no-character inserts, in-world text on 10-20 % of frames, rest mediums/wides; no diagram/map overlays.
+570	AMENDED	CJ23	651, 578	Focus on the speaker in character shots; background sharpness target retired, DOF mostly off.
+571	AMENDED	AU1;AU2;AU10	622, 702	[C] Voice 17.4-21.4 dB over bed (aim ~20); bed 50-67 % energy <250 Hz, 1-2 % >4 kHz; 6.5-8 hits/10 s; swing 8-14.5 dB; -14 LUFS, LRA <=3.2.
+572	LIVE	PD2		Read older rules through 572's retire/amend list (OLD_RULES_AUDIT.md); retired rules no longer applied.
+572a	AMENDED	PD1	604(a)	474, 475, 435 retired; joins/camera follow 564/565, scene length follows narration; 472 precedence later retired by 604(a).
+573	AMENDED	CF20	636, 633	Blinks irregular and clustered (~0.95 lid closures/s per 636), doubles ~1 in 4, closed 1-3 f, half-lid frames on close-ups; use faces_rick.blink_plan/facemotion.
+574	AMENDED	CF19	636	Expression swaps: ~70 % hidden under a blink, ~20 % drawn morph over 5-10 f, ~10 % pop on a stressed word.
+575	AMENDED	CF21	635, 636	Talk mouths only on spoken lines, keyed on ones/twos with 4-6 drawings, no A-B-A-B; peaks every 4-6 f; eyes/brows still while talking.
+576	LIVE	CF5		Small head re-angles slide features across the head over 8-12 f on ones while expression holds; big re-angles stepped (353a).
+577	AMENDED	CF19	602(d), 636	A face may hold 1-2.5 s (1-2 holds per video to ~4.5 s) with blinks, drift or live mouth; no drawing over 2 s without blink/drift; no sibling flicks.
+578	LIVE	CF22		[C] Featured faces never blurred by DOF or motion blur; character rigs carry no object motion blur; face crops stay crisp.
+579	LIVE	CJ16		Main character median height 0.33-0.56 frame height; ~1 shot in 5 may go <0.15 H but next lands >=0.35 H; never hold a person beat <0.15 H.
+580	LIVE	BM6		Talking/idle hands stay at hip or higher; hanging hand ends at hip; probe4 HAND_LOW = 0.
+581	LIVE	BM5	623	Gesture arrives on its meaning word within +-3 f of word start; hip/chest rest between meaning beats.
+582	LIVE	SP6		~3 shots in 4 show open space (sky >=5 % or horizon); interiors ~1/4 and show depth; no flat wall behind a character except brief close-ups; skyshare.py.
+583	LIVE	BM8		Point/wave/reach arms extend 0.90-1.05x relaxed length, never past 1.10x; probe4 worst_len checks.
+584	LIVE	CJ22		When camera looks up/down >~20 deg at a character, the card tilts toward the lens (full-axis track) so heads stay round; kit pitch_billboard.py.
+585	LIVE	CJ4		Scenes >5.5 s carry a continuous camera move and 2-4 action beats on key words; cuts may land mid-clause on the reveal word.
+586	LIVE	AU10		~4-5.5 nameable SFX per 10 s, each on a picture event, ~85 % on the key word; whoosh on a join only when something moves through it; sfxthin.py.
+587	LIVE	AU12		Continuous location ambience under music in every scene, switching ~20 ms at location cuts, ~10 dB under music bed RMS, never masking VO.
+588	AMENDED	AU5	622	Music swaps cue instantly on major tone/time cuts; silence only on a physical shock beat (max 1 stop <=2.7 s).
+589	AMENDED	SP1	650	Camera never sees a photo sky; no photo-scanned PBR surfaces near lens; no whole-frame grain.
+590	AMENDED	AU5	622	Music bed never one 3-chord loop for the whole video; harm.py probe stays as a check.
+591	AMENDED	AU5	622	At least one cue swap per video (new key/tempo/instruments) on a tone/time cut; keyseg.py tempo-steady share <=0.65.
+592	AMENDED	SP3	603, 672	[C] Sets, props, vehicles, buildings carry no ink outline; characters keep ink (colour per 603); hats inked via Freestyle (672); visible non-character hulls = 0.
+593	LIVE	SP22		Dust, smoke, sparks, debris, blasts are small 3D FX on ones (fx3d.py); 2D FX only for face emotion marks; 1-3 FX per 10 s; limb smears max 1 per video.
+594	LIVE	CJ18		Name one hero prop in ~35-50 % of shots; 2-4 inserts per video: prop 45-70 % frame height, camera 25-45 deg down, push 3-6 %, held >=1 s.
+595	LIVE	LC6	711, 719	About half of shots show a lit practical that really lights the scene (warm pool, slight bloom); PRACTICALS_AUDIT >=45 % of sampled frames.
+596	LIVE	SP3		Impacts leave 2D crack decals spreading in ~3 f; ~1 shot in 5 has hand-made marks (paper signs, sticky notes, tallies); decals noink.
+597	AMENDED	VO4	690	[C] Final VO max 4 silences >=250 ms (gaps.py); tighten pauses on the raw take (rickvo.sh caps silences 0.14 s) before stretching; tempo ~1.0-1.08.
+598	AMENDED	VO2	690	VO voiced-frame level std 2.5-3.8 dB; compress via rickvo.sh chain (comp 4:1, -14 LUFS); pitch range unchanged.
+599	LIVE	LC14		Bottom-third median chroma within 6 of the top third; ground warm/coloured, never grey slab (saturation >=0.32, chroma >=15); colstats.py at Gate 2.
+600	LIVE	LC14		Frame top 8-15 L darker than band at 27-30 % height; build in set/lights first, else grade falloff ~20 %; top clutter <=12.
+601	LIVE	LC14		Shadows (L<35) neutral-cool: Lab a 3-14, b -7..+2, never orange; highlights warm b +8..+11; cool fill, warm key; colstats sh_a/sh_b.
+602	LIVE	CF18		Main character shows 6-12 faces per video; mix ~40 % happy, 20 % neutral, 18 % sad, 9 % angry, 9 % shock; ~1 change in 5 is a 3-8 f flash.
+603	AMENDED	CF9;CF11	723, 691	[C] One character outline 0.05-0.065 HW, ink ~(36,25,30) warm brown; hair in Rick colour with highlight; head fill L 95-98; dark clothes keep colour; scene-light shading per 723.
+604	LIVE	PD1	723, 724	[C] Rick's measured look, sound and motion beat earlier owner taste; ours stay: story/script, poster payoff, no copied footage/music/voice; fault fixes and owner's newest explicit overrides stand.
+605	AMENDED	CF6	673, 715/716	~Half of screen time 3/4 body with head front; outfits traced per view from Rick frames; body turns per 2D card turn (715/716); gate sheet front+3/4 beside Rick.
+606	AMENDED	CF13	617	[C] Back-of-head card only on back/3/4-back torsos; front bodies always show a face; back cards drawn from behind; backhead.py BACKHEAD_GATE PASS.
+607	LIVE	CF8		Arms/legs one dark stroke 0.055-0.065 HW; mittens 0.09-0.12 HW, fingers only gripping; limb sheet at 200 px head: limbs 11-13 px, mittens 18-24 px.
+608	LIVE	BM1		[C] Between actions characters hold still (only face, blinks, talk move); lib.alive off; charmotion.py still >=15 %, slow <=46 %, big >=8 %.
+609	AMENDED	BM12	612	[C] Every narrated physical verb is acted by its on-screen subject per its mode, key pose -0.3..+0.7 s of the word; VERB column; >=90 % acted.
+610	LIVE	BM14		Pose library: crouch, lunge, sneak, wide, squat, kneel, sit, lie legs plus torso lean to 75 deg, arms hang plumb; show each new pose beside a Rick frame first.
+611	LIVE	SP5		[C] Use ~5-8 places; one hub set carries 40-60 % of runtime from several angles, returned to >=2 times; hub share >=40 %, places <=8.
+612	LIVE	BM12		Every narrated verb gets one of Rick's modes M1 snap+hold, M2 phrased hit/reach, M3 travel, M4 camera/FX staged (MODE column); abstract verbs never acted.
+613	LIVE	BM13		From verb onset: shot change -0.3..+0.1 s, snaps -0.1..0, contact 0..+0.4 s, impacts 0..+0.1, faces ~+0.1; end pose on end-state word; probe within +-3 f.
+614	LIVE	BM14		Use Rick's body recipes: lower through knees, push 35-45 deg straight arms, rigid ~0.3 s falls, startle hop 0.1-0.2 s, straight-arm point; label new moves INFERRED.
+615	LIVE	CJ5	634	Push-in starts 0.3-0.6 s before the verb; big moves go to the aftermath; crash zoom ~4 f on punchlines; camera follows attention lines and travellers.
+650	LIVE	SP1		[C] Sets stylised-real diorama (stylised PBR, real relief, 0 px ink); never photo-scanned; ground near lens most real; skies stylised clouds, never photo sky.
+651	LIVE	CJ23		DOF off or f/11+ on ~90 % of shots; soft background only on macro inserts/close-ups/through windows; macro f/1.4-2 max 2 per video.
+652	LIVE	SP9		Outdoor videos show 3D blade grass ~1 shot in 4 (~18 % of frame); tapered blades with sway; sculpted bark, clumped leaf-card canopies.
+653	LIVE	LC6;LC7		Side key ~60 % of shots; haze mostly none/light; bloom light; volumetrics ~1 in 4; exposure locked; no CA, vignette or camera motion blur; lenses wide ~60 %.
+654	LIVE	SP7		Standing adult ~0.95x sedan height, ~1.05x fence post, ~0.70-0.75x doorway; sets/props real-world size, characters slightly short.
+655	LIVE	CJ12	630	Pick one join style per video (dissolve-led or cut-led); time jumps get a 9 f dissolve on the time word; one FX wipe at climax; no whip pans or 2D wipes.
+656	LIVE	CT5;CT6		[C] No floating 2D graphics (titles, arrows, maps, diagrams) except device HUD in POV; words live on lit 3D objects on 10-20 % of frames; one hero sign changes state.
+657	LIVE	SP5		[C] Hub sets are full 360 worlds with no void or set edge; pass a five-station still check (aerial, low close, insert, reverse, approach) before build.
+616	AMENDED	CF5	715/716	Head turn to back: blink+dip 2 f then snap; per 715/716 face cards swap in 1 frame to the turned view; hat does not turn.
+617	LIVE	CF13		Haired characters seen from behind show hair colour (crop ~45 %, rounded nape, gloss arc, no edge ink); bald/hatted = plain disc.
+618	LIVE	BM15		Sit: face cue 1 f before, drop 2-3 f, lean back 15-40 deg, settle 1-2 f, hold; stand 3-4 f startled, ~6 f calm; head keeps ~1/2 body lean.
+619	LIVE	BM17		Tool hit: raise 4-5 f, wind-up hold >=6 f with wobble, ONE swing frame, contact on the verb with FX same frame, hold >=5 f, then deadpan.
+620	AMENDED	BM10;BM11	672	Side/3/4 walker far arm behind torso; hats on head pivot 1.1-1.4 D wide with drag follow-through (omega 1.2, zeta 0.8), ~+8 deg world tilt.
+621	LIVE	CF3		Every uniform, hat and accessory traced from a Rick FRONT frame of the same role; unreferenced roles built from G70 parts and labelled inferred.
+622	AMENDED	AU5	702	4-5 music cues per video, each a 4-bar loop of 3-4 chords with own key/tempo/instruments; instant swaps; max 1 crossfade, 1 stop; 1-3 stingers; tempo per 702.
+623	LIVE	BM5		Gestures rise on ones in 3 f (energetic) or 5-6 f (calm) within +-3 f of the word; hold end pose; return 2-3 f next phrase; no auto-return.
+624	LIVE	BM16		Startle: face swaps 1-2 f before body; one in-between, lands on word +-1 f, then freezes; sweat drop; hat flies off spinning on big startles; groups stagger 3-4 f.
+625	LIVE	BM16		Cheer/laugh: face leads 3-6 f, 2 f dip, arms rise with one in-between, end pose ~2 f before payoff word, held with small bounce every 3-4 f.
+626	LIVE	BM17		Push/pull/drag/rip/climb never cycled: cut or ~6 f dissolve onto strained end pose (push 30-45 deg, pull 15-30 deg) and hold; strain via camera, FX, face.
+627	LIVE	BM13		Point/throw/offer land 2-4 f before their word; take/press land on the object noun +0..+9 f; face leads 1-2 f; tool verbs 2 strokes then hold.
+628	LIVE	AU4		[C] Under narration the bed has no readable steady beat: thin eighth-note percussion; bass 40-120 Hz share -13..-18 dB; period.py <=0.05, low.py kick <=0.10.
+629	LIVE	BM20		Prop contact shown via tight insert (25-45 f) then 6-16 f move out to the actor, or already done at cut; hand-in-shot only for throws, grabs, pronoun presses.
+630	LIVE	CJ13		Hard cuts -3..+4 f of the next sentence's first word; dissolves 4-8 f fully in on first content noun; turn words: cut 3-6 f before; time words 9 f dissolve.
+631	LIVE	CF24		Head FX: pale-blue sweat drop with ink and highlight; ~8 ink startle strands; rage salmon ramp over 6 f with steam; blush ovals; sleep Zs every 7 f.
+632	LIVE	BM7		No keyed torso lean on talk/shout; sell with camera and face; quick laugh/eager accents only (4-5 f in to 20-25 deg, hold 2-3 f, 4-5 f back).
+670	AMENDED	LC2	723	Torso shading changes L only (dark clothes keep colour), lit edge +8..+12 % L, soft core shadow on the shade side, no tinted rim; lit side follows the scene light (723).
+671	AMENDED	CF3	691	Period settings use Rick's garment classes (tunic_flare, skirt_flare, robe_ankle, robe_floor, dress_long, cape) only where Rick uses them; everyday torso = bean (691).
+672	LIVE	CF16		Every hat is a 3D mesh from the C16 hat library, Freestyle-inked (~0.026 D, colour 38,22,30), seated per G130; new types built beside a Rick crop.
+672n	LIVE	CF16		Folded hat parts built with volume; hat ink via hatink_layer.setup() on hats-only layer; each hat part own action copy; head-covering items head-locked.
+673	AMENDED	CF6	715/716	3/4 outfit details: centre line u .28/.72, details moved not squashed, far pockets vanish, belts straight, dark back-side band ~27 %; drawn via 715/716 2D turn.
+674	AMENDED	CF6;CF7	691, 691a	Measure body proportions on the RENDERED rig: torso chin-to-bottom .90-.96 HW, legs 1.1-1.2 HW; 3/4 active arm roots on facing side, far arm hidden unless raised.
+633	AMENDED	CF12;CF19	636	Face drawings: eye line 0.47-0.48 W above chin, strokes ~0.041 W, side looks slide feature group 0.09/0.125 W; deadpan_tick resting face; holds kept alive by drift 0.1-0.65 px/f.
+634	LIVE	CJ9		[C] Action camera copies Rick per action class (playbook: push-in ~22 f on prop shows, insert-then-crane for contact, track vehicles); unmeasured classes get NO invented move.
+635	LIVE	CF21		[C] Mouths move only on spoken lines and reported-speech verbs (open ~+2 f after first word); never flap on narration, asides or "and says" tags; listeners shut.
+636	LIVE	CF12;CF19;CF20		[C] Face cards built by face2 (both brows visible, moustache above mouth); face2/qa.py 0 faults at F/L2/R2; ~0.95 lid closures/s, swaps 70/20/10, no hold >2 s.
+691	AMENDED	CF7	691a	[C] Everyday torsos are Rick's bean, round bottom; width/HW short .64, regular .72, round .89, kid .60; legs ~.05 HW tubes 1.1-1.2 HW; idle mittens at bottom corners.
+691a	LIVE	CF7		[C] Bean v3: height/width ~1.43, sides rising from .80 W, widest at .68 height, round bottom (BEAN16V=3); standing foot oval .19-.20 HW (FOOT16=1).
+690	LIVE	VO1;VO2		[C] Narrator = ElevenLabs "MVP Narrator (Rick-style)" Aq10mIsYczmkxnkgtcvX on eleven_v4; every take through rickvo.sh (silences 0.14 s, EQ, comp 4:1, -14 LUFS, asetrate 0.94); Drew retired.
+692	LIVE	ST1;ST2		[C] Before scripting, STORY_GATE/<story>.md records cloud web search + PC platform searches (15 rows); any similar <=90 s short or Rick telling rejects; PASS dated before SCRIPT_GATE.
+693	LIVE	ST3		[C] Log every finished story in USED_STORIES.md and every rejected one in REJECTED.md; the story gate checks both first.
+694	LIVE	ST4;ST5;ST6;ST7;ST9;ST10;ST11;ST12		[C] SCRIPT_GATE humour rows H1-H12: 4-6 jokes per 225 words, none >15 s apart; doubter line <=12 words; punch is last word; no 4+ word Rick overlap; facts two sources.
+695	OBSOLETE	-		Origin/history note for 694.
+696	AMENDED	QA5	707	[C] Hook 0-8.1 s passes hookgate.py: first-3 s quieto mean >=8.3, camera-still <=54 %, longest still run <=15 f; protagonist acts from frame 0, >=3 eased camera beats.
+697	LIVE	QA6		[C] Fix failing numbers at their cause, never by effects that only move the metric; confirm every numeric PASS with a 0.5 s strip beside Rick's strip.
+698	LIVE	QA3		[C] Before any new automatic check gates a build, run it on >=7 Rick videos (35 when PC on); thresholds are Rick percentiles; a check Rick fails is guidance only.
+699	LIVE	QA20		[C] Verifier/judge prompts carry only the render or stills, matching Rick frames and rule text; never builder notes, expected verdicts or earlier scores.
+700	LIVE	BM1;BM3		Every turn or gesture needs an in-scene reason or is cut; when motion looks wrong, check the authored pose before tuning curves.
+701	LIVE	PD5		[C] Approved shots/sets/cast saved LOCKED with sha in STATE.md; fixes list touchable objects; diff others unchanged before re-render; re-render only changed frames.
+702	LIVE	AU3		[C] Music from ElevenLabs eleven_music_v2_5 (full Elevenlabs_MCP): Rick recipe, 110-125 BPM minor; 2 takes per cue, keep takes >=2/3 windows minor (keyest.py); else CC0 FreePD.
+703	LIVE	AU7		[C] SFX from ElevenLabs Sound Effects v3: per object 4 takes, 1.2 s, influence 0.7; prep mono/LP/trim/cap 1 s; pick take nearest Rick class median; CC0 backup.
+704	LIVE	AU8		[C] SFX mixer: peak each SFX 6 dB under VO p99.9 peak, pan, 6 ms Haas copy at x0.3, then auto-trim to >=8.5 dB under VO (192 check).
+705	LIVE	AU8		[C] Rule 192 SFX low-pass is 4th order at ~6 kHz; rest of 192 stands (no pure tones >2 kHz, no screech, 400 ms 8 LU check).
+706	LIVE	QA4		[C] rickcam.py on final/full previews: shakes, zooms, moves, still %, dead rest, low-change windows, L50, chroma p90, shadow/highlight area inside Rick min..max +10 % (rickcal.json).
+707	LIVE	QA5		[C] hookgate.py also requires longest fully still camera run in 0-8.1 s <=15 f.
+708	LIVE	QA9		[C] blcollide.py every frame on evaluated blend after post-pass: movers vs sets and bodies, body vs body; intended contacts in --ignore with reason; 0 unlisted hits.
+709	LIVE	PD6		[C] Each video keeps NOTES.md listing every dated owner note, each checked against stills/render before showing; measurable notes become Rick-calibrated coded checks.
+710	LIVE	QA6		After two tweak rounds without PASS, put our frame beside Rick's at same size and measure the difference before the next change.
+711	LIVE	LC6		[C] Every practical lamp is a real light throwing a warm pool and cast shadow; shared finishing pass adds motes only in beams and haze by distance.
+712	LIVE	QA23		At stills, each shot reads with sound off: within 1 s say what happens and what's at stake; one focus per stretch.
+713	LIVE	CF17		[C] Extras of one role share outfit and body; near extras get different Rick face cards/accessories, neighbours never share a face; far crowds may be identical.
+714	SUPERSEDED	-	723	Faces evenly lit; reversed by owner in 723.
+715	SUPERSEDED	-	715/716	3D body yaw wording; replaced by 2D turn.
+716	SUPERSEDED	-	715/716	Head card camera-facing only; replaced.
+716rev	SUPERSEDED	-	715/716	Whole-character turn thresholds; replaced by 2D clarification.
+715/716	LIVE	CF5		[C] Characters are one flat camera-facing card; turns drawn: outfit slides with cylinder foreshortening, width 0.62+0.38|cos yaw|, 1-frame face swap (<22, 22-55, 55-110, >110 deg); never 3D mesh yaw.
+717	LIVE	LC5		Head and body cards cast alpha-outline shadows, never rectangles; every foot gets a contact shadow; check on step-8 still.
+718	LIVE	RP10		[C] Every pose, prop, camera value and particle is a pure seeded function of frame number so re-renders and collision checks match exactly.
+719	LIVE	LC6		Practical lamp = visible emitter + real light with pool and shadow + soft halo/glare + dust motes in its light; step-8 still shows them.
+720	AMENDED	LC1;LC2	723	Bodies may take real light as rounded form (bent normals on cards); face cards also shaded per 723.
+721	LIVE	BM11		Fast actions: anticipation 4-6 f, action 1-2 f, overshoot 0.2-0.3, settle 6-10 f; stopped props damped wobble ~7 f; reactions chain +3..+9 f (INFERRED).
+722	LIVE	RP14		Remotion cloud path only: preload textures (delayRender), Chromium "swangle", ffmpeg blackdetect and replace black frames.
+723	LIVE	LC1		[C] Motivated lights shade face and body cards: 2-3 tone bands, soft terminator 8-15 % HW, shade/lit 0.55-0.80, cast shadow matching light within 30 deg; no falloff/specular.
+724	LIVE	CJ2		[C] Travel-verb lines get a camera follow (camfollow); plan near Rick's median on 4 camera numbers; camgate.py FAIL outside Rick min..max +10 %, WARN outside p10-p90.

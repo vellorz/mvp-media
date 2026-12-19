@@ -509,3 +509,4 @@ see bottom of Work items
 - Dec 17 05:30Z gap thread: T224 loudness PASS, T223 blocked->T226; BUILD_ORDER_v5 + gap BC.13.
 - Dec 19 ~02:00Z workflow-video thread: 3 YouTube workflow videos + WinkLore skill scored (43 claims; FINDINGS.md on mvp-bridge claude/project-thread-mqwli3 research/yt-workflow-2026-12-18/); checks tested on 35 Rick; hook motion gap found (ours 3.3 vs Rick p10 8.3). BUILD_ORDER_v7 (step 9b, section K), rules 696-701 addendum, gap BD.2, guide v2.102. Codex T227 (gpt-6.3-astra) + AG T228 (gemini-helium-high) cross-checks. Backups: gap _before-BD2 sha 1e8b532b, guide pre-v2.102 783f8276, RESUME before-v7 ca592650.
 - Dec 19 01:05Z SFX/music thread: EL music adopted with key gate, SFX mixer fix, rules 702-705 proposed (RULES_ADDENDUM_702-705_2026-12-19.md), gap BE.1, guide v2.103, BUILD_ORDER_v7 section L.
+- Dec 19 01:03Z SFX/music thread: owner adopted ElevenLabs SFX (rule 703 now binding) + mixer 704.

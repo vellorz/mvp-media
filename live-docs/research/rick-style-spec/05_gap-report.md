@@ -2222,3 +2222,4 @@ Story uniqueness gate and humour rows added (BUILD_ORDER_v6 step 0b, rules 692-6
 - Round 2 (full v2f, 30 events, same VO and bed): EL Rick-tuned SFX 6.47 vs shipped CC0 9.40 (23/29 closer, p<0.001). Mixer alone (6 dB under VO peak + Haas 6 ms x0.3 + 192 auto-cap) 7.81 -> 6.47 (p=0.001). EL vs Kenney CC0 on the same impacts: no difference (p=0.37). Foley (paper/page/tear) is where CC0 was weakest and EL is clearly better.
 - LP 2.6 kHz (rule 192) is further from Rick than 6 kHz (7.14 vs 6.47). Proposed rules 702-705 (RULES_ADDENDUM_702-705_2026-12-19.md). Owner adopted EL music Dec 19 with a key gate; "minor" obeyed 1 of 3 takes.
 - Evidence: mvp-bridge claude/project-thread-3laqh6 work/sfxtest-2026-12-19/RESULT.md and round2/RESULT2.md.
+- BE.1 update (01:03Z): owner adopted ElevenLabs SFX + new mixer (rule 703 now [C]) from the next video.

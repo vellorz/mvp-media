@@ -2423,3 +2423,6 @@ Method: BUILD_ORDER_v5.md section J (gates 1-10 plus log lines). Evidence: gap B
 (2) Ink width scales with the character: Rick ~ .6*sqrt(head px), kids thinner than adults. Ours: compositor ink x.45 adults, x.37 kids (v4ink.py).
 (3) The face card must sit in front of the torso card in camera depth (facefront.py, >= .02 m), or the torso veils the face.
 (4) Re-run the headseat CHECK as the last gate before every render: later passes can re-float heads (S11 v3).
+
+## ADDENDUM v2.101 (Dec 19 2026): humour and story-uniqueness layer
+Section g: Template A stays; add the layer in SCRIPT_HUMOUR_RULES.md (rows H1-H12) and the gate in STORY_UNIQUENESS_GATE.md (BUILD_ORDER_v6 step 0b; rules 692-695 in RULES_ADDENDUM_692-695_2026-12-19.md). Additions only, nothing replaced.

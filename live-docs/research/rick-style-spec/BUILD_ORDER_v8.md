@@ -351,3 +351,4 @@ Three YouTube workflow videos on cloning RicksClips with Claude (WinkLore wE_JCZ
 | ~3 SFX per second; music ~20 LU under voice | NOT ADOPTED (contradicts Rick) | audio section L and rules 702-705 |
 | Cylinder-wrapped clothes | NOT APPLICABLE | our bean bodies are 3D in Blender |
 | STYLE_NUMBERS colour/still targets (L50 >= 52, still 9-17 %) | NOT ADOPTED (contradicts Rick) | Rick L50 median 48.4, still median 31-33 % |
+- Update Dec 19 ~02:40Z (owner chose "test both on stills first"): crowd extras = one copied outfit with different faces MATCHES Rick (#22, #34) -> ADOPTED, rule 713, checked on the step-4 cast sheet; moving face shade does NOT match Rick (#04 46 s face even beside a lantern) -> REJECTED, rule 714. Evidence: mvp-bridge research/yt-workflow-2026-12-18/still_tests/.

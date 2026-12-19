@@ -2229,3 +2229,7 @@ Story uniqueness gate and humour rows added (BUILD_ORDER_v6 step 0b, rules 692-6
 - MEASURED: rickcam.py (WinkLore smooth_camera + quieto metrics + labstats, as a Rick envelope of 35 videos, 10 % margin) passes Rick 12/12 (7 cloud, 5 PC) and our Reykjavik final with no warnings: the stiffness gap is the opening only. hookgate.py now also limits the opening's dead camera rest to 15 f (Rick max): Reykjavik 19 f.
 - MEASURED: blcollide.py (Blender port of WinkLore collisions.ts) on rvk7r_interior_v4c.blend S10 f582-689 step 2: 7 colliding pairs; lever through press side and screw through platen are intended mounts; journal through the printer torso/leg f608, printer hands into the press bed f582-588/618/654-668, journal into the bed f640 are likely real faults [INFERRED from overlap sizes, blcollide_inspect.py; not yet looked at in renders].
 - Changes: BUILD_ORDER_v8 (steps 5/8/9/9b/13/15, section M), rules 706-712, guide v2.104. Proposed for the owner [INFERRED]: crowd extras copied; face-shade still test.
+
+## BE.3 (Dec 19 2026 ~02:40Z, workflow-video thread) Still tests of the two INFERRED video-3 ideas
+- Crowds: Rick copies one outfit/body for every extra of a role and varies the faces (#22 soldier row at 48 s, far army identical at 52 s; #34 soldiers). ADOPTED as rule 713.
+- Face shade: Rick's faces stay evenly white beside a lit lantern (#04 46 s, L50 99.6 on all four sides); night only tints the whole face. WinkLore's moving shadow side REJECTED, rule 714.

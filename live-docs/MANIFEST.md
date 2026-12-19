@@ -1,0 +1,76 @@
+# live-docs manifest (2026-12-19)
+Source: project files research/rick-style-spec, handoff, modern-vista-social/handoff (as handoff-mvs/).
+Left out: all mp4/mov/wav/mp3/ogg/flac/m4a/blend/npy/ttf/pyc/tar and json3/srt/ass captions, frames/, videos/, transcripts/, transitions-auto/, images in rick-spec (Rick frames), images named like rick/vs/cmp/ref/frame, images >2 MB, text >15 MB (repo is PUBLIC).
+
+Excluded by reason (count, MB):
+- image >2MB: 33 files, 248 MB
+- image in rick-spec (Rick frames): 5143 files, 745 MB
+- image may contain Rick frames: 1654 files, 601 MB
+- large text: 1 files, 15 MB
+- media/binary (ass): 7 files, 0 MB
+- media/binary (bak_2026-12-03_pre-lyon-legfix): 1 files, 0 MB
+- media/binary (bat): 2 files, 0 MB
+- media/binary (blend): 17 files, 643 MB
+- media/binary (diff): 4 files, 0 MB
+- media/binary (flac): 19 files, 198 MB
+- media/binary (json3): 25 files, 0 MB
+- media/binary (m4a): 3 files, 2 MB
+- media/binary (md5): 1 files, 0 MB
+- media/binary (modern-vista-social/research/rick-style-spec/versions/sha256sums): 1 files, 0 MB
+- media/binary (mp3): 67 files, 64 MB
+- media/binary (mp4): 321 files, 4405 MB
+- media/binary (npy): 1 files, 0 MB
+- media/binary (ogg): 442 files, 11 MB
+- media/binary (old_see_state): 1 files, 0 MB
+- media/binary (part00): 4 files, 84 MB
+- media/binary (part01): 4 files, 49 MB
+- media/binary (patch): 1 files, 0 MB
+- media/binary (pyc): 34 files, 1 MB
+- media/binary (sha256): 6 files, 0 MB
+- media/binary (srt): 1 files, 0 MB
+- media/binary (tar): 1 files, 238 MB
+- media/binary (ttf): 4 files, 1 MB
+- media/binary (wav): 296 files, 510 MB
+- rick-derived dir: 90 files, 0 MB
+
+Largest excluded non-image files (bytes, path):
+- 435012685 modern-vista-social/handoff/2026-11-22_schedule-redesign/extra-videos/tue-cape-cod/cc_r6d_2k.mp4
+- 327013839 modern-vista-social/handoff/2026-11-29_sunday-run/fri-stockholm/rebuild/sth8_2k.mp4
+- 284976852 handoff/2026-12-16_full/motion/rvk7n_cloud_rest_motion_v2.blend
+- 281765104 handoff/2026-12-15_gen/blend/day_S04S11_sets_faces_posed_held_facelock_kfpath.blend
+- 271161079 modern-vista-social/handoff/2026-11-22_schedule-redesign/extra-videos/mon-detroit/det_r10b_2k.mp4
+- 238284800 modern-vista-social/handoff/2026-11-29_sunday-run/wed-reykjavik/src_v2_paused/tex_cast_v2_new.tar
+- 154240855 modern-vista-social/handoff/2026-11-17_salzburg-dresden/salzburg_silent-night_v3_2k.mp4
+- 93764254 handoff/2026-12-16_full/final/reykjavik_full_v3_1080x1920.mp4
+- 93262036 handoff/2026-12-16_full/final/reykjavik_full_v1_1080x1920.mp4
+- 92811769 handoff/2026-12-16_full/final/reykjavik_full_v2_1080x1920.mp4
+- 90060556 handoff/2026-12-16_full/final/reykjavik_full_v4_1080x1920.mp4
+- 89600313 handoff/2026-12-16_full/final/reykjavik_full_v5b_1080x1920.mp4
+- 89325207 handoff/2026-12-16_full/final/reykjavik_full_v4b_1080x1920.mp4
+- 83356510 modern-vista-social/handoff/2026-11-29_sunday-run/thu-london/v30/ldn_trafalgar_tree.mp4
+- 81801415 modern-vista-social/handoff/2026-11-22_schedule-redesign/run-a/sun-strasbourg/round4/sb_1440x2560.mp4
+- 65864588 modern-vista-social/handoff/2026-11-29_sunday-run/thu-london/pkg/ldn1.blend
+- 53679091 handoff/2026-11-29_sunday-run/wed-reykjavik/pilot/rvk7m_pilot_v9_captions_mixA_S04-S12.mp4
+- 51407250 handoff/2026-11-29_sunday-run/wed-reykjavik/pilot/rvk7h_pilot_v4_sound_S04-S12.mp4
+- 51174151 handoff/2026-11-29_sunday-run/wed-reykjavik/pilot/rvk7j_pilot_v6_sound_S04-S12.mp4
+- 50372877 handoff/2026-11-29_sunday-run/wed-reykjavik/pilot/rvk7k_pilot_v7_sound_S04-S12_internal.mp4
+- 50235620 handoff/2026-11-29_sunday-run/wed-reykjavik/pilot/rvk6p_pilot_silent_S04-S12.mp4
+- 49804270 handoff/2026-11-29_sunday-run/wed-reykjavik/pilot/rvk7p_pilot_v2_sound_S04-S12.mp4
+- 49569578 handoff/2026-12-15_music/pilot_mix_v2b.mp4
+- 49561161 handoff/2026-12-15_music/pilot_newmix_A.mp4
+- 49559318 handoff/2026-12-15_music/pilot_mix_v2.mp4
+- 49371049 handoff/2026-12-15_music/pilot_mix_v3.mp4
+- 49365495 handoff/2026-11-29_sunday-run/wed-reykjavik/pilot/rvk7l_pilot_v8_sound_S04-S12.mp4
+- 44094389 modern-vista-social/research/rick-style-spec/videos/03_7xS87iActkU.mp4
+- 43416741 modern-vista-social/research/rick-style-spec/videos/14_VS1Z_Q-Klt8.mp4
+- 42971296 modern-vista-social/research/rick-style-spec/videos/05_5WMQhPObNqQ.mp4
+- 42637533 modern-vista-social/research/rick-style-spec/videos/02_HxqtHI62otM.mp4
+- 42563680 modern-vista-social/research/rick-style-spec/videos/04_Mz72MuPgnGY.mp4
+- 42547604 modern-vista-social/research/rick-style-spec/videos/01_QlDPMzGmYac.mp4
+- 42310199 modern-vista-social/handoff/2026-11-29_sunday-run/sat-amsterdam/ams2/ams2v2_small.mp4
+- 41791835 modern-vista-social/research/rick-style-spec/videos/08_t3OXkhlI6NQ.mp4
+- 40790254 modern-vista-social/research/rick-style-spec/videos/15_lnYLIWP2l-I.mp4
+- 40720976 modern-vista-social/research/rick-style-spec/videos/06_ZDy3xXA2iHk.mp4
+- 40003559 modern-vista-social/research/rick-style-spec/videos/09_DEe0iKH4KIw.mp4
+- 37243780 modern-vista-social/research/rick-style-spec/videos/22_i4hYq1oSXTg.mp4
+- 35927489 modern-vista-social/handoff/2026-11-29_sunday-run/thu-london/v30/ldn_v30_small.mp4

@@ -2436,3 +2436,6 @@ Section x (camera/motion), added numbers, nothing replaced. MEASURED on 35 Rick 
 (3) SFX low-pass at ~6 kHz, not 2.6 kHz (measured closer to Rick). Rule 705 amends 192.
 (4) ElevenLabs SFX (proposed, owner OK pending) match good CC0 on impacts and beat our CC0 on paper/page/tear foley. Rule 703.
 Additions only, nothing replaced.
+
+## ADDENDUM v2.104 (Dec 19 2026): Rick envelope for camera, motion and grade (gap BE.2)
+Section x, numbers added, nothing replaced. MEASURED on 35 Rick videos (whole video; WinkLore smooth_camera/quieto, optical flow on a 540-wide copy, counts per minute): shakes 0-51.6 (p10 3.8, median 16.7, p90 32.7); sudden zoom-rate jumps 13.6-207 (25.0 / 76.3 / 147.0); camera moves 8.7-33.2 (12.9 / 20.4 / 29.5); moves with more than one speed peak 4.0-19.0 (7.2 / 10.4 / 13.8; about half of Rick's moves are compound); camera still share 12-50 % (median 31); longest dead rest 1-74 f (median 20). Openings (0-8.1 s): longest dead rest max 15 f (p90 12). Grade (CIELAB, 1 fps): L50 16.5-72.2 (median 48.4), chroma p90 26.5-76.3 (48.3), shadow area L<30 6.8-69.7 % (23.4), highlight area L>90 0.4-13.1 % (2.8). These metrics count character motion and dissolves too, so they are envelopes, not shot rules (rule 706).

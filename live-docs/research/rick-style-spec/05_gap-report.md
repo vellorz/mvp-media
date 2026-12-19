@@ -2223,3 +2223,9 @@ Story uniqueness gate and humour rows added (BUILD_ORDER_v6 step 0b, rules 692-6
 - LP 2.6 kHz (rule 192) is further from Rick than 6 kHz (7.14 vs 6.47). Proposed rules 702-705 (RULES_ADDENDUM_702-705_2026-12-19.md). Owner adopted EL music Dec 19 with a key gate; "minor" obeyed 1 of 3 takes.
 - Evidence: mvp-bridge claude/project-thread-3laqh6 work/sfxtest-2026-12-19/RESULT.md and round2/RESULT2.md.
 - BE.1 update (01:03Z): owner adopted ElevenLabs SFX + new mixer (rule 703 now [C]) from the next video.
+
+## BE.2 (Dec 19 2026, workflow-video thread) Video 3 adopted where applicable; its checks recalibrated on Rick
+- Owner 01:16Z: "I want you to adopt video 3 where applicable." Re-checked every logged/ignored video-3 item (BUILD_ORDER_v8 section M).
+- MEASURED: rickcam.py (WinkLore smooth_camera + quieto metrics + labstats, as a Rick envelope of 35 videos, 10 % margin) passes Rick 12/12 (7 cloud, 5 PC) and our Reykjavik final with no warnings: the stiffness gap is the opening only. hookgate.py now also limits the opening's dead camera rest to 15 f (Rick max): Reykjavik 19 f.
+- MEASURED: blcollide.py (Blender port of WinkLore collisions.ts) on rvk7r_interior_v4c.blend S10 f582-689 step 2: 7 colliding pairs; lever through press side and screw through platen are intended mounts; journal through the printer torso/leg f608, printer hands into the press bed f582-588/618/654-668, journal into the bed f640 are likely real faults [INFERRED from overlap sizes, blcollide_inspect.py; not yet looked at in renders].
+- Changes: BUILD_ORDER_v8 (steps 5/8/9/9b/13/15, section M), rules 706-712, guide v2.104. Proposed for the owner [INFERRED]: crowd extras copied; face-shade still test.

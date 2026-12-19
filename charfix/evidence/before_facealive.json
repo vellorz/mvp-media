@@ -1,0 +1,18 @@
+{
+ "maxrun": 24,
+ "chars": {
+  "S01_girl": {
+   "frames": 51,
+   "swaps_per_s": 0.0,
+   "longest": 51,
+   "p90": 51,
+   "worst_run": [
+    1,
+    51
+   ],
+   "worst_drawing": "S01_girl_d_neutral",
+   "verdict": "FAIL"
+  }
+ },
+ "verdict": "FAIL"
+}

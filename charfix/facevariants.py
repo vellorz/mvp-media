@@ -1,0 +1,124 @@
+"""facevariants.py (track C, fix 2 "faces alive"): micro-variants of EVERY face2 expression card, so a face can keep changing
+(blink, brow, eye dart) without changing its expression. Rule 635 holds: mouths only move on spoken lines, so no mouth variants here
+(talk mouths come from the lip-sync pass).
+
+For <kind>_h_<key>@F.png writes, next to it in OUT:
+  <key>+blinkhalf   eyes replaced by the kind's own half-lid eyes (h_blink_half), brows and mouth of <key> kept
+  <key>+blink       eyes replaced by the closed-lid eyes (h_blink)
+  <key>+browup      both brows raised 2.2 % of the head width (Rick brow flick)
+  <key>+lookL / +lookR   eyes (pupil + lid) slid 1.8 % of the head width (eye dart; Rick 'look' swaps)
+Eyes inside glasses stay inside the lens: the eye components are cut from the expression card inside the lens box and the
+replacement is clipped to the same box (facesanity.py checks it).
+Usage: python3 facevariants.py SRC OUT kind[,kind|all] [key,key|all]
+"""
+import os, sys, glob
+import numpy as np, cv2
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import turncards as T
+
+EXL, EXR, EYV = 416.0, 625.0, 540.0     # neutral eye centres (face2.py), eye line before the per-kind seat offset (cy 544)
+VARS = ('blinkhalf', 'blink', 'browup', 'lookL', 'lookR')
+
+
+def parts(card, back, cy):
+    """split the feature layer into eyes / brows / mouth+rest by component position."""
+    fm, base = T.features(card, back, cy)
+    dy = cy - 544.0
+    ey = EYV + dy
+    eyes = np.zeros_like(fm); brows = np.zeros_like(fm); rest = np.zeros_like(fm)
+    for m, st, cen in T.comps(fm):
+        x, y = cen
+        w, h = st[cv2.CC_STAT_WIDTH], st[cv2.CC_STAT_HEIGHT]
+        if w > 0.42 * 2 * T.RX_IN:            # glasses frame spanning both eyes: keep with the rest
+            rest |= m; continue
+        thin = h < 0.45 * w                   # brows are wide thin strokes, eyes are roundish/compact
+        if y < ey - 55 or (y < ey - 18 and thin): brows |= m
+        elif y < ey + 60 and (abs(x - EXL) < 95 or abs(x - EXR) < 95):
+            top = st[cv2.CC_STAT_TOP]
+            if top < ey - 45 and h > 70:          # brow drawn touching the eye (angry): split at the lid line
+                cut = int(ey - 22)
+                up = m.copy(); up[cut:] = False
+                brows |= up; eyes |= m & ~up
+            else:
+                eyes |= m
+        else: rest |= m
+    return fm, base, eyes, brows, rest
+
+
+def lens_boxes(rest, cy):
+    """bounding boxes of glasses lenses (holes of the big frame component), else None."""
+    big = None
+    for m, st, cen in T.comps(rest):
+        if st[cv2.CC_STAT_WIDTH] > 0.42 * 2 * T.RX_IN: big = m
+    if big is None: return None
+    inv = (~big).astype(np.uint8)
+    n, lab, st, cen = cv2.connectedComponentsWithStats(inv, 4)
+    boxes = []
+    for i in range(1, n):
+        x, y, w, h, a = st[i]
+        if 1500 < a < 60000 and x > 0 and y > 0: boxes.append((x, y, x + w, y + h))
+    return boxes or None
+
+
+def compose(card, base, keep_mask, add_layer, add_mask, clip=None):
+    out = base.copy()
+    out[keep_mask] = card[keep_mask]
+    am = add_mask if clip is None else add_mask & clip
+    out[am] = add_layer[am]
+    return out
+
+
+def shift(layer, mask, dx, dy):
+    M = np.float32([[1, 0, dx], [0, 1, dy]])
+    L = cv2.warpAffine(layer, M, (layer.shape[1], layer.shape[0]), flags=cv2.INTER_LINEAR, borderValue=0)
+    mm = cv2.warpAffine(mask.astype(np.uint8) * 255, M, (layer.shape[1], layer.shape[0]), borderValue=0) > 110
+    return L, mm
+
+
+def run(src, out, kinds, keys):
+    os.makedirs(out, exist_ok=True)
+    for kind in kinds:
+        back = T.load(os.path.join(src, f'{kind}_h_back.png'))
+        cy = T.disc_cy(back)
+        bl = {}
+        for k in ('blink', 'blink_half'):
+            c = T.load(os.path.join(src, f'{kind}_h_{k}@F.png'))
+            _, _, e, _, _ = parts(c, back, cy)
+            bl[k] = (c, e)
+        ks = T.kind_keys(src, kind) if keys == ['all'] else keys
+        n = 0
+        for key in ks:
+            if key in ('back', 'blink', 'blink_half') or '+' in key: continue
+            p = os.path.join(src, f'{kind}_h_{key}@F.png')
+            if not os.path.exists(p): continue
+            card = T.load(p)
+            fm, base, eyes, brows, rest = parts(card, back, cy)
+            boxes = lens_boxes(rest, cy)
+            clip = None
+            if boxes:
+                clip = np.zeros(eyes.shape, bool)
+                for x0, y0, x1, y1 in boxes: clip[y0 + 6:y1 - 6, x0 + 6:x1 - 6] = True
+            inner = T.ell_mask(card.shape, T.CX, cy, T.RX_IN, T.RY_IN)
+            W = T.RX_IN * 2
+            outs = {}
+            for v, k in (('blinkhalf', 'blink_half'), ('blink', 'blink')):
+                c, e = bl[k]
+                outs[v] = compose(card, base, brows | rest, c, e, clip)
+            L, m = shift(card, brows, 0, -0.022 * W)
+            outs['browup'] = compose(card, base, eyes | rest, L, m & inner)
+            for v, dx in (('lookL', -0.018 * W), ('lookR', 0.018 * W)):
+                L, m = shift(card, eyes, dx, 0)
+                outs[v] = compose(card, base, brows | rest, L, m & inner, clip)
+            for v, a in outs.items():
+                T.save(a, os.path.join(out, f'{kind}_h_{key}+{v}@F.png'))
+            n += 1
+        print(kind, 'keys', n, flush=True)
+
+
+if __name__ == '__main__':
+    src, out = sys.argv[1], sys.argv[2]
+    kinds = sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] != 'all' else \
+        sorted({os.path.basename(p).split('_h_')[0] for p in glob.glob(os.path.join(src, '*_h_back.png'))})
+    keys = sys.argv[4].split(',') if len(sys.argv) > 4 else ['all']
+    run(src, out, kinds, keys)

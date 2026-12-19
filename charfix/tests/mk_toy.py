@@ -84,6 +84,11 @@ if MODE == 'legacy':
     bq = card('S01_%s_btop_qR' % KIND, os.path.join(BD, KIND + '_btopqR.png'), 800 * S, 1050 * S, 1050 * S / 2, 0.0)
     key_vis(bt, [(1, 21), (28, 60)])
     key_vis(bq, [(22, 27)])
+elif MODE == 'static':
+    # the old pilot look: one face drawing held for 60 f (listener), no blink; HOLD beat marked at 52-60
+    d_n = card('S01_%s_d_neutral' % KIND, os.path.join(FD, KIND + '_h_neutral@F.png'), 1024 * HS, 1024 * HS, hz, -0.02)
+    key_vis(d_n, [(1, 60)]); key_vis(bt, [(1, 60)])
+    sc['holds'] = json.dumps({'S01_' + KIND: [[52, 60]]})
 else:
     d_n = card('S01_%s_d_neutral' % KIND, os.path.join(FD, KIND + '_h_neutral@F.png'), 1024 * HS, 1024 * HS, hz, -0.02)
     d_b = card('S01_%s_d_blink' % KIND, os.path.join(FD, KIND + '_h_blink@F.png'), 1024 * HS, 1024 * HS, hz, -0.02)

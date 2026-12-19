@@ -1,0 +1,1452 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "range": [
+  1,
+  401
+ ],
+ "frames_viewed": 401,
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 141,
+   "len_f": 10,
+   "type": "dissolve",
+   "bridge": "none clear (parasol in both, ~25% W apart)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 175,
+   "len_f": 11,
+   "type": "match dissolve",
+   "bridge": "round dust cloud -> round head of striped-turban soldier, same spot",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 236,
+   "len_f": 5,
+   "type": "dissolve",
+   "bridge": "blue tiger banner -> banner (upper third)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 390,
+   "len_f": 5,
+   "type": "match dissolve",
+   "bridge": "same two characters (commander left, driller+board right) at same screen positions, set reversed",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1,
+   "end_frame": 150,
+   "complete_in_range": true,
+   "hold_frames": 10,
+   "moving_frames": 129,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 141,
+   "end_frame": 185,
+   "complete_in_range": true,
+   "hold_frames": 1,
+   "moving_frames": 22,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 175,
+   "end_frame": 240,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 49,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 236,
+   "end_frame": 394,
+   "complete_in_range": true,
+   "hold_frames": 42,
+   "moving_frames": 106,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 390,
+   "end_frame": 401,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 6,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1,
+   "start_f": 2,
+   "end_f": 23,
+   "type": "push-in",
+   "scale_ratio": 1.04,
+   "pan_pct_w": -0.18,
+   "tilt_pct_w": 1.42,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 25,
+   "end_f": 48,
+   "type": "push-in (crash, onto drill bit)",
+   "scale_ratio": 1.769,
+   "pan_pct_w": 2.46,
+   "tilt_pct_w": 14.94,
+   "easing": "ease-in-out",
+   "follows": "drill bit"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 59,
+   "end_f": 73,
+   "type": "crane (up and over wall, tilt-up + pull-out)",
+   "scale_ratio": 0.473,
+   "pan_pct_w": 58.33,
+   "tilt_pct_w": 70.44,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 74,
+   "end_f": 96,
+   "type": "orbit (past pavilion to landscape)",
+   "scale_ratio": 0.735,
+   "pan_pct_w": 29.18,
+   "tilt_pct_w": -11.12,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 97,
+   "end_f": 111,
+   "type": "push-in",
+   "scale_ratio": 1.333,
+   "pan_pct_w": 5.89,
+   "tilt_pct_w": -4.91,
+   "easing": "ease-out",
+   "follows": "army column"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 112,
+   "end_f": 140,
+   "type": "push-in (slow)",
+   "scale_ratio": 1.05,
+   "pan_pct_w": 0.66,
+   "tilt_pct_w": -1.02,
+   "easing": "linear",
+   "follows": "army column (locked)"
+  },
+  {
+   "shot_start": 141,
+   "start_f": 152,
+   "end_f": 174,
+   "type": "drift",
+   "scale_ratio": 1.026,
+   "pan_pct_w": -1.71,
+   "tilt_pct_w": 0.69,
+   "easing": "linear",
+   "follows": "procession [uncertain]"
+  },
+  {
+   "shot_start": 175,
+   "start_f": 185,
+   "end_f": 235,
+   "type": "truck (left) + push-in",
+   "scale_ratio": 1.58,
+   "pan_pct_w": 122.36,
+   "tilt_pct_w": 16.62,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 236,
+   "start_f": 242,
+   "end_f": 314,
+   "type": "truck (left) + crane up + slight pull-out",
+   "scale_ratio": 0.964,
+   "pan_pct_w": 24.2,
+   "tilt_pct_w": 10.09,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 236,
+   "start_f": 359,
+   "end_f": 389,
+   "type": "pan right + tilt down + pull-out",
+   "scale_ratio": 0.804,
+   "pan_pct_w": -15.58,
+   "tilt_pct_w": -9.96,
+   "easing": "ease-in",
+   "follows": "driller carrying board"
+  },
+  {
+   "shot_start": 390,
+   "start_f": 396,
+   "end_f": 401,
+   "type": "push-in (continues past range)",
+   "scale_ratio": 1.023,
+   "pan_pct_w": -0.04,
+   "tilt_pct_w": 0.44,
+   "easing": "linear",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "C1 driller (red quilted tunic, headband)",
+   "first_frame": 1,
+   "measure_frame": 1,
+   "H_px": 312,
+   "head_aspect": null,
+   "outline_px": 14,
+   "torso_h_H": 1.0,
+   "torso_w_H": 0.82,
+   "leg_len_H": 0.85,
+   "total_h_H": 2.95,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 16.5,
+   "hand_pct_H": 13,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 16.3,
+   "eye_spacing_pct_H": 26,
+   "fingers": false,
+   "shading": "flat + hatch texture, contact shadow, takes scene tint",
+   "palette": {
+    "head": "#f6f1ed",
+    "outline": "#2d2227",
+    "torso": "#b82e5f",
+    "legs": "#2d2227"
+   }
+  },
+  {
+   "label": "C2 army commander (samurai kabuto, black lamellar)",
+   "first_frame": 97,
+   "measure_frame": 110,
+   "H_px": 131,
+   "head_aspect": null,
+   "outline_px": 6.5,
+   "torso_h_H": 1.49,
+   "torso_w_H": 1.45,
+   "leg_len_H": 0.76,
+   "total_h_H": 2.9,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#faf8f9",
+    "outline": "#322e2c",
+    "torso": "#2a2a2e",
+    "legs": "#1e1e1e"
+   }
+  },
+  {
+   "label": "C3 yellow foot soldier (kettle helmet)",
+   "first_frame": 95,
+   "measure_frame": 110,
+   "H_px": 134,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": 1.4,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 13.4,
+   "eye_spacing_pct_H": 28,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#faf8f9",
+    "outline": "#322e2c",
+    "torso": "#c9a12a",
+    "legs": "#222222"
+   }
+  },
+  {
+   "label": "C5 chainmail-coif sharpeners (x2)",
+   "first_frame": 177,
+   "measure_frame": 190,
+   "H_px": null,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "halftone texture on mail",
+   "palette": {
+    "head": "#f5f5f5",
+    "outline": "#222222",
+    "torso": "#8c8c94",
+    "legs": "#2a2a2a"
+   }
+  },
+  {
+   "label": "C6 ginger beard, flat cap, green tunic",
+   "first_frame": 177,
+   "measure_frame": 190,
+   "H_px": null,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#f5f5f5",
+    "outline": "#222222",
+    "torso": "#889c80",
+    "legs": "#393b38"
+   }
+  },
+  {
+   "label": "C7 white-striped turban soldier",
+   "first_frame": 175,
+   "measure_frame": 184,
+   "H_px": null,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#f5f5f5",
+    "outline": "#222222",
+    "torso": "#e8e8e8",
+    "legs": "#2a2a2a"
+   }
+  },
+  {
+   "label": "C8 blond, blue tunic",
+   "first_frame": 207,
+   "measure_frame": 230,
+   "H_px": 365,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 8.8,
+   "eye_spacing_pct_H": 28,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#f5f5f5",
+    "outline": "#231e25",
+    "torso": "#4f759c",
+    "legs": "#393b38"
+   }
+  },
+  {
+   "label": "C9 kettle-hat, green tunic",
+   "first_frame": 212,
+   "measure_frame": 230,
+   "H_px": 363,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 10.2,
+   "eye_spacing_pct_H": 26,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#f5f5f5",
+    "outline": "#231e25",
+    "torso": "#889c80",
+    "legs": "#393b38"
+   }
+  },
+  {
+   "label": "C10 fort commander (red plume, blue studded armour, beard)",
+   "first_frame": 280,
+   "measure_frame": 300,
+   "H_px": 299,
+   "head_aspect": null,
+   "outline_px": 9.5,
+   "torso_h_H": 1.3,
+   "torso_w_H": null,
+   "leg_len_H": 0.75,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 13.0,
+   "eye_spacing_pct_H": 23.7,
+   "fingers": false,
+   "shading": "flat, contact shadow, takes scene tint",
+   "palette": {
+    "head": "#fdfcf9",
+    "outline": "#4e3b35",
+    "torso": "#23172b",
+    "legs": "#232520"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1,
+   "character": "C1",
+   "class": "other: crank brace drill",
+   "start_f": 1,
+   "end_f": 34,
+   "anticipation_f": 0,
+   "travel_f": 34,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 22,
+   "squash_stretch": null,
+   "cadence_f": 16,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "crank turn ~16 f [uncertain], on ones, arms deform each frame"
+  },
+  {
+   "shot_start": 1,
+   "character": "C3",
+   "class": "walk",
+   "start_f": 97,
+   "end_f": 140,
+   "anticipation_f": 0,
+   "travel_f": 43,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": 0,
+   "bob_pct_H": null,
+   "note": "march in place, ground static, feet slide; cadence [uncertain]"
+  },
+  {
+   "shot_start": 1,
+   "character": "C2",
+   "class": "hold",
+   "start_f": 97,
+   "end_f": 140,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "sword raised hold"
+  },
+  {
+   "shot_start": 141,
+   "character": "C3 bearer",
+   "class": "walk",
+   "start_f": 147,
+   "end_f": 174,
+   "anticipation_f": 0,
+   "travel_f": 27,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": 4,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "step ~4 f [uncertain, visual], legs on ones"
+  },
+  {
+   "shot_start": 141,
+   "character": "C2",
+   "class": "ride",
+   "start_f": 147,
+   "end_f": 174,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "carried on palanquin, body hold"
+  },
+  {
+   "shot_start": 175,
+   "character": "C5",
+   "class": "other: sharpen sword",
+   "start_f": 186,
+   "end_f": 208,
+   "anticipation_f": 0,
+   "travel_f": 22,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "blade on grindstone with sparks"
+  },
+  {
+   "shot_start": 175,
+   "character": "C6",
+   "class": "turn",
+   "start_f": 191,
+   "end_f": 193,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head to profile then exits frame"
+  },
+  {
+   "shot_start": 175,
+   "character": "C6 (second)",
+   "class": "hold",
+   "start_f": 199,
+   "end_f": 225,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "sword across body"
+  },
+  {
+   "shot_start": 175,
+   "character": "C8",
+   "class": "hold",
+   "start_f": 207,
+   "end_f": 235,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "face changes only"
+  },
+  {
+   "shot_start": 175,
+   "character": "C9",
+   "class": "hold",
+   "start_f": 212,
+   "end_f": 235,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hand on hip"
+  },
+  {
+   "shot_start": 236,
+   "character": "C1",
+   "class": "other: crank brace drill",
+   "start_f": 241,
+   "end_f": 375,
+   "anticipation_f": 0,
+   "travel_f": 134,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 20,
+   "squash_stretch": null,
+   "cadence_f": 16,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "continuous; never holds"
+  },
+  {
+   "shot_start": 236,
+   "character": "C10",
+   "class": "talk-gesture",
+   "start_f": 313,
+   "end_f": 363,
+   "anticipation_f": 0,
+   "travel_f": 50,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head bob/lean, head width 294-320 px; body rigid"
+  },
+  {
+   "shot_start": 236,
+   "character": "C10",
+   "class": "recoil",
+   "start_f": 364,
+   "end_f": 372,
+   "anticipation_f": 1,
+   "travel_f": 6,
+   "overshoot_f": 1,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "flinch from shavings; phases [uncertain]"
+  },
+  {
+   "shot_start": 236,
+   "character": "C1",
+   "class": "lift",
+   "start_f": 375,
+   "end_f": 377,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "board up and turned in ~2 f"
+  },
+  {
+   "shot_start": 236,
+   "character": "C1",
+   "class": "carry",
+   "start_f": 377,
+   "end_f": 389,
+   "anticipation_f": 0,
+   "travel_f": 12,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "walks right with board; camera follows; cadence [uncertain]"
+  },
+  {
+   "shot_start": 236,
+   "character": "C10",
+   "class": "turn",
+   "start_f": 379,
+   "end_f": 389,
+   "anticipation_f": 0,
+   "travel_f": 10,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head turn/lean, head width 268-302 px"
+  },
+  {
+   "shot_start": 390,
+   "character": "C10",
+   "class": "hold",
+   "start_f": 395,
+   "end_f": 401,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 15,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "lean hold, continues past range"
+  }
+ ],
+ "holds": [
+  {
+   "character": "C2",
+   "start_f": 97,
+   "end_f": 140
+  },
+  {
+   "character": "C2",
+   "start_f": 147,
+   "end_f": 174
+  },
+  {
+   "character": "C6 (second)",
+   "start_f": 199,
+   "end_f": 225
+  },
+  {
+   "character": "C8",
+   "start_f": 207,
+   "end_f": 235
+  },
+  {
+   "character": "C9",
+   "start_f": 212,
+   "end_f": 235
+  },
+  {
+   "character": "C10",
+   "start_f": 286,
+   "end_f": 312
+  },
+  {
+   "character": "C10 (body; head bobs)",
+   "start_f": 313,
+   "end_f": 363
+  },
+  {
+   "character": "C10",
+   "start_f": 395,
+   "end_f": 401
+  },
+  {
+   "character": "C1",
+   "start_f": 395,
+   "end_f": 401
+  }
+ ],
+ "faces": [
+  {
+   "character": "C1",
+   "frame": 1,
+   "expression": "smug half-lid, small o mouth"
+  },
+  {
+   "character": "C3",
+   "frame": 97,
+   "expression": "angry brows, frown"
+  },
+  {
+   "character": "C2",
+   "frame": 147,
+   "expression": "stern mustache"
+  },
+  {
+   "character": "C6",
+   "frame": 186,
+   "expression": "open smile"
+  },
+  {
+   "character": "C6",
+   "frame": 192,
+   "expression": "profile mouth open"
+  },
+  {
+   "character": "C8",
+   "frame": 209,
+   "expression": "neutral half-lid"
+  },
+  {
+   "character": "C8",
+   "frame": 219,
+   "expression": "smirk"
+  },
+  {
+   "character": "C8",
+   "frame": 220,
+   "expression": "closed-eye smile"
+  },
+  {
+   "character": "C8",
+   "frame": 222,
+   "expression": "open grin"
+  },
+  {
+   "character": "C8",
+   "frame": 228,
+   "expression": "half-lid grin"
+  },
+  {
+   "character": "C9",
+   "frame": 216,
+   "expression": "neutral raised brow"
+  },
+  {
+   "character": "C9",
+   "frame": 228,
+   "expression": "eyes closed (blink 2 f)"
+  },
+  {
+   "character": "C9",
+   "frame": 230,
+   "expression": "half-lid"
+  },
+  {
+   "character": "C10",
+   "frame": 281,
+   "expression": "angry brows flat mouth"
+  },
+  {
+   "character": "C10",
+   "frame": 301,
+   "expression": "neutral raised brow"
+  },
+  {
+   "character": "C10",
+   "frame": 302,
+   "expression": "smug half-lid smile"
+  },
+  {
+   "character": "C10",
+   "frame": 313,
+   "expression": "talk (lip-sync start)"
+  },
+  {
+   "character": "C10",
+   "frame": 323,
+   "expression": "squint"
+  },
+  {
+   "character": "C10",
+   "frame": 348,
+   "expression": "squint"
+  },
+  {
+   "character": "C10",
+   "frame": 356,
+   "expression": "angry grit teeth"
+  },
+  {
+   "character": "C10",
+   "frame": 384,
+   "expression": "eyes closed"
+  },
+  {
+   "character": "C10",
+   "frame": 395,
+   "expression": "smug half-lid, o mouth"
+  },
+  {
+   "character": "C1",
+   "frame": 303,
+   "expression": "eyes glance up [uncertain]"
+  },
+  {
+   "character": "C1",
+   "frame": 369,
+   "expression": "blink 1 f"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "C10",
+   "start_f": 313,
+   "end_f": 363,
+   "frames_per_shape": 1.6
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 1,
+   "object": "brace drill crank",
+   "class": "loop cycle",
+   "start_f": 1,
+   "end_f": 56,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 22.5,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 16,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "wood chips",
+   "class": "particle burst",
+   "start_f": 37,
+   "end_f": 60,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "auger bit pull-out (multi-image smear f58)",
+   "class": "rigid translate",
+   "start_f": 57,
+   "end_f": 61,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "army dust trail",
+   "class": "stream/flow",
+   "start_f": 75,
+   "end_f": 140,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "army crowd",
+   "class": "crowd cycle",
+   "start_f": 81,
+   "end_f": 140,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "parasol",
+   "class": "float/bob",
+   "start_f": 97,
+   "end_f": 140,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 141,
+   "object": "palanquin",
+   "class": "drive/ride",
+   "start_f": 147,
+   "end_f": 174,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 141,
+   "object": "dust cloud (dissolve bridge)",
+   "class": "float/bob",
+   "start_f": 147,
+   "end_f": 176,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 175,
+   "object": "grindstone sparks",
+   "class": "particle burst",
+   "start_f": 185,
+   "end_f": 205,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 175,
+   "object": "grindstone wheel",
+   "class": "rigid rotate",
+   "start_f": 186,
+   "end_f": 210,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 236,
+   "object": "golden wood shavings (curls)",
+   "class": "stream/flow",
+   "start_f": 337,
+   "end_f": 389,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 236,
+   "object": "perforated board",
+   "class": "rigid translate",
+   "start_f": 375,
+   "end_f": 389,
+   "easing": "snap then linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1,
+   "off": 4,
+   "text": "He"
+  },
+  {
+   "on": 5,
+   "off": 14,
+   "text": "drilled"
+  },
+  {
+   "on": 15,
+   "off": 34,
+   "text": "82"
+  },
+  {
+   "on": 35,
+   "off": 47,
+   "text": "holes"
+  },
+  {
+   "on": 48,
+   "off": 53,
+   "text": "into"
+  },
+  {
+   "on": 54,
+   "off": 55,
+   "text": "the"
+  },
+  {
+   "on": 56,
+   "off": 68,
+   "text": "wood"
+  },
+  {
+   "on": 69,
+   "off": 77,
+   "text": "because"
+  },
+  {
+   "on": 78,
+   "off": 86,
+   "text": "down"
+  },
+  {
+   "on": 87,
+   "off": 89,
+   "text": "the"
+  },
+  {
+   "on": 90,
+   "off": 100,
+   "text": "hill"
+  },
+  {
+   "on": 101,
+   "off": 119,
+   "text": "an army"
+  },
+  {
+   "on": 120,
+   "off": 123,
+   "text": "is"
+  },
+  {
+   "on": 124,
+   "off": 134,
+   "text": "marching"
+  },
+  {
+   "on": 135,
+   "off": 146,
+   "text": "straight"
+  },
+  {
+   "on": 147,
+   "off": 167,
+   "text": "for his fort."
+  },
+  {
+   "on": 168,
+   "off": 171,
+   "text": "And"
+  },
+  {
+   "on": 172,
+   "off": 178,
+   "text": "while"
+  },
+  {
+   "on": 179,
+   "off": 190,
+   "text": "everyone"
+  },
+  {
+   "on": 191,
+   "off": 195,
+   "text": "else"
+  },
+  {
+   "on": 196,
+   "off": 207,
+   "text": "sharpens"
+  },
+  {
+   "on": 208,
+   "off": 225,
+   "text": "swords,"
+  },
+  {
+   "on": 226,
+   "off": 235,
+   "text": "he's in"
+  },
+  {
+   "on": 236,
+   "off": 252,
+   "text": "the corner,"
+  },
+  {
+   "on": 253,
+   "off": 265,
+   "text": "still"
+  },
+  {
+   "on": 266,
+   "off": 280,
+   "text": "drilling."
+  },
+  {
+   "on": 281,
+   "off": 285,
+   "text": "His"
+  },
+  {
+   "on": 286,
+   "off": 298,
+   "text": "commander"
+  },
+  {
+   "on": 299,
+   "off": 312,
+   "text": "asks,"
+  },
+  {
+   "on": 313,
+   "off": 320,
+   "text": "Are we"
+  },
+  {
+   "on": 321,
+   "off": 333,
+   "text": "fighting"
+  },
+  {
+   "on": 334,
+   "off": 347,
+   "text": "them or"
+  },
+  {
+   "on": 348,
+   "off": 360,
+   "text": "grating"
+  },
+  {
+   "on": 361,
+   "off": 379,
+   "text": "cheese?"
+  },
+  {
+   "on": 380,
+   "off": 388,
+   "text": "But"
+  },
+  {
+   "on": 389,
+   "off": 398,
+   "text": "it gets"
+  },
+  {
+   "on": 399,
+   "off": 417,
+   "text": "weirder. (off beyond range, ~f417 from context sheet)"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1,
+   "what": "brace drill crank/creak loop starts (to f56) [picture only]"
+  },
+  {
+   "frame": 25,
+   "what": "crash push-in whoosh [picture only]"
+  },
+  {
+   "frame": 37,
+   "what": "bit bites wood, chips spray [picture only]"
+  },
+  {
+   "frame": 57,
+   "what": "auger rips out of board (smear f58) [picture only]"
+  },
+  {
+   "frame": 59,
+   "what": "crane fly-over whoosh f59-73 [picture only]"
+  },
+  {
+   "frame": 74,
+   "what": "open-air wind ambience [picture only]"
+  },
+  {
+   "frame": 97,
+   "what": "army march footsteps / crowd (to f185) [picture only]"
+  },
+  {
+   "frame": 147,
+   "what": "palanquin creak, footsteps [picture only]"
+  },
+  {
+   "frame": 186,
+   "what": "grindstone scrape + sparks f186-208 [picture only]"
+  },
+  {
+   "frame": 241,
+   "what": "drill crank loop resumes [picture only]"
+  },
+  {
+   "frame": 337,
+   "what": "wood shavings spit toward commander [picture only]"
+  },
+  {
+   "frame": 364,
+   "what": "commander flinch [picture only]"
+  },
+  {
+   "frame": 376,
+   "what": "board lifted / clatter [picture only]"
+  },
+  {
+   "frame": 378,
+   "what": "footsteps walking right [picture only]"
+  },
+  {
+   "frame": 380,
+   "what": "camera whoosh into join f380-389 [picture only]"
+  }
+ ]
+}

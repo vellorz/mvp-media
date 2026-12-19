@@ -1,0 +1,470 @@
+[
+ {
+  "field": "dissolve_len.M1_vs_M2",
+  "n": 102,
+  "agree": "87 (2f) / 70 (1f)",
+  "rate_v3": 85.29,
+  "rate_v4": 68.63,
+  "status": "uncertain",
+  "note": "v3 = within 2 f, v4 = within 1 f"
+ },
+ {
+  "field": "dissolve_len.M1_vs_M3",
+  "n": 102,
+  "agree": "91 (2f) / 83 (1f)",
+  "rate_v3": 89.22,
+  "rate_v4": 81.37,
+  "status": "guidance",
+  "note": "v3 = within 2 f, v4 = within 1 f"
+ },
+ {
+  "field": "dissolve_len.M2_vs_M3",
+  "n": 102,
+  "agree": "84 (2f) / 65 (1f)",
+  "rate_v3": 82.35,
+  "rate_v4": 63.73,
+  "status": "uncertain",
+  "note": "v3 = within 2 f, v4 = within 1 f"
+ },
+ {
+  "field": "dissolve_len.M1_vs_consensus",
+  "n": 102,
+  "agree": "101 (2f) / 95 (1f)",
+  "rate_v3": 99.02,
+  "rate_v4": 93.14,
+  "status": "guidance",
+  "note": "v3 = within 2 f, v4 = within 1 f"
+ },
+ {
+  "field": "dissolve_len.M2_vs_consensus",
+  "n": 102,
+  "agree": "92 (2f) / 77 (1f)",
+  "rate_v3": 90.2,
+  "rate_v4": 75.49,
+  "status": "guidance",
+  "note": "v3 = within 2 f, v4 = within 1 f"
+ },
+ {
+  "field": "dissolve_len.M3_vs_consensus",
+  "n": 102,
+  "agree": "93 (2f) / 90 (1f)",
+  "rate_v3": 91.18,
+  "rate_v4": 88.24,
+  "status": "guidance",
+  "note": "v3 = within 2 f, v4 = within 1 f"
+ },
+ {
+  "field": "dissolve_len.all_three_within_tol",
+  "n": 102,
+  "agree": "78 (2f) / 58 (1f)",
+  "rate_v3": 76.47,
+  "rate_v4": 56.86,
+  "status": "uncertain",
+  "note": "v3 = within 2 f, v4 = within 1 f"
+ },
+ {
+  "field": "dissolve_len.at_least_two_within_tol",
+  "n": 102,
+  "agree": "100 (2f) / 96 (1f)",
+  "rate_v3": 98.04,
+  "rate_v4": 94.12,
+  "status": "guidance",
+  "note": "v3 = within 2 f, v4 = within 1 f"
+ },
+ {
+  "field": "dissolve_start.M1_vs_M2",
+  "n": 102,
+  "agree": "97 / 85",
+  "rate_v3": 95.1,
+  "rate_v4": 83.33,
+  "status": "guidance",
+  "note": ""
+ },
+ {
+  "field": "dissolve_start.M1_vs_M3",
+  "n": 102,
+  "agree": "97 / 91",
+  "rate_v3": 95.1,
+  "rate_v4": 89.22,
+  "status": "guidance",
+  "note": ""
+ },
+ {
+  "field": "dissolve_start.M2_vs_M3",
+  "n": 102,
+  "agree": "94 / 90",
+  "rate_v3": 92.16,
+  "rate_v4": 88.24,
+  "status": "guidance",
+  "note": ""
+ },
+ {
+  "field": "dissolve_curve.C1_vs_C3",
+  "n": 102,
+  "agree": 87,
+  "rate_v3": 85.29,
+  "rate_v4": 85.29,
+  "status": "guidance",
+  "note": "same definition v3/v4 (v3 had no curve field)"
+ },
+ {
+  "field": "dissolve_curve.C1_vs_C0",
+  "n": 102,
+  "agree": 87,
+  "rate_v3": 85.29,
+  "rate_v4": 85.29,
+  "status": "guidance",
+  "note": "same definition v3/v4 (v3 had no curve field)"
+ },
+ {
+  "field": "dissolve_curve.C3_vs_C0",
+  "n": 102,
+  "agree": 91,
+  "rate_v3": 89.22,
+  "rate_v4": 89.22,
+  "status": "guidance",
+  "note": "same definition v3/v4 (v3 had no curve field)"
+ },
+ {
+  "field": "dissolve_curve.all_three",
+  "n": 102,
+  "agree": 83,
+  "rate_v3": 81.37,
+  "rate_v4": 81.37,
+  "status": "guidance",
+  "note": "same definition v3/v4 (v3 had no curve field)"
+ },
+ {
+  "field": "join_found.A_vs_B",
+  "n": 129,
+  "agree": 117,
+  "rate_v3": 90.7,
+  "rate_v4": 90.7,
+  "status": "guidance",
+  "note": ""
+ },
+ {
+  "field": "join_found.M3_vs_verified",
+  "n": 129,
+  "agree": 110,
+  "rate_v3": 85.27,
+  "rate_v4": 85.27,
+  "status": "guidance",
+  "note": ""
+ },
+ {
+  "field": "join_found.majority_equals_verified",
+  "n": 129,
+  "agree": 123,
+  "rate_v3": 95.35,
+  "rate_v4": 95.35,
+  "status": "guidance",
+  "note": ""
+ },
+ {
+  "field": "join_kind.A_vs_B",
+  "n": 117,
+  "agree": "114 / 117",
+  "rate_v3": 97.44,
+  "rate_v4": 100.0,
+  "status": "rule",
+  "note": "v3 = type string (cut/dissolve/other); v4 = instant vs gradual"
+ },
+ {
+  "field": "join_start.A_vs_B",
+  "n": 117,
+  "agree": "112 / 100",
+  "rate_v3": 95.73,
+  "rate_v4": 85.47,
+  "status": "guidance",
+  "note": ""
+ },
+ {
+  "field": "join_kind.M3_vs_A",
+  "n": 117,
+  "agree": "111 / 115",
+  "rate_v3": 94.87,
+  "rate_v4": 98.29,
+  "status": "guidance",
+  "note": "v3 = type string (cut/dissolve/other); v4 = instant vs gradual"
+ },
+ {
+  "field": "join_start.M3_vs_A",
+  "n": 117,
+  "agree": "111 / 103",
+  "rate_v3": 94.87,
+  "rate_v4": 88.03,
+  "status": "guidance",
+  "note": ""
+ },
+ {
+  "field": "join_kind.M3_vs_B",
+  "n": 117,
+  "agree": "113 / 115",
+  "rate_v3": 96.58,
+  "rate_v4": 98.29,
+  "status": "guidance",
+  "note": "v3 = type string (cut/dissolve/other); v4 = instant vs gradual"
+ },
+ {
+  "field": "join_start.M3_vs_B",
+  "n": 117,
+  "agree": "110 / 105",
+  "rate_v3": 94.02,
+  "rate_v4": 89.74,
+  "status": "guidance",
+  "note": ""
+ },
+ {
+  "field": "join_start.two_of_three",
+  "n": 117,
+  "agree": 116,
+  "rate_v3": 99.15,
+  "rate_v4": 99.15,
+  "status": "rule",
+  "note": "consensus statistic, not pairwise"
+ },
+ {
+  "field": "place.off_start_within_1f",
+  "n": 122,
+  "agree": 121,
+  "rate_v3": 99.18,
+  "rate_v4": 99.18,
+  "status": "rule",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "place.off_start_within_2f",
+  "n": 122,
+  "agree": 121,
+  "rate_v3": 99.18,
+  "rate_v4": 99.18,
+  "status": "rule",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "place.off_mid_within_1f",
+  "n": 122,
+  "agree": 103,
+  "rate_v3": 84.43,
+  "rate_v4": 84.43,
+  "status": "guidance",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "place.off_mid_within_2f",
+  "n": 122,
+  "agree": 110,
+  "rate_v3": 90.16,
+  "rate_v4": 90.16,
+  "status": "guidance",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "place.cat_start",
+  "n": 122,
+  "agree": 121,
+  "rate_v3": 99.18,
+  "rate_v4": 99.18,
+  "status": "rule",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "place.cat_mid",
+  "n": 122,
+  "agree": 112,
+  "rate_v3": 91.8,
+  "rate_v4": 91.8,
+  "status": "guidance",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "place.sent_third_mid",
+  "n": 122,
+  "agree": 121,
+  "rate_v3": 99.18,
+  "rate_v4": 99.18,
+  "status": "rule",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "place.vid_third",
+  "n": 122,
+  "agree": 121,
+  "rate_v3": 99.18,
+  "rate_v4": 99.18,
+  "status": "rule",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "place.section",
+  "n": 122,
+  "agree": 121,
+  "rate_v3": 99.18,
+  "rate_v4": 99.18,
+  "status": "rule",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "timing.word_tsv_vs_vocal_onset_start_within_2f",
+  "n": 122,
+  "agree": 85,
+  "rate_v3": 69.67,
+  "rate_v4": 69.67,
+  "status": "uncertain",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "timing.word_tsv_vs_vocal_onset_start_within_1f",
+  "n": 122,
+  "agree": 41,
+  "rate_v3": 33.61,
+  "rate_v4": 33.61,
+  "status": "uncertain",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "camera.moving_out_A_vs_B",
+  "n": 122,
+  "agree": 115,
+  "rate_v3": 94.26,
+  "rate_v4": 94.26,
+  "status": "guidance",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "camera.moving_in_A_vs_B",
+  "n": 122,
+  "agree": 118,
+  "rate_v3": 96.72,
+  "rate_v4": 96.72,
+  "status": "guidance",
+  "note": "placement: verified+consensus vs first-measurer log; timing: transcript vs vocal-stem onset; camera: tracker A vs B"
+ },
+ {
+  "field": "known_answer.M3.curve_4class",
+  "n": 56,
+  "agree": 47,
+  "rate_v3": 83.93,
+  "rate_v4": 83.93,
+  "status": "guidance",
+  "note": "vs truth on 63 synthetic clips"
+ },
+ {
+  "field": "known_answer.M3.curve_4class.true_len>=6",
+  "n": 37,
+  "agree": 31,
+  "rate_v3": 83.78,
+  "rate_v4": 83.78,
+  "status": "guidance",
+  "note": "vs truth on 63 synthetic clips"
+ },
+ {
+  "field": "known_answer.M3.curve_coarse",
+  "n": 56,
+  "agree": 47,
+  "rate_v3": 83.93,
+  "rate_v4": 83.93,
+  "status": "guidance",
+  "note": "vs truth on 63 synthetic clips"
+ },
+ {
+  "field": "known_answer.M3.cut_vs_dissolve",
+  "n": 63,
+  "agree": 63,
+  "rate_v3": 100.0,
+  "rate_v4": 100.0,
+  "status": "rule",
+  "note": "vs truth on 63 synthetic clips"
+ },
+ {
+  "field": "known_answer.M3.len_v3_2f",
+  "n": 63,
+  "agree": 60,
+  "rate_v3": 95.24,
+  "rate_v4": 95.24,
+  "status": "guidance",
+  "note": "vs truth on 63 synthetic clips"
+ },
+ {
+  "field": "known_answer.M3.len_v3_2f.dissolves_only",
+  "n": 56,
+  "agree": 53,
+  "rate_v3": 94.64,
+  "rate_v4": 94.64,
+  "status": "guidance",
+  "note": "vs truth on 63 synthetic clips"
+ },
+ {
+  "field": "known_answer.M3.len_v4_1f",
+  "n": 63,
+  "agree": 54,
+  "rate_v3": 85.71,
+  "rate_v4": 85.71,
+  "status": "guidance",
+  "note": "vs truth on 63 synthetic clips"
+ },
+ {
+  "field": "known_answer.M3.len_v4_1f.dissolves_only",
+  "n": 56,
+  "agree": 47,
+  "rate_v3": 83.93,
+  "rate_v4": 83.93,
+  "status": "guidance",
+  "note": "vs truth on 63 synthetic clips"
+ },
+ {
+  "field": "known_answer.M3.start_v3_2f",
+  "n": 63,
+  "agree": 61,
+  "rate_v3": 96.83,
+  "rate_v4": 96.83,
+  "status": "guidance",
+  "note": "vs truth on 63 synthetic clips"
+ },
+ {
+  "field": "known_answer.M3.start_v4_1f",
+  "n": 63,
+  "agree": 59,
+  "rate_v3": 93.65,
+  "rate_v4": 93.65,
+  "status": "guidance",
+  "note": "vs truth on 63 synthetic clips"
+ },
+ {
+  "field": "known_answer.M1.len_v3_2f",
+  "n": 49,
+  "agree": 48,
+  "rate_v3": 97.96,
+  "rate_v4": 97.96,
+  "status": "guidance",
+  "note": "vs truth on synthetic clips with guess len > 3"
+ },
+ {
+  "field": "known_answer.M1.len_v4_1f",
+  "n": 49,
+  "agree": 45,
+  "rate_v3": 91.84,
+  "rate_v4": 91.84,
+  "status": "guidance",
+  "note": "vs truth on synthetic clips with guess len > 3"
+ },
+ {
+  "field": "known_answer.M1.start_v3_2f",
+  "n": 49,
+  "agree": 49,
+  "rate_v3": 100.0,
+  "rate_v4": 100.0,
+  "status": "rule",
+  "note": "vs truth on synthetic clips with guess len > 3"
+ },
+ {
+  "field": "known_answer.M1.start_v4_1f",
+  "n": 49,
+  "agree": 47,
+  "rate_v3": 95.92,
+  "rate_v4": 95.92,
+  "status": "guidance",
+  "note": "vs truth on synthetic clips with guess len > 3"
+ }
+]

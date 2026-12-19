@@ -1,0 +1,511 @@
+{
+ "seed": 2026112001,
+ "drawn_utc": "2026-11-20 ~10:57",
+ "note": "drawn before the guide addendum v1.3 was written",
+ "held_out": {
+  "03_7xS87iActkU": [
+   {
+    "idx": 0,
+    "start": 1,
+    "end": 112,
+    "join_in": "video start",
+    "join_out": "hidden cut (under smoke; found by measurer B, confirmed by orchestrator on strip f109-116)"
+   },
+   {
+    "idx": 1,
+    "start": 113,
+    "end": 352,
+    "join_in": "hidden cut (under smoke; found by measurer B, confirmed by orchestrator on strip f109-116)",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 4,
+    "start": 654,
+    "end": 787,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 5,
+    "start": 788,
+    "end": 855,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 6,
+    "start": 856,
+    "end": 937,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 8,
+    "start": 1084,
+    "end": 1321,
+    "join_in": "dissolve",
+    "join_out": "hard cut (jump cut same setup; measurer B rejected; orchestrator: boss pops in and flag shifts in one frame) [uncertain]"
+   },
+   {
+    "idx": 9,
+    "start": 1322,
+    "end": 1440,
+    "join_in": "hard cut (jump cut same setup; measurer B rejected; orchestrator: boss pops in and flag shifts in one frame) [uncertain]",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 10,
+    "start": 1441,
+    "end": 1634,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 13,
+    "start": 1891,
+    "end": 1934,
+    "join_in": "dissolve",
+    "join_out": "hidden cut"
+   },
+   {
+    "idx": 14,
+    "start": 1935,
+    "end": 1955,
+    "join_in": "hidden cut",
+    "join_out": "video end"
+   }
+  ],
+  "12_0m6G8pDtzNs": [
+   {
+    "idx": 2,
+    "start": 141,
+    "end": 237,
+    "join_in": "match dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 3,
+    "start": 238,
+    "end": 284,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 8,
+    "start": 578,
+    "end": 603,
+    "join_in": "match dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 9,
+    "start": 604,
+    "end": 643,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 10,
+    "start": 644,
+    "end": 770,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 12,
+    "start": 863,
+    "end": 1001,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 13,
+    "start": 1002,
+    "end": 1094,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 15,
+    "start": 1188,
+    "end": 1279,
+    "join_in": "match dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 17,
+    "start": 1359,
+    "end": 1428,
+    "join_in": "match dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 18,
+    "start": 1429,
+    "end": 1489,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   }
+  ],
+  "04_Mz72MuPgnGY": [
+   {
+    "idx": 0,
+    "start": 1,
+    "end": 181,
+    "join_in": "video start",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 2,
+    "start": 387,
+    "end": 495,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 3,
+    "start": 496,
+    "end": 567,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 4,
+    "start": 568,
+    "end": 684,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 5,
+    "start": 685,
+    "end": 814,
+    "join_in": "match dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 8,
+    "start": 926,
+    "end": 1102,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 9,
+    "start": 1103,
+    "end": 1170,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 11,
+    "start": 1286,
+    "end": 1497,
+    "join_in": "match dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 13,
+    "start": 1575,
+    "end": 1680,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 16,
+    "start": 1826,
+    "end": 1937,
+    "join_in": "match dissolve",
+    "join_out": "video end"
+   }
+  ],
+  "10_GM9UKnZ6JFw": [
+   {
+    "idx": 0,
+    "start": 1,
+    "end": 99,
+    "join_in": "video start",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 3,
+    "start": 399,
+    "end": 519,
+    "join_in": "match dissolve",
+    "join_out": "push-through"
+   },
+   {
+    "idx": 4,
+    "start": 520,
+    "end": 566,
+    "join_in": "push-through",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 5,
+    "start": 567,
+    "end": 659,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 6,
+    "start": 660,
+    "end": 714,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 7,
+    "start": 715,
+    "end": 818,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 13,
+    "start": 1391,
+    "end": 1438,
+    "join_in": "match dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 14,
+    "start": 1439,
+    "end": 1470,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 16,
+    "start": 1541,
+    "end": 1581,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 17,
+    "start": 1582,
+    "end": 1785,
+    "join_in": "match dissolve",
+    "join_out": "video end"
+   }
+  ],
+  "14_VS1Z_Q-Klt8": [
+   {
+    "idx": 0,
+    "start": 1,
+    "end": 92,
+    "join_in": "video start",
+    "join_out": "hard cut"
+   },
+   {
+    "idx": 1,
+    "start": 93,
+    "end": 225,
+    "join_in": "hard cut",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 2,
+    "start": 226,
+    "end": 406,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 4,
+    "start": 537,
+    "end": 613,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 12,
+    "start": 1119,
+    "end": 1215,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 13,
+    "start": 1216,
+    "end": 1309,
+    "join_in": "match dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 14,
+    "start": 1310,
+    "end": 1383,
+    "join_in": "match dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 15,
+    "start": 1384,
+    "end": 1460,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 17,
+    "start": 1670,
+    "end": 1751,
+    "join_in": "match dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 19,
+    "start": 1853,
+    "end": 1945,
+    "join_in": "match dissolve",
+    "join_out": "video end"
+   }
+  ],
+  "22_i4hYq1oSXTg": [
+   {
+    "idx": 1,
+    "start": 146,
+    "end": 179,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 4,
+    "start": 392,
+    "end": 428,
+    "join_in": "match dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 9,
+    "start": 1214,
+    "end": 1303,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 10,
+    "start": 1304,
+    "end": 1354,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 11,
+    "start": 1355,
+    "end": 1407,
+    "join_in": "match dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 13,
+    "start": 1453,
+    "end": 1524,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 14,
+    "start": 1525,
+    "end": 1759,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 15,
+    "start": 1760,
+    "end": 1811,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 16,
+    "start": 1812,
+    "end": 1912,
+    "join_in": "dissolve",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 18,
+    "start": 1964,
+    "end": 2005,
+    "join_in": "match dissolve",
+    "join_out": "video end"
+   }
+  ],
+  "24_aD73kaL_PtY": [
+   {
+    "idx": 0,
+    "start": 1,
+    "end": 284,
+    "join_in": "video start",
+    "join_out": "dissolve"
+   },
+   {
+    "idx": 1,
+    "start": 285,
+    "end": 364,
+    "join_in": "dissolve",
+    "join_out": "match dissolve"
+   },
+   {
+    "idx": 5,
+    "start": 688,
+    "end": 732,
+    "join_in": "hard cut",
+    "join_out": "hard cut"
+   },
+   {
+    "idx": 6,
+    "start": 733,
+    "end": 815,
+    "join_in": "hard cut",
+    "join_out": "hard cut"
+   },
+   {
+    "idx": 7,
+    "start": 816,
+    "end": 860,
+    "join_in": "hard cut",
+    "join_out": "hard cut"
+   },
+   {
+    "idx": 8,
+    "start": 861,
+    "end": 938,
+    "join_in": "hard cut",
+    "join_out": "hard cut"
+   },
+   {
+    "idx": 10,
+    "start": 1070,
+    "end": 1122,
+    "join_in": "hard cut",
+    "join_out": "hard cut"
+   },
+   {
+    "idx": 11,
+    "start": 1123,
+    "end": 1206,
+    "join_in": "hard cut",
+    "join_out": "hard cut"
+   },
+   {
+    "idx": 14,
+    "start": 1370,
+    "end": 1473,
+    "join_in": "hard cut",
+    "join_out": "hard cut"
+   },
+   {
+    "idx": 16,
+    "start": 1553,
+    "end": 1638,
+    "join_in": "hard cut",
+    "join_out": "hard cut"
+   }
+  ]
+ }
+}

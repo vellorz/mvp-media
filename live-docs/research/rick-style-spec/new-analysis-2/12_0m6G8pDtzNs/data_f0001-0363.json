@@ -1,0 +1,1301 @@
+{
+ "video": "12_0m6G8pDtzNs",
+ "range": [
+  1,
+  363
+ ],
+ "frames_viewed": 363,
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 73,
+   "len_f": 5,
+   "type": "match dissolve",
+   "bridge": "FIRE button at same screen spot",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 137,
+   "len_f": 8,
+   "type": "match dissolve",
+   "bridge": "boss head (near same spot)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 235,
+   "len_f": 7,
+   "type": "dissolve",
+   "bridge": "desk (far desk -> near desk, partial)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 282,
+   "len_f": 6,
+   "type": "match dissolve",
+   "bridge": "TO DO tray -> wall clock, same spot",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1,
+   "end_frame": 72,
+   "complete_in_range": true,
+   "hold_frames": 4,
+   "moving_frames": 67,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 78,
+   "end_frame": 136,
+   "complete_in_range": true,
+   "hold_frames": 2,
+   "moving_frames": 56,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 145,
+   "end_frame": 234,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 89,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 242,
+   "end_frame": 281,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 39,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 288,
+   "end_frame": 363,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 75,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1,
+   "start_f": 1,
+   "end_f": 14,
+   "type": "push-in",
+   "scale_ratio": 4.0,
+   "pan_pct_w": 0.5,
+   "tilt_pct_w": -4.9,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 15,
+   "end_f": 28,
+   "type": "push-in",
+   "scale_ratio": 1.087,
+   "pan_pct_w": -0.5,
+   "tilt_pct_w": 2.8,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 29,
+   "end_f": 40,
+   "type": "compound",
+   "scale_ratio": 0.62,
+   "pan_pct_w": 3.1,
+   "tilt_pct_w": 60.7,
+   "easing": "ease-in",
+   "follows": "A ejected in chair (object-follow) + rack focus"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 41,
+   "end_f": 50,
+   "type": "compound",
+   "scale_ratio": 0.948,
+   "pan_pct_w": -0.3,
+   "tilt_pct_w": 12.6,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 51,
+   "end_f": 61,
+   "type": "drift",
+   "scale_ratio": 1.021,
+   "pan_pct_w": -0.1,
+   "tilt_pct_w": -3.4,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 62,
+   "end_f": 72,
+   "type": "compound",
+   "scale_ratio": null,
+   "pan_pct_w": 24.9,
+   "tilt_pct_w": -52.9,
+   "easing": "ease-in",
+   "follows": "rack focus back to button [size uncertain]"
+  },
+  {
+   "shot_start": 78,
+   "start_f": 80,
+   "end_f": 98,
+   "type": "compound",
+   "scale_ratio": 0.62,
+   "pan_pct_w": -1.1,
+   "tilt_pct_w": 63.1,
+   "easing": "ease-out",
+   "follows": "tilt up from button to boss + rack focus"
+  },
+  {
+   "shot_start": 78,
+   "start_f": 99,
+   "end_f": 116,
+   "type": "push-in",
+   "scale_ratio": 1.217,
+   "pan_pct_w": -4.3,
+   "tilt_pct_w": -1.2,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 78,
+   "start_f": 117,
+   "end_f": 136,
+   "type": "push-in",
+   "scale_ratio": 1.19,
+   "pan_pct_w": -1.6,
+   "tilt_pct_w": 0.4,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 145,
+   "start_f": 144,
+   "end_f": 184,
+   "type": "compound",
+   "scale_ratio": 0.506,
+   "pan_pct_w": 53.3,
+   "tilt_pct_w": -10.8,
+   "easing": "linear",
+   "follows": "truck with walking B and C"
+  },
+  {
+   "shot_start": 145,
+   "start_f": 185,
+   "end_f": 221,
+   "type": "compound",
+   "scale_ratio": 2.28,
+   "pan_pct_w": 64.4,
+   "tilt_pct_w": 11.6,
+   "easing": "linear",
+   "follows": "truck/push following C shoved to door"
+  },
+  {
+   "shot_start": 145,
+   "start_f": 225,
+   "end_f": 234,
+   "type": "push-in",
+   "scale_ratio": 1.094,
+   "pan_pct_w": 0.3,
+   "tilt_pct_w": -0.8,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 242,
+   "start_f": 238,
+   "end_f": 281,
+   "type": "compound",
+   "scale_ratio": 2.044,
+   "pan_pct_w": -46.9,
+   "tilt_pct_w": -4.2,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 288,
+   "start_f": 286,
+   "end_f": 289,
+   "type": "push-in",
+   "scale_ratio": 1.044,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": 1.0,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 288,
+   "start_f": 290,
+   "end_f": 339,
+   "type": "compound",
+   "scale_ratio": 0.252,
+   "pan_pct_w": 6.5,
+   "tilt_pct_w": -125.9,
+   "easing": "ease-in-out",
+   "follows": "tilt-down pull-out reveal clock -> D"
+  },
+  {
+   "shot_start": 288,
+   "start_f": 340,
+   "end_f": 363,
+   "type": "pull-out",
+   "scale_ratio": 0.844,
+   "pan_pct_w": -8.2,
+   "tilt_pct_w": -1.0,
+   "easing": "linear",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "A ejected employee",
+   "first_frame": 1,
+   "measure_frame": 57,
+   "H_px": 355,
+   "head_aspect": 0.97,
+   "outline_px": 7,
+   "torso_h_H": 1.2,
+   "torso_w_H": 0.8,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 25,
+   "hand_pct_H": 13,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 24,
+   "eye_spacing_pct_H": 27,
+   "fingers": false,
+   "shading": "flat head; body cel band + gloss highlight",
+   "palette": {
+    "head": "#fedaca",
+    "outline": "#1c0000",
+    "torso": "#a8c0e4",
+    "legs": "#1c0000"
+   }
+  },
+  {
+   "label": "B boss",
+   "first_frame": 75,
+   "measure_frame": 110,
+   "H_px": 470,
+   "head_aspect": 1.0,
+   "outline_px": 11,
+   "torso_h_H": 0.87,
+   "torso_w_H": 0.93,
+   "leg_len_H": 1.3,
+   "total_h_H": 3.4,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 25,
+   "hand_pct_H": 12.5,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": 32,
+   "fingers": false,
+   "shading": "flat head; suit rim light + gloss",
+   "palette": {
+    "head": "#f7d1c6",
+    "outline": "#0a0000",
+    "torso": "#2e3b67",
+    "legs": "#2d2f44"
+   }
+  },
+  {
+   "label": "C employee you",
+   "first_frame": 141,
+   "measure_frame": 150,
+   "H_px": 315,
+   "head_aspect": 0.96,
+   "outline_px": null,
+   "torso_h_H": 0.9,
+   "torso_w_H": 0.7,
+   "leg_len_H": 1.3,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat head; body gloss band",
+   "palette": {
+    "head": "#fffefa",
+    "outline": "#2c1b23",
+    "torso": "#5f85b4",
+    "legs": "#2d2f44"
+   }
+  },
+  {
+   "label": "D guy feet up",
+   "first_frame": 303,
+   "measure_frame": 320,
+   "H_px": 380,
+   "head_aspect": 1.07,
+   "outline_px": 9,
+   "torso_h_H": 1.0,
+   "torso_w_H": 0.83,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 27,
+   "hand_pct_H": null,
+   "foot_pct_H": 25,
+   "eye_size_pct_H": 15,
+   "eye_spacing_pct_H": 30,
+   "fingers": false,
+   "shading": "flat head; body gloss highlight",
+   "palette": {
+    "head": "#e2b68f",
+    "outline": "#250700",
+    "torso": "#249881",
+    "legs": "#001113"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1,
+   "character": "hand",
+   "class": "strike/hit",
+   "start_f": 13,
+   "end_f": 37,
+   "anticipation_f": 16,
+   "travel_f": 8,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "contact f37 on word 'fired' (f37.0); 2-f impact burst"
+  },
+  {
+   "shot_start": 1,
+   "character": "A",
+   "class": "jump",
+   "start_f": 38,
+   "end_f": 42,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 110,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "ejector chair launch, arms snap overhead"
+  },
+  {
+   "shot_start": 1,
+   "character": "A",
+   "class": "other: stuck in ceiling vibrating",
+   "start_f": 42,
+   "end_f": 45,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "jitter + 2D motion lines"
+  },
+  {
+   "shot_start": 1,
+   "character": "A",
+   "class": "fall",
+   "start_f": 46,
+   "end_f": 51,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "g ~8.8 screen H/s^2 R2 0.985 uncorrected for camera"
+  },
+  {
+   "shot_start": 1,
+   "character": "A",
+   "class": "react (body)",
+   "start_f": 51,
+   "end_f": 53,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 2,
+   "motion_type": "snap",
+   "elbow_deg": 100,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "landing on 'Japan,' (+1 f), dust puffs"
+  },
+  {
+   "shot_start": 78,
+   "character": "B",
+   "class": "lift",
+   "start_f": 96,
+   "end_f": 101,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 1,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": 150,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "raises STORAGE key; sparkle f113-118"
+  },
+  {
+   "shot_start": 145,
+   "character": "B",
+   "class": "walk",
+   "start_f": 145,
+   "end_f": 205,
+   "anticipation_f": 0,
+   "travel_f": 60,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": 9.5,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": 10,
+   "note": "legs redrawn every frame; head rise 7 f tween, drop 2 f snap; uncertain"
+  },
+  {
+   "shot_start": 145,
+   "character": "C",
+   "class": "walk",
+   "start_f": 145,
+   "end_f": 178,
+   "anticipation_f": 0,
+   "travel_f": 33,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm over B's shoulder"
+  },
+  {
+   "shot_start": 145,
+   "character": "C",
+   "class": "stumble",
+   "start_f": 179,
+   "end_f": 197,
+   "anticipation_f": 0,
+   "travel_f": 12,
+   "overshoot_f": 2,
+   "settle_f": 4,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 32,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "shoved; motion-blur ghost legs f186-195 (only smear in range)"
+  },
+  {
+   "shot_start": 145,
+   "character": "C",
+   "class": "walk",
+   "start_f": 197,
+   "end_f": 212,
+   "anticipation_f": 0,
+   "travel_f": 15,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "exits frame right"
+  },
+  {
+   "shot_start": 145,
+   "character": "B",
+   "class": "reach/grab",
+   "start_f": 206,
+   "end_f": 211,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 2,
+   "motion_type": "tween",
+   "elbow_deg": 140,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hand to door lever"
+  },
+  {
+   "shot_start": 145,
+   "character": "B",
+   "class": "push",
+   "start_f": 217,
+   "end_f": 222,
+   "anticipation_f": 2,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "door swings f221-230"
+  },
+  {
+   "shot_start": 288,
+   "character": "D",
+   "class": "lift",
+   "start_f": 330,
+   "end_f": 342,
+   "anticipation_f": 0,
+   "travel_f": 10,
+   "overshoot_f": 1,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "phone from lap to face"
+  }
+ ],
+ "holds": [
+  {
+   "character": "A",
+   "start_f": 53,
+   "end_f": 64
+  },
+  {
+   "character": "B",
+   "start_f": 78,
+   "end_f": 95
+  },
+  {
+   "character": "B",
+   "start_f": 101,
+   "end_f": 136
+  },
+  {
+   "character": "D",
+   "start_f": 303,
+   "end_f": 329
+  },
+  {
+   "character": "D",
+   "start_f": 342,
+   "end_f": 363
+  }
+ ],
+ "faces": [
+  {
+   "character": "A",
+   "frame": 30,
+   "expression": "worried brows"
+  },
+  {
+   "character": "A",
+   "frame": 36,
+   "expression": "frown"
+  },
+  {
+   "character": "A",
+   "frame": 39,
+   "expression": "ring eyes wavy mouth"
+  },
+  {
+   "character": "A",
+   "frame": 51,
+   "expression": "gritted teeth + sweat drop"
+  },
+  {
+   "character": "B",
+   "frame": 84,
+   "expression": "closed eyes flat mouth"
+  },
+  {
+   "character": "B",
+   "frame": 85,
+   "expression": "stern closed eyes"
+  },
+  {
+   "character": "B",
+   "frame": 89,
+   "expression": "relaxed closed-eye smile"
+  },
+  {
+   "character": "B",
+   "frame": 91,
+   "expression": "smug closed-eye smile"
+  },
+  {
+   "character": "B",
+   "frame": 100,
+   "expression": "sly open grin"
+  },
+  {
+   "character": "B",
+   "frame": 101,
+   "expression": "big teeth grin ^^"
+  },
+  {
+   "character": "C",
+   "frame": 171,
+   "expression": "smirk + sweat drop"
+  },
+  {
+   "character": "C",
+   "frame": 173,
+   "expression": "smile + sweat"
+  },
+  {
+   "character": "C",
+   "frame": 176,
+   "expression": "nervous wide grin"
+  },
+  {
+   "character": "C",
+   "frame": 178,
+   "expression": "shock ring eyes wavy mouth"
+  },
+  {
+   "character": "C",
+   "frame": 197,
+   "expression": "wince squint"
+  },
+  {
+   "character": "C",
+   "frame": 199,
+   "expression": "ring eyes wavy mouth"
+  },
+  {
+   "character": "C",
+   "frame": 203,
+   "expression": "flat eyes"
+  },
+  {
+   "character": "C",
+   "frame": 204,
+   "expression": "flat eyes fake teeth grin"
+  },
+  {
+   "character": "C",
+   "frame": 205,
+   "expression": "ring eyes gritted teeth sweat"
+  },
+  {
+   "character": "B",
+   "frame": 215,
+   "expression": "closed-eye grin"
+  },
+  {
+   "character": "D",
+   "frame": 303,
+   "expression": "smug half-lid smirk"
+  },
+  {
+   "character": "D",
+   "frame": 350,
+   "expression": "eyes closed content smile"
+  },
+  {
+   "character": "D",
+   "frame": 354,
+   "expression": "smirk eyes down"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 1,
+   "object": "FIRE button dome",
+   "class": "scale pop",
+   "start_f": 37,
+   "end_f": 38,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "impact burst lines",
+   "class": "particle burst",
+   "start_f": 37,
+   "end_f": 38,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "chair with A",
+   "class": "fall",
+   "start_f": 46,
+   "end_f": 51,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     45,
+     430
+    ],
+    [
+     46,
+     482
+    ],
+    [
+     47,
+     516
+    ],
+    [
+     48,
+     652
+    ],
+    [
+     49,
+     772
+    ],
+    [
+     50,
+     824
+    ],
+    [
+     51,
+     1022
+    ]
+   ]
+  },
+  {
+   "shot_start": 1,
+   "object": "dust puffs",
+   "class": "float/bob",
+   "start_f": 40,
+   "end_f": 56,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "ceiling tile",
+   "class": "rigid rotate",
+   "start_f": 41,
+   "end_f": 42,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "speed/motion lines",
+   "class": "particle burst",
+   "start_f": 40,
+   "end_f": 50,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 78,
+   "object": "key sparkle",
+   "class": "scale pop",
+   "start_f": 113,
+   "end_f": 118,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 78,
+   "object": "key + STORAGE fob",
+   "class": "rigid translate",
+   "start_f": 96,
+   "end_f": 101,
+   "easing": "ease-out",
+   "overshoot": true,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 145,
+   "object": "door",
+   "class": "rigid rotate",
+   "start_f": 221,
+   "end_f": 230,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 9.0,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 145,
+   "object": "dust puffs at C's feet",
+   "class": "particle burst",
+   "start_f": 191,
+   "end_f": 196,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 288,
+   "object": "phone",
+   "class": "rigid translate",
+   "start_f": 330,
+   "end_f": 342,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 288,
+   "object": "clock second hand",
+   "class": "rigid rotate",
+   "start_f": 286,
+   "end_f": 363,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1,
+   "off": 6,
+   "text": "It's"
+  },
+  {
+   "on": 7,
+   "off": 27,
+   "text": "impossible"
+  },
+  {
+   "on": 28,
+   "off": 35,
+   "text": "to get"
+  },
+  {
+   "on": 36,
+   "off": 45,
+   "text": "fired"
+  },
+  {
+   "on": 46,
+   "off": 48,
+   "text": "in"
+  },
+  {
+   "on": 49,
+   "off": 64,
+   "text": "Japan,"
+  },
+  {
+   "on": 65,
+   "off": 69,
+   "text": "but"
+  },
+  {
+   "on": 70,
+   "off": 83,
+   "text": "companies"
+  },
+  {
+   "on": 84,
+   "off": 90,
+   "text": "found"
+  },
+  {
+   "on": 91,
+   "off": 103,
+   "text": "something"
+  },
+  {
+   "on": 104,
+   "off": 115,
+   "text": "way"
+  },
+  {
+   "on": 116,
+   "off": 129,
+   "text": "worse."
+  },
+  {
+   "on": 130,
+   "off": 144,
+   "text": "Imagine"
+  },
+  {
+   "on": 145,
+   "off": 147,
+   "text": "your"
+  },
+  {
+   "on": 148,
+   "off": 158,
+   "text": "boss"
+  },
+  {
+   "on": 159,
+   "off": 167,
+   "text": "walks"
+  },
+  {
+   "on": 168,
+   "off": 170,
+   "text": "you"
+  },
+  {
+   "on": 171,
+   "off": 178,
+   "text": "past"
+  },
+  {
+   "on": 179,
+   "off": 181,
+   "text": "your"
+  },
+  {
+   "on": 182,
+   "off": 192,
+   "text": "desk"
+  },
+  {
+   "on": 193,
+   "off": 199,
+   "text": "to a"
+  },
+  {
+   "on": 200,
+   "off": 213,
+   "text": "tiny"
+  },
+  {
+   "on": 214,
+   "off": 222,
+   "text": "room"
+  },
+  {
+   "on": 223,
+   "off": 227,
+   "text": "with"
+  },
+  {
+   "on": 228,
+   "off": 251,
+   "text": "no computer"
+  },
+  {
+   "on": 252,
+   "off": 263,
+   "text": "and no"
+  },
+  {
+   "on": 264,
+   "off": 276,
+   "text": "work,"
+  },
+  {
+   "on": 277,
+   "off": 285,
+   "text": "just a"
+  },
+  {
+   "on": 286,
+   "off": 296,
+   "text": "ticking"
+  },
+  {
+   "on": 297,
+   "off": 307,
+   "text": "clock"
+  },
+  {
+   "on": 308,
+   "off": 311,
+   "text": "and"
+  },
+  {
+   "on": 312,
+   "off": 321,
+   "text": "a guy"
+  },
+  {
+   "on": 322,
+   "off": 325,
+   "text": "with"
+  },
+  {
+   "on": 326,
+   "off": 329,
+   "text": "his"
+  },
+  {
+   "on": 330,
+   "off": 342,
+   "text": "feet up"
+  },
+  {
+   "on": 343,
+   "off": 357,
+   "text": "scrolling"
+  },
+  {
+   "on": 358,
+   "off": 360,
+   "text": "on"
+  },
+  {
+   "on": 361,
+   "off": 373,
+   "text": "his phone"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1,
+   "what": "crash push whoosh"
+  },
+  {
+   "frame": 37,
+   "what": "button slam impact"
+  },
+  {
+   "frame": 38,
+   "what": "ejection launch whoosh"
+  },
+  {
+   "frame": 42,
+   "what": "chair hits ceiling thud + rattle"
+  },
+  {
+   "frame": 46,
+   "what": "fall whistle"
+  },
+  {
+   "frame": 51,
+   "what": "landing thud + dust"
+  },
+  {
+   "frame": 62,
+   "what": "whoosh down to button"
+  },
+  {
+   "frame": 80,
+   "what": "tilt-up whoosh"
+  },
+  {
+   "frame": 96,
+   "what": "key jingle"
+  },
+  {
+   "frame": 113,
+   "what": "sparkle ting"
+  },
+  {
+   "frame": 156,
+   "what": "footsteps cadence ~9.5 f"
+  },
+  {
+   "frame": 179,
+   "what": "shove thud"
+  },
+  {
+   "frame": 186,
+   "what": "scuffle"
+  },
+  {
+   "frame": 208,
+   "what": "door handle"
+  },
+  {
+   "frame": 221,
+   "what": "door creak/swing"
+  },
+  {
+   "frame": 242,
+   "what": "push whoosh"
+  },
+  {
+   "frame": 286,
+   "what": "clock tick"
+  },
+  {
+   "frame": 290,
+   "what": "pull-out whoosh"
+  }
+ ]
+}

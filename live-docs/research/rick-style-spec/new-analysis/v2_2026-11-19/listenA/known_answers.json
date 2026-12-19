@@ -1,0 +1,2934 @@
+{
+ "summary": "No instrument question with a present-layer item passed (round 1: CLAP z>=2.0 or AST p>=0.10; round 2: HPSS+band split, CLAP z>=2.0). No non-trivial SFX class scheme reaches 99% on the bank (clean 9-class 58.7%, under music 23.8%). Per the brief, step 2 was not run.",
+ "instrument_items": {
+  "n_items": 38,
+  "rendered": {
+   "L_mal": {
+    "layers": [
+     "mal"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": false,
+     "bass": false,
+     "pluck": false,
+     "mallet": true,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "L_plk": {
+    "layers": [
+     "plk"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": false,
+     "bass": false,
+     "pluck": true,
+     "mallet": false,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "L_bass": {
+    "layers": [
+     "bass"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": false,
+     "bass": true,
+     "pluck": false,
+     "mallet": false,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "L_kick": {
+    "layers": [
+     "kick"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": false,
+     "bass": false,
+     "pluck": false,
+     "mallet": false,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "L_hat": {
+    "layers": [
+     "hat"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": true,
+     "bass": false,
+     "pluck": false,
+     "mallet": false,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "L_pad": {
+    "layers": [
+     "pad"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": false,
+     "bass": false,
+     "pluck": false,
+     "mallet": false,
+     "pad": true,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "full": {
+    "layers": [
+     "mal",
+     "plk",
+     "bass",
+     "kick",
+     "hat",
+     "pad"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": true,
+     "bass": true,
+     "pluck": true,
+     "mallet": true,
+     "pad": true,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "full_no_kick": {
+    "layers": [
+     "mal",
+     "plk",
+     "bass",
+     "hat",
+     "pad"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": true,
+     "bass": true,
+     "pluck": true,
+     "mallet": true,
+     "pad": true,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "full_no_hat": {
+    "layers": [
+     "mal",
+     "plk",
+     "bass",
+     "kick",
+     "pad"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": false,
+     "bass": true,
+     "pluck": true,
+     "mallet": true,
+     "pad": true,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "full_no_bass": {
+    "layers": [
+     "mal",
+     "plk",
+     "kick",
+     "hat",
+     "pad"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": true,
+     "bass": false,
+     "pluck": true,
+     "mallet": true,
+     "pad": true,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "full_no_mal": {
+    "layers": [
+     "plk",
+     "bass",
+     "kick",
+     "hat",
+     "pad"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": true,
+     "bass": true,
+     "pluck": true,
+     "mallet": false,
+     "pad": true,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "full_no_plk": {
+    "layers": [
+     "mal",
+     "bass",
+     "kick",
+     "hat",
+     "pad"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": true,
+     "bass": true,
+     "pluck": false,
+     "mallet": true,
+     "pad": true,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "full_no_pad": {
+    "layers": [
+     "mal",
+     "plk",
+     "bass",
+     "kick",
+     "hat"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": true,
+     "bass": true,
+     "pluck": true,
+     "mallet": true,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "drums_only": {
+    "layers": [
+     "kick",
+     "hat"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": true,
+     "bass": false,
+     "pluck": false,
+     "mallet": false,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "no_drums": {
+    "layers": [
+     "mal",
+     "plk",
+     "bass",
+     "pad"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": false,
+     "bass": true,
+     "pluck": true,
+     "mallet": true,
+     "pad": true,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "bass_kick": {
+    "layers": [
+     "bass",
+     "kick"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": false,
+     "bass": true,
+     "pluck": false,
+     "mallet": false,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "mal_pad": {
+    "layers": [
+     "mal",
+     "pad"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": false,
+     "bass": false,
+     "pluck": false,
+     "mallet": true,
+     "pad": true,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "plk_bass_hat": {
+    "layers": [
+     "plk",
+     "bass",
+     "hat"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": true,
+     "bass": true,
+     "pluck": true,
+     "mallet": false,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code (music.py)"
+   },
+   "X_snare": {
+    "layers": [
+     "snare"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": true,
+     "hat": false,
+     "bass": false,
+     "pluck": false,
+     "mallet": false,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   },
+   "X_lead": {
+    "layers": [
+     "lead"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": false,
+     "bass": false,
+     "pluck": false,
+     "mallet": false,
+     "pad": false,
+     "lead": true,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   },
+   "full_plus_snare": {
+    "layers": [
+     "mal",
+     "plk",
+     "bass",
+     "kick",
+     "hat",
+     "pad",
+     "snare"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": true,
+     "hat": true,
+     "bass": true,
+     "pluck": true,
+     "mallet": true,
+     "pad": true,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   },
+   "lead_for_mal": {
+    "layers": [
+     "lead",
+     "plk",
+     "bass",
+     "kick",
+     "hat",
+     "pad"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": true,
+     "bass": true,
+     "pluck": true,
+     "mallet": false,
+     "pad": true,
+     "lead": true,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   },
+   "kit_k_s_h": {
+    "layers": [
+     "kick",
+     "snare",
+     "hat"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": true,
+     "hat": true,
+     "bass": false,
+     "pluck": false,
+     "mallet": false,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   },
+   "lead_pad_bass": {
+    "layers": [
+     "lead",
+     "pad",
+     "bass"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": false,
+     "bass": true,
+     "pluck": false,
+     "mallet": false,
+     "pad": true,
+     "lead": true,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   },
+   "B_marimba": {
+    "layers": [
+     "bmar"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": false,
+     "bass": false,
+     "pluck": false,
+     "mallet": true,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   },
+   "B_glock": {
+    "layers": [
+     "bglk"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": false,
+     "bass": false,
+     "pluck": false,
+     "mallet": true,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   },
+   "B_kick": {
+    "layers": [
+     "bkick"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": false,
+     "bass": false,
+     "pluck": false,
+     "mallet": false,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   },
+   "B_mar_kick": {
+    "layers": [
+     "bmar",
+     "bkick"
+    ],
+    "segment_s": [
+     22.0,
+     42.0
+    ],
+    "truth": {
+     "kick": true,
+     "snare": false,
+     "hat": false,
+     "bass": false,
+     "pluck": false,
+     "mallet": true,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   },
+   "B_glk_hat_bass": {
+    "layers": [
+     "bglk",
+     "hat",
+     "bass"
+    ],
+    "segment_s": [
+     2.0,
+     22.0
+    ],
+    "truth": {
+     "kick": false,
+     "snare": false,
+     "hat": true,
+     "bass": true,
+     "pluck": false,
+     "mallet": true,
+     "pad": false,
+     "lead": false,
+     "piano": false,
+     "strings": false,
+     "brass": false,
+     "flute": false,
+     "eguitar": false,
+     "choir": false
+    },
+    "source": "bed code + extra layers written in render_known.py / earshot bank"
+   }
+  },
+  "kt": "kt00 = our full bed (layers known); kt01..kt08: bass yes, hat yes, piano/strings/brass/flute/e-guitar/choir/snare no, mallet-or-lead yes (OR check), kick/pluck/pad unknown"
+ },
+ "instruments": {
+  "kick": {
+   "question": "kick drum",
+   "round1_formA_clap": {
+    "n_checks": 30,
+    "right": 18,
+    "fails": [
+     "L_hat",
+     "full",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "full_no_pad",
+     "X_snare",
+     "full_plus_snare",
+     "lead_for_mal",
+     "B_mar_kick",
+     "kt00_bf_bed"
+    ],
+    "validated": false,
+    "min_yes": -0.75,
+    "max_no": 3.25,
+    "n_pos": 15,
+    "n_neg": 15
+   },
+   "round1_formB_ast": {
+    "n_checks": 30,
+    "right": 15,
+    "fails": [
+     "L_kick",
+     "full",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "full_no_pad",
+     "drums_only",
+     "bass_kick",
+     "full_plus_snare",
+     "lead_for_mal",
+     "kit_k_s_h",
+     "B_kick",
+     "B_mar_kick",
+     "kt00_bf_bed"
+    ],
+    "validated": false,
+    "min_yes": 0.0002,
+    "max_no": 0.0154,
+    "n_pos": 15,
+    "n_neg": 15
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 30,
+    "right": 24,
+    "fails": [
+     "L_bass",
+     "full_no_kick",
+     "X_snare",
+     "lead_pad_bass",
+     "B_marimba",
+     "B_glk_hat_bass"
+    ],
+    "validated": false,
+    "n_pos": 15,
+    "n_neg": 15,
+    "min_yes": 2.77,
+    "max_no": 3.34
+   },
+   "status": "NOT VALIDATED (fails on known items)"
+  },
+  "snare": {
+   "question": "snare or clap",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 36,
+    "fails": [
+     "full_plus_snare",
+     "kit_k_s_h"
+    ],
+    "validated": false,
+    "min_yes": -0.68,
+    "max_no": 1.63,
+    "n_pos": 3,
+    "n_neg": 35
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 35,
+    "fails": [
+     "X_snare",
+     "full_plus_snare",
+     "kit_k_s_h"
+    ],
+    "validated": false,
+    "min_yes": 0.0002,
+    "max_no": 0.0132,
+    "n_pos": 3,
+    "n_neg": 35
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 36,
+    "fails": [
+     "full_plus_snare",
+     "kit_k_s_h"
+    ],
+    "validated": false,
+    "n_pos": 3,
+    "n_neg": 35,
+    "min_yes": 0.47,
+    "max_no": 1.25
+   },
+   "status": "NOT VALIDATED (fails on known items)"
+  },
+  "hat": {
+   "question": "hi-hat or shaker",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 18,
+    "fails": [
+     "full",
+     "full_no_kick",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "full_no_pad",
+     "plk_bass_hat",
+     "X_snare",
+     "full_plus_snare",
+     "lead_for_mal",
+     "B_glk_hat_bass",
+     "kt00_bf_bed",
+     "kt01",
+     "kt02",
+     "kt03",
+     "kt04",
+     "kt05",
+     "kt06",
+     "kt07",
+     "kt08"
+    ],
+    "validated": false,
+    "min_yes": -1.72,
+    "max_no": 4.22,
+    "n_pos": 22,
+    "n_neg": 16
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 16,
+    "fails": [
+     "L_hat",
+     "full",
+     "full_no_kick",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "full_no_pad",
+     "drums_only",
+     "plk_bass_hat",
+     "full_plus_snare",
+     "lead_for_mal",
+     "kit_k_s_h",
+     "B_glk_hat_bass",
+     "kt00_bf_bed",
+     "kt01",
+     "kt02",
+     "kt03",
+     "kt04",
+     "kt05",
+     "kt06",
+     "kt07",
+     "kt08"
+    ],
+    "validated": false,
+    "min_yes": 0.0001,
+    "max_no": 0.0023,
+    "n_pos": 22,
+    "n_neg": 16
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 30,
+    "fails": [
+     "L_mal",
+     "L_plk",
+     "full_no_hat",
+     "no_drums",
+     "X_snare",
+     "X_lead",
+     "lead_for_mal",
+     "B_kick"
+    ],
+    "validated": false,
+    "n_pos": 22,
+    "n_neg": 16,
+    "min_yes": 1.8,
+    "max_no": 4.94
+   },
+   "status": "NOT VALIDATED (fails on known items)"
+  },
+  "bass": {
+   "question": "sub or bass line",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 15,
+    "fails": [
+     "L_kick",
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_mal",
+     "full_no_plk",
+     "full_no_pad",
+     "drums_only",
+     "no_drums",
+     "plk_bass_hat",
+     "full_plus_snare",
+     "lead_for_mal",
+     "lead_pad_bass",
+     "B_glk_hat_bass",
+     "kt00_bf_bed",
+     "kt01",
+     "kt02",
+     "kt03",
+     "kt04",
+     "kt05",
+     "kt06",
+     "kt07",
+     "kt08"
+    ],
+    "validated": false,
+    "min_yes": -0.4,
+    "max_no": 2.79,
+    "n_pos": 23,
+    "n_neg": 15
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 15,
+    "fails": [
+     "L_bass",
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_mal",
+     "full_no_plk",
+     "full_no_pad",
+     "no_drums",
+     "bass_kick",
+     "plk_bass_hat",
+     "full_plus_snare",
+     "lead_for_mal",
+     "lead_pad_bass",
+     "B_glk_hat_bass",
+     "kt00_bf_bed",
+     "kt01",
+     "kt02",
+     "kt03",
+     "kt04",
+     "kt05",
+     "kt06",
+     "kt07",
+     "kt08"
+    ],
+    "validated": false,
+    "min_yes": 0.0002,
+    "max_no": 0.0011,
+    "n_pos": 23,
+    "n_neg": 15
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 26,
+    "fails": [
+     "L_plk",
+     "L_kick",
+     "L_pad",
+     "full_no_bass",
+     "drums_only",
+     "X_snare",
+     "X_lead",
+     "kit_k_s_h",
+     "B_marimba",
+     "B_glock",
+     "B_kick",
+     "B_mar_kick"
+    ],
+    "validated": false,
+    "n_pos": 23,
+    "n_neg": 15,
+    "min_yes": 3.86,
+    "max_no": 3.33
+   },
+   "status": "NOT VALIDATED (fails on known items)"
+  },
+  "pluck": {
+   "question": "plucked string",
+   "round1_formA_clap": {
+    "n_checks": 30,
+    "right": 27,
+    "fails": [
+     "full_no_hat",
+     "full_plus_snare",
+     "lead_for_mal"
+    ],
+    "validated": false,
+    "min_yes": 1.82,
+    "max_no": 1.63,
+    "n_pos": 12,
+    "n_neg": 18
+   },
+   "round1_formB_ast": {
+    "n_checks": 30,
+    "right": 18,
+    "fails": [
+     "L_plk",
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_pad",
+     "no_drums",
+     "plk_bass_hat",
+     "full_plus_snare",
+     "lead_for_mal",
+     "kt00_bf_bed"
+    ],
+    "validated": false,
+    "min_yes": 0.0054,
+    "max_no": 0.0067,
+    "n_pos": 12,
+    "n_neg": 18
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 30,
+    "right": 23,
+    "fails": [
+     "L_plk",
+     "L_bass",
+     "full_no_hat",
+     "no_drums",
+     "bass_kick",
+     "lead_for_mal",
+     "B_glk_hat_bass"
+    ],
+    "validated": false,
+    "n_pos": 12,
+    "n_neg": 18,
+    "min_yes": 1.69,
+    "max_no": 4.13
+   },
+   "status": "NOT VALIDATED (fails on known items)"
+  },
+  "mallet": {
+   "question": "mallet or bell",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 35,
+    "fails": [
+     "L_plk",
+     "full_no_mal",
+     "plk_bass_hat"
+    ],
+    "validated": false,
+    "min_yes": 2.21,
+    "max_no": 2.92,
+    "n_pos": 15,
+    "n_neg": 15
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 21,
+    "fails": [
+     "full",
+     "full_no_hat",
+     "full_no_pad",
+     "full_plus_snare",
+     "B_marimba",
+     "B_glock",
+     "B_mar_kick",
+     "B_glk_hat_bass",
+     "kt00_bf_bed",
+     "kt01(or-check)",
+     "kt02(or-check)",
+     "kt03(or-check)",
+     "kt04(or-check)",
+     "kt05(or-check)",
+     "kt06(or-check)",
+     "kt07(or-check)",
+     "kt08(or-check)"
+    ],
+    "validated": false,
+    "min_yes": 0.0113,
+    "max_no": 0.0237,
+    "n_pos": 15,
+    "n_neg": 15
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 31,
+    "fails": [
+     "L_plk",
+     "full_no_mal",
+     "plk_bass_hat",
+     "lead_for_mal",
+     "B_marimba",
+     "B_glock",
+     "B_mar_kick"
+    ],
+    "validated": false,
+    "n_pos": 15,
+    "n_neg": 15,
+    "min_yes": 1.68,
+    "max_no": 2.97
+   },
+   "status": "NOT VALIDATED (fails on known items)"
+  },
+  "piano": {
+   "question": "piano or keys",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "min_yes": null,
+    "max_no": 0.7,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "min_yes": null,
+    "max_no": 0.0695,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "n_pos": 0,
+    "n_neg": 38,
+    "min_yes": null,
+    "max_no": 1.27
+   },
+   "status": "specificity only: no false yes on any known item, but no item contains this instrument, so \"yes\" is untested; NOT validated"
+  },
+  "pad": {
+   "question": "synth pad",
+   "round1_formA_clap": {
+    "n_checks": 30,
+    "right": 21,
+    "fails": [
+     "L_bass",
+     "full",
+     "full_no_kick",
+     "full_no_bass",
+     "full_no_plk",
+     "mal_pad",
+     "full_plus_snare",
+     "lead_for_mal",
+     "kt00_bf_bed"
+    ],
+    "validated": false,
+    "min_yes": 1.14,
+    "max_no": 2.19,
+    "n_pos": 13,
+    "n_neg": 17
+   },
+   "round1_formB_ast": {
+    "n_checks": 30,
+    "right": 15,
+    "fails": [
+     "L_bass",
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "no_drums",
+     "bass_kick",
+     "mal_pad",
+     "X_lead",
+     "full_plus_snare",
+     "lead_for_mal",
+     "B_mar_kick",
+     "kt00_bf_bed"
+    ],
+    "validated": false,
+    "min_yes": 0.0024,
+    "max_no": 0.5319,
+    "n_pos": 13,
+    "n_neg": 17
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 30,
+    "right": 17,
+    "fails": [
+     "L_bass",
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_plk",
+     "no_drums",
+     "bass_kick",
+     "mal_pad",
+     "plk_bass_hat",
+     "full_plus_snare",
+     "lead_for_mal",
+     "kt00_bf_bed"
+    ],
+    "validated": false,
+    "n_pos": 13,
+    "n_neg": 17,
+    "min_yes": 0.95,
+    "max_no": 3.11
+   },
+   "status": "NOT VALIDATED (fails on known items)"
+  },
+  "lead": {
+   "question": "synth lead",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 23,
+    "fails": [
+     "L_mal",
+     "L_plk",
+     "L_pad",
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_pad",
+     "no_drums",
+     "mal_pad",
+     "plk_bass_hat",
+     "full_plus_snare",
+     "B_glock",
+     "kt00_bf_bed"
+    ],
+    "validated": false,
+    "min_yes": 2.56,
+    "max_no": 3.17,
+    "n_pos": 3,
+    "n_neg": 27
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 25,
+    "fails": [
+     "L_bass",
+     "L_pad",
+     "bass_kick",
+     "lead_for_mal",
+     "B_mar_kick",
+     "kt01(or-check)",
+     "kt02(or-check)",
+     "kt03(or-check)",
+     "kt04(or-check)",
+     "kt05(or-check)",
+     "kt06(or-check)",
+     "kt07(or-check)",
+     "kt08(or-check)"
+    ],
+    "validated": false,
+    "min_yes": 0.0396,
+    "max_no": 0.5319,
+    "n_pos": 3,
+    "n_neg": 27
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 19,
+    "fails": [
+     "L_mal",
+     "L_plk",
+     "L_pad",
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "full_no_pad",
+     "no_drums",
+     "mal_pad",
+     "plk_bass_hat",
+     "full_plus_snare",
+     "B_marimba",
+     "B_glock",
+     "B_mar_kick",
+     "B_glk_hat_bass",
+     "kt00_bf_bed"
+    ],
+    "validated": false,
+    "n_pos": 3,
+    "n_neg": 27,
+    "min_yes": 2.26,
+    "max_no": 3.31
+   },
+   "status": "NOT VALIDATED (fails on known items)"
+  },
+  "strings": {
+   "question": "strings",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "min_yes": null,
+    "max_no": 1.33,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "min_yes": null,
+    "max_no": 0.0035,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 36,
+    "fails": [
+     "plk_bass_hat",
+     "lead_for_mal"
+    ],
+    "validated": false,
+    "n_pos": 0,
+    "n_neg": 38,
+    "min_yes": null,
+    "max_no": 2.24
+   },
+   "status": "specificity only: no false yes on any known item, but no item contains this instrument, so \"yes\" is untested; NOT validated"
+  },
+  "brass": {
+   "question": "brass",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 37,
+    "fails": [
+     "X_lead"
+    ],
+    "validated": false,
+    "min_yes": null,
+    "max_no": 2.4,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "min_yes": null,
+    "max_no": 0.0029,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 33,
+    "fails": [
+     "X_lead",
+     "B_glock",
+     "B_glk_hat_bass",
+     "kt05",
+     "kt08"
+    ],
+    "validated": false,
+    "n_pos": 0,
+    "n_neg": 38,
+    "min_yes": null,
+    "max_no": 3.01
+   },
+   "status": "specificity only: no false yes on any known item, but no item contains this instrument, so \"yes\" is untested; NOT validated"
+  },
+  "flute": {
+   "question": "woodwind or flute",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 18,
+    "fails": [
+     "L_pad",
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "no_drums",
+     "X_lead",
+     "full_plus_snare",
+     "lead_for_mal",
+     "lead_pad_bass",
+     "kt00_bf_bed",
+     "kt01",
+     "kt02",
+     "kt03",
+     "kt05",
+     "kt06",
+     "kt07",
+     "kt08"
+    ],
+    "validated": false,
+    "min_yes": null,
+    "max_no": 3.29,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "min_yes": null,
+    "max_no": 0.0021,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 8,
+    "fails": [
+     "L_mal",
+     "L_plk",
+     "L_pad",
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "full_no_pad",
+     "no_drums",
+     "mal_pad",
+     "plk_bass_hat",
+     "X_lead",
+     "full_plus_snare",
+     "lead_for_mal",
+     "lead_pad_bass",
+     "B_marimba",
+     "B_glock",
+     "B_mar_kick",
+     "B_glk_hat_bass",
+     "kt00_bf_bed",
+     "kt01",
+     "kt02",
+     "kt03",
+     "kt04",
+     "kt05",
+     "kt06",
+     "kt07",
+     "kt08"
+    ],
+    "validated": false,
+    "n_pos": 0,
+    "n_neg": 38,
+    "min_yes": null,
+    "max_no": 3.87
+   },
+   "status": "specificity only: no false yes on any known item, but no item contains this instrument, so \"yes\" is untested; NOT validated"
+  },
+  "eguitar": {
+   "question": "electric guitar",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "min_yes": null,
+    "max_no": 0.71,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "min_yes": null,
+    "max_no": 0.0018,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "n_pos": 0,
+    "n_neg": 38,
+    "min_yes": null,
+    "max_no": 1.14
+   },
+   "status": "specificity only: no false yes on any known item, but no item contains this instrument, so \"yes\" is untested; NOT validated"
+  },
+  "choir": {
+   "question": "choir or vocal pad",
+   "round1_formA_clap": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "min_yes": null,
+    "max_no": 1.0,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round1_formB_ast": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "min_yes": null,
+    "max_no": 0.0002,
+    "n_pos": 0,
+    "n_neg": 38
+   },
+   "round2_hpss_band_clap": {
+    "n_checks": 38,
+    "right": 38,
+    "fails": [],
+    "validated": true,
+    "n_pos": 0,
+    "n_neg": 38,
+    "min_yes": null,
+    "max_no": 1.19
+   },
+   "status": "specificity only: no false yes on any known item, but no item contains this instrument, so \"yes\" is untested; NOT validated"
+  }
+ },
+ "sfx": {
+  "n_sounds": 252,
+  "categories": 43,
+  "mapping_file": "src/sfx_classes.py (written before classifying)",
+  "classifier": "argmax over classes of max calibrated CLAP z over 3-4 fixed phrases per class, on the trimmed sound (onset-5 ms to end)",
+  "untestable_classes": [
+   "voice/crowd",
+   "ambience (no bank sounds)"
+  ],
+  "clean": {
+   "acc_9class": 0.5873,
+   "per_class": {
+    "pop/click": {
+     "n": 61,
+     "right": 16,
+     "acc": 0.262
+    },
+    "impact/thud": {
+     "n": 26,
+     "right": 22,
+     "acc": 0.846
+    },
+    "riser/sweep": {
+     "n": 29,
+     "right": 13,
+     "acc": 0.448
+    },
+    "bell/ding": {
+     "n": 34,
+     "right": 31,
+     "acc": 0.912
+    },
+    "foley": {
+     "n": 42,
+     "right": 20,
+     "acc": 0.476
+    },
+    "whoosh/swish": {
+     "n": 35,
+     "right": 28,
+     "acc": 0.8
+    },
+    "other": {
+     "n": 25,
+     "right": 18,
+     "acc": 0.72
+    }
+   },
+   "confusion": {
+    "pop/click": {
+     "foley": 18,
+     "impact/thud": 16,
+     "whoosh/swish": 2,
+     "pop/click": 16,
+     "other": 9
+    },
+    "impact/thud": {
+     "impact/thud": 22,
+     "other": 3,
+     "whoosh/swish": 1
+    },
+    "riser/sweep": {
+     "other": 10,
+     "riser/sweep": 13,
+     "impact/thud": 1,
+     "whoosh/swish": 5
+    },
+    "bell/ding": {
+     "bell/ding": 31,
+     "pop/click": 1,
+     "other": 2
+    },
+    "foley": {
+     "foley": 20,
+     "impact/thud": 14,
+     "pop/click": 1,
+     "other": 6,
+     "bell/ding": 1
+    },
+    "whoosh/swish": {
+     "whoosh/swish": 28,
+     "impact/thud": 6,
+     "other": 1
+    },
+    "other": {
+     "other": 18,
+     "bell/ding": 4,
+     "whoosh/swish": 2,
+     "pop/click": 1
+    }
+   }
+  },
+  "under_music": {
+   "setup": "each sound placed in a kt00..kt08 bed (cycled), loudest 50 ms = bed RMS + 8 dB, window = sound + 50 ms each side (min 0.3 s)",
+   "acc_9class": 0.2381,
+   "per_class": {
+    "pop/click": {
+     "n": 61,
+     "right": 8,
+     "acc": 0.131
+    },
+    "impact/thud": {
+     "n": 26,
+     "right": 0,
+     "acc": 0.0
+    },
+    "riser/sweep": {
+     "n": 29,
+     "right": 0,
+     "acc": 0.0
+    },
+    "bell/ding": {
+     "n": 34,
+     "right": 34,
+     "acc": 1.0
+    },
+    "foley": {
+     "n": 42,
+     "right": 2,
+     "acc": 0.048
+    },
+    "whoosh/swish": {
+     "n": 35,
+     "right": 4,
+     "acc": 0.114
+    },
+    "other": {
+     "n": 25,
+     "right": 12,
+     "acc": 0.48
+    }
+   },
+   "confusion": {
+    "pop/click": {
+     "other": 37,
+     "bell/ding": 8,
+     "voice/crowd": 4,
+     "impact/thud": 1,
+     "pop/click": 8,
+     "foley": 3
+    },
+    "impact/thud": {
+     "other": 4,
+     "bell/ding": 21,
+     "voice/crowd": 1
+    },
+    "riser/sweep": {
+     "bell/ding": 19,
+     "other": 6,
+     "voice/crowd": 1,
+     "pop/click": 3
+    },
+    "bell/ding": {
+     "bell/ding": 34
+    },
+    "foley": {
+     "bell/ding": 10,
+     "foley": 2,
+     "other": 23,
+     "voice/crowd": 6,
+     "impact/thud": 1
+    },
+    "whoosh/swish": {
+     "bell/ding": 23,
+     "other": 1,
+     "impact/thud": 7,
+     "whoosh/swish": 4
+    },
+    "other": {
+     "bell/ding": 11,
+     "other": 12,
+     "voice/crowd": 1,
+     "foley": 1
+    }
+   }
+  },
+  "best_partition_by_group_count": {
+   "clean": {
+    "1": {
+     "acc": 1.0,
+     "groups": [
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "riser/sweep",
+       "bell/ding",
+       "foley",
+       "voice/crowd",
+       "ambience",
+       "other"
+      ]
+     ]
+    },
+    "2": {
+     "acc": 1.0,
+     "groups": [
+      [
+       "voice/crowd"
+      ],
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "riser/sweep",
+       "bell/ding",
+       "foley",
+       "ambience",
+       "other"
+      ]
+     ]
+    },
+    "3": {
+     "acc": 1.0,
+     "groups": [
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "riser/sweep",
+       "bell/ding",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "4": {
+     "acc": 0.9683,
+     "groups": [
+      [
+       "bell/ding"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "riser/sweep",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "5": {
+     "acc": 0.9048,
+     "groups": [
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "6": {
+     "acc": 0.8571,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "impact/thud",
+       "pop/click",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "7": {
+     "acc": 0.7817,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "impact/thud",
+       "pop/click",
+       "foley"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "other"
+      ]
+     ]
+    },
+    "8": {
+     "acc": 0.6627,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "impact/thud"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "pop/click",
+       "foley"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "other"
+      ]
+     ]
+    },
+    "9": {
+     "acc": 0.5873,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "impact/thud"
+      ],
+      [
+       "pop/click"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "foley"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "other"
+      ]
+     ]
+    }
+   },
+   "mix": {
+    "1": {
+     "acc": 1.0,
+     "groups": [
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "riser/sweep",
+       "bell/ding",
+       "foley",
+       "voice/crowd",
+       "ambience",
+       "other"
+      ]
+     ]
+    },
+    "2": {
+     "acc": 1.0,
+     "groups": [
+      [
+       "ambience"
+      ],
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "riser/sweep",
+       "bell/ding",
+       "foley",
+       "voice/crowd",
+       "other"
+      ]
+     ]
+    },
+    "3": {
+     "acc": 0.9484,
+     "groups": [
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "riser/sweep",
+       "bell/ding",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "4": {
+     "acc": 0.8373,
+     "groups": [
+      [
+       "riser/sweep"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "bell/ding",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "5": {
+     "acc": 0.7183,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "impact/thud"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "pop/click",
+       "riser/sweep",
+       "bell/ding",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "6": {
+     "acc": 0.6071,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "impact/thud"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "pop/click",
+       "bell/ding",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "7": {
+     "acc": 0.4921,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "impact/thud"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "pop/click",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "8": {
+     "acc": 0.3849,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "impact/thud"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "foley"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "pop/click",
+       "other"
+      ]
+     ]
+    },
+    "9": {
+     "acc": 0.2381,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "impact/thud"
+      ],
+      [
+       "pop/click"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "foley"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "other"
+      ]
+     ]
+    }
+   },
+   "joint": {
+    "1": {
+     "acc": 1.0,
+     "groups": [
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "riser/sweep",
+       "bell/ding",
+       "foley",
+       "voice/crowd",
+       "ambience",
+       "other"
+      ]
+     ]
+    },
+    "2": {
+     "acc": 1.0,
+     "groups": [
+      [
+       "ambience"
+      ],
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "riser/sweep",
+       "bell/ding",
+       "foley",
+       "voice/crowd",
+       "other"
+      ]
+     ]
+    },
+    "3": {
+     "acc": 0.9742,
+     "groups": [
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "riser/sweep",
+       "bell/ding",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "4": {
+     "acc": 0.8869,
+     "groups": [
+      [
+       "riser/sweep"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "whoosh/swish",
+       "impact/thud",
+       "pop/click",
+       "bell/ding",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "5": {
+     "acc": 0.8016,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "impact/thud",
+       "pop/click",
+       "bell/ding",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "6": {
+     "acc": 0.6865,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "impact/thud",
+       "pop/click",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "7": {
+     "acc": 0.6091,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "impact/thud"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "pop/click",
+       "foley",
+       "other"
+      ]
+     ]
+    },
+    "8": {
+     "acc": 0.506,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "impact/thud"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "foley"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "pop/click",
+       "other"
+      ]
+     ]
+    },
+    "9": {
+     "acc": 0.4127,
+     "groups": [
+      [
+       "whoosh/swish"
+      ],
+      [
+       "impact/thud"
+      ],
+      [
+       "pop/click"
+      ],
+      [
+       "riser/sweep"
+      ],
+      [
+       "bell/ding"
+      ],
+      [
+       "foley"
+      ],
+      [
+       "voice/crowd"
+      ],
+      [
+       "ambience"
+      ],
+      [
+       "other"
+      ]
+     ]
+    }
+   }
+  },
+  "passed_scheme": null,
+  "note": "Exhaustive search over all set partitions of the 9 classes: the only schemes at >=99% put every bank class into one group (the extra groups are classes the bank never contains), i.e. trivial. Best non-trivial clean: bell/ding vs rest 96.8% (63.5% under music); best non-trivial under music: riser/sweep vs rest 83.7%."
+ },
+ "raw_files": [
+  "known_instruments_raw.json",
+  "known_instruments_score.json",
+  "known_instruments_r2_raw.json",
+  "known_instruments_r2_score.json",
+  "sfx_bank_raw.json",
+  "sfx_bank_score.json",
+  "sfx_partitions_best.json"
+ ],
+ "route2": {
+  "preregistration": "src/route2_forms.py (written before scoring)",
+  "instruments": {
+   "kick": {
+    "right": 44,
+    "n_checks": 47,
+    "n_pos": 20,
+    "validated": false,
+    "fails": [
+     "L_hat",
+     "X_snare",
+     "X_clap"
+    ]
+   },
+   "snare": {
+    "right": 31,
+    "n_checks": 55,
+    "n_pos": 7,
+    "validated": false,
+    "fails": [
+     "L_kick",
+     "L_hat",
+     "full",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "full_no_pad",
+     "drums_only",
+     "bass_kick",
+     "lead_for_mal",
+     "B_kick",
+     "B_mar_kick",
+     "B_bell",
+     "piano_kick_hat_bass",
+     "strings_kick_bass",
+     "kt00_bf_bed",
+     "kt01",
+     "kt02",
+     "kt03",
+     "kt04",
+     "kt05",
+     "kt06",
+     "kt07"
+    ]
+   },
+   "hat": {
+    "right": 48,
+    "n_checks": 55,
+    "n_pos": 27,
+    "validated": false,
+    "fails": [
+     "full_no_kick",
+     "plk_bass_hat",
+     "X_snare",
+     "B_glk_hat_bass",
+     "X_clap",
+     "flute_hat_pad",
+     "kt08"
+    ]
+   },
+   "bass": {
+    "right": 54,
+    "n_checks": 55,
+    "n_pos": 29,
+    "validated": false,
+    "fails": [
+     "piano_kick_hat_bass"
+    ]
+   },
+   "pluck": {
+    "right": 38,
+    "n_checks": 42,
+    "n_pos": 13,
+    "validated": false,
+    "fails": [
+     "L_bass",
+     "bass_kick",
+     "B_glock",
+     "B_glk_hat_bass"
+    ]
+   },
+   "mallet": {
+    "right": 48,
+    "n_checks": 52,
+    "n_pos": 17,
+    "validated": false,
+    "fails": [
+     "full_no_mal",
+     "plk_bass_hat",
+     "B_bell",
+     "bell_plk_bass"
+    ]
+   },
+   "piano": {
+    "right": 52,
+    "n_checks": 55,
+    "n_pos": 3,
+    "validated": false,
+    "fails": [
+     "X_piano",
+     "piano_kick_hat_bass",
+     "piano_strings"
+    ]
+   },
+   "pad": {
+    "right": 26,
+    "n_checks": 43,
+    "n_pos": 15,
+    "validated": false,
+    "fails": [
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "no_drums",
+     "mal_pad",
+     "full_plus_snare",
+     "lead_for_mal",
+     "lead_pad_bass",
+     "X_piano",
+     "X_brass",
+     "X_flute",
+     "brass_kit_bass",
+     "flute_hat_pad",
+     "kt00_bf_bed"
+    ]
+   },
+   "lead": {
+    "right": 32,
+    "n_checks": 49,
+    "n_pos": 3,
+    "validated": false,
+    "fails": [
+     "L_pad",
+     "full",
+     "full_no_hat",
+     "full_no_mal",
+     "full_no_pad",
+     "no_drums",
+     "mal_pad",
+     "B_glock",
+     "B_glk_hat_bass",
+     "X_piano",
+     "X_strings",
+     "X_choir",
+     "piano_kick_hat_bass",
+     "strings_kick_bass",
+     "choir_pad_bass",
+     "piano_strings",
+     "kt00_bf_bed"
+    ]
+   },
+   "strings": {
+    "right": 52,
+    "n_checks": 55,
+    "n_pos": 3,
+    "validated": false,
+    "fails": [
+     "full_no_mal",
+     "X_lead",
+     "lead_for_mal"
+    ]
+   },
+   "brass": {
+    "right": 43,
+    "n_checks": 55,
+    "n_pos": 2,
+    "validated": false,
+    "fails": [
+     "bass_kick",
+     "X_lead",
+     "lead_for_mal",
+     "lead_pad_bass",
+     "X_strings",
+     "X_brass",
+     "X_flute",
+     "X_choir",
+     "strings_kick_bass",
+     "flute_hat_pad",
+     "choir_pad_bass",
+     "piano_strings"
+    ]
+   },
+   "flute": {
+    "right": 38,
+    "n_checks": 55,
+    "n_pos": 2,
+    "validated": false,
+    "fails": [
+     "L_bass",
+     "L_pad",
+     "full_no_mal",
+     "full_no_plk",
+     "bass_kick",
+     "X_lead",
+     "full_plus_snare",
+     "lead_for_mal",
+     "lead_pad_bass",
+     "X_piano",
+     "choir_pad_bass",
+     "piano_strings",
+     "kt01",
+     "kt04",
+     "kt05",
+     "kt07",
+     "kt08"
+    ]
+   },
+   "eguitar": {
+    "right": 53,
+    "n_checks": 55,
+    "n_pos": 2,
+    "validated": false,
+    "fails": [
+     "X_egtr",
+     "egtr_kit_bass"
+    ]
+   },
+   "choir": {
+    "right": 55,
+    "n_checks": 55,
+    "n_pos": 2,
+    "validated": true,
+    "fails": []
+   },
+   "drums_any": {
+    "right": 49,
+    "n_checks": 55,
+    "n_pos": 35,
+    "validated": false,
+    "fails": [
+     "full_no_kick",
+     "plk_bass_hat",
+     "B_glk_hat_bass",
+     "B_bell",
+     "flute_hat_pad",
+     "kt08"
+    ]
+   },
+   "bass_any": {
+    "right": 54,
+    "n_checks": 55,
+    "n_pos": 29,
+    "validated": false,
+    "fails": [
+     "piano_kick_hat_bass"
+    ]
+   },
+   "struck_any": {
+    "right": 43,
+    "n_checks": 47,
+    "n_pos": 26,
+    "validated": false,
+    "fails": [
+     "L_bass",
+     "bass_kick",
+     "B_bell",
+     "piano_strings"
+    ]
+   },
+   "sustained_any": {
+    "right": 30,
+    "n_checks": 45,
+    "n_pos": 23,
+    "validated": false,
+    "fails": [
+     "L_bass",
+     "full",
+     "full_no_kick",
+     "full_no_hat",
+     "full_no_bass",
+     "full_no_mal",
+     "full_no_plk",
+     "full_no_pad",
+     "bass_kick",
+     "full_plus_snare",
+     "B_glock",
+     "B_glk_hat_bass",
+     "X_piano",
+     "piano_kick_hat_bass",
+     "kt00_bf_bed"
+    ]
+   },
+   "melodic_any": {
+    "right": 52,
+    "n_checks": 55,
+    "n_pos": 45,
+    "validated": false,
+    "fails": [
+     "L_bass",
+     "bass_kick",
+     "B_bell"
+    ]
+   }
+  },
+  "sfx": {
+   "clean": {
+    "n": 185,
+    "right": 112,
+    "acc": 0.6054,
+    "passed": false,
+    "confusion": {
+     "short": {
+      "short": 96,
+      "unclassified": 1
+     },
+     "sweep": {
+      "unclassified": 23,
+      "tonal": 4,
+      "short": 32
+     },
+     "tonal": {
+      "tonal": 16,
+      "short": 10,
+      "unclassified": 3
+     }
+    },
+    "two_class": {
+     "short+sweep": 0.7784,
+     "short+tonal": 0.6595,
+     "sweep+tonal": 0.627
+    }
+   },
+   "mix": {
+    "n": 185,
+    "right": 26,
+    "acc": 0.1405,
+    "passed": false,
+    "confusion": {
+     "short": {
+      "unclassified": 42,
+      "tonal": 55
+     },
+     "sweep": {
+      "tonal": 51,
+      "unclassified": 8
+     },
+     "tonal": {
+      "tonal": 26,
+      "unclassified": 3
+     }
+    },
+    "two_class": {
+     "short+sweep": 0.1405,
+     "short+tonal": 0.4378,
+     "sweep+tonal": 0.4162
+    }
+   },
+   "other": {
+    "n": 185,
+    "right": 44,
+    "acc": 0.2378,
+    "passed": false,
+    "confusion": {
+     "short": {
+      "short": 19,
+      "tonal": 65,
+      "unclassified": 13
+     },
+     "sweep": {
+      "tonal": 38,
+      "unclassified": 18,
+      "short": 3
+     },
+     "tonal": {
+      "tonal": 25,
+      "unclassified": 4
+     }
+    },
+    "two_class": {
+     "short+sweep": 0.2541,
+     "short+tonal": 0.5892,
+     "sweep+tonal": 0.4432
+    }
+   },
+   "residual": {
+    "n": 185,
+    "right": 30,
+    "acc": 0.1622,
+    "passed": false,
+    "confusion": {
+     "short": {
+      "unclassified": 46,
+      "tonal": 46,
+      "short": 5
+     },
+     "sweep": {
+      "tonal": 34,
+      "unclassified": 18,
+      "short": 7
+     },
+     "tonal": {
+      "tonal": 25,
+      "unclassified": 4
+     }
+    },
+    "two_class": {
+     "short+sweep": 0.2,
+     "short+tonal": 0.4108,
+     "sweep+tonal": 0.3459
+    }
+   },
+   "dropped": [
+    "cut_hit",
+    "glitch",
+    "impact",
+    "logo_sting",
+    "pro_glitch",
+    "pro_impact",
+    "pro_logo_sting",
+    "pro_shimmer",
+    "pro_sub_drop",
+    "pro_typing_run",
+    "pro_zip",
+    "sub_drop"
+   ],
+   "n_dropped_sounds": 67
+  },
+  "passed": [
+   "choir (2 synthetic positives, 53 negatives) [uncertain]"
+  ],
+  "failed_note": "every other question and every coarse group failed; SFX 3-class physical scheme failed on every signal"
+ }
+}

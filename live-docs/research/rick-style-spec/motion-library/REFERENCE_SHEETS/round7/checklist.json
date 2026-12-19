@@ -1,0 +1,134 @@
+[
+ {
+  "combo": "look_back_shrug",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "height_dev_with_motion": 2.1,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_look_back_shrug.jpg"
+ },
+ {
+  "combo": "startle_recoil",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 1.3,
+  "height_dev_with_motion": 8.9,
+  "parts": [
+   "arms",
+   "fx",
+   "head",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_startle_recoil.jpg"
+ },
+ {
+  "combo": "double_take",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.9,
+  "height_dev_with_motion": 12.8,
+  "parts": [
+   "arms",
+   "fx",
+   "head",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_double_take.jpg"
+ },
+ {
+  "combo": "clap",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.7,
+  "height_dev_with_motion": 0.7,
+  "parts": [
+   "arms",
+   "fx",
+   "head"
+  ],
+  "ricks": 2,
+  "sheet": "REF_clap.jpg"
+ },
+ {
+  "combo": "cross_arms_huff",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 1.2,
+  "height_dev_with_motion": 4.0,
+  "parts": [
+   "arms",
+   "fx",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_cross_arms_huff.jpg"
+ },
+ {
+  "combo": "think_chin",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "height_dev_with_motion": 0.1,
+  "parts": [
+   "arms",
+   "fx",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_think_chin.jpg"
+ },
+ {
+  "combo": "turn_away_back",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "height_dev_with_motion": 0.1,
+  "parts": [
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_turn_away_back.jpg"
+ },
+ {
+  "combo": "jog",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.9,
+  "height_dev_with_motion": 13.1,
+  "parts": [
+   "arms",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_jog.jpg"
+ },
+ {
+  "combo": "sprint",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 2.6,
+  "height_dev_with_motion": 15.4,
+  "parts": [
+   "arms",
+   "fx",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_sprint.jpg"
+ }
+]

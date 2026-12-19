@@ -1,0 +1,810 @@
+{
+ "video": "14_VS1Z_Q-Klt8",
+ "sampled_shots": [
+  1,
+  3,
+  18
+ ],
+ "items": [
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "end boundary first frame",
+   "recorded": "93",
+   "remeasured": "93",
+   "tolerance": "start +/-2 f",
+   "agree": true,
+   "note": "diff spike 47.8 at f93 vs ~1-2 around it; strip s1 (2.9-3.3 s)"
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "end boundary blend length",
+   "recorded": "0",
+   "remeasured": "0",
+   "tolerance": "len +/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "end boundary type",
+   "recorded": "hard cut",
+   "remeasured": "hard cut",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "duration (frames)",
+   "recorded": "92 (3.067 s; analysis.md shot list)",
+   "remeasured": "92",
+   "tolerance": "+/-3 f",
+   "agree": true,
+   "note": "boundary = 93-1+0 = 92"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "start boundary first frame",
+   "recorded": "161",
+   "remeasured": "161",
+   "tolerance": "start +/-2 f",
+   "agree": true,
+   "note": "strip s2 (5.0-5.57 s): f160 (5.267 s) zoomed scholar mid-whip, f161 (5.301 s) blurred throne hall; no frame holds both images"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "start boundary blend length",
+   "recorded": "0",
+   "remeasured": "0",
+   "tolerance": "len +/-2 f",
+   "agree": true,
+   "note": "whip motion f158-172 (flow 20-56 px/f), but the picture swap is one frame"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "start boundary type",
+   "recorded": "hard cut (hidden in whip)",
+   "remeasured": "hard cut",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "end boundary first frame",
+   "recorded": "223",
+   "remeasured": "223",
+   "tolerance": "start +/-2 f",
+   "agree": true,
+   "note": "strip s3 (7.3-7.7 s): f222 clean, f223 faint ghost, f228 faint ghost, f229 clean"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "end boundary blend length",
+   "recorded": "6",
+   "remeasured": "6 (f223-f228)",
+   "tolerance": "len +/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "end boundary type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "duration (frames)",
+   "recorded": "65 (161-225; 2.167 s)",
+   "remeasured": "65",
+   "tolerance": "+/-3 f",
+   "agree": true,
+   "note": "0-based boundaries 160 and 225"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "start boundary first frame",
+   "recorded": "1454",
+   "remeasured": "1454 (+/-2; soft S-curve, haze lift begins ~1452-1454, interior bars first visible f1456)",
+   "tolerance": "start +/-2 f",
+   "agree": true,
+   "note": "strips s18a_1..3 (48.2-48.74 s); [uncertain] endpoints of this slow fade; weight fit with moving endpoints unreliable"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "start boundary blend length",
+   "recorded": "10",
+   "remeasured": "10-11 (to ~f1463-1464)",
+   "tolerance": "len +/-2 f",
+   "agree": true,
+   "note": "interior looks clean by f1463-1464 (48.668-48.70 s)"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "start boundary type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "end boundary first frame",
+   "recorded": "1666",
+   "remeasured": "1666",
+   "tolerance": "start +/-2 f",
+   "agree": true,
+   "note": "strip s18c (55.4-55.73 s): f1665 (55.467) clean lamp, f1666 (55.500) dragon ghost"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "end boundary blend length",
+   "recorded": "6",
+   "remeasured": "6 (f1666-f1671)",
+   "tolerance": "len +/-2 f",
+   "agree": true,
+   "note": "f1672 (55.667 s) clean"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "end boundary type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "duration (frames)",
+   "recorded": "210 (1459-1668; 7.0 s)",
+   "remeasured": "210 (1458 -> 1668 by 0-based midpoints)",
+   "tolerance": "+/-3 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "caption text (frame 46)",
+   "recorded": "not recorded",
+   "remeasured": "a dragon's",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "caption word count",
+   "recorded": "not recorded",
+   "remeasured": 2,
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "caption cap/ascender height px @1920H",
+   "recorded": "not recorded",
+   "remeasured": "54 (ascender letter 'd', white-fill rows 1323-1376, vertical scan on 1080x1920 frame)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "caption baseline y % H",
+   "recorded": "not recorded",
+   "remeasured": "71.7 (bottom row of x-height letters 1376 -> (1376+1)/1920)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "mean luma 0-1",
+   "recorded": "not recorded",
+   "remeasured": "0.520 (Rec.709; Rec.601 0.523)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "caption text (frame 193)",
+   "recorded": "not recorded",
+   "remeasured": "burst",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "caption word count",
+   "recorded": "not recorded",
+   "remeasured": 1,
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "caption cap/ascender height px @1920H",
+   "recorded": "not recorded",
+   "remeasured": "54 (ascender letter 'b', white-fill rows 1323-1376, vertical scan on 1080x1920 frame)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "caption baseline y % H",
+   "recorded": "not recorded",
+   "remeasured": "71.7 (bottom row of x-height letters 1376 -> (1376+1)/1920)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "mean luma 0-1",
+   "recorded": "not recorded",
+   "remeasured": "0.330 (Rec.709; Rec.601 0.341)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption text (frame 1560)",
+   "recorded": "not recorded",
+   "remeasured": "dragon,",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption word count",
+   "recorded": "not recorded",
+   "remeasured": 1,
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption cap/ascender height px @1920H",
+   "recorded": "not recorded",
+   "remeasured": "54 (ascender letter 'd', white-fill rows 1323-1376, vertical scan on 1080x1920 frame)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption baseline y % H",
+   "recorded": "not recorded",
+   "remeasured": "71.7 (bottom row of x-height letters 1376 -> (1376+1)/1920)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "mean luma 0-1",
+   "recorded": "not recorded",
+   "remeasured": "0.412 (Rec.709; Rec.601 0.418)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "largest head width % W",
+   "recorded": "not recorded",
+   "remeasured": "no character (gold dragon sculpture only)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "largest head width % W",
+   "recorded": "not recorded",
+   "remeasured": "no character (jar interior only)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "largest head width % W",
+   "recorded": "not recorded",
+   "remeasured": "outer silhouette incl. outline ~29.4 % (x 392-709, 318 px); fill-only ~27.0 % (x 399-690) [uncertain: right edge has a thick dark crescent]",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "head outline width px",
+   "recorded": "not recorded",
+   "remeasured": "n/a (no character)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "head outline width px",
+   "recorded": "not recorded",
+   "remeasured": "n/a (no character)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "head outline width px",
+   "recorded": "not recorded",
+   "remeasured": "3 scans on left edge, rows y=880/910/920, threshold luma<90: 7, 7, 7; median 7 px (outline luma ~11-60, fill ~247)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "camera moves (a) fast >2 px/f and (b) all",
+   "recorded": "not recorded",
+   "remeasured": "(a) 2 (f20-31 peak ~22 px/f; f58-80 whip, peak flow >100 px/f [uncertain: tracker saturates]); (b) ~4-5 with slow drifts f2-19, f32-52, f81-92 [uncertain]",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "camera moves (a) fast >2 px/f and (b) all",
+   "recorded": "not recorded",
+   "remeasured": "(a) 2 (whip exit f162-172 peak 56 px/f; move f184-207 peak 10.8 px/f); (b) 3 incl. small drift f175-178 (0.4 px/f) [uncertain]",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "camera moves (a) fast >2 px/f and (b) all",
+   "recorded": "not recorded",
+   "remeasured": "(a) 6 (peaks ~8, 17, 5.6, 14, 5.8, 43 px/f: f1465-83, 1490-1537, 1538-69, 1571-1603, 1605-41, 1643-65); (b) 6 [uncertain: median feature flow through a rotating interior view]",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 1,
+   "field": "camera static >45 f (background <0.3 px/f)",
+   "recorded": "not recorded",
+   "remeasured": "no: longest <0.3 px/f run f32-41 (10 f)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 3,
+   "field": "camera static >45 f (background <0.3 px/f)",
+   "recorded": "not recorded",
+   "remeasured": "no: longest <0.3 px/f run ~15 f (f208-222)",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "camera static >45 f (background <0.3 px/f)",
+   "recorded": "not recorded",
+   "remeasured": "no: longest <0.3 px/f run ~3 f",
+   "tolerance": "per verify.md/definitions",
+   "agree": null,
+   "note": "not recorded in analyst files (analysis.md, pacing.json, joins.verified.csv); own value shown"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "number of shots",
+   "recorded": 21,
+   "remeasured": 21.0,
+   "tolerance": "exact",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "ASL s",
+   "recorded": 3.087,
+   "remeasured": 3.0873,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "median s",
+   "recorded": 2.8,
+   "remeasured": 2.8,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "min s",
+   "recorded": 1.317,
+   "remeasured": 1.3167,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "max s",
+   "recorded": 7.0,
+   "remeasured": 7.0,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "P10 s",
+   "recorded": 2.067,
+   "remeasured": 2.0667,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "P90 s",
+   "recorded": 4.317,
+   "remeasured": 4.3167,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "shots per min",
+   "recorded": 19.43,
+   "remeasured": 19.4344,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share <1 s",
+   "recorded": 0.0,
+   "remeasured": 0.0,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share <2 s",
+   "recorded": 0.095,
+   "remeasured": 0.0952,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share >4 s",
+   "recorded": 0.19,
+   "remeasured": 0.1905,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins per 10 s",
+   "recorded": 3.08,
+   "remeasured": 3.0848,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins len_f<=3 (fast_or_hard)",
+   "recorded": 2,
+   "remeasured": 2.0,
+   "tolerance": "exact",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins len_f>3 (dissolves)",
+   "recorded": 18,
+   "remeasured": 18.0,
+   "tolerance": "exact",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "median len of joins >3 f",
+   "recorded": 6.0,
+   "remeasured": 6.0,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "number of joins",
+   "recorded": 20,
+   "remeasured": 20,
+   "tolerance": "exact",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "narration words",
+   "recorded": 237,
+   "remeasured": 237,
+   "tolerance": "exact",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "words per second",
+   "recorded": 3.65,
+   "remeasured": 3.6456,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "seconds last word start to end",
+   "recorded": 0.273,
+   "remeasured": 0.2733,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/pb.py from joins.verified.csv, frame count 1945, words file (237 non-empty lines)"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix integrated LUFS (original.wav)",
+   "recorded": -14.1,
+   "remeasured": "-14.051 (ffmpeg ebur128, metadata) ; pyloudnorm -14.095",
+   "tolerance": "0.5",
+   "agree": true,
+   "note": "own commands; /root/work/zoom/verify/pc.py, pc2.py"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix LRA LU",
+   "recorded": 2.1,
+   "remeasured": "2.1 (ffmpeg ebur128)",
+   "tolerance": "0.5",
+   "agree": true,
+   "note": "own commands; /root/work/zoom/verify/pc.py, pc2.py"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix true peak dBTP",
+   "recorded": -2.2,
+   "remeasured": "-2.2 (ffmpeg ebur128 peak=true)",
+   "tolerance": "0.5",
+   "agree": true,
+   "note": "own commands; /root/work/zoom/verify/pc.py, pc2.py"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "vocals stem LUFS",
+   "recorded": -14.29,
+   "remeasured": "-14.245 (ffmpeg); -14.289 (pyloudnorm)",
+   "tolerance": "0.5",
+   "agree": true,
+   "note": "own commands; /root/work/zoom/verify/pc.py, pc2.py"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music stem LUFS",
+   "recorded": -28.58,
+   "remeasured": "-28.536 (ffmpeg); -28.579 (pyloudnorm)",
+   "tolerance": "0.5",
+   "agree": true,
+   "note": "own commands; /root/work/zoom/verify/pc.py, pc2.py"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "VO minus music gap dB (integrated)",
+   "recorded": 14.29,
+   "remeasured": "14.291 (ffmpeg); 14.290 (pyloudnorm)",
+   "tolerance": "1.0",
+   "agree": true,
+   "note": "own commands; /root/work/zoom/verify/pc.py, pc2.py"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "tempo BPM",
+   "recorded": 95.7,
+   "remeasured": "beat_track hop512 95.703; feature.tempo hop512 95.703; beat_track hop256 97.509; feature.tempo hop256 97.509 (3/3 within 2 %)",
+   "tolerance": "2 % ; >=2 of 3 estimators",
+   "agree": true,
+   "note": "own commands; /root/work/zoom/verify/pc.py, pc2.py"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "key",
+   "recorded": "D minor",
+   "remeasured": "D minor (chroma_stft + K-S, r=0.754; next D major 0.610); D minor (chroma_cens, r=0.890)",
+   "tolerance": "exact",
+   "agree": true,
+   "note": "own commands; /root/work/zoom/verify/pc.py, pc2.py"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music level range dB",
+   "recorded": 15.52,
+   "remeasured": "15.39 (pyloudnorm K-weighted, 3 s windows, hop 1 s); 16.86 (plain RMS 3 s)",
+   "tolerance": "3 dB",
+   "agree": true,
+   "note": "own commands; /root/work/zoom/verify/pc.py, pc2.py"
+  }
+ ],
+ "summary": {
+  "counted": 46,
+  "agree": 46,
+  "pct": 100.0,
+  "by_part": {
+   "A": [
+    18,
+    18
+   ],
+   "B": [
+    19,
+    19
+   ],
+   "C": [
+    9,
+    9
+   ]
+  }
+ },
+ "extra_check_music_loudness": {
+  "question": "music stem loudness of 14_VS1Z_Q-Klt8 vs 10_GM9UKnZ6JFw both -28.58 LUFS",
+  "pyloudnorm": {
+   "v14": -28.579,
+   "v10": -28.58,
+   "v14_exact": -28.57923,
+   "v10_exact": -28.579572
+  },
+  "ffmpeg_ebur128": {
+   "v14": -28.536,
+   "v10": -28.532
+  },
+  "md5": {
+   "v14": "b81aa47d15110a3c3f90f075aeb37c17",
+   "v10": "1a20bb663dfc3e8d2a7f635b2e3abe26"
+  },
+  "duration_s": {
+   "v14": 64.9,
+   "v10": 59.559
+  },
+  "size_bytes": {
+   "v14": 11448398,
+   "v10": 10506318
+  },
+  "peak_dBFS": {
+   "v14": -3.07,
+   "v10": -6.154
+  },
+  "rms_dBFS": {
+   "v14": -30.259,
+   "v10": -33.077
+  },
+  "LRA_ffmpeg": {
+   "v14": 10.5,
+   "v10": 11.0
+  },
+  "waveform_corr_samplewise": -0.0016,
+  "envelope_corr_100ms": -0.12,
+  "other_stems": {
+   "original_pyln": {
+    "v14": -14.095,
+    "v10": -14.072
+   },
+   "vocals_pyln": {
+    "v14": -14.289,
+    "v10": -14.254
+   }
+  },
+  "identity": "music.wav == original.wav - vocals.wav in both videos (least-squares gain 1.000, corr 1.000, LUFS of residual -28.579 / -28.580)",
+  "verdict": "equality is real (to 0.001 LU pyloudnorm, 0.004 LU ffmpeg), not a per-file normalization in the separator: files differ, peaks differ by 3.1 dB, and the vocals stems are not equal (-14.289 vs -14.254). It is a property of the two source mixes (both masters sit at -14.1 LUFS and have the same VO-to-bed ratio within 0.04 dB), so the residual is the same level. A coincidence of that tightness is not proven impossible; the shared-template explanation is [uncertain]."
+ }
+}

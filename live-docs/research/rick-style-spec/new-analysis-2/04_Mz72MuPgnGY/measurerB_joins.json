@@ -1,0 +1,1135 @@
+{
+ "video": "04_Mz72MuPgnGY",
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg",
+  "sheet_f0433-0456.jpg",
+  "sheet_f0457-0480.jpg",
+  "sheet_f0481-0504.jpg",
+  "sheet_f0505-0528.jpg",
+  "sheet_f0529-0552.jpg",
+  "sheet_f0553-0576.jpg",
+  "sheet_f0577-0600.jpg",
+  "sheet_f0601-0624.jpg",
+  "sheet_f0625-0648.jpg",
+  "sheet_f0649-0672.jpg",
+  "sheet_f0673-0696.jpg",
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg",
+  "sheet_f0745-0768.jpg",
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg",
+  "sheet_f0817-0840.jpg",
+  "sheet_f0841-0864.jpg",
+  "sheet_f0865-0888.jpg",
+  "sheet_f0889-0912.jpg",
+  "sheet_f0913-0936.jpg",
+  "sheet_f0937-0960.jpg",
+  "sheet_f0961-0984.jpg",
+  "sheet_f0985-1008.jpg",
+  "sheet_f1009-1032.jpg",
+  "sheet_f1033-1056.jpg",
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg",
+  "sheet_f1105-1128.jpg",
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg",
+  "sheet_f1249-1272.jpg",
+  "sheet_f1273-1296.jpg",
+  "sheet_f1297-1320.jpg",
+  "sheet_f1321-1344.jpg",
+  "sheet_f1345-1368.jpg",
+  "sheet_f1369-1392.jpg",
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg",
+  "sheet_f1489-1512.jpg",
+  "sheet_f1513-1536.jpg",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg",
+  "sheet_f1585-1608.jpg",
+  "sheet_f1609-1632.jpg",
+  "sheet_f1633-1656.jpg",
+  "sheet_f1657-1680.jpg",
+  "sheet_f1681-1704.jpg",
+  "sheet_f1705-1728.jpg",
+  "sheet_f1729-1752.jpg",
+  "sheet_f1753-1776.jpg",
+  "sheet_f1777-1800.jpg",
+  "sheet_f1801-1824.jpg",
+  "sheet_f1825-1848.jpg",
+  "sheet_f1849-1872.jpg",
+  "sheet_f1873-1896.jpg",
+  "sheet_f1897-1920.jpg",
+  "sheet_f1921-1937.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 177,
+   "len_f": 11,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 381,
+   "len_f": 10,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 492,
+   "len_f": 9,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 561,
+   "len_f": 14,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 678,
+   "len_f": 11,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 809,
+   "len_f": 10,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 895,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 922,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1099,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1169,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1283,
+   "len_f": 9,
+   "type": "match dissolve"
+  },
+  {
+   "first_blend_frame": 1495,
+   "len_f": 7,
+   "type": "match dissolve"
+  },
+  {
+   "first_blend_frame": 1572,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1677,
+   "len_f": 8,
+   "type": "dissolve"
+  }
+ ],
+ "captions": [
+  {
+   "on": 1,
+   "off": 4,
+   "text": "He"
+  },
+  {
+   "on": 5,
+   "off": 12,
+   "text": "poured"
+  },
+  {
+   "on": 13,
+   "off": 25,
+   "text": "cooking"
+  },
+  {
+   "on": 26,
+   "off": 32,
+   "text": "oil"
+  },
+  {
+   "on": 33,
+   "off": 37,
+   "text": "into"
+  },
+  {
+   "on": 38,
+   "off": 53,
+   "text": "the sea"
+  },
+  {
+   "on": 54,
+   "off": 59,
+   "text": "with"
+  },
+  {
+   "on": 60,
+   "off": 72,
+   "text": "a pirate"
+  },
+  {
+   "on": 73,
+   "off": 80,
+   "text": "ship"
+  },
+  {
+   "on": 81,
+   "off": 90,
+   "text": "so"
+  },
+  {
+   "on": 91,
+   "off": 99,
+   "text": "close"
+  },
+  {
+   "on": 100,
+   "off": 110,
+   "text": "behind"
+  },
+  {
+   "on": 111,
+   "off": 115,
+   "text": "them"
+  },
+  {
+   "on": 116,
+   "off": 123,
+   "text": "he could"
+  },
+  {
+   "on": 124,
+   "off": 130,
+   "text": "hear"
+  },
+  {
+   "on": 131,
+   "off": 133,
+   "text": "the"
+  },
+  {
+   "on": 134,
+   "off": 145,
+   "text": "pirates"
+  },
+  {
+   "on": 146,
+   "off": 165,
+   "text": "laughing."
+  },
+  {
+   "on": 166,
+   "off": 170,
+   "text": "His"
+  },
+  {
+   "on": 171,
+   "off": 180,
+   "text": "captain"
+  },
+  {
+   "on": 181,
+   "off": 190,
+   "text": "grabs"
+  },
+  {
+   "on": 191,
+   "off": 198,
+   "text": "him by"
+  },
+  {
+   "on": 199,
+   "off": 200,
+   "text": "the"
+  },
+  {
+   "on": 201,
+   "off": 211,
+   "text": "collar"
+  },
+  {
+   "on": 212,
+   "off": 214,
+   "text": "and"
+  },
+  {
+   "on": 215,
+   "off": 225,
+   "text": "goes,"
+  },
+  {
+   "on": 226,
+   "off": 231,
+   "text": "We're"
+  },
+  {
+   "on": 232,
+   "off": 237,
+   "text": "about"
+  },
+  {
+   "on": 238,
+   "off": 245,
+   "text": "to get"
+  },
+  {
+   "on": 246,
+   "off": 260,
+   "text": "boarded"
+  },
+  {
+   "on": 261,
+   "off": 265,
+   "text": "and"
+  },
+  {
+   "on": 266,
+   "off": 270,
+   "text": "you're"
+  },
+  {
+   "on": 271,
+   "off": 295,
+   "text": "making soup?"
+  },
+  {
+   "on": 296,
+   "off": 300,
+   "text": "But"
+  },
+  {
+   "on": 301,
+   "off": 311,
+   "text": "he doesn't"
+  },
+  {
+   "on": 312,
+   "off": 316,
+   "text": "even"
+  },
+  {
+   "on": 317,
+   "off": 323,
+   "text": "look"
+  },
+  {
+   "on": 324,
+   "off": 331,
+   "text": "up."
+  },
+  {
+   "on": 332,
+   "off": 341,
+   "text": "He just"
+  },
+  {
+   "on": 342,
+   "off": 352,
+   "text": "points"
+  },
+  {
+   "on": 353,
+   "off": 358,
+   "text": "at the"
+  },
+  {
+   "on": 359,
+   "off": 365,
+   "text": "black"
+  },
+  {
+   "on": 366,
+   "off": 382,
+   "text": "clouds"
+  },
+  {
+   "on": 383,
+   "off": 396,
+   "text": "steer"
+  },
+  {
+   "on": 397,
+   "off": 403,
+   "text": "into"
+  },
+  {
+   "on": 404,
+   "off": 423,
+   "text": "the storm."
+  },
+  {
+   "on": 424,
+   "off": 437,
+   "text": "The captain"
+  },
+  {
+   "on": 438,
+   "off": 448,
+   "text": "yells"
+  },
+  {
+   "on": 449,
+   "off": 452,
+   "text": "that"
+  },
+  {
+   "on": 453,
+   "off": 457,
+   "text": "they'll"
+  },
+  {
+   "on": 458,
+   "off": 468,
+   "text": "never"
+  },
+  {
+   "on": 469,
+   "off": 484,
+   "text": "survive"
+  },
+  {
+   "on": 485,
+   "off": 493,
+   "text": "it, and"
+  },
+  {
+   "on": 494,
+   "off": 497,
+   "text": "all"
+  },
+  {
+   "on": 498,
+   "off": 506,
+   "text": "he gets"
+  },
+  {
+   "on": 507,
+   "off": 525,
+   "text": "back is"
+  },
+  {
+   "on": 526,
+   "off": 539,
+   "text": "trust"
+  },
+  {
+   "on": 540,
+   "off": 556,
+   "text": "the oil."
+  },
+  {
+   "on": 557,
+   "off": 560,
+   "text": "But"
+  },
+  {
+   "on": 561,
+   "off": 573,
+   "text": "then a"
+  },
+  {
+   "on": 574,
+   "off": 590,
+   "text": "grappling"
+  },
+  {
+   "on": 591,
+   "off": 595,
+   "text": "hook"
+  },
+  {
+   "on": 596,
+   "off": 609,
+   "text": "clangs"
+  },
+  {
+   "on": 610,
+   "off": 613,
+   "text": "off"
+  },
+  {
+   "on": 614,
+   "off": 630,
+   "text": "the railing."
+  },
+  {
+   "on": 631,
+   "off": 634,
+   "text": "So"
+  },
+  {
+   "on": 635,
+   "off": 648,
+   "text": "the captain"
+  },
+  {
+   "on": 649,
+   "off": 657,
+   "text": "turns"
+  },
+  {
+   "on": 658,
+   "off": 660,
+   "text": "the"
+  },
+  {
+   "on": 661,
+   "off": 670,
+   "text": "wheel."
+  },
+  {
+   "on": 671,
+   "off": 676,
+   "text": "And the"
+  },
+  {
+   "on": 677,
+   "off": 690,
+   "text": "pirates"
+  },
+  {
+   "on": 691,
+   "off": 701,
+   "text": "couldn't"
+  },
+  {
+   "on": 702,
+   "off": 722,
+   "text": "be happier."
+  },
+  {
+   "on": 723,
+   "off": 736,
+   "text": "Why waste"
+  },
+  {
+   "on": 737,
+   "off": 756,
+   "text": "a cannonball"
+  },
+  {
+   "on": 757,
+   "off": 773,
+   "text": "when the storm"
+  },
+  {
+   "on": 774,
+   "off": 776,
+   "text": "will"
+  },
+  {
+   "on": 777,
+   "off": 783,
+   "text": "do it"
+  },
+  {
+   "on": 784,
+   "off": 787,
+   "text": "for"
+  },
+  {
+   "on": 788,
+   "off": 801,
+   "text": "free?"
+  },
+  {
+   "on": 802,
+   "off": 814,
+   "text": "Deeper"
+  },
+  {
+   "on": 815,
+   "off": 824,
+   "text": "in"
+  },
+  {
+   "on": 825,
+   "off": 838,
+   "text": "the waves"
+  },
+  {
+   "on": 839,
+   "off": 843,
+   "text": "get"
+  },
+  {
+   "on": 844,
+   "off": 857,
+   "text": "taller"
+  },
+  {
+   "on": 858,
+   "off": 862,
+   "text": "than"
+  },
+  {
+   "on": 863,
+   "off": 878,
+   "text": "the mast"
+  },
+  {
+   "on": 879,
+   "off": 882,
+   "text": "and"
+  },
+  {
+   "on": 883,
+   "off": 893,
+   "text": "the crew"
+  },
+  {
+   "on": 894,
+   "off": 897,
+   "text": "is"
+  },
+  {
+   "on": 898,
+   "off": 908,
+   "text": "tying"
+  },
+  {
+   "on": 909,
+   "off": 920,
+   "text": "themselves"
+  },
+  {
+   "on": 921,
+   "off": 924,
+   "text": "to"
+  },
+  {
+   "on": 925,
+   "off": 939,
+   "text": "anything"
+  },
+  {
+   "on": 940,
+   "off": 949,
+   "text": "bolted"
+  },
+  {
+   "on": 950,
+   "off": 961,
+   "text": "down."
+  },
+  {
+   "on": 962,
+   "off": 966,
+   "text": "But"
+  },
+  {
+   "on": 967,
+   "off": 974,
+   "text": "he's"
+  },
+  {
+   "on": 975,
+   "off": 987,
+   "text": "still"
+  },
+  {
+   "on": 988,
+   "off": 1004,
+   "text": "pouring"
+  },
+  {
+   "on": 1005,
+   "off": 1007,
+   "text": "a"
+  },
+  {
+   "on": 1008,
+   "off": 1015,
+   "text": "little"
+  },
+  {
+   "on": 1016,
+   "off": 1019,
+   "text": "at a"
+  },
+  {
+   "on": 1020,
+   "off": 1033,
+   "text": "time."
+  },
+  {
+   "on": 1034,
+   "off": 1045,
+   "text": "Always"
+  },
+  {
+   "on": 1046,
+   "off": 1049,
+   "text": "on"
+  },
+  {
+   "on": 1050,
+   "off": 1062,
+   "text": "the side"
+  },
+  {
+   "on": 1063,
+   "off": 1076,
+   "text": "the wind is"
+  },
+  {
+   "on": 1077,
+   "off": 1084,
+   "text": "coming"
+  },
+  {
+   "on": 1085,
+   "off": 1096,
+   "text": "from."
+  },
+  {
+   "on": 1097,
+   "off": 1106,
+   "text": "Then"
+  },
+  {
+   "on": 1107,
+   "off": 1122,
+   "text": "the pirates"
+  },
+  {
+   "on": 1123,
+   "off": 1133,
+   "text": "swing"
+  },
+  {
+   "on": 1134,
+   "off": 1140,
+   "text": "into"
+  },
+  {
+   "on": 1141,
+   "off": 1152,
+   "text": "board."
+  },
+  {
+   "on": 1153,
+   "off": 1161,
+   "text": "And up"
+  },
+  {
+   "on": 1162,
+   "off": 1173,
+   "text": "ahead,"
+  },
+  {
+   "on": 1174,
+   "off": 1189,
+   "text": "a wave"
+  },
+  {
+   "on": 1190,
+   "off": 1198,
+   "text": "big"
+  },
+  {
+   "on": 1199,
+   "off": 1205,
+   "text": "enough"
+  },
+  {
+   "on": 1206,
+   "off": 1208,
+   "text": "to"
+  },
+  {
+   "on": 1209,
+   "off": 1221,
+   "text": "swallow"
+  },
+  {
+   "on": 1222,
+   "off": 1232,
+   "text": "both"
+  },
+  {
+   "on": 1233,
+   "off": 1244,
+   "text": "ships"
+  },
+  {
+   "on": 1245,
+   "off": 1260,
+   "text": "rises"
+  },
+  {
+   "on": 1261,
+   "off": 1267,
+   "text": "out of"
+  },
+  {
+   "on": 1268,
+   "off": 1269,
+   "text": "the"
+  },
+  {
+   "on": 1270,
+   "off": 1283,
+   "text": "dark."
+  },
+  {
+   "on": 1284,
+   "off": 1287,
+   "text": "You"
+  },
+  {
+   "on": 1288,
+   "off": 1296,
+   "text": "see,"
+  },
+  {
+   "on": 1297,
+   "off": 1311,
+   "text": "sailors"
+  },
+  {
+   "on": 1312,
+   "off": 1323,
+   "text": "really"
+  },
+  {
+   "on": 1324,
+   "off": 1333,
+   "text": "carried"
+  },
+  {
+   "on": 1334,
+   "off": 1343,
+   "text": "oil"
+  },
+  {
+   "on": 1344,
+   "off": 1354,
+   "text": "just"
+  },
+  {
+   "on": 1355,
+   "off": 1370,
+   "text": "for this."
+  },
+  {
+   "on": 1371,
+   "off": 1382,
+   "text": "They called"
+  },
+  {
+   "on": 1383,
+   "off": 1386,
+   "text": "it"
+  },
+  {
+   "on": 1387,
+   "off": 1403,
+   "text": "storm"
+  },
+  {
+   "on": 1404,
+   "off": 1414,
+   "text": "oil."
+  },
+  {
+   "on": 1415,
+   "off": 1422,
+   "text": "Ever"
+  },
+  {
+   "on": 1423,
+   "off": 1431,
+   "text": "blown"
+  },
+  {
+   "on": 1432,
+   "off": 1435,
+   "text": "on"
+  },
+  {
+   "on": 1436,
+   "off": 1443,
+   "text": "a bowl"
+  },
+  {
+   "on": 1444,
+   "off": 1446,
+   "text": "of"
+  },
+  {
+   "on": 1447,
+   "off": 1457,
+   "text": "soup."
+  },
+  {
+   "on": 1458,
+   "off": 1471,
+   "text": "The broth"
+  },
+  {
+   "on": 1472,
+   "off": 1490,
+   "text": "ripples,"
+  },
+  {
+   "on": 1491,
+   "off": 1494,
+   "text": "but"
+  },
+  {
+   "on": 1495,
+   "off": 1510,
+   "text": "the oily"
+  },
+  {
+   "on": 1511,
+   "off": 1521,
+   "text": "spots"
+  },
+  {
+   "on": 1522,
+   "off": 1529,
+   "text": "stay"
+  },
+  {
+   "on": 1530,
+   "off": 1547,
+   "text": "perfectly"
+  },
+  {
+   "on": 1548,
+   "off": 1560,
+   "text": "smooth"
+  },
+  {
+   "on": 1561,
+   "off": 1568,
+   "text": "because"
+  },
+  {
+   "on": 1569,
+   "off": 1582,
+   "text": "your breath"
+  },
+  {
+   "on": 1583,
+   "off": 1589,
+   "text": "can't"
+  },
+  {
+   "on": 1590,
+   "off": 1598,
+   "text": "grab"
+  },
+  {
+   "on": 1599,
+   "off": 1603,
+   "text": "them"
+  },
+  {
+   "on": 1604,
+   "off": 1610,
+   "text": "and a"
+  },
+  {
+   "on": 1611,
+   "off": 1620,
+   "text": "wave"
+  },
+  {
+   "on": 1621,
+   "off": 1642,
+   "text": "can't crash"
+  },
+  {
+   "on": 1643,
+   "off": 1646,
+   "text": "if"
+  },
+  {
+   "on": 1647,
+   "off": 1656,
+   "text": "the wind"
+  },
+  {
+   "on": 1657,
+   "off": 1664,
+   "text": "can't"
+  },
+  {
+   "on": 1665,
+   "off": 1673,
+   "text": "grab"
+  },
+  {
+   "on": 1674,
+   "off": 1678,
+   "text": "it."
+  },
+  {
+   "on": 1679,
+   "off": 1682,
+   "text": "So"
+  },
+  {
+   "on": 1683,
+   "off": 1685,
+   "text": "when"
+  },
+  {
+   "on": 1686,
+   "off": 1688,
+   "text": "the"
+  },
+  {
+   "on": 1689,
+   "off": 1697,
+   "text": "wave"
+  },
+  {
+   "on": 1698,
+   "off": 1708,
+   "text": "reaches"
+  },
+  {
+   "on": 1709,
+   "off": 1724,
+   "text": "their oily"
+  },
+  {
+   "on": 1725,
+   "off": 1732,
+   "text": "patch"
+  },
+  {
+   "on": 1733,
+   "off": 1746,
+   "text": "of sea,"
+  },
+  {
+   "on": 1747,
+   "off": 1756,
+   "text": "it just"
+  },
+  {
+   "on": 1757,
+   "off": 1767,
+   "text": "lifts"
+  },
+  {
+   "on": 1768,
+   "off": 1781,
+   "text": "the ship"
+  },
+  {
+   "on": 1782,
+   "off": 1786,
+   "text": "and"
+  },
+  {
+   "on": 1787,
+   "off": 1798,
+   "text": "sets it"
+  },
+  {
+   "on": 1799,
+   "off": 1809,
+   "text": "down"
+  },
+  {
+   "on": 1810,
+   "off": 1822,
+   "text": "and 50"
+  },
+  {
+   "on": 1823,
+   "off": 1830,
+   "text": "yards"
+  },
+  {
+   "on": 1831,
+   "off": 1845,
+   "text": "behind"
+  },
+  {
+   "on": 1846,
+   "off": 1849,
+   "text": "it"
+  },
+  {
+   "on": 1850,
+   "off": 1862,
+   "text": "curls"
+  },
+  {
+   "on": 1863,
+   "off": 1872,
+   "text": "over"
+  },
+  {
+   "on": 1873,
+   "off": 1876,
+   "text": "and"
+  },
+  {
+   "on": 1877,
+   "off": 1885,
+   "text": "drops"
+  },
+  {
+   "on": 1886,
+   "off": 1900,
+   "text": "straight"
+  },
+  {
+   "on": 1901,
+   "off": 1908,
+   "text": "onto"
+  },
+  {
+   "on": 1909,
+   "off": 1911,
+   "text": "the"
+  },
+  {
+   "on": 1912,
+   "off": 1924,
+   "text": "pirates"
+  },
+  {
+   "on": 1925,
+   "off": 1937,
+   "text": "deck."
+  }
+ ]
+}

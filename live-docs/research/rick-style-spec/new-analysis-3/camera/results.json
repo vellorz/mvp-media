@@ -1,0 +1,544 @@
+{
+ "track": "camera",
+ "written": "2026-11-20",
+ "main_pair": "L (LK, shared grid) vs D (DIS dense), method 3 band layers",
+ "rows": [
+  {
+   "field": "camera (far band T, method 3).scale",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 135,
+   "rate_v3": 45.8,
+   "rate_v4": 70.3,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "camera (far band T, method 3).pan",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 149,
+   "rate_v3": 59.9,
+   "rate_v4": 77.6,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "camera (far band T, method 3).tilt",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 145,
+   "rate_v3": 54.2,
+   "rate_v4": 75.5,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "camera (far band T, method 3).roll",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 119,
+   "rate_v3": null,
+   "rate_v4": 62.0,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "character plane (band M, method 3).scale",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 133,
+   "rate_v3": 43.8,
+   "rate_v4": 69.3,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "character plane (band M, method 3).pan",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 150,
+   "rate_v3": 59.4,
+   "rate_v4": 78.1,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "character plane (band M, method 3).tilt",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 148,
+   "rate_v3": 59.9,
+   "rate_v4": 77.1,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "character plane (band M, method 3).roll",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 117,
+   "rate_v3": null,
+   "rate_v4": 60.9,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "near band (B, method 3).scale",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 116,
+   "rate_v3": 37.5,
+   "rate_v4": 60.4,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "near band (B, method 3).pan",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 117,
+   "rate_v3": 49.5,
+   "rate_v4": 60.9,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "near band (B, method 3).tilt",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 125,
+   "rate_v3": 47.4,
+   "rate_v4": 65.1,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "near band (B, method 3).roll",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 94,
+   "rate_v3": null,
+   "rate_v4": 49.0,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "type (v3 rule on band T)",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 166,
+   "rate_v3": 86.5,
+   "rate_v4": 86.5,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "peak speed frame +-2 f",
+   "pair": "L vs D",
+   "n": 129,
+   "agree": 110,
+   "rate_v3": null,
+   "rate_v4": 85.3,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "ease class",
+   "pair": "L vs D",
+   "n": 192,
+   "agree": 179,
+   "rate_v3": 92.7,
+   "rate_v4": 93.2,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "speed profile r >= 0.9",
+   "pair": "L vs D",
+   "n": 129,
+   "agree": 118,
+   "rate_v3": null,
+   "rate_v4": 91.5,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "layer ranking (band moving most)",
+   "pair": "L vs D",
+   "n": 190,
+   "agree": 167,
+   "rate_v3": null,
+   "rate_v4": 87.9,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "own-segmentation start",
+   "pair": "L vs D",
+   "n": 165,
+   "agree": 161,
+   "rate_v3": 97.6,
+   "rate_v4": 97.6,
+   "status": "guidance",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation end",
+   "pair": "L vs D",
+   "n": 165,
+   "agree": 151,
+   "rate_v3": 91.5,
+   "rate_v4": 91.5,
+   "status": "guidance",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation hold_share",
+   "pair": "L vs D",
+   "n": 129,
+   "agree": 121,
+   "rate_v3": 93.8,
+   "rate_v4": 93.8,
+   "status": "guidance",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation n_moves",
+   "pair": "L vs D",
+   "n": 129,
+   "agree": 119,
+   "rate_v3": 92.2,
+   "rate_v4": 92.2,
+   "status": "guidance",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation T3.scale",
+   "pair": "L vs D",
+   "n": 165,
+   "agree": 110,
+   "rate_v3": 38.8,
+   "rate_v4": 66.7,
+   "status": "uncertain",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation T3.pan",
+   "pair": "L vs D",
+   "n": 165,
+   "agree": 123,
+   "rate_v3": 58.2,
+   "rate_v4": 74.5,
+   "status": "uncertain",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation T3.tilt",
+   "pair": "L vs D",
+   "n": 165,
+   "agree": 120,
+   "rate_v3": 47.9,
+   "rate_v4": 72.7,
+   "status": "uncertain",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation ease",
+   "pair": "L vs D",
+   "n": 165,
+   "agree": 150,
+   "rate_v3": 92.1,
+   "rate_v4": 90.9,
+   "status": "guidance",
+   "note": "each tracker segments its own band-T track (camstats)"
+  }
+ ],
+ "three_methods_camera_size_v3_v4_n": {
+  "method 1 slowest layer": {
+   "scale": [
+    40.6,
+    63.5,
+    192
+   ],
+   "pan": [
+    54.2,
+    69.3,
+    192
+   ],
+   "tilt": [
+    52.6,
+    71.4,
+    192
+   ],
+   "roll": [
+    null,
+    60.9,
+    192
+   ]
+  },
+  "method 2 band T, own sampling": {
+   "scale": [
+    44.3,
+    69.3,
+    192
+   ],
+   "pan": [
+    56.8,
+    76.6,
+    192
+   ],
+   "tilt": [
+    54.7,
+    78.6,
+    192
+   ],
+   "roll": [
+    null,
+    59.4,
+    192
+   ]
+  },
+  "method 3 band T, shared sampling + continuity": {
+   "scale": [
+    45.8,
+    70.3,
+    192
+   ],
+   "pan": [
+    59.9,
+    77.6,
+    192
+   ],
+   "tilt": [
+    54.2,
+    75.5,
+    192
+   ],
+   "roll": [
+    null,
+    62.0,
+    192
+   ]
+  }
+ },
+ "old_v3_baseline_A_vs_B": {
+  "scale": 24.6,
+  "pan": 41.7,
+  "tilt": 35.4,
+  "type": 74.9,
+  "ease": 84.6,
+  "start": 93.1,
+  "hold_share": 79.8,
+  "n_moves": 82.2,
+  "source": "new-analysis-2/AGREEMENT_v3_totals.json"
+ },
+ "known_answer": {
+  "A": {
+   "size_v4_by_layer": {
+    "BG": 92.6,
+    "FG": 62.0,
+    "T": 75.9,
+    "M": 93.5,
+    "B": 68.5,
+    "T3": 75.9,
+    "M3": 93.5,
+    "B3": 68.5
+   },
+   "timing_v4": 85.3,
+   "parts": {
+    "T3": false,
+    "M3": true,
+    "B3": false,
+    "BG": false,
+    "FG": false,
+    "T": false,
+    "M": true,
+    "B": false,
+    "timing": false
+   }
+  },
+  "L": {
+   "size_v4_by_layer": {
+    "BG": 98.1,
+    "FG": 63.0,
+    "T": 97.2,
+    "M": 90.7,
+    "B": 85.2,
+    "T3": 96.3,
+    "M3": 92.6,
+    "B3": 89.8
+   },
+   "timing_v4": 100.0,
+   "parts": {
+    "T3": true,
+    "M3": true,
+    "B3": true,
+    "BG": true,
+    "FG": false,
+    "T": true,
+    "M": true,
+    "B": true,
+    "timing": true
+   }
+  },
+  "D": {
+   "size_v4_by_layer": {
+    "BG": 96.3,
+    "FG": 65.7,
+    "T": 96.3,
+    "M": 92.6,
+    "B": 85.2,
+    "T3": 96.3,
+    "M3": 89.8,
+    "B3": 86.1
+   },
+   "timing_v4": 100.0,
+   "parts": {
+    "T3": true,
+    "M3": true,
+    "B3": true,
+    "BG": true,
+    "FG": false,
+    "T": true,
+    "M": true,
+    "B": true,
+    "timing": true
+   }
+  }
+ },
+ "not_measured": {
+  "FG_layer": "failed known answer (L 63.0, D 65.7 % < 80)",
+  "parallax_FG_BG": "failed known answer (33 / 44 %)",
+  "parallax_near_far_band": "failed known answer (67 / 67 %)",
+  "character_plane_by_detector": "no character detector; band M used as proxy"
+ },
+ "per_video_LD": {
+  "03_7xS87iActkU": {
+   "L": {
+    "moving_share": 0.95,
+    "longest_still_run_f": 18,
+    "moves": 23,
+    "moves_per_min": 21.18,
+    "parallax_near_far_bt_median": 1.09,
+    "parallax_fg_bg_median": 1.57
+   },
+   "D": {
+    "moving_share": 0.944,
+    "longest_still_run_f": 18,
+    "moves": 23,
+    "moves_per_min": 21.18,
+    "parallax_near_far_bt_median": 1.08,
+    "parallax_fg_bg_median": 1.3
+   }
+  },
+  "04_Mz72MuPgnGY": {
+   "L": {
+    "moving_share": 0.969,
+    "longest_still_run_f": 44,
+    "moves": 20,
+    "moves_per_min": 18.59,
+    "parallax_near_far_bt_median": 1.47,
+    "parallax_fg_bg_median": 1.41
+   },
+   "D": {
+    "moving_share": 0.98,
+    "longest_still_run_f": 10,
+    "moves": 21,
+    "moves_per_min": 19.51,
+    "parallax_near_far_bt_median": 1.57,
+    "parallax_fg_bg_median": 2.02
+   }
+  },
+  "10_GM9UKnZ6JFw": {
+   "L": {
+    "moving_share": 0.899,
+    "longest_still_run_f": 31,
+    "moves": 27,
+    "moves_per_min": 27.23,
+    "parallax_near_far_bt_median": 1.26,
+    "parallax_fg_bg_median": 1.63
+   },
+   "D": {
+    "moving_share": 0.893,
+    "longest_still_run_f": 101,
+    "moves": 25,
+    "moves_per_min": 25.21,
+    "parallax_near_far_bt_median": 1.28,
+    "parallax_fg_bg_median": 1.35
+   }
+  },
+  "12_0m6G8pDtzNs": {
+   "L": {
+    "moving_share": 0.96,
+    "longest_still_run_f": 37,
+    "moves": 22,
+    "moves_per_min": 21.82,
+    "parallax_near_far_bt_median": 1.18,
+    "parallax_fg_bg_median": 1.42
+   },
+   "D": {
+    "moving_share": 0.955,
+    "longest_still_run_f": 37,
+    "moves": 23,
+    "moves_per_min": 22.81,
+    "parallax_near_far_bt_median": 1.18,
+    "parallax_fg_bg_median": 1.39
+   }
+  },
+  "14_VS1Z_Q-Klt8": {
+   "L": {
+    "moving_share": 0.798,
+    "longest_still_run_f": 63,
+    "moves": 28,
+    "moves_per_min": 25.91,
+    "parallax_near_far_bt_median": 1.34,
+    "parallax_fg_bg_median": 1.45
+   },
+   "D": {
+    "moving_share": 0.79,
+    "longest_still_run_f": 63,
+    "moves": 28,
+    "moves_per_min": 25.91,
+    "parallax_near_far_bt_median": 1.32,
+    "parallax_fg_bg_median": 1.27
+   }
+  },
+  "22_i4hYq1oSXTg": {
+   "L": {
+    "moving_share": 0.948,
+    "longest_still_run_f": 40,
+    "moves": 24,
+    "moves_per_min": 21.55,
+    "parallax_near_far_bt_median": 1.27,
+    "parallax_fg_bg_median": 2.21
+   },
+   "D": {
+    "moving_share": 0.925,
+    "longest_still_run_f": 38,
+    "moves": 23,
+    "moves_per_min": 20.65,
+    "parallax_near_far_bt_median": 1.24,
+    "parallax_fg_bg_median": 1.73
+   }
+  },
+  "24_aD73kaL_PtY": {
+   "L": {
+    "moving_share": 0.947,
+    "longest_still_run_f": 14,
+    "moves": 28,
+    "moves_per_min": 28.27,
+    "parallax_near_far_bt_median": 1.05,
+    "parallax_fg_bg_median": 1.59
+   },
+   "D": {
+    "moving_share": 0.935,
+    "longest_still_run_f": 13,
+    "moves": 27,
+    "moves_per_min": 27.26,
+    "parallax_near_far_bt_median": 1.06,
+    "parallax_fg_bg_median": 1.59
+   }
+  }
+ }
+}

@@ -1,0 +1,306 @@
+{
+ "video": "24_aD73kaL_PtY",
+ "range": [
+  361,
+  720
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 362,
+   "len_f": 8,
+   "type": "dissolve",
+   "bridge": "round '0' digit of the DAYS SINCE LAST CRASH sign -> round head of the climbing worker at the same screen spot (x~0.45W, y~0.45H)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 517,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "signboard -> signboard: lit DON'T HIT THIS TREE arrow board (upper left) -> TREE TOWING / CASH ONLY board (upper centre); partial match",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 658,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "head -> head: tow guy's round head (x~0.8W,y~0.47H) -> sleeping sheriff head with floating Zs (x~0.6W,y~0.6H); loose match [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 688,
+   "len_f": 0,
+   "type": "hard",
+   "bridge": "sheriff car (side, parked) -> same sheriff car (rear, driving); cut lands on the word 'drives' (0 f)",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 361,
+   "end_frame": 369,
+   "complete_in_range": false,
+   "camera": "tail of previous shot: slow push/drift on DAYS SINCE LAST CRASH = 0 sign, dissolving out 362-369",
+   "changes": {
+    "camera": 0,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 0
+   },
+   "longest_static_run_f": 1
+  },
+  {
+   "start_frame": 362,
+   "end_frame": 522,
+   "complete_in_range": true,
+   "camera": "roadside oak: slow drift on climbing worker 362-377, fast pull-back + pan left 378-388, slow drift with arrow/sign build 389-440, drift through day-to-dusk light ramp 441-460, eased pull-out/tilt revealing road + two crashes 460-497, slow settle 498-522",
+   "changes": {
+    "camera": 5,
+    "character": 6,
+    "face": 9,
+    "prop_fx": 14
+   },
+   "longest_static_run_f": 5
+  },
+  {
+   "start_frame": 517,
+   "end_frame": 663,
+   "complete_in_range": true,
+   "camera": "tow truck: slow push on driver CU 522-528, long eased pull-back + descend 529-550, near hold while driver exits 551-563, arc/orbit left + truck with the walking driver 564-610, slow drift on seated driver with money 611-657",
+   "changes": {
+    "camera": 5,
+    "character": 8,
+    "face": 12,
+    "prop_fx": 8
+   },
+   "longest_static_run_f": 3
+  },
+  {
+   "start_frame": 658,
+   "end_frame": 687,
+   "complete_in_range": true,
+   "camera": "low-angle slow drift on sheriff asleep in parked patrol car under SHERIFF'S OFFICE sign",
+   "changes": {
+    "camera": 1,
+    "character": 1,
+    "face": 3,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 1
+  },
+  {
+   "start_frame": 688,
+   "end_frame": 720,
+   "complete_in_range": false,
+   "camera": "chase cam behind sheriff car; car pulls away (camera decelerates, car shrinks ~2x) toward town with smoke plume",
+   "changes": {
+    "camera": 1,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 2
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 364,
+   "off": 375,
+   "text": "the town"
+  },
+  {
+   "on": 376,
+   "off": 387,
+   "text": "nails a"
+  },
+  {
+   "on": 388,
+   "off": 402,
+   "text": "giant"
+  },
+  {
+   "on": 403,
+   "off": 414,
+   "text": "flashing"
+  },
+  {
+   "on": 415,
+   "off": 423,
+   "text": "arrow"
+  },
+  {
+   "on": 424,
+   "off": 432,
+   "text": "to it"
+  },
+  {
+   "on": 433,
+   "off": 439,
+   "text": "so"
+  },
+  {
+   "on": 440,
+   "off": 453,
+   "text": "nobody"
+  },
+  {
+   "on": 454,
+   "off": 458,
+   "text": "can"
+  },
+  {
+   "on": 459,
+   "off": 465,
+   "text": "miss"
+  },
+  {
+   "on": 466,
+   "off": 470,
+   "text": "it."
+  },
+  {
+   "on": 471,
+   "off": 477,
+   "text": "Yet"
+  },
+  {
+   "on": 478,
+   "off": 496,
+   "text": "the crashes"
+  },
+  {
+   "on": 497,
+   "off": 511,
+   "text": "double."
+  },
+  {
+   "on": 512,
+   "off": 521,
+   "text": "The tow"
+  },
+  {
+   "on": 522,
+   "off": 528,
+   "text": "truck"
+  },
+  {
+   "on": 529,
+   "off": 534,
+   "text": "guy"
+  },
+  {
+   "on": 535,
+   "off": 543,
+   "text": "starts"
+  },
+  {
+   "on": 544,
+   "off": 555,
+   "text": "parking"
+  },
+  {
+   "on": 556,
+   "off": 559,
+   "text": "out"
+  },
+  {
+   "on": 560,
+   "off": 564,
+   "text": "there"
+  },
+  {
+   "on": 565,
+   "off": 569,
+   "text": "with a"
+  },
+  {
+   "on": 570,
+   "off": 578,
+   "text": "lawn"
+  },
+  {
+   "on": 579,
+   "off": 589,
+   "text": "chair"
+  },
+  {
+   "on": 590,
+   "off": 594,
+   "text": "and"
+  },
+  {
+   "on": 595,
+   "off": 598,
+   "text": "he's"
+  },
+  {
+   "on": 599,
+   "off": 611,
+   "text": "never"
+  },
+  {
+   "on": 612,
+   "off": 617,
+   "text": "made"
+  },
+  {
+   "on": 618,
+   "off": 621,
+   "text": "more"
+  },
+  {
+   "on": 622,
+   "off": 630,
+   "text": "money"
+  },
+  {
+   "on": 631,
+   "off": 637,
+   "text": "in his"
+  },
+  {
+   "on": 638,
+   "off": 652,
+   "text": "life."
+  },
+  {
+   "on": 653,
+   "off": 672,
+   "text": "Eventually,"
+  },
+  {
+   "on": 673,
+   "off": 675,
+   "text": "the"
+  },
+  {
+   "on": 676,
+   "off": 685,
+   "text": "sheriff"
+  },
+  {
+   "on": 686,
+   "off": 695,
+   "text": "drives"
+  },
+  {
+   "on": 696,
+   "off": 699,
+   "text": "out"
+  },
+  {
+   "on": 700,
+   "off": 707,
+   "text": "to see"
+  },
+  {
+   "on": 708,
+   "off": 711,
+   "text": "what's"
+  },
+  {
+   "on": 712,
+   "off": 720,
+   "text": "going"
+  }
+ ]
+}

@@ -1,0 +1,1635 @@
+{
+ "video": "10_GM9UKnZ6JFw",
+ "fields": {
+  "actions.anticipation_f": {
+   "ok": 48,
+   "compared": 51,
+   "one_sided": 0,
+   "rate": 94.1
+  },
+  "actions.bob_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.cadence_f": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 4,
+   "rate": 0.0
+  },
+  "actions.elbow_deg": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 2,
+   "rate": 0.0
+  },
+  "actions.end_f": {
+   "ok": 27,
+   "compared": 51,
+   "one_sided": 0,
+   "rate": 52.9
+  },
+  "actions.found": {
+   "ok": 51,
+   "compared": 51,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "actions.knee_deg": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 3,
+   "rate": null
+  },
+  "actions.motion_type": {
+   "ok": 21,
+   "compared": 51,
+   "one_sided": 0,
+   "rate": 41.2
+  },
+  "actions.overshoot_f": {
+   "ok": 51,
+   "compared": 51,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "actions.poses_per_step": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.settle_f": {
+   "ok": 47,
+   "compared": 51,
+   "one_sided": 0,
+   "rate": 92.2
+  },
+  "actions.start_f": {
+   "ok": 32,
+   "compared": 51,
+   "one_sided": 0,
+   "rate": 62.7
+  },
+  "actions.torso_tilt_deg": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 21,
+   "rate": 0.0
+  },
+  "actions.travel_f": {
+   "ok": 17,
+   "compared": 51,
+   "one_sided": 0,
+   "rate": 33.3
+  },
+  "assets.blur": {
+   "ok": 36,
+   "compared": 39,
+   "one_sided": 0,
+   "rate": 92.3
+  },
+  "assets.bounces": {
+   "ok": 39,
+   "compared": 39,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.class": {
+   "ok": 30,
+   "compared": 39,
+   "one_sided": 0,
+   "rate": 76.9
+  },
+  "assets.easing": {
+   "ok": 18,
+   "compared": 38,
+   "one_sided": 1,
+   "rate": 47.4
+  },
+  "assets.end_f": {
+   "ok": 17,
+   "compared": 39,
+   "one_sided": 0,
+   "rate": 43.6
+  },
+  "assets.found": {
+   "ok": 39,
+   "compared": 41,
+   "one_sided": 0,
+   "rate": 95.1
+  },
+  "assets.loop_f": {
+   "ok": 4,
+   "compared": 4,
+   "one_sided": 3,
+   "rate": 100.0
+  },
+  "assets.on_twos": {
+   "ok": 39,
+   "compared": 39,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.overshoot": {
+   "ok": 38,
+   "compared": 39,
+   "one_sided": 0,
+   "rate": 97.4
+  },
+  "assets.rot_deg_per_f": {
+   "ok": 0,
+   "compared": 2,
+   "one_sided": 7,
+   "rate": 0.0
+  },
+  "assets.start_f": {
+   "ok": 23,
+   "compared": 39,
+   "one_sided": 0,
+   "rate": 59.0
+  },
+  "characters.H_px": {
+   "ok": 8,
+   "compared": 17,
+   "one_sided": 2,
+   "rate": 47.1
+  },
+  "characters.arm_class": {
+   "ok": 12,
+   "compared": 19,
+   "one_sided": 0,
+   "rate": 63.2
+  },
+  "characters.arm_thick_px": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 7,
+   "rate": null
+  },
+  "characters.eye_size_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 4,
+   "rate": null
+  },
+  "characters.eye_spacing_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 6,
+   "rate": null
+  },
+  "characters.fingers": {
+   "ok": 19,
+   "compared": 19,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "characters.foot_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "characters.hand_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 8,
+   "rate": null
+  },
+  "characters.head_aspect": {
+   "ok": 5,
+   "compared": 10,
+   "one_sided": 5,
+   "rate": 50.0
+  },
+  "characters.leg_class": {
+   "ok": 11,
+   "compared": 18,
+   "one_sided": 1,
+   "rate": 61.1
+  },
+  "characters.leg_len_H": {
+   "ok": 0,
+   "compared": 3,
+   "one_sided": 2,
+   "rate": 0.0
+  },
+  "characters.outline_px": {
+   "ok": 2,
+   "compared": 2,
+   "one_sided": 10,
+   "rate": 100.0
+  },
+  "characters.torso_h_H": {
+   "ok": 3,
+   "compared": 6,
+   "one_sided": 3,
+   "rate": 50.0
+  },
+  "characters.torso_w_H": {
+   "ok": 3,
+   "compared": 3,
+   "one_sided": 5,
+   "rate": 100.0
+  },
+  "characters.total_h_H": {
+   "ok": 0,
+   "compared": 2,
+   "one_sided": 5,
+   "rate": 0.0
+  }
+ },
+ "categories": {
+  "actions": {
+   "ok": 294,
+   "compared": 411,
+   "one_sided": 32,
+   "rate": 71.5
+  },
+  "characters": {
+   "ok": 63,
+   "compared": 99,
+   "one_sided": 59,
+   "rate": 63.6
+  },
+  "assets": {
+   "ok": 283,
+   "compared": 358,
+   "one_sided": 11,
+   "rate": 79.1
+  }
+ },
+ "misses": [
+  {
+   "field": "actions.start_f",
+   "item": "action 0 B other (withdraw arm from A's shoulder) f4-8",
+   "A": 4,
+   "B": 2
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 0 B other (withdraw arm from A's shoulder) f4-8",
+   "A": 4,
+   "B": 7
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 0 B other (withdraw arm from A's shoulder) f4-8",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 2 C other (head tilt redraw) f196-198",
+   "A": 198,
+   "B": 200
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 2 C other (head tilt redraw) f196-198",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 3 C other (head tilt redraw) f214-216",
+   "A": 214,
+   "B": 211
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 3 C other (head tilt redraw) f214-216",
+   "A": 216,
+   "B": 218
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 3 C other (head tilt redraw) f214-216",
+   "A": 2,
+   "B": 7
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 3 C other (head tilt redraw) f214-216",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 4 C pull f218-250",
+   "A": 250,
+   "B": 239
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 4 C pull f218-250",
+   "A": 33,
+   "B": 21
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 6 C turn f257-257",
+   "A": 257,
+   "B": 263
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 6 C turn f257-257",
+   "A": 257,
+   "B": 266
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 6 C turn f257-257",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 6 C turn f257-257",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 7 C turn f265-265",
+   "A": 265,
+   "B": 263
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 7 C turn f265-265",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 7 C turn f265-265",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 8 C1 emote (arms) f397-403",
+   "A": 397,
+   "B": 403
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 8 C1 emote (arms) f397-403",
+   "A": 403,
+   "B": 406
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 8 C1 emote (arms) f397-403",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.elbow_deg",
+   "item": "action 8 C1 emote (arms) f397-403",
+   "A": 90,
+   "B": 120
+  },
+  {
+   "field": "actions.torso_tilt_deg",
+   "item": "action 9 C1 react (body) f421-428",
+   "A": 15,
+   "B": 24
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 10 C1 react (body) f439-442",
+   "A": 442,
+   "B": 444
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 10 C1 react (body) f439-442",
+   "A": 3,
+   "B": 5
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 11 C1 other (pull nightcap over eyes) f448-458",
+   "A": 7,
+   "B": 9
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 12 C1 other (lie down) f459-466",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 13 C5 other (appear on porch) f551-557",
+   "A": 557,
+   "B": 553
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 14 C2 push f600-603",
+   "A": 603,
+   "B": 606
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 14 C2 push f600-603",
+   "A": 3,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 14 C2 push f600-603",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 15 C3 reach/grab f601-604",
+   "A": 601,
+   "B": 603
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 15 C3 reach/grab f601-604",
+   "A": 604,
+   "B": 606
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 15 C3 reach/grab f601-604",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 16 C3 talk-gesture f613-619",
+   "A": 7,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 16 C3 talk-gesture f613-619",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 17 C3 jump f622-631",
+   "A": 631,
+   "B": 634
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 17 C3 jump f622-631",
+   "A": 9,
+   "B": 0
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 17 C3 jump f622-631",
+   "A": 3,
+   "B": 9
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 17 C3 jump f622-631",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 18 C2 reach/grab f625-629",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 19 C2 react (body) f614-616",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 19 C2 react (body) f614-616",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 20 C2 react (body) f651-654",
+   "A": 651,
+   "B": 649
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 20 C2 react (body) f651-654",
+   "A": 654,
+   "B": 652
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 20 C2 react (body) f651-654",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 20 C2 react (body) f651-654",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 21 C3 react (body) f651-654",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 21 C3 react (body) f651-654",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 22 C3 pull f663-708",
+   "A": 708,
+   "B": 688
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 22 C3 pull f663-708",
+   "A": 45,
+   "B": 25
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 22 C3 pull f663-708",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 23 C6 other (dragged, slides down steps) f664-690",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 25 doctor lift f770-781",
+   "A": 781,
+   "B": 778
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 25 doctor lift f770-781",
+   "A": 10,
+   "B": 7
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 26 doctor reach/grab f793-799",
+   "A": 4,
+   "B": 6
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 27 wife other (teacup/saucer arm shift) f976-978",
+   "A": 976,
+   "B": 973
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 27 wife other (teacup/saucer arm shift) f976-978",
+   "A": 2,
+   "B": 6
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 27 wife other (teacup/saucer arm shift) f976-978",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 28 Man other (ring bell: bell swings in a fixed raised hand) f1124-1161",
+   "A": 38,
+   "B": 36
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 29 Man other (duck into coffin) f1162-1165",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 30 Coroner (arm only) write/draw f1210-1221",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 31 Man reach/grab (hands over $20 bribe) f1221-1233",
+   "A": 12,
+   "B": 10
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 32 Coroner (arm only) reach/grab (takes bill, exits left) f1227-1233",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 33 Man (buried head) nod/shake (head tilts ~30 deg) f1291-1294",
+   "A": 1291,
+   "B": 1287
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 33 Man (buried head) nod/shake (head tilts ~30 deg) f1291-1294",
+   "A": 1294,
+   "B": 1297
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 33 Man (buried head) nod/shake (head tilts ~30 deg) f1291-1294",
+   "A": 3,
+   "B": 10
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 33 Man (buried head) nod/shake (head tilts ~30 deg) f1291-1294",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 34 Woman reach/grab (picks up shovel) f1297-1311",
+   "A": 1297,
+   "B": 1303
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 34 Woman reach/grab (picks up shovel) f1297-1311",
+   "A": 1311,
+   "B": 1307
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 34 Woman reach/grab (picks up shovel) f1297-1311",
+   "A": 14,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 34 Woman reach/grab (picks up shovel) f1297-1311",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 35 Woman strike/hit (one-handed dig) f1325-1344",
+   "A": 10,
+   "B": 17
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 35 Woman strike/hit (one-handed dig) f1325-1344",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 36 Man jump (pops out of ground) f1334-1338",
+   "A": 1334,
+   "B": 1332
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 36 Man jump (pops out of ground) f1334-1338",
+   "A": 3,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 36 Man jump (pops out of ground) f1334-1338",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 37 Man emote (arms up, shake off dirt) f1337-1343",
+   "A": 1343,
+   "B": 1346
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 37 Man emote (arms up, shake off dirt) f1337-1343",
+   "A": 6,
+   "B": 8
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 38 Man jump (out of hole to the woman) f1344-1351",
+   "A": 1344,
+   "B": 1347
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 38 Man jump (out of hole to the woman) f1344-1351",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 38 Man jump (out of hole to the woman) f1344-1351",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 39 Man pull (links arm round the woman) f1350-1355",
+   "A": 1355,
+   "B": 1353
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 39 Man pull (links arm round the woman) f1350-1355",
+   "A": 5,
+   "B": 2
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 39 Man pull (links arm round the woman) f1350-1355",
+   "A": "redraw",
+   "B": "snap"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 40 Man point (arm up-right, 'skip town') f1355-1362",
+   "A": 1362,
+   "B": 1357
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 40 Man point (arm up-right, 'skip town') f1355-1362",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 41 Man walk (exits frame left) f1352-1366",
+   "A": 1352,
+   "B": 1357
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 41 Man walk (exits frame left) f1352-1366",
+   "A": 14,
+   "B": 10
+  },
+  {
+   "field": "actions.cadence_f",
+   "item": "action 41 Man walk (exits frame left) f1352-1366",
+   "A": 6,
+   "B": 3
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 42 Woman other (exits left with the man, glides; no leg cycle visible under dress) f1351-1363",
+   "A": 1351,
+   "B": 1356
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 42 Woman other (exits left with the man, glides; no leg cycle visible under dress) f1351-1363",
+   "A": 12,
+   "B": 5
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 43 widow other: rock (rocking chair) fast f1478-1489",
+   "A": 1478,
+   "B": 1474
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 43 widow other: rock (rocking chair) fast f1478-1489",
+   "A": 11,
+   "B": 15
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 44 widow other: rock (rocking chair) slow f1493-1519",
+   "A": 1493,
+   "B": 1489
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 44 widow other: rock (rocking chair) slow f1493-1519",
+   "A": 1519,
+   "B": 1539
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 44 widow other: rock (rocking chair) slow f1493-1519",
+   "A": 26,
+   "B": 50
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 45 widow other: rock forward (dozing) f1524-1545",
+   "A": 1545,
+   "B": 1539
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 45 widow other: rock forward (dozing) f1524-1545",
+   "A": 21,
+   "B": 17
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 46 widow drop f1675-1688",
+   "A": 1688,
+   "B": 1676
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 46 widow drop f1675-1688",
+   "A": 10,
+   "B": 1
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 46 widow drop f1675-1688",
+   "A": 3,
+   "B": 0
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 46 widow drop f1675-1688",
+   "A": "redraw",
+   "B": "snap"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 47 widow other: dig/scoop with shovel f1683-1691",
+   "A": 1683,
+   "B": 1688
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 47 widow other: dig/scoop with shovel f1683-1691",
+   "A": 7,
+   "B": 4
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 48 widow throw f1691-1700",
+   "A": 1691,
+   "B": 1694
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 48 widow throw f1691-1700",
+   "A": 1700,
+   "B": 1698
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 48 widow throw f1691-1700",
+   "A": 4,
+   "B": 0
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 49 widow other: lean on planted shovel f1699-1707",
+   "A": 1707,
+   "B": 1704
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 49 widow other: lean on planted shovel f1699-1707",
+   "A": 8,
+   "B": 6
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 49 widow other: lean on planted shovel f1699-1707",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 50 widow strike/hit (tamp with shovel) f1720-1735",
+   "A": 1720,
+   "B": 1726
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 50 widow strike/hit (tamp with shovel) f1720-1735",
+   "A": 1735,
+   "B": 1738
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 50 widow strike/hit (tamp with shovel) f1720-1735",
+   "A": 14,
+   "B": 6
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 50 widow strike/hit (tamp with shovel) f1720-1735",
+   "A": 1,
+   "B": 6
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 50 widow strike/hit (tamp with shovel) f1720-1735",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 51 widow lift f1739-1747",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 0 A buried man (ginger, black suit, handle f1",
+   "A": 1.02,
+   "B": 0.82
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 0 A buried man (ginger, black suit, handle f1",
+   "A": 0.97,
+   "B": 0.88
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 0 A buried man (ginger, black suit, handle f1",
+   "A": 1.5,
+   "B": 1.42
+  },
+  {
+   "field": "characters.total_h_H",
+   "item": "char 0 A buried man (ginger, black suit, handle f1",
+   "A": 3.6,
+   "B": 3.34
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 0 A buried man (ginger, black suit, handle f1",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 1 B gravedigger (brown brimmed hat, blue p f1",
+   "A": 230,
+   "B": 251
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 1 B gravedigger (brown brimmed hat, blue p f1",
+   "A": 1.37,
+   "B": 1.25
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 2 C man in coffin (cross-section diagram;  f290",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 3 D neighbour at window (red-white striped f145",
+   "A": "hidden",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 5 C2 mustache man (red) f590",
+   "A": 1.35,
+   "B": 1.78
+  },
+  {
+   "field": "characters.total_h_H",
+   "item": "char 5 C2 mustache man (red) f590",
+   "A": 3.3,
+   "B": 3.72
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 6 C3 woman in braid band f590",
+   "A": 300,
+   "B": 322
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 7 C4 background man in striped beanie f590",
+   "A": 133,
+   "B": 129
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 7 C4 background man in striped beanie f590",
+   "A": "hidden",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 8 C5 porch neighbours (crowd) f557",
+   "A": 18,
+   "B": 50
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 9 C6 doctor (pyjamas, glasses) f690",
+   "A": 147,
+   "B": 142
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 9 C6 doctor (pyjamas, glasses) f690",
+   "A": "curved noodle",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 10 doctor (glasses, striped nightshirt) f760",
+   "A": 355,
+   "B": 367
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 10 doctor (glasses, striped nightshirt) f760",
+   "A": "jointed 2-segment",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 11 tall man, yellow coat, lantern (BG left) f760",
+   "A": 1.0,
+   "B": 0.63
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 11 tall man, yellow coat, lantern (BG left) f760",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 12 moustache man, red coat (BG right) f760",
+   "A": 205,
+   "B": 240
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 12 moustache man, red coat (BG right) f760",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 12 moustache man, red coat (BG right) f760",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 13 wife (hair bun, burgundy dress, rocking  f990",
+   "A": 612,
+   "B": 567
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 13 wife (hair bun, burgundy dress, rocking  f990",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 14 Man (S. Holt, ginger hair, moustache, bl f1349",
+   "A": 0.86,
+   "B": 0.65
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 14 Man (S. Holt, ginger hair, moustache, bl f1349",
+   "A": 1.0,
+   "B": 1.83
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 14 Man (S. Holt, ginger hair, moustache, bl f1349",
+   "A": "curved noodle",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 15 Woman (widow, black bun with gold pin, p f1349",
+   "A": 0.9,
+   "B": 0.75
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 16 Townsperson, red coat (angry creditor, c f1190",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 16 Townsperson, red coat (angry creditor, c f1190",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 17 Coroner A. Hale (arm only) f1214",
+   "A": "rigid card",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 18 widow f1770",
+   "A": 267,
+   "B": 276
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 18 widow f1770",
+   "A": 0.93,
+   "B": 0.73
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 18 widow f1770",
+   "A": 0.81,
+   "B": 2.31
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 1 bell string f218-250",
+   "A": "wobble/spring",
+   "B": "swing"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 1 bell string f218-250",
+   "A": "linear",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 2 grave bell (night, 3D) f342-357",
+   "A": 357,
+   "B": 380
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 3 snow on bell roof f342-357",
+   "A": 357,
+   "B": 353
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 3 snow on bell roof f342-357",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 4 falling snowflakes f304-357",
+   "A": 304,
+   "B": 292
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 4 falling snowflakes f304-357",
+   "A": 357,
+   "B": 369
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 4 falling snowflakes f304-357",
+   "A": "float/bob",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 4 falling snowflakes f304-357",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 5 bronze bell f342-370",
+   "A": 370,
+   "B": 380
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 5 bronze bell f342-370",
+   "A": "damped",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 5 bronze bell f342-370",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.rot_deg_per_f",
+   "item": "asset 5 bronze bell f342-370",
+   "A": 6.3,
+   "B": 4
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 6 snow puff off roof f343-371",
+   "A": 343,
+   "B": 348
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 6 snow puff off roof f343-371",
+   "A": 371,
+   "B": 368
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 6 snow puff off roof f343-371",
+   "A": "particle burst",
+   "B": "float/bob"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 7 falling snow + bokeh f358-391",
+   "A": 358,
+   "B": 346
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 7 falling snow + bokeh f358-391",
+   "A": 391,
+   "B": 403
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 8 window light-on f380-384",
+   "A": 384,
+   "B": 382
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 9 in-shot relight (key change) f369-369",
+   "A": 369,
+   "B": 373
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 9 in-shot relight (key change) f369-369",
+   "A": "snap",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 10 candle flame f407-514",
+   "A": 407,
+   "B": 429
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 10 candle flame f407-514",
+   "A": 514,
+   "B": 440
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 10 candle flame f407-514",
+   "A": "loop cycle",
+   "B": "wobble/spring"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 10 candle flame f407-514",
+   "A": "n/a",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 11 quilt f460-466",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 12 snow through window f463-514",
+   "A": 463,
+   "B": 451
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 12 snow through window f463-514",
+   "A": 514,
+   "B": 526
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 13 porch lights wave f531-562",
+   "A": 531,
+   "B": 538
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 13 porch lights wave f531-562",
+   "A": 562,
+   "B": 556
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 14 falling snow f526-561",
+   "A": 526,
+   "B": 514
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 14 falling snow f526-561",
+   "A": 561,
+   "B": 573
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 15 shovel hand-off and return f600-629",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.rot_deg_per_f",
+   "item": "asset 16 shovel falls f651-655",
+   "A": 10,
+   "B": 4
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 17 C3 lantern f603-608",
+   "A": 603,
+   "B": 601
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 17 C3 lantern f603-608",
+   "A": 608,
+   "B": 606
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 17 C3 lantern f603-608",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 18 falling snow (BG) f573-653",
+   "A": 573,
+   "B": 561
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 18 falling snow (BG) f573-653",
+   "A": 653,
+   "B": 665
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 19 falling snow f666-708",
+   "A": 666,
+   "B": 654
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 19 falling snow f666-708",
+   "A": 708,
+   "B": 720
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 20 blank paper card -> death certificate (p f771-781",
+   "A": 781,
+   "B": 788
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 21 certificate text appears on the card (re f788-789",
+   "A": "snap",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 22 $20 bill (appears on certificate, then p f791-799",
+   "A": "snap",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 23 snowflakes (all shots) f715-1071",
+   "A": 715,
+   "B": 703
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 23 snowflakes (all shots) f715-1071",
+   "A": 1071,
+   "B": 1083
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 23 snowflakes (all shots) f715-1071",
+   "A": "particle burst",
+   "B": "stream/flow"
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 24 shovel leaning by door (rack-focus targe f897-905",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 25 hand bell f1124-1161",
+   "A": "n/a (alternating)",
+   "B": "linear"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 25 hand bell f1124-1161",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 26 unpaid bills / IOU notes (dozens) f1158-1181",
+   "A": 1181,
+   "B": 1172
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 26 unpaid bills / IOU notes (dozens) f1158-1181",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 27 signature 'A. Hale' (write-on) f1212-1218",
+   "A": "linear [uncertain]",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 28 $20 bill f1222-1233",
+   "A": "[uncertain]",
+   "B": "linear"
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 29 cabbage leaf f1256-1262",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 30 shovel (in woman's hand) f1325-1344",
+   "A": "[uncertain]",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 31 dirt clods f1334-1366",
+   "A": 1366,
+   "B": 1356
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 31 dirt clods f1334-1366",
+   "A": "ballistic (accelerating fall)",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 32 leaf onto man's head f1336-1338",
+   "A": 1336,
+   "B": 1333
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 32 leaf onto man's head f1336-1338",
+   "A": 1338,
+   "B": 1335
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 32 leaf onto man's head f1336-1338",
+   "A": "rigid translate",
+   "B": "fall"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 33 light shaft band across face f1440-1458",
+   "A": "linear [uncertain]",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 34 snow flecks from bell roof f1590-1620",
+   "A": 1590,
+   "B": 1586
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 34 snow flecks from bell roof f1590-1620",
+   "A": 1620,
+   "B": 1600
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 34 snow flecks from bell roof f1590-1620",
+   "A": "stream/flow",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 34 snow flecks from bell roof f1590-1620",
+   "A": "linear [uncertain]",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 36 IOU papers f1679-1688",
+   "A": 1679,
+   "B": 1675
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 37 snow clods from shovel f1695-1698",
+   "A": "particle burst",
+   "B": "fall"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 37 snow clods from shovel f1695-1698",
+   "A": "[uncertain]",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 38 snow mound over papers f1695-1700",
+   "A": 1695,
+   "B": 1697
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 38 snow mound over papers f1695-1700",
+   "A": "[uncertain]",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 39 shovel (tamp, in hand) f1720-1735",
+   "A": 1720,
+   "B": 1726
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 39 shovel (tamp, in hand) f1720-1735",
+   "A": 1735,
+   "B": 1746
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 39 shovel (tamp, in hand) f1720-1735",
+   "A": "rigid translate",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 40 chimney smoke f1753-1785",
+   "A": "[uncertain]",
+   "B": "linear"
+  }
+ ]
+}

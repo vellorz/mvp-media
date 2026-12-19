@@ -1,0 +1,1034 @@
+{
+ "video": "12_0m6G8pDtzNs",
+ "actions": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "character": "hand",
+   "class": "strike/hit",
+   "window": [
+    1,
+    49
+   ],
+   "note": ""
+  },
+  {
+   "id": 1,
+   "shot_start": 1,
+   "character": "A",
+   "class": "jump",
+   "window": [
+    26,
+    54
+   ],
+   "note": ""
+  },
+  {
+   "id": 2,
+   "shot_start": 1,
+   "character": "A",
+   "class": "other: stuck in ceiling vibrating",
+   "window": [
+    30,
+    57
+   ],
+   "note": ""
+  },
+  {
+   "id": 3,
+   "shot_start": 1,
+   "character": "A",
+   "class": "fall",
+   "window": [
+    34,
+    63
+   ],
+   "note": ""
+  },
+  {
+   "id": 4,
+   "shot_start": 1,
+   "character": "A",
+   "class": "react (body)",
+   "window": [
+    39,
+    65
+   ],
+   "note": ""
+  },
+  {
+   "id": 5,
+   "shot_start": 78,
+   "character": "B",
+   "class": "lift",
+   "window": [
+    84,
+    113
+   ],
+   "note": ""
+  },
+  {
+   "id": 6,
+   "shot_start": 145,
+   "character": "B",
+   "class": "walk",
+   "window": [
+    133,
+    217
+   ],
+   "note": ""
+  },
+  {
+   "id": 7,
+   "shot_start": 145,
+   "character": "C",
+   "class": "walk",
+   "window": [
+    133,
+    190
+   ],
+   "note": ""
+  },
+  {
+   "id": 8,
+   "shot_start": 145,
+   "character": "C",
+   "class": "stumble",
+   "window": [
+    167,
+    209
+   ],
+   "note": ""
+  },
+  {
+   "id": 9,
+   "shot_start": 145,
+   "character": "C",
+   "class": "walk",
+   "window": [
+    185,
+    224
+   ],
+   "note": ""
+  },
+  {
+   "id": 10,
+   "shot_start": 145,
+   "character": "B",
+   "class": "reach/grab",
+   "window": [
+    194,
+    223
+   ],
+   "note": ""
+  },
+  {
+   "id": 11,
+   "shot_start": 145,
+   "character": "B",
+   "class": "push",
+   "window": [
+    205,
+    234
+   ],
+   "note": ""
+  },
+  {
+   "id": 12,
+   "shot_start": 288,
+   "character": "D",
+   "class": "lift",
+   "window": [
+    318,
+    354
+   ],
+   "note": ""
+  },
+  {
+   "id": 13,
+   "shot_start": 364,
+   "character": "C2",
+   "class": "walk",
+   "window": [
+    354,
+    390
+   ],
+   "note": ""
+  },
+  {
+   "id": 14,
+   "shot_start": 364,
+   "character": "C2",
+   "class": "react (body)",
+   "window": [
+    367,
+    403
+   ],
+   "note": ""
+  },
+  {
+   "id": 15,
+   "shot_start": 364,
+   "character": "C1",
+   "class": "other: show phone",
+   "window": [
+    373,
+    403
+   ],
+   "note": ""
+  },
+  {
+   "id": 16,
+   "shot_start": 364,
+   "character": "C2",
+   "class": "turn",
+   "window": [
+    361,
+    385
+   ],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "shot_start": 417,
+   "character": "C3",
+   "class": "other: open gift box (front panel drop)",
+   "window": [
+    448,
+    475
+   ],
+   "note": ""
+  },
+  {
+   "id": 18,
+   "shot_start": 417,
+   "character": "C3",
+   "class": "lift",
+   "window": [
+    451,
+    479
+   ],
+   "note": ""
+  },
+  {
+   "id": 19,
+   "shot_start": 488,
+   "character": "C2",
+   "class": "sit",
+   "window": [
+    478,
+    505
+   ],
+   "note": ""
+  },
+  {
+   "id": 20,
+   "shot_start": 488,
+   "character": "C3",
+   "class": "talk-gesture",
+   "window": [
+    476,
+    524
+   ],
+   "note": ""
+  },
+  {
+   "id": 21,
+   "shot_start": 648,
+   "character": "C4 purple",
+   "class": "turn",
+   "window": [
+    670,
+    694
+   ],
+   "note": ""
+  },
+  {
+   "id": 22,
+   "shot_start": 648,
+   "character": "C4 white-shirt",
+   "class": "turn",
+   "window": [
+    681,
+    709
+   ],
+   "note": ""
+  },
+  {
+   "id": 23,
+   "shot_start": 648,
+   "character": "C4 green",
+   "class": "turn",
+   "window": [
+    697,
+    721
+   ],
+   "note": ""
+  },
+  {
+   "id": 24,
+   "shot_start": 648,
+   "character": "POV (C2)",
+   "class": "walk",
+   "window": [
+    636,
+    725
+   ],
+   "note": ""
+  },
+  {
+   "id": 25,
+   "shot_start": 648,
+   "character": "POV (C2)",
+   "class": "drop",
+   "window": [
+    702,
+    731
+   ],
+   "note": ""
+  },
+  {
+   "id": 26,
+   "shot_start": 648,
+   "character": "POV (C2)",
+   "class": "lift",
+   "window": [
+    701,
+    738
+   ],
+   "note": ""
+  },
+  {
+   "id": 27,
+   "shot_start": 646,
+   "character": "POV hands",
+   "class": "lift",
+   "window": [
+    715,
+    757
+   ],
+   "note": ""
+  },
+  {
+   "id": 28,
+   "shot_start": 646,
+   "character": "POV hands",
+   "class": "reach/grab",
+   "window": [
+    728,
+    760
+   ],
+   "note": ""
+  },
+  {
+   "id": 29,
+   "shot_start": 646,
+   "character": "POV hands",
+   "class": "other (arm exit)",
+   "window": [
+    741,
+    768
+   ],
+   "note": ""
+  },
+  {
+   "id": 30,
+   "shot_start": 774,
+   "character": "NG",
+   "class": "other (leg kick/dangle)",
+   "window": [
+    813,
+    841
+   ],
+   "note": ""
+  },
+  {
+   "id": 31,
+   "shot_start": 774,
+   "character": "NG",
+   "class": "turn",
+   "window": [
+    822,
+    847
+   ],
+   "note": ""
+  },
+  {
+   "id": 32,
+   "shot_start": 774,
+   "character": "P",
+   "class": "react (body)",
+   "window": [
+    829,
+    854
+   ],
+   "note": ""
+  },
+  {
+   "id": 33,
+   "shot_start": 867,
+   "character": "BOSS",
+   "class": "other (lean-in / head pop from behind door frame)",
+   "window": [
+    886,
+    913
+   ],
+   "note": ""
+  },
+  {
+   "id": 34,
+   "shot_start": 1007,
+   "character": "CG",
+   "class": "lift",
+   "window": [
+    1048,
+    1075
+   ],
+   "note": ""
+  },
+  {
+   "id": 35,
+   "shot_start": 1007,
+   "character": "CG",
+   "class": "drop",
+   "window": [
+    1058,
+    1084
+   ],
+   "note": ""
+  },
+  {
+   "id": 36,
+   "shot_start": 1189,
+   "character": "NH",
+   "class": "other (feet up onto desk)",
+   "window": [
+    1206,
+    1233
+   ],
+   "note": ""
+  },
+  {
+   "id": 37,
+   "shot_start": 1189,
+   "character": "NH",
+   "class": "lift",
+   "window": [
+    1227,
+    1256
+   ],
+   "note": ""
+  },
+  {
+   "id": 38,
+   "shot_start": 1189,
+   "character": "NH",
+   "class": "drop",
+   "window": [
+    1245,
+    1271
+   ],
+   "note": ""
+  },
+  {
+   "id": 39,
+   "shot_start": 1281,
+   "character": "NH",
+   "class": "walk",
+   "window": [
+    1286,
+    1333
+   ],
+   "note": ""
+  },
+  {
+   "id": 40,
+   "shot_start": 1281,
+   "character": "NH",
+   "class": "other (lean/peer)",
+   "window": [
+    1310,
+    1339
+   ],
+   "note": ""
+  },
+  {
+   "id": 41,
+   "shot_start": 1281,
+   "character": "NH",
+   "class": "stand-up",
+   "window": [
+    1327,
+    1353
+   ],
+   "note": ""
+  },
+  {
+   "id": 42,
+   "shot_start": 1429,
+   "character": "NH (in doorway)",
+   "class": "turn",
+   "window": [
+    1428,
+    1454
+   ],
+   "note": ""
+  },
+  {
+   "id": 43,
+   "shot_start": 1095,
+   "character": "BG worker (green, glasses)",
+   "class": "emote (arms)",
+   "window": [
+    1099,
+    1200
+   ],
+   "note": ""
+  },
+  {
+   "id": 44,
+   "shot_start": 1428,
+   "character": "Employee",
+   "class": "turn",
+   "window": [
+    1447,
+    1473
+   ],
+   "note": ""
+  },
+  {
+   "id": 45,
+   "shot_start": 1428,
+   "character": "Employee",
+   "class": "walk",
+   "window": [
+    1449,
+    1478
+   ],
+   "note": ""
+  },
+  {
+   "id": 46,
+   "shot_start": 1490,
+   "character": "Boss",
+   "class": "other (enter from frame edge)",
+   "window": [
+    1531,
+    1564
+   ],
+   "note": ""
+  },
+  {
+   "id": 47,
+   "shot_start": 1490,
+   "character": "Boss",
+   "class": "reach/grab",
+   "window": [
+    1541,
+    1569
+   ],
+   "note": ""
+  },
+  {
+   "id": 48,
+   "shot_start": 1490,
+   "character": "Boss",
+   "class": "walk",
+   "window": [
+    1581,
+    1619
+   ],
+   "note": ""
+  },
+  {
+   "id": 49,
+   "shot_start": 1490,
+   "character": "Boss",
+   "class": "reach/grab",
+   "window": [
+    1596,
+    1623
+   ],
+   "note": ""
+  },
+  {
+   "id": 50,
+   "shot_start": 1490,
+   "character": "Boss",
+   "class": "pull",
+   "window": [
+    1608,
+    1636
+   ],
+   "note": ""
+  },
+  {
+   "id": 51,
+   "shot_start": 1490,
+   "character": "Boss",
+   "class": "reach/grab",
+   "window": [
+    1650,
+    1678
+   ],
+   "note": ""
+  },
+  {
+   "id": 52,
+   "shot_start": 1490,
+   "character": "Boss",
+   "class": "drop",
+   "window": [
+    1703,
+    1729
+   ],
+   "note": ""
+  },
+  {
+   "id": 53,
+   "shot_start": 1490,
+   "character": "Boss",
+   "class": "walk",
+   "window": [
+    1705,
+    1747
+   ],
+   "note": ""
+  },
+  {
+   "id": 54,
+   "shot_start": 1490,
+   "character": "Boss",
+   "class": "sit",
+   "window": [
+    1723,
+    1752
+   ],
+   "note": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": 0,
+   "label": "A ejected employee",
+   "measure_frame": 57
+  },
+  {
+   "id": 1,
+   "label": "B boss",
+   "measure_frame": 110
+  },
+  {
+   "id": 2,
+   "label": "C employee you",
+   "measure_frame": 150
+  },
+  {
+   "id": 3,
+   "label": "D guy feet up",
+   "measure_frame": 320
+  },
+  {
+   "id": 4,
+   "label": "C1 desk slacker",
+   "measure_frame": 400
+  },
+  {
+   "id": 5,
+   "label": "C2 office worker (you)",
+   "measure_frame": 590
+  },
+  {
+   "id": 6,
+   "label": "C3 boss",
+   "measure_frame": 432
+  },
+  {
+   "id": 7,
+   "label": "C4 purple coworker (glasses)",
+   "measure_frame": 690
+  },
+  {
+   "id": 8,
+   "label": "C5 green-shirt sunbather (same as C1 [uncertain])",
+   "measure_frame": 624
+  },
+  {
+   "id": 9,
+   "label": "P (you, blue shirt, lanyard)",
+   "measure_frame": 830
+  },
+  {
+   "id": 10,
+   "label": "NG (new guy, white shirt, green tie)",
+   "measure_frame": 830
+  },
+  {
+   "id": 11,
+   "label": "BOSS (grey hair, dark navy suit)",
+   "measure_frame": 975
+  },
+  {
+   "id": 12,
+   "label": "CG (corner guy, teal sweater, feet on desk)",
+   "measure_frame": 1020
+  },
+  {
+   "id": 13,
+   "label": "POV hands (you, first-person)",
+   "measure_frame": 745
+  },
+  {
+   "id": 14,
+   "label": "new hire (NH)",
+   "measure_frame": 1312
+  },
+  {
+   "id": 15,
+   "label": "idle man (IM, first seen before range)",
+   "measure_frame": 1240
+  },
+  {
+   "id": 16,
+   "label": "yellow-shirt colleague",
+   "measure_frame": 1432
+  },
+  {
+   "id": 17,
+   "label": "purple-shirt colleague (glasses)",
+   "measure_frame": 1432
+  },
+  {
+   "id": 18,
+   "label": "night office background workers (3, tiny)",
+   "measure_frame": 1170
+  },
+  {
+   "id": 19,
+   "label": "Boss (grey hair, navy suit, red tie)",
+   "measure_frame": 1600
+  },
+  {
+   "id": 20,
+   "label": "Employee (black hair, light-blue shirt, navy striped tie, ID badge)",
+   "measure_frame": 1461
+  }
+ ],
+ "assets": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "object": "FIRE button dome",
+   "window": [
+    25,
+    50
+   ]
+  },
+  {
+   "id": 1,
+   "shot_start": 1,
+   "object": "impact burst lines",
+   "window": [
+    25,
+    50
+   ]
+  },
+  {
+   "id": 2,
+   "shot_start": 1,
+   "object": "chair with A",
+   "window": [
+    34,
+    63
+   ]
+  },
+  {
+   "id": 3,
+   "shot_start": 1,
+   "object": "dust puffs",
+   "window": [
+    28,
+    68
+   ]
+  },
+  {
+   "id": 4,
+   "shot_start": 1,
+   "object": "ceiling tile",
+   "window": [
+    29,
+    54
+   ]
+  },
+  {
+   "id": 5,
+   "shot_start": 1,
+   "object": "speed/motion lines",
+   "window": [
+    28,
+    62
+   ]
+  },
+  {
+   "id": 6,
+   "shot_start": 78,
+   "object": "key sparkle",
+   "window": [
+    101,
+    130
+   ]
+  },
+  {
+   "id": 7,
+   "shot_start": 78,
+   "object": "key + STORAGE fob",
+   "window": [
+    84,
+    113
+   ]
+  },
+  {
+   "id": 8,
+   "shot_start": 145,
+   "object": "door",
+   "window": [
+    209,
+    242
+   ]
+  },
+  {
+   "id": 9,
+   "shot_start": 145,
+   "object": "dust puffs at C's feet",
+   "window": [
+    179,
+    208
+   ]
+  },
+  {
+   "id": 10,
+   "shot_start": 288,
+   "object": "phone",
+   "window": [
+    318,
+    354
+   ]
+  },
+  {
+   "id": 11,
+   "shot_start": 288,
+   "object": "clock second hand",
+   "window": [
+    274,
+    375
+   ]
+  },
+  {
+   "id": 12,
+   "shot_start": 417,
+   "object": "gift box front panel",
+   "window": [
+    448,
+    474
+   ]
+  },
+  {
+   "id": 13,
+   "shot_start": 417,
+   "object": "gift box lid",
+   "window": [
+    451,
+    478
+   ]
+  },
+  {
+   "id": 14,
+   "shot_start": 417,
+   "object": "moth (flat 2D)",
+   "window": [
+    453,
+    492
+   ]
+  },
+  {
+   "id": 15,
+   "shot_start": 527,
+   "object": "phone screen (payroll notification)",
+   "window": [
+    533,
+    557
+   ]
+  },
+  {
+   "id": 16,
+   "shot_start": 527,
+   "object": "POV arms at bottom edge",
+   "window": [
+    529,
+    573
+   ]
+  },
+  {
+   "id": 17,
+   "shot_start": 648,
+   "object": "KEN mug (held, POV)",
+   "window": [
+    636,
+    725
+   ]
+  },
+  {
+   "id": 18,
+   "shot_start": 648,
+   "object": "KEN mug lowering out",
+   "window": [
+    702,
+    731
+   ]
+  },
+  {
+   "id": 19,
+   "shot_start": 648,
+   "object": "maneki-neko cat figurine eyes",
+   "window": [
+    646,
+    670
+   ]
+  },
+  {
+   "id": 20,
+   "shot_start": 646,
+   "object": "phone (Inbox (0), cobwebbed mailbox icon)",
+   "window": [
+    715,
+    757
+   ]
+  },
+  {
+   "id": 21,
+   "shot_start": 646,
+   "object": "phone UI list (pull-to-refresh slide + spinner)",
+   "window": [
+    732,
+    760
+   ]
+  },
+  {
+   "id": 22,
+   "shot_start": 867,
+   "object": "calendar page 1 (NOV FRI 4 -> 11)",
+   "window": [
+    851,
+    880
+   ]
+  },
+  {
+   "id": 23,
+   "shot_start": 867,
+   "object": "calendar page 2 (11 -> 18)",
+   "window": [
+    861,
+    889
+   ]
+  },
+  {
+   "id": 24,
+   "shot_start": 867,
+   "object": "calendar page 3 (18 -> 25)",
+   "window": [
+    870,
+    899
+   ]
+  },
+  {
+   "id": 25,
+   "shot_start": 867,
+   "object": "office door",
+   "window": [
+    878,
+    903
+   ]
+  },
+  {
+   "id": 26,
+   "shot_start": 867,
+   "object": "teeth sparkle glint (flat 2D star FX)",
+   "window": [
+    917,
+    945
+   ]
+  },
+  {
+   "id": 27,
+   "shot_start": 1007,
+   "object": "dust puff under heels",
+   "window": [
+    1059,
+    1091
+   ]
+  },
+  {
+   "id": 28,
+   "shot_start": 1281,
+   "object": "office door",
+   "window": [
+    1281,
+    1311
+   ]
+  },
+  {
+   "id": 29,
+   "shot_start": 1189,
+   "object": "drink cup (in NH hand)",
+   "window": [
+    1227,
+    1271
+   ]
+  },
+  {
+   "id": 30,
+   "shot_start": 1428,
+   "object": "room door (Career Development Room)",
+   "window": [
+    1454,
+    1485
+   ]
+  },
+  {
+   "id": 31,
+   "shot_start": 1490,
+   "object": "electrical panel door",
+   "window": [
+    1609,
+    1636
+   ]
+  },
+  {
+   "id": 32,
+   "shot_start": 1490,
+   "object": "monitor glow + lucky-cat belly light switch off",
+   "window": [
+    1678,
+    1702
+   ]
+  },
+  {
+   "id": 33,
+   "shot_start": 1490,
+   "object": "folding chair",
+   "window": [
+    1714,
+    1742
+   ]
+  },
+  {
+   "id": 34,
+   "shot_start": 1490,
+   "object": "cat whisker lines streaking across boss face",
+   "window": [
+    1648,
+    1674
+   ]
+  }
+ ]
+}

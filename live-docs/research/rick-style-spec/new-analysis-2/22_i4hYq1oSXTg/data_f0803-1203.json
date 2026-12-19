@@ -1,0 +1,1187 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "range": [
+  803,
+  1203
+ ],
+ "frames_viewed": 401,
+ "sheets_opened": [
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg",
+  "sheet_f0817-0840.jpg",
+  "sheet_f0841-0864.jpg",
+  "sheet_f0865-0888.jpg",
+  "sheet_f0889-0912.jpg",
+  "sheet_f0913-0936.jpg",
+  "sheet_f0937-0960.jpg",
+  "sheet_f0961-0984.jpg",
+  "sheet_f0985-1008.jpg",
+  "sheet_f1009-1032.jpg",
+  "sheet_f1033-1056.jpg",
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg",
+  "sheet_f1105-1128.jpg",
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 867,
+   "len_f": 9,
+   "type": "match dissolve",
+   "bridge": "commander body at the same screen spot (head x~0.47-0.50 W, y~0.28-0.36 H); day->night rain",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 1100,
+   "len_f": 11,
+   "type": "dissolve",
+   "bridge": "none at the same spot; same prop (cart) and same character (commander) re-staged; night rain->dawn",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1171,
+   "len_f": 7,
+   "type": "dissolve",
+   "bridge": "none positional; verbal/shape echo 'human umbrella' -> general's parasol; dawn wall->army field",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 803,
+   "end_frame": 875,
+   "complete_in_range": false,
+   "hold_frames": 1,
+   "moving_frames": 63,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 867,
+   "end_frame": 1110,
+   "complete_in_range": true,
+   "hold_frames": 12,
+   "moving_frames": 212,
+   "depth_layers": 3,
+   "parallax_ratio": 2.1
+  },
+  {
+   "start_frame": 1100,
+   "end_frame": 1177,
+   "complete_in_range": true,
+   "hold_frames": 13,
+   "moving_frames": 47,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1171,
+   "end_frame": 1203,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 26,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 803,
+   "start_f": 803,
+   "end_f": 837,
+   "type": "pull-out + pan (crane up/back), started before f803",
+   "scale_ratio": 0.681,
+   "pan_pct_w": 19.36,
+   "tilt_pct_w": 0.87,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 803,
+   "start_f": 839,
+   "end_f": 866,
+   "type": "push-in (runs on through the dissolve)",
+   "scale_ratio": 1.888,
+   "pan_pct_w": -4.5,
+   "tilt_pct_w": 5.11,
+   "easing": "linear (fit); speed rises 0.71->1.45 then 1.28",
+   "follows": "commander"
+  },
+  {
+   "shot_start": 867,
+   "start_f": 873,
+   "end_f": 893,
+   "type": "push-in",
+   "scale_ratio": 1.447,
+   "pan_pct_w": -0.22,
+   "tilt_pct_w": 3.94,
+   "easing": "ease-out",
+   "follows": "commander"
+  },
+  {
+   "shot_start": 867,
+   "start_f": 882,
+   "end_f": 883,
+   "type": "push-in snap (crash push inside the ease-out push)",
+   "scale_ratio": 1.145,
+   "pan_pct_w": -0.17,
+   "tilt_pct_w": 0.8,
+   "easing": "snap",
+   "follows": "commander head"
+  },
+  {
+   "shot_start": 867,
+   "start_f": 894,
+   "end_f": 901,
+   "type": "drift (pull-out begins)",
+   "scale_ratio": 0.972,
+   "pan_pct_w": 0.48,
+   "tilt_pct_w": -1.31,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 867,
+   "start_f": 902,
+   "end_f": 933,
+   "type": "pull-out + pan",
+   "scale_ratio": 0.612,
+   "pan_pct_w": 28.7,
+   "tilt_pct_w": -8.47,
+   "easing": "linear (fit err 0.103; peak f909)",
+   "follows": "commander"
+  },
+  {
+   "shot_start": 867,
+   "start_f": 934,
+   "end_f": 954,
+   "type": "orbit/pan around cart",
+   "scale_ratio": 0.905,
+   "pan_pct_w": 24.88,
+   "tilt_pct_w": 3.94,
+   "easing": "ease-out",
+   "follows": "commander climbing"
+  },
+  {
+   "shot_start": 867,
+   "start_f": 955,
+   "end_f": 983,
+   "type": "orbit/pan around cart",
+   "scale_ratio": 0.968,
+   "pan_pct_w": 18.14,
+   "tilt_pct_w": 2.78,
+   "easing": "ease-in-out",
+   "follows": "commander lying down"
+  },
+  {
+   "shot_start": 867,
+   "start_f": 984,
+   "end_f": 1008,
+   "type": "push-in",
+   "scale_ratio": 1.114,
+   "pan_pct_w": -0.66,
+   "tilt_pct_w": 0.49,
+   "easing": "linear",
+   "follows": "commander"
+  },
+  {
+   "shot_start": 867,
+   "start_f": 1009,
+   "end_f": 1034,
+   "type": "orbit around cart + push",
+   "scale_ratio": 1.342,
+   "pan_pct_w": 45.76,
+   "tilt_pct_w": 5.85,
+   "easing": "ease-in-out (peak 4.03 %W/f at f1022)",
+   "follows": "commander on cart (held right of centre)"
+  },
+  {
+   "shot_start": 867,
+   "start_f": 1035,
+   "end_f": 1099,
+   "type": "drift push-in (0.04-0.15 %W/f, at threshold)",
+   "scale_ratio": 1.073,
+   "pan_pct_w": 0.23,
+   "tilt_pct_w": -0.21,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1100,
+   "start_f": 1111,
+   "end_f": 1137,
+   "type": "drift push-in",
+   "scale_ratio": 1.027,
+   "pan_pct_w": 0.17,
+   "tilt_pct_w": 0.28,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1100,
+   "start_f": 1138,
+   "end_f": 1138,
+   "type": "shake/jolt (1-frame punch-in on 'slam')",
+   "scale_ratio": 1.06,
+   "pan_pct_w": 0.02,
+   "tilt_pct_w": 0.98,
+   "easing": "snap",
+   "follows": null
+  },
+  {
+   "shot_start": 1100,
+   "start_f": 1139,
+   "end_f": 1147,
+   "type": "pull-out return from jolt",
+   "scale_ratio": 0.953,
+   "pan_pct_w": -0.08,
+   "tilt_pct_w": -0.85,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1100,
+   "start_f": 1148,
+   "end_f": 1170,
+   "type": "drift push-in",
+   "scale_ratio": 1.024,
+   "pan_pct_w": 0.2,
+   "tilt_pct_w": 0.16,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1171,
+   "start_f": 1178,
+   "end_f": 1203,
+   "type": "push-in + tilt (continues past range)",
+   "scale_ratio": 1.351,
+   "pan_pct_w": 5.1,
+   "tilt_pct_w": -6.13,
+   "easing": "linear",
+   "follows": "general under parasol"
+  }
+ ],
+ "characters": [
+  {
+   "label": "C1 commander (red quilted coat / beige undershirt, headband)",
+   "first_frame": 769,
+   "measure_frame": 933,
+   "H_px": 230,
+   "head_aspect": 0.92,
+   "outline_px": 8,
+   "torso_h_H": 1.06,
+   "torso_w_H": 0.58,
+   "leg_len_H": 0.91,
+   "total_h_H": 2.85,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": 12,
+   "hand_pct_H": 10,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 23,
+   "eye_spacing_pct_H": 28,
+   "fingers": false,
+   "shading": "flat fill, takes scene tint; coat has printed diamond quilt texture",
+   "palette": {
+    "head": "#f9e0cc",
+    "outline": "#140d1d",
+    "torso": "#ab3950 (coat) / #cfb499 (undershirt)",
+    "legs": "#1e1d25"
+   }
+  },
+  {
+   "label": "C2 green guard (grey brimmed kettle hat, round glasses)",
+   "first_frame": 769,
+   "measure_frame": 1060,
+   "H_px": 360,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat, scene tint, warm lantern rim",
+   "palette": {
+    "head": "#f1e6dc",
+    "outline": "#1d1c24",
+    "torso": "green striped coat [uncertain hex]",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "C3 samurai general under parasol",
+   "first_frame": 1172,
+   "measure_frame": 1195,
+   "H_px": 140,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": 1.5,
+   "torso_w_H": 1.76,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat; dark lamellar texture on bell-shaped armour",
+   "palette": {
+    "head": "#f2ece6",
+    "outline": "#1a1a1a",
+    "torso": "#2b2b30",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "C4 yellow spearman (army, FG right)",
+   "first_frame": 1172,
+   "measure_frame": 1195,
+   "H_px": 140,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": 1.47,
+   "torso_w_H": 1.0,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat, sunlit",
+   "palette": {
+    "head": "#f2ece6",
+    "outline": "#1a1a1a",
+    "torso": "#e0bd70",
+    "legs": "n/a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 803,
+   "character": "C1",
+   "class": "turn",
+   "start_f": 806,
+   "end_f": 807,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head back-view f801-806 swapped to front view f807 (redrawn head, 1 f)"
+  },
+  {
+   "shot_start": 803,
+   "character": "C1",
+   "class": "other (knee lift / one-leg stance)",
+   "start_f": 807,
+   "end_f": 813,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": 90,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "one knee raised f807-812, foot down by f813 [knee angle uncertain, wide shot]"
+  },
+  {
+   "shot_start": 867,
+   "character": "C1",
+   "class": "recoil",
+   "start_f": 886,
+   "end_f": 886,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "raindrop hit: face swap only, body does not move"
+  },
+  {
+   "shot_start": 867,
+   "character": "C1",
+   "class": "throw",
+   "start_f": 911,
+   "end_f": 921,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 170,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm reaches out left f911-915 (straight thin line, mitten hand); f916 costume swapped red coat->beige undershirt in 1 f; coat leaves as separate cloth asset; arm back down by ~f921"
+  },
+  {
+   "shot_start": 867,
+   "character": "C1",
+   "class": "climb",
+   "start_f": 939,
+   "end_f": 958,
+   "anticipation_f": 0,
+   "travel_f": 19,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": 170,
+   "knee_deg": null,
+   "torso_tilt_deg": 40,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "whole rigid body card slides up-left behind and onto the cart while rotating forward; arms straight onto cart top"
+  },
+  {
+   "shot_start": 867,
+   "character": "C1",
+   "class": "other (lie down)",
+   "start_f": 959,
+   "end_f": 982,
+   "anticipation_f": 0,
+   "travel_f": 20,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 90,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "body lowers to horizontal on the coat; arms and legs splay as thin dark lines like spider legs"
+  },
+  {
+   "shot_start": 867,
+   "character": "C1",
+   "class": "talk-gesture",
+   "start_f": 1077,
+   "end_f": 1084,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 90,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm raised beside head on 'dead.'; head tilts; [elbow uncertain]"
+  },
+  {
+   "shot_start": 1100,
+   "character": "C1",
+   "class": "stand-up",
+   "start_f": 1148,
+   "end_f": 1152,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "rises from lying to half-sitting on the cart after waking (f1140)"
+  },
+  {
+   "shot_start": 1171,
+   "character": "C4 army crowd",
+   "class": "walk",
+   "start_f": 1172,
+   "end_f": 1203,
+   "anticipation_f": 0,
+   "travel_f": 31,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "'charges': soldiers hold their poses and the camera push carries the motion; no leg cycle seen in the sheets [uncertain]"
+  }
+ ],
+ "holds": [
+  {
+   "character": "C1",
+   "start_f": 813,
+   "end_f": 866
+  },
+  {
+   "character": "C1",
+   "start_f": 873,
+   "end_f": 910
+  },
+  {
+   "character": "C1",
+   "start_f": 922,
+   "end_f": 938
+  },
+  {
+   "character": "C1",
+   "start_f": 983,
+   "end_f": 1076
+  },
+  {
+   "character": "C2",
+   "start_f": 1035,
+   "end_f": 1099
+  },
+  {
+   "character": "C1",
+   "start_f": 1111,
+   "end_f": 1147
+  },
+  {
+   "character": "C1",
+   "start_f": 1153,
+   "end_f": 1170
+  },
+  {
+   "character": "C3",
+   "start_f": 1178,
+   "end_f": 1203
+  }
+ ],
+ "faces": [
+  {
+   "character": "C1",
+   "frame": 807,
+   "expression": "smug half-lid (front view after back view)"
+  },
+  {
+   "character": "C1",
+   "frame": 813,
+   "expression": "neutral dot eyes"
+  },
+  {
+   "character": "C1",
+   "frame": 849,
+   "expression": "smug half-lid"
+  },
+  {
+   "character": "C1",
+   "frame": 880,
+   "expression": "eyes shut deadpan"
+  },
+  {
+   "character": "C1",
+   "frame": 881,
+   "expression": "smug half-lid"
+  },
+  {
+   "character": "C1",
+   "frame": 886,
+   "expression": "wide O-eyes, open mouth (raindrop hits)"
+  },
+  {
+   "character": "C1",
+   "frame": 898,
+   "expression": "O-eyes looking up"
+  },
+  {
+   "character": "C1",
+   "frame": 907,
+   "expression": "eyes closed, mouth open"
+  },
+  {
+   "character": "C1",
+   "frame": 909,
+   "expression": "smug half-lid"
+  },
+  {
+   "character": "C1",
+   "frame": 936,
+   "expression": "eyes closed, mouth open"
+  },
+  {
+   "character": "C1",
+   "frame": 938,
+   "expression": "wide O-eyes"
+  },
+  {
+   "character": "C1",
+   "frame": 979,
+   "expression": "eyes closed (2 f)"
+  },
+  {
+   "character": "C1",
+   "frame": 981,
+   "expression": "smug half-lid"
+  },
+  {
+   "character": "C1",
+   "frame": 1024,
+   "expression": "smug talking (lip-sync start)"
+  },
+  {
+   "character": "C2",
+   "frame": 1029,
+   "expression": "worried O-eyes"
+  },
+  {
+   "character": "C2",
+   "frame": 1058,
+   "expression": "blink (f1058-1059)"
+  },
+  {
+   "character": "C2",
+   "frame": 1060,
+   "expression": "worried O-eyes"
+  },
+  {
+   "character": "C1",
+   "frame": 1082,
+   "expression": "wide O-eyes, gritted teeth"
+  },
+  {
+   "character": "C1",
+   "frame": 1095,
+   "expression": "half-lid neutral"
+  },
+  {
+   "character": "C2",
+   "frame": 1096,
+   "expression": "half-lid deadpan"
+  },
+  {
+   "character": "C1",
+   "frame": 1111,
+   "expression": "asleep (squiggle lids)"
+  },
+  {
+   "character": "C1",
+   "frame": 1139,
+   "expression": "waking (dot eye)"
+  },
+  {
+   "character": "C1",
+   "frame": 1140,
+   "expression": "wide O-eyes"
+  },
+  {
+   "character": "C1",
+   "frame": 1151,
+   "expression": "smug half-lid"
+  },
+  {
+   "character": "C3",
+   "frame": 1172,
+   "expression": "shouting open mouth (held to f1203)"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "C1",
+   "start_f": 1024,
+   "end_f": 1092,
+   "frames_per_shape": 2.0
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 803,
+   "object": "flying helmet (knocked off by the slap at f778)",
+   "class": "fall",
+   "start_f": 803,
+   "end_f": 820,
+   "easing": "linear [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 28,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     813,
+     648
+    ],
+    [
+     814,
+     684
+    ],
+    [
+     815,
+     732
+    ],
+    [
+     816,
+     744
+    ],
+    [
+     817,
+     786
+    ],
+    [
+     818,
+     816
+    ],
+    [
+     819,
+     868
+    ]
+   ]
+  },
+  {
+   "shot_start": 867,
+   "object": "rain streaks + ground ripple rings",
+   "class": "stream/flow",
+   "start_f": 867,
+   "end_f": 1110,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 867,
+   "object": "single raindrop onto the commander's forehead, then dripping down his face",
+   "class": "fall",
+   "start_f": 878,
+   "end_f": 899,
+   "easing": "accelerating [uncertain: snap push at f882-883]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     880,
+     551
+    ],
+    [
+     881,
+     577
+    ],
+    [
+     882,
+     599
+    ],
+    [
+     883,
+     648
+    ],
+    [
+     884,
+     706
+    ],
+    [
+     885,
+     778
+    ]
+   ]
+  },
+  {
+   "shot_start": 867,
+   "object": "thrown coat (cloth)",
+   "class": "cloth flap",
+   "start_f": 916,
+   "end_f": 933,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 867,
+   "object": "lanterns",
+   "class": "float/bob",
+   "start_f": 867,
+   "end_f": 1110,
+   "easing": "n/a (static emitters with bloom)",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1100,
+   "object": "siege ladders slamming onto the wall (background)",
+   "class": "rigid rotate",
+   "start_f": 1113,
+   "end_f": 1146,
+   "easing": "snap [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1171,
+   "object": "general's parasol",
+   "class": "float/bob",
+   "start_f": 1172,
+   "end_f": 1203,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1171,
+   "object": "dust cloud behind the army",
+   "class": "stream/flow",
+   "start_f": 1172,
+   "end_f": 1203,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 803,
+   "off": 813,
+   "text": "so hard"
+  },
+  {
+   "on": 814,
+   "off": 826,
+   "text": "the whole"
+  },
+  {
+   "on": 827,
+   "off": 839,
+   "text": "fort"
+  },
+  {
+   "on": 840,
+   "off": 848,
+   "text": "hears"
+  },
+  {
+   "on": 849,
+   "off": 854,
+   "text": "it."
+  },
+  {
+   "on": 855,
+   "off": 862,
+   "text": "That"
+  },
+  {
+   "on": 863,
+   "off": 873,
+   "text": "night,"
+  },
+  {
+   "on": 874,
+   "off": 881,
+   "text": "it"
+  },
+  {
+   "on": 882,
+   "off": 900,
+   "text": "pours."
+  },
+  {
+   "on": 901,
+   "off": 909,
+   "text": "So he"
+  },
+  {
+   "on": 910,
+   "off": 918,
+   "text": "throws"
+  },
+  {
+   "on": 919,
+   "off": 922,
+   "text": "his"
+  },
+  {
+   "on": 923,
+   "off": 931,
+   "text": "coat"
+  },
+  {
+   "on": 932,
+   "off": 938,
+   "text": "over"
+  },
+  {
+   "on": 939,
+   "off": 952,
+   "text": "the cart"
+  },
+  {
+   "on": 953,
+   "off": 957,
+   "text": "and"
+  },
+  {
+   "on": 958,
+   "off": 972,
+   "text": "lies on"
+  },
+  {
+   "on": 973,
+   "off": 980,
+   "text": "top"
+  },
+  {
+   "on": 981,
+   "off": 986,
+   "text": "of it"
+  },
+  {
+   "on": 987,
+   "off": 993,
+   "text": "like a"
+  },
+  {
+   "on": 994,
+   "off": 1004,
+   "text": "human"
+  },
+  {
+   "on": 1005,
+   "off": 1020,
+   "text": "umbrella."
+  },
+  {
+   "on": 1021,
+   "off": 1028,
+   "text": "One"
+  },
+  {
+   "on": 1029,
+   "off": 1035,
+   "text": "drop"
+  },
+  {
+   "on": 1036,
+   "off": 1044,
+   "text": "gets"
+  },
+  {
+   "on": 1045,
+   "off": 1056,
+   "text": "in there"
+  },
+  {
+   "on": 1057,
+   "off": 1062,
+   "text": "and"
+  },
+  {
+   "on": 1063,
+   "off": 1069,
+   "text": "we're"
+  },
+  {
+   "on": 1070,
+   "off": 1079,
+   "text": "all"
+  },
+  {
+   "on": 1080,
+   "off": 1092,
+   "text": "dead."
+  },
+  {
+   "on": 1093,
+   "off": 1096,
+   "text": "The"
+  },
+  {
+   "on": 1097,
+   "off": 1103,
+   "text": "next"
+  },
+  {
+   "on": 1104,
+   "off": 1116,
+   "text": "morning,"
+  },
+  {
+   "on": 1117,
+   "off": 1130,
+   "text": "ladders"
+  },
+  {
+   "on": 1131,
+   "off": 1144,
+   "text": "slam"
+  },
+  {
+   "on": 1145,
+   "off": 1152,
+   "text": "against"
+  },
+  {
+   "on": 1153,
+   "off": 1166,
+   "text": "the walls"
+  },
+  {
+   "on": 1167,
+   "off": 1173,
+   "text": "and the"
+  },
+  {
+   "on": 1174,
+   "off": 1184,
+   "text": "army"
+  },
+  {
+   "on": 1185,
+   "off": 1204,
+   "text": "charges."
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 820,
+   "what": "helmet lands back on the guard's head [picture only]"
+  },
+  {
+   "frame": 867,
+   "what": "ambience changes: day yard to night rain (dissolve f867-875) [picture only]"
+  },
+  {
+   "frame": 882,
+   "what": "snap push on 'pours.' [picture only]"
+  },
+  {
+   "frame": 886,
+   "what": "raindrop hits forehead (plip) [picture only]"
+  },
+  {
+   "frame": 916,
+   "what": "coat whipped off, cloth whoosh f916-931 [picture only]"
+  },
+  {
+   "frame": 931,
+   "what": "coat lands over the cart [picture only]"
+  },
+  {
+   "frame": 945,
+   "what": "climbing onto the cart, wood creak f939-958 [picture only]"
+  },
+  {
+   "frame": 1009,
+   "what": "fast orbit around the cart f1009-1034, whoosh [picture only]"
+  },
+  {
+   "frame": 1100,
+   "what": "ambience changes: rain to quiet dawn (dissolve f1100-1110) [picture only]"
+  },
+  {
+   "frame": 1114,
+   "what": "first ladder hits the wall [picture only]"
+  },
+  {
+   "frame": 1138,
+   "what": "1-frame camera jolt on 'slam': impact [picture only]"
+  },
+  {
+   "frame": 1140,
+   "what": "commander wakes with a start (gasp) [picture only]"
+  },
+  {
+   "frame": 1171,
+   "what": "army charge: crowd roar, drums, general shouts, f1171 onward [picture only]"
+  }
+ ]
+}

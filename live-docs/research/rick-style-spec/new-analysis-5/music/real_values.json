@@ -1,0 +1,2347 @@
+{
+ "agreement": {
+  "tempo T3 vs TC (+-3 BPM, folded)": {
+   "n": 7,
+   "agree": 4,
+   "rate": 0.571,
+   "status": "not agreed",
+   "per_video": {
+    "03_7xS87iActkU": true,
+    "12_0m6G8pDtzNs": true,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": true,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": true
+   }
+  },
+  "tempo T3 vs TA": {
+   "n": 7,
+   "agree": 3,
+   "rate": 0.429,
+   "status": "not agreed",
+   "per_video": {
+    "03_7xS87iActkU": false,
+    "12_0m6G8pDtzNs": true,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": true,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": true
+   }
+  },
+  "loop L1 vs L3 (+-0.3 s)": {
+   "n": 7,
+   "agree": 5,
+   "rate": 0.714,
+   "status": "not agreed",
+   "per_video": {
+    "03_7xS87iActkU": true,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": true,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": true,
+    "22_i4hYq1oSXTg": true,
+    "24_aD73kaL_PtY": true
+   }
+  },
+  "beat energy EA vs EC (all 3 boundaries)": {
+   "n": 7,
+   "agree": 0,
+   "rate": 0.0,
+   "status": "not agreed",
+   "per_video": {
+    "03_7xS87iActkU": false,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": false
+   }
+  },
+  "beat energy EA vs EB (all 3 boundaries)": {
+   "n": 7,
+   "agree": 5,
+   "rate": 0.714,
+   "status": "not agreed",
+   "per_video": {
+    "03_7xS87iActkU": true,
+    "12_0m6G8pDtzNs": true,
+    "04_Mz72MuPgnGY": true,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": true,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": true
+   }
+  },
+  "beat density EA vs EC [failed known]": {
+   "n": 7,
+   "agree": 0,
+   "rate": 0.0,
+   "status": "not agreed",
+   "per_video": {
+    "03_7xS87iActkU": false,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": false
+   }
+  },
+  "key KC vs KE [failed known]": {
+   "n": 7,
+   "agree": 6,
+   "rate": 0.857,
+   "status": "GUIDANCE",
+   "per_video": {
+    "03_7xS87iActkU": true,
+    "12_0m6G8pDtzNs": true,
+    "04_Mz72MuPgnGY": true,
+    "10_GM9UKnZ6JFw": true,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": true,
+    "24_aD73kaL_PtY": true
+   }
+  },
+  "key KA vs KB [failed known]": {
+   "n": 7,
+   "agree": 2,
+   "rate": 0.286,
+   "status": "not agreed",
+   "per_video": {
+    "03_7xS87iActkU": true,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": true,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": false
+   }
+  },
+  "mood GA vs GB [failed known]": {
+   "n": 7,
+   "agree": 0,
+   "rate": 0.0,
+   "status": "not agreed",
+   "per_video": {
+    "03_7xS87iActkU": false,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": false
+   }
+  },
+  "genre GA vs GB [failed known]": {
+   "n": 7,
+   "agree": 0,
+   "rate": 0.0,
+   "status": "not agreed",
+   "per_video": {
+    "03_7xS87iActkU": false,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": false
+   }
+  },
+  "instruments GA vs GB [failed known]": {
+   "n": 7,
+   "agree": 0,
+   "rate": 0.0,
+   "status": "not agreed",
+   "per_video": {
+    "03_7xS87iActkU": false,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": false
+   }
+  },
+  "beat energy EA vs EC per boundary": {
+   "n": 21,
+   "agree": 9,
+   "rate": 0.429
+  }
+ },
+ "per_video": {
+  "03_7xS87iActkU": {
+   "tempo": {
+    "T3": 78.6,
+    "TC": 78.31,
+    "TA": 117.45,
+    "T1": 118.8,
+    "T2": 78.44,
+    "TC_raw": 78.31,
+    "T3_raw": 78.6,
+    "dm_T3": 78.6,
+    "dm_TC": 78.62
+   },
+   "loop": {
+    "L1": 6.108,
+    "L3": 6.104,
+    "L2": 6.103,
+    "dm_L1": 6.106,
+    "dm_L3": 6.105
+   },
+   "key": {
+    "KA": "E minor",
+    "KB": "E minor",
+    "KC": "E minor",
+    "KC2": "G major",
+    "KE": "E minor",
+    "K1": "E minor",
+    "K2": "D major",
+    "K3": "A minor",
+    "K4": "B minor"
+   },
+   "mood": {
+    "GA": "calm",
+    "GB": "comic",
+    "GC": "tense"
+   },
+   "genre": {
+    "GA": "acoustic/folk",
+    "GB": "UK garage",
+    "GC": "other"
+   },
+   "instruments": {
+    "GA": [
+     "bass",
+     "guitar",
+     "hi-hat",
+     "kick",
+     "lead synth",
+     "piano/keys",
+     "snare/clap"
+    ],
+    "GB": [
+     "bass",
+     "brass",
+     "lead synth",
+     "strings",
+     "woodwind"
+    ],
+    "GC": [
+     "bass",
+     "kick",
+     "snare/clap"
+    ]
+   },
+   "GA_top": {
+    "genre": [
+     [
+      "Folk, World, & Country---Folk",
+      0.101
+     ],
+     [
+      "Electronic---Experimental",
+      0.078
+     ],
+     [
+      "Electronic---Ambient",
+      0.068
+     ],
+     [
+      "Electronic---Downtempo",
+      0.051
+     ],
+     [
+      "Rock---Pop Rock",
+      0.042
+     ]
+    ],
+    "mood": [
+     [
+      "happy",
+      0.088
+     ],
+     [
+      "relaxing",
+      0.084
+     ],
+     [
+      "film",
+      0.077
+     ],
+     [
+      "love",
+      0.07
+     ],
+     [
+      "melodic",
+      0.067
+     ],
+     [
+      "christmas",
+      0.061
+     ],
+     [
+      "meditative",
+      0.06
+     ],
+     [
+      "emotional",
+      0.057
+     ]
+    ],
+    "inst": [
+     [
+      "piano",
+      0.322
+     ],
+     [
+      "drums",
+      0.242
+     ],
+     [
+      "guitar",
+      0.203
+     ],
+     [
+      "bass",
+      0.189
+     ],
+     [
+      "synthesizer",
+      0.163
+     ],
+     [
+      "electricguitar",
+      0.146
+     ],
+     [
+      "acousticguitar",
+      0.137
+     ],
+     [
+      "keyboard",
+      0.082
+     ],
+     [
+      "computer",
+      0.08
+     ],
+     [
+      "flute",
+      0.076
+     ]
+    ]
+   },
+   "beats": {
+    "EA": [
+     {
+      "energy_delta_db": -3.02,
+      "energy_change": true,
+      "density_rel": -0.221,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": -2.61,
+      "energy_change": false,
+      "density_rel": 0.015,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 7.46,
+      "energy_change": true,
+      "density_rel": -0.024,
+      "density_change": false
+     }
+    ],
+    "EB": [
+     {
+      "energy_delta_db": -3.0,
+      "energy_change": true,
+      "density_rel": 0.316,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": -1.15,
+      "energy_change": false,
+      "density_rel": -0.205,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 6.29,
+      "energy_change": true,
+      "density_rel": 0.206,
+      "density_change": false
+     }
+    ],
+    "EC": [
+     {
+      "energy_change": null,
+      "density_change": null
+     },
+     {
+      "energy_delta_db": -3.34,
+      "energy_change": true,
+      "density_rel": -1.0,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": 6.1,
+      "energy_change": true,
+      "density_rel": 9.9,
+      "density_change": true
+     }
+    ]
+   },
+   "beat_levels": {
+    "EA": [
+     {
+      "level_db": -31.18,
+      "onset_rate": 5.357
+     },
+     {
+      "level_db": -34.2,
+      "onset_rate": 4.173
+     },
+     {
+      "level_db": -36.81,
+      "onset_rate": 4.234
+     },
+     {
+      "level_db": -29.35,
+      "onset_rate": 4.133
+     }
+    ],
+    "EB": [
+     {
+      "level_db": -33.48,
+      "onset_rate": 3.274
+     },
+     {
+      "level_db": -36.48,
+      "onset_rate": 4.31
+     },
+     {
+      "level_db": -37.63,
+      "onset_rate": 3.427
+     },
+     {
+      "level_db": -31.34,
+      "onset_rate": 4.133
+     }
+    ],
+    "EC": [
+     {
+      "level_db": null,
+      "onset_rate": null,
+      "gap_s": 0.42
+     },
+     {
+      "level_db": -31.96,
+      "onset_rate": 2.128
+     },
+     {
+      "level_db": -35.3,
+      "onset_rate": 0.0
+     },
+     {
+      "level_db": -29.2,
+      "onset_rate": 3.685
+     }
+    ]
+   },
+   "gap_share": 0.117,
+   "storybeats": [
+    {
+     "name": "start",
+     "t0": 0.0,
+     "t1": 3.36
+    },
+    {
+     "name": "build-up",
+     "t0": 3.36,
+     "t1": 54.4
+    },
+    {
+     "name": "climax",
+     "t0": 54.4,
+     "t1": 59.36
+    },
+    {
+     "name": "payoff",
+     "t0": 59.36,
+     "t1": 65.167
+    }
+   ],
+   "key_dm": {
+    "KA": "E minor",
+    "KC": "E minor",
+    "KE": "E minor"
+   }
+  },
+  "12_0m6G8pDtzNs": {
+   "tempo": {
+    "T3": 104.0,
+    "TC": 103.86,
+    "TA": 103.36,
+    "T1": 105.47,
+    "T2": 100.0,
+    "TC_raw": 103.86,
+    "T3_raw": 52.0,
+    "dm_T3": 104.0,
+    "dm_TC": 103.94
+   },
+   "loop": {
+    "L1": 18.473,
+    "L3": 9.237,
+    "L2": 18.459,
+    "dm_L1": 18.47,
+    "dm_L3": 9.238
+   },
+   "key": {
+    "KA": "D minor",
+    "KB": "A# major",
+    "KC": "D minor",
+    "KC2": "D minor",
+    "KE": "D minor",
+    "K1": "D minor",
+    "K2": "D minor",
+    "K3": "A minor",
+    "K4": "A major"
+   },
+   "mood": {
+    "GA": "calm",
+    "GB": "melancholic",
+    "GC": "epic"
+   },
+   "genre": {
+    "GA": "ambient",
+    "GB": "lo-fi hip-hop",
+    "GC": "other"
+   },
+   "instruments": {
+    "GA": [
+     "bass",
+     "guitar",
+     "hi-hat",
+     "kick",
+     "lead synth",
+     "piano/keys",
+     "pluck/arp synth",
+     "snare/clap"
+    ],
+    "GB": [
+     "bass",
+     "brass",
+     "lead synth",
+     "strings",
+     "woodwind"
+    ],
+    "GC": [
+     "bass",
+     "kick",
+     "snare/clap"
+    ]
+   },
+   "GA_top": {
+    "genre": [
+     [
+      "Electronic---Experimental",
+      0.157
+     ],
+     [
+      "Electronic---Ambient",
+      0.113
+     ],
+     [
+      "Folk, World, & Country---Folk",
+      0.071
+     ],
+     [
+      "Electronic---Abstract",
+      0.068
+     ],
+     [
+      "Electronic---Downtempo",
+      0.064
+     ]
+    ],
+    "mood": [
+     [
+      "film",
+      0.095
+     ],
+     [
+      "relaxing",
+      0.091
+     ],
+     [
+      "dark",
+      0.07
+     ],
+     [
+      "happy",
+      0.062
+     ],
+     [
+      "documentary",
+      0.06
+     ],
+     [
+      "love",
+      0.059
+     ],
+     [
+      "emotional",
+      0.053
+     ],
+     [
+      "meditative",
+      0.052
+     ]
+    ],
+    "inst": [
+     [
+      "piano",
+      0.299
+     ],
+     [
+      "synthesizer",
+      0.258
+     ],
+     [
+      "drums",
+      0.225
+     ],
+     [
+      "bass",
+      0.205
+     ],
+     [
+      "guitar",
+      0.182
+     ],
+     [
+      "electricguitar",
+      0.127
+     ],
+     [
+      "computer",
+      0.11
+     ],
+     [
+      "keyboard",
+      0.108
+     ],
+     [
+      "percussion",
+      0.091
+     ],
+     [
+      "drummachine",
+      0.084
+     ]
+    ]
+   },
+   "beats": {
+    "EA": [
+     {
+      "energy_delta_db": -6.83,
+      "energy_change": true,
+      "density_rel": -0.264,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": -0.57,
+      "energy_change": false,
+      "density_rel": -0.07,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 3.82,
+      "energy_change": true,
+      "density_rel": -0.065,
+      "density_change": false
+     }
+    ],
+    "EB": [
+     {
+      "energy_delta_db": -5.1,
+      "energy_change": true,
+      "density_rel": -0.062,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 0.51,
+      "energy_change": false,
+      "density_rel": -0.027,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 4.3,
+      "energy_change": true,
+      "density_rel": -0.124,
+      "density_change": false
+     }
+    ],
+    "EC": [
+     {
+      "energy_change": null,
+      "density_change": null
+     },
+     {
+      "energy_delta_db": 0.35,
+      "energy_change": false,
+      "density_rel": 1.658,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": -2.83,
+      "energy_change": false,
+      "density_rel": -0.376,
+      "density_change": true
+     }
+    ]
+   },
+   "beat_levels": {
+    "EA": [
+     {
+      "level_db": -28.19,
+      "onset_rate": 4.545
+     },
+     {
+      "level_db": -35.02,
+      "onset_rate": 3.346
+     },
+     {
+      "level_db": -35.59,
+      "onset_rate": 3.112
+     },
+     {
+      "level_db": -31.77,
+      "onset_rate": 2.909
+     }
+    ],
+    "EB": [
+     {
+      "level_db": -31.9,
+      "onset_rate": 3.409
+     },
+     {
+      "level_db": -37.0,
+      "onset_rate": 3.199
+     },
+     {
+      "level_db": -36.49,
+      "onset_rate": 3.112
+     },
+     {
+      "level_db": -32.19,
+      "onset_rate": 2.727
+     }
+    ],
+    "EC": [
+     {
+      "level_db": null,
+      "onset_rate": null,
+      "gap_s": 0.34
+     },
+     {
+      "level_db": -33.71,
+      "onset_rate": 1.197
+     },
+     {
+      "level_db": -33.36,
+      "onset_rate": 3.182
+     },
+     {
+      "level_db": -36.19,
+      "onset_rate": 1.984
+     }
+    ]
+   },
+   "gap_share": 0.099,
+   "storybeats": [
+    {
+     "name": "start",
+     "t0": 0.0,
+     "t1": 4.4
+    },
+    {
+     "name": "build-up",
+     "t0": 4.4,
+     "t1": 45.04
+    },
+    {
+     "name": "climax",
+     "t0": 45.04,
+     "t1": 55.0
+    },
+    {
+     "name": "payoff",
+     "t0": 55.0,
+     "t1": 60.5
+    }
+   ],
+   "key_dm": {
+    "KA": "D minor",
+    "KC": "D minor",
+    "KE": "D minor"
+   }
+  },
+  "04_Mz72MuPgnGY": {
+   "tempo": {
+    "T3": 80.3,
+    "TC": 118.0,
+    "TA": 120.19,
+    "T1": 123.05,
+    "T2": 79.52,
+    "TC_raw": 118.0,
+    "T3_raw": 80.3,
+    "dm_T3": 80.3,
+    "dm_TC": 120.15
+   },
+   "loop": {
+    "L1": 5.975,
+    "L3": 5.967,
+    "L2": 5.971,
+    "dm_L1": 5.977,
+    "dm_L3": 5.973
+   },
+   "key": {
+    "KA": "D minor",
+    "KB": "D minor",
+    "KC": "D minor",
+    "KC2": "F major",
+    "KE": "D minor",
+    "K1": "D minor",
+    "K2": "D minor",
+    "K3": "A minor",
+    "K4": "A minor"
+   },
+   "mood": {
+    "GA": "mysterious",
+    "GB": "comic",
+    "GC": "tense"
+   },
+   "genre": {
+    "GA": "ambient",
+    "GB": "UK garage",
+    "GC": "other"
+   },
+   "instruments": {
+    "GA": [
+     "bass",
+     "guitar",
+     "hi-hat",
+     "kick",
+     "lead synth",
+     "piano/keys",
+     "pluck/arp synth",
+     "snare/clap"
+    ],
+    "GB": [
+     "bass",
+     "brass",
+     "pad",
+     "strings",
+     "woodwind"
+    ],
+    "GC": [
+     "bass",
+     "kick",
+     "snare/clap"
+    ]
+   },
+   "GA_top": {
+    "genre": [
+     [
+      "Electronic---Experimental",
+      0.074
+     ],
+     [
+      "Electronic---Ambient",
+      0.056
+     ],
+     [
+      "Stage & Screen---Soundtrack",
+      0.04
+     ],
+     [
+      "Rock---Alternative Rock",
+      0.037
+     ],
+     [
+      "Folk, World, & Country---Folk",
+      0.034
+     ]
+    ],
+    "mood": [
+     [
+      "film",
+      0.12
+     ],
+     [
+      "dark",
+      0.078
+     ],
+     [
+      "relaxing",
+      0.077
+     ],
+     [
+      "happy",
+      0.071
+     ],
+     [
+      "love",
+      0.068
+     ],
+     [
+      "energetic",
+      0.061
+     ],
+     [
+      "epic",
+      0.06
+     ],
+     [
+      "melodic",
+      0.06
+     ]
+    ],
+    "inst": [
+     [
+      "synthesizer",
+      0.251
+     ],
+     [
+      "piano",
+      0.234
+     ],
+     [
+      "guitar",
+      0.182
+     ],
+     [
+      "drums",
+      0.181
+     ],
+     [
+      "bass",
+      0.144
+     ],
+     [
+      "electricguitar",
+      0.129
+     ],
+     [
+      "computer",
+      0.114
+     ],
+     [
+      "keyboard",
+      0.096
+     ],
+     [
+      "acousticguitar",
+      0.094
+     ],
+     [
+      "flute",
+      0.084
+     ]
+    ]
+   },
+   "beats": {
+    "EA": [
+     {
+      "energy_delta_db": 1.35,
+      "energy_change": false,
+      "density_rel": -0.13,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": -1.73,
+      "energy_change": false,
+      "density_rel": -0.275,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": 8.59,
+      "energy_change": true,
+      "density_rel": 0.29,
+      "density_change": true
+     }
+    ],
+    "EB": [
+     {
+      "energy_delta_db": 1.39,
+      "energy_change": false,
+      "density_rel": -0.103,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": -2.07,
+      "energy_change": false,
+      "density_rel": -0.337,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": 10.73,
+      "energy_change": true,
+      "density_rel": 0.618,
+      "density_change": true
+     }
+    ],
+    "EC": [
+     {
+      "energy_change": null,
+      "density_change": null
+     },
+     {
+      "energy_delta_db": -0.8,
+      "energy_change": false,
+      "density_rel": -0.665,
+      "density_change": true
+     },
+     {
+      "energy_change": null,
+      "density_change": null
+     }
+    ]
+   },
+   "beat_levels": {
+    "EA": [
+     {
+      "level_db": -35.67,
+      "onset_rate": 5.254
+     },
+     {
+      "level_db": -34.32,
+      "onset_rate": 4.573
+     },
+     {
+      "level_db": -36.05,
+      "onset_rate": 3.316
+     },
+     {
+      "level_db": -27.46,
+      "onset_rate": 4.279
+     }
+    ],
+    "EB": [
+     {
+      "level_db": -38.86,
+      "onset_rate": 2.717
+     },
+     {
+      "level_db": -37.47,
+      "onset_rate": 2.437
+     },
+     {
+      "level_db": -39.54,
+      "onset_rate": 1.616
+     },
+     {
+      "level_db": -28.81,
+      "onset_rate": 2.615
+     }
+    ],
+    "EC": [
+     {
+      "level_db": null,
+      "onset_rate": null,
+      "gap_s": 0.43
+     },
+     {
+      "level_db": -32.91,
+      "onset_rate": 2.501
+     },
+     {
+      "level_db": -33.71,
+      "onset_rate": 0.839
+     },
+     {
+      "level_db": null,
+      "onset_rate": null,
+      "gap_s": 0.33
+     }
+    ]
+   },
+   "gap_share": 0.087,
+   "storybeats": [
+    {
+     "name": "start",
+     "t0": 0.0,
+     "t1": 5.52
+    },
+    {
+     "name": "build-up",
+     "t0": 5.52,
+     "t1": 48.6
+    },
+    {
+     "name": "climax",
+     "t0": 48.6,
+     "t1": 60.36
+    },
+    {
+     "name": "payoff",
+     "t0": 60.36,
+     "t1": 64.567
+    }
+   ],
+   "key_dm": {
+    "KA": "D minor",
+    "KC": "D minor",
+    "KE": "D minor"
+   }
+  },
+  "10_GM9UKnZ6JFw": {
+   "tempo": {
+    "T3": 66.7,
+    "TC": 99.49,
+    "TA": 99.38,
+    "T1": 99.38,
+    "T2": 100.0,
+    "TC_raw": 99.49,
+    "T3_raw": 66.7,
+    "dm_T3": 66.7,
+    "dm_TC": 97.51
+   },
+   "loop": {
+    "L1": 7.199,
+    "L3": 14.402,
+    "L2": 7.197,
+    "dm_L1": 7.198,
+    "dm_L3": 14.4
+   },
+   "key": {
+    "KA": "D minor",
+    "KB": "A major",
+    "KC": "D minor",
+    "KC2": "D minor",
+    "KE": "D minor",
+    "K1": "D minor",
+    "K2": "D minor",
+    "K3": "A minor",
+    "K4": "A major"
+   },
+   "mood": {
+    "GA": "calm",
+    "GB": "comic",
+    "GC": "mysterious"
+   },
+   "genre": {
+    "GA": "ambient",
+    "GB": "UK garage",
+    "GC": "other"
+   },
+   "instruments": {
+    "GA": [
+     "bass",
+     "guitar",
+     "hi-hat",
+     "kick",
+     "lead synth",
+     "piano/keys",
+     "snare/clap"
+    ],
+    "GB": [
+     "bells/mallets",
+     "brass",
+     "pizzicato strings",
+     "strings",
+     "woodwind"
+    ],
+    "GC": [
+     "bass",
+     "hi-hat",
+     "kick",
+     "pad"
+    ]
+   },
+   "GA_top": {
+    "genre": [
+     [
+      "Electronic---Experimental",
+      0.087
+     ],
+     [
+      "Electronic---Ambient",
+      0.057
+     ],
+     [
+      "Folk, World, & Country---Folk",
+      0.052
+     ],
+     [
+      "Stage & Screen---Soundtrack",
+      0.042
+     ],
+     [
+      "Jazz---Contemporary Jazz",
+      0.037
+     ]
+    ],
+    "mood": [
+     [
+      "film",
+      0.1
+     ],
+     [
+      "relaxing",
+      0.08
+     ],
+     [
+      "happy",
+      0.072
+     ],
+     [
+      "melodic",
+      0.071
+     ],
+     [
+      "love",
+      0.063
+     ],
+     [
+      "christmas",
+      0.063
+     ],
+     [
+      "dark",
+      0.062
+     ],
+     [
+      "emotional",
+      0.06
+     ]
+    ],
+    "inst": [
+     [
+      "piano",
+      0.382
+     ],
+     [
+      "drums",
+      0.239
+     ],
+     [
+      "bass",
+      0.171
+     ],
+     [
+      "guitar",
+      0.157
+     ],
+     [
+      "synthesizer",
+      0.157
+     ],
+     [
+      "electricguitar",
+      0.126
+     ],
+     [
+      "acousticguitar",
+      0.087
+     ],
+     [
+      "flute",
+      0.075
+     ],
+     [
+      "keyboard",
+      0.067
+     ],
+     [
+      "computer",
+      0.064
+     ]
+    ]
+   },
+   "beats": {
+    "EA": [
+     {
+      "energy_delta_db": -3.81,
+      "energy_change": true,
+      "density_rel": 0.178,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 0.54,
+      "energy_change": false,
+      "density_rel": -0.027,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": -2.29,
+      "energy_change": false,
+      "density_rel": -0.273,
+      "density_change": true
+     }
+    ],
+    "EB": [
+     {
+      "energy_delta_db": -4.17,
+      "energy_change": true,
+      "density_rel": -0.227,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 0.81,
+      "energy_change": false,
+      "density_rel": 0.372,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": -3.13,
+      "energy_change": true,
+      "density_rel": -0.381,
+      "density_change": true
+     }
+    ],
+    "EC": [
+     {
+      "energy_change": null,
+      "density_change": null
+     },
+     {
+      "energy_delta_db": 0.62,
+      "energy_change": false,
+      "density_rel": -0.456,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": 0.12,
+      "energy_change": false,
+      "density_rel": -0.125,
+      "density_change": false
+     }
+    ]
+   },
+   "beat_levels": {
+    "EA": [
+     {
+      "level_db": -29.84,
+      "onset_rate": 3.205
+     },
+     {
+      "level_db": -33.65,
+      "onset_rate": 3.774
+     },
+     {
+      "level_db": -33.11,
+      "onset_rate": 3.673
+     },
+     {
+      "level_db": -35.4,
+      "onset_rate": 2.669
+     }
+    ],
+    "EB": [
+     {
+      "level_db": -30.18,
+      "onset_rate": 3.526
+     },
+     {
+      "level_db": -34.35,
+      "onset_rate": 2.724
+     },
+     {
+      "level_db": -33.54,
+      "onset_rate": 3.737
+     },
+     {
+      "level_db": -36.67,
+      "onset_rate": 2.313
+     }
+    ],
+    "EC": [
+     {
+      "level_db": null,
+      "onset_rate": null,
+      "gap_s": 0.29
+     },
+     {
+      "level_db": -32.32,
+      "onset_rate": 2.717
+     },
+     {
+      "level_db": -31.7,
+      "onset_rate": 1.479
+     },
+     {
+      "level_db": -31.58,
+      "onset_rate": 1.294
+     }
+    ]
+   },
+   "gap_share": 0.127,
+   "storybeats": [
+    {
+     "name": "start",
+     "t0": 0.0,
+     "t1": 3.12
+    },
+    {
+     "name": "build-up",
+     "t0": 3.12,
+     "t1": 38.36
+    },
+    {
+     "name": "climax",
+     "t0": 38.36,
+     "t1": 53.88
+    },
+    {
+     "name": "payoff",
+     "t0": 53.88,
+     "t1": 59.5
+    }
+   ],
+   "key_dm": {
+    "KA": "D minor",
+    "KC": "D minor",
+    "KE": "D minor"
+   }
+  },
+  "14_VS1Z_Q-Klt8": {
+   "tempo": {
+    "T3": 96.8,
+    "TC": 96.4,
+    "TA": 97.51,
+    "T1": 97.51,
+    "T2": 96.81,
+    "TC_raw": 96.4,
+    "T3_raw": 96.8,
+    "dm_T3": 64.5,
+    "dm_TC": 96.8
+   },
+   "loop": {
+    "L1": 9.938,
+    "L3": 9.929,
+    "L2": 4.962,
+    "dm_L1": 9.946,
+    "dm_L3": 9.932
+   },
+   "key": {
+    "KA": "A# major",
+    "KB": "E minor",
+    "KC": "D minor",
+    "KC2": "A# major",
+    "KE": "G minor",
+    "K1": "D minor",
+    "K2": "D minor",
+    "K3": "D minor",
+    "K4": "D minor"
+   },
+   "mood": {
+    "GA": "calm",
+    "GB": "melancholic",
+    "GC": "epic"
+   },
+   "genre": {
+    "GA": "acoustic/folk",
+    "GB": "jazz/swing",
+    "GC": "other"
+   },
+   "instruments": {
+    "GA": [
+     "bass",
+     "guitar",
+     "hi-hat",
+     "kick",
+     "lead synth",
+     "piano/keys",
+     "pluck/arp synth",
+     "snare/clap"
+    ],
+    "GB": [
+     "bass",
+     "brass",
+     "pizzicato strings",
+     "strings",
+     "woodwind"
+    ],
+    "GC": [
+     "bass",
+     "kick",
+     "snare/clap"
+    ]
+   },
+   "GA_top": {
+    "genre": [
+     [
+      "Electronic---Experimental",
+      0.154
+     ],
+     [
+      "Folk, World, & Country---Folk",
+      0.126
+     ],
+     [
+      "Children's---Educational",
+      0.087
+     ],
+     [
+      "Electronic---Ambient",
+      0.086
+     ],
+     [
+      "Electronic---Abstract",
+      0.063
+     ]
+    ],
+    "mood": [
+     [
+      "relaxing",
+      0.084
+     ],
+     [
+      "film",
+      0.08
+     ],
+     [
+      "dark",
+      0.072
+     ],
+     [
+      "happy",
+      0.07
+     ],
+     [
+      "love",
+      0.064
+     ],
+     [
+      "meditative",
+      0.061
+     ],
+     [
+      "melodic",
+      0.06
+     ],
+     [
+      "emotional",
+      0.046
+     ]
+    ],
+    "inst": [
+     [
+      "synthesizer",
+      0.245
+     ],
+     [
+      "drums",
+      0.243
+     ],
+     [
+      "piano",
+      0.226
+     ],
+     [
+      "guitar",
+      0.225
+     ],
+     [
+      "bass",
+      0.202
+     ],
+     [
+      "electricguitar",
+      0.132
+     ],
+     [
+      "acousticguitar",
+      0.112
+     ],
+     [
+      "computer",
+      0.106
+     ],
+     [
+      "keyboard",
+      0.094
+     ],
+     [
+      "drummachine",
+      0.087
+     ]
+    ]
+   },
+   "beats": {
+    "EA": [
+     {
+      "energy_delta_db": 2.24,
+      "energy_change": false,
+      "density_rel": -0.155,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 0.14,
+      "energy_change": false,
+      "density_rel": 0.228,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 8.54,
+      "energy_change": true,
+      "density_rel": -0.213,
+      "density_change": false
+     }
+    ],
+    "EB": [
+     {
+      "energy_delta_db": 2.91,
+      "energy_change": false,
+      "density_rel": -0.133,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": -0.16,
+      "energy_change": false,
+      "density_rel": 0.331,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": 9.16,
+      "energy_change": true,
+      "density_rel": 0.113,
+      "density_change": false
+     }
+    ],
+    "EC": [
+     {
+      "energy_delta_db": 3.76,
+      "energy_change": true,
+      "density_rel": 0.176,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": -4.06,
+      "energy_change": true,
+      "density_rel": -0.213,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 10.19,
+      "energy_change": true,
+      "density_rel": -1.0,
+      "density_change": true
+     }
+    ]
+   },
+   "beat_levels": {
+    "EA": [
+     {
+      "level_db": -34.11,
+      "onset_rate": 4.038
+     },
+     {
+      "level_db": -31.87,
+      "onset_rate": 3.411
+     },
+     {
+      "level_db": -31.73,
+      "onset_rate": 4.188
+     },
+     {
+      "level_db": -23.19,
+      "onset_rate": 3.295
+     }
+    ],
+    "EB": [
+     {
+      "level_db": -35.94,
+      "onset_rate": 3.077
+     },
+     {
+      "level_db": -33.03,
+      "onset_rate": 2.669
+     },
+     {
+      "level_db": -33.19,
+      "onset_rate": 3.553
+     },
+     {
+      "level_db": -24.03,
+      "onset_rate": 3.953
+     }
+    ],
+    "EC": [
+     {
+      "level_db": -33.08,
+      "onset_rate": 2.832
+     },
+     {
+      "level_db": -29.32,
+      "onset_rate": 3.331
+     },
+     {
+      "level_db": -33.38,
+      "onset_rate": 2.623
+     },
+     {
+      "level_db": -23.19,
+      "onset_rate": 0.0
+     }
+    ]
+   },
+   "gap_share": 0.116,
+   "storybeats": [
+    {
+     "name": "start",
+     "t0": 0.0,
+     "t1": 5.2
+    },
+    {
+     "name": "build-up",
+     "t0": 5.2,
+     "t1": 52.4
+    },
+    {
+     "name": "climax",
+     "t0": 52.4,
+     "t1": 60.28
+    },
+    {
+     "name": "payoff",
+     "t0": 60.28,
+     "t1": 64.833
+    }
+   ],
+   "key_dm": {
+    "KA": "G minor",
+    "KC": "D minor",
+    "KE": "G minor"
+   }
+  },
+  "22_i4hYq1oSXTg": {
+   "tempo": {
+    "T3": 75.7,
+    "TC": 112.53,
+    "TA": 112.35,
+    "T1": 112.35,
+    "T2": 75.51,
+    "TC_raw": 112.53,
+    "T3_raw": 75.7,
+    "dm_T3": 75.7,
+    "dm_TC": 113.65
+   },
+   "loop": {
+    "L1": 6.354,
+    "L3": 6.352,
+    "L2": 6.353,
+    "dm_L1": 6.353,
+    "dm_L3": 6.348
+   },
+   "key": {
+    "KA": "F major",
+    "KB": "A minor",
+    "KC": "D minor",
+    "KC2": "F major",
+    "KE": "D minor",
+    "K1": "D minor",
+    "K2": "D minor",
+    "K3": "A minor",
+    "K4": "A# major"
+   },
+   "mood": {
+    "GA": "calm",
+    "GB": "comic",
+    "GC": "tense"
+   },
+   "genre": {
+    "GA": "ambient",
+    "GB": "UK garage",
+    "GC": "melodic house"
+   },
+   "instruments": {
+    "GA": [
+     "bass",
+     "guitar",
+     "hi-hat",
+     "kick",
+     "lead synth",
+     "piano/keys",
+     "pluck/arp synth",
+     "snare/clap"
+    ],
+    "GB": [
+     "bass",
+     "brass",
+     "pad",
+     "strings",
+     "woodwind"
+    ],
+    "GC": [
+     "bass",
+     "hi-hat",
+     "kick",
+     "snare/clap"
+    ]
+   },
+   "GA_top": {
+    "genre": [
+     [
+      "Electronic---Ambient",
+      0.132
+     ],
+     [
+      "Electronic---Experimental",
+      0.125
+     ],
+     [
+      "Folk, World, & Country---Folk",
+      0.114
+     ],
+     [
+      "Electronic---Downtempo",
+      0.055
+     ],
+     [
+      "Rock---Dream Pop",
+      0.051
+     ]
+    ],
+    "mood": [
+     [
+      "film",
+      0.097
+     ],
+     [
+      "relaxing",
+      0.095
+     ],
+     [
+      "happy",
+      0.066
+     ],
+     [
+      "dark",
+      0.062
+     ],
+     [
+      "meditative",
+      0.06
+     ],
+     [
+      "documentary",
+      0.058
+     ],
+     [
+      "melodic",
+      0.057
+     ],
+     [
+      "emotional",
+      0.054
+     ]
+    ],
+    "inst": [
+     [
+      "piano",
+      0.294
+     ],
+     [
+      "synthesizer",
+      0.227
+     ],
+     [
+      "drums",
+      0.199
+     ],
+     [
+      "guitar",
+      0.168
+     ],
+     [
+      "bass",
+      0.162
+     ],
+     [
+      "computer",
+      0.107
+     ],
+     [
+      "electricguitar",
+      0.103
+     ],
+     [
+      "keyboard",
+      0.096
+     ],
+     [
+      "percussion",
+      0.094
+     ],
+     [
+      "acousticguitar",
+      0.089
+     ]
+    ]
+   },
+   "beats": {
+    "EA": [
+     {
+      "energy_delta_db": 2.24,
+      "energy_change": false,
+      "density_rel": 0.174,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 0.65,
+      "energy_change": false,
+      "density_rel": 0.062,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 4.3,
+      "energy_change": true,
+      "density_rel": -0.334,
+      "density_change": true
+     }
+    ],
+    "EB": [
+     {
+      "energy_delta_db": 3.34,
+      "energy_change": true,
+      "density_rel": 0.114,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 0.27,
+      "energy_change": false,
+      "density_rel": -0.023,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 4.47,
+      "energy_change": true,
+      "density_rel": -0.237,
+      "density_change": false
+     }
+    ],
+    "EC": [
+     {
+      "energy_delta_db": 1.39,
+      "energy_change": false,
+      "density_rel": -0.486,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": -0.72,
+      "energy_change": false,
+      "density_rel": -0.661,
+      "density_change": true
+     },
+     {
+      "energy_change": null,
+      "density_change": null
+     }
+    ]
+   },
+   "beat_levels": {
+    "EA": [
+     {
+      "level_db": -32.28,
+      "onset_rate": 3.509
+     },
+     {
+      "level_db": -30.04,
+      "onset_rate": 4.12
+     },
+     {
+      "level_db": -29.39,
+      "onset_rate": 4.375
+     },
+     {
+      "level_db": -25.09,
+      "onset_rate": 2.913
+     }
+    ],
+    "EB": [
+     {
+      "level_db": -34.64,
+      "onset_rate": 3.158
+     },
+     {
+      "level_db": -31.3,
+      "onset_rate": 3.519
+     },
+     {
+      "level_db": -31.03,
+      "onset_rate": 3.438
+     },
+     {
+      "level_db": -26.56,
+      "onset_rate": 2.622
+     }
+    ],
+    "EC": [
+     {
+      "level_db": -31.88,
+      "onset_rate": 5.783
+     },
+     {
+      "level_db": -30.49,
+      "onset_rate": 2.97
+     },
+     {
+      "level_db": -31.21,
+      "onset_rate": 1.007
+     },
+     {
+      "level_db": null,
+      "onset_rate": null,
+      "gap_s": 0.2
+     }
+    ]
+   },
+   "gap_share": 0.09,
+   "storybeats": [
+    {
+     "name": "start",
+     "t0": 0.0,
+     "t1": 5.7
+    },
+    {
+     "name": "build-up",
+     "t0": 5.7,
+     "t1": 50.6
+    },
+    {
+     "name": "climax",
+     "t0": 50.6,
+     "t1": 63.4
+    },
+    {
+     "name": "payoff",
+     "t0": 63.4,
+     "t1": 66.833
+    }
+   ],
+   "key_dm": {
+    "KA": "D minor",
+    "KC": "D minor",
+    "KE": "D minor"
+   }
+  },
+  "24_aD73kaL_PtY": {
+   "tempo": {
+    "T3": 87.0,
+    "TC": 86.19,
+    "TA": 86.14,
+    "T1": 123.05,
+    "T2": 86.95,
+    "TC_raw": 86.19,
+    "T3_raw": 87.0,
+    "dm_T3": 87.6,
+    "dm_TC": 82.05
+   },
+   "loop": {
+    "L1": 11.038,
+    "L3": 11.045,
+    "L2": 2.061,
+    "dm_L1": 11.07,
+    "dm_L3": 11.037
+   },
+   "key": {
+    "KA": "D minor",
+    "KB": "A major",
+    "KC": "D minor",
+    "KC2": "D minor",
+    "KE": "D minor",
+    "K1": "D minor",
+    "K2": "D minor",
+    "K3": "A minor",
+    "K4": "A major"
+   },
+   "mood": {
+    "GA": "mysterious",
+    "GB": "comic",
+    "GC": "tense"
+   },
+   "genre": {
+    "GA": "ambient",
+    "GB": "UK garage",
+    "GC": "lo-fi hip-hop"
+   },
+   "instruments": {
+    "GA": [
+     "bass",
+     "guitar",
+     "hi-hat",
+     "kick",
+     "lead synth",
+     "percussion",
+     "piano/keys",
+     "pluck/arp synth",
+     "snare/clap"
+    ],
+    "GB": [
+     "bass",
+     "bells/mallets",
+     "brass",
+     "piano/keys",
+     "woodwind"
+    ],
+    "GC": [
+     "bass",
+     "kick",
+     "snare/clap"
+    ]
+   },
+   "GA_top": {
+    "genre": [
+     [
+      "Electronic---Experimental",
+      0.205
+     ],
+     [
+      "Electronic---Sound Collage",
+      0.089
+     ],
+     [
+      "Electronic---Abstract",
+      0.084
+     ],
+     [
+      "Electronic---Musique Concr\u00e8te",
+      0.079
+     ],
+     [
+      "Electronic---Ambient",
+      0.069
+     ]
+    ],
+    "mood": [
+     [
+      "film",
+      0.092
+     ],
+     [
+      "dark",
+      0.081
+     ],
+     [
+      "happy",
+      0.07
+     ],
+     [
+      "relaxing",
+      0.069
+     ],
+     [
+      "energetic",
+      0.065
+     ],
+     [
+      "meditative",
+      0.053
+     ],
+     [
+      "love",
+      0.052
+     ],
+     [
+      "soundscape",
+      0.048
+     ]
+    ],
+    "inst": [
+     [
+      "drums",
+      0.313
+     ],
+     [
+      "bass",
+      0.291
+     ],
+     [
+      "electricguitar",
+      0.233
+     ],
+     [
+      "synthesizer",
+      0.233
+     ],
+     [
+      "guitar",
+      0.212
+     ],
+     [
+      "piano",
+      0.184
+     ],
+     [
+      "percussion",
+      0.129
+     ],
+     [
+      "computer",
+      0.124
+     ],
+     [
+      "keyboard",
+      0.102
+     ],
+     [
+      "voice",
+      0.095
+     ]
+    ]
+   },
+   "beats": {
+    "EA": [
+     {
+      "energy_delta_db": -2.13,
+      "energy_change": false,
+      "density_rel": -0.041,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": -5.03,
+      "energy_change": true,
+      "density_rel": 0.127,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 3.01,
+      "energy_change": true,
+      "density_rel": -0.197,
+      "density_change": false
+     }
+    ],
+    "EB": [
+     {
+      "energy_delta_db": -2.4,
+      "energy_change": false,
+      "density_rel": 0.164,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": -5.93,
+      "energy_change": true,
+      "density_rel": -0.016,
+      "density_change": false
+     },
+     {
+      "energy_delta_db": 3.37,
+      "energy_change": true,
+      "density_rel": -0.3,
+      "density_change": true
+     }
+    ],
+    "EC": [
+     {
+      "energy_change": null,
+      "density_change": null
+     },
+     {
+      "energy_delta_db": -6.66,
+      "energy_change": true,
+      "density_rel": -0.524,
+      "density_change": true
+     },
+     {
+      "energy_delta_db": 0.27,
+      "energy_change": false,
+      "density_rel": 1.239,
+      "density_change": true
+     }
+    ]
+   },
+   "beat_levels": {
+    "EA": [
+     {
+      "level_db": -27.5,
+      "onset_rate": 4.286
+     },
+     {
+      "level_db": -29.63,
+      "onset_rate": 4.112
+     },
+     {
+      "level_db": -34.66,
+      "onset_rate": 4.636
+     },
+     {
+      "level_db": -31.65,
+      "onset_rate": 3.724
+     }
+    ],
+    "EB": [
+     {
+      "level_db": -28.21,
+      "onset_rate": 3.095
+     },
+     {
+      "level_db": -30.61,
+      "onset_rate": 3.604
+     },
+     {
+      "level_db": -36.54,
+      "onset_rate": 3.545
+     },
+     {
+      "level_db": -33.17,
+      "onset_rate": 2.483
+     }
+    ],
+    "EC": [
+     {
+      "level_db": null,
+      "onset_rate": null,
+      "gap_s": 0.28
+     },
+     {
+      "level_db": -27.37,
+      "onset_rate": 4.294
+     },
+     {
+      "level_db": -34.03,
+      "onset_rate": 2.046
+     },
+     {
+      "level_db": -33.76,
+      "onset_rate": 4.58
+     }
+    ]
+   },
+   "gap_share": 0.08,
+   "storybeats": [
+    {
+     "name": "start",
+     "t0": 0.0,
+     "t1": 4.2
+    },
+    {
+     "name": "build-up",
+     "t0": 4.2,
+     "t1": 43.6
+    },
+    {
+     "name": "climax",
+     "t0": 43.6,
+     "t1": 54.6
+    },
+    {
+     "name": "payoff",
+     "t0": 54.6,
+     "t1": 59.433
+    }
+   ],
+   "key_dm": {
+    "KA": "D minor",
+    "KC": "D minor",
+    "KE": "D minor"
+   }
+  }
+ }
+}

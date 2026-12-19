@@ -1,0 +1,438 @@
+{
+ "ok": 64,
+ "total": 70,
+ "rate": 91.43,
+ "videos": {
+  "03_7xS87iActkU": {
+   "mix_I": {
+    "A": -14.1,
+    "B": -14.1,
+    "ok": true
+   },
+   "mix_LRA": {
+    "A": null,
+    "B": 3.2
+   },
+   "mix_TP": {
+    "A": -2.2,
+    "B": -2.2,
+    "ok": true
+   },
+   "vo_I": {
+    "A": -14.22,
+    "B": -14.2,
+    "ok": true
+   },
+   "music_I": {
+    "A": -30.85,
+    "B": -30.8,
+    "ok": true
+   },
+   "gap_by_integrated": {
+    "A": 16.63,
+    "B": 16.6,
+    "ok": true
+   },
+   "gap_mean": {
+    "A": 18.13,
+    "B": 18.09,
+    "ok": true
+   },
+   "gap_min": {
+    "A": 11.6,
+    "B": 11.4,
+    "ok": true
+   },
+   "gap_max": {
+    "A": 23.83,
+    "B": 23.4,
+    "ok": true
+   },
+   "bed_range": {
+    "A": 11.44,
+    "B": 11.2,
+    "ok": true
+   },
+   "bed_std": {
+    "A": 2.84,
+    "B": 2.84,
+    "ok": true
+   }
+  },
+  "12_0m6G8pDtzNs": {
+   "mix_I": {
+    "A": -14.1,
+    "B": -14.1,
+    "ok": true
+   },
+   "mix_LRA": {
+    "A": null,
+    "B": 1.8
+   },
+   "mix_TP": {
+    "A": -2.1,
+    "B": -2.1,
+    "ok": true
+   },
+   "vo_I": {
+    "A": -14.23,
+    "B": -14.2,
+    "ok": true
+   },
+   "music_I": {
+    "A": -31.5,
+    "B": -31.5,
+    "ok": true
+   },
+   "gap_by_integrated": {
+    "A": 17.27,
+    "B": 17.3,
+    "ok": true
+   },
+   "gap_mean": {
+    "A": 18.61,
+    "B": 18.68,
+    "ok": true
+   },
+   "gap_min": {
+    "A": 8.49,
+    "B": 9.4,
+    "ok": false
+   },
+   "gap_max": {
+    "A": 22.78,
+    "B": 22.5,
+    "ok": true
+   },
+   "bed_range": {
+    "A": 13.9,
+    "B": 13.0,
+    "ok": false
+   },
+   "bed_std": {
+    "A": 2.42,
+    "B": 2.31,
+    "ok": true
+   }
+  },
+  "04_Mz72MuPgnGY": {
+   "mix_I": {
+    "A": -14.0,
+    "B": -14.0,
+    "ok": true
+   },
+   "mix_LRA": {
+    "A": null,
+    "B": 2.4
+   },
+   "mix_TP": {
+    "A": -2.1,
+    "B": -2.1,
+    "ok": true
+   },
+   "vo_I": {
+    "A": -14.2,
+    "B": -14.2,
+    "ok": true
+   },
+   "music_I": {
+    "A": -31.63,
+    "B": -31.6,
+    "ok": true
+   },
+   "gap_by_integrated": {
+    "A": 17.43,
+    "B": 17.4,
+    "ok": true
+   },
+   "gap_mean": {
+    "A": 18.61,
+    "B": 18.57,
+    "ok": true
+   },
+   "gap_min": {
+    "A": 9.88,
+    "B": 9.9,
+    "ok": true
+   },
+   "gap_max": {
+    "A": 23.26,
+    "B": 23.3,
+    "ok": true
+   },
+   "bed_range": {
+    "A": 12.09,
+    "B": 11.8,
+    "ok": true
+   },
+   "bed_std": {
+    "A": 2.28,
+    "B": 2.28,
+    "ok": true
+   }
+  },
+  "10_GM9UKnZ6JFw": {
+   "mix_I": {
+    "A": -14.0,
+    "B": -14.0,
+    "ok": true
+   },
+   "mix_LRA": {
+    "A": null,
+    "B": 2.3
+   },
+   "mix_TP": {
+    "A": -1.9,
+    "B": -1.9,
+    "ok": true
+   },
+   "vo_I": {
+    "A": -14.25,
+    "B": -14.2,
+    "ok": true
+   },
+   "music_I": {
+    "A": -28.58,
+    "B": -28.5,
+    "ok": true
+   },
+   "gap_by_integrated": {
+    "A": 14.33,
+    "B": 14.3,
+    "ok": true
+   },
+   "gap_mean": {
+    "A": 15.88,
+    "B": 15.97,
+    "ok": true
+   },
+   "gap_min": {
+    "A": 5.72,
+    "B": 9.0,
+    "ok": false
+   },
+   "gap_max": {
+    "A": 21.94,
+    "B": 21.9,
+    "ok": true
+   },
+   "bed_range": {
+    "A": 16.67,
+    "B": 13.6,
+    "ok": false
+   },
+   "bed_std": {
+    "A": 4.03,
+    "B": 3.6,
+    "ok": true
+   }
+  },
+  "14_VS1Z_Q-Klt8": {
+   "mix_I": {
+    "A": -14.1,
+    "B": -14.1,
+    "ok": true
+   },
+   "mix_LRA": {
+    "A": null,
+    "B": 2.1
+   },
+   "mix_TP": {
+    "A": -2.2,
+    "B": -2.2,
+    "ok": true
+   },
+   "vo_I": {
+    "A": -14.29,
+    "B": -14.2,
+    "ok": true
+   },
+   "music_I": {
+    "A": -28.58,
+    "B": -28.5,
+    "ok": true
+   },
+   "gap_by_integrated": {
+    "A": 14.29,
+    "B": 14.3,
+    "ok": true
+   },
+   "gap_mean": {
+    "A": 16.26,
+    "B": 16.35,
+    "ok": true
+   },
+   "gap_min": {
+    "A": 6.07,
+    "B": 6.2,
+    "ok": true
+   },
+   "gap_max": {
+    "A": 21.96,
+    "B": 22.3,
+    "ok": true
+   },
+   "bed_range": {
+    "A": 15.52,
+    "B": 15.1,
+    "ok": true
+   },
+   "bed_std": {
+    "A": 3.76,
+    "B": 3.55,
+    "ok": true
+   }
+  },
+  "22_i4hYq1oSXTg": {
+   "mix_I": {
+    "A": -14.1,
+    "B": -14.1,
+    "ok": true
+   },
+   "mix_LRA": {
+    "A": null,
+    "B": 2.9
+   },
+   "mix_TP": {
+    "A": -2.0,
+    "B": -2.0,
+    "ok": true
+   },
+   "vo_I": {
+    "A": -14.43,
+    "B": -14.4,
+    "ok": true
+   },
+   "music_I": {
+    "A": -27.55,
+    "B": -27.5,
+    "ok": true
+   },
+   "gap_by_integrated": {
+    "A": 13.12,
+    "B": 13.1,
+    "ok": true
+   },
+   "gap_mean": {
+    "A": 14.56,
+    "B": 14.58,
+    "ok": true
+   },
+   "gap_min": {
+    "A": 5.72,
+    "B": 7.3,
+    "ok": false
+   },
+   "gap_max": {
+    "A": 19.6,
+    "B": 19.4,
+    "ok": true
+   },
+   "bed_range": {
+    "A": 13.56,
+    "B": 11.9,
+    "ok": false
+   },
+   "bed_std": {
+    "A": 3.12,
+    "B": 2.95,
+    "ok": true
+   }
+  },
+  "24_aD73kaL_PtY": {
+   "mix_I": {
+    "A": -14.0,
+    "B": -14.0,
+    "ok": true
+   },
+   "mix_LRA": {
+    "A": null,
+    "B": 2.5
+   },
+   "mix_TP": {
+    "A": -2.1,
+    "B": -2.1,
+    "ok": true
+   },
+   "vo_I": {
+    "A": -14.38,
+    "B": -14.3,
+    "ok": true
+   },
+   "music_I": {
+    "A": -27.61,
+    "B": -27.6,
+    "ok": true
+   },
+   "gap_by_integrated": {
+    "A": 13.23,
+    "B": 13.3,
+    "ok": true
+   },
+   "gap_mean": {
+    "A": 14.44,
+    "B": 14.47,
+    "ok": true
+   },
+   "gap_min": {
+    "A": 9.75,
+    "B": 10.0,
+    "ok": true
+   },
+   "gap_max": {
+    "A": 19.39,
+    "B": 19.7,
+    "ok": true
+   },
+   "bed_range": {
+    "A": 10.87,
+    "B": 11.1,
+    "ok": true
+   },
+   "bed_std": {
+    "A": 3.17,
+    "B": 3.06,
+    "ok": true
+   }
+  }
+ },
+ "misses": [
+  [
+   "12_0m6G8pDtzNs",
+   "gap_min",
+   8.49,
+   9.4
+  ],
+  [
+   "12_0m6G8pDtzNs",
+   "bed_range",
+   13.9,
+   13.0
+  ],
+  [
+   "10_GM9UKnZ6JFw",
+   "gap_min",
+   5.72,
+   9.0
+  ],
+  [
+   "10_GM9UKnZ6JFw",
+   "bed_range",
+   16.67,
+   13.6
+  ],
+  [
+   "22_i4hYq1oSXTg",
+   "gap_min",
+   5.72,
+   7.3
+  ],
+  [
+   "22_i4hYq1oSXTg",
+   "bed_range",
+   13.56,
+   11.9
+  ]
+ ],
+ "raw_loudness_keys": "see audio.json"
+}

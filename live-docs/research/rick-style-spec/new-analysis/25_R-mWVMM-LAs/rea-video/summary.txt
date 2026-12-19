@@ -1,0 +1,46 @@
+25_R-mWVMM-LAs.mp4 | 59.067s 1080x1920 30.0fps
+Verdict: Mixed production: 3D render 100%; overlays: styled text, text labels, subtitles (composited in code / an editor); audio: voice + 29 sound effects; packaging: 75 subtitle lines, styled text ×1, text labels ×46, 24 sound effects land on text / sticker pops
+Confidence: 0.775
+VLM: sonnet-agent reviewed 13/13 shots by eye; merged into the verdict
+Narrative: #1 grab attention → #2-4 set the scene → #5-6 add information → #7-8 turn → #9-10 add information → #11 turn → #12-13 deliver the conclusion
+
+Platform transcode: YouTube (noise evidence unusable; native 30fps without duplicate frames: True)
+Metadata: aigc=None hints={'platform': ['YouTube']}
+# 1    0.00-   0.83 cg_3d          0.78 (runner-up anim_2d 0.15) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 2    0.83-  12.43 cg_3d          0.72 (runner-up live_action 0.14) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 3   12.43-  15.77 cg_3d          0.71 (runner-up anim_2d 0.22) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 4   15.77-  19.17 cg_3d          0.71 (runner-up anim_2d 0.22) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 5   19.17-  19.63 cg_3d          0.85 (runner-up anim_2d 0.15) | material:rendered by the creator | overlays:label | smooth_move
+# 6   19.63-  32.30 cg_3d          0.77 (runner-up anim_2d 0.17) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 7   32.30-  32.83 cg_3d          0.80 (runner-up anim_2d 0.18) | material:rendered by the creator | overlays:label | smooth_move
+# 8   32.83-  35.43 cg_3d          0.82 (runner-up anim_2d 0.18) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 9   35.43-  39.10 cg_3d          0.78 (runner-up anim_2d 0.16) | material:rendered by the creator | overlays:subtitle | smooth_move
+#10   39.10-  53.03 cg_3d          0.83 (runner-up anim_2d 0.18) | material:rendered by the creator | overlays:huazi,label,subtitle | smooth_move
+#11   53.03-  54.27 cg_3d          0.85 (runner-up anim_2d 0.15) | material:rendered by the creator | overlays:subtitle | smooth_move
+#12   54.27-  57.63 cg_3d          0.79 (runner-up anim_2d 0.19) | material:rendered by the creator | overlays:subtitle | smooth_move
+#13   57.63-  59.07 cg_3d          0.79 (runner-up anim_2d 0.09) | material:rendered by the creator | overlays:subtitle | smooth_move
+
+Framing: shot size medium close-up 94%, close-up 6%; subject is the in-focus region (no face; shot size is an estimate)
+Camera: moving camera (gimbal / handheld pan) 100%; typical move push-in
+Lighting: soft frontal light (flat light). Key light frontal (from the camera side; both sides of the subject about equally bright), from above (ceiling light / street lamp / high source); lighting ratio about 1.2:1 (0.3 stops); medium-soft; colour temperature cool (daylight / cool-white LED); background clearly blurred (shallow depth of field / portrait mode)
+(not live footage: the above describes the light in the picture, for generation prompts, not a shooting plan)
+Grade: natural (close to the original colours); normal saturation, normal contrast, normal blacks, overall cool
+Editing: 12.2 cuts per minute, 4.54s average shot; no live-action shots
+
+Character A Hero | cream bean head, black topknot, green tunic with satchel strap, stick limbs | shots 1,2,3,5,9
+Character B Captain | tall cream bean head, red pointed hat, purple robe | shots 3,4
+Character C Guards | red plaid armor, helmets, one with antlers | shots 6,7,8,10,12
+Scene S1 Dirt road to enemy camp dusk/night | moon, lantern, haze | shots 1,2,5
+Scene S2 Captain's tent night, lit interior | red carpet, lamps | shots 3,4
+Scene S3 Camp on a hill night then blue hour | fire, banners, mounds | shots 6,7,8,9,10,11,12
+
+Voice: True (0.592) | Music: False   | SFX: 29 | beat-synced: False
+Sound sources: Video type: voice-over / talking head + music → voice: TTS voice-over; SFX: added in post from an SFX library / editor (leaning, to confirm)
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: 75 subtitle lines (bottom/middle, up to 1 rows): white text, black outline, line height 5.1%; entrance: hard in×61, fade in×4, slide in×1
+Packaging: styled text ×1 (large size, tilted, orange fill): "18818"
+Packaging: text label ×46: "C000000", "0000000", "000000", "000000 000000", "000000 C00000", "crack" …
+Packaging: SFX hits on: subtitle in ×14, text label in ×10, cut ×1
+Packaging: Placed by spoken line ×1 (with new wording they follow the line, not the old second): text label "000000" → 0.5s before "10,000", on "0000"
+Packaging files: packaging/subtitles.srt packaging/overlays.ass packaging/timeline.json

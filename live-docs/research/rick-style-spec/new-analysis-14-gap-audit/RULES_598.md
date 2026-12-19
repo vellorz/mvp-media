@@ -1,0 +1,2 @@
+## Rule 598 (owner APPROVED 2026-12-06 20:54Z on a decision card; gap audit G44: librosa pyin + RMS on demucs vocals of final mixes, 10 Rick vs 6 ours, scripts/pitch.py)
+598 EVEN NARRATION LEVEL (PV2). The VO's voiced-frame level std is 2.5-3.8 dB (Rick 2.7-3.5; ours were 5.2-7.0, rvk4 6.0). Compress the tightened take before mixing: kit/votight.py --comp (acompressor thr -28 dB, ratio 6, attack 3 ms, release 60 ms, makeup +9 dB, limiter 0.9; rvk take 6.96 -> 3.0). Pitch range is not changed (ours already 15-17.5 st like Rick). 571/586 mix levels then apply as before.

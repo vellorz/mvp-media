@@ -1,0 +1,47 @@
+{
+ "n": 211,
+ "moves": [
+  {
+   "start_f": 13,
+   "end_f": 25,
+   "type": "pan",
+   "ease": "ease-in-out",
+   "amount": -4.3900616858173445
+  },
+  {
+   "start_f": 35,
+   "end_f": 69,
+   "type": "pan",
+   "ease": "ease-in",
+   "amount": -5.876081613358592
+  },
+  {
+   "start_f": 85,
+   "end_f": 101,
+   "type": "pull-out",
+   "ease": "ease-out",
+   "amount": 0.7726058906249367
+  },
+  {
+   "start_f": 115,
+   "end_f": 128,
+   "type": "tilt",
+   "ease": "linear",
+   "amount": 10.753848300869928
+  },
+  {
+   "start_f": 138,
+   "end_f": 157,
+   "type": "push-in",
+   "ease": "ease-in-out",
+   "amount": 1.2131162150575705
+  },
+  {
+   "start_f": 173,
+   "end_f": 199,
+   "type": "push-in",
+   "ease": "ease-out",
+   "amount": 1.096416732498675
+  }
+ ]
+}

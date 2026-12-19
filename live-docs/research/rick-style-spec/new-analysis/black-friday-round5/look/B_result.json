@@ -1,0 +1,730 @@
+{
+ "S1": {
+  "patches": [
+   {
+    "frame": 130,
+    "x": 0,
+    "y": 575,
+    "lap_var": 65.64
+   },
+   {
+    "frame": 130,
+    "x": 775,
+    "y": 1775,
+    "lap_var": 18.66
+   },
+   {
+    "frame": 142,
+    "x": 650,
+    "y": 675,
+    "lap_var": 316.36
+   },
+   {
+    "frame": 142,
+    "x": 925,
+    "y": 1475,
+    "lap_var": 15.02
+   },
+   {
+    "frame": 422,
+    "x": 675,
+    "y": 650,
+    "lap_var": 17.09
+   },
+   {
+    "frame": 422,
+    "x": 150,
+    "y": 400,
+    "lap_var": 12.15
+   },
+   {
+    "frame": 462,
+    "x": 875,
+    "y": 1725,
+    "lap_var": 18.49
+   },
+   {
+    "frame": 462,
+    "x": 925,
+    "y": 525,
+    "lap_var": 758.56
+   },
+   {
+    "frame": 704,
+    "x": 775,
+    "y": 1675,
+    "lap_var": 2.37
+   },
+   {
+    "frame": 704,
+    "x": 875,
+    "y": 25,
+    "lap_var": 3.4
+   },
+   {
+    "frame": 893,
+    "x": 350,
+    "y": 1700,
+    "lap_var": 16.7
+   },
+   {
+    "frame": 893,
+    "x": 150,
+    "y": 175,
+    "lap_var": 80.95
+   },
+   {
+    "frame": 1067,
+    "x": 650,
+    "y": 1625,
+    "lap_var": 9.76
+   },
+   {
+    "frame": 1067,
+    "x": 950,
+    "y": 1625,
+    "lap_var": 13.8
+   },
+   {
+    "frame": 1547,
+    "x": 25,
+    "y": 575,
+    "lap_var": 18.54
+   },
+   {
+    "frame": 1547,
+    "x": 25,
+    "y": 975,
+    "lap_var": 18.02
+   },
+   {
+    "frame": 1548,
+    "x": 75,
+    "y": 775,
+    "lap_var": 27.31
+   },
+   {
+    "frame": 1548,
+    "x": 125,
+    "y": 300,
+    "lap_var": 14.5
+   },
+   {
+    "frame": 1575,
+    "x": 875,
+    "y": 275,
+    "lap_var": 22.84
+   },
+   {
+    "frame": 1575,
+    "x": 825,
+    "y": 1725,
+    "lap_var": 17.68
+   }
+  ],
+  "median": 17.85,
+  "median_nonblank": 18.25,
+  "share_ge100": 0.1,
+  "n": 20,
+  "n_nonblank": 18
+ },
+ "S2": {
+  "frames_with_line": 4,
+  "frames": 10,
+  "frames_with_line_list": [
+   462,
+   704,
+   893,
+   1575
+  ],
+  "median_width_px": 3.64,
+  "items": [
+   {
+    "frame": 130,
+    "edge": 1,
+    "what": "right building roof edge vs sky",
+    "p0": [
+     1045,
+     280
+    ],
+    "p1": [
+     880,
+     480
+    ],
+    "left": 60.6,
+    "right": 203.3,
+    "min": 107.6,
+    "depth": -47.0,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": -10.1
+   },
+   {
+    "frame": 130,
+    "edge": 2,
+    "what": "left building roof edge vs sky",
+    "p0": [
+     0,
+     437
+    ],
+    "p1": [
+     170,
+     630
+    ],
+    "left": 229.0,
+    "right": 62.0,
+    "min": 81.0,
+    "depth": -19.0,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": -19.0
+   },
+   {
+    "frame": 142,
+    "edge": 1,
+    "what": "kerb / road edge",
+    "p0": [
+     560,
+     682
+    ],
+    "p1": [
+     840,
+     835
+    ],
+    "left": 154.8,
+    "right": 96.2,
+    "min": 92.4,
+    "depth": 3.8,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": 4.7
+   },
+   {
+    "frame": 142,
+    "edge": 2,
+    "what": "shopfront base / sidewalk (re-placed after first run was off the edge)",
+    "p0": [
+     600,
+     560
+    ],
+    "p1": [
+     850,
+     645
+    ],
+    "left": 90.5,
+    "right": 187.9,
+    "min": 76.6,
+    "depth": 13.9,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": 17.1
+   },
+   {
+    "frame": 422,
+    "edge": 1,
+    "what": "awning lower edge",
+    "p0": [
+     550,
+     397
+    ],
+    "p1": [
+     850,
+     372
+    ],
+    "left": 122.8,
+    "right": 47.9,
+    "min": 48.0,
+    "depth": -0.1,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": -0.3
+   },
+   {
+    "frame": 422,
+    "edge": 2,
+    "what": "orange door-frame left edge",
+    "p0": [
+     305,
+     500
+    ],
+    "p1": [
+     305,
+     1300
+    ],
+    "left": 124.6,
+    "right": 142.0,
+    "min": 125.4,
+    "depth": -0.8,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": -1.2
+   },
+   {
+    "frame": 462,
+    "edge": 1,
+    "what": "kerb / road edge",
+    "p0": [
+     150,
+     1010
+    ],
+    "p1": [
+     1000,
+     860
+    ],
+    "left": 207.7,
+    "right": 93.8,
+    "min": 91.6,
+    "depth": 2.2,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": 1.9
+   },
+   {
+    "frame": 462,
+    "edge": 2,
+    "what": "shop base / sidewalk",
+    "p0": [
+     350,
+     600
+    ],
+    "p1": [
+     650,
+     530
+    ],
+    "left": 100.6,
+    "right": 200.3,
+    "min": 61.2,
+    "depth": 39.3,
+    "line": true,
+    "width_px": 2.85,
+    "alt_depth_sides6to14": 39.8
+   },
+   {
+    "frame": 704,
+    "edge": 1,
+    "what": "desk top front edge",
+    "p0": [
+     470,
+     1405
+    ],
+    "p1": [
+     690,
+     1540
+    ],
+    "left": 52.0,
+    "right": 44.1,
+    "min": 16.7,
+    "depth": 27.4,
+    "line": true,
+    "width_px": 8.72,
+    "alt_depth_sides6to14": 17.6
+   },
+   {
+    "frame": 704,
+    "edge": 2,
+    "what": "wall picture frame right edge",
+    "p0": [
+     1010,
+     320
+    ],
+    "p1": [
+     1005,
+     700
+    ],
+    "left": 53.1,
+    "right": 111.8,
+    "min": 56.5,
+    "depth": -3.5,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": -2.9
+   },
+   {
+    "frame": 893,
+    "edge": 1,
+    "what": "red shop panel left edge",
+    "p0": [
+     76,
+     960
+    ],
+    "p1": [
+     76,
+     1200
+    ],
+    "left": 64.5,
+    "right": 135.2,
+    "min": 17.8,
+    "depth": 46.7,
+    "line": true,
+    "width_px": 4.43,
+    "alt_depth_sides6to14": 46.8
+   },
+   {
+    "frame": 893,
+    "edge": 2,
+    "what": "kerb / road edge (re-placed three times: earlier placements were off the edge)",
+    "p0": [
+     940,
+     1147
+    ],
+    "p1": [
+     1079,
+     1322
+    ],
+    "left": 65.0,
+    "right": 124.5,
+    "min": 62.1,
+    "depth": 3.0,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": 3.1
+   },
+   {
+    "frame": 1067,
+    "edge": 1,
+    "what": "newsstand blue box left edge",
+    "p0": [
+     469,
+     890
+    ],
+    "p1": [
+     469,
+     1170
+    ],
+    "left": 65.0,
+    "right": 139.0,
+    "min": 62.6,
+    "depth": 2.4,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": 2.4
+   },
+   {
+    "frame": 1067,
+    "edge": 2,
+    "what": "newsstand red box left edge",
+    "p0": [
+     707,
+     960
+    ],
+    "p1": [
+     707,
+     1290
+    ],
+    "left": 60.0,
+    "right": 31.2,
+    "min": 32.5,
+    "depth": -1.3,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": 1.5
+   },
+   {
+    "frame": 1547,
+    "edge": 1,
+    "what": "left building edge vs sky",
+    "p0": [
+     175,
+     560
+    ],
+    "p1": [
+     175,
+     1000
+    ],
+    "left": 117.0,
+    "right": 60.3,
+    "min": 69.3,
+    "depth": -9.0,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": -8.4
+   },
+   {
+    "frame": 1547,
+    "edge": 2,
+    "what": "background building top edge",
+    "p0": [
+     820,
+     700
+    ],
+    "p1": [
+     1060,
+     700
+    ],
+    "left": 203.0,
+    "right": 128.2,
+    "min": 128.0,
+    "depth": 0.1,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": -0.0
+   },
+   {
+    "frame": 1548,
+    "edge": 1,
+    "what": "left building edge vs sky",
+    "p0": [
+     175,
+     560
+    ],
+    "p1": [
+     175,
+     1000
+    ],
+    "left": 118.0,
+    "right": 60.5,
+    "min": 69.0,
+    "depth": -8.5,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": -6.6
+   },
+   {
+    "frame": 1548,
+    "edge": 2,
+    "what": "background building top edge",
+    "p0": [
+     820,
+     700
+    ],
+    "p1": [
+     1060,
+     700
+    ],
+    "left": 203.0,
+    "right": 128.0,
+    "min": 128.9,
+    "depth": -0.9,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": -0.9
+   },
+   {
+    "frame": 1575,
+    "edge": 1,
+    "what": "door frame left edge",
+    "p0": [
+     421,
+     460
+    ],
+    "p1": [
+     421,
+     1190
+    ],
+    "left": 25.0,
+    "right": 77.0,
+    "min": 46.9,
+    "depth": -21.9,
+    "line": false,
+    "width_px": null,
+    "alt_depth_sides6to14": 30.1
+   },
+   {
+    "frame": 1575,
+    "edge": 2,
+    "what": "door frame top edge",
+    "p0": [
+     440,
+     452
+    ],
+    "p1": [
+     910,
+     452
+    ],
+    "left": 98.1,
+    "right": 77.0,
+    "min": 48.0,
+    "depth": 29.0,
+    "line": true,
+    "width_px": 2.33,
+    "alt_depth_sides6to14": 30.0
+   }
+  ]
+ },
+ "B1": [
+  {
+   "frame": 30,
+   "character": "cop (traffic cop, main)",
+   "H_px": 372,
+   "head_x": [
+    318,
+    690
+   ],
+   "chin_y": 1104,
+   "hem_y": 1429,
+   "shoe_top_y": 1779,
+   "torso_over_H": 0.874,
+   "legs_over_H": 0.941,
+   "widest": "mid",
+   "err_ratio_pm": 0.036
+  },
+  {
+   "frame": 1605,
+   "character": "red-hat woman shopper",
+   "H_px": 160,
+   "head_x": [
+    672,
+    832
+   ],
+   "chin_y": 1168,
+   "hem_y": 1287,
+   "shoe_top_y": 1416,
+   "torso_over_H": 0.744,
+   "legs_over_H": 0.806,
+   "widest": "hem",
+   "err_ratio_pm": 0.077
+  },
+  {
+   "frame": 1605,
+   "character": "blue-jacket woman",
+   "H_px": 115,
+   "head_x": [
+    479,
+    594
+   ],
+   "chin_y": 1055,
+   "hem_y": 1143,
+   "shoe_top_y": 1235,
+   "torso_over_H": 0.765,
+   "legs_over_H": 0.8,
+   "widest": "hem",
+   "err_ratio_pm": 0.109
+  },
+  {
+   "frame": 510,
+   "character": "purple granny",
+   "H_px": 260,
+   "head_x": [
+    154,
+    414
+   ],
+   "chin_y": 1107,
+   "hem_y": 1315,
+   "shoe_top_y": 1504,
+   "torso_over_H": 0.8,
+   "legs_over_H": 0.727,
+   "widest": "hem",
+   "err_ratio_pm": 0.049
+  },
+  {
+   "frame": 510,
+   "character": "orange-jacket man with brown hat",
+   "H_px": 167,
+   "head_x": [
+    502,
+    669
+   ],
+   "chin_y": 1035,
+   "hem_y": 1167,
+   "shoe_top_y": 1292,
+   "torso_over_H": 0.79,
+   "legs_over_H": 0.749,
+   "widest": "hem",
+   "err_ratio_pm": 0.076
+  },
+  {
+   "frame": 780,
+   "character": "store owner (bald, bow tie)",
+   "H_px": 364,
+   "head_x": [
+    148,
+    512
+   ],
+   "chin_y": 1222,
+   "hem_y": 1488,
+   "shoe_top_y": 1730,
+   "torso_over_H": 0.731,
+   "legs_over_H": 0.665,
+   "widest": "hem",
+   "err_ratio_pm": 0.034
+  },
+  {
+   "frame": 1110,
+   "character": "newsboy",
+   "H_px": 244,
+   "head_x": [
+    358,
+    602
+   ],
+   "chin_y": 1071,
+   "hem_y": 1268,
+   "shoe_top_y": 1421,
+   "torso_over_H": 0.807,
+   "legs_over_H": 0.627,
+   "widest": "hem",
+   "err_ratio_pm": 0.052
+  },
+  {
+   "frame": 1575,
+   "character": "red-jacket yellow-cap boy",
+   "H_px": 338,
+   "head_x": [
+    729,
+    1067
+   ],
+   "chin_y": 1121,
+   "hem_y": 1371,
+   "shoe_top_y": 1571,
+   "torso_over_H": 0.74,
+   "legs_over_H": 0.592,
+   "widest": "hem",
+   "err_ratio_pm": 0.036
+  }
+ ],
+ "B2": [
+  {
+   "frame": 30,
+   "character": "cop (traffic cop, main)",
+   "min_elbow_deg": 180,
+   "torso_lean_deg": 0
+  },
+  {
+   "frame": 1605,
+   "character": "red-hat woman shopper",
+   "min_elbow_deg": 180,
+   "torso_lean_deg": 0
+  },
+  {
+   "frame": 1605,
+   "character": "blue-jacket woman",
+   "min_elbow_deg": 180,
+   "torso_lean_deg": 0
+  },
+  {
+   "frame": 510,
+   "character": "purple granny",
+   "min_elbow_deg": 180,
+   "torso_lean_deg": 0
+  },
+  {
+   "frame": 510,
+   "character": "orange-jacket man with brown hat",
+   "min_elbow_deg": 180,
+   "torso_lean_deg": 0
+  },
+  {
+   "frame": 780,
+   "character": "store owner (bald, bow tie)",
+   "min_elbow_deg": 180,
+   "torso_lean_deg": 0
+  },
+  {
+   "frame": 1110,
+   "character": "newsboy",
+   "min_elbow_deg": 180,
+   "torso_lean_deg": 0
+  },
+  {
+   "frame": 1575,
+   "character": "red-jacket yellow-cap boy",
+   "min_elbow_deg": 180,
+   "torso_lean_deg": 0
+  }
+ ],
+ "medians": {
+  "torso_over_H": 0.778,
+  "legs_over_H": 0.738,
+  "min_elbow_deg": 180.0,
+  "torso_lean_deg": 0.0
+ }
+}

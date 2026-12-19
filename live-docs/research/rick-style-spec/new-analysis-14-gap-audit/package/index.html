@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rick gap audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a review pack the owner approves item by item
+   IDEA a lab proof sheet: every measure is a strip with Rick's band and where our videos land
+   PICTURE range strips (Rick p10-p90 band, our 5 videos as dots, the new kit as a ring)
+   COLOUR white ground, near-black ink, Rick sky blue leads, warm orange marks ours, green for the fix
+   TYPE Poppins (Rick's caption face) for display + Inter for text
+   LAYOUT laptop: title + ask across the top, strips full width beneath; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1520);--ink:light-dark(#12161c,#eef2f7);--mute:light-dark(#5b6573,#a5afbd);--line:light-dark(#e3e7ec,#273142);--band:light-dark(#cfe2ff,#1c3a66);--blue:light-dark(#1f6fe0,#5c9dff);--ours:light-dark(#e8620c,#ff9a4a);--fix:light-dark(#0f9d58,#3fd68a);--panel:light-dark(#f4f7fb,#161e2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.ask{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:26px}
+.ask .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.ask .box b{color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin:6px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.strips{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) 76px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row .lab{font-size:15px;font-weight:600}
+.row .lab small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.track{position:relative;height:34px;margin:0 9px}
+.track .axis{position:absolute;left:0;right:0;top:16px;height:2px;background:var(--line)}
+.track .rb{position:absolute;top:8px;height:18px;background:var(--band);border-radius:4px}
+.track .rm{position:absolute;top:5px;width:3px;height:24px;background:var(--blue);border-radius:2px}
+.track .d{position:absolute;top:11px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ours);border:2px solid var(--bg)}
+.track .k{position:absolute;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:3px solid var(--fix);background:transparent}
+.verdict{font-size:13px;font-weight:600;text-align:right;white-space:nowrap}
+.bad{color:var(--ours)}.ok{color:var(--fix)}
+.gap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;padding:28px 0;border-top:1px solid var(--line);align-items:start}
+.gap img{width:100%;max-width:100%;border-radius:8px;display:block;border:1px solid var(--line)}
+.rule{background:var(--panel);border-left:4px solid var(--fix);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px;margin-top:10px}
+.rule b{font-family:Poppins,Inter,sans-serif}
+.tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:20px;padding:1px 9px;margin-right:6px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.foot{color:var(--mute);font-size:14px}
+@media(max-width:760px){.ask,.gap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 64px}.row .track{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="ask">
+    <div>
+      <h1>Where we still miss Rick, measured, with a fix for each</h1>
+      <p style="margin-top:14px;color:var(--mute)">24 Rick videos against our five latest (Stockholm sth8, London ldn30, Amsterdam ams2v2, Lyon lyn3, Reykjavik v3 animatic), every frame scaled to 540x960 and measured with one tool. Dec 6 2026.</p>
+    </div>
+    <div class="box">
+      <h3>What I need from you</h3>
+      <p style="margin:0"><b>P1 to P12 are approved</b> and are rules 559-572. <b>New:</b> the face rules <b>PF1 to PF6</b> (round 2, below) are on a card in the thread. Nothing enters the rulebook until you answer.</p>
+    </div>
+  </div>
+  <h2>Our videos against Rick's normal range</h2>
+  <div class="legend"><span><i style="background:var(--band)"></i>Rick, middle 80 % of his 24 videos</span><span><i style="background:var(--blue);border-radius:2px;width:4px"></i>Rick median</span><span><i style="background:var(--ours)"></i>our 5 videos</span><span><i style="border:3px solid var(--fix);width:14px;height:14px"></i>new kit test</span></div>
+  <div class="strips" id="strips"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap" id="gaps"></div></section>
+
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Round 2: faces over time (proposed PF1 to PF6)</h2>
+  <p>Every face frame in the 24 videos was tracked (3,772 frames). 856 frames were checked by eye, one frame at a time, and the blink finder agrees with those hand labels on 13 of 14 blinks. Antigravity is re-counting the same clips blind.</p>
+  <div class="gap"><div>
+    <h3>Rick's timing vs our rig, same traced Rick face</h3>
+    <ul>
+      <li><b>Talk:</b> Rick's mouth height changes on most frames while talking, peaking every 4-6 frames and opening in 1 frame. Ours cycles 3 shapes, 3 frames each.</li>
+      <li><b>Blinks:</b> Rick averages one blink per 2 s, but in clusters: double blinks 3-8 frames apart, and 4 in 10 holds of 1.5 s or longer have no blink at all. Closed 1-3 frames, often with a half-closed frame. Ours blinks every 34 frames.</li>
+      <li><b>Swaps:</b> a third hide under a blink, a third have one in-between frame, a third pop.</li>
+      <li><b>Holds:</b> Rick holds faces up to 2.4 s with only head drift, and never flicks to sibling faces. Rule 502 forbids holds over 1 s, so PF5 amends it, if you agree.</li>
+    </ul>
+  </div><div><video src="face_timing_demo.mp4" controls loop muted playsinline style="width:100%;border-radius:10px"></video></div></div>
+  <div class="gap"><div><h3>What the hand labels look like</h3><p>One row = 12 consecutive frames at 30 fps (private Rick reference). Top: a mouth talking on ones, then a swap to closed content eyes held 33 frames. Bottom: a calm face, no blink in 48 frames, a slow brow lift.</p></div><div><img src="faces_strip.jpg" alt="Rick face frames, one per frame" loading="lazy"></div></div>
+  <div class="gap"><div><h3>Sound instruments and effects (machine-tagged, INFERRED)</h3><p>An AudioSet tagger on the separated music and effects tracks ranks Rick's beds as organ and keys, plucked guitar and mallets. Ours lean on solo guitar. Rick has about 3.3 distinct non-music sound events per 10 s (0.9 to 6.4). The Reykjavik v4 mix has 0.8, Lyon 0.2, Stockholm 4.5. The tagger cannot name the effect types reliably: it hears "dogs" where no animal is on screen. Effect types still need a human ear.</p></div><div></div></div>
+  <div class="gap"><div><h3>Colour from shot to shot (MEASURED)</h3><p>Rick's brightness changes by a median of 0.10 between neighbouring shots (0.07 to 0.16). The Reykjavik v4 animatic jumps 0.18, more than any Rick video. London, Lyon and Amsterdam change too little (0.05). His newest videos keep saturation steadier at a calmer level and change hue between scenes.</p></div><div></div></div>
+  <div class="gap"><div><h3>Retrofit test on the real Reykjavik v4 file (PC, 2K pass)</h3><p>Pairs are before and after, for 3 of 9 shots. The grade lifted brightness from 0.36 to 0.45 and colour from 56 to 77. But the old retrofit swapped in busy photo cobbles (surface busyness 8.1 to 9.9, Rick 3.6 to 5.7), turned the policeman's blue uniform grey, and over-saturated the shop. Fixed: characters are now protected by collection, and street grounds become calm slabs. Not to be used on v4 as it was.</p></div><div><img src="gapkit3.jpg" alt="before and after pairs" loading="lazy"></div></div>
+</div></section>
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Approved rules (now 559-572)</h2>
+  <div class="scroll"><table><thead><tr><th style="width:52px">No.</th><th>Rule</th><th style="width:190px">Gate that proves it</th></tr></thead><tbody id="rules"></tbody></table></div>
+  <p class="foot" style="margin-top:14px">On approval these become rules 559 onward. Labels: MEASURED = one tool over all frames; small-n = fewer samples, guidance; INFERRED = read from sheets by one reader.</p>
+</div></section>
+
+<section class="band"><div class="wrap foot">
+  <p>Files: research/rick-style-spec/new-analysis-14-gap-audit/ (FINDINGS.md, PROPOSED_RULES.md, kit/, scripts/, sheets/). Code: mvp-media branch claude/project-thread-tkrtgf, folder gap-audit/ (no Rick frames there). Assets are CC0 Poly Haven or built by us; fonts are OFL. Rick frames on this page are private reference only.</p>
+</div></section>
+
+<script>
+{
+const S=[
+ {l:"Brightness",s:"mean luma",a:0.2,b:0.8,r:[0.509,0.610,0.685],o:[0.566,0.513,0.608,0.275,0.413],k:[0.687,0.566],f:v=>v.toFixed(2)},
+ {l:"Whites reach white",s:"98th percentile luma",a:0.6,b:1.0,r:[0.981,1.0,1.0],o:[0.965,0.965,0.961,0.957,0.706],k:[1.0,1.0],f:v=>v.toFixed(2)},
+ {l:"Colourfulness",s:"Hasler-Suesstrunk",a:20,b:100,r:[54,73,84],o:[42,62,76,31,41],k:[77,85],f:v=>Math.round(v)},
+ {l:"Surface busyness",s:"texture between edges",a:2,b:11,r:[3.6,4.6,5.7],o:[6.3,10.3,10.3,7.7,5.4],k:[4.0,5.5],f:v=>v.toFixed(1)},
+ {l:"Line density",s:"edge pixels share",a:0.02,b:0.12,r:[0.047,0.063,0.093],o:[0.055,0.106,0.094,0.097,0.046],k:[0.067,0.049],f:v=>v.toFixed(3)},
+ {l:"Hard cuts",s:"per 10 s",a:0,b:7,r:[0.46,1.25,2.56],o:[6.18,1.93,2.63,3.02,4.54],k:[],f:v=>v.toFixed(1)},
+ {l:"Camera moving",s:"% of frames",a:0,b:70,r:[16,27,41],o:[62,23,14,7,46],k:[],f:v=>Math.round(v)+"%"},
+ {l:"Fast camera",s:"% of frames",a:0,b:30,r:[0.9,5,11.6],o:[26.6,5.7,2.6,1.1,11.3],k:[],f:v=>v.toFixed(1)+"%"},
+ {l:"Head size",s:"biggest head, share of width",a:0.05,b:0.4,r:[0.146,0.219,0.287],o:[0.157,0.167,0.162],k:[],f:v=>v.toFixed(2)},
+ {l:"Voice above bed",s:"dB, speech frames",a:5,b:25,r:[17.4,20.0,21.4],o:[18.7,16.0,12.2,17.6,8.7],k:[],f:v=>v.toFixed(1)},
+ {l:"Caption height",s:"centre, share of frame",a:0.6,b:0.75,r:[0.691,0.703,0.706],o:[0.671,0.697,0.630,0.697],k:[0.705],f:v=>v.toFixed(3)}
+];
+const pc=(x,a,b)=>Math.max(0,Math.min(100,(x-a)/(b-a)*100));
+document.getElementById("strips").innerHTML=S.map(m=>{
+ const out=m.o.filter(v=>v<m.r[0]-1e-9||v>m.r[2]+1e-9).length;
+ const v=out?`<span class="bad">${out} of ${m.o.length} outside</span>`:`<span class="ok">all inside</span>`;
+ return `<div class="row"><div class="lab">${m.l}<small>${m.s}</small></div><div class="track"><div class="axis"></div><div class="rb" style="left:${pc(m.r[0],m.a,m.b)}%;width:${Math.max(1,pc(m.r[2],m.a,m.b)-pc(m.r[0],m.a,m.b))}%"></div><div class="rm" style="left:${pc(m.r[1],m.a,m.b)}%"></div>${m.o.map(x=>`<div class="d" style="left:${pc(x,m.a,m.b)}%" title="ours ${m.f(x)}"></div>`).join("")}${m.k.map(x=>`<div class="k" style="left:${pc(x,m.a,m.b)}%" title="kit ${m.f(x)}"></div>`).join("")}</div><div class="verdict">${v}</div></div>`}).join("");
+
+const G=[
+ {t:"Sets look like painted boxes; Rick's look like a real place",tag:"MEASURED + sheets",img:"env.jpg",p:"Rick builds stylised-realistic 3D: real stone, plaster, roof tiles and planks, 3D grass and trees, a cloud sky, a warm sun. Near the lens his grounds are big calm slabs with thin joints. My first kit try with photo cobbles was twice as busy as Rick (texture 8.1 vs 4.6). Big procedural slabs and a lower camera put the kit at texture 4.0 and edges 0.067, inside his band.",r:"P1"},
+ {t:"Our grade greys the whites and darkens the picture",tag:"MEASURED",img:"grade.jpg",p:"Rick's highlights reach pure white in every video (98th percentile 0.98 to 1.00); faces and clouds clip. Our AgX grade tops out at 0.96, and the Reykjavik animatic at 0.71, so heads read grey. Switching the view transform to Standard with Medium High Contrast gave luma 0.60, whites 1.00, colourfulness 76 and white heads (0.99), which are Rick's medians.",r:"P2, P3"},
+ {t:"Interiors are murky",tag:"MEASURED",img:"room.jpg",p:"Lyon averaged luma 0.28 with a third of its frames dark; Rick has almost none. The same room with the new grade, a saturated painted wall, a plain rug and three times the fill lands at luma 0.57 and colourfulness 85. One caution I saw: too much front fill washes out face features, so cards stay at emission 0.35 or less indoors.",r:"P2, P4"},
+ {t:"Captions: right size, wrong font, wrong height",tag:"MEASURED",img:"captions.jpg",p:"Rick's caption sits at 0.703 of the frame height in all 24 videos, one word per card, crisp stroke, no halo. Our size was close, but Stockholm sat at 0.671, Amsterdam at 0.630, and Montserrat Black is about 10 % wider per letter. Of 25 font weights tested, Poppins Bold matched Rick's letter shapes best. The new caption module measures 0.705, stroke 4.6 px, x-height 0.0208, all inside his range.",r:"P8"},
+ {t:"Characters are too small and cameras too high",tag:"MEASURED small-n",img:"framing.jpg",p:"A head detector over 24 Rick videos: the biggest head in frame has a median width of 0.22 of the frame, a quarter of frames reach 0.29, and head centres sit at 0.44 of the height. Ours sit at a median of 0.16, rarely above 0.19, with heads lower in the frame. Rick shoots close, from about waist height, looking level or slightly up.",r:"P9"},
+ {t:"Rick shows what is being said: signs, inserts, close-ups",tag:"INFERRED, 40 stills",img:"rick40.jpg",p:"In 40 random Rick stills, about a quarter carry readable in-world text (DEVELOPMENT ROOM, PRIZE CLAIMS, WINNER boards), a fifth are inserts with no character (a red button, a stopwatch, a letter), and a quarter are face close-ups. We rarely do any of the three. The sign kit puts the story's key phrase on a board in the scene.",r:"P5, P7, P11"},
+ {t:"We cut and move the camera too much",tag:"MEASURED",img:"",p:"Rick averages 1.25 hard cuts per 10 s (2.0 to 3.6 joins including dissolves) and moves the camera on about a quarter of frames, fast on only 5 %. Stockholm cut 6.2 times per 10 s with the camera moving on 62 % of frames and fast on 27 %. His cuts land on a sentence start (35 %), on a key noun (37 %) or on a clause (16 %); a sentence under 2 s is never split.",r:"P5, P6"},
+ {t:"Rick himself is changing: his newest five are darker, denser and cut harder",tag:"MEASURED, decision card in the thread",img:"",p:"Rick's videos are numbered oldest first. His five November videos (1 to 10 million views) average brightness 0.53 against 0.66 before, colourfulness 54 against 76, with more line detail (edges 0.090 against 0.060) and more fast camera (8 % against 5 %). Whites still reach white. His older videos join almost every shot with an 8-frame dissolve; three of the newest five mostly hard-cut. I recommend aiming at the newest look while staying inside his 24-video range. The card in the thread asks you to choose.",r:"P2, P5"},
+ {t:"Sound",tag:"MEASURED, 10 Rick tracks",img:"",p:"I split voice from music and effects on 10 Rick videos and ours with the same tool. Rick keeps the voice 20 dB above the bed (17 to 21). Reykjavik v3 sits at 8.7 dB, Amsterdam 12.2, London 16.0, so our beds are too loud against the voice. Rick's bed is bass-heavy (60 % of energy below 250 Hz) with a little air on top, and runs at about 111 BPM; ours are thinner, darker and slower (92 to 99 BPM). His effects hit 6.5 to 8 times per 10 s; Reykjavik hit 10, the others 5.2 to 5.6.",r:"P10"}
+];
+document.getElementById("gaps").innerHTML="<h2>The gaps, one by one</h2>"+G.map(g=>`<div class="gap"><div><span class="tag">${g.tag}</span><span class="tag">${g.r}</span><h3 style="margin-top:8px">${g.t}</h3><p>${g.p}</p></div><div>${g.img?`<img src="${g.img}" alt="${g.t}" loading="lazy">`:""}</div></div>`).join("");
+
+const R=[
+ ["P1","Sets are stylised-realistic 3D (CC0 or own-built PBR, 3D grass and trees outdoors, HDRI cloud sky, warm sun). Big calm shapes near the lens; photo-scan detail only at distance; no procedural grit on top.","Style frames: texture 3.6-5.7, edges 0.047-0.093"],
+ ["P2","Grade with Standard + Medium High Contrast, saturation 1.05-1.12; clouds, sky and heads may clip to white.","Luma 0.51-0.69, whites 0.98+, colourfulness 54-84"],
+ ["P3","Face discs read near-white with a faint pink after grade; features stay ink-dark.","heads.py colour within 8 of (253,244,243)"],
+ ["P4","No more than 5 % near-blank frames and 2 % dark frames; nights are deep blue with warm windows.","Edge and luma counts per video"],
+ ["P5","2.5-3.5 joins per 10 s, set by the narration: cut on a sentence start, a key noun or a clause; never split a sentence under 2 s. A band, not a scene-count target.","Beat table + cut log"],
+ ["P6","Camera moves on 16-41 % of frames, fast on 1-12 %; 1-3 fast moves per video on story hits, each with a whoosh.","kineticcheck bands"],
+ ["P7","Beat table before any build: each phrase maps to what is on screen; abstract lines use a sign, a diagram, a reaction or a POV.","Beat table signed off"],
+ ["P8","Captions: Poppins Bold, white with a crisp black stroke, no halo or box, x-height 0.0205 of height, centre at 0.703, one word per card.","captions.py + capxh.py"],
+ ["P9","Frame closer and lower: biggest head p50 about 0.22 of width, p75 about 0.29; camera 0.7-1.1 m, level or slightly up.","heads.py distribution"],
+ ["P10","Sound: voice 18-21 dB above the bed on speech; bed 50-67 % of energy below 250 Hz with 1-2 % above 4 kHz; bed tempo 100-135 BPM; 6.5-8 effect hits per 10 s; bed swing 8-14.5 dB; loudness -14 LUFS with range 3.2 LU or less.","audio_stats.py on stems"],
+ ["P11","Shot mix close to Rick's: about a quarter face close-ups, a fifth inserts with no character, a quarter with readable in-world text.","Shot tags in the beat table"],
+["P12","Depth of field on every character shot: focus on the speaker, background about a third as sharp as the subject.","Top/centre sharpness ratio, median 0.25-0.40"]
+];
+document.getElementById("rules").innerHTML=R.map(r=>`<tr><td class="n"><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>

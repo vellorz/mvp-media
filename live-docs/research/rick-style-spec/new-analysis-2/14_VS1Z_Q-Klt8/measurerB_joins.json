@@ -1,0 +1,1096 @@
+{
+ "video": "14_VS1Z_Q-Klt8",
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg",
+  "sheet_f0433-0456.jpg",
+  "sheet_f0457-0480.jpg",
+  "sheet_f0481-0504.jpg",
+  "sheet_f0505-0528.jpg",
+  "sheet_f0529-0552.jpg",
+  "sheet_f0553-0576.jpg",
+  "sheet_f0577-0600.jpg",
+  "sheet_f0601-0624.jpg",
+  "sheet_f0625-0648.jpg",
+  "sheet_f0649-0672.jpg",
+  "sheet_f0673-0696.jpg",
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg",
+  "sheet_f0745-0768.jpg",
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg",
+  "sheet_f0817-0840.jpg",
+  "sheet_f0841-0864.jpg",
+  "sheet_f0865-0888.jpg",
+  "sheet_f0889-0912.jpg",
+  "sheet_f0913-0936.jpg",
+  "sheet_f0937-0960.jpg",
+  "sheet_f0961-0984.jpg",
+  "sheet_f0985-1008.jpg",
+  "sheet_f1009-1032.jpg",
+  "sheet_f1033-1056.jpg",
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg",
+  "sheet_f1105-1128.jpg",
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg",
+  "sheet_f1249-1272.jpg",
+  "sheet_f1273-1296.jpg",
+  "sheet_f1297-1320.jpg",
+  "sheet_f1321-1344.jpg",
+  "sheet_f1345-1368.jpg",
+  "sheet_f1369-1392.jpg",
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg",
+  "sheet_f1489-1512.jpg",
+  "sheet_f1513-1536.jpg",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg",
+  "sheet_f1585-1608.jpg",
+  "sheet_f1609-1632.jpg",
+  "sheet_f1633-1656.jpg",
+  "sheet_f1657-1680.jpg",
+  "sheet_f1681-1704.jpg",
+  "sheet_f1705-1728.jpg",
+  "sheet_f1729-1752.jpg",
+  "sheet_f1753-1776.jpg",
+  "sheet_f1777-1800.jpg",
+  "sheet_f1801-1824.jpg",
+  "sheet_f1825-1848.jpg",
+  "sheet_f1849-1872.jpg",
+  "sheet_f1873-1896.jpg",
+  "sheet_f1897-1920.jpg",
+  "sheet_f1921-1944.jpg",
+  "sheet_f1945-1945.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 93,
+   "len_f": 0,
+   "type": "hard cut"
+  },
+  {
+   "first_blend_frame": 161,
+   "len_f": 0,
+   "type": "hidden cut (under whip-zoom blur)"
+  },
+  {
+   "first_blend_frame": 223,
+   "len_f": 5,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 404,
+   "len_f": 5,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 534,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 612,
+   "len_f": 5,
+   "type": "match dissolve"
+  },
+  {
+   "first_blend_frame": 676,
+   "len_f": 4,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 722,
+   "len_f": 4,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 806,
+   "len_f": 4,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 890,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 953,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 991,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1116,
+   "len_f": 5,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1170,
+   "len_f": 0,
+   "type": "hard cut"
+  },
+  {
+   "first_blend_frame": 1213,
+   "len_f": 5,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1258,
+   "len_f": 0,
+   "type": "hard cut"
+  },
+  {
+   "first_blend_frame": 1308,
+   "len_f": 5,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1380,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1457,
+   "len_f": 9,
+   "type": "dissolve (through dust cloud)"
+  },
+  {
+   "first_blend_frame": 1666,
+   "len_f": 6,
+   "type": "match dissolve"
+  },
+  {
+   "first_blend_frame": 1749,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1847,
+   "len_f": 10,
+   "type": "dissolve (through dust, uncertain bounds)"
+  },
+  {
+   "first_blend_frame": 1858,
+   "len_f": 6,
+   "type": "other (strata cutaway wipe rising from bottom)"
+  }
+ ],
+ "captions": [
+  {
+   "on": 1,
+   "off": 4,
+   "text": "He"
+  },
+  {
+   "on": 5,
+   "off": 10,
+   "text": "put a"
+  },
+  {
+   "on": 11,
+   "off": 23,
+   "text": "bronze"
+  },
+  {
+   "on": 24,
+   "off": 37,
+   "text": "ball in"
+  },
+  {
+   "on": 38,
+   "off": 53,
+   "text": "a dragon's"
+  },
+  {
+   "on": 54,
+   "off": 65,
+   "text": "mouth"
+  },
+  {
+   "on": 66,
+   "off": 72,
+   "text": "and"
+  },
+  {
+   "on": 73,
+   "off": 79,
+   "text": "told"
+  },
+  {
+   "on": 80,
+   "off": 96,
+   "text": "the emperor,"
+  },
+  {
+   "on": 97,
+   "off": 101,
+   "text": "if"
+  },
+  {
+   "on": 102,
+   "off": 117,
+   "text": "this ever"
+  },
+  {
+   "on": 118,
+   "off": 126,
+   "text": "falls"
+  },
+  {
+   "on": 127,
+   "off": 136,
+   "text": "out,"
+  },
+  {
+   "on": 137,
+   "off": 154,
+   "text": "run."
+  },
+  {
+   "on": 155,
+   "off": 180,
+   "text": "The whole court"
+  },
+  {
+   "on": 181,
+   "off": 193,
+   "text": "burst"
+  },
+  {
+   "on": 194,
+   "off": 198,
+   "text": "out"
+  },
+  {
+   "on": 199,
+   "off": 214,
+   "text": "laughing."
+  },
+  {
+   "on": 215,
+   "off": 218,
+   "text": "You"
+  },
+  {
+   "on": 219,
+   "off": 227,
+   "text": "see,"
+  },
+  {
+   "on": 228,
+   "off": 234,
+   "text": "there"
+  },
+  {
+   "on": 235,
+   "off": 239,
+   "text": "were"
+  },
+  {
+   "on": 240,
+   "off": 248,
+   "text": "eight"
+  },
+  {
+   "on": 249,
+   "off": 264,
+   "text": "dragons"
+  },
+  {
+   "on": 265,
+   "off": 276,
+   "text": "coiled"
+  },
+  {
+   "on": 277,
+   "off": 285,
+   "text": "around"
+  },
+  {
+   "on": 286,
+   "off": 301,
+   "text": "a giant"
+  },
+  {
+   "on": 302,
+   "off": 312,
+   "text": "bronze"
+  },
+  {
+   "on": 313,
+   "off": 325,
+   "text": "jar,"
+  },
+  {
+   "on": 326,
+   "off": 334,
+   "text": "each"
+  },
+  {
+   "on": 335,
+   "off": 342,
+   "text": "holding"
+  },
+  {
+   "on": 343,
+   "off": 356,
+   "text": "a ball"
+  },
+  {
+   "on": 357,
+   "off": 363,
+   "text": "over"
+  },
+  {
+   "on": 364,
+   "off": 378,
+   "text": "a frog's"
+  },
+  {
+   "on": 379,
+   "off": 387,
+   "text": "open"
+  },
+  {
+   "on": 388,
+   "off": 398,
+   "text": "mouth."
+  },
+  {
+   "on": 399,
+   "off": 404,
+   "text": "But"
+  },
+  {
+   "on": 405,
+   "off": 420,
+   "text": "the emperor"
+  },
+  {
+   "on": 421,
+   "off": 427,
+   "text": "had the"
+  },
+  {
+   "on": 428,
+   "off": 442,
+   "text": "biggest"
+  },
+  {
+   "on": 443,
+   "off": 450,
+   "text": "army"
+  },
+  {
+   "on": 451,
+   "off": 469,
+   "text": "in the world,"
+  },
+  {
+   "on": 470,
+   "off": 475,
+   "text": "and"
+  },
+  {
+   "on": 476,
+   "off": 487,
+   "text": "he wasn't"
+  },
+  {
+   "on": 488,
+   "off": 496,
+   "text": "about"
+  },
+  {
+   "on": 497,
+   "off": 506,
+   "text": "to run"
+  },
+  {
+   "on": 507,
+   "off": 512,
+   "text": "from"
+  },
+  {
+   "on": 513,
+   "off": 529,
+   "text": "a jar."
+  },
+  {
+   "on": 530,
+   "off": 539,
+   "text": "Weeks"
+  },
+  {
+   "on": 540,
+   "off": 552,
+   "text": "later,"
+  },
+  {
+   "on": 553,
+   "off": 566,
+   "text": "a ball"
+  },
+  {
+   "on": 567,
+   "off": 576,
+   "text": "fell,"
+  },
+  {
+   "on": 577,
+   "off": 582,
+   "text": "but"
+  },
+  {
+   "on": 583,
+   "off": 594,
+   "text": "nothing"
+  },
+  {
+   "on": 595,
+   "off": 608,
+   "text": "happened."
+  },
+  {
+   "on": 609,
+   "off": 614,
+   "text": "Not"
+  },
+  {
+   "on": 615,
+   "off": 622,
+   "text": "even a"
+  },
+  {
+   "on": 623,
+   "off": 635,
+   "text": "ripple"
+  },
+  {
+   "on": 636,
+   "off": 640,
+   "text": "in the"
+  },
+  {
+   "on": 641,
+   "off": 653,
+   "text": "emperor's"
+  },
+  {
+   "on": 654,
+   "off": 666,
+   "text": "wine."
+  },
+  {
+   "on": 667,
+   "off": 678,
+   "text": "Now"
+  },
+  {
+   "on": 679,
+   "off": 693,
+   "text": "they laughed"
+  },
+  {
+   "on": 694,
+   "off": 704,
+   "text": "even"
+  },
+  {
+   "on": 705,
+   "off": 722,
+   "text": "harder."
+  },
+  {
+   "on": 723,
+   "off": 738,
+   "text": "The Emperor"
+  },
+  {
+   "on": 739,
+   "off": 746,
+   "text": "called"
+  },
+  {
+   "on": 747,
+   "off": 748,
+   "text": "it"
+  },
+  {
+   "on": 749,
+   "off": 762,
+   "text": "the world's"
+  },
+  {
+   "on": 763,
+   "off": 769,
+   "text": "most"
+  },
+  {
+   "on": 770,
+   "off": 788,
+   "text": "expensive"
+  },
+  {
+   "on": 789,
+   "off": 801,
+   "text": "toy"
+  },
+  {
+   "on": 802,
+   "off": 807,
+   "text": "and"
+  },
+  {
+   "on": 808,
+   "off": 816,
+   "text": "threw"
+  },
+  {
+   "on": 817,
+   "off": 819,
+   "text": "the"
+  },
+  {
+   "on": 820,
+   "off": 832,
+   "text": "inventor"
+  },
+  {
+   "on": 833,
+   "off": 841,
+   "text": "out of"
+  },
+  {
+   "on": 842,
+   "off": 855,
+   "text": "the city"
+  },
+  {
+   "on": 856,
+   "off": 868,
+   "text": "jar"
+  },
+  {
+   "on": 869,
+   "off": 872,
+   "text": "and"
+  },
+  {
+   "on": 873,
+   "off": 880,
+   "text": "all."
+  },
+  {
+   "on": 881,
+   "off": 896,
+   "text": "So he"
+  },
+  {
+   "on": 897,
+   "off": 909,
+   "text": "dragged it"
+  },
+  {
+   "on": 910,
+   "off": 913,
+   "text": "up"
+  },
+  {
+   "on": 914,
+   "off": 922,
+   "text": "a hill"
+  },
+  {
+   "on": 923,
+   "off": 935,
+   "text": "outside"
+  },
+  {
+   "on": 936,
+   "off": 950,
+   "text": "the walls"
+  },
+  {
+   "on": 951,
+   "off": 956,
+   "text": "and"
+  },
+  {
+   "on": 957,
+   "off": 963,
+   "text": "lived"
+  },
+  {
+   "on": 964,
+   "off": 969,
+   "text": "there"
+  },
+  {
+   "on": 970,
+   "off": 981,
+   "text": "alone."
+  },
+  {
+   "on": 982,
+   "off": 995,
+   "text": "Then"
+  },
+  {
+   "on": 996,
+   "off": 1004,
+   "text": "one"
+  },
+  {
+   "on": 1005,
+   "off": 1015,
+   "text": "night,"
+  },
+  {
+   "on": 1016,
+   "off": 1028,
+   "text": "a ball"
+  },
+  {
+   "on": 1029,
+   "off": 1042,
+   "text": "dropped,"
+  },
+  {
+   "on": 1043,
+   "off": 1048,
+   "text": "then"
+  },
+  {
+   "on": 1049,
+   "off": 1061,
+   "text": "another."
+  },
+  {
+   "on": 1062,
+   "off": 1070,
+   "text": "Then"
+  },
+  {
+   "on": 1071,
+   "off": 1090,
+   "text": "all eight."
+  },
+  {
+   "on": 1091,
+   "off": 1093,
+   "text": "At"
+  },
+  {
+   "on": 1094,
+   "off": 1108,
+   "text": "once."
+  },
+  {
+   "on": 1109,
+   "off": 1123,
+   "text": "He ran"
+  },
+  {
+   "on": 1124,
+   "off": 1129,
+   "text": "to the"
+  },
+  {
+   "on": 1130,
+   "off": 1136,
+   "text": "city"
+  },
+  {
+   "on": 1137,
+   "off": 1147,
+   "text": "gates,"
+  },
+  {
+   "on": 1148,
+   "off": 1167,
+   "text": "screaming"
+  },
+  {
+   "on": 1168,
+   "off": 1171,
+   "text": "for"
+  },
+  {
+   "on": 1172,
+   "off": 1186,
+   "text": "everyone"
+  },
+  {
+   "on": 1187,
+   "off": 1188,
+   "text": "to"
+  },
+  {
+   "on": 1189,
+   "off": 1210,
+   "text": "get out."
+  },
+  {
+   "on": 1211,
+   "off": 1223,
+   "text": "Hey,"
+  },
+  {
+   "on": 1224,
+   "off": 1229,
+   "text": "it's"
+  },
+  {
+   "on": 1230,
+   "off": 1241,
+   "text": "the toy"
+  },
+  {
+   "on": 1242,
+   "off": 1253,
+   "text": "guy."
+  },
+  {
+   "on": 1254,
+   "off": 1259,
+   "text": "Did"
+  },
+  {
+   "on": 1260,
+   "off": 1273,
+   "text": "your frogs"
+  },
+  {
+   "on": 1274,
+   "off": 1278,
+   "text": "get"
+  },
+  {
+   "on": 1279,
+   "off": 1289,
+   "text": "hungry"
+  },
+  {
+   "on": 1290,
+   "off": 1302,
+   "text": "again?"
+  },
+  {
+   "on": 1303,
+   "off": 1315,
+   "text": "The guards"
+  },
+  {
+   "on": 1316,
+   "off": 1325,
+   "text": "laughed"
+  },
+  {
+   "on": 1326,
+   "off": 1339,
+   "text": "him all"
+  },
+  {
+   "on": 1340,
+   "off": 1348,
+   "text": "the way"
+  },
+  {
+   "on": 1349,
+   "off": 1359,
+   "text": "back up"
+  },
+  {
+   "on": 1360,
+   "off": 1372,
+   "text": "the hill."
+  },
+  {
+   "on": 1373,
+   "off": 1396,
+   "text": "The next morning,"
+  },
+  {
+   "on": 1397,
+   "off": 1415,
+   "text": "the palace"
+  },
+  {
+   "on": 1416,
+   "off": 1422,
+   "text": "was a"
+  },
+  {
+   "on": 1423,
+   "off": 1440,
+   "text": "pile of"
+  },
+  {
+   "on": 1441,
+   "off": 1452,
+   "text": "rubble"
+  },
+  {
+   "on": 1453,
+   "off": 1467,
+   "text": "inside"
+  },
+  {
+   "on": 1468,
+   "off": 1481,
+   "text": "the jar"
+  },
+  {
+   "on": 1482,
+   "off": 1487,
+   "text": "hung"
+  },
+  {
+   "on": 1488,
+   "off": 1499,
+   "text": "a heavy"
+  },
+  {
+   "on": 1500,
+   "off": 1515,
+   "text": "pendulum"
+  },
+  {
+   "on": 1516,
+   "off": 1521,
+   "text": "with"
+  },
+  {
+   "on": 1522,
+   "off": 1534,
+   "text": "a rod"
+  },
+  {
+   "on": 1535,
+   "off": 1545,
+   "text": "pointing"
+  },
+  {
+   "on": 1546,
+   "off": 1556,
+   "text": "at each"
+  },
+  {
+   "on": 1557,
+   "off": 1571,
+   "text": "dragon,"
+  },
+  {
+   "on": 1572,
+   "off": 1589,
+   "text": "the slightest"
+  },
+  {
+   "on": 1590,
+   "off": 1601,
+   "text": "nudge"
+  },
+  {
+   "on": 1602,
+   "off": 1609,
+   "text": "and the"
+  },
+  {
+   "on": 1610,
+   "off": 1622,
+   "text": "pendulum"
+  },
+  {
+   "on": 1623,
+   "off": 1633,
+   "text": "swung"
+  },
+  {
+   "on": 1634,
+   "off": 1640,
+   "text": "into"
+  },
+  {
+   "on": 1641,
+   "off": 1654,
+   "text": "a rod."
+  },
+  {
+   "on": 1655,
+   "off": 1665,
+   "text": "The rod"
+  },
+  {
+   "on": 1666,
+   "off": 1677,
+   "text": "snapped"
+  },
+  {
+   "on": 1678,
+   "off": 1680,
+   "text": "the"
+  },
+  {
+   "on": 1681,
+   "off": 1692,
+   "text": "dragons"
+  },
+  {
+   "on": 1693,
+   "off": 1700,
+   "text": "jaw"
+  },
+  {
+   "on": 1701,
+   "off": 1710,
+   "text": "open"
+  },
+  {
+   "on": 1711,
+   "off": 1719,
+   "text": "and the"
+  },
+  {
+   "on": 1720,
+   "off": 1728,
+   "text": "ball"
+  },
+  {
+   "on": 1729,
+   "off": 1744,
+   "text": "dropped."
+  },
+  {
+   "on": 1745,
+   "off": 1755,
+   "text": "One"
+  },
+  {
+   "on": 1756,
+   "off": 1763,
+   "text": "ball"
+  },
+  {
+   "on": 1764,
+   "off": 1769,
+   "text": "meant"
+  },
+  {
+   "on": 1770,
+   "off": 1782,
+   "text": "a nudge"
+  },
+  {
+   "on": 1783,
+   "off": 1787,
+   "text": "from"
+  },
+  {
+   "on": 1788,
+   "off": 1794,
+   "text": "far"
+  },
+  {
+   "on": 1795,
+   "off": 1807,
+   "text": "away."
+  },
+  {
+   "on": 1808,
+   "off": 1817,
+   "text": "All"
+  },
+  {
+   "on": 1818,
+   "off": 1827,
+   "text": "eight"
+  },
+  {
+   "on": 1828,
+   "off": 1833,
+   "text": "meant"
+  },
+  {
+   "on": 1834,
+   "off": 1836,
+   "text": "the"
+  },
+  {
+   "on": 1837,
+   "off": 1850,
+   "text": "biggest"
+  },
+  {
+   "on": 1851,
+   "off": 1863,
+   "text": "earthquake"
+  },
+  {
+   "on": 1864,
+   "off": 1881,
+   "text": "the Empire"
+  },
+  {
+   "on": 1882,
+   "off": 1886,
+   "text": "had"
+  },
+  {
+   "on": 1887,
+   "off": 1896,
+   "text": "ever"
+  },
+  {
+   "on": 1897,
+   "off": 1908,
+   "text": "seen"
+  },
+  {
+   "on": 1909,
+   "off": 1913,
+   "text": "was"
+  },
+  {
+   "on": 1914,
+   "off": 1924,
+   "text": "right"
+  },
+  {
+   "on": 1925,
+   "off": 1937,
+   "text": "underneath"
+  },
+  {
+   "on": 1938,
+   "off": 1945,
+   "text": "them."
+  }
+ ]
+}

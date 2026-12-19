@@ -1,0 +1,123 @@
+{
+ "n": 378,
+ "moves": [
+  {
+   "type": "crash push",
+   "start_f": 14,
+   "end_f": 20,
+   "ease": "ease-in",
+   "delta": [
+    0.0,
+    0.0,
+    1.0374,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "roll",
+   "start_f": 32,
+   "end_f": 50,
+   "ease": "ease-in-out",
+   "delta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.7788
+   ]
+  },
+  {
+   "type": "drift",
+   "start_f": 65,
+   "end_f": 120,
+   "ease": "linear",
+   "delta": [
+    -1.1039,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "crane",
+   "start_f": 133,
+   "end_f": 164,
+   "ease": "ease-out",
+   "delta": [
+    0.0,
+    -1.5109,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "impact jolt",
+   "start_f": 180,
+   "end_f": 185,
+   "ease": "snap"
+  },
+  {
+   "type": "tilt",
+   "start_f": 198,
+   "end_f": 215,
+   "ease": "ease-in-out",
+   "delta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    7.1484,
+    0.0
+   ]
+  },
+  {
+   "type": "pan",
+   "start_f": 230,
+   "end_f": 252,
+   "ease": "ease-in-out",
+   "delta": [
+    0.0,
+    0.0,
+    0.0,
+    5.9566,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "orbit",
+   "start_f": 267,
+   "end_f": 308,
+   "ease": "ease-in-out",
+   "delta": [
+    -1.8842,
+    0.0,
+    0.0,
+    10.6705,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "reveal pull-out",
+   "start_f": 322,
+   "end_f": 368,
+   "ease": "ease-out",
+   "delta": [
+    0.0,
+    0.0,
+    -3.7531,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

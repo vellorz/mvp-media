@@ -1,0 +1,1807 @@
+{
+ "video": "24_aD73kaL_PtY",
+ "range": [
+  358,
+  714
+ ],
+ "frames_viewed": 357,
+ "sheets_opened": [
+  "sheet_f0313-0336",
+  "sheet_f0337-0360",
+  "sheet_f0361-0384",
+  "sheet_f0385-0408",
+  "sheet_f0409-0432",
+  "sheet_f0433-0456",
+  "sheet_f0457-0480",
+  "sheet_f0481-0504",
+  "sheet_f0505-0528",
+  "sheet_f0529-0552",
+  "sheet_f0553-0576",
+  "sheet_f0577-0600",
+  "sheet_f0601-0624",
+  "sheet_f0625-0648",
+  "sheet_f0649-0672",
+  "sheet_f0673-0696",
+  "sheet_f0697-0720",
+  "sheet_f0721-0744"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 361,
+   "len_f": 9,
+   "type": "match dissolve",
+   "bridge": "round '0' digit plate of DAYS SINCE LAST CRASH sign -> C1 round head at same spot",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 517,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "marquee sign -> TREE TOWING board (weak) [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 657,
+   "len_f": 6,
+   "type": "match dissolve",
+   "bridge": "marquee sign -> SHERIFF'S OFFICE sign, same upper-right spot",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 688,
+   "len_f": 0,
+   "type": "hard cut",
+   "bridge": "none; cut on VO 'drives' (688)",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 358,
+   "end_frame": 360,
+   "complete_in_range": false,
+   "hold_frames": 3,
+   "moving_frames": 0,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 361,
+   "end_frame": 516,
+   "complete_in_range": true,
+   "hold_frames": 25,
+   "moving_frames": 131,
+   "depth_layers": 4,
+   "parallax_ratio": 0.82
+  },
+  {
+   "start_frame": 517,
+   "end_frame": 656,
+   "complete_in_range": true,
+   "hold_frames": 19,
+   "moving_frames": 121,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 657,
+   "end_frame": 687,
+   "complete_in_range": true,
+   "hold_frames": 15,
+   "moving_frames": 16,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 688,
+   "end_frame": 732,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 27,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 361,
+   "start_f": 362,
+   "end_f": 377,
+   "type": "push-in",
+   "scale_ratio": 1.011,
+   "pan_pct_w": -0.17,
+   "tilt_pct_w": 0.06,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 361,
+   "start_f": 378,
+   "end_f": 379,
+   "type": "shake",
+   "scale_ratio": 1.027,
+   "pan_pct_w": -0.48,
+   "tilt_pct_w": -0.84,
+   "easing": "snap",
+   "follows": "kick on VO 'nails'"
+  },
+  {
+   "shot_start": 361,
+   "start_f": 380,
+   "end_f": 389,
+   "type": "orbit",
+   "scale_ratio": 0.64,
+   "pan_pct_w": 42.6,
+   "tilt_pct_w": 3.87,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 361,
+   "start_f": 393,
+   "end_f": 402,
+   "type": "shake",
+   "scale_ratio": 1.011,
+   "pan_pct_w": 0.44,
+   "tilt_pct_w": -0.01,
+   "easing": "snap",
+   "follows": "kick: marquee arrow lands"
+  },
+  {
+   "shot_start": 361,
+   "start_f": 404,
+   "end_f": 409,
+   "type": "shake",
+   "scale_ratio": 1.025,
+   "pan_pct_w": -0.05,
+   "tilt_pct_w": -0.78,
+   "easing": "snap",
+   "follows": "kick: board slam"
+  },
+  {
+   "shot_start": 361,
+   "start_f": 410,
+   "end_f": 417,
+   "type": "shake",
+   "scale_ratio": 0.989,
+   "pan_pct_w": -0.24,
+   "tilt_pct_w": 0.23,
+   "easing": "snap",
+   "follows": "kick: board lands"
+  },
+  {
+   "shot_start": 361,
+   "start_f": 419,
+   "end_f": 440,
+   "type": "tilt",
+   "scale_ratio": 1.031,
+   "pan_pct_w": -2.89,
+   "tilt_pct_w": -5.67,
+   "easing": "ease-out",
+   "follows": "DON'T placard"
+  },
+  {
+   "shot_start": 361,
+   "start_f": 446,
+   "end_f": 451,
+   "type": "shake",
+   "scale_ratio": 1.004,
+   "pan_pct_w": -0.07,
+   "tilt_pct_w": -0.11,
+   "easing": "snap",
+   "follows": "kick: placard lands"
+  },
+  {
+   "shot_start": 361,
+   "start_f": 459,
+   "end_f": 462,
+   "type": "shake",
+   "scale_ratio": 1.052,
+   "pan_pct_w": 0.22,
+   "tilt_pct_w": -2.2,
+   "easing": "snap",
+   "follows": "kick on VO 'miss'"
+  },
+  {
+   "shot_start": 361,
+   "start_f": 463,
+   "end_f": 499,
+   "type": "pull-out",
+   "scale_ratio": 0.48,
+   "pan_pct_w": -19.7,
+   "tilt_pct_w": -15.4,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 361,
+   "start_f": 483,
+   "end_f": 486,
+   "type": "shake",
+   "scale_ratio": 1.015,
+   "pan_pct_w": -1.6,
+   "tilt_pct_w": -2.19,
+   "easing": "snap",
+   "follows": "kick: car hits tree"
+  },
+  {
+   "shot_start": 361,
+   "start_f": 501,
+   "end_f": 504,
+   "type": "shake",
+   "scale_ratio": 1.023,
+   "pan_pct_w": -0.76,
+   "tilt_pct_w": -2.21,
+   "easing": "snap",
+   "follows": "kick: rear-end crash"
+  },
+  {
+   "shot_start": 361,
+   "start_f": 505,
+   "end_f": 515,
+   "type": "tilt",
+   "scale_ratio": 0.989,
+   "pan_pct_w": 0.64,
+   "tilt_pct_w": 2.3,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 517,
+   "start_f": 523,
+   "end_f": 527,
+   "type": "shake",
+   "scale_ratio": 0.99,
+   "pan_pct_w": -5.54,
+   "tilt_pct_w": 4.03,
+   "easing": "ease-in-out",
+   "follows": "swing kick on VO 'truck'"
+  },
+  {
+   "shot_start": 517,
+   "start_f": 528,
+   "end_f": 551,
+   "type": "pull-out",
+   "scale_ratio": 0.443,
+   "pan_pct_w": 19.77,
+   "tilt_pct_w": -10.36,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 517,
+   "start_f": 552,
+   "end_f": 560,
+   "type": "drift",
+   "scale_ratio": 1.007,
+   "pan_pct_w": 0.21,
+   "tilt_pct_w": 0.49,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 517,
+   "start_f": 561,
+   "end_f": 614,
+   "type": "orbit",
+   "scale_ratio": null,
+   "pan_pct_w": 79.6,
+   "tilt_pct_w": -24.6,
+   "easing": "ease-in-out",
+   "follows": "C3 (pivot on character), roll ~9 deg"
+  },
+  {
+   "shot_start": 517,
+   "start_f": 616,
+   "end_f": 646,
+   "type": "drift",
+   "scale_ratio": 1.02,
+   "pan_pct_w": -2.78,
+   "tilt_pct_w": 2.84,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 657,
+   "start_f": 661,
+   "end_f": 676,
+   "type": "push-in",
+   "scale_ratio": 1.107,
+   "pan_pct_w": 0.05,
+   "tilt_pct_w": -0.04,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 688,
+   "start_f": 689,
+   "end_f": 692,
+   "type": "shake",
+   "scale_ratio": 0.994,
+   "pan_pct_w": 1.32,
+   "tilt_pct_w": 3.87,
+   "easing": "snap",
+   "follows": "road bump"
+  },
+  {
+   "shot_start": 688,
+   "start_f": 693,
+   "end_f": 714,
+   "type": "object-follow",
+   "scale_ratio": 1.372,
+   "pan_pct_w": -0.32,
+   "tilt_pct_w": -2.77,
+   "easing": "ease-out",
+   "follows": "sheriff SUV (camera trucks forward behind it)"
+  }
+ ],
+ "characters": [
+  {
+   "label": "C1 ladder worker",
+   "first_frame": 364,
+   "measure_frame": 372,
+   "H_px": 145,
+   "head_aspect": 0.95,
+   "outline_px": null,
+   "torso_h_H": 0.99,
+   "torso_w_H": 0.97,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 7,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": 30,
+   "fingers": false,
+   "shading": "scene tint + darker band on shaded side",
+   "palette": {
+    "head": "#d8d7e9",
+    "outline": "#121123",
+    "torso": "#30965a",
+    "legs": "#1a1414"
+   }
+  },
+  {
+   "label": "C2 hi-vis worker",
+   "first_frame": 385,
+   "measure_frame": 420,
+   "H_px": 118,
+   "head_aspect": null,
+   "outline_px": 4,
+   "torso_h_H": 1.03,
+   "torso_w_H": 0.85,
+   "leg_len_H": 1.42,
+   "total_h_H": 3.5,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": 8,
+   "hand_pct_H": 9.5,
+   "foot_pct_H": 15,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + scene tint, contact shadow",
+   "palette": {
+    "head": "#fcf7f4",
+    "outline": "#2f1c0e",
+    "torso": "#b4e03c",
+    "legs": "#1a1414"
+   }
+  },
+  {
+   "label": "C3 tow-truck guy",
+   "first_frame": 520,
+   "measure_frame": 575,
+   "H_px": 242,
+   "head_aspect": 0.97,
+   "outline_px": 5.5,
+   "torso_h_H": 0.86,
+   "torso_w_H": 0.6,
+   "leg_len_H": 0.89,
+   "total_h_H": 2.76,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": 13.5,
+   "hand_pct_H": 9,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 6,
+   "eye_spacing_pct_H": 32,
+   "fingers": false,
+   "shading": "head flat cel band #e4d8e6 17% H, shirt soft gradient, contact shadow",
+   "palette": {
+    "head": "#fcf7f3",
+    "outline": "#201212",
+    "torso": "#27b198",
+    "legs": "#1a1414"
+   }
+  },
+  {
+   "label": "C4 sheriff",
+   "first_frame": 659,
+   "measure_frame": 680,
+   "H_px": 290,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "scene tint (blue-grey inside car)",
+   "palette": {
+    "head": "#d2d3e5",
+    "outline": "#2d2534",
+    "torso": "n/a",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "C5 crashed driver",
+   "first_frame": 590,
+   "measure_frame": 606,
+   "H_px": 30,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#ffffff",
+    "outline": "n/a",
+    "torso": "n/a",
+    "legs": "n/a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 361,
+   "character": "C1",
+   "class": "other",
+   "start_f": 378,
+   "end_f": 384,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "fires nail gun; FX sparks only"
+  },
+  {
+   "shot_start": 361,
+   "character": "C1",
+   "class": "reach/grab",
+   "start_f": 426,
+   "end_f": 431,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 4,
+   "motion_type": "snap",
+   "elbow_deg": 120,
+   "knee_deg": null,
+   "torso_tilt_deg": 15,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "raises tool overhead, head tilt 427"
+  },
+  {
+   "shot_start": 361,
+   "character": "C1",
+   "class": "turn",
+   "start_f": 437,
+   "end_f": 439,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head back upright"
+  },
+  {
+   "shot_start": 361,
+   "character": "C2",
+   "class": "pull",
+   "start_f": 410,
+   "end_f": 413,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "lever on control box"
+  },
+  {
+   "shot_start": 361,
+   "character": "C2",
+   "class": "turn",
+   "start_f": 414,
+   "end_f": 417,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "3/4 to front"
+  },
+  {
+   "shot_start": 361,
+   "character": "C2",
+   "class": "point",
+   "start_f": 418,
+   "end_f": 424,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 3,
+   "motion_type": "tween",
+   "elbow_deg": 140,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "presents the arrow sign"
+  },
+  {
+   "shot_start": 361,
+   "character": "C2",
+   "class": "other",
+   "start_f": 463,
+   "end_f": 466,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "lowers arm [uncertain]"
+  },
+  {
+   "shot_start": 361,
+   "character": "C2",
+   "class": "react (body)",
+   "start_f": 484,
+   "end_f": 488,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 1,
+   "settle_f": 1,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "crash reaction [uncertain]"
+  },
+  {
+   "shot_start": 517,
+   "character": "C3",
+   "class": "other",
+   "start_f": 547,
+   "end_f": 552,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "exits cab, 1 in-between at 551"
+  },
+  {
+   "shot_start": 517,
+   "character": "C3",
+   "class": "reach/grab",
+   "start_f": 562,
+   "end_f": 566,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "snap",
+   "elbow_deg": 110,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "lawn chair pops into hand 564"
+  },
+  {
+   "shot_start": 517,
+   "character": "C3",
+   "class": "jump",
+   "start_f": 567,
+   "end_f": 571,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 2,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hops down from cab step"
+  },
+  {
+   "shot_start": 517,
+   "character": "C3",
+   "class": "sit",
+   "start_f": 586,
+   "end_f": 590,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 1,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": 100,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "slides into chair, leg redraw 589"
+  },
+  {
+   "shot_start": 517,
+   "character": "C3",
+   "class": "catch",
+   "start_f": 612,
+   "end_f": 613,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 120,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "catches cash bundle"
+  },
+  {
+   "shot_start": 517,
+   "character": "C3",
+   "class": "hold",
+   "start_f": 642,
+   "end_f": 656,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 90,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "holds fanned bills"
+  },
+  {
+   "shot_start": 517,
+   "character": "C5",
+   "class": "throw",
+   "start_f": 606,
+   "end_f": 626,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "throws cash bundles from car window [uncertain]"
+  },
+  {
+   "shot_start": 657,
+   "character": "C4",
+   "class": "react (body)",
+   "start_f": 667,
+   "end_f": 673,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 4,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "wakes up, head lifts ~25 deg"
+  }
+ ],
+ "holds": [
+  {
+   "character": "C1",
+   "start_f": 369,
+   "end_f": 377
+  },
+  {
+   "character": "C1",
+   "start_f": 385,
+   "end_f": 425
+  },
+  {
+   "character": "C1",
+   "start_f": 432,
+   "end_f": 459
+  },
+  {
+   "character": "C2",
+   "start_f": 386,
+   "end_f": 409
+  },
+  {
+   "character": "C2",
+   "start_f": 425,
+   "end_f": 462
+  },
+  {
+   "character": "C2",
+   "start_f": 467,
+   "end_f": 483
+  },
+  {
+   "character": "C2",
+   "start_f": 489,
+   "end_f": 516
+  },
+  {
+   "character": "C3",
+   "start_f": 553,
+   "end_f": 561
+  },
+  {
+   "character": "C3",
+   "start_f": 572,
+   "end_f": 585
+  },
+  {
+   "character": "C3",
+   "start_f": 590,
+   "end_f": 611
+  },
+  {
+   "character": "C3",
+   "start_f": 614,
+   "end_f": 641
+  },
+  {
+   "character": "C3",
+   "start_f": 643,
+   "end_f": 656
+  },
+  {
+   "character": "C4",
+   "start_f": 659,
+   "end_f": 666
+  },
+  {
+   "character": "C4",
+   "start_f": 673,
+   "end_f": 687
+  }
+ ],
+ "faces": [
+  {
+   "character": "C1",
+   "frame": 364,
+   "expression": "determined half-lid frown"
+  },
+  {
+   "character": "C1",
+   "frame": 418,
+   "expression": "eyes closed in-between"
+  },
+  {
+   "character": "C1",
+   "frame": 419,
+   "expression": "^^ happy"
+  },
+  {
+   "character": "C1",
+   "frame": 438,
+   "expression": "neutral looking down"
+  },
+  {
+   "character": "C1",
+   "frame": 446,
+   "expression": "blink (eyes closed) [uncertain]"
+  },
+  {
+   "character": "C1",
+   "frame": 448,
+   "expression": "grumpy flat frown"
+  },
+  {
+   "character": "C1",
+   "frame": 461,
+   "expression": "^^ happy"
+  },
+  {
+   "character": "C2",
+   "frame": 385,
+   "expression": "neutral dot eyes"
+  },
+  {
+   "character": "C2",
+   "frame": 406,
+   "expression": "one brow raised squint"
+  },
+  {
+   "character": "C2",
+   "frame": 409,
+   "expression": "neutral"
+  },
+  {
+   "character": "C2",
+   "frame": 414,
+   "expression": "smirk (turning)"
+  },
+  {
+   "character": "C2",
+   "frame": 415,
+   "expression": "wink smirk"
+  },
+  {
+   "character": "C2",
+   "frame": 417,
+   "expression": "^^ happy"
+  },
+  {
+   "character": "C2",
+   "frame": 484,
+   "expression": "wince squint"
+  },
+  {
+   "character": "C2",
+   "frame": 485,
+   "expression": "wide o_o + open mouth"
+  },
+  {
+   "character": "C2",
+   "frame": 487,
+   "expression": "wide o_o shocked"
+  },
+  {
+   "character": "C3",
+   "frame": 521,
+   "expression": "half-lid smug"
+  },
+  {
+   "character": "C3",
+   "frame": 548,
+   "expression": "neutral smirk"
+  },
+  {
+   "character": "C3",
+   "frame": 553,
+   "expression": "^^ smug grin"
+  },
+  {
+   "character": "C3",
+   "frame": 555,
+   "expression": "grin eyes open"
+  },
+  {
+   "character": "C3",
+   "frame": 558,
+   "expression": "grin eyes side"
+  },
+  {
+   "character": "C3",
+   "frame": 562,
+   "expression": "smug half-lid smirk"
+  },
+  {
+   "character": "C3",
+   "frame": 569,
+   "expression": "open grin"
+  },
+  {
+   "character": "C3",
+   "frame": 571,
+   "expression": "half-lid smug"
+  },
+  {
+   "character": "C3",
+   "frame": 572,
+   "expression": "deadpan half-lid"
+  },
+  {
+   "character": "C3",
+   "frame": 578,
+   "expression": "blink 1 f"
+  },
+  {
+   "character": "C3",
+   "frame": 579,
+   "expression": "half-lid smug"
+  },
+  {
+   "character": "C3",
+   "frame": 590,
+   "expression": "^^ happy"
+  },
+  {
+   "character": "C3",
+   "frame": 599,
+   "expression": "blank dot eyes, o mouth"
+  },
+  {
+   "character": "C3",
+   "frame": 612,
+   "expression": "wide O-eyes, open mouth"
+  },
+  {
+   "character": "C3",
+   "frame": 623,
+   "expression": "wide eyes, closed smile"
+  },
+  {
+   "character": "C3",
+   "frame": 625,
+   "expression": "sunglasses half down (in-between)"
+  },
+  {
+   "character": "C3",
+   "frame": 626,
+   "expression": "sunglasses + smile"
+  },
+  {
+   "character": "C3",
+   "frame": 631,
+   "expression": "sunglasses + toothy grin"
+  },
+  {
+   "character": "C4",
+   "frame": 659,
+   "expression": "asleep = = under hat brim"
+  },
+  {
+   "character": "C4",
+   "frame": 667,
+   "expression": "eyes open (wake)"
+  },
+  {
+   "character": "C4",
+   "frame": 669,
+   "expression": "half-lid squint"
+  },
+  {
+   "character": "C4",
+   "frame": 673,
+   "expression": "deadpan half-lid"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 361,
+   "object": "nail-gun sparks",
+   "class": "particle burst",
+   "start_f": 379,
+   "end_f": 383,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 361,
+   "object": "marquee arrow sign",
+   "class": "scale pop",
+   "start_f": 390,
+   "end_f": 393,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 0,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 361,
+   "object": "arrow bulbs",
+   "class": "loop cycle",
+   "start_f": 401,
+   "end_f": 516,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 361,
+   "object": "HIT THIS TREE board",
+   "class": "scale pop",
+   "start_f": 407,
+   "end_f": 410,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 0,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 361,
+   "object": "control box light",
+   "class": "other (switch on)",
+   "start_f": 417,
+   "end_f": 417,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 361,
+   "object": "DON'T placard on rope",
+   "class": "fall",
+   "start_f": 423,
+   "end_f": 446,
+   "easing": "ease-out",
+   "overshoot": true,
+   "bounces": 1,
+   "rot_deg_per_f": 0,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     423,
+     51
+    ],
+    [
+     424,
+     140
+    ],
+    [
+     425,
+     224
+    ],
+    [
+     426,
+     286
+    ],
+    [
+     427,
+     343
+    ],
+    [
+     428,
+     390
+    ],
+    [
+     429,
+     433
+    ],
+    [
+     430,
+     454
+    ],
+    [
+     431,
+     467
+    ],
+    [
+     432,
+     460
+    ],
+    [
+     433,
+     470
+    ]
+   ]
+  },
+  {
+   "shot_start": 361,
+   "object": "sparkle burst",
+   "class": "particle burst",
+   "start_f": 460,
+   "end_f": 463,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 361,
+   "object": "orange hatchback",
+   "class": "drive/ride",
+   "start_f": 478,
+   "end_f": 497,
+   "easing": "linear",
+   "overshoot": true,
+   "bounces": 1,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 361,
+   "object": "teal sedan",
+   "class": "drive/ride",
+   "start_f": 491,
+   "end_f": 505,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 1,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 361,
+   "object": "leaves and debris",
+   "class": "particle burst",
+   "start_f": 483,
+   "end_f": 515,
+   "easing": "float/bob",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 517,
+   "object": "truck door",
+   "class": "swing",
+   "start_f": 547,
+   "end_f": 551,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 20,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 517,
+   "object": "lawn chair",
+   "class": "other (pops in, unfolds)",
+   "start_f": 564,
+   "end_f": 588,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 517,
+   "object": "cash bundle (tracked)",
+   "class": "fall",
+   "start_f": 606,
+   "end_f": 613,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     607,
+     825
+    ],
+    [
+     608,
+     835
+    ],
+    [
+     609,
+     865
+    ],
+    [
+     610,
+     885
+    ],
+    [
+     611,
+     940
+    ],
+    [
+     612,
+     1000
+    ]
+   ]
+  },
+  {
+   "shot_start": 517,
+   "object": "cash bundles stream",
+   "class": "particle burst",
+   "start_f": 606,
+   "end_f": 626,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 517,
+   "object": "money pile on lap",
+   "class": "other (grows)",
+   "start_f": 626,
+   "end_f": 656,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 517,
+   "object": "loose bills",
+   "class": "particle burst",
+   "start_f": 632,
+   "end_f": 656,
+   "easing": "float/bob",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 517,
+   "object": "steam from crashed car",
+   "class": "stream/flow",
+   "start_f": 590,
+   "end_f": 656,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 657,
+   "object": "Z sleep FX",
+   "class": "float/bob",
+   "start_f": 659,
+   "end_f": 663,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 688,
+   "object": "sheriff SUV",
+   "class": "drive/ride",
+   "start_f": 688,
+   "end_f": 714,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 688,
+   "object": "smoke column",
+   "class": "stream/flow",
+   "start_f": 688,
+   "end_f": 714,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 353,
+   "off": 363,
+   "text": "So"
+  },
+  {
+   "on": 364,
+   "off": 375,
+   "text": "the town"
+  },
+  {
+   "on": 376,
+   "off": 387,
+   "text": "nails a"
+  },
+  {
+   "on": 388,
+   "off": 402,
+   "text": "giant"
+  },
+  {
+   "on": 403,
+   "off": 414,
+   "text": "flashing"
+  },
+  {
+   "on": 415,
+   "off": 423,
+   "text": "arrow"
+  },
+  {
+   "on": 424,
+   "off": 432,
+   "text": "to it"
+  },
+  {
+   "on": 433,
+   "off": 439,
+   "text": "so"
+  },
+  {
+   "on": 440,
+   "off": 453,
+   "text": "nobody"
+  },
+  {
+   "on": 454,
+   "off": 458,
+   "text": "can"
+  },
+  {
+   "on": 459,
+   "off": 465,
+   "text": "miss"
+  },
+  {
+   "on": 466,
+   "off": 470,
+   "text": "it."
+  },
+  {
+   "on": 471,
+   "off": 477,
+   "text": "Yet"
+  },
+  {
+   "on": 478,
+   "off": 496,
+   "text": "the crashes"
+  },
+  {
+   "on": 497,
+   "off": 511,
+   "text": "double."
+  },
+  {
+   "on": 512,
+   "off": 521,
+   "text": "The tow"
+  },
+  {
+   "on": 522,
+   "off": 528,
+   "text": "truck"
+  },
+  {
+   "on": 529,
+   "off": 534,
+   "text": "guy"
+  },
+  {
+   "on": 535,
+   "off": 543,
+   "text": "starts"
+  },
+  {
+   "on": 544,
+   "off": 555,
+   "text": "parking"
+  },
+  {
+   "on": 556,
+   "off": 559,
+   "text": "out"
+  },
+  {
+   "on": 560,
+   "off": 564,
+   "text": "there"
+  },
+  {
+   "on": 565,
+   "off": 569,
+   "text": "with a"
+  },
+  {
+   "on": 570,
+   "off": 578,
+   "text": "lawn"
+  },
+  {
+   "on": 579,
+   "off": 589,
+   "text": "chair"
+  },
+  {
+   "on": 590,
+   "off": 594,
+   "text": "and"
+  },
+  {
+   "on": 595,
+   "off": 598,
+   "text": "he's"
+  },
+  {
+   "on": 599,
+   "off": 611,
+   "text": "never"
+  },
+  {
+   "on": 612,
+   "off": 617,
+   "text": "made"
+  },
+  {
+   "on": 618,
+   "off": 621,
+   "text": "more"
+  },
+  {
+   "on": 622,
+   "off": 630,
+   "text": "money"
+  },
+  {
+   "on": 631,
+   "off": 637,
+   "text": "in his"
+  },
+  {
+   "on": 638,
+   "off": 652,
+   "text": "life."
+  },
+  {
+   "on": 653,
+   "off": 672,
+   "text": "Eventually,"
+  },
+  {
+   "on": 673,
+   "off": 675,
+   "text": "the"
+  },
+  {
+   "on": 676,
+   "off": 685,
+   "text": "sheriff"
+  },
+  {
+   "on": 686,
+   "off": 695,
+   "text": "drives"
+  },
+  {
+   "on": 696,
+   "off": 699,
+   "text": "out"
+  },
+  {
+   "on": 700,
+   "off": 707,
+   "text": "to see"
+  },
+  {
+   "on": 708,
+   "off": 711,
+   "text": "what's"
+  },
+  {
+   "on": 712,
+   "off": 720,
+   "text": "going"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 379,
+   "what": "nail-gun sparks [picture only]"
+  },
+  {
+   "frame": 380,
+   "what": "fast orbit whoosh [picture only]"
+  },
+  {
+   "frame": 390,
+   "what": "arrow slams in [picture only]"
+  },
+  {
+   "frame": 393,
+   "what": "camera kick thud [picture only]"
+  },
+  {
+   "frame": 401,
+   "what": "bulbs flash on [picture only]"
+  },
+  {
+   "frame": 407,
+   "what": "board slams in [picture only]"
+  },
+  {
+   "frame": 410,
+   "what": "kick / board lands [picture only]"
+  },
+  {
+   "frame": 412,
+   "what": "lever pulled [picture only]"
+  },
+  {
+   "frame": 417,
+   "what": "control box lights up [picture only]"
+  },
+  {
+   "frame": 423,
+   "what": "placard lowered on rope [picture only]"
+  },
+  {
+   "frame": 436,
+   "what": "dusk falls (ambience change) [picture only]"
+  },
+  {
+   "frame": 446,
+   "what": "placard drops into slot + kick [picture only]"
+  },
+  {
+   "frame": 460,
+   "what": "sparkle burst + kick on 'miss' [picture only]"
+  },
+  {
+   "frame": 478,
+   "what": "orange car enters [picture only]"
+  },
+  {
+   "frame": 483,
+   "what": "car hits tree + kick [picture only]"
+  },
+  {
+   "frame": 486,
+   "what": "car rears up [picture only]"
+  },
+  {
+   "frame": 491,
+   "what": "teal car enters [picture only]"
+  },
+  {
+   "frame": 501,
+   "what": "rear-end crash + kick [picture only]"
+  },
+  {
+   "frame": 523,
+   "what": "camera swing [picture only]"
+  },
+  {
+   "frame": 547,
+   "what": "truck door opens [picture only]"
+  },
+  {
+   "frame": 564,
+   "what": "chair grabbed [picture only]"
+  },
+  {
+   "frame": 569,
+   "what": "hop-down landing [picture only]"
+  },
+  {
+   "frame": 587,
+   "what": "sits in lawn chair [picture only]"
+  },
+  {
+   "frame": 590,
+   "what": "steam hiss starts [picture only]"
+  },
+  {
+   "frame": 607,
+   "what": "cash bundle thrown [picture only]"
+  },
+  {
+   "frame": 612,
+   "what": "catch [picture only]"
+  },
+  {
+   "frame": 626,
+   "what": "sunglasses on [picture only]"
+  },
+  {
+   "frame": 632,
+   "what": "bills falling [picture only]"
+  },
+  {
+   "frame": 659,
+   "what": "snoring Z [picture only]"
+  },
+  {
+   "frame": 667,
+   "what": "sheriff wakes [picture only]"
+  },
+  {
+   "frame": 688,
+   "what": "car drives off (hard cut) [picture only]"
+  },
+  {
+   "frame": 691,
+   "what": "road bump [picture only]"
+  }
+ ]
+}

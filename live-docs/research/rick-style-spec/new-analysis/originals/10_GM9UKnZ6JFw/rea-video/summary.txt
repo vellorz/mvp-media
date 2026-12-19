@@ -1,0 +1,47 @@
+10_GM9UKnZ6JFw.mp4 | 59.5s 1080x1920 30.0fps
+Verdict: Mixed production: 3D render 83% + 2D animation 17%; overlays: styled text, text labels, subtitles, title (composited in code / an editor); audio: voice + music 152.0BPM (to confirm, leaning stock library music) + 27 sound effects; packaging: styled text ×4, text labels ×209, 22 sound effects land on text / sticker pops
+Confidence: 0.744
+VLM: sonnet-agent reviewed 11/11 shots by eye; merged into the verdict
+Narrative: #1 grab attention → #2 add information → #3-4 set the scene → #5 show evidence → #6 turn → #7 deliver the conclusion → #8-10 set the mood → #11 deliver the conclusion
+
+Platform transcode: YouTube (noise evidence unusable; native 30fps without duplicate frames: True)
+Metadata: aigc=None hints={'platform': ['YouTube']}
+# 1    0.00-   3.33 cg_3d          0.67 (runner-up anim_2d 0.25) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 2    3.33-  13.20 anim_2d        0.70 (runner-up cg_3d 0.29) | material:to confirm | overlays:label,subtitle,title | smooth_move  ← open question ①
+# 3   13.20-  22.00 cg_3d          0.76 (runner-up anim_2d 0.22) | material:rendered by the creator | overlays:label,subtitle | smooth_move
+# 4   22.00-  23.73 cg_3d          0.80 (runner-up anim_2d 0.20) | material:rendered by the creator | overlays:huazi,subtitle | smooth_move
+# 5   23.73-  27.20 cg_3d          0.74 (runner-up anim_2d 0.22) | material:rendered by the creator | overlays:label,subtitle | smooth_move
+# 6   27.20-  46.40 cg_3d          0.77 (runner-up anim_2d 0.27) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 7   46.40-  47.83 cg_3d          0.81 (runner-up anim_2d 0.20) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 8   47.83-  48.97 cg_3d          0.73 (runner-up anim_2d 0.22) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 9   48.97-  51.30 cg_3d          0.68 (runner-up anim_2d 0.24) | material:rendered by the creator | overlays:subtitle | smooth_move
+#10   51.30-  52.60 cg_3d          0.75 (runner-up anim_2d 0.22) | material:rendered by the creator | overlays:label,subtitle | smooth_move
+#11   52.60-  59.50 cg_3d          0.74 (runner-up anim_2d 0.23) | material:rendered by the creator | overlays:huazi,label,subtitle | smooth_move
+open question ①: 2D animation rests on a single image reader (the tools cannot measure this class): 2D animation is easily confused with code-driven motion graphics and AI video, take another look
+
+Framing: shot size medium close-up 100%; subject is the in-focus region (no face; shot size is an estimate)
+Camera: moving camera (gimbal / handheld pan) 100%; typical move push-in
+Lighting: soft frontal light (flat light). Key light frontal (from the camera side; both sides of the subject about equally bright), at subject height; lighting ratio about 1.2:1 (0.3 stops); medium-soft; colour temperature cool (daylight / cool-white LED); subject and background differ in colour temperature: mixed sources (e.g. warm lamp + cool window light / screen); background clearly blurred (shallow depth of field / portrait mode)
+(not live footage: the above describes the light in the picture, for generation prompts, not a shooting plan)
+Grade: natural (close to the original colours); high saturation, normal contrast, normal blacks, overall cool
+Editing: 10.1 cuts per minute, 5.41s average shot; no live-action shots
+
+Character A S. Holt | red-haired bean-head man with orange moustache and wide toothy grin, black suit | shots 1,2,6
+Character B Mary Ellen (widow) | round pale head with dark striped hair bun, purple high-collar dress, heavy-lidded eyes | shots 6,7,8,9,10,11
+Character C Dr. A. Hale | glasses, striped pyjamas, half-lidded deadpan | shots 4,5,6
+Character D Nightcap neighbour | bean head in red-white striped nightcap | shots 2,3
+Character E Porch neighbours | moustached man in red coat, woman in pink dress with shovel and lantern, boy in green hat | shots 3,5
+Scene S1 graveyard with bell post and open grave dusk (opening), night (snow), dawn (endi | green A-frame house, picket fence, gravestones | shots 1,2,11
+Scene S2 2D grave cross-section n/a | orange soil strata in a teal window frame | shots 2
+Scene S3 neighbour attic, snowy street, porches night | candlelit wooden attic, lit porches | shots 3,4,5
+Scene S4 widow's house exterior and parlour night to dawn | blue bay-window house with lien notice; dark parlour with stove | shots 6,7,8,9,10
+Scene S5 garden with creditors, coffin, buried head day | bright green garden, creditor queue | shots 6
+
+Voice: True (0.714) | Music: True 152.0BPM Aminor | SFX: 27 | beat-synced: False
+Sound sources: Video type: voice-over / talking head + music → voice: TTS voice-over; music: stock library music (leaning, to confirm); SFX: added in post from an SFX library / editor (leaning, to confirm)
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: styled text ×4 (blue fill, multi-colour / gradient, tilted, orange fill): "S.HOLT 1849 - ", "PHYSIC TEETH", "MARYELLEN", "SELOVED"
+Packaging: text label ×209 (1 of them follow an object): "buried", "a man", "alive", "a bell", "tied to", "S.HOLT 1849-18" …
+Packaging: SFX hits on: text label in ×21, styled text in ×1
+Packaging files: packaging/overlays.ass packaging/timeline.json

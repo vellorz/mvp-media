@@ -1,0 +1,1352 @@
+<!-- TOP BLOCK added 2026-11-19 (verification run). The previous version follows byte for byte (sha256 cdb24545..., 13,773 bytes); the new ledger entry is at the end of the file. -->
+> **THE THREE CORE FINDINGS (owner: must be stated in every document; re-confirmed against the source tables on 2026-11-19).** BF = our Black Friday test video, round 3. Rick = his 5 newest videos, #21 to #25.
+> 1. **SCENE TIME.** Our average shot length is fine (3.65 s; Rick 2.65 to 4.54 s). The shape is wrong: 6 % of our shots are under 2 s (Rick 20 to 53 %) and 50 % are over 4 s (Rick 20 to 26 %). Our ending is slow on both measures: a shot is visible for 3.00 s on average during the last sentence (Rick 0.93 to 2.98 s), and shots that start in the payoff average 6.37 s (Rick 1.57 to 5.37 s; 4 of 5 videos at 1.6 to 2.4 s). [Corrected 2026-11-19: an earlier summary line paired our 6.4 s with Rick's 0.9 to 3.0 s, which are two different measures.]
+> 2. **MUSIC.** Rick's bed sits 14 to 18 dB under the voice (mean gap 14.4 to 18.5 dB) and swings 8 to 15 dB with the story (level range 7.8 to 15.0 dB). Ours is 19.1 dB under and flat (5.65 dB). The old rule "constant, about 20 dB under" was our measuring error and is superseded. Key: two independent tools that pass known-answer tests confirm a minor key for 4 of 7 Rick videos (#21 E minor, #22 D minor, #23 D minor, #10 D minor); the other 3 are not confirmed either way and none is confirmed major; ours is F major. [Corrected 2026-11-19: "minor key" was first stated for all of them from one tool.]
+> 3. **SETS AND BODIES.** Rick's newest sets carry little edge ink (thin lines, median 2 px, in the surface's own dark colour, on some edges in about 8 of 20 frames; ours measured 7 px). The drawn feel is painted surface detail, where ours has 5 to 13 times less (Laplacian variance: ours 11; Rick 75 to 142 depending on the measurer). His torsos are short and round on long legs (torso 0.72 to 1.05 head widths, legs 0.93 to 1.31); ours are long coats on stubs (torso 1.19 to 1.69, legs 0.11 to 0.17).
+>
+> Everything else from the research (cutting, captions, mix, poses, FX, script) is in the sections below and in `research/rick-style-spec/new-analysis/`. Verification status of every field: `new-analysis/VERIFICATION_v2_2026-11-19.md`.
+
+---
+
+# Gap report — Dresden and Salzburg scored against the Rick rubric (learning only, no redo)
+Files scored: handoff/2026-11-17_salzburg-dresden/dresden_giant-stollen_small.mp4 (51.0 s) and salzburg_silent-night_small.mp4 (52.4 s), plus their VO mp3s. Same scripts and thresholds as the Rick test (phase4/04_rubric-and-test.md). "Rule" numbers point to rick-master-guide.md section a (quick card) unless a section letter is given.
+
+## Scores
+| dimension | Rick pass line | Dresden | Salzburg | guide rule that would have prevented it |
+|---|---|---|---|---|
+| 1 Transitions | dissolves 4-14 f, varied, ≥ 50 % bridged, on phrase onsets | 10 joins, **every one exactly 5 f** with an identical linear ramp (fit err 0.02) — technically inside the window but mechanical; bridge objects rare (sheet check) → **50 %** | 12 joins, 11 at 5 f, 1 at 7 f → **50 %** | a4 (length follows mood: 6-12 f default, 10-12 for quiet/night), a6 (bridge object), b (bridging recipe) |
+| 2 Pacing | 2-4.5 joins/10 s, still frames ≤ 12 %, longest static ≤ 1.5 s | 2.0 joins/10 s ✓; still **15.2 %** ✗; longest still run 36 f (Rick 7 f) → **67 %** | 2.3 ✓; still 10.4 % ✓; still run 35 f → **83 %** | a5, a7 |
+| 3 Character look | flat drawn head + monoline outline 6-10 px, head 30-39 % W in MS | shaded 3D figurine heads, no outline, small faces (gridOurs frames 2, 4, 6) → **0 %** | same, plus large CU of a 3D doll head (frame 1) → **0 %** | a9, a10, section c (owner: "character look not Rick's") |
+| 4 Lettering | box bottom 71.7 %, cap 54 px @1920, ≤ 3 words, width ≤ 50 % W, digits | bottom 72.5 %, box 61 px (11 % too big), median width **54.8 %**, numbers spelled out ("three thousand six hundred eggs,") → **40 %** | bottom 72.7 %, box 66 px, width **52.0 %** → **40 %** | a12, a13, section d (case/numerals, 1-3 words) |
+| 5 Colour + grade | luma 0.33-0.56, sat 0.37-0.66, p2 ≥ 0.05, p98 ≥ 0.84 | 0.399 ✓, 0.561 ✓, 0.051 ✓, **0.773** ✗ → **75 %** | **0.282** ✗, 0.579 ✓, **0.004** ✗, **0.667** ✗ → **25 %** | a14 (lifted blacks, bright highlights), a15 |
+| 6 Composition | one focal subject, FG/MG/BG, caption never on a face, dynamic angles | captions clear of faces ✓; frontal eye-level stage shots, characters lined up in a row (frames 2, 4, 6) ✗ → **50 %** | caption clear ✓; mostly frontal, a row of figures (frame 7) ✗ → **50 %** | section e (composition, camera angles) |
+| 7 Lighting + depth | edge 0.20-0.35, motivated key, contact shadows, bloom, DOF, haze | edge 0.252 ✓; flat even light, little DOF → **50 %** | edge **0.197** ✗; dark, crushed → **25 %** | section e (lighting, depth) |
+| 8 Camera | motion median ≥ 4.5, eased hits on nouns | **2.45** ✗ → **0 %** | **3.34** ✗ → **0 %** | a7, a8 |
+| 9 Motion design | pose-to-pose snaps, anticipation 3 f, reaction cascades | characters mostly stand still in medium shots (grid) → **[not measured frame by frame; visual: weak]** | same | section c (pose language) |
+| 10 Expression | face change every 0.3-2 s, ≥ 10 expressions | static faces across held shots (grid frames show the same neutral faces) → **[visual: fail]** | same | a11 |
+| 11 VO delivery | 3.4-4.1 w/s, ≤ 3 gaps > 0.8 s, none > 1.2 s, −14 LUFS, LRA ≤ 3.2 | **2.54 w/s**, **15 gaps**, max **1.66 s**, −14.6 LUFS ✓, LRA 2.5 ✓ → **40 %** | **2.66 w/s**, **16 gaps**, max **1.50 s**, −14.7 ✓, LRA **4.7** ✗ → **20 %** | a2, section f (trim pauses, tags; Salzburg's soft tags) |
+| 12 Music | constant bed ~20 dB under VO, light plucked loop | owner: wrong music → **fail (owner review)** | owner: OK-ish → [not measured] | a17, a18 |
+| 13 Script + hook | oddity in sentence 1, doubter, escalation, reveal 50-85 %, payoff last | hook is a date ("In 1730…") ✗, no doubter ✗, no escalation ✗, no reveal ✗, payoff = tag line ✗ → **0 %** | paradox hook ✓, no doubter ✗, chronological list ✗, no reveal ✗, tag line ✗ → **20 %** | a1, a3, section g template |
+| 14 Ending | ≤ 1.2 s after last word, no CTA/end card | ends on a poster-on-wall card with "Dresden, on your wall." ✗ → **0 %** | same ✗ → **0 %** | a19, a20 [derived] |
+| **Overall (mean of scored rows; rows 9-10 visual only, Salzburg music unmeasured)** | ≥ 95 % | **31 %** (12 rows) | **28 %** (11 rows) | |
+Salzburg "felt unique" to the owner, and it is the one with a paradox hook, which is the only Rick script element either video had.
+
+## The six owner complaints mapped to guide rules
+1. **Drew's voicing** → 2.5-2.7 words/s with 15-16 long pauses (Rick 3.75 w/s, ≤ 3) and soft tags on Salzburg. Rules a2 and f.
+2. **Music** → rules a17, a18: one light plucked loop with a soft pulse, constant ≈ 20 dB under the VO from frame 0 to the end.
+3. **Character look** → 3D figurines with no outline instead of flat drawn heads with a 6-10 px monoline outline. Rules a9, a10, c.
+4. **Scene pacing** → the camera is too slow (motion 2.5-3.3 vs ≥ 4.5) and holds still for up to 36 f (Rick 7 f). Join count is fine. Rules a5, a7, a8.
+5. **Transitions** → every join was the same 5 f linear dissolve, without bridge objects or phrase-onset placement. Rule a4: 6-12 f, longer for quiet stories. Rule a6: bridge objects. Section b: the bridging recipe.
+6. **Lettering** → captions are 11-22 % too large and too wide (2-4 words) and spell numbers out. Rules a12, a13, d.
+
+---
+# LEDGER ENTRY 2026-11-19 — Black Friday round 3 and originals #10/#14, re-measured against Rick's 5 newest videos
+
+Appended entry; nothing above this line was changed. Scope set by the owner: compare our Black Friday (BF) test video, and the two originally dissected Rick videos (#10, #14), with Rick's 5 newest (#21 to #25). All 8 videos measured with the same code. Evidence: `new-analysis/COMPARISON_scene-time-and-audio.md`, `new-analysis/MUSIC_findings-and-spec.md`, `new-analysis/PRIORITY-AB_sets-and-bodies_rick-vs-bf.md` and `PRIORITY-AB_verification.md`. Guide sections cited are in the v1.1 addendum of rick-master-guide.md (sections l to q). BF file measured: `experiments/2026-11-18_rick-99-test/final/round3/BlackFriday_Philadelphia_round3_small.mp4` (58.4 s, 16 shots, true shot ranges from the build).
+
+## Ledger summary (one row per video scored in this ledger)
+
+| date | video | scored against | result | biggest gaps | entry |
+|---|---|---|---|---|---|
+| 2026-11-17 | Dresden (giant stollen) | guide v1.0 rubric | 31 % | script, camera, character look, ending | top of this file |
+| 2026-11-17 | Salzburg (silent night) | guide v1.0 rubric | 28 % | same, plus grade | top of this file |
+| 2026-11-19 | Black Friday round 3 | Rick's 5 newest, measured ranges (guide v1.1 l to n) | 15 of 41 measures inside Rick's range (table B below); five-verifier rubric score from the BF thread: 90/100, closeness about 70 % | shot-length shape, payoff speed, events inside shots, flat distant major-key music, flat set surfaces, long-coat bodies with rigid limbs | this entry |
+
+## A. The two owner hunches
+
+1. "Our scenes stay on screen too long versus Rick's." CONFIRMED in shape, not in average. BF's average shot (3.65 s) is inside Rick's range (2.65 to 4.54). The median is too long (3.64 s against 1.95 to 3.33), only 6 % of shots are under 2 s (Rick 20 to 53 %), 50 % are over 4 s (Rick 20 to 26 %), the first join comes at 5.55 s (3 of 5 Rick videos cut inside 3 s), and the payoff shot runs 6.37 s (Rick shows a payoff shot for 0.93 to 2.98 s on average).
+2. "Our music lacks Rick's engaging quality." CONFIRMED. BF's bed is flat (5.65 dB range against 7.8 to 15.0), far from the voice (19.1 dB mean gap against 14.4 to 18.5; never closer than 14.2 dB where Rick reaches 5.4 to 9.8 in 4 of 5), in a major key (all 7 Rick beds are minor), at 120 BPM on a rigid grid (Rick 92 to 100 in 5 of 7), mid-register (42 % of energy under 250 Hz against 56 to 69 %), with 11 sound events (Rick: 29 word-pops in #21 and #23 plus action clusters).
+
+## B. BF round 3 against Rick's newest five, measure by measure
+
+"In" = inside the min-to-max range of #21 to #25.
+
+| # | measure | Rick newest 5 | #10, #14 | BF round 3 | in? |
+|---|---|---|---|---|---|
+| 1 | average shot length s | 2.65 to 4.54 | 3.13, 3.09 | 3.65 | in |
+| 2 | median shot length s | 1.95 to 3.33 | 2.37, 2.80 | 3.64 | OUT |
+| 3 | shortest shot s | 0.07 to 1.20 | 0.87, 1.32 | 1.45 | OUT |
+| 4 | longest shot s | 7.50 to 15.17 | 8.15, 7.00 | 6.37 | OUT (no packed long take) |
+| 5 | P10 s | 0.87 to 1.52 | 1.09, 2.07 | 2.23 | OUT |
+| 6 | shots per minute | 13.2 to 22.6 | 19.2, 19.4 | 16.4 | in |
+| 7 | share under 2 s | 0.20 to 0.53 | 0.42, 0.10 | 0.06 | OUT |
+| 8 | share over 4 s | 0.20 to 0.26 | 0.21, 0.19 | 0.50 | OUT |
+| 9 | joins per 10 s | 2.03 to 3.60 | 3.03, 3.08 | 2.57 | in |
+| 10 | first join inside 3 s | 3 of 5 | 0 of 2 | no | in (allowed), but see 11 |
+| 11 | payoff: mean visible shot time s | 0.93 to 2.98 | 5.49, 2.28 | 3.00 | OUT |
+| 12 | payoff: cuts per min | 9.9 to 39.6 | 0, 12.7 | 10.0 | in (lowest edge) |
+| 13 | hard or fast joins | 0 to 19 | 1, 2 | 1 | in |
+| 14 | dissolve median f | 6 to 8 | 11, 6 | 8 | in |
+| 15 | character / prop / FX events per s | 1.49 to 1.78 | 1.13, 1.20 | 1.25 | OUT |
+| 16 | camera events per min | 64 to 87 | 63, 79 | 68 | in |
+| 17 | visual changes per min, no captions | 169 to 213 | 148, 169 | 158 | OUT |
+| 18 | camera moving share | 0.43 to 0.85 | 0.76, 0.74 | 0.75 | in |
+| 19 | caption cards per word | 0.77 to 0.85 | 0.77, 0.74 | 0.68 | OUT |
+| 20 | caption dwell mean s | 0.32 to 0.35 | 0.35, 0.37 | 0.43 | OUT |
+| 21 | caption dwell P90 s | 0.53 to 0.57 | 0.58, 0.53 | 0.70 | OUT |
+| 22 | words per s | 3.59 to 3.83 | 3.71, 3.65 | 3.42 | OUT (locked take; inside guide a2's 3.4 to 4.1) |
+| 23 | cuts per sentence | 0.75 to 1.36 | 1.12, 0.95 | 1.00 | in |
+| 24 | joins within 3 f of a phrase start | 0.22 to 0.47 | 0.22, 0.30 | 0.93 | OUT (mechanical) |
+| 25 | end after last word starts s | 0.37 to 0.87 | 0.58, 0.27 | 0.92 | OUT (by 0.05 s) |
+| 26 | mix LUFS | -14.1 to -14.0 | -14.0, -14.1 | -14.3 | OUT (by 0.2) |
+| 27 | LRA LU | 2.2 to 2.9 | 2.3, 2.1 | 2.3 | in |
+| 28 | true peak dBTP | -2.1 to -1.7 | -1.9, -2.2 | -3.4 | OUT |
+| 29 | VO stem LUFS | -14.4 to -14.2 | -14.3, -14.3 | -14.4 | in |
+| 30 | VO minus music, mean dB | 14.4 to 18.5 | 15.9, 16.3 | 19.1 | OUT |
+| 31 | closest approach dB | 5.4 to 14.3 | 5.7, 6.1 | 14.2 | in (edge; 4 of 5 are under 10) |
+| 32 | bed level range dB | 7.8 to 15.0 | 16.7, 15.5 | 5.65 | OUT |
+| 33 | ducking depth dB | -0.3 to 0.9 | 0.7, 1.1 | 1.4 | OUT (slightly) |
+| 34 | key mode | minor, 5 of 5 | minor, 2 of 2 | major | OUT |
+| 35 | tempo BPM | 92 to 100 (3 of 5); 2 uncertain | 99.4, 97.3 | 120.0 | OUT |
+| 36 | energy under 250 Hz | 56 to 69 % | 28 %, 67 % | 42 % | OUT |
+| 37 | percussive : harmonic | 0.51 to 1.42 | 0.18, 0.76 | 0.32 | OUT |
+| 38 | caption cap height px / baseline % H | 53 to 56 / 71.67 | 53 to 54 / 71.7 | about 56 / 71.7 | in |
+| 39 | fine surface detail on sets (Laplacian variance) | 75 to 142 | | 11 | OUT |
+| 40 | set-edge line width px | median 2 (1 to 9) | 2 to 6 | 4 to 8 | in range, but on every edge and near black |
+| 41 | torso height in head widths / visible legs | 0.72 to 1.05 / 0.93 to 1.31 | | 1.19 to 1.69 / 0.11 to 0.17 | OUT |
+
+Count: 15 of 41 measures inside Rick's range (rows 1, 6, 9, 10, 12, 13, 14, 16, 18, 23, 27, 29, 31, 38, 40), 26 outside. Rows 31 and 40 are inside only at the edge. Four of the "outside" rows miss by a hair (25, 26, 33) or are fixed by the locked voice take (22). The clusters that matter: shot-length shape (2, 3, 5, 7, 8, 11), events inside shots (15, 17), captions (19 to 21, 24), music (30, 32, 34 to 37), sets (39) and bodies (41).
+
+## C. What the originals (#10, #14) tell us about how Rick has changed
+
+The v1.0 guide was built on #10 and #14. Re-measured with the same tools as the newest five:
+- Hard cuts: 1 and 2 then; 0 to 19 now (4 of 5 use 8 or more).
+- Payoff: slow then (0 to 1 join in the last sentence, 5.5 and 2.3 s per shot); fast now (1 to 3 joins, 0.9 to 3.0 s).
+- Events inside shots: 1.13 and 1.20 per s then; 1.49 to 1.78 now. Camera activity did not rise.
+- Captions: slightly slower then (dwell 0.35 to 0.37 s; now 0.32 to 0.35).
+- Music: the same kind of mix then and now (mean gap 15.9 and 16.3 dB; rides of 15.5 and 16.7 dB; minor keys; no ducking). The v1.0 statement "constant bed, about 20 dB under" was a measuring error of ours, not a change by Rick.
+- Sets: more edge ink then (5 of 8 crops) than now.
+So BF round 3, which was built to v1.0, is closest to the OLD Rick on cutting (few hard cuts, calm payoff) and matches neither old nor new Rick on music.
+
+## D. Lessons recorded (what would have prevented each gap)
+
+| gap in BF round 3 | cause | guide v1.1 section / proposed rule |
+|---|---|---|
+| no short shots, half the shots over 4 s | storyboard gave one shot per sentence; v1.0 only said "1.5 to 8.5 s" | l.1; rule 230 |
+| slow hook and slow payoff | no rule on section pacing | l.2; rules 232, 233 |
+| calm long shots | no events-per-second target | l.3; rules 231, 237 |
+| joins locked to commas | v1.0 said "on phrase onsets" | l.5; rule 236 |
+| captions hold 2 to 3 words | v1.0 allowed 1 to 3 words with no dwell limit | l.4; rule 241 |
+| flat, distant, cheerful bed | built to v1.0 a17/a18, which were wrong | n; rules 243 to 248 |
+| sets read as clean CG | effort went into edge ink; surfaces left flat | m.1; rules 249, 250 |
+| stiff long-coat bodies | proportions copied from costume silhouettes, limbs as single cards | m.2, m.3; rules 252 to 255 |
+| two verification rounds lost | loose measuring definitions | p; rules 257 to 259 |
+
+Next ledger entry: BF round 5 (first round built from these files), measured with the same tools, same table.
+
+
+---
+# LEDGER ENTRY 2026-11-19 (second entry of the day) — 99 % verification run: what stands, what was corrected, what is still open
+
+Appended entry; nothing between the top block and this line was changed. No new video was scored. This entry re-tests the 2026-11-19 entry above against the owner's stricter standard (two blind measurements at 99 % or more, known-answer test for every tool, definitions written first). Full record: `new-analysis/VERIFICATION_v2_2026-11-19.md`. Guide: v1.2 addendum, sections r to v.
+
+## Ledger summary row
+
+| date | video | scored against | result | biggest gaps | entry |
+|---|---|---|---|---|---|
+| 2026-11-19 | Black Friday round 3 (re-check, no new score) | same table B, with rows 34 and 35 re-classed | 15 of 41 inside, 26 outside; rows 34 (key) and 35 (tempo) now compare against [uncertain] Rick ranges | unchanged: shot-length shape, payoff, flat distant bed, flat set surfaces, long-coat bodies | this entry |
+
+## E. Corrections to the entry above (old value, new value, date 2026-11-19)
+
+| where | old | new | why |
+|---|---|---|---|
+| A.1 "the payoff shot runs 6.37 s (Rick shows a payoff shot for 0.93 to 2.98 s on average)" | one mixed pair | two pairs: mean visible shot time in the last sentence 3.00 s against 0.93 to 2.98 s; average length of shots that start in the payoff 6.37 s against 1.57 to 5.37 s (4 of 5 at 1.57 to 2.40 s) | the sentence paired two rows of the comparison table. Table B row 11 was right |
+| A.2 "all 7 Rick beds are minor"; B row 34 "minor, 5 of 5 / 2 of 2" | minor in all | minor confirmed by two validated tools for 4 of 7 (#21 E minor, #22 D minor, #23 D minor, #10 D minor); #24, #25, #14 unconfirmed; none confirmed major; ours F major (confirmed) | the first key tool confuses a minor key with its related major |
+| A.2 "Rick 92 to 100 in 5 of 7"; B row 35 | a finding | [uncertain]: method 1 (7 of 8 agreement) gives 92 to 100 BPM for 5 of 7; two-tool values only for #23 (100.0), #14 (96.8), #10 (66.7), ours (120.0) | three methods, none at 99 % |
+| B row 39 | 75 to 142 | unchanged; ours (11) exact in both measurements, Rick's value depends on the measurer (75 and 142); the lower value is the floor | source re-check |
+
+## F. Fields under 99 % after three methods (owner decision, Nov 19: mark uncertain, no rule; include method 1 values)
+
+Method 1 values, kept at the owner's request (highest agreement of the three methods, still under 99 %, so [uncertain] and not rules):
+- Head outline width (ring scans, 17 of 18 heads = 94.4 %): medium shots 7 to 12 px, wide shots 4 to 5 px, close-ups 12 to 18 px (n = 2) at 1080 px frame width; 2 to 3.5 % of head width. Later methods (two tools, 48 heads): about 2.5 % of the head's skin-fill width (3 px small, 6 to 7 px medium, 10 to 11 px close). Working guidance: 2.5 to 3.5 % of head width, never under 2 %.
+- Tempo (beat tracking on the music stem, 7 of 8 videos = 87.5 %): #21 98.0 BPM, #22 75.6 (or about 113), #23 99.9, #24 86.1 (not corroborated), #25 92.0, #10 99.4, #14 97.3; ours 120.1. Later two-tool values: #23 100.0, #14 96.8, #10 66.7 (the same 7.2 s loop counted as 8 beats instead of 12), ours 120.0. Working guidance: 92 to 100 BPM, not 120.
+
+Status of every field after this run:
+- Verified: pacing statistics 141 of 141; loudness, voice-to-music gap, level range, duck depth, mix LUFS, true peak 66 of 66; shot boundaries 99.1 % raw with the dissolve tool at 17 of 17; caption cap height, baseline, text, head fill width, luma, camera counts 100 % (round 2); sets and bodies re-measured by a second agent with corrections applied.
+- [uncertain], not rules: bed loop length as a field (6 of 8; two-tool values #21 9.82 s, #22 6.35 s, #23 9.60 s, #10 7.20 s, #14 4.96 s, ours 8.00 s); tempo (three methods: 7 of 8, 5 of 8, 4 of 8); key beyond the four confirmed minor beds (signature 6 of 8, tonic 5 of 8); head outline width (three methods: 94.4 %, void, 77.5 %); instruments, genre, mood, SFX types (no listening tool passes its known answers).
+
+Listening: the owner proposed github.com/Leonxlnx/earshot. It was reviewed before install (safe: local, pinned weights, nothing uploaded) and tested on known answers. Route 1 (earshot): 0 of 8 instrument questions pass in a full mix; SFX type 58.7 % clean, 23.8 % under music; its tempo and key also fail. Route 2 (Demucs 6 stems plus measurements plus earshot on stems): 1 of 14 questions passes (choir, weak); SFX 60.5 % clean, 14.1 % under music. Route 3 (music taggers on real labelled music under a narrator): still running when this text was written; its result is in `research/rick-style-spec/new-analysis/VERIFICATION_v2_2026-11-19.md`, Addendum B. Nothing from it is used unless it passes its known answers.
+
+## G. What round 5 still has to close
+
+BF measures still outside Rick's range. Last version measured with these tools: round 3 (rounds 4 and 5 are not yet measured with them; this is the list round 5 must close). 26 of 41 outside:
+- Shot-length shape: median 3.64 s (Rick 1.95 to 3.33), shortest 1.45 s (0.07 to 1.20), longest 6.37 s with no packed long take (7.50 to 15.17), P10 2.23 s (0.87 to 1.52), share under 2 s 6 % (20 to 53 %), share over 4 s 50 % (20 to 26 %), payoff mean visible shot time 3.00 s (0.93 to 2.98), payoff shots 6.37 s (1.57 to 5.37).
+- Events and captions: character/prop/FX events 1.25 per s (1.49 to 1.78), visual changes 158 per min (169 to 213), caption cards per word 0.68 (0.77 to 0.85), caption dwell mean 0.43 s (0.32 to 0.35) and P90 0.70 s (0.53 to 0.57), joins within 3 f of a phrase start 93 % (22 to 47 %).
+- Narration and tail: 3.42 words per s (3.59 to 3.83; locked take), end 0.92 s after the last word starts (0.37 to 0.87).
+- Mix and music: mix -14.3 LUFS (-14.1 to -14.0), true peak -3.4 dBTP (-2.1 to -1.7), voice minus music 19.1 dB (14.4 to 18.5), bed level range 5.65 dB (7.8 to 15.0), ducking 1.4 dB (-0.3 to 0.9), energy under 250 Hz 42 % (56 to 69 %), percussive to harmonic 0.32 (0.51 to 1.42). Key (F major against 4 confirmed minor beds) and tempo (120 against method-1 92 to 100) stay listed as outside, but both Rick ranges are [uncertain].
+- Look: set surface detail 11 (75 to 142), torso 1.19 to 1.69 head widths (0.72 to 1.05), visible legs 0.11 to 0.17 (0.93 to 1.31).
+The Black Friday thread reports its round-5 plan already targets these (21 shots, a D minor bed about 16 dB under with a 13 dB swing); that is its plan, not a measurement.
+
+## H. Lessons recorded
+
+| what went wrong | what would have prevented it | proposed rule |
+|---|---|---|
+| "minor key in all" and "92 to 100 BPM" stated from one tool | known-answer test with a narrator on top before the first measurement | 261, 262 |
+| outline width read as 2 px by two tools | known answers with the videos' sharpening halo | 261, 262 |
+| payoff sentence mixed two rows | check each summary sentence against its row | 265 |
+| genre and instruments could not be heard | specify beds by measured quantities | 266 |
+
+Next ledger entry: BF round 5, same table B, measured with the same tools.
+
+
+---
+# LEDGER ENTRY 2026-11-19 (third entry of the day) — Black Friday round 5 against Rick's 5 newest videos
+
+Appended entry; nothing above this line was changed. File measured: `experiments/2026-11-18_rick-99-test/final/round5/BlackFriday_Philadelphia_round5_small.mp4` (pacing, audio) and `..._round5_2k.mp4` (look), 58.4 s, 1752 frames. Same tools and same table as entry B above (`pacing.py`, `audio.py`, rea-video stems). Evidence: `new-analysis/black-friday-round5/` (pacing.json, audio.json, joins, verification.md, DEFS.md, look/). This is the first round built from guide v1.1/v1.2 and rules 230+.
+
+How it was measured and checked: joins = the 14 dissolve ranges of the build (unchanged since round 3) plus 6 new in-shot hard cuts at frames 88, 1282, 1319, 1404, 1646, 1688, each confirmed by frame difference, by eye, and by a second measurer (7 of 7 hard cuts confirmed; 10 of 14 dissolve ranges confirmed within 2 frames, the other 4 differ in length by 3 to 5 frames under camera motion, which moves a shot boundary by at most 2.5 frames). A second measurer with its own code and no sight of the first results reproduced every pacing value (22 of 22 within 0.02) and the audio levels (mix, LRA, peak, voice stem, gap mean and minimum, level range, energy under 250 Hz, tempo: 10 of 10 within tolerance). Not reproduced: percussive-to-harmonic ratio (0.19 against 0.09) and ducking depth (the second measurer found no voice gaps to measure it in). Look fields were measured by two blind measurers on different frames under definitions written first (`DEFS.md`).
+
+## Ledger summary row
+
+| date | video | scored against | result | biggest gaps | entry |
+|---|---|---|---|---|---|
+| 2026-11-19 | Black Friday round 5 | Rick's 5 newest, same 41 measures | 22 inside, 15 outside, 4 not scored (round 3: 15 inside, 26 outside). Rubric score from the BF thread's verifiers: pending | flat set surfaces, straight arms and upright torsos, legs still short, events inside shots, caption dwell, joins on phrase starts | this entry |
+
+## I. Round 5 measure by measure
+
+| # | measure | Rick newest 5 | BF round 3 | BF round 5 | in? |
+|---|---|---|---|---|---|
+| 1 | average shot length s | 2.65 to 4.54 | 3.65 | 2.65 | in (low edge) |
+| 2 | median shot length s | 1.95 to 3.33 | 3.64 | 2.59 | in |
+| 3 | shortest shot s | 0.07 to 1.20 | 1.45 | 1.23 | OUT (by 0.03) |
+| 4 | longest shot s | 7.50 to 15.17 | 6.37 | 4.48 | OUT (no packed long take) |
+| 5 | P10 s | 0.87 to 1.52 | 2.23 | 1.41 | in |
+| 6 | shots per minute | 13.2 to 22.6 | 16.4 | 22.6 | in (top edge) |
+| 7 | share under 2 s | 0.20 to 0.53 | 0.06 | 0.23 | in |
+| 8 | share over 4 s | 0.20 to 0.26 | 0.50 | 0.18 | OUT (now slightly too few) |
+| 9 | joins per 10 s | 2.03 to 3.60 | 2.57 | 3.60 | in (top edge) |
+| 10 | first join inside 3 s | 3 of 5 | no | yes (2.93 s) | in |
+| 11 | payoff: mean visible shot time s; shots starting in the payoff s | 0.93 to 2.98; 1.57 to 5.37 | 3.00; 6.37 | 1.50; 2.12 | in |
+| 12 | payoff: cuts per min | 9.9 to 39.6 | 10.0 | 30.0 | in |
+| 13 | hard or fast joins | 0 to 19 | 1 | 7 | in |
+| 14 | dissolve median f | 6 to 8 | 8 | 8 | in |
+| 15 | character / prop / FX events per s | 1.49 to 1.78 | 1.25 | 1.27 | OUT |
+| 16 | camera events per min | 64 to 87 | 68 | 70 | in |
+| 17 | visual changes per min, no captions | 169 to 213 | 158 | 167.5 | OUT (by 1.5) |
+| 18 | camera moving share | 0.43 to 0.85 | 0.75 | 0.74 | in |
+| 19 | caption cards per word | 0.77 to 0.85 | 0.68 | 0.79 | in |
+| 20 | caption dwell mean s | 0.32 to 0.35 | 0.43 | 0.37 | OUT |
+| 21 | caption dwell P90 s | 0.53 to 0.57 | 0.70 | 0.60 | OUT |
+| 22 | words per s | 3.59 to 3.83 | 3.42 | 3.42 | OUT (locked take) |
+| 23 | cuts per sentence | 0.75 to 1.36 | 1.00 | 1.40 | OUT (by 0.04) |
+| 24 | joins within 3 f of a phrase start | 0.22 to 0.47 | 0.93 | 0.71 | OUT |
+| 25 | end after last word starts s | 0.37 to 0.87 | 0.92 | 0.92 | OUT (by 0.05) |
+| 26 | mix LUFS | -14.1 to -14.0 | -14.3 | -14.1 | in |
+| 27 | LRA LU | 2.2 to 2.9 | 2.3 | 2.6 | in |
+| 28 | true peak dBTP | -2.1 to -1.7 | -3.4 | -1.8 | in |
+| 29 | VO stem LUFS | -14.4 to -14.2 | -14.4 | -14.25 | in |
+| 30 | VO minus music, mean dB | 14.4 to 18.5 | 19.1 | 18.3 | in (far edge) |
+| 31 | closest approach dB | 5.4 to 14.3 | 14.2 | 11.5 | in |
+| 32 | bed level range dB | 7.8 to 15.0 | 5.65 | 13.8 | in |
+| 33 | ducking depth dB | -0.3 to 0.9 | 1.4 | 0.1 [second measurer: not measurable] | in |
+| 34 | key mode | [uncertain]: minor confirmed for 4 of 7 | major | both measurers' key tool reads F major (D minor second on one). That tool family confuses a minor key with its related major, and the build is written in D minor [uncertain] | not scored |
+| 35 | tempo BPM | [uncertain]: method 1 gives 92 to 100 | 120.0 | 95.7 (two tools) | not scored (inside the guidance band) |
+| 36 | energy under 250 Hz | 56 to 69 % | 42 % | 55.9 % (second measurer 55.7 %) | OUT (by 0.1 to 0.3 points) |
+| 37 | percussive : harmonic | 0.51 to 1.42 | 0.32 | 0.19 (second measurer 0.09) | OUT |
+| 38 | caption cap height / baseline | 53 to 56 px / 71.67 % | about 56 / 71.7 | not re-measured this round | not scored |
+| 39 | fine surface detail on sets (Laplacian variance, verifier method: Rick 74.6, round 3 11.05) | 75 to 142 | 11 | 17.9 and 17.85 (two measurers, 19 and 20 patches) | OUT |
+| 40 | set-edge line | median 2 px, on some edges in 8 of 20 frames | 7 px | a line in 6 of 10 and 4 of 10 frames; width 7.9 px and 3.6 px: the two measurers disagree on width [uncertain] | not scored |
+| 41 | torso height / visible legs, in head widths | 0.72 to 1.05 / 0.93 to 1.31 | 1.19 to 1.69 / 0.11 to 0.17 | torso 0.82 and 0.78 (ranges 0.63 to 0.89, 0.73 to 0.87): in. Legs 0.74 and 0.74 (ranges 0.54 to 1.01, 0.59 to 0.94): OUT | OUT (legs) |
+
+Count: 22 inside (rows 1, 2, 5, 6, 7, 9 to 14, 16, 18, 19, 26 to 33), 15 outside (3, 4, 8, 15, 17, 20 to 25, 36, 37, 39, 41), 4 not scored (34, 35, 38, 40). Six of the 15 miss by a hair (3, 8, 17, 23, 25, 36) and one is fixed by the locked voice take (22).
+
+## J. The three core findings on round 5
+
+1. SCENE TIME: closed. 23 % of shots under 2 s (Rick 20 to 53 %), 18 % over 4 s (Rick 20 to 26 %), payoff 1.50 s mean visible and 2.12 s per payoff shot. Remaining: the cut rate now sits at the very top of Rick's range (22.6 shots per minute, 3.6 joins per 10 s) and there is no long packed take; events inside shots did not rise (1.27 per s against 1.49 to 1.78).
+2. MUSIC: level findings closed. Bed 18.3 dB under the voice (edge of 14.4 to 18.5), swing 13.8 dB (7.8 to 15.0), no ducking, mix -14.1 LUFS, peak -1.8 dBTP. Remaining: the bed could sit 1 to 3 dB closer (rule 243 asks for 14.5 to 17), bass weight is at the threshold, and the low pulse is weak (percussive to harmonic 0.09 to 0.19 against 0.51 to 1.42).
+3. SETS AND BODIES: half closed. Torsos are now inside Rick's range and legs grew from 0.11 to 0.17 to about 0.74 head widths (Rick 0.93 to 1.31). Still open: set surface detail 17.9 against 75 or more (it was 11); every arm is one straight segment (minimum elbow 180 degrees in all 18 characters read by the two measurers; Rick 50 to 95) and torsos stay upright (lean 0 to 1 degree); the torso is widest at the hem in 15 of 18 (Rick: widest at the middle).
+
+## K. Lessons recorded
+
+| gap in round 5 | cause | rule |
+|---|---|---|
+| surfaces still flat (17.9) | texture detail added in round 5 is too faint after denoise and depth of field to register | 249, 250: target 100 or more on the patch measure; check with the patch tool before the full render |
+| straight arms, upright torsos | limbs are still single cards | 253 to 255 |
+| events inside shots unchanged | new cuts were added, but not new actions inside shots | 231, 237 |
+| captions still dwell a little long | cards per word fixed, dwell tail not | 241 |
+
+Next ledger entry: the next BF round, same table.
+
+
+---
+
+# LEDGER ENTRY 2026-11-20 — 7-video clone run (guide v1.3) and Black Friday round 6 against it
+
+> **THE THREE CORE FINDINGS, as of guide v1.3.** 1. SCENE TIME: Rick has 10 to 53 % of shots under 2 s, 20 to 47 % over 4 s, median 1.93 to 3.97 s; long shots are packed one-takes; camera moving on 84 to 96 % of frames. 2. MUSIC: bed mean 14.4 to 18.6 dB under the voice, -14 LUFS, no ducking, bed level std 2.3 to 4.0 dB. 3. SETS AND BODIES: torso 1.00 head widths, legs 1.25 to 1.28, total 3.2 to 3.35, noodle arms, mitten hands, no fingers; outline thin toward the light, about twice as thick away from it; hero props heavily outlined [single].
+
+Owner direction since Nov 20: clone Rick's style, characters included. Evidence: `new-analysis-2/` (VERIFICATION_v3_2026-11-20.md, BF_CHANGE_REPORT_2026-11-20.md, black-friday-round6/).
+
+## L. Round 6 against the v1.3 ranges (same trackers and cut scan as on Rick's videos)
+| # | measure | Rick, 7 videos | round 6 | in or out |
+|---|---|---|---|---|
+| 1 | median shot length | 1.93 to 3.97 s | 2.53 s | in |
+| 2 | shots under 2 s | 10 to 53 % | 26 % (6 of 23) | in |
+| 3 | shots over 4 s | 20 to 47 % | 13 % (3 of 23) | OUT (too few long takes) |
+| 4 | longest shot | one-takes 9.5 to 14.7 s | 4.55 s | OUT |
+| 5 | first join | none in the first 3 s (6 of 7) | hard cut at 2.97 s | OUT (by a frame) |
+| 6 | camera moving share | 84 to 96 % | 86 and 84 % | in (bottom edge) |
+| 7 | camera moves per minute | 21 to 34 | 25.7 and 26.7 | in |
+| 8 | fast zooms per minute | 10 to 24 | 8.2 | OUT |
+| 9 | fully still camera run | 0 to 8 f (pacing tool) | whole shot f1057-1123 still (57 f) | OUT |
+| 10 | mix loudness | -14.0 to -14.1 LUFS | -14.1 | in |
+| 11 | true peak | -1.9 to -2.2 dBTP | -1.8 | OUT (0.1 dB) |
+| 12 | torso / legs, head widths | 1.00 / 1.25 to 1.28 | 0.63 to 1.07 / 0.73 to 1.23 (round 6 visual report, ±10 %) | OUT (legs and most torsos short) |
+| 13 | arms | curved noodle, no fixed elbow | straight card | OUT |
+| 14 | head outline | 3.1 to 3.7 % lit side, about 6 % shaded side | even 2.3 % | OUT |
+Count: 6 in, 8 out. Motion timing was not measured on round 6.
+
+## M. Earlier ledger statements this run corrects
+| earlier statement | correction | why |
+|---|---|---|
+| "at most 26 % of shots over 4 s" (rule 230, entry J.1) | Rick's range is 20 to 47 %; round 5's cut to 18 % went past the low end | 7 videos instead of 5 |
+| "every arm is one straight segment; Rick 50 to 95 degree elbows" (entry J.3, rule 253) | Rick's arms are curved noodles with no fixed elbow (85 of 113); straight cards are still wrong, jointed elbows are not the fix | two measurers, 149 character sheets |
+| torso range 0.72 to 1.05, legs 0.93 to 1.31 | medians 1.00 and 1.25 to 1.28; total height 3.2 to 3.35 | larger sample (78 and 76 torsos) |
+
+## N. Lessons recorded
+| gap | cause | rule |
+|---|---|---|
+| characters built to a band that was too short | band came from 2 videos and one measurer | 252 revised, 280 new |
+| elbows added where Rick has none | "bent arm" was read as a joint | 253 reversed |
+| long takes cut away in round 5 | over-4-s band was too narrow | 230, 233 revised |
+| few big camera beats | no rate was written down | guidance G2 |
+
+Next ledger entry: Black Friday round 8 (clone cast), same table.
+
+---
+## O. Ledger entry 2026-11-20 (next loop): the uncertain fields measured again (guide v1.4)
+THE THREE CORE FINDINGS (see guide v1.4 top block): (1) scene time: 10 to 53 % shots under 2 s, 20 to 47 % over 4 s, median 2.83 s, camera moving 80 to 98 % of frames, dissolves median 8 f smoothstep; (2) music: bed 14.4 to 18.6 dB under voice, -14.0 to -14.1 LUFS, no ducking, bed std 2.3 to 4.0 dB, full swing 7 to 12 dB +-4 [uncertain]; (3) sets and bodies: torso about 1.0 H, legs 1.1 to 1.3, total 2.9 to 3.35, noodle arms, mitten hands, no fingers.
+Owner rule added Nov 20: 99 % stays the rule bar; 75 % or more becomes guidance with the rate printed; under 75 % after three methods stays uncertain.
+### O.1 Gaps closed or narrowed by this loop
+| gap | state before | state after |
+|---|---|---|
+| camera pan and tilt sizes | 41.7 and 35.4 % tracker agreement | 77.6 and 75.5 % (guidance) |
+| dissolve length | two fits 88.6 % within 2 f | three fits: all agree 76.5 %, at least two 98.0 % (guidance) |
+| head fill width | 62.7 % | 77.8 % (A vs A2), 78.9 % (A vs B) (guidance) |
+| human motion timing | 54 to 62 % within 2 f | 75 % reached at +-3 f start and +-4 f end (guidance, post-hoc window) |
+| bed swing tool disagreement | 4 of 7 videos disagreed | cause found (gating inside the 3 s window), tools agree within 0.32 dB; true swing still +-4 dB |
+### O.2 Gaps that stay open (uncertain after three methods; results in new-analysis-3/*/REPORT.md)
+Camera scale 70.3 % and roll 62.0 %, foreground layer and parallax; per-item character build fields; motion point-tracking tools (18 to 48 %); asset easing and tool timing; key, tempo, loop, SFX onsets. Camera total 74.1 %, just under 75.
+### O.3 Corrections to earlier ledger statements
+Legs 1.28 and total 3.35 become legs 1.1 to 1.3 and total 2.9 to 3.35; "longest still run 0 to 8 f" becomes tracker-dependent, use "under 1 s"; "key D minor 5 of 7" becomes uncertain; tempo range 75.6 to 104 BPM; camera moving share 80 to 98 %.
+### O.4 Black Friday
+Paused by the owner; nothing rebuilt. The round 8 change list is in the final reply of this loop and in RULES_CLONE_v2.md.
+Next ledger entry: blind-check score and Black Friday round 8 against v1.4.
+
+---
+## P. Ledger entry 2026-11-21 (loop 3): 3D camera solve and two-person hand-labelled actions (guide v1.5)
+THE THREE CORE FINDINGS (guide v1.5 top block): scene time (shots, one-takes, camera moving 80 to 98 %, dissolves median 8 f), music (bed 14.4 to 18.6 dB under voice, -14 LUFS, std 2.3 to 4.0 dB, swing uncertain), sets and bodies (torso 1.0 H, legs 1.1 to 1.3, total 2.9 to 3.35, noodle arms, mitten hands, no fingers).
+| item | result | status |
+|---|---|---|
+| 3D camera solve, two solvers on 192 real moves | scale 47.4, roll 46.4, pan 27.6, tilt 27.6, layer ranking 12.5, parallax 15.6 | UNCERTAIN; synthetic known answers pass for S1 on scale/roll/pan/tilt, fail on layers and parallax |
+| hand-labelled actions (3 blind labellers, 100 windows) | start within 2 f 80.3 to 81.7 %, end 75.5 to 78.6 % (items both found); type 68 to 71 %; same set found 68.8 % | GUIDANCE (timing), UNCERTAIN (type, completeness) |
+| face change / gesture / mouth change travel (consensus) | 3 f / 4 f / 4.5 f | GUIDANCE |
+Gaps still open: true camera scale, roll and parallax for long moves; locked-camera action timing (only 5 of 20 planned still windows were truly still); a stable action vocabulary (labellers hardly used "snap").
+Corrections: motion window ±3/±4 f of v1.4 becomes ±2 f for items both people found; push-in scale median 1.38 becomes about 1.28.
+Black Friday: paused; nothing rebuilt.
+Next ledger entry: Black Friday round 8 against v1.5.
+
+---
+## Q. Ledger entry 2026-11-21 (loop 4): named actions, body mechanics, asset physics, camera layers retry, music (guide v1.6)
+THE THREE CORE FINDINGS (guide v1.6 top block): scene time (shots, camera moving 80 to 98 %, dissolves 8 f, quick named actions), music (bed under voice, -14 LUFS, louder at the payoff in 6 of 7; tempo/key/mood inferred), sets and bodies (torso 1.0 H, legs 1.1 to 1.3, noodle arms, mitten hands, no fingers, cutout bodies).
+| item | result | status |
+|---|---|---|
+| named actions evident in the 7 videos | sneak absent; run, stumble, carry, catch, wave thin; 16 evident | inventory, 91.7 % spot check |
+| action timing, two blind labellers (176 items) | start within 2 f 94.3 %, end 84.7 %, both 80.7 % | GUIDANCE |
+| action word / easing | 58.0 / 68.2 % | UNCERTAIN |
+| body mechanics yes/no fields (squash, anticipation, overshoot, feet) | 92.6 to 97.2 % | GUIDANCE |
+| joint angles, stride, cadence, loop length | too few readable pairs | UNCERTAIN |
+| assets: start and end within 2 f (124 items) | 65.3 % (77.4 % at +-4 f) | UNCERTAIN / GUIDANCE (post-hoc) |
+| inference test (10 hidden actions) | duration 7/10, limbs 7/10, easing 3/10 | [INFERRED] |
+| camera two solvers, 192 real moves (second attempt) | scale 53.1, roll 43.2, pan 27.1, tilt 27.6, layer ranking 12.0 | UNCERTAIN |
+| music tempo / loop / beat-energy two tools | 4/7, 5/7, 5/7; key, mood, genre fail known answers | UNCERTAIN, [INFERRED] build values |
+Gaps still open: camera scale, roll, layers and parallax; joint angles and strides; asset gravity/rotation numbers; mood, genre and key by ear.
+Corrections: none to earlier ledger rows beyond the v1.6 addendum table ba.
+Black Friday: paused; nothing rebuilt. Next ledger entry: Black Friday round 8 against v1.6.
+
+---
+## R. Ledger entry 2026-11-21: Black Friday round 9 (bf13, first Rick-clone build) against guide v1.6
+THE THREE CORE FINDINGS (guide v1.6 top block): scene time (shots, camera moving 80 to 98 %, dissolves 8 f, quick named actions), music (bed 14.4 to 18.6 dB under voice, -14 LUFS, std 2.3 to 4.0 dB, louder at the payoff), sets and bodies (torso 1.0 H, legs 1.1 to 1.3, noodle arms, mitten hands, no fingers, cutout bodies).
+Video: final/round9/bf_r9_2k.mp4 (sha256 ebb5d072d345ce44eb67731233c513da0583d28ac3e763956671bcf1bb096ddb), render package mvp-media 18bece2 (bf.blend sha256 4512abde...), clips a62d910. Measured by an independent measurer with the round-5 tools (pacing.py, audio.py) plus cam4_track, camstats, transitions.py, dissolve_curve.py, captions.py, au_bed.py, au_keytempo.py and camstill.py. Full method notes: final/round9/verify/ledger_report.md. Narration timed on word times +0.1 s (the mix delays the VO 100 ms); rows 11, 12, 24, 25 also give the unshifted values there.
+| ledger entry | build | Rick range | result | still open | evidence |
+|---|---|---|---|---|---|
+| 2026-11-21 | Black Friday round 9 | 7 videos, latest guide ranges (v1.3-v1.6) where one exists, else section I | 24 inside, 12 outside, 5 not scored (round 5: 22 / 15 / 4). Five-verifier rubric: 105 PASS, 11 FAIL, 1 not scored of 117 rows; visual closeness about 72 % | long packed take, events inside shots, flat plain set surfaces, caption dwell, weak low pulse | this entry |
+
+| # | measure | Rick range [source] | R5 | R9 | in? |
+|---|---|---|---|---|---|
+| 1 | average shot s | 2.65-4.54 [I] | 2.65 | 2.92 | in |
+| 2 | median shot s | 1.93-3.97 [v1.3] | 2.59 | 2.62 | in |
+| 3 | shortest s | 0.07-1.20 [I] | 1.23 | 1.40 | OUT |
+| 4 | longest s | one-takes 9.5-14.7 [v1.3] | 4.48 | 5.57 | OUT |
+| 5 | P10 s | 0.87-1.52 [I] | 1.41 | 1.585 | OUT (hair) |
+| 6 | shots/min | 13.2-22.6 [I] | 22.6 | 20.55 | in |
+| 7 | share <2 s | 0.10-0.53 [v1.3] | 0.23 | 0.20 | in |
+| 8 | share >4 s | 0.20-0.47 [v1.3] | 0.18 | 0.25 | in |
+| 9 | joins/10 s | 2.03-3.60 [I] | 3.60 | 3.25 | in |
+| 10 | first join in 3 s | none (6 of 7) [v1.3] | yes | no (5.57 s) | in |
+| 11 | payoff visible / starting s | 0.93-2.98 / 1.57-5.37 [I] | 1.50 / 2.12 | 2.00 / 1.77 | in |
+| 12 | payoff cuts/min | 9.9-39.6 [I] | 30.0 | 20.0 | in |
+| 13 | hard/fast joins | 0-19 [I] | 7 | 5 | in |
+| 14 | dissolve median f | 8 (5-12) [v1.4] | 8 | 8 / 8.5 visible | in |
+| 15 | events/s | 1.49-1.78 [I] | 1.27 | 1.16 | OUT |
+| 16 | camera events/min | 64-87 [I] | 70 | 58.6 (v1.4 tracker moves/min 24.7 / 26.7: inside 18.6-28.3) | OUT |
+| 17 | visual changes/min | 169-213 [I] | 167.5 | 147.9 | OUT |
+| 18 | camera moving share | 0.80-0.98 [v1.4] | 0.74 | 0.897 / 0.882 | in |
+| 19 | cards/word | 0.77-0.85 [I] | 0.79 | 0.773 (build 0.81) | in (edge) |
+| 20 | dwell mean s | 0.32-0.35 [I] | 0.37 | 0.376 | OUT |
+| 21 | dwell P90 s | 0.53-0.57 [I] | 0.60 | 0.63 | OUT |
+| 22 | words/s | 3.37-3.85 [v1.3] | 3.42 | 3.42 | in |
+| 23 | cuts/sentence | 0.78-1.36 [v1.3] | 1.40 | 1.27 | in |
+| 24 | joins within 3 f of phrase | 0.22-0.47 [I] | 0.71 | 0.42 (unshifted 0.74) | in |
+| 25 | end after last word s | 0.27-0.89 [v1.3] | 0.92 | 0.82 | in |
+| 26 | mix LUFS | -14.0 to -14.1 [v1.3] | -14.1 | -14.0 | in |
+| 27 | LRA | 2.2-2.9 [I] | 2.6 | 2.5 | in |
+| 28 | true peak | -1.9 to -2.2 [v1.3] | -1.8 | -2.0 | in |
+| 29 | VO stem LUFS | -14.2 to -14.4 [v1.3] | -14.25 | -13.99 [method differs] | OUT (hair) |
+| 30 | VO-music mean dB | 14.4-18.6 [v1.3] | 18.3 | 17.27 | in |
+| 31 | closest approach | [uncertain] | 11.5 | 9.29 / p5 11.8 | not scored |
+| 32 | bed range | [uncertain] | 13.8 | 12.31 | not scored |
+| 33 | ducking dB | -0.3 to +1.3 [v1.3] | 0.1 | -0.09 | in |
+| 34 | key | [uncertain] | F maj | F maj (tool), D minor build | not scored |
+| 35 | tempo | [uncertain] | 95.7 | 95.7 / 96 | not scored |
+| 36 | energy <250 Hz | 56-69 % [I] | 55.9 % | 61.9 % | in |
+| 37 | perc:harm | 0.51-1.42 [I] | 0.19 | 0.222 | OUT |
+| 38 | caption cap / baseline | 53-56 px / 71.67 % [I] | not measured | 56 px / 71.7 % | in |
+| 39 | surface detail | 75-142 [I] | 17.9 | 14.2 [method differs] (visual verifier, other patches: median 104 overall, plain walls/floors 31) | OUT |
+| 40 | set-edge line | [uncertain] | [uncertain] | not re-measured | not scored |
+| 41 | torso / legs H | 1.0 / 1.1-1.3 [v1.6] | 0.80 / 0.74 | 1.02 / 1.32 [one measurer] | OUT (legs, hair) |
+Count: 24 inside, 12 outside (3, 4, 5, 15, 16, 17, 20, 21, 29, 37, 39, 41), 5 not scored (31, 32, 34, 35, 40). Misses by a hair: 5, 29, 41. Rows 31-32 were "in" in round 5 and are now unscored because v1.3+ classes bed extremes and swing as [uncertain]; the rule-grade replacement (bed std 2.79 dB) is inside 2.3-4.0.
+
+Render-spec scorecard (RENDER_SPEC_v1.4 G + v1.5 G): 13 PASS, 1 FAIL, 1 [uncertain], 2 N/A. FAIL: still run over 1 s: Rick's trackers read 54 f near-still in S11 1055-1120 (drift about 0.04 % W/f vs 0.05 threshold) while the Blender probe says the camera never holds over 30 f (longest 10 f): the two methods disagree. [uncertain]: key (tools read F major, build D minor).
+
+Three core findings on round 9:
+1. SCENE TIME: mostly closed (shares, median, dissolves, moving share inside). Open: no packed long take (5.57 s vs 9.5-14.7), events inside shots 1.16/s, S11 slow drift reads as still to Rick's trackers, caption dwell long.
+2. MUSIC: closed on every rule and guidance number (17.3 dB under VO, std 2.79 dB, no ducking, +7.7 dB at payoff, 10 s loop, 96 BPM). Open: weak low pulse (perc:harm 0.22); key [uncertain].
+3. SETS AND BODIES: bodies nearly closed (torso 1.02, legs 1.32, no fingers, plum ink; on screen low cameras stretch legs to 1.35-1.70 per the visual verifier; ink drifts to magenta/crimson in S03/S05/S09-S14; most arms near-straight). Sets open: plain walls and floors flat (detail 14-31 vs 75+).
+Lessons: (a) bedcheck.py/sfxcheck.py downmix stereo stems with -ac 1 and read 3.01 dB hot; measure channel 0 or average channels (audio verifier). (b) softcuts of 7-8 f are not seen as joins by either cut scan. (c) slow drifts under 0.05 % W/f count as still on Rick's trackers; use the tracker threshold, not Blender motion, for the still-run rule.
+Corrections: none to earlier ledger rows.
+Next ledger entry: Black Friday round 10 against v1.6 (or later).
+
+## S. Ledger entry 2026-11-22: owner review of the Detroit and Cape Cod extra videos (script outline, cast heads, time-jump prop, music)
+Written by the coordinator thread "Redesign weekly video schedule". This entry records OWNER REVIEW notes and script checks, not verifier measurements; the verifier comparison for these two videos is appended as a later entry when their reports are signed off.
+Three core findings (unchanged from guide v1.7): 1. SCENE TIME. 2. MUSIC. 3. SETS AND BODIES.
+| Gap | Evidence | Rule now | Status |
+|---|---|---|---|
+| Script beats off the outline | Cape Cod doubter line at about 23 s (window 8-15 s); a group in place of one protagonist; owner: "follow the reference guide outline more strictly next time" | 323, 325 | open until the next script passes the gate |
+| VO pace | Detroit VO outside 3.4-4.1 words/s, re-recorded | 324 | closed for Detroit by re-record [builder report, not re-measured by me] |
+| Cast heads | Detroit opening: big beard (middle left), dark long-hair slab on the woman (middle right); owner rejects both for all future characters | 326 | open; owner to pick from the options sheet |
+| Time-jump prop | Detroit about 44 s: year poster shows once, then a bare wall while the years run on | 327 | open; fix in the Detroit re-edit |
+| Music taste | Owner dislikes the Detroit bed (rule numbers for level were not the complaint) | 328 | open; two or more options to be offered |
+Reading against the core findings: the script and prop gaps sit under SCENE TIME (what is on screen when a word lands); the cast gap sits under SETS AND BODIES, and it is an owner preference, not a difference measured against Rick; the music gap is taste inside the MUSIC rules, where tempo, key, mood and genre were already [INFERRED].
+Corrections: rule 173 and guide a3 give "reveal at 50-85 %"; the later five-video section of the guide gives the turn at 70-73 % and the reveal up to 90 %. The script gate (rule 325) uses turn 70-75 % and reveal 70-90 %.
+Next ledger entry: Detroit and Cape Cod verifier results against guide v1.8.
+S.1 (2026-11-22, 2:06 PM CT) Cast heads row updated: the owner approved all six looks on the options sheet (men D1 clean-shaven, D2 slim mustache, D3 light stubble; women M1 side-part bob, M2 ponytail, M3 top bun) and banned the big beard and the long-hair slab. Rule 326a. Status: rule settled; open until the Detroit re-edit shows the new heads.
+S.2 (2026-11-22, 3:56 PM CT) New gap, SETS AND BODIES: the Washington, D.C. cast sheet showed characters with NO ARMS (owner's note; I have not opened that sheet myself). Owner: Rick's cast and style are mandatory, not an attempt. Contributing cause: rule 326's "all heads side by side" allowed a heads-only reading. Rule 329: whole characters on every cast sheet beside Rick reference frames, missing-limb check blocks render, pack and owner preview, coordinator checks the sheet first. Status: open until the D.C. sheet is redone and passes.
+S.3 (2026-11-22, 4:01 PM CT) Process gap behind S.2 and the SETS AND BODIES finding: cast, props and sets were built without being compared with Rick's frames first, so differences were found only after rendering (flat walls in round 9, the armless D.C. sheet). Owner asks for mock-ups beside Rick references for cast AND assets, strict reliance on every document, and the feedback loop after every render. Rule 330. Status: open until the first build with a complete REFERENCE_SHEETS/ folder.
+S.4 (2026-11-22, 4:06 PM CT) SETS AND BODIES, limb and torso build (Detroit builder vs Rick video 10 frames 606 and 771; one measurer, two frames, H = head width): legs ours 3.8 % H single stroke vs Rick about 6.5 % H filled outlined tubes; arms ours about 1.4x too thin (Rick about 5.5-6 % H) with smaller mittens; torso ours an egg 0.90 by 1.0 H vs Rick a rounded capsule about 1.05 H tall by 0.85 H wide with clothing detail; head and totals match. Rule 331 [G, provisional]. Status: open; needs a second measurer and the rebuilt cast.py on Detroit, Cape Cod and D.C. Earlier ledger rows calling bodies "nearly closed" (entry R) measured lengths only, not limb width or torso shape.
+S.5 (2026-11-22, 4:53 PM CT) SETS AND BODIES, faces: our casts used 3 or 4 expressions; Rick uses 14 or more per video (guide line 87; 868 labelled face changes in 7 videos). A 51-face library now exists (expression-library/, code commit 91d1fe0 on claude/project-thread-v7vnb2). Rule 332. Known gaps: old brows sat on the hairline and vanished (library brows 40 px lower); Rick's eyes read slightly larger than Detroit's; 5 faces INFERRED (under 3 labels). Status: open until a rendered video passes the face-use counter.
+S.6 (2026-11-22, 5:11 PM CT) SETS AND BODIES, face and headwear detail (owner's observation of Rick; not yet measured by us): Rick's mouths sit off-centre and asymmetric, his hairstyles and facial hair are varied and distinctive, and hats, shades and worn props sit at a three-quarter tilt that gives depth. Ours: centred symmetric mouths, few hair looks, flat front-on hats. Rule 333 (interim; numbers pending the expression-library thread's analysis). Correction to S.1: 326a's "only these six looks" clause is revised by 333; the two rejected designs stay banned. Status: open; all three videos in progress (Detroit, Cape Cod, D.C.) are to adopt it.
+S.7 (2026-11-22, 5:20 PM CT) Follow-up to S.6 with evidence (394 head crops from all 24 Rick videos, expression-library/round2/; one thread, not cross-checked): Rick's characters are mostly turned with the mouth off-centre toward the turn; hats are tilted perspective props; hair and facial hair come in many distinct shapes. Ours: front-on faces, flat hats, six plain looks. Rule 333a (turn 0.3-0.8 on at least half the characters in multi-character shots; hat tilt 4-12 degrees; a 12-item facial hair set and 9-item hair set pending the owner's approval item by item; unique combinations). Remaining gaps: Rick's hats are taller, his hair fuller and lower; sideburns INFERRED; fullbeard the weakest match. Status: open.
+S.8 (2026-11-22, 5:28 PM CT) Owner's review of the round-2 benchmark: 11 items approved as drawn (6 mustaches, whitebeard, stubbledots, sidepart, topknot, beanie3d) plus turned faces and off-centre mouths; 14 items to redraw closer to Rick (goatee, king, fullbeard, spiky, curly, cowlick, messy, bowl, bangs, trucker, bowler3d, tophat3d, cowboy3d, flatcap3d: weak shapes, hair poking out of hats, and two items benchmarked on the wrong reference); sideburns and afro banned. Lesson: a reference frame must show the same item (fullbeard and afro were matched to masked robbers). Rule 333b. Status: open until the round-3 sheet is approved.
+S.9 (2026-11-22, 5:52 PM CT) Owner approved the round-3 redraw of the 14 held items (expression-library/round3/; code 5d8d84e): S.8's redraw list is closed on the sheet, open until a rendered video shows them. New standing rule 334: the library is used by every build and extended, from Rick references, whenever a video needs something it lacks; new items are listed on the owner's review page. Target restated by the owner: a complete copy of Rick's style.
+S.10 (2026-11-22, 6:20 PM CT) SETS AND BODIES, head tone and feature size (360 Rick heads, 24 videos, expression-library/round4-proposal/; one thread): Rick's skin is near-white tinted by the scene light (peach in warm videos, about 250,230,208; near-white in daylight; bluish in cool videos), ours was plain white with cool shading; Rick's lidded eyes are about 1.45x ours and his brows about 1.6x ours. Owner chose both changes. Rule 335 (revises the pure-white-heads rule). Correction to earlier guide text that fixed heads as pure white. Status: open until measured on rendered frames; mouth scale x1.3 is INFERRED.
+S.11 (2026-11-22, 6:52 PM CT) Follow-up to S.10, Cape Cod finding F25: the AgX Punchy view transform turned raw rick_warm skin grey on screen (about 226,222,217). A pre-compensated texture 255,214,178 renders at G/R 0.91, B/R 0.84 against Rick 0.92, 0.83. Rule 335a: skin is tuned and measured on a rendered frame per set, never taken from the preset. Status: closed for Cape Cod's S16 test frame [builder's measurement]; open for the other sets and videos.
+S.12 (2026-11-22, 9:39 PM CT) SETS AND BODIES, body lengths. A conflict was reported between the verifier's ranges (torso 1.00, legs 1.25-1.28, total 3.2-3.35 head widths) and rule 331 (torso 1.05). There is none: both are in head widths and agree; the guide's numbers are two-measurer medians on about 77 characters each, 331 adds widths and shape. Correction: the core-findings block's "head height" should read head width. Detroit on screen: torso 0.79-0.85, legs 0.96-1.06, total 2.75-3.08, inside Rick's per-character range (0.72-1.05; 0.93-1.31) but below a video median floor of 0.90 and 1.15, so the cast is short. Rule 336 sets a sheet build target and an on-screen acceptance band. Status: open until Detroit's rebuilt cast is measured on its sheet.
+S.13 (2026-11-22, 9:46 PM CT) Definitions for S.12 (rule 336a): limb width includes the outline (target 6.0-7.5 % of head width, accepted 5.0-8.0 %); torso width is the widest row and must be in the middle third (0.6-0.85, heavy 0.9-1.2). Gaps on the shared rig: legs 7.9 % (over target, inside the accepted band); pear torso with the hem as widest row at 0.95 (fails shape). Cape Cod cc4 ships its Tuesday slot with both logged. Limb width still rests on one measurer plus the guide's 5-7 % line.
+
+## T. Ledger entry 2026-11-23: Detroit Thanksgiving video, round 10b (det10b + post pass), against guide v1.19; coordinator sign-off
+File: extra-videos/mon-detroit/det_r10b_2k.mp4, 1440x2560, 1,652 frames, 55.07 s; video stream sha256 3f1fbab3...ee58, audio a8dc688f...9a96 (the shared folder rewrites the mp4 container, so file hashes differ; stream hashes checked by me). Owner approved at Gate 2 and approved scheduling for Mon Nov 23 (his message Nov 22, 11:55 PM CT). Numbers below are the builder's and its verifiers' (reports in verifier-reports/r10 and r10b); I checked the file, the reports and the stream hashes, not the measurements. The independent recheck audited the first r10b pass; the delivered second pass changed only the ink key and was probed by the builder alone.
+Three core findings on this video:
+1. SCENE TIME: must-have met (38 % of shots under 2 s, 24 % over 4 s, camera moving on 88-94 % of frames, 3.43 words/s after pause cuts, marginal: 3.38 by script count). Open: longest shot 6.92 s (Rick one-takes 9.5-14.7 s), one whip pan, frontal eye-level sofa row in S01/S20 (rule 345).
+2. MUSIC: -14.0 LUFS, -1.9 dBTP, VO-to-bed gap 15.2 dB (3 s mean) / 14.57 integrated, no ducking (the +4.69 dB reading is the end hold, rule 343). Open: payoff hit only +2.7 to +3.2 dB over the bed (rule 319 shortfall; 342 forbids a bed dip). Owner disliked the first bed; replaced after his pick.
+3. SETS AND BODIES: all eight body parts present on all 19 characters (castcheck PASS); 32 distinct faces on 89 heads (rule 332 floor 14); hair, facial hair and hats from the approved library. Open: bodies short (sheet 0.88-0.89 / 1.12 / 3.00 head widths against 0.95-1.05 / 1.20-1.30 / 3.2-3.35; on screen 0.79-0.85 / 0.96-1.06); arms read as straight sticks; pear torso and 7.9 % legs (336a); ink line cores still dark red in about 9 warm-lit shots (rule 308 probe FAIL, 36-49 % of rays; rule 341 moves the fix to render time); hands do not touch brush, pen, cash or plug (346).
+Other: 21 of 41 Rick ledger measures inside range. Script: "Richards" spoken twice and five numbers; "$8,000" is disputed and must not be repeated as fact in post text (337).
+Rules written from this video: 337-352; owner's new asks 353 (face angle changes within a scene) and 354 (arm motion variety), numbers pending research on Rick's videos.
+Sign-off: accepted for posting on the owner's Gate 2 approval with the exceptions above listed; none is fixed without a re-render or a new VO.
+Next ledger entry: Cape Cod (cc4) and Washington, D.C.
+
+### Entry T.1 (2026-11-23, 2:10 AM CT): Detroit r10b, skin colour after the grade (F29)
+Found after sign-off by the Cape Cod builder. The post grade solver chose saturation gain 2.4 on four pale shots (S01, S06, S20, S21); face medians moved from raw G/R 0.91, B/R 0.85 to graded 0.81 / 0.68, so faces read peach-orange against Rick's near-white skin (rule 335a target 0.92 / 0.86). The verifier missed it because skin was probed on raw frames only. Owner decision: r10b stays as approved and scheduled (no r10c); the fault must never recur.
+Rule written: 355 (skin-hued pixels keep saturation gain at most 1.0; graded-frame face medians within 0.04 of the 335a ratios and within 0.04 of the raw clip, per shot, blocking). Fix in Detroit post.py (v5jm25 3e6c918; S01 f30 test reads 0.91 / 0.85 at gain 2.4) and Cape Cod post_cc.py; D.C. builder told. Added to Entry T's exception list for r10b.
+
+## U. Ledger entry 2026-11-23: face turns and arm motion, Rick research (thread "Add Rick-style face turns and arm motion"); owner approved 2:06 AM CT
+Not a video measurement: a Rick study that closes the "numbers pending" parts of 353 and 354. Evidence: face-turns-arms/README.md, rick-strips/, side-by-side/; page https://claude.ai/artifact/BPoRZ6XZqY4Zjfuju193Ai.
+Three core findings: this sits under SETS AND BODIES (how characters move), and under SCENE TIME (a turn or gesture lands on a narration beat).
+| Gap | Evidence | Rule now | Status |
+|---|---|---|---|
+| Faces hold one angle for a whole shot | Rick changes a head angle about every 13 s (34 labelled re-angles in 441 s, a floor); 22 turns checked: 11 snaps, 5 with one in-between, 6 graded over 3-8 f; faces slide 6-16 % of head width | 353a | open until a rendered video shows it; rig code mvp-media claude/project-thread-ymnxtb 0c63df2 (opt-in "turns", lib.turn) |
+| Arms repeat one bent rotation-raise | Rick: 144 arm actions in 7 videos (1 per ~3 s, 7-15 kinds per video), snaps median 2 f, tweens median 7 f, anticipation 8 %, settle 15 %, elbows 45-180 deg | 354a | open until rendered; 14 pose drawings (opt-in "poses", lib.gesture) |
+| Turn, arms and body as one movement | Owner Nov 23: "these actions happen simultaneously ... one whole movement"; seen in Rick #14 f114-125 (arm dip and face steps together), #22 f379-385 (head leans while it turns) but not yet measured | 353a(d) interim | open: next research loop (prompt being written) |
+Caveats: one labeller for in-between counts (guidance, not 99 % rules); pictures on the page are 2D composites, a Blender test render is pending.
+Next ledger entry: Cape Cod (cc4) and Washington, D.C.; the Blender test of 353a/354a.
+
+### Entry U.1 (Nov 23 2026, 2:35 AM CT): Blender test of 353a/354a
+- Cloud Blender 4.2.23, Cycles CPU 8 spp, 101 frames 720x1280 in 22 min (PC GPU not used). Script mvp-media claude/project-thread-ymnxtb a34e98e `r5test.py`; demo cast r5demo.json. Video: face-turns-arms/blender-test/r5test.mp4.
+- PASS: stepped turn smug R3 -> F with every level 1 frame and the last held 2 frames; left<->right crossing through front; pose cards join at the shoulder (raise, point_out, shrug on both arms, akimbo); 1-frame in-between, settle and 2-frame anticipation show on the planned frames; blinks keep the current angle.
+- Not fixed (test scene only): the test's own shadow card shows a faint rectangle edge; no props on pose cards; no back-of-head drawings. Rows "Faces hold one angle" and "Arms repeat one raise" stay open until a real video uses them (coordinated-motion work continues in thread "Build coordinated Rick motion library").
+
+## V. Ledger entry 2026-11-23: coordinated face, arm, torso and leg motion, Rick research (thread "Build coordinated Rick motion library"; owner's go-ahead Nov 23)
+Not a video measurement: a Rick study on five videos not used before (#05 #08 #13 #21 #23), 70 strips, two measurers (63 usable by both). Evidence: motion-library/README.md, labels/agreement.json, labels/events.json, REFERENCE_SHEETS/ (23 PASS sheets). Rules 356-364 (RULES_CONSOLIDATED.md sha256 ca49f5f3..., mvp-media claude/project-thread-idjjf0 eb6207d). Rig code mvp-media claude/project-thread-d5lr4u b90b066 (motion.py, motion_combos.json, lib.combo, opt-in). Page https://claude.ai/artifact/BPoRZ6XZqY4Zjfuju193Ai#nov23-coordinated.
+Three core findings: SETS AND BODIES (how the cast move) and SCENE TIME (one movement lands on one beat).
+| Gap | Evidence | Rule now | Status |
+|---|---|---|---|
+| Turn, arms and body as one movement (open from entry U) | Moves-or-not agreement head 84 %, arms 89 %, torso 87 %, legs 95 %; start within 2 f head 80 %, arms 90 %, torso 80 %; head->torso offset median 0 f; arm->head median 0 f (range -6..+5); 47/126 events move 2 or more parts | 356, 357, 359, 362 | open until a real video uses lib.combo; Blender test entry V.1 |
+| Legs frozen or walking for no reason | Legs moved in only 5/63 strips; when they do it is a step or weight shift with the lean | 358 | closed by rule; combos keep legs planted unless they say otherwise |
+| Head tilt missing from our turns | Tilt is the most common head change (28 of 51 head-change calls); leans 10-30 deg, median about 12 | 360 | open until rendered |
+| Arm timing | Median 3 f; anticipation 9/81; settle 0/81; one arm in 49/65 | 361 (updates 354a(b)) | open until rendered |
+| Back of head | Rick: plain head disc with the hat, no hair mass, 1-frame snap (#04 f349-350, #05 f577-580) | face key 'back' ([INFERRED], needs owner OK) | owner approval pending |
+| Which part leads, turn-kind naming, arm->torso offset | leader 65 %, turn kind 9/20, arm->torso 73 % | 364 [uncertain] | next loop |
+Combos: 23 (14 MEASURED, on when a scene calls lib.combo; 9 INFERRED, refused by lib.combo until listed in cast.json "combos_approved" after the owner's OK). Regression: r5test old vs new lib, max pixel diff 0.
+Caveats: two measurers on one strip set, so guidance not 99 % rules; offsets come from strips with both measurers marking a move (n 5-29 per pair); pictures are 2D previews until V.1.
+
+### Entry U.2 (Nov 23 2026, 3:25 AM CT): owner's four notes on the r5 test clip -> rule 354b
+| Gap | Cause (measured in Blender) | Rule | Status |
+|---|---|---|---|
+| Arms partly see-through | both arm cards at y -6 mm (coplanar); one arm's transparent canvas dropped the other's ink on some samples | 354b(a) | FIXED on ymnxtb e57354a; build branch v5jm25 still has it |
+| Hand sliced by a straight "wall graphic" edge | 14 of 45 pose drawings ran past the 1200 px canvas | 354b(b) | FIXED (canvas 1600, POSE_CLIP stop) |
+| Box shadow under each character | ground-blob card cast a sun shadow over its whole rectangle | 354b(c) | FIXED on ymnxtb; v5jm25 still has it |
+| Feet clip through the floor | drawn foot bottom at z -16 mm (foot 29 mm tall) | 354b(d) | FIXED (lift 17.3 mm); v5jm25 still has it |
+Probe lib.rigcheck: old rig 16 faults, fixed rig 0. Re-render face-turns-arms/blender-test/r5test_fixed.mp4 (101 frames, cloud), before/after sheet before_after_f30_f64.jpg.
+
+### Entry V.2 (Nov 23 2026, 4:55 AM CT): owner review of the inferred moves -> round 7
+Owner 3:45 AM CT: loved the measured moves and everything he did not flag; asked for seven reworks (look back must really turn; startle not a fixed face; double take too quick; clap with elbows out under the chin plus sound dashes; a real huff; slow chin taps; a side angle on turn-away), the back of the head fixed, and a jog/sprint with all four limbs.
+| Gap | Evidence | Rule now | Status |
+|---|---|---|---|
+| Look back did not read as looking back | Rick steps front, 3/4, back with the torso following (#22 f466-473; #03 f80) | 362 combo, new 3/4 back faces back@L/R | redrawn, owner OK pending |
+| Startle held one face | Rick: wide-eyed change over 2 f (#23 f1346-1352); impact ticks #14 f570-576; sweat #04 f394 | 362 | redrawn: 4 faces, jump, ticks, sweat |
+| Double take too quick (0.8 s) | snap with one in-between (#24 f1034-1036) | 362 | slowed to ~1.5 s with a held blank beat and blink |
+| Clap, huff, chin tap had no readable action | owner notes; Rick blow arcs #04 f1464-1497, burst lines #12 f37-38 | 362 | new poses + effect cards (fx channel) |
+| Back of head showed a dark cap in the move previews | previews were made before the plain-disc fix; current drawings match the approved expression-page views | none (stale file) | fixed by redrawing the previews |
+| No run | Rick run-off leans ~30 deg, arms and legs swing (#23 f1352-1358); speed lines #14 f143-156; dust #12 f1071-1079 | 358 (legs move for runs) | new jog and sprint, INFERRED |
+Approved: wave_hello, akimbo_scold (status APPROVED, on by default with the 14 MEASURED). Code mvp-media claude/project-thread-d5lr4u 8f6a0c4. rigcheck now skips planned airborne frames (lib.AIR) so jumps and run air drawings are not floating-foot faults. Rule 330 sheets: motion-library/REFERENCE_SHEETS/round7/ (9 PASS, 2 Rick refs each; body-height check made with jumps, raised arms and run strides taken out, 0.1-2.6 %). Cloud Blender test m7test.py: 0 faults, all nine moves render; the first pass framed three characters too tight, re-rendered with a wider camera (motion-library/blender-test/m7test.mp4).
+Task prompts got section Y (schedule thread): combos on by default, owner OK for inferred, at least one library addition per run, rigcheck at 0 faults.
+
+### Entry V.3 (Nov 23 2026, 10:05 AM CT): owner review 2 -> round 8 (+ walk)
+Owner 8:46 AM CT: approved startle, huff, jog, sprint, back of head (on by default); asked for five more changes; 9:02 AM CT asked for a walking animation.
+| Gap | Evidence | Rule now | Status |
+|---|---|---|---|
+| Look back + shrug and turn away: only the head turned | Rick back views show the whole body and feet from behind (#04 f349-350, #05 f577-580); torso follows the head (#22 f466-473) | 362 combo + new 'top' channel (3/4, 3/4 back, back torso cards) and turned/back feet | redrawn, owner OK pending |
+| Double take part not apparent | owner; snap with one in-between (#24 f1034-1036) | 362 | glance held 13 f at strong 3/4, longer blank beat, torso + feet swing on the snap, ~2 s |
+| Clap hands too low, not touching; dashes touched the body | owner; burst lines #12 f37-38 | 362 + rule 268 exception (FRONT_POSES) | hands meet on the chin line in front of the face; dashes start outside the outline, up and out only (fx clap2) |
+| Chin tap too low | owner; #24 f1112-1116 | 268 exception | hand on chin/lower face in front of the face (chin_hi / chin_hi_tap) |
+| No walk | #12 f145-205 walk cycle, #23 f1352-1358 | 358 (legs move) | new walk combo: 4 leg drawings x 3 f, one foot always down, legs never cross, arms opposite, 3/4 head + torso; INFERRED timing |
+Depths (rule 354b): front-of-face pose cards left -13.25 mm, right -14.75 mm (face -12, head fx -16). Code mvp-media claude/project-thread-d5lr4u 6f394ac. Rule 330 sheets motion-library/REFERENCE_SHEETS/round8/ (6 of 6 PASS, 2 Rick refs each, height 0.1-0.9 %). Cloud Blender test m8test.py: rigcheck 0 faults, 161 frames, motion-library/blender-test/m8test.mp4. Owner page section #nov23-round8.
+
+### Entry V.4 (Nov 23 2026, 12:15 PM CT): owner review 3 -> round-8 moves approved, walk redone (round 9)
+Owner 10:49 AM CT: look_back_shrug, turn_away_back, double_take, clap, think_chin APPROVED (on by default, d5lr4u 714b4e0); the round-8 walk "feels unnatural and inhumane": vary stride by situation, better arms (and legs).
+| Gap | Evidence | Rule now | Status |
+|---|---|---|---|
+| Walk legs: 4 held drawings x 3 f, stiff straight legs | Rick #12 f145-205 redraws legs every 2 f, knees bend as the foot swings | 358 (legs move for walks) | walk v2: continuous cycle on 2s, thigh + shin with a rounded knee, stance foot slides flat then toe-off, swing foot lifts on a sine |
+| Squash dip on every step | guide: no squash and stretch on walks | 358 | removed; a 3-5 mm head bob only |
+| Arms snapped between 3 pose drawings | guide: the rest arm rotates about the shoulder for walking swing | 354a/356 | channel "swing": rest arms rotate opposite the legs, 6/10/16 deg |
+| One stride for every situation | owner; Rick cadences 3.3-27 f/step, median 7.5 | none (owner) | stroll 10 f/step, walk 8, brisk 6 (+6 deg lean), plus walk toward camera |
+| Feet skate when the scene slides the body | (test) | 318 (real moves) | slide speed = stride / step frames (m9test walk_move) |
+Rule 330 sheets REFERENCE_SHEETS/round9/ (4 of 4 PASS). Blender test m9test.py: rigcheck first found 4 FOOT faults (front-view feet pushed under the floor row by a depth offset), fixed, then 0; 151 frames, blender-test/m9test.mp4. Code d5lr4u b02ede6 (+ front-foot fix). All four walks INFERRED until the owner OKs them on #nov23-round9.
+
+### Entry W (2026-11-23, 2:40 PM CT): process fault, two full D.C. renders queued back to back (rule 365)
+Not a picture fault. dc15 (verifier fixes from dc14c) was on the PC GPU when the owner approved five new motion moves (10:49 AM CT). The D.C. builder built dc16 with them and queued it directly behind dc15, before dc15 had been verified; Cape Cod's cc6 waited about 2 h (D.C. FINDINGS F16). Owner, 2:32 PM CT: re-rendering should happen only for critical issues that span the video.
+Rule written: 365 (full re-render only on verifier-found render-level criticals; approvals are batched into that round or the next video; no second full render of one video ahead of another video; decide after verifying; smallest fix unit first). Added to both scheduled-task prompt files as section Z.
+
+### Entry V.5 (Nov 23 2026, 3:45 PM CT): owner review 4 -> walk arms (round 10)
+Owner 2:31 PM CT: walks okay but the arms swung forward and back at the same time and stayed bent inward; humans swing arms opposite each other, switching with each step; check Rick.
+| Gap | Evidence | Rule now | Status |
+|---|---|---|---|
+| Both rest arms rotated in their own frames by the same angle = mirror flap (both out, both in) | Rick #24 f733-771: trailing-side arm swings across the FRONT of the torso (forward, elbow soft, hand to the belly) and back past the hip; leading-side arm opposite, mostly hidden BEHIND the torso | 354a/356 | walk arms are pose drawings on 2s: trailing arm in front (wa<st>n<k>), leading arm behind the body card (wa<st>f<k>, BACK_Y +2.75 mm), half a cycle apart, forward arm opposite the forward leg |
+| Arms kept the curved inward rest drawing | owner | none | the rest arm is not used while walking; back arm nearly straight, forward arm softly bent |
+| Walking toward camera | Rick #04 f941-952 sailor: arms hang a little away from the body | none | both arms in front, opposite phase, forward arm bends (wa<st>t<k>) |
+Rick walk refs saved: motion-library/rick-walk-refs/ (#24 f733-756 every frame, #04, #10, #12, #03). Rule 330 sheets REFERENCE_SHEETS/round10/ (4 PASS). Blender test blender-test/m10test.mp4, rigcheck 0, 151 frames. Code d5lr4u 1f0bf3c. Walks stay INFERRED until the owner OKs them on #nov23-round10.
+
+### Entry X (2026-11-23, 3:50 PM CT): owner approval of walks v3; two standing rules (366, 367)
+Owner, 3:40 PM CT, on the round-10 walk clips: approved ("I like this a lot"); all four walks (walk_stroll, walk, walk_brisk, walk_toward) are on by default from now on. Two gaps he named:
+1. Library as a limit. Builds had been told to use only catalogued moves. Rule 366: the library is a floor; a move a scene needs is made from Rick references (inference allowed, labelled), added to the library in the same run, usable in that video and judged at Gate 2; builders and verifiers must catch their own faults.
+2. Overlapping shadows. When characters walk close together their ground shadows cancel or flicker where they overlap (seen on the walk review clips). Rule 367 (blocking check); rig fix owned by the motion-library thread. No probe existed for this; one is specified in 367 with an [INFERRED] threshold.
+
+### Entry X.1 (2026-11-23, 4:20 PM CT): new moves are previewed before the render (rule 366a)
+Owner, 4:11 PM CT, on the coordinator's reading in 366(c): he wants to see a new move before rendering starts, so render time is not spent on a move he does not prefer. 366(c) is replaced by 366a: 2D sheet plus a quick Blender clip beside the Rick frames, approved by name before the full render; if no answer by the render start needed for the post slot, the closest approved move is used and the new one waits for a later video.
+
+### Entry X.2 (2026-11-23, 4:25 PM CT): the preview never holds the render (rule 366b)
+Owner, 4:12 PM CT, one minute after 366a: start the render when it is ready; his answer on a new move counts only if it comes before the render actually starts; with no answer, render with the new move. 366b replaces 366a (2) and (3): preview posted early, render never held, rejected-in-time moves swapped for the closest approved one, unanswered moves rendered and named NEW at Gate 2.
+
+### Entry V.6 (2026-11-23, 4:25 PM CT): ground-shadow fix and the rule-367 probe tested (round 11)
+Cause of the owner's "overlapping shadows disappear or glitch": every character's ground blob was a transparent card at the same height (z 0.004 m), so where two blobs overlapped Cycles fought between two coplanar cards and the overlap tore or went light. Fix (mvp-media claude/project-thread-d5lr4u 5b08bf3, lib.py _shadow_z): each character's blob gets its own height, 1.3 mm apart (2.5-6.4 mm above the floor, under every card); rigcheck SHADOW_OVERLAP fails any two overlapping blobs less than 1 mm apart in height (old setup: 3 faults on the round-11 walk test; new: 0).
+Rule 367 probe, tested (d5lr4u 94946ea; lib.shadow_pairs, lib.shadow_only_pass, shadowcheck.py). The first probe (5b08bf3) sampled the floor midway between any two characters within 0.9 m and failed the fixed render as often as the broken one (77 pair-frames: old 45 FAILs, new 30), because that midpoint is open floor, and because legs, ink and furniture cross the sample windows (DC thread, dc16: 100 false FAILs on blobs behind tables and crates, plus an out-of-memory kill from caching 346 2K frames). Probe now: (1) only pairs whose blobs really overlap; (2) sample M = centre of the overlap, and references A / B = M mirrored through each blob's centre (each blob alone at the same falloff); (3) read a shadows-only probe pass (character cards and ink hidden from camera and sun, 50 %, 8 samples, close-pair frames only), never the delivery frames; (4) a reference inside a third character's blob or behind a set mesh (ray cast, character cards stepped through) is dropped; (5) one frame cached at a time. FAIL when the overlap is lighter than the darker single blob by more than 10 % of that blob's darkness, or its darkness jumps more than 10 points frame to frame.
+Calibration, round-11 walk test frames 27-60, 69 overlapping pair-frames: before the fix 5 FAILs (holes 15.0-23.1 %, flicker jumps 12.3-17.2 points); after the fix 0 FAILs (overlap always at least as dark as either blob; worst jump 5.9 points). The 10 % limit sits between the two, so it stays; it is tested on one clip with three characters, so it is guidance-level until a second video's probe agrees. On the delivery frames (characters visible) the probe cannot tell the two apart (legs cover the holes), which is why rule 367 must read the shadows-only pass. Before/after still: Rick Turns and Gestures page, section "Round 11".
+
+### Entry Y (2026-11-23, 7:45 PM CT): process fault, "PC asleep/offline" was wrong (rule 368)
+Not a picture fault. On Nov 23 two PC dispatches returned parked / served:false and both jobs started within minutes (dc15 at once, dc16b at 5:16 PM CT). The tool's "may be asleep" wording was passed between threads and reached the owner as the PC being offline. It never was: sleep is disabled on his PC. The only real gap (about 5:13 PM to 7:16 PM CT before Cape Cod's cc6c) was a package announced before it was pushed. Source: Detroit FINDINGS F30.
+Rule written: 368 (parked = idle; dispatch with start_remote_control; five-minute status check, one re-dispatch, then alert with the exact state; never say asleep or offline unless the server marks the device offline; builders report their real queue state; a package is "ready" only once pushed). Section AE in both scheduled-task prompt files.
+
+### Entry Y.1 (2026-11-23, 7:50 PM CT): render-start faults are fixed by the sender (rule 368a)
+Owner, 7:37 PM CT: full permission to troubleshoot and make renders start. Rule 368a: after a failed five-minute check the builder or run fixes the start itself (re-dispatch, status and job log, package pushed and pulled, paths, Blender, GPU, RAM, stuck earlier job) and alerts him only if it cannot, with what was tried. Limits kept: nothing deleted, no other program on the PC touched, PC writes only to D:.
+
+### Entry Z (2026-11-23, 10:05 PM CT): Cape Cod round 6d, coordinator sign-off for Gate 2
+File: handoff/2026-11-22_schedule-redesign/extra-videos/tue-cape-cod/cc_r6d_2k.mp4, 1440x2560, 1,817 frames, 60.57 s (ffprobe by the coordinator; file sha256 on the shared folder starts ee0ca0f4, the builder's 32d5407f is the pre-copy container, see the Detroit note on container rewrites). Reports read: verify/round6/ (six slices) and verify/round6c/targeted_report.md; coordinator viewed frames 60, 760, 1050, 1110, 1800 of r6d.
+Verifier totals (round 6): payoff 34/40, 0 critical; audio 23/24, 0 critical; text 20/24, 0 critical; ledger 25 in / 11 out; shots 29/41, 2 critical; visual 32/44, 7 critical. Closeness about 67 % (Detroit r10b was about 72 % visual at round 9 scale; not the same scorer, do not compare closely).
+Fixed between round 6 and 6d, smallest unit each time (rule 365; two partial renders of 248 and 112 frames, no full re-render): S10 mantles and face rims turned orange by the grade (post only, F42; coordinator check: 0.00 % hot-orange pixels at f1110); S08 sailor's lips (F43); S10 near man cut by the frame edge, removed (F44); S08 Pilgrim head at the left edge 758-765 (F49; inside the frame at f760).
+Still open, accepted as exceptions for this video (engine-level, need a rebuild rather than a fix round): R07 head size (36 of 44 medium heads under 30 % of frame width, median 23 %); hats drawn one-off, not from the library (333a/334); rule 336 legs long on the low camera (5 of 11 characters outside the band; medians pass on one reading, 0.88 / 1.10 on the other); rule 308 ink still crimson in S06 and maroon in S03; rule 355 skin too warm on Pilgrims in 16 of 18 shots (B/R median about 0.75 against 0.86); sparse wide sets and no foreground in S02, S04, S10, S13 (L9, 311); S11 set paint thin (307); S05 Pilgrim glides 0.3 m without a leg swap and leaves frame during the swing (explained, F45); heads grazing the edge in S01 92-95 and S05; rule 306 borderline at S12 to S13; camera stops rarely land on a noun (K8); SFX 4 of 19 under level (A6); captions 93.7 % on screen, "five" spelled as a word; on-screen combos 7 of the inferred target 8. Script: hook oddity 0.8 s late, doubter at 23.4 s, group protagonist (owner-accepted script, rule 325 exemption).
+Rules written from this video: 369 (grade protects all warm saturated colour), 370 (every probe line fixed or explained; figures out of a push path), 371 (edits never silently drop a feature), 367b (shadow probe skips hidden pairs). Timing lesson F48 is rule 368.
+Sign-off: passed to the owner for Gate 2 with the exceptions above. Nothing is scheduled.
+
+### Entry Z.1 (2026-11-23, 10:50 PM CT): owner's Gate 2 review of Cape Cod r6d (approved for posting Tue Nov 24); faults nobody caught first
+Owner approved the video and listed faults that neither the six verifiers nor the coordinator's sign-off (entry Z) named. Coordinator re-check on cc_r6d_2k.mp4 frames at 7, 15, 18, 35, 43, 44, 45.2, 46.5, 50.5, 52.2, 54.3, 55 and 56 s: the sign (right post short of the ground, posts over the banner face), the pen held off the paper at 18 s, the men standing with stick-like objects at 51-55 s and the man at the deck edge at 44-46 s are all visible as he describes. No re-render: he approved it as is, and rule 365 applies.
+| Time | Owner's note | Rule now | Check that would have caught it |
+|---|---|---|---|
+| 7 s | pole through the chart table; left man glitches through the table | 372 | contactcheck (mesh overlap, on the rig) |
+| 15 s | man slides across the ship instead of walking | 373 | rigcheck SLIDE |
+| 18 s, 49 s | not really writing; pen poorly designed, not on the paper | 374(b), 375 | tool-use sheet; tip-to-paper distance |
+| 35 s | bows held awkwardly, one hand; "a bow and arrow should be held with both hands" | 374(c) | tool-use sheet with a real-world grip reference |
+| 43 s | sign beams go into the banner; right beam not planted | 376 | contactcheck floating supports |
+| 44 s | ship camera with waves glitchy; nearest man clips into planks, right foot over water; unidentifiable objects in hands | 377, 372, 375 | camera second-difference check; foot ray; prop sheet named blind |
+| 51 s | two men swing mallets incoherently; shadows glitchy | 374(d), 367c | strike-arc and sound sync; shadows-only pass on every character shot |
+| 55 s | shadows glitching again; weird object like a hand extension | 367c, 375 | same |
+Rule 367 re-verified on this render: the 367/367a blob probe had no visible pair to test (the only close pair is S03, hidden behind the table, entry Z and F41), so it passed while the owner still saw glitching shadows. What the frames show at 50.5-56 s is a second shadow source: lamp-cast shadows from the flat character cards and from objects outside the frame, on top of the ground blobs, changing shape as the cards turn [cause INFERRED from frames; not yet confirmed in the blend file]. Rule 367c closes that hole (one shadow system; shadows-only pass on every shot with characters).
+Why the process missed all of this: the verifiers score against Rick's measured fields (sizes, timing, faces, grade) and none of them asks whether the picture is physically coherent. Rule 378 adds an owner's-eye pass with eight fixed questions on contact sheets at 2 frames per second (tool: mvp-media engine/cartoon-3d/render/eyepass.py, run on Cape Cod: 21 sheets). contactcheck, SLIDE and the camera check are written as rules but NOT yet coded or tested; the next build (D.C. fix round or the next new video) codes them and reports false-alarm counts here.
+Positive benchmark (rule 379): the owner praised the water animation ("really superbly done") and wants that creative freedom for environmental detail and terrain. The Cape Cod water setup goes into the asset library as the moving-water reference.
+Distance to Rick: unchanged from entry Z; these are coherence faults, not style-distance fields.
+
+### Entry Z.2 (2026-11-23, 10:50 PM CT): rule 336 measurers disagreed (D.C. FINDINGS F17), rule 336b
+dc16 and dc16f split torso and legs differently on the same frames (f312 torso 0.98 against 0.73 H), and high-angle shots S19/S20 (pitch 26-27 degrees) read legs 0.76-0.89 H on a rig that passes at eye level and on the sheet (castcheck 18/18). Rule 336b: numbers come from the rig projected through the shot camera (one script, BODY336_frames.txt), one landmark split (head-torso join, hem row, sole), medians count only upright characters under cameras pitched 12 degrees or less, steeper shots are judged on the neutral sheet, and rule 345 group shots keep a pitch ceiling of 18 degrees. The 12 and 18 degree limits are the coordinator's ruling from F17's readings (17 degrees read acceptably in dc16b), not a Rick measurement.
+
+### Entry AA (2026-11-26, 12:40 AM CT): owner's Gate 2 review of Strasbourg, Barcelona, Washington D.C. and Nuremberg (all four approved for posting)
+| Video | Owner's note | Rule now |
+|---|---|---|
+| Strasbourg | triangular market banners in a couple of scenes hang on no string | 380 |
+| Barcelona, 20 s | the man's suit glitches | 381 |
+| Washington D.C., 15 s | envelopes fall from the sky and land nowhere | 382 |
+| Washington D.C., opening and similar scenes | the woman writing the letter glitches through the desk | 383 (and 372) |
+| Nuremberg, 10 s | the man holds a magnifying glass the wrong way | 374f |
+No other critical issue found by him. No re-render (approved as is; rule 365). The owner waived verifiers for any of these four that had not been through them, to save budget: for these four videos only; every later video keeps the full verifier round. Not re-checked on frames by the coordinator, by the same instruction to stay lean, so causes are not diagnosed here; the next build that reuses a desk set-up, a card swap or falling props runs the new checks and reports. Three of these videos had an owner's-eye pass (378) and the faults were still missed: the question list grows to 13 and pose changes and falling objects are stepped frame by frame.
+
+### Entry AB (2026-11-26, thread "Fold Gemini transition findings into render docs"): why our renders feel dull, kinetic gap against Rick (rules 384-396, guide v1.36)
+Owner ran Gemini (Antigravity) on Rick #01-#19; Claude spot-checked with its own subpixel phase-correlation measurer (new-analysis-7-gemini/spotcheck/kin.py; px/f at 1080 wide; top-half ROI). Same measurer on both sides:
+| Video | Frames moving >=0.54 px/f | Frames >=20 px/f | p90 speed | Median speed | Longest still | Isolated frame jumps |
+|---|---|---|---|---|---|---|
+| Barcelona r3t (ours) | 44 % | 1.8 % | 4.2 | 0.41 | 5.3 s | 12 |
+| Strasbourg r4 (ours) | 45 % | 2.0 % | 6.6 | 0.46 | 6.3 s | 3 |
+| Nuremberg r4c (ours) | 52 % | 2.3 % | 6.8 | 0.67 | 3.8 s | 19 |
+| Cape Cod r6d (ours) | 92 % | 10.0 % | 20.1 | 4.64 | 0.4 s | 4 |
+| Rick #01/#03/#09/#11/#18/#19 | 83/89/71/63/97/84 % | 18/29/16/14/27/0 % | 26/50/30/31/30/7 | 6.6/7.3/2.2/1.7/12.0/2.0 | 2.2/0.7/6.0/6.6/0.4/1.3 s | 0/0/0/0/1/0 |
+| Rick #21-#25 | 59/79/77/80/82 % | 7/14/16/22/12 % | 17/24/32/41/22 | 1.9/5.0/3.7/4.3/4.5 | 4.5/1.6/1.8/1.2/0.8 s | 7/0/11/8/8 |
+Gemini's 01-19 medians: moving 85.0 %, fast 17.0 %, p90 28.5, median 4.90, longest still 1.43 s; agrees with Claude where both measured (#18, #19, #09), Claude lower on #11.
+Diagnosis: three of our four latest videos move on about half their frames (rule 302 asks 85 %) and have almost no fast moves; this is the "dull" the owner feels. Causes in our docs: whip ban (guide v1.0), slow-only far-band speed table (guide ag), "p90 at most 3 px/f at 180 w, big moves become soft dissolves" (rule 52), "at most 2 whooshes" (music H6), SFX "never before the picture" (H3), and verifiers waived on these four. Cape Cod (boat and water shots) is the closest. Isolated frame jumps in Barcelona (12) and Nuremberg (19) may be planned hard cuts or pops; not diagnosed (lean week); the next builder checks with kineticcheck.py and rule 77.
+Fixes for the next render (change report): rules 384-396 and RENDER_SPEC_v1.6: a whip, crane dive or object-follow at least every 15 s, 12-25 % fast frames, hook flip by 2.5 s, 40-55 % of beats as uncut 3D bridges, dissolves 10 f with the camera moving, 2+ portals or prop wipes per 60 s, a state change every 1.6-3.5 s, a whoosh on every fast move leading the move by 20-180 ms. kineticcheck.py line printed at Gate 2. Owner decisions pending: bed swing / pre-twist dips and setting-matched instruments (not adopted).
+
+### Entry AB.1 (2026-11-26, 2:15 AM CT): owner decisions on AB
+Both pending items approved: story bed swing and pre-twist dips (396a) and setting-matched instruments (396b). The next build writes its dips, swells and instrument choice into the shot list and change report.
+
+### Entry AC (2026-11-27, thread "Fold Antigravity visual findings into render docs"): visual look gap against Rick, 18-row audit (rules 397-409, guide v1.38)
+Owner ran Antigravity on all 24 openable Rick shorts (#01-#19, #21-#25) against guide v1.37, gap report through AB.1, rulebook through 396b and RENDER_SPEC v1.6. Claude checked with its own measurers (new-analysis-8-antigravity-visual/spotcheck/): tone.py on all 24, kin2.py (Antigravity's tile-median method) on #03, #18, #21-#25, six frames viewed.
+| # | Antigravity verdict | Claude check | Where it landed |
+|---|---|---|---|
+| 1 grade window | WRONG / STALE (dark acts below luma 0.25 in 21 videos) | CONFIRMED two measurers: luma 0.433 vs 0.433, min 0.298 vs 0.298, p98 0.914 vs 0.909; #08 / #19 / #21 / #25 low | rule 397 |
+| 2 set ink | LOOSE: three tiers | not re-measured (single measurer) | rule 399, guidance |
+| 3 cast shadows banned | WRONG | frames show directional shadows in #01, #21, #23 | HELD for owner (H1): conflicts 367a / 367c |
+| 4 flat character fills | WRONG | shading and fabric pattern visible in frames; not measured | HELD for owner (H2): conflicts 184, no partial redesigns |
+| 5 body proportions | LOOSE: #21-#25 taller legs | not re-measured | HELD for owner (H3): conflicts 331 / 336, approved cast sheets |
+| 6 outline px / colour | UNCLEAR | stays below 75 % | no change, [UNCERTAIN] |
+| 7 vignette | MISSING | CONFIRMED median 0.706 vs 0.715; range 0.13-0.88 | rule 398 |
+| 8 relights | MISSING | frame numbers not re-checked | rule 400, guidance |
+| 9 foreground bokeh | MISSING | not re-measured | rule 401, optional |
+| 10 texture (Sobel >= 12 %) | LOOSE | its own median is 9.8 %; a 12 % floor fails most Rick | rejected, rule 407 |
+| 11 2D FX library | LOOSE | not re-measured | rule 402 |
+| 12 diegetic charts | COVERED | consistent with 189 | rule 403 |
+| 13 world typefaces | MISSING | not re-measured | rule 403 (classes only) |
+| 14 captions | COVERED, rule-grade | matches 186 | no change (407) |
+| 15 speculars / bloom | LOOSE | not re-measured | rule 404 |
+| 16 easter eggs | EXPANDABLE | not re-measured | rule 405 |
+| 17 head size 30-39 % | STALE in a10 | m.4 (two measurers) already 15-30 %, median 21-24; rule 309 28-36 % sits above Rick | rule 406 (Rick wins), 309 becomes soft |
+| 18 grain / chromatic aberration | COVERED | 0 of 24 | no change |
+Timings addendum (#21-#25, 94 beats, 67 joins): Antigravity says our kinetic floors 385, 388, 392 contradict #21-#25. Claude re-ran its method: moving share agrees (62-90 %), fast share and p90 depend on the measurer (0.6-2.4 % Antigravity; 3-10 % Claude tile-median; 7-22 % Claude full-frame) so [UNCERTAIN] there; 385 floors stand, 388 hook relaxed to >= 25 px/f (40 for whips), 392 counts portals + POV dives + relights, hard-cut mode vs dissolve mode named (rule 408). Music #21-#25 agrees with 396a / 396b (rule 409).
+Vocabulary: 25 new terms appended to VOCABULARY.md (research folder and handoff/visual-pack copy); one stays INFERRED (inverted-hull comic shell).
+Distance to Rick: tone and vignette now measured in the rulebook; our latest four renders were not re-scored on the new bands (lean-week waiver), the next build prints the tone line at Gate 2.
+OWNER QUESTIONS (not applied): H1 directional cast shadows on sunny exteriors (one system replacing the blob, 367c intent kept); H2 shaded character torsos, thin rim light, costume pattern; H3 taller #21-#25 proportions (3.2-4.0 H total, legs 1.3-2.1 H). Disclosures: Antigravity's 126 / 126 frame-metric check re-used its own extraction; Claude's tone.py is the independent one. Claude did not re-measure ink px, tiers, relight frames, FX frames or proportions.
+
+### Entry AC.1 (2026-11-27, 11:25 PM CT): owner decisions on H1-H3
+Owner: "I approve all 3 findings." Rule 410 (directional cast shadow replaces the blob on sunny exteriors; test clip and preview first), rule 411 (shaded characters, rim, costume texture, shaded cast sheet gate), rule 412 (taller upright build 3.2-4.0 H, legs 1.3-2.1 H). Rules 367a / 367c narrowed to indoors, night and soft interiors. Nothing is in a build yet: each waits for its sheet or test clip (330). The next build thread codes the proxy-body shadow, the shaded cast sheet and the tall-build rig, and reports false-alarm counts here.
+
+### Entry AD (2026-11-29, thread "Fold Antigravity extension findings into render docs"): extension run on 33 Rick shorts, 37-row audit against rules 397-412 (rules 413-428, guide v1.40)
+Input: Antigravity extension run (laptop rick-reference/_extension-output/claude-handoff/, 9 files, copied to new-analysis-9-antigravity-extension/evidence/). Part A = the first visual prompt on the 9 new shorts (#20, #26-#33). Part B = taxonomy S-AL on all 33 shorts, 706 raw terms -> 66, 25 gap rows (EG-01..EG-25), 12 Part A rows (PA-01..PA-12), 25 Blender recipes. FIRST FINDING: Antigravity audited a stale laptop copy of _visual-pack (guide v1.37, rules to 396b; it says so itself: "397-412 absent on disk"), so many rows re-propose what rules 397-412 already settle. The laptop copy is refreshed in this same piece of work.
+Claude's own checks (new-analysis-9-antigravity-extension/spotcheck/): (1) tone.py on the 9 new videos agrees with Antigravity within 0.01 luma on every one (two-measurer, usable as measured); (2) kin2 tile-median measurer (low-memory rewrite, identical maths, reproduces #22 exactly) on the 9: fast share 2.9-16.1 % median 7.2 %, p90 12.7-23.7 median 19.3, moving share 70.9-96.7 % median 88.9, hook peaks 5.5-40.9, against Antigravity's 1.3 % / 10.1 / 88.3 % / (hooks 16-51): so camera speed is again measurer-dependent, and Antigravity's call to lower our floors is not adopted; (3) lap.py whole-frame detail (540x960, above captions): Rick 279-1913, ours Barcelona 977 and Nuremberg 1085; (4) tone.py on our own 2K masters: day-mode only, darkest second 0.32-0.36 against Rick's dark acts 0.07-0.24; (5) six hand-viewed frames confirming cylinder shading and slotted-light gobos (#26), blind light across the face (#29), stretched noodle legs in a fall (#28), flush and tear gag colour (#31), porthole portal (#27), pale rim on busy room (#32).
+| Row | Antigravity says | Check | Disposition |
+| EG-01 | real character cast shadows, not blob only | 410 already replaces the blob outdoors; indoor evidence (#26, #29, #22) seen in frames | H4 held for owner (indoor extension) |
+| EG-02 / PA-07 | caption raw WCAG under 3.0 on 8 of 33; add scrim | stroke + shadow carry it in Rick; scrim is Antigravity's own idea | stroke rule 186 confirmed again; scrim NOT adopted (427c); 360 px line printed (426e) |
+| EG-03 | rule 307 floor 75 far too low; genre gates 600 / 700 / 300 | different region, resolution and compression than 307's wall patches; own re-measure puts our 2K renders inside Rick's range, about 40 % under his PBR medians | NOT adopted as gates; reference line 426a |
+| EG-04 / PA-12 | VP9 all-intra vs H.264 doubles red bleed | codec is the yt-dlp download format, not Rick's master | NOT adopted (427b); our crf 16 master stays |
+| EG-05 | four set-ink tiers | 399 has three | rule 413 (fourth tier 2.5D explainer; membership UNCERTAIN) |
+| EG-06 | asymmetric contour 4-20 px, pale sticker rim | shaded side 1.5-2.8x already recorded [UNCERTAIN]; rim one short in 33 | contour unchanged; rim = H6 held |
+| EG-07 / PA-03 | fast-move gate should drop to p90 9-10 | measurer-dependent (1.3 % vs 7.2 % vs 15 %) | NOT adopted (427a); floors stand |
+| EG-08 / PA-01 | cut bifurcation | 408(d) had the idea; dated split is new | rule 417 |
+| EG-09 / PA-09 | whole-video luma outside 0.33-0.56 | CONFIRMED by tone.py (#27 0.242, #30 0.251, #29 0.591, #32 0.614) | rule 414 revises 397(c) |
+| EG-10 / PA-10 | scripted chroma floods and gag colours exempt from 369 | touches owner rules 355 / 369 | H5 held |
+| EG-11 | blue / red channel clipping, AgX | 335a already uses AgX Punchy | print line 426d |
+| EG-12 / PA-06 | f/1.4-2.0 macro DOF racks | 401 covers only foreground bokeh | rule 419 |
+| EG-13 | one reflective hero surface | 404 covers speculars | rule 420 |
+| EG-14 / PA-02 | nine portal archetypes, 250-360 px/f | one video (#27) supplies the peak | rule 418 |
+| EG-15 | colour-blind audit under 8 % | Rick exceeds 8 % in 9 of 33 | print only (426c) |
+| EG-16 | vignette 0.052-1.041 | 398 range too narrow | rule 415 |
+| EG-17 | inked 2D explosions | 402 had puffs | rule 422 |
+| EG-18 / PA-05 | long holds on split screens and reading | 386 allowed cards | rule 421 |
+| EG-19 | squash and stretch override | body stretch and colour swaps touch owner limits | FX-card gags adopted (422); body / colour = H5 held |
+| EG-20 | prop state continuity | new process | rule 423 |
+| EG-21 / EG-22 | scale-breaking charts, micro-signage | 189 / 403 cover data as props | rule 424 |
+| EG-23 | 120 px thumbnail | new probe | print line 426b |
+| EG-24 / PA-11 | relative pause detector; 22.6 dB duck | quantity differs from Gemini 7.6 and Claude 9.6; sidechain ducking banned | tooling note accepted, ducking NOT adopted (427d) |
+| EG-25 | opener transient | new | rule 425 |
+| PA-04 | hook relax | 4 of 9 hooks under 25 px/f by Claude's measure | rule 416 |
+| PA-08 | shader templates (lens, CAD, FLIR, light-wrap, pixelate) | recipes only | RENDER_SPEC_v1.8 recipe appendix, INFERRED |
+Corpus facts recorded in the guide (v1.40): four pillars hold in 33 of 33 (in-medias-res three-beat hook, caption box 71.67-73.49 % H, asymmetric dark outlines on round-head stick actors, zero film grain); three looks (storybook inked, 2.5D concept explainer, PBR diorama + kinetic cuts); loudness -14.0..-16.1 LUFS, LRA 1.6-3.5 LU; List A running time 31-68 s, median 54 s; richness drivers list (volumetric cones and gobos, asymmetric contours, wet and glass speculars, macro DOF, physical portals, scale-breaking charts, emissive shaders, world signage, background gags, 20-50 dE00 act shifts, inked FX, 150-400 ms VO pauses). Vocabulary: 66 canonical terms (706 raw) appended to VOCABULARY.md, all at guidance grade (one measurer) except tone and vignette.
+Distance to Rick: our three latest finished renders are day-mode only (darkest second 0.32-0.36), inside Rick's detail range but under his PBR tier, with whole-video tone 0.47-0.54; none was re-scored on bands beyond tone because of the lean-week waiver.
+Disclosures: Antigravity's 60 of 60 raw-file check re-used its own extraction; Claude's tone.py is independent, kin2 is Claude's re-implementation of the described tile-median method (not Antigravity's code), and lap.py is Claude's own. Claude did not re-measure ink px, set tiers, relight frames, FX frames, CVD, red bleed or caption WCAG. Six frames hand-viewed, not a frame-by-frame audit. OWNER QUESTIONS HELD (not applied): H4 indoor directional shadows and window light on characters; H5 scripted comic colour floods, face hue swaps and noodle-limb stretch as named FX cards; H6 pale sticker rim variant in the shaded cast sheet gate.
+
+### Entry AD.1 (2026-11-29, 3:21 AM CT): owner decisions on H4-H6
+Owner: "everything besides H6 is approved." Rule 429 (indoor directional shadow and window / bar / blind light on characters, gated by an indoor test clip and shadows-only probe, flicker over 3 f is the failure), rule 430 (comic colour floods, face hue swaps, noodle-limb stretch as named 2-4 s FX cards, max 2 per video, never from the grade, never in speaking shots). H6 pale rim NOT approved: nothing built. Rules 367a / 367c now apply only to soft ambient interiors and night without a visible source. The next build thread codes the indoor proxy shadow and a gag-card template and reports false-alarm counts here.
+
+### Entry AD.2 (2026-11-29, 3:31 AM CT): owner order that new looks are never replaced by the old look
+Owner: "I WANT EVERYTHING TO BE BASED ON THE NEW CONSENSUS FROM THE RESEARCH." Rule 431: approved changes are the default in every build; gates (test clip, shadow probe, shaded and tall cast sheets, gag preview) are finished before render, failures are fixed and re-run; the builder escalates through the run lead with evidence only if a gate still fails after real fixes; never a silent fall-back to blob shadows, flat characters or compact bodies. Supersedes the fallback sentence in AL.1 and AM.1.
+
+### Entry AD.3 (2026-11-30, 1:17 AM CT): owner order that the Antigravity findings are mandated
+Owner: "the findings from Antigravity seems to be lacking adoption. I don't want the findings to be references, I want them to be mandated." Rule 432 converts every adopted finding (397-406, 408, 410-425, 429-431) to blocking, with checks at shot list, pre-render and Gate 2 (MANDATED_LOOK_CHECKS.md), added to the build sheet (RENDER_SPEC_v1.8 H), task prompts (AN), verifier addendum. Out, with reasons: kinetic floor cut, bed ducking, caption scrim, codec recipe, genre Laplacian gates, H6, optional bokeh, single-measurer numbers as hard fails (process check instead). Cause of the adoption gap: the findings were written as [G] guidance and several as "gated" or "held", so builders could treat them as optional; Stockholm, London, Amsterdam, Lyon were built before 413-432 existed.
+
+### Entry AD.4 (2026-11-30, 1:24 AM CT): H6 approved
+Owner tapped "Yes, test it" on the H6 card. Rule 433: pale 2-4 px sticker rim, variant in the 411 shaded cast sheet gate beside Rick #32 frames, used in busy or dark rooms, "not needed" in calm plain rooms; mandated under 432. Supersedes the H6 "not approved" lines of AD.1 and 432 section D.
+
+### Entry AD.5 (2026-11-30, 1:28 AM CT): everything Antigravity found is required
+Owner: "I want everything that Antigravity found to not be a guidance, but required." Rule 434 makes the former stays-out items required (detail gates by tier, both kinetic gates with the stricter winning, codec GOP and chroma limits, caption scrim and 360 px plate, mandatory foreground bokeh, measured numbers as hard fails, 426 lines as gates). Only bed dips of 20-26 dB stay out, because they contradict his own no-pumping brief (card). New measurement: lap1080.py (calibrated: Rick #22 749 vs Antigravity 914, #26 633 vs 486, #29 931 vs 970, #30 388 vs 389) reads our Barcelona at 431 and Nuremberg at 379, so both would fail the PBR / inked detail gates; this corrects my earlier 540 px comparison ("inside Rick's range"), which understated the gap. Next builds must add surface detail to pass.
+
+### Entry AD.6 (2026-11-30, 1:30 AM CT): pacing ranges always take the higher-activity end
+Owner standing rule: for every Antigravity range on scene timing, transitions and pacing, target the busy end (shorter scenes, faster transitions). Rule 435 lists the targets (state change 1.6 s, holds 1.0 s, dissolves 5-8 f, whips 10-12 f, portals 6-10 f, 8 hard cuts in escalation mode, moving 90 %, fast 20-25 %, p90 30, hook 40 px/f, 3+ portals/dives/relights per 60 s) and keeps legibility floors (VO 3.4-4.1 w/s, captions 6 f, reaction face 8 f, rule 54, poster visible). Floors from 385 and 434 stay as floors. Risk noted: the full-frame fast-share target (20-25 %) is above what Rick's newest uploads read on Claude's tile-median measurer (median 7.2 %), so it is a target, not a fail line.
+
+### Entry AD.7 (2026-11-30 1:35 AM CT): style elements mandated and enforced (rule 436)
+Owner order 1:31 AM CT: texture, colour gradients and every graphical element Antigravity found must be mandated and enforced. Built STYLE_ENFORCEMENT_MATRIX.md (27 rows, each blocking, each with a check and a style-frame line). Known gap: rows for gradients, palette and grain use inferred bands pending Claude's own Rick-frame measurement; our renders fail the detail row today (431/379 vs 600); render/lookcheck.py and a style-sheet generator are still to be coded by the next build thread.
+
+### Entry AD.8 (2026-11-30 1:50 AM CT): bed dips 20-26 dB approved (rule 437)
+Owner chose "Yes, allow 20-26 dB dips". Rule 437 adds them as required for dramatic endings; no pumping or sidechain. Last "stays out" item closed. bedcheck.py prints dip depth on the twist beat.
+
+### Entry AD.9 (2026-11-30 3:15 AM CT): loose limbs required (rule 438)
+Owner order 3:03 AM CT. Rule 438 and matrix row 28 added. Gap: everyday limb freedom, follow-through and secondary motion are not measured anywhere in the Antigravity data; owner research pending. Smear frame counts are inferred.
+
+### Entry AD.10 (2026-11-30 3:30 AM CT): rule 331 revised by 438a, limb widths +20 % (Lyon measurement; one build, so guidance-grade evidence for the exact 20 %).
+
+### Entry AD.11 (2026-11-30 3:55 AM CT): delivery sharpness step (rule 439). Detail row 8 depends on delivery sharpness as well as texture; evidence one Rick frame plus two of our stills.
+
+### Entry AD.12 (2026-11-30 4:45 PM CT): rules 440-442 from the owner notes of 22:32-22:34Z (clipping blocking with carry clearance, physically real new actions, text margins). Evidence: owner stills plus London and Amsterdam fixes; numeric values 8 % and 2-3 cm are builder choices, INFERRED.
+
+### Entry AE (2026-12-02, 7:10 AM CT): owner's review of London v22; motion faults no still-frame check saw (rules 443-448)
+| Time | Owner's note | Cause (London builder) | Rule |
+|---|---|---|---|
+| 26-32 s | year numbers and gold lettering glitch and spaz | helper re-placed numerals from the current camera every frame | 443 |
+| 15 s | spy novel levitates | placed at a fixed screen point each frame | 443, 445 |
+| ~50 s | "21" lettering too quick to read | numerals left frame as the crane rose | 443, 444 |
+| 53-54 s | weird golden flash | 8-frame sunburst flood | 446 |
+| 33 s | two people saw the tree down incorrectly | saw still, arms hanging | 447 |
+| 41 s | tree on the ship not attached; weird beam | cones through the deck, mast through the tree | 445, 448 |
+Why nothing caught it: every existing probe and the eye pass at 2 frames per second read stills; these faults exist only between frames. New checks from the London builder, copied to mvp-media engine/cartoon-3d/render/videochecks/: propcheck.py (MOVER, CAMJUMP, DWELL, FLOAT) and flashcheck.py. Tested on London only; false-alarm rate on other builds unknown. The owner allowed re-rendering only the affected shots (rule 365 kept). Housekeeping: the rulebook branch t8s9uf (rules 397-442) is merged into idjjf0, so idjjf0 again holds the whole rulebook.
+
+### Entry AF (2026-12-03): Antigravity scripts and free-limb study, 33 of 33 shorts (rules 449-469)
+Source: laptop rick-reference/_scripts-limbs-output/_claude-pack (83 files, 2,281,885 bytes; the 19 cross-video files are copied to research/rick-style-spec/new-analysis-10-antigravity-scripts-limbs/ and to mvp-media engine/cartoon-3d/rick-spec/scripts-limbs-fold/; the 66 per-video reports and the two vocabulary files stay on the laptop). Three-pass spot check (SPOTCHECK_LOG.md): 132 of 132 duration / word / sentence fields exact (RULE); F0 152 of 165 strict at 1 Hz (92.12 %), 94 % within 2 Hz (GUIDANCE); optical flow 11 of 12 ROIs within +-5 % (8 of 8 exact on static-camera active ROIs); one FAIL, #24 planter (70.8 % versus 100 %, fast-pan border flow). Gaps closed, with the rule that now carries each:
+- SG-01 doubter 8-15 s gate: 15 of 33 have one, 8 of 33 in window -> rule 450 (Template A only; owner card open). SG-02 "You see," 3-8 s: bimodal 11 / 11 / 1 / 10 -> 452. SG-03 wall poster: 0 of 33 -> 458 (kept, retagged MVP brand insertion). SG-04 pace and gaps: 31 of 33 in band, max gap 560 ms -> 453. SG-05 pause count: 24-70 per video, relative detector -> 453. SG-06 prosody: median F0 190 Hz, 19.91 st span -> 454. SG-07 sentence rhythm and SG-12 openers / connectives -> 455. SG-08 second-person mode -> 456. SG-09 json3 padding trap -> 459. SG-10 opener transient 20-60 ms -> 457. SG-11 bed pocket 9.77 dB -> 460.
+- LG-01 stillness assumption: 73.0 % of ROIs never freeze -> 461. LG-02 canned combos -> 462. LG-03 zero overshoot claim contradicted -> 464. LG-04 twos versus ones -> 463. LG-05 smear frames 2-4 (INFERRED -> MEASURED) -> 465. LG-06 legs -> 466. LG-07 handoffs -> 468. LG-08 lead-lag -> 467. LG-09 noodle limbs confirmed 33 of 33 (438a stands). LG-10 temporal tests absent -> limbcheck_v2.py, 468, matrix row 29.
+- Entry AD.9's open item ("everyday limb freedom, follow-through and secondary motion not measured") and rule 438(e) NOT COVERED are CLOSED by 461-467.
+### Entry AF.1: remaining uncertainty carried forward (not closed by this study)
+Music key / mode under non-stop VO; exact Blender easing weights; fast-pan ROI separation (#24); per-video Praat F0 for #32 (141 versus 119 Hz octave split); views correlations are n = 20, observational, not causal; era drift is small (wps flat at 3.70 / 3.65 / 3.65).
+### Entry AF.2: pack defects found while implementing
+(1) README_FOR_CLAUDE.md promises five script templates; SCRIPT_WRITING_RECIPES.md holds four (A-D) and cites "Templates B-E". (2) The pack's LG-03 and LG-07 cite "Rule 317" for zero-overshoot; in RULES_CONSOLIDATED.md rule 317 is the near-black band rule, so the squash and overshoot limits meant are 256 (as rule 438(c) cites) and 361; rule 464 uses 361. (3) Pack links point to a path outside the repo (_work\\SPOTCHECK_LOG.md); the copy now lives at new-analysis-10-antigravity-scripts-limbs/SPOTCHECK_LOG.md. (4) The pack's first listing count was 82 in one earlier report; the true count is 83.
+
+### Entry AF.3 (2026-12-03 04:45Z): owner answers and the ones MUST (rules 470-471)
+Owner approved all five Round-1 questions (Dec 3 2026 04:40Z) and made "every limb moves every frame, 2s only for flagged pop gags" a must requirement for all future renders. Closes the open cards of AE: doubter demotion, Template E, ones cost, poster. DONE Dec 3 2026: rules 449-471 appended to the active mvp-media RULES_CONSOLIDATED.md (claude/project-thread-idjjf0 commit 9af780f) after renumbering from the laptop's 443-465, because 443-448 were already taken by the London rules (entry AE). The laptop's gap entries AE-AE.3 / guide v1.53-v1.54 are renamed AF-AF.3 / v1.54 here.
+
+### Entry AG (2026-12-03 22:05Z): OWNER REVIEW OF THE LYON CUT, OWNER TASTE OVERRIDES RICK (rules 472-477)
+Owner rejected Lyon lyn3: high-quality city scenes too large, limbs wonky with legs bowed outward, "free and expressive limbs" misread, a couple of scenes too long and too still, wants tracking and a drone-like camera that flies from scene into scene, quicker scenes and pivots, more people and props, same three people repeated. Root causes: (1) the outward leg bow (cast.py 75 -> 140 px under rule 438 / verifier r16, r20) was added to satisfy a verifier "legs read as rigid sticks" while Rick's standing legs are straight (LIMB_REPORT LM11/LM14: 1-3 px knee dip only; BL-09's "+18 deg outward bow" was a misreading); (2) the kinetic rules measured joins as dissolves/cuts; the owner wants flights; (3) scene lengths and cast counts were never numeric gates. Owner principle (22:02Z): Rick is the base, the owner's own taste overrides it (rule 472). Fix: rules 472-477, shared cast.py LEG_BOW 6 / MOVE 30 (the shared copy was 30; Lyon, Reykjavik, Salzburg copies were 140), probes specified. No renders run. Uncertainty: owner's sentence on "size of the high quality scenes... city areas" is ambiguous; rule 477 reads it as human-scale streets and compact sets; builders say which reading they used.
+
+### Entry AH (2026-12-03 23:20Z): ANTIGRAVITY T001, HOW RICK MIXES 2D AND 3D (rules 481-487)
+Finding: owner hypothesis H0 holds for set (3D) and characters (2D cards in the 3D Z-buffer); partly for backdrop (hybrid) and props (~75-80 % 3D). We had not stated the card-in-depth-buffer, billboard limit, prop split, per-scene shadow tier or optical DOF as explicit rules. Fix: rules 481-487 (guidance grade, not blocking). Not yet used by any render. Uncertainty: one analyst, 16 of 33 videos, frames not re-measured; UNKNOWN items (billboard axis, shadow mechanism, torso shading, plate-vs-3D rule, render engine) stay open; T002 (Antigravity, queued) checks conflicts with existing rules and covers the 17 unseen videos. Owner interest: 3D props.
+
+### Entry AI (2026-12-04 00:25Z): ANTIGRAVITY T002, RULE CONFLICTS WITH THE 2D/3D FINDINGS (rules 488-491)
+Finding: 20 existing rules (wall yaw-lock 53/90, no-lights-on-cards 54, painted-backdrop 126/141B, blob-only shadows 122/367a/367c/410/429, fixed-px ink 55/184/434f/399, and others) contradict or are outdated by T001; nobody had checked the rulebook against the new findings. Fix: amendment rules 488-491 supersede the named clauses (old text kept). Uncertainty: single analyst, text comparison only; Rick frames not re-measured; amendments are guidance and owner rules 472-477 win; the 17-video coverage check was 0.5 fps contact sheets (backdrop-plate calls inferred); candidate frames for the 3 UNKNOWN items still need a 30 fps check.
+
+### Entry AJ (2026-12-04 01:20Z): ANTIGRAVITY T003, 30 FPS CHECK OF THE THREE UNKNOWNS (rules 493-495)
+Finding: T001/T002 treated the character as one flat card that dissolves on steep cranes and casts a proxy shadow. At 30 fps Rick (#02) keeps the head billboarded while torso/legs foreshorten and uses no dissolve; shadows are consistent with the flat card sheared by each light; cards are lit live (no sprite swap). Fix: rules 493-495 refine 482/486/489. Uncertainty: one analyst, a few shots, pixel boxes by hand; proxy-vs-card still indistinguishable; #02 rig 3D-vs-planes UNKNOWN.
+
+### Entry AK (2026-12-04 04:20Z): ANTIGRAVITY T005, LIMBS / GRIP / AUDIO / PROP DENSITY (rules 504-509)
+Finding: our arms stretched to 2.3x in the Stockholm animatic and tugs showed hovering hands; we had no measured arm-length, grip, SFX-layer or prop-count numbers. Rick: arm 0.20-0.36 x body height, never stretched; one fingerless mitten over the object edge; ~20 distinct 3D props per video; SFX ~24 hits/60 s with 3-4 layer explosions and a -38 dB bed. Fix: rules 504-509. Uncertainty: no Rick tug exists (recipe inferred), SFX counts inferred from spectrograms, Claude has not re-measured; owner-taste rules 496-503 win.
+
+Entry AL (Dec 4 2026 04:55Z): ANTIGRAVITY T006, PROPS RESEARCH (rules 510-515)
+Finding: no catalog of which props Rick builds in 3D vs 2D, no free-source list or Blender recipes. Rick: 30 props/19 videos, ~75-80% 3D meshes, paper/bills/leaves 2D; mitten hand-over-object grips; PBR props 0 px ink. Fix: rules 510-515, 10 free CC0/CC-BY sources, 8 Blender 4.2 recipes. Uncertainty: Rick's toolchain UNKNOWN (only imitator sources), recipes INFERRED, Claude has not re-measured. Owner approved Dec 4 04:56Z: build props from free sources when quality matches (D: >= 200 GB).
+
+Entry AM (Dec 4 2026 10:25Z): ANTIGRAVITY T007, JOINS + POSE VARIETY (rules 527-531)
+Finding: no catalogue of Rick's join types or talker/listener arm variety for owner rules 519/524. Rick (7 videos, 79 joins): cuts 49%, dissolve 20%, match 10%, push-through 9%, carried element 5%, thrown 4%, whip 2%; talkers 2-4 arm poses/5 s, listeners 1-2, rest pose returned to 1-3x per scene. Fix: rules 527-531. Uncertainty: 7 videos only; asymmetry INFERRED; result's 10th hand position cut off; Claude has not re-measured.
+
+## AN. Ledger entry 2026-12-05: Reykjavik rvk3 animatic, owner review (08:07Z)
+Owner's notes produced rules 533-546 (new-analysis-11-lyon-owner-review/RULES_533-546_OWNER_RVK_ANIMATIC_DEC5.md). Gaps the verifiers and stills missed:
+1. Pacing over-applied: 27 scenes where the narration earned ~20; kitchen (S13) and cabin (S18) cuts added no new action (533).
+2. Time-setter too short (1.7 s), with a floating calendar (534).
+3. Named actions not shown: held-up books, the family reading seated (535).
+4. Clipping: fisherman vs sail, press platen vs books, printer vs table, paper vs pen and frame (536). Floating desk props (537).
+5. Unreadable props: paper rolls read as barrels, a single-sheet page flip (538). Six mailboxes (539). A backwards walk (540).
+6. Cheap transitions: blue and orange slabs (541). Glitched wallpaper (542).
+7. Cast: circle heads (Rick uses egg heads), same-looking cast, bowed-out arms again (543-545).
+8. Payoff too short; music too loud; SFX cheap (546).
+Process lesson: the stills check looked at one mid frame per scene. Owner faults sat at other frames and in motion. Before any animatic, check 3 frames per scene plus every join, plus a moving-object propcheck.
+
+## AO. Ledger entry 2026-12-05 (23:45Z): Rick's characters become the standard style (rules 547-558; PC addendum "AG.1" filed here)
+Owner (21:09Z and 23:29Z) approved the Reykjavik round-7 Rick-clone package (artifact KfviUMcYjHrKLKANrVbEzs v7) as the look of every future video: Rick's own characters copied "as exactly as humanly possible".
+Gaps this closes:
+1. Our casts were our own designs picked from look menus (326/326a/333b/333c/335). Rick's casts are recurring templates told apart only by hair, hat, glasses, facial hair, outfit colour/pattern and build (CHARACTERS.md, 119 designs over 33 videos). Fix: 547-548, 554-555 (19 traced Rick ids, reuse first, trace new ones with handtrace.py, source frame logged).
+2. Heads and faces were drawn by eye (circle, then a guessed 1.18:1 egg). Fix: traced v4 head (H/W 0.965) and 60 traced faces, both brows on every face (22 fixed), audit.py zero MISSING (549).
+3. Moustaches sat off-angle or covered mouths. Fix: 550 (follows eye-line tilt, locked to the mouth, T010 8/8).
+4. Arms: ARM2 read "way too robotic"; inward elbows on hip/belly; flips and jumps. Fix: ARM3 + ARM3_ARC fixed-length rubber hose, 3.7 % HW stroke, outward working elbows, armcheck 0 faults and fuzz 0/5 blocking (551-552).
+5. Bodies froze between keyed beats. Fix: lib.alive on every character (553).
+6. Stale wording: S9 "our own characters (no Rick characters)". Fix: S9 amended by 558; story, script and names stay ours.
+Open: (a) no animatic with the new cast exists yet (Reykjavik rebuild running, rule 557 bans the old rvk3b blend for it); (b) RICK_LIMB_LIMITS table pending on the PC; (c) women and kids are rare in Rick's corpus, so several traces come from partly hidden figures; (d) the S9 scope is read as look and characters only, not Rick's stories or titles (owner may correct); (e) publicly posting near-exact copies of another creator's characters carries a copyright and impersonation risk; the owner chose this direction and Gate 2 still applies before posting.
+Uncertainty: tracing is single-measurer (Claude), hex colours +-10 %, arm timing still unconfirmed against Rick.
+
+## AP. Ledger entry 2026-12-06 (11:40Z): full gap audit vs Rick, 24 Rick videos vs sth8/ldn30/ams2v2/lyn3/rvk3v3 (thread "Close every gap to Rick's style"; owner asked 10:27Z for 10 h on every gap)
+Evidence: research/rick-style-spec/new-analysis-14-gap-audit/ (FINDINGS.md G1-G19, PROPOSED_RULES.md P1-P11, kit/, scripts/, data/, sheets/); review page https://claude.ai/artifact/PcEtfBmEruBhHFZqhp51DC.
+Measured gaps (one tool, every frame at 540x960): whites never reach 1.0 (p98 0.96, rvk3v3 0.71; Rick 0.98-1.0); rvk3v3/lyn3 too dark and grey; surfaces busier than Rick (texture 6.3-10.3 vs 3.6-5.7); 15 % near-blank frames (Rick 3 %); hard cuts 1.9-6.2 per 10 s (Rick 0.5-2.6); camera moving 62 %/fast 27 % on sth8 (Rick 16-41 %/1-12 %); captions mis-placed (0.630-0.671 vs 0.703) and too wide a font; heads too small (biggest head p50 0.16 vs 0.22 W) and too low; head colour grey/beige vs Rick near-white; voice only 8.7-18.7 dB over the bed (Rick 17.4-21.4), beds thin in bass and air, slower tempo.
+Fixes built and tested in the cloud (kit, mvp-media claude/project-thread-tkrtgf gap-audit/): CC0 PBR + HDRI environment kit, calm slab ground, retrofit script for built blends (PC before/after gapkit1 queued after rvk4), Standard + Medium High Contrast grade, Poppins Bold caption module, diegetic sign kit, head-size/colour probe, stem audio probe. Kit street/room tests land inside Rick's band on every look measure.
+STATUS: rules P1-P11 PROPOSED, awaiting owner approval; nothing added to RULES_CONSOLIDATED.md. Antigravity T011-T013 queued, poller silent since Dec 5 14:01Z (Reykjavik PC session asked to check).
+
+### AP.1 (2026-12-06 13:50Z): owner APPROVED P1-P12 (13:38Z) and chose "aim at Rick's newest five, gate on all 24" (13:35Z)
+Rules 559-572 written (new-analysis-14-gap-audit/RULES_559-572.md; rulebook copy mvp-media claude/project-thread-tkrtgf 543ea86, backup rules-backups/RULES_CONSOLIDATED_before-559_2026-12-06_sha-f078be1b.md). Rule 572 retires/amends the older rules that conflicted (owner asked for the old-rule check); owner-taste 435/474/475 put to him on a card. Task prompts section BI. PC 2K check: kit v2 street at 2K = edge 0.070, texture 4.15, luma 0.68, p98 1.0 (matches the cloud test). rickify failed on rvk3d.blend ("no camera": per-shot cam_<shot> layout); fixed, gapkit3 queued on rvk4.blend after rvk4b.
+
+### AP.2 (2026-12-06 15:30Z): round 2 of the gap audit, plus two owner decisions
+- G24 faces timing: owner APPROVED PF1-PF6 (15:25Z), now rules 573-578. 502's sibling flicks and its 1 s hold cap are retired; lib.finish's 34 f blink metronome and the 3 f lipsync cycle are to be replaced by gap-audit/kit/faces_rick.py.
+- Owner retired 474, 475 and 435 (15:24Z), now rule 572a. Joins and scenes follow 564/565 and the narration.
+- G25: sound stems machine-tagged. Instruments ranked; Reykjavik v4 has 0.8 distinct sound events per 10 s vs Rick's 3.3. SFX types stay [uncertain].
+- G26: shot-to-shot colour bands added to rickcheck. Reykjavik v4's brightness jumps between shots more than any Rick video.
+- G27: the gapkit3 retrofit on rvk4.blend harmed texture and a costume; fixed in rickify v4.
+- Old-rule leftovers: 4 kept; 182 / 190 / 398-400-415 amend proposals go in the next approval batch.
+- Repository: mvp-media tkrtgf d0e1675, rulebook sha 3d428aad. Antigravity T014 (faces, second measurer) and T015 (FX layer) are queued.
+
+### AP.3 (2026-12-06 16:30Z): Antigravity T012 folded; face rules tested on the real rig
+- G28 (T012, Antigravity measurement): character height median 0.34 of frame H; 23 % of shots under 0.15 as brief scale beats; talking hands at the hip or higher 40/40. Reykjavik v4 already matches the size median (0.35) and the hip-height hand (0.39 of crown vs the hip at ~0.37). It never goes tiny (0 shots < 0.15). PT1-PT3 held for the owner; probe4 HAND_LOW added (tkrtgf 5c094b1).
+- G29 (cloud Blender, src_v4 rig): two faults that exist in every build so far. (1) talkA-D are old whole faces, so talking swapped the speaker's eyes and brows; (2) kinds without talk drawings flashed their first face (teacher: angry_teeth) on every mouth key. Fixed in the kit: talkfaces.py per-expression talk mouths from Rick's traces, lipsync by held expression per word group, 4-level talk tuned to 70 % change, swap_all for rule 574 (tkrtgf fd23d1c, e5685d5). Before/after clip: new-analysis-14-gap-audit/faces/face_rig_test.mp4.
+- Antigravity restarted 15:34Z (stale agy + git processes from Dec 5, not quota). T016 (expression frequency per video, 8 videos) queued on the bridge (5eaab55).
+
+### AP.4 (2026-12-06 18:40Z): round 4 of the gap audit
+- Owner APPROVED PT1-PT3 (17:39Z) = rules 579-581 (size band, hands at hip+, gesture on the meaning word); tkrtgf bddb19c; probe kit/gestureword.py. Owner 17:40Z: the PC GPU goes to this research first.
+- G30 head drift: Rick heads still vs the scene 58 % of frames, ours 21 % in the alive builds; the rig alone is 67-74 % still, so the gap is camera parallax (our camera moves on ~half the frames). No new rule; 566 covers it.
+- G31 retrofit rounds on rvk4c (gapkit4-6): luma .36 -> .51 (in band); texture 8.1 -> 7.9 (v4) -> 7.0 (v5 calm planks/roads) -> 6.65 (v6 facades/wallpapers, but lit windows greyed) -> v7 edge-preserving facade blur running as gapkit7.
+- G32 open views: Rick shows sky in 76 % of frames (sky ~13 % of frame); ours 40-67 % (upper bounds). PO1 proposed.
+- G33 light warmth: ours inside Rick's band; no rule.
+- G34 Antigravity T011: narration match 97.6 %, scene median 2.6 s, 36 % mid-clause cuts onto the reveal word, long scenes carry 2-4 word-timed beats; cards billboard on yaw AND pitch; arm proportions match ours (root .64, hand .39) but our reach peaks at 0.78 of arm length vs Rick 0.85-1.09. PA1, PC1, PN1 proposed (card in the thread). pitch_billboard.py ready (head H/W at a 50 deg crane 0.63 -> 0.97).
+
+## AP.5 (2026-12-06 19:10Z) Round 5: rules 582-585 approved; reach built; T013 surfaces/graphics/sound
+- Rules 582-585 in force (tkrtgf f36f6b0, rulebook sha 408b39f2, prompts BI.4).
+- 583 reach: kit/reach583.py; cloud rig test visible reach 0.72-0.78 -> 0.97-0.98 L0, armcheck 0 (results/reach583). probe4 fix: measure the hand-rotation empty, not the hand card.
+- G35 (T013): sound is the widest open gap: SFX 13.5 vs 5.0 per 10 s, no ambience bed, no music swaps. Surfaces support the calm painted retrofit; rickify v8 replaces the visible photo HDRI sky with a painted one (gapkit8 queued). Proposed PS1-PS3, PM1 (held for the owner).
+
+### AP.6 (2026-12-06 21:20Z) gap audit round 6: rules 586-593 approved; props round 2
+- Rules 592 (characters-only ink; gapkit10 hid 657 set/prop hulls, character outlines kept) and 593 (3D impact FX on ones) in force (tkrtgf 8de8103, rulebook sha c599cb06, prompts BI.7).
+- G42 props round 2: biggest props gaps are hero-prop inserts (Rick ~17 % of frames vs ours 0) and lit practical sources (~57 % vs ~13 %); decals ~21 % vs ~4 %. Kit practicals/inserts/decals built and tested on toy scenes (results/practicals/). PP1-PP3 held for the owner. T018 (12 videos) is the second measurer.
+- Correction: the v1.67 / AP.6 entries above stamped 21:20Z were written at 20:45Z (clock slip; content unchanged).
+
+### AP.7 (2026-12-06 21:08Z) gap audit round 7: narration, characters, colour
+- Rules 594-598 in force (tkrtgf d4693ce, c826bc9; prompts BI.8-BI.10).
+- G43-G46 measured (same tool both sides): narration deep pauses 0-4 (Rick) vs 7-29 (ours); VO level std 2.7-3.5 vs 5.2-7.0; character outline 0.057 vs 0.098 head width and neutral-dark vs violet; hair ink-violet on every character; floor chroma 17-27 vs 9-14; frame-top falloff -9/-14 vs flat; shadows neutral vs orange. Retrofit tests gapkit11 (characters) and gapkit12 (colour) on the PC.
+
+## AP.8 (2026-12-06 21:35Z) Rules 599-601 approved; G48 expression mix; G49 surface finish and head shading
+Rules 599-601 (colour) approved 21:21Z, rulebook tkrtgf e013764 sha a620d1f3, prompts BI.11. G48: cadence matches Rick; face family mix off (PE1 carded). G49: finish mix matches; grain 1.5x; heads flat clipped white vs Rick's shaded cream (PC2 e). PC tests queued: gapkit13 (ink colour), gapkit14 (stronger colour), gapkit15 (head ramp). Details new-analysis-14-gap-audit/FINDINGS.md G48-G49.
+
+## AP.9 (2026-12-07 01:35Z) Rules 602-605 in force; faces fixed; outline calibrated
+Rules 602 (expression mix), 603 (characters), 604 (Rick overrides owner taste) and 605 (body angles) are in the rulebook (tkrtgf 4fd187f, 39c5baa, bb14941, babdcf1; prompts BI.12-BI.15). Closed: 3-eye face (G51 facefix), police recolour (rickify DESAT 0/0.02), violet ink/hair (CHARINK). Open: outline set to shrink 26 for the next build (G55), 7 outfits traced from angled Rick frames need front re-traces and 3/4 cards (G52, waiting on Antigravity T022 Part B), police hand at shin height, glasses off the eye-line, top-third chroma 28-30 vs Rick 18-28, topgrad -20 vs -9/-14 with SKYPAL day. Details new-analysis-14-gap-audit/FINDINGS.md G51-G55.
+
+### AP.10 (2026-12-07 06:05Z, gap thread) Movement and bodies
+Closed by rule: faceless heads (606), thin limbs and claw hands (607), constant drift and no verb acting (608-610, owner approved 05:48Z). The rvk4c measures were: charmotion still 11 % / slow 61 % / big 4 % against Rick's ~22 / ~40 / ~13, and verbs clearly acted about 6 of 22 (VERB_TABLE_RVK.md). The pose library v1 prototype works on the split rig (kit/poses_g61.py, sheets characters/g61_pose_library_v1.jpg and g61_pickup_vs_rick.mp4). The Reykjavik thread applied 608 in rbr/arm3_port (RULE608=1). Open:
+- key the verb poses into rvk shots (rvk6b);
+- carry-stack and the overhead lift need arm3 hands;
+- script verb density: Rick ~15-16 physical verbs/min vs ours ~9 (guidance, G61b).
+
+---
+## AQ.1 (sets thread, 2026-12-07 08:50Z): sets gap vs Rick's newest tier
+Measured against Rick #21-#27 (two readers, FINDINGS S10) and our tests A13/B3/C6/D9 plus recent renders:
+- Our sets: flat/painted or primitive, grass ~0 % of frame (Rick ~18 % where present), detail 1.5-3.7x short (textured share 16-43 % vs Rick 36-73 %, one tool).
+- We use f/4-5.6 depth of field and rule 570 asks for a soft background; Rick has none in ~90 % of shots (proposed SET2 / rule 651).
+- Rule 589 pushes painted skies and line-drawn ground; Rick's newest tier uses stylised PBR 3D sets and soft or stylised 3D skies (proposed SET1 / rule 650).
+- Closed in tests (look within ~5-15 % of Rick on luma, saturation, colourfulness): grass recipe, softened HDRI sky, storm stratus, bright-day exposure, night fire pool, sculpted rock plates.
+- Open: detail density (kitbash at the right scale), wet-road horizon glow band, Rick's lifted blacks in fog (p2 .16 vs our .065), engine choice (UE5 vs Blender A/B running on the PC).
+
+## AP.11 (2026-12-07 ~11:00Z, gap thread): motion and outfits after G64-G72
+- CLOSED in probes (still to wire into lib / the Reykjavik build):
+  - walk head/hat/arm physics (clip g70_walk_arms_hat_v6)
+  - far arm behind the torso
+  - hat placement/tilt
+  - 25 hat cards
+  - 13 uniform fronts
+  - accessories
+  - sphere head-turn in-betweens (g71_headturn_v2)
+  - couch flop from traced keys (g71_flop_v2)
+  - back-of-head hair patch
+- OPEN:
+  - lib integration of hat cards + drag (handed to the Reykjavik thread 09:40Z)
+  - per-frame head textures for turns in lib
+  - front hair cap vs back hair band mismatch (square notch at 90 deg)
+  - accessories not yet anchored in cast.py
+  - our preview torso is wider than Rick's bean torsos
+  - stand-up not built
+  - smash blind test: wind-up hold too short (2 f vs Rick 6-26 f)
+- Rules 611-615 folded here (guide v1.73). Rules 650-654 were folded by the sets thread (v1.72 / AQ.1).
+
+## AQ.2 (sets thread, 2026-12-07 10:10Z): sets gap update
+- Closed: hub tree + grass detail/colour (FINDINGS S13 E8), darks neutral via grade step (dark chroma .101 -> .020; Rick .005).
+- Open: lawn between grass clumps lighter than Rick's dark gaps; trunk lighter/conical vs Rick's; hub-set light rigs for day/dusk/night/rain not built; second reader for S14 place-arc before SET6.
+- Engine A/B closed: Blender (S8b). UE5 not adopted.
+
+## AP.12 (2026-12-07 ~10:25Z, gap thread): holds, gestures, captions, fabric
+- Closed / no gap: camera during holds (ours 65 % push share vs Rick 74-77 %), caption swap timing and no-pop (G76a), held body stillness (608).
+- Open gap 1: gesture timing. Ours 2 f rise + fixed auto-return at 15-21 f; Rick 3-6 f rise, held to the next phrase or cut. Fix = rule 623 (card) + lib.gesture n in-betweens + combos' 'hang' moved to the next phrase.
+- Open gap 2: fabric finish on newest-style outfits (prints, folds, hem shading). Fix kit fabric76 handed to the Reykjavik build (cast.py support for "pattern"/"fold"/"vgrad").
+- Watch: ambient movers in held shots (Rick ~half) and strain tremble (inferred).
+
+## AQ.3 (sets thread, 2026-12-07 10:30Z): sets gap update
+- Closed (recipes exist, guidance): 3D puffy clouds, day/dusk/night hub relight, hub composite with marquee arrow, wide aerial patchwork, tent interior shell.
+- Open: interior prop density along walls (Rick ~2x our edges), warm lamplight patches on canvas, aerial field strips in varied orientations + tree rows + tracks, rocky mountain faces, Rick's magenta cast over the whole dusk frame, SET6 (relight hub in back half + establishing exterior) waits for T027.
+
+## AQ.4 (sets thread, 2026-12-07 10:46Z): vehicles + houses
+- Vehicles: OPEN, biggest remaining set gap in #21/#24 (store-detail cars vs our lofted kit); owner route decision pending.
+- Suburban house + lawn: recipe exists (K5), Rick still has more texture (10.7 vs 6.5) from yard props, shadows and denser lawn.
+
+## AQ.5 (sets thread, 2026-12-07 10:57Z): fort hub
+- Stone-wall hub (#22): mostly CLOSED at guidance level (L6 looks the same at thumbnail size: dark blocks, deep glowing vault, banners, grass at the lens). Open: crest decal, chipped stone detail, foreground wooden props, a wider far opening.
+
+## AP.13 (2026-12-07 ~10:50Z, gap thread): startles, cheers, reaches, turns, proportions
+- GAP: startle_recoil (approved Nov 23) pops face and body on one frame with no in-between, then keeps changing face/arms; Rick leads with the face 1-2 f, pops with one in-between onto the word and freezes, while a flying hat and a sweat drop carry the motion. Fix = proposed rule 624 (card) + combo retune; hat flight needs a small lib helper (world-space hat card leaves the head on the pose frame).
+- GAP: victory_up returns to hang at f22; Rick holds the cheer for seconds with a small bounce. Proposed rule 625.
+- NO GAP: reach/press timing (inside 612-615), 3/4 <-> front body turns (ours 4 f vs Rick 2-3 f), standing proportions (1:1.13:1.19 vs 1:1.14:1.21).
+- Evidence: motion/G78_STARTLE_CELEBRATE.md, G75 (G79), G71 section 7 (G80); clip characters/g78_startle_v1_vs_rick.mp4.
+
+## AQ.6 (sets thread, 2026-12-07 11:15Z): interiors
+- Tent interior: mostly CLOSED (H9 texture 7.2 vs 7.5). Open: warm light on the back canvas reads too weak.
+- Driver's-seat cockpit: CLOSED at layout level (M9). Open: rain as long streaks rather than dots, centre lines visible through the glass, gauges clipped by the binnacle, dash detail (vents, centre screen).
+
+## AP.14 (2026-12-07 ~11:23Z, gap thread): hats, falls, drink, run-off, knocked flying
+- GAP: hats are painted into head textures; Rick's hats leave the head on startles, hits and falls. Kit hatfx.py + hatkit cards + hatless heads (Reykjavik build wiring it).
+- GAP: lie/dive pose = rigid plank. Rick falls bend at the hip first, legs late, plumb arms. Kit hat82/t82b.py (Reykjavik uses it for S24 "lands").
+- GAP: no drink/sip combo; no run-past-the-lens exit; no knocked-flying tumble. Specs and tests in G83/G84 (kit air84).
+- T026 folded; one disagreement logged (#07 hat landing time).
+
+## AQ.7 (sets thread, 2026-12-07 11:27Z): aerial + mine
+- Aerial establishing: CLOSED for a 1-2 s shot (G9/G10). Open: tree rows along hedges, rocky mountain colour.
+- Mine interior (#23): OPEN. Colour fixed (C11). Still missing: contrast and falloff, plank wall panels, beams, a rail tunnel; the rock reads as clay.
+
+## AQ.8 (sets thread, 2026-12-07 11:34Z): dusk
+- Dusk relight: CLOSED (E26/E27). The "magenta cast" in AQ.3 was a misread; it comes from violet light on neutral surfaces plus cool foliage.
+
+## AQ.9 (sets thread, 2026-12-07 11:38Z): HUD + camp
+- Dashcam HUD: CLOSED (kit). The dashcam-facing-driver set type is open (cockpit kit plus a reversed camera).
+- Night camp: mostly CLOSED for light and colour (B9). Open: midground silhouette clutter (tents, flags, spears), bottom-edge falloff.
+
+## AP.15 (2026-12-07 11:41Z, gap thread): effort verbs, riding, carrying, pointing
+- Push/pull/climb: GAP. There is no strain_hold combo, so builders walk into the object. A test clip exists (g85_strain_hold_v1_vs_rick.mp4). Open: Rick frames this as a medium shot with the object at chest height.
+- Vehicle jolt only on sound words: SMALL GAP. No jolt helper exists yet; the sets thread has been told.
+- Carry: matches (parametric pick-up, rigid hold). Check that prop labels face the lens.
+- Point: GAP. point_out_tilt returns at a fixed 19 f (covered by the rule 623 patch) and is keyed at word onset, while Rick lands 3-4 f before the word.
+
+## AQ.10 (sets thread, 2026-12-07 11:43Z): corrections
+- AQ.9's "dashcam facing the driver" was a misread. The forward dashcam is CLOSED at layout level (N3); open: teal sky, longer hood, sparser drops.
+- Night camp midground: CLOSED (B10).
+
+## AQ.11 (sets thread, 2026-12-07 11:47Z): office
+- #21 office: MOSTLY CLOSED for exposure and layout (O7). Open: soft key (no hot spot), side light on the tower, readable plaque text, staging.
+
+## AQ.12 (sets thread, 2026-12-07 12:07Z): place and time transitions
+- Our joins follow 564 ("dissolves for time/place shifts"). Rick changes place by hard cut as often as by dissolve, keeps one style per video, always dissolves on a narrated time word, and uses one 3D FX wipe per video. Ours has no FX-wipe join and no per-video style choice. OPEN until SET7 is decided; kit/transitions.py plans joins from the beat table.
+
+## AP.16 (2026-12-07 12:02Z, gap thread): tool cycles, throws, timing planner
+- Tool cycle: GAP. Ours loops a sine arm cycle; Rick does 2 strokes with body rock, then holds.
+- Throw: GAP. We have no prop-flight helper with hang time or content split, and release timing is unspecified. hatfx.launch can be reused.
+- Word timing: GAP. Our combos are keyed at the word onset. Rick lands points and sends 2-4 f before the word and takes on the object noun, and pre-poses at the cut. The plan92 planner encodes this, but it needs the owner's rule approval before builds use it.
+
+## AQ.13 (sets thread, 2026-12-07 12:21Z): mine hub
+- #23 mine hub layout and light: CLOSED (C19 plank bay: luma .42 vs .34-.40, sat .49 vs .50-.58). Open: fine grit on rock/floor (texture 6.2 vs 10.5-11.7), hot highlights.
+
+## AQ.14 (sets thread, 2026-12-07 12:33Z): mine rock/floor
+- #23 mine rock and floor: CLOSED (C23). Remaining texture gap (7.6 vs 10.5) is mostly fine grain plus YouTube compression; not chased.
+
+## AQ.15 (sets thread, 2026-12-07 12:51Z): #21 night backyard pool
+- New set, MOSTLY CLOSED for palette and materials (P6). Open: string-light placement and glow, house corner/eave, foreground coping, loungers.
+
+## AP.17 (2026-12-07 12:25Z, gap thread): listeners, groups, walk in/out, sound
+- Listener body motion: CLOSED for rvk (RULE608 skips the alive listen branch). Listener face plan (gaze, word-keyed reactions, mirroring): GAP. Planner code exists.
+- Groups: GAP (no group helper in builds). Planner code exists.
+- Walk in/out beat structure: GAP. walk_toward starts the cycle on the verb.
+- Bed hat grid and kick grid under the VO: GAP (rvk3 0.19 / 0.47 vs Rick <= 0.05 / <= 0.10). Fix in music_rvk3 at the next mix; rule 628 is on a card.
+
+## AQ.16 (sets thread, 2026-12-07 12:36Z): #24 town main street
+- New set, layout CLOSED (T2). Open: hero vehicle detail (owner card pending), saturation of brick/awnings, readable shop signs.
+
+## AQ.17 (sets thread, 2026-12-07 12:46Z): Reykjavik street in the Rick tier
+- Reference still R3 for the Reykjavik rebuild (rule 650 sets). Open: detail density, foreground props.
+
+## AP.18 (gap thread, 2026-12-07 12:45Z): prop-contact staging and verb timing classes
+- Prop contact staging: GAP. Ours: 11/11 hand moves in the main shot. Rick: insert or pre-pose, then camera + face accent, in about 11/18 cases. PS14 candidate (G102/G103).
+- One verb offset for all classes (verbs609 +5..8 f): GAP. Rick's offset varies by class (G90/G102). Pending rule 627 card.
+- Planner timing given the right class and anchor: CLOSED (within +-3 f). Class choice from guessed facts: open (classpick needs the shot plan).
+
+## AQ.18 (sets thread, 2026-12-07 12:51Z): Reykjavik bookshop in the Rick tier
+- Reference still B3 for the Reykjavik rebuild. Open: deeper rug red, hotter bulbs, shelf-foot props.
+
+## AQ.19 (sets thread, 2026-12-07 12:57Z): in-frame graphics second read
+- Our rules ask for ~25 % in-world text and allow diagrams/maps; Rick's newest five show 11-20 % (0 % in period settings) and no diagrams/maps. OPEN until SET8 is decided.
+
+## AQ.20 (sets thread, 2026-12-07 13:09Z): hero sign states + crests
+- Hero sign state change: CLOSED as a kit (stills A2/C3). Banner crest was a noise blob; now drawn decals, CLOSED for wall banners (rampant layout). Open: dark inner linework on the crest, thinner gold border than ours.
+
+## AQ.21 (sets thread, 2026-12-07 13:29Z): night relights
+- Our night hub (E15) was a grey night with no lit focal point (p98 .39, colourfulness 17 vs Rick night frames .5-.9 / 20-52). CLOSED as stills: storm hub N9 and navy house KN4 sit within Rick's numbers. Open: open lit garage interior, dark blue-green night grass.
+
+## AQ.22 (sets thread, 2026-12-07 13:38Z): office, bookshop, open garage
+- Office hot spot CLOSED (key on window side, hidden from glossy); tower window grid CLOSED (brick vector fix). Open: hazy towers, pale felt green.
+- Bookshop rug red CLOSED. Night garage interior CLOSED as a still (KN5); open: night driveway albedo ~.35.
+
+## AQ.23 (sets thread, 2026-12-07 13:51Z): Reykjavik street density
+- Street texture 3.5 -> 4.7 (Rick day p10 6.3): partly closed. Open: two narrow tyre tracks per lane instead of one wide stripe; closer shots to read the shop signs; vehicles wait on the owner's card.
+
+## AP.19 (gap thread, 2026-12-07 13:58Z): inserts, sound sync, mouth, joins, eyelines
+- Insert grammar (tight-then-travel-out, own-limb hand): GAP. Ours have no travel-out and a stand-in hand. Card 629.
+- Contact SFX timing: CLOSED (it matches 394). Mouth flaps: CLOSED (they match 575).
+- Join timing: SMALL GAP on rvk6 (S04 -5, S15 -4, S25 mid-sentence); rvk4c was worse. Card 630.
+- Eyelines in two-shots: GAP (ours ~90 % lens vs Rick ~55 %; Rick ~30 % at the partner). PS9 addendum.
+- Verb class picker needs a 'tool in use' fact (S12 pen): open.
+
+## AQ.24 (sets thread, 2026-12-07 14:06Z): hub built for one camera
+- Ours: hub sets dressed toward one camera; other angles hit void. Rick: 6-7 stations around every hub. Kit fix WORLD360=1 CLOSED for the tree hub stills; OPEN as a build rule until SET9 is decided. Open: aerial grass-patch edges, paler far fields, oak-like hub tree.
+
+## AQ.25 (sets thread, 2026-12-07 14:14Z): fort 360 + oak tree
+- Fort hub void from aerial/reverse: CLOSED as stills (FORT360=1). Open: ridged karst hills, busy yard (tents, crowd).
+- Hub tree silhouette: CLOSED (OAK=1 matches Rick's wide oak). Open: lighter sunlit canopy tops, sky gaps.
+
+## AQ.26 (sets thread, 2026-12-07 14:23Z): canopy colour + sky coverage
+- Dark canopy CLOSED (OAKLIGHT). Empty sky from reverse angles CLOSED (cloud ring). Open: puff clouds rounder and whiter than Rick's flat grey-shaded cumulus.
+
+## AQ.27 (sets thread, 2026-12-07 14:56Z): Reykjavik street 360
+- Street void from reverse/aerial: CLOSED as stills (STREET360=1). Open: string lights and lamps on the new half; detail on far blocks.
+
+
+## AP.20 (gap thread, 2026-12-07 15:00Z): sleep, head FX, tint, face smear, self-touch
+- Sleep Zs: SMALL GAP (static painted zzz; helper fx114 built, not wired). Staged wake: grammar known, no combo.
+- Startle head FX: GAP (detached ticks vs rooted spikes; dark vs pale-blue sweat). Card 631.
+- Head tint: GAP (rage_red static and ~1/4 strength, no ramp; no blush overlay). Card 631.
+- Smeared face frames (motion blur on character cards): BUILD BUG vs 574, fix in progress in the Reykjavik build.
+- Self-touch: SMALL GAP (4 pose cards missing; built in touch120, elbow bend reads ~0.1 m high).
+- Catalog labels ~79 % right: confirm on bursts before tests (G113).
+
+## AP.21 (2026-12-07 15:47Z, gap thread): G121-G129 comparison against rvk4c/rvk6
+- Head tilt (G121): small gap. We have no roll keys for the cry, sleep and pressed-hand classes.
+- Captions (G122): fixed in post_rvk (CAP567=1). Audit pending.
+- Enter/exit (G123): rvk6 has none, which matches Rick. No gap.
+- Falling props (G124/G125): our lib had no drop helper. prop_drop kit built (drop125). Small gap until it is wired in.
+- Two-character contact (G126): no pair helper in lib. Small gap.
+- Pre-pose (G127/G128): rvk builds animate in-shot more often than Rick, who holds about 59 % at the cut. Covered by card 626.
+- Grade continuity (G129): ours is too uniform (clipped neutral whites in every shot). Small gap for the grade pass and the sets thread's lighting.
+
+## AP.22 (2026-12-07 16:25Z, gap thread): G130-G135 against rvk4c/rvk6t
+- Hats (G130): rvk4c porkpie was a 0.34 x 0.11 D slab sunk behind the outline (the owner's "too low" note). FIXED in rvk6t: fitted hats raised 0.07 D, porkpie dropped.
+- Talk leans (G132): rvk6t keys ~10 talk-combo leans of 12-18 deg, held 11-14 f, plus 3 snap-and-hold reaction leans. Rick keeps these bodies upright. GAP, card 632 (fix = verbs609 switch).
+- Lying (G133): the lib could not lay a card flat (LOCKED_TRACK billboard). Kit lie133 built. Small gap until wired in.
+- Crouch (G134): no gap.
+- Planner (G135): 2/3/1 on fresh clips; remaining errors are in the device chosen (cut vs pan vs wide), not the timing.
+
+
+## AQ.28 (sets thread, 2026-12-07 16:25Z): day sky and clouds
+- Saturated sky + small white puffs: CLOSED as stills (S49 recipe, colourfulness 44, sky inside Rick's day band). Open: Rick's hot horizon glow (try bloom/haze in the grade, not a sky term).
+
+
+## AQ.29 (sets thread, 2026-12-07 16:30Z): #22 night rampart
+- Night rampart set missing: CLOSED as stills (test_rampart.py W7, luma/sat/colourfulness inside Rick's band). Open: near clutter (edges/texture ~half of Rick's), warm floor under the eave, karst too big in frame.
+
+
+## AQ.30 (sets thread, 2026-12-07 16:34Z): mine portal exterior
+- #23 portal exterior missing: CLOSED as stills (test_mineportal.py P3). Open: gravel ground, chunky cliff ledges, sign wood grain. Night rampart near clutter: CLOSED by eye (W9).
+
+
+## AQ.31 (sets thread, 2026-12-07 16:39Z): cliffs and rubble
+- Flat or plaster-like cliffs: CLOSED as stills (strata_cliff, P9). Rubble as smooth pebbles: CLOSED (faceted chips). Open: saturation (Rick more orange), full yard dressing, ledge thickness.
+
+
+## AQ.32 (sets thread, 2026-12-07 16:40Z): mine yard
+- No ore cart / yard dressing: CLOSED as stills (ore_cart, YARD=1). Open: raised timber track bed, warmer ore.
+
+## AP.23 (2026-12-07 16:53Z, gap thread): G136-G140
+- Turn-word devices (G136/G137): ours change the shot as often as Rick's, but early. Covered by card 630.
+- Clothing secondary motion (G138): no gap. Keep garments painted on.
+- Head roll (G139) and two-character contact (G140): kits built (roll139, pair140). Not yet wired into the Reykjavik lib; offered to that thread.
+
+
+## AQ.33 (sets thread, 2026-12-07 16:58Z): forest backdrop
+- No conifer forest / aspen hill backdrop: CLOSED as stills (stylised_pine, FOREST=1 F5). Open: pine hue (less cyan), warm yard ground.
+
+
+## AQ.34 (sets thread, 2026-12-07 17:00Z): moon
+- No full-moon device: CLOSED as stills (MOOND=1, M3). Open: moonlit land below the wall.
+
+
+## AQ.35 (sets thread, 2026-12-07 17:05Z): moonlit aerial
+- No night aerial: CLOSED as stills (AERNIGHT=1 N5). Open: sparse road-side trees, soft hills, a road.
+
+
+## AQ.36 (sets thread, 2026-12-07 17:09Z): fort light shaft
+- Gate shaft: PARTIAL (fake beam works as a soft glow; too faint). Fort sky too saturated: CLOSED (pale sky). Grass too bright: OPEN.
+
+
+## AQ.37 (sets thread, 2026-12-07 17:10Z): fort hub tone
+- Fort hub too bright and saturated: CLOSED as stills (G8: HDRIS .35, pale sky, darker grass). Open: edge density (props, chipped blocks), shaft reaching the grass.
+
+
+## AQ.38 (sets thread, 2026-12-07 17:12Z): garage interior
+- No garage/workshop interior: CLOSED as stills (test_garage.py A4). Open: tube-frame ramps, softer second bay, signage.
+
+### AP.24 (2026-12-07 17:17Z, gap thread): G143-G145 out-of-sample planner checks
+- Gap closed in planner: join after turn word (cut -3..-6 f, dissolve full +13 f), strike on verb +7 f, count gesture rare / number word -2 f. Our rvk builds: verbs609 has no strike/count classes in rvk6 (no change needed); joins covered by card 630.
+- Open: playbook blind tests plateau at 1-2 hits of 6; remaining misses are device choice (cut vs pan vs insert vs camera-to-object), not timing.
+
+## AQ.39 (sets thread, 2026-12-07 18:06Z): scene detail gap measured (S62)
+- Gap: our sets are procedural surfaces + blob trees; Rick's are scanned PBR surfaces + game-quality assets. Fine detail 0.73 vs 1.12 (non-sky median), rich tiles 14 % vs 30 %.
+- Fix: SCENE_RECIPE.md v1; scanned surfaces now (CC0 in cloud), Megascans via Fab on the PC (owner signed in 18:05Z); Blender vs UE5 still test pending.
+- Also: FX present in 45 % of Rick frames vs ~0 in ours; 3 depth layers in 85 %.
+
+### AP.25 (2026-12-07 18:18Z, gap thread): G147-G149
+- OPEN -> kit built: whole-body reaction (react147), 3D hats (hat3d), startle hat path, fall v5 (curve legs, following shadow). Reykjavik thread wiring into rvk6u. Still off vs Rick: fall framing/dust, hat a little high at +2 f.
+- OPEN: camera easing shape choice per move (G148), SFX bus +3-4 dB and more clicks/pops (G149), both sent to the Reykjavik thread. Inferred, no card yet.
+- CLOSED as process fault: test clips lacked lib_faces_patch (blinks/swaps).
+
+## AQ.40 (2026-12-07 19:14Z, sets thread): S63-S66 dressing + assay interior
+- CLOSED (stills): assay office composition, brightness and detail density now in Rick's band (S66 recipe J, FINDINGS S66).
+- OPEN: dressing rules R1-R8 (DRESSING_S65.md) need applying to every set kit (garage, office, bookshop, Reykjavik street); counter wood saturation; plank seams; window cool light.
+- OPEN (PC): Megascans road stills Blender vs UE beside Rick #21 18 s, running on the PC since 19:01Z.
+
+
+## AR.1 (2026-12-07 ~20:30Z, costume thread): costumes vs Rick, first round
+- CLOSED (kits, stills): torso shading direction/contrast (shade16), capsule shape (capsule_r), 6 period garment classes (sil16), 25 hats as 3D meshes, 3/4 outfit cards without warp (view16). Not yet in a build.
+- OPEN: tricorn shape; navy cap brightness in scene light; kidS/headband outfit trace mismatch; near arm root onto the torso on 3/4 and feet pointing the facing way; torso width/aspect in the built rig vs Rick (T008 0.65 HW vs T019 0.71 vs C16 0.63-0.94: measurers disagree); plain torsos (teen, girl, archivist, womanS) vs their Rick sources.
+- Rules 670-673 proposed (new-analysis-16-costumes/PROPOSED_RULES_C16.md).
+
+## AQ.41 (2026-12-07 20:02Z, sets thread): S67-S72 cars + road
+- CLOSED (stills): car forms (Fab Standard cars), road brightness/saturation in Rick's band, police cruiser renders.
+- OPEN: tree species mix + roundness, colourfulness 54-57 vs Rick 89, police far door + low-poly look, dressing rules R1-R8 on remaining kits.
+
+## AR.2 (2026-12-07 ~21:20Z, costume thread): round 2
+- CLOSED (stills): bicorne flat at 3/4 (owner note, v2 two flaps), kettle plume flat, hat ink OOM in full scenes (hatink_layer), 10 missing period hats, 41 more traced roles, coat colours, navy cap brightness, 8 front re-traces.
+- OPEN: goggles lens reads too flat; whitecone forward lean; spikehelm dome too high; horns inferred from a small source; garment chroma (F1 41 vs ours 28-33, unconfirmed); legs short (LEGX test pending with Reykjavik); torso width measurers disagree; near-arm root on 3/4; hat motion not keyed.
+
+## AQ.42 (2026-12-07 20:40Z, sets thread): S73-S79
+- CLOSED (stills): garage #24 with Fab cruiser; storm road #24; day road tree mix.
+- OPEN: police model low-poly + garbled door text; Fab cars not yet in the Reykjavik street build; dressing rules R1-R8 on office/bookshop kits.
+
+## AR.3 (2026-12-07 ~21:40Z, costume thread): round 3
+- CLOSED (stills): goggles and balaclava at 3/4 (head-locked), coif removed, hatink override bug, garment hue per role (matches), teal L, 3/4 arm root (kit, not yet in an rvk still), torso width method + SIL16W, dress_long shape, pinstripe/floral.
+- OPEN: casting lacks Rick reds/browns; torso height disagreement (0.86 HW vs 1.04 HH); slim shoulders (n=3); idle 3/4 arms; round-body pivots 0.05 HW outside; dress 3/4 bodice line; plaid on 3/4; lapel stitching; legs short (LEGX).
+
+## AQ.43 (2026-12-07 21:1xZ, sets thread): S80-S81
+- CLOSED: repeatable scene kit with Rick-target checks (scenekit.py); our own Reykjavik street passes the Rick night band.
+- OPEN: Reykjavik street by eye still flatter than Rick's colourful nights (warm pools, facade saturation, near hero object); Fab classic + taxi FBX parts splayed.
+
+## AR.4 (2026-12-07 ~21:45Z, costume thread): round 4
+- CLOSED (measured, kits ready): torso height method + fix, shoulder shape (SIL16W=shoulder), idle 3/4 arms, round-body pivots. RULE 674 approved.
+- OPEN: one rvk still per kind with 674 applied (Reykjavik batch after its current regen); violet/thick outline on rvk6v; casting lacks Rick reds/browns; dress 3/4 bodice line; plaid on 3/4; lapel stitching.
+
+## AQ.44 (2026-12-07 21:46Z, sets thread): S83-S84
+- CLOSED: our bookshop interior in Rick's #23 band (scanned floor/wall/ceiling, real props, edge-cut near chair, larger cast). Harbour quay in the night band without boats.
+- OPEN: harbour boats (Fab Standard boats requested on PC), harbour texture at the low edge (4.8 vs 6.7), character placement behind poles; Reykjavik street v4 (tyre tracks, planter hero) on PC.
+
+## AR.5 (2026-12-07 ~22:00Z, costume thread): round 5
+- CLOSED (stills): glasses v2 (owner pins), hair cap on skull at 3/4, plain-torso details, tie/bowtie, 3/4 dress line, plaid 3/4, lapel stitch, sheriff aviators.
+- OPEN (Reykjavik/rig): ring hands, violet halo outline, grey trouser legs, 674 still gate. OPEN (costume): kids' necklines inferred and faint, casting lacks reds/browns, angry brows near frames, tie stripe angle on 3/4.
+
+
+## AP.26 (2026-12-07 21:55Z, gap-audit thread, G150-G159)
+- CLOSED in test clips: cheer (one-arm pump), startle hat speed, fall camera + dust, sit/stand, chair fall, airborne, prop show, rotary tool, face life (G158 clip), face drawings (G154/G157 sheets).
+- OPEN: rule 633 (faces + face life) awaiting the owner; rvk builds hold faces152 until then. Fall buckle should bend forward at the hips toward the lens; sneak should creep toward the lens; drill push lands 2 f late; G158 blink rate 1.0/s (Rick 0.5-0.85); half-lid frames only for deadpan/smile eyes; mouth/blush/tear ramps not built; teacher brows 0.03 W close (hairline).
+- Docs: A/motion/G150, G153 (+G155/G156 tests), G159; A/faces/G151 (+G158), G152, G154 (+G157). Kits tkrtgf react147, faces154, sit155, air156, face158, act159.
+
+## AQ.45 (2026-12-07 22:01Z, sets thread): S85
+- CLOSED: plain blocks in the bookshop and harbour (block census + detail pass + detailed sheds + real lamps).
+- OPEN: street houses still blocks (PC v5 running); harbour boats, nets/rope; empty upper sky on harbour; counter book stack and lamp shades in the bookshop.
+
+## AR.6 (2026-12-07 ~22:30Z, costume thread): round 6
+- CLOSED (stills): glasses v4/v5 (exact traces, eyes fill the lens), archivist roll, teen pupils, kids' necklines, ink legs, police belt, straps.
+- OPEN: archivist nervous-face grin reaches the lens (face trace); rig items with Reykjavik (ring hands, violet halo ink, 674 stills).
+
+## AQ.46 (2026-12-07 22:43Z, sets thread): S86-S88
+- CLOSED: harbour boats (own-built), tight night framing, street houses no longer blocks (v5), colour_pbr darkness bug.
+- OPEN: Fab boats/props pull on PC (running); overhead string bulbs on the street read as large blobs; bookshop books still a little pastel.
+
+## AR.7 (2026-12-08 ~00:00Z, costume thread): round 7
+- CLOSED: violet character ink on rvk (raw INK_RGB, no rickify); rvk6x sets 50,40,45; to be re-measured on the rvk6x stills.
+- CLOSED: teen auto-trace hair (ragged edge, black spike, specks), now hand-built from Rick #13.
+- CLOSED: glasses faces: nervous grin touching the lens, glasses on the back of the head, one-sided/empty lenses, eyes poking out on drawn faces.
+- REGRESSION FOUND AND FIXED: the hair16 speck filter dropped grandma's hair, the guestM top-hat crown and the boyF cap panel (936983e; all 22 kinds pixel-diffed).
+- OPEN: sigh-face squiggle brow; back-of-head hair coverage; choirman bowler / gent bicorne cast entries (Reykjavik's call); rvk6x stills not judged yet; Antigravity T028 pending.
+
+## AR.8 (2026-12-08 ~01:55Z, costume thread): round 8
+- CLOSED: broken eyes behind glasses (owner 23:58Z): glasses16 v7 draws clean per-type eye pairs (eb75481).
+- RESOLVED CONFLICT: T028 torso 1.05 HW vs C16 0.90. A pixel re-read of T028's frames gives ~0.92 pooled, so 674 stands. 3/4 arm roots: ARM16 stands. Glasses fill confirmed.
+- OPEN: rvk6x stills not yet judged (674 body, ink 50,40,45, 633 heads, glasses v7); sigh squiggle brow; reds/browns in casting.
+
+## AQ.47 (2026-12-08 01:44Z, sets thread): S90-S92
+- CLOSED: open sides of the bookshop, empty reverse of the harbour, no FX layer, no hand-off to builders, grime default (Rick is clean).
+- OPEN: street still with linear colours on PC; only three Reykjavik hubs built (story may need more); wall bevel may over-round (Rick walls sharp); FX checked on stills only, not in motion.
+
+## AQ.48 (2026-12-08 02:35Z, sets thread): S94-S96
+- CLOSED: missing Reykjavik hubs: Christmas living room, print shop, bookshop exterior with bare toy window, snowy day street with red postboxes (presets livingroom, printshop, street_day_snow; mvp-media 0ff64cd).
+- OPEN: day sky without Rick's big 3D cumulus; shop window reads dark from outside at day; five-station check not yet run on the three new presets; FX in motion unchecked.
+
+## AR.9 (2026-12-08 03:35Z, costume thread): glasses v8/v8.1, facial hair library, rvk6x outline
+- CLOSED: broken brows/eyes/extra mouths on the 4 glasses kinds (v8 8be590c: drawn brow pair per eye type + T7 eyes, one mouth group); cry_laugh "hideous" (944faba: was mapped to squeeze eyes + twisted 3/4 trace mouth; now happy arcs + drawn toothy grin per Rick #14).
+- CLOSED: Rick facial hair options. Census of all 24 videos = 30 styles in 13 videos (new-analysis-16-costumes/fhair/rick_fhair_census*). Library costumes16/fhair (mvp-media 3xxwx9 f232f43): 25 traced from Rick's frame as layered polygons, 5 hand-built on the grid; cast.json "fh16"; moustache sits Rick's own gap above the face's mouth, beards start at the resting mouth line, mouth redrawn on top (horseshoe keeps Rick's own mouth). Owner notes 03:05Z (horseshoe rectangle, walrus straw, pencil on shout, beards higher) fixed in v2, sheet fhair/c16_fhair_v2_all30.jpg.
+- CLOSED: rvk6x character outline was violet (39,21,47): compositor ring had its own plum; Reykjavik CINK_RGB 45,28,37 -> (40,28,32), 0.049 HW (tegld4 5409ca9). Lumpy hull = still-tool scale artefact only.
+- MEASURED: rvk6x chin-hem 0.88 HW (Rick 0.90), rule 674 working.
+- OPEN: beards foreshorten only by sliding on 3/4; possible over-split handlebar/brush variants; non-glasses face audit sits with the faces thread.
+
+## AP.27 (2026-12-08 04:35Z, gap-audit thread, G160-G171 + readiness)
+- CLOSED in kits/tests: fall buckle toward lens (G160), sneak toward lens (G164), catch, face accent ramps (G161), action camera table (G162, rule 634), kit integration (rickpack G165/G169), sound planner (G167).
+- OPEN: production build not wired to rickpack/camplan/sound167 (Reykjavik thread told, commit cd85313); shot structure planner unvalidated (G168/G170); sitting/hunched/kneeling bodies and per-kind action cards (teacher only); narration lip-flap (card 635); eyelines ~90 % lens vs Rick ~55 %.
+- Readiness: ~40 % today, ~60-65 % wired (A/READINESS_ESTIMATE_2026-12-08.md). Recommendation: 20-30 s pilot before full 2K.
+
+## AQ.49 (2026-12-08 04:39Z, sets thread): S97-S102
+- FOUND: blind readers identify our sets 18/18; closeness ~45 % (interiors ~60-65, day exteriors ~25-35).
+- CLOSED: camera-side walls bare (living room), shop window showed tin facade, glow-plane rectangle, flat interior fill (key spot + cast-only fill), flat night sky (moon/fog/bloom), small round day clouds, plain tin walls and lamp posts on the day street.
+- OPEN: snow/water planes uniform; wide framing with empty lower third; generic cloned dressing; style consistency interiors vs exteriors; motion untested.
+
+## AQ.50 (2026-12-08 04:58Z, sets thread): S103-S104
+- CLOSED: flat water plane (WRIPPLE), uniform snow sidewalk (SNOWLIFE), oversized moon.
+- MEASURED: matched blind check 35 % -> 53 %; ours still identified 6/6.
+- OPEN: coherent stylised material look (photoreal Poly Haven furniture vs clean exteriors), painterly clouds, medium framing (builder), regular footprints, pure primary facades.
+
+## AS.1 (2026-12-08 05:50Z, faces thread): face2 rebuild, final-card face QA, FM1
+- FOUND: owner's face faults (worried/nervous/smug/sigh/look-up/blink brows, cheesy grin double brows, queasy no face, sad tilt extra mouth) all trace to whole-frame traces; 39/76 raw traces fail a part count.
+- CLOSED: every non-glasses face rebuilt from labelled parts (face2); final-card checker qa.py; checker-found faults fixed (brows under hat brims and fringes, grin into an eye, mouth on a moustache, open mouths on the chin, tears touching the laugh mouth, eye lines above cool shades, glossy and grey hair hiding brows). Front faces of all 18 non-glasses characters: 0 faults except 3 borderline (cry-laugh tear tip on a squeezed eye, which matches Rick, and one wide grin 5 px from a moustache).
+- CLOSED: face motion planner (facemotion.plan) to FM1/G151 numbers; one lid source in rickpack (tkrtgf ab9f9dd); narration keeps mouths shut (635). Rule 636 owner-approved 05:20Z.
+- OPEN: head sway/bob channel not keyed in rickpack (hp carries react/roll); listener clips slightly too still (11 % drawing-change vs Rick 15-45 %); glasses kinds (costume thread); tsar uses banned 'sideburns' (333b).
+
+## AP.28 (2026-12-08 06:20Z, gap-audit thread, G172-G174 + wind-down state)
+- CLOSED: per-kind action cards (G172), sit/stand direction bug, face2 wired with facemotion as the single face source (G174), listener eyelines (front head + pupils to the speaker), rules 635/636 approved.
+- OPEN for the next session: the pilot (Reykjavik thread, owner-approved 04:54Z) is the judge, so fold its findings first. Also open: facemotion head channel unkeyed; turned face2 cards still fault (faces thread); shot planner unvalidated (use the 3-framings default); sitting with no seat reads small; hunched/kneeling work bodies not re-checked on non-teacher kinds.
+
+## AT.1 (2026-12-09 19:10Z, thread "Resume Rick-style video work": doc audit on resume)
+- Checked: rulebook (tkrtgf 0799c1f, rules to 674 + 633-636), guide v2.50 c9a7d745, gap report AP.28/AS.1 ab04fd5c, both task prompts, project memory. Hashes matched RESUME's last lines, so no thread wrote after the Dec 8 pause.
+- Rulebook is coherent: old text stays for history, retirements live in 572, 572a, 604 and 651. Rule numbers 658-669 (sets) and 675-689 (costumes) are reserved, not approved.
+- CONFLICT FIXED: both task prompts still carried older owner-taste sections (326a look menu, six-look limit, AK.1 no-ducking + melodic house/punchy bass, BB 472/474/475/435, BE.5/BF 532 scene count) above the later sections that retire them. Builders reading top-down could follow them. A PRECEDENCE INDEX now sits near the top of both files (backups *_backup_2026-12-09_pre-precedence-index.txt) and lists every retired or amended section with its replacement.
+- CONFLICT FIXED: project memory index lines that still stated retired rules (music defaults, 326a looks, higher-activity pacing 435, drone joins/2 s beats, edge density 28 %) are marked retired.
+- No other contradictions found; open work unchanged from AP.28 (pilot fixes, face2 3/4 faults, facemotion head channel, sitting/kneeling, flat hats, sets lighting).
+
+## AU.1
+2026-12-09 19:35Z faces+costumes thread (code mvp-media claude/project-thread-ygfz4h 6fa71c7 = face2 r31vd4 + costumes 3xxwx9).
+- FACE 3/4 FAULTS (open since AS.1): cause = placement checked on the FRONT card only; at L/R the feature group slides by the turn (measured ~-95 px at L2 on teacher) while hair/outline slide less. FIX face2.angle_fit: per-angle empty card -> hairline + distance-to-outline in face coords; slide toward centre (<=60 px) then narrow (mouth >=0.6). kidS L2+R2 qa faults 103 -> 18; the rest seen by eye = qa false positives on the shaded lower cheek / red flush (open: make qa compare against the blank card's own pixels).
+- side_eye: traced mouth was a broken stub -> drawn off-centre tick. Rick side-eye frames 03_00352, 04_00389.
+- HEAD CHANNEL (open since AP.28 "facemotion head channel not keyed"): headbob.py keys facemotion sway/bob ADDITIVELY on hp (react keys kept); writes hp['f2ang'] (face angle runs) for head-worn 3D items. Not yet run in a build.
+- FLAT HATS (open): guestM top hat (Rick #23 t48.8, cream crown + cream brim + black band) and boyF trucker (Rick #24) now 3D (hat3d_rick.py strip + post-pass; yaw per face angle). LESSON: on an eye-level camera a flat-ish brim shows only its dark underside: dip the brim front so its cream top faces the lens (Rick draws the brim as a light ellipse).
+- ROLE-CORRECT (rule 604 message + owner pilot note "police officer posting mail"): postman = Rick police uniform minus stars + satchel strap + plain navy conductor cap [INFERRED, Rick has no postman].
+- FACIAL HAIR AT 3/4 (open): turn16 foreshortens the far half (1-0.45|TD|/127) [INFERRED numbers].
+- OWNER SHEET (rule 329/330 style, real rig): https://claude.ai/artifact/9aHXsbY7XC8SR1LZQ4JPxk, 84 faces F + 3/4 beside Rick crops (31 without a Rick frame of that exact face, labelled). Cards for Reykjavik wait for the owner's yes/no.
+
+## AV.1 (2026-12-09 19:26Z, thread "Make sets look like Rick's")
+Sky: sphere puffs -> painted streak layer (closed for the presets). Day sky navy -> azure (closed). Interior grade cool -> warm golden (closed). Street framing wide/empty -> medium (closed in the preset; builders must keep it per shot). OPEN: primary-paint facades and plain box buildings, flat snow ground, flat water without reflections, sparse foregrounds. Blind closeness 60-65 % (S107).
+
+## AV.2 (2026-12-09 19:40Z, sets thread)
+Owner-found fault: BAKARÍ blade sign half-hidden behind the shop fascia (no probe caught it). Fixed in the kit (fit_text, signs kept clear of the shopfront). Gap: lettering needs a per-still 2x zoom word check (guide v2.53). Open: blobby curb snow banks in the reverse view.
+
+## AV.3 (2026-12-09 19:47Z, sets thread)
+Blind round 7: 3/3 pairs fooled (content not matched, see FINDINGS S109). Curb snow blobs closed. Day water calmer/reflective. Open: box buildings (trims/siding/signage variety), fuller near-corner foregrounds, interior foreground occluder kept (reader praised it).
+
+## AT.2 (2026-12-09 ~20:00Z, resume thread: Reykjavik pilot v2 = post-passes on rvk6p)
+- Owner pilot notes FIXED on stills (cloud, 25 %): S06 bookseller off the crate (crate + basket moved), S09 lever now pulled DOWN by the printer's hand keyed on the handle (lever no longer moves by itself in S10), S10 printer clear of the press side, S11 postman mirrored so he faces his walk, S12 family on the sofa edge with seated cards made from their CURRENT outfits (old bodysit cards had stale outfits = the "clothes change"), candles moved out of dad's pen line, PRENTSMIDJA sign hidden where the frame edge cut it (lettering rule AV.2).
+- OPEN: bald fisherman (S07) waits on the faces/costumes thread's hair16/face2 cards; seated pose is still a straight-leg card at 78 % leg length, not Rick's knees-forward sit (G155 sit legs need the rickpack build); sound167 not wired (no SFX bank on disk).
+- LESSON: the full Reykjavik rebuild is not reproducible from git (cast libraries live only in an ephemeral /root/cc; motion.py and kit versions drifted). Builders must push a tar of the cast texture library and the exact src snapshot with every render package, or the next session can only post-pass the last blend.
+
+## AU.2 (Dec 9 2026 21:05Z, faces/costumes thread): owner yes/no round 1 -> 80 YES, 8 NO; all 8 redone
+- NO faces (dazed, hypnotized_lids, look_down, look_up, skeptical, sleepy): owner reason "lack of concrete emotion". Fix = draw the cue Rick uses for that emotion, not a generic eye/brow mix: ring eyes under heavy lids + sweat drop (dazed, #03_01618), red spirals under lids (hypnotized_lids, #24_01621), big ring eyes pupils up (look_up, #24_00021), ring eyes under lids looking down (look_down), half lids + one brow up + one-sided smirk (skeptical, #03_01334), heavy lids + small o (sleepy). face2.py eye kinds ringlid/spirallid/ringup, sweat(), mouth 'smirk'.
+- NO hats/costumes ("lack direct copying of Rick... bodies, costumes and hair off"): our top hat had a CREAM brim (Rick #23 brim is black); our trucker was tipped sideways with a red mesh back (Rick #24 t20/t21/t34 = white crown, red piping, red peak worn forward). Outfits re-measured on full-res frames: #23 buttons r .068 torso width (ours .033), rose r .16 (ours .045) with leaves; #24 collar, placket with white buttons, chest pocket with pens (ours had a red tag Rick does not have); Rick brown side hair / bob, brown moustache, thin black legs.
+- LESSON: a costume auto-trace of one Rick frame is not a copy: re-measure every detail's size and position on the full-res frame (u,v in his torso box) and compare side by side before showing the owner. Round-2 sheet https://claude.ai/artifact/T9FfABLVa3fPE61RsWief9, code mvp-media ygfz4h dc38e9d.
+
+## AW.1 (Dec 9 2026 21:16Z, narrator thread): Rick narrator vs our Drew (measured, demucs vocal stems of #10 #22 #25 vs Reykjavik vo_final)
+- Rick: F0 median 173-204 Hz (p95 ~320), 3.55-3.73 w/s, NO pauses >=0.3 s (silence 1-6 %), bass 80-250 Hz +7..+8 dB vs 250-1k, 2-4 kHz -17..-18 dB, crest 14.6-14.9 dB (heavily compressed). Ours (Drew): 163 Hz, 3.57 w/s, 22 pauses/min >=0.3 s (19 % silent), +3.5 dB, -11.5 dB, crest 21 dB. Demucs on our own mix moved our numbers <1 dB / 3 Hz, so gaps are real [rule-grade on 3 videos, one measurer].
+- Voice ID: ECAPA voice-print vs 3,467 ElevenLabs male EN library previews; same-voice calibration (Drew preview vs Drew VO) 0.69; Rick self 0.93-0.96; best library = Haseeb - Social Media & App (DfyC3OvvfERKzYGchkdL) 0.557 raw, 0.56 after chain; Drew 0.39. No confirmed library match [Rick voice likely private/custom].
+- Chain (handoff/2026-12-09_narrator/rickify.py): cap silences to 0.14 s, match-EQ to Rick LTAS (clamp +-9 dB), comp 4:1 -24 dB + limiter, -14 LUFS. Owner choice pending: A Haseeb+chain (rec), B Drew+chain, C voice design. Page https://claude.ai/artifact/SviXfGjKmFFab7QAuXvayD
+
+## AU.3 (Dec 9 2026 21:25Z, faces/costumes thread): whole pilot cast re-checked against Rick sources
+- The owner-facing rig sheet was built WITHOUT the build's costume switches (SIL16CAP/674/SHADE16/LEGINK16...), so it showed old egg torsos the build no longer renders. LESSON: every owner sheet must load the same switches as the build (rigsheet gentex STYLE16=1).
+- Body builds were wrong vs Rick for 4 kinds (body16.py): fishwife slim (Rick #06 torso 0.62 HW, chin-hem 0.94 HW), organbuilder/grandma average, postman stocky like Rick's policeman #13.
+- 4 kinds used flat hat cards or no hat where Rick's source wears a 3D hat: sailor bandana (#15), organbuilder striped cap + brown side hair (#03), gent captain bicorne (#04), choirman bowler (#03). Now 3D via hat3d_rick.post (rule 672). This also explains the owner's pilot note "man on ship has no hair". Code ygfz4h f1a3517.
+
+## AU.4 (Dec 9 2026 22:05Z, faces/costumes thread): owner round 2 -> 7 YES, 14 NO; round 3 built
+- YES: sailor, organbuilder, gent, choirman, teacher, teen costumes, boyF cap+outfit. NO: the 6 faces again, guestM suit+hair, guestM top hat, womanS, singerM, fishwife, grandma, postman, guestW costumes.
+- Owner reasons: new faces were NOT in the style of the 80 approved faces and still did not read (sleepy not sleepy, dazed not dazed). LESSON: build new expressions only from the APPROVED part drawings (ring / spiral / lid eyes, brow bank, mouth bank) and exaggerate the cue (pupils apart + wavy mouth = dazed; near-shut lids + yawn + Zs = sleepy [INFERRED cue]); never introduce a new eye drawing style for one face.
+- "Costumes lack the details that Rick always has; hairstyles lack details and texture gradient; costumes lack depth." Rick garments: cylinder gradient (both sides darker, under-head band), seams/pockets/collars/lapels/ribs in a DARKER TONE OF THE CLOTH; Rick hair: light-to-dark gradient, darker strand strokes, a sheen stroke. Module costumes16/depth/depth16.py (wraps cast.body + cast.head; DEPTH16=0 off). guestM moustache = Rick's traced spiral_handlebar_tycoon (fh16, #23 t48); fh16 never climbs above eye bottom PT+650. Top hat: matte crown, band 0.16 D with two grey stripes, brim top cream / edge + underside black.
+- Round-3 page https://claude.ai/artifact/UinQ3gVFdjdJV8HAY7p2Xy.
+
+## AV.4 (2026-12-09 22:03Z, sets thread)
+Blind round 10: both night sets fooled the reader; interiors 65-70 % (caught). Open for interiors: contrast, pressed-tin/patterned ceilings, wall clutter, bold contrasting colour blocks. Rounds 5-10: 9/18 fooled.
+
+## AU.5 (Dec 9 2026 22:50Z): owner round 3 -> 14 YES, 0 NO. Whole pilot cast (faces + costumes) approved; code ygfz4h 0a59887 is the standard (STYLE16 + body16 + hat3d_rick + depth16 + fh16).
+
+
+### AW.2 (2026-12-09 23:30Z, narrator thread): narrator gap closed to 0.63 voice-print, owner APPROVED
+Gap: our narrator (Drew) read lower, paused 22/min, brighter, peakier than Rick. Closed by: Narrator voice (owner Dec 9 2026 23:24Z, "This will be the narrator we use from now on for ALL future videos"): ElevenLabs designed voice "MVP Narrator (Rick-style)" Aq10mIsYczmkxnkgtcvX on eleven_v4, open tag [energetic, playful storytelling] (other tags as before). Every take goes through handoff/2026-12-09_narrator/rickvo.sh = rickify.py (silences capped 0.14 s, match-EQ to Rick LTAS, comp 4:1, -14 LUFS) then asetrate 0.94 resample (pitch+formants down ~1 st, pace kept). Measured on the approved take: voice-print 0.631 vs Rick (Drew 0.39, same-voice ~0.69), F0 median 200 Hz (Rick 173-204), pause share 0.9 %, crest 12.8 dB. eleven_v3 scored worse (0.54). Drew q0IMILNRPxOgtBTS4taI and flow jaEXocN5uGsKgkjJMDwq are RETIRED; every older Drew line (rulebook S3, 8, 338 pace numbers measured on Drew) is superseded; re-measure raw pace on the new voice before the first build. The Rick clone Pq4c50Q2qu1tLhh5sLT5 is locked by ElevenLabs verification: never use or work around it. Page https://claude.ai/artifact/Sy9BzGF1bCzucABXtv74pE. Remaining gap: 0.63 vs ~0.69 same-voice level; crest 12.8 vs Rick ~15 dB (slightly more squashed).
+
+## AX.1 (2026-12-09 23:55Z, motion thread "Make motion and camera match Rick"): pilot motion post-passes (mvp-media 7vfm7p 2b3cfce, render-test/rvk7/)
+- Sitting: the owner's 0:20 fault (family not ON the sofa) survived pilot v2 because rvk7patch set root location.y while y was KEYED. LESSON (all post-passes): shift fcurve keys; never set .location on an animated object. sitfix.py puts each seated card's hem on the measured seat top at the seat front; mksit2.py redraws seated legs like Rick #02 49.80-50.27 (knees bowed out, shins back in, own outfit). Stills: reads as seated.
+- Eyelines (G110: Rick lens ~55 %, partner ~30 %; ours ~90 % lens): eyeline.py swaps each shown face for a pupil-look variant of the SAME approved face2 card (look +-0.035 W, head unchanged); non-leads look at the lead, the lead at its partner for 60 % of the shot then the lens. Pilot: S06, S11, S12 (31 cards). INFERRED split; numbers from G110 (~35 frames).
+- Lever (0:12): hand was on the handle but the handle sat at the head, so the arm hid behind the head card. leverfix.py moves the printer so the arm shows. Check: any keyed hand contact must be visible in camera, not just correct in 3D.
+- Inserts (G104): S10 close-up ran 0.43 m at f/1.8 = 1.5 s of blur. insertfix.py: f-stop floor 5.6, camera >= 0.75 m from its DOF target. The insert still frames the platen underside; a Rick insert shows the hand + the printed sheet (open).
+- Not done: ~3 framings/sentence needs VO timing (pilot is silent) -> camplan in the full build; kneel/hunch had no pilot case left after rvk7patch.
+
+## AV.5 (2026-12-09 23:56Z, sets thread): blind round 11 = 0/4 fooled; interior grade de-oranged, darker floor/edges; street reframed; default-on set post-pass for built blends (FINDINGS S128, mvp-media yzrarr f71c543 + 448fc0c). Open: snow lower third still plain, harbour water/wood generic, pilot living room is evenly lit (needs rebuild from the livingroom preset, not a post-pass).
+
+## AT.3 (Dec 10 2026 00:20Z, pilot thread "Resume Rick-style video work"): pilot v2 render faults + sound v2 + default build path
+- rvk7p v2 rendered with BLANK WHITE characters: Freestyle hatink layer disabled -> its socket feeds white into C16_hatink_over (alpha = char mask). Fix nofs.py bypass (5kt6vs 234b247). Never just disable a comp-fed view layer.
+- Owner Dec 9 5:54 PM CT on v2: (a) S12 arms "tweaking": page-turn keys move hand targets 0.15-0.2 m in 3 f -> arm cards sweep across the torso; seated Rick readers hold still -> s12fix holds seated hands at rest. (b) "table glitch" (3rd report): N_journal plane coplanar with the coffee-table top (z 0.37) = z-fight; lifted 12 mm, de-glowed. Lesson: flat props >= 10 mm above their surface; probe coplanar pairs before render.
+- Keyed-property trap again (sitfix, motion thread): setting .location on an animated root does nothing; post-passes shift fcurve keys.
+- rvk7f chain failed: git archive FETCH_HEAD inside a PC worktree resolved to the wrong ref -> pin shas in chains.
+- SOUND v2: narrator 690 take A (0 pauses) rubberband 1.0572 -> 56.50 s, 3.54 w/s; word drift vs the built timeline median +0.05 s, max 0.46 s (drop-in, no re-time). sound167 4 cues + 3 stingers + 34 SFX (CC0 bank handoff/sfxbank_cc0), -14 LUFS, bed -40.6 dBFS, rule 628 PASS; measured SFX 45/min on stems (> Rick 35) -> thin next round.
+- DEFAULT_BUILD.md v0.1 (5kt6vs render-test/rvk7): one ON-by-default path, steps 0-9 with owning threads (owner goal: concrete repeatable recipe).
+
+### AX.2 (2026-12-10 00:30Z, motion thread): round 2 (mvp-media 7vfm7p)
+- Framing vs Rick measured on the narrator-690 words (pilot S04-S12): ~0.9-1.8 framings/s (cuts + >25 % size changes), i.e. at or above Rick's ~3 per ~3 s sentence. No framing pass needed for the pilot; the S10 macro push was the excess (fixed below).
+- pressinsert.py: S10 rebuilt to G104 grammar: tight top-down on the BÓKATÍÐINDI 1944 sheet, own arm (ink line + mitten) enters 587, pull ends ON "out," 636, 12 f crane/pull-back lands on "The" 650 with the journal held up to the lens. LESSONS: a lifted sheet must rise clear of the bed edge before it rotates (it cut through the bed); paper with emission 0.35 blows to pure white in a close-up (emission off, room light only).
+- s12calm.py: page-turn hands jumped 0.23 m in one frame (owner "arms tweaking"); Gaussian sigma 4 f + 0.06 m/f cap = still seated hands (Rick seated bodies frozen). '?' FX card was half inside the table (centre 1.6 cm above the top for a 10 cm card): FX cards sit with their bottom >= 6 cm above a surface.
+- Kneel/bend tests (handoff/2026-12-09_motion/kneel_bend_vs_rick.jpg, judgement): mkkneel card (thighs near-vertical toward the lens, shins splayed out along the ground, Rick #10) reads as a low kneel only up close, ~50 %; on a mound it hides. Bend = lean empty 40 deg + head -0.6x counter-tilt + hands to ~0.4 m side / 0.28 m up, ~40 % vs Rick #22: above ~40 deg the torso card opens a gap at the hip (legs are fixed noodles), and Rick's deep reach is a 3/4-back crouch with the head down, which our front card can't show. Rick pre-poses deep crouches at a cut (G134 4/6); builders should cut to a pre-posed close/low framing rather than animate a deep bend.
+
+### AX.3 (2026-12-10 00:50Z, motion thread): pre-posed deep poses (decision: cut to a held deep pose, never animate into it; Rick G134 4/6, rule 604)
+- mkpose.py (7vfm7p) draws a LEGS card for <ch>_body_blegs that starts at the hip points ROTATED with <ch>_lean (pivot 0.62 m), so the torso and legs stay joined at any lean. LESSON: the card's image x is MIRRORED vs world x on our rig: generate the card with -LEAN for a rig lean of +LEAN.
+- Recipes (tests/posetest.py on the pilot rig, sheet handoff/2026-12-09_motion/preposed_kneel_crouch_vs_rick.jpg, judgement): KNEEL (Rick #10) = mkpose kneel, root drop 0.443 m, lean 0, close medium camera ~1.5 m at chest height 35 mm: ~70 %. CROUCH (Rick #13) = mkpose crouch at -70 (rig lean +-70), drop 0.272 m, head counter-tilt 0.6 x lean (net ~28 deg), hands planted ~0.6 m ahead on the floor, LOW camera (0.1 m up, 1.1 m off, 28 mm) framed on the head so the body recedes behind it: ~65-70 %. Earlier animated bend tops out ~40 % (hip gap > 40 deg).
+- Builder rule (INFERRED from G134 + these tests): a deep kneel/crouch/duck appears at a cut, already held, framed close or low; an in-shot bend stays <= 40 deg (G134 #22 reach).
+
+## AV.6 (2026-12-10 00:22Z, sets thread): finish vignette bug (tiny sharp centre ellipse + flat darkening since 8460fba) fixed in mvp-media yzrarr f50fbce; pilot blends need the post-pass re-run. FINDINGS S130.
+
+## AX.4 (2026-12-10, motion thread "Make motion and camera match Rick"): walk head bob + gesture timing post-passes
+- Measured on the pilot (cloud, rvk7f_day.blend): walking head bob 0.017 head-widths (HW) peak-to-peak on S11 postman vs Rick G67 0.06 (#19 stroll) to 0.22 (#07 strut). Raised-arm gestures (gest.py, 25.7 s, 57 events): rises 7-16 f, end pose held median ~11 f; Rick G75 rises 3 f (energetic) / 5-6 f (calm), holds median 24 f (guide x.875). Camera kinetics and framing rate were already Rick-like (AX.2), gesture count (~2.2/s over all visible characters) and kinds (~24) are not short of Rick.
+- walkbob.py (mvp-media 7vfm7p 82a8775): bob once per step, low on contact, nod 4 deg lagging 1.5 f; A = 0.15 HW brisk, 0.08 other gaits (INFERRED between the two measured walks). Postman now 0.164 HW p2p. LESSON: _SHW shadow twins SHARE the action of their source object; a pass that keys both doubles the motion (first run gave 0.31 HW). Dedupe by action name in every post-pass.
+- gestsnap.py (f79e9a8): replays each 7-16 f rise in 5 f and holds the end pose for the freed frames (nothing later moves). Skips S09/S10 (contact) and S12 (s12calm). 68 gestures re-timed in the day blend. Sheet handoff/2026-12-09_motion/gestsnap_before_after_S06.jpg.
+- Both ON by default; DEFAULT_BUILD step 4 order: sitfix, leverfix, insertfix, pressinsert, eyeline, walkbob, gestsnap.
+
+## AV.7 (2026-12-10 00:56Z, sets thread): blind round 14 at 720 px: street + day harbour fooled the reader; interiors 55-60 %. Blind stills must be >= 720 px (S134).
+
+## AX.5 (2026-12-10, motion thread): hunch pose recipe
+- Rick hunches (catalog ALL.tsv: #01 22.0, #03 18.0, #13 23.5, #14 18.0, #25 17.5/18.0; G159 tool work): torso ~15-20 deg forward, knees softly bent, hands at belly/chest or on the carried item, head forward; sneaks glide with no head bob (G159), so walkbob must NOT run on a sneak.
+- mkpose.py hunch mode (7vfm7p 4f5d7b1): legs card from the rotated hip points, knees forward under the lean, feet planted, root drop 0.057 m. Recipe in tests/posetest.py header (S11 grandma rig, ~65 % vs #25/#03 by judgement; sheet handoff/2026-12-09_motion/hunch_vs_rick.jpg). Unlike the crouch note in AX.3, the card lean SIGN matched the rig lean here: check that the knees bend under the torso lean on a still and flip if not.
+- Not applied to the pilot (no hunch beat in S04-S12); for the next build: tool work (printer at the press) and any sneak beat.
+
+## AX.6 (2026-12-10 01:20Z, motion thread): OWNER CORRECTION, Rick #10 is a GROUND SIT, not a kneel
+- Owner 7:12 PM CT: "The kneel pose you're relying on is actually Rick's character just seated. His legs come out naturally fully ... protruded onto the terrain in front of him." AX.3's mkpose 'kneel' (thighs short, knees on the ground) was a misread; SUPERSEDED.
+- tests/groundsit.py (7vfm7p 609482e): root drops until the hips touch the floor (S11 grandma 0.699 m); the straight legs card (+_SHW) is hinged flat about the hip line, feet toward the lens, shortened LEGK 0.6; camera low (~0.45 m, 1.25 m out, 35 mm) so the legs foreshorten like #10. Sheet handoff/2026-12-09_motion/groundsit_vs_rick10.jpg. Remaining gap: Rick's arms hold the prop at the belly (arms visible), rounder torso bottom.
+- LESSON: classify a Rick pose from where the HIPS are (on the ground = sit) before naming it; check with the owner's eye on the ref, not from the leg shape alone. Crouch (#13) and hunch recipes stand.
+
+## AX.7 (2026-12-10, motion thread): camera whips on stressed words (camkick)
+- kineticcheck on pilot v2 (rvk7p_pilot_v2_sound_S04-S12.mp4): move 84.2, burst 12.0 (Rick median 17), p90 21.9, maxgap 5.93 s (S11-S12; Rick state change every 1.6-3.5 s), plus ~7 s of near-still camera over S07 end-S10 (S10 since rebuilt by pressinsert).
+- camkick.py (7vfm7p f1b0991): eased arc (24 deg about the target's vertical axis) + 10 % push over 10 f, LANDING on a stressed narration word, new angle kept for the rest of the shot. Safety: target and every head keep line of sight (a floor lamp swung across grandma in S12 on the first try), and every head in frame stays in frame (S11 lost the postman at 24 deg -> 12 deg in 5 f, same whip speed). Cloud clips: 4-7 frames >= 20 px/f per kick. Kicks S07 452, S08 517, S11 746, S12 814; whoosh cues 442/507/741/804. A kick on top of an existing push (S12 868) cut characters out: do not stack.
+
+## AX.8 (2026-12-10, motion thread): 3D hats leak into every shot (HATS70)
+- Found while auditing prop contact: hat3d_rick.post links each 3D hat to CHR_<shot> AND a top-level HATS70 collection; per-shot renders exclude only other CHR_/SHC_, so all 80 hat objects render in every shot (S06 f360: S07 fisherman's bowler floating in the sky). Fix hatsleak.py (7vfm7p 9528234) excludes HATS70; sheet handoff/2026-12-09_motion/hatsleak_S06_before_after.jpg. Root fix belongs in hat3d_rick.post (ygfz4h).
+- LESSON / probe for every builder: after any post-pass that ADDS objects, list each rendered shot's visible meshes whose name prefix is another shot (w2c in frame) -> must be zero.
+- Prop audit: all pilot held props are hand-variant cards (hand_books/songbook/bag/pen/readbook = Rick's mitten-over-object, 2g-1); no hand-prop drift possible. No passes/handovers in the pilot.
+
+## AX.9 (2026-12-10 ~01:45Z, motion thread): OWNER round 2 on the ground sit -> groundsit v2
+- Owner 7:26 PM CT on v1 (flat legs card laid on the ground): "The holes for his legs are inside his body, his legs are circular for the most part, and his feet point up. Your legs make the legs seem 2D. The rest of the lower body is also cut off ... trial and error until you get it perfect."
+- Rick #10 24.1-25.0 at full res: the full capsule torso sits on the ground (round bottom visible); two leg holes INSIDE the lower torso ~14 cm up; legs are thin round tubes in flat dark ink (no shading) running toward the lens; feet point UP (heel down, short up-stroke); one leg in a V, one straight.
+- tests/groundsit.py v2 (7vfm7p 123f4c4, v1 kept as groundsit_v1.py): legs card hidden; root dropped so the TORSO card's bottom row (505) touches the floor; two bevelled curve tubes (r 0.013, emission ink 0.012/0.012/0.024) from holes 0.14 m up, +-0.065 m, out 0.30 m along the ground (splay .12), foot 0.09 m up. 8 test rounds; sheet handoff/2026-12-09_motion/groundsit_v2_vs_rick10.jpg (front + 3/4). Left: Rick's chest-held board and longer capsule (design).
+- LESSON: compare at FULL resolution crops of the body part (holes, leg shape, feet), not thumbnails; a flat card on the ground reads 2D, real tubes in flat ink read like Rick.
+
+## AX.10 (2026-12-10, motion thread): Rick #13 "crouch" is a PRONE PEEK (re-read at full res after the owner's #10 correction)
+- Rick #13 15.3-16.2 ("The officer looks under the couch"): floor-level camera; the officer's head rests just above the floor, tilted ~30 deg; the body lies flat AWAY from the lens, so it is hidden behind the head; one arm comes down from under the chin to a mitten on the floor. AX.3's crouch card (torso pitched over bent legs) was a misread like #10.
+- tests/prone.py (7vfm7p d1a4a0c): bake + drop the root's LOCKED_TRACK billboard (else the pitch is undone), pitch the body 90 deg away about the feet (flat = edge-on to the floor camera = hidden), re-stand ONLY the head card facing the lens with a 30 deg roll and sink it to the floor (HEADSINK .12 HW card margin), move the shoulders (ap) under the head so the arm comes from under the chin, hand on the floor (ray-cast floor height). 12 rounds; sheet handoff/2026-12-09_motion/prone_peek_vs_rick13.jpg.
+- LESSONS: (1) character roots carry a LOCKED_TRACK to the camera: bake it before any whole-body rotation; (2) update the view layer after setting .location before reading matrix_world; (3) re-check every Rick pose we named by eye at full res (two of two "deep poses" were misread).

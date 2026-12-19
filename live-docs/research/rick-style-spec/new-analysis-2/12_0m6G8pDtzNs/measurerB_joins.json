@@ -1,0 +1,1110 @@
+{
+ "video": "12_0m6G8pDtzNs",
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg",
+  "sheet_f0433-0456.jpg",
+  "sheet_f0457-0480.jpg",
+  "sheet_f0481-0504.jpg",
+  "sheet_f0505-0528.jpg",
+  "sheet_f0529-0552.jpg",
+  "sheet_f0553-0576.jpg",
+  "sheet_f0577-0600.jpg",
+  "sheet_f0601-0624.jpg",
+  "sheet_f0625-0648.jpg",
+  "sheet_f0649-0672.jpg",
+  "sheet_f0673-0696.jpg",
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg",
+  "sheet_f0745-0768.jpg",
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg",
+  "sheet_f0817-0840.jpg",
+  "sheet_f0841-0864.jpg",
+  "sheet_f0865-0888.jpg",
+  "sheet_f0889-0912.jpg",
+  "sheet_f0913-0936.jpg",
+  "sheet_f0937-0960.jpg",
+  "sheet_f0961-0984.jpg",
+  "sheet_f0985-1008.jpg",
+  "sheet_f1009-1032.jpg",
+  "sheet_f1033-1056.jpg",
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg",
+  "sheet_f1105-1128.jpg",
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg",
+  "sheet_f1249-1272.jpg",
+  "sheet_f1273-1296.jpg",
+  "sheet_f1297-1320.jpg",
+  "sheet_f1321-1344.jpg",
+  "sheet_f1345-1368.jpg",
+  "sheet_f1369-1392.jpg",
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg",
+  "sheet_f1489-1512.jpg",
+  "sheet_f1513-1536.jpg",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg",
+  "sheet_f1585-1608.jpg",
+  "sheet_f1609-1632.jpg",
+  "sheet_f1633-1656.jpg",
+  "sheet_f1657-1680.jpg",
+  "sheet_f1681-1704.jpg",
+  "sheet_f1705-1728.jpg",
+  "sheet_f1729-1752.jpg",
+  "sheet_f1753-1776.jpg",
+  "sheet_f1777-1800.jpg",
+  "sheet_f1801-1815.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 39,
+   "len_f": 0,
+   "type": "hidden cut (under explosion/camera rise)"
+  },
+  {
+   "first_blend_frame": 73,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 137,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 234,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 281,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 411,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 483,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 523,
+   "len_f": 5,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 576,
+   "len_f": 4,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 601,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 640,
+   "len_f": 9,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 756,
+   "len_f": 0,
+   "type": "hidden cut (phone zoom to full-screen screen)"
+  },
+  {
+   "first_blend_frame": 769,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 859,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 998,
+   "len_f": 9,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1092,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1183,
+   "len_f": 11,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1275,
+   "len_f": 10,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1356,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1425,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1484,
+   "len_f": 10,
+   "type": "match dissolve"
+  }
+ ],
+ "captions": [
+  {
+   "on": 1,
+   "off": 6,
+   "text": "It's"
+  },
+  {
+   "on": 7,
+   "off": 27,
+   "text": "impossible"
+  },
+  {
+   "on": 28,
+   "off": 35,
+   "text": "to get"
+  },
+  {
+   "on": 36,
+   "off": 45,
+   "text": "fired"
+  },
+  {
+   "on": 46,
+   "off": 48,
+   "text": "in"
+  },
+  {
+   "on": 49,
+   "off": 64,
+   "text": "Japan,"
+  },
+  {
+   "on": 65,
+   "off": 69,
+   "text": "but"
+  },
+  {
+   "on": 70,
+   "off": 83,
+   "text": "companies"
+  },
+  {
+   "on": 84,
+   "off": 90,
+   "text": "found"
+  },
+  {
+   "on": 91,
+   "off": 103,
+   "text": "something"
+  },
+  {
+   "on": 104,
+   "off": 115,
+   "text": "way"
+  },
+  {
+   "on": 116,
+   "off": 129,
+   "text": "worse."
+  },
+  {
+   "on": 130,
+   "off": 144,
+   "text": "Imagine"
+  },
+  {
+   "on": 145,
+   "off": 147,
+   "text": "your"
+  },
+  {
+   "on": 148,
+   "off": 158,
+   "text": "boss"
+  },
+  {
+   "on": 159,
+   "off": 167,
+   "text": "walks"
+  },
+  {
+   "on": 168,
+   "off": 170,
+   "text": "you"
+  },
+  {
+   "on": 171,
+   "off": 178,
+   "text": "past"
+  },
+  {
+   "on": 179,
+   "off": 181,
+   "text": "your"
+  },
+  {
+   "on": 182,
+   "off": 192,
+   "text": "desk"
+  },
+  {
+   "on": 193,
+   "off": 199,
+   "text": "to a"
+  },
+  {
+   "on": 200,
+   "off": 213,
+   "text": "tiny"
+  },
+  {
+   "on": 214,
+   "off": 222,
+   "text": "room"
+  },
+  {
+   "on": 223,
+   "off": 227,
+   "text": "with"
+  },
+  {
+   "on": 228,
+   "off": 251,
+   "text": "no computer"
+  },
+  {
+   "on": 252,
+   "off": 263,
+   "text": "and no"
+  },
+  {
+   "on": 264,
+   "off": 276,
+   "text": "work,"
+  },
+  {
+   "on": 277,
+   "off": 285,
+   "text": "just a"
+  },
+  {
+   "on": 286,
+   "off": 296,
+   "text": "ticking"
+  },
+  {
+   "on": 297,
+   "off": 307,
+   "text": "clock"
+  },
+  {
+   "on": 308,
+   "off": 311,
+   "text": "and"
+  },
+  {
+   "on": 312,
+   "off": 321,
+   "text": "a guy"
+  },
+  {
+   "on": 322,
+   "off": 325,
+   "text": "with"
+  },
+  {
+   "on": 326,
+   "off": 329,
+   "text": "his"
+  },
+  {
+   "on": 330,
+   "off": 342,
+   "text": "feet up"
+  },
+  {
+   "on": 343,
+   "off": 357,
+   "text": "scrolling"
+  },
+  {
+   "on": 358,
+   "off": 360,
+   "text": "on"
+  },
+  {
+   "on": 361,
+   "off": 373,
+   "text": "his phone"
+  },
+  {
+   "on": 374,
+   "off": 377,
+   "text": "like"
+  },
+  {
+   "on": 378,
+   "off": 385,
+   "text": "he's on"
+  },
+  {
+   "on": 386,
+   "off": 405,
+   "text": "vacation."
+  },
+  {
+   "on": 406,
+   "off": 415,
+   "text": "Your new"
+  },
+  {
+   "on": 416,
+   "off": 430,
+   "text": "job,"
+  },
+  {
+   "on": 431,
+   "off": 441,
+   "text": "your boss"
+  },
+  {
+   "on": 442,
+   "off": 454,
+   "text": "says,"
+  },
+  {
+   "on": 455,
+   "off": 460,
+   "text": "is"
+  },
+  {
+   "on": 461,
+   "off": 478,
+   "text": "nothing."
+  },
+  {
+   "on": 479,
+   "off": 486,
+   "text": "Just"
+  },
+  {
+   "on": 487,
+   "off": 491,
+   "text": "sit"
+  },
+  {
+   "on": 492,
+   "off": 495,
+   "text": "here"
+  },
+  {
+   "on": 496,
+   "off": 503,
+   "text": "until"
+  },
+  {
+   "on": 504,
+   "off": 522,
+   "text": "six and"
+  },
+  {
+   "on": 523,
+   "off": 526,
+   "text": "you're"
+  },
+  {
+   "on": 527,
+   "off": 541,
+   "text": "thinking,"
+  },
+  {
+   "on": 542,
+   "off": 555,
+   "text": "Wait,"
+  },
+  {
+   "on": 556,
+   "off": 561,
+   "text": "I'm"
+  },
+  {
+   "on": 562,
+   "off": 567,
+   "text": "getting"
+  },
+  {
+   "on": 568,
+   "off": 577,
+   "text": "paid"
+  },
+  {
+   "on": 578,
+   "off": 582,
+   "text": "for"
+  },
+  {
+   "on": 583,
+   "off": 594,
+   "text": "this."
+  },
+  {
+   "on": 595,
+   "off": 600,
+   "text": "At"
+  },
+  {
+   "on": 601,
+   "off": 615,
+   "text": "first"
+  },
+  {
+   "on": 616,
+   "off": 623,
+   "text": "it's"
+  },
+  {
+   "on": 624,
+   "off": 646,
+   "text": "paradise."
+  },
+  {
+   "on": 647,
+   "off": 660,
+   "text": "Then"
+  },
+  {
+   "on": 661,
+   "off": 682,
+   "text": "your coworkers"
+  },
+  {
+   "on": 683,
+   "off": 690,
+   "text": "start"
+  },
+  {
+   "on": 691,
+   "off": 704,
+   "text": "staring"
+  },
+  {
+   "on": 705,
+   "off": 717,
+   "text": "when you walk"
+  },
+  {
+   "on": 718,
+   "off": 732,
+   "text": "past"
+  },
+  {
+   "on": 733,
+   "off": 738,
+   "text": "the"
+  },
+  {
+   "on": 739,
+   "off": 747,
+   "text": "emails"
+  },
+  {
+   "on": 748,
+   "off": 760,
+   "text": "stop."
+  },
+  {
+   "on": 761,
+   "off": 765,
+   "text": "And"
+  },
+  {
+   "on": 766,
+   "off": 785,
+   "text": "your old desk"
+  },
+  {
+   "on": 786,
+   "off": 796,
+   "text": "already"
+  },
+  {
+   "on": 797,
+   "off": 800,
+   "text": "has"
+  },
+  {
+   "on": 801,
+   "off": 809,
+   "text": "someone"
+  },
+  {
+   "on": 810,
+   "off": 818,
+   "text": "else's"
+  },
+  {
+   "on": 819,
+   "off": 828,
+   "text": "family"
+  },
+  {
+   "on": 829,
+   "off": 840,
+   "text": "photos"
+  },
+  {
+   "on": 841,
+   "off": 850,
+   "text": "on it."
+  },
+  {
+   "on": 851,
+   "off": 861,
+   "text": "Every"
+  },
+  {
+   "on": 862,
+   "off": 876,
+   "text": "Friday,"
+  },
+  {
+   "on": 877,
+   "off": 882,
+   "text": "your"
+  },
+  {
+   "on": 883,
+   "off": 890,
+   "text": "boss"
+  },
+  {
+   "on": 891,
+   "off": 900,
+   "text": "pops"
+  },
+  {
+   "on": 901,
+   "off": 909,
+   "text": "his head"
+  },
+  {
+   "on": 910,
+   "off": 912,
+   "text": "in"
+  },
+  {
+   "on": 913,
+   "off": 918,
+   "text": "with a"
+  },
+  {
+   "on": 919,
+   "off": 927,
+   "text": "big"
+  },
+  {
+   "on": 928,
+   "off": 940,
+   "text": "smile"
+  },
+  {
+   "on": 941,
+   "off": 952,
+   "text": "to ask"
+  },
+  {
+   "on": 953,
+   "off": 955,
+   "text": "how"
+  },
+  {
+   "on": 956,
+   "off": 959,
+   "text": "you're"
+  },
+  {
+   "on": 960,
+   "off": 971,
+   "text": "enjoying"
+  },
+  {
+   "on": 972,
+   "off": 973,
+   "text": "your"
+  },
+  {
+   "on": 974,
+   "off": 979,
+   "text": "new"
+  },
+  {
+   "on": 980,
+   "off": 991,
+   "text": "role."
+  },
+  {
+   "on": 992,
+   "off": 1008,
+   "text": "Still,"
+  },
+  {
+   "on": 1009,
+   "off": 1020,
+   "text": "the guy in"
+  },
+  {
+   "on": 1021,
+   "off": 1032,
+   "text": "the corner"
+  },
+  {
+   "on": 1033,
+   "off": 1036,
+   "text": "has"
+  },
+  {
+   "on": 1037,
+   "off": 1040,
+   "text": "been"
+  },
+  {
+   "on": 1041,
+   "off": 1047,
+   "text": "doing"
+  },
+  {
+   "on": 1048,
+   "off": 1052,
+   "text": "this"
+  },
+  {
+   "on": 1053,
+   "off": 1056,
+   "text": "for"
+  },
+  {
+   "on": 1057,
+   "off": 1068,
+   "text": "three"
+  },
+  {
+   "on": 1069,
+   "off": 1082,
+   "text": "years"
+  },
+  {
+   "on": 1083,
+   "off": 1087,
+   "text": "and"
+  },
+  {
+   "on": 1088,
+   "off": 1093,
+   "text": "looks"
+  },
+  {
+   "on": 1094,
+   "off": 1105,
+   "text": "happier"
+  },
+  {
+   "on": 1106,
+   "off": 1110,
+   "text": "than"
+  },
+  {
+   "on": 1111,
+   "off": 1124,
+   "text": "anyone"
+  },
+  {
+   "on": 1125,
+   "off": 1126,
+   "text": "in"
+  },
+  {
+   "on": 1127,
+   "off": 1143,
+   "text": "the building."
+  },
+  {
+   "on": 1144,
+   "off": 1155,
+   "text": "So"
+  },
+  {
+   "on": 1156,
+   "off": 1168,
+   "text": "if they want"
+  },
+  {
+   "on": 1169,
+   "off": 1176,
+   "text": "to pay"
+  },
+  {
+   "on": 1177,
+   "off": 1179,
+   "text": "you"
+  },
+  {
+   "on": 1180,
+   "off": 1186,
+   "text": "to do"
+  },
+  {
+   "on": 1187,
+   "off": 1198,
+   "text": "nothing,"
+  },
+  {
+   "on": 1199,
+   "off": 1215,
+   "text": "fine."
+  },
+  {
+   "on": 1216,
+   "off": 1220,
+   "text": "You"
+  },
+  {
+   "on": 1221,
+   "off": 1226,
+   "text": "kick"
+  },
+  {
+   "on": 1227,
+   "off": 1230,
+   "text": "your"
+  },
+  {
+   "on": 1231,
+   "off": 1241,
+   "text": "feet up"
+  },
+  {
+   "on": 1242,
+   "off": 1249,
+   "text": "right"
+  },
+  {
+   "on": 1250,
+   "off": 1256,
+   "text": "next"
+  },
+  {
+   "on": 1257,
+   "off": 1267,
+   "text": "to him."
+  },
+  {
+   "on": 1268,
+   "off": 1279,
+   "text": "Then"
+  },
+  {
+   "on": 1280,
+   "off": 1288,
+   "text": "one"
+  },
+  {
+   "on": 1289,
+   "off": 1303,
+   "text": "Monday"
+  },
+  {
+   "on": 1304,
+   "off": 1308,
+   "text": "you"
+  },
+  {
+   "on": 1309,
+   "off": 1326,
+   "text": "walk in"
+  },
+  {
+   "on": 1327,
+   "off": 1332,
+   "text": "and"
+  },
+  {
+   "on": 1333,
+   "off": 1336,
+   "text": "he's"
+  },
+  {
+   "on": 1337,
+   "off": 1350,
+   "text": "gone."
+  },
+  {
+   "on": 1351,
+   "off": 1357,
+   "text": "His"
+  },
+  {
+   "on": 1358,
+   "off": 1366,
+   "text": "chair"
+  },
+  {
+   "on": 1367,
+   "off": 1369,
+   "text": "is"
+  },
+  {
+   "on": 1370,
+   "off": 1378,
+   "text": "pushed"
+  },
+  {
+   "on": 1379,
+   "off": 1387,
+   "text": "in,"
+  },
+  {
+   "on": 1388,
+   "off": 1404,
+   "text": "his desk"
+  },
+  {
+   "on": 1405,
+   "off": 1408,
+   "text": "is"
+  },
+  {
+   "on": 1409,
+   "off": 1420,
+   "text": "cleared,"
+  },
+  {
+   "on": 1421,
+   "off": 1427,
+   "text": "and"
+  },
+  {
+   "on": 1428,
+   "off": 1441,
+   "text": "nobody"
+  },
+  {
+   "on": 1442,
+   "off": 1445,
+   "text": "will"
+  },
+  {
+   "on": 1446,
+   "off": 1454,
+   "text": "tell you"
+  },
+  {
+   "on": 1455,
+   "off": 1459,
+   "text": "where"
+  },
+  {
+   "on": 1460,
+   "off": 1462,
+   "text": "he"
+  },
+  {
+   "on": 1463,
+   "off": 1473,
+   "text": "went."
+  },
+  {
+   "on": 1474,
+   "off": 1476,
+   "text": "You"
+  },
+  {
+   "on": 1477,
+   "off": 1486,
+   "text": "see,"
+  },
+  {
+   "on": 1487,
+   "off": 1504,
+   "text": "Japanese"
+  },
+  {
+   "on": 1505,
+   "off": 1512,
+   "text": "law"
+  },
+  {
+   "on": 1513,
+   "off": 1520,
+   "text": "makes"
+  },
+  {
+   "on": 1521,
+   "off": 1522,
+   "text": "it"
+  },
+  {
+   "on": 1523,
+   "off": 1534,
+   "text": "almost"
+  },
+  {
+   "on": 1535,
+   "off": 1556,
+   "text": "impossible"
+  },
+  {
+   "on": 1557,
+   "off": 1568,
+   "text": "to fire"
+  },
+  {
+   "on": 1569,
+   "off": 1581,
+   "text": "someone,"
+  },
+  {
+   "on": 1582,
+   "off": 1585,
+   "text": "but"
+  },
+  {
+   "on": 1586,
+   "off": 1591,
+   "text": "there's"
+  },
+  {
+   "on": 1592,
+   "off": 1607,
+   "text": "no law"
+  },
+  {
+   "on": 1608,
+   "off": 1617,
+   "text": "against"
+  },
+  {
+   "on": 1618,
+   "off": 1625,
+   "text": "making"
+  },
+  {
+   "on": 1626,
+   "off": 1629,
+   "text": "them"
+  },
+  {
+   "on": 1630,
+   "off": 1649,
+   "text": "miserable."
+  },
+  {
+   "on": 1650,
+   "off": 1662,
+   "text": "So"
+  },
+  {
+   "on": 1663,
+   "off": 1675,
+   "text": "they take"
+  },
+  {
+   "on": 1676,
+   "off": 1681,
+   "text": "away"
+  },
+  {
+   "on": 1682,
+   "off": 1696,
+   "text": "your work"
+  },
+  {
+   "on": 1697,
+   "off": 1704,
+   "text": "and"
+  },
+  {
+   "on": 1705,
+   "off": 1724,
+   "text": "your friends"
+  },
+  {
+   "on": 1725,
+   "off": 1729,
+   "text": "and"
+  },
+  {
+   "on": 1730,
+   "off": 1737,
+   "text": "just"
+  },
+  {
+   "on": 1738,
+   "off": 1748,
+   "text": "wait"
+  },
+  {
+   "on": 1749,
+   "off": 1756,
+   "text": "because"
+  },
+  {
+   "on": 1757,
+   "off": 1772,
+   "text": "nobody"
+  },
+  {
+   "on": 1773,
+   "off": 1782,
+   "text": "can do"
+  },
+  {
+   "on": 1783,
+   "off": 1795,
+   "text": "nothing"
+  },
+  {
+   "on": 1796,
+   "off": 1815,
+   "text": "forever."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "n": 352,
+ "moves": [
+  {
+   "type": "drift",
+   "start_f": 12,
+   "end_f": 51,
+   "ease": "linear",
+   "delta": [
+    1.092,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "roll",
+   "start_f": 67,
+   "end_f": 83,
+   "ease": "ease-in-out",
+   "delta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.6354
+   ]
+  },
+  {
+   "type": "crash push",
+   "start_f": 98,
+   "end_f": 104,
+   "ease": "ease-in",
+   "delta": [
+    0.0,
+    0.0,
+    1.5099,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "crane",
+   "start_f": 113,
+   "end_f": 146,
+   "ease": "ease-out",
+   "delta": [
+    0.0,
+    -1.4797,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "orbit",
+   "start_f": 158,
+   "end_f": 197,
+   "ease": "ease-in-out",
+   "delta": [
+    -1.7587,
+    0.0,
+    0.0,
+    9.9748,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "impact jolt",
+   "start_f": 212,
+   "end_f": 217,
+   "ease": "snap"
+  },
+  {
+   "type": "pan",
+   "start_f": 227,
+   "end_f": 254,
+   "ease": "ease-in-out",
+   "delta": [
+    0.0,
+    0.0,
+    0.0,
+    6.9983,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "reveal pull-out",
+   "start_f": 264,
+   "end_f": 305,
+   "ease": "ease-out",
+   "delta": [
+    0.0,
+    0.0,
+    -2.3933,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "tilt",
+   "start_f": 320,
+   "end_f": 339,
+   "ease": "ease-in-out",
+   "delta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -7.0089,
+    0.0
+   ]
+  }
+ ]
+}

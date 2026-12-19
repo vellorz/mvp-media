@@ -1,0 +1,2401 @@
+{
+ "known": {
+  "bed": {
+   "k1": {
+    "range_v4": {
+     "T_bed": 6.48,
+     "T_music": 9.72,
+     "A": 9.58,
+     "B": 9.55,
+     "C": 9.36,
+     "M2": 8.18
+    },
+    "range_v3": {
+     "T_bed": 9.86,
+     "T_music": 10.23,
+     "A": 11.2,
+     "B": 11.2,
+     "C": 10.12,
+     "M2": 11.64
+    },
+    "closest_v4": {
+     "T_bed": 12.9,
+     "T_music": 15.09,
+     "A": 13.13,
+     "B": 13.1,
+     "C": 14.73,
+     "M2": 13.39
+    },
+    "closest_v3": {
+     "T_bed": 11.75,
+     "T_music": 14.14,
+     "A": 12.05,
+     "B": 12.1,
+     "C": 13.56,
+     "M2": 12.26
+    }
+   },
+   "k2": {
+    "range_v4": {
+     "T_bed": 14.44,
+     "T_music": 11.15,
+     "A": 15.25,
+     "B": 15.26,
+     "C": 12.5,
+     "M2": 16.48
+    },
+    "range_v3": {
+     "T_bed": 15.52,
+     "T_music": 12.17,
+     "A": 16.22,
+     "B": 16.2,
+     "C": 14.15,
+     "M2": 18.85
+    },
+    "closest_v4": {
+     "T_bed": 9.84,
+     "T_music": 16.3,
+     "A": 11.65,
+     "B": 11.64,
+     "C": 14.69,
+     "M2": 12.49
+    },
+    "closest_v3": {
+     "T_bed": 8.98,
+     "T_music": 15.72,
+     "A": 10.23,
+     "B": 10.3,
+     "C": 14.03,
+     "M2": 11.2
+    }
+   },
+   "k3": {
+    "range_v4": {
+     "T_bed": 11.64,
+     "T_music": 8.2,
+     "A": 9.0,
+     "B": 9.0,
+     "C": 10.33,
+     "M2": 8.89
+    },
+    "range_v3": {
+     "T_bed": 14.68,
+     "T_music": 9.08,
+     "A": 10.7,
+     "B": 10.7,
+     "C": 11.49,
+     "M2": 10.41
+    },
+    "closest_v4": {
+     "T_bed": 10.64,
+     "T_music": 16.47,
+     "A": 15.41,
+     "B": 15.4,
+     "C": 15.67,
+     "M2": 17.15
+    },
+    "closest_v3": {
+     "T_bed": 9.76,
+     "T_music": 15.41,
+     "A": 14.74,
+     "B": 14.7,
+     "C": 14.6,
+     "M2": 16.73
+    }
+   },
+   "k4": {
+    "range_v4": {
+     "T_bed": 14.57,
+     "T_music": 13.26,
+     "A": 15.51,
+     "B": 15.51,
+     "C": 15.71,
+     "M2": 17.67
+    },
+    "range_v3": {
+     "T_bed": 19.84,
+     "T_music": 14.71,
+     "A": 17.38,
+     "B": 17.3,
+     "C": 17.86,
+     "M2": 20.8
+    },
+    "closest_v4": {
+     "T_bed": 9.51,
+     "T_music": 14.97,
+     "A": 13.08,
+     "B": 13.04,
+     "C": 11.38,
+     "M2": 12.71
+    },
+    "closest_v3": {
+     "T_bed": 8.53,
+     "T_music": 13.71,
+     "A": 11.22,
+     "B": 11.2,
+     "C": 10.44,
+     "M2": 10.66
+    }
+   },
+   "k5": {
+    "range_v4": {
+     "T_bed": 10.7,
+     "T_music": 6.32,
+     "A": 10.1,
+     "B": 10.1,
+     "C": 6.41,
+     "M2": 11.51
+    },
+    "range_v3": {
+     "T_bed": 11.81,
+     "T_music": 6.92,
+     "A": 11.03,
+     "B": 11.0,
+     "C": 7.17,
+     "M2": 12.55
+    },
+    "closest_v4": {
+     "T_bed": 9.93,
+     "T_music": 15.53,
+     "A": 11.46,
+     "B": 11.45,
+     "C": 15.08,
+     "M2": 11.27
+    },
+    "closest_v3": {
+     "T_bed": 9.18,
+     "T_music": 14.83,
+     "A": 10.68,
+     "B": 10.7,
+     "C": 14.35,
+     "M2": 10.51
+    }
+   },
+   "k6": {
+    "range_v4": {
+     "T_bed": 18.65,
+     "T_music": 10.71,
+     "A": 16.89,
+     "B": 16.86,
+     "C": 10.89,
+     "M2": 19.21
+    },
+    "range_v3": {
+     "T_bed": 20.3,
+     "T_music": 11.76,
+     "A": 17.58,
+     "B": 17.5,
+     "C": 11.72,
+     "M2": 22.52
+    },
+    "closest_v4": {
+     "T_bed": 8.24,
+     "T_music": 16.87,
+     "A": 13.12,
+     "B": 13.1,
+     "C": 17.89,
+     "M2": 11.82
+    },
+    "closest_v3": {
+     "T_bed": 7.27,
+     "T_music": 15.97,
+     "A": 12.63,
+     "B": 12.6,
+     "C": 16.86,
+     "M2": 10.17
+    }
+   },
+   "k7": {
+    "range_v4": {
+     "T_bed": 13.53,
+     "T_music": 8.97,
+     "A": 9.7,
+     "B": 9.7,
+     "C": 9.96,
+     "M2": 10.41
+    },
+    "range_v3": {
+     "T_bed": 14.18,
+     "T_music": 9.61,
+     "A": 10.26,
+     "B": 10.2,
+     "C": 11.21,
+     "M2": 10.98
+    },
+    "closest_v4": {
+     "T_bed": 10.48,
+     "T_music": 14.4,
+     "A": 13.95,
+     "B": 14.0,
+     "C": 13.77,
+     "M2": 15.01
+    },
+    "closest_v3": {
+     "T_bed": 9.76,
+     "T_music": 13.76,
+     "A": 12.52,
+     "B": 12.5,
+     "C": 13.16,
+     "M2": 14.32
+    }
+   }
+  },
+  "bed_pass": {
+   "range_v4_A": {
+    "n": 7,
+    "pass_Tbed": 3,
+    "pass_Tmusic": 3,
+    "err_Tbed": [
+     3.1,
+     0.81,
+     -2.64,
+     0.94,
+     -0.6,
+     -1.76,
+     -3.83
+    ],
+    "err_Tmusic": [
+     -0.14,
+     4.1,
+     0.8,
+     2.25,
+     3.78,
+     6.18,
+     0.73
+    ]
+   },
+   "range_v4_B": {
+    "n": 7,
+    "pass_Tbed": 3,
+    "pass_Tmusic": 3,
+    "err_Tbed": [
+     3.07,
+     0.82,
+     -2.64,
+     0.94,
+     -0.6,
+     -1.79,
+     -3.83
+    ],
+    "err_Tmusic": [
+     -0.17,
+     4.11,
+     0.8,
+     2.25,
+     3.78,
+     6.15,
+     0.73
+    ]
+   },
+   "range_v4_C": {
+    "n": 7,
+    "pass_Tbed": 0,
+    "pass_Tmusic": 4,
+    "err_Tbed": [
+     2.88,
+     -1.94,
+     -1.31,
+     1.14,
+     -4.29,
+     -7.76,
+     -3.57
+    ],
+    "err_Tmusic": [
+     -0.36,
+     1.35,
+     2.13,
+     2.45,
+     0.09,
+     0.18,
+     0.99
+    ]
+   },
+   "range_v4_M2": {
+    "n": 7,
+    "pass_Tbed": 2,
+    "pass_Tmusic": 1,
+    "err_Tbed": [
+     1.7,
+     2.04,
+     -2.75,
+     3.1,
+     0.81,
+     0.56,
+     -3.12
+    ],
+    "err_Tmusic": [
+     -1.54,
+     5.33,
+     0.69,
+     4.41,
+     5.19,
+     8.5,
+     1.44
+    ]
+   },
+   "range_v3_A": {
+    "n": 7,
+    "pass_Tbed": 2,
+    "pass_Tmusic": 2,
+    "err_Tbed": [
+     1.34,
+     0.7,
+     -3.98,
+     -2.46,
+     -0.78,
+     -2.72,
+     -3.92
+    ],
+    "err_Tmusic": [
+     0.97,
+     4.05,
+     1.62,
+     2.67,
+     4.11,
+     5.82,
+     0.65
+    ]
+   },
+   "range_v3_B": {
+    "n": 7,
+    "pass_Tbed": 2,
+    "pass_Tmusic": 2,
+    "err_Tbed": [
+     1.34,
+     0.68,
+     -3.98,
+     -2.54,
+     -0.81,
+     -2.8,
+     -3.98
+    ],
+    "err_Tmusic": [
+     0.97,
+     4.03,
+     1.62,
+     2.59,
+     4.08,
+     5.74,
+     0.59
+    ]
+   },
+   "range_v3_C": {
+    "n": 7,
+    "pass_Tbed": 1,
+    "pass_Tmusic": 3,
+    "err_Tbed": [
+     0.26,
+     -1.37,
+     -3.19,
+     -1.98,
+     -4.64,
+     -8.58,
+     -2.97
+    ],
+    "err_Tmusic": [
+     -0.11,
+     1.98,
+     2.41,
+     3.15,
+     0.25,
+     -0.04,
+     1.6
+    ]
+   },
+   "range_v3_M2": {
+    "n": 7,
+    "pass_Tbed": 2,
+    "pass_Tmusic": 0,
+    "err_Tbed": [
+     1.78,
+     3.33,
+     -4.27,
+     0.96,
+     0.74,
+     2.22,
+     -3.2
+    ],
+    "err_Tmusic": [
+     1.41,
+     6.68,
+     1.33,
+     6.09,
+     5.63,
+     10.76,
+     1.37
+    ]
+   },
+   "closest_v4_A": {
+    "n": 7,
+    "pass_Tbed": 1,
+    "pass_Tmusic": 1,
+    "err_Tbed": [
+     0.23,
+     1.81,
+     4.77,
+     3.57,
+     1.53,
+     4.88,
+     3.47
+    ],
+    "err_Tmusic": [
+     -1.96,
+     -4.65,
+     -1.06,
+     -1.89,
+     -4.07,
+     -3.75,
+     -0.45
+    ]
+   },
+   "closest_v4_B": {
+    "n": 7,
+    "pass_Tbed": 1,
+    "pass_Tmusic": 1,
+    "err_Tbed": [
+     0.2,
+     1.8,
+     4.76,
+     3.53,
+     1.52,
+     4.86,
+     3.52
+    ],
+    "err_Tmusic": [
+     -1.99,
+     -4.66,
+     -1.07,
+     -1.93,
+     -4.08,
+     -3.77,
+     -0.4
+    ]
+   },
+   "closest_v4_C": {
+    "n": 7,
+    "pass_Tbed": 0,
+    "pass_Tmusic": 4,
+    "err_Tbed": [
+     1.83,
+     4.85,
+     5.03,
+     1.87,
+     5.15,
+     9.65,
+     3.29
+    ],
+    "err_Tmusic": [
+     -0.36,
+     -1.61,
+     -0.8,
+     -3.59,
+     -0.45,
+     1.02,
+     -0.63
+    ]
+   },
+   "closest_v4_M2": {
+    "n": 7,
+    "pass_Tbed": 1,
+    "pass_Tmusic": 2,
+    "err_Tbed": [
+     0.49,
+     2.65,
+     6.51,
+     3.2,
+     1.34,
+     3.58,
+     4.53
+    ],
+    "err_Tmusic": [
+     -1.7,
+     -3.81,
+     0.68,
+     -2.26,
+     -4.26,
+     -5.05,
+     0.61
+    ]
+   },
+   "closest_v3_A": {
+    "n": 7,
+    "pass_Tbed": 1,
+    "pass_Tmusic": 1,
+    "err_Tbed": [
+     0.3,
+     1.25,
+     4.98,
+     2.69,
+     1.5,
+     5.36,
+     2.76
+    ],
+    "err_Tmusic": [
+     -2.09,
+     -5.49,
+     -0.67,
+     -2.49,
+     -4.15,
+     -3.34,
+     -1.24
+    ]
+   },
+   "closest_v3_B": {
+    "n": 7,
+    "pass_Tbed": 1,
+    "pass_Tmusic": 1,
+    "err_Tbed": [
+     0.35,
+     1.32,
+     4.94,
+     2.67,
+     1.52,
+     5.33,
+     2.74
+    ],
+    "err_Tmusic": [
+     -2.04,
+     -5.42,
+     -0.71,
+     -2.51,
+     -4.13,
+     -3.37,
+     -1.26
+    ]
+   },
+   "closest_v3_C": {
+    "n": 7,
+    "pass_Tbed": 0,
+    "pass_Tmusic": 5,
+    "err_Tbed": [
+     1.81,
+     5.05,
+     4.84,
+     1.91,
+     5.17,
+     9.59,
+     3.4
+    ],
+    "err_Tmusic": [
+     -0.58,
+     -1.69,
+     -0.81,
+     -3.27,
+     -0.48,
+     0.89,
+     -0.6
+    ]
+   },
+   "closest_v3_M2": {
+    "n": 7,
+    "pass_Tbed": 1,
+    "pass_Tmusic": 1,
+    "err_Tbed": [
+     0.51,
+     2.22,
+     6.97,
+     2.13,
+     1.33,
+     2.9,
+     4.56
+    ],
+    "err_Tmusic": [
+     -1.88,
+     -4.52,
+     1.32,
+     -3.05,
+     -4.32,
+     -5.8,
+     0.56
+    ]
+   }
+  },
+  "keytempo": {
+   "per_mix": {
+    "k1": {
+     "truth": {
+      "tonic": "D",
+      "mode": "minor",
+      "bpm": 100.0,
+      "loop_s": 9.6
+     },
+     "K1": "F major",
+     "K2": "F major",
+     "K3": "D minor",
+     "K4": "D minor",
+     "T1": [
+      99.38,
+      99.38
+     ],
+     "T2": [
+      200.0,
+      100.0
+     ],
+     "T3": [
+      100.0,
+      100.0
+     ],
+     "L1": 9.596,
+     "L2": 19.201,
+     "L3": 9.599
+    },
+    "k2": {
+     "truth": {
+      "tonic": "E",
+      "mode": "minor",
+      "bpm": 98.0,
+      "loop_s": 9.7959
+     },
+     "K1": "E major",
+     "K2": "E minor",
+     "K3": "E minor",
+     "K4": "E minor",
+     "T1": [
+      97.51,
+      97.51
+     ],
+     "T2": [
+      195.91,
+      97.95
+     ],
+     "T3": [
+      98.0,
+      98.0
+     ],
+     "L1": 9.797,
+     "L2": 9.799,
+     "L3": 9.797
+    },
+    "k3": {
+     "truth": {
+      "tonic": "G",
+      "mode": "major",
+      "bpm": 75.0,
+      "loop_s": 6.4
+     },
+     "K1": "G major",
+     "K2": "G major",
+     "K3": "G major",
+     "K4": "G major",
+     "T1": [
+      129.2,
+      129.2
+     ],
+     "T2": [
+      150.03,
+      75.02
+     ],
+     "T3": [
+      75.0,
+      75.0
+     ],
+     "L1": 6.403,
+     "L2": 6.397,
+     "L3": 6.402
+    },
+    "k4": {
+     "truth": {
+      "tonic": "A",
+      "mode": "minor",
+      "bpm": 66.6667,
+      "loop_s": 7.2
+     },
+     "K1": "A minor",
+     "K2": "F major",
+     "K3": "A minor",
+     "K4": "A minor",
+     "T1": [
+      136.0,
+      68.0
+     ],
+     "T2": [
+      133.26,
+      66.63
+     ],
+     "T3": [
+      66.7,
+      66.7
+     ],
+     "L1": 7.201,
+     "L2": 7.205,
+     "L3": 7.2
+    },
+    "k5": {
+     "truth": {
+      "tonic": "C",
+      "mode": "major",
+      "bpm": 87.0,
+      "loop_s": 11.0345
+     },
+     "K1": "C major",
+     "K2": "C major",
+     "K3": "G major",
+     "K4": "G major",
+     "T1": [
+      87.59,
+      87.59
+     ],
+     "T2": [
+      174.06,
+      87.03
+     ],
+     "T3": [
+      87.0,
+      87.0
+     ],
+     "L1": 11.038,
+     "L2": 22.073,
+     "L3": 11.038
+    },
+    "k6": {
+     "truth": {
+      "tonic": "F#",
+      "mode": "minor",
+      "bpm": 113.0,
+      "loop_s": 8.4956
+     },
+     "K1": "F# major",
+     "K2": "F# minor",
+     "K3": "F# minor",
+     "K4": "F# minor",
+     "T1": [
+      112.35,
+      112.35
+     ],
+     "T2": [
+      112.95,
+      112.95
+     ],
+     "T3": [
+      56.5,
+      113.0
+     ],
+     "L1": 8.499,
+     "L2": 16.996,
+     "L3": 8.499
+    },
+    "k7": {
+     "truth": {
+      "tonic": "F",
+      "mode": "major",
+      "bpm": 120.0,
+      "loop_s": 8.0
+     },
+     "K1": "F major",
+     "K2": "F major",
+     "K3": "F major",
+     "K4": "B minor",
+     "T1": [
+      120.19,
+      120.19
+     ],
+     "T2": [
+      120.15,
+      120.15
+     ],
+     "T3": [
+      120.0,
+      120.0
+     ],
+     "L1": 7.999,
+     "L2": 16.0,
+     "L3": 7.999
+    }
+   },
+   "passes": {
+    "K1": 4,
+    "K2": 5,
+    "K3": 6,
+    "K4": 5,
+    "T1": 6,
+    "T2": 7,
+    "T3": 7,
+    "L1": 7,
+    "L2": 4,
+    "L3": 7
+   },
+   "n": 7,
+   "relative_confusions": [
+    [
+     "k1",
+     "K1",
+     "F major",
+     "D minor"
+    ],
+    [
+     "k1",
+     "K2",
+     "F major",
+     "D minor"
+    ]
+   ]
+  },
+  "sfx": {
+   "dev_k1_k2_printout": [
+    "k1 S1 {'n_ref': 12, 'n_det': 10, 'tp': 6, 'P': 0.6, 'R': 0.5, 'F': 0.545} class ok 6 / 6 FN ['whoosh', 'pop', 'impact', 'impact', 'whoosh', 'pop']",
+    "    miscls []",
+    "k1 S2 {'n_ref': 12, 'n_det': 12, 'tp': 6, 'P': 0.5, 'R': 0.5, 'F': 0.5} class ok 4 / 6 FN ['tone', 'whoosh', 'whoosh', 'whoosh', 'tone', 'tone']",
+    "    miscls [('pop', 'tone'), ('impact', 'tone')]",
+    "k1 S3 {'n_ref': 12, 'n_det': 8, 'tp': 6, 'P': 0.75, 'R': 0.5, 'F': 0.6} class ok 0 / 6 FN ['whoosh', 'impact', 'whoosh', 'impact', 'whoosh', 'pop']",
+    "k2 S1 {'n_ref': 12, 'n_det': 11, 'tp': 7, 'P': 0.636, 'R': 0.583, 'F': 0.609} class ok 7 / 7 FN ['impact', 'whoosh', 'whoosh', 'pop', 'whoosh']",
+    "    miscls []",
+    "k2 S2 {'n_ref': 12, 'n_det': 11, 'tp': 4, 'P': 0.364, 'R': 0.333, 'F': 0.348} class ok 4 / 4 FN ['tone', 'impact', 'tone', 'whoosh', 'tone', 'whoosh', 'pop', 'whoosh']",
+    "    miscls []",
+    "k2 S3 {'n_ref': 12, 'n_det': 9, 'tp': 7, 'P': 0.778, 'R': 0.583, 'F': 0.667} class ok 0 / 7 FN ['impact', 'whoosh', 'whoosh', 'pop', 'whoosh']"
+   ],
+   "k3": {
+    "S1": {
+     "n_ref": 12,
+     "n_det": 10,
+     "tp": 8,
+     "P": 0.8,
+     "R": 0.667,
+     "F": 0.727,
+     "class_ok": 8,
+     "class_n": 8,
+     "missed_classes": [
+      "whoosh",
+      "whoosh",
+      "pop",
+      "impact"
+     ]
+    },
+    "S3_v3tool": {
+     "n_ref": 12,
+     "n_det": 7,
+     "tp": 7,
+     "P": 1.0,
+     "R": 0.583,
+     "F": 0.737,
+     "class_ok": 0,
+     "class_n": 7,
+     "missed_classes": [
+      "whoosh",
+      "whoosh",
+      "pop",
+      "whoosh",
+      "impact"
+     ]
+    }
+   },
+   "k4": {
+    "S1": {
+     "n_ref": 12,
+     "n_det": 13,
+     "tp": 6,
+     "P": 0.462,
+     "R": 0.5,
+     "F": 0.48,
+     "class_ok": 5,
+     "class_n": 6,
+     "missed_classes": [
+      "whoosh",
+      "tone",
+      "impact",
+      "whoosh",
+      "whoosh",
+      "pop"
+     ]
+    },
+    "S3_v3tool": {
+     "n_ref": 12,
+     "n_det": 8,
+     "tp": 6,
+     "P": 0.75,
+     "R": 0.5,
+     "F": 0.6,
+     "class_ok": 0,
+     "class_n": 6,
+     "missed_classes": [
+      "whoosh",
+      "impact",
+      "whoosh",
+      "impact",
+      "whoosh",
+      "pop"
+     ]
+    },
+    "S2": {
+     "n_ref": 12,
+     "n_det": 5,
+     "tp": 3,
+     "P": 0.6,
+     "R": 0.25,
+     "F": 0.353,
+     "class_ok": 2
+    }
+   },
+   "k5": {
+    "S1": {
+     "n_ref": 12,
+     "n_det": 11,
+     "tp": 9,
+     "P": 0.818,
+     "R": 0.75,
+     "F": 0.783,
+     "class_ok": 8,
+     "class_n": 9,
+     "missed_classes": [
+      "whoosh",
+      "whoosh",
+      "whoosh"
+     ]
+    },
+    "S3_v3tool": {
+     "n_ref": 12,
+     "n_det": 7,
+     "tp": 7,
+     "P": 1.0,
+     "R": 0.583,
+     "F": 0.737,
+     "class_ok": 0,
+     "class_n": 7,
+     "missed_classes": [
+      "whoosh",
+      "whoosh",
+      "pop",
+      "impact",
+      "whoosh"
+     ]
+    }
+   },
+   "k6": {
+    "S1": {
+     "n_ref": 12,
+     "n_det": 8,
+     "tp": 8,
+     "P": 1.0,
+     "R": 0.667,
+     "F": 0.8,
+     "class_ok": 6,
+     "class_n": 8,
+     "missed_classes": [
+      "impact",
+      "whoosh",
+      "pop",
+      "pop"
+     ]
+    },
+    "S3_v3tool": {
+     "n_ref": 12,
+     "n_det": 6,
+     "tp": 6,
+     "P": 1.0,
+     "R": 0.5,
+     "F": 0.667,
+     "class_ok": 0,
+     "class_n": 6,
+     "missed_classes": [
+      "pop",
+      "impact",
+      "whoosh",
+      "pop",
+      "whoosh",
+      "pop"
+     ]
+    }
+   },
+   "k7": {
+    "S1": {
+     "n_ref": 12,
+     "n_det": 72,
+     "tp": 5,
+     "P": 0.069,
+     "R": 0.417,
+     "F": 0.119,
+     "class_ok": 5,
+     "class_n": 5,
+     "missed_classes": [
+      "tone",
+      "whoosh",
+      "whoosh",
+      "impact",
+      "impact",
+      "tone",
+      "impact"
+     ]
+    },
+    "S3_v3tool": {
+     "n_ref": 12,
+     "n_det": 13,
+     "tp": 4,
+     "P": 0.308,
+     "R": 0.333,
+     "F": 0.32,
+     "class_ok": 0,
+     "class_n": 4,
+     "missed_classes": [
+      "pop",
+      "whoosh",
+      "pop",
+      "whoosh",
+      "impact",
+      "impact",
+      "whoosh",
+      "impact"
+     ]
+    }
+   },
+   "held_out_totals": {
+    "S1": {
+     "tp": 36,
+     "nr": 60,
+     "nd": 114,
+     "c": 32,
+     "P": 0.316,
+     "R": 0.6,
+     "F": 0.414,
+     "class_acc": 0.889
+    },
+    "S3_v3tool": {
+     "tp": 30,
+     "nr": 60,
+     "nd": 41,
+     "c": 0,
+     "P": 0.732,
+     "R": 0.5,
+     "F": 0.594,
+     "class_acc": 0.0
+    },
+    "S2": {
+     "tp": 3,
+     "nr": 12,
+     "nd": 5,
+     "c": 2,
+     "P": 0.6,
+     "R": 0.25,
+     "F": 0.353,
+     "class_acc": 0.667
+    }
+   }
+  }
+ },
+ "real": {
+  "bed": {
+   "03_7xS87iActkU": {
+    "A": {
+     "n_bed": 623,
+     "n_gap": 623,
+     "range_v4": 8.65,
+     "range_v3": 11.74,
+     "bed_p5": -35.21,
+     "bed_p95": -26.56,
+     "bed_min": -36.14,
+     "bed_max": -24.4,
+     "bed_min_at_end_s": 6.9,
+     "bed_max_at_end_s": 64.7,
+     "I_vo": -14.17,
+     "closest_v4": 12.22,
+     "closest_v3": 11.1,
+     "closest_at_end_s": 64.7,
+     "gap_median": 19.05
+    },
+    "B": {
+     "n_bed": 622,
+     "n_gap": 622,
+     "range_v4": 8.6,
+     "range_v3": 11.7,
+     "bed_p5": -35.2,
+     "bed_p95": -26.6,
+     "bed_min": -36.1,
+     "bed_max": -24.4,
+     "bed_min_at_end_s": 6.9,
+     "bed_max_at_end_s": 64.7,
+     "I_vo": -14.2,
+     "closest_v4": 12.2,
+     "closest_v3": 11.1,
+     "closest_at_end_s": 64.7,
+     "gap_median": 19.1
+    },
+    "C": {
+     "n_bed": 623,
+     "n_gap": 623,
+     "range_v4": 13.85,
+     "range_v3": 17.78,
+     "bed_p5": -38.13,
+     "bed_p95": -24.29,
+     "bed_min": -38.98,
+     "bed_max": -21.19,
+     "bed_min_at_end_s": 43.5,
+     "bed_max_at_end_s": 64.7,
+     "I_vo": -14.17,
+     "closest_v4": 10.01,
+     "closest_v3": 7.89,
+     "closest_at_end_s": 64.7,
+     "gap_median": 19.95
+    },
+    "M2": {
+     "n_bed": 623,
+     "n_gap": 623,
+     "range_v4": 7.42,
+     "range_v3": 11.45,
+     "bed_p5": -36.22,
+     "bed_p95": -28.8,
+     "bed_min": -37.23,
+     "bed_max": -25.79,
+     "bed_min_at_end_s": 6.9,
+     "bed_max_at_end_s": 64.7,
+     "I_vo": -14.14,
+     "closest_v4": 14.46,
+     "closest_v3": 12.48,
+     "closest_at_end_s": 64.7,
+     "gap_median": 20.24
+    }
+   },
+   "12_0m6G8pDtzNs": {
+    "A": {
+     "n_bed": 576,
+     "n_gap": 576,
+     "range_v4": 6.97,
+     "range_v3": 13.33,
+     "bed_p5": -36.7,
+     "bed_p95": -29.73,
+     "bed_min": -37.49,
+     "bed_max": -24.16,
+     "bed_min_at_end_s": 15.9,
+     "bed_max_at_end_s": 3.0,
+     "I_vo": -14.18,
+     "closest_v4": 14.81,
+     "closest_v3": 9.08,
+     "closest_at_end_s": 3.0,
+     "gap_median": 19.03
+    },
+    "B": {
+     "n_bed": 575,
+     "n_gap": 575,
+     "range_v4": 7.0,
+     "range_v3": 13.3,
+     "bed_p5": -36.7,
+     "bed_p95": -29.7,
+     "bed_min": -37.5,
+     "bed_max": -24.2,
+     "bed_min_at_end_s": 15.9,
+     "bed_max_at_end_s": 3.1,
+     "I_vo": -14.2,
+     "closest_v4": 14.87,
+     "closest_v3": 9.4,
+     "closest_at_end_s": 3.1,
+     "gap_median": 19.0
+    },
+    "C": {
+     "n_bed": 576,
+     "n_gap": 576,
+     "range_v4": 11.16,
+     "range_v3": 15.71,
+     "bed_p5": -37.42,
+     "bed_p95": -26.26,
+     "bed_min": -39.93,
+     "bed_max": -24.22,
+     "bed_min_at_end_s": 48.5,
+     "bed_max_at_end_s": 3.0,
+     "I_vo": -14.18,
+     "closest_v4": 11.83,
+     "closest_v3": 9.14,
+     "closest_at_end_s": 3.0,
+     "gap_median": 18.72
+    },
+    "M2": {
+     "n_bed": 576,
+     "n_gap": 576,
+     "range_v4": 7.11,
+     "range_v3": 11.48,
+     "bed_p5": -38.04,
+     "bed_p95": -30.93,
+     "bed_min": -38.77,
+     "bed_max": -27.29,
+     "bed_min_at_end_s": 15.0,
+     "bed_max_at_end_s": 3.6,
+     "I_vo": -14.15,
+     "closest_v4": 16.46,
+     "closest_v3": 12.51,
+     "closest_at_end_s": 3.0,
+     "gap_median": 20.25
+    }
+   },
+   "04_Mz72MuPgnGY": {
+    "A": {
+     "n_bed": 617,
+     "n_gap": 617,
+     "range_v4": 7.28,
+     "range_v3": 11.84,
+     "bed_p5": -35.79,
+     "bed_p95": -28.51,
+     "bed_min": -36.52,
+     "bed_max": -24.69,
+     "bed_min_at_end_s": 10.1,
+     "bed_max_at_end_s": 64.6,
+     "I_vo": -14.15,
+     "closest_v4": 14.95,
+     "closest_v3": 9.88,
+     "closest_at_end_s": 64.6,
+     "gap_median": 18.86
+    },
+    "B": {
+     "n_bed": 616,
+     "n_gap": 616,
+     "range_v4": 7.3,
+     "range_v3": 11.8,
+     "bed_p5": -35.8,
+     "bed_p95": -28.5,
+     "bed_min": -36.5,
+     "bed_max": -24.7,
+     "bed_min_at_end_s": 10.1,
+     "bed_max_at_end_s": 64.5,
+     "I_vo": -14.2,
+     "closest_v4": 14.97,
+     "closest_v3": 9.9,
+     "closest_at_end_s": 64.6,
+     "gap_median": 18.9
+    },
+    "C": {
+     "n_bed": 617,
+     "n_gap": 617,
+     "range_v4": 10.56,
+     "range_v3": 16.4,
+     "bed_p5": -39.11,
+     "bed_p95": -28.55,
+     "bed_min": -40.26,
+     "bed_max": -23.87,
+     "bed_min_at_end_s": 54.0,
+     "bed_max_at_end_s": 64.6,
+     "I_vo": -14.15,
+     "closest_v4": 15.43,
+     "closest_v3": 9.06,
+     "closest_at_end_s": 64.6,
+     "gap_median": 19.09
+    },
+    "M2": {
+     "n_bed": 617,
+     "n_gap": 617,
+     "range_v4": 4.47,
+     "range_v3": 12.04,
+     "bed_p5": -37.99,
+     "bed_p95": -33.53,
+     "bed_min": -38.29,
+     "bed_max": -26.25,
+     "bed_min_at_end_s": 55.8,
+     "bed_max_at_end_s": 64.5,
+     "I_vo": -14.11,
+     "closest_v4": 19.46,
+     "closest_v3": 11.47,
+     "closest_at_end_s": 64.6,
+     "gap_median": 21.44
+    }
+   },
+   "10_GM9UKnZ6JFw": {
+    "A": {
+     "n_bed": 566,
+     "n_gap": 566,
+     "range_v4": 11.81,
+     "range_v3": 14.25,
+     "bed_p5": -34.89,
+     "bed_p95": -23.08,
+     "bed_min": -37.0,
+     "bed_max": -22.75,
+     "bed_min_at_end_s": 7.3,
+     "bed_max_at_end_s": 13.4,
+     "I_vo": -14.2,
+     "closest_v4": 9.38,
+     "closest_v3": 8.67,
+     "closest_at_end_s": 14.4,
+     "gap_median": 17.07
+    },
+    "B": {
+     "n_bed": 565,
+     "n_gap": 565,
+     "range_v4": 11.8,
+     "range_v3": 14.3,
+     "bed_p5": -34.9,
+     "bed_p95": -23.1,
+     "bed_min": -37.0,
+     "bed_max": -22.7,
+     "bed_min_at_end_s": 7.3,
+     "bed_max_at_end_s": 13.4,
+     "I_vo": -14.2,
+     "closest_v4": 9.4,
+     "closest_v3": 8.7,
+     "closest_at_end_s": 14.4,
+     "gap_median": 17.1
+    },
+    "C": {
+     "n_bed": 566,
+     "n_gap": 566,
+     "range_v4": 7.83,
+     "range_v3": 15.44,
+     "bed_p5": -34.91,
+     "bed_p95": -27.08,
+     "bed_min": -36.69,
+     "bed_max": -21.25,
+     "bed_min_at_end_s": 32.8,
+     "bed_max_at_end_s": 3.5,
+     "I_vo": -14.2,
+     "closest_v4": 12.52,
+     "closest_v3": 6.95,
+     "closest_at_end_s": 3.2,
+     "gap_median": 17.48
+    },
+    "M2": {
+     "n_bed": 566,
+     "n_gap": 566,
+     "range_v4": 12.65,
+     "range_v3": 15.38,
+     "bed_p5": -35.74,
+     "bed_p95": -23.09,
+     "bed_min": -38.21,
+     "bed_max": -22.83,
+     "bed_min_at_end_s": 7.3,
+     "bed_max_at_end_s": 51.7,
+     "I_vo": -14.18,
+     "closest_v4": 9.39,
+     "closest_v3": 8.76,
+     "closest_at_end_s": 14.4,
+     "gap_median": 18.0
+    }
+   },
+   "14_VS1Z_Q-Klt8": {
+    "A": {
+     "n_bed": 619,
+     "n_gap": 619,
+     "range_v4": 10.94,
+     "range_v3": 15.48,
+     "bed_p5": -35.34,
+     "bed_p95": -24.4,
+     "bed_min": -36.39,
+     "bed_max": -20.91,
+     "bed_min_at_end_s": 11.2,
+     "bed_max_at_end_s": 64.1,
+     "I_vo": -14.24,
+     "closest_v4": 8.93,
+     "closest_v3": 6.19,
+     "closest_at_end_s": 63.1,
+     "gap_median": 16.64
+    },
+    "B": {
+     "n_bed": 618,
+     "n_gap": 618,
+     "range_v4": 10.91,
+     "range_v3": 15.5,
+     "bed_p5": -35.31,
+     "bed_p95": -24.4,
+     "bed_min": -36.4,
+     "bed_max": -20.9,
+     "bed_min_at_end_s": 11.2,
+     "bed_max_at_end_s": 63.6,
+     "I_vo": -14.2,
+     "closest_v4": 8.9,
+     "closest_v3": 6.2,
+     "closest_at_end_s": 63.1,
+     "gap_median": 16.7
+    },
+    "C": {
+     "n_bed": 619,
+     "n_gap": 619,
+     "range_v4": 17.27,
+     "range_v3": 20.64,
+     "bed_p5": -37.11,
+     "bed_p95": -19.84,
+     "bed_min": -38.04,
+     "bed_max": -17.4,
+     "bed_min_at_end_s": 26.9,
+     "bed_max_at_end_s": 64.1,
+     "I_vo": -14.24,
+     "closest_v4": 4.45,
+     "closest_v3": 3.12,
+     "closest_at_end_s": 63.1,
+     "gap_median": 17.52
+    },
+    "M2": {
+     "n_bed": 619,
+     "n_gap": 619,
+     "range_v4": 11.5,
+     "range_v3": 16.02,
+     "bed_p5": -36.59,
+     "bed_p95": -25.09,
+     "bed_min": -37.64,
+     "bed_max": -21.62,
+     "bed_min_at_end_s": 45.8,
+     "bed_max_at_end_s": 64.1,
+     "I_vo": -14.21,
+     "closest_v4": 9.69,
+     "closest_v3": 7.1,
+     "closest_at_end_s": 63.1,
+     "gap_median": 17.81
+    }
+   },
+   "22_i4hYq1oSXTg": {
+    "A": {
+     "n_bed": 639,
+     "n_gap": 639,
+     "range_v4": 10.68,
+     "range_v3": 12.09,
+     "bed_p5": -32.58,
+     "bed_p95": -21.9,
+     "bed_min": -33.31,
+     "bed_max": -21.22,
+     "bed_min_at_end_s": 43.3,
+     "bed_max_at_end_s": 27.9,
+     "I_vo": -14.38,
+     "closest_v4": 8.29,
+     "closest_v3": 6.82,
+     "closest_at_end_s": 65.4,
+     "gap_median": 14.94
+    },
+    "B": {
+     "n_bed": 638,
+     "n_gap": 638,
+     "range_v4": 10.7,
+     "range_v3": 12.1,
+     "bed_p5": -32.6,
+     "bed_p95": -21.9,
+     "bed_min": -33.3,
+     "bed_max": -21.2,
+     "bed_min_at_end_s": 43.3,
+     "bed_max_at_end_s": 27.6,
+     "I_vo": -14.4,
+     "closest_v4": 8.29,
+     "closest_v3": 6.8,
+     "closest_at_end_s": 65.4,
+     "gap_median": 15.0
+    },
+    "C": {
+     "n_bed": 639,
+     "n_gap": 639,
+     "range_v4": 14.89,
+     "range_v3": 19.09,
+     "bed_p5": -36.44,
+     "bed_p95": -21.55,
+     "bed_min": -37.71,
+     "bed_max": -18.62,
+     "bed_min_at_end_s": 35.3,
+     "bed_max_at_end_s": 28.0,
+     "I_vo": -14.38,
+     "closest_v4": 7.14,
+     "closest_v3": 5.1,
+     "closest_at_end_s": 26.5,
+     "gap_median": 16.3
+    },
+    "M2": {
+     "n_bed": 639,
+     "n_gap": 639,
+     "range_v4": 12.07,
+     "range_v3": 14.4,
+     "bed_p5": -34.91,
+     "bed_p95": -22.84,
+     "bed_min": -36.49,
+     "bed_max": -22.08,
+     "bed_min_at_end_s": 21.0,
+     "bed_max_at_end_s": 28.0,
+     "I_vo": -14.36,
+     "closest_v4": 9.18,
+     "closest_v3": 7.92,
+     "closest_at_end_s": 65.4,
+     "gap_median": 16.24
+    }
+   },
+   "24_aD73kaL_PtY": {
+    "A": {
+     "n_bed": 565,
+     "n_gap": 565,
+     "range_v4": 8.68,
+     "range_v3": 11.1,
+     "bed_p5": -33.28,
+     "bed_p95": -24.6,
+     "bed_min": -34.53,
+     "bed_max": -23.43,
+     "bed_min_at_end_s": 9.8,
+     "bed_max_at_end_s": 32.6,
+     "I_vo": -14.34,
+     "closest_v4": 10.35,
+     "closest_v3": 9.79,
+     "closest_at_end_s": 13.9,
+     "gap_median": 13.83
+    },
+    "B": {
+     "n_bed": 564,
+     "n_gap": 564,
+     "range_v4": 8.7,
+     "range_v3": 11.1,
+     "bed_p5": -33.3,
+     "bed_p95": -24.6,
+     "bed_min": -34.5,
+     "bed_max": -23.4,
+     "bed_min_at_end_s": 9.6,
+     "bed_max_at_end_s": 32.6,
+     "I_vo": -14.3,
+     "closest_v4": 10.4,
+     "closest_v3": 9.8,
+     "closest_at_end_s": 13.9,
+     "gap_median": 13.9
+    },
+    "C": {
+     "n_bed": 565,
+     "n_gap": 565,
+     "range_v4": 14.0,
+     "range_v3": 16.78,
+     "bed_p5": -37.03,
+     "bed_p95": -23.03,
+     "bed_min": -39.11,
+     "bed_max": -22.33,
+     "bed_min_at_end_s": 57.4,
+     "bed_max_at_end_s": 15.6,
+     "I_vo": -14.34,
+     "closest_v4": 8.9,
+     "closest_v3": 7.61,
+     "closest_at_end_s": 3.4,
+     "gap_median": 14.29
+    },
+    "M2": {
+     "n_bed": 565,
+     "n_gap": 565,
+     "range_v4": 9.99,
+     "range_v3": 12.4,
+     "bed_p5": -35.12,
+     "bed_p95": -25.13,
+     "bed_min": -36.23,
+     "bed_max": -23.82,
+     "bed_min_at_end_s": 9.8,
+     "bed_max_at_end_s": 15.6,
+     "I_vo": -14.32,
+     "closest_v4": 11.2,
+     "closest_v3": 9.66,
+     "closest_at_end_s": 13.9,
+     "gap_median": 14.94
+    }
+   }
+  },
+  "keytempo": {
+   "03_7xS87iActkU": {
+    "K1": {
+     "tonic": "E",
+     "mode": "minor",
+     "r": 0.826,
+     "second": "G major",
+     "r2": 0.652
+    },
+    "K2": {
+     "tonic": "D",
+     "mode": "major",
+     "r": 0.688,
+     "second": "G major",
+     "r2": 0.664
+    },
+    "K3": {
+     "tonic": "A",
+     "mode": "minor",
+     "maj3": 0.0501,
+     "min3": 0.0858
+    },
+    "K4": {
+     "tonic": "B",
+     "mode": "minor"
+    },
+    "T1_raw": 118.8,
+    "T2_raw": 156.88,
+    "T3_raw": 78.6,
+    "T1": 118.8,
+    "T2": 78.44,
+    "T3": 78.6,
+    "L1": 6.108,
+    "L1_sim": 0.573,
+    "L2": 6.103,
+    "L2_sim": 0.229,
+    "L2_median_sim": -0.022,
+    "L3": 6.104,
+    "L3_sim": 0.527
+   },
+   "12_0m6G8pDtzNs": {
+    "K1": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.829,
+     "second": "D major",
+     "r2": 0.55
+    },
+    "K2": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.908,
+     "second": "F major",
+     "r2": 0.6
+    },
+    "K3": {
+     "tonic": "A",
+     "mode": "minor",
+     "maj3": 0.0634,
+     "min3": 0.0655
+    },
+    "K4": {
+     "tonic": "A",
+     "mode": "major"
+    },
+    "T1_raw": 105.47,
+    "T2_raw": 200.0,
+    "T3_raw": 52.0,
+    "T1": 105.47,
+    "T2": 100.0,
+    "T3": 104.0,
+    "L1": 18.473,
+    "L1_sim": 0.485,
+    "L2": 18.459,
+    "L2_sim": 0.234,
+    "L2_median_sim": -0.015,
+    "L3": 9.237,
+    "L3_sim": 0.426
+   },
+   "04_Mz72MuPgnGY": {
+    "K1": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.773,
+     "second": "A minor",
+     "r2": 0.549
+    },
+    "K2": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.831,
+     "second": "F major",
+     "r2": 0.767
+    },
+    "K3": {
+     "tonic": "A",
+     "mode": "minor",
+     "maj3": 0.0634,
+     "min3": 0.0963
+    },
+    "K4": {
+     "tonic": "A",
+     "mode": "minor"
+    },
+    "T1_raw": 123.05,
+    "T2_raw": 159.03,
+    "T3_raw": 80.3,
+    "T1": 123.05,
+    "T2": 79.52,
+    "T3": 80.3,
+    "L1": 5.975,
+    "L1_sim": 0.442,
+    "L2": 5.971,
+    "L2_sim": 0.212,
+    "L2_median_sim": -0.008,
+    "L3": 5.967,
+    "L3_sim": 0.379
+   },
+   "10_GM9UKnZ6JFw": {
+    "K1": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.847,
+     "second": "D major",
+     "r2": 0.599
+    },
+    "K2": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.905,
+     "second": "F major",
+     "r2": 0.597
+    },
+    "K3": {
+     "tonic": "A",
+     "mode": "minor",
+     "maj3": 0.0416,
+     "min3": 0.0511
+    },
+    "K4": {
+     "tonic": "A",
+     "mode": "major"
+    },
+    "T1_raw": 99.38,
+    "T2_raw": 200.0,
+    "T3_raw": 66.7,
+    "T1": 99.38,
+    "T2": 100.0,
+    "T3": 66.7,
+    "L1": 7.199,
+    "L1_sim": 0.343,
+    "L2": 7.197,
+    "L2_sim": 0.224,
+    "L2_median_sim": -0.018,
+    "L3": 14.402,
+    "L3_sim": 0.495
+   },
+   "14_VS1Z_Q-Klt8": {
+    "K1": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.835,
+     "second": "F major",
+     "r2": 0.533
+    },
+    "K2": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.693,
+     "second": "G minor",
+     "r2": 0.667
+    },
+    "K3": {
+     "tonic": "D",
+     "mode": "minor",
+     "maj3": 0.061,
+     "min3": 0.079
+    },
+    "K4": {
+     "tonic": "D",
+     "mode": "minor"
+    },
+    "T1_raw": 97.51,
+    "T2_raw": 193.63,
+    "T3_raw": 96.8,
+    "T1": 97.51,
+    "T2": 96.81,
+    "T3": 96.8,
+    "L1": 9.938,
+    "L1_sim": 0.28,
+    "L2": 4.962,
+    "L2_sim": 0.207,
+    "L2_median_sim": -0.011,
+    "L3": 9.929,
+    "L3_sim": 0.195
+   },
+   "22_i4hYq1oSXTg": {
+    "K1": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.589,
+     "second": "F major",
+     "r2": 0.573
+    },
+    "K2": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.835,
+     "second": "F major",
+     "r2": 0.8
+    },
+    "K3": {
+     "tonic": "A",
+     "mode": "minor",
+     "maj3": 0.0552,
+     "min3": 0.0984
+    },
+    "K4": {
+     "tonic": "A#",
+     "mode": "major"
+    },
+    "T1_raw": 112.35,
+    "T2_raw": 151.02,
+    "T3_raw": 75.7,
+    "T1": 112.35,
+    "T2": 75.51,
+    "T3": 75.7,
+    "L1": 6.354,
+    "L1_sim": 0.316,
+    "L2": 6.353,
+    "L2_sim": 0.207,
+    "L2_median_sim": -0.026,
+    "L3": 6.352,
+    "L3_sim": 0.363
+   },
+   "24_aD73kaL_PtY": {
+    "K1": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.738,
+     "second": "D major",
+     "r2": 0.572
+    },
+    "K2": {
+     "tonic": "D",
+     "mode": "minor",
+     "r": 0.812,
+     "second": "A minor",
+     "r2": 0.666
+    },
+    "K3": {
+     "tonic": "A",
+     "mode": "minor",
+     "maj3": 0.0632,
+     "min3": 0.0766
+    },
+    "K4": {
+     "tonic": "A",
+     "mode": "major"
+    },
+    "T1_raw": 123.05,
+    "T2_raw": 173.9,
+    "T3_raw": 87.0,
+    "T1": 123.05,
+    "T2": 86.95,
+    "T3": 87.0,
+    "L1": 11.038,
+    "L1_sim": 0.123,
+    "L2": 2.061,
+    "L2_sim": 0.101,
+    "L2_median_sim": 0.0,
+    "L3": 11.045,
+    "L3_sim": 0.155
+   }
+  },
+  "beats_per_loop": {
+   "03_7xS87iActkU": {
+    "T2": 78.44,
+    "L1": 6.108,
+    "beats": 7.99
+   },
+   "12_0m6G8pDtzNs": {
+    "T2": 100.0,
+    "L1": 18.473,
+    "beats": 30.79
+   },
+   "04_Mz72MuPgnGY": {
+    "T2": 79.52,
+    "L1": 5.975,
+    "beats": 7.92
+   },
+   "10_GM9UKnZ6JFw": {
+    "T2": 100.0,
+    "L1": 7.199,
+    "beats": 12.0
+   },
+   "14_VS1Z_Q-Klt8": {
+    "T2": 96.81,
+    "L1": 9.938,
+    "beats": 16.03
+   },
+   "22_i4hYq1oSXTg": {
+    "T2": 75.51,
+    "L1": 6.354,
+    "beats": 8.0
+   },
+   "24_aD73kaL_PtY": {
+    "T2": 86.95,
+    "L1": 11.038,
+    "beats": 16.0
+   }
+  },
+  "sfx": {
+   "03_7xS87iActkU": {
+    "v4": {
+     "n_ref": 76,
+     "n_det": 28,
+     "tp": 3,
+     "P": 0.107,
+     "R": 0.039,
+     "F": 0.058
+    },
+    "class_agree": "2/3",
+    "before_v3": {
+     "nA": 17,
+     "nB": 22,
+     "v3_match_1f": 11,
+     "v3_rate_union": 0.393,
+     "v4_2f": {
+      "n_ref": 17,
+      "n_det": 22,
+      "tp": 11,
+      "P": 0.5,
+      "R": 0.647,
+      "F": 0.564
+     },
+     "n_picture": 114
+    }
+   },
+   "12_0m6G8pDtzNs": {
+    "v4": {
+     "n_ref": 87,
+     "n_det": 20,
+     "tp": 3,
+     "P": 0.15,
+     "R": 0.034,
+     "F": 0.056
+    },
+    "class_agree": "1/3",
+    "before_v3": {
+     "nA": 32,
+     "nB": 40,
+     "v3_match_1f": 29,
+     "v3_rate_union": 0.674,
+     "v4_2f": {
+      "n_ref": 32,
+      "n_det": 40,
+      "tp": 29,
+      "P": 0.725,
+      "R": 0.906,
+      "F": 0.806
+     },
+     "n_picture": 74
+    }
+   },
+   "04_Mz72MuPgnGY": {
+    "v4": {
+     "n_ref": 52,
+     "n_det": 12,
+     "tp": 7,
+     "P": 0.583,
+     "R": 0.135,
+     "F": 0.219
+    },
+    "class_agree": "6/7",
+    "before_v3": {
+     "nA": 26,
+     "nB": 33,
+     "v3_match_1f": 22,
+     "v3_rate_union": 0.595,
+     "v4_2f": {
+      "n_ref": 26,
+      "n_det": 33,
+      "tp": 24,
+      "P": 0.727,
+      "R": 0.923,
+      "F": 0.814
+     },
+     "n_picture": 81
+    }
+   },
+   "10_GM9UKnZ6JFw": {
+    "v4": {
+     "n_ref": 74,
+     "n_det": 23,
+     "tp": 7,
+     "P": 0.304,
+     "R": 0.095,
+     "F": 0.144
+    },
+    "class_agree": "4/7",
+    "before_v3": {
+     "nA": 20,
+     "nB": 23,
+     "v3_match_1f": 18,
+     "v3_rate_union": 0.72,
+     "v4_2f": {
+      "n_ref": 20,
+      "n_det": 23,
+      "tp": 18,
+      "P": 0.783,
+      "R": 0.9,
+      "F": 0.837
+     },
+     "n_picture": 86
+    }
+   },
+   "14_VS1Z_Q-Klt8": {
+    "v4": {
+     "n_ref": 98,
+     "n_det": 39,
+     "tp": 14,
+     "P": 0.359,
+     "R": 0.143,
+     "F": 0.204
+    },
+    "class_agree": "11/14",
+    "before_v3": {
+     "nA": 43,
+     "nB": 44,
+     "v3_match_1f": 34,
+     "v3_rate_union": 0.642,
+     "v4_2f": {
+      "n_ref": 43,
+      "n_det": 44,
+      "tp": 35,
+      "P": 0.795,
+      "R": 0.814,
+      "F": 0.805
+     },
+     "n_picture": 80
+    }
+   },
+   "22_i4hYq1oSXTg": {
+    "v4": {
+     "n_ref": 83,
+     "n_det": 45,
+     "tp": 13,
+     "P": 0.289,
+     "R": 0.157,
+     "F": 0.203
+    },
+    "class_agree": "12/13",
+    "before_v3": {
+     "nA": 49,
+     "nB": 47,
+     "v3_match_1f": 37,
+     "v3_rate_union": 0.627,
+     "v4_2f": {
+      "n_ref": 49,
+      "n_det": 47,
+      "tp": 39,
+      "P": 0.83,
+      "R": 0.796,
+      "F": 0.812
+     },
+     "n_picture": 90
+    }
+   },
+   "24_aD73kaL_PtY": {
+    "v4": {
+     "n_ref": 88,
+     "n_det": 44,
+     "tp": 19,
+     "P": 0.432,
+     "R": 0.216,
+     "F": 0.288
+    },
+    "class_agree": "16/19",
+    "before_v3": {
+     "nA": 56,
+     "nB": 57,
+     "v3_match_1f": 48,
+     "v3_rate_union": 0.738,
+     "v4_2f": {
+      "n_ref": 56,
+      "n_det": 57,
+      "tp": 51,
+      "P": 0.895,
+      "R": 0.911,
+      "F": 0.903
+     },
+     "n_picture": 114
+    }
+   }
+  },
+  "picture_lag": {
+   "per_video": {
+    "03_7xS87iActkU": {
+     "n_picture": 114,
+     "matched_agreed": 1,
+     "matched_S1": 63,
+     "lags_agreed": [
+      2
+     ]
+    },
+    "12_0m6G8pDtzNs": {
+     "n_picture": 74,
+     "matched_agreed": 4,
+     "matched_S1": 52,
+     "lags_agreed": [
+      1,
+      0,
+      -2,
+      2
+     ]
+    },
+    "04_Mz72MuPgnGY": {
+     "n_picture": 81,
+     "matched_agreed": 5,
+     "matched_S1": 29,
+     "lags_agreed": [
+      4,
+      0,
+      -3,
+      -1,
+      2
+     ]
+    },
+    "10_GM9UKnZ6JFw": {
+     "n_picture": 86,
+     "matched_agreed": 5,
+     "matched_S1": 48,
+     "lags_agreed": [
+      0,
+      3,
+      -6,
+      5,
+      -2
+     ]
+    },
+    "14_VS1Z_Q-Klt8": {
+     "n_picture": 80,
+     "matched_agreed": 8,
+     "matched_S1": 55,
+     "lags_agreed": [
+      3,
+      4,
+      0,
+      -1,
+      2,
+      6,
+      0,
+      -2
+     ]
+    },
+    "22_i4hYq1oSXTg": {
+     "n_picture": 90,
+     "matched_agreed": 9,
+     "matched_S1": 51,
+     "lags_agreed": [
+      -3,
+      3,
+      1,
+      2,
+      -1,
+      6,
+      -2,
+      -4,
+      1
+     ]
+    },
+    "24_aD73kaL_PtY": {
+     "n_picture": 114,
+     "matched_agreed": 19,
+     "matched_S1": 81,
+     "lags_agreed": [
+      4,
+      -1,
+      0,
+      -1,
+      -1,
+      -2,
+      4,
+      -1,
+      -4,
+      -3,
+      0,
+      0,
+      -3,
+      1,
+      1,
+      1,
+      -6,
+      0,
+      2
+     ]
+    }
+   },
+   "n": 51,
+   "median": 0.0,
+   "p25": -1.5,
+   "p75": 2.0,
+   "hist": {
+    "-6": 2,
+    "-5": 0,
+    "-4": 2,
+    "-3": 4,
+    "-2": 5,
+    "-1": 7,
+    "0": 9,
+    "1": 6,
+    "2": 6,
+    "3": 3,
+    "4": 4,
+    "5": 1,
+    "6": 2
+   },
+   "chance_matches": [
+    [
+     "03",
+     114,
+     2.265
+    ],
+    [
+     "12",
+     74,
+     1.54
+    ],
+    [
+     "04",
+     81,
+     3.955
+    ],
+    [
+     "10",
+     86,
+     4.29
+    ],
+    [
+     "14",
+     80,
+     7.555
+    ],
+    [
+     "22",
+     90,
+     7.46
+    ],
+    [
+     "24",
+     114,
+     15.215
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "field": "audio.bed.range_v3",
+   "n": 7,
+   "agree": 7,
+   "rate_v3": 100.0,
+   "rate_v4": 100.0,
+   "status": "guidance",
+   "note": "before(v3 tools) {'rate_v3': 57.1, 'rate_v4': 71.4}; A vs C (low-band) within 1.5: 1/7; A vs M2 (demucs) within 1.5: 5/7",
+   "status_final": "uncertain",
+   "status_note": "A/B agree 7/7, but A and B fail the known answers (2/7 within 1 dB); real values carry about +-4 dB"
+  },
+  {
+   "field": "audio.bed.closest_v3",
+   "n": 7,
+   "agree": 7,
+   "rate_v3": 100.0,
+   "rate_v4": 100.0,
+   "status": "guidance",
+   "note": "before(v3 tools) {'rate_v3': 57.1, 'rate_v4': 71.4}; A vs C (low-band) within 1.5: 2/7; A vs M2 (demucs) within 1.5: 5/7",
+   "status_final": "uncertain",
+   "status_note": "A/B agree 7/7; known answer 1/7 within 1 dB (separator under-reads a quiet bed, so the gap reads 1 to 5 dB too large)"
+  },
+  {
+   "field": "audio.bed.range_v4",
+   "n": 7,
+   "agree": 7,
+   "rate_v3": 100.0,
+   "rate_v4": 100.0,
+   "status": "guidance",
+   "note": "before(v3 tools) None; A vs C (low-band) within 1.5: 0/7; A vs M2 (demucs) within 1.5: 6/7",
+   "status_final": "uncertain",
+   "status_note": "A/B agree 7/7; known answer 3/7 within 1 dB (errors -3.8 to +3.1 dB); third/fourth methods C 0/7, M2 2/7"
+  },
+  {
+   "field": "audio.bed.closest_v4",
+   "n": 7,
+   "agree": 7,
+   "rate_v3": 100.0,
+   "rate_v4": 100.0,
+   "status": "guidance",
+   "note": "before(v3 tools) None; A vs C (low-band) within 1.5: 3/7; A vs M2 (demucs) within 1.5: 4/7",
+   "status_final": "uncertain",
+   "status_note": "A/B agree 7/7; known answer 1/7 within 1 dB (errors +0.2 to +4.9 dB)"
+  },
+  {
+   "field": "audio.key.K1_vs_K2",
+   "n": 7,
+   "agree": 6,
+   "rate_v3": 85.7,
+   "rate_v4": 85.7,
+   "status": "guidance",
+   "note": "relative-major confusions: []",
+   "status_final": "uncertain",
+   "status_note": "85.7 % agreement, but K1 passes 4/7 and K2 5/7 known answers (relative/parallel confusions); bass-tonic K3 6/7, K4 5/7; no key method passes"
+  },
+  {
+   "field": "audio.key.K1_vs_K3",
+   "n": 7,
+   "agree": 1,
+   "rate_v3": 14.3,
+   "rate_v4": 14.3,
+   "status": "uncertain",
+   "note": "relative-major confusions: []",
+   "status_final": "uncertain",
+   "status_note": "method failed known answers or < 75 %"
+  },
+  {
+   "field": "audio.key.K2_vs_K3",
+   "n": 7,
+   "agree": 1,
+   "rate_v3": 14.3,
+   "rate_v4": 14.3,
+   "status": "uncertain",
+   "note": "relative-major confusions: []",
+   "status_final": "uncertain",
+   "status_note": "method failed known answers or < 75 %"
+  },
+  {
+   "field": "audio.key.K3_vs_K4",
+   "n": 7,
+   "agree": 2,
+   "rate_v3": 28.6,
+   "rate_v4": 28.6,
+   "status": "uncertain",
+   "note": "relative-major confusions: []",
+   "status_final": "uncertain",
+   "status_note": "method failed known answers or < 75 %"
+  },
+  {
+   "field": "audio.key.K2_vs_K4",
+   "n": 7,
+   "agree": 1,
+   "rate_v3": 14.3,
+   "rate_v4": 14.3,
+   "status": "uncertain",
+   "note": "relative-major confusions: [('03', 'D major', 'B minor')]",
+   "status_final": "uncertain",
+   "status_note": "method failed known answers or < 75 %"
+  },
+  {
+   "field": "audio.tempo.T1_vs_T2",
+   "n": 7,
+   "agree": 2,
+   "rate_v3": 28.6,
+   "rate_v4": 28.6,
+   "status": "uncertain",
+   "note": "same raw level within 3 %: 0/7; octave-equivalent only (not counted): [('10', 99.38, 200.0), ('14', 97.51, 193.63)]",
+   "status_final": "uncertain",
+   "status_note": "method failed known answers or < 75 %"
+  },
+  {
+   "field": "audio.tempo.T2_vs_T3",
+   "n": 7,
+   "agree": 5,
+   "rate_v3": 71.4,
+   "rate_v4": 71.4,
+   "status": "uncertain",
+   "note": "same raw level within 3 %: 0/7; octave-equivalent only (not counted): [('03', 156.88, 78.6), ('04', 159.03, 80.3), ('14', 193.63, 96.8), ('22', 151.02, 75.7), ('24', 173.9, 87.0)]",
+   "status_final": "uncertain",
+   "status_note": "T2 and T3 pass 7/7 known answers (folded beat level); real 5/7 = 71.4 % < 75 after 3 methods"
+  },
+  {
+   "field": "audio.tempo.T1_vs_T3",
+   "n": 7,
+   "agree": 2,
+   "rate_v3": 28.6,
+   "rate_v4": 28.6,
+   "status": "uncertain",
+   "note": "same raw level within 3 %: 1/7; octave-equivalent only (not counted): [('12', 105.47, 52.0)]",
+   "status_final": "uncertain",
+   "status_note": "method failed known answers or < 75 %"
+  },
+  {
+   "field": "audio.loop_s.L1_vs_L2",
+   "n": 7,
+   "agree": 5,
+   "rate_v3": 85.7,
+   "rate_v4": 71.4,
+   "status": "uncertain",
+   "note": "v3 = within 0.5 % allowing exact x2; misses: [('14', 9.938, 4.962), ('24', 11.038, 2.061)]",
+   "status_final": "uncertain",
+   "status_note": "method failed known answers or < 75 %"
+  },
+  {
+   "field": "audio.loop_s.L1_vs_L3",
+   "n": 7,
+   "agree": 5,
+   "rate_v3": 100.0,
+   "rate_v4": 71.4,
+   "status": "uncertain",
+   "note": "v3 = within 0.5 % allowing exact x2; misses: [('12', 18.473, 9.237), ('10', 7.199, 14.402)]",
+   "status_final": "uncertain",
+   "status_note": "L1 and L3 pass 7/7 known answers; real 5/7 within 3 % (both misses are exact x2: #12, #10); v3 def (x2 allowed) 7/7"
+  },
+  {
+   "field": "audio.loop_s.L2_vs_L3",
+   "n": 7,
+   "agree": 3,
+   "rate_v3": 85.7,
+   "rate_v4": 42.9,
+   "status": "uncertain",
+   "note": "v3 = within 0.5 % allowing exact x2; misses: [('12', 18.459, 9.237), ('10', 7.197, 14.402), ('14', 4.962, 9.929), ('24', 2.061, 11.045)]",
+   "status_final": "uncertain",
+   "status_note": "method failed known answers or < 75 %"
+  },
+  {
+   "field": "audio.sfx.onset_S1_vs_S2",
+   "n": 703,
+   "agree": 66,
+   "rate_v3": null,
+   "rate_v4": 9.4,
+   "status": "uncertain",
+   "note": "matched/union at +-2 f. before (v3 tools sfxA/sfxB): v3 rate (+-1 f, matched/union) 64.2 %, same tools at +-2 f 68.5 %",
+   "status_final": "uncertain",
+   "status_note": "all three detectors fail the known answers (held-out F: S1 0.41, S2 0.35, v3 tool 0.59; pass 0.90)"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "label": "14_VS1Z_Q-Klt8",
+ "frames": 1945,
+ "duration_s": 64.833,
+ "joins": {
+  "n": 19,
+  "per_10s": 2.93,
+  "dissolves": 18,
+  "fast_or_hard": 1,
+  "dissolve_len_median_f": 7.0
+ },
+ "shots_all": {
+  "n": 20,
+  "asl": 3.242,
+  "median": 2.95,
+  "mode_0p5s_bin": 3.0,
+  "min": 1.25,
+  "max": 6.967,
+  "p10": 2.045,
+  "p90": 4.595,
+  "share_lt1": 0.0,
+  "share_lt2": 0.1,
+  "share_gt4": 0.25,
+  "shots_per_min": 18.51
+ },
+ "captions": {
+  "swaps": 175,
+  "swaps_per_s": 2.7,
+  "dwell_s": {
+   "mean": 0.37,
+   "median": 0.367,
+   "p10": 0.167,
+   "p90": 0.533,
+   "max": 0.967
+  },
+  "caption_on_share": 1.0
+ },
+ "visual_change": {
+  "joins": 19,
+  "camera_events": 87,
+  "object_events": 77,
+  "caption_swaps": 175,
+  "changes_per_min_no_captions": 169.4,
+  "changes_per_min_all": 331.3,
+  "mean_gap_between_changes_s_no_captions": 0.354,
+  "camera_moving_share": 0.741,
+  "camera_speed_median": 0.389,
+  "camera_speed_p90": 2.274,
+  "object_motion_median": 0.371,
+  "still_frame_share": 0.012,
+  "longest_still_run_f": 4,
+  "still_runs_over_15f": 0
+ }
+}
+{"words": 237, "words_per_s": 3.65, "sentences": 21, "phrases": 34, "punctuation_in_transcript": true, "cuts_per_sentence": 0.9, "cuts_per_phrase": 0.56, "sentences_with_0_cuts": 4, "max_cuts_in_one_sentence": 2, "seconds_per_sentence": 3.1, "seconds_per_phrase": 1.91, "join_start_within_2f_of_word_onset": 0.526, "join_start_within_3f_of_phrase_onset": 0.368, "join_start_within_6f_of_phrase_onset": 0.684, "join_start_within_6f_of_sentence_onset": 0.684, "chance_within_2f_of_word_onset": 0.608, "join_mid_within_3f_of_word_onset": 0.579, "join_mid_within_3f_of_phrase_onset": 0.158, "join_mid_within_6f_of_phrase_onset": 0.474, "join_mid_within_6f_of_sentence_onset": 0.316, "last_word_start_s": 64.56, "end_after_last_word_start_s": 0.273, "payoff_start_s": 60.28}
+{'hook_0-3s': (0, 0.0), '3-15s': (3, 15.0), 'body': (15, 19.88), 'payoff': (1, 12.68)}

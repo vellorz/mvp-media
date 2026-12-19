@@ -1,0 +1,2544 @@
+{
+ "fields": {
+  "A.cls": {
+   "ok": 28,
+   "n": 44,
+   "rate": 63.6
+  },
+  "A.end": {
+   "ok": 23,
+   "n": 44,
+   "rate": 52.3
+  },
+  "A.end_exact1": {
+   "ok": 18,
+   "n": 43,
+   "rate": 41.9
+  },
+  "A.found": {
+   "ok": 43,
+   "n": 44,
+   "rate": 97.7
+  },
+  "A.overshoot": {
+   "ok": 32,
+   "n": 43,
+   "rate": 74.4
+  },
+  "A.settle": {
+   "ok": 34,
+   "n": 43,
+   "rate": 79.1
+  },
+  "A.start": {
+   "ok": 29,
+   "n": 44,
+   "rate": 65.9
+  },
+  "A.start_exact1": {
+   "ok": 23,
+   "n": 43,
+   "rate": 53.5
+  },
+  "A.travel": {
+   "ok": 20,
+   "n": 44,
+   "rate": 45.5
+  },
+  "B.cls": {
+   "ok": 25,
+   "n": 44,
+   "rate": 56.8
+  },
+  "B.end": {
+   "ok": 31,
+   "n": 44,
+   "rate": 70.5
+  },
+  "B.end_exact1": {
+   "ok": 26,
+   "n": 43,
+   "rate": 60.5
+  },
+  "B.found": {
+   "ok": 43,
+   "n": 44,
+   "rate": 97.7
+  },
+  "B.start": {
+   "ok": 37,
+   "n": 44,
+   "rate": 84.1
+  },
+  "B.start_exact1": {
+   "ok": 33,
+   "n": 43,
+   "rate": 76.7
+  },
+  "B.travel": {
+   "ok": 24,
+   "n": 44,
+   "rate": 54.5
+  }
+ },
+ "rows": [
+  {
+   "key": "s11_00_slow_head",
+   "method": "A",
+   "truth": [
+    22,
+    45,
+    "slow",
+    false,
+    0
+   ],
+   "got": [
+    9,
+    38,
+    "slow",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s11_00_slow_head",
+   "method": "B",
+   "truth": [
+    22,
+    45,
+    "slow",
+    false,
+    0
+   ],
+   "got": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ok": {
+    "found": false,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false
+   }
+  },
+  {
+   "key": "s11_01_mouth",
+   "method": "A",
+   "truth": [
+    73,
+    73,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    75,
+    79,
+    "snap",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s11_01_mouth",
+   "method": "B",
+   "truth": [
+    73,
+    73,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    73,
+    73,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_02_cycle_arm",
+   "method": "A",
+   "truth": [
+    93,
+    113,
+    "cycle",
+    false,
+    0
+   ],
+   "got": [
+    83,
+    117,
+    "slow",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s11_02_cycle_arm",
+   "method": "B",
+   "truth": [
+    93,
+    113,
+    "cycle",
+    false,
+    0
+   ],
+   "got": [
+    93,
+    113,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": false,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_03_blink",
+   "method": "A",
+   "truth": [
+    141,
+    144,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    133,
+    156,
+    "slow",
+    true,
+    1
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": false,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s11_03_blink",
+   "method": "B",
+   "truth": [
+    141,
+    144,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    141,
+    144,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_04_snap_arm",
+   "method": "A",
+   "truth": [
+    172,
+    174,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    172,
+    174,
+    "snap",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_04_snap_arm",
+   "method": "B",
+   "truth": [
+    172,
+    174,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    172,
+    174,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_05_hat",
+   "method": "A",
+   "truth": [
+    203,
+    210,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    200,
+    222,
+    "slow",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s11_05_hat",
+   "method": "B",
+   "truth": [
+    203,
+    210,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    203,
+    203,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s11_06_tween_over",
+   "method": "A",
+   "truth": [
+    229,
+    237,
+    "tween",
+    true,
+    4
+   ],
+   "got": [
+    226,
+    240,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": true,
+    "overshoot": false,
+    "settle": false,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s11_06_tween_over",
+   "method": "B",
+   "truth": [
+    229,
+    237,
+    "tween",
+    true,
+    4
+   ],
+   "got": [
+    230,
+    232,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s11_07_turn_redraw",
+   "method": "A",
+   "truth": [
+    267,
+    269,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    267,
+    269,
+    "snap",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_07_turn_redraw",
+   "method": "B",
+   "truth": [
+    267,
+    269,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    267,
+    269,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_08_jump",
+   "method": "A",
+   "truth": [
+    294,
+    305,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    284,
+    314,
+    "cycle",
+    true,
+    15
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": false,
+    "settle": false,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s11_08_jump",
+   "method": "B",
+   "truth": [
+    294,
+    305,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    294,
+    305,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_09_tween_arm",
+   "method": "A",
+   "truth": [
+    334,
+    344,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    334,
+    343,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_09_tween_arm",
+   "method": "B",
+   "truth": [
+    334,
+    344,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    335,
+    343,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_10_snap_leg",
+   "method": "A",
+   "truth": [
+    366,
+    367,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    364,
+    367,
+    "snap",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s11_10_snap_leg",
+   "method": "B",
+   "truth": [
+    366,
+    367,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    366,
+    367,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_00_mouth",
+   "method": "A",
+   "truth": [
+    20,
+    20,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    22,
+    32,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s12_00_mouth",
+   "method": "B",
+   "truth": [
+    20,
+    20,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    16,
+    21,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": true,
+    "travel": false,
+    "cls": false,
+    "start_exact1": false,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_01_snap_leg",
+   "method": "A",
+   "truth": [
+    44,
+    45,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    44,
+    57,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s12_01_snap_leg",
+   "method": "B",
+   "truth": [
+    44,
+    45,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    44,
+    45,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_02_jump",
+   "method": "A",
+   "truth": [
+    71,
+    84,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    71,
+    84,
+    "tween",
+    true,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": false,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_02_jump",
+   "method": "B",
+   "truth": [
+    71,
+    84,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    68,
+    84,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": true,
+    "travel": false,
+    "cls": true,
+    "start_exact1": false,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_03_snap_arm",
+   "method": "A",
+   "truth": [
+    105,
+    106,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    105,
+    105,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_03_snap_arm",
+   "method": "B",
+   "truth": [
+    105,
+    106,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    105,
+    106,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_04_slow_head",
+   "method": "A",
+   "truth": [
+    135,
+    158,
+    "slow",
+    false,
+    0
+   ],
+   "got": [
+    140,
+    164,
+    "slow",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s12_04_slow_head",
+   "method": "B",
+   "truth": [
+    135,
+    158,
+    "slow",
+    false,
+    0
+   ],
+   "got": [
+    140,
+    156,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": true,
+    "travel": false,
+    "cls": false,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s12_05_tween_over",
+   "method": "A",
+   "truth": [
+    188,
+    199,
+    "tween",
+    true,
+    4
+   ],
+   "got": [
+    188,
+    201,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": false,
+    "settle": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s12_05_tween_over",
+   "method": "B",
+   "truth": [
+    188,
+    199,
+    "tween",
+    true,
+    4
+   ],
+   "got": [
+    186,
+    204,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s12_06_blink",
+   "method": "A",
+   "truth": [
+    230,
+    233,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    230,
+    234,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_06_blink",
+   "method": "B",
+   "truth": [
+    230,
+    233,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    230,
+    233,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_07_hat",
+   "method": "A",
+   "truth": [
+    256,
+    267,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    256,
+    273,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s12_07_hat",
+   "method": "B",
+   "truth": [
+    256,
+    267,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    256,
+    262,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s12_08_cycle_arm",
+   "method": "A",
+   "truth": [
+    296,
+    316,
+    "cycle",
+    false,
+    0
+   ],
+   "got": [
+    294,
+    314,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": false,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s12_08_cycle_arm",
+   "method": "B",
+   "truth": [
+    296,
+    316,
+    "cycle",
+    false,
+    0
+   ],
+   "got": [
+    287,
+    316,
+    "slow",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": true,
+    "travel": false,
+    "cls": false,
+    "start_exact1": false,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_09_tween_arm",
+   "method": "A",
+   "truth": [
+    342,
+    351,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    342,
+    351,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_09_tween_arm",
+   "method": "B",
+   "truth": [
+    342,
+    351,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    343,
+    349,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": false,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s12_10_turn_redraw",
+   "method": "A",
+   "truth": [
+    375,
+    380,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    375,
+    380,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s12_10_turn_redraw",
+   "method": "B",
+   "truth": [
+    375,
+    380,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    375,
+    379,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": false,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s13_00_turn_redraw",
+   "method": "A",
+   "truth": [
+    20,
+    25,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    20,
+    25,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s13_00_turn_redraw",
+   "method": "B",
+   "truth": [
+    20,
+    25,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    20,
+    23,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_01_slow_head",
+   "method": "A",
+   "truth": [
+    53,
+    79,
+    "slow",
+    false,
+    0
+   ],
+   "got": [
+    54,
+    86,
+    "slow",
+    true,
+    5
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": true,
+    "overshoot": false,
+    "settle": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_01_slow_head",
+   "method": "B",
+   "truth": [
+    53,
+    79,
+    "slow",
+    false,
+    0
+   ],
+   "got": [
+    61,
+    65,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_02_mouth",
+   "method": "A",
+   "truth": [
+    108,
+    108,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    107,
+    111,
+    "snap",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_02_mouth",
+   "method": "B",
+   "truth": [
+    108,
+    108,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    108,
+    108,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s13_03_cycle_arm",
+   "method": "A",
+   "truth": [
+    136,
+    159,
+    "cycle",
+    false,
+    0
+   ],
+   "got": [
+    136,
+    157,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": false,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_03_cycle_arm",
+   "method": "B",
+   "truth": [
+    136,
+    159,
+    "cycle",
+    false,
+    0
+   ],
+   "got": [
+    136,
+    166,
+    "slow",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_04_tween_arm",
+   "method": "A",
+   "truth": [
+    189,
+    205,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    189,
+    211,
+    "slow",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_04_tween_arm",
+   "method": "B",
+   "truth": [
+    189,
+    205,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    191,
+    219,
+    "slow",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_05_blink",
+   "method": "A",
+   "truth": [
+    225,
+    228,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    216,
+    228,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": true,
+    "travel": false,
+    "cls": false,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s13_05_blink",
+   "method": "B",
+   "truth": [
+    225,
+    228,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    223,
+    230,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": false,
+    "cls": false,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_06_tween_over",
+   "method": "A",
+   "truth": [
+    249,
+    258,
+    "tween",
+    true,
+    4
+   ],
+   "got": [
+    249,
+    250,
+    "snap",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": false,
+    "settle": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_06_tween_over",
+   "method": "B",
+   "truth": [
+    249,
+    258,
+    "tween",
+    true,
+    4
+   ],
+   "got": [
+    250,
+    253,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_07_hat",
+   "method": "A",
+   "truth": [
+    282,
+    289,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    282,
+    288,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s13_07_hat",
+   "method": "B",
+   "truth": [
+    282,
+    289,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    282,
+    285,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_08_snap_leg",
+   "method": "A",
+   "truth": [
+    312,
+    313,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    299,
+    319,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_08_snap_leg",
+   "method": "B",
+   "truth": [
+    312,
+    313,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    312,
+    313,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s13_09_snap_arm",
+   "method": "A",
+   "truth": [
+    338,
+    338,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    335,
+    338,
+    "snap",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": true,
+    "travel": false,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s13_09_snap_arm",
+   "method": "B",
+   "truth": [
+    338,
+    338,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    338,
+    338,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s13_10_jump",
+   "method": "A",
+   "truth": [
+    362,
+    375,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    353,
+    378,
+    "slow",
+    true,
+    10
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": false,
+    "settle": false,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s13_10_jump",
+   "method": "B",
+   "truth": [
+    362,
+    375,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    362,
+    375,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_00_turn_redraw",
+   "method": "A",
+   "truth": [
+    20,
+    22,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    20,
+    25,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s14_00_turn_redraw",
+   "method": "B",
+   "truth": [
+    20,
+    22,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    20,
+    22,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_01_jump",
+   "method": "A",
+   "truth": [
+    44,
+    60,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    44,
+    61,
+    "tween",
+    true,
+    8
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": false,
+    "settle": false,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_01_jump",
+   "method": "B",
+   "truth": [
+    44,
+    60,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    44,
+    61,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_02_slow_head",
+   "method": "A",
+   "truth": [
+    91,
+    118,
+    "slow",
+    false,
+    0
+   ],
+   "got": [
+    82,
+    116,
+    "slow",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": true,
+    "travel": false,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s14_02_slow_head",
+   "method": "B",
+   "truth": [
+    91,
+    118,
+    "slow",
+    false,
+    0
+   ],
+   "got": [
+    107,
+    127,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s14_03_mouth",
+   "method": "A",
+   "truth": [
+    151,
+    151,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "ok": {
+    "found": false,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false
+   }
+  },
+  {
+   "key": "s14_03_mouth",
+   "method": "B",
+   "truth": [
+    151,
+    151,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    151,
+    151,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_04_hat",
+   "method": "A",
+   "truth": [
+    179,
+    190,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    177,
+    190,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_04_hat",
+   "method": "B",
+   "truth": [
+    179,
+    190,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    179,
+    183,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s14_05_tween_arm",
+   "method": "A",
+   "truth": [
+    220,
+    231,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    220,
+    231,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_05_tween_arm",
+   "method": "B",
+   "truth": [
+    220,
+    231,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    221,
+    229,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": false,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s14_06_cycle_arm",
+   "method": "A",
+   "truth": [
+    259,
+    285,
+    "cycle",
+    false,
+    0
+   ],
+   "got": [
+    253,
+    293,
+    "slow",
+    true,
+    5
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "overshoot": false,
+    "settle": false,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s14_06_cycle_arm",
+   "method": "B",
+   "truth": [
+    259,
+    285,
+    "cycle",
+    false,
+    0
+   ],
+   "got": [
+    257,
+    285,
+    "slow",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": false,
+    "start_exact1": false,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_07_tween_over",
+   "method": "A",
+   "truth": [
+    305,
+    315,
+    "tween",
+    true,
+    4
+   ],
+   "got": [
+    305,
+    314,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": false,
+    "settle": false,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_07_tween_over",
+   "method": "B",
+   "truth": [
+    305,
+    315,
+    "tween",
+    true,
+    4
+   ],
+   "got": [
+    306,
+    310,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": false,
+    "travel": false,
+    "cls": false,
+    "start_exact1": true,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s14_08_snap_arm",
+   "method": "A",
+   "truth": [
+    334,
+    335,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    334,
+    334,
+    "snap",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_08_snap_arm",
+   "method": "B",
+   "truth": [
+    334,
+    335,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    334,
+    335,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_09_snap_leg",
+   "method": "A",
+   "truth": [
+    356,
+    356,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    354,
+    358,
+    "snap",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": false,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s14_09_snap_leg",
+   "method": "B",
+   "truth": [
+    356,
+    356,
+    "snap",
+    false,
+    0
+   ],
+   "got": [
+    356,
+    356,
+    "snap",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  },
+  {
+   "key": "s14_10_blink",
+   "method": "A",
+   "truth": [
+    376,
+    381,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    372,
+    384,
+    "tween",
+    false,
+    0
+   ],
+   "ok": {
+    "found": true,
+    "start": false,
+    "end": false,
+    "travel": false,
+    "cls": true,
+    "overshoot": true,
+    "settle": true,
+    "start_exact1": false,
+    "end_exact1": false
+   }
+  },
+  {
+   "key": "s14_10_blink",
+   "method": "B",
+   "truth": [
+    376,
+    381,
+    "tween",
+    false,
+    0
+   ],
+   "got": [
+    376,
+    381,
+    "tween",
+    null,
+    null
+   ],
+   "ok": {
+    "found": true,
+    "start": true,
+    "end": true,
+    "travel": true,
+    "cls": true,
+    "start_exact1": true,
+    "end_exact1": true
+   }
+  }
+ ]
+}

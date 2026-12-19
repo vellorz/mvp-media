@@ -1,0 +1,1159 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "range": [
+  1605,
+  2005
+ ],
+ "frames_viewed": 401,
+ "sheets_opened": [
+  "sheet_f1561-1584.jpg",
+  "sheet_f1585-1608.jpg",
+  "sheet_f1609-1632.jpg",
+  "sheet_f1633-1656.jpg",
+  "sheet_f1657-1680.jpg",
+  "sheet_f1681-1704.jpg",
+  "sheet_f1705-1728.jpg",
+  "sheet_f1729-1752.jpg",
+  "sheet_f1753-1776.jpg",
+  "sheet_f1777-1800.jpg",
+  "sheet_f1801-1824.jpg",
+  "sheet_f1825-1848.jpg",
+  "sheet_f1849-1872.jpg",
+  "sheet_f1873-1896.jpg",
+  "sheet_f1897-1920.jpg",
+  "sheet_f1921-1944.jpg",
+  "sheet_f1945-1968.jpg",
+  "sheet_f1969-1992.jpg",
+  "sheet_f1993-2005.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 1757,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "cart rack (arrow grid) -> same cart's glowing rack at right of two-shot",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1810,
+   "len_f": 5,
+   "type": "dissolve",
+   "bridge": "cart at right of frame -> cart at right (new angle), smoke cloud upper right",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1907,
+   "len_f": 12,
+   "type": "dissolve",
+   "bridge": "sky full of white rocket trails -> trails from lower angle",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1959,
+   "len_f": 10,
+   "type": "match dissolve",
+   "bridge": "fireball -> mushroom cloud at same screen position",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1605,
+   "end_frame": 1756,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 152,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1757,
+   "end_frame": 1809,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 53,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1810,
+   "end_frame": 1906,
+   "complete_in_range": true,
+   "hold_frames": 1,
+   "moving_frames": 96,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1907,
+   "end_frame": 1958,
+   "complete_in_range": true,
+   "hold_frames": 1,
+   "moving_frames": 51,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1959,
+   "end_frame": 2005,
+   "complete_in_range": true,
+   "hold_frames": 14,
+   "moving_frames": 33,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1605,
+   "start_f": 1603,
+   "end_f": 1617,
+   "type": "push-in + crane up (fly-through fuse fan)",
+   "scale_ratio": 2.845,
+   "pan_pct_w": -17.6,
+   "tilt_pct_w": 71.6,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 1605,
+   "start_f": 1618,
+   "end_f": 1645,
+   "type": "fly-through with roll (-6.0 deg)",
+   "scale_ratio": 1.128,
+   "pan_pct_w": -2.0,
+   "tilt_pct_w": 12.8,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1605,
+   "start_f": 1646,
+   "end_f": 1668,
+   "type": "pull-out + tilt to level",
+   "scale_ratio": 0.674,
+   "pan_pct_w": 2.0,
+   "tilt_pct_w": 39.2,
+   "easing": "ease-in",
+   "follows": "rising arrow"
+  },
+  {
+   "shot_start": 1605,
+   "start_f": 1669,
+   "end_f": 1681,
+   "type": "push-in",
+   "scale_ratio": 1.518,
+   "pan_pct_w": -2.3,
+   "tilt_pct_w": -2.1,
+   "easing": "ease-in-out",
+   "follows": "rising arrow (gunpowder tube)"
+  },
+  {
+   "shot_start": 1605,
+   "start_f": 1682,
+   "end_f": 1699,
+   "type": "pull-out + pan (slow)",
+   "scale_ratio": 0.923,
+   "pan_pct_w": -2.2,
+   "tilt_pct_w": 1.1,
+   "easing": "linear",
+   "follows": "arrow"
+  },
+  {
+   "shot_start": 1605,
+   "start_f": 1700,
+   "end_f": 1716,
+   "type": "tilt",
+   "scale_ratio": 1.041,
+   "pan_pct_w": 0.2,
+   "tilt_pct_w": 7.9,
+   "easing": "ease-out",
+   "follows": "arrow"
+  },
+  {
+   "shot_start": 1605,
+   "start_f": 1717,
+   "end_f": 1759,
+   "type": "tilt down + push-in into dissolve",
+   "scale_ratio": 1.163,
+   "pan_pct_w": 7.6,
+   "tilt_pct_w": -60.0,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 1757,
+   "start_f": 1757,
+   "end_f": 1809,
+   "type": "push-in + tilt (slow drift)",
+   "scale_ratio": 1.054,
+   "pan_pct_w": 1.3,
+   "tilt_pct_w": 9.8,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1810,
+   "start_f": 1810,
+   "end_f": 1822,
+   "type": "slow push-in (near hold)",
+   "scale_ratio": 1.02,
+   "pan_pct_w": -0.1,
+   "tilt_pct_w": 0.4,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 1810,
+   "start_f": 1823,
+   "end_f": 1834,
+   "type": "truck/pan right",
+   "scale_ratio": 1.016,
+   "pan_pct_w": 5.1,
+   "tilt_pct_w": 3.3,
+   "easing": "ease-in",
+   "follows": "rocket swarm"
+  },
+  {
+   "shot_start": 1810,
+   "start_f": 1835,
+   "end_f": 1866,
+   "type": "forward fly-over with roll (+13.3 deg)",
+   "scale_ratio": 2.192,
+   "pan_pct_w": 24.1,
+   "tilt_pct_w": 4.4,
+   "easing": "linear",
+   "follows": "rocket swarm"
+  },
+  {
+   "shot_start": 1810,
+   "start_f": 1867,
+   "end_f": 1897,
+   "type": "push-in + tilt (decelerating)",
+   "scale_ratio": 1.371,
+   "pan_pct_w": 3.3,
+   "tilt_pct_w": 15.0,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1810,
+   "start_f": 1898,
+   "end_f": 1906,
+   "type": "drift",
+   "scale_ratio": 1.018,
+   "pan_pct_w": -0.8,
+   "tilt_pct_w": 0.3,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1907,
+   "start_f": 1907,
+   "end_f": 1930,
+   "type": "slow push-in",
+   "scale_ratio": 1.063,
+   "pan_pct_w": 0.2,
+   "tilt_pct_w": -0.5,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1907,
+   "start_f": 1931,
+   "end_f": 1958,
+   "type": "pull-out + tilt (compound)",
+   "scale_ratio": 0.551,
+   "pan_pct_w": 1.2,
+   "tilt_pct_w": 31.0,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1959,
+   "start_f": 1965,
+   "end_f": 1982,
+   "type": "push-in + tilt down onto character",
+   "scale_ratio": 1.453,
+   "pan_pct_w": -4.9,
+   "tilt_pct_w": -23.0,
+   "easing": "ease-in-out",
+   "follows": "C1 headband engineer"
+  },
+  {
+   "shot_start": 1959,
+   "start_f": 1988,
+   "end_f": 2002,
+   "type": "drift (strict rule; hold by eye 1983-2005)",
+   "scale_ratio": 1.011,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": -0.8,
+   "easing": "linear",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "C1 headband engineer",
+   "first_frame": 1757,
+   "measure_frame": 1800,
+   "H_px": 200,
+   "head_aspect": 0.79,
+   "outline_px": 10.5,
+   "torso_h_H": 1.35,
+   "torso_w_H": 0.93,
+   "leg_len_H": 1.3,
+   "total_h_H": 3.6,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": 13,
+   "hand_pct_H": 12.5,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 11.5,
+   "eye_spacing_pct_H": 29,
+   "fingers": false,
+   "shading": "flat fill + soft fold lines on tunic, no cel band",
+   "palette": {
+    "head": "#FEFDF9",
+    "outline": "#28222E",
+    "torso": "#E4DBC9",
+    "legs": "#1E1925"
+   }
+  },
+  {
+   "label": "C2 helmet officer",
+   "first_frame": 1757,
+   "measure_frame": 1800,
+   "H_px": 205,
+   "head_aspect": 0.76,
+   "outline_px": null,
+   "torso_h_H": 1.68,
+   "torso_w_H": 1.15,
+   "leg_len_H": 0.93,
+   "total_h_H": 3.4,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 10,
+   "eye_spacing_pct_H": 28,
+   "fingers": false,
+   "shading": "flat colour blocks, stud dot pattern",
+   "palette": {
+    "head": "#FEFDF9",
+    "outline": "#28222E",
+    "torso": "#34416B",
+    "legs": "#1E1925"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1757,
+   "character": "C1 headband engineer",
+   "class": "turn",
+   "start_f": 1765,
+   "end_f": 1772,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head turns from screen-left side-eye to front; body rigid"
+  },
+  {
+   "shot_start": 1757,
+   "character": "C2 helmet officer",
+   "class": "react (body)",
+   "start_f": 1779,
+   "end_f": 1787,
+   "anticipation_f": 0,
+   "travel_f": 8,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": 90,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head tilt ~10-15 deg [uncertain] with face swaps 1779-1782; right arm raised by snap 1784-1786 (elbow ~90 deg estimate)"
+  },
+  {
+   "shot_start": 1757,
+   "character": "C2 helmet officer",
+   "class": "other (idle head wobble)",
+   "start_f": 1788,
+   "end_f": 1809,
+   "anticipation_f": 0,
+   "travel_f": 22,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "continuous small head/helmet rocking, arm stays raised"
+  }
+ ],
+ "holds": [
+  {
+   "character": "C1 headband engineer",
+   "start_f": 1772,
+   "end_f": 1809
+  },
+  {
+   "character": "C1 headband engineer",
+   "start_f": 1757,
+   "end_f": 1764
+  },
+  {
+   "character": "C2 helmet officer",
+   "start_f": 1763,
+   "end_f": 1778
+  },
+  {
+   "character": "C1 headband engineer",
+   "start_f": 1969,
+   "end_f": 2005
+  }
+ ],
+ "faces": [
+  {
+   "character": "C2 helmet officer",
+   "frame": 1763,
+   "expression": "neutral half-lid"
+  },
+  {
+   "character": "C2 helmet officer",
+   "frame": 1767,
+   "expression": "small smile"
+  },
+  {
+   "character": "C2 helmet officer",
+   "frame": 1779,
+   "expression": "open grin"
+  },
+  {
+   "character": "C2 helmet officer",
+   "frame": 1780,
+   "expression": "eyes-closed grin"
+  },
+  {
+   "character": "C2 helmet officer",
+   "frame": 1781,
+   "expression": "half-lid gritted teeth"
+  },
+  {
+   "character": "C2 helmet officer",
+   "frame": 1782,
+   "expression": "worried brows + gritted teeth"
+  },
+  {
+   "character": "C1 headband engineer",
+   "frame": 1763,
+   "expression": "smug side-eye, one brow up"
+  },
+  {
+   "character": "C1 headband engineer",
+   "frame": 1767,
+   "expression": "brow drops"
+  },
+  {
+   "character": "C1 headband engineer",
+   "frame": 1770,
+   "expression": "neutral half-lid"
+  },
+  {
+   "character": "C1 headband engineer",
+   "frame": 1773,
+   "expression": "eyes shift toward C2"
+  },
+  {
+   "character": "C1 headband engineer",
+   "frame": 1966,
+   "expression": "half-lid deadpan"
+  },
+  {
+   "character": "C1 headband engineer",
+   "frame": 1977,
+   "expression": "neutral, small o mouth"
+  },
+  {
+   "character": "C1 headband engineer",
+   "frame": 1986,
+   "expression": "blink (1 f)"
+  },
+  {
+   "character": "C1 headband engineer",
+   "frame": 1987,
+   "expression": "smug: brow raised + smirk"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 1605,
+   "object": "fuse fan fire",
+   "class": "particle burst",
+   "start_f": 1605,
+   "end_f": 1614,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1605,
+   "object": "single arrow rising (snaps upright 1662->1663)",
+   "class": "rigid translate",
+   "start_f": 1658,
+   "end_f": 1668,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1605,
+   "object": "glow on rocket tube bands",
+   "class": "loop cycle",
+   "start_f": 1693,
+   "end_f": 1716,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1605,
+   "object": "arrow drops back into slot",
+   "class": "fall",
+   "start_f": 1717,
+   "end_f": 1734,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     1729,
+     740
+    ],
+    [
+     1730,
+     760
+    ],
+    [
+     1731,
+     788
+    ],
+    [
+     1732,
+     888
+    ],
+    [
+     1733,
+     1032
+    ],
+    [
+     1734,
+     1160
+    ]
+   ]
+  },
+  {
+   "shot_start": 1605,
+   "object": "spark glints running down fuse lines",
+   "class": "stream/flow",
+   "start_f": 1735,
+   "end_f": 1756,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1757,
+   "object": "cart glow rays",
+   "class": "stream/flow",
+   "start_f": 1774,
+   "end_f": 1800,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1757,
+   "object": "smoke billow behind cart",
+   "class": "float/bob",
+   "start_f": 1789,
+   "end_f": 1809,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1757,
+   "object": "sparks at cart",
+   "class": "particle burst",
+   "start_f": 1797,
+   "end_f": 1810,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1810,
+   "object": "muzzle flash",
+   "class": "scale pop",
+   "start_f": 1823,
+   "end_f": 1825,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1810,
+   "object": "rocket swarm plume",
+   "class": "particle burst",
+   "start_f": 1825,
+   "end_f": 1866,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1810,
+   "object": "smoke trails (looping zigzags)",
+   "class": "stream/flow",
+   "start_f": 1835,
+   "end_f": 1906,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1810,
+   "object": "descending rockets",
+   "class": "fall",
+   "start_f": 1900,
+   "end_f": 1906,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1907,
+   "object": "falling rockets",
+   "class": "fall",
+   "start_f": 1908,
+   "end_f": 1925,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1907,
+   "object": "first explosion pops",
+   "class": "particle burst",
+   "start_f": 1917,
+   "end_f": 1919,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1907,
+   "object": "explosion line over army",
+   "class": "particle burst",
+   "start_f": 1919,
+   "end_f": 1932,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1907,
+   "object": "big merged fireball",
+   "class": "scale pop",
+   "start_f": 1933,
+   "end_f": 1958,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1907,
+   "object": "debris chunks",
+   "class": "fall",
+   "start_f": 1936,
+   "end_f": 1955,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1907,
+   "object": "orange zigzag fire streak",
+   "class": "rigid translate",
+   "start_f": 1937,
+   "end_f": 1956,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1959,
+   "object": "mushroom cloud",
+   "class": "float/bob",
+   "start_f": 1959,
+   "end_f": 2005,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1959,
+   "object": "dust layer behind C1 removed (1 f swap)",
+   "class": "other: layer swap",
+   "start_f": 1975,
+   "end_f": 1975,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1959,
+   "object": "sky grade swap (1 f)",
+   "class": "other: grade swap",
+   "start_f": 1991,
+   "end_f": 1991,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1602,
+   "off": 1614,
+   "text": "tiny"
+  },
+  {
+   "on": 1615,
+   "off": 1630,
+   "text": "flames,"
+  },
+  {
+   "on": 1631,
+   "off": 1636,
+   "text": "and"
+  },
+  {
+   "on": 1637,
+   "off": 1645,
+   "text": "each"
+  },
+  {
+   "on": 1646,
+   "off": 1653,
+   "text": "one"
+  },
+  {
+   "on": 1654,
+   "off": 1659,
+   "text": "hits"
+  },
+  {
+   "on": 1660,
+   "off": 1670,
+   "text": "a tube"
+  },
+  {
+   "on": 1671,
+   "off": 1674,
+   "text": "of"
+  },
+  {
+   "on": 1675,
+   "off": 1691,
+   "text": "gunpowder"
+  },
+  {
+   "on": 1692,
+   "off": 1702,
+   "text": "strapped"
+  },
+  {
+   "on": 1703,
+   "off": 1710,
+   "text": "to an"
+  },
+  {
+   "on": 1711,
+   "off": 1722,
+   "text": "arrow,"
+  },
+  {
+   "on": 1723,
+   "off": 1733,
+   "text": "turning"
+  },
+  {
+   "on": 1734,
+   "off": 1746,
+   "text": "every"
+  },
+  {
+   "on": 1747,
+   "off": 1761,
+   "text": "one of them"
+  },
+  {
+   "on": 1762,
+   "off": 1773,
+   "text": "into a"
+  },
+  {
+   "on": 1774,
+   "off": 1790,
+   "text": "rocket."
+  },
+  {
+   "on": 1791,
+   "off": 1816,
+   "text": "All 82"
+  },
+  {
+   "on": 1817,
+   "off": 1829,
+   "text": "blast"
+  },
+  {
+   "on": 1830,
+   "off": 1835,
+   "text": "off"
+  },
+  {
+   "on": 1836,
+   "off": 1845,
+   "text": "the card"
+  },
+  {
+   "on": 1846,
+   "off": 1847,
+   "text": "at"
+  },
+  {
+   "on": 1848,
+   "off": 1858,
+   "text": "once,"
+  },
+  {
+   "on": 1859,
+   "off": 1870,
+   "text": "flying"
+  },
+  {
+   "on": 1871,
+   "off": 1882,
+   "text": "every"
+  },
+  {
+   "on": 1883,
+   "off": 1889,
+   "text": "which"
+  },
+  {
+   "on": 1890,
+   "off": 1899,
+   "text": "way."
+  },
+  {
+   "on": 1900,
+   "off": 1903,
+   "text": "But"
+  },
+  {
+   "on": 1904,
+   "off": 1907,
+   "text": "with"
+  },
+  {
+   "on": 1908,
+   "off": 1919,
+   "text": "the army"
+  },
+  {
+   "on": 1920,
+   "off": 1929,
+   "text": "packed"
+  },
+  {
+   "on": 1930,
+   "off": 1938,
+   "text": "that"
+  },
+  {
+   "on": 1939,
+   "off": 1950,
+   "text": "tight."
+  },
+  {
+   "on": 1951,
+   "off": 1959,
+   "text": "Not a"
+  },
+  {
+   "on": 1960,
+   "off": 1975,
+   "text": "single"
+  },
+  {
+   "on": 1976,
+   "off": 1984,
+   "text": "one"
+  },
+  {
+   "on": 1985,
+   "off": 2005,
+   "text": "misses."
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1605,
+   "what": "fuse fizz/crackle"
+  },
+  {
+   "frame": 1615,
+   "what": "fast push whoosh through fuse fan"
+  },
+  {
+   "frame": 1658,
+   "what": "arrow rise whoosh"
+  },
+  {
+   "frame": 1663,
+   "what": "arrow snaps upright"
+  },
+  {
+   "frame": 1693,
+   "what": "glow shimmer on rocket"
+  },
+  {
+   "frame": 1729,
+   "what": "arrow drops"
+  },
+  {
+   "frame": 1734,
+   "what": "arrow thunk into slot"
+  },
+  {
+   "frame": 1735,
+   "what": "fizzing glints along fuses"
+  },
+  {
+   "frame": 1774,
+   "what": "cart glow hum rising"
+  },
+  {
+   "frame": 1789,
+   "what": "smoke puff"
+  },
+  {
+   "frame": 1797,
+   "what": "spark crackle"
+  },
+  {
+   "frame": 1823,
+   "what": "launch blast / muzzle flash"
+  },
+  {
+   "frame": 1825,
+   "what": "roar/hiss of 82 rockets"
+  },
+  {
+   "frame": 1835,
+   "what": "whoosh as camera clears wall"
+  },
+  {
+   "frame": 1859,
+   "what": "swirling rocket whistles"
+  },
+  {
+   "frame": 1900,
+   "what": "incoming whistles"
+  },
+  {
+   "frame": 1908,
+   "what": "rockets whistle down"
+  },
+  {
+   "frame": 1917,
+   "what": "first explosion pops"
+  },
+  {
+   "frame": 1920,
+   "what": "rolling explosions"
+  },
+  {
+   "frame": 1933,
+   "what": "big boom"
+  },
+  {
+   "frame": 1959,
+   "what": "rumble under dissolve"
+  },
+  {
+   "frame": 1975,
+   "what": "dust layer drop"
+  },
+  {
+   "frame": 1987,
+   "what": "smug face sting"
+  },
+  {
+   "frame": 2005,
+   "what": "video ends"
+  }
+ ]
+}

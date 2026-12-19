@@ -1,0 +1,295 @@
+[
+ {
+  "combo": "tilt_talk",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_tilt_talk.jpg"
+ },
+ {
+  "combo": "lean_reach",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 2.9,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_lean_reach.jpg"
+ },
+ {
+  "combo": "laugh_lean_back",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 1.9,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_laugh_lean_back.jpg"
+ },
+ {
+  "combo": "laugh_bob",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 2.9,
+  "parts": [
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_laugh_bob.jpg"
+ },
+ {
+  "combo": "swing_down",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 0.4,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_swing_down.jpg"
+ },
+ {
+  "combo": "toss",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 0.9,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_toss.jpg"
+ },
+ {
+  "combo": "point_out_tilt",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "parts": [
+   "arms",
+   "head"
+  ],
+  "ricks": 2,
+  "sheet": "REF_point_out_tilt.jpg"
+ },
+ {
+  "combo": "turn_and_point",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_turn_and_point.jpg"
+ },
+ {
+  "combo": "eureka_point_up",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 1.2,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_eureka_point_up.jpg"
+ },
+ {
+  "combo": "victory_up",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 4.1,
+  "parts": [
+   "arms",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_victory_up.jpg"
+ },
+ {
+  "combo": "dip_talk",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 1.5,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_dip_talk.jpg"
+ },
+ {
+  "combo": "panic_clutch",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 0.9,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_panic_clutch.jpg"
+ },
+ {
+  "combo": "startle_dash",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 3.0,
+  "parts": [
+   "arms",
+   "head",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_startle_dash.jpg"
+ },
+ {
+  "combo": "glance_shift",
+  "status": "MEASURED",
+  "legs_ok": true,
+  "height_dev": 0.0,
+  "parts": [
+   "head",
+   "legs"
+  ],
+  "ricks": 1,
+  "sheet": "REF_glance_shift.jpg"
+ },
+ {
+  "combo": "look_back_shrug",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_look_back_shrug.jpg"
+ },
+ {
+  "combo": "startle_recoil",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 5.4,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_startle_recoil.jpg"
+ },
+ {
+  "combo": "double_take",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.9,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 0,
+  "sheet": "REF_double_take.jpg"
+ },
+ {
+  "combo": "wave_hello",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 2.1,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_wave_hello.jpg"
+ },
+ {
+  "combo": "clap",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.7,
+  "parts": [
+   "arms",
+   "head"
+  ],
+  "ricks": 1,
+  "sheet": "REF_clap.jpg"
+ },
+ {
+  "combo": "cross_arms_huff",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.3,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 0,
+  "sheet": "REF_cross_arms_huff.jpg"
+ },
+ {
+  "combo": "akimbo_scold",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.5,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_akimbo_scold.jpg"
+ },
+ {
+  "combo": "think_chin",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "parts": [
+   "arms",
+   "head",
+   "torso"
+  ],
+  "ricks": 1,
+  "sheet": "REF_think_chin.jpg"
+ },
+ {
+  "combo": "turn_away_back",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.0,
+  "parts": [
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_turn_away_back.jpg"
+ }
+]

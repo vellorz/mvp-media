@@ -1,0 +1,11 @@
+{"1":{"frame":142,"bbox":[280,850,450,1030],"exclude":["top"],"note":"planter; top scan lies on the cap rim (headwear), excluded"},
+"3":{"frame":443,"bbox":[90,1030,270,1220],"exclude":[],"note":"hi-vis official (largest of two heads; worker on ladder ~smaller)"},
+"4":{"frame":590,"bbox":[580,900,840,1160],"exclude":["top"],"note":"tow driver; top scan on cap rim, excluded"},
+"5":{"frame":675,"bbox":[330,1040,580,1290],"exclude":[],"note":"sheriff in car window; face edges against dark interior/hat"},
+"7":{"frame":774,"bbox":[530,720,930,990],"exclude":[],"note":"sheriff CU in car; right side of face in shadow/cut by window frame, fill width is the visible face [uncertain]"},
+"8":{"frame":838,"bbox":null,"note":"sheriff seen from behind through the car window: hat only, no head fill visible; head unreadable"},
+"9":{"frame":899,"bbox":[380,700,680,990],"exclude":["right"],"note":"sheriff; right cheek line touches the dark tow-truck body, excluded; top is the hat brim (tool rejects, run too long)"},
+"10":{"frame":1004,"bbox":null,"note":"tow guy seen from behind (cap + hair), no face fill: head unreadable"},
+"11":{"frame":1096,"bbox":[790,680,950,880],"exclude":["top"],"note":"mechanic; top scan on cap rim excluded; right cheek touches orange hair (tool rejects)"},
+"12":{"frame":1164,"bbox":[545,1160,615,1250],"exclude":[],"note":"sheriff through car window, partly occluded by the window pillar: fill width is the visible part only"},
+"17":{"frame":1595,"bbox":[220,600,820,1100],"exclude":[],"note":"sheriff lit by dashboard glow; outline merges with the dark cab"}}

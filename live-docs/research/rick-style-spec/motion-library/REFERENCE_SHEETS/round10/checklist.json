@@ -1,0 +1,61 @@
+[
+ {
+  "combo": "walk",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.2,
+  "height_dev_with_motion": 0.2,
+  "parts": [
+   "arms",
+   "head",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_walk.jpg"
+ },
+ {
+  "combo": "walk_stroll",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.2,
+  "height_dev_with_motion": 0.2,
+  "parts": [
+   "arms",
+   "head",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_walk_stroll.jpg"
+ },
+ {
+  "combo": "walk_brisk",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.6,
+  "height_dev_with_motion": 0.6,
+  "parts": [
+   "arms",
+   "head",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_walk_brisk.jpg"
+ },
+ {
+  "combo": "walk_toward",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.3,
+  "height_dev_with_motion": 0.3,
+  "parts": [
+   "arms",
+   "head",
+   "legs"
+  ],
+  "ricks": 2,
+  "sheet": "REF_walk_toward.jpg"
+ }
+]

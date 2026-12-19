@@ -1,0 +1,5 @@
+join_index,recorded_start,recorded_len,auto_start,auto_len,residual,flag,differs_gt2,contrast,why,type
+1,283,4,283,4,10.3,low,no,117.05,another run of >= 2 frames with w 0.1-0.9 in window,dissolve
+2,361,9,362,7,6.14,ok,no,91.62,,match dissolve
+3,517,6,517,6,5.58,ok,no,126.89,,dissolve
+4,657,6,658,4,6.39,ok,no,80.74,,match dissolve

@@ -1,0 +1,7270 @@
+{
+ "21_e9NoHjAXYIY": {
+  "status": "[uncertain]",
+  "signal": "Demucs htdemucs_6s non-vocal sum of stems/original.wav",
+  "questions_not_passed": {
+   "bass": {
+    "answer": "yes",
+    "score": 0.2576,
+    "threshold": 0.24066,
+    "tagger": "E",
+    "windows_scores": [
+     0.3036,
+     0.3466,
+     0.2028,
+     0.3374,
+     0.2026,
+     0.1844,
+     0.1906
+    ],
+    "windows_yes_share": 0.43,
+    "held_out_acc": {
+     "n_held": 29,
+     "n_held_pos": 12,
+     "clean": 0.5862,
+     "narr_mix": 0.5862,
+     "narr_nonvocal": 0.7586,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "pluck": {
+    "answer": "no",
+    "score": 0.0076,
+    "threshold": 0.01027,
+    "tagger": "A",
+    "windows_scores": [
+     0.0041,
+     0.0024,
+     0.0006,
+     0.0018,
+     0.0028,
+     0.0009,
+     0.001
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 47,
+     "n_held_pos": 36,
+     "clean": 0.9787,
+     "narr_mix": 0.9362,
+     "narr_nonvocal": 0.8723,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "mallet": {
+    "answer": "yes",
+    "score": 0.0169,
+    "threshold": 0.00088,
+    "tagger": "A",
+    "windows_scores": [
+     0.0023,
+     0.0011,
+     0.0015,
+     0.0226,
+     0.0107,
+     0.0016,
+     0.01
+    ],
+    "windows_yes_share": 1.0,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 14,
+     "clean": 0.75,
+     "narr_mix": 0.7812,
+     "narr_nonvocal": 0.6562,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "piano": {
+    "answer": "yes",
+    "score": 0.2775,
+    "threshold": 0.00412,
+    "tagger": "A",
+    "windows_scores": [
+     0.0203,
+     0.0024,
+     0.0081,
+     0.0967,
+     0.1582,
+     0.0237,
+     0.011
+    ],
+    "windows_yes_share": 0.86,
+    "held_out_acc": {
+     "n_held": 20,
+     "n_held_pos": 10,
+     "clean": 0.9,
+     "narr_mix": 0.95,
+     "narr_nonvocal": 0.9,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "strings": {
+    "answer": "no",
+    "score": 0.0313,
+    "threshold": 0.06728,
+    "tagger": "E",
+    "windows_scores": [
+     0.0217,
+     0.0274,
+     0.0195,
+     0.0319,
+     0.0406,
+     0.0379,
+     0.0685
+    ],
+    "windows_yes_share": 0.14,
+    "held_out_acc": {
+     "n_held": 34,
+     "n_held_pos": 13,
+     "clean": 0.9118,
+     "narr_mix": 0.7353,
+     "narr_nonvocal": 0.7941,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "brass": {
+    "answer": "no",
+    "score": 0.0287,
+    "threshold": 0.04508,
+    "tagger": "E",
+    "windows_scores": [
+     0.0316,
+     0.0364,
+     0.0201,
+     0.0327,
+     0.0319,
+     0.0203,
+     0.0303
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 30,
+     "n_held_pos": 11,
+     "clean": 0.8333,
+     "narr_mix": 0.7,
+     "narr_nonvocal": 0.7667,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "flute": {
+    "answer": "no",
+    "score": 0.0667,
+    "threshold": 0.15897,
+    "tagger": "E",
+    "windows_scores": [
+     0.0774,
+     0.0878,
+     0.0543,
+     0.0781,
+     0.0775,
+     0.0648,
+     0.0716
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 31,
+     "n_held_pos": 18,
+     "clean": 0.6129,
+     "narr_mix": 0.4194,
+     "narr_nonvocal": 0.4839,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_drums": {
+    "answer": "no",
+    "score": 0.0023,
+    "threshold": 0.00701,
+    "tagger": "A",
+    "windows_scores": [
+     0.0007,
+     0.0004,
+     0.0006,
+     0.0014,
+     0.0012,
+     0.0018,
+     0.0013
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 27,
+     "n_held_pos": 11,
+     "clean": 0.963,
+     "narr_mix": 0.8519,
+     "narr_nonvocal": 0.9259,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_cymbals": {
+    "answer": "no",
+    "score": 0.0002,
+    "threshold": 0.00033,
+    "tagger": "A",
+    "windows_scores": [
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 26,
+     "n_held_pos": 12,
+     "clean": 0.8462,
+     "narr_mix": 0.8846,
+     "narr_nonvocal": 0.9615,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_synth": {
+    "answer": "yes",
+    "score": 0.3172,
+    "threshold": 0.22232,
+    "tagger": "E",
+    "windows_scores": [
+     0.3288,
+     0.2061,
+     0.5013,
+     0.2161,
+     0.2833,
+     0.3767,
+     0.3379
+    ],
+    "windows_yes_share": 0.71,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 18,
+     "clean": 0.9062,
+     "narr_mix": 0.75,
+     "narr_nonvocal": 0.8438,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_voice": {
+    "answer": "yes",
+    "score": 0.0586,
+    "threshold": 0.048,
+    "tagger": "E",
+    "windows_scores": [
+     0.049,
+     0.0995,
+     0.0404,
+     0.0751,
+     0.0507,
+     0.0441,
+     0.04
+    ],
+    "windows_yes_share": 0.57,
+    "held_out_acc": {
+     "n_held": 25,
+     "n_held_pos": 12,
+     "clean": 0.8,
+     "narr_mix": 0.56,
+     "narr_nonvocal": 0.68,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   }
+  },
+  "untested_questions": [
+   "kick",
+   "snare",
+   "hat",
+   "pad",
+   "lead",
+   "eguitar",
+   "choir"
+  ],
+  "top_instrument_tags_essentia": {
+   "whole": [
+    [
+     "synthesizer",
+     0.317
+    ],
+    [
+     "bass",
+     0.258
+    ],
+    [
+     "piano",
+     0.249
+    ],
+    [
+     "drums",
+     0.237
+    ],
+    [
+     "electricguitar",
+     0.197
+    ],
+    [
+     "guitar",
+     0.164
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "synthesizer",
+       0.329
+      ],
+      [
+       "bass",
+       0.304
+      ],
+      [
+       "drums",
+       0.274
+      ],
+      [
+       "piano",
+       0.221
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "drums",
+       0.357
+      ],
+      [
+       "bass",
+       0.347
+      ],
+      [
+       "electricguitar",
+       0.284
+      ],
+      [
+       "piano",
+       0.222
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "synthesizer",
+       0.501
+      ],
+      [
+       "bass",
+       0.203
+      ],
+      [
+       "piano",
+       0.193
+      ],
+      [
+       "drums",
+       0.171
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "bass",
+       0.337
+      ],
+      [
+       "drums",
+       0.324
+      ],
+      [
+       "electricguitar",
+       0.275
+      ],
+      [
+       "piano",
+       0.233
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "piano",
+       0.33
+      ],
+      [
+       "synthesizer",
+       0.283
+      ],
+      [
+       "bass",
+       0.203
+      ],
+      [
+       "drums",
+       0.185
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "synthesizer",
+       0.377
+      ],
+      [
+       "piano",
+       0.287
+      ],
+      [
+       "bass",
+       0.184
+      ],
+      [
+       "guitar",
+       0.166
+      ]
+     ]
+    },
+    {
+     "start": 52.3,
+     "end": 62.3,
+     "top": [
+      [
+       "synthesizer",
+       0.338
+      ],
+      [
+       "piano",
+       0.291
+      ],
+      [
+       "bass",
+       0.191
+      ],
+      [
+       "guitar",
+       0.16
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]"
+  },
+  "top_audioset_tags_whole": {
+   "top": [
+    [
+     "Music",
+     0.72
+    ],
+    [
+     "Organ",
+     0.277
+    ],
+    [
+     "Animal",
+     0.215
+    ],
+    [
+     "Speech",
+     0.212
+    ],
+    [
+     "Roar",
+     0.196
+    ],
+    [
+     "Crunch",
+     0.194
+    ],
+    [
+     "Thunk",
+     0.178
+    ],
+    [
+     "Hammond organ",
+     0.176
+    ],
+    [
+     "Musical instrument",
+     0.132
+    ],
+    [
+     "Brass instrument",
+     0.131
+    ]
+   ],
+   "tag": "[uncertain]"
+  },
+  "genre_top5_discogs400": {
+   "whole": [
+    [
+     "Electronic---Experimental",
+     0.148
+    ],
+    [
+     "Electronic---Ambient",
+     0.082
+    ],
+    [
+     "Electronic---Abstract",
+     0.054
+    ],
+    [
+     "Electronic---Musique Concr\u00e8te",
+     0.049
+    ],
+    [
+     "Jazz---Contemporary Jazz",
+     0.037
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.145
+      ],
+      [
+       "Electronic---Musique Concr\u00e8te",
+       0.078
+      ],
+      [
+       "Electronic---Ambient",
+       0.053
+      ],
+      [
+       "Electronic---Abstract",
+       0.051
+      ],
+      [
+       "Jazz---Contemporary Jazz",
+       0.044
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.098
+      ],
+      [
+       "Jazz---Contemporary Jazz",
+       0.054
+      ],
+      [
+       "Jazz---Free Improvisation",
+       0.049
+      ],
+      [
+       "Jazz---Free Jazz",
+       0.046
+      ],
+      [
+       "Electronic---Ambient",
+       0.04
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.274
+      ],
+      [
+       "Electronic---Ambient",
+       0.147
+      ],
+      [
+       "Electronic---Abstract",
+       0.094
+      ],
+      [
+       "Electronic---Musique Concr\u00e8te",
+       0.091
+      ],
+      [
+       "Electronic---Glitch",
+       0.072
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.074
+      ],
+      [
+       "Jazz---Fusion",
+       0.067
+      ],
+      [
+       "Jazz---Contemporary Jazz",
+       0.066
+      ],
+      [
+       "Jazz---Jazz-Rock",
+       0.051
+      ],
+      [
+       "Rock---Blues Rock",
+       0.042
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.12
+      ],
+      [
+       "Electronic---Ambient",
+       0.08
+      ],
+      [
+       "Jazz---Contemporary Jazz",
+       0.048
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.042
+      ],
+      [
+       "Electronic---Abstract",
+       0.04
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.168
+      ],
+      [
+       "Electronic---Ambient",
+       0.116
+      ],
+      [
+       "Electronic---Abstract",
+       0.069
+      ],
+      [
+       "Electronic---Sound Collage",
+       0.052
+      ],
+      [
+       "Electronic---Musique Concr\u00e8te",
+       0.042
+      ]
+     ]
+    },
+    {
+     "start": 52.3,
+     "end": 62.3,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.1
+      ],
+      [
+       "Electronic---Ambient",
+       0.077
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.046
+      ],
+      [
+       "Electronic---Abstract",
+       0.037
+      ],
+      [
+       "Electronic---Downtempo",
+       0.034
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  },
+  "mood_top5_jamendo": {
+   "whole": [
+    [
+     "melodic",
+     0.09
+    ],
+    [
+     "film",
+     0.09
+    ],
+    [
+     "dark",
+     0.088
+    ],
+    [
+     "relaxing",
+     0.087
+    ],
+    [
+     "meditative",
+     0.067
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "melodic",
+       0.106
+      ],
+      [
+       "dark",
+       0.093
+      ],
+      [
+       "film",
+       0.083
+      ],
+      [
+       "relaxing",
+       0.077
+      ],
+      [
+       "energetic",
+       0.065
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "melodic",
+       0.088
+      ],
+      [
+       "relaxing",
+       0.083
+      ],
+      [
+       "film",
+       0.081
+      ],
+      [
+       "dark",
+       0.072
+      ],
+      [
+       "meditative",
+       0.062
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "dark",
+       0.121
+      ],
+      [
+       "space",
+       0.084
+      ],
+      [
+       "film",
+       0.08
+      ],
+      [
+       "soundscape",
+       0.074
+      ],
+      [
+       "relaxing",
+       0.071
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "melodic",
+       0.11
+      ],
+      [
+       "relaxing",
+       0.097
+      ],
+      [
+       "film",
+       0.084
+      ],
+      [
+       "meditative",
+       0.075
+      ],
+      [
+       "dark",
+       0.07
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "relaxing",
+       0.117
+      ],
+      [
+       "film",
+       0.109
+      ],
+      [
+       "melodic",
+       0.093
+      ],
+      [
+       "meditative",
+       0.093
+      ],
+      [
+       "dark",
+       0.083
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "dark",
+       0.102
+      ],
+      [
+       "relaxing",
+       0.09
+      ],
+      [
+       "melodic",
+       0.089
+      ],
+      [
+       "film",
+       0.085
+      ],
+      [
+       "meditative",
+       0.074
+      ]
+     ]
+    },
+    {
+     "start": 52.3,
+     "end": 62.3,
+     "top": [
+      [
+       "film",
+       0.118
+      ],
+      [
+       "melodic",
+       0.097
+      ],
+      [
+       "dark",
+       0.096
+      ],
+      [
+       "relaxing",
+       0.089
+      ],
+      [
+       "meditative",
+       0.069
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  }
+ },
+ "22_i4hYq1oSXTg": {
+  "status": "[uncertain]",
+  "signal": "Demucs htdemucs_6s non-vocal sum of stems/original.wav",
+  "questions_not_passed": {
+   "bass": {
+    "answer": "no",
+    "score": 0.2243,
+    "threshold": 0.24066,
+    "tagger": "E",
+    "windows_scores": [
+     0.2175,
+     0.2802,
+     0.207,
+     0.2144,
+     0.3546,
+     0.1184,
+     0.1331
+    ],
+    "windows_yes_share": 0.29,
+    "held_out_acc": {
+     "n_held": 29,
+     "n_held_pos": 12,
+     "clean": 0.5862,
+     "narr_mix": 0.5862,
+     "narr_nonvocal": 0.7586,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "pluck": {
+    "answer": "no",
+    "score": 0.0018,
+    "threshold": 0.01027,
+    "tagger": "A",
+    "windows_scores": [
+     0.0018,
+     0.001,
+     0.0008,
+     0.0012,
+     0.0025,
+     0.0007,
+     0.0009
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 47,
+     "n_held_pos": 36,
+     "clean": 0.9787,
+     "narr_mix": 0.9362,
+     "narr_nonvocal": 0.8723,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "mallet": {
+    "answer": "yes",
+    "score": 0.0038,
+    "threshold": 0.00088,
+    "tagger": "A",
+    "windows_scores": [
+     0.0006,
+     0.0021,
+     0.0003,
+     0.0008,
+     0.0002,
+     0.0007,
+     0.0022
+    ],
+    "windows_yes_share": 0.29,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 14,
+     "clean": 0.75,
+     "narr_mix": 0.7812,
+     "narr_nonvocal": 0.6562,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "piano": {
+    "answer": "yes",
+    "score": 0.0289,
+    "threshold": 0.00412,
+    "tagger": "A",
+    "windows_scores": [
+     0.0046,
+     0.0021,
+     0.0022,
+     0.0091,
+     0.0088,
+     0.0015,
+     0.0022
+    ],
+    "windows_yes_share": 0.43,
+    "held_out_acc": {
+     "n_held": 20,
+     "n_held_pos": 10,
+     "clean": 0.9,
+     "narr_mix": 0.95,
+     "narr_nonvocal": 0.9,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "strings": {
+    "answer": "no",
+    "score": 0.0598,
+    "threshold": 0.06728,
+    "tagger": "E",
+    "windows_scores": [
+     0.036,
+     0.0495,
+     0.0684,
+     0.0414,
+     0.0306,
+     0.1425,
+     0.122
+    ],
+    "windows_yes_share": 0.43,
+    "held_out_acc": {
+     "n_held": 34,
+     "n_held_pos": 13,
+     "clean": 0.9118,
+     "narr_mix": 0.7353,
+     "narr_nonvocal": 0.7941,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "brass": {
+    "answer": "no",
+    "score": 0.0412,
+    "threshold": 0.04508,
+    "tagger": "E",
+    "windows_scores": [
+     0.0282,
+     0.0406,
+     0.0675,
+     0.0317,
+     0.0363,
+     0.0441,
+     0.041
+    ],
+    "windows_yes_share": 0.14,
+    "held_out_acc": {
+     "n_held": 30,
+     "n_held_pos": 11,
+     "clean": 0.8333,
+     "narr_mix": 0.7,
+     "narr_nonvocal": 0.7667,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "flute": {
+    "answer": "no",
+    "score": 0.083,
+    "threshold": 0.15897,
+    "tagger": "E",
+    "windows_scores": [
+     0.0645,
+     0.0853,
+     0.0854,
+     0.0781,
+     0.0774,
+     0.1143,
+     0.1172
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 31,
+     "n_held_pos": 18,
+     "clean": 0.6129,
+     "narr_mix": 0.4194,
+     "narr_nonvocal": 0.4839,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_drums": {
+    "answer": "yes",
+    "score": 0.0076,
+    "threshold": 0.00701,
+    "tagger": "A",
+    "windows_scores": [
+     0.0021,
+     0.0041,
+     0.0004,
+     0.0021,
+     0.0033,
+     0.001,
+     0.0006
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 27,
+     "n_held_pos": 11,
+     "clean": 0.963,
+     "narr_mix": 0.8519,
+     "narr_nonvocal": 0.9259,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_cymbals": {
+    "answer": "no",
+    "score": 0.0003,
+    "threshold": 0.00033,
+    "tagger": "A",
+    "windows_scores": [
+     0.0002,
+     0.0001,
+     0.0,
+     0.0002,
+     0.0002,
+     0.0001,
+     0.0001
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 26,
+     "n_held_pos": 12,
+     "clean": 0.8462,
+     "narr_mix": 0.8846,
+     "narr_nonvocal": 0.9615,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_synth": {
+    "answer": "yes",
+    "score": 0.295,
+    "threshold": 0.22232,
+    "tagger": "E",
+    "windows_scores": [
+     0.2718,
+     0.2925,
+     0.2053,
+     0.3691,
+     0.3195,
+     0.2348,
+     0.3118
+    ],
+    "windows_yes_share": 0.86,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 18,
+     "clean": 0.9062,
+     "narr_mix": 0.75,
+     "narr_nonvocal": 0.8438,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_voice": {
+    "answer": "no",
+    "score": 0.0474,
+    "threshold": 0.048,
+    "tagger": "E",
+    "windows_scores": [
+     0.0454,
+     0.061,
+     0.0576,
+     0.0404,
+     0.0468,
+     0.0286,
+     0.0506
+    ],
+    "windows_yes_share": 0.43,
+    "held_out_acc": {
+     "n_held": 25,
+     "n_held_pos": 12,
+     "clean": 0.8,
+     "narr_mix": 0.56,
+     "narr_nonvocal": 0.68,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   }
+  },
+  "untested_questions": [
+   "kick",
+   "snare",
+   "hat",
+   "pad",
+   "lead",
+   "eguitar",
+   "choir"
+  ],
+  "top_instrument_tags_essentia": {
+   "whole": [
+    [
+     "synthesizer",
+     0.295
+    ],
+    [
+     "piano",
+     0.275
+    ],
+    [
+     "bass",
+     0.224
+    ],
+    [
+     "drums",
+     0.217
+    ],
+    [
+     "guitar",
+     0.15
+    ],
+    [
+     "electricguitar",
+     0.137
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "piano",
+       0.346
+      ],
+      [
+       "synthesizer",
+       0.272
+      ],
+      [
+       "bass",
+       0.217
+      ],
+      [
+       "drums",
+       0.209
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "synthesizer",
+       0.292
+      ],
+      [
+       "bass",
+       0.28
+      ],
+      [
+       "drums",
+       0.274
+      ],
+      [
+       "piano",
+       0.236
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "piano",
+       0.272
+      ],
+      [
+       "drums",
+       0.229
+      ],
+      [
+       "bass",
+       0.207
+      ],
+      [
+       "synthesizer",
+       0.205
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "synthesizer",
+       0.369
+      ],
+      [
+       "piano",
+       0.349
+      ],
+      [
+       "bass",
+       0.214
+      ],
+      [
+       "drums",
+       0.198
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "bass",
+       0.355
+      ],
+      [
+       "synthesizer",
+       0.319
+      ],
+      [
+       "drums",
+       0.313
+      ],
+      [
+       "piano",
+       0.212
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "piano",
+       0.301
+      ],
+      [
+       "synthesizer",
+       0.235
+      ],
+      [
+       "cello",
+       0.142
+      ],
+      [
+       "violin",
+       0.135
+      ]
+     ]
+    },
+    {
+     "start": 56.9,
+     "end": 66.9,
+     "top": [
+      [
+       "synthesizer",
+       0.312
+      ],
+      [
+       "piano",
+       0.167
+      ],
+      [
+       "computer",
+       0.143
+      ],
+      [
+       "drums",
+       0.14
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]"
+  },
+  "top_audioset_tags_whole": {
+   "top": [
+    [
+     "Music",
+     0.672
+    ],
+    [
+     "Flute",
+     0.198
+    ],
+    [
+     "Thunk",
+     0.16
+    ],
+    [
+     "Plop",
+     0.127
+    ],
+    [
+     "Speech",
+     0.121
+    ],
+    [
+     "Rub",
+     0.119
+    ],
+    [
+     "Musical instrument",
+     0.113
+    ],
+    [
+     "Inside, small room",
+     0.09
+    ],
+    [
+     "Glass",
+     0.085
+    ],
+    [
+     "Smash, crash",
+     0.076
+    ]
+   ],
+   "tag": "[uncertain]"
+  },
+  "genre_top5_discogs400": {
+   "whole": [
+    [
+     "Electronic---Experimental",
+     0.12
+    ],
+    [
+     "Electronic---Ambient",
+     0.086
+    ],
+    [
+     "Electronic---House",
+     0.053
+    ],
+    [
+     "Electronic---Abstract",
+     0.052
+    ],
+    [
+     "Electronic---Downtempo",
+     0.05
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.121
+      ],
+      [
+       "Electronic---Ambient",
+       0.069
+      ],
+      [
+       "Electronic---House",
+       0.057
+      ],
+      [
+       "Electronic---Downtempo",
+       0.056
+      ],
+      [
+       "Electronic---Abstract",
+       0.045
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.137
+      ],
+      [
+       "Electronic---Ambient",
+       0.089
+      ],
+      [
+       "Electronic---Abstract",
+       0.054
+      ],
+      [
+       "Electronic---Downtempo",
+       0.051
+      ],
+      [
+       "Non-Music---Field Recording",
+       0.047
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.061
+      ],
+      [
+       "Folk, World, & Country---Folk",
+       0.053
+      ],
+      [
+       "Non-Music---Audiobook",
+       0.051
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.04
+      ],
+      [
+       "Hip Hop---RnB/Swing",
+       0.037
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.12
+      ],
+      [
+       "Electronic---Ambient",
+       0.109
+      ],
+      [
+       "Electronic---House",
+       0.088
+      ],
+      [
+       "Electronic---Downtempo",
+       0.063
+      ],
+      [
+       "Electronic---Deep House",
+       0.058
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.164
+      ],
+      [
+       "Electronic---Ambient",
+       0.11
+      ],
+      [
+       "Electronic---Abstract",
+       0.086
+      ],
+      [
+       "Electronic---House",
+       0.07
+      ],
+      [
+       "Electronic---Minimal",
+       0.059
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "Stage & Screen---Soundtrack",
+       0.129
+      ],
+      [
+       "Electronic---Ambient",
+       0.119
+      ],
+      [
+       "Electronic---Experimental",
+       0.074
+      ],
+      [
+       "Electronic---Berlin-School",
+       0.059
+      ],
+      [
+       "Stage & Screen---Score",
+       0.057
+      ]
+     ]
+    },
+    {
+     "start": 56.9,
+     "end": 66.9,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.189
+      ],
+      [
+       "Electronic---Abstract",
+       0.075
+      ],
+      [
+       "Electronic---Ambient",
+       0.07
+      ],
+      [
+       "Electronic---Glitch",
+       0.063
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.057
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  },
+  "mood_top5_jamendo": {
+   "whole": [
+    [
+     "film",
+     0.1
+    ],
+    [
+     "relaxing",
+     0.079
+    ],
+    [
+     "dark",
+     0.076
+    ],
+    [
+     "melodic",
+     0.068
+    ],
+    [
+     "energetic",
+     0.061
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "relaxing",
+       0.079
+      ],
+      [
+       "dark",
+       0.078
+      ],
+      [
+       "film",
+       0.076
+      ],
+      [
+       "happy",
+       0.066
+      ],
+      [
+       "melodic",
+       0.066
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "film",
+       0.093
+      ],
+      [
+       "relaxing",
+       0.089
+      ],
+      [
+       "melodic",
+       0.07
+      ],
+      [
+       "energetic",
+       0.063
+      ],
+      [
+       "dark",
+       0.061
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "film",
+       0.111
+      ],
+      [
+       "energetic",
+       0.069
+      ],
+      [
+       "melodic",
+       0.067
+      ],
+      [
+       "dark",
+       0.065
+      ],
+      [
+       "happy",
+       0.061
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "relaxing",
+       0.097
+      ],
+      [
+       "melodic",
+       0.094
+      ],
+      [
+       "dark",
+       0.093
+      ],
+      [
+       "film",
+       0.083
+      ],
+      [
+       "dream",
+       0.078
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "deep",
+       0.095
+      ],
+      [
+       "film",
+       0.081
+      ],
+      [
+       "happy",
+       0.077
+      ],
+      [
+       "energetic",
+       0.074
+      ],
+      [
+       "relaxing",
+       0.071
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "film",
+       0.149
+      ],
+      [
+       "relaxing",
+       0.091
+      ],
+      [
+       "documentary",
+       0.083
+      ],
+      [
+       "melodic",
+       0.071
+      ],
+      [
+       "adventure",
+       0.062
+      ]
+     ]
+    },
+    {
+     "start": 56.9,
+     "end": 66.9,
+     "top": [
+      [
+       "film",
+       0.149
+      ],
+      [
+       "dark",
+       0.104
+      ],
+      [
+       "epic",
+       0.066
+      ],
+      [
+       "action",
+       0.064
+      ],
+      [
+       "relaxing",
+       0.059
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  }
+ },
+ "23_TRUkQ1wbV2E": {
+  "status": "[uncertain]",
+  "signal": "Demucs htdemucs_6s non-vocal sum of stems/original.wav",
+  "questions_not_passed": {
+   "bass": {
+    "answer": "yes",
+    "score": 0.2582,
+    "threshold": 0.24066,
+    "tagger": "E",
+    "windows_scores": [
+     0.223,
+     0.2829,
+     0.3355,
+     0.3207,
+     0.1897,
+     0.1932,
+     0.1945
+    ],
+    "windows_yes_share": 0.43,
+    "held_out_acc": {
+     "n_held": 29,
+     "n_held_pos": 12,
+     "clean": 0.5862,
+     "narr_mix": 0.5862,
+     "narr_nonvocal": 0.7586,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "pluck": {
+    "answer": "yes",
+    "score": 0.0121,
+    "threshold": 0.01027,
+    "tagger": "A",
+    "windows_scores": [
+     0.0003,
+     0.0028,
+     0.0113,
+     0.0026,
+     0.001,
+     0.0065,
+     0.0045
+    ],
+    "windows_yes_share": 0.14,
+    "held_out_acc": {
+     "n_held": 47,
+     "n_held_pos": 36,
+     "clean": 0.9787,
+     "narr_mix": 0.9362,
+     "narr_nonvocal": 0.8723,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "mallet": {
+    "answer": "yes",
+    "score": 0.0174,
+    "threshold": 0.00088,
+    "tagger": "A",
+    "windows_scores": [
+     0.0008,
+     0.0091,
+     0.0005,
+     0.0024,
+     0.0006,
+     0.0011,
+     0.0018
+    ],
+    "windows_yes_share": 0.57,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 14,
+     "clean": 0.75,
+     "narr_mix": 0.7812,
+     "narr_nonvocal": 0.6562,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "piano": {
+    "answer": "yes",
+    "score": 0.0113,
+    "threshold": 0.00412,
+    "tagger": "A",
+    "windows_scores": [
+     0.0003,
+     0.0019,
+     0.0034,
+     0.0061,
+     0.0009,
+     0.0038,
+     0.0041
+    ],
+    "windows_yes_share": 0.14,
+    "held_out_acc": {
+     "n_held": 20,
+     "n_held_pos": 10,
+     "clean": 0.9,
+     "narr_mix": 0.95,
+     "narr_nonvocal": 0.9,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "strings": {
+    "answer": "no",
+    "score": 0.0613,
+    "threshold": 0.06728,
+    "tagger": "E",
+    "windows_scores": [
+     0.052,
+     0.0691,
+     0.0691,
+     0.0505,
+     0.0515,
+     0.0538,
+     0.0593
+    ],
+    "windows_yes_share": 0.29,
+    "held_out_acc": {
+     "n_held": 34,
+     "n_held_pos": 13,
+     "clean": 0.9118,
+     "narr_mix": 0.7353,
+     "narr_nonvocal": 0.7941,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "brass": {
+    "answer": "yes",
+    "score": 0.0603,
+    "threshold": 0.04508,
+    "tagger": "E",
+    "windows_scores": [
+     0.0354,
+     0.0591,
+     0.092,
+     0.0915,
+     0.0305,
+     0.0551,
+     0.0501
+    ],
+    "windows_yes_share": 0.71,
+    "held_out_acc": {
+     "n_held": 30,
+     "n_held_pos": 11,
+     "clean": 0.8333,
+     "narr_mix": 0.7,
+     "narr_nonvocal": 0.7667,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "flute": {
+    "answer": "no",
+    "score": 0.087,
+    "threshold": 0.15897,
+    "tagger": "E",
+    "windows_scores": [
+     0.0713,
+     0.0999,
+     0.0936,
+     0.1247,
+     0.0543,
+     0.0786,
+     0.0775
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 31,
+     "n_held_pos": 18,
+     "clean": 0.6129,
+     "narr_mix": 0.4194,
+     "narr_nonvocal": 0.4839,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_drums": {
+    "answer": "no",
+    "score": 0.0022,
+    "threshold": 0.00701,
+    "tagger": "A",
+    "windows_scores": [
+     0.0005,
+     0.0006,
+     0.0026,
+     0.0004,
+     0.0008,
+     0.0012,
+     0.0006
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 27,
+     "n_held_pos": 11,
+     "clean": 0.963,
+     "narr_mix": 0.8519,
+     "narr_nonvocal": 0.9259,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_cymbals": {
+    "answer": "no",
+    "score": 0.0002,
+    "threshold": 0.00033,
+    "tagger": "A",
+    "windows_scores": [
+     0.0,
+     0.0002,
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001,
+     0.0001
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 26,
+     "n_held_pos": 12,
+     "clean": 0.8462,
+     "narr_mix": 0.8846,
+     "narr_nonvocal": 0.9615,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_synth": {
+    "answer": "no",
+    "score": 0.1692,
+    "threshold": 0.22232,
+    "tagger": "E",
+    "windows_scores": [
+     0.2619,
+     0.1055,
+     0.0891,
+     0.1059,
+     0.2474,
+     0.2215,
+     0.2364
+    ],
+    "windows_yes_share": 0.43,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 18,
+     "clean": 0.9062,
+     "narr_mix": 0.75,
+     "narr_nonvocal": 0.8438,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_voice": {
+    "answer": "yes",
+    "score": 0.0743,
+    "threshold": 0.048,
+    "tagger": "E",
+    "windows_scores": [
+     0.0535,
+     0.0755,
+     0.0862,
+     0.0841,
+     0.0728,
+     0.0673,
+     0.0545
+    ],
+    "windows_yes_share": 1.0,
+    "held_out_acc": {
+     "n_held": 25,
+     "n_held_pos": 12,
+     "clean": 0.8,
+     "narr_mix": 0.56,
+     "narr_nonvocal": 0.68,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   }
+  },
+  "untested_questions": [
+   "kick",
+   "snare",
+   "hat",
+   "pad",
+   "lead",
+   "eguitar",
+   "choir"
+  ],
+  "top_instrument_tags_essentia": {
+   "whole": [
+    [
+     "drums",
+     0.315
+    ],
+    [
+     "bass",
+     0.258
+    ],
+    [
+     "piano",
+     0.231
+    ],
+    [
+     "guitar",
+     0.218
+    ],
+    [
+     "electricguitar",
+     0.183
+    ],
+    [
+     "synthesizer",
+     0.169
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "synthesizer",
+       0.262
+      ],
+      [
+       "drums",
+       0.242
+      ],
+      [
+       "piano",
+       0.241
+      ],
+      [
+       "bass",
+       0.223
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "drums",
+       0.338
+      ],
+      [
+       "piano",
+       0.322
+      ],
+      [
+       "bass",
+       0.283
+      ],
+      [
+       "guitar",
+       0.257
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "drums",
+       0.412
+      ],
+      [
+       "bass",
+       0.336
+      ],
+      [
+       "electricguitar",
+       0.232
+      ],
+      [
+       "guitar",
+       0.221
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "drums",
+       0.413
+      ],
+      [
+       "bass",
+       0.321
+      ],
+      [
+       "guitar",
+       0.252
+      ],
+      [
+       "electricguitar",
+       0.233
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "synthesizer",
+       0.247
+      ],
+      [
+       "drums",
+       0.223
+      ],
+      [
+       "guitar",
+       0.205
+      ],
+      [
+       "bass",
+       0.19
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "drums",
+       0.257
+      ],
+      [
+       "synthesizer",
+       0.222
+      ],
+      [
+       "piano",
+       0.219
+      ],
+      [
+       "bass",
+       0.193
+      ]
+     ]
+    },
+    {
+     "start": 51.11,
+     "end": 61.11,
+     "top": [
+      [
+       "drums",
+       0.252
+      ],
+      [
+       "synthesizer",
+       0.236
+      ],
+      [
+       "piano",
+       0.23
+      ],
+      [
+       "bass",
+       0.194
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]"
+  },
+  "top_audioset_tags_whole": {
+   "top": [
+    [
+     "Music",
+     0.571
+    ],
+    [
+     "Crack",
+     0.536
+    ],
+    [
+     "Thunk",
+     0.316
+    ],
+    [
+     "Speech",
+     0.171
+    ],
+    [
+     "Violin, fiddle",
+     0.149
+    ],
+    [
+     "Gunshot, gunfire",
+     0.114
+    ],
+    [
+     "Whack, thwack",
+     0.11
+    ],
+    [
+     "Musical instrument",
+     0.102
+    ],
+    [
+     "Door",
+     0.086
+    ],
+    [
+     "Shuffling cards",
+     0.084
+    ]
+   ],
+   "tag": "[uncertain]"
+  },
+  "genre_top5_discogs400": {
+   "whole": [
+    [
+     "Folk, World, & Country---Folk",
+     0.089
+    ],
+    [
+     "Rock---Pop Rock",
+     0.056
+    ],
+    [
+     "Electronic---Experimental",
+     0.055
+    ],
+    [
+     "Children's---Educational",
+     0.049
+    ],
+    [
+     "Rock---Alternative Rock",
+     0.035
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "Folk, World, & Country---Folk",
+       0.135
+      ],
+      [
+       "Electronic---Experimental",
+       0.098
+      ],
+      [
+       "Rock---Emo",
+       0.094
+      ],
+      [
+       "Children's---Educational",
+       0.094
+      ],
+      [
+       "Rock---Pop Rock",
+       0.081
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "Folk, World, & Country---Folk",
+       0.069
+      ],
+      [
+       "Jazz---Contemporary Jazz",
+       0.048
+      ],
+      [
+       "Electronic---Downtempo",
+       0.047
+      ],
+      [
+       "Hip Hop---Jazzy Hip-Hop",
+       0.038
+      ],
+      [
+       "Rock---Alternative Rock",
+       0.037
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "Non-Music---Audiobook",
+       0.082
+      ],
+      [
+       "Reggae---Ska",
+       0.06
+      ],
+      [
+       "Folk, World, & Country---Folk",
+       0.059
+      ],
+      [
+       "Rock---Pop Rock",
+       0.056
+      ],
+      [
+       "Reggae---Reggae",
+       0.048
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "Non-Music---Audiobook",
+       0.063
+      ],
+      [
+       "Folk, World, & Country---Folk",
+       0.062
+      ],
+      [
+       "Jazz---Contemporary Jazz",
+       0.048
+      ],
+      [
+       "Jazz---Afrobeat",
+       0.034
+      ],
+      [
+       "Funk / Soul---Afrobeat",
+       0.032
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "Folk, World, & Country---Folk",
+       0.211
+      ],
+      [
+       "Children's---Educational",
+       0.206
+      ],
+      [
+       "Rock---Pop Rock",
+       0.181
+      ],
+      [
+       "Rock---Emo",
+       0.177
+      ],
+      [
+       "Rock---Dream Pop",
+       0.152
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.077
+      ],
+      [
+       "Hip Hop---Gangsta",
+       0.052
+      ],
+      [
+       "Children's---Educational",
+       0.047
+      ],
+      [
+       "Rock---Pop Rock",
+       0.036
+      ],
+      [
+       "Electronic---Abstract",
+       0.035
+      ]
+     ]
+    },
+    {
+     "start": 51.11,
+     "end": 61.11,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.084
+      ],
+      [
+       "Children's---Educational",
+       0.05
+      ],
+      [
+       "Rock---Pop Rock",
+       0.049
+      ],
+      [
+       "Folk, World, & Country---Folk",
+       0.041
+      ],
+      [
+       "Hip Hop---Gangsta",
+       0.039
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  },
+  "mood_top5_jamendo": {
+   "whole": [
+    [
+     "happy",
+     0.091
+    ],
+    [
+     "film",
+     0.089
+    ],
+    [
+     "energetic",
+     0.079
+    ],
+    [
+     "love",
+     0.075
+    ],
+    [
+     "melodic",
+     0.06
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "happy",
+       0.097
+      ],
+      [
+       "film",
+       0.085
+      ],
+      [
+       "energetic",
+       0.085
+      ],
+      [
+       "dark",
+       0.07
+      ],
+      [
+       "melodic",
+       0.057
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "happy",
+       0.097
+      ],
+      [
+       "love",
+       0.083
+      ],
+      [
+       "film",
+       0.078
+      ],
+      [
+       "relaxing",
+       0.072
+      ],
+      [
+       "melodic",
+       0.069
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "happy",
+       0.097
+      ],
+      [
+       "film",
+       0.08
+      ],
+      [
+       "love",
+       0.075
+      ],
+      [
+       "christmas",
+       0.068
+      ],
+      [
+       "energetic",
+       0.065
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "film",
+       0.1
+      ],
+      [
+       "energetic",
+       0.092
+      ],
+      [
+       "happy",
+       0.087
+      ],
+      [
+       "love",
+       0.087
+      ],
+      [
+       "melodic",
+       0.064
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "energetic",
+       0.08
+      ],
+      [
+       "film",
+       0.075
+      ],
+      [
+       "happy",
+       0.075
+      ],
+      [
+       "love",
+       0.071
+      ],
+      [
+       "christmas",
+       0.068
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "film",
+       0.099
+      ],
+      [
+       "energetic",
+       0.099
+      ],
+      [
+       "dark",
+       0.084
+      ],
+      [
+       "love",
+       0.076
+      ],
+      [
+       "happy",
+       0.076
+      ]
+     ]
+    },
+    {
+     "start": 51.11,
+     "end": 61.11,
+     "top": [
+      [
+       "film",
+       0.098
+      ],
+      [
+       "energetic",
+       0.096
+      ],
+      [
+       "dark",
+       0.084
+      ],
+      [
+       "happy",
+       0.082
+      ],
+      [
+       "love",
+       0.068
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  }
+ },
+ "24_aD73kaL_PtY": {
+  "status": "[uncertain]",
+  "signal": "Demucs htdemucs_6s non-vocal sum of stems/original.wav",
+  "questions_not_passed": {
+   "bass": {
+    "answer": "yes",
+    "score": 0.3647,
+    "threshold": 0.24066,
+    "tagger": "E",
+    "windows_scores": [
+     0.3897,
+     0.3842,
+     0.4515,
+     0.3812,
+     0.2807,
+     0.2487
+    ],
+    "windows_yes_share": 1.0,
+    "held_out_acc": {
+     "n_held": 29,
+     "n_held_pos": 12,
+     "clean": 0.5862,
+     "narr_mix": 0.5862,
+     "narr_nonvocal": 0.7586,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "pluck": {
+    "answer": "yes",
+    "score": 0.0454,
+    "threshold": 0.01027,
+    "tagger": "A",
+    "windows_scores": [
+     0.0534,
+     0.0015,
+     0.0113,
+     0.0203,
+     0.0076,
+     0.0006
+    ],
+    "windows_yes_share": 0.5,
+    "held_out_acc": {
+     "n_held": 47,
+     "n_held_pos": 36,
+     "clean": 0.9787,
+     "narr_mix": 0.9362,
+     "narr_nonvocal": 0.8723,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "mallet": {
+    "answer": "yes",
+    "score": 0.0032,
+    "threshold": 0.00088,
+    "tagger": "A",
+    "windows_scores": [
+     0.0005,
+     0.0003,
+     0.0002,
+     0.0004,
+     0.0013,
+     0.0009
+    ],
+    "windows_yes_share": 0.33,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 14,
+     "clean": 0.75,
+     "narr_mix": 0.7812,
+     "narr_nonvocal": 0.6562,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "piano": {
+    "answer": "yes",
+    "score": 0.0188,
+    "threshold": 0.00412,
+    "tagger": "A",
+    "windows_scores": [
+     0.0086,
+     0.0026,
+     0.0043,
+     0.0067,
+     0.0216,
+     0.0049
+    ],
+    "windows_yes_share": 0.83,
+    "held_out_acc": {
+     "n_held": 20,
+     "n_held_pos": 10,
+     "clean": 0.9,
+     "narr_mix": 0.95,
+     "narr_nonvocal": 0.9,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "strings": {
+    "answer": "no",
+    "score": 0.0365,
+    "threshold": 0.06728,
+    "tagger": "E",
+    "windows_scores": [
+     0.0342,
+     0.0295,
+     0.0497,
+     0.0386,
+     0.0401,
+     0.0314
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 34,
+     "n_held_pos": 13,
+     "clean": 0.9118,
+     "narr_mix": 0.7353,
+     "narr_nonvocal": 0.7941,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "brass": {
+    "answer": "no",
+    "score": 0.0368,
+    "threshold": 0.04508,
+    "tagger": "E",
+    "windows_scores": [
+     0.0329,
+     0.0255,
+     0.062,
+     0.0378,
+     0.0295,
+     0.0264
+    ],
+    "windows_yes_share": 0.17,
+    "held_out_acc": {
+     "n_held": 30,
+     "n_held_pos": 11,
+     "clean": 0.8333,
+     "narr_mix": 0.7,
+     "narr_nonvocal": 0.7667,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "flute": {
+    "answer": "no",
+    "score": 0.058,
+    "threshold": 0.15897,
+    "tagger": "E",
+    "windows_scores": [
+     0.0491,
+     0.05,
+     0.0759,
+     0.0609,
+     0.0697,
+     0.0624
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 31,
+     "n_held_pos": 18,
+     "clean": 0.6129,
+     "narr_mix": 0.4194,
+     "narr_nonvocal": 0.4839,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_drums": {
+    "answer": "yes",
+    "score": 0.0241,
+    "threshold": 0.00701,
+    "tagger": "A",
+    "windows_scores": [
+     0.001,
+     0.0086,
+     0.0107,
+     0.0025,
+     0.0021,
+     0.0046
+    ],
+    "windows_yes_share": 0.33,
+    "held_out_acc": {
+     "n_held": 27,
+     "n_held_pos": 11,
+     "clean": 0.963,
+     "narr_mix": 0.8519,
+     "narr_nonvocal": 0.9259,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_cymbals": {
+    "answer": "yes",
+    "score": 0.0005,
+    "threshold": 0.00033,
+    "tagger": "A",
+    "windows_scores": [
+     0.0002,
+     0.0003,
+     0.0002,
+     0.0001,
+     0.0001,
+     0.0002
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 26,
+     "n_held_pos": 12,
+     "clean": 0.8462,
+     "narr_mix": 0.8846,
+     "narr_nonvocal": 0.9615,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_synth": {
+    "answer": "yes",
+    "score": 0.2478,
+    "threshold": 0.22232,
+    "tagger": "E",
+    "windows_scores": [
+     0.2623,
+     0.2542,
+     0.1786,
+     0.2215,
+     0.2798,
+     0.3193
+    ],
+    "windows_yes_share": 0.67,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 18,
+     "clean": 0.9062,
+     "narr_mix": 0.75,
+     "narr_nonvocal": 0.8438,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_voice": {
+    "answer": "yes",
+    "score": 0.0915,
+    "threshold": 0.048,
+    "tagger": "E",
+    "windows_scores": [
+     0.0877,
+     0.088,
+     0.1203,
+     0.0969,
+     0.0842,
+     0.0573
+    ],
+    "windows_yes_share": 1.0,
+    "held_out_acc": {
+     "n_held": 25,
+     "n_held_pos": 12,
+     "clean": 0.8,
+     "narr_mix": 0.56,
+     "narr_nonvocal": 0.68,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   }
+  },
+  "untested_questions": [
+   "kick",
+   "snare",
+   "hat",
+   "pad",
+   "lead",
+   "eguitar",
+   "choir"
+  ],
+  "top_instrument_tags_essentia": {
+   "whole": [
+    [
+     "drums",
+     0.365
+    ],
+    [
+     "bass",
+     0.365
+    ],
+    [
+     "electricguitar",
+     0.27
+    ],
+    [
+     "synthesizer",
+     0.248
+    ],
+    [
+     "guitar",
+     0.215
+    ],
+    [
+     "piano",
+     0.167
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "bass",
+       0.39
+      ],
+      [
+       "drums",
+       0.383
+      ],
+      [
+       "electricguitar",
+       0.351
+      ],
+      [
+       "guitar",
+       0.284
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "bass",
+       0.384
+      ],
+      [
+       "drums",
+       0.378
+      ],
+      [
+       "electricguitar",
+       0.258
+      ],
+      [
+       "synthesizer",
+       0.254
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "drums",
+       0.463
+      ],
+      [
+       "bass",
+       0.451
+      ],
+      [
+       "electricguitar",
+       0.295
+      ],
+      [
+       "guitar",
+       0.235
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "drums",
+       0.405
+      ],
+      [
+       "bass",
+       0.381
+      ],
+      [
+       "electricguitar",
+       0.293
+      ],
+      [
+       "synthesizer",
+       0.222
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "bass",
+       0.281
+      ],
+      [
+       "drums",
+       0.28
+      ],
+      [
+       "synthesizer",
+       0.28
+      ],
+      [
+       "piano",
+       0.217
+      ]
+     ]
+    },
+    {
+     "start": 49.49,
+     "end": 59.49,
+     "top": [
+      [
+       "synthesizer",
+       0.319
+      ],
+      [
+       "piano",
+       0.253
+      ],
+      [
+       "bass",
+       0.249
+      ],
+      [
+       "drums",
+       0.232
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]"
+  },
+  "top_audioset_tags_whole": {
+   "top": [
+    [
+     "Thunk",
+     0.91
+    ],
+    [
+     "Music",
+     0.797
+    ],
+    [
+     "Speech",
+     0.228
+    ],
+    [
+     "Musical instrument",
+     0.168
+    ],
+    [
+     "Door",
+     0.11
+    ],
+    [
+     "Glass",
+     0.086
+    ],
+    [
+     "Inside, small room",
+     0.065
+    ],
+    [
+     "Whack, thwack",
+     0.056
+    ],
+    [
+     "Guitar",
+     0.045
+    ],
+    [
+     "Violin, fiddle",
+     0.043
+    ]
+   ],
+   "tag": "[uncertain]"
+  },
+  "genre_top5_discogs400": {
+   "whole": [
+    [
+     "Electronic---Experimental",
+     0.165
+    ],
+    [
+     "Electronic---Abstract",
+     0.064
+    ],
+    [
+     "Electronic---Musique Concr\u00e8te",
+     0.06
+    ],
+    [
+     "Electronic---Ambient",
+     0.06
+    ],
+    [
+     "Non-Music---Field Recording",
+     0.048
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.11
+      ],
+      [
+       "Rock---Alternative Rock",
+       0.069
+      ],
+      [
+       "Rock---Indie Rock",
+       0.062
+      ],
+      [
+       "Electronic---Ambient",
+       0.058
+      ],
+      [
+       "Rock---Experimental",
+       0.05
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.229
+      ],
+      [
+       "Non-Music---Field Recording",
+       0.087
+      ],
+      [
+       "Electronic---Abstract",
+       0.086
+      ],
+      [
+       "Electronic---Ambient",
+       0.082
+      ],
+      [
+       "Electronic---Musique Concr\u00e8te",
+       0.068
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.073
+      ],
+      [
+       "Electronic---Downtempo",
+       0.041
+      ],
+      [
+       "Hip Hop---Instrumental",
+       0.04
+      ],
+      [
+       "Brass & Military---Brass Band",
+       0.036
+      ],
+      [
+       "Latin---Compas",
+       0.035
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.18
+      ],
+      [
+       "Electronic---Musique Concr\u00e8te",
+       0.079
+      ],
+      [
+       "Electronic---Abstract",
+       0.058
+      ],
+      [
+       "Non-Music---Field Recording",
+       0.051
+      ],
+      [
+       "Electronic---Sound Collage",
+       0.05
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.201
+      ],
+      [
+       "Electronic---Musique Concr\u00e8te",
+       0.102
+      ],
+      [
+       "Non-Music---Field Recording",
+       0.081
+      ],
+      [
+       "Electronic---Abstract",
+       0.075
+      ],
+      [
+       "Electronic---Ambient",
+       0.07
+      ]
+     ]
+    },
+    {
+     "start": 49.49,
+     "end": 59.49,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.157
+      ],
+      [
+       "Electronic---Ambient",
+       0.093
+      ],
+      [
+       "Electronic---Abstract",
+       0.077
+      ],
+      [
+       "Electronic---Musique Concr\u00e8te",
+       0.062
+      ],
+      [
+       "Non-Music---Field Recording",
+       0.055
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  },
+  "mood_top5_jamendo": {
+   "whole": [
+    [
+     "energetic",
+     0.088
+    ],
+    [
+     "film",
+     0.087
+    ],
+    [
+     "happy",
+     0.083
+    ],
+    [
+     "dark",
+     0.073
+    ],
+    [
+     "relaxing",
+     0.062
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "dark",
+       0.096
+      ],
+      [
+       "energetic",
+       0.095
+      ],
+      [
+       "happy",
+       0.083
+      ],
+      [
+       "love",
+       0.076
+      ],
+      [
+       "film",
+       0.076
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "film",
+       0.088
+      ],
+      [
+       "energetic",
+       0.078
+      ],
+      [
+       "happy",
+       0.077
+      ],
+      [
+       "dark",
+       0.077
+      ],
+      [
+       "relaxing",
+       0.064
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "happy",
+       0.119
+      ],
+      [
+       "film",
+       0.093
+      ],
+      [
+       "energetic",
+       0.091
+      ],
+      [
+       "love",
+       0.069
+      ],
+      [
+       "advertising",
+       0.058
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "energetic",
+       0.11
+      ],
+      [
+       "film",
+       0.092
+      ],
+      [
+       "happy",
+       0.088
+      ],
+      [
+       "dark",
+       0.07
+      ],
+      [
+       "action",
+       0.059
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "film",
+       0.104
+      ],
+      [
+       "dark",
+       0.079
+      ],
+      [
+       "energetic",
+       0.073
+      ],
+      [
+       "relaxing",
+       0.068
+      ],
+      [
+       "happy",
+       0.055
+      ]
+     ]
+    },
+    {
+     "start": 49.49,
+     "end": 59.49,
+     "top": [
+      [
+       "film",
+       0.086
+      ],
+      [
+       "relaxing",
+       0.084
+      ],
+      [
+       "dark",
+       0.08
+      ],
+      [
+       "happy",
+       0.07
+      ],
+      [
+       "energetic",
+       0.063
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  }
+ },
+ "25_R-mWVMM-LAs": {
+  "status": "[uncertain]",
+  "signal": "Demucs htdemucs_6s non-vocal sum of stems/original.wav",
+  "questions_not_passed": {
+   "bass": {
+    "answer": "no",
+    "score": 0.2364,
+    "threshold": 0.24066,
+    "tagger": "E",
+    "windows_scores": [
+     0.3366,
+     0.1996,
+     0.1996,
+     0.1373,
+     0.298,
+     0.2361
+    ],
+    "windows_yes_share": 0.33,
+    "held_out_acc": {
+     "n_held": 29,
+     "n_held_pos": 12,
+     "clean": 0.5862,
+     "narr_mix": 0.5862,
+     "narr_nonvocal": 0.7586,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "pluck": {
+    "answer": "no",
+    "score": 0.0042,
+    "threshold": 0.01027,
+    "tagger": "A",
+    "windows_scores": [
+     0.0007,
+     0.0019,
+     0.0042,
+     0.0011,
+     0.0013,
+     0.0022
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 47,
+     "n_held_pos": 36,
+     "clean": 0.9787,
+     "narr_mix": 0.9362,
+     "narr_nonvocal": 0.8723,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "mallet": {
+    "answer": "yes",
+    "score": 0.0284,
+    "threshold": 0.00088,
+    "tagger": "A",
+    "windows_scores": [
+     0.0004,
+     0.0012,
+     0.0011,
+     0.0121,
+     0.0248,
+     0.0034
+    ],
+    "windows_yes_share": 0.83,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 14,
+     "clean": 0.75,
+     "narr_mix": 0.7812,
+     "narr_nonvocal": 0.6562,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "piano": {
+    "answer": "yes",
+    "score": 0.0103,
+    "threshold": 0.00412,
+    "tagger": "A",
+    "windows_scores": [
+     0.0094,
+     0.0034,
+     0.0069,
+     0.003,
+     0.0059,
+     0.0039
+    ],
+    "windows_yes_share": 0.5,
+    "held_out_acc": {
+     "n_held": 20,
+     "n_held_pos": 10,
+     "clean": 0.9,
+     "narr_mix": 0.95,
+     "narr_nonvocal": 0.9,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "strings": {
+    "answer": "no",
+    "score": 0.0406,
+    "threshold": 0.06728,
+    "tagger": "E",
+    "windows_scores": [
+     0.0436,
+     0.0462,
+     0.0501,
+     0.048,
+     0.0312,
+     0.0334
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 34,
+     "n_held_pos": 13,
+     "clean": 0.9118,
+     "narr_mix": 0.7353,
+     "narr_nonvocal": 0.7941,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "brass": {
+    "answer": "yes",
+    "score": 0.0462,
+    "threshold": 0.04508,
+    "tagger": "E",
+    "windows_scores": [
+     0.0379,
+     0.0621,
+     0.0516,
+     0.0513,
+     0.0382,
+     0.0369
+    ],
+    "windows_yes_share": 0.5,
+    "held_out_acc": {
+     "n_held": 30,
+     "n_held_pos": 11,
+     "clean": 0.8333,
+     "narr_mix": 0.7,
+     "narr_nonvocal": 0.7667,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "flute": {
+    "answer": "no",
+    "score": 0.0818,
+    "threshold": 0.15897,
+    "tagger": "E",
+    "windows_scores": [
+     0.0794,
+     0.0775,
+     0.0829,
+     0.1017,
+     0.0762,
+     0.0727
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 31,
+     "n_held_pos": 18,
+     "clean": 0.6129,
+     "narr_mix": 0.4194,
+     "narr_nonvocal": 0.4839,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_drums": {
+    "answer": "yes",
+    "score": 0.0927,
+    "threshold": 0.00701,
+    "tagger": "A",
+    "windows_scores": [
+     0.0013,
+     0.0026,
+     0.0005,
+     0.0008,
+     0.0244,
+     0.0026
+    ],
+    "windows_yes_share": 0.17,
+    "held_out_acc": {
+     "n_held": 27,
+     "n_held_pos": 11,
+     "clean": 0.963,
+     "narr_mix": 0.8519,
+     "narr_nonvocal": 0.9259,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_cymbals": {
+    "answer": "yes",
+    "score": 0.0048,
+    "threshold": 0.00033,
+    "tagger": "A",
+    "windows_scores": [
+     0.0001,
+     0.0002,
+     0.0,
+     0.0001,
+     0.0018,
+     0.0001
+    ],
+    "windows_yes_share": 0.17,
+    "held_out_acc": {
+     "n_held": 26,
+     "n_held_pos": 12,
+     "clean": 0.8462,
+     "narr_mix": 0.8846,
+     "narr_nonvocal": 0.9615,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_synth": {
+    "answer": "yes",
+    "score": 0.2387,
+    "threshold": 0.22232,
+    "tagger": "E",
+    "windows_scores": [
+     0.3901,
+     0.1483,
+     0.2187,
+     0.1931,
+     0.2799,
+     0.2546
+    ],
+    "windows_yes_share": 0.5,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 18,
+     "clean": 0.9062,
+     "narr_mix": 0.75,
+     "narr_nonvocal": 0.8438,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_voice": {
+    "answer": "yes",
+    "score": 0.0527,
+    "threshold": 0.048,
+    "tagger": "E",
+    "windows_scores": [
+     0.08,
+     0.0405,
+     0.0552,
+     0.0331,
+     0.0556,
+     0.0574
+    ],
+    "windows_yes_share": 0.67,
+    "held_out_acc": {
+     "n_held": 25,
+     "n_held_pos": 12,
+     "clean": 0.8,
+     "narr_mix": 0.56,
+     "narr_nonvocal": 0.68,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   }
+  },
+  "untested_questions": [
+   "kick",
+   "snare",
+   "hat",
+   "pad",
+   "lead",
+   "eguitar",
+   "choir"
+  ],
+  "top_instrument_tags_essentia": {
+   "whole": [
+    [
+     "piano",
+     0.35
+    ],
+    [
+     "drums",
+     0.25
+    ],
+    [
+     "synthesizer",
+     0.239
+    ],
+    [
+     "bass",
+     0.236
+    ],
+    [
+     "guitar",
+     0.141
+    ],
+    [
+     "keyboard",
+     0.136
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "synthesizer",
+       0.39
+      ],
+      [
+       "bass",
+       0.337
+      ],
+      [
+       "drums",
+       0.317
+      ],
+      [
+       "keyboard",
+       0.248
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "piano",
+       0.521
+      ],
+      [
+       "drums",
+       0.24
+      ],
+      [
+       "bass",
+       0.2
+      ],
+      [
+       "synthesizer",
+       0.148
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "piano",
+       0.411
+      ],
+      [
+       "drums",
+       0.222
+      ],
+      [
+       "synthesizer",
+       0.219
+      ],
+      [
+       "bass",
+       0.2
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "piano",
+       0.368
+      ],
+      [
+       "synthesizer",
+       0.193
+      ],
+      [
+       "drums",
+       0.18
+      ],
+      [
+       "bass",
+       0.137
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "bass",
+       0.298
+      ],
+      [
+       "synthesizer",
+       0.28
+      ],
+      [
+       "drums",
+       0.277
+      ],
+      [
+       "piano",
+       0.277
+      ]
+     ]
+    },
+    {
+     "start": 49.12,
+     "end": 59.12,
+     "top": [
+      [
+       "piano",
+       0.267
+      ],
+      [
+       "synthesizer",
+       0.255
+      ],
+      [
+       "bass",
+       0.236
+      ],
+      [
+       "drums",
+       0.233
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]"
+  },
+  "top_audioset_tags_whole": {
+   "top": [
+    [
+     "Music",
+     0.672
+    ],
+    [
+     "Thunk",
+     0.349
+    ],
+    [
+     "Speech",
+     0.168
+    ],
+    [
+     "Musical instrument",
+     0.143
+    ],
+    [
+     "Glass",
+     0.102
+    ],
+    [
+     "Percussion",
+     0.098
+    ],
+    [
+     "Drum",
+     0.093
+    ],
+    [
+     "Drum kit",
+     0.059
+    ],
+    [
+     "Whack, thwack",
+     0.057
+    ],
+    [
+     "Bowed string instrument",
+     0.05
+    ]
+   ],
+   "tag": "[uncertain]"
+  },
+  "genre_top5_discogs400": {
+   "whole": [
+    [
+     "Electronic---Experimental",
+     0.118
+    ],
+    [
+     "Electronic---Ambient",
+     0.068
+    ],
+    [
+     "Electronic---Abstract",
+     0.05
+    ],
+    [
+     "Electronic---Downtempo",
+     0.039
+    ],
+    [
+     "Electronic---Musique Concr\u00e8te",
+     0.036
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.105
+      ],
+      [
+       "Electronic---Ambient",
+       0.098
+      ],
+      [
+       "Electronic---House",
+       0.055
+      ],
+      [
+       "Electronic---Abstract",
+       0.049
+      ],
+      [
+       "Electronic---Downtempo",
+       0.048
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.078
+      ],
+      [
+       "Electronic---Ambient",
+       0.063
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.051
+      ],
+      [
+       "Jazz---Swing",
+       0.046
+      ],
+      [
+       "Electronic---Downtempo",
+       0.038
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.115
+      ],
+      [
+       "Electronic---Ambient",
+       0.064
+      ],
+      [
+       "Electronic---Abstract",
+       0.042
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.042
+      ],
+      [
+       "Jazz---Swing",
+       0.038
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.179
+      ],
+      [
+       "Jazz---Free Improvisation",
+       0.079
+      ],
+      [
+       "Electronic---Abstract",
+       0.071
+      ],
+      [
+       "Electronic---Ambient",
+       0.068
+      ],
+      [
+       "Electronic---Sound Collage",
+       0.059
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.084
+      ],
+      [
+       "Electronic---House",
+       0.071
+      ],
+      [
+       "Electronic---Deep House",
+       0.059
+      ],
+      [
+       "Electronic---Ambient",
+       0.054
+      ],
+      [
+       "Electronic---Downtempo",
+       0.051
+      ]
+     ]
+    },
+    {
+     "start": 49.12,
+     "end": 59.12,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.111
+      ],
+      [
+       "Electronic---Abstract",
+       0.053
+      ],
+      [
+       "Electronic---Ambient",
+       0.052
+      ],
+      [
+       "Electronic---Downtempo",
+       0.047
+      ],
+      [
+       "Hip Hop---Jazzy Hip-Hop",
+       0.039
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  },
+  "mood_top5_jamendo": {
+   "whole": [
+    [
+     "film",
+     0.106
+    ],
+    [
+     "happy",
+     0.074
+    ],
+    [
+     "relaxing",
+     0.073
+    ],
+    [
+     "deep",
+     0.068
+    ],
+    [
+     "documentary",
+     0.066
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "deep",
+       0.103
+      ],
+      [
+       "film",
+       0.092
+      ],
+      [
+       "relaxing",
+       0.076
+      ],
+      [
+       "dark",
+       0.072
+      ],
+      [
+       "energetic",
+       0.065
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "film",
+       0.127
+      ],
+      [
+       "happy",
+       0.086
+      ],
+      [
+       "documentary",
+       0.077
+      ],
+      [
+       "relaxing",
+       0.071
+      ],
+      [
+       "emotional",
+       0.064
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "film",
+       0.116
+      ],
+      [
+       "relaxing",
+       0.071
+      ],
+      [
+       "happy",
+       0.067
+      ],
+      [
+       "documentary",
+       0.064
+      ],
+      [
+       "dark",
+       0.056
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "film",
+       0.127
+      ],
+      [
+       "documentary",
+       0.09
+      ],
+      [
+       "relaxing",
+       0.069
+      ],
+      [
+       "happy",
+       0.068
+      ],
+      [
+       "dark",
+       0.062
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "deep",
+       0.107
+      ],
+      [
+       "film",
+       0.085
+      ],
+      [
+       "relaxing",
+       0.081
+      ],
+      [
+       "happy",
+       0.074
+      ],
+      [
+       "summer",
+       0.061
+      ]
+     ]
+    },
+    {
+     "start": 49.12,
+     "end": 59.12,
+     "top": [
+      [
+       "film",
+       0.096
+      ],
+      [
+       "happy",
+       0.08
+      ],
+      [
+       "relaxing",
+       0.077
+      ],
+      [
+       "deep",
+       0.073
+      ],
+      [
+       "love",
+       0.07
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  }
+ },
+ "10_GM9UKnZ6JFw": {
+  "status": "[uncertain]",
+  "signal": "Demucs htdemucs_6s non-vocal sum of stems/original.wav",
+  "questions_not_passed": {
+   "bass": {
+    "answer": "no",
+    "score": 0.1534,
+    "threshold": 0.24066,
+    "tagger": "E",
+    "windows_scores": [
+     0.1673,
+     0.1709,
+     0.1765,
+     0.1193,
+     0.1283,
+     0.1321
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 29,
+     "n_held_pos": 12,
+     "clean": 0.5862,
+     "narr_mix": 0.5862,
+     "narr_nonvocal": 0.7586,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "pluck": {
+    "answer": "yes",
+    "score": 0.0107,
+    "threshold": 0.01027,
+    "tagger": "A",
+    "windows_scores": [
+     0.0018,
+     0.0048,
+     0.0043,
+     0.0037,
+     0.0035,
+     0.0045
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 47,
+     "n_held_pos": 36,
+     "clean": 0.9787,
+     "narr_mix": 0.9362,
+     "narr_nonvocal": 0.8723,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "mallet": {
+    "answer": "yes",
+    "score": 0.015,
+    "threshold": 0.00088,
+    "tagger": "A",
+    "windows_scores": [
+     0.0154,
+     0.0041,
+     0.0065,
+     0.0107,
+     0.0045,
+     0.0054
+    ],
+    "windows_yes_share": 1.0,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 14,
+     "clean": 0.75,
+     "narr_mix": 0.7812,
+     "narr_nonvocal": 0.6562,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "piano": {
+    "answer": "yes",
+    "score": 0.0069,
+    "threshold": 0.00412,
+    "tagger": "A",
+    "windows_scores": [
+     0.0023,
+     0.0043,
+     0.0045,
+     0.0043,
+     0.0039,
+     0.0037
+    ],
+    "windows_yes_share": 0.5,
+    "held_out_acc": {
+     "n_held": 20,
+     "n_held_pos": 10,
+     "clean": 0.9,
+     "narr_mix": 0.95,
+     "narr_nonvocal": 0.9,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "strings": {
+    "answer": "yes",
+    "score": 0.1069,
+    "threshold": 0.06728,
+    "tagger": "E",
+    "windows_scores": [
+     0.0603,
+     0.0957,
+     0.1162,
+     0.1445,
+     0.1275,
+     0.1102
+    ],
+    "windows_yes_share": 0.83,
+    "held_out_acc": {
+     "n_held": 34,
+     "n_held_pos": 13,
+     "clean": 0.9118,
+     "narr_mix": 0.7353,
+     "narr_nonvocal": 0.7941,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "brass": {
+    "answer": "yes",
+    "score": 0.0553,
+    "threshold": 0.04508,
+    "tagger": "E",
+    "windows_scores": [
+     0.0553,
+     0.0607,
+     0.0487,
+     0.0346,
+     0.0749,
+     0.0532
+    ],
+    "windows_yes_share": 0.83,
+    "held_out_acc": {
+     "n_held": 30,
+     "n_held_pos": 11,
+     "clean": 0.8333,
+     "narr_mix": 0.7,
+     "narr_nonvocal": 0.7667,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "flute": {
+    "answer": "no",
+    "score": 0.1089,
+    "threshold": 0.15897,
+    "tagger": "E",
+    "windows_scores": [
+     0.1062,
+     0.0996,
+     0.0885,
+     0.1239,
+     0.1245,
+     0.1059
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 31,
+     "n_held_pos": 18,
+     "clean": 0.6129,
+     "narr_mix": 0.4194,
+     "narr_nonvocal": 0.4839,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_drums": {
+    "answer": "yes",
+    "score": 0.015,
+    "threshold": 0.00701,
+    "tagger": "A",
+    "windows_scores": [
+     0.0059,
+     0.0015,
+     0.0071,
+     0.0012,
+     0.0015,
+     0.003
+    ],
+    "windows_yes_share": 0.17,
+    "held_out_acc": {
+     "n_held": 27,
+     "n_held_pos": 11,
+     "clean": 0.963,
+     "narr_mix": 0.8519,
+     "narr_nonvocal": 0.9259,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_cymbals": {
+    "answer": "yes",
+    "score": 0.0007,
+    "threshold": 0.00033,
+    "tagger": "A",
+    "windows_scores": [
+     0.0004,
+     0.0001,
+     0.0006,
+     0.0001,
+     0.0001,
+     0.0002
+    ],
+    "windows_yes_share": 0.33,
+    "held_out_acc": {
+     "n_held": 26,
+     "n_held_pos": 12,
+     "clean": 0.8462,
+     "narr_mix": 0.8846,
+     "narr_nonvocal": 0.9615,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_synth": {
+    "answer": "no",
+    "score": 0.1826,
+    "threshold": 0.22232,
+    "tagger": "E",
+    "windows_scores": [
+     0.2566,
+     0.1853,
+     0.1196,
+     0.2149,
+     0.1275,
+     0.1738
+    ],
+    "windows_yes_share": 0.17,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 18,
+     "clean": 0.9062,
+     "narr_mix": 0.75,
+     "narr_nonvocal": 0.8438,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_voice": {
+    "answer": "yes",
+    "score": 0.0528,
+    "threshold": 0.048,
+    "tagger": "E",
+    "windows_scores": [
+     0.0406,
+     0.0646,
+     0.0556,
+     0.0519,
+     0.0372,
+     0.0475
+    ],
+    "windows_yes_share": 0.5,
+    "held_out_acc": {
+     "n_held": 25,
+     "n_held_pos": 12,
+     "clean": 0.8,
+     "narr_mix": 0.56,
+     "narr_nonvocal": 0.68,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   }
+  },
+  "untested_questions": [
+   "kick",
+   "snare",
+   "hat",
+   "pad",
+   "lead",
+   "eguitar",
+   "choir"
+  ],
+  "top_instrument_tags_essentia": {
+   "whole": [
+    [
+     "piano",
+     0.335
+    ],
+    [
+     "synthesizer",
+     0.183
+    ],
+    [
+     "drums",
+     0.18
+    ],
+    [
+     "bass",
+     0.153
+    ],
+    [
+     "guitar",
+     0.133
+    ],
+    [
+     "electricguitar",
+     0.124
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "piano",
+       0.324
+      ],
+      [
+       "synthesizer",
+       0.257
+      ],
+      [
+       "drums",
+       0.182
+      ],
+      [
+       "bass",
+       0.167
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "piano",
+       0.322
+      ],
+      [
+       "drums",
+       0.188
+      ],
+      [
+       "synthesizer",
+       0.185
+      ],
+      [
+       "bass",
+       0.171
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "piano",
+       0.286
+      ],
+      [
+       "drums",
+       0.224
+      ],
+      [
+       "guitar",
+       0.177
+      ],
+      [
+       "bass",
+       0.176
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "piano",
+       0.34
+      ],
+      [
+       "synthesizer",
+       0.215
+      ],
+      [
+       "drums",
+       0.145
+      ],
+      [
+       "cello",
+       0.145
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "piano",
+       0.401
+      ],
+      [
+       "drums",
+       0.173
+      ],
+      [
+       "bass",
+       0.128
+      ],
+      [
+       "synthesizer",
+       0.128
+      ]
+     ]
+    },
+    {
+     "start": 49.56,
+     "end": 59.56,
+     "top": [
+      [
+       "piano",
+       0.379
+      ],
+      [
+       "synthesizer",
+       0.174
+      ],
+      [
+       "drums",
+       0.152
+      ],
+      [
+       "bass",
+       0.132
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]"
+  },
+  "top_audioset_tags_whole": {
+   "top": [
+    [
+     "Bicycle bell",
+     0.787
+    ],
+    [
+     "Music",
+     0.622
+    ],
+    [
+     "Bell",
+     0.377
+    ],
+    [
+     "Glass",
+     0.342
+    ],
+    [
+     "Speech",
+     0.213
+    ],
+    [
+     "Musical instrument",
+     0.129
+    ],
+    [
+     "Ding",
+     0.089
+    ],
+    [
+     "Flute",
+     0.048
+    ],
+    [
+     "Inside, small room",
+     0.047
+    ],
+    [
+     "Chink, clink",
+     0.046
+    ]
+   ],
+   "tag": "[uncertain]"
+  },
+  "genre_top5_discogs400": {
+   "whole": [
+    [
+     "Electronic---Experimental",
+     0.053
+    ],
+    [
+     "Stage & Screen---Soundtrack",
+     0.05
+    ],
+    [
+     "Folk, World, & Country---Folk",
+     0.038
+    ],
+    [
+     "Electronic---Ambient",
+     0.031
+    ],
+    [
+     "Jazz---Contemporary Jazz",
+     0.031
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.078
+      ],
+      [
+       "Electronic---Ambient",
+       0.047
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.044
+      ],
+      [
+       "Electronic---House",
+       0.042
+      ],
+      [
+       "Jazz---Easy Listening",
+       0.04
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "Stage & Screen---Soundtrack",
+       0.045
+      ],
+      [
+       "Folk, World, & Country---Folk",
+       0.039
+      ],
+      [
+       "Electronic---House",
+       0.037
+      ],
+      [
+       "Electronic---Experimental",
+       0.035
+      ],
+      [
+       "Pop---Vocal",
+       0.03
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "Folk, World, & Country---Folk",
+       0.062
+      ],
+      [
+       "Folk, World, & Country---Catalan Music",
+       0.057
+      ],
+      [
+       "Rock---Prog Rock",
+       0.041
+      ],
+      [
+       "Pop---Vocal",
+       0.038
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.037
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.061
+      ],
+      [
+       "Rock---Prog Rock",
+       0.051
+      ],
+      [
+       "Folk, World, & Country---Folk",
+       0.04
+      ],
+      [
+       "Electronic---Ambient",
+       0.04
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.039
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "Stage & Screen---Soundtrack",
+       0.082
+      ],
+      [
+       "Children's---Story",
+       0.056
+      ],
+      [
+       "Classical---Modern",
+       0.046
+      ],
+      [
+       "Jazz---Contemporary Jazz",
+       0.046
+      ],
+      [
+       "Stage & Screen---Musical",
+       0.045
+      ]
+     ]
+    },
+    {
+     "start": 49.56,
+     "end": 59.56,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.08
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.065
+      ],
+      [
+       "Classical---Post-Modern",
+       0.053
+      ],
+      [
+       "Classical---Contemporary",
+       0.041
+      ],
+      [
+       "Jazz---Contemporary Jazz",
+       0.039
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  },
+  "mood_top5_jamendo": {
+   "whole": [
+    [
+     "film",
+     0.135
+    ],
+    [
+     "melodic",
+     0.081
+    ],
+    [
+     "relaxing",
+     0.078
+    ],
+    [
+     "dark",
+     0.077
+    ],
+    [
+     "documentary",
+     0.072
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "film",
+       0.112
+      ],
+      [
+       "melodic",
+       0.099
+      ],
+      [
+       "dark",
+       0.09
+      ],
+      [
+       "documentary",
+       0.076
+      ],
+      [
+       "relaxing",
+       0.071
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "film",
+       0.128
+      ],
+      [
+       "melodic",
+       0.086
+      ],
+      [
+       "dark",
+       0.08
+      ],
+      [
+       "relaxing",
+       0.079
+      ],
+      [
+       "energetic",
+       0.077
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "film",
+       0.124
+      ],
+      [
+       "relaxing",
+       0.079
+      ],
+      [
+       "melodic",
+       0.075
+      ],
+      [
+       "love",
+       0.073
+      ],
+      [
+       "happy",
+       0.069
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "film",
+       0.126
+      ],
+      [
+       "relaxing",
+       0.098
+      ],
+      [
+       "melodic",
+       0.081
+      ],
+      [
+       "dark",
+       0.08
+      ],
+      [
+       "meditative",
+       0.076
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "film",
+       0.155
+      ],
+      [
+       "melodic",
+       0.079
+      ],
+      [
+       "documentary",
+       0.078
+      ],
+      [
+       "adventure",
+       0.077
+      ],
+      [
+       "christmas",
+       0.077
+      ]
+     ]
+    },
+    {
+     "start": 49.56,
+     "end": 59.56,
+     "top": [
+      [
+       "film",
+       0.152
+      ],
+      [
+       "dark",
+       0.086
+      ],
+      [
+       "documentary",
+       0.084
+      ],
+      [
+       "adventure",
+       0.079
+      ],
+      [
+       "melodic",
+       0.076
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  }
+ },
+ "14_VS1Z_Q-Klt8": {
+  "status": "[uncertain]",
+  "signal": "Demucs htdemucs_6s non-vocal sum of stems/original.wav",
+  "questions_not_passed": {
+   "bass": {
+    "answer": "yes",
+    "score": 0.2554,
+    "threshold": 0.24066,
+    "tagger": "E",
+    "windows_scores": [
+     0.214,
+     0.2289,
+     0.3066,
+     0.331,
+     0.2371,
+     0.2473,
+     0.2236
+    ],
+    "windows_yes_share": 0.43,
+    "held_out_acc": {
+     "n_held": 29,
+     "n_held_pos": 12,
+     "clean": 0.5862,
+     "narr_mix": 0.5862,
+     "narr_nonvocal": 0.7586,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "pluck": {
+    "answer": "yes",
+    "score": 0.0164,
+    "threshold": 0.01027,
+    "tagger": "A",
+    "windows_scores": [
+     0.0124,
+     0.0032,
+     0.0041,
+     0.0083,
+     0.0043,
+     0.002,
+     0.0037
+    ],
+    "windows_yes_share": 0.14,
+    "held_out_acc": {
+     "n_held": 47,
+     "n_held_pos": 36,
+     "clean": 0.9787,
+     "narr_mix": 0.9362,
+     "narr_nonvocal": 0.8723,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "mallet": {
+    "answer": "yes",
+    "score": 0.0124,
+    "threshold": 0.00088,
+    "tagger": "A",
+    "windows_scores": [
+     0.0021,
+     0.0006,
+     0.001,
+     0.0164,
+     0.0015,
+     0.0012,
+     0.0032
+    ],
+    "windows_yes_share": 0.86,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 14,
+     "clean": 0.75,
+     "narr_mix": 0.7812,
+     "narr_nonvocal": 0.6562,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "piano": {
+    "answer": "yes",
+    "score": 0.0876,
+    "threshold": 0.00412,
+    "tagger": "A",
+    "windows_scores": [
+     0.0726,
+     0.0071,
+     0.011,
+     0.0073,
+     0.0185,
+     0.0191,
+     0.0346
+    ],
+    "windows_yes_share": 1.0,
+    "held_out_acc": {
+     "n_held": 20,
+     "n_held_pos": 10,
+     "clean": 0.9,
+     "narr_mix": 0.95,
+     "narr_nonvocal": 0.9,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "strings": {
+    "answer": "no",
+    "score": 0.0537,
+    "threshold": 0.06728,
+    "tagger": "E",
+    "windows_scores": [
+     0.0715,
+     0.0825,
+     0.0415,
+     0.0249,
+     0.0398,
+     0.0692,
+     0.0885
+    ],
+    "windows_yes_share": 0.57,
+    "held_out_acc": {
+     "n_held": 34,
+     "n_held_pos": 13,
+     "clean": 0.9118,
+     "narr_mix": 0.7353,
+     "narr_nonvocal": 0.7941,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "brass": {
+    "answer": "no",
+    "score": 0.0445,
+    "threshold": 0.04508,
+    "tagger": "E",
+    "windows_scores": [
+     0.0493,
+     0.0406,
+     0.0422,
+     0.0421,
+     0.0434,
+     0.0438,
+     0.0498
+    ],
+    "windows_yes_share": 0.29,
+    "held_out_acc": {
+     "n_held": 30,
+     "n_held_pos": 11,
+     "clean": 0.8333,
+     "narr_mix": 0.7,
+     "narr_nonvocal": 0.7667,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "flute": {
+    "answer": "no",
+    "score": 0.0734,
+    "threshold": 0.15897,
+    "tagger": "E",
+    "windows_scores": [
+     0.0791,
+     0.0825,
+     0.0728,
+     0.1016,
+     0.0734,
+     0.0845,
+     0.1015
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 31,
+     "n_held_pos": 18,
+     "clean": 0.6129,
+     "narr_mix": 0.4194,
+     "narr_nonvocal": 0.4839,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_drums": {
+    "answer": "yes",
+    "score": 0.0219,
+    "threshold": 0.00701,
+    "tagger": "A",
+    "windows_scores": [
+     0.0015,
+     0.0006,
+     0.0088,
+     0.0191,
+     0.0051,
+     0.0014,
+     0.0021
+    ],
+    "windows_yes_share": 0.29,
+    "held_out_acc": {
+     "n_held": 27,
+     "n_held_pos": 11,
+     "clean": 0.963,
+     "narr_mix": 0.8519,
+     "narr_nonvocal": 0.9259,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_cymbals": {
+    "answer": "yes",
+    "score": 0.0015,
+    "threshold": 0.00033,
+    "tagger": "A",
+    "windows_scores": [
+     0.0001,
+     0.0001,
+     0.0005,
+     0.0007,
+     0.0001,
+     0.0002,
+     0.0002
+    ],
+    "windows_yes_share": 0.29,
+    "held_out_acc": {
+     "n_held": 26,
+     "n_held_pos": 12,
+     "clean": 0.8462,
+     "narr_mix": 0.8846,
+     "narr_nonvocal": 0.9615,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_synth": {
+    "answer": "yes",
+    "score": 0.2661,
+    "threshold": 0.22232,
+    "tagger": "E",
+    "windows_scores": [
+     0.2648,
+     0.1853,
+     0.2508,
+     0.1988,
+     0.2684,
+     0.3164,
+     0.2935
+    ],
+    "windows_yes_share": 0.71,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 18,
+     "clean": 0.9062,
+     "narr_mix": 0.75,
+     "narr_nonvocal": 0.8438,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_voice": {
+    "answer": "yes",
+    "score": 0.054,
+    "threshold": 0.048,
+    "tagger": "E",
+    "windows_scores": [
+     0.0515,
+     0.0505,
+     0.0766,
+     0.0548,
+     0.0349,
+     0.0585,
+     0.0617
+    ],
+    "windows_yes_share": 0.86,
+    "held_out_acc": {
+     "n_held": 25,
+     "n_held_pos": 12,
+     "clean": 0.8,
+     "narr_mix": 0.56,
+     "narr_nonvocal": 0.68,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   }
+  },
+  "untested_questions": [
+   "kick",
+   "snare",
+   "hat",
+   "pad",
+   "lead",
+   "eguitar",
+   "choir"
+  ],
+  "top_instrument_tags_essentia": {
+   "whole": [
+    [
+     "drums",
+     0.271
+    ],
+    [
+     "synthesizer",
+     0.266
+    ],
+    [
+     "piano",
+     0.256
+    ],
+    [
+     "bass",
+     0.255
+    ],
+    [
+     "guitar",
+     0.169
+    ],
+    [
+     "electricguitar",
+     0.165
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "drums",
+       0.283
+      ],
+      [
+       "piano",
+       0.269
+      ],
+      [
+       "synthesizer",
+       0.265
+      ],
+      [
+       "bass",
+       0.214
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "drums",
+       0.279
+      ],
+      [
+       "guitar",
+       0.244
+      ],
+      [
+       "bass",
+       0.229
+      ],
+      [
+       "piano",
+       0.212
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "bass",
+       0.307
+      ],
+      [
+       "drums",
+       0.304
+      ],
+      [
+       "synthesizer",
+       0.251
+      ],
+      [
+       "piano",
+       0.238
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "bass",
+       0.331
+      ],
+      [
+       "drums",
+       0.331
+      ],
+      [
+       "piano",
+       0.291
+      ],
+      [
+       "synthesizer",
+       0.199
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "piano",
+       0.314
+      ],
+      [
+       "synthesizer",
+       0.268
+      ],
+      [
+       "bass",
+       0.237
+      ],
+      [
+       "drums",
+       0.236
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "synthesizer",
+       0.316
+      ],
+      [
+       "piano",
+       0.258
+      ],
+      [
+       "drums",
+       0.255
+      ],
+      [
+       "bass",
+       0.247
+      ]
+     ]
+    },
+    {
+     "start": 54.9,
+     "end": 64.9,
+     "top": [
+      [
+       "synthesizer",
+       0.294
+      ],
+      [
+       "drums",
+       0.231
+      ],
+      [
+       "bass",
+       0.224
+      ],
+      [
+       "piano",
+       0.166
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]"
+  },
+  "top_audioset_tags_whole": {
+   "top": [
+    [
+     "Thunk",
+     0.779
+    ],
+    [
+     "Music",
+     0.606
+    ],
+    [
+     "Musical instrument",
+     0.224
+    ],
+    [
+     "Speech",
+     0.22
+    ],
+    [
+     "Clang",
+     0.133
+    ],
+    [
+     "Clarinet",
+     0.107
+    ],
+    [
+     "Flute",
+     0.104
+    ],
+    [
+     "Ding",
+     0.099
+    ],
+    [
+     "Organ",
+     0.088
+    ],
+    [
+     "Keyboard (musical)",
+     0.072
+    ]
+   ],
+   "tag": "[uncertain]"
+  },
+  "genre_top5_discogs400": {
+   "whole": [
+    [
+     "Electronic---Experimental",
+     0.101
+    ],
+    [
+     "Electronic---Ambient",
+     0.053
+    ],
+    [
+     "Electronic---Downtempo",
+     0.041
+    ],
+    [
+     "Electronic---Abstract",
+     0.041
+    ],
+    [
+     "Jazz---Contemporary Jazz",
+     0.033
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.074
+      ],
+      [
+       "Hip Hop---Gangsta",
+       0.049
+      ],
+      [
+       "Funk / Soul---Funk",
+       0.04
+      ],
+      [
+       "Children's---Educational",
+       0.04
+      ],
+      [
+       "Rock---Pop Rock",
+       0.035
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "Folk, World, & Country---Folk",
+       0.083
+      ],
+      [
+       "Electronic---Experimental",
+       0.074
+      ],
+      [
+       "Rock---Psychedelic Rock",
+       0.05
+      ],
+      [
+       "Rock---Pop Rock",
+       0.041
+      ],
+      [
+       "Rock---Prog Rock",
+       0.04
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.076
+      ],
+      [
+       "Electronic---Ambient",
+       0.055
+      ],
+      [
+       "Electronic---Downtempo",
+       0.054
+      ],
+      [
+       "Funk / Soul---Soul",
+       0.051
+      ],
+      [
+       "Electronic---House",
+       0.039
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.119
+      ],
+      [
+       "Jazz---Free Improvisation",
+       0.08
+      ],
+      [
+       "Electronic---Musique Concr\u00e8te",
+       0.075
+      ],
+      [
+       "Jazz---Contemporary Jazz",
+       0.074
+      ],
+      [
+       "Jazz---Free Jazz",
+       0.066
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.14
+      ],
+      [
+       "Electronic---Ambient",
+       0.093
+      ],
+      [
+       "Electronic---Abstract",
+       0.068
+      ],
+      [
+       "Jazz---Contemporary Jazz",
+       0.047
+      ],
+      [
+       "Electronic---Downtempo",
+       0.046
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "Hip Hop---Gangsta",
+       0.1
+      ],
+      [
+       "Hip Hop---G-Funk",
+       0.055
+      ],
+      [
+       "Electronic---Experimental",
+       0.055
+      ],
+      [
+       "Hip Hop---RnB/Swing",
+       0.042
+      ],
+      [
+       "Electronic---House",
+       0.042
+      ]
+     ]
+    },
+    {
+     "start": 54.9,
+     "end": 64.9,
+     "top": [
+      [
+       "Electronic---Experimental",
+       0.114
+      ],
+      [
+       "Electronic---Ambient",
+       0.051
+      ],
+      [
+       "Electronic---Abstract",
+       0.041
+      ],
+      [
+       "Latin---Reggaeton",
+       0.039
+      ],
+      [
+       "Stage & Screen---Soundtrack",
+       0.038
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  },
+  "mood_top5_jamendo": {
+   "whole": [
+    [
+     "film",
+     0.102
+    ],
+    [
+     "dark",
+     0.087
+    ],
+    [
+     "relaxing",
+     0.08
+    ],
+    [
+     "melodic",
+     0.073
+    ],
+    [
+     "energetic",
+     0.067
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "film",
+       0.106
+      ],
+      [
+       "dark",
+       0.104
+      ],
+      [
+       "melodic",
+       0.091
+      ],
+      [
+       "energetic",
+       0.087
+      ],
+      [
+       "relaxing",
+       0.071
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "film",
+       0.099
+      ],
+      [
+       "dark",
+       0.085
+      ],
+      [
+       "relaxing",
+       0.084
+      ],
+      [
+       "melodic",
+       0.078
+      ],
+      [
+       "meditative",
+       0.071
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "film",
+       0.085
+      ],
+      [
+       "relaxing",
+       0.085
+      ],
+      [
+       "melodic",
+       0.081
+      ],
+      [
+       "dark",
+       0.079
+      ],
+      [
+       "love",
+       0.062
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "relaxing",
+       0.085
+      ],
+      [
+       "film",
+       0.076
+      ],
+      [
+       "melodic",
+       0.076
+      ],
+      [
+       "dark",
+       0.067
+      ],
+      [
+       "documentary",
+       0.058
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "film",
+       0.115
+      ],
+      [
+       "relaxing",
+       0.099
+      ],
+      [
+       "dark",
+       0.078
+      ],
+      [
+       "melodic",
+       0.065
+      ],
+      [
+       "documentary",
+       0.064
+      ]
+     ]
+    },
+    {
+     "start": 50.0,
+     "end": 60.0,
+     "top": [
+      [
+       "film",
+       0.095
+      ],
+      [
+       "dark",
+       0.086
+      ],
+      [
+       "energetic",
+       0.078
+      ],
+      [
+       "love",
+       0.077
+      ],
+      [
+       "happy",
+       0.072
+      ]
+     ]
+    },
+    {
+     "start": 54.9,
+     "end": 64.9,
+     "top": [
+      [
+       "film",
+       0.136
+      ],
+      [
+       "dark",
+       0.086
+      ],
+      [
+       "energetic",
+       0.077
+      ],
+      [
+       "action",
+       0.063
+      ],
+      [
+       "happy",
+       0.058
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  }
+ },
+ "BF_round3_small": {
+  "status": "[uncertain]",
+  "signal": "Demucs htdemucs_6s non-vocal sum of stems/original.wav",
+  "questions_not_passed": {
+   "bass": {
+    "answer": "no",
+    "score": 0.2335,
+    "threshold": 0.24066,
+    "tagger": "E",
+    "windows_scores": [
+     0.2771,
+     0.2829,
+     0.2864,
+     0.231,
+     0.2373,
+     0.1468
+    ],
+    "windows_yes_share": 0.5,
+    "held_out_acc": {
+     "n_held": 29,
+     "n_held_pos": 12,
+     "clean": 0.5862,
+     "narr_mix": 0.5862,
+     "narr_nonvocal": 0.7586,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "pluck": {
+    "answer": "yes",
+    "score": 0.0289,
+    "threshold": 0.01027,
+    "tagger": "A",
+    "windows_scores": [
+     0.0022,
+     0.0385,
+     0.0026,
+     0.015,
+     0.0037,
+     0.0091
+    ],
+    "windows_yes_share": 0.33,
+    "held_out_acc": {
+     "n_held": 47,
+     "n_held_pos": 36,
+     "clean": 0.9787,
+     "narr_mix": 0.9362,
+     "narr_nonvocal": 0.8723,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "mallet": {
+    "answer": "yes",
+    "score": 0.0117,
+    "threshold": 0.00088,
+    "tagger": "A",
+    "windows_scores": [
+     0.0017,
+     0.0107,
+     0.0043,
+     0.018,
+     0.0113,
+     0.0088
+    ],
+    "windows_yes_share": 1.0,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 14,
+     "clean": 0.75,
+     "narr_mix": 0.7812,
+     "narr_nonvocal": 0.6562,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "piano": {
+    "answer": "yes",
+    "score": 0.0107,
+    "threshold": 0.00412,
+    "tagger": "A",
+    "windows_scores": [
+     0.0013,
+     0.0059,
+     0.0061,
+     0.0081,
+     0.0034,
+     0.0046
+    ],
+    "windows_yes_share": 0.67,
+    "held_out_acc": {
+     "n_held": 20,
+     "n_held_pos": 10,
+     "clean": 0.9,
+     "narr_mix": 0.95,
+     "narr_nonvocal": 0.9,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "strings": {
+    "answer": "no",
+    "score": 0.0278,
+    "threshold": 0.06728,
+    "tagger": "E",
+    "windows_scores": [
+     0.0219,
+     0.0197,
+     0.022,
+     0.0274,
+     0.0282,
+     0.0341
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 34,
+     "n_held_pos": 13,
+     "clean": 0.9118,
+     "narr_mix": 0.7353,
+     "narr_nonvocal": 0.7941,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "brass": {
+    "answer": "no",
+    "score": 0.0228,
+    "threshold": 0.04508,
+    "tagger": "E",
+    "windows_scores": [
+     0.0204,
+     0.0243,
+     0.0208,
+     0.0208,
+     0.0237,
+     0.0191
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 30,
+     "n_held_pos": 11,
+     "clean": 0.8333,
+     "narr_mix": 0.7,
+     "narr_nonvocal": 0.7667,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "flute": {
+    "answer": "no",
+    "score": 0.0617,
+    "threshold": 0.15897,
+    "tagger": "E",
+    "windows_scores": [
+     0.0594,
+     0.0805,
+     0.0602,
+     0.0577,
+     0.0626,
+     0.0582
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 31,
+     "n_held_pos": 18,
+     "clean": 0.6129,
+     "narr_mix": 0.4194,
+     "narr_nonvocal": 0.4839,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_drums": {
+    "answer": "yes",
+    "score": 0.0076,
+    "threshold": 0.00701,
+    "tagger": "A",
+    "windows_scores": [
+     0.0009,
+     0.0097,
+     0.0009,
+     0.0045,
+     0.0009,
+     0.0052
+    ],
+    "windows_yes_share": 0.17,
+    "held_out_acc": {
+     "n_held": 27,
+     "n_held_pos": 11,
+     "clean": 0.963,
+     "narr_mix": 0.8519,
+     "narr_nonvocal": 0.9259,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_cymbals": {
+    "answer": "no",
+    "score": 0.0003,
+    "threshold": 0.00033,
+    "tagger": "A",
+    "windows_scores": [
+     0.0,
+     0.0003,
+     0.0,
+     0.0002,
+     0.0001,
+     0.0002
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 26,
+     "n_held_pos": 12,
+     "clean": 0.8462,
+     "narr_mix": 0.8846,
+     "narr_nonvocal": 0.9615,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_synth": {
+    "answer": "yes",
+    "score": 0.4134,
+    "threshold": 0.22232,
+    "tagger": "E",
+    "windows_scores": [
+     0.4911,
+     0.3874,
+     0.4724,
+     0.4274,
+     0.3725,
+     0.4004
+    ],
+    "windows_yes_share": 1.0,
+    "held_out_acc": {
+     "n_held": 32,
+     "n_held_pos": 18,
+     "clean": 0.9062,
+     "narr_mix": 0.75,
+     "narr_nonvocal": 0.8438,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   },
+   "G_voice": {
+    "answer": "no",
+    "score": 0.0321,
+    "threshold": 0.048,
+    "tagger": "E",
+    "windows_scores": [
+     0.0307,
+     0.0239,
+     0.0289,
+     0.0366,
+     0.0336,
+     0.0294
+    ],
+    "windows_yes_share": 0.0,
+    "held_out_acc": {
+     "n_held": 25,
+     "n_held_pos": 12,
+     "clean": 0.8,
+     "narr_mix": 0.56,
+     "narr_nonvocal": 0.68,
+     "passed": false
+    },
+    "passed": false,
+    "tag": "[uncertain]"
+   }
+  },
+  "untested_questions": [
+   "kick",
+   "snare",
+   "hat",
+   "pad",
+   "lead",
+   "eguitar",
+   "choir"
+  ],
+  "top_instrument_tags_essentia": {
+   "whole": [
+    [
+     "synthesizer",
+     0.413
+    ],
+    [
+     "piano",
+     0.273
+    ],
+    [
+     "bass",
+     0.233
+    ],
+    [
+     "drums",
+     0.19
+    ],
+    [
+     "keyboard",
+     0.138
+    ],
+    [
+     "guitar",
+     0.137
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "synthesizer",
+       0.491
+      ],
+      [
+       "bass",
+       0.277
+      ],
+      [
+       "piano",
+       0.261
+      ],
+      [
+       "drums",
+       0.208
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "synthesizer",
+       0.387
+      ],
+      [
+       "piano",
+       0.306
+      ],
+      [
+       "bass",
+       0.283
+      ],
+      [
+       "drums",
+       0.219
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "synthesizer",
+       0.472
+      ],
+      [
+       "bass",
+       0.286
+      ],
+      [
+       "piano",
+       0.262
+      ],
+      [
+       "drums",
+       0.214
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "synthesizer",
+       0.427
+      ],
+      [
+       "piano",
+       0.263
+      ],
+      [
+       "bass",
+       0.231
+      ],
+      [
+       "drums",
+       0.177
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "synthesizer",
+       0.373
+      ],
+      [
+       "piano",
+       0.272
+      ],
+      [
+       "bass",
+       0.237
+      ],
+      [
+       "drums",
+       0.203
+      ]
+     ]
+    },
+    {
+     "start": 48.41,
+     "end": 58.41,
+     "top": [
+      [
+       "synthesizer",
+       0.4
+      ],
+      [
+       "piano",
+       0.257
+      ],
+      [
+       "bass",
+       0.147
+      ],
+      [
+       "guitar",
+       0.133
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]"
+  },
+  "top_audioset_tags_whole": {
+   "top": [
+    [
+     "Music",
+     0.677
+    ],
+    [
+     "Glass",
+     0.324
+    ],
+    [
+     "Speech",
+     0.177
+    ],
+    [
+     "Musical instrument",
+     0.156
+    ],
+    [
+     "Inside, small room",
+     0.055
+    ],
+    [
+     "Chink, clink",
+     0.037
+    ],
+    [
+     "Pizzicato",
+     0.036
+    ],
+    [
+     "Sonar",
+     0.032
+    ],
+    [
+     "Guitar",
+     0.029
+    ],
+    [
+     "Plucked string instrument",
+     0.028
+    ]
+   ],
+   "tag": "[uncertain]"
+  },
+  "genre_top5_discogs400": {
+   "whole": [
+    [
+     "Electronic---House",
+     0.174
+    ],
+    [
+     "Electronic---Ambient",
+     0.117
+    ],
+    [
+     "Electronic---Deep House",
+     0.1
+    ],
+    [
+     "Electronic---Techno",
+     0.09
+    ],
+    [
+     "Electronic---Synth-pop",
+     0.07
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "Electronic---House",
+       0.254
+      ],
+      [
+       "Electronic---Deep House",
+       0.153
+      ],
+      [
+       "Electronic---Techno",
+       0.135
+      ],
+      [
+       "Electronic---Ambient",
+       0.107
+      ],
+      [
+       "Electronic---Experimental",
+       0.08
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "Electronic---House",
+       0.185
+      ],
+      [
+       "Electronic---Ambient",
+       0.119
+      ],
+      [
+       "Electronic---Deep House",
+       0.116
+      ],
+      [
+       "Electronic---Experimental",
+       0.078
+      ],
+      [
+       "Electronic---Techno",
+       0.065
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "Electronic---House",
+       0.25
+      ],
+      [
+       "Electronic---Deep House",
+       0.156
+      ],
+      [
+       "Electronic---Techno",
+       0.116
+      ],
+      [
+       "Electronic---Ambient",
+       0.114
+      ],
+      [
+       "Electronic---Experimental",
+       0.072
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "Electronic---House",
+       0.182
+      ],
+      [
+       "Electronic---Ambient",
+       0.104
+      ],
+      [
+       "Electronic---Deep House",
+       0.094
+      ],
+      [
+       "Electronic---Synth-pop",
+       0.088
+      ],
+      [
+       "Electronic---Techno",
+       0.072
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "Electronic---House",
+       0.138
+      ],
+      [
+       "Electronic---Ambient",
+       0.111
+      ],
+      [
+       "Electronic---Techno",
+       0.092
+      ],
+      [
+       "Folk, World, & Country---Folk",
+       0.08
+      ],
+      [
+       "Electronic---Experimental",
+       0.08
+      ]
+     ]
+    },
+    {
+     "start": 48.41,
+     "end": 58.41,
+     "top": [
+      [
+       "Electronic---Ambient",
+       0.164
+      ],
+      [
+       "Electronic---Synth-pop",
+       0.138
+      ],
+      [
+       "Electronic---House",
+       0.136
+      ],
+      [
+       "Electronic---Techno",
+       0.093
+      ],
+      [
+       "Electronic---Experimental",
+       0.093
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  },
+  "mood_top5_jamendo": {
+   "whole": [
+    [
+     "deep",
+     0.108
+    ],
+    [
+     "melodic",
+     0.105
+    ],
+    [
+     "happy",
+     0.099
+    ],
+    [
+     "relaxing",
+     0.083
+    ],
+    [
+     "summer",
+     0.076
+    ]
+   ],
+   "windows": [
+    {
+     "start": 0.0,
+     "end": 10.0,
+     "top": [
+      [
+       "deep",
+       0.152
+      ],
+      [
+       "summer",
+       0.092
+      ],
+      [
+       "happy",
+       0.083
+      ],
+      [
+       "melodic",
+       0.079
+      ],
+      [
+       "relaxing",
+       0.071
+      ]
+     ]
+    },
+    {
+     "start": 10.0,
+     "end": 20.0,
+     "top": [
+      [
+       "deep",
+       0.131
+      ],
+      [
+       "melodic",
+       0.096
+      ],
+      [
+       "summer",
+       0.091
+      ],
+      [
+       "happy",
+       0.09
+      ],
+      [
+       "relaxing",
+       0.085
+      ]
+     ]
+    },
+    {
+     "start": 20.0,
+     "end": 30.0,
+     "top": [
+      [
+       "deep",
+       0.167
+      ],
+      [
+       "summer",
+       0.098
+      ],
+      [
+       "melodic",
+       0.086
+      ],
+      [
+       "happy",
+       0.083
+      ],
+      [
+       "relaxing",
+       0.075
+      ]
+     ]
+    },
+    {
+     "start": 30.0,
+     "end": 40.0,
+     "top": [
+      [
+       "melodic",
+       0.117
+      ],
+      [
+       "happy",
+       0.106
+      ],
+      [
+       "deep",
+       0.095
+      ],
+      [
+       "relaxing",
+       0.087
+      ],
+      [
+       "summer",
+       0.08
+      ]
+     ]
+    },
+    {
+     "start": 40.0,
+     "end": 50.0,
+     "top": [
+      [
+       "melodic",
+       0.105
+      ],
+      [
+       "happy",
+       0.101
+      ],
+      [
+       "deep",
+       0.08
+      ],
+      [
+       "relaxing",
+       0.072
+      ],
+      [
+       "summer",
+       0.061
+      ]
+     ]
+    },
+    {
+     "start": 48.41,
+     "end": 58.41,
+     "top": [
+      [
+       "melodic",
+       0.133
+      ],
+      [
+       "happy",
+       0.12
+      ],
+      [
+       "relaxing",
+       0.086
+      ],
+      [
+       "space",
+       0.075
+      ],
+      [
+       "dream",
+       0.075
+      ]
+     ]
+    }
+   ],
+   "tag": "[uncertain]",
+   "validated": false
+  }
+ }
+}

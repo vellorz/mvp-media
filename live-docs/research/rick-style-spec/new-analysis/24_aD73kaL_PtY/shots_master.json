@@ -1,0 +1,1707 @@
+{
+ "video": "24_aD73kaL_PtY",
+ "fps": 30,
+ "frames": 1783,
+ "note": "start/end_frame = non-overlapping timeline from pacing.json (dissolve midpoints); clean_first/last_frame = frames with no blend (frame logs). changes = merged frame-log counts. head_width_pct = % of frame width at the frame named in head_note; outline_px @1080. music/gap = audio.json 3 s curve points inside the shot. Onset lists are [heuristic].",
+ "shots": [
+  {
+   "shot": 1,
+   "start_frame": 1,
+   "end_frame": 284,
+   "clean_first_frame": 1,
+   "clean_last_frame": 283,
+   "start_s": 0.0,
+   "end_s": 9.483,
+   "dur_f": 284,
+   "dur_s": 9.483,
+   "join_in": {
+    "type": "video start",
+    "first_blend_frame": 1,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 9,
+   "changes": {
+    "camera": 9,
+    "character": 8,
+    "face": 18,
+    "prop_fx": 11
+   },
+   "longest_static_run_f": 47,
+   "vo": "If you plant a tree beside an empty road, cars will steer right into it. You see, the road runs dead straight for miles, and the only thing [music] beside it is this one tree. But",
+   "head_width_pct": 19.4,
+   "outline_px": 8,
+   "head_note": "planter MS f5 (log f0001); 5-11 % W in wides",
+   "music_LUFS_3s_mean": -29.8,
+   "music_to_vo_gap_dB_mean": 15.3,
+   "strong_onsets_s": [
+    3.228,
+    4.18,
+    5.039,
+    8.057,
+    9.195
+   ],
+   "sfx_candidates_s": [
+    5.04
+   ],
+   "risers_end_s": [
+    0.7
+   ],
+   "whoosh_s": []
+  },
+  {
+   "shot": 2,
+   "start_frame": 285,
+   "end_frame": 365,
+   "clean_first_frame": 287,
+   "clean_last_frame": 361,
+   "start_s": 9.483,
+   "end_s": 12.167,
+   "dur_f": 81,
+   "dur_s": 2.684,
+   "join_in": {
+    "type": "dissolve",
+    "first_blend_frame": 284,
+    "len_f": 3,
+    "bridge": "same tree"
+   },
+   "camera_takes": 4,
+   "changes": {
+    "camera": 5,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 8
+   },
+   "longest_static_run_f": 8,
+   "vo": "somehow somebody hits it every week. So the",
+   "head_width_pct": null,
+   "outline_px": null,
+   "head_note": "no character",
+   "music_LUFS_3s_mean": -26.7,
+   "music_to_vo_gap_dB_mean": 11.4,
+   "strong_onsets_s": [
+    10.542,
+    11.424,
+    11.773
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [
+    10.61
+   ],
+   "whoosh_s": []
+  },
+  {
+   "shot": 3,
+   "start_frame": 366,
+   "end_frame": 519,
+   "clean_first_frame": 370,
+   "clean_last_frame": 516,
+   "start_s": 12.167,
+   "end_s": 17.3,
+   "dur_f": 154,
+   "dur_s": 5.133,
+   "join_in": {
+    "type": "dissolve",
+    "first_blend_frame": 362,
+    "len_f": 8,
+    "bridge": "round 0 digit"
+   },
+   "camera_takes": 6,
+   "changes": {
+    "camera": 5,
+    "character": 6,
+    "face": 9,
+    "prop_fx": 14
+   },
+   "longest_static_run_f": 5,
+   "vo": "town nails a giant flashing arrow to it so nobody can miss it. Yet the crashes double. The tow",
+   "head_width_pct": 12,
+   "outline_px": null,
+   "head_note": "worker ~12 % W, hi-vis ~10-11 % W (f420 sheet est.)",
+   "music_LUFS_3s_mean": -25.0,
+   "music_to_vo_gap_dB_mean": 10.9,
+   "strong_onsets_s": [
+    12.562,
+    13.142,
+    13.491,
+    15.325,
+    16.695
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 4,
+   "start_frame": 520,
+   "end_frame": 660,
+   "clean_first_frame": 523,
+   "clean_last_frame": 657,
+   "start_s": 17.3,
+   "end_s": 22.0,
+   "dur_f": 141,
+   "dur_s": 4.7,
+   "join_in": {
+    "type": "dissolve",
+    "first_blend_frame": 517,
+    "len_f": 6,
+    "bridge": "signboard>signboard"
+   },
+   "camera_takes": 5,
+   "changes": {
+    "camera": 5,
+    "character": 8,
+    "face": 12,
+    "prop_fx": 8
+   },
+   "longest_static_run_f": 3,
+   "vo": "truck guy starts parking out there with a lawn chair, and he's never made more money in his life. Eventually",
+   "head_width_pct": 23,
+   "outline_px": 8.5,
+   "head_note": "tow driver 21-25 % W f585; outline 8-9 px",
+   "music_LUFS_3s_mean": -26.2,
+   "music_to_vo_gap_dB_mean": 12.1,
+   "strong_onsets_s": [
+    18.228,
+    19.435,
+    19.737,
+    20.201,
+    20.457,
+    20.805
+   ],
+   "sfx_candidates_s": [
+    19.44
+   ],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 5,
+   "start_frame": 661,
+   "end_frame": 687,
+   "clean_first_frame": 664,
+   "clean_last_frame": 687,
+   "start_s": 22.0,
+   "end_s": 22.9,
+   "dur_f": 27,
+   "dur_s": 0.9,
+   "join_in": {
+    "type": "dissolve",
+    "first_blend_frame": 658,
+    "len_f": 6,
+    "bridge": "head>head"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 1,
+    "character": 1,
+    "face": 3,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 1,
+   "vo": "the sheriff",
+   "head_width_pct": 30,
+   "outline_px": null,
+   "head_note": "sheriff ~30 % W f670 [uncertain, crop estimate]",
+   "music_LUFS_3s_mean": -30.1,
+   "music_to_vo_gap_dB_mean": 15.9,
+   "strong_onsets_s": [
+    22.245
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 6,
+   "start_frame": 688,
+   "end_frame": 732,
+   "clean_first_frame": 688,
+   "clean_last_frame": 732,
+   "start_s": 22.9,
+   "end_s": 24.4,
+   "dur_f": 45,
+   "dur_s": 1.5,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 688,
+    "len_f": 0,
+    "bridge": "same car"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 1,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 9,
+   "vo": "drives out to see what's going on.",
+   "head_width_pct": null,
+   "outline_px": null,
+   "head_note": "no character visible",
+   "music_LUFS_3s_mean": -32.4,
+   "music_to_vo_gap_dB_mean": 18.1,
+   "strong_onsets_s": [
+    22.965
+   ],
+   "sfx_candidates_s": [
+    22.96
+   ],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 7,
+   "start_frame": 733,
+   "end_frame": 815,
+   "clean_first_frame": 733,
+   "clean_last_frame": 815,
+   "start_s": 24.4,
+   "end_s": 27.167,
+   "dur_f": 83,
+   "dur_s": 2.767,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 733,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 3,
+   "changes": {
+    "camera": 3,
+    "character": 1,
+    "face": 3,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 0,
+   "vo": "He goes 15 miles an hour with both hands on the wheel",
+   "head_width_pct": 53,
+   "outline_px": 22,
+   "head_note": "sheriff 15 % W in wide f760 -> >=53 % W CU f790 (cropped); outline 20-24 px in CU; walker 18.5 % W",
+   "music_LUFS_3s_mean": -32.1,
+   "music_to_vo_gap_dB_mean": 18.0,
+   "strong_onsets_s": [
+    24.776
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 8,
+   "start_frame": 816,
+   "end_frame": 860,
+   "clean_first_frame": 816,
+   "clean_last_frame": 860,
+   "start_s": 27.167,
+   "end_s": 28.667,
+   "dur_f": 45,
+   "dur_s": 1.5,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 816,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 3,
+   "changes": {
+    "camera": 2,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 5
+   },
+   "longest_static_run_f": 0,
+   "vo": "and slams right into it.",
+   "head_width_pct": 4,
+   "outline_px": null,
+   "head_note": "sheriff ~4 % W inside car",
+   "music_LUFS_3s_mean": -28.3,
+   "music_to_vo_gap_dB_mean": 15.5,
+   "strong_onsets_s": [
+    28.63
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 9,
+   "start_frame": 861,
+   "end_frame": 938,
+   "clean_first_frame": 861,
+   "clean_last_frame": 938,
+   "start_s": 28.667,
+   "end_s": 31.267,
+   "dur_f": 78,
+   "dur_s": 2.6,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 861,
+    "len_f": 0,
+    "bridge": "neon sign loose"
+   },
+   "camera_takes": 4,
+   "changes": {
+    "camera": 4,
+    "character": 6,
+    "face": 3,
+    "prop_fx": 8
+   },
+   "longest_static_run_f": 0,
+   "vo": "He climbs out furious, grabs an axe off the tow truck",
+   "head_width_pct": 35,
+   "outline_px": 6.5,
+   "head_note": "sheriff full body f882, outline 6-7 px",
+   "music_LUFS_3s_mean": -24.4,
+   "music_to_vo_gap_dB_mean": 11.1,
+   "strong_onsets_s": [
+    28.886,
+    29.304,
+    29.536,
+    30.743,
+    30.975
+   ],
+   "sfx_candidates_s": [
+    30.98
+   ],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 10,
+   "start_frame": 939,
+   "end_frame": 1069,
+   "clean_first_frame": 939,
+   "clean_last_frame": 1069,
+   "start_s": 31.267,
+   "end_s": 35.633,
+   "dur_f": 131,
+   "dur_s": 4.366,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 939,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 8,
+   "changes": {
+    "camera": 6,
+    "character": 6,
+    "face": 3,
+    "prop_fx": 11
+   },
+   "longest_static_run_f": 5,
+   "vo": "and chops the thing down while the tow truck guy watches his whole business fall over. The",
+   "head_width_pct": 24,
+   "outline_px": 6,
+   "head_note": "tow guy f1040; outline ~6 px [estimate]",
+   "music_LUFS_3s_mean": -26.1,
+   "music_to_vo_gap_dB_mean": 11.8,
+   "strong_onsets_s": [
+    31.695,
+    31.835,
+    32.253,
+    32.392,
+    32.554,
+    34.319,
+    34.412
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 11,
+   "start_frame": 1070,
+   "end_frame": 1122,
+   "clean_first_frame": 1070,
+   "clean_last_frame": 1122,
+   "start_s": 35.633,
+   "end_s": 37.4,
+   "dur_f": 53,
+   "dur_s": 1.767,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 1070,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 3,
+   "changes": {
+    "camera": 2,
+    "character": 3,
+    "face": 10,
+    "prop_fx": 6
+   },
+   "longest_static_run_f": 10,
+   "vo": "second his cruiser's fixed, the sheriff",
+   "head_width_pct": 15.7,
+   "outline_px": 11.5,
+   "head_note": "mechanic f1095, outline 11-12 px",
+   "music_LUFS_3s_mean": -27.1,
+   "music_to_vo_gap_dB_mean": 13.1,
+   "strong_onsets_s": [
+    36.966
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 12,
+   "start_frame": 1123,
+   "end_frame": 1206,
+   "clean_first_frame": 1123,
+   "clean_last_frame": 1206,
+   "start_s": 37.4,
+   "end_s": 40.2,
+   "dur_f": 84,
+   "dur_s": 2.8,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 1123,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 3,
+   "changes": {
+    "camera": 3,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 20,
+   "vo": "drives back out to enjoy his nice empty road",
+   "head_width_pct": 24,
+   "outline_px": 9,
+   "head_note": "sheriff MCU through window T2a; outline 8-10 px [uncertain]",
+   "music_LUFS_3s_mean": -29.8,
+   "music_to_vo_gap_dB_mean": 16.1,
+   "strong_onsets_s": [],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 13,
+   "start_frame": 1207,
+   "end_frame": 1304,
+   "clean_first_frame": 1207,
+   "clean_last_frame": 1300,
+   "start_s": 40.2,
+   "end_s": 43.45,
+   "dur_f": 98,
+   "dur_s": 3.25,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 1207,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 4,
+   "changes": {
+    "camera": 4,
+    "character": 5,
+    "face": 1,
+    "prop_fx": 4
+   },
+   "longest_static_run_f": 12,
+   "vo": "and plow straight into the stump. So how does this keep happening?",
+   "head_width_pct": 67,
+   "outline_px": 17.5,
+   "head_note": "small in T3a; 67 % W at f1293, >100 % W f1296; outline 17-18 px f1296",
+   "music_LUFS_3s_mean": -27.2,
+   "music_to_vo_gap_dB_mean": 12.5,
+   "strong_onsets_s": [
+    41.819,
+    42.701
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 14,
+   "start_frame": 1305,
+   "end_frame": 1369,
+   "clean_first_frame": 1308,
+   "clean_last_frame": 1369,
+   "start_s": 43.45,
+   "end_s": 45.633,
+   "dur_f": 65,
+   "dur_s": 2.183,
+   "join_in": {
+    "type": "push-through pupil",
+    "first_blend_frame": 1301,
+    "len_f": 7,
+    "bridge": "pupil"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 1,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 6
+   },
+   "longest_static_run_f": 18,
+   "vo": "Well, it's called target fixation. After",
+   "head_width_pct": null,
+   "outline_px": null,
+   "head_note": "POV, arms only",
+   "music_LUFS_3s_mean": -32.2,
+   "music_to_vo_gap_dB_mean": 16.6,
+   "strong_onsets_s": [],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 15,
+   "start_frame": 1370,
+   "end_frame": 1473,
+   "clean_first_frame": 1370,
+   "clean_last_frame": 1473,
+   "start_s": 45.633,
+   "end_s": 49.1,
+   "dur_f": 104,
+   "dur_s": 3.467,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 1370,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 2,
+   "changes": {
+    "camera": 2,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 5
+   },
+   "longest_static_run_f": 35,
+   "vo": "miles of nothing, that tree sticks out like a lighthouse,",
+   "head_width_pct": null,
+   "outline_px": null,
+   "head_note": "no character (car only)",
+   "music_LUFS_3s_mean": -32.2,
+   "music_to_vo_gap_dB_mean": 18.0,
+   "strong_onsets_s": [],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 16,
+   "start_frame": 1474,
+   "end_frame": 1552,
+   "clean_first_frame": 1474,
+   "clean_last_frame": 1552,
+   "start_s": 49.1,
+   "end_s": 51.733,
+   "dur_f": 79,
+   "dur_s": 2.633,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 1474,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 1,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 5
+   },
+   "longest_static_run_f": 37,
+   "vo": "especially with a giant flashing arrow pointing at it, so",
+   "head_width_pct": null,
+   "outline_px": null,
+   "head_note": "POV, no character",
+   "music_LUFS_3s_mean": -31.1,
+   "music_to_vo_gap_dB_mean": 16.1,
+   "strong_onsets_s": [
+    49.9,
+    50.132,
+    50.573,
+    50.736,
+    50.875,
+    50.945,
+    51.363
+   ],
+   "sfx_candidates_s": [
+    49.9,
+    50.13,
+    50.87
+   ],
+   "risers_end_s": [],
+   "whoosh_s": [
+    51.08
+   ]
+  },
+  {
+   "shot": 17,
+   "start_frame": 1553,
+   "end_frame": 1638,
+   "clean_first_frame": 1553,
+   "clean_last_frame": 1638,
+   "start_s": 51.733,
+   "end_s": 54.6,
+   "dur_f": 86,
+   "dur_s": 2.867,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 1553,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 3,
+   "changes": {
+    "camera": 3,
+    "character": 0,
+    "face": 8,
+    "prop_fx": 3
+   },
+   "longest_static_run_f": 22,
+   "vo": "every driver's eyes lock onto it and won't let go.",
+   "head_width_pct": 28.2,
+   "outline_px": null,
+   "head_note": "sheriff 28.2 % W f1560 (own row scan x388-693) -> ~55 % W after crash push [sheet est.]; outline not separable from dark background",
+   "music_LUFS_3s_mean": -32.0,
+   "music_to_vo_gap_dB_mean": 17.3,
+   "strong_onsets_s": [
+    52.524,
+    52.965
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 18,
+   "start_frame": 1639,
+   "end_frame": 1742,
+   "clean_first_frame": 1639,
+   "clean_last_frame": 1741,
+   "start_s": 54.6,
+   "end_s": 58.083,
+   "dur_f": 104,
+   "dur_s": 3.483,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 1639,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 3,
+   "changes": {
+    "camera": 3,
+    "character": 2,
+    "face": 0,
+    "prop_fx": 3
+   },
+   "longest_static_run_f": 24,
+   "vo": "And while they stare, their hands slowly turn the wheel toward it, [music] even",
+   "head_width_pct": null,
+   "outline_px": null,
+   "head_note": "POV, mitten hands only",
+   "music_LUFS_3s_mean": -31.6,
+   "music_to_vo_gap_dB_mean": 16.1,
+   "strong_onsets_s": [
+    58.003
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [
+    55.8
+   ],
+   "whoosh_s": []
+  },
+  {
+   "shot": 19,
+   "start_frame": 1743,
+   "end_frame": 1754,
+   "clean_first_frame": 1745,
+   "clean_last_frame": 1754,
+   "start_s": 58.083,
+   "end_s": 58.467,
+   "dur_f": 12,
+   "dur_s": 0.384,
+   "join_in": {
+    "type": "wiper wipe",
+    "first_blend_frame": 1742,
+    "len_f": 3,
+    "bridge": "wiper blade"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 1,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 2
+   },
+   "longest_static_run_f": 0,
+   "vo": "when it's just",
+   "head_width_pct": null,
+   "outline_px": null,
+   "head_note": "POV, hands only",
+   "music_LUFS_3s_mean": -28.6,
+   "music_to_vo_gap_dB_mean": 13.2,
+   "strong_onsets_s": [
+    58.143
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  },
+  {
+   "shot": 20,
+   "start_frame": 1755,
+   "end_frame": 1783,
+   "clean_first_frame": 1755,
+   "clean_last_frame": 1783,
+   "start_s": 58.467,
+   "end_s": 59.433,
+   "dur_f": 29,
+   "dur_s": 0.966,
+   "join_in": {
+    "type": "hard",
+    "first_blend_frame": 1755,
+    "len_f": 0,
+    "bridge": "none"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 0,
+    "character": 4,
+    "face": 0,
+    "prop_fx": 5
+   },
+   "longest_static_run_f": 8,
+   "vo": "a stump.",
+   "head_width_pct": null,
+   "outline_px": null,
+   "head_note": "sheriff not readable in side window",
+   "music_LUFS_3s_mean": -28.6,
+   "music_to_vo_gap_dB_mean": 13.2,
+   "strong_onsets_s": [
+    58.63
+   ],
+   "sfx_candidates_s": [],
+   "risers_end_s": [],
+   "whoosh_s": []
+  }
+ ],
+ "captions": [
+  {
+   "on": 1,
+   "off": 9,
+   "text": "If you"
+  },
+  {
+   "on": 10,
+   "off": 18,
+   "text": "plant"
+  },
+  {
+   "on": 19,
+   "off": 34,
+   "text": "a tree"
+  },
+  {
+   "on": 35,
+   "off": 45,
+   "text": "beside"
+  },
+  {
+   "on": 46,
+   "off": 48,
+   "text": "an"
+  },
+  {
+   "on": 49,
+   "off": 56,
+   "text": "empty"
+  },
+  {
+   "on": 57,
+   "off": 70,
+   "text": "road,"
+  },
+  {
+   "on": 71,
+   "off": 81,
+   "text": "cars"
+  },
+  {
+   "on": 82,
+   "off": 85,
+   "text": "will"
+  },
+  {
+   "on": 86,
+   "off": 96,
+   "text": "steer"
+  },
+  {
+   "on": 97,
+   "off": 107,
+   "text": "right"
+  },
+  {
+   "on": 108,
+   "off": 116,
+   "text": "into"
+  },
+  {
+   "on": 117,
+   "off": 123,
+   "text": "it."
+  },
+  {
+   "on": 124,
+   "off": 126,
+   "text": "You"
+  },
+  {
+   "on": 127,
+   "off": 135,
+   "text": "see,"
+  },
+  {
+   "on": 136,
+   "off": 148,
+   "text": "the road"
+  },
+  {
+   "on": 149,
+   "off": 157,
+   "text": "runs"
+  },
+  {
+   "on": 158,
+   "off": 168,
+   "text": "dead"
+  },
+  {
+   "on": 169,
+   "off": 179,
+   "text": "straight"
+  },
+  {
+   "on": 180,
+   "off": 184,
+   "text": "for"
+  },
+  {
+   "on": 185,
+   "off": 202,
+   "text": "miles,"
+  },
+  {
+   "on": 203,
+   "off": 207,
+   "text": "and"
+  },
+  {
+   "on": 208,
+   "off": 221,
+   "text": "the only thing"
+  },
+  {
+   "on": 222,
+   "off": 234,
+   "text": "beside"
+  },
+  {
+   "on": 235,
+   "off": 239,
+   "text": "it"
+  },
+  {
+   "on": 240,
+   "off": 250,
+   "text": "is this"
+  },
+  {
+   "on": 251,
+   "off": 260,
+   "text": "one"
+  },
+  {
+   "on": 261,
+   "off": 274,
+   "text": "tree."
+  },
+  {
+   "on": 275,
+   "off": 282,
+   "text": "But"
+  },
+  {
+   "on": 283,
+   "off": 300,
+   "text": "somehow"
+  },
+  {
+   "on": 301,
+   "off": 315,
+   "text": "somebody"
+  },
+  {
+   "on": 316,
+   "off": 328,
+   "text": "hits it"
+  },
+  {
+   "on": 329,
+   "off": 352,
+   "text": "every week."
+  },
+  {
+   "on": 353,
+   "off": 363,
+   "text": "So"
+  },
+  {
+   "on": 364,
+   "off": 375,
+   "text": "the town"
+  },
+  {
+   "on": 376,
+   "off": 387,
+   "text": "nails a"
+  },
+  {
+   "on": 388,
+   "off": 402,
+   "text": "giant"
+  },
+  {
+   "on": 403,
+   "off": 414,
+   "text": "flashing"
+  },
+  {
+   "on": 415,
+   "off": 423,
+   "text": "arrow"
+  },
+  {
+   "on": 424,
+   "off": 432,
+   "text": "to it"
+  },
+  {
+   "on": 433,
+   "off": 439,
+   "text": "so"
+  },
+  {
+   "on": 440,
+   "off": 453,
+   "text": "nobody"
+  },
+  {
+   "on": 454,
+   "off": 458,
+   "text": "can"
+  },
+  {
+   "on": 459,
+   "off": 465,
+   "text": "miss"
+  },
+  {
+   "on": 466,
+   "off": 470,
+   "text": "it."
+  },
+  {
+   "on": 471,
+   "off": 477,
+   "text": "Yet"
+  },
+  {
+   "on": 478,
+   "off": 496,
+   "text": "the crashes"
+  },
+  {
+   "on": 497,
+   "off": 511,
+   "text": "double."
+  },
+  {
+   "on": 512,
+   "off": 521,
+   "text": "The tow"
+  },
+  {
+   "on": 522,
+   "off": 528,
+   "text": "truck"
+  },
+  {
+   "on": 529,
+   "off": 534,
+   "text": "guy"
+  },
+  {
+   "on": 535,
+   "off": 543,
+   "text": "starts"
+  },
+  {
+   "on": 544,
+   "off": 555,
+   "text": "parking"
+  },
+  {
+   "on": 556,
+   "off": 559,
+   "text": "out"
+  },
+  {
+   "on": 560,
+   "off": 564,
+   "text": "there"
+  },
+  {
+   "on": 565,
+   "off": 569,
+   "text": "with a"
+  },
+  {
+   "on": 570,
+   "off": 578,
+   "text": "lawn"
+  },
+  {
+   "on": 579,
+   "off": 589,
+   "text": "chair"
+  },
+  {
+   "on": 590,
+   "off": 594,
+   "text": "and"
+  },
+  {
+   "on": 595,
+   "off": 598,
+   "text": "he's"
+  },
+  {
+   "on": 599,
+   "off": 611,
+   "text": "never"
+  },
+  {
+   "on": 612,
+   "off": 617,
+   "text": "made"
+  },
+  {
+   "on": 618,
+   "off": 621,
+   "text": "more"
+  },
+  {
+   "on": 622,
+   "off": 630,
+   "text": "money"
+  },
+  {
+   "on": 631,
+   "off": 637,
+   "text": "in his"
+  },
+  {
+   "on": 638,
+   "off": 652,
+   "text": "life."
+  },
+  {
+   "on": 653,
+   "off": 672,
+   "text": "Eventually,"
+  },
+  {
+   "on": 673,
+   "off": 675,
+   "text": "the"
+  },
+  {
+   "on": 676,
+   "off": 685,
+   "text": "sheriff"
+  },
+  {
+   "on": 686,
+   "off": 695,
+   "text": "drives"
+  },
+  {
+   "on": 696,
+   "off": 699,
+   "text": "out"
+  },
+  {
+   "on": 700,
+   "off": 707,
+   "text": "to see"
+  },
+  {
+   "on": 708,
+   "off": 711,
+   "text": "what's"
+  },
+  {
+   "on": 712,
+   "off": 720,
+   "text": "going"
+  },
+  {
+   "on": 721,
+   "off": 729,
+   "text": "on."
+  },
+  {
+   "on": 730,
+   "off": 739,
+   "text": "He goes"
+  },
+  {
+   "on": 740,
+   "off": 754,
+   "text": "15"
+  },
+  {
+   "on": 755,
+   "off": 763,
+   "text": "miles"
+  },
+  {
+   "on": 764,
+   "off": 774,
+   "text": "an hour"
+  },
+  {
+   "on": 775,
+   "off": 779,
+   "text": "with"
+  },
+  {
+   "on": 780,
+   "off": 788,
+   "text": "both"
+  },
+  {
+   "on": 789,
+   "off": 796,
+   "text": "hands"
+  },
+  {
+   "on": 797,
+   "off": 801,
+   "text": "on the"
+  },
+  {
+   "on": 802,
+   "off": 813,
+   "text": "wheel"
+  },
+  {
+   "on": 814,
+   "off": 818,
+   "text": "and"
+  },
+  {
+   "on": 819,
+   "off": 832,
+   "text": "slams"
+  },
+  {
+   "on": 833,
+   "off": 842,
+   "text": "right"
+  },
+  {
+   "on": 843,
+   "off": 851,
+   "text": "into"
+  },
+  {
+   "on": 852,
+   "off": 856,
+   "text": "it."
+  },
+  {
+   "on": 857,
+   "off": 861,
+   "text": "He"
+  },
+  {
+   "on": 862,
+   "off": 873,
+   "text": "climbs"
+  },
+  {
+   "on": 874,
+   "off": 879,
+   "text": "out"
+  },
+  {
+   "on": 880,
+   "off": 900,
+   "text": "furious,"
+  },
+  {
+   "on": 901,
+   "off": 912,
+   "text": "grabs"
+  },
+  {
+   "on": 913,
+   "off": 922,
+   "text": "an axe"
+  },
+  {
+   "on": 923,
+   "off": 927,
+   "text": "off"
+  },
+  {
+   "on": 928,
+   "off": 936,
+   "text": "the tow"
+  },
+  {
+   "on": 937,
+   "off": 945,
+   "text": "truck"
+  },
+  {
+   "on": 946,
+   "off": 949,
+   "text": "and"
+  },
+  {
+   "on": 950,
+   "off": 961,
+   "text": "chops"
+  },
+  {
+   "on": 962,
+   "off": 971,
+   "text": "the thing"
+  },
+  {
+   "on": 972,
+   "off": 981,
+   "text": "down."
+  },
+  {
+   "on": 982,
+   "off": 987,
+   "text": "While"
+  },
+  {
+   "on": 988,
+   "off": 996,
+   "text": "the tow"
+  },
+  {
+   "on": 997,
+   "off": 1003,
+   "text": "truck"
+  },
+  {
+   "on": 1004,
+   "off": 1009,
+   "text": "guy"
+  },
+  {
+   "on": 1010,
+   "off": 1020,
+   "text": "watches"
+  },
+  {
+   "on": 1021,
+   "off": 1024,
+   "text": "his"
+  },
+  {
+   "on": 1025,
+   "off": 1033,
+   "text": "whole"
+  },
+  {
+   "on": 1034,
+   "off": 1047,
+   "text": "business"
+  },
+  {
+   "on": 1048,
+   "off": 1055,
+   "text": "fall"
+  },
+  {
+   "on": 1056,
+   "off": 1067,
+   "text": "over."
+  },
+  {
+   "on": 1068,
+   "off": 1071,
+   "text": "The"
+  },
+  {
+   "on": 1072,
+   "off": 1083,
+   "text": "second"
+  },
+  {
+   "on": 1084,
+   "off": 1087,
+   "text": "his"
+  },
+  {
+   "on": 1088,
+   "off": 1099,
+   "text": "cruiser's"
+  },
+  {
+   "on": 1100,
+   "off": 1112,
+   "text": "fixed,"
+  },
+  {
+   "on": 1113,
+   "off": 1116,
+   "text": "the"
+  },
+  {
+   "on": 1117,
+   "off": 1125,
+   "text": "sheriff"
+  },
+  {
+   "on": 1126,
+   "off": 1135,
+   "text": "drives"
+  },
+  {
+   "on": 1136,
+   "off": 1143,
+   "text": "back"
+  },
+  {
+   "on": 1144,
+   "off": 1152,
+   "text": "out to"
+  },
+  {
+   "on": 1153,
+   "off": 1162,
+   "text": "enjoy"
+  },
+  {
+   "on": 1163,
+   "off": 1168,
+   "text": "his"
+  },
+  {
+   "on": 1169,
+   "off": 1180,
+   "text": "nice"
+  },
+  {
+   "on": 1181,
+   "off": 1189,
+   "text": "empty"
+  },
+  {
+   "on": 1190,
+   "off": 1201,
+   "text": "road"
+  },
+  {
+   "on": 1202,
+   "off": 1207,
+   "text": "and"
+  },
+  {
+   "on": 1208,
+   "off": 1218,
+   "text": "plows"
+  },
+  {
+   "on": 1219,
+   "off": 1234,
+   "text": "straight"
+  },
+  {
+   "on": 1235,
+   "off": 1256,
+   "text": "into the stump."
+  },
+  {
+   "on": 1257,
+   "off": 1268,
+   "text": "So"
+  },
+  {
+   "on": 1269,
+   "off": 1284,
+   "text": "how does this"
+  },
+  {
+   "on": 1285,
+   "off": 1290,
+   "text": "keep"
+  },
+  {
+   "on": 1291,
+   "off": 1306,
+   "text": "happening?"
+  },
+  {
+   "on": 1307,
+   "off": 1315,
+   "text": "Well,"
+  },
+  {
+   "on": 1316,
+   "off": 1323,
+   "text": "it's"
+  },
+  {
+   "on": 1324,
+   "off": 1331,
+   "text": "called"
+  },
+  {
+   "on": 1332,
+   "off": 1345,
+   "text": "target"
+  },
+  {
+   "on": 1346,
+   "off": 1364,
+   "text": "fixation"
+  },
+  {
+   "on": 1365,
+   "off": 1373,
+   "text": "after"
+  },
+  {
+   "on": 1374,
+   "off": 1389,
+   "text": "miles"
+  },
+  {
+   "on": 1390,
+   "off": 1393,
+   "text": "of"
+  },
+  {
+   "on": 1394,
+   "off": 1409,
+   "text": "nothing,"
+  },
+  {
+   "on": 1410,
+   "off": 1416,
+   "text": "that"
+  },
+  {
+   "on": 1417,
+   "off": 1426,
+   "text": "tree"
+  },
+  {
+   "on": 1427,
+   "off": 1438,
+   "text": "sticks"
+  },
+  {
+   "on": 1439,
+   "off": 1442,
+   "text": "out"
+  },
+  {
+   "on": 1443,
+   "off": 1449,
+   "text": "like a"
+  },
+  {
+   "on": 1450,
+   "off": 1469,
+   "text": "lighthouse."
+  },
+  {
+   "on": 1470,
+   "off": 1488,
+   "text": "Especially"
+  },
+  {
+   "on": 1489,
+   "off": 1494,
+   "text": "with a"
+  },
+  {
+   "on": 1495,
+   "off": 1507,
+   "text": "giant"
+  },
+  {
+   "on": 1508,
+   "off": 1520,
+   "text": "flashing"
+  },
+  {
+   "on": 1521,
+   "off": 1528,
+   "text": "arrow"
+  },
+  {
+   "on": 1529,
+   "off": 1539,
+   "text": "pointing"
+  },
+  {
+   "on": 1540,
+   "off": 1548,
+   "text": "at it."
+  },
+  {
+   "on": 1549,
+   "off": 1554,
+   "text": "So"
+  },
+  {
+   "on": 1555,
+   "off": 1566,
+   "text": "every"
+  },
+  {
+   "on": 1567,
+   "off": 1577,
+   "text": "driver's"
+  },
+  {
+   "on": 1578,
+   "off": 1584,
+   "text": "eyes"
+  },
+  {
+   "on": 1585,
+   "off": 1595,
+   "text": "lock"
+  },
+  {
+   "on": 1596,
+   "off": 1608,
+   "text": "onto it"
+  },
+  {
+   "on": 1609,
+   "off": 1612,
+   "text": "and"
+  },
+  {
+   "on": 1613,
+   "off": 1621,
+   "text": "won't"
+  },
+  {
+   "on": 1622,
+   "off": 1637,
+   "text": "let go."
+  },
+  {
+   "on": 1638,
+   "off": 1640,
+   "text": "And"
+  },
+  {
+   "on": 1641,
+   "off": 1647,
+   "text": "while"
+  },
+  {
+   "on": 1648,
+   "off": 1651,
+   "text": "they"
+  },
+  {
+   "on": 1652,
+   "off": 1665,
+   "text": "stare"
+  },
+  {
+   "on": 1666,
+   "off": 1670,
+   "text": "their"
+  },
+  {
+   "on": 1671,
+   "off": 1679,
+   "text": "hands"
+  },
+  {
+   "on": 1680,
+   "off": 1698,
+   "text": "slowly"
+  },
+  {
+   "on": 1699,
+   "off": 1706,
+   "text": "turn"
+  },
+  {
+   "on": 1707,
+   "off": 1716,
+   "text": "the wheel"
+  },
+  {
+   "on": 1717,
+   "off": 1727,
+   "text": "toward"
+  },
+  {
+   "on": 1728,
+   "off": 1732,
+   "text": "it,"
+  },
+  {
+   "on": 1733,
+   "off": 1741,
+   "text": "even"
+  },
+  {
+   "on": 1742,
+   "off": 1746,
+   "text": "when"
+  },
+  {
+   "on": 1747,
+   "off": 1750,
+   "text": "it's"
+  },
+  {
+   "on": 1751,
+   "off": 1760,
+   "text": "just a"
+  },
+  {
+   "on": 1761,
+   "off": 1783,
+   "text": "stump."
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+start_frame,len_f,type,bridge,source
+93,0,hard cut (bookend return to the opening framing),same set-up as frame 1; caption holds across it,frame-log + scene-detect (auto had 92/2: 1 frame early)
+161,0,hard cut hidden inside a whip/swish (scholar close-up to blurred throne hall; whip blur spans 158-165),jar edge on the right bridges the whip,frame-log + frames viewed (auto missed)
+223,6,dissolve (jar-hall to wide of bronze jar),centred throne/emperor block to centred jar,frame-log (auto 217/10 too early and long)
+404,8,dissolve (jar close-up to emperor on balcony),none (S-curve cross-dissolve),frame-log
+534,7,dissolve (balcony to throne hall interior),none,frame-log
+611,5,dissolve (frog mouth with gold ball to round wine bowl),round frog mouth to round wine bowl; push-in carries through,frame-log moved to frame view (log 609/9; auto missed)
+675,6,dissolve (wine bowl macro to banquet table),none,frame-log
+721,6,dissolve (banquet to wide emperor on throne),none,frame-log
+806,4,dissolve (emperor at throne to city gate),emperor's round head over the round gate arch,frame-log (auto 799/10 false long blend)
+890,7,dissolve (gate to hill climb silhouette),jar-on-cart to jar-on-cart at left-centre,frame-log
+952,7,dissolve (hill climb to hilltop camp),warm to warm; head lands where the sun disc was,frame-log
+992,6,dissolve (day camp to night camp),jar stays at right of frame in both,frame-log
+1116,5,dissolve (night camp to city gate through portcullis),jar dome to arched portcullis,frame-log (auto 1111/10 early)
+1213,6,dissolve (gate to wall walk with guards),none,frame-log
+1308,6,dissolve (wall walk to road),none,frame-log
+1380,7,dissolve (night road to day panorama),luma ramp starts 1380,frame-log
+1454,10,dissolve (orange dust cloud to orange-lit jar interior),dust cloud to interior glow with pendulum at frame centre,frame-log (auto 1460/4 late and short)
+1666,6,dissolve (white wall-lamp oval to dragon snout; 7-frame glow lift 1659-1665 before it),lamp oval maps onto the dragon's snout,frame-log (auto 1663/2 plus 1668/8 were fragments)
+1750,6,dissolve (jar-wall dragon close-up to mountain in peach haze),loose: mountain peak lands near the dragon head,frame-log (auto 1746/16 too early and long)
+1849,9,dissolve (jar in garden to cobblestone street with glowing crack),garden cracks map onto the street crack,frame-log (auto missed)

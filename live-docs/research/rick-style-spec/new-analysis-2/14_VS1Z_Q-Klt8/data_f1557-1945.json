@@ -1,0 +1,769 @@
+{
+ "video": "14_VS1Z_Q-Klt8",
+ "range": [
+  1557,
+  1945
+ ],
+ "frames_viewed": 389,
+ "sheets_opened": [
+  "sheet_f1513-1536.jpg (context)",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg",
+  "sheet_f1585-1608.jpg",
+  "sheet_f1609-1632.jpg",
+  "sheet_f1633-1656.jpg",
+  "sheet_f1657-1680.jpg",
+  "sheet_f1681-1704.jpg",
+  "sheet_f1705-1728.jpg",
+  "sheet_f1729-1752.jpg",
+  "sheet_f1753-1776.jpg",
+  "sheet_f1777-1800.jpg",
+  "sheet_f1801-1824.jpg",
+  "sheet_f1825-1848.jpg",
+  "sheet_f1849-1872.jpg",
+  "sheet_f1873-1896.jpg",
+  "sheet_f1897-1920.jpg",
+  "sheet_f1921-1944.jpg",
+  "sheet_f1945-1945.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 1667,
+   "len_f": 6,
+   "type": "match dissolve",
+   "bridge": "round ceiling lamp (x 50% W, y 49% H at f1666) -> dragon snout tip (x 52%, y 47% at f1673)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1749,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "tall grey jar wall column, centre -> grey-violet mountain peak, centre (weak shape match) [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1848,
+   "len_f": 10,
+   "type": "match dissolve",
+   "bridge": "ground crack line bottom-centre in grass -> glowing crack in cobbles at same screen area (x 45-60% W, y 75-100% H); length +/-1 f [uncertain]",
+   "auto_detected": false
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1466,
+   "end_frame": 1666,
+   "complete_in_range": false,
+   "hold_frames": 6,
+   "moving_frames": 104,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1673,
+   "end_frame": 1748,
+   "complete_in_range": true,
+   "hold_frames": 2,
+   "moving_frames": 74,
+   "depth_layers": 4,
+   "parallax_ratio": 2.6
+  },
+  {
+   "start_frame": 1755,
+   "end_frame": 1847,
+   "complete_in_range": true,
+   "hold_frames": 4,
+   "moving_frames": 89,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1858,
+   "end_frame": 1945,
+   "complete_in_range": true,
+   "hold_frames": 18,
+   "moving_frames": 70,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1466,
+   "start_f": 1557,
+   "end_f": 1569,
+   "type": "orbit (screen roll, top-down) + slight push",
+   "scale_ratio": 1.078,
+   "pan_pct_w": -1.3,
+   "tilt_pct_w": 1.5,
+   "easing": "ease-out",
+   "follows": "pendulum axis (locked centre)"
+  },
+  {
+   "shot_start": 1466,
+   "start_f": 1572,
+   "end_f": 1602,
+   "type": "crane down beside pendulum (tilt)",
+   "scale_ratio": 1.093,
+   "pan_pct_w": -4.2,
+   "tilt_pct_w": 21.4,
+   "easing": "ease-in-out",
+   "follows": "pendulum bob"
+  },
+  {
+   "shot_start": 1466,
+   "start_f": 1607,
+   "end_f": 1640,
+   "type": "orbit/truck around pendulum (pan)",
+   "scale_ratio": 1.033,
+   "pan_pct_w": -14.7,
+   "tilt_pct_w": 8.3,
+   "easing": "linear",
+   "follows": "pendulum bob + spider"
+  },
+  {
+   "shot_start": 1466,
+   "start_f": 1644,
+   "end_f": 1665,
+   "type": "whip tilt up along rod to ceiling lamp",
+   "scale_ratio": 1.751,
+   "pan_pct_w": -41.9,
+   "tilt_pct_w": 73.4,
+   "easing": "ease-in-out",
+   "follows": "rod (object-follow)"
+  },
+  {
+   "shot_start": 1673,
+   "start_f": 1673,
+   "end_f": 1687,
+   "type": "drift (slow pull-out)",
+   "scale_ratio": 0.978,
+   "pan_pct_w": -0.5,
+   "tilt_pct_w": 0.2,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1673,
+   "start_f": 1688,
+   "end_f": 1746,
+   "type": "tilt down + pull-out",
+   "scale_ratio": 0.601,
+   "pan_pct_w": -4.3,
+   "tilt_pct_w": -53.4,
+   "easing": "ease-in-out",
+   "follows": "falling ball (dragon mouth -> frog mouth)"
+  },
+  {
+   "shot_start": 1755,
+   "start_f": 1755,
+   "end_f": 1775,
+   "type": "drift (slow pull-out)",
+   "scale_ratio": 0.962,
+   "pan_pct_w": 0.0,
+   "tilt_pct_w": 0.0,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1755,
+   "start_f": 1776,
+   "end_f": 1811,
+   "type": "crane-down pull-out + truck (mountain -> jar wide)",
+   "scale_ratio": 0.197,
+   "pan_pct_w": -157.0,
+   "tilt_pct_w": -127.2,
+   "easing": "ease-in-out (asymmetric: 12 f up, 23 f down; template fit says ease-out, err 0.121)",
+   "follows": null
+  },
+  {
+   "shot_start": 1755,
+   "start_f": 1814,
+   "end_f": 1832,
+   "type": "push-in + tilt",
+   "scale_ratio": 1.76,
+   "pan_pct_w": -0.5,
+   "tilt_pct_w": -21.0,
+   "easing": "ease-in-out",
+   "follows": "jar"
+  },
+  {
+   "shot_start": 1755,
+   "start_f": 1833,
+   "end_f": 1847,
+   "type": "push-in + tilt (continuing into dissolve)",
+   "scale_ratio": 1.076,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": -10.3,
+   "easing": "ease-in (speed 0.37 -> 1.03)",
+   "follows": "jar base / ground crack"
+  },
+  {
+   "shot_start": 1858,
+   "start_f": 1858,
+   "end_f": 1933,
+   "type": "tilt + slow pull-out (settle)",
+   "scale_ratio": 0.8,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": -34.9,
+   "easing": "ease-out",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "spider",
+   "first_frame": 1598,
+   "measure_frame": 1606,
+   "H_px": 47,
+   "head_aspect": 0.93,
+   "outline_px": null,
+   "torso_h_H": 1.26,
+   "torso_w_H": 1.4,
+   "leg_len_H": 1.3,
+   "total_h_H": 2.2,
+   "arm_class": "n/a",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 40,
+   "eye_spacing_pct_H": 38,
+   "fingers": false,
+   "shading": "flat single dark fill, thin light separator strokes between legs, no outline, no shadow seen",
+   "palette": {
+    "head": "#4a2725",
+    "outline": "none",
+    "torso": "#4c2625",
+    "legs": "#47261d"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1466,
+   "character": "spider",
+   "class": "other (pop-in on thread)",
+   "start_f": 1598,
+   "end_f": 1598,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "absent at f1597, fully drawn and landed on pendulum with 1-2 px white thread at f1598; no descent shown"
+  },
+  {
+   "shot_start": 1466,
+   "character": "spider",
+   "class": "other (idle leg wiggle)",
+   "start_f": 1598,
+   "end_f": 1614,
+   "anticipation_f": 0,
+   "travel_f": 17,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "leg drawings differ between f1598/1600/1606/1612; cadence not resolvable [uncertain]; body/eyes rigid"
+  },
+  {
+   "shot_start": 1466,
+   "character": "spider",
+   "class": "other (yanked up on thread, exit)",
+   "start_f": 1615,
+   "end_f": 1617,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "centre y 654(f1614) 601 448 ~170(f1617), gone f1618: accelerating 53/153/~280 px per f; legs dangle/splay at f1615 (secondary, 0-1 f lag)"
+  }
+ ],
+ "holds": [],
+ "faces": [
+  {
+   "character": "spider",
+   "frame": 1598,
+   "expression": "wide round eyes, pupils centred (only expression; no swap, no blink, no mouth)"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 1466,
+   "object": "rod crank / lever at rod foot",
+   "class": "rigid rotate",
+   "start_f": 1641,
+   "end_f": 1644,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 10,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1466,
+   "object": "dust motes in lamp beams",
+   "class": "float/bob",
+   "start_f": 1557,
+   "end_f": 1666,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1673,
+   "object": "bronze ball (diam ~115 px)",
+   "class": "fall",
+   "start_f": 1717,
+   "end_f": 1734,
+   "easing": "ease-in (accelerating, g = 5.8 screen H/s^2 world-corrected, R2 0.9999)",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     1721,
+     697
+    ],
+    [
+     1722,
+     708
+    ],
+    [
+     1723,
+     737
+    ],
+    [
+     1724,
+     775
+    ],
+    [
+     1725,
+     824
+    ],
+    [
+     1726,
+     890
+    ],
+    [
+     1727,
+     962
+    ],
+    [
+     1728,
+     1049
+    ],
+    [
+     1729,
+     1159
+    ],
+    [
+     1730,
+     1275
+    ]
+   ]
+  },
+  {
+   "shot_start": 1755,
+   "object": "rockslide dust cloud on mountain peak",
+   "class": "particle burst",
+   "start_f": 1769,
+   "end_f": 1790,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1755,
+   "object": "first ball drop (centre-left dragon)",
+   "class": "fall",
+   "start_f": 1809,
+   "end_f": 1817,
+   "easing": "ease-in [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1755,
+   "object": "remaining balls dropping from several dragons, staggered",
+   "class": "fall",
+   "start_f": 1825,
+   "end_f": 1836,
+   "easing": "ease-in [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1755,
+   "object": "ground crack lines + dust puffs at jar base",
+   "class": "particle burst",
+   "start_f": 1838,
+   "end_f": 1847,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1858,
+   "object": "cut-away earth cross-section panel rising from bottom edge",
+   "class": "rigid translate",
+   "start_f": 1858,
+   "end_f": 1865,
+   "easing": "ease-out [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1858,
+   "object": "glowing fault crack + bloom",
+   "class": "loop cycle",
+   "start_f": 1858,
+   "end_f": 1945,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1858,
+   "object": "dust/smoke rising over ruined town",
+   "class": "stream/flow",
+   "start_f": 1858,
+   "end_f": 1945,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1557,
+   "off": 1571,
+   "text": "dragon,"
+  },
+  {
+   "on": 1572,
+   "off": 1589,
+   "text": "the slightest"
+  },
+  {
+   "on": 1590,
+   "off": 1601,
+   "text": "nudge"
+  },
+  {
+   "on": 1602,
+   "off": 1609,
+   "text": "and the"
+  },
+  {
+   "on": 1610,
+   "off": 1622,
+   "text": "pendulum"
+  },
+  {
+   "on": 1623,
+   "off": 1633,
+   "text": "swung"
+  },
+  {
+   "on": 1634,
+   "off": 1640,
+   "text": "into"
+  },
+  {
+   "on": 1641,
+   "off": 1654,
+   "text": "a rod."
+  },
+  {
+   "on": 1655,
+   "off": 1665,
+   "text": "The rod"
+  },
+  {
+   "on": 1666,
+   "off": 1677,
+   "text": "snapped"
+  },
+  {
+   "on": 1678,
+   "off": 1680,
+   "text": "the"
+  },
+  {
+   "on": 1681,
+   "off": 1692,
+   "text": "dragons"
+  },
+  {
+   "on": 1693,
+   "off": 1700,
+   "text": "jaw"
+  },
+  {
+   "on": 1701,
+   "off": 1710,
+   "text": "open"
+  },
+  {
+   "on": 1711,
+   "off": 1719,
+   "text": "and the"
+  },
+  {
+   "on": 1720,
+   "off": 1728,
+   "text": "ball"
+  },
+  {
+   "on": 1729,
+   "off": 1744,
+   "text": "dropped."
+  },
+  {
+   "on": 1745,
+   "off": 1755,
+   "text": "One"
+  },
+  {
+   "on": 1756,
+   "off": 1763,
+   "text": "ball"
+  },
+  {
+   "on": 1764,
+   "off": 1769,
+   "text": "meant"
+  },
+  {
+   "on": 1770,
+   "off": 1782,
+   "text": "a nudge"
+  },
+  {
+   "on": 1783,
+   "off": 1787,
+   "text": "from"
+  },
+  {
+   "on": 1788,
+   "off": 1794,
+   "text": "far"
+  },
+  {
+   "on": 1795,
+   "off": 1807,
+   "text": "away."
+  },
+  {
+   "on": 1808,
+   "off": 1817,
+   "text": "All"
+  },
+  {
+   "on": 1818,
+   "off": 1827,
+   "text": "eight"
+  },
+  {
+   "on": 1828,
+   "off": 1833,
+   "text": "meant"
+  },
+  {
+   "on": 1834,
+   "off": 1836,
+   "text": "the"
+  },
+  {
+   "on": 1837,
+   "off": 1850,
+   "text": "biggest"
+  },
+  {
+   "on": 1851,
+   "off": 1863,
+   "text": "earthquake"
+  },
+  {
+   "on": 1864,
+   "off": 1881,
+   "text": "the Empire"
+  },
+  {
+   "on": 1882,
+   "off": 1886,
+   "text": "had"
+  },
+  {
+   "on": 1887,
+   "off": 1896,
+   "text": "ever"
+  },
+  {
+   "on": 1897,
+   "off": 1908,
+   "text": "seen"
+  },
+  {
+   "on": 1909,
+   "off": 1913,
+   "text": "was"
+  },
+  {
+   "on": 1914,
+   "off": 1924,
+   "text": "right"
+  },
+  {
+   "on": 1925,
+   "off": 1937,
+   "text": "underneath"
+  },
+  {
+   "on": 1938,
+   "off": 1945,
+   "text": "them."
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1598,
+   "what": "spider lands on pendulum (pop) [picture only]"
+  },
+  {
+   "frame": 1615,
+   "what": "spider yanked up out of frame (zip/whoosh) [picture only]"
+  },
+  {
+   "frame": 1641,
+   "what": "rod crank kicks (clank) [picture only]"
+  },
+  {
+   "frame": 1647,
+   "what": "fast whip tilt up the rod, peak f1655 (whoosh) [picture only]"
+  },
+  {
+   "frame": 1719,
+   "what": "ball rolls out of dragon mouth (scrape) [picture only]"
+  },
+  {
+   "frame": 1731,
+   "what": "ball lands in frog mouth (clunk) [picture only]"
+  },
+  {
+   "frame": 1769,
+   "what": "rockslide starts on mountain (rumble) [picture only]"
+  },
+  {
+   "frame": 1778,
+   "what": "big camera swoop mountain -> jar, peak f1788 (whoosh) [picture only]"
+  },
+  {
+   "frame": 1817,
+   "what": "first ball lands in frog [uncertain +/-2 f] (clink) [picture only]"
+  },
+  {
+   "frame": 1826,
+   "what": "cascade of ball drops/landings to f1836 (clinks) [picture only]"
+  },
+  {
+   "frame": 1838,
+   "what": "ground cracks, dust puffs (rumble/crack) [picture only]"
+  },
+  {
+   "frame": 1848,
+   "what": "dissolve into quake street (rumble swell) [picture only]"
+  },
+  {
+   "frame": 1858,
+   "what": "earth cut-away reveal rises (rumble/whoosh) [picture only]"
+  },
+  {
+   "frame": 1945,
+   "what": "video ends 0.24 s after last word start 'them.' (f1938) [picture only]"
+  }
+ ]
+}

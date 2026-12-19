@@ -1,0 +1,91 @@
+[
+ {
+  "combo": "look_back_shrug",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "height_dev_with_motion": 2.1,
+  "parts": [
+   "arms",
+   "head",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_look_back_shrug.jpg"
+ },
+ {
+  "combo": "double_take",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.9,
+  "height_dev_with_motion": 12.8,
+  "parts": [
+   "arms",
+   "fx",
+   "head",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_double_take.jpg"
+ },
+ {
+  "combo": "clap",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.7,
+  "height_dev_with_motion": 0.7,
+  "parts": [
+   "arms",
+   "fx",
+   "head"
+  ],
+  "ricks": 2,
+  "sheet": "REF_clap.jpg"
+ },
+ {
+  "combo": "think_chin",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "height_dev_with_motion": 0.1,
+  "parts": [
+   "arms",
+   "fx",
+   "head",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_think_chin.jpg"
+ },
+ {
+  "combo": "turn_away_back",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.1,
+  "height_dev_with_motion": 0.1,
+  "parts": [
+   "head",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_turn_away_back.jpg"
+ },
+ {
+  "combo": "walk",
+  "status": "INFERRED",
+  "legs_ok": true,
+  "height_dev": 0.7,
+  "height_dev_with_motion": 1.8,
+  "parts": [
+   "arms",
+   "head",
+   "legs",
+   "torso"
+  ],
+  "ricks": 2,
+  "sheet": "REF_walk.jpg"
+ }
+]

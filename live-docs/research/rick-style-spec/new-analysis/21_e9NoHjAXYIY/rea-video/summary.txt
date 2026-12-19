@@ -1,0 +1,60 @@
+21_e9NoHjAXYIY.mp4 | 62.233s 1080x1920 30.0fps
+Verdict: Mixed production: 3D render 90% + 2D animation 10%; overlays: text labels, static sticker, subtitles, title (composited in code / an editor); real material used: UI screenshot (2.1s); audio: voice + 29 sound effects; packaging: 56 subtitle lines, text labels ×91, stickers / GIFs ×1, 20 sound effects land on text / sticker pops
+Confidence: 0.748
+VLM: sonnet-agent reviewed 19/19 shots by eye; merged into the verdict
+Narrative: #1-3 grab attention → #4 set the scene → #5-6 add information → #7 show evidence → #8 add information → #9-10 show evidence → #11-12 turn → #13 set the scene → #14 turn → #15 show evidence → #16 turn → #17 deliver the conclusion → #18 show evidence → #19 deliver the conclusion
+
+Platform transcode: YouTube (noise evidence unusable; native 30fps without duplicate frames: True)
+Metadata: aigc=None hints={'platform': ['YouTube']}
+# 1    0.00-   1.23 cg_3d          0.73 (runner-up anim_2d 0.31) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+# 2    1.23-   3.30 cg_3d          0.78 (runner-up anim_2d 0.25) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+# 3    3.30-   4.83 cg_3d          0.72 (runner-up anim_2d 0.30) | material:rendered by the creator | overlays:static_sticker,subtitle,title | smooth_move
+# 4    4.83-   6.97 cg_3d          0.55 (runner-up anim_2d 0.24) | material:mixed (includes real material) | overlays:static_sticker,subtitle,title | smooth_move  ← low confidence, review it
+# 5    6.97-  10.27 anim_2d        0.70 (runner-up cg_3d 0.33) | material:to confirm | overlays:label,static_sticker,subtitle | smooth_move  ← open question ①
+# 6   10.27-  12.90 cg_3d          0.81 (runner-up anim_2d 0.30) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+# 7   12.90-  18.60 cg_3d          0.73 (runner-up anim_2d 0.32) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+# 8   18.60-  27.73 cg_3d          0.74 (runner-up anim_2d 0.28) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+# 9   27.73-  29.47 anim_2d        0.70 (runner-up cg_3d 0.30) | material:to confirm | overlays:static_sticker,subtitle | smooth_move  ← open question ①
+#10   29.47-  32.20 cg_3d          0.78 (runner-up anim_2d 0.26) | material:rendered by the creator | overlays:label,static_sticker,subtitle | smooth_move
+#11   32.20-  36.70 cg_3d          0.78 (runner-up anim_2d 0.31) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+#12   36.70-  38.70 cg_3d          0.80 (runner-up anim_2d 0.27) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+#13   38.70-  43.63 cg_3d          0.78 (runner-up anim_2d 0.24) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+#14   43.63-  46.70 cg_3d          0.73 (runner-up anim_2d 0.31) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+#15   46.70-  50.07 cg_3d          0.81 (runner-up anim_2d 0.25) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+#16   50.07-  55.23 cg_3d          0.77 (runner-up anim_2d 0.29) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+#17   55.23-  56.30 anim_2d        0.70 (runner-up cg_3d 0.38) | material:to confirm | overlays:static_sticker,subtitle,title | static  ← open question ①
+#18   56.30-  60.10 cg_3d          0.76 (runner-up anim_2d 0.24) | material:rendered by the creator | overlays:static_sticker,subtitle,title | smooth_move
+#19   60.10-  62.23 cg_3d          0.71 (runner-up anim_2d 0.35) | material:rendered by the creator | overlays:static_sticker,subtitle | smooth_move
+open question ①: 2D animation rests on a single image reader (the tools cannot measure this class): 2D animation is easily confused with code-driven motion graphics and AI video, take another look
+
+Framing: shot size medium close-up 47%, medium 43%, wide 7%; camera angle level; subject is the in-focus region (no face; shot size is an estimate)
+Camera: moving camera (gimbal / handheld pan) 100%; typical move push-in
+Lighting: soft frontal light (flat light). Key light frontal (from the camera side; both sides of the subject about equally bright), at subject height; lighting ratio about 1.2:1 (0.3 stops); medium-soft; colour temperature cool (daylight / cool-white LED); background clearly blurred (shallow depth of field / portrait mode)
+(not live footage: the above describes the light in the picture, for generation prompts, not a shooting plan)
+Grade: natural (close to the original colours); normal saturation, normal contrast, normal blacks, overall cool
+Editing: 17.4 cuts per minute, 3.28s average shot; no live-action shots
+
+Character A Hero scammer | white round head, short brown fringe, yellow shirt with buttons, dark stick arms/legs, goggles on the hair in later scenes | shots 1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17
+Character B Green-shirt victim | orange/brown fringe, green shirt, worried round eyes | shots 5,6,13
+Character C Insurance agent | black hair, suit, red tie, phone | shots 7,11
+Character D Cop | wide-brim ranger hat, grey shirt | shots 13
+Character E Quiet driver | dark fringe, red/maroon hoodie, deadpan half-lid eyes | shots 14,15,16,19
+Scene S1 highway (day) day | blue sky, painted clouds | shots 1,2,3,4,5
+Scene S2 suburban lawn / driveway day | green lawn, white houses | shots 6,7
+Scene S3 highway traffic dusk | purple-pink sky | shots 8,9
+Scene S4 driveway night | deep blue night, cash piles | shots 10,13
+Scene S5 insurance office day | wood panels, skyline | shots 11
+Scene S6 pool night | string lights, rubber duck | shots 12
+Scene S7 rainy highway and wagon morning, rain | grey-green, desaturated | shots 14,15,16,17,18,19
+
+Voice: True (0.787) | Music: False   | SFX: 29 | beat-synced: False
+Sound sources: Video type: voice-over / talking head + music → voice: TTS voice-over; SFX: added in post from an SFX library / editor (leaning, to confirm)
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: 56 subtitle lines (bottom/middle/top, up to 3 rows): white text, black outline, line height 5.2%; entrance: hard in×42, fade in×4
+Packaging: text label ×91 (5 of them follow an object): "The money", "comes", "in so", "hebuys", "anicer", "car" …
+Packaging: counter ×2: "120", "160-100"
+Packaging: Stickers / GIFs: The real captions are the 1-3 word hard-swapping white words with black outline at 71.7 % H; every other detected text (10:24 phone, FM radio, plate WHPLSH, PAID stamp, days-since sign, dashcam HUD) is in-world set dressing, not overlay ×1
+Packaging: SFX hits on: subtitle in ×10, text label in ×10, cut ×1
+Packaging: 1 persistent layers (unchanged across cuts: lay each on once for its span, not per shot): The real captions are th 0.0–62.2s
+Packaging files: packaging/subtitles.srt packaging/overlays.ass packaging/timeline.json

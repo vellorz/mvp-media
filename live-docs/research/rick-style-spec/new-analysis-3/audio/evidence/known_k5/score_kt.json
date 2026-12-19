@@ -1,0 +1,45 @@
+{
+ "K1": {
+  "tonic": "C",
+  "mode": "major",
+  "r": 0.904,
+  "second": "A minor",
+  "r2": 0.719
+ },
+ "K2": {
+  "tonic": "C",
+  "mode": "major",
+  "r": 0.902,
+  "second": "F major",
+  "r2": 0.766
+ },
+ "K3": {
+  "tonic": "G",
+  "mode": "major",
+  "maj3": 0.0603,
+  "min3": 0.0071
+ },
+ "K4": {
+  "tonic": "G",
+  "mode": "major"
+ },
+ "T1_raw": 87.59,
+ "T2_raw": 174.06,
+ "T3_raw": 87.0,
+ "T1": 87.59,
+ "T2": 87.03,
+ "T3": 87.0,
+ "L1": 11.038,
+ "L1_sim": 0.816,
+ "L2": 22.073,
+ "L2_sim": 0.626,
+ "L2_median_sim": -0.069,
+ "truth": {
+  "tonic": "C",
+  "mode": "major",
+  "bpm": 87.0,
+  "loop_s": 11.0345
+ },
+ "L3": 11.038,
+ "L3_sim": 0.859
+}

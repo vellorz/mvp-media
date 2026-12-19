@@ -1,0 +1,1 @@
+# new-analysis-4 (loop 3, 2026-11-20/21): definitions _agent-prompts/definitions_v5_2026-11-20.md; camera3d/REPORT.md; labels/REPORT.md; GUIDE_v1.5_addendum.md; GUIDE_DIFF_v1.4_to_v1.5.diff. Guide v1.5 sha dbcc1587c490286938d9372cf806adddde68a58595479ce3c2e8c39c6af81c1d. Next loop list: addendum section au.

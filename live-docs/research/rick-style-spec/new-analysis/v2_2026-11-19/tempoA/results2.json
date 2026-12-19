@@ -1,0 +1,638 @@
+{
+ "21_e9NoHjAXYIY": {
+  "loop_class": "loop",
+  "P0_s": 9.823,
+  "highest_peak_lag_s": 19.629,
+  "peak_strength": 13.71,
+  "peaks_top": [
+   [
+    19.629,
+    1.0
+   ],
+   [
+    9.823,
+    0.992
+   ],
+   [
+    2.457,
+    0.243
+   ],
+   [
+    18.406,
+    0.241
+   ],
+   [
+    20.859,
+    0.192
+   ],
+   [
+    15.949,
+    0.189
+   ],
+   [
+    8.588,
+    0.186
+   ],
+   [
+    12.29,
+    0.16
+   ]
+  ],
+  "n_beats": 16,
+  "tempo_class": "ambiguous pulse",
+  "tempo_bpm": 97.73,
+  "pair": [
+   73.3,
+   97.73
+  ],
+  "candidate_scores": [
+   {
+    "n_beats": 16,
+    "bpm": 97.73,
+    "score": 0.3941,
+    "rel": 1.0
+   },
+   {
+    "n_beats": 12,
+    "bpm": 73.3,
+    "score": 0.369,
+    "rel": 0.936
+   },
+   {
+    "n_beats": 24,
+    "bpm": 146.59,
+    "score": 0.0,
+    "rel": 0.0
+   }
+  ],
+  "fallback_onset_comb_bpm": 68.69,
+  "key_signature": "G major / E minor",
+  "signature_margin": 0.0301,
+  "tonic": "E",
+  "mode": "minor",
+  "votes": {
+   "bass_pc_weight": -0.576,
+   "bass_pc_strong_beats": -0.682,
+   "chord_duration": -1.0,
+   "chord_arrivals": -1.0,
+   "first_chord": 0.0,
+   "last_chord": 0.0
+  },
+  "vote_total": -3.1
+ },
+ "22_i4hYq1oSXTg": {
+  "loop_class": "loop",
+  "P0_s": 6.349,
+  "highest_peak_lag_s": 25.391,
+  "peak_strength": 7.39,
+  "peaks_top": [
+   [
+    25.391,
+    1.0
+   ],
+   [
+    6.349,
+    0.801
+   ],
+   [
+    12.697,
+    0.658
+   ],
+   [
+    19.046,
+    0.566
+   ],
+   [
+    3.176,
+    0.557
+   ],
+   [
+    7.933,
+    0.461
+   ],
+   [
+    4.757,
+    0.431
+   ],
+   [
+    17.459,
+    0.376
+   ]
+  ],
+  "n_beats": 8,
+  "tempo_class": "ambiguous pulse",
+  "tempo_bpm": 75.6,
+  "pair": [
+   75.6,
+   113.4
+  ],
+  "candidate_scores": [
+   {
+    "n_beats": 8,
+    "bpm": 75.6,
+    "score": 0.4069,
+    "rel": 1.0
+   },
+   {
+    "n_beats": 12,
+    "bpm": 113.4,
+    "score": 0.3495,
+    "rel": 0.859
+   },
+   {
+    "n_beats": 16,
+    "bpm": 151.2,
+    "score": 0.0701,
+    "rel": 0.172
+   }
+  ],
+  "fallback_onset_comb_bpm": 77.42,
+  "key_signature": "F major / D minor",
+  "signature_margin": 0.0526,
+  "tonic": "D",
+  "mode": "minor",
+  "votes": {
+   "bass_pc_weight": -0.322,
+   "bass_pc_strong_beats": 0.696,
+   "chord_duration": -0.75,
+   "chord_arrivals": -0.538,
+   "first_chord": -1.0,
+   "last_chord": 0.0
+  },
+  "vote_total": -1.798
+ },
+ "23_TRUkQ1wbV2E": {
+  "loop_class": "loop",
+  "P0_s": 9.601,
+  "highest_peak_lag_s": 19.201,
+  "peak_strength": 10.86,
+  "peaks_top": [
+   [
+    19.201,
+    1.0
+   ],
+   [
+    9.601,
+    0.858
+   ],
+   [
+    2.402,
+    0.52
+   ],
+   [
+    21.605,
+    0.512
+   ],
+   [
+    7.199,
+    0.508
+   ],
+   [
+    16.799,
+    0.489
+   ],
+   [
+    24.003,
+    0.449
+   ],
+   [
+    4.801,
+    0.414
+   ]
+  ],
+  "n_beats": 16,
+  "tempo_class": "tempo",
+  "tempo_bpm": 99.99,
+  "pair": null,
+  "candidate_scores": [
+   {
+    "n_beats": 16,
+    "bpm": 99.99,
+    "score": 0.6097,
+    "rel": 1.0
+   },
+   {
+    "n_beats": 24,
+    "bpm": 149.98,
+    "score": 0.1041,
+    "rel": 0.171
+   },
+   {
+    "n_beats": 12,
+    "bpm": 74.99,
+    "score": 0.0,
+    "rel": 0.0
+   }
+  ],
+  "fallback_onset_comb_bpm": 102.58,
+  "key_signature": "F major / D minor",
+  "signature_margin": 0.0794,
+  "tonic": "D",
+  "mode": "minor",
+  "votes": {
+   "bass_pc_weight": -0.209,
+   "bass_pc_strong_beats": -0.957,
+   "chord_duration": -0.143,
+   "chord_arrivals": 0.059,
+   "first_chord": 0.0,
+   "last_chord": -1.0
+  },
+  "vote_total": -2.758
+ },
+ "24_aD73kaL_PtY": {
+  "loop_class": "loop",
+  "P0_s": 11.039,
+  "highest_peak_lag_s": 11.039,
+  "peak_strength": 5.31,
+  "peaks_top": [
+   [
+    11.039,
+    1.0
+   ],
+   [
+    16.54,
+    0.82
+   ],
+   [
+    22.095,
+    0.677
+   ],
+   [
+    4.124,
+    0.479
+   ],
+   [
+    8.092,
+    0.47
+   ],
+   [
+    5.58,
+    0.467
+   ],
+   [
+    17.888,
+    0.435
+   ],
+   [
+    19.344,
+    0.432
+   ]
+  ],
+  "n_beats": 24,
+  "tempo_class": "tempo",
+  "tempo_bpm": 130.45,
+  "pair": null,
+  "candidate_scores": [
+   {
+    "n_beats": 24,
+    "bpm": 130.45,
+    "score": 0.5689,
+    "rel": 1.0
+   },
+   {
+    "n_beats": 16,
+    "bpm": 86.96,
+    "score": 0.2845,
+    "rel": 0.5
+   },
+   {
+    "n_beats": 12,
+    "bpm": 65.22,
+    "score": 0.1558,
+    "rel": 0.274
+   },
+   {
+    "n_beats": 32,
+    "bpm": 173.93,
+    "score": 0.1097,
+    "rel": 0.193
+   }
+  ],
+  "fallback_onset_comb_bpm": 69.35,
+  "key_signature": "F major / D minor",
+  "signature_margin": 0.0491,
+  "tonic": "F",
+  "mode": "major",
+  "votes": {
+   "bass_pc_weight": -0.235,
+   "bass_pc_strong_beats": 0.577,
+   "chord_duration": -0.292,
+   "chord_arrivals": -0.2,
+   "first_chord": 0.0,
+   "last_chord": 0.0
+  },
+  "vote_total": 0.24
+ },
+ "25_R-mWVMM-LAs": {
+  "loop_class": "loop",
+  "P0_s": 10.451,
+  "highest_peak_lag_s": 20.898,
+  "peak_strength": 14.22,
+  "peaks_top": [
+   [
+    20.898,
+    1.0
+   ],
+   [
+    10.451,
+    0.85
+   ],
+   [
+    2.614,
+    0.385
+   ],
+   [
+    24.815,
+    0.369
+   ],
+   [
+    6.528,
+    0.349
+   ],
+   [
+    18.289,
+    0.338
+   ],
+   [
+    14.371,
+    0.32
+   ],
+   [
+    23.51,
+    0.318
+   ]
+  ],
+  "n_beats": 12,
+  "tempo_class": "no loop",
+  "tempo_bpm": 68.89,
+  "pair": null,
+  "candidate_scores": [
+   {
+    "n_beats": 12,
+    "bpm": 68.89,
+    "score": 0.0,
+    "rel": 0.0
+   },
+   {
+    "n_beats": 16,
+    "bpm": 91.86,
+    "score": 0.0,
+    "rel": 0.0
+   },
+   {
+    "n_beats": 24,
+    "bpm": 137.79,
+    "score": 0.0,
+    "rel": 0.0
+   }
+  ],
+  "fallback_onset_comb_bpm": 116.52,
+  "key_signature": "C major / A minor",
+  "signature_margin": 0.006,
+  "tonic": "A",
+  "mode": "minor",
+  "votes": {
+   "bass_pc_weight": 0.248,
+   "bass_pc_strong_beats": 0.351,
+   "chord_duration": -0.308,
+   "chord_arrivals": -0.158,
+   "first_chord": -1.0,
+   "last_chord": 0.0
+  },
+  "vote_total": -1.112
+ },
+ "10_GM9UKnZ6JFw": {
+  "loop_class": "loop",
+  "P0_s": 7.199,
+  "highest_peak_lag_s": 7.199,
+  "peak_strength": 11.81,
+  "peaks_top": [
+   [
+    7.199,
+    1.0
+   ],
+   [
+    21.604,
+    0.969
+   ],
+   [
+    14.4,
+    0.916
+   ],
+   [
+    17.091,
+    0.351
+   ],
+   [
+    9.894,
+    0.234
+   ],
+   [
+    4.506,
+    0.222
+   ],
+   [
+    3.598,
+    0.216
+   ],
+   [
+    5.4,
+    0.188
+   ]
+  ],
+  "n_beats": 8,
+  "tempo_class": "tempo",
+  "tempo_bpm": 66.68,
+  "pair": null,
+  "candidate_scores": [
+   {
+    "n_beats": 8,
+    "bpm": 66.68,
+    "score": 0.2508,
+    "rel": 1.0
+   },
+   {
+    "n_beats": 12,
+    "bpm": 100.01,
+    "score": 0.0677,
+    "rel": 0.27
+   },
+   {
+    "n_beats": 16,
+    "bpm": 133.35,
+    "score": 0.0,
+    "rel": 0.0
+   }
+  ],
+  "fallback_onset_comb_bpm": 84.21,
+  "key_signature": "F major / D minor",
+  "signature_margin": 0.1068,
+  "tonic": "D",
+  "mode": "minor",
+  "votes": {
+   "bass_pc_weight": -0.407,
+   "bass_pc_strong_beats": -0.491,
+   "chord_duration": -0.692,
+   "chord_arrivals": -0.571,
+   "first_chord": -1.0,
+   "last_chord": -1.0
+  },
+  "vote_total": -4.621
+ },
+ "14_VS1Z_Q-Klt8": {
+  "loop_class": "loop",
+  "P0_s": 4.958,
+  "highest_peak_lag_s": 9.923,
+  "peak_strength": 9.14,
+  "peaks_top": [
+   [
+    9.923,
+    1.0
+   ],
+   [
+    4.958,
+    0.895
+   ],
+   [
+    19.851,
+    0.592
+   ],
+   [
+    14.889,
+    0.553
+   ],
+   [
+    2.481,
+    0.448
+   ],
+   [
+    12.408,
+    0.401
+   ],
+   [
+    15.815,
+    0.339
+   ],
+   [
+    24.829,
+    0.319
+   ]
+  ],
+  "n_beats": 8,
+  "tempo_class": "tempo",
+  "tempo_bpm": 96.81,
+  "pair": null,
+  "candidate_scores": [
+   {
+    "n_beats": 8,
+    "bpm": 96.81,
+    "score": 0.5988,
+    "rel": 1.0
+   },
+   {
+    "n_beats": 6,
+    "bpm": 72.61,
+    "score": 0.0,
+    "rel": 0.0
+   },
+   {
+    "n_beats": 12,
+    "bpm": 145.22,
+    "score": 0.0,
+    "rel": 0.0
+   }
+  ],
+  "fallback_onset_comb_bpm": 160.62,
+  "key_signature": "A# major / G minor",
+  "signature_margin": 0.0329,
+  "tonic": "A#",
+  "mode": "major",
+  "votes": {
+   "bass_pc_weight": 0.76,
+   "bass_pc_strong_beats": 0.784,
+   "chord_duration": 0.7,
+   "chord_arrivals": 0.571,
+   "first_chord": 0.0,
+   "last_chord": 0.0
+  },
+  "vote_total": 2.921
+ },
+ "BF_round3_small": {
+  "loop_class": "loop",
+  "P0_s": 8.001,
+  "highest_peak_lag_s": 16.0,
+  "peak_strength": 16.3,
+  "peaks_top": [
+   [
+    16.0,
+    1.0
+   ],
+   [
+    8.001,
+    0.795
+   ],
+   [
+    24.0,
+    0.782
+   ],
+   [
+    12.001,
+    0.32
+   ],
+   [
+    4.0,
+    0.317
+   ],
+   [
+    20.001,
+    0.308
+   ],
+   [
+    17.0,
+    0.294
+   ],
+   [
+    18.002,
+    0.294
+   ]
+  ],
+  "n_beats": 16,
+  "tempo_class": "tempo",
+  "tempo_bpm": 119.99,
+  "pair": null,
+  "candidate_scores": [
+   {
+    "n_beats": 16,
+    "bpm": 119.99,
+    "score": 0.9977,
+    "rel": 1.0
+   },
+   {
+    "n_beats": 24,
+    "bpm": 179.98,
+    "score": 0.2448,
+    "rel": 0.245
+   },
+   {
+    "n_beats": 12,
+    "bpm": 89.99,
+    "score": 0.1317,
+    "rel": 0.132
+   }
+  ],
+  "fallback_onset_comb_bpm": 120.0,
+  "key_signature": "F major / D minor",
+  "signature_margin": 0.0269,
+  "tonic": "F",
+  "mode": "major",
+  "votes": {
+   "bass_pc_weight": 0.007,
+   "bass_pc_strong_beats": 0.044,
+   "chord_duration": -0.065,
+   "chord_arrivals": -0.125,
+   "first_chord": 1.0,
+   "last_chord": 1.0
+  },
+  "vote_total": 2.447
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "v3": {
+  "A_B.found": {
+   "ok": 0,
+   "n": 414,
+   "rate": 0.0
+  },
+  "A_M1.found": {
+   "ok": 0,
+   "n": 414,
+   "rate": 0.0
+  },
+  "A_M2.found": {
+   "ok": 0,
+   "n": 414,
+   "rate": 0.0
+  },
+  "B_M1.found": {
+   "ok": 0,
+   "n": 414,
+   "rate": 0.0
+  },
+  "B_M2.found": {
+   "ok": 0,
+   "n": 414,
+   "rate": 0.0
+  },
+  "M1_M2.blur": {
+   "ok": 341,
+   "n": 396,
+   "rate": 86.1
+  },
+  "M1_M2.bounces": {
+   "ok": 389,
+   "n": 396,
+   "rate": 98.2
+  },
+  "M1_M2.class": {
+   "ok": 279,
+   "n": 396,
+   "rate": 70.5
+  },
+  "M1_M2.easing": {
+   "ok": 184,
+   "n": 396,
+   "rate": 46.5
+  },
+  "M1_M2.end_f": {
+   "ok": 214,
+   "n": 396,
+   "rate": 54.0
+  },
+  "M1_M2.found": {
+   "ok": 396,
+   "n": 414,
+   "rate": 95.7
+  },
+  "M1_M2.loop_f": {
+   "ok": 6,
+   "n": 6,
+   "rate": 100.0
+  },
+  "M1_M2.on_twos": {
+   "ok": 393,
+   "n": 396,
+   "rate": 99.2
+  },
+  "M1_M2.overshoot": {
+   "ok": 384,
+   "n": 396,
+   "rate": 97.0
+  },
+  "M1_M2.rot_deg_per_f": {
+   "ok": 2,
+   "n": 12,
+   "rate": 16.7
+  },
+  "M1_M2.start_f": {
+   "ok": 262,
+   "n": 396,
+   "rate": 66.2
+  },
+  "A_B.ALL": {
+   "ok": 0,
+   "n": 0,
+   "rate": null
+  },
+  "A_M1.ALL": {
+   "ok": 0,
+   "n": 0,
+   "rate": null
+  },
+  "A_M2.ALL": {
+   "ok": 0,
+   "n": 0,
+   "rate": null
+  },
+  "B_M1.ALL": {
+   "ok": 0,
+   "n": 0,
+   "rate": null
+  },
+  "B_M2.ALL": {
+   "ok": 0,
+   "n": 0,
+   "rate": null
+  },
+  "M1_M2.ALL": {
+   "ok": 2454,
+   "n": 3186,
+   "rate": 77.0
+  }
+ },
+ "v4": {
+  "A_B.found": {
+   "ok": 0,
+   "n": 414,
+   "rate": 0.0
+  },
+  "A_M1.found": {
+   "ok": 0,
+   "n": 414,
+   "rate": 0.0
+  },
+  "A_M2.found": {
+   "ok": 0,
+   "n": 414,
+   "rate": 0.0
+  },
+  "B_M1.found": {
+   "ok": 0,
+   "n": 414,
+   "rate": 0.0
+  },
+  "B_M2.found": {
+   "ok": 0,
+   "n": 414,
+   "rate": 0.0
+  },
+  "M1_M2.blur": {
+   "ok": 341,
+   "n": 396,
+   "rate": 86.1
+  },
+  "M1_M2.bounces": {
+   "ok": 389,
+   "n": 396,
+   "rate": 98.2
+  },
+  "M1_M2.easing": {
+   "ok": 184,
+   "n": 396,
+   "rate": 46.5
+  },
+  "M1_M2.end_f": {
+   "ok": 255,
+   "n": 396,
+   "rate": 64.4
+  },
+  "M1_M2.found": {
+   "ok": 396,
+   "n": 414,
+   "rate": 95.7
+  },
+  "M1_M2.g_Hps2": {
+   "ok": 6,
+   "n": 22,
+   "rate": 27.3
+  },
+  "M1_M2.loop_f": {
+   "ok": 6,
+   "n": 20,
+   "rate": 30.0
+  },
+  "M1_M2.rot_deg_per_f": {
+   "ok": 2,
+   "n": 61,
+   "rate": 3.3
+  },
+  "M1_M2.start_f": {
+   "ok": 291,
+   "n": 396,
+   "rate": 73.5
+  },
+  "A_B.ALL": {
+   "ok": 0,
+   "n": 0,
+   "rate": null
+  },
+  "A_M1.ALL": {
+   "ok": 0,
+   "n": 0,
+   "rate": null
+  },
+  "A_M2.ALL": {
+   "ok": 0,
+   "n": 0,
+   "rate": null
+  },
+  "B_M1.ALL": {
+   "ok": 0,
+   "n": 0,
+   "rate": null
+  },
+  "B_M2.ALL": {
+   "ok": 0,
+   "n": 0,
+   "rate": null
+  },
+  "M1_M2.ALL": {
+   "ok": 1474,
+   "n": 2083,
+   "rate": 70.8
+  }
+ },
+ "misses_v4": {}
+}

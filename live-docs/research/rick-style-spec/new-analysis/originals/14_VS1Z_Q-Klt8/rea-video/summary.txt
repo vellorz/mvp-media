@@ -1,0 +1,53 @@
+14_VS1Z_Q-Klt8.mp4 | 64.833s 1080x1920 30.0fps
+Verdict: Mixed production: 3D render 98% + live action 2%; overlays: styled text, text labels, subtitles (composited in code / an editor); real material used: live footage (1.2s); audio: voice + music 139.7BPM (to confirm, leaning stock library music) + 25 sound effects; packaging: styled text ×4, text labels ×132, 17 sound effects land on text / sticker pops
+Confidence: 0.713
+VLM: sonnet-agent reviewed 22/22 shots by eye; merged into the verdict
+Narrative: #1-2 grab attention → #3 set the scene → #4 add information → #5 turn → #6-7 set the scene → #8 show evidence → #9 turn → #10 set the mood → #11-12 turn → #13 set the mood → #14 set the scene → #15-17 turn → #18 set the mood → #19 deliver the conclusion → #20-21 add information → #22 deliver the conclusion
+
+Platform transcode: YouTube (noise evidence unusable; native 30fps without duplicate frames: True)
+Metadata: aigc=None hints={'platform': ['YouTube']}
+# 1    0.00-   0.87 cg_3d          0.70 (runner-up anim_2d 0.23) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 2    0.87-   3.07 cg_3d          0.69 (runner-up anim_2d 0.24) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 3    3.07-   3.43 cg_3d          0.69 (runner-up anim_2d 0.23) | material:rendered by the creator | overlays:label | smooth_move
+# 4    3.43-   3.97 cg_3d          0.69 (runner-up anim_2d 0.24) | material:rendered by the creator | overlays:label | smooth_move
+# 5    3.97-   7.40 cg_3d          0.70 (runner-up anim_2d 0.23) | material:rendered by the creator | overlays:label,subtitle | smooth_move
+# 6    7.40-  13.50 cg_3d          0.70 (runner-up anim_2d 0.24) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 7   13.50-  17.83 cg_3d          0.68 (runner-up anim_2d 0.25) | material:rendered by the creator | overlays:label,subtitle | smooth_move
+# 8   17.83-  18.97 cg_3d          0.63 (runner-up anim_2d 0.27) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 9   18.97-  22.60 cg_3d          0.70 (runner-up anim_2d 0.24) | material:rendered by the creator | overlays:label,subtitle | smooth_move
+#10   22.60-  24.03 cg_3d          0.72 (runner-up anim_2d 0.23) | material:rendered by the creator | overlays:huazi,subtitle | smooth_move
+#11   24.03-  26.87 cg_3d          0.71 (runner-up anim_2d 0.23) | material:rendered by the creator | overlays:subtitle | smooth_move
+#12   26.87-  29.70 cg_3d          0.74 (runner-up anim_2d 0.22) | material:rendered by the creator | overlays:subtitle | smooth_move
+#13   29.70-  31.83 cg_3d          0.76 (runner-up anim_2d 0.21) | material:rendered by the creator | overlays:subtitle | smooth_move
+#14   31.83-  33.07 live_action    0.72 (runner-up ai_video 0.14) | material:the user's real material | overlays:label,subtitle | smooth_move  ← disputed: Tools say live action, the image review says 3D render; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible | medium close-up; moving camera; coloured ambient light (RGB lights / neon)
+#15   33.07-  37.17 cg_3d          0.70 (runner-up anim_2d 0.23) | material:rendered by the creator | overlays:huazi | smooth_move
+#16   37.17-  40.50 cg_3d          0.75 (runner-up anim_2d 0.22) | material:rendered by the creator | overlays:huazi,label,subtitle | smooth_move
+#17   40.50-  43.63 cg_3d          0.76 (runner-up anim_2d 0.21) | material:rendered by the creator | overlays:subtitle | smooth_move
+#18   43.63-  46.07 cg_3d          0.74 (runner-up anim_2d 0.22) | material:rendered by the creator | overlays:subtitle | smooth_move
+#19   46.07-  48.70 cg_3d          0.69 (runner-up anim_2d 0.24) | material:rendered by the creator | overlays:subtitle | smooth_move
+#20   48.70-  55.40 cg_3d          0.74 (runner-up anim_2d 0.22) | material:rendered by the creator | overlays:label,subtitle | smooth_move
+#21   55.40-  58.40 cg_3d          0.78 (runner-up anim_2d 0.21) | material:rendered by the creator | overlays:subtitle | smooth_move
+#22   58.40-  64.83 cg_3d          0.67 (runner-up anim_2d 0.31) | material:rendered by the creator | overlays:subtitle | smooth_move
+
+Framing: shot size medium close-up 100%; subject is the in-focus region (no face; shot size is an estimate)
+Camera: moving camera (gimbal / handheld pan) 100%; typical move push-in
+Lighting: coloured ambient light (RGB lights / neon). Key light frame left, three-quarter front, from above (ceiling light / street lamp / high source); lighting ratio about 1.4:1 (0.4 stops); unclear; colour temperature warm (about 3000–4000K); background clearly blurred (shallow depth of field / portrait mode)
+Grade: natural (close to the original colours); normal saturation, normal contrast, lifted blacks (greyish shadows), overall neutral
+Editing: 19.4 cuts per minute, 1.23s average live-action shot; 1 camera set-up(s) / location(s); 0 jump cut(s) and 0 punch-in(s) within the same set-up; inserts (screenshots / screen recordings / cards / stock) take 98%
+
+Character A Scholar/inventor | round white head, black topknot with gold pin, blue robe with orange belt | shots 1,2,3,4,5,8,12,13,14,15,16,18,19
+Character B Emperor | black hat with beaded fringe, drooping moustache, dark robe with red X | shots 5,7,9,11,12
+Character C Courtiers and guards | armoured guards with plumed helmets, courtiers in green and red | shots 5,6,10,17
+Scene S1 throne hall with bronze jar day/interior | gothic throne, red carpet, rose window | shots 1,2,3,4,5,6,8,9,11
+Scene S2 city gate, hill, camp, wall walk, road day to sunset to night | stone gate, sunset hill, torches | shots 12,13,14,15,16,17,18
+Scene S3 jar interior and exterior wall warm interior light | bronze pendulum and rods, gold dragons | shots 20,21
+Scene S4 mountain, garden, cracked street, strata cut-away sunset | peach haze, glowing lava crack, layered soil | shots 22
+
+Voice: True (0.639) | Music: True 139.7BPM Fmajor | SFX: 25 | beat-synced: False
+Sound sources: Video type: voice-over / talking head + music → voice: TTS voice-over; music: stock library music (leaning, to confirm); SFX: added in post from an SFX library / editor (leaning, to confirm)
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: styled text ×4 (tilted, orange fill, multi-colour / gradient, large size, purple fill, blue fill): "口", "LB", "Z", "U"
+Packaging: text label ×132 (2 of them follow an object): "puta", "bronze", "and", "the emperor,", "if", "00" …
+Packaging: SFX hits on: text label in ×14, styled text in ×3, cut ×1
+Packaging files: packaging/overlays.ass packaging/timeline.json

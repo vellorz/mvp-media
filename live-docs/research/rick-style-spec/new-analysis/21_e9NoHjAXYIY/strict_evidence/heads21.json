@@ -1,0 +1,212 @@
+{
+ "1": {
+  "frame": 19,
+  "bbox": [
+   80,
+   380,
+   500,
+   760
+  ],
+  "note": "hero driver; left edge on brown hair, right cheek line runs into the dark door pillar, top is hair"
+ },
+ "2": {
+  "frame": 68,
+  "bbox": [
+   940,
+   850,
+   1080,
+   970
+  ],
+  "note": "red-car driver in the car window [uncertain: fill leaks into the white window frame, face partly hidden by the pillar]; SUV driver smaller"
+ },
+ "3": {
+  "frame": 121,
+  "bbox": [
+   350,
+   280,
+   510,
+   440
+  ],
+  "note": "SUV driver behind windscreen; top scan lies on the brown hair fringe (excluded); left on dark seat",
+  "exclude": [
+   "top"
+  ]
+ },
+ "4": {
+  "frame": 179,
+  "bbox": [
+   350,
+   520,
+   470,
+   640
+  ],
+  "note": "hero standing on the road; top on hair"
+ },
+ "5": {
+  "frame": 257,
+  "bbox": [
+   240,
+   800,
+   400,
+   980
+  ],
+  "note": "green-shirt victim (larger than the slumped hero 12.4 %); top scan on orange hair (excluded)",
+  "exclude": [
+   "top"
+  ]
+ },
+ "6": {
+  "frame": 351,
+  "bbox": [
+   190,
+   960,
+   310,
+   1090
+  ],
+  "note": "hero in sunglasses (100 px) vs agent 93 px; all scans on hair / dark suit"
+ },
+ "7": {
+  "frame": 433,
+  "bbox": [
+   180,
+   770,
+   320,
+   940
+  ],
+  "note": "hero on gurney; agent 8.4 % smaller [uncertain: fill shape notched at top right by hair]"
+ },
+ "8": {
+  "frame": 521,
+  "bbox": [
+   95,
+   880,
+   230,
+   1050
+  ],
+  "note": "red-car driver behind the side glass [uncertain: fill leaks]"
+ },
+ "9": {
+  "frame": 696,
+  "bbox": [
+   730,
+   810,
+   860,
+   930
+  ],
+  "note": "teal-car driver behind the windscreen (largest head)"
+ },
+ "10": {
+  "frame": 861,
+  "bbox": [
+   540,
+   570,
+   700,
+   800
+  ],
+  "note": "hero on the cash pile; right cheek against bills, top on hair"
+ },
+ "12": {
+  "frame": 1037,
+  "bbox": [
+   330,
+   700,
+   700,
+   1000
+  ],
+  "note": "agent at desk; black bob hair around the whole face"
+ },
+ "13": {
+  "frame": 1131,
+  "bbox": [
+   300,
+   790,
+   720,
+   1110
+  ],
+  "note": "hero in pool; left cheek line touches brown hair, right cheek touches the phone (both excluded); top on sunglasses/hair",
+  "exclude": [
+   "left",
+   "right"
+  ]
+ },
+ "14": {
+  "frame": 1234,
+  "bbox": [
+   490,
+   880,
+   660,
+   1100
+  ],
+  "note": "sweating victim (172 px) vs cop 149 px outer"
+ },
+ "15": {
+  "frame": 1356,
+  "bbox": [
+   390,
+   790,
+   640,
+   1050
+  ],
+  "note": "quiet driver behind glass; right scan on the earbud (excluded)",
+  "exclude": [
+   "right"
+  ]
+ },
+ "16": {
+  "frame": 1452,
+  "bbox": [
+   165,
+   800,
+   300,
+   940
+  ],
+  "note": "hero stepping out of the car (tiny); top on goggles"
+ },
+ "17": {
+  "frame": 1582,
+  "bbox": [
+   60,
+   820,
+   450,
+   1150
+  ],
+  "note": "quiet driver; left scan on the white earbud, top on the hair fringe (both excluded); right on hair",
+  "exclude": [
+   "left",
+   "top"
+  ]
+ },
+ "18": {
+  "frame": 1671,
+  "bbox": [
+   170,
+   650,
+   910,
+   1290
+  ],
+  "note": "hero CU (dashcam); right cheek line runs into the brown hair (excluded), left/top on hair",
+  "exclude": [
+   "right"
+  ]
+ },
+ "20": {
+  "frame": 1837,
+  "bbox": [
+   560,
+   690,
+   960,
+   1230
+  ],
+  "note": "driver; top on hair"
+ },
+ "11": {
+  "frame": 950,
+  "bbox": [
+   110,
+   740,
+   285,
+   915
+  ],
+  "note": "hero by the crashed car (alt frame: mid f924 shows only an empty steering wheel in the green car, no character)"
+ }
+}

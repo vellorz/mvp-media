@@ -1,0 +1,123 @@
+video,idx,type,rec_start,rec_len,m1_start,m1_len,m1_flag,m2_start,m2_len,m3_start,m3_len,m3_shape,m3_ramp_share,m3_shape_margin,m3_clipped,n_methods,consensus_start,consensus_len,c1_shape,c1_margin,c0_shape,c0_margin
+03_7xS87iActkU,1,"hidden cut (under smoke; found by measurer B, confirmed by orchestrator on strip f109-116)",113,0,,,,,,113,1,smoothstep,0.6607,0.0,False,,,,,,,
+03_7xS87iActkU,2,dissolve,349,8,348,9,ok,348,9,347,9,smoothstep,0.9947,1.5548,False,3,348,9,smoothstep,0.678,smoothstep,7.383
+03_7xS87iActkU,3,dissolve,404,8,403,10,ok,404,8,403,10,smoothstep,0.973,0.3046,False,3,403,10,smoothstep,2.103,smoothstep,6.993
+03_7xS87iActkU,4,dissolve,650,8,649,10,ok,650,8,644,13,smoothstep,0.8061,0.0812,False,3,649,10,smoothstep,0.844,smoothstep,2.781
+03_7xS87iActkU,5,dissolve,785,7,784,9,ok,786,6,786,9,smoothstep,0.7518,0.0192,False,3,786,9,smoothstep,2.028,linear,0.985
+03_7xS87iActkU,6,dissolve,852,9,852,9,ok,853,8,852,9,smoothstep,0.9691,0.2252,False,3,852,9,smoothstep,1.112,smoothstep,10.46
+03_7xS87iActkU,7,match dissolve,934,9,934,10,ok,935,8,934,10,smoothstep,0.9936,1.409,False,3,934,10,smoothstep,10.528,smoothstep,9.428
+03_7xS87iActkU,8,dissolve,1080,9,1079,10,low,1081,7,1081,15,smoothstep,0.8304,0.0706,False,3,1081,10,ease-in,0.059,smoothstep,0.34
+03_7xS87iActkU,9,hard cut (jump cut same setup; measurer B rejected; orchestrator: boss pops in and flag shifts in one frame) [uncertain],1322,0,,,,,,1324,4,ease-in,0.7292,0.0101,False,,,,,,,
+03_7xS87iActkU,10,dissolve,1435,12,1435,10,ok,1436,8,1435,10,smoothstep,0.9929,0.7116,False,3,1435,10,smoothstep,7.89,smoothstep,6.45
+03_7xS87iActkU,11,match dissolve,1630,10,1631,9,low,1631,8,1630,10,smoothstep,0.9931,0.9286,False,3,1631,9,smoothstep,0.105,smoothstep,7.55
+03_7xS87iActkU,12,dissolve,1777,12,1778,12,ok,1780,9,1778,11,smoothstep,0.9954,1.7514,False,3,1778,11,smoothstep,1.528,smoothstep,10.736
+03_7xS87iActkU,13,dissolve,1887,8,1886,9,ok,1887,8,1886,9,smoothstep,0.9725,0.2652,False,3,1886,9,smoothstep,0.225,smoothstep,2.831
+03_7xS87iActkU,14,hidden cut,1933,4,,,,,,1928,8,ease-in,0.5468,0.0205,False,,,,,,,
+12_0m6G8pDtzNs,1,match dissolve,73,5,71,7,ok,73,6,72,13,linear,0.4211,0.0202,False,3,72,7,smoothstep,0.09,ease-out,0.404
+12_0m6G8pDtzNs,2,match dissolve,137,8,137,8,ok,137,8,137,7,smoothstep,0.9822,0.3123,False,3,137,8,smoothstep,1.922,smoothstep,2.631
+12_0m6G8pDtzNs,3,dissolve,235,7,235,6,ok,234,7,235,6,smoothstep,0.8622,0.027,False,3,235,6,smoothstep,1.352,smoothstep,3.394
+12_0m6G8pDtzNs,4,match dissolve,282,6,282,6,ok,281,7,282,6,smoothstep,0.9843,0.2743,False,3,282,6,smoothstep,7.969,smoothstep,5.644
+12_0m6G8pDtzNs,5,dissolve,412,5,411,6,ok,411,6,411,6,smoothstep,0.9946,0.8766,False,3,411,6,smoothstep,6.915,smoothstep,4.577
+12_0m6G8pDtzNs,6,dissolve,483,5,483,5,ok,483,6,483,5,smoothstep,0.9963,0.7194,False,3,483,5,smoothstep,4.822,smoothstep,1.548
+12_0m6G8pDtzNs,7,match dissolve,523,4,523,5,ok,523,5,523,5,smoothstep,0.9953,0.6405,False,3,523,5,smoothstep,6.698,smoothstep,3.854
+12_0m6G8pDtzNs,8,match dissolve,576,4,576,4,ok,576,4,576,4,smoothstep,0.9753,0.0469,False,3,576,4,smoothstep,5.774,smoothstep,2.354
+12_0m6G8pDtzNs,9,dissolve,602,5,601,7,ok,601,7,601,7,smoothstep,0.9955,1.2451,False,3,601,7,smoothstep,6.282,smoothstep,16.328
+12_0m6G8pDtzNs,10,dissolve,641,7,640,9,ok,640,9,640,9,smoothstep,0.9963,2.7585,False,3,640,9,smoothstep,3.377,smoothstep,15.161
+12_0m6G8pDtzNs,11,dissolve,769,5,770,3,ok,769,6,770,5,smoothstep,0.9403,0.0573,False,3,770,5,linear,0.0,smoothstep,0.152
+12_0m6G8pDtzNs,12,dissolve,859,8,859,8,low,859,8,859,8,smoothstep,0.9935,1.0667,False,3,859,8,smoothstep,0.032,smoothstep,1.837
+12_0m6G8pDtzNs,13,dissolve,998,9,998,9,ok,998,9,999,8,smoothstep,0.997,2.1389,False,3,998,9,smoothstep,11.315,smoothstep,8.777
+12_0m6G8pDtzNs,14,match dissolve,1092,6,1092,6,ok,1092,7,1092,6,smoothstep,0.9327,0.0594,False,3,1092,6,smoothstep,5.201,smoothstep,2.363
+12_0m6G8pDtzNs,15,match dissolve,1184,9,1183,11,ok,1183,11,1183,10,smoothstep,0.9928,1.1863,False,3,1183,11,smoothstep,7.879,smoothstep,7.729
+12_0m6G8pDtzNs,16,dissolve,1275,11,1275,9,ok,1275,10,1275,9,smoothstep,0.9962,1.6973,False,3,1275,9,smoothstep,9.284,smoothstep,8.914
+12_0m6G8pDtzNs,17,match dissolve,1354,10,1356,7,ok,1356,8,1356,7,smoothstep,0.9734,0.1822,False,3,1356,7,smoothstep,7.938,smoothstep,6.239
+12_0m6G8pDtzNs,18,dissolve,1425,8,1427,6,ok,1425,8,1426,6,smoothstep,0.9966,1.1595,False,3,1426,6,ease-out,3.548,smoothstep,9.179
+12_0m6G8pDtzNs,19,match dissolve,1485,10,1484,10,ok,1484,10,1484,10,smoothstep,0.9636,0.2436,False,3,1484,10,smoothstep,6.352,smoothstep,23.132
+04_Mz72MuPgnGY,1,match dissolve,177,10,176,11,ok,177,11,177,10,smoothstep,0.8777,0.0613,False,3,177,11,smoothstep,1.717,smoothstep,22.33
+04_Mz72MuPgnGY,2,dissolve,382,10,381,10,ok,381,10,381,11,smoothstep,0.9017,0.1026,False,3,381,10,smoothstep,1.514,smoothstep,10.699
+04_Mz72MuPgnGY,3,dissolve,490,12,492,10,ok,492,9,491,10,smoothstep,0.9712,0.3186,False,3,492,10,smoothstep,1.208,smoothstep,3.163
+04_Mz72MuPgnGY,4,dissolve,563,11,562,12,low,561,14,560,21,smoothstep,0.4878,0.0082,False,3,561,14,smoothstep,0.04,ease-out,3.156
+04_Mz72MuPgnGY,5,match dissolve,677,16,679,10,ok,678,11,678,12,smoothstep,0.9269,0.1185,False,3,678,11,smoothstep,0.09,smoothstep,5.241
+04_Mz72MuPgnGY,6,match dissolve,810,10,808,11,ok,809,10,804,1,ease-out,0.9618,0.0001,False,3,808,10,linear,0.027,ease-out,1.683
+04_Mz72MuPgnGY,7,dissolve,896,4,895,7,ok,895,7,895,7,smoothstep,0.9496,0.0841,False,3,895,7,smoothstep,0.2,smoothstep,0.078
+04_Mz72MuPgnGY,8,dissolve,923,6,922,7,ok,922,7,922,7,smoothstep,0.974,0.2288,False,3,922,7,smoothstep,13.399,smoothstep,7.47
+04_Mz72MuPgnGY,9,dissolve,1100,6,1099,7,ok,1099,7,1099,7,smoothstep,0.9454,0.1035,False,3,1099,7,smoothstep,0.258,smoothstep,4.911
+04_Mz72MuPgnGY,10,dissolve,1167,8,1168,7,low,1169,6,1168,7,smoothstep,0.7219,0.0109,False,3,1168,7,ease-out,0.078,smoothstep,1.844
+04_Mz72MuPgnGY,11,match dissolve,1282,9,1283,7,low,1283,9,1282,9,ease-in,0.8677,0.1147,False,3,1283,9,ease-in,0.156,ease-in,0.826
+04_Mz72MuPgnGY,12,match dissolve,1494,8,1495,7,ok,1495,7,1495,7,smoothstep,0.9797,0.2464,False,3,1495,7,smoothstep,2.372,smoothstep,3.543
+04_Mz72MuPgnGY,13,dissolve,1571,9,1571,9,ok,1572,8,1572,8,smoothstep,0.9833,0.4462,False,3,1572,8,smoothstep,2.038,smoothstep,3.535
+04_Mz72MuPgnGY,14,dissolve,1678,7,1679,6,ok,1677,8,1678,7,smoothstep,0.8865,0.0262,False,3,1678,7,smoothstep,0.139,smoothstep,0.851
+04_Mz72MuPgnGY,15,match dissolve,1786,7,1787,8,ok,,,1790,7,smoothstep,0.7769,0.0266,False,2,1789,8,ease-out,0.357,smoothstep,7.4
+04_Mz72MuPgnGY,16,match dissolve,1821,11,1820,12,low,,,1818,12,smoothstep,0.7211,0.0256,False,2,1819,12,ease-out,0.174,ease-out,2.411
+10_GM9UKnZ6JFw,1,match dissolve,95,10,95,11,ok,,,95,11,smoothstep,0.9216,0.1403,False,2,95,11,smoothstep,0.491,smoothstep,2.92
+10_GM9UKnZ6JFw,2,match dissolve,299,11,299,11,low,299,11,300,16,smoothstep,0.9402,0.2984,False,3,299,11,smoothstep,0.171,smoothstep,6.148
+10_GM9UKnZ6JFw,3,match dissolve,392,15,392,14,ok,394,11,393,14,smoothstep,0.939,0.1956,False,3,393,14,smoothstep,3.085,smoothstep,17.268
+10_GM9UKnZ6JFw,4,push-through,515,11,,,,,,514,11,smoothstep,0.8858,0.0885,False,,,,,,,
+10_GM9UKnZ6JFw,5,dissolve,562,11,563,11,ok,565,11,563,11,smoothstep,0.9873,0.7926,False,3,563,11,smoothstep,5.192,smoothstep,11.578
+10_GM9UKnZ6JFw,6,dissolve,654,12,654,12,ok,656,10,654,12,smoothstep,0.9788,0.4845,False,3,654,12,smoothstep,0.708,smoothstep,7.607
+10_GM9UKnZ6JFw,7,dissolve,709,12,710,11,ok,711,10,710,11,smoothstep,0.9929,1.3405,False,3,710,11,smoothstep,8.751,smoothstep,10.974
+10_GM9UKnZ6JFw,8,dissolve,812,15,813,12,ok,815,10,814,11,smoothstep,0.9624,0.2581,False,3,814,11,smoothstep,1.881,smoothstep,9.002
+10_GM9UKnZ6JFw,9,match dissolve,870,12,869,11,ok,872,10,869,8,ease-out,0.7245,0.003,False,3,869,10,smoothstep,3.113,linear,0.12
+10_GM9UKnZ6JFw,10,match dissolve,1118,8,1116,11,ok,1119,5,1118,9,ease-in,0.7745,0.0228,False,3,1118,9,smoothstep,0.802,smoothstep,0.598
+10_GM9UKnZ6JFw,11,dissolve,1205,5,1205,5,ok,1205,7,1205,7,smoothstep,0.8633,0.0272,False,3,1205,7,smoothstep,0.034,ease-out,1.456
+10_GM9UKnZ6JFw,12,match dissolve,1237,7,1236,8,ok,1237,7,1230,13,linear,0.766,0.0148,False,3,1236,8,smoothstep,0.291,smoothstep,3.97
+10_GM9UKnZ6JFw,13,match dissolve,1386,10,1385,12,ok,1385,12,1386,11,smoothstep,0.9831,0.8673,False,3,1385,12,smoothstep,3.317,smoothstep,4.832
+10_GM9UKnZ6JFw,14,dissolve,1435,9,1435,8,ok,1435,8,1435,8,smoothstep,0.9947,1.1105,False,3,1435,8,smoothstep,3.828,smoothstep,13.305
+10_GM9UKnZ6JFw,15,dissolve,1468,7,1468,6,ok,1469,6,1469,5,smoothstep,0.9938,0.4257,False,3,1469,6,smoothstep,0.204,smoothstep,6.447
+10_GM9UKnZ6JFw,16,dissolve,1537,9,1538,8,ok,1537,9,1537,9,smoothstep,0.9878,0.492,False,3,1537,9,smoothstep,2.544,smoothstep,7.693
+10_GM9UKnZ6JFw,17,match dissolve,1577,10,1577,9,ok,1578,8,1577,9,smoothstep,0.991,0.6955,False,3,1577,9,smoothstep,5.581,smoothstep,8.362
+14_VS1Z_Q-Klt8,1,hard cut,93,0,,,,,,93,0,linear,0.9998,0.0,False,,,,,,,
+14_VS1Z_Q-Klt8,2,dissolve,222,8,222,7,ok,223,5,222,7,smoothstep,0.9848,0.1877,False,3,222,7,smoothstep,2.272,smoothstep,4.428
+14_VS1Z_Q-Klt8,3,dissolve,404,7,404,7,ok,404,5,404,7,smoothstep,0.9911,0.7249,False,3,404,7,smoothstep,2.802,smoothstep,2.191
+14_VS1Z_Q-Klt8,4,dissolve,534,7,534,9,ok,534,6,534,6,smoothstep,0.9406,0.0556,False,3,534,6,smoothstep,0.282,smoothstep,2.941
+14_VS1Z_Q-Klt8,5,match dissolve,612,5,611,6,ok,612,5,610,7,smoothstep,0.6571,0.0097,False,3,611,6,smoothstep,2.465,smoothstep,0.562
+14_VS1Z_Q-Klt8,6,dissolve,674,7,675,6,ok,676,4,675,6,smoothstep,0.9905,0.1598,False,3,675,6,smoothstep,1.248,smoothstep,4.219
+14_VS1Z_Q-Klt8,7,match dissolve,721,6,721,5,ok,722,4,721,6,smoothstep,0.9848,0.1422,False,3,721,5,smoothstep,2.35,smoothstep,6.098
+14_VS1Z_Q-Klt8,8,match dissolve,805,8,805,6,ok,806,4,805,6,smoothstep,0.9952,0.6725,False,3,805,6,smoothstep,2.017,smoothstep,1.774
+14_VS1Z_Q-Klt8,9,match dissolve,888,9,890,6,ok,890,6,889,7,smoothstep,0.9946,0.7049,False,3,890,6,smoothstep,1.927,smoothstep,6.349
+14_VS1Z_Q-Klt8,10,dissolve,952,10,952,9,ok,953,6,952,9,smoothstep,0.9906,0.5151,False,3,952,9,smoothstep,2.246,smoothstep,5.075
+14_VS1Z_Q-Klt8,11,dissolve,990,9,990,8,ok,991,7,990,8,smoothstep,0.9948,0.9116,False,3,990,8,smoothstep,5.124,smoothstep,6.741
+14_VS1Z_Q-Klt8,12,dissolve,1114,11,1115,7,ok,1116,5,1115,7,smoothstep,0.9891,0.3368,False,3,1115,7,smoothstep,2.113,smoothstep,3.496
+14_VS1Z_Q-Klt8,13,match dissolve,1213,6,1213,5,ok,1213,5,1213,5,smoothstep,0.9926,0.0543,False,3,1213,5,linear,0.238,smoothstep,1.628
+14_VS1Z_Q-Klt8,14,match dissolve,1307,7,1307,7,ok,1308,5,1307,7,smoothstep,0.9911,0.1308,False,3,1307,7,smoothstep,0.528,smoothstep,2.411
+14_VS1Z_Q-Klt8,15,dissolve,1379,10,1379,8,ok,1380,7,1379,8,smoothstep,0.9967,1.7348,False,3,1379,8,smoothstep,2.287,smoothstep,7.272
+14_VS1Z_Q-Klt8,16,dissolve,1458,6,1456,10,low,1457,9,1458,13,smoothstep,0.8754,0.1575,False,3,1457,10,smoothstep,0.008,smoothstep,2.863
+14_VS1Z_Q-Klt8,17,match dissolve,1667,6,1665,7,low,1666,6,1666,6,smoothstep,0.9866,0.2784,False,3,1666,6,smoothstep,0.002,smoothstep,1.751
+14_VS1Z_Q-Klt8,18,dissolve,1749,6,1750,5,ok,1749,6,1749,6,smoothstep,0.9966,0.6237,False,3,1749,6,smoothstep,0.271,smoothstep,1.723
+14_VS1Z_Q-Klt8,19,match dissolve,1848,10,1846,13,low,1847,10,1846,12,smoothstep,0.8889,0.1154,False,3,1846,12,smoothstep,0.111,linear,0.337
+22_i4hYq1oSXTg,1,dissolve,141,10,141,8,ok,140,9,141,8,smoothstep,0.9899,0.5443,False,3,141,8,smoothstep,3.047,smoothstep,4.868
+22_i4hYq1oSXTg,2,match dissolve,175,11,175,12,ok,175,15,175,12,smoothstep,0.9697,0.3524,False,3,175,12,smoothstep,0.564,smoothstep,4.958
+22_i4hYq1oSXTg,3,dissolve,236,5,235,6,ok,235,6,234,8,smoothstep,0.9675,0.1017,False,3,235,6,smoothstep,1.434,smoothstep,1.452
+22_i4hYq1oSXTg,4,match dissolve,390,5,389,7,ok,389,7,389,6,smoothstep,0.9896,0.2323,False,3,389,7,ease-out,0.022,smoothstep,1.553
+22_i4hYq1oSXTg,5,match dissolve,425,8,424,10,ok,425,9,424,10,smoothstep,0.9919,1.1393,False,3,424,10,smoothstep,0.17,smoothstep,2.651
+22_i4hYq1oSXTg,6,match dissolve,867,9,866,10,ok,864,14,865,12,smoothstep,0.8509,0.0944,False,3,865,12,smoothstep,0.247,smoothstep,1.889
+22_i4hYq1oSXTg,7,dissolve,1100,11,1100,11,ok,1100,12,1100,12,smoothstep,0.993,1.5743,False,3,1100,12,smoothstep,0.297,smoothstep,8.96
+22_i4hYq1oSXTg,8,dissolve,1171,7,1171,6,ok,1171,6,1171,6,smoothstep,0.9952,0.4687,False,3,1171,6,smoothstep,0.441,smoothstep,5.531
+22_i4hYq1oSXTg,9,dissolve,1212,5,1211,7,ok,1211,7,1211,7,smoothstep,0.9889,0.4477,False,3,1211,7,smoothstep,2.339,smoothstep,3.652
+22_i4hYq1oSXTg,10,dissolve,1302,5,1301,6,ok,1301,6,1301,6,smoothstep,0.9942,0.7285,False,3,1301,6,smoothstep,5.334,smoothstep,3.537
+22_i4hYq1oSXTg,11,match dissolve,1353,5,1353,6,ok,1353,6,1353,6,smoothstep,0.9923,0.4445,False,3,1353,6,smoothstep,0.732,smoothstep,4.238
+22_i4hYq1oSXTg,12,dissolve,1406,5,1405,6,ok,1405,6,1405,6,smoothstep,0.982,0.1967,False,3,1405,6,smoothstep,0.465,smoothstep,7.609
+22_i4hYq1oSXTg,13,dissolve,1451,4,1451,5,ok,1451,5,1451,5,smoothstep,0.9958,0.5009,False,3,1451,5,smoothstep,0.603,smoothstep,7.29
+22_i4hYq1oSXTg,14,dissolve,1522,7,1522,7,ok,1522,7,1522,8,smoothstep,0.9958,0.9002,False,3,1522,7,smoothstep,2.407,smoothstep,5.108
+22_i4hYq1oSXTg,15,dissolve,1757,6,1757,7,ok,1757,7,1757,6,smoothstep,0.9607,0.0591,False,3,1757,7,smoothstep,0.169,smoothstep,8.576
+22_i4hYq1oSXTg,16,dissolve,1810,5,1810,5,ok,1810,5,1810,6,smoothstep,0.9953,0.4259,False,3,1810,5,smoothstep,2.116,smoothstep,4.116
+22_i4hYq1oSXTg,17,dissolve,1907,12,1907,12,ok,1907,12,1907,11,smoothstep,0.9499,0.1849,False,3,1907,12,smoothstep,1.588,smoothstep,11.166
+22_i4hYq1oSXTg,18,match dissolve,1959,10,1958,12,ok,1960,15,1963,6,smoothstep,0.804,0.0093,False,3,1960,12,ease-out,0.657,linear,0.095
+24_aD73kaL_PtY,1,dissolve,283,4,283,4,low,283,4,284,5,ease-out,0.9186,0.0555,False,3,283,4,smoothstep,0.023,smoothstep,4.041
+24_aD73kaL_PtY,2,match dissolve,361,9,362,7,ok,362,6,361,9,smoothstep,0.9947,0.6273,False,3,362,7,smoothstep,0.241,smoothstep,3.322
+24_aD73kaL_PtY,3,dissolve,517,6,517,6,ok,517,5,517,5,smoothstep,0.9842,0.0636,False,3,517,5,smoothstep,0.368,smoothstep,2.692
+24_aD73kaL_PtY,4,match dissolve,657,6,658,4,ok,658,5,658,4,smoothstep,0.9921,0.128,False,3,658,4,smoothstep,0.661,smoothstep,1.902
+24_aD73kaL_PtY,5,hard cut,688,0,,,,,,688,0,linear,0.998,0.0,False,,,,,,,
+24_aD73kaL_PtY,6,hard cut,733,0,,,,,,733,0,ease-out,0.9999,0.0,False,,,,,,,
+24_aD73kaL_PtY,7,hard cut,816,0,,,,,,816,0,ease-out,0.9982,0.0,False,,,,,,,
+24_aD73kaL_PtY,8,hard cut,861,0,,,,,,860,2,smoothstep,0.9293,0.0034,False,,,,,,,
+24_aD73kaL_PtY,9,hard cut,939,0,,,,,,939,0,ease-out,0.9788,0.002,False,,,,,,,
+24_aD73kaL_PtY,10,hard cut,1070,0,,,,,,1070,0,linear,0.9999,0.0,False,,,,,,,
+24_aD73kaL_PtY,11,hard cut,1123,0,,,,,,1123,0,ease-out,0.9991,0.0,False,,,,,,,
+24_aD73kaL_PtY,12,hard cut,1207,0,,,,,,1207,0,ease-in,0.9977,0.0003,False,,,,,,,
+24_aD73kaL_PtY,13,iris,1301,7,,,,,,1300,4,linear,0.4057,0.0017,False,,,,,,,
+24_aD73kaL_PtY,14,hard cut,1370,0,,,,,,1370,0,ease-in,0.9942,0.0032,False,,,,,,,
+24_aD73kaL_PtY,15,hard cut,1474,0,,,,,,1474,0,ease-out,0.9972,0.0,False,,,,,,,
+24_aD73kaL_PtY,16,hard cut,1553,0,,,,,,1553,0,linear,0.9999,0.0,False,,,,,,,
+24_aD73kaL_PtY,17,hard cut,1639,0,,,,,,1639,0,ease-out,0.9996,0.0,False,,,,,,,
+24_aD73kaL_PtY,18,FG wipe,1742,4,,,,,,1744,6,ease-out,0.685,0.029,False,,,,,,,
+24_aD73kaL_PtY,19,hard cut,1755,0,,,,,,1755,0,ease-out,0.9906,0.0,False,,,,,,,

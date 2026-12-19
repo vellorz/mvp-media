@@ -1,0 +1,6 @@
+# #10 join adjudication (orchestrator, 2026-11-20 ~10:45 UTC)
+Raw agreement A vs blind B (join_agree.py): 58 of 72 join fields = 80.56 %. Captions 510 of 510 = 100 %.
+- 16 joins found by both. Misses inside them: length 392 (15 vs 11), 812 (15 vs 10), 1118 (8 vs 5); start 562 vs 565 and 812 vs 815; kind 515 (A push-through, B dissolve).
+- f95 (A: match dissolve 10 f; B: "dusk-to-day relight", not a join): KEPT as a match dissolve, tagged [uncertain]. Strip zoom/adj10_92.jpg (f92-106 step 2): post, roof and bell hold the same screen place, but the ground changes from textured brown soil with plants to flat faceted green grass, and the objects at the bottom of frame change (open grave edge -> blue fence/wheel). Two different renders are cross-faded, which is a join by definition v2; B's reading (one shot relit) is noted.
+- f1182 (A: 1-frame push-through; B: camera sweep through the window frame, not a join): REJECTED as a join. Strip zoom/adj10_1176.jpg (f1176-1186): the garden, crowd and planter are identical and continuous before and after the window frame leaves; only the porch post fades in (ghost at f1182-1183). It is one take: push through a window plus a prop fade-in.
+joins.verified.csv = measurer A's joins without f1182 (17 joins).

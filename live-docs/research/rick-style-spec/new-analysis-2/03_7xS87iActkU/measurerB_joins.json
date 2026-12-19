@@ -1,0 +1,1046 @@
+{
+ "video": "03_7xS87iActkU",
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg",
+  "sheet_f0433-0456.jpg",
+  "sheet_f0457-0480.jpg",
+  "sheet_f0481-0504.jpg",
+  "sheet_f0505-0528.jpg",
+  "sheet_f0529-0552.jpg",
+  "sheet_f0553-0576.jpg",
+  "sheet_f0577-0600.jpg",
+  "sheet_f0601-0624.jpg",
+  "sheet_f0625-0648.jpg",
+  "sheet_f0649-0672.jpg",
+  "sheet_f0673-0696.jpg",
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg",
+  "sheet_f0745-0768.jpg",
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg",
+  "sheet_f0817-0840.jpg",
+  "sheet_f0841-0864.jpg",
+  "sheet_f0865-0888.jpg",
+  "sheet_f0889-0912.jpg",
+  "sheet_f0913-0936.jpg",
+  "sheet_f0937-0960.jpg",
+  "sheet_f0961-0984.jpg",
+  "sheet_f0985-1008.jpg",
+  "sheet_f1009-1032.jpg",
+  "sheet_f1033-1056.jpg",
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg",
+  "sheet_f1105-1128.jpg",
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg",
+  "sheet_f1249-1272.jpg",
+  "sheet_f1273-1296.jpg",
+  "sheet_f1297-1320.jpg",
+  "sheet_f1321-1344.jpg",
+  "sheet_f1345-1368.jpg",
+  "sheet_f1369-1392.jpg",
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg",
+  "sheet_f1489-1512.jpg",
+  "sheet_f1513-1536.jpg",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg",
+  "sheet_f1585-1608.jpg",
+  "sheet_f1609-1632.jpg",
+  "sheet_f1633-1656.jpg",
+  "sheet_f1657-1680.jpg",
+  "sheet_f1681-1704.jpg",
+  "sheet_f1705-1728.jpg",
+  "sheet_f1729-1752.jpg",
+  "sheet_f1753-1776.jpg",
+  "sheet_f1777-1800.jpg",
+  "sheet_f1801-1824.jpg",
+  "sheet_f1825-1848.jpg",
+  "sheet_f1849-1872.jpg",
+  "sheet_f1873-1896.jpg",
+  "sheet_f1897-1920.jpg",
+  "sheet_f1921-1944.jpg",
+  "sheet_f1945-1955.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 113,
+   "len_f": 0,
+   "type": "hard cut (hidden under smoke)"
+  },
+  {
+   "first_blend_frame": 348,
+   "len_f": 9,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 404,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 650,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 786,
+   "len_f": 6,
+   "type": "dissolve (foreground pole)"
+  },
+  {
+   "first_blend_frame": 853,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 935,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1081,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1436,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1631,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1780,
+   "len_f": 9,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1887,
+   "len_f": 8,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1938,
+   "len_f": 6,
+   "type": "hidden dissolve under fireball"
+  }
+ ],
+ "captions": [
+  {
+   "on": 1,
+   "off": 14,
+   "text": "He sawed"
+  },
+  {
+   "on": 15,
+   "off": 27,
+   "text": "gaps"
+  },
+  {
+   "on": 28,
+   "off": 36,
+   "text": "into a"
+  },
+  {
+   "on": 37,
+   "off": 54,
+   "text": "railroad"
+  },
+  {
+   "on": 55,
+   "off": 84,
+   "text": "every 39"
+  },
+  {
+   "on": 85,
+   "off": 98,
+   "text": "feet."
+  },
+  {
+   "on": 99,
+   "off": 101,
+   "text": "You"
+  },
+  {
+   "on": 102,
+   "off": 109,
+   "text": "see,"
+  },
+  {
+   "on": 110,
+   "off": 117,
+   "text": "two"
+  },
+  {
+   "on": 118,
+   "off": 132,
+   "text": "companies"
+  },
+  {
+   "on": 133,
+   "off": 136,
+   "text": "are"
+  },
+  {
+   "on": 137,
+   "off": 152,
+   "text": "racing"
+  },
+  {
+   "on": 153,
+   "off": 154,
+   "text": "to"
+  },
+  {
+   "on": 155,
+   "off": 161,
+   "text": "build"
+  },
+  {
+   "on": 162,
+   "off": 162,
+   "text": "a"
+  },
+  {
+   "on": 163,
+   "off": 178,
+   "text": "railroad"
+  },
+  {
+   "on": 179,
+   "off": 185,
+   "text": "along"
+  },
+  {
+   "on": 186,
+   "off": 199,
+   "text": "a canyon"
+  },
+  {
+   "on": 200,
+   "off": 222,
+   "text": "so deep"
+  },
+  {
+   "on": 223,
+   "off": 225,
+   "text": "you"
+  },
+  {
+   "on": 226,
+   "off": 234,
+   "text": "can't"
+  },
+  {
+   "on": 235,
+   "off": 243,
+   "text": "see the"
+  },
+  {
+   "on": 244,
+   "off": 254,
+   "text": "bottom."
+  },
+  {
+   "on": 255,
+   "off": 259,
+   "text": "And"
+  },
+  {
+   "on": 260,
+   "off": 269,
+   "text": "whoever"
+  },
+  {
+   "on": 270,
+   "off": 281,
+   "text": "finishes"
+  },
+  {
+   "on": 282,
+   "off": 294,
+   "text": "first"
+  },
+  {
+   "on": 295,
+   "off": 302,
+   "text": "gets"
+  },
+  {
+   "on": 303,
+   "off": 306,
+   "text": "the"
+  },
+  {
+   "on": 307,
+   "off": 315,
+   "text": "whole"
+  },
+  {
+   "on": 316,
+   "off": 330,
+   "text": "country's"
+  },
+  {
+   "on": 331,
+   "off": 347,
+   "text": "business."
+  },
+  {
+   "on": 348,
+   "off": 354,
+   "text": "He's"
+  },
+  {
+   "on": 355,
+   "off": 370,
+   "text": "the youngest"
+  },
+  {
+   "on": 371,
+   "off": 381,
+   "text": "engineer"
+  },
+  {
+   "on": 382,
+   "off": 400,
+   "text": "on the job."
+  },
+  {
+   "on": 401,
+   "off": 404,
+   "text": "And"
+  },
+  {
+   "on": 405,
+   "off": 407,
+   "text": "when"
+  },
+  {
+   "on": 408,
+   "off": 420,
+   "text": "his boss"
+  },
+  {
+   "on": 421,
+   "off": 426,
+   "text": "sees"
+  },
+  {
+   "on": 427,
+   "off": 441,
+   "text": "a finger"
+  },
+  {
+   "on": 442,
+   "off": 450,
+   "text": "wide"
+  },
+  {
+   "on": 451,
+   "off": 459,
+   "text": "gap"
+  },
+  {
+   "on": 460,
+   "off": 468,
+   "text": "between"
+  },
+  {
+   "on": 469,
+   "off": 480,
+   "text": "every"
+  },
+  {
+   "on": 481,
+   "off": 490,
+   "text": "single"
+  },
+  {
+   "on": 491,
+   "off": 501,
+   "text": "rail,"
+  },
+  {
+   "on": 502,
+   "off": 506,
+   "text": "his"
+  },
+  {
+   "on": 507,
+   "off": 517,
+   "text": "face"
+  },
+  {
+   "on": 518,
+   "off": 524,
+   "text": "goes"
+  },
+  {
+   "on": 525,
+   "off": 542,
+   "text": "purple."
+  },
+  {
+   "on": 543,
+   "off": 548,
+   "text": "You're"
+  },
+  {
+   "on": 549,
+   "off": 560,
+   "text": "wrecking"
+  },
+  {
+   "on": 561,
+   "off": 586,
+   "text": "my railroad."
+  },
+  {
+   "on": 587,
+   "off": 592,
+   "text": "But"
+  },
+  {
+   "on": 593,
+   "off": 605,
+   "text": "he won't"
+  },
+  {
+   "on": 606,
+   "off": 621,
+   "text": "close a"
+  },
+  {
+   "on": 622,
+   "off": 635,
+   "text": "single"
+  },
+  {
+   "on": 636,
+   "off": 647,
+   "text": "one."
+  },
+  {
+   "on": 648,
+   "off": 658,
+   "text": "The other"
+  },
+  {
+   "on": 659,
+   "off": 670,
+   "text": "company"
+  },
+  {
+   "on": 671,
+   "off": 678,
+   "text": "lays"
+  },
+  {
+   "on": 679,
+   "off": 682,
+   "text": "their"
+  },
+  {
+   "on": 683,
+   "off": 693,
+   "text": "rails"
+  },
+  {
+   "on": 694,
+   "off": 701,
+   "text": "end"
+  },
+  {
+   "on": 702,
+   "off": 717,
+   "text": "to end,"
+  },
+  {
+   "on": 718,
+   "off": 731,
+   "text": "perfectly"
+  },
+  {
+   "on": 732,
+   "off": 745,
+   "text": "smooth"
+  },
+  {
+   "on": 746,
+   "off": 750,
+   "text": "and"
+  },
+  {
+   "on": 751,
+   "off": 765,
+   "text": "finishes"
+  },
+  {
+   "on": 766,
+   "off": 779,
+   "text": "first."
+  },
+  {
+   "on": 780,
+   "off": 784,
+   "text": "Their"
+  },
+  {
+   "on": 785,
+   "off": 795,
+   "text": "trains"
+  },
+  {
+   "on": 796,
+   "off": 808,
+   "text": "glide"
+  },
+  {
+   "on": 809,
+   "off": 818,
+   "text": "across"
+  },
+  {
+   "on": 819,
+   "off": 820,
+   "text": "the"
+  },
+  {
+   "on": 821,
+   "off": 831,
+   "text": "canyon"
+  },
+  {
+   "on": 832,
+   "off": 857,
+   "text": "without a sound"
+  },
+  {
+   "on": 858,
+   "off": 864,
+   "text": "while"
+  },
+  {
+   "on": 865,
+   "off": 880,
+   "text": "his go"
+  },
+  {
+   "on": 881,
+   "off": 893,
+   "text": "clickety"
+  },
+  {
+   "on": 894,
+   "off": 902,
+   "text": "clack"
+  },
+  {
+   "on": 903,
+   "off": 909,
+   "text": "over"
+  },
+  {
+   "on": 910,
+   "off": 934,
+   "text": "every gap."
+  },
+  {
+   "on": 935,
+   "off": 937,
+   "text": "The"
+  },
+  {
+   "on": 938,
+   "off": 953,
+   "text": "newspapers"
+  },
+  {
+   "on": 954,
+   "off": 960,
+   "text": "start"
+  },
+  {
+   "on": 961,
+   "off": 973,
+   "text": "calling it"
+  },
+  {
+   "on": 974,
+   "off": 977,
+   "text": "the"
+  },
+  {
+   "on": 978,
+   "off": 990,
+   "text": "clickety"
+  },
+  {
+   "on": 991,
+   "off": 1000,
+   "text": "clack"
+  },
+  {
+   "on": 1001,
+   "off": 1009,
+   "text": "line"
+  },
+  {
+   "on": 1010,
+   "off": 1016,
+   "text": "and"
+  },
+  {
+   "on": 1017,
+   "off": 1031,
+   "text": "everyone"
+  },
+  {
+   "on": 1032,
+   "off": 1044,
+   "text": "switches"
+  },
+  {
+   "on": 1045,
+   "off": 1046,
+   "text": "to"
+  },
+  {
+   "on": 1047,
+   "off": 1060,
+   "text": "the quiet"
+  },
+  {
+   "on": 1061,
+   "off": 1075,
+   "text": "trains."
+  },
+  {
+   "on": 1076,
+   "off": 1086,
+   "text": "Then"
+  },
+  {
+   "on": 1087,
+   "off": 1098,
+   "text": "summer"
+  },
+  {
+   "on": 1099,
+   "off": 1114,
+   "text": "comes"
+  },
+  {
+   "on": 1115,
+   "off": 1121,
+   "text": "and"
+  },
+  {
+   "on": 1122,
+   "off": 1134,
+   "text": "something"
+  },
+  {
+   "on": 1135,
+   "off": 1144,
+   "text": "weird"
+  },
+  {
+   "on": 1145,
+   "off": 1159,
+   "text": "happens."
+  },
+  {
+   "on": 1160,
+   "off": 1166,
+   "text": "His"
+  },
+  {
+   "on": 1167,
+   "off": 1178,
+   "text": "gaps"
+  },
+  {
+   "on": 1179,
+   "off": 1187,
+   "text": "start"
+  },
+  {
+   "on": 1188,
+   "off": 1204,
+   "text": "shrinking"
+  },
+  {
+   "on": 1205,
+   "off": 1223,
+   "text": "in May."
+  },
+  {
+   "on": 1224,
+   "off": 1236,
+   "text": "You can fit"
+  },
+  {
+   "on": 1237,
+   "off": 1248,
+   "text": "a coin"
+  },
+  {
+   "on": 1249,
+   "off": 1256,
+   "text": "in them"
+  },
+  {
+   "on": 1257,
+   "off": 1262,
+   "text": "by"
+  },
+  {
+   "on": 1263,
+   "off": 1278,
+   "text": "July."
+  },
+  {
+   "on": 1279,
+   "off": 1289,
+   "text": "Barely"
+  },
+  {
+   "on": 1290,
+   "off": 1301,
+   "text": "a sheet"
+  },
+  {
+   "on": 1302,
+   "off": 1304,
+   "text": "of"
+  },
+  {
+   "on": 1305,
+   "off": 1318,
+   "text": "paper"
+  },
+  {
+   "on": 1319,
+   "off": 1327,
+   "text": "and his"
+  },
+  {
+   "on": 1328,
+   "off": 1346,
+   "text": "boss is"
+  },
+  {
+   "on": 1347,
+   "off": 1366,
+   "text": "thrilled."
+  },
+  {
+   "on": 1367,
+   "off": 1381,
+   "text": "See,"
+  },
+  {
+   "on": 1382,
+   "off": 1390,
+   "text": "even"
+  },
+  {
+   "on": 1391,
+   "off": 1407,
+   "text": "your gaps"
+  },
+  {
+   "on": 1408,
+   "off": 1413,
+   "text": "know"
+  },
+  {
+   "on": 1414,
+   "off": 1420,
+   "text": "you were"
+  },
+  {
+   "on": 1421,
+   "off": 1433,
+   "text": "wrong."
+  },
+  {
+   "on": 1434,
+   "off": 1452,
+   "text": "Meanwhile,"
+  },
+  {
+   "on": 1453,
+   "off": 1459,
+   "text": "on the"
+  },
+  {
+   "on": 1460,
+   "off": 1473,
+   "text": "perfect"
+  },
+  {
+   "on": 1474,
+   "off": 1488,
+   "text": "railroad,"
+  },
+  {
+   "on": 1489,
+   "off": 1502,
+   "text": "the rails"
+  },
+  {
+   "on": 1503,
+   "off": 1505,
+   "text": "have"
+  },
+  {
+   "on": 1506,
+   "off": 1514,
+   "text": "started"
+  },
+  {
+   "on": 1515,
+   "off": 1531,
+   "text": "groaning"
+  },
+  {
+   "on": 1532,
+   "off": 1537,
+   "text": "in the"
+  },
+  {
+   "on": 1538,
+   "off": 1550,
+   "text": "afternoon"
+  },
+  {
+   "on": 1551,
+   "off": 1564,
+   "text": "sun,"
+  },
+  {
+   "on": 1565,
+   "off": 1575,
+   "text": "pushing"
+  },
+  {
+   "on": 1576,
+   "off": 1585,
+   "text": "against"
+  },
+  {
+   "on": 1586,
+   "off": 1597,
+   "text": "each other"
+  },
+  {
+   "on": 1598,
+   "off": 1602,
+   "text": "like"
+  },
+  {
+   "on": 1603,
+   "off": 1605,
+   "text": "they"
+  },
+  {
+   "on": 1606,
+   "off": 1612,
+   "text": "want to"
+  },
+  {
+   "on": 1613,
+   "off": 1618,
+   "text": "get"
+  },
+  {
+   "on": 1619,
+   "off": 1627,
+   "text": "out."
+  },
+  {
+   "on": 1628,
+   "off": 1633,
+   "text": "On"
+  },
+  {
+   "on": 1634,
+   "off": 1649,
+   "text": "the hottest"
+  },
+  {
+   "on": 1650,
+   "off": 1657,
+   "text": "day"
+  },
+  {
+   "on": 1658,
+   "off": 1672,
+   "text": "anyone"
+  },
+  {
+   "on": 1673,
+   "off": 1677,
+   "text": "can"
+  },
+  {
+   "on": 1678,
+   "off": 1691,
+   "text": "remember."
+  },
+  {
+   "on": 1692,
+   "off": 1697,
+   "text": "His"
+  },
+  {
+   "on": 1698,
+   "off": 1708,
+   "text": "gaps"
+  },
+  {
+   "on": 1709,
+   "off": 1724,
+   "text": "finally"
+  },
+  {
+   "on": 1725,
+   "off": 1739,
+   "text": "close."
+  },
+  {
+   "on": 1740,
+   "off": 1753,
+   "text": "Rail"
+  },
+  {
+   "on": 1754,
+   "off": 1765,
+   "text": "touching"
+  },
+  {
+   "on": 1766,
+   "off": 1777,
+   "text": "rail."
+  },
+  {
+   "on": 1778,
+   "off": 1782,
+   "text": "And"
+  },
+  {
+   "on": 1783,
+   "off": 1792,
+   "text": "halfway"
+  },
+  {
+   "on": 1793,
+   "off": 1802,
+   "text": "across"
+  },
+  {
+   "on": 1803,
+   "off": 1805,
+   "text": "the"
+  },
+  {
+   "on": 1806,
+   "off": 1818,
+   "text": "canyon,"
+  },
+  {
+   "on": 1819,
+   "off": 1821,
+   "text": "the"
+  },
+  {
+   "on": 1822,
+   "off": 1836,
+   "text": "perfect"
+  },
+  {
+   "on": 1837,
+   "off": 1849,
+   "text": "railroad"
+  },
+  {
+   "on": 1850,
+   "off": 1859,
+   "text": "kicks"
+  },
+  {
+   "on": 1860,
+   "off": 1875,
+   "text": "sideways"
+  },
+  {
+   "on": 1876,
+   "off": 1880,
+   "text": "like"
+  },
+  {
+   "on": 1881,
+   "off": 1896,
+   "text": "a snake,"
+  },
+  {
+   "on": 1897,
+   "off": 1907,
+   "text": "right"
+  },
+  {
+   "on": 1908,
+   "off": 1913,
+   "text": "as a"
+  },
+  {
+   "on": 1914,
+   "off": 1926,
+   "text": "train"
+  },
+  {
+   "on": 1927,
+   "off": 1933,
+   "text": "rolls"
+  },
+  {
+   "on": 1934,
+   "off": 1943,
+   "text": "onto"
+  },
+  {
+   "on": 1944,
+   "off": 1955,
+   "text": "it."
+  }
+ ]
+}

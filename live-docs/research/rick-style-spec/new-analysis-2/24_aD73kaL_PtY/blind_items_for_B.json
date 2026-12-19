@@ -1,0 +1,1379 @@
+{
+ "video": "24_aD73kaL_PtY",
+ "actions": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "character": "A",
+   "class": "other (show seed: arm lift + knee shift)",
+   "window": [
+    1,
+    19
+   ],
+   "note": ""
+  },
+  {
+   "id": 1,
+   "shot_start": 1,
+   "character": "A",
+   "class": "other (plant: crouch and place seed)",
+   "window": [
+    1,
+    25
+   ],
+   "note": ""
+  },
+  {
+   "id": 2,
+   "shot_start": 1,
+   "character": "A",
+   "class": "react (body)",
+   "window": [
+    7,
+    37
+   ],
+   "note": ""
+  },
+  {
+   "id": 3,
+   "shot_start": 1,
+   "character": "A",
+   "class": "fall",
+   "window": [
+    17,
+    47
+   ],
+   "note": ""
+  },
+  {
+   "id": 4,
+   "shot_start": 1,
+   "character": "A",
+   "class": "stand-up",
+   "window": [
+    127,
+    162
+   ],
+   "note": ""
+  },
+  {
+   "id": 5,
+   "shot_start": 361,
+   "character": "C1",
+   "class": "other",
+   "window": [
+    366,
+    396
+   ],
+   "note": ""
+  },
+  {
+   "id": 6,
+   "shot_start": 361,
+   "character": "C1",
+   "class": "reach/grab",
+   "window": [
+    414,
+    443
+   ],
+   "note": ""
+  },
+  {
+   "id": 7,
+   "shot_start": 361,
+   "character": "C1",
+   "class": "turn",
+   "window": [
+    425,
+    451
+   ],
+   "note": ""
+  },
+  {
+   "id": 8,
+   "shot_start": 361,
+   "character": "C2",
+   "class": "pull",
+   "window": [
+    398,
+    425
+   ],
+   "note": ""
+  },
+  {
+   "id": 9,
+   "shot_start": 361,
+   "character": "C2",
+   "class": "turn",
+   "window": [
+    402,
+    429
+   ],
+   "note": ""
+  },
+  {
+   "id": 10,
+   "shot_start": 361,
+   "character": "C2",
+   "class": "point",
+   "window": [
+    406,
+    436
+   ],
+   "note": ""
+  },
+  {
+   "id": 11,
+   "shot_start": 361,
+   "character": "C2",
+   "class": "other",
+   "window": [
+    451,
+    478
+   ],
+   "note": ""
+  },
+  {
+   "id": 12,
+   "shot_start": 361,
+   "character": "C2",
+   "class": "react (body)",
+   "window": [
+    472,
+    500
+   ],
+   "note": ""
+  },
+  {
+   "id": 13,
+   "shot_start": 517,
+   "character": "C3",
+   "class": "other",
+   "window": [
+    535,
+    564
+   ],
+   "note": ""
+  },
+  {
+   "id": 14,
+   "shot_start": 517,
+   "character": "C3",
+   "class": "reach/grab",
+   "window": [
+    550,
+    578
+   ],
+   "note": ""
+  },
+  {
+   "id": 15,
+   "shot_start": 517,
+   "character": "C3",
+   "class": "jump",
+   "window": [
+    555,
+    583
+   ],
+   "note": ""
+  },
+  {
+   "id": 16,
+   "shot_start": 517,
+   "character": "C3",
+   "class": "sit",
+   "window": [
+    574,
+    602
+   ],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "shot_start": 517,
+   "character": "C3",
+   "class": "catch",
+   "window": [
+    600,
+    625
+   ],
+   "note": ""
+  },
+  {
+   "id": 19,
+   "shot_start": 517,
+   "character": "C5",
+   "class": "throw",
+   "window": [
+    594,
+    638
+   ],
+   "note": ""
+  },
+  {
+   "id": 20,
+   "shot_start": 657,
+   "character": "C4",
+   "class": "react (body)",
+   "window": [
+    655,
+    685
+   ],
+   "note": ""
+  },
+  {
+   "id": 21,
+   "shot_start": 733,
+   "character": "Pedestrian",
+   "class": "walk",
+   "window": [
+    721,
+    783
+   ],
+   "note": ""
+  },
+  {
+   "id": 22,
+   "shot_start": 861,
+   "character": "Sheriff",
+   "class": "other (climb out of car)",
+   "window": [
+    853,
+    885
+   ],
+   "note": ""
+  },
+  {
+   "id": 23,
+   "shot_start": 861,
+   "character": "Sheriff",
+   "class": "jump",
+   "window": [
+    862,
+    892
+   ],
+   "note": ""
+  },
+  {
+   "id": 24,
+   "shot_start": 861,
+   "character": "Sheriff",
+   "class": "react (body)",
+   "window": [
+    868,
+    892
+   ],
+   "note": ""
+  },
+  {
+   "id": 25,
+   "shot_start": 861,
+   "character": "Sheriff",
+   "class": "catch",
+   "window": [
+    916,
+    940
+   ],
+   "note": ""
+  },
+  {
+   "id": 26,
+   "shot_start": 939,
+   "character": "Sheriff",
+   "class": "walk",
+   "window": [
+    927,
+    954
+   ],
+   "note": ""
+  },
+  {
+   "id": 27,
+   "shot_start": 939,
+   "character": "Sheriff",
+   "class": "turn",
+   "window": [
+    931,
+    956
+   ],
+   "note": ""
+  },
+  {
+   "id": 28,
+   "shot_start": 939,
+   "character": "Sheriff",
+   "class": "strike/hit",
+   "window": [
+    932,
+    966
+   ],
+   "note": ""
+  },
+  {
+   "id": 29,
+   "shot_start": 939,
+   "character": "Tow-truck guy",
+   "class": "turn",
+   "window": [
+    1022,
+    1048
+   ],
+   "note": ""
+  },
+  {
+   "id": 30,
+   "shot_start": 939,
+   "character": "Tow-truck guy",
+   "class": "fall",
+   "window": [
+    1035,
+    1069
+   ],
+   "note": ""
+  },
+  {
+   "id": 31,
+   "shot_start": 1070,
+   "character": "Deputy",
+   "class": "turn",
+   "window": [
+    1072,
+    1096
+   ],
+   "note": ""
+  },
+  {
+   "id": 32,
+   "shot_start": 1070,
+   "character": "Deputy",
+   "class": "reach/grab",
+   "window": [
+    1072,
+    1100
+   ],
+   "note": ""
+  },
+  {
+   "id": 33,
+   "shot_start": 1070,
+   "character": "Deputy",
+   "class": "other (lean on car)",
+   "window": [
+    1091,
+    1115
+   ],
+   "note": ""
+  },
+  {
+   "id": 34,
+   "shot_start": 1070,
+   "character": "Deputy",
+   "class": "stand-up",
+   "window": [
+    1098,
+    1123
+   ],
+   "note": ""
+  },
+  {
+   "id": 35,
+   "shot_start": 1070,
+   "character": "Deputy",
+   "class": "talk-gesture",
+   "window": [
+    1100,
+    1128
+   ],
+   "note": ""
+  },
+  {
+   "id": 36,
+   "shot_start": 1207,
+   "character": "Sheriff",
+   "class": "react (body)",
+   "window": [
+    1246,
+    1270
+   ],
+   "note": ""
+  },
+  {
+   "id": 37,
+   "shot_start": 1639,
+   "character": "C1 POV driver",
+   "class": "other (steer)",
+   "window": [
+    1677,
+    1716
+   ],
+   "note": ""
+  },
+  {
+   "id": 38,
+   "shot_start": 1639,
+   "character": "C1 POV driver",
+   "class": "other (steer back)",
+   "window": [
+    1701,
+    1733
+   ],
+   "note": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": 0,
+   "label": "A farmer (red-white trucker cap, teal shirt)",
+   "measure_frame": 1
+  },
+  {
+   "id": 1,
+   "label": "B driver of white SUV (head only, in windscreen)",
+   "measure_frame": 86
+  },
+  {
+   "id": 2,
+   "label": "C1 ladder worker",
+   "measure_frame": 372
+  },
+  {
+   "id": 3,
+   "label": "C2 hi-vis worker",
+   "measure_frame": 420
+  },
+  {
+   "id": 4,
+   "label": "C3 tow-truck guy",
+   "measure_frame": 575
+  },
+  {
+   "id": 5,
+   "label": "C4 sheriff",
+   "measure_frame": 680
+  },
+  {
+   "id": 6,
+   "label": "C5 crashed driver",
+   "measure_frame": 606
+  },
+  {
+   "id": 7,
+   "label": "Sheriff",
+   "measure_frame": 880
+  },
+  {
+   "id": 8,
+   "label": "Pedestrian visor walker",
+   "measure_frame": 745
+  },
+  {
+   "id": 9,
+   "label": "Tow-truck guy",
+   "measure_frame": 1040
+  },
+  {
+   "id": 10,
+   "label": "Deputy",
+   "measure_frame": 1095
+  },
+  {
+   "id": 11,
+   "label": "Sheriff",
+   "measure_frame": 1135
+  },
+  {
+   "id": 12,
+   "label": "C2 Sheriff",
+   "measure_frame": 1560
+  },
+  {
+   "id": 13,
+   "label": "C1 POV driver (hands only)",
+   "measure_frame": 1660
+  }
+ ],
+ "assets": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "object": "seed (held, dropped in hole)",
+   "window": [
+    1,
+    24
+   ]
+  },
+  {
+   "id": 1,
+   "shot_start": 1,
+   "object": "dirt clumps popping from the hole",
+   "window": [
+    1,
+    30
+   ]
+  },
+  {
+   "id": 2,
+   "shot_start": 1,
+   "object": "full-grown tree dropping from the sky",
+   "window": [
+    5,
+    36
+   ]
+  },
+  {
+   "id": 3,
+   "shot_start": 1,
+   "object": "dust cloud at tree landing",
+   "window": [
+    13,
+    52
+   ]
+  },
+  {
+   "id": 4,
+   "shot_start": 1,
+   "object": "white SUV approaching on the road",
+   "window": [
+    1,
+    98
+   ]
+  },
+  {
+   "id": 5,
+   "shot_start": 1,
+   "object": "white SUV swerve and side-slide into tree, dust trail",
+   "window": [
+    74,
+    108
+   ]
+  },
+  {
+   "id": 6,
+   "shot_start": 1,
+   "object": "white SUV impact: body crumples, rear lifts and drops",
+   "window": [
+    84,
+    122
+   ]
+  },
+  {
+   "id": 7,
+   "shot_start": 1,
+   "object": "crash debris and leaves",
+   "window": [
+    91,
+    172
+   ]
+  },
+  {
+   "id": 8,
+   "shot_start": 1,
+   "object": "detached wheel 1: flies off, rolls and rocks toward camera-left",
+   "window": [
+    92,
+    145
+   ]
+  },
+  {
+   "id": 9,
+   "shot_start": 1,
+   "object": "wheel 1 topples flat and coin-wobbles",
+   "window": [
+    121,
+    152
+   ]
+  },
+  {
+   "id": 10,
+   "shot_start": 1,
+   "object": "yellow leaf lands on the man's face and slides down his body",
+   "window": [
+    124,
+    162
+   ]
+  },
+  {
+   "id": 11,
+   "shot_start": 285,
+   "object": "blue minivan drives in from right",
+   "window": [
+    297,
+    328
+   ]
+  },
+  {
+   "id": 12,
+   "shot_start": 285,
+   "object": "blue minivan impact: rear tips up about 20-25 deg then drops",
+   "window": [
+    304,
+    340
+   ]
+  },
+  {
+   "id": 13,
+   "shot_start": 285,
+   "object": "wheel 2 pops at impact, rolls left to the sign and falls flat",
+   "window": [
+    304,
+    365
+   ]
+  },
+  {
+   "id": 14,
+   "shot_start": 285,
+   "object": "sign numeral split-flap 7 -> 0",
+   "window": [
+    328,
+    354
+   ]
+  },
+  {
+   "id": 15,
+   "shot_start": 361,
+   "object": "nail-gun sparks",
+   "window": [
+    367,
+    395
+   ]
+  },
+  {
+   "id": 16,
+   "shot_start": 361,
+   "object": "marquee arrow sign",
+   "window": [
+    378,
+    405
+   ]
+  },
+  {
+   "id": 17,
+   "shot_start": 361,
+   "object": "arrow bulbs",
+   "window": [
+    389,
+    528
+   ]
+  },
+  {
+   "id": 18,
+   "shot_start": 361,
+   "object": "HIT THIS TREE board",
+   "window": [
+    395,
+    422
+   ]
+  },
+  {
+   "id": 19,
+   "shot_start": 361,
+   "object": "control box light",
+   "window": [
+    405,
+    429
+   ]
+  },
+  {
+   "id": 20,
+   "shot_start": 361,
+   "object": "DON'T placard on rope",
+   "window": [
+    411,
+    458
+   ]
+  },
+  {
+   "id": 21,
+   "shot_start": 361,
+   "object": "sparkle burst",
+   "window": [
+    448,
+    475
+   ]
+  },
+  {
+   "id": 22,
+   "shot_start": 361,
+   "object": "orange hatchback",
+   "window": [
+    466,
+    509
+   ]
+  },
+  {
+   "id": 23,
+   "shot_start": 361,
+   "object": "teal sedan",
+   "window": [
+    479,
+    517
+   ]
+  },
+  {
+   "id": 24,
+   "shot_start": 361,
+   "object": "leaves and debris",
+   "window": [
+    471,
+    527
+   ]
+  },
+  {
+   "id": 25,
+   "shot_start": 517,
+   "object": "truck door",
+   "window": [
+    535,
+    563
+   ]
+  },
+  {
+   "id": 26,
+   "shot_start": 517,
+   "object": "lawn chair",
+   "window": [
+    552,
+    600
+   ]
+  },
+  {
+   "id": 27,
+   "shot_start": 517,
+   "object": "cash bundle (tracked)",
+   "window": [
+    594,
+    625
+   ]
+  },
+  {
+   "id": 28,
+   "shot_start": 517,
+   "object": "cash bundles stream",
+   "window": [
+    594,
+    638
+   ]
+  },
+  {
+   "id": 29,
+   "shot_start": 517,
+   "object": "money pile on lap",
+   "window": [
+    614,
+    668
+   ]
+  },
+  {
+   "id": 30,
+   "shot_start": 517,
+   "object": "loose bills",
+   "window": [
+    620,
+    668
+   ]
+  },
+  {
+   "id": 31,
+   "shot_start": 517,
+   "object": "steam from crashed car",
+   "window": [
+    578,
+    668
+   ]
+  },
+  {
+   "id": 32,
+   "shot_start": 657,
+   "object": "Z sleep FX",
+   "window": [
+    647,
+    675
+   ]
+  },
+  {
+   "id": 33,
+   "shot_start": 688,
+   "object": "sheriff SUV",
+   "window": [
+    676,
+    726
+   ]
+  },
+  {
+   "id": 34,
+   "shot_start": 688,
+   "object": "smoke column",
+   "window": [
+    676,
+    726
+   ]
+  },
+  {
+   "id": 35,
+   "shot_start": 688,
+   "object": "cruiser (rear view)",
+   "window": [
+    703,
+    744
+   ]
+  },
+  {
+   "id": 36,
+   "shot_start": 688,
+   "object": "smoke column",
+   "window": [
+    703,
+    744
+   ]
+  },
+  {
+   "id": 37,
+   "shot_start": 733,
+   "object": "cruiser crawl",
+   "window": [
+    721,
+    827
+   ]
+  },
+  {
+   "id": 38,
+   "shot_start": 733,
+   "object": "radar sign digits 15",
+   "window": [
+    730,
+    754
+   ]
+  },
+  {
+   "id": 39,
+   "shot_start": 816,
+   "object": "cruiser drive-in",
+   "window": [
+    804,
+    836
+   ]
+  },
+  {
+   "id": 40,
+   "shot_start": 816,
+   "object": "cruiser impact recoil pitch",
+   "window": [
+    813,
+    846
+   ]
+  },
+  {
+   "id": 41,
+   "shot_start": 816,
+   "object": "grass debris spray",
+   "window": [
+    814,
+    844
+   ]
+  },
+  {
+   "id": 42,
+   "shot_start": 861,
+   "object": "car door",
+   "window": [
+    852,
+    878
+   ]
+  },
+  {
+   "id": 43,
+   "shot_start": 861,
+   "object": "ground crack lines",
+   "window": [
+    867,
+    895
+   ]
+  },
+  {
+   "id": 44,
+   "shot_start": 861,
+   "object": "asphalt shatter + debris",
+   "window": [
+    873,
+    950
+   ]
+  },
+  {
+   "id": 45,
+   "shot_start": 861,
+   "object": "red rage zigzags",
+   "window": [
+    876,
+    1012
+   ]
+  },
+  {
+   "id": 46,
+   "shot_start": 861,
+   "object": "axe spinning approach",
+   "window": [
+    904,
+    939
+   ]
+  },
+  {
+   "id": 47,
+   "shot_start": 861,
+   "object": "lightning bolt (axe delivery)",
+   "window": [
+    916,
+    943
+   ]
+  },
+  {
+   "id": 48,
+   "shot_start": 861,
+   "object": "orange sparks",
+   "window": [
+    917,
+    948
+   ]
+  },
+  {
+   "id": 49,
+   "shot_start": 939,
+   "object": "axe lightning + impact glow",
+   "window": [
+    936,
+    973
+   ]
+  },
+  {
+   "id": 50,
+   "shot_start": 939,
+   "object": "neon arrow sign",
+   "window": [
+    948,
+    978
+   ]
+  },
+  {
+   "id": 51,
+   "shot_start": 939,
+   "object": "tree uprooted into vortex",
+   "window": [
+    951,
+    984
+   ]
+  },
+  {
+   "id": 52,
+   "shot_start": 939,
+   "object": "vortex ring / sky hole opening",
+   "window": [
+    956,
+    998
+   ]
+  },
+  {
+   "id": 53,
+   "shot_start": 939,
+   "object": "beach umbrella tumbling",
+   "window": [
+    961,
+    1012
+   ]
+  },
+  {
+   "id": 54,
+   "shot_start": 939,
+   "object": "debris chips drifting up",
+   "window": [
+    954,
+    1072
+   ]
+  },
+  {
+   "id": 55,
+   "shot_start": 939,
+   "object": "lawn chair tip-over with tow guy",
+   "window": [
+    1035,
+    1072
+   ]
+  },
+  {
+   "id": 56,
+   "shot_start": 939,
+   "object": "cash/paper flakes",
+   "window": [
+    1033,
+    1081
+   ]
+  },
+  {
+   "id": 57,
+   "shot_start": 1070,
+   "object": "cruiser self-repair (stepped state swaps 1103/1105/1108/1111)",
+   "window": [
+    1091,
+    1124
+   ]
+  },
+  {
+   "id": 58,
+   "shot_start": 1070,
+   "object": "lightbar drop-in",
+   "window": [
+    1099,
+    1124
+   ]
+  },
+  {
+   "id": 59,
+   "shot_start": 1123,
+   "object": "cruiser driving (camera-locked)",
+   "window": [
+    1111,
+    1218
+   ]
+  },
+  {
+   "id": 60,
+   "shot_start": 1123,
+   "object": "road dashes and verge sliding",
+   "window": [
+    1111,
+    1218
+   ]
+  },
+  {
+   "id": 61,
+   "shot_start": 1123,
+   "object": "marquee sign appears in aerial",
+   "window": [
+    1169,
+    1218
+   ]
+  },
+  {
+   "id": 62,
+   "shot_start": 1207,
+   "object": "cruiser drive-in",
+   "window": [
+    1211,
+    1240
+   ]
+  },
+  {
+   "id": 63,
+   "shot_start": 1207,
+   "object": "cruiser pitch-up on stump",
+   "window": [
+    1219,
+    1247
+   ]
+  },
+  {
+   "id": 64,
+   "shot_start": 1207,
+   "object": "cruiser balancing on nose",
+   "window": [
+    1223,
+    1266
+   ]
+  },
+  {
+   "id": 65,
+   "shot_start": 1207,
+   "object": "cruiser topple back",
+   "window": [
+    1242,
+    1270
+   ]
+  },
+  {
+   "id": 66,
+   "shot_start": 1207,
+   "object": "wheels spinning",
+   "window": [
+    1223,
+    1297
+   ]
+  },
+  {
+   "id": 67,
+   "shot_start": 1207,
+   "object": "dust at stump and landing",
+   "window": [
+    1223,
+    1284
+   ]
+  },
+  {
+   "id": 68,
+   "shot_start": 1207,
+   "object": "hood steam",
+   "window": [
+    1263,
+    1302
+   ]
+  },
+  {
+   "id": 69,
+   "shot_start": 1207,
+   "object": "dazed stars around hat",
+   "window": [
+    1264,
+    1302
+   ]
+  },
+  {
+   "id": 70,
+   "shot_start": 1207,
+   "object": "pupil iris mask",
+   "window": [
+    1289,
+    1319
+   ]
+  },
+  {
+   "id": 71,
+   "shot_start": 1308,
+   "object": "wiper single sweep",
+   "window": [
+    1302,
+    1341
+   ]
+  },
+  {
+   "id": 72,
+   "shot_start": 1308,
+   "object": "rain",
+   "window": [
+    1296,
+    1381
+   ]
+  },
+  {
+   "id": 73,
+   "shot_start": 1308,
+   "object": "sign TARGET glow",
+   "window": [
+    1324,
+    1359
+   ]
+  },
+  {
+   "id": 74,
+   "shot_start": 1308,
+   "object": "sign FIXATION glow",
+   "window": [
+    1336,
+    1375
+   ]
+  },
+  {
+   "id": 75,
+   "shot_start": 1370,
+   "object": "cruiser driving away",
+   "window": [
+    1358,
+    1440
+   ]
+  },
+  {
+   "id": 76,
+   "shot_start": 1370,
+   "object": "rain",
+   "window": [
+    1358,
+    1440
+   ]
+  },
+  {
+   "id": 77,
+   "shot_start": 1370,
+   "object": "tree lighthouse beam",
+   "window": [
+    1395,
+    1440
+   ]
+  },
+  {
+   "id": 78,
+   "shot_start": 1429,
+   "object": "lighthouse beam from tree",
+   "window": [
+    1413,
+    1447
+   ]
+  },
+  {
+   "id": 79,
+   "shot_start": 1429,
+   "object": "car (aerial chase)",
+   "window": [
+    1417,
+    1485
+   ]
+  },
+  {
+   "id": 80,
+   "shot_start": 1429,
+   "object": "rain",
+   "window": [
+    1417,
+    1795
+   ]
+  },
+  {
+   "id": 81,
+   "shot_start": 1474,
+   "object": "marquee sign glow/relight of cockpit",
+   "window": [
+    1485,
+    1552
+   ]
+  },
+  {
+   "id": 82,
+   "shot_start": 1474,
+   "object": "sign chase bulbs",
+   "window": [
+    1462,
+    1795
+   ]
+  },
+  {
+   "id": 83,
+   "shot_start": 1474,
+   "object": "wiper",
+   "window": [
+    1523,
+    1560
+   ]
+  },
+  {
+   "id": 84,
+   "shot_start": 1553,
+   "object": "wiper on sheriff windshield",
+   "window": [
+    1563,
+    1601
+   ]
+  },
+  {
+   "id": 85,
+   "shot_start": 1553,
+   "object": "world relight (darken, face stays lit)",
+   "window": [
+    1570,
+    1610
+   ]
+  },
+  {
+   "id": 86,
+   "shot_start": 1639,
+   "object": "wiper",
+   "window": [
+    1642,
+    1680
+   ]
+  },
+  {
+   "id": 87,
+   "shot_start": 1639,
+   "object": "steering wheel",
+   "window": [
+    1677,
+    1733
+   ]
+  },
+  {
+   "id": 88,
+   "shot_start": 1742,
+   "object": "wiper (FG wipe reveal)",
+   "window": [
+    1729,
+    1766
+   ]
+  },
+  {
+   "id": 89,
+   "shot_start": 1742,
+   "object": "speedometer/tach needles",
+   "window": [
+    1733,
+    1766
+   ]
+  },
+  {
+   "id": 90,
+   "shot_start": 1742,
+   "object": "windshield world grade flip warm->cool",
+   "window": [
+    1730,
+    1758
+   ]
+  },
+  {
+   "id": 91,
+   "shot_start": 1755,
+   "object": "sheriff SUV drive-in and stop on stump",
+   "window": [
+    1743,
+    1772
+   ]
+  },
+  {
+   "id": 92,
+   "shot_start": 1755,
+   "object": "SUV rear pitch rise/drop/bounce (tail-light y)",
+   "window": [
+    1746,
+    1790
+   ]
+  },
+  {
+   "id": 93,
+   "shot_start": 1755,
+   "object": "hubcap",
+   "window": [
+    1748,
+    1785
+   ]
+  },
+  {
+   "id": 94,
+   "shot_start": 1755,
+   "object": "water splash at front wheel",
+   "window": [
+    1748,
+    1780
+   ]
+  },
+  {
+   "id": 95,
+   "shot_start": 1755,
+   "object": "green clumps/debris under rear [uncertain]",
+   "window": [
+    1750,
+    1782
+   ]
+  },
+  {
+   "id": 96,
+   "shot_start": 1755,
+   "object": "steam puff above bonnet [uncertain]",
+   "window": [
+    1759,
+    1795
+   ]
+  },
+  {
+   "id": 97,
+   "shot_start": 1755,
+   "object": "headlight beam cone",
+   "window": [
+    1748,
+    1795
+   ]
+  }
+ ]
+}

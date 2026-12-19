@@ -1,0 +1,1923 @@
+{
+ "video": "24_aD73kaL_PtY",
+ "fields": {
+  "actions.anticipation_f": {
+   "ok": 36,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 97.3
+  },
+  "actions.cadence_f": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 0,
+   "rate": 0.0
+  },
+  "actions.elbow_deg": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 7,
+   "rate": 0.0
+  },
+  "actions.end_f": {
+   "ok": 23,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 62.2
+  },
+  "actions.found": {
+   "ok": 37,
+   "compared": 38,
+   "one_sided": 0,
+   "rate": 97.4
+  },
+  "actions.knee_deg": {
+   "ok": 1,
+   "compared": 2,
+   "one_sided": 4,
+   "rate": 50.0
+  },
+  "actions.motion_type": {
+   "ok": 16,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 43.2
+  },
+  "actions.overshoot_f": {
+   "ok": 36,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 97.3
+  },
+  "actions.poses_per_step": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.settle_f": {
+   "ok": 32,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 86.5
+  },
+  "actions.start_f": {
+   "ok": 28,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 75.7
+  },
+  "actions.torso_tilt_deg": {
+   "ok": 2,
+   "compared": 3,
+   "one_sided": 8,
+   "rate": 66.7
+  },
+  "actions.travel_f": {
+   "ok": 19,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 51.4
+  },
+  "assets.blur": {
+   "ok": 70,
+   "compared": 84,
+   "one_sided": 0,
+   "rate": 83.3
+  },
+  "assets.bounces": {
+   "ok": 79,
+   "compared": 84,
+   "one_sided": 0,
+   "rate": 94.0
+  },
+  "assets.class": {
+   "ok": 53,
+   "compared": 84,
+   "one_sided": 0,
+   "rate": 63.1
+  },
+  "assets.easing": {
+   "ok": 41,
+   "compared": 84,
+   "one_sided": 0,
+   "rate": 48.8
+  },
+  "assets.end_f": {
+   "ok": 51,
+   "compared": 84,
+   "one_sided": 0,
+   "rate": 60.7
+  },
+  "assets.found": {
+   "ok": 84,
+   "compared": 98,
+   "one_sided": 0,
+   "rate": 85.7
+  },
+  "assets.loop_f": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 5,
+   "rate": null
+  },
+  "assets.on_twos": {
+   "ok": 84,
+   "compared": 84,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.overshoot": {
+   "ok": 75,
+   "compared": 84,
+   "one_sided": 0,
+   "rate": 89.3
+  },
+  "assets.rot_deg_per_f": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 18,
+   "rate": 0.0
+  },
+  "assets.start_f": {
+   "ok": 60,
+   "compared": 84,
+   "one_sided": 0,
+   "rate": 71.4
+  },
+  "characters.H_px": {
+   "ok": 5,
+   "compared": 13,
+   "one_sided": 0,
+   "rate": 38.5
+  },
+  "characters.arm_class": {
+   "ok": 11,
+   "compared": 14,
+   "one_sided": 0,
+   "rate": 78.6
+  },
+  "characters.arm_thick_px": {
+   "ok": 1,
+   "compared": 2,
+   "one_sided": 7,
+   "rate": 50.0
+  },
+  "characters.eye_size_pct_H": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 5,
+   "rate": 100.0
+  },
+  "characters.eye_spacing_pct_H": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 6,
+   "rate": 100.0
+  },
+  "characters.fingers": {
+   "ok": 14,
+   "compared": 14,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "characters.foot_pct_H": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 4,
+   "rate": 0.0
+  },
+  "characters.hand_pct_H": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 6,
+   "rate": 100.0
+  },
+  "characters.head_aspect": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 6,
+   "rate": null
+  },
+  "characters.leg_class": {
+   "ok": 7,
+   "compared": 14,
+   "one_sided": 0,
+   "rate": 50.0
+  },
+  "characters.leg_len_H": {
+   "ok": 1,
+   "compared": 2,
+   "one_sided": 4,
+   "rate": 50.0
+  },
+  "characters.outline_px": {
+   "ok": 2,
+   "compared": 8,
+   "one_sided": 4,
+   "rate": 25.0
+  },
+  "characters.torso_h_H": {
+   "ok": 3,
+   "compared": 4,
+   "one_sided": 3,
+   "rate": 75.0
+  },
+  "characters.torso_w_H": {
+   "ok": 3,
+   "compared": 4,
+   "one_sided": 3,
+   "rate": 75.0
+  },
+  "characters.total_h_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 6,
+   "rate": null
+  }
+ },
+ "categories": {
+  "actions": {
+   "ok": 230,
+   "compared": 304,
+   "one_sided": 20,
+   "rate": 75.7
+  },
+  "characters": {
+   "ok": 50,
+   "compared": 79,
+   "one_sided": 54,
+   "rate": 63.3
+  },
+  "assets": {
+   "ok": 597,
+   "compared": 771,
+   "one_sided": 23,
+   "rate": 77.4
+  }
+ },
+ "misses": [
+  {
+   "field": "actions.end_f",
+   "item": "action 0 A other (show seed: arm lift + knee shift) f1-7",
+   "A": 7,
+   "B": 4
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 0 A other (show seed: arm lift + knee shift) f1-7",
+   "A": 6,
+   "B": 2
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 1 A other (plant: crouch and place seed) f7-13",
+   "A": 13,
+   "B": 16
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 1 A other (plant: crouch and place seed) f7-13",
+   "A": 5,
+   "B": 10
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 1 A other (plant: crouch and place seed) f7-13",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.torso_tilt_deg",
+   "item": "action 1 A other (plant: crouch and place seed) f7-13",
+   "A": 59,
+   "B": 40
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 2 A react (body) f19-25",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 3 A fall f29-35",
+   "A": 35,
+   "B": 42
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 3 A fall f29-35",
+   "A": 4,
+   "B": 9
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 4 A stand-up f139-150",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 4 A stand-up f139-150",
+   "A": 8,
+   "B": 11
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 4 A stand-up f139-150",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 5 C1 other f378-384",
+   "A": 378,
+   "B": 375
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 5 C1 other f378-384",
+   "A": 384,
+   "B": 378
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 5 C1 other f378-384",
+   "A": 0,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 5 C1 other f378-384",
+   "A": "none",
+   "B": "tween"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 6 C1 reach/grab f426-431",
+   "A": 2,
+   "B": 5
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 6 C1 reach/grab f426-431",
+   "A": 4,
+   "B": 0
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 6 C1 reach/grab f426-431",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 7 C1 turn f437-439",
+   "A": 439,
+   "B": 447
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 7 C1 turn f437-439",
+   "A": 2,
+   "B": 11
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 7 C1 turn f437-439",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 8 C2 pull f410-413",
+   "A": 410,
+   "B": 413
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 8 C2 pull f410-413",
+   "A": 413,
+   "B": 415
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 9 C2 turn f414-417",
+   "A": 414,
+   "B": 416
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 9 C2 turn f414-417",
+   "A": 4,
+   "B": 1
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 9 C2 turn f414-417",
+   "A": "redraw",
+   "B": "snap"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 10 C2 point f418-424",
+   "A": 4,
+   "B": 7
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 10 C2 point f418-424",
+   "A": 3,
+   "B": 0
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 10 C2 point f418-424",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.elbow_deg",
+   "item": "action 10 C2 point f418-424",
+   "A": 140,
+   "B": 160
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 11 C2 other f463-466",
+   "A": 463,
+   "B": 452
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 11 C2 other f463-466",
+   "A": 466,
+   "B": 456
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 11 C2 other f463-466",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 12 C2 react (body) f484-488",
+   "A": 2,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 12 C2 react (body) f484-488",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 13 C3 other f547-552",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 14 C3 reach/grab f562-566",
+   "A": 566,
+   "B": 563
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 15 C3 jump f567-571",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 16 C3 sit f586-590",
+   "A": 590,
+   "B": 592
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 16 C3 sit f586-590",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.knee_deg",
+   "item": "action 16 C3 sit f586-590",
+   "A": 100,
+   "B": 140
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 19 C5 throw f606-626",
+   "A": 606,
+   "B": 603
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 19 C5 throw f606-626",
+   "A": 626,
+   "B": 638
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 19 C5 throw f606-626",
+   "A": 2,
+   "B": 35
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 20 C4 react (body) f667-673",
+   "A": 673,
+   "B": 671
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 20 C4 react (body) f667-673",
+   "A": 4,
+   "B": 0
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 20 C4 react (body) f667-673",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.cadence_f",
+   "item": "action 21 Pedestrian walk f733-771",
+   "A": 11.5,
+   "B": 9.5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 22 Sheriff other (climb out of car) f865-873",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.overshoot_f",
+   "item": "action 23 Sheriff jump f874-880",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 23 Sheriff jump f874-880",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 24 Sheriff react (body) f880-880",
+   "A": 880,
+   "B": 884
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 24 Sheriff react (body) f880-880",
+   "A": 0,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 24 Sheriff react (body) f880-880",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 25 Sheriff catch f928-928",
+   "A": 928,
+   "B": 935
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 25 Sheriff catch f928-928",
+   "A": 1,
+   "B": 7
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 25 Sheriff catch f928-928",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.found",
+   "item": "action 26 Sheriff walk f939-942",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 28 Sheriff strike/hit f944-954",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 30 Tow-truck guy fall f1047-1057",
+   "A": 9,
+   "B": 7
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 30 Tow-truck guy fall f1047-1057",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 32 Deputy reach/grab f1084-1088",
+   "A": 1084,
+   "B": 1086
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 32 Deputy reach/grab f1084-1088",
+   "A": 4,
+   "B": 2
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 32 Deputy reach/grab f1084-1088",
+   "A": "redraw",
+   "B": "snap"
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 33 Deputy other (lean on car) f1103-1103",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 35 Deputy talk-gesture f1112-1116",
+   "A": 1112,
+   "B": 1114
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 36 Sheriff react (body) f1258-1258",
+   "A": 1258,
+   "B": 1262
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 36 Sheriff react (body) f1258-1258",
+   "A": 1,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 36 Sheriff react (body) f1258-1258",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 37 C1 POV driver other (steer) f1689-1704",
+   "A": 1689,
+   "B": 1685
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 37 C1 POV driver other (steer) f1689-1704",
+   "A": 15,
+   "B": 19
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 38 C1 POV driver other (steer back) f1713-1721",
+   "A": 1713,
+   "B": 1716
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 38 C1 POV driver other (steer back) f1713-1721",
+   "A": 8,
+   "B": 5
+  },
+  {
+   "field": "characters.foot_pct_H",
+   "item": "char 0 A farmer (red-white trucker cap, teal sh f1",
+   "A": 18,
+   "B": 30
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 0 A farmer (red-white trucker cap, teal sh f1",
+   "A": 6.5,
+   "B": 12
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 0 A farmer (red-white trucker cap, teal sh f1",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 1 B driver of white SUV (head only, in win f86",
+   "A": 35,
+   "B": 24
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 2 C1 ladder worker f372",
+   "A": 145,
+   "B": 156
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 2 C1 ladder worker f372",
+   "A": 0.99,
+   "B": 1.07
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 2 C1 ladder worker f372",
+   "A": 0.97,
+   "B": 0.75
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 2 C1 ladder worker f372",
+   "A": "curved noodle",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 3 C2 hi-vis worker f420",
+   "A": 118,
+   "B": 124
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 3 C2 hi-vis worker f420",
+   "A": "curved noodle",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 3 C2 hi-vis worker f420",
+   "A": "rigid card",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 4 C3 tow-truck guy f575",
+   "A": 5.5,
+   "B": 8
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 4 C3 tow-truck guy f575",
+   "A": "rigid card",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 6 C5 crashed driver f606",
+   "A": 30,
+   "B": 53
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 7 Sheriff f880",
+   "A": 338,
+   "B": 325
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 7 Sheriff f880",
+   "A": 7,
+   "B": 10
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 7 Sheriff f880",
+   "A": "curved noodle",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 8 Pedestrian visor walker f745",
+   "A": 128,
+   "B": 138
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 8 Pedestrian visor walker f745",
+   "A": 1.1,
+   "B": 0.9
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 8 Pedestrian visor walker f745",
+   "A": 8,
+   "B": 4
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 8 Pedestrian visor walker f745",
+   "A": "curved noodle",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 9 Tow-truck guy f1040",
+   "A": 250,
+   "B": 231
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 9 Tow-truck guy f1040",
+   "A": 7,
+   "B": 12
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 9 Tow-truck guy f1040",
+   "A": "curved noodle",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 10 Deputy f1095",
+   "A": "rigid card",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 11 Sheriff f1135",
+   "A": 246,
+   "B": 300
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 11 Sheriff f1135",
+   "A": 8,
+   "B": 11
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 11 Sheriff f1135",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 13 C1 POV driver (hands only) f1660",
+   "A": 52,
+   "B": 50
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 0 seed (held, dropped in hole) f9-12",
+   "A": 9,
+   "B": 12
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 0 seed (held, dropped in hole) f9-12",
+   "A": "linear",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 0 seed (held, dropped in hole) f9-12",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 1 dirt clumps popping from the hole f13-18",
+   "A": 18,
+   "B": 23
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 1 dirt clumps popping from the hole f13-18",
+   "A": "[uncertain]",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 3 dust cloud at tree landing f25-40",
+   "A": 40,
+   "B": 45
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 3 dust cloud at tree landing f25-40",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 4 white SUV approaching on the road f1-86",
+   "A": 1,
+   "B": 52
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 5 white SUV swerve and side-slide into tre f86-96",
+   "A": 96,
+   "B": 107
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 6 white SUV impact: body crumples, rear li f96-110",
+   "A": 96,
+   "B": 107
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 6 white SUV impact: body crumples, rear li f96-110",
+   "A": 110,
+   "B": 113
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 6 white SUV impact: body crumples, rear li f96-110",
+   "A": "wobble/spring",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 6 white SUV impact: body crumples, rear li f96-110",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.bounces",
+   "item": "asset 6 white SUV impact: body crumples, rear li f96-110",
+   "A": 1,
+   "B": 0
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 7 crash debris and leaves f103-160",
+   "A": 103,
+   "B": 107
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 7 crash debris and leaves f103-160",
+   "A": 160,
+   "B": 140
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 7 crash debris and leaves f103-160",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 8 detached wheel 1: flies off, rolls and r f104-133",
+   "A": 104,
+   "B": 108
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 8 detached wheel 1: flies off, rolls and r f104-133",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 9 wheel 1 topples flat and coin-wobbles f133-140",
+   "A": "fall",
+   "B": "wobble/spring"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 9 wheel 1 topples flat and coin-wobbles f133-140",
+   "A": "ease-in",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 9 wheel 1 topples flat and coin-wobbles f133-140",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 10 yellow leaf lands on the man's face and  f136-150",
+   "A": 136,
+   "B": 122
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 12 blue minivan impact: rear tips up about  f316-328",
+   "A": "ease-out up, ease-in down",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 12 blue minivan impact: rear tips up about  f316-328",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.rot_deg_per_f",
+   "item": "asset 12 blue minivan impact: rear tips up about  f316-328",
+   "A": 4,
+   "B": 5
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 13 wheel 2 pops at impact, rolls left to th f316-353",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 14 sign numeral split-flap 7 -> 0 f340-342",
+   "A": "rigid rotate",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 14 sign numeral split-flap 7 -> 0 f340-342",
+   "A": "snap",
+   "B": "none"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 15 nail-gun sparks f379-383",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 16 marquee arrow sign f390-393",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 17 arrow bulbs f401-516",
+   "A": 516,
+   "B": 528
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 17 arrow bulbs f401-516",
+   "A": "n/a",
+   "B": "none"
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 18 HIT THIS TREE board f407-410",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 19 control box light f417-417",
+   "A": 417,
+   "B": 413
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 19 control box light f417-417",
+   "A": 417,
+   "B": 413
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 19 control box light f417-417",
+   "A": "snap",
+   "B": "none"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 20 DON'T placard on rope f423-446",
+   "A": 446,
+   "B": 438
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 20 DON'T placard on rope f423-446",
+   "A": "fall",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 20 DON'T placard on rope f423-446",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.bounces",
+   "item": "asset 20 DON'T placard on rope f423-446",
+   "A": 1,
+   "B": 0
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 21 sparkle burst f460-463",
+   "A": 460,
+   "B": 448
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 21 sparkle burst f460-463",
+   "A": 463,
+   "B": 461
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 21 sparkle burst f460-463",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 22 orange hatchback f478-497",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 22 orange hatchback f478-497",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.bounces",
+   "item": "asset 22 orange hatchback f478-497",
+   "A": 1,
+   "B": 0
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 23 teal sedan f491-505",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.bounces",
+   "item": "asset 23 teal sedan f491-505",
+   "A": 1,
+   "B": 0
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 24 leaves and debris f483-515",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 25 truck door f547-551",
+   "A": 551,
+   "B": 548
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 25 truck door f547-551",
+   "A": "swing",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 25 truck door f547-551",
+   "A": "ease-out",
+   "B": "none"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 26 lawn chair f564-588",
+   "A": 588,
+   "B": 592
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 26 lawn chair f564-588",
+   "A": "other (pops in, unfolds)",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 26 lawn chair f564-588",
+   "A": "snap",
+   "B": "none"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 27 cash bundle (tracked) f606-613",
+   "A": 606,
+   "B": 612
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 27 cash bundle (tracked) f606-613",
+   "A": 613,
+   "B": 620
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 28 cash bundles stream f606-626",
+   "A": 626,
+   "B": 638
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 28 cash bundles stream f606-626",
+   "A": "particle burst",
+   "B": "stream/flow"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 28 cash bundles stream f606-626",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 29 money pile on lap f626-656",
+   "A": 626,
+   "B": 622
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 29 money pile on lap f626-656",
+   "A": 656,
+   "B": 668
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 29 money pile on lap f626-656",
+   "A": "snap",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 30 loose bills f632-656",
+   "A": 632,
+   "B": 620
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 30 loose bills f632-656",
+   "A": "particle burst",
+   "B": "float/bob"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 30 loose bills f632-656",
+   "A": "float/bob",
+   "B": "linear"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 30 loose bills f632-656",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 31 steam from crashed car f590-656",
+   "A": 590,
+   "B": 578
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 31 steam from crashed car f590-656",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 31 steam from crashed car f590-656",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 31 steam from crashed car f590-656",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 32 Z sleep FX f659-663",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 33 sheriff SUV f688-714",
+   "A": 714,
+   "B": 729
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 33 sheriff SUV f688-714",
+   "A": "ease-in",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 34 smoke column f688-714",
+   "A": 714,
+   "B": 732
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 34 smoke column f688-714",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 34 smoke column f688-714",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 35 cruiser (rear view) f715-732",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 36 smoke column f715-732",
+   "A": 715,
+   "B": 689
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 36 smoke column f715-732",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 37 cruiser crawl f733-815",
+   "A": 815,
+   "B": 770
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 38 radar sign digits 15 f742-742",
+   "A": "scale pop",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 38 radar sign digits 15 f742-742",
+   "A": "snap",
+   "B": "none"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 39 cruiser drive-in f816-824",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 40 cruiser impact recoil pitch f825-834",
+   "A": "wobble/spring",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 41 grass debris spray f826-832",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 42 car door f864-866",
+   "A": "swing",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 42 car door f864-866",
+   "A": "snap",
+   "B": "none"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 43 ground crack lines f879-883",
+   "A": 883,
+   "B": 886
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 43 ground crack lines f879-883",
+   "A": "particle burst",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 43 ground crack lines f879-883",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 44 asphalt shatter + debris f885-938",
+   "A": 938,
+   "B": 950
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 44 asphalt shatter + debris f885-938",
+   "A": "particle burst",
+   "B": "shatter"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 45 red rage zigzags f888-1000",
+   "A": 1000,
+   "B": 1012
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 45 red rage zigzags f888-1000",
+   "A": "linear",
+   "B": "none"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 46 axe spinning approach f916-927",
+   "A": 916,
+   "B": 921
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 46 axe spinning approach f916-927",
+   "A": "[uncertain]",
+   "B": "linear"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 46 axe spinning approach f916-927",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 47 lightning bolt (axe delivery) f928-931",
+   "A": "particle burst",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 47 lightning bolt (axe delivery) f928-931",
+   "A": "snap",
+   "B": "none"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 49 axe lightning + impact glow f948-961",
+   "A": "particle burst",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 49 axe lightning + impact glow f948-961",
+   "A": "snap",
+   "B": "none"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 50 neon arrow sign f960-966",
+   "A": 966,
+   "B": 968
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 50 neon arrow sign f960-966",
+   "A": "wobble/spring",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 51 tree uprooted into vortex f963-972",
+   "A": 972,
+   "B": 974
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 51 tree uprooted into vortex f963-972",
+   "A": "rigid rotate",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 53 beach umbrella tumbling f973-1000",
+   "A": 1000,
+   "B": 984
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 54 debris chips drifting up f966-1060",
+   "A": 1060,
+   "B": 1072
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 55 lawn chair tip-over with tow guy f1047-1060",
+   "A": "fall",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 55 lawn chair tip-over with tow guy f1047-1060",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 56 cash/paper flakes f1045-1069",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 57 cruiser self-repair (stepped state swaps f1103-1112",
+   "A": "other: stepped state swap",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 57 cruiser self-repair (stepped state swaps f1103-1112",
+   "A": "snap",
+   "B": "none"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 58 lightbar drop-in f1111-1112",
+   "A": "rigid rotate",
+   "B": "fall"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 58 lightbar drop-in f1111-1112",
+   "A": "snap",
+   "B": "none"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 60 road dashes and verge sliding f1123-1206",
+   "A": "rigid translate",
+   "B": "stream/flow"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 61 marquee sign appears in aerial f1181-1206",
+   "A": "other: prop reveal",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 61 marquee sign appears in aerial f1181-1206",
+   "A": "n/a",
+   "B": "none"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 62 cruiser drive-in f1223-1228",
+   "A": 1223,
+   "B": 1225
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 62 cruiser drive-in f1223-1228",
+   "A": 1228,
+   "B": 1232
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 62 cruiser drive-in f1223-1228",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 62 cruiser drive-in f1223-1228",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 63 cruiser pitch-up on stump f1231-1235",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 64 cruiser balancing on nose f1235-1254",
+   "A": "damped sway",
+   "B": "none"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 65 cruiser topple back f1254-1258",
+   "A": "fall",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 65 cruiser topple back f1254-1258",
+   "A": "accelerating",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.bounces",
+   "item": "asset 65 cruiser topple back f1254-1258",
+   "A": 1,
+   "B": 0
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 66 wheels spinning f1235-1285",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 67 dust at stump and landing f1235-1272",
+   "A": 1235,
+   "B": 1238
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 67 dust at stump and landing f1235-1272",
+   "A": 1272,
+   "B": 1275
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 67 dust at stump and landing f1235-1272",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 68 hood steam f1275-1290",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 68 hood steam f1275-1290",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 69 dazed stars around hat f1276-1290",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 70 pupil iris mask f1301-1307",
+   "A": "other: shaped iris",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 73 sign TARGET glow f1336-1347",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 74 sign FIXATION glow f1348-1363",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 75 cruiser driving away f1370-1428",
+   "A": 1428,
+   "B": 1405
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 75 cruiser driving away f1370-1428",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 77 tree lighthouse beam f1407-1428",
+   "A": 1407,
+   "B": 1411
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 77 tree lighthouse beam f1407-1428",
+   "A": 1428,
+   "B": 1440
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 77 tree lighthouse beam f1407-1428",
+   "A": "other: light sweep",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 77 tree lighthouse beam f1407-1428",
+   "A": "ease-in",
+   "B": "none"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 78 lighthouse beam from tree f1425-1435",
+   "A": 1425,
+   "B": 1411
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 78 lighthouse beam from tree f1425-1435",
+   "A": 1435,
+   "B": 1447
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 78 lighthouse beam from tree f1425-1435",
+   "A": "rigid rotate",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 78 lighthouse beam from tree f1425-1435",
+   "A": "ease-in-out",
+   "B": "none"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 78 lighthouse beam from tree f1425-1435",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 79 car (aerial chase) f1429-1473",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 80 rain f1429-1783",
+   "A": 1429,
+   "B": 1417
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 80 rain f1429-1783",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 81 marquee sign glow/relight of cockpit f1497-1540",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 82 sign chase bulbs f1474-1783",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 84 wiper on sheriff windshield f1575-1589",
+   "A": "linear",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 85 world relight (darken, face stays lit) f1582-1598",
+   "A": 1582,
+   "B": 1586
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 85 world relight (darken, face stays lit) f1582-1598",
+   "A": 1598,
+   "B": 1592
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 85 world relight (darken, face stays lit) f1582-1598",
+   "A": "ease-in-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 87 steering wheel f1689-1721",
+   "A": 1689,
+   "B": 1685
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 88 wiper (FG wipe reveal) f1741-1754",
+   "A": "ease-in-out",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 89 speedometer/tach needles f1745-1754",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 90 windshield world grade flip warm->cool f1742-1746",
+   "A": 1742,
+   "B": 1744
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 90 windshield world grade flip warm->cool f1742-1746",
+   "A": 1746,
+   "B": 1754
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 92 SUV rear pitch rise/drop/bounce (tail-li f1758-1778",
+   "A": 1758,
+   "B": 1761
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 92 SUV rear pitch rise/drop/bounce (tail-li f1758-1778",
+   "A": 1778,
+   "B": 1770
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 92 SUV rear pitch rise/drop/bounce (tail-li f1758-1778",
+   "A": "bounce",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 92 SUV rear pitch rise/drop/bounce (tail-li f1758-1778",
+   "A": "ease-in",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 93 hubcap f1760-1773",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 94 water splash at front wheel f1760-1768",
+   "A": 1768,
+   "B": 1766
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 95 green clumps/debris under rear [uncertai f1762-1770",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 96 steam puff above bonnet [uncertain] f1771-1783",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 97 headlight beam cone f1760-1783",
+   "A": 1760,
+   "B": 1769
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 97 headlight beam cone f1760-1783",
+   "A": "linear",
+   "B": "none"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 97 headlight beam cone f1760-1783",
+   "A": true,
+   "B": false
+  }
+ ]
+}

@@ -1,0 +1,8635 @@
+[
+ {
+  "video": "03_7xS87iActkU",
+  "id": 0,
+  "measure_frame": 70,
+  "status": "ok",
+  "box": [
+   486,
+   752,
+   706,
+   910
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 233,
+   "head_h_px": 169,
+   "head_aspect": 0.7253,
+   "head_top": 746,
+   "head_bot": 914,
+   "head_cx": 593.5,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    247,
+    244
+   ],
+   "outline_lit_px": 6.638549327850342,
+   "outline_shaded_px": 17.293731689453125,
+   "outline_left_px": 6.638549327850342,
+   "outline_right_px": 17.293731689453125,
+   "outline_n": [
+    13,
+    9
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 12.23,
+   "eye_w_pct_H": 20.6,
+   "eye_spacing_pct_H": 28.65,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.594,
+   "eye_row_pct_head": 68.6,
+   "ink_lab": [
+    48.0,
+    138.0,
+    125.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    56,
+    41,
+    47
+   ],
+   "torso_h_H": 0.3262,
+   "torso_w_H": 0.0086,
+   "torso_leak": false,
+   "torso_color": [
+    142,
+    125,
+    124
+   ],
+   "sole_y": 1087,
+   "leg_len_H": 0.4163,
+   "total_h_H": 1.4635,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 9.0,
+   "leg_class_frame": [
+    "rigid card"
+   ],
+   "foot_pct_H": 7.73,
+   "n_legs_found": 1,
+   "arm_thick_px": 7.79,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": 16.74,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 234.60000610351562,
+   "head_aspect": 0.6819999814033508,
+   "head_top": 754.4877319335938,
+   "head_bot": 914.5004272460938,
+   "outline_lit_px": 6.590698719024658,
+   "outline_shaded_px": 17.586048126220703,
+   "outline_left_px": 6.590698719024658,
+   "outline_right_px": 17.586048126220703,
+   "eye_size_pct_H": 10.649999618530273,
+   "eye_spacing_pct_H": 28.34,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.25999999046325684,
+   "torso_w_H": 0.22589999437332153,
+   "why_legs": "no legs",
+   "arm_thick_px": 20.27,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 1,
+  "measure_frame": 241,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 2,
+  "measure_frame": 345,
+  "status": "ok",
+  "box": [
+   536,
+   994,
+   786,
+   1160
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 259,
+   "head_h_px": 189,
+   "head_aspect": 0.7297,
+   "head_top": 976,
+   "head_bot": 1164,
+   "head_cx": 655.2,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    247,
+    246
+   ],
+   "outline_lit_px": 12.16745901107788,
+   "outline_shaded_px": 13.00203561782837,
+   "outline_left_px": 12.16745901107788,
+   "outline_right_px": 13.00203561782837,
+   "outline_n": [
+    10,
+    10
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 9.46,
+   "eye_w_pct_H": 19.5,
+   "eye_spacing_pct_H": 28.43,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.485,
+   "eye_row_pct_head": 59.7,
+   "ink_lab": [
+    48.5,
+    137.5,
+    127.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    55,
+    40,
+    46
+   ],
+   "torso_h_H": 0.1197,
+   "torso_w_H": 0.0039,
+   "torso_leak": false,
+   "torso_color": [
+    132,
+    135,
+    148
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 259.6000061035156,
+   "head_aspect": 0.5285000205039978,
+   "head_top": 1027.622314453125,
+   "head_bot": 1164.78759765625,
+   "outline_lit_px": 12.782947540283203,
+   "outline_shaded_px": 14.279847145080566,
+   "outline_left_px": 12.782947540283203,
+   "outline_right_px": 14.279847145080566,
+   "eye_size_pct_H": 7.900000095367432,
+   "eye_spacing_pct_H": 27.74,
+   "eye_shape": "wide oval",
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "why_torso": "no torso colour"
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 3,
+  "measure_frame": 380,
+  "status": "ok",
+  "box": [
+   834,
+   880,
+   1002,
+   1006
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 176,
+   "head_h_px": 137,
+   "head_aspect": 0.7784,
+   "head_top": 873,
+   "head_bot": 1009,
+   "head_cx": 915.2,
+   "fill_leak": false,
+   "head_color": [
+    254,
+    247,
+    246
+   ],
+   "outline_lit_px": 3.8130747079849243,
+   "outline_shaded_px": 13.402185440063477,
+   "outline_left_px": 13.402185440063477,
+   "outline_right_px": 3.8130747079849243,
+   "outline_n": [
+    19,
+    12
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 13.92,
+   "eye_w_pct_H": 20.74,
+   "eye_spacing_pct_H": 29.22,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.671,
+   "eye_row_pct_head": 66.3,
+   "ink_lab": [
+    49.0,
+    139.0,
+    123.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    55,
+    41,
+    49
+   ],
+   "torso_h_H": 0.233,
+   "torso_w_H": 0.0341,
+   "torso_leak": false,
+   "torso_color": [
+    54,
+    125,
+    122
+   ],
+   "sole_y": 1112,
+   "leg_len_H": 0.3523,
+   "total_h_H": 1.358,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 7.0,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 7.95,
+   "n_legs_found": 1,
+   "arm_thick_px": 7.0,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": 15.91,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 178.10000610351562,
+   "head_aspect": 0.541100025177002,
+   "head_top": 914.08154296875,
+   "head_bot": 1010.476806640625,
+   "outline_lit_px": 4.897674560546875,
+   "outline_shaded_px": 14.193023681640625,
+   "outline_left_px": 14.193023681640625,
+   "outline_right_px": 4.897674560546875,
+   "eye_size_pct_H": 4.769999980926514,
+   "eye_spacing_pct_H": 25.54,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.651199996471405,
+   "torso_w_H": 0.5781999826431274,
+   "why_legs": "no legs",
+   "arm_thick_px": 11.69,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 4,
+  "measure_frame": 380,
+  "status": "ok",
+  "box": [
+   834,
+   880,
+   1002,
+   1006
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 176,
+   "head_h_px": 137,
+   "head_aspect": 0.7784,
+   "head_top": 873,
+   "head_bot": 1009,
+   "head_cx": 915.2,
+   "fill_leak": false,
+   "head_color": [
+    254,
+    247,
+    246
+   ],
+   "outline_lit_px": 3.8130747079849243,
+   "outline_shaded_px": 13.402185440063477,
+   "outline_left_px": 13.402185440063477,
+   "outline_right_px": 3.8130747079849243,
+   "outline_n": [
+    19,
+    12
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 13.92,
+   "eye_w_pct_H": 20.74,
+   "eye_spacing_pct_H": 29.22,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.671,
+   "eye_row_pct_head": 66.3,
+   "ink_lab": [
+    49.0,
+    139.0,
+    123.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    55,
+    41,
+    49
+   ],
+   "torso_h_H": 0.233,
+   "torso_w_H": 0.0341,
+   "torso_leak": false,
+   "torso_color": [
+    54,
+    125,
+    122
+   ],
+   "sole_y": 1112,
+   "leg_len_H": 0.3523,
+   "total_h_H": 1.358,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 7.0,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 7.95,
+   "n_legs_found": 1,
+   "arm_thick_px": 7.0,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": 15.91,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 178.10000610351562,
+   "head_aspect": 0.541100025177002,
+   "head_top": 914.08154296875,
+   "head_bot": 1010.476806640625,
+   "outline_lit_px": 4.897674560546875,
+   "outline_shaded_px": 14.193023681640625,
+   "outline_left_px": 14.193023681640625,
+   "outline_right_px": 4.897674560546875,
+   "eye_size_pct_H": 4.769999980926514,
+   "eye_spacing_pct_H": 25.54,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.651199996471405,
+   "torso_w_H": 0.5781999826431274,
+   "why_legs": "no legs",
+   "arm_thick_px": 11.6,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 5,
+  "measure_frame": 413,
+  "status": "ok",
+  "box": [
+   416,
+   766,
+   644,
+   942
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 238,
+   "head_h_px": 186,
+   "head_aspect": 0.7815,
+   "head_top": 760,
+   "head_bot": 945,
+   "head_cx": 527.8,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    243,
+    241
+   ],
+   "outline_lit_px": 7.323188781738281,
+   "outline_shaded_px": 16.19210433959961,
+   "outline_left_px": 7.323188781738281,
+   "outline_right_px": 16.19210433959961,
+   "outline_n": [
+    15,
+    17
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 10.5,
+   "eye_w_pct_H": 19.75,
+   "eye_spacing_pct_H": 27.86,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.532,
+   "eye_row_pct_head": 64.6,
+   "ink_lab": [
+    54.0,
+    136.5,
+    124.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    61,
+    44,
+    54
+   ],
+   "torso_h_H": 0.3782,
+   "torso_w_H": 0.0168,
+   "torso_leak": false,
+   "torso_color": [
+    206,
+    165,
+    95
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 238.0,
+   "head_aspect": 0.6172999739646912,
+   "head_top": 798.5462646484375,
+   "head_bot": 945.4711303710938,
+   "outline_lit_px": 7.389923572540283,
+   "outline_shaded_px": 16.180622100830078,
+   "outline_left_px": 7.389923572540283,
+   "outline_right_px": 16.180622100830078,
+   "eye_size_pct_H": 10.5,
+   "eye_spacing_pct_H": 27.94,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.3066999912261963,
+   "torso_w_H": 0.17229999601840973,
+   "why_legs": "no legs",
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 6,
+  "measure_frame": 615,
+  "status": "ok",
+  "box": [
+   236,
+   878,
+   496,
+   1052
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 269,
+   "head_h_px": 184,
+   "head_aspect": 0.684,
+   "head_top": 873,
+   "head_bot": 1056,
+   "head_cx": 372.7,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    247,
+    244
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": null,
+   "outline_right_px": 13.730523586273193,
+   "outline_n": [
+    2,
+    6
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": 15.06,
+   "eye_w_pct_H": 19.52,
+   "eye_spacing_pct_H": 25.25,
+   "eye_shape": "round",
+   "eye_aspect": 0.771,
+   "eye_row_pct_head": 70.1,
+   "ink_lab": [
+    50.0,
+    138.0,
+    122.5
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    55,
+    41,
+    48
+   ],
+   "torso_h_H": 0.5279,
+   "torso_w_H": 0.29,
+   "torso_leak": false,
+   "torso_color": [
+    41,
+    177,
+    168
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 12.39,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 17.84,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 267.8999938964844,
+   "head_aspect": 0.5203999876976013,
+   "head_top": 917.6720581054688,
+   "head_bot": 1057.0926513671875,
+   "outline_lit_px": 13.931396484375,
+   "outline_shaded_px": 19.0775203704834,
+   "outline_left_px": 19.0775203704834,
+   "outline_right_px": 13.931396484375,
+   "eye_size_pct_H": 15.119999885559082,
+   "eye_spacing_pct_H": 25.38,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.8062999844551086,
+   "torso_w_H": 0.36579999327659607,
+   "sole_y": 1683.0,
+   "leg_len_H": 1.5304,
+   "total_h_H": 2.8567,
+   "leg_thick_px": 16.0,
+   "leg_class_frame": [
+    "jointed 2-segment"
+   ],
+   "foot_pct_H": 17.540000915527344,
+   "arm_thick_px": 16.39,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 4.730000019073486
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 7,
+  "measure_frame": 706,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 8,
+  "measure_frame": 754,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 9,
+  "measure_frame": 815,
+  "status": "ok",
+  "box": [
+   454,
+   766,
+   622,
+   896
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 178,
+   "head_h_px": 139,
+   "head_aspect": 0.7809,
+   "head_top": 761,
+   "head_bot": 899,
+   "head_cx": 537.2,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    247,
+    244
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": 7.5727314949035645,
+   "outline_right_px": null,
+   "outline_n": [
+    4,
+    2
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": 6.46,
+   "eye_w_pct_H": 18.54,
+   "eye_spacing_pct_H": 26.22,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.348,
+   "eye_row_pct_head": 88.8,
+   "ink_lab": [
+    46.0,
+    135.5,
+    131.5
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    55,
+    40,
+    43
+   ],
+   "torso_h_H": 0.3539,
+   "torso_w_H": 0.1798,
+   "torso_leak": false,
+   "torso_color": [
+    215,
+    208,
+    220
+   ],
+   "sole_y": 993,
+   "leg_len_H": 0.1742,
+   "total_h_H": 1.3034,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 9.0,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 37.08,
+   "n_legs_found": 1,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 178.3000030517578,
+   "head_aspect": 0.7390999794006348,
+   "head_top": 766.7586059570312,
+   "head_bot": 898.5482788085938,
+   "outline_lit_px": 4.0,
+   "outline_shaded_px": 4.146124362945557,
+   "outline_left_px": 4.146124362945557,
+   "outline_right_px": 4.0,
+   "eye_size_pct_H": 3.0799999237060547,
+   "eye_spacing_pct_H": 28.32,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.34769999980926514,
+   "torso_w_H": 0.2524000108242035,
+   "why_legs": "no legs",
+   "arm_thick_px": 78.16,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 10,
+  "measure_frame": 905,
+  "status": "identity head not found at measure_frame"
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 12,
+  "measure_frame": 960,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 11,
+  "measure_frame": 1018,
+  "status": "ok",
+  "box": [
+   624,
+   884,
+   902,
+   1074
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 290,
+   "head_h_px": 199,
+   "head_aspect": 0.6862,
+   "head_top": 879,
+   "head_bot": 1077,
+   "head_cx": 762.0,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    247,
+    244
+   ],
+   "outline_lit_px": 7.0652899742126465,
+   "outline_shaded_px": 20.80864143371582,
+   "outline_left_px": 7.0652899742126465,
+   "outline_right_px": 20.80864143371582,
+   "outline_n": [
+    10,
+    7
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 13.97,
+   "eye_w_pct_H": 20.34,
+   "eye_spacing_pct_H": 28.21,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.686,
+   "eye_row_pct_head": 69.7,
+   "ink_lab": [
+    47.0,
+    136.0,
+    125.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    55,
+    41,
+    46
+   ],
+   "torso_h_H": 1.869,
+   "torso_w_H": 1.2138,
+   "torso_leak": false,
+   "torso_color": [
+    135,
+    89,
+    86
+   ],
+   "sole_y": 1727,
+   "leg_len_H": 0.3724,
+   "total_h_H": 2.9241,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 16.59,
+   "leg_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "foot_pct_H": 10.17,
+   "n_legs_found": 2,
+   "arm_thick_px": 24.17,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 327.0,
+   "head_aspect": 0.5809000134468079,
+   "head_top": 887.4762573242188,
+   "head_bot": 1077.4368896484375,
+   "outline_lit_px": 3.7961244583129883,
+   "outline_shaded_px": 13.186821937561035,
+   "outline_left_px": 3.7961244583129883,
+   "outline_right_px": 13.186821937561035,
+   "eye_size_pct_H": 12.229999542236328,
+   "eye_spacing_pct_H": 24.46,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.8104000091552734,
+   "torso_w_H": 1.9050999879837036,
+   "sole_y": 1431.0,
+   "leg_len_H": 0.2722,
+   "total_h_H": 1.6621,
+   "leg_thick_px": 13.04,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 16.65999984741211,
+   "arm_thick_px": 36.08,
+   "arm_class_frame": [
+    "rigid card",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 13,
+  "measure_frame": 1063,
+  "status": "ok",
+  "box": [
+   194,
+   900,
+   396,
+   1056
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 211,
+   "head_h_px": 167,
+   "head_aspect": 0.7915,
+   "head_top": 893,
+   "head_bot": 1059,
+   "head_cx": 293.8,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    247,
+    244
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": null,
+   "outline_right_px": 13.557106971740723,
+   "outline_n": [
+    2,
+    3
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": 5.21,
+   "eye_w_pct_H": 18.25,
+   "eye_spacing_pct_H": 28.24,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.286,
+   "eye_row_pct_head": 60.0,
+   "ink_lab": [
+    50.0,
+    138.0,
+    129.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    56,
+    41,
+    48
+   ],
+   "torso_h_H": 0.4929,
+   "torso_w_H": 0.0758,
+   "torso_leak": false,
+   "torso_color": [
+    211,
+    167,
+    76
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 209.89999389648438,
+   "head_aspect": 0.7523000240325928,
+   "head_top": 901.5750732421875,
+   "head_bot": 1059.4951171875,
+   "outline_lit_px": 1.848449945449829,
+   "outline_shaded_px": 1.8976749181747437,
+   "outline_left_px": 1.8976749181747437,
+   "outline_right_px": 1.848449945449829,
+   "eye_size_pct_H": 3.0999999046325684,
+   "eye_spacing_pct_H": 27.63,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.2524999976158142,
+   "torso_w_H": 0.17149999737739563,
+   "why_legs": "no legs",
+   "arm_thick_px": 14.49,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 14,
+  "measure_frame": 1063,
+  "status": "ok",
+  "box": [
+   194,
+   900,
+   396,
+   1056
+  ],
+  "identity_ok": false,
+  "A": {
+   "status": "ok",
+   "H_px": 211,
+   "head_h_px": 167,
+   "head_aspect": 0.7915,
+   "head_top": 893,
+   "head_bot": 1059,
+   "head_cx": 293.8,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    247,
+    244
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": null,
+   "outline_right_px": 13.557106971740723,
+   "outline_n": [
+    2,
+    3
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": 5.21,
+   "eye_w_pct_H": 18.25,
+   "eye_spacing_pct_H": 28.24,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.286,
+   "eye_row_pct_head": 60.0,
+   "ink_lab": [
+    50.0,
+    138.0,
+    129.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    56,
+    41,
+    48
+   ],
+   "torso_h_H": 0.4929,
+   "torso_w_H": 0.0758,
+   "torso_leak": false,
+   "torso_color": [
+    211,
+    167,
+    76
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 209.89999389648438,
+   "head_aspect": 0.7523000240325928,
+   "head_top": 901.5750732421875,
+   "head_bot": 1059.4951171875,
+   "outline_lit_px": 1.848449945449829,
+   "outline_shaded_px": 1.8976749181747437,
+   "outline_left_px": 1.8976749181747437,
+   "outline_right_px": 1.848449945449829,
+   "eye_size_pct_H": 3.0999999046325684,
+   "eye_spacing_pct_H": 27.63,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.2524999976158142,
+   "torso_w_H": 0.17149999737739563,
+   "why_legs": "no legs",
+   "arm_thick_px": 14.4,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 16,
+  "measure_frame": 1075,
+  "status": "ok",
+  "box": [
+   272,
+   914,
+   462,
+   1040
+  ],
+  "identity_ok": false,
+  "A": {
+   "status": "ok",
+   "H_px": 198,
+   "head_h_px": 137,
+   "head_aspect": 0.6919,
+   "head_top": 908,
+   "head_bot": 1044,
+   "head_cx": 365.9,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    247,
+    244
+   ],
+   "outline_lit_px": 5.0275304317474365,
+   "outline_shaded_px": 13.062644958496094,
+   "outline_left_px": 5.0275304317474365,
+   "outline_right_px": 13.062644958496094,
+   "outline_n": [
+    4,
+    6
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 11.11,
+   "eye_w_pct_H": 19.95,
+   "eye_spacing_pct_H": 28.24,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.557,
+   "eye_row_pct_head": 65.6,
+   "ink_lab": [
+    50.0,
+    137.0,
+    128.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    56,
+    40,
+    48
+   ],
+   "torso_h_H": 0.3939,
+   "torso_w_H": 0.0202,
+   "torso_leak": false,
+   "torso_color": [
+    199,
+    168,
+    118
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 202.89999389648438,
+   "head_aspect": 0.6304000020027161,
+   "head_top": 916.5953369140625,
+   "head_bot": 1044.4766845703125,
+   "outline_lit_px": 5.793798923492432,
+   "outline_shaded_px": 7.74302339553833,
+   "outline_left_px": 5.793798923492432,
+   "outline_right_px": 7.74302339553833,
+   "eye_size_pct_H": 9.859999656677246,
+   "eye_spacing_pct_H": 27.36,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.8528000116348267,
+   "torso_w_H": 0.5914999842643738,
+   "sole_y": 1495.0,
+   "leg_len_H": 1.3704,
+   "total_h_H": 2.8512,
+   "leg_thick_px": 21.19,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 42.88999938964844,
+   "arm_thick_px": 22.76,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 10.770000457763672
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 15,
+  "measure_frame": 1125,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 17,
+  "measure_frame": 1350,
+  "status": "ok",
+  "box": [
+   228,
+   780,
+   534,
+   988
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 312,
+   "head_h_px": 220,
+   "head_aspect": 0.7051,
+   "head_top": 773,
+   "head_bot": 992,
+   "head_cx": 372.9,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    247,
+    244
+   ],
+   "outline_lit_px": 16.202333450317383,
+   "outline_shaded_px": 18.109455108642578,
+   "outline_left_px": 16.202333450317383,
+   "outline_right_px": 18.109455108642578,
+   "outline_n": [
+    16,
+    5
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 4.01,
+   "eye_w_pct_H": 20.19,
+   "eye_spacing_pct_H": 27.57,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.198,
+   "eye_row_pct_head": 72.5,
+   "ink_lab": [
+    49.0,
+    139.0,
+    127.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    56,
+    41,
+    48
+   ],
+   "torso_h_H": 0.6442,
+   "torso_w_H": 0.1538,
+   "torso_leak": false,
+   "torso_color": [
+    31,
+    125,
+    123
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 14.39,
+   "arm_class_frame": [
+    "curved noodle",
+    "rigid card"
+   ],
+   "hand_pct_H": 13.46,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 313.6000061035156,
+   "head_aspect": 0.49480000138282776,
+   "head_top": 837.5146484375,
+   "head_bot": 992.6951904296875,
+   "outline_lit_px": 16.803295135498047,
+   "outline_shaded_px": 19.60000991821289,
+   "outline_left_px": 16.803295135498047,
+   "outline_right_px": 19.60000991821289,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.2583000063896179,
+   "torso_w_H": 0.15309999883174896,
+   "sole_y": 1289.0,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "why_legs": "sole not seen",
+   "leg_thick_px": 19.51,
+   "leg_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "foot_pct_H": 45.77000045776367,
+   "arm_thick_px": 9.48,
+   "arm_class_frame": [
+    "rigid card"
+   ],
+   "hand_pct_H": 4.46999979019165
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 18,
+  "measure_frame": 1350,
+  "status": "ok",
+  "box": [
+   594,
+   606,
+   822,
+   770
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 237,
+   "head_h_px": 176,
+   "head_aspect": 0.7426,
+   "head_top": 599,
+   "head_bot": 774,
+   "head_cx": 706.3,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    247,
+    244
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": 16.6276273727417,
+   "outline_right_px": null,
+   "outline_n": [
+    4,
+    2
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": 13.08,
+   "eye_w_pct_H": 9.92,
+   "eye_spacing_pct_H": 28.08,
+   "eye_shape": "tall oval",
+   "eye_aspect": 1.319,
+   "eye_row_pct_head": 62.2,
+   "ink_lab": [
+    55.0,
+    136.5,
+    128.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    57,
+    41,
+    49
+   ],
+   "torso_h_H": 0.4051,
+   "torso_w_H": 0.0464,
+   "torso_leak": false,
+   "torso_color": [
+    210,
+    167,
+    76
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 237.6999969482422,
+   "head_aspect": 0.7078999876976013,
+   "head_top": 606.43994140625,
+   "head_bot": 774.7171020507812,
+   "outline_lit_px": 2.5468997955322266,
+   "outline_shaded_px": 3.6992244720458984,
+   "outline_left_px": 3.6992244720458984,
+   "outline_right_px": 2.5468997955322266,
+   "eye_size_pct_H": 3.7899999618530273,
+   "eye_spacing_pct_H": 30.5,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.2565999925136566,
+   "torso_w_H": 0.17249999940395355,
+   "why_legs": "no legs",
+   "arm_thick_px": 15.98,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 19,
+  "measure_frame": 1564,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 20,
+  "measure_frame": 1625,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 21,
+  "measure_frame": 1666,
+  "status": "ok",
+  "box": [
+   298,
+   402,
+   720,
+   698
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 433,
+   "head_h_px": 305,
+   "head_aspect": 0.7044,
+   "head_top": 397,
+   "head_bot": 701,
+   "head_cx": 506.5,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    247,
+    244
+   ],
+   "outline_lit_px": 20.613390922546387,
+   "outline_shaded_px": 24.74777603149414,
+   "outline_left_px": 20.613390922546387,
+   "outline_right_px": 24.74777603149414,
+   "outline_n": [
+    14,
+    8
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 24.71,
+   "eye_w_pct_H": 24.71,
+   "eye_spacing_pct_H": 28.66,
+   "eye_shape": "ring",
+   "eye_aspect": 1.0,
+   "eye_row_pct_head": 65.2,
+   "ink_lab": [
+    49.0,
+    138.0,
+    125.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    57,
+    41,
+    47
+   ],
+   "torso_h_H": 0.6074,
+   "torso_w_H": 0.1617,
+   "torso_leak": false,
+   "torso_color": [
+    41,
+    170,
+    164
+   ],
+   "sole_y": 1194,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": true,
+   "why_legs": "sole not seen (frame bottom or caption)",
+   "leg_thick_px": 35.0,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 8.78,
+   "n_legs_found": 1,
+   "arm_thick_px": 13.0,
+   "arm_class_frame": [
+    "rigid card",
+    "rigid card"
+   ],
+   "hand_pct_H": 12.47,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 433.8999938964844,
+   "head_aspect": 0.5378000140190125,
+   "head_top": 468.0196533203125,
+   "head_bot": 701.3552856445312,
+   "outline_lit_px": 18.775970458984375,
+   "outline_shaded_px": 26.513568878173828,
+   "outline_left_px": 18.775970458984375,
+   "outline_right_px": 26.513568878173828,
+   "eye_size_pct_H": 2.880000114440918,
+   "eye_spacing_pct_H": 26.16,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.3203999996185303,
+   "torso_w_H": 0.49320000410079956,
+   "why_legs": "no legs",
+   "arm_thick_px": 24.36,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 4.429999828338623
+  }
+ },
+ {
+  "video": "03_7xS87iActkU",
+  "id": 22,
+  "measure_frame": 1955,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 0,
+  "measure_frame": 57,
+  "status": "ok",
+  "box": [
+   562,
+   1188,
+   618,
+   1246
+  ],
+  "identity_ok": false,
+  "A": {
+   "status": "ok",
+   "H_px": 66,
+   "head_h_px": 67,
+   "head_aspect": 1.0152,
+   "head_top": 1183,
+   "head_bot": 1249,
+   "head_cx": 589.3,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    216,
+    182
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": null,
+   "outline_right_px": null,
+   "outline_n": [
+    0,
+    0
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_thr": 70.0,
+   "outline_color": [
+    46,
+    22,
+    22
+   ],
+   "torso_h_H": 1.2424,
+   "torso_w_H": 2.7121,
+   "torso_leak": false,
+   "torso_color": [
+    251,
+    214,
+    173
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 61.5,
+   "head_aspect": 0.37720000743865967,
+   "head_top": 1226.4493408203125,
+   "head_bot": 1249.652587890625,
+   "outline_lit_px": 3.44612455368042,
+   "outline_shaded_px": 3.4972870349884033,
+   "outline_left_px": 3.44612455368042,
+   "outline_right_px": 3.4972870349884033,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 1.3167999982833862,
+   "torso_w_H": 1.6907000541687012,
+   "why_legs": "no legs",
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 1,
+  "measure_frame": 110,
+  "status": "ok",
+  "box": [
+   208,
+   660,
+   678,
+   1034
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 478,
+   "head_h_px": 386,
+   "head_aspect": 0.8075,
+   "head_top": 652,
+   "head_bot": 1037,
+   "head_cx": 437.1,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    235,
+    210
+   ],
+   "outline_lit_px": 16.87257480621338,
+   "outline_shaded_px": 33.05688285827637,
+   "outline_left_px": 33.05688285827637,
+   "outline_right_px": 16.87257480621338,
+   "outline_n": [
+    22,
+    20
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 8.26,
+   "eye_w_pct_H": 18.62,
+   "eye_spacing_pct_H": 28.23,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.444,
+   "eye_row_pct_head": 58.9,
+   "ink_lab": [
+    30.0,
+    138.0,
+    122.0
+   ],
+   "ink_thr": 87.5,
+   "outline_color": [
+    43,
+    25,
+    31
+   ],
+   "torso_h_H": 0.3138,
+   "torso_w_H": 0.1674,
+   "torso_leak": false,
+   "torso_color": [
+    24,
+    39,
+    74
+   ],
+   "sole_y": 1319,
+   "leg_len_H": 0.2762,
+   "total_h_H": 1.3954,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 12.29,
+   "leg_class_frame": [
+    "curved noodle",
+    null
+   ],
+   "foot_pct_H": 3.77,
+   "n_legs_found": 2,
+   "arm_thick_px": 48.0,
+   "arm_class_frame": [
+    "jointed 2-segment",
+    "curved noodle"
+   ],
+   "hand_pct_H": 11.61,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 478.0,
+   "head_aspect": 0.7767000198364258,
+   "head_top": 666.1272583007812,
+   "head_bot": 1037.412109375,
+   "outline_lit_px": 11.435272216796875,
+   "outline_shaded_px": 32.299224853515625,
+   "outline_left_px": 32.299224853515625,
+   "outline_right_px": 11.435272216796875,
+   "eye_size_pct_H": 3.140000104904175,
+   "eye_spacing_pct_H": 28.35,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.8744000196456909,
+   "torso_w_H": 0.8325999975204468,
+   "why_legs": "no legs",
+   "arm_thick_px": 113.45,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 4.920000076293945
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 2,
+  "measure_frame": 150,
+  "status": "ok",
+  "box": [
+   434,
+   718,
+   748,
+   924
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 323,
+   "head_h_px": 216,
+   "head_aspect": 0.6687,
+   "head_top": 713,
+   "head_bot": 928,
+   "head_cx": 588.5,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    250,
+    247
+   ],
+   "outline_lit_px": 9.054251670837402,
+   "outline_shaded_px": 22.997079849243164,
+   "outline_left_px": 9.054251670837402,
+   "outline_right_px": 22.997079849243164,
+   "outline_n": [
+    10,
+    9
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 9.75,
+   "eye_w_pct_H": 17.8,
+   "eye_spacing_pct_H": 27.88,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.548,
+   "eye_row_pct_head": 76.5,
+   "ink_lab": [
+    79.0,
+    134.0,
+    126.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    62,
+    48,
+    54
+   ],
+   "torso_h_H": 0.2322,
+   "torso_w_H": 0.0433,
+   "torso_leak": false,
+   "torso_color": [
+    90,
+    115,
+    193
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 9.0,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 391.1000061035156,
+   "head_aspect": 0.43220001459121704,
+   "head_top": 759.9962158203125,
+   "head_bot": 929.0335693359375,
+   "outline_lit_px": 8.689148902893066,
+   "outline_shaded_px": 24.219770431518555,
+   "outline_left_px": 8.689148902893066,
+   "outline_right_px": 24.219770431518555,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "why_torso": "no torso colour"
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 3,
+  "measure_frame": 320,
+  "status": "ok",
+  "box": [
+   402,
+   1004,
+   786,
+   1258
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 392,
+   "head_h_px": 261,
+   "head_aspect": 0.6658,
+   "head_top": 999,
+   "head_bot": 1259,
+   "head_cx": 589.3,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    213,
+    131
+   ],
+   "outline_lit_px": 8.063063144683838,
+   "outline_shaded_px": 26.14003562927246,
+   "outline_left_px": 26.14003562927246,
+   "outline_right_px": 8.063063144683838,
+   "outline_n": [
+    11,
+    10
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 14.8,
+   "eye_w_pct_H": 20.15,
+   "eye_spacing_pct_H": 28.57,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.734,
+   "eye_row_pct_head": 67.8,
+   "ink_lab": [
+    28.0,
+    139.0,
+    134.0
+   ],
+   "ink_thr": 85.2,
+   "outline_color": [
+    48,
+    21,
+    7
+   ],
+   "torso_h_H": 0.2577,
+   "torso_w_H": 0.0026,
+   "torso_leak": false,
+   "torso_color": [
+    160,
+    160,
+    160
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 384.5,
+   "head_aspect": 0.6312000155448914,
+   "head_top": 1019.5946044921875,
+   "head_bot": 1262.29248046875,
+   "outline_lit_px": 9.447286605834961,
+   "outline_shaded_px": 22.94380760192871,
+   "outline_left_px": 22.94380760192871,
+   "outline_right_px": 9.447286605834961,
+   "eye_size_pct_H": 15.09000015258789,
+   "eye_spacing_pct_H": 29.13,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.2939000129699707,
+   "torso_w_H": 0.3303000032901764,
+   "why_legs": "no legs",
+   "arm_thick_px": 84.44,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 4,
+  "measure_frame": 400,
+  "status": "ok",
+  "box": [
+   294,
+   848,
+   488,
+   978
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 202,
+   "head_h_px": 137,
+   "head_aspect": 0.6782,
+   "head_top": 843,
+   "head_bot": 979,
+   "head_cx": 385.9,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    212,
+    132
+   ],
+   "outline_lit_px": 4.578721046447754,
+   "outline_shaded_px": 15.042457580566406,
+   "outline_left_px": 15.042457580566406,
+   "outline_right_px": 4.578721046447754,
+   "outline_n": [
+    11,
+    9
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 14.11,
+   "eye_w_pct_H": 10.4,
+   "eye_spacing_pct_H": 29.3,
+   "eye_shape": "tall oval",
+   "eye_aspect": 1.357,
+   "eye_row_pct_head": 77.5,
+   "ink_lab": [
+    26.0,
+    139.0,
+    136.5
+   ],
+   "ink_thr": 82.7,
+   "outline_color": [
+    48,
+    19,
+    3
+   ],
+   "torso_h_H": 0.8515,
+   "torso_w_H": 0.4653,
+   "torso_leak": false,
+   "torso_color": [
+    7,
+    159,
+    162
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 14.79,
+   "arm_class_frame": [
+    "curved noodle",
+    null
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 211.39999389648438,
+   "head_aspect": 0.4327999949455261,
+   "head_top": 890.919921875,
+   "head_bot": 982.3870239257812,
+   "outline_lit_px": 5.04534912109375,
+   "outline_shaded_px": 13.746901512145996,
+   "outline_left_px": 13.746901512145996,
+   "outline_right_px": 5.04534912109375,
+   "eye_size_pct_H": 3.309999942779541,
+   "eye_spacing_pct_H": 10.17,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.927299976348877,
+   "torso_w_H": 0.3075000047683716,
+   "why_legs": "no legs",
+   "arm_thick_px": 21.71,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 6,
+  "measure_frame": 432,
+  "status": "ok",
+  "box": [
+   328,
+   728,
+   742,
+   1052
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 423,
+   "head_h_px": 334,
+   "head_aspect": 0.7896,
+   "head_top": 721,
+   "head_bot": 1054,
+   "head_cx": 532.3,
+   "fill_leak": false,
+   "head_color": [
+    231,
+    229,
+    230
+   ],
+   "outline_lit_px": 13.787405014038086,
+   "outline_shaded_px": 27.063549041748047,
+   "outline_left_px": 13.787405014038086,
+   "outline_right_px": 27.063549041748047,
+   "outline_n": [
+    24,
+    19
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 8.51,
+   "eye_w_pct_H": 18.2,
+   "eye_spacing_pct_H": 27.04,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.468,
+   "eye_row_pct_head": 60.3,
+   "ink_lab": [
+    24.0,
+    137.0,
+    122.0
+   ],
+   "ink_thr": 84.2,
+   "outline_color": [
+    33,
+    22,
+    35
+   ],
+   "torso_h_H": 0.3381,
+   "torso_w_H": 0.922,
+   "torso_leak": false,
+   "torso_color": [
+    155,
+    50,
+    57
+   ],
+   "sole_y": 1319,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": true,
+   "why_legs": "sole not seen (frame bottom or caption)",
+   "leg_thick_px": 13.0,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 15.6,
+   "n_legs_found": 1,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 595.2000122070312,
+   "head_aspect": 0.36579999327659607,
+   "head_top": 859.9857177734375,
+   "head_bot": 1077.698974609375,
+   "outline_lit_px": 12.034497261047363,
+   "outline_shaded_px": 31.432567596435547,
+   "outline_left_px": 12.034497261047363,
+   "outline_right_px": 31.432567596435547,
+   "eye_size_pct_H": 2.0999999046325684,
+   "eye_spacing_pct_H": 10.75,
+   "eye_shape": "wide oval",
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "why_torso": "leak"
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 5,
+  "measure_frame": 590,
+  "status": "ok",
+  "box": [
+   196,
+   732,
+   968,
+   1262
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 774,
+   "head_h_px": 543,
+   "head_aspect": 0.7016,
+   "head_top": 726,
+   "head_bot": 1268,
+   "head_cx": 577.7,
+   "fill_leak": false,
+   "head_color": [
+    229,
+    230,
+    233
+   ],
+   "outline_lit_px": 17.254417419433594,
+   "outline_shaded_px": 54.00502586364746,
+   "outline_left_px": 54.00502586364746,
+   "outline_right_px": 17.254417419433594,
+   "outline_n": [
+    14,
+    11
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 14.21,
+   "eye_w_pct_H": 10.08,
+   "eye_spacing_pct_H": 28.6,
+   "eye_shape": "tall oval",
+   "eye_aspect": 1.41,
+   "eye_row_pct_head": 71.2,
+   "ink_lab": [
+    47.0,
+    133.0,
+    117.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    40,
+    42,
+    59
+   ],
+   "torso_h_H": 0.3579,
+   "torso_w_H": 0.3049,
+   "torso_leak": false,
+   "torso_color": [
+    50,
+    76,
+    119
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 62.12,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 771.9000244140625,
+   "head_aspect": 0.6572999954223633,
+   "head_top": 740.1580810546875,
+   "head_bot": 1247.539306640625,
+   "outline_lit_px": 24.49224853515625,
+   "outline_shaded_px": 51.0286865234375,
+   "outline_left_px": 51.0286865234375,
+   "outline_right_px": 24.49224853515625,
+   "eye_size_pct_H": 3.890000104904175,
+   "eye_spacing_pct_H": 24.1,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.47540000081062317,
+   "torso_w_H": 0.3950999975204468,
+   "why_legs": "no legs",
+   "arm_thick_px": 61.11,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 8,
+  "measure_frame": 624,
+  "status": "ok",
+  "box": [
+   818,
+   1268,
+   1080,
+   1600
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 270,
+   "head_h_px": 427,
+   "head_aspect": 1.5815,
+   "head_top": 1260,
+   "head_bot": 1686,
+   "head_cx": 977.8,
+   "fill_leak": true,
+   "head_color": [
+    171,
+    181,
+    192
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": 10.672866821289062,
+   "outline_right_px": null,
+   "outline_n": [
+    23,
+    2
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    21.0,
+    134.0,
+    116.0
+   ],
+   "ink_thr": 70.9,
+   "outline_color": [
+    20,
+    21,
+    38
+   ],
+   "torso_h_H": 0.363,
+   "torso_w_H": 0.4667,
+   "torso_leak": false,
+   "torso_color": [
+    158,
+    166,
+    180
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "no head profile"
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 7,
+  "measure_frame": 690,
+  "status": "ok",
+  "box": [
+   44,
+   836,
+   332,
+   1046
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 298,
+   "head_h_px": 220,
+   "head_aspect": 0.7383,
+   "head_top": 831,
+   "head_bot": 1050,
+   "head_cx": 185.6,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    249,
+    246
+   ],
+   "outline_lit_px": 16.903898239135742,
+   "outline_shaded_px": 22.124653816223145,
+   "outline_left_px": 16.903898239135742,
+   "outline_right_px": 22.124653816223145,
+   "outline_n": [
+    11,
+    16
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 5.03,
+   "eye_w_pct_H": 17.95,
+   "eye_spacing_pct_H": 24.89,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.28,
+   "eye_row_pct_head": 87.3,
+   "ink_lab": [
+    61.0,
+    135.0,
+    126.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    66,
+    53,
+    59
+   ],
+   "torso_h_H": 0.9228,
+   "torso_w_H": 0.3389,
+   "torso_leak": false,
+   "torso_color": [
+    175,
+    125,
+    250
+   ],
+   "sole_y": 1727,
+   "leg_len_H": 1.349,
+   "total_h_H": 3.0067,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 17.0,
+   "leg_class_frame": [
+    "rigid card",
+    "rigid card"
+   ],
+   "foot_pct_H": 13.09,
+   "n_legs_found": 2,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 304.1000061035156,
+   "head_aspect": 0.3901999890804291,
+   "head_top": 931.81689453125,
+   "head_bot": 1050.45751953125,
+   "outline_lit_px": 10.898449897766113,
+   "outline_shaded_px": 21.5220947265625,
+   "outline_left_px": 10.898449897766113,
+   "outline_right_px": 21.5220947265625,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.9043999910354614,
+   "torso_w_H": 0.3650999963283539,
+   "sole_y": 1559.0,
+   "leg_len_H": 0.7696,
+   "total_h_H": 2.0627,
+   "leg_thick_px": 58.97,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 40.119998931884766,
+   "arm_thick_px": 11.58,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 9.829999923706055
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 13,
+  "measure_frame": 745,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 9,
+  "measure_frame": 830,
+  "status": "ok",
+  "box": [
+   484,
+   858,
+   684,
+   1002
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 209,
+   "head_h_px": 154,
+   "head_aspect": 0.7368,
+   "head_top": 852,
+   "head_bot": 1005,
+   "head_cx": 573.3,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    248,
+    245
+   ],
+   "outline_lit_px": 7.301081895828247,
+   "outline_shaded_px": 12.750244617462158,
+   "outline_left_px": 12.750244617462158,
+   "outline_right_px": 7.301081895828247,
+   "outline_n": [
+    18,
+    6
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 5.26,
+   "eye_w_pct_H": 16.03,
+   "eye_spacing_pct_H": 15.44,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.328,
+   "eye_row_pct_head": 91.2,
+   "ink_lab": [
+    70.0,
+    134.0,
+    126.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    70,
+    59,
+    61
+   ],
+   "torso_h_H": 0.8134,
+   "torso_w_H": 0.488,
+   "torso_leak": false,
+   "torso_color": [
+    253,
+    247,
+    238
+   ],
+   "sole_y": 1327,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": true,
+   "why_legs": "sole not seen (frame bottom or caption)",
+   "leg_thick_px": 13.0,
+   "leg_class_frame": [
+    "jointed 2-segment"
+   ],
+   "foot_pct_H": 28.23,
+   "n_legs_found": 2,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 244.60000610351562,
+   "head_aspect": 0.4433000087738037,
+   "head_top": 896.9482421875,
+   "head_bot": 1005.3995361328125,
+   "outline_lit_px": 9.740697860717773,
+   "outline_shaded_px": 14.230622291564941,
+   "outline_left_px": 14.230622291564941,
+   "outline_right_px": 9.740697860717773,
+   "eye_size_pct_H": 2.0399999618530273,
+   "eye_spacing_pct_H": 17.99,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.6377000212669373,
+   "torso_w_H": 0.4700999855995178,
+   "why_legs": "no legs",
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 10,
+  "measure_frame": 830,
+  "status": "ok",
+  "box": [
+   484,
+   858,
+   684,
+   1002
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 209,
+   "head_h_px": 154,
+   "head_aspect": 0.7368,
+   "head_top": 852,
+   "head_bot": 1005,
+   "head_cx": 573.3,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    248,
+    245
+   ],
+   "outline_lit_px": 7.301081895828247,
+   "outline_shaded_px": 12.750244617462158,
+   "outline_left_px": 12.750244617462158,
+   "outline_right_px": 7.301081895828247,
+   "outline_n": [
+    18,
+    6
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 5.26,
+   "eye_w_pct_H": 16.03,
+   "eye_spacing_pct_H": 15.44,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.328,
+   "eye_row_pct_head": 91.2,
+   "ink_lab": [
+    70.0,
+    134.0,
+    126.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    70,
+    59,
+    61
+   ],
+   "torso_h_H": 0.8134,
+   "torso_w_H": 0.488,
+   "torso_leak": false,
+   "torso_color": [
+    253,
+    247,
+    238
+   ],
+   "sole_y": 1327,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": true,
+   "why_legs": "sole not seen (frame bottom or caption)",
+   "leg_thick_px": 13.0,
+   "leg_class_frame": [
+    "jointed 2-segment"
+   ],
+   "foot_pct_H": 28.23,
+   "n_legs_found": 2,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 244.60000610351562,
+   "head_aspect": 0.4433000087738037,
+   "head_top": 896.9482421875,
+   "head_bot": 1005.3995361328125,
+   "outline_lit_px": 9.740697860717773,
+   "outline_shaded_px": 14.230622291564941,
+   "outline_left_px": 14.230622291564941,
+   "outline_right_px": 9.740697860717773,
+   "eye_size_pct_H": 2.0399999618530273,
+   "eye_spacing_pct_H": 17.99,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.6377000212669373,
+   "torso_w_H": 0.4700999855995178,
+   "why_legs": "no legs",
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 11,
+  "measure_frame": 975,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 12,
+  "measure_frame": 1020,
+  "status": "ok",
+  "box": [
+   688,
+   862,
+   946,
+   1032
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 266,
+   "head_h_px": 174,
+   "head_aspect": 0.6541,
+   "head_top": 854,
+   "head_bot": 1027,
+   "head_cx": 807.4,
+   "fill_leak": false,
+   "head_color": [
+    254,
+    178,
+    85
+   ],
+   "outline_lit_px": 6.5295093059539795,
+   "outline_shaded_px": 6.869202136993408,
+   "outline_left_px": 6.869202136993408,
+   "outline_right_px": 6.5295093059539795,
+   "outline_n": [
+    13,
+    8
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 6.77,
+   "eye_w_pct_H": 17.67,
+   "eye_spacing_pct_H": 22.65,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.383,
+   "eye_row_pct_head": 63.5,
+   "ink_lab": [
+    27.0,
+    146.0,
+    140.0
+   ],
+   "ink_thr": 73.8,
+   "outline_color": [
+    54,
+    16,
+    0
+   ],
+   "torso_h_H": 0.8008,
+   "torso_w_H": 0.3233,
+   "torso_leak": false,
+   "torso_color": [
+    4,
+    99,
+    91
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 11.89,
+   "arm_class_frame": [
+    "rigid card",
+    "rigid card"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 261.70001220703125,
+   "head_aspect": 0.593999981880188,
+   "head_top": 880.0056762695312,
+   "head_bot": 1035.4720458984375,
+   "outline_lit_px": 6.940698623657227,
+   "outline_shaded_px": 7.139923572540283,
+   "outline_left_px": 6.940698623657227,
+   "outline_right_px": 7.139923572540283,
+   "eye_size_pct_H": 3.440000057220459,
+   "eye_spacing_pct_H": 23.11,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.5769000053405762,
+   "torso_w_H": 0.2635999917984009,
+   "why_legs": "no legs",
+   "arm_thick_px": 41.89,
+   "arm_class_frame": [
+    "jointed 2-segment",
+    "curved noodle"
+   ],
+   "hand_pct_H": 23.1299991607666
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 18,
+  "measure_frame": 1170,
+  "status": "no identity"
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 15,
+  "measure_frame": 1240,
+  "status": "ok",
+  "box": [
+   116,
+   794,
+   454,
+   1022
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 345,
+   "head_h_px": 236,
+   "head_aspect": 0.6841,
+   "head_top": 790,
+   "head_bot": 1025,
+   "head_cx": 285.2,
+   "fill_leak": false,
+   "head_color": [
+    249,
+    208,
+    166
+   ],
+   "outline_lit_px": 7.546131610870361,
+   "outline_shaded_px": 26.416345596313477,
+   "outline_left_px": 7.546131610870361,
+   "outline_right_px": 26.416345596313477,
+   "outline_n": [
+    13,
+    14
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 7.97,
+   "eye_w_pct_H": 19.13,
+   "eye_spacing_pct_H": 29.03,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.417,
+   "eye_row_pct_head": 75.9,
+   "ink_lab": [
+    27.0,
+    139.0,
+    117.0
+   ],
+   "ink_thr": 83.2,
+   "outline_color": [
+    36,
+    20,
+    35
+   ],
+   "torso_h_H": 0.3478,
+   "torso_w_H": 0.3333,
+   "torso_leak": false,
+   "torso_color": [
+    10,
+    142,
+    136
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 21.0,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 346.5,
+   "head_aspect": 0.5223000049591064,
+   "head_top": 845.5901489257812,
+   "head_bot": 1026.56689453125,
+   "outline_lit_px": 7.939148426055908,
+   "outline_shaded_px": 22.468994140625,
+   "outline_left_px": 7.939148426055908,
+   "outline_right_px": 22.468994140625,
+   "eye_size_pct_H": 3.319999933242798,
+   "eye_spacing_pct_H": 11.11,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.33480000495910645,
+   "torso_w_H": 0.33480000495910645,
+   "why_legs": "no legs",
+   "arm_thick_px": 70.85,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": 9.59000015258789
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 14,
+  "measure_frame": 1312,
+  "status": "ok",
+  "box": [
+   640,
+   852,
+   886,
+   1018
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 255,
+   "head_h_px": 175,
+   "head_aspect": 0.6863,
+   "head_top": 847,
+   "head_bot": 1021,
+   "head_cx": 763.0,
+   "fill_leak": false,
+   "head_color": [
+    207,
+    220,
+    245
+   ],
+   "outline_lit_px": 6.039953231811523,
+   "outline_shaded_px": 19.140762329101562,
+   "outline_left_px": 6.039953231811523,
+   "outline_right_px": 19.140762329101562,
+   "outline_n": [
+    14,
+    11
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 13.33,
+   "eye_w_pct_H": 9.61,
+   "eye_spacing_pct_H": 25.9,
+   "eye_shape": "tall oval",
+   "eye_aspect": 1.388,
+   "eye_row_pct_head": 71.0,
+   "ink_lab": [
+    23.0,
+    135.0,
+    114.0
+   ],
+   "ink_thr": 83.2,
+   "outline_color": [
+    21,
+    23,
+    46
+   ],
+   "torso_h_H": 0.4,
+   "torso_w_H": 0.0627,
+   "torso_leak": false,
+   "torso_color": [
+    68,
+    96,
+    180
+   ],
+   "sole_y": 1919,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "leg_touch_frame_bottom": true,
+   "leg_in_caption": false,
+   "why_legs": "sole not seen (frame bottom or caption)",
+   "leg_thick_px": 14.8,
+   "leg_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "foot_pct_H": 7.06,
+   "n_legs_found": 2,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 286.70001220703125,
+   "head_aspect": 0.5831999778747559,
+   "head_top": 855.0946044921875,
+   "head_bot": 1022.324462890625,
+   "outline_lit_px": 8.443023681640625,
+   "outline_shaded_px": 18.89457893371582,
+   "outline_left_px": 8.443023681640625,
+   "outline_right_px": 18.89457893371582,
+   "eye_size_pct_H": 11.680000305175781,
+   "eye_spacing_pct_H": 22.84,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.4115000069141388,
+   "torso_w_H": 0.16040000319480896,
+   "why_legs": "no legs",
+   "arm_thick_px": 13.3,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 16,
+  "measure_frame": 1432,
+  "status": "ok",
+  "box": [
+   688,
+   834,
+   1028,
+   1034
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 347,
+   "head_h_px": 209,
+   "head_aspect": 0.6023,
+   "head_top": 830,
+   "head_bot": 1038,
+   "head_cx": 856.6,
+   "fill_leak": false,
+   "head_color": [
+    251,
+    248,
+    246
+   ],
+   "outline_lit_px": 10.52740478515625,
+   "outline_shaded_px": 24.86342716217041,
+   "outline_left_px": 10.52740478515625,
+   "outline_right_px": 24.86342716217041,
+   "outline_n": [
+    7,
+    4
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    80.0,
+    134.0,
+    125.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    72,
+    61,
+    69
+   ],
+   "torso_h_H": 0.9942,
+   "torso_w_H": 0.3718,
+   "torso_leak": false,
+   "torso_color": [
+    252,
+    193,
+    17
+   ],
+   "sole_y": 1825,
+   "leg_len_H": 1.2738,
+   "total_h_H": 2.8674,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 19.0,
+   "leg_class_frame": [
+    "rigid card",
+    "rigid card"
+   ],
+   "foot_pct_H": 5.04,
+   "n_legs_found": 2,
+   "arm_thick_px": 11.2,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 29.68,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 372.79998779296875,
+   "head_aspect": 0.43050000071525574,
+   "head_top": 878.0265502929688,
+   "head_bot": 1038.517578125,
+   "outline_lit_px": 9.740697860717773,
+   "outline_shaded_px": 24.893033981323242,
+   "outline_left_px": 9.740697860717773,
+   "outline_right_px": 24.893033981323242,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.9280999898910522,
+   "torso_w_H": 0.3675000071525574,
+   "why_legs": "no legs",
+   "arm_thick_px": 71.79,
+   "arm_class_frame": [
+    "curved noodle",
+    "jointed 2-segment"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 17,
+  "measure_frame": 1432,
+  "status": "ok",
+  "box": [
+   8,
+   820,
+   340,
+   1044
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 341,
+   "head_h_px": 236,
+   "head_aspect": 0.6921,
+   "head_top": 813,
+   "head_bot": 1048,
+   "head_cx": 164.1,
+   "fill_leak": false,
+   "head_color": [
+    250,
+    247,
+    244
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": null,
+   "outline_right_px": 27.646081924438477,
+   "outline_n": [
+    0,
+    10
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    53.5,
+    136.0,
+    125.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    69,
+    61,
+    66
+   ],
+   "torso_h_H": 1.0059,
+   "torso_w_H": 0.3548,
+   "torso_leak": false,
+   "torso_color": [
+    172,
+    124,
+    249
+   ],
+   "sole_y": 1855,
+   "leg_len_H": 1.3607,
+   "total_h_H": 3.0557,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 20.98,
+   "leg_class_frame": [
+    "rigid card",
+    "rigid card"
+   ],
+   "foot_pct_H": 15.54,
+   "n_legs_found": 2,
+   "arm_thick_px": 15.18,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 27.13,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 351.5,
+   "head_aspect": 0.3434999883174896,
+   "head_top": 927.6944580078125,
+   "head_bot": 1048.426025390625,
+   "outline_lit_px": 13.7333345413208,
+   "outline_shaded_px": 24.715120315551758,
+   "outline_left_px": 13.7333345413208,
+   "outline_right_px": 24.715120315551758,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.9815000295639038,
+   "torso_w_H": 0.361299991607666,
+   "sole_y": 1605.0,
+   "leg_len_H": 0.6031,
+   "total_h_H": 1.9268,
+   "leg_thick_px": 28.34,
+   "leg_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "foot_pct_H": 17.350000381469727,
+   "arm_thick_px": 10.16,
+   "arm_class_frame": [
+    "rigid card",
+    "jointed 2-segment"
+   ],
+   "hand_pct_H": 10.3100004196167
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 20,
+  "measure_frame": 1461,
+  "status": "ok",
+  "box": [
+   454,
+   834,
+   754,
+   1040
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 305,
+   "head_h_px": 216,
+   "head_aspect": 0.7082,
+   "head_top": 829,
+   "head_bot": 1044,
+   "head_cx": 607.1,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    250,
+    248
+   ],
+   "outline_lit_px": 10.260556697845459,
+   "outline_shaded_px": 22.929567337036133,
+   "outline_left_px": 10.260556697845459,
+   "outline_right_px": 22.929567337036133,
+   "outline_n": [
+    10,
+    13
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 10.82,
+   "eye_w_pct_H": 17.54,
+   "eye_spacing_pct_H": 30.52,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.617,
+   "eye_row_pct_head": 74.0,
+   "ink_lab": [
+    46.0,
+    134.0,
+    127.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    65,
+    53,
+    58
+   ],
+   "torso_h_H": 0.6459,
+   "torso_w_H": 0.1213,
+   "torso_leak": false,
+   "torso_color": [
+    145,
+    205,
+    255
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 19.59,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": 20.0,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 300.6000061035156,
+   "head_aspect": 0.5591999888420105,
+   "head_top": 876.3892822265625,
+   "head_bot": 1044.510498046875,
+   "outline_lit_px": 10.936047554016113,
+   "outline_shaded_px": 22.468994140625,
+   "outline_left_px": 10.936047554016113,
+   "outline_right_px": 22.468994140625,
+   "eye_size_pct_H": 4.159999847412109,
+   "eye_spacing_pct_H": 29.6,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.6420000195503235,
+   "torso_w_H": 0.21289999783039093,
+   "why_legs": "no legs",
+   "arm_thick_px": 13.62,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 19.030000686645508
+  }
+ },
+ {
+  "video": "12_0m6G8pDtzNs",
+  "id": 19,
+  "measure_frame": 1600,
+  "status": "ok",
+  "box": [
+   256,
+   728,
+   616,
+   1002
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 352,
+   "head_h_px": 276,
+   "head_aspect": 0.7841,
+   "head_top": 720,
+   "head_bot": 995,
+   "head_cx": 443.2,
+   "fill_leak": false,
+   "head_color": [
+    236,
+    177,
+    134
+   ],
+   "outline_lit_px": 12.884180068969727,
+   "outline_shaded_px": 13.040950775146484,
+   "outline_left_px": 13.040950775146484,
+   "outline_right_px": 12.884180068969727,
+   "outline_n": [
+    7,
+    25
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 8.52,
+   "eye_w_pct_H": 19.03,
+   "eye_spacing_pct_H": 28.11,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.448,
+   "eye_row_pct_head": 57.9,
+   "ink_lab": [
+    20.0,
+    138.5,
+    131.0
+   ],
+   "ink_thr": 72.7,
+   "outline_color": [
+    40,
+    14,
+    9
+   ],
+   "torso_h_H": 0.983,
+   "torso_w_H": 0.6619,
+   "torso_leak": false,
+   "torso_color": [
+    12,
+    19,
+    46
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 18.3,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 361.3999938964844,
+   "head_aspect": 0.46810001134872437,
+   "head_top": 837.3989868164062,
+   "head_bot": 1006.5732421875,
+   "outline_lit_px": 18.824420928955078,
+   "outline_shaded_px": 19.173646926879883,
+   "outline_left_px": 19.173646926879883,
+   "outline_right_px": 18.824420928955078,
+   "eye_size_pct_H": 8.720000267028809,
+   "eye_spacing_pct_H": 18.26,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.5174000263214111,
+   "torso_w_H": 0.07190000265836716,
+   "why_legs": "no legs",
+   "arm_thick_px": 89.97,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 5,
+  "measure_frame": 110,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 2,
+  "measure_frame": 145,
+  "status": "ok",
+  "box": [
+   558,
+   762,
+   716,
+   884
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 168,
+   "head_h_px": 130,
+   "head_aspect": 0.7738,
+   "head_top": 758,
+   "head_bot": 887,
+   "head_cx": 635.5,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 3.918868064880371,
+   "outline_shaded_px": 11.102834701538086,
+   "outline_left_px": 3.918868064880371,
+   "outline_right_px": 11.102834701538086,
+   "outline_n": [
+    14,
+    11
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 13.69,
+   "eye_w_pct_H": 9.82,
+   "eye_spacing_pct_H": 26.18,
+   "eye_shape": "tall oval",
+   "eye_aspect": 1.394,
+   "eye_row_pct_head": 60.7,
+   "ink_lab": [
+    28.0,
+    141.0,
+    134.0
+   ],
+   "ink_thr": 83.4,
+   "outline_color": [
+    37,
+    16,
+    22
+   ],
+   "torso_h_H": 0.619,
+   "torso_w_H": 0.3095,
+   "torso_leak": false,
+   "torso_color": [
+    217,
+    16,
+    45
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 169.6999969482422,
+   "head_aspect": 0.6643999814987183,
+   "head_top": 775.3760986328125,
+   "head_bot": 888.0904541015625,
+   "outline_lit_px": 6.348448753356934,
+   "outline_shaded_px": 11.395736694335938,
+   "outline_left_px": 6.348448753356934,
+   "outline_right_px": 11.395736694335938,
+   "eye_size_pct_H": 2.6500000953674316,
+   "eye_spacing_pct_H": 23.28,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.7957000136375427,
+   "torso_w_H": 0.8310999870300293,
+   "why_legs": "no legs",
+   "arm_thick_px": 40.66,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 3,
+  "measure_frame": 145,
+  "status": "ok",
+  "box": [
+   558,
+   762,
+   716,
+   884
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 168,
+   "head_h_px": 130,
+   "head_aspect": 0.7738,
+   "head_top": 758,
+   "head_bot": 887,
+   "head_cx": 635.5,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 3.918868064880371,
+   "outline_shaded_px": 11.102834701538086,
+   "outline_left_px": 3.918868064880371,
+   "outline_right_px": 11.102834701538086,
+   "outline_n": [
+    14,
+    11
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 13.69,
+   "eye_w_pct_H": 9.82,
+   "eye_spacing_pct_H": 26.18,
+   "eye_shape": "tall oval",
+   "eye_aspect": 1.394,
+   "eye_row_pct_head": 60.7,
+   "ink_lab": [
+    28.0,
+    141.0,
+    134.0
+   ],
+   "ink_thr": 83.4,
+   "outline_color": [
+    37,
+    16,
+    22
+   ],
+   "torso_h_H": 0.619,
+   "torso_w_H": 0.3095,
+   "torso_leak": false,
+   "torso_color": [
+    217,
+    16,
+    45
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 169.6999969482422,
+   "head_aspect": 0.6643999814987183,
+   "head_top": 775.3760986328125,
+   "head_bot": 888.0904541015625,
+   "outline_lit_px": 6.348448753356934,
+   "outline_shaded_px": 11.395736694335938,
+   "outline_left_px": 6.348448753356934,
+   "outline_right_px": 11.395736694335938,
+   "eye_size_pct_H": 2.6500000953674316,
+   "eye_spacing_pct_H": 23.28,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.7957000136375427,
+   "torso_w_H": 0.8310999870300293,
+   "why_legs": "no legs",
+   "arm_thick_px": 41.01,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 4,
+  "measure_frame": 145,
+  "status": "ok",
+  "box": [
+   558,
+   762,
+   716,
+   884
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 168,
+   "head_h_px": 130,
+   "head_aspect": 0.7738,
+   "head_top": 758,
+   "head_bot": 887,
+   "head_cx": 635.5,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 3.918868064880371,
+   "outline_shaded_px": 11.102834701538086,
+   "outline_left_px": 3.918868064880371,
+   "outline_right_px": 11.102834701538086,
+   "outline_n": [
+    14,
+    11
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 13.69,
+   "eye_w_pct_H": 9.82,
+   "eye_spacing_pct_H": 26.18,
+   "eye_shape": "tall oval",
+   "eye_aspect": 1.394,
+   "eye_row_pct_head": 60.7,
+   "ink_lab": [
+    28.0,
+    141.0,
+    134.0
+   ],
+   "ink_thr": 83.4,
+   "outline_color": [
+    37,
+    16,
+    22
+   ],
+   "torso_h_H": 0.619,
+   "torso_w_H": 0.3095,
+   "torso_leak": false,
+   "torso_color": [
+    217,
+    16,
+    45
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 169.6999969482422,
+   "head_aspect": 0.6643999814987183,
+   "head_top": 775.3760986328125,
+   "head_bot": 888.0904541015625,
+   "outline_lit_px": 6.348448753356934,
+   "outline_shaded_px": 11.395736694335938,
+   "outline_left_px": 6.348448753356934,
+   "outline_right_px": 11.395736694335938,
+   "eye_size_pct_H": 2.6500000953674316,
+   "eye_spacing_pct_H": 23.28,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.7957000136375427,
+   "torso_w_H": 0.8310999870300293,
+   "why_legs": "no legs",
+   "arm_thick_px": 40.92,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 1,
+  "measure_frame": 188,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 0,
+  "measure_frame": 200,
+  "status": "ok",
+  "box": [
+   686,
+   708,
+   886,
+   856
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 208,
+   "head_h_px": 157,
+   "head_aspect": 0.7548,
+   "head_top": 703,
+   "head_bot": 859,
+   "head_cx": 783.6,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 5.868159532546997,
+   "outline_shaded_px": 12.197335243225098,
+   "outline_left_px": 5.868159532546997,
+   "outline_right_px": 12.197335243225098,
+   "outline_n": [
+    20,
+    18
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 13.22,
+   "eye_w_pct_H": 19.71,
+   "eye_spacing_pct_H": 26.41,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.671,
+   "eye_row_pct_head": 61.0,
+   "ink_lab": [
+    26.5,
+    143.0,
+    133.0
+   ],
+   "ink_thr": 81.7,
+   "outline_color": [
+    34,
+    17,
+    23
+   ],
+   "torso_h_H": 0.4856,
+   "torso_w_H": 0.5625,
+   "torso_leak": false,
+   "torso_color": [
+    255,
+    255,
+    255
+   ],
+   "sole_y": 1005,
+   "leg_len_H": 0.2163,
+   "total_h_H": 1.4519,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 11.39,
+   "leg_class_frame": [
+    "rigid card"
+   ],
+   "foot_pct_H": 19.23,
+   "n_legs_found": 1,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 208.10000610351562,
+   "head_aspect": 0.6147000193595886,
+   "head_top": 729.52294921875,
+   "head_bot": 857.4555053710938,
+   "outline_lit_px": 5.992636680603027,
+   "outline_shaded_px": 15.130621910095215,
+   "outline_left_px": 5.992636680603027,
+   "outline_right_px": 15.130621910095215,
+   "eye_size_pct_H": 12.729999542236328,
+   "eye_spacing_pct_H": 26.19,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.9465000033378601,
+   "torso_w_H": 0.6870999932289124,
+   "why_legs": "no legs",
+   "arm_thick_px": 7.35,
+   "arm_class_frame": [
+    "jointed 2-segment",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 6,
+  "measure_frame": 400,
+  "status": "ok",
+  "box": [
+   48,
+   952,
+   370,
+   1194
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 332,
+   "head_h_px": 253,
+   "head_aspect": 0.762,
+   "head_top": 945,
+   "head_bot": 1197,
+   "head_cx": 204.1,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 11.764397621154785,
+   "outline_shaded_px": 24.47969627380371,
+   "outline_left_px": 11.764397621154785,
+   "outline_right_px": 24.47969627380371,
+   "outline_n": [
+    7,
+    6
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 4.22,
+   "eye_w_pct_H": 4.22,
+   "eye_spacing_pct_H": 20.9,
+   "eye_shape": "round",
+   "eye_aspect": 1.0,
+   "eye_row_pct_head": 63.7,
+   "ink_lab": [
+    26.0,
+    140.0,
+    127.0
+   ],
+   "ink_thr": 84.6,
+   "outline_color": [
+    34,
+    19,
+    27
+   ],
+   "torso_h_H": 0.6928,
+   "torso_w_H": 0.4157,
+   "torso_leak": false,
+   "torso_color": [
+    30,
+    74,
+    186
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 11.0,
+   "arm_class_frame": [
+    "rigid card"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 333.0,
+   "head_aspect": 0.6690999865531921,
+   "head_top": 974.6868896484375,
+   "head_bot": 1197.4840087890625,
+   "outline_lit_px": 9.595348358154297,
+   "outline_shaded_px": 11.170347213745117,
+   "outline_left_px": 9.595348358154297,
+   "outline_right_px": 11.170347213745117,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.6486999988555908,
+   "torso_w_H": 0.47450000047683716,
+   "why_legs": "no legs",
+   "arm_thick_px": 39.3,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 7,
+  "measure_frame": 400,
+  "status": "ok",
+  "box": [
+   474,
+   846,
+   814,
+   1098
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 348,
+   "head_h_px": 263,
+   "head_aspect": 0.7557,
+   "head_top": 840,
+   "head_bot": 1102,
+   "head_cx": 641.0,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 7.971753835678101,
+   "outline_shaded_px": 14.601154327392578,
+   "outline_left_px": 7.971753835678101,
+   "outline_right_px": 14.601154327392578,
+   "outline_n": [
+    10,
+    13
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 12.5,
+   "eye_w_pct_H": 19.54,
+   "eye_spacing_pct_H": 25.89,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.64,
+   "eye_row_pct_head": 61.5,
+   "ink_lab": [
+    21.0,
+    138.0,
+    126.0
+   ],
+   "ink_thr": 82.3,
+   "outline_color": [
+    33,
+    19,
+    26
+   ],
+   "torso_h_H": 0.5144,
+   "torso_w_H": 0.5402,
+   "torso_leak": false,
+   "torso_color": [
+    255,
+    255,
+    254
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 456.1000061035156,
+   "head_aspect": 0.5649999976158142,
+   "head_top": 844.5034790039062,
+   "head_bot": 1102.1739501953125,
+   "outline_lit_px": 9.28759765625,
+   "outline_shaded_px": 11.25,
+   "outline_left_px": 9.28759765625,
+   "outline_right_px": 11.25,
+   "eye_size_pct_H": 9.319999694824219,
+   "eye_spacing_pct_H": 19.73,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.6007999777793884,
+   "torso_w_H": 0.5350000262260437,
+   "why_legs": "no legs",
+   "arm_thick_px": 16.31,
+   "arm_class_frame": [
+    "jointed 2-segment",
+    "curved noodle"
+   ],
+   "hand_pct_H": 9.859999656677246
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 8,
+  "measure_frame": 576,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 9,
+  "measure_frame": 700,
+  "status": "ok",
+  "box": [
+   100,
+   1004,
+   352,
+   1162
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 248,
+   "head_h_px": 168,
+   "head_aspect": 0.6774,
+   "head_top": 999,
+   "head_bot": 1166,
+   "head_cx": 222.0,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 7.489004373550415,
+   "outline_shaded_px": 7.825860500335693,
+   "outline_left_px": 7.825860500335693,
+   "outline_right_px": 7.489004373550415,
+   "outline_n": [
+    16,
+    16
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 14.72,
+   "eye_w_pct_H": 19.35,
+   "eye_spacing_pct_H": 25.94,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.76,
+   "eye_row_pct_head": 77.4,
+   "ink_lab": [
+    20.5,
+    137.0,
+    122.5
+   ],
+   "ink_thr": 80.5,
+   "outline_color": [
+    29,
+    16,
+    22
+   ],
+   "torso_h_H": 0.8024,
+   "torso_w_H": 0.5847,
+   "torso_leak": false,
+   "torso_color": [
+    255,
+    151,
+    32
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 10.59,
+   "arm_class_frame": [
+    "curved noodle",
+    "rigid card"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 258.70001220703125,
+   "head_aspect": 0.646399974822998,
+   "head_top": 999.4974365234375,
+   "head_bot": 1166.7196044921875,
+   "outline_lit_px": 8.738373756408691,
+   "outline_shaded_px": 15.838760375976562,
+   "outline_left_px": 8.738373756408691,
+   "outline_right_px": 15.838760375976562,
+   "eye_size_pct_H": 3.4800000190734863,
+   "eye_spacing_pct_H": 25.7,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.7652999758720398,
+   "torso_w_H": 0.5874999761581421,
+   "sole_y": 1794.0,
+   "leg_len_H": 1.6582,
+   "total_h_H": 3.071,
+   "leg_thick_px": 29.14,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 76.1500015258789,
+   "arm_thick_px": 21.39,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 10,
+  "measure_frame": 700,
+  "status": "ok",
+  "box": [
+   704,
+   874,
+   944,
+   1038
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 251,
+   "head_h_px": 173,
+   "head_aspect": 0.6892,
+   "head_top": 869,
+   "head_bot": 1041,
+   "head_cx": 822.7,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 6.641533136367798,
+   "outline_shaded_px": 8.885217666625977,
+   "outline_left_px": 8.885217666625977,
+   "outline_right_px": 6.641533136367798,
+   "outline_n": [
+    14,
+    8
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 8.57,
+   "eye_w_pct_H": 19.92,
+   "eye_spacing_pct_H": 27.79,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.43,
+   "eye_row_pct_head": 76.0,
+   "ink_lab": [
+    23.5,
+    138.5,
+    131.5
+   ],
+   "ink_thr": 82.2,
+   "outline_color": [
+    32,
+    16,
+    22
+   ],
+   "torso_h_H": 0.3187,
+   "torso_w_H": 0.1434,
+   "torso_leak": false,
+   "torso_color": [
+    255,
+    255,
+    255
+   ],
+   "sole_y": 1682,
+   "leg_len_H": 2.2351,
+   "total_h_H": 3.239,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 53.36,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 15.54,
+   "n_legs_found": 2,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 255.1999969482422,
+   "head_aspect": 0.6740000247955322,
+   "head_top": 869.516845703125,
+   "head_bot": 1041.4898681640625,
+   "outline_lit_px": 4.746124267578125,
+   "outline_shaded_px": 7.840698719024658,
+   "outline_left_px": 7.840698719024658,
+   "outline_right_px": 4.746124267578125,
+   "eye_size_pct_H": 3.5299999713897705,
+   "eye_spacing_pct_H": 27.63,
+   "eye_shape": "wide oval",
+   "torso_h_H": 1.1444000005722046,
+   "torso_w_H": 1.0778000354766846,
+   "sole_y": 1784.0,
+   "leg_len_H": 1.7675,
+   "total_h_H": 3.584,
+   "leg_thick_px": 17.27,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 15.479999542236328,
+   "arm_thick_px": 41.24,
+   "arm_class_frame": [
+    "curved noodle",
+    null
+   ],
+   "hand_pct_H": 16.920000076293945
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 11,
+  "measure_frame": 745,
+  "status": "ok",
+  "box": [
+   354,
+   642,
+   634,
+   846
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 289,
+   "head_h_px": 212,
+   "head_aspect": 0.7336,
+   "head_top": 638,
+   "head_bot": 849,
+   "head_cx": 490.3,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 6.679035663604736,
+   "outline_shaded_px": 16.231779098510742,
+   "outline_left_px": 6.679035663604736,
+   "outline_right_px": 16.231779098510742,
+   "outline_n": [
+    11,
+    11
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    25.5,
+    141.0,
+    126.0
+   ],
+   "ink_thr": 82.8,
+   "outline_color": [
+    36,
+    18,
+    27
+   ],
+   "torso_h_H": 0.1557,
+   "torso_w_H": 0.0035,
+   "torso_leak": false,
+   "torso_color": [
+    175,
+    70,
+    0
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "no fill",
+   "H_px": 289.0,
+   "head_aspect": 0.6607999801635742,
+   "head_top": 658.5215454101562,
+   "head_bot": 849.478515625
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 12,
+  "measure_frame": 780,
+  "status": "ok",
+  "box": [
+   318,
+   638,
+   636,
+   890
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 328,
+   "head_h_px": 261,
+   "head_aspect": 0.7957,
+   "head_top": 633,
+   "head_bot": 893,
+   "head_cx": 478.0,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 10.669297218322754,
+   "outline_shaded_px": 17.894704818725586,
+   "outline_left_px": 10.669297218322754,
+   "outline_right_px": 17.894704818725586,
+   "outline_n": [
+    12,
+    15
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 11.59,
+   "eye_w_pct_H": 19.05,
+   "eye_spacing_pct_H": 23.54,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.608,
+   "eye_row_pct_head": 61.7,
+   "ink_lab": [
+    23.0,
+    141.0,
+    126.0
+   ],
+   "ink_thr": 82.7,
+   "outline_color": [
+    37,
+    18,
+    26
+   ],
+   "torso_h_H": 0.561,
+   "torso_w_H": 0.2073,
+   "torso_leak": false,
+   "torso_color": [
+    217,
+    12,
+    42
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 333.79998779296875,
+   "head_aspect": 0.45100000500679016,
+   "head_top": 743.6539306640625,
+   "head_bot": 894.205322265625,
+   "outline_lit_px": 15.184496879577637,
+   "outline_shaded_px": 23.568220138549805,
+   "outline_left_px": 15.184496879577637,
+   "outline_right_px": 23.568220138549805,
+   "eye_size_pct_H": 2.8499999046325684,
+   "eye_spacing_pct_H": 20.22,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.5482000112533569,
+   "torso_w_H": 0.2515999972820282,
+   "sole_y": 1322.0,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "why_legs": "sole not seen",
+   "leg_thick_px": 61.32,
+   "leg_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "foot_pct_H": 78.33000183105469,
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 15,
+  "measure_frame": 910,
+  "status": "ok",
+  "box": [
+   454,
+   1090,
+   644,
+   1292
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 168,
+   "head_h_px": 200,
+   "head_aspect": 1.1905,
+   "head_top": 1090,
+   "head_bot": 1289,
+   "head_cx": 540.5,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    245,
+    126
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": 5.912213325500488,
+   "outline_right_px": null,
+   "outline_n": [
+    11,
+    2
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    6.0,
+    139.0,
+    130.0
+   ],
+   "ink_thr": 70.7,
+   "outline_color": [
+    26,
+    0,
+    0
+   ],
+   "torso_h_H": 0.5179,
+   "torso_w_H": 0.2381,
+   "torso_leak": false,
+   "torso_color": [
+    254,
+    252,
+    253
+   ],
+   "sole_y": 1525,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": true,
+   "why_legs": "sole not seen (frame bottom or caption)",
+   "leg_thick_px": 58.15,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 37.5,
+   "n_legs_found": 1,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 221.6999969482422,
+   "head_aspect": 0.9430000185966492,
+   "head_top": 1105.009521484375,
+   "head_bot": 1314.098876953125,
+   "outline_lit_px": 1.25,
+   "outline_shaded_px": 6.09844970703125,
+   "outline_left_px": 6.09844970703125,
+   "outline_right_px": 1.25,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.27959999442100525,
+   "torso_w_H": 1.9392000436782837,
+   "sole_y": 1589.0,
+   "leg_len_H": 0.9606,
+   "total_h_H": 2.1827,
+   "leg_thick_px": 34.59,
+   "leg_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "foot_pct_H": 37.65999984741211,
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 16,
+  "measure_frame": 910,
+  "status": "ok",
+  "box": [
+   454,
+   1090,
+   644,
+   1292
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 168,
+   "head_h_px": 200,
+   "head_aspect": 1.1905,
+   "head_top": 1090,
+   "head_bot": 1289,
+   "head_cx": 540.5,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    245,
+    126
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": 5.912213325500488,
+   "outline_right_px": null,
+   "outline_n": [
+    11,
+    2
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    6.0,
+    139.0,
+    130.0
+   ],
+   "ink_thr": 70.7,
+   "outline_color": [
+    26,
+    0,
+    0
+   ],
+   "torso_h_H": 0.5179,
+   "torso_w_H": 0.2381,
+   "torso_leak": false,
+   "torso_color": [
+    254,
+    252,
+    253
+   ],
+   "sole_y": 1525,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": true,
+   "why_legs": "sole not seen (frame bottom or caption)",
+   "leg_thick_px": 58.15,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 37.5,
+   "n_legs_found": 1,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 221.6999969482422,
+   "head_aspect": 0.9430000185966492,
+   "head_top": 1105.009521484375,
+   "head_bot": 1314.098876953125,
+   "outline_lit_px": 1.25,
+   "outline_shaded_px": 6.09844970703125,
+   "outline_left_px": 6.09844970703125,
+   "outline_right_px": 1.25,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.27959999442100525,
+   "torso_w_H": 1.9392000436782837,
+   "sole_y": 1589.0,
+   "leg_len_H": 0.9606,
+   "total_h_H": 2.1827,
+   "leg_thick_px": 34.41,
+   "leg_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "foot_pct_H": 37.65999984741211,
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 14,
+  "measure_frame": 950,
+  "status": "ok",
+  "box": [
+   318,
+   772,
+   564,
+   954
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 256,
+   "head_h_px": 177,
+   "head_aspect": 0.6914,
+   "head_top": 766,
+   "head_bot": 942,
+   "head_cx": 438.1,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": 5.765113115310669,
+   "outline_right_px": null,
+   "outline_n": [
+    16,
+    2
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": 4.88,
+   "eye_w_pct_H": 16.8,
+   "eye_spacing_pct_H": 15.87,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.291,
+   "eye_row_pct_head": 82.3,
+   "ink_lab": [
+    19.0,
+    141.0,
+    119.5
+   ],
+   "ink_thr": 81.1,
+   "outline_color": [
+    33,
+    18,
+    29
+   ],
+   "torso_h_H": 0.5977,
+   "torso_w_H": 0.3164,
+   "torso_leak": false,
+   "torso_color": [
+    255,
+    252,
+    252
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 255.0,
+   "head_aspect": 0.7250000238418579,
+   "head_top": 774.2023315429688,
+   "head_bot": 959.0369262695312,
+   "outline_lit_px": 8.0,
+   "outline_shaded_px": 8.0,
+   "outline_left_px": 8.0,
+   "outline_right_px": 8.0,
+   "eye_size_pct_H": 11.369999885559082,
+   "eye_spacing_pct_H": 17.45,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.6118999719619751,
+   "torso_w_H": 0.5922999978065491,
+   "why_legs": "no legs",
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 13,
+  "measure_frame": 1000,
+  "status": "ok",
+  "box": [
+   622,
+   676,
+   858,
+   856
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 228,
+   "head_h_px": 191,
+   "head_aspect": 0.8377,
+   "head_top": 670,
+   "head_bot": 860,
+   "head_cx": 730.7,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": 8.005513191223145,
+   "outline_right_px": null,
+   "outline_n": [
+    5,
+    2
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": 13.82,
+   "eye_w_pct_H": 21.27,
+   "eye_spacing_pct_H": 29.02,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.649,
+   "eye_row_pct_head": 60.3,
+   "ink_lab": [
+    27.0,
+    135.0,
+    126.0
+   ],
+   "ink_thr": 83.6,
+   "outline_color": [
+    36,
+    20,
+    27
+   ],
+   "torso_h_H": 0.5263,
+   "torso_w_H": 0.3816,
+   "torso_leak": false,
+   "torso_color": [
+    247,
+    237,
+    251
+   ],
+   "sole_y": 1123,
+   "leg_len_H": 0.6272,
+   "total_h_H": 1.9868,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 15.0,
+   "leg_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "foot_pct_H": 43.64,
+   "n_legs_found": 2,
+   "arm_thick_px": 7.39,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": 25.44,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 244.89999389648438,
+   "head_aspect": 0.7342000007629395,
+   "head_top": 681.602294921875,
+   "head_bot": 861.3790283203125,
+   "outline_lit_px": 2.647675037384033,
+   "outline_shaded_px": 3.795349597930908,
+   "outline_left_px": 2.647675037384033,
+   "outline_right_px": 3.795349597930908,
+   "eye_size_pct_H": 11.84000015258789,
+   "eye_spacing_pct_H": 22.46,
+   "eye_shape": "round",
+   "torso_h_H": 0.5799000263214111,
+   "torso_w_H": 0.4083999991416931,
+   "why_legs": "no legs",
+   "arm_thick_px": 61.97,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 12.359999656677246
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 17,
+  "measure_frame": 1150,
+  "status": "ok",
+  "box": [
+   588,
+   1086,
+   744,
+   1280
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 201,
+   "head_h_px": 106,
+   "head_aspect": 0.5274,
+   "head_top": 1134,
+   "head_bot": 1239,
+   "head_cx": 692.9,
+   "fill_leak": true,
+   "head_color": [
+    204,
+    123,
+    122
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": null,
+   "outline_right_px": null,
+   "outline_n": [
+    1,
+    0
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_thr": 50.3,
+   "outline_color": [
+    61,
+    19,
+    23
+   ],
+   "torso_h_H": 0.3085,
+   "torso_w_H": 0.1592,
+   "torso_leak": false,
+   "torso_color": [
+    163,
+    111,
+    155
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 67.39,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 212.1999969482422,
+   "head_aspect": 0.9555000066757202,
+   "head_top": 1082.6207275390625,
+   "head_bot": 1285.337158203125,
+   "outline_lit_px": 7.83992338180542,
+   "outline_shaded_px": 16.192249298095703,
+   "outline_left_px": 16.192249298095703,
+   "outline_right_px": 7.83992338180542,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 1.5130000114440918,
+   "torso_w_H": 0.45249998569488525,
+   "why_legs": "no legs",
+   "arm_thick_px": 24.96,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 19,
+  "measure_frame": 1165,
+  "status": "ok",
+  "box": [
+   628,
+   1114,
+   812,
+   1330
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 236,
+   "head_h_px": 164,
+   "head_aspect": 0.6949,
+   "head_top": 1100,
+   "head_bot": 1263,
+   "head_cx": 755.9,
+   "fill_leak": true,
+   "head_color": [
+    231,
+    132,
+    54
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": null,
+   "outline_right_px": null,
+   "outline_n": [
+    1,
+    0
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_thr": 63.3,
+   "outline_color": [
+    62,
+    15,
+    21
+   ],
+   "torso_h_H": 0.3941,
+   "torso_w_H": 0.1992,
+   "torso_leak": false,
+   "torso_color": [
+    166,
+    110,
+    152
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 16.98,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 247.10000610351562,
+   "head_aspect": 0.8916000127792358,
+   "head_top": 1111.1959228515625,
+   "head_bot": 1331.538818359375,
+   "outline_lit_px": 9.638373374938965,
+   "outline_shaded_px": 17.29534912109375,
+   "outline_left_px": 17.29534912109375,
+   "outline_right_px": 9.638373374938965,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.4936999976634979,
+   "torso_w_H": 0.21040000021457672,
+   "why_legs": "no legs",
+   "arm_thick_px": 23.6,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 18,
+  "measure_frame": 1430,
+  "status": "ok",
+  "box": [
+   340,
+   698,
+   728,
+   984
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 397,
+   "head_h_px": 295,
+   "head_aspect": 0.7431,
+   "head_top": 692,
+   "head_bot": 986,
+   "head_cx": 532.6,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    255,
+    255
+   ],
+   "outline_lit_px": 10.168049812316895,
+   "outline_shaded_px": 25.850576400756836,
+   "outline_left_px": 10.168049812316895,
+   "outline_right_px": 25.850576400756836,
+   "outline_n": [
+    16,
+    17
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 14.11,
+   "eye_w_pct_H": 19.65,
+   "eye_spacing_pct_H": 26.23,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.718,
+   "eye_row_pct_head": 62.6,
+   "ink_lab": [
+    24.0,
+    143.0,
+    128.0
+   ],
+   "ink_thr": 82.7,
+   "outline_color": [
+    38,
+    17,
+    27
+   ],
+   "torso_h_H": 0.4861,
+   "torso_w_H": 0.3602,
+   "torso_leak": false,
+   "torso_color": [
+    255,
+    255,
+    255
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 397.0,
+   "head_aspect": 0.617900013923645,
+   "head_top": 741.2261352539062,
+   "head_bot": 986.5582275390625,
+   "outline_lit_px": 11.533722877502441,
+   "outline_shaded_px": 28.912017822265625,
+   "outline_left_px": 11.533722877502441,
+   "outline_right_px": 28.912017822265625,
+   "eye_size_pct_H": 14.100000381469727,
+   "eye_spacing_pct_H": 26.19,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.6171000003814697,
+   "torso_w_H": 0.45080000162124634,
+   "why_legs": "no legs",
+   "arm_thick_px": 18.01,
+   "arm_class_frame": [
+    "curved noodle",
+    "rigid card"
+   ],
+   "hand_pct_H": 8.989999771118164
+  }
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 20,
+  "measure_frame": 1795,
+  "status": "no identity"
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 21,
+  "measure_frame": 1795,
+  "status": "no identity"
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 22,
+  "measure_frame": 1799,
+  "status": "no identity"
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 23,
+  "measure_frame": 1935,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "04_Mz72MuPgnGY",
+  "id": 24,
+  "measure_frame": 1935,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 0,
+  "measure_frame": 1,
+  "status": "ok",
+  "box": [
+   426,
+   740,
+   624,
+   912
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 220,
+   "head_h_px": 183,
+   "head_aspect": 0.8318,
+   "head_top": 734,
+   "head_bot": 916,
+   "head_cx": 519.9,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    227,
+    180
+   ],
+   "outline_lit_px": 6.332735776901245,
+   "outline_shaded_px": 15.945444583892822,
+   "outline_left_px": 6.332735776901245,
+   "outline_right_px": 15.945444583892822,
+   "outline_n": [
+    18,
+    26
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 5.68,
+   "eye_w_pct_H": 18.64,
+   "eye_spacing_pct_H": 25.94,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.305,
+   "eye_row_pct_head": 87.7,
+   "ink_lab": [
+    30.0,
+    143.0,
+    134.5
+   ],
+   "ink_thr": 85.8,
+   "outline_color": [
+    51,
+    20,
+    10
+   ],
+   "torso_h_H": 0.3045,
+   "torso_w_H": 0.0955,
+   "torso_leak": false,
+   "torso_color": [
+    254,
+    227,
+    180
+   ],
+   "sole_y": 1141,
+   "leg_len_H": 0.7182,
+   "total_h_H": 1.85,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 32.17,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 66.36,
+   "n_legs_found": 1,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 212.5,
+   "head_aspect": 0.29100000858306885,
+   "head_top": 757.9616088867188,
+   "head_bot": 819.8035888671875,
+   "outline_lit_px": 5.594573974609375,
+   "outline_shaded_px": 9.939923286437988,
+   "outline_left_px": 5.594573974609375,
+   "outline_right_px": 9.939923286437988,
+   "eye_size_pct_H": 7.059999942779541,
+   "eye_spacing_pct_H": 28.46,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.6115999817848206,
+   "torso_w_H": 0.9126999974250793,
+   "why_legs": "no legs",
+   "arm_thick_px": 86.44,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 1,
+  "measure_frame": 1,
+  "status": "ok",
+  "box": [
+   426,
+   740,
+   624,
+   912
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 220,
+   "head_h_px": 183,
+   "head_aspect": 0.8318,
+   "head_top": 734,
+   "head_bot": 916,
+   "head_cx": 519.9,
+   "fill_leak": false,
+   "head_color": [
+    255,
+    227,
+    180
+   ],
+   "outline_lit_px": 6.332735776901245,
+   "outline_shaded_px": 15.945444583892822,
+   "outline_left_px": 6.332735776901245,
+   "outline_right_px": 15.945444583892822,
+   "outline_n": [
+    18,
+    26
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 5.68,
+   "eye_w_pct_H": 18.64,
+   "eye_spacing_pct_H": 25.94,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.305,
+   "eye_row_pct_head": 87.7,
+   "ink_lab": [
+    30.0,
+    143.0,
+    134.5
+   ],
+   "ink_thr": 85.8,
+   "outline_color": [
+    51,
+    20,
+    10
+   ],
+   "torso_h_H": 0.3045,
+   "torso_w_H": 0.0955,
+   "torso_leak": false,
+   "torso_color": [
+    254,
+    227,
+    180
+   ],
+   "sole_y": 1141,
+   "leg_len_H": 0.7182,
+   "total_h_H": 1.85,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 32.17,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 66.36,
+   "n_legs_found": 1,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 212.5,
+   "head_aspect": 0.29100000858306885,
+   "head_top": 757.9616088867188,
+   "head_bot": 819.8035888671875,
+   "outline_lit_px": 5.594573974609375,
+   "outline_shaded_px": 9.939923286437988,
+   "outline_left_px": 5.594573974609375,
+   "outline_right_px": 9.939923286437988,
+   "eye_size_pct_H": 7.059999942779541,
+   "eye_spacing_pct_H": 28.46,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.6115999817848206,
+   "torso_w_H": 0.9126999974250793,
+   "why_legs": "no legs",
+   "arm_thick_px": 86.69,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 3,
+  "measure_frame": 145,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 2,
+  "measure_frame": 290,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 4,
+  "measure_frame": 415,
+  "status": "ok",
+  "box": [
+   654,
+   840,
+   962,
+   1040
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 334,
+   "head_h_px": 209,
+   "head_aspect": 0.6257,
+   "head_top": 835,
+   "head_bot": 1043,
+   "head_cx": 799.7,
+   "fill_leak": false,
+   "head_color": [
+    241,
+    223,
+    215
+   ],
+   "outline_lit_px": 11.993711471557617,
+   "outline_shaded_px": 12.040755271911621,
+   "outline_left_px": 11.993711471557617,
+   "outline_right_px": 12.040755271911621,
+   "outline_n": [
+    25,
+    17
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 12.43,
+   "eye_w_pct_H": 19.91,
+   "eye_spacing_pct_H": 27.09,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.624,
+   "eye_row_pct_head": 74.1,
+   "ink_lab": [
+    34.5,
+    141.0,
+    115.0
+   ],
+   "ink_thr": 88.0,
+   "outline_color": [
+    41,
+    24,
+    41
+   ],
+   "torso_h_H": 0.6587,
+   "torso_w_H": 0.2216,
+   "torso_leak": false,
+   "torso_color": [
+    243,
+    201,
+    163
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 321.8999938964844,
+   "head_aspect": 0.5011000037193298,
+   "head_top": 882.326171875,
+   "head_bot": 1043.6103515625,
+   "outline_lit_px": 7.24224853515625,
+   "outline_shaded_px": 18.014923095703125,
+   "outline_left_px": 7.24224853515625,
+   "outline_right_px": 18.014923095703125,
+   "eye_size_pct_H": 12.579999923706055,
+   "eye_spacing_pct_H": 28.12,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.6618000268936157,
+   "torso_w_H": 0.42250001430511475,
+   "why_legs": "no legs",
+   "arm_thick_px": 47.33,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 8,
+  "measure_frame": 557,
+  "status": "no identity"
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 5,
+  "measure_frame": 590,
+  "status": "ok",
+  "box": [
+   224,
+   636,
+   556,
+   952
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 335,
+   "head_h_px": 325,
+   "head_aspect": 0.9701,
+   "head_top": 632,
+   "head_bot": 956,
+   "head_cx": 398.3,
+   "fill_leak": false,
+   "head_color": [
+    251,
+    208,
+    182
+   ],
+   "outline_lit_px": 7.336972236633301,
+   "outline_shaded_px": 15.934322357177734,
+   "outline_left_px": 15.934322357177734,
+   "outline_right_px": 7.336972236633301,
+   "outline_n": [
+    13,
+    23
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 7.91,
+   "eye_w_pct_H": 17.91,
+   "eye_spacing_pct_H": 21.95,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.442,
+   "eye_row_pct_head": 80.6,
+   "ink_lab": [
+    40.0,
+    141.0,
+    111.0
+   ],
+   "ink_thr": 89.7,
+   "outline_color": [
+    51,
+    31,
+    53
+   ],
+   "torso_h_H": 0.9701,
+   "torso_w_H": 0.7582,
+   "torso_leak": false,
+   "torso_color": [
+    219,
+    53,
+    43
+   ],
+   "sole_y": 1753,
+   "leg_len_H": 1.409,
+   "total_h_H": 3.3463,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 19.0,
+   "leg_class_frame": [
+    "rigid card"
+   ],
+   "foot_pct_H": 25.07,
+   "n_legs_found": 1,
+   "arm_thick_px": 20.39,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 20.3,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "no fill",
+   "H_px": 298.6000061035156,
+   "head_aspect": 0.3628999888896942,
+   "head_top": 848.001953125,
+   "head_bot": 956.3656005859375
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 6,
+  "measure_frame": 590,
+  "status": "ok",
+  "box": [
+   760,
+   926,
+   1070,
+   1136
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 318,
+   "head_h_px": 242,
+   "head_aspect": 0.761,
+   "head_top": 899,
+   "head_bot": 1140,
+   "head_cx": 907.8,
+   "fill_leak": false,
+   "head_color": [
+    250,
+    195,
+    139
+   ],
+   "outline_lit_px": 6.005961894989014,
+   "outline_shaded_px": 12.007993698120117,
+   "outline_left_px": 6.005961894989014,
+   "outline_right_px": 12.007993698120117,
+   "outline_n": [
+    11,
+    5
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 11.16,
+   "eye_w_pct_H": 19.5,
+   "eye_spacing_pct_H": 24.05,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.573,
+   "eye_row_pct_head": 68.8,
+   "ink_lab": [
+    68.5,
+    144.5,
+    133.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    81,
+    52,
+    55
+   ],
+   "torso_h_H": 0.3742,
+   "torso_w_H": 0.1635,
+   "torso_leak": false,
+   "torso_color": [
+    79,
+    126,
+    120
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 13.0,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 321.79998779296875,
+   "head_aspect": 0.6212000250816345,
+   "head_top": 940.9115600585938,
+   "head_bot": 1140.83447265625,
+   "outline_lit_px": 6.74147367477417,
+   "outline_shaded_px": 15.232946395874023,
+   "outline_left_px": 6.74147367477417,
+   "outline_right_px": 15.232946395874023,
+   "eye_size_pct_H": 10.100000381469727,
+   "eye_spacing_pct_H": 21.44,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.3666999936103821,
+   "torso_w_H": 0.40709999203681946,
+   "why_legs": "no legs",
+   "arm_thick_px": 16.35,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 7,
+  "measure_frame": 590,
+  "status": "ok",
+  "box": [
+   760,
+   926,
+   1070,
+   1136
+  ],
+  "identity_ok": false,
+  "A": {
+   "status": "ok",
+   "H_px": 318,
+   "head_h_px": 242,
+   "head_aspect": 0.761,
+   "head_top": 899,
+   "head_bot": 1140,
+   "head_cx": 907.8,
+   "fill_leak": false,
+   "head_color": [
+    250,
+    195,
+    139
+   ],
+   "outline_lit_px": 6.005961894989014,
+   "outline_shaded_px": 12.007993698120117,
+   "outline_left_px": 6.005961894989014,
+   "outline_right_px": 12.007993698120117,
+   "outline_n": [
+    11,
+    5
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 11.16,
+   "eye_w_pct_H": 19.5,
+   "eye_spacing_pct_H": 24.05,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.573,
+   "eye_row_pct_head": 68.8,
+   "ink_lab": [
+    68.5,
+    144.5,
+    133.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    81,
+    52,
+    55
+   ],
+   "torso_h_H": 0.3742,
+   "torso_w_H": 0.1635,
+   "torso_leak": false,
+   "torso_color": [
+    79,
+    126,
+    120
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 13.0,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 321.79998779296875,
+   "head_aspect": 0.6212000250816345,
+   "head_top": 940.9115600585938,
+   "head_bot": 1140.83447265625,
+   "outline_lit_px": 6.74147367477417,
+   "outline_shaded_px": 15.232946395874023,
+   "outline_left_px": 6.74147367477417,
+   "outline_right_px": 15.232946395874023,
+   "eye_size_pct_H": 10.100000381469727,
+   "eye_spacing_pct_H": 21.44,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.3666999936103821,
+   "torso_w_H": 0.40709999203681946,
+   "why_legs": "no legs",
+   "arm_thick_px": 16.63,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 9,
+  "measure_frame": 690,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 10,
+  "measure_frame": 760,
+  "status": "ok",
+  "box": [
+   294,
+   646,
+   636,
+   930
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 317,
+   "head_h_px": 346,
+   "head_aspect": 1.0915,
+   "head_top": 589,
+   "head_bot": 934,
+   "head_cx": 483.2,
+   "fill_leak": false,
+   "head_color": [
+    231,
+    191,
+    184
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": null,
+   "outline_right_px": 12.910014629364014,
+   "outline_n": [
+    1,
+    18
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": 4.42,
+   "eye_w_pct_H": 21.45,
+   "eye_spacing_pct_H": 33.09,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.206,
+   "eye_row_pct_head": 54.2,
+   "ink_lab": [
+    26.0,
+    142.0,
+    117.0
+   ],
+   "ink_thr": 78.6,
+   "outline_color": [
+    39,
+    21,
+    42
+   ],
+   "torso_h_H": 0.5804,
+   "torso_w_H": 0.7224,
+   "torso_leak": false,
+   "torso_color": [
+    217,
+    179,
+    171
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 12.59,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 387.3999938964844,
+   "head_aspect": 0.47189998626708984,
+   "head_top": 751.533203125,
+   "head_bot": 934.3755493164062,
+   "outline_lit_px": 8.25,
+   "outline_shaded_px": 17.69923210144043,
+   "outline_left_px": 17.69923210144043,
+   "outline_right_px": 8.25,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.6736999750137329,
+   "torso_w_H": 0.9757000207901001,
+   "why_legs": "no legs",
+   "arm_thick_px": 21.31,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 11,
+  "measure_frame": 760,
+  "status": "ok",
+  "box": [
+   682,
+   382,
+   876,
+   558
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 204,
+   "head_h_px": 186,
+   "head_aspect": 0.9118,
+   "head_top": 376,
+   "head_bot": 561,
+   "head_cx": 771.2,
+   "fill_leak": false,
+   "head_color": [
+    250,
+    194,
+    136
+   ],
+   "outline_lit_px": 11.673542022705078,
+   "outline_shaded_px": 14.774900436401367,
+   "outline_left_px": 11.673542022705078,
+   "outline_right_px": 14.774900436401367,
+   "outline_n": [
+    5,
+    11
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 5.15,
+   "eye_w_pct_H": 13.24,
+   "eye_spacing_pct_H": 19.43,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.389,
+   "eye_row_pct_head": 74.9,
+   "ink_lab": [
+    72.0,
+    141.0,
+    125.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    99,
+    66,
+    70
+   ],
+   "torso_h_H": 0.9118,
+   "torso_w_H": 0.3186,
+   "torso_leak": false,
+   "torso_color": [
+    212,
+    68,
+    53
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 14.58,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": 10.78,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 167.0,
+   "head_aspect": 0.3009999990463257,
+   "head_top": 513.0101318359375,
+   "head_bot": 563.2681274414062,
+   "outline_lit_px": 2.4499998092651367,
+   "outline_shaded_px": 11.146122932434082,
+   "outline_left_px": 2.4499998092651367,
+   "outline_right_px": 11.146122932434082,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 1.113800048828125,
+   "torso_w_H": 0.40720000863075256,
+   "why_legs": "no legs",
+   "arm_thick_px": 34.03,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 12,
+  "measure_frame": 760,
+  "status": "ok",
+  "box": [
+   682,
+   382,
+   876,
+   558
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 204,
+   "head_h_px": 186,
+   "head_aspect": 0.9118,
+   "head_top": 376,
+   "head_bot": 561,
+   "head_cx": 771.2,
+   "fill_leak": false,
+   "head_color": [
+    250,
+    194,
+    136
+   ],
+   "outline_lit_px": 11.673542022705078,
+   "outline_shaded_px": 14.774900436401367,
+   "outline_left_px": 11.673542022705078,
+   "outline_right_px": 14.774900436401367,
+   "outline_n": [
+    5,
+    11
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 5.15,
+   "eye_w_pct_H": 13.24,
+   "eye_spacing_pct_H": 19.43,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.389,
+   "eye_row_pct_head": 74.9,
+   "ink_lab": [
+    72.0,
+    141.0,
+    125.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    99,
+    66,
+    70
+   ],
+   "torso_h_H": 0.9118,
+   "torso_w_H": 0.3186,
+   "torso_leak": false,
+   "torso_color": [
+    212,
+    68,
+    53
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 14.58,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": 10.78,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 167.0,
+   "head_aspect": 0.3009999990463257,
+   "head_top": 513.0101318359375,
+   "head_bot": 563.2681274414062,
+   "outline_lit_px": 2.4499998092651367,
+   "outline_shaded_px": 11.146122932434082,
+   "outline_left_px": 2.4499998092651367,
+   "outline_right_px": 11.146122932434082,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 1.113800048828125,
+   "torso_w_H": 0.40720000863075256,
+   "why_legs": "no legs",
+   "arm_thick_px": 32.94,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": 6.550000190734863
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 13,
+  "measure_frame": 990,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 16,
+  "measure_frame": 1190,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 17,
+  "measure_frame": 1214,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 14,
+  "measure_frame": 1349,
+  "status": "ok",
+  "box": [
+   406,
+   118,
+   712,
+   318
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 316,
+   "head_h_px": 212,
+   "head_aspect": 0.6709,
+   "head_top": 111,
+   "head_bot": 322,
+   "head_cx": 554.7,
+   "fill_leak": false,
+   "head_color": [
+    243,
+    236,
+    232
+   ],
+   "outline_lit_px": 8.665090084075928,
+   "outline_shaded_px": 18.998924255371094,
+   "outline_left_px": 8.665090084075928,
+   "outline_right_px": 18.998924255371094,
+   "outline_n": [
+    24,
+    21
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    27.0,
+    137.0,
+    125.0
+   ],
+   "ink_thr": 85.1,
+   "outline_color": [
+    34,
+    22,
+    29
+   ],
+   "torso_h_H": 0.4177,
+   "torso_w_H": 0.0791,
+   "torso_leak": false,
+   "torso_color": [
+    231,
+    230,
+    238
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "no fill",
+   "H_px": 311.6000061035156,
+   "head_aspect": 0.32600000500679016,
+   "head_top": 111.25187683105469,
+   "head_bot": 212.84283447265625
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 15,
+  "measure_frame": 1349,
+  "status": "ok",
+  "box": [
+   406,
+   118,
+   712,
+   318
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 316,
+   "head_h_px": 212,
+   "head_aspect": 0.6709,
+   "head_top": 111,
+   "head_bot": 322,
+   "head_cx": 554.7,
+   "fill_leak": false,
+   "head_color": [
+    243,
+    236,
+    232
+   ],
+   "outline_lit_px": 8.665090084075928,
+   "outline_shaded_px": 18.998924255371094,
+   "outline_left_px": 8.665090084075928,
+   "outline_right_px": 18.998924255371094,
+   "outline_n": [
+    24,
+    21
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    27.0,
+    137.0,
+    125.0
+   ],
+   "ink_thr": 85.1,
+   "outline_color": [
+    34,
+    22,
+    29
+   ],
+   "torso_h_H": 0.4177,
+   "torso_w_H": 0.0791,
+   "torso_leak": false,
+   "torso_color": [
+    231,
+    230,
+    238
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "no fill",
+   "H_px": 311.6000061035156,
+   "head_aspect": 0.32600000500679016,
+   "head_top": 111.25187683105469,
+   "head_bot": 212.84283447265625
+  }
+ },
+ {
+  "video": "10_GM9UKnZ6JFw",
+  "id": 18,
+  "measure_frame": 1770,
+  "status": "ok",
+  "box": [
+   490,
+   908,
+   746,
+   1102
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 276,
+   "head_h_px": 203,
+   "head_aspect": 0.7355,
+   "head_top": 903,
+   "head_bot": 1105,
+   "head_cx": 611.4,
+   "fill_leak": false,
+   "head_color": [
+    254,
+    232,
+    206
+   ],
+   "outline_lit_px": 12.758030891418457,
+   "outline_shaded_px": 19.33992290496826,
+   "outline_left_px": 12.758030891418457,
+   "outline_right_px": 19.33992290496826,
+   "outline_n": [
+    15,
+    20
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 3.08,
+   "eye_w_pct_H": 18.3,
+   "eye_spacing_pct_H": 27.19,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.168,
+   "eye_row_pct_head": 63.7,
+   "ink_lab": [
+    33.0,
+    140.0,
+    130.0
+   ],
+   "ink_thr": 87.9,
+   "outline_color": [
+    51,
+    26,
+    23
+   ],
+   "torso_h_H": 0.7246,
+   "torso_w_H": 0.3949,
+   "torso_leak": false,
+   "torso_color": [
+    137,
+    45,
+    82
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 15.0,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 276.20001220703125,
+   "head_aspect": 0.678600013256073,
+   "head_top": 917.1505126953125,
+   "head_bot": 1104.568359375,
+   "outline_lit_px": 9.721898078918457,
+   "outline_shaded_px": 20.095355987548828,
+   "outline_left_px": 9.721898078918457,
+   "outline_right_px": 20.095355987548828,
+   "eye_size_pct_H": 3.0799999237060547,
+   "eye_spacing_pct_H": 27.34,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.9053000211715698,
+   "torso_w_H": 0.4453999996185303,
+   "why_legs": "no legs",
+   "arm_thick_px": 32.68,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 0,
+  "measure_frame": 97,
+  "status": "ok",
+  "box": [
+   214,
+   834,
+   540,
+   1096
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 335,
+   "head_h_px": 272,
+   "head_aspect": 0.8119,
+   "head_top": 829,
+   "head_bot": 1100,
+   "head_cx": 379.2,
+   "fill_leak": false,
+   "head_color": [
+    246,
+    248,
+    246
+   ],
+   "outline_lit_px": 8.77121877670288,
+   "outline_shaded_px": 19.583580017089844,
+   "outline_left_px": 8.77121877670288,
+   "outline_right_px": 19.583580017089844,
+   "outline_n": [
+    16,
+    14
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 9.7,
+   "eye_w_pct_H": 18.51,
+   "eye_spacing_pct_H": 21.19,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.524,
+   "eye_row_pct_head": 60.7,
+   "ink_lab": [
+    76.0,
+    133.5,
+    133.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    80,
+    68,
+    65
+   ],
+   "torso_h_H": 0.2627,
+   "torso_w_H": 0.0478,
+   "torso_leak": false,
+   "torso_color": [
+    71,
+    104,
+    171
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 18.6,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 404.6000061035156,
+   "head_aspect": 0.6531999707221985,
+   "head_top": 836.7239990234375,
+   "head_bot": 1101.02587890625,
+   "outline_lit_px": 15.914535522460938,
+   "outline_shaded_px": 23.268218994140625,
+   "outline_left_px": 15.914535522460938,
+   "outline_right_px": 23.268218994140625,
+   "eye_size_pct_H": 7.909999847412109,
+   "eye_spacing_pct_H": 17.67,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.31139999628067017,
+   "torso_w_H": 0.022199999541044235,
+   "why_legs": "no legs",
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 1,
+  "measure_frame": 176,
+  "status": "ok",
+  "box": [
+   330,
+   666,
+   750,
+   1006
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 429,
+   "head_h_px": 356,
+   "head_aspect": 0.8298,
+   "head_top": 654,
+   "head_bot": 1009,
+   "head_cx": 533.8,
+   "fill_leak": false,
+   "head_color": [
+    248,
+    248,
+    245
+   ],
+   "outline_lit_px": 9.984452724456787,
+   "outline_shaded_px": 29.671996116638184,
+   "outline_left_px": 9.984452724456787,
+   "outline_right_px": 29.671996116638184,
+   "outline_n": [
+    14,
+    22
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 8.97,
+   "eye_w_pct_H": 18.53,
+   "eye_spacing_pct_H": 20.38,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.484,
+   "eye_row_pct_head": 60.7,
+   "ink_lab": [
+    58.5,
+    138.5,
+    129.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    69,
+    54,
+    58
+   ],
+   "torso_h_H": 0.3963,
+   "torso_w_H": 0.2191,
+   "torso_leak": false,
+   "torso_color": [
+    208,
+    59,
+    36
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 20.79,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 13.52,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 428.79998779296875,
+   "head_aspect": 0.7968000173568726,
+   "head_top": 667.6551513671875,
+   "head_bot": 1009.3485107421875,
+   "outline_lit_px": 10.567636489868164,
+   "outline_shaded_px": 29.25,
+   "outline_left_px": 10.567636489868164,
+   "outline_right_px": 29.25,
+   "eye_size_pct_H": 8.979999542236328,
+   "eye_spacing_pct_H": 20.4,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.2705000042915344,
+   "torso_w_H": 0.15389999747276306,
+   "why_legs": "no legs",
+   "arm_thick_px": 74.93,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": 10.0600004196167
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 2,
+  "measure_frame": 215,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 3,
+  "measure_frame": 215,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 5,
+  "measure_frame": 585,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 6,
+  "measure_frame": 585,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 7,
+  "measure_frame": 690,
+  "status": "ok",
+  "box": [
+   318,
+   766,
+   520,
+   932
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 210,
+   "head_h_px": 176,
+   "head_aspect": 0.8381,
+   "head_top": 761,
+   "head_bot": 936,
+   "head_cx": 423.1,
+   "fill_leak": false,
+   "head_color": [
+    248,
+    246,
+    237
+   ],
+   "outline_lit_px": 4.023651599884033,
+   "outline_shaded_px": 10.242413520812988,
+   "outline_left_px": 4.023651599884033,
+   "outline_right_px": 10.242413520812988,
+   "outline_n": [
+    7,
+    12
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    86.0,
+    138.0,
+    138.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    88,
+    65,
+    49
+   ],
+   "torso_h_H": 0.4524,
+   "torso_w_H": 0.119,
+   "torso_leak": false,
+   "torso_color": [
+    139,
+    112,
+    109
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 38.15,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 210.5,
+   "head_aspect": 0.6431999802589417,
+   "head_top": 801.8887939453125,
+   "head_bot": 937.3065795898438,
+   "outline_lit_px": 11.147674560546875,
+   "outline_shaded_px": 14.24224853515625,
+   "outline_left_px": 11.147674560546875,
+   "outline_right_px": 14.24224853515625,
+   "eye_size_pct_H": 1.899999976158142,
+   "eye_spacing_pct_H": 52.49,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.29919999837875366,
+   "torso_w_H": 0.484499990940094,
+   "why_legs": "no legs",
+   "arm_thick_px": 37.72,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 8,
+  "measure_frame": 690,
+  "status": "ok",
+  "box": [
+   318,
+   766,
+   520,
+   932
+  ],
+  "identity_ok": false,
+  "A": {
+   "status": "ok",
+   "H_px": 210,
+   "head_h_px": 176,
+   "head_aspect": 0.8381,
+   "head_top": 761,
+   "head_bot": 936,
+   "head_cx": 423.1,
+   "fill_leak": false,
+   "head_color": [
+    248,
+    246,
+    237
+   ],
+   "outline_lit_px": 4.023651599884033,
+   "outline_shaded_px": 10.242413520812988,
+   "outline_left_px": 4.023651599884033,
+   "outline_right_px": 10.242413520812988,
+   "outline_n": [
+    7,
+    12
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    86.0,
+    138.0,
+    138.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    88,
+    65,
+    49
+   ],
+   "torso_h_H": 0.4524,
+   "torso_w_H": 0.119,
+   "torso_leak": false,
+   "torso_color": [
+    139,
+    112,
+    109
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 38.15,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 210.5,
+   "head_aspect": 0.6431999802589417,
+   "head_top": 801.8887939453125,
+   "head_bot": 937.3065795898438,
+   "outline_lit_px": 11.147674560546875,
+   "outline_shaded_px": 14.24224853515625,
+   "outline_left_px": 11.147674560546875,
+   "outline_right_px": 14.24224853515625,
+   "eye_size_pct_H": 1.899999976158142,
+   "eye_spacing_pct_H": 52.49,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.29919999837875366,
+   "torso_w_H": 0.484499990940094,
+   "why_legs": "no legs",
+   "arm_thick_px": 37.96,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 9,
+  "measure_frame": 690,
+  "status": "ok",
+  "box": [
+   318,
+   766,
+   520,
+   932
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 210,
+   "head_h_px": 176,
+   "head_aspect": 0.8381,
+   "head_top": 761,
+   "head_bot": 936,
+   "head_cx": 423.1,
+   "fill_leak": false,
+   "head_color": [
+    248,
+    246,
+    237
+   ],
+   "outline_lit_px": 4.023651599884033,
+   "outline_shaded_px": 10.242413520812988,
+   "outline_left_px": 4.023651599884033,
+   "outline_right_px": 10.242413520812988,
+   "outline_n": [
+    7,
+    12
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    86.0,
+    138.0,
+    138.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    88,
+    65,
+    49
+   ],
+   "torso_h_H": 0.4524,
+   "torso_w_H": 0.119,
+   "torso_leak": false,
+   "torso_color": [
+    139,
+    112,
+    109
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 38.15,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 210.5,
+   "head_aspect": 0.6431999802589417,
+   "head_top": 801.8887939453125,
+   "head_bot": 937.3065795898438,
+   "outline_lit_px": 11.147674560546875,
+   "outline_shaded_px": 14.24224853515625,
+   "outline_left_px": 11.147674560546875,
+   "outline_right_px": 14.24224853515625,
+   "eye_size_pct_H": 1.899999976158142,
+   "eye_spacing_pct_H": 52.49,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.29919999837875366,
+   "torso_w_H": 0.484499990940094,
+   "why_legs": "no legs",
+   "arm_thick_px": 38.01,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 10,
+  "measure_frame": 690,
+  "status": "ok",
+  "box": [
+   318,
+   766,
+   520,
+   932
+  ],
+  "identity_ok": false,
+  "A": {
+   "status": "ok",
+   "H_px": 210,
+   "head_h_px": 176,
+   "head_aspect": 0.8381,
+   "head_top": 761,
+   "head_bot": 936,
+   "head_cx": 423.1,
+   "fill_leak": false,
+   "head_color": [
+    248,
+    246,
+    237
+   ],
+   "outline_lit_px": 4.023651599884033,
+   "outline_shaded_px": 10.242413520812988,
+   "outline_left_px": 4.023651599884033,
+   "outline_right_px": 10.242413520812988,
+   "outline_n": [
+    7,
+    12
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    86.0,
+    138.0,
+    138.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    88,
+    65,
+    49
+   ],
+   "torso_h_H": 0.4524,
+   "torso_w_H": 0.119,
+   "torso_leak": false,
+   "torso_color": [
+    139,
+    112,
+    109
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 38.15,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 210.5,
+   "head_aspect": 0.6431999802589417,
+   "head_top": 801.8887939453125,
+   "head_bot": 937.3065795898438,
+   "outline_lit_px": 11.147674560546875,
+   "outline_shaded_px": 14.24224853515625,
+   "outline_left_px": 11.147674560546875,
+   "outline_right_px": 14.24224853515625,
+   "eye_size_pct_H": 1.899999976158142,
+   "eye_spacing_pct_H": 52.49,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.29919999837875366,
+   "torso_w_H": 0.484499990940094,
+   "why_legs": "no legs",
+   "arm_thick_px": 37.96,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 4,
+  "measure_frame": 744,
+  "status": "ok",
+  "box": [
+   396,
+   720,
+   706,
+   938
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 318,
+   "head_h_px": 226,
+   "head_aspect": 0.7107,
+   "head_top": 716,
+   "head_bot": 941,
+   "head_cx": 547.1,
+   "fill_leak": false,
+   "head_color": [
+    247,
+    245,
+    221
+   ],
+   "outline_lit_px": 18.630714416503906,
+   "outline_shaded_px": 19.70384407043457,
+   "outline_left_px": 18.630714416503906,
+   "outline_right_px": 19.70384407043457,
+   "outline_n": [
+    14,
+    23
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 10.06,
+   "eye_w_pct_H": 18.55,
+   "eye_spacing_pct_H": 21.13,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.542,
+   "eye_row_pct_head": 61.2,
+   "ink_lab": [
+    61.0,
+    138.0,
+    137.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    71,
+    53,
+    40
+   ],
+   "torso_h_H": 0.1195,
+   "torso_w_H": 0.0031,
+   "torso_leak": false,
+   "torso_color": [
+    117,
+    80,
+    25
+   ],
+   "sole_y": 1142,
+   "leg_len_H": 0.5126,
+   "total_h_H": 1.3396,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 17.78,
+   "leg_class_frame": [
+    "jointed 2-segment"
+   ],
+   "foot_pct_H": 16.35,
+   "n_legs_found": 2,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "no fill",
+   "H_px": 318.0,
+   "head_aspect": 0.7028999924659729,
+   "head_top": 717.4927368164062,
+   "head_bot": 941.0126953125
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 11,
+  "measure_frame": 790,
+  "status": "ok",
+  "box": [
+   316,
+   716,
+   656,
+   990
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 348,
+   "head_h_px": 282,
+   "head_aspect": 0.8103,
+   "head_top": 712,
+   "head_bot": 993,
+   "head_cx": 485.1,
+   "fill_leak": false,
+   "head_color": [
+    246,
+    246,
+    226
+   ],
+   "outline_lit_px": 22.947242736816406,
+   "outline_shaded_px": 23.08007049560547,
+   "outline_left_px": 22.947242736816406,
+   "outline_right_px": 23.08007049560547,
+   "outline_n": [
+    9,
+    19
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 5.89,
+   "eye_w_pct_H": 17.82,
+   "eye_spacing_pct_H": 20.18,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.331,
+   "eye_row_pct_head": 60.3,
+   "ink_lab": [
+    59.0,
+    137.0,
+    134.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    71,
+    53,
+    44
+   ],
+   "torso_h_H": 0.3994,
+   "torso_w_H": 0.1408,
+   "torso_leak": false,
+   "torso_color": [
+    64,
+    48,
+    75
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 9.79,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 15.23,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "no fill",
+   "H_px": 348.0,
+   "head_aspect": 0.758400022983551,
+   "head_top": 722.710205078125,
+   "head_bot": 986.6644287109375
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 13,
+  "measure_frame": 840,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 14,
+  "measure_frame": 840,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 12,
+  "measure_frame": 1105,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 16,
+  "measure_frame": 1225,
+  "status": "ok",
+  "box": [
+   490,
+   1020,
+   738,
+   1182
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 256,
+   "head_h_px": 170,
+   "head_aspect": 0.6641,
+   "head_top": 1016,
+   "head_bot": 1185,
+   "head_cx": 612.1,
+   "fill_leak": false,
+   "head_color": [
+    176,
+    174,
+    232
+   ],
+   "outline_lit_px": 3.1902655363082886,
+   "outline_shaded_px": 8.877655029296875,
+   "outline_left_px": 3.1902655363082886,
+   "outline_right_px": 8.877655029296875,
+   "outline_n": [
+    14,
+    24
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 13.67,
+   "eye_w_pct_H": 9.77,
+   "eye_spacing_pct_H": 23.9,
+   "eye_shape": "tall oval",
+   "eye_aspect": 1.4,
+   "eye_row_pct_head": 71.5,
+   "ink_lab": [
+    21.0,
+    139.0,
+    116.0
+   ],
+   "ink_thr": 69.0,
+   "outline_color": [
+    28,
+    18,
+    48
+   ],
+   "torso_h_H": 0.2305,
+   "torso_w_H": 0.0859,
+   "torso_leak": false,
+   "torso_color": [
+    78,
+    74,
+    127
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 17.19,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 254.6999969482422,
+   "head_aspect": 0.6593999862670898,
+   "head_top": 1018.3211669921875,
+   "head_bot": 1186.2803955078125,
+   "outline_lit_px": 5.943024158477783,
+   "outline_shaded_px": 6.75,
+   "outline_left_px": 6.75,
+   "outline_right_px": 5.943024158477783,
+   "eye_size_pct_H": 13.539999961853027,
+   "eye_spacing_pct_H": 23.95,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.2630000114440918,
+   "torso_w_H": 1.4878000020980835,
+   "why_legs": "no legs",
+   "arm_thick_px": 24.46,
+   "arm_class_frame": [
+    "jointed 2-segment",
+    "rigid card"
+   ],
+   "hand_pct_H": 4.539999961853027
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 17,
+  "measure_frame": 1290,
+  "status": "ok",
+  "box": [
+   536,
+   1080,
+   830,
+   1268
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 299,
+   "head_h_px": 198,
+   "head_aspect": 0.6622,
+   "head_top": 1075,
+   "head_bot": 1272,
+   "head_cx": 681.7,
+   "fill_leak": false,
+   "head_color": [
+    174,
+    174,
+    232
+   ],
+   "outline_lit_px": 7.8217453956604,
+   "outline_shaded_px": 18.32280158996582,
+   "outline_left_px": 7.8217453956604,
+   "outline_right_px": 18.32280158996582,
+   "outline_n": [
+    13,
+    21
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 14.38,
+   "eye_w_pct_H": 20.07,
+   "eye_spacing_pct_H": 23.88,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.717,
+   "eye_row_pct_head": 74.1,
+   "ink_lab": [
+    20.5,
+    139.0,
+    115.5
+   ],
+   "ink_thr": 69.9,
+   "outline_color": [
+    27,
+    18,
+    47
+   ],
+   "torso_h_H": 0.2375,
+   "torso_w_H": 0.0836,
+   "torso_leak": false,
+   "torso_color": [
+    76,
+    75,
+    130
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 44.58,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 297.29998779296875,
+   "head_aspect": 0.5332000255584717,
+   "head_top": 1114.55224609375,
+   "head_bot": 1273.049560546875,
+   "outline_lit_px": 8.990310668945312,
+   "outline_shaded_px": 23.293807983398438,
+   "outline_left_px": 8.990310668945312,
+   "outline_right_px": 23.293807983398438,
+   "eye_size_pct_H": 14.130000114440918,
+   "eye_spacing_pct_H": 24.05,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.2624000012874603,
+   "torso_w_H": 0.8578000068664551,
+   "sole_y": 1850.0,
+   "leg_len_H": 1.6786,
+   "total_h_H": 2.474,
+   "leg_thick_px": 35.15,
+   "leg_class_frame": [
+    "curved noodle",
+    "rigid card"
+   ],
+   "foot_pct_H": 20.020000457763672,
+   "arm_thick_px": 17.52,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 15,
+  "measure_frame": 1345,
+  "status": "ok",
+  "box": [
+   402,
+   872,
+   646,
+   1064
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 254,
+   "head_h_px": 203,
+   "head_aspect": 0.7992,
+   "head_top": 866,
+   "head_bot": 1068,
+   "head_cx": 519.2,
+   "fill_leak": false,
+   "head_color": [
+    242,
+    195,
+    217
+   ],
+   "outline_lit_px": 7.368295192718506,
+   "outline_shaded_px": 22.115100860595703,
+   "outline_left_px": 7.368295192718506,
+   "outline_right_px": 22.115100860595703,
+   "outline_n": [
+    16,
+    16
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 13.78,
+   "eye_w_pct_H": 13.98,
+   "eye_spacing_pct_H": 20.26,
+   "eye_shape": "round",
+   "eye_aspect": 0.986,
+   "eye_row_pct_head": 53.5,
+   "ink_lab": [
+    31.5,
+    144.0,
+    121.5
+   ],
+   "ink_thr": 84.6,
+   "outline_color": [
+    51,
+    18,
+    38
+   ],
+   "torso_h_H": 0.5394,
+   "torso_w_H": 0.374,
+   "torso_leak": false,
+   "torso_color": [
+    75,
+    92,
+    189
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "no fill",
+   "H_px": 251.1999969482422,
+   "head_aspect": 0.7867000102996826,
+   "head_top": 870.0089721679688,
+   "head_bot": 1067.6641845703125
+  }
+ },
+ {
+  "video": "14_VS1Z_Q-Klt8",
+  "id": 18,
+  "measure_frame": 1606,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 0,
+  "measure_frame": 1,
+  "status": "ok",
+  "box": [
+   260,
+   732,
+   560,
+   976
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 307,
+   "head_h_px": 253,
+   "head_aspect": 0.8241,
+   "head_top": 727,
+   "head_bot": 979,
+   "head_cx": 404.6,
+   "fill_leak": false,
+   "head_color": [
+    246,
+    240,
+    236
+   ],
+   "outline_lit_px": 7.779831409454346,
+   "outline_shaded_px": 12.290727138519287,
+   "outline_left_px": 12.290727138519287,
+   "outline_right_px": 7.779831409454346,
+   "outline_n": [
+    18,
+    21
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 12.05,
+   "eye_w_pct_H": 18.73,
+   "eye_spacing_pct_H": 32.05,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.643,
+   "eye_row_pct_head": 67.9,
+   "ink_lab": [
+    30.0,
+    134.0,
+    126.0
+   ],
+   "ink_thr": 83.5,
+   "outline_color": [
+    29,
+    19,
+    24
+   ],
+   "torso_h_H": 0.6156,
+   "torso_w_H": 0.2443,
+   "torso_leak": false,
+   "torso_color": [
+    159,
+    54,
+    80
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 15.0,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 309.8999938964844,
+   "head_aspect": 0.6086999773979187,
+   "head_top": 790.6961669921875,
+   "head_bot": 979.349365234375,
+   "outline_lit_px": 16.826745986938477,
+   "outline_shaded_px": 19.60000991821289,
+   "outline_left_px": 16.826745986938477,
+   "outline_right_px": 19.60000991821289,
+   "eye_size_pct_H": 8.869999885559082,
+   "eye_spacing_pct_H": 19.52,
+   "eye_shape": "round",
+   "torso_h_H": 0.26460000872612,
+   "torso_w_H": 0.4968999922275543,
+   "why_legs": "no legs",
+   "arm_thick_px": 91.82,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 1,
+  "measure_frame": 110,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 2,
+  "measure_frame": 110,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 5,
+  "measure_frame": 184,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 3,
+  "measure_frame": 190,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 4,
+  "measure_frame": 190,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 6,
+  "measure_frame": 230,
+  "status": "ok",
+  "box": [
+   672,
+   856,
+   1020,
+   1118
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 357,
+   "head_h_px": 272,
+   "head_aspect": 0.7619,
+   "head_top": 851,
+   "head_bot": 1122,
+   "head_cx": 837.6,
+   "fill_leak": false,
+   "head_color": [
+    236,
+    237,
+    244
+   ],
+   "outline_lit_px": 8.058253288269043,
+   "outline_shaded_px": 26.8577938079834,
+   "outline_left_px": 26.8577938079834,
+   "outline_right_px": 8.058253288269043,
+   "outline_n": [
+    13,
+    5
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 8.96,
+   "eye_w_pct_H": 20.45,
+   "eye_spacing_pct_H": 28.02,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.438,
+   "eye_row_pct_head": 68.7,
+   "ink_lab": [
+    27.0,
+    135.0,
+    120.0
+   ],
+   "ink_thr": 86.2,
+   "outline_color": [
+    22,
+    14,
+    25
+   ],
+   "torso_h_H": 0.6583,
+   "torso_w_H": 0.3389,
+   "torso_leak": false,
+   "torso_color": [
+    63,
+    113,
+    159
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 11.79,
+   "arm_class_frame": [
+    "curved noodle",
+    "rigid card"
+   ],
+   "hand_pct_H": 17.93,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 361.29998779296875,
+   "head_aspect": 0.6923999786376953,
+   "head_top": 872.0889282226562,
+   "head_bot": 1122.2994384765625,
+   "outline_lit_px": 10.3406982421875,
+   "outline_shaded_px": 26.765506744384766,
+   "outline_left_px": 26.765506744384766,
+   "outline_right_px": 10.3406982421875,
+   "eye_size_pct_H": 7.329999923706055,
+   "eye_spacing_pct_H": 26.01,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.6503000259399414,
+   "torso_w_H": 0.4178999960422516,
+   "why_legs": "no legs",
+   "arm_thick_px": 36.79,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 7,
+  "measure_frame": 230,
+  "status": "ok",
+  "box": [
+   278,
+   830,
+   630,
+   1046
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 361,
+   "head_h_px": 225,
+   "head_aspect": 0.6233,
+   "head_top": 826,
+   "head_bot": 1050,
+   "head_cx": 451.8,
+   "fill_leak": false,
+   "head_color": [
+    237,
+    236,
+    243
+   ],
+   "outline_lit_px": 8.359785795211792,
+   "outline_shaded_px": 26.1590518951416,
+   "outline_left_px": 26.1590518951416,
+   "outline_right_px": 8.359785795211792,
+   "outline_n": [
+    12,
+    6
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 9.97,
+   "eye_w_pct_H": 19.81,
+   "eye_spacing_pct_H": 26.4,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.503,
+   "eye_row_pct_head": 81.5,
+   "ink_lab": [
+    28.0,
+    134.0,
+    122.0
+   ],
+   "ink_thr": 86.3,
+   "outline_color": [
+    22,
+    15,
+    26
+   ],
+   "torso_h_H": 0.4155,
+   "torso_w_H": 0.0637,
+   "torso_leak": false,
+   "torso_color": [
+    131,
+    152,
+    115
+   ],
+   "sole_y": 1919,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "leg_touch_frame_bottom": true,
+   "leg_in_caption": false,
+   "why_legs": "sole not seen (frame bottom or caption)",
+   "leg_thick_px": 25.2,
+   "leg_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "foot_pct_H": 83.38,
+   "n_legs_found": 2,
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 359.5,
+   "head_aspect": 0.6158000230789185,
+   "head_top": 829.5263671875,
+   "head_bot": 1050.897216796875,
+   "outline_lit_px": 9.25,
+   "outline_shaded_px": 22.472482681274414,
+   "outline_left_px": 22.472482681274414,
+   "outline_right_px": 9.25,
+   "eye_size_pct_H": 6.119999885559082,
+   "eye_spacing_pct_H": 21.14,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.41449999809265137,
+   "torso_w_H": 0.4284000098705292,
+   "sole_y": 1282.0,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "why_legs": "sole not seen",
+   "leg_thick_px": 9.91,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 13.4399995803833,
+   "arm_thick_px": 20.78,
+   "arm_class_frame": [
+    "curved noodle",
+    "rigid card"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 8,
+  "measure_frame": 300,
+  "status": "ok",
+  "box": [
+   242,
+   812,
+   526,
+   1000
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 296,
+   "head_h_px": 200,
+   "head_aspect": 0.6757,
+   "head_top": 806,
+   "head_bot": 1005,
+   "head_cx": 387.9,
+   "fill_leak": false,
+   "head_color": [
+    252,
+    250,
+    247
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": null,
+   "outline_right_px": 5.8975830078125,
+   "outline_n": [
+    0,
+    11
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": 12.33,
+   "eye_w_pct_H": 19.43,
+   "eye_spacing_pct_H": 23.8,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.635,
+   "eye_row_pct_head": 56.8,
+   "ink_lab": [
+    33.0,
+    130.0,
+    126.0
+   ],
+   "ink_thr": 83.4,
+   "outline_color": [
+    20,
+    13,
+    18
+   ],
+   "torso_h_H": 0.7703,
+   "torso_w_H": 0.4459,
+   "torso_leak": false,
+   "torso_color": [
+    49,
+    65,
+    112
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 18.18,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 293.6000061035156,
+   "head_aspect": 0.44339999556541443,
+   "head_top": 868.43701171875,
+   "head_bot": 998.592041015625,
+   "outline_lit_px": 6.496124267578125,
+   "outline_shaded_px": 16.740697860717773,
+   "outline_left_px": 16.740697860717773,
+   "outline_right_px": 6.496124267578125,
+   "eye_size_pct_H": 11.75,
+   "eye_spacing_pct_H": 27.42,
+   "eye_shape": "round",
+   "torso_h_H": 0.25209999084472656,
+   "torso_w_H": 1.291100025177002,
+   "why_legs": "no legs",
+   "arm_thick_px": 86.62,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 10,
+  "measure_frame": 420,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 9,
+  "measure_frame": 655,
+  "status": "ok",
+  "box": [
+   372,
+   586,
+   632,
+   766
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 268,
+   "head_h_px": 191,
+   "head_aspect": 0.7127,
+   "head_top": 580,
+   "head_bot": 770,
+   "head_cx": 502.0,
+   "fill_leak": false,
+   "head_color": [
+    254,
+    249,
+    248
+   ],
+   "outline_lit_px": 5.981421947479248,
+   "outline_shaded_px": 15.388482093811035,
+   "outline_left_px": 5.981421947479248,
+   "outline_right_px": 15.388482093811035,
+   "outline_n": [
+    13,
+    18
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 11.19,
+   "eye_w_pct_H": 20.15,
+   "eye_spacing_pct_H": 28.66,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.556,
+   "eye_row_pct_head": 59.0,
+   "ink_lab": [
+    31.0,
+    134.0,
+    130.0
+   ],
+   "ink_thr": 86.7,
+   "outline_color": [
+    35,
+    23,
+    28
+   ],
+   "torso_h_H": 0.4739,
+   "torso_w_H": 0.291,
+   "torso_leak": false,
+   "torso_color": [
+    190,
+    59,
+    95
+   ],
+   "sole_y": 1327,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": true,
+   "why_legs": "sole not seen (frame bottom or caption)",
+   "leg_thick_px": 22.59,
+   "leg_class_frame": [
+    "curved noodle",
+    "jointed 2-segment"
+   ],
+   "foot_pct_H": 17.54,
+   "n_legs_found": 2,
+   "arm_thick_px": 9.39,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 262.29998779296875,
+   "head_aspect": 0.44279998540878296,
+   "head_top": 655.361083984375,
+   "head_bot": 771.49462890625,
+   "outline_lit_px": 14.58294677734375,
+   "outline_shaded_px": 19.185270309448242,
+   "outline_left_px": 14.58294677734375,
+   "outline_right_px": 19.185270309448242,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.4803999960422516,
+   "torso_w_H": 0.3926999866962433,
+   "why_legs": "no legs",
+   "arm_thick_px": 27.98,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 12,
+  "measure_frame": 655,
+  "status": "ok",
+  "box": [
+   372,
+   586,
+   632,
+   766
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 268,
+   "head_h_px": 191,
+   "head_aspect": 0.7127,
+   "head_top": 580,
+   "head_bot": 770,
+   "head_cx": 502.0,
+   "fill_leak": false,
+   "head_color": [
+    254,
+    249,
+    248
+   ],
+   "outline_lit_px": 5.981421947479248,
+   "outline_shaded_px": 15.388482093811035,
+   "outline_left_px": 5.981421947479248,
+   "outline_right_px": 15.388482093811035,
+   "outline_n": [
+    13,
+    18
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 11.19,
+   "eye_w_pct_H": 20.15,
+   "eye_spacing_pct_H": 28.66,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.556,
+   "eye_row_pct_head": 59.0,
+   "ink_lab": [
+    31.0,
+    134.0,
+    130.0
+   ],
+   "ink_thr": 86.7,
+   "outline_color": [
+    35,
+    23,
+    28
+   ],
+   "torso_h_H": 0.4739,
+   "torso_w_H": 0.291,
+   "torso_leak": false,
+   "torso_color": [
+    190,
+    59,
+    95
+   ],
+   "sole_y": 1327,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": true,
+   "why_legs": "sole not seen (frame bottom or caption)",
+   "leg_thick_px": 22.59,
+   "leg_class_frame": [
+    "curved noodle",
+    "jointed 2-segment"
+   ],
+   "foot_pct_H": 17.54,
+   "n_legs_found": 2,
+   "arm_thick_px": 9.39,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 262.29998779296875,
+   "head_aspect": 0.44279998540878296,
+   "head_top": 655.361083984375,
+   "head_bot": 771.49462890625,
+   "outline_lit_px": 14.58294677734375,
+   "outline_shaded_px": 19.185270309448242,
+   "outline_left_px": 14.58294677734375,
+   "outline_right_px": 19.185270309448242,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.4803999960422516,
+   "torso_w_H": 0.3926999866962433,
+   "why_legs": "no legs",
+   "arm_thick_px": 27.79,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 11,
+  "measure_frame": 727,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 13,
+  "measure_frame": 727,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 14,
+  "measure_frame": 727,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 15,
+  "measure_frame": 727,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 16,
+  "measure_frame": 933,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 17,
+  "measure_frame": 1060,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 18,
+  "measure_frame": 1195,
+  "status": "no identity"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 19,
+  "measure_frame": 1195,
+  "status": "no identity"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 22,
+  "measure_frame": 1250,
+  "status": "ok",
+  "box": [
+   478,
+   818,
+   662,
+   964
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 195,
+   "head_h_px": 156,
+   "head_aspect": 0.8,
+   "head_top": 813,
+   "head_bot": 968,
+   "head_cx": 567.8,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    249,
+    247
+   ],
+   "outline_lit_px": 4.507929801940918,
+   "outline_shaded_px": 12.873960018157959,
+   "outline_left_px": 12.873960018157959,
+   "outline_right_px": 4.507929801940918,
+   "outline_n": [
+    16,
+    18
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 12.82,
+   "eye_w_pct_H": 21.03,
+   "eye_spacing_pct_H": 29.12,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.61,
+   "eye_row_pct_head": 63.0,
+   "ink_lab": [
+    27.0,
+    132.5,
+    130.0
+   ],
+   "ink_thr": 81.9,
+   "outline_color": [
+    27,
+    16,
+    21
+   ],
+   "torso_h_H": 0.5692,
+   "torso_w_H": 0.3692,
+   "torso_leak": false,
+   "torso_color": [
+    218,
+    206,
+    187
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 17.0,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 30.26,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 193.1999969482422,
+   "head_aspect": 0.5109000205993652,
+   "head_top": 869.8497924804688,
+   "head_bot": 968.5731811523438,
+   "outline_lit_px": 6.321511268615723,
+   "outline_shaded_px": 14.185659408569336,
+   "outline_left_px": 14.185659408569336,
+   "outline_right_px": 6.321511268615723,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.8848999738693237,
+   "torso_w_H": 0.6003000140190125,
+   "why_legs": "no legs",
+   "arm_thick_px": 58.85,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 23,
+  "measure_frame": 1250,
+  "status": "ok",
+  "box": [
+   478,
+   818,
+   662,
+   964
+  ],
+  "identity_ok": false,
+  "A": {
+   "status": "ok",
+   "H_px": 195,
+   "head_h_px": 156,
+   "head_aspect": 0.8,
+   "head_top": 813,
+   "head_bot": 968,
+   "head_cx": 567.8,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    249,
+    247
+   ],
+   "outline_lit_px": 4.507929801940918,
+   "outline_shaded_px": 12.873960018157959,
+   "outline_left_px": 12.873960018157959,
+   "outline_right_px": 4.507929801940918,
+   "outline_n": [
+    16,
+    18
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 12.82,
+   "eye_w_pct_H": 21.03,
+   "eye_spacing_pct_H": 29.12,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.61,
+   "eye_row_pct_head": 63.0,
+   "ink_lab": [
+    27.0,
+    132.5,
+    130.0
+   ],
+   "ink_thr": 81.9,
+   "outline_color": [
+    27,
+    16,
+    21
+   ],
+   "torso_h_H": 0.5692,
+   "torso_w_H": 0.3692,
+   "torso_leak": false,
+   "torso_color": [
+    218,
+    206,
+    187
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 17.0,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 30.26,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 193.1999969482422,
+   "head_aspect": 0.5109000205993652,
+   "head_top": 869.8497924804688,
+   "head_bot": 968.5731811523438,
+   "outline_lit_px": 6.321511268615723,
+   "outline_shaded_px": 14.185659408569336,
+   "outline_left_px": 14.185659408569336,
+   "outline_right_px": 6.321511268615723,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.8848999738693237,
+   "torso_w_H": 0.6003000140190125,
+   "why_legs": "no legs",
+   "arm_thick_px": 58.88,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 24,
+  "measure_frame": 1345,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 25,
+  "measure_frame": 1420,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 20,
+  "measure_frame": 1500,
+  "status": "ok",
+  "box": [
+   830,
+   1314,
+   1080,
+   1450
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 246,
+   "head_h_px": 148,
+   "head_aspect": 0.6016,
+   "head_top": 1308,
+   "head_bot": 1455,
+   "head_cx": 969.3,
+   "fill_leak": true,
+   "head_color": [
+    191,
+    152,
+    116
+   ],
+   "outline_lit_px": 3.3057968616485596,
+   "outline_shaded_px": 5.6233320236206055,
+   "outline_left_px": 5.6233320236206055,
+   "outline_right_px": 3.3057968616485596,
+   "outline_n": [
+    29,
+    12
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    73.0,
+    139.0,
+    150.0
+   ],
+   "ink_thr": 83.7,
+   "outline_color": [
+    89,
+    59,
+    29
+   ],
+   "torso_h_H": 1.248,
+   "torso_w_H": 1.0772,
+   "torso_leak": false,
+   "torso_color": [
+    205,
+    163,
+    116
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 245.89999389648438,
+   "head_aspect": 0.611299991607666,
+   "head_top": 1312.891845703125,
+   "head_bot": 1463.221923828125,
+   "outline_lit_px": 4.5,
+   "outline_shaded_px": 4.54457426071167,
+   "outline_left_px": 4.5,
+   "outline_right_px": 4.54457426071167,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 1.1670000553131104,
+   "torso_w_H": 1.2402000427246094,
+   "why_legs": "no legs",
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 21,
+  "measure_frame": 1500,
+  "status": "ok",
+  "box": [
+   830,
+   1314,
+   1080,
+   1450
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 246,
+   "head_h_px": 148,
+   "head_aspect": 0.6016,
+   "head_top": 1308,
+   "head_bot": 1455,
+   "head_cx": 969.3,
+   "fill_leak": true,
+   "head_color": [
+    191,
+    152,
+    116
+   ],
+   "outline_lit_px": 3.3057968616485596,
+   "outline_shaded_px": 5.6233320236206055,
+   "outline_left_px": 5.6233320236206055,
+   "outline_right_px": 3.3057968616485596,
+   "outline_n": [
+    29,
+    12
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    73.0,
+    139.0,
+    150.0
+   ],
+   "ink_thr": 83.7,
+   "outline_color": [
+    89,
+    59,
+    29
+   ],
+   "torso_h_H": 1.248,
+   "torso_w_H": 1.0772,
+   "torso_leak": false,
+   "torso_color": [
+    205,
+    163,
+    116
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 245.89999389648438,
+   "head_aspect": 0.611299991607666,
+   "head_top": 1312.891845703125,
+   "head_bot": 1463.221923828125,
+   "outline_lit_px": 4.5,
+   "outline_shaded_px": 4.54457426071167,
+   "outline_left_px": 4.5,
+   "outline_right_px": 4.54457426071167,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 1.1670000553131104,
+   "torso_w_H": 1.2402000427246094,
+   "why_legs": "no legs",
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 26,
+  "measure_frame": 1800,
+  "status": "ok",
+  "box": [
+   42,
+   904,
+   238,
+   1058
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 206,
+   "head_h_px": 164,
+   "head_aspect": 0.7961,
+   "head_top": 898,
+   "head_bot": 1061,
+   "head_cx": 137.9,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    250,
+    246
+   ],
+   "outline_lit_px": 6.325027942657471,
+   "outline_shaded_px": 10.68116569519043,
+   "outline_left_px": 6.325027942657471,
+   "outline_right_px": 10.68116569519043,
+   "outline_n": [
+    18,
+    21
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 11.17,
+   "eye_w_pct_H": 20.15,
+   "eye_spacing_pct_H": 28.19,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.554,
+   "eye_row_pct_head": 59.6,
+   "ink_lab": [
+    27.0,
+    130.0,
+    129.0
+   ],
+   "ink_thr": 79.0,
+   "outline_color": [
+    24,
+    15,
+    20
+   ],
+   "torso_h_H": 0.6505,
+   "torso_w_H": 0.199,
+   "torso_leak": false,
+   "torso_color": [
+    224,
+    214,
+    196
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 9.0,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 22.33,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 208.0,
+   "head_aspect": 0.5891000032424927,
+   "head_top": 939.9032592773438,
+   "head_bot": 1062.418701171875,
+   "outline_lit_px": 8.443023681640625,
+   "outline_shaded_px": 14.635272026062012,
+   "outline_left_px": 8.443023681640625,
+   "outline_right_px": 14.635272026062012,
+   "eye_size_pct_H": 10.34000015258789,
+   "eye_spacing_pct_H": 25.48,
+   "eye_shape": "wide oval",
+   "torso_h_H": 1.0434000492095947,
+   "torso_w_H": 0.6732000112533569,
+   "sole_y": 1346.0,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "why_legs": "sole not seen",
+   "leg_thick_px": 23.09,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 30.770000457763672,
+   "arm_thick_px": 9.58,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 4.409999847412109
+  }
+ },
+ {
+  "video": "22_i4hYq1oSXTg",
+  "id": 27,
+  "measure_frame": 1800,
+  "status": "ok",
+  "box": [
+   42,
+   904,
+   238,
+   1058
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 206,
+   "head_h_px": 164,
+   "head_aspect": 0.7961,
+   "head_top": 898,
+   "head_bot": 1061,
+   "head_cx": 137.9,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    250,
+    246
+   ],
+   "outline_lit_px": 6.325027942657471,
+   "outline_shaded_px": 10.68116569519043,
+   "outline_left_px": 6.325027942657471,
+   "outline_right_px": 10.68116569519043,
+   "outline_n": [
+    18,
+    21
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 11.17,
+   "eye_w_pct_H": 20.15,
+   "eye_spacing_pct_H": 28.19,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.554,
+   "eye_row_pct_head": 59.6,
+   "ink_lab": [
+    27.0,
+    130.0,
+    129.0
+   ],
+   "ink_thr": 79.0,
+   "outline_color": [
+    24,
+    15,
+    20
+   ],
+   "torso_h_H": 0.6505,
+   "torso_w_H": 0.199,
+   "torso_leak": false,
+   "torso_color": [
+    224,
+    214,
+    196
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 9.0,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 22.33,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 208.0,
+   "head_aspect": 0.5891000032424927,
+   "head_top": 939.9032592773438,
+   "head_bot": 1062.418701171875,
+   "outline_lit_px": 8.443023681640625,
+   "outline_shaded_px": 14.635272026062012,
+   "outline_left_px": 8.443023681640625,
+   "outline_right_px": 14.635272026062012,
+   "eye_size_pct_H": 10.34000015258789,
+   "eye_spacing_pct_H": 25.48,
+   "eye_shape": "wide oval",
+   "torso_h_H": 1.0434000492095947,
+   "torso_w_H": 0.6732000112533569,
+   "sole_y": 1346.0,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "why_legs": "sole not seen",
+   "leg_thick_px": 23.09,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 30.770000457763672,
+   "arm_thick_px": 9.56,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 4.409999847412109
+  }
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 0,
+  "measure_frame": 1,
+  "status": "ok",
+  "box": [
+   292,
+   692,
+   466,
+   814
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 186,
+   "head_h_px": 131,
+   "head_aspect": 0.7043,
+   "head_top": 687,
+   "head_bot": 817,
+   "head_cx": 378.5,
+   "fill_leak": false,
+   "head_color": [
+    251,
+    246,
+    241
+   ],
+   "outline_lit_px": 5.101552486419678,
+   "outline_shaded_px": 14.351285457611084,
+   "outline_left_px": 5.101552486419678,
+   "outline_right_px": 14.351285457611084,
+   "outline_n": [
+    13,
+    8
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 11.56,
+   "eye_w_pct_H": 20.16,
+   "eye_spacing_pct_H": 28.7,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.573,
+   "eye_row_pct_head": 70.0,
+   "ink_lab": [
+    46.0,
+    132.0,
+    132.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    51,
+    40,
+    41
+   ],
+   "torso_h_H": 0.9247,
+   "torso_w_H": 0.371,
+   "torso_leak": false,
+   "torso_color": [
+    26,
+    168,
+    159
+   ],
+   "sole_y": 1231,
+   "leg_len_H": 1.3011,
+   "total_h_H": 2.9247,
+   "leg_touch_frame_bottom": false,
+   "leg_in_caption": false,
+   "leg_thick_px": 10.59,
+   "leg_class_frame": [
+    "curved noodle"
+   ],
+   "foot_pct_H": 19.35,
+   "n_legs_found": 1,
+   "arm_thick_px": 11.0,
+   "arm_class_frame": [
+    "curved noodle"
+   ],
+   "hand_pct_H": null,
+   "n_arms_found": 1
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 187.39999389648438,
+   "head_aspect": 0.6306999921798706,
+   "head_top": 699.9730224609375,
+   "head_bot": 818.1673583984375,
+   "outline_lit_px": 4.296899318695068,
+   "outline_shaded_px": 14.19922924041748,
+   "outline_left_px": 4.296899318695068,
+   "outline_right_px": 14.19922924041748,
+   "eye_size_pct_H": 11.470000267028809,
+   "eye_spacing_pct_H": 28.55,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.933899998664856,
+   "torso_w_H": 0.4108999967575073,
+   "why_legs": "no legs",
+   "arm_thick_px": 14.06,
+   "arm_class_frame": [
+    "curved noodle",
+    "jointed 2-segment"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 1,
+  "measure_frame": 86,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 2,
+  "measure_frame": 372,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 3,
+  "measure_frame": 420,
+  "status": "ok",
+  "box": [
+   132,
+   1164,
+   250,
+   1242
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 130,
+   "head_h_px": 89,
+   "head_aspect": 0.6846,
+   "head_top": 1158,
+   "head_bot": 1246,
+   "head_cx": 187.8,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    246,
+    243
+   ],
+   "outline_lit_px": 2.3876678943634033,
+   "outline_shaded_px": 9.036625862121582,
+   "outline_left_px": 2.3876678943634033,
+   "outline_right_px": 9.036625862121582,
+   "outline_n": [
+    3,
+    13
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 6.54,
+   "eye_w_pct_H": 18.46,
+   "eye_spacing_pct_H": 28.72,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.354,
+   "eye_row_pct_head": 66.8,
+   "ink_lab": [
+    48.0,
+    136.0,
+    131.5
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    52,
+    38,
+    38
+   ],
+   "torso_h_H": 0.2231,
+   "torso_w_H": 0.0154,
+   "torso_leak": false,
+   "torso_color": [
+    218,
+    233,
+    91
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 130.6999969482422,
+   "head_aspect": 0.6653000116348267,
+   "head_top": 1160.0789794921875,
+   "head_bot": 1247.044921875,
+   "outline_lit_px": 4.59844970703125,
+   "outline_shaded_px": 7.1722869873046875,
+   "outline_left_px": 4.59844970703125,
+   "outline_right_px": 7.1722869873046875,
+   "eye_size_pct_H": 3.059999942779541,
+   "eye_spacing_pct_H": 28.31,
+   "eye_shape": "wide oval",
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "why_torso": "no torso colour"
+  }
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 4,
+  "measure_frame": 575,
+  "status": "ok",
+  "box": [
+   438,
+   966,
+   678,
+   1092
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 251,
+   "head_h_px": 136,
+   "head_aspect": 0.5418,
+   "head_top": 961,
+   "head_bot": 1096,
+   "head_cx": 557.0,
+   "fill_leak": false,
+   "head_color": [
+    253,
+    246,
+    241
+   ],
+   "outline_lit_px": 4.744653701782227,
+   "outline_shaded_px": 17.337825775146484,
+   "outline_left_px": 4.744653701782227,
+   "outline_right_px": 17.337825775146484,
+   "outline_n": [
+    6,
+    5
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 9.36,
+   "eye_w_pct_H": 20.52,
+   "eye_spacing_pct_H": 28.95,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.456,
+   "eye_row_pct_head": 72.4,
+   "ink_lab": [
+    48.0,
+    139.0,
+    132.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    57,
+    41,
+    44
+   ],
+   "torso_h_H": 0.8486,
+   "torso_w_H": 0.2988,
+   "torso_leak": false,
+   "torso_color": [
+    26,
+    168,
+    158
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 9.79,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 23.11,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 251.6999969482422,
+   "head_aspect": 0.4092999994754791,
+   "head_top": 994.150634765625,
+   "head_bot": 1097.174072265625,
+   "outline_lit_px": 7.247673511505127,
+   "outline_shaded_px": 16.148454666137695,
+   "outline_left_px": 7.247673511505127,
+   "outline_right_px": 16.148454666137695,
+   "eye_size_pct_H": 9.34000015258789,
+   "eye_spacing_pct_H": 28.81,
+   "eye_shape": "tall oval",
+   "torso_h_H": 0.8463000059127808,
+   "torso_w_H": 0.35760000348091125,
+   "why_legs": "no legs",
+   "arm_thick_px": 22.78,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 6,
+  "measure_frame": 606,
+  "status": "ok",
+  "box": [
+   732,
+   1008,
+   914,
+   1144
+  ],
+  "identity_ok": false,
+  "A": {
+   "status": "ok",
+   "H_px": 185,
+   "head_h_px": 150,
+   "head_aspect": 0.8108,
+   "head_top": 999,
+   "head_bot": 1148,
+   "head_cx": 814.6,
+   "fill_leak": false,
+   "head_color": [
+    251,
+    246,
+    241
+   ],
+   "outline_lit_px": 4.491866588592529,
+   "outline_shaded_px": 16.52613353729248,
+   "outline_left_px": 4.491866588592529,
+   "outline_right_px": 16.52613353729248,
+   "outline_n": [
+    10,
+    4
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "why": "no eye pair",
+   "ink_lab": [
+    46.5,
+    128.0,
+    130.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    53,
+    41,
+    45
+   ],
+   "torso_h_H": 1.0486,
+   "torso_w_H": 0.4432,
+   "torso_leak": false,
+   "torso_color": [
+    22,
+    113,
+    109
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 9.79,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 14.59,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 187.0,
+   "head_aspect": 0.5182999968528748,
+   "head_top": 1052.3094482421875,
+   "head_bot": 1149.228271484375,
+   "outline_lit_px": 5.193024158477783,
+   "outline_shaded_px": 15.080621719360352,
+   "outline_left_px": 5.193024158477783,
+   "outline_right_px": 15.080621719360352,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "eye_shape": null,
+   "torso_h_H": 0.9199000000953674,
+   "torso_w_H": 0.30480000376701355,
+   "why_legs": "no legs",
+   "arm_thick_px": 11.2,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": 9.460000038146973
+  }
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 5,
+  "measure_frame": 680,
+  "status": "no identity"
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 8,
+  "measure_frame": 745,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 7,
+  "measure_frame": 880,
+  "status": "ok",
+  "box": [
+   368,
+   758,
+   696,
+   1014
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 338,
+   "head_h_px": 266,
+   "head_aspect": 0.787,
+   "head_top": 752,
+   "head_bot": 1017,
+   "head_cx": 529.5,
+   "fill_leak": false,
+   "head_color": [
+    251,
+    245,
+    241
+   ],
+   "outline_lit_px": 8.281919479370117,
+   "outline_shaded_px": 25.027990341186523,
+   "outline_left_px": 8.281919479370117,
+   "outline_right_px": 25.027990341186523,
+   "outline_n": [
+    19,
+    5
+   ],
+   "lit_side": "L",
+   "eye_size_pct_H": 22.78,
+   "eye_w_pct_H": 21.15,
+   "eye_spacing_pct_H": 26.62,
+   "eye_shape": "round",
+   "eye_aspect": 1.077,
+   "eye_row_pct_head": 66.9,
+   "ink_lab": [
+    50.0,
+    137.0,
+    134.5
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    54,
+    41,
+    43
+   ],
+   "torso_h_H": 0.7515,
+   "torso_w_H": 0.4349,
+   "torso_leak": false,
+   "torso_color": [
+    196,
+    173,
+    122
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "arm_thick_px": 28.59,
+   "arm_class_frame": [
+    "curved noodle",
+    "jointed 2-segment"
+   ],
+   "hand_pct_H": 16.27,
+   "n_arms_found": 2
+  },
+  "A2": {
+   "status": "no fill",
+   "H_px": 405.6000061035156,
+   "head_aspect": 0.6312000155448914,
+   "head_top": 761.5555419921875,
+   "head_bot": 1017.536865234375
+  }
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 9,
+  "measure_frame": 1040,
+  "status": "ok",
+  "box": [
+   458,
+   1072,
+   688,
+   1234
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 243,
+   "head_h_px": 172,
+   "head_aspect": 0.7078,
+   "head_top": 1067,
+   "head_bot": 1238,
+   "head_cx": 573.7,
+   "fill_leak": false,
+   "head_color": [
+    251,
+    246,
+    241
+   ],
+   "outline_lit_px": 13.671923160552979,
+   "outline_shaded_px": 17.516132354736328,
+   "outline_left_px": 17.516132354736328,
+   "outline_right_px": 13.671923160552979,
+   "outline_n": [
+    6,
+    6
+   ],
+   "lit_side": "R",
+   "eye_size_pct_H": 7.41,
+   "eye_w_pct_H": 19.96,
+   "eye_spacing_pct_H": 27.87,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.371,
+   "eye_row_pct_head": 69.0,
+   "ink_lab": [
+    46.0,
+    137.5,
+    128.0
+   ],
+   "ink_thr": 90.0,
+   "outline_color": [
+    53,
+    37,
+    42
+   ],
+   "torso_h_H": 0.3827,
+   "torso_w_H": 0.3663,
+   "torso_leak": false,
+   "torso_color": [
+    26,
+    168,
+    159
+   ],
+   "why_legs": "no leg stroke attached below the torso",
+   "why_arms": "no arm stroke attached to the torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 243.5,
+   "head_aspect": 0.6934999823570251,
+   "head_top": 1069.5294189453125,
+   "head_bot": 1238.3875732421875,
+   "outline_lit_px": 5.992249011993408,
+   "outline_shaded_px": 17.379844665527344,
+   "outline_left_px": 17.379844665527344,
+   "outline_right_px": 5.992249011993408,
+   "eye_size_pct_H": 7.190000057220459,
+   "eye_spacing_pct_H": 27.72,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.25870001316070557,
+   "torso_w_H": 0.0738999992609024,
+   "why_legs": "no legs",
+   "why_arms": "no arms"
+  }
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 10,
+  "measure_frame": 1095,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 11,
+  "measure_frame": 1135,
+  "status": "no head at measure_frame"
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 12,
+  "measure_frame": 1560,
+  "status": "ok",
+  "box": [
+   392,
+   810,
+   698,
+   1030
+  ],
+  "identity_ok": true,
+  "A": {
+   "status": "ok",
+   "H_px": 340,
+   "head_h_px": 228,
+   "head_aspect": 0.6706,
+   "head_top": 805,
+   "head_bot": 1032,
+   "head_cx": 539.6,
+   "fill_leak": false,
+   "head_color": [
+    248,
+    206,
+    167
+   ],
+   "outline_lit_px": null,
+   "outline_shaded_px": null,
+   "outline_left_px": null,
+   "outline_right_px": null,
+   "outline_n": [
+    1,
+    0
+   ],
+   "lit_side": null,
+   "eye_size_pct_H": 13.24,
+   "eye_w_pct_H": 20.0,
+   "eye_spacing_pct_H": 28.37,
+   "eye_shape": "wide oval",
+   "eye_aspect": 0.662,
+   "eye_row_pct_head": 76.4,
+   "ink_thr": 81.7,
+   "outline_color": [
+    76,
+    46,
+    31
+   ],
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "why": "no torso"
+  },
+  "A2": {
+   "status": "ok",
+   "H_px": 335.0,
+   "head_aspect": 0.5393000245094299,
+   "head_top": 852.5509033203125,
+   "head_bot": 1033.2279052734375,
+   "outline_lit_px": 10.5,
+   "outline_shaded_px": 14.93914794921875,
+   "outline_left_px": 14.93914794921875,
+   "outline_right_px": 10.5,
+   "eye_size_pct_H": 12.979999542236328,
+   "eye_spacing_pct_H": 18.51,
+   "eye_shape": "wide oval",
+   "torso_h_H": 0.7192999720573425,
+   "torso_w_H": 2.3879001140594482,
+   "why_legs": "no legs",
+   "arm_thick_px": 72.58,
+   "arm_class_frame": [
+    "curved noodle",
+    "curved noodle"
+   ],
+   "hand_pct_H": null
+  }
+ },
+ {
+  "video": "24_aD73kaL_PtY",
+  "id": 13,
+  "measure_frame": 1660,
+  "status": "no identity"
+ }
+]

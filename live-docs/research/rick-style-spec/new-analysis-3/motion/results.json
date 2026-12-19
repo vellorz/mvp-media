@@ -1,0 +1,1507 @@
+{
+ "results": [
+  {
+   "field": "class",
+   "pair": "A-B",
+   "n": 311,
+   "agree": 180,
+   "rate_v4": 57.9,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "end",
+   "pair": "A-B",
+   "n": 311,
+   "agree": 149,
+   "rate_v4": 47.9,
+   "n_v3": 311,
+   "rate_v3": 42.4,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "found",
+   "pair": "A-B",
+   "n": 311,
+   "agree": 306,
+   "rate_v4": 98.4,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "guidance"
+  },
+  {
+   "field": "settle",
+   "pair": "A-B",
+   "n": 5,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 5,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "start",
+   "pair": "A-B",
+   "n": 311,
+   "agree": 150,
+   "rate_v4": 48.2,
+   "n_v3": 311,
+   "rate_v3": 42.1,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "travel",
+   "pair": "A-B",
+   "n": 311,
+   "agree": 91,
+   "rate_v4": 29.3,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "anticipation",
+   "pair": "A-B",
+   "n": 5,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 5,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "motion_type",
+   "pair": "A-B",
+   "n": 311,
+   "agree": 260,
+   "rate_v4": null,
+   "n_v3": 311,
+   "rate_v3": 83.6,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "overshoot_f",
+   "pair": "A-B",
+   "n": 5,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 5,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "travel_phase",
+   "pair": "A-B",
+   "n": 5,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 5,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "hold",
+   "pair": "A-B",
+   "n": 36,
+   "agree": 34,
+   "rate_v4": 94.4,
+   "rate_v3": 94.4,
+   "status_v4": "guidance"
+  },
+  {
+   "field": "class",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 85,
+   "rate_v4": 27.3,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "end",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 62,
+   "rate_v4": 19.9,
+   "n_v3": 311,
+   "rate_v3": 14.1,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "found",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 311,
+   "rate_v4": 100.0,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "rule"
+  },
+  {
+   "field": "overshoot",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 177,
+   "rate_v4": 56.9,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "settle",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 177,
+   "rate_v4": 56.9,
+   "n_v3": 311,
+   "rate_v3": 56.9,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "start",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 70,
+   "rate_v4": 22.5,
+   "n_v3": 311,
+   "rate_v3": 18.0,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "travel",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 24,
+   "rate_v4": 7.7,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "anticipation",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 185,
+   "rate_v4": null,
+   "n_v3": 311,
+   "rate_v3": 59.5,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "motion_type",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 110,
+   "rate_v4": null,
+   "n_v3": 311,
+   "rate_v3": 35.4,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "overshoot_f",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 311,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "travel_phase",
+   "pair": "A-M1",
+   "n": 311,
+   "agree": 18,
+   "rate_v4": null,
+   "n_v3": 311,
+   "rate_v3": 5.8,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "hold",
+   "pair": "A-M1",
+   "n": 36,
+   "agree": 0,
+   "rate_v4": 0.0,
+   "rate_v3": 0.0,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "class",
+   "pair": "A-M2",
+   "n": 310,
+   "agree": 85,
+   "rate_v4": 27.4,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "end",
+   "pair": "A-M2",
+   "n": 310,
+   "agree": 57,
+   "rate_v4": 18.4,
+   "n_v3": 310,
+   "rate_v3": 14.8,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "found",
+   "pair": "A-M2",
+   "n": 310,
+   "agree": 304,
+   "rate_v4": 98.1,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "guidance"
+  },
+  {
+   "field": "overshoot",
+   "pair": "A-M2",
+   "n": 310,
+   "agree": 172,
+   "rate_v4": 55.5,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "settle",
+   "pair": "A-M2",
+   "n": 310,
+   "agree": 177,
+   "rate_v4": 57.1,
+   "n_v3": 310,
+   "rate_v3": 57.1,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "start",
+   "pair": "A-M2",
+   "n": 310,
+   "agree": 75,
+   "rate_v4": 24.2,
+   "n_v3": 310,
+   "rate_v3": 17.7,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "travel",
+   "pair": "A-M2",
+   "n": 310,
+   "agree": 28,
+   "rate_v4": 9.0,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "anticipation",
+   "pair": "A-M2",
+   "n": 309,
+   "agree": 186,
+   "rate_v4": null,
+   "n_v3": 309,
+   "rate_v3": 60.2,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "motion_type",
+   "pair": "A-M2",
+   "n": 310,
+   "agree": 90,
+   "rate_v4": null,
+   "n_v3": 310,
+   "rate_v3": 29.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "overshoot_f",
+   "pair": "A-M2",
+   "n": 310,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 310,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "travel_phase",
+   "pair": "A-M2",
+   "n": 308,
+   "agree": 14,
+   "rate_v4": null,
+   "n_v3": 308,
+   "rate_v3": 4.5,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "hold",
+   "pair": "A-M2",
+   "n": 11,
+   "agree": 9,
+   "rate_v4": 81.8,
+   "rate_v3": 81.8,
+   "status_v4": "guidance"
+  },
+  {
+   "field": "class",
+   "pair": "B-M1",
+   "n": 311,
+   "agree": 94,
+   "rate_v4": 30.2,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "end",
+   "pair": "B-M1",
+   "n": 311,
+   "agree": 98,
+   "rate_v4": 31.5,
+   "n_v3": 311,
+   "rate_v3": 24.4,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "found",
+   "pair": "B-M1",
+   "n": 311,
+   "agree": 306,
+   "rate_v4": 98.4,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "guidance"
+  },
+  {
+   "field": "settle",
+   "pair": "B-M1",
+   "n": 5,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 5,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "start",
+   "pair": "B-M1",
+   "n": 311,
+   "agree": 95,
+   "rate_v4": 30.5,
+   "n_v3": 311,
+   "rate_v3": 25.1,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "travel",
+   "pair": "B-M1",
+   "n": 311,
+   "agree": 28,
+   "rate_v4": 9.0,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "anticipation",
+   "pair": "B-M1",
+   "n": 5,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 5,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "motion_type",
+   "pair": "B-M1",
+   "n": 311,
+   "agree": 111,
+   "rate_v4": null,
+   "n_v3": 311,
+   "rate_v3": 35.7,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "overshoot_f",
+   "pair": "B-M1",
+   "n": 5,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 5,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "travel_phase",
+   "pair": "B-M1",
+   "n": 5,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 5,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "hold",
+   "pair": "B-M1",
+   "n": 36,
+   "agree": 2,
+   "rate_v4": 5.6,
+   "rate_v3": 5.6,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "class",
+   "pair": "B-M2",
+   "n": 310,
+   "agree": 102,
+   "rate_v4": 32.9,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "end",
+   "pair": "B-M2",
+   "n": 310,
+   "agree": 75,
+   "rate_v4": 24.2,
+   "n_v3": 310,
+   "rate_v3": 18.1,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "found",
+   "pair": "B-M2",
+   "n": 310,
+   "agree": 299,
+   "rate_v4": 96.5,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "guidance"
+  },
+  {
+   "field": "settle",
+   "pair": "B-M2",
+   "n": 11,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 11,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "start",
+   "pair": "B-M2",
+   "n": 310,
+   "agree": 90,
+   "rate_v4": 29.0,
+   "n_v3": 310,
+   "rate_v3": 22.6,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "travel",
+   "pair": "B-M2",
+   "n": 310,
+   "agree": 44,
+   "rate_v4": 14.2,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "anticipation",
+   "pair": "B-M2",
+   "n": 11,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 11,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "motion_type",
+   "pair": "B-M2",
+   "n": 310,
+   "agree": 95,
+   "rate_v4": null,
+   "n_v3": 310,
+   "rate_v3": 30.6,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "overshoot_f",
+   "pair": "B-M2",
+   "n": 11,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 11,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "travel_phase",
+   "pair": "B-M2",
+   "n": 11,
+   "agree": 0,
+   "rate_v4": null,
+   "n_v3": 11,
+   "rate_v3": 0.0,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "hold",
+   "pair": "B-M2",
+   "n": 11,
+   "agree": 9,
+   "rate_v4": 81.8,
+   "rate_v3": 81.8,
+   "status_v4": "guidance"
+  },
+  {
+   "field": "class",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 205,
+   "rate_v4": 66.1,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "end",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 202,
+   "rate_v4": 65.2,
+   "n_v3": 310,
+   "rate_v3": 54.8,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "found",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 304,
+   "rate_v4": 98.1,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "guidance"
+  },
+  {
+   "field": "overshoot",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 293,
+   "rate_v4": 94.5,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "guidance"
+  },
+  {
+   "field": "settle",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 286,
+   "rate_v4": 92.3,
+   "n_v3": 310,
+   "rate_v3": 92.3,
+   "status_v4": "guidance"
+  },
+  {
+   "field": "start",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 222,
+   "rate_v4": 71.6,
+   "n_v3": 310,
+   "rate_v3": 63.5,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "travel",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 176,
+   "rate_v4": 56.8,
+   "n_v3": null,
+   "rate_v3": null,
+   "status_v4": "uncertain"
+  },
+  {
+   "field": "anticipation",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 290,
+   "rate_v4": null,
+   "n_v3": 310,
+   "rate_v3": 93.5,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "motion_type",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 153,
+   "rate_v4": null,
+   "n_v3": 310,
+   "rate_v3": 49.4,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "overshoot_f",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 298,
+   "rate_v4": null,
+   "n_v3": 310,
+   "rate_v3": 96.1,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "travel_phase",
+   "pair": "M1-M2",
+   "n": 310,
+   "agree": 126,
+   "rate_v4": null,
+   "n_v3": 310,
+   "rate_v3": 40.6,
+   "status_v4": "n/a"
+  },
+  {
+   "field": "hold",
+   "pair": "M1-M2",
+   "n": 11,
+   "agree": 2,
+   "rate_v4": 18.2,
+   "rate_v3": 18.2,
+   "status_v4": "uncertain"
+  }
+ ],
+ "known_answer": {
+  "A.cls": {
+   "ok": 28,
+   "n": 44,
+   "rate": 63.6
+  },
+  "A.end": {
+   "ok": 23,
+   "n": 44,
+   "rate": 52.3
+  },
+  "A.end_exact1": {
+   "ok": 18,
+   "n": 43,
+   "rate": 41.9
+  },
+  "A.found": {
+   "ok": 43,
+   "n": 44,
+   "rate": 97.7
+  },
+  "A.overshoot": {
+   "ok": 32,
+   "n": 43,
+   "rate": 74.4
+  },
+  "A.settle": {
+   "ok": 34,
+   "n": 43,
+   "rate": 79.1
+  },
+  "A.start": {
+   "ok": 29,
+   "n": 44,
+   "rate": 65.9
+  },
+  "A.start_exact1": {
+   "ok": 23,
+   "n": 43,
+   "rate": 53.5
+  },
+  "A.travel": {
+   "ok": 20,
+   "n": 44,
+   "rate": 45.5
+  },
+  "B.cls": {
+   "ok": 25,
+   "n": 44,
+   "rate": 56.8
+  },
+  "B.end": {
+   "ok": 31,
+   "n": 44,
+   "rate": 70.5
+  },
+  "B.end_exact1": {
+   "ok": 26,
+   "n": 43,
+   "rate": 60.5
+  },
+  "B.found": {
+   "ok": 43,
+   "n": 44,
+   "rate": 97.7
+  },
+  "B.start": {
+   "ok": 37,
+   "n": 44,
+   "rate": 84.1
+  },
+  "B.start_exact1": {
+   "ok": 33,
+   "n": 43,
+   "rate": 76.7
+  },
+  "B.travel": {
+   "ok": 24,
+   "n": 44,
+   "rate": 54.5
+  }
+ },
+ "note": "pairs: A = sparse LK point tracking, B = dense difference, M1 = first measurer (merged.json), M2 = blind second measurer (measurerB_motion.json). rate_v3 uses v3 tolerances (start/end +-1 when total <= 10 f else +-2; phases +-1; motion_type identical); rate_v4 uses v4 (+-2, class from travel).",
+ "M2": {
+  "note": "AMENDMENT M2, 2026-11-20T20:40:40Z: added AFTER seeing results at the orchestrator's request. Status of every number here = \"guidance with stated window\", never rule. No earlier number or tolerance changed. Tolerances 8-20 f are only used to locate the 75 % point.",
+  "status": "guidance with stated window (never rule)",
+  "tolerance_curves": {
+   "M1-M2.start": {
+    "1": [
+     187,
+     310,
+     60.3
+    ],
+    "2": [
+     222,
+     310,
+     71.6
+    ],
+    "3": [
+     247,
+     310,
+     79.7
+    ],
+    "4": [
+     262,
+     310,
+     84.5
+    ],
+    "6": [
+     280,
+     310,
+     90.3
+    ],
+    "8": [
+     286,
+     310,
+     92.3
+    ],
+    "10": [
+     291,
+     310,
+     93.9
+    ],
+    "15": [
+     301,
+     310,
+     97.1
+    ],
+    "20": [
+     303,
+     310,
+     97.7
+    ]
+   },
+   "M1-M2.end": {
+    "1": [
+     160,
+     310,
+     51.6
+    ],
+    "2": [
+     202,
+     310,
+     65.2
+    ],
+    "3": [
+     229,
+     310,
+     73.9
+    ],
+    "4": [
+     241,
+     310,
+     77.7
+    ],
+    "6": [
+     261,
+     310,
+     84.2
+    ],
+    "8": [
+     275,
+     310,
+     88.7
+    ],
+    "10": [
+     281,
+     310,
+     90.6
+    ],
+    "15": [
+     297,
+     310,
+     95.8
+    ],
+    "20": [
+     300,
+     310,
+     96.8
+    ]
+   },
+   "M1-M2.travel": {
+    "1": [
+     126,
+     310,
+     40.6
+    ],
+    "2": [
+     176,
+     310,
+     56.8
+    ],
+    "3": [
+     208,
+     310,
+     67.1
+    ],
+    "4": [
+     235,
+     310,
+     75.8
+    ],
+    "6": [
+     254,
+     310,
+     81.9
+    ],
+    "8": [
+     268,
+     310,
+     86.5
+    ],
+    "10": [
+     279,
+     310,
+     90.0
+    ],
+    "15": [
+     295,
+     310,
+     95.2
+    ],
+    "20": [
+     301,
+     310,
+     97.1
+    ]
+   },
+   "A-B.start": {
+    "1": [
+     121,
+     311,
+     38.9
+    ],
+    "2": [
+     150,
+     311,
+     48.2
+    ],
+    "3": [
+     169,
+     311,
+     54.3
+    ],
+    "4": [
+     191,
+     311,
+     61.4
+    ],
+    "6": [
+     223,
+     311,
+     71.7
+    ],
+    "8": [
+     254,
+     311,
+     81.7
+    ],
+    "10": [
+     283,
+     311,
+     91.0
+    ],
+    "15": [
+     306,
+     311,
+     98.4
+    ],
+    "20": [
+     306,
+     311,
+     98.4
+    ]
+   },
+   "A-B.end": {
+    "1": [
+     127,
+     311,
+     40.8
+    ],
+    "2": [
+     149,
+     311,
+     47.9
+    ],
+    "3": [
+     171,
+     311,
+     55.0
+    ],
+    "4": [
+     187,
+     311,
+     60.1
+    ],
+    "6": [
+     213,
+     311,
+     68.5
+    ],
+    "8": [
+     240,
+     311,
+     77.2
+    ],
+    "10": [
+     269,
+     311,
+     86.5
+    ],
+    "15": [
+     303,
+     311,
+     97.4
+    ],
+    "20": [
+     306,
+     311,
+     98.4
+    ]
+   },
+   "A-B.travel": {
+    "1": [
+     59,
+     311,
+     19.0
+    ],
+    "2": [
+     91,
+     311,
+     29.3
+    ],
+    "3": [
+     112,
+     311,
+     36.0
+    ],
+    "4": [
+     133,
+     311,
+     42.8
+    ],
+    "6": [
+     174,
+     311,
+     55.9
+    ],
+    "8": [
+     201,
+     311,
+     64.6
+    ],
+    "10": [
+     230,
+     311,
+     74.0
+    ],
+    "15": [
+     285,
+     311,
+     91.6
+    ],
+    "20": [
+     301,
+     311,
+     96.8
+    ]
+   },
+   "A-M1.start": {
+    "1": [
+     48,
+     311,
+     15.4
+    ],
+    "2": [
+     70,
+     311,
+     22.5
+    ],
+    "3": [
+     90,
+     311,
+     28.9
+    ],
+    "4": [
+     116,
+     311,
+     37.3
+    ],
+    "6": [
+     147,
+     311,
+     47.3
+    ],
+    "8": [
+     170,
+     311,
+     54.7
+    ],
+    "10": [
+     231,
+     311,
+     74.3
+    ],
+    "15": [
+     311,
+     311,
+     100.0
+    ],
+    "20": [
+     311,
+     311,
+     100.0
+    ]
+   },
+   "A-M1.end": {
+    "1": [
+     37,
+     311,
+     11.9
+    ],
+    "2": [
+     62,
+     311,
+     19.9
+    ],
+    "3": [
+     82,
+     311,
+     26.4
+    ],
+    "4": [
+     101,
+     311,
+     32.5
+    ],
+    "6": [
+     130,
+     311,
+     41.8
+    ],
+    "8": [
+     150,
+     311,
+     48.2
+    ],
+    "10": [
+     172,
+     311,
+     55.3
+    ],
+    "15": [
+     307,
+     311,
+     98.7
+    ],
+    "20": [
+     308,
+     311,
+     99.0
+    ]
+   },
+   "A-M1.travel": {
+    "1": [
+     14,
+     311,
+     4.5
+    ],
+    "2": [
+     24,
+     311,
+     7.7
+    ],
+    "3": [
+     28,
+     311,
+     9.0
+    ],
+    "4": [
+     35,
+     311,
+     11.3
+    ],
+    "6": [
+     47,
+     311,
+     15.1
+    ],
+    "8": [
+     75,
+     311,
+     24.1
+    ],
+    "10": [
+     107,
+     311,
+     34.4
+    ],
+    "15": [
+     196,
+     311,
+     63.0
+    ],
+    "20": [
+     250,
+     311,
+     80.4
+    ]
+   },
+   "A-M2.start": {
+    "1": [
+     47,
+     310,
+     15.2
+    ],
+    "2": [
+     75,
+     310,
+     24.2
+    ],
+    "3": [
+     92,
+     310,
+     29.7
+    ],
+    "4": [
+     115,
+     310,
+     37.1
+    ],
+    "6": [
+     147,
+     310,
+     47.4
+    ],
+    "8": [
+     183,
+     310,
+     59.0
+    ],
+    "10": [
+     231,
+     310,
+     74.5
+    ],
+    "15": [
+     299,
+     310,
+     96.5
+    ],
+    "20": [
+     302,
+     310,
+     97.4
+    ]
+   },
+   "A-M2.end": {
+    "1": [
+     40,
+     310,
+     12.9
+    ],
+    "2": [
+     57,
+     310,
+     18.4
+    ],
+    "3": [
+     79,
+     310,
+     25.5
+    ],
+    "4": [
+     98,
+     310,
+     31.6
+    ],
+    "6": [
+     133,
+     310,
+     42.9
+    ],
+    "8": [
+     155,
+     310,
+     50.0
+    ],
+    "10": [
+     191,
+     310,
+     61.6
+    ],
+    "15": [
+     278,
+     310,
+     89.7
+    ],
+    "20": [
+     291,
+     310,
+     93.9
+    ]
+   },
+   "A-M2.travel": {
+    "1": [
+     17,
+     310,
+     5.5
+    ],
+    "2": [
+     28,
+     310,
+     9.0
+    ],
+    "3": [
+     31,
+     310,
+     10.0
+    ],
+    "4": [
+     43,
+     310,
+     13.9
+    ],
+    "6": [
+     66,
+     310,
+     21.3
+    ],
+    "8": [
+     94,
+     310,
+     30.3
+    ],
+    "10": [
+     117,
+     310,
+     37.7
+    ],
+    "15": [
+     185,
+     310,
+     59.7
+    ],
+    "20": [
+     246,
+     310,
+     79.4
+    ]
+   },
+   "consensus2of4.start": {
+    "1": [
+     156,
+     311,
+     50.2
+    ],
+    "2": [
+     208,
+     311,
+     66.9
+    ],
+    "3": [
+     234,
+     311,
+     75.2
+    ],
+    "4": [
+     256,
+     311,
+     82.3
+    ],
+    "6": [
+     311,
+     311,
+     100.0
+    ],
+    "8": [
+     311,
+     311,
+     100.0
+    ],
+    "10": [
+     311,
+     311,
+     100.0
+    ],
+    "15": [
+     311,
+     311,
+     100.0
+    ],
+    "20": [
+     311,
+     311,
+     100.0
+    ]
+   },
+   "consensus2of4.end": {
+    "1": [
+     134,
+     311,
+     43.1
+    ],
+    "2": [
+     187,
+     311,
+     60.1
+    ],
+    "3": [
+     216,
+     311,
+     69.5
+    ],
+    "4": [
+     239,
+     311,
+     76.8
+    ],
+    "6": [
+     306,
+     311,
+     98.4
+    ],
+    "8": [
+     307,
+     311,
+     98.7
+    ],
+    "10": [
+     308,
+     311,
+     99.0
+    ],
+    "15": [
+     310,
+     311,
+     99.7
+    ],
+    "20": [
+     311,
+     311,
+     100.0
+    ]
+   },
+   "consensus2of4.travel": {
+    "1": [
+     70,
+     311,
+     22.5
+    ],
+    "2": [
+     105,
+     311,
+     33.8
+    ],
+    "3": [
+     135,
+     311,
+     43.4
+    ],
+    "4": [
+     175,
+     311,
+     56.3
+    ],
+    "6": [
+     241,
+     311,
+     77.5
+    ],
+    "8": [
+     287,
+     311,
+     92.3
+    ],
+    "10": [
+     301,
+     311,
+     96.8
+    ],
+    "15": [
+     311,
+     311,
+     100.0
+    ],
+    "20": [
+     311,
+     311,
+     100.0
+    ]
+   }
+  },
+  "smallest_tol_for_75pct": {
+   "M1-M2.start": 3,
+   "M1-M2.end": 4,
+   "M1-M2.travel": 4,
+   "A-B.start": 8,
+   "A-B.end": 8,
+   "A-B.travel": 15,
+   "A-M1.start": 15,
+   "A-M1.end": 15,
+   "A-M1.travel": 20,
+   "A-M2.start": 15,
+   "A-M2.end": 15,
+   "A-M2.travel": 20,
+   "consensus2of4.start": 3,
+   "consensus2of4.end": 4,
+   "consensus2of4.travel": 6
+  },
+  "m1m2_agree_within3": {
+   "n_agree": 197,
+   "n_both_found": 304,
+   "n_with_M2": 310,
+   "share_of_both_found_pct": 64.8,
+   "share_of_items_with_M2_pct": 63.5
+  },
+  "guidance_file": "guidance_motion_M2.json"
+ }
+}

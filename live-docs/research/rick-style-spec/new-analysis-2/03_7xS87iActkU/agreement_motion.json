@@ -1,0 +1,1785 @@
+{
+ "video": "03_7xS87iActkU",
+ "fields": {
+  "actions.anticipation_f": {
+   "ok": 44,
+   "compared": 46,
+   "one_sided": 0,
+   "rate": 95.7
+  },
+  "actions.cadence_f": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 0,
+   "rate": 0.0
+  },
+  "actions.elbow_deg": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 7,
+   "rate": null
+  },
+  "actions.end_f": {
+   "ok": 29,
+   "compared": 46,
+   "one_sided": 0,
+   "rate": 63.0
+  },
+  "actions.found": {
+   "ok": 46,
+   "compared": 47,
+   "one_sided": 0,
+   "rate": 97.9
+  },
+  "actions.knee_deg": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 4,
+   "rate": null
+  },
+  "actions.motion_type": {
+   "ok": 24,
+   "compared": 46,
+   "one_sided": 0,
+   "rate": 52.2
+  },
+  "actions.overshoot_f": {
+   "ok": 46,
+   "compared": 46,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "actions.poses_per_step": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.settle_f": {
+   "ok": 45,
+   "compared": 46,
+   "one_sided": 0,
+   "rate": 97.8
+  },
+  "actions.start_f": {
+   "ok": 25,
+   "compared": 46,
+   "one_sided": 0,
+   "rate": 54.3
+  },
+  "actions.torso_tilt_deg": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 13,
+   "rate": 100.0
+  },
+  "actions.travel_f": {
+   "ok": 21,
+   "compared": 46,
+   "one_sided": 0,
+   "rate": 45.7
+  },
+  "assets.blur": {
+   "ok": 51,
+   "compared": 57,
+   "one_sided": 0,
+   "rate": 89.5
+  },
+  "assets.bounces": {
+   "ok": 55,
+   "compared": 57,
+   "one_sided": 0,
+   "rate": 96.5
+  },
+  "assets.class": {
+   "ok": 39,
+   "compared": 57,
+   "one_sided": 0,
+   "rate": 68.4
+  },
+  "assets.easing": {
+   "ok": 27,
+   "compared": 57,
+   "one_sided": 0,
+   "rate": 47.4
+  },
+  "assets.end_f": {
+   "ok": 37,
+   "compared": 57,
+   "one_sided": 0,
+   "rate": 64.9
+  },
+  "assets.found": {
+   "ok": 57,
+   "compared": 58,
+   "one_sided": 0,
+   "rate": 98.3
+  },
+  "assets.loop_f": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "assets.on_twos": {
+   "ok": 57,
+   "compared": 57,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.overshoot": {
+   "ok": 57,
+   "compared": 57,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.rot_deg_per_f": {
+   "ok": 1,
+   "compared": 6,
+   "one_sided": 4,
+   "rate": 16.7
+  },
+  "assets.start_f": {
+   "ok": 41,
+   "compared": 57,
+   "one_sided": 0,
+   "rate": 71.9
+  },
+  "characters.H_px": {
+   "ok": 15,
+   "compared": 21,
+   "one_sided": 1,
+   "rate": 71.4
+  },
+  "characters.arm_class": {
+   "ok": 15,
+   "compared": 23,
+   "one_sided": 0,
+   "rate": 65.2
+  },
+  "characters.arm_thick_px": {
+   "ok": 0,
+   "compared": 2,
+   "one_sided": 8,
+   "rate": 0.0
+  },
+  "characters.eye_size_pct_H": {
+   "ok": 5,
+   "compared": 8,
+   "one_sided": 13,
+   "rate": 62.5
+  },
+  "characters.eye_spacing_pct_H": {
+   "ok": 6,
+   "compared": 8,
+   "one_sided": 13,
+   "rate": 75.0
+  },
+  "characters.fingers": {
+   "ok": 23,
+   "compared": 23,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "characters.foot_pct_H": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 6,
+   "rate": 0.0
+  },
+  "characters.hand_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 10,
+   "rate": null
+  },
+  "characters.head_aspect": {
+   "ok": 1,
+   "compared": 10,
+   "one_sided": 12,
+   "rate": 10.0
+  },
+  "characters.leg_class": {
+   "ok": 9,
+   "compared": 23,
+   "one_sided": 0,
+   "rate": 39.1
+  },
+  "characters.leg_len_H": {
+   "ok": 1,
+   "compared": 5,
+   "one_sided": 6,
+   "rate": 20.0
+  },
+  "characters.outline_px": {
+   "ok": 5,
+   "compared": 11,
+   "one_sided": 10,
+   "rate": 45.5
+  },
+  "characters.torso_h_H": {
+   "ok": 4,
+   "compared": 9,
+   "one_sided": 3,
+   "rate": 44.4
+  },
+  "characters.torso_w_H": {
+   "ok": 6,
+   "compared": 8,
+   "one_sided": 4,
+   "rate": 75.0
+  },
+  "characters.total_h_H": {
+   "ok": 1,
+   "compared": 5,
+   "one_sided": 5,
+   "rate": 20.0
+  }
+ },
+ "categories": {
+  "actions": {
+   "ok": 281,
+   "compared": 371,
+   "one_sided": 25,
+   "rate": 75.7
+  },
+  "characters": {
+   "ok": 91,
+   "compared": 157,
+   "one_sided": 91,
+   "rate": 58.0
+  },
+  "assets": {
+   "ok": 422,
+   "compared": 520,
+   "one_sided": 5,
+   "rate": 81.2
+  }
+ },
+ "misses": [
+  {
+   "field": "actions.end_f",
+   "item": "action 0 C1 other (saw) f1-27",
+   "A": 27,
+   "B": 40
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 0 C1 other (saw) f1-27",
+   "A": 27,
+   "B": 39
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 0 C1 other (saw) f1-27",
+   "A": "tween",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 1 C1 stand-up f57-63",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 2 C1 turn f80-80",
+   "A": 80,
+   "B": 75
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 2 C1 turn f80-80",
+   "A": 80,
+   "B": 77
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 3 C1 recoil f94-108",
+   "A": 94,
+   "B": 97
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 3 C1 recoil f94-108",
+   "A": 108,
+   "B": 102
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 3 C1 recoil f94-108",
+   "A": 0,
+   "B": 2
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 3 C1 recoil f94-108",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 4 W1 other (lean/peer down) f213-219",
+   "A": 213,
+   "B": 211
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 4 W1 other (lean/peer down) f213-219",
+   "A": 219,
+   "B": 215
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 4 W1 other (lean/peer down) f213-219",
+   "A": 7,
+   "B": 4
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 6 C1 reach/grab f370-372",
+   "A": 2,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 6 C1 reach/grab f370-372",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 7 C1 talk-gesture f382-386",
+   "A": 382,
+   "B": 369
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 7 C1 talk-gesture f382-386",
+   "A": 4,
+   "B": 16
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 7 C1 talk-gesture f382-386",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 8 S2c lift f381-383",
+   "A": 381,
+   "B": 379
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 8 S2c lift f381-383",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 10 boss other (lean down to inspect rail) f424-431",
+   "A": 431,
+   "B": 429
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 10 boss other (lean down to inspect rail) f424-431",
+   "A": 7,
+   "B": 4
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 11 boss stand-up f465-474",
+   "A": 474,
+   "B": 472
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 11 boss stand-up f465-474",
+   "A": 9,
+   "B": 6
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 12 boss other (hand to hip, akimbo) f466-471",
+   "A": 466,
+   "B": 470
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 12 boss other (hand to hip, akimbo) f466-471",
+   "A": 471,
+   "B": 473
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 12 boss other (hand to hip, akimbo) f466-471",
+   "A": 5,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 12 boss other (hand to hip, akimbo) f466-471",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 13 boss turn f500-501",
+   "A": 500,
+   "B": 495
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 13 boss turn f500-501",
+   "A": 1,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 13 boss turn f500-501",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 14 boss emote (arms) - cane raise f535-542",
+   "A": 7,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 16 boss reach/grab f593-597",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 17 engineer reach/grab f595-598",
+   "A": 595,
+   "B": 597
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 17 engineer reach/grab f595-598",
+   "A": 3,
+   "B": 1
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 19 engineer throw f625-629",
+   "A": 625,
+   "B": 627
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 19 engineer throw f625-629",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 21 navy worker drop f714-722",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 22 top-hat tycoon lift f758-759",
+   "A": 758,
+   "B": 755
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 22 top-hat tycoon lift f758-759",
+   "A": 2,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 22 top-hat tycoon lift f758-759",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 23 top-hat tycoon strike/hit f768-769",
+   "A": 9,
+   "B": 0
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 24 top-hat tycoon lift f779-781",
+   "A": 779,
+   "B": 777
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 24 top-hat tycoon lift f779-781",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 25 C1 lift f834-838",
+   "A": 4,
+   "B": 6
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 27 C3 turn f1014-1016",
+   "A": 1016,
+   "B": 1020
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 27 C3 turn f1014-1016",
+   "A": 2,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 27 C3 turn f1014-1016",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 28 C3 walk f1016-1041",
+   "A": 1016,
+   "B": 1020
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 28 C3 walk f1016-1041",
+   "A": 25,
+   "B": 23
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 28 C3 walk f1016-1041",
+   "A": "redraw",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.cadence_f",
+   "item": "action 28 C3 walk f1016-1041",
+   "A": 3.8,
+   "B": 6
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 30 C5 wave f1050-1068",
+   "A": 1068,
+   "B": 1077
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 30 C5 wave f1050-1068",
+   "A": 18,
+   "B": 25
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 30 C5 wave f1050-1068",
+   "A": "tween",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 31 C5 drop f1069-1080",
+   "A": 1069,
+   "B": 1078
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 31 C5 drop f1069-1080",
+   "A": 1080,
+   "B": 1085
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 31 C5 drop f1069-1080",
+   "A": 11,
+   "B": 7
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 32 C8 walk f1064-1088",
+   "A": 1088,
+   "B": 1085
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 32 C8 walk f1064-1088",
+   "A": 24,
+   "B": 21
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 32 C8 walk f1064-1088",
+   "A": "redraw",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 33 C6 other (idle sway) f1041-1088",
+   "A": 1041,
+   "B": 1029
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 33 C6 other (idle sway) f1041-1088",
+   "A": 1088,
+   "B": 1085
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 33 C6 other (idle sway) f1041-1088",
+   "A": 0,
+   "B": 56
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 33 C6 other (idle sway) f1041-1088",
+   "A": "redraw",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 34 C7 other (wipe brow) f1111-1113",
+   "A": 1111,
+   "B": 1114
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 34 C7 other (wipe brow) f1111-1113",
+   "A": 1113,
+   "B": 1117
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 34 C7 other (wipe brow) f1111-1113",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 35 C7 other (exits frame) f1141-1149",
+   "A": 1149,
+   "B": 1147
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 39 W reach/grab f1285-1291",
+   "A": 1285,
+   "B": 1287
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 39 W reach/grab f1285-1291",
+   "A": 6,
+   "B": 4
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 40 W push f1292-1305",
+   "A": 1305,
+   "B": 1296
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 40 W push f1292-1305",
+   "A": 13,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 40 W push f1292-1305",
+   "A": "redraw",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 41 W other (arm retract) f1320-1328",
+   "A": 1320,
+   "B": 1322
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 41 W other (arm retract) f1320-1328",
+   "A": 8,
+   "B": 6
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 42 W stand-up f1322-1336",
+   "A": 1322,
+   "B": 1329
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 42 W stand-up f1322-1336",
+   "A": 1336,
+   "B": 1340
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 42 W stand-up f1322-1336",
+   "A": 14,
+   "B": 11
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 45 B talk-gesture f1376-1378",
+   "A": 1376,
+   "B": 1368
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 45 B talk-gesture f1376-1378",
+   "A": 1378,
+   "B": 1390
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 45 B talk-gesture f1376-1378",
+   "A": 2,
+   "B": 22
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 45 B talk-gesture f1376-1378",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 48 C1 react (body) f1619-1621",
+   "A": 1619,
+   "B": 1617
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 48 C1 react (body) f1619-1621",
+   "A": 2,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 48 C1 react (body) f1619-1621",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 51 C2 other (straighten) f1645-1646",
+   "A": 1645,
+   "B": 1641
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 51 C2 other (straighten) f1645-1646",
+   "A": 1,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 51 C2 other (straighten) f1645-1646",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.found",
+   "item": "action 52 C2 walk f1646-1663",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 0 C1 young engineer (striped cap) f70",
+   "A": 0.95,
+   "B": 0.85
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 0 C1 young engineer (striped cap) f70",
+   "A": 1.5,
+   "B": 1.85
+  },
+  {
+   "field": "characters.total_h_H",
+   "item": "char 0 C1 young engineer (striped cap) f70",
+   "A": 3.2,
+   "B": 3.48
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 0 C1 young engineer (striped cap) f70",
+   "A": 13,
+   "B": 9
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 0 C1 young engineer (striped cap) f70",
+   "A": 4.5,
+   "B": 12.8
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 1 W1 old worker on plank (brown bowler, re f241",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 2 C3 tycoon (top hat, black frock coat, sa f345",
+   "A": 1.03,
+   "B": 0.91
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 5 boss (bowler, mustard waistcoat, cane) f413",
+   "A": 246,
+   "B": 238
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 5 boss (bowler, mustard waistcoat, cane) f413",
+   "A": 1.07,
+   "B": 0.782
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 5 boss (bowler, mustard waistcoat, cane) f413",
+   "A": 0.83,
+   "B": 0.94
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 5 boss (bowler, mustard waistcoat, cane) f413",
+   "A": 1.28,
+   "B": 1.39
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 5 boss (bowler, mustard waistcoat, cane) f413",
+   "A": 10,
+   "B": 7.0
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 5 boss (bowler, mustard waistcoat, cane) f413",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 5 boss (bowler, mustard waistcoat, cane) f413",
+   "A": "rigid card",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 6 engineer (striped cap, teal vest, red ne f615",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 6 engineer (striped cap, teal vest, red ne f615",
+   "A": "rigid card",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 7 navy worker (navy uniform, 'VP' peaked c f706",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 7 navy worker (navy uniform, 'VP' peaked c f706",
+   "A": "jointed 2-segment",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 8 top-hat tycoon (black frock coat, top ha f754",
+   "A": 9,
+   "B": 6.0
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 8 top-hat tycoon (black frock coat, top ha f754",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 8 top-hat tycoon (black frock coat, top ha f754",
+   "A": "rigid card",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 9 C1 top-hat tycoon f815",
+   "A": 0.94,
+   "B": 0.787
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 9 C1 top-hat tycoon f815",
+   "A": 12,
+   "B": 8.4
+  },
+  {
+   "field": "characters.eye_spacing_pct_H",
+   "item": "char 9 C1 top-hat tycoon f815",
+   "A": 32,
+   "B": 28.1
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 9 C1 top-hat tycoon f815",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 11 C3 newsreader (grey bowler, brown suit) f1018",
+   "A": 315,
+   "B": 291
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 11 C3 newsreader (grey bowler, brown suit) f1018",
+   "A": 0.95,
+   "B": 0.687
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 11 C3 newsreader (grey bowler, brown suit) f1018",
+   "A": 9,
+   "B": 13.9
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 11 C3 newsreader (grey bowler, brown suit) f1018",
+   "A": 5,
+   "B": 7.0
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 11 C3 newsreader (grey bowler, brown suit) f1018",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 11 C3 newsreader (grey bowler, brown suit) f1018",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 12 C4 boater bystander f960",
+   "A": 75,
+   "B": 136
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 12 C4 boater bystander f960",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 13 C5 conductor (black bowler, yellow vest, f1063",
+   "A": 0.95,
+   "B": 0.796
+  },
+  {
+   "field": "characters.total_h_H",
+   "item": "char 13 C5 conductor (black bowler, yellow vest, f1063",
+   "A": 3.2,
+   "B": 3.1
+  },
+  {
+   "field": "characters.foot_pct_H",
+   "item": "char 13 C5 conductor (black bowler, yellow vest, f1063",
+   "A": 18,
+   "B": 23
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 13 C5 conductor (black bowler, yellow vest, f1063",
+   "A": "rigid card",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 14 C6 crowd extras f1063",
+   "A": 70,
+   "B": 98
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 14 C6 crowd extras f1063",
+   "A": "hidden",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 14 C6 crowd extras f1063",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 15 C7 rail worker (striped cap, teal vest,  f1125",
+   "A": 0.95,
+   "B": 0.799
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 15 C7 rail worker (striped cap, teal vest,  f1125",
+   "A": 0.68,
+   "B": 0.82
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 15 C7 rail worker (striped cap, teal vest,  f1125",
+   "A": 15,
+   "B": 11
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 16 C8 walker with paper (maybe C3) f1075",
+   "A": 60,
+   "B": 127
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 16 C8 walker with paper (maybe C3) f1075",
+   "A": "hidden",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 16 C8 walker with paper (maybe C3) f1075",
+   "A": "jointed 2-segment",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 17 W worker (striped engineer cap) f1350",
+   "A": 1.0,
+   "B": 0.694
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 17 W worker (striped engineer cap) f1350",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 18 B boss (bowler hat, gold vest, cane) f1350",
+   "A": 1.0,
+   "B": 0.743
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 18 B boss (bowler hat, gold vest, cane) f1350",
+   "A": 0.92,
+   "B": 1.01
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 18 B boss (bowler hat, gold vest, cane) f1350",
+   "A": "rigid card",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 19 T top-hat man in deckchair (far) f1564",
+   "A": 3,
+   "B": 9.5
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 19 T top-hat man in deckchair (far) f1564",
+   "A": "hidden",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 20 C1 top-hat sunbather f1625",
+   "A": 0.95,
+   "B": 0.861
+  },
+  {
+   "field": "characters.eye_spacing_pct_H",
+   "item": "char 20 C1 top-hat sunbather f1625",
+   "A": 29,
+   "B": 25.0
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 20 C1 top-hat sunbather f1625",
+   "A": 19.5,
+   "B": 7.0
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 20 C1 top-hat sunbather f1625",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 21 C2 track worker f1666",
+   "A": 421,
+   "B": 436
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 21 C2 track worker f1666",
+   "A": 0.96,
+   "B": 0.702
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 21 C2 track worker f1666",
+   "A": 0.71,
+   "B": 0.61
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 21 C2 track worker f1666",
+   "A": 1.3,
+   "B": 0.59
+  },
+  {
+   "field": "characters.total_h_H",
+   "item": "char 21 C2 track worker f1666",
+   "A": 3.1,
+   "B": 1.9
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 22 C3 bald old man f1955",
+   "A": 1.0,
+   "B": 0.89
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 22 C3 bald old man f1955",
+   "A": 1.43,
+   "B": 1.54
+  },
+  {
+   "field": "characters.total_h_H",
+   "item": "char 22 C3 bald old man f1955",
+   "A": 3.3,
+   "B": 3.42
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 22 C3 bald old man f1955",
+   "A": 8,
+   "B": 5.0
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 0 steam locomotive f1-112",
+   "A": "ease-in",
+   "B": "linear"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 1 locomotive black smoke column f1-112",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 2 saw sparks + flat 4-point star glints f4-27",
+   "A": "snap",
+   "B": "linear"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 3 C1 striped cap blown back f97-102",
+   "A": "cloth flap",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 3 C1 striped cap blown back f97-102",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 4 crane boom with hanging beam f190-220",
+   "A": 190,
+   "B": 178
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 4 crane boom with hanging beam f190-220",
+   "A": 220,
+   "B": 216
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 4 crane boom with hanging beam f190-220",
+   "A": "linear",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 5 hammer dropped by W1 f225-240",
+   "A": "ease-out",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.rot_deg_per_f",
+   "item": "asset 5 hammer dropped by W1 f225-240",
+   "A": 11,
+   "B": 8
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 7 factory chimney smoke puffs f290-300",
+   "A": 290,
+   "B": 293
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 7 factory chimney smoke puffs f290-300",
+   "A": "float/bob",
+   "B": "stream/flow"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 8 sandwich in S2c hand f381-391",
+   "A": "snap",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 10 steam puffs from head f524-606",
+   "A": "[uncertain]",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 11 cane f535-542",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.rot_deg_per_f",
+   "item": "asset 11 cane f535-542",
+   "A": 11,
+   "B": 20
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 13 thrown spike/object f628-647",
+   "A": "rigid translate",
+   "B": "fall"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 13 thrown spike/object f628-647",
+   "A": "[uncertain]",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 14 birds in sky f409-640",
+   "A": 409,
+   "B": 404
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 14 birds in sky f409-640",
+   "A": 640,
+   "B": 652
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 14 birds in sky f409-640",
+   "A": "float/bob",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 15 crane steam plume f650-782",
+   "A": 782,
+   "B": 690
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 17 mallet f758-781",
+   "A": 758,
+   "B": 755
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 17 mallet f758-781",
+   "A": "rigid rotate",
+   "B": "swing"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 17 mallet f758-781",
+   "A": "snap",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 18 sparks from strike f770-781",
+   "A": 781,
+   "B": 786
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 18 sparks from strike f770-781",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 19 bunting flags f650-782",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 20 hammer sparks/embers f783-788",
+   "A": 783,
+   "B": 770
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 20 hammer sparks/embers f783-788",
+   "A": 788,
+   "B": 786
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 20 hammer sparks/embers f783-788",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 20 hammer sparks/embers f783-788",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 21 FG lamp post sweeping through dissolve f789-792",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 22 Red Canyon Short Line coach on trestle f852-878",
+   "A": 852,
+   "B": 856
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 22 Red Canyon Short Line coach on trestle f852-878",
+   "A": 878,
+   "B": 933
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 23 coffee splash from mug to face (forms mo f884-896",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 24 enamel mug jumping with jolts f884-931",
+   "A": 931,
+   "B": 904
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 24 enamel mug jumping with jolts f884-931",
+   "A": "rigid translate",
+   "B": "bounce"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 24 enamel mug jumping with jolts f884-931",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.bounces",
+   "item": "asset 24 enamel mug jumping with jolts f884-931",
+   "A": 0,
+   "B": 2
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 26 ALL ABOARD sign card f1050-1080",
+   "A": 1080,
+   "B": 1085
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 27 tumbleweed f1054-1088",
+   "A": 1088,
+   "B": 1085
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 28 crowd extras idle f1041-1088",
+   "A": 1041,
+   "B": 1029
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 28 crowd extras idle f1041-1088",
+   "A": 1088,
+   "B": 1085
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 28 crowd extras idle f1041-1088",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 29 blue flag f1111-1173",
+   "A": 1173,
+   "B": 1185
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 29 blue flag f1111-1173",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 30 rail heat-glow colour ramp (purple sprea f1153-1173",
+   "A": 1173,
+   "B": 1240
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 30 rail heat-glow colour ramp (purple sprea f1153-1173",
+   "A": "other: colour ramp FX",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 30 rail heat-glow colour ramp (purple sprea f1153-1173",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 31 rails (thermal false-colour ramp) f1153-1240",
+   "A": "other: colour ramp FX",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 31 rails (thermal false-colour ramp) f1153-1240",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 32 blue flag (cloth) f1084-1321",
+   "A": 1084,
+   "B": 1113
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 32 blue flag (cloth) f1084-1321",
+   "A": 1321,
+   "B": 1333
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 33 coin dropped into rail gap f1238-1242",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 34 calendar page 1 (May) f1261-1266",
+   "A": 1261,
+   "B": 1258
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 34 calendar page 1 (May) f1261-1266",
+   "A": "rigid translate",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 34 calendar page 1 (May) f1261-1266",
+   "A": "linear",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 35 calendar page 2 (June) f1274-1280",
+   "A": 1274,
+   "B": 1270
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 35 calendar page 2 (June) f1274-1280",
+   "A": "rigid translate",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 35 calendar page 2 (June) f1274-1280",
+   "A": "linear",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 36 caliper gauge in the gap f1272-1279",
+   "A": 1272,
+   "B": 1256
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 36 caliper gauge in the gap f1272-1279",
+   "A": 1279,
+   "B": 1286
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 36 caliper gauge in the gap f1272-1279",
+   "A": "fall",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 36 caliper gauge in the gap f1272-1279",
+   "A": "[uncertain]",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 37 coin squeezed out of the gap f1276-1285",
+   "A": "[uncertain]",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.rot_deg_per_f",
+   "item": "asset 38 boss cane f1351-1366",
+   "A": 90,
+   "B": 40
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 39 rail glow gradient (yellow centre to mag f1338-1434",
+   "A": 1338,
+   "B": 1326
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 39 rail glow gradient (yellow centre to mag f1338-1434",
+   "A": 1434,
+   "B": 1446
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 39 rail glow gradient (yellow centre to mag f1338-1434",
+   "A": "other: static emissive gradient",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 39 rail glow gradient (yellow centre to mag f1338-1434",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 40 rail section heating (blue->violet->mage f1509-1521",
+   "A": "other: colour ramp FX",
+   "B": "other"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 41 sparks off the hot rail f1520-1530",
+   "A": 1530,
+   "B": 1525
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 41 sparks off the hot rail f1520-1530",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 42 rail spikes f1579-1598",
+   "A": 1579,
+   "B": 1583
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 43 spark flash on rail f1596-1596",
+   "A": 1596,
+   "B": 1616
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 43 spark flash on rail f1596-1596",
+   "A": 1596,
+   "B": 1618
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 43 spark flash on rail f1596-1596",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 44 spark trail ricochet (flat dotted 2D) f1616-1617",
+   "A": "particle burst",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.bounces",
+   "item": "asset 44 spark trail ricochet (flat dotted 2D) f1616-1617",
+   "A": 1,
+   "B": 0
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 45 C1 top hat f1618-1630",
+   "A": "rigid rotate",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 45 C1 top hat f1618-1630",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 46 rails flex f1579-1600",
+   "A": 1579,
+   "B": 1567
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 46 rails flex f1579-1600",
+   "A": "ease-in-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 47 rail heat colour ramp (grey->violet->yel f1678-1735",
+   "A": 1735,
+   "B": 1697
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 47 rail heat colour ramp (grey->violet->yel f1678-1735",
+   "A": "snap then linear",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 48 heat steam wisps f1657-1735",
+   "A": 1657,
+   "B": 1653
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 49 glints on far rail joints f1745-1760",
+   "A": "particle burst",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 49 glints on far rail joints f1745-1760",
+   "A": "snap",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 50 steam locomotive f1789-1876",
+   "A": 1876,
+   "B": 1888
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 51 train smoke plume f1789-1890",
+   "A": 1890,
+   "B": 1930
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 52 rails S-bend snake f1853-1890",
+   "A": "snap then ease-in-out",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 53 sparks from rails f1855-1875",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.rot_deg_per_f",
+   "item": "asset 54 locomotive derail yaw f1876-1890",
+   "A": 6.4,
+   "B": 5
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 55 train falling off bridge (chain swing) f1897-1930",
+   "A": "fall",
+   "B": "swing"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 57 C3 bowler hat blown off f1943-1955",
+   "A": "rigid rotate",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 57 C3 bowler hat blown off f1943-1955",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.rot_deg_per_f",
+   "item": "asset 57 C3 bowler hat blown off f1943-1955",
+   "A": 15,
+   "B": 4
+  }
+ ]
+}

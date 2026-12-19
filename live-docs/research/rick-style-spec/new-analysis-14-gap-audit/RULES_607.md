@@ -1,0 +1,5 @@
+# RULE 607 (owner approved 2026-12-07 05:24Z)
+
+607 LIMBS AND HANDS AT RICK'S WEIGHT (PL1, G59; owner approved 2026-12-07 05:24Z). (a) Arms and legs are one dark stroke 0.055-0.065 head width measured across the whole stroke at the middle of the segment (Rick #13 t6.0 arm 0.054-0.060, legs 0.055-0.057; #05 t24.5 legs 0.058; #03 t16.6 ~0.065-0.075). Amends rule 551's 3.7 % arm stroke (that spot check read a core, not the whole stroke) and enforces 438a on legs. (b) Hands are solid dark mittens 0.09-0.12 HW; fingers only when the hand grips or presents a prop (Rick #07 f20 gun grip); never an empty splayed claw, so the inferred open hand becomes a bigger plain mitten. (c) Rig: mvp-media gap-audit/kit/limbs607.py (cast.py LW 14/16 -> 28/32, lib ARM2_R 0.037 -> 0.058 HW, open hand = plain mitten; delete old *_hand_open textures, regenerate). (d) Gate: a limb sheet at a 200 px head beside Rick #13 t6.0 and #03 t16.6 shows arms and legs 11-13 px and mittens 18-24 px; scripts/limbs.py on rendered stills.
+
+Rulebook tkrtgf sha 489f3145.

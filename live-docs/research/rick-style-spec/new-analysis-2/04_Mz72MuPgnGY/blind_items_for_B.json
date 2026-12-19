@@ -1,0 +1,1137 @@
+{
+ "video": "04_Mz72MuPgnGY",
+ "actions": [
+  {
+   "id": 1,
+   "shot_start": 1,
+   "character": "D bandana sailor",
+   "class": "react (body)",
+   "window": [
+    139,
+    188
+   ],
+   "note": ""
+  },
+  {
+   "id": 2,
+   "shot_start": 1,
+   "character": "C eyepatch sailor",
+   "class": "react (body)",
+   "window": [
+    141,
+    188
+   ],
+   "note": ""
+  },
+  {
+   "id": 3,
+   "shot_start": 1,
+   "character": "E pirate captain",
+   "class": "react (body)",
+   "window": [
+    145,
+    188
+   ],
+   "note": ""
+  },
+  {
+   "id": 4,
+   "shot_start": 177,
+   "character": "B naval captain",
+   "class": "walk",
+   "window": [
+    169,
+    211
+   ],
+   "note": ""
+  },
+  {
+   "id": 5,
+   "shot_start": 177,
+   "character": "B naval captain",
+   "class": "reach/grab",
+   "window": [
+    187,
+    214
+   ],
+   "note": ""
+  },
+  {
+   "id": 6,
+   "shot_start": 177,
+   "character": "B naval captain",
+   "class": "talk-gesture",
+   "window": [
+    215,
+    307
+   ],
+   "note": ""
+  },
+  {
+   "id": 7,
+   "shot_start": 177,
+   "character": "A chef",
+   "class": "other (pot re-tilt / pour)",
+   "window": [
+    330,
+    361
+   ],
+   "note": ""
+  },
+  {
+   "id": 8,
+   "shot_start": 177,
+   "character": "A chef",
+   "class": "point",
+   "window": [
+    331,
+    356
+   ],
+   "note": ""
+  },
+  {
+   "id": 9,
+   "shot_start": 177,
+   "character": "B naval captain",
+   "class": "turn",
+   "window": [
+    337,
+    362
+   ],
+   "note": ""
+  },
+  {
+   "id": 11,
+   "shot_start": 380,
+   "character": "C1",
+   "class": "turn",
+   "window": [
+    382,
+    407
+   ],
+   "note": ""
+  },
+  {
+   "id": 12,
+   "shot_start": 380,
+   "character": "C2",
+   "class": "point",
+   "window": [
+    393,
+    437
+   ],
+   "note": ""
+  },
+  {
+   "id": 13,
+   "shot_start": 380,
+   "character": "C2",
+   "class": "react (body)",
+   "window": [
+    419,
+    446
+   ],
+   "note": ""
+  },
+  {
+   "id": 14,
+   "shot_start": 563,
+   "character": "P1",
+   "class": "throw",
+   "window": [
+    557,
+    590
+   ],
+   "note": ""
+  },
+  {
+   "id": 15,
+   "shot_start": 563,
+   "character": "C1",
+   "class": "walk",
+   "window": [
+    623,
+    650
+   ],
+   "note": ""
+  },
+  {
+   "id": 16,
+   "shot_start": 677,
+   "character": "P2",
+   "class": "lift",
+   "window": [
+    690,
+    723
+   ],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "shot_start": 677,
+   "character": "P3",
+   "class": "lift",
+   "window": [
+    691,
+    722
+   ],
+   "note": ""
+  },
+  {
+   "id": 18,
+   "shot_start": 677,
+   "character": "P1",
+   "class": "lift",
+   "window": [
+    731,
+    757
+   ],
+   "note": ""
+  },
+  {
+   "id": 19,
+   "shot_start": 677,
+   "character": "P1",
+   "class": "point",
+   "window": [
+    752,
+    778
+   ],
+   "note": ""
+  },
+  {
+   "id": 20,
+   "shot_start": 777,
+   "character": "captain",
+   "class": "point",
+   "window": [
+    776,
+    800
+   ],
+   "note": ""
+  },
+  {
+   "id": 21,
+   "shot_start": 777,
+   "character": "captain",
+   "class": "talk-gesture",
+   "window": [
+    765,
+    802
+   ],
+   "note": ""
+  },
+  {
+   "id": 22,
+   "shot_start": 923,
+   "character": "yellow-coat sailor",
+   "class": "walk",
+   "window": [
+    929,
+    964
+   ],
+   "note": ""
+  },
+  {
+   "id": 23,
+   "shot_start": 923,
+   "character": "yellow-coat sailor",
+   "class": "reach/grab",
+   "window": [
+    941,
+    965
+   ],
+   "note": ""
+  },
+  {
+   "id": 25,
+   "shot_start": 1100,
+   "character": "blue-bandana pirate",
+   "class": "jump",
+   "window": [
+    1122,
+    1158
+   ],
+   "note": ""
+  },
+  {
+   "id": 26,
+   "shot_start": 1100,
+   "character": "blue-bandana pirate",
+   "class": "ride",
+   "window": [
+    1134,
+    1182
+   ],
+   "note": ""
+  },
+  {
+   "id": 27,
+   "shot_start": 1100,
+   "character": "lookout pirate (ratlines)",
+   "class": "climb",
+   "window": [
+    1093,
+    1145
+   ],
+   "note": ""
+  },
+  {
+   "id": 28,
+   "shot_start": 1100,
+   "character": "parrot pirate (rope)",
+   "class": "ride",
+   "window": [
+    1111,
+    1182
+   ],
+   "note": ""
+  },
+  {
+   "id": 29,
+   "shot_start": 1100,
+   "character": "blue-bandana pirate",
+   "class": "ride",
+   "window": [
+    1153,
+    1186
+   ],
+   "note": ""
+  },
+  {
+   "id": 30,
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "talk-gesture",
+   "window": [
+    1340,
+    1367
+   ],
+   "note": ""
+  },
+  {
+   "id": 31,
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (lower arm, reach under counter)",
+   "window": [
+    1355,
+    1383
+   ],
+   "note": ""
+  },
+  {
+   "id": 32,
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (duck behind counter)",
+   "window": [
+    1359,
+    1386
+   ],
+   "note": ""
+  },
+  {
+   "id": 33,
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "lift",
+   "window": [
+    1367,
+    1395
+   ],
+   "note": ""
+  },
+  {
+   "id": 34,
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (set down can)",
+   "window": [
+    1401,
+    1430
+   ],
+   "note": ""
+  },
+  {
+   "id": 35,
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "reach/grab",
+   "window": [
+    1412,
+    1443
+   ],
+   "note": ""
+  },
+  {
+   "id": 36,
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (duck to bowl level)",
+   "window": [
+    1436,
+    1470
+   ],
+   "note": ""
+  },
+  {
+   "id": 37,
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (blow on soup)",
+   "window": [
+    1449,
+    1509
+   ],
+   "note": ""
+  },
+  {
+   "id": 40,
+   "shot_start": 1821,
+   "character": "pirate_parrot",
+   "class": "fall",
+   "window": [
+    1899,
+    1929
+   ],
+   "note": ""
+  },
+  {
+   "id": 41,
+   "shot_start": 1821,
+   "character": "pirates_other_x3",
+   "class": "fall",
+   "window": [
+    1899,
+    1931
+   ],
+   "note": ""
+  },
+  {
+   "id": 42,
+   "shot_start": 1821,
+   "character": "pirate_captain+pirates_other_x3",
+   "class": "other (float in foam ring)",
+   "window": [
+    1916,
+    1949
+   ],
+   "note": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": 0,
+   "label": "A chef",
+   "measure_frame": 200
+  },
+  {
+   "id": 1,
+   "label": "B naval captain",
+   "measure_frame": 188
+  },
+  {
+   "id": 2,
+   "label": "C eyepatch sailor (pirate crew)",
+   "measure_frame": 145
+  },
+  {
+   "id": 3,
+   "label": "D bandana sailor (pirate crew)",
+   "measure_frame": 145
+  },
+  {
+   "id": 4,
+   "label": "E pirate captain (pirate crew)",
+   "measure_frame": 145
+  },
+  {
+   "id": 5,
+   "label": "F 3D plush hyena figurehead (prop-creature)",
+   "measure_frame": 110
+  },
+  {
+   "id": 6,
+   "label": "C1 Gravy Boat captain",
+   "measure_frame": 400
+  },
+  {
+   "id": 7,
+   "label": "C2 chef",
+   "measure_frame": 400
+  },
+  {
+   "id": 8,
+   "label": "P1 hook pirate (parrot on hat)",
+   "measure_frame": 576
+  },
+  {
+   "id": 9,
+   "label": "P2 bandana pirate (orange)",
+   "measure_frame": 700
+  },
+  {
+   "id": 10,
+   "label": "P3 eyepatch pirate (black suit)",
+   "measure_frame": 700
+  },
+  {
+   "id": 11,
+   "label": "P4 pirate captain (red coat, feather hat)",
+   "measure_frame": 745
+  },
+  {
+   "id": 12,
+   "label": "captain (red coat, bicorne + plume)",
+   "measure_frame": 780
+  },
+  {
+   "id": 13,
+   "label": "chef (white toque, apron)",
+   "measure_frame": 1000
+  },
+  {
+   "id": 14,
+   "label": "yellow-coat sailor (sou'wester)",
+   "measure_frame": 950
+  },
+  {
+   "id": 15,
+   "label": "red-bandana sailor (teal shirt)",
+   "measure_frame": 910
+  },
+  {
+   "id": 16,
+   "label": "blue officer (tricorn, mustache)",
+   "measure_frame": 910
+  },
+  {
+   "id": 17,
+   "label": "blue-bandana pirate (orange shirt)",
+   "measure_frame": 1150
+  },
+  {
+   "id": 18,
+   "label": "chef (white toque, white apron, red neckerchief) - first seen before range (S4 923-1105); measured here",
+   "measure_frame": 1430
+  },
+  {
+   "id": 19,
+   "label": "blue-bandana pirate (first seen before range, S5 1100-1174)",
+   "measure_frame": 1165
+  },
+  {
+   "id": 20,
+   "label": "crew_chef",
+   "measure_frame": 1795
+  },
+  {
+   "id": 21,
+   "label": "crew_sailor_yellow",
+   "measure_frame": 1795
+  },
+  {
+   "id": 22,
+   "label": "crew_captain",
+   "measure_frame": 1799
+  },
+  {
+   "id": 23,
+   "label": "pirate_captain",
+   "measure_frame": 1935
+  },
+  {
+   "id": 24,
+   "label": "pirates_other_x3",
+   "measure_frame": 1935
+  }
+ ],
+ "assets": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "object": "oil stream (flat 2D yellow)",
+   "window": [
+    1,
+    84
+   ]
+  },
+  {
+   "id": 1,
+   "shot_start": 1,
+   "object": "splash crown (flat 2D, outlined)",
+   "window": [
+    33,
+    84
+   ]
+  },
+  {
+   "id": 2,
+   "shot_start": 1,
+   "object": "splash droplets (white/yellow dots)",
+   "window": [
+    34,
+    82
+   ]
+  },
+  {
+   "id": 3,
+   "shot_start": 1,
+   "object": "foam ring (flat white outlined)",
+   "window": [
+    35,
+    102
+   ]
+  },
+  {
+   "id": 4,
+   "shot_start": 1,
+   "object": "sea surface texture",
+   "window": [
+    1,
+    198
+   ]
+  },
+  {
+   "id": 5,
+   "shot_start": 1,
+   "object": "pirate ship",
+   "window": [
+    49,
+    198
+   ]
+  },
+  {
+   "id": 6,
+   "shot_start": 1,
+   "object": "crew laugh bodies",
+   "window": [
+    139,
+    188
+   ]
+  },
+  {
+   "id": 7,
+   "shot_start": 177,
+   "object": "copper pot (3D)",
+   "window": [
+    330,
+    361
+   ]
+  },
+  {
+   "id": 8,
+   "shot_start": 177,
+   "object": "oil stream over rail",
+   "window": [
+    337,
+    400
+   ]
+  },
+  {
+   "id": 9,
+   "shot_start": 177,
+   "object": "sea surface texture",
+   "window": [
+    165,
+    403
+   ]
+  },
+  {
+   "id": 10,
+   "shot_start": 380,
+   "object": "sweat drop on captain",
+   "window": [
+    382,
+    406
+   ]
+  },
+  {
+   "id": 11,
+   "shot_start": 380,
+   "object": "chef toque",
+   "window": [
+    419,
+    445
+   ]
+  },
+  {
+   "id": 12,
+   "shot_start": 490,
+   "object": "oil stream from tilted copper pot",
+   "window": [
+    484,
+    585
+   ]
+  },
+  {
+   "id": 13,
+   "shot_start": 490,
+   "object": "oil splash ring on sea",
+   "window": [
+    545,
+    580
+   ]
+  },
+  {
+   "id": 14,
+   "shot_start": 563,
+   "object": "grappling hook swing + speed-arc lines",
+   "window": [
+    557,
+    587
+   ]
+  },
+  {
+   "id": 15,
+   "shot_start": 563,
+   "object": "grappling hook flight (camera-followed)",
+   "window": [
+    564,
+    613
+   ]
+  },
+  {
+   "id": 16,
+   "shot_start": 563,
+   "object": "hook impact sparks on railing",
+   "window": [
+    590,
+    619
+   ]
+  },
+  {
+   "id": 17,
+   "shot_start": 563,
+   "object": "hook recoil off railing",
+   "window": [
+    591,
+    624
+   ]
+  },
+  {
+   "id": 18,
+   "shot_start": 563,
+   "object": "ship's wheel",
+   "window": [
+    637,
+    694
+   ]
+  },
+  {
+   "id": 19,
+   "shot_start": 563,
+   "object": "sea surface texture",
+   "window": [
+    551,
+    702
+   ]
+  },
+  {
+   "id": 20,
+   "shot_start": 677,
+   "object": "beer foam splash puffs (2D)",
+   "window": [
+    699,
+    728
+   ]
+  },
+  {
+   "id": 21,
+   "shot_start": 677,
+   "object": "cannon fuse smoke wisp",
+   "window": [
+    716,
+    760
+   ]
+  },
+  {
+   "id": 22,
+   "shot_start": 810,
+   "object": "wave wall behind ship",
+   "window": [
+    832,
+    880
+   ]
+  },
+  {
+   "id": 23,
+   "shot_start": 810,
+   "object": "ship (broadside)",
+   "window": [
+    808,
+    907
+   ]
+  },
+  {
+   "id": 24,
+   "shot_start": 810,
+   "object": "rain streaks",
+   "window": [
+    798,
+    911
+   ]
+  },
+  {
+   "id": 25,
+   "shot_start": 810,
+   "object": "lightning relight (double strobe)",
+   "window": [
+    855,
+    890
+   ]
+  },
+  {
+   "id": 26,
+   "shot_start": 810,
+   "object": "lightning relight 2",
+   "window": [
+    878,
+    907
+   ]
+  },
+  {
+   "id": 27,
+   "shot_start": 810,
+   "object": "sky grade darken",
+   "window": [
+    817,
+    843
+   ]
+  },
+  {
+   "id": 28,
+   "shot_start": 896,
+   "object": "spray/steam plume behind rail",
+   "window": [
+    885,
+    940
+   ]
+  },
+  {
+   "id": 29,
+   "shot_start": 923,
+   "object": "oil stream from pot",
+   "window": [
+    962,
+    1117
+   ]
+  },
+  {
+   "id": 30,
+   "shot_start": 923,
+   "object": "oil slick trail on sea",
+   "window": [
+    1027,
+    1117
+   ]
+  },
+  {
+   "id": 31,
+   "shot_start": 923,
+   "object": "pot (held, tilted)",
+   "window": [
+    917,
+    1111
+   ]
+  },
+  {
+   "id": 32,
+   "shot_start": 923,
+   "object": "warm relight ramp",
+   "window": [
+    991,
+    1044
+   ]
+  },
+  {
+   "id": 33,
+   "shot_start": 923,
+   "object": "sea foam (aerial)",
+   "window": [
+    1027,
+    1117
+   ]
+  },
+  {
+   "id": 34,
+   "shot_start": 1100,
+   "object": "swing rope (blue pirate)",
+   "window": [
+    1125,
+    1182
+   ]
+  },
+  {
+   "id": 35,
+   "shot_start": 1100,
+   "object": "swing rope (parrot pirate)",
+   "window": [
+    1111,
+    1182
+   ]
+  },
+  {
+   "id": 36,
+   "shot_start": 1100,
+   "object": "bow foam churn",
+   "window": [
+    1094,
+    1182
+   ]
+  },
+  {
+   "id": 37,
+   "shot_start": 1100,
+   "object": "swing rope + pirate",
+   "window": [
+    1153,
+    1186
+   ]
+  },
+  {
+   "id": 38,
+   "shot_start": 1170,
+   "object": "rain streaks",
+   "window": [
+    1153,
+    1299
+   ]
+  },
+  {
+   "id": 39,
+   "shot_start": 1170,
+   "object": "wave wall rising behind the two ships",
+   "window": [
+    1176,
+    1293
+   ]
+  },
+  {
+   "id": 40,
+   "shot_start": 1170,
+   "object": "lightning flash (whole-frame relight) x3",
+   "window": [
+    1170,
+    1284
+   ]
+  },
+  {
+   "id": 41,
+   "shot_start": 1170,
+   "object": "two ships",
+   "window": [
+    1163,
+    1293
+   ]
+  },
+  {
+   "id": 42,
+   "shot_start": 1288,
+   "object": "pot steam wisps",
+   "window": [
+    1276,
+    1509
+   ]
+  },
+  {
+   "id": 43,
+   "shot_start": 1288,
+   "object": "porthole storm view (lightning bolts, violet flash spilling onto the galley wall)",
+   "window": [
+    1281,
+    1384
+   ]
+  },
+  {
+   "id": 44,
+   "shot_start": 1288,
+   "object": "STORM OIL can appears (opacity fade-in during the lift)",
+   "window": [
+    1367,
+    1394
+   ]
+  },
+  {
+   "id": 45,
+   "shot_start": 1288,
+   "object": "sparkle/glint particles drifting right from the can",
+   "window": [
+    1381,
+    1422
+   ]
+  },
+  {
+   "id": 46,
+   "shot_start": 1288,
+   "object": "STORM OIL can set down on the counter",
+   "window": [
+    1401,
+    1430
+   ]
+  },
+  {
+   "id": 47,
+   "shot_start": 1288,
+   "object": "bowl steam / white glow",
+   "window": [
+    1403,
+    1468
+   ]
+  },
+  {
+   "id": 48,
+   "shot_start": 1288,
+   "object": "blow arcs under the chef's mouth (3 white arcs)",
+   "window": [
+    1452,
+    1509
+   ]
+  },
+  {
+   "id": 49,
+   "shot_start": 1498,
+   "object": "soup surface: ripple rings + oil spots (top-down)",
+   "window": [
+    1486,
+    1564
+   ]
+  },
+  {
+   "id": 50,
+   "shot_start": 1497,
+   "object": "soup surface rings/bubbles",
+   "window": [
+    1541,
+    1591
+   ]
+  },
+  {
+   "id": 51,
+   "shot_start": 1571,
+   "object": "pirate-chef ship 'GRAVY BOAT' (3D, toon outline)",
+   "window": [
+    1568,
+    1689
+   ]
+  },
+  {
+   "id": 52,
+   "shot_start": 1571,
+   "object": "breaking wave crest with flat white foam blobs (right)",
+   "window": [
+    1588,
+    1649
+   ]
+  },
+  {
+   "id": 53,
+   "shot_start": 1571,
+   "object": "rain + wind streaks (flat white 2D lines) and glowing droplets in slick",
+   "window": [
+    1568,
+    1949
+   ]
+  },
+  {
+   "id": 54,
+   "shot_start": 1678,
+   "object": "swell lifting the ship (light-blue glowing hump)",
+   "window": [
+    1733,
+    1797
+   ]
+  },
+  {
+   "id": 55,
+   "shot_start": 1678,
+   "object": "oil stream from pot (2 px yellow line)",
+   "window": [
+    1748,
+    1818
+   ]
+  },
+  {
+   "id": 56,
+   "shot_start": 1786,
+   "object": "giant wave behind ship (flat-shaded, dashed white highlight lines, outlined)",
+   "window": [
+    1785,
+    1832
+   ]
+  },
+  {
+   "id": 57,
+   "shot_start": 1821,
+   "object": "wave lip curling over pirate ship",
+   "window": [
+    1840,
+    1904
+   ]
+  },
+  {
+   "id": 58,
+   "shot_start": 1821,
+   "object": "white crash splash cloud (flat, outlined)",
+   "window": [
+    1881,
+    1924
+   ]
+  },
+  {
+   "id": 59,
+   "shot_start": 1821,
+   "object": "spiky yellow burst lines",
+   "window": [
+    1888,
+    1916
+   ]
+  },
+  {
+   "id": 60,
+   "shot_start": 1821,
+   "object": "toon fireball (orange/yellow cel bands, dark purple smoke caps)",
+   "window": [
+    1890,
+    1949
+   ]
+  },
+  {
+   "id": 61,
+   "shot_start": 1821,
+   "object": "smoke column (lavender-white outlined cloud blobs)",
+   "window": [
+    1885,
+    1949
+   ]
+  },
+  {
+   "id": 62,
+   "shot_start": 1821,
+   "object": "pirate (parrot hat) thrown into sea",
+   "window": [
+    1899,
+    1929
+   ]
+  },
+  {
+   "id": 63,
+   "shot_start": 1821,
+   "object": "splash crowns (flat white zigzag)",
+   "window": [
+    1906,
+    1941
+   ]
+  },
+  {
+   "id": 64,
+   "shot_start": 1821,
+   "object": "ship debris planks",
+   "window": [
+    1899,
+    1934
+   ]
+  }
+ ]
+}

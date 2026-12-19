@@ -1,0 +1,7292 @@
+{
+"note": "boxes given by the motion agent from review sheets (frame at logged start and end, 10 % grid), tenths of frame width/height at box_f; px at 1080x1920",
+"boxes": {
+"03_000": {
+"box_tenths": [
+1.0,
+4.5,
+6.0,
+8.5
+],
+"box_px1080": [
+108,
+864,
+648,
+1632
+],
+"box_f": 1,
+"character": "C1",
+"cls": "other (saw)",
+"logged": [
+1,
+27
+]
+},
+"03_001": {
+"box_tenths": [
+2.0,
+4.0,
+8.5,
+9.0
+],
+"box_px1080": [
+216,
+768,
+918,
+1728
+],
+"box_f": 57,
+"character": "C1",
+"cls": "stand-up",
+"logged": [
+57,
+63
+]
+},
+"03_002": {
+"box_tenths": [
+4.0,
+5.3,
+6.5,
+8.2
+],
+"box_px1080": [
+432,
+1017,
+702,
+1574
+],
+"box_f": 80,
+"character": "C1",
+"cls": "turn",
+"logged": [
+80,
+80
+]
+},
+"03_003": {
+"box_tenths": [
+4.5,
+5.6,
+7.2,
+8.6
+],
+"box_px1080": [
+486,
+1075,
+777,
+1651
+],
+"box_f": 94,
+"character": "C1",
+"cls": "recoil",
+"logged": [
+94,
+108
+]
+},
+"03_004": {
+"box_tenths": [
+2.8,
+6.0,
+4.5,
+7.6
+],
+"box_px1080": [
+302,
+1152,
+486,
+1459
+],
+"box_f": 213,
+"character": "W1",
+"cls": "other (lean/peer down)",
+"logged": [
+213,
+219
+]
+},
+"03_005": {
+"box_tenths": [
+4.6,
+5.0,
+6.8,
+6.8
+],
+"box_px1080": [
+496,
+960,
+734,
+1305
+],
+"box_f": 224,
+"character": "W1",
+"cls": "drop",
+"logged": [
+224,
+226
+]
+},
+"03_006": {
+"box_tenths": [
+2.2,
+4.3,
+5.2,
+6.6
+],
+"box_px1080": [
+237,
+825,
+561,
+1267
+],
+"box_f": 370,
+"character": "C1",
+"cls": "reach/grab",
+"logged": [
+370,
+372
+]
+},
+"03_007": {
+"box_tenths": [
+2.2,
+4.3,
+5.2,
+6.6
+],
+"box_px1080": [
+237,
+825,
+561,
+1267
+],
+"box_f": 382,
+"character": "C1",
+"cls": "talk-gesture",
+"logged": [
+382,
+386
+]
+},
+"03_008": {
+"box_tenths": [
+1.8,
+4.4,
+3.8,
+6.4
+],
+"box_px1080": [
+194,
+844,
+410,
+1228
+],
+"box_f": 381,
+"character": "S2c",
+"cls": "lift",
+"logged": [
+381,
+383
+]
+},
+"03_009": {
+"box_tenths": [
+1.8,
+4.4,
+3.8,
+6.4
+],
+"box_px1080": [
+194,
+844,
+410,
+1228
+],
+"box_f": 391,
+"character": "bearded worker",
+"cls": "other (lower food from mouth)",
+"logged": [
+391,
+393
+]
+},
+"03_010": {
+"box_tenths": [
+2.5,
+2.2,
+7.5,
+9.0
+],
+"box_px1080": [
+270,
+422,
+810,
+1728
+],
+"box_f": 424,
+"character": "boss",
+"cls": "other (lean down to inspect rail)",
+"logged": [
+424,
+431
+]
+},
+"03_011": {
+"box_tenths": [
+0.5,
+1.5,
+9.5,
+9.5
+],
+"box_px1080": [
+54,
+288,
+1026,
+1824
+],
+"box_f": 465,
+"character": "boss",
+"cls": "stand-up",
+"logged": [
+465,
+474
+]
+},
+"03_012": {
+"box_tenths": [
+0.5,
+1.5,
+9.5,
+9.5
+],
+"box_px1080": [
+54,
+288,
+1026,
+1824
+],
+"box_f": 466,
+"character": "boss",
+"cls": "other (hand to hip, akimbo)",
+"logged": [
+466,
+471
+]
+},
+"03_013": {
+"box_tenths": [
+3.0,
+3.3,
+7.5,
+10.0
+],
+"box_px1080": [
+324,
+633,
+810,
+1920
+],
+"box_f": 500,
+"character": "boss",
+"cls": "turn",
+"logged": [
+500,
+501
+]
+},
+"03_014": {
+"box_tenths": [
+2.0,
+3.3,
+10.0,
+10.0
+],
+"box_px1080": [
+216,
+633,
+1080,
+1920
+],
+"box_f": 535,
+"character": "boss",
+"cls": "emote (arms) - cane raise",
+"logged": [
+535,
+542
+]
+},
+"03_015": {
+"box_tenths": [
+6.3,
+4.5,
+10.0,
+10.0
+],
+"box_px1080": [
+680,
+864,
+1080,
+1920
+],
+"box_f": 587,
+"character": "boss",
+"cls": "turn",
+"logged": [
+587,
+587
+]
+},
+"03_016": {
+"box_tenths": [
+4.5,
+4.5,
+10.0,
+9.0
+],
+"box_px1080": [
+486,
+864,
+1080,
+1728
+],
+"box_f": 593,
+"character": "boss",
+"cls": "reach/grab",
+"logged": [
+593,
+597
+]
+},
+"03_017": {
+"box_tenths": [
+1.8,
+4.5,
+6.5,
+9.5
+],
+"box_px1080": [
+194,
+864,
+702,
+1824
+],
+"box_f": 595,
+"character": "engineer",
+"cls": "reach/grab",
+"logged": [
+595,
+598
+]
+},
+"03_018": {
+"box_tenths": [
+6.5,
+4.5,
+10.0,
+10.0
+],
+"box_px1080": [
+702,
+864,
+1080,
+1920
+],
+"box_f": 610,
+"character": "boss",
+"cls": "turn",
+"logged": [
+610,
+610
+]
+},
+"03_019": {
+"box_tenths": [
+0.5,
+4.5,
+6.0,
+9.5
+],
+"box_px1080": [
+54,
+864,
+648,
+1824
+],
+"box_f": 625,
+"character": "engineer",
+"cls": "throw",
+"logged": [
+625,
+629
+]
+},
+"03_020": {
+"box_tenths": [
+0.5,
+3.5,
+8.0,
+8.5
+],
+"box_px1080": [
+54,
+672,
+864,
+1632
+],
+"box_f": 694,
+"character": "navy worker",
+"cls": "stand-up",
+"logged": [
+694,
+700
+]
+},
+"03_021": {
+"box_tenths": [
+0.0,
+2.0,
+6.5,
+8.0
+],
+"box_px1080": [
+0,
+384,
+702,
+1536
+],
+"box_f": 714,
+"character": "navy worker",
+"cls": "drop",
+"logged": [
+714,
+722
+]
+},
+"03_022": {
+"box_tenths": [
+3.8,
+2.8,
+6.8,
+6.8
+],
+"box_px1080": [
+410,
+537,
+734,
+1305
+],
+"box_f": 758,
+"character": "top-hat tycoon",
+"cls": "lift",
+"logged": [
+758,
+759
+]
+},
+"03_023": {
+"box_tenths": [
+3.8,
+3.3,
+6.3,
+6.8
+],
+"box_px1080": [
+410,
+633,
+680,
+1305
+],
+"box_f": 768,
+"character": "top-hat tycoon",
+"cls": "strike/hit",
+"logged": [
+768,
+769
+]
+},
+"03_024": {
+"box_tenths": [
+3.5,
+3.3,
+6.5,
+6.8
+],
+"box_px1080": [
+378,
+633,
+702,
+1305
+],
+"box_f": 779,
+"character": "top-hat tycoon",
+"cls": "lift",
+"logged": [
+779,
+781
+]
+},
+"03_025": {
+"box_tenths": [
+3.8,
+3.8,
+6.2,
+6.3
+],
+"box_px1080": [
+410,
+729,
+669,
+1209
+],
+"box_f": 834,
+"character": "C1",
+"cls": "lift",
+"logged": [
+834,
+838
+]
+},
+"03_026": {
+"box_tenths": [
+0.0,
+2.0,
+8.0,
+10.0
+],
+"box_px1080": [
+0,
+384,
+864,
+1920
+],
+"box_f": 1005,
+"character": "C3",
+"cls": "other (lower newspaper)",
+"logged": [
+1005,
+1009
+]
+},
+"03_027": {
+"box_tenths": [
+3.5,
+5.3,
+7.0,
+10.0
+],
+"box_px1080": [
+378,
+1017,
+756,
+1920
+],
+"box_f": 1014,
+"character": "C3",
+"cls": "turn",
+"logged": [
+1014,
+1016
+]
+},
+"03_028": {
+"box_tenths": [
+3.0,
+5.3,
+10.0,
+10.0
+],
+"box_px1080": [
+324,
+1017,
+1080,
+1920
+],
+"box_f": 1016,
+"character": "C3",
+"cls": "walk",
+"logged": [
+1016,
+1041
+]
+},
+"03_029": {
+"box_tenths": [
+4.0,
+4.5,
+10.0,
+9.5
+],
+"box_px1080": [
+432,
+864,
+1080,
+1824
+],
+"box_f": 1020,
+"character": "C3",
+"cls": "throw",
+"logged": [
+1020,
+1027
+]
+},
+"03_030": {
+"box_tenths": [
+0.0,
+1.0,
+3.0,
+8.0
+],
+"box_px1080": [
+0,
+192,
+324,
+1536
+],
+"box_f": 1050,
+"character": "C5",
+"cls": "wave",
+"logged": [
+1050,
+1068
+]
+},
+"03_031": {
+"box_tenths": [
+2.2,
+2.3,
+5.5,
+8.3
+],
+"box_px1080": [
+237,
+441,
+594,
+1593
+],
+"box_f": 1069,
+"character": "C5",
+"cls": "drop",
+"logged": [
+1069,
+1080
+]
+},
+"03_032": {
+"box_tenths": [
+0.0,
+3.5,
+9.0,
+8.5
+],
+"box_px1080": [
+0,
+672,
+972,
+1632
+],
+"box_f": 1064,
+"character": "C8",
+"cls": "walk",
+"logged": [
+1064,
+1088
+]
+},
+"03_033": {
+"box_tenths": [
+0.0,
+3.5,
+6.0,
+7.0
+],
+"box_px1080": [
+0,
+672,
+648,
+1344
+],
+"box_f": 1041,
+"character": "C6",
+"cls": "other (idle sway)",
+"logged": [
+1041,
+1088
+]
+},
+"03_034": {
+"box_tenths": [
+0.0,
+2.0,
+3.0,
+8.5
+],
+"box_px1080": [
+0,
+384,
+324,
+1632
+],
+"box_f": 1111,
+"character": "C7",
+"cls": "other (wipe brow)",
+"logged": [
+1111,
+1113
+]
+},
+"03_035": {
+"box_tenths": [
+0.0,
+5.3,
+3.0,
+9.8
+],
+"box_px1080": [
+0,
+1017,
+324,
+1881
+],
+"box_f": 1141,
+"character": "C7",
+"cls": "other (exits frame)",
+"logged": [
+1141,
+1149
+]
+},
+"03_036": {
+"box_tenths": [
+3.8,
+3.0,
+6.2,
+6.5
+],
+"box_px1080": [
+410,
+576,
+669,
+1248
+],
+"box_f": 781,
+"character": "C1",
+"cls": "hold",
+"logged": [
+781,
+791
+]
+},
+"03_037": {
+"box_tenths": [
+4.3,
+4.8,
+5.5,
+6.0
+],
+"box_px1080": [
+464,
+921,
+594,
+1152
+],
+"box_f": 861,
+"character": "C2",
+"cls": "hold",
+"logged": [
+861,
+942
+]
+},
+"03_038": {
+"box_tenths": [
+2.8,
+3.0,
+7.0,
+8.0
+],
+"box_px1080": [
+302,
+576,
+756,
+1536
+],
+"box_f": 938,
+"character": "C3",
+"cls": "hold",
+"logged": [
+938,
+1004
+]
+},
+"03_039": {
+"box_tenths": [
+0.0,
+0.0,
+5.0,
+6.0
+],
+"box_px1080": [
+0,
+0,
+540,
+1152
+],
+"box_f": 1285,
+"character": "W",
+"cls": "reach/grab",
+"logged": [
+1285,
+1291
+]
+},
+"03_040": {
+"box_tenths": [
+1.5,
+1.0,
+7.0,
+7.0
+],
+"box_px1080": [
+162,
+192,
+756,
+1344
+],
+"box_f": 1292,
+"character": "W",
+"cls": "push",
+"logged": [
+1292,
+1305
+]
+},
+"03_041": {
+"box_tenths": [
+2.0,
+0.5,
+7.0,
+7.0
+],
+"box_px1080": [
+216,
+96,
+756,
+1344
+],
+"box_f": 1320,
+"character": "W",
+"cls": "other (arm retract)",
+"logged": [
+1320,
+1328
+]
+},
+"03_042": {
+"box_tenths": [
+0.0,
+1.3,
+6.0,
+9.5
+],
+"box_px1080": [
+0,
+249,
+648,
+1824
+],
+"box_f": 1322,
+"character": "W",
+"cls": "stand-up",
+"logged": [
+1322,
+1336
+]
+},
+"03_043": {
+"box_tenths": [
+4.5,
+1.5,
+8.5,
+8.0
+],
+"box_px1080": [
+486,
+288,
+918,
+1536
+],
+"box_f": 1351,
+"character": "B",
+"cls": "other (cane twirl)",
+"logged": [
+1351,
+1366
+]
+},
+"03_044": {
+"box_tenths": [
+4.5,
+1.5,
+8.5,
+8.0
+],
+"box_px1080": [
+486,
+288,
+918,
+1536
+],
+"box_f": 1366,
+"character": "B",
+"cls": "other (cane snap to side)",
+"logged": [
+1366,
+1367
+]
+},
+"03_045": {
+"box_tenths": [
+4.3,
+2.5,
+9.5,
+9.5
+],
+"box_px1080": [
+464,
+480,
+1026,
+1824
+],
+"box_f": 1376,
+"character": "B",
+"cls": "talk-gesture",
+"logged": [
+1376,
+1378
+]
+},
+"03_046": {
+"box_tenths": [
+0.0,
+2.2,
+4.8,
+6.8
+],
+"box_px1080": [
+0,
+422,
+518,
+1305
+],
+"box_f": 1422,
+"character": "W",
+"cls": "turn",
+"logged": [
+1422,
+1423
+]
+},
+"03_047": {
+"box_tenths": [
+4.4,
+3.8,
+5.8,
+5.5
+],
+"box_px1080": [
+475,
+729,
+626,
+1056
+],
+"box_f": 1565,
+"character": "C1",
+"cls": "hold",
+"logged": [
+1565,
+1618
+]
+},
+"03_048": {
+"box_tenths": [
+3.3,
+3.0,
+7.0,
+8.5
+],
+"box_px1080": [
+356,
+576,
+756,
+1632
+],
+"box_f": 1619,
+"character": "C1",
+"cls": "react (body)",
+"logged": [
+1619,
+1621
+]
+},
+"03_049": {
+"box_tenths": [
+3.0,
+3.0,
+7.0,
+8.5
+],
+"box_px1080": [
+324,
+576,
+756,
+1632
+],
+"box_f": 1621,
+"character": "C1",
+"cls": "hold",
+"logged": [
+1621,
+1639
+]
+},
+"03_050": {
+"box_tenths": [
+1.5,
+0.3,
+8.5,
+7.0
+],
+"box_px1080": [
+162,
+57,
+918,
+1344
+],
+"box_f": 1636,
+"character": "C2",
+"cls": "hold",
+"logged": [
+1636,
+1645
+]
+},
+"03_051": {
+"box_tenths": [
+1.0,
+0.3,
+9.0,
+7.0
+],
+"box_px1080": [
+108,
+57,
+972,
+1344
+],
+"box_f": 1645,
+"character": "C2",
+"cls": "other (straighten)",
+"logged": [
+1645,
+1646
+]
+},
+"03_052": {
+"box_tenths": [
+0.0,
+0.0,
+10.0,
+7.5
+],
+"box_px1080": [
+0,
+0,
+1080,
+1440
+],
+"box_f": 1646,
+"character": "C2",
+"cls": "walk",
+"logged": [
+1646,
+1663
+]
+},
+"03_053": {
+"box_tenths": [
+1.0,
+0.5,
+9.0,
+7.5
+],
+"box_px1080": [
+108,
+96,
+972,
+1440
+],
+"box_f": 1664,
+"character": "C2",
+"cls": "hold",
+"logged": [
+1664,
+1697
+]
+},
+"03_054": {
+"box_tenths": [
+2.0,
+0.0,
+10.0,
+7.5
+],
+"box_px1080": [
+216,
+0,
+1080,
+1440
+],
+"box_f": 1737,
+"character": "C2",
+"cls": "hold",
+"logged": [
+1737,
+1788
+]
+},
+"03_055": {
+"box_tenths": [
+0.0,
+7.5,
+4.0,
+10.0
+],
+"box_px1080": [
+0,
+1440,
+432,
+1920
+],
+"box_f": 1940,
+"character": "C2",
+"cls": "hold",
+"logged": [
+1940,
+1955
+]
+},
+"03_056": {
+"box_tenths": [
+0.0,
+6.0,
+3.5,
+10.0
+],
+"box_px1080": [
+0,
+1152,
+378,
+1920
+],
+"box_f": 1943,
+"character": "C3",
+"cls": "hold",
+"logged": [
+1943,
+1955
+]
+},
+"12_000": {
+"box_tenths": [
+2.0,
+0.0,
+8.5,
+6.5
+],
+"box_px1080": [
+216,
+0,
+918,
+1248
+],
+"box_f": 13,
+"character": "hand",
+"cls": "strike/hit",
+"logged": [
+13,
+37
+]
+},
+"12_001": {
+"box_tenths": [
+1.0,
+1.5,
+9.0,
+10.0
+],
+"box_px1080": [
+108,
+288,
+972,
+1920
+],
+"box_f": 38,
+"character": "A",
+"cls": "jump",
+"logged": [
+38,
+42
+]
+},
+"12_002": {
+"box_tenths": [
+0.5,
+1.0,
+9.5,
+7.5
+],
+"box_px1080": [
+54,
+192,
+1026,
+1440
+],
+"box_f": 42,
+"character": "A",
+"cls": "other: stuck in ceiling vibrating",
+"logged": [
+42,
+45
+]
+},
+"12_003": {
+"box_tenths": [
+1.0,
+1.5,
+9.0,
+10.0
+],
+"box_px1080": [
+108,
+288,
+972,
+1920
+],
+"box_f": 46,
+"character": "A",
+"cls": "fall",
+"logged": [
+46,
+51
+]
+},
+"12_004": {
+"box_tenths": [
+1.5,
+4.0,
+8.5,
+10.0
+],
+"box_px1080": [
+162,
+768,
+918,
+1920
+],
+"box_f": 51,
+"character": "A",
+"cls": "react (body)",
+"logged": [
+51,
+53
+]
+},
+"12_005": {
+"box_tenths": [
+2.5,
+3.0,
+9.0,
+9.0
+],
+"box_px1080": [
+270,
+576,
+972,
+1728
+],
+"box_f": 96,
+"character": "B",
+"cls": "lift",
+"logged": [
+96,
+101
+]
+},
+"12_006": {
+"box_tenths": [
+0.0,
+2.5,
+7.5,
+10.0
+],
+"box_px1080": [
+0,
+480,
+810,
+1920
+],
+"box_f": 145,
+"character": "B",
+"cls": "walk",
+"logged": [
+145,
+205
+]
+},
+"12_007": {
+"box_tenths": [
+0.0,
+2.5,
+7.5,
+10.0
+],
+"box_px1080": [
+0,
+480,
+810,
+1920
+],
+"box_f": 145,
+"character": "C",
+"cls": "walk",
+"logged": [
+145,
+178
+]
+},
+"12_008": {
+"box_tenths": [
+0.0,
+3.0,
+9.0,
+10.0
+],
+"box_px1080": [
+0,
+576,
+972,
+1920
+],
+"box_f": 179,
+"character": "C",
+"cls": "stumble",
+"logged": [
+179,
+197
+]
+},
+"12_009": {
+"box_tenths": [
+3.0,
+3.0,
+10.0,
+10.0
+],
+"box_px1080": [
+324,
+576,
+1080,
+1920
+],
+"box_f": 197,
+"character": "C",
+"cls": "walk",
+"logged": [
+197,
+212
+]
+},
+"12_010": {
+"box_tenths": [
+3.0,
+3.0,
+10.0,
+10.0
+],
+"box_px1080": [
+324,
+576,
+1080,
+1920
+],
+"box_f": 206,
+"character": "B",
+"cls": "reach/grab",
+"logged": [
+206,
+211
+]
+},
+"12_011": {
+"box_tenths": [
+5.0,
+3.0,
+10.0,
+10.0
+],
+"box_px1080": [
+540,
+576,
+1080,
+1920
+],
+"box_f": 217,
+"character": "B",
+"cls": "push",
+"logged": [
+217,
+222
+]
+},
+"12_012": {
+"box_tenths": [
+3.0,
+3.3,
+7.0,
+8.0
+],
+"box_px1080": [
+324,
+633,
+756,
+1536
+],
+"box_f": 330,
+"character": "D",
+"cls": "lift",
+"logged": [
+330,
+342
+]
+},
+"12_013": {
+"box_tenths": [
+7.0,
+2.5,
+10.0,
+8.5
+],
+"box_px1080": [
+756,
+480,
+1080,
+1632
+],
+"box_f": 366,
+"character": "C2",
+"cls": "walk",
+"logged": [
+366,
+378
+]
+},
+"12_014": {
+"box_tenths": [
+5.5,
+3.0,
+10.0,
+8.5
+],
+"box_px1080": [
+594,
+576,
+1080,
+1632
+],
+"box_f": 379,
+"character": "C2",
+"cls": "react (body)",
+"logged": [
+379,
+391
+]
+},
+"12_015": {
+"box_tenths": [
+1.0,
+2.8,
+5.0,
+6.5
+],
+"box_px1080": [
+108,
+537,
+540,
+1248
+],
+"box_f": 385,
+"character": "C1",
+"cls": "other: show phone",
+"logged": [
+385,
+391
+]
+},
+"12_016": {
+"box_tenths": [
+8.0,
+3.3,
+10.0,
+6.0
+],
+"box_px1080": [
+864,
+633,
+1080,
+1152
+],
+"box_f": 373,
+"character": "C2",
+"cls": "turn",
+"logged": [
+373,
+373
+]
+},
+"12_017": {
+"box_tenths": [
+1.0,
+2.0,
+9.0,
+7.5
+],
+"box_px1080": [
+108,
+384,
+972,
+1440
+],
+"box_f": 460,
+"character": "C3",
+"cls": "other: open gift box (front panel drop)",
+"logged": [
+460,
+463
+]
+},
+"12_018": {
+"box_tenths": [
+1.0,
+2.0,
+10.0,
+7.5
+],
+"box_px1080": [
+108,
+384,
+1080,
+1440
+],
+"box_f": 463,
+"character": "C3",
+"cls": "lift",
+"logged": [
+463,
+467
+]
+},
+"12_019": {
+"box_tenths": [
+2.0,
+4.0,
+8.5,
+10.0
+],
+"box_px1080": [
+216,
+768,
+918,
+1920
+],
+"box_f": 490,
+"character": "C2",
+"cls": "sit",
+"logged": [
+490,
+493
+]
+},
+"12_020": {
+"box_tenths": [
+4.0,
+2.8,
+6.5,
+6.0
+],
+"box_px1080": [
+432,
+537,
+702,
+1152
+],
+"box_f": 488,
+"character": "C3",
+"cls": "talk-gesture",
+"logged": [
+488,
+512
+]
+},
+"12_021": {
+"box_tenths": [
+0.0,
+3.2,
+2.5,
+7.0
+],
+"box_px1080": [
+0,
+614,
+270,
+1344
+],
+"box_f": 682,
+"character": "C4 purple",
+"cls": "turn",
+"logged": [
+682,
+682
+]
+},
+"12_022": {
+"box_tenths": [
+4.5,
+4.0,
+8.0,
+7.0
+],
+"box_px1080": [
+486,
+768,
+864,
+1344
+],
+"box_f": 693,
+"character": "C4 white-shirt",
+"cls": "turn",
+"logged": [
+693,
+697
+]
+},
+"12_023": {
+"box_tenths": [
+4.0,
+4.5,
+10.0,
+8.5
+],
+"box_px1080": [
+432,
+864,
+1080,
+1632
+],
+"box_f": 709,
+"character": "C4 green",
+"cls": "turn",
+"logged": [
+709,
+709
+]
+},
+"12_024": {
+"box_tenths": [
+6.0,
+6.3,
+8.5,
+9.0
+],
+"box_px1080": [
+648,
+1209,
+918,
+1728
+],
+"box_f": 648,
+"character": "POV (C2)",
+"cls": "walk",
+"logged": [
+648,
+713
+]
+},
+"12_025": {
+"box_tenths": [
+4.5,
+6.5,
+7.5,
+10.0
+],
+"box_px1080": [
+486,
+1248,
+810,
+1920
+],
+"box_f": 714,
+"character": "POV (C2)",
+"cls": "drop",
+"logged": [
+714,
+719
+]
+},
+"12_026": {
+"box_tenths": [
+2.0,
+4.0,
+10.0,
+10.0
+],
+"box_px1080": [
+216,
+768,
+1080,
+1920
+],
+"box_f": 713,
+"character": "POV (C2)",
+"cls": "lift",
+"logged": [
+713,
+726
+]
+},
+"12_027": {
+"box_tenths": [
+3.5,
+3.0,
+7.5,
+8.5
+],
+"box_px1080": [
+378,
+576,
+810,
+1632
+],
+"box_f": 727,
+"character": "POV hands",
+"cls": "lift",
+"logged": [
+727,
+745
+]
+},
+"12_028": {
+"box_tenths": [
+4.0,
+3.0,
+10.0,
+10.0
+],
+"box_px1080": [
+432,
+576,
+1080,
+1920
+],
+"box_f": 740,
+"character": "POV hands",
+"cls": "reach/grab",
+"logged": [
+740,
+748
+]
+},
+"12_029": {
+"box_tenths": [
+4.0,
+4.0,
+10.0,
+10.0
+],
+"box_px1080": [
+432,
+768,
+1080,
+1920
+],
+"box_f": 753,
+"character": "POV hands",
+"cls": "other (arm exit)",
+"logged": [
+753,
+756
+]
+},
+"12_030": {
+"box_tenths": [
+3.8,
+3.5,
+7.0,
+8.5
+],
+"box_px1080": [
+410,
+672,
+756,
+1632
+],
+"box_f": 825,
+"character": "NG",
+"cls": "other (leg kick/dangle)",
+"logged": [
+825,
+829
+]
+},
+"12_031": {
+"box_tenths": [
+3.8,
+3.5,
+7.0,
+7.0
+],
+"box_px1080": [
+410,
+672,
+756,
+1344
+],
+"box_f": 834,
+"character": "NG",
+"cls": "turn",
+"logged": [
+834,
+835
+]
+},
+"12_032": {
+"box_tenths": [
+0.0,
+3.0,
+2.2,
+7.0
+],
+"box_px1080": [
+0,
+576,
+237,
+1344
+],
+"box_f": 841,
+"character": "P",
+"cls": "react (body)",
+"logged": [
+841,
+842
+]
+},
+"12_033": {
+"box_tenths": [
+2.0,
+3.0,
+7.5,
+7.5
+],
+"box_px1080": [
+216,
+576,
+810,
+1440
+],
+"box_f": 898,
+"character": "BOSS",
+"cls": "other (lean-in / head pop from behind door frame)",
+"logged": [
+898,
+901
+]
+},
+"12_034": {
+"box_tenths": [
+2.0,
+3.0,
+10.0,
+7.0
+],
+"box_px1080": [
+216,
+576,
+1080,
+1344
+],
+"box_f": 1060,
+"character": "CG",
+"cls": "lift",
+"logged": [
+1060,
+1063
+]
+},
+"12_035": {
+"box_tenths": [
+2.0,
+3.0,
+10.0,
+7.0
+],
+"box_px1080": [
+216,
+576,
+1080,
+1344
+],
+"box_f": 1070,
+"character": "CG",
+"cls": "drop",
+"logged": [
+1070,
+1072
+]
+},
+"12_036": {
+"box_tenths": [
+2.5,
+3.3,
+8.5,
+8.0
+],
+"box_px1080": [
+270,
+633,
+918,
+1536
+],
+"box_f": 1218,
+"character": "NH",
+"cls": "other (feet up onto desk)",
+"logged": [
+1218,
+1221
+]
+},
+"12_037": {
+"box_tenths": [
+3.5,
+2.8,
+8.0,
+7.0
+],
+"box_px1080": [
+378,
+537,
+864,
+1344
+],
+"box_f": 1239,
+"character": "NH",
+"cls": "lift",
+"logged": [
+1239,
+1244
+]
+},
+"12_038": {
+"box_tenths": [
+3.0,
+2.8,
+8.5,
+7.0
+],
+"box_px1080": [
+324,
+537,
+918,
+1344
+],
+"box_f": 1257,
+"character": "NH",
+"cls": "drop",
+"logged": [
+1257,
+1259
+]
+},
+"12_039": {
+"box_tenths": [
+3.0,
+2.5,
+9.0,
+8.0
+],
+"box_px1080": [
+324,
+480,
+972,
+1536
+],
+"box_f": 1298,
+"character": "NH",
+"cls": "walk",
+"logged": [
+1298,
+1321
+]
+},
+"12_040": {
+"box_tenths": [
+3.8,
+3.0,
+9.0,
+8.0
+],
+"box_px1080": [
+410,
+576,
+972,
+1536
+],
+"box_f": 1322,
+"character": "NH",
+"cls": "other (lean/peer)",
+"logged": [
+1322,
+1327
+]
+},
+"12_041": {
+"box_tenths": [
+0.0,
+1.0,
+6.0,
+8.0
+],
+"box_px1080": [
+0,
+192,
+648,
+1536
+],
+"box_f": 1339,
+"character": "NH",
+"cls": "stand-up",
+"logged": [
+1339,
+1341
+]
+},
+"12_042": {
+"box_tenths": [
+2.6,
+4.0,
+4.8,
+6.8
+],
+"box_px1080": [
+280,
+768,
+518,
+1305
+],
+"box_f": 1440,
+"character": "NH (in doorway)",
+"cls": "turn",
+"logged": [
+1440,
+1442
+]
+},
+"12_043": {
+"box_tenths": [
+0.5,
+3.5,
+6.0,
+6.0
+],
+"box_px1080": [
+54,
+672,
+648,
+1152
+],
+"box_f": 1111,
+"character": "BG worker (green, glasses)",
+"cls": "emote (arms)",
+"logged": [
+1111,
+1188
+]
+},
+"12_044": {
+"box_tenths": [
+2.5,
+3.0,
+6.5,
+8.5
+],
+"box_px1080": [
+270,
+576,
+702,
+1632
+],
+"box_f": 1459,
+"character": "Employee",
+"cls": "turn",
+"logged": [
+1459,
+1461
+]
+},
+"12_045": {
+"box_tenths": [
+2.5,
+3.0,
+8.0,
+9.0
+],
+"box_px1080": [
+270,
+576,
+864,
+1728
+],
+"box_f": 1461,
+"character": "Employee",
+"cls": "walk",
+"logged": [
+1461,
+1466
+]
+},
+"12_046": {
+"box_tenths": [
+4.0,
+0.0,
+10.0,
+9.0
+],
+"box_px1080": [
+432,
+0,
+1080,
+1728
+],
+"box_f": 1543,
+"character": "Boss",
+"cls": "other (enter from frame edge)",
+"logged": [
+1543,
+1552
+]
+},
+"12_047": {
+"box_tenths": [
+2.5,
+4.0,
+6.5,
+10.0
+],
+"box_px1080": [
+270,
+768,
+702,
+1920
+],
+"box_f": 1553,
+"character": "Boss",
+"cls": "reach/grab",
+"logged": [
+1553,
+1557
+]
+},
+"12_048": {
+"box_tenths": [
+2.0,
+3.5,
+7.0,
+10.0
+],
+"box_px1080": [
+216,
+672,
+756,
+1920
+],
+"box_f": 1593,
+"character": "Boss",
+"cls": "walk",
+"logged": [
+1593,
+1607
+]
+},
+"12_049": {
+"box_tenths": [
+1.5,
+3.3,
+7.5,
+10.0
+],
+"box_px1080": [
+162,
+633,
+810,
+1920
+],
+"box_f": 1608,
+"character": "Boss",
+"cls": "reach/grab",
+"logged": [
+1608,
+1611
+]
+},
+"12_050": {
+"box_tenths": [
+0.0,
+3.0,
+9.0,
+10.0
+],
+"box_px1080": [
+0,
+576,
+972,
+1920
+],
+"box_f": 1620,
+"character": "Boss",
+"cls": "pull",
+"logged": [
+1620,
+1624
+]
+},
+"12_051": {
+"box_tenths": [
+0.0,
+3.3,
+6.5,
+9.0
+],
+"box_px1080": [
+0,
+633,
+702,
+1728
+],
+"box_f": 1662,
+"character": "Boss",
+"cls": "reach/grab",
+"logged": [
+1662,
+1666
+]
+},
+"12_052": {
+"box_tenths": [
+0.0,
+3.3,
+6.0,
+8.5
+],
+"box_px1080": [
+0,
+633,
+648,
+1632
+],
+"box_f": 1715,
+"character": "Boss",
+"cls": "drop",
+"logged": [
+1715,
+1717
+]
+},
+"12_053": {
+"box_tenths": [
+0.0,
+2.5,
+6.0,
+10.0
+],
+"box_px1080": [
+0,
+480,
+648,
+1920
+],
+"box_f": 1717,
+"character": "Boss",
+"cls": "walk",
+"logged": [
+1717,
+1735
+]
+},
+"12_054": {
+"box_tenths": [
+3.0,
+2.5,
+8.5,
+10.0
+],
+"box_px1080": [
+324,
+480,
+918,
+1920
+],
+"box_f": 1735,
+"character": "Boss",
+"cls": "sit",
+"logged": [
+1735,
+1740
+]
+},
+"04_000": {
+"box_tenths": [
+2.0,
+1.0,
+8.5,
+7.5
+],
+"box_px1080": [
+216,
+192,
+918,
+1440
+],
+"box_f": 1,
+"character": "A chef",
+"cls": "hold",
+"logged": [
+1,
+40
+]
+},
+"04_001": {
+"box_tenths": [
+3.2,
+4.5,
+5.0,
+6.3
+],
+"box_px1080": [
+345,
+864,
+540,
+1209
+],
+"box_f": 151,
+"character": "D bandana sailor",
+"cls": "react (body)",
+"logged": [
+151,
+176
+]
+},
+"04_002": {
+"box_tenths": [
+1.8,
+4.2,
+3.6,
+6.3
+],
+"box_px1080": [
+194,
+806,
+388,
+1209
+],
+"box_f": 153,
+"character": "C eyepatch sailor",
+"cls": "react (body)",
+"logged": [
+153,
+176
+]
+},
+"04_003": {
+"box_tenths": [
+5.0,
+3.3,
+7.6,
+6.3
+],
+"box_px1080": [
+540,
+633,
+820,
+1209
+],
+"box_f": 157,
+"character": "E pirate captain",
+"cls": "react (body)",
+"logged": [
+157,
+176
+]
+},
+"04_004": {
+"box_tenths": [
+3.5,
+4.2,
+6.5,
+7.0
+],
+"box_px1080": [
+378,
+806,
+702,
+1344
+],
+"box_f": 181,
+"character": "B naval captain",
+"cls": "walk",
+"logged": [
+181,
+199
+]
+},
+"04_005": {
+"box_tenths": [
+3.3,
+4.2,
+6.5,
+7.5
+],
+"box_px1080": [
+356,
+806,
+702,
+1440
+],
+"box_f": 199,
+"character": "B naval captain",
+"cls": "reach/grab",
+"logged": [
+199,
+202
+]
+},
+"04_006": {
+"box_tenths": [
+1.5,
+3.8,
+4.5,
+7.8
+],
+"box_px1080": [
+162,
+729,
+486,
+1497
+],
+"box_f": 227,
+"character": "B naval captain",
+"cls": "talk-gesture",
+"logged": [
+227,
+295
+]
+},
+"04_007": {
+"box_tenths": [
+4.5,
+2.0,
+10.0,
+8.0
+],
+"box_px1080": [
+486,
+384,
+1080,
+1536
+],
+"box_f": 342,
+"character": "A chef",
+"cls": "other (pot re-tilt / pour)",
+"logged": [
+342,
+349
+]
+},
+"04_008": {
+"box_tenths": [
+3.0,
+1.0,
+7.5,
+8.0
+],
+"box_px1080": [
+324,
+192,
+810,
+1536
+],
+"box_f": 343,
+"character": "A chef",
+"cls": "point",
+"logged": [
+343,
+344
+]
+},
+"04_009": {
+"box_tenths": [
+0.0,
+4.0,
+3.0,
+8.5
+],
+"box_px1080": [
+0,
+768,
+324,
+1632
+],
+"box_f": 349,
+"character": "B naval captain",
+"cls": "turn",
+"logged": [
+349,
+350
+]
+},
+"04_010": {
+"box_tenths": [
+3.8,
+3.0,
+5.8,
+6.0
+],
+"box_px1080": [
+410,
+576,
+626,
+1152
+],
+"box_f": 187,
+"character": "A chef",
+"cls": "hold",
+"logged": [
+187,
+341
+]
+},
+"04_011": {
+"box_tenths": [
+0.0,
+4.0,
+3.5,
+8.0
+],
+"box_px1080": [
+0,
+768,
+378,
+1536
+],
+"box_f": 394,
+"character": "C1",
+"cls": "turn",
+"logged": [
+394,
+395
+]
+},
+"04_012": {
+"box_tenths": [
+0.0,
+1.0,
+7.5,
+8.0
+],
+"box_px1080": [
+0,
+192,
+810,
+1536
+],
+"box_f": 405,
+"character": "C2",
+"cls": "point",
+"logged": [
+405,
+425
+]
+},
+"04_013": {
+"box_tenths": [
+3.5,
+1.5,
+9.0,
+7.0
+],
+"box_px1080": [
+378,
+288,
+972,
+1344
+],
+"box_f": 431,
+"character": "C2",
+"cls": "react (body)",
+"logged": [
+431,
+434
+]
+},
+"04_014": {
+"box_tenths": [
+0.5,
+2.0,
+6.5,
+9.0
+],
+"box_px1080": [
+54,
+384,
+702,
+1728
+],
+"box_f": 569,
+"character": "P1",
+"cls": "throw",
+"logged": [
+569,
+578
+]
+},
+"04_015": {
+"box_tenths": [
+1.0,
+4.5,
+4.0,
+8.5
+],
+"box_px1080": [
+108,
+864,
+432,
+1632
+],
+"box_f": 635,
+"character": "C1",
+"cls": "walk",
+"logged": [
+635,
+638
+]
+},
+"04_016": {
+"box_tenths": [
+0.0,
+4.2,
+5.0,
+9.0
+],
+"box_px1080": [
+0,
+806,
+540,
+1728
+],
+"box_f": 702,
+"character": "P2",
+"cls": "lift",
+"logged": [
+702,
+711
+]
+},
+"04_017": {
+"box_tenths": [
+3.5,
+4.2,
+9.5,
+9.0
+],
+"box_px1080": [
+378,
+806,
+1026,
+1728
+],
+"box_f": 703,
+"character": "P3",
+"cls": "lift",
+"logged": [
+703,
+710
+]
+},
+"04_018": {
+"box_tenths": [
+6.8,
+2.5,
+10.0,
+8.5
+],
+"box_px1080": [
+734,
+480,
+1080,
+1632
+],
+"box_f": 743,
+"character": "P1",
+"cls": "lift",
+"logged": [
+743,
+745
+]
+},
+"04_019": {
+"box_tenths": [
+6.8,
+2.5,
+10.0,
+8.5
+],
+"box_px1080": [
+734,
+480,
+1080,
+1632
+],
+"box_f": 764,
+"character": "P1",
+"cls": "point",
+"logged": [
+764,
+766
+]
+},
+"04_020": {
+"box_tenths": [
+1.5,
+1.5,
+7.5,
+9.0
+],
+"box_px1080": [
+162,
+288,
+810,
+1728
+],
+"box_f": 788,
+"character": "captain",
+"cls": "point",
+"logged": [
+788,
+788
+]
+},
+"04_021": {
+"box_tenths": [
+3.5,
+2.5,
+6.5,
+5.8
+],
+"box_px1080": [
+378,
+480,
+702,
+1113
+],
+"box_f": 777,
+"character": "captain",
+"cls": "talk-gesture",
+"logged": [
+777,
+790
+]
+},
+"04_022": {
+"box_tenths": [
+5.0,
+2.0,
+10.0,
+8.0
+],
+"box_px1080": [
+540,
+384,
+1080,
+1536
+],
+"box_f": 941,
+"character": "yellow-coat sailor",
+"cls": "walk",
+"logged": [
+941,
+952
+]
+},
+"04_023": {
+"box_tenths": [
+3.5,
+4.0,
+7.5,
+9.0
+],
+"box_px1080": [
+378,
+768,
+810,
+1728
+],
+"box_f": 953,
+"character": "yellow-coat sailor",
+"cls": "reach/grab",
+"logged": [
+953,
+953
+]
+},
+"04_024": {
+"box_tenths": [
+1.5,
+3.0,
+5.0,
+7.5
+],
+"box_px1080": [
+162,
+576,
+540,
+1440
+],
+"box_f": 929,
+"character": "chef",
+"cls": "hold",
+"logged": [
+929,
+1099
+]
+},
+"04_025": {
+"box_tenths": [
+4.5,
+3.5,
+8.5,
+8.0
+],
+"box_px1080": [
+486,
+672,
+918,
+1536
+],
+"box_f": 1134,
+"character": "blue-bandana pirate",
+"cls": "jump",
+"logged": [
+1134,
+1146
+]
+},
+"04_026": {
+"box_tenths": [
+4.5,
+4.0,
+8.5,
+7.5
+],
+"box_px1080": [
+486,
+768,
+918,
+1440
+],
+"box_f": 1146,
+"character": "blue-bandana pirate",
+"cls": "ride",
+"logged": [
+1146,
+1170
+]
+},
+"04_027": {
+"box_tenths": [
+1.0,
+4.5,
+3.8,
+6.5
+],
+"box_px1080": [
+108,
+864,
+410,
+1248
+],
+"box_f": 1105,
+"character": "lookout pirate (ratlines)",
+"cls": "climb",
+"logged": [
+1105,
+1133
+]
+},
+"04_028": {
+"box_tenths": [
+4.3,
+3.5,
+8.0,
+7.0
+],
+"box_px1080": [
+464,
+672,
+864,
+1344
+],
+"box_f": 1123,
+"character": "parrot pirate (rope)",
+"cls": "ride",
+"logged": [
+1123,
+1170
+]
+},
+"04_029": {
+"box_tenths": [
+2.5,
+3.0,
+7.0,
+7.5
+],
+"box_px1080": [
+270,
+576,
+756,
+1440
+],
+"box_f": 1165,
+"character": "blue-bandana pirate",
+"cls": "ride",
+"logged": [
+1165,
+1174
+]
+},
+"04_030": {
+"box_tenths": [
+3.5,
+2.0,
+7.5,
+6.5
+],
+"box_px1080": [
+378,
+384,
+810,
+1248
+],
+"box_f": 1352,
+"character": "chef",
+"cls": "talk-gesture",
+"logged": [
+1352,
+1355
+]
+},
+"04_031": {
+"box_tenths": [
+2.5,
+2.0,
+7.5,
+6.8
+],
+"box_px1080": [
+270,
+384,
+810,
+1305
+],
+"box_f": 1367,
+"character": "chef",
+"cls": "other (lower arm, reach under counter)",
+"logged": [
+1367,
+1371
+]
+},
+"04_032": {
+"box_tenths": [
+2.5,
+2.0,
+7.5,
+7.0
+],
+"box_px1080": [
+270,
+384,
+810,
+1344
+],
+"box_f": 1371,
+"character": "chef",
+"cls": "other (duck behind counter)",
+"logged": [
+1371,
+1374
+]
+},
+"04_033": {
+"box_tenths": [
+2.3,
+2.5,
+7.5,
+7.0
+],
+"box_px1080": [
+248,
+480,
+810,
+1344
+],
+"box_f": 1379,
+"character": "chef",
+"cls": "lift",
+"logged": [
+1379,
+1383
+]
+},
+"04_034": {
+"box_tenths": [
+2.0,
+1.3,
+10.0,
+8.0
+],
+"box_px1080": [
+216,
+249,
+1080,
+1536
+],
+"box_f": 1413,
+"character": "chef",
+"cls": "other (set down can)",
+"logged": [
+1413,
+1418
+]
+},
+"04_035": {
+"box_tenths": [
+1.5,
+1.3,
+9.5,
+8.5
+],
+"box_px1080": [
+162,
+249,
+1026,
+1632
+],
+"box_f": 1424,
+"character": "chef",
+"cls": "reach/grab",
+"logged": [
+1424,
+1431
+]
+},
+"04_036": {
+"box_tenths": [
+2.0,
+1.3,
+9.0,
+8.5
+],
+"box_px1080": [
+216,
+249,
+972,
+1632
+],
+"box_f": 1448,
+"character": "chef",
+"cls": "other (duck to bowl level)",
+"logged": [
+1448,
+1458
+]
+},
+"04_037": {
+"box_tenths": [
+2.5,
+3.0,
+7.5,
+6.0
+],
+"box_px1080": [
+270,
+576,
+810,
+1152
+],
+"box_f": 1461,
+"character": "chef",
+"cls": "other (blow on soup)",
+"logged": [
+1461,
+1497
+]
+},
+"04_038": {
+"box_tenths": [
+1.5,
+3.0,
+5.0,
+5.5
+],
+"box_px1080": [
+162,
+576,
+540,
+1056
+],
+"box_f": 1747,
+"character": "crew_chef+crew_sailor_yellow",
+"cls": "hold",
+"logged": [
+1747,
+1806
+]
+},
+"04_039": {
+"box_tenths": [
+0.5,
+0.5,
+7.0,
+5.0
+],
+"box_px1080": [
+54,
+96,
+756,
+960
+],
+"box_f": 1786,
+"character": "crew_captain",
+"cls": "hold",
+"logged": [
+1786,
+1808
+]
+},
+"04_040": {
+"box_tenths": [
+0.0,
+2.0,
+7.0,
+7.5
+],
+"box_px1080": [
+0,
+384,
+756,
+1440
+],
+"box_f": 1911,
+"character": "pirate_parrot",
+"cls": "fall",
+"logged": [
+1911,
+1917
+]
+},
+"04_041": {
+"box_tenths": [
+0.0,
+2.0,
+7.0,
+7.5
+],
+"box_px1080": [
+0,
+384,
+756,
+1440
+],
+"box_f": 1911,
+"character": "pirates_other_x3",
+"cls": "fall",
+"logged": [
+1911,
+1919
+]
+},
+"04_042": {
+"box_tenths": [
+0.0,
+6.5,
+9.0,
+9.0
+],
+"box_px1080": [
+0,
+1248,
+972,
+1728
+],
+"box_f": 1928,
+"character": "pirate_captain+pirates_other_x3",
+"cls": "other (float in foam ring)",
+"logged": [
+1928,
+1937
+]
+},
+"10_000": {
+"box_tenths": [
+2.5,
+3.0,
+10.0,
+8.5
+],
+"box_px1080": [
+270,
+576,
+1080,
+1632
+],
+"box_f": 4,
+"character": "B",
+"cls": "other (withdraw arm from A's shoulder)",
+"logged": [
+4,
+8
+]
+},
+"10_001": {
+"box_tenths": [
+6.5,
+0.5,
+10.0,
+6.5
+],
+"box_px1080": [
+702,
+96,
+1080,
+1248
+],
+"box_f": 122,
+"character": "D",
+"cls": "other (pop up into window)",
+"logged": [
+122,
+126
+]
+},
+"10_002": {
+"box_tenths": [
+1.0,
+6.0,
+3.3,
+8.0
+],
+"box_px1080": [
+108,
+1152,
+356,
+1536
+],
+"box_f": 196,
+"character": "C",
+"cls": "other (head tilt redraw)",
+"logged": [
+196,
+198
+]
+},
+"10_003": {
+"box_tenths": [
+1.0,
+6.0,
+3.3,
+8.0
+],
+"box_px1080": [
+108,
+1152,
+356,
+1536
+],
+"box_f": 214,
+"character": "C",
+"cls": "other (head tilt redraw)",
+"logged": [
+214,
+216
+]
+},
+"10_004": {
+"box_tenths": [
+1.0,
+6.0,
+5.0,
+8.0
+],
+"box_px1080": [
+108,
+1152,
+540,
+1536
+],
+"box_f": 218,
+"character": "C",
+"cls": "pull",
+"logged": [
+218,
+250
+]
+},
+"10_005": {
+"box_tenths": [
+5.0,
+0.8,
+9.0,
+4.5
+],
+"box_px1080": [
+540,
+153,
+972,
+864
+],
+"box_f": 221,
+"character": "D",
+"cls": "other (duck out of window)",
+"logged": [
+221,
+226
+]
+},
+"10_006": {
+"box_tenths": [
+0.3,
+5.3,
+3.5,
+7.8
+],
+"box_px1080": [
+32,
+1017,
+378,
+1497
+],
+"box_f": 257,
+"character": "C",
+"cls": "turn",
+"logged": [
+257,
+257
+]
+},
+"10_007": {
+"box_tenths": [
+0.3,
+5.3,
+3.5,
+7.8
+],
+"box_px1080": [
+32,
+1017,
+378,
+1497
+],
+"box_f": 265,
+"character": "C",
+"cls": "turn",
+"logged": [
+265,
+265
+]
+},
+"10_008": {
+"box_tenths": [
+3.0,
+2.5,
+9.0,
+7.5
+],
+"box_px1080": [
+324,
+480,
+972,
+1440
+],
+"box_f": 397,
+"character": "C1",
+"cls": "emote (arms)",
+"logged": [
+397,
+403
+]
+},
+"10_009": {
+"box_tenths": [
+3.0,
+2.5,
+10.0,
+8.0
+],
+"box_px1080": [
+324,
+480,
+1080,
+1536
+],
+"box_f": 421,
+"character": "C1",
+"cls": "react (body)",
+"logged": [
+421,
+428
+]
+},
+"10_010": {
+"box_tenths": [
+2.5,
+2.5,
+10.0,
+8.5
+],
+"box_px1080": [
+270,
+480,
+1080,
+1632
+],
+"box_f": 439,
+"character": "C1",
+"cls": "react (body)",
+"logged": [
+439,
+442
+]
+},
+"10_011": {
+"box_tenths": [
+2.5,
+2.5,
+10.0,
+8.5
+],
+"box_px1080": [
+270,
+480,
+1080,
+1632
+],
+"box_f": 448,
+"character": "C1",
+"cls": "other (pull nightcap over eyes)",
+"logged": [
+448,
+458
+]
+},
+"10_012": {
+"box_tenths": [
+2.5,
+2.5,
+10.0,
+9.5
+],
+"box_px1080": [
+270,
+480,
+1080,
+1824
+],
+"box_f": 459,
+"character": "C1",
+"cls": "other (lie down)",
+"logged": [
+459,
+466
+]
+},
+"10_013": {
+"box_tenths": [
+7.3,
+5.2,
+10.0,
+7.5
+],
+"box_px1080": [
+788,
+998,
+1080,
+1440
+],
+"box_f": 551,
+"character": "C5",
+"cls": "other (appear on porch)",
+"logged": [
+551,
+557
+]
+},
+"10_014": {
+"box_tenths": [
+0.0,
+2.5,
+8.0,
+10.0
+],
+"box_px1080": [
+0,
+480,
+864,
+1920
+],
+"box_f": 600,
+"character": "C2",
+"cls": "push",
+"logged": [
+600,
+603
+]
+},
+"10_015": {
+"box_tenths": [
+4.0,
+3.5,
+10.0,
+10.0
+],
+"box_px1080": [
+432,
+672,
+1080,
+1920
+],
+"box_f": 601,
+"character": "C3",
+"cls": "reach/grab",
+"logged": [
+601,
+604
+]
+},
+"10_016": {
+"box_tenths": [
+5.0,
+3.0,
+10.0,
+10.0
+],
+"box_px1080": [
+540,
+576,
+1080,
+1920
+],
+"box_f": 613,
+"character": "C3",
+"cls": "talk-gesture",
+"logged": [
+613,
+619
+]
+},
+"10_017": {
+"box_tenths": [
+5.0,
+2.5,
+10.0,
+10.0
+],
+"box_px1080": [
+540,
+480,
+1080,
+1920
+],
+"box_f": 622,
+"character": "C3",
+"cls": "jump",
+"logged": [
+622,
+631
+]
+},
+"10_018": {
+"box_tenths": [
+0.0,
+2.3,
+6.5,
+10.0
+],
+"box_px1080": [
+0,
+441,
+702,
+1920
+],
+"box_f": 625,
+"character": "C2",
+"cls": "reach/grab",
+"logged": [
+625,
+629
+]
+},
+"10_019": {
+"box_tenths": [
+0.0,
+2.3,
+5.5,
+10.0
+],
+"box_px1080": [
+0,
+441,
+594,
+1920
+],
+"box_f": 614,
+"character": "C2",
+"cls": "react (body)",
+"logged": [
+614,
+616
+]
+},
+"10_020": {
+"box_tenths": [
+0.0,
+2.3,
+5.5,
+10.0
+],
+"box_px1080": [
+0,
+441,
+594,
+1920
+],
+"box_f": 651,
+"character": "C2",
+"cls": "react (body)",
+"logged": [
+651,
+654
+]
+},
+"10_021": {
+"box_tenths": [
+5.0,
+3.0,
+10.0,
+10.0
+],
+"box_px1080": [
+540,
+576,
+1080,
+1920
+],
+"box_f": 651,
+"character": "C3",
+"cls": "react (body)",
+"logged": [
+651,
+654
+]
+},
+"10_022": {
+"box_tenths": [
+0.0,
+3.5,
+5.0,
+7.0
+],
+"box_px1080": [
+0,
+672,
+540,
+1344
+],
+"box_f": 666,
+"character": "C3",
+"cls": "pull",
+"logged": [
+663,
+708
+]
+},
+"10_023": {
+"box_tenths": [
+1.0,
+4.5,
+5.0,
+7.0
+],
+"box_px1080": [
+108,
+864,
+540,
+1344
+],
+"box_f": 666,
+"character": "C6",
+"cls": "other (dragged, slides down steps)",
+"logged": [
+664,
+690
+]
+},
+"10_024": {
+"box_tenths": [
+3.0,
+3.3,
+6.5,
+9.0
+],
+"box_px1080": [
+324,
+633,
+702,
+1728
+],
+"box_f": 721,
+"character": "doctor",
+"cls": "hold",
+"logged": [
+721,
+769
+]
+},
+"10_025": {
+"box_tenths": [
+1.0,
+1.5,
+8.0,
+9.5
+],
+"box_px1080": [
+108,
+288,
+864,
+1824
+],
+"box_f": 770,
+"character": "doctor",
+"cls": "lift",
+"logged": [
+770,
+781
+]
+},
+"10_026": {
+"box_tenths": [
+0.5,
+1.5,
+8.0,
+9.5
+],
+"box_px1080": [
+54,
+288,
+864,
+1824
+],
+"box_f": 793,
+"character": "doctor",
+"cls": "reach/grab",
+"logged": [
+793,
+799
+]
+},
+"10_027": {
+"box_tenths": [
+0.0,
+6.0,
+4.5,
+9.0
+],
+"box_px1080": [
+0,
+1152,
+486,
+1728
+],
+"box_f": 976,
+"character": "wife",
+"cls": "other (teacup/saucer arm shift)",
+"logged": [
+976,
+978
+]
+},
+"10_028": {
+"box_tenths": [
+0.0,
+0.0,
+10.0,
+6.0
+],
+"box_px1080": [
+0,
+0,
+1080,
+1152
+],
+"box_f": 1126,
+"character": "Man",
+"cls": "other (ring bell: bell swings in a fixed raised hand)",
+"logged": [
+1124,
+1161
+]
+},
+"10_029": {
+"box_tenths": [
+3.0,
+2.5,
+8.0,
+6.5
+],
+"box_px1080": [
+324,
+480,
+864,
+1248
+],
+"box_f": 1162,
+"character": "Man",
+"cls": "other (duck into coffin)",
+"logged": [
+1162,
+1165
+]
+},
+"10_030": {
+"box_tenths": [
+0.0,
+3.0,
+10.0,
+10.0
+],
+"box_px1080": [
+0,
+576,
+1080,
+1920
+],
+"box_f": 1210,
+"character": "Coroner (arm only)",
+"cls": "write/draw",
+"logged": [
+1210,
+1221
+]
+},
+"10_031": {
+"box_tenths": [
+0.0,
+4.0,
+10.0,
+10.0
+],
+"box_px1080": [
+0,
+768,
+1080,
+1920
+],
+"box_f": 1221,
+"character": "Man",
+"cls": "reach/grab (hands over $20 bribe)",
+"logged": [
+1221,
+1233
+]
+},
+"10_032": {
+"box_tenths": [
+0.0,
+6.0,
+10.0,
+10.0
+],
+"box_px1080": [
+0,
+1152,
+1080,
+1920
+],
+"box_f": 1227,
+"character": "Coroner (arm only)",
+"cls": "reach/grab (takes bill, exits left)",
+"logged": [
+1227,
+1233
+]
+},
+"10_033": {
+"box_tenths": [
+5.0,
+4.8,
+8.0,
+6.8
+],
+"box_px1080": [
+540,
+921,
+864,
+1305
+],
+"box_f": 1291,
+"character": "Man (buried head)",
+"cls": "nod/shake (head tilts ~30 deg)",
+"logged": [
+1291,
+1294
+]
+},
+"10_034": {
+"box_tenths": [
+0.0,
+2.5,
+3.5,
+6.5
+],
+"box_px1080": [
+0,
+480,
+378,
+1248
+],
+"box_f": 1297,
+"character": "Woman",
+"cls": "reach/grab (picks up shovel)",
+"logged": [
+1297,
+1311
+]
+},
+"10_035": {
+"box_tenths": [
+0.0,
+0.5,
+5.0,
+7.5
+],
+"box_px1080": [
+0,
+96,
+540,
+1440
+],
+"box_f": 1325,
+"character": "Woman",
+"cls": "strike/hit (one-handed dig)",
+"logged": [
+1325,
+1344
+]
+},
+"10_036": {
+"box_tenths": [
+4.5,
+0.5,
+10.0,
+7.0
+],
+"box_px1080": [
+486,
+96,
+1080,
+1344
+],
+"box_f": 1334,
+"character": "Man",
+"cls": "jump (pops out of ground)",
+"logged": [
+1334,
+1338
+]
+},
+"10_037": {
+"box_tenths": [
+4.5,
+0.5,
+10.0,
+7.0
+],
+"box_px1080": [
+486,
+96,
+1080,
+1344
+],
+"box_f": 1337,
+"character": "Man",
+"cls": "emote (arms up, shake off dirt)",
+"logged": [
+1337,
+1343
+]
+},
+"10_038": {
+"box_tenths": [
+2.5,
+0.5,
+10.0,
+7.0
+],
+"box_px1080": [
+270,
+96,
+1080,
+1344
+],
+"box_f": 1344,
+"character": "Man",
+"cls": "jump (out of hole to the woman)",
+"logged": [
+1344,
+1351
+]
+},
+"10_039": {
+"box_tenths": [
+2.5,
+0.5,
+8.0,
+7.0
+],
+"box_px1080": [
+270,
+96,
+864,
+1344
+],
+"box_f": 1350,
+"character": "Man",
+"cls": "pull (links arm round the woman)",
+"logged": [
+1350,
+1355
+]
+},
+"10_040": {
+"box_tenths": [
+0.0,
+0.3,
+10.0,
+9.5
+],
+"box_px1080": [
+0,
+57,
+1080,
+1824
+],
+"box_f": 1355,
+"character": "Man",
+"cls": "point (arm up-right, 'skip town')",
+"logged": [
+1355,
+1362
+]
+},
+"10_041": {
+"box_tenths": [
+0.0,
+0.3,
+7.0,
+9.5
+],
+"box_px1080": [
+0,
+57,
+756,
+1824
+],
+"box_f": 1352,
+"character": "Man",
+"cls": "walk (exits frame left)",
+"logged": [
+1352,
+1366
+]
+},
+"10_042": {
+"box_tenths": [
+0.0,
+0.3,
+4.0,
+9.5
+],
+"box_px1080": [
+0,
+57,
+432,
+1824
+],
+"box_f": 1351,
+"character": "Woman",
+"cls": "other (exits left with the man, glides; no leg cycle visible under dress)",
+"logged": [
+1351,
+1363
+]
+},
+"10_043": {
+"box_tenths": [
+2.5,
+2.5,
+8.0,
+9.5
+],
+"box_px1080": [
+270,
+480,
+864,
+1824
+],
+"box_f": 1478,
+"character": "widow",
+"cls": "other: rock (rocking chair) fast",
+"logged": [
+1478,
+1489
+]
+},
+"10_044": {
+"box_tenths": [
+2.5,
+2.5,
+8.0,
+9.5
+],
+"box_px1080": [
+270,
+480,
+864,
+1824
+],
+"box_f": 1493,
+"character": "widow",
+"cls": "other: rock (rocking chair) slow",
+"logged": [
+1493,
+1519
+]
+},
+"10_045": {
+"box_tenths": [
+2.0,
+1.5,
+8.0,
+9.0
+],
+"box_px1080": [
+216,
+288,
+864,
+1728
+],
+"box_f": 1524,
+"character": "widow",
+"cls": "other: rock forward (dozing)",
+"logged": [
+1524,
+1545
+]
+},
+"10_046": {
+"box_tenths": [
+2.5,
+1.0,
+8.5,
+7.5
+],
+"box_px1080": [
+270,
+192,
+918,
+1440
+],
+"box_f": 1675,
+"character": "widow",
+"cls": "drop",
+"logged": [
+1675,
+1688
+]
+},
+"10_047": {
+"box_tenths": [
+2.0,
+0.8,
+9.0,
+7.5
+],
+"box_px1080": [
+216,
+153,
+972,
+1440
+],
+"box_f": 1683,
+"character": "widow",
+"cls": "other: dig/scoop with shovel",
+"logged": [
+1683,
+1691
+]
+},
+"10_048": {
+"box_tenths": [
+2.0,
+0.8,
+10.0,
+7.5
+],
+"box_px1080": [
+216,
+153,
+1080,
+1440
+],
+"box_f": 1691,
+"character": "widow",
+"cls": "throw",
+"logged": [
+1691,
+1700
+]
+},
+"10_049": {
+"box_tenths": [
+3.0,
+0.8,
+9.0,
+7.5
+],
+"box_px1080": [
+324,
+153,
+972,
+1440
+],
+"box_f": 1699,
+"character": "widow",
+"cls": "other: lean on planted shovel",
+"logged": [
+1699,
+1707
+]
+},
+"10_050": {
+"box_tenths": [
+1.0,
+1.5,
+7.5,
+7.5
+],
+"box_px1080": [
+108,
+288,
+810,
+1440
+],
+"box_f": 1720,
+"character": "widow",
+"cls": "strike/hit (tamp with shovel)",
+"logged": [
+1720,
+1735
+]
+},
+"10_051": {
+"box_tenths": [
+1.5,
+1.3,
+8.0,
+7.5
+],
+"box_px1080": [
+162,
+249,
+864,
+1440
+],
+"box_f": 1739,
+"character": "widow",
+"cls": "lift",
+"logged": [
+1739,
+1747
+]
+},
+"14_000": {
+"box_tenths": [
+0.0,
+3.5,
+6.5,
+10.0
+],
+"box_px1080": [
+0,
+672,
+702,
+1920
+],
+"box_f": 98,
+"character": "inventor",
+"cls": "talk-gesture",
+"logged": [
+98,
+101
+]
+},
+"14_001": {
+"box_tenths": [
+0.0,
+3.5,
+7.0,
+10.0
+],
+"box_px1080": [
+0,
+672,
+756,
+1920
+],
+"box_f": 102,
+"character": "inventor",
+"cls": "point",
+"logged": [
+102,
+104
+]
+},
+"14_002": {
+"box_tenths": [
+0.0,
+3.5,
+7.0,
+10.0
+],
+"box_px1080": [
+0,
+672,
+756,
+1920
+],
+"box_f": 117,
+"character": "inventor",
+"cls": "talk-gesture",
+"logged": [
+117,
+121
+]
+},
+"14_003": {
+"box_tenths": [
+0.0,
+3.0,
+7.0,
+10.0
+],
+"box_px1080": [
+0,
+576,
+756,
+1920
+],
+"box_f": 122,
+"character": "inventor",
+"cls": "drop",
+"logged": [
+122,
+125
+]
+},
+"14_004": {
+"box_tenths": [
+0.0,
+2.5,
+8.0,
+10.0
+],
+"box_px1080": [
+0,
+480,
+864,
+1920
+],
+"box_f": 141,
+"character": "inventor",
+"cls": "emote (arms)",
+"logged": [
+141,
+144
+]
+},
+"14_005": {
+"box_tenths": [
+0.0,
+2.5,
+8.5,
+10.0
+],
+"box_px1080": [
+0,
+480,
+918,
+1920
+],
+"box_f": 144,
+"character": "inventor",
+"cls": "turn",
+"logged": [
+144,
+148
+]
+},
+"14_006": {
+"box_tenths": [
+2.5,
+2.5,
+8.0,
+10.0
+],
+"box_px1080": [
+270,
+480,
+864,
+1920
+],
+"box_f": 184,
+"character": "emperor",
+"cls": "emote (arms)",
+"logged": [
+184,
+186
+]
+},
+"14_007": {
+"box_tenths": [
+1.0,
+2.5,
+8.5,
+10.0
+],
+"box_px1080": [
+108,
+480,
+918,
+1920
+],
+"box_f": 185,
+"character": "emperor",
+"cls": "react (body)",
+"logged": [
+185,
+196
+]
+},
+"14_008": {
+"box_tenths": [
+1.3,
+4.8,
+5.0,
+8.0
+],
+"box_px1080": [
+140,
+921,
+540,
+1536
+],
+"box_f": 196,
+"character": "emperor",
+"cls": "other (laugh sway)",
+"logged": [
+196,
+224
+]
+},
+"14_009": {
+"box_tenths": [
+0.0,
+3.0,
+2.5,
+9.5
+],
+"box_px1080": [
+0,
+576,
+270,
+1824
+],
+"box_f": 186,
+"character": "guard left",
+"cls": "react (body)",
+"logged": [
+186,
+224
+]
+},
+"14_010": {
+"box_tenths": [
+7.8,
+3.0,
+10.0,
+9.5
+],
+"box_px1080": [
+842,
+576,
+1080,
+1824
+],
+"box_f": 186,
+"character": "guard right",
+"cls": "react (body)",
+"logged": [
+186,
+224
+]
+},
+"14_011": {
+"box_tenths": [
+4.0,
+6.0,
+10.0,
+10.0
+],
+"box_px1080": [
+432,
+1152,
+1080,
+1920
+],
+"box_f": 428,
+"character": "EMP",
+"cls": "point",
+"logged": [
+428,
+431
+]
+},
+"14_012": {
+"box_tenths": [
+4.0,
+8.0,
+8.0,
+10.0
+],
+"box_px1080": [
+432,
+1536,
+864,
+1920
+],
+"box_f": 467,
+"character": "EMP",
+"cls": "other (arm down)",
+"logged": [
+467,
+470
+]
+},
+"14_013": {
+"box_tenths": [
+3.5,
+4.0,
+7.0,
+9.5
+],
+"box_px1080": [
+378,
+768,
+756,
+1824
+],
+"box_f": 513,
+"character": "EMP",
+"cls": "other (fist to belt)",
+"logged": [
+513,
+516
+]
+},
+"14_014": {
+"box_tenths": [
+1.0,
+4.0,
+5.0,
+8.0
+],
+"box_px1080": [
+108,
+768,
+540,
+1536
+],
+"box_f": 540,
+"character": "OFF",
+"cls": "other (doze slump, time-lapse)",
+"logged": [
+540,
+546
+]
+},
+"14_015": {
+"box_tenths": [
+0.3,
+3.3,
+5.0,
+8.0
+],
+"box_px1080": [
+32,
+633,
+540,
+1536
+],
+"box_f": 570,
+"character": "OFF",
+"cls": "react (body)",
+"logged": [
+570,
+581
+]
+},
+"14_016": {
+"box_tenths": [
+0.0,
+3.3,
+5.5,
+8.0
+],
+"box_px1080": [
+0,
+633,
+594,
+1536
+],
+"box_f": 572,
+"character": "OFF",
+"cls": "emote (arms)",
+"logged": [
+572,
+577
+]
+},
+"14_017": {
+"box_tenths": [
+6.5,
+3.5,
+10.0,
+7.0
+],
+"box_px1080": [
+702,
+672,
+1080,
+1344
+],
+"box_f": 687,
+"character": "CR",
+"cls": "react (body)",
+"logged": [
+687,
+695
+]
+},
+"14_018": {
+"box_tenths": [
+0.0,
+4.3,
+5.0,
+8.5
+],
+"box_px1080": [
+0,
+825,
+540,
+1632
+],
+"box_f": 697,
+"character": "CL",
+"cls": "fall",
+"logged": [
+697,
+708
+]
+},
+"14_019": {
+"box_tenths": [
+2.5,
+2.5,
+8.5,
+9.5
+],
+"box_px1080": [
+270,
+480,
+918,
+1824
+],
+"box_f": 745,
+"character": "EMP",
+"cls": "other (lean)",
+"logged": [
+745,
+750
+]
+},
+"14_020": {
+"box_tenths": [
+1.0,
+2.0,
+8.5,
+8.0
+],
+"box_px1080": [
+108,
+384,
+918,
+1536
+],
+"box_f": 790,
+"character": "emperor",
+"cls": "lift",
+"logged": [
+790,
+796
+]
+},
+"14_021": {
+"box_tenths": [
+1.0,
+1.0,
+9.0,
+8.0
+],
+"box_px1080": [
+108,
+192,
+972,
+1536
+],
+"box_f": 809,
+"character": "inventor",
+"cls": "fall",
+"logged": [
+809,
+831
+]
+},
+"14_022": {
+"box_tenths": [
+0.0,
+3.5,
+10.0,
+8.0
+],
+"box_px1080": [
+0,
+672,
+1080,
+1536
+],
+"box_f": 897,
+"character": "inventor",
+"cls": "pull",
+"logged": [
+897,
+951
+]
+},
+"14_023": {
+"box_tenths": [
+2.0,
+2.0,
+7.0,
+8.0
+],
+"box_px1080": [
+216,
+384,
+756,
+1536
+],
+"box_f": 1054,
+"character": "inventor",
+"cls": "stand-up",
+"logged": [
+1054,
+1055
+]
+},
+"14_024": {
+"box_tenths": [
+3.3,
+1.5,
+7.0,
+7.0
+],
+"box_px1080": [
+356,
+288,
+756,
+1344
+],
+"box_f": 1083,
+"character": "inventor",
+"cls": "jump",
+"logged": [
+1083,
+1089
+]
+},
+"14_025": {
+"box_tenths": [
+1.5,
+2.3,
+8.5,
+7.0
+],
+"box_px1080": [
+162,
+441,
+918,
+1344
+],
+"box_f": 1089,
+"character": "inventor",
+"cls": "emote (arms)",
+"logged": [
+1089,
+1105
+]
+},
+"14_026": {
+"box_tenths": [
+2.5,
+3.0,
+7.5,
+8.0
+],
+"box_px1080": [
+270,
+576,
+810,
+1536
+],
+"box_f": 1119,
+"character": "inventor",
+"cls": "run",
+"logged": [
+1119,
+1167
+]
+},
+"14_027": {
+"box_tenths": [
+3.0,
+3.0,
+7.0,
+9.0
+],
+"box_px1080": [
+324,
+576,
+756,
+1728
+],
+"box_f": 1168,
+"character": "INV",
+"cls": "other (arrival at bars / approach)",
+"logged": [
+1168,
+1171
+]
+},
+"14_028": {
+"box_tenths": [
+3.3,
+3.5,
+7.0,
+7.0
+],
+"box_px1080": [
+356,
+672,
+756,
+1344
+],
+"box_f": 1170,
+"character": "INV",
+"cls": "turn",
+"logged": [
+1170,
+1170
+]
+},
+"14_029": {
+"box_tenths": [
+2.5,
+4.0,
+9.0,
+10.0
+],
+"box_px1080": [
+270,
+768,
+972,
+1920
+],
+"box_f": 1235,
+"character": "GA",
+"cls": "talk-gesture",
+"logged": [
+1235,
+1235
+]
+},
+"14_030": {
+"box_tenths": [
+3.0,
+4.0,
+9.5,
+10.0
+],
+"box_px1080": [
+324,
+768,
+1026,
+1920
+],
+"box_f": 1258,
+"character": "GB",
+"cls": "turn",
+"logged": [
+1258,
+1258
+]
+},
+"14_031": {
+"box_tenths": [
+3.0,
+3.5,
+8.0,
+10.0
+],
+"box_px1080": [
+324,
+672,
+864,
+1920
+],
+"box_f": 1307,
+"character": "INV",
+"cls": "walk",
+"logged": [
+1307,
+1378
+]
+},
+"14_032": {
+"box_tenths": [
+3.0,
+6.5,
+5.5,
+10.0
+],
+"box_px1080": [
+324,
+1248,
+594,
+1920
+],
+"box_f": 1397,
+"character": "INV",
+"cls": "turn",
+"logged": [
+1397,
+1397
+]
+},
+"14_033": {
+"box_tenths": [
+2.0,
+6.0,
+5.0,
+9.5
+],
+"box_px1080": [
+216,
+1152,
+540,
+1824
+],
+"box_f": 1416,
+"character": "INV",
+"cls": "turn",
+"logged": [
+1416,
+1416
+]
+},
+"14_034": {
+"box_tenths": [
+1.5,
+2.3,
+5.0,
+5.0
+],
+"box_px1080": [
+162,
+441,
+540,
+960
+],
+"box_f": 1598,
+"character": "spider",
+"cls": "other (pop-in on thread)",
+"logged": [
+1598,
+1598
+]
+},
+"14_035": {
+"box_tenths": [
+1.5,
+2.3,
+5.0,
+5.0
+],
+"box_px1080": [
+162,
+441,
+540,
+960
+],
+"box_f": 1598,
+"character": "spider",
+"cls": "other (idle leg wiggle)",
+"logged": [
+1598,
+1614
+]
+},
+"14_036": {
+"box_tenths": [
+1.0,
+0.0,
+5.0,
+5.0
+],
+"box_px1080": [
+108,
+0,
+540,
+960
+],
+"box_f": 1615,
+"character": "spider",
+"cls": "other (yanked up on thread, exit)",
+"logged": [
+1615,
+1617
+]
+},
+"22_000": {
+"box_tenths": [
+0.0,
+2.0,
+7.0,
+9.0
+],
+"box_px1080": [
+0,
+384,
+756,
+1728
+],
+"box_f": 1,
+"character": "C1",
+"cls": "other: crank brace drill",
+"logged": [
+1,
+34
+]
+},
+"22_001": {
+"box_tenths": [
+1.0,
+5.5,
+5.0,
+8.0
+],
+"box_px1080": [
+108,
+1056,
+540,
+1536
+],
+"box_f": 97,
+"character": "C3",
+"cls": "walk",
+"logged": [
+97,
+140
+]
+},
+"22_002": {
+"box_tenths": [
+1.0,
+5.5,
+5.0,
+8.0
+],
+"box_px1080": [
+108,
+1056,
+540,
+1536
+],
+"box_f": 97,
+"character": "C2",
+"cls": "hold",
+"logged": [
+97,
+140
+]
+},
+"22_003": {
+"box_tenths": [
+0.5,
+4.0,
+5.0,
+10.0
+],
+"box_px1080": [
+54,
+768,
+540,
+1920
+],
+"box_f": 147,
+"character": "C3 bearer",
+"cls": "walk",
+"logged": [
+147,
+174
+]
+},
+"22_004": {
+"box_tenths": [
+0.5,
+3.0,
+4.0,
+7.0
+],
+"box_px1080": [
+54,
+576,
+432,
+1344
+],
+"box_f": 147,
+"character": "C2",
+"cls": "ride",
+"logged": [
+147,
+174
+]
+},
+"22_005": {
+"box_tenths": [
+2.5,
+3.5,
+7.0,
+8.0
+],
+"box_px1080": [
+270,
+672,
+756,
+1536
+],
+"box_f": 186,
+"character": "C5",
+"cls": "other: sharpen sword",
+"logged": [
+186,
+208
+]
+},
+"22_006": {
+"box_tenths": [
+7.0,
+3.5,
+10.0,
+7.0
+],
+"box_px1080": [
+756,
+672,
+1080,
+1344
+],
+"box_f": 191,
+"character": "C6",
+"cls": "turn",
+"logged": [
+191,
+193
+]
+},
+"22_007": {
+"box_tenths": [
+0.0,
+3.0,
+10.0,
+8.0
+],
+"box_px1080": [
+0,
+576,
+1080,
+1536
+],
+"box_f": 199,
+"character": "C6 (second)",
+"cls": "hold",
+"logged": [
+199,
+225
+]
+},
+"22_008": {
+"box_tenths": [
+2.5,
+3.5,
+5.5,
+7.0
+],
+"box_px1080": [
+270,
+672,
+594,
+1344
+],
+"box_f": 207,
+"character": "C8",
+"cls": "hold",
+"logged": [
+207,
+235
+]
+},
+"22_009": {
+"box_tenths": [
+3.5,
+3.5,
+7.0,
+7.5
+],
+"box_px1080": [
+378,
+672,
+756,
+1440
+],
+"box_f": 212,
+"character": "C9",
+"cls": "hold",
+"logged": [
+212,
+235
+]
+},
+"22_010": {
+"box_tenths": [
+1.5,
+2.5,
+7.0,
+8.0
+],
+"box_px1080": [
+162,
+480,
+756,
+1536
+],
+"box_f": 241,
+"character": "C1",
+"cls": "other: crank brace drill",
+"logged": [
+241,
+375
+]
+},
+"22_011": {
+"box_tenths": [
+1.5,
+4.0,
+6.5,
+9.0
+],
+"box_px1080": [
+162,
+768,
+702,
+1728
+],
+"box_f": 313,
+"character": "C10",
+"cls": "talk-gesture",
+"logged": [
+313,
+363
+]
+},
+"22_012": {
+"box_tenths": [
+1.0,
+3.5,
+6.5,
+9.0
+],
+"box_px1080": [
+108,
+672,
+702,
+1728
+],
+"box_f": 364,
+"character": "C10",
+"cls": "recoil",
+"logged": [
+364,
+372
+]
+},
+"22_013": {
+"box_tenths": [
+4.5,
+4.5,
+10.0,
+9.0
+],
+"box_px1080": [
+486,
+864,
+1080,
+1728
+],
+"box_f": 375,
+"character": "C1",
+"cls": "lift",
+"logged": [
+375,
+377
+]
+},
+"22_014": {
+"box_tenths": [
+4.5,
+4.5,
+10.0,
+9.0
+],
+"box_px1080": [
+486,
+864,
+1080,
+1728
+],
+"box_f": 377,
+"character": "C1",
+"cls": "carry",
+"logged": [
+377,
+389
+]
+},
+"22_015": {
+"box_tenths": [
+0.0,
+4.0,
+6.0,
+9.0
+],
+"box_px1080": [
+0,
+768,
+648,
+1728
+],
+"box_f": 379,
+"character": "C10",
+"cls": "turn",
+"logged": [
+379,
+389
+]
+},
+"22_016": {
+"box_tenths": [
+0.0,
+2.3,
+3.5,
+8.0
+],
+"box_px1080": [
+0,
+441,
+378,
+1536
+],
+"box_f": 395,
+"character": "C10",
+"cls": "hold",
+"logged": [
+395,
+401
+]
+},
+"22_017": {
+"box_tenths": [
+0.0,
+2.3,
+3.5,
+8.0
+],
+"box_px1080": [
+0,
+441,
+378,
+1536
+],
+"box_f": 395,
+"character": "guard",
+"cls": "other",
+"logged": [
+395,
+411
+]
+},
+"22_018": {
+"box_tenths": [
+0.0,
+2.3,
+5.0,
+8.0
+],
+"box_px1080": [
+0,
+441,
+540,
+1536
+],
+"box_f": 412,
+"character": "guard",
+"cls": "stand-up",
+"logged": [
+412,
+415
+]
+},
+"22_019": {
+"box_tenths": [
+3.5,
+3.0,
+9.0,
+7.5
+],
+"box_px1080": [
+378,
+576,
+972,
+1440
+],
+"box_f": 395,
+"character": "craftsman",
+"cls": "hold",
+"logged": [
+395,
+412
+]
+},
+"22_020": {
+"box_tenths": [
+3.5,
+3.0,
+9.5,
+8.0
+],
+"box_px1080": [
+378,
+576,
+1026,
+1536
+],
+"box_f": 413,
+"character": "craftsman",
+"cls": "lift",
+"logged": [
+413,
+420
+]
+},
+"22_021": {
+"box_tenths": [
+2.0,
+3.5,
+10.0,
+10.0
+],
+"box_px1080": [
+216,
+672,
+1080,
+1920
+],
+"box_f": 421,
+"character": "craftsman",
+"cls": "other",
+"logged": [
+421,
+421
+]
+},
+"22_022": {
+"box_tenths": [
+4.5,
+3.0,
+7.5,
+6.5
+],
+"box_px1080": [
+486,
+576,
+810,
+1248
+],
+"box_f": 433,
+"character": "craftsman",
+"cls": "hold",
+"logged": [
+433,
+440
+]
+},
+"22_023": {
+"box_tenths": [
+4.0,
+3.0,
+7.5,
+6.5
+],
+"box_px1080": [
+432,
+576,
+810,
+1248
+],
+"box_f": 441,
+"character": "craftsman",
+"cls": "stand-up",
+"logged": [
+441,
+442
+]
+},
+"22_024": {
+"box_tenths": [
+4.0,
+3.0,
+8.5,
+7.0
+],
+"box_px1080": [
+432,
+576,
+918,
+1344
+],
+"box_f": 450,
+"character": "craftsman",
+"cls": "reach/grab",
+"logged": [
+450,
+452
+]
+},
+"22_025": {
+"box_tenths": [
+3.0,
+3.0,
+9.0,
+7.0
+],
+"box_px1080": [
+324,
+576,
+972,
+1344
+],
+"box_f": 453,
+"character": "craftsman",
+"cls": "push",
+"logged": [
+453,
+459
+]
+},
+"22_026": {
+"box_tenths": [
+5.5,
+3.0,
+9.5,
+7.5
+],
+"box_px1080": [
+594,
+576,
+1026,
+1440
+],
+"box_f": 460,
+"character": "craftsman",
+"cls": "stand-up",
+"logged": [
+460,
+460
+]
+},
+"22_027": {
+"box_tenths": [
+6.5,
+2.5,
+10.0,
+8.0
+],
+"box_px1080": [
+702,
+480,
+1080,
+1536
+],
+"box_f": 469,
+"character": "craftsman",
+"cls": "turn",
+"logged": [
+469,
+470
+]
+},
+"22_028": {
+"box_tenths": [
+6.0,
+2.5,
+10.0,
+8.0
+],
+"box_px1080": [
+648,
+480,
+1080,
+1536
+],
+"box_f": 471,
+"character": "craftsman",
+"cls": "other",
+"logged": [
+471,
+490
+]
+},
+"22_029": {
+"box_tenths": [
+0.0,
+0.5,
+10.0,
+7.0
+],
+"box_px1080": [
+0,
+96,
+1080,
+1344
+],
+"box_f": 510,
+"character": "craftsman",
+"cls": "other",
+"logged": [
+510,
+577
+]
+},
+"22_030": {
+"box_tenths": [
+5.5,
+0.0,
+10.0,
+6.0
+],
+"box_px1080": [
+594,
+0,
+1080,
+1152
+],
+"box_f": 620,
+"character": "craftsman",
+"cls": "other",
+"logged": [
+620,
+652
+]
+},
+"22_031": {
+"box_tenths": [
+0.5,
+2.5,
+6.0,
+8.0
+],
+"box_px1080": [
+54,
+480,
+648,
+1536
+],
+"box_f": 658,
+"character": "craftsman",
+"cls": "walk",
+"logged": [
+658,
+688
+]
+},
+"22_032": {
+"box_tenths": [
+2.0,
+2.0,
+8.0,
+8.5
+],
+"box_px1080": [
+216,
+384,
+864,
+1632
+],
+"box_f": 689,
+"character": "craftsman",
+"cls": "strike/hit",
+"logged": [
+689,
+697
+]
+},
+"22_033": {
+"box_tenths": [
+2.0,
+2.0,
+8.0,
+8.5
+],
+"box_px1080": [
+216,
+384,
+864,
+1632
+],
+"box_f": 698,
+"character": "craftsman",
+"cls": "hold",
+"logged": [
+698,
+753
+]
+},
+"22_034": {
+"box_tenths": [
+3.0,
+3.0,
+8.0,
+8.5
+],
+"box_px1080": [
+324,
+576,
+864,
+1632
+],
+"box_f": 728,
+"character": "green helmeted soldier",
+"cls": "walk",
+"logged": [
+728,
+740
+]
+},
+"22_035": {
+"box_tenths": [
+2.5,
+3.0,
+7.5,
+8.0
+],
+"box_px1080": [
+270,
+576,
+810,
+1536
+],
+"box_f": 741,
+"character": "green helmeted soldier",
+"cls": "reach/grab",
+"logged": [
+741,
+746
+]
+},
+"22_036": {
+"box_tenths": [
+2.0,
+2.5,
+6.5,
+8.5
+],
+"box_px1080": [
+216,
+480,
+702,
+1632
+],
+"box_f": 746,
+"character": "green helmeted soldier",
+"cls": "hold",
+"logged": [
+746,
+766
+]
+},
+"22_037": {
+"box_tenths": [
+5.0,
+2.0,
+9.5,
+8.5
+],
+"box_px1080": [
+540,
+384,
+1026,
+1632
+],
+"box_f": 754,
+"character": "craftsman",
+"cls": "emote (arms)",
+"logged": [
+754,
+777
+]
+},
+"22_038": {
+"box_tenths": [
+2.0,
+2.0,
+9.0,
+8.0
+],
+"box_px1080": [
+216,
+384,
+972,
+1536
+],
+"box_f": 770,
+"character": "craftsman",
+"cls": "strike/hit",
+"logged": [
+770,
+779
+]
+},
+"22_039": {
+"box_tenths": [
+1.0,
+2.5,
+6.0,
+8.0
+],
+"box_px1080": [
+108,
+480,
+648,
+1536
+],
+"box_f": 778,
+"character": "green helmeted soldier",
+"cls": "recoil",
+"logged": [
+778,
+784
+]
+},
+"22_040": {
+"box_tenths": [
+0.0,
+2.5,
+8.5,
+8.0
+],
+"box_px1080": [
+0,
+480,
+918,
+1536
+],
+"box_f": 779,
+"character": "crowd",
+"cls": "react (body)",
+"logged": [
+779,
+795
+]
+},
+"22_041": {
+"box_tenths": [
+5.0,
+2.0,
+10.0,
+9.0
+],
+"box_px1080": [
+540,
+384,
+1080,
+1728
+],
+"box_f": 645,
+"character": "blue/green/white soldiers",
+"cls": "walk",
+"logged": [
+645,
+668
+]
+},
+"22_042": {
+"box_tenths": [
+4.5,
+4.3,
+7.5,
+7.0
+],
+"box_px1080": [
+486,
+825,
+810,
+1344
+],
+"box_f": 806,
+"character": "C1",
+"cls": "turn",
+"logged": [
+806,
+807
+]
+},
+"22_043": {
+"box_tenths": [
+4.5,
+4.3,
+7.5,
+8.0
+],
+"box_px1080": [
+486,
+825,
+810,
+1536
+],
+"box_f": 807,
+"character": "C1",
+"cls": "other (knee lift / one-leg stance)",
+"logged": [
+807,
+813
+]
+},
+"22_044": {
+"box_tenths": [
+3.0,
+2.8,
+7.5,
+6.5
+],
+"box_px1080": [
+324,
+537,
+810,
+1248
+],
+"box_f": 886,
+"character": "C1",
+"cls": "recoil",
+"logged": [
+886,
+886
+]
+},
+"22_045": {
+"box_tenths": [
+1.0,
+3.0,
+7.5,
+9.0
+],
+"box_px1080": [
+108,
+576,
+810,
+1728
+],
+"box_f": 911,
+"character": "C1",
+"cls": "throw",
+"logged": [
+911,
+921
+]
+},
+"22_046": {
+"box_tenths": [
+1.0,
+2.0,
+7.5,
+8.0
+],
+"box_px1080": [
+108,
+384,
+810,
+1536
+],
+"box_f": 939,
+"character": "C1",
+"cls": "climb",
+"logged": [
+939,
+958
+]
+},
+"22_047": {
+"box_tenths": [
+0.5,
+2.0,
+7.5,
+6.5
+],
+"box_px1080": [
+54,
+384,
+810,
+1248
+],
+"box_f": 959,
+"character": "C1",
+"cls": "other (lie down)",
+"logged": [
+959,
+982
+]
+},
+"22_048": {
+"box_tenths": [
+4.0,
+1.5,
+9.5,
+7.0
+],
+"box_px1080": [
+432,
+288,
+1026,
+1344
+],
+"box_f": 1077,
+"character": "C1",
+"cls": "talk-gesture",
+"logged": [
+1077,
+1084
+]
+},
+"22_049": {
+"box_tenths": [
+1.5,
+2.5,
+6.0,
+6.5
+],
+"box_px1080": [
+162,
+480,
+648,
+1248
+],
+"box_f": 1148,
+"character": "C1",
+"cls": "stand-up",
+"logged": [
+1148,
+1152
+]
+},
+"22_050": {
+"box_tenths": [
+2.0,
+3.5,
+10.0,
+7.5
+],
+"box_px1080": [
+216,
+672,
+1080,
+1440
+],
+"box_f": 1172,
+"character": "C4 army crowd",
+"cls": "walk",
+"logged": [
+1172,
+1203
+]
+},
+"22_051": {
+"box_tenths": [
+0.0,
+3.5,
+6.0,
+8.5
+],
+"box_px1080": [
+0,
+672,
+648,
+1632
+],
+"box_f": 1213,
+"character": "C2",
+"cls": "walk",
+"logged": [
+1213,
+1226
+]
+},
+"22_052": {
+"box_tenths": [
+1.0,
+3.0,
+9.5,
+8.0
+],
+"box_px1080": [
+108,
+576,
+1026,
+1536
+],
+"box_f": 1237,
+"character": "C2+C3",
+"cls": "react (body)",
+"logged": [
+1237,
+1250
+]
+},
+"22_053": {
+"box_tenths": [
+2.5,
+3.0,
+9.0,
+8.0
+],
+"box_px1080": [
+270,
+576,
+972,
+1536
+],
+"box_f": 1253,
+"character": "C3",
+"cls": "point",
+"logged": [
+1253,
+1256
+]
+},
+"22_054": {
+"box_tenths": [
+2.5,
+6.0,
+7.5,
+10.0
+],
+"box_px1080": [
+270,
+1152,
+810,
+1920
+],
+"box_f": 1311,
+"character": "C5",
+"cls": "climb",
+"logged": [
+1311,
+1326
+]
+},
+"22_055": {
+"box_tenths": [
+0.0,
+6.0,
+10.0,
+10.0
+],
+"box_px1080": [
+0,
+1152,
+1080,
+1920
+],
+"box_f": 1325,
+"character": "C5",
+"cls": "emote (arms)",
+"logged": [
+1325,
+1331
+]
+},
+"22_056": {
+"box_tenths": [
+0.5,
+3.5,
+10.0,
+6.5
+],
+"box_px1080": [
+54,
+672,
+1080,
+1248
+],
+"box_f": 1358,
+"character": "C6 crowd",
+"cls": "walk",
+"logged": [
+1358,
+1405
+]
+},
+"22_057": {
+"box_tenths": [
+2.5,
+3.0,
+8.0,
+8.0
+],
+"box_px1080": [
+270,
+576,
+864,
+1536
+],
+"box_f": 1458,
+"character": "C1",
+"cls": "pull",
+"logged": [
+1458,
+1468
+]
+},
+"22_058": {
+"box_tenths": [
+0.0,
+2.3,
+6.0,
+7.5
+],
+"box_px1080": [
+0,
+441,
+648,
+1440
+],
+"box_f": 1478,
+"character": "C2",
+"cls": "other (hand torch over)",
+"logged": [
+1478,
+1490
+]
+},
+"22_059": {
+"box_tenths": [
+0.0,
+2.3,
+6.5,
+7.5
+],
+"box_px1080": [
+0,
+441,
+702,
+1440
+],
+"box_f": 1490,
+"character": "C1/C2",
+"cls": "reach/grab",
+"logged": [
+1490,
+1500
+]
+},
+"22_060": {
+"box_tenths": [
+3.0,
+2.3,
+7.0,
+7.5
+],
+"box_px1080": [
+324,
+441,
+756,
+1440
+],
+"box_f": 1513,
+"character": "C1",
+"cls": "lift",
+"logged": [
+1513,
+1517
+]
+},
+"22_061": {
+"box_tenths": [
+0.0,
+4.0,
+2.6,
+6.0
+],
+"box_px1080": [
+0,
+768,
+280,
+1152
+],
+"box_f": 1765,
+"character": "C1 headband engineer",
+"cls": "turn",
+"logged": [
+1765,
+1772
+]
+},
+"22_062": {
+"box_tenths": [
+2.3,
+3.8,
+6.0,
+6.5
+],
+"box_px1080": [
+248,
+729,
+648,
+1248
+],
+"box_f": 1779,
+"character": "C2 helmet officer",
+"cls": "react (body)",
+"logged": [
+1779,
+1787
+]
+},
+"22_063": {
+"box_tenths": [
+2.3,
+3.8,
+6.3,
+6.5
+],
+"box_px1080": [
+248,
+729,
+680,
+1248
+],
+"box_f": 1788,
+"character": "C2 helmet officer",
+"cls": "other (idle head wobble)",
+"logged": [
+1788,
+1809
+]
+},
+"24_000": {
+"box_tenths": [
+0.0,
+3.5,
+6.5,
+8.5
+],
+"box_px1080": [
+0,
+672,
+702,
+1632
+],
+"box_f": 1,
+"character": "A",
+"cls": "other (show seed: arm lift + knee shift)",
+"logged": [
+1,
+7
+]
+},
+"24_001": {
+"box_tenths": [
+1.0,
+3.5,
+7.5,
+8.5
+],
+"box_px1080": [
+108,
+672,
+810,
+1632
+],
+"box_f": 7,
+"character": "A",
+"cls": "other (plant: crouch and place seed)",
+"logged": [
+7,
+13
+]
+},
+"24_002": {
+"box_tenths": [
+1.5,
+1.5,
+7.5,
+6.5
+],
+"box_px1080": [
+162,
+288,
+810,
+1248
+],
+"box_f": 19,
+"character": "A",
+"cls": "react (body)",
+"logged": [
+19,
+25
+]
+},
+"24_003": {
+"box_tenths": [
+1.5,
+3.0,
+7.0,
+7.5
+],
+"box_px1080": [
+162,
+576,
+756,
+1440
+],
+"box_f": 29,
+"character": "A",
+"cls": "fall",
+"logged": [
+29,
+35
+]
+},
+"24_004": {
+"box_tenths": [
+2.5,
+3.8,
+6.5,
+7.0
+],
+"box_px1080": [
+270,
+729,
+702,
+1344
+],
+"box_f": 139,
+"character": "A",
+"cls": "stand-up",
+"logged": [
+139,
+150
+]
+},
+"24_005": {
+"box_tenths": [
+4.5,
+3.5,
+7.0,
+7.0
+],
+"box_px1080": [
+486,
+672,
+756,
+1344
+],
+"box_f": 378,
+"character": "C1",
+"cls": "other",
+"logged": [
+378,
+384
+]
+},
+"24_006": {
+"box_tenths": [
+7.3,
+4.0,
+10.0,
+6.8
+],
+"box_px1080": [
+788,
+768,
+1080,
+1305
+],
+"box_f": 426,
+"character": "C1",
+"cls": "reach/grab",
+"logged": [
+426,
+431
+]
+},
+"24_007": {
+"box_tenths": [
+7.5,
+4.0,
+10.0,
+6.5
+],
+"box_px1080": [
+810,
+768,
+1080,
+1248
+],
+"box_f": 437,
+"character": "C1",
+"cls": "turn",
+"logged": [
+437,
+439
+]
+},
+"24_008": {
+"box_tenths": [
+0.0,
+5.3,
+3.5,
+8.5
+],
+"box_px1080": [
+0,
+1017,
+378,
+1632
+],
+"box_f": 410,
+"character": "C2",
+"cls": "pull",
+"logged": [
+410,
+413
+]
+},
+"24_009": {
+"box_tenths": [
+0.0,
+5.3,
+3.5,
+8.5
+],
+"box_px1080": [
+0,
+1017,
+378,
+1632
+],
+"box_f": 414,
+"character": "C2",
+"cls": "turn",
+"logged": [
+414,
+417
+]
+},
+"24_010": {
+"box_tenths": [
+0.0,
+5.0,
+4.0,
+8.5
+],
+"box_px1080": [
+0,
+960,
+432,
+1632
+],
+"box_f": 418,
+"character": "C2",
+"cls": "point",
+"logged": [
+418,
+424
+]
+},
+"24_011": {
+"box_tenths": [
+0.0,
+5.0,
+3.5,
+8.0
+],
+"box_px1080": [
+0,
+960,
+378,
+1536
+],
+"box_f": 463,
+"character": "C2",
+"cls": "other",
+"logged": [
+463,
+466
+]
+},
+"24_012": {
+"box_tenths": [
+1.3,
+4.0,
+4.5,
+7.0
+],
+"box_px1080": [
+140,
+768,
+486,
+1344
+],
+"box_f": 484,
+"character": "C2",
+"cls": "react (body)",
+"logged": [
+484,
+488
+]
+},
+"24_013": {
+"box_tenths": [
+2.0,
+2.5,
+8.0,
+7.5
+],
+"box_px1080": [
+216,
+480,
+864,
+1440
+],
+"box_f": 547,
+"character": "C3",
+"cls": "other",
+"logged": [
+547,
+552
+]
+},
+"24_014": {
+"box_tenths": [
+2.0,
+2.5,
+9.5,
+7.5
+],
+"box_px1080": [
+216,
+480,
+1026,
+1440
+],
+"box_f": 562,
+"character": "C3",
+"cls": "reach/grab",
+"logged": [
+562,
+566
+]
+},
+"24_015": {
+"box_tenths": [
+2.0,
+2.5,
+9.5,
+8.0
+],
+"box_px1080": [
+216,
+480,
+1026,
+1536
+],
+"box_f": 567,
+"character": "C3",
+"cls": "jump",
+"logged": [
+567,
+571
+]
+},
+"24_016": {
+"box_tenths": [
+2.0,
+3.0,
+9.0,
+9.0
+],
+"box_px1080": [
+216,
+576,
+972,
+1728
+],
+"box_f": 586,
+"character": "C3",
+"cls": "sit",
+"logged": [
+586,
+590
+]
+},
+"24_017": {
+"box_tenths": [
+3.5,
+4.0,
+10.0,
+9.0
+],
+"box_px1080": [
+378,
+768,
+1080,
+1728
+],
+"box_f": 612,
+"character": "C3",
+"cls": "catch",
+"logged": [
+612,
+613
+]
+},
+"24_018": {
+"box_tenths": [
+4.5,
+4.5,
+10.0,
+9.5
+],
+"box_px1080": [
+486,
+864,
+1080,
+1824
+],
+"box_f": 642,
+"character": "C3",
+"cls": "hold",
+"logged": [
+642,
+656
+]
+},
+"24_019": {
+"box_tenths": [
+0.0,
+3.5,
+5.0,
+6.5
+],
+"box_px1080": [
+0,
+672,
+540,
+1248
+],
+"box_f": 606,
+"character": "C5",
+"cls": "throw",
+"logged": [
+606,
+626
+]
+},
+"24_020": {
+"box_tenths": [
+1.0,
+4.5,
+7.0,
+8.0
+],
+"box_px1080": [
+108,
+864,
+756,
+1536
+],
+"box_f": 667,
+"character": "C4",
+"cls": "react (body)",
+"logged": [
+667,
+673
+]
+},
+"24_021": {
+"box_tenths": [
+5.0,
+4.8,
+10.0,
+8.0
+],
+"box_px1080": [
+540,
+921,
+1080,
+1536
+],
+"box_f": 733,
+"character": "Pedestrian",
+"cls": "walk",
+"logged": [
+733,
+771
+]
+},
+"24_022": {
+"box_tenths": [
+2.5,
+3.5,
+9.5,
+8.0
+],
+"box_px1080": [
+270,
+672,
+1026,
+1536
+],
+"box_f": 865,
+"character": "Sheriff",
+"cls": "other (climb out of car)",
+"logged": [
+865,
+873
+]
+},
+"24_023": {
+"box_tenths": [
+2.0,
+3.0,
+8.0,
+10.0
+],
+"box_px1080": [
+216,
+576,
+864,
+1920
+],
+"box_f": 874,
+"character": "Sheriff",
+"cls": "jump",
+"logged": [
+874,
+880
+]
+},
+"24_024": {
+"box_tenths": [
+1.5,
+2.0,
+8.0,
+10.0
+],
+"box_px1080": [
+162,
+384,
+864,
+1920
+],
+"box_f": 880,
+"character": "Sheriff",
+"cls": "react (body)",
+"logged": [
+880,
+880
+]
+},
+"24_025": {
+"box_tenths": [
+3.0,
+1.0,
+9.5,
+8.0
+],
+"box_px1080": [
+324,
+192,
+1026,
+1536
+],
+"box_f": 928,
+"character": "Sheriff",
+"cls": "catch",
+"logged": [
+928,
+928
+]
+},
+"24_026": {
+"box_tenths": [
+2.5,
+3.5,
+7.5,
+7.0
+],
+"box_px1080": [
+270,
+672,
+810,
+1344
+],
+"box_f": 939,
+"character": "Sheriff",
+"cls": "walk",
+"logged": [
+939,
+942
+]
+},
+"24_027": {
+"box_tenths": [
+2.5,
+3.5,
+7.5,
+7.5
+],
+"box_px1080": [
+270,
+672,
+810,
+1440
+],
+"box_f": 943,
+"character": "Sheriff",
+"cls": "turn",
+"logged": [
+943,
+944
+]
+},
+"24_028": {
+"box_tenths": [
+2.0,
+3.0,
+8.5,
+8.0
+],
+"box_px1080": [
+216,
+576,
+918,
+1536
+],
+"box_f": 944,
+"character": "Sheriff",
+"cls": "strike/hit",
+"logged": [
+944,
+954
+]
+},
+"24_029": {
+"box_tenths": [
+3.0,
+4.8,
+7.0,
+8.0
+],
+"box_px1080": [
+324,
+921,
+756,
+1536
+],
+"box_f": 1034,
+"character": "Tow-truck guy",
+"cls": "turn",
+"logged": [
+1034,
+1036
+]
+},
+"24_030": {
+"box_tenths": [
+1.0,
+4.5,
+9.5,
+8.5
+],
+"box_px1080": [
+108,
+864,
+1026,
+1632
+],
+"box_f": 1047,
+"character": "Tow-truck guy",
+"cls": "fall",
+"logged": [
+1047,
+1057
+]
+},
+"24_031": {
+"box_tenths": [
+6.0,
+4.0,
+9.5,
+7.0
+],
+"box_px1080": [
+648,
+768,
+1026,
+1344
+],
+"box_f": 1084,
+"character": "Deputy",
+"cls": "turn",
+"logged": [
+1084,
+1084
+]
+},
+"24_032": {
+"box_tenths": [
+4.5,
+3.8,
+9.5,
+8.0
+],
+"box_px1080": [
+486,
+729,
+1026,
+1536
+],
+"box_f": 1084,
+"character": "Deputy",
+"cls": "reach/grab",
+"logged": [
+1084,
+1088
+]
+},
+"24_033": {
+"box_tenths": [
+4.5,
+3.5,
+9.0,
+8.0
+],
+"box_px1080": [
+486,
+672,
+972,
+1536
+],
+"box_f": 1103,
+"character": "Deputy",
+"cls": "other (lean on car)",
+"logged": [
+1103,
+1103
+]
+},
+"24_034": {
+"box_tenths": [
+4.5,
+3.5,
+9.0,
+8.0
+],
+"box_px1080": [
+486,
+672,
+972,
+1536
+],
+"box_f": 1110,
+"character": "Deputy",
+"cls": "stand-up",
+"logged": [
+1110,
+1111
+]
+},
+"24_035": {
+"box_tenths": [
+6.0,
+3.0,
+10.0,
+8.0
+],
+"box_px1080": [
+648,
+576,
+1080,
+1536
+],
+"box_f": 1112,
+"character": "Deputy",
+"cls": "talk-gesture",
+"logged": [
+1112,
+1116
+]
+},
+"24_036": {
+"box_tenths": [
+3.0,
+4.0,
+10.0,
+7.0
+],
+"box_px1080": [
+324,
+768,
+1080,
+1344
+],
+"box_f": 1258,
+"character": "Sheriff",
+"cls": "react (body)",
+"logged": [
+1258,
+1258
+]
+},
+"24_037": {
+"box_tenths": [
+0.0,
+5.5,
+10.0,
+10.0
+],
+"box_px1080": [
+0,
+1056,
+1080,
+1920
+],
+"box_f": 1689,
+"character": "C1 POV driver",
+"cls": "other (steer)",
+"logged": [
+1689,
+1704
+]
+},
+"24_038": {
+"box_tenths": [
+0.0,
+5.5,
+10.0,
+10.0
+],
+"box_px1080": [
+0,
+1056,
+1080,
+1920
+],
+"box_f": 1713,
+"character": "C1 POV driver",
+"cls": "other (steer back)",
+"logged": [
+1713,
+1721
+]
+}
+}
+}

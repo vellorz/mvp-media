@@ -1,0 +1,19 @@
+start_frame,len_f,type
+95,10,match dissolve
+299,11,match dissolve
+392,15,match dissolve
+515,11,push-through
+562,11,dissolve
+654,12,dissolve
+709,12,dissolve
+812,15,dissolve
+870,12,match dissolve
+1118,8,match dissolve
+1182,1,push-through
+1205,5,dissolve
+1237,7,match dissolve
+1386,10,match dissolve
+1435,9,dissolve
+1468,7,dissolve
+1537,9,dissolve
+1577,10,match dissolve

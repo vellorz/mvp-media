@@ -1,0 +1,1041 @@
+{
+ "1": {
+  "frame": 13,
+  "note": "hero; hair bun/headband on top, dark night ground on both sides",
+  "bbox": [
+   340,
+   690,
+   700,
+   1010
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    340,
+    690,
+    700,
+    1010
+   ],
+   "fill_thr": 146.2,
+   "fill_px": 314,
+   "fill_pctW": 29.07,
+   "widest_row_y": 840,
+   "cheek_row_y": 840,
+   "cheek_row_fill_px": 314,
+   "fill_x": [
+    374,
+    687
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 374,
+     "y": 840,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 108,
+     "why": "run hits window end",
+     "L_fill": 250.8,
+     "L_dark": 1.3,
+     "mid": 126.1,
+     "run_start": 1,
+     "outer_t": 108
+    },
+    "right": {
+     "x": 687,
+     "y": 840,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 108,
+     "why": "run hits window end",
+     "L_fill": 229.8,
+     "L_dark": 3.4,
+     "mid": 116.6,
+     "run_start": 1,
+     "outer_t": 108
+    },
+    "top": {
+     "x": 520,
+     "y": 746,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 24,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 251.8,
+     "L_dark": 7.6,
+     "mid": 129.7,
+     "run_start": 1,
+     "outer_t": 24,
+     "run_rgb_median": [
+      59,
+      46,
+      53
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 314,
+   "outer_pctW": 29.07,
+   "status": "ok"
+  }
+ },
+ "3": {
+  "frame": 324,
+  "note": "captain (240 px fill) vs hero 201 px; top scan on the hat brim (excluded)",
+  "bbox": [
+   550,
+   850,
+   840,
+   1150
+  ],
+  "exclude": [
+   "top"
+  ],
+  "res": {
+   "bbox": [
+    550,
+    850,
+    840,
+    1150
+   ],
+   "fill_thr": 145.7,
+   "fill_px": 240,
+   "fill_pctW": 22.22,
+   "widest_row_y": 907,
+   "cheek_row_y": 910,
+   "cheek_row_fill_px": 240,
+   "fill_x": [
+    583,
+    822
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 583,
+     "y": 910,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 20,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 229.2,
+     "L_dark": 0.0,
+     "mid": 114.6,
+     "run_start": 2,
+     "outer_t": 21,
+     "run_rgb_median": [
+      37,
+      28,
+      30
+     ]
+    },
+    "right": {
+     "x": 822,
+     "y": 910,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 83,
+     "why": "run hits window end",
+     "L_fill": 248.3,
+     "L_dark": 1.9,
+     "mid": 125.1,
+     "run_start": 1,
+     "outer_t": 83
+    },
+    "top": {
+     "x": 709,
+     "y": 847,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 7,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 250.0,
+     "L_dark": 0.0,
+     "mid": 125.0,
+     "run_start": 3,
+     "outer_t": 9,
+     "run_rgb_median": [
+      37,
+      21,
+      20
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 240,
+   "outer_pctW": 22.22,
+   "status": "ok"
+  }
+ },
+ "4": {
+  "frame": 423,
+  "note": "captain (334 px fill) vs hero 300 px; left cheek line runs into the black sideburn hair, top on the hat brim (both excluded)",
+  "bbox": [
+   520,
+   580,
+   810,
+   880
+  ],
+  "exclude": [
+   "left",
+   "top"
+  ],
+  "res": {
+   "bbox": [
+    520,
+    580,
+    810,
+    880
+   ],
+   "fill_thr": 146.7,
+   "fill_px": 334,
+   "fill_pctW": 30.93,
+   "widest_row_y": 659,
+   "cheek_row_y": 662,
+   "cheek_row_fill_px": 334,
+   "fill_x": [
+    488,
+    821
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 488,
+     "y": 662,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 21,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 228.8,
+     "L_dark": 2.1,
+     "mid": 115.5,
+     "run_start": 1,
+     "outer_t": 21,
+     "run_rgb_median": [
+      33,
+      27,
+      39
+     ]
+    },
+    "right": {
+     "x": 821,
+     "y": 662,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 115,
+     "why": "run hits window end",
+     "L_fill": 248.4,
+     "L_dark": 0.2,
+     "mid": 124.3,
+     "run_start": 1,
+     "outer_t": 115
+    },
+    "top": {
+     "x": 657,
+     "y": 599,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 23,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 250.8,
+     "L_dark": 0.0,
+     "mid": 125.4,
+     "run_start": 1,
+     "outer_t": 23,
+     "run_rgb_median": [
+      38,
+      29,
+      37
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 334,
+   "outer_pctW": 30.93,
+   "status": "ok"
+  }
+ },
+ "5": {
+  "frame": 508,
+  "note": "captain; top scan on the hat brim (excluded)",
+  "bbox": [
+   270,
+   690,
+   540,
+   980
+  ],
+  "exclude": [
+   "top"
+  ],
+  "res": {
+   "bbox": [
+    270,
+    690,
+    540,
+    980
+   ],
+   "fill_thr": 146.1,
+   "fill_px": 221,
+   "fill_pctW": 20.46,
+   "widest_row_y": 800,
+   "cheek_row_y": 809,
+   "cheek_row_fill_px": 221,
+   "fill_x": [
+    291,
+    511
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 291,
+     "y": 809,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 76,
+     "why": "run hits window end",
+     "L_fill": 250.7,
+     "L_dark": 0.1,
+     "mid": 125.4,
+     "run_start": 1,
+     "outer_t": 76
+    },
+    "right": {
+     "x": 511,
+     "y": 809,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 15,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 240.6,
+     "L_dark": 2.3,
+     "mid": 121.4,
+     "run_start": 2,
+     "outer_t": 16,
+     "run_rgb_median": [
+      46,
+      30,
+      33
+     ]
+    },
+    "top": {
+     "x": 400,
+     "y": 742,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 12,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 252.4,
+     "L_dark": 0.0,
+     "mid": 126.2,
+     "run_start": 1,
+     "outer_t": 12,
+     "run_rgb_median": [
+      39,
+      27,
+      29
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 221,
+   "outer_pctW": 20.46,
+   "status": "ok"
+  }
+ },
+ "6": {
+  "frame": 560,
+  "note": "captain (229 px) vs hero 185 px",
+  "bbox": [
+   720,
+   950,
+   970,
+   1190
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    720,
+    950,
+    970,
+    1190
+   ],
+   "fill_thr": 142.0,
+   "fill_px": 229,
+   "fill_pctW": 21.2,
+   "widest_row_y": 1053,
+   "cheek_row_y": 1056,
+   "cheek_row_fill_px": 229,
+   "fill_x": [
+    729,
+    957
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 729,
+     "y": 1056,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 79,
+     "why": "run hits window end",
+     "L_fill": 243.3,
+     "L_dark": 0.6,
+     "mid": 121.9,
+     "run_start": 1,
+     "outer_t": 79
+    },
+    "right": {
+     "x": 957,
+     "y": 1056,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 64,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 213.5,
+     "L_dark": 2.4,
+     "mid": 108.0,
+     "run_start": 2,
+     "outer_t": 65,
+     "run_rgb_median": [
+      33,
+      27,
+      35
+     ]
+    },
+    "top": {
+     "x": 825,
+     "y": 960,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 79,
+     "why": "run hits window end",
+     "L_fill": 242.5,
+     "L_dark": 8.9,
+     "mid": 125.7,
+     "run_start": 1,
+     "outer_t": 79
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 229,
+   "outer_pctW": 21.2,
+   "status": "ok"
+  }
+ },
+ "7": {
+  "frame": 584,
+  "note": "hero; left scan at the black hair that hangs down the side (excluded)",
+  "bbox": [
+   370,
+   780,
+   570,
+   1000
+  ],
+  "exclude": [
+   "left"
+  ],
+  "res": {
+   "bbox": [
+    370,
+    780,
+    570,
+    1000
+   ],
+   "fill_thr": 142.8,
+   "fill_px": 199,
+   "fill_pctW": 18.43,
+   "widest_row_y": 931,
+   "cheek_row_y": 934,
+   "cheek_row_fill_px": 199,
+   "fill_x": [
+    376,
+    574
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    5,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 376,
+     "y": 934,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 9,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 224.2,
+     "L_dark": 1.4,
+     "mid": 112.8,
+     "run_start": 3,
+     "outer_t": 11,
+     "run_rgb_median": [
+      29,
+      23,
+      32
+     ]
+    },
+    "right": {
+     "x": 574,
+     "y": 934,
+     "dx": 1,
+     "dy": 0,
+     "clean": true,
+     "px": 5,
+     "why": "",
+     "L_fill": 247.1,
+     "L_dark": 0.0,
+     "mid": 123.5,
+     "run_start": 1,
+     "outer_t": 5,
+     "run_rgb_median": [
+      7,
+      1,
+      12
+     ]
+    },
+    "top": {
+     "x": 482,
+     "y": 884,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 8,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 242.7,
+     "L_dark": 0.0,
+     "mid": 121.3,
+     "run_start": 1,
+     "outer_t": 8,
+     "run_rgb_median": [
+      35,
+      25,
+      25
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 199,
+   "outer_pctW": 18.43,
+   "status": "ok"
+  }
+ },
+ "9": {
+  "frame": 1016,
+  "note": "soldier with sword; dark hair/night on all sides",
+  "bbox": [
+   390,
+   750,
+   790,
+   1130
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    390,
+    750,
+    790,
+    1130
+   ],
+   "fill_thr": 140.5,
+   "fill_px": 324,
+   "fill_pctW": 30.0,
+   "widest_row_y": 950,
+   "cheek_row_y": 953,
+   "cheek_row_fill_px": 324,
+   "fill_x": [
+    411,
+    734
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 411,
+     "y": 953,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 111,
+     "why": "run hits window end",
+     "L_fill": 209.5,
+     "L_dark": 10.4,
+     "mid": 110.0,
+     "run_start": 2,
+     "outer_t": 112
+    },
+    "right": {
+     "x": 734,
+     "y": 953,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 75,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 239.4,
+     "L_dark": 0.7,
+     "mid": 120.1,
+     "run_start": 1,
+     "outer_t": 75,
+     "run_rgb_median": [
+      82,
+      102,
+      146
+     ]
+    },
+    "top": {
+     "x": 582,
+     "y": 770,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 112,
+     "why": "run hits window end",
+     "L_fill": 220.6,
+     "L_dark": 1.2,
+     "mid": 110.9,
+     "run_start": 1,
+     "outer_t": 112
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 324,
+   "outer_pctW": 30.0,
+   "status": "ok"
+  }
+ },
+ "10": {
+  "frame": 1118,
+  "note": "bandaged soldier (261 px) vs bandana soldier 246 px; left cheek line runs into the black pot / neighbour (excluded); top scan is a dark bandage stroke with light on both sides (kept by convention)",
+  "bbox": [
+   640,
+   800,
+   880,
+   1130
+  ],
+  "exclude": [
+   "left"
+  ],
+  "res": {
+   "bbox": [
+    640,
+    800,
+    880,
+    1130
+   ],
+   "fill_thr": 140.3,
+   "fill_px": 261,
+   "fill_pctW": 24.17,
+   "widest_row_y": 950,
+   "cheek_row_y": 951,
+   "cheek_row_fill_px": 261,
+   "fill_x": [
+    646,
+    906
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    7
+   ],
+   "scans": {
+    "left": {
+     "x": 646,
+     "y": 951,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 7,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 236.3,
+     "L_dark": 0.0,
+     "mid": 118.1,
+     "run_start": 1,
+     "outer_t": 7,
+     "run_rgb_median": [
+      12,
+      10,
+      26
+     ]
+    },
+    "right": {
+     "x": 906,
+     "y": 951,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 90,
+     "why": "run hits window end",
+     "L_fill": 216.0,
+     "L_dark": 1.4,
+     "mid": 108.7,
+     "run_start": 1,
+     "outer_t": 90
+    },
+    "top": {
+     "x": 774,
+     "y": 898,
+     "dx": 0,
+     "dy": -1,
+     "clean": true,
+     "px": 7,
+     "why": "",
+     "L_fill": 236.6,
+     "L_dark": 0.9,
+     "mid": 118.7,
+     "run_start": 1,
+     "outer_t": 7,
+     "run_rgb_median": [
+      21,
+      5,
+      6
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 261,
+   "outer_pctW": 24.17,
+   "status": "ok"
+  }
+ },
+ "12": {
+  "frame": 1682,
+  "note": "samurai in helmet; top scan on the eyebrows (excluded)",
+  "bbox": [
+   430,
+   840,
+   640,
+   1010
+  ],
+  "exclude": [
+   "top"
+  ],
+  "res": {
+   "bbox": [
+    430,
+    840,
+    640,
+    1010
+   ],
+   "fill_thr": 145.1,
+   "fill_px": 183,
+   "fill_pctW": 16.94,
+   "widest_row_y": 903,
+   "cheek_row_y": 906,
+   "cheek_row_fill_px": 183,
+   "fill_x": [
+    449,
+    631
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 449,
+     "y": 906,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 63,
+     "why": "run hits window end",
+     "L_fill": 206.6,
+     "L_dark": 1.5,
+     "mid": 104.0,
+     "run_start": 1,
+     "outer_t": 63
+    },
+    "right": {
+     "x": 631,
+     "y": 906,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 56,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 240.2,
+     "L_dark": 0.0,
+     "mid": 120.1,
+     "run_start": 1,
+     "outer_t": 56,
+     "run_rgb_median": [
+      39,
+      36,
+      44
+     ]
+    },
+    "top": {
+     "x": 539,
+     "y": 886,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 10,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 242.2,
+     "L_dark": 12.4,
+     "mid": 127.3,
+     "run_start": 2,
+     "outer_t": 11,
+     "run_rgb_median": [
+      21,
+      9,
+      18
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 183,
+   "outer_pctW": 16.94,
+   "status": "ok"
+  }
+ },
+ "13": {
+  "frame": 1757,
+  "note": "captain left (149 px fill) vs hero 147 px fill (both unreadable outlines; near tie)",
+  "bbox": [
+   170,
+   1090,
+   370,
+   1280
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    170,
+    1090,
+    370,
+    1280
+   ],
+   "fill_thr": 145.6,
+   "fill_px": 149,
+   "fill_pctW": 13.8,
+   "widest_row_y": 1181,
+   "cheek_row_y": 1182,
+   "cheek_row_fill_px": 148,
+   "fill_x": [
+    215,
+    362
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 215,
+     "y": 1182,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 21,
+     "why": "run too long",
+     "L_fill": 234.3,
+     "L_dark": 2.2,
+     "mid": 118.2,
+     "run_start": 2,
+     "outer_t": 22,
+     "run_rgb_median": [
+      27,
+      16,
+      30
+     ]
+    },
+    "right": {
+     "x": 362,
+     "y": 1182,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 15,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 244.7,
+     "L_dark": 1.8,
+     "mid": 123.3,
+     "run_start": 1,
+     "outer_t": 15,
+     "run_rgb_median": [
+      153,
+      105,
+      61
+     ]
+    },
+    "top": {
+     "x": 294,
+     "y": 1107,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 37,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 250.3,
+     "L_dark": 0.0,
+     "mid": 125.1,
+     "run_start": 1,
+     "outer_t": 37,
+     "run_rgb_median": [
+      61,
+      58,
+      66
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 149,
+   "outer_pctW": 13.8,
+   "status": "ok"
+  }
+ },
+ "8": {
+  "frame": 820,
+  "note": "tall soldier; alt frame f820 because at mid f779 a spear crosses the face and splits the fill (f779 fill 12.8 % = visible part only); left scan at f820 lies on the black hair wedge (excluded)",
+  "bbox": [
+   560,
+   500,
+   900,
+   820
+  ],
+  "exclude": [
+   "left"
+  ],
+  "res": {
+   "bbox": [
+    560,
+    500,
+    900,
+    820
+   ],
+   "fill_thr": 137.1,
+   "fill_px": 356,
+   "fill_pctW": 32.96,
+   "widest_row_y": 708,
+   "cheek_row_y": 713,
+   "cheek_row_fill_px": 356,
+   "fill_x": [
+    594,
+    949
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 594,
+     "y": 713,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 23,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 210.6,
+     "L_dark": 3.6,
+     "mid": 107.1,
+     "run_start": 1,
+     "outer_t": 23,
+     "run_rgb_median": [
+      35,
+      27,
+      32
+     ]
+    },
+    "right": {
+     "x": 949,
+     "y": 713,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 119,
+     "why": "run hits window end",
+     "L_fill": 236.6,
+     "L_dark": 0.0,
+     "mid": 118.3,
+     "run_start": 1,
+     "outer_t": 119
+    },
+    "top": {
+     "x": 772,
+     "y": 543,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 119,
+     "why": "run hits window end",
+     "L_fill": 207.5,
+     "L_dark": 2.1,
+     "mid": 104.8,
+     "run_start": 1,
+     "outer_t": 119
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 356,
+   "outer_pctW": 32.96,
+   "status": "ok"
+  }
+ }
+}

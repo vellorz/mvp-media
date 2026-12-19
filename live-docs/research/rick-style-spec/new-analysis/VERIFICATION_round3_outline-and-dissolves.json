@@ -1,0 +1,1249 @@
+{
+ "outline": [
+  {
+   "video": "21_e9NoHjAXYIY",
+   "shot": 1,
+   "frame": 19,
+   "my_box": [
+    95,
+    345,
+    490,
+    710
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "ok",
+    "median_px": 22.5,
+    "fill_pctW": 32.13,
+    "clean_scans": 12,
+    "fill_w_px": 347,
+    "box": [
+     80,
+     380,
+     500,
+     760
+    ]
+   },
+   "mine": {
+    "status": "ok",
+    "median_px": 22.5,
+    "fill_pctW": 32.13,
+    "clean_scans": 12,
+    "fill_w_px": 347,
+    "jitter_medians": [
+     22.5,
+     22.5,
+     22.5
+    ]
+   },
+   "agree": true,
+   "note": "ok/ok identical; green scans only on right cheek, plain ink outline (thick ~22 px).",
+   "debug_png": "/root/work/verify3/dbg/21_s1_f19.png"
+  },
+  {
+   "video": "21_e9NoHjAXYIY",
+   "shot": 3,
+   "frame": 121,
+   "my_box": [
+    365,
+    275,
+    545,
+    440
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "unreadable",
+    "median_px": 5.0,
+    "fill_pctW": 15.46,
+    "clean_scans": 7,
+    "fill_w_px": 167,
+    "box": [
+     350,
+     280,
+     510,
+     440
+    ]
+   },
+   "mine": {
+    "status": "unreadable",
+    "median_px": 5.0,
+    "fill_pctW": 15.46,
+    "clean_scans": 7,
+    "fill_w_px": 167,
+    "jitter_medians": [
+     5.0,
+     4.5,
+     5.0
+    ]
+   },
+   "agree": true,
+   "note": "both unreadable (7 clean).",
+   "debug_png": "/root/work/verify3/dbg/21_s3_f121.png"
+  },
+  {
+   "video": "21_e9NoHjAXYIY",
+   "shot": 13,
+   "frame": 1131,
+   "my_box": [
+    325,
+    775,
+    715,
+    1150
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "unreadable",
+    "median_px": 25.0,
+    "fill_pctW": 30.09,
+    "clean_scans": 4,
+    "fill_w_px": 325,
+    "box": [
+     300,
+     790,
+     720,
+     1110
+    ]
+   },
+   "mine": {
+    "status": "unreadable",
+    "median_px": 25.0,
+    "fill_pctW": 30.09,
+    "clean_scans": 4,
+    "fill_w_px": 325,
+    "jitter_medians": [
+     25.0,
+     25.0,
+     25.0
+    ]
+   },
+   "agree": true,
+   "note": "both unreadable (4 clean).",
+   "debug_png": "/root/work/verify3/dbg/21_s13_f1131.png"
+  },
+  {
+   "video": "21_e9NoHjAXYIY",
+   "shot": 18,
+   "frame": 1671,
+   "my_box": [
+    195,
+    655,
+    890,
+    1245
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "unreadable",
+    "median_px": 17.0,
+    "fill_pctW": 57.59,
+    "clean_scans": 5,
+    "fill_w_px": 622,
+    "box": [
+     170,
+     650,
+     910,
+     1290
+    ]
+   },
+   "mine": {
+    "status": "unreadable",
+    "median_px": 17.0,
+    "fill_pctW": 57.59,
+    "clean_scans": 5,
+    "fill_w_px": 622,
+    "jitter_medians": [
+     17.0,
+     17.0,
+     17.0
+    ]
+   },
+   "agree": true,
+   "note": "both unreadable (5 clean).",
+   "debug_png": "/root/work/verify3/dbg/21_s18_f1671.png"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "shot": 1,
+   "frame": 70,
+   "my_box": [
+    934,
+    850,
+    978,
+    905
+   ],
+   "same_head": false,
+   "recorded": {
+    "status": "ok",
+    "median_px": 2.0,
+    "fill_pctW": 4.26,
+    "clean_scans": 25,
+    "fill_w_px": 46,
+    "box": [
+     790,
+     840,
+     870,
+     920
+    ]
+   },
+   "mine": {
+    "status": "unstable",
+    "median_px": 21.0,
+    "fill_pctW": 2.04,
+    "clean_scans": 11,
+    "fill_w_px": 22,
+    "jitter_medians": [
+     3.0,
+     21.0,
+     3.0
+    ]
+   },
+   "mine_on_record_head": {
+    "box": [
+     798,
+     843,
+     852,
+     914
+    ],
+    "status": "ok",
+    "median_px": 2.0,
+    "fill_pctW": 4.26,
+    "clean_scans": 25,
+    "jitter_medians": [
+     2.0,
+     3.0,
+     2.0
+    ]
+   },
+   "agree": true,
+   "note": "Two tiny back-of-head figures (far crowd). My box was the right figure (22 px fill): unstable. Record head = left grey-helmet figure (box 790,840,870,920). Tool on my by-eye box 798,843,852,914 around the record head: ok, 25 clean, median 2.0 px, fill 46 px = 4.26 %W, identical to the record, so the tool reproduces. But the debug image shows the fill is stone wall + helmet (leaked into the wall), the 25 green scans are on a mortar line / wall edge, not on a head outline: I judge the recorded ok to be a false positive.",
+   "debug_png": "/root/work/verify3/dbg/22_s1_f70.png"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "shot": 4,
+   "frame": 315,
+   "my_box": [
+    255,
+    760,
+    590,
+    995
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "unreadable",
+    "median_px": null,
+    "fill_pctW": 28.8,
+    "clean_scans": 0,
+    "fill_w_px": 311,
+    "box": [
+     270,
+     750,
+     580,
+     1030
+    ]
+   },
+   "mine": {
+    "status": "unreadable",
+    "median_px": null,
+    "fill_pctW": 28.8,
+    "clean_scans": 0,
+    "fill_w_px": 311,
+    "jitter_medians": [
+     null,
+     null,
+     null
+    ]
+   },
+   "agree": true,
+   "note": "both unreadable, 0 clean (armour/helmet general, no plain outline passes).",
+   "debug_png": "/root/work/verify3/dbg/22_s4_f315.png"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "shot": 7,
+   "frame": 987,
+   "my_box": [
+    255,
+    765,
+    465,
+    935
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "ok",
+    "median_px": 4.0,
+    "fill_pctW": 16.76,
+    "clean_scans": 26,
+    "fill_w_px": 181,
+    "box": [
+     245,
+     750,
+     480,
+     960
+    ]
+   },
+   "mine": {
+    "status": "ok",
+    "median_px": 4.0,
+    "fill_pctW": 16.76,
+    "clean_scans": 26,
+    "fill_w_px": 181,
+    "jitter_medians": [
+     4.0,
+     4.0,
+     4.0
+    ]
+   },
+   "agree": true,
+   "note": "ok/ok identical (26 clean). Top-row greens lie on the thin ink line between face and headband (ink, not hair); left and lower-right greens on plain outline [uncertain on top row].",
+   "debug_png": "/root/work/verify3/dbg/22_s7_f987.png"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "shot": 14,
+   "frame": 1489,
+   "my_box": [
+    108,
+    795,
+    328,
+    955
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "ok",
+    "median_px": 5.0,
+    "fill_pctW": 17.96,
+    "clean_scans": 11,
+    "fill_w_px": 194,
+    "box": [
+     105,
+     790,
+     340,
+     1000
+    ]
+   },
+   "mine": {
+    "status": "ok",
+    "median_px": 5.0,
+    "fill_pctW": 17.96,
+    "clean_scans": 11,
+    "fill_w_px": 194,
+    "jitter_medians": [
+     5.0,
+     5.0,
+     5.0
+    ]
+   },
+   "agree": true,
+   "note": "ok/ok identical (11 clean); chose left general (slightly larger fill); same head as record. Greens: right cheek and lower-left, plain ink.",
+   "debug_png": "/root/work/verify3/dbg/22_s14_f1489.png"
+  },
+  {
+   "video": "23_TRUkQ1wbV2E",
+   "shot": 2,
+   "frame": 168,
+   "my_box": [
+    398,
+    780,
+    680,
+    985
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "unreadable",
+    "median_px": 11.0,
+    "fill_pctW": 23.52,
+    "clean_scans": 7,
+    "fill_w_px": 254,
+    "box": [
+     400,
+     770,
+     620,
+     1080
+    ]
+   },
+   "mine": {
+    "status": "unreadable",
+    "median_px": 11.0,
+    "fill_pctW": 23.61,
+    "clean_scans": 7,
+    "fill_w_px": 255,
+    "jitter_medians": [
+     11.0,
+     11.0,
+     11.0
+    ]
+   },
+   "agree": true,
+   "note": "both unreadable (7 clean), fill 254 vs 255.",
+   "debug_png": "/root/work/verify3/dbg/23_s2_f168.png"
+  },
+  {
+   "video": "23_TRUkQ1wbV2E",
+   "shot": 5,
+   "frame": 525,
+   "my_box": [
+    640,
+    735,
+    1075,
+    1015
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "ok",
+    "median_px": 18.0,
+    "fill_pctW": 37.41,
+    "clean_scans": 8,
+    "fill_w_px": 404,
+    "box": [
+     600,
+     720,
+     1060,
+     1090
+    ]
+   },
+   "mine": {
+    "status": "ok",
+    "median_px": 18.0,
+    "fill_pctW": 37.41,
+    "clean_scans": 8,
+    "fill_w_px": 404,
+    "jitter_medians": [
+     18.0,
+     18.0,
+     18.0
+    ]
+   },
+   "agree": true,
+   "note": "ok/ok identical (8 clean). Greens lie on plain ink on lower-left and one at hat/face junction on top right.",
+   "debug_png": "/root/work/verify3/dbg/23_s5_f525.png"
+  },
+  {
+   "video": "23_TRUkQ1wbV2E",
+   "shot": 8,
+   "frame": 780,
+   "my_box": [
+    715,
+    690,
+    1080,
+    955
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "unreadable",
+    "median_px": 5.5,
+    "fill_pctW": 32.31,
+    "clean_scans": 4,
+    "fill_w_px": 349,
+    "box": [
+     680,
+     690,
+     1080,
+     960
+    ]
+   },
+   "mine": {
+    "status": "unreadable",
+    "median_px": 5.5,
+    "fill_pctW": 32.31,
+    "clean_scans": 4,
+    "fill_w_px": 349,
+    "jitter_medians": [
+     5.5,
+     5.5,
+     5.5
+    ]
+   },
+   "agree": true,
+   "note": "both unreadable (4 clean).",
+   "debug_png": "/root/work/verify3/dbg/23_s8_f780.png"
+  },
+  {
+   "video": "23_TRUkQ1wbV2E",
+   "shot": 20,
+   "frame": 1627,
+   "my_box": [
+    355,
+    625,
+    725,
+    895
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "unreadable",
+    "median_px": 18.0,
+    "fill_pctW": 24.72,
+    "clean_scans": 4,
+    "fill_w_px": 267,
+    "box": [
+     340,
+     640,
+     580,
+     900
+    ]
+   },
+   "mine": {
+    "status": "unreadable",
+    "median_px": 19.0,
+    "fill_pctW": 31.48,
+    "clean_scans": 6,
+    "fill_w_px": 340,
+    "jitter_medians": [
+     19.0,
+     19.0,
+     19.0
+    ]
+   },
+   "agree": true,
+   "note": "both unreadable (record 4 clean, mine 6). Record box (340-580 wide) is narrower than the head (355-725), fill 267 vs 340 px; same class.",
+   "debug_png": "/root/work/verify3/dbg/23_s20_f1627.png"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "shot": 1,
+   "frame": 142,
+   "my_box": [
+    308,
+    860,
+    442,
+    967
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "ok",
+    "median_px": 9.5,
+    "fill_pctW": 11.57,
+    "clean_scans": 24,
+    "fill_w_px": 125,
+    "box": [
+     280,
+     850,
+     450,
+     1030
+    ]
+   },
+   "mine": {
+    "status": "unstable",
+    "median_px": 3.0,
+    "fill_pctW": 9.07,
+    "clean_scans": 32,
+    "fill_w_px": 98,
+    "jitter_medians": [
+     3.0,
+     10.0,
+     10.0
+    ]
+   },
+   "mine_second_box": {
+    "box": [
+     296,
+     848,
+     455,
+     985
+    ],
+    "status": "ok",
+    "median_px": 9.5,
+    "fill_pctW": 11.57,
+    "clean_scans": 24,
+    "jitter_medians": [
+     9.5,
+     9.0,
+     10.0
+    ]
+   },
+   "agree": false,
+   "note": "Same head. My box included the cap, so the fill segmentation locked onto the white cap crown (debug image), jitter 3/10/10 = unstable. Record box (280,850,450,1030) covers the face: ok 9.5. With my own second by-eye box on the face (296,848,455,985) the tool gives ok, 24 clean, median 9.5, fill 125 (= record), but there the right-side greens lie on the hair crescent. Cause: box choice (box dependence of the fill) plus known hair limit. I believe the record number is reproducible but contaminated by hair.",
+   "debug_png": "/root/work/verify3/dbg/24_s1_f142.png"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "shot": 4,
+   "frame": 590,
+   "my_box": [
+    590,
+    865,
+    815,
+    1112
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "ok",
+    "median_px": 5.0,
+    "fill_pctW": 18.89,
+    "clean_scans": 12,
+    "fill_w_px": 204,
+    "box": [
+     580,
+     900,
+     840,
+     1160
+    ]
+   },
+   "mine": {
+    "status": "ok",
+    "median_px": 5.0,
+    "fill_pctW": 18.89,
+    "clean_scans": 12,
+    "fill_w_px": 204,
+    "jitter_medians": [
+     5.0,
+     5.0,
+     5.0
+    ]
+   },
+   "agree": true,
+   "note": "ok/ok identical (12 clean). Greens on plain outline vs chair/grass.",
+   "debug_png": "/root/work/verify3/dbg/24_s4_f590.png"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "shot": 17,
+   "frame": 1595,
+   "my_box": [
+    245,
+    640,
+    820,
+    1080
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "unreadable",
+    "median_px": null,
+    "fill_pctW": 53.24,
+    "clean_scans": 0,
+    "fill_w_px": 575,
+    "box": [
+     220,
+     600,
+     820,
+     1100
+    ]
+   },
+   "mine": {
+    "status": "unreadable",
+    "median_px": null,
+    "fill_pctW": 53.15,
+    "clean_scans": 0,
+    "fill_w_px": 574,
+    "jitter_medians": [
+     null,
+     null,
+     null
+    ]
+   },
+   "agree": true,
+   "note": "both unreadable, 0 clean (wide hat, brown-on-dark).",
+   "debug_png": "/root/work/verify3/dbg/24_s17_f1595.png"
+  },
+  {
+   "video": "25_R-mWVMM-LAs",
+   "shot": 1,
+   "frame": 13,
+   "my_box": [
+    370,
+    730,
+    712,
+    995
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "unreadable",
+    "median_px": 9.0,
+    "fill_pctW": 29.07,
+    "clean_scans": 3,
+    "fill_w_px": 314,
+    "box": [
+     340,
+     690,
+     700,
+     1010
+    ]
+   },
+   "mine": {
+    "status": "unreadable",
+    "median_px": 9.0,
+    "fill_pctW": 29.07,
+    "clean_scans": 3,
+    "fill_w_px": 314,
+    "jitter_medians": [
+     9.0,
+     9.0,
+     9.0
+    ]
+   },
+   "agree": true,
+   "note": "both unreadable (3 clean).",
+   "debug_png": "/root/work/verify3/dbg/25_s1_f13.png"
+  },
+  {
+   "video": "25_R-mWVMM-LAs",
+   "shot": 5,
+   "frame": 508,
+   "my_box": [
+    285,
+    735,
+    520,
+    940
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "ok",
+    "median_px": 10.5,
+    "fill_pctW": 20.46,
+    "clean_scans": 12,
+    "fill_w_px": 221,
+    "box": [
+     270,
+     690,
+     540,
+     980
+    ]
+   },
+   "mine": {
+    "status": "ok",
+    "median_px": 10.5,
+    "fill_pctW": 20.46,
+    "clean_scans": 12,
+    "fill_w_px": 221,
+    "jitter_medians": [
+     10.5,
+     10.5,
+     10.5
+    ]
+   },
+   "agree": true,
+   "note": "ok/ok identical (12 clean). Greens left (vs sky) and lower right, plain ink; one at hat brim junction.",
+   "debug_png": "/root/work/verify3/dbg/25_s5_f508.png"
+  },
+  {
+   "video": "25_R-mWVMM-LAs",
+   "shot": 7,
+   "frame": 584,
+   "my_box": [
+    362,
+    795,
+    582,
+    990
+   ],
+   "same_head": true,
+   "recorded": {
+    "status": "ok",
+    "median_px": 6.0,
+    "fill_pctW": 18.43,
+    "clean_scans": 10,
+    "fill_w_px": 199,
+    "box": [
+     370,
+     780,
+     570,
+     1000
+    ]
+   },
+   "mine": {
+    "status": "ok",
+    "median_px": 6.0,
+    "fill_pctW": 18.43,
+    "clean_scans": 10,
+    "fill_w_px": 199,
+    "jitter_medians": [
+     6.0,
+     6.0,
+     6.0
+    ]
+   },
+   "agree": true,
+   "note": "ok/ok identical (10 clean). 8 of 10 greens plain ink vs sky/clouds; 2 on hair/hat edge (upper-left hair/face junction, upper-right hat band end).",
+   "debug_png": "/root/work/verify3/dbg/25_s7_f584.png"
+  }
+ ],
+ "dissolves": [
+  {
+   "video": "21_e9NoHjAXYIY",
+   "join_start_recorded": 143,
+   "record": [
+    143,
+    7
+   ],
+   "auto_recorded": [
+    143,
+    6
+   ],
+   "auto_rerun": [
+    143,
+    6
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    144,
+    5
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": true,
+   "note": "agree within +-2 on start and length",
+   "join_index_in_csv": 3,
+   "strip_png": "/root/work/verify3/strips/21_j3.jpg"
+  },
+  {
+   "video": "21_e9NoHjAXYIY",
+   "join_start_recorded": 557,
+   "record": [
+    557,
+    6
+   ],
+   "auto_recorded": [
+    557,
+    5
+   ],
+   "auto_rerun": [
+    557,
+    5
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    557,
+    5
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": true,
+   "note": "agree within +-2 on start and length",
+   "join_index_in_csv": 8,
+   "strip_png": "/root/work/verify3/strips/21_j8.jpg"
+  },
+  {
+   "video": "21_e9NoHjAXYIY",
+   "join_start_recorded": 965,
+   "record": [
+    965,
+    8
+   ],
+   "auto_recorded": [
+    965,
+    8
+   ],
+   "auto_rerun": [
+    965,
+    8
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    966,
+    7
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": true,
+   "note": "agree within +-2 on start and length",
+   "join_index_in_csv": 11,
+   "strip_png": "/root/work/verify3/strips/21_j11.jpg"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "join_start_recorded": 140,
+   "record": [
+    140,
+    9
+   ],
+   "auto_recorded": [
+    141,
+    8
+   ],
+   "auto_rerun": [
+    141,
+    8
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    142,
+    6
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": false,
+   "note": "eye 142-147 (6 f); record 140-148 (9 f); auto 141,8. Eased tails; eye length 3 f shorter than record -> not within +-2 on length.",
+   "join_index_in_csv": 1,
+   "strip_png": "/root/work/verify3/strips/22_j1.jpg"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "join_start_recorded": 236,
+   "record": [
+    236,
+    6
+   ],
+   "auto_recorded": [
+    235,
+    7
+   ],
+   "auto_rerun": [
+    235,
+    7
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    236,
+    5
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": true,
+   "note": "agree within +-2 on start and length",
+   "join_index_in_csv": 3,
+   "strip_png": "/root/work/verify3/strips/22_j3.jpg"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "join_start_recorded": 1100,
+   "record": [
+    1100,
+    10
+   ],
+   "auto_recorded": [
+    1101,
+    10
+   ],
+   "auto_rerun": [
+    1101,
+    10
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    1101,
+    9
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": true,
+   "note": "agree within +-2 on start and length",
+   "join_index_in_csv": 7,
+   "strip_png": "/root/work/verify3/strips/22_j7.jpg"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "join_start_recorded": 1210,
+   "record": [
+    1210,
+    9
+   ],
+   "auto_recorded": [
+    1210,
+    8
+   ],
+   "auto_rerun": [
+    1210,
+    8
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    1212,
+    5
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": false,
+   "eye_vs_record": false,
+   "note": "eye 1212-1216 (5 f); record 1210,9, auto 1210,8 (eased S-curve w 0.05 at 1210..0.99 at 1218). First/last 2-3 frames are w<0.2 and not visible to me. Definition/threshold, not motion.",
+   "join_index_in_csv": 9,
+   "strip_png": "/root/work/verify3/strips/22_j9.jpg"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "join_start_recorded": 1961,
+   "record": [
+    1961,
+    7
+   ],
+   "auto_recorded": [
+    1961,
+    8
+   ],
+   "auto_rerun": [
+    1961,
+    8
+   ],
+   "auto_flag": "low",
+   "by_eye": [
+    1963,
+    5
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": false,
+   "eye_vs_record": true,
+   "note": "Fireball in both pictures; auto flag low (not monotonic). Eye judged outgoing by the foreground rim (last visible 1967) and incoming by the figure (first 1963).",
+   "join_index_in_csv": 18,
+   "strip_png": "/root/work/verify3/strips/22_j18.jpg"
+  },
+  {
+   "video": "23_TRUkQ1wbV2E",
+   "join_start_recorded": 567,
+   "record": [
+    567,
+    7
+   ],
+   "auto_recorded": [
+    566,
+    8
+   ],
+   "auto_rerun": [
+    566,
+    8
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    568,
+    5
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": false,
+   "eye_vs_record": true,
+   "note": "eye 568-572 (5); auto 566,8 (w 0.03 at 566, 0.15 at 567...). Faint ends only.",
+   "join_index_in_csv": 5,
+   "strip_png": "/root/work/verify3/strips/23_j5.jpg"
+  },
+  {
+   "video": "23_TRUkQ1wbV2E",
+   "join_start_recorded": 1005,
+   "record": [
+    1005,
+    5
+   ],
+   "auto_recorded": [
+    1004,
+    8
+   ],
+   "auto_rerun": [
+    1004,
+    8
+   ],
+   "auto_flag": "low",
+   "by_eye": [
+    1005,
+    4
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": false,
+   "eye_vs_record": true,
+   "note": "auto flag low (B not clean, w overshoots to 1.08). Eye 1005-1008 (4 f); record 1005,5.",
+   "join_index_in_csv": 11,
+   "strip_png": "/root/work/verify3/strips/23_j11.jpg"
+  },
+  {
+   "video": "23_TRUkQ1wbV2E",
+   "join_start_recorded": 1038,
+   "record": [
+    1038,
+    6
+   ],
+   "auto_recorded": [
+    1038,
+    7
+   ],
+   "auto_rerun": [
+    1038,
+    7
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    1039,
+    4
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": false,
+   "eye_vs_record": true,
+   "note": "eye 1039-1042 (4 f); auto 1038,7; record 1038,6.",
+   "join_index_in_csv": 12,
+   "strip_png": "/root/work/verify3/strips/23_j12.jpg"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "join_start_recorded": 362,
+   "record": [
+    362,
+    8
+   ],
+   "auto_recorded": [
+    362,
+    7
+   ],
+   "auto_rerun": [
+    362,
+    7
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    362,
+    7
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": true,
+   "note": "agree within +-2 on start and length",
+   "join_index_in_csv": 2,
+   "strip_png": "/root/work/verify3/strips/24_j2.jpg"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "join_start_recorded": 517,
+   "record": [
+    517,
+    6
+   ],
+   "auto_recorded": [
+    517,
+    6
+   ],
+   "auto_rerun": [
+    517,
+    6
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    517,
+    4
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": true,
+   "note": "agree within +-2 on start and length",
+   "join_index_in_csv": 3,
+   "strip_png": "/root/work/verify3/strips/24_j3.jpg"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "join_start_recorded": 658,
+   "record": [
+    658,
+    6
+   ],
+   "auto_recorded": [
+    658,
+    4
+   ],
+   "auto_rerun": [
+    658,
+    4
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    658,
+    4
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": true,
+   "note": "agree within +-2 on start and length",
+   "join_index_in_csv": 4,
+   "strip_png": "/root/work/verify3/strips/24_j4.jpg"
+  },
+  {
+   "video": "25_R-mWVMM-LAs",
+   "join_start_recorded": 266,
+   "record": [
+    266,
+    10
+   ],
+   "auto_recorded": [
+    266,
+    9
+   ],
+   "auto_rerun": [
+    266,
+    9
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    267,
+    8
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": true,
+   "note": "agree within +-2 on start and length",
+   "join_index_in_csv": 2,
+   "strip_png": "/root/work/verify3/strips/25_j2.jpg"
+  },
+  {
+   "video": "25_R-mWVMM-LAs",
+   "join_start_recorded": 543,
+   "record": [
+    543,
+    6
+   ],
+   "auto_recorded": [
+    542,
+    7
+   ],
+   "auto_rerun": [
+    542,
+    7
+   ],
+   "auto_flag": "ok",
+   "by_eye": [
+    544,
+    4
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": false,
+   "eye_vs_record": true,
+   "note": "eye 544-547 (4 f); auto 542,7; record 543,6.",
+   "join_index_in_csv": 5,
+   "strip_png": "/root/work/verify3/strips/25_j5.jpg"
+  },
+  {
+   "video": "25_R-mWVMM-LAs",
+   "join_start_recorded": 1736,
+   "record": [
+    1736,
+    7
+   ],
+   "auto_recorded": [
+    1738,
+    7
+   ],
+   "auto_rerun": [
+    1738,
+    7
+   ],
+   "auto_flag": "low",
+   "by_eye": [
+    1736,
+    6
+   ],
+   "auto_reproduces": true,
+   "eye_vs_auto": true,
+   "eye_vs_record": true,
+   "note": "white-out flash; auto flag low (start 1738 vs eye 1736). Eye within +-2 of both.",
+   "join_index_in_csv": 12,
+   "strip_png": "/root/work/verify3/strips/25_j12.jpg"
+  }
+ ],
+ "summary": {
+  "outline": {
+   "counted": 18,
+   "agree": 17,
+   "pct": 94.4
+  },
+  "auto_reproduces": {
+   "counted": 17,
+   "agree": 17
+  },
+  "eye_vs_auto": {
+   "counted": 17,
+   "agree": 11
+  },
+  "eye_vs_record": {
+   "counted": 17,
+   "agree": 15
+  },
+  "median_len_frames": {
+   "by_eye": 5,
+   "auto": 7,
+   "record": 7
+  },
+  "contamination_of_ok_heads": {
+   "my_ok_heads": 7,
+   "plain_ink_only": 6,
+   "with_hair_or_hat_minority": 1,
+   "detail": "25 s7: 2 of 10 green scans on hair/hat edge; 22 s7 top scans on face/headband ink line counted as ink [uncertain]; record-ok-only heads: 24 s1 (face box) greens partly on hair crescent, 22 s1 not a head outline (fill leaked into stone wall)"
+  }
+ }
+}

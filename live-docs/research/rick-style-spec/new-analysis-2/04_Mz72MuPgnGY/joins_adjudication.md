@@ -1,0 +1,5 @@
+# #04 join adjudication (orchestrator, 2026-11-20 ~06:30 UTC)
+Raw agreement A vs blind B (join_agree.py, agreement_joins_captions.json): 52 of 64 join fields = 81.25 %. Captions 585 of 585 = 100 %.
+- 14 joins found by both: found 14/14, start within 2 f 14/14, kind 14/14, length within 2 f 10/14. Length misses (A by eye vs B by whole-frame fit): 490 (12 vs 9), 563 (11 vs 14), 677 (16 vs 11), 896 (4 vs 7). blendfit2 static-patch fit (blendfit/joins_blendfit_auto.csv) gives 10, 12 (low quality), 10, 7. Dissolve length by eye stays [uncertain]; the patch fit is the reported value.
+- 2 joins found only by A, both in the night-storm ending: f1786 and f1821. CONFIRMED as match dissolves. Evidence: blendfit2 weight ramps rise monotonically 0 to 1 (1787 len 8, quality ok; 1820 len 12, quality low because the camera moves); strips zoom/adj04_1783.jpg (the pale shape under the ship cross-fades into wave water while the ship holds its screen spot) and zoom/adj04_1818.jpg (the flat stylised wave with white streaks cross-fades into the 3D wave with ghosting, the pirate ship fades in at left).
+joins.verified.csv = measurer A's 16 joins.

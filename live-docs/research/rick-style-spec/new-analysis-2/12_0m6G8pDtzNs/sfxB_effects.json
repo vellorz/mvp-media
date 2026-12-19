@@ -1,0 +1,457 @@
+{
+ "tool": "sfxB",
+ "loop_period_s": 12.85,
+ "n_runs": 48,
+ "events": [
+  {
+   "t": 1.25,
+   "t_peak": 1.3,
+   "frame": 39,
+   "over_bed_dB": 7.6,
+   "dur_ms": 25,
+   "centroid_hz": 1326,
+   "loop_repeats": 2,
+   "class": "mid hit"
+  },
+  {
+   "t": 1.42,
+   "t_peak": 1.475,
+   "frame": 44,
+   "over_bed_dB": 12.6,
+   "dur_ms": 70,
+   "centroid_hz": 522,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 1.85,
+   "t_peak": 1.745,
+   "frame": 57,
+   "over_bed_dB": 10.5,
+   "dur_ms": 30,
+   "centroid_hz": 132,
+   "loop_repeats": 2,
+   "class": "low thud"
+  },
+  {
+   "t": 4.815,
+   "t_peak": 4.865,
+   "frame": 145,
+   "over_bed_dB": 6.7,
+   "dur_ms": 15,
+   "centroid_hz": 142,
+   "loop_repeats": 2,
+   "class": "low thud"
+  },
+  {
+   "t": 5.97,
+   "t_peak": 6.14,
+   "frame": 180,
+   "over_bed_dB": 49.1,
+   "dur_ms": 340,
+   "centroid_hz": 2641,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh"
+  },
+  {
+   "t": 7.415,
+   "t_peak": 8.125,
+   "frame": 223,
+   "over_bed_dB": 53.7,
+   "dur_ms": 35,
+   "centroid_hz": 602,
+   "loop_repeats": 1,
+   "class": "mid hit"
+  },
+  {
+   "t": 10.645,
+   "t_peak": 11.025,
+   "frame": 320,
+   "over_bed_dB": 65.8,
+   "dur_ms": 465,
+   "centroid_hz": 375,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 12.595,
+   "t_peak": 12.595,
+   "frame": 379,
+   "over_bed_dB": 6.6,
+   "dur_ms": 20,
+   "centroid_hz": 349,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 12.9,
+   "t_peak": 12.92,
+   "frame": 388,
+   "over_bed_dB": 25.7,
+   "dur_ms": 10,
+   "centroid_hz": 42,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 13.625,
+   "t_peak": 13.795,
+   "frame": 410,
+   "over_bed_dB": 31.2,
+   "dur_ms": 15,
+   "centroid_hz": 40,
+   "loop_repeats": 2,
+   "class": "low thud"
+  },
+  {
+   "t": 15.45,
+   "t_peak": 15.435,
+   "frame": 465,
+   "over_bed_dB": 25.2,
+   "dur_ms": 15,
+   "centroid_hz": 538,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 16.47,
+   "t_peak": 16.475,
+   "frame": 495,
+   "over_bed_dB": 6.2,
+   "dur_ms": 45,
+   "centroid_hz": 328,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 17.375,
+   "t_peak": 17.52,
+   "frame": 522,
+   "over_bed_dB": 14.6,
+   "dur_ms": 10,
+   "centroid_hz": 698,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 17.76,
+   "t_peak": 17.74,
+   "frame": 534,
+   "over_bed_dB": 23.7,
+   "dur_ms": 10,
+   "centroid_hz": 1184,
+   "loop_repeats": 1,
+   "class": "mid hit"
+  },
+  {
+   "t": 17.915,
+   "t_peak": 17.95,
+   "frame": 538,
+   "over_bed_dB": 27.6,
+   "dur_ms": 15,
+   "centroid_hz": 1210,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 18.13,
+   "t_peak": 18.215,
+   "frame": 545,
+   "over_bed_dB": 55.1,
+   "dur_ms": 10,
+   "centroid_hz": 2002,
+   "loop_repeats": 0,
+   "class": "bright click/pop"
+  },
+  {
+   "t": 18.605,
+   "t_peak": 18.885,
+   "frame": 559,
+   "over_bed_dB": 29.3,
+   "dur_ms": 60,
+   "centroid_hz": 19,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 19.225,
+   "t_peak": 19.275,
+   "frame": 578,
+   "over_bed_dB": 10.5,
+   "dur_ms": 15,
+   "centroid_hz": 415,
+   "loop_repeats": 2,
+   "class": "mid hit"
+  },
+  {
+   "t": 20.105,
+   "t_peak": 20.58,
+   "frame": 604,
+   "over_bed_dB": 58.3,
+   "dur_ms": 640,
+   "centroid_hz": 38,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 22.45,
+   "t_peak": 22.58,
+   "frame": 675,
+   "over_bed_dB": 18.6,
+   "dur_ms": 200,
+   "centroid_hz": 4023,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh"
+  },
+  {
+   "t": 22.975,
+   "t_peak": 23.07,
+   "frame": 690,
+   "over_bed_dB": 25.9,
+   "dur_ms": 180,
+   "centroid_hz": 3033,
+   "loop_repeats": 1,
+   "class": "mid hit"
+  },
+  {
+   "t": 24.395,
+   "t_peak": 24.335,
+   "frame": 733,
+   "over_bed_dB": 20.3,
+   "dur_ms": 20,
+   "centroid_hz": 125,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 25.285,
+   "t_peak": 25.46,
+   "frame": 760,
+   "over_bed_dB": 14.1,
+   "dur_ms": 260,
+   "centroid_hz": 738,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh"
+  },
+  {
+   "t": 26.265,
+   "t_peak": 26.76,
+   "frame": 789,
+   "over_bed_dB": 21.9,
+   "dur_ms": 65,
+   "centroid_hz": 34,
+   "loop_repeats": 2,
+   "class": "low thud"
+  },
+  {
+   "t": 27.425,
+   "t_peak": 27.535,
+   "frame": 824,
+   "over_bed_dB": 10.4,
+   "dur_ms": 65,
+   "centroid_hz": 4551,
+   "loop_repeats": 2,
+   "class": "bright click/pop"
+  },
+  {
+   "t": 28.925,
+   "t_peak": 29.07,
+   "frame": 869,
+   "over_bed_dB": 11.6,
+   "dur_ms": 195,
+   "centroid_hz": 5975,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 29.475,
+   "t_peak": 29.985,
+   "frame": 885,
+   "over_bed_dB": 20.8,
+   "dur_ms": 10,
+   "centroid_hz": 5014,
+   "loop_repeats": 0,
+   "class": "bright click/pop"
+  },
+  {
+   "t": 31.41,
+   "t_peak": 31.375,
+   "frame": 943,
+   "over_bed_dB": 44.4,
+   "dur_ms": 10,
+   "centroid_hz": 82,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 33.195,
+   "t_peak": 33.69,
+   "frame": 997,
+   "over_bed_dB": 62.2,
+   "dur_ms": 475,
+   "centroid_hz": 370,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 35.665,
+   "t_peak": 36.415,
+   "frame": 1071,
+   "over_bed_dB": 61.3,
+   "dur_ms": 75,
+   "centroid_hz": 1351,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 38.77,
+   "t_peak": 39.27,
+   "frame": 1164,
+   "over_bed_dB": 32.8,
+   "dur_ms": 25,
+   "centroid_hz": 41,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 40.535,
+   "t_peak": 40.615,
+   "frame": 1217,
+   "over_bed_dB": 25.3,
+   "dur_ms": 45,
+   "centroid_hz": 907,
+   "loop_repeats": 1,
+   "class": "mid hit"
+  },
+  {
+   "t": 40.885,
+   "t_peak": 40.93,
+   "frame": 1228,
+   "over_bed_dB": 8.4,
+   "dur_ms": 55,
+   "centroid_hz": 1865,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 41.92,
+   "t_peak": 41.975,
+   "frame": 1259,
+   "over_bed_dB": 9.4,
+   "dur_ms": 35,
+   "centroid_hz": 1109,
+   "loop_repeats": 1,
+   "class": "mid hit"
+  },
+  {
+   "t": 42.32,
+   "t_peak": 42.32,
+   "frame": 1271,
+   "over_bed_dB": 7.2,
+   "dur_ms": 45,
+   "centroid_hz": 420,
+   "loop_repeats": 1,
+   "class": "mid hit"
+  },
+  {
+   "t": 42.48,
+   "t_peak": 42.8,
+   "frame": 1275,
+   "over_bed_dB": 25.9,
+   "dur_ms": 320,
+   "centroid_hz": 292,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 43.095,
+   "t_peak": 43.375,
+   "frame": 1294,
+   "over_bed_dB": 24.6,
+   "dur_ms": 245,
+   "centroid_hz": 341,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 44.51,
+   "t_peak": 44.86,
+   "frame": 1336,
+   "over_bed_dB": 28.1,
+   "dur_ms": 335,
+   "centroid_hz": 309,
+   "loop_repeats": 2,
+   "class": "low thud"
+  },
+  {
+   "t": 45.81,
+   "t_peak": 46.43,
+   "frame": 1375,
+   "over_bed_dB": 57.6,
+   "dur_ms": 20,
+   "centroid_hz": 41,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 47.675,
+   "t_peak": 47.73,
+   "frame": 1431,
+   "over_bed_dB": 46.5,
+   "dur_ms": 10,
+   "centroid_hz": 1555,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 51.685,
+   "t_peak": 51.85,
+   "frame": 1552,
+   "over_bed_dB": 57.6,
+   "dur_ms": 40,
+   "centroid_hz": 1118,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 52.37,
+   "t_peak": 52.11,
+   "frame": 1572,
+   "over_bed_dB": 65.4,
+   "dur_ms": 15,
+   "centroid_hz": 1647,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 53.235,
+   "t_peak": 53.395,
+   "frame": 1598,
+   "over_bed_dB": 48.7,
+   "dur_ms": 165,
+   "centroid_hz": 2614,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 54.245,
+   "t_peak": 54.28,
+   "frame": 1628,
+   "over_bed_dB": 6.1,
+   "dur_ms": 35,
+   "centroid_hz": 238,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 58.77,
+   "t_peak": 59.34,
+   "frame": 1764,
+   "over_bed_dB": 63.0,
+   "dur_ms": 15,
+   "centroid_hz": 27,
+   "loop_repeats": 0,
+   "class": "low thud"
+  }
+ ]
+}

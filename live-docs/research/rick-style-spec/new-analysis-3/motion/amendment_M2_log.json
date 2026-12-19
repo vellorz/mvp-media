@@ -1,0 +1,10 @@
+{
+ "amendment": "M2",
+ "timestamp": "2026-11-20T20:40:40Z",
+ "note": "AMENDMENT M2, 2026-11-20T20:40:40Z: added AFTER seeing results at the orchestrator's request. Status of every number here = \"guidance with stated window\", never rule. No earlier number or tolerance changed. Tolerances 8-20 f are only used to locate the 75 % point.",
+ "tool": "_tools/mot_amend_M2.py",
+ "outputs": [
+  "results.json (key M2)",
+  "guidance_motion_M2.json"
+ ]
+}

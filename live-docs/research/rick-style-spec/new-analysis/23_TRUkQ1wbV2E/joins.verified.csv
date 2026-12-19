@@ -1,0 +1,23 @@
+start_frame,len_f,type,bridge,source
+61,0,hard cut,gold muzzle-flash/nugget at bottom centre f60 -> gold nugget at bottom centre f61 (match on gold blob),added
+277,0,hard cut,none (new wide; hero head near centre both sides),auto
+322,0,hard cut,none (interior tunnel -> sunny exterior),auto
+484,0,hard cut,none (outdoor newspaper -> assay office interior),auto
+567,7,shape-matched dissolve,round gold dish -> round glass-like ring/porthole glow at same spot (round to round),auto
+645,0,hard cut,same character continues (rich man; action continuity car -> mine mouth),auto
+737,0,hard cut,none (group at mine mouth -> expert in side tunnel),auto
+825,0,hard cut,none (close face/pan on floor -> wide bucket/pan scene),auto
+867,0,hard cut,gold pan (round) at centre -> gold pan fills frame (object match),auto
+931,0,hard cut,round pan basin filling frame in fast pan blur f930 -> round basin held low-left f931,auto
+1005,5,dissolve,gold on blade -> gold-flecked pebble wall (colour/texture bridge only),auto
+1038,6,shape-matched dissolve,gold nugget blob at (0.4;0.45) -> expert's round head at same spot,auto
+1071,0,hard cut,none (expert alone -> rich man + expert wider),ffmpeg
+1296,0,hard cut,none (two men by wall -> three men with suitcase),ffmpeg
+1361,0,hard cut,none (interior -> mine mouth exterior),auto
+1388,0,hard cut,none (runner head mid-frame -> rich man standing),auto
+1537,0,hard cut,dynamite stick held at chest f1536 -> dynamite close-up at same screen spot f1537 (object match),auto
+1556,0,wipe hidden behind foreground pole (0-frame),yellow timber pole stays in foreground across the cut + dynamite at same height,added
+1614,0,hard cut,none (dynamite on floor -> rich man in tunnel),auto
+1641,0,hard cut,none (face fills frame f1640 -> empty tunnel; 2-frame insert),added
+1643,0,hard cut,glowing tunnel mouth -> mine entrance exterior,auto
+1672,0,wipe hidden behind foreground dust cloud,expanding dust cloud fills frame f1672 and the next scene clears out of it,auto

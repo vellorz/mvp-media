@@ -1,0 +1,902 @@
+{
+ "v3": {
+  "C.blur": {
+   "ok": 44,
+   "n": 46,
+   "rate": 95.7
+  },
+  "C.bounces": {
+   "ok": 45,
+   "n": 46,
+   "rate": 97.8
+  },
+  "C.class": {
+   "ok": 37,
+   "n": 46,
+   "rate": 80.4
+  },
+  "C.easing": {
+   "ok": 35,
+   "n": 46,
+   "rate": 76.1
+  },
+  "C.end_f": {
+   "ok": 40,
+   "n": 46,
+   "rate": 87.0
+  },
+  "C.loop_f": {
+   "ok": 8,
+   "n": 8,
+   "rate": 100.0
+  },
+  "C.on_twos": {
+   "ok": 42,
+   "n": 46,
+   "rate": 91.3
+  },
+  "C.overshoot": {
+   "ok": 42,
+   "n": 46,
+   "rate": 91.3
+  },
+  "C.rot_deg_per_f": {
+   "ok": 5,
+   "n": 6,
+   "rate": 83.3
+  },
+  "C.start_f": {
+   "ok": 42,
+   "n": 46,
+   "rate": 91.3
+  },
+  "C.ALL": {
+   "ok": 340,
+   "n": 382,
+   "rate": 89.0
+  }
+ },
+ "v3_misses": [
+  [
+   "lin2s_static",
+   "C",
+   "easing",
+   "ease-in-out",
+   "linear"
+  ],
+  [
+   "lin2s_static",
+   "C",
+   "class",
+   "loop cycle",
+   "rigid translate"
+  ],
+  [
+   "roll_static",
+   "C",
+   "end_f",
+   48,
+   51
+  ],
+  [
+   "fall9_static",
+   "C",
+   "easing",
+   "linear",
+   "ease-in"
+  ],
+  [
+   "bounce1_static",
+   "C",
+   "start_f",
+   26,
+   16
+  ],
+  [
+   "bounce1_static",
+   "C",
+   "easing",
+   "ease-in",
+   "linear"
+  ],
+  [
+   "bounce1_static",
+   "C",
+   "class",
+   "rigid translate",
+   "bounce"
+  ],
+  [
+   "bounce1_static",
+   "C",
+   "bounces",
+   0,
+   1
+  ],
+  [
+   "bob20_static",
+   "C",
+   "overshoot",
+   false,
+   true
+  ],
+  [
+   "cycle_static",
+   "C",
+   "end_f",
+   69,
+   72
+  ],
+  [
+   "cycle_static",
+   "C",
+   "easing",
+   "linear",
+   "n/a"
+  ],
+  [
+   "cycle_static",
+   "C",
+   "class",
+   "float/bob",
+   "loop cycle"
+  ],
+  [
+   "cycle_static",
+   "C",
+   "on_twos",
+   true,
+   false
+  ],
+  [
+   "flash_static",
+   "C",
+   "easing",
+   "linear",
+   "n/a"
+  ],
+  [
+   "flash_static",
+   "C",
+   "class",
+   "rigid translate",
+   "other (flash)"
+  ],
+  [
+   "lin_moving",
+   "C",
+   "start_f",
+   13,
+   16
+  ],
+  [
+   "lin_moving",
+   "C",
+   "class",
+   "drive/ride",
+   "rigid translate"
+  ],
+  [
+   "ein_moving",
+   "C",
+   "end_f",
+   67,
+   41
+  ],
+  [
+   "ein_moving",
+   "C",
+   "easing",
+   "ease-out",
+   "ease-in"
+  ],
+  [
+   "ein_moving",
+   "C",
+   "class",
+   "drive/ride",
+   "rigid translate"
+  ],
+  [
+   "eout_moving",
+   "C",
+   "start_f",
+   19,
+   16
+  ],
+  [
+   "lin2s_moving",
+   "C",
+   "end_f",
+   72,
+   45
+  ],
+  [
+   "lin2s_moving",
+   "C",
+   "easing",
+   "ease-out",
+   "linear"
+  ],
+  [
+   "lin2s_moving",
+   "C",
+   "on_twos",
+   false,
+   true
+  ],
+  [
+   "rot6_moving",
+   "C",
+   "end_f",
+   63,
+   60
+  ],
+  [
+   "rot6_moving",
+   "C",
+   "overshoot",
+   false,
+   true
+  ],
+  [
+   "rot6_moving",
+   "C",
+   "rot_deg_per_f",
+   3.02,
+   6.0
+  ],
+  [
+   "bob20_moving",
+   "C",
+   "overshoot",
+   false,
+   true
+  ],
+  [
+   "bob12s_moving",
+   "C",
+   "on_twos",
+   false,
+   true
+  ],
+  [
+   "cycle_moving",
+   "C",
+   "easing",
+   "linear",
+   "n/a"
+  ],
+  [
+   "cycle_moving",
+   "C",
+   "class",
+   "swing",
+   "loop cycle"
+  ],
+  [
+   "cycle_moving",
+   "C",
+   "on_twos",
+   true,
+   false
+  ],
+  [
+   "fastblur_moving",
+   "C",
+   "end_f",
+   71,
+   27
+  ],
+  [
+   "fastblur_moving",
+   "C",
+   "easing",
+   "ease-out",
+   "linear"
+  ],
+  [
+   "fastblur_moving",
+   "C",
+   "class",
+   "drive/ride",
+   "rigid translate"
+  ],
+  [
+   "fastblur_moving",
+   "C",
+   "overshoot",
+   true,
+   false
+  ],
+  [
+   "fastblur_moving",
+   "C",
+   "blur",
+   false,
+   true
+  ],
+  [
+   "fastsharp_moving",
+   "C",
+   "start_f",
+   2,
+   16
+  ],
+  [
+   "fastsharp_moving",
+   "C",
+   "easing",
+   "ease-in",
+   "linear"
+  ],
+  [
+   "fastsharp_moving",
+   "C",
+   "blur",
+   null,
+   false
+  ],
+  [
+   "flash_moving",
+   "C",
+   "easing",
+   "ease-in",
+   "n/a"
+  ],
+  [
+   "flash_moving",
+   "C",
+   "class",
+   "rigid translate",
+   "other (flash)"
+  ]
+ ],
+ "v4": {
+  "C.blur": {
+   "ok": 44,
+   "n": 46,
+   "rate": 95.7
+  },
+  "C.bounces": {
+   "ok": 45,
+   "n": 46,
+   "rate": 97.8
+  },
+  "C.easing": {
+   "ok": 35,
+   "n": 46,
+   "rate": 76.1
+  },
+  "C.end_f": {
+   "ok": 43,
+   "n": 46,
+   "rate": 93.5
+  },
+  "C.g_Hps2": {
+   "ok": 2,
+   "n": 5,
+   "rate": 40.0
+  },
+  "C.loop_f": {
+   "ok": 8,
+   "n": 9,
+   "rate": 88.9
+  },
+  "C.rot_deg_per_f": {
+   "ok": 5,
+   "n": 10,
+   "rate": 50.0
+  },
+  "C.start_f": {
+   "ok": 44,
+   "n": 46,
+   "rate": 95.7
+  },
+  "C.travel_px": {
+   "ok": 27,
+   "n": 34,
+   "rate": 79.4
+  },
+  "C.ALL": {
+   "ok": 253,
+   "n": 288,
+   "rate": 87.8
+  }
+ },
+ "v4_misses": [
+  [
+   "lin_static",
+   "C",
+   "rot_deg_per_f",
+   0.64,
+   null
+  ],
+  [
+   "lin2s_static",
+   "C",
+   "easing",
+   "ease-in-out",
+   "linear"
+  ],
+  [
+   "lin2s_static",
+   "C",
+   "travel_px",
+   318.8,
+   424.3
+  ],
+  [
+   "lin2s_static",
+   "C",
+   "loop_f",
+   2,
+   null
+  ],
+  [
+   "fall9_static",
+   "C",
+   "easing",
+   "linear",
+   "ease-in"
+  ],
+  [
+   "fall9_static",
+   "C",
+   "rot_deg_per_f",
+   3.43,
+   null
+  ],
+  [
+   "fall9_static",
+   "C",
+   "g_Hps2",
+   5.54,
+   9.0
+  ],
+  [
+   "bounce1_static",
+   "C",
+   "start_f",
+   26,
+   16
+  ],
+  [
+   "bounce1_static",
+   "C",
+   "easing",
+   "ease-in",
+   "linear"
+  ],
+  [
+   "bounce1_static",
+   "C",
+   "bounces",
+   0,
+   1
+  ],
+  [
+   "bounce1_static",
+   "C",
+   "rot_deg_per_f",
+   1.9,
+   null
+  ],
+  [
+   "bounce1_static",
+   "C",
+   "travel_px",
+   434.6,
+   600.0
+  ],
+  [
+   "cycle_static",
+   "C",
+   "easing",
+   "linear",
+   "n/a"
+  ],
+  [
+   "fastsharp_static",
+   "C",
+   "travel_px",
+   697.8,
+   900.0
+  ],
+  [
+   "flash_static",
+   "C",
+   "easing",
+   "linear",
+   "n/a"
+  ],
+  [
+   "ein_moving",
+   "C",
+   "end_f",
+   67,
+   41
+  ],
+  [
+   "ein_moving",
+   "C",
+   "easing",
+   "ease-out",
+   "ease-in"
+  ],
+  [
+   "eout_moving",
+   "C",
+   "travel_px",
+   321.2,
+   405.0
+  ],
+  [
+   "lin2s_moving",
+   "C",
+   "end_f",
+   72,
+   45
+  ],
+  [
+   "lin2s_moving",
+   "C",
+   "easing",
+   "ease-out",
+   "linear"
+  ],
+  [
+   "lin2s_moving",
+   "C",
+   "travel_px",
+   196.8,
+   424.3
+  ],
+  [
+   "rot6_moving",
+   "C",
+   "rot_deg_per_f",
+   3.02,
+   6.0
+  ],
+  [
+   "fall9_moving",
+   "C",
+   "g_Hps2",
+   7.04,
+   9.0
+  ],
+  [
+   "bounce1_moving",
+   "C",
+   "rot_deg_per_f",
+   1.07,
+   null
+  ],
+  [
+   "bounce1_moving",
+   "C",
+   "g_Hps2",
+   4.79,
+   null
+  ],
+  [
+   "bob20_moving",
+   "C",
+   "travel_px",
+   32.4,
+   24.3
+  ],
+  [
+   "cycle_moving",
+   "C",
+   "easing",
+   "linear",
+   "n/a"
+  ],
+  [
+   "fastblur_moving",
+   "C",
+   "end_f",
+   71,
+   27
+  ],
+  [
+   "fastblur_moving",
+   "C",
+   "easing",
+   "ease-out",
+   "linear"
+  ],
+  [
+   "fastblur_moving",
+   "C",
+   "blur",
+   false,
+   true
+  ],
+  [
+   "fastblur_moving",
+   "C",
+   "travel_px",
+   588.5,
+   900.0
+  ],
+  [
+   "fastsharp_moving",
+   "C",
+   "start_f",
+   2,
+   16
+  ],
+  [
+   "fastsharp_moving",
+   "C",
+   "easing",
+   "ease-in",
+   "linear"
+  ],
+  [
+   "fastsharp_moving",
+   "C",
+   "blur",
+   null,
+   false
+  ],
+  [
+   "flash_moving",
+   "C",
+   "easing",
+   "ease-in",
+   "n/a"
+  ]
+ ],
+ "blur_ratios": [
+  [
+   0.0,
+   false,
+   "fastsharp_static",
+   "C"
+  ],
+  [
+   0.512,
+   true,
+   "fastblur_moving",
+   "C"
+  ],
+  [
+   0.607,
+   false,
+   "fall9_static",
+   "C"
+  ],
+  [
+   0.672,
+   false,
+   "fall4_static",
+   "C"
+  ],
+  [
+   0.69,
+   false,
+   "swing_moving",
+   "C"
+  ],
+  [
+   0.775,
+   false,
+   "roll_moving",
+   "C"
+  ],
+  [
+   0.866,
+   false,
+   "eio_static",
+   "C"
+  ],
+  [
+   0.871,
+   false,
+   "bob12s_moving",
+   "C"
+  ],
+  [
+   0.895,
+   false,
+   "fall9_moving",
+   "C"
+  ],
+  [
+   0.925,
+   false,
+   "lin_static",
+   "C"
+  ],
+  [
+   0.937,
+   false,
+   "bob20_moving",
+   "C"
+  ],
+  [
+   0.944,
+   false,
+   "flash_moving",
+   "C"
+  ],
+  [
+   0.954,
+   false,
+   "fall4_moving",
+   "C"
+  ],
+  [
+   0.961,
+   false,
+   "rot6_moving",
+   "C"
+  ],
+  [
+   0.967,
+   false,
+   "rot15_static",
+   "C"
+  ],
+  [
+   0.972,
+   false,
+   "ein_moving",
+   "C"
+  ],
+  [
+   0.978,
+   false,
+   "rot6_static",
+   "C"
+  ],
+  [
+   0.987,
+   false,
+   "eio2s_moving",
+   "C"
+  ],
+  [
+   0.991,
+   false,
+   "bounce1_static",
+   "C"
+  ],
+  [
+   0.992,
+   false,
+   "over_static",
+   "C"
+  ],
+  [
+   0.992,
+   false,
+   "over_moving",
+   "C"
+  ],
+  [
+   0.998,
+   false,
+   "bounce2_moving",
+   "C"
+  ],
+  [
+   1.0,
+   false,
+   "lin2s_moving",
+   "C"
+  ],
+  [
+   1.003,
+   false,
+   "bounce1_moving",
+   "C"
+  ],
+  [
+   1.009,
+   false,
+   "snap_static",
+   "C"
+  ],
+  [
+   1.009,
+   false,
+   "bob12s_static",
+   "C"
+  ],
+  [
+   1.01,
+   false,
+   "eout_static",
+   "C"
+  ],
+  [
+   1.021,
+   false,
+   "ein_static",
+   "C"
+  ],
+  [
+   1.026,
+   false,
+   "eout_moving",
+   "C"
+  ],
+  [
+   1.045,
+   false,
+   "lin_moving",
+   "C"
+  ],
+  [
+   1.045,
+   false,
+   "snap_moving",
+   "C"
+  ],
+  [
+   1.051,
+   false,
+   "lin2s_static",
+   "C"
+  ],
+  [
+   1.064,
+   false,
+   "bob20_static",
+   "C"
+  ],
+  [
+   1.069,
+   false,
+   "eio2s_static",
+   "C"
+  ],
+  [
+   1.081,
+   false,
+   "cycle_static",
+   "C"
+  ],
+  [
+   1.088,
+   false,
+   "eio_moving",
+   "C"
+  ],
+  [
+   1.157,
+   false,
+   "bounce2_static",
+   "C"
+  ],
+  [
+   1.191,
+   false,
+   "cycle_moving",
+   "C"
+  ],
+  [
+   1.382,
+   false,
+   "rot15_moving",
+   "C"
+  ],
+  [
+   1.617,
+   false,
+   "roll_static",
+   "C"
+  ],
+  [
+   1.929,
+   true,
+   "fastblur_static",
+   "C"
+  ]
+ ]
+}

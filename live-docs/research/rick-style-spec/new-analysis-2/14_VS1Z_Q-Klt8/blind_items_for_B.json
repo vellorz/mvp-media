@@ -1,0 +1,988 @@
+{
+ "video": "14_VS1Z_Q-Klt8",
+ "actions": [
+  {
+   "id": 0,
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "talk-gesture",
+   "window": [
+    86,
+    113
+   ],
+   "note": ""
+  },
+  {
+   "id": 1,
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "point",
+   "window": [
+    90,
+    116
+   ],
+   "note": ""
+  },
+  {
+   "id": 2,
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "talk-gesture",
+   "window": [
+    105,
+    133
+   ],
+   "note": ""
+  },
+  {
+   "id": 3,
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "drop",
+   "window": [
+    110,
+    137
+   ],
+   "note": ""
+  },
+  {
+   "id": 4,
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "emote (arms)",
+   "window": [
+    129,
+    156
+   ],
+   "note": ""
+  },
+  {
+   "id": 5,
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "turn",
+   "window": [
+    132,
+    160
+   ],
+   "note": ""
+  },
+  {
+   "id": 6,
+   "shot_start": 93,
+   "character": "emperor",
+   "class": "emote (arms)",
+   "window": [
+    172,
+    198
+   ],
+   "note": ""
+  },
+  {
+   "id": 7,
+   "shot_start": 93,
+   "character": "emperor",
+   "class": "react (body)",
+   "window": [
+    173,
+    208
+   ],
+   "note": ""
+  },
+  {
+   "id": 8,
+   "shot_start": 93,
+   "character": "emperor",
+   "class": "other (laugh sway)",
+   "window": [
+    184,
+    236
+   ],
+   "note": ""
+  },
+  {
+   "id": 9,
+   "shot_start": 93,
+   "character": "guard left",
+   "class": "react (body)",
+   "window": [
+    174,
+    236
+   ],
+   "note": ""
+  },
+  {
+   "id": 10,
+   "shot_start": 93,
+   "character": "guard right",
+   "class": "react (body)",
+   "window": [
+    174,
+    236
+   ],
+   "note": ""
+  },
+  {
+   "id": 11,
+   "shot_start": 404,
+   "character": "EMP",
+   "class": "point",
+   "window": [
+    416,
+    443
+   ],
+   "note": ""
+  },
+  {
+   "id": 12,
+   "shot_start": 404,
+   "character": "EMP",
+   "class": "other (arm down)",
+   "window": [
+    455,
+    482
+   ],
+   "note": ""
+  },
+  {
+   "id": 13,
+   "shot_start": 404,
+   "character": "EMP",
+   "class": "other (fist to belt)",
+   "window": [
+    501,
+    528
+   ],
+   "note": ""
+  },
+  {
+   "id": 14,
+   "shot_start": 534,
+   "character": "OFF",
+   "class": "other (doze slump, time-lapse)",
+   "window": [
+    528,
+    558
+   ],
+   "note": ""
+  },
+  {
+   "id": 15,
+   "shot_start": 534,
+   "character": "OFF",
+   "class": "react (body)",
+   "window": [
+    558,
+    593
+   ],
+   "note": ""
+  },
+  {
+   "id": 16,
+   "shot_start": 534,
+   "character": "OFF",
+   "class": "emote (arms)",
+   "window": [
+    560,
+    589
+   ],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "shot_start": 674,
+   "character": "CR",
+   "class": "react (body)",
+   "window": [
+    675,
+    707
+   ],
+   "note": ""
+  },
+  {
+   "id": 18,
+   "shot_start": 674,
+   "character": "CL",
+   "class": "fall",
+   "window": [
+    685,
+    720
+   ],
+   "note": ""
+  },
+  {
+   "id": 19,
+   "shot_start": 721,
+   "character": "EMP",
+   "class": "other (lean)",
+   "window": [
+    733,
+    762
+   ],
+   "note": ""
+  },
+  {
+   "id": 20,
+   "shot_start": 779,
+   "character": "emperor",
+   "class": "lift",
+   "window": [
+    778,
+    808
+   ],
+   "note": ""
+  },
+  {
+   "id": 21,
+   "shot_start": 805,
+   "character": "inventor",
+   "class": "fall",
+   "window": [
+    797,
+    843
+   ],
+   "note": ""
+  },
+  {
+   "id": 22,
+   "shot_start": 888,
+   "character": "inventor",
+   "class": "pull",
+   "window": [
+    885,
+    963
+   ],
+   "note": ""
+  },
+  {
+   "id": 23,
+   "shot_start": 990,
+   "character": "inventor",
+   "class": "stand-up",
+   "window": [
+    1042,
+    1067
+   ],
+   "note": ""
+  },
+  {
+   "id": 24,
+   "shot_start": 990,
+   "character": "inventor",
+   "class": "jump",
+   "window": [
+    1071,
+    1101
+   ],
+   "note": ""
+  },
+  {
+   "id": 25,
+   "shot_start": 990,
+   "character": "inventor",
+   "class": "emote (arms)",
+   "window": [
+    1077,
+    1117
+   ],
+   "note": ""
+  },
+  {
+   "id": 26,
+   "shot_start": 1114,
+   "character": "inventor",
+   "class": "run",
+   "window": [
+    1107,
+    1179
+   ],
+   "note": ""
+  },
+  {
+   "id": 27,
+   "shot_start": 1111,
+   "character": "INV",
+   "class": "other (arrival at bars / approach)",
+   "window": [
+    1156,
+    1183
+   ],
+   "note": ""
+  },
+  {
+   "id": 28,
+   "shot_start": 1111,
+   "character": "INV",
+   "class": "turn",
+   "window": [
+    1158,
+    1182
+   ],
+   "note": ""
+  },
+  {
+   "id": 29,
+   "shot_start": 1213,
+   "character": "GA",
+   "class": "talk-gesture",
+   "window": [
+    1223,
+    1247
+   ],
+   "note": ""
+  },
+  {
+   "id": 30,
+   "shot_start": 1213,
+   "character": "GB",
+   "class": "turn",
+   "window": [
+    1246,
+    1270
+   ],
+   "note": ""
+  },
+  {
+   "id": 31,
+   "shot_start": 1307,
+   "character": "INV",
+   "class": "walk",
+   "window": [
+    1295,
+    1390
+   ],
+   "note": ""
+  },
+  {
+   "id": 32,
+   "shot_start": 1379,
+   "character": "INV",
+   "class": "turn",
+   "window": [
+    1385,
+    1409
+   ],
+   "note": ""
+  },
+  {
+   "id": 33,
+   "shot_start": 1379,
+   "character": "INV",
+   "class": "turn",
+   "window": [
+    1404,
+    1428
+   ],
+   "note": ""
+  },
+  {
+   "id": 34,
+   "shot_start": 1466,
+   "character": "spider",
+   "class": "other (pop-in on thread)",
+   "window": [
+    1586,
+    1610
+   ],
+   "note": ""
+  },
+  {
+   "id": 35,
+   "shot_start": 1466,
+   "character": "spider",
+   "class": "other (idle leg wiggle)",
+   "window": [
+    1586,
+    1626
+   ],
+   "note": ""
+  },
+  {
+   "id": 36,
+   "shot_start": 1466,
+   "character": "spider",
+   "class": "other (yanked up on thread, exit)",
+   "window": [
+    1603,
+    1629
+   ],
+   "note": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": 0,
+   "label": "inventor (blue robe, hair bun + gold hairpin)",
+   "measure_frame": 97
+  },
+  {
+   "id": 1,
+   "label": "emperor (mian-guan crown, moustache, purple robe)",
+   "measure_frame": 176
+  },
+  {
+   "id": 2,
+   "label": "guard left (scale-mail, red skirt, spear)",
+   "measure_frame": 215
+  },
+  {
+   "id": 3,
+   "label": "guard right (same design as guard left)",
+   "measure_frame": 215
+  },
+  {
+   "id": 4,
+   "label": "EMP emperor",
+   "measure_frame": 744
+  },
+  {
+   "id": 5,
+   "label": "OFF sleeping official (blue robe, topknot)",
+   "measure_frame": 585
+  },
+  {
+   "id": 6,
+   "label": "SRV green-robed servant (BG, red headband)",
+   "measure_frame": 585
+  },
+  {
+   "id": 7,
+   "label": "CL courtier left (purple robe, black hat red band)",
+   "measure_frame": 690
+  },
+  {
+   "id": 8,
+   "label": "GD helmeted guard (grey helmet, red plume)",
+   "measure_frame": 690
+  },
+  {
+   "id": 9,
+   "label": "CR courtier right (yellow face, black hat gold band, green robe)",
+   "measure_frame": 690
+  },
+  {
+   "id": 10,
+   "label": "CM courtier middle (small white face, sweat drop)",
+   "measure_frame": 690
+  },
+  {
+   "id": 11,
+   "label": "emperor",
+   "measure_frame": 790
+  },
+  {
+   "id": 12,
+   "label": "inventor",
+   "measure_frame": 1105
+  },
+  {
+   "id": 13,
+   "label": "peasant_brown",
+   "measure_frame": 840
+  },
+  {
+   "id": 14,
+   "label": "peasant_blue",
+   "measure_frame": 840
+  },
+  {
+   "id": 15,
+   "label": "INV inventor",
+   "measure_frame": 1345
+  },
+  {
+   "id": 16,
+   "label": "GA guard A",
+   "measure_frame": 1225
+  },
+  {
+   "id": 17,
+   "label": "GB guard B",
+   "measure_frame": 1290
+  },
+  {
+   "id": 18,
+   "label": "spider",
+   "measure_frame": 1606
+  }
+ ],
+ "assets": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "object": "pole holding bronze ball",
+   "window": [
+    29,
+    55
+   ]
+  },
+  {
+   "id": 1,
+   "shot_start": 1,
+   "object": "glint star on ball/teeth",
+   "window": [
+    42,
+    70
+   ]
+  },
+  {
+   "id": 2,
+   "shot_start": 1,
+   "object": "brazier flames (BG)",
+   "window": [
+    1,
+    104
+   ]
+  },
+  {
+   "id": 3,
+   "shot_start": 93,
+   "object": "ball (flat 2D disc, dashed outline, ghost trail)",
+   "window": [
+    107,
+    142
+   ]
+  },
+  {
+   "id": 4,
+   "shot_start": 93,
+   "object": "speed lines (white radial strokes)",
+   "window": [
+    131,
+    168
+   ]
+  },
+  {
+   "id": 5,
+   "shot_start": 225,
+   "object": "dust specks (white floating dots)",
+   "window": [
+    358,
+    401
+   ]
+  },
+  {
+   "id": 6,
+   "shot_start": 534,
+   "object": "time-lapse ghost figures (motion-blurred passers-by, right side)",
+   "window": [
+    526,
+    556
+   ]
+  },
+  {
+   "id": 7,
+   "shot_start": 534,
+   "object": "cobweb / pigeon / stubble / light streaks fade in (time-lapse)",
+   "window": [
+    532,
+    563
+   ]
+  },
+  {
+   "id": 8,
+   "shot_start": 534,
+   "object": "gold ball from dragon mouth into frog mouth",
+   "window": [
+    547,
+    581
+   ]
+  },
+  {
+   "id": 9,
+   "shot_start": 534,
+   "object": "impact burst (white 2D teardrop ticks + 4-point sparkle) at frog mouth",
+   "window": [
+    558,
+    588
+   ]
+  },
+  {
+   "id": 10,
+   "shot_start": 534,
+   "object": "pigeon takes off from jar and flies out top-left",
+   "window": [
+    558,
+    596
+   ]
+  },
+  {
+   "id": 11,
+   "shot_start": 534,
+   "object": "white flecks/feathers drifting down in front of jar",
+   "window": [
+    559,
+    604
+   ]
+  },
+  {
+   "id": 12,
+   "shot_start": 612,
+   "object": "fly lands on wine surface",
+   "window": [
+    606,
+    636
+   ]
+  },
+  {
+   "id": 13,
+   "shot_start": 674,
+   "object": "brazier fire and candle flames",
+   "window": [
+    662,
+    738
+   ]
+  },
+  {
+   "id": 14,
+   "shot_start": 779,
+   "object": "goblet in emperor hand",
+   "window": [
+    778,
+    808
+   ]
+  },
+  {
+   "id": 15,
+   "shot_start": 805,
+   "object": "thrown inventor (as projectile)",
+   "window": [
+    797,
+    843
+   ]
+  },
+  {
+   "id": 16,
+   "shot_start": 805,
+   "object": "jar on cart (appears in gateway)",
+   "window": [
+    819,
+    843
+   ]
+  },
+  {
+   "id": 17,
+   "shot_start": 805,
+   "object": "landing dust cloud",
+   "window": [
+    818,
+    884
+   ]
+  },
+  {
+   "id": 18,
+   "shot_start": 805,
+   "object": "gate doors",
+   "window": [
+    854,
+    885
+   ]
+  },
+  {
+   "id": 19,
+   "shot_start": 805,
+   "object": "chicken lower right",
+   "window": [
+    801,
+    899
+   ]
+  },
+  {
+   "id": 20,
+   "shot_start": 888,
+   "object": "cart with jar dragged uphill",
+   "window": [
+    885,
+    963
+   ]
+  },
+  {
+   "id": 21,
+   "shot_start": 888,
+   "object": "bird flock (far sky)",
+   "window": [
+    905,
+    967
+   ]
+  },
+  {
+   "id": 22,
+   "shot_start": 952,
+   "object": "campfire flames",
+   "window": [
+    945,
+    1002
+   ]
+  },
+  {
+   "id": 23,
+   "shot_start": 990,
+   "object": "floating Z letters (snore)",
+   "window": [
+    984,
+    1047
+   ]
+  },
+  {
+   "id": 24,
+   "shot_start": 990,
+   "object": "bronze ball #1 (right dragon -> frog)",
+   "window": [
+    1007,
+    1043
+   ]
+  },
+  {
+   "id": 25,
+   "shot_start": 990,
+   "object": "bronze ball #2 (left dragon -> frog)",
+   "window": [
+    1031,
+    1063
+   ]
+  },
+  {
+   "id": 26,
+   "shot_start": 990,
+   "object": "remaining balls (all eight at once)",
+   "window": [
+    1059,
+    1092
+   ]
+  },
+  {
+   "id": 27,
+   "shot_start": 990,
+   "object": "bat/bird flock from tree",
+   "window": [
+    1071,
+    1123
+   ]
+  },
+  {
+   "id": 28,
+   "shot_start": 990,
+   "object": "hair spikes (secondary on jump)",
+   "window": [
+    1072,
+    1101
+   ]
+  },
+  {
+   "id": 29,
+   "shot_start": 1114,
+   "object": "wall torches",
+   "window": [
+    1107,
+    1179
+   ]
+  },
+  {
+   "id": 30,
+   "shot_start": 1114,
+   "object": "lantern in inventor hand",
+   "window": [
+    1113,
+    1179
+   ]
+  },
+  {
+   "id": 31,
+   "shot_start": 1111,
+   "object": "wall torches",
+   "window": [
+    1156,
+    1224
+   ]
+  },
+  {
+   "id": 32,
+   "shot_start": 1111,
+   "object": "sweat drop",
+   "window": [
+    1156,
+    1180
+   ]
+  },
+  {
+   "id": 33,
+   "shot_start": 1213,
+   "object": "wall torches + brazier",
+   "window": [
+    1201,
+    1318
+   ]
+  },
+  {
+   "id": 34,
+   "shot_start": 1307,
+   "object": "lantern in hand",
+   "window": [
+    1299,
+    1390
+   ]
+  },
+  {
+   "id": 35,
+   "shot_start": 1379,
+   "object": "palace tower topple",
+   "window": [
+    1386,
+    1416
+   ]
+  },
+  {
+   "id": 36,
+   "shot_start": 1379,
+   "object": "impact dust burst (toon puffs)",
+   "window": [
+    1393,
+    1432
+   ]
+  },
+  {
+   "id": 37,
+   "shot_start": 1379,
+   "object": "smoke column",
+   "window": [
+    1394,
+    1469
+   ]
+  },
+  {
+   "id": 38,
+   "shot_start": 1379,
+   "object": "debris chunks",
+   "window": [
+    1394,
+    1469
+   ]
+  },
+  {
+   "id": 39,
+   "shot_start": 1379,
+   "object": "ground dust wave",
+   "window": [
+    1394,
+    1430
+   ]
+  },
+  {
+   "id": 40,
+   "shot_start": 1379,
+   "object": "bird flock",
+   "window": [
+    1406,
+    1442
+   ]
+  },
+  {
+   "id": 41,
+   "shot_start": 1379,
+   "object": "dust whiteout haze (join bridge)",
+   "window": [
+    1441,
+    1469
+   ]
+  },
+  {
+   "id": 42,
+   "shot_start": 1458,
+   "object": "floating dust motes",
+   "window": [
+    1450,
+    1568
+   ]
+  },
+  {
+   "id": 43,
+   "shot_start": 1466,
+   "object": "rod crank / lever at rod foot",
+   "window": [
+    1629,
+    1656
+   ]
+  },
+  {
+   "id": 44,
+   "shot_start": 1466,
+   "object": "dust motes in lamp beams",
+   "window": [
+    1545,
+    1678
+   ]
+  },
+  {
+   "id": 45,
+   "shot_start": 1673,
+   "object": "bronze ball (diam ~115 px)",
+   "window": [
+    1705,
+    1746
+   ]
+  },
+  {
+   "id": 46,
+   "shot_start": 1755,
+   "object": "rockslide dust cloud on mountain peak",
+   "window": [
+    1757,
+    1802
+   ]
+  },
+  {
+   "id": 47,
+   "shot_start": 1755,
+   "object": "first ball drop (centre-left dragon)",
+   "window": [
+    1797,
+    1829
+   ]
+  },
+  {
+   "id": 48,
+   "shot_start": 1755,
+   "object": "remaining balls dropping from several dragons, staggered",
+   "window": [
+    1813,
+    1848
+   ]
+  },
+  {
+   "id": 49,
+   "shot_start": 1755,
+   "object": "ground crack lines + dust puffs at jar base",
+   "window": [
+    1826,
+    1859
+   ]
+  },
+  {
+   "id": 50,
+   "shot_start": 1858,
+   "object": "cut-away earth cross-section panel rising from bottom edge",
+   "window": [
+    1846,
+    1877
+   ]
+  },
+  {
+   "id": 51,
+   "shot_start": 1858,
+   "object": "glowing fault crack + bloom",
+   "window": [
+    1846,
+    1957
+   ]
+  },
+  {
+   "id": 52,
+   "shot_start": 1858,
+   "object": "dust/smoke rising over ruined town",
+   "window": [
+    1846,
+    1957
+   ]
+  }
+ ]
+}

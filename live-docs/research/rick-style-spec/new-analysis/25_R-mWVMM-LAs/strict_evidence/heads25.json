@@ -1,0 +1,134 @@
+{
+ "1": {
+  "frame": 13,
+  "bbox": [
+   340,
+   690,
+   700,
+   1010
+  ],
+  "note": "hero; hair bun/headband on top, dark night ground on both sides"
+ },
+ "3": {
+  "frame": 324,
+  "bbox": [
+   550,
+   850,
+   840,
+   1150
+  ],
+  "note": "captain (240 px fill) vs hero 201 px; top scan on the hat brim (excluded)",
+  "exclude": [
+   "top"
+  ]
+ },
+ "4": {
+  "frame": 423,
+  "bbox": [
+   520,
+   580,
+   810,
+   880
+  ],
+  "note": "captain (334 px fill) vs hero 300 px; left cheek line runs into the black sideburn hair, top on the hat brim (both excluded)",
+  "exclude": [
+   "left",
+   "top"
+  ]
+ },
+ "5": {
+  "frame": 508,
+  "bbox": [
+   270,
+   690,
+   540,
+   980
+  ],
+  "note": "captain; top scan on the hat brim (excluded)",
+  "exclude": [
+   "top"
+  ]
+ },
+ "6": {
+  "frame": 560,
+  "bbox": [
+   720,
+   950,
+   970,
+   1190
+  ],
+  "note": "captain (229 px) vs hero 185 px"
+ },
+ "7": {
+  "frame": 584,
+  "bbox": [
+   370,
+   780,
+   570,
+   1000
+  ],
+  "note": "hero; left scan at the black hair that hangs down the side (excluded)",
+  "exclude": [
+   "left"
+  ]
+ },
+ "9": {
+  "frame": 1016,
+  "bbox": [
+   390,
+   750,
+   790,
+   1130
+  ],
+  "note": "soldier with sword; dark hair/night on all sides"
+ },
+ "10": {
+  "frame": 1118,
+  "bbox": [
+   640,
+   800,
+   880,
+   1130
+  ],
+  "note": "bandaged soldier (261 px) vs bandana soldier 246 px; left cheek line runs into the black pot / neighbour (excluded); top scan is a dark bandage stroke with light on both sides (kept by convention)",
+  "exclude": [
+   "left"
+  ]
+ },
+ "12": {
+  "frame": 1682,
+  "bbox": [
+   430,
+   840,
+   640,
+   1010
+  ],
+  "note": "samurai in helmet; top scan on the eyebrows (excluded)",
+  "exclude": [
+   "top"
+  ]
+ },
+ "13": {
+  "frame": 1757,
+  "bbox": [
+   170,
+   1090,
+   370,
+   1280
+  ],
+  "note": "captain left (149 px fill) vs hero 147 px fill (both unreadable outlines; near tie)"
+ },
+ "8": {
+  "frame": 820,
+  "bbox": [
+   560,
+   500,
+   900,
+   820
+  ],
+  "exclude": [
+   "left"
+  ],
+  "note": "tall soldier; alt frame f820 because at mid f779 a spear crosses the face and splits the fill (f779 fill 12.8 % = visible part only); left scan at f820 lies on the black hair wedge (excluded)"
+ }
+}

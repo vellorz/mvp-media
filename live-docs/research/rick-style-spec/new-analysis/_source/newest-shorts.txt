@@ -1,0 +1,22 @@
+﻿yt-dlp : WARNING: Your yt-dlp version (2026.08.19) is older than 90 days!
+At line:7 char:1
++ yt-dlp --no-cache-dir --flat-playlist --playlist-end 12 --print "%(id ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Your y...r than 90 days!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+         It is strongly recommended to always use the latest version.
+         You installed yt-dlp with pip or using the wheel from PyPi; Use that to update.
+         To suppress this warning, add --no-update to your command/config.
+R-mWVMM-LAs|Why Samurai Feared The Flying Thunder|1000000|NA
+aD73kaL_PtY|The Instinct That Makes You Crash|10000000|NA
+TRUkQ1wbV2E|How Mine Salting Worked|6700000|NA
+i4hYq1oSXTg|How One Cart Stopped an Entire Army|9200000|NA
+e9NoHjAXYIY|Why Drivers Started Filming The Road|4700000|NA
+QlDPMzGmYac|This Shape Saved Roller Coasters|12000000|NA
+HxqtHI62otM|The Pink Prison Cell Experiment|11000000|NA
+7xS87iActkU|Why Perfect Railroads Don't Work|30000000|NA
+Mz72MuPgnGY|Why Sailors Carried Storm Oil|16000000|NA
+5WMQhPObNqQ|How a Mirror Rigged a Horse Race|5600000|NA
+ZDy3xXA2iHk|The Town Built Around a Button|3800000|NA
+LC8hYwUZ-kU|Why the Second Draw Always Wins|9800000|NA

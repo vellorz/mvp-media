@@ -1,0 +1,102 @@
+{"action_records": 347, "lipsync_records": 26, "asset_records": 414, "mapped_to_vocab": 227, "named_other": 146, "unnamed": 0}
+walk      28 vids=7 evident    {'snap': 6, 'redraw (new drawing per frame)': 6, 'face change': 17, 'blink': 5, 'cycle': 17, 'tween': 3, 'mouth change': 1}
+run        1 vids=1 thin       {'cycle': 1, 'face change': 1}
+sneak      0 vids=0 absent     {}
+stumble    1 vids=1 thin       {'snap': 1, 'redraw (new drawing per frame)': 1, 'face change': 1}
+turn      32 vids=7 evident    {'snap': 30, 'face change': 29, 'blink': 5, 'redraw (new drawing per frame)': 3, 'mouth change': 1, 'tween': 2}
+push       3 vids=3 evident    {'snap': 2, 'redraw (new drawing per frame)': 2, 'tween': 1, 'face change': 2}
+pull       8 vids=5 evident    {'snap': 4, 'cycle': 2, 'face change': 6, 'redraw (new drawing per frame)': 2, 'tween': 2}
+carry      1 vids=1 thin       {'cycle': 1, 'face change': 1, 'blink': 1}
+hold      10 vids=5 evident    {'face change': 7, 'blink': 2, 'mouth change': 1, 'snap': 1}
+lift      21 vids=6 evident    {'snap': 9, 'face change': 9, 'blink': 2, 'mouth change': 5, 'tween': 12, 'redraw (new drawing per frame)': 3}
+drop       3 vids=2 evident    {'snap': 2, 'face change': 1, 'tween': 1, 'redraw (new drawing per frame)': 1}
+throw      6 vids=5 evident    {'snap': 3, 'tween': 1, 'face change': 4, 'blink': 2, 'cycle': 2, 'redraw (new drawing per frame)': 1}
+catch      2 vids=1 thin       {'snap': 2, 'face change': 1}
+point      9 vids=5 evident    {'snap': 8, 'gesture': 9, 'face change': 6, 'mouth change': 4, 'blink': 1, 'tween': 1}
+wave       1 vids=1 thin       {'tween': 1, 'face change': 1, 'gesture': 1}
+sit        3 vids=2 evident    {'tween': 2, 'snap': 1, 'face change': 1}
+stand     12 vids=5 evident    {'snap': 6, 'face change': 11, 'blink': 2, 'tween': 6}
+fall       7 vids=4 evident    {'tween': 6, 'face change': 3, 'snap': 1, 'redraw (new drawing per frame)': 1}
+recoil     4 vids=2 evident    {'snap': 2, 'face change': 4, 'tween': 1, 'blink': 1, 'redraw (new drawing per frame)': 1}
+react     26 vids=7 evident    {'snap': 12, 'face change': 24, 'tween': 11, 'blink': 7, 'cycle': 3, 'mouth change': 1}
+talk      39 vids=7 evident    {'tween': 3, 'face change': 38, 'gesture': 13, 'snap': 10, 'mouth change': 36, 'redraw (new drawing per frame)': 6, 'blink': 4}
+emote     10 vids=5 evident    {'tween': 1, 'face change': 9, 'gesture': 10, 'cycle': 1, 'snap': 7, 'redraw (new drawing per frame)': 2, 'blink': 4}
+--- other named
+other: use tool (saw/drill/crank)          6 vids=3 evident
+other: lean                                9 vids=6 evident
+other: reach/grab                         23 vids=6 evident
+other: lower                              14 vids=6 evident
+other: pose change                         5 vids=3 evident
+other: strike/hit                          7 vids=5 evident
+other: idle sway                           3 vids=2 evident
+other: wipe brow                           1 vids=1 thin
+other: exit (glide / yanked)               3 vids=3 evident
+other: pose hold                          16 vids=3 evident
+other: twirl / re-pose prop                2 vids=1 thin
+other: jump                                8 vids=5 evident
+other: vibrate                             1 vids=1 thin
+other: show object                         2 vids=2 thin
+other: open                                1 vids=1 thin
+other: leg swing                           2 vids=1 thin
+other: pop in / enter                      9 vids=4 evident
+other: pour                                1 vids=1 thin
+other: ride                                4 vids=2 evident
+other: climb                               5 vids=3 evident
+other: duck (drop out of view)             4 vids=2 evident
+other: set down                            1 vids=1 thin
+other: blow                                1 vids=1 thin
+other: lie down                            2 vids=2 thin
+other: hand over                           3 vids=2 evident
+other: dragged                             1 vids=1 thin
+other: ring bell                           1 vids=1 thin
+other: write                               1 vids=1 thin
+other: nod/shake head                      1 vids=1 thin
+other: rock (chair)                        4 vids=2 evident
+other: dig                                 1 vids=1 thin
+other: doze                                1 vids=1 thin
+other: crouch / place                      1 vids=1 thin
+other: steer                               2 vids=1 thin
+--- asset types
+vehicles          33 vids=5 evident {'drives': 20, 'rotates': 3, 'falls': 2, 'drifts / bobs': 3, 'wobbles / springs': 3, 'state swap / other: stepped state swap': 1, 'bounces': 1}
+smoke             33 vids=6 evident {'flows': 18, 'drifts / bobs': 6, 'loops': 1, 'bursts (particles)': 6, 'scale pops': 1, 'state swap / other: layer swap': 1}
+particles         62 vids=7 evident {'bursts (particles)': 39, 'drifts / bobs': 8, 'scale pops': 4, 'falls': 2, 'flows': 8, 'slides (rigid translate)': 1}
+cloth / hair      11 vids=4 evident {'flaps (sways)': 8, 'scale pops': 1, 'drifts / bobs': 2}
+objects           74 vids=7 evident {'sways / swings': 12, 'falls': 17, 'slides (rigid translate)': 8, 'rolls (rotates)': 4, 'wobbles / springs': 3, 'scale pops': 6, 'rotates': 20, 'flows': 1, 'shatters': 1, 'light / colour change': 1, 'appears (pop / fade / grow)': 1}
+props             75 vids=7 evident {'falls': 17, 'slides (rigid translate)': 23, 'rotates': 14, 'rolls (rotates)': 1, 'sways / swings': 8, 'scale pops': 4, 'drifts / bobs': 3, 'bounces': 1, 'loops': 1, 'appears (pop / fade / grow)': 2, 'wobbles / springs': 1}
+2D FX / light / fire  74 vids=7 evident {'flows': 5, 'light / colour change': 17, 'bursts (particles)': 15, 'state swap / other: 1-3 f line glitch': 1, 'scale pops': 12, 'loops': 17, 'appears (pop / fade / grow)': 1, 'drifts / bobs': 2, 'falls': 1, 'slides (rigid translate)': 1, 'rotates': 1, 'state swap / other: shaped iris': 1}
+animals            9 vids=4 evident {'drifts / bobs': 2, 'slides (rigid translate)': 3, 'loops': 2, 'bursts (particles)': 1, 'crowd loop': 1}
+water / liquid    36 vids=4 evident {'flows': 18, 'bursts (particles)': 6, 'scale pops': 2, 'loops': 4, 'slides (rigid translate)': 3, 'wobbles / springs': 1, 'drives': 1, 'falls': 1}
+crowds             4 vids=4 evident {'crowd loop': 3, 'slides (rigid translate)': 1}
+characters as objects   3 vids=3 evident {'slides (rigid translate)': 1, 'falls': 2}
+--- asset behaviours
+drives                        21 vids=5 evident
+flows                         50 vids=6 evident
+bursts (particles)            67 vids=7 evident
+flaps (sways)                  8 vids=3 evident
+sways / swings                20 vids=6 evident
+falls                         42 vids=7 evident
+drifts / bobs                 26 vids=7 evident
+slides (rigid translate)      41 vids=7 evident
+loops                         25 vids=6 evident
+rotates                       38 vids=7 evident
+rolls (rotates)                5 vids=2 evident
+crowd loop                     4 vids=4 evident
+light / colour change         18 vids=5 evident
+wobbles / springs              8 vids=4 evident
+scale pops                    30 vids=6 evident
+state swap / other: 1-3 f line glitch   1 vids=1 thin
+bounces                        2 vids=2 thin
+appears (pop / fade / grow)    4 vids=2 evident
+shatters                       1 vids=1 thin
+state swap / other: layer swap   1 vids=1 thin
+state swap / other: stepped state swap   1 vids=1 thin
+state swap / other: shaped iris   1 vids=1 thin
+quotes from frame-log: actions 346/373, assets 409/414
+03_7xS87iActkU: merged actions 57 vs parts 57; assets 58 vs parts 58
+12_0m6G8pDtzNs: merged actions 55 vs parts 55; assets 35 vs parts 35
+04_Mz72MuPgnGY: merged actions 43 vs parts 43; assets 65 vs parts 65
+10_GM9UKnZ6JFw: merged actions 52 vs parts 52; assets 41 vs parts 41
+14_VS1Z_Q-Klt8: merged actions 37 vs parts 37; assets 53 vs parts 53
+22_i4hYq1oSXTg: merged actions 64 vs parts 64; assets 64 vs parts 64
+24_aD73kaL_PtY: merged actions 39 vs parts 39; assets 98 vs parts 98
+{'face_change_events_total': 868, 'face_change_events_per_video': {'03_7xS87iActkU': 136, '12_0m6G8pDtzNs': 133, '04_Mz72MuPgnGY': 106, '10_GM9UKnZ6JFw': 134, '14_VS1Z_Q-Klt8': 162, '22_i4hYq1oSXTg': 116, '24_aD73kaL_PtY': 81}, 'blink_like_face_events_total': 127, 'blink_like_per_video': {'03_7xS87iActkU': 20, '12_0m6G8pDtzNs': 9, '04_Mz72MuPgnGY': 18, '10_GM9UKnZ6JFw': 35, '14_VS1Z_Q-Klt8': 22, '22_i4hYq1oSXTg': 12, '24_aD73kaL_PtY': 11}, 'lipsync_records_total': 26}

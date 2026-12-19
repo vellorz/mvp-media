@@ -1,0 +1,877 @@
+{
+ "video": "21_e9NoHjAXYIY",
+ "method": "strict_design.py + verify-definitions.md",
+ "tool": "/mnt/project-files/modern-vista-social/research/rick-style-spec/new-analysis/_tools/strict_design.py (unchanged)",
+ "conventions": "mid-shot frame of the clean range (joins.verified.csv); alternative frame only when the mid frame has no character / the head is occluded; head = largest real head chosen by eye (all candidates measured, largest fill kept), bbox given to the tool, every scan checked on a 4x zoom crop, scans on headwear/hair/adjacent objects/neighbouring heads excluded with --exclude (never typed in); captions whose only tall letter is f are swapped for the nearest caption in the shot with a capital or h,t,l,k,b,d; shot size by strict outer head width: CU >= 35 % W, MS 15-35 % W, WS < 15 % W",
+ "shots": [
+  {
+   "shot": 1,
+   "start_f": 1,
+   "end_f": 37,
+   "frame": 19,
+   "cap_frame": 19,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "the",
+   "caption_words": 1,
+   "head_outer_px": 347,
+   "head_outer_pctW": 32.13,
+   "head_fill_pctW": 32.13,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "MS",
+   "mean_luma": 0.335,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 0,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [54], x-height ref 41 px, 3 glyphs | head bbox [80, 380, 500, 760] at f19: hero driver; left edge on brown hair, right cheek line runs into the dark door pillar, top is hair. Scans (left, right, top) raw: left 114 rejected: run hits window end / frame edge; right 25 rejected: colour change inside run (hair/shadow/other object); top 64 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[5, 37]]; all moves [(5, 37, 'fast')]; median bg speed 3.75 px/f (top-third 3.309, side strips 5.65)"
+  },
+  {
+   "shot": 2,
+   "start_f": 38,
+   "end_f": 99,
+   "frame": 68,
+   "cap_frame": 68,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "behind",
+   "caption_words": 1,
+   "head_outer_px": 106,
+   "head_outer_pctW": 9.81,
+   "head_fill_pctW": 9.81,
+   "outline_scans_px": [
+    3,
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "WS",
+   "mean_luma": 0.544,
+   "cam_fast_moves": 2,
+   "cam_all_moves": 2,
+   "cam_longest_static_f": 7,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [54, 54], x-height ref 40 px, 6 glyphs | head bbox [940, 850, 1080, 970] at f68: red-car driver in the car window [uncertain: fill leaks into the white window frame, face partly hidden by the pillar]; SUV driver smaller. Scans (left, right, top) raw: left 3; right None rejected: frame edge; top 21 rejected: run too long. Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | tool flag: fill touches the grown search box (leak) [uncertain] | camera fast runs [[39, 53], [59, 86]]; all moves [(39, 53, 'fast'), (59, 86, 'fast')]; median bg speed 2.39 px/f (top-third 1.448, side strips 2.57)"
+  },
+  {
+   "shot": 3,
+   "start_f": 100,
+   "end_f": 142,
+   "frame": 121,
+   "cap_frame": 121,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "into his bumper.",
+   "caption_words": 3,
+   "head_outer_px": 167,
+   "head_outer_pctW": 15.46,
+   "head_fill_pctW": 15.46,
+   "outline_scans_px": [
+    "x",
+    10,
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "MS",
+   "mean_luma": 0.501,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 16,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [54, 54, 53], x-height ref 40 px, 14 glyphs | head bbox [350, 280, 510, 440] at f121: SUV driver behind windscreen; top scan lies on the brown hair fringe (excluded); left on dark seat. Scans (left, right, top) raw: left 57 rejected: run hits window end; right 10; top 5 rejected: excluded by analyst on visual check (). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[121, 136]]; all moves [(121, 136, 'fast')]; median bg speed 0.28 px/f (top-third 0.04, side strips 0.279)"
+  },
+  {
+   "shot": 4,
+   "start_f": 150,
+   "end_f": 209,
+   "frame": 179,
+   "cap_frame": 179,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "his neck",
+   "caption_words": 2,
+   "head_outer_px": 98,
+   "head_outer_pctW": 9.07,
+   "head_fill_pctW": 7.96,
+   "outline_scans_px": [
+    5,
+    3,
+    "x"
+   ],
+   "outline_px": 4.0,
+   "shot_size": "WS",
+   "mean_luma": 0.462,
+   "cam_fast_moves": 0,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 18,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [54, 54], x-height ref 40 px, 7 glyphs | head bbox [350, 520, 470, 640] at f179: hero standing on the road; top on hair. Scans (left, right, top) raw: left 5; right 3; top 14 rejected: run too long. Outer width method: fill width + left and right cheek runs | camera fast runs []; all moves [(151, 191, 'drift')]; median bg speed 1.25 px/f (top-third 0.349, side strips 0.502)"
+  },
+  {
+   "shot": 5,
+   "start_f": 210,
+   "end_f": 305,
+   "frame": 257,
+   "cap_frame": 257,
+   "cap_height_px": 55.0,
+   "baseline_pct": 71.67,
+   "caption_text": "behind",
+   "caption_words": 1,
+   "head_outer_px": 186,
+   "head_outer_pctW": 17.22,
+   "head_fill_pctW": 14.72,
+   "outline_scans_px": [
+    7,
+    15,
+    "x"
+   ],
+   "outline_px": 11.0,
+   "shot_size": "MS",
+   "mean_luma": 0.525,
+   "cam_fast_moves": 2,
+   "cam_all_moves": 2,
+   "cam_longest_static_f": 13,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [55, 55], x-height ref 40 px, 6 glyphs | head bbox [240, 800, 400, 980] at f257: green-shirt victim (larger than the slumped hero 12.4 %); top scan on orange hair (excluded). Scans (left, right, top) raw: left 7; right 15; top 6 rejected: excluded by analyst on visual check (). Outer width method: fill width + left and right cheek runs | tool flag: fill touches the grown search box (leak) [uncertain] | camera fast runs [[223, 255], [275, 291]]; all moves [(223, 255, 'fast'), (275, 291, 'fast')]; median bg speed 2.47 px/f (top-third 3.804, side strips 2.469)"
+  },
+  {
+   "shot": 6,
+   "start_f": 316,
+   "end_f": 387,
+   "frame": 351,
+   "cap_frame": 338,
+   "cap_height_px": 53.5,
+   "baseline_pct": 71.67,
+   "caption_text": "insurance",
+   "caption_words": 1,
+   "head_outer_px": 100,
+   "head_outer_pctW": 9.26,
+   "head_fill_pctW": 9.26,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "WS",
+   "mean_luma": 0.466,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 24,
+   "cam_static_gt45": false,
+   "notes": "cap height from f338 caption 'their' (mid-frame caption 'insurance' has no capital/h,t,l,k,b,d, or only 'f') | f363 'for' (57 px, only tall letter is f) skipped; nearest caption with an ascender is 'their' (f334-341) | cap glyphs: tallest-third heights [54, 53], x-height ref 40 px, 5 glyphs | head bbox [190, 960, 310, 1090] at f351: hero in sunglasses (100 px) vs agent 93 px; all scans on hair / dark suit. Scans (left, right, top) raw: left 33 rejected: run hits window end; right 34 rejected: run hits window end; top 13 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[317, 356]]; all moves [(317, 356, 'fast')]; median bg speed 2.64 px/f (top-third 1.713, side strips 2.954)"
+  },
+  {
+   "shot": 7,
+   "start_f": 388,
+   "end_f": 479,
+   "frame": 433,
+   "cap_frame": 433,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "check",
+   "caption_words": 1,
+   "head_outer_px": 132,
+   "head_outer_pctW": 12.22,
+   "head_fill_pctW": 12.22,
+   "outline_scans_px": [
+    "x",
+    "x",
+    9
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "WS",
+   "mean_luma": 0.56,
+   "cam_fast_moves": 2,
+   "cam_all_moves": 3,
+   "cam_longest_static_f": 7,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [54, 54], x-height ref 41 px, 5 glyphs | head bbox [180, 770, 320, 940] at f433: hero on gurney; agent 8.4 % smaller [uncertain: fill shape notched at top right by hair]. Scans (left, right, top) raw: left 45 rejected: run hits window end; right None rejected: low contrast; top 9. Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | tool flag: fill touches the grown search box (leak) [uncertain] | camera fast runs [[411, 430], [455, 469]]; all moves [(411, 430, 'fast'), (431, 454, 'drift'), (455, 469, 'fast')]; median bg speed 0.36 px/f (top-third 0.626, side strips 0.317)"
+  },
+  {
+   "shot": 8,
+   "start_f": 486,
+   "end_f": 556,
+   "frame": 521,
+   "cap_frame": 515,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "again",
+   "caption_words": 1,
+   "head_outer_px": 140,
+   "head_outer_pctW": 12.96,
+   "head_fill_pctW": 12.96,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "WS",
+   "mean_luma": 0.48,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 0,
+   "cam_static_gt45": false,
+   "notes": "cap height from f515 caption 'he does it' (mid-frame caption 'again' has no capital/h,t,l,k,b,d, or only 'f') | cap glyphs: tallest-third heights [55, 54, 54], x-height ref 40 px, 8 glyphs | head bbox [95, 880, 230, 1050] at f521: red-car driver behind the side glass [uncertain: fill leaks]. Scans (left, right, top) raw: left 48 rejected: run hits window end; right None rejected: low contrast; top None rejected: inside of scan is not head fill. Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | tool flag: fill touches the grown search box (leak) [uncertain] | camera fast runs [[487, 556]]; all moves [(487, 556, 'fast')]; median bg speed 7.68 px/f (top-third 9.789, side strips 4.029)"
+  },
+  {
+   "shot": 9,
+   "start_f": 563,
+   "end_f": 829,
+   "frame": 696,
+   "cap_frame": 696,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "little",
+   "caption_words": 1,
+   "head_outer_px": 84,
+   "head_outer_pctW": 7.78,
+   "head_fill_pctW": 7.78,
+   "outline_scans_px": [
+    "x",
+    2,
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "WS",
+   "mean_luma": 0.304,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 2,
+   "cam_longest_static_f": 2,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [54, 54], x-height ref 40 px, 5 glyphs | head bbox [730, 810, 860, 930] at f696: teal-car driver behind the windscreen (largest head). Scans (left, right, top) raw: left 29 rejected: run hits window end; right 2; top None rejected: low contrast. Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[631, 829]]; all moves [(564, 630, 'drift'), (631, 829, 'fast')]; median bg speed 5.49 px/f (top-third 6.141, side strips 3.522)"
+  },
+  {
+   "shot": 10,
+   "start_f": 839,
+   "end_f": 884,
+   "frame": 861,
+   "cap_frame": 867,
+   "cap_height_px": 54.5,
+   "baseline_pct": 71.67,
+   "caption_text": "in so",
+   "caption_words": 2,
+   "head_outer_px": 172,
+   "head_outer_pctW": 15.93,
+   "head_fill_pctW": 15.93,
+   "outline_scans_px": [
+    5,
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "MS",
+   "mean_luma": 0.457,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 3,
+   "cam_longest_static_f": 10,
+   "cam_static_gt45": false,
+   "notes": "cap height from f867 caption 'fast,' (mid-frame caption 'in so' has no capital/h,t,l,k,b,d, or only 'f') | 'fast,' contains f and t: tallest third = f 56 + t 53 (f overshoot lifts the median by ~1.5 px; t alone 53) | cap glyphs: tallest-third heights [56, 53], x-height ref 41 px, 5 glyphs | head bbox [540, 570, 700, 800] at f861: hero on the cash pile; right cheek against bills, top on hair. Scans (left, right, top) raw: left 5; right 22 rejected: dark run starts > 6 px outside the fill edge; top 45 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | tool flag: fill touches the grown search box (leak) [uncertain] | camera fast runs [[840, 855]]; all moves [(840, 855, 'fast'), (856, 863, 'drift'), (874, 884, 'drift')]; median bg speed 0.71 px/f (top-third 1.567, side strips 0.407)"
+  },
+  {
+   "shot": 11,
+   "start_f": 885,
+   "end_f": 964,
+   "frame": 924,
+   "cap_frame": 924,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "crash",
+   "caption_words": 1,
+   "head_outer_px": 153,
+   "head_outer_pctW": 14.17,
+   "head_fill_pctW": 14.17,
+   "outline_scans_px": [
+    "x",
+    12,
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "WS",
+   "frame_head": 950,
+   "mean_luma": 0.266,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 12,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [54], x-height ref 41 px, 5 glyphs | head bbox [110, 740, 285, 915] at f950: hero by the crashed car (alt frame: mid f924 shows only an empty steering wheel in the green car, no character). Scans (left, right, top) raw: left 34 rejected: colour change inside run (hair/shadow/other object); right 12; top 47 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[895, 946]]; all moves [(895, 946, 'fast')]; median bg speed 4.79 px/f (top-third 2.203, side strips 4.077)"
+  },
+  {
+   "shot": 12,
+   "start_f": 973,
+   "end_f": 1101,
+   "frame": 1037,
+   "cap_frame": 1037,
+   "cap_height_px": 56.0,
+   "baseline_pct": 71.67,
+   "caption_text": "Sir,",
+   "caption_words": 1,
+   "head_outer_px": 363,
+   "head_outer_pctW": 33.61,
+   "head_fill_pctW": 33.61,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "MS",
+   "mean_luma": 0.525,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 2,
+   "cam_longest_static_f": 75,
+   "cam_static_gt45": true,
+   "notes": "capital S of 'Sir,' is round-topped (56 px overshoot) | cap glyphs: tallest-third heights [56], x-height ref 40 px, 4 glyphs | head bbox [330, 700, 700, 1000] at f1037: agent at desk; black bob hair around the whole face. Scans (left, right, top) raw: left 55 rejected: colour change inside run (hair/shadow/other object); right 35 rejected: colour change inside run (hair/shadow/other object); top 66 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | tool flag: fill touches the grown search box (leak) [uncertain] | camera fast runs [[976, 1015]]; all moves [(976, 1015, 'fast'), (1016, 1026, 'drift')]; median bg speed 0.09 px/f (top-third 0.068, side strips 0.051)"
+  },
+  {
+   "shot": 13,
+   "start_f": 1102,
+   "end_f": 1161,
+   "frame": 1131,
+   "cap_frame": 1131,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "really weak",
+   "caption_words": 2,
+   "head_outer_px": 325,
+   "head_outer_pctW": 30.09,
+   "head_fill_pctW": 30.09,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "MS",
+   "mean_luma": 0.382,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 2,
+   "cam_longest_static_f": 23,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [54, 54, 54], x-height ref 40 px, 10 glyphs | head bbox [300, 790, 720, 1110] at f1131: hero in pool; left cheek line touches brown hair, right cheek touches the phone (both excluded); top on sunglasses/hair. Scans (left, right, top) raw: left 19 rejected: excluded by analyst on visual check (); right 3 rejected: excluded by analyst on visual check (); top 20 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[1107, 1129]]; all moves [(1107, 1129, 'fast'), (1130, 1138, 'drift')]; median bg speed 1.08 px/f (top-third 1.219, side strips 1.337)"
+  },
+  {
+   "shot": 14,
+   "start_f": 1162,
+   "end_f": 1307,
+   "frame": 1234,
+   "cap_frame": 1234,
+   "cap_height_px": 53.0,
+   "baseline_pct": 71.67,
+   "caption_text": "counting",
+   "caption_words": 1,
+   "head_outer_px": 172,
+   "head_outer_pctW": 15.93,
+   "head_fill_pctW": 15.93,
+   "outline_scans_px": [
+    14,
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "MS",
+   "mean_luma": 0.195,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 3,
+   "cam_longest_static_f": 20,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [53], x-height ref 40 px, 8 glyphs | head bbox [490, 880, 660, 1100] at f1234: sweating victim (172 px) vs cop 149 px outer. Scans (left, right, top) raw: left 14; right 4 rejected: dark run starts > 6 px outside the fill edge; top 59 rejected: run hits window end. Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[1182, 1213]]; all moves [(1182, 1213, 'fast'), (1214, 1245, 'drift'), (1266, 1290, 'drift')]; median bg speed 0.76 px/f (top-third 1.911, side strips 0.728)"
+  },
+  {
+   "shot": 15,
+   "start_f": 1314,
+   "end_f": 1398,
+   "frame": 1356,
+   "cap_frame": 1356,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "picks a",
+   "caption_words": 2,
+   "head_outer_px": 241,
+   "head_outer_pctW": 22.31,
+   "head_fill_pctW": 22.31,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "MS",
+   "mean_luma": 0.269,
+   "cam_fast_moves": 2,
+   "cam_all_moves": 2,
+   "cam_longest_static_f": 11,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [54], x-height ref 40 px, 6 glyphs | head bbox [390, 790, 640, 1050] at f1356: quiet driver behind glass; right scan on the earbud (excluded). Scans (left, right, top) raw: left 83 rejected: run hits window end; right 5 rejected: excluded by analyst on visual check (); top 83 rejected: run hits window end. Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[1317, 1371], [1384, 1394]]; all moves [(1317, 1371, 'fast'), (1384, 1394, 'fast')]; median bg speed 9.11 px/f (top-third 10.477, side strips 7.657)"
+  },
+  {
+   "shot": 16,
+   "start_f": 1407,
+   "end_f": 1497,
+   "frame": 1452,
+   "cap_frame": 1446,
+   "cap_height_px": 53.5,
+   "baseline_pct": 71.67,
+   "caption_text": "comes",
+   "caption_words": 1,
+   "head_outer_px": 119,
+   "head_outer_pctW": 11.02,
+   "head_fill_pctW": 10.09,
+   "outline_scans_px": [
+    3,
+    4,
+    "x"
+   ],
+   "outline_px": 3.5,
+   "shot_size": "WS",
+   "mean_luma": 0.325,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 3,
+   "cam_longest_static_f": 13,
+   "cam_static_gt45": false,
+   "notes": "cap height from f1446 caption 'out he' (mid-frame caption 'comes' has no capital/h,t,l,k,b,d, or only 'f') | cap glyphs: tallest-third heights [54, 53], x-height ref 41 px, 5 glyphs | head bbox [165, 800, 300, 940] at f1452: hero stepping out of the car (tiny); top on goggles. Scans (left, right, top) raw: left 3; right 4; top 9 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill width + left and right cheek runs | camera fast runs [[1430, 1476]]; all moves [(1408, 1429, 'drift'), (1430, 1476, 'fast'), (1477, 1484, 'drift')]; median bg speed 2.07 px/f (top-third 4.402, side strips 2.111)"
+  },
+  {
+   "shot": 17,
+   "start_f": 1507,
+   "end_f": 1657,
+   "frame": 1582,
+   "cap_frame": 1582,
+   "cap_height_px": 53.5,
+   "baseline_pct": 71.67,
+   "caption_text": "He just",
+   "caption_words": 2,
+   "head_outer_px": 284,
+   "head_outer_pctW": 26.3,
+   "head_fill_pctW": 26.3,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "MS",
+   "mean_luma": 0.296,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 3,
+   "cam_longest_static_f": 67,
+   "cam_static_gt45": true,
+   "notes": "cap glyphs: tallest-third heights [54, 53], x-height ref 41 px, 6 glyphs | head bbox [60, 820, 450, 1150] at f1582: quiet driver; left scan on the white earbud, top on the hair fringe (both excluded); right on hair. Scans (left, right, top) raw: left 5 rejected: excluded by analyst on visual check (); right 53 rejected: colour change inside run (hair/shadow/other object); top 13 rejected: excluded by analyst on visual check (). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[1589, 1634]]; all moves [(1575, 1588, 'drift'), (1589, 1634, 'fast'), (1635, 1646, 'drift')]; median bg speed 0.19 px/f (top-third 0.302, side strips 0.217)"
+  },
+  {
+   "shot": 18,
+   "start_f": 1658,
+   "end_f": 1685,
+   "frame": 1671,
+   "cap_frame": 1677,
+   "cap_height_px": 55.0,
+   "baseline_pct": 71.67,
+   "caption_text": "a camera",
+   "caption_words": 2,
+   "head_outer_px": 622,
+   "head_outer_pctW": 57.59,
+   "head_fill_pctW": 57.59,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "shot_size": "CU",
+   "mean_luma": 0.406,
+   "cam_fast_moves": 0,
+   "cam_all_moves": 0,
+   "cam_longest_static_f": 27,
+   "cam_static_gt45": false,
+   "notes": "cap height from f1677 caption 'and' (mid-frame caption 'a camera' has no capital/h,t,l,k,b,d, or only 'f') | cap glyphs: tallest-third heights [55], x-height ref 41 px, 3 glyphs | head bbox [170, 650, 910, 1290] at f1671: hero CU (dashcam); right cheek line runs into the brown hair (excluded), left/top on hair. Scans (left, right, top) raw: left 118 rejected: run hits window end; right 28 rejected: excluded by analyst on visual check (); top 94 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs []; all moves []; median bg speed 0.04 px/f (top-third 0.0, side strips 0.0)"
+  },
+  {
+   "shot": 19,
+   "start_f": 1698,
+   "end_f": 1802,
+   "frame": 1750,
+   "cap_frame": 1750,
+   "cap_height_px": 54.5,
+   "baseline_pct": 71.67,
+   "caption_text": "braking",
+   "caption_words": 1,
+   "head_outer_px": "no character",
+   "head_outer_pctW": "no character",
+   "head_fill_pctW": "no character",
+   "outline_scans_px": [],
+   "outline_px": "no character",
+   "shot_size": null,
+   "mean_luma": 0.466,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 35,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [55, 54], x-height ref 40 px, 7 glyphs | no character (car on the road ahead) | camera fast runs [[1747, 1749]]; all moves [(1747, 1749, 'fast')]; median bg speed 0.18 px/f (top-third 0.0, side strips 0.196)"
+  },
+  {
+   "shot": 20,
+   "start_f": 1808,
+   "end_f": 1867,
+   "frame": 1837,
+   "cap_frame": 1837,
+   "cap_height_px": 54.5,
+   "baseline_pct": 71.67,
+   "caption_text": "dashcam",
+   "caption_words": 1,
+   "head_outer_px": 435,
+   "head_outer_pctW": 40.28,
+   "head_fill_pctW": 38.43,
+   "outline_scans_px": [
+    8,
+    10,
+    "x"
+   ],
+   "outline_px": 9.0,
+   "shot_size": "CU",
+   "mean_luma": 0.549,
+   "cam_fast_moves": 0,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 31,
+   "cam_static_gt45": false,
+   "notes": "cap glyphs: tallest-third heights [55, 54], x-height ref 41 px, 7 glyphs | head bbox [560, 690, 960, 1230] at f1837: driver; top on hair. Scans (left, right, top) raw: left 8; right 10; top 119 rejected: run hits window end. Outer width method: fill width + left and right cheek runs | camera fast runs []; all moves [(1809, 1836, 'drift')]; median bg speed 0.13 px/f (top-third 0.185, side strips 0.055)"
+  }
+ ],
+ "disputes": [
+  {
+   "item": "Shot 1 caption cap height (analyst 43 px vs verifier 53 px)",
+   "result": "Strict cap height = 54.0 px at mid-shot f19 ('the': t and h both 54 px white-fill rows; x-height ref 41 px; baseline y 1376 = 71.67 % H). f18 gives the same 54/54. The verifier's 53 is confirmed (1 px difference = row counting); the analyst's 43 matches neither the ascender (54) nor the x-height (41) and is superseded.",
+   "evidence": "strict_design.py cap on full-res f19 and f18; debug /root/work/strict/dbg/21_cap19.png, disp21_cap18.png; caption crop sheet strict_evidence/cap_21.jpg."
+  },
+  {
+   "item": "Shot 1 largest head width (analyst 33 % W fill vs verifier 36.7 % W outer)",
+   "result": "Strict at f19 (hero driver, bbox 80,380-500,760): fill width 347 px = 32.13 % W (x 114-459, widest row y 571). The outline is unreadable (see next item), so the strict outer width = fill width = 32.13 % W, a lower bound. The analyst's 33 % (357 px) is the fill-only width (within 1 pt of strict); the verifier's 36.7 % (x 92-488) adds the left hair edge and the right dark run and cannot be reproduced under the strict outline rule. Shot size MS either way (15-35 % W).",
+   "evidence": "strict_evidence/21_H1.png (debug), heads21.json / 21_e9NoHjAXYIY_heads.json key 1; review montage strict_evidence/r21a.jpg (row 1)."
+  },
+  {
+   "item": "Shot 1 head outline (analyst 12 px by eye vs verifier 26 px on slanted cheek/chin scans)",
+   "result": "Strict outline = unreadable at f19 (0 clean scans). Left scan (y 574) runs 114 px into the brown hair; top scan (x 309) runs 64 px through hair (colour change). Right cheek scan at the widest row (y 574, edge near vertical there): dark run 25 px (luma 0-30, violet-black RGB ~(42,24,30)) then a 2-px blend into the blue window; the tool rejects it because 3 inner pixels (1 ringing pixel at the inner edge, 2 blend pixels at the outer edge) differ by > 35 RGB from the run colour. So no strict median exists; the single raw horizontal right-cheek run (25 px) supports the verifier's magnitude (22-28 px) and contradicts the analyst's ~12 px, but it is one side only (shade side; #24 showed lit/shade sides differ 3-4x).",
+   "evidence": "21_e9NoHjAXYIY_heads.json key 1 raw scans; luma profile across the right cheek printed in the run log; zoom strict_evidence/f19right.png and r21a.jpg."
+  },
+  {
+   "item": "Shot 9 camera static > 45 frames (analyst yes, 191 still frames; verifier no, background parallax)",
+   "result": "Strict: NO. Background flow (LK + 2-pass RANSAC similarity, largest moving foreground blob = the car pair and the caption band excluded) over f563-829: median 5.49 px/f at 540 w (top third 6.14, side strips 3.52); only 5 of 266 frame pairs are < 0.3 px/f; longest static run 2 f. Moves: 1 fast eased move f631-829 (tracking 9-13 px/f) + 1 drift f564-630 (0.6-2 px/f) = fast 1 / all 2. The verifier is confirmed; the analyst's 191 'still' frames measured the camera relative to the cars that travel with it.",
+   "evidence": "strict_design.py camera 21_e9NoHjAXYIY 563 829 --series (series in strict_evidence/21_e9NoHjAXYIY_auto.json shot 9)."
+  }
+ ],
+ "differences": [
+  {
+   "shot": 1,
+   "field": "outline px",
+   "old": 12,
+   "new": "unreadable",
+   "why": "3-scan strict median; scans ['x', 'x', 'x']"
+  },
+  {
+   "shot": 1,
+   "field": "cap height px",
+   "old": "43 (f19)",
+   "new": 54.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f19; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 1,
+   "field": "camera moves",
+   "old": "4 camera events (pacing.json)",
+   "new": "fast 1 / all 1",
+   "why": "earlier figure counts motion onsets/bursts (\"events\"); strict counts background-flow moves"
+  },
+  {
+   "shot": 2,
+   "field": "cap height px",
+   "old": "49 (f68)",
+   "new": 54.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f68; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 3,
+   "field": "largest head % W",
+   "old": 10,
+   "new": 15.46,
+   "why": "strict outer width (= fill when outline unreadable) of the largest head at f121; earlier value was a blob / grid estimate, or another moment of the shot"
+  },
+  {
+   "shot": 3,
+   "field": "cap height px",
+   "old": "40 (f123)",
+   "new": 54.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f121; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 4,
+   "field": "outline px",
+   "old": "none recorded",
+   "new": 4.0,
+   "why": "scans [5, 3, 'x']"
+  },
+  {
+   "shot": 4,
+   "field": "cap height px",
+   "old": "40 (f178)",
+   "new": 54.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f179; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 5,
+   "field": "largest head % W",
+   "old": 22,
+   "new": 17.22,
+   "why": "strict outer width (= fill when outline unreadable) of the largest head at f257; earlier value was a blob / grid estimate, or another moment of the shot"
+  },
+  {
+   "shot": 5,
+   "field": "cap height px",
+   "old": "55 (f260), 45 (f300)",
+   "new": 55.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f257; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 5,
+   "field": "camera moves",
+   "old": "5 camera events (pacing.json)",
+   "new": "fast 2 / all 2",
+   "why": "earlier figure counts motion onsets/bursts (\"events\"); strict counts background-flow moves"
+  },
+  {
+   "shot": 6,
+   "field": "cap height px",
+   "old": "41 (f349)",
+   "new": 53.5,
+   "why": "tallest-third capital/ascender (white fill rows) at f338; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 7,
+   "field": "largest head % W",
+   "old": 17,
+   "new": 12.22,
+   "why": "strict outer width (= fill when outline unreadable) of the largest head at f433; earlier value was a blob / grid estimate, or another moment of the shot"
+  },
+  {
+   "shot": 7,
+   "field": "cap height px",
+   "old": "41 (f435), 40 (f470)",
+   "new": 54.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f433; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 7,
+   "field": "camera static > 45 f",
+   "old": "yes (50 still frames)",
+   "new": "no (longest 7 f)",
+   "why": "background flow (foreground blob and caption band excluded) < 0.3 px/f; the earlier still-frame count was a global/subject-locked measure"
+  },
+  {
+   "shot": 8,
+   "field": "cap height px",
+   "old": "44 (f521)",
+   "new": 54.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f515; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 8,
+   "field": "camera moves",
+   "old": "5 camera events (pacing.json)",
+   "new": "fast 1 / all 1",
+   "why": "earlier figure counts motion onsets/bursts (\"events\"); strict counts background-flow moves"
+  },
+  {
+   "shot": 9,
+   "field": "cap height px",
+   "old": "53 (f600), 53 (f700), 41 (f800)",
+   "new": 54.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f696; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 9,
+   "field": "camera static > 45 f",
+   "old": "yes (191 still frames)",
+   "new": "no (longest 2 f)",
+   "why": "background flow (foreground blob and caption band excluded) < 0.3 px/f; the earlier still-frame count was a global/subject-locked measure"
+  },
+  {
+   "shot": 9,
+   "field": "camera moves",
+   "old": "9 camera events (pacing.json)",
+   "new": "fast 1 / all 2",
+   "why": "earlier figure counts motion onsets/bursts (\"events\"); strict counts background-flow moves"
+  },
+  {
+   "shot": 10,
+   "field": "cap height px",
+   "old": "39 (f860)",
+   "new": 54.5,
+   "why": "tallest-third capital/ascender (white fill rows) at f867; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 11,
+   "field": "cap height px",
+   "old": "41 (f925), 40 (f950)",
+   "new": 54.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f924; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 11,
+   "field": "camera moves",
+   "old": "6 camera events (pacing.json)",
+   "new": "fast 1 / all 1",
+   "why": "earlier figure counts motion onsets/bursts (\"events\"); strict counts background-flow moves"
+  },
+  {
+   "shot": 12,
+   "field": "outline px",
+   "old": 14,
+   "new": "unreadable",
+   "why": "3-scan strict median; scans ['x', 'x', 'x']"
+  },
+  {
+   "shot": 12,
+   "field": "cap height px",
+   "old": "39 (f1030), 52 (f1085)",
+   "new": 56.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f1037; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 13,
+   "field": "outline px",
+   "old": 16,
+   "new": "unreadable",
+   "why": "3-scan strict median; scans ['x', 'x', 'x']"
+  },
+  {
+   "shot": 13,
+   "field": "camera moves",
+   "old": "4 camera events (pacing.json)",
+   "new": "fast 1 / all 2",
+   "why": "earlier figure counts motion onsets/bursts (\"events\"); strict counts background-flow moves"
+  },
+  {
+   "shot": 14,
+   "field": "outline px",
+   "old": 13,
+   "new": "unreadable",
+   "why": "3-scan strict median; scans [14, 'x', 'x']"
+  },
+  {
+   "shot": 14,
+   "field": "cap height px",
+   "old": "66 (f1200), 55 (f1270)",
+   "new": 53.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f1234; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 14,
+   "field": "camera static > 45 f",
+   "old": "yes (114 still frames)",
+   "new": "no (longest 20 f)",
+   "why": "background flow (foreground blob and caption band excluded) < 0.3 px/f; the earlier still-frame count was a global/subject-locked measure"
+  },
+  {
+   "shot": 15,
+   "field": "cap height px",
+   "old": "40 (f1350)",
+   "new": 54.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f1356; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 15,
+   "field": "camera moves",
+   "old": "4 camera events (pacing.json)",
+   "new": "fast 2 / all 2",
+   "why": "earlier figure counts motion onsets/bursts (\"events\"); strict counts background-flow moves"
+  },
+  {
+   "shot": 16,
+   "field": "largest head % W",
+   "old": 7,
+   "new": 11.02,
+   "why": "strict outer width (= fill when outline unreadable) of the largest head at f1452; earlier value was a blob / grid estimate, or another moment of the shot"
+  },
+  {
+   "shot": 16,
+   "field": "outline px",
+   "old": "none recorded",
+   "new": 3.5,
+   "why": "scans [3, 4, 'x']"
+  },
+  {
+   "shot": 16,
+   "field": "cap height px",
+   "old": "40 (f1450)",
+   "new": 53.5,
+   "why": "tallest-third capital/ascender (white fill rows) at f1446; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 17,
+   "field": "largest head % W",
+   "old": 29.7,
+   "new": 26.3,
+   "why": "strict outer width (= fill when outline unreadable) of the largest head at f1582; earlier value was a blob / grid estimate, or another moment of the shot"
+  },
+  {
+   "shot": 17,
+   "field": "cap height px",
+   "old": "49 (f1540), 41 (f1620)",
+   "new": 53.5,
+   "why": "tallest-third capital/ascender (white fill rows) at f1582; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 18,
+   "field": "outline px",
+   "old": 15,
+   "new": "unreadable",
+   "why": "3-scan strict median; scans ['x', 'x', 'x']"
+  },
+  {
+   "shot": 18,
+   "field": "cap height px",
+   "old": "40 (f1675)",
+   "new": 55.0,
+   "why": "tallest-third capital/ascender (white fill rows) at f1677; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 18,
+   "field": "camera",
+   "old": "static dashcam",
+   "new": "fast 0 / all 0, longest static 27 f",
+   "why": "strict background flow"
+  },
+  {
+   "shot": 19,
+   "field": "cap height px",
+   "old": "43 (f1740)",
+   "new": 54.5,
+   "why": "tallest-third capital/ascender (white fill rows) at f1750; earlier values below ~45 px are x-heights or clipped masks"
+  },
+  {
+   "shot": 19,
+   "field": "camera",
+   "old": "static dashcam",
+   "new": "fast 1 / all 1, longest static 35 f",
+   "why": "strict background flow"
+  },
+  {
+   "shot": 20,
+   "field": "outline px",
+   "old": 14,
+   "new": 9.0,
+   "why": "3-scan strict median; scans [8, 10, 'x']"
+  },
+  {
+   "shot": 20,
+   "field": "cap height px",
+   "old": "49 (f1840)",
+   "new": 54.5,
+   "why": "tallest-third capital/ascender (white fill rows) at f1837; earlier values below ~45 px are x-heights or clipped masks"
+  }
+ ]
+}

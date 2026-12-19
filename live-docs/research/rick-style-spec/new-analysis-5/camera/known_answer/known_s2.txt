@@ -1,0 +1,17 @@
+s2 64 focal []
+  scale        n= 64 ok= 14 rate= 21.9 pass=False
+  roll         n= 64 ok= 35 rate= 54.7 pass=False
+  pan          n= 64 ok= 41 rate= 64.1 pass=False
+  tilt         n= 64 ok= 61 rate= 95.3 pass=True
+  ranking      n= 48 ok=  0 rate=  0.0 pass=False
+  parallax     n= 64 ok=  7 rate= 10.9 pass=False
+  far.dx       n= 64 ok= 41 rate= 64.1 pass=False
+  far.dy       n= 64 ok= 61 rate= 95.3 pass=True
+  far.scale    n= 64 ok= 38 rate= 59.4 pass=False
+  char.dx      n= 64 ok= 41 rate= 64.1 pass=False
+  char.dy      n= 64 ok= 62 rate= 96.9 pass=True
+  char.scale   n= 64 ok= 14 rate= 21.9 pass=False
+  near.dx      n= 64 ok= 25 rate= 39.1 pass=False
+  near.dy      n= 64 ok= 47 rate= 73.4 pass=False
+  near.scale   n= 64 ok=  7 rate= 10.9 pass=False
+  ease         n= 64 ok= 50 rate= 78.1 pass=False

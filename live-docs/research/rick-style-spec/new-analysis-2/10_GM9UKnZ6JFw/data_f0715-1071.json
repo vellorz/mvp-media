@@ -1,0 +1,787 @@
+{
+ "video": "10_GM9UKnZ6JFw",
+ "range": [
+  715,
+  1071
+ ],
+ "frames_viewed": 357,
+ "sheets_opened": [
+  "sheet_f0673-0696.jpg",
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg",
+  "sheet_f0745-0768.jpg",
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg",
+  "sheet_f0817-0840.jpg",
+  "sheet_f0841-0864.jpg",
+  "sheet_f0865-0888.jpg",
+  "sheet_f0889-0912.jpg",
+  "sheet_f0913-0936.jpg",
+  "sheet_f0937-0960.jpg",
+  "sheet_f0961-0984.jpg",
+  "sheet_f0985-1008.jpg",
+  "sheet_f1009-1032.jpg",
+  "sheet_f1033-1056.jpg",
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 709,
+   "len_f": 12,
+   "type": "dissolve",
+   "bridge": "none clear (exterior street wide -> porch group; round heads land near same upper-left area) [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 812,
+   "len_f": 15,
+   "type": "dissolve",
+   "bridge": "none (doctor MS -> house exterior wide); outgoing camera drifting, incoming already accelerating push-in",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 870,
+   "len_f": 12,
+   "type": "match dissolve",
+   "bridge": "window -> window: exterior bay window (filling centre of frame, end of a 5.99x push) dissolves into the lit interior whose own window sits at the same screen spot; push continues across the join",
+   "auto_detected": false
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 709,
+   "end_frame": 826,
+   "complete_in_range": false,
+   "hold_frames": 16,
+   "moving_frames": 96,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 812,
+   "end_frame": 881,
+   "complete_in_range": true,
+   "hold_frames": 2,
+   "moving_frames": 68,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 870,
+   "end_frame": 1071,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 202,
+   "depth_layers": 3,
+   "parallax_ratio": 2.7
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 709,
+   "start_f": 715,
+   "end_f": 729,
+   "type": "push-in",
+   "scale_ratio": 1.031,
+   "pan_pct_w": 0.6,
+   "tilt_pct_w": 0.3,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 709,
+   "start_f": 737,
+   "end_f": 790,
+   "type": "compound (push-in + pan right)",
+   "scale_ratio": 1.11,
+   "pan_pct_w": -14.3,
+   "tilt_pct_w": -1.2,
+   "easing": "ease-in-out",
+   "follows": "doctor (held centre-left, drifts from x~50% to ~38% W as he raises the paper)"
+  },
+  {
+   "shot_start": 709,
+   "start_f": 797,
+   "end_f": 811,
+   "type": "drift",
+   "scale_ratio": 1.006,
+   "pan_pct_w": 0.4,
+   "tilt_pct_w": 0.6,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 812,
+   "start_f": 812,
+   "end_f": 881,
+   "type": "compound (push-in + pan left + tilt), push-through into window",
+   "scale_ratio": 5.99,
+   "pan_pct_w": 71.3,
+   "tilt_pct_w": -12.2,
+   "easing": "ease-in-out",
+   "follows": "bay window of the Holt house (target of the push)"
+  },
+  {
+   "shot_start": 870,
+   "start_f": 870,
+   "end_f": 928,
+   "type": "compound (push-in + pan right) to shovel by the door",
+   "scale_ratio": 2.265,
+   "pan_pct_w": -34.7,
+   "tilt_pct_w": 1.4,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 870,
+   "start_f": 929,
+   "end_f": 1012,
+   "type": "compound (pan left + push-in) back to wife CU",
+   "scale_ratio": 2.154,
+   "pan_pct_w": 75.3,
+   "tilt_pct_w": 7.7,
+   "easing": "ease-out",
+   "follows": "wife (ends with head held at x~45% W, y~45% H)"
+  },
+  {
+   "shot_start": 870,
+   "start_f": 1013,
+   "end_f": 1071,
+   "type": "compound (whip-like pan right ease-in, then tilt up + push) to bell and signal chart; continues past range",
+   "scale_ratio": 1.607,
+   "pan_pct_w": -80.4,
+   "tilt_pct_w": 50.3,
+   "easing": "ease-in-out",
+   "follows": "wall bell (ends held at x~45% W)"
+  }
+ ],
+ "characters": [
+  {
+   "label": "doctor (glasses, striped nightshirt)",
+   "first_frame": 715,
+   "measure_frame": 760,
+   "H_px": 355,
+   "head_aspect": 1.0,
+   "outline_px": 8,
+   "torso_h_H": 1.0,
+   "torso_w_H": 0.77,
+   "leg_len_H": 0.94,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": 22,
+   "hand_pct_H": 14,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill + soft scene-light gradient (warm lantern side vs blue snow side), cast shadow on snow",
+   "palette": {
+    "head": "#e4c1c7",
+    "outline": "#271125",
+    "torso": "#a297c4",
+    "legs": "#271125"
+   }
+  },
+  {
+   "label": "tall man, yellow coat, lantern (BG left)",
+   "first_frame": 715,
+   "measure_frame": 760,
+   "H_px": 232,
+   "head_aspect": 1.0,
+   "outline_px": 12,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + scene tint, slight haze/glow over figure",
+   "palette": {
+    "head": "#f6f4fd",
+    "outline": "#271125",
+    "torso": "#b88e58",
+    "legs": "#b88e58"
+   }
+  },
+  {
+   "label": "moustache man, red coat (BG right)",
+   "first_frame": 715,
+   "measure_frame": 760,
+   "H_px": 205,
+   "head_aspect": 1.05,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + warm backlight; figure semi-translucent under a glow/haze layer [uncertain]",
+   "palette": {
+    "head": "#ebb689",
+    "outline": "#271125",
+    "torso": "#cf3a3b",
+    "legs": "#271125"
+   }
+  },
+  {
+   "label": "wife (hair bun, burgundy dress, rocking chair)",
+   "first_frame": 870,
+   "measure_frame": 990,
+   "H_px": 612,
+   "head_aspect": 0.85,
+   "outline_px": 12,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill with strong scene grade (lilac/pink), white light-blade across eyes, rim on chair, DOF blur when off focal plane",
+   "palette": {
+    "head": "#df95c0",
+    "outline": "#260e2d",
+    "torso": "#441046",
+    "legs": "#441046"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 709,
+   "character": "doctor",
+   "class": "hold",
+   "start_f": 721,
+   "end_f": 769,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": 147,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "seated on snow, both hands on blank paper at chest; only face/mouth change (lip-sync)"
+  },
+  {
+   "shot_start": 709,
+   "character": "doctor",
+   "class": "lift",
+   "start_f": 770,
+   "end_f": 781,
+   "anticipation_f": 0,
+   "travel_f": 10,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": 147,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "right arm redrawn crossing chest at f771 then extending up-right; paper card slides as a rigid prop f771-779 (tween), arrives f779-781; left arm snaps down to waist at f771 (1 f)"
+  },
+  {
+   "shot_start": 709,
+   "character": "doctor",
+   "class": "reach/grab",
+   "start_f": 793,
+   "end_f": 799,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": 147,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "left arm reaches to the $20 bill clipped to the certificate (f793-796), pulls it to chest in 1-2 f (f797-798), holds from f799"
+  },
+  {
+   "shot_start": 870,
+   "character": "wife",
+   "class": "other (teacup/saucer arm shift)",
+   "start_f": 976,
+   "end_f": 978,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "[uncertain] saucer hand appears to shift left between f975 and f978 while camera is pushing; could be camera/parallax only"
+  }
+ ],
+ "holds": [
+  {
+   "character": "doctor",
+   "start_f": 721,
+   "end_f": 769
+  },
+  {
+   "character": "doctor",
+   "start_f": 781,
+   "end_f": 792
+  },
+  {
+   "character": "doctor",
+   "start_f": 799,
+   "end_f": 811
+  },
+  {
+   "character": "tall man yellow coat",
+   "start_f": 721,
+   "end_f": 811
+  },
+  {
+   "character": "moustache man red coat",
+   "start_f": 721,
+   "end_f": 811
+  },
+  {
+   "character": "wife",
+   "start_f": 882,
+   "end_f": 975
+  },
+  {
+   "character": "wife",
+   "start_f": 979,
+   "end_f": 1036
+  }
+ ],
+ "faces": [
+  {
+   "character": "doctor",
+   "frame": 719,
+   "expression": "eyes closed under glasses, small smirk"
+  },
+  {
+   "character": "doctor",
+   "frame": 721,
+   "expression": "eyes closed, neutral line mouth (deadpan)"
+  },
+  {
+   "character": "doctor",
+   "frame": 724,
+   "expression": "one-eye-open (right eye open, skeptical) + talking"
+  },
+  {
+   "character": "doctor",
+   "frame": 754,
+   "expression": "both eyes closed again, serene/smug + talking"
+  },
+  {
+   "character": "doctor",
+   "frame": 798,
+   "expression": "eyes closed, wide open grin (proud)"
+  },
+  {
+   "character": "doctor",
+   "frame": 801,
+   "expression": "eyes closed, neutral talking"
+  },
+  {
+   "character": "doctor",
+   "frame": 814,
+   "expression": "eyes closed, small smirk (in dissolve)"
+  },
+  {
+   "character": "tall man yellow coat",
+   "frame": 719,
+   "expression": "wide O-eyes (alarmed)"
+  },
+  {
+   "character": "tall man yellow coat",
+   "frame": 735,
+   "expression": "eyes closed lines (blink/squint, 2 f)"
+  },
+  {
+   "character": "tall man yellow coat",
+   "frame": 737,
+   "expression": "half-lid side glance (deadpan)"
+  },
+  {
+   "character": "moustache man red coat",
+   "frame": 715,
+   "expression": "gritted-teeth grin + sweat drop (nervous)"
+  },
+  {
+   "character": "moustache man red coat",
+   "frame": 738,
+   "expression": "neutral, mouth hidden by moustache"
+  },
+  {
+   "character": "wife",
+   "frame": 882,
+   "expression": "half-lid deadpan, looking screen-right, small o mouth"
+  },
+  {
+   "character": "wife",
+   "frame": 981,
+   "expression": "half-lid deadpan + lip-sync (mouthing 'three short, one long')"
+  },
+  {
+   "character": "wife",
+   "frame": 1029,
+   "expression": "half-lid deadpan, small o mouth (stops talking)"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "doctor",
+   "start_f": 724,
+   "end_f": 813,
+   "frames_per_shape": 2.6
+  },
+  {
+   "character": "wife",
+   "start_f": 981,
+   "end_f": 1028,
+   "frames_per_shape": 3.2
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 709,
+   "object": "blank paper card -> death certificate (prop in hand)",
+   "class": "rigid translate",
+   "start_f": 771,
+   "end_f": 781,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 709,
+   "object": "certificate text appears on the card (redraw swap)",
+   "class": "scale pop",
+   "start_f": 788,
+   "end_f": 789,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 709,
+   "object": "$20 bill (appears on certificate, then pulled to chest)",
+   "class": "rigid translate",
+   "start_f": 791,
+   "end_f": 799,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 709,
+   "object": "snowflakes (all shots)",
+   "class": "particle burst",
+   "start_f": 715,
+   "end_f": 1071,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 870,
+   "object": "shovel leaning by door (rack-focus target)",
+   "class": "rigid translate",
+   "start_f": 897,
+   "end_f": 905,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 711,
+   "off": 722,
+   "text": "goes,"
+  },
+  {
+   "on": 723,
+   "off": 736,
+   "text": "Bodies"
+  },
+  {
+   "on": 737,
+   "off": 751,
+   "text": "twitch."
+  },
+  {
+   "on": 752,
+   "off": 758,
+   "text": "He's"
+  },
+  {
+   "on": 759,
+   "off": 770,
+   "text": "dead."
+  },
+  {
+   "on": 771,
+   "off": 781,
+   "text": "I signed"
+  },
+  {
+   "on": 782,
+   "off": 783,
+   "text": "the"
+  },
+  {
+   "on": 784,
+   "off": 791,
+   "text": "paper"
+  },
+  {
+   "on": 792,
+   "off": 807,
+   "text": "myself,"
+  },
+  {
+   "on": 808,
+   "off": 815,
+   "text": "but"
+  },
+  {
+   "on": 816,
+   "off": 830,
+   "text": "his wife"
+  },
+  {
+   "on": 831,
+   "off": 840,
+   "text": "isn't"
+  },
+  {
+   "on": 841,
+   "off": 847,
+   "text": "on her"
+  },
+  {
+   "on": 848,
+   "off": 864,
+   "text": "porch."
+  },
+  {
+   "on": 865,
+   "off": 871,
+   "text": "She's"
+  },
+  {
+   "on": 872,
+   "off": 881,
+   "text": "sitting"
+  },
+  {
+   "on": 882,
+   "off": 883,
+   "text": "in"
+  },
+  {
+   "on": 884,
+   "off": 896,
+   "text": "the dark"
+  },
+  {
+   "on": 897,
+   "off": 902,
+   "text": "with a"
+  },
+  {
+   "on": 903,
+   "off": 915,
+   "text": "shovel"
+  },
+  {
+   "on": 916,
+   "off": 934,
+   "text": "by the door"
+  },
+  {
+   "on": 935,
+   "off": 942,
+   "text": "because"
+  },
+  {
+   "on": 943,
+   "off": 960,
+   "text": "she knows"
+  },
+  {
+   "on": 961,
+   "off": 966,
+   "text": "that"
+  },
+  {
+   "on": 967,
+   "off": 977,
+   "text": "ring."
+  },
+  {
+   "on": 978,
+   "off": 987,
+   "text": "Three"
+  },
+  {
+   "on": 988,
+   "off": 998,
+   "text": "short,"
+  },
+  {
+   "on": 999,
+   "off": 1008,
+   "text": "one"
+  },
+  {
+   "on": 1009,
+   "off": 1020,
+   "text": "long."
+  },
+  {
+   "on": 1021,
+   "off": 1025,
+   "text": "The"
+  },
+  {
+   "on": 1026,
+   "off": 1040,
+   "text": "exact"
+  },
+  {
+   "on": 1041,
+   "off": 1052,
+   "text": "signal"
+  },
+  {
+   "on": 1053,
+   "off": 1055,
+   "text": "they"
+  },
+  {
+   "on": 1056,
+   "off": 1073,
+   "text": "practiced."
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 709,
+   "what": "dissolve street -> porch group [picture only]"
+  },
+  {
+   "frame": 771,
+   "what": "doctor snaps paper up (paper flick/rustle) [picture only]"
+  },
+  {
+   "frame": 788,
+   "what": "certificate text pops onto card (pop) [picture only]"
+  },
+  {
+   "frame": 791,
+   "what": "$20 bill appears on certificate (pop) [picture only]"
+  },
+  {
+   "frame": 797,
+   "what": "bill yanked to chest (paper snap) [picture only]"
+  },
+  {
+   "frame": 812,
+   "what": "dissolve to snowy exterior; ambience change warm porch -> cold night [picture only]"
+  },
+  {
+   "frame": 826,
+   "what": "fast push-in toward bay window starts (whoosh, peak speed f830 and f856-861) [picture only]"
+  },
+  {
+   "frame": 870,
+   "what": "window match dissolve into interior; ambience change exterior wind -> quiet room, stove [picture only]"
+  },
+  {
+   "frame": 897,
+   "what": "rack focus to shovel by the door (soft swell) [picture only]"
+  },
+  {
+   "frame": 946,
+   "what": "fast pan back to wife (whoosh, peak f956) [picture only]"
+  },
+  {
+   "frame": 1020,
+   "what": "whip-like pan right to the wall bell (whoosh, peak f1031, focus snap f1037) [picture only]"
+  },
+  {
+   "frame": 1038,
+   "what": "bell and signal chart revealed (bell ring motif candidate) [picture only]"
+  }
+ ]
+}

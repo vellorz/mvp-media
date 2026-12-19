@@ -1,0 +1,1017 @@
+{
+ "video": "24_aD73kaL_PtY",
+ "range": [
+  1429,
+  1783
+ ],
+ "frames_viewed": 355,
+ "sheets_opened": [
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg",
+  "sheet_f1489-1512.jpg",
+  "sheet_f1513-1536.jpg",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg",
+  "sheet_f1585-1608.jpg",
+  "sheet_f1609-1632.jpg",
+  "sheet_f1633-1656.jpg",
+  "sheet_f1657-1680.jpg",
+  "sheet_f1681-1704.jpg",
+  "sheet_f1705-1728.jpg",
+  "sheet_f1729-1752.jpg",
+  "sheet_f1753-1776.jpg",
+  "sheet_f1777-1783.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 1474,
+   "len_f": 0,
+   "type": "hard cut",
+   "bridge": "none",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1553,
+   "len_f": 0,
+   "type": "hard cut",
+   "bridge": "windshield to windshield",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1639,
+   "len_f": 0,
+   "type": "hard cut",
+   "bridge": "none",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1742,
+   "len_f": 4,
+   "type": "FG wipe",
+   "bridge": "windshield wiper blade (cockpit continuous; world swapped tree->stump, warm->cool)",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 1755,
+   "len_f": 0,
+   "type": "hard cut",
+   "bridge": "sign at left in both",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1429,
+   "end_frame": 1473,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 45,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1474,
+   "end_frame": 1552,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 79,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1553,
+   "end_frame": 1638,
+   "complete_in_range": true,
+   "hold_frames": 37,
+   "moving_frames": 49,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1639,
+   "end_frame": 1741,
+   "complete_in_range": true,
+   "hold_frames": 4,
+   "moving_frames": 99,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1742,
+   "end_frame": 1754,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 13,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1755,
+   "end_frame": 1783,
+   "complete_in_range": true,
+   "hold_frames": 11,
+   "moving_frames": 18,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1429,
+   "start_f": 1429,
+   "end_f": 1473,
+   "type": "object-follow (chase) + slow tilt-up",
+   "scale_ratio": null,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "linear",
+   "follows": "car locked x 55.5% W"
+  },
+  {
+   "shot_start": 1474,
+   "start_f": 1475,
+   "end_f": 1552,
+   "type": "push-in (in-car POV forward dolly; cockpit locked)",
+   "scale_ratio": 1.8,
+   "pan_pct_w": 9.2,
+   "tilt_pct_w": 8.4,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1553,
+   "start_f": 1554,
+   "end_f": 1590,
+   "type": "push-in",
+   "scale_ratio": 1.75,
+   "pan_pct_w": -0.35,
+   "tilt_pct_w": -3.3,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 1639,
+   "start_f": 1640,
+   "end_f": 1694,
+   "type": "push-in (POV slow approach)",
+   "scale_ratio": 1.098,
+   "pan_pct_w": -0.37,
+   "tilt_pct_w": -0.55,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1639,
+   "start_f": 1695,
+   "end_f": 1718,
+   "type": "pan (car yaw toward sign)",
+   "scale_ratio": 1.127,
+   "pan_pct_w": -25.2,
+   "tilt_pct_w": 3.85,
+   "easing": "ease-in-out",
+   "follows": "steering wheel, lag 6 f in / 1 f out"
+  },
+  {
+   "shot_start": 1639,
+   "start_f": 1719,
+   "end_f": 1741,
+   "type": "push-in (POV slow approach)",
+   "scale_ratio": 1.06,
+   "pan_pct_w": 0.75,
+   "tilt_pct_w": 0.8,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1742,
+   "start_f": 1746,
+   "end_f": 1754,
+   "type": "push-in (crash approach into cut)",
+   "scale_ratio": 2.13,
+   "pan_pct_w": 0.31,
+   "tilt_pct_w": 26.4,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1755,
+   "start_f": 1756,
+   "end_f": 1763,
+   "type": "pan (small follow)",
+   "scale_ratio": 1.032,
+   "pan_pct_w": 1.11,
+   "tilt_pct_w": -1.36,
+   "easing": "linear",
+   "follows": "SUV"
+  },
+  {
+   "shot_start": 1429,
+   "start_f": 1429,
+   "end_f": 1473,
+   "type": "truck (forward dolly behind car)",
+   "scale_ratio": null,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "linear",
+   "follows": "car"
+  }
+ ],
+ "characters": [
+  {
+   "label": "C2 Sheriff",
+   "first_frame": 1553,
+   "measure_frame": 1560,
+   "H_px": 338,
+   "head_aspect": 1.0,
+   "outline_px": 2,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 8.9,
+   "eye_spacing_pct_H": 27.5,
+   "fingers": false,
+   "shading": "soft gradient + 1px light rim, takes scene tint",
+   "palette": {
+    "head": "#f8d9ba",
+    "outline": "#441a01",
+    "torso": "#613721",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "C1 POV driver (hands only)",
+   "first_frame": 1474,
+   "measure_frame": 1660,
+   "H_px": null,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "rigid card",
+   "leg_class": "hidden",
+   "arm_thick_px": 52,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "n/a",
+    "outline": "none",
+    "torso": "n/a",
+    "legs": "n/a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1639,
+   "character": "C1 POV driver",
+   "class": "other (steer)",
+   "start_f": 1689,
+   "end_f": 1704,
+   "anticipation_f": 0,
+   "travel_f": 15,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "rigid mitten hands rotate with wheel ~20 deg [uncertain]; ease-out; left hand +70x -52y px"
+  },
+  {
+   "shot_start": 1639,
+   "character": "C1 POV driver",
+   "class": "other (steer back)",
+   "start_f": 1713,
+   "end_f": 1721,
+   "anticipation_f": 0,
+   "travel_f": 8,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "ease-in-out return, faster than turn"
+  }
+ ],
+ "holds": [
+  {
+   "character": "C1 POV driver",
+   "start_f": 1474,
+   "end_f": 1552
+  },
+  {
+   "character": "C2 Sheriff",
+   "start_f": 1553,
+   "end_f": 1638
+  },
+  {
+   "character": "C1 POV driver",
+   "start_f": 1639,
+   "end_f": 1688
+  },
+  {
+   "character": "C1 POV driver",
+   "start_f": 1704,
+   "end_f": 1712
+  },
+  {
+   "character": "C1 POV driver",
+   "start_f": 1721,
+   "end_f": 1741
+  },
+  {
+   "character": "C1 POV driver",
+   "start_f": 1742,
+   "end_f": 1754
+  },
+  {
+   "character": "C2 Sheriff (tiny, in SUV)",
+   "start_f": 1755,
+   "end_f": 1783
+  }
+ ],
+ "faces": [
+  {
+   "character": "C2 Sheriff",
+   "frame": 1553,
+   "expression": "stern/skeptical half-lid, right brow raised"
+  },
+  {
+   "character": "C2 Sheriff",
+   "frame": 1587,
+   "expression": "wide dot eyes, no brows (startle; swap hidden under wiper)"
+  },
+  {
+   "character": "C2 Sheriff",
+   "frame": 1588,
+   "expression": "huge ring eyes, dot pupils"
+  },
+  {
+   "character": "C2 Sheriff",
+   "frame": 1589,
+   "expression": "ring eyes + faint sign reflection (fade in)"
+  },
+  {
+   "character": "C2 Sheriff",
+   "frame": 1590,
+   "expression": "hypnotized: red marquee-arrow reflection in ring eyes"
+  },
+  {
+   "character": "C2 Sheriff",
+   "frame": 1619,
+   "expression": "lids lowering"
+  },
+  {
+   "character": "C2 Sheriff",
+   "frame": 1622,
+   "expression": "heavy-lidded hypnotized"
+  },
+  {
+   "character": "C2 Sheriff",
+   "frame": 1628,
+   "expression": "lids half"
+  },
+  {
+   "character": "C2 Sheriff",
+   "frame": 1629,
+   "expression": "hypnotized eyes open"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 1429,
+   "object": "lighthouse beam from tree",
+   "class": "rigid rotate",
+   "start_f": 1425,
+   "end_f": 1435,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1429,
+   "object": "car (aerial chase)",
+   "class": "drive/ride",
+   "start_f": 1429,
+   "end_f": 1473,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1429,
+   "object": "rain",
+   "class": "stream/flow",
+   "start_f": 1429,
+   "end_f": 1783,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1474,
+   "object": "marquee sign glow/relight of cockpit",
+   "class": "loop cycle",
+   "start_f": 1497,
+   "end_f": 1540,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1474,
+   "object": "sign chase bulbs",
+   "class": "loop cycle",
+   "start_f": 1474,
+   "end_f": 1783,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1474,
+   "object": "wiper",
+   "class": "swing",
+   "start_f": 1535,
+   "end_f": 1548,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 13,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 14,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1553,
+   "object": "wiper on sheriff windshield",
+   "class": "swing",
+   "start_f": 1575,
+   "end_f": 1589,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 15,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1553,
+   "object": "world relight (darken, face stays lit)",
+   "class": "other (relight)",
+   "start_f": 1582,
+   "end_f": 1598,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1639,
+   "object": "wiper",
+   "class": "swing",
+   "start_f": 1654,
+   "end_f": 1668,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 13,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 15,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1639,
+   "object": "steering wheel",
+   "class": "rigid rotate",
+   "start_f": 1689,
+   "end_f": 1721,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 1.3,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1742,
+   "object": "wiper (FG wipe reveal)",
+   "class": "swing",
+   "start_f": 1741,
+   "end_f": 1754,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 14,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1742,
+   "object": "speedometer/tach needles",
+   "class": "rigid rotate",
+   "start_f": 1745,
+   "end_f": 1754,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1742,
+   "object": "windshield world grade flip warm->cool",
+   "class": "other (relight)",
+   "start_f": 1742,
+   "end_f": 1746,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1755,
+   "object": "sheriff SUV drive-in and stop on stump",
+   "class": "drive/ride",
+   "start_f": 1755,
+   "end_f": 1760,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1755,
+   "object": "SUV rear pitch rise/drop/bounce (tail-light y)",
+   "class": "bounce",
+   "start_f": 1758,
+   "end_f": 1778,
+   "easing": "ease-in",
+   "overshoot": true,
+   "bounces": 1,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     1767,
+     1277
+    ],
+    [
+     1768,
+     1281
+    ],
+    [
+     1769,
+     1293
+    ],
+    [
+     1770,
+     1317
+    ],
+    [
+     1771,
+     1352
+    ],
+    [
+     1772,
+     1414
+    ]
+   ]
+  },
+  {
+   "shot_start": 1755,
+   "object": "hubcap",
+   "class": "roll",
+   "start_f": 1760,
+   "end_f": 1773,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1755,
+   "object": "water splash at front wheel",
+   "class": "particle burst",
+   "start_f": 1760,
+   "end_f": 1768,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1755,
+   "object": "green clumps/debris under rear [uncertain]",
+   "class": "particle burst",
+   "start_f": 1762,
+   "end_f": 1770,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1755,
+   "object": "steam puff above bonnet [uncertain]",
+   "class": "float/bob",
+   "start_f": 1771,
+   "end_f": 1783,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1755,
+   "object": "headlight beam cone",
+   "class": "other (light)",
+   "start_f": 1760,
+   "end_f": 1783,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1427,
+   "off": 1438,
+   "text": "sticks"
+  },
+  {
+   "on": 1439,
+   "off": 1442,
+   "text": "out"
+  },
+  {
+   "on": 1443,
+   "off": 1449,
+   "text": "like a"
+  },
+  {
+   "on": 1450,
+   "off": 1469,
+   "text": "lighthouse."
+  },
+  {
+   "on": 1470,
+   "off": 1488,
+   "text": "Especially"
+  },
+  {
+   "on": 1489,
+   "off": 1494,
+   "text": "with a"
+  },
+  {
+   "on": 1495,
+   "off": 1507,
+   "text": "giant"
+  },
+  {
+   "on": 1508,
+   "off": 1520,
+   "text": "flashing"
+  },
+  {
+   "on": 1521,
+   "off": 1528,
+   "text": "arrow"
+  },
+  {
+   "on": 1529,
+   "off": 1539,
+   "text": "pointing"
+  },
+  {
+   "on": 1540,
+   "off": 1548,
+   "text": "at it."
+  },
+  {
+   "on": 1549,
+   "off": 1554,
+   "text": "So"
+  },
+  {
+   "on": 1555,
+   "off": 1566,
+   "text": "every"
+  },
+  {
+   "on": 1567,
+   "off": 1577,
+   "text": "driver's"
+  },
+  {
+   "on": 1578,
+   "off": 1584,
+   "text": "eyes"
+  },
+  {
+   "on": 1585,
+   "off": 1595,
+   "text": "lock"
+  },
+  {
+   "on": 1596,
+   "off": 1608,
+   "text": "onto it"
+  },
+  {
+   "on": 1609,
+   "off": 1612,
+   "text": "and"
+  },
+  {
+   "on": 1613,
+   "off": 1621,
+   "text": "won't"
+  },
+  {
+   "on": 1622,
+   "off": 1637,
+   "text": "let go."
+  },
+  {
+   "on": 1638,
+   "off": 1640,
+   "text": "And"
+  },
+  {
+   "on": 1641,
+   "off": 1647,
+   "text": "while"
+  },
+  {
+   "on": 1648,
+   "off": 1651,
+   "text": "they"
+  },
+  {
+   "on": 1652,
+   "off": 1665,
+   "text": "stare"
+  },
+  {
+   "on": 1666,
+   "off": 1670,
+   "text": "their"
+  },
+  {
+   "on": 1671,
+   "off": 1679,
+   "text": "hands"
+  },
+  {
+   "on": 1680,
+   "off": 1698,
+   "text": "slowly"
+  },
+  {
+   "on": 1699,
+   "off": 1706,
+   "text": "turn"
+  },
+  {
+   "on": 1707,
+   "off": 1716,
+   "text": "the wheel"
+  },
+  {
+   "on": 1717,
+   "off": 1727,
+   "text": "toward"
+  },
+  {
+   "on": 1728,
+   "off": 1732,
+   "text": "it,"
+  },
+  {
+   "on": 1733,
+   "off": 1741,
+   "text": "even"
+  },
+  {
+   "on": 1742,
+   "off": 1746,
+   "text": "when"
+  },
+  {
+   "on": 1747,
+   "off": 1750,
+   "text": "it's"
+  },
+  {
+   "on": 1751,
+   "off": 1760,
+   "text": "just a"
+  },
+  {
+   "on": 1761,
+   "off": 1783,
+   "text": "stump."
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1429,
+   "what": "lighthouse beam flare/sweep on 'sticks' [picture only]"
+  },
+  {
+   "frame": 1474,
+   "what": "hard cut into car interior: rain-on-roof ambience [picture only]"
+  },
+  {
+   "frame": 1497,
+   "what": "sign lights surge, cockpit relit warm [picture only]"
+  },
+  {
+   "frame": 1535,
+   "what": "wiper sweep (top f1541, return f1548) [picture only]"
+  },
+  {
+   "frame": 1553,
+   "what": "cut to exterior sheriff SUV in rain [picture only]"
+  },
+  {
+   "frame": 1575,
+   "what": "wiper pass across sheriff face [picture only]"
+  },
+  {
+   "frame": 1582,
+   "what": "world darkens / trance swell f1582-1598 [picture only]"
+  },
+  {
+   "frame": 1587,
+   "what": "eyes snap to hypnosis f1587-1590 [picture only]"
+  },
+  {
+   "frame": 1619,
+   "what": "drowsy eyelid droop f1619-1629 [picture only]"
+  },
+  {
+   "frame": 1639,
+   "what": "cut to interior [picture only]"
+  },
+  {
+   "frame": 1654,
+   "what": "wiper sweep [picture only]"
+  },
+  {
+   "frame": 1689,
+   "what": "steering turn / tyre swerve f1689-1721 [picture only]"
+  },
+  {
+   "frame": 1742,
+   "what": "wiper reveal + mood flip stinger [picture only]"
+  },
+  {
+   "frame": 1745,
+   "what": "engine rev, needles rise, rush toward sign into cut [picture only]"
+  },
+  {
+   "frame": 1755,
+   "what": "SUV tyres on wet road entering [picture only]"
+  },
+  {
+   "frame": 1760,
+   "what": "impact on stump (crunch/thud), hubcap pop, splash [picture only]"
+  },
+  {
+   "frame": 1762,
+   "what": "hubcap rolling, clatters flat ~f1773 [picture only]"
+  },
+  {
+   "frame": 1772,
+   "what": "rear lands (thud) [picture only]"
+  },
+  {
+   "frame": 1776,
+   "what": "suspension rebound [picture only]"
+  },
+  {
+   "frame": 1771,
+   "what": "steam hiss [picture only, uncertain]"
+  }
+ ]
+}

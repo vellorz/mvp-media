@@ -1,0 +1,7 @@
+# Rule 532 (OWNER, Dec 4 2026 19:11Z) - append to RULES_CONSOLIDATED.md after 531
+532. SCENE COUNT AND UNIQUENESS (owner taste, standing, every video): each video has at least Stockholm sth8's scene count (20 scenes in about 65 s) with a quicker average scene time than sth8 (about 3.2 s), and every scene is distinct: a new place, a new composition with a new background, or a new light. No scene may repeat an earlier one's look (503). Quicker scenes need more unique scenes, so a script beat that runs long splits into several distinct scenes; it is not held on one set. Rule 525 still governs pacing: lengths vary with the narration, and quoted lines stay whole (521). Owner's words: "The increased number of scenes and their uniqueness is also something that I want future videos to have from now on ... having quicker scene times on average are going to require more unique scenes."
+Check before the animatic: print SCENES N (>= 20), MEAN s (< 3.2), and a uniqueness table listing each scene's set, background and light.
+
+## 532a (owner Dec 4 2026 20:59Z clarification)
+Owner: "I'm okay with various length scenes though. I made this clear with the Antigravity research thread."
+The mean under 3.2 s is an AVERAGE, not a fixed length. Scene lengths must VARY (rule 525): quick 0.8-1.5 s punches next to 3-4.5 s holds where the beat needs them (quoted lines whole, turns, reveals, payoff). Never cut every scene to the same ~2 s. Check at build: print min / max / spread of scene lengths beside the mean; a spread under 1.5 s fails.

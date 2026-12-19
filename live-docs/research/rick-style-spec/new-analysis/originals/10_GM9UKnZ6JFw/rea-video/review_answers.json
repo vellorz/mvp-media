@@ -1,0 +1,1401 @@
+{
+ "by": "sonnet-agent",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-3.33",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Golden-hour graveyard: the camera dives into an open grave (top-down on the coffin by f30), then cranes up the red-white bell string to the bell post, where a red-haired grinning man and a deadpan gravedigger stand by the grave. Ends settling on the bell; a 11-frame dissolve into the diagram begins at f96.",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on the shocking premise with the camera following the mechanism (string from the finger up to the bell)."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D cartoon graveyard at golden hour, high camera looking down into an open grave with a coffin, bell post and green A-frame house behind, purple-pink sky",
+    "video_prompt": "Camera dives down into the open grave, then cranes up along a red-and-white string to a hanging gold bell on a wooden post; slow settle on the bell",
+    "video_prompt_en": "Camera dives down into the open grave, then cranes up along a red-and-white string to a hanging gold bell on a wooden post; slow settle on the bell"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "S. Holt (red-haired man) and gravedigger",
+    "emotion": "amused",
+    "intensity": "mid",
+    "face": "Holt: eyes-closed happy arcs, wide toothy grin with orange moustache; gravedigger: half-lidded deadpan, flat mouth",
+    "body": "Both stand side by side by the grave; gravedigger holds a cigarette",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Holt: eyes-closed happy arcs, wide toothy grin with orange moustache; gravedigger: half-lidded deadpan, flat mouth; Both stand side by side by the grave; gravedigger holds a cigarette"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "3.33-13.20",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.3,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.62,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Starts with the 11-frame shape-matched dissolve (f96-106) from the 3D bell to a flat 2D cross-section diagram in a teal window frame: grass, soil strata with pebbles and a worm, a coffin with a bean-head man, a string running down a tube, a nightcap neighbour staring in from the window. Pull-back, long hold (3.4 s), push-in tilt to the coffin, then a second 11-frame dissolve (f299-309, mid about 10.12 s) onto a snowy moonlit night graveyard where the same bell post rings and a snow puff slides off the roof. About 5 face swaps of the coffin man (sleep, wake, panic, annoyed, grin).",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the mechanism with a cut-away diagram, then turn tonal to cold night at 'Except'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Flat 2D cross-section diagram of a grave: grass, orange soil strata with pebbles, a coffin with a smiling bean-head man, red-white string up a tube to a bell post, teal window frame",
+    "video_prompt": "Pull back from the bell to reveal the cross-section, hold, push in and tilt down to the coffin; dissolve to a snowy night bell post as the bell starts swinging",
+    "video_prompt_en": "Pull back from the bell to reveal the cross-section, hold, push in and tilt down to the coffin; dissolve to a snowy night bell post as the bell starts swinging"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "coffin man (Holt) and nightcap neighbour",
+    "emotion": "panic",
+    "intensity": "mid",
+    "face": "coffin man cycles sleeping, waking, alarm, annoyed, wide grin; neighbour wide shocked eyes",
+    "body": "coffin man lies still, finger tied to string",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "coffin man cycles sleeping, waking, alarm, annoyed, wide grin; neighbour wide shocked eyes; coffin man lies still, finger tied to string"
+   },
+   "split_suggestion": {
+    "cuts": [
+     10.12
+    ],
+    "labels": [
+     "anim_2d",
+     "cg_3d"
+    ],
+    "note": "One rea-video shot hides the diagram and the night scene joined by a dissolve at about 10.12 s (also the 3.3 s dissolve at its start)."
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "13.20-22.00",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Night graveyard dissolves (14 f, f394-407) into the neighbour's attic bedroom (nightcap man sits up by candle, says it's the wind, lies down, one eye snaps open; slow then accelerating push to the window), dissolves (13 f, f514-526, window mullion to street) into a snowy street whose porches light up, then (14 f, f562-575) into a porch with a moustached man in a red coat, a woman with shovel and lantern and a boy in a green hat arguing 'you go check'.",
+   "narrative": {
+    "role": "context",
+    "point": "Escalate the stakes house by house: one neighbour, then the whole street."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon attic bedroom lit by a candle, bean-head man in a striped nightcap sitting up in a patchwork-quilt bed, window behind",
+    "video_prompt": "Slow push-in on the neighbour, accelerating toward the window; dissolve into a snowy street of wooden houses with porch lights turning on left to right",
+    "video_prompt_en": "Slow push-in on the neighbour, accelerating toward the window; dissolve into a snowy street of wooden houses with porch lights turning on left to right"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "nightcap neighbour; porch trio",
+    "emotion": "nervous",
+    "intensity": "mid",
+    "face": "neighbour: eyes snap open after lying back; porch moustached man: sweat drop, wide eyes",
+    "body": "neighbour sits up then lies down; porch trio shove each other forward",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "neighbour: eyes snap open after lying back; porch moustached man: sweat drop, wide eyes; neighbour sits up then lies down; porch trio shove each other forward"
+   },
+   "split_suggestion": {
+    "cuts": [
+     17.32,
+     18.93
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d",
+     "anim_2d"
+    ],
+    "note": "Three scenes joined by dissolves at about 17.32 s and 18.93 s (join midpoints)."
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "22.00-23.73",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Wide snowy street: a woman drags a doctor in a nightshirt across the snow by his ankle past steps; a man with a lantern watches from a porch. Slow truck right with slight push; doctor sign 'A. HALE PHYSICIAN & TEETH PULLED'.",
+   "narrative": {
+    "role": "context",
+    "point": "Bring in the doctor who will sign the death certificate."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon snowy street at night, a woman dragging a man in a nightshirt by the leg, wooden storefront sign A. HALE PHYSICIAN",
+    "video_prompt": "Slow truck right with a slight push as the woman drags the doctor",
+    "video_prompt_en": "Slow truck right with a slight push as the woman drags the doctor"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "woman and doctor",
+    "emotion": "annoyed",
+    "intensity": "mid",
+    "face": "doctor half-lidded, resigned",
+    "body": "woman drags the doctor along the snow",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "doctor half-lidded, resigned; woman drags the doctor along the snow"
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "23.73-27.20",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Doctor in striped pyjamas sits on the lit porch steps with lanterns on the ground; young man in yellow coat and moustached officer in red stand behind. He lifts a paper that becomes a 'CERTIFICATE OF DEATH, S. HOLT' with a $20 bill under it that he pockets. Slow push with slight truck right.",
+   "narrative": {
+    "role": "proof",
+    "point": "Show the official paper (and the bribe) that 'proves' the man is dead."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon porch at night, bean-head doctor in striped pyjamas seated on the steps holding a certificate, lanterns on the snow",
+    "video_prompt": "Slow push-in and slight truck right; the doctor raises a certificate and slips a banknote into his pocket",
+    "video_prompt_en": "Slow push-in and slight truck right; the doctor raises a certificate and slips a banknote into his pocket"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "doctor A. Hale",
+    "emotion": "smug",
+    "intensity": "low",
+    "face": "half-lidded eyes, flat mouth, lip-flap",
+    "body": "lifts the certificate then pockets the bill",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded eyes, flat mouth, lip-flap; lifts the certificate then pockets the bill"
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "27.20-46.40",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.5,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.42,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Longest rea-video shot, six scenes joined by dissolves: blue house exterior at night with a 'NOTICE OF LIEN' door (push to the bay window), then the wife in the rocking chair in a dark parlour (rack focus, truck to the shovel by the door), the bell wall with a Morse note and tally marks (from f1031), a man grinning in an open coffin holding a hand bell with IOU bills bursting out, a creditor queue in a garden (camera flies out of the window), a death certificate close-up where a hand signs 'A. Hale' and a $20 bill is slid across, and the same head buried in soil under a cut-away, ending on a shovel in a garden.",
+   "narrative": {
+    "role": "turn",
+    "point": "Reveal at 'Wait, practiced?' that he was never dead: he owed money to half the town."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon dark parlour, bean-head widow with a hair bun in a rocking chair, moonlight shaft across her face, stove, door with a shovel leaning on it",
+    "video_prompt": "Slow push toward the wife, truck right to the shovel with a rack focus, swing back to a medium close-up",
+    "video_prompt_en": "Slow push toward the wife, truck right to the shovel with a rack focus, swing back to a medium close-up"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "wife (Mary Ellen); Holt in coffin",
+    "emotion": "calm",
+    "intensity": "low",
+    "face": "wife: heavy-lidded, blank stare, lip-flap; Holt: eyes-closed smirk then wide toothy grin",
+    "body": "wife sits rocking; Holt sits up in the coffin",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wife: heavy-lidded, blank stare, lip-flap; Holt: eyes-closed smirk then wide toothy grin; wife sits rocking; Holt sits up in the coffin"
+   },
+   "split_suggestion": {
+    "cuts": [
+     29.17,
+     37.32,
+     39.37,
+     40.23,
+     41.33
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d",
+     "cg_3d",
+     "cg_3d",
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "rea-video merged six scenes; verified joins at about 29.17, 37.32, 39.37, 40.23, 41.33 s (dissolve at 29.2 s is the window push-through, 39.4 s is a 2-frame push-through)."
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "46.40-47.83",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Night interior: shovel leaning against the door, moonlight shaft across the floor; widow sits in a rocking chair by a side table. Slow pull-back with truck left easing to a hold.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Show the widow doing nothing while the plan fails."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon night parlour, shovel against the door in a moonlight shaft, widow in a rocking chair",
+    "video_prompt": "Slow pull-back and truck left, easing to a hold",
+    "video_prompt_en": "Slow pull-back and truck left, easing to a hold"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "widow",
+    "emotion": "calm",
+    "intensity": "low",
+    "face": "blank stare",
+    "body": "rocking chair sways",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "blank stare; rocking chair sways"
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "47.83-48.97",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Close-up of the widow's face in the moonlight shaft after a scale-matched 8-frame dissolve from the medium wide; slow push-in with the window light band sliding down her face.",
+   "narrative": {
+    "role": "mood",
+    "point": "Hold on her face while the bell rings."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon extreme close-up of a widow's round face with a hair bun in moonlight",
+    "video_prompt": "Slow push-in as a light band slides down her face",
+    "video_prompt_en": "Slow push-in as a light band slides down her face"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "widow",
+    "emotion": "calm",
+    "intensity": "low",
+    "face": "half-lidded eyes, flat mouth",
+    "body": "still",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded eyes, flat mouth; still"
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "48.97-51.30",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Medium-wide of the widow rocking; pull-back dissolve (6 f) from a big close-up; she blinks, gets drowsy and falls asleep. Slow push-in with a slight drift right.",
+   "narrative": {
+    "role": "mood",
+    "point": "Time passing: ringing slows, she falls asleep."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon parlour, widow rocking in a chair, medium wide, candlelight and window",
+    "video_prompt": "Slow push-in; she blinks, grows drowsy and falls asleep",
+    "video_prompt_en": "Slow push-in; she blinks, grows drowsy and falls asleep"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "widow",
+    "emotion": "tired",
+    "intensity": "low",
+    "face": "blinks, lids sink and close",
+    "body": "head droops while rocking",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "blinks, lids sink and close; head droops while rocking"
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "51.30-52.60",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "High-angle wide of the whole parlour (stove, window, door, shovel) with the widow asleep; grade ramps from night blue to dawn orange over f1558-1576 (18 f, no cut).",
+   "narrative": {
+    "role": "mood",
+    "point": "Night turns to sunrise."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon parlour seen from a high angle, widow asleep in a rocking chair, blue night light",
+    "video_prompt": "Locked high angle with a very slow push while the light shifts from night blue to dawn orange",
+    "video_prompt_en": "Locked high angle with a very slow push while the light shifts from night blue to dawn orange"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "widow",
+    "emotion": "calm",
+    "intensity": "low",
+    "face": "eyes closed",
+    "body": "asleep in the chair",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes closed; asleep in the chair"
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "52.60-59.50",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines (6-7 px at 1080 w), limited lip-flap and face-swap animation: 2D character cards, not photographed people",
+    "Painted 3D set with a gliding virtual camera (ease-in-out moves, depth-of-field blur, low-poly grass facets): a rendered scene, not a lens image",
+    "Stable line work and exact shape-matched dissolves across frames (no boiling or morphing seen frame to frame); native 30 fps; tool noise/live-action scores are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "8-frame shape-matched dissolve: the widow's round head becomes the round gold bell on the snowy dawn bell post (S. HOLT plaque). One continuous camera move: drift, big pull-out and truck right, settle, arc and push toward the bell; the bell stops. Final text gag on the plaque; sky purple to pink; mirrors the opening set in winter.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The bell finally stops: every debt buried and the house is hers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon snowy graveyard at dawn, wooden bell post with S. HOLT plaque and a gold bell, purple-pink sky",
+    "video_prompt": "Slow drift, big pull-out with truck right, settle, then arc and push toward the bell",
+    "video_prompt_en": "Slow drift, big pull-out with truck right, settle, then arc and push toward the bell"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "widow (in dissolve)",
+    "emotion": "calm",
+    "intensity": "low",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "No physical camera: a virtual 3D camera that is always moving (push-ins, pull-backs, trucks, crane up, rack focus), 25-45 f ease-in-out repositions with slow drifts between.",
+   "gear_guess": "Rendered 3D scenes with flat 2D character cards (not live action; rea-video's live-action label is a transcode artefact)."
+  },
+  "lighting": {
+   "lighting_overall": "Painted lighting per scene: golden-hour orange, moonlit blue, candle orange, purple-pink dawn; no real light."
+  },
+  "grade": {
+   "grade_overall": "Highly saturated gradient skies; warm-to-cold shifts carry the story tone."
+  },
+  "editing": {
+   "editing": "18 joins in 59.5 s, all 11-14 f (6-14) cross-dissolves matched on shape/position (17) plus one 2-frame push-through; 0 hard cuts; continuous camera across joins."
+  },
+  "format": {
+   "format": "Vertical cartoon explainer with word-by-word bottom captions."
+  }
+ },
+ "story": {
+  "summary": "A 59.5 s cartoon explainer that turns a grave-bell superstition into a heist reveal: the dead man faked his death to escape debt and his widow let the bell ring all night.",
+  "hook": "0.0-3.3 s: the camera dives into an open grave and rides the red-white string up to the bell while the caption 'They buried a man alive with a bell tied to his finger' lands word by word; the 2D diagram dissolve at 3.2 s keeps the bell anchored.",
+  "highlights": [
+   "0-3 s: sentence-length premise over a continuous 3D move that follows the story object (string) so the first shot explains itself.",
+   "3.2 s and 10.0 s: shape-matched ~11 f dissolves (bell post, string) switch 3D to 2D diagram to night without a cut; all 18 joins are dissolves (17) or one push-through (1), no hard cuts.",
+   "34-36 s: 'Wait, practiced?' turn, camera lands on the signal wall (bell, Morse note, tally marks) on 'signal/practiced' so the clue is shown on the noun.",
+   "55.6-59.5 s: head-to-bell dissolve bookends the opening graveyard set (autumn dusk to winter dawn) for a satisfying close."
+  ]
+ },
+ "cast": {
+  "style": "Flat bean-head cartoon characters with thick uniform ink outlines in a painted 3D world; saturated gradient skies (purple-pink dusk, deep-blue night, orange parlour light), virtual camera always moving.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "S. Holt",
+    "kind": "cartoon",
+    "look": "red-haired bean-head man with orange moustache and wide toothy grin, black suit",
+    "role": "the 'dead' man",
+    "voice": "narrator only",
+    "shots": [
+     1,
+     2,
+     6
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Mary Ellen (widow)",
+    "kind": "cartoon",
+    "look": "round pale head with dark striped hair bun, purple high-collar dress, heavy-lidded eyes",
+    "role": "wife who keeps the secret",
+    "voice": "narrator only",
+    "shots": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Dr. A. Hale",
+    "kind": "cartoon",
+    "look": "glasses, striped pyjamas, half-lidded deadpan",
+    "role": "doctor who signs the certificate",
+    "voice": "narrator only",
+    "shots": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Nightcap neighbour",
+    "kind": "cartoon",
+    "look": "bean head in red-white striped nightcap",
+    "role": "first listener",
+    "voice": "narrator only",
+    "shots": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Porch neighbours",
+    "kind": "cartoon",
+    "look": "moustached man in red coat, woman in pink dress with shovel and lantern, boy in green hat",
+    "role": "the street",
+    "voice": "narrator only",
+    "shots": [
+     3,
+     5
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "graveyard with bell post and open grave",
+    "when": "dusk (opening), night (snow), dawn (ending)",
+    "look": "green A-frame house, picket fence, gravestones",
+    "shots": [
+     1,
+     2,
+     11
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "2D grave cross-section",
+    "when": "n/a",
+    "look": "orange soil strata in a teal window frame",
+    "shots": [
+     2
+    ]
+   },
+   {
+    "id": "S3",
+    "where": "neighbour attic, snowy street, porches",
+    "when": "night",
+    "look": "candlelit wooden attic, lit porches",
+    "shots": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "id": "S4",
+    "where": "widow's house exterior and parlour",
+    "when": "night to dawn",
+    "look": "blue bay-window house with lien notice; dark parlour with stove",
+    "shots": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "id": "S5",
+    "where": "garden with creditors, coffin, buried head",
+    "when": "day",
+    "look": "bright green garden, creditor queue",
+    "shots": [
+     6
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "gold bell on S. HOLT post",
+    "note": "red-white pull string; recurring anchor of dissolves",
+    "shots": [
+     1,
+     2,
+     6,
+     11
+    ]
+   },
+   {
+    "name": "shovel by the door",
+    "note": "signal for digging him up",
+    "shots": [
+     6,
+     7,
+     10
+    ]
+   },
+   {
+    "name": "certificate of death + $20 bill",
+    "note": "forged by Dr. Hale",
+    "shots": [
+     5,
+     6
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

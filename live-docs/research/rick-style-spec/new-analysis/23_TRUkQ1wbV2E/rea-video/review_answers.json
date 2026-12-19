@@ -1,0 +1,2440 @@
+{
+ "by": "sonnet-agent",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-0.87",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Vertical medium shot: the salter (brown wide-brim hat with headlamp, red plaid shirt, suspenders) stands centred on mine rails under a ceiling spotlight cone holding a double-barrel shotgun; camera pushes in from full figure to head and gun (frame 1-26) in a continuous move.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on the strange act (he loaded the shotgun with gold) with the speaker word 'He' on frame 1."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Vertical medium shot: the salter (brown wide-brim hat with headlamp, red plaid shirt, suspenders) stands centred on mine rails under a ceiling spotlight cone ho",
+    "video_prompt": "Vertical medium shot: the salter (brown wide-brim hat with headlamp, red plaid shirt, suspenders) stands centred on mine rails under a ceiling spotlight cone holding a double-barrel shotgun; camera pushes in from full figure to head and gun (frame 1-26) in a continuous move.",
+    "video_prompt_en": "Vertical medium shot: the salter (brown wide-brim hat with headlamp, red plaid shirt, suspenders) stands centred on mine rails under a ceiling spotlight cone holding a double-barrel shotgun; camera pushes in from full figure to head and gun (frame 1-26) in a continuous move."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "salter",
+    "emotion": "smug",
+    "intensity": "low",
+    "face": "half-lidded eyes, flat brow, one corner of mouth up; head turns slightly toward camera",
+    "body": "holds shotgun diagonally across the body; slight lean",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded eyes, flat brow, one corner of mouth up; head turns slightly toward camera; holds shotgun diagonally across the body; slight lean"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "0.87-2.00",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Macro camera drops to the gun: nugget sits in the barrel mouth, then the view returns to the salter aiming at camera under the spotlight and the muzzle flares white-gold at frame 59-60. NOTE: rea-video split this from shot 1 at 0.867 s; every-frame check shows one continuous take (frames 1-60, no join); my verified shot 1 = rea #1+#2.",
+   "narrative": {
+    "role": "hook",
+    "point": "Shows the gold being loaded and fired: the oddity is visual as well as spoken."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Macro camera drops to the gun: nugget sits in the barrel mouth, then the view returns to the salter aiming at camera under the spotlight and the muzzle flares w",
+    "video_prompt": "Macro camera drops to the gun: nugget sits in the barrel mouth, then the view returns to the salter aiming at camera under the spotlight and the muzzle flares white-gold at frame 59-60. NOTE: rea-video split this from shot 1 at 0.867 s; every-frame check shows one continuous take (frames 1-60, no jo",
+    "video_prompt_en": "Macro camera drops to the gun: nugget sits in the barrel mouth, then the view returns to the salter aiming at camera under the spotlight and the muzzle flares white-gold at frame 59-60. NOTE: rea-video split this from shot 1 at 0.867 s; every-frame check shows one continuous take (frames 1-60, no jo"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "salter",
+    "emotion": "deadpan then wink",
+    "intensity": "low",
+    "face": "one eye closes at the shot (wink), brows flat",
+    "body": "squares up to camera, raises barrels",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "one eye closes at the shot (wink), brows flat; squares up to camera, raises barrels"
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "2.00-7.93",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "One continuous 5.9 s take (verified shot 2 frames 61-237): gold bullet flies in POV toward a faceted rock wall with a lit candle (f61-96), hits and leaves a hole with gold splash (f97-113), camera pans (f114-131) to the buddy (teal shirt, yellow knit beanie) sitting on a log eating a sandwich beside crates and a kettle, then pushes in; mouth/brow changes every ~10 f.",
+   "narrative": {
+    "role": "hook",
+    "point": "Consequence of the act and a deadpan witness: the odd act is accepted calmly."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, One continuous 5.9 s take (verified shot 2 frames 61-237): gold bullet flies in POV toward a faceted rock wall with a lit candle (f61-96), hits and leaves a hol",
+    "video_prompt": "One continuous 5.9 s take (verified shot 2 frames 61-237): gold bullet flies in POV toward a faceted rock wall with a lit candle (f61-96), hits and leaves a hole with gold splash (f97-113), camera pans (f114-131) to the buddy (teal shirt, yellow knit beanie) sitting on a log eating a sandwich beside",
+    "video_prompt_en": "One continuous 5.9 s take (verified shot 2 frames 61-237): gold bullet flies in POV toward a faceted rock wall with a lit candle (f61-96), hits and leaves a hole with gold splash (f97-113), camera pans (f114-131) to the buddy (teal shirt, yellow knit beanie) sitting on a log eating a sandwich beside"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "buddy",
+    "emotion": "deadpan, chewing",
+    "intensity": "low",
+    "face": "half-lidded eyes, flat mouth, chews sandwich",
+    "body": "sits on a log, sandwich in both hands",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded eyes, flat mouth, chews sandwich; sits on a log, sandwich in both hands"
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "7.93-9.20",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Buddy leans forward and asks 'So, we're shooting gold into a gold mine?' with wide glasses-like eyes, mouth shapes change every 1-3 f (lip-sync); sparkling gold hole at right; ends on the cut (f276/277). NOTE: rea-video split at 7.93 s (f238) is not a join: a gold sparkle effect starts and the camera nudges; same take as #3.",
+   "narrative": {
+    "role": "turn",
+    "point": "Doubter question: the audience's objection spoken by the buddy."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Buddy leans forward and asks 'So, we're shooting gold into a gold mine?' with wide glasses-like eyes, mouth shapes change every 1-3 f (lip-sync)",
+    "video_prompt": "Buddy leans forward and asks 'So, we're shooting gold into a gold mine?' with wide glasses-like eyes, mouth shapes change every 1-3 f (lip-sync); sparkling gold hole at right; ends on the cut (f276/277). NOTE: rea-video split at 7.93 s (f238) is not a join: a gold sparkle effect starts and the camer",
+    "video_prompt_en": "Buddy leans forward and asks 'So, we're shooting gold into a gold mine?' with wide glasses-like eyes, mouth shapes change every 1-3 f (lip-sync); sparkling gold hole at right; ends on the cut (f276/277). NOTE: rea-video split at 7.93 s (f238) is not a join: a gold sparkle effect starts and the camer"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "buddy",
+    "emotion": "puzzled",
+    "intensity": "mid",
+    "face": "brows up, eyes round then half-lid, mouth shapes open/teeth",
+    "body": "leans toward camera, holds sandwich up",
+    "arc": [],
+    "voice": "Quoted question: fast, rising, brief",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "brows up, eyes round then half-lid, mouth shapes open/teeth; leans toward camera, holds sandwich up"
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "9.20-10.70",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Wide tunnel, the salter small in the centre on rails with shotgun, hanging lantern, camera pushes in from wide to medium; he winks at 'salting'.",
+   "narrative": {
+    "role": "context",
+    "point": "World rule 'it's called salting' with the salter smiling."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Wide tunnel, the salter small in the centre on rails with shotgun, hanging lantern, camera pushes in from wide to medium",
+    "video_prompt": "Wide tunnel, the salter small in the centre on rails with shotgun, hanging lantern, camera pushes in from wide to medium; he winks at 'salting'.",
+    "video_prompt_en": "Wide tunnel, the salter small in the centre on rails with shotgun, hanging lantern, camera pushes in from wide to medium; he winks at 'salting'."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "salter",
+    "emotion": "smug",
+    "intensity": "low",
+    "face": "smile, wink at f315",
+    "body": "shotgun on the rails, shoulder shrug",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "smile, wink at f315; shotgun on the rails, shoulder shrug"
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "10.70-16.10",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Sunny exterior: salter drags a red cart 'NELLIE' beside a huge rock pile (camera pushes through foreground rocks), then a mine town backdrop; the miners hold a newspaper 'THE HOPEFUL HERALD - MILLIONAIRE DUE TO-MORROW' (in-world prop), faces swap hard (surprise, grin). Includes the hard cut at f322 and f484 hand-over (verified shot 4: 322-483).",
+   "narrative": {
+    "role": "info",
+    "point": "Backstory (10 years, nothing but rock) and the stakes (millionaire arrives tomorrow) shown as in-world prop."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Sunny exterior: salter drags a red cart 'NELLIE' beside a huge rock pile (camera pushes through foreground rocks), then a mine town backdrop",
+    "video_prompt": "Sunny exterior: salter drags a red cart 'NELLIE' beside a huge rock pile (camera pushes through foreground rocks), then a mine town backdrop; the miners hold a newspaper 'THE HOPEFUL HERALD - MILLIONAIRE DUE TO-MORROW' (in-world prop), faces swap hard (surprise, grin). Includes the hard cut at f322 ",
+    "video_prompt_en": "Sunny exterior: salter drags a red cart 'NELLIE' beside a huge rock pile (camera pushes through foreground rocks), then a mine town backdrop; the miners hold a newspaper 'THE HOPEFUL HERALD - MILLIONAIRE DUE TO-MORROW' (in-world prop), faces swap hard (surprise, grin). Includes the hard cut at f322 "
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "salter and buddy",
+    "emotion": "hopeful then alarmed",
+    "intensity": "mid",
+    "face": "eyes wide O, then grin; newspaper held up",
+    "body": "hold newspaper, lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes wide O, then grin; newspaper held up; hold newspaper, lean in"
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "16.10-19.00",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Assay-office interior: low counter shot, sheriff-type salter and clerk with green visor; salter buys gold dust with a hundred-dollar bill (in-world bill prop '100'), macro of dust dish; shape-matched dissolve (f567-573) from the round dish to a round ring over the roadside.",
+   "narrative": {
+    "role": "info",
+    "point": "Escalation 1: the last 100 bucks goes into gold dust."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Assay-office interior: low counter shot, sheriff-type salter and clerk with green visor",
+    "video_prompt": "Assay-office interior: low counter shot, sheriff-type salter and clerk with green visor; salter buys gold dust with a hundred-dollar bill (in-world bill prop '100'), macro of dust dish; shape-matched dissolve (f567-573) from the round dish to a round ring over the roadside.",
+    "video_prompt_en": "Assay-office interior: low counter shot, sheriff-type salter and clerk with green visor; salter buys gold dust with a hundred-dollar bill (in-world bill prop '100'), macro of dust dish; shape-matched dissolve (f567-573) from the round dish to a round ring over the roadside."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "salter",
+    "emotion": "sly",
+    "intensity": "low",
+    "face": "half-lid eyes, mouth line, mustache-like drawn creases",
+    "body": "points at counter",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lid eyes, mouth line, mustache-like drawn creases; points at counter"
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "19.00-21.47",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Roadside: rich man (white top hat, white suit, red rose, mustache) rides a white vintage car, camera pushes with the car; then close on him laughing and swinging out.",
+   "narrative": {
+    "role": "context",
+    "point": "Next morning: the rich buyer arrives, time marker 'Next morning'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Roadside: rich man (white top hat, white suit, red rose, mustache) rides a white vintage car, camera pushes with the car",
+    "video_prompt": "Roadside: rich man (white top hat, white suit, red rose, mustache) rides a white vintage car, camera pushes with the car; then close on him laughing and swinging out.",
+    "video_prompt_en": "Roadside: rich man (white top hat, white suit, red rose, mustache) rides a white vintage car, camera pushes with the car; then close on him laughing and swinging out."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "rich man",
+    "emotion": "cheerful",
+    "intensity": "mid",
+    "face": "closed arc eyes, wide smile, curled mustache",
+    "body": "arms out, hops out of car",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "closed arc eyes, wide smile, curled mustache; arms out, hops out of car"
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "21.47-24.53",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Mine mouth 'SURE THING MINE EST. 1899' with rails as leading lines; rich man steps in and bangs his head on a beam (hat knocks off at f545-560), then miners and the expert (bowler hat, glasses) line up; push-in on the expert.",
+   "narrative": {
+    "role": "info",
+    "point": "Comic beat: the rich man bangs his head; the expert is introduced."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Mine mouth 'SURE THING MINE EST. 1899' with rails as leading lines",
+    "video_prompt": "Mine mouth 'SURE THING MINE EST. 1899' with rails as leading lines; rich man steps in and bangs his head on a beam (hat knocks off at f545-560), then miners and the expert (bowler hat, glasses) line up; push-in on the expert.",
+    "video_prompt_en": "Mine mouth 'SURE THING MINE EST. 1899' with rails as leading lines; rich man steps in and bangs his head on a beam (hat knocks off at f545-560), then miners and the expert (bowler hat, glasses) line up; push-in on the expert."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "rich man",
+    "emotion": "pain then wince",
+    "intensity": "mid",
+    "face": "eyes squeezed, tongue out, then startled",
+    "body": "hand to head, stumbles",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes squeezed, tongue out, then startled; hand to head, stumbles"
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "24.53-27.47",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Expert alone in a side tunnel (rock facets, candle with bullet hole in the wall); he swings a pickaxe at the wall (f540-545 region 26 s), chips fly; camera pans down to a gold pan on the floor.",
+   "narrative": {
+    "role": "info",
+    "point": "Escalation 3: the expert is no fool, he tests the wall."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Expert alone in a side tunnel (rock facets, candle with bullet hole in the wall)",
+    "video_prompt": "Expert alone in a side tunnel (rock facets, candle with bullet hole in the wall); he swings a pickaxe at the wall (f540-545 region 26 s), chips fly; camera pans down to a gold pan on the floor.",
+    "video_prompt_en": "Expert alone in a side tunnel (rock facets, candle with bullet hole in the wall); he swings a pickaxe at the wall (f540-545 region 26 s), chips fly; camera pans down to a gold pan on the floor."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "expert",
+    "emotion": "deadpan",
+    "intensity": "low",
+    "face": "narrowed eyes behind glasses, flat mouth",
+    "body": "swings pick overhead",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "narrowed eyes behind glasses, flat mouth; swings pick overhead"
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "27.47-28.87",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Expert squats and swirls a pan above a wooden tub in a log-lined tunnel, lantern right, light pool on the floor; camera pushes in on the pan.",
+   "narrative": {
+    "role": "proof",
+    "point": "Demonstration: panning shows flakes."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Expert squats and swirls a pan above a wooden tub in a log-lined tunnel, lantern right, light pool on the floor",
+    "video_prompt": "Expert squats and swirls a pan above a wooden tub in a log-lined tunnel, lantern right, light pool on the floor; camera pushes in on the pan.",
+    "video_prompt_en": "Expert squats and swirls a pan above a wooden tub in a log-lined tunnel, lantern right, light pool on the floor; camera pushes in on the pan."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "expert",
+    "emotion": "focused",
+    "intensity": "low",
+    "face": "glasses, narrowed eyes",
+    "body": "holds pan with both hands, flick",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "glasses, narrowed eyes; holds pan with both hands, flick"
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "28.87-31.00",
+   "label_probs": {
+    "cg_3d": 0.88,
+    "anim_2d": 0.04,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Macro of the metal gold pan filling the frame, rings and flakes swirling, black hand blobs on both edges, fast pan blur at f926-930; ends with a hard cut to the magnifier shot.",
+   "narrative": {
+    "role": "proof",
+    "point": "Close evidence: flakes spin to the bottom."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Macro of the metal gold pan filling the frame, rings and flakes swirling, black hand blobs on both edges, fast pan blur at f926-930",
+    "video_prompt": "Macro of the metal gold pan filling the frame, rings and flakes swirling, black hand blobs on both edges, fast pan blur at f926-930; ends with a hard cut to the magnifier shot.",
+    "video_prompt_en": "Macro of the metal gold pan filling the frame, rings and flakes swirling, black hand blobs on both edges, fast pan blur at f926-930; ends with a hard cut to the magnifier shot."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_013",
+   "time": "31.00-33.47",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Expert (low angle) raises a magnifying glass in a dark tunnel; whip to the tunnel floor with a golden flake on a rail; every flake is flat; strongly low-key, caption 'every flake is flat'.",
+   "narrative": {
+    "role": "turn",
+    "point": "The tell: flat flakes prove the gold was fired in."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Expert (low angle) raises a magnifying glass in a dark tunnel",
+    "video_prompt": "Expert (low angle) raises a magnifying glass in a dark tunnel; whip to the tunnel floor with a golden flake on a rail; every flake is flat; strongly low-key, caption 'every flake is flat'.",
+    "video_prompt_en": "Expert (low angle) raises a magnifying glass in a dark tunnel; whip to the tunnel floor with a golden flake on a rail; every flake is flat; strongly low-key, caption 'every flake is flat'."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "expert",
+    "emotion": "triumphant",
+    "intensity": "mid",
+    "face": "glasses, eyebrow raised",
+    "body": "raises magnifier, pushes face to lens",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "glasses, eyebrow raised; raises magnifier, pushes face to lens"
+   }
+  },
+  {
+   "id": "shot_014",
+   "time": "33.47-34.00",
+   "label_probs": {
+    "cg_3d": 0.88,
+    "anim_2d": 0.04,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Dark mine tunnel with flat flakes dissolving (f1005-1009) into a macro pebble field (rock face).",
+   "narrative": {
+    "role": "turn",
+    "point": "Bridge from detection to the accusation using a texture/colour match."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Dark mine tunnel with flat flakes dissolving (f1005-1009) into a macro pebble field (rock face).",
+    "video_prompt": "Dark mine tunnel with flat flakes dissolving (f1005-1009) into a macro pebble field (rock face).",
+    "video_prompt_en": "Dark mine tunnel with flat flakes dissolving (f1005-1009) into a macro pebble field (rock face)."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_015",
+   "time": "34.00-34.63",
+   "label_probs": {
+    "cg_3d": 0.88,
+    "anim_2d": 0.04,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Macro pebble wall with black hairline crack, a gold star sparkle appears at the centre (f1020-1021 flash) then a nugget resolves; the pebble field dissolves (f1038-1043) into the expert's round head. NOTE: rea split at 34.0 s is the sparkle flash, not a join.",
+   "narrative": {
+    "role": "turn",
+    "point": "Somebody shot this gold into the wall: the flat nugget in the rock."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Macro pebble wall with black hairline crack, a gold star sparkle appears at the centre (f1020-1021 flash) then a nugget resolves",
+    "video_prompt": "Macro pebble wall with black hairline crack, a gold star sparkle appears at the centre (f1020-1021 flash) then a nugget resolves; the pebble field dissolves (f1038-1043) into the expert's round head. NOTE: rea split at 34.0 s is the sparkle flash, not a join.",
+    "video_prompt_en": "Macro pebble wall with black hairline crack, a gold star sparkle appears at the centre (f1020-1021 flash) then a nugget resolves; the pebble field dissolves (f1038-1043) into the expert's round head. NOTE: rea split at 34.0 s is the sparkle flash, not a join."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_016",
+   "time": "34.63-35.67",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Expert stands centred beside a stack of crates; mouth shapes change every 1-2 f while he speaks (lip-sync on exposition), then he lifts a hand holding a gold flake from the wall hole.",
+   "narrative": {
+    "role": "turn",
+    "point": "Accusation delivered by the expert."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Expert stands centred beside a stack of crates",
+    "video_prompt": "Expert stands centred beside a stack of crates; mouth shapes change every 1-2 f while he speaks (lip-sync on exposition), then he lifts a hand holding a gold flake from the wall hole.",
+    "video_prompt_en": "Expert stands centred beside a stack of crates; mouth shapes change every 1-2 f while he speaks (lip-sync on exposition), then he lifts a hand holding a gold flake from the wall hole."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "expert",
+    "emotion": "accusing",
+    "intensity": "mid",
+    "face": "open mouth teeth, brows low, glasses",
+    "body": "points at the wall hole, hand up",
+    "arc": [],
+    "voice": "Accusation, clipped, falling end",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "open mouth teeth, brows low, glasses; points at the wall hole, hand up"
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "35.67-43.17",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "7.5 s two-/three-shot: rich man in top hat laughs ('Why would anyone shoot gold into a wall?'), the expert at left small; lateral truck at f1209-1222 to the teal miner (grimace teeth grid) and the plaid miner at the calendar wall 'HOPEFUL MERCANTILE CO. 1909 SEPTEMBER'; they nod 'Completely insane.' Locked camera f1230-1295 with character animation only.",
+   "narrative": {
+    "role": "turn",
+    "point": "Doubter repeat gag: the con man mocks the idea of salting, the miners nod along."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, 7.5 s two-/three-shot: rich man in top hat laughs ('Why would anyone shoot gold into a wall?'), the expert at left small",
+    "video_prompt": "7.5 s two-/three-shot: rich man in top hat laughs ('Why would anyone shoot gold into a wall?'), the expert at left small; lateral truck at f1209-1222 to the teal miner (grimace teeth grid) and the plaid miner at the calendar wall 'HOPEFUL MERCANTILE CO. 1909 SEPTEMBER'; they nod 'Completely insane.'",
+    "video_prompt_en": "7.5 s two-/three-shot: rich man in top hat laughs ('Why would anyone shoot gold into a wall?'), the expert at left small; lateral truck at f1209-1222 to the teal miner (grimace teeth grid) and the plaid miner at the calendar wall 'HOPEFUL MERCANTILE CO. 1909 SEPTEMBER'; they nod 'Completely insane.'"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "rich man, buddy",
+    "emotion": "amused then sheepish",
+    "intensity": "mid",
+    "face": "rich man: closed arc eyes, open laugh; buddy: teeth-grid grimace, smile",
+    "body": "hands on hips; heads nod",
+    "arc": [],
+    "voice": "Mocking laugh; deadpan 'completely insane'",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "rich man: closed arc eyes, open laugh; buddy: teeth-grid grimace, smile; hands on hips; heads nod"
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "43.17-45.33",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Rich man pays: briefcase of cash, miners grab bundles (3D cash prop with particles), the briefcase empties and drops.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The fake payoff: the con works and the money changes hands."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Rich man pays: briefcase of cash, miners grab bundles (3D cash prop with particles), the briefcase empties and drops.",
+    "video_prompt": "Rich man pays: briefcase of cash, miners grab bundles (3D cash prop with particles), the briefcase empties and drops.",
+    "video_prompt_en": "Rich man pays: briefcase of cash, miners grab bundles (3D cash prop with particles), the briefcase empties and drops."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "rich man, miners",
+    "emotion": "smug / greedy",
+    "intensity": "mid",
+    "face": "closed arc eyes smile; wide eyes",
+    "body": "hands over cash; miners grab",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "closed arc eyes smile; wide eyes; hands over cash; miners grab"
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "45.33-46.23",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Exterior of Sure Thing Mine: the two miners run out with cash stacked on their heads, camera whips/pans left following them (f1361-1387); cash particles fly.",
+   "narrative": {
+    "role": "mood",
+    "point": "Comic bolt: they run away with the money."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Exterior of Sure Thing Mine: the two miners run out with cash stacked on their heads, camera whips/pans left following them (f1361-1387)",
+    "video_prompt": "Exterior of Sure Thing Mine: the two miners run out with cash stacked on their heads, camera whips/pans left following them (f1361-1387); cash particles fly.",
+    "video_prompt_en": "Exterior of Sure Thing Mine: the two miners run out with cash stacked on their heads, camera whips/pans left following them (f1361-1387); cash particles fly."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "buddy and partner",
+    "emotion": "gleeful",
+    "intensity": "high",
+    "face": "wide round eyes, toothy grin",
+    "body": "run, arms swinging, cash on head",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wide round eyes, toothy grin; run, arms swinging, cash on head"
+   }
+  },
+  {
+   "id": "shot_020",
+   "time": "46.23-51.20",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Rich man alone, centred in front of a plank wall; he opens his coat to show dynamite sticks lined in the red lining, pulls one out and holds it near his head (f1420-1440); slow push-in to an extreme close-up (head 34% to 54% W).",
+   "narrative": {
+    "role": "turn",
+    "point": "Reveal: the rich man is the real trickster/dynamiter."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Rich man alone, centred in front of a plank wall",
+    "video_prompt": "Rich man alone, centred in front of a plank wall; he opens his coat to show dynamite sticks lined in the red lining, pulls one out and holds it near his head (f1420-1440); slow push-in to an extreme close-up (head 34% to 54% W).",
+    "video_prompt_en": "Rich man alone, centred in front of a plank wall; he opens his coat to show dynamite sticks lined in the red lining, pulls one out and holds it near his head (f1420-1440); slow push-in to an extreme close-up (head 34% to 54% W)."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "rich man",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "closed arc eyes, curled mustache, smile",
+    "body": "opens coat, raises dynamite",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "closed arc eyes, curled mustache, smile; opens coat, raises dynamite"
+   }
+  },
+  {
+   "id": "shot_021",
+   "time": "51.20-53.13",
+   "label_probs": {
+    "cg_3d": 0.88,
+    "anim_2d": 0.04,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Macro of the dynamite stick next to a timber post, match flame and sparks (f1537-1555), fast camera swing (3.1 px/f); at f1556 the wipe behind the foreground pole starts the next picture (rea shot continues into rich man tossing). SPLIT: contains the f1556 join.",
+   "narrative": {
+    "role": "proof",
+    "point": "He lights it: close-up props show the action."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Macro of the dynamite stick next to a timber post, match flame and sparks (f1537-1555), fast camera swing (3.1 px/f)",
+    "video_prompt": "Macro of the dynamite stick next to a timber post, match flame and sparks (f1537-1555), fast camera swing (3.1 px/f); at f1556 the wipe behind the foreground pole starts the next picture (rea shot continues into rich man tossing). SPLIT: contains the f1556 join.",
+    "video_prompt_en": "Macro of the dynamite stick next to a timber post, match flame and sparks (f1537-1555), fast camera swing (3.1 px/f); at f1556 the wipe behind the foreground pole starts the next picture (rea shot continues into rich man tossing). SPLIT: contains the f1556 join."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": null,
+   "split_suggestion": {
+    "cuts": [
+     51.83
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "f1556 0-frame cut hidden behind the foreground timber pole: dynamite macro -> rich man tossing in tunnel"
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "53.13-53.77",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Dynamite flies down the tunnel and lands in a red mine cart then tumbles onto the floor (camera tumbles with it, f1586-1612), shallow DOF, sparks.",
+   "narrative": {
+    "role": "mood",
+    "point": "Tension: the tossed stick tumbles."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Dynamite flies down the tunnel and lands in a red mine cart then tumbles onto the floor (camera tumbles with it, f1586-1612), shallow DOF, sparks.",
+    "video_prompt": "Dynamite flies down the tunnel and lands in a red mine cart then tumbles onto the floor (camera tumbles with it, f1586-1612), shallow DOF, sparks.",
+    "video_prompt_en": "Dynamite flies down the tunnel and lands in a red mine cart then tumbles onto the floor (camera tumbles with it, f1586-1612), shallow DOF, sparks."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_023",
+   "time": "53.77-54.73",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Rich man in a framed tunnel entrance winks, eyes widen, crash push-in (head 2x in 4 f), hard cut to an empty tunnel (f1641-1642 insert), cut to the mine exterior at f1643. SPLIT: contains the f1641 and f1643 joins.",
+   "narrative": {
+    "role": "mood",
+    "point": "He runs: the comic shock before the blast."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Rich man in a framed tunnel entrance winks, eyes widen, crash push-in (head 2x in 4 f), hard cut to an empty tunnel (f1641-1642 insert), cut to the mine exterio",
+    "video_prompt": "Rich man in a framed tunnel entrance winks, eyes widen, crash push-in (head 2x in 4 f), hard cut to an empty tunnel (f1641-1642 insert), cut to the mine exterior at f1643. SPLIT: contains the f1641 and f1643 joins.",
+    "video_prompt_en": "Rich man in a framed tunnel entrance winks, eyes widen, crash push-in (head 2x in 4 f), hard cut to an empty tunnel (f1641-1642 insert), cut to the mine exterior at f1643. SPLIT: contains the f1641 and f1643 joins."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "rich man",
+    "emotion": "panicked",
+    "intensity": "high",
+    "face": "wink then wide pupils, jaw drops",
+    "body": "raises hand to hat, leans back",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wink then wide pupils, jaw drops; raises hand to hat, leans back"
+   },
+   "split_suggestion": {
+    "cuts": [
+     54.667,
+     54.733
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "f1641 hard cut to a 2-frame empty-tunnel insert, f1643 hard cut to mine exterior"
+   }
+  },
+  {
+   "id": "shot_024",
+   "time": "54.73-55.70",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Mine exterior, tiny rich man at the doorway; explosion flare f1651-1657 blows him out; he lands in rubble, dust cloud rolls over frame.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The explosion beat."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Mine exterior, tiny rich man at the doorway",
+    "video_prompt": "Mine exterior, tiny rich man at the doorway; explosion flare f1651-1657 blows him out; he lands in rubble, dust cloud rolls over frame.",
+    "video_prompt_en": "Mine exterior, tiny rich man at the doorway; explosion flare f1651-1657 blows him out; he lands in rubble, dust cloud rolls over frame."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "rich man",
+    "emotion": "shocked",
+    "intensity": "high",
+    "face": "round eyes, small mouth",
+    "body": "flung out, lands on side",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "round eyes, small mouth; flung out, lands on side"
+   }
+  },
+  {
+   "id": "shot_025",
+   "time": "55.70-61.07",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.42,
+    "ai_video": 0.08,
+    "live_action": 0.0,
+    "avatar": 0.0,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat 2D bean characters with thick dark outlines (8-14 px at 1080 w) composited into a 3D-rendered set: faceted rock, timber, rails, metal props with specular gloss; free camera with parallax; no sensor noise in the picture itself (tool 'noise' is the YouTube transcode)",
+    "Hard-cut face swaps (mouth shapes every 1-3 f), flat colour costumes with one gradient highlight, cast contact shadows: stylised cartoon, not live action; tool 'live action' label contradicted by frames",
+    "Text in the scene is in-world (signs, crates, newspaper, calendar), captions are a separate overlay"
+   ],
+   "description": "Dust wipe (f1672-1678) clears to a gold-vein tunnel with a ruler tape on the floor; rich man (graded grey by orange light) stands up, expression goes from stunned to proud; camera pushes in then pulls out; ends on pickaxe, brown hat and chalk '10 FT' arrow.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Payoff image: the real vein of gold 10 ft past where the last guy gave up."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised cartoon: flat white-headed bean characters with thick dark outlines standing in a lit 3D mine set, Dust wipe (f1672-1678) clears to a gold-vein tunnel with a ruler tape on the floor",
+    "video_prompt": "Dust wipe (f1672-1678) clears to a gold-vein tunnel with a ruler tape on the floor; rich man (graded grey by orange light) stands up, expression goes from stunned to proud; camera pushes in then pulls out; ends on pickaxe, brown hat and chalk '10 FT' arrow.",
+    "video_prompt_en": "Dust wipe (f1672-1678) clears to a gold-vein tunnel with a ruler tape on the floor; rich man (graded grey by orange light) stands up, expression goes from stunned to proud; camera pushes in then pulls out; ends on pickaxe, brown hat and chalk '10 FT' arrow."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "rich man",
+    "emotion": "proud",
+    "intensity": "mid",
+    "face": "dazed O eyes, tongue out, then closed arc eyes with smile",
+    "body": "hand on lapel, hand on hip, lean",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "dazed O eyes, tongue out, then closed arc eyes with smile; hand on lapel, hand on hip, lean"
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Virtual 3D camera (no physical camera): free flying/tracking camera with parallax in a rendered set; 2D character layer composited; 22 verified joins, 19 hard cuts",
+   "gear_guess": "none: CG render + 2D character animation"
+  },
+  "lighting": {
+   "lighting_overall": "Rendered warm key lights (spotlight cones, lanterns, candles, sun) with volumetric haze and cast shadows; daylight exteriors cool-blue sky vs orange interiors"
+  },
+  "grade": {
+   "grade_overall": "Warm orange-gold dominant palette, saturated, some crushed dark mine shots (p2 0.009-0.014), blue sky exteriors"
+  },
+  "editing": {
+   "editing": "22 joins in 61 s (3.6 per 10 s): 19 hard cuts (object-matched), 3 dissolves of 5-7 f, 2 hidden wipes (foreground pole, dust); one-word captions swapping every ~0.34 s; VO-led, cuts follow words (64% within 3 f of a word onset)"
+  },
+  "format": {
+   "format": "Vertical 9:16 narrated cartoon short (story explainer), captioned"
+  }
+ },
+ "story": {
+  "summary": "A 61 s narrated cartoon explaining the 'salting' mine scam, in which the rich buyer turns out to be the real trickster and his dynamite exposes a real gold vein 10 ft past where the miner gave up.",
+  "hook": "0.0-3.2 s: the first word 'He' lands on frame 1 while the salter fires a gold-loaded shotgun into the mine wall; caption words swap one at a time under the picture.",
+  "highlights": [
+   "0-3 s: strange act shown and spoken at once (shotgun loaded with gold, fired into the wall); the muzzle flash at f59-60 gives the first beat",
+   "33.6-43 s: three-time doubter gag (buddy, rich man, buddy: 'insane') delays the twist and makes the payoff funnier",
+   "44.5-50.7 s: reveal that the buyer carries dynamite and 'never mined a day' flips who is conning whom; coat-open shot with push-in marks the turn",
+   "55.1-61 s: payoff on the last word 'up.' (0.37 s before the end) with chalk '10 FT' in-world text proving the number"
+  ]
+ },
+ "cast": {
+  "style": "Flat white-head bean characters with dark plum outlines over a warm CG mine set; one costume cue each",
+  "characters": [
+   {
+    "id": "A",
+    "name": "the salter",
+    "kind": "cartoon",
+    "look": "white round head, brown wide-brim hat with headlamp, red plaid shirt with tan suspenders, thin tube legs",
+    "role": "loads and fires the shotgun, explains salting",
+    "voice": "narrator (VO), no own voice",
+    "shots": [
+     1,
+     2,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "B",
+    "name": "the buddy",
+    "kind": "cartoon",
+    "look": "white head, yellow knit beanie, teal shirt, fat bean body, thin legs, sandwich",
+    "role": "doubter and witness",
+    "voice": "narrator voices his questions",
+    "shots": [
+     3,
+     4,
+     6,
+     17,
+     18,
+     19
+    ]
+   },
+   {
+    "id": "C",
+    "name": "the rich guy",
+    "kind": "cartoon",
+    "look": "white head, white top hat, curled mustache, white double-breasted suit with red rose, tall stick legs",
+    "role": "buyer / actual trickster with dynamite",
+    "voice": "narrator",
+    "shots": [
+     8,
+     9,
+     17,
+     18,
+     20,
+     21,
+     23,
+     24,
+     25
+    ]
+   },
+   {
+    "id": "D",
+    "name": "the expert",
+    "kind": "cartoon",
+    "look": "white head, black bowler hat, round glasses, purple vest, thin legs",
+    "role": "tests the gold",
+    "voice": "narrator",
+    "shots": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     16,
+     17
+    ]
+   },
+   {
+    "id": "E",
+    "name": "the assay clerk",
+    "kind": "cartoon",
+    "look": "white head with green visor, dark coat",
+    "role": "sells gold dust",
+    "voice": "none",
+    "shots": [
+     7
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "inside the mine, spotlit tunnel",
+    "when": "day (interior)",
+    "look": "warm orange rock, rails, lanterns",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     20,
+     21,
+     22,
+     23
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "mine exterior and town",
+    "when": "daytime",
+    "look": "blue sky, red cliffs, pines, 'SURE THING MINE'",
+    "shots": [
+     6,
+     8,
+     9,
+     19,
+     24
+    ]
+   },
+   {
+    "id": "S3",
+    "where": "assay office",
+    "when": "interior",
+    "look": "wood counter, tin ceiling",
+    "shots": [
+     7
+    ]
+   },
+   {
+    "id": "S4",
+    "where": "gold vein tunnel",
+    "when": "after the blast",
+    "look": "gold-lit cave, ruler on floor, chalk 10 FT",
+    "shots": [
+     25
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "double-barrel shotgun with nugget",
+    "note": "hero prop, glossy metal",
+    "shots": [
+     1,
+     2,
+     5
+    ]
+   },
+   {
+    "name": "gold pan, magnifier, pick",
+    "note": "expert tools, glossy",
+    "shots": [
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "name": "dynamite 'TIMBERLINE'",
+    "note": "red/yellow stick, fuse and match",
+    "shots": [
+     20,
+     21,
+     22
+    ]
+   },
+   {
+    "name": "newspaper 'THE HOPEFUL HERALD - MILLIONAIRE DUE TO-MORROW'",
+    "note": "in-world fact prop",
+    "shots": [
+     6
+    ]
+   },
+   {
+    "name": "calendar 'HOPEFUL MERCANTILE CO. 1909 SEPTEMBER'",
+    "note": "in-world text",
+    "shots": [
+     17,
+     18,
+     20
+    ]
+   },
+   {
+    "name": "'SURE THING MINE EST. 1899' sign",
+    "note": "in-world signage",
+    "shots": [
+     9,
+     19,
+     24
+    ]
+   },
+   {
+    "name": "'10 FT' chalk arrow + ruler tape",
+    "note": "in-world number for the payoff",
+    "shots": [
+     25
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_002",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_003",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_004",
+    "kind": "scene"
+   },
+   {
+    "id": "text_005",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_006",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_007",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_008",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_009",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_010",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_011",
+    "kind": "scene"
+   },
+   {
+    "id": "text_012",
+    "kind": "scene"
+   },
+   {
+    "id": "text_013",
+    "kind": "scene"
+   },
+   {
+    "id": "text_014",
+    "kind": "scene"
+   },
+   {
+    "id": "text_015",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_016",
+    "kind": "scene"
+   },
+   {
+    "id": "text_017",
+    "kind": "scene"
+   },
+   {
+    "id": "text_018",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_019",
+    "kind": "scene"
+   },
+   {
+    "id": "text_020",
+    "kind": "scene"
+   },
+   {
+    "id": "text_021",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_022",
+    "kind": "scene"
+   },
+   {
+    "id": "text_023",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_024",
+    "kind": "scene"
+   },
+   {
+    "id": "text_026",
+    "kind": "scene"
+   },
+   {
+    "id": "text_027",
+    "kind": "scene"
+   },
+   {
+    "id": "text_025",
+    "kind": "scene"
+   },
+   {
+    "id": "text_028",
+    "kind": "scene"
+   },
+   {
+    "id": "text_029",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_030",
+    "kind": "scene"
+   },
+   {
+    "id": "text_031",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_032",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_033",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_034",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_035",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_036",
+    "kind": "scene"
+   },
+   {
+    "id": "text_037",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_038",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_039",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_040",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_041",
+    "kind": "scene"
+   },
+   {
+    "id": "text_042",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_043",
+    "kind": "scene"
+   },
+   {
+    "id": "text_044",
+    "kind": "scene"
+   },
+   {
+    "id": "text_045",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_046",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_047",
+    "kind": "scene"
+   },
+   {
+    "id": "text_048",
+    "kind": "scene"
+   },
+   {
+    "id": "text_049",
+    "kind": "scene"
+   },
+   {
+    "id": "text_050",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_051",
+    "kind": "scene"
+   },
+   {
+    "id": "text_052",
+    "kind": "scene"
+   },
+   {
+    "id": "text_054",
+    "kind": "scene"
+   },
+   {
+    "id": "text_055",
+    "kind": "scene"
+   },
+   {
+    "id": "text_056",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_057",
+    "kind": "scene"
+   },
+   {
+    "id": "text_053",
+    "kind": "scene"
+   },
+   {
+    "id": "text_059",
+    "kind": "scene"
+   },
+   {
+    "id": "text_058",
+    "kind": "scene"
+   },
+   {
+    "id": "text_060",
+    "kind": "scene"
+   },
+   {
+    "id": "text_061",
+    "kind": "scene"
+   },
+   {
+    "id": "text_062",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_063",
+    "kind": "scene"
+   },
+   {
+    "id": "text_064",
+    "kind": "scene"
+   },
+   {
+    "id": "text_065",
+    "kind": "scene"
+   },
+   {
+    "id": "text_066",
+    "kind": "scene"
+   },
+   {
+    "id": "text_067",
+    "kind": "scene"
+   },
+   {
+    "id": "text_068",
+    "kind": "scene"
+   },
+   {
+    "id": "text_069",
+    "kind": "scene"
+   },
+   {
+    "id": "text_070",
+    "kind": "scene"
+   },
+   {
+    "id": "text_071",
+    "kind": "scene"
+   },
+   {
+    "id": "text_072",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_073",
+    "kind": "scene"
+   },
+   {
+    "id": "text_074",
+    "kind": "scene"
+   },
+   {
+    "id": "text_075",
+    "kind": "scene"
+   },
+   {
+    "id": "text_076",
+    "kind": "scene"
+   },
+   {
+    "id": "text_077",
+    "kind": "scene"
+   },
+   {
+    "id": "text_078",
+    "kind": "scene"
+   },
+   {
+    "id": "text_079",
+    "kind": "scene"
+   },
+   {
+    "id": "text_080",
+    "kind": "scene"
+   }
+  ],
+  "missed": []
+ }
+}

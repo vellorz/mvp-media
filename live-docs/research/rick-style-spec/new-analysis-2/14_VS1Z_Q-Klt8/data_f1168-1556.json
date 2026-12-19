@@ -1,0 +1,1143 @@
+{
+ "video": "14_VS1Z_Q-Klt8",
+ "range": [
+  1168,
+  1556
+ ],
+ "frames_viewed": 389,
+ "sheets_opened": [
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg",
+  "sheet_f1249-1272.jpg",
+  "sheet_f1273-1296.jpg",
+  "sheet_f1297-1320.jpg",
+  "sheet_f1321-1344.jpg",
+  "sheet_f1345-1368.jpg",
+  "sheet_f1369-1392.jpg",
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg",
+  "sheet_f1489-1512.jpg",
+  "sheet_f1513-1536.jpg",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 1213,
+   "len_f": 6,
+   "type": "match dissolve",
+   "bridge": "inventor round head -> guard A round head",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1307,
+   "len_f": 7,
+   "type": "match dissolve",
+   "bridge": "guard B laughing head -> inventor head",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1379,
+   "len_f": 10,
+   "type": "dissolve",
+   "bridge": "time/mood dissolve night->morning; inventor at same x",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1458,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "dust-haze whiteout; round smoke puffs -> round jar lid at centre",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1111,
+   "end_frame": 1212,
+   "complete_in_range": false,
+   "hold_frames": 9,
+   "moving_frames": 36,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1213,
+   "end_frame": 1306,
+   "complete_in_range": true,
+   "hold_frames": 12,
+   "moving_frames": 76,
+   "depth_layers": 3,
+   "parallax_ratio": 20
+  },
+  {
+   "start_frame": 1307,
+   "end_frame": 1378,
+   "complete_in_range": true,
+   "hold_frames": 65,
+   "moving_frames": 0,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1379,
+   "end_frame": 1457,
+   "complete_in_range": true,
+   "hold_frames": 1,
+   "moving_frames": 68,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1458,
+   "end_frame": 1556,
+   "complete_in_range": false,
+   "hold_frames": 12,
+   "moving_frames": 81,
+   "depth_layers": 2,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1111,
+   "start_f": 1168,
+   "end_f": 1203,
+   "type": "pull-out",
+   "scale_ratio": 0.934,
+   "pan_pct_w": -2.66,
+   "tilt_pct_w": -1.64,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1213,
+   "start_f": 1219,
+   "end_f": 1295,
+   "type": "compound (push-in + truck)",
+   "scale_ratio": 1.352,
+   "pan_pct_w": 8.5,
+   "tilt_pct_w": 8.94,
+   "easing": "ease-in-out",
+   "follows": "hand-off from guard A to guard B"
+  },
+  {
+   "shot_start": 1379,
+   "start_f": 1384,
+   "end_f": 1404,
+   "type": "pull-out",
+   "scale_ratio": 0.933,
+   "pan_pct_w": 0.33,
+   "tilt_pct_w": 0.96,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1379,
+   "start_f": 1405,
+   "end_f": 1415,
+   "type": "shake (1-frame impact jolt + settle)",
+   "scale_ratio": 0.988,
+   "pan_pct_w": 0.05,
+   "tilt_pct_w": 0.25,
+   "easing": "snap",
+   "follows": null
+  },
+  {
+   "shot_start": 1379,
+   "start_f": 1416,
+   "end_f": 1418,
+   "type": "shake (1-frame jolt + settle)",
+   "scale_ratio": 1.026,
+   "pan_pct_w": 0.54,
+   "tilt_pct_w": 0.4,
+   "easing": "snap",
+   "follows": null
+  },
+  {
+   "shot_start": 1379,
+   "start_f": 1419,
+   "end_f": 1427,
+   "type": "push-in (crash push with tilt up)",
+   "scale_ratio": 2.118,
+   "pan_pct_w": 11.92,
+   "tilt_pct_w": 64.39,
+   "easing": "ease-in-out",
+   "follows": "palace rubble"
+  },
+  {
+   "shot_start": 1379,
+   "start_f": 1429,
+   "end_f": 1440,
+   "type": "tilt",
+   "scale_ratio": 1.082,
+   "pan_pct_w": 0.02,
+   "tilt_pct_w": 7.04,
+   "easing": "ease-in-out",
+   "follows": "smoke column"
+  },
+  {
+   "shot_start": 1379,
+   "start_f": 1442,
+   "end_f": 1459,
+   "type": "compound (tilt up + push-in into join)",
+   "scale_ratio": 1.243,
+   "pan_pct_w": -0.97,
+   "tilt_pct_w": 38.94,
+   "easing": "ease-in",
+   "follows": "smoke column"
+  },
+  {
+   "shot_start": 1458,
+   "start_f": 1462,
+   "end_f": 1488,
+   "type": "push-in (crane down)",
+   "scale_ratio": 1.312,
+   "pan_pct_w": 0.26,
+   "tilt_pct_w": -14.71,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1458,
+   "start_f": 1493,
+   "end_f": 1533,
+   "type": "orbit (top-down, reads as roll -74.8 deg) + pull-out",
+   "scale_ratio": 0.779,
+   "pan_pct_w": -10.94,
+   "tilt_pct_w": -11.65,
+   "easing": "ease-in-out",
+   "follows": "pendulum bob locked at centre"
+  },
+  {
+   "shot_start": 1458,
+   "start_f": 1541,
+   "end_f": 1556,
+   "type": "orbit (roll -21.6 deg in range, continues)",
+   "scale_ratio": 0.964,
+   "pan_pct_w": -0.28,
+   "tilt_pct_w": 0.24,
+   "easing": "linear",
+   "follows": "pendulum bob locked at centre"
+  }
+ ],
+ "characters": [
+  {
+   "label": "INV inventor",
+   "first_frame": 1168,
+   "measure_frame": 1345,
+   "H_px": 254,
+   "head_aspect": 0.81,
+   "outline_px": 10,
+   "torso_h_H": 2.0,
+   "torso_w_H": 0.82,
+   "leg_len_H": 0.2,
+   "total_h_H": 3.1,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": 20,
+   "eye_size_pct_H": 11,
+   "eye_spacing_pct_H": 20,
+   "fingers": false,
+   "shading": "gradient lit->shade + full scene tint (pink under lantern, lavender at night); tapered outline 10 px lit / 14-30 px shade",
+   "palette": {
+    "head": "#f0bfdc",
+    "outline": "#2d152f",
+    "torso": "#6c5da0",
+    "legs": "#7b6293"
+   }
+  },
+  {
+   "label": "GA guard A",
+   "first_frame": 1213,
+   "measure_frame": 1225,
+   "H_px": 258,
+   "head_aspect": 0.66,
+   "outline_px": 10,
+   "torso_h_H": 0.74,
+   "torso_w_H": 0.76,
+   "leg_len_H": 0.33,
+   "total_h_H": 3.2,
+   "arm_class": "rigid card",
+   "leg_class": "rigid card",
+   "arm_thick_px": 20,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 13,
+   "eye_spacing_pct_H": 24,
+   "fingers": false,
+   "shading": "head gradient lit->shade; flat costume blocks; contact shadow ellipse; tapered outline 10/18 px",
+   "palette": {
+    "head": "#c1ade6",
+    "outline": "#22132a",
+    "torso": "#4c4776",
+    "legs": "#1d1137"
+   }
+  },
+  {
+   "label": "GB guard B",
+   "first_frame": 1213,
+   "measure_frame": 1290,
+   "H_px": 284,
+   "head_aspect": 0.7,
+   "outline_px": 9,
+   "torso_h_H": 0.94,
+   "torso_w_H": 0.77,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "rigid card",
+   "leg_class": "hidden",
+   "arm_thick_px": 20,
+   "hand_pct_H": 12.7,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 10.6,
+   "eye_spacing_pct_H": 25,
+   "fingers": false,
+   "shading": "head gradient #c1ade8->#9496df; flat costume blocks; tapered outline 7-11 px lit / 20-29 px shade",
+   "palette": {
+    "head": "#c1ade8",
+    "outline": "#282142",
+    "torso": "#4c4776",
+    "legs": "n/a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1111,
+   "character": "INV",
+   "class": "other (arrival at bars / approach)",
+   "start_f": 1168,
+   "end_f": 1171,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "began before range (~1153); motion_type uncertain"
+  },
+  {
+   "shot_start": 1111,
+   "character": "INV",
+   "class": "turn",
+   "start_f": 1170,
+   "end_f": 1170,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head to 3/4 right with face swap and tint swap in one frame"
+  },
+  {
+   "shot_start": 1213,
+   "character": "GA",
+   "class": "talk-gesture",
+   "start_f": 1235,
+   "end_f": 1235,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "straight arm line rotates ~35 deg up as one piece; held 1235-1246"
+  },
+  {
+   "shot_start": 1213,
+   "character": "GB",
+   "class": "turn",
+   "start_f": 1258,
+   "end_f": 1258,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": 5,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "3/4 lean to front-facing; arms stay on wall"
+  },
+  {
+   "shot_start": 1307,
+   "character": "INV",
+   "class": "walk",
+   "start_f": 1307,
+   "end_f": 1378,
+   "anticipation_f": 0,
+   "travel_f": 72,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": 17,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": 21,
+   "note": "toward camera, drifting left; camera held; cadence and bob uncertain (head tilt mixed in)"
+  },
+  {
+   "shot_start": 1379,
+   "character": "INV",
+   "class": "turn",
+   "start_f": 1397,
+   "end_f": 1397,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head swapped to back-of-head drawing"
+  },
+  {
+   "shot_start": 1379,
+   "character": "INV",
+   "class": "turn",
+   "start_f": 1416,
+   "end_f": 1416,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "whole body to back view, same frame as camera jolt 2"
+  }
+ ],
+ "holds": [
+  {
+   "character": "INV",
+   "start_f": 1171,
+   "end_f": 1212
+  },
+  {
+   "character": "GA",
+   "start_f": 1216,
+   "end_f": 1234
+  },
+  {
+   "character": "GA",
+   "start_f": 1235,
+   "end_f": 1246
+  },
+  {
+   "character": "GB",
+   "start_f": 1216,
+   "end_f": 1257
+  },
+  {
+   "character": "GB",
+   "start_f": 1258,
+   "end_f": 1306
+  },
+  {
+   "character": "INV",
+   "start_f": 1384,
+   "end_f": 1396
+  },
+  {
+   "character": "INV",
+   "start_f": 1397,
+   "end_f": 1415
+  }
+ ],
+ "faces": [
+  {
+   "character": "INV",
+   "frame": 1168,
+   "expression": "nervous toothy grin + sweat drop (pink tint)"
+  },
+  {
+   "character": "INV",
+   "frame": 1170,
+   "expression": "O-eyes toothy grimace, 3/4 view (lavender tint)"
+  },
+  {
+   "character": "INV",
+   "frame": 1175,
+   "expression": "O-eyes shouting (lip-sync starts)"
+  },
+  {
+   "character": "INV",
+   "frame": 1192,
+   "expression": "O-eyes flat mouth"
+  },
+  {
+   "character": "INV",
+   "frame": 1211,
+   "expression": "O-eyes toothy grimace"
+  },
+  {
+   "character": "GA",
+   "frame": 1216,
+   "expression": "neutral talking"
+  },
+  {
+   "character": "GA",
+   "frame": 1230,
+   "expression": "smug half-lid"
+  },
+  {
+   "character": "GA",
+   "frame": 1233,
+   "expression": "neutral dot eyes"
+  },
+  {
+   "character": "GA",
+   "frame": 1237,
+   "expression": "O-mouth laugh"
+  },
+  {
+   "character": "GA",
+   "frame": 1241,
+   "expression": "open smile"
+  },
+  {
+   "character": "GA",
+   "frame": 1245,
+   "expression": "closed smile"
+  },
+  {
+   "character": "GB",
+   "frame": 1216,
+   "expression": "smirk, brows down"
+  },
+  {
+   "character": "GB",
+   "frame": 1254,
+   "expression": "wink smile"
+  },
+  {
+   "character": "GB",
+   "frame": 1257,
+   "expression": "smirk"
+  },
+  {
+   "character": "GB",
+   "frame": 1258,
+   "expression": "smug talking, front"
+  },
+  {
+   "character": "GB",
+   "frame": 1279,
+   "expression": "wink"
+  },
+  {
+   "character": "GB",
+   "frame": 1281,
+   "expression": "smug talking"
+  },
+  {
+   "character": "GB",
+   "frame": 1298,
+   "expression": "laugh ^^ toothy grin"
+  },
+  {
+   "character": "INV",
+   "frame": 1311,
+   "expression": "sad worried brows"
+  },
+  {
+   "character": "INV",
+   "frame": 1319,
+   "expression": "blink (2 f)"
+  },
+  {
+   "character": "INV",
+   "frame": 1321,
+   "expression": "sad open"
+  },
+  {
+   "character": "INV",
+   "frame": 1329,
+   "expression": "blink (2 f)"
+  },
+  {
+   "character": "INV",
+   "frame": 1331,
+   "expression": "sad open"
+  },
+  {
+   "character": "INV",
+   "frame": 1339,
+   "expression": "blink (2 f)"
+  },
+  {
+   "character": "INV",
+   "frame": 1341,
+   "expression": "sad open"
+  },
+  {
+   "character": "INV",
+   "frame": 1368,
+   "expression": "sad eyes closed (resigned)"
+  },
+  {
+   "character": "INV",
+   "frame": 1384,
+   "expression": "dot eyes neutral"
+  },
+  {
+   "character": "INV",
+   "frame": 1389,
+   "expression": "half-lid"
+  },
+  {
+   "character": "INV",
+   "frame": 1392,
+   "expression": "open mouth"
+  },
+  {
+   "character": "INV",
+   "frame": 1393,
+   "expression": "O-eyes alarm, o mouth"
+  },
+  {
+   "character": "INV",
+   "frame": 1397,
+   "expression": "back of head (no face)"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "INV",
+   "start_f": 1175,
+   "end_f": 1191,
+   "frames_per_shape": 2.4
+  },
+  {
+   "character": "GA",
+   "start_f": 1216,
+   "end_f": 1245,
+   "frames_per_shape": 2.5
+  },
+  {
+   "character": "GB",
+   "start_f": 1258,
+   "end_f": 1297,
+   "frames_per_shape": 2.1
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 1111,
+   "object": "wall torches",
+   "class": "loop cycle",
+   "start_f": 1168,
+   "end_f": 1212,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1111,
+   "object": "sweat drop",
+   "class": "scale pop",
+   "start_f": 1168,
+   "end_f": 1168,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1213,
+   "object": "wall torches + brazier",
+   "class": "loop cycle",
+   "start_f": 1213,
+   "end_f": 1306,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1307,
+   "object": "lantern in hand",
+   "class": "swing",
+   "start_f": 1311,
+   "end_f": 1378,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1379,
+   "object": "palace tower topple",
+   "class": "fall",
+   "start_f": 1398,
+   "end_f": 1404,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 12.6,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     1397,
+     258
+    ],
+    [
+     1398,
+     263
+    ],
+    [
+     1399,
+     272
+    ],
+    [
+     1400,
+     287
+    ],
+    [
+     1401,
+     317
+    ],
+    [
+     1402,
+     375
+    ],
+    [
+     1403,
+     467
+    ],
+    [
+     1404,
+     583
+    ]
+   ]
+  },
+  {
+   "shot_start": 1379,
+   "object": "impact dust burst (toon puffs)",
+   "class": "particle burst",
+   "start_f": 1405,
+   "end_f": 1420,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1379,
+   "object": "smoke column",
+   "class": "stream/flow",
+   "start_f": 1406,
+   "end_f": 1457,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1379,
+   "object": "debris chunks",
+   "class": "particle burst",
+   "start_f": 1406,
+   "end_f": 1457,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1379,
+   "object": "ground dust wave",
+   "class": "particle burst",
+   "start_f": 1406,
+   "end_f": 1418,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1379,
+   "object": "bird flock",
+   "class": "crowd cycle",
+   "start_f": 1418,
+   "end_f": 1430,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1379,
+   "object": "dust whiteout haze (join bridge)",
+   "class": "stream/flow",
+   "start_f": 1453,
+   "end_f": 1457,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1458,
+   "object": "floating dust motes",
+   "class": "float/bob",
+   "start_f": 1462,
+   "end_f": 1556,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1168,
+   "off": 1171,
+   "text": "for"
+  },
+  {
+   "on": 1172,
+   "off": 1186,
+   "text": "everyone"
+  },
+  {
+   "on": 1187,
+   "off": 1188,
+   "text": "to"
+  },
+  {
+   "on": 1189,
+   "off": 1210,
+   "text": "get out."
+  },
+  {
+   "on": 1211,
+   "off": 1223,
+   "text": "Hey,"
+  },
+  {
+   "on": 1224,
+   "off": 1229,
+   "text": "it's"
+  },
+  {
+   "on": 1230,
+   "off": 1241,
+   "text": "the toy"
+  },
+  {
+   "on": 1242,
+   "off": 1253,
+   "text": "guy."
+  },
+  {
+   "on": 1254,
+   "off": 1259,
+   "text": "Did"
+  },
+  {
+   "on": 1260,
+   "off": 1273,
+   "text": "your frogs"
+  },
+  {
+   "on": 1274,
+   "off": 1278,
+   "text": "get"
+  },
+  {
+   "on": 1279,
+   "off": 1289,
+   "text": "hungry"
+  },
+  {
+   "on": 1290,
+   "off": 1302,
+   "text": "again?"
+  },
+  {
+   "on": 1303,
+   "off": 1315,
+   "text": "The guards"
+  },
+  {
+   "on": 1316,
+   "off": 1325,
+   "text": "laughed"
+  },
+  {
+   "on": 1326,
+   "off": 1339,
+   "text": "him all"
+  },
+  {
+   "on": 1340,
+   "off": 1348,
+   "text": "the way"
+  },
+  {
+   "on": 1349,
+   "off": 1359,
+   "text": "back up"
+  },
+  {
+   "on": 1360,
+   "off": 1372,
+   "text": "the hill."
+  },
+  {
+   "on": 1373,
+   "off": 1396,
+   "text": "The next morning,"
+  },
+  {
+   "on": 1397,
+   "off": 1415,
+   "text": "the palace"
+  },
+  {
+   "on": 1416,
+   "off": 1422,
+   "text": "was a"
+  },
+  {
+   "on": 1423,
+   "off": 1440,
+   "text": "pile of"
+  },
+  {
+   "on": 1441,
+   "off": 1452,
+   "text": "rubble"
+  },
+  {
+   "on": 1453,
+   "off": 1467,
+   "text": "inside"
+  },
+  {
+   "on": 1468,
+   "off": 1481,
+   "text": "the jar"
+  },
+  {
+   "on": 1482,
+   "off": 1487,
+   "text": "hung"
+  },
+  {
+   "on": 1488,
+   "off": 1499,
+   "text": "a heavy"
+  },
+  {
+   "on": 1500,
+   "off": 1515,
+   "text": "pendulum"
+  },
+  {
+   "on": 1516,
+   "off": 1521,
+   "text": "with"
+  },
+  {
+   "on": 1522,
+   "off": 1534,
+   "text": "a rod"
+  },
+  {
+   "on": 1535,
+   "off": 1545,
+   "text": "pointing"
+  },
+  {
+   "on": 1546,
+   "off": 1556,
+   "text": "at each"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1168,
+   "what": "inventor arrives at the bars"
+  },
+  {
+   "frame": 1213,
+   "what": "dissolve to rampart, ambience change"
+  },
+  {
+   "frame": 1235,
+   "what": "guard A arm snap gesture"
+  },
+  {
+   "frame": 1298,
+   "what": "guard B laugh"
+  },
+  {
+   "frame": 1307,
+   "what": "dissolve to road"
+  },
+  {
+   "frame": 1338,
+   "what": "footstep"
+  },
+  {
+   "frame": 1356,
+   "what": "footstep"
+  },
+  {
+   "frame": 1374,
+   "what": "footstep"
+  },
+  {
+   "frame": 1379,
+   "what": "night->morning dissolve, ambience change"
+  },
+  {
+   "frame": 1399,
+   "what": "tower starts to topple"
+  },
+  {
+   "frame": 1405,
+   "what": "tower impact + camera jolt"
+  },
+  {
+   "frame": 1406,
+   "what": "rumble / dust wave"
+  },
+  {
+   "frame": 1416,
+   "what": "second camera jolt"
+  },
+  {
+   "frame": 1419,
+   "what": "crash push whoosh (peak 1423)"
+  },
+  {
+   "frame": 1418,
+   "what": "birds take off"
+  },
+  {
+   "frame": 1442,
+   "what": "rising whoosh into join"
+  },
+  {
+   "frame": 1458,
+   "what": "jar interior ambience"
+  },
+  {
+   "frame": 1493,
+   "what": "orbit whoosh"
+  }
+ ]
+}

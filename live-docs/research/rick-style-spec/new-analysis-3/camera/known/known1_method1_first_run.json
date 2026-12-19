@@ -1,0 +1,1617 @@
+{
+ "summary": {
+  "A": {
+   "per_field": {
+    "BG.scale": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 9,
+     "rate_v3": 88.9,
+     "rate_v4": 100.0
+    },
+    "BG.pan": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 7,
+     "rate_v3": 88.9,
+     "rate_v4": 77.8
+    },
+    "BG.tilt": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 88.9,
+     "rate_v4": 88.9
+    },
+    "BG.roll": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 9,
+     "rate_v3": null,
+     "rate_v4": 100.0
+    },
+    "FG.scale": {
+     "n3": 9,
+     "ok3": 5,
+     "n4": 9,
+     "ok4": 6,
+     "rate_v3": 55.6,
+     "rate_v4": 66.7
+    },
+    "FG.pan": {
+     "n3": 9,
+     "ok3": 5,
+     "n4": 9,
+     "ok4": 5,
+     "rate_v3": 55.6,
+     "rate_v4": 55.6
+    },
+    "FG.tilt": {
+     "n3": 9,
+     "ok3": 5,
+     "n4": 9,
+     "ok4": 5,
+     "rate_v3": 55.6,
+     "rate_v4": 55.6
+    },
+    "FG.roll": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": null,
+     "rate_v4": 88.9
+    },
+    "type": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 88.9,
+     "rate_v4": 88.9
+    },
+    "peak_f": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": null,
+     "rate_v4": 88.9
+    },
+    "ease": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 7,
+     "rate_v3": 88.9,
+     "rate_v4": 77.8
+    },
+    "profile_r": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 6,
+     "rate_v3": null,
+     "rate_v4": 66.7
+    },
+    "layer_rank": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 0,
+     "rate_v3": null,
+     "rate_v4": 0.0
+    },
+    "parallax": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 2,
+     "rate_v3": null,
+     "rate_v4": 22.2
+    }
+   },
+   "BG_size_v4": 91.7,
+   "FG_size_v4": 66.7,
+   "timing_v4": 77.8,
+   "PASS": false
+  },
+  "L": {
+   "per_field": {
+    "BG.scale": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 88.9,
+     "rate_v4": 88.9
+    },
+    "BG.pan": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 88.9,
+     "rate_v4": 88.9
+    },
+    "BG.tilt": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 88.9,
+     "rate_v4": 88.9
+    },
+    "BG.roll": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 9,
+     "rate_v3": null,
+     "rate_v4": 100.0
+    },
+    "FG.scale": {
+     "n3": 9,
+     "ok3": 5,
+     "n4": 9,
+     "ok4": 7,
+     "rate_v3": 55.6,
+     "rate_v4": 77.8
+    },
+    "FG.pan": {
+     "n3": 9,
+     "ok3": 5,
+     "n4": 9,
+     "ok4": 7,
+     "rate_v3": 55.6,
+     "rate_v4": 77.8
+    },
+    "FG.tilt": {
+     "n3": 9,
+     "ok3": 5,
+     "n4": 9,
+     "ok4": 5,
+     "rate_v3": 55.6,
+     "rate_v4": 55.6
+    },
+    "FG.roll": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 6,
+     "rate_v3": null,
+     "rate_v4": 66.7
+    },
+    "type": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 88.9,
+     "rate_v4": 88.9
+    },
+    "peak_f": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": null,
+     "rate_v4": 88.9
+    },
+    "ease": {
+     "n3": 9,
+     "ok3": 9,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 100.0,
+     "rate_v4": 88.9
+    },
+    "profile_r": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": null,
+     "rate_v4": 88.9
+    },
+    "layer_rank": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 4,
+     "rate_v3": null,
+     "rate_v4": 44.4
+    },
+    "parallax": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 3,
+     "rate_v3": null,
+     "rate_v4": 33.3
+    }
+   },
+   "BG_size_v4": 91.7,
+   "FG_size_v4": 69.4,
+   "timing_v4": 88.9,
+   "PASS": false
+  },
+  "D": {
+   "per_field": {
+    "BG.scale": {
+     "n3": 9,
+     "ok3": 9,
+     "n4": 9,
+     "ok4": 9,
+     "rate_v3": 100.0,
+     "rate_v4": 100.0
+    },
+    "BG.pan": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 9,
+     "rate_v3": 88.9,
+     "rate_v4": 100.0
+    },
+    "BG.tilt": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 88.9,
+     "rate_v4": 88.9
+    },
+    "BG.roll": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 9,
+     "rate_v3": null,
+     "rate_v4": 100.0
+    },
+    "FG.scale": {
+     "n3": 9,
+     "ok3": 4,
+     "n4": 9,
+     "ok4": 5,
+     "rate_v3": 44.4,
+     "rate_v4": 55.6
+    },
+    "FG.pan": {
+     "n3": 9,
+     "ok3": 5,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 55.6,
+     "rate_v4": 88.9
+    },
+    "FG.tilt": {
+     "n3": 9,
+     "ok3": 6,
+     "n4": 9,
+     "ok4": 6,
+     "rate_v3": 66.7,
+     "rate_v4": 66.7
+    },
+    "FG.roll": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 9,
+     "rate_v3": null,
+     "rate_v4": 100.0
+    },
+    "type": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 88.9,
+     "rate_v4": 88.9
+    },
+    "peak_f": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": null,
+     "rate_v4": 88.9
+    },
+    "ease": {
+     "n3": 9,
+     "ok3": 8,
+     "n4": 9,
+     "ok4": 8,
+     "rate_v3": 88.9,
+     "rate_v4": 88.9
+    },
+    "profile_r": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 7,
+     "rate_v3": null,
+     "rate_v4": 77.8
+    },
+    "layer_rank": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 4,
+     "rate_v3": null,
+     "rate_v4": 44.4
+    },
+    "parallax": {
+     "n3": 0,
+     "ok3": 0,
+     "n4": 9,
+     "ok4": 3,
+     "rate_v3": null,
+     "rate_v4": 33.3
+    }
+   },
+   "BG_size_v4": 97.2,
+   "FG_size_v4": 77.8,
+   "timing_v4": 85.2,
+   "PASS": false
+  }
+ },
+ "moves": [
+  {
+   "clip": "/root/work/scratch_camera/syn1",
+   "type": "crash push",
+   "start": 14,
+   "end": 20,
+   "truth": {
+    "BG": {
+     "scale": 1.0358,
+     "ln_scale": 0.0352,
+     "pan": 0.0,
+     "tilt": 0.0,
+     "roll": 0.0,
+     "path": 2.0067
+    },
+    "FG": {
+     "scale": 1.2675,
+     "ln_scale": 0.237,
+     "pan": 0.0,
+     "tilt": 0.0,
+     "roll": 0.0,
+     "path": 14.7596
+    }
+   },
+   "truth_rank": "bot>top>mid",
+   "A": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": false,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "A_vals": {
+    "BG": {
+     "scale": 1.0354,
+     "ln_scale": 0.0348,
+     "pan": 0.0238,
+     "tilt": -0.0358,
+     "roll": 0.0014,
+     "path": 1.7462
+    },
+    "FG": {
+     "scale": 1.0354,
+     "ln_scale": 0.0348,
+     "pan": 0.0238,
+     "tilt": -0.0358,
+     "roll": 0.0014,
+     "path": 1.7462
+    },
+    "peak": 19,
+    "ease": "ease-in",
+    "rank": null
+   },
+   "L": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": false,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "L_vals": {
+    "BG": {
+     "scale": 1.0346,
+     "ln_scale": 0.0341,
+     "pan": 0.011,
+     "tilt": -0.0182,
+     "roll": 0.0022,
+     "path": 1.9845,
+     "ln_scale_h": 0.0359
+    },
+    "FG": {
+     "scale": 1.1255,
+     "ln_scale": 0.1182,
+     "pan": 0.0067,
+     "tilt": 0.0047,
+     "roll": -0.0101,
+     "path": 4.9268,
+     "ln_scale_h": 0.1275
+    },
+    "peak": 19,
+    "ease": "ease-in",
+    "rank": "mid>top>bot"
+   },
+   "D": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": false,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "D_vals": {
+    "BG": {
+     "scale": 1.0349,
+     "ln_scale": 0.0343,
+     "pan": 0.0271,
+     "tilt": -0.0661,
+     "roll": -0.0061,
+     "path": 2.0448
+    },
+    "FG": {
+     "scale": 1.0901,
+     "ln_scale": 0.0863,
+     "pan": 0.1055,
+     "tilt": -0.0494,
+     "roll": -0.0029,
+     "path": 3.9841
+    },
+    "peak": 19,
+    "ease": "ease-in",
+    "rank": "top>bot>mid"
+   },
+   "truth_peak": 19
+  },
+  {
+   "clip": "/root/work/scratch_camera/syn1",
+   "type": "roll",
+   "start": 32,
+   "end": 50,
+   "truth": {
+    "BG": {
+     "scale": 1.0,
+     "ln_scale": 0.0,
+     "pan": 0.0,
+     "tilt": 0.0,
+     "roll": 4.7788,
+     "path": 3.5898
+    },
+    "FG": {
+     "scale": 1.0,
+     "ln_scale": 0.0,
+     "pan": 0.0,
+     "tilt": 0.0,
+     "roll": 4.7788,
+     "path": 4.7592
+    }
+   },
+   "truth_rank": "bot>top>mid",
+   "A": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": false,
+    "ease": false,
+    "profile_r": false,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "A_vals": {
+    "BG": {
+     "scale": 1.0,
+     "ln_scale": 0.0,
+     "pan": 0.0052,
+     "tilt": 0.0124,
+     "roll": 4.787,
+     "path": 0.0195
+    },
+    "FG": {
+     "scale": 1.0,
+     "ln_scale": 0.0,
+     "pan": 0.0052,
+     "tilt": 0.0124,
+     "roll": 4.787,
+     "path": 0.0195
+    },
+    "peak": 49,
+    "ease": "linear",
+    "rank": null
+   },
+   "L": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "L_vals": {
+    "BG": {
+     "scale": 1.0,
+     "ln_scale": -0.0,
+     "pan": -0.0035,
+     "tilt": 0.0099,
+     "roll": 4.7757,
+     "path": 4.5933,
+     "ln_scale_h": -0.0001
+    },
+    "FG": {
+     "scale": 1.0,
+     "ln_scale": -0.0,
+     "pan": -0.0035,
+     "tilt": 0.0099,
+     "roll": 4.7757,
+     "path": 4.5933,
+     "ln_scale_h": -0.0001
+    },
+    "peak": 41,
+    "ease": "ease-in-out",
+    "rank": "top>bot>mid"
+   },
+   "D": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "D_vals": {
+    "BG": {
+     "scale": 0.9986,
+     "ln_scale": -0.0014,
+     "pan": 0.0869,
+     "tilt": -0.0077,
+     "roll": 4.7845,
+     "path": 4.8379
+    },
+    "FG": {
+     "scale": 0.9986,
+     "ln_scale": -0.0014,
+     "pan": 0.0869,
+     "tilt": -0.0077,
+     "roll": 4.7845,
+     "path": 4.8379
+    },
+    "peak": 41,
+    "ease": "ease-in-out",
+    "rank": "top>bot>mid"
+   },
+   "truth_peak": 41
+  },
+  {
+   "clip": "/root/work/scratch_camera/syn1",
+   "type": "drift",
+   "start": 65,
+   "end": 120,
+   "truth": {
+    "BG": {
+     "scale": 1.0,
+     "ln_scale": 0.0,
+     "pan": 4.9235,
+     "tilt": 0.4116,
+     "roll": 0.0,
+     "path": 4.9409
+    },
+    "FG": {
+     "scale": 1.0,
+     "ln_scale": 0.0,
+     "pan": 40.6548,
+     "tilt": 3.3987,
+     "roll": 0.0,
+     "path": 40.7962
+    }
+   },
+   "truth_rank": "mid>top>bot",
+   "A": {
+    "BG.scale": true,
+    "BG.pan": false,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": false,
+    "FG.tilt": false,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": false,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "A_vals": {
+    "BG": {
+     "scale": 1.004,
+     "ln_scale": 0.004,
+     "pan": 6.9847,
+     "tilt": 0.6828,
+     "roll": 0.7513,
+     "path": 7.0223
+    },
+    "FG": {
+     "scale": 1.004,
+     "ln_scale": 0.004,
+     "pan": 6.9847,
+     "tilt": 0.6828,
+     "roll": 0.7513,
+     "path": 7.0223
+    },
+    "peak": 68,
+    "ease": "linear",
+    "rank": null
+   },
+   "L": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": false,
+    "FG.roll": false,
+    "type": true,
+    "peak_f": false,
+    "ease": true,
+    "profile_r": false,
+    "layer_rank": true,
+    "parallax": false
+   },
+   "L_vals": {
+    "BG": {
+     "scale": 0.9988,
+     "ln_scale": -0.0012,
+     "pan": 6.142,
+     "tilt": 0.5723,
+     "roll": 0.5743,
+     "path": 6.2171,
+     "ln_scale_h": -0.0055
+    },
+    "FG": {
+     "scale": 0.9872,
+     "ln_scale": -0.0129,
+     "pan": 36.339,
+     "tilt": 2.2592,
+     "roll": -1.0678,
+     "path": 37.294,
+     "ln_scale_h": -0.0392
+    },
+    "peak": 104,
+    "ease": "linear",
+    "rank": "mid>top>bot"
+   },
+   "D": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": false,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": false,
+    "ease": true,
+    "profile_r": false,
+    "layer_rank": true,
+    "parallax": false
+   },
+   "D_vals": {
+    "BG": {
+     "scale": 1.001,
+     "ln_scale": 0.001,
+     "pan": 6.1961,
+     "tilt": 0.7767,
+     "roll": 0.5438,
+     "path": 6.5015
+    },
+    "FG": {
+     "scale": 0.9807,
+     "ln_scale": -0.0195,
+     "pan": 34.9775,
+     "tilt": 1.9541,
+     "roll": 0.1432,
+     "path": 36.1388
+    },
+    "peak": 106,
+    "ease": "linear",
+    "rank": "mid>top>bot"
+   },
+   "truth_peak": 66
+  },
+  {
+   "clip": "/root/work/scratch_camera/syn1",
+   "type": "crane",
+   "start": 133,
+   "end": 164,
+   "truth": {
+    "BG": {
+     "scale": 1.0,
+     "ln_scale": 0.0,
+     "pan": -0.5634,
+     "tilt": 6.7389,
+     "roll": 0.0,
+     "path": 6.7624
+    },
+    "FG": {
+     "scale": 1.0,
+     "ln_scale": 0.0,
+     "pan": -5.5076,
+     "tilt": 65.8799,
+     "roll": 0.0,
+     "path": 66.1097
+    }
+   },
+   "truth_rank": "mid>bot>top",
+   "A": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": false,
+    "FG.tilt": false,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "A_vals": {
+    "BG": {
+     "scale": 1.0001,
+     "ln_scale": 0.0001,
+     "pan": -0.6894,
+     "tilt": 7.0801,
+     "roll": 0.0413,
+     "path": 7.116
+    },
+    "FG": {
+     "scale": 1.0001,
+     "ln_scale": 0.0001,
+     "pan": -0.6894,
+     "tilt": 7.0801,
+     "roll": 0.0413,
+     "path": 7.116
+    },
+    "peak": 134,
+    "ease": "ease-out",
+    "rank": null
+   },
+   "L": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": false,
+    "FG.tilt": false,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "L_vals": {
+    "BG": {
+     "scale": 0.9995,
+     "ln_scale": -0.0005,
+     "pan": -0.6737,
+     "tilt": 6.783,
+     "roll": 0.0048,
+     "path": 6.8366,
+     "ln_scale_h": -0.0006
+    },
+    "FG": {
+     "scale": 0.9976,
+     "ln_scale": -0.0024,
+     "pan": -3.9787,
+     "tilt": 46.2994,
+     "roll": -0.0482,
+     "path": 46.3481,
+     "ln_scale_h": -0.0048
+    },
+    "peak": 134,
+    "ease": "ease-out",
+    "rank": "bot>mid>top"
+   },
+   "D": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": false,
+    "FG.tilt": false,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": true,
+    "parallax": false
+   },
+   "D_vals": {
+    "BG": {
+     "scale": 0.9998,
+     "ln_scale": -0.0002,
+     "pan": -0.5615,
+     "tilt": 6.7835,
+     "roll": -0.0202,
+     "path": 6.8442
+    },
+    "FG": {
+     "scale": 0.9966,
+     "ln_scale": -0.0035,
+     "pan": -1.9199,
+     "tilt": 27.3956,
+     "roll": -0.0539,
+     "path": 27.4204
+    },
+    "peak": 134,
+    "ease": "ease-out",
+    "rank": "mid>bot>top"
+   },
+   "truth_peak": 134
+  },
+  {
+   "clip": "/root/work/scratch_camera/syn1",
+   "type": "impact jolt",
+   "start": 180,
+   "end": 185,
+   "truth": {
+    "BG": {
+     "scale": 1.0,
+     "ln_scale": 0.0,
+     "pan": 0.2698,
+     "tilt": -2.0601,
+     "roll": -0.0,
+     "path": 7.5725
+    },
+    "FG": {
+     "scale": 1.0,
+     "ln_scale": 0.0,
+     "pan": 0.4075,
+     "tilt": 0.0357,
+     "roll": -0.0,
+     "path": 26.4406
+    }
+   },
+   "truth_rank": "bot>top>mid",
+   "A": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": false,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": false,
+    "peak_f": true,
+    "ease": false,
+    "profile_r": false,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "A_vals": {
+    "BG": {
+     "scale": 1.0001,
+     "ln_scale": 0.0001,
+     "pan": 0.0367,
+     "tilt": -0.2321,
+     "roll": 0.6837,
+     "path": 0.621
+    },
+    "FG": {
+     "scale": 1.0001,
+     "ln_scale": 0.0001,
+     "pan": 0.0367,
+     "tilt": -0.2321,
+     "roll": 0.6837,
+     "path": 0.621
+    },
+    "peak": 182,
+    "ease": "ease-out",
+    "rank": null
+   },
+   "L": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": false,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": false,
+    "FG.roll": true,
+    "type": false,
+    "peak_f": true,
+    "ease": false,
+    "profile_r": true,
+    "layer_rank": true,
+    "parallax": false
+   },
+   "L_vals": {
+    "BG": {
+     "scale": 1.0001,
+     "ln_scale": 0.0001,
+     "pan": 0.0269,
+     "tilt": -0.229,
+     "roll": 0.6841,
+     "path": 4.311,
+     "ln_scale_h": 0.0001
+    },
+    "FG": {
+     "scale": 1.0004,
+     "ln_scale": 0.0004,
+     "pan": 0.0611,
+     "tilt": -0.5612,
+     "roll": 0.6338,
+     "path": 4.7371,
+     "ln_scale_h": -0.0006
+    },
+    "peak": 181,
+    "ease": "ease-out",
+    "rank": "bot>top>mid"
+   },
+   "D": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": false,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": false,
+    "peak_f": true,
+    "ease": false,
+    "profile_r": false,
+    "layer_rank": true,
+    "parallax": false
+   },
+   "D_vals": {
+    "BG": {
+     "scale": 1.0003,
+     "ln_scale": 0.0003,
+     "pan": 0.0169,
+     "tilt": -0.0498,
+     "roll": 0.1457,
+     "path": 1.2561
+    },
+    "FG": {
+     "scale": 1.0,
+     "ln_scale": -0.0,
+     "pan": 0.0316,
+     "tilt": -0.2989,
+     "roll": 0.1431,
+     "path": 1.7299
+    },
+    "peak": 183,
+    "ease": "ease-in-out",
+    "rank": "bot>top>mid"
+   },
+   "truth_peak": 181
+  },
+  {
+   "clip": "/root/work/scratch_camera/syn1",
+   "type": "tilt",
+   "start": 198,
+   "end": 215,
+   "truth": {
+    "BG": {
+     "scale": 1.0276,
+     "ln_scale": 0.0272,
+     "pan": 0.9684,
+     "tilt": -16.4027,
+     "roll": 0.4273,
+     "path": 17.13
+    },
+    "FG": {
+     "scale": 1.0213,
+     "ln_scale": 0.021,
+     "pan": 1.3285,
+     "tilt": -17.9579,
+     "roll": 0.0552,
+     "path": 19.0228
+    }
+   },
+   "truth_rank": "bot>top>mid",
+   "A": {
+    "BG.scale": true,
+    "BG.pan": false,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": true
+   },
+   "A_vals": {
+    "BG": {
+     "scale": 1.0035,
+     "ln_scale": 0.0034,
+     "pan": 1.5115,
+     "tilt": -17.3584,
+     "roll": 0.1825,
+     "path": 17.4524
+    },
+    "FG": {
+     "scale": 1.0035,
+     "ln_scale": 0.0034,
+     "pan": 1.5115,
+     "tilt": -17.3584,
+     "roll": 0.1825,
+     "path": 17.4524
+    },
+    "peak": 206,
+    "ease": "ease-in-out",
+    "rank": null
+   },
+   "L": {
+    "BG.scale": false,
+    "BG.pan": false,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": true,
+    "parallax": true
+   },
+   "L_vals": {
+    "BG": {
+     "scale": 0.9751,
+     "ln_scale": -0.0252,
+     "pan": 1.5709,
+     "tilt": -17.1681,
+     "roll": 0.1532,
+     "path": 18.0694,
+     "ln_scale_h": 0.0005
+    },
+    "FG": {
+     "scale": 1.0443,
+     "ln_scale": 0.0433,
+     "pan": 1.7344,
+     "tilt": -16.4721,
+     "roll": -0.2276,
+     "path": 20.1452,
+     "ln_scale_h": 0.0045
+    },
+    "peak": 207,
+    "ease": "ease-in-out",
+    "rank": "bot>top>mid"
+   },
+   "D": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": false,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": true
+   },
+   "D_vals": {
+    "BG": {
+     "scale": 1.0275,
+     "ln_scale": 0.0271,
+     "pan": 1.4574,
+     "tilt": -17.0994,
+     "roll": 0.0646,
+     "path": 17.9139
+    },
+    "FG": {
+     "scale": 0.97,
+     "ln_scale": -0.0305,
+     "pan": 1.4194,
+     "tilt": -18.0885,
+     "roll": -0.0673,
+     "path": 20.3804
+    },
+    "peak": 206,
+    "ease": "ease-in-out",
+    "rank": "top>bot>mid"
+   },
+   "truth_peak": 206
+  },
+  {
+   "clip": "/root/work/scratch_camera/syn1",
+   "type": "pan",
+   "start": 230,
+   "end": 252,
+   "truth": {
+    "BG": {
+     "scale": 0.9988,
+     "ln_scale": -0.0012,
+     "pan": 13.6518,
+     "tilt": 1.2493,
+     "roll": 0.6756,
+     "path": 13.6349
+    },
+    "FG": {
+     "scale": 1.0103,
+     "ln_scale": 0.0103,
+     "pan": 14.1819,
+     "tilt": 1.2396,
+     "roll": -0.082,
+     "path": 14.6686
+    }
+   },
+   "truth_rank": "top>mid>bot",
+   "A": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": true
+   },
+   "A_vals": {
+    "BG": {
+     "scale": 1.0002,
+     "ln_scale": 0.0002,
+     "pan": 13.943,
+     "tilt": 1.2339,
+     "roll": 0.6705,
+     "path": 13.998
+    },
+    "FG": {
+     "scale": 1.0002,
+     "ln_scale": 0.0002,
+     "pan": 13.943,
+     "tilt": 1.2339,
+     "roll": 0.6705,
+     "path": 13.998
+    },
+    "peak": 241,
+    "ease": "ease-in-out",
+    "rank": null
+   },
+   "L": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": true,
+    "parallax": true
+   },
+   "L_vals": {
+    "BG": {
+     "scale": 1.0023,
+     "ln_scale": 0.0023,
+     "pan": 13.9257,
+     "tilt": 1.3461,
+     "roll": 0.7242,
+     "path": 14.0537,
+     "ln_scale_h": 0.0003
+    },
+    "FG": {
+     "scale": 1.0023,
+     "ln_scale": 0.0023,
+     "pan": 13.9257,
+     "tilt": 1.3461,
+     "roll": 0.7242,
+     "path": 14.0537,
+     "ln_scale_h": 0.0003
+    },
+    "peak": 241,
+    "ease": "ease-in-out",
+    "rank": "top>mid>bot"
+   },
+   "D": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": true,
+    "parallax": true
+   },
+   "D_vals": {
+    "BG": {
+     "scale": 1.0045,
+     "ln_scale": 0.0045,
+     "pan": 13.7023,
+     "tilt": 1.0508,
+     "roll": 0.6301,
+     "path": 13.9127
+    },
+    "FG": {
+     "scale": 1.0045,
+     "ln_scale": 0.0045,
+     "pan": 13.7023,
+     "tilt": 1.0508,
+     "roll": 0.6301,
+     "path": 13.9127
+    },
+    "peak": 241,
+    "ease": "ease-in-out",
+    "rank": "top>mid>bot"
+   },
+   "truth_peak": 241
+  },
+  {
+   "clip": "/root/work/scratch_camera/syn1",
+   "type": "orbit",
+   "start": 267,
+   "end": 308,
+   "truth": {
+    "BG": {
+     "scale": 1.0399,
+     "ln_scale": 0.0391,
+     "pan": 32.512,
+     "tilt": 2.9627,
+     "roll": 1.5915,
+     "path": 33.8029
+    },
+    "FG": {
+     "scale": 1.1075,
+     "ln_scale": 0.1021,
+     "pan": 80.7167,
+     "tilt": 7.2925,
+     "roll": 3.6322,
+     "path": 81.8898
+    }
+   },
+   "truth_rank": "bot>mid>top",
+   "A": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": false,
+    "FG.pan": false,
+    "FG.tilt": false,
+    "FG.roll": false,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "A_vals": {
+    "BG": {
+     "scale": 1.0382,
+     "ln_scale": 0.0375,
+     "pan": 33.0104,
+     "tilt": 2.928,
+     "roll": 1.6427,
+     "path": 33.199
+    },
+    "FG": {
+     "scale": 1.0382,
+     "ln_scale": 0.0375,
+     "pan": 33.0104,
+     "tilt": 2.928,
+     "roll": 1.6427,
+     "path": 33.199
+    },
+    "peak": 288,
+    "ease": "ease-in-out",
+    "rank": null
+   },
+   "L": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": true,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": false,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": true
+   },
+   "L_vals": {
+    "BG": {
+     "scale": 1.0375,
+     "ln_scale": 0.0368,
+     "pan": 32.7389,
+     "tilt": 2.9352,
+     "roll": 1.7544,
+     "path": 33.4867,
+     "ln_scale_h": 0.0179
+    },
+    "FG": {
+     "scale": 1.0788,
+     "ln_scale": 0.0758,
+     "pan": 73.743,
+     "tilt": 7.7764,
+     "roll": 2.0768,
+     "path": 74.5479,
+     "ln_scale_h": 0.0936
+    },
+    "peak": 287,
+    "ease": "ease-in-out",
+    "rank": "top>bot>mid"
+   },
+   "D": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": false,
+    "FG.pan": true,
+    "FG.tilt": true,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": true
+   },
+   "D_vals": {
+    "BG": {
+     "scale": 1.0395,
+     "ln_scale": 0.0388,
+     "pan": 32.5409,
+     "tilt": 2.759,
+     "roll": 1.942,
+     "path": 33.4455
+    },
+    "FG": {
+     "scale": 1.0618,
+     "ln_scale": 0.0599,
+     "pan": 76.8745,
+     "tilt": 7.9276,
+     "roll": 3.9338,
+     "path": 76.982
+    },
+    "peak": 286,
+    "ease": "ease-in-out",
+    "rank": "bot>top>mid"
+   },
+   "truth_peak": 287
+  },
+  {
+   "clip": "/root/work/scratch_camera/syn1",
+   "type": "reveal pull-out",
+   "start": 322,
+   "end": 368,
+   "truth": {
+    "BG": {
+     "scale": 0.8893,
+     "ln_scale": -0.1174,
+     "pan": 4.6714,
+     "tilt": -1.3566,
+     "roll": 0.0509,
+     "path": 5.6371
+    },
+    "FG": {
+     "scale": 0.7126,
+     "ln_scale": -0.3389,
+     "pan": 13.5156,
+     "tilt": -4.3852,
+     "roll": -0.0124,
+     "path": 12.1447
+    }
+   },
+   "truth_rank": "bot>top>mid",
+   "A": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": false,
+    "FG.pan": false,
+    "FG.tilt": false,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "A_vals": {
+    "BG": {
+     "scale": 0.8835,
+     "ln_scale": -0.1238,
+     "pan": 5.1439,
+     "tilt": -1.2337,
+     "roll": 0.1477,
+     "path": 8.1368
+    },
+    "FG": {
+     "scale": 0.8835,
+     "ln_scale": -0.1238,
+     "pan": 5.1439,
+     "tilt": -1.2337,
+     "roll": 0.1477,
+     "path": 8.1368
+    },
+    "peak": 324,
+    "ease": "ease-out",
+    "rank": null
+   },
+   "L": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": false,
+    "FG.pan": false,
+    "FG.tilt": false,
+    "FG.roll": false,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "L_vals": {
+    "BG": {
+     "scale": 0.8864,
+     "ln_scale": -0.1206,
+     "pan": 4.9587,
+     "tilt": -1.2391,
+     "roll": 0.1052,
+     "path": 6.7101,
+     "ln_scale_h": -0.1124
+    },
+    "FG": {
+     "scale": 0.7688,
+     "ln_scale": -0.2629,
+     "pan": 24.6489,
+     "tilt": 6.9133,
+     "roll": 1.3769,
+     "path": 33.0809,
+     "ln_scale_h": -0.2296
+    },
+    "peak": 323,
+    "ease": "ease-out",
+    "rank": "top>bot>mid"
+   },
+   "D": {
+    "BG.scale": true,
+    "BG.pan": true,
+    "BG.tilt": true,
+    "BG.roll": true,
+    "FG.scale": false,
+    "FG.pan": true,
+    "FG.tilt": false,
+    "FG.roll": true,
+    "type": true,
+    "peak_f": true,
+    "ease": true,
+    "profile_r": true,
+    "layer_rank": false,
+    "parallax": false
+   },
+   "D_vals": {
+    "BG": {
+     "scale": 0.8889,
+     "ln_scale": -0.1178,
+     "pan": 5.1279,
+     "tilt": -0.8595,
+     "roll": -0.0521,
+     "path": 6.3524
+    },
+    "FG": {
+     "scale": 0.783,
+     "ln_scale": -0.2446,
+     "pan": 10.4545,
+     "tilt": -2.665,
+     "roll": -0.5074,
+     "path": 10.4966
+    },
+    "peak": 323,
+    "ease": "ease-out",
+    "rank": "top>bot>mid"
+   },
+   "truth_peak": 323
+  }
+ ]
+}

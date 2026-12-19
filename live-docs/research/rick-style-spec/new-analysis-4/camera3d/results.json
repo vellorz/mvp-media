@@ -1,0 +1,2368 @@
+{
+ "track": "camera3d (Track 1, definitions v5)",
+ "written": "2026-11-21",
+ "prereg": "PREREG_camera3d.md (+ amendment T1-a in definitions_v5, amendment A1 in PREREG)",
+ "known_answer": {
+  "clips": 4,
+  "moves": 52,
+  "per_tool": {
+   "s1": {
+    "scale": {
+     "n": 52,
+     "ok": 47,
+     "rate": 90.4,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": true
+    },
+    "roll": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": true
+    },
+    "pan": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": true
+    },
+    "tilt": {
+     "n": 52,
+     "ok": 51,
+     "rate": 98.1,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": true
+    },
+    "ranking": {
+     "n": 40,
+     "ok": 30,
+     "rate": 75.0,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": false
+    },
+    "far.dx": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "far.dy": {
+     "n": 52,
+     "ok": 51,
+     "rate": 98.1,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "far.scale": {
+     "n": 52,
+     "ok": 49,
+     "rate": 94.2,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "char.dx": {
+     "n": 52,
+     "ok": 48,
+     "rate": 92.3,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "char.dy": {
+     "n": 52,
+     "ok": 50,
+     "rate": 96.2,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "char.scale": {
+     "n": 52,
+     "ok": 47,
+     "rate": 90.4,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "near.dx": {
+     "n": 52,
+     "ok": 48,
+     "rate": 92.3,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "near.dy": {
+     "n": 52,
+     "ok": 48,
+     "rate": 92.3,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "near.scale": {
+     "n": 52,
+     "ok": 44,
+     "rate": 84.6,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "parallax": {
+     "n": 48,
+     "ok": 35,
+     "rate": 72.9,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "depth_ratio": {
+     "n": 40,
+     "ok": 28,
+     "rate": 70.0,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    }
+   },
+   "s2": {
+    "scale": {
+     "n": 52,
+     "ok": 45,
+     "rate": 86.5,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": false
+    },
+    "roll": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": true
+    },
+    "pan": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": true
+    },
+    "tilt": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": true
+    },
+    "ranking": {
+     "n": 40,
+     "ok": 24,
+     "rate": 60.0,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": false
+    },
+    "far.dx": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "far.dy": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "far.scale": {
+     "n": 52,
+     "ok": 51,
+     "rate": 98.1,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "char.dx": {
+     "n": 52,
+     "ok": 51,
+     "rate": 98.1,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "char.dy": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "char.scale": {
+     "n": 52,
+     "ok": 45,
+     "rate": 86.5,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "near.dx": {
+     "n": 52,
+     "ok": 49,
+     "rate": 94.2,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "near.dy": {
+     "n": 52,
+     "ok": 50,
+     "rate": 96.2,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": true
+    },
+    "near.scale": {
+     "n": 52,
+     "ok": 32,
+     "rate": 61.5,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "parallax": {
+     "n": 48,
+     "ok": 24,
+     "rate": 50.0,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "depth_ratio": {
+     "n": 40,
+     "ok": 14,
+     "rate": 35.0,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    }
+   },
+   "s3": {
+    "scale": {
+     "n": 52,
+     "ok": 22,
+     "rate": 42.3,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": false
+    },
+    "roll": {
+     "n": 52,
+     "ok": 1,
+     "rate": 1.9,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": false
+    },
+    "pan": {
+     "n": 52,
+     "ok": 31,
+     "rate": 59.6,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": false
+    },
+    "tilt": {
+     "n": 52,
+     "ok": 33,
+     "rate": 63.5,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": false
+    },
+    "ranking": {
+     "n": 40,
+     "ok": 0,
+     "rate": 0.0,
+     "mark": 90,
+     "mark_source": "definitions v5",
+     "passed": false
+    },
+    "far.dx": {
+     "n": 52,
+     "ok": 31,
+     "rate": 59.6,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "far.dy": {
+     "n": 52,
+     "ok": 33,
+     "rate": 63.5,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "far.scale": {
+     "n": 52,
+     "ok": 13,
+     "rate": 25.0,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "char.dx": {
+     "n": 52,
+     "ok": 8,
+     "rate": 15.4,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "char.dy": {
+     "n": 52,
+     "ok": 25,
+     "rate": 48.1,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "char.scale": {
+     "n": 52,
+     "ok": 22,
+     "rate": 42.3,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "near.dx": {
+     "n": 52,
+     "ok": 22,
+     "rate": 42.3,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "near.dy": {
+     "n": 52,
+     "ok": 25,
+     "rate": 48.1,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "near.scale": {
+     "n": 52,
+     "ok": 20,
+     "rate": 38.5,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "parallax": {
+     "n": 48,
+     "ok": 2,
+     "rate": 4.2,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    },
+    "depth_ratio": {
+     "n": 40,
+     "ok": 0,
+     "rate": 0.0,
+     "mark": 90,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+     "passed": false
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "field": "scale",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 47,
+     "rate": 90.4,
+     "passed": true,
+     "mark_source": "definitions v5"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 45,
+     "rate": 86.5,
+     "passed": false,
+     "mark_source": "definitions v5"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 22,
+     "rate": 42.3,
+     "passed": false,
+     "mark_source": "definitions v5"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 91,
+    "rate_v5": 47.4,
+    "rate_v3": 21.9,
+    "rate_v4": 41.1,
+    "both_tools_passed_known": false,
+    "status": "UNCERTAIN (a tool failed its known-answer mark)"
+   }
+  },
+  {
+   "field": "roll",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "passed": true,
+     "mark_source": "definitions v5"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "passed": true,
+     "mark_source": "definitions v5"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 1,
+     "rate": 1.9,
+     "passed": false,
+     "mark_source": "definitions v5"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 89,
+    "rate_v5": 46.4,
+    "rate_v3": null,
+    "rate_v4": 46.4,
+    "both_tools_passed_known": true,
+    "status": "UNCERTAIN"
+   }
+  },
+  {
+   "field": "pan",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "passed": true,
+     "mark_source": "definitions v5"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "passed": true,
+     "mark_source": "definitions v5"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 31,
+     "rate": 59.6,
+     "passed": false,
+     "mark_source": "definitions v5"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 53,
+    "rate_v5": 27.6,
+    "rate_v3": 32.8,
+    "rate_v4": 33.9,
+    "both_tools_passed_known": true,
+    "status": "UNCERTAIN"
+   }
+  },
+  {
+   "field": "tilt",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 51,
+     "rate": 98.1,
+     "passed": true,
+     "mark_source": "definitions v5"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "passed": true,
+     "mark_source": "definitions v5"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 33,
+     "rate": 63.5,
+     "passed": false,
+     "mark_source": "definitions v5"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 53,
+    "rate_v5": 27.6,
+    "rate_v3": 32.3,
+    "rate_v4": 34.4,
+    "both_tools_passed_known": true,
+    "status": "UNCERTAIN"
+   }
+  },
+  {
+   "field": "ranking",
+   "known": {
+    "s1": {
+     "n": 40,
+     "ok": 30,
+     "rate": 75.0,
+     "passed": false,
+     "mark_source": "definitions v5"
+    },
+    "s2": {
+     "n": 40,
+     "ok": 24,
+     "rate": 60.0,
+     "passed": false,
+     "mark_source": "definitions v5"
+    },
+    "s3": {
+     "n": 40,
+     "ok": 0,
+     "rate": 0.0,
+     "passed": false,
+     "mark_source": "definitions v5"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 24,
+    "rate_v5": 12.5,
+    "rate_v3": 12.5,
+    "rate_v4": 12.5,
+    "both_tools_passed_known": false,
+    "status": "UNCERTAIN (a tool failed its known-answer mark)"
+   }
+  },
+  {
+   "field": "far.dx",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 31,
+     "rate": 59.6,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 53,
+    "rate_v5": 27.6,
+    "rate_v3": 32.8,
+    "rate_v4": 33.9,
+    "both_tools_passed_known": true,
+    "status": "UNCERTAIN"
+   }
+  },
+  {
+   "field": "far.dy",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 51,
+     "rate": 98.1,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 33,
+     "rate": 63.5,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 53,
+    "rate_v5": 27.6,
+    "rate_v3": 32.3,
+    "rate_v4": 34.4,
+    "both_tools_passed_known": true,
+    "status": "UNCERTAIN"
+   }
+  },
+  {
+   "field": "far.scale",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 49,
+     "rate": 94.2,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 51,
+     "rate": 98.1,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 13,
+     "rate": 25.0,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 99,
+    "rate_v5": 51.6,
+    "rate_v3": 25.5,
+    "rate_v4": 45.3,
+    "both_tools_passed_known": true,
+    "status": "UNCERTAIN"
+   }
+  },
+  {
+   "field": "char.dx",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 48,
+     "rate": 92.3,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 51,
+     "rate": 98.1,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 8,
+     "rate": 15.4,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 60,
+    "rate_v5": 31.2,
+    "rate_v3": 33.9,
+    "rate_v4": 38.5,
+    "both_tools_passed_known": true,
+    "status": "UNCERTAIN"
+   }
+  },
+  {
+   "field": "char.dy",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 50,
+     "rate": 96.2,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 52,
+     "rate": 100.0,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 25,
+     "rate": 48.1,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 51,
+    "rate_v5": 26.6,
+    "rate_v3": 33.3,
+    "rate_v4": 33.9,
+    "both_tools_passed_known": true,
+    "status": "UNCERTAIN"
+   }
+  },
+  {
+   "field": "char.scale",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 47,
+     "rate": 90.4,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 45,
+     "rate": 86.5,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 22,
+     "rate": 42.3,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 91,
+    "rate_v5": 47.4,
+    "rate_v3": 21.9,
+    "rate_v4": 41.1,
+    "both_tools_passed_known": false,
+    "status": "UNCERTAIN (a tool failed its known-answer mark)"
+   }
+  },
+  {
+   "field": "near.dx",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 48,
+     "rate": 92.3,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 49,
+     "rate": 94.2,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 22,
+     "rate": 42.3,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 34,
+    "rate_v5": 17.7,
+    "rate_v3": 19.8,
+    "rate_v4": 21.9,
+    "both_tools_passed_known": true,
+    "status": "UNCERTAIN"
+   }
+  },
+  {
+   "field": "near.dy",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 48,
+     "rate": 92.3,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 50,
+     "rate": 96.2,
+     "passed": true,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 25,
+     "rate": 48.1,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 33,
+    "rate_v5": 17.2,
+    "rate_v3": 24.0,
+    "rate_v4": 21.9,
+    "both_tools_passed_known": true,
+    "status": "UNCERTAIN"
+   }
+  },
+  {
+   "field": "near.scale",
+   "known": {
+    "s1": {
+     "n": 52,
+     "ok": 44,
+     "rate": 84.6,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 52,
+     "ok": 32,
+     "rate": 61.5,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 52,
+     "ok": 20,
+     "rate": 38.5,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 192,
+    "agree": 65,
+    "rate_v5": 33.9,
+    "rate_v3": 16.1,
+    "rate_v4": 28.6,
+    "both_tools_passed_known": false,
+    "status": "UNCERTAIN (a tool failed its known-answer mark)"
+   }
+  },
+  {
+   "field": "parallax",
+   "known": {
+    "s1": {
+     "n": 48,
+     "ok": 35,
+     "rate": 72.9,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 48,
+     "ok": 24,
+     "rate": 50.0,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 48,
+     "ok": 2,
+     "rate": 4.2,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 179,
+    "agree": 28,
+    "rate_v5": 15.6,
+    "rate_v3": null,
+    "rate_v4": null,
+    "both_tools_passed_known": false,
+    "status": "UNCERTAIN (a tool failed its known-answer mark)"
+   }
+  },
+  {
+   "field": "depth_ratio",
+   "known": {
+    "s1": {
+     "n": 40,
+     "ok": 28,
+     "rate": 70.0,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s2": {
+     "n": 40,
+     "ok": 14,
+     "rate": 35.0,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    },
+    "s3": {
+     "n": 40,
+     "ok": 0,
+     "rate": 0.0,
+     "passed": false,
+     "mark_source": "added (PREREG_camera3d, amendment T1-a)"
+    }
+   },
+   "s1_s2": {
+    "n": 97,
+    "agree": 4,
+    "rate_v5": 4.1,
+    "rate_v3": null,
+    "rate_v4": null,
+    "both_tools_passed_known": false,
+    "status": "UNCERTAIN (a tool failed its known-answer mark)"
+   }
+  }
+ ],
+ "recipes": {
+  "crane / tilt-follow": {
+   "n": 13,
+   "s1_scale_ratio": {
+    "n": 13,
+    "p10": 0.976,
+    "median": 1.016,
+    "p90": 1.057
+   },
+   "s1_far_scale": {
+    "n": 13,
+    "p10": 0.976,
+    "median": 1.012,
+    "p90": 1.035
+   },
+   "s1_parallax_near_far": {
+    "n": 13,
+    "p10": 0.927,
+    "median": 1.106,
+    "p90": 23.484
+   },
+   "s1_depth_ratio_far_near": {
+    "n": 10,
+    "p10": 1.537,
+    "median": 5.201,
+    "p90": 20.751
+   },
+   "s1_abs_pan_pctW": {
+    "n": 13,
+    "p10": 0.053,
+    "median": 0.856,
+    "p90": 3.201
+   },
+   "s2_scale_ratio": {
+    "n": 13,
+    "p10": 0.993,
+    "median": 1.033,
+    "p90": 1.065
+   },
+   "s2_far_scale": {
+    "n": 13,
+    "p10": 0.993,
+    "median": 1.028,
+    "p90": 1.077
+   },
+   "s2_parallax_near_far": {
+    "n": 13,
+    "p10": 0.912,
+    "median": 1.0,
+    "p90": 2.813
+   },
+   "s2_depth_ratio_far_near": {
+    "n": 5,
+    "p10": 1.107,
+    "median": 1.461,
+    "p90": 31.469
+   },
+   "s2_abs_pan_pctW": {
+    "n": 13,
+    "p10": 0.033,
+    "median": 0.698,
+    "p90": 6.626
+   },
+   "logmean_s1_s2_scale_ratio": {
+    "n": 13,
+    "p10": 0.994,
+    "median": 1.037,
+    "p90": 1.055
+   },
+   "agree_v5_scale": [
+    10,
+    13
+   ],
+   "agree_v5_parallax": [
+    4,
+    13
+   ]
+  },
+  "crash push": {
+   "n": 5,
+   "s1_scale_ratio": {
+    "n": 5,
+    "p10": 1.041,
+    "median": 1.092,
+    "p90": 2.351
+   },
+   "s1_far_scale": {
+    "n": 5,
+    "p10": 1.029,
+    "median": 1.078,
+    "p90": 1.319
+   },
+   "s1_parallax_near_far": {
+    "n": 5,
+    "p10": 1.978,
+    "median": 4.416,
+    "p90": 7.367
+   },
+   "s1_depth_ratio_far_near": {
+    "n": 5,
+    "p10": 2.96,
+    "median": 3.174,
+    "p90": 6.695
+   },
+   "s1_abs_pan_pctW": {
+    "n": 5,
+    "p10": 0.562,
+    "median": 1.361,
+    "p90": 10.463
+   },
+   "s2_scale_ratio": {
+    "n": 4,
+    "p10": 1.017,
+    "median": 1.068,
+    "p90": 1.233
+   },
+   "s2_far_scale": {
+    "n": 4,
+    "p10": 1.017,
+    "median": 1.056,
+    "p90": 1.153
+   },
+   "s2_parallax_near_far": {
+    "n": 4,
+    "p10": 1.664,
+    "median": 3.087,
+    "p90": 103.286
+   },
+   "s2_depth_ratio_far_near": {
+    "n": 4,
+    "p10": 1.705,
+    "median": 4.6,
+    "p90": 589.861
+   },
+   "s2_abs_pan_pctW": {
+    "n": 4,
+    "p10": 0.04,
+    "median": 0.509,
+    "p90": 1.404
+   },
+   "logmean_s1_s2_scale_ratio": {
+    "n": 4,
+    "p10": 1.028,
+    "median": 1.069,
+    "p90": 1.265
+   },
+   "agree_v5_scale": [
+    4,
+    5
+   ],
+   "agree_v5_parallax": [
+    0,
+    4
+   ]
+  },
+  "drift": {
+   "n": 17,
+   "s1_scale_ratio": {
+    "n": 17,
+    "p10": 1.0,
+    "median": 1.009,
+    "p90": 1.039
+   },
+   "s1_far_scale": {
+    "n": 17,
+    "p10": 1.0,
+    "median": 1.007,
+    "p90": 1.014
+   },
+   "s1_parallax_near_far": {
+    "n": 17,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 18.524
+   },
+   "s1_depth_ratio_far_near": {
+    "n": 9,
+    "p10": 1.0,
+    "median": 5.118,
+    "p90": 20.969
+   },
+   "s1_abs_pan_pctW": {
+    "n": 17,
+    "p10": 0.023,
+    "median": 0.238,
+    "p90": 3.075
+   },
+   "s2_scale_ratio": {
+    "n": 17,
+    "p10": 1.0,
+    "median": 1.008,
+    "p90": 1.023
+   },
+   "s2_far_scale": {
+    "n": 17,
+    "p10": 1.0,
+    "median": 1.008,
+    "p90": 1.023
+   },
+   "s2_parallax_near_far": {
+    "n": 17,
+    "p10": 1.0,
+    "median": 1.943,
+    "p90": 41.734
+   },
+   "s2_depth_ratio_far_near": {
+    "n": 9,
+    "p10": 1.915,
+    "median": 3.732,
+    "p90": 36.575
+   },
+   "s2_abs_pan_pctW": {
+    "n": 17,
+    "p10": 0.008,
+    "median": 0.158,
+    "p90": 1.869
+   },
+   "logmean_s1_s2_scale_ratio": {
+    "n": 17,
+    "p10": 1.0,
+    "median": 1.008,
+    "p90": 1.027
+   },
+   "agree_v5_scale": [
+    16,
+    17
+   ],
+   "agree_v5_parallax": [
+    5,
+    17
+   ]
+  },
+  "impact jolt": {
+   "n": 3,
+   "s1_scale_ratio": {
+    "n": 3,
+    "p10": 1.002,
+    "median": 1.003,
+    "p90": 1.008
+   },
+   "s1_far_scale": {
+    "n": 3,
+    "p10": 1.002,
+    "median": 1.002,
+    "p90": 1.003
+   },
+   "s1_parallax_near_far": {
+    "n": 3,
+    "p10": 1.0,
+    "median": 1.0,
+    "p90": 11.632
+   },
+   "s1_depth_ratio_far_near": {
+    "n": 1,
+    "p10": 14.446,
+    "median": 14.446,
+    "p90": 14.446
+   },
+   "s1_abs_pan_pctW": {
+    "n": 3,
+    "p10": 0.052,
+    "median": 0.053,
+    "p90": 0.073
+   },
+   "s2_scale_ratio": {
+    "n": 3,
+    "p10": 0.998,
+    "median": 1.003,
+    "p90": 1.003
+   },
+   "s2_far_scale": {
+    "n": 3,
+    "p10": 1.002,
+    "median": 1.003,
+    "p90": 1.004
+   },
+   "s2_parallax_near_far": {
+    "n": 3,
+    "p10": 0.963,
+    "median": 1.0,
+    "p90": 3.904
+   },
+   "s2_depth_ratio_far_near": {
+    "n": 1,
+    "p10": 8.985,
+    "median": 8.985,
+    "p90": 8.985
+   },
+   "s2_abs_pan_pctW": {
+    "n": 3,
+    "p10": 0.151,
+    "median": 0.506,
+    "p90": 0.786
+   },
+   "logmean_s1_s2_scale_ratio": {
+    "n": 3,
+    "p10": 1.003,
+    "median": 1.003,
+    "p90": 1.003
+   },
+   "agree_v5_scale": [
+    3,
+    3
+   ],
+   "agree_v5_parallax": [
+    1,
+    3
+   ]
+  },
+  "orbit / truck / pan": {
+   "n": 17,
+   "s1_scale_ratio": {
+    "n": 16,
+    "p10": 0.607,
+    "median": 1.01,
+    "p90": 1.082
+   },
+   "s1_far_scale": {
+    "n": 16,
+    "p10": 0.613,
+    "median": 1.006,
+    "p90": 1.031
+   },
+   "s1_parallax_near_far": {
+    "n": 16,
+    "p10": 1.0,
+    "median": 1.734,
+    "p90": 7.562
+   },
+   "s1_depth_ratio_far_near": {
+    "n": 15,
+    "p10": 1.0,
+    "median": 2.797,
+    "p90": 9.678
+   },
+   "s1_abs_pan_pctW": {
+    "n": 16,
+    "p10": 0.097,
+    "median": 1.432,
+    "p90": 14.394
+   },
+   "s2_scale_ratio": {
+    "n": 17,
+    "p10": 1.006,
+    "median": 1.036,
+    "p90": 1.184
+   },
+   "s2_far_scale": {
+    "n": 17,
+    "p10": 1.003,
+    "median": 1.02,
+    "p90": 1.165
+   },
+   "s2_parallax_near_far": {
+    "n": 17,
+    "p10": 0.849,
+    "median": 1.172,
+    "p90": 5.208
+   },
+   "s2_depth_ratio_far_near": {
+    "n": 10,
+    "p10": 1.089,
+    "median": 4.274,
+    "p90": 42.786
+   },
+   "s2_abs_pan_pctW": {
+    "n": 17,
+    "p10": 0.14,
+    "median": 1.013,
+    "p90": 12.435
+   },
+   "logmean_s1_s2_scale_ratio": {
+    "n": 16,
+    "p10": 0.765,
+    "median": 1.011,
+    "p90": 1.084
+   },
+   "agree_v5_scale": [
+    13,
+    17
+   ],
+   "agree_v5_parallax": [
+    1,
+    16
+   ]
+  },
+  "push-in (slow)": {
+   "n": 85,
+   "s1_scale_ratio": {
+    "n": 85,
+    "p10": 0.606,
+    "median": 1.279,
+    "p90": 4.331
+   },
+   "s1_far_scale": {
+    "n": 85,
+    "p10": 1.011,
+    "median": 1.126,
+    "p90": 2.226
+   },
+   "s1_parallax_near_far": {
+    "n": 85,
+    "p10": 1.051,
+    "median": 3.457,
+    "p90": 18.476
+   },
+   "s1_depth_ratio_far_near": {
+    "n": 84,
+    "p10": 1.847,
+    "median": 7.829,
+    "p90": 22.359
+   },
+   "s1_abs_pan_pctW": {
+    "n": 85,
+    "p10": 0.7,
+    "median": 10.499,
+    "p90": 112.927
+   },
+   "s2_scale_ratio": {
+    "n": 76,
+    "p10": 1.019,
+    "median": 1.251,
+    "p90": 2.486
+   },
+   "s2_far_scale": {
+    "n": 76,
+    "p10": 0.999,
+    "median": 1.206,
+    "p90": 1.965
+   },
+   "s2_parallax_near_far": {
+    "n": 76,
+    "p10": 1.0,
+    "median": 1.233,
+    "p90": 5.876
+   },
+   "s2_depth_ratio_far_near": {
+    "n": 45,
+    "p10": 1.078,
+    "median": 1.992,
+    "p90": 10.218
+   },
+   "s2_abs_pan_pctW": {
+    "n": 76,
+    "p10": 0.114,
+    "median": 4.818,
+    "p90": 39.013
+   },
+   "logmean_s1_s2_scale_ratio": {
+    "n": 76,
+    "p10": 0.972,
+    "median": 1.282,
+    "p90": 2.427
+   },
+   "agree_v5_scale": [
+    31,
+    85
+   ],
+   "agree_v5_parallax": [
+    12,
+    76
+   ]
+  },
+  "reveal pull-out": {
+   "n": 52,
+   "s1_scale_ratio": {
+    "n": 52,
+    "p10": 0.165,
+    "median": 0.558,
+    "p90": 1.122
+   },
+   "s1_far_scale": {
+    "n": 52,
+    "p10": 0.301,
+    "median": 0.729,
+    "p90": 1.133
+   },
+   "s1_parallax_near_far": {
+    "n": 52,
+    "p10": 1.0,
+    "median": 2.814,
+    "p90": 9.072
+   },
+   "s1_depth_ratio_far_near": {
+    "n": 52,
+    "p10": 1.0,
+    "median": 6.711,
+    "p90": 20.389
+   },
+   "s1_abs_pan_pctW": {
+    "n": 52,
+    "p10": 2.706,
+    "median": 14.35,
+    "p90": 54.69
+   },
+   "s2_scale_ratio": {
+    "n": 50,
+    "p10": 0.451,
+    "median": 0.794,
+    "p90": 1.19
+   },
+   "s2_far_scale": {
+    "n": 50,
+    "p10": 0.516,
+    "median": 0.913,
+    "p90": 1.174
+   },
+   "s2_parallax_near_far": {
+    "n": 50,
+    "p10": 1.0,
+    "median": 1.154,
+    "p90": 3.25
+   },
+   "s2_depth_ratio_far_near": {
+    "n": 28,
+    "p10": 1.076,
+    "median": 2.636,
+    "p90": 30.316
+   },
+   "s2_abs_pan_pctW": {
+    "n": 50,
+    "p10": 0.781,
+    "median": 7.432,
+    "p90": 29.76
+   },
+   "logmean_s1_s2_scale_ratio": {
+    "n": 50,
+    "p10": 0.275,
+    "median": 0.68,
+    "p90": 1.093
+   },
+   "agree_v5_scale": [
+    14,
+    52
+   ],
+   "agree_v5_parallax": [
+    5,
+    50
+   ]
+  }
+ },
+ "per_video": {
+  "03_7xS87iActkU": {
+   "n_moves": 23,
+   "s1_ok": 23,
+   "s1_scale_ratio": {
+    "n": 23,
+    "p10": 0.241,
+    "median": 1.001,
+    "p90": 2.664
+   },
+   "s1_parallax_near_far": {
+    "n": 23,
+    "p10": 0.907,
+    "median": 1.624,
+    "p90": 4.367
+   },
+   "s1_abs_roll_deg": {
+    "n": 23,
+    "p10": 0.612,
+    "median": 1.745,
+    "p90": 8.757
+   },
+   "s2_ok": 20,
+   "s2_scale_ratio": {
+    "n": 20,
+    "p10": 0.849,
+    "median": 1.074,
+    "p90": 2.018
+   },
+   "s2_parallax_near_far": {
+    "n": 20,
+    "p10": 0.921,
+    "median": 1.0,
+    "p90": 2.366
+   },
+   "s2_abs_roll_deg": {
+    "n": 20,
+    "p10": 0.138,
+    "median": 0.857,
+    "p90": 5.012
+   },
+   "agree_v5_s1_s2": {
+    "scale": [
+     23,
+     5,
+     21.7
+    ],
+    "roll": [
+     23,
+     7,
+     30.4
+    ],
+    "pan": [
+     23,
+     3,
+     13.0
+    ],
+    "tilt": [
+     23,
+     3,
+     13.0
+    ],
+    "ranking": [
+     23,
+     1,
+     4.3
+    ],
+    "far.dx": [
+     23,
+     3,
+     13.0
+    ],
+    "far.dy": [
+     23,
+     3,
+     13.0
+    ],
+    "far.scale": [
+     23,
+     6,
+     26.1
+    ],
+    "char.dx": [
+     23,
+     1,
+     4.3
+    ],
+    "char.dy": [
+     23,
+     2,
+     8.7
+    ],
+    "char.scale": [
+     23,
+     5,
+     21.7
+    ],
+    "near.dx": [
+     23,
+     0,
+     0.0
+    ],
+    "near.dy": [
+     23,
+     2,
+     8.7
+    ],
+    "near.scale": [
+     23,
+     6,
+     26.1
+    ],
+    "parallax": [
+     20,
+     5,
+     25.0
+    ],
+    "depth_ratio": [
+     9,
+     2,
+     22.2
+    ]
+   }
+  },
+  "04_Mz72MuPgnGY": {
+   "n_moves": 26,
+   "s1_ok": 26,
+   "s1_scale_ratio": {
+    "n": 26,
+    "p10": 0.334,
+    "median": 1.006,
+    "p90": 3.628
+   },
+   "s1_parallax_near_far": {
+    "n": 26,
+    "p10": 1.0,
+    "median": 2.602,
+    "p90": 15.994
+   },
+   "s1_abs_roll_deg": {
+    "n": 26,
+    "p10": 0.155,
+    "median": 2.496,
+    "p90": 13.207
+   },
+   "s2_ok": 24,
+   "s2_scale_ratio": {
+    "n": 24,
+    "p10": 0.747,
+    "median": 1.055,
+    "p90": 1.949
+   },
+   "s2_parallax_near_far": {
+    "n": 24,
+    "p10": 1.0,
+    "median": 1.233,
+    "p90": 2.466
+   },
+   "s2_abs_roll_deg": {
+    "n": 24,
+    "p10": 0.134,
+    "median": 0.998,
+    "p90": 5.759
+   },
+   "agree_v5_s1_s2": {
+    "scale": [
+     26,
+     11,
+     42.3
+    ],
+    "roll": [
+     26,
+     9,
+     34.6
+    ],
+    "pan": [
+     26,
+     6,
+     23.1
+    ],
+    "tilt": [
+     26,
+     6,
+     23.1
+    ],
+    "ranking": [
+     26,
+     2,
+     7.7
+    ],
+    "far.dx": [
+     26,
+     6,
+     23.1
+    ],
+    "far.dy": [
+     26,
+     6,
+     23.1
+    ],
+    "far.scale": [
+     26,
+     13,
+     50.0
+    ],
+    "char.dx": [
+     26,
+     8,
+     30.8
+    ],
+    "char.dy": [
+     26,
+     6,
+     23.1
+    ],
+    "char.scale": [
+     26,
+     11,
+     42.3
+    ],
+    "near.dx": [
+     26,
+     6,
+     23.1
+    ],
+    "near.dy": [
+     26,
+     2,
+     7.7
+    ],
+    "near.scale": [
+     26,
+     9,
+     34.6
+    ],
+    "parallax": [
+     24,
+     4,
+     16.7
+    ],
+    "depth_ratio": [
+     14,
+     0,
+     0.0
+    ]
+   }
+  },
+  "10_GM9UKnZ6JFw": {
+   "n_moves": 28,
+   "s1_ok": 28,
+   "s1_scale_ratio": {
+    "n": 28,
+    "p10": 0.456,
+    "median": 1.023,
+    "p90": 3.527
+   },
+   "s1_parallax_near_far": {
+    "n": 28,
+    "p10": 1.0,
+    "median": 3.5,
+    "p90": 15.895
+   },
+   "s1_abs_roll_deg": {
+    "n": 28,
+    "p10": 0.032,
+    "median": 0.597,
+    "p90": 7.584
+   },
+   "s2_ok": 27,
+   "s2_scale_ratio": {
+    "n": 27,
+    "p10": 0.56,
+    "median": 1.01,
+    "p90": 1.983
+   },
+   "s2_parallax_near_far": {
+    "n": 27,
+    "p10": 1.0,
+    "median": 1.319,
+    "p90": 6.831
+   },
+   "s2_abs_roll_deg": {
+    "n": 27,
+    "p10": 0.047,
+    "median": 0.486,
+    "p90": 1.708
+   },
+   "agree_v5_s1_s2": {
+    "scale": [
+     28,
+     15,
+     53.6
+    ],
+    "roll": [
+     28,
+     12,
+     42.9
+    ],
+    "pan": [
+     28,
+     11,
+     39.3
+    ],
+    "tilt": [
+     28,
+     11,
+     39.3
+    ],
+    "ranking": [
+     28,
+     4,
+     14.3
+    ],
+    "far.dx": [
+     28,
+     11,
+     39.3
+    ],
+    "far.dy": [
+     28,
+     11,
+     39.3
+    ],
+    "far.scale": [
+     28,
+     17,
+     60.7
+    ],
+    "char.dx": [
+     28,
+     12,
+     42.9
+    ],
+    "char.dy": [
+     28,
+     10,
+     35.7
+    ],
+    "char.scale": [
+     28,
+     15,
+     53.6
+    ],
+    "near.dx": [
+     28,
+     7,
+     25.0
+    ],
+    "near.dy": [
+     28,
+     4,
+     14.3
+    ],
+    "near.scale": [
+     28,
+     8,
+     28.6
+    ],
+    "parallax": [
+     27,
+     4,
+     14.8
+    ],
+    "depth_ratio": [
+     15,
+     1,
+     6.7
+    ]
+   }
+  },
+  "12_0m6G8pDtzNs": {
+   "n_moves": 23,
+   "s1_ok": 22,
+   "s1_scale_ratio": {
+    "n": 22,
+    "p10": 0.196,
+    "median": 1.149,
+    "p90": 2.365
+   },
+   "s1_parallax_near_far": {
+    "n": 22,
+    "p10": 1.047,
+    "median": 3.598,
+    "p90": 10.251
+   },
+   "s1_abs_roll_deg": {
+    "n": 22,
+    "p10": 0.075,
+    "median": 2.101,
+    "p90": 5.107
+   },
+   "s2_ok": 22,
+   "s2_scale_ratio": {
+    "n": 22,
+    "p10": 0.613,
+    "median": 1.166,
+    "p90": 1.984
+   },
+   "s2_parallax_near_far": {
+    "n": 22,
+    "p10": 1.0,
+    "median": 1.165,
+    "p90": 2.357
+   },
+   "s2_abs_roll_deg": {
+    "n": 22,
+    "p10": 0.044,
+    "median": 1.254,
+    "p90": 4.65
+   },
+   "agree_v5_s1_s2": {
+    "scale": [
+     23,
+     13,
+     56.5
+    ],
+    "roll": [
+     23,
+     10,
+     43.5
+    ],
+    "pan": [
+     23,
+     5,
+     21.7
+    ],
+    "tilt": [
+     23,
+     4,
+     17.4
+    ],
+    "ranking": [
+     23,
+     2,
+     8.7
+    ],
+    "far.dx": [
+     23,
+     5,
+     21.7
+    ],
+    "far.dy": [
+     23,
+     4,
+     17.4
+    ],
+    "far.scale": [
+     23,
+     8,
+     34.8
+    ],
+    "char.dx": [
+     23,
+     6,
+     26.1
+    ],
+    "char.dy": [
+     23,
+     8,
+     34.8
+    ],
+    "char.scale": [
+     23,
+     13,
+     56.5
+    ],
+    "near.dx": [
+     23,
+     8,
+     34.8
+    ],
+    "near.dy": [
+     23,
+     2,
+     8.7
+    ],
+    "near.scale": [
+     23,
+     5,
+     21.7
+    ],
+    "parallax": [
+     21,
+     4,
+     19.0
+    ],
+    "depth_ratio": [
+     12,
+     0,
+     0.0
+    ]
+   }
+  },
+  "14_VS1Z_Q-Klt8": {
+   "n_moves": 27,
+   "s1_ok": 27,
+   "s1_scale_ratio": {
+    "n": 27,
+    "p10": 0.33,
+    "median": 0.972,
+    "p90": 2.847
+   },
+   "s1_parallax_near_far": {
+    "n": 27,
+    "p10": 1.0,
+    "median": 2.391,
+    "p90": 11.258
+   },
+   "s1_abs_roll_deg": {
+    "n": 27,
+    "p10": 0.079,
+    "median": 0.477,
+    "p90": 12.375
+   },
+   "s2_ok": 25,
+   "s2_scale_ratio": {
+    "n": 25,
+    "p10": 0.565,
+    "median": 1.033,
+    "p90": 1.354
+   },
+   "s2_parallax_near_far": {
+    "n": 25,
+    "p10": 1.0,
+    "median": 1.131,
+    "p90": 3.653
+   },
+   "s2_abs_roll_deg": {
+    "n": 25,
+    "p10": 0.012,
+    "median": 0.182,
+    "p90": 3.556
+   },
+   "agree_v5_s1_s2": {
+    "scale": [
+     27,
+     10,
+     37.0
+    ],
+    "roll": [
+     27,
+     12,
+     44.4
+    ],
+    "pan": [
+     27,
+     8,
+     29.6
+    ],
+    "tilt": [
+     27,
+     4,
+     14.8
+    ],
+    "ranking": [
+     27,
+     4,
+     14.8
+    ],
+    "far.dx": [
+     27,
+     8,
+     29.6
+    ],
+    "far.dy": [
+     27,
+     4,
+     14.8
+    ],
+    "far.scale": [
+     27,
+     12,
+     44.4
+    ],
+    "char.dx": [
+     27,
+     6,
+     22.2
+    ],
+    "char.dy": [
+     27,
+     3,
+     11.1
+    ],
+    "char.scale": [
+     27,
+     10,
+     37.0
+    ],
+    "near.dx": [
+     27,
+     3,
+     11.1
+    ],
+    "near.dy": [
+     27,
+     4,
+     14.8
+    ],
+    "near.scale": [
+     27,
+     6,
+     22.2
+    ],
+    "parallax": [
+     25,
+     2,
+     8.0
+    ],
+    "depth_ratio": [
+     15,
+     1,
+     6.7
+    ]
+   }
+  },
+  "22_i4hYq1oSXTg": {
+   "n_moves": 31,
+   "s1_ok": 31,
+   "s1_scale_ratio": {
+    "n": 31,
+    "p10": 0.545,
+    "median": 1.017,
+    "p90": 2.252
+   },
+   "s1_parallax_near_far": {
+    "n": 31,
+    "p10": 1.0,
+    "median": 4.268,
+    "p90": 14.65
+   },
+   "s1_abs_roll_deg": {
+    "n": 31,
+    "p10": 0.02,
+    "median": 0.349,
+    "p90": 3.327
+   },
+   "s2_ok": 29,
+   "s2_scale_ratio": {
+    "n": 29,
+    "p10": 0.997,
+    "median": 1.054,
+    "p90": 1.308
+   },
+   "s2_parallax_near_far": {
+    "n": 29,
+    "p10": 0.917,
+    "median": 1.053,
+    "p90": 6.778
+   },
+   "s2_abs_roll_deg": {
+    "n": 29,
+    "p10": 0.029,
+    "median": 0.27,
+    "p90": 1.339
+   },
+   "agree_v5_s1_s2": {
+    "scale": [
+     31,
+     17,
+     54.8
+    ],
+    "roll": [
+     31,
+     21,
+     67.7
+    ],
+    "pan": [
+     31,
+     10,
+     32.3
+    ],
+    "tilt": [
+     31,
+     11,
+     35.5
+    ],
+    "ranking": [
+     31,
+     6,
+     19.4
+    ],
+    "far.dx": [
+     31,
+     10,
+     32.3
+    ],
+    "far.dy": [
+     31,
+     11,
+     35.5
+    ],
+    "far.scale": [
+     31,
+     22,
+     71.0
+    ],
+    "char.dx": [
+     31,
+     13,
+     41.9
+    ],
+    "char.dy": [
+     31,
+     11,
+     35.5
+    ],
+    "char.scale": [
+     31,
+     17,
+     54.8
+    ],
+    "near.dx": [
+     31,
+     5,
+     16.1
+    ],
+    "near.dy": [
+     31,
+     9,
+     29.0
+    ],
+    "near.scale": [
+     31,
+     16,
+     51.6
+    ],
+    "parallax": [
+     29,
+     3,
+     10.3
+    ],
+    "depth_ratio": [
+     13,
+     0,
+     0.0
+    ]
+   }
+  },
+  "24_aD73kaL_PtY": {
+   "n_moves": 34,
+   "s1_ok": 34,
+   "s1_scale_ratio": {
+    "n": 34,
+    "p10": 0.695,
+    "median": 1.061,
+    "p90": 1.739
+   },
+   "s1_parallax_near_far": {
+    "n": 34,
+    "p10": 1.0,
+    "median": 2.076,
+    "p90": 10.4
+   },
+   "s1_abs_roll_deg": {
+    "n": 34,
+    "p10": 0.104,
+    "median": 0.766,
+    "p90": 6.356
+   },
+   "s2_ok": 33,
+   "s2_scale_ratio": {
+    "n": 33,
+    "p10": 0.759,
+    "median": 1.029,
+    "p90": 1.641
+   },
+   "s2_parallax_near_far": {
+    "n": 33,
+    "p10": 1.0,
+    "median": 1.405,
+    "p90": 9.401
+   },
+   "s2_abs_roll_deg": {
+    "n": 33,
+    "p10": 0.065,
+    "median": 0.464,
+    "p90": 1.859
+   },
+   "agree_v5_s1_s2": {
+    "scale": [
+     34,
+     20,
+     58.8
+    ],
+    "roll": [
+     34,
+     18,
+     52.9
+    ],
+    "pan": [
+     34,
+     10,
+     29.4
+    ],
+    "tilt": [
+     34,
+     14,
+     41.2
+    ],
+    "ranking": [
+     34,
+     5,
+     14.7
+    ],
+    "far.dx": [
+     34,
+     10,
+     29.4
+    ],
+    "far.dy": [
+     34,
+     14,
+     41.2
+    ],
+    "far.scale": [
+     34,
+     21,
+     61.8
+    ],
+    "char.dx": [
+     34,
+     14,
+     41.2
+    ],
+    "char.dy": [
+     34,
+     11,
+     32.4
+    ],
+    "char.scale": [
+     34,
+     20,
+     58.8
+    ],
+    "near.dx": [
+     34,
+     5,
+     14.7
+    ],
+    "near.dy": [
+     34,
+     10,
+     29.4
+    ],
+    "near.scale": [
+     34,
+     15,
+     44.1
+    ],
+    "parallax": [
+     33,
+     6,
+     18.2
+    ],
+    "depth_ratio": [
+     19,
+     0,
+     0.0
+    ]
+   }
+  }
+ },
+ "n_real_moves": 192
+}

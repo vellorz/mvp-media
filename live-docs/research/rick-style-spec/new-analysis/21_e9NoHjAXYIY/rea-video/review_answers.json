@@ -1,0 +1,1931 @@
+{
+ "by": "sonnet-agent",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-1.23",
+   "label_probs": {
+    "cg_3d": 0.55,
+    "anim_2d": 0.42,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f1-37: 3D car interior with a flat drawn driver in yellow shirt; camera swoops past the seat at ~f35-37 and sweeps out through the door frame",
+    "driver face cycles gritted teeth (f19) to smirk (f24-36) in hard swaps",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Inside the driver's cab of a red car at a slight low angle; flat cartoon driver (yellow shirt, brown fringe, seatbelt) sits behind the wheel, a dollar bill is stuck to the sun visor. Camera pushes in and rolls, then sweeps out through the door frame.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on the strange act: he slams the brakes on purpose; smirk shows it is deliberate"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Low three-quarter view inside a red car cab, cartoon driver in yellow shirt gripping the steering wheel with a toothy smirk, phone showing 10:24 in the foreground, bright blue sky through the windscreen.",
+    "video_prompt": "Camera pushes in on the driver, rolls slightly, then sweeps out through the door frame to the outside.",
+    "video_prompt_en": "Camera pushes in on the driver, rolls slightly, then sweeps out through the door frame to the outside."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "slightly low, off-axis",
+     "composition": "driver left of centre, thirds, strong diagonal of the seat"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "wide, strong perspective (~20-24 mm feel)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "inside a car on a daytime highway (CG)",
+     "key_light": "sun from frame right through the windscreen, high",
+     "light_quality": "soft",
+     "fill_light": "bounce from red seat leather",
+     "rim_light": "bright sky rim on the roof edge",
+     "catchlight": "n/a",
+     "practicals": "phone screen, dashboard lights",
+     "color_temp": "cool/neutral",
+     "lighting_setup": "motivated daylight key with sky fill"
+    },
+    "grade": {
+     "color_grade": "saturated, bright, painterly CG grade"
+    }
+   },
+   "performance": {
+    "who": "Hero scammer (yellow shirt)",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "eyes narrowed, brows angled down, gritted teeth at f19 then wide toothy smirk f24-36",
+    "body": "gripping wheel, one leg stiff on the brake pedal",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "gritted teeth"
+     },
+     {
+      "t": 0.8,
+      "state": "wide toothy smirk"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes narrowed, brows angled down, gritted teeth at f19 then wide toothy smirk f24-36; gripping wheel, one leg stiff on the brake pedal"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "1.23-3.30",
+   "label_probs": {
+    "cg_3d": 0.62,
+    "anim_2d": 0.35,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f38-99: exterior of the red car seen through glass, then the camera ramps back along the bonnet; the driver is a flat drawn head inside a 3D car",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Exterior chase view: camera dives along the red car's bonnet then pulls back to show the car on a sunny highway as it brakes; white SUV appears behind.",
+   "narrative": {
+    "role": "hook",
+    "point": "Shows the brake-and-smash set-up in one continuous camera move"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Red hatchback seen from the front-side on a sunny multi-lane highway, camera low, blue sky with painted clouds.",
+    "video_prompt": "Camera sweeps over the bonnet and pulls back as the car slows.",
+    "video_prompt_en": "Camera sweeps over the bonnet and pulls back as the car slows."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium",
+     "camera_angle": "low, close then pulling back",
+     "composition": "car centred low, sky filling the top half"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "wide",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "daytime highway (CG)",
+     "key_light": "sun frame right",
+     "light_quality": "soft/hard mix",
+     "fill_light": "sky fill",
+     "rim_light": "gloss on bonnet",
+     "catchlight": "n/a",
+     "practicals": "none",
+     "color_temp": "cool",
+     "lighting_setup": "sunlit exterior"
+    },
+    "grade": {
+     "color_grade": "saturated blue sky, painted clouds"
+    }
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_003",
+   "time": "3.30-4.83",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.37,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f100: 0-frame hard cut to a tight punch-in on the impact (d=67.5 mean abs diff)",
+    "tiny cartoon passenger face in the white SUV windscreen (f100-146)",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Close three-quarter shot of the crash: white SUV's face is crumpled into the red car's rear; a tiny cartoon driver with wide eyes sits behind the SUV windscreen; debris flakes fly. Camera pans along the red car.",
+   "narrative": {
+    "role": "hook",
+    "point": "The payoff of the hook sentence: the car behind smashes into his bumper"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "White SUV nose against the rear of a red car, small cartoon driver visible through the SUV windscreen with startled eyes.",
+    "video_prompt": "Camera drifts along the red car as debris falls.",
+    "video_prompt_en": "Camera drifts along the red car as debris falls."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium",
+     "camera_angle": "slightly high",
+     "composition": "red car fills right half, SUV upper left"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "normal",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "daytime highway (CG)",
+     "key_light": "sun frame right",
+     "light_quality": "soft",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "head/tail lights",
+     "color_temp": "cool",
+     "lighting_setup": "sunlit exterior"
+    },
+    "grade": {
+     "color_grade": "bright, saturated"
+    }
+   },
+   "performance": {
+    "who": "Other driver (brown hair)",
+    "emotion": "shock",
+    "intensity": "mid",
+    "face": "round O-eyes, small open mouth",
+    "body": "frozen behind the wheel",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "round O-eyes, small open mouth; frozen behind the wheel"
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "4.83-6.97",
+   "label_probs": {
+    "cg_3d": 0.62,
+    "anim_2d": 0.35,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f143-149 cross-dissolve from the SUV front into the cockpit POV; dash gauges ghost over the grille",
+    "in-world UI on the dash: FM 101.3 Morning Drive, speedometer, PRND (set dressing, not an overlay)",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Driver's-eye POV from the second car: red car ahead with the hero a tiny stick figure climbing out beside it, SUV dash with gauges and a radio screen in the foreground, white bonnet at the bottom.",
+   "narrative": {
+    "role": "context",
+    "point": "He climbs out holding his neck; the victim's-eye POV sets up the later dashcam angle"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "First-person view through a car windscreen onto a red car ahead; cartoon man stepping out of its open door; dashboard with gauges and radio screen.",
+    "video_prompt": "Slow push towards the red car.",
+    "video_prompt_en": "Slow push towards the red car."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium",
+     "camera_angle": "eye level, in-car",
+     "composition": "car and figure left of centre, dash fills the lower 40%"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "normal",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "daytime highway (CG), in car",
+     "key_light": "sun from frame right",
+     "light_quality": "soft",
+     "fill_light": "n/a",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "dashboard screen, gauge lights",
+     "color_temp": "cool",
+     "lighting_setup": "daylight through windscreen"
+    },
+    "grade": {
+     "color_grade": "clean, cool, high saturation"
+    }
+   },
+   "performance": {
+    "who": "Hero (tiny, far)",
+    "emotion": "pain (faked)",
+    "intensity": "low",
+    "face": "not readable at this size",
+    "body": "hand to neck, limping",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "not readable at this size; hand to neck, limping"
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "6.97-10.27",
+   "label_probs": {
+    "cg_3d": 0.35,
+    "anim_2d": 0.62,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f210: 0-frame hard cut (d=88.5) to a ground-level two-shot",
+    "two flat characters with drawn faces dominate; set is a 3D road with painted clouds",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Ground-level two-shot beside the red car: green-shirt victim stands with a crumpled red tail light in his arms; the hero in yellow lies on the road clutching his neck with a pained face.",
+   "narrative": {
+    "role": "info",
+    "point": "World rule: whoever hits you from behind always gets the blame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Low angle on a highway shoulder: a standing cartoon man in a green shirt holding a broken red tail light and a cartoon man in yellow slumped against a red car, sunny sky.",
+    "video_prompt": "Slow push in on both characters.",
+    "video_prompt_en": "Slow push in on both characters."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium",
+     "camera_angle": "low",
+     "composition": "two figures lower right/centre, car right edge"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "wide",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "daytime highway (CG)",
+     "key_light": "sun frame left",
+     "light_quality": "soft",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "none",
+     "color_temp": "cool",
+     "lighting_setup": "sunlit exterior"
+    },
+    "grade": {
+     "color_grade": "saturated"
+    }
+   },
+   "performance": {
+    "who": "Hero (yellow)",
+    "emotion": "faked agony",
+    "intensity": "high",
+    "face": "eyes squeezed shut as >< , open shouting mouth, sweat drop",
+    "body": "slumped on the road against the red car, one hand at neck",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "eyes squeezed, mouth open"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes squeezed shut as >< , open shouting mouth, sweat drop; slumped on the road against the red car, one hand at neck"
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "10.27-12.90",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.47,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f306-315 dissolve with a bottom-up soft wipe; red car and yellow-shirt character hold the same screen area",
+    "road to lawn (neighbourhood): cool to warm palette",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Scene change to a suburban lawn: the hero in yellow stands smug beside the red car while the road scene fades out; green lawn at the bottom.",
+   "narrative": {
+    "role": "info",
+    "point": "'sure enough' - the insurance pays; the scene turns from the crash to the suburb"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Suburban front lawn with a red car in the driveway and a cartoon man in yellow standing by it, blue sky, white houses.",
+    "video_prompt": "Slow push-in.",
+    "video_prompt_en": "Slow push-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium",
+     "camera_angle": "low",
+     "composition": "car left, character centre"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "wide",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "daytime suburb (CG)",
+     "key_light": "sun frame left",
+     "light_quality": "soft",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "none",
+     "color_temp": "neutral",
+     "lighting_setup": "sunlit exterior"
+    },
+    "grade": {
+     "color_grade": "saturated greens and blue"
+    }
+   },
+   "performance": {
+    "who": "Hero",
+    "emotion": "smug",
+    "intensity": "low",
+    "face": "sunglasses-style narrowed eyes, small smile",
+    "body": "leaning against the car",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "sunglasses-style narrowed eyes, small smile; leaning against the car"
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "12.90-18.60",
+   "label_probs": {
+    "cg_3d": 0.55,
+    "anim_2d": 0.42,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f388: 0-frame hard cut (d=59.1) from lawn to house front with a hospital bed",
+    "f480-485: 6-frame diagonal-edge dissolve at the end of this rea-video shot: the confetti house scene (f388-479) hands over to a red car on a sunny highway (f486-556), which is a separate shot",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Part A (12.9-16.07 s, f388-479): suburban house front, the hero lies on a hospital gurney with a doctor at left and an insurance agent holding a stamp at right by the red car; from about 14 s dollar confetti storms down over a growing cash pile, the hero grins with hands beside his head and the agent smirks. Part B (16.07-18.6 s, f480-556): after a diagonal-edged dissolve, a red car on a sunny highway seen from the side with the hero's smirking face in the window (the next-week scam).",
+   "narrative": {
+    "role": "proof",
+    "point": "Escalation 1: the insurance pays for car, doctor and a fat check; the money storm is the proof the scam works; part B starts the repeat ('the next week')"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Suburban house front, cartoon man on a hospital bed with arms raised, green money confetti in the air, red car in the driveway.",
+    "video_prompt": "Camera pushes in while dollar bills rain down.",
+    "video_prompt_en": "Camera pushes in while dollar bills rain down."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "slightly low",
+     "composition": "hero left of centre, agent right, cash pile lower"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "wide",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "daytime suburb (CG)",
+     "key_light": "sun frame right",
+     "light_quality": "soft",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "none",
+     "color_temp": "neutral",
+     "lighting_setup": "sunlit exterior"
+    },
+    "grade": {
+     "color_grade": "saturated, bright"
+    }
+   },
+   "performance": {
+    "who": "Hero",
+    "emotion": "gleeful",
+    "intensity": "high",
+    "face": "wide toothy grin, hands up beside the head",
+    "body": "lying back on the gurney, arms raised",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "smug"
+     },
+     {
+      "t": 2.5,
+      "state": "gleeful grin in the cash storm"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wide toothy grin, hands up beside the head; lying back on the gurney, arms raised"
+   },
+   "split_suggestion": {
+    "cuts": [
+     16.07
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "A 6-frame diagonal-edge dissolve at f480-485 (house and cash storm to a red car on the highway) is missed by rea-video; the second half starts the 'next week' repeat"
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "18.60-27.73",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.37,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f557-562 mood dissolve teal car to red car head-on; palette flips blue to purple dusk",
+    "9.2 s continuous take, no join inside (diff series flat, no blend signature)",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Dusk highway in traffic, camera ahead of the red car driving towards the viewer: neighbour cars slide by one by one (a driver on his phone, a kid, a close driver) each with a tiny round drawn face; purple/pink sky, headlights glow; later a black pickup squeezes in beside the red car.",
+   "narrative": {
+    "role": "info",
+    "point": "Escalation 2: he picks victims carefully, then adds a buddy who boxes them in so they cannot swerve"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Low front view of a red hatchback in dense dusk traffic on a highway, purple sky, glowing headlights, cartoon faces in the windscreens.",
+    "video_prompt": "Camera tracks backwards ahead of the red car while neighbouring cars drift in and out.",
+    "video_prompt_en": "Camera tracks backwards ahead of the red car while neighbouring cars drift in and out."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium",
+     "camera_angle": "low front",
+     "composition": "red car centred, neighbour cars left"
+    },
+    "camera": {
+     "camera_support": "virtual camera, tracking",
+     "lens": "wide",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "dusk highway (CG)",
+     "key_light": "low sun from behind the camera, warm",
+     "light_quality": "soft",
+     "fill_light": "purple sky",
+     "rim_light": "headlight glow",
+     "catchlight": "n/a",
+     "practicals": "headlights, tail lights",
+     "color_temp": "warm vs purple (mixed)",
+     "lighting_setup": "dusk key with sky fill"
+    },
+    "grade": {
+     "color_grade": "purple-pink dusk grade, lifted blacks"
+    }
+   },
+   "performance": {
+    "who": "Hero in the red car and the victims in neighbouring cars",
+    "emotion": "scheming",
+    "intensity": "low",
+    "face": "tiny faces, hero smirk",
+    "body": "seated, not readable",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "tiny faces, hero smirk; seated, not readable"
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "27.73-29.47",
+   "label_probs": {
+    "cg_3d": 0.459,
+    "anim_2d": 0.51,
+    "ai_video": 0.031
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f830-838 dissolve dusk highway to garage; standing yellow-shirt character fades in lower centre; palette flips to grey-violet",
+    "a green-bill window row on the garage door",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Hero stands in front of a garage door with a vent circle and bundles of cash in its windows, pointing with one hand, sunglasses on; wet lilac light.",
+   "narrative": {
+    "role": "proof",
+    "point": "Money comes in so fast: cash fills the garage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Garage door with cash in its windows, cartoon man in yellow standing centre pointing, lilac light.",
+    "video_prompt": "Slow push-in.",
+    "video_prompt_en": "Slow push-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "level",
+     "composition": "hero centred, symmetrical garage door"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "normal",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "evening driveway (CG)",
+     "key_light": "soft overcast",
+     "light_quality": "soft",
+     "fill_light": "ambient",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "none",
+     "color_temp": "cool-violet",
+     "lighting_setup": "ambient only"
+    },
+    "grade": {
+     "color_grade": "violet grey grade"
+    }
+   },
+   "performance": {
+    "who": "Hero",
+    "emotion": "cocky",
+    "intensity": "low",
+    "face": "sunglasses, flat smirk",
+    "body": "standing straight, one hand pointing to the side",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "sunglasses, flat smirk; standing straight, one hand pointing to the side"
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "29.47-32.20",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.37,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f885: 0-frame hard cut (d=76.7) from day garage to a night driveway",
+    "night: blue sky, green cash pile, crash in the background",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Night driveway: hero stands small on a giant pile of cash (left), a lime-green car with a red ribbon crashes into a white SUV; smoke rises; money scattered.",
+   "narrative": {
+    "role": "proof",
+    "point": "He buys a nicer car just to crash it: the escalation shown as a gag"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Night driveway, huge pile of dollar bundles, green sports car with a red ribbon crashed into a white SUV.",
+    "video_prompt": "Camera pans slowly right across the pile to the crash.",
+    "video_prompt_en": "Camera pans slowly right across the pile to the crash."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "level",
+     "composition": "cash pile left, crash right"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "wide",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "night driveway (CG)",
+     "key_light": "street light and car headlights",
+     "light_quality": "hard-ish",
+     "fill_light": "blue ambient",
+     "rim_light": "white SUV headlights",
+     "catchlight": "n/a",
+     "practicals": "headlights, street lights",
+     "color_temp": "cool blue",
+     "lighting_setup": "blue night key with practical lights"
+    },
+    "grade": {
+     "color_grade": "deep blue night grade"
+    }
+   },
+   "performance": {
+    "who": "Hero",
+    "emotion": "gleeful",
+    "intensity": "mid",
+    "face": "sunglasses, wide grin",
+    "body": "waving arms",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "sunglasses, wide grin; waving arms"
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "32.20-36.70",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.47,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f965-972 dissolve night crash to office; same left column of the screen carries the yellow character to the framed portraits",
+    "office props: desk calendar '2 DAYS SINCE DALE'S LAST NECK INJURY', city skyline window, nameplate COBBLERIDGE CASUALTY",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Insurance office: the agent at his desk before a window with a city skyline, wall of framed pictures of the hero; the desk sign reads days since the last neck injury (2 then 0).",
+   "narrative": {
+    "role": "turn",
+    "point": "'Eventually the insurance company starts calling': the world pushes back"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Corner office, cartoon agent in a suit seated behind a desk with a '2' flip sign, skyscraper in the window, framed pictures on the wall.",
+    "video_prompt": "Camera slowly pushes in on the agent.",
+    "video_prompt_en": "Camera slowly pushes in on the agent."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "level",
+     "composition": "agent lower right, framed portraits left column, skyline right"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "normal",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor office, day (CG)",
+     "key_light": "window light from frame right",
+     "light_quality": "soft",
+     "fill_light": "bounce from desk",
+     "rim_light": "window rim on the chair",
+     "catchlight": "n/a",
+     "practicals": "desk lamp",
+     "color_temp": "warm vs cool",
+     "lighting_setup": "window key"
+    },
+    "grade": {
+     "color_grade": "warm woods vs cool skyline"
+    }
+   },
+   "performance": {
+    "who": "Insurance agent (black hair, suit)",
+    "emotion": "suspicious",
+    "intensity": "mid",
+    "face": "half-lidded eyes, flat mouth then open to speak, one hand holding a phone to the ear",
+    "body": "seated, upright, phone to the ear",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "flat mouth"
+     },
+     {
+      "t": 3.6,
+      "state": "speaking, brow lifted"
+     }
+    ],
+    "voice": "quoted line 'Sir, this is your fifth neck injury this year' read in a dry character voice by the narrator",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded eyes, flat mouth then open to speak, one hand holding a phone to the ear; seated, upright, phone to the ear"
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "36.70-38.70",
+   "label_probs": {
+    "cg_3d": 0.55,
+    "anim_2d": 0.42,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f1102: 0-frame hard cut (d=87.9) to a night pool scene",
+    "caption-driven comic reply 'Yeah, I've got a really weak neck'",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Night pool party: the hero in sunglasses stands waist-deep in a pool with a phone to his ear, a yellow rubber duck beside him, string lights and a fence behind.",
+   "narrative": {
+    "role": "turn",
+    "point": "The scammer's reply to the insurer: the joke line"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Night swimming pool lit by string lights, cartoon man in yellow standing in the water holding a phone to his ear, rubber duck floating.",
+    "video_prompt": "Slow push-in on the hero.",
+    "video_prompt_en": "Slow push-in on the hero."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "level",
+     "composition": "hero centre, duck lower right, lights upper left"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "wide",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "night backyard (CG)",
+     "key_light": "string lights, house window",
+     "light_quality": "soft",
+     "fill_light": "ambient blue",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "string lights, lantern, pool light",
+     "color_temp": "warm vs cool blue",
+     "lighting_setup": "practical-lit night"
+    },
+    "grade": {
+     "color_grade": "deep blue with warm bokeh lights"
+    }
+   },
+   "performance": {
+    "who": "Hero",
+    "emotion": "fake innocence",
+    "intensity": "mid",
+    "face": "eyes shut in a smile ^^, then sunglasses with an open mouth",
+    "body": "phone to ear, standing in the pool",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "open mouth (talking)"
+     },
+     {
+      "t": 1.6,
+      "state": "eyes-closed smile"
+     }
+    ],
+    "voice": "quoted line read in a whiny 'weak' voice",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes shut in a smile ^^, then sunglasses with an open mouth; phone to ear, standing in the pool"
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "38.70-43.63",
+   "label_probs": {
+    "cg_3d": 0.588,
+    "anim_2d": 0.363,
+    "ai_video": 0.049
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f1162: 0-frame hard cut (d=81.4) to the night driveway with the cop",
+    "rea-video's ai_video guess 31% is below the 0.45 line; geometry (car, money wall, house) is stable across 148 frames and the characters are the same flat drawings as elsewhere",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Night driveway: the hero (left) and a park-ranger-hat cop in grey stand before a lime-green sports car and a wall of cash; later a green-shirt victim enters right with a ticket.",
+   "narrative": {
+    "role": "context",
+    "point": "His word against the other driver's: the scam is about to be called out; the cop shows the law is in the story"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Night suburban driveway: cop in a wide-brim hat and hero in yellow beside a lime green sports car, mountains of cash, house with a round vent.",
+    "video_prompt": "Slow push and drift right to reveal the victim.",
+    "video_prompt_en": "Slow push and drift right to reveal the victim."
+   },
+   "performance": {
+    "who": "Cop (ranger hat)",
+    "emotion": "stern",
+    "intensity": "mid",
+    "face": "angry V brows, flat mouth",
+    "body": "standing stiffly with a clipboard",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "stern"
+     },
+     {
+      "t": 3.0,
+      "state": "hearing the victim"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "angry V brows, flat mouth; standing stiffly with a clipboard"
+   }
+  },
+  {
+   "id": "shot_014",
+   "time": "43.63-46.70",
+   "label_probs": {
+    "cg_3d": 0.55,
+    "anim_2d": 0.42,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f1308-1313 wipe behind a foreground object: a wiper blade sweeps right to left across the old scene and uncovers a rainy highway",
+    "rain, grey-green palette, new character: quiet driver in a wagon",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Rainy morning: side view of a wood-panel station wagon; the quiet guy (dark fringe, red top, coffee cup) sits at the window with a deadpan face; a red car passes behind.",
+   "narrative": {
+    "role": "turn",
+    "point": "Then, one rainy morning: the setting and mood flip (blue night to wet grey-green day)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Side view of a wood-panelled wagon on a rainy road, cartoon man in a red shirt behind the window with a coffee cup, green trees in the rain.",
+    "video_prompt": "Camera drifts forward along the car.",
+    "video_prompt_en": "Camera drifts forward along the car."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium",
+     "camera_angle": "level",
+     "composition": "car filling lower two thirds, trees above"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "normal",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "rainy road (CG)",
+     "key_light": "overcast",
+     "light_quality": "soft",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "tail lights",
+     "color_temp": "cool green-grey",
+     "lighting_setup": "overcast ambient"
+    },
+    "grade": {
+     "color_grade": "desaturated, cool green-grey grade, rain streaks"
+    }
+   },
+   "performance": {
+    "who": "Quiet driver",
+    "emotion": "deadpan",
+    "intensity": "low",
+    "face": "half-lidded flat eyes, flat mouth, sips coffee",
+    "body": "holding a paper cup, still",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "deadpan"
+     },
+     {
+      "t": 2.2,
+      "state": "sips coffee"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded flat eyes, flat mouth, sips coffee; holding a paper cup, still"
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "46.70-50.07",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.37,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f1399-1409 dissolve with exposure settling to a dark dash POV; in-shot relight rather than a second join",
+    "speedometer and radio in-world UI",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Windscreen POV in the rain: a red car (plate WHPLSH) ahead; the hero's door opens, he steps out clutching his neck with a crying face.",
+   "narrative": {
+    "role": "proof",
+    "point": "The same trick repeated on a new victim - hero slams the brakes and fakes the injury"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "First-person view through a windscreen in the rain onto a red car with an open door and a small man clutching his neck.",
+    "video_prompt": "Slow push; wipers sweep.",
+    "video_prompt_en": "Slow push; wipers sweep."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium",
+     "camera_angle": "eye level, in-car",
+     "composition": "red car centre, dash lower"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "normal",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "rainy highway (CG), inside a car",
+     "key_light": "overcast sky",
+     "light_quality": "soft",
+     "fill_light": "none",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "tail lights, gauges",
+     "color_temp": "cool blue-grey",
+     "lighting_setup": "overcast ambient"
+    },
+    "grade": {
+     "color_grade": "cool desaturated"
+    }
+   },
+   "performance": {
+    "who": "Hero (tiny)",
+    "emotion": "faked agony",
+    "intensity": "mid",
+    "face": "squeezed eyes, open mouth",
+    "body": "hand at neck, hunched",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "squeezed eyes, open mouth; hand at neck, hunched"
+   }
+  },
+  {
+   "id": "shot_016",
+   "time": "50.07-55.23",
+   "label_probs": {
+    "cg_3d": 0.55,
+    "anim_2d": 0.42,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f1498-1506 dissolve into the quiet guy's cabin: diagonal pillar wedge; the hero ghosts in the passenger side",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Inside the quiet guy's wagon: he (maroon hoodie, seatbelt) sits unmoved, the hero's small head hovers behind the windscreen pointing; the dash cam box is already visible in the glass.",
+   "narrative": {
+    "role": "turn",
+    "point": "The twist begins: the quiet guy doesn't yell, doesn't get out; he points at a box"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Inside a wagon cabin from the passenger seat, a deadpan cartoon driver in a maroon hoodie, small cartoon head behind the glass, rainy sky.",
+    "video_prompt": "Camera slowly pushes toward the windscreen.",
+    "video_prompt_en": "Camera slowly pushes toward the windscreen."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "slightly low",
+     "composition": "driver left, windscreen right"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "wide",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "car interior, rainy day (CG)",
+     "key_light": "sky through windscreen",
+     "light_quality": "soft",
+     "fill_light": "interior bounce",
+     "rim_light": "windscreen rim",
+     "catchlight": "n/a",
+     "practicals": "dashboard",
+     "color_temp": "cool",
+     "lighting_setup": "overcast through glass"
+    },
+    "grade": {
+     "color_grade": "cool grey-blue grade"
+    }
+   },
+   "performance": {
+    "who": "Quiet driver",
+    "emotion": "unimpressed",
+    "intensity": "low",
+    "face": "half-lidded eyes, flat mouth",
+    "body": "sits rigid hands on the wheel, slight lean",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "deadpan"
+     },
+     {
+      "t": 3.0,
+      "state": "smug side-eye"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded eyes, flat mouth; sits rigid hands on the wheel, slight lean"
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "55.23-56.30",
+   "label_probs": {
+    "cg_3d": 0.35,
+    "anim_2d": 0.62,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f1658: 0-frame hard cut (d=55.2) to a front-on character close-up with a dashcam HUD (REC, MPH, date-time 11/07/2026 06:42:31 AM)",
+    "the HUD digits run (0 MPH to 54 MPH, time runs backwards) so the HUD is a rendered in-world element",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Dashcam view: the hero's huge head sweats against the rain sky, goggles on his hair, a dark drawn mouth; he sits on the dash; the HUD shows REC, speed 0 MPH and 11/07/2026 timestamp.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Reveal: it's a camera - the hero sees himself caught on the dashcam"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Dashcam viewpoint with HUD text, a giant cartoon head with sweat drop sitting on the dashboard, rainy sky.",
+    "video_prompt": "Static camera; a slow fade to the empty road.",
+    "video_prompt_en": "Static camera; a slow fade to the empty road."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up",
+     "camera_angle": "level",
+     "composition": "head upper centre, dash lower"
+    },
+    "camera": {
+     "camera_support": "fixed virtual camera",
+     "lens": "wide (dashcam fisheye)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "car dash, rainy day (CG)",
+     "key_light": "sky key",
+     "light_quality": "soft",
+     "fill_light": "none",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "HUD text",
+     "color_temp": "cool",
+     "lighting_setup": "overcast"
+    },
+    "grade": {
+     "color_grade": "cool blue-teal grade, dashcam look"
+    }
+   },
+   "performance": {
+    "who": "Hero",
+    "emotion": "dread",
+    "intensity": "high",
+    "face": "wide round eyes, small wavy frown, sweat drop",
+    "body": "hands raised in claws at the sides",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "wide ring eyes"
+     },
+     {
+      "t": 0.2,
+      "state": "frown, sweat drop"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wide round eyes, small wavy frown, sweat drop; hands raised in claws at the sides"
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "56.30-60.10",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "anim_2d": 0.32,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f1686-1697 dissolve: the hero fades out leaving the empty highway; the HUD time and MPH keep counting",
+    "wipers cross the glass at f1711-1716 and f1763-1768 (foreground sweeps, not joins)",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Dashcam footage: rain-streaked highway in front; an empty road, then a red car drifts in from the right and brakes with glowing tail lights; speed falls 54 to 0 MPH; wipers sweep the lens twice.",
+   "narrative": {
+    "role": "proof",
+    "point": "The film evidence: empty road, a man braking for absolutely nothing"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rain-swept highway seen from a dashcam with HUD, dark sedan ahead with red tail light bar.",
+    "video_prompt": "Static dashcam view; the car ahead slows to a stop.",
+    "video_prompt_en": "Static dashcam view; the car ahead slows to a stop."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide",
+     "camera_angle": "level",
+     "composition": "car dead centre on the road, symmetrical"
+    },
+    "camera": {
+     "camera_support": "fixed virtual camera",
+     "lens": "wide (dashcam)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "highway in the rain (CG)",
+     "key_light": "overcast sky",
+     "light_quality": "soft",
+     "fill_light": "none",
+     "rim_light": "none",
+     "catchlight": "n/a",
+     "practicals": "tail lights",
+     "color_temp": "cool",
+     "lighting_setup": "overcast"
+    },
+    "grade": {
+     "color_grade": "desaturated blue grade"
+    }
+   },
+   "performance": {
+    "who": "Hero's car (off-screen)",
+    "emotion": "n/a",
+    "intensity": "low",
+    "face": "n/a",
+    "body": "n/a",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "n/a; n/a"
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "60.10-62.23",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "anim_2d": 0.47,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "f1803-1807 dissolve from the dashcam to the cabin close-up; dashcam mount and red LED in the windscreen",
+    "f1819-1846 seat colour warms from grey-green to tan (in-shot relight, not a join)",
+    "Characters are flat 2D drawn bean figures (round white head, monoline dark outline 14-16 px at 1080 w on large heads, stick limbs) composited on a 3D-rendered, painterly-textured world; geometry stays stable frame to frame and there is no morphing, so this is hand-built CG, not an AI video and not photographed live action"
+   ],
+   "description": "Cabin close-up: quiet guy with a smug half-smile (smirk at f1849+), dashcam with a red light and glass lens on the windscreen; warm seats; final line lands on the last word.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Payoff image: the dashcam and the smirk, ends on 'invented.'"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Car cabin close-up, deadpan driver with a smirk, dashcam with red LED on the windscreen, tan seats, rainy sky.",
+    "video_prompt": "Slow push-in; smirk appears in the last second.",
+    "video_prompt_en": "Slow push-in; smirk appears in the last second."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up",
+     "camera_angle": "level",
+     "composition": "driver right of centre, dashcam above"
+    },
+    "camera": {
+     "camera_support": "virtual camera",
+     "lens": "wide",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "car interior, rainy day (CG)",
+     "key_light": "sky through windscreen",
+     "light_quality": "soft",
+     "fill_light": "interior bounce",
+     "rim_light": "windscreen rim",
+     "catchlight": "n/a",
+     "practicals": "dashcam LED",
+     "color_temp": "cool to warm",
+     "lighting_setup": "overcast through glass"
+    },
+    "grade": {
+     "color_grade": "soft blue-grey, warm seats"
+    }
+   },
+   "performance": {
+    "who": "Quiet driver",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "half-lidded eyes, one corner of the mouth pulled up from f1849",
+    "body": "sits still, slight lean",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "deadpan"
+     },
+     {
+      "t": 1.5,
+      "state": "smirk"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded eyes, one corner of the mouth pulled up from f1849; sits still, slight lean"
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Virtual CG camera. About 20 shots from 6 locations: highway/road, suburban lawn/driveway, dusk traffic, office, pool, rainy highway and car cabin. No physical rig; moves are push-ins, sweeps, tracking-backs and a fixed dashcam hold",
+   "gear_guess": "Game-engine or DCC (Blender/Unreal-style) render for the 3D sets with hand-drawn 2D flat characters composited on top; not a physical camera"
+  },
+  "lighting": {
+   "lighting_overall": "Motivated key per scene: sun (day), purple dusk, window light (office), string lights (pool), overcast (rain); palette flips at each time/mood change"
+  },
+  "grade": {
+   "grade_overall": "Saturated blue/green day, magenta-purple dusk, deep-blue night, desaturated blue-grey rain; lifted blacks p2 0.0-0.2 (measured), p98 0.82-1.0"
+  },
+  "editing": {
+   "editing": "20 shots, 19 joins (11 dissolves 5-12 f, 1 wipe-behind-wiper 6 f, 7 hard cuts), ASL 3.1 s, one 9.2 s take; every join lands within 3 frames of a word onset 79% of the time"
+  },
+  "format": {
+   "format": "Vertical 9:16 CG cartoon (2D characters in 3D painted sets) with one-line hard-swap captions"
+  }
+ },
+ "story": {
+  "summary": "A cartoon scammer repeatedly brakes hard on highways so cars rear-end him and pay for his fake neck injuries, until a quiet driver points at a dashcam that filmed him braking for nothing, which closes on the line 'that's how the dashcam was invented'.",
+  "hook": "0.0-3.3 s: 'He slammed the brakes on the highway, and the car behind him smashes right into his bumper' over a CG car interior, a swoop through the door and a punch-in on the impact; first word at t=0.00 s.",
+  "highlights": [
+   "0.0-3.3 s: the strange act is spoken from the first word and shown as a camera swoop plus a 0-frame punch-in on the crash (hook)",
+   "16.1-32 s: escalation told with repeated scenes and palette flips (blue day, purple dusk, blue night) so each step reads as a new location",
+   "32-38.7 s: the only dialogue, a two-line doubter exchange with the insurance agent, ends on the joke 'really weak neck'",
+   "43.6-62.2 s: the turn shifts to rainy grey-green, and the reveal 'It's a camera' at 55.1 s (88.6 %) lands on a dashcam HUD close-up, then the payoff on 'invented.' at 61.4 s"
+  ]
+ },
+ "cast": {
+  "style": "Flat 2D bean characters (round white head, 14-16 px dark outline on large heads, stick limbs) composited into 3D painted-texture sets; saturated daylight with palette flips for dusk, night and rain.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Hero scammer",
+    "kind": "cartoon",
+    "look": "white round head, short brown fringe, yellow shirt with buttons, dark stick arms/legs, goggles on the hair in later scenes",
+    "role": "protagonist",
+    "voice": "narrator (one voice for all)",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Green-shirt victim",
+    "kind": "cartoon",
+    "look": "orange/brown fringe, green shirt, worried round eyes",
+    "role": "first victim",
+    "voice": "n/a",
+    "shots": [
+     5,
+     6,
+     13
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Insurance agent",
+    "kind": "cartoon",
+    "look": "black hair, suit, red tie, phone",
+    "role": "doubter",
+    "voice": "narrator in character voice",
+    "shots": [
+     7,
+     11
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Cop",
+    "kind": "cartoon",
+    "look": "wide-brim ranger hat, grey shirt",
+    "role": "authority",
+    "voice": "n/a",
+    "shots": [
+     13
+    ]
+   },
+   {
+    "id": "E",
+    "name": "Quiet driver",
+    "kind": "cartoon",
+    "look": "dark fringe, red/maroon hoodie, deadpan half-lid eyes",
+    "role": "punchline",
+    "voice": "n/a",
+    "shots": [
+     14,
+     15,
+     16,
+     19
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "highway (day)",
+    "when": "day",
+    "look": "blue sky, painted clouds",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "suburban lawn / driveway",
+    "when": "day",
+    "look": "green lawn, white houses",
+    "shots": [
+     6,
+     7
+    ]
+   },
+   {
+    "id": "S3",
+    "where": "highway traffic",
+    "when": "dusk",
+    "look": "purple-pink sky",
+    "shots": [
+     8,
+     9
+    ]
+   },
+   {
+    "id": "S4",
+    "where": "driveway",
+    "when": "night",
+    "look": "deep blue night, cash piles",
+    "shots": [
+     10,
+     13
+    ]
+   },
+   {
+    "id": "S5",
+    "where": "insurance office",
+    "when": "day",
+    "look": "wood panels, skyline",
+    "shots": [
+     11
+    ]
+   },
+   {
+    "id": "S6",
+    "where": "pool",
+    "when": "night",
+    "look": "string lights, rubber duck",
+    "shots": [
+     12
+    ]
+   },
+   {
+    "id": "S7",
+    "where": "rainy highway and wagon",
+    "when": "morning, rain",
+    "look": "grey-green, desaturated",
+    "shots": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "Red hatchback",
+    "note": "hero's car, recurring",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "name": "Cash piles",
+    "note": "money storm and piles, escalation gag",
+    "shots": [
+     7,
+     9,
+     10,
+     13
+    ]
+   },
+   {
+    "name": "Days-since sign",
+    "note": "'DAYS SINCE DALE'S LAST NECK INJURY' 2 then 0",
+    "shots": [
+     11
+    ]
+   },
+   {
+    "name": "Dashcam",
+    "note": "reveal object with red LED",
+    "shots": [
+     16,
+     17,
+     19
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_002",
+    "kind": "scene"
+   },
+   {
+    "id": "text_003",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_004",
+    "kind": "scene"
+   },
+   {
+    "id": "text_005",
+    "kind": "scene"
+   },
+   {
+    "id": "text_006",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_007",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_008",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_009",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_010",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_011",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_012",
+    "kind": "scene"
+   },
+   {
+    "id": "text_013",
+    "kind": "scene"
+   },
+   {
+    "id": "text_014",
+    "kind": "scene"
+   },
+   {
+    "id": "text_015",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_016",
+    "kind": "scene"
+   },
+   {
+    "id": "text_017",
+    "kind": "scene"
+   },
+   {
+    "id": "text_018",
+    "kind": "scene"
+   },
+   {
+    "id": "text_020",
+    "kind": "scene"
+   },
+   {
+    "id": "text_021",
+    "kind": "scene"
+   },
+   {
+    "id": "text_022",
+    "kind": "scene"
+   },
+   {
+    "id": "text_019",
+    "kind": "scene"
+   },
+   {
+    "id": "text_026",
+    "kind": "scene"
+   },
+   {
+    "id": "text_027",
+    "kind": "scene"
+   },
+   {
+    "id": "text_030",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_031",
+    "kind": "scene"
+   },
+   {
+    "id": "text_023",
+    "kind": "scene"
+   },
+   {
+    "id": "text_024",
+    "kind": "scene"
+   },
+   {
+    "id": "text_025",
+    "kind": "scene"
+   },
+   {
+    "id": "text_028",
+    "kind": "scene"
+   },
+   {
+    "id": "text_029",
+    "kind": "scene"
+   },
+   {
+    "id": "text_032",
+    "kind": "scene"
+   },
+   {
+    "id": "text_033",
+    "kind": "scene"
+   },
+   {
+    "id": "text_034",
+    "kind": "scene"
+   },
+   {
+    "id": "text_035",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_036",
+    "kind": "scene"
+   },
+   {
+    "id": "text_037",
+    "kind": "scene"
+   },
+   {
+    "id": "text_038",
+    "kind": "scene"
+   },
+   {
+    "id": "text_039",
+    "kind": "scene"
+   },
+   {
+    "id": "text_040",
+    "kind": "scene"
+   },
+   {
+    "id": "text_041",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_042",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_044",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_045",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_046",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_047",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_048",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_049",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_050",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_051",
+    "kind": "scene"
+   },
+   {
+    "id": "text_052",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_053",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_054",
+    "kind": "scene"
+   },
+   {
+    "id": "text_055",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_056",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_057",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_058",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_059",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_060",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_061",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_062",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_063",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_064",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_065",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_066",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_067",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_068",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_069",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_070",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_071",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_072",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_073",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_074",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_075",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_076",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_077",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_078",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_079",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_080",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_081",
+    "kind": "subtitle"
+   }
+  ],
+  "missed": [
+   {
+    "t0": 0.0,
+    "t1": 62.23,
+    "what": "The real captions are the 1-3 word hard-swapping white words with black outline at 71.7 % H; every other detected text (10:24 phone, FM radio, plate WHPLSH, PAID stamp, days-since sign, dashcam HUD) is in-world set dressing, not overlay",
+    "where": "bottom third, centred"
+   }
+  ]
+ }
+}

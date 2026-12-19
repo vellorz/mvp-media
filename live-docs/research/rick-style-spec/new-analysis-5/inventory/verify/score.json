@@ -1,0 +1,679 @@
+{
+ "n": 36,
+ "found": 36,
+ "found_rate": 1.0,
+ "strict": 33,
+ "strict_rate": 0.917,
+ "strict_ci95": [
+  0.782,
+  0.971
+ ],
+ "accept": 36,
+ "accept_rate": 1.0,
+ "accept_ci95": [
+  0.904,
+  1.0
+ ],
+ "per_stratum": {
+  "push": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "talk": {
+   "n": 3,
+   "strict": 3,
+   "accept": 3
+  },
+  "turn": {
+   "n": 2,
+   "strict": 2,
+   "accept": 2
+  },
+  "stand": {
+   "n": 2,
+   "strict": 2,
+   "accept": 2
+  },
+  "other": {
+   "n": 7,
+   "strict": 6,
+   "accept": 7
+  },
+  "emote": {
+   "n": 2,
+   "strict": 0,
+   "accept": 2
+  },
+  "hold": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "fall": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "run": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "recoil": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "throw": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "drop": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "lift": {
+   "n": 2,
+   "strict": 2,
+   "accept": 2
+  },
+  "sit": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "pull": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "stumble": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "catch": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "react": {
+   "n": 2,
+   "strict": 2,
+   "accept": 2
+  },
+  "walk": {
+   "n": 2,
+   "strict": 2,
+   "accept": 2
+  },
+  "carry": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "wave": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  },
+  "point": {
+   "n": 1,
+   "strict": 1,
+   "accept": 1
+  }
+ },
+ "mismatches": [
+  {
+   "item": "V07",
+   "id": "A-03-014",
+   "video": "03",
+   "frames": "535-542",
+   "character": "boss",
+   "log_class": "emote (arms) - cane raise",
+   "mapped": "emote",
+   "blind": "other: twirl / re-pose prop",
+   "strict": false,
+   "accept": true,
+   "found": true,
+   "note": "cane rotates from vertical to horizontal in the hand while the boss fumes; the arm barely moves"
+  },
+  {
+   "item": "V22",
+   "id": "A-14-006",
+   "video": "14",
+   "frames": "184-186",
+   "character": "emperor",
+   "log_class": "emote (arms)",
+   "mapped": "emote",
+   "blind": "react",
+   "strict": false,
+   "accept": true,
+   "found": true,
+   "note": "laugh breaks: head tilts, hand appears on belly"
+  },
+  {
+   "item": "V32",
+   "id": "A-22-059",
+   "video": "22",
+   "frames": "1490-1500",
+   "character": "C1/C2",
+   "log_class": "reach/grab",
+   "mapped": "other: reach/grab",
+   "blind": "other: lower",
+   "strict": false,
+   "accept": true,
+   "found": true,
+   "note": "torch lowered toward the rope end; borderline between lower and reach"
+  }
+ ],
+ "rows": [
+  {
+   "item": "V01",
+   "id": "A-12-011",
+   "video": "12",
+   "frames": "217-222",
+   "character": "B",
+   "log_class": "push",
+   "mapped": "push",
+   "blind": "push",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "B's hand on the door lever, door swings open f221-225"
+  },
+  {
+   "item": "V02",
+   "id": "L-22-000",
+   "video": "22",
+   "frames": "313-363",
+   "character": "C10",
+   "log_class": "lipsync",
+   "mapped": "talk",
+   "blind": "talk",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "C10 mouth shapes change through the line, head bob; body rigid"
+  },
+  {
+   "item": "V03",
+   "id": "A-03-027",
+   "video": "03",
+   "frames": "1014-1016",
+   "character": "C3",
+   "log_class": "turn",
+   "mapped": "turn",
+   "blind": "turn",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "front -> 3/4 right drawing swap f1014-1015, then starts walking"
+  },
+  {
+   "item": "V04",
+   "id": "A-03-011",
+   "video": "03",
+   "frames": "465-474",
+   "character": "boss",
+   "log_class": "stand-up",
+   "mapped": "stand",
+   "blind": "stand",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "boss bent forward f462-467, upright by f472 (straighten up)"
+  },
+  {
+   "item": "V05",
+   "id": "A-12-040",
+   "video": "12",
+   "frames": "1322-1327",
+   "character": "NH",
+   "log_class": "other (lean/peer)",
+   "mapped": "other: lean",
+   "blind": "other: lean",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "NH bends forward over the desk"
+  },
+  {
+   "item": "V06",
+   "id": "L-04-003",
+   "video": "04",
+   "frames": "529-551",
+   "character": "C2",
+   "log_class": "lipsync",
+   "mapped": "talk",
+   "blind": "talk",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "chef mouth open/close changes, body still"
+  },
+  {
+   "item": "V07",
+   "id": "A-03-014",
+   "video": "03",
+   "frames": "535-542",
+   "character": "boss",
+   "log_class": "emote (arms) - cane raise",
+   "mapped": "emote",
+   "blind": "other: twirl / re-pose prop",
+   "strict": false,
+   "accept": true,
+   "found": true,
+   "note": "cane rotates from vertical to horizontal in the hand while the boss fumes; the arm barely moves"
+  },
+  {
+   "item": "V08",
+   "id": "A-24-018",
+   "video": "24",
+   "frames": "642-656",
+   "character": "C3",
+   "log_class": "hold",
+   "mapped": "hold",
+   "blind": "hold",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "C3 holds fanned bills in raised hand while seated, cash falling"
+  },
+  {
+   "item": "V09",
+   "id": "A-12-021",
+   "video": "12",
+   "frames": "682-682",
+   "character": "C4 purple",
+   "log_class": "turn",
+   "mapped": "turn",
+   "blind": "turn",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "purple coworker back view f681 -> front face f682 in 1 f"
+  },
+  {
+   "item": "V10",
+   "id": "A-12-003",
+   "video": "12",
+   "frames": "46-51",
+   "character": "A",
+   "log_class": "fall",
+   "mapped": "fall",
+   "blind": "fall",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "A drops from the ceiling hole with the chair and lands seated"
+  },
+  {
+   "item": "V11",
+   "id": "A-14-026",
+   "video": "14",
+   "frames": "1119-1167",
+   "character": "inventor",
+   "log_class": "run",
+   "mapped": "run",
+   "blind": "run",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "inventor comes toward camera fast from the far gate, small figure, legs not readable; caption 'He ran'"
+  },
+  {
+   "item": "V12",
+   "id": "A-03-003",
+   "video": "03",
+   "frames": "94-108",
+   "character": "C1",
+   "log_class": "recoil",
+   "mapped": "recoil",
+   "blind": "recoil",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "squeezed >< face, cap blown back as the train passes close"
+  },
+  {
+   "item": "V13",
+   "id": "A-03-019",
+   "video": "03",
+   "frames": "625-629",
+   "character": "engineer",
+   "log_class": "throw",
+   "mapped": "throw",
+   "blind": "throw",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "arm swings out with small dark object, object leaves hand f629-630"
+  },
+  {
+   "item": "V14",
+   "id": "A-03-005",
+   "video": "03",
+   "frames": "224-226",
+   "character": "W1",
+   "log_class": "drop",
+   "mapped": "drop",
+   "blind": "drop",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "hammer slips from W1's hand and falls into the haze"
+  },
+  {
+   "item": "V15",
+   "id": "A-03-024",
+   "video": "03",
+   "frames": "779-781",
+   "character": "top-hat tycoon",
+   "log_class": "lift",
+   "mapped": "lift",
+   "blind": "lift",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "mallet raised overhead"
+  },
+  {
+   "item": "V16",
+   "id": "A-24-016",
+   "video": "24",
+   "frames": "586-590",
+   "character": "C3",
+   "log_class": "sit",
+   "mapped": "sit",
+   "blind": "sit",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "C3 lowers into the lawn chair"
+  },
+  {
+   "item": "V17",
+   "id": "A-04-036",
+   "video": "04",
+   "frames": "1448-1458",
+   "character": "chef",
+   "log_class": "other (duck to bowl level)",
+   "mapped": "other: duck (drop out of view)",
+   "blind": "other: duck (drop out of view)",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "chef sinks down until only the face is above the bowl; I'd call it crouch/duck to bowl level"
+  },
+  {
+   "item": "V18",
+   "id": "A-10-022",
+   "video": "10",
+   "frames": "663-708",
+   "character": "C3",
+   "log_class": "pull",
+   "mapped": "pull",
+   "blind": "pull",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "C3 drags the lying doctor by a rope/arm"
+  },
+  {
+   "item": "V19",
+   "id": "A-03-001",
+   "video": "03",
+   "frames": "57-63",
+   "character": "C1",
+   "log_class": "stand-up",
+   "mapped": "stand",
+   "blind": "stand",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "crouched with saw -> upright"
+  },
+  {
+   "item": "V20",
+   "id": "A-12-008",
+   "video": "12",
+   "frames": "179-197",
+   "character": "C",
+   "log_class": "stumble",
+   "mapped": "stumble",
+   "blind": "stumble",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "C pulled/shoved along by B, torso tilts, legs kicked, dust at feet"
+  },
+  {
+   "item": "V21",
+   "id": "A-24-025",
+   "video": "24",
+   "frames": "928-928",
+   "character": "Sheriff",
+   "log_class": "catch",
+   "mapped": "catch",
+   "blind": "catch",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "flying axe arrives in Sheriff's raised hand with lightning f928"
+  },
+  {
+   "item": "V22",
+   "id": "A-14-006",
+   "video": "14",
+   "frames": "184-186",
+   "character": "emperor",
+   "log_class": "emote (arms)",
+   "mapped": "emote",
+   "blind": "react",
+   "strict": false,
+   "accept": true,
+   "found": true,
+   "note": "laugh breaks: head tilts, hand appears on belly"
+  },
+  {
+   "item": "V23",
+   "id": "A-12-012",
+   "video": "12",
+   "frames": "330-342",
+   "character": "D",
+   "log_class": "lift",
+   "mapped": "lift",
+   "blind": "lift",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "phone moves up from lap toward the face; small motion"
+  },
+  {
+   "item": "V24",
+   "id": "A-22-062",
+   "video": "22",
+   "frames": "1779-1787",
+   "character": "C2 helmet officer",
+   "log_class": "react (body)",
+   "mapped": "react",
+   "blind": "react",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "head tilts with face swaps, then arm raised beside body"
+  },
+  {
+   "item": "V25",
+   "id": "A-10-041",
+   "video": "10",
+   "frames": "1352-1366",
+   "character": "Man",
+   "log_class": "walk (exits frame left)",
+   "mapped": "walk",
+   "blind": "walk",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "Man strides out of frame left with the woman"
+  },
+  {
+   "item": "V26",
+   "id": "A-10-001",
+   "video": "10",
+   "frames": "122-126",
+   "character": "D",
+   "log_class": "other (pop up into window)",
+   "mapped": "other: pop in / enter",
+   "blind": "other: pop in / enter",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "D rises into the window at frame top right during the pull-out"
+  },
+  {
+   "item": "V27",
+   "id": "A-22-014",
+   "video": "22",
+   "frames": "377-389",
+   "character": "C1",
+   "log_class": "carry",
+   "mapped": "carry",
+   "blind": "carry",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "C1 walks right holding the perforated board in front"
+  },
+  {
+   "item": "V28",
+   "id": "A-10-047",
+   "video": "10",
+   "frames": "1683-1691",
+   "character": "widow",
+   "log_class": "other: dig/scoop with shovel",
+   "mapped": "other: dig",
+   "blind": "other: dig",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "widow swings shovel blade down into the snow and scoops"
+  },
+  {
+   "item": "V29",
+   "id": "A-24-023",
+   "video": "24",
+   "frames": "874-880",
+   "character": "Sheriff",
+   "log_class": "jump",
+   "mapped": "other: jump",
+   "blind": "other: jump",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "Sheriff steps/hops down from the car door, bow-legged landing"
+  },
+  {
+   "item": "V30",
+   "id": "A-22-035",
+   "video": "22",
+   "frames": "741-746",
+   "character": "green helmeted soldier",
+   "log_class": "reach/grab",
+   "mapped": "other: reach/grab",
+   "blind": "other: reach/grab",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "soldier bends and reaches down toward the dirt/rope (caption 'reaches')"
+  },
+  {
+   "item": "V31",
+   "id": "L-22-003",
+   "video": "22",
+   "frames": "1225-1281",
+   "character": "C2",
+   "log_class": "lipsync",
+   "mapped": "talk",
+   "blind": "talk",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "characters scream/talk, mouth shapes change, pointing arm"
+  },
+  {
+   "item": "V32",
+   "id": "A-22-059",
+   "video": "22",
+   "frames": "1490-1500",
+   "character": "C1/C2",
+   "log_class": "reach/grab",
+   "mapped": "other: reach/grab",
+   "blind": "other: lower",
+   "strict": false,
+   "accept": true,
+   "found": true,
+   "note": "torch lowered toward the rope end; borderline between lower and reach"
+  },
+  {
+   "item": "V33",
+   "id": "A-03-030",
+   "video": "03",
+   "frames": "1050-1068",
+   "character": "C5",
+   "log_class": "wave",
+   "mapped": "wave",
+   "blind": "wave",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "C5 walks in pumping the ALL ABOARD sign overhead"
+  },
+  {
+   "item": "V34",
+   "id": "A-12-006",
+   "video": "12",
+   "frames": "145-205",
+   "character": "B",
+   "log_class": "walk",
+   "mapped": "walk",
+   "blind": "walk",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "B walks C along the office with arm over shoulder"
+  },
+  {
+   "item": "V35",
+   "id": "A-04-012",
+   "video": "04",
+   "frames": "405-425",
+   "character": "C2",
+   "log_class": "point",
+   "mapped": "point",
+   "blind": "point",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "chef's thin straight arm raised to the sky behind the captain's hat, held"
+  },
+  {
+   "item": "V36",
+   "id": "A-24-020",
+   "video": "24",
+   "frames": "667-673",
+   "character": "C4",
+   "log_class": "react (body)",
+   "mapped": "react",
+   "blind": "react",
+   "strict": true,
+   "accept": true,
+   "found": true,
+   "note": "sheriff wakes: head lifts from tilted-down to upright"
+  }
+ ]
+}

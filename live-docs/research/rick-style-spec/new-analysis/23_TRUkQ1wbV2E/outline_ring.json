@@ -1,0 +1,2179 @@
+{
+ "video": "23_TRUkQ1wbV2E",
+ "tool": "outline_ring.py",
+ "tool_params": {
+  "N": 72,
+  "t_in": 6,
+  "t_out": 40,
+  "start_max": 3,
+  "far_min": 4,
+  "contrast_min": 50,
+  "dark_rel": 0.55,
+  "col_dist": 35,
+  "corner_max": 35.0,
+  "chin_ny": 0.766,
+  "min_clean": 8,
+  "jitter_px": 8,
+  "jitter_patterns": [
+   [
+    -1,
+    -1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    -1,
+    -1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "head_source": "strict_evidence/heads23.json",
+ "shots": [
+  {
+   "shot": 1,
+   "start_f": 1,
+   "end_f": 60,
+   "strict_outline_px": "no character",
+   "strict_scans_px": [],
+   "strict_fill_pctW": "no character",
+   "frame": 30,
+   "box": null,
+   "status": "no character",
+   "note": null
+  },
+  {
+   "shot": 2,
+   "start_f": 61,
+   "end_f": 276,
+   "strict_outline_px": 11.0,
+   "strict_scans_px": [
+    7,
+    15,
+    "x"
+   ],
+   "strict_fill_pctW": 23.52,
+   "frame": 168,
+   "box": [
+    400,
+    770,
+    620,
+    1080
+   ],
+   "note": "miner in beanie; top scan landed on an eye under the hair fringe (excluded)",
+   "fill_w_px": 254,
+   "head_fill_pctW": 23.52,
+   "clean_scans": 7,
+   "median_px": 11.0,
+   "iqr_px": [
+    8.0,
+    16.0
+   ],
+   "p10_px": 7.6,
+   "p90_px": 16.4,
+   "lit_median_px": 8.0,
+   "shaded_median_px": 16.0,
+   "lit_n": 4,
+   "shaded_n": 3,
+   "ratio_to_fill": 0.0433,
+   "outer_w_px": 276.0,
+   "outer_pctW": 25.56,
+   "jitter_medians": [
+    11.0,
+    8.0,
+    11.0
+   ],
+   "status": "unreadable",
+   "debug_png": "ring_evidence/23_s2_f168.jpg",
+   "tries": [
+    {
+     "frame": 168,
+     "box": [
+      400,
+      770,
+      620,
+      1080
+     ],
+     "fill_w_px": 254,
+     "head_fill_pctW": 23.52,
+     "clean_scans": 7,
+     "median_px": 11.0,
+     "iqr_px": [
+      8.0,
+      16.0
+     ],
+     "p10_px": 7.6,
+     "p90_px": 16.4,
+     "lit_median_px": 8.0,
+     "shaded_median_px": 16.0,
+     "lit_n": 4,
+     "shaded_n": 3,
+     "ratio_to_fill": 0.0433,
+     "outer_w_px": 276.0,
+     "outer_pctW": 25.56,
+     "jitter_medians": [
+      11.0,
+      8.0,
+      11.0
+     ],
+     "status": "unreadable",
+     "leak": true,
+     "fill_luma_gradient_mag": 0.147,
+     "widths": [
+      11,
+      8,
+      8,
+      7,
+      16,
+      16,
+      17
+     ],
+     "reject_counts": {
+      "on hull bridge (not fill edge)": 31,
+      "corner of the fill": 12,
+      "chin/neck sector": 16,
+      "run reaches scan end / no far side": 1,
+      "colour change inside run": 2,
+      "far side dark (< 4 px light)": 2,
+      "run starts > 3 px out": 1
+     },
+     "debug_png": "ring_evidence/23_s2_f168.jpg"
+    },
+    {
+     "frame": 115,
+     "box": [
+      375,
+      551,
+      595,
+      861
+     ],
+     "track_score": 0.286,
+     "status": "track failed"
+    },
+    {
+     "frame": 222,
+     "box": [
+      351,
+      788,
+      571,
+      1098
+     ],
+     "track_score": 0.317,
+     "status": "track failed"
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "start_f": 277,
+   "end_f": 321,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "strict_fill_pctW": 33.06,
+   "frame": 299,
+   "box": [
+    340,
+    760,
+    680,
+    1050
+   ],
+   "note": "hero; hat brim on top, dark tunnel on both sides",
+   "fill_w_px": 357,
+   "head_fill_pctW": 33.06,
+   "clean_scans": 0,
+   "median_px": null,
+   "iqr_px": null,
+   "p10_px": null,
+   "p90_px": null,
+   "lit_median_px": null,
+   "shaded_median_px": null,
+   "lit_n": null,
+   "shaded_n": null,
+   "ratio_to_fill": null,
+   "outer_w_px": null,
+   "outer_pctW": null,
+   "jitter_medians": [
+    null,
+    null,
+    null
+   ],
+   "status": "unreadable",
+   "debug_png": "ring_evidence/23_s3_f299.jpg",
+   "tries": [
+    {
+     "frame": 299,
+     "box": [
+      340,
+      760,
+      680,
+      1050
+     ],
+     "fill_w_px": 357,
+     "head_fill_pctW": 33.06,
+     "clean_scans": 0,
+     "median_px": null,
+     "iqr_px": null,
+     "p10_px": null,
+     "p90_px": null,
+     "lit_median_px": null,
+     "shaded_median_px": null,
+     "lit_n": null,
+     "shaded_n": null,
+     "ratio_to_fill": null,
+     "outer_w_px": null,
+     "outer_pctW": null,
+     "jitter_medians": [
+      null,
+      null,
+      null
+     ],
+     "status": "unreadable",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.222,
+     "widths": [],
+     "reject_counts": {
+      "run reaches scan end / no far side": 23,
+      "chin/neck sector": 23,
+      "corner of the fill": 2,
+      "on hull bridge (not fill edge)": 23,
+      "colour change inside run": 1
+     },
+     "debug_png": "ring_evidence/23_s3_f299.jpg"
+    },
+    {
+     "frame": 288,
+     "box": [
+      339,
+      722,
+      679,
+      1012
+     ],
+     "track_score": 0.569,
+     "fill_w_px": 266,
+     "head_fill_pctW": 24.63,
+     "clean_scans": 0,
+     "median_px": null,
+     "iqr_px": null,
+     "p10_px": null,
+     "p90_px": null,
+     "lit_median_px": null,
+     "shaded_median_px": null,
+     "lit_n": null,
+     "shaded_n": null,
+     "ratio_to_fill": null,
+     "outer_w_px": null,
+     "outer_pctW": null,
+     "jitter_medians": [
+      null,
+      null,
+      null
+     ],
+     "status": "unreadable",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.255,
+     "widths": [],
+     "reject_counts": {
+      "run reaches scan end / no far side": 23,
+      "chin/neck sector": 23,
+      "colour change inside run": 1,
+      "corner of the fill": 2,
+      "on hull bridge (not fill edge)": 23
+     },
+     "debug_png": "ring_evidence/23_s3_f288.jpg"
+    },
+    {
+     "frame": 310,
+     "box": [
+      340,
+      763,
+      680,
+      1053
+     ],
+     "track_score": 0.847,
+     "fill_w_px": 350,
+     "head_fill_pctW": 32.41,
+     "clean_scans": 0,
+     "median_px": null,
+     "iqr_px": null,
+     "p10_px": null,
+     "p90_px": null,
+     "lit_median_px": null,
+     "shaded_median_px": null,
+     "lit_n": null,
+     "shaded_n": null,
+     "ratio_to_fill": null,
+     "outer_w_px": null,
+     "outer_pctW": null,
+     "jitter_medians": [
+      null,
+      null,
+      null
+     ],
+     "status": "unreadable",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.093,
+     "widths": [],
+     "reject_counts": {
+      "run reaches scan end / no far side": 23,
+      "chin/neck sector": 23,
+      "corner of the fill": 2,
+      "on hull bridge (not fill edge)": 23,
+      "colour change inside run": 1
+     },
+     "debug_png": "ring_evidence/23_s3_f310.jpg"
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "start_f": 322,
+   "end_f": 483,
+   "strict_outline_px": 10.0,
+   "strict_scans_px": [
+    15,
+    5,
+    "x"
+   ],
+   "strict_fill_pctW": 20.37,
+   "frame": 402,
+   "box": [
+    390,
+    760,
+    600,
+    990
+   ],
+   "note": "hero; top scan on the hat brim (excluded); left run 15 px is the shade side [uncertain]",
+   "fill_w_px": 220,
+   "head_fill_pctW": 20.37,
+   "clean_scans": 20,
+   "median_px": 15.0,
+   "iqr_px": [
+    5.0,
+    16.0
+   ],
+   "p10_px": 5.0,
+   "p90_px": 17.0,
+   "lit_median_px": 5.0,
+   "shaded_median_px": 16.0,
+   "lit_n": 9,
+   "shaded_n": 11,
+   "ratio_to_fill": 0.0682,
+   "outer_w_px": 250.0,
+   "outer_pctW": 23.15,
+   "jitter_medians": [
+    15.0,
+    16.0,
+    11.0
+   ],
+   "status": "unstable",
+   "debug_png": "ring_evidence/23_s4_f402.jpg",
+   "tries": [
+    {
+     "frame": 402,
+     "box": [
+      390,
+      760,
+      600,
+      990
+     ],
+     "fill_w_px": 220,
+     "head_fill_pctW": 20.37,
+     "clean_scans": 20,
+     "median_px": 15.0,
+     "iqr_px": [
+      5.0,
+      16.0
+     ],
+     "p10_px": 5.0,
+     "p90_px": 17.0,
+     "lit_median_px": 5.0,
+     "shaded_median_px": 16.0,
+     "lit_n": 9,
+     "shaded_n": 11,
+     "ratio_to_fill": 0.0682,
+     "outer_w_px": 250.0,
+     "outer_pctW": 23.15,
+     "jitter_medians": [
+      15.0,
+      16.0,
+      11.0
+     ],
+     "status": "unstable",
+     "leak": true,
+     "fill_luma_gradient_mag": 0.117,
+     "widths": [
+      5,
+      5,
+      5,
+      6,
+      6,
+      7,
+      15,
+      16,
+      16,
+      16,
+      17,
+      17,
+      17,
+      16,
+      16,
+      15,
+      15,
+      4,
+      5,
+      5
+     ],
+     "reject_counts": {
+      "chin/neck sector": 23,
+      "corner of the fill": 3,
+      "run reaches scan end / no far side": 2,
+      "on hull bridge (not fill edge)": 23,
+      "run starts > 3 px out": 1
+     },
+     "debug_png": "ring_evidence/23_s4_f402.jpg"
+    },
+    {
+     "frame": 362,
+     "box": [
+      180,
+      610,
+      390,
+      840
+     ],
+     "track_score": 0.269,
+     "status": "track failed"
+    },
+    {
+     "frame": 443,
+     "box": [
+      530,
+      925,
+      740,
+      1155
+     ],
+     "track_score": 0.36,
+     "status": "track failed"
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "start_f": 484,
+   "end_f": 566,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    12,
+    "x",
+    "x"
+   ],
+   "strict_fill_pctW": 37.41,
+   "frame": 525,
+   "box": [
+    600,
+    720,
+    1060,
+    1090
+   ],
+   "note": "hero (front, largest; assayer at left is cut by the frame)",
+   "fill_w_px": 404,
+   "head_fill_pctW": 37.41,
+   "clean_scans": 8,
+   "median_px": 18.0,
+   "iqr_px": [
+    17.0,
+    20.0
+   ],
+   "p10_px": 16.1,
+   "p90_px": 23.299999999999997,
+   "lit_median_px": 20.0,
+   "shaded_median_px": 18.0,
+   "lit_n": 3,
+   "shaded_n": 5,
+   "ratio_to_fill": 0.0446,
+   "outer_w_px": 440.0,
+   "outer_pctW": 40.74,
+   "jitter_medians": [
+    18.0,
+    18.0,
+    18.0
+   ],
+   "status": "ok",
+   "debug_png": "ring_evidence/23_s5_f525.jpg",
+   "tries": [
+    {
+     "frame": 525,
+     "box": [
+      600,
+      720,
+      1060,
+      1090
+     ],
+     "fill_w_px": 404,
+     "head_fill_pctW": 37.41,
+     "clean_scans": 8,
+     "median_px": 18.0,
+     "iqr_px": [
+      17.0,
+      20.0
+     ],
+     "p10_px": 16.1,
+     "p90_px": 23.299999999999997,
+     "lit_median_px": 20.0,
+     "shaded_median_px": 18.0,
+     "lit_n": 3,
+     "shaded_n": 5,
+     "ratio_to_fill": 0.0446,
+     "outer_w_px": 440.0,
+     "outer_pctW": 40.74,
+     "jitter_medians": [
+      18.0,
+      18.0,
+      18.0
+     ],
+     "status": "ok",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.22,
+     "widths": [
+      20,
+      18,
+      18,
+      17,
+      17,
+      14,
+      20,
+      31
+     ],
+     "reject_counts": {
+      "run reaches scan end / no far side": 11,
+      "chin/neck sector": 21,
+      "colour change inside run": 3,
+      "corner of the fill": 3,
+      "on hull bridge (not fill edge)": 21,
+      "leaves frame": 5
+     },
+     "debug_png": "ring_evidence/23_s5_f525.jpg"
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "start_f": 574,
+   "end_f": 644,
+   "strict_outline_px": 5.5,
+   "strict_scans_px": [
+    3,
+    8,
+    "x"
+   ],
+   "strict_fill_pctW": 10.19,
+   "frame": 609,
+   "box": [
+    240,
+    850,
+    360,
+    980
+   ],
+   "note": "top-hat man in the car (largest of 4 small heads); top on the hat",
+   "fill_w_px": 110,
+   "head_fill_pctW": 10.19,
+   "clean_scans": 27,
+   "median_px": 7.0,
+   "iqr_px": [
+    3.0,
+    8.0
+   ],
+   "p10_px": 2.0,
+   "p90_px": 14.200000000000028,
+   "lit_median_px": 3.0,
+   "shaded_median_px": 8.0,
+   "lit_n": 13,
+   "shaded_n": 14,
+   "ratio_to_fill": 0.0636,
+   "outer_w_px": 124.0,
+   "outer_pctW": 11.48,
+   "jitter_medians": [
+    7.0,
+    7.0,
+    7.0
+   ],
+   "status": "ok",
+   "debug_png": "ring_evidence/23_s6_f609.jpg",
+   "tries": [
+    {
+     "frame": 609,
+     "box": [
+      240,
+      850,
+      360,
+      980
+     ],
+     "fill_w_px": 110,
+     "head_fill_pctW": 10.19,
+     "clean_scans": 27,
+     "median_px": 7.0,
+     "iqr_px": [
+      3.0,
+      8.0
+     ],
+     "p10_px": 2.0,
+     "p90_px": 14.200000000000028,
+     "lit_median_px": 3.0,
+     "shaded_median_px": 8.0,
+     "lit_n": 13,
+     "shaded_n": 14,
+     "ratio_to_fill": 0.0636,
+     "outer_w_px": 124.0,
+     "outer_pctW": 11.48,
+     "jitter_medians": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "status": "ok",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.588,
+     "widths": [
+      8,
+      9,
+      9,
+      9,
+      8,
+      8,
+      7,
+      3,
+      3,
+      2,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      3,
+      2,
+      3,
+      6,
+      22,
+      22,
+      23,
+      8,
+      8,
+      7,
+      8
+     ],
+     "reject_counts": {
+      "far side dark (< 4 px light)": 12,
+      "chin/neck sector": 19,
+      "colour change inside run": 2,
+      "corner of the fill": 9,
+      "on hull bridge (not fill edge)": 2,
+      "run starts > 3 px out": 1
+     },
+     "debug_png": "ring_evidence/23_s6_f609.jpg"
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "start_f": 645,
+   "end_f": 736,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    "x",
+    "x",
+    2
+   ],
+   "strict_fill_pctW": 19.72,
+   "frame": 690,
+   "box": [
+    160,
+    740,
+    370,
+    990
+   ],
+   "note": "top-hat man (19.7 %) vs hero 17.5 %",
+   "fill_w_px": 213,
+   "head_fill_pctW": 19.72,
+   "clean_scans": 5,
+   "median_px": 6.0,
+   "iqr_px": [
+    5.0,
+    6.0
+   ],
+   "p10_px": 5.0,
+   "p90_px": 6.0,
+   "lit_median_px": 6.0,
+   "shaded_median_px": null,
+   "lit_n": 5,
+   "shaded_n": 0,
+   "ratio_to_fill": 0.0282,
+   "outer_w_px": 225.0,
+   "outer_pctW": 20.83,
+   "jitter_medians": [
+    6.0,
+    6.0,
+    6.0
+   ],
+   "status": "unreadable",
+   "debug_png": "ring_evidence/23_s7_f690.jpg",
+   "tries": [
+    {
+     "frame": 690,
+     "box": [
+      160,
+      740,
+      370,
+      990
+     ],
+     "fill_w_px": 213,
+     "head_fill_pctW": 19.72,
+     "clean_scans": 5,
+     "median_px": 6.0,
+     "iqr_px": [
+      5.0,
+      6.0
+     ],
+     "p10_px": 5.0,
+     "p90_px": 6.0,
+     "lit_median_px": 6.0,
+     "shaded_median_px": null,
+     "lit_n": 5,
+     "shaded_n": 0,
+     "ratio_to_fill": 0.0282,
+     "outer_w_px": 225.0,
+     "outer_pctW": 20.83,
+     "jitter_medians": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "status": "unreadable",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.145,
+     "widths": [
+      6,
+      5,
+      6,
+      6,
+      5
+     ],
+     "reject_counts": {
+      "run reaches scan end / no far side": 21,
+      "chin/neck sector": 19,
+      "corner of the fill": 10,
+      "on hull bridge (not fill edge)": 10,
+      "colour change inside run": 2,
+      "far side dark (< 4 px light)": 4,
+      "run starts > 3 px out": 1
+     },
+     "debug_png": "ring_evidence/23_s7_f690.jpg"
+    },
+    {
+     "frame": 668,
+     "box": [
+      229,
+      760,
+      439,
+      1010
+     ],
+     "track_score": 0.378,
+     "status": "track failed"
+    },
+    {
+     "frame": 713,
+     "box": [
+      219,
+      710,
+      429,
+      960
+     ],
+     "track_score": 0.431,
+     "status": "track failed"
+    }
+   ]
+  },
+  {
+   "shot": 8,
+   "start_f": 737,
+   "end_f": 824,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "strict_fill_pctW": 32.31,
+   "frame": 780,
+   "box": [
+    680,
+    690,
+    1080,
+    960
+   ],
+   "note": "expert in bowler; face cut by the right frame edge (fill is a lower bound); left on grey hair tuft",
+   "fill_w_px": 349,
+   "head_fill_pctW": 32.31,
+   "clean_scans": 4,
+   "median_px": 5.5,
+   "iqr_px": [
+    5.0,
+    13.25
+   ],
+   "p10_px": 5.0,
+   "p90_px": 26.300000000000004,
+   "lit_median_px": null,
+   "shaded_median_px": 5.5,
+   "lit_n": 0,
+   "shaded_n": 4,
+   "ratio_to_fill": 0.0158,
+   "outer_w_px": 360.0,
+   "outer_pctW": 33.33,
+   "jitter_medians": [
+    5.5,
+    5.5,
+    5.5
+   ],
+   "status": "unreadable",
+   "debug_png": "ring_evidence/23_s8_f780.jpg",
+   "tries": [
+    {
+     "frame": 780,
+     "box": [
+      680,
+      690,
+      1080,
+      960
+     ],
+     "fill_w_px": 349,
+     "head_fill_pctW": 32.31,
+     "clean_scans": 4,
+     "median_px": 5.5,
+     "iqr_px": [
+      5.0,
+      13.25
+     ],
+     "p10_px": 5.0,
+     "p90_px": 26.300000000000004,
+     "lit_median_px": null,
+     "shaded_median_px": 5.5,
+     "lit_n": 0,
+     "shaded_n": 4,
+     "ratio_to_fill": 0.0158,
+     "outer_w_px": 360.0,
+     "outer_pctW": 33.33,
+     "jitter_medians": [
+      5.5,
+      5.5,
+      5.5
+     ],
+     "status": "unreadable",
+     "leak": true,
+     "fill_luma_gradient_mag": 0.099,
+     "widths": [
+      35,
+      5,
+      5,
+      6
+     ],
+     "reject_counts": {
+      "leaves frame": 5,
+      "run reaches scan end / no far side": 13,
+      "chin/neck sector": 22,
+      "colour change inside run": 1,
+      "far side dark (< 4 px light)": 1,
+      "corner of the fill": 4,
+      "on hull bridge (not fill edge)": 22
+     },
+     "debug_png": "ring_evidence/23_s8_f780.jpg"
+    },
+    {
+     "frame": 759,
+     "box": [
+      438,
+      814,
+      838,
+      1084
+     ],
+     "track_score": 0.666,
+     "fill_w_px": 330,
+     "head_fill_pctW": 30.56,
+     "clean_scans": 6,
+     "median_px": 8.0,
+     "iqr_px": [
+      6.5,
+      8.75
+     ],
+     "p10_px": 6.0,
+     "p90_px": 11.5,
+     "lit_median_px": 8.5,
+     "shaded_median_px": 6.0,
+     "lit_n": 4,
+     "shaded_n": 2,
+     "ratio_to_fill": 0.0242,
+     "outer_w_px": 346.0,
+     "outer_pctW": 32.04,
+     "jitter_medians": [
+      8.0,
+      8.0,
+      8.0
+     ],
+     "status": "unreadable",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.114,
+     "widths": [
+      8,
+      8,
+      14,
+      9,
+      6,
+      6
+     ],
+     "reject_counts": {
+      "run reaches scan end / no far side": 14,
+      "colour change inside run": 1,
+      "chin/neck sector": 20,
+      "far side dark (< 4 px light)": 4,
+      "corner of the fill": 3,
+      "on hull bridge (not fill edge)": 24
+     },
+     "debug_png": "ring_evidence/23_s8_f759.jpg"
+    },
+    {
+     "frame": 802,
+     "box": [
+      514,
+      728,
+      914,
+      998
+     ],
+     "track_score": 0.493,
+     "status": "track failed"
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "start_f": 825,
+   "end_f": 866,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "strict_fill_pctW": 29.35,
+   "frame": 845,
+   "box": [
+    370,
+    720,
+    720,
+    990
+   ],
+   "note": "expert; left cheek line touches the grey hair tuft (excluded); right/top on dark tunnel/hat",
+   "fill_w_px": 317,
+   "head_fill_pctW": 29.35,
+   "clean_scans": 1,
+   "median_px": 6.0,
+   "iqr_px": [
+    6.0,
+    6.0
+   ],
+   "p10_px": 6.0,
+   "p90_px": 6.0,
+   "lit_median_px": null,
+   "shaded_median_px": 6.0,
+   "lit_n": 0,
+   "shaded_n": 1,
+   "ratio_to_fill": 0.0189,
+   "outer_w_px": 329.0,
+   "outer_pctW": 30.46,
+   "jitter_medians": [
+    5.5,
+    14.0,
+    14.0
+   ],
+   "status": "unreadable",
+   "debug_png": "ring_evidence/23_s9_f845.jpg",
+   "tries": [
+    {
+     "frame": 845,
+     "box": [
+      370,
+      720,
+      720,
+      990
+     ],
+     "fill_w_px": 317,
+     "head_fill_pctW": 29.35,
+     "clean_scans": 1,
+     "median_px": 6.0,
+     "iqr_px": [
+      6.0,
+      6.0
+     ],
+     "p10_px": 6.0,
+     "p90_px": 6.0,
+     "lit_median_px": null,
+     "shaded_median_px": 6.0,
+     "lit_n": 0,
+     "shaded_n": 1,
+     "ratio_to_fill": 0.0189,
+     "outer_w_px": 329.0,
+     "outer_pctW": 30.46,
+     "jitter_medians": [
+      5.5,
+      14.0,
+      14.0
+     ],
+     "status": "unreadable",
+     "leak": true,
+     "fill_luma_gradient_mag": 0.206,
+     "widths": [
+      6
+     ],
+     "reject_counts": {
+      "far side dark (< 4 px light)": 4,
+      "colour change inside run": 2,
+      "run reaches scan end / no far side": 21,
+      "chin/neck sector": 20,
+      "corner of the fill": 1,
+      "on hull bridge (not fill edge)": 19,
+      "run starts > 3 px out": 4
+     },
+     "debug_png": "ring_evidence/23_s9_f845.jpg"
+    },
+    {
+     "frame": 835,
+     "box": [
+      340,
+      746,
+      690,
+      1016
+     ],
+     "track_score": 0.682,
+     "fill_w_px": 293,
+     "head_fill_pctW": 27.13,
+     "clean_scans": 0,
+     "median_px": null,
+     "iqr_px": null,
+     "p10_px": null,
+     "p90_px": null,
+     "lit_median_px": null,
+     "shaded_median_px": null,
+     "lit_n": null,
+     "shaded_n": null,
+     "ratio_to_fill": null,
+     "outer_w_px": null,
+     "outer_pctW": null,
+     "jitter_medians": [
+      null,
+      10.0,
+      10.0
+     ],
+     "status": "unreadable",
+     "leak": true,
+     "fill_luma_gradient_mag": 0.195,
+     "widths": [],
+     "reject_counts": {
+      "far side dark (< 4 px light)": 2,
+      "run reaches scan end / no far side": 24,
+      "chin/neck sector": 18,
+      "corner of the fill": 4,
+      "on hull bridge (not fill edge)": 22,
+      "run starts > 3 px out": 2
+     },
+     "debug_png": "ring_evidence/23_s9_f835.jpg"
+    },
+    {
+     "frame": 856,
+     "box": [
+      367,
+      724,
+      717,
+      994
+     ],
+     "track_score": 0.836,
+     "fill_w_px": 325,
+     "head_fill_pctW": 30.09,
+     "clean_scans": 6,
+     "median_px": 7.0,
+     "iqr_px": [
+      7.0,
+      7.0
+     ],
+     "p10_px": 6.0,
+     "p90_px": 7.0,
+     "lit_median_px": 7.0,
+     "shaded_median_px": 6.0,
+     "lit_n": 4,
+     "shaded_n": 2,
+     "ratio_to_fill": 0.0215,
+     "outer_w_px": 339.0,
+     "outer_pctW": 31.39,
+     "jitter_medians": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "status": "unreadable",
+     "leak": true,
+     "fill_luma_gradient_mag": 0.218,
+     "widths": [
+      7,
+      7,
+      7,
+      7,
+      5,
+      7
+     ],
+     "reject_counts": {
+      "run reaches scan end / no far side": 16,
+      "colour change inside run": 4,
+      "far side dark (< 4 px light)": 3,
+      "chin/neck sector": 19,
+      "corner of the fill": 2,
+      "on hull bridge (not fill edge)": 19,
+      "run starts > 3 px out": 3
+     },
+     "debug_png": "ring_evidence/23_s9_f856.jpg"
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "start_f": 867,
+   "end_f": 930,
+   "strict_outline_px": "no character",
+   "strict_scans_px": [],
+   "strict_fill_pctW": "no character",
+   "frame": 898,
+   "box": null,
+   "status": "no character",
+   "note": null
+  },
+  {
+   "shot": 11,
+   "start_f": 931,
+   "end_f": 1004,
+   "strict_outline_px": "no character",
+   "strict_scans_px": [],
+   "strict_fill_pctW": "no character",
+   "frame": 967,
+   "box": null,
+   "status": "no character",
+   "note": null
+  },
+  {
+   "shot": 12,
+   "start_f": 1010,
+   "end_f": 1037,
+   "strict_outline_px": "no character",
+   "strict_scans_px": [],
+   "strict_fill_pctW": "no character",
+   "frame": 1023,
+   "box": null,
+   "status": "no character",
+   "note": null
+  },
+  {
+   "shot": 13,
+   "start_f": 1044,
+   "end_f": 1070,
+   "strict_outline_px": 11.5,
+   "strict_scans_px": [
+    14,
+    9,
+    "x"
+   ],
+   "strict_fill_pctW": 34.17,
+   "frame": 1057,
+   "box": [
+    290,
+    740,
+    620,
+    1080
+   ],
+   "note": "expert in bowler (CU-size)",
+   "fill_w_px": 369,
+   "head_fill_pctW": 34.17,
+   "clean_scans": 12,
+   "median_px": 9.0,
+   "iqr_px": [
+    6.0,
+    12.25
+   ],
+   "p10_px": 6.0,
+   "p90_px": 21.400000000000002,
+   "lit_median_px": 10.0,
+   "shaded_median_px": 8.0,
+   "lit_n": 3,
+   "shaded_n": 9,
+   "ratio_to_fill": 0.0244,
+   "outer_w_px": 387.0,
+   "outer_pctW": 35.83,
+   "jitter_medians": [
+    9.0,
+    8.0,
+    9.0
+   ],
+   "status": "ok",
+   "debug_png": "ring_evidence/23_s13_f1057.jpg",
+   "tries": [
+    {
+     "frame": 1057,
+     "box": [
+      290,
+      740,
+      620,
+      1080
+     ],
+     "fill_w_px": 369,
+     "head_fill_pctW": 34.17,
+     "clean_scans": 12,
+     "median_px": 9.0,
+     "iqr_px": [
+      6.0,
+      12.25
+     ],
+     "p10_px": 6.0,
+     "p90_px": 21.400000000000002,
+     "lit_median_px": 10.0,
+     "shaded_median_px": 8.0,
+     "lit_n": 3,
+     "shaded_n": 9,
+     "ratio_to_fill": 0.0244,
+     "outer_w_px": 387.0,
+     "outer_pctW": 35.83,
+     "jitter_medians": [
+      9.0,
+      8.0,
+      9.0
+     ],
+     "status": "ok",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.099,
+     "widths": [
+      8,
+      16,
+      6,
+      6,
+      8,
+      11,
+      29,
+      22,
+      6,
+      3,
+      11,
+      10
+     ],
+     "reject_counts": {
+      "far side dark (< 4 px light)": 11,
+      "colour change inside run": 5,
+      "chin/neck sector": 19,
+      "run reaches scan end / no far side": 8,
+      "corner of the fill": 1,
+      "on hull bridge (not fill edge)": 15,
+      "run starts > 3 px out": 1
+     },
+     "debug_png": "ring_evidence/23_s13_f1057.jpg"
+    }
+   ]
+  },
+  {
+   "shot": 14,
+   "start_f": 1071,
+   "end_f": 1295,
+   "strict_outline_px": 14.0,
+   "strict_scans_px": [
+    9,
+    19,
+    "x"
+   ],
+   "strict_fill_pctW": 34.17,
+   "frame": 1183,
+   "box": [
+    400,
+    620,
+    800,
+    1070
+   ],
+   "note": "rich man in top hat",
+   "fill_w_px": 369,
+   "head_fill_pctW": 34.17,
+   "clean_scans": 17,
+   "median_px": 12.0,
+   "iqr_px": [
+    9.0,
+    13.0
+   ],
+   "p10_px": 8.0,
+   "p90_px": 15.8,
+   "lit_median_px": 12.0,
+   "shaded_median_px": null,
+   "lit_n": 17,
+   "shaded_n": 0,
+   "ratio_to_fill": 0.0325,
+   "outer_w_px": 393.0,
+   "outer_pctW": 36.39,
+   "jitter_medians": [
+    12.0,
+    12.0,
+    12.0
+   ],
+   "status": "ok",
+   "debug_png": "ring_evidence/23_s14_f1183.jpg",
+   "tries": [
+    {
+     "frame": 1183,
+     "box": [
+      400,
+      620,
+      800,
+      1070
+     ],
+     "fill_w_px": 369,
+     "head_fill_pctW": 34.17,
+     "clean_scans": 17,
+     "median_px": 12.0,
+     "iqr_px": [
+      9.0,
+      13.0
+     ],
+     "p10_px": 8.0,
+     "p90_px": 15.8,
+     "lit_median_px": 12.0,
+     "shaded_median_px": null,
+     "lit_n": 17,
+     "shaded_n": 0,
+     "ratio_to_fill": 0.0325,
+     "outer_w_px": 393.0,
+     "outer_pctW": 36.39,
+     "jitter_medians": [
+      12.0,
+      12.0,
+      12.0
+     ],
+     "status": "ok",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.06,
+     "widths": [
+      17,
+      15,
+      14,
+      13,
+      13,
+      12,
+      12,
+      12,
+      11,
+      10,
+      10,
+      9,
+      9,
+      8,
+      8,
+      20,
+      2
+     ],
+     "reject_counts": {
+      "far side dark (< 4 px light)": 7,
+      "run reaches scan end / no far side": 5,
+      "colour change inside run": 1,
+      "chin/neck sector": 19,
+      "corner of the fill": 3,
+      "on hull bridge (not fill edge)": 20
+     },
+     "debug_png": "ring_evidence/23_s14_f1183.jpg"
+    }
+   ]
+  },
+  {
+   "shot": 15,
+   "start_f": 1296,
+   "end_f": 1360,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "strict_fill_pctW": 28.98,
+   "frame": 1328,
+   "box": [
+    60,
+    660,
+    370,
+    990
+   ],
+   "note": "rich man (largest); dark wall on the sides",
+   "fill_w_px": 313,
+   "head_fill_pctW": 28.98,
+   "clean_scans": 9,
+   "median_px": 15.0,
+   "iqr_px": [
+    14.0,
+    17.0
+   ],
+   "p10_px": 12.8,
+   "p90_px": 19.8,
+   "lit_median_px": 15.0,
+   "shaded_median_px": null,
+   "lit_n": 9,
+   "shaded_n": 0,
+   "ratio_to_fill": 0.0479,
+   "outer_w_px": 343.0,
+   "outer_pctW": 31.76,
+   "jitter_medians": [
+    15.0,
+    15.0,
+    15.0
+   ],
+   "status": "ok",
+   "debug_png": "ring_evidence/23_s15_f1328.jpg",
+   "tries": [
+    {
+     "frame": 1328,
+     "box": [
+      60,
+      660,
+      370,
+      990
+     ],
+     "fill_w_px": 313,
+     "head_fill_pctW": 28.98,
+     "clean_scans": 9,
+     "median_px": 15.0,
+     "iqr_px": [
+      14.0,
+      17.0
+     ],
+     "p10_px": 12.8,
+     "p90_px": 19.8,
+     "lit_median_px": 15.0,
+     "shaded_median_px": null,
+     "lit_n": 9,
+     "shaded_n": 0,
+     "ratio_to_fill": 0.0479,
+     "outer_w_px": 343.0,
+     "outer_pctW": 31.76,
+     "jitter_medians": [
+      15.0,
+      15.0,
+      15.0
+     ],
+     "status": "ok",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.07,
+     "widths": [
+      16,
+      14,
+      13,
+      12,
+      14,
+      15,
+      17,
+      19,
+      23
+     ],
+     "reject_counts": {
+      "run reaches scan end / no far side": 23,
+      "far side dark (< 4 px light)": 1,
+      "colour change inside run": 4,
+      "chin/neck sector": 20,
+      "corner of the fill": 6,
+      "on hull bridge (not fill edge)": 8,
+      "inside not fill": 1
+     },
+     "debug_png": "ring_evidence/23_s15_f1328.jpg"
+    }
+   ]
+  },
+  {
+   "shot": 16,
+   "start_f": 1361,
+   "end_f": 1387,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "strict_fill_pctW": 20.19,
+   "frame": 1374,
+   "box": [
+    740,
+    870,
+    990,
+    1110
+   ],
+   "note": "miner in beanie (218 px) vs hero 208 px; top scan on the teeth (excluded)",
+   "fill_w_px": 218,
+   "head_fill_pctW": 20.19,
+   "clean_scans": 0,
+   "median_px": null,
+   "iqr_px": null,
+   "p10_px": null,
+   "p90_px": null,
+   "lit_median_px": null,
+   "shaded_median_px": null,
+   "lit_n": null,
+   "shaded_n": null,
+   "ratio_to_fill": null,
+   "outer_w_px": null,
+   "outer_pctW": null,
+   "jitter_medians": [
+    null,
+    null,
+    null
+   ],
+   "status": "unreadable",
+   "debug_png": "ring_evidence/23_s16_f1374.jpg",
+   "tries": [
+    {
+     "frame": 1374,
+     "box": [
+      740,
+      870,
+      990,
+      1110
+     ],
+     "fill_w_px": 218,
+     "head_fill_pctW": 20.19,
+     "clean_scans": 0,
+     "median_px": null,
+     "iqr_px": null,
+     "p10_px": null,
+     "p90_px": null,
+     "lit_median_px": null,
+     "shaded_median_px": null,
+     "lit_n": null,
+     "shaded_n": null,
+     "ratio_to_fill": null,
+     "outer_w_px": null,
+     "outer_pctW": null,
+     "jitter_medians": [
+      null,
+      null,
+      null
+     ],
+     "status": "unreadable",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.136,
+     "widths": [],
+     "reject_counts": {
+      "run reaches scan end / no far side": 22,
+      "chin/neck sector": 24,
+      "corner of the fill": 7,
+      "on hull bridge (not fill edge)": 19
+     },
+     "debug_png": "ring_evidence/23_s16_f1374.jpg"
+    },
+    {
+     "frame": 1368,
+     "box": [
+      585,
+      876,
+      835,
+      1116
+     ],
+     "track_score": 0.414,
+     "status": "track failed"
+    },
+    {
+     "frame": 1380,
+     "box": [
+      559,
+      810,
+      809,
+      1050
+     ],
+     "track_score": 0.375,
+     "status": "track failed"
+    }
+   ]
+  },
+  {
+   "shot": 17,
+   "start_f": 1388,
+   "end_f": 1536,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "strict_fill_pctW": 49.72,
+   "frame": 1462,
+   "box": [
+    320,
+    760,
+    860,
+    1260
+   ],
+   "note": "rich man CU; dark tunnel on both sides, hat on top",
+   "fill_w_px": 537,
+   "head_fill_pctW": 49.72,
+   "clean_scans": 0,
+   "median_px": null,
+   "iqr_px": null,
+   "p10_px": null,
+   "p90_px": null,
+   "lit_median_px": null,
+   "shaded_median_px": null,
+   "lit_n": null,
+   "shaded_n": null,
+   "ratio_to_fill": null,
+   "outer_w_px": null,
+   "outer_pctW": null,
+   "jitter_medians": [
+    null,
+    null,
+    null
+   ],
+   "status": "unreadable",
+   "debug_png": "ring_evidence/23_s17_f1462.jpg",
+   "tries": [
+    {
+     "frame": 1462,
+     "box": [
+      320,
+      760,
+      860,
+      1260
+     ],
+     "fill_w_px": 537,
+     "head_fill_pctW": 49.72,
+     "clean_scans": 0,
+     "median_px": null,
+     "iqr_px": null,
+     "p10_px": null,
+     "p90_px": null,
+     "lit_median_px": null,
+     "shaded_median_px": null,
+     "lit_n": null,
+     "shaded_n": null,
+     "ratio_to_fill": null,
+     "outer_w_px": null,
+     "outer_pctW": null,
+     "jitter_medians": [
+      null,
+      null,
+      null
+     ],
+     "status": "unreadable",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.053,
+     "widths": [],
+     "reject_counts": {
+      "run reaches scan end / no far side": 27,
+      "far side dark (< 4 px light)": 3,
+      "chin/neck sector": 20,
+      "corner of the fill": 2,
+      "on hull bridge (not fill edge)": 20
+     },
+     "debug_png": "ring_evidence/23_s17_f1462.jpg"
+    },
+    {
+     "frame": 1425,
+     "box": [
+      363,
+      365,
+      903,
+      865
+     ],
+     "track_score": 0.29,
+     "status": "track failed"
+    },
+    {
+     "frame": 1499,
+     "box": [
+      244,
+      788,
+      784,
+      1288
+     ],
+     "track_score": 0.546,
+     "fill_w_px": 557,
+     "head_fill_pctW": 51.57,
+     "clean_scans": 0,
+     "median_px": null,
+     "iqr_px": null,
+     "p10_px": null,
+     "p90_px": null,
+     "lit_median_px": null,
+     "shaded_median_px": null,
+     "lit_n": null,
+     "shaded_n": null,
+     "ratio_to_fill": null,
+     "outer_w_px": null,
+     "outer_pctW": null,
+     "jitter_medians": [
+      null,
+      null,
+      null
+     ],
+     "status": "unreadable",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.081,
+     "widths": [],
+     "reject_counts": {
+      "run reaches scan end / no far side": 24,
+      "chin/neck sector": 16,
+      "on hull bridge (not fill edge)": 29,
+      "caption band": 1,
+      "corner of the fill": 2
+     },
+     "debug_png": "ring_evidence/23_s17_f1499.jpg"
+    }
+   ]
+  },
+  {
+   "shot": 18,
+   "start_f": 1537,
+   "end_f": 1555,
+   "strict_outline_px": "no character",
+   "strict_scans_px": [],
+   "strict_fill_pctW": "no character",
+   "frame": 1546,
+   "box": null,
+   "status": "no character",
+   "note": null
+  },
+  {
+   "shot": 19,
+   "start_f": 1556,
+   "end_f": 1613,
+   "strict_outline_px": "no character",
+   "strict_scans_px": [],
+   "strict_fill_pctW": "no character",
+   "frame": 1584,
+   "box": null,
+   "status": "no character",
+   "note": null
+  },
+  {
+   "shot": 20,
+   "start_f": 1614,
+   "end_f": 1640,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "strict_fill_pctW": 24.72,
+   "frame": 1627,
+   "box": [
+    340,
+    640,
+    580,
+    900
+   ],
+   "note": "rich man with monocle, hands on head [uncertain: fill row stops at the monocle side]",
+   "fill_w_px": 267,
+   "head_fill_pctW": 24.72,
+   "clean_scans": 4,
+   "median_px": 18.0,
+   "iqr_px": [
+    17.5,
+    18.75
+   ],
+   "p10_px": 16.6,
+   "p90_px": 20.1,
+   "lit_median_px": null,
+   "shaded_median_px": 18.0,
+   "lit_n": 0,
+   "shaded_n": 4,
+   "ratio_to_fill": 0.0674,
+   "outer_w_px": 303.0,
+   "outer_pctW": 28.06,
+   "jitter_medians": [
+    18.5,
+    17.5,
+    18.0
+   ],
+   "status": "unreadable",
+   "debug_png": "ring_evidence/23_s20_f1627.jpg",
+   "tries": [
+    {
+     "frame": 1627,
+     "box": [
+      340,
+      640,
+      580,
+      900
+     ],
+     "fill_w_px": 267,
+     "head_fill_pctW": 24.72,
+     "clean_scans": 4,
+     "median_px": 18.0,
+     "iqr_px": [
+      17.5,
+      18.75
+     ],
+     "p10_px": 16.6,
+     "p90_px": 20.1,
+     "lit_median_px": null,
+     "shaded_median_px": 18.0,
+     "lit_n": 0,
+     "shaded_n": 4,
+     "ratio_to_fill": 0.0674,
+     "outer_w_px": 303.0,
+     "outer_pctW": 28.06,
+     "jitter_medians": [
+      18.5,
+      17.5,
+      18.0
+     ],
+     "status": "unreadable",
+     "leak": true,
+     "fill_luma_gradient_mag": 0.142,
+     "widths": [
+      18,
+      16,
+      18,
+      21
+     ],
+     "reject_counts": {
+      "on hull bridge (not fill edge)": 13,
+      "corner of the fill": 10,
+      "run starts > 3 px out": 8,
+      "chin/neck sector": 18,
+      "run reaches scan end / no far side": 19
+     },
+     "debug_png": "ring_evidence/23_s20_f1627.jpg"
+    },
+    {
+     "frame": 1620,
+     "box": [
+      363,
+      655,
+      603,
+      915
+     ],
+     "track_score": 0.629,
+     "fill_w_px": 265,
+     "head_fill_pctW": 24.54,
+     "clean_scans": 0,
+     "median_px": null,
+     "iqr_px": null,
+     "p10_px": null,
+     "p90_px": null,
+     "lit_median_px": null,
+     "shaded_median_px": null,
+     "lit_n": null,
+     "shaded_n": null,
+     "ratio_to_fill": null,
+     "outer_w_px": null,
+     "outer_pctW": null,
+     "jitter_medians": [
+      null,
+      null,
+      null
+     ],
+     "status": "unreadable",
+     "leak": true,
+     "fill_luma_gradient_mag": 0.237,
+     "widths": [],
+     "reject_counts": {
+      "on hull bridge (not fill edge)": 20,
+      "run starts > 3 px out": 10,
+      "chin/neck sector": 17,
+      "run reaches scan end / no far side": 20,
+      "corner of the fill": 4,
+      "colour change inside run": 1
+     },
+     "debug_png": "ring_evidence/23_s20_f1620.jpg"
+    },
+    {
+     "frame": 1634,
+     "box": [
+      318,
+      645,
+      558,
+      905
+     ],
+     "track_score": 0.687,
+     "fill_w_px": 257,
+     "head_fill_pctW": 23.8,
+     "clean_scans": 0,
+     "median_px": null,
+     "iqr_px": null,
+     "p10_px": null,
+     "p90_px": null,
+     "lit_median_px": null,
+     "shaded_median_px": null,
+     "lit_n": null,
+     "shaded_n": null,
+     "ratio_to_fill": null,
+     "outer_w_px": null,
+     "outer_pctW": null,
+     "jitter_medians": [
+      33.0,
+      33.0,
+      33.0
+     ],
+     "status": "unreadable",
+     "leak": true,
+     "fill_luma_gradient_mag": 0.008,
+     "widths": [],
+     "reject_counts": {
+      "on hull bridge (not fill edge)": 20,
+      "corner of the fill": 7,
+      "run starts > 3 px out": 4,
+      "chin/neck sector": 16,
+      "run reaches scan end / no far side": 25
+     },
+     "debug_png": "ring_evidence/23_s20_f1634.jpg"
+    }
+   ]
+  },
+  {
+   "shot": 21,
+   "start_f": 1641,
+   "end_f": 1642,
+   "strict_outline_px": "no character",
+   "strict_scans_px": [],
+   "strict_fill_pctW": "no character",
+   "frame": 1641,
+   "box": null,
+   "status": "no character",
+   "note": null
+  },
+  {
+   "shot": 22,
+   "start_f": 1643,
+   "end_f": 1671,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    "x",
+    5,
+    "x"
+   ],
+   "strict_fill_pctW": 16.02,
+   "frame": 1657,
+   "box": [
+    310,
+    970,
+    490,
+    1130
+   ],
+   "note": "rich man running out of the dust (small)",
+   "fill_w_px": 173,
+   "head_fill_pctW": 16.02,
+   "clean_scans": 13,
+   "median_px": 11.0,
+   "iqr_px": [
+    10.0,
+    12.0
+   ],
+   "p10_px": 6.4,
+   "p90_px": 14.400000000000002,
+   "lit_median_px": 10.0,
+   "shaded_median_px": 12.0,
+   "lit_n": 5,
+   "shaded_n": 8,
+   "ratio_to_fill": 0.0636,
+   "outer_w_px": 195.0,
+   "outer_pctW": 18.06,
+   "jitter_medians": [
+    11.0,
+    11.0,
+    11.0
+   ],
+   "status": "ok",
+   "debug_png": "ring_evidence/23_s22_f1657.jpg",
+   "tries": [
+    {
+     "frame": 1657,
+     "box": [
+      310,
+      970,
+      490,
+      1130
+     ],
+     "fill_w_px": 173,
+     "head_fill_pctW": 16.02,
+     "clean_scans": 13,
+     "median_px": 11.0,
+     "iqr_px": [
+      10.0,
+      12.0
+     ],
+     "p10_px": 6.4,
+     "p90_px": 14.400000000000002,
+     "lit_median_px": 10.0,
+     "shaded_median_px": 12.0,
+     "lit_n": 5,
+     "shaded_n": 8,
+     "ratio_to_fill": 0.0636,
+     "outer_w_px": 195.0,
+     "outer_pctW": 18.06,
+     "jitter_medians": [
+      11.0,
+      11.0,
+      11.0
+     ],
+     "status": "ok",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.322,
+     "widths": [
+      26,
+      15,
+      12,
+      12,
+      12,
+      12,
+      11,
+      11,
+      10,
+      8,
+      10,
+      6,
+      4
+     ],
+     "reject_counts": {
+      "run reaches scan end / no far side": 12,
+      "colour change inside run": 5,
+      "far side dark (< 4 px light)": 15,
+      "chin/neck sector": 19,
+      "corner of the fill": 5,
+      "on hull bridge (not fill edge)": 3
+     },
+     "debug_png": "ring_evidence/23_s22_f1657.jpg"
+    }
+   ]
+  },
+  {
+   "shot": 23,
+   "start_f": 1672,
+   "end_f": 1832,
+   "strict_outline_px": "unreadable",
+   "strict_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "strict_fill_pctW": 41.11,
+   "frame": 1752,
+   "box": [
+    90,
+    650,
+    530,
+    1030
+   ],
+   "note": "rich man in front of gold vein",
+   "fill_w_px": 444,
+   "head_fill_pctW": 41.11,
+   "clean_scans": 4,
+   "median_px": 7.0,
+   "iqr_px": [
+    5.25,
+    9.0
+   ],
+   "p10_px": 3.9000000000000004,
+   "p90_px": 10.8,
+   "lit_median_px": null,
+   "shaded_median_px": 7.0,
+   "lit_n": 0,
+   "shaded_n": 4,
+   "ratio_to_fill": 0.0158,
+   "outer_w_px": 458.0,
+   "outer_pctW": 42.41,
+   "jitter_medians": [
+    7.0,
+    7.0,
+    7.0
+   ],
+   "status": "unreadable",
+   "debug_png": "ring_evidence/23_s23_f1752.jpg",
+   "tries": [
+    {
+     "frame": 1752,
+     "box": [
+      90,
+      650,
+      530,
+      1030
+     ],
+     "fill_w_px": 444,
+     "head_fill_pctW": 41.11,
+     "clean_scans": 4,
+     "median_px": 7.0,
+     "iqr_px": [
+      5.25,
+      9.0
+     ],
+     "p10_px": 3.9000000000000004,
+     "p90_px": 10.8,
+     "lit_median_px": null,
+     "shaded_median_px": 7.0,
+     "lit_n": 0,
+     "shaded_n": 4,
+     "ratio_to_fill": 0.0158,
+     "outer_w_px": 458.0,
+     "outer_pctW": 42.41,
+     "jitter_medians": [
+      7.0,
+      7.0,
+      7.0
+     ],
+     "status": "unreadable",
+     "leak": false,
+     "fill_luma_gradient_mag": 0.05,
+     "widths": [
+      12,
+      8,
+      3,
+      6
+     ],
+     "reject_counts": {
+      "run reaches scan end / no far side": 27,
+      "chin/neck sector": 20,
+      "corner of the fill": 4,
+      "on hull bridge (not fill edge)": 13,
+      "run starts > 3 px out": 2,
+      "far side dark (< 4 px light)": 1,
+      "colour change inside run": 1
+     },
+     "debug_png": "ring_evidence/23_s23_f1752.jpg"
+    },
+    {
+     "frame": 1712,
+     "box": [
+      490,
+      592,
+      930,
+      972
+     ],
+     "track_score": 0.36,
+     "status": "track failed"
+    },
+    {
+     "frame": 1792,
+     "box": [
+      530,
+      429,
+      970,
+      809
+     ],
+     "track_score": 0.333,
+     "status": "track failed"
+    }
+   ]
+  }
+ ],
+ "bucket_rule": "CU head_fill_pctW >= 35, MS 15-35, WS < 15",
+ "notes": "status ok = >= 8 of 72 clean scans and all 3 jittered boxes within 1 px of the base median; unreadable = < 8 clean; unstable = a jittered median differs by > 1 px. widths = clean scan widths (px). Known limit: near-black hair/hat bands/collars ending on a light background pass every automatic test; see OUTLINE_ring-measure.md for the shots seen contaminated on the debug images."
+}

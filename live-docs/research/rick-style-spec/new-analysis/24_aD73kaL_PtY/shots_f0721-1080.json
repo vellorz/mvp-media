@@ -1,0 +1,326 @@
+{
+ "video": "24_aD73kaL_PtY",
+ "range": [
+  721,
+  1080
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 733,
+   "len_f": 0,
+   "type": "hard",
+   "bridge": "none (white SUV rear chase -> green/white sheriff SUV side; same subject, different model)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 816,
+   "len_f": 0,
+   "type": "hard",
+   "bridge": "none",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 861,
+   "len_f": 0,
+   "type": "hard",
+   "bridge": "loose: neon sign upper-left in both shots",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 939,
+   "len_f": 0,
+   "type": "hard",
+   "bridge": "none (reverse angle, same tree+sign)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1070,
+   "len_f": 0,
+   "type": "hard",
+   "bridge": "none (same character, time jump)",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 688,
+   "end_frame": 732,
+   "complete_in_range": false,
+   "camera": "low chase behind receding car, slow steady",
+   "changes": {
+    "camera": 0,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 0
+   },
+   "longest_static_run_f": 9
+  },
+  {
+   "start_frame": 733,
+   "end_frame": 815,
+   "complete_in_range": true,
+   "camera": "truck left 733-754; ease-in-out push-in 755-785 to driver CU (peak f769); float 786-815",
+   "changes": {
+    "camera": 3,
+    "character": 1,
+    "face": 3,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 0
+  },
+  {
+   "start_frame": 816,
+   "end_frame": 860,
+   "complete_in_range": true,
+   "camera": "incoming ease-out drift 816-823; near-hold 824-841; ease-in push+truck right 842-860 into cut",
+   "changes": {
+    "camera": 2,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 5
+   },
+   "longest_static_run_f": 0
+  },
+  {
+   "start_frame": 861,
+   "end_frame": 938,
+   "complete_in_range": true,
+   "camera": "low-angle push+crane up 861-879; settle 880-891; pull-back+orbit right with slight roll 892-912; drift 913-938",
+   "changes": {
+    "camera": 4,
+    "character": 6,
+    "face": 3,
+    "prop_fx": 8
+   },
+   "longest_static_run_f": 0
+  },
+  {
+   "start_frame": 939,
+   "end_frame": 1069,
+   "complete_in_range": true,
+   "camera": "one-take: truck right 939-950; fast push 951-955; fast eased tilt-up+pull 966-985; slow descend 986-1009; crane-down push 1010-1037; hold 1040-1044; follow/drift 1045-1069",
+   "changes": {
+    "camera": 6,
+    "character": 6,
+    "face": 3,
+    "prop_fx": 11
+   },
+   "longest_static_run_f": 5
+  },
+  {
+   "start_frame": 1070,
+   "end_frame": 1080,
+   "complete_in_range": false,
+   "camera": "slow push-in (garage); shot continues to ~1102",
+   "changes": {
+    "camera": 1,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 0
+   },
+   "longest_static_run_f": 0
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 721,
+   "off": 729,
+   "text": "on."
+  },
+  {
+   "on": 730,
+   "off": 739,
+   "text": "He goes"
+  },
+  {
+   "on": 740,
+   "off": 754,
+   "text": "15"
+  },
+  {
+   "on": 755,
+   "off": 763,
+   "text": "miles"
+  },
+  {
+   "on": 764,
+   "off": 774,
+   "text": "an hour"
+  },
+  {
+   "on": 775,
+   "off": 779,
+   "text": "with"
+  },
+  {
+   "on": 780,
+   "off": 788,
+   "text": "both"
+  },
+  {
+   "on": 789,
+   "off": 796,
+   "text": "hands"
+  },
+  {
+   "on": 797,
+   "off": 801,
+   "text": "on the"
+  },
+  {
+   "on": 802,
+   "off": 813,
+   "text": "wheel"
+  },
+  {
+   "on": 814,
+   "off": 818,
+   "text": "and"
+  },
+  {
+   "on": 819,
+   "off": 832,
+   "text": "slams"
+  },
+  {
+   "on": 833,
+   "off": 842,
+   "text": "right"
+  },
+  {
+   "on": 843,
+   "off": 851,
+   "text": "into"
+  },
+  {
+   "on": 852,
+   "off": 856,
+   "text": "it."
+  },
+  {
+   "on": 857,
+   "off": 861,
+   "text": "He"
+  },
+  {
+   "on": 862,
+   "off": 873,
+   "text": "climbs"
+  },
+  {
+   "on": 874,
+   "off": 879,
+   "text": "out"
+  },
+  {
+   "on": 880,
+   "off": 900,
+   "text": "furious,"
+  },
+  {
+   "on": 901,
+   "off": 912,
+   "text": "grabs"
+  },
+  {
+   "on": 913,
+   "off": 922,
+   "text": "an axe"
+  },
+  {
+   "on": 923,
+   "off": 927,
+   "text": "off"
+  },
+  {
+   "on": 928,
+   "off": 936,
+   "text": "the tow"
+  },
+  {
+   "on": 937,
+   "off": 945,
+   "text": "truck"
+  },
+  {
+   "on": 946,
+   "off": 949,
+   "text": "and"
+  },
+  {
+   "on": 950,
+   "off": 961,
+   "text": "chops"
+  },
+  {
+   "on": 962,
+   "off": 971,
+   "text": "the thing"
+  },
+  {
+   "on": 972,
+   "off": 981,
+   "text": "down."
+  },
+  {
+   "on": 982,
+   "off": 987,
+   "text": "While"
+  },
+  {
+   "on": 988,
+   "off": 996,
+   "text": "the tow"
+  },
+  {
+   "on": 997,
+   "off": 1003,
+   "text": "truck"
+  },
+  {
+   "on": 1004,
+   "off": 1009,
+   "text": "guy"
+  },
+  {
+   "on": 1010,
+   "off": 1020,
+   "text": "watches"
+  },
+  {
+   "on": 1021,
+   "off": 1024,
+   "text": "his"
+  },
+  {
+   "on": 1025,
+   "off": 1033,
+   "text": "whole"
+  },
+  {
+   "on": 1034,
+   "off": 1047,
+   "text": "business"
+  },
+  {
+   "on": 1048,
+   "off": 1055,
+   "text": "fall"
+  },
+  {
+   "on": 1056,
+   "off": 1067,
+   "text": "over."
+  },
+  {
+   "on": 1068,
+   "off": 1071,
+   "text": "The"
+  },
+  {
+   "on": 1072,
+   "off": 1083,
+   "text": "second"
+  }
+ ]
+}

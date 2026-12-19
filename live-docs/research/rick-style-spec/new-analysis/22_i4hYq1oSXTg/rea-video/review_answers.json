@@ -1,0 +1,1053 @@
+{
+ "by": "opus-synthesis",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-4.80",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.13,
+    "ai_video": 0.01,
+    "live_action": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D CG set geometry with rigid perspective-correct parallax under smooth virtual camera moves (no shake except authored FX shake)",
+    "Characters are flat 2D toon cards: white round heads, thick dark ink outline 10-18 px at 1080 wide, flat colour fills, face parts swapped as whole drawings",
+    "Painted/ink set textures (mortar lines 3-7 px, crack strokes) on box geometry; no sensor noise structure, the 'noise' the tool measured is painted texture + compression",
+    "Line work stable frame to frame (no AI boiling), text in captions perfectly clean",
+    "Joins: one cross-dissolve out at f140 (9 f); camera beats 6 inside one take"
+   ],
+   "description": "Hook: sunny fort courtyard. Camera starts tight on the inventor (white round head, brown hair, white headband, crimson diamond-quilted coat) drilling holes into a long wooden board, smear frames on the drill (f58-59), then a fast in-shot whip-crane (f61-78) up and out to reveal the valley with the enemy army marching; dissolve with the enemy general under a parasol (f140-148).",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a strange action stated with an exact number, then reveal the threat that makes it urgent."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "2D toon character cards with thick black ink outlines and white round heads inside a painted low-poly 3D medieval fort, saturated sky, vertical 9:16. Medium close-up, slightly high angle, inventor at left third drilling a long plank",
+    "video_prompt": "Medium close-up, slightly high angle, inventor at left third drilling a long plank; camera holds 1.5 s then whips up and back in a crane move to a high wide view of a valley with an army marching toward the fort.",
+    "video_prompt_en": "Medium close-up, slightly high angle, inventor at left third drilling a long plank; camera holds 1.5 s then whips up and back in a crane move to a high wide view of a valley with an army marching toward the fort."
+   },
+   "aspects": {},
+   "performance": {
+    "who": "A",
+    "emotion": "focused",
+    "intensity": "mid",
+    "face": "eyes narrowed down at the board, mouth pressed flat",
+    "body": "leans over the board, both hands on a hand drill, shoulders pumping",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "drilling, eyes down"
+     },
+     {
+      "t": 2.0,
+      "state": "camera leaves him, army in the valley"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes narrowed on the board, mouth pressed flat, leaning in and pumping a hand drill; at 2 s the camera cranes away to the marching army"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "4.80-36.87",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.13,
+    "ai_video": 0.01,
+    "live_action": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D CG set geometry with rigid perspective-correct parallax under smooth virtual camera moves (no shake except authored FX shake)",
+    "Characters are flat 2D toon cards: white round heads, thick dark ink outline 10-18 px at 1080 wide, flat colour fills, face parts swapped as whole drawings",
+    "Painted/ink set textures (mortar lines 3-7 px, crack strokes) on box geometry; no sensor noise structure, the 'noise' the tool measured is painted texture + compression",
+    "Line work stable frame to frame (no AI boiling), text in captions perfectly clean",
+    "Hides 5 verified cross-dissolves at f174, f236, f389, f424 and f866 (day to rainy night)",
+    "Night shot has crushed blacks (luma 0.21, p98 0.749 at f960) and 2-3 px rim strokes"
+   ],
+   "description": "Merged by the tool: our shots 2-7 (4.8-36.87 s). 2: dust puff becomes a round head, soldiers in the courtyard sharpening swords (1.2 s). 3: soldiers at whetstones, head-to-head dissolve. 4: inventor in a sunbeam corner still drilling; the commander (silver dome helmet, red crest, navy studded brigandine) asks his lip-synced question 'are we fighting them or grating cheese?' with a locked camera f305-371. 5: two-shot, inventor blinks at the commander. 6: one continuous 14.7 s take (f429-870, about 10 camera beats): he bolts the board onto a cart, twists rope through all 82 holes, a soldier reaches for it, the inventor's rage FX (veins, red face), a 1-frame slap smear at f778, a magenta shockwave ring f779-782 with screen shake f776-781, crane-up so the whole fort reacts. 7: rainy night on the rampart (7.8 s): he throws his crimson coat over the cart like an umbrella and says his own lip-synced line 'One drop gets in there and we're all dead.'",
+   "narrative": {
+    "role": "context",
+    "point": "Build the odd preparation step by step while doubters mock it, then let the hero defend it fiercely."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "2D toon character cards with thick black ink outlines and white round heads inside a painted low-poly 3D medieval fort, saturated sky, vertical 9:16. Sequence of dissolved shots in a sunny fort courtyard then a rainy night rampart",
+    "video_prompt": "Sequence of dissolved shots in a sunny fort courtyard then a rainy night rampart; the inventor bolts a drilled plank onto a cart and threads a rope through every hole; a soldier reaches and gets slapped with a shockwave ring; at night he throws his coat over the cart.",
+    "video_prompt_en": "Sequence of dissolved shots in a sunny fort courtyard then a rainy night rampart; the inventor bolts a drilled plank onto a cart and threads a rope through every hole; a soldier reaches and gets slapped with a shockwave ring; at night he throws his coat over the cart."
+   },
+   "aspects": {},
+   "performance": {
+    "who": "A, B, D",
+    "emotion": "angry",
+    "intensity": "high",
+    "face": "A: eyes closed and reopened on the commander's question (f404-413); in shot 6 brows crushed down, red face, popping veins, mouth wide open on the slap; B: mouth lip-synced to the quoted question",
+    "body": "A drills, carries the board, threads rope, swings an arm in a slap at f778; throws the coat over the cart at f916-936",
+    "arc": [
+     {
+      "t": 4.6,
+      "state": "commander asks his question, mouth moving"
+     },
+     {
+      "t": 20.5,
+      "state": "soldier reaches, A's face turns red with vein FX"
+     },
+     {
+      "t": 21.1,
+      "state": "slap smear and shockwave ring"
+     },
+     {
+      "t": 25.7,
+      "state": "rainy night, A throws coat over the cart"
+     },
+     {
+      "t": 29.3,
+      "state": "A speaks his own line, lip-synced"
+     }
+    ],
+    "voice": "Two in-picture quoted lines voiced by the narrator with lip-sync: the commander's question (f313-361) and the inventor's line (f1024-1081)",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "commander's mouth moves on his question while the camera stays locked; later the inventor's brows crush down, red face with vein marks, he slaps a soldier's hand in one smeared frame and a ring bursts out; at night he throws his coat over the cart and speaks"
+   },
+   "split_suggestion": {
+    "cuts": [
+     5.983,
+     7.933,
+     13.033,
+     14.283,
+     29.0
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d",
+     "cg_3d",
+     "cg_3d",
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "Six shots joined by cross-dissolves (dust puff to head, head to head, commander head, the board itself, inventor held in place day to rainy night); every segment is 3D CG set + 2D toon character cards"
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "36.87-39.10",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.13,
+    "ai_video": 0.01,
+    "live_action": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D CG set geometry with rigid perspective-correct parallax under smooth virtual camera moves (no shake except authored FX shake)",
+    "Characters are flat 2D toon cards: white round heads, thick dark ink outline 10-18 px at 1080 wide, flat colour fills, face parts swapped as whole drawings",
+    "Painted/ink set textures (mortar lines 3-7 px, crack strokes) on box geometry; no sensor noise structure, the 'noise' the tool measured is painted texture + compression",
+    "Line work stable frame to frame (no AI boiling), text in captions perfectly clean",
+    "Same-subject dissolve from night at f1100 (10 f); 1-frame jolt at f1138 as ladders land"
+   ],
+   "description": "Our shot 8: same cart on the rampart at dawn, ladders slam against the walls (2.3 s), dissolve from the night take.",
+   "narrative": {
+    "role": "turn",
+    "point": "Cut the waiting short: the attack starts the next morning."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "2D toon character cards with thick black ink outlines and white round heads inside a painted low-poly 3D medieval fort, saturated sky, vertical 9:16. Wide slightly high angle on a stone rampart at dawn, coat-covered cart in the middle, siege ladders swing up and slam against the wall top.",
+    "video_prompt": "Wide slightly high angle on a stone rampart at dawn, coat-covered cart in the middle, siege ladders swing up and slam against the wall top.",
+    "video_prompt_en": "Wide slightly high angle on a stone rampart at dawn, coat-covered cart in the middle, siege ladders swing up and slam against the wall top."
+   },
+   "aspects": {},
+   "performance": null
+  },
+  {
+   "id": "shot_004",
+   "time": "39.10-40.47",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.13,
+    "ai_video": 0.01,
+    "live_action": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D CG set geometry with rigid perspective-correct parallax under smooth virtual camera moves (no shake except authored FX shake)",
+    "Characters are flat 2D toon cards: white round heads, thick dark ink outline 10-18 px at 1080 wide, flat colour fills, face parts swapped as whole drawings",
+    "Painted/ink set textures (mortar lines 3-7 px, crack strokes) on box geometry; no sensor noise structure, the 'noise' the tool measured is painted texture + compression",
+    "Line work stable frame to frame (no AI boiling), text in captions perfectly clean",
+    "Thematic dissolve f1171 (5 f)"
+   ],
+   "description": "Our shot 9: enemy army charges across the field with spiked helmets and chevron shields (1.37 s); thematic join from the coat 'umbrella' to the enemy general's parasol.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the enemy committing to the charge."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "2D toon character cards with thick black ink outlines and white round heads inside a painted low-poly 3D medieval fort, saturated sky, vertical 9:16. Low wide angle on a field, rows of yellow-tunic soldiers with spiked helmets and shields charge toward camera.",
+    "video_prompt": "Low wide angle on a field, rows of yellow-tunic soldiers with spiked helmets and shields charge toward camera.",
+    "video_prompt_en": "Low wide angle on a field, rows of yellow-tunic soldiers with spiked helmets and shields charge toward camera."
+   },
+   "aspects": {},
+   "performance": null
+  },
+  {
+   "id": "shot_005",
+   "time": "40.47-43.43",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.13,
+    "ai_video": 0.01,
+    "live_action": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D CG set geometry with rigid perspective-correct parallax under smooth virtual camera moves (no shake except authored FX shake)",
+    "Characters are flat 2D toon cards: white round heads, thick dark ink outline 10-18 px at 1080 wide, flat colour fills, face parts swapped as whole drawings",
+    "Painted/ink set textures (mortar lines 3-7 px, crack strokes) on box geometry; no sensor noise structure, the 'noise' the tool measured is painted texture + compression",
+    "Line work stable frame to frame (no AI boiling), text in captions perfectly clean",
+    "Dissolve in at f1210 (9 f), not a zoom",
+    "Outline measured 15-18 px at the chin on f1290, head 34.7 % of width"
+   ],
+   "description": "Our shot 10: line of fort soldiers screaming at the inventor, mouths flapping although the line is not quoted (f1219-1270), the inventor calm in the middle; tool called the dissolve in a 'zoom'.",
+   "narrative": {
+    "role": "info",
+    "point": "Raise pressure: everyone panics and the hero does nothing."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "2D toon character cards with thick black ink outlines and white round heads inside a painted low-poly 3D medieval fort, saturated sky, vertical 9:16. Medium shot, eye level, inventor centred between soldiers",
+    "video_prompt": "Medium shot, eye level, inventor centred between soldiers; soldiers shout and lean in, inventor stays still, slow push-in.",
+    "video_prompt_en": "Medium shot, eye level, inventor centred between soldiers; soldiers shout and lean in, inventor stays still, slow push-in."
+   },
+   "aspects": {},
+   "performance": {
+    "who": "A, D",
+    "emotion": "nervous",
+    "intensity": "high",
+    "face": "D: mouths wide open and flapping, eyes wide; A: eyes half closed, mouth flat",
+    "body": "soldiers lean toward A and point; A stands still",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "row of soldiers with wide eyes and open flapping mouths lean in toward the inventor, who stands still with half-closed eyes and a flat mouth"
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "43.43-45.10",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.13,
+    "ai_video": 0.01,
+    "live_action": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D CG set geometry with rigid perspective-correct parallax under smooth virtual camera moves (no shake except authored FX shake)",
+    "Characters are flat 2D toon cards: white round heads, thick dark ink outline 10-18 px at 1080 wide, flat colour fills, face parts swapped as whole drawings",
+    "Painted/ink set textures (mortar lines 3-7 px, crack strokes) on box geometry; no sensor noise structure, the 'noise' the tool measured is painted texture + compression",
+    "Line work stable frame to frame (no AI boiling), text in captions perfectly clean",
+    "Dissolve in at f1301 (6 f), heads row to army band"
+   ],
+   "description": "Our shot 11: inventor watching the army approach over the parapet, close (1.75 s); held 20 frames with only small changes.",
+   "narrative": {
+    "role": "info",
+    "point": "Hold on the calm hero while the danger closes in."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "2D toon character cards with thick black ink outlines and white round heads inside a painted low-poly 3D medieval fort, saturated sky, vertical 9:16. Medium close-up, eye level, inventor at the parapet looking off frame, enemy army blurred beyond.",
+    "video_prompt": "Medium close-up, eye level, inventor at the parapet looking off frame, enemy army blurred beyond.",
+    "video_prompt_en": "Medium close-up, eye level, inventor at the parapet looking off frame, enemy army blurred beyond."
+   },
+   "aspects": {},
+   "performance": {
+    "who": "A",
+    "emotion": "calm",
+    "intensity": "low",
+    "face": "eyes level, looking off toward the army, mouth closed",
+    "body": "still, hands on the parapet",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes level looking off to the side, mouth closed, hands resting on the parapet"
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "45.10-48.43",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.13,
+    "ai_video": 0.01,
+    "live_action": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D CG set geometry with rigid perspective-correct parallax under smooth virtual camera moves (no shake except authored FX shake)",
+    "Characters are flat 2D toon cards: white round heads, thick dark ink outline 10-18 px at 1080 wide, flat colour fills, face parts swapped as whole drawings",
+    "Painted/ink set textures (mortar lines 3-7 px, crack strokes) on box geometry; no sensor noise structure, the 'noise' the tool measured is painted texture + compression",
+    "Line work stable frame to frame (no AI boiling), text in captions perfectly clean",
+    "Hides the helmets-to-helmets dissolve at f1405 (6 f)"
+   ],
+   "description": "Merged by the tool: our shots 12 and 13. 12: high wide over the packed enemy army, truck move past banners (1.7 s). 13: closer on helmets and teeth of the front rank (1.5 s).",
+   "narrative": {
+    "role": "info",
+    "point": "Show the enemy packed tight, the condition the payoff needs."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "2D toon character cards with thick black ink outlines and white round heads inside a painted low-poly 3D medieval fort, saturated sky, vertical 9:16. High wide angle over a dense crowd of soldiers with banners, camera trucks sideways",
+    "video_prompt": "High wide angle over a dense crowd of soldiers with banners, camera trucks sideways; then closer on the front rank's helmets and bared teeth.",
+    "video_prompt_en": "High wide angle over a dense crowd of soldiers with banners, camera trucks sideways; then closer on the front rank's helmets and bared teeth."
+   },
+   "aspects": {},
+   "performance": null,
+   "split_suggestion": {
+    "cuts": [
+     46.9
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "Two shots joined by a helmets-to-helmets dissolve: wide crowd truck, then closer front rank"
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "48.43-50.77",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.13,
+    "ai_video": 0.01,
+    "live_action": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D CG set geometry with rigid perspective-correct parallax under smooth virtual camera moves (no shake except authored FX shake)",
+    "Characters are flat 2D toon cards: white round heads, thick dark ink outline 10-18 px at 1080 wide, flat colour fills, face parts swapped as whole drawings",
+    "Painted/ink set textures (mortar lines 3-7 px, crack strokes) on box geometry; no sensor noise structure, the 'noise' the tool measured is painted texture + compression",
+    "Line work stable frame to frame (no AI boiling), text in captions perfectly clean",
+    "Dissolve in at f1450 (7 f)",
+    "Costume change: crimson coat off, cream tunic underneath"
+   ],
+   "description": "Our shot 14: inventor rips off his coat to reveal the cart and lights the rope (2.4 s). The OCR '百福' is not text: it is in-scene shapes.",
+   "narrative": {
+    "role": "turn",
+    "point": "The hero finally acts at the last possible moment."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "2D toon character cards with thick black ink outlines and white round heads inside a painted low-poly 3D medieval fort, saturated sky, vertical 9:16. Medium shot, inventor beside the cart on the rampart",
+    "video_prompt": "Medium shot, inventor beside the cart on the rampart; he pulls the cover off in one sweep and lights the rope end with a torch.",
+    "video_prompt_en": "Medium shot, inventor beside the cart on the rampart; he pulls the cover off in one sweep and lights the rope end with a torch."
+   },
+   "aspects": {},
+   "performance": {
+    "who": "A",
+    "emotion": "determined",
+    "intensity": "high",
+    "face": "eyes narrowed, mouth set",
+    "body": "pulls the coat off in one arm sweep, bends and lights the fuse",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "grabs coat"
+     },
+     {
+      "t": 1.0,
+      "state": "coat off, lights rope"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes narrowed, mouth set; he sweeps the coat off the cart with one arm, then bends and lights the rope"
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "50.77-60.40",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.13,
+    "ai_video": 0.01,
+    "live_action": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D CG set geometry with rigid perspective-correct parallax under smooth virtual camera moves (no shake except authored FX shake)",
+    "Characters are flat 2D toon cards: white round heads, thick dark ink outline 10-18 px at 1080 wide, flat colour fills, face parts swapped as whole drawings",
+    "Painted/ink set textures (mortar lines 3-7 px, crack strokes) on box geometry; no sensor noise structure, the 'noise' the tool measured is painted texture + compression",
+    "Line work stable frame to frame (no AI boiling), text in captions perfectly clean",
+    "Hides the same-cart dissolve at f1757 (5 f)",
+    "Macro fly-through f1530-1756 has no joins (spike scan clean)"
+   ],
+   "description": "Merged by the tool: our shots 15 and 16. 15: 7.8 s macro fly-through following the spark racing along the rope through the holes under the cart (about 11 camera beats, no characters). 16: cart with 82 rods now rockets, heads of the soldiers reacting (1.8 s).",
+   "narrative": {
+    "role": "payoff",
+    "point": "Reveal what the holes were for by following the spark."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "2D toon character cards with thick black ink outlines and white round heads inside a painted low-poly 3D medieval fort, saturated sky, vertical 9:16. Macro low angle under a wooden cart, camera flies along a burning fuse as the spark races through drilled holes",
+    "video_prompt": "Macro low angle under a wooden cart, camera flies along a burning fuse as the spark races through drilled holes; then wide on the cart bristling with rockets.",
+    "video_prompt_en": "Macro low angle under a wooden cart, camera flies along a burning fuse as the spark races through drilled holes; then wide on the cart bristling with rockets."
+   },
+   "aspects": {},
+   "performance": {
+    "who": "D",
+    "emotion": "surprised",
+    "intensity": "mid",
+    "face": "eyes wide, mouths open",
+    "body": "lean back from the cart",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "soldiers with wide eyes and open mouths lean back from the cart"
+   },
+   "split_suggestion": {
+    "cuts": [
+     58.617
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "Long macro spark fly-through, then dissolve to the cart and reacting soldiers"
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "60.40-66.83",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.13,
+    "ai_video": 0.01,
+    "live_action": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D CG set geometry with rigid perspective-correct parallax under smooth virtual camera moves (no shake except authored FX shake)",
+    "Characters are flat 2D toon cards: white round heads, thick dark ink outline 10-18 px at 1080 wide, flat colour fills, face parts swapped as whole drawings",
+    "Painted/ink set textures (mortar lines 3-7 px, crack strokes) on box geometry; no sensor noise structure, the 'noise' the tool measured is painted texture + compression",
+    "Line work stable frame to frame (no AI boiling), text in captions perfectly clean",
+    "Hides dissolves at f1908 (8 f) and f1961 (7 f); the dissolve in at f1811 is not a zoom",
+    "Finale sets are clean CG with no ink lines",
+    "1-frame FX pop at f1975"
+   ],
+   "description": "Merged by the tool: our shots 17-19. 17: all rockets blast off the cart, smoke-trail lattice over the army (3.3 s). 18: explosions on the packed army, fireball (1.75 s). 19: inventor close, satisfied, final fireball behind; ends 0.63 s after the last word. The caption 'the card' (f1836-1845) is a typo for 'cart'.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Pay off the setup: every one of them hits because the enemy is packed tight."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "2D toon character cards with thick black ink outlines and white round heads inside a painted low-poly 3D medieval fort, saturated sky, vertical 9:16. Wide low angle: dozens of rockets launch off a cart in a smoke-trail lattice and rain on a packed army",
+    "video_prompt": "Wide low angle: dozens of rockets launch off a cart in a smoke-trail lattice and rain on a packed army; then a close-up of the inventor with a small smile as a fireball blooms behind.",
+    "video_prompt_en": "Wide low angle: dozens of rockets launch off a cart in a smoke-trail lattice and rain on a packed army; then a close-up of the inventor with a small smile as a fireball blooms behind."
+   },
+   "aspects": {},
+   "performance": {
+    "who": "A",
+    "emotion": "proud",
+    "intensity": "mid",
+    "face": "eyes half closed, small smile",
+    "body": "stands still facing camera",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes half closed, a small smile, standing still facing camera while a fireball blooms behind"
+   },
+   "split_suggestion": {
+    "cuts": [
+     63.7,
+     65.45
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "Rocket launch, explosions on the army, inventor close-up; joined by smoke-trail and fireball-to-fireball dissolves"
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Virtual camera in a 3D scene: continuous glides, cranes, trucks, push-ins; 19 shots, all joined by cross-dissolves; 2 long takes (14.7 s, 7.8 s)",
+   "gear_guess": "3D package with 2D card characters (camera moves on keyframed curves); no physical camera"
+  },
+  "lighting": {
+   "lighting_overall": "Bright CG sun key with painted soft shadows by day; blue night with rim strokes; clean CG lighting in the finale"
+  },
+  "grade": {
+   "grade_overall": "High saturation, warm day / cold night, crushed blacks in grass and night shots (p2 0.018-0.032)"
+  },
+  "editing": {
+   "editing": "Cross-dissolves only (18, median 7 f, 4-13 f), 39 % shape or position matched; join rate alternates between 0 and about 4.5 per 10 s; word-by-word burned captions 2.8 swaps/s"
+  },
+  "format": {
+   "format": "Vertical 9:16 narrated cartoon story short, 66.9 s, AI-sounding narrator VO, constant music bed with two swells"
+  }
+ },
+ "story": {
+  "summary": "A 67 s cartoon history story: a soldier drills 82 holes into a plank while his fort mocks him, and the payoff reveals a rocket cart that wipes out a tightly packed army.",
+  "hook": "0-4.8 s: the first word is the action plus an exact number ('He drilled 82 holes into the wood') over a tight drilling shot, then an in-shot whip-crane at 2.0-2.6 s reveals the army marching on the fort, so the strange act and the threat land in one take.",
+  "highlights": [
+   "0 s: exact number (82) in the first sentence, repeated at 52 s and 59.8 s, makes the payoff countable",
+   "20-27 s: one 14.7 s take escalates from building to the slap with rage FX, shockwave ring and screen shake; the music swells to 6.7 dB under the VO at 25.5 s, the only swell before the finale",
+   "34 s: the hero speaks his own lip-synced line, the second quoted line, giving the 'mad' behaviour a stake",
+   "50.6-66.9 s: the reveal is held back to 75 % of runtime, a 7.8 s macro fly-through follows the spark, and the music rises to 6.8 dB under the VO for the rocket payoff; video ends 0.63 s after the last word"
+  ]
+ },
+ "cast": {
+  "style": "2D toon character cards (white round heads, thick 10-18 px ink outlines, flat fills with textured costumes) in a saturated 3D CG medieval fort with painted ink textures; clean CG in the finale",
+  "characters": [
+   {
+    "id": "A",
+    "name": "the inventor",
+    "kind": "cartoon",
+    "look": "white round head, brown hair, white headband, crimson/magenta diamond-quilted coat; under it a cream tunic with belt, hammer and pouch",
+    "role": "hero",
+    "voice": "narrator voice with lip-sync on his own line",
+    "shots": [
+     1,
+     2,
+     5,
+     6,
+     8,
+     10
+    ]
+   },
+   {
+    "id": "B",
+    "name": "the commander",
+    "kind": "cartoon",
+    "look": "silver dome helmet with red crest plume, navy brigandine with gold studs, beard bib, red skirt",
+    "role": "doubter",
+    "voice": "narrator voice, lip-synced on his question",
+    "shots": [
+     2
+    ]
+   },
+   {
+    "id": "C",
+    "name": "the enemy general",
+    "kind": "cartoon",
+    "look": "black horned kabuto, dark lamellar bell coat, under a parasol on a palanquin-cart",
+    "role": "antagonist",
+    "voice": "",
+    "shots": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "D",
+    "name": "fort soldiers",
+    "kind": "cartoon",
+    "look": "green-tunic kettle-helmet soldier, chainmail pair, bearded soldier, blond blue-tunic soldier, scholar with glasses, turbaned soldier",
+    "role": "chorus of doubters",
+    "voice": "",
+    "shots": [
+     2,
+     5,
+     9
+    ]
+   },
+   {
+    "id": "E",
+    "name": "enemy army",
+    "kind": "cartoon",
+    "look": "yellow tunics with a black boar emblem, chevron shields, spiked helmets",
+    "role": "threat / target",
+    "voice": "",
+    "shots": [
+     1,
+     4,
+     7,
+     10
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "fort courtyard",
+    "when": "day",
+    "look": "sandstone walls with ink mortar lines, sunbeam corner",
+    "shots": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "valley below the fort",
+    "when": "day",
+    "look": "green hills, marching army",
+    "shots": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": "S3",
+    "where": "rampart",
+    "when": "rainy night",
+    "look": "blue, crushed blacks, rain streaks, rim strokes",
+    "shots": [
+     2
+    ]
+   },
+   {
+    "id": "S4",
+    "where": "rampart",
+    "when": "dawn and day",
+    "look": "sandstone floor, ladders, parapet",
+    "shots": [
+     3,
+     5,
+     6,
+     8
+    ]
+   },
+   {
+    "id": "S5",
+    "where": "field / enemy army",
+    "when": "day",
+    "look": "dense crowd, banners",
+    "shots": [
+     4,
+     7,
+     10
+    ]
+   },
+   {
+    "id": "S6",
+    "where": "under the cart (macro)",
+    "when": "day",
+    "look": "wood grain, rope, spark",
+    "shots": [
+     9
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "drilled plank / rocket cart",
+    "note": "82 holes, rope threaded through them, later 82 rockets",
+    "shots": [
+     1,
+     2,
+     3,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "name": "crimson coat",
+    "note": "used as an umbrella over the cart",
+    "shots": [
+     2,
+     8
+    ]
+   },
+   {
+    "name": "rope / fuse",
+    "note": "lit at the turn",
+    "shots": [
+     2,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": false,
+    "what": "the cart wheel inside the 3D scene, not an overlay"
+   }
+  ],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_002",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_003",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_004",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_005",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_006",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_007",
+    "kind": "scene"
+   },
+   {
+    "id": "text_008",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_009",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_010",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_011",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_012",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_013",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_014",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_015",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_016",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_017",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_018",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_019",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_020",
+    "kind": "scene"
+   },
+   {
+    "id": "text_021",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_022",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_023",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_024",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_025",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_026",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_027",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_028",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_029",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_030",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_031",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_032",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_033",
+    "kind": "scene"
+   },
+   {
+    "id": "text_034",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_035",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_036",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_037",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_038",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_039",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_040",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_041",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_042",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_043",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_044",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_045",
+    "kind": "scene"
+   },
+   {
+    "id": "text_046",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_047",
+    "kind": "scene"
+   },
+   {
+    "id": "text_048",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_049",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_050",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_051",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_052",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_053",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_054",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_055",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_056",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_057",
+    "kind": "scene"
+   },
+   {
+    "id": "text_058",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_059",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_060",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_061",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_062",
+    "kind": "scene"
+   },
+   {
+    "id": "text_063",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_064",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_065",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_066",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_067",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_068",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_069",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_070",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_071",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_072",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_073",
+    "kind": "scene"
+   },
+   {
+    "id": "text_074",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_075",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_076",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_077",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_078",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_079",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_080",
+    "kind": "scene"
+   }
+  ],
+  "missed": []
+ }
+}

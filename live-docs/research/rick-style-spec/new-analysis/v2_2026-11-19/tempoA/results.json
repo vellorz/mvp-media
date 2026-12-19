@@ -1,0 +1,611 @@
+{
+ "21_e9NoHjAXYIY": {
+  "tempo_class": "no stable tempo",
+  "tempo_bpm": 68.7,
+  "family_estimates": {
+   "ACF_comb": 103.16,
+   "DFT_comb": 67.91,
+   "families_agree": false
+  },
+  "other_candidates": [],
+  "weaker_peaks_info": [
+   {
+    "bpm": 103.13,
+    "strength": 0.817,
+    "ratio": 1.501
+   },
+   {
+    "bpm": 74.12,
+    "strength": 0.566,
+    "ratio": 1.079
+   },
+   {
+    "bpm": 64.5,
+    "strength": 0.53,
+    "ratio": 0.939
+   },
+   {
+    "bpm": 98.76,
+    "strength": 0.51,
+    "ratio": 1.438
+   },
+   {
+    "bpm": 137.53,
+    "strength": 0.473,
+    "ratio": 2.002
+   }
+  ],
+  "windows_within_1.5pct_share": 0.231,
+  "stable": false,
+  "drums_stem_rms_dbfs": -47.9,
+  "bass_stem_rms_dbfs": -44.7,
+  "key_signature": "G major / E minor",
+  "signature_margin": 0.0301,
+  "tonic": "E",
+  "mode": "minor",
+  "tonic_evidence": {
+   "votes": {
+    "bass_pc_weight": -0.576,
+    "bass_pc_strong_beats": -0.285,
+    "chord_duration": -1.0,
+    "chord_arrivals": -1.0,
+    "first_chord": 0.0,
+    "last_chord": 0.0
+   },
+   "total": -2.504,
+   "raw": {
+    "bass_pc_weight": [
+     0.0398,
+     0.1481
+    ],
+    "bass_pc_strong_beats": [
+     0.0422,
+     0.0758
+    ],
+    "chord_duration_I_vs_vi": [
+     0.0,
+     0.1972
+    ],
+    "first_chord_degree": 3,
+    "last_chord_degree_if_complete": 3,
+    "median_chord_run_beats": 3.0,
+    "chord_arrivals_I_vs_vi": [
+     0.0,
+     6.0
+    ]
+   }
+  }
+ },
+ "22_i4hYq1oSXTg": {
+  "tempo_class": "no stable tempo",
+  "tempo_bpm": 77.4,
+  "family_estimates": {
+   "ACF_comb": 180.0,
+   "DFT_comb": 77.42,
+   "families_agree": false
+  },
+  "other_candidates": [],
+  "weaker_peaks_info": [
+   {
+    "bpm": 80.63,
+    "strength": 0.643,
+    "ratio": 1.041
+   },
+   {
+    "bpm": 113.54,
+    "strength": 0.405,
+    "ratio": 1.467
+   },
+   {
+    "bpm": 60.51,
+    "strength": 0.377,
+    "ratio": 0.782
+   },
+   {
+    "bpm": 103.27,
+    "strength": 0.34,
+    "ratio": 1.334
+   },
+   {
+    "bpm": 64.9,
+    "strength": 0.303,
+    "ratio": 0.838
+   }
+  ],
+  "windows_within_1.5pct_share": 0.286,
+  "stable": false,
+  "drums_stem_rms_dbfs": -39.4,
+  "bass_stem_rms_dbfs": -42.2,
+  "key_signature": "F major / D minor",
+  "signature_margin": 0.0526,
+  "tonic": "D",
+  "mode": "minor",
+  "tonic_evidence": {
+   "votes": {
+    "bass_pc_weight": -0.322,
+    "bass_pc_strong_beats": -0.355,
+    "chord_duration": -0.583,
+    "chord_arrivals": -0.333,
+    "first_chord": -1.0,
+    "last_chord": -1.0
+   },
+   "total": -4.104,
+   "raw": {
+    "bass_pc_weight": [
+     0.0729,
+     0.1421
+    ],
+    "bass_pc_strong_beats": [
+     0.124,
+     0.2604
+    ],
+    "chord_duration_I_vs_vi": [
+     0.0581,
+     0.2209
+    ],
+    "first_chord_degree": 5,
+    "last_chord_degree_if_complete": 5,
+    "median_chord_run_beats": 1.0,
+    "chord_arrivals_I_vs_vi": [
+     5.0,
+     10.0
+    ]
+   }
+  }
+ },
+ "23_TRUkQ1wbV2E": {
+  "tempo_class": "no stable tempo",
+  "tempo_bpm": 102.6,
+  "family_estimates": {
+   "ACF_comb": 102.98,
+   "DFT_comb": 101.02,
+   "families_agree": false
+  },
+  "other_candidates": [
+   {
+    "bpm": 155.12,
+    "strength": 0.897,
+    "ratio": 1.512
+   }
+  ],
+  "weaker_peaks_info": [
+   {
+    "bpm": 100.0,
+    "strength": 0.68,
+    "ratio": 0.975
+   },
+   {
+    "bpm": 125.35,
+    "strength": 0.49,
+    "ratio": 1.222
+   },
+   {
+    "bpm": 107.42,
+    "strength": 0.201,
+    "ratio": 1.047
+   },
+   {
+    "bpm": 62.54,
+    "strength": 0.194,
+    "ratio": 0.61
+   }
+  ],
+  "windows_within_1.5pct_share": 0.154,
+  "stable": false,
+  "drums_stem_rms_dbfs": -34.4,
+  "bass_stem_rms_dbfs": -37.1,
+  "key_signature": "F major / D minor",
+  "signature_margin": 0.0794,
+  "tonic": "D",
+  "mode": "minor",
+  "tonic_evidence": {
+   "votes": {
+    "bass_pc_weight": -0.209,
+    "bass_pc_strong_beats": -0.244,
+    "chord_duration": -0.25,
+    "chord_arrivals": 0.111,
+    "first_chord": 0.0,
+    "last_chord": -1.0
+   },
+   "total": -1.769,
+   "raw": {
+    "bass_pc_weight": [
+     0.0945,
+     0.1444
+    ],
+    "bass_pc_strong_beats": [
+     0.1104,
+     0.1815
+    ],
+    "chord_duration_I_vs_vi": [
+     0.1154,
+     0.1923
+    ],
+    "first_chord_degree": 2,
+    "last_chord_degree_if_complete": 5,
+    "median_chord_run_beats": 1.0,
+    "chord_arrivals_I_vs_vi": [
+     10.0,
+     8.0
+    ]
+   }
+  }
+ },
+ "24_aD73kaL_PtY": {
+  "tempo_class": "no stable tempo",
+  "tempo_bpm": 69.4,
+  "family_estimates": {
+   "ACF_comb": 105.95,
+   "DFT_comb": 131.73,
+   "families_agree": false
+  },
+  "other_candidates": [
+   {
+    "bpm": 131.48,
+    "strength": 0.933,
+    "ratio": 1.896
+   }
+  ],
+  "weaker_peaks_info": [
+   {
+    "bpm": 105.89,
+    "strength": 0.823,
+    "ratio": 1.527
+   },
+   {
+    "bpm": 162.72,
+    "strength": 0.737,
+    "ratio": 2.346
+   },
+   {
+    "bpm": 167.68,
+    "strength": 0.643,
+    "ratio": 2.418
+   },
+   {
+    "bpm": 119.98,
+    "strength": 0.559,
+    "ratio": 1.73
+   }
+  ],
+  "windows_within_1.5pct_share": 0.5,
+  "stable": false,
+  "drums_stem_rms_dbfs": -32.3,
+  "bass_stem_rms_dbfs": -44.8,
+  "key_signature": "F major / D minor",
+  "signature_margin": 0.0491,
+  "tonic": "F",
+  "mode": "major",
+  "tonic_evidence": {
+   "votes": {
+    "bass_pc_weight": -0.235,
+    "bass_pc_strong_beats": -0.047,
+    "chord_duration": -0.333,
+    "chord_arrivals": -0.25,
+    "first_chord": 0.0,
+    "last_chord": 1.0
+   },
+   "total": 0.236,
+   "raw": {
+    "bass_pc_weight": [
+     0.1242,
+     0.2005
+    ],
+    "bass_pc_strong_beats": [
+     0.1389,
+     0.1525
+    ],
+    "chord_duration_I_vs_vi": [
+     0.1324,
+     0.2647
+    ],
+    "first_chord_degree": 2,
+    "last_chord_degree_if_complete": 0,
+    "median_chord_run_beats": 2.0,
+    "chord_arrivals_I_vs_vi": [
+     6.0,
+     10.0
+    ]
+   }
+  }
+ },
+ "25_R-mWVMM-LAs": {
+  "tempo_class": "tempo",
+  "tempo_bpm": 116.5,
+  "family_estimates": {
+   "ACF_comb": 116.79,
+   "DFT_comb": 116.16,
+   "families_agree": true
+  },
+  "other_candidates": [],
+  "weaker_peaks_info": [
+   {
+    "bpm": 62.64,
+    "strength": 0.339,
+    "ratio": 0.538
+   },
+   {
+    "bpm": 125.02,
+    "strength": 0.278,
+    "ratio": 1.073
+   },
+   {
+    "bpm": 93.77,
+    "strength": 0.246,
+    "ratio": 0.805
+   },
+   {
+    "bpm": 87.59,
+    "strength": 0.17,
+    "ratio": 0.752
+   },
+   {
+    "bpm": 104.82,
+    "strength": 0.128,
+    "ratio": 0.9
+   }
+  ],
+  "windows_within_1.5pct_share": 0.417,
+  "stable": false,
+  "drums_stem_rms_dbfs": -38.9,
+  "bass_stem_rms_dbfs": -57.9,
+  "key_signature": "C major / A minor",
+  "signature_margin": 0.006,
+  "tonic": "A",
+  "mode": "minor",
+  "tonic_evidence": {
+   "votes": {
+    "bass_pc_weight": 0.248,
+    "bass_pc_strong_beats": 0.252,
+    "chord_duration": -0.467,
+    "chord_arrivals": -0.185,
+    "first_chord": -1.0,
+    "last_chord": 0.0
+   },
+   "total": -1.434,
+   "raw": {
+    "bass_pc_weight": [
+     0.0499,
+     0.0301
+    ],
+    "bass_pc_strong_beats": [
+     0.0735,
+     0.0439
+    ],
+    "chord_duration_I_vs_vi": [
+     0.1053,
+     0.2895
+    ],
+    "first_chord_degree": 5,
+    "last_chord_degree_if_complete": 2,
+    "median_chord_run_beats": 1.0,
+    "chord_arrivals_I_vs_vi": [
+     11.0,
+     16.0
+    ]
+   }
+  }
+ },
+ "10_GM9UKnZ6JFw": {
+  "tempo_class": "tempo",
+  "tempo_bpm": 84.2,
+  "family_estimates": {
+   "ACF_comb": 84.22,
+   "DFT_comb": 84.0,
+   "families_agree": true
+  },
+  "other_candidates": [],
+  "weaker_peaks_info": [
+   {
+    "bpm": 63.13,
+    "strength": 0.849,
+    "ratio": 0.75
+   },
+   {
+    "bpm": 169.39,
+    "strength": 0.549,
+    "ratio": 2.012
+   },
+   {
+    "bpm": 127.76,
+    "strength": 0.525,
+    "ratio": 1.517
+   },
+   {
+    "bpm": 105.19,
+    "strength": 0.408,
+    "ratio": 1.249
+   },
+   {
+    "bpm": 72.31,
+    "strength": 0.317,
+    "ratio": 0.859
+   }
+  ],
+  "windows_within_1.5pct_share": 0.667,
+  "stable": false,
+  "drums_stem_rms_dbfs": -43.0,
+  "bass_stem_rms_dbfs": -43.6,
+  "key_signature": "F major / D minor",
+  "signature_margin": 0.1068,
+  "tonic": "D",
+  "mode": "minor",
+  "tonic_evidence": {
+   "votes": {
+    "bass_pc_weight": -0.407,
+    "bass_pc_strong_beats": -0.132,
+    "chord_duration": -0.412,
+    "chord_arrivals": -0.333,
+    "first_chord": -1.0,
+    "last_chord": -1.0
+   },
+   "total": -3.683,
+   "raw": {
+    "bass_pc_weight": [
+     0.0998,
+     0.2367
+    ],
+    "bass_pc_strong_beats": [
+     0.0863,
+     0.1125
+    ],
+    "chord_duration_I_vs_vi": [
+     0.1205,
+     0.2892
+    ],
+    "first_chord_degree": 5,
+    "last_chord_degree_if_complete": 5,
+    "median_chord_run_beats": 1.0,
+    "chord_arrivals_I_vs_vi": [
+     8.0,
+     16.0
+    ]
+   }
+  }
+ },
+ "14_VS1Z_Q-Klt8": {
+  "tempo_class": "no stable tempo",
+  "tempo_bpm": 160.6,
+  "family_estimates": {
+   "ACF_comb": 160.02,
+   "DFT_comb": 96.4,
+   "families_agree": false
+  },
+  "other_candidates": [
+   {
+    "bpm": 60.21,
+    "strength": 0.933,
+    "ratio": 0.375
+   },
+   {
+    "bpm": 80.27,
+    "strength": 0.854,
+    "ratio": 0.5
+   }
+  ],
+  "weaker_peaks_info": [
+   {
+    "bpm": 120.29,
+    "strength": 0.79,
+    "ratio": 0.749
+   },
+   {
+    "bpm": 96.26,
+    "strength": 0.781,
+    "ratio": 0.599
+   },
+   {
+    "bpm": 93.35,
+    "strength": 0.772,
+    "ratio": 0.581
+   }
+  ],
+  "windows_within_1.5pct_share": 0.429,
+  "stable": false,
+  "drums_stem_rms_dbfs": -38.0,
+  "bass_stem_rms_dbfs": -43.7,
+  "key_signature": "A# major / G minor",
+  "signature_margin": 0.0329,
+  "tonic": "A#",
+  "mode": "major",
+  "tonic_evidence": {
+   "votes": {
+    "bass_pc_weight": 0.76,
+    "bass_pc_strong_beats": 0.848,
+    "chord_duration": 0.647,
+    "chord_arrivals": 0.375,
+    "first_chord": 0.0,
+    "last_chord": 0.0
+   },
+   "total": 2.867,
+   "raw": {
+    "bass_pc_weight": [
+     0.161,
+     0.0219
+    ],
+    "bass_pc_strong_beats": [
+     0.195,
+     0.016
+    ],
+    "chord_duration_I_vs_vi": [
+     0.1618,
+     0.0347
+    ],
+    "first_chord_degree": 2,
+    "last_chord_degree_if_complete": 1,
+    "median_chord_run_beats": 2.0,
+    "chord_arrivals_I_vs_vi": [
+     11.0,
+     5.0
+    ]
+   }
+  }
+ },
+ "BF_round3_small": {
+  "tempo_class": "tempo",
+  "tempo_bpm": 120.0,
+  "family_estimates": {
+   "ACF_comb": 120.0,
+   "DFT_comb": 120.01,
+   "families_agree": true
+  },
+  "other_candidates": [],
+  "weaker_peaks_info": [
+   {
+    "bpm": 80.0,
+    "strength": 0.281,
+    "ratio": 0.667
+   },
+   {
+    "bpm": 160.0,
+    "strength": 0.157,
+    "ratio": 1.333
+   },
+   {
+    "bpm": 90.0,
+    "strength": 0.132,
+    "ratio": 0.75
+   }
+  ],
+  "windows_within_1.5pct_share": 1.0,
+  "stable": true,
+  "drums_stem_rms_dbfs": -44.0,
+  "bass_stem_rms_dbfs": -43.4,
+  "key_signature": "F major / D minor",
+  "signature_margin": 0.0269,
+  "tonic": "F",
+  "mode": "major",
+  "tonic_evidence": {
+   "votes": {
+    "bass_pc_weight": 0.007,
+    "bass_pc_strong_beats": 0.044,
+    "chord_duration": -0.097,
+    "chord_arrivals": -0.125,
+    "first_chord": 1.0,
+    "last_chord": 1.0
+   },
+   "total": 2.414,
+   "raw": {
+    "bass_pc_weight": [
+     0.2097,
+     0.2066
+    ],
+    "bass_pc_strong_beats": [
+     0.255,
+     0.2334
+    ],
+    "chord_duration_I_vs_vi": [
+     0.2414,
+     0.2931
+    ],
+    "first_chord_degree": 0,
+    "last_chord_degree_if_complete": 0,
+    "median_chord_run_beats": 3.0,
+    "chord_arrivals_I_vs_vi": [
+     7.0,
+     9.0
+    ]
+   }
+  }
+ }
+}

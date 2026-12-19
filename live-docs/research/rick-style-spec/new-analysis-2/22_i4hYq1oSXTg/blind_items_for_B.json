@@ -1,0 +1,1330 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "actions": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "character": "C1",
+   "class": "other: crank brace drill",
+   "window": [
+    1,
+    46
+   ],
+   "note": ""
+  },
+  {
+   "id": 1,
+   "shot_start": 1,
+   "character": "C3",
+   "class": "walk",
+   "window": [
+    85,
+    152
+   ],
+   "note": ""
+  },
+  {
+   "id": 3,
+   "shot_start": 141,
+   "character": "C3 bearer",
+   "class": "walk",
+   "window": [
+    135,
+    186
+   ],
+   "note": ""
+  },
+  {
+   "id": 4,
+   "shot_start": 141,
+   "character": "C2",
+   "class": "ride",
+   "window": [
+    135,
+    186
+   ],
+   "note": ""
+  },
+  {
+   "id": 5,
+   "shot_start": 175,
+   "character": "C5",
+   "class": "other: sharpen sword",
+   "window": [
+    174,
+    220
+   ],
+   "note": ""
+  },
+  {
+   "id": 6,
+   "shot_start": 175,
+   "character": "C6",
+   "class": "turn",
+   "window": [
+    179,
+    205
+   ],
+   "note": ""
+  },
+  {
+   "id": 10,
+   "shot_start": 236,
+   "character": "C1",
+   "class": "other: crank brace drill",
+   "window": [
+    229,
+    387
+   ],
+   "note": ""
+  },
+  {
+   "id": 11,
+   "shot_start": 236,
+   "character": "C10",
+   "class": "talk-gesture",
+   "window": [
+    301,
+    375
+   ],
+   "note": ""
+  },
+  {
+   "id": 12,
+   "shot_start": 236,
+   "character": "C10",
+   "class": "recoil",
+   "window": [
+    352,
+    384
+   ],
+   "note": ""
+  },
+  {
+   "id": 13,
+   "shot_start": 236,
+   "character": "C1",
+   "class": "lift",
+   "window": [
+    363,
+    389
+   ],
+   "note": ""
+  },
+  {
+   "id": 14,
+   "shot_start": 236,
+   "character": "C1",
+   "class": "carry",
+   "window": [
+    365,
+    401
+   ],
+   "note": ""
+  },
+  {
+   "id": 15,
+   "shot_start": 236,
+   "character": "C10",
+   "class": "turn",
+   "window": [
+    367,
+    401
+   ],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "shot_start": 390,
+   "character": "guard",
+   "class": "other",
+   "window": [
+    383,
+    423
+   ],
+   "note": ""
+  },
+  {
+   "id": 18,
+   "shot_start": 390,
+   "character": "guard",
+   "class": "stand-up",
+   "window": [
+    400,
+    427
+   ],
+   "note": ""
+  },
+  {
+   "id": 20,
+   "shot_start": 390,
+   "character": "craftsman",
+   "class": "lift",
+   "window": [
+    401,
+    432
+   ],
+   "note": ""
+  },
+  {
+   "id": 21,
+   "shot_start": 390,
+   "character": "craftsman",
+   "class": "other",
+   "window": [
+    409,
+    433
+   ],
+   "note": ""
+  },
+  {
+   "id": 23,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "stand-up",
+   "window": [
+    429,
+    454
+   ],
+   "note": ""
+  },
+  {
+   "id": 24,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "reach/grab",
+   "window": [
+    438,
+    464
+   ],
+   "note": ""
+  },
+  {
+   "id": 25,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "push",
+   "window": [
+    441,
+    471
+   ],
+   "note": ""
+  },
+  {
+   "id": 26,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "stand-up",
+   "window": [
+    448,
+    472
+   ],
+   "note": ""
+  },
+  {
+   "id": 27,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "turn",
+   "window": [
+    457,
+    482
+   ],
+   "note": ""
+  },
+  {
+   "id": 28,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "other",
+   "window": [
+    459,
+    502
+   ],
+   "note": ""
+  },
+  {
+   "id": 29,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "other",
+   "window": [
+    498,
+    589
+   ],
+   "note": ""
+  },
+  {
+   "id": 30,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "other",
+   "window": [
+    608,
+    664
+   ],
+   "note": ""
+  },
+  {
+   "id": 31,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "walk",
+   "window": [
+    646,
+    700
+   ],
+   "note": ""
+  },
+  {
+   "id": 32,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "strike/hit",
+   "window": [
+    677,
+    709
+   ],
+   "note": ""
+  },
+  {
+   "id": 34,
+   "shot_start": 425,
+   "character": "green helmeted soldier",
+   "class": "walk",
+   "window": [
+    716,
+    752
+   ],
+   "note": ""
+  },
+  {
+   "id": 35,
+   "shot_start": 425,
+   "character": "green helmeted soldier",
+   "class": "reach/grab",
+   "window": [
+    729,
+    758
+   ],
+   "note": ""
+  },
+  {
+   "id": 37,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "emote (arms)",
+   "window": [
+    742,
+    789
+   ],
+   "note": ""
+  },
+  {
+   "id": 38,
+   "shot_start": 425,
+   "character": "craftsman",
+   "class": "strike/hit",
+   "window": [
+    758,
+    791
+   ],
+   "note": ""
+  },
+  {
+   "id": 39,
+   "shot_start": 425,
+   "character": "green helmeted soldier",
+   "class": "recoil",
+   "window": [
+    766,
+    796
+   ],
+   "note": ""
+  },
+  {
+   "id": 40,
+   "shot_start": 425,
+   "character": "crowd",
+   "class": "react (body)",
+   "window": [
+    767,
+    807
+   ],
+   "note": ""
+  },
+  {
+   "id": 41,
+   "shot_start": 425,
+   "character": "blue/green/white soldiers",
+   "class": "walk",
+   "window": [
+    633,
+    680
+   ],
+   "note": ""
+  },
+  {
+   "id": 42,
+   "shot_start": 803,
+   "character": "C1",
+   "class": "turn",
+   "window": [
+    794,
+    819
+   ],
+   "note": ""
+  },
+  {
+   "id": 43,
+   "shot_start": 803,
+   "character": "C1",
+   "class": "other (knee lift / one-leg stance)",
+   "window": [
+    795,
+    825
+   ],
+   "note": ""
+  },
+  {
+   "id": 44,
+   "shot_start": 867,
+   "character": "C1",
+   "class": "recoil",
+   "window": [
+    874,
+    898
+   ],
+   "note": ""
+  },
+  {
+   "id": 45,
+   "shot_start": 867,
+   "character": "C1",
+   "class": "throw",
+   "window": [
+    899,
+    933
+   ],
+   "note": ""
+  },
+  {
+   "id": 46,
+   "shot_start": 867,
+   "character": "C1",
+   "class": "climb",
+   "window": [
+    927,
+    970
+   ],
+   "note": ""
+  },
+  {
+   "id": 47,
+   "shot_start": 867,
+   "character": "C1",
+   "class": "other (lie down)",
+   "window": [
+    947,
+    994
+   ],
+   "note": ""
+  },
+  {
+   "id": 48,
+   "shot_start": 867,
+   "character": "C1",
+   "class": "talk-gesture",
+   "window": [
+    1065,
+    1096
+   ],
+   "note": ""
+  },
+  {
+   "id": 49,
+   "shot_start": 1100,
+   "character": "C1",
+   "class": "stand-up",
+   "window": [
+    1136,
+    1164
+   ],
+   "note": ""
+  },
+  {
+   "id": 50,
+   "shot_start": 1171,
+   "character": "C4 army crowd",
+   "class": "walk",
+   "window": [
+    1160,
+    1215
+   ],
+   "note": ""
+  },
+  {
+   "id": 51,
+   "shot_start": 1212,
+   "character": "C2",
+   "class": "walk",
+   "window": [
+    1201,
+    1238
+   ],
+   "note": ""
+  },
+  {
+   "id": 52,
+   "shot_start": 1212,
+   "character": "C2+C3",
+   "class": "react (body)",
+   "window": [
+    1225,
+    1262
+   ],
+   "note": ""
+  },
+  {
+   "id": 53,
+   "shot_start": 1212,
+   "character": "C3",
+   "class": "point",
+   "window": [
+    1241,
+    1268
+   ],
+   "note": ""
+  },
+  {
+   "id": 54,
+   "shot_start": 1302,
+   "character": "C5",
+   "class": "climb",
+   "window": [
+    1299,
+    1338
+   ],
+   "note": ""
+  },
+  {
+   "id": 55,
+   "shot_start": 1302,
+   "character": "C5",
+   "class": "emote (arms)",
+   "window": [
+    1313,
+    1343
+   ],
+   "note": ""
+  },
+  {
+   "id": 56,
+   "shot_start": 1353,
+   "character": "C6 crowd",
+   "class": "walk",
+   "window": [
+    1346,
+    1417
+   ],
+   "note": ""
+  },
+  {
+   "id": 57,
+   "shot_start": 1451,
+   "character": "C1",
+   "class": "pull",
+   "window": [
+    1446,
+    1480
+   ],
+   "note": ""
+  },
+  {
+   "id": 58,
+   "shot_start": 1451,
+   "character": "C2",
+   "class": "other (hand torch over)",
+   "window": [
+    1466,
+    1502
+   ],
+   "note": ""
+  },
+  {
+   "id": 59,
+   "shot_start": 1451,
+   "character": "C1/C2",
+   "class": "reach/grab",
+   "window": [
+    1478,
+    1512
+   ],
+   "note": ""
+  },
+  {
+   "id": 60,
+   "shot_start": 1451,
+   "character": "C1",
+   "class": "lift",
+   "window": [
+    1501,
+    1529
+   ],
+   "note": ""
+  },
+  {
+   "id": 61,
+   "shot_start": 1757,
+   "character": "C1 headband engineer",
+   "class": "turn",
+   "window": [
+    1753,
+    1784
+   ],
+   "note": ""
+  },
+  {
+   "id": 62,
+   "shot_start": 1757,
+   "character": "C2 helmet officer",
+   "class": "react (body)",
+   "window": [
+    1767,
+    1799
+   ],
+   "note": ""
+  },
+  {
+   "id": 63,
+   "shot_start": 1757,
+   "character": "C2 helmet officer",
+   "class": "other (idle head wobble)",
+   "window": [
+    1776,
+    1821
+   ],
+   "note": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": 0,
+   "label": "C1 driller (red quilted tunic, headband)",
+   "measure_frame": 1
+  },
+  {
+   "id": 1,
+   "label": "C2 army commander (samurai kabuto, black lamellar)",
+   "measure_frame": 110
+  },
+  {
+   "id": 2,
+   "label": "C3 yellow foot soldier (kettle helmet)",
+   "measure_frame": 110
+  },
+  {
+   "id": 3,
+   "label": "C5 chainmail-coif sharpeners (x2)",
+   "measure_frame": 190
+  },
+  {
+   "id": 4,
+   "label": "C6 ginger beard, flat cap, green tunic",
+   "measure_frame": 190
+  },
+  {
+   "id": 5,
+   "label": "C7 white-striped turban soldier",
+   "measure_frame": 184
+  },
+  {
+   "id": 6,
+   "label": "C8 blond, blue tunic",
+   "measure_frame": 230
+  },
+  {
+   "id": 7,
+   "label": "C9 kettle-hat, green tunic",
+   "measure_frame": 230
+  },
+  {
+   "id": 8,
+   "label": "C10 fort commander (red plume, blue studded armour, beard)",
+   "measure_frame": 300
+  },
+  {
+   "id": 9,
+   "label": "craftsman",
+   "measure_frame": 655
+  },
+  {
+   "id": 10,
+   "label": "guard",
+   "measure_frame": 420
+  },
+  {
+   "id": 11,
+   "label": "green helmeted soldier",
+   "measure_frame": 727
+  },
+  {
+   "id": 12,
+   "label": "blue-tunic soldier",
+   "measure_frame": 655
+  },
+  {
+   "id": 13,
+   "label": "white-robe turban soldier",
+   "measure_frame": 727
+  },
+  {
+   "id": 14,
+   "label": "dark-cap orange-collar soldier",
+   "measure_frame": 727
+  },
+  {
+   "id": 15,
+   "label": "guard-2 (same as guard)",
+   "measure_frame": 727
+  },
+  {
+   "id": 16,
+   "label": "C1 commander (red quilted coat / beige undershirt, headband)",
+   "measure_frame": 933
+  },
+  {
+   "id": 17,
+   "label": "C2 green guard (grey brimmed kettle hat, round glasses)",
+   "measure_frame": 1060
+  },
+  {
+   "id": 18,
+   "label": "C3 samurai general under parasol",
+   "measure_frame": 1195
+  },
+  {
+   "id": 19,
+   "label": "C4 yellow spearman (army, FG right)",
+   "measure_frame": 1195
+  },
+  {
+   "id": 20,
+   "label": "C1 inventor (white tunic, headband, curly hair)",
+   "measure_frame": 1500
+  },
+  {
+   "id": 21,
+   "label": "C2 soldier (blue studded coat, beard, steel helmet, red plume)",
+   "measure_frame": 1500
+  },
+  {
+   "id": 22,
+   "label": "C3 officer (green uniform, orange beard, navy cap)",
+   "measure_frame": 1250
+  },
+  {
+   "id": 23,
+   "label": "C4 small clerk (pale green robe, round glasses, helmet)",
+   "measure_frame": 1250
+  },
+  {
+   "id": 24,
+   "label": "C5 grinning enemy soldier (spiked helmet, yellow tabard with black horse)",
+   "measure_frame": 1345
+  },
+  {
+   "id": 25,
+   "label": "C6 enemy army soldiers (crowd + close row)",
+   "measure_frame": 1420
+  },
+  {
+   "id": 26,
+   "label": "C1 headband engineer",
+   "measure_frame": 1800
+  },
+  {
+   "id": 27,
+   "label": "C2 helmet officer",
+   "measure_frame": 1800
+  }
+ ],
+ "assets": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "object": "brace drill crank",
+   "window": [
+    1,
+    68
+   ]
+  },
+  {
+   "id": 1,
+   "shot_start": 1,
+   "object": "wood chips",
+   "window": [
+    25,
+    72
+   ]
+  },
+  {
+   "id": 2,
+   "shot_start": 1,
+   "object": "auger bit pull-out (multi-image smear f58)",
+   "window": [
+    45,
+    73
+   ]
+  },
+  {
+   "id": 3,
+   "shot_start": 1,
+   "object": "army dust trail",
+   "window": [
+    63,
+    152
+   ]
+  },
+  {
+   "id": 4,
+   "shot_start": 1,
+   "object": "army crowd",
+   "window": [
+    69,
+    152
+   ]
+  },
+  {
+   "id": 5,
+   "shot_start": 1,
+   "object": "parasol",
+   "window": [
+    85,
+    152
+   ]
+  },
+  {
+   "id": 6,
+   "shot_start": 141,
+   "object": "palanquin",
+   "window": [
+    135,
+    186
+   ]
+  },
+  {
+   "id": 7,
+   "shot_start": 141,
+   "object": "dust cloud (dissolve bridge)",
+   "window": [
+    135,
+    188
+   ]
+  },
+  {
+   "id": 8,
+   "shot_start": 175,
+   "object": "grindstone sparks",
+   "window": [
+    173,
+    217
+   ]
+  },
+  {
+   "id": 9,
+   "shot_start": 175,
+   "object": "grindstone wheel",
+   "window": [
+    174,
+    222
+   ]
+  },
+  {
+   "id": 10,
+   "shot_start": 236,
+   "object": "golden wood shavings (curls)",
+   "window": [
+    325,
+    401
+   ]
+  },
+  {
+   "id": 11,
+   "shot_start": 236,
+   "object": "perforated board",
+   "window": [
+    363,
+    401
+   ]
+  },
+  {
+   "id": 12,
+   "shot_start": 390,
+   "object": "board (flies to cart)",
+   "window": [
+    409,
+    439
+   ]
+  },
+  {
+   "id": 13,
+   "shot_start": 425,
+   "object": "board gold edge glow",
+   "window": [
+    416,
+    457
+   ]
+  },
+  {
+   "id": 14,
+   "shot_start": 425,
+   "object": "wheel onto axle",
+   "window": [
+    439,
+    470
+   ]
+  },
+  {
+   "id": 15,
+   "shot_start": 425,
+   "object": "rocket #1",
+   "window": [
+    467,
+    504
+   ]
+  },
+  {
+   "id": 16,
+   "shot_start": 425,
+   "object": "rocket volley (~60)",
+   "window": [
+    486,
+    592
+   ]
+  },
+  {
+   "id": 17,
+   "shot_start": 425,
+   "object": "glowing string end",
+   "window": [
+    569,
+    614
+   ]
+  },
+  {
+   "id": 18,
+   "shot_start": 425,
+   "object": "strings converge/twist",
+   "window": [
+    594,
+    636
+   ]
+  },
+  {
+   "id": 19,
+   "shot_start": 425,
+   "object": "rope coil",
+   "window": [
+    653,
+    685
+   ]
+  },
+  {
+   "id": 20,
+   "shot_start": 425,
+   "object": "dirt clump/hole decal",
+   "window": [
+    679,
+    712
+   ]
+  },
+  {
+   "id": 21,
+   "shot_start": 425,
+   "object": "rage veins (flat red)",
+   "window": [
+    742,
+    790
+   ]
+  },
+  {
+   "id": 22,
+   "shot_start": 425,
+   "object": "levitating pebbles",
+   "window": [
+    745,
+    795
+   ]
+  },
+  {
+   "id": 23,
+   "shot_start": 425,
+   "object": "dark rage aura",
+   "window": [
+    750,
+    789
+   ]
+  },
+  {
+   "id": 24,
+   "shot_start": 425,
+   "object": "magenta shockwave ring",
+   "window": [
+    767,
+    794
+   ]
+  },
+  {
+   "id": 25,
+   "shot_start": 425,
+   "object": "helmet knocked off",
+   "window": [
+    767,
+    822
+   ]
+  },
+  {
+   "id": 26,
+   "shot_start": 425,
+   "object": "ground collapse",
+   "window": [
+    766,
+    802
+   ]
+  },
+  {
+   "id": 27,
+   "shot_start": 425,
+   "object": "dust burst",
+   "window": [
+    766,
+    794
+   ]
+  },
+  {
+   "id": 28,
+   "shot_start": 803,
+   "object": "flying helmet (knocked off by the slap at f778)",
+   "window": [
+    791,
+    832
+   ]
+  },
+  {
+   "id": 29,
+   "shot_start": 867,
+   "object": "rain streaks + ground ripple rings",
+   "window": [
+    855,
+    1122
+   ]
+  },
+  {
+   "id": 30,
+   "shot_start": 867,
+   "object": "single raindrop onto the commander's forehead, then dripping down his face",
+   "window": [
+    866,
+    911
+   ]
+  },
+  {
+   "id": 31,
+   "shot_start": 867,
+   "object": "thrown coat (cloth)",
+   "window": [
+    904,
+    945
+   ]
+  },
+  {
+   "id": 32,
+   "shot_start": 867,
+   "object": "lanterns",
+   "window": [
+    855,
+    1122
+   ]
+  },
+  {
+   "id": 33,
+   "shot_start": 1100,
+   "object": "siege ladders slamming onto the wall (background)",
+   "window": [
+    1101,
+    1158
+   ]
+  },
+  {
+   "id": 34,
+   "shot_start": 1171,
+   "object": "general's parasol",
+   "window": [
+    1160,
+    1215
+   ]
+  },
+  {
+   "id": 35,
+   "shot_start": 1171,
+   "object": "dust cloud behind the army",
+   "window": [
+    1160,
+    1215
+   ]
+  },
+  {
+   "id": 36,
+   "shot_start": 1212,
+   "object": "torch flame on cart",
+   "window": [
+    1203,
+    1313
+   ]
+  },
+  {
+   "id": 37,
+   "shot_start": 1353,
+   "object": "boar banners (cloth)",
+   "window": [
+    1360,
+    1420
+   ]
+  },
+  {
+   "id": 38,
+   "shot_start": 1451,
+   "object": "pink cart cover",
+   "window": [
+    1446,
+    1490
+   ]
+  },
+  {
+   "id": 39,
+   "shot_start": 1451,
+   "object": "rope ignition glow",
+   "window": [
+    1488,
+    1533
+   ]
+  },
+  {
+   "id": 40,
+   "shot_start": 1522,
+   "object": "spark travelling up fuse rope",
+   "window": [
+    1517,
+    1578
+   ]
+  },
+  {
+   "id": 41,
+   "shot_start": 1522,
+   "object": "burnt rope darkening behind spark",
+   "window": [
+    1538,
+    1616
+   ]
+  },
+  {
+   "id": 42,
+   "shot_start": 1522,
+   "object": "flame splitting into 82 fuses (glow spread)",
+   "window": [
+    1550,
+    1616
+   ]
+  },
+  {
+   "id": 43,
+   "shot_start": 1605,
+   "object": "fuse fan fire",
+   "window": [
+    1593,
+    1626
+   ]
+  },
+  {
+   "id": 44,
+   "shot_start": 1605,
+   "object": "single arrow rising (snaps upright 1662->1663)",
+   "window": [
+    1646,
+    1680
+   ]
+  },
+  {
+   "id": 45,
+   "shot_start": 1605,
+   "object": "glow on rocket tube bands",
+   "window": [
+    1681,
+    1728
+   ]
+  },
+  {
+   "id": 46,
+   "shot_start": 1605,
+   "object": "arrow drops back into slot",
+   "window": [
+    1705,
+    1746
+   ]
+  },
+  {
+   "id": 47,
+   "shot_start": 1605,
+   "object": "spark glints running down fuse lines",
+   "window": [
+    1723,
+    1768
+   ]
+  },
+  {
+   "id": 48,
+   "shot_start": 1757,
+   "object": "cart glow rays",
+   "window": [
+    1762,
+    1812
+   ]
+  },
+  {
+   "id": 49,
+   "shot_start": 1757,
+   "object": "smoke billow behind cart",
+   "window": [
+    1777,
+    1821
+   ]
+  },
+  {
+   "id": 50,
+   "shot_start": 1757,
+   "object": "sparks at cart",
+   "window": [
+    1785,
+    1822
+   ]
+  },
+  {
+   "id": 51,
+   "shot_start": 1810,
+   "object": "muzzle flash",
+   "window": [
+    1811,
+    1837
+   ]
+  },
+  {
+   "id": 52,
+   "shot_start": 1810,
+   "object": "rocket swarm plume",
+   "window": [
+    1813,
+    1878
+   ]
+  },
+  {
+   "id": 53,
+   "shot_start": 1810,
+   "object": "smoke trails (looping zigzags)",
+   "window": [
+    1823,
+    1918
+   ]
+  },
+  {
+   "id": 54,
+   "shot_start": 1810,
+   "object": "descending rockets",
+   "window": [
+    1888,
+    1918
+   ]
+  },
+  {
+   "id": 55,
+   "shot_start": 1907,
+   "object": "falling rockets",
+   "window": [
+    1896,
+    1937
+   ]
+  },
+  {
+   "id": 56,
+   "shot_start": 1907,
+   "object": "first explosion pops",
+   "window": [
+    1905,
+    1931
+   ]
+  },
+  {
+   "id": 57,
+   "shot_start": 1907,
+   "object": "explosion line over army",
+   "window": [
+    1907,
+    1944
+   ]
+  },
+  {
+   "id": 58,
+   "shot_start": 1907,
+   "object": "big merged fireball",
+   "window": [
+    1921,
+    1970
+   ]
+  },
+  {
+   "id": 59,
+   "shot_start": 1907,
+   "object": "debris chunks",
+   "window": [
+    1924,
+    1967
+   ]
+  },
+  {
+   "id": 60,
+   "shot_start": 1907,
+   "object": "orange zigzag fire streak",
+   "window": [
+    1925,
+    1968
+   ]
+  },
+  {
+   "id": 61,
+   "shot_start": 1959,
+   "object": "mushroom cloud",
+   "window": [
+    1947,
+    2017
+   ]
+  },
+  {
+   "id": 62,
+   "shot_start": 1959,
+   "object": "dust layer behind C1 removed (1 f swap)",
+   "window": [
+    1963,
+    1987
+   ]
+  },
+  {
+   "id": 63,
+   "shot_start": 1959,
+   "object": "sky grade swap (1 f)",
+   "window": [
+    1979,
+    2003
+   ]
+  }
+ ]
+}

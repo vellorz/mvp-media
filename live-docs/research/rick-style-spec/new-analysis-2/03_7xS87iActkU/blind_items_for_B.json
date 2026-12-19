@@ -1,0 +1,1163 @@
+{
+ "video": "03_7xS87iActkU",
+ "actions": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "character": "C1",
+   "class": "other (saw)",
+   "window": [
+    1,
+    39
+   ],
+   "note": ""
+  },
+  {
+   "id": 1,
+   "shot_start": 1,
+   "character": "C1",
+   "class": "stand-up",
+   "window": [
+    45,
+    75
+   ],
+   "note": ""
+  },
+  {
+   "id": 2,
+   "shot_start": 1,
+   "character": "C1",
+   "class": "turn",
+   "window": [
+    68,
+    92
+   ],
+   "note": ""
+  },
+  {
+   "id": 3,
+   "shot_start": 1,
+   "character": "C1",
+   "class": "recoil",
+   "window": [
+    82,
+    120
+   ],
+   "note": ""
+  },
+  {
+   "id": 4,
+   "shot_start": 1,
+   "character": "W1",
+   "class": "other (lean/peer down)",
+   "window": [
+    201,
+    231
+   ],
+   "note": ""
+  },
+  {
+   "id": 5,
+   "shot_start": 1,
+   "character": "W1",
+   "class": "drop",
+   "window": [
+    212,
+    238
+   ],
+   "note": ""
+  },
+  {
+   "id": 6,
+   "shot_start": 353,
+   "character": "C1",
+   "class": "reach/grab",
+   "window": [
+    358,
+    384
+   ],
+   "note": ""
+  },
+  {
+   "id": 7,
+   "shot_start": 353,
+   "character": "C1",
+   "class": "talk-gesture",
+   "window": [
+    370,
+    398
+   ],
+   "note": ""
+  },
+  {
+   "id": 8,
+   "shot_start": 353,
+   "character": "S2c",
+   "class": "lift",
+   "window": [
+    369,
+    395
+   ],
+   "note": ""
+  },
+  {
+   "id": 9,
+   "shot_start": 392,
+   "character": "bearded worker",
+   "class": "other (lower food from mouth)",
+   "window": [
+    379,
+    405
+   ],
+   "note": ""
+  },
+  {
+   "id": 10,
+   "shot_start": 404,
+   "character": "boss",
+   "class": "other (lean down to inspect rail)",
+   "window": [
+    412,
+    443
+   ],
+   "note": ""
+  },
+  {
+   "id": 11,
+   "shot_start": 404,
+   "character": "boss",
+   "class": "stand-up",
+   "window": [
+    453,
+    486
+   ],
+   "note": ""
+  },
+  {
+   "id": 12,
+   "shot_start": 404,
+   "character": "boss",
+   "class": "other (hand to hip, akimbo)",
+   "window": [
+    454,
+    483
+   ],
+   "note": ""
+  },
+  {
+   "id": 13,
+   "shot_start": 404,
+   "character": "boss",
+   "class": "turn",
+   "window": [
+    488,
+    513
+   ],
+   "note": ""
+  },
+  {
+   "id": 14,
+   "shot_start": 404,
+   "character": "boss",
+   "class": "emote (arms) - cane raise",
+   "window": [
+    523,
+    554
+   ],
+   "note": ""
+  },
+  {
+   "id": 15,
+   "shot_start": 404,
+   "character": "boss",
+   "class": "turn",
+   "window": [
+    575,
+    599
+   ],
+   "note": ""
+  },
+  {
+   "id": 16,
+   "shot_start": 404,
+   "character": "boss",
+   "class": "reach/grab",
+   "window": [
+    581,
+    609
+   ],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "shot_start": 404,
+   "character": "engineer",
+   "class": "reach/grab",
+   "window": [
+    583,
+    610
+   ],
+   "note": ""
+  },
+  {
+   "id": 18,
+   "shot_start": 404,
+   "character": "boss",
+   "class": "turn",
+   "window": [
+    598,
+    622
+   ],
+   "note": ""
+  },
+  {
+   "id": 19,
+   "shot_start": 404,
+   "character": "engineer",
+   "class": "throw",
+   "window": [
+    613,
+    641
+   ],
+   "note": ""
+  },
+  {
+   "id": 20,
+   "shot_start": 650,
+   "character": "navy worker",
+   "class": "stand-up",
+   "window": [
+    682,
+    712
+   ],
+   "note": ""
+  },
+  {
+   "id": 21,
+   "shot_start": 650,
+   "character": "navy worker",
+   "class": "drop",
+   "window": [
+    702,
+    734
+   ],
+   "note": ""
+  },
+  {
+   "id": 22,
+   "shot_start": 650,
+   "character": "top-hat tycoon",
+   "class": "lift",
+   "window": [
+    746,
+    771
+   ],
+   "note": ""
+  },
+  {
+   "id": 23,
+   "shot_start": 650,
+   "character": "top-hat tycoon",
+   "class": "strike/hit",
+   "window": [
+    756,
+    781
+   ],
+   "note": ""
+  },
+  {
+   "id": 24,
+   "shot_start": 650,
+   "character": "top-hat tycoon",
+   "class": "lift",
+   "window": [
+    767,
+    793
+   ],
+   "note": ""
+  },
+  {
+   "id": 25,
+   "shot_start": 785,
+   "character": "C1",
+   "class": "lift",
+   "window": [
+    822,
+    850
+   ],
+   "note": ""
+  },
+  {
+   "id": 26,
+   "shot_start": 934,
+   "character": "C3",
+   "class": "other (lower newspaper)",
+   "window": [
+    993,
+    1021
+   ],
+   "note": ""
+  },
+  {
+   "id": 27,
+   "shot_start": 934,
+   "character": "C3",
+   "class": "turn",
+   "window": [
+    1002,
+    1028
+   ],
+   "note": ""
+  },
+  {
+   "id": 28,
+   "shot_start": 934,
+   "character": "C3",
+   "class": "walk",
+   "window": [
+    1004,
+    1053
+   ],
+   "note": ""
+  },
+  {
+   "id": 29,
+   "shot_start": 934,
+   "character": "C3",
+   "class": "throw",
+   "window": [
+    1008,
+    1039
+   ],
+   "note": ""
+  },
+  {
+   "id": 30,
+   "shot_start": 934,
+   "character": "C5",
+   "class": "wave",
+   "window": [
+    1038,
+    1080
+   ],
+   "note": ""
+  },
+  {
+   "id": 31,
+   "shot_start": 934,
+   "character": "C5",
+   "class": "drop",
+   "window": [
+    1057,
+    1092
+   ],
+   "note": ""
+  },
+  {
+   "id": 32,
+   "shot_start": 934,
+   "character": "C8",
+   "class": "walk",
+   "window": [
+    1052,
+    1100
+   ],
+   "note": ""
+  },
+  {
+   "id": 33,
+   "shot_start": 934,
+   "character": "C6",
+   "class": "other (idle sway)",
+   "window": [
+    1029,
+    1100
+   ],
+   "note": ""
+  },
+  {
+   "id": 34,
+   "shot_start": 1080,
+   "character": "C7",
+   "class": "other (wipe brow)",
+   "window": [
+    1099,
+    1125
+   ],
+   "note": ""
+  },
+  {
+   "id": 35,
+   "shot_start": 1080,
+   "character": "C7",
+   "class": "other (exits frame)",
+   "window": [
+    1129,
+    1161
+   ],
+   "note": ""
+  },
+  {
+   "id": 39,
+   "shot_start": 1084,
+   "character": "W",
+   "class": "reach/grab",
+   "window": [
+    1273,
+    1303
+   ],
+   "note": ""
+  },
+  {
+   "id": 40,
+   "shot_start": 1084,
+   "character": "W",
+   "class": "push",
+   "window": [
+    1280,
+    1317
+   ],
+   "note": ""
+  },
+  {
+   "id": 41,
+   "shot_start": 1084,
+   "character": "W",
+   "class": "other (arm retract)",
+   "window": [
+    1308,
+    1340
+   ],
+   "note": ""
+  },
+  {
+   "id": 42,
+   "shot_start": 1322,
+   "character": "W",
+   "class": "stand-up",
+   "window": [
+    1310,
+    1348
+   ],
+   "note": ""
+  },
+  {
+   "id": 43,
+   "shot_start": 1322,
+   "character": "B",
+   "class": "other (cane twirl)",
+   "window": [
+    1339,
+    1378
+   ],
+   "note": ""
+  },
+  {
+   "id": 44,
+   "shot_start": 1322,
+   "character": "B",
+   "class": "other (cane snap to side)",
+   "window": [
+    1354,
+    1379
+   ],
+   "note": ""
+  },
+  {
+   "id": 45,
+   "shot_start": 1322,
+   "character": "B",
+   "class": "talk-gesture",
+   "window": [
+    1364,
+    1390
+   ],
+   "note": ""
+  },
+  {
+   "id": 46,
+   "shot_start": 1322,
+   "character": "W",
+   "class": "turn",
+   "window": [
+    1410,
+    1435
+   ],
+   "note": ""
+  },
+  {
+   "id": 48,
+   "shot_start": 1565,
+   "character": "C1",
+   "class": "react (body)",
+   "window": [
+    1607,
+    1633
+   ],
+   "note": ""
+  },
+  {
+   "id": 51,
+   "shot_start": 1635,
+   "character": "C2",
+   "class": "other (straighten)",
+   "window": [
+    1633,
+    1658
+   ],
+   "note": ""
+  },
+  {
+   "id": 52,
+   "shot_start": 1635,
+   "character": "C2",
+   "class": "walk",
+   "window": [
+    1634,
+    1675
+   ],
+   "note": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": 0,
+   "label": "C1 young engineer (striped cap)",
+   "measure_frame": 70
+  },
+  {
+   "id": 1,
+   "label": "W1 old worker on plank (brown bowler, red plaid, grey beard) = S2c",
+   "measure_frame": 241
+  },
+  {
+   "id": 2,
+   "label": "C3 tycoon (top hat, black frock coat, sash)",
+   "measure_frame": 345
+  },
+  {
+   "id": 3,
+   "label": "S2a sleepy worker (brown cowboy hat, grey hair, brown jacket)",
+   "measure_frame": 380
+  },
+  {
+   "id": 4,
+   "label": "S2b worker (dark flat cap, olive shirt, belt)",
+   "measure_frame": 380
+  },
+  {
+   "id": 5,
+   "label": "boss (bowler, mustard waistcoat, cane)",
+   "measure_frame": 413
+  },
+  {
+   "id": 6,
+   "label": "engineer (striped cap, teal vest, red neckerchief)",
+   "measure_frame": 615
+  },
+  {
+   "id": 7,
+   "label": "navy worker (navy uniform, 'VP' peaked cap)",
+   "measure_frame": 706
+  },
+  {
+   "id": 8,
+   "label": "top-hat tycoon (black frock coat, top hat w/ gold band, mallet)",
+   "measure_frame": 754
+  },
+  {
+   "id": 9,
+   "label": "C1 top-hat tycoon",
+   "measure_frame": 815
+  },
+  {
+   "id": 10,
+   "label": "C2 bowler passenger (black hair, yellow coat)",
+   "measure_frame": 905
+  },
+  {
+   "id": 11,
+   "label": "C3 newsreader (grey bowler, brown suit)",
+   "measure_frame": 1018
+  },
+  {
+   "id": 12,
+   "label": "C4 boater bystander",
+   "measure_frame": 960
+  },
+  {
+   "id": 13,
+   "label": "C5 conductor (black bowler, yellow vest, ALL ABOARD sign)",
+   "measure_frame": 1063
+  },
+  {
+   "id": 14,
+   "label": "C6 crowd extras",
+   "measure_frame": 1063
+  },
+  {
+   "id": 15,
+   "label": "C7 rail worker (striped cap, teal vest, red neckerchief)",
+   "measure_frame": 1125
+  },
+  {
+   "id": 16,
+   "label": "C8 walker with paper (maybe C3)",
+   "measure_frame": 1075
+  },
+  {
+   "id": 17,
+   "label": "W worker (striped engineer cap)",
+   "measure_frame": 1350
+  },
+  {
+   "id": 18,
+   "label": "B boss (bowler hat, gold vest, cane)",
+   "measure_frame": 1350
+  },
+  {
+   "id": 19,
+   "label": "T top-hat man in deckchair (far)",
+   "measure_frame": 1564
+  },
+  {
+   "id": 20,
+   "label": "C1 top-hat sunbather",
+   "measure_frame": 1625
+  },
+  {
+   "id": 21,
+   "label": "C2 track worker",
+   "measure_frame": 1666
+  },
+  {
+   "id": 22,
+   "label": "C3 bald old man",
+   "measure_frame": 1955
+  }
+ ],
+ "assets": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "object": "steam locomotive",
+   "window": [
+    1,
+    124
+   ]
+  },
+  {
+   "id": 1,
+   "shot_start": 1,
+   "object": "locomotive black smoke column",
+   "window": [
+    1,
+    124
+   ]
+  },
+  {
+   "id": 2,
+   "shot_start": 1,
+   "object": "saw sparks + flat 4-point star glints",
+   "window": [
+    1,
+    39
+   ]
+  },
+  {
+   "id": 3,
+   "shot_start": 1,
+   "object": "C1 striped cap blown back",
+   "window": [
+    85,
+    114
+   ]
+  },
+  {
+   "id": 4,
+   "shot_start": 1,
+   "object": "crane boom with hanging beam",
+   "window": [
+    178,
+    232
+   ]
+  },
+  {
+   "id": 5,
+   "shot_start": 1,
+   "object": "hammer dropped by W1",
+   "window": [
+    213,
+    252
+   ]
+  },
+  {
+   "id": 6,
+   "shot_start": 1,
+   "object": "small red fleck (bolt/chip) falling",
+   "window": [
+    219,
+    253
+   ]
+  },
+  {
+   "id": 7,
+   "shot_start": 1,
+   "object": "factory chimney smoke puffs",
+   "window": [
+    278,
+    312
+   ]
+  },
+  {
+   "id": 8,
+   "shot_start": 353,
+   "object": "sandwich in S2c hand",
+   "window": [
+    369,
+    403
+   ]
+  },
+  {
+   "id": 9,
+   "shot_start": 404,
+   "object": "purple face fill (rage FX)",
+   "window": [
+    503,
+    533
+   ]
+  },
+  {
+   "id": 10,
+   "shot_start": 404,
+   "object": "steam puffs from head",
+   "window": [
+    512,
+    618
+   ]
+  },
+  {
+   "id": 11,
+   "shot_start": 404,
+   "object": "cane",
+   "window": [
+    523,
+    554
+   ]
+  },
+  {
+   "id": 12,
+   "shot_start": 404,
+   "object": "purple face fill draining",
+   "window": [
+    589,
+    622
+   ]
+  },
+  {
+   "id": 13,
+   "shot_start": 404,
+   "object": "thrown spike/object",
+   "window": [
+    616,
+    659
+   ]
+  },
+  {
+   "id": 14,
+   "shot_start": 404,
+   "object": "birds in sky",
+   "window": [
+    397,
+    652
+   ]
+  },
+  {
+   "id": 15,
+   "shot_start": 650,
+   "object": "crane steam plume",
+   "window": [
+    638,
+    794
+   ]
+  },
+  {
+   "id": 16,
+   "shot_start": 650,
+   "object": "glass marble on rail",
+   "window": [
+    710,
+    758
+   ]
+  },
+  {
+   "id": 17,
+   "shot_start": 650,
+   "object": "mallet",
+   "window": [
+    746,
+    793
+   ]
+  },
+  {
+   "id": 18,
+   "shot_start": 650,
+   "object": "sparks from strike",
+   "window": [
+    758,
+    793
+   ]
+  },
+  {
+   "id": 19,
+   "shot_start": 650,
+   "object": "bunting flags",
+   "window": [
+    638,
+    794
+   ]
+  },
+  {
+   "id": 20,
+   "shot_start": 751,
+   "object": "hammer sparks/embers",
+   "window": [
+    771,
+    800
+   ]
+  },
+  {
+   "id": 21,
+   "shot_start": 785,
+   "object": "FG lamp post sweeping through dissolve",
+   "window": [
+    777,
+    804
+   ]
+  },
+  {
+   "id": 22,
+   "shot_start": 852,
+   "object": "Red Canyon Short Line coach on trestle",
+   "window": [
+    840,
+    890
+   ]
+  },
+  {
+   "id": 23,
+   "shot_start": 852,
+   "object": "coffee splash from mug to face (forms moustache)",
+   "window": [
+    872,
+    908
+   ]
+  },
+  {
+   "id": 24,
+   "shot_start": 852,
+   "object": "enamel mug jumping with jolts",
+   "window": [
+    872,
+    943
+   ]
+  },
+  {
+   "id": 25,
+   "shot_start": 934,
+   "object": "newspaper toss, hang, tumble, land",
+   "window": [
+    1014,
+    1054
+   ]
+  },
+  {
+   "id": 26,
+   "shot_start": 934,
+   "object": "ALL ABOARD sign card",
+   "window": [
+    1038,
+    1092
+   ]
+  },
+  {
+   "id": 27,
+   "shot_start": 934,
+   "object": "tumbleweed",
+   "window": [
+    1042,
+    1100
+   ]
+  },
+  {
+   "id": 28,
+   "shot_start": 934,
+   "object": "crowd extras idle",
+   "window": [
+    1029,
+    1100
+   ]
+  },
+  {
+   "id": 29,
+   "shot_start": 1080,
+   "object": "blue flag",
+   "window": [
+    1099,
+    1185
+   ]
+  },
+  {
+   "id": 30,
+   "shot_start": 1080,
+   "object": "rail heat-glow colour ramp (purple spread 1153-1161, hue 264->300 deg by 1173)",
+   "window": [
+    1141,
+    1185
+   ]
+  },
+  {
+   "id": 31,
+   "shot_start": 1084,
+   "object": "rails (thermal false-colour ramp)",
+   "window": [
+    1141,
+    1252
+   ]
+  },
+  {
+   "id": 32,
+   "shot_start": 1084,
+   "object": "blue flag (cloth)",
+   "window": [
+    1072,
+    1333
+   ]
+  },
+  {
+   "id": 33,
+   "shot_start": 1084,
+   "object": "coin dropped into rail gap",
+   "window": [
+    1226,
+    1254
+   ]
+  },
+  {
+   "id": 34,
+   "shot_start": 1084,
+   "object": "calendar page 1 (May)",
+   "window": [
+    1249,
+    1278
+   ]
+  },
+  {
+   "id": 35,
+   "shot_start": 1084,
+   "object": "calendar page 2 (June)",
+   "window": [
+    1262,
+    1292
+   ]
+  },
+  {
+   "id": 36,
+   "shot_start": 1084,
+   "object": "caliper gauge in the gap",
+   "window": [
+    1260,
+    1291
+   ]
+  },
+  {
+   "id": 37,
+   "shot_start": 1084,
+   "object": "coin squeezed out of the gap",
+   "window": [
+    1264,
+    1297
+   ]
+  },
+  {
+   "id": 38,
+   "shot_start": 1322,
+   "object": "boss cane",
+   "window": [
+    1339,
+    1378
+   ]
+  },
+  {
+   "id": 39,
+   "shot_start": 1322,
+   "object": "rail glow gradient (yellow centre to magenta ends)",
+   "window": [
+    1326,
+    1446
+   ]
+  },
+  {
+   "id": 40,
+   "shot_start": 1435,
+   "object": "rail section heating (blue->violet->magenta->red->orange->white)",
+   "window": [
+    1497,
+    1533
+   ]
+  },
+  {
+   "id": 41,
+   "shot_start": 1435,
+   "object": "sparks off the hot rail",
+   "window": [
+    1508,
+    1542
+   ]
+  },
+  {
+   "id": 42,
+   "shot_start": 1565,
+   "object": "rail spikes",
+   "window": [
+    1567,
+    1610
+   ]
+  },
+  {
+   "id": 43,
+   "shot_start": 1565,
+   "object": "spark flash on rail",
+   "window": [
+    1584,
+    1608
+   ]
+  },
+  {
+   "id": 44,
+   "shot_start": 1565,
+   "object": "spark trail ricochet (flat dotted 2D)",
+   "window": [
+    1604,
+    1629
+   ]
+  },
+  {
+   "id": 45,
+   "shot_start": 1565,
+   "object": "C1 top hat",
+   "window": [
+    1606,
+    1642
+   ]
+  },
+  {
+   "id": 46,
+   "shot_start": 1565,
+   "object": "rails flex",
+   "window": [
+    1567,
+    1612
+   ]
+  },
+  {
+   "id": 47,
+   "shot_start": 1635,
+   "object": "rail heat colour ramp (grey->violet->yellow emissive)",
+   "window": [
+    1666,
+    1747
+   ]
+  },
+  {
+   "id": 48,
+   "shot_start": 1635,
+   "object": "heat steam wisps",
+   "window": [
+    1645,
+    1747
+   ]
+  },
+  {
+   "id": 49,
+   "shot_start": 1635,
+   "object": "glints on far rail joints",
+   "window": [
+    1733,
+    1772
+   ]
+  },
+  {
+   "id": 50,
+   "shot_start": 1783,
+   "object": "steam locomotive",
+   "window": [
+    1777,
+    1888
+   ]
+  },
+  {
+   "id": 51,
+   "shot_start": 1783,
+   "object": "train smoke plume",
+   "window": [
+    1777,
+    1902
+   ]
+  },
+  {
+   "id": 52,
+   "shot_start": 1783,
+   "object": "rails S-bend snake",
+   "window": [
+    1841,
+    1902
+   ]
+  },
+  {
+   "id": 53,
+   "shot_start": 1783,
+   "object": "sparks from rails",
+   "window": [
+    1843,
+    1887
+   ]
+  },
+  {
+   "id": 54,
+   "shot_start": 1783,
+   "object": "locomotive derail yaw",
+   "window": [
+    1864,
+    1902
+   ]
+  },
+  {
+   "id": 55,
+   "shot_start": 1891,
+   "object": "train falling off bridge (chain swing)",
+   "window": [
+    1885,
+    1942
+   ]
+  },
+  {
+   "id": 56,
+   "shot_start": 1891,
+   "object": "explosion fireball / mushroom cloud",
+   "window": [
+    1916,
+    1967
+   ]
+  },
+  {
+   "id": 57,
+   "shot_start": 1935,
+   "object": "C3 bowler hat blown off",
+   "window": [
+    1931,
+    1967
+   ]
+  }
+ ]
+}

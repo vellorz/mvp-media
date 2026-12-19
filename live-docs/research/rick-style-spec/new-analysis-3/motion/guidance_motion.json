@@ -1,0 +1,6135 @@
+{
+ "note": "mot_guidance.py PER_ITEM.json OUT.json - per-class guidance numbers from CONSENSUS values (motion track, v4).\nConsensus travel_f of an item = median of the travel_f of every source that found it (A, B, M1, M2), needs >= 2 sources.\nItem agreement = share of source pairs whose travel_f agree within +-2 f (v4 tolerance).  Groups: v4 class of the consensus\ntravel (snap/tween/slow, cycle if >= 2 sources say cycle) and the first measurer's action label.  Reported per group: n,\nmedian, p10, p90 of consensus travel_f, pairwise travel agreement rate in the group, overshoot rate (majority of A/M1/M2),\nanticipation rate (majority of A/M1/M2 with anticipation_f > 0); hold items: hold length = logged window length, kept only\nwhere A and B both confirm the hold (moving share < 0.2), with the confirmation rate.",
+ "n_items_with_consensus": 311,
+ "n_items_without": 0,
+ "by_v4_class": {
+  "snap": {
+   "n": 28,
+   "travel_median": 3.5,
+   "travel_p10": 1.5,
+   "travel_p90": 4.0,
+   "travel_pair_agreement_pct": 40.9,
+   "n_pairs": 159,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 28,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 28
+  },
+  "tween": {
+   "n": 227,
+   "travel_median": 10.5,
+   "travel_p10": 5.5,
+   "travel_p90": 17.5,
+   "travel_pair_agreement_pct": 20.3,
+   "n_pairs": 1347,
+   "overshoot_rate_pct": 2.2,
+   "n_overshoot": 227,
+   "anticipation_rate_pct": 3.5,
+   "n_anticipation": 227
+  },
+  "slow": {
+   "n": 32,
+   "travel_median": 30.75,
+   "travel_p10": 24.15,
+   "travel_p90": 53.800000000000004,
+   "travel_pair_agreement_pct": 15.6,
+   "n_pairs": 186,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 32,
+   "anticipation_rate_pct": 3.1,
+   "n_anticipation": 32
+  },
+  "cycle": {
+   "n": 24,
+   "travel_median": 35.5,
+   "travel_p10": 19.3,
+   "travel_p90": 65.6,
+   "travel_pair_agreement_pct": 17.4,
+   "n_pairs": 138,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 24,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 24
+  }
+ },
+ "by_action_label": {
+  "climb": {
+   "n": 3,
+   "travel_median": 19.5,
+   "travel_p10": 18.7,
+   "travel_p90": 20.3,
+   "travel_pair_agreement_pct": 16.7,
+   "n_pairs": 18,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 3,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 3
+  },
+  "drop": {
+   "n": 9,
+   "travel_median": 12.0,
+   "travel_p10": 3.8,
+   "travel_p90": 15.600000000000001,
+   "travel_pair_agreement_pct": 20.4,
+   "n_pairs": 54,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 9,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 9
+  },
+  "emote": {
+   "n": 9,
+   "travel_median": 11.0,
+   "travel_p10": 7.3,
+   "travel_p90": 34.80000000000001,
+   "travel_pair_agreement_pct": 21.6,
+   "n_pairs": 51,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 9,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 9
+  },
+  "fall": {
+   "n": 7,
+   "travel_median": 14.0,
+   "travel_p10": 7.0,
+   "travel_p90": 16.2,
+   "travel_pair_agreement_pct": 19.0,
+   "n_pairs": 42,
+   "overshoot_rate_pct": 14.3,
+   "n_overshoot": 7,
+   "anticipation_rate_pct": 14.3,
+   "n_anticipation": 7
+  },
+  "jump": {
+   "n": 8,
+   "travel_median": 9.5,
+   "travel_p10": 7.2,
+   "travel_p90": 18.099999999999998,
+   "travel_pair_agreement_pct": 14.6,
+   "n_pairs": 48,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 8,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 8
+  },
+  "lift": {
+   "n": 21,
+   "travel_median": 11.5,
+   "travel_p10": 4.0,
+   "travel_p90": 20.0,
+   "travel_pair_agreement_pct": 26.2,
+   "n_pairs": 126,
+   "overshoot_rate_pct": 9.5,
+   "n_overshoot": 21,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 21
+  },
+  "other": {
+   "n": 71,
+   "travel_median": 11.5,
+   "travel_p10": 5.5,
+   "travel_p90": 31.5,
+   "travel_pair_agreement_pct": 21.8,
+   "n_pairs": 417,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 71,
+   "anticipation_rate_pct": 4.2,
+   "n_anticipation": 71
+  },
+  "point": {
+   "n": 9,
+   "travel_median": 7.5,
+   "travel_p10": 3.9,
+   "travel_p90": 13.700000000000003,
+   "travel_pair_agreement_pct": 23.5,
+   "n_pairs": 51,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 9,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 9
+  },
+  "pull": {
+   "n": 7,
+   "travel_median": 13.0,
+   "travel_p10": 7.4,
+   "travel_p90": 48.00000000000001,
+   "travel_pair_agreement_pct": 9.5,
+   "n_pairs": 42,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 7,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 7
+  },
+  "push": {
+   "n": 4,
+   "travel_median": 11.5,
+   "travel_p10": 8.05,
+   "travel_p90": 16.0,
+   "travel_pair_agreement_pct": 20.8,
+   "n_pairs": 24,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 4,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 4
+  },
+  "reach/grab": {
+   "n": 24,
+   "travel_median": 9.5,
+   "travel_p10": 4.15,
+   "travel_p90": 13.85,
+   "travel_pair_agreement_pct": 24.1,
+   "n_pairs": 141,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 24,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 24
+  },
+  "react": {
+   "n": 26,
+   "travel_median": 10.25,
+   "travel_p10": 4.25,
+   "travel_p90": 33.0,
+   "travel_pair_agreement_pct": 24.8,
+   "n_pairs": 153,
+   "overshoot_rate_pct": 7.7,
+   "n_overshoot": 26,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 26
+  },
+  "recoil": {
+   "n": 3,
+   "travel_median": 17.0,
+   "travel_p10": 15.4,
+   "travel_p90": 23.8,
+   "travel_pair_agreement_pct": 22.2,
+   "n_pairs": 18,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 3,
+   "anticipation_rate_pct": 33.3,
+   "n_anticipation": 3
+  },
+  "sit": {
+   "n": 3,
+   "travel_median": 6.0,
+   "travel_p10": 4.8,
+   "travel_p90": 9.6,
+   "travel_pair_agreement_pct": 27.8,
+   "n_pairs": 18,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 3,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 3
+  },
+  "stand-up": {
+   "n": 12,
+   "travel_median": 10.5,
+   "travel_p10": 3.9000000000000004,
+   "travel_p90": 16.4,
+   "travel_pair_agreement_pct": 20.8,
+   "n_pairs": 72,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 12,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 12
+  },
+  "strike/hit": {
+   "n": 7,
+   "travel_median": 21.0,
+   "travel_p10": 7.800000000000001,
+   "travel_p90": 34.00000000000001,
+   "travel_pair_agreement_pct": 23.8,
+   "n_pairs": 42,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 7,
+   "anticipation_rate_pct": 42.9,
+   "n_anticipation": 7
+  },
+  "talk-gesture": {
+   "n": 13,
+   "travel_median": 13.0,
+   "travel_p10": 7.0,
+   "travel_p90": 45.40000000000002,
+   "travel_pair_agreement_pct": 16.7,
+   "n_pairs": 78,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 13,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 13
+  },
+  "throw": {
+   "n": 6,
+   "travel_median": 13.25,
+   "travel_p10": 11.75,
+   "travel_p90": 25.75,
+   "travel_pair_agreement_pct": 16.7,
+   "n_pairs": 36,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 6,
+   "anticipation_rate_pct": 16.7,
+   "n_anticipation": 6
+  },
+  "turn": {
+   "n": 32,
+   "travel_median": 6.25,
+   "travel_p10": 1.55,
+   "travel_p90": 11.0,
+   "travel_pair_agreement_pct": 23.4,
+   "n_pairs": 192,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 32,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 32
+  },
+  "walk": {
+   "n": 26,
+   "travel_median": 25.25,
+   "travel_p10": 12.0,
+   "travel_p90": 56.0,
+   "travel_pair_agreement_pct": 18.8,
+   "n_pairs": 144,
+   "overshoot_rate_pct": 0.0,
+   "n_overshoot": 26,
+   "anticipation_rate_pct": 0.0,
+   "n_anticipation": 26
+  }
+ },
+ "all": {
+  "n": 311,
+  "travel_median": 11.5,
+  "travel_p10": 4.5,
+  "travel_p90": 30.5,
+  "travel_pair_agreement_pct": 21.4,
+  "n_pairs": 1830,
+  "overshoot_rate_pct": 1.6,
+  "n_overshoot": 311,
+  "anticipation_rate_pct": 2.9,
+  "n_anticipation": 311
+ },
+ "holds": {
+  "n_hold_items": 36,
+  "n_confirmed_by_A_and_B": 0,
+  "confirm_rate_pct": 0.0,
+  "len_median": null,
+  "len_p10": null,
+  "len_p90": null,
+  "items": [
+   {
+    "key": "03_035",
+    "len_f": 9,
+    "A": false,
+    "B": false,
+    "cls": "other (exits frame)"
+   },
+   {
+    "key": "03_036",
+    "len_f": 11,
+    "A": false,
+    "B": true,
+    "cls": "hold"
+   },
+   {
+    "key": "03_037",
+    "len_f": 82,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "03_038",
+    "len_f": 67,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "03_047",
+    "len_f": 54,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "03_049",
+    "len_f": 19,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "03_050",
+    "len_f": 10,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "03_053",
+    "len_f": 34,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "03_054",
+    "len_f": 52,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "03_055",
+    "len_f": 16,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "03_056",
+    "len_f": 13,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "04_000",
+    "len_f": 40,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "04_010",
+    "len_f": 155,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "04_024",
+    "len_f": 171,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "04_026",
+    "len_f": 25,
+    "A": false,
+    "B": false,
+    "cls": "ride"
+   },
+   {
+    "key": "04_037",
+    "len_f": 37,
+    "A": false,
+    "B": false,
+    "cls": "other (blow on soup)"
+   },
+   {
+    "key": "04_038",
+    "len_f": 60,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "04_039",
+    "len_f": 23,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "10_024",
+    "len_f": 49,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "22_002",
+    "len_f": 44,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "22_004",
+    "len_f": 28,
+    "A": false,
+    "B": false,
+    "cls": "ride"
+   },
+   {
+    "key": "22_007",
+    "len_f": 27,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "22_008",
+    "len_f": 29,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "22_009",
+    "len_f": 24,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "22_016",
+    "len_f": 7,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "22_017",
+    "len_f": 17,
+    "A": false,
+    "B": false,
+    "cls": "other"
+   },
+   {
+    "key": "22_019",
+    "len_f": 18,
+    "A": false,
+    "B": true,
+    "cls": "hold"
+   },
+   {
+    "key": "22_022",
+    "len_f": 8,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "22_028",
+    "len_f": 20,
+    "A": false,
+    "B": false,
+    "cls": "other"
+   },
+   {
+    "key": "22_029",
+    "len_f": 68,
+    "A": false,
+    "B": false,
+    "cls": "other"
+   },
+   {
+    "key": "22_033",
+    "len_f": 56,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "22_036",
+    "len_f": 21,
+    "A": false,
+    "B": false,
+    "cls": "hold"
+   },
+   {
+    "key": "22_037",
+    "len_f": 24,
+    "A": false,
+    "B": false,
+    "cls": "emote (arms)"
+   },
+   {
+    "key": "22_044",
+    "len_f": 1,
+    "A": false,
+    "B": false,
+    "cls": "recoil"
+   },
+   {
+    "key": "22_050",
+    "len_f": 32,
+    "A": false,
+    "B": false,
+    "cls": "walk"
+   },
+   {
+    "key": "24_005",
+    "len_f": 7,
+    "A": false,
+    "B": false,
+    "cls": "other"
+   }
+  ]
+ },
+ "items": [
+  {
+   "key": "03_000",
+   "label": "other",
+   "consensus": 31.5,
+   "cls": "slow",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_001",
+   "label": "stand-up",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_002",
+   "label": "turn",
+   "consensus": 6.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_003",
+   "label": "recoil",
+   "consensus": 25.5,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_004",
+   "label": "other",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_005",
+   "label": "drop",
+   "consensus": 13.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_006",
+   "label": "reach/grab",
+   "consensus": 4.0,
+   "cls": "snap",
+   "agree": 0.3333333333333333,
+   "n_src": 3,
+   "pair_ok": [
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_007",
+   "label": "talk-gesture",
+   "consensus": 13.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_008",
+   "label": "lift",
+   "consensus": 3.5,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_009",
+   "label": "other",
+   "consensus": 2.0,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_010",
+   "label": "other",
+   "consensus": 14.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_011",
+   "label": "stand-up",
+   "consensus": 15.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_012",
+   "label": "other",
+   "consensus": 13.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_013",
+   "label": "turn",
+   "consensus": 5.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_014",
+   "label": "emote",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_015",
+   "label": "turn",
+   "consensus": 1.0,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_016",
+   "label": "reach/grab",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_017",
+   "label": "reach/grab",
+   "consensus": 4.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_018",
+   "label": "turn",
+   "consensus": 3.5,
+   "cls": "snap",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_019",
+   "label": "throw",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_020",
+   "label": "stand-up",
+   "consensus": 15.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_021",
+   "label": "drop",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_022",
+   "label": "lift",
+   "consensus": 11.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_023",
+   "label": "strike/hit",
+   "consensus": 6.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_024",
+   "label": "lift",
+   "consensus": 4.0,
+   "cls": "snap",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_025",
+   "label": "lift",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_026",
+   "label": "other",
+   "consensus": 12.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_027",
+   "label": "turn",
+   "consensus": 14.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_028",
+   "label": "walk",
+   "consensus": 30.5,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_029",
+   "label": "throw",
+   "consensus": 11.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_030",
+   "label": "wave",
+   "consensus": 33.0,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_031",
+   "label": "drop",
+   "consensus": 15.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_032",
+   "label": "walk",
+   "consensus": 26.5,
+   "cls": "slow",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_033",
+   "label": "other",
+   "consensus": 54.0,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_034",
+   "label": "other",
+   "consensus": 10.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_039",
+   "label": "reach/grab",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_040",
+   "label": "push",
+   "consensus": 17.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_041",
+   "label": "other",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_042",
+   "label": "stand-up",
+   "consensus": 16.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_043",
+   "label": "other",
+   "consensus": 21.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_044",
+   "label": "other",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_045",
+   "label": "talk-gesture",
+   "consensus": 18.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_046",
+   "label": "turn",
+   "consensus": 1.5,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_048",
+   "label": "react",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_051",
+   "label": "other",
+   "consensus": 13.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "03_052",
+   "label": "walk",
+   "consensus": 24.0,
+   "cls": "slow",
+   "agree": 0.3333333333333333,
+   "n_src": 3,
+   "pair_ok": [
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_000",
+   "label": "strike/hit",
+   "consensus": 41.5,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": true
+  },
+  {
+   "key": "12_001",
+   "label": "jump",
+   "consensus": 9.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_002",
+   "label": "other",
+   "consensus": 15.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_003",
+   "label": "fall",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_004",
+   "label": "react",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_005",
+   "label": "lift",
+   "consensus": 13.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_006",
+   "label": "walk",
+   "consensus": 60.0,
+   "cls": "cycle",
+   "agree": 0.3333333333333333,
+   "n_src": 3,
+   "pair_ok": [
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_007",
+   "label": "walk",
+   "consensus": 36.0,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_008",
+   "label": "stumble",
+   "consensus": 22.0,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_009",
+   "label": "walk",
+   "consensus": 26.5,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_010",
+   "label": "reach/grab",
+   "consensus": 13.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_011",
+   "label": "push",
+   "consensus": 12.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_012",
+   "label": "lift",
+   "consensus": 20.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "overshoot": true,
+   "anticipation": false
+  },
+  {
+   "key": "12_013",
+   "label": "walk",
+   "consensus": 16.0,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_014",
+   "label": "react",
+   "consensus": 17.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_015",
+   "label": "other",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_016",
+   "label": "turn",
+   "consensus": 11.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_017",
+   "label": "other",
+   "consensus": 7.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_018",
+   "label": "lift",
+   "consensus": 9.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_019",
+   "label": "sit",
+   "consensus": 6.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_020",
+   "label": "talk-gesture",
+   "consensus": 15.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_021",
+   "label": "turn",
+   "consensus": 11.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_022",
+   "label": "turn",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_023",
+   "label": "turn",
+   "consensus": 5.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_024",
+   "label": "walk",
+   "consensus": 71.0,
+   "cls": "cycle",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_025",
+   "label": "drop",
+   "consensus": 12.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_026",
+   "label": "lift",
+   "consensus": 28.0,
+   "cls": "slow",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_027",
+   "label": "lift",
+   "consensus": 27.0,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_028",
+   "label": "reach/grab",
+   "consensus": 14.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_029",
+   "label": "other",
+   "consensus": 5.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 3,
+   "pair_ok": [
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_030",
+   "label": "other",
+   "consensus": 8.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_031",
+   "label": "turn",
+   "consensus": 10.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_032",
+   "label": "react",
+   "consensus": 3.5,
+   "cls": "snap",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_033",
+   "label": "other",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_034",
+   "label": "lift",
+   "consensus": 4.0,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_035",
+   "label": "drop",
+   "consensus": 3.0,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_036",
+   "label": "other",
+   "consensus": 9.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_037",
+   "label": "lift",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_038",
+   "label": "drop",
+   "consensus": 4.0,
+   "cls": "snap",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_039",
+   "label": "walk",
+   "consensus": 32.5,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_040",
+   "label": "other",
+   "consensus": 13.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_041",
+   "label": "stand-up",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_042",
+   "label": "turn",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_043",
+   "label": "emote",
+   "consensus": 84.0,
+   "cls": "slow",
+   "agree": 0.0,
+   "n_src": 3,
+   "pair_ok": [
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_044",
+   "label": "turn",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_045",
+   "label": "walk",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_046",
+   "label": "other",
+   "consensus": 16.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_047",
+   "label": "reach/grab",
+   "consensus": 11.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_048",
+   "label": "walk",
+   "consensus": 20.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_049",
+   "label": "reach/grab",
+   "consensus": 3.0,
+   "cls": "snap",
+   "agree": 0.8333333333333334,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_050",
+   "label": "pull",
+   "consensus": 6.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_051",
+   "label": "reach/grab",
+   "consensus": 3.5,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_052",
+   "label": "drop",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_053",
+   "label": "walk",
+   "consensus": 21.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "12_054",
+   "label": "sit",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_001",
+   "label": "react",
+   "consensus": 31.0,
+   "cls": "slow",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_002",
+   "label": "react",
+   "consensus": 35.0,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_003",
+   "label": "react",
+   "consensus": 30.0,
+   "cls": "slow",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_004",
+   "label": "walk",
+   "consensus": 17.0,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_005",
+   "label": "reach/grab",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_006",
+   "label": "talk-gesture",
+   "consensus": 76.0,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_007",
+   "label": "other",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_008",
+   "label": "point",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_009",
+   "label": "turn",
+   "consensus": 1.5,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_011",
+   "label": "turn",
+   "consensus": 5.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_012",
+   "label": "point",
+   "consensus": 26.5,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_013",
+   "label": "react",
+   "consensus": 11.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_014",
+   "label": "throw",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": true
+  },
+  {
+   "key": "04_015",
+   "label": "walk",
+   "consensus": 7.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 3,
+   "pair_ok": [
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_016",
+   "label": "lift",
+   "consensus": 18.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_017",
+   "label": "lift",
+   "consensus": 14.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_018",
+   "label": "lift",
+   "consensus": 8.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_019",
+   "label": "point",
+   "consensus": 4.0,
+   "cls": "snap",
+   "agree": 1.0,
+   "n_src": 3,
+   "pair_ok": [
+    true,
+    true,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_020",
+   "label": "point",
+   "consensus": 6.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_021",
+   "label": "talk-gesture",
+   "consensus": 13.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_022",
+   "label": "walk",
+   "consensus": 18.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_023",
+   "label": "reach/grab",
+   "consensus": 7.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_025",
+   "label": "jump",
+   "consensus": 23.0,
+   "cls": "slow",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_027",
+   "label": "climb",
+   "consensus": 19.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_028",
+   "label": "ride",
+   "consensus": 59.0,
+   "cls": "slow",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_029",
+   "label": "ride",
+   "consensus": 11.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_030",
+   "label": "talk-gesture",
+   "consensus": 5.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_031",
+   "label": "other",
+   "consensus": 6.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_032",
+   "label": "other",
+   "consensus": 13.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_033",
+   "label": "lift",
+   "consensus": 9.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_034",
+   "label": "other",
+   "consensus": 13.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_035",
+   "label": "reach/grab",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_036",
+   "label": "other",
+   "consensus": 18.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": true
+  },
+  {
+   "key": "04_040",
+   "label": "fall",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_041",
+   "label": "fall",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "04_042",
+   "label": "other",
+   "consensus": 12.5,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_000",
+   "label": "other",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_001",
+   "label": "other",
+   "consensus": 12.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_002",
+   "label": "other",
+   "consensus": 6.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_003",
+   "label": "other",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_004",
+   "label": "pull",
+   "consensus": 42.0,
+   "cls": "cycle",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_005",
+   "label": "other",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": true
+  },
+  {
+   "key": "10_006",
+   "label": "turn",
+   "consensus": 2.0,
+   "cls": "snap",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_007",
+   "label": "turn",
+   "consensus": 4.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_008",
+   "label": "emote",
+   "consensus": 4.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_009",
+   "label": "react",
+   "consensus": 6.5,
+   "cls": "tween",
+   "agree": 1.0,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_010",
+   "label": "react",
+   "consensus": 4.5,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_011",
+   "label": "other",
+   "consensus": 15.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_012",
+   "label": "other",
+   "consensus": 11.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": true
+  },
+  {
+   "key": "10_013",
+   "label": "other",
+   "consensus": 7.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_014",
+   "label": "push",
+   "consensus": 7.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_015",
+   "label": "reach/grab",
+   "consensus": 6.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_016",
+   "label": "talk-gesture",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_017",
+   "label": "jump",
+   "consensus": 16.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_018",
+   "label": "reach/grab",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_019",
+   "label": "react",
+   "consensus": 4.0,
+   "cls": "snap",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_020",
+   "label": "react",
+   "consensus": 6.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_021",
+   "label": "react",
+   "consensus": 3.0,
+   "cls": "snap",
+   "agree": 1.0,
+   "n_src": 3,
+   "pair_ok": [
+    true,
+    true,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_022",
+   "label": "pull",
+   "consensus": 37.0,
+   "cls": "slow",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_023",
+   "label": "other",
+   "consensus": 25.5,
+   "cls": "slow",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_025",
+   "label": "lift",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_026",
+   "label": "reach/grab",
+   "consensus": 12.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_027",
+   "label": "other",
+   "consensus": 7.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_028",
+   "label": "other",
+   "consensus": 41.0,
+   "cls": "cycle",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_029",
+   "label": "other",
+   "consensus": 10.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_030",
+   "label": "write/draw",
+   "consensus": 14.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_031",
+   "label": "reach/grab",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_032",
+   "label": "reach/grab",
+   "consensus": 12.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_033",
+   "label": "nod/shake",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_034",
+   "label": "reach/grab",
+   "consensus": 17.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_035",
+   "label": "strike/hit",
+   "consensus": 29.0,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_036",
+   "label": "jump",
+   "consensus": 14.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_037",
+   "label": "emote",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_038",
+   "label": "jump",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_039",
+   "label": "pull",
+   "consensus": 11.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_040",
+   "label": "point",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_041",
+   "label": "walk",
+   "consensus": 20.0,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_042",
+   "label": "other",
+   "consensus": 20.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_043",
+   "label": "other",
+   "consensus": 18.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_044",
+   "label": "other",
+   "consensus": 38.0,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_045",
+   "label": "other",
+   "consensus": 19.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_046",
+   "label": "drop",
+   "consensus": 18.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_047",
+   "label": "other",
+   "consensus": 12.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_048",
+   "label": "throw",
+   "consensus": 14.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_049",
+   "label": "other",
+   "consensus": 11.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_050",
+   "label": "strike/hit",
+   "consensus": 21.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "10_051",
+   "label": "lift",
+   "consensus": 14.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_000",
+   "label": "talk-gesture",
+   "consensus": 7.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_001",
+   "label": "point",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_002",
+   "label": "talk-gesture",
+   "consensus": 7.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_003",
+   "label": "drop",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_004",
+   "label": "emote",
+   "consensus": 14.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_005",
+   "label": "turn",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_006",
+   "label": "emote",
+   "consensus": 15.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_007",
+   "label": "react",
+   "consensus": 16.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_008",
+   "label": "other",
+   "consensus": 26.5,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_009",
+   "label": "react",
+   "consensus": 41.5,
+   "cls": "slow",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_010",
+   "label": "react",
+   "consensus": 39.0,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_011",
+   "label": "point",
+   "consensus": 10.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_012",
+   "label": "other",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_013",
+   "label": "other",
+   "consensus": 9.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_014",
+   "label": "other",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_015",
+   "label": "react",
+   "consensus": 14.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": true,
+   "anticipation": false
+  },
+  {
+   "key": "14_016",
+   "label": "emote",
+   "consensus": 11.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_017",
+   "label": "react",
+   "consensus": 14.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_018",
+   "label": "fall",
+   "consensus": 16.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_019",
+   "label": "other",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_020",
+   "label": "lift",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": true,
+   "anticipation": false
+  },
+  {
+   "key": "14_021",
+   "label": "fall",
+   "consensus": 14.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_022",
+   "label": "pull",
+   "consensus": 57.0,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_023",
+   "label": "stand-up",
+   "consensus": 2.5,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_024",
+   "label": "jump",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_025",
+   "label": "emote",
+   "consensus": 22.5,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_026",
+   "label": "run",
+   "consensus": 29.0,
+   "cls": "cycle",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_027",
+   "label": "other",
+   "consensus": 9.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_028",
+   "label": "turn",
+   "consensus": 8.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_029",
+   "label": "talk-gesture",
+   "consensus": 9.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_030",
+   "label": "turn",
+   "consensus": 8.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_031",
+   "label": "walk",
+   "consensus": 68.0,
+   "cls": "cycle",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_032",
+   "label": "turn",
+   "consensus": 0.5,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_033",
+   "label": "turn",
+   "consensus": 4.0,
+   "cls": "snap",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_034",
+   "label": "other",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_035",
+   "label": "other",
+   "consensus": 21.5,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "14_036",
+   "label": "other",
+   "consensus": 4.0,
+   "cls": "snap",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_000",
+   "label": "other",
+   "consensus": 33.0,
+   "cls": "cycle",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_001",
+   "label": "walk",
+   "consensus": 52.0,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_003",
+   "label": "walk",
+   "consensus": 20.5,
+   "cls": "cycle",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_005",
+   "label": "other",
+   "consensus": 35.0,
+   "cls": "cycle",
+   "agree": 0.0,
+   "n_src": 3,
+   "pair_ok": [
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_006",
+   "label": "turn",
+   "consensus": 14.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_010",
+   "label": "other",
+   "consensus": 140.5,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_011",
+   "label": "talk-gesture",
+   "consensus": 52.0,
+   "cls": "slow",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_012",
+   "label": "recoil",
+   "consensus": 15.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": true
+  },
+  {
+   "key": "22_013",
+   "label": "lift",
+   "consensus": 14.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_014",
+   "label": "carry",
+   "consensus": 18.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_015",
+   "label": "turn",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_018",
+   "label": "stand-up",
+   "consensus": 9.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_020",
+   "label": "lift",
+   "consensus": 13.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_021",
+   "label": "other",
+   "consensus": 10.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_023",
+   "label": "stand-up",
+   "consensus": 3.5,
+   "cls": "snap",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_024",
+   "label": "reach/grab",
+   "consensus": 6.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_025",
+   "label": "push",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_026",
+   "label": "stand-up",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_027",
+   "label": "turn",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_030",
+   "label": "other",
+   "consensus": 42.5,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_031",
+   "label": "walk",
+   "consensus": 41.0,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_032",
+   "label": "strike/hit",
+   "consensus": 9.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_034",
+   "label": "walk",
+   "consensus": 19.0,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_035",
+   "label": "reach/grab",
+   "consensus": 13.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_038",
+   "label": "strike/hit",
+   "consensus": 21.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": true
+  },
+  {
+   "key": "22_039",
+   "label": "recoil",
+   "consensus": 17.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_040",
+   "label": "react",
+   "consensus": 21.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_041",
+   "label": "walk",
+   "consensus": 30.5,
+   "cls": "cycle",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_042",
+   "label": "turn",
+   "consensus": 3.5,
+   "cls": "snap",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_043",
+   "label": "other",
+   "consensus": 14.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 3,
+   "pair_ok": [
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_045",
+   "label": "throw",
+   "consensus": 19.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_046",
+   "label": "climb",
+   "consensus": 20.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_047",
+   "label": "other",
+   "consensus": 26.5,
+   "cls": "slow",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_048",
+   "label": "talk-gesture",
+   "consensus": 19.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_049",
+   "label": "stand-up",
+   "consensus": 15.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_051",
+   "label": "walk",
+   "consensus": 12.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_052",
+   "label": "react",
+   "consensus": 18.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_053",
+   "label": "point",
+   "consensus": 3.5,
+   "cls": "snap",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_054",
+   "label": "climb",
+   "consensus": 18.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_055",
+   "label": "emote",
+   "consensus": 10.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_056",
+   "label": "walk",
+   "consensus": 50.5,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_057",
+   "label": "pull",
+   "consensus": 13.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_058",
+   "label": "other",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_059",
+   "label": "reach/grab",
+   "consensus": 15.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_060",
+   "label": "lift",
+   "consensus": 5.0,
+   "cls": "tween",
+   "agree": 0.8333333333333334,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_061",
+   "label": "turn",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_062",
+   "label": "react",
+   "consensus": 7.5,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "22_063",
+   "label": "other",
+   "consensus": 25.5,
+   "cls": "slow",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_000",
+   "label": "other",
+   "consensus": 7.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_001",
+   "label": "other",
+   "consensus": 13.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_002",
+   "label": "react",
+   "consensus": 8.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_003",
+   "label": "fall",
+   "consensus": 16.5,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": true
+  },
+  {
+   "key": "24_004",
+   "label": "stand-up",
+   "consensus": 17.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_006",
+   "label": "reach/grab",
+   "consensus": 5.0,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_007",
+   "label": "turn",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_008",
+   "label": "pull",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_009",
+   "label": "turn",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_010",
+   "label": "point",
+   "consensus": 10.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_011",
+   "label": "other",
+   "consensus": 7.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_012",
+   "label": "react",
+   "consensus": 9.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": true,
+   "anticipation": false
+  },
+  {
+   "key": "24_013",
+   "label": "other",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_014",
+   "label": "reach/grab",
+   "consensus": 8.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_015",
+   "label": "jump",
+   "consensus": 6.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_016",
+   "label": "sit",
+   "consensus": 4.5,
+   "cls": "tween",
+   "agree": 0.5,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_017",
+   "label": "catch",
+   "consensus": 4.0,
+   "cls": "snap",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_018",
+   "label": "hold",
+   "consensus": 15.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 3,
+   "pair_ok": [
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_019",
+   "label": "throw",
+   "consensus": 32.0,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_020",
+   "label": "react",
+   "consensus": 5.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    true,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_021",
+   "label": "walk",
+   "consensus": 40.0,
+   "cls": "cycle",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_022",
+   "label": "other",
+   "consensus": 13.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_023",
+   "label": "jump",
+   "consensus": 10.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_024",
+   "label": "react",
+   "consensus": 11.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_025",
+   "label": "catch",
+   "consensus": 10.0,
+   "cls": "tween",
+   "agree": 0.0,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_026",
+   "label": "walk",
+   "consensus": 11.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 3,
+   "pair_ok": [
+    false,
+    false,
+    true
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_027",
+   "label": "turn",
+   "consensus": 6.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_028",
+   "label": "strike/hit",
+   "consensus": 16.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": true
+  },
+  {
+   "key": "24_029",
+   "label": "turn",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_030",
+   "label": "fall",
+   "consensus": 14.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "overshoot": true,
+   "anticipation": false
+  },
+  {
+   "key": "24_031",
+   "label": "turn",
+   "consensus": 2.0,
+   "cls": "snap",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_032",
+   "label": "reach/grab",
+   "consensus": 6.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_033",
+   "label": "other",
+   "consensus": 8.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_034",
+   "label": "stand-up",
+   "consensus": 9.5,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_035",
+   "label": "talk-gesture",
+   "consensus": 10.0,
+   "cls": "tween",
+   "agree": 0.3333333333333333,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_036",
+   "label": "react",
+   "consensus": 8.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_037",
+   "label": "other",
+   "consensus": 11.5,
+   "cls": "tween",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  },
+  {
+   "key": "24_038",
+   "label": "other",
+   "consensus": 2.5,
+   "cls": "snap",
+   "agree": 0.16666666666666666,
+   "n_src": 4,
+   "pair_ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "overshoot": false,
+   "anticipation": false
+  }
+ ]
+}

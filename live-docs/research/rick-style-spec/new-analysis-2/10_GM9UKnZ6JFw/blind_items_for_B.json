@@ -1,0 +1,1034 @@
+{
+ "video": "10_GM9UKnZ6JFw",
+ "actions": [
+  {
+   "id": 0,
+   "shot_start": 1,
+   "character": "B",
+   "class": "other (withdraw arm from A's shoulder)",
+   "window": [
+    1,
+    20
+   ],
+   "note": ""
+  },
+  {
+   "id": 1,
+   "shot_start": 105,
+   "character": "D",
+   "class": "other (pop up into window)",
+   "window": [
+    110,
+    138
+   ],
+   "note": ""
+  },
+  {
+   "id": 2,
+   "shot_start": 105,
+   "character": "C",
+   "class": "other (head tilt redraw)",
+   "window": [
+    184,
+    210
+   ],
+   "note": ""
+  },
+  {
+   "id": 3,
+   "shot_start": 105,
+   "character": "C",
+   "class": "other (head tilt redraw)",
+   "window": [
+    202,
+    228
+   ],
+   "note": ""
+  },
+  {
+   "id": 4,
+   "shot_start": 105,
+   "character": "C",
+   "class": "pull",
+   "window": [
+    206,
+    262
+   ],
+   "note": ""
+  },
+  {
+   "id": 5,
+   "shot_start": 105,
+   "character": "D",
+   "class": "other (duck out of window)",
+   "window": [
+    209,
+    238
+   ],
+   "note": ""
+  },
+  {
+   "id": 6,
+   "shot_start": 105,
+   "character": "C",
+   "class": "turn",
+   "window": [
+    245,
+    269
+   ],
+   "note": ""
+  },
+  {
+   "id": 7,
+   "shot_start": 105,
+   "character": "C",
+   "class": "turn",
+   "window": [
+    253,
+    277
+   ],
+   "note": ""
+  },
+  {
+   "id": 8,
+   "shot_start": 407,
+   "character": "C1",
+   "class": "emote (arms)",
+   "window": [
+    385,
+    415
+   ],
+   "note": ""
+  },
+  {
+   "id": 9,
+   "shot_start": 407,
+   "character": "C1",
+   "class": "react (body)",
+   "window": [
+    409,
+    440
+   ],
+   "note": ""
+  },
+  {
+   "id": 10,
+   "shot_start": 407,
+   "character": "C1",
+   "class": "react (body)",
+   "window": [
+    427,
+    454
+   ],
+   "note": ""
+  },
+  {
+   "id": 11,
+   "shot_start": 407,
+   "character": "C1",
+   "class": "other (pull nightcap over eyes)",
+   "window": [
+    436,
+    470
+   ],
+   "note": ""
+  },
+  {
+   "id": 12,
+   "shot_start": 407,
+   "character": "C1",
+   "class": "other (lie down)",
+   "window": [
+    447,
+    478
+   ],
+   "note": ""
+  },
+  {
+   "id": 13,
+   "shot_start": 526,
+   "character": "C5",
+   "class": "other (appear on porch)",
+   "window": [
+    539,
+    569
+   ],
+   "note": ""
+  },
+  {
+   "id": 14,
+   "shot_start": 573,
+   "character": "C2",
+   "class": "push",
+   "window": [
+    588,
+    615
+   ],
+   "note": ""
+  },
+  {
+   "id": 15,
+   "shot_start": 573,
+   "character": "C3",
+   "class": "reach/grab",
+   "window": [
+    589,
+    616
+   ],
+   "note": ""
+  },
+  {
+   "id": 16,
+   "shot_start": 573,
+   "character": "C3",
+   "class": "talk-gesture",
+   "window": [
+    601,
+    631
+   ],
+   "note": ""
+  },
+  {
+   "id": 17,
+   "shot_start": 573,
+   "character": "C3",
+   "class": "jump",
+   "window": [
+    610,
+    643
+   ],
+   "note": ""
+  },
+  {
+   "id": 18,
+   "shot_start": 573,
+   "character": "C2",
+   "class": "reach/grab",
+   "window": [
+    613,
+    641
+   ],
+   "note": ""
+  },
+  {
+   "id": 19,
+   "shot_start": 573,
+   "character": "C2",
+   "class": "react (body)",
+   "window": [
+    602,
+    628
+   ],
+   "note": ""
+  },
+  {
+   "id": 20,
+   "shot_start": 573,
+   "character": "C2",
+   "class": "react (body)",
+   "window": [
+    639,
+    666
+   ],
+   "note": ""
+  },
+  {
+   "id": 21,
+   "shot_start": 573,
+   "character": "C3",
+   "class": "react (body)",
+   "window": [
+    639,
+    666
+   ],
+   "note": ""
+  },
+  {
+   "id": 22,
+   "shot_start": 666,
+   "character": "C3",
+   "class": "pull",
+   "window": [
+    651,
+    720
+   ],
+   "note": ""
+  },
+  {
+   "id": 23,
+   "shot_start": 666,
+   "character": "C6",
+   "class": "other (dragged, slides down steps)",
+   "window": [
+    652,
+    702
+   ],
+   "note": ""
+  },
+  {
+   "id": 25,
+   "shot_start": 709,
+   "character": "doctor",
+   "class": "lift",
+   "window": [
+    758,
+    793
+   ],
+   "note": ""
+  },
+  {
+   "id": 26,
+   "shot_start": 709,
+   "character": "doctor",
+   "class": "reach/grab",
+   "window": [
+    781,
+    811
+   ],
+   "note": ""
+  },
+  {
+   "id": 27,
+   "shot_start": 870,
+   "character": "wife",
+   "class": "other (teacup/saucer arm shift)",
+   "window": [
+    964,
+    990
+   ],
+   "note": ""
+  },
+  {
+   "id": 28,
+   "shot_start": 1126,
+   "character": "Man",
+   "class": "other (ring bell: bell swings in a fixed raised hand)",
+   "window": [
+    1112,
+    1173
+   ],
+   "note": ""
+  },
+  {
+   "id": 29,
+   "shot_start": 1126,
+   "character": "Man",
+   "class": "other (duck into coffin)",
+   "window": [
+    1150,
+    1177
+   ],
+   "note": ""
+  },
+  {
+   "id": 30,
+   "shot_start": 1210,
+   "character": "Coroner (arm only)",
+   "class": "write/draw",
+   "window": [
+    1198,
+    1233
+   ],
+   "note": ""
+  },
+  {
+   "id": 31,
+   "shot_start": 1210,
+   "character": "Man",
+   "class": "reach/grab (hands over $20 bribe)",
+   "window": [
+    1209,
+    1245
+   ],
+   "note": ""
+  },
+  {
+   "id": 32,
+   "shot_start": 1210,
+   "character": "Coroner (arm only)",
+   "class": "reach/grab (takes bill, exits left)",
+   "window": [
+    1215,
+    1245
+   ],
+   "note": ""
+  },
+  {
+   "id": 33,
+   "shot_start": 1244,
+   "character": "Man (buried head)",
+   "class": "nod/shake (head tilts ~30 deg)",
+   "window": [
+    1279,
+    1306
+   ],
+   "note": ""
+  },
+  {
+   "id": 34,
+   "shot_start": 1244,
+   "character": "Woman",
+   "class": "reach/grab (picks up shovel)",
+   "window": [
+    1285,
+    1323
+   ],
+   "note": ""
+  },
+  {
+   "id": 35,
+   "shot_start": 1244,
+   "character": "Woman",
+   "class": "strike/hit (one-handed dig)",
+   "window": [
+    1313,
+    1356
+   ],
+   "note": ""
+  },
+  {
+   "id": 36,
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "jump (pops out of ground)",
+   "window": [
+    1322,
+    1350
+   ],
+   "note": ""
+  },
+  {
+   "id": 37,
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "emote (arms up, shake off dirt)",
+   "window": [
+    1325,
+    1355
+   ],
+   "note": ""
+  },
+  {
+   "id": 38,
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "jump (out of hole to the woman)",
+   "window": [
+    1332,
+    1363
+   ],
+   "note": ""
+  },
+  {
+   "id": 39,
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "pull (links arm round the woman)",
+   "window": [
+    1338,
+    1367
+   ],
+   "note": ""
+  },
+  {
+   "id": 40,
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "point (arm up-right, 'skip town')",
+   "window": [
+    1343,
+    1374
+   ],
+   "note": ""
+  },
+  {
+   "id": 41,
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "walk (exits frame left)",
+   "window": [
+    1340,
+    1378
+   ],
+   "note": ""
+  },
+  {
+   "id": 42,
+   "shot_start": 1244,
+   "character": "Woman",
+   "class": "other (exits left with the man, glides; no leg cycle visible under dress)",
+   "window": [
+    1339,
+    1375
+   ],
+   "note": ""
+  },
+  {
+   "id": 43,
+   "shot_start": 1468,
+   "character": "widow",
+   "class": "other: rock (rocking chair) fast",
+   "window": [
+    1466,
+    1501
+   ],
+   "note": ""
+  },
+  {
+   "id": 44,
+   "shot_start": 1468,
+   "character": "widow",
+   "class": "other: rock (rocking chair) slow",
+   "window": [
+    1481,
+    1531
+   ],
+   "note": ""
+  },
+  {
+   "id": 45,
+   "shot_start": 1468,
+   "character": "widow",
+   "class": "other: rock forward (dozing)",
+   "window": [
+    1512,
+    1557
+   ],
+   "note": ""
+  },
+  {
+   "id": 46,
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "drop",
+   "window": [
+    1663,
+    1700
+   ],
+   "note": ""
+  },
+  {
+   "id": 47,
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "other: dig/scoop with shovel",
+   "window": [
+    1671,
+    1703
+   ],
+   "note": ""
+  },
+  {
+   "id": 48,
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "throw",
+   "window": [
+    1679,
+    1712
+   ],
+   "note": ""
+  },
+  {
+   "id": 49,
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "other: lean on planted shovel",
+   "window": [
+    1687,
+    1719
+   ],
+   "note": ""
+  },
+  {
+   "id": 50,
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "strike/hit (tamp with shovel)",
+   "window": [
+    1708,
+    1747
+   ],
+   "note": ""
+  },
+  {
+   "id": 51,
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "lift",
+   "window": [
+    1727,
+    1759
+   ],
+   "note": ""
+  }
+ ],
+ "characters": [
+  {
+   "id": 0,
+   "label": "A buried man (ginger, black suit, handlebar mustache)",
+   "measure_frame": 1
+  },
+  {
+   "id": 1,
+   "label": "B gravedigger (brown brimmed hat, blue plaid coat, cigarette)",
+   "measure_frame": 1
+  },
+  {
+   "id": 2,
+   "label": "C man in coffin (cross-section diagram; brown striped hair, beige striped shroud)",
+   "measure_frame": 290
+  },
+  {
+   "id": 3,
+   "label": "D neighbour at window (red-white striped nightcap)",
+   "measure_frame": 145
+  },
+  {
+   "id": 4,
+   "label": "C1 neighbour in nightcap",
+   "measure_frame": 415
+  },
+  {
+   "id": 5,
+   "label": "C2 mustache man (red)",
+   "measure_frame": 590
+  },
+  {
+   "id": 6,
+   "label": "C3 woman in braid band",
+   "measure_frame": 590
+  },
+  {
+   "id": 7,
+   "label": "C4 background man in striped beanie",
+   "measure_frame": 590
+  },
+  {
+   "id": 8,
+   "label": "C5 porch neighbours (crowd)",
+   "measure_frame": 557
+  },
+  {
+   "id": 9,
+   "label": "C6 doctor (pyjamas, glasses)",
+   "measure_frame": 690
+  },
+  {
+   "id": 10,
+   "label": "doctor (glasses, striped nightshirt)",
+   "measure_frame": 760
+  },
+  {
+   "id": 11,
+   "label": "tall man, yellow coat, lantern (BG left)",
+   "measure_frame": 760
+  },
+  {
+   "id": 12,
+   "label": "moustache man, red coat (BG right)",
+   "measure_frame": 760
+  },
+  {
+   "id": 13,
+   "label": "wife (hair bun, burgundy dress, rocking chair)",
+   "measure_frame": 990
+  },
+  {
+   "id": 14,
+   "label": "Man (S. Holt, ginger hair, moustache, black suit)",
+   "measure_frame": 1349
+  },
+  {
+   "id": 15,
+   "label": "Woman (widow, black bun with gold pin, purple dress)",
+   "measure_frame": 1349
+  },
+  {
+   "id": 16,
+   "label": "Townsperson, red coat (angry creditor, crowd)",
+   "measure_frame": 1190
+  },
+  {
+   "id": 17,
+   "label": "Coroner A. Hale (arm only)",
+   "measure_frame": 1214
+  },
+  {
+   "id": 18,
+   "label": "widow",
+   "measure_frame": 1770
+  }
+ ],
+ "assets": [
+  {
+   "id": 0,
+   "shot_start": 105,
+   "object": "grave bell (diagram)",
+   "window": [
+    206,
+    262
+   ]
+  },
+  {
+   "id": 1,
+   "shot_start": 105,
+   "object": "bell string",
+   "window": [
+    206,
+    262
+   ]
+  },
+  {
+   "id": 2,
+   "shot_start": 310,
+   "object": "grave bell (night, 3D)",
+   "window": [
+    330,
+    369
+   ]
+  },
+  {
+   "id": 3,
+   "shot_start": 310,
+   "object": "snow on bell roof",
+   "window": [
+    330,
+    369
+   ]
+  },
+  {
+   "id": 4,
+   "shot_start": 310,
+   "object": "falling snowflakes",
+   "window": [
+    292,
+    369
+   ]
+  },
+  {
+   "id": 5,
+   "shot_start": 305,
+   "object": "bronze bell",
+   "window": [
+    330,
+    382
+   ]
+  },
+  {
+   "id": 6,
+   "shot_start": 305,
+   "object": "snow puff off roof",
+   "window": [
+    331,
+    383
+   ]
+  },
+  {
+   "id": 7,
+   "shot_start": 305,
+   "object": "falling snow + bokeh",
+   "window": [
+    346,
+    403
+   ]
+  },
+  {
+   "id": 8,
+   "shot_start": 305,
+   "object": "window light-on",
+   "window": [
+    368,
+    396
+   ]
+  },
+  {
+   "id": 9,
+   "shot_start": 305,
+   "object": "in-shot relight (key change)",
+   "window": [
+    357,
+    381
+   ]
+  },
+  {
+   "id": 10,
+   "shot_start": 407,
+   "object": "candle flame",
+   "window": [
+    395,
+    526
+   ]
+  },
+  {
+   "id": 11,
+   "shot_start": 407,
+   "object": "quilt",
+   "window": [
+    448,
+    478
+   ]
+  },
+  {
+   "id": 12,
+   "shot_start": 407,
+   "object": "snow through window",
+   "window": [
+    451,
+    526
+   ]
+  },
+  {
+   "id": 13,
+   "shot_start": 526,
+   "object": "porch lights wave",
+   "window": [
+    519,
+    574
+   ]
+  },
+  {
+   "id": 14,
+   "shot_start": 526,
+   "object": "falling snow",
+   "window": [
+    514,
+    573
+   ]
+  },
+  {
+   "id": 15,
+   "shot_start": 573,
+   "object": "shovel hand-off and return",
+   "window": [
+    588,
+    641
+   ]
+  },
+  {
+   "id": 16,
+   "shot_start": 573,
+   "object": "shovel falls",
+   "window": [
+    639,
+    667
+   ]
+  },
+  {
+   "id": 17,
+   "shot_start": 573,
+   "object": "C3 lantern",
+   "window": [
+    591,
+    620
+   ]
+  },
+  {
+   "id": 18,
+   "shot_start": 573,
+   "object": "falling snow (BG)",
+   "window": [
+    561,
+    665
+   ]
+  },
+  {
+   "id": 19,
+   "shot_start": 666,
+   "object": "falling snow",
+   "window": [
+    654,
+    720
+   ]
+  },
+  {
+   "id": 20,
+   "shot_start": 709,
+   "object": "blank paper card -> death certificate (prop in hand)",
+   "window": [
+    759,
+    793
+   ]
+  },
+  {
+   "id": 21,
+   "shot_start": 709,
+   "object": "certificate text appears on the card (redraw swap)",
+   "window": [
+    776,
+    801
+   ]
+  },
+  {
+   "id": 22,
+   "shot_start": 709,
+   "object": "$20 bill (appears on certificate, then pulled to chest)",
+   "window": [
+    779,
+    811
+   ]
+  },
+  {
+   "id": 23,
+   "shot_start": 709,
+   "object": "snowflakes (all shots)",
+   "window": [
+    703,
+    1083
+   ]
+  },
+  {
+   "id": 24,
+   "shot_start": 870,
+   "object": "shovel leaning by door (rack-focus target)",
+   "window": [
+    885,
+    917
+   ]
+  },
+  {
+   "id": 25,
+   "shot_start": 1126,
+   "object": "hand bell",
+   "window": [
+    1112,
+    1173
+   ]
+  },
+  {
+   "id": 26,
+   "shot_start": 1126,
+   "object": "unpaid bills / IOU notes (dozens)",
+   "window": [
+    1146,
+    1193
+   ]
+  },
+  {
+   "id": 27,
+   "shot_start": 1210,
+   "object": "signature 'A. Hale' (write-on)",
+   "window": [
+    1200,
+    1230
+   ]
+  },
+  {
+   "id": 28,
+   "shot_start": 1210,
+   "object": "$20 bill",
+   "window": [
+    1210,
+    1245
+   ]
+  },
+  {
+   "id": 29,
+   "shot_start": 1244,
+   "object": "cabbage leaf",
+   "window": [
+    1244,
+    1274
+   ]
+  },
+  {
+   "id": 30,
+   "shot_start": 1244,
+   "object": "shovel (in woman's hand)",
+   "window": [
+    1313,
+    1356
+   ]
+  },
+  {
+   "id": 31,
+   "shot_start": 1244,
+   "object": "dirt clods",
+   "window": [
+    1322,
+    1378
+   ]
+  },
+  {
+   "id": 32,
+   "shot_start": 1244,
+   "object": "leaf onto man's head",
+   "window": [
+    1324,
+    1350
+   ]
+  },
+  {
+   "id": 33,
+   "shot_start": 1435,
+   "object": "light shaft band across face",
+   "window": [
+    1428,
+    1470
+   ]
+  },
+  {
+   "id": 34,
+   "shot_start": 1577,
+   "object": "snow flecks from bell roof",
+   "window": [
+    1578,
+    1632
+   ]
+  },
+  {
+   "id": 35,
+   "shot_start": 1577,
+   "object": "blue jay",
+   "window": [
+    1613,
+    1652
+   ]
+  },
+  {
+   "id": 36,
+   "shot_start": 1577,
+   "object": "IOU papers",
+   "window": [
+    1667,
+    1700
+   ]
+  },
+  {
+   "id": 37,
+   "shot_start": 1577,
+   "object": "snow clods from shovel",
+   "window": [
+    1683,
+    1710
+   ]
+  },
+  {
+   "id": 38,
+   "shot_start": 1577,
+   "object": "snow mound over papers",
+   "window": [
+    1683,
+    1712
+   ]
+  },
+  {
+   "id": 39,
+   "shot_start": 1577,
+   "object": "shovel (tamp, in hand)",
+   "window": [
+    1708,
+    1747
+   ]
+  },
+  {
+   "id": 40,
+   "shot_start": 1577,
+   "object": "chimney smoke",
+   "window": [
+    1741,
+    1797
+   ]
+  }
+ ]
+}

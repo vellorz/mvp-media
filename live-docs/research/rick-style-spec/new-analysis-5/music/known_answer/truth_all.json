@@ -1,0 +1,2117 @@
+[
+ {
+  "id": "k01",
+  "genre": "melodic house",
+  "mood": "warm",
+  "tonic": "F",
+  "mode": "major",
+  "bpm": 122,
+  "bpm_folded": 122,
+  "bars_per_loop": 4,
+  "loop_s": 7.8689,
+  "instruments": [
+   "bass",
+   "hi-hat",
+   "kick",
+   "pad",
+   "pluck/arp synth",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 7.869,
+    "layers": "pad kick",
+    "level_db": -6,
+    "onset_rate": 2.033
+   },
+   {
+    "name": "build-up",
+    "t0": 7.869,
+    "t1": 23.607,
+    "layers": "pad kick hat synbass",
+    "level_db": -3,
+    "onset_rate": 4.067
+   },
+   {
+    "name": "climax",
+    "t0": 23.607,
+    "t1": 31.475,
+    "layers": "pad kick hat clap synbass pluck",
+    "level_db": 0,
+    "onset_rate": 8.133
+   },
+   {
+    "name": "payoff",
+    "t0": 31.475,
+    "t1": 39.344,
+    "layers": "pad pluck",
+    "level_db": -6,
+    "onset_rate": 4.067
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 7.869,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 23.607,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 31.475,
+    "energy_delta_db": -6,
+    "energy_change": true,
+    "density_rel": -0.5,
+    "density_change": true
+   }
+  ],
+  "gap_db": 16.94,
+  "duration_s": 40.844,
+  "progression": [
+   0,
+   5,
+   3,
+   4
+  ],
+  "groove": "house",
+  "seed": 2026112140
+ },
+ {
+  "id": "k02",
+  "genre": "melodic house",
+  "mood": "melancholic",
+  "tonic": "D",
+  "mode": "minor",
+  "bpm": 120,
+  "bpm_folded": 120,
+  "bars_per_loop": 4,
+  "loop_s": 8.0,
+  "instruments": [
+   "bass",
+   "hi-hat",
+   "kick",
+   "lead synth",
+   "pad",
+   "piano/keys",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 8.0,
+    "layers": "pad piano",
+    "level_db": -8,
+    "onset_rate": 1.0
+   },
+   {
+    "name": "build-up",
+    "t0": 8.0,
+    "t1": 24.0,
+    "layers": "pad piano kick synbass",
+    "level_db": -4,
+    "onset_rate": 4.0
+   },
+   {
+    "name": "climax",
+    "t0": 24.0,
+    "t1": 32.0,
+    "layers": "pad piano kick hat clap synbass lead",
+    "level_db": 0,
+    "onset_rate": 4.0
+   },
+   {
+    "name": "payoff",
+    "t0": 32.0,
+    "t1": 40.0,
+    "layers": "pad piano",
+    "level_db": -8,
+    "onset_rate": 1.0
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 8.0,
+    "energy_delta_db": 4,
+    "energy_change": true,
+    "density_rel": 3.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 24.0,
+    "energy_delta_db": 4,
+    "energy_change": true,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 32.0,
+    "energy_delta_db": -8,
+    "energy_change": true,
+    "density_rel": -0.75,
+    "density_change": true
+   }
+  ],
+  "gap_db": 14.33,
+  "duration_s": 41.5,
+  "progression": [
+   0,
+   5,
+   2,
+   6
+  ],
+  "groove": "house",
+  "seed": 2026112141
+ },
+ {
+  "id": "k03",
+  "genre": "melodic house",
+  "mood": "mysterious",
+  "tonic": "A",
+  "mode": "minor",
+  "bpm": 118,
+  "bpm_folded": 118,
+  "bars_per_loop": 4,
+  "loop_s": 8.1356,
+  "instruments": [
+   "bass",
+   "hi-hat",
+   "kick",
+   "pad",
+   "pluck/arp synth",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 8.136,
+    "layers": "halo pluck",
+    "level_db": -6,
+    "onset_rate": 3.933
+   },
+   {
+    "name": "build-up",
+    "t0": 8.136,
+    "t1": 24.407,
+    "layers": "halo pluck kick hat",
+    "level_db": -3,
+    "onset_rate": 3.933
+   },
+   {
+    "name": "climax",
+    "t0": 24.407,
+    "t1": 32.542,
+    "layers": "halo pluck kick hat clap synbass",
+    "level_db": 0,
+    "onset_rate": 7.867
+   },
+   {
+    "name": "payoff",
+    "t0": 32.542,
+    "t1": 40.678,
+    "layers": "halo pluck kick hat clap synbass",
+    "level_db": 0,
+    "onset_rate": 7.867
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 8.136,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "build>climax",
+    "t": 24.407,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 32.542,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.0,
+    "density_change": false
+   }
+  ],
+  "gap_db": 16.09,
+  "duration_s": 42.178,
+  "progression": [
+   0,
+   6,
+   5,
+   4
+  ],
+  "groove": "house",
+  "seed": 2026112142
+ },
+ {
+  "id": "k04",
+  "genre": "melodic house",
+  "mood": "epic",
+  "tonic": "G",
+  "mode": "minor",
+  "bpm": 124,
+  "bpm_folded": 124,
+  "bars_per_loop": 4,
+  "loop_s": 7.7419,
+  "instruments": [
+   "bass",
+   "hi-hat",
+   "kick",
+   "lead synth",
+   "pad",
+   "snare/clap",
+   "strings"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 7.742,
+    "layers": "polypad kick hat",
+    "level_db": -6,
+    "onset_rate": 4.133
+   },
+   {
+    "name": "build-up",
+    "t0": 7.742,
+    "t1": 23.226,
+    "layers": "polypad kick hat clap synbass",
+    "level_db": -6,
+    "onset_rate": 4.133
+   },
+   {
+    "name": "climax",
+    "t0": 23.226,
+    "t1": 30.968,
+    "layers": "polypad kick hat clap synbass lead strings",
+    "level_db": 0,
+    "onset_rate": 4.133
+   },
+   {
+    "name": "payoff",
+    "t0": 30.968,
+    "t1": 38.71,
+    "layers": "polypad kick hat",
+    "level_db": -6,
+    "onset_rate": 4.133
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 7.742,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "build>climax",
+    "t": 23.226,
+    "energy_delta_db": 6,
+    "energy_change": true,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 30.968,
+    "energy_delta_db": -6,
+    "energy_change": true,
+    "density_rel": 0.0,
+    "density_change": false
+   }
+  ],
+  "gap_db": 18.64,
+  "duration_s": 40.21,
+  "progression": [
+   0,
+   5,
+   2,
+   6
+  ],
+  "groove": "house",
+  "seed": 2026112143
+ },
+ {
+  "id": "k05",
+  "genre": "melodic house",
+  "mood": "calm",
+  "tonic": "E",
+  "mode": "major",
+  "bpm": 116,
+  "bpm_folded": 116,
+  "bars_per_loop": 4,
+  "loop_s": 8.2759,
+  "instruments": [
+   "bass",
+   "hi-hat",
+   "kick",
+   "pad",
+   "piano/keys"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 8.276,
+    "layers": "pad epiano",
+    "level_db": -4,
+    "onset_rate": 0.967
+   },
+   {
+    "name": "build-up",
+    "t0": 8.276,
+    "t1": 24.828,
+    "layers": "pad epiano kick",
+    "level_db": -4,
+    "onset_rate": 1.933
+   },
+   {
+    "name": "climax",
+    "t0": 24.828,
+    "t1": 33.103,
+    "layers": "pad epiano kick hat synbass",
+    "level_db": -4,
+    "onset_rate": 3.867
+   },
+   {
+    "name": "payoff",
+    "t0": 33.103,
+    "t1": 41.379,
+    "layers": "pad epiano",
+    "level_db": -4,
+    "onset_rate": 0.967
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 8.276,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 24.828,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 33.103,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": -0.75,
+    "density_change": true
+   }
+  ],
+  "gap_db": 17.1,
+  "duration_s": 42.879,
+  "progression": [
+   0,
+   3,
+   5,
+   4
+  ],
+  "groove": "house",
+  "seed": 2026112144
+ },
+ {
+  "id": "k06",
+  "genre": "melodic house",
+  "mood": "playful",
+  "tonic": "C",
+  "mode": "major",
+  "bpm": 122,
+  "bpm_folded": 122,
+  "bars_per_loop": 4,
+  "loop_s": 7.8689,
+  "instruments": [
+   "bass",
+   "bells/mallets",
+   "hi-hat",
+   "kick",
+   "pluck/arp synth",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 7.869,
+    "layers": "pluck kick",
+    "level_db": -3,
+    "onset_rate": 4.067
+   },
+   {
+    "name": "build-up",
+    "t0": 7.869,
+    "t1": 23.607,
+    "layers": "pluck kick hat clap",
+    "level_db": -3,
+    "onset_rate": 8.133
+   },
+   {
+    "name": "climax",
+    "t0": 23.607,
+    "t1": 31.475,
+    "layers": "pluck kick hat clap synbass marimba",
+    "level_db": 0,
+    "onset_rate": 8.133
+   },
+   {
+    "name": "payoff",
+    "t0": 31.475,
+    "t1": 39.344,
+    "layers": "pluck kick hat clap synbass marimba",
+    "level_db": -3,
+    "onset_rate": 4.067
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 7.869,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 23.607,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": -0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 31.475,
+    "energy_delta_db": -3,
+    "energy_change": true,
+    "density_rel": -0.5,
+    "density_change": true
+   }
+  ],
+  "gap_db": 14.44,
+  "duration_s": 40.844,
+  "progression": [
+   0,
+   4,
+   5,
+   3
+  ],
+  "groove": "house",
+  "seed": 2026112145
+ },
+ {
+  "id": "k07",
+  "genre": "melodic house",
+  "mood": "warm",
+  "tonic": "A#",
+  "mode": "major",
+  "bpm": 120,
+  "bpm_folded": 120,
+  "bars_per_loop": 4,
+  "loop_s": 8.0,
+  "instruments": [
+   "bass",
+   "hi-hat",
+   "kick",
+   "pad",
+   "piano/keys",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 8.0,
+    "layers": "pad piano kick",
+    "level_db": -5,
+    "onset_rate": 2.0
+   },
+   {
+    "name": "build-up",
+    "t0": 8.0,
+    "t1": 24.0,
+    "layers": "pad piano kick hat",
+    "level_db": -5,
+    "onset_rate": 4.0
+   },
+   {
+    "name": "climax",
+    "t0": 24.0,
+    "t1": 32.0,
+    "layers": "pad piano kick hat clap synbass",
+    "level_db": 0,
+    "onset_rate": 4.0
+   },
+   {
+    "name": "payoff",
+    "t0": 32.0,
+    "t1": 40.0,
+    "layers": "pad piano kick hat clap synbass",
+    "level_db": 0,
+    "onset_rate": 4.0
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 8.0,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 24.0,
+    "energy_delta_db": 5,
+    "energy_change": true,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 32.0,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.0,
+    "density_change": false
+   }
+  ],
+  "gap_db": 14.98,
+  "duration_s": 41.5,
+  "progression": [
+   0,
+   5,
+   3,
+   4
+  ],
+  "groove": "house",
+  "seed": 2026112146
+ },
+ {
+  "id": "k08",
+  "genre": "melodic house",
+  "mood": "melancholic",
+  "tonic": "B",
+  "mode": "minor",
+  "bpm": 118,
+  "bpm_folded": 118,
+  "bars_per_loop": 4,
+  "loop_s": 8.1356,
+  "instruments": [
+   "bass",
+   "hi-hat",
+   "kick",
+   "lead synth",
+   "pad",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 8.136,
+    "layers": "pad lead",
+    "level_db": -6,
+    "onset_rate": 2.458
+   },
+   {
+    "name": "build-up",
+    "t0": 8.136,
+    "t1": 24.407,
+    "layers": "pad lead kick synbass",
+    "level_db": -3,
+    "onset_rate": 3.933
+   },
+   {
+    "name": "climax",
+    "t0": 24.407,
+    "t1": 32.542,
+    "layers": "pad lead kick hat clap synbass",
+    "level_db": 0,
+    "onset_rate": 7.006
+   },
+   {
+    "name": "payoff",
+    "t0": 32.542,
+    "t1": 40.678,
+    "layers": "pad",
+    "level_db": -9,
+    "onset_rate": 0.492
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 8.136,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 0.6,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 24.407,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 0.781,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 32.542,
+    "energy_delta_db": -9,
+    "energy_change": true,
+    "density_rel": -0.93,
+    "density_change": true
+   }
+  ],
+  "gap_db": 18.97,
+  "duration_s": 42.178,
+  "progression": [
+   0,
+   5,
+   2,
+   6
+  ],
+  "groove": "house",
+  "seed": 2026112147
+ },
+ {
+  "id": "k09",
+  "genre": "UK garage",
+  "mood": "playful",
+  "tonic": "G",
+  "mode": "major",
+  "bpm": 132,
+  "bpm_folded": 66.0,
+  "bars_per_loop": 4,
+  "loop_s": 7.2727,
+  "instruments": [
+   "bass",
+   "choir/vocal chops",
+   "hi-hat",
+   "kick",
+   "piano/keys",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 7.273,
+    "layers": "organ subbass",
+    "level_db": -6,
+    "onset_rate": 3.3
+   },
+   {
+    "name": "build-up",
+    "t0": 7.273,
+    "t1": 21.818,
+    "layers": "organ subbass kick hat snare",
+    "level_db": -3,
+    "onset_rate": 8.8
+   },
+   {
+    "name": "climax",
+    "t0": 21.818,
+    "t1": 29.091,
+    "layers": "organ subbass kick hat snare chops",
+    "level_db": 0,
+    "onset_rate": 13.75
+   },
+   {
+    "name": "payoff",
+    "t0": 29.091,
+    "t1": 36.364,
+    "layers": "organ subbass kick hat snare chops",
+    "level_db": 0,
+    "onset_rate": 13.75
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 7.273,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 1.667,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 21.818,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 0.562,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 29.091,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.0,
+    "density_change": false
+   }
+  ],
+  "gap_db": 14.88,
+  "duration_s": 37.864,
+  "progression": [
+   0,
+   5,
+   3,
+   4
+  ],
+  "groove": "garage",
+  "seed": 2026112148
+ },
+ {
+  "id": "k10",
+  "genre": "UK garage",
+  "mood": "tense",
+  "tonic": "C#",
+  "mode": "minor",
+  "bpm": 134,
+  "bpm_folded": 67.0,
+  "bars_per_loop": 4,
+  "loop_s": 7.1642,
+  "instruments": [
+   "bass",
+   "choir/vocal chops",
+   "hi-hat",
+   "kick",
+   "piano/keys",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 7.164,
+    "layers": "subbass kick hat",
+    "level_db": -4,
+    "onset_rate": 7.258
+   },
+   {
+    "name": "build-up",
+    "t0": 7.164,
+    "t1": 21.493,
+    "layers": "subbass kick hat snare epiano",
+    "level_db": -4,
+    "onset_rate": 8.375
+   },
+   {
+    "name": "climax",
+    "t0": 21.493,
+    "t1": 28.657,
+    "layers": "subbass kick hat snare epiano chops",
+    "level_db": 0,
+    "onset_rate": 8.933
+   },
+   {
+    "name": "payoff",
+    "t0": 28.657,
+    "t1": 35.821,
+    "layers": "subbass",
+    "level_db": -8,
+    "onset_rate": 2.233
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 7.164,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.154,
+    "density_change": false
+   },
+   {
+    "boundary": "build>climax",
+    "t": 21.493,
+    "energy_delta_db": 4,
+    "energy_change": true,
+    "density_rel": 0.067,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 28.657,
+    "energy_delta_db": -8,
+    "energy_change": true,
+    "density_rel": -0.75,
+    "density_change": true
+   }
+  ],
+  "gap_db": 18.33,
+  "duration_s": 37.321,
+  "progression": [
+   0,
+   5,
+   6,
+   4
+  ],
+  "groove": "garage",
+  "seed": 2026112149
+ },
+ {
+  "id": "k11",
+  "genre": "UK garage",
+  "mood": "warm",
+  "tonic": "D#",
+  "mode": "major",
+  "bpm": 130,
+  "bpm_folded": 65.0,
+  "bars_per_loop": 4,
+  "loop_s": 7.3846,
+  "instruments": [
+   "bass",
+   "choir/vocal chops",
+   "hi-hat",
+   "kick",
+   "piano/keys",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 7.385,
+    "layers": "epiano",
+    "level_db": -6,
+    "onset_rate": 1.083
+   },
+   {
+    "name": "build-up",
+    "t0": 7.385,
+    "t1": 22.154,
+    "layers": "epiano subbass kick",
+    "level_db": -6,
+    "onset_rate": 2.708
+   },
+   {
+    "name": "climax",
+    "t0": 22.154,
+    "t1": 29.538,
+    "layers": "epiano subbass kick hat snare chops",
+    "level_db": 0,
+    "onset_rate": 8.667
+   },
+   {
+    "name": "payoff",
+    "t0": 29.538,
+    "t1": 36.923,
+    "layers": "epiano subbass kick hat snare chops",
+    "level_db": 0,
+    "onset_rate": 8.667
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 7.385,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 1.5,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 22.154,
+    "energy_delta_db": 6,
+    "energy_change": true,
+    "density_rel": 2.2,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 29.538,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.0,
+    "density_change": false
+   }
+  ],
+  "gap_db": 18.32,
+  "duration_s": 38.423,
+  "progression": [
+   0,
+   3,
+   1,
+   4
+  ],
+  "groove": "garage",
+  "seed": 2026112150
+ },
+ {
+  "id": "k12",
+  "genre": "UK garage",
+  "mood": "mysterious",
+  "tonic": "F#",
+  "mode": "minor",
+  "bpm": 132,
+  "bpm_folded": 66.0,
+  "bars_per_loop": 4,
+  "loop_s": 7.2727,
+  "instruments": [
+   "bass",
+   "choir/vocal chops",
+   "hi-hat",
+   "kick",
+   "pad",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 7.273,
+    "layers": "halo chops",
+    "level_db": -5,
+    "onset_rate": 1.65
+   },
+   {
+    "name": "build-up",
+    "t0": 7.273,
+    "t1": 21.818,
+    "layers": "halo chops subbass kick",
+    "level_db": -5,
+    "onset_rate": 3.3
+   },
+   {
+    "name": "climax",
+    "t0": 21.818,
+    "t1": 29.091,
+    "layers": "halo chops subbass kick hat snare",
+    "level_db": 0,
+    "onset_rate": 12.65
+   },
+   {
+    "name": "payoff",
+    "t0": 29.091,
+    "t1": 36.364,
+    "layers": "halo chops subbass kick hat snare",
+    "level_db": -5,
+    "onset_rate": 8.8
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 7.273,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 21.818,
+    "energy_delta_db": 5,
+    "energy_change": true,
+    "density_rel": 2.833,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 29.091,
+    "energy_delta_db": -5,
+    "energy_change": true,
+    "density_rel": -0.304,
+    "density_change": true
+   }
+  ],
+  "gap_db": 14.93,
+  "duration_s": 37.864,
+  "progression": [
+   0,
+   6,
+   5,
+   6
+  ],
+  "groove": "garage",
+  "seed": 2026112151
+ },
+ {
+  "id": "k13",
+  "genre": "orchestral/cinematic",
+  "mood": "epic",
+  "tonic": "D",
+  "mode": "minor",
+  "bpm": 90,
+  "bpm_folded": 90,
+  "bars_per_loop": 4,
+  "loop_s": 10.6667,
+  "instruments": [
+   "brass",
+   "choir/vocal chops",
+   "percussion",
+   "strings"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 10.667,
+    "layers": "strings timp",
+    "level_db": -8,
+    "onset_rate": 1.875
+   },
+   {
+    "name": "build-up",
+    "t0": 10.667,
+    "t1": 32.0,
+    "layers": "strings timp toms brass",
+    "level_db": -4,
+    "onset_rate": 3.0
+   },
+   {
+    "name": "climax",
+    "t0": 32.0,
+    "t1": 42.667,
+    "layers": "strings timp toms brass choir",
+    "level_db": 0,
+    "onset_rate": 3.0
+   },
+   {
+    "name": "payoff",
+    "t0": 42.667,
+    "t1": 53.333,
+    "layers": "strings",
+    "level_db": -8,
+    "onset_rate": 1.5
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 10.667,
+    "energy_delta_db": 4,
+    "energy_change": true,
+    "density_rel": 0.6,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 32.0,
+    "energy_delta_db": 4,
+    "energy_change": true,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 42.667,
+    "energy_delta_db": -8,
+    "energy_change": true,
+    "density_rel": -0.5,
+    "density_change": true
+   }
+  ],
+  "gap_db": 17.07,
+  "duration_s": 54.833,
+  "progression": [
+   0,
+   5,
+   2,
+   6
+  ],
+  "groove": "epic",
+  "seed": 2026112152
+ },
+ {
+  "id": "k14",
+  "genre": "orchestral/cinematic",
+  "mood": "tense",
+  "tonic": "E",
+  "mode": "minor",
+  "bpm": 100,
+  "bpm_folded": 100,
+  "bars_per_loop": 4,
+  "loop_s": 9.6,
+  "instruments": [
+   "brass",
+   "percussion",
+   "pizzicato strings",
+   "strings"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 9.6,
+    "layers": "strings",
+    "level_db": -6,
+    "onset_rate": 3.333
+   },
+   {
+    "name": "build-up",
+    "t0": 9.6,
+    "t1": 28.8,
+    "layers": "strings pizz",
+    "level_db": -3,
+    "onset_rate": 6.667
+   },
+   {
+    "name": "climax",
+    "t0": 28.8,
+    "t1": 38.4,
+    "layers": "strings pizz timp brass",
+    "level_db": 0,
+    "onset_rate": 6.667
+   },
+   {
+    "name": "payoff",
+    "t0": 38.4,
+    "t1": 48.0,
+    "layers": "strings pizz timp brass",
+    "level_db": 0,
+    "onset_rate": 6.667
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 9.6,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 28.8,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": -0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 38.4,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.0,
+    "density_change": false
+   }
+  ],
+  "gap_db": 17.13,
+  "duration_s": 49.5,
+  "progression": [
+   0,
+   0,
+   5,
+   4
+  ],
+  "groove": "ostinato",
+  "seed": 2026112153
+ },
+ {
+  "id": "k15",
+  "genre": "orchestral/cinematic",
+  "mood": "mysterious",
+  "tonic": "D",
+  "mode": "minor",
+  "bpm": 80,
+  "bpm_folded": 80,
+  "bars_per_loop": 4,
+  "loop_s": 12.0,
+  "instruments": [
+   "bells/mallets",
+   "pad",
+   "strings"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 12.0,
+    "layers": "celesta halo",
+    "level_db": -6,
+    "onset_rate": 0.667
+   },
+   {
+    "name": "build-up",
+    "t0": 12.0,
+    "t1": 36.0,
+    "layers": "celesta halo harp",
+    "level_db": -6,
+    "onset_rate": 5.333
+   },
+   {
+    "name": "climax",
+    "t0": 36.0,
+    "t1": 48.0,
+    "layers": "celesta halo harp strings",
+    "level_db": 0,
+    "onset_rate": 5.333
+   },
+   {
+    "name": "payoff",
+    "t0": 48.0,
+    "t1": 60.0,
+    "layers": "celesta halo",
+    "level_db": -6,
+    "onset_rate": 0.667
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 12.0,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 7.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 36.0,
+    "energy_delta_db": 6,
+    "energy_change": true,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 48.0,
+    "energy_delta_db": -6,
+    "energy_change": true,
+    "density_rel": -0.875,
+    "density_change": true
+   }
+  ],
+  "gap_db": 16.67,
+  "duration_s": 61.5,
+  "progression": [
+   0,
+   6,
+   5,
+   4
+  ],
+  "groove": "sparse",
+  "seed": 2026112154
+ },
+ {
+  "id": "k16",
+  "genre": "cartoon/comedic",
+  "mood": "comic",
+  "tonic": "F",
+  "mode": "major",
+  "bpm": 110,
+  "bpm_folded": 110,
+  "bars_per_loop": 4,
+  "loop_s": 8.7273,
+  "instruments": [
+   "bells/mallets",
+   "brass",
+   "pizzicato strings",
+   "woodwind"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 8.727,
+    "layers": "tuba bassoon",
+    "level_db": -6,
+    "onset_rate": 1.833
+   },
+   {
+    "name": "build-up",
+    "t0": 8.727,
+    "t1": 26.182,
+    "layers": "tuba bassoon clarinet",
+    "level_db": -4,
+    "onset_rate": 2.635
+   },
+   {
+    "name": "climax",
+    "t0": 26.182,
+    "t1": 34.909,
+    "layers": "tuba bassoon clarinet pizz glock",
+    "level_db": 0,
+    "onset_rate": 5.615
+   },
+   {
+    "name": "payoff",
+    "t0": 34.909,
+    "t1": 43.636,
+    "layers": "tuba bassoon",
+    "level_db": -6,
+    "onset_rate": 1.833
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 8.727,
+    "energy_delta_db": 2,
+    "energy_change": false,
+    "density_rel": 0.438,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 26.182,
+    "energy_delta_db": 4,
+    "energy_change": true,
+    "density_rel": 1.13,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 34.909,
+    "energy_delta_db": -6,
+    "energy_change": true,
+    "density_rel": -0.673,
+    "density_change": true
+   }
+  ],
+  "gap_db": 17.72,
+  "duration_s": 45.136,
+  "progression": [
+   0,
+   4,
+   0,
+   4
+  ],
+  "groove": "oompah",
+  "seed": 2026112155
+ },
+ {
+  "id": "k17",
+  "genre": "cartoon/comedic",
+  "mood": "comic",
+  "tonic": "A#",
+  "mode": "major",
+  "bpm": 104,
+  "bpm_folded": 104,
+  "bars_per_loop": 4,
+  "loop_s": 9.2308,
+  "instruments": [
+   "brass",
+   "pizzicato strings",
+   "woodwind"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 9.231,
+    "layers": "tuba pizz",
+    "level_db": -4,
+    "onset_rate": 1.733
+   },
+   {
+    "name": "build-up",
+    "t0": 9.231,
+    "t1": 27.692,
+    "layers": "tuba pizz clarinet",
+    "level_db": -4,
+    "onset_rate": 2.925
+   },
+   {
+    "name": "climax",
+    "t0": 27.692,
+    "t1": 36.923,
+    "layers": "tuba pizz clarinet trumpet",
+    "level_db": 0,
+    "onset_rate": 2.925
+   },
+   {
+    "name": "payoff",
+    "t0": 36.923,
+    "t1": 46.154,
+    "layers": "tuba pizz clarinet trumpet",
+    "level_db": 0,
+    "onset_rate": 5.633
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 9.231,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.688,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 27.692,
+    "energy_delta_db": 4,
+    "energy_change": true,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 36.923,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.926,
+    "density_change": true
+   }
+  ],
+  "gap_db": 14.45,
+  "duration_s": 47.654,
+  "progression": [
+   0,
+   3,
+   4,
+   0
+  ],
+  "groove": "oompah",
+  "seed": 2026112156
+ },
+ {
+  "id": "k18",
+  "genre": "cartoon/comedic",
+  "mood": "playful",
+  "tonic": "D",
+  "mode": "major",
+  "bpm": 100,
+  "bpm_folded": 100,
+  "bars_per_loop": 4,
+  "loop_s": 9.6,
+  "instruments": [
+   "bells/mallets",
+   "percussion",
+   "pizzicato strings",
+   "woodwind"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 9.6,
+    "layers": "pizz glock",
+    "level_db": -6,
+    "onset_rate": 1.667
+   },
+   {
+    "name": "build-up",
+    "t0": 9.6,
+    "t1": 28.8,
+    "layers": "pizz glock marimba",
+    "level_db": -6,
+    "onset_rate": 3.333
+   },
+   {
+    "name": "climax",
+    "t0": 28.8,
+    "t1": 38.4,
+    "layers": "pizz glock marimba flute shaker",
+    "level_db": 0,
+    "onset_rate": 6.667
+   },
+   {
+    "name": "payoff",
+    "t0": 38.4,
+    "t1": 48.0,
+    "layers": "pizz glock",
+    "level_db": -6,
+    "onset_rate": 1.667
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 9.6,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 28.8,
+    "energy_delta_db": 6,
+    "energy_change": true,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 38.4,
+    "energy_delta_db": -6,
+    "energy_change": true,
+    "density_rel": -0.75,
+    "density_change": true
+   }
+  ],
+  "gap_db": 17.07,
+  "duration_s": 49.5,
+  "progression": [
+   0,
+   3,
+   4,
+   0
+  ],
+  "groove": "bouncy",
+  "seed": 2026112157
+ },
+ {
+  "id": "k19",
+  "genre": "lo-fi hip-hop",
+  "mood": "calm",
+  "tonic": "G#",
+  "mode": "major",
+  "bpm": 76,
+  "bpm_folded": 76,
+  "bars_per_loop": 4,
+  "loop_s": 12.6316,
+  "instruments": [
+   "bass",
+   "bells/mallets",
+   "hi-hat",
+   "kick",
+   "piano/keys",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 12.632,
+    "layers": "epiano",
+    "level_db": -4,
+    "onset_rate": 0.633
+   },
+   {
+    "name": "build-up",
+    "t0": 12.632,
+    "t1": 37.895,
+    "layers": "epiano fbass kick snare hat",
+    "level_db": -4,
+    "onset_rate": 2.85
+   },
+   {
+    "name": "climax",
+    "t0": 37.895,
+    "t1": 50.526,
+    "layers": "epiano fbass kick snare hat vibes",
+    "level_db": -4,
+    "onset_rate": 2.85
+   },
+   {
+    "name": "payoff",
+    "t0": 50.526,
+    "t1": 63.158,
+    "layers": "epiano fbass kick snare hat vibes",
+    "level_db": -4,
+    "onset_rate": 2.85
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 12.632,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 3.5,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 37.895,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": -0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 50.526,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.0,
+    "density_change": false
+   }
+  ],
+  "gap_db": 18.48,
+  "duration_s": 64.658,
+  "progression": [
+   0,
+   5,
+   1,
+   4
+  ],
+  "groove": "boombap",
+  "seed": 2026112158
+ },
+ {
+  "id": "k20",
+  "genre": "acoustic/folk",
+  "mood": "warm",
+  "tonic": "C",
+  "mode": "major",
+  "bpm": 96,
+  "bpm_folded": 96,
+  "bars_per_loop": 4,
+  "loop_s": 10.0,
+  "instruments": [
+   "bass",
+   "guitar",
+   "percussion",
+   "woodwind"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 10.0,
+    "layers": "nylon",
+    "level_db": -6,
+    "onset_rate": 3.2
+   },
+   {
+    "name": "build-up",
+    "t0": 10.0,
+    "t1": 30.0,
+    "layers": "nylon abass shaker",
+    "level_db": -4,
+    "onset_rate": 3.2
+   },
+   {
+    "name": "climax",
+    "t0": 30.0,
+    "t1": 40.0,
+    "layers": "nylon abass shaker steel flute",
+    "level_db": 0,
+    "onset_rate": 6.4
+   },
+   {
+    "name": "payoff",
+    "t0": 40.0,
+    "t1": 50.0,
+    "layers": "nylon",
+    "level_db": -8,
+    "onset_rate": 3.2
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 10.0,
+    "energy_delta_db": 2,
+    "energy_change": false,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "build>climax",
+    "t": 30.0,
+    "energy_delta_db": 4,
+    "energy_change": true,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 40.0,
+    "energy_delta_db": -8,
+    "energy_change": true,
+    "density_rel": -0.5,
+    "density_change": true
+   }
+  ],
+  "gap_db": 15.0,
+  "duration_s": 51.5,
+  "progression": [
+   0,
+   3,
+   5,
+   4
+  ],
+  "groove": "folk",
+  "seed": 2026112159
+ },
+ {
+  "id": "k21",
+  "genre": "ambient",
+  "mood": "calm",
+  "tonic": "F#",
+  "mode": "major",
+  "bpm": 72,
+  "bpm_folded": 72,
+  "bars_per_loop": 4,
+  "loop_s": 13.3333,
+  "instruments": [
+   "bells/mallets",
+   "pad",
+   "strings"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 13.333,
+    "layers": "pad",
+    "level_db": -4,
+    "onset_rate": 0.3
+   },
+   {
+    "name": "build-up",
+    "t0": 13.333,
+    "t1": 40.0,
+    "layers": "pad vibes",
+    "level_db": -4,
+    "onset_rate": 1.2
+   },
+   {
+    "name": "climax",
+    "t0": 40.0,
+    "t1": 53.333,
+    "layers": "pad vibes strings",
+    "level_db": -4,
+    "onset_rate": 1.2
+   },
+   {
+    "name": "payoff",
+    "t0": 53.333,
+    "t1": 66.667,
+    "layers": "pad vibes",
+    "level_db": -4,
+    "onset_rate": 1.2
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 13.333,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 3.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 40.0,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": -0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 53.333,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.0,
+    "density_change": false
+   }
+  ],
+  "gap_db": 17.73,
+  "duration_s": 68.167,
+  "progression": [
+   0,
+   3,
+   5,
+   3
+  ],
+  "groove": "ambient",
+  "seed": 2026112160
+ },
+ {
+  "id": "k22",
+  "genre": "orchestral/cinematic",
+  "mood": "melancholic",
+  "tonic": "A",
+  "mode": "minor",
+  "bpm": 72,
+  "bpm_folded": 72,
+  "bars_per_loop": 4,
+  "loop_s": 13.3333,
+  "instruments": [
+   "bass",
+   "piano/keys",
+   "strings"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 13.333,
+    "layers": "piano",
+    "level_db": -6,
+    "onset_rate": 1.2
+   },
+   {
+    "name": "build-up",
+    "t0": 13.333,
+    "t1": 40.0,
+    "layers": "piano slowstr",
+    "level_db": -6,
+    "onset_rate": 1.2
+   },
+   {
+    "name": "climax",
+    "t0": 40.0,
+    "t1": 53.333,
+    "layers": "piano slowstr abass",
+    "level_db": 0,
+    "onset_rate": 2.4
+   },
+   {
+    "name": "payoff",
+    "t0": 53.333,
+    "t1": 66.667,
+    "layers": "piano",
+    "level_db": -6,
+    "onset_rate": 1.2
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 13.333,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "build>climax",
+    "t": 40.0,
+    "energy_delta_db": 6,
+    "energy_change": true,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 53.333,
+    "energy_delta_db": -6,
+    "energy_change": true,
+    "density_rel": -0.5,
+    "density_change": true
+   }
+  ],
+  "gap_db": 14.03,
+  "duration_s": 68.167,
+  "progression": [
+   0,
+   5,
+   3,
+   4
+  ],
+  "groove": "ballad",
+  "seed": 2026112161
+ },
+ {
+  "id": "k23",
+  "genre": "pop/rock",
+  "mood": "epic",
+  "tonic": "E",
+  "mode": "major",
+  "bpm": 100,
+  "bpm_folded": 100,
+  "bars_per_loop": 4,
+  "loop_s": 9.6,
+  "instruments": [
+   "bass",
+   "brass",
+   "guitar",
+   "hi-hat",
+   "kick",
+   "percussion",
+   "snare/clap"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 9.6,
+    "layers": "egtr kick",
+    "level_db": -6,
+    "onset_rate": 1.25
+   },
+   {
+    "name": "build-up",
+    "t0": 9.6,
+    "t1": 28.8,
+    "layers": "egtr kick snare hat fbass",
+    "level_db": -3,
+    "onset_rate": 3.333
+   },
+   {
+    "name": "climax",
+    "t0": 28.8,
+    "t1": 38.4,
+    "layers": "egtr kick snare hat fbass brass toms",
+    "level_db": 0,
+    "onset_rate": 6.667
+   },
+   {
+    "name": "payoff",
+    "t0": 38.4,
+    "t1": 48.0,
+    "layers": "egtr",
+    "level_db": -8,
+    "onset_rate": 0.0
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 9.6,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 1.667,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 28.8,
+    "energy_delta_db": 3,
+    "energy_change": true,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 38.4,
+    "energy_delta_db": -8,
+    "energy_change": true,
+    "density_rel": -1.0,
+    "density_change": true
+   }
+  ],
+  "gap_db": 16.81,
+  "duration_s": 49.5,
+  "progression": [
+   0,
+   4,
+   5,
+   3
+  ],
+  "groove": "rock",
+  "seed": 2026112162
+ },
+ {
+  "id": "k24",
+  "genre": "other",
+  "mood": "tense",
+  "tonic": "G",
+  "mode": "minor",
+  "bpm": 95,
+  "bpm_folded": 95,
+  "bars_per_loop": 4,
+  "loop_s": 10.1053,
+  "instruments": [
+   "bass",
+   "hi-hat",
+   "kick",
+   "lead synth",
+   "strings"
+  ],
+  "sections": [
+   {
+    "name": "start",
+    "t0": 0,
+    "t1": 10.105,
+    "layers": "synbass",
+    "level_db": -6,
+    "onset_rate": 3.167
+   },
+   {
+    "name": "build-up",
+    "t0": 10.105,
+    "t1": 30.316,
+    "layers": "synbass kick hat",
+    "level_db": -6,
+    "onset_rate": 6.333
+   },
+   {
+    "name": "climax",
+    "t0": 30.316,
+    "t1": 40.421,
+    "layers": "synbass kick hat strings lead",
+    "level_db": 0,
+    "onset_rate": 6.333
+   },
+   {
+    "name": "payoff",
+    "t0": 40.421,
+    "t1": 50.526,
+    "layers": "synbass kick hat strings lead",
+    "level_db": 0,
+    "onset_rate": 6.333
+   }
+  ],
+  "boundaries": [
+   {
+    "boundary": "start>build",
+    "t": 10.105,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": 1.0,
+    "density_change": true
+   },
+   {
+    "boundary": "build>climax",
+    "t": 30.316,
+    "energy_delta_db": 6,
+    "energy_change": true,
+    "density_rel": 0.0,
+    "density_change": false
+   },
+   {
+    "boundary": "climax>payoff",
+    "t": 40.421,
+    "energy_delta_db": 0,
+    "energy_change": false,
+    "density_rel": -0.0,
+    "density_change": false
+   }
+  ],
+  "gap_db": 17.36,
+  "duration_s": 52.026,
+  "progression": [
+   0,
+   0,
+   5,
+   6
+  ],
+  "groove": "pulse",
+  "seed": 2026112163
+ }
+]

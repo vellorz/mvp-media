@@ -1,0 +1,1089 @@
+{
+ "video": "12_0m6G8pDtzNs",
+ "range": [
+  727,
+  1089
+ ],
+ "frames_viewed": 363,
+ "sheets_opened": [
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg",
+  "sheet_f0745-0768.jpg",
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg",
+  "sheet_f0817-0840.jpg",
+  "sheet_f0841-0864.jpg",
+  "sheet_f0865-0888.jpg",
+  "sheet_f0889-0912.jpg",
+  "sheet_f0913-0936.jpg",
+  "sheet_f0937-0960.jpg",
+  "sheet_f0961-0984.jpg",
+  "sheet_f0985-1008.jpg",
+  "sheet_f1009-1032.jpg",
+  "sheet_f1033-1056.jpg",
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg",
+  "sheet_f1105-1128.jpg",
+  "sheet_f0649-0672.jpg (extra context)"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 769,
+   "len_f": 5,
+   "type": "dissolve",
+   "bridge": "none positional; scale match: eased push-in into round mailbox icon (x3.64) dissolves into an eased pull-out from a rectangular photo frame",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 859,
+   "len_f": 8,
+   "type": "dissolve",
+   "bridge": "none positional; first calendar page tears off and falls across the dissolve (f863-868), masking it",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 998,
+   "len_f": 9,
+   "type": "dissolve",
+   "bridge": "weak: round head CU (boss, left-centre) to round head (corner guy, right-centre, smaller) + round wall clock; offset ~25 % W [uncertain]",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 646,
+   "end_frame": 768,
+   "complete_in_range": false,
+   "hold_frames": 6,
+   "moving_frames": 36,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 774,
+   "end_frame": 858,
+   "complete_in_range": true,
+   "hold_frames": 38,
+   "moving_frames": 47,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 867,
+   "end_frame": 997,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 131,
+   "depth_layers": 2,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1007,
+   "end_frame": 1091,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 83,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 646,
+   "start_f": 727,
+   "end_f": 744,
+   "type": "object-follow (phone raised to lens; tracker locked on phone, background near-static) [uncertain as camera]",
+   "scale_ratio": 1.713,
+   "pan_pct_w": -1.5,
+   "tilt_pct_w": -18.0,
+   "easing": "ease-out (steps 2.13, 1.59, 0.78 %W/f)",
+   "follows": "phone held by POV hands"
+  },
+  {
+   "shot_start": 646,
+   "start_f": 753,
+   "end_f": 768,
+   "type": "push-in (crash push into mailbox icon, continues into dissolve)",
+   "scale_ratio": 3.639,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": null,
+   "easing": "ease-in-out (per-frame scale 1.030, 1.130 peak f760, 1.004)",
+   "follows": null
+  },
+  {
+   "shot_start": 774,
+   "start_f": 770,
+   "end_f": 820,
+   "type": "pull-out + truck/orbit left (compound)",
+   "scale_ratio": 0.132,
+   "pan_pct_w": 50.3,
+   "tilt_pct_w": 9.7,
+   "easing": "ease-in-out (cosine template best, err 0.0004; peak f800)",
+   "follows": null
+  },
+  {
+   "shot_start": 867,
+   "start_f": 867,
+   "end_f": 904,
+   "type": "pan right + pull-out (compound) from calendar to door",
+   "scale_ratio": 0.504,
+   "pan_pct_w": -97.8,
+   "tilt_pct_w": -11.2,
+   "easing": "ease-in-out (peak f885, p=0.47)",
+   "follows": null
+  },
+  {
+   "shot_start": 867,
+   "start_f": 905,
+   "end_f": 948,
+   "type": "push-in (slow, on boss head)",
+   "scale_ratio": 1.59,
+   "pan_pct_w": 1.0,
+   "tilt_pct_w": 6.2,
+   "easing": "linear (~1.3 % scale per frame)",
+   "follows": "boss head held left-centre"
+  },
+  {
+   "shot_start": 867,
+   "start_f": 949,
+   "end_f": 997,
+   "type": "drift (creeping push, 0.1-0.4 %/f) [low inliers; mouth swaps contaminate]",
+   "scale_ratio": 1.1,
+   "pan_pct_w": -0.6,
+   "tilt_pct_w": -3.5,
+   "easing": "linear [uncertain]",
+   "follows": null
+  },
+  {
+   "shot_start": 1007,
+   "start_f": 1001,
+   "end_f": 1065,
+   "type": "push-in + drift up-right (compound), starts inside dissolve",
+   "scale_ratio": 1.833,
+   "pan_pct_w": 21.0,
+   "tilt_pct_w": -22.8,
+   "easing": "ease-in-out (peak f1048) [fit says ease-in, p=0.72]",
+   "follows": "feet/desk of corner guy"
+  },
+  {
+   "shot_start": 1007,
+   "start_f": 1066,
+   "end_f": 1089,
+   "type": "pull-out (reversal with no hold; continues to ~f1095 into the next dissolve)",
+   "scale_ratio": 0.412,
+   "pan_pct_w": -9.8,
+   "tilt_pct_w": 11.5,
+   "easing": "ease-in into the join (peak f1084)",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "P (you, blue shirt, lanyard)",
+   "first_frame": 806,
+   "measure_frame": 830,
+   "H_px": 201,
+   "head_aspect": 0.99,
+   "outline_px": 10,
+   "torso_h_H": 0.95,
+   "torso_w_H": 0.75,
+   "leg_len_H": 1.36,
+   "total_h_H": 3.4,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": 14,
+   "hand_pct_H": 20,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 12,
+   "eye_spacing_pct_H": 22,
+   "fingers": false,
+   "shading": "flat fill + soft cel highlight band on shirt (#48A0F7 shade / #93CFFF light)",
+   "palette": {
+    "head": "#FDFCF8",
+    "outline": "#42393C",
+    "torso": "#93CFFF",
+    "legs": "#2A2226"
+   }
+  },
+  {
+   "label": "NG (new guy, white shirt, green tie)",
+   "first_frame": 786,
+   "measure_frame": 830,
+   "H_px": 210,
+   "head_aspect": 0.92,
+   "outline_px": 9,
+   "torso_h_H": 0.79,
+   "torso_w_H": 0.69,
+   "leg_len_H": 1.38,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": 12,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 23,
+   "eye_spacing_pct_H": 22,
+   "fingers": false,
+   "shading": "flat + faint gradient on head",
+   "palette": {
+    "head": "#F4E9EF",
+    "outline": "#42393C",
+    "torso": "#FFFBFD",
+    "legs": "#2A2226"
+   }
+  },
+  {
+   "label": "BOSS (grey hair, dark navy suit)",
+   "first_frame": 898,
+   "measure_frame": 975,
+   "H_px": 700,
+   "head_aspect": null,
+   "outline_px": 19,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 21,
+   "eye_spacing_pct_H": 34,
+   "fingers": false,
+   "shading": "soft radial gradient on head (#F7DDCC to #D5AABB at lower edge), hair with 2 gloss streaks",
+   "palette": {
+    "head": "#F7DDCC",
+    "outline": "#271628",
+    "torso": "#151C39",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "CG (corner guy, teal sweater, feet on desk)",
+   "first_frame": 998,
+   "measure_frame": 1020,
+   "H_px": 266,
+   "head_aspect": 1.07,
+   "outline_px": 8,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 12,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 15,
+   "eye_spacing_pct_H": 21,
+   "fingers": false,
+   "shading": "takes scene tint: face lit warm orange by window light (#FAB661), sweater cel band",
+   "palette": {
+    "head": "#FAB661",
+    "outline": "#2A1A1A",
+    "torso": "#17B394",
+    "legs": "#2A1A1A"
+   }
+  },
+  {
+   "label": "POV hands (you, first-person)",
+   "first_frame": 713,
+   "measure_frame": 745,
+   "H_px": 0,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": 88,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat dark #2E2328 with lens blur ~10 px on edges",
+   "palette": {
+    "head": "n/a",
+    "outline": "n/a",
+    "torso": "n/a",
+    "legs": "n/a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 646,
+   "character": "POV hands",
+   "class": "lift",
+   "start_f": 727,
+   "end_f": 745,
+   "anticipation_f": 0,
+   "travel_f": 18,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "phone raised to lens (started f713, before range); decelerates into hold f745"
+  },
+  {
+   "shot_start": 646,
+   "character": "POV hands",
+   "class": "reach/grab",
+   "start_f": 740,
+   "end_f": 748,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "second arm enters from lower right f740, mitten at top of screen f742, pulls down (pull-to-refresh) f743-748 while inbox list slides down and spinner appears f746"
+  },
+  {
+   "shot_start": 646,
+   "character": "POV hands",
+   "class": "other (arm exit)",
+   "start_f": 753,
+   "end_f": 756,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm leaves to lower right as crash push starts"
+  },
+  {
+   "shot_start": 774,
+   "character": "NG",
+   "class": "other (leg kick/dangle)",
+   "start_f": 825,
+   "end_f": 829,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "tucked legs -> straight hanging f826-828 -> bent hanging f829; partly hidden by caption [uncertain]"
+  },
+  {
+   "shot_start": 774,
+   "character": "NG",
+   "class": "turn",
+   "start_f": 834,
+   "end_f": 835,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 20,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head tilts toward P (~20 deg) in 1-2 f, held to f847, back upright f848 (snap)"
+  },
+  {
+   "shot_start": 774,
+   "character": "P",
+   "class": "react (body)",
+   "start_f": 841,
+   "end_f": 842,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 5,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head/torso shift and tilt with side-glance face swap [uncertain size]"
+  },
+  {
+   "shot_start": 867,
+   "character": "BOSS",
+   "class": "other (lean-in / head pop from behind door frame)",
+   "start_f": 898,
+   "end_f": 901,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head slides in from behind left door jamb, rigid, 7 f after VO 'pops' (f891)"
+  },
+  {
+   "shot_start": 1007,
+   "character": "CG",
+   "class": "lift",
+   "start_f": 1060,
+   "end_f": 1063,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "feet rise off desk revealing two worn heel dents (3-years gag), held f1063-1069"
+  },
+  {
+   "shot_start": 1007,
+   "character": "CG",
+   "class": "drop",
+   "start_f": 1070,
+   "end_f": 1072,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "heels drop back into the dents on VO 'years' (f1069); dust puff f1071-1079"
+  }
+ ],
+ "holds": [
+  {
+   "character": "P",
+   "start_f": 808,
+   "end_f": 840
+  },
+  {
+   "character": "P",
+   "start_f": 842,
+   "end_f": 861
+  },
+  {
+   "character": "NG",
+   "start_f": 786,
+   "end_f": 824
+  },
+  {
+   "character": "NG",
+   "start_f": 835,
+   "end_f": 847
+  },
+  {
+   "character": "NG",
+   "start_f": 848,
+   "end_f": 861
+  },
+  {
+   "character": "BOSS",
+   "start_f": 901,
+   "end_f": 1000
+  },
+  {
+   "character": "CG",
+   "start_f": 1001,
+   "end_f": 1059
+  },
+  {
+   "character": "CG",
+   "start_f": 1063,
+   "end_f": 1069
+  },
+  {
+   "character": "CG",
+   "start_f": 1072,
+   "end_f": 1089
+  }
+ ],
+ "faces": [
+  {
+   "character": "NG",
+   "frame": 790,
+   "expression": "smile, dot eyes"
+  },
+  {
+   "character": "NG",
+   "frame": 795,
+   "expression": "content half-lid smile"
+  },
+  {
+   "character": "NG",
+   "frame": 798,
+   "expression": "smile, dot eyes"
+  },
+  {
+   "character": "NG",
+   "frame": 818,
+   "expression": "laugh ^^ grin"
+  },
+  {
+   "character": "NG",
+   "frame": 819,
+   "expression": "ring O-eyes + toothy grin (manic)"
+  },
+  {
+   "character": "NG",
+   "frame": 831,
+   "expression": "squint grin"
+  },
+  {
+   "character": "NG",
+   "frame": 833,
+   "expression": "smile, dot eyes"
+  },
+  {
+   "character": "NG",
+   "frame": 835,
+   "expression": "innocent head-tilt, small smile"
+  },
+  {
+   "character": "NG",
+   "frame": 848,
+   "expression": "neutral smile"
+  },
+  {
+   "character": "P",
+   "frame": 808,
+   "expression": "deadpan half-lid, small frown"
+  },
+  {
+   "character": "P",
+   "frame": 832,
+   "expression": "eyes closed -_- (annoyed)"
+  },
+  {
+   "character": "P",
+   "frame": 834,
+   "expression": "wince"
+  },
+  {
+   "character": "P",
+   "frame": 835,
+   "expression": "wide O-eyes + wavy mouth (worried)"
+  },
+  {
+   "character": "P",
+   "frame": 839,
+   "expression": "squint"
+  },
+  {
+   "character": "P",
+   "frame": 840,
+   "expression": "eyes closed sigh"
+  },
+  {
+   "character": "P",
+   "frame": 841,
+   "expression": "side-glance smirk, raised brow"
+  },
+  {
+   "character": "P",
+   "frame": 852,
+   "expression": "wink grimace"
+  },
+  {
+   "character": "P",
+   "frame": 854,
+   "expression": "squint + sweat drop"
+  },
+  {
+   "character": "P",
+   "frame": 855,
+   "expression": "wide O-eyes + gritted teeth + sweat drop"
+  },
+  {
+   "character": "BOSS",
+   "frame": 899,
+   "expression": "^^ closed eyes + teeth-grid grin"
+  },
+  {
+   "character": "BOSS",
+   "frame": 947,
+   "expression": "^^ open laugh (lip-sync begins)"
+  },
+  {
+   "character": "BOSS",
+   "frame": 998,
+   "expression": "^^ teeth-grid grin"
+  },
+  {
+   "character": "CG",
+   "frame": 1001,
+   "expression": "^^ content closed-eye smile (held whole shot)"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "BOSS",
+   "start_f": 945,
+   "end_f": 997,
+   "frames_per_shape": 2.3
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 646,
+   "object": "phone (Inbox (0), cobwebbed mailbox icon)",
+   "class": "rigid translate",
+   "start_f": 727,
+   "end_f": 745,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 646,
+   "object": "phone UI list (pull-to-refresh slide + spinner)",
+   "class": "rigid translate",
+   "start_f": 744,
+   "end_f": 748,
+   "easing": "ease-out [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 867,
+   "object": "calendar page 1 (NOV FRI 4 -> 11)",
+   "class": "fall",
+   "start_f": 863,
+   "end_f": 868,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 20,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 867,
+   "object": "calendar page 2 (11 -> 18)",
+   "class": "fall",
+   "start_f": 873,
+   "end_f": 877,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 20,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     873,
+     880
+    ],
+    [
+     874,
+     980
+    ],
+    [
+     875,
+     1280
+    ],
+    [
+     876,
+     1680
+    ]
+   ]
+  },
+  {
+   "shot_start": 867,
+   "object": "calendar page 3 (18 -> 25)",
+   "class": "fall",
+   "start_f": 882,
+   "end_f": 887,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 20,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 867,
+   "object": "office door",
+   "class": "rigid rotate",
+   "start_f": 890,
+   "end_f": 891,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 867,
+   "object": "teeth sparkle glint (flat 2D star FX)",
+   "class": "scale pop",
+   "start_f": 929,
+   "end_f": 933,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1007,
+   "object": "dust puff under heels",
+   "class": "particle burst",
+   "start_f": 1071,
+   "end_f": 1079,
+   "easing": "ease-out [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 718,
+   "off": 732,
+   "text": "past"
+  },
+  {
+   "on": 733,
+   "off": 738,
+   "text": "the"
+  },
+  {
+   "on": 739,
+   "off": 747,
+   "text": "emails"
+  },
+  {
+   "on": 748,
+   "off": 760,
+   "text": "stop."
+  },
+  {
+   "on": 761,
+   "off": 765,
+   "text": "And"
+  },
+  {
+   "on": 766,
+   "off": 785,
+   "text": "your old desk"
+  },
+  {
+   "on": 786,
+   "off": 796,
+   "text": "already"
+  },
+  {
+   "on": 797,
+   "off": 800,
+   "text": "has"
+  },
+  {
+   "on": 801,
+   "off": 809,
+   "text": "someone"
+  },
+  {
+   "on": 810,
+   "off": 818,
+   "text": "else's"
+  },
+  {
+   "on": 819,
+   "off": 828,
+   "text": "family"
+  },
+  {
+   "on": 829,
+   "off": 840,
+   "text": "photos"
+  },
+  {
+   "on": 841,
+   "off": 850,
+   "text": "on it."
+  },
+  {
+   "on": 851,
+   "off": 861,
+   "text": "Every"
+  },
+  {
+   "on": 862,
+   "off": 876,
+   "text": "Friday,"
+  },
+  {
+   "on": 877,
+   "off": 882,
+   "text": "your"
+  },
+  {
+   "on": 883,
+   "off": 890,
+   "text": "boss"
+  },
+  {
+   "on": 891,
+   "off": 900,
+   "text": "pops"
+  },
+  {
+   "on": 901,
+   "off": 909,
+   "text": "his head"
+  },
+  {
+   "on": 910,
+   "off": 912,
+   "text": "in"
+  },
+  {
+   "on": 913,
+   "off": 918,
+   "text": "with a"
+  },
+  {
+   "on": 919,
+   "off": 927,
+   "text": "big"
+  },
+  {
+   "on": 928,
+   "off": 940,
+   "text": "smile"
+  },
+  {
+   "on": 941,
+   "off": 952,
+   "text": "to ask"
+  },
+  {
+   "on": 953,
+   "off": 955,
+   "text": "how"
+  },
+  {
+   "on": 956,
+   "off": 959,
+   "text": "you're"
+  },
+  {
+   "on": 960,
+   "off": 971,
+   "text": "enjoying"
+  },
+  {
+   "on": 972,
+   "off": 973,
+   "text": "your"
+  },
+  {
+   "on": 974,
+   "off": 979,
+   "text": "new"
+  },
+  {
+   "on": 980,
+   "off": 991,
+   "text": "role."
+  },
+  {
+   "on": 992,
+   "off": 1008,
+   "text": "Still,"
+  },
+  {
+   "on": 1009,
+   "off": 1020,
+   "text": "the guy in"
+  },
+  {
+   "on": 1021,
+   "off": 1032,
+   "text": "the corner"
+  },
+  {
+   "on": 1033,
+   "off": 1036,
+   "text": "has"
+  },
+  {
+   "on": 1037,
+   "off": 1040,
+   "text": "been"
+  },
+  {
+   "on": 1041,
+   "off": 1047,
+   "text": "doing"
+  },
+  {
+   "on": 1048,
+   "off": 1052,
+   "text": "this"
+  },
+  {
+   "on": 1053,
+   "off": 1056,
+   "text": "for"
+  },
+  {
+   "on": 1057,
+   "off": 1068,
+   "text": "three"
+  },
+  {
+   "on": 1069,
+   "off": 1082,
+   "text": "years"
+  },
+  {
+   "on": 1083,
+   "off": 1087,
+   "text": "and"
+  },
+  {
+   "on": 1088,
+   "off": 1093,
+   "text": "looks"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 740,
+   "what": "arm swipe / pull-to-refresh on phone [picture only]"
+  },
+  {
+   "frame": 753,
+   "what": "crash push into mailbox icon (whoosh) [picture only]"
+  },
+  {
+   "frame": 770,
+   "what": "pull-out from photo frame begins (whoosh) [picture only]"
+  },
+  {
+   "frame": 855,
+   "what": "P grimace + sweat drop [picture only]"
+  },
+  {
+   "frame": 863,
+   "what": "calendar page tears off (paper rip/flutter) [picture only]"
+  },
+  {
+   "frame": 873,
+   "what": "calendar page 2 tears off [picture only]"
+  },
+  {
+   "frame": 882,
+   "what": "calendar page 3 tears off [picture only]"
+  },
+  {
+   "frame": 891,
+   "what": "door swings open in 1 f [picture only]"
+  },
+  {
+   "frame": 898,
+   "what": "boss head pops in [picture only]"
+  },
+  {
+   "frame": 929,
+   "what": "teeth sparkle glint (ding) [picture only]"
+  },
+  {
+   "frame": 1060,
+   "what": "feet lift off desk [picture only]"
+  },
+  {
+   "frame": 1072,
+   "what": "heels drop into dents + dust puff (thud) [picture only]"
+  }
+ ]
+}

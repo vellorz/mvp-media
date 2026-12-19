@@ -1,0 +1,227 @@
+{
+ "tool": "sfxA",
+ "loop_period_s": 16.2,
+ "n_runs": 23,
+ "events": [
+  {
+   "t": 0.833,
+   "t_peak": 0.873,
+   "frame": 26,
+   "over_bed_dB": 19.1,
+   "dur_ms": 80,
+   "centroid_hz": 128,
+   "loop_repeats": 0,
+   "class": "low thud",
+   "loop_avail": 3
+  },
+  {
+   "t": 2.763,
+   "t_peak": 2.843,
+   "frame": 84,
+   "over_bed_dB": 10.1,
+   "dur_ms": 150,
+   "centroid_hz": 5359,
+   "loop_repeats": 0,
+   "class": "mid hit",
+   "loop_avail": 3
+  },
+  {
+   "t": 3.103,
+   "t_peak": 3.183,
+   "frame": 94,
+   "over_bed_dB": 7.4,
+   "dur_ms": 590,
+   "centroid_hz": 906,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 3
+  },
+  {
+   "t": 10.733,
+   "t_peak": 10.783,
+   "frame": 323,
+   "over_bed_dB": 6.7,
+   "dur_ms": 200,
+   "centroid_hz": 4772,
+   "loop_repeats": 1,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 3
+  },
+  {
+   "t": 11.433,
+   "t_peak": 11.523,
+   "frame": 344,
+   "over_bed_dB": 17.0,
+   "dur_ms": 140,
+   "centroid_hz": 6180,
+   "loop_repeats": 0,
+   "class": "mid hit",
+   "loop_avail": 2
+  },
+  {
+   "t": 13.013,
+   "t_peak": 13.143,
+   "frame": 391,
+   "over_bed_dB": 6.7,
+   "dur_ms": 420,
+   "centroid_hz": 3645,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 2
+  },
+  {
+   "t": 14.313,
+   "t_peak": 14.323,
+   "frame": 430,
+   "over_bed_dB": 7.3,
+   "dur_ms": 80,
+   "centroid_hz": 2029,
+   "loop_repeats": 0,
+   "class": "bright click/pop",
+   "loop_avail": 2
+  },
+  {
+   "t": 16.133,
+   "t_peak": 16.263,
+   "frame": 485,
+   "over_bed_dB": 6.4,
+   "dur_ms": 1300,
+   "centroid_hz": 4165,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 2
+  },
+  {
+   "t": 16.373,
+   "t_peak": 16.453,
+   "frame": 492,
+   "over_bed_dB": 7.5,
+   "dur_ms": 1050,
+   "centroid_hz": 3826,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 3
+  },
+  {
+   "t": 18.393,
+   "t_peak": 18.463,
+   "frame": 553,
+   "over_bed_dB": 6.9,
+   "dur_ms": 240,
+   "centroid_hz": 307,
+   "loop_repeats": 0,
+   "class": "low thud",
+   "loop_avail": 3
+  },
+  {
+   "t": 20.913,
+   "t_peak": 20.953,
+   "frame": 628,
+   "over_bed_dB": 15.4,
+   "dur_ms": 90,
+   "centroid_hz": 215,
+   "loop_repeats": 0,
+   "class": "low thud",
+   "loop_avail": 3
+  },
+  {
+   "t": 21.253,
+   "t_peak": 21.263,
+   "frame": 639,
+   "over_bed_dB": 6.0,
+   "dur_ms": 50,
+   "centroid_hz": 316,
+   "loop_repeats": 0,
+   "class": "low thud",
+   "loop_avail": 3
+  },
+  {
+   "t": 21.253,
+   "t_peak": 21.283,
+   "frame": 639,
+   "over_bed_dB": 6.0,
+   "dur_ms": 50,
+   "centroid_hz": 316,
+   "loop_repeats": 0,
+   "class": "low thud",
+   "loop_avail": 3
+  },
+  {
+   "t": 32.813,
+   "t_peak": 33.183,
+   "frame": 985,
+   "over_bed_dB": 12.0,
+   "dur_ms": 1220,
+   "centroid_hz": 3849,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 3
+  },
+  {
+   "t": 38.733,
+   "t_peak": 38.783,
+   "frame": 1163,
+   "over_bed_dB": 6.8,
+   "dur_ms": 180,
+   "centroid_hz": 3784,
+   "loop_repeats": 0,
+   "class": "mid hit",
+   "loop_avail": 3
+  },
+  {
+   "t": 40.013,
+   "t_peak": 40.063,
+   "frame": 1201,
+   "over_bed_dB": 7.3,
+   "dur_ms": 240,
+   "centroid_hz": 278,
+   "loop_repeats": 1,
+   "class": "low thud",
+   "loop_avail": 3
+  },
+  {
+   "t": 42.513,
+   "t_peak": 42.573,
+   "frame": 1276,
+   "over_bed_dB": 7.5,
+   "dur_ms": 800,
+   "centroid_hz": 5507,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 3
+  },
+  {
+   "t": 42.993,
+   "t_peak": 43.063,
+   "frame": 1291,
+   "over_bed_dB": 6.6,
+   "dur_ms": 320,
+   "centroid_hz": 5928,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 3
+  },
+  {
+   "t": 49.283,
+   "t_peak": 49.863,
+   "frame": 1479,
+   "over_bed_dB": 9.9,
+   "dur_ms": 860,
+   "centroid_hz": 3365,
+   "loop_repeats": 1,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 3
+  },
+  {
+   "t": 56.563,
+   "t_peak": 56.613,
+   "frame": 1698,
+   "over_bed_dB": 6.2,
+   "dur_ms": 130,
+   "centroid_hz": 196,
+   "loop_repeats": 0,
+   "class": "low thud",
+   "loop_avail": 3
+  }
+ ]
+}

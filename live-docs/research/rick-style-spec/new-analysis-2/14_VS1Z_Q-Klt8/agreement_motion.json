@@ -1,0 +1,1317 @@
+{
+ "video": "14_VS1Z_Q-Klt8",
+ "fields": {
+  "actions.anticipation_f": {
+   "ok": 36,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 97.3
+  },
+  "actions.bob_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 2,
+   "rate": null
+  },
+  "actions.cadence_f": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 3,
+   "rate": null
+  },
+  "actions.elbow_deg": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 4,
+   "rate": null
+  },
+  "actions.end_f": {
+   "ok": 21,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 56.8
+  },
+  "actions.found": {
+   "ok": 37,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "actions.motion_type": {
+   "ok": 20,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 54.1
+  },
+  "actions.overshoot_f": {
+   "ok": 35,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 94.6
+  },
+  "actions.poses_per_step": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.settle_f": {
+   "ok": 35,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 94.6
+  },
+  "actions.start_f": {
+   "ok": 30,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 81.1
+  },
+  "actions.stride_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.torso_tilt_deg": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 20,
+   "rate": 0.0
+  },
+  "actions.travel_f": {
+   "ok": 12,
+   "compared": 37,
+   "one_sided": 0,
+   "rate": 32.4
+  },
+  "assets.blur": {
+   "ok": 47,
+   "compared": 52,
+   "one_sided": 0,
+   "rate": 90.4
+  },
+  "assets.bounces": {
+   "ok": 52,
+   "compared": 52,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.class": {
+   "ok": 42,
+   "compared": 52,
+   "one_sided": 0,
+   "rate": 80.8
+  },
+  "assets.easing": {
+   "ok": 15,
+   "compared": 21,
+   "one_sided": 31,
+   "rate": 71.4
+  },
+  "assets.end_f": {
+   "ok": 26,
+   "compared": 52,
+   "one_sided": 0,
+   "rate": 50.0
+  },
+  "assets.found": {
+   "ok": 52,
+   "compared": 53,
+   "one_sided": 0,
+   "rate": 98.1
+  },
+  "assets.on_twos": {
+   "ok": 52,
+   "compared": 52,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.overshoot": {
+   "ok": 51,
+   "compared": 52,
+   "one_sided": 0,
+   "rate": 98.1
+  },
+  "assets.rot_deg_per_f": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 2,
+   "rate": 0.0
+  },
+  "assets.start_f": {
+   "ok": 35,
+   "compared": 52,
+   "one_sided": 0,
+   "rate": 67.3
+  },
+  "characters.H_px": {
+   "ok": 14,
+   "compared": 18,
+   "one_sided": 1,
+   "rate": 77.8
+  },
+  "characters.arm_class": {
+   "ok": 8,
+   "compared": 18,
+   "one_sided": 1,
+   "rate": 44.4
+  },
+  "characters.arm_thick_px": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 6,
+   "rate": 0.0
+  },
+  "characters.eye_size_pct_H": {
+   "ok": 2,
+   "compared": 3,
+   "one_sided": 5,
+   "rate": 66.7
+  },
+  "characters.eye_spacing_pct_H": {
+   "ok": 3,
+   "compared": 3,
+   "one_sided": 5,
+   "rate": 100.0
+  },
+  "characters.fingers": {
+   "ok": 18,
+   "compared": 19,
+   "one_sided": 0,
+   "rate": 94.7
+  },
+  "characters.foot_pct_H": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 1,
+   "rate": 100.0
+  },
+  "characters.hand_pct_H": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 3,
+   "rate": 100.0
+  },
+  "characters.head_aspect": {
+   "ok": 8,
+   "compared": 9,
+   "one_sided": 5,
+   "rate": 88.9
+  },
+  "characters.leg_class": {
+   "ok": 12,
+   "compared": 18,
+   "one_sided": 1,
+   "rate": 66.7
+  },
+  "characters.leg_len_H": {
+   "ok": 1,
+   "compared": 2,
+   "one_sided": 5,
+   "rate": 50.0
+  },
+  "characters.outline_px": {
+   "ok": 4,
+   "compared": 8,
+   "one_sided": 6,
+   "rate": 50.0
+  },
+  "characters.torso_h_H": {
+   "ok": 0,
+   "compared": 5,
+   "one_sided": 7,
+   "rate": 0.0
+  },
+  "characters.torso_w_H": {
+   "ok": 2,
+   "compared": 5,
+   "one_sided": 6,
+   "rate": 40.0
+  },
+  "characters.total_h_H": {
+   "ok": 1,
+   "compared": 2,
+   "one_sided": 8,
+   "rate": 50.0
+  }
+ },
+ "categories": {
+  "actions": {
+   "ok": 226,
+   "compared": 297,
+   "one_sided": 31,
+   "rate": 76.1
+  },
+  "characters": {
+   "ok": 75,
+   "compared": 113,
+   "one_sided": 60,
+   "rate": 66.4
+  },
+  "assets": {
+   "ok": 372,
+   "compared": 439,
+   "one_sided": 33,
+   "rate": 84.7
+  }
+ },
+ "misses": [
+  {
+   "field": "actions.travel_f",
+   "item": "action 1 inventor point f102-104",
+   "A": 2,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 1 inventor point f102-104",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 2 inventor talk-gesture f117-121",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 2 inventor talk-gesture f117-121",
+   "A": 2,
+   "B": 4
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 3 inventor drop f122-125",
+   "A": 125,
+   "B": 130
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 3 inventor drop f122-125",
+   "A": 3,
+   "B": 8
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 3 inventor drop f122-125",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 4 inventor emote (arms) f141-144",
+   "A": 144,
+   "B": 150
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 4 inventor emote (arms) f141-144",
+   "A": 3,
+   "B": 8
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 4 inventor emote (arms) f141-144",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 5 inventor turn f144-148",
+   "A": 144,
+   "B": 142
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 5 inventor turn f144-148",
+   "A": 148,
+   "B": 146
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 5 inventor turn f144-148",
+   "A": "redraw",
+   "B": "snap"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 6 emperor emote (arms) f184-186",
+   "A": 186,
+   "B": 194
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 6 emperor emote (arms) f184-186",
+   "A": 2,
+   "B": 11
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 6 emperor emote (arms) f184-186",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 7 emperor react (body) f185-196",
+   "A": 11,
+   "B": 13
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 8 emperor other (laugh sway) f196-224",
+   "A": 28,
+   "B": 25
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 9 guard left react (body) f186-224",
+   "A": 224,
+   "B": 199
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 9 guard left react (body) f186-224",
+   "A": 38,
+   "B": 12
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 9 guard left react (body) f186-224",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 10 guard right react (body) f186-224",
+   "A": 224,
+   "B": 198
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 10 guard right react (body) f186-224",
+   "A": 38,
+   "B": 12
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 10 guard right react (body) f186-224",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 11 EMP point f428-431",
+   "A": 428,
+   "B": 425
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 11 EMP point f428-431",
+   "A": 3,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 11 EMP point f428-431",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 13 EMP other (fist to belt) f513-516",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 14 OFF other (doze slump, time-lapse) f540-546",
+   "A": 540,
+   "B": 543
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 14 OFF other (doze slump, time-lapse) f540-546",
+   "A": 546,
+   "B": 548
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 14 OFF other (doze slump, time-lapse) f540-546",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 15 OFF react (body) f570-581",
+   "A": 5,
+   "B": 2
+  },
+  {
+   "field": "actions.overshoot_f",
+   "item": "action 15 OFF react (body) f570-581",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 16 OFF emote (arms) f572-577",
+   "A": 1,
+   "B": 6
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 16 OFF emote (arms) f572-577",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 17 CR react (body) f687-695",
+   "A": 695,
+   "B": 690
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 17 CR react (body) f687-695",
+   "A": 8,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 17 CR react (body) f687-695",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 18 CL fall f697-708",
+   "A": 708,
+   "B": 711
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 18 CL fall f697-708",
+   "A": 5,
+   "B": 10
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 18 CL fall f697-708",
+   "A": 6,
+   "B": 3
+  },
+  {
+   "field": "actions.torso_tilt_deg",
+   "item": "action 19 EMP other (lean) f745-750",
+   "A": 9,
+   "B": 15
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 20 emperor lift f790-796",
+   "A": 796,
+   "B": 794
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 20 emperor lift f790-796",
+   "A": 3,
+   "B": 5
+  },
+  {
+   "field": "actions.overshoot_f",
+   "item": "action 20 emperor lift f790-796",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 21 inventor fall f809-831",
+   "A": 831,
+   "B": 836
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 21 inventor fall f809-831",
+   "A": 21,
+   "B": 19
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 21 inventor fall f809-831",
+   "A": 1,
+   "B": 6
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 22 inventor pull f897-951",
+   "A": 951,
+   "B": 955
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 22 inventor pull f897-951",
+   "A": 55,
+   "B": 60
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 24 inventor jump f1083-1089",
+   "A": "redraw",
+   "B": "tween"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 25 inventor emote (arms) f1089-1105",
+   "A": 4,
+   "B": 17
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 26 inventor run f1119-1167",
+   "A": 1167,
+   "B": 1162
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 26 inventor run f1119-1167",
+   "A": 49,
+   "B": 43
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 27 INV other (arrival at bars / approach) f1168-1171",
+   "A": 1168,
+   "B": 1163
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 27 INV other (arrival at bars / approach) f1168-1171",
+   "A": 3,
+   "B": 7
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 28 INV turn f1170-1170",
+   "A": 1170,
+   "B": 1172
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 29 GA talk-gesture f1235-1235",
+   "A": 1235,
+   "B": 1233
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 29 GA talk-gesture f1235-1235",
+   "A": 1235,
+   "B": 1238
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 29 GA talk-gesture f1235-1235",
+   "A": 1,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 29 GA talk-gesture f1235-1235",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 30 GB turn f1258-1258",
+   "A": 1258,
+   "B": 1255
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 30 GB turn f1258-1258",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 30 GB turn f1258-1258",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 31 INV walk f1307-1378",
+   "A": 1307,
+   "B": 1312
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 31 INV walk f1307-1378",
+   "A": 1378,
+   "B": 1381
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 31 INV walk f1307-1378",
+   "A": 72,
+   "B": 69
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 35 spider other (idle leg wiggle) f1598-1614",
+   "A": 17,
+   "B": 15
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 35 spider other (idle leg wiggle) f1598-1614",
+   "A": "redraw",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 36 spider other (yanked up on thread, exit) f1615-1617",
+   "A": 3,
+   "B": 1
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 36 spider other (yanked up on thread, exit) f1615-1617",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 0 inventor (blue robe, hair bun + gold hai f97",
+   "A": 0.9,
+   "B": 0.81
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 0 inventor (blue robe, hair bun + gold hai f97",
+   "A": 0.98,
+   "B": 2.09
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 0 inventor (blue robe, hair bun + gold hai f97",
+   "A": 0.64,
+   "B": 0.94
+  },
+  {
+   "field": "characters.total_h_H",
+   "item": "char 0 inventor (blue robe, hair bun + gold hai f97",
+   "A": 3.3,
+   "B": 3.2
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 0 inventor (blue robe, hair bun + gold hai f97",
+   "A": 12,
+   "B": 16
+  },
+  {
+   "field": "characters.fingers",
+   "item": "char 0 inventor (blue robe, hair bun + gold hai f97",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 1 emperor (mian-guan crown, moustache, pur f176",
+   "A": 9,
+   "B": 5.6
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 1 emperor (mian-guan crown, moustache, pur f176",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 2 guard left (scale-mail, red skirt, spear f215",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 3 guard right (same design as guard left) f215",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 4 EMP emperor f744",
+   "A": 2.07,
+   "B": 2.23
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 4 EMP emperor f744",
+   "A": 20,
+   "B": 6
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 4 EMP emperor f744",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 5 OFF sleeping official (blue robe, topkno f585",
+   "A": 11,
+   "B": 6
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 5 OFF sleeping official (blue robe, topkno f585",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 6 SRV green-robed servant (BG, red headban f585",
+   "A": "hidden",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 7 CL courtier left (purple robe, black hat f690",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 9 CR courtier right (yellow face, black ha f690",
+   "A": 190,
+   "B": 242
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 10 CM courtier middle (small white face, sw f690",
+   "A": 112,
+   "B": 122
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 11 emperor f790",
+   "A": 20,
+   "B": 18
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 12 inventor f1105",
+   "A": 164,
+   "B": 158
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 13 peasant_brown f840",
+   "A": 2.1,
+   "B": 2.02
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 13 peasant_brown f840",
+   "A": "hidden",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 14 peasant_blue f840",
+   "A": 2.2,
+   "B": 2.1
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 14 peasant_blue f840",
+   "A": 0.87,
+   "B": 1.0
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 14 peasant_blue f840",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 14 peasant_blue f840",
+   "A": "hidden",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 15 INV inventor f1345",
+   "A": 2.0,
+   "B": 1.92
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 15 INV inventor f1345",
+   "A": 0.82,
+   "B": 0.92
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 15 INV inventor f1345",
+   "A": 0.2,
+   "B": 0.29
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 15 INV inventor f1345",
+   "A": 10,
+   "B": 6
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 15 INV inventor f1345",
+   "A": "hidden",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 15 INV inventor f1345",
+   "A": "hidden",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 16 GA guard A f1225",
+   "A": "rigid card",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 16 GA guard A f1225",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 17 GB guard B f1290",
+   "A": 284,
+   "B": 308
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 17 GB guard B f1290",
+   "A": "rigid card",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 18 spider f1606",
+   "A": "n/a",
+   "B": "curved noodle"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 0 pole holding bronze ball f41-43",
+   "A": "snap",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 2 brazier flames (BG) f1-92",
+   "A": 92,
+   "B": 58
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 3 ball (flat 2D disc, dashed outline, ghos f119-130",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.found",
+   "item": "asset 5 dust specks (white floating dots) f370-389",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 6 time-lapse ghost figures (motion-blurred f538-544",
+   "A": 544,
+   "B": 546
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 6 time-lapse ghost figures (motion-blurred f538-544",
+   "A": "rigid translate",
+   "B": "crowd cycle"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 7 cobweb / pigeon / stubble / light streak f544-551",
+   "A": 544,
+   "B": 540
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 7 cobweb / pigeon / stubble / light streak f544-551",
+   "A": 551,
+   "B": 548
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 7 cobweb / pigeon / stubble / light streak f544-551",
+   "A": "other (opacity fade-in, not in closed list)",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 8 gold ball from dragon mouth into frog mo f559-569",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 9 impact burst (white 2D teardrop ticks +  f570-576",
+   "A": 576,
+   "B": 578
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 9 impact burst (white 2D teardrop ticks +  f570-576",
+   "A": "scale pop",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 10 pigeon takes off from jar and flies out  f570-584",
+   "A": 584,
+   "B": 573
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 11 white flecks/feathers drifting down in f f571-592",
+   "A": 571,
+   "B": 574
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 11 white flecks/feathers drifting down in f f571-592",
+   "A": 592,
+   "B": 583
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 11 white flecks/feathers drifting down in f f571-592",
+   "A": "particle burst",
+   "B": "fall"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 12 fly lands on wine surface f618-624",
+   "A": 618,
+   "B": 622
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 13 brazier fire and candle flames f674-726",
+   "A": 726,
+   "B": 721
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 14 goblet in emperor hand f790-796",
+   "A": 796,
+   "B": 794
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 14 goblet in emperor hand f790-796",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 17 landing dust cloud f830-872",
+   "A": 872,
+   "B": 875
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 17 landing dust cloud f830-872",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 18 gate doors f866-873",
+   "A": "ease-in",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 19 chicken lower right f813-887",
+   "A": 813,
+   "B": 826
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 19 chicken lower right f813-887",
+   "A": 887,
+   "B": 848
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 20 cart with jar dragged uphill f897-951",
+   "A": 951,
+   "B": 955
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 21 bird flock (far sky) f917-955",
+   "A": "loop cycle",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 24 bronze ball #1 (right dragon -> frog) f1019-1031",
+   "A": 1019,
+   "B": 1022
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 26 remaining balls (all eight at once) f1071-1080",
+   "A": 1080,
+   "B": 1082
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 27 bat/bird flock from tree f1083-1111",
+   "A": 1111,
+   "B": 1097
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 27 bat/bird flock from tree f1083-1111",
+   "A": "particle burst",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 29 wall torches f1119-1167",
+   "A": 1167,
+   "B": 1162
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 30 lantern in inventor hand f1125-1167",
+   "A": 1125,
+   "B": 1119
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 30 lantern in inventor hand f1125-1167",
+   "A": 1167,
+   "B": 1162
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 31 wall torches f1168-1212",
+   "A": 1168,
+   "B": 1163
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 33 wall torches + brazier f1213-1306",
+   "A": 1213,
+   "B": 1216
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 34 lantern in hand f1311-1378",
+   "A": 1378,
+   "B": 1381
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 35 palace tower topple f1398-1404",
+   "A": "fall",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.rot_deg_per_f",
+   "item": "asset 35 palace tower topple f1398-1404",
+   "A": 12.6,
+   "B": 10
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 37 smoke column f1406-1457",
+   "A": 1406,
+   "B": 1424
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 38 debris chunks f1406-1457",
+   "A": 1406,
+   "B": 1424
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 38 debris chunks f1406-1457",
+   "A": 1457,
+   "B": 1450
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 39 ground dust wave f1406-1418",
+   "A": 1406,
+   "B": 1424
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 39 ground dust wave f1406-1418",
+   "A": 1418,
+   "B": 1432
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 40 bird flock f1418-1430",
+   "A": 1418,
+   "B": 1422
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 40 bird flock f1418-1430",
+   "A": "crowd cycle",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 41 dust whiteout haze (join bridge) f1453-1457",
+   "A": 1457,
+   "B": 1462
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 42 floating dust motes f1462-1556",
+   "A": 1556,
+   "B": 1568
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 43 rod crank / lever at rod foot f1641-1644",
+   "A": 1641,
+   "B": 1629
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 43 rod crank / lever at rod foot f1641-1644",
+   "A": 1644,
+   "B": 1636
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 44 dust motes in lamp beams f1557-1666",
+   "A": 1557,
+   "B": 1545
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 44 dust motes in lamp beams f1557-1666",
+   "A": 1666,
+   "B": 1678
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 45 bronze ball (diam ~115 px) f1717-1734",
+   "A": 1717,
+   "B": 1720
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 45 bronze ball (diam ~115 px) f1717-1734",
+   "A": 1734,
+   "B": 1731
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 46 rockslide dust cloud on mountain peak f1769-1790",
+   "A": 1769,
+   "B": 1766
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 46 rockslide dust cloud on mountain peak f1769-1790",
+   "A": "particle burst",
+   "B": "stream/flow"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 47 first ball drop (centre-left dragon) f1809-1817",
+   "A": 1809,
+   "B": 1807
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 47 first ball drop (centre-left dragon) f1809-1817",
+   "A": 1817,
+   "B": 1814
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 47 first ball drop (centre-left dragon) f1809-1817",
+   "A": "ease-in [uncertain]",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 48 remaining balls dropping from several dr f1825-1836",
+   "A": "ease-in [uncertain]",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 49 ground crack lines + dust puffs at jar b f1838-1847",
+   "A": 1847,
+   "B": 1850
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 49 ground crack lines + dust puffs at jar b f1838-1847",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 50 cut-away earth cross-section panel risin f1858-1865",
+   "A": "ease-out [uncertain]",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 51 glowing fault crack + bloom f1858-1945",
+   "A": 1945,
+   "B": 1934
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 51 glowing fault crack + bloom f1858-1945",
+   "A": "loop cycle",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 51 glowing fault crack + bloom f1858-1945",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 52 dust/smoke rising over ruined town f1858-1945",
+   "A": true,
+   "B": false
+  }
+ ]
+}

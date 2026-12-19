@@ -1,0 +1,7 @@
+478. [A, OWNER-TASTE, owner Dec 3 2026 22:06Z: "High quality environments are always preferred. Effects, shaders, lighting effects, though take longer to render, are encouraged."] HIGH-QUALITY ENVIRONMENTS; RENDER COST IS NOT A REASON TO CUT LOOK.
+(a) Every set gets full environment quality: modelled depth (not flat cards where a wall, facade or street can be geometry), textured materials with roughness/bump variation, layered set dressing (rule 476(d)), sky and atmosphere.
+(b) Lighting effects are encouraged: practical lights with pools, god rays / volumetric haze through windows, bloom on emissive sources (post BLOOM_T), rim and bounce light, warm/cool contrast, light changes on story beats (relights, 396/410/429 still apply: one shadow system per set).
+(c) Shader effects are encouraged: glass/metal/lacquer reflections, subsurface on wax/skin-like props, emissive signs, snow sparkle, water, smoke, dust motes, steam.
+(d) Longer render times are accepted. Choose the higher-quality option whenever the PC job chain (PC_JOB_CHAIN.md) can still finish the render before the posting deadline. Never trade environment, lighting or shader quality for speed unless a deadline forces it, and then say so at Gate 2.
+(e) Character card style (flat ink cartoon, rules 438/473) is unchanged; this rule is about the world, the light and the effects.
+Gate 2 hand-off lists the environment/lighting/shader effects used per act.

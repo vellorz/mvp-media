@@ -1,0 +1,1023 @@
+{
+ "video": "03_7xS87iActkU",
+ "range": [
+  1174,
+  1564
+ ],
+ "frames_viewed": 391,
+ "sheets_opened": [
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg",
+  "sheet_f1249-1272.jpg",
+  "sheet_f1273-1296.jpg",
+  "sheet_f1297-1320.jpg",
+  "sheet_f1321-1344.jpg",
+  "sheet_f1345-1368.jpg",
+  "sheet_f1369-1392.jpg",
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg",
+  "sheet_f1489-1512.jpg",
+  "sheet_f1513-1536.jpg",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg",
+  "sheet_f1585-1608.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 1322,
+   "len_f": 0,
+   "type": "hard cut",
+   "bridge": "same setup: rail, gap, tool box and flag at nearly the same screen spot; boss pops in; camera jumps 8 % scale / 27 px then continues a crane (flag x 751.6->724.6, width 127->137 px between f1321 and f1322) [uncertain: could be a keyframe discontinuity inside one take]",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 1435,
+   "len_f": 12,
+   "type": "dissolve",
+   "bridge": "none clear; rails continue rails (canyon track -> pier track) at different screen positions [uncertain]",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1084,
+   "end_frame": 1321,
+   "complete_in_range": false,
+   "hold_frames": 48,
+   "moving_frames": 100,
+   "depth_layers": 3,
+   "parallax_ratio": 1.87
+  },
+  {
+   "start_frame": 1322,
+   "end_frame": 1446,
+   "complete_in_range": true,
+   "hold_frames": 34,
+   "moving_frames": 79,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1435,
+   "end_frame": 1564,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 118,
+   "depth_layers": 4,
+   "parallax_ratio": 2.15
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1084,
+   "start_f": 1168,
+   "end_f": 1234,
+   "type": "push-in",
+   "scale_ratio": 1.675,
+   "pan_pct_w": -9.28,
+   "tilt_pct_w": 1.07,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1084,
+   "start_f": 1255,
+   "end_f": 1277,
+   "type": "pull-out",
+   "scale_ratio": 0.68,
+   "pan_pct_w": -1.87,
+   "tilt_pct_w": -3.81,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1084,
+   "start_f": 1291,
+   "end_f": 1307,
+   "type": "push-in",
+   "scale_ratio": 1.036,
+   "pan_pct_w": -1.09,
+   "tilt_pct_w": 0.39,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1322,
+   "start_f": 1322,
+   "end_f": 1347,
+   "type": "crane up + pull-out (compound)",
+   "scale_ratio": 0.74,
+   "pan_pct_w": 20.2,
+   "tilt_pct_w": 46.7,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1322,
+   "start_f": 1354,
+   "end_f": 1393,
+   "type": "push-in + tilt (compound)",
+   "scale_ratio": 1.518,
+   "pan_pct_w": -3.05,
+   "tilt_pct_w": -14.23,
+   "easing": "ease-in-out",
+   "follows": "two-shot worker+boss"
+  },
+  {
+   "shot_start": 1322,
+   "start_f": 1420,
+   "end_f": 1446,
+   "type": "drift (slow pull-out)",
+   "scale_ratio": 0.979,
+   "pan_pct_w": 1.36,
+   "tilt_pct_w": -1.19,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 1435,
+   "start_f": 1447,
+   "end_f": 1470,
+   "type": "push-in (slow drift)",
+   "scale_ratio": 1.071,
+   "pan_pct_w": -1.66,
+   "tilt_pct_w": -2.83,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 1435,
+   "start_f": 1471,
+   "end_f": 1521,
+   "type": "compound swing: pan + dolly down to the rail",
+   "scale_ratio": 1.482,
+   "pan_pct_w": 122.49,
+   "tilt_pct_w": -28.1,
+   "easing": "ease-in-out",
+   "follows": "rail (lands on the heating rail section)"
+  },
+  {
+   "shot_start": 1435,
+   "start_f": 1522,
+   "end_f": 1564,
+   "type": "compound swing back: pan + tilt up (continues past f1564)",
+   "scale_ratio": 1.099,
+   "pan_pct_w": -95.63,
+   "tilt_pct_w": 60.21,
+   "easing": "linear",
+   "follows": "rail line toward the top-hat man"
+  }
+ ],
+ "characters": [
+  {
+   "label": "W worker (striped engineer cap)",
+   "first_frame": 1285,
+   "measure_frame": 1350,
+   "H_px": 320,
+   "head_aspect": 1.0,
+   "outline_px": 17,
+   "torso_h_H": 0.73,
+   "torso_w_H": 0.62,
+   "leg_len_H": 0.75,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 4,
+   "eye_spacing_pct_H": 27,
+   "fingers": false,
+   "shading": "flat head; one darker cel band on jacket; casts shadow",
+   "palette": {
+    "head": "#fdf8f5",
+    "outline": "#3d282f",
+    "torso": "#268b7d",
+    "legs": "#3d282f"
+   }
+  },
+  {
+   "label": "B boss (bowler hat, gold vest, cane)",
+   "first_frame": 1322,
+   "measure_frame": 1350,
+   "H_px": 237,
+   "head_aspect": 1.0,
+   "outline_px": 15,
+   "torso_h_H": 0.92,
+   "torso_w_H": 1.04,
+   "leg_len_H": 1.41,
+   "total_h_H": 3.32,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": 24,
+   "hand_pct_H": 13,
+   "foot_pct_H": 7,
+   "eye_size_pct_H": 13,
+   "eye_spacing_pct_H": 28,
+   "fingers": false,
+   "shading": "flat head; cel shadow band on vest (#9d761e); dotted vest texture; 3D-shaded glossy bowler and cane knob",
+   "palette": {
+    "head": "#fcf7f5",
+    "outline": "#382c2e",
+    "torso": "#cda32a",
+    "legs": "#382c2e"
+   }
+  },
+  {
+   "label": "T top-hat man in deckchair (far)",
+   "first_frame": 1441,
+   "measure_frame": 1564,
+   "H_px": 69,
+   "head_aspect": null,
+   "outline_px": 3,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat head, takes warm sun tint, sits in 3D deckchair under 3D umbrella",
+   "palette": {
+    "head": "#fdf6f5",
+    "outline": "#332f2e",
+    "torso": "#1e1a1c",
+    "legs": "n/a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1084,
+   "character": "W",
+   "class": "reach/grab",
+   "start_f": 1285,
+   "end_f": 1291,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm (straight dark rod + round dark mitten holding paper) swings in from top-left corner; hand tip y 572->959 px; no elbow visible in frame"
+  },
+  {
+   "shot_start": 1084,
+   "character": "W",
+   "class": "push",
+   "start_f": 1292,
+   "end_f": 1305,
+   "anticipation_f": 0,
+   "travel_f": 13,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "wiggles the paper sheet into the gap; hand tip y 953/971/912/930/940/943/887...932/953 then rests at 963 from f1305"
+  },
+  {
+   "shot_start": 1084,
+   "character": "W",
+   "class": "other (arm retract)",
+   "start_f": 1320,
+   "end_f": 1328,
+   "anticipation_f": 0,
+   "travel_f": 8,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm withdraws up-left, spans the f1322 cut; arm curves into a noodle at f1325-1328"
+  },
+  {
+   "shot_start": 1322,
+   "character": "W",
+   "class": "stand-up",
+   "start_f": 1322,
+   "end_f": 1336,
+   "anticipation_f": 0,
+   "travel_f": 14,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": 90,
+   "torso_tilt_deg": 25,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "[uncertain] rise into a kneeling lean; inseparable from the crane move; final pose kneel (thigh vertical, shin on ground) knee ~90 deg, torso lean ~25 deg (f1350 crop)"
+  },
+  {
+   "shot_start": 1322,
+   "character": "B",
+   "class": "other (cane twirl)",
+   "start_f": 1351,
+   "end_f": 1366,
+   "anticipation_f": 0,
+   "travel_f": 15,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "cane in a new angle on every frame (on ones): f1355 up, f1356 left, f1359 up-right, f1360 left, f1362 down; ~90 deg/f [uncertain]; arm redrawn each frame; body and legs rigid; big toothy grin held"
+  },
+  {
+   "shot_start": 1322,
+   "character": "B",
+   "class": "other (cane snap to side)",
+   "start_f": 1366,
+   "end_f": 1367,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "cane snaps from under-arm to vertical at his side in 1 f"
+  },
+  {
+   "shot_start": 1322,
+   "character": "B",
+   "class": "talk-gesture",
+   "start_f": 1376,
+   "end_f": 1378,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 10,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "plants cane diagonally forward toward worker and leans on it on 'See,'; torso tilt ~10 deg [uncertain]"
+  },
+  {
+   "shot_start": 1322,
+   "character": "W",
+   "class": "turn",
+   "start_f": 1422,
+   "end_f": 1423,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head turn with ONE in-between drawing (f1422: back of head, hair mass) then mirrored face (hair and sweat drop flip sides) at f1423; body unchanged"
+  }
+ ],
+ "holds": [
+  {
+   "character": "W",
+   "start_f": 1305,
+   "end_f": 1319
+  },
+  {
+   "character": "B",
+   "start_f": 1329,
+   "end_f": 1350
+  },
+  {
+   "character": "W",
+   "start_f": 1336,
+   "end_f": 1421
+  },
+  {
+   "character": "B",
+   "start_f": 1367,
+   "end_f": 1375
+  },
+  {
+   "character": "B",
+   "start_f": 1378,
+   "end_f": 1434
+  },
+  {
+   "character": "W",
+   "start_f": 1424,
+   "end_f": 1434
+  },
+  {
+   "character": "T",
+   "start_f": 1447,
+   "end_f": 1564
+  }
+ ],
+ "faces": [
+  {
+   "character": "B",
+   "frame": 1329,
+   "expression": "smug half-lid smile"
+  },
+  {
+   "character": "W",
+   "frame": 1333,
+   "expression": "deadpan half-lid, mouth line"
+  },
+  {
+   "character": "B",
+   "frame": 1335,
+   "expression": "smug, one raised brow"
+  },
+  {
+   "character": "W",
+   "frame": 1335,
+   "expression": "neutral half-lid, small mouth"
+  },
+  {
+   "character": "B",
+   "frame": 1344,
+   "expression": "smug grin"
+  },
+  {
+   "character": "B",
+   "frame": 1345,
+   "expression": "wink grin (2 f)"
+  },
+  {
+   "character": "B",
+   "frame": 1347,
+   "expression": "toothy grin, half-lid"
+  },
+  {
+   "character": "B",
+   "frame": 1350,
+   "expression": "big toothy grin, dot eyes"
+  },
+  {
+   "character": "B",
+   "frame": 1362,
+   "expression": "eyes-closed grin (2 f)"
+  },
+  {
+   "character": "B",
+   "frame": 1364,
+   "expression": "smug toothy smirk"
+  },
+  {
+   "character": "B",
+   "frame": 1367,
+   "expression": "smug closed-mouth smirk"
+  },
+  {
+   "character": "B",
+   "frame": 1369,
+   "expression": "talking (lip-sync), half-lid, raised brow"
+  },
+  {
+   "character": "W",
+   "frame": 1383,
+   "expression": "blink, eyes closed (2 f)"
+  },
+  {
+   "character": "W",
+   "frame": 1385,
+   "expression": "neutral half-lid"
+  },
+  {
+   "character": "W",
+   "frame": 1395,
+   "expression": "annoyed brows + sweat drop"
+  },
+  {
+   "character": "W",
+   "frame": 1399,
+   "expression": "blink, eyes closed, angry brows (2 f)"
+  },
+  {
+   "character": "W",
+   "frame": 1401,
+   "expression": "angry squint, small o mouth, sweat drop"
+  },
+  {
+   "character": "W",
+   "frame": 1420,
+   "expression": "blink, eyes closed (2 f)"
+  },
+  {
+   "character": "W",
+   "frame": 1422,
+   "expression": "back of head (turn in-between)"
+  },
+  {
+   "character": "W",
+   "frame": 1423,
+   "expression": "sly smirk, eyes to the right, raised brow"
+  },
+  {
+   "character": "B",
+   "frame": 1434,
+   "expression": "smug smirk (line ends)"
+  },
+  {
+   "character": "B",
+   "frame": 1437,
+   "expression": "toothy grin (inside dissolve)"
+  },
+  {
+   "character": "T",
+   "frame": 1564,
+   "expression": "happy closed eyes smile [uncertain, 69 px head]"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "B",
+   "start_f": 1369,
+   "end_f": 1434,
+   "frames_per_shape": 1.8
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 1084,
+   "object": "rails (thermal false-colour ramp)",
+   "class": "other: colour ramp FX",
+   "start_f": 1153,
+   "end_f": 1240,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1084,
+   "object": "blue flag (cloth)",
+   "class": "cloth flap",
+   "start_f": 1084,
+   "end_f": 1321,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1084,
+   "object": "coin dropped into rail gap",
+   "class": "fall",
+   "start_f": 1238,
+   "end_f": 1242,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     1238,
+     323
+    ],
+    [
+     1239,
+     756
+    ],
+    [
+     1240,
+     913
+    ],
+    [
+     1241,
+     1048
+    ],
+    [
+     1242,
+     1063
+    ]
+   ]
+  },
+  {
+   "shot_start": 1084,
+   "object": "calendar page 1 (May)",
+   "class": "rigid translate",
+   "start_f": 1261,
+   "end_f": 1266,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1084,
+   "object": "calendar page 2 (June)",
+   "class": "rigid translate",
+   "start_f": 1274,
+   "end_f": 1280,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1084,
+   "object": "caliper gauge in the gap",
+   "class": "fall",
+   "start_f": 1272,
+   "end_f": 1279,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1084,
+   "object": "coin squeezed out of the gap",
+   "class": "fall",
+   "start_f": 1276,
+   "end_f": 1285,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1322,
+   "object": "boss cane",
+   "class": "rigid rotate",
+   "start_f": 1351,
+   "end_f": 1366,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 90,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1322,
+   "object": "rail glow gradient (yellow centre to magenta ends)",
+   "class": "other: static emissive gradient",
+   "start_f": 1338,
+   "end_f": 1434,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1435,
+   "object": "rail section heating (blue->violet->magenta->red->orange->white)",
+   "class": "other: colour ramp FX",
+   "start_f": 1509,
+   "end_f": 1521,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1435,
+   "object": "sparks off the hot rail",
+   "class": "particle burst",
+   "start_f": 1520,
+   "end_f": 1530,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1167,
+   "off": 1178,
+   "text": "gaps"
+  },
+  {
+   "on": 1179,
+   "off": 1187,
+   "text": "start"
+  },
+  {
+   "on": 1188,
+   "off": 1204,
+   "text": "shrinking"
+  },
+  {
+   "on": 1205,
+   "off": 1223,
+   "text": "in May."
+  },
+  {
+   "on": 1224,
+   "off": 1236,
+   "text": "You can fit"
+  },
+  {
+   "on": 1237,
+   "off": 1248,
+   "text": "a coin"
+  },
+  {
+   "on": 1249,
+   "off": 1256,
+   "text": "in them"
+  },
+  {
+   "on": 1257,
+   "off": 1262,
+   "text": "by"
+  },
+  {
+   "on": 1263,
+   "off": 1278,
+   "text": "July."
+  },
+  {
+   "on": 1279,
+   "off": 1289,
+   "text": "Barely"
+  },
+  {
+   "on": 1290,
+   "off": 1301,
+   "text": "a sheet"
+  },
+  {
+   "on": 1302,
+   "off": 1304,
+   "text": "of"
+  },
+  {
+   "on": 1305,
+   "off": 1318,
+   "text": "paper"
+  },
+  {
+   "on": 1319,
+   "off": 1327,
+   "text": "and his"
+  },
+  {
+   "on": 1328,
+   "off": 1346,
+   "text": "boss is"
+  },
+  {
+   "on": 1347,
+   "off": 1366,
+   "text": "thrilled."
+  },
+  {
+   "on": 1367,
+   "off": 1381,
+   "text": "See,"
+  },
+  {
+   "on": 1382,
+   "off": 1390,
+   "text": "even"
+  },
+  {
+   "on": 1391,
+   "off": 1407,
+   "text": "your gaps"
+  },
+  {
+   "on": 1408,
+   "off": 1413,
+   "text": "know"
+  },
+  {
+   "on": 1414,
+   "off": 1420,
+   "text": "you were"
+  },
+  {
+   "on": 1421,
+   "off": 1433,
+   "text": "wrong."
+  },
+  {
+   "on": 1434,
+   "off": 1452,
+   "text": "Meanwhile,"
+  },
+  {
+   "on": 1453,
+   "off": 1459,
+   "text": "on the"
+  },
+  {
+   "on": 1460,
+   "off": 1473,
+   "text": "perfect"
+  },
+  {
+   "on": 1474,
+   "off": 1488,
+   "text": "railroad,"
+  },
+  {
+   "on": 1489,
+   "off": 1502,
+   "text": "the rails"
+  },
+  {
+   "on": 1503,
+   "off": 1505,
+   "text": "have"
+  },
+  {
+   "on": 1506,
+   "off": 1514,
+   "text": "started"
+  },
+  {
+   "on": 1515,
+   "off": 1531,
+   "text": "groaning"
+  },
+  {
+   "on": 1532,
+   "off": 1537,
+   "text": "in the"
+  },
+  {
+   "on": 1538,
+   "off": 1550,
+   "text": "afternoon"
+  },
+  {
+   "on": 1551,
+   "off": 1564,
+   "text": "sun,"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1238,
+   "what": "coin flicked in, lands in gap f1241 (clink) [picture only]"
+  },
+  {
+   "frame": 1255,
+   "what": "camera pull-out starts (soft whoosh) [picture only]"
+  },
+  {
+   "frame": 1262,
+   "what": "calendar page tears off and flies (rip/flutter) [picture only]"
+  },
+  {
+   "frame": 1272,
+   "what": "caliper tips over as gap closes (clatter ~f1279) [picture only]"
+  },
+  {
+   "frame": 1274,
+   "what": "second calendar page tears off [picture only]"
+  },
+  {
+   "frame": 1276,
+   "what": "coin squeezed out of the gap, drops onto rail ~f1285 (clink) [picture only]"
+  },
+  {
+   "frame": 1285,
+   "what": "arm swings in with paper (whoosh), paper placed f1291 (rustle) [picture only]"
+  },
+  {
+   "frame": 1322,
+   "what": "hard cut, boss pops in; crane move starts (whoosh) [picture only]"
+  },
+  {
+   "frame": 1351,
+   "what": "cane twirl swishes f1351-1366 [picture only]"
+  },
+  {
+   "frame": 1377,
+   "what": "cane planted on the ground (tap) [picture only]"
+  },
+  {
+   "frame": 1422,
+   "what": "worker head turn (quick swish) [picture only]"
+  },
+  {
+   "frame": 1435,
+   "what": "dissolve to the pier: ambience change canyon -> open deck [picture only]"
+  },
+  {
+   "frame": 1471,
+   "what": "fast camera swing down to rail, peak f1501 (whoosh) [picture only]"
+  },
+  {
+   "frame": 1509,
+   "what": "rail starts heating (metal groan/creak to f1521) [picture only]"
+  },
+  {
+   "frame": 1520,
+   "what": "spark burst f1520-1530 (crackle/sizzle) [picture only]"
+  },
+  {
+   "frame": 1522,
+   "what": "camera swings back up (whoosh) [picture only]"
+  }
+ ]
+}

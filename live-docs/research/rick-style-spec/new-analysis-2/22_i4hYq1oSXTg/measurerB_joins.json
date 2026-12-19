@@ -1,0 +1,1133 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg",
+  "sheet_f0433-0456.jpg",
+  "sheet_f0457-0480.jpg",
+  "sheet_f0481-0504.jpg",
+  "sheet_f0505-0528.jpg",
+  "sheet_f0529-0552.jpg",
+  "sheet_f0553-0576.jpg",
+  "sheet_f0577-0600.jpg",
+  "sheet_f0601-0624.jpg",
+  "sheet_f0625-0648.jpg",
+  "sheet_f0649-0672.jpg",
+  "sheet_f0673-0696.jpg",
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg",
+  "sheet_f0745-0768.jpg",
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg",
+  "sheet_f0817-0840.jpg",
+  "sheet_f0841-0864.jpg",
+  "sheet_f0865-0888.jpg",
+  "sheet_f0889-0912.jpg",
+  "sheet_f0913-0936.jpg",
+  "sheet_f0937-0960.jpg",
+  "sheet_f0961-0984.jpg",
+  "sheet_f0985-1008.jpg",
+  "sheet_f1009-1032.jpg",
+  "sheet_f1033-1056.jpg",
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg",
+  "sheet_f1105-1128.jpg",
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg",
+  "sheet_f1249-1272.jpg",
+  "sheet_f1273-1296.jpg",
+  "sheet_f1297-1320.jpg",
+  "sheet_f1321-1344.jpg",
+  "sheet_f1345-1368.jpg",
+  "sheet_f1369-1392.jpg",
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg",
+  "sheet_f1489-1512.jpg",
+  "sheet_f1513-1536.jpg",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg",
+  "sheet_f1585-1608.jpg",
+  "sheet_f1609-1632.jpg",
+  "sheet_f1633-1656.jpg",
+  "sheet_f1657-1680.jpg",
+  "sheet_f1681-1704.jpg",
+  "sheet_f1705-1728.jpg",
+  "sheet_f1729-1752.jpg",
+  "sheet_f1753-1776.jpg",
+  "sheet_f1777-1800.jpg",
+  "sheet_f1801-1824.jpg",
+  "sheet_f1825-1848.jpg",
+  "sheet_f1849-1872.jpg",
+  "sheet_f1873-1896.jpg",
+  "sheet_f1897-1920.jpg",
+  "sheet_f1921-1944.jpg",
+  "sheet_f1945-1968.jpg",
+  "sheet_f1969-1992.jpg",
+  "sheet_f1993-2005.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 140,
+   "len_f": 9,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 175,
+   "len_f": 15,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 235,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 389,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 425,
+   "len_f": 9,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 864,
+   "len_f": 14,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1100,
+   "len_f": 12,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1171,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1211,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1301,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1353,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1405,
+   "len_f": 6,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1451,
+   "len_f": 5,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1522,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1757,
+   "len_f": 7,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1810,
+   "len_f": 5,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1907,
+   "len_f": 12,
+   "type": "dissolve"
+  },
+  {
+   "first_blend_frame": 1960,
+   "len_f": 15,
+   "type": "dissolve"
+  }
+ ],
+ "captions": [
+  {
+   "on": 1,
+   "off": 4,
+   "text": "He"
+  },
+  {
+   "on": 5,
+   "off": 14,
+   "text": "drilled"
+  },
+  {
+   "on": 15,
+   "off": 34,
+   "text": "82"
+  },
+  {
+   "on": 35,
+   "off": 47,
+   "text": "holes"
+  },
+  {
+   "on": 48,
+   "off": 53,
+   "text": "into"
+  },
+  {
+   "on": 54,
+   "off": 55,
+   "text": "the"
+  },
+  {
+   "on": 56,
+   "off": 68,
+   "text": "wood"
+  },
+  {
+   "on": 69,
+   "off": 77,
+   "text": "because"
+  },
+  {
+   "on": 78,
+   "off": 86,
+   "text": "down"
+  },
+  {
+   "on": 87,
+   "off": 89,
+   "text": "the"
+  },
+  {
+   "on": 90,
+   "off": 100,
+   "text": "hill"
+  },
+  {
+   "on": 101,
+   "off": 119,
+   "text": "an army"
+  },
+  {
+   "on": 120,
+   "off": 123,
+   "text": "is"
+  },
+  {
+   "on": 124,
+   "off": 134,
+   "text": "marching"
+  },
+  {
+   "on": 135,
+   "off": 146,
+   "text": "straight"
+  },
+  {
+   "on": 147,
+   "off": 167,
+   "text": "for his fort."
+  },
+  {
+   "on": 168,
+   "off": 171,
+   "text": "And"
+  },
+  {
+   "on": 172,
+   "off": 178,
+   "text": "while"
+  },
+  {
+   "on": 179,
+   "off": 190,
+   "text": "everyone"
+  },
+  {
+   "on": 191,
+   "off": 195,
+   "text": "else"
+  },
+  {
+   "on": 196,
+   "off": 207,
+   "text": "sharpens"
+  },
+  {
+   "on": 208,
+   "off": 225,
+   "text": "swords,"
+  },
+  {
+   "on": 226,
+   "off": 235,
+   "text": "he's in"
+  },
+  {
+   "on": 236,
+   "off": 252,
+   "text": "the corner,"
+  },
+  {
+   "on": 253,
+   "off": 265,
+   "text": "still"
+  },
+  {
+   "on": 266,
+   "off": 280,
+   "text": "drilling."
+  },
+  {
+   "on": 281,
+   "off": 285,
+   "text": "His"
+  },
+  {
+   "on": 286,
+   "off": 298,
+   "text": "commander"
+  },
+  {
+   "on": 299,
+   "off": 312,
+   "text": "asks,"
+  },
+  {
+   "on": 313,
+   "off": 320,
+   "text": "Are we"
+  },
+  {
+   "on": 321,
+   "off": 333,
+   "text": "fighting"
+  },
+  {
+   "on": 334,
+   "off": 347,
+   "text": "them or"
+  },
+  {
+   "on": 348,
+   "off": 360,
+   "text": "grating"
+  },
+  {
+   "on": 361,
+   "off": 379,
+   "text": "cheese?"
+  },
+  {
+   "on": 380,
+   "off": 388,
+   "text": "But"
+  },
+  {
+   "on": 389,
+   "off": 398,
+   "text": "it gets"
+  },
+  {
+   "on": 399,
+   "off": 417,
+   "text": "weirder."
+  },
+  {
+   "on": 418,
+   "off": 422,
+   "text": "He"
+  },
+  {
+   "on": 423,
+   "off": 432,
+   "text": "bolts"
+  },
+  {
+   "on": 433,
+   "off": 443,
+   "text": "the wood"
+  },
+  {
+   "on": 444,
+   "off": 451,
+   "text": "onto"
+  },
+  {
+   "on": 452,
+   "off": 465,
+   "text": "a cart"
+  },
+  {
+   "on": 466,
+   "off": 470,
+   "text": "and"
+  },
+  {
+   "on": 471,
+   "off": 477,
+   "text": "into"
+  },
+  {
+   "on": 478,
+   "off": 490,
+   "text": "every"
+  },
+  {
+   "on": 491,
+   "off": 499,
+   "text": "hole"
+  },
+  {
+   "on": 500,
+   "off": 505,
+   "text": "goes"
+  },
+  {
+   "on": 506,
+   "off": 515,
+   "text": "something"
+  },
+  {
+   "on": 516,
+   "off": 529,
+   "text": "long"
+  },
+  {
+   "on": 530,
+   "off": 533,
+   "text": "and"
+  },
+  {
+   "on": 534,
+   "off": 547,
+   "text": "thin."
+  },
+  {
+   "on": 548,
+   "off": 557,
+   "text": "Wrapped"
+  },
+  {
+   "on": 558,
+   "off": 560,
+   "text": "in"
+  },
+  {
+   "on": 561,
+   "off": 575,
+   "text": "paper,"
+  },
+  {
+   "on": 576,
+   "off": 584,
+   "text": "each"
+  },
+  {
+   "on": 585,
+   "off": 605,
+   "text": "with a string."
+  },
+  {
+   "on": 606,
+   "off": 616,
+   "text": "Then"
+  },
+  {
+   "on": 617,
+   "off": 633,
+   "text": "he twists"
+  },
+  {
+   "on": 634,
+   "off": 641,
+   "text": "all"
+  },
+  {
+   "on": 642,
+   "off": 657,
+   "text": "the strings"
+  },
+  {
+   "on": 658,
+   "off": 663,
+   "text": "into"
+  },
+  {
+   "on": 664,
+   "off": 673,
+   "text": "one"
+  },
+  {
+   "on": 674,
+   "off": 682,
+   "text": "rope"
+  },
+  {
+   "on": 683,
+   "off": 700,
+   "text": "nobody's"
+  },
+  {
+   "on": 701,
+   "off": 708,
+   "text": "allowed"
+  },
+  {
+   "on": 709,
+   "off": 711,
+   "text": "to"
+  },
+  {
+   "on": 712,
+   "off": 723,
+   "text": "touch."
+  },
+  {
+   "on": 724,
+   "off": 731,
+   "text": "One"
+  },
+  {
+   "on": 732,
+   "off": 741,
+   "text": "soldier"
+  },
+  {
+   "on": 742,
+   "off": 754,
+   "text": "reaches"
+  },
+  {
+   "on": 755,
+   "off": 764,
+   "text": "for it"
+  },
+  {
+   "on": 765,
+   "off": 769,
+   "text": "and he"
+  },
+  {
+   "on": 770,
+   "off": 783,
+   "text": "slaps"
+  },
+  {
+   "on": 784,
+   "off": 786,
+   "text": "his"
+  },
+  {
+   "on": 787,
+   "off": 793,
+   "text": "hand"
+  },
+  {
+   "on": 794,
+   "off": 813,
+   "text": "so hard"
+  },
+  {
+   "on": 814,
+   "off": 826,
+   "text": "the whole"
+  },
+  {
+   "on": 827,
+   "off": 839,
+   "text": "fort"
+  },
+  {
+   "on": 840,
+   "off": 848,
+   "text": "hears"
+  },
+  {
+   "on": 849,
+   "off": 854,
+   "text": "it."
+  },
+  {
+   "on": 855,
+   "off": 862,
+   "text": "That"
+  },
+  {
+   "on": 863,
+   "off": 873,
+   "text": "night,"
+  },
+  {
+   "on": 874,
+   "off": 881,
+   "text": "it"
+  },
+  {
+   "on": 882,
+   "off": 900,
+   "text": "pours."
+  },
+  {
+   "on": 901,
+   "off": 909,
+   "text": "So he"
+  },
+  {
+   "on": 910,
+   "off": 918,
+   "text": "throws"
+  },
+  {
+   "on": 919,
+   "off": 922,
+   "text": "his"
+  },
+  {
+   "on": 923,
+   "off": 931,
+   "text": "coat"
+  },
+  {
+   "on": 932,
+   "off": 938,
+   "text": "over"
+  },
+  {
+   "on": 939,
+   "off": 952,
+   "text": "the cart"
+  },
+  {
+   "on": 953,
+   "off": 957,
+   "text": "and"
+  },
+  {
+   "on": 958,
+   "off": 972,
+   "text": "lies on"
+  },
+  {
+   "on": 973,
+   "off": 980,
+   "text": "top"
+  },
+  {
+   "on": 981,
+   "off": 986,
+   "text": "of it"
+  },
+  {
+   "on": 987,
+   "off": 993,
+   "text": "like a"
+  },
+  {
+   "on": 994,
+   "off": 1004,
+   "text": "human"
+  },
+  {
+   "on": 1005,
+   "off": 1020,
+   "text": "umbrella."
+  },
+  {
+   "on": 1021,
+   "off": 1028,
+   "text": "One"
+  },
+  {
+   "on": 1029,
+   "off": 1035,
+   "text": "drop"
+  },
+  {
+   "on": 1036,
+   "off": 1044,
+   "text": "gets"
+  },
+  {
+   "on": 1045,
+   "off": 1056,
+   "text": "in there"
+  },
+  {
+   "on": 1057,
+   "off": 1062,
+   "text": "and"
+  },
+  {
+   "on": 1063,
+   "off": 1069,
+   "text": "we're"
+  },
+  {
+   "on": 1070,
+   "off": 1079,
+   "text": "all"
+  },
+  {
+   "on": 1080,
+   "off": 1092,
+   "text": "dead."
+  },
+  {
+   "on": 1093,
+   "off": 1096,
+   "text": "The"
+  },
+  {
+   "on": 1097,
+   "off": 1103,
+   "text": "next"
+  },
+  {
+   "on": 1104,
+   "off": 1116,
+   "text": "morning,"
+  },
+  {
+   "on": 1117,
+   "off": 1130,
+   "text": "ladders"
+  },
+  {
+   "on": 1131,
+   "off": 1144,
+   "text": "slam"
+  },
+  {
+   "on": 1145,
+   "off": 1152,
+   "text": "against"
+  },
+  {
+   "on": 1153,
+   "off": 1166,
+   "text": "the walls"
+  },
+  {
+   "on": 1167,
+   "off": 1173,
+   "text": "and the"
+  },
+  {
+   "on": 1174,
+   "off": 1184,
+   "text": "army"
+  },
+  {
+   "on": 1185,
+   "off": 1204,
+   "text": "charges."
+  },
+  {
+   "on": 1205,
+   "off": 1217,
+   "text": "Everyone"
+  },
+  {
+   "on": 1218,
+   "off": 1233,
+   "text": "screams"
+  },
+  {
+   "on": 1234,
+   "off": 1240,
+   "text": "at him"
+  },
+  {
+   "on": 1241,
+   "off": 1252,
+   "text": "to do"
+  },
+  {
+   "on": 1253,
+   "off": 1267,
+   "text": "something,"
+  },
+  {
+   "on": 1268,
+   "off": 1271,
+   "text": "but"
+  },
+  {
+   "on": 1272,
+   "off": 1281,
+   "text": "he just"
+  },
+  {
+   "on": 1282,
+   "off": 1295,
+   "text": "watches"
+  },
+  {
+   "on": 1296,
+   "off": 1299,
+   "text": "them"
+  },
+  {
+   "on": 1300,
+   "off": 1304,
+   "text": "get"
+  },
+  {
+   "on": 1305,
+   "off": 1321,
+   "text": "closer"
+  },
+  {
+   "on": 1322,
+   "off": 1341,
+   "text": "and closer"
+  },
+  {
+   "on": 1342,
+   "off": 1350,
+   "text": "until"
+  },
+  {
+   "on": 1351,
+   "off": 1353,
+   "text": "they're"
+  },
+  {
+   "on": 1354,
+   "off": 1363,
+   "text": "packed"
+  },
+  {
+   "on": 1364,
+   "off": 1377,
+   "text": "shoulder"
+  },
+  {
+   "on": 1378,
+   "off": 1379,
+   "text": "to"
+  },
+  {
+   "on": 1380,
+   "off": 1393,
+   "text": "shoulder,"
+  },
+  {
+   "on": 1394,
+   "off": 1404,
+   "text": "close"
+  },
+  {
+   "on": 1405,
+   "off": 1411,
+   "text": "enough"
+  },
+  {
+   "on": 1412,
+   "off": 1419,
+   "text": "to see"
+  },
+  {
+   "on": 1420,
+   "off": 1423,
+   "text": "their"
+  },
+  {
+   "on": 1424,
+   "off": 1439,
+   "text": "teeth."
+  },
+  {
+   "on": 1440,
+   "off": 1449,
+   "text": "That's"
+  },
+  {
+   "on": 1450,
+   "off": 1454,
+   "text": "when"
+  },
+  {
+   "on": 1455,
+   "off": 1467,
+   "text": "he rips"
+  },
+  {
+   "on": 1468,
+   "off": 1473,
+   "text": "off"
+  },
+  {
+   "on": 1474,
+   "off": 1476,
+   "text": "the"
+  },
+  {
+   "on": 1477,
+   "off": 1484,
+   "text": "coat"
+  },
+  {
+   "on": 1485,
+   "off": 1489,
+   "text": "and"
+  },
+  {
+   "on": 1490,
+   "off": 1500,
+   "text": "lights"
+  },
+  {
+   "on": 1501,
+   "off": 1513,
+   "text": "the rope."
+  },
+  {
+   "on": 1514,
+   "off": 1531,
+   "text": "The spark"
+  },
+  {
+   "on": 1532,
+   "off": 1546,
+   "text": "races"
+  },
+  {
+   "on": 1547,
+   "off": 1557,
+   "text": "down it"
+  },
+  {
+   "on": 1558,
+   "off": 1561,
+   "text": "and"
+  },
+  {
+   "on": 1562,
+   "off": 1575,
+   "text": "splits"
+  },
+  {
+   "on": 1576,
+   "off": 1601,
+   "text": "into 82"
+  },
+  {
+   "on": 1602,
+   "off": 1614,
+   "text": "tiny"
+  },
+  {
+   "on": 1615,
+   "off": 1630,
+   "text": "flames,"
+  },
+  {
+   "on": 1631,
+   "off": 1636,
+   "text": "and"
+  },
+  {
+   "on": 1637,
+   "off": 1645,
+   "text": "each"
+  },
+  {
+   "on": 1646,
+   "off": 1653,
+   "text": "one"
+  },
+  {
+   "on": 1654,
+   "off": 1659,
+   "text": "hits"
+  },
+  {
+   "on": 1660,
+   "off": 1670,
+   "text": "a tube"
+  },
+  {
+   "on": 1671,
+   "off": 1674,
+   "text": "of"
+  },
+  {
+   "on": 1675,
+   "off": 1691,
+   "text": "gunpowder"
+  },
+  {
+   "on": 1692,
+   "off": 1702,
+   "text": "strapped"
+  },
+  {
+   "on": 1703,
+   "off": 1710,
+   "text": "to an"
+  },
+  {
+   "on": 1711,
+   "off": 1722,
+   "text": "arrow,"
+  },
+  {
+   "on": 1723,
+   "off": 1733,
+   "text": "turning"
+  },
+  {
+   "on": 1734,
+   "off": 1746,
+   "text": "every"
+  },
+  {
+   "on": 1747,
+   "off": 1761,
+   "text": "one of them"
+  },
+  {
+   "on": 1762,
+   "off": 1773,
+   "text": "into a"
+  },
+  {
+   "on": 1774,
+   "off": 1790,
+   "text": "rocket."
+  },
+  {
+   "on": 1791,
+   "off": 1816,
+   "text": "All 82"
+  },
+  {
+   "on": 1817,
+   "off": 1829,
+   "text": "blast"
+  },
+  {
+   "on": 1830,
+   "off": 1835,
+   "text": "off"
+  },
+  {
+   "on": 1836,
+   "off": 1845,
+   "text": "the card"
+  },
+  {
+   "on": 1846,
+   "off": 1847,
+   "text": "at"
+  },
+  {
+   "on": 1848,
+   "off": 1858,
+   "text": "once,"
+  },
+  {
+   "on": 1859,
+   "off": 1870,
+   "text": "flying"
+  },
+  {
+   "on": 1871,
+   "off": 1882,
+   "text": "every"
+  },
+  {
+   "on": 1883,
+   "off": 1889,
+   "text": "which"
+  },
+  {
+   "on": 1890,
+   "off": 1899,
+   "text": "way."
+  },
+  {
+   "on": 1900,
+   "off": 1903,
+   "text": "But"
+  },
+  {
+   "on": 1904,
+   "off": 1907,
+   "text": "with"
+  },
+  {
+   "on": 1908,
+   "off": 1919,
+   "text": "the army"
+  },
+  {
+   "on": 1920,
+   "off": 1929,
+   "text": "packed"
+  },
+  {
+   "on": 1930,
+   "off": 1938,
+   "text": "that"
+  },
+  {
+   "on": 1939,
+   "off": 1950,
+   "text": "tight."
+  },
+  {
+   "on": 1951,
+   "off": 1959,
+   "text": "Not a"
+  },
+  {
+   "on": 1960,
+   "off": 1975,
+   "text": "single"
+  },
+  {
+   "on": 1976,
+   "off": 1984,
+   "text": "one"
+  },
+  {
+   "on": 1985,
+   "off": 2005,
+   "text": "misses."
+  }
+ ]
+}

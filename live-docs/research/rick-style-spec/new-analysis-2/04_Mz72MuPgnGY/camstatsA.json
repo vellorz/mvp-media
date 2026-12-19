@@ -1,0 +1,523 @@
+{
+ "n_frames": 1937,
+ "moving_share": 0.949,
+ "shots": [
+  {
+   "start": 1,
+   "end": 181,
+   "frames": 174,
+   "hold_share": 0.052,
+   "longest_hold": 9,
+   "moves": [
+    {
+     "start_f": 2,
+     "end_f": 138,
+     "length_f": 137,
+     "type": "compound:push-in+pan+tilt",
+     "scale": 7.9572,
+     "pan_pct": 141.72,
+     "tilt_pct": -88.09,
+     "peak_pos": 0.21,
+     "cv": 0.06,
+     "ease": "ease-in-out",
+     "peak_speed": 7.819,
+     "mean_speed": 2.714
+    },
+    {
+     "start_f": 148,
+     "end_f": 175,
+     "length_f": 28,
+     "type": "push-in",
+     "scale": 1.0432,
+     "pan_pct": 0.08,
+     "tilt_pct": 0.01,
+     "peak_pos": 0.37,
+     "cv": 0.04,
+     "ease": "linear",
+     "peak_speed": 0.122,
+     "mean_speed": 0.081
+    }
+   ]
+  },
+  {
+   "start": 182,
+   "end": 386,
+   "frames": 193,
+   "hold_share": 0.026,
+   "longest_hold": 5,
+   "moves": [
+    {
+     "start_f": 188,
+     "end_f": 228,
+     "length_f": 41,
+     "type": "compound:push-in+pan",
+     "scale": 1.1863,
+     "pan_pct": -39.01,
+     "tilt_pct": -1.37,
+     "peak_pos": 0.1,
+     "cv": 0.05,
+     "ease": "ease-out",
+     "peak_speed": 2.442,
+     "mean_speed": 0.993
+    },
+    {
+     "start_f": 234,
+     "end_f": 380,
+     "length_f": 147,
+     "type": "compound:pull-out+pan+tilt",
+     "scale": 0.5959,
+     "pan_pct": -30.74,
+     "tilt_pct": 85.9,
+     "peak_pos": 0.82,
+     "cv": 0.09,
+     "ease": "ease-in",
+     "peak_speed": 3.289,
+     "mean_speed": 0.845
+    }
+   ]
+  },
+  {
+   "start": 387,
+   "end": 495,
+   "frames": 96,
+   "hold_share": 0.062,
+   "longest_hold": 6,
+   "moves": [
+    {
+     "start_f": 393,
+     "end_f": 482,
+     "length_f": 90,
+     "type": "compound:push-in+pan+tilt",
+     "scale": 1.134,
+     "pan_pct": 6.47,
+     "tilt_pct": -2.83,
+     "peak_pos": 0.57,
+     "cv": 0.05,
+     "ease": "ease-in-out",
+     "peak_speed": 0.283,
+     "mean_speed": 0.119
+    }
+   ]
+  },
+  {
+   "start": 496,
+   "end": 567,
+   "frames": 59,
+   "hold_share": 0.0,
+   "longest_hold": 0,
+   "moves": [
+    {
+     "start_f": 503,
+     "end_f": 561,
+     "length_f": 59,
+     "type": "compound:push-in+pan+tilt",
+     "scale": 1.0356,
+     "pan_pct": -19.6,
+     "tilt_pct": -44.85,
+     "peak_pos": 0.98,
+     "cv": 0.21,
+     "ease": "ease-in",
+     "peak_speed": 8.21,
+     "mean_speed": 1.121
+    }
+   ]
+  },
+  {
+   "start": 568,
+   "end": 684,
+   "frames": 101,
+   "hold_share": 0.069,
+   "longest_hold": 7,
+   "moves": [
+    {
+     "start_f": 575,
+     "end_f": 631,
+     "length_f": 57,
+     "type": "compound:push-in+pan",
+     "scale": 2.1982,
+     "pan_pct": 52.51,
+     "tilt_pct": -1.37,
+     "peak_pos": 0.77,
+     "cv": 0.03,
+     "ease": "linear",
+     "peak_speed": 8.095,
+     "mean_speed": 4.685
+    },
+    {
+     "start_f": 639,
+     "end_f": 675,
+     "length_f": 37,
+     "type": "push-in",
+     "scale": 1.2273,
+     "pan_pct": -1.04,
+     "tilt_pct": 1.49,
+     "peak_pos": 0.69,
+     "cv": 0.07,
+     "ease": "ease-in",
+     "peak_speed": 0.442,
+     "mean_speed": 0.279
+    }
+   ]
+  },
+  {
+   "start": 685,
+   "end": 814,
+   "frames": 115,
+   "hold_share": 0.0,
+   "longest_hold": 0,
+   "moves": [
+    {
+     "start_f": 694,
+     "end_f": 808,
+     "length_f": 115,
+     "type": "compound:push-in+pan+tilt",
+     "scale": 3.9702,
+     "pan_pct": 14.49,
+     "tilt_pct": 61.4,
+     "peak_pos": 0.89,
+     "cv": 0.11,
+     "ease": "linear",
+     "peak_speed": 7.423,
+     "mean_speed": 1.053
+    }
+   ]
+  },
+  {
+   "start": 815,
+   "end": 897,
+   "frames": 74,
+   "hold_share": 0.0,
+   "longest_hold": 0,
+   "moves": [
+    {
+     "start_f": 821,
+     "end_f": 894,
+     "length_f": 74,
+     "type": "compound:pan+tilt",
+     "scale": 1.0197,
+     "pan_pct": -3.8,
+     "tilt_pct": -3.41,
+     "peak_pos": 0.01,
+     "cv": 0.09,
+     "ease": "linear",
+     "peak_speed": 0.645,
+     "mean_speed": 0.159
+    }
+   ]
+  },
+  {
+   "start": 898,
+   "end": 925,
+   "frames": 21,
+   "hold_share": 0.0,
+   "longest_hold": 0,
+   "moves": [
+    {
+     "start_f": 901,
+     "end_f": 921,
+     "length_f": 21,
+     "type": "push-in",
+     "scale": 1.2854,
+     "pan_pct": 0.22,
+     "tilt_pct": 0.85,
+     "peak_pos": 0.45,
+     "cv": 0.01,
+     "ease": "linear",
+     "peak_speed": 0.649,
+     "mean_speed": 0.586
+    }
+   ]
+  },
+  {
+   "start": 926,
+   "end": 1102,
+   "frames": 169,
+   "hold_share": 0.142,
+   "longest_hold": 24,
+   "moves": [
+    {
+     "start_f": 930,
+     "end_f": 1004,
+     "length_f": 75,
+     "type": "compound:pull-out+pan",
+     "scale": 0.9418,
+     "pan_pct": 21.63,
+     "tilt_pct": -1.65,
+     "peak_pos": 0.65,
+     "cv": 0.07,
+     "ease": "ease-in-out",
+     "peak_speed": 3.635,
+     "mean_speed": 0.881
+    },
+    {
+     "start_f": 1029,
+     "end_f": 1098,
+     "length_f": 70,
+     "type": "compound:pull-out+pan+tilt",
+     "scale": 0.2794,
+     "pan_pct": 47.51,
+     "tilt_pct": 37.65,
+     "peak_pos": 0.14,
+     "cv": 0.08,
+     "ease": "ease-out",
+     "peak_speed": 3.316,
+     "mean_speed": 1.461
+    }
+   ]
+  },
+  {
+   "start": 1103,
+   "end": 1170,
+   "frames": 59,
+   "hold_share": 0.0,
+   "longest_hold": 0,
+   "moves": [
+    {
+     "start_f": 1107,
+     "end_f": 1165,
+     "length_f": 59,
+     "type": "compound:push-in+pan+tilt",
+     "scale": 2.3574,
+     "pan_pct": -57.61,
+     "tilt_pct": 25.39,
+     "peak_pos": 0.6,
+     "cv": 0.04,
+     "ease": "ease-in-out",
+     "peak_speed": 2.989,
+     "mean_speed": 1.44
+    }
+   ]
+  },
+  {
+   "start": 1171,
+   "end": 1285,
+   "frames": 105,
+   "hold_share": 0.076,
+   "longest_hold": 5,
+   "moves": [
+    {
+     "start_f": 1176,
+     "end_f": 1184,
+     "length_f": 9,
+     "type": "drift",
+     "scale": 1.0146,
+     "pan_pct": 0.03,
+     "tilt_pct": 0.17,
+     "peak_pos": 0.12,
+     "cv": 0.06,
+     "ease": "linear",
+     "peak_speed": 0.107,
+     "mean_speed": 0.078
+    },
+    {
+     "start_f": 1190,
+     "end_f": 1277,
+     "length_f": 88,
+     "type": "compound:push-in+pan+tilt",
+     "scale": 1.219,
+     "pan_pct": -9.52,
+     "tilt_pct": 19.7,
+     "peak_pos": 0.34,
+     "cv": 0.12,
+     "ease": "ease-in-out",
+     "peak_speed": 0.639,
+     "mean_speed": 0.316
+    }
+   ]
+  },
+  {
+   "start": 1286,
+   "end": 1497,
+   "frames": 201,
+   "hold_share": 0.015,
+   "longest_hold": 3,
+   "moves": [
+    {
+     "start_f": 1292,
+     "end_f": 1344,
+     "length_f": 53,
+     "type": "compound:pull-out+pan+tilt",
+     "scale": 0.4248,
+     "pan_pct": -54.07,
+     "tilt_pct": -27.38,
+     "peak_pos": 0.13,
+     "cv": 0.09,
+     "ease": "ease-out",
+     "peak_speed": 4.25,
+     "mean_speed": 1.459
+    },
+    {
+     "start_f": 1348,
+     "end_f": 1492,
+     "length_f": 145,
+     "type": "compound:push-in+tilt",
+     "scale": 2.3315,
+     "pan_pct": -1.25,
+     "tilt_pct": -2.29,
+     "peak_pos": 0.74,
+     "cv": 0.07,
+     "ease": "linear",
+     "peak_speed": 1.725,
+     "mean_speed": 0.573
+    }
+   ]
+  },
+  {
+   "start": 1498,
+   "end": 1574,
+   "frames": 67,
+   "hold_share": 0.0,
+   "longest_hold": 0,
+   "moves": [
+    {
+     "start_f": 1503,
+     "end_f": 1569,
+     "length_f": 67,
+     "type": "compound:push-in+pan+tilt",
+     "scale": 4.596,
+     "pan_pct": -3.35,
+     "tilt_pct": -14.54,
+     "peak_pos": 0.88,
+     "cv": 0.09,
+     "ease": "ease-in",
+     "peak_speed": 2.136,
+     "mean_speed": 1.202
+    }
+   ]
+  },
+  {
+   "start": 1575,
+   "end": 1680,
+   "frames": 96,
+   "hold_share": 0.115,
+   "longest_hold": 4,
+   "moves": [
+    {
+     "start_f": 1581,
+     "end_f": 1622,
+     "length_f": 42,
+     "type": "compound:pull-out+pan+tilt",
+     "scale": 0.8554,
+     "pan_pct": -24.79,
+     "tilt_pct": 19.08,
+     "peak_pos": 0.17,
+     "cv": 0.03,
+     "ease": "ease-out",
+     "peak_speed": 1.408,
+     "mean_speed": 0.765
+    },
+    {
+     "start_f": 1627,
+     "end_f": 1643,
+     "length_f": 17,
+     "type": "drift",
+     "scale": 0.9874,
+     "pan_pct": 0.37,
+     "tilt_pct": 0.51,
+     "peak_pos": 0.94,
+     "cv": 0.04,
+     "ease": "linear",
+     "peak_speed": 0.104,
+     "mean_speed": 0.079
+    },
+    {
+     "start_f": 1647,
+     "end_f": 1657,
+     "length_f": 11,
+     "type": "drift",
+     "scale": 1.0025,
+     "pan_pct": -0.16,
+     "tilt_pct": 0.26,
+     "peak_pos": 0.8,
+     "cv": 0.04,
+     "ease": "linear",
+     "peak_speed": 0.104,
+     "mean_speed": 0.078
+    },
+    {
+     "start_f": 1662,
+     "end_f": 1676,
+     "length_f": 15,
+     "type": "drift",
+     "scale": 1.0015,
+     "pan_pct": -0.47,
+     "tilt_pct": 0.78,
+     "peak_pos": 0.5,
+     "cv": 0.03,
+     "ease": "linear",
+     "peak_speed": 0.125,
+     "mean_speed": 0.081
+    }
+   ]
+  },
+  {
+   "start": 1681,
+   "end": 1788,
+   "frames": 99,
+   "hold_share": 0.0,
+   "longest_hold": 0,
+   "moves": [
+    {
+     "start_f": 1686,
+     "end_f": 1784,
+     "length_f": 99,
+     "type": "compound:push-in+pan+tilt",
+     "scale": 1.4228,
+     "pan_pct": 4.04,
+     "tilt_pct": -41.37,
+     "peak_pos": 0.79,
+     "cv": 0.11,
+     "ease": "linear",
+     "peak_speed": 1.069,
+     "mean_speed": 0.512
+    }
+   ]
+  },
+  {
+   "start": 1789,
+   "end": 1825,
+   "frames": 26,
+   "hold_share": 0.0,
+   "longest_hold": 0,
+   "moves": [
+    {
+     "start_f": 1794,
+     "end_f": 1819,
+     "length_f": 26,
+     "type": "compound:pull-out+pan+tilt",
+     "scale": 0.6807,
+     "pan_pct": 15.13,
+     "tilt_pct": 41.48,
+     "peak_pos": 0.96,
+     "cv": 0.1,
+     "ease": "linear",
+     "peak_speed": 3.712,
+     "mean_speed": 2.003
+    }
+   ]
+  },
+  {
+   "start": 1826,
+   "end": 1937,
+   "frames": 105,
+   "hold_share": 0.019,
+   "longest_hold": 2,
+   "moves": [
+    {
+     "start_f": 1833,
+     "end_f": 1935,
+     "length_f": 103,
+     "type": "compound:pull-out+pan+tilt",
+     "scale": 0.7736,
+     "pan_pct": 6.68,
+     "tilt_pct": 6.62,
+     "peak_pos": 0.01,
+     "cv": 0.15,
+     "ease": "ease-out",
+     "peak_speed": 3.002,
+     "mean_speed": 0.325
+    }
+   ]
+  }
+ ]
+}

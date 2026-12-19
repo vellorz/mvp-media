@@ -1,0 +1,54 @@
+24_aD73kaL_PtY.mp4 | 59.433s 1080x1920 30.0fps
+Verdict: Mixed production: 3D render 81% + live action 19%; overlays: styled text, text labels, static graphics, subtitles, title (composited in code / an editor); real material used: live footage (11.3s); audio: voice + 31 sound effects; packaging: 44 subtitle lines, styled text ×2, text labels ×71, 24 sound effects land on text / sticker pops
+Confidence: 0.785
+VLM: opus-synthesis reviewed 19/19 shots by eye; merged into the verdict
+Narrative: #1 grab attention → #2 show evidence → #3 add information → #4 show evidence → #5-6 set the scene → #7 add information → #8-10 turn → #11-12 set the scene → #13 turn → #14 deliver the conclusion → #15-16 add information → #17-19 deliver the conclusion
+
+Platform transcode: YouTube (noise evidence unusable; native 30fps without duplicate frames: True)
+Metadata: aigc=None hints={'platform': ['YouTube']}
+# 1    0.00-   9.43 cg_3d          0.71 (runner-up anim_2d 0.14) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 2    9.43-  12.10 cg_3d          0.73 (runner-up ai_video 0.09) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 3   12.10-  17.27 live_action    0.80 (runner-up cg_3d 0.08) | material:the user's real material | overlays:subtitle | handheld_like  ← disputed: Tools say live action, the image review says 3D render; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible | wide; eye level; virtual 3D camera; outdoor soft light (overcast / open shade)
+# 4   17.27-  21.93 live_action    0.68 (runner-up ai_video 0.18) | material:the user's real material | overlays:subtitle,title | smooth_move  ← disputed: Tools say live action, the image review says 3D render; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible | close-up to medium-wide; slightly low; virtual 3D camera; outdoor soft light (overcast / open shade)
+# 5   21.93-  22.90 cg_3d          0.83 (runner-up anim_2d 0.11) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 6   22.90-  24.40 cg_3d          0.83 (runner-up ai_video 0.06) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 7   24.40-  27.17 cg_3d          0.82 (runner-up anim_2d 0.11) | material:rendered by the creator | overlays:label,subtitle,title | smooth_move
+# 8   27.17-  28.67 live_action    0.87 (runner-up cg_3d 0.03) | material:the user's real material | overlays:huazi,subtitle | smooth_move  ← disputed: Tools say live action, the image review says 3D render; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible | wide; low; virtual 3D camera; outdoor soft light (overcast / open shade)
+# 9   28.67-  31.27 cg_3d          0.72 (runner-up anim_2d 0.14) | material:rendered by the creator | overlays:subtitle | smooth_move
+#10   31.27-  35.63 cg_3d          0.77 (runner-up anim_2d 0.13) | material:rendered by the creator | overlays:subtitle | smooth_move
+#11   35.63-  37.40 cg_3d          0.82 (runner-up anim_2d 0.11) | material:rendered by the creator | overlays:subtitle | smooth_move
+#12   37.40-  40.20 cg_3d          0.78 (runner-up anim_2d 0.12) | material:rendered by the creator | overlays:subtitle | smooth_move
+#13   40.20-  43.53 cg_3d          0.82 (runner-up anim_2d 0.11) | material:rendered by the creator | overlays:huazi,subtitle | smooth_move
+#14   43.53-  45.63 cg_3d          0.88 (runner-up anim_2d 0.04) | material:rendered by the creator | overlays:huazi,subtitle | smooth_move
+#15   45.63-  49.10 cg_3d          0.86 (runner-up ai_video 0.05) | material:rendered by the creator | overlays:huazi,subtitle | smooth_move
+#16   49.10-  51.73 cg_3d          0.77 (runner-up ai_video 0.09) | material:rendered by the creator | overlays:huazi,subtitle | smooth_move
+#17   51.73-  54.60 cg_3d          0.88 (runner-up anim_2d 0.10) | material:rendered by the creator | overlays:subtitle | smooth_move
+#18   54.60-  58.47 cg_3d          0.84 (runner-up ai_video 0.06) | material:rendered by the creator | overlays:subtitle | smooth_move
+#19   58.47-  59.43 cg_3d          0.89 (runner-up anim_2d 0.04) | material:rendered by the creator | overlays:static_graphic,subtitle | smooth_move
+
+Framing: shot size wide 59%, close-up to medium-wide 41%; camera angle eye level; subject is the in-focus region (no face; shot size is an estimate)
+Camera: moving camera (gimbal / handheld pan) 54%, handheld 46%; typical move push-in
+Lighting: outdoor soft light (overcast / open shade). Key light frontal (from the camera side; both sides of the subject about equally bright), at subject height; lighting ratio about 1.2:1 (0.2 stops); soft light (wide lit-to-shadow ramp); colour temperature warm (about 3000–4000K); background slightly soft
+Grade: natural (close to the original colours); normal saturation, normal contrast, lifted blacks (greyish shadows), overall neutral
+Editing: 18.2 cuts per minute, 3.78s average live-action shot; 3 camera set-up(s) / location(s); 0 jump cut(s) and 0 punch-in(s) within the same set-up; inserts (screenshots / screen recordings / cards / stock) take 81%
+
+Character A the planter | round white head, red-white trucker cap, brown hair tuft, teal jacket with buttons, narrow capsule body (~50 % head width), stick limbs | shots 1
+Character B the tow-truck guy / mechanic | round white head, red-white trucker cap, teal bowling shirt, bean body ~70 % head width, noodle limbs; sunglasses in shot 4 | shots 4,5,10,11
+Character C the worker | orange hard hat, green shirt, tool belt | shots 3
+Character D the official | white helmet, yellow hi-vis vest, thin stick legs | shots 3
+Character E the sheriff | round white head, brown campaign/cowboy hat with gold aviators on the brim, thick brown mustache, khaki/olive shirt with badge, capsule torso ~80 % head width, bowed noodle legs | shots 5,7,8,9,10,12,13,14,17,18,19
+Character F the power-walker | purple tracksuit with white stripes, teal visor | shots 7
+Scene S1 straight rural two-lane road with a lone roadside oak, fence and wheat fields day, dusk, storm | bright stylised CG, painted bark, two-tone leaf masses | shots 1,2,3,4,8,9,10,12,13
+Scene S2 small-town main street with sheriff's office day | clean box buildings, tiled brick, glossy cars | shots 5,6,7
+Scene S3 garage day interior | cinder-block, fluorescent, near-photoreal CG | shots 11
+Scene S4 same road at night in rain, inside and outside the cruiser night storm | dark blue-violet, fog, warm neon accents | shots 14,15,16,17,18,19
+
+Voice: True (0.605) | Music: False   | SFX: 32 | beat-synced: False
+Sound sources: Video type: voice-over / talking head + music → voice: TTS voice-over; SFX: added in post from an SFX library / editor (leaning, to confirm)
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: 44 subtitle lines (bottom, up to 1 rows): white text, black outline, line height 5.3%; entrance: hard in×36, fade in×1, slide in×1
+Packaging: styled text ×2 (large size, tilted, green fill, yellow fill): "SHERIFF", "TARGET FIXATIO"
+Packaging: text label ×71 (1 of them follow an object): "on.", "15", "15", "miles", "anhour", "both" …
+Packaging: SFX hits on: text label in ×16, subtitle in ×7, cut ×1, styled text in ×1
+Packaging files: packaging/subtitles.srt packaging/overlays.ass packaging/timeline.json

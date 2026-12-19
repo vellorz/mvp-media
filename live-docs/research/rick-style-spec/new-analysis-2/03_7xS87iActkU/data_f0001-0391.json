@@ -1,0 +1,1208 @@
+{
+ "video": "03_7xS87iActkU",
+ "range": [
+  1,
+  391
+ ],
+ "frames_viewed": 391,
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 349,
+   "len_f": 8,
+   "type": "dissolve",
+   "bridge": "colour/area match only: red carpet (lower 45 % H) onto red canyon strata, lavender banner band onto canyon strata; no shape-matched object at same x,y [uncertain]",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1,
+   "end_frame": 352,
+   "complete_in_range": true,
+   "hold_frames": 1,
+   "moving_frames": 351,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 353,
+   "end_frame": 391,
+   "complete_in_range": false,
+   "hold_frames": 2,
+   "moving_frames": 37,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1,
+   "start_f": 1,
+   "end_f": 23,
+   "type": "push-in",
+   "scale_ratio": 1.74,
+   "pan_pct_w": 6.1,
+   "tilt_pct_w": -4.1,
+   "easing": "ease-out",
+   "follows": "C1 engineer (held left third)"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 24,
+   "end_f": 50,
+   "type": "push-in",
+   "scale_ratio": 1.11,
+   "pan_pct_w": 1.0,
+   "tilt_pct_w": 3.1,
+   "easing": "ease-in-out",
+   "follows": "C1 engineer"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 51,
+   "end_f": 95,
+   "type": "orbit",
+   "scale_ratio": 0.89,
+   "pan_pct_w": 22.8,
+   "tilt_pct_w": 8.8,
+   "easing": "ease-in",
+   "follows": "C1 engineer (kept centre)"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 96,
+   "end_f": 112,
+   "type": "object-follow",
+   "scale_ratio": 1.09,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": 0.6,
+   "easing": "ease-in",
+   "follows": "locomotive passing camera-left"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 113,
+   "end_f": 175,
+   "type": "crane",
+   "scale_ratio": null,
+   "pan_pct_w": 46.6,
+   "tilt_pct_w": 34.0,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 176,
+   "end_f": 198,
+   "type": "push-in",
+   "scale_ratio": 1.24,
+   "pan_pct_w": 7.7,
+   "tilt_pct_w": 2.0,
+   "easing": "ease-in-out",
+   "follows": "trestle construction deck"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 199,
+   "end_f": 231,
+   "type": "orbit",
+   "scale_ratio": 1.38,
+   "pan_pct_w": 58.2,
+   "tilt_pct_w": -14.7,
+   "easing": "ease-in",
+   "follows": "W1 worker on plank"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 232,
+   "end_f": 243,
+   "type": "tilt",
+   "scale_ratio": 0.71,
+   "pan_pct_w": -7.2,
+   "tilt_pct_w": -20.3,
+   "easing": "ease-in-out",
+   "follows": "falling hammer / W1 (top-down)"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 244,
+   "end_f": 268,
+   "type": "tilt",
+   "scale_ratio": null,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 262,
+   "end_f": 277,
+   "type": "crane",
+   "scale_ratio": null,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 278,
+   "end_f": 318,
+   "type": "push-in",
+   "scale_ratio": null,
+   "pan_pct_w": -7.4,
+   "tilt_pct_w": -10.4,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 319,
+   "end_f": 347,
+   "type": "push-in",
+   "scale_ratio": 2.05,
+   "pan_pct_w": -4.8,
+   "tilt_pct_w": -8.8,
+   "easing": "ease-out",
+   "follows": "C3 tycoon on gold pile"
+  },
+  {
+   "shot_start": 353,
+   "start_f": 353,
+   "end_f": 391,
+   "type": "orbit",
+   "scale_ratio": 1.02,
+   "pan_pct_w": 11.9,
+   "tilt_pct_w": 0.7,
+   "easing": "ease-out",
+   "follows": "seated worker group held in frame"
+  }
+ ],
+ "characters": [
+  {
+   "label": "C1 young engineer (striped cap)",
+   "first_frame": 1,
+   "measure_frame": 70,
+   "H_px": 234,
+   "head_aspect": null,
+   "outline_px": 6,
+   "torso_h_H": 0.95,
+   "torso_w_H": 0.68,
+   "leg_len_H": 1.5,
+   "total_h_H": 3.2,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 13,
+   "hand_pct_H": 13,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 4.5,
+   "eye_spacing_pct_H": 26,
+   "fingers": false,
+   "shading": "flat fill, no cel band; variable-weight outline (thin 6 px left, 17-18 px right/chin)",
+   "palette": {
+    "head": "#fcf7f5",
+    "outline": "#3c2833",
+    "torso": "#298a79",
+    "legs": "#43282d"
+   }
+  },
+  {
+   "label": "W1 old worker on plank (brown bowler, red plaid, grey beard) = S2c",
+   "first_frame": 185,
+   "measure_frame": 241,
+   "H_px": null,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat; plaid texture on shirt",
+   "palette": {
+    "head": "#fcf7f5",
+    "outline": "#3c2833",
+    "torso": "#49262a",
+    "legs": "#43282d"
+   }
+  },
+  {
+   "label": "C3 tycoon (top hat, black frock coat, sash)",
+   "first_frame": 319,
+   "measure_frame": 345,
+   "H_px": 263,
+   "head_aspect": null,
+   "outline_px": 10,
+   "torso_h_H": 1.03,
+   "torso_w_H": 0.86,
+   "leg_len_H": 1.44,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 10,
+   "hand_pct_H": 8.4,
+   "foot_pct_H": 10,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill; outline 3-7 px upper-left, 15-18 px lower-right",
+   "palette": {
+    "head": "#fcf7f7",
+    "outline": "#3b2934",
+    "torso": "#2c2836",
+    "legs": "#3b2934"
+   }
+  },
+  {
+   "label": "S2a sleepy worker (brown cowboy hat, grey hair, brown jacket)",
+   "first_frame": 350,
+   "measure_frame": 380,
+   "H_px": null,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fdf5f7",
+    "outline": "#3c2833",
+    "torso": "#803726",
+    "legs": "#43282d"
+   }
+  },
+  {
+   "label": "S2b worker (dark flat cap, olive shirt, belt)",
+   "first_frame": 350,
+   "measure_frame": 380,
+   "H_px": 144,
+   "head_aspect": null,
+   "outline_px": 5,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fff6f7",
+    "outline": "#3b2a31",
+    "torso": "#818f44",
+    "legs": "#43282d"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1,
+   "character": "C1",
+   "class": "other (saw)",
+   "start_f": 1,
+   "end_f": 27,
+   "anticipation_f": 0,
+   "travel_f": 27,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "crouched hacksaw on rail; stroke timing [uncertain]; spark bursts f4-8, f17-27"
+  },
+  {
+   "shot_start": 1,
+   "character": "C1",
+   "class": "stand-up",
+   "start_f": 57,
+   "end_f": 63,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 120,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "crouch->standing hands-on-hips during camera orbit; exact pose frames confounded by orbit [uncertain]"
+  },
+  {
+   "shot_start": 1,
+   "character": "C1",
+   "class": "turn",
+   "start_f": 80,
+   "end_f": 80,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head/body drawing mirrored (hair flips to right side) in 1 f while camera orbits"
+  },
+  {
+   "shot_start": 1,
+   "character": "C1",
+   "class": "recoil",
+   "start_f": 94,
+   "end_f": 108,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "train blast: face swap f94-95, cap lifts back f97-101 (secondary, lag 3 f after face), settles f102; character exits frame bottom f106-108 (camera rises)"
+  },
+  {
+   "shot_start": 1,
+   "character": "W1",
+   "class": "other (lean/peer down)",
+   "start_f": 213,
+   "end_f": 219,
+   "anticipation_f": 0,
+   "travel_f": 7,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 30,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "torso bends forward over plank edge; tilt estimate [uncertain] (small figure, camera orbit)"
+  },
+  {
+   "shot_start": 1,
+   "character": "W1",
+   "class": "drop",
+   "start_f": 224,
+   "end_f": 226,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 30,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hammer slips from hand at f224-225 then falls (see assets)"
+  },
+  {
+   "shot_start": 353,
+   "character": "C1",
+   "class": "reach/grab",
+   "start_f": 370,
+   "end_f": 372,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 60,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hand to back of head (proud/sheepish scratch); synced with smug face swap f370; elbow estimate [uncertain]"
+  },
+  {
+   "shot_start": 353,
+   "character": "C1",
+   "class": "talk-gesture",
+   "start_f": 382,
+   "end_f": 386,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm comes off head, swings out and down to lap"
+  },
+  {
+   "shot_start": 353,
+   "character": "S2c",
+   "class": "lift",
+   "start_f": 381,
+   "end_f": 383,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "sandwich to mouth, bite held f383-388, lowering from f389 (continues past range)"
+  }
+ ],
+ "holds": [
+  {
+   "character": "C1",
+   "start_f": 28,
+   "end_f": 56
+  },
+  {
+   "character": "C1",
+   "start_f": 64,
+   "end_f": 93
+  },
+  {
+   "character": "W1",
+   "start_f": 205,
+   "end_f": 212
+  },
+  {
+   "character": "W1",
+   "start_f": 226,
+   "end_f": 235
+  },
+  {
+   "character": "W1",
+   "start_f": 236,
+   "end_f": 249
+  },
+  {
+   "character": "C3",
+   "start_f": 324,
+   "end_f": 352
+  },
+  {
+   "character": "C1",
+   "start_f": 353,
+   "end_f": 369
+  },
+  {
+   "character": "C1",
+   "start_f": 373,
+   "end_f": 381
+  },
+  {
+   "character": "C1",
+   "start_f": 386,
+   "end_f": 391
+  },
+  {
+   "character": "S2c",
+   "start_f": 353,
+   "end_f": 380
+  },
+  {
+   "character": "S2a",
+   "start_f": 353,
+   "end_f": 391
+  },
+  {
+   "character": "S2b",
+   "start_f": 353,
+   "end_f": 391
+  }
+ ],
+ "faces": [
+  {
+   "character": "C1",
+   "frame": 1,
+   "expression": "focused, 'o' whistle mouth"
+  },
+  {
+   "character": "C1",
+   "frame": 16,
+   "expression": "eyes closed, whistle"
+  },
+  {
+   "character": "C1",
+   "frame": 19,
+   "expression": "^^ happy closed eyes, whistle"
+  },
+  {
+   "character": "C1",
+   "frame": 24,
+   "expression": "flat line eyes"
+  },
+  {
+   "character": "C1",
+   "frame": 25,
+   "expression": "smug half-lid smirk"
+  },
+  {
+   "character": "C1",
+   "frame": 40,
+   "expression": "eyes closed smile"
+  },
+  {
+   "character": "C1",
+   "frame": 42,
+   "expression": "sly grin with teeth"
+  },
+  {
+   "character": "C1",
+   "frame": 50,
+   "expression": "eyes closed grin"
+  },
+  {
+   "character": "C1",
+   "frame": 52,
+   "expression": "smug half-lid smirk"
+  },
+  {
+   "character": "C1",
+   "frame": 63,
+   "expression": "eyes closed smirk"
+  },
+  {
+   "character": "C1",
+   "frame": 65,
+   "expression": "smug half-lid smirk"
+  },
+  {
+   "character": "C1",
+   "frame": 93,
+   "expression": "open smile"
+  },
+  {
+   "character": "C1",
+   "frame": 94,
+   "expression": "wide eyes 'o' mouth"
+  },
+  {
+   "character": "C1",
+   "frame": 95,
+   "expression": "squeezed >< eyes, gritted teeth"
+  },
+  {
+   "character": "W1",
+   "frame": 216,
+   "expression": "looking down (eyes under brim)"
+  },
+  {
+   "character": "W1",
+   "frame": 223,
+   "expression": "nervous (wavy mouth/beard line) [uncertain]"
+  },
+  {
+   "character": "C3",
+   "frame": 319,
+   "expression": "big grin with teeth"
+  },
+  {
+   "character": "C3",
+   "frame": 337,
+   "expression": "wink + teeth grin"
+  },
+  {
+   "character": "C3",
+   "frame": 341,
+   "expression": "laugh, both eyes closed"
+  },
+  {
+   "character": "C3",
+   "frame": 343,
+   "expression": "wink + teeth grin"
+  },
+  {
+   "character": "C3",
+   "frame": 344,
+   "expression": "wink, closed smirk"
+  },
+  {
+   "character": "C1",
+   "frame": 353,
+   "expression": "dot-eye grin with teeth"
+  },
+  {
+   "character": "C1",
+   "frame": 360,
+   "expression": "blink (closed lines)"
+  },
+  {
+   "character": "C1",
+   "frame": 362,
+   "expression": "OO goggle eyes + teeth grin"
+  },
+  {
+   "character": "C1",
+   "frame": 370,
+   "expression": "smug brow-raise grin"
+  },
+  {
+   "character": "C1",
+   "frame": 386,
+   "expression": "dot-eye grin"
+  },
+  {
+   "character": "S2c",
+   "frame": 353,
+   "expression": "^^ happy closed eyes"
+  },
+  {
+   "character": "S2c",
+   "frame": 382,
+   "expression": "eating, eyes closed"
+  },
+  {
+   "character": "S2a",
+   "frame": 353,
+   "expression": "sleepy half-closed eyes"
+  },
+  {
+   "character": "S2b",
+   "frame": 353,
+   "expression": "side-eye, hand at mouth [later swaps uncertain]"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 1,
+   "object": "steam locomotive",
+   "class": "drive/ride",
+   "start_f": 1,
+   "end_f": 112,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "locomotive black smoke column",
+   "class": "stream/flow",
+   "start_f": 1,
+   "end_f": 112,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "saw sparks + flat 4-point star glints",
+   "class": "particle burst",
+   "start_f": 4,
+   "end_f": 27,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "C1 striped cap blown back",
+   "class": "cloth flap",
+   "start_f": 97,
+   "end_f": 102,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "crane boom with hanging beam",
+   "class": "swing",
+   "start_f": 190,
+   "end_f": 220,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "hammer dropped by W1",
+   "class": "fall",
+   "start_f": 225,
+   "end_f": 240,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 11,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     224,
+     1150
+    ],
+    [
+     225,
+     1200
+    ],
+    [
+     226,
+     1262
+    ],
+    [
+     227,
+     1325
+    ],
+    [
+     228,
+     1437
+    ],
+    [
+     229,
+     1512
+    ],
+    [
+     230,
+     1592
+    ],
+    [
+     231,
+     1650
+    ],
+    [
+     232,
+     1692
+    ],
+    [
+     233,
+     1717
+    ],
+    [
+     234,
+     1730
+    ]
+   ]
+  },
+  {
+   "shot_start": 1,
+   "object": "small red fleck (bolt/chip) falling",
+   "class": "fall",
+   "start_f": 231,
+   "end_f": 241,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "factory chimney smoke puffs",
+   "class": "float/bob",
+   "start_f": 290,
+   "end_f": 300,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 353,
+   "object": "sandwich in S2c hand",
+   "class": "rigid translate",
+   "start_f": 381,
+   "end_f": 391,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1,
+   "off": 14,
+   "text": "He sawed"
+  },
+  {
+   "on": 15,
+   "off": 27,
+   "text": "gaps"
+  },
+  {
+   "on": 28,
+   "off": 36,
+   "text": "into a"
+  },
+  {
+   "on": 37,
+   "off": 54,
+   "text": "railroad"
+  },
+  {
+   "on": 55,
+   "off": 84,
+   "text": "every 39"
+  },
+  {
+   "on": 85,
+   "off": 98,
+   "text": "feet."
+  },
+  {
+   "on": 99,
+   "off": 101,
+   "text": "You"
+  },
+  {
+   "on": 102,
+   "off": 109,
+   "text": "see,"
+  },
+  {
+   "on": 110,
+   "off": 117,
+   "text": "two"
+  },
+  {
+   "on": 118,
+   "off": 132,
+   "text": "companies"
+  },
+  {
+   "on": 133,
+   "off": 136,
+   "text": "are"
+  },
+  {
+   "on": 137,
+   "off": 152,
+   "text": "racing"
+  },
+  {
+   "on": 153,
+   "off": 154,
+   "text": "to"
+  },
+  {
+   "on": 155,
+   "off": 161,
+   "text": "build"
+  },
+  {
+   "on": 162,
+   "off": 162,
+   "text": "a"
+  },
+  {
+   "on": 163,
+   "off": 178,
+   "text": "railroad"
+  },
+  {
+   "on": 179,
+   "off": 185,
+   "text": "along"
+  },
+  {
+   "on": 186,
+   "off": 199,
+   "text": "a canyon"
+  },
+  {
+   "on": 200,
+   "off": 222,
+   "text": "so deep"
+  },
+  {
+   "on": 223,
+   "off": 225,
+   "text": "you"
+  },
+  {
+   "on": 226,
+   "off": 234,
+   "text": "can't"
+  },
+  {
+   "on": 235,
+   "off": 243,
+   "text": "see the"
+  },
+  {
+   "on": 244,
+   "off": 254,
+   "text": "bottom."
+  },
+  {
+   "on": 255,
+   "off": 259,
+   "text": "And"
+  },
+  {
+   "on": 260,
+   "off": 269,
+   "text": "whoever"
+  },
+  {
+   "on": 270,
+   "off": 281,
+   "text": "finishes"
+  },
+  {
+   "on": 282,
+   "off": 294,
+   "text": "first"
+  },
+  {
+   "on": 295,
+   "off": 302,
+   "text": "gets"
+  },
+  {
+   "on": 303,
+   "off": 306,
+   "text": "the"
+  },
+  {
+   "on": 307,
+   "off": 315,
+   "text": "whole"
+  },
+  {
+   "on": 316,
+   "off": 330,
+   "text": "country's"
+  },
+  {
+   "on": 331,
+   "off": 347,
+   "text": "business."
+  },
+  {
+   "on": 348,
+   "off": 354,
+   "text": "He's"
+  },
+  {
+   "on": 355,
+   "off": 370,
+   "text": "the youngest"
+  },
+  {
+   "on": 371,
+   "off": 381,
+   "text": "engineer"
+  },
+  {
+   "on": 382,
+   "off": 400,
+   "text": "on the job."
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1,
+   "what": "hacksaw on steel rail, continuous rasp under hook [picture only]"
+  },
+  {
+   "frame": 4,
+   "what": "spark burst 1 [picture only]"
+  },
+  {
+   "frame": 17,
+   "what": "spark burst 2, biggest glint f20-23 [picture only]"
+  },
+  {
+   "frame": 37,
+   "what": "train smoke puff / chuff (purple-lit puff rises) [picture only]"
+  },
+  {
+   "frame": 57,
+   "what": "camera orbit + character stands (swish) [picture only]"
+  },
+  {
+   "frame": 80,
+   "what": "fast orbit swing peak f81-85 (whoosh) [picture only]"
+  },
+  {
+   "frame": 94,
+   "what": "character startle as train arrives [picture only]"
+  },
+  {
+   "frame": 97,
+   "what": "locomotive passes camera at close range, cap blown back (big rumble/whoosh, steam) [picture only]"
+  },
+  {
+   "frame": 112,
+   "what": "camera bursts through smoke into canyon flight (wind) [picture only]"
+  },
+  {
+   "frame": 199,
+   "what": "construction site: crane, workers (ambient hammering) [picture only]"
+  },
+  {
+   "frame": 224,
+   "what": "hammer slips from hand [picture only]"
+  },
+  {
+   "frame": 226,
+   "what": "hammer falls into haze, no impact shown (falling whistle) [picture only]"
+  },
+  {
+   "frame": 248,
+   "what": "fast tilt up the wall (whoosh) [picture only]"
+  },
+  {
+   "frame": 273,
+   "what": "camera crests canyon rim, desert opens (wind swell) [picture only]"
+  },
+  {
+   "frame": 297,
+   "what": "high-speed pass of factory buildings with ghost blur (whoosh) [picture only]"
+  },
+  {
+   "frame": 309,
+   "what": "peak speed into station (whoosh), arrival f318 [picture only]"
+  },
+  {
+   "frame": 320,
+   "what": "station: banner, crowd-less hall, gold pile (ambience change) [picture only]"
+  },
+  {
+   "frame": 337,
+   "what": "tycoon wink (ding/twinkle) [picture only]"
+  },
+  {
+   "frame": 349,
+   "what": "dissolve station -> canyon bench (ambience change to wind) [picture only]"
+  },
+  {
+   "frame": 362,
+   "what": "engineer OO-eyes pop [picture only]"
+  },
+  {
+   "frame": 370,
+   "what": "hand-to-head scratch [picture only]"
+  },
+  {
+   "frame": 382,
+   "what": "sandwich bite (crunch) [picture only]"
+  }
+ ]
+}

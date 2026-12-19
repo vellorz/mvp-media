@@ -1,0 +1,291 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "range": [
+  1,
+  400
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 140,
+   "len_f": 9,
+   "type": "dissolve",
+   "bridge": "general + red umbrella subject continuity (umbrella top-left in both)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 174,
+   "len_f": 13,
+   "type": "dissolve",
+   "bridge": "round dust puff -> round soldier head at same x,y (shape match)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 236,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "head -> head approx, blue banner top of frame",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 389,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "commander head -> commander head (same character, left third)",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1,
+   "end_frame": 148,
+   "complete_in_range": true,
+   "camera": "one take: drift f1-25, crash push f26-46 (peak f35), CU hold f47-56, whip tilt+crane over fort f61-78, forward push f79-108 landing on 'army' f109, slow push f110-140",
+   "changes": {
+    "camera": 8,
+    "character": 6,
+    "face": 0,
+    "prop_fx": 3
+   },
+   "longest_static_run_f": 2
+  },
+  {
+   "start_frame": 140,
+   "end_frame": 186,
+   "complete_in_range": true,
+   "camera": "slow push, near-static (scale 1.01)",
+   "changes": {
+    "camera": 1,
+    "character": 2,
+    "face": 1,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 0
+  },
+  {
+   "start_frame": 174,
+   "end_frame": 241,
+   "complete_in_range": true,
+   "camera": "continuous truck left 16-48 px/f, ease-out after f224",
+   "changes": {
+    "camera": 3,
+    "character": 4,
+    "face": 9,
+    "prop_fx": 2
+   },
+   "longest_static_run_f": 0
+  },
+  {
+   "start_frame": 236,
+   "end_frame": 394,
+   "complete_in_range": true,
+   "camera": "slow truck/push f241-292, pull-out reveal f293-299, locked f305-371 (67 f), arc/pull f372-394",
+   "changes": {
+    "camera": 5,
+    "character": 5,
+    "face": 32,
+    "prop_fx": 4
+   },
+   "longest_static_run_f": 3
+  },
+  {
+   "start_frame": 389,
+   "end_frame": 400,
+   "complete_in_range": false,
+   "camera": "slow push (scale 1.04)",
+   "changes": {
+    "camera": 1,
+    "character": 1,
+    "face": 1,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 0
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1,
+   "off": 4,
+   "text": "He"
+  },
+  {
+   "on": 5,
+   "off": 14,
+   "text": "drilled"
+  },
+  {
+   "on": 15,
+   "off": 34,
+   "text": "82"
+  },
+  {
+   "on": 35,
+   "off": 47,
+   "text": "holes"
+  },
+  {
+   "on": 48,
+   "off": 53,
+   "text": "into"
+  },
+  {
+   "on": 54,
+   "off": 55,
+   "text": "the"
+  },
+  {
+   "on": 56,
+   "off": 68,
+   "text": "wood"
+  },
+  {
+   "on": 69,
+   "off": 77,
+   "text": "because"
+  },
+  {
+   "on": 78,
+   "off": 86,
+   "text": "down"
+  },
+  {
+   "on": 87,
+   "off": 89,
+   "text": "the"
+  },
+  {
+   "on": 90,
+   "off": 100,
+   "text": "hill"
+  },
+  {
+   "on": 101,
+   "off": 119,
+   "text": "an army"
+  },
+  {
+   "on": 120,
+   "off": 123,
+   "text": "is"
+  },
+  {
+   "on": 124,
+   "off": 134,
+   "text": "marching"
+  },
+  {
+   "on": 135,
+   "off": 146,
+   "text": "straight"
+  },
+  {
+   "on": 147,
+   "off": 167,
+   "text": "for his fort."
+  },
+  {
+   "on": 168,
+   "off": 171,
+   "text": "And"
+  },
+  {
+   "on": 172,
+   "off": 178,
+   "text": "while"
+  },
+  {
+   "on": 179,
+   "off": 190,
+   "text": "everyone"
+  },
+  {
+   "on": 191,
+   "off": 195,
+   "text": "else"
+  },
+  {
+   "on": 196,
+   "off": 207,
+   "text": "sharpens"
+  },
+  {
+   "on": 208,
+   "off": 225,
+   "text": "swords,"
+  },
+  {
+   "on": 226,
+   "off": 235,
+   "text": "he's in"
+  },
+  {
+   "on": 236,
+   "off": 252,
+   "text": "the corner,"
+  },
+  {
+   "on": 253,
+   "off": 265,
+   "text": "still"
+  },
+  {
+   "on": 266,
+   "off": 280,
+   "text": "drilling."
+  },
+  {
+   "on": 281,
+   "off": 285,
+   "text": "His"
+  },
+  {
+   "on": 286,
+   "off": 298,
+   "text": "commander"
+  },
+  {
+   "on": 299,
+   "off": 312,
+   "text": "asks,"
+  },
+  {
+   "on": 313,
+   "off": 320,
+   "text": "Are we"
+  },
+  {
+   "on": 321,
+   "off": 333,
+   "text": "fighting"
+  },
+  {
+   "on": 334,
+   "off": 347,
+   "text": "them or"
+  },
+  {
+   "on": 348,
+   "off": 360,
+   "text": "grating"
+  },
+  {
+   "on": 361,
+   "off": 379,
+   "text": "cheese?"
+  },
+  {
+   "on": 380,
+   "off": 388,
+   "text": "But"
+  },
+  {
+   "on": 389,
+   "off": 398,
+   "text": "it gets"
+  },
+  {
+   "on": 399,
+   "off": 417,
+   "text": "weirder."
+  }
+ ]
+}

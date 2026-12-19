@@ -1,0 +1,20 @@
+start_frame,len_f,type,bridge,source
+284,3,dissolve,same tree,auto(corrected 279/8)
+362,8,dissolve,round 0 digit,auto
+517,6,dissolve,signboard>signboard,auto
+658,6,dissolve,head>head,auto(corrected 656/4)
+688,0,hard,same car,auto(corrected 685/4)
+733,0,hard,none,auto
+816,0,hard,none,auto(corrected 813/4)
+861,0,hard,neon sign loose,added
+939,0,hard,none,auto
+1070,0,hard,none,auto
+1123,0,hard,none,auto
+1207,0,hard,none,auto
+1301,7,push-through pupil,pupil,auto(corrected 1305/16)
+1370,0,hard,none,auto
+1474,0,hard,none,auto
+1553,0,hard,none,auto
+1639,0,hard,none,auto
+1742,3,wiper wipe,wiper blade,added
+1755,0,hard,none,auto(corrected 1754/16)

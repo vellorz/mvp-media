@@ -1,0 +1,1275 @@
+{
+ "by": "sonnet-agent",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-0.83",
+   "label_probs": {
+    "cg_3d": 0.7,
+    "anim_2d": 0.2,
+    "live_action": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Hero (green tunic, topknot) pushes a black iron ball across a dusk road beside a lantern post; flat 2D figure in 3D set.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens mid-action: hero rolls the iron bomb toward the enemy camp, setting the question."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Hero (green tunic, topknot) pushes a black iron ball across a dusk road beside a lantern post; flat 2D figure in 3D set.",
+    "video_prompt": "Hero (green tunic, topknot) pushes a black iron ball across a dusk road beside a lantern post; flat 2D figure in 3D set.",
+    "video_prompt_en": "Hero (green tunic, topknot) pushes a black iron ball across a dusk road beside a lantern post; flat 2D figure in 3D set."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "hero",
+    "emotion": "determined",
+    "intensity": "mid",
+    "face": "brows low, flat mouth",
+    "body": "leans forward, arm swinging",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "brows low, flat mouth; leans forward and swings the arm"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "0.83-12.43",
+   "label_probs": {
+    "cg_3d": 0.75,
+    "anim_2d": 0.15,
+    "live_action": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Continuous 11.6 s camera move (hard cut at f26 to f270, dissolve at f266 and a hidden hard cut at f374 are inside the rea-video span): ball in foreground, camp and moon in background. rea-video shot 2 hides joins at f266 and f374.",
+   "narrative": {
+    "role": "context",
+    "point": "Slow camera journey from the ball to the distant lit camp: world rule and stakes (a bomb that would not go off)."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Continuous 11.6 s camera move (hard cut at f26 to f270, dissolve at f266 and a hidden hard cut at f374 are inside the rea-video span): ball in foreground, camp and moon in background. rea-video shot 2 hides joins at f266 and f374.",
+    "video_prompt": "Continuous 11.6 s camera move (hard cut at f26 to f270, dissolve at f266 and a hidden hard cut at f374 are inside the rea-video span): ball in foreground, camp and moon in background. rea-video shot 2 hides joins at f266 and f374.",
+    "video_prompt_en": "Continuous 11.6 s camera move (hard cut at f26 to f270, dissolve at f266 and a hidden hard cut at f374 are inside the rea-video span): ball in foreground, camp and moon in background. rea-video shot 2 hides joins at f266 and f374."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": null,
+   "split_suggestion": {
+    "cuts": [
+     8.33,
+     12.43
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "Hides a dissolve at f266 (8.83 s, len 10) and a hard cut at f374 (12.43 s)."
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "12.43-15.77",
+   "label_probs": {
+    "cg_3d": 0.7,
+    "anim_2d": 0.25,
+    "live_action": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Red-carpet tent, captain (red hat, purple robe) sweating, hero bowing at lower left; 2D cards in a lit 3D tent.",
+   "narrative": {
+    "role": "context",
+    "point": "Interior of the enemy captain's tent: the hero kneels before the captain, sets the situation."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Red-carpet tent, captain (red hat, purple robe) sweating, hero bowing at lower left; 2D cards in a lit 3D tent.",
+    "video_prompt": "Red-carpet tent, captain (red hat, purple robe) sweating, hero bowing at lower left; 2D cards in a lit 3D tent.",
+    "video_prompt_en": "Red-carpet tent, captain (red hat, purple robe) sweating, hero bowing at lower left; 2D cards in a lit 3D tent."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "captain",
+    "emotion": "nervous",
+    "intensity": "mid",
+    "face": "sweat drop, wide eyes",
+    "body": "stiff, head tilted",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wide eyes with a sweat drop; shoulders stiff"
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "15.77-19.17",
+   "label_probs": {
+    "cg_3d": 0.7,
+    "anim_2d": 0.25,
+    "live_action": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Low-angle wide of the tent, captain tall at centre, kid small at left. rea-video shot 4 hides dissolves at f543 and f573 only partly: its start f474 is a hard cut.",
+   "narrative": {
+    "role": "context",
+    "point": "Captain and kid inside the tent; the captain's reaction to the delivered ball."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Low-angle wide of the tent, captain tall at centre, kid small at left. rea-video shot 4 hides dissolves at f543 and f573 only partly: its start f474 is a hard cut.",
+    "video_prompt": "Low-angle wide of the tent, captain tall at centre, kid small at left. rea-video shot 4 hides dissolves at f543 and f573 only partly: its start f474 is a hard cut.",
+    "video_prompt_en": "Low-angle wide of the tent, captain tall at centre, kid small at left. rea-video shot 4 hides dissolves at f543 and f573 only partly: its start f474 is a hard cut."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "captain",
+    "emotion": "suspicious",
+    "intensity": "mid",
+    "face": "brows angled down, frown",
+    "body": "upright, arms down",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "angled brows and a frown; upright stance"
+   },
+   "split_suggestion": {
+    "cuts": [
+     19.67
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "Hard cut at f474 (15.77 s) is the start; dissolves at f543 (18.07 s) and f573 (19.07 s) fall inside this span and shot 5."
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "19.17-19.63",
+   "label_probs": {
+    "cg_3d": 0.75,
+    "anim_2d": 0.2,
+    "live_action": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Hero crouched pushing the ball, huge moon behind; short dissolve beat.",
+   "narrative": {
+    "role": "info",
+    "point": "Hero leaves, rolling the ball out under the full moon."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Hero crouched pushing the ball, huge moon behind; short dissolve beat.",
+    "video_prompt": "Hero crouched pushing the ball, huge moon behind; short dissolve beat.",
+    "video_prompt_en": "Hero crouched pushing the ball, huge moon behind; short dissolve beat."
+   },
+   "performance": {
+    "who": "hero",
+    "emotion": "sneaky",
+    "intensity": "low",
+    "face": "narrow eyes",
+    "body": "crouched push",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "narrow eyes; crouched, pushing the ball"
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "19.63-32.30",
+   "label_probs": {
+    "cg_3d": 0.75,
+    "anim_2d": 0.2,
+    "live_action": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. 12.7 s static-ish wide on the camp, small figures round a fire, ball rolling in the foreground. One real take f590-f969.",
+   "narrative": {
+    "role": "info",
+    "point": "Long single take at the enemy camp: the bomb sits unexploded while guards sit by a fire; narration explains the dud."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, 12.7 s static-ish wide on the camp, small figures round a fire, ball rolling in the foreground. One real take f590-f969.",
+    "video_prompt": "12.7 s static-ish wide on the camp, small figures round a fire, ball rolling in the foreground. One real take f590-f969.",
+    "video_prompt_en": "12.7 s static-ish wide on the camp, small figures round a fire, ball rolling in the foreground. One real take f590-f969."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_007",
+   "time": "32.30-32.83",
+   "label_probs": {
+    "cg_3d": 0.7,
+    "anim_2d": 0.25,
+    "live_action": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Guard in red plaid armor raises a sword over the ball.",
+   "narrative": {
+    "role": "turn",
+    "point": "Flash shot: guard swings at the ball."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Guard in red plaid armor raises a sword over the ball.",
+    "video_prompt": "Guard in red plaid armor raises a sword over the ball.",
+    "video_prompt_en": "Guard in red plaid armor raises a sword over the ball."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "guard",
+    "emotion": "angry",
+    "intensity": "high",
+    "face": "brows down, teeth",
+    "body": "sword raised",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "brows down; sword raised"
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "32.83-35.43",
+   "label_probs": {
+    "cg_3d": 0.7,
+    "anim_2d": 0.25,
+    "live_action": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Close-up of a grinning guard, sparks flying from the ball (CG particles).",
+   "narrative": {
+    "role": "turn",
+    "point": "He whacks it: impact sparks, comic close-up of a guard face."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Close-up of a grinning guard, sparks flying from the ball (CG particles).",
+    "video_prompt": "Close-up of a grinning guard, sparks flying from the ball (CG particles).",
+    "video_prompt_en": "Close-up of a grinning guard, sparks flying from the ball (CG particles)."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "guard",
+    "emotion": "gleeful",
+    "intensity": "high",
+    "face": "wide grin, teeth, angled brows",
+    "body": "leans in over the ball",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wide grin and angled brows; leans over the ball"
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "35.43-39.10",
+   "label_probs": {
+    "cg_3d": 0.75,
+    "anim_2d": 0.2,
+    "live_action": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Wide moonlit camp, hero standing on a crate centre, others sit.",
+   "narrative": {
+    "role": "info",
+    "point": "Soldiers gather by the fire; time passes, camp calm."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Wide moonlit camp, hero standing on a crate centre, others sit.",
+    "video_prompt": "Wide moonlit camp, hero standing on a crate centre, others sit.",
+    "video_prompt_en": "Wide moonlit camp, hero standing on a crate centre, others sit."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_010",
+   "time": "39.10-53.03",
+   "label_probs": {
+    "cg_3d": 0.7,
+    "anim_2d": 0.25,
+    "live_action": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Medium-wide of guards at dusk, torch lit, spear raised. rea-video #10 and #11 are one real 15.2 s take (f1174-f1628).",
+   "narrative": {
+    "role": "info",
+    "point": "A guard with a torch approaches the ball; the leader holds a spear aloft; tension builds."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Medium-wide of guards at dusk, torch lit, spear raised. rea-video #10 and #11 are one real 15.2 s take (f1174-f1628).",
+    "video_prompt": "Medium-wide of guards at dusk, torch lit, spear raised. rea-video #10 and #11 are one real 15.2 s take (f1174-f1628).",
+    "video_prompt_en": "Medium-wide of guards at dusk, torch lit, spear raised. rea-video #10 and #11 are one real 15.2 s take (f1174-f1628)."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "guard",
+    "emotion": "curious",
+    "intensity": "low",
+    "face": "eyes wide",
+    "body": "spear raised",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes wide; spear raised"
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "53.03-54.27",
+   "label_probs": {
+    "cg_3d": 0.75,
+    "anim_2d": 0.2,
+    "live_action": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Dark hill, glowing coil in distance, drawn white cracks on the road (2D ink overlay).",
+   "narrative": {
+    "role": "turn",
+    "point": "The ball's fuse and a lightning relight: dud explodes later; cracks drawn on the ground."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Dark hill, glowing coil in distance, drawn white cracks on the road (2D ink overlay).",
+    "video_prompt": "Dark hill, glowing coil in distance, drawn white cracks on the road (2D ink overlay).",
+    "video_prompt_en": "Dark hill, glowing coil in distance, drawn white cracks on the road (2D ink overlay)."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_012",
+   "time": "54.27-57.63",
+   "label_probs": {
+    "cg_3d": 0.7,
+    "anim_2d": 0.25,
+    "live_action": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Camp wide in blue-hour light, antlered helmet figure at centre, two crouching at sides.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Reveal: the guards realise what is inside; the camp reacts."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Camp wide in blue-hour light, antlered helmet figure at centre, two crouching at sides.",
+    "video_prompt": "Camp wide in blue-hour light, antlered helmet figure at centre, two crouching at sides.",
+    "video_prompt_en": "Camp wide in blue-hour light, antlered helmet figure at centre, two crouching at sides."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "guards",
+    "emotion": "alarmed",
+    "intensity": "mid",
+    "face": "eyes wide",
+    "body": "crouch",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes wide; crouch"
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "57.63-59.07",
+   "label_probs": {
+    "cg_3d": 0.8,
+    "anim_2d": 0.05,
+    "live_action": 0.0,
+    "code_render": 0.15
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Flat drawn bean-head figures with thick ink outline sit inside a lit 3D set (PBR light, haze, DOF); cg_3d is closest category, hybrid 2D-in-3D, not live action.",
+    "Auto-label live_action/ai_video came from pixel statistics on a transcoded stream (rea-video had no VLM); frames show no camera, sensor noise or real people."
+   ],
+   "description": "2D drawn bean-head character cards (flat fills, thick near-black ink outline, stick limbs) composited into a 3D game-engine set; set has PBR light, haze, DOF, bloom. Full-frame CG fireball dissolving through white into daylight mushroom smoke (f1736-f1742).",
+   "narrative": {
+    "role": "payoff",
+    "point": "White-out fireball and final word 'powder' as the video ends."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, flat 2D cream bean-head cartoon characters with thick black ink outline in a moody 3D night camp, Full-frame CG fireball dissolving through white into daylight mushroom smoke (f1736-f1742).",
+    "video_prompt": "Full-frame CG fireball dissolving through white into daylight mushroom smoke (f1736-f1742).",
+    "video_prompt_en": "Full-frame CG fireball dissolving through white into daylight mushroom smoke (f1736-f1742)."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": null
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Virtual cameras only: long slow gliding moves in a 3D engine scene; two takes of 12.7 s and 15.2 s.",
+   "gear_guess": "none (game-engine render)"
+  },
+  "lighting": {
+   "lighting_overall": "Night / blue-hour 3D lighting with moon, fire and torch practicals, haze and bloom; lightning relight in the 15 s take."
+  },
+  "grade": {
+   "grade_overall": "Dark teal-navy with warm orange fire accents; ends with a white-out into daylight."
+  },
+  "editing": {
+   "editing": "12 joins in 59 s: 8 hard cuts, 4 shape-matched dissolves; heavy white captions swap every ~0.3 s over the joins."
+  },
+  "format": {
+   "format": "Vertical 9:16 animated history short, voice-over with a low bass music bed."
+  }
+ },
+ "story": {
+  "summary": "Animated history short about a dud iron bomb rolled into an enemy camp, told by voice-over with flat 2D bean characters in 3D sets.",
+  "hook": "0.0-3.0 s: starts mid-action with the hero rolling the bomb and a caption swap every ~0.3 s; the question 'why it wouldn't go off' is posed within 3 s.",
+  "highlights": [
+   "0.8-12.4 s one continuous camera glide from ball to camp keeps the setup in a single take (low cut rate).",
+   "12.7 s and 15.2 s long takes carry the middle (61% of runtime in two shots).",
+   "58.5 s last word 'powder' lands as a fireball white-out dissolve into daylight, the visual payoff."
+  ]
+ },
+ "cast": {
+  "style": "2D cream bean-head characters with thick near-black outline in a dark teal 3D night world.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Hero",
+    "kind": "cartoon",
+    "look": "cream bean head, black topknot, green tunic with satchel strap, stick limbs",
+    "role": "Delivers the bomb",
+    "voice": "voice-over narrator (no lip sync)",
+    "shots": [
+     1,
+     2,
+     3,
+     5,
+     9
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Captain",
+    "kind": "cartoon",
+    "look": "tall cream bean head, red pointed hat, purple robe",
+    "role": "Enemy captain",
+    "voice": "none",
+    "shots": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Guards",
+    "kind": "cartoon",
+    "look": "red plaid armor, helmets, one with antlers",
+    "role": "Enemy camp",
+    "voice": "none",
+    "shots": [
+     6,
+     7,
+     8,
+     10,
+     12
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "Dirt road to enemy camp",
+    "when": "dusk/night",
+    "look": "moon, lantern, haze",
+    "shots": [
+     1,
+     2,
+     5
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "Captain's tent",
+    "when": "night, lit interior",
+    "look": "red carpet, lamps",
+    "shots": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "S3",
+    "where": "Camp on a hill",
+    "when": "night then blue hour",
+    "look": "fire, banners, mounds",
+    "shots": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "Iron bomb",
+    "note": "black ball with fuse",
+    "shots": [
+     1,
+     2,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "name": "Fireball",
+    "note": "white-out finale",
+    "shots": [
+     13
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_002",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_003",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_004",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_005",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_006",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_007",
+    "kind": "label"
+   },
+   {
+    "id": "text_008",
+    "kind": "label"
+   },
+   {
+    "id": "text_009",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_010",
+    "kind": "label"
+   },
+   {
+    "id": "text_011",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_012",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_013",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_014",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_015",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_016",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_017",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_018",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_019",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_020",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_021",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_022",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_023",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_024",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_025",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_026",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_027",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_028",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_029",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_030",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_031",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_032",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_033",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_034",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_035",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_036",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_037",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_038",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_039",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_040",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_041",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_042",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_043",
+    "kind": "label"
+   },
+   {
+    "id": "text_044",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_046",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_045",
+    "kind": "label"
+   },
+   {
+    "id": "text_047",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_048",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_049",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_050",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_051",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_052",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_053",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_054",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_055",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_056",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_057",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_058",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_059",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_060",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_061",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_062",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_063",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_064",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_065",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_066",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_067",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_068",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_069",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_070",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_071",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_072",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_073",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_074",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_075",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_076",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_077",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_078",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_079",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_080",
+    "kind": "subtitle"
+   }
+  ],
+  "missed": []
+ }
+}

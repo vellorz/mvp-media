@@ -1,0 +1,83 @@
+=== BEFORE review (rea-video summary, no VLM) ===
+22_i4hYq1oSXTg.mp4 | 66.833s 1080x1920 30.0fps
+Verdict: Mixed production: live action 100% (35% of the duration is live action or AI, to confirm: the platform transcode erased the noise evidence, needs a VLM pass or a human look at the frames); overlays: animated sticker / GIF, text labels, subtitles (composited in code / an editor); real material used: live footage (59.3s), live footage (own footage or a film / drama clip, confirm by looking) (7.5s); audio: voice + 30 sound effects; packaging: text labels ×132, stickers / GIFs ×1, 24 sound effects land on text / sticker pops
+Confidence: 0.695
+VLM: No VLM; live action / AI / 3D are told apart from pixel statistics only, so confidence is limited. An agent that can see images: run rea-video review, look at each shot and merge with apply-review; otherwise configure a VLM (any OpenAI-compatible multimodal model, e.g. Gemini / GPT-4o / Doubao / Qwen-VL): set REA_VLM_BASE_URL, REA_VLM_API_KEY and REA_VLM_MODEL (several models comma-separated as fallbacks), then rerun with --vlm
+
+Platform transcode: YouTube (noise evidence unusable; native 30fps without duplicate frames: True)
+Metadata: aigc=None hints={'platform': ['YouTube']}
+# 1    0.00-   4.80 live_action    0.65 (runner-up ai_video 0.24) | material:the user's real material | overlays:label,subtitle | smooth_move | medium close-up; moving camera; soft frontal light (flat light)
+# 2    4.80-  36.87 live_action    0.75 (runner-up ai_video 0.13) | material:the user's real material | overlays:label,subtitle | smooth_move | medium close-up; moving camera; three-quarter key + fill (standard set-up)
+# 3   36.87-  39.10 live_action    0.48 (runner-up ai_video 0.40) | material:the user's real material (own footage or a film / drama clip, confirm by looking) | overlays:animated_sticker,subtitle | smooth_move  ← low confidence, review it | medium close-up; moving camera; soft frontal light (flat light)
+# 4   39.10-  40.47 live_action    0.84 (runner-up ai_video 0.05) | material:the user's real material | overlays:animated_sticker,subtitle | smooth_move | medium close-up; moving camera; soft frontal light (flat light)
+# 5   40.47-  43.43 live_action    0.55 (runner-up ai_video 0.33) | material:the user's real material (own footage or a film / drama clip, confirm by looking) | overlays:subtitle | smooth_move  ← low confidence, review it | medium close-up; moving camera; soft frontal light (flat light)
+# 6   43.43-  45.10 live_action    0.67 (runner-up ai_video 0.22) | material:the user's real material | overlays:subtitle | smooth_move | medium close-up; moving camera; soft frontal light (flat light)
+# 7   45.10-  48.43 live_action    0.88 (runner-up cg_3d 0.02) | material:the user's real material | overlays:subtitle | smooth_move | medium close-up; moving camera; soft frontal light (flat light)
+# 8   48.43-  50.77 live_action    0.54 (runner-up ai_video 0.33) | material:the user's real material (own footage or a film / drama clip, confirm by looking) | overlays:label,subtitle | smooth_move  ← low confidence, review it | medium close-up; moving camera; coloured ambient light (RGB lights / neon)
+# 9   50.77-  60.40 live_action    0.64 (runner-up ai_video 0.24) | material:the user's real material | overlays:subtitle | smooth_move | medium close-up; moving camera; soft frontal light (flat light)
+#10   60.40-  66.83 live_action    0.62 (runner-up ai_video 0.26) | material:the user's real material | overlays:subtitle | smooth_move | medium close-up; moving camera; backlit / background brighter than subject
+
+Framing: shot size medium close-up 100%; subject is the in-focus region (no face; shot size is an estimate)
+Camera: moving camera (gimbal / handheld pan) 100%; typical move pan / track
+Lighting: soft frontal light (flat light). Key light frontal (from the camera side; both sides of the subject about equally bright), from above (ceiling light / street lamp / high source); lighting ratio about 1.3:1 (0.4 stops); medium-soft; colour temperature warm (about 3000–4000K); subject and background differ in colour temperature: mixed sources (e.g. warm lamp + cool window light / screen); background clearly blurred (shallow depth of field / portrait mode)
+Grade: natural (close to the original colours); normal saturation, normal contrast, normal blacks, overall neutral
+Editing: 8.1 cuts per minute, 6.68s average live-action shot; 3 camera set-up(s) / location(s); 0 jump cut(s) and 0 punch-in(s) within the same set-up; inserts (screenshots / screen recordings / cards / stock) take 0%; 56% of cuts land in pauses of the speech
+Format: handheld product shots (unboxing / selling / POV) (face as subject 0%, objects / hands as subject 100%, handheld 100%)
+
+Voice: True (0.718) | Music: False   | SFX: 32 | beat-synced: False
+Sound sources: Video type: live footage (location sound + music added in post) → voice: human recording; SFX: location sound
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: text label ×132: "drilled", "82", "holes", "into", "pood", "down" …
+Packaging: Stickers / GIFs: animated sticker / GIF ×1
+Packaging: SFX hits on: text label in ×24, cut ×1
+Packaging: 1 persistent layers (unchanged across cuts: lay each on once for its span, not per shot): animated sticker / GIF 37.0–40.4s
+Packaging files: packaging/overlays.ass packaging/timeline.json
+
+=== AFTER review (apply-review --by opus-synthesis --lang en) ===
+22_i4hYq1oSXTg.mp4 | 66.833s 1080x1920 30.0fps
+Verdict: Mixed production: live action 65% + 3D render 35%; overlays: text labels, subtitles (composited in code / an editor); real material used: live footage (43.2s); audio: voice + 30 sound effects; packaging: 71 subtitle lines, text labels ×52, 24 sound effects land on text / sticker pops
+Confidence: 0.732
+VLM: opus-synthesis reviewed 10/10 shots by eye; merged into the verdict
+Narrative: #1 grab attention → #2 set the scene → #3 turn → #4-7 add information → #8 turn → #9-10 deliver the conclusion
+
+Platform transcode: YouTube (noise evidence unusable; native 30fps without duplicate frames: True)
+Metadata: aigc=None hints={'platform': ['YouTube']}
+# 1    0.00-   4.80 live_action    0.65 (runner-up ai_video 0.24) | material:the user's real material | overlays:label,subtitle | smooth_move  ← disputed: Tools say live action, the image review says 3D render; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible | medium close-up; moving camera; soft frontal light (flat light)
+# 2    4.80-  36.87 live_action    0.75 (runner-up ai_video 0.13) | material:the user's real material | overlays:label,subtitle | smooth_move  ← disputed: Tools say live action, the image review says 3D render; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible | medium close-up; moving camera; three-quarter key + fill (standard set-up)
+# 3   36.87-  39.10 cg_3d          0.70 (runner-up anim_2d 0.19) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 4   39.10-  40.47 live_action    0.84 (runner-up ai_video 0.05) | material:the user's real material | overlays:subtitle | smooth_move  ← disputed: Tools say live action, the image review says 3D render; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible | medium close-up; moving camera; soft frontal light (flat light)
+# 5   40.47-  43.43 cg_3d          0.70 (runner-up anim_2d 0.19) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 6   43.43-  45.10 live_action    0.67 (runner-up ai_video 0.22) | material:the user's real material | overlays:subtitle | smooth_move  ← disputed: Tools say live action, the image review says 3D render; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible | medium close-up; moving camera; soft frontal light (flat light)
+# 7   45.10-  48.43 live_action    0.88 (runner-up cg_3d 0.02) | material:the user's real material | overlays:subtitle | smooth_move  ← disputed: Tools say live action, the image review says 3D render; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible | medium close-up; moving camera; soft frontal light (flat light)
+# 8   48.43-  50.77 cg_3d          0.71 (runner-up anim_2d 0.18) | material:rendered by the creator | overlays:label,subtitle | smooth_move
+# 9   50.77-  60.40 cg_3d          0.70 (runner-up anim_2d 0.19) | material:rendered by the creator | overlays:subtitle | smooth_move
+#10   60.40-  66.83 cg_3d          0.70 (runner-up anim_2d 0.18) | material:rendered by the creator | overlays:subtitle | smooth_move
+
+Framing: shot size medium close-up 100%; subject is the in-focus region (no face; shot size is an estimate)
+Camera: moving camera (gimbal / handheld pan) 100%; typical move pan / track
+Lighting: three-quarter key + fill (standard set-up). Key light frame right, three-quarter front, from above (ceiling light / street lamp / high source); lighting ratio about 1.4:1 (0.5 stops); medium-soft; colour temperature warm (about 3000–4000K); subject and background differ in colour temperature: mixed sources (e.g. warm lamp + cool window light / screen); background clearly blurred (shallow depth of field / portrait mode)
+Grade: natural (close to the original colours); normal saturation, normal contrast, normal blacks, overall neutral
+Editing: 8.1 cuts per minute, 8.65s average live-action shot; 2 camera set-up(s) / location(s); 0 jump cut(s) and 0 punch-in(s) within the same set-up; inserts (screenshots / screen recordings / cards / stock) take 35%
+Format: handheld product shots (unboxing / selling / POV) (face as subject 0%, objects / hands as subject 100%, handheld 100%); image readers: Vertical 9:16 narrated cartoon story short, 66.9 s, AI-sounding narrator VO, constant music bed with two swells
+
+Character A the inventor | white round head, brown hair, white headband, crimson/magenta diamond-quilted coat; under it a cream tunic with belt, hammer and pouch | shots 1,2,5,6,8,10
+Character B the commander | silver dome helmet with red crest plume, navy brigandine with gold studs, beard bib, red skirt | shots 2
+Character C the enemy general | black horned kabuto, dark lamellar bell coat, under a parasol on a palanquin-cart | shots 1,2
+Character D fort soldiers | green-tunic kettle-helmet soldier, chainmail pair, bearded soldier, blond blue-tunic soldier, scholar with glasses, turbaned soldier | shots 2,5,9
+Character E enemy army | yellow tunics with a black boar emblem, chevron shields, spiked helmets | shots 1,4,7,10
+Scene S1 fort courtyard day | sandstone walls with ink mortar lines, sunbeam corner | shots 1,2
+Scene S2 valley below the fort day | green hills, marching army | shots 1,4
+Scene S3 rampart rainy night | blue, crushed blacks, rain streaks, rim strokes | shots 2
+Scene S4 rampart dawn and day | sandstone floor, ladders, parapet | shots 3,5,6,8
+Scene S5 field / enemy army day | dense crowd, banners | shots 4,7,10
+Scene S6 under the cart (macro) day | wood grain, rope, spark | shots 9
+
+Voice: True (0.718) | Music: False   | SFX: 32 | beat-synced: False
+Sound sources: Video type: live footage (location sound + music added in post) → voice: human recording; SFX: location sound
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: 71 subtitle lines (bottom/middle, up to 1 rows): white text, black outline, line height 5.0%; entrance: hard in×66, fade in×1
+Packaging: text label ×52: "slam", "against", "the walls", "army", "charges.", "Everyone" …
+Packaging: SFX hits on: subtitle in ×18, text label in ×6, cut ×1
+Packaging files: packaging/subtitles.srt packaging/overlays.ass packaging/timeline.json

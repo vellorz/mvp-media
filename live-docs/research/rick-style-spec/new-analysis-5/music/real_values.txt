@@ -1,0 +1,33 @@
+tempo T3 vs TC (+-3 BPM, folded)              4/7 0.571 not agreed
+tempo T3 vs TA                                3/7 0.429 not agreed
+loop L1 vs L3 (+-0.3 s)                       5/7 0.714 not agreed
+beat energy EA vs EC (all 3 boundaries)       0/7 0.0 not agreed
+beat energy EA vs EB (all 3 boundaries)       5/7 0.714 not agreed
+beat density EA vs EC [failed known]          0/7 0.0 not agreed
+key KC vs KE [failed known]                   6/7 0.857 GUIDANCE
+key KA vs KB [failed known]                   2/7 0.286 not agreed
+mood GA vs GB [failed known]                  0/7 0.0 not agreed
+genre GA vs GB [failed known]                 0/7 0.0 not agreed
+instruments GA vs GB [failed known]           0/7 0.0 not agreed
+beat energy EA vs EC per boundary             9/21 0.429 
+03_7xS87iActkU T 78.6 78.31 117.45 | L 6.108 6.104 | K E minor / E minor / E minor / E minor | mood ['calm', 'comic', 'tense'] | genre ['acoustic/folk', 'UK garage', 'other']
+    EA [(-3.02, True, -0.221, False), (-2.61, False, 0.015, False), (7.46, True, -0.024, False)]
+    EC [None, (-3.34, True, -1.0, True), (6.1, True, 9.9, True)]
+12_0m6G8pDtzNs T 104.0 103.86 103.36 | L 18.473 9.237 | K D minor / D minor / D minor / A# major | mood ['calm', 'melancholic', 'epic'] | genre ['ambient', 'lo-fi hip-hop', 'other']
+    EA [(-6.83, True, -0.264, True), (-0.57, False, -0.07, False), (3.82, True, -0.065, False)]
+    EC [None, (0.35, False, 1.658, True), (-2.83, False, -0.376, True)]
+04_Mz72MuPgnGY T 80.3 118.0 120.19 | L 5.975 5.967 | K D minor / D minor / D minor / D minor | mood ['mysterious', 'comic', 'tense'] | genre ['ambient', 'UK garage', 'other']
+    EA [(1.35, False, -0.13, False), (-1.73, False, -0.275, True), (8.59, True, 0.29, True)]
+    EC [None, (-0.8, False, -0.665, True), None]
+10_GM9UKnZ6JFw T 66.7 99.49 99.38 | L 7.199 14.402 | K D minor / D minor / D minor / A major | mood ['calm', 'comic', 'mysterious'] | genre ['ambient', 'UK garage', 'other']
+    EA [(-3.81, True, 0.178, False), (0.54, False, -0.027, False), (-2.29, False, -0.273, True)]
+    EC [None, (0.62, False, -0.456, True), (0.12, False, -0.125, False)]
+14_VS1Z_Q-Klt8 T 96.8 96.4 97.51 | L 9.938 9.929 | K D minor / G minor / A# major / E minor | mood ['calm', 'melancholic', 'epic'] | genre ['acoustic/folk', 'jazz/swing', 'other']
+    EA [(2.24, False, -0.155, False), (0.14, False, 0.228, False), (8.54, True, -0.213, False)]
+    EC [(3.76, True, 0.176, False), (-4.06, True, -0.213, False), (10.19, True, -1.0, True)]
+22_i4hYq1oSXTg T 75.7 112.53 112.35 | L 6.354 6.352 | K D minor / D minor / F major / A minor | mood ['calm', 'comic', 'tense'] | genre ['ambient', 'UK garage', 'melodic house']
+    EA [(2.24, False, 0.174, False), (0.65, False, 0.062, False), (4.3, True, -0.334, True)]
+    EC [(1.39, False, -0.486, True), (-0.72, False, -0.661, True), None]
+24_aD73kaL_PtY T 87.0 86.19 86.14 | L 11.038 11.045 | K D minor / D minor / D minor / A major | mood ['mysterious', 'comic', 'tense'] | genre ['ambient', 'UK garage', 'lo-fi hip-hop']
+    EA [(-2.13, False, -0.041, False), (-5.03, True, 0.127, False), (3.01, True, -0.197, False)]
+    EC [None, (-6.66, True, -0.524, True), (0.27, False, 1.239, True)]

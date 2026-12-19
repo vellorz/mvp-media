@@ -1,0 +1,1536 @@
+[
+ {
+  "id": "05_00",
+  "usable": true,
+  "character": "bowtie man with boater hat swinging mallet at piggy bank",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   30,
+   32,
+   37,
+   39
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "raise",
+    "to_pose": "swing",
+    "start_f": 28,
+    "end_f": 29,
+    "motion": "snap",
+    "anticipation_f": 1,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "head",
+   "torso"
+  ],
+  "confidence": "medium",
+  "note": "Mallet held raised f22-27, pulled higher f28 as windup, smashes pig f29; arm then hidden by debris, seen lowered f38-41."
+ },
+ {
+  "id": "05_01",
+  "usable": true,
+  "character": "large man in brown bowler with cigar at left (no one at tile centre)",
+  "head": {
+   "type": "tilt",
+   "start_f": 135,
+   "end_f": 137,
+   "from_angle": "F",
+   "to_angle": "F",
+   "n_drawings": 1
+  },
+  "expression_change_frames": [
+   126,
+   128,
+   129,
+   131,
+   132,
+   133,
+   135,
+   136
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "raise",
+    "start_f": 137,
+    "end_f": 139,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   },
+   {
+    "side": "screenL",
+    "from_pose": "raise",
+    "to_pose": "wave",
+    "start_f": 139,
+    "end_f": 142,
+    "motion": "cycle",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "head",
+  "frozen_parts_while_moving": [
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Laughs with head tipping back, then lifts hat off and waves it overhead; small crowd behind also reacts."
+ },
+ {
+  "id": "05_02",
+  "usable": true,
+  "character": "bowtie man with boater hat, centre",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   216
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "swing",
+    "start_f": 222,
+    "end_f": 226,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "head",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Cane tip swings out to screen-left ground f222-226; face nearly static; old man at left turns away f225-227."
+ },
+ {
+  "id": "05_03",
+  "usable": true,
+  "character": "boater-hat man close-up, head only",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   290,
+   292,
+   303,
+   304
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "lift",
+    "start_f": 300,
+    "end_f": 305,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "head"
+  ],
+  "confidence": "low",
+  "note": "Blinks f290-291 and f303; hand holding coin rises into frame from bottom-left f300 onward, still moving at strip end."
+ },
+ {
+  "id": "05_04",
+  "usable": true,
+  "character": "farmer in blue overalls holding straw hat out",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "hold_prop",
+    "to_pose": "wave",
+    "start_f": 469,
+    "end_f": 483,
+    "motion": "cycle",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "head",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Hat in screen-right hand tilts down, flattens f474-479, tilts again f481-483 like a hat-wave; body still."
+ },
+ {
+  "id": "05_05",
+  "usable": true,
+  "character": "farmer with straw hat beside easel, seen from back then front",
+  "head": {
+   "type": "snap",
+   "start_f": 579,
+   "end_f": 579,
+   "from_angle": "back",
+   "to_angle": "L2",
+   "n_drawings": 0
+  },
+  "expression_change_frames": [
+   579,
+   586
+  ],
+  "arms": [],
+  "torso": {
+   "type": "turn",
+   "start_f": 579,
+   "end_f": 579,
+   "deg": 180
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "simultaneous",
+  "frozen_parts_while_moving": [],
+  "confidence": "medium",
+  "note": "Starts as zoom-out from race view; body+head snap from back to front f579, then snap back to back view f587."
+ },
+ {
+  "id": "05_06",
+  "usable": true,
+  "character": "old man with glasses and blue suit at left of barrel table",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   670,
+   671,
+   672,
+   673,
+   674,
+   676,
+   677,
+   679,
+   680,
+   681,
+   682,
+   683,
+   684,
+   686,
+   687,
+   688
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "reach",
+    "to_pose": "rest",
+    "start_f": 677,
+    "end_f": 679,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "head",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Talking mouth changes most frames; hand leaves barrel edge f677 to side; plaid man at right reaches to barrel f680+."
+ },
+ {
+  "id": "05_07",
+  "usable": true,
+  "character": "plaid-suit man in bowler with cigar, left",
+  "head": {
+   "type": "tilt",
+   "start_f": 771,
+   "end_f": 772,
+   "from_angle": "R1",
+   "to_angle": "F",
+   "n_drawings": 1
+  },
+  "expression_change_frames": [
+   768,
+   771,
+   773,
+   779,
+   780
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "raise",
+    "to_pose": "belly",
+    "start_f": 771,
+    "end_f": 776,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "simultaneous",
+  "frozen_parts_while_moving": [
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Hand near mouth f766-770, drops to chest/belly f771-776 while head straightens; bowtie man at right winks f766."
+ },
+ {
+  "id": "05_08",
+  "usable": true,
+  "character": "small bowtie man with boater at left of money pile",
+  "head": {
+   "type": "snap",
+   "start_f": 1132,
+   "end_f": 1132,
+   "from_angle": "R1",
+   "to_angle": "F",
+   "n_drawings": 0
+  },
+  "expression_change_frames": [
+   1132,
+   1135,
+   1140
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "hold_prop",
+    "to_pose": "reach",
+    "start_f": 1134,
+    "end_f": 1144,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "head",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Eyes open and head fronts f1132, then hands stacks onto pile; visor man at right gapes from f1132."
+ },
+ {
+  "id": "05_09",
+  "usable": true,
+  "character": "clerk in green visor, close-up, sweating",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1190,
+   1192,
+   1199,
+   1200,
+   1201
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "head",
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "medium",
+  "note": "Only face changes: blink f1190-1191, then worried mouth f1199 to crying f1201; camera drifts, money flies in f1198+."
+ },
+ {
+  "id": "05_10",
+  "usable": false,
+  "character": "none (horse race, jockeys and judge tower)",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [],
+  "confidence": "medium",
+  "note": "Horses race and camera pans/zooms to judges' booth; no cartoon-character body motion to label."
+ },
+ {
+  "id": "05_11",
+  "usable": true,
+  "character": "bowler-hat man with cigar, close-up right",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1555,
+   1556,
+   1559,
+   1561,
+   1564,
+   1566,
+   1567,
+   1568,
+   1570,
+   1571
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "head",
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Only eyes/brows and cigar mouth change; camera slowly drifts; red-cap character at bottom left also blinks."
+ },
+ {
+  "id": "05_12",
+  "usable": true,
+  "character": "small blue-cap man on ladder at board",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1809
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Laughing f1798-1808 then eyes open f1809 while letters appear on board; arms too small to read so not labelled."
+ },
+ {
+  "id": "05_13",
+  "usable": true,
+  "character": "small bowtie man buried in money pile, centre",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1897,
+   1898,
+   1900,
+   1902,
+   1905,
+   1906,
+   1909
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Money rains down obscuring him f1890-1896; afterwards only smug eye changes; others static."
+ },
+ {
+  "id": "08_00",
+  "usable": false,
+  "character": "hooded grinning figure at typewriter",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Near-static grin; only camera drift and light flicker."
+ },
+ {
+  "id": "08_01",
+  "usable": true,
+  "character": "grey-cap kid at bottom left of storefront (none at centre)",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   314,
+   322
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "reach",
+    "to_pose": "rest",
+    "start_f": 322,
+    "end_f": 323,
+    "motion": "snap",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Tiny figures in wide shot with camera pan; kid turns grumpy f322 while arm drops; hard to read."
+ },
+ {
+  "id": "08_02",
+  "usable": true,
+  "character": "orange-beanie kid moving out of frame right",
+  "head": {
+   "type": "other",
+   "start_f": 366,
+   "end_f": 372,
+   "from_angle": "back",
+   "to_angle": "R2",
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "walk",
+   "start_f": 361,
+   "end_f": null
+  },
+  "leader": "legs",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Kid's head moves right/down and exits frame by f376 while camera pans; old lady and red-cap kid revealed."
+ },
+ {
+  "id": "08_03",
+  "usable": true,
+  "character": "woman with curly bun at left (glasses man at right also reacts)",
+  "head": {
+   "type": "tilt",
+   "start_f": 790,
+   "end_f": 790,
+   "from_angle": "F",
+   "to_angle": "R1",
+   "n_drawings": 0
+  },
+  "expression_change_frames": [
+   777,
+   780,
+   781,
+   785,
+   787,
+   789,
+   790,
+   792,
+   793
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Talking/smirking expressions, head tilts with eye closed f790-791; glasses man's eyes shift throughout."
+ },
+ {
+  "id": "08_04",
+  "usable": true,
+  "character": "red-haired man in vest holding a light, centre",
+  "head": {
+   "type": "inbetween1",
+   "start_f": 984,
+   "end_f": 985,
+   "from_angle": "F",
+   "to_angle": "R2",
+   "n_drawings": 1
+  },
+  "expression_change_frames": [
+   983,
+   985,
+   987,
+   988,
+   990
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "raise",
+    "to_pose": "reach",
+    "start_f": 983,
+    "end_f": 985,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "lean_side",
+   "start_f": 983,
+   "end_f": 985,
+   "deg": 15
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "simultaneous",
+  "frozen_parts_while_moving": [
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Leans in toward dark-haired man f983-985 turning head, then fronts with blush f988-992."
+ },
+ {
+  "id": "08_05",
+  "usable": true,
+  "character": "large red-haired man at right beside bed (kid in bed fidgets at left)",
+  "head": {
+   "type": "graded",
+   "start_f": 1128,
+   "end_f": 1130,
+   "from_angle": "F",
+   "to_angle": "R3",
+   "n_drawings": 2
+  },
+  "expression_change_frames": [
+   1129
+  ],
+  "arms": [],
+  "torso": {
+   "type": "turn",
+   "start_f": 1128,
+   "end_f": 1130,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "simultaneous",
+  "frozen_parts_while_moving": [
+   "arms"
+  ],
+  "confidence": "low",
+  "note": "Smiling static until head and body turn to screen right over f1128-1130; kid's hands fidget throughout."
+ },
+ {
+  "id": "08_06",
+  "usable": true,
+  "character": "red-haired man sitting on dock with net",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1204,
+   1207,
+   1209,
+   1210
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "hold_prop",
+    "to_pose": "lift",
+    "start_f": 1202,
+    "end_f": 1212,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "lean_back",
+   "start_f": 1206,
+   "end_f": 1209,
+   "deg": 10
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "legs"
+  ],
+  "confidence": "medium",
+  "note": "Lifts net with frog out of water f1202-1212, slight lean back; winks f1209 and grins f1210."
+ },
+ {
+  "id": "08_07",
+  "usable": true,
+  "character": "red-haired man close-up beside gauge, sweating",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1303,
+   1306,
+   1307,
+   1311,
+   1316,
+   1318,
+   1320,
+   1321
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "head",
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "medium",
+  "note": "Face only: squint to wide eyes f1306, wavy mouth f1307, eye darts and blink f1321."
+ },
+ {
+  "id": "08_08",
+  "usable": true,
+  "character": "red-haired man in vest, close-up",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1563,
+   1564,
+   1565,
+   1566,
+   1567
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "head",
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "medium",
+  "note": "Slow blink f1563-1565 and eyes shift up f1567 while lighting warms; no body motion."
+ },
+ {
+  "id": "08_09",
+  "usable": true,
+  "character": "bald man with comb-over at right under lamp",
+  "head": {
+   "type": "tilt",
+   "start_f": 1890,
+   "end_f": 1890,
+   "from_angle": "F",
+   "to_angle": "R1",
+   "n_drawings": 0
+  },
+  "expression_change_frames": [
+   1875,
+   1878,
+   1883,
+   1886,
+   1890,
+   1891,
+   1892
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "head",
+  "frozen_parts_while_moving": [
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Worried mouth flickers, then snaps to sly raised-brow tilt f1890; red-haired man squints f1890-1892."
+ },
+ {
+  "id": "08_10",
+  "usable": true,
+  "character": "red-haired kid sitting up in bed",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   2027,
+   2028,
+   2030
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "up",
+    "start_f": 2027,
+    "end_f": 2034,
+    "motion": "tween",
+    "anticipation_f": 2,
+    "settle_f": 0,
+    "elbow_deg_end": 150
+   },
+   {
+    "side": "screenR",
+    "from_pose": "rest",
+    "to_pose": "up",
+    "start_f": 2027,
+    "end_f": 2034,
+    "motion": "tween",
+    "anticipation_f": 2,
+    "settle_f": 0,
+    "elbow_deg_end": 150
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "sit",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "torso",
+   "legs"
+  ],
+  "confidence": "medium",
+  "note": "Both arms pull in/down f2028-2029 then rise to fists overhead by f2034 in a cheer."
+ },
+ {
+  "id": "08_11",
+  "usable": true,
+  "character": "red-haired man close-up, blue lighting",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   2143,
+   2146,
+   2149,
+   2153,
+   2154,
+   2155,
+   2156,
+   2157,
+   2161
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "head",
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "medium",
+  "note": "Only face changes: wavy mouth, eye darts, blink f2154-2156, smile f2161; slow camera push."
+ },
+ {
+  "id": "08_12",
+  "usable": true,
+  "character": "red-haired man close-up",
+  "head": {
+   "type": "tilt",
+   "start_f": 2209,
+   "end_f": 2215,
+   "from_angle": "F",
+   "to_angle": "L2",
+   "n_drawings": 5
+  },
+  "expression_change_frames": [
+   2200,
+   2201,
+   2203,
+   2213,
+   2214
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "head",
+  "frozen_parts_while_moving": [
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Blink f2200-2202 to dot eyes, then head tilts/turns toward screen left gradually f2209-2215 closing eyes."
+ },
+ {
+  "id": "08_13",
+  "usable": true,
+  "character": "small red-haired kid leaning on chair at left",
+  "head": {
+   "type": "tilt",
+   "start_f": 2255,
+   "end_f": 2257,
+   "from_angle": "R1",
+   "to_angle": "F",
+   "n_drawings": 1
+  },
+  "expression_change_frames": [
+   2252,
+   2255,
+   2257,
+   2259,
+   2261
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "head",
+  "frozen_parts_while_moving": [
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Kid's lolling head straightens with wide eyes f2257; blue-lit man at right nearly static."
+ },
+ {
+  "id": "13_00",
+  "usable": false,
+  "character": "burglar in dark mask leaning over sofa",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Crossfade f85-86 then near-static pose; only camera drift."
+ },
+ {
+  "id": "13_01",
+  "usable": true,
+  "character": "man with glasses in teal shirt in front of red sofa",
+  "head": {
+   "type": "tilt",
+   "start_f": 196,
+   "end_f": 196,
+   "from_angle": "F",
+   "to_angle": "L1",
+   "n_drawings": 0
+  },
+  "expression_change_frames": [
+   189,
+   190,
+   196
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "reach",
+    "start_f": 191,
+    "end_f": 192,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "lean_side",
+   "start_f": 196,
+   "end_f": 196,
+   "deg": 20
+  },
+  "legs": {
+   "type": "sit",
+   "start_f": 188,
+   "end_f": 190
+  },
+  "leader": "legs",
+  "frozen_parts_while_moving": [],
+  "confidence": "medium",
+  "note": "Sits down f188-190, reaches to mug on side table f191, leans to screen left f196."
+ },
+ {
+  "id": "13_02",
+  "usable": true,
+  "character": "man with glasses holding mug in kitchen",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   278,
+   279,
+   282,
+   287,
+   288
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "head",
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Only eye darts; camera pans slowly; note appears on fridge f288."
+ },
+ {
+  "id": "13_03",
+  "usable": true,
+  "character": "man with glasses drinking at kitchen counter",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   399,
+   400,
+   402
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "hold_prop",
+    "to_pose": "lift",
+    "start_f": 398,
+    "end_f": 401,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Tilted bottle/cup brought upright at face f398-401, then eyes go wide behind glasses f402."
+ },
+ {
+  "id": "13_04",
+  "usable": true,
+  "character": "policeman peeking from behind red sofa, close low angle",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   487,
+   496,
+   499
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "head",
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Only squint changes; background glasses man barely moves."
+ },
+ {
+  "id": "13_05",
+  "usable": true,
+  "character": "policeman close-up talking",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   574,
+   575,
+   576,
+   583,
+   584,
+   586,
+   587,
+   589,
+   590
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "head",
+   "arms",
+   "torso",
+   "legs"
+  ],
+  "confidence": "medium",
+  "note": "Lip-sync mouth shapes only; head held."
+ },
+ {
+  "id": "13_06",
+  "usable": true,
+  "character": "policeman holding small glasses man at screen left",
+  "head": {
+   "type": "tilt",
+   "start_f": 642,
+   "end_f": 643,
+   "from_angle": "F",
+   "to_angle": "L1",
+   "n_drawings": 1
+  },
+  "expression_change_frames": [
+   643,
+   644,
+   645,
+   647
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "hold_prop",
+    "to_pose": "rest",
+    "start_f": 644,
+    "end_f": 646,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "other",
+   "start_f": 643,
+   "end_f": 645,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "head",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Head tilts f642-643 with smirk, then body drops back/down and laughs eyes-closed f645-647."
+ }
+]

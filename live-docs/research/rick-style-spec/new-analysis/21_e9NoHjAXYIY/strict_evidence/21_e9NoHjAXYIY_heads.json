@@ -1,0 +1,1764 @@
+{
+ "1": {
+  "frame": 19,
+  "note": "hero driver; left edge on brown hair, right cheek line runs into the dark door pillar, top is hair",
+  "bbox": [
+   80,
+   380,
+   500,
+   760
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    80,
+    380,
+    500,
+    760
+   ],
+   "fill_thr": 144.6,
+   "fill_px": 347,
+   "fill_pctW": 32.13,
+   "widest_row_y": 571,
+   "cheek_row_y": 574,
+   "cheek_row_fill_px": 346,
+   "fill_x": [
+    114,
+    459
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 114,
+     "y": 574,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 114,
+     "why": "run hits window end / frame edge",
+     "L_fill": 249.5,
+     "L_dark": 16.5,
+     "mid": 133.0,
+     "run_start": 1,
+     "outer_t": 114
+    },
+    "right": {
+     "x": 459,
+     "y": 574,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 25,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 220.2,
+     "L_dark": 2.4,
+     "mid": 111.3,
+     "run_start": 1,
+     "outer_t": 25,
+     "run_rgb_median": [
+      42,
+      24,
+      30
+     ]
+    },
+    "top": {
+     "x": 309,
+     "y": 423,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 64,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 250.1,
+     "L_dark": 0.0,
+     "mid": 125.0,
+     "run_start": 1,
+     "outer_t": 64,
+     "run_rgb_median": [
+      100,
+      71,
+      63
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 347,
+   "outer_pctW": 32.13,
+   "status": "ok"
+  }
+ },
+ "2": {
+  "frame": 68,
+  "note": "red-car driver in the car window [uncertain: fill leaks into the white window frame, face partly hidden by the pillar]; SUV driver smaller",
+  "bbox": [
+   940,
+   850,
+   1080,
+   970
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    940,
+    850,
+    1080,
+    970
+   ],
+   "fill_thr": 137.4,
+   "fill_px": 106,
+   "fill_pctW": 9.81,
+   "widest_row_y": 904,
+   "cheek_row_y": 903,
+   "cheek_row_fill_px": 105,
+   "fill_x": [
+    975,
+    1079
+   ],
+   "leak": true,
+   "scans_px": [
+    3,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 975,
+     "y": 903,
+     "dx": -1,
+     "dy": 0,
+     "clean": true,
+     "px": 3,
+     "why": "",
+     "L_fill": 230.6,
+     "L_dark": 94.2,
+     "mid": 162.4,
+     "run_start": 1,
+     "outer_t": 3
+    },
+    "right": {
+     "x": 1079,
+     "y": 903,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": null,
+     "why": "frame edge"
+    },
+    "top": {
+     "x": 1021,
+     "y": 869,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 21,
+     "why": "run too long",
+     "L_fill": 221.3,
+     "L_dark": 66.7,
+     "mid": 144.0,
+     "run_start": 1,
+     "outer_t": 21,
+     "run_rgb_median": [
+      101,
+      122,
+      209
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 106,
+   "outer_pctW": 9.81,
+   "status": "leak"
+  }
+ },
+ "3": {
+  "frame": 121,
+  "note": "SUV driver behind windscreen; top scan lies on the brown hair fringe (excluded); left on dark seat",
+  "bbox": [
+   350,
+   280,
+   510,
+   440
+  ],
+  "exclude": [
+   "top"
+  ],
+  "res": {
+   "bbox": [
+    350,
+    280,
+    510,
+    440
+   ],
+   "fill_thr": 143.8,
+   "fill_px": 167,
+   "fill_pctW": 15.46,
+   "widest_row_y": 356,
+   "cheek_row_y": 361,
+   "cheek_row_fill_px": 167,
+   "fill_x": [
+    369,
+    535
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    10,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 369,
+     "y": 361,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 57,
+     "why": "run hits window end",
+     "L_fill": 231.6,
+     "L_dark": 18.1,
+     "mid": 124.9,
+     "run_start": 1,
+     "outer_t": 57
+    },
+    "right": {
+     "x": 535,
+     "y": 361,
+     "dx": 1,
+     "dy": 0,
+     "clean": true,
+     "px": 10,
+     "why": "",
+     "L_fill": 208.7,
+     "L_dark": 11.4,
+     "mid": 110.1,
+     "run_start": 1,
+     "outer_t": 10,
+     "run_rgb_median": [
+      46,
+      47,
+      83
+     ]
+    },
+    "top": {
+     "x": 460,
+     "y": 318,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 5,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 231.9,
+     "L_dark": 1.7,
+     "mid": 116.8,
+     "run_start": 1,
+     "outer_t": 5,
+     "run_rgb_median": [
+      16,
+      0,
+      18
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 167,
+   "outer_pctW": 15.46,
+   "status": "ok"
+  }
+ },
+ "4": {
+  "frame": 179,
+  "note": "hero standing on the road; top on hair",
+  "bbox": [
+   350,
+   520,
+   470,
+   640
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    350,
+    520,
+    470,
+    640
+   ],
+   "fill_thr": 147.4,
+   "fill_px": 86,
+   "fill_pctW": 7.96,
+   "widest_row_y": 589,
+   "cheek_row_y": 594,
+   "cheek_row_fill_px": 86,
+   "fill_x": [
+    365,
+    450
+   ],
+   "leak": false,
+   "scans_px": [
+    5,
+    3,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 365,
+     "y": 594,
+     "dx": -1,
+     "dy": 0,
+     "clean": true,
+     "px": 5,
+     "why": "",
+     "L_fill": 233.5,
+     "L_dark": 2.9,
+     "mid": 118.2,
+     "run_start": 2,
+     "outer_t": 6,
+     "run_rgb_median": [
+      13,
+      6,
+      14
+     ]
+    },
+    "right": {
+     "x": 450,
+     "y": 594,
+     "dx": 1,
+     "dy": 0,
+     "clean": true,
+     "px": 3,
+     "why": "",
+     "L_fill": 248.0,
+     "L_dark": 0.0,
+     "mid": 124.0,
+     "run_start": 2,
+     "outer_t": 4
+    },
+    "top": {
+     "x": 408,
+     "y": 567,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 14,
+     "why": "run too long",
+     "L_fill": 250.3,
+     "L_dark": 1.8,
+     "mid": 126.0,
+     "run_start": 1,
+     "outer_t": 14,
+     "run_rgb_median": [
+      92,
+      61,
+      60
+     ]
+    }
+   },
+   "outline_px": 4.0,
+   "outer_method": "fill width + left and right cheek runs",
+   "outer_px": 98,
+   "outer_pctW": 9.07,
+   "status": "ok"
+  }
+ },
+ "5": {
+  "frame": 257,
+  "note": "green-shirt victim (larger than the slumped hero 12.4 %); top scan on orange hair (excluded)",
+  "bbox": [
+   240,
+   800,
+   400,
+   980
+  ],
+  "exclude": [
+   "top"
+  ],
+  "res": {
+   "bbox": [
+    240,
+    800,
+    400,
+    980
+   ],
+   "fill_thr": 146.9,
+   "fill_px": 159,
+   "fill_pctW": 14.72,
+   "widest_row_y": 922,
+   "cheek_row_y": 923,
+   "cheek_row_fill_px": 158,
+   "fill_x": [
+    271,
+    428
+   ],
+   "leak": true,
+   "scans_px": [
+    7,
+    15,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 271,
+     "y": 923,
+     "dx": -1,
+     "dy": 0,
+     "clean": true,
+     "px": 7,
+     "why": "",
+     "L_fill": 246.1,
+     "L_dark": 11.5,
+     "mid": 128.8,
+     "run_start": 4,
+     "outer_t": 10,
+     "run_rgb_median": [
+      20,
+      6,
+      5
+     ]
+    },
+    "right": {
+     "x": 428,
+     "y": 923,
+     "dx": 1,
+     "dy": 0,
+     "clean": true,
+     "px": 15,
+     "why": "",
+     "L_fill": 220.0,
+     "L_dark": 6.6,
+     "mid": 113.3,
+     "run_start": 1,
+     "outer_t": 15,
+     "run_rgb_median": [
+      36,
+      22,
+      32
+     ]
+    },
+    "top": {
+     "x": 361,
+     "y": 866,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 6,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 244.6,
+     "L_dark": 2.4,
+     "mid": 123.5,
+     "run_start": 1,
+     "outer_t": 6,
+     "run_rgb_median": [
+      54,
+      16,
+      1
+     ]
+    }
+   },
+   "outline_px": 11.0,
+   "outer_method": "fill width + left and right cheek runs",
+   "outer_px": 186,
+   "outer_pctW": 17.22,
+   "status": "leak"
+  }
+ },
+ "6": {
+  "frame": 351,
+  "note": "hero in sunglasses (100 px) vs agent 93 px; all scans on hair / dark suit",
+  "bbox": [
+   190,
+   960,
+   310,
+   1090
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    190,
+    960,
+    310,
+    1090
+   ],
+   "fill_thr": 146.6,
+   "fill_px": 100,
+   "fill_pctW": 9.26,
+   "widest_row_y": 1027,
+   "cheek_row_y": 1029,
+   "cheek_row_fill_px": 99,
+   "fill_x": [
+    201,
+    299
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 201,
+     "y": 1029,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 33,
+     "why": "run hits window end",
+     "L_fill": 234.2,
+     "L_dark": 3.0,
+     "mid": 118.6,
+     "run_start": 2,
+     "outer_t": 34
+    },
+    "right": {
+     "x": 299,
+     "y": 1029,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 34,
+     "why": "run hits window end",
+     "L_fill": 249.7,
+     "L_dark": 11.5,
+     "mid": 130.6,
+     "run_start": 1,
+     "outer_t": 34
+    },
+    "top": {
+     "x": 255,
+     "y": 986,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 13,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 250.9,
+     "L_dark": 4.6,
+     "mid": 127.8,
+     "run_start": 1,
+     "outer_t": 13,
+     "run_rgb_median": [
+      79,
+      54,
+      61
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 100,
+   "outer_pctW": 9.26,
+   "status": "ok"
+  }
+ },
+ "7": {
+  "frame": 433,
+  "note": "hero on gurney; agent 8.4 % smaller [uncertain: fill shape notched at top right by hair]",
+  "bbox": [
+   180,
+   770,
+   320,
+   940
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    180,
+    770,
+    320,
+    940
+   ],
+   "fill_thr": 147.1,
+   "fill_px": 132,
+   "fill_pctW": 12.22,
+   "widest_row_y": 861,
+   "cheek_row_y": 868,
+   "cheek_row_fill_px": 132,
+   "fill_x": [
+    216,
+    347
+   ],
+   "leak": true,
+   "scans_px": [
+    null,
+    null,
+    9
+   ],
+   "scans": {
+    "left": {
+     "x": 216,
+     "y": 868,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 45,
+     "why": "run hits window end",
+     "L_fill": 249.6,
+     "L_dark": 10.1,
+     "mid": 129.8,
+     "run_start": 1,
+     "outer_t": 45
+    },
+    "right": {
+     "x": 347,
+     "y": 868,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": null,
+     "why": "low contrast",
+     "L_fill": 243.5,
+     "L_dark": 220.1,
+     "mid": 231.8
+    },
+    "top": {
+     "x": 288,
+     "y": 784,
+     "dx": 0,
+     "dy": -1,
+     "clean": true,
+     "px": 9,
+     "why": "",
+     "L_fill": 250.9,
+     "L_dark": 18.3,
+     "mid": 134.6,
+     "run_start": 1,
+     "outer_t": 9,
+     "run_rgb_median": [
+      38,
+      29,
+      39
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 132,
+   "outer_pctW": 12.22,
+   "status": "leak"
+  }
+ },
+ "8": {
+  "frame": 521,
+  "note": "red-car driver behind the side glass [uncertain: fill leaks]",
+  "bbox": [
+   95,
+   880,
+   230,
+   1050
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    95,
+    880,
+    230,
+    1050
+   ],
+   "fill_thr": 147.5,
+   "fill_px": 140,
+   "fill_pctW": 12.96,
+   "widest_row_y": 960,
+   "cheek_row_y": 972,
+   "cheek_row_fill_px": 140,
+   "fill_x": [
+    117,
+    256
+   ],
+   "leak": true,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 117,
+     "y": 972,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 48,
+     "why": "run hits window end",
+     "L_fill": 250.8,
+     "L_dark": 91.5,
+     "mid": 171.2,
+     "run_start": 1,
+     "outer_t": 48
+    },
+    "right": {
+     "x": 256,
+     "y": 972,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": null,
+     "why": "low contrast",
+     "L_fill": 215.0,
+     "L_dark": 223.8,
+     "mid": 219.4
+    },
+    "top": {
+     "x": 190,
+     "y": 933,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": null,
+     "why": "inside of scan is not head fill",
+     "L_fill": 131.3,
+     "L_dark": 56.2,
+     "mid": 93.8
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 140,
+   "outer_pctW": 12.96,
+   "status": "leak"
+  }
+ },
+ "9": {
+  "frame": 696,
+  "note": "teal-car driver behind the windscreen (largest head)",
+  "bbox": [
+   730,
+   810,
+   860,
+   930
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    730,
+    810,
+    860,
+    930
+   ],
+   "fill_thr": 129.5,
+   "fill_px": 84,
+   "fill_pctW": 7.78,
+   "widest_row_y": 868,
+   "cheek_row_y": 872,
+   "cheek_row_fill_px": 84,
+   "fill_x": [
+    761,
+    844
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    2,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 761,
+     "y": 872,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 29,
+     "why": "run hits window end",
+     "L_fill": 192.4,
+     "L_dark": 32.1,
+     "mid": 112.2,
+     "run_start": 1,
+     "outer_t": 29
+    },
+    "right": {
+     "x": 844,
+     "y": 872,
+     "dx": 1,
+     "dy": 0,
+     "clean": true,
+     "px": 2,
+     "why": "",
+     "L_fill": 206.8,
+     "L_dark": 22.1,
+     "mid": 114.5,
+     "run_start": 2,
+     "outer_t": 3
+    },
+    "top": {
+     "x": 801,
+     "y": 864,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": null,
+     "why": "low contrast",
+     "L_fill": 206.5,
+     "L_dark": 188.1,
+     "mid": 197.3
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 84,
+   "outer_pctW": 7.78,
+   "status": "ok"
+  }
+ },
+ "10": {
+  "frame": 861,
+  "note": "hero on the cash pile; right cheek against bills, top on hair",
+  "bbox": [
+   540,
+   570,
+   700,
+   800
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    540,
+    570,
+    700,
+    800
+   ],
+   "fill_thr": 131.9,
+   "fill_px": 172,
+   "fill_pctW": 15.93,
+   "widest_row_y": 689,
+   "cheek_row_y": 697,
+   "cheek_row_fill_px": 172,
+   "fill_x": [
+    560,
+    731
+   ],
+   "leak": true,
+   "scans_px": [
+    5,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 560,
+     "y": 697,
+     "dx": -1,
+     "dy": 0,
+     "clean": true,
+     "px": 5,
+     "why": "",
+     "L_fill": 211.3,
+     "L_dark": 0.0,
+     "mid": 105.6,
+     "run_start": 1,
+     "outer_t": 5,
+     "run_rgb_median": [
+      0,
+      0,
+      0
+     ]
+    },
+    "right": {
+     "x": 731,
+     "y": 697,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 22,
+     "why": "dark run starts > 6 px outside the fill edge",
+     "L_fill": 209.5,
+     "L_dark": 0.9,
+     "mid": 105.2,
+     "run_start": 11,
+     "outer_t": 32
+    },
+    "top": {
+     "x": 649,
+     "y": 646,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 45,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 213.2,
+     "L_dark": 5.2,
+     "mid": 109.2,
+     "run_start": 1,
+     "outer_t": 45,
+     "run_rgb_median": [
+      75,
+      54,
+      55
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 172,
+   "outer_pctW": 15.93,
+   "status": "leak"
+  }
+ },
+ "12": {
+  "frame": 1037,
+  "note": "agent at desk; black bob hair around the whole face",
+  "bbox": [
+   330,
+   700,
+   700,
+   1000
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    330,
+    700,
+    700,
+    1000
+   ],
+   "fill_thr": 144.9,
+   "fill_px": 363,
+   "fill_pctW": 33.61,
+   "widest_row_y": 940,
+   "cheek_row_y": 943,
+   "cheek_row_fill_px": 362,
+   "fill_x": [
+    394,
+    755
+   ],
+   "leak": true,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 394,
+     "y": 943,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 55,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 219.1,
+     "L_dark": 2.3,
+     "mid": 110.7,
+     "run_start": 2,
+     "outer_t": 56,
+     "run_rgb_median": [
+      42,
+      26,
+      33
+     ]
+    },
+    "right": {
+     "x": 755,
+     "y": 943,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 35,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 249.4,
+     "L_dark": 0.0,
+     "mid": 124.7,
+     "run_start": 2,
+     "outer_t": 36,
+     "run_rgb_median": [
+      69,
+      65,
+      79
+     ]
+    },
+    "top": {
+     "x": 571,
+     "y": 831,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 66,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 249.6,
+     "L_dark": 0.7,
+     "mid": 125.2,
+     "run_start": 1,
+     "outer_t": 66,
+     "run_rgb_median": [
+      41,
+      40,
+      56
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 363,
+   "outer_pctW": 33.61,
+   "status": "leak"
+  }
+ },
+ "13": {
+  "frame": 1131,
+  "note": "hero in pool; left cheek line touches brown hair, right cheek touches the phone (both excluded); top on sunglasses/hair",
+  "bbox": [
+   300,
+   790,
+   720,
+   1110
+  ],
+  "exclude": [
+   "left",
+   "right"
+  ],
+  "res": {
+   "bbox": [
+    300,
+    790,
+    720,
+    1110
+   ],
+   "fill_thr": 145.3,
+   "fill_px": 325,
+   "fill_pctW": 30.09,
+   "widest_row_y": 965,
+   "cheek_row_y": 975,
+   "cheek_row_fill_px": 324,
+   "fill_x": [
+    353,
+    676
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 353,
+     "y": 975,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 19,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 249.2,
+     "L_dark": 12.4,
+     "mid": 130.8,
+     "run_start": 1,
+     "outer_t": 19,
+     "run_rgb_median": [
+      150,
+      113,
+      95
+     ]
+    },
+    "right": {
+     "x": 676,
+     "y": 975,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 3,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 234.5,
+     "L_dark": 34.1,
+     "mid": 134.3,
+     "run_start": 1,
+     "outer_t": 3
+    },
+    "top": {
+     "x": 515,
+     "y": 873,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 20,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 248.7,
+     "L_dark": 0.0,
+     "mid": 124.3,
+     "run_start": 1,
+     "outer_t": 20,
+     "run_rgb_median": [
+      60,
+      35,
+      38
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 325,
+   "outer_pctW": 30.09,
+   "status": "ok"
+  }
+ },
+ "14": {
+  "frame": 1234,
+  "note": "sweating victim (172 px) vs cop 149 px outer",
+  "bbox": [
+   490,
+   880,
+   660,
+   1100
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    490,
+    880,
+    660,
+    1100
+   ],
+   "fill_thr": 131.6,
+   "fill_px": 172,
+   "fill_pctW": 15.93,
+   "widest_row_y": 985,
+   "cheek_row_y": 992,
+   "cheek_row_fill_px": 170,
+   "fill_x": [
+    504,
+    673
+   ],
+   "leak": false,
+   "scans_px": [
+    14,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 504,
+     "y": 992,
+     "dx": -1,
+     "dy": 0,
+     "clean": true,
+     "px": 14,
+     "why": "",
+     "L_fill": 180.7,
+     "L_dark": 0.0,
+     "mid": 90.4,
+     "run_start": 1,
+     "outer_t": 14,
+     "run_rgb_median": [
+      26,
+      15,
+      27
+     ]
+    },
+    "right": {
+     "x": 673,
+     "y": 992,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 4,
+     "why": "dark run starts > 6 px outside the fill edge",
+     "L_fill": 212.8,
+     "L_dark": 3.1,
+     "mid": 108.0,
+     "run_start": 14,
+     "outer_t": 17
+    },
+    "top": {
+     "x": 590,
+     "y": 960,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 59,
+     "why": "run hits window end",
+     "L_fill": 212.3,
+     "L_dark": 1.2,
+     "mid": 106.7,
+     "run_start": 1,
+     "outer_t": 59
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 172,
+   "outer_pctW": 15.93,
+   "status": "ok"
+  }
+ },
+ "15": {
+  "frame": 1356,
+  "note": "quiet driver behind glass; right scan on the earbud (excluded)",
+  "bbox": [
+   390,
+   790,
+   640,
+   1050
+  ],
+  "exclude": [
+   "right"
+  ],
+  "res": {
+   "bbox": [
+    390,
+    790,
+    640,
+    1050
+   ],
+   "fill_thr": 128.0,
+   "fill_px": 241,
+   "fill_pctW": 22.31,
+   "widest_row_y": 961,
+   "cheek_row_y": 961,
+   "cheek_row_fill_px": 241,
+   "fill_x": [
+    426,
+    666
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 426,
+     "y": 961,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 83,
+     "why": "run hits window end",
+     "L_fill": 209.2,
+     "L_dark": 26.7,
+     "mid": 117.9,
+     "run_start": 1,
+     "outer_t": 83
+    },
+    "right": {
+     "x": 666,
+     "y": 961,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 5,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 195.0,
+     "L_dark": 22.6,
+     "mid": 108.8,
+     "run_start": 1,
+     "outer_t": 5,
+     "run_rgb_median": [
+      24,
+      37,
+      60
+     ]
+    },
+    "top": {
+     "x": 529,
+     "y": 880,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 83,
+     "why": "run hits window end",
+     "L_fill": 211.4,
+     "L_dark": 14.1,
+     "mid": 112.8,
+     "run_start": 1,
+     "outer_t": 83
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 241,
+   "outer_pctW": 22.31,
+   "status": "ok"
+  }
+ },
+ "16": {
+  "frame": 1452,
+  "note": "hero stepping out of the car (tiny); top on goggles",
+  "bbox": [
+   165,
+   800,
+   300,
+   940
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    165,
+    800,
+    300,
+    940
+   ],
+   "fill_thr": 132.1,
+   "fill_px": 109,
+   "fill_pctW": 10.09,
+   "widest_row_y": 883,
+   "cheek_row_y": 885,
+   "cheek_row_fill_px": 109,
+   "fill_x": [
+    184,
+    292
+   ],
+   "leak": false,
+   "scans_px": [
+    3,
+    4,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 184,
+     "y": 885,
+     "dx": -1,
+     "dy": 0,
+     "clean": true,
+     "px": 3,
+     "why": "",
+     "L_fill": 219.1,
+     "L_dark": 18.6,
+     "mid": 118.9,
+     "run_start": 2,
+     "outer_t": 4
+    },
+    "right": {
+     "x": 292,
+     "y": 885,
+     "dx": 1,
+     "dy": 0,
+     "clean": true,
+     "px": 4,
+     "why": "",
+     "L_fill": 207.3,
+     "L_dark": 11.0,
+     "mid": 109.2,
+     "run_start": 1,
+     "outer_t": 4,
+     "run_rgb_median": [
+      0,
+      13,
+      17
+     ]
+    },
+    "top": {
+     "x": 238,
+     "y": 850,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 9,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 216.9,
+     "L_dark": 9.6,
+     "mid": 113.3,
+     "run_start": 1,
+     "outer_t": 9,
+     "run_rgb_median": [
+      84,
+      74,
+      65
+     ]
+    }
+   },
+   "outline_px": 3.5,
+   "outer_method": "fill width + left and right cheek runs",
+   "outer_px": 119,
+   "outer_pctW": 11.02,
+   "status": "ok"
+  }
+ },
+ "17": {
+  "frame": 1582,
+  "note": "quiet driver; left scan on the white earbud, top on the hair fringe (both excluded); right on hair",
+  "bbox": [
+   60,
+   820,
+   450,
+   1150
+  ],
+  "exclude": [
+   "left",
+   "top"
+  ],
+  "res": {
+   "bbox": [
+    60,
+    820,
+    450,
+    1150
+   ],
+   "fill_thr": 136.9,
+   "fill_px": 284,
+   "fill_pctW": 26.3,
+   "widest_row_y": 1042,
+   "cheek_row_y": 1046,
+   "cheek_row_fill_px": 283,
+   "fill_x": [
+    137,
+    419
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 137,
+     "y": 1046,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 5,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 206.0,
+     "L_dark": 0.2,
+     "mid": 103.1,
+     "run_start": 2,
+     "outer_t": 6,
+     "run_rgb_median": [
+      3,
+      0,
+      10
+     ]
+    },
+    "right": {
+     "x": 419,
+     "y": 1046,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 53,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 233.1,
+     "L_dark": 1.1,
+     "mid": 117.1,
+     "run_start": 1,
+     "outer_t": 53,
+     "run_rgb_median": [
+      59,
+      73,
+      88
+     ]
+    },
+    "top": {
+     "x": 293,
+     "y": 953,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 13,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 234.0,
+     "L_dark": 0.0,
+     "mid": 117.0,
+     "run_start": 1,
+     "outer_t": 13,
+     "run_rgb_median": [
+      32,
+      21,
+      29
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 284,
+   "outer_pctW": 26.3,
+   "status": "ok"
+  }
+ },
+ "18": {
+  "frame": 1671,
+  "note": "hero CU (dashcam); right cheek line runs into the brown hair (excluded), left/top on hair",
+  "bbox": [
+   170,
+   650,
+   910,
+   1290
+  ],
+  "exclude": [
+   "right"
+  ],
+  "res": {
+   "bbox": [
+    170,
+    650,
+    910,
+    1290
+   ],
+   "fill_thr": 145.6,
+   "fill_px": 622,
+   "fill_pctW": 57.59,
+   "widest_row_y": 1007,
+   "cheek_row_y": 1011,
+   "cheek_row_fill_px": 622,
+   "fill_x": [
+    229,
+    850
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    null,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 229,
+     "y": 1011,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 118,
+     "why": "run hits window end",
+     "L_fill": 250.3,
+     "L_dark": 0.5,
+     "mid": 125.4,
+     "run_start": 2,
+     "outer_t": 119
+    },
+    "right": {
+     "x": 850,
+     "y": 1011,
+     "dx": 1,
+     "dy": 0,
+     "clean": false,
+     "px": 28,
+     "why": "excluded by analyst on visual check ()",
+     "L_fill": 222.2,
+     "L_dark": 1.6,
+     "mid": 111.9,
+     "run_start": 2,
+     "outer_t": 29,
+     "run_rgb_median": [
+      36,
+      22,
+      26
+     ]
+    },
+    "top": {
+     "x": 537,
+     "y": 870,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 94,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 249.8,
+     "L_dark": 0.5,
+     "mid": 125.2,
+     "run_start": 1,
+     "outer_t": 94,
+     "run_rgb_median": [
+      72,
+      45,
+      40
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 622,
+   "outer_pctW": 57.59,
+   "status": "ok"
+  }
+ },
+ "20": {
+  "frame": 1837,
+  "note": "driver; top on hair",
+  "bbox": [
+   560,
+   690,
+   960,
+   1230
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    560,
+    690,
+    960,
+    1230
+   ],
+   "fill_thr": 146.3,
+   "fill_px": 415,
+   "fill_pctW": 38.43,
+   "widest_row_y": 919,
+   "cheek_row_y": 926,
+   "cheek_row_fill_px": 415,
+   "fill_x": [
+    596,
+    1010
+   ],
+   "leak": false,
+   "scans_px": [
+    8,
+    10,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 596,
+     "y": 926,
+     "dx": -1,
+     "dy": 0,
+     "clean": true,
+     "px": 8,
+     "why": "",
+     "L_fill": 234.8,
+     "L_dark": 64.0,
+     "mid": 149.4,
+     "run_start": 1,
+     "outer_t": 8,
+     "run_rgb_median": [
+      91,
+      96,
+      113
+     ]
+    },
+    "right": {
+     "x": 1010,
+     "y": 926,
+     "dx": 1,
+     "dy": 0,
+     "clean": true,
+     "px": 10,
+     "why": "",
+     "L_fill": 248.9,
+     "L_dark": 76.9,
+     "mid": 162.9,
+     "run_start": 1,
+     "outer_t": 10,
+     "run_rgb_median": [
+      91,
+      99,
+      127
+     ]
+    },
+    "top": {
+     "x": 810,
+     "y": 828,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 119,
+     "why": "run hits window end",
+     "L_fill": 250.6,
+     "L_dark": 92.3,
+     "mid": 171.5,
+     "run_start": 1,
+     "outer_t": 119
+    }
+   },
+   "outline_px": 9.0,
+   "outer_method": "fill width + left and right cheek runs",
+   "outer_px": 435,
+   "outer_pctW": 40.28,
+   "status": "ok"
+  }
+ },
+ "11": {
+  "frame": 950,
+  "note": "hero by the crashed car (alt frame: mid f924 shows only an empty steering wheel in the green car, no character)",
+  "bbox": [
+   110,
+   740,
+   285,
+   915
+  ],
+  "exclude": [],
+  "res": {
+   "bbox": [
+    110,
+    740,
+    285,
+    915
+   ],
+   "fill_thr": 134.1,
+   "fill_px": 153,
+   "fill_pctW": 14.17,
+   "widest_row_y": 846,
+   "cheek_row_y": 848,
+   "cheek_row_fill_px": 153,
+   "fill_x": [
+    118,
+    270
+   ],
+   "leak": false,
+   "scans_px": [
+    null,
+    12,
+    null
+   ],
+   "scans": {
+    "left": {
+     "x": 118,
+     "y": 848,
+     "dx": -1,
+     "dy": 0,
+     "clean": false,
+     "px": 34,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 211.8,
+     "L_dark": 12.2,
+     "mid": 112.0,
+     "run_start": 2,
+     "outer_t": 35,
+     "run_rgb_median": [
+      20,
+      38,
+      62
+     ]
+    },
+    "right": {
+     "x": 270,
+     "y": 848,
+     "dx": 1,
+     "dy": 0,
+     "clean": true,
+     "px": 12,
+     "why": "",
+     "L_fill": 186.5,
+     "L_dark": 1.5,
+     "mid": 94.0,
+     "run_start": 1,
+     "outer_t": 12,
+     "run_rgb_median": [
+      18,
+      12,
+      32
+     ]
+    },
+    "top": {
+     "x": 193,
+     "y": 801,
+     "dx": 0,
+     "dy": -1,
+     "clean": false,
+     "px": 47,
+     "why": "colour change inside run (hair/shadow/other object)",
+     "L_fill": 212.5,
+     "L_dark": 0.2,
+     "mid": 106.3,
+     "run_start": 1,
+     "outer_t": 47,
+     "run_rgb_median": [
+      68,
+      52,
+      53
+     ]
+    }
+   },
+   "outline_px": "unreadable",
+   "outer_method": "fill only (outline unreadable)",
+   "outer_px": 153,
+   "outer_pctW": 14.17,
+   "status": "ok"
+  }
+ }
+}

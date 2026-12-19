@@ -1,0 +1,21 @@
+{"video":"22_i4hYq1oSXTg","range":[1201,1600],
+"joins":[
+{"first_blend_frame":1210,"len_f":9,"type":"dissolve","bridge":"weak: FG soldier helmet right -> green-coat soldier cap right; parasol top-right -> pagoda roof top-right","auto_detected":true},
+{"first_blend_frame":1301,"len_f":6,"type":"dissolve","bridge":"weak: row of MCU heads -> army band at same height","auto_detected":true},
+{"first_blend_frame":1353,"len_f":7,"type":"dissolve","bridge":"none (crowd from above -> same crowd at ground level)","auto_detected":true},
+{"first_blend_frame":1405,"len_f":6,"type":"dissolve","bridge":"crowd helmets -> large MS helmets at same band; yellow shield lower-left","auto_detected":true},
+{"first_blend_frame":1450,"len_f":7,"type":"dissolve","bridge":"weak: left soldier helmet -> officer helmet","auto_detected":true},
+{"first_blend_frame":1522,"len_f":8,"type":"dissolve","bridge":"launcher board with hole grid + rope -> same board and rope seen from below","auto_detected":true}
+],
+"shots":[
+{"start_frame":1201,"end_frame":1218,"complete_in_range":false,"camera":"low ground-level truck/arc left in grass, constant","changes":{"camera":0,"character":1,"face":0,"prop_fx":0},"longest_static_run_f":0},
+{"start_frame":1210,"end_frame":1306,"complete_in_range":true,"camera":"near-hold 1219-1240, slow push/arc 1241-1272, eased crash push-in to MCU 1273-1292 peaking on 'watches', settle 1293-1300","changes":{"camera":3,"character":2,"face":22,"prop_fx":1},"longest_static_run_f":6},
+{"start_frame":1301,"end_frame":1359,"complete_in_range":true,"camera":"near-locked high angle over parapet, 0.2-0.4 px/f tilt drift","changes":{"camera":0,"character":3,"face":1,"prop_fx":0},"longest_static_run_f":20},
+{"start_frame":1353,"end_frame":1410,"complete_in_range":true,"camera":"ground-level constant truck right ~4 px/f @540","changes":{"camera":1,"character":0,"face":0,"prop_fx":1},"longest_static_run_f":0},
+{"start_frame":1405,"end_frame":1456,"complete_in_range":true,"camera":"low-angle MS slow truck right 1-4 px/f, speeds up at 1421","changes":{"camera":2,"character":1,"face":5,"prop_fx":0},"longest_static_run_f":0},
+{"start_frame":1450,"end_frame":1529,"complete_in_range":true,"camera":"locked-off MS two-shot","changes":{"camera":0,"character":5,"face":7,"prop_fx":3},"longest_static_run_f":9},
+{"start_frame":1522,"end_frame":1600,"complete_in_range":false,"camera":"macro worm's-eye tilt-up following the spark up the rope (accelerating), then push-in to the arrow fan; push-through continues after 1600","changes":{"camera":4,"character":0,"face":0,"prop_fx":3},"longest_static_run_f":0}
+],
+"caption_events":[
+{"on":1185,"off":1204,"text":"charges."},{"on":1205,"off":1217,"text":"Everyone"},{"on":1218,"off":1233,"text":"screams"},{"on":1234,"off":1240,"text":"at him"},{"on":1241,"off":1252,"text":"to do"},{"on":1253,"off":1267,"text":"something,"},{"on":1268,"off":1271,"text":"but"},{"on":1272,"off":1281,"text":"he just"},{"on":1282,"off":1295,"text":"watches"},{"on":1296,"off":1299,"text":"them"},{"on":1300,"off":1304,"text":"get"},{"on":1305,"off":1321,"text":"closer"},{"on":1322,"off":1341,"text":"and closer"},{"on":1342,"off":1350,"text":"until"},{"on":1351,"off":1353,"text":"they're"},{"on":1354,"off":1363,"text":"packed"},{"on":1364,"off":1377,"text":"shoulder"},{"on":1378,"off":1379,"text":"to"},{"on":1380,"off":1393,"text":"shoulder,"},{"on":1394,"off":1404,"text":"close"},{"on":1405,"off":1411,"text":"enough"},{"on":1412,"off":1419,"text":"to see"},{"on":1420,"off":1423,"text":"their"},{"on":1424,"off":1439,"text":"teeth."},{"on":1440,"off":1449,"text":"That's"},{"on":1450,"off":1454,"text":"when"},{"on":1455,"off":1467,"text":"he rips"},{"on":1468,"off":1473,"text":"off"},{"on":1474,"off":1476,"text":"the"},{"on":1477,"off":1484,"text":"coat"},{"on":1485,"off":1489,"text":"and"},{"on":1490,"off":1500,"text":"lights"},{"on":1501,"off":1513,"text":"the rope."},{"on":1514,"off":1531,"text":"The spark"},{"on":1532,"off":1546,"text":"races"},{"on":1547,"off":1557,"text":"down it"},{"on":1558,"off":1561,"text":"and"},{"on":1562,"off":1575,"text":"splits"},{"on":1576,"off":1601,"text":"into 82"},{"on":1602,"off":1614,"text":"tiny"}
+]}

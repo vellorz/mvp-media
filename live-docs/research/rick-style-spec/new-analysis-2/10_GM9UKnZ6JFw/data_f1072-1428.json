@@ -1,0 +1,1243 @@
+{
+ "video": "10_GM9UKnZ6JFw",
+ "range": [
+  1072,
+  1428
+ ],
+ "frames_viewed": 357,
+ "sheets_opened": [
+  "sheet_f1033-1056.jpg (context)",
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg",
+  "sheet_f1105-1128.jpg",
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg",
+  "sheet_f1249-1272.jpg",
+  "sheet_f1273-1296.jpg",
+  "sheet_f1297-1320.jpg",
+  "sheet_f1321-1344.jpg",
+  "sheet_f1345-1368.jpg",
+  "sheet_f1369-1392.jpg",
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg (context)"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 1118,
+   "len_f": 8,
+   "type": "match dissolve",
+   "bridge": "wall bell (S1) -> hand bell (S2), offset ~0.19 W / 0.04 H; striped bell cord also present",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1182,
+   "len_f": 1,
+   "type": "push-through",
+   "bridge": "window glass/frame (camera pushes through the parlour window into the garden; porch post ghost on f1182 only)",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 1205,
+   "len_f": 5,
+   "type": "dissolve",
+   "bridge": "none found (crowd -> certificate)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1237,
+   "len_f": 7,
+   "type": "match dissolve",
+   "bridge": "man's head -> same man's head (buried), centre x 0.50 W both, y shift ~0.07 H; red-white cord enters at same spot",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1386,
+   "len_f": 10,
+   "type": "match dissolve",
+   "bridge": "shovel (day garden) -> shovel leaning on door (night parlour), offset ~0.10 W",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1072,
+   "end_frame": 1117,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 46,
+   "depth_layers": 2,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1126,
+   "end_frame": 1181,
+   "complete_in_range": true,
+   "hold_frames": 4,
+   "moving_frames": 52,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1183,
+   "end_frame": 1204,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 22,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1210,
+   "end_frame": 1236,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 27,
+   "depth_layers": 2,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1244,
+   "end_frame": 1385,
+   "complete_in_range": true,
+   "hold_frames": 28,
+   "moving_frames": 114,
+   "depth_layers": 3,
+   "parallax_ratio": 4.8
+  },
+  {
+   "start_frame": 1396,
+   "end_frame": 1428,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 33,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1072,
+   "start_f": 1072,
+   "end_f": 1080,
+   "type": "tilt (tail of a move begun before f1072)",
+   "scale_ratio": 1.034,
+   "pan_pct_w": 1.6,
+   "tilt_pct_w": 3.5,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1072,
+   "start_f": 1081,
+   "end_f": 1117,
+   "type": "push-in",
+   "scale_ratio": 2.29,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": 5.6,
+   "easing": "ease-in-out",
+   "follows": "wall bell + morse note held near frame centre"
+  },
+  {
+   "shot_start": 1126,
+   "start_f": 1124,
+   "end_f": 1145,
+   "type": "pull-out + pan (compound)",
+   "scale_ratio": 0.31,
+   "pan_pct_w": 33.0,
+   "tilt_pct_w": 0.3,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1126,
+   "start_f": 1151,
+   "end_f": 1181,
+   "type": "push-in + tilt (compound) into push-through",
+   "scale_ratio": 2.02,
+   "pan_pct_w": -2.7,
+   "tilt_pct_w": 27.6,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 1183,
+   "start_f": 1183,
+   "end_f": 1204,
+   "type": "push-in + truck (compound)",
+   "scale_ratio": 1.21,
+   "pan_pct_w": -11.3,
+   "tilt_pct_w": -5.8,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1210,
+   "start_f": 1208,
+   "end_f": 1243,
+   "type": "pull-out + tilt (compound, top-down)",
+   "scale_ratio": 0.41,
+   "pan_pct_w": 0.9,
+   "tilt_pct_w": 79.6,
+   "easing": "ease-out",
+   "follows": "man's head kept on centre axis x 0.50 W"
+  },
+  {
+   "shot_start": 1244,
+   "start_f": 1243,
+   "end_f": 1274,
+   "type": "crane up / pull-out (compound)",
+   "scale_ratio": 0.345,
+   "pan_pct_w": 20.0,
+   "tilt_pct_w": 47.8,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1244,
+   "start_f": 1283,
+   "end_f": 1325,
+   "type": "pull-out (slow drift)",
+   "scale_ratio": 0.78,
+   "pan_pct_w": 5.6,
+   "tilt_pct_w": -6.1,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1244,
+   "start_f": 1345,
+   "end_f": 1384,
+   "type": "push-in + truck (compound)",
+   "scale_ratio": 1.16,
+   "pan_pct_w": 11.8,
+   "tilt_pct_w": 8.2,
+   "easing": "ease-in-out",
+   "follows": "partly follows the man exiting left, ends on the shovel"
+  },
+  {
+   "shot_start": 1396,
+   "start_f": 1395,
+   "end_f": 1428,
+   "type": "pull-out + truck (compound), continues to ~f1432",
+   "scale_ratio": 0.548,
+   "pan_pct_w": 36.6,
+   "tilt_pct_w": 11.6,
+   "easing": "ease-out",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "Man (S. Holt, ginger hair, moustache, black suit)",
+   "first_frame": 1118,
+   "measure_frame": 1349,
+   "H_px": 316,
+   "head_aspect": 0.86,
+   "outline_px": 8,
+   "torso_h_H": 1.0,
+   "torso_w_H": 0.67,
+   "leg_len_H": 1.25,
+   "total_h_H": 3.0,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 19,
+   "hand_pct_H": 12.5,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 8,
+   "eye_spacing_pct_H": 32,
+   "fingers": false,
+   "shading": "flat fill + soft lavender shade on the side away from the key; suit has a soft gloss highlight",
+   "palette": {
+    "head": "#F5EFEA",
+    "outline": "#231920",
+    "torso": "#242133",
+    "legs": "#242133"
+   }
+  },
+  {
+   "label": "Woman (widow, black bun with gold pin, purple dress)",
+   "first_frame": 1259,
+   "measure_frame": 1349,
+   "H_px": 309,
+   "head_aspect": 0.9,
+   "outline_px": 7,
+   "torso_h_H": 2.2,
+   "torso_w_H": 0.69,
+   "leg_len_H": null,
+   "total_h_H": 3.25,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": 13,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 10.4,
+   "eye_spacing_pct_H": 26,
+   "fingers": false,
+   "shading": "flat fill + shade band on far side; takes scene light (moonlight band across face in night shots)",
+   "palette": {
+    "head": "#FBF6EF",
+    "outline": "#241721",
+    "torso": "#691E57",
+    "legs": "n/a (dress #2C172B shade)"
+   }
+  },
+  {
+   "label": "Townsperson, red coat (angry creditor, crowd)",
+   "first_frame": 1177,
+   "measure_frame": 1190,
+   "H_px": 97,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#F5F0EA",
+    "outline": "[uncertain]",
+    "torso": "red [uncertain hex]",
+    "legs": "[uncertain]"
+   }
+  },
+  {
+   "label": "Coroner A. Hale (arm only)",
+   "first_frame": 1205,
+   "measure_frame": 1214,
+   "H_px": 0,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "rigid card",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat black",
+   "palette": {
+    "head": "n/a",
+    "outline": "n/a",
+    "torso": "n/a",
+    "legs": "n/a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1126,
+   "character": "Man",
+   "class": "other (ring bell: bell swings in a fixed raised hand)",
+   "start_f": 1124,
+   "end_f": 1161,
+   "anticipation_f": 0,
+   "travel_f": 38,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "body held; bell alternates tilt every 1-2 f (~+/-15 deg, uncertain)"
+  },
+  {
+   "shot_start": 1126,
+   "character": "Man",
+   "class": "other (duck into coffin)",
+   "start_f": 1162,
+   "end_f": 1165,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head tips left and drops out of sight in 3 f as bills pour in"
+  },
+  {
+   "shot_start": 1210,
+   "character": "Coroner (arm only)",
+   "class": "write/draw",
+   "start_f": 1210,
+   "end_f": 1221,
+   "anticipation_f": 0,
+   "travel_f": 11,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "rigid arm+ball hand+pen slides left->right; signature 'A. Hale' writes on f1212-1218"
+  },
+  {
+   "shot_start": 1210,
+   "character": "Man",
+   "class": "reach/grab (hands over $20 bribe)",
+   "start_f": 1221,
+   "end_f": 1233,
+   "anticipation_f": 0,
+   "travel_f": 12,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "curved noodle arm re-bends every frame; eyes closed, one-eye peek f1227-1232"
+  },
+  {
+   "shot_start": 1210,
+   "character": "Coroner (arm only)",
+   "class": "reach/grab (takes bill, exits left)",
+   "start_f": 1227,
+   "end_f": 1233,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "bill gone from frame by f1233"
+  },
+  {
+   "shot_start": 1244,
+   "character": "Man (buried head)",
+   "class": "nod/shake (head tilts ~30 deg)",
+   "start_f": 1291,
+   "end_f": 1294,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "[uncertain] small head; seen on 135 px montage"
+  },
+  {
+   "shot_start": 1244,
+   "character": "Woman",
+   "class": "reach/grab (picks up shovel)",
+   "start_f": 1297,
+   "end_f": 1311,
+   "anticipation_f": 0,
+   "travel_f": 14,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "shovel passes in front of her face f1304-1308; teacup kept in other hand; [uncertain] exact hand path"
+  },
+  {
+   "shot_start": 1244,
+   "character": "Woman",
+   "class": "strike/hit (one-handed dig)",
+   "start_f": 1325,
+   "end_f": 1344,
+   "anticipation_f": 0,
+   "travel_f": 10,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "shovel rotates out from vertical to ~35 deg and pushes in f1325-1334 (10 f), scoop f1335-1337, back to vertical f1338-1344; body and face stay held (deadpan), blinks f1332-1333, f1339-1340"
+  },
+  {
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "jump (pops out of ground)",
+   "start_f": 1334,
+   "end_f": 1338,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head at ground f1334 -> waist out f1336 -> full standing f1337; dirt burst + leaf flips onto head f1336-1338"
+  },
+  {
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "emote (arms up, shake off dirt)",
+   "start_f": 1337,
+   "end_f": 1343,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "noodle arms raised both sides, re-bent each frame"
+  },
+  {
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "jump (out of hole to the woman)",
+   "start_f": 1344,
+   "end_f": 1351,
+   "anticipation_f": 2,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": 150,
+   "torso_tilt_deg": 10,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head centre y 451 (f1343) -> 529 crouch (f1345, -0.27 H) -> 472 -> 364 -> 262 (f1348) -> lands beside woman f1350; x 888 -> 713 -> ~560; knee and tilt [uncertain]"
+  },
+  {
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "pull (links arm round the woman)",
+   "start_f": 1350,
+   "end_f": 1355,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 15,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "leans into her, swirl-eye manic grin from f1350"
+  },
+  {
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "point (arm up-right, 'skip town')",
+   "start_f": 1355,
+   "end_f": 1362,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 10,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "free arm raised to frame right while walking off left [uncertain start]"
+  },
+  {
+   "shot_start": 1244,
+   "character": "Man",
+   "class": "walk (exits frame left)",
+   "start_f": 1352,
+   "end_f": 1366,
+   "anticipation_f": 0,
+   "travel_f": 14,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 10,
+   "squash_stretch": null,
+   "cadence_f": 6,
+   "poses_per_step": 6,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "high-stepping noodle legs, new leg bend every frame; contacts ~f1353, f1360, f1365 [uncertain]; stride and bob not measurable (camera trucking, body leaves frame)"
+  },
+  {
+   "shot_start": 1244,
+   "character": "Woman",
+   "class": "other (exits left with the man, glides; no leg cycle visible under dress)",
+   "start_f": 1351,
+   "end_f": 1363,
+   "anticipation_f": 0,
+   "travel_f": 12,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "right edge of dress x ~0.33 W (f1349) -> 0.12 W (f1355) -> 0.04 W (f1360) -> gone f1363 while camera trucks the other way"
+  }
+ ],
+ "holds": [
+  {
+   "character": "Man",
+   "start_f": 1126,
+   "end_f": 1161
+  },
+  {
+   "character": "Man",
+   "start_f": 1210,
+   "end_f": 1220
+  },
+  {
+   "character": "Man (buried head)",
+   "start_f": 1244,
+   "end_f": 1290
+  },
+  {
+   "character": "Man (buried head)",
+   "start_f": 1294,
+   "end_f": 1327
+  },
+  {
+   "character": "Woman",
+   "start_f": 1259,
+   "end_f": 1296
+  },
+  {
+   "character": "Woman",
+   "start_f": 1311,
+   "end_f": 1324
+  },
+  {
+   "character": "Woman",
+   "start_f": 1344,
+   "end_f": 1350
+  },
+  {
+   "character": "Woman",
+   "start_f": 1407,
+   "end_f": 1428
+  },
+  {
+   "character": "Townsfolk crowd incl. red-coat man",
+   "start_f": 1166,
+   "end_f": 1206
+  }
+ ],
+ "faces": [
+  {
+   "character": "Man",
+   "frame": 1124,
+   "expression": "sly toothy grin, half-lid eyes looking sideways"
+  },
+  {
+   "character": "Man",
+   "frame": 1142,
+   "expression": "toothy grin, eyes down (eye-direction change)"
+  },
+  {
+   "character": "Man",
+   "frame": 1144,
+   "expression": "smug closed smirk"
+  },
+  {
+   "character": "Man",
+   "frame": 1149,
+   "expression": "open dark smile (1 f)"
+  },
+  {
+   "character": "Man",
+   "frame": 1150,
+   "expression": "toothy grin"
+  },
+  {
+   "character": "Man",
+   "frame": 1156,
+   "expression": "deadpan, no mouth"
+  },
+  {
+   "character": "Man",
+   "frame": 1158,
+   "expression": "wide O-eyes (startle)"
+  },
+  {
+   "character": "Man",
+   "frame": 1160,
+   "expression": "nervous side glance + sweat drop"
+  },
+  {
+   "character": "Man",
+   "frame": 1162,
+   "expression": "swirl/curl eyes panic + sweat drop"
+  },
+  {
+   "character": "Man",
+   "frame": 1210,
+   "expression": "eyes closed smug smile, blush (playing dead)"
+  },
+  {
+   "character": "Man",
+   "frame": 1227,
+   "expression": "one eye open peek"
+  },
+  {
+   "character": "Man",
+   "frame": 1233,
+   "expression": "eyes closed smug smile"
+  },
+  {
+   "character": "Man",
+   "frame": 1251,
+   "expression": "eyes closed grin [approx frame]"
+  },
+  {
+   "character": "Man",
+   "frame": 1271,
+   "expression": "one-eye peek [uncertain]"
+  },
+  {
+   "character": "Man",
+   "frame": 1311,
+   "expression": "wide O-eyes worried"
+  },
+  {
+   "character": "Man",
+   "frame": 1328,
+   "expression": "flinch/squeeze as shovel arrives [uncertain]"
+  },
+  {
+   "character": "Man",
+   "frame": 1335,
+   "expression": "toothy grin + sweat drop"
+  },
+  {
+   "character": "Man",
+   "frame": 1338,
+   "expression": "toothy grin"
+  },
+  {
+   "character": "Man",
+   "frame": 1350,
+   "expression": "swirl eyes manic grin"
+  },
+  {
+   "character": "Woman",
+   "frame": 1259,
+   "expression": "deadpan half-lid"
+  },
+  {
+   "character": "Woman",
+   "frame": 1270,
+   "expression": "blink (1270-1271)"
+  },
+  {
+   "character": "Woman",
+   "frame": 1283,
+   "expression": "blink (1283-1284)"
+  },
+  {
+   "character": "Woman",
+   "frame": 1332,
+   "expression": "blink (1332-1333)"
+  },
+  {
+   "character": "Woman",
+   "frame": 1339,
+   "expression": "blink (1339-1340)"
+  },
+  {
+   "character": "Woman",
+   "frame": 1405,
+   "expression": "deadpan half-lid, moonlight band across face"
+  },
+  {
+   "character": "Red-coat townsman",
+   "frame": 1177,
+   "expression": "angry scowl/shout (held)"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 1126,
+   "object": "hand bell",
+   "class": "swing",
+   "start_f": 1124,
+   "end_f": 1161,
+   "easing": "n/a (alternating)",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 15,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 3,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1126,
+   "object": "unpaid bills / IOU notes (dozens)",
+   "class": "particle burst",
+   "start_f": 1158,
+   "end_f": 1181,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1210,
+   "object": "signature 'A. Hale' (write-on)",
+   "class": "stream/flow",
+   "start_f": 1212,
+   "end_f": 1218,
+   "easing": "linear [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1210,
+   "object": "$20 bill",
+   "class": "rigid translate",
+   "start_f": 1222,
+   "end_f": 1233,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1244,
+   "object": "cabbage leaf",
+   "class": "fall",
+   "start_f": 1256,
+   "end_f": 1262,
+   "easing": "[uncertain] (camera craning at the same time)",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1244,
+   "object": "shovel (in woman's hand)",
+   "class": "rigid rotate",
+   "start_f": 1325,
+   "end_f": 1344,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1244,
+   "object": "dirt clods",
+   "class": "particle burst",
+   "start_f": 1334,
+   "end_f": 1366,
+   "easing": "ballistic (accelerating fall)",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     1340,
+     689
+    ],
+    [
+     1341,
+     661
+    ],
+    [
+     1342,
+     640
+    ],
+    [
+     1343,
+     627
+    ],
+    [
+     1344,
+     621
+    ],
+    [
+     1345,
+     626
+    ]
+   ]
+  },
+  {
+   "shot_start": 1244,
+   "object": "leaf onto man's head",
+   "class": "rigid translate",
+   "start_f": 1336,
+   "end_f": 1338,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1056,
+   "off": 1073,
+   "text": "practiced."
+  },
+  {
+   "on": 1074,
+   "off": 1084,
+   "text": "Wait."
+  },
+  {
+   "on": 1085,
+   "off": 1106,
+   "text": "Practiced?"
+  },
+  {
+   "on": 1107,
+   "off": 1123,
+   "text": "Well,"
+  },
+  {
+   "on": 1124,
+   "off": 1133,
+   "text": "he was"
+  },
+  {
+   "on": 1134,
+   "off": 1139,
+   "text": "never"
+  },
+  {
+   "on": 1140,
+   "off": 1150,
+   "text": "dead."
+  },
+  {
+   "on": 1151,
+   "off": 1170,
+   "text": "He owed money"
+  },
+  {
+   "on": 1171,
+   "off": 1172,
+   "text": "to"
+  },
+  {
+   "on": 1173,
+   "off": 1196,
+   "text": "half the town,"
+  },
+  {
+   "on": 1197,
+   "off": 1206,
+   "text": "so"
+  },
+  {
+   "on": 1207,
+   "off": 1220,
+   "text": "he faked"
+  },
+  {
+   "on": 1221,
+   "off": 1224,
+   "text": "his"
+  },
+  {
+   "on": 1225,
+   "off": 1234,
+   "text": "death."
+  },
+  {
+   "on": 1235,
+   "off": 1242,
+   "text": "And the"
+  },
+  {
+   "on": 1243,
+   "off": 1254,
+   "text": "second"
+  },
+  {
+   "on": 1255,
+   "off": 1260,
+   "text": "that"
+  },
+  {
+   "on": 1261,
+   "off": 1267,
+   "text": "bell"
+  },
+  {
+   "on": 1268,
+   "off": 1278,
+   "text": "rang,"
+  },
+  {
+   "on": 1279,
+   "off": 1297,
+   "text": "she was supposed"
+  },
+  {
+   "on": 1298,
+   "off": 1309,
+   "text": "to grab"
+  },
+  {
+   "on": 1310,
+   "off": 1312,
+   "text": "the"
+  },
+  {
+   "on": 1313,
+   "off": 1324,
+   "text": "shovel,"
+  },
+  {
+   "on": 1325,
+   "off": 1337,
+   "text": "dig him"
+  },
+  {
+   "on": 1338,
+   "off": 1342,
+   "text": "up,"
+  },
+  {
+   "on": 1343,
+   "off": 1347,
+   "text": "and"
+  },
+  {
+   "on": 1348,
+   "off": 1357,
+   "text": "skip"
+  },
+  {
+   "on": 1358,
+   "off": 1365,
+   "text": "town"
+  },
+  {
+   "on": 1366,
+   "off": 1370,
+   "text": "with"
+  },
+  {
+   "on": 1371,
+   "off": 1376,
+   "text": "him"
+  },
+  {
+   "on": 1377,
+   "off": 1395,
+   "text": "instead."
+  },
+  {
+   "on": 1396,
+   "off": 1402,
+   "text": "She"
+  },
+  {
+   "on": 1403,
+   "off": 1407,
+   "text": "just"
+  },
+  {
+   "on": 1408,
+   "off": 1415,
+   "text": "sits"
+  },
+  {
+   "on": 1416,
+   "off": 1422,
+   "text": "there"
+  },
+  {
+   "on": 1423,
+   "off": 1440,
+   "text": "all night"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1118,
+   "what": "dissolve wall bell -> hand bell; bell starts ringing (swinging) in hand [picture only]"
+  },
+  {
+   "frame": 1151,
+   "what": "snap rack focus off the man to the window/crowd [picture only, no sound implied]"
+  },
+  {
+   "frame": 1158,
+   "what": "first bill flies in from right; paper flutter burst 1158-1176 [picture only]"
+  },
+  {
+   "frame": 1162,
+   "what": "man ducks into coffin (3 f) [picture only]"
+  },
+  {
+   "frame": 1176,
+   "what": "camera pushes through the window glass, push-through at 1182 (whoosh) [picture only]"
+  },
+  {
+   "frame": 1183,
+   "what": "exterior ambience: crowd queue outside [picture only]"
+  },
+  {
+   "frame": 1212,
+   "what": "pen scribbles signature 1212-1218 [picture only]"
+  },
+  {
+   "frame": 1222,
+   "what": "$20 bill slid across, handed off 1227-1233 [picture only]"
+  },
+  {
+   "frame": 1256,
+   "what": "leaf falls onto soil (lands ~1261) [picture only]"
+  },
+  {
+   "frame": 1325,
+   "what": "shovel swings out and digs in (impact ~1333-1334) [picture only]"
+  },
+  {
+   "frame": 1334,
+   "what": "dirt burst, man pops out of the ground (1334-1337) [picture only]"
+  },
+  {
+   "frame": 1340,
+   "what": "clods fall and land 1340-1350 [picture only]"
+  },
+  {
+   "frame": 1347,
+   "what": "man leaps from the hole, lands beside woman at 1350 [picture only]"
+  },
+  {
+   "frame": 1352,
+   "what": "footsteps walking off left 1352-1366 [picture only]"
+  },
+  {
+   "frame": 1386,
+   "what": "day garden -> night parlour dissolve: ambience change day to night [picture only]"
+  },
+  {
+   "frame": 1411,
+   "what": "snap rack focus onto the woman 1411-1414 [picture only]"
+  }
+ ]
+}

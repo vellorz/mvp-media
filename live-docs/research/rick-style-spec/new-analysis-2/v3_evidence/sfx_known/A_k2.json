@@ -1,0 +1,227 @@
+{
+ "tool": "sfxA",
+ "loop_period_s": 8.0,
+ "n_runs": 26,
+ "events": [
+  {
+   "t": 7.751,
+   "t_peak": 7.891,
+   "frame": 234,
+   "over_bed_dB": 10.1,
+   "dur_ms": 310,
+   "centroid_hz": 4074,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 6
+  },
+  {
+   "t": 8.711,
+   "t_peak": 8.801,
+   "frame": 262,
+   "over_bed_dB": 8.5,
+   "dur_ms": 160,
+   "centroid_hz": 4539,
+   "loop_repeats": 0,
+   "class": "mid hit",
+   "loop_avail": 7
+  },
+  {
+   "t": 10.001,
+   "t_peak": 10.141,
+   "frame": 301,
+   "over_bed_dB": 11.1,
+   "dur_ms": 60,
+   "centroid_hz": 478,
+   "loop_repeats": 0,
+   "class": "mid hit",
+   "loop_avail": 6
+  },
+  {
+   "t": 12.251,
+   "t_peak": 12.361,
+   "frame": 369,
+   "over_bed_dB": 10.5,
+   "dur_ms": 250,
+   "centroid_hz": 4395,
+   "loop_repeats": 1,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 6
+  },
+  {
+   "t": 13.001,
+   "t_peak": 13.171,
+   "frame": 391,
+   "over_bed_dB": 13.2,
+   "dur_ms": 240,
+   "centroid_hz": 4137,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh",
+   "loop_avail": 6
+  },
+  {
+   "t": 19.181,
+   "t_peak": 19.221,
+   "frame": 576,
+   "over_bed_dB": 9.5,
+   "dur_ms": 80,
+   "centroid_hz": 978,
+   "loop_repeats": 0,
+   "class": "mid hit",
+   "loop_avail": 6
+  },
+  {
+   "t": 20.681,
+   "t_peak": 20.711,
+   "frame": 621,
+   "over_bed_dB": 10.7,
+   "dur_ms": 100,
+   "centroid_hz": 126,
+   "loop_repeats": 0,
+   "class": "low thud",
+   "loop_avail": 6
+  },
+  {
+   "t": 23.141,
+   "t_peak": 23.151,
+   "frame": 695,
+   "over_bed_dB": 9.4,
+   "dur_ms": 30,
+   "centroid_hz": 9952,
+   "loop_repeats": 0,
+   "class": "bright click/pop",
+   "loop_avail": 6
+  },
+  {
+   "t": 24.831,
+   "t_peak": 24.871,
+   "frame": 746,
+   "over_bed_dB": 9.5,
+   "dur_ms": 60,
+   "centroid_hz": 949,
+   "loop_repeats": 1,
+   "class": "mid hit",
+   "loop_avail": 7
+  },
+  {
+   "t": 25.631,
+   "t_peak": 25.671,
+   "frame": 770,
+   "over_bed_dB": 7.8,
+   "dur_ms": 80,
+   "centroid_hz": 123,
+   "loop_repeats": 0,
+   "class": "low thud",
+   "loop_avail": 7
+  },
+  {
+   "t": 27.421,
+   "t_peak": 27.461,
+   "frame": 824,
+   "over_bed_dB": 13.7,
+   "dur_ms": 30,
+   "centroid_hz": 11158,
+   "loop_repeats": 0,
+   "class": "bright click/pop",
+   "loop_avail": 6
+  },
+  {
+   "t": 29.501,
+   "t_peak": 29.631,
+   "frame": 886,
+   "over_bed_dB": 10.0,
+   "dur_ms": 70,
+   "centroid_hz": 375,
+   "loop_repeats": 0,
+   "class": "low thud",
+   "loop_avail": 6
+  },
+  {
+   "t": 36.191,
+   "t_peak": 36.191,
+   "frame": 1087,
+   "over_bed_dB": 15.1,
+   "dur_ms": 20,
+   "centroid_hz": 11764,
+   "loop_repeats": 0,
+   "class": "bright click/pop",
+   "loop_avail": 6
+  },
+  {
+   "t": 38.141,
+   "t_peak": 38.171,
+   "frame": 1145,
+   "over_bed_dB": 7.7,
+   "dur_ms": 70,
+   "centroid_hz": 893,
+   "loop_repeats": 1,
+   "class": "mid hit",
+   "loop_avail": 6
+  },
+  {
+   "t": 38.881,
+   "t_peak": 38.901,
+   "frame": 1167,
+   "over_bed_dB": 9.4,
+   "dur_ms": 30,
+   "centroid_hz": 11207,
+   "loop_repeats": 0,
+   "class": "bright click/pop",
+   "loop_avail": 6
+  },
+  {
+   "t": 40.001,
+   "t_peak": 40.021,
+   "frame": 1201,
+   "over_bed_dB": 10.0,
+   "dur_ms": 170,
+   "centroid_hz": 3252,
+   "loop_repeats": 1,
+   "class": "mid hit",
+   "loop_avail": 6
+  },
+  {
+   "t": 43.881,
+   "t_peak": 43.901,
+   "frame": 1317,
+   "over_bed_dB": 10.2,
+   "dur_ms": 60,
+   "centroid_hz": 965,
+   "loop_repeats": 1,
+   "class": "mid hit",
+   "loop_avail": 6
+  },
+  {
+   "t": 50.121,
+   "t_peak": 50.141,
+   "frame": 1505,
+   "over_bed_dB": 13.4,
+   "dur_ms": 50,
+   "centroid_hz": 97,
+   "loop_repeats": 1,
+   "class": "low thud",
+   "loop_avail": 6
+  },
+  {
+   "t": 51.901,
+   "t_peak": 51.941,
+   "frame": 1558,
+   "over_bed_dB": 12.3,
+   "dur_ms": 70,
+   "centroid_hz": 94,
+   "loop_repeats": 1,
+   "class": "low thud",
+   "loop_avail": 6
+  },
+  {
+   "t": 54.231,
+   "t_peak": 54.271,
+   "frame": 1628,
+   "over_bed_dB": 13.7,
+   "dur_ms": 20,
+   "centroid_hz": 10803,
+   "loop_repeats": 0,
+   "class": "bright click/pop",
+   "loop_avail": 6
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "03_7xS87iActkU": {
+  "n_frames": 1955,
+  "moving_share_maxAB": 0.953,
+  "locked": [
+   {
+    "shot": [
+     1084,
+     1321
+    ],
+    "start_f": 1238,
+    "end_f": 1253,
+    "len_f": 16
+   },
+   {
+    "shot": [
+     1635,
+     1782
+    ],
+    "start_f": 1718,
+    "end_f": 1732,
+    "len_f": 15
+   }
+  ],
+  "n_locked": 2,
+  "locked_frames": 31
+ },
+ "12_0m6G8pDtzNs": {
+  "n_frames": 1815,
+  "moving_share_maxAB": 0.964,
+  "locked": [
+   {
+    "shot": [
+     774,
+     858
+    ],
+    "start_f": 821,
+    "end_f": 858,
+    "len_f": 38
+   }
+  ],
+  "n_locked": 1,
+  "locked_frames": 38
+ },
+ "04_Mz72MuPgnGY": {
+  "n_frames": 1937,
+  "moving_share_maxAB": 0.968,
+  "locked": [],
+  "n_locked": 0,
+  "locked_frames": 0
+ },
+ "10_GM9UKnZ6JFw": {
+  "n_frames": 1785,
+  "moving_share_maxAB": 0.901,
+  "locked": [
+   {
+    "shot": [
+     105,
+     298
+    ],
+    "start_f": 142,
+    "end_f": 175,
+    "len_f": 34
+   },
+   {
+    "shot": [
+     105,
+     298
+    ],
+    "start_f": 192,
+    "end_f": 241,
+    "len_f": 50
+   },
+   {
+    "shot": [
+     1244,
+     1385
+    ],
+    "start_f": 1328,
+    "end_f": 1343,
+    "len_f": 16
+   }
+  ],
+  "n_locked": 3,
+  "locked_frames": 100
+ },
+ "14_VS1Z_Q-Klt8": {
+  "n_frames": 1945,
+  "moving_share_maxAB": 0.871,
+  "locked": [
+   {
+    "shot": [
+     779,
+     812
+    ],
+    "start_f": 780,
+    "end_f": 806,
+    "len_f": 27
+   },
+   {
+    "shot": [
+     1307,
+     1378
+    ],
+    "start_f": 1308,
+    "end_f": 1378,
+    "len_f": 71
+   },
+   {
+    "shot": [
+     1858,
+     1945
+    ],
+    "start_f": 1928,
+    "end_f": 1945,
+    "len_f": 18
+   }
+  ],
+  "n_locked": 3,
+  "locked_frames": 116
+ },
+ "22_i4hYq1oSXTg": {
+  "n_frames": 2005,
+  "moving_share_maxAB": 0.948,
+  "locked": [
+   {
+    "shot": [
+     236,
+     394
+    ],
+    "start_f": 320,
+    "end_f": 341,
+    "len_f": 22
+   },
+   {
+    "shot": [
+     236,
+     394
+    ],
+    "start_f": 346,
+    "end_f": 358,
+    "len_f": 13
+   }
+  ],
+  "n_locked": 2,
+  "locked_frames": 35
+ },
+ "24_aD73kaL_PtY": {
+  "n_frames": 1783,
+  "moving_share_maxAB": 0.906,
+  "locked": [
+   {
+    "shot": [
+     1553,
+     1638
+    ],
+    "start_f": 1595,
+    "end_f": 1618,
+    "len_f": 24
+   }
+  ],
+  "n_locked": 1,
+  "locked_frames": 24
+ }
+}

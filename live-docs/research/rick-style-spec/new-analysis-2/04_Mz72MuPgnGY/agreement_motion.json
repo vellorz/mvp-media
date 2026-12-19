@@ -1,0 +1,1881 @@
+{
+ "video": "04_Mz72MuPgnGY",
+ "fields": {
+  "actions.anticipation_f": {
+   "ok": 32,
+   "compared": 35,
+   "one_sided": 1,
+   "rate": 91.4
+  },
+  "actions.bob_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.cadence_f": {
+   "ok": 1,
+   "compared": 2,
+   "one_sided": 0,
+   "rate": 50.0
+  },
+  "actions.elbow_deg": {
+   "ok": 2,
+   "compared": 3,
+   "one_sided": 6,
+   "rate": 66.7
+  },
+  "actions.end_f": {
+   "ok": 17,
+   "compared": 36,
+   "one_sided": 0,
+   "rate": 47.2
+  },
+  "actions.found": {
+   "ok": 36,
+   "compared": 38,
+   "one_sided": 0,
+   "rate": 94.7
+  },
+  "actions.knee_deg": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 3,
+   "rate": null
+  },
+  "actions.motion_type": {
+   "ok": 18,
+   "compared": 36,
+   "one_sided": 0,
+   "rate": 50.0
+  },
+  "actions.overshoot_f": {
+   "ok": 35,
+   "compared": 36,
+   "one_sided": 0,
+   "rate": 97.2
+  },
+  "actions.poses_per_step": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 2,
+   "rate": null
+  },
+  "actions.settle_f": {
+   "ok": 34,
+   "compared": 36,
+   "one_sided": 0,
+   "rate": 94.4
+  },
+  "actions.start_f": {
+   "ok": 20,
+   "compared": 36,
+   "one_sided": 0,
+   "rate": 55.6
+  },
+  "actions.stride_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.torso_tilt_deg": {
+   "ok": 5,
+   "compared": 7,
+   "one_sided": 14,
+   "rate": 71.4
+  },
+  "actions.travel_f": {
+   "ok": 12,
+   "compared": 34,
+   "one_sided": 2,
+   "rate": 35.3
+  },
+  "assets.blur": {
+   "ok": 59,
+   "compared": 65,
+   "one_sided": 0,
+   "rate": 90.8
+  },
+  "assets.bounces": {
+   "ok": 65,
+   "compared": 65,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.class": {
+   "ok": 43,
+   "compared": 65,
+   "one_sided": 0,
+   "rate": 66.2
+  },
+  "assets.easing": {
+   "ok": 36,
+   "compared": 65,
+   "one_sided": 0,
+   "rate": 55.4
+  },
+  "assets.end_f": {
+   "ok": 30,
+   "compared": 65,
+   "one_sided": 0,
+   "rate": 46.2
+  },
+  "assets.found": {
+   "ok": 65,
+   "compared": 65,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.loop_f": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 3,
+   "rate": null
+  },
+  "assets.on_twos": {
+   "ok": 63,
+   "compared": 65,
+   "one_sided": 0,
+   "rate": 96.9
+  },
+  "assets.overshoot": {
+   "ok": 65,
+   "compared": 65,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.rot_deg_per_f": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 4,
+   "rate": 0.0
+  },
+  "assets.start_f": {
+   "ok": 35,
+   "compared": 65,
+   "one_sided": 0,
+   "rate": 53.8
+  },
+  "characters.H_px": {
+   "ok": 15,
+   "compared": 24,
+   "one_sided": 1,
+   "rate": 62.5
+  },
+  "characters.arm_class": {
+   "ok": 13,
+   "compared": 25,
+   "one_sided": 0,
+   "rate": 52.0
+  },
+  "characters.arm_thick_px": {
+   "ok": 0,
+   "compared": 3,
+   "one_sided": 7,
+   "rate": 0.0
+  },
+  "characters.eye_size_pct_H": {
+   "ok": 4,
+   "compared": 5,
+   "one_sided": 9,
+   "rate": 80.0
+  },
+  "characters.eye_spacing_pct_H": {
+   "ok": 4,
+   "compared": 4,
+   "one_sided": 9,
+   "rate": 100.0
+  },
+  "characters.fingers": {
+   "ok": 25,
+   "compared": 25,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "characters.foot_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 4,
+   "rate": null
+  },
+  "characters.hand_pct_H": {
+   "ok": 3,
+   "compared": 3,
+   "one_sided": 5,
+   "rate": 100.0
+  },
+  "characters.head_aspect": {
+   "ok": 6,
+   "compared": 12,
+   "one_sided": 8,
+   "rate": 50.0
+  },
+  "characters.leg_class": {
+   "ok": 15,
+   "compared": 25,
+   "one_sided": 0,
+   "rate": 60.0
+  },
+  "characters.leg_len_H": {
+   "ok": 2,
+   "compared": 7,
+   "one_sided": 4,
+   "rate": 28.6
+  },
+  "characters.outline_px": {
+   "ok": 2,
+   "compared": 4,
+   "one_sided": 15,
+   "rate": 50.0
+  },
+  "characters.torso_h_H": {
+   "ok": 7,
+   "compared": 10,
+   "one_sided": 8,
+   "rate": 70.0
+  },
+  "characters.torso_w_H": {
+   "ok": 4,
+   "compared": 9,
+   "one_sided": 9,
+   "rate": 44.4
+  },
+  "characters.total_h_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 5,
+   "rate": null
+  }
+ },
+ "categories": {
+  "actions": {
+   "ok": 212,
+   "compared": 299,
+   "one_sided": 30,
+   "rate": 70.9
+  },
+  "characters": {
+   "ok": 100,
+   "compared": 156,
+   "one_sided": 84,
+   "rate": 64.1
+  },
+  "assets": {
+   "ok": 461,
+   "compared": 586,
+   "one_sided": 7,
+   "rate": 78.7
+  }
+ },
+ "misses": [
+  {
+   "field": "actions.end_f",
+   "item": "action 1 D bandana sailor react (body) f151-176",
+   "A": 176,
+   "B": 183
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 1 D bandana sailor react (body) f151-176",
+   "A": 1,
+   "B": 7
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 1 D bandana sailor react (body) f151-176",
+   "A": "cycle",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 2 C eyepatch sailor react (body) f153-176",
+   "A": 153,
+   "B": 150
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 2 C eyepatch sailor react (body) f153-176",
+   "A": 176,
+   "B": 183
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 2 C eyepatch sailor react (body) f153-176",
+   "A": 3,
+   "B": 7
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 2 C eyepatch sailor react (body) f153-176",
+   "A": "cycle",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 3 E pirate captain react (body) f157-176",
+   "A": 157,
+   "B": 154
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 3 E pirate captain react (body) f157-176",
+   "A": 176,
+   "B": 183
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 3 E pirate captain react (body) f157-176",
+   "A": 1,
+   "B": 8
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 3 E pirate captain react (body) f157-176",
+   "A": "cycle",
+   "B": "tween"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 4 B naval captain walk f181-199",
+   "A": 18,
+   "B": 21
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 4 B naval captain walk f181-199",
+   "A": "cycle",
+   "B": "tween"
+  },
+  {
+   "field": "actions.cadence_f",
+   "item": "action 4 B naval captain walk f181-199",
+   "A": 3.3,
+   "B": 8
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 5 B naval captain reach/grab f199-202",
+   "A": 2,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 5 B naval captain reach/grab f199-202",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 6 B naval captain talk-gesture f227-295",
+   "A": 227,
+   "B": 231
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 6 B naval captain talk-gesture f227-295",
+   "A": 295,
+   "B": 283
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 6 B naval captain talk-gesture f227-295",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 6 B naval captain talk-gesture f227-295",
+   "A": 68,
+   "B": 52
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 6 B naval captain talk-gesture f227-295",
+   "A": "redraw",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 7 A chef other (pot re-tilt / pour) f342-349",
+   "A": 342,
+   "B": 331
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 7 A chef other (pot re-tilt / pour) f342-349",
+   "A": 349,
+   "B": 345
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 7 A chef other (pot re-tilt / pour) f342-349",
+   "A": 7,
+   "B": 14
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 8 A chef point f343-344",
+   "A": 344,
+   "B": 349
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 8 A chef point f343-344",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 8 A chef point f343-344",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 12 C2 point f405-425",
+   "A": 425,
+   "B": 410
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 12 C2 point f405-425",
+   "A": 2,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 12 C2 point f405-425",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 13 C2 react (body) f431-434",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 14 P1 throw f569-578",
+   "A": "cycle",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.found",
+   "item": "action 15 C1 walk f635-638",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 16 P2 lift f702-711",
+   "A": 702,
+   "B": 706
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 16 P2 lift f702-711",
+   "A": 8,
+   "B": 4
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 17 P3 lift f703-710",
+   "A": 703,
+   "B": 706
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 17 P3 lift f703-710",
+   "A": 7,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 18 P1 lift f743-745",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.found",
+   "item": "action 19 P1 point f764-766",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 20 captain point f788-788",
+   "A": 788,
+   "B": 763
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 20 captain point f788-788",
+   "A": 788,
+   "B": 765
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 21 captain talk-gesture f777-790",
+   "A": 777,
+   "B": 763
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 21 captain talk-gesture f777-790",
+   "A": 790,
+   "B": 765
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 21 captain talk-gesture f777-790",
+   "A": 14,
+   "B": 2
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 21 captain talk-gesture f777-790",
+   "A": "redraw",
+   "B": "snap"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 22 yellow-coat sailor walk f941-952",
+   "A": "cycle",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 23 yellow-coat sailor reach/grab f953-953",
+   "A": 953,
+   "B": 955
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 23 yellow-coat sailor reach/grab f953-953",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 23 yellow-coat sailor reach/grab f953-953",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 25 blue-bandana pirate jump f1134-1146",
+   "A": 1134,
+   "B": 1124
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 25 blue-bandana pirate jump f1134-1146",
+   "A": 1146,
+   "B": 1139
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 25 blue-bandana pirate jump f1134-1146",
+   "A": 12,
+   "B": 15
+  },
+  {
+   "field": "actions.torso_tilt_deg",
+   "item": "action 25 blue-bandana pirate jump f1134-1146",
+   "A": 32,
+   "B": 20
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 26 blue-bandana pirate ride f1146-1170",
+   "A": 1146,
+   "B": 1139
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 26 blue-bandana pirate ride f1146-1170",
+   "A": 1170,
+   "B": 1158
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 26 blue-bandana pirate ride f1146-1170",
+   "A": 24,
+   "B": 19
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 26 blue-bandana pirate ride f1146-1170",
+   "A": "none",
+   "B": "tween"
+  },
+  {
+   "field": "actions.torso_tilt_deg",
+   "item": "action 26 blue-bandana pirate ride f1146-1170",
+   "A": 35,
+   "B": 25
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 27 lookout pirate (ratlines) climb f1105-1133",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 28 parrot pirate (rope) ride f1123-1170",
+   "A": 1123,
+   "B": 1104
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 29 blue-bandana pirate ride f1165-1174",
+   "A": 1165,
+   "B": 1162
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 29 blue-bandana pirate ride f1165-1174",
+   "A": 1174,
+   "B": 1171
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 30 chef talk-gesture f1352-1355",
+   "A": 1355,
+   "B": 1352
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 30 chef talk-gesture f1352-1355",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.elbow_deg",
+   "item": "action 30 chef talk-gesture f1352-1355",
+   "A": 170,
+   "B": 100
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 32 chef other (duck behind counter) f1371-1374",
+   "A": 1371,
+   "B": 1369
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 32 chef other (duck behind counter) f1371-1374",
+   "A": 1374,
+   "B": 1376
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 32 chef other (duck behind counter) f1371-1374",
+   "A": 0,
+   "B": 2
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 32 chef other (duck behind counter) f1371-1374",
+   "A": 3,
+   "B": 5
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 33 chef lift f1379-1383",
+   "A": 1383,
+   "B": 1385
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 33 chef lift f1379-1383",
+   "A": 3,
+   "B": 6
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 35 chef reach/grab f1424-1431",
+   "A": 1424,
+   "B": 1420
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 35 chef reach/grab f1424-1431",
+   "A": 1431,
+   "B": 1423
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 35 chef reach/grab f1424-1431",
+   "A": 7,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 35 chef reach/grab f1424-1431",
+   "A": "redraw",
+   "B": "tween"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 36 chef other (duck to bowl level) f1448-1458",
+   "A": 1458,
+   "B": 1470
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 36 chef other (duck to bowl level) f1448-1458",
+   "A": 0,
+   "B": 4
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 36 chef other (duck to bowl level) f1448-1458",
+   "A": 10,
+   "B": 7
+  },
+  {
+   "field": "actions.overshoot_f",
+   "item": "action 36 chef other (duck to bowl level) f1448-1458",
+   "A": 0,
+   "B": 2
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 36 chef other (duck to bowl level) f1448-1458",
+   "A": 0,
+   "B": 12
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 37 chef other (blow on soup) f1461-1497",
+   "A": 1497,
+   "B": 1465
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 37 chef other (blow on soup) f1461-1497",
+   "A": 0,
+   "B": 6
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 37 chef other (blow on soup) f1461-1497",
+   "A": "none",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 41 pirates_other_x3 fall f1911-1919",
+   "A": 1911,
+   "B": 1914
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 41 pirates_other_x3 fall f1911-1919",
+   "A": 8,
+   "B": 6
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 42 pirate_captain+pirates_other_x3 other (float in foam ring) f1928-1937",
+   "A": 1928,
+   "B": 1925
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 42 pirate_captain+pirates_other_x3 other (float in foam ring) f1928-1937",
+   "A": 0,
+   "B": 4
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 0 A chef f200",
+   "A": 14,
+   "B": 10
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 0 A chef f200",
+   "A": "rigid card",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 0 A chef f200",
+   "A": "hidden",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 1 B naval captain f188",
+   "A": 1.05,
+   "B": 0.91
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 1 B naval captain f188",
+   "A": 0.93,
+   "B": 0.81
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 1 B naval captain f188",
+   "A": 1.05,
+   "B": 1.16
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 1 B naval captain f188",
+   "A": 12,
+   "B": 7
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 1 B naval captain f188",
+   "A": 11,
+   "B": 4
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 2 C eyepatch sailor (pirate crew) f145",
+   "A": 115,
+   "B": 143
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 2 C eyepatch sailor (pirate crew) f145",
+   "A": "hidden",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 3 D bandana sailor (pirate crew) f145",
+   "A": 110,
+   "B": 132
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 3 D bandana sailor (pirate crew) f145",
+   "A": "hidden",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 4 E pirate captain (pirate crew) f145",
+   "A": 130,
+   "B": 169
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 4 E pirate captain (pirate crew) f145",
+   "A": "hidden",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 4 E pirate captain (pirate crew) f145",
+   "A": "hidden",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 6 C1 Gravy Boat captain f400",
+   "A": 0.99,
+   "B": 0.77
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 6 C1 Gravy Boat captain f400",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 7 C2 chef f400",
+   "A": 0.98,
+   "B": 0.75
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 7 C2 chef f400",
+   "A": 9,
+   "B": 7
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 7 C2 chef f400",
+   "A": "rigid card",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 7 C2 chef f400",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 8 P1 hook pirate (parrot on hat) f576",
+   "A": 0.9,
+   "B": 0.67
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 8 P1 hook pirate (parrot on hat) f576",
+   "A": 0.64,
+   "B": 0.8
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 9 P2 bandana pirate (orange) f700",
+   "A": 0.98,
+   "B": 0.65
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 9 P2 bandana pirate (orange) f700",
+   "A": 1.34,
+   "B": 1.45
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 9 P2 bandana pirate (orange) f700",
+   "A": 17,
+   "B": 12
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 10 P3 eyepatch pirate (black suit) f700",
+   "A": 295,
+   "B": 278
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 10 P3 eyepatch pirate (black suit) f700",
+   "A": 0.95,
+   "B": 1.19
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 10 P3 eyepatch pirate (black suit) f700",
+   "A": 0.56,
+   "B": 0.81
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 10 P3 eyepatch pirate (black suit) f700",
+   "A": 1.19,
+   "B": 1.1
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 11 P4 pirate captain (red coat, feather hat f745",
+   "A": 0.98,
+   "B": 0.73
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 12 captain (red coat, bicorne + plume) f780",
+   "A": 1.25,
+   "B": 1.46
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 12 captain (red coat, bicorne + plume) f780",
+   "A": 7.0,
+   "B": 11.7
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 13 chef (white toque, apron) f1000",
+   "A": 245,
+   "B": 231
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 13 chef (white toque, apron) f1000",
+   "A": 0.75,
+   "B": 0.84
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 13 chef (white toque, apron) f1000",
+   "A": "rigid card",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 13 chef (white toque, apron) f1000",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 14 yellow-coat sailor (sou'wester) f950",
+   "A": 0.92,
+   "B": 1.3
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 14 yellow-coat sailor (sou'wester) f950",
+   "A": 1.1,
+   "B": 0.9
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 14 yellow-coat sailor (sou'wester) f950",
+   "A": "rigid card",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 15 red-bandana sailor (teal shirt) f910",
+   "A": 193,
+   "B": 181
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 15 red-bandana sailor (teal shirt) f910",
+   "A": "hidden",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 16 blue officer (tricorn, mustache) f910",
+   "A": 134,
+   "B": 128
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 17 blue-bandana pirate (orange shirt) f1150",
+   "A": 0.73,
+   "B": 0.62
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 17 blue-bandana pirate (orange shirt) f1150",
+   "A": "hidden",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 17 blue-bandana pirate (orange shirt) f1150",
+   "A": "jointed 2-segment",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 18 chef (white toque, white apron, red neck f1430",
+   "A": 0.71,
+   "B": 0.9
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 19 blue-bandana pirate (first seen before r f1165",
+   "A": "hidden",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 19 blue-bandana pirate (first seen before r f1165",
+   "A": "curved noodle",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 21 crew_sailor_yellow f1795",
+   "A": 24,
+   "B": 27
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 22 crew_captain f1799",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 23 pirate_captain f1935",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 23 pirate_captain f1935",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 24 pirates_other_x3 f1935",
+   "A": 30,
+   "B": 40
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 24 pirates_other_x3 f1935",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 24 pirates_other_x3 f1935",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 0 oil stream (flat 2D yellow) f1-72",
+   "A": 72,
+   "B": 68
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 1 splash crown (flat 2D, outlined) f45-72",
+   "A": 72,
+   "B": 68
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 3 foam ring (flat white outlined) f47-90",
+   "A": 47,
+   "B": 53
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 3 foam ring (flat white outlined) f47-90",
+   "A": 90,
+   "B": 72
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 4 sea surface texture f1-186",
+   "A": 186,
+   "B": 178
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 4 sea surface texture f1-186",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 5 pirate ship f61-186",
+   "A": 61,
+   "B": 70
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 5 pirate ship f61-186",
+   "A": 186,
+   "B": 178
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 6 crew laugh bodies f151-176",
+   "A": 176,
+   "B": 183
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 6 crew laugh bodies f151-176",
+   "A": "linear",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 7 copper pot (3D) f342-349",
+   "A": 342,
+   "B": 331
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 7 copper pot (3D) f342-349",
+   "A": 349,
+   "B": 345
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 8 oil stream over rail f349-388",
+   "A": 349,
+   "B": 342
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 9 sea surface texture f177-391",
+   "A": 177,
+   "B": 180
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 9 sea surface texture f177-391",
+   "A": 391,
+   "B": 388
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 9 sea surface texture f177-391",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 10 sweat drop on captain f394-394",
+   "A": 394,
+   "B": 410
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 10 sweat drop on captain f394-394",
+   "A": "scale pop",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 10 sweat drop on captain f394-394",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 11 chef toque f431-433",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.rot_deg_per_f",
+   "item": "asset 11 chef toque f431-433",
+   "A": 13,
+   "B": 6
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 12 oil stream from tilted copper pot f496-573",
+   "A": 573,
+   "B": 569
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 13 oil splash ring on sea f557-568",
+   "A": 557,
+   "B": 560
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 13 oil splash ring on sea f557-568",
+   "A": "loop cycle",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 13 oil splash ring on sea f557-568",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 14 grappling hook swing + speed-arc lines f569-575",
+   "A": 575,
+   "B": 577
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 14 grappling hook swing + speed-arc lines f569-575",
+   "A": "rigid rotate",
+   "B": "swing"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 14 grappling hook swing + speed-arc lines f569-575",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 16 hook impact sparks on railing f602-607",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 18 ship's wheel f649-682",
+   "A": "linear",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 19 sea surface texture f563-690",
+   "A": 563,
+   "B": 570
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 19 sea surface texture f563-690",
+   "A": 690,
+   "B": 684
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 20 beer foam splash puffs (2D) f711-716",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 21 cannon fuse smoke wisp f728-748",
+   "A": 748,
+   "B": 760
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 21 cannon fuse smoke wisp f728-748",
+   "A": "float/bob",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 22 wave wall behind ship f844-868",
+   "A": 844,
+   "B": 836
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 22 wave wall behind ship f844-868",
+   "A": 868,
+   "B": 858
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 23 ship (broadside) f820-895",
+   "A": 820,
+   "B": 810
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 23 ship (broadside) f820-895",
+   "A": "n/a",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 24 rain streaks f810-899",
+   "A": 899,
+   "B": 902
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 24 rain streaks f810-899",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 24 rain streaks f810-899",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 25 lightning relight (double strobe) f867-878",
+   "A": "particle burst",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 25 lightning relight (double strobe) f867-878",
+   "A": "snap on, ease-out decay",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 26 lightning relight 2 f890-895",
+   "A": "particle burst",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 26 lightning relight 2 f890-895",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 27 sky grade darken f829-831",
+   "A": 829,
+   "B": 811
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 27 sky grade darken f829-831",
+   "A": 831,
+   "B": 845
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 27 sky grade darken f829-831",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 28 spray/steam plume behind rail f897-928",
+   "A": 897,
+   "B": 902
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 28 spray/steam plume behind rail f897-928",
+   "A": 928,
+   "B": 925
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 28 spray/steam plume behind rail f897-928",
+   "A": "stream/flow",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 29 oil stream from pot f974-1105",
+   "A": 974,
+   "B": 964
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 29 oil stream from pot f974-1105",
+   "A": 1105,
+   "B": 1110
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 29 oil stream from pot f974-1105",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 30 oil slick trail on sea f1039-1105",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 31 pot (held, tilted) f929-1099",
+   "A": 929,
+   "B": 964
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 31 pot (held, tilted) f929-1099",
+   "A": 1099,
+   "B": 1104
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 31 pot (held, tilted) f929-1099",
+   "A": "rigid rotate",
+   "B": "wobble/spring"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 31 pot (held, tilted) f929-1099",
+   "A": "n/a",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 32 warm relight ramp f1003-1032",
+   "A": 1003,
+   "B": 991
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 32 warm relight ramp f1003-1032",
+   "A": 1032,
+   "B": 1047
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 32 warm relight ramp f1003-1032",
+   "A": "linear",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 35 swing rope (parrot pirate) f1123-1170",
+   "A": 1123,
+   "B": 1104
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 37 swing rope + pirate f1165-1174",
+   "A": 1165,
+   "B": 1158
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 37 swing rope + pirate f1165-1174",
+   "A": 1174,
+   "B": 1171
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 37 swing rope + pirate f1165-1174",
+   "A": "n/a (continues from before range)",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 38 rain streaks f1165-1287",
+   "A": 1165,
+   "B": 1170
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 38 rain streaks f1165-1287",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 38 rain streaks f1165-1287",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 39 wave wall rising behind the two ships f1188-1281",
+   "A": 1188,
+   "B": 1176
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 39 wave wall rising behind the two ships f1188-1281",
+   "A": 1281,
+   "B": 1288
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 39 wave wall rising behind the two ships f1188-1281",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 40 lightning flash (whole-frame relight) x3 f1182-1272",
+   "A": "on 2 f, dip 1 f, on 2 f, then ~8 f decay",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.on_twos",
+   "item": "asset 40 lightning flash (whole-frame relight) x3 f1182-1272",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 41 two ships f1175-1281",
+   "A": 1175,
+   "B": 1170
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 41 two ships f1175-1281",
+   "A": 1281,
+   "B": 1288
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 41 two ships f1175-1281",
+   "A": "n/a",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 42 pot steam wisps f1288-1497",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 42 pot steam wisps f1288-1497",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 43 porthole storm view (lightning bolts, vi f1293-1372",
+   "A": 1293,
+   "B": 1290
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 43 porthole storm view (lightning bolts, vi f1293-1372",
+   "A": 1372,
+   "B": 1366
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 43 porthole storm view (lightning bolts, vi f1293-1372",
+   "A": "flash 1360-1361 on, 1362 dip, 1363-1364 on, decay",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.on_twos",
+   "item": "asset 43 porthole storm view (lightning bolts, vi f1293-1372",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 44 STORM OIL can appears (opacity fade-in d f1379-1382",
+   "A": 1382,
+   "B": 1384
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 44 STORM OIL can appears (opacity fade-in d f1379-1382",
+   "A": "scale pop",
+   "B": "other"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 44 STORM OIL can appears (opacity fade-in d f1379-1382",
+   "A": "linear opacity ramp ~3 f",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 45 sparkle/glint particles drifting right f f1393-1410",
+   "A": 1393,
+   "B": 1388
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 45 sparkle/glint particles drifting right f f1393-1410",
+   "A": 1410,
+   "B": 1420
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 45 sparkle/glint particles drifting right f f1393-1410",
+   "A": "linear drift",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 46 STORM OIL can set down on the counter f1413-1418",
+   "A": "ease-in-out [uncertain]",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 47 bowl steam / white glow f1415-1456",
+   "A": 1415,
+   "B": 1410
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 47 bowl steam / white glow f1415-1456",
+   "A": 1456,
+   "B": 1460
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 47 bowl steam / white glow f1415-1456",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 47 bowl steam / white glow f1415-1456",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 48 blow arcs under the chef's mouth (3 whit f1464-1497",
+   "A": "fade in 1464-1466",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 49 soup surface: ripple rings + oil spots ( f1498-1552",
+   "A": 1552,
+   "B": 1575
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 49 soup surface: ripple rings + oil spots ( f1498-1552",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 50 soup surface rings/bubbles f1553-1579",
+   "A": 1553,
+   "B": 1541
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 51 pirate-chef ship 'GRAVY BOAT' (3D, toon  f1580-1677",
+   "A": 1580,
+   "B": 1577
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 51 pirate-chef ship 'GRAVY BOAT' (3D, toon  f1580-1677",
+   "A": 1677,
+   "B": 1686
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 52 breaking wave crest with flat white foam f1600-1637",
+   "A": 1600,
+   "B": 1605
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 52 breaking wave crest with flat white foam f1600-1637",
+   "A": 1637,
+   "B": 1645
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 52 breaking wave crest with flat white foam f1600-1637",
+   "A": "wobble/spring",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 53 rain + wind streaks (flat white 2D lines f1580-1937",
+   "A": 1580,
+   "B": 1577
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 53 rain + wind streaks (flat white 2D lines f1580-1937",
+   "A": "particle burst",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 53 rain + wind streaks (flat white 2D lines f1580-1937",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 54 swell lifting the ship (light-blue glowi f1745-1785",
+   "A": 1745,
+   "B": 1752
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 54 swell lifting the ship (light-blue glowi f1745-1785",
+   "A": 1785,
+   "B": 1800
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 54 swell lifting the ship (light-blue glowi f1745-1785",
+   "A": "drive/ride",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 55 oil stream from pot (2 px yellow line) f1760-1806",
+   "A": 1806,
+   "B": 1815
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 56 giant wave behind ship (flat-shaded, das f1797-1820",
+   "A": 1797,
+   "B": 1800
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 56 giant wave behind ship (flat-shaded, das f1797-1820",
+   "A": 1820,
+   "B": 1824
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 56 giant wave behind ship (flat-shaded, das f1797-1820",
+   "A": "ease-in",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 57 wave lip curling over pirate ship f1852-1892",
+   "A": 1852,
+   "B": 1840
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 57 wave lip curling over pirate ship f1852-1892",
+   "A": "stream/flow",
+   "B": "wobble/spring"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 57 wave lip curling over pirate ship f1852-1892",
+   "A": "ease-in",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 58 white crash splash cloud (flat, outlined f1893-1912",
+   "A": 1912,
+   "B": 1937
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 59 spiky yellow burst lines f1900-1904",
+   "A": "scale pop",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 59 spiky yellow burst lines f1900-1904",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 63 splash crowns (flat white zigzag) f1918-1929",
+   "A": "scale pop",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 64 ship debris planks f1911-1922",
+   "A": 1911,
+   "B": 1904
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 64 ship debris planks f1911-1922",
+   "A": 1922,
+   "B": 1925
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 64 ship debris planks f1911-1922",
+   "A": "fall",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 64 ship debris planks f1911-1922",
+   "A": "ease-in",
+   "B": "ease-out"
+  }
+ ]
+}

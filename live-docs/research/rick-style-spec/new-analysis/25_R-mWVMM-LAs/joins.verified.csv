@@ -1,0 +1,13 @@
+start_frame,len_f,type,bridge,source
+26,0,hard,"bomb: 2D hero's hand-rolled bomb (lower centre f25) -> 3D bomb ball filling lower centre f26; same night sky",auto
+266,10,dissolve (shape-matched),"hero at same x/y with bomb raised in hand + moon ring around bomb -> same hero/bomb pose in tent; head and bomb positions overlap",auto
+374,0,hard,"same tent set and same two characters; wide -> over-shoulder close-up (setup change only)",ffmpeg
+474,0,hard,"same tent set, captain moves from mid-ground to foreground (wide -> medium push); same characters",ffmpeg
+543,6,dissolve (shape-matched),"hero sneaking at tent doorway holding lantern (x~0.28 y~0.5) -> hero holding lantern beside sleeping guard at same x/y; lantern glow matched",auto
+573,6,dissolve (shape-matched),"hero head at door gap (x~0.3 y~0.5) -> hero head with white full-moon disc behind at same spot; a round moon ring appears at head position",auto
+590,0,hard,"bomb: ball leaving frame right on hillside (f589) -> ball rolling into camp at centre-left (f590); same night palette",auto
+970,0,hard,"same camp set and same three characters; tight medium of hero -> wide of camp (setup change)",auto
+1064,0,hard,"same camp set; sword-snap shot -> wide high-angle of whole camp around the barrel (new setup)",added
+1174,0,hard,"none: close-up of gold box on barrel -> medium of club soldier with bomb at lower right (bomb prop re-appears at lower right)",auto
+1629,0,hard,"crater with the bomb at lower centre (f1628) -> crater with bomb at lower centre of the new group shot (f1629)",auto
+1736,7,dissolve through white-out (shape-matched),"fireball filling frame (white-out) -> mushroom-cloud explosion at top centre of the rooftop shot; glow-to-glow bridge",auto

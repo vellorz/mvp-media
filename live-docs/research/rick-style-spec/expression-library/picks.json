@@ -1,0 +1,296 @@
+{
+ "picks": {
+  "neutral": [
+   "hc/22_00732_2.png",
+   "hc/24_00111_2.png"
+  ],
+  "deadpan": [
+   "hc/03_01384_0.png",
+   "hc/03_01384_1.png"
+  ],
+  "sleepy": [
+   "hc/03_00352_1.png",
+   "hc/03_01332_0.png"
+  ],
+  "smug": [
+   "hc/03_00024_0.png",
+   "hc/04_01315_0.png"
+  ],
+  "smug_grin": [
+   "hc/03_00752_0.png",
+   "hc/03_01343_1.png"
+  ],
+  "skeptical": [
+   "hc/03_00420_0.png",
+   "hc/03_01334_1.png"
+  ],
+  "side_eye": [
+   "hc/03_00352_1.png",
+   "hc/04_00389_0.png"
+  ],
+  "look_up": [
+   "hc/04_01164_0.png",
+   "hc/24_00021_0.png"
+  ],
+  "look_down": [
+   "hc/22_00412_0.png",
+   "hc/24_00437_1.png"
+  ],
+  "determined": [
+   "hc/04_01371_0.png",
+   "hc/04_00298_0.png"
+  ],
+  "smile": [
+   "hc/12_00382_0.png",
+   "hc/03_00385_0.png"
+  ],
+  "happy": [
+   "hc/03_00791_0.png",
+   "hc/03_00018_0.png"
+  ],
+  "content": [
+   "hc/04_01349_0.png",
+   "hc/12_00378_0.png"
+  ],
+  "laugh": [
+   "hc/04_00685_0.png",
+   "hc/12_00416_1.png"
+  ],
+  "cry_laugh": [
+   "hc/14_00195_0.png",
+   "hc/14_00195_2.png"
+  ],
+  "grin": [
+   "hc/03_00352_0.png",
+   "hc/03_01349_1.png"
+  ],
+  "open_smile": [
+   "hc/03_00092_0.png",
+   "hc/12_00492_0.png"
+  ],
+  "manic_grin": [
+   "hc/03_00392_0.png",
+   "hc/03_01640_0.png"
+  ],
+  "wink": [
+   "hc/04_00719_0.png",
+   "hc/24_00414_1.png"
+  ],
+  "wink_grin": [
+   "hc/03_00336_0.png",
+   "hc/04_00790_0.png"
+  ],
+  "proud": [
+   "hc/04_00393_0.png",
+   "hc/14_00195_0.png"
+  ],
+  "cool_shades": [
+   "hc/F_24_00625.png",
+   "hc/F_24_00630.png"
+  ],
+  "tongue": [
+   "hc/22_00420_1.png",
+   "hc/22_00420_0.png"
+  ],
+  "surprise": [
+   "hc/04_00726_1.png",
+   "hc/04_00320_1.png"
+  ],
+  "shock": [
+   "hc/03_01619_0.png",
+   "hc/04_01164_0.png"
+  ],
+  "startle": [
+   "hc/03_00877_0.png",
+   "hc/14_00569_0.png"
+  ],
+  "worried": [
+   "hc/03_00883_0.png",
+   "hc/03_01134_0.png"
+  ],
+  "nervous": [
+   "hc/03_01615_0.png",
+   "hc/12_00175_2.png"
+  ],
+  "panic": [
+   "hc/12_00854_2.png",
+   "hc/14_00143_0.png"
+  ],
+  "stunned": [
+   "hc/12_00198_1.png",
+   "hc/12_00834_2.png"
+  ],
+  "dazed": [
+   "hc/03_01618_0.png",
+   "hc/04_00628_0.png"
+  ],
+  "hypnotized": [
+   "hc/F_24_01589.png",
+   "hc/F_24_01621.png"
+  ],
+  "sad": [
+   "hc/22_01781_0.png",
+   "hc/14_00168_1.png"
+  ],
+  "sad_tears": [
+   "hc/14_00708_0.png",
+   "hc/14_00168_0.png"
+  ],
+  "sigh": [
+   "hc/12_00839_0.png",
+   "hc/24_01033_0.png"
+  ],
+  "frown": [
+   "hc/03_00411_0.png",
+   "hc/14_00168_0.png"
+  ],
+  "annoyed": [
+   "hc/03_00873_0.png",
+   "hc/12_01439_0.png"
+  ],
+  "closed_annoyed": [
+   "hc/03_01019_0.png",
+   "hc/12_00831_2.png"
+  ],
+  "stern": [
+   "hc/12_00084_0.png",
+   "hc/14_00101_0.png"
+  ],
+  "angry": [
+   "hc/03_00470_0.png",
+   "hc/04_00338_1.png"
+  ],
+  "angry_squint": [
+   "hc/03_01400_0.png",
+   "hc/22_00631_0.png"
+  ],
+  "shout": [
+   "hc/04_00225_1.png",
+   "hc/04_00427_1.png"
+  ],
+  "rage": [
+   "hc/03_00506_0.png",
+   "hc/22_00760_0.png"
+  ],
+  "rage_red": [
+   "hc/F_24_00883.png",
+   "hc/03_00514_0.png"
+  ],
+  "squeeze": [
+   "hc/03_00094_0.png",
+   "hc/04_00223_1.png"
+  ],
+  "wince": [
+   "hc/03_00916_0.png",
+   "hc/12_00196_2.png"
+  ],
+  "squint": [
+   "hc/03_00392_2.png",
+   "hc/04_01455_0.png"
+  ],
+  "asleep": [
+   "hc/14_00539_0.png",
+   "hc/14_00998_0.png"
+  ],
+  "whistle": [
+   "hc/03_00000_0.png",
+   "hc/F_03_00015.png"
+  ],
+  "blink": [
+   "hc/03_01382_0.png",
+   "hc/03_01382_1.png"
+  ],
+  "hypnotized_lids": [
+   "hc/F_24_01621.png",
+   "hc/F_24_01589.png"
+  ]
+ },
+ "inferred": {
+  "sad_tears": "Rick shows tears only on cry-laugh; sad version inferred",
+  "sleepy": "tired half-lid, 2 labels",
+  "determined": "2 labels",
+  "tongue": "1 label (#22)",
+  "rage_red": "1 label (#24)"
+ },
+ "evid": {
+  "startle": "startle_tiny",
+  "proud": "blush",
+  "closed_annoyed": "eyes_closed_annoyed"
+ },
+ "evidence": {
+  "neutral": "Rick: 8 labels in videos #03, #12, #14, #22, #24",
+  "deadpan": "Rick: 61 labels in videos #03, #04, #10, #12, #14, #22, #24",
+  "sleepy": "Rick: 2 labels in videos #03",
+  "smug": "Rick: 26 labels in videos #03, #04, #12, #14, #22, #24",
+  "smug_grin": "Rick: 9 labels in videos #03, #04, #24",
+  "skeptical": "Rick: 28 labels in videos #03, #04, #10, #12, #14, #22, #24",
+  "side_eye": "Rick: 23 labels in videos #03, #04, #10, #12, #14, #22, #24",
+  "look_up": "Rick: 4 labels in videos #04, #10, #22, #24",
+  "look_down": "Rick: 6 labels in videos #03, #10, #12, #22, #24",
+  "determined": "Rick: 2 labels in videos #04, #24",
+  "smile": "Rick: 11 labels in videos #10, #12",
+  "happy": "Rick: 18 labels in videos #03, #10, #12, #22, #24",
+  "content": "Rick: 6 labels in videos #04, #12, #14, #24",
+  "laugh": "Rick: 14 labels in videos #04, #12, #14, #24",
+  "cry_laugh": "Rick: 6 labels in videos #14",
+  "grin": "Rick: 20 labels in videos #03, #04, #10, #14, #22, #24",
+  "open_smile": "Rick: 4 labels in videos #03, #12, #14, #22",
+  "manic_grin": "Rick: 7 labels in videos #03, #10, #12",
+  "wink": "Rick: 4 labels in videos #04, #14, #24",
+  "wink_grin": "Rick: 5 labels in videos #03, #04, #22",
+  "proud": "Rick: 8 labels in videos #04, #10, #12, #14",
+  "cool_shades": "Rick: 3 labels in videos #24",
+  "tongue": "Rick: 1 labels in videos #22",
+  "surprise": "Rick: 15 labels in videos #04, #10, #14, #22",
+  "shock": "Rick: 13 labels in videos #03, #04, #22, #24",
+  "startle": "Rick: 4 labels in videos #03, #10, #24",
+  "worried": "Rick: 13 labels in videos #03, #04, #10, #12, #22",
+  "nervous": "Rick: 10 labels in videos #03, #10, #12, #14, #24",
+  "panic": "Rick: 8 labels in videos #10, #12, #14, #22, #24",
+  "stunned": "Rick: 6 labels in videos #12, #14",
+  "dazed": "Rick: 8 labels in videos #03, #04, #10, #14, #22, #24",
+  "hypnotized": "Rick: 3 labels in videos #24",
+  "hypnotized_lids": "Rick: #24 f1622 (lids lower over the hypnotized eyes)",
+  "sad": "Rick: 8 labels in videos #12, #14, #22",
+  "sad_tears": "Rick: 7 labels in videos #14",
+  "sigh": "Rick: 2 labels in videos #12, #24",
+  "frown": "Rick: 9 labels in videos #03, #04, #10, #12, #14",
+  "annoyed": "Rick: 8 labels in videos #03, #12, #14, #24",
+  "closed_annoyed": "Rick: 2 labels in videos #03, #12",
+  "stern": "Rick: 17 labels in videos #12, #14, #22, #24",
+  "angry": "Rick: 8 labels in videos #03, #04, #14, #22",
+  "angry_squint": "Rick: 7 labels in videos #03, #04, #22",
+  "shout": "Rick: 12 labels in videos #04, #10, #14, #22",
+  "rage": "Rick: 6 labels in videos #03, #22, #24",
+  "rage_red": "Rick: 1 labels in videos #24",
+  "squeeze": "Rick: 7 labels in videos #03, #04, #10, #14",
+  "wince": "Rick: 10 labels in videos #03, #10, #12, #14, #24",
+  "squint": "Rick: 15 labels in videos #03, #04, #12, #14, #22",
+  "asleep": "Rick: 9 labels in videos #10, #14, #22, #24",
+  "whistle": "Rick: 3 labels in videos #03",
+  "blink": "Rick: 53 labels in videos #03, #04, #10, #12, #14, #22, #24"
+ },
+ "whole": [
+  [
+   "xlib_man",
+   "smug"
+  ],
+  [
+   "xlib_woman",
+   "cry_laugh"
+  ],
+  [
+   "gramps",
+   "shock"
+  ],
+  [
+   "radioman",
+   "rage"
+  ]
+ ],
+ "whole_refs": [
+  "ref/03_00024.png",
+  "ref6/14_00195.png",
+  "ref6/24_00883.png"
+ ]
+}

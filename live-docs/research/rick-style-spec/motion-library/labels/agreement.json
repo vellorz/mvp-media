@@ -1,0 +1,223 @@
+{
+ "strips": 70,
+ "usable_both": 63,
+ "head": {
+  "presence_agree": "53/63",
+  "pct": 84,
+  "both_moved": 20,
+  "start_n": 20,
+  "start_pm1": 80,
+  "start_pm2": 80
+ },
+ "arms": {
+  "presence_agree": "56/63",
+  "pct": 89,
+  "both_moved": 29,
+  "start_n": 29,
+  "start_pm1": 83,
+  "start_pm2": 90
+ },
+ "torso": {
+  "presence_agree": "55/63",
+  "pct": 87,
+  "both_moved": 15,
+  "start_n": 15,
+  "start_pm1": 80,
+  "start_pm2": 80
+ },
+ "legs": {
+  "presence_agree": "60/63",
+  "pct": 95,
+  "both_moved": 5,
+  "start_n": 5,
+  "start_pm1": 100,
+  "start_pm2": 100
+ },
+ "leader_agree": "41/63 = 65%",
+ "head_type_agree": "9/20",
+ "arm_pose_overlap": "21/29",
+ "arm_motion_counts": {
+  "snap": 9,
+  "tween": 65,
+  "cycle": 7
+ },
+ "offsets": {
+  "arms->head": {
+   "n": 29,
+   "median": 0,
+   "within2": 62
+  },
+  "head->torso": {
+   "n": 27,
+   "median": 0,
+   "within2": 85
+  },
+  "arms->torso": {
+   "n": 24,
+   "median": 1.0,
+   "within2": 75
+  },
+  "head->legs": {
+   "n": 8,
+   "median": 2.5,
+   "within2": 25
+  },
+  "arms->legs": {
+   "n": 6,
+   "median": 0.0,
+   "within2": 67
+  },
+  "legs->torso": {
+   "n": 7,
+   "median": 0,
+   "within2": 71
+  }
+ },
+ "multi_part_events(of 2x usable)": "47/126",
+ "frozen_counts": {
+  "head": 26,
+  "torso": 72,
+  "legs": 52,
+  "arms": 28
+ },
+ "leaders": {
+  "arm": 38,
+  "head": 27,
+  "single_part": 35,
+  "simultaneous": 17,
+  "torso": 5,
+  "legs": 4
+ },
+ "poses": [
+  [
+   "hold_prop",
+   10
+  ],
+  [
+   "rest",
+   9
+  ],
+  [
+   "reach",
+   9
+  ],
+  [
+   "grab",
+   9
+  ],
+  [
+   "swing",
+   7
+  ],
+  [
+   "lift",
+   7
+  ],
+  [
+   "point_out",
+   7
+  ],
+  [
+   "up",
+   4
+  ],
+  [
+   "throw",
+   3
+  ],
+  [
+   "raise",
+   2
+  ],
+  [
+   "wave",
+   2
+  ],
+  [
+   "belly",
+   2
+  ],
+  [
+   "dip",
+   2
+  ],
+  [
+   "point_up",
+   2
+  ],
+  [
+   "palm",
+   2
+  ],
+  [
+   "clap",
+   1
+  ],
+  [
+   "chin",
+   1
+  ],
+  [
+   "flail",
+   1
+  ],
+  [
+   "hands_on_head",
+   1
+  ]
+ ],
+ "torso_types": {
+  "none": 88,
+  "lean_back": 8,
+  "turn": 3,
+  "bob": 5,
+  "other": 5,
+  "lean_side": 9,
+  "lean_fwd": 6,
+  "dip": 1,
+  "stretch": 1
+ },
+ "legs_types": {
+  "still": 31,
+  "none": 82,
+  "walk": 1,
+  "sit": 4,
+  "knee_bend": 2,
+  "other": 1,
+  "step": 3,
+  "run": 2
+ },
+ "head_types": {
+  "none": 76,
+  "tilt": 28,
+  "snap": 6,
+  "other": 7,
+  "inbetween1": 3,
+  "graded": 5,
+  "look_away_back": 1
+ },
+ "arm_anticip": "9/81",
+ "arm_settle": "0/81",
+ "arm_dur_median": 3,
+ "one_arm_share": "49/65",
+ "torso_deg": [
+  10,
+  10,
+  10,
+  10,
+  10,
+  10,
+  10,
+  15,
+  15,
+  15,
+  15,
+  20,
+  25,
+  25,
+  30,
+  30,
+  180,
+  180
+ ]
+}

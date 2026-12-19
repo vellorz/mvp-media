@@ -1,0 +1,380 @@
+{
+ "other": {
+  "n": 34,
+  "travel_f_median": 7.75,
+  "p10": 4.0,
+  "p90": 23.0,
+  "ms_median": 258,
+  "easing": "ease-out",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "lower arm",
+   "upper arm"
+  ],
+  "squash_yes": 7,
+  "anticip_yes": 10,
+  "overshoot_yes": 4,
+  "n_labels": 68
+ },
+ "lift": {
+  "n": 12,
+  "travel_f_median": 6.0,
+  "p10": 4.5,
+  "p90": 18.0,
+  "ms_median": 200,
+  "easing": "ease-out",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "lower arm",
+   "hand",
+   "head"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 1,
+  "n_labels": 25
+ },
+ "turn": {
+  "n": 11,
+  "travel_f_median": 4.5,
+  "p10": 3.5,
+  "p90": 7.5,
+  "ms_median": 150,
+  "easing": "linear",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "torso",
+   "lower arm"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 2,
+  "overshoot_yes": 0,
+  "n_labels": 22
+ },
+ "talk": {
+  "n": 11,
+  "travel_f_median": 7.5,
+  "p10": 3.5,
+  "p90": 46.5,
+  "ms_median": 250,
+  "easing": "ease-out",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "lower arm",
+   "hand"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 1,
+  "n_labels": 22
+ },
+ "react": {
+  "n": 11,
+  "travel_f_median": 5.0,
+  "p10": 4.5,
+  "p90": 14.0,
+  "ms_median": 167,
+  "easing": "ease-out",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "torso",
+   "lower arm"
+  ],
+  "squash_yes": 3,
+  "anticip_yes": 0,
+  "overshoot_yes": 1,
+  "n_labels": 22
+ },
+ "stand": {
+  "n": 10,
+  "travel_f_median": 7.25,
+  "p10": 3.0,
+  "p90": 11.0,
+  "ms_median": 242,
+  "easing": "ease-out",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "torso",
+   "leg"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 0,
+  "n_labels": 20
+ },
+ "emote": {
+  "n": 9,
+  "travel_f_median": 7.0,
+  "p10": 4.0,
+  "p90": 47.0,
+  "ms_median": 233,
+  "easing": "ease-out",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "lower arm",
+   "head",
+   "upper arm"
+  ],
+  "squash_yes": 3,
+  "anticip_yes": 1,
+  "overshoot_yes": 4,
+  "n_labels": 18
+ },
+ "point": {
+  "n": 9,
+  "travel_f_median": 5.0,
+  "p10": 3.0,
+  "p90": 24.0,
+  "ms_median": 167,
+  "easing": "ease-out",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "lower arm",
+   "head",
+   "hand"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 1,
+  "n_labels": 18
+ },
+ "hold": {
+  "n": 9,
+  "travel_f_median": 46.5,
+  "p10": 5.0,
+  "p90": 47.0,
+  "ms_median": 1550,
+  "easing": "linear",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "torso",
+   "upper arm"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 1,
+  "n_labels": 18
+ },
+ "walk": {
+  "n": 8,
+  "travel_f_median": 14.0,
+  "p10": 4.0,
+  "p90": 47.0,
+  "ms_median": 467,
+  "easing": "linear",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "leg",
+   "torso"
+  ],
+  "squash_yes": 1,
+  "anticip_yes": 0,
+  "overshoot_yes": 0,
+  "n_labels": 16
+ },
+ "pull": {
+  "n": 8,
+  "travel_f_median": 9.0,
+  "p10": 5.0,
+  "p90": 47.0,
+  "ms_median": 300,
+  "easing": "linear",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "upper arm",
+   "lower arm"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 2,
+  "overshoot_yes": 0,
+  "n_labels": 16
+ },
+ "fall": {
+  "n": 7,
+  "travel_f_median": 10.5,
+  "p10": 7.5,
+  "p90": 20.5,
+  "ms_median": 350,
+  "easing": "ease-in",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "leg",
+   "torso",
+   "upper arm"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 3,
+  "overshoot_yes": 2,
+  "n_labels": 14
+ },
+ "throw": {
+  "n": 6,
+  "travel_f_median": 8.0,
+  "p10": 4.0,
+  "p90": 13.0,
+  "ms_median": 267,
+  "easing": "ease-in",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "upper arm",
+   "hand",
+   "lower arm"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 6,
+  "overshoot_yes": 0,
+  "n_labels": 12
+ },
+ "recoil": {
+  "n": 4,
+  "travel_f_median": 9.75,
+  "p10": 1.0,
+  "p90": 14.5,
+  "ms_median": 325,
+  "easing": "snap",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "clothing",
+   "torso"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 0,
+  "n_labels": 8
+ },
+ "sit": {
+  "n": 3,
+  "travel_f_median": 6.5,
+  "p10": 6.0,
+  "p90": 6.5,
+  "ms_median": 217,
+  "easing": "ease-out",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "torso",
+   "leg"
+  ],
+  "squash_yes": 1,
+  "anticip_yes": 1,
+  "overshoot_yes": 2,
+  "n_labels": 6
+ },
+ "drop": {
+  "n": 3,
+  "travel_f_median": 13.5,
+  "p10": 7.0,
+  "p90": 17.5,
+  "ms_median": 450,
+  "easing": "ease-in",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "lower arm",
+   "head",
+   "hand"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 1,
+  "overshoot_yes": 0,
+  "n_labels": 6
+ },
+ "push": {
+  "n": 2,
+  "travel_f_median": 13.5,
+  "p10": 11.5,
+  "p90": 15.5,
+  "ms_median": 450,
+  "easing": "ease-in-out",
+  "construction": "tweened",
+  "top_limbs": [
+   "upper arm",
+   "lower arm",
+   "hand"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 1,
+  "n_labels": 4
+ },
+ "catch": {
+  "n": 2,
+  "travel_f_median": 3.25,
+  "p10": 3.0,
+  "p90": 3.5,
+  "ms_median": 108,
+  "easing": "ease-out",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "upper arm",
+   "lower arm",
+   "hand"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 0,
+  "n_labels": 4
+ },
+ "run": {
+  "n": 1,
+  "travel_f_median": 47.0,
+  "p10": 47.0,
+  "p90": 47.0,
+  "ms_median": 1567,
+  "easing": "ease-in",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "leg",
+   "torso",
+   "head"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 0,
+  "n_labels": 2
+ },
+ "stumble": {
+  "n": 1,
+  "travel_f_median": 12.0,
+  "p10": 12.0,
+  "p90": 12.0,
+  "ms_median": 400,
+  "easing": "linear",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "leg",
+   "foot",
+   "torso"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 0,
+  "n_labels": 2
+ },
+ "carry": {
+  "n": 1,
+  "travel_f_median": 14.5,
+  "p10": 14.5,
+  "p90": 14.5,
+  "ms_median": 483,
+  "easing": "ease-in-out",
+  "construction": "2D cutout",
+  "top_limbs": [
+   "head",
+   "torso",
+   "lower arm"
+  ],
+  "squash_yes": 0,
+  "anticip_yes": 0,
+  "overshoot_yes": 0,
+  "n_labels": 2
+ }
+}

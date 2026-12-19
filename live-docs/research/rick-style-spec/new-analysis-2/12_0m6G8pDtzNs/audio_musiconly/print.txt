@@ -1,0 +1,199 @@
+{
+ "label": "12_0m6G8pDtzNs",
+ "loudness": {
+  "mix": {
+   "I_LUFS": -14.1,
+   "LRA_LU": 1.8,
+   "true_peak_dBTP": -2.1
+  },
+  "vo_stem_I_LUFS": -14.23,
+  "music_stem_I_LUFS": -31.5,
+  "sfx_stem_I_LUFS": -36.05,
+  "sfx_active_share": 0.261
+ },
+ "music_to_vo_gap_dB": {
+  "mean": 18.61,
+  "median": 19.06,
+  "min": 8.49,
+  "max": 22.78,
+  "std": 2.57,
+  "by_integrated": 17.27
+ },
+ "music_level_stability": {
+  "std_dB": 2.42,
+  "range_dB": 13.9,
+  "max_step_per_0p5s_dB": 4.56
+ },
+ "ducking": {
+  "vo_active_share": 0.944,
+  "music_dB_while_vo": -38.25,
+  "music_dB_in_vo_gaps": -37.87,
+  "envelope_correlation_vo_vs_music": -0.014,
+  "duck_depth_dB": 0.38,
+  "note": "duck_depth > +3 dB with negative correlation = audible ducking/pumping; near 0 = constant bed. On separated stems, VO bleed into the music stem biases depth toward 0 or negative [uncertain +/-2 dB]."
+ },
+ "tempo": {
+  "bpm_beat_track": 103.4,
+  "bpm_tempogram_mean": 103.4,
+  "half_time": 51.7,
+  "double_time": 206.7,
+  "beats": 105,
+  "inter_beat_std_ms": 26.7,
+  "bpm_per_10s": [
+   [
+    0,
+    103.4
+   ],
+   [
+    10,
+    107.7
+   ],
+   [
+    20,
+    107.7
+   ],
+   [
+    30,
+    103.4
+   ],
+   [
+    40,
+    107.7
+   ],
+   [
+    50,
+    103.4
+   ]
+  ],
+  "bpm_change": "see bpm_per_10s (may be octave jumps of the estimator) [uncertain]",
+  "note": "octave ambiguity (x2 / /2) is inherent; the pulse felt is the value nearest 80-160"
+ },
+ "key": {
+  "best": "D minor",
+  "score": 0.829,
+  "second": "D major",
+  "second_score": 0.55,
+  "confidence": "ok"
+ },
+ "timbre": {
+  "energy_share": {
+   "sub_lt60": 0.162,
+   "bass_60_250": 0.469,
+   "lowmid_250_1k": 0.238,
+   "mid_1k_4k": 0.109,
+   "high_gt4k": 0.021
+  },
+  "spectral_centroid_hz": 1563.0,
+  "percussive_to_harmonic_energy": 0.804,
+  "spectral_flatness": 0.0065,
+  "note": "instrument names cannot be measured from these numbers; instrumentation lines in the reports are [uncertain] unless stated otherwise"
+ },
+ "onsets": {
+  "n": 203,
+  "per_s": 3.35,
+  "strong_n": 41,
+  "strong_per_10s": 6.77
+ },
+ "sfx_candidates": {
+  "strong_onsets_off_16th_grid": 2,
+  "per_10s": 0.33,
+  "times_s": [
+   18.2,
+   49.2
+  ],
+  "tag": "[heuristic] music and SFX share one stem; listen-check needed"
+ },
+ "first_3s": {
+  "music_dB_0-0.25s": -33.9,
+  "music_dB_0.25-0.5s": -30.2,
+  "music_dB_0.5-1s": -34.3,
+  "music_dB_1-2s": -27.0,
+  "music_dB_2-3s": -35.7,
+  "music_median_dB_whole": -38.2,
+  "first_music_onset_s": 0.07,
+  "time_music_reaches_median_minus3dB_s": 0.023,
+  "first_strong_onset_s": 0.07,
+  "vo_first_sound_s": 0.09
+ },
+ "sync": {
+  "tolerance": "+/-2 frames (0.067 s); lift = hit share / chance share (200 random time shifts); lift ~1 = no sync",
+  "join_mid_to_beat": {
+   "n": 19,
+   "within_2f": 0.211,
+   "chance": 0.234,
+   "lift": 0.9,
+   "median_abs_offset_f": 4.3
+  },
+  "join_start_to_beat": {
+   "n": 19,
+   "within_2f": 0.263,
+   "chance": 0.226,
+   "lift": 1.16,
+   "median_abs_offset_f": 3.1
+  },
+  "join_mid_to_strong_onset": {
+   "n": 19,
+   "within_2f": 0.158,
+   "chance": 0.087,
+   "lift": 1.81,
+   "median_abs_offset_f": 5.1
+  },
+  "join_start_to_strong_onset": {
+   "n": 19,
+   "within_2f": 0.316,
+   "chance": 0.089,
+   "lift": 3.53,
+   "median_abs_offset_f": 7.6
+  },
+  "join_mid_to_any_onset": {
+   "n": 19,
+   "within_2f": 0.474,
+   "chance": 0.433,
+   "lift": 1.09,
+   "median_abs_offset_f": 2.1
+  },
+  "camera_event_to_strong_onset": {
+   "n": 84,
+   "within_2f": 0.119,
+   "chance": 0.09,
+   "lift": 1.32,
+   "median_abs_offset_f": 13.6
+  },
+  "camera_event_to_beat": {
+   "n": 84,
+   "within_2f": 0.31,
+   "chance": 0.236,
+   "lift": 1.31,
+   "median_abs_offset_f": 4.0
+  },
+  "object_event_to_strong_onset": {
+   "n": 96,
+   "within_2f": 0.073,
+   "chance": 0.092,
+   "lift": 0.8,
+   "median_abs_offset_f": 13.7
+  },
+  "caption_swap_to_beat": {
+   "n": 182,
+   "within_2f": 0.253,
+   "chance": 0.231,
+   "lift": 1.09,
+   "median_abs_offset_f": 4.2
+  },
+  "caption_swap_to_strong_onset": {
+   "n": 182,
+   "within_2f": 0.082,
+   "chance": 0.09,
+   "lift": 0.92,
+   "median_abs_offset_f": 16.8
+  },
+  "join_mid_to_low_impact": null,
+  "join_mid_to_sfx_candidate": {
+   "n": 19,
+   "within_2f": 0.0,
+   "chance": 0.005,
+   "lift": 0.0,
+   "median_abs_offset_f": 196.6
+  }
+ }
+}

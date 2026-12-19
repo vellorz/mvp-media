@@ -1,0 +1,1254 @@
+{
+ "video": "04_Mz72MuPgnGY",
+ "range": [
+  777,
+  1164
+ ],
+ "frames_viewed": 388,
+ "sheets_opened": [
+  "sheet_f0745-0768.jpg",
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg",
+  "sheet_f0817-0840.jpg",
+  "sheet_f0841-0864.jpg",
+  "sheet_f0865-0888.jpg",
+  "sheet_f0889-0912.jpg",
+  "sheet_f0913-0936.jpg",
+  "sheet_f0937-0960.jpg",
+  "sheet_f0961-0984.jpg",
+  "sheet_f0985-1008.jpg",
+  "sheet_f1009-1032.jpg",
+  "sheet_f1033-1056.jpg",
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg",
+  "sheet_f1105-1128.jpg",
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 810,
+   "len_f": 10,
+   "type": "match dissolve",
+   "bridge": "ship -> ship at screen centre (y offset ~18 % H, partial match)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 896,
+   "len_f": 4,
+   "type": "dissolve",
+   "bridge": "mast/hull centre -> wheel post centre (weak)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 923,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "officer head at left -> chef head at left (loose position match)",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 1100,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "own ship (aerial) -> pirate ship hull",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1168,
+   "len_f": 7,
+   "type": "dissolve",
+   "bridge": "pirate head/green lantern -> distant ships with cyan glow (weak; ends after range)",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 777,
+   "end_frame": 819,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 33,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 810,
+   "end_frame": 899,
+   "complete_in_range": true,
+   "hold_frames": 1,
+   "moving_frames": 75,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 896,
+   "end_frame": 928,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 23,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 923,
+   "end_frame": 1105,
+   "complete_in_range": true,
+   "hold_frames": 21,
+   "moving_frames": 150,
+   "depth_layers": 4,
+   "parallax_ratio": 1.2
+  },
+  {
+   "start_frame": 1100,
+   "end_frame": 1174,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 62,
+   "depth_layers": 4,
+   "parallax_ratio": 4.0
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 777,
+   "start_f": 777,
+   "end_f": 783,
+   "type": "drift (slow push-in)",
+   "scale_ratio": 1.016,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": 0.3,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 777,
+   "start_f": 784,
+   "end_f": 809,
+   "type": "compound: crash push-in + crane up over captain and rail, glide to ship",
+   "scale_ratio": 1.54,
+   "pan_pct_w": 5.3,
+   "tilt_pct_w": 48.3,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 810,
+   "start_f": 820,
+   "end_f": 895,
+   "type": "compound drift (pan left + tilt up, slow)",
+   "scale_ratio": 1.01,
+   "pan_pct_w": -3.96,
+   "tilt_pct_w": -3.64,
+   "easing": "linear",
+   "follows": "ship (floats with it)"
+  },
+  {
+   "shot_start": 896,
+   "start_f": 897,
+   "end_f": 925,
+   "type": "push-in",
+   "scale_ratio": 1.311,
+   "pan_pct_w": 0.27,
+   "tilt_pct_w": 0.94,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 923,
+   "start_f": 926,
+   "end_f": 959,
+   "type": "truck/arc right (orbit)",
+   "scale_ratio": 1.0,
+   "pan_pct_w": 13.0,
+   "tilt_pct_w": null,
+   "easing": "linear",
+   "follows": "chef"
+  },
+  {
+   "shot_start": 923,
+   "start_f": 960,
+   "end_f": 986,
+   "type": "orbit with Dutch roll",
+   "scale_ratio": 0.94,
+   "pan_pct_w": 21.0,
+   "tilt_pct_w": null,
+   "easing": "ease-in-out",
+   "follows": "chef"
+  },
+  {
+   "shot_start": 923,
+   "start_f": 1005,
+   "end_f": 1028,
+   "type": "hold (drift < 0.06 %W/f)",
+   "scale_ratio": 1.0,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "n/a",
+   "follows": null
+  },
+  {
+   "shot_start": 923,
+   "start_f": 1029,
+   "end_f": 1099,
+   "type": "crane up + pull-out to top-down aerial",
+   "scale_ratio": 0.276,
+   "pan_pct_w": 47.36,
+   "tilt_pct_w": 37.73,
+   "easing": "ease-out",
+   "follows": "oil slick"
+  },
+  {
+   "shot_start": 1100,
+   "start_f": 1102,
+   "end_f": 1161,
+   "type": "push-in + pan left + tilt (tracking shot)",
+   "scale_ratio": 2.365,
+   "pan_pct_w": -56.04,
+   "tilt_pct_w": 24.54,
+   "easing": "ease-in-out",
+   "follows": "blue-bandana pirate"
+  },
+  {
+   "shot_start": 1100,
+   "start_f": 1162,
+   "end_f": 1170,
+   "type": "pan right + tilt up into dissolve",
+   "scale_ratio": 1.0,
+   "pan_pct_w": 7.5,
+   "tilt_pct_w": -3.4,
+   "easing": "ease-in",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "captain (red coat, bicorne + plume)",
+   "first_frame": 745,
+   "measure_frame": 780,
+   "H_px": 328,
+   "head_aspect": 0.8,
+   "outline_px": 8,
+   "torso_h_H": 0.9,
+   "torso_w_H": 0.88,
+   "leg_len_H": 1.25,
+   "total_h_H": 3.07,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": 17,
+   "eye_size_pct_H": 7.0,
+   "eye_spacing_pct_H": null,
+   "fingers": true,
+   "shading": "flat head; costume flat + one soft highlight stripe; contact shadow",
+   "palette": {
+    "head": "#fffdfb",
+    "outline": "#2a131f",
+    "torso": "#b01224",
+    "legs": "#1b0f14"
+   }
+  },
+  {
+   "label": "chef (white toque, apron)",
+   "first_frame": 923,
+   "measure_frame": 1000,
+   "H_px": 245,
+   "head_aspect": 0.79,
+   "outline_px": null,
+   "torso_h_H": 1.0,
+   "torso_w_H": 0.75,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "rigid card",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 13.0,
+   "eye_spacing_pct_H": 26.5,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fffcfd",
+    "outline": "#321b24",
+    "torso": "#ece8f4",
+    "legs": "#1c0f14"
+   }
+  },
+  {
+   "label": "yellow-coat sailor (sou'wester)",
+   "first_frame": 941,
+   "measure_frame": 950,
+   "H_px": 255,
+   "head_aspect": 0.58,
+   "outline_px": 7.5,
+   "torso_h_H": 0.92,
+   "torso_w_H": 0.71,
+   "leg_len_H": 1.1,
+   "total_h_H": 2.7,
+   "arm_class": "rigid card",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": 10,
+   "foot_pct_H": 20,
+   "eye_size_pct_H": 19,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + soft gloss on coat",
+   "palette": {
+    "head": "#fffafb",
+    "outline": "#442426",
+    "torso": "#e8c22a",
+    "legs": "#2a1a1a"
+   }
+  },
+  {
+   "label": "red-bandana sailor (teal shirt)",
+   "first_frame": 897,
+   "measure_frame": 910,
+   "H_px": 193,
+   "head_aspect": 0.65,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 4.7,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fffcfd",
+    "outline": "#19141c",
+    "torso": "#2fb5a0",
+    "legs": "#1a1414"
+   }
+  },
+  {
+   "label": "blue officer (tricorn, mustache)",
+   "first_frame": 897,
+   "measure_frame": 910,
+   "H_px": 134,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fffcfd",
+    "outline": "#1a1420",
+    "torso": "#2a3f9a",
+    "legs": "#1a1414"
+   }
+  },
+  {
+   "label": "blue-bandana pirate (orange shirt)",
+   "first_frame": 1104,
+   "measure_frame": 1150,
+   "H_px": 219,
+   "head_aspect": 0.73,
+   "outline_px": null,
+   "torso_h_H": 1.0,
+   "torso_w_H": 0.75,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat head; soft gradient on shirt",
+   "palette": {
+    "head": "#fffafd",
+    "outline": "#26142c",
+    "torso": "#e8873a",
+    "legs": "#2a1a1a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 777,
+   "character": "captain",
+   "class": "point",
+   "start_f": 788,
+   "end_f": 788,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "raised pointing hand gone at f788 (lowered or occluded, uncertain)"
+  },
+  {
+   "shot_start": 777,
+   "character": "captain",
+   "class": "talk-gesture",
+   "start_f": 777,
+   "end_f": 790,
+   "anticipation_f": 0,
+   "travel_f": 14,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "face/mouth only, body rigid; lip-sync on quoted line"
+  },
+  {
+   "shot_start": 923,
+   "character": "yellow-coat sailor",
+   "class": "walk",
+   "start_f": 941,
+   "end_f": 952,
+   "anticipation_f": 0,
+   "travel_f": 12,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 7,
+   "squash_stretch": null,
+   "cadence_f": 4,
+   "poses_per_step": 2,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "enters from frame right toward chef; cadence/poses uncertain (~3 steps, edge-cut)"
+  },
+  {
+   "shot_start": 923,
+   "character": "yellow-coat sailor",
+   "class": "reach/grab",
+   "start_f": 953,
+   "end_f": 953,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "clings to chef; face swap on same frame"
+  },
+  {
+   "shot_start": 923,
+   "character": "chef",
+   "class": "hold",
+   "start_f": 929,
+   "end_f": 1099,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "holds tilted pot over rail for 171 f; arms straight sticks"
+  },
+  {
+   "shot_start": 1100,
+   "character": "blue-bandana pirate",
+   "class": "jump",
+   "start_f": 1134,
+   "end_f": 1146,
+   "anticipation_f": 0,
+   "travel_f": 12,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": 130,
+   "torso_tilt_deg": 32,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "launches onto rope; torso rotates as rigid card 0->~30-35 deg while translating up-right; rope gripped f1137"
+  },
+  {
+   "shot_start": 1100,
+   "character": "blue-bandana pirate",
+   "class": "ride",
+   "start_f": 1146,
+   "end_f": 1170,
+   "anticipation_f": 0,
+   "travel_f": 24,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": 130,
+   "torso_tilt_deg": 35,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "pose held while swinging; only face changes"
+  },
+  {
+   "shot_start": 1100,
+   "character": "lookout pirate (ratlines)",
+   "class": "climb",
+   "start_f": 1105,
+   "end_f": 1133,
+   "anticipation_f": 0,
+   "travel_f": 28,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "tiny; slides down-left on ratlines, legs open 1126-1131, exits ~1134"
+  },
+  {
+   "shot_start": 1100,
+   "character": "parrot pirate (rope)",
+   "class": "ride",
+   "start_f": 1123,
+   "end_f": 1170,
+   "anticipation_f": 0,
+   "travel_f": 47,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "pendulum swing on rope, pose held"
+  }
+ ],
+ "holds": [
+  {
+   "character": "captain",
+   "start_f": 777,
+   "end_f": 787
+  },
+  {
+   "character": "captain",
+   "start_f": 788,
+   "end_f": 800
+  },
+  {
+   "character": "navigator",
+   "start_f": 777,
+   "end_f": 799
+  },
+  {
+   "character": "tiny crew (storm broadside)",
+   "start_f": 820,
+   "end_f": 895
+  },
+  {
+   "character": "blue officer",
+   "start_f": 896,
+   "end_f": 928
+  },
+  {
+   "character": "red-bandana sailor",
+   "start_f": 896,
+   "end_f": 928
+  },
+  {
+   "character": "chef",
+   "start_f": 929,
+   "end_f": 1099
+  },
+  {
+   "character": "yellow-coat sailor",
+   "start_f": 953,
+   "end_f": 975
+  },
+  {
+   "character": "blue-bandana pirate",
+   "start_f": 1104,
+   "end_f": 1133
+  },
+  {
+   "character": "blue-bandana pirate",
+   "start_f": 1146,
+   "end_f": 1164
+  }
+ ],
+ "faces": [
+  {
+   "character": "captain",
+   "frame": 777,
+   "expression": "talk open oval with tooth"
+  },
+  {
+   "character": "captain",
+   "frame": 781,
+   "expression": "closed smirk"
+  },
+  {
+   "character": "captain",
+   "frame": 783,
+   "expression": "talk open"
+  },
+  {
+   "character": "captain",
+   "frame": 784,
+   "expression": "closed smirk"
+  },
+  {
+   "character": "captain",
+   "frame": 785,
+   "expression": "squint-smug (one eye narrowed)"
+  },
+  {
+   "character": "captain",
+   "frame": 787,
+   "expression": "wink-smirk"
+  },
+  {
+   "character": "captain",
+   "frame": 788,
+   "expression": "open O (wink kept)"
+  },
+  {
+   "character": "captain",
+   "frame": 789,
+   "expression": "small open"
+  },
+  {
+   "character": "captain",
+   "frame": 790,
+   "expression": "eyes-closed smug grin"
+  },
+  {
+   "character": "captain",
+   "frame": 791,
+   "expression": "wink-grin (held)"
+  },
+  {
+   "character": "red-bandana sailor",
+   "frame": 897,
+   "expression": "eyes-closed gritted teeth (braced)"
+  },
+  {
+   "character": "blue officer",
+   "frame": 897,
+   "expression": "angry frown"
+  },
+  {
+   "character": "chef",
+   "frame": 927,
+   "expression": "deadpan half-lid, dot mouth (held 171 f)"
+  },
+  {
+   "character": "yellow-coat sailor",
+   "frame": 946,
+   "expression": "worried ring eyes, mustache frown"
+  },
+  {
+   "character": "yellow-coat sailor",
+   "frame": 953,
+   "expression": "eyes-closed gritted-teeth grimace"
+  },
+  {
+   "character": "blue-bandana pirate",
+   "frame": 1137,
+   "expression": "angry gritted teeth"
+  },
+  {
+   "character": "blue-bandana pirate",
+   "frame": 1161,
+   "expression": "alarmed small o"
+  },
+  {
+   "character": "blue-bandana pirate",
+   "frame": 1164,
+   "expression": "alarmed open O"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "captain",
+   "start_f": 777,
+   "end_f": 790,
+   "frames_per_shape": 1.75
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 810,
+   "object": "wave wall behind ship",
+   "class": "rigid translate",
+   "start_f": 844,
+   "end_f": 868,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 810,
+   "object": "ship (broadside)",
+   "class": "float/bob",
+   "start_f": 820,
+   "end_f": 895,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 810,
+   "object": "rain streaks",
+   "class": "stream/flow",
+   "start_f": 810,
+   "end_f": 899,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 810,
+   "object": "lightning relight (double strobe)",
+   "class": "particle burst",
+   "start_f": 867,
+   "end_f": 878,
+   "easing": "snap on, ease-out decay",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 810,
+   "object": "lightning relight 2",
+   "class": "particle burst",
+   "start_f": 890,
+   "end_f": 895,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 810,
+   "object": "sky grade darken",
+   "class": "other (in-shot relight)",
+   "start_f": 829,
+   "end_f": 831,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 896,
+   "object": "spray/steam plume behind rail",
+   "class": "stream/flow",
+   "start_f": 897,
+   "end_f": 928,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 923,
+   "object": "oil stream from pot",
+   "class": "stream/flow",
+   "start_f": 974,
+   "end_f": 1105,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 923,
+   "object": "oil slick trail on sea",
+   "class": "stream/flow",
+   "start_f": 1039,
+   "end_f": 1105,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 923,
+   "object": "pot (held, tilted)",
+   "class": "rigid rotate",
+   "start_f": 929,
+   "end_f": 1099,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 0,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 923,
+   "object": "warm relight ramp",
+   "class": "other (in-shot relight)",
+   "start_f": 1003,
+   "end_f": 1032,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 923,
+   "object": "sea foam (aerial)",
+   "class": "stream/flow",
+   "start_f": 1039,
+   "end_f": 1105,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1100,
+   "object": "swing rope (blue pirate)",
+   "class": "swing",
+   "start_f": 1137,
+   "end_f": 1170,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1100,
+   "object": "swing rope (parrot pirate)",
+   "class": "swing",
+   "start_f": 1123,
+   "end_f": 1170,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1100,
+   "object": "bow foam churn",
+   "class": "stream/flow",
+   "start_f": 1106,
+   "end_f": 1170,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 777,
+   "off": 783,
+   "text": "do it"
+  },
+  {
+   "on": 784,
+   "off": 787,
+   "text": "for"
+  },
+  {
+   "on": 788,
+   "off": 801,
+   "text": "free?"
+  },
+  {
+   "on": 802,
+   "off": 814,
+   "text": "Deeper"
+  },
+  {
+   "on": 815,
+   "off": 824,
+   "text": "in"
+  },
+  {
+   "on": 825,
+   "off": 838,
+   "text": "the waves"
+  },
+  {
+   "on": 839,
+   "off": 843,
+   "text": "get"
+  },
+  {
+   "on": 844,
+   "off": 857,
+   "text": "taller"
+  },
+  {
+   "on": 858,
+   "off": 862,
+   "text": "than"
+  },
+  {
+   "on": 863,
+   "off": 878,
+   "text": "the mast"
+  },
+  {
+   "on": 879,
+   "off": 882,
+   "text": "and"
+  },
+  {
+   "on": 883,
+   "off": 893,
+   "text": "the crew"
+  },
+  {
+   "on": 894,
+   "off": 897,
+   "text": "is"
+  },
+  {
+   "on": 898,
+   "off": 908,
+   "text": "tying"
+  },
+  {
+   "on": 909,
+   "off": 920,
+   "text": "themselves"
+  },
+  {
+   "on": 921,
+   "off": 924,
+   "text": "to"
+  },
+  {
+   "on": 925,
+   "off": 939,
+   "text": "anything"
+  },
+  {
+   "on": 940,
+   "off": 949,
+   "text": "bolted"
+  },
+  {
+   "on": 950,
+   "off": 961,
+   "text": "down."
+  },
+  {
+   "on": 962,
+   "off": 966,
+   "text": "But"
+  },
+  {
+   "on": 967,
+   "off": 974,
+   "text": "he's"
+  },
+  {
+   "on": 975,
+   "off": 987,
+   "text": "still"
+  },
+  {
+   "on": 988,
+   "off": 1004,
+   "text": "pouring"
+  },
+  {
+   "on": 1005,
+   "off": 1007,
+   "text": "a"
+  },
+  {
+   "on": 1008,
+   "off": 1015,
+   "text": "little"
+  },
+  {
+   "on": 1016,
+   "off": 1019,
+   "text": "at a"
+  },
+  {
+   "on": 1020,
+   "off": 1033,
+   "text": "time."
+  },
+  {
+   "on": 1034,
+   "off": 1045,
+   "text": "Always"
+  },
+  {
+   "on": 1046,
+   "off": 1049,
+   "text": "on"
+  },
+  {
+   "on": 1050,
+   "off": 1062,
+   "text": "the side"
+  },
+  {
+   "on": 1063,
+   "off": 1076,
+   "text": "the wind is"
+  },
+  {
+   "on": 1077,
+   "off": 1084,
+   "text": "coming"
+  },
+  {
+   "on": 1085,
+   "off": 1096,
+   "text": "from."
+  },
+  {
+   "on": 1097,
+   "off": 1106,
+   "text": "Then"
+  },
+  {
+   "on": 1107,
+   "off": 1122,
+   "text": "the pirates"
+  },
+  {
+   "on": 1123,
+   "off": 1133,
+   "text": "swing"
+  },
+  {
+   "on": 1134,
+   "off": 1140,
+   "text": "into"
+  },
+  {
+   "on": 1141,
+   "off": 1152,
+   "text": "board."
+  },
+  {
+   "on": 1153,
+   "off": 1161,
+   "text": "And up"
+  },
+  {
+   "on": 1162,
+   "off": 1173,
+   "text": "ahead,"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 784,
+   "what": "crash push starts, accelerating to f797 (whoosh) [picture only]"
+  },
+  {
+   "frame": 797,
+   "what": "camera sweeps over captain's head and rail [picture only]"
+  },
+  {
+   "frame": 810,
+   "what": "dissolve into night storm: storm ambience/rain in [picture only]"
+  },
+  {
+   "frame": 829,
+   "what": "sky darkens in 3 f [picture only]"
+  },
+  {
+   "frame": 844,
+   "what": "wave wall begins rising (rumble), on 'taller' [picture only]"
+  },
+  {
+   "frame": 867,
+   "what": "lightning double strobe (thunder) [picture only]"
+  },
+  {
+   "frame": 890,
+   "what": "lightning flash 2 [picture only]"
+  },
+  {
+   "frame": 896,
+   "what": "dissolve to wheel deck (creak, wind) [picture only]"
+  },
+  {
+   "frame": 941,
+   "what": "yellow sailor footsteps 941-952 [picture only]"
+  },
+  {
+   "frame": 953,
+   "what": "sailor grabs/clings to chef [picture only]"
+  },
+  {
+   "frame": 960,
+   "what": "fast orbit whoosh [picture only]"
+  },
+  {
+   "frame": 975,
+   "what": "oil pour starts (glug/pour, continuous to 1099) [picture only]"
+  },
+  {
+   "frame": 1003,
+   "what": "warm relight ramp starts (distant lightning?) [picture only]"
+  },
+  {
+   "frame": 1029,
+   "what": "crane-up whoosh [picture only]"
+  },
+  {
+   "frame": 1100,
+   "what": "dissolve to pirate ship [picture only]"
+  },
+  {
+   "frame": 1134,
+   "what": "pirate launches swing (rope creak/whoosh) [picture only]"
+  },
+  {
+   "frame": 1137,
+   "what": "rope gripped [picture only]"
+  },
+  {
+   "frame": 1161,
+   "what": "pirate alarm face (sting) [picture only]"
+  },
+  {
+   "frame": 1162,
+   "what": "pan whoosh into next dissolve [picture only]"
+  }
+ ]
+}

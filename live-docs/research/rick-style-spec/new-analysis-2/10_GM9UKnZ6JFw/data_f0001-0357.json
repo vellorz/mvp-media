@@ -1,0 +1,1000 @@
+{
+ "video": "10_GM9UKnZ6JFw",
+ "range": [
+  1,
+  357
+ ],
+ "frames_viewed": 357,
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg (context after)"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 95,
+   "len_f": 10,
+   "type": "match dissolve",
+   "bridge": "bell post + red-white bell string held at the same screen spot (string median x 20.6 %W at f93 vs 19.1 %W at f105); day realistic bell -> diagram bell",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 299,
+   "len_f": 11,
+   "type": "match dissolve",
+   "bridge": "vertical string tube in the cross-section -> vertical grave-bell post with string at about the same x (~44-50 %W); warm orange underground -> blue night snow palette flip",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1,
+   "end_frame": 94,
+   "complete_in_range": true,
+   "hold_frames": 1,
+   "moving_frames": 93,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 105,
+   "end_frame": 298,
+   "complete_in_range": true,
+   "hold_frames": 100,
+   "moving_frames": 94,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 310,
+   "end_frame": 357,
+   "complete_in_range": false,
+   "hold_frames": 1,
+   "moving_frames": 47,
+   "depth_layers": 3,
+   "parallax_ratio": 1.14
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1,
+   "start_f": 2,
+   "end_f": 47,
+   "type": "compound: push-in + crane/tilt down into grave (dive)",
+   "scale_ratio": 5.21,
+   "pan_pct_w": 12.53,
+   "tilt_pct_w": -54.18,
+   "easing": "ease-in-out",
+   "follows": "buried man A / coffin"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 48,
+   "end_f": 93,
+   "type": "compound: tilt-up/crane-up with pull-out (object-follow up the string)",
+   "scale_ratio": 0.71,
+   "pan_pct_w": -17.47,
+   "tilt_pct_w": 168.43,
+   "easing": "ease-in-out",
+   "follows": "bell string from finger to bell"
+  },
+  {
+   "shot_start": 105,
+   "start_f": 104,
+   "end_f": 110,
+   "type": "drift (slow push-in, continues from inside the dissolve)",
+   "scale_ratio": 1.013,
+   "pan_pct_w": 0.11,
+   "tilt_pct_w": -0.17,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 105,
+   "start_f": 111,
+   "end_f": 141,
+   "type": "compound: pull-out + tilt (reveal of cross-section diagram)",
+   "scale_ratio": 0.278,
+   "pan_pct_w": -5.81,
+   "tilt_pct_w": -65.0,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 105,
+   "start_f": 242,
+   "end_f": 284,
+   "type": "compound: push-in + pan + tilt onto the coffin/finger",
+   "scale_ratio": 2.046,
+   "pan_pct_w": 17.66,
+   "tilt_pct_w": -40.47,
+   "easing": "ease-in-out",
+   "follows": "string down to the finger knot"
+  },
+  {
+   "shot_start": 105,
+   "start_f": 285,
+   "end_f": 298,
+   "type": "drift (creep push-in into the dissolve)",
+   "scale_ratio": 1.016,
+   "pan_pct_w": 0.0,
+   "tilt_pct_w": -0.24,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 310,
+   "start_f": 304,
+   "end_f": 334,
+   "type": "compound: crane/tilt up the post to the bell (starts inside the dissolve); FG and BG move in opposite x = slight orbit",
+   "scale_ratio": 0.972,
+   "pan_pct_w": 24.89,
+   "tilt_pct_w": 61.46,
+   "easing": "ease-out",
+   "follows": "string/post up to the bell"
+  },
+  {
+   "shot_start": 310,
+   "start_f": 335,
+   "end_f": 353,
+   "type": "drift (settle, slight tilt down + pull-out)",
+   "scale_ratio": 0.978,
+   "pan_pct_w": -0.41,
+   "tilt_pct_w": -4.06,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 310,
+   "start_f": 354,
+   "end_f": 357,
+   "type": "pan (starts in range, continues to about f387; values over f354-362)",
+   "scale_ratio": 0.976,
+   "pan_pct_w": -6.02,
+   "tilt_pct_w": -0.01,
+   "easing": "ease-in",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "A buried man (ginger, black suit, handlebar mustache)",
+   "first_frame": 1,
+   "measure_frame": 1,
+   "H_px": 220,
+   "head_aspect": 1.02,
+   "outline_px": 10,
+   "torso_h_H": 0.97,
+   "torso_w_H": 0.72,
+   "leg_len_H": 1.5,
+   "total_h_H": 3.6,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": 13,
+   "hand_pct_H": 10,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 2.7,
+   "eye_spacing_pct_H": 21,
+   "fingers": false,
+   "shading": "flat fill + soft darker band on the shaded (right) side of head; suit near-flat with soft gloss",
+   "palette": {
+    "head": "#ffe5b8",
+    "outline": "#2f1514",
+    "torso": "#2c1823",
+    "legs": "#2c1823",
+    "hair": "#df5413/#f79858 stripes",
+    "shirt": "#fff7d5"
+   }
+  },
+  {
+   "label": "B gravedigger (brown brimmed hat, blue plaid coat, cigarette)",
+   "first_frame": 1,
+   "measure_frame": 1,
+   "H_px": 230,
+   "head_aspect": null,
+   "outline_px": 6,
+   "torso_h_H": 1.02,
+   "torso_w_H": 0.8,
+   "leg_len_H": 1.37,
+   "total_h_H": 3.4,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": 13,
+   "hand_pct_H": 10,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill + soft shade band on right side (outline 18-20 px on the shaded side)",
+   "palette": {
+    "head": "#fdd29d",
+    "outline": "#301411",
+    "torso": "#5e6a7a",
+    "legs": "#2f1419",
+    "hat": "#9e5719",
+    "coat_stripe": "#7b3414"
+   }
+  },
+  {
+   "label": "C man in coffin (cross-section diagram; brown striped hair, beige striped shroud)",
+   "first_frame": 121,
+   "measure_frame": 290,
+   "H_px": 370,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": 1.0,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill, soft side shade",
+   "palette": {
+    "head": "#fbe3cb",
+    "outline": "#332131",
+    "torso": "#ceb1a9",
+    "legs": "#332131",
+    "hair": "#593738/#402b32 stripes"
+   }
+  },
+  {
+   "label": "D neighbour at window (red-white striped nightcap)",
+   "first_frame": 122,
+   "measure_frame": 145,
+   "H_px": 255,
+   "head_aspect": null,
+   "outline_px": 17,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill tinted cool by the window light",
+   "palette": {
+    "head": "#edeffb",
+    "outline": "#444476",
+    "torso": "n/a",
+    "legs": "n/a",
+    "cap": "#cf588e/#dcdae8 stripes"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1,
+   "character": "B",
+   "class": "other (withdraw arm from A's shoulder)",
+   "start_f": 4,
+   "end_f": 8,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "two 1-frame snaps: f3->f4 retract to mid, hold f4-f6, f6->f7 lowered, f8 arm hidden at side; noodle arm, no elbow"
+  },
+  {
+   "shot_start": 105,
+   "character": "D",
+   "class": "other (pop up into window)",
+   "start_f": 122,
+   "end_f": 126,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "[uncertain] rise relative to the sill during a fast pull-out"
+  },
+  {
+   "shot_start": 105,
+   "character": "C",
+   "class": "other (head tilt redraw)",
+   "start_f": 196,
+   "end_f": 198,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head re-angled with face swap to wide eyes"
+  },
+  {
+   "shot_start": 105,
+   "character": "C",
+   "class": "other (head tilt redraw)",
+   "start_f": 214,
+   "end_f": 216,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head drops/turns into the grin pose"
+  },
+  {
+   "shot_start": 105,
+   "character": "C",
+   "class": "pull",
+   "start_f": 218,
+   "end_f": 250,
+   "anticipation_f": 0,
+   "travel_f": 33,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": 8,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hand jerks the string about every 8 f, in step with the bell swing; end out of view as the camera pushes in"
+  },
+  {
+   "shot_start": 105,
+   "character": "D",
+   "class": "other (duck out of window)",
+   "start_f": 221,
+   "end_f": 226,
+   "anticipation_f": 2,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "cap top y 280 -> 277 (f221, 3 px up) -> 292, 326, 386, 428 (behind sill f226): accelerating drop"
+  },
+  {
+   "shot_start": 105,
+   "character": "C",
+   "class": "turn",
+   "start_f": 257,
+   "end_f": 257,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head redraw to a more turned angle, 1-frame swap"
+  },
+  {
+   "shot_start": 105,
+   "character": "C",
+   "class": "turn",
+   "start_f": 265,
+   "end_f": 265,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "face turns to camera with dot eyes + smile, 1-frame swap"
+  }
+ ],
+ "holds": [
+  {
+   "character": "A",
+   "start_f": 1,
+   "end_f": 62
+  },
+  {
+   "character": "B",
+   "start_f": 8,
+   "end_f": 17
+  },
+  {
+   "character": "D",
+   "start_f": 126,
+   "end_f": 220
+  },
+  {
+   "character": "C",
+   "start_f": 142,
+   "end_f": 195
+  },
+  {
+   "character": "C",
+   "start_f": 199,
+   "end_f": 213
+  },
+  {
+   "character": "C",
+   "start_f": 241,
+   "end_f": 256
+  },
+  {
+   "character": "C",
+   "start_f": 266,
+   "end_f": 298
+  }
+ ],
+ "faces": [
+  {
+   "character": "A",
+   "frame": 1,
+   "expression": "smug half-lid eyes, mustache"
+  },
+  {
+   "character": "A",
+   "frame": 34,
+   "expression": "wink (one eye open) smirk"
+  },
+  {
+   "character": "A",
+   "frame": 67,
+   "expression": "smug half-lid eyes [swap between f63-f66 hidden by caption/frame edge]"
+  },
+  {
+   "character": "B",
+   "frame": 1,
+   "expression": "deadpan half-lid with cigarette (no change until exit)"
+  },
+  {
+   "character": "C",
+   "frame": 121,
+   "expression": "asleep, closed dash eyes; sweat drop f143-~170"
+  },
+  {
+   "character": "C",
+   "frame": 149,
+   "expression": "startle, wide O eyes"
+  },
+  {
+   "character": "C",
+   "frame": 157,
+   "expression": "one eye squint"
+  },
+  {
+   "character": "C",
+   "frame": 158,
+   "expression": "eyes squeezed shut"
+  },
+  {
+   "character": "C",
+   "frame": 159,
+   "expression": "eyes shut + gritted teeth"
+  },
+  {
+   "character": "C",
+   "frame": 160,
+   "expression": "wide eyes + gritted teeth (panic)"
+  },
+  {
+   "character": "C",
+   "frame": 163,
+   "expression": "squint + gritted teeth"
+  },
+  {
+   "character": "C",
+   "frame": 164,
+   "expression": "wince eyes + wavy mouth (distress)"
+  },
+  {
+   "character": "C",
+   "frame": 182,
+   "expression": "closed dash eyes"
+  },
+  {
+   "character": "C",
+   "frame": 183,
+   "expression": "half-lid dot eyes (worried)"
+  },
+  {
+   "character": "C",
+   "frame": 196,
+   "expression": "blink (2 f)"
+  },
+  {
+   "character": "C",
+   "frame": 198,
+   "expression": "wide O eyes"
+  },
+  {
+   "character": "C",
+   "frame": 201,
+   "expression": "blink (2 f)"
+  },
+  {
+   "character": "C",
+   "frame": 203,
+   "expression": "dot eyes"
+  },
+  {
+   "character": "C",
+   "frame": 204,
+   "expression": "wide O eyes"
+  },
+  {
+   "character": "C",
+   "frame": 210,
+   "expression": "blink (2 f)"
+  },
+  {
+   "character": "C",
+   "frame": 212,
+   "expression": "half-lid + small smile"
+  },
+  {
+   "character": "C",
+   "frame": 214,
+   "expression": "closed eyes + smile"
+  },
+  {
+   "character": "C",
+   "frame": 216,
+   "expression": "one-eye-open grin"
+  },
+  {
+   "character": "C",
+   "frame": 217,
+   "expression": "wide O eyes + big toothy grin (manic joy)"
+  },
+  {
+   "character": "C",
+   "frame": 241,
+   "expression": "closed relaxed eyes, small mouth"
+  },
+  {
+   "character": "C",
+   "frame": 257,
+   "expression": "relaxed half-lid"
+  },
+  {
+   "character": "C",
+   "frame": 265,
+   "expression": "dot eyes + small smile"
+  },
+  {
+   "character": "C",
+   "frame": 279,
+   "expression": "squint/dash eye + grin"
+  },
+  {
+   "character": "C",
+   "frame": 281,
+   "expression": "dot eyes + open toothy grin"
+  },
+  {
+   "character": "D",
+   "frame": 122,
+   "expression": "wide O eyes + gritted teeth, sweat drop"
+  },
+  {
+   "character": "D",
+   "frame": 148,
+   "expression": "narrowed eyes"
+  },
+  {
+   "character": "D",
+   "frame": 149,
+   "expression": "blink/closed (2 f)"
+  },
+  {
+   "character": "D",
+   "frame": 151,
+   "expression": "wide eyes + open o mouth"
+  },
+  {
+   "character": "D",
+   "frame": 220,
+   "expression": "eyes change before duck [blurred, uncertain]"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 105,
+   "object": "grave bell (diagram)",
+   "class": "swing",
+   "start_f": 218,
+   "end_f": 250,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 8,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 105,
+   "object": "bell string",
+   "class": "wobble/spring",
+   "start_f": 218,
+   "end_f": 250,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 8,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 310,
+   "object": "grave bell (night, 3D)",
+   "class": "swing",
+   "start_f": 342,
+   "end_f": 357,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 19,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 310,
+   "object": "snow on bell roof",
+   "class": "particle burst",
+   "start_f": 342,
+   "end_f": 357,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 310,
+   "object": "falling snowflakes",
+   "class": "float/bob",
+   "start_f": 304,
+   "end_f": 357,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 2,
+   "off": 7,
+   "text": "They"
+  },
+  {
+   "on": 8,
+   "off": 19,
+   "text": "buried"
+  },
+  {
+   "on": 20,
+   "off": 27,
+   "text": "a man"
+  },
+  {
+   "on": 28,
+   "off": 43,
+   "text": "alive"
+  },
+  {
+   "on": 44,
+   "off": 47,
+   "text": "with"
+  },
+  {
+   "on": 48,
+   "off": 63,
+   "text": "a bell"
+  },
+  {
+   "on": 64,
+   "off": 74,
+   "text": "tied to"
+  },
+  {
+   "on": 75,
+   "off": 77,
+   "text": "his"
+  },
+  {
+   "on": 78,
+   "off": 91,
+   "text": "finger."
+  },
+  {
+   "on": 92,
+   "off": 95,
+   "text": "You"
+  },
+  {
+   "on": 96,
+   "off": 105,
+   "text": "see,"
+  },
+  {
+   "on": 106,
+   "off": 115,
+   "text": "people"
+  },
+  {
+   "on": 116,
+   "off": 131,
+   "text": "were so"
+  },
+  {
+   "on": 132,
+   "off": 143,
+   "text": "scared"
+  },
+  {
+   "on": 144,
+   "off": 145,
+   "text": "of"
+  },
+  {
+   "on": 146,
+   "off": 155,
+   "text": "waking"
+  },
+  {
+   "on": 156,
+   "off": 163,
+   "text": "up in a"
+  },
+  {
+   "on": 164,
+   "off": 179,
+   "text": "coffin"
+  },
+  {
+   "on": 180,
+   "off": 184,
+   "text": "that"
+  },
+  {
+   "on": 185,
+   "off": 199,
+   "text": "Graves"
+  },
+  {
+   "on": 200,
+   "off": 205,
+   "text": "came"
+  },
+  {
+   "on": 206,
+   "off": 211,
+   "text": "with a"
+  },
+  {
+   "on": 212,
+   "off": 217,
+   "text": "little"
+  },
+  {
+   "on": 218,
+   "off": 226,
+   "text": "bell"
+  },
+  {
+   "on": 227,
+   "off": 242,
+   "text": "on top,"
+  },
+  {
+   "on": 243,
+   "off": 256,
+   "text": "tied by"
+  },
+  {
+   "on": 257,
+   "off": 258,
+   "text": "a"
+  },
+  {
+   "on": 259,
+   "off": 270,
+   "text": "string"
+  },
+  {
+   "on": 271,
+   "off": 273,
+   "text": "to"
+  },
+  {
+   "on": 274,
+   "off": 286,
+   "text": "the bodies"
+  },
+  {
+   "on": 287,
+   "off": 300,
+   "text": "finger."
+  },
+  {
+   "on": 301,
+   "off": 314,
+   "text": "Except"
+  },
+  {
+   "on": 315,
+   "off": 320,
+   "text": "when"
+  },
+  {
+   "on": 321,
+   "off": 324,
+   "text": "his"
+  },
+  {
+   "on": 325,
+   "off": 332,
+   "text": "bell"
+  },
+  {
+   "on": 333,
+   "off": 342,
+   "text": "starts"
+  },
+  {
+   "on": 343,
+   "off": 351,
+   "text": "ringing"
+  },
+  {
+   "on": 352,
+   "off": 360,
+   "text": "at two"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 2,
+   "what": "camera dive into grave starts (whoosh) [picture only]"
+  },
+  {
+   "frame": 4,
+   "what": "gravedigger lets go of shoulder [picture only]"
+  },
+  {
+   "frame": 48,
+   "what": "camera reverses, rises up the string (whoosh) [picture only]"
+  },
+  {
+   "frame": 95,
+   "what": "match dissolve to diagram; ambience change [picture only]"
+  },
+  {
+   "frame": 111,
+   "what": "pull-out reveal (whoosh) [picture only]"
+  },
+  {
+   "frame": 149,
+   "what": "buried man wakes, startle [picture only]"
+  },
+  {
+   "frame": 153,
+   "what": "background snap defocus [picture only]"
+  },
+  {
+   "frame": 218,
+   "what": "bell starts ringing, strikes about f221, f228, f236, f246 [picture only]"
+  },
+  {
+   "frame": 223,
+   "what": "neighbour ducks out of window [picture only]"
+  },
+  {
+   "frame": 242,
+   "what": "push-in onto the finger (whoosh) [picture only]"
+  },
+  {
+   "frame": 299,
+   "what": "dissolve to snowy night; wind/snow ambience [picture only]"
+  },
+  {
+   "frame": 342,
+   "what": "string jerks, bell swings and clangs [picture only]"
+  },
+  {
+   "frame": 343,
+   "what": "snow slides off bell roof, soft thump/puff [picture only]"
+  },
+  {
+   "frame": 352,
+   "what": "bell swings back the other way (second clang) [picture only]"
+  }
+ ]
+}

@@ -1,0 +1,6040 @@
+{
+ "video": "04_Mz72MuPgnGY",
+ "parts": [
+  {
+   "file": "data_f0001-0388.json",
+   "range": [
+    1,
+    388
+   ],
+   "frames_viewed": 388
+  },
+  {
+   "file": "data_f0389-0776.json",
+   "range": [
+    389,
+    776
+   ],
+   "frames_viewed": 388
+  },
+  {
+   "file": "data_f0777-1164.json",
+   "range": [
+    777,
+    1164
+   ],
+   "frames_viewed": 388
+  },
+  {
+   "file": "data_f1165-1552.json",
+   "range": [
+    1165,
+    1552
+   ],
+   "frames_viewed": 388
+  },
+  {
+   "file": "data_f1553-1937.json",
+   "range": [
+    1553,
+    1937
+   ],
+   "frames_viewed": 385
+  }
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 177,
+   "len_f": 10,
+   "type": "match dissolve",
+   "bridge": "role match: pirate captain -> naval captain at same screen spot (x~50%,y~40%) [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 382,
+   "len_f": 10,
+   "type": "dissolve",
+   "bridge": "same two characters, wide -> medium close (scale jump, no position match)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 490,
+   "len_f": 12,
+   "type": "dissolve",
+   "bridge": "same captain+chef pair, MCU to wider shot; chef hat not position-matched",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 563,
+   "len_f": 11,
+   "type": "dissolve",
+   "bridge": "none matched; both shots moving fast (outgoing tilt-down along oil stream at up to 8.4 %W/f, incoming pan)",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 677,
+   "len_f": 16,
+   "type": "match dissolve",
+   "bridge": "head->head: captain head at left (x~12 %W, y~60 %H) becomes bandana pirate head at x~17 %W, y~60 %H",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 810,
+   "len_f": 10,
+   "type": "match dissolve",
+   "bridge": "ship -> ship at screen centre (y offset ~18 % H, partial match)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 896,
+   "len_f": 4,
+   "type": "dissolve",
+   "bridge": "mast/hull centre -> wheel post centre (weak)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 923,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "officer head at left -> chef head at left (loose position match)",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 1100,
+   "len_f": 6,
+   "type": "dissolve",
+   "bridge": "own ship (aerial) -> pirate ship hull",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1167,
+   "len_f": 8,
+   "type": "dissolve",
+   "bridge": "none clear; green ship-lantern glow carries across [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1282,
+   "len_f": 9,
+   "type": "match dissolve",
+   "bridge": "wave wall/storm -> round porthole whose painted view is the same storm, porthole centred over the wave crest",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1494,
+   "len_f": 8,
+   "type": "match dissolve",
+   "bridge": "chef head + bowl (round, frame centre) -> top-down bowl (round) at the same x, ring centred on the head/bowl",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1571,
+   "len_f": 9,
+   "type": "dissolve",
+   "bridge": "push-in into golden oily soup surface dissolves to night sea with the warm glowing oil slick under the ship (concept/colour bridge: oil patch -> oil slick; slick glow sits at y 47-55 % H, soup bowl centre at 50 % H); push-in continues through the blend",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1678,
+   "len_f": 7,
+   "type": "dissolve",
+   "bridge": "ship -> ship (3/4 rear view upper left -> side view centre; not the same screen spot, offset ~12 % W, ~10 % H) [uncertain whether to call it shape-matched]",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 1786,
+   "len_f": 7,
+   "type": "match dissolve",
+   "bridge": "ship hull held at the same screen position (hull y 40-44 % H, stern x 2-3 % W) while the water/background under it changes",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 1821,
+   "len_f": 11,
+   "type": "match dissolve",
+   "bridge": "giant wave silhouette and our small ship at the same spot (ship x 62-66 % W, y 62-64 % H) during a pull-out that continues through the blend",
+   "auto_detected": false
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1,
+   "end_frame": 186,
+   "complete_in_range": true,
+   "hold_frames": 13,
+   "moving_frames": 163,
+   "depth_layers": 4,
+   "parallax_ratio": 4.0,
+   "_part": "1-388"
+  },
+  {
+   "start_frame": 177,
+   "end_frame": 391,
+   "complete_in_range": false,
+   "hold_frames": 13,
+   "moving_frames": 182,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "1-388"
+  },
+  {
+   "start_frame": 382,
+   "end_frame": 388,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 0,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "1-388"
+  },
+  {
+   "start_frame": 380,
+   "end_frame": 501,
+   "complete_in_range": false,
+   "hold_frames": 10,
+   "moving_frames": 112,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "389-776"
+  },
+  {
+   "start_frame": 490,
+   "end_frame": 573,
+   "complete_in_range": true,
+   "hold_frames": 2,
+   "moving_frames": 82,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "389-776"
+  },
+  {
+   "start_frame": 563,
+   "end_frame": 692,
+   "complete_in_range": true,
+   "hold_frames": 7,
+   "moving_frames": 123,
+   "depth_layers": 3,
+   "parallax_ratio": 2.5,
+   "_part": "389-776"
+  },
+  {
+   "start_frame": 677,
+   "end_frame": 776,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 100,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "389-776"
+  },
+  {
+   "start_frame": 777,
+   "end_frame": 819,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 33,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "777-1164"
+  },
+  {
+   "start_frame": 810,
+   "end_frame": 899,
+   "complete_in_range": true,
+   "hold_frames": 1,
+   "moving_frames": 75,
+   "depth_layers": 4,
+   "parallax_ratio": null,
+   "_part": "777-1164"
+  },
+  {
+   "start_frame": 896,
+   "end_frame": 928,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 23,
+   "depth_layers": 4,
+   "parallax_ratio": null,
+   "_part": "777-1164"
+  },
+  {
+   "start_frame": 923,
+   "end_frame": 1105,
+   "complete_in_range": true,
+   "hold_frames": 21,
+   "moving_frames": 150,
+   "depth_layers": 4,
+   "parallax_ratio": 1.2,
+   "_part": "777-1164"
+  },
+  {
+   "start_frame": 1100,
+   "end_frame": 1174,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 62,
+   "depth_layers": 4,
+   "parallax_ratio": 4.0,
+   "_part": "777-1164"
+  },
+  {
+   "start_frame": 1165,
+   "end_frame": 1169,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 5,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "1165-1552"
+  },
+  {
+   "start_frame": 1170,
+   "end_frame": 1287,
+   "complete_in_range": true,
+   "hold_frames": 10,
+   "moving_frames": 108,
+   "depth_layers": 4,
+   "parallax_ratio": null,
+   "_part": "1165-1552"
+  },
+  {
+   "start_frame": 1288,
+   "end_frame": 1497,
+   "complete_in_range": true,
+   "hold_frames": 3,
+   "moving_frames": 207,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "1165-1552"
+  },
+  {
+   "start_frame": 1498,
+   "end_frame": 1552,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 55,
+   "depth_layers": 2,
+   "parallax_ratio": null,
+   "_part": "1165-1552"
+  },
+  {
+   "start_frame": 1497,
+   "end_frame": 1570,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 18,
+   "depth_layers": 2,
+   "parallax_ratio": null,
+   "_part": "1553-1937"
+  },
+  {
+   "start_frame": 1571,
+   "end_frame": 1677,
+   "complete_in_range": true,
+   "hold_frames": 12,
+   "moving_frames": 86,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "1553-1937"
+  },
+  {
+   "start_frame": 1678,
+   "end_frame": 1785,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 101,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "1553-1937"
+  },
+  {
+   "start_frame": 1786,
+   "end_frame": 1820,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 28,
+   "depth_layers": 3,
+   "parallax_ratio": null,
+   "_part": "1553-1937"
+  },
+  {
+   "start_frame": 1821,
+   "end_frame": 1937,
+   "complete_in_range": true,
+   "hold_frames": 85,
+   "moving_frames": 21,
+   "depth_layers": 4,
+   "parallax_ratio": null,
+   "_part": "1553-1937"
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1,
+   "start_f": 2,
+   "end_f": 15,
+   "type": "drift",
+   "scale_ratio": 0.974,
+   "pan_pct_w": 3.4,
+   "tilt_pct_w": -1.2,
+   "easing": "linear",
+   "follows": "chef",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 16,
+   "end_f": 50,
+   "type": "crane down / tilt (compound, object-follow)",
+   "scale_ratio": 0.595,
+   "pan_pct_w": 52.0,
+   "tilt_pct_w": -132.0,
+   "easing": "ease-in-out",
+   "follows": "oil stream",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 57,
+   "end_f": 88,
+   "type": "pan + push-in (compound swing reveal)",
+   "scale_ratio": 1.75,
+   "pan_pct_w": 87.6,
+   "tilt_pct_w": 46.9,
+   "easing": "ease-in-out",
+   "follows": "pirate ship (reveal)",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 89,
+   "end_f": 134,
+   "type": "push-in",
+   "scale_ratio": 7.952,
+   "pan_pct_w": -0.2,
+   "tilt_pct_w": -0.9,
+   "easing": "ease-out",
+   "follows": "pirate crew",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 148,
+   "end_f": 171,
+   "type": "push-in (creep)",
+   "scale_ratio": 1.043,
+   "pan_pct_w": 0.0,
+   "tilt_pct_w": -0.1,
+   "easing": "linear",
+   "follows": null,
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "start_f": 184,
+   "end_f": 228,
+   "type": "pan/truck right (tracking)",
+   "scale_ratio": 1.208,
+   "pan_pct_w": -45.4,
+   "tilt_pct_w": -3.0,
+   "easing": "ease-out",
+   "follows": "naval captain walking",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "start_f": 229,
+   "end_f": 289,
+   "type": "drift (near-hold by eye) [uncertain]",
+   "scale_ratio": 1.029,
+   "pan_pct_w": 1.1,
+   "tilt_pct_w": 0.7,
+   "easing": "linear",
+   "follows": null,
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "start_f": 290,
+   "end_f": 327,
+   "type": "push-in + pan + tilt (compound)",
+   "scale_ratio": 1.517,
+   "pan_pct_w": -14.4,
+   "tilt_pct_w": 9.9,
+   "easing": "ease-in-out",
+   "follows": "chef",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "start_f": 333,
+   "end_f": 387,
+   "type": "crane up + pull-out + orbit (compound)",
+   "scale_ratio": 0.364,
+   "pan_pct_w": -19.3,
+   "tilt_pct_w": 80.7,
+   "easing": "ease-in-out",
+   "follows": "chef's pointing direction / storm clouds",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 380,
+   "start_f": 392,
+   "end_f": 482,
+   "type": "push-in",
+   "scale_ratio": 1.135,
+   "pan_pct_w": 6.38,
+   "tilt_pct_w": -2.79,
+   "easing": "ease-in-out",
+   "follows": null,
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 490,
+   "start_f": 501,
+   "end_f": 546,
+   "type": "push-in",
+   "scale_ratio": 1.322,
+   "pan_pct_w": 1.6,
+   "tilt_pct_w": 4.55,
+   "easing": "ease-out",
+   "follows": "chef (held at x~40-45 %W)",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 490,
+   "start_f": 549,
+   "end_f": 567,
+   "type": "tilt",
+   "scale_ratio": 0.785,
+   "pan_pct_w": -42.19,
+   "tilt_pct_w": -82.42,
+   "easing": "ease-in",
+   "follows": "oil stream from pot down to the sea (object-follow); runs into the dissolve",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "start_f": 574,
+   "end_f": 602,
+   "type": "compound",
+   "scale_ratio": 8.11,
+   "pan_pct_w": -50.14,
+   "tilt_pct_w": -27.95,
+   "easing": "linear",
+   "follows": "thrown grappling hook (held upper-left of frame); pan right past pirate hull then fly-forward over Gravy Boat stern along deck",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "start_f": 603,
+   "end_f": 610,
+   "type": "compound",
+   "scale_ratio": 1.133,
+   "pan_pct_w": 13.27,
+   "tilt_pct_w": 7.39,
+   "easing": "ease-in-out",
+   "follows": "hook bouncing off railing",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "start_f": 611,
+   "end_f": 631,
+   "type": "pull-out",
+   "scale_ratio": 0.236,
+   "pan_pct_w": 85.88,
+   "tilt_pct_w": 16.39,
+   "easing": "ease-in-out",
+   "follows": null,
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "start_f": 639,
+   "end_f": 685,
+   "type": "push-in",
+   "scale_ratio": 1.299,
+   "pan_pct_w": -1.44,
+   "tilt_pct_w": 1.87,
+   "easing": "ease-in",
+   "follows": "captain at wheel",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 677,
+   "start_f": 691,
+   "end_f": 704,
+   "type": "push-in",
+   "scale_ratio": 1.189,
+   "pan_pct_w": -0.35,
+   "tilt_pct_w": -5.33,
+   "easing": "ease-in",
+   "follows": null,
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 677,
+   "start_f": 705,
+   "end_f": 728,
+   "type": "push-in",
+   "scale_ratio": 1.8,
+   "pan_pct_w": 10.14,
+   "tilt_pct_w": 15.12,
+   "easing": "ease-in-out",
+   "follows": "dolly forward between the two toasting FG pirates toward pirate captain (FG pass)",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 677,
+   "start_f": 729,
+   "end_f": 776,
+   "type": "push-in",
+   "scale_ratio": 1.284,
+   "pan_pct_w": -0.2,
+   "tilt_pct_w": 5.92,
+   "easing": "ease-out",
+   "follows": "pirate captain (continues past range end)",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 777,
+   "start_f": 777,
+   "end_f": 783,
+   "type": "drift (slow push-in)",
+   "scale_ratio": 1.016,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": 0.3,
+   "easing": "linear",
+   "follows": null,
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 777,
+   "start_f": 784,
+   "end_f": 809,
+   "type": "compound: crash push-in + crane up over captain and rail, glide to ship",
+   "scale_ratio": 1.54,
+   "pan_pct_w": 5.3,
+   "tilt_pct_w": 48.3,
+   "easing": "ease-in",
+   "follows": null,
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 810,
+   "start_f": 820,
+   "end_f": 895,
+   "type": "compound drift (pan left + tilt up, slow)",
+   "scale_ratio": 1.01,
+   "pan_pct_w": -3.96,
+   "tilt_pct_w": -3.64,
+   "easing": "linear",
+   "follows": "ship (floats with it)",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 896,
+   "start_f": 897,
+   "end_f": 925,
+   "type": "push-in",
+   "scale_ratio": 1.311,
+   "pan_pct_w": 0.27,
+   "tilt_pct_w": 0.94,
+   "easing": "linear",
+   "follows": null,
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "start_f": 926,
+   "end_f": 959,
+   "type": "truck/arc right (orbit)",
+   "scale_ratio": 1.0,
+   "pan_pct_w": 13.0,
+   "tilt_pct_w": null,
+   "easing": "linear",
+   "follows": "chef",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "start_f": 960,
+   "end_f": 986,
+   "type": "orbit with Dutch roll",
+   "scale_ratio": 0.94,
+   "pan_pct_w": 21.0,
+   "tilt_pct_w": null,
+   "easing": "ease-in-out",
+   "follows": "chef",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "start_f": 1005,
+   "end_f": 1028,
+   "type": "hold (drift < 0.06 %W/f)",
+   "scale_ratio": 1.0,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "n/a",
+   "follows": null,
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "start_f": 1029,
+   "end_f": 1099,
+   "type": "crane up + pull-out to top-down aerial",
+   "scale_ratio": 0.276,
+   "pan_pct_w": 47.36,
+   "tilt_pct_w": 37.73,
+   "easing": "ease-out",
+   "follows": "oil slick",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "start_f": 1102,
+   "end_f": 1161,
+   "type": "push-in + pan left + tilt (tracking shot)",
+   "scale_ratio": 2.365,
+   "pan_pct_w": -56.04,
+   "tilt_pct_w": 24.54,
+   "easing": "ease-in-out",
+   "follows": "blue-bandana pirate",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "start_f": 1162,
+   "end_f": 1170,
+   "type": "pan right + tilt up into dissolve",
+   "scale_ratio": 1.0,
+   "pan_pct_w": 7.5,
+   "tilt_pct_w": -3.4,
+   "easing": "ease-in",
+   "follows": null,
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "start_f": 1165,
+   "end_f": 1174,
+   "type": "pan",
+   "scale_ratio": 1.002,
+   "pan_pct_w": 10.97,
+   "tilt_pct_w": -4.55,
+   "easing": "linear (template fit; speed rises 0.78->1.38->1.90 %W/f into the join; 1167-1174 contaminated by the dissolve)",
+   "follows": "blue-bandana pirate on the rope",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1170,
+   "start_f": 1175,
+   "end_f": 1184,
+   "type": "drift",
+   "scale_ratio": 1.017,
+   "pan_pct_w": 0.03,
+   "tilt_pct_w": 0.15,
+   "easing": "ease-out",
+   "follows": null,
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1170,
+   "start_f": 1190,
+   "end_f": 1247,
+   "type": "compound",
+   "scale_ratio": 1.129,
+   "pan_pct_w": -8.19,
+   "tilt_pct_w": 20.81,
+   "easing": "ease-in-out",
+   "follows": "rising wave crest (camera tilts up as the wall rises)",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1170,
+   "start_f": 1248,
+   "end_f": 1277,
+   "type": "push-in",
+   "scale_ratio": 1.079,
+   "pan_pct_w": -1.34,
+   "tilt_pct_w": -1.06,
+   "easing": "linear",
+   "follows": null,
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1286,
+   "end_f": 1344,
+   "type": "compound",
+   "scale_ratio": 0.338,
+   "pan_pct_w": -59.74,
+   "tilt_pct_w": -31.56,
+   "easing": "ease-out (1286-1300 accelerating 1.9->4.3 %W/f, then ease-out to 0.17 at 1344)",
+   "follows": null,
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1348,
+   "end_f": 1403,
+   "type": "push-in",
+   "scale_ratio": 1.897,
+   "pan_pct_w": 0.39,
+   "tilt_pct_w": 11.32,
+   "easing": "ease-in-out",
+   "follows": "chef (tilt down with his duck 1368-1376, tilt up with his rise 1377-1389)",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1404,
+   "end_f": 1421,
+   "type": "pan",
+   "scale_ratio": 1.044,
+   "pan_pct_w": -5.37,
+   "tilt_pct_w": 1.3,
+   "easing": "ease-in-out",
+   "follows": "storm-oil can being set down at frame right",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1422,
+   "end_f": 1438,
+   "type": "pan",
+   "scale_ratio": 0.983,
+   "pan_pct_w": 5.87,
+   "tilt_pct_w": 1.0,
+   "easing": "ease-in-out",
+   "follows": "chef arm returning to the bowl",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1447,
+   "end_f": 1463,
+   "type": "tilt",
+   "scale_ratio": 1.041,
+   "pan_pct_w": -0.5,
+   "tilt_pct_w": -16.81,
+   "easing": "ease-in-out",
+   "follows": "chef ducking to bowl level",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1464,
+   "end_f": 1493,
+   "type": "push-in",
+   "scale_ratio": 1.175,
+   "pan_pct_w": -0.05,
+   "tilt_pct_w": 0.83,
+   "easing": "linear",
+   "follows": null,
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1498,
+   "start_f": 1502,
+   "end_f": 1525,
+   "type": "push-in",
+   "scale_ratio": 1.38,
+   "pan_pct_w": -0.69,
+   "tilt_pct_w": -12.09,
+   "easing": "ease-out",
+   "follows": null,
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1498,
+   "start_f": 1526,
+   "end_f": 1552,
+   "type": "push-in",
+   "scale_ratio": 1.735,
+   "pan_pct_w": -2.48,
+   "tilt_pct_w": -3.28,
+   "easing": "ease-in (continues past 1552 into the next dissolve ~1570)",
+   "follows": null,
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1497,
+   "start_f": 1553,
+   "end_f": 1579,
+   "type": "push-in",
+   "scale_ratio": 2.02,
+   "pan_pct_w": -0.14,
+   "tilt_pct_w": -0.15,
+   "easing": "linear (scale 1.038-1.043 per frame 1553-1566, falling to 1.026 at 1573: ease-out tail into the dissolve)",
+   "follows": "soup surface centre (bowl centre held at x 50 %, y ~50 % H)",
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1571,
+   "start_f": 1577,
+   "end_f": 1622,
+   "type": "compound (pan + tilt, content moves down-left)",
+   "scale_ratio": 0.94,
+   "pan_pct_w": -25.0,
+   "tilt_pct_w": 27.4,
+   "easing": "ease-out",
+   "follows": "ship roughly (ship and far ridge move together)",
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1571,
+   "start_f": 1623,
+   "end_f": 1677,
+   "type": "drift",
+   "scale_ratio": 1.0,
+   "pan_pct_w": 5.8,
+   "tilt_pct_w": 0.3,
+   "easing": "linear",
+   "follows": null,
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1678,
+   "start_f": 1685,
+   "end_f": 1745,
+   "type": "compound (push-in + content rising)",
+   "scale_ratio": 1.1,
+   "pan_pct_w": 6.7,
+   "tilt_pct_w": -17.9,
+   "easing": "linear",
+   "follows": "ship (held at x ~40-45 % W)",
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1678,
+   "start_f": 1746,
+   "end_f": 1785,
+   "type": "compound (push-in + content rising)",
+   "scale_ratio": 1.29,
+   "pan_pct_w": -2.8,
+   "tilt_pct_w": -23.4,
+   "easing": "ease-in-out (peak f1763-1764)",
+   "follows": "ship riding up the swell; ship grows 40 % W -> 90 % W over the shot",
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1786,
+   "start_f": 1793,
+   "end_f": 1806,
+   "type": "tilt (content moves down)",
+   "scale_ratio": 0.975,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": 21.9,
+   "easing": "linear",
+   "follows": "ship descends ('sets it down'); ship scale constant 0.98",
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1786,
+   "start_f": 1807,
+   "end_f": 1851,
+   "type": "pull-out (crosses join 1821)",
+   "scale_ratio": 0.53,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "ease-in into the dissolve, ease-out after it (speed 1.2 -> 4.0 %W/f at 1820-1824, 3.2 at 1832, 0.12 at 1851)",
+   "follows": null,
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "start_f": 1852,
+   "end_f": 1937,
+   "type": "hold (fixed camera by eye; tool A reads scale 1.076 over 1852-1937 from animated water, our ship scale stable 0.98-1.02 [uncertain])",
+   "scale_ratio": 1.0,
+   "pan_pct_w": 0.0,
+   "tilt_pct_w": 0.0,
+   "easing": "n/a",
+   "follows": null,
+   "_part": "1553-1937"
+  }
+ ],
+ "characters": [
+  {
+   "label": "A chef",
+   "first_frame": 1,
+   "measure_frame": 200,
+   "H_px": 208,
+   "head_aspect": 0.75,
+   "outline_px": 7,
+   "torso_h_H": 0.87,
+   "torso_w_H": 0.72,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "rigid card",
+   "leg_class": "hidden",
+   "arm_thick_px": 14,
+   "hand_pct_H": 12,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 13,
+   "eye_spacing_pct_H": 26,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fffcfb",
+    "outline": "#241617",
+    "torso": "#fffeef",
+    "legs": "#241617"
+   },
+   "_part": "1-388"
+  },
+  {
+   "label": "B naval captain",
+   "first_frame": 179,
+   "measure_frame": 188,
+   "H_px": 150,
+   "head_aspect": 0.77,
+   "outline_px": 11,
+   "torso_h_H": 1.05,
+   "torso_w_H": 0.93,
+   "leg_len_H": 1.05,
+   "total_h_H": 2.9,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": 12,
+   "hand_pct_H": 12.5,
+   "foot_pct_H": 5,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + one white highlight stroke on coat",
+   "palette": {
+    "head": "#fffafb",
+    "outline": "#241617",
+    "torso": "#1c3eab",
+    "legs": "#241617"
+   },
+   "_part": "1-388"
+  },
+  {
+   "label": "C eyepatch sailor (pirate crew)",
+   "first_frame": 100,
+   "measure_frame": 145,
+   "H_px": 115,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#ffffff",
+    "outline": "#241617",
+    "torso": "#1a1a1a",
+    "legs": "n/a"
+   },
+   "_part": "1-388"
+  },
+  {
+   "label": "D bandana sailor (pirate crew)",
+   "first_frame": 100,
+   "measure_frame": 145,
+   "H_px": 110,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#ffffff",
+    "outline": "#241617",
+    "torso": "#f08a1c",
+    "legs": "n/a"
+   },
+   "_part": "1-388"
+  },
+  {
+   "label": "E pirate captain (pirate crew)",
+   "first_frame": 100,
+   "measure_frame": 145,
+   "H_px": 130,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#ffffff",
+    "outline": "#241617",
+    "torso": "#d02030",
+    "legs": "n/a"
+   },
+   "_part": "1-388"
+  },
+  {
+   "label": "F 3D plush hyena figurehead (prop-creature)",
+   "first_frame": 97,
+   "measure_frame": 110,
+   "H_px": 0,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "3D textured fur, no outline",
+   "palette": {
+    "head": "#b19554",
+    "outline": "n/a",
+    "torso": "#b19554",
+    "legs": "n/a"
+   },
+   "_part": "1-388"
+  },
+  {
+   "label": "C1 Gravy Boat captain",
+   "first_frame": 389,
+   "measure_frame": 400,
+   "H_px": 332,
+   "head_aspect": 0.99,
+   "outline_px": 8,
+   "torso_h_H": 0.96,
+   "torso_w_H": 0.97,
+   "leg_len_H": 1.27,
+   "total_h_H": 3.2,
+   "arm_class": "hidden",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": 24,
+   "eye_size_pct_H": 19,
+   "eye_spacing_pct_H": 21,
+   "fingers": false,
+   "shading": "flat fill + white specular rim streak on coat edge; cast shadow on deck",
+   "palette": {
+    "head": "#fffefb",
+    "outline": "#0f0000",
+    "torso": "#2a4bbe",
+    "legs": "#2c0f00"
+   },
+   "_part": "389-776"
+  },
+  {
+   "label": "C2 chef",
+   "first_frame": 389,
+   "measure_frame": 400,
+   "H_px": 349,
+   "head_aspect": 0.98,
+   "outline_px": 9,
+   "torso_h_H": 0.97,
+   "torso_w_H": 0.64,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "rigid card",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 12.6,
+   "eye_spacing_pct_H": 26,
+   "fingers": false,
+   "shading": "flat white fills; hat has thin grey pleat lines",
+   "palette": {
+    "head": "#fffdfb",
+    "outline": "#0e0000",
+    "torso": "#fffdef",
+    "legs": "#1b0000"
+   },
+   "_part": "389-776"
+  },
+  {
+   "label": "P1 hook pirate (parrot on hat)",
+   "first_frame": 563,
+   "measure_frame": 576,
+   "H_px": 219,
+   "head_aspect": 0.9,
+   "outline_px": null,
+   "torso_h_H": 1.0,
+   "torso_w_H": 0.64,
+   "leg_len_H": 1.32,
+   "total_h_H": null,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fills, takes scene tint",
+   "palette": {
+    "head": "#fffdfa",
+    "outline": "#1b0000",
+    "torso": "#8f5844",
+    "legs": "#1b0000"
+   },
+   "_part": "389-776"
+  },
+  {
+   "label": "P2 bandana pirate (orange)",
+   "first_frame": 678,
+   "measure_frame": 700,
+   "H_px": 261,
+   "head_aspect": 0.98,
+   "outline_px": null,
+   "torso_h_H": 1.0,
+   "torso_w_H": 1.0,
+   "leg_len_H": 1.34,
+   "total_h_H": 3.3,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "rigid card",
+   "arm_thick_px": 17,
+   "hand_pct_H": 10,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill + glossy specular streak on shirt; long cast shadow on deck",
+   "palette": {
+    "head": "#fffcff",
+    "outline": "#1c0000",
+    "torso": "#ff9428",
+    "legs": "#1c0000"
+   },
+   "_part": "389-776"
+  },
+  {
+   "label": "P3 eyepatch pirate (black suit)",
+   "first_frame": 678,
+   "measure_frame": 700,
+   "H_px": 295,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": 0.95,
+   "torso_w_H": 0.56,
+   "leg_len_H": 1.19,
+   "total_h_H": null,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill, cast shadow on deck",
+   "palette": {
+    "head": "#ffffff",
+    "outline": "#200000",
+    "torso": "#210a24",
+    "legs": "#200000"
+   },
+   "_part": "389-776"
+  },
+  {
+   "label": "P4 pirate captain (red coat, feather hat)",
+   "first_frame": 678,
+   "measure_frame": 745,
+   "H_px": 289,
+   "head_aspect": 0.98,
+   "outline_px": null,
+   "torso_h_H": 1.0,
+   "torso_w_H": 0.87,
+   "leg_len_H": 1.33,
+   "total_h_H": null,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill + glossy specular band on coat",
+   "palette": {
+    "head": "#fffdfb",
+    "outline": "#190000",
+    "torso": "#c6002c",
+    "legs": "#190000"
+   },
+   "_part": "389-776"
+  },
+  {
+   "label": "captain (red coat, bicorne + plume)",
+   "first_frame": 745,
+   "measure_frame": 780,
+   "H_px": 328,
+   "head_aspect": 0.8,
+   "outline_px": 8,
+   "torso_h_H": 0.9,
+   "torso_w_H": 0.88,
+   "leg_len_H": 1.25,
+   "total_h_H": 3.07,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": 17,
+   "eye_size_pct_H": 7.0,
+   "eye_spacing_pct_H": null,
+   "fingers": true,
+   "shading": "flat head; costume flat + one soft highlight stripe; contact shadow",
+   "palette": {
+    "head": "#fffdfb",
+    "outline": "#2a131f",
+    "torso": "#b01224",
+    "legs": "#1b0f14"
+   },
+   "_part": "777-1164"
+  },
+  {
+   "label": "chef (white toque, apron)",
+   "first_frame": 923,
+   "measure_frame": 1000,
+   "H_px": 245,
+   "head_aspect": 0.79,
+   "outline_px": null,
+   "torso_h_H": 1.0,
+   "torso_w_H": 0.75,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "rigid card",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 13.0,
+   "eye_spacing_pct_H": 26.5,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fffcfd",
+    "outline": "#321b24",
+    "torso": "#ece8f4",
+    "legs": "#1c0f14"
+   },
+   "_part": "777-1164"
+  },
+  {
+   "label": "yellow-coat sailor (sou'wester)",
+   "first_frame": 941,
+   "measure_frame": 950,
+   "H_px": 255,
+   "head_aspect": 0.58,
+   "outline_px": 7.5,
+   "torso_h_H": 0.92,
+   "torso_w_H": 0.71,
+   "leg_len_H": 1.1,
+   "total_h_H": 2.7,
+   "arm_class": "rigid card",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": 10,
+   "foot_pct_H": 20,
+   "eye_size_pct_H": 19,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + soft gloss on coat",
+   "palette": {
+    "head": "#fffafb",
+    "outline": "#442426",
+    "torso": "#e8c22a",
+    "legs": "#2a1a1a"
+   },
+   "_part": "777-1164"
+  },
+  {
+   "label": "red-bandana sailor (teal shirt)",
+   "first_frame": 897,
+   "measure_frame": 910,
+   "H_px": 193,
+   "head_aspect": 0.65,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 4.7,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fffcfd",
+    "outline": "#19141c",
+    "torso": "#2fb5a0",
+    "legs": "#1a1414"
+   },
+   "_part": "777-1164"
+  },
+  {
+   "label": "blue officer (tricorn, mustache)",
+   "first_frame": 897,
+   "measure_frame": 910,
+   "H_px": 134,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fffcfd",
+    "outline": "#1a1420",
+    "torso": "#2a3f9a",
+    "legs": "#1a1414"
+   },
+   "_part": "777-1164"
+  },
+  {
+   "label": "blue-bandana pirate (orange shirt)",
+   "first_frame": 1104,
+   "measure_frame": 1150,
+   "H_px": 219,
+   "head_aspect": 0.73,
+   "outline_px": null,
+   "torso_h_H": 1.0,
+   "torso_w_H": 0.75,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat head; soft gradient on shirt",
+   "palette": {
+    "head": "#fffafd",
+    "outline": "#26142c",
+    "torso": "#e8873a",
+    "legs": "#2a1a1a"
+   },
+   "_part": "777-1164"
+  },
+  {
+   "label": "chef (white toque, white apron, red neckerchief) - first seen before range (S4 923-1105); measured here",
+   "first_frame": 1293,
+   "measure_frame": 1430,
+   "H_px": 390,
+   "head_aspect": null,
+   "outline_px": 10,
+   "torso_h_H": null,
+   "torso_w_H": 0.71,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "hidden",
+   "arm_thick_px": 24,
+   "hand_pct_H": 12,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 14.6,
+   "eye_spacing_pct_H": 26.5,
+   "fingers": false,
+   "shading": "flat white fill; outline thin on lit side (10 px) and heavy on shaded side (24 px); pale lavender shading on hat; pink blush ovals only on the proud/blow faces",
+   "palette": {
+    "head": "#fffcfa",
+    "outline": "#2c0e16",
+    "torso": "#fffeff",
+    "legs": "n/a (hidden)"
+   },
+   "_part": "1165-1552"
+  },
+  {
+   "label": "blue-bandana pirate (first seen before range, S5 1100-1174)",
+   "first_frame": 1165,
+   "measure_frame": 1165,
+   "H_px": 250,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat head; orange torso with soft gradient (#ec8743 lit to darker lower right)",
+   "palette": {
+    "head": "#fffcff",
+    "outline": "#302243",
+    "torso": "#ec8743",
+    "legs": "#220c21"
+   },
+   "_part": "1165-1552"
+  },
+  {
+   "label": "crew_chef",
+   "first_frame": 1747,
+   "measure_frame": 1795,
+   "H_px": 24,
+   "head_aspect": 1.0,
+   "outline_px": 1.5,
+   "torso_h_H": null,
+   "torso_w_H": 0.66,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": 29,
+   "fingers": false,
+   "shading": "flat fill with cool scene tint",
+   "palette": {
+    "head": "#fffcff",
+    "outline": "#070b4a",
+    "torso": "#fff7ff",
+    "legs": "n/a"
+   },
+   "_part": "1553-1937"
+  },
+  {
+   "label": "crew_sailor_yellow",
+   "first_frame": 1747,
+   "measure_frame": 1795,
+   "H_px": 24,
+   "head_aspect": null,
+   "outline_px": 1.5,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fff7fd",
+    "outline": "#000032",
+    "torso": "#efe548",
+    "legs": "n/a"
+   },
+   "_part": "1553-1937"
+  },
+  {
+   "label": "crew_captain",
+   "first_frame": 1777,
+   "measure_frame": 1799,
+   "H_px": 20,
+   "head_aspect": null,
+   "outline_px": 1.5,
+   "torso_h_H": 1.15,
+   "torso_w_H": 1.2,
+   "leg_len_H": 0.6,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#ffffff",
+    "outline": "#0d001e",
+    "torso": "#1b2f50 (gold bands #fbdcae)",
+    "legs": "n/a"
+   },
+   "_part": "1553-1937"
+  },
+  {
+   "label": "pirate_captain",
+   "first_frame": 1912,
+   "measure_frame": 1935,
+   "H_px": 42,
+   "head_aspect": null,
+   "outline_px": 1.5,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 2,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 22,
+   "eye_spacing_pct_H": 23,
+   "fingers": false,
+   "shading": "cel band: lavender shade #9fa8ff left, white #fffdff centre, warm cream rim #f2e8c4 right",
+   "palette": {
+    "head": "#fffdff",
+    "outline": "#000067",
+    "torso": "n/a",
+    "legs": "n/a"
+   },
+   "_part": "1553-1937"
+  },
+  {
+   "label": "pirates_other_x3",
+   "first_frame": 1911,
+   "measure_frame": 1935,
+   "H_px": 30,
+   "head_aspect": null,
+   "outline_px": 1.5,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 2,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + scene tint",
+   "palette": {
+    "head": "#fff5ff",
+    "outline": "#000033",
+    "torso": "n/a",
+    "legs": "n/a"
+   },
+   "_part": "1553-1937"
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1,
+   "character": "A chef",
+   "class": "hold",
+   "start_f": 1,
+   "end_f": 40,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "pouring pot held rigid; leaves frame top ~f40",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "character": "D bandana sailor",
+   "class": "react (body)",
+   "start_f": 151,
+   "end_f": 176,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "laugh: face swap f151 then head bob cycle ~4-6 f [uncertain]",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "character": "C eyepatch sailor",
+   "class": "react (body)",
+   "start_f": 153,
+   "end_f": 176,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "laugh: head drops/tilts f153-156 then bobs",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "character": "E pirate captain",
+   "class": "react (body)",
+   "start_f": 157,
+   "end_f": 176,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 6,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "laugh: whole-body tilt left/right ~5-8 deg; stagger D->C->E 2 f, 4 f",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "character": "B naval captain",
+   "class": "walk",
+   "start_f": 181,
+   "end_f": 199,
+   "anticipation_f": 0,
+   "travel_f": 18,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": 105,
+   "knee_deg": 140,
+   "torso_tilt_deg": 3,
+   "squash_stretch": null,
+   "cadence_f": 3.3,
+   "poses_per_step": 3,
+   "stride_H": 0.55,
+   "bob_pct_H": 2,
+   "note": "on ones, locked in frame by tracking camera, no feet drawn; cadence/stride [uncertain]",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "character": "B naval captain",
+   "class": "reach/grab",
+   "start_f": 199,
+   "end_f": 202,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 150,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "grabs chef collar on 'collar' (VO f202)",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "character": "B naval captain",
+   "class": "talk-gesture",
+   "start_f": 227,
+   "end_f": 295,
+   "anticipation_f": 2,
+   "travel_f": 68,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head/torso shift +-5-10 px during shouted quote; eye-squeeze anticipation f224-225 [uncertain]",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "character": "A chef",
+   "class": "other (pot re-tilt / pour)",
+   "start_f": 342,
+   "end_f": 349,
+   "anticipation_f": 0,
+   "travel_f": 7,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "pot rotates ~30-40 deg, oil stream resumes f349",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "character": "A chef",
+   "class": "point",
+   "start_f": 343,
+   "end_f": 344,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "1-frame snap, arm straight up, on 'points' (VO f344); held to f388+",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "character": "B naval captain",
+   "class": "turn",
+   "start_f": 349,
+   "end_f": 350,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "front -> back view swap in 1 f",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "character": "A chef",
+   "class": "hold",
+   "start_f": 187,
+   "end_f": 341,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "155 f body hold, only blink f296-297",
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 380,
+   "character": "C1",
+   "class": "turn",
+   "start_f": 394,
+   "end_f": 395,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "back-of-head (no face) f389-393 replaced by front face with sweat drop on f394; 1-frame redraw",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 380,
+   "character": "C2",
+   "class": "point",
+   "start_f": 405,
+   "end_f": 425,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "one straight dark line arm + dot hand raised to the sky behind captain's hat; up f405-406, held f406-423, down f424-425; on 'the storm'",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 380,
+   "character": "C2",
+   "class": "react (body)",
+   "start_f": 431,
+   "end_f": 434,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "smug lean shown only by the toque rotating ~40 deg clockwise in 3 f (431-433), held 434-490, snaps back upright on f491 (1 f); head/body unchanged [angle visual]",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "character": "P1",
+   "class": "throw",
+   "start_f": 569,
+   "end_f": 578,
+   "anticipation_f": 7,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hook swung overhead with flat white 2D speed-arc lines f569-575 (wind-up), released f576-577; pirate leaves frame f578-579 as camera pans",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "character": "C1",
+   "class": "walk",
+   "start_f": 635,
+   "end_f": 638,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "short step/slide toward the wheel during the 7-f camera hold [uncertain: legs barely change, body translates]",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 677,
+   "character": "P2",
+   "class": "lift",
+   "start_f": 702,
+   "end_f": 711,
+   "anticipation_f": 0,
+   "travel_f": 8,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "toast: mug raised from waist to centre, clink ~f710, foam burst f711-716; other arm akimbo (elbow ~140 deg visual at f700)",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 677,
+   "character": "P3",
+   "class": "lift",
+   "start_f": 703,
+   "end_f": 710,
+   "anticipation_f": 0,
+   "travel_f": 7,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "mug brought to centre for the clink; other hand on hip",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 677,
+   "character": "P1",
+   "class": "lift",
+   "start_f": 743,
+   "end_f": 745,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "BG pirate raises hook pole in front of his face",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 677,
+   "character": "P1",
+   "class": "point",
+   "start_f": 764,
+   "end_f": 766,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "BG pirate raises hand/pole upward with face swap to frown, held to range end",
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 777,
+   "character": "captain",
+   "class": "point",
+   "start_f": 788,
+   "end_f": 788,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "raised pointing hand gone at f788 (lowered or occluded, uncertain)",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 777,
+   "character": "captain",
+   "class": "talk-gesture",
+   "start_f": 777,
+   "end_f": 790,
+   "anticipation_f": 0,
+   "travel_f": 14,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "face/mouth only, body rigid; lip-sync on quoted line",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "character": "yellow-coat sailor",
+   "class": "walk",
+   "start_f": 941,
+   "end_f": 952,
+   "anticipation_f": 0,
+   "travel_f": 12,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 7,
+   "squash_stretch": null,
+   "cadence_f": 4,
+   "poses_per_step": 2,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "enters from frame right toward chef; cadence/poses uncertain (~3 steps, edge-cut)",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "character": "yellow-coat sailor",
+   "class": "reach/grab",
+   "start_f": 953,
+   "end_f": 953,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "clings to chef; face swap on same frame",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "character": "chef",
+   "class": "hold",
+   "start_f": 929,
+   "end_f": 1099,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": 180,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "holds tilted pot over rail for 171 f; arms straight sticks",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "character": "blue-bandana pirate",
+   "class": "jump",
+   "start_f": 1134,
+   "end_f": 1146,
+   "anticipation_f": 0,
+   "travel_f": 12,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": 130,
+   "torso_tilt_deg": 32,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "launches onto rope; torso rotates as rigid card 0->~30-35 deg while translating up-right; rope gripped f1137",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "character": "blue-bandana pirate",
+   "class": "ride",
+   "start_f": 1146,
+   "end_f": 1170,
+   "anticipation_f": 0,
+   "travel_f": 24,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": 130,
+   "torso_tilt_deg": 35,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "pose held while swinging; only face changes",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "character": "lookout pirate (ratlines)",
+   "class": "climb",
+   "start_f": 1105,
+   "end_f": 1133,
+   "anticipation_f": 0,
+   "travel_f": 28,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "tiny; slides down-left on ratlines, legs open 1126-1131, exits ~1134",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "character": "parrot pirate (rope)",
+   "class": "ride",
+   "start_f": 1123,
+   "end_f": 1170,
+   "anticipation_f": 0,
+   "travel_f": 47,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "pendulum swing on rope, pose held",
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "character": "blue-bandana pirate",
+   "class": "ride",
+   "start_f": 1165,
+   "end_f": 1174,
+   "anticipation_f": 0,
+   "travel_f": 10,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "rope swing continuing from before the range; body rigid, rotates with rope; noodle legs trail; visible until the dissolve ends 1174; start is before range",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "talk-gesture",
+   "start_f": 1352,
+   "end_f": 1355,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 2,
+   "motion_type": "snap",
+   "elbow_deg": 170,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "left arm lets go of the spoon (spoon stays in the pot) and snaps up beside the head in 1 frame (1351->1352); small settles 1353-1354; held 1355-1366",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (lower arm, reach under counter)",
+   "start_f": 1367,
+   "end_f": 1371,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "raised arm drops to horizontal (1369-1370) then down toward the counter; a new arm drawing each frame",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (duck behind counter)",
+   "start_f": 1371,
+   "end_f": 1374,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "whole body slides down as one rigid piece until only hat + eyes show over the counter; camera tilts down with him; held 1374-1379",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "lift",
+   "start_f": 1379,
+   "end_f": 1383,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "rises back up holding the STORM OIL can at chest; the can FADES IN (semi-transparent 1379-1381, opaque 1382) instead of being drawn emerging from behind the counter; overshoot not measurable because the camera tilts up at the same time [uncertain]",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (set down can)",
+   "start_f": 1413,
+   "end_f": 1418,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": 120,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "can slides from chest to the counter at frame right while the arm re-draws; camera pans right with it; hand stays on can 1418-1424",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "reach/grab",
+   "start_f": 1424,
+   "end_f": 1431,
+   "anticipation_f": 0,
+   "travel_f": 7,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": 50,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hand leaves the can, both arms come to rest around the bowl (left elbow sharply bent ~50 deg at f1430, right ~110 deg); camera pans back left",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (duck to bowl level)",
+   "start_f": 1448,
+   "end_f": 1458,
+   "anticipation_f": 0,
+   "travel_f": 10,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arms re-pose 1448-1453 (a stick/spoon shape crosses to the bowl 1454-1455), head slides down 1453-1458 until chin is on the counter; camera tilts down with him",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (blow on soup)",
+   "start_f": 1461,
+   "end_f": 1497,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "body held; only the face changes (puffed cheeks, blush, o-mouth) plus 3 white blow arcs under the mouth; held into the dissolve",
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1786,
+   "character": "crew_chef+crew_sailor_yellow",
+   "class": "hold",
+   "start_f": 1747,
+   "end_f": 1806,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "pour pose held, pot tilted, oil stream runs; figures ride rigidly with the ship across join 1786; heads 12-24 px, finer changes not resolvable",
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1786,
+   "character": "crew_captain",
+   "class": "hold",
+   "start_f": 1786,
+   "end_f": 1808,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": 180,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "standing at stern rail, open shouting mouth held 1791-1807 (no swap seen at 2-f sampling 1791-1807)",
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "character": "pirate_parrot",
+   "class": "fall",
+   "start_f": 1911,
+   "end_f": 1917,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 90,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "thrown from explosion, rigid body card rotates ~90 deg head-first while falling, limbs splayed lines; gone into splash 1917-1918",
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "character": "pirates_other_x3",
+   "class": "fall",
+   "start_f": 1911,
+   "end_f": 1919,
+   "anticipation_f": 0,
+   "travel_f": 8,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "staggered 1-3 f, each rotating rigidly, into splash crowns 1918-1920",
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "character": "pirate_captain+pirates_other_x3",
+   "class": "other (float in foam ring)",
+   "start_f": 1928,
+   "end_f": 1937,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "heads pop up inside white foam rings after crowns shrink; dazed O-eyes; small bob",
+   "_part": "1553-1937"
+  }
+ ],
+ "holds": [
+  {
+   "character": "A chef",
+   "start_f": 1,
+   "end_f": 40,
+   "_part": "1-388"
+  },
+  {
+   "character": "C/D/E pirate crew",
+   "start_f": 100,
+   "end_f": 150,
+   "_part": "1-388"
+  },
+  {
+   "character": "F figurehead",
+   "start_f": 97,
+   "end_f": 186,
+   "_part": "1-388"
+  },
+  {
+   "character": "A chef",
+   "start_f": 187,
+   "end_f": 341,
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "start_f": 203,
+   "end_f": 226,
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "start_f": 296,
+   "end_f": 348,
+   "_part": "1-388"
+  },
+  {
+   "character": "A chef",
+   "start_f": 345,
+   "end_f": 388,
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "start_f": 351,
+   "end_f": 388,
+   "_part": "1-388"
+  },
+  {
+   "character": "C1",
+   "start_f": 394,
+   "end_f": 488,
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "start_f": 392,
+   "end_f": 404,
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "start_f": 434,
+   "end_f": 490,
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "start_f": 501,
+   "end_f": 562,
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "start_f": 595,
+   "end_f": 630,
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "start_f": 639,
+   "end_f": 682,
+   "_part": "389-776"
+  },
+  {
+   "character": "P2",
+   "start_f": 686,
+   "end_f": 701,
+   "_part": "389-776"
+  },
+  {
+   "character": "P3",
+   "start_f": 686,
+   "end_f": 702,
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "start_f": 719,
+   "end_f": 776,
+   "_part": "389-776"
+  },
+  {
+   "character": "P1",
+   "start_f": 746,
+   "end_f": 763,
+   "_part": "389-776"
+  },
+  {
+   "character": "captain",
+   "start_f": 777,
+   "end_f": 787,
+   "_part": "777-1164"
+  },
+  {
+   "character": "captain",
+   "start_f": 788,
+   "end_f": 800,
+   "_part": "777-1164"
+  },
+  {
+   "character": "navigator",
+   "start_f": 777,
+   "end_f": 799,
+   "_part": "777-1164"
+  },
+  {
+   "character": "tiny crew (storm broadside)",
+   "start_f": 820,
+   "end_f": 895,
+   "_part": "777-1164"
+  },
+  {
+   "character": "blue officer",
+   "start_f": 896,
+   "end_f": 928,
+   "_part": "777-1164"
+  },
+  {
+   "character": "red-bandana sailor",
+   "start_f": 896,
+   "end_f": 928,
+   "_part": "777-1164"
+  },
+  {
+   "character": "chef",
+   "start_f": 929,
+   "end_f": 1099,
+   "_part": "777-1164"
+  },
+  {
+   "character": "yellow-coat sailor",
+   "start_f": 953,
+   "end_f": 975,
+   "_part": "777-1164"
+  },
+  {
+   "character": "blue-bandana pirate",
+   "start_f": 1104,
+   "end_f": 1133,
+   "_part": "777-1164"
+  },
+  {
+   "character": "blue-bandana pirate",
+   "start_f": 1146,
+   "end_f": 1164,
+   "_part": "777-1164"
+  },
+  {
+   "character": "chef",
+   "start_f": 1300,
+   "end_f": 1351,
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "start_f": 1355,
+   "end_f": 1366,
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "start_f": 1374,
+   "end_f": 1379,
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "start_f": 1383,
+   "end_f": 1412,
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "start_f": 1418,
+   "end_f": 1424,
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "start_f": 1431,
+   "end_f": 1447,
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "start_f": 1458,
+   "end_f": 1497,
+   "_part": "1165-1552"
+  },
+  {
+   "character": "crew_chef+crew_sailor_yellow",
+   "start_f": 1747,
+   "end_f": 1806,
+   "_part": "1553-1937"
+  },
+  {
+   "character": "crew_captain",
+   "start_f": 1786,
+   "end_f": 1808,
+   "_part": "1553-1937"
+  },
+  {
+   "character": "pirate_captain",
+   "start_f": 1930,
+   "end_f": 1937,
+   "_part": "1553-1937"
+  }
+ ],
+ "faces": [
+  {
+   "character": "A chef",
+   "frame": 1,
+   "expression": "deadpan half-lid smug",
+   "_part": "1-388"
+  },
+  {
+   "character": "C/D/E pirate crew",
+   "frame": 100,
+   "expression": "neutral grin",
+   "_part": "1-388"
+  },
+  {
+   "character": "D bandana sailor",
+   "frame": 151,
+   "expression": "closed-eye laugh",
+   "_part": "1-388"
+  },
+  {
+   "character": "C eyepatch sailor",
+   "frame": 153,
+   "expression": "closed-eye open-mouth laugh",
+   "_part": "1-388"
+  },
+  {
+   "character": "E pirate captain",
+   "frame": 157,
+   "expression": "squint teeth-grin laugh",
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "frame": 179,
+   "expression": "angry frown, wide O-eyes",
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "frame": 224,
+   "expression": "eyes squeezed shut",
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "frame": 226,
+   "expression": "angry wide eyes (shouting)",
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "frame": 281,
+   "expression": "eyes shut (blink/squint 2 f)",
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "frame": 283,
+   "expression": "one eye open",
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "frame": 284,
+   "expression": "round worried O-eyes",
+   "_part": "1-388"
+  },
+  {
+   "character": "A chef",
+   "frame": 296,
+   "expression": "blink (eyes closed 2 f)",
+   "_part": "1-388"
+  },
+  {
+   "character": "A chef",
+   "frame": 298,
+   "expression": "deadpan half-lid smug",
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "frame": 299,
+   "expression": "angry squint",
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "frame": 321,
+   "expression": "wide O-eyes",
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "frame": 339,
+   "expression": "angry brows",
+   "_part": "1-388"
+  },
+  {
+   "character": "B naval captain",
+   "frame": 350,
+   "expression": "back view (no face)",
+   "_part": "1-388"
+  },
+  {
+   "character": "C1",
+   "frame": 394,
+   "expression": "worried wide O-eyes + sweat drop + blush",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 415,
+   "expression": "eyes up/squint",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 416,
+   "expression": "blink (closed = =) 2 f",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 418,
+   "expression": "worried O-eyes",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 424,
+   "expression": "grimace mouth",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 425,
+   "expression": "wavy frown",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 426,
+   "expression": "eyes squeezed shut",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 427,
+   "expression": "angry brows, eyes shut",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 428,
+   "expression": "angry yell, open mouth",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 489,
+   "expression": "angry + sweat drop returns",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 491,
+   "expression": "dejected closed eyes, drooping",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 629,
+   "expression": "dazed O-eyes + sweat",
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "frame": 646,
+   "expression": "gritted-teeth fear grin",
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "frame": 390,
+   "expression": "half-lid side-eye, flat mouth",
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "frame": 393,
+   "expression": "talking (lip-sync start)",
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "frame": 420,
+   "expression": "half-lid flat",
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "frame": 430,
+   "expression": "smug eyes closed",
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "frame": 492,
+   "expression": "half-lid side-eye",
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "frame": 521,
+   "expression": "small 'o' mouth",
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "frame": 524,
+   "expression": "wink/one-eye squint 2 f",
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "frame": 526,
+   "expression": "smirk",
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "frame": 529,
+   "expression": "talking (lip-sync start)",
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "frame": 552,
+   "expression": "smug closed mouth",
+   "_part": "389-776"
+  },
+  {
+   "character": "P1",
+   "frame": 566,
+   "expression": "angry squint, gritted teeth",
+   "_part": "389-776"
+  },
+  {
+   "character": "P1",
+   "frame": 574,
+   "expression": "sly one-eye squint",
+   "_part": "389-776"
+  },
+  {
+   "character": "P1",
+   "frame": 575,
+   "expression": "grin",
+   "_part": "389-776"
+  },
+  {
+   "character": "P1",
+   "frame": 576,
+   "expression": "wide-eye grin",
+   "_part": "389-776"
+  },
+  {
+   "character": "P1",
+   "frame": 720,
+   "expression": "wink smile",
+   "_part": "389-776"
+  },
+  {
+   "character": "P1",
+   "frame": 723,
+   "expression": "grin",
+   "_part": "389-776"
+  },
+  {
+   "character": "P1",
+   "frame": 727,
+   "expression": "blank wide O-eyes",
+   "_part": "389-776"
+  },
+  {
+   "character": "P1",
+   "frame": 765,
+   "expression": "frown squint",
+   "_part": "389-776"
+  },
+  {
+   "character": "P2",
+   "frame": 686,
+   "expression": "laugh ^^ open mouth",
+   "_part": "389-776"
+  },
+  {
+   "character": "P3",
+   "frame": 686,
+   "expression": "laugh ^^ open mouth",
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "frame": 719,
+   "expression": "smug smirk, one brow",
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "frame": 723,
+   "expression": "grin",
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "frame": 724,
+   "expression": "closed-eye smirk",
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "frame": 726,
+   "expression": "smile",
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "frame": 727,
+   "expression": "smug half-lid talking",
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "frame": 739,
+   "expression": "eyes-closed talking",
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "frame": 755,
+   "expression": "half-closed talking",
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "frame": 759,
+   "expression": "raised-brow smug",
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "frame": 765,
+   "expression": "eyes closed",
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "frame": 766,
+   "expression": "raised-brow smirk",
+   "_part": "389-776"
+  },
+  {
+   "character": "captain",
+   "frame": 777,
+   "expression": "talk open oval with tooth",
+   "_part": "777-1164"
+  },
+  {
+   "character": "captain",
+   "frame": 781,
+   "expression": "closed smirk",
+   "_part": "777-1164"
+  },
+  {
+   "character": "captain",
+   "frame": 783,
+   "expression": "talk open",
+   "_part": "777-1164"
+  },
+  {
+   "character": "captain",
+   "frame": 784,
+   "expression": "closed smirk",
+   "_part": "777-1164"
+  },
+  {
+   "character": "captain",
+   "frame": 785,
+   "expression": "squint-smug (one eye narrowed)",
+   "_part": "777-1164"
+  },
+  {
+   "character": "captain",
+   "frame": 787,
+   "expression": "wink-smirk",
+   "_part": "777-1164"
+  },
+  {
+   "character": "captain",
+   "frame": 788,
+   "expression": "open O (wink kept)",
+   "_part": "777-1164"
+  },
+  {
+   "character": "captain",
+   "frame": 789,
+   "expression": "small open",
+   "_part": "777-1164"
+  },
+  {
+   "character": "captain",
+   "frame": 790,
+   "expression": "eyes-closed smug grin",
+   "_part": "777-1164"
+  },
+  {
+   "character": "captain",
+   "frame": 791,
+   "expression": "wink-grin (held)",
+   "_part": "777-1164"
+  },
+  {
+   "character": "red-bandana sailor",
+   "frame": 897,
+   "expression": "eyes-closed gritted teeth (braced)",
+   "_part": "777-1164"
+  },
+  {
+   "character": "blue officer",
+   "frame": 897,
+   "expression": "angry frown",
+   "_part": "777-1164"
+  },
+  {
+   "character": "chef",
+   "frame": 927,
+   "expression": "deadpan half-lid, dot mouth (held 171 f)",
+   "_part": "777-1164"
+  },
+  {
+   "character": "yellow-coat sailor",
+   "frame": 946,
+   "expression": "worried ring eyes, mustache frown",
+   "_part": "777-1164"
+  },
+  {
+   "character": "yellow-coat sailor",
+   "frame": 953,
+   "expression": "eyes-closed gritted-teeth grimace",
+   "_part": "777-1164"
+  },
+  {
+   "character": "blue-bandana pirate",
+   "frame": 1137,
+   "expression": "angry gritted teeth",
+   "_part": "777-1164"
+  },
+  {
+   "character": "blue-bandana pirate",
+   "frame": 1161,
+   "expression": "alarmed small o",
+   "_part": "777-1164"
+  },
+  {
+   "character": "blue-bandana pirate",
+   "frame": 1164,
+   "expression": "alarmed open O",
+   "_part": "777-1164"
+  },
+  {
+   "character": "blue-bandana pirate",
+   "frame": 1165,
+   "expression": "shocked o-mouth, ring eyes looking up",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1296,
+   "expression": "half-lid deadpan, flat mouth",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1316,
+   "expression": "half-lid smirk",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1333,
+   "expression": "blink (closed lines, smirk kept) 1 f",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1334,
+   "expression": "half-lid, slight smile",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1350,
+   "expression": "eyes closed content 2 f",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1352,
+   "expression": "smug smile, raised brows",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1367,
+   "expression": "eyes closed smug (3 f)",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1370,
+   "expression": "half-lid side glance",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1372,
+   "expression": "determined brows (behind counter)",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1386,
+   "expression": "blink 2 f",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1388,
+   "expression": "half-lid, down-turned mouth",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1390,
+   "expression": "proud: closed-mouth grin with cheek curves + blush",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1403,
+   "expression": "half-lid smirk",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1414,
+   "expression": "blink 1 f",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1415,
+   "expression": "knowing: angled brows, small mouth",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1438,
+   "expression": "blink 2 f",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1440,
+   "expression": "smirk",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1444,
+   "expression": "blink 2 f",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1446,
+   "expression": "smirk",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1454,
+   "expression": "blink 2 f",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1456,
+   "expression": "focused, small o-mouth",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "chef",
+   "frame": 1461,
+   "expression": "blow face (puffed cheek curves, blush, dark o-mouth) cross-faded in over 1461-1464",
+   "_part": "1165-1552"
+  },
+  {
+   "character": "crew_captain",
+   "frame": 1786,
+   "expression": "shouting, open mouth, angry brows",
+   "_part": "1553-1937"
+  },
+  {
+   "character": "crew_chef",
+   "frame": 1795,
+   "expression": "neutral half-lid",
+   "_part": "1553-1937"
+  },
+  {
+   "character": "crew_sailor_yellow",
+   "frame": 1795,
+   "expression": "worried: O-eyes, inverted-V mouth",
+   "_part": "1553-1937"
+  },
+  {
+   "character": "pirate_captain",
+   "frame": 1930,
+   "expression": "shocked O-eyes, wavy mouth, sweat drop",
+   "_part": "1553-1937"
+  },
+  {
+   "character": "pirates_other_x3",
+   "frame": 1930,
+   "expression": "shocked/dazed O-eyes",
+   "_part": "1553-1937"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "B naval captain",
+   "start_f": 227,
+   "end_f": 292,
+   "frames_per_shape": 3.5,
+   "_part": "1-388"
+  },
+  {
+   "character": "C2",
+   "start_f": 393,
+   "end_f": 419,
+   "frames_per_shape": 2.0,
+   "_part": "389-776"
+  },
+  {
+   "character": "C1",
+   "start_f": 428,
+   "end_f": 488,
+   "frames_per_shape": 2.0,
+   "_part": "389-776"
+  },
+  {
+   "character": "C2",
+   "start_f": 529,
+   "end_f": 551,
+   "frames_per_shape": 1.8,
+   "_part": "389-776"
+  },
+  {
+   "character": "P4",
+   "start_f": 727,
+   "end_f": 776,
+   "frames_per_shape": 1.5,
+   "_part": "389-776"
+  },
+  {
+   "character": "captain",
+   "start_f": 777,
+   "end_f": 790,
+   "frames_per_shape": 1.75,
+   "_part": "777-1164"
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 1,
+   "object": "oil stream (flat 2D yellow)",
+   "class": "stream/flow",
+   "start_f": 1,
+   "end_f": 72,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "object": "splash crown (flat 2D, outlined)",
+   "class": "particle burst",
+   "start_f": 45,
+   "end_f": 72,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "object": "splash droplets (white/yellow dots)",
+   "class": "particle burst",
+   "start_f": 46,
+   "end_f": 70,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "object": "foam ring (flat white outlined)",
+   "class": "scale pop",
+   "start_f": 47,
+   "end_f": 90,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "object": "sea surface texture",
+   "class": "stream/flow",
+   "start_f": 1,
+   "end_f": 186,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "object": "pirate ship",
+   "class": "drive/ride",
+   "start_f": 61,
+   "end_f": 186,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 1,
+   "object": "crew laugh bodies",
+   "class": "crowd cycle",
+   "start_f": 151,
+   "end_f": 176,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "object": "copper pot (3D)",
+   "class": "rigid rotate",
+   "start_f": 342,
+   "end_f": 349,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 5,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "object": "oil stream over rail",
+   "class": "stream/flow",
+   "start_f": 349,
+   "end_f": 388,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 177,
+   "object": "sea surface texture",
+   "class": "stream/flow",
+   "start_f": 177,
+   "end_f": 391,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1-388"
+  },
+  {
+   "shot_start": 380,
+   "object": "sweat drop on captain",
+   "class": "scale pop",
+   "start_f": 394,
+   "end_f": 394,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 380,
+   "object": "chef toque",
+   "class": "rigid rotate",
+   "start_f": 431,
+   "end_f": 433,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 13,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 490,
+   "object": "oil stream from tilted copper pot",
+   "class": "stream/flow",
+   "start_f": 496,
+   "end_f": 573,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 490,
+   "object": "oil splash ring on sea",
+   "class": "loop cycle",
+   "start_f": 557,
+   "end_f": 568,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "object": "grappling hook swing + speed-arc lines",
+   "class": "rigid rotate",
+   "start_f": 569,
+   "end_f": 575,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "object": "grappling hook flight (camera-followed)",
+   "class": "rigid translate",
+   "start_f": 576,
+   "end_f": 601,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "object": "hook impact sparks on railing",
+   "class": "particle burst",
+   "start_f": 602,
+   "end_f": 607,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "object": "hook recoil off railing",
+   "class": "bounce",
+   "start_f": 603,
+   "end_f": 612,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 1,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "object": "ship's wheel",
+   "class": "rigid rotate",
+   "start_f": 649,
+   "end_f": 682,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 563,
+   "object": "sea surface texture",
+   "class": "loop cycle",
+   "start_f": 563,
+   "end_f": 690,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 677,
+   "object": "beer foam splash puffs (2D)",
+   "class": "particle burst",
+   "start_f": 711,
+   "end_f": 716,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 677,
+   "object": "cannon fuse smoke wisp",
+   "class": "float/bob",
+   "start_f": 728,
+   "end_f": 748,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "389-776"
+  },
+  {
+   "shot_start": 810,
+   "object": "wave wall behind ship",
+   "class": "rigid translate",
+   "start_f": 844,
+   "end_f": 868,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 810,
+   "object": "ship (broadside)",
+   "class": "float/bob",
+   "start_f": 820,
+   "end_f": 895,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 810,
+   "object": "rain streaks",
+   "class": "stream/flow",
+   "start_f": 810,
+   "end_f": 899,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 810,
+   "object": "lightning relight (double strobe)",
+   "class": "particle burst",
+   "start_f": 867,
+   "end_f": 878,
+   "easing": "snap on, ease-out decay",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 810,
+   "object": "lightning relight 2",
+   "class": "particle burst",
+   "start_f": 890,
+   "end_f": 895,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 810,
+   "object": "sky grade darken",
+   "class": "other (in-shot relight)",
+   "start_f": 829,
+   "end_f": 831,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 896,
+   "object": "spray/steam plume behind rail",
+   "class": "stream/flow",
+   "start_f": 897,
+   "end_f": 928,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "object": "oil stream from pot",
+   "class": "stream/flow",
+   "start_f": 974,
+   "end_f": 1105,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "object": "oil slick trail on sea",
+   "class": "stream/flow",
+   "start_f": 1039,
+   "end_f": 1105,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "object": "pot (held, tilted)",
+   "class": "rigid rotate",
+   "start_f": 929,
+   "end_f": 1099,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 0,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "object": "warm relight ramp",
+   "class": "other (in-shot relight)",
+   "start_f": 1003,
+   "end_f": 1032,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 923,
+   "object": "sea foam (aerial)",
+   "class": "stream/flow",
+   "start_f": 1039,
+   "end_f": 1105,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "object": "swing rope (blue pirate)",
+   "class": "swing",
+   "start_f": 1137,
+   "end_f": 1170,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "object": "swing rope (parrot pirate)",
+   "class": "swing",
+   "start_f": 1123,
+   "end_f": 1170,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "object": "bow foam churn",
+   "class": "stream/flow",
+   "start_f": 1106,
+   "end_f": 1170,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "777-1164"
+  },
+  {
+   "shot_start": 1100,
+   "object": "swing rope + pirate",
+   "class": "swing",
+   "start_f": 1165,
+   "end_f": 1174,
+   "easing": "n/a (continues from before range)",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1170,
+   "object": "rain streaks",
+   "class": "stream/flow",
+   "start_f": 1165,
+   "end_f": 1287,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1170,
+   "object": "wave wall rising behind the two ships",
+   "class": "rigid translate",
+   "start_f": 1188,
+   "end_f": 1281,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1170,
+   "object": "lightning flash (whole-frame relight) x3",
+   "class": "other (light flash; not in closed list)",
+   "start_f": 1182,
+   "end_f": 1272,
+   "easing": "on 2 f, dip 1 f, on 2 f, then ~8 f decay",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": true,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1170,
+   "object": "two ships",
+   "class": "float/bob",
+   "start_f": 1175,
+   "end_f": 1281,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "object": "pot steam wisps",
+   "class": "stream/flow",
+   "start_f": 1288,
+   "end_f": 1497,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "object": "porthole storm view (lightning bolts, violet flash spilling onto the galley wall)",
+   "class": "other (light flash)",
+   "start_f": 1293,
+   "end_f": 1372,
+   "easing": "flash 1360-1361 on, 1362 dip, 1363-1364 on, decay",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": true,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "object": "STORM OIL can appears (opacity fade-in during the lift)",
+   "class": "scale pop",
+   "start_f": 1379,
+   "end_f": 1382,
+   "easing": "linear opacity ramp ~3 f",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "object": "sparkle/glint particles drifting right from the can",
+   "class": "particle burst",
+   "start_f": 1393,
+   "end_f": 1410,
+   "easing": "linear drift",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "object": "STORM OIL can set down on the counter",
+   "class": "rigid translate",
+   "start_f": 1413,
+   "end_f": 1418,
+   "easing": "ease-in-out [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "object": "bowl steam / white glow",
+   "class": "stream/flow",
+   "start_f": 1415,
+   "end_f": 1456,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1288,
+   "object": "blow arcs under the chef's mouth (3 white arcs)",
+   "class": "loop cycle",
+   "start_f": 1464,
+   "end_f": 1497,
+   "easing": "fade in 1464-1466",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1498,
+   "object": "soup surface: ripple rings + oil spots (top-down)",
+   "class": "loop cycle",
+   "start_f": 1498,
+   "end_f": 1552,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1165-1552"
+  },
+  {
+   "shot_start": 1497,
+   "object": "soup surface rings/bubbles",
+   "class": "loop cycle",
+   "start_f": 1553,
+   "end_f": 1579,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1571,
+   "object": "pirate-chef ship 'GRAVY BOAT' (3D, toon outline)",
+   "class": "float/bob",
+   "start_f": 1580,
+   "end_f": 1677,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1571,
+   "object": "breaking wave crest with flat white foam blobs (right)",
+   "class": "wobble/spring",
+   "start_f": 1600,
+   "end_f": 1637,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1571,
+   "object": "rain + wind streaks (flat white 2D lines) and glowing droplets in slick",
+   "class": "particle burst",
+   "start_f": 1580,
+   "end_f": 1937,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1678,
+   "object": "swell lifting the ship (light-blue glowing hump)",
+   "class": "drive/ride",
+   "start_f": 1745,
+   "end_f": 1785,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 0.6,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1678,
+   "object": "oil stream from pot (2 px yellow line)",
+   "class": "stream/flow",
+   "start_f": 1760,
+   "end_f": 1806,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1786,
+   "object": "giant wave behind ship (flat-shaded, dashed white highlight lines, outlined)",
+   "class": "rigid translate",
+   "start_f": 1797,
+   "end_f": 1820,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "object": "wave lip curling over pirate ship",
+   "class": "stream/flow",
+   "start_f": 1852,
+   "end_f": 1892,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "object": "white crash splash cloud (flat, outlined)",
+   "class": "particle burst",
+   "start_f": 1893,
+   "end_f": 1912,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "object": "spiky yellow burst lines",
+   "class": "scale pop",
+   "start_f": 1900,
+   "end_f": 1904,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "object": "toon fireball (orange/yellow cel bands, dark purple smoke caps)",
+   "class": "scale pop",
+   "start_f": 1902,
+   "end_f": 1937,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "object": "smoke column (lavender-white outlined cloud blobs)",
+   "class": "particle burst",
+   "start_f": 1897,
+   "end_f": 1937,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "object": "pirate (parrot hat) thrown into sea",
+   "class": "fall",
+   "start_f": 1911,
+   "end_f": 1917,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 15,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     1911,
+     1240
+    ],
+    [
+     1912,
+     1260
+    ],
+    [
+     1913,
+     1298
+    ],
+    [
+     1914,
+     1340
+    ],
+    [
+     1915,
+     1380
+    ],
+    [
+     1916,
+     1455
+    ]
+   ],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "object": "splash crowns (flat white zigzag)",
+   "class": "scale pop",
+   "start_f": 1918,
+   "end_f": 1929,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  },
+  {
+   "shot_start": 1821,
+   "object": "ship debris planks",
+   "class": "fall",
+   "start_f": 1911,
+   "end_f": 1922,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [],
+   "_part": "1553-1937"
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1,
+   "off": 4,
+   "text": "He"
+  },
+  {
+   "on": 5,
+   "off": 12,
+   "text": "poured"
+  },
+  {
+   "on": 13,
+   "off": 25,
+   "text": "cooking"
+  },
+  {
+   "on": 26,
+   "off": 32,
+   "text": "oil"
+  },
+  {
+   "on": 33,
+   "off": 37,
+   "text": "into"
+  },
+  {
+   "on": 38,
+   "off": 53,
+   "text": "the sea"
+  },
+  {
+   "on": 54,
+   "off": 59,
+   "text": "with"
+  },
+  {
+   "on": 60,
+   "off": 72,
+   "text": "a pirate"
+  },
+  {
+   "on": 73,
+   "off": 80,
+   "text": "ship"
+  },
+  {
+   "on": 81,
+   "off": 90,
+   "text": "so"
+  },
+  {
+   "on": 91,
+   "off": 99,
+   "text": "close"
+  },
+  {
+   "on": 100,
+   "off": 110,
+   "text": "behind"
+  },
+  {
+   "on": 111,
+   "off": 115,
+   "text": "them"
+  },
+  {
+   "on": 116,
+   "off": 123,
+   "text": "he could"
+  },
+  {
+   "on": 124,
+   "off": 130,
+   "text": "hear"
+  },
+  {
+   "on": 131,
+   "off": 133,
+   "text": "the"
+  },
+  {
+   "on": 134,
+   "off": 145,
+   "text": "pirates"
+  },
+  {
+   "on": 146,
+   "off": 165,
+   "text": "laughing."
+  },
+  {
+   "on": 166,
+   "off": 170,
+   "text": "His"
+  },
+  {
+   "on": 171,
+   "off": 180,
+   "text": "captain"
+  },
+  {
+   "on": 181,
+   "off": 190,
+   "text": "grabs"
+  },
+  {
+   "on": 191,
+   "off": 198,
+   "text": "him by"
+  },
+  {
+   "on": 199,
+   "off": 200,
+   "text": "the"
+  },
+  {
+   "on": 201,
+   "off": 211,
+   "text": "collar"
+  },
+  {
+   "on": 212,
+   "off": 214,
+   "text": "and"
+  },
+  {
+   "on": 215,
+   "off": 225,
+   "text": "goes,"
+  },
+  {
+   "on": 226,
+   "off": 231,
+   "text": "We're"
+  },
+  {
+   "on": 232,
+   "off": 237,
+   "text": "about"
+  },
+  {
+   "on": 238,
+   "off": 245,
+   "text": "to get"
+  },
+  {
+   "on": 246,
+   "off": 260,
+   "text": "boarded"
+  },
+  {
+   "on": 261,
+   "off": 265,
+   "text": "and"
+  },
+  {
+   "on": 266,
+   "off": 270,
+   "text": "you're"
+  },
+  {
+   "on": 271,
+   "off": 295,
+   "text": "making soup?"
+  },
+  {
+   "on": 296,
+   "off": 300,
+   "text": "But"
+  },
+  {
+   "on": 301,
+   "off": 311,
+   "text": "he doesn't"
+  },
+  {
+   "on": 312,
+   "off": 316,
+   "text": "even"
+  },
+  {
+   "on": 317,
+   "off": 323,
+   "text": "look"
+  },
+  {
+   "on": 324,
+   "off": 331,
+   "text": "up."
+  },
+  {
+   "on": 332,
+   "off": 341,
+   "text": "He just"
+  },
+  {
+   "on": 342,
+   "off": 352,
+   "text": "points"
+  },
+  {
+   "on": 353,
+   "off": 358,
+   "text": "at the"
+  },
+  {
+   "on": 359,
+   "off": 365,
+   "text": "black"
+  },
+  {
+   "on": 366,
+   "off": 382,
+   "text": "clouds"
+  },
+  {
+   "on": 383,
+   "off": 396,
+   "text": "steer"
+  },
+  {
+   "on": 397,
+   "off": 403,
+   "text": "into"
+  },
+  {
+   "on": 404,
+   "off": 423,
+   "text": "the storm."
+  },
+  {
+   "on": 424,
+   "off": 437,
+   "text": "The captain"
+  },
+  {
+   "on": 438,
+   "off": 448,
+   "text": "yells"
+  },
+  {
+   "on": 449,
+   "off": 452,
+   "text": "that"
+  },
+  {
+   "on": 453,
+   "off": 457,
+   "text": "they'll"
+  },
+  {
+   "on": 458,
+   "off": 468,
+   "text": "never"
+  },
+  {
+   "on": 469,
+   "off": 484,
+   "text": "survive"
+  },
+  {
+   "on": 485,
+   "off": 493,
+   "text": "it, and"
+  },
+  {
+   "on": 494,
+   "off": 497,
+   "text": "all"
+  },
+  {
+   "on": 498,
+   "off": 506,
+   "text": "he gets"
+  },
+  {
+   "on": 507,
+   "off": 525,
+   "text": "back is"
+  },
+  {
+   "on": 526,
+   "off": 539,
+   "text": "trust"
+  },
+  {
+   "on": 540,
+   "off": 556,
+   "text": "the oil."
+  },
+  {
+   "on": 557,
+   "off": 560,
+   "text": "But"
+  },
+  {
+   "on": 561,
+   "off": 573,
+   "text": "then a"
+  },
+  {
+   "on": 574,
+   "off": 590,
+   "text": "grappling"
+  },
+  {
+   "on": 591,
+   "off": 595,
+   "text": "hook"
+  },
+  {
+   "on": 596,
+   "off": 609,
+   "text": "clangs"
+  },
+  {
+   "on": 610,
+   "off": 613,
+   "text": "off"
+  },
+  {
+   "on": 614,
+   "off": 630,
+   "text": "the railing."
+  },
+  {
+   "on": 631,
+   "off": 634,
+   "text": "So"
+  },
+  {
+   "on": 635,
+   "off": 648,
+   "text": "the captain"
+  },
+  {
+   "on": 649,
+   "off": 657,
+   "text": "turns"
+  },
+  {
+   "on": 658,
+   "off": 660,
+   "text": "the"
+  },
+  {
+   "on": 661,
+   "off": 670,
+   "text": "wheel."
+  },
+  {
+   "on": 671,
+   "off": 676,
+   "text": "And the"
+  },
+  {
+   "on": 677,
+   "off": 690,
+   "text": "pirates"
+  },
+  {
+   "on": 691,
+   "off": 701,
+   "text": "couldn't"
+  },
+  {
+   "on": 702,
+   "off": 722,
+   "text": "be happier."
+  },
+  {
+   "on": 723,
+   "off": 736,
+   "text": "Why waste"
+  },
+  {
+   "on": 737,
+   "off": 756,
+   "text": "a cannonball"
+  },
+  {
+   "on": 757,
+   "off": 773,
+   "text": "when the storm"
+  },
+  {
+   "on": 774,
+   "off": 776,
+   "text": "will"
+  },
+  {
+   "on": 777,
+   "off": 783,
+   "text": "do it"
+  },
+  {
+   "on": 784,
+   "off": 787,
+   "text": "for"
+  },
+  {
+   "on": 788,
+   "off": 801,
+   "text": "free?"
+  },
+  {
+   "on": 802,
+   "off": 814,
+   "text": "Deeper"
+  },
+  {
+   "on": 815,
+   "off": 824,
+   "text": "in"
+  },
+  {
+   "on": 825,
+   "off": 838,
+   "text": "the waves"
+  },
+  {
+   "on": 839,
+   "off": 843,
+   "text": "get"
+  },
+  {
+   "on": 844,
+   "off": 857,
+   "text": "taller"
+  },
+  {
+   "on": 858,
+   "off": 862,
+   "text": "than"
+  },
+  {
+   "on": 863,
+   "off": 878,
+   "text": "the mast"
+  },
+  {
+   "on": 879,
+   "off": 882,
+   "text": "and"
+  },
+  {
+   "on": 883,
+   "off": 893,
+   "text": "the crew"
+  },
+  {
+   "on": 894,
+   "off": 897,
+   "text": "is"
+  },
+  {
+   "on": 898,
+   "off": 908,
+   "text": "tying"
+  },
+  {
+   "on": 909,
+   "off": 920,
+   "text": "themselves"
+  },
+  {
+   "on": 921,
+   "off": 924,
+   "text": "to"
+  },
+  {
+   "on": 925,
+   "off": 939,
+   "text": "anything"
+  },
+  {
+   "on": 940,
+   "off": 949,
+   "text": "bolted"
+  },
+  {
+   "on": 950,
+   "off": 961,
+   "text": "down."
+  },
+  {
+   "on": 962,
+   "off": 966,
+   "text": "But"
+  },
+  {
+   "on": 967,
+   "off": 974,
+   "text": "he's"
+  },
+  {
+   "on": 975,
+   "off": 987,
+   "text": "still"
+  },
+  {
+   "on": 988,
+   "off": 1004,
+   "text": "pouring"
+  },
+  {
+   "on": 1005,
+   "off": 1007,
+   "text": "a"
+  },
+  {
+   "on": 1008,
+   "off": 1015,
+   "text": "little"
+  },
+  {
+   "on": 1016,
+   "off": 1019,
+   "text": "at a"
+  },
+  {
+   "on": 1020,
+   "off": 1033,
+   "text": "time."
+  },
+  {
+   "on": 1034,
+   "off": 1045,
+   "text": "Always"
+  },
+  {
+   "on": 1046,
+   "off": 1049,
+   "text": "on"
+  },
+  {
+   "on": 1050,
+   "off": 1062,
+   "text": "the side"
+  },
+  {
+   "on": 1063,
+   "off": 1076,
+   "text": "the wind is"
+  },
+  {
+   "on": 1077,
+   "off": 1084,
+   "text": "coming"
+  },
+  {
+   "on": 1085,
+   "off": 1096,
+   "text": "from."
+  },
+  {
+   "on": 1097,
+   "off": 1106,
+   "text": "Then"
+  },
+  {
+   "on": 1107,
+   "off": 1122,
+   "text": "the pirates"
+  },
+  {
+   "on": 1123,
+   "off": 1133,
+   "text": "swing"
+  },
+  {
+   "on": 1134,
+   "off": 1140,
+   "text": "into"
+  },
+  {
+   "on": 1141,
+   "off": 1152,
+   "text": "board."
+  },
+  {
+   "on": 1153,
+   "off": 1161,
+   "text": "And up"
+  },
+  {
+   "on": 1162,
+   "off": 1173,
+   "text": "ahead,"
+  },
+  {
+   "on": 1174,
+   "off": 1189,
+   "text": "a wave"
+  },
+  {
+   "on": 1190,
+   "off": 1198,
+   "text": "big"
+  },
+  {
+   "on": 1199,
+   "off": 1205,
+   "text": "enough"
+  },
+  {
+   "on": 1206,
+   "off": 1208,
+   "text": "to"
+  },
+  {
+   "on": 1209,
+   "off": 1221,
+   "text": "swallow"
+  },
+  {
+   "on": 1222,
+   "off": 1232,
+   "text": "both"
+  },
+  {
+   "on": 1233,
+   "off": 1244,
+   "text": "ships"
+  },
+  {
+   "on": 1245,
+   "off": 1260,
+   "text": "rises"
+  },
+  {
+   "on": 1261,
+   "off": 1267,
+   "text": "out of"
+  },
+  {
+   "on": 1268,
+   "off": 1269,
+   "text": "the"
+  },
+  {
+   "on": 1270,
+   "off": 1283,
+   "text": "dark."
+  },
+  {
+   "on": 1284,
+   "off": 1287,
+   "text": "You"
+  },
+  {
+   "on": 1288,
+   "off": 1296,
+   "text": "see,"
+  },
+  {
+   "on": 1297,
+   "off": 1311,
+   "text": "sailors"
+  },
+  {
+   "on": 1312,
+   "off": 1323,
+   "text": "really"
+  },
+  {
+   "on": 1324,
+   "off": 1333,
+   "text": "carried"
+  },
+  {
+   "on": 1334,
+   "off": 1343,
+   "text": "oil"
+  },
+  {
+   "on": 1344,
+   "off": 1354,
+   "text": "just"
+  },
+  {
+   "on": 1355,
+   "off": 1370,
+   "text": "for this."
+  },
+  {
+   "on": 1371,
+   "off": 1382,
+   "text": "They called"
+  },
+  {
+   "on": 1383,
+   "off": 1386,
+   "text": "it"
+  },
+  {
+   "on": 1387,
+   "off": 1403,
+   "text": "storm"
+  },
+  {
+   "on": 1404,
+   "off": 1414,
+   "text": "oil."
+  },
+  {
+   "on": 1415,
+   "off": 1422,
+   "text": "Ever"
+  },
+  {
+   "on": 1423,
+   "off": 1431,
+   "text": "blown"
+  },
+  {
+   "on": 1432,
+   "off": 1435,
+   "text": "on"
+  },
+  {
+   "on": 1436,
+   "off": 1443,
+   "text": "a bowl"
+  },
+  {
+   "on": 1444,
+   "off": 1446,
+   "text": "of"
+  },
+  {
+   "on": 1447,
+   "off": 1457,
+   "text": "soup."
+  },
+  {
+   "on": 1458,
+   "off": 1471,
+   "text": "The broth"
+  },
+  {
+   "on": 1472,
+   "off": 1490,
+   "text": "ripples,"
+  },
+  {
+   "on": 1491,
+   "off": 1494,
+   "text": "but"
+  },
+  {
+   "on": 1495,
+   "off": 1510,
+   "text": "the oily"
+  },
+  {
+   "on": 1511,
+   "off": 1521,
+   "text": "spots"
+  },
+  {
+   "on": 1522,
+   "off": 1529,
+   "text": "stay"
+  },
+  {
+   "on": 1530,
+   "off": 1547,
+   "text": "perfectly"
+  },
+  {
+   "on": 1548,
+   "off": 1560,
+   "text": "smooth"
+  },
+  {
+   "on": 1561,
+   "off": 1568,
+   "text": "because"
+  },
+  {
+   "on": 1569,
+   "off": 1582,
+   "text": "your breath"
+  },
+  {
+   "on": 1583,
+   "off": 1589,
+   "text": "can't"
+  },
+  {
+   "on": 1590,
+   "off": 1598,
+   "text": "grab"
+  },
+  {
+   "on": 1599,
+   "off": 1603,
+   "text": "them"
+  },
+  {
+   "on": 1604,
+   "off": 1610,
+   "text": "and a"
+  },
+  {
+   "on": 1611,
+   "off": 1620,
+   "text": "wave"
+  },
+  {
+   "on": 1621,
+   "off": 1642,
+   "text": "can't crash"
+  },
+  {
+   "on": 1643,
+   "off": 1646,
+   "text": "if"
+  },
+  {
+   "on": 1647,
+   "off": 1656,
+   "text": "the wind"
+  },
+  {
+   "on": 1657,
+   "off": 1664,
+   "text": "can't"
+  },
+  {
+   "on": 1665,
+   "off": 1673,
+   "text": "grab"
+  },
+  {
+   "on": 1674,
+   "off": 1678,
+   "text": "it."
+  },
+  {
+   "on": 1679,
+   "off": 1682,
+   "text": "So"
+  },
+  {
+   "on": 1683,
+   "off": 1685,
+   "text": "when"
+  },
+  {
+   "on": 1686,
+   "off": 1688,
+   "text": "the"
+  },
+  {
+   "on": 1689,
+   "off": 1697,
+   "text": "wave"
+  },
+  {
+   "on": 1698,
+   "off": 1708,
+   "text": "reaches"
+  },
+  {
+   "on": 1709,
+   "off": 1724,
+   "text": "their oily"
+  },
+  {
+   "on": 1725,
+   "off": 1732,
+   "text": "patch"
+  },
+  {
+   "on": 1733,
+   "off": 1746,
+   "text": "of sea,"
+  },
+  {
+   "on": 1747,
+   "off": 1756,
+   "text": "it just"
+  },
+  {
+   "on": 1757,
+   "off": 1767,
+   "text": "lifts"
+  },
+  {
+   "on": 1768,
+   "off": 1781,
+   "text": "the ship"
+  },
+  {
+   "on": 1782,
+   "off": 1786,
+   "text": "and"
+  },
+  {
+   "on": 1787,
+   "off": 1798,
+   "text": "sets it"
+  },
+  {
+   "on": 1799,
+   "off": 1809,
+   "text": "down"
+  },
+  {
+   "on": 1810,
+   "off": 1822,
+   "text": "and 50"
+  },
+  {
+   "on": 1823,
+   "off": 1830,
+   "text": "yards"
+  },
+  {
+   "on": 1831,
+   "off": 1845,
+   "text": "behind"
+  },
+  {
+   "on": 1846,
+   "off": 1849,
+   "text": "it"
+  },
+  {
+   "on": 1850,
+   "off": 1862,
+   "text": "curls"
+  },
+  {
+   "on": 1863,
+   "off": 1872,
+   "text": "over"
+  },
+  {
+   "on": 1873,
+   "off": 1876,
+   "text": "and"
+  },
+  {
+   "on": 1877,
+   "off": 1885,
+   "text": "drops"
+  },
+  {
+   "on": 1886,
+   "off": 1900,
+   "text": "straight"
+  },
+  {
+   "on": 1901,
+   "off": 1908,
+   "text": "onto"
+  },
+  {
+   "on": 1909,
+   "off": 1911,
+   "text": "the"
+  },
+  {
+   "on": 1912,
+   "off": 1924,
+   "text": "pirates"
+  },
+  {
+   "on": 1925,
+   "off": 1937,
+   "text": "deck."
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1,
+   "what": "oil pour stream starts (continuous to ~f45)",
+   "_part": "1-388"
+  },
+  {
+   "frame": 16,
+   "what": "fast crane down (whoosh)",
+   "_part": "1-388"
+  },
+  {
+   "frame": 45,
+   "what": "oil hits sea: splash",
+   "_part": "1-388"
+  },
+  {
+   "frame": 47,
+   "what": "droplets / foam spread",
+   "_part": "1-388"
+  },
+  {
+   "frame": 57,
+   "what": "swing-round pan reveal of pirate ship (whoosh)",
+   "_part": "1-388"
+  },
+  {
+   "frame": 89,
+   "what": "fast push-in to pirate ship (whoosh)",
+   "_part": "1-388"
+  },
+  {
+   "frame": 151,
+   "what": "pirates start laughing (crowd laugh to f176)",
+   "_part": "1-388"
+  },
+  {
+   "frame": 187,
+   "what": "footsteps (f187, f190, f194, f197)",
+   "_part": "1-388"
+  },
+  {
+   "frame": 201,
+   "what": "collar grab",
+   "_part": "1-388"
+  },
+  {
+   "frame": 226,
+   "what": "captain shout begins (quoted line)",
+   "_part": "1-388"
+  },
+  {
+   "frame": 342,
+   "what": "pot tilts, pour resumes",
+   "_part": "1-388"
+  },
+  {
+   "frame": 344,
+   "what": "arm snap point",
+   "_part": "1-388"
+  },
+  {
+   "frame": 350,
+   "what": "captain turns",
+   "_part": "1-388"
+  },
+  {
+   "frame": 340,
+   "what": "storm reveal: wind/thunder ambience change",
+   "_part": "1-388"
+  },
+  {
+   "frame": 394,
+   "what": "captain snap-turns to camera, sweat drop pops [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 405,
+   "what": "chef arm snaps up pointing at storm [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 428,
+   "what": "captain starts yelling [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 431,
+   "what": "chef toque tilts back (smug) [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 491,
+   "what": "toque snaps upright [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 549,
+   "what": "camera starts fast tilt down along oil stream (whoosh) [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 557,
+   "what": "oil stream hits sea, splash ring [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 569,
+   "what": "hook swung overhead, speed lines (whirl) [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 576,
+   "what": "hook thrown [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 579,
+   "what": "pirate hull passes as FG wipe (whoosh) [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 588,
+   "what": "camera flies over Gravy Boat stern (whoosh) [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 602,
+   "what": "hook clangs on railing, sparks (VO 'clangs' f597) [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 604,
+   "what": "hook scrapes/bounces off railing [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 611,
+   "what": "fast pull-out reveal (whoosh) [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 649,
+   "what": "wheel starts turning (creak) [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 710,
+   "what": "mugs clink [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 711,
+   "what": "beer foam splash [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 728,
+   "what": "cannon fuse smoke wisp [picture only]",
+   "_part": "389-776"
+  },
+  {
+   "frame": 784,
+   "what": "crash push starts, accelerating to f797 (whoosh) [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 797,
+   "what": "camera sweeps over captain's head and rail [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 810,
+   "what": "dissolve into night storm: storm ambience/rain in [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 829,
+   "what": "sky darkens in 3 f [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 844,
+   "what": "wave wall begins rising (rumble), on 'taller' [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 867,
+   "what": "lightning double strobe (thunder) [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 890,
+   "what": "lightning flash 2 [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 896,
+   "what": "dissolve to wheel deck (creak, wind) [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 941,
+   "what": "yellow sailor footsteps 941-952 [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 953,
+   "what": "sailor grabs/clings to chef [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 960,
+   "what": "fast orbit whoosh [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 975,
+   "what": "oil pour starts (glug/pour, continuous to 1099) [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 1003,
+   "what": "warm relight ramp starts (distant lightning?) [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 1029,
+   "what": "crane-up whoosh [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 1100,
+   "what": "dissolve to pirate ship [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 1134,
+   "what": "pirate launches swing (rope creak/whoosh) [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 1137,
+   "what": "rope gripped [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 1161,
+   "what": "pirate alarm face (sting) [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 1162,
+   "what": "pan whoosh into next dissolve [picture only]",
+   "_part": "777-1164"
+  },
+  {
+   "frame": 1163,
+   "what": "[picture only] camera whips/pans with the rope swing into the dissolve (whoosh)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1182,
+   "what": "[picture only] lightning flash 1 (on 1182, 1184-1185) - thunder crack",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1190,
+   "what": "[picture only] wave wall starts rising on the horizon (rumble/swell, continues to ~1281)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1220,
+   "what": "[picture only] lightning flash 2 (1220-1221, 1223-1224)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1260,
+   "what": "[picture only] lightning flash 3 (1260-1261, 1263-1264)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1282,
+   "what": "[picture only] dissolve into the galley: storm ambience -> muffled interior",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1293,
+   "what": "[picture only] lightning bolts in the porthole",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1352,
+   "what": "[picture only] chef's arm snaps up (gesture)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1360,
+   "what": "[picture only] lightning flash through the porthole lights the galley wall violet",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1371,
+   "what": "[picture only] chef ducks behind the counter (rustle/clank)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1379,
+   "what": "[picture only] STORM OIL can appears as he rises (pop/clink)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1393,
+   "what": "[picture only] sparkle particles off the can (twinkle)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1417,
+   "what": "[picture only] can set down on the counter (thunk)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1453,
+   "what": "[picture only] chef ducks to bowl level",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1461,
+   "what": "[picture only] chef starts blowing on the soup (blow/breath, to ~1497)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1494,
+   "what": "[picture only] dissolve to top-down bowl",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1526,
+   "what": "[picture only] push-in accelerates into the next join (rising whoosh, continues past 1552)",
+   "_part": "1165-1552"
+  },
+  {
+   "frame": 1571,
+   "what": "soup -> stormy sea dissolve (ambience change: kitchen -> storm, rain, wind) [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1600,
+   "what": "breaking wave crest rises right [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1633,
+   "what": "wave crest collapses (5 f) [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1678,
+   "what": "dissolve to side view, giant swell [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1746,
+   "what": "ship starts riding up the swell (whoosh/creak) [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1786,
+   "what": "ship set down on calm water [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1797,
+   "what": "giant wave rises behind ship [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1808,
+   "what": "fast pull-out begins, peaks 1820-1824 into join (whoosh) [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1855,
+   "what": "wave lip starts curling over pirate ship [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1891,
+   "what": "wave crashes onto pirate ship (big impact) [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1900,
+   "what": "explosion burst [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1911,
+   "what": "pirates thrown out [picture only]",
+   "_part": "1553-1937"
+  },
+  {
+   "frame": 1918,
+   "what": "splashes as pirates hit water (4 staggered, 1918-1920) [picture only]",
+   "_part": "1553-1937"
+  }
+ ],
+ "frames_viewed": 1937
+}

@@ -1,0 +1,990 @@
+{
+ "video": "10_GM9UKnZ6JFw",
+ "range": [
+  1429,
+  1785
+ ],
+ "frames_viewed": 357,
+ "sheets_opened": [
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg",
+  "sheet_f1489-1512.jpg",
+  "sheet_f1513-1536.jpg",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg",
+  "sheet_f1585-1608.jpg",
+  "sheet_f1609-1632.jpg",
+  "sheet_f1633-1656.jpg",
+  "sheet_f1657-1680.jpg",
+  "sheet_f1681-1704.jpg",
+  "sheet_f1705-1728.jpg",
+  "sheet_f1729-1752.jpg",
+  "sheet_f1753-1776.jpg",
+  "sheet_f1777-1785.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 1435,
+   "len_f": 9,
+   "type": "dissolve",
+   "bridge": "same character, wide to CU head (not position matched)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1468,
+   "len_f": 7,
+   "type": "dissolve",
+   "bridge": "head to head (CU to MS, same x within 6 % W)",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 1537,
+   "len_f": 9,
+   "type": "dissolve",
+   "bridge": "none",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1577,
+   "len_f": 10,
+   "type": "match dissolve",
+   "bridge": "head to bell, within 5 % W",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1384,
+   "end_frame": 1434,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 6,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1435,
+   "end_frame": 1467,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 33,
+   "depth_layers": 2,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1468,
+   "end_frame": 1536,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 69,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1537,
+   "end_frame": 1576,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 40,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1577,
+   "end_frame": 1785,
+   "complete_in_range": true,
+   "hold_frames": 7,
+   "moving_frames": 202,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1384,
+   "start_f": 1429,
+   "end_f": 1434,
+   "type": "drift",
+   "scale_ratio": 1.005,
+   "pan_pct_w": 0.59,
+   "tilt_pct_w": 0.13,
+   "easing": "[uncertain] tail of earlier move",
+   "follows": null
+  },
+  {
+   "shot_start": 1435,
+   "start_f": 1444,
+   "end_f": 1467,
+   "type": "push-in",
+   "scale_ratio": 1.138,
+   "pan_pct_w": -2.41,
+   "tilt_pct_w": -0.38,
+   "easing": "linear",
+   "follows": "widow face held centre"
+  },
+  {
+   "shot_start": 1468,
+   "start_f": 1475,
+   "end_f": 1536,
+   "type": "tilt",
+   "scale_ratio": null,
+   "pan_pct_w": 0.0,
+   "tilt_pct_w": 4.2,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1537,
+   "start_f": 1546,
+   "end_f": 1576,
+   "type": "push-in",
+   "scale_ratio": 1.073,
+   "pan_pct_w": -0.03,
+   "tilt_pct_w": 0.81,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1577,
+   "start_f": 1577,
+   "end_f": 1588,
+   "type": "drift",
+   "scale_ratio": null,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1577,
+   "start_f": 1589,
+   "end_f": 1641,
+   "type": "pull-out + truck right",
+   "scale_ratio": 0.48,
+   "pan_pct_w": -29.0,
+   "tilt_pct_w": 8.3,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1577,
+   "start_f": 1643,
+   "end_f": 1707,
+   "type": "push-in + tilt down",
+   "scale_ratio": 1.614,
+   "pan_pct_w": -9.47,
+   "tilt_pct_w": -26.73,
+   "easing": "ease-out",
+   "follows": "widow and mound"
+  },
+  {
+   "shot_start": 1577,
+   "start_f": 1711,
+   "end_f": 1779,
+   "type": "pull-out + pan left + tilt up",
+   "scale_ratio": 0.821,
+   "pan_pct_w": 41.57,
+   "tilt_pct_w": 42.05,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1577,
+   "start_f": 1783,
+   "end_f": 1785,
+   "type": "drift",
+   "scale_ratio": 1.003,
+   "pan_pct_w": -0.13,
+   "tilt_pct_w": -0.14,
+   "easing": "[uncertain]",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "widow",
+   "first_frame": 1429,
+   "measure_frame": 1770,
+   "H_px": 267,
+   "head_aspect": 0.93,
+   "outline_px": 15,
+   "torso_h_H": 0.81,
+   "torso_w_H": 0.71,
+   "leg_len_H": null,
+   "total_h_H": 3.36,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": 13,
+   "hand_pct_H": 14,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 8.5,
+   "eye_spacing_pct_H": 23.5,
+   "fingers": false,
+   "shading": "flat fill + soft gradient tint, rim line on dress, contact shadow; takes scene tint",
+   "palette": {
+    "head": "#fdecd2",
+    "outline": "#2d1a1e",
+    "torso": "#6d1c47",
+    "legs": "n/a (skirt #4f1434)"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1468,
+   "character": "widow",
+   "class": "other: rock (rocking chair) fast",
+   "start_f": 1478,
+   "end_f": 1489,
+   "anticipation_f": 0,
+   "travel_f": 11,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 8,
+   "squash_stretch": null,
+   "cadence_f": 11,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "fwd 1478-1482 86 px=0.30 H, back 1483-1488; ease-in-out halves; tilt from camA rot (character-locked)"
+  },
+  {
+   "shot_start": 1468,
+   "character": "widow",
+   "class": "other: rock (rocking chair) slow",
+   "start_f": 1493,
+   "end_f": 1519,
+   "anticipation_f": 0,
+   "travel_f": 26,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 3.6,
+   "squash_stretch": null,
+   "cadence_f": 27,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "fwd 1493-1510 linear 52 px=0.18 H; back 1511-1519 ease-in-out; synced to 'then slow'"
+  },
+  {
+   "shot_start": 1468,
+   "character": "widow",
+   "class": "other: rock forward (dozing)",
+   "start_f": 1524,
+   "end_f": 1545,
+   "anticipation_f": 0,
+   "travel_f": 21,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "continues into dissolve J3; end = last visible"
+  },
+  {
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "drop",
+   "start_f": 1675,
+   "end_f": 1688,
+   "anticipation_f": 0,
+   "travel_f": 10,
+   "overshoot_f": 0,
+   "settle_f": 3,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "booklet swapped to loose IOUs in 1 f at 1675; papers fall 1679-1684, land 1685-1688"
+  },
+  {
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "other: dig/scoop with shovel",
+   "start_f": 1683,
+   "end_f": 1691,
+   "anticipation_f": 1,
+   "travel_f": 7,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hand slides up 1683, shovel crosses face 1684, blade to front 1685, into snow 1686-1689, loaded 1690"
+  },
+  {
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "throw",
+   "start_f": 1691,
+   "end_f": 1700,
+   "anticipation_f": 4,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "loaded hold 1691-1694, throw 1695-1698 with clod burst, settle 1699"
+  },
+  {
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "other: lean on planted shovel",
+   "start_f": 1699,
+   "end_f": 1707,
+   "anticipation_f": 0,
+   "travel_f": 8,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "handle tilt 9.4 to 4.9 deg, small"
+  },
+  {
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "strike/hit (tamp with shovel)",
+   "start_f": 1720,
+   "end_f": 1735,
+   "anticipation_f": 0,
+   "travel_f": 14,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": 7.5,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "2 strokes, down 3-4 f, up 3-4 f, 65-68 px = 0.25 H; rigid handle length constant"
+  },
+  {
+   "shot_start": 1577,
+   "character": "widow",
+   "class": "lift",
+   "start_f": 1739,
+   "end_f": 1747,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 2,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "shovel from front to upright at side; motion type [uncertain]"
+  }
+ ],
+ "holds": [
+  {
+   "character": "widow",
+   "start_f": 1429,
+   "end_f": 1434
+  },
+  {
+   "character": "widow",
+   "start_f": 1444,
+   "end_f": 1467
+  },
+  {
+   "character": "widow",
+   "start_f": 1546,
+   "end_f": 1576
+  },
+  {
+   "character": "widow",
+   "start_f": 1622,
+   "end_f": 1674
+  },
+  {
+   "character": "widow",
+   "start_f": 1707,
+   "end_f": 1719
+  },
+  {
+   "character": "widow",
+   "start_f": 1748,
+   "end_f": 1785
+  }
+ ],
+ "faces": [
+  {
+   "character": "widow",
+   "frame": 1429,
+   "expression": "neutral half-lid (held from before range)"
+  },
+  {
+   "character": "widow",
+   "frame": 1442,
+   "expression": "neutral half-lid 'listening' CU, held to 1467"
+  },
+  {
+   "character": "widow",
+   "frame": 1468,
+   "expression": "neutral half-lid"
+  },
+  {
+   "character": "widow",
+   "frame": 1477,
+   "expression": "blink closed (2 f, to 1478)"
+  },
+  {
+   "character": "widow",
+   "frame": 1479,
+   "expression": "neutral half-lid"
+  },
+  {
+   "character": "widow",
+   "frame": 1493,
+   "expression": "blink closed (2 f, to 1494)"
+  },
+  {
+   "character": "widow",
+   "frame": 1495,
+   "expression": "neutral half-lid"
+  },
+  {
+   "character": "widow",
+   "frame": 1509,
+   "expression": "eyes closed drowsy"
+  },
+  {
+   "character": "widow",
+   "frame": 1515,
+   "expression": "one-eye-open"
+  },
+  {
+   "character": "widow",
+   "frame": 1524,
+   "expression": "eyes closed"
+  },
+  {
+   "character": "widow",
+   "frame": 1531,
+   "expression": "asleep '= =' double lids (held to 1576)"
+  },
+  {
+   "character": "widow",
+   "frame": 1622,
+   "expression": "neutral half-lid looking screen-left"
+  },
+  {
+   "character": "widow",
+   "frame": 1640,
+   "expression": "neutral half-lid looking at camera"
+  },
+  {
+   "character": "widow",
+   "frame": 1663,
+   "expression": "blink half-lid in-between"
+  },
+  {
+   "character": "widow",
+   "frame": 1664,
+   "expression": "blink closed"
+  },
+  {
+   "character": "widow",
+   "frame": 1665,
+   "expression": "blink half-lid in-between"
+  },
+  {
+   "character": "widow",
+   "frame": 1666,
+   "expression": "neutral half-lid"
+  },
+  {
+   "character": "widow",
+   "frame": 1696,
+   "expression": "blink half-lid in-between"
+  },
+  {
+   "character": "widow",
+   "frame": 1697,
+   "expression": "blink closed"
+  },
+  {
+   "character": "widow",
+   "frame": 1698,
+   "expression": "blink half-lid in-between"
+  },
+  {
+   "character": "widow",
+   "frame": 1699,
+   "expression": "pursed neutral looking down-left"
+  },
+  {
+   "character": "widow",
+   "frame": 1733,
+   "expression": "blink closed (2 f, to 1734)"
+  },
+  {
+   "character": "widow",
+   "frame": 1745,
+   "expression": "neutral half-lid looking at camera"
+  },
+  {
+   "character": "widow",
+   "frame": 1769,
+   "expression": "eyes closed"
+  },
+  {
+   "character": "widow",
+   "frame": 1770,
+   "expression": "eyes closed + smile"
+  },
+  {
+   "character": "widow",
+   "frame": 1771,
+   "expression": "smug smile, half-lid (held to 1785)"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 1435,
+   "object": "light shaft band across face",
+   "class": "rigid translate",
+   "start_f": 1440,
+   "end_f": 1458,
+   "easing": "linear [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1577,
+   "object": "snow flecks from bell roof",
+   "class": "stream/flow",
+   "start_f": 1590,
+   "end_f": 1620,
+   "easing": "linear [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1577,
+   "object": "blue jay",
+   "class": "rigid translate",
+   "start_f": 1625,
+   "end_f": 1640,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 2,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1577,
+   "object": "IOU papers",
+   "class": "fall",
+   "start_f": 1679,
+   "end_f": 1688,
+   "easing": "ease-in (g 4.4 H/s^2, R2 0.997)",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     1679,
+     924
+    ],
+    [
+     1680,
+     937
+    ],
+    [
+     1681,
+     979
+    ],
+    [
+     1682,
+     1020
+    ],
+    [
+     1683,
+     1075
+    ],
+    [
+     1684,
+     1130
+    ]
+   ]
+  },
+  {
+   "shot_start": 1577,
+   "object": "snow clods from shovel",
+   "class": "particle burst",
+   "start_f": 1695,
+   "end_f": 1698,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1577,
+   "object": "snow mound over papers",
+   "class": "scale pop",
+   "start_f": 1695,
+   "end_f": 1700,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1577,
+   "object": "shovel (tamp, in hand)",
+   "class": "rigid translate",
+   "start_f": 1720,
+   "end_f": 1735,
+   "easing": "ease-in-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 8,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1577,
+   "object": "chimney smoke",
+   "class": "stream/flow",
+   "start_f": 1753,
+   "end_f": 1785,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1423,
+   "off": 1440,
+   "text": "all night"
+  },
+  {
+   "on": 1441,
+   "off": 1451,
+   "text": "listening"
+  },
+  {
+   "on": 1452,
+   "off": 1459,
+   "text": "to it"
+  },
+  {
+   "on": 1460,
+   "off": 1466,
+   "text": "ring"
+  },
+  {
+   "on": 1467,
+   "off": 1484,
+   "text": "fast"
+  },
+  {
+   "on": 1485,
+   "off": 1489,
+   "text": "then"
+  },
+  {
+   "on": 1490,
+   "off": 1505,
+   "text": "slow"
+  },
+  {
+   "on": 1506,
+   "off": 1511,
+   "text": "then"
+  },
+  {
+   "on": 1512,
+   "off": 1520,
+   "text": "once"
+  },
+  {
+   "on": 1521,
+   "off": 1526,
+   "text": "every"
+  },
+  {
+   "on": 1527,
+   "off": 1532,
+   "text": "few"
+  },
+  {
+   "on": 1533,
+   "off": 1547,
+   "text": "minutes"
+  },
+  {
+   "on": 1548,
+   "off": 1556,
+   "text": "until"
+  },
+  {
+   "on": 1557,
+   "off": 1577,
+   "text": "sunrise"
+  },
+  {
+   "on": 1578,
+   "off": 1584,
+   "text": "when it"
+  },
+  {
+   "on": 1585,
+   "off": 1599,
+   "text": "finally"
+  },
+  {
+   "on": 1600,
+   "off": 1615,
+   "text": "stops."
+  },
+  {
+   "on": 1616,
+   "off": 1620,
+   "text": "You"
+  },
+  {
+   "on": 1621,
+   "off": 1630,
+   "text": "see,"
+  },
+  {
+   "on": 1631,
+   "off": 1637,
+   "text": "with"
+  },
+  {
+   "on": 1638,
+   "off": 1644,
+   "text": "him in"
+  },
+  {
+   "on": 1645,
+   "off": 1663,
+   "text": "the ground,"
+  },
+  {
+   "on": 1664,
+   "off": 1684,
+   "text": "every debt"
+  },
+  {
+   "on": 1685,
+   "off": 1691,
+   "text": "got"
+  },
+  {
+   "on": 1692,
+   "off": 1703,
+   "text": "buried"
+  },
+  {
+   "on": 1704,
+   "off": 1711,
+   "text": "right"
+  },
+  {
+   "on": 1712,
+   "off": 1719,
+   "text": "along"
+  },
+  {
+   "on": 1720,
+   "off": 1726,
+   "text": "with"
+  },
+  {
+   "on": 1727,
+   "off": 1731,
+   "text": "him."
+  },
+  {
+   "on": 1732,
+   "off": 1738,
+   "text": "And the"
+  },
+  {
+   "on": 1739,
+   "off": 1751,
+   "text": "house"
+  },
+  {
+   "on": 1752,
+   "off": 1768,
+   "text": "was all"
+  },
+  {
+   "on": 1769,
+   "off": 1785,
+   "text": "hers."
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1482,
+   "what": "rocking chair creak, front extreme [picture only]"
+  },
+  {
+   "frame": 1488,
+   "what": "rocking chair creak, back extreme [picture only]"
+  },
+  {
+   "frame": 1510,
+   "what": "rocking chair creak [picture only]"
+  },
+  {
+   "frame": 1519,
+   "what": "rocking chair creak [picture only]"
+  },
+  {
+   "frame": 1556,
+   "what": "ambience night to morning (relight start) [picture only]"
+  },
+  {
+   "frame": 1577,
+   "what": "ambience change interior to exterior [picture only]"
+  },
+  {
+   "frame": 1590,
+   "what": "snow sifting off bell roof [picture only]"
+  },
+  {
+   "frame": 1625,
+   "what": "bird flight / wing flaps [picture only]"
+  },
+  {
+   "frame": 1639,
+   "what": "bird lands on roof [picture only]"
+  },
+  {
+   "frame": 1675,
+   "what": "paper rustle [picture only]"
+  },
+  {
+   "frame": 1684,
+   "what": "shovel swing whoosh [picture only]"
+  },
+  {
+   "frame": 1685,
+   "what": "papers land [picture only]"
+  },
+  {
+   "frame": 1689,
+   "what": "shovel bites snow [picture only]"
+  },
+  {
+   "frame": 1695,
+   "what": "snow thrown [picture only]"
+  },
+  {
+   "frame": 1698,
+   "what": "clods land / mound thump [picture only]"
+  },
+  {
+   "frame": 1722,
+   "what": "tamp thud [picture only]"
+  },
+  {
+   "frame": 1730,
+   "what": "tamp thud [picture only]"
+  },
+  {
+   "frame": 1746,
+   "what": "shovel planted [picture only]"
+  },
+  {
+   "frame": 1770,
+   "what": "smug smile payoff sting [picture only]"
+  }
+ ]
+}

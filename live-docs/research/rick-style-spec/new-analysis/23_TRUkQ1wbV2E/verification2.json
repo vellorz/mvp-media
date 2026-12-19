@@ -1,0 +1,565 @@
+{
+ "video": "23_TRUkQ1wbV2E",
+ "sampled_shots": [
+  7,
+  10,
+  16,
+  23
+ ],
+ "items": [
+  {
+   "shot": 7,
+   "field": "cap_height_px",
+   "recorded": 55.0,
+   "remeasured": 55,
+   "tolerance": "+/-2 px",
+   "agree": true,
+   "note": "cap frame 690"
+  },
+  {
+   "shot": 7,
+   "field": "baseline_pct",
+   "recorded": 71.67,
+   "remeasured": 71.67,
+   "tolerance": "+/-0.3 %H",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "caption_text",
+   "recorded": "beam.",
+   "remeasured": "beam.",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "caption_words",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "head_fill_pctW",
+   "recorded": 19.72,
+   "remeasured": 19.72,
+   "tolerance": "+/-1.5 %W (fill only, head frame)",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "mean_luma",
+   "recorded": 0.478,
+   "remeasured": 0.4779,
+   "tolerance": "+/-0.01",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "cam_fast_moves",
+   "recorded": 2,
+   "remeasured": 2,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "cam_all_moves",
+   "recorded": 3,
+   "remeasured": 3,
+   "tolerance": "+/-2",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "cam_longest_static_f",
+   "recorded": 4,
+   "remeasured": 4,
+   "tolerance": "+/-6 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "cam_static_gt45",
+   "recorded": false,
+   "remeasured": false,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "boundary_start_f",
+   "recorded": 645,
+   "remeasured": 645,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "join 645"
+  },
+  {
+   "shot": 7,
+   "field": "boundary_start_len",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "boundary_start_type",
+   "recorded": "hard",
+   "remeasured": "hard cut",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "boundary_end_f",
+   "recorded": 737,
+   "remeasured": 737,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "join 737"
+  },
+  {
+   "shot": 7,
+   "field": "boundary_end_len",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "boundary_end_type",
+   "recorded": "hard",
+   "remeasured": "hard cut",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "cap_height_px",
+   "recorded": 53.0,
+   "remeasured": 53,
+   "tolerance": "+/-2 px",
+   "agree": true,
+   "note": "cap frame 898"
+  },
+  {
+   "shot": 10,
+   "field": "baseline_pct",
+   "recorded": 71.67,
+   "remeasured": 71.67,
+   "tolerance": "+/-0.3 %H",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "caption_text",
+   "recorded": "spin to",
+   "remeasured": "spin to",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "caption_words",
+   "recorded": 2,
+   "remeasured": 2,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "head_fill_pctW",
+   "recorded": "no character",
+   "remeasured": "no character",
+   "tolerance": "+/-1.5 %W (fill only, head frame)",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "mean_luma",
+   "recorded": 0.403,
+   "remeasured": 0.4031,
+   "tolerance": "+/-0.01",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "cam_fast_moves",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "cam_all_moves",
+   "recorded": 2,
+   "remeasured": 2,
+   "tolerance": "+/-2",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "cam_longest_static_f",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-6 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "cam_static_gt45",
+   "recorded": false,
+   "remeasured": false,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "boundary_start_f",
+   "recorded": 867,
+   "remeasured": 867,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "join 867"
+  },
+  {
+   "shot": 10,
+   "field": "boundary_start_len",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "boundary_start_type",
+   "recorded": "hard",
+   "remeasured": "hard cut",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "boundary_end_f",
+   "recorded": 931,
+   "remeasured": 931,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "join 931"
+  },
+  {
+   "shot": 10,
+   "field": "boundary_end_len",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 10,
+   "field": "boundary_end_type",
+   "recorded": "hard",
+   "remeasured": "hard cut",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "cap_height_px",
+   "recorded": 53.5,
+   "remeasured": 53.5,
+   "tolerance": "+/-2 px",
+   "agree": true,
+   "note": "cap frame 1374"
+  },
+  {
+   "shot": 16,
+   "field": "baseline_pct",
+   "recorded": 71.67,
+   "remeasured": 71.67,
+   "tolerance": "+/-0.3 %H",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "caption_text",
+   "recorded": "the money,",
+   "remeasured": "the money,",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "caption_words",
+   "recorded": 2,
+   "remeasured": 2,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "head_fill_pctW",
+   "recorded": 20.19,
+   "remeasured": 20.19,
+   "tolerance": "+/-1.5 %W (fill only, head frame)",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "mean_luma",
+   "recorded": 0.479,
+   "remeasured": 0.4791,
+   "tolerance": "+/-0.01",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "cam_fast_moves",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "cam_all_moves",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "+/-2",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "cam_longest_static_f",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-6 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "cam_static_gt45",
+   "recorded": false,
+   "remeasured": false,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "boundary_start_f",
+   "recorded": 1361,
+   "remeasured": 1361,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "join 1361"
+  },
+  {
+   "shot": 16,
+   "field": "boundary_start_len",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "boundary_start_type",
+   "recorded": "hard",
+   "remeasured": "hard cut",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "boundary_end_f",
+   "recorded": 1388,
+   "remeasured": 1388,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "join 1388"
+  },
+  {
+   "shot": 16,
+   "field": "boundary_end_len",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 16,
+   "field": "boundary_end_type",
+   "recorded": "hard",
+   "remeasured": "hard cut",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 23,
+   "field": "cap_height_px",
+   "recorded": 54.0,
+   "remeasured": 54,
+   "tolerance": "+/-2 px",
+   "agree": true,
+   "note": "cap frame 1746"
+  },
+  {
+   "shot": 23,
+   "field": "baseline_pct",
+   "recorded": 71.67,
+   "remeasured": 71.67,
+   "tolerance": "+/-0.3 %H",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 23,
+   "field": "caption_text",
+   "recorded": "as your",
+   "remeasured": "as your",
+   "tolerance": "exact",
+   "agree": true,
+   "note": "text compared on the record's frame 1752 (cap height frame 1746 shows 'thick')"
+  },
+  {
+   "shot": 23,
+   "field": "caption_words",
+   "recorded": 2,
+   "remeasured": 2,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 23,
+   "field": "head_fill_pctW",
+   "recorded": 41.11,
+   "remeasured": 41.11,
+   "tolerance": "+/-1.5 %W (fill only, head frame)",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 23,
+   "field": "mean_luma",
+   "recorded": 0.426,
+   "remeasured": 0.4258,
+   "tolerance": "+/-0.01",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 23,
+   "field": "cam_fast_moves",
+   "recorded": 3,
+   "remeasured": 3,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 23,
+   "field": "cam_all_moves",
+   "recorded": 6,
+   "remeasured": 6,
+   "tolerance": "+/-2",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 23,
+   "field": "cam_longest_static_f",
+   "recorded": 9,
+   "remeasured": 9,
+   "tolerance": "+/-6 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 23,
+   "field": "cam_static_gt45",
+   "recorded": false,
+   "remeasured": false,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 23,
+   "field": "boundary_start_f",
+   "recorded": 1672,
+   "remeasured": 1672,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "join 1672"
+  },
+  {
+   "shot": 23,
+   "field": "boundary_start_len",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 23,
+   "field": "boundary_start_type",
+   "recorded": "wipe hidden behind foreground dust cloud",
+   "remeasured": "hard cut (0-frame cut under the dust cloud; frame 1671 partial dust, 1672 full dust, 1673 new scene)",
+   "tolerance": "exact",
+   "agree": false,
+   "note": "label difference only: both record len 0 at 1672"
+  }
+ ],
+ "summary": {
+  "counted": 61,
+  "agree": 60,
+  "pct": 98.4
+ }
+}

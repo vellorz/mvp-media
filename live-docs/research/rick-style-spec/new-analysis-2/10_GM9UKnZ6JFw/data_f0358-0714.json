@@ -1,0 +1,1489 @@
+{
+ "video": "10_GM9UKnZ6JFw",
+ "range": [
+  358,
+  714
+ ],
+ "frames_viewed": 357,
+ "sheets_opened": [
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg",
+  "sheet_f0433-0456.jpg",
+  "sheet_f0457-0480.jpg",
+  "sheet_f0481-0504.jpg",
+  "sheet_f0505-0528.jpg",
+  "sheet_f0529-0552.jpg",
+  "sheet_f0553-0576.jpg",
+  "sheet_f0577-0600.jpg",
+  "sheet_f0601-0624.jpg",
+  "sheet_f0625-0648.jpg",
+  "sheet_f0649-0672.jpg",
+  "sheet_f0673-0696.jpg",
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 392,
+   "len_f": 15,
+   "type": "match dissolve",
+   "bridge": "lit gable window -> neighbour's head (loose, offset ~9 % W at mid-blend)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 515,
+   "len_f": 11,
+   "type": "push-through",
+   "bridge": "window panes / bell post seen through window -> street",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 562,
+   "len_f": 11,
+   "type": "dissolve",
+   "bridge": "lit porch with figures -> close porch [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 654,
+   "len_f": 12,
+   "type": "dissolve",
+   "bridge": "none",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 709,
+   "len_f": 12,
+   "type": "dissolve",
+   "bridge": "doctor lying centre-bottom -> doctor sitting centre",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 305,
+   "end_frame": 391,
+   "complete_in_range": false,
+   "hold_frames": 2,
+   "moving_frames": 32,
+   "depth_layers": 3,
+   "parallax_ratio": 0.77
+  },
+  {
+   "start_frame": 407,
+   "end_frame": 514,
+   "complete_in_range": true,
+   "hold_frames": 1,
+   "moving_frames": 107,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 526,
+   "end_frame": 561,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 36,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 573,
+   "end_frame": 653,
+   "complete_in_range": true,
+   "hold_frames": 29,
+   "moving_frames": 52,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 666,
+   "end_frame": 708,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 43,
+   "depth_layers": 3,
+   "parallax_ratio": 4.1
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 305,
+   "start_f": 335,
+   "end_f": 352,
+   "type": "tilt (settle)",
+   "scale_ratio": null,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 305,
+   "start_f": 354,
+   "end_f": 389,
+   "type": "compound:pull-out+truck right (arc/orbit around bell post [uncertain])",
+   "scale_ratio": 0.857,
+   "pan_pct_w": -38.3,
+   "tilt_pct_w": -1.3,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 407,
+   "start_f": 401,
+   "end_f": 426,
+   "type": "push-in",
+   "scale_ratio": 1.557,
+   "pan_pct_w": 11.2,
+   "tilt_pct_w": 1.9,
+   "easing": "ease-out",
+   "follows": "neighbour (C1)"
+  },
+  {
+   "shot_start": 407,
+   "start_f": 427,
+   "end_f": 438,
+   "type": "drift",
+   "scale_ratio": 0.98,
+   "pan_pct_w": -0.6,
+   "tilt_pct_w": -0.6,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 407,
+   "start_f": 439,
+   "end_f": 514,
+   "type": "compound:push-in+tilt+pan (push-through to window)",
+   "scale_ratio": 4.439,
+   "pan_pct_w": -34.9,
+   "tilt_pct_w": 28.1,
+   "easing": "ease-in",
+   "follows": "window"
+  },
+  {
+   "shot_start": 526,
+   "start_f": 526,
+   "end_f": 561,
+   "type": "pull-out",
+   "scale_ratio": 0.689,
+   "pan_pct_w": 0.9,
+   "tilt_pct_w": -5.1,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 573,
+   "start_f": 569,
+   "end_f": 594,
+   "type": "push-in",
+   "scale_ratio": 1.248,
+   "pan_pct_w": 1.7,
+   "tilt_pct_w": 1.4,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 573,
+   "start_f": 596,
+   "end_f": 625,
+   "type": "compound:pan right+tilt up",
+   "scale_ratio": null,
+   "pan_pct_w": -13.0,
+   "tilt_pct_w": 14.0,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 666,
+   "start_f": 663,
+   "end_f": 708,
+   "type": "compound:pan left+push-in (tracking)",
+   "scale_ratio": 1.158,
+   "pan_pct_w": 17.2,
+   "tilt_pct_w": 1.9,
+   "easing": "linear",
+   "follows": "woman (C3), held at 20-26 % W"
+  }
+ ],
+ "characters": [
+  {
+   "label": "C1 neighbour in nightcap",
+   "first_frame": 397,
+   "measure_frame": 415,
+   "H_px": 335,
+   "head_aspect": 0.62,
+   "outline_px": 7.5,
+   "torso_h_H": 0.7,
+   "torso_w_H": 0.79,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": 26,
+   "hand_pct_H": 13.4,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": 28,
+   "fingers": false,
+   "shading": "flat fill + soft warm/cool gradient, takes candle tint",
+   "palette": {
+    "head": "#f0dfd8",
+    "outline": "#241a33",
+    "torso": "#e4c7be",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "C2 mustache man (red)",
+   "first_frame": 565,
+   "measure_frame": 590,
+   "H_px": 342,
+   "head_aspect": 0.95,
+   "outline_px": 7,
+   "torso_h_H": 0.94,
+   "torso_w_H": 0.94,
+   "leg_len_H": 1.35,
+   "total_h_H": 3.3,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": 24,
+   "hand_pct_H": null,
+   "foot_pct_H": 16,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": 23,
+   "fingers": false,
+   "shading": "flat fill, darker shaded side gradient, takes lantern tint",
+   "palette": {
+    "head": "#f9d0b9",
+    "outline": "#261e34",
+    "torso": "#cd2228",
+    "legs": "#583440"
+   }
+  },
+  {
+   "label": "C3 woman in braid band",
+   "first_frame": 565,
+   "measure_frame": 590,
+   "H_px": 300,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": 3.4,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": 14,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill, takes scene tint (warm f590, blue #9ba2fa f690; outline 7-8 px at H 126 f690)",
+   "palette": {
+    "head": "#f6c38f",
+    "outline": "#483043",
+    "torso": "teal knit top",
+    "legs": "hidden (salmon dress)"
+   }
+  },
+  {
+   "label": "C4 background man in striped beanie",
+   "first_frame": 567,
+   "measure_frame": 590,
+   "H_px": 133,
+   "head_aspect": 0.68,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fcd4b4",
+    "outline": "n/a",
+    "torso": "pale blue coat",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "C5 porch neighbours (crowd)",
+   "first_frame": 551,
+   "measure_frame": 557,
+   "H_px": 18,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat [too small]",
+   "palette": {
+    "head": "n/a",
+    "outline": "n/a",
+    "torso": "n/a",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "C6 doctor (pyjamas, glasses)",
+   "first_frame": 658,
+   "measure_frame": 690,
+   "H_px": 147,
+   "head_aspect": 0.63,
+   "outline_px": 11,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat, takes blue night tint",
+   "palette": {
+    "head": "#7480ec",
+    "outline": "#050d34",
+    "torso": "light blue stripes",
+    "legs": "light blue stripes"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "elbow_deg": 90,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 407,
+   "character": "C1",
+   "class": "emote (arms)",
+   "start_f": 397,
+   "end_f": 403,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "note": "arms out at shoulder height then down; start inside J1 blend [uncertain]"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 15,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 407,
+   "character": "C1",
+   "class": "react (body)",
+   "start_f": 421,
+   "end_f": 428,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "note": "lean/head tilt, head+torso rigid; on 'it's'"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 407,
+   "character": "C1",
+   "class": "react (body)",
+   "start_f": 439,
+   "end_f": 442,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "note": "straighten up"
+  },
+  {
+   "elbow_deg": 45,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 407,
+   "character": "C1",
+   "class": "other (pull nightcap over eyes)",
+   "start_f": 448,
+   "end_f": 458,
+   "anticipation_f": 0,
+   "travel_f": 7,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "note": "arm up in 3 f redraw, cap slides down 4 f tween"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 407,
+   "character": "C1",
+   "class": "other (lie down)",
+   "start_f": 459,
+   "end_f": 466,
+   "anticipation_f": 1,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 2,
+   "motion_type": "tween",
+   "note": "body slides down ~0.9 H, tilts ~20 deg onto pillow"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 526,
+   "character": "C5",
+   "class": "other (appear on porch)",
+   "start_f": 551,
+   "end_f": 557,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "note": "pop-in [uncertain]"
+  },
+  {
+   "elbow_deg": 60,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 573,
+   "character": "C2",
+   "class": "push",
+   "start_f": 600,
+   "end_f": 603,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "note": "hands shovel to C3; arm then raised palm-up"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 573,
+   "character": "C3",
+   "class": "reach/grab",
+   "start_f": 601,
+   "end_f": 604,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "note": "takes shovel, lantern to other hand"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 20,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 573,
+   "character": "C3",
+   "class": "talk-gesture",
+   "start_f": 613,
+   "end_f": 619,
+   "anticipation_f": 0,
+   "travel_f": 7,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "note": "leans down toward C2, head 83 px down 32 px left @540"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 573,
+   "character": "C3",
+   "class": "jump",
+   "start_f": 622,
+   "end_f": 631,
+   "anticipation_f": 9,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 3,
+   "motion_type": "snap",
+   "note": "air hold f624-628 (5 f), hem lift 77 px = 0.26 H, no squash (height ratio 0.96 from lean)"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 573,
+   "character": "C2",
+   "class": "reach/grab",
+   "start_f": 625,
+   "end_f": 629,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "note": "takes shovel back"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 573,
+   "character": "C2",
+   "class": "react (body)",
+   "start_f": 614,
+   "end_f": 616,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "note": "flinch, eyes shut"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 573,
+   "character": "C2",
+   "class": "react (body)",
+   "start_f": 651,
+   "end_f": 654,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "note": "startle, lets go of shovel"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 573,
+   "character": "C3",
+   "class": "react (body)",
+   "start_f": 651,
+   "end_f": 654,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "note": "startle, O-eyes"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": 0,
+   "shot_start": 666,
+   "character": "C3",
+   "class": "pull",
+   "start_f": 663,
+   "end_f": 708,
+   "anticipation_f": 0,
+   "travel_f": 45,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "note": "drags doctor, glides back ~0.33 H, no leg cycle (dress hides legs)"
+  },
+  {
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "shot_start": 666,
+   "character": "C6",
+   "class": "other (dragged, slides down steps)",
+   "start_f": 664,
+   "end_f": 690,
+   "anticipation_f": 0,
+   "travel_f": 26,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "note": "rigid card translate ~1.1 H + rotate ~25 deg"
+  }
+ ],
+ "holds": [
+  {
+   "character": "C1",
+   "start_f": 404,
+   "end_f": 420
+  },
+  {
+   "character": "C1",
+   "start_f": 428,
+   "end_f": 438
+  },
+  {
+   "character": "C1",
+   "start_f": 452,
+   "end_f": 458
+  },
+  {
+   "character": "C1",
+   "start_f": 466,
+   "end_f": 514
+  },
+  {
+   "character": "C2",
+   "start_f": 573,
+   "end_f": 599
+  },
+  {
+   "character": "C2",
+   "start_f": 604,
+   "end_f": 612
+  },
+  {
+   "character": "C2",
+   "start_f": 630,
+   "end_f": 650
+  },
+  {
+   "character": "C3",
+   "start_f": 573,
+   "end_f": 600
+  },
+  {
+   "character": "C3",
+   "start_f": 632,
+   "end_f": 653
+  },
+  {
+   "character": "C4",
+   "start_f": 573,
+   "end_f": 622
+  },
+  {
+   "character": "C6",
+   "start_f": 690,
+   "end_f": 708
+  }
+ ],
+ "faces": [
+  {
+   "character": "C1",
+   "frame": 397,
+   "expression": "wide O-eyes startled"
+  },
+  {
+   "character": "C1",
+   "frame": 408,
+   "expression": "half-lid unimpressed"
+  },
+  {
+   "character": "C1",
+   "frame": 410,
+   "expression": "one brow up skeptical"
+  },
+  {
+   "character": "C1",
+   "frame": 412,
+   "expression": "narrowed skeptical"
+  },
+  {
+   "character": "C1",
+   "frame": 426,
+   "expression": "eyes closed smug"
+  },
+  {
+   "character": "C1",
+   "frame": 428,
+   "expression": "furrowed dismissive o-mouth"
+  },
+  {
+   "character": "C1",
+   "frame": 438,
+   "expression": "half-lid"
+  },
+  {
+   "character": "C1",
+   "frame": 440,
+   "expression": "brow-up smirk"
+  },
+  {
+   "character": "C1",
+   "frame": 442,
+   "expression": "dot eyes smile"
+  },
+  {
+   "character": "C1",
+   "frame": 445,
+   "expression": "^^ happy closed"
+  },
+  {
+   "character": "C1",
+   "frame": 458,
+   "expression": "asleep under cap"
+  },
+  {
+   "character": "C1",
+   "frame": 484,
+   "expression": "one-eye-open frown"
+  },
+  {
+   "character": "C1",
+   "frame": 497,
+   "expression": "eye direction up-right to window"
+  },
+  {
+   "character": "C2",
+   "frame": 573,
+   "expression": "worried O-eyes sweat drop"
+  },
+  {
+   "character": "C2",
+   "frame": 584,
+   "expression": "talking (lip-sync)"
+  },
+  {
+   "character": "C2",
+   "frame": 601,
+   "expression": "grimace teeth"
+  },
+  {
+   "character": "C2",
+   "frame": 612,
+   "expression": "closed mouth"
+  },
+  {
+   "character": "C2",
+   "frame": 614,
+   "expression": "eyes squeezed shut"
+  },
+  {
+   "character": "C2",
+   "frame": 617,
+   "expression": "O-eyes"
+  },
+  {
+   "character": "C2",
+   "frame": 626,
+   "expression": "half-closed flinch"
+  },
+  {
+   "character": "C2",
+   "frame": 629,
+   "expression": "worried O-eyes"
+  },
+  {
+   "character": "C2",
+   "frame": 649,
+   "expression": "blink"
+  },
+  {
+   "character": "C2",
+   "frame": 651,
+   "expression": "wide alarmed looking up"
+  },
+  {
+   "character": "C2",
+   "frame": 655,
+   "expression": "worried"
+  },
+  {
+   "character": "C3",
+   "frame": 573,
+   "expression": "scowl"
+  },
+  {
+   "character": "C3",
+   "frame": 611,
+   "expression": "angry talking (lip-sync)"
+  },
+  {
+   "character": "C3",
+   "frame": 622,
+   "expression": "shouting"
+  },
+  {
+   "character": "C3",
+   "frame": 629,
+   "expression": "angry talking"
+  },
+  {
+   "character": "C3",
+   "frame": 649,
+   "expression": "blink"
+  },
+  {
+   "character": "C3",
+   "frame": 651,
+   "expression": "startled O-eyes"
+  },
+  {
+   "character": "C3",
+   "frame": 655,
+   "expression": "scowl"
+  },
+  {
+   "character": "C4",
+   "frame": 573,
+   "expression": "frown sweat drop"
+  },
+  {
+   "character": "C6",
+   "frame": 658,
+   "expression": "asleep (dashes behind glasses)"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "C2",
+   "start_f": 584,
+   "end_f": 600,
+   "frames_per_shape": 2.4
+  },
+  {
+   "character": "C3",
+   "start_f": 611,
+   "end_f": 648,
+   "frames_per_shape": 2.5
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 305,
+   "object": "bronze bell",
+   "class": "swing",
+   "start_f": 342,
+   "end_f": 370,
+   "easing": "damped",
+   "overshoot": true,
+   "bounces": 0,
+   "rot_deg_per_f": 6.3,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 305,
+   "object": "snow puff off roof",
+   "class": "particle burst",
+   "start_f": 343,
+   "end_f": 371,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 305,
+   "object": "falling snow + bokeh",
+   "class": "stream/flow",
+   "start_f": 358,
+   "end_f": 391,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 305,
+   "object": "window light-on",
+   "class": "scale pop",
+   "start_f": 380,
+   "end_f": 384,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 305,
+   "object": "in-shot relight (key change)",
+   "class": "scale pop",
+   "start_f": 369,
+   "end_f": 369,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 407,
+   "object": "candle flame",
+   "class": "loop cycle",
+   "start_f": 407,
+   "end_f": 514,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 407,
+   "object": "quilt",
+   "class": "cloth flap",
+   "start_f": 460,
+   "end_f": 466,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 407,
+   "object": "snow through window",
+   "class": "stream/flow",
+   "start_f": 463,
+   "end_f": 514,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 526,
+   "object": "porch lights wave",
+   "class": "scale pop",
+   "start_f": 531,
+   "end_f": 562,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 526,
+   "object": "falling snow",
+   "class": "stream/flow",
+   "start_f": 526,
+   "end_f": 561,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 573,
+   "object": "shovel hand-off and return",
+   "class": "rigid translate",
+   "start_f": 600,
+   "end_f": 629,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 573,
+   "object": "shovel falls",
+   "class": "fall",
+   "start_f": 651,
+   "end_f": 655,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 10,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     650,
+     970
+    ],
+    [
+     651,
+     1000
+    ],
+    [
+     652,
+     1090
+    ],
+    [
+     653,
+     1250
+    ],
+    [
+     654,
+     1460
+    ],
+    [
+     655,
+     1450
+    ]
+   ]
+  },
+  {
+   "shot_start": 573,
+   "object": "C3 lantern",
+   "class": "swing",
+   "start_f": 603,
+   "end_f": 608,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 573,
+   "object": "falling snow (BG)",
+   "class": "stream/flow",
+   "start_f": 573,
+   "end_f": 653,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 666,
+   "object": "falling snow",
+   "class": "stream/flow",
+   "start_f": 666,
+   "end_f": 708,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 352,
+   "off": 360,
+   "text": "at two"
+  },
+  {
+   "on": 361,
+   "off": 363,
+   "text": "in"
+  },
+  {
+   "on": 364,
+   "off": 382,
+   "text": "the morning."
+  },
+  {
+   "on": 383,
+   "off": 392,
+   "text": "The guy"
+  },
+  {
+   "on": 393,
+   "off": 399,
+   "text": "next"
+  },
+  {
+   "on": 400,
+   "off": 407,
+   "text": "door"
+  },
+  {
+   "on": 408,
+   "off": 421,
+   "text": "decides"
+  },
+  {
+   "on": 422,
+   "off": 426,
+   "text": "it's"
+  },
+  {
+   "on": 427,
+   "off": 441,
+   "text": "probably"
+  },
+  {
+   "on": 442,
+   "off": 456,
+   "text": "the wind."
+  },
+  {
+   "on": 457,
+   "off": 472,
+   "text": "Then it"
+  },
+  {
+   "on": 473,
+   "off": 480,
+   "text": "rings"
+  },
+  {
+   "on": 481,
+   "off": 499,
+   "text": "faster,"
+  },
+  {
+   "on": 500,
+   "off": 504,
+   "text": "and"
+  },
+  {
+   "on": 505,
+   "off": 516,
+   "text": "now the"
+  },
+  {
+   "on": 517,
+   "off": 526,
+   "text": "whole"
+  },
+  {
+   "on": 527,
+   "off": 540,
+   "text": "street"
+  },
+  {
+   "on": 541,
+   "off": 547,
+   "text": "is out"
+  },
+  {
+   "on": 548,
+   "off": 550,
+   "text": "on"
+  },
+  {
+   "on": 551,
+   "off": 553,
+   "text": "their"
+  },
+  {
+   "on": 554,
+   "off": 569,
+   "text": "porches"
+  },
+  {
+   "on": 570,
+   "off": 580,
+   "text": "going."
+  },
+  {
+   "on": 581,
+   "off": 594,
+   "text": "You go"
+  },
+  {
+   "on": 595,
+   "off": 607,
+   "text": "check."
+  },
+  {
+   "on": 608,
+   "off": 628,
+   "text": "No, you"
+  },
+  {
+   "on": 629,
+   "off": 634,
+   "text": "go"
+  },
+  {
+   "on": 635,
+   "off": 648,
+   "text": "check."
+  },
+  {
+   "on": 649,
+   "off": 659,
+   "text": "Somebody"
+  },
+  {
+   "on": 660,
+   "off": 672,
+   "text": "drags"
+  },
+  {
+   "on": 673,
+   "off": 685,
+   "text": "the doctor"
+  },
+  {
+   "on": 686,
+   "off": 702,
+   "text": "out of bed"
+  },
+  {
+   "on": 703,
+   "off": 710,
+   "text": "and he"
+  },
+  {
+   "on": 711,
+   "off": 722,
+   "text": "goes,"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 358,
+   "what": "bell still swinging (extreme)"
+  },
+  {
+   "frame": 365,
+   "what": "bell swing extreme"
+  },
+  {
+   "frame": 369,
+   "what": "in-shot relight"
+  },
+  {
+   "frame": 380,
+   "what": "window light comes on"
+  },
+  {
+   "frame": 392,
+   "what": "dissolve J1 starts"
+  },
+  {
+   "frame": 401,
+   "what": "arms drop (startle)"
+  },
+  {
+   "frame": 421,
+   "what": "lean"
+  },
+  {
+   "frame": 450,
+   "what": "hand to cap"
+  },
+  {
+   "frame": 464,
+   "what": "flops into bed"
+  },
+  {
+   "frame": 484,
+   "what": "eye opens"
+  },
+  {
+   "frame": 500,
+   "what": "push accelerates toward window (whoosh)"
+  },
+  {
+   "frame": 515,
+   "what": "push-through J2"
+  },
+  {
+   "frame": 531,
+   "what": "porch lights start clicking on in sequence"
+  },
+  {
+   "frame": 556,
+   "what": "neighbours appear on porch"
+  },
+  {
+   "frame": 562,
+   "what": "dissolve J3"
+  },
+  {
+   "frame": 600,
+   "what": "shovel hand-off"
+  },
+  {
+   "frame": 622,
+   "what": "jump up"
+  },
+  {
+   "frame": 629,
+   "what": "landing / shovel returned"
+  },
+  {
+   "frame": 651,
+   "what": "startle"
+  },
+  {
+   "frame": 654,
+   "what": "shovel hits porch boards"
+  },
+  {
+   "frame": 654,
+   "what": "dissolve J4"
+  },
+  {
+   "frame": 664,
+   "what": "body starts sliding down steps"
+  },
+  {
+   "frame": 672,
+   "what": "body bump on step"
+  },
+  {
+   "frame": 680,
+   "what": "body bump on step"
+  },
+  {
+   "frame": 709,
+   "what": "dissolve J5"
+  }
+ ]
+}

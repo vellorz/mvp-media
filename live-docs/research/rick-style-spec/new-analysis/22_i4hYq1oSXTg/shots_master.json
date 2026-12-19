@@ -1,0 +1,1557 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "frame_rule": "frame n = (n-1)/30 s; start/end_frame = pacing.json join-midpoint boundaries; outline_px at 1080x1920",
+ "shots": [
+  {
+   "shot": 1,
+   "start_frame": 1,
+   "end_frame": 144,
+   "clean_first_frame": 1,
+   "clean_last_frame": 139,
+   "start_s": 0.0,
+   "end_s": 4.8,
+   "dur_s": 4.783,
+   "join_in": null,
+   "camera_takes": 6,
+   "changes": {
+    "camera": 8,
+    "character": 6,
+    "face": 0,
+    "prop_fx": 3
+   },
+   "longest_static_run_f": 2,
+   "longest_static_run_note": null,
+   "vo": "He drilled 82 holes into the wood because down the hill an army is marching straight",
+   "music_lufs_mean": -28.9,
+   "vo_minus_music_gap_db": 14.1,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 33,
+   "outline_px": "11-13"
+  },
+  {
+   "shot": 2,
+   "start_frame": 145,
+   "end_frame": 180,
+   "clean_first_frame": 149,
+   "clean_last_frame": 173,
+   "start_s": 4.8,
+   "end_s": 6.0,
+   "dur_s": 1.2,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 140,
+    "frames": 9,
+    "bridge": "general + umbrella"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 1,
+    "character": 2,
+    "face": 1,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 0,
+   "longest_static_run_note": null,
+   "vo": "for his fort. And while everyone",
+   "music_lufs_mean": -30.7,
+   "vo_minus_music_gap_db": 15.2,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 18,
+   "outline_px": null
+  },
+  {
+   "shot": 3,
+   "start_frame": 181,
+   "end_frame": 238,
+   "clean_first_frame": 187,
+   "clean_last_frame": 235,
+   "start_s": 6.0,
+   "end_s": 7.933,
+   "dur_s": 1.95,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 174,
+    "frames": 13,
+    "bridge": "dust puff to round head (shape match)"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 3,
+    "character": 4,
+    "face": 9,
+    "prop_fx": 2
+   },
+   "longest_static_run_f": 0,
+   "longest_static_run_note": null,
+   "vo": "else sharpens swords, he's in the",
+   "music_lufs_mean": -30.1,
+   "vo_minus_music_gap_db": 14.2,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 31,
+   "outline_px": null
+  },
+  {
+   "shot": 4,
+   "start_frame": 239,
+   "end_frame": 391,
+   "clean_first_frame": 242,
+   "clean_last_frame": 388,
+   "start_s": 7.933,
+   "end_s": 13.033,
+   "dur_s": 5.1,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 236,
+    "frames": 6,
+    "bridge": "head to head"
+   },
+   "camera_takes": 4,
+   "changes": {
+    "camera": 5,
+    "character": 5,
+    "face": 32,
+    "prop_fx": 4
+   },
+   "longest_static_run_f": 3,
+   "longest_static_run_note": null,
+   "vo": "corner still drilling. His commander asks, are we fighting them or grating cheese? But it",
+   "music_lufs_mean": -30.4,
+   "vo_minus_music_gap_db": 14.7,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 30.6,
+   "outline_px": "6-10"
+  },
+  {
+   "shot": 5,
+   "start_frame": 392,
+   "end_frame": 428,
+   "clean_first_frame": 395,
+   "clean_last_frame": 423,
+   "start_s": 13.033,
+   "end_s": 14.267,
+   "dur_s": 1.25,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 389,
+    "frames": 6,
+    "bridge": "commander head"
+   },
+   "camera_takes": 2,
+   "changes": {
+    "camera": 3,
+    "character": 3,
+    "face": 6,
+    "prop_fx": 2
+   },
+   "longest_static_run_f": 5,
+   "longest_static_run_note": "[uncertain] ~5 f, analyst 2's 11 f rejected (blinks f404/f409)",
+   "vo": "gets weirder. He bolts",
+   "music_lufs_mean": -29.1,
+   "vo_minus_music_gap_db": 14.1,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 27,
+   "outline_px": "10-14"
+  },
+  {
+   "shot": 6,
+   "start_frame": 429,
+   "end_frame": 870,
+   "clean_first_frame": 435,
+   "clean_last_frame": 865,
+   "start_s": 14.267,
+   "end_s": 29.0,
+   "dur_s": 14.717,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 424,
+    "frames": 11,
+    "bridge": "the board itself (shape match)"
+   },
+   "camera_takes": 10,
+   "changes": {
+    "camera": 16,
+    "character": 18,
+    "face": 42,
+    "prop_fx": 27
+   },
+   "longest_static_run_f": 8,
+   "longest_static_run_note": null,
+   "vo": "the [music] wood onto a cart and into every hole goes something long and thin wrapped in paper, each with a string. Then he twists all the strings into one rope nobody's allowed to touch. One soldier reaches for it and he slaps his hand so hard the whole fort hears it. That night",
+   "music_lufs_mean": -28.1,
+   "vo_minus_music_gap_db": 13.5,
+   "sfx_candidates_s_heuristic": [
+    18.6,
+    25.12
+   ],
+   "head_width_pct": 31.5,
+   "outline_px": "14-15"
+  },
+  {
+   "shot": 7,
+   "start_frame": 871,
+   "end_frame": 1104,
+   "clean_first_frame": 876,
+   "clean_last_frame": 1099,
+   "start_s": 29.0,
+   "end_s": 36.8,
+   "dur_s": 7.8,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 866,
+    "frames": 10,
+    "bridge": "inventor held at same spot + rope coil to wheel (shape/position match); day to rainy night; missed by auto detection, added in verification"
+   },
+   "camera_takes": 9,
+   "changes": {
+    "camera": 9,
+    "character": 7,
+    "face": 26,
+    "prop_fx": 4
+   },
+   "longest_static_run_f": 4,
+   "longest_static_run_note": null,
+   "vo": "it pours. So [music] he throws his coat over the cart and lies on top of it like a human umbrella. One drop gets in there and we're all dead. The next",
+   "music_lufs_mean": -29.3,
+   "vo_minus_music_gap_db": 14.0,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 50,
+   "outline_px": "9-12"
+  },
+  {
+   "shot": 8,
+   "start_frame": 1105,
+   "end_frame": 1172,
+   "clean_first_frame": 1110,
+   "clean_last_frame": 1170,
+   "start_s": 36.8,
+   "end_s": 39.067,
+   "dur_s": 2.283,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1100,
+    "frames": 10,
+    "bridge": "same cart, night to dawn"
+   },
+   "camera_takes": 2,
+   "changes": {
+    "camera": 2,
+    "character": 1,
+    "face": 4,
+    "prop_fx": 2
+   },
+   "longest_static_run_f": 22,
+   "longest_static_run_note": null,
+   "vo": "morning ladders slam against the walls and the",
+   "music_lufs_mean": -29.6,
+   "vo_minus_music_gap_db": 15.9,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 12,
+   "outline_px": null
+  },
+  {
+   "shot": 9,
+   "start_frame": 1173,
+   "end_frame": 1214,
+   "clean_first_frame": 1176,
+   "clean_last_frame": 1209,
+   "start_s": 39.067,
+   "end_s": 40.467,
+   "dur_s": 1.367,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1171,
+    "frames": 5,
+    "bridge": "thematic: coat 'umbrella' to parasol"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 1,
+    "character": 2,
+    "face": 2,
+    "prop_fx": 0
+   },
+   "longest_static_run_f": 0,
+   "longest_static_run_note": null,
+   "vo": "army charges. Everyone",
+   "music_lufs_mean": -30.8,
+   "vo_minus_music_gap_db": 18.2,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 17,
+   "outline_px": null
+  },
+  {
+   "shot": 10,
+   "start_frame": 1215,
+   "end_frame": 1303,
+   "clean_first_frame": 1219,
+   "clean_last_frame": 1300,
+   "start_s": 40.467,
+   "end_s": 43.433,
+   "dur_s": 2.983,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1210,
+    "frames": 9,
+    "bridge": "weak"
+   },
+   "camera_takes": 4,
+   "changes": {
+    "camera": 3,
+    "character": 2,
+    "face": 22,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 6,
+   "longest_static_run_note": null,
+   "vo": "screams at him to do something, but he just watches them get",
+   "music_lufs_mean": -32.2,
+   "vo_minus_music_gap_db": 18.4,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 34.7,
+   "outline_px": "15-18"
+  },
+  {
+   "shot": 11,
+   "start_frame": 1304,
+   "end_frame": 1356,
+   "clean_first_frame": 1307,
+   "clean_last_frame": 1352,
+   "start_s": 43.433,
+   "end_s": 45.2,
+   "dur_s": 1.75,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1301,
+    "frames": 6,
+    "bridge": "weak: heads row to army band"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 0,
+    "character": 3,
+    "face": 1,
+    "prop_fx": 0
+   },
+   "longest_static_run_f": 20,
+   "longest_static_run_note": null,
+   "vo": "closer and closer until they're packed",
+   "music_lufs_mean": -30.5,
+   "vo_minus_music_gap_db": 15.5,
+   "sfx_candidates_s_heuristic": [
+    43.51
+   ],
+   "head_width_pct": 33,
+   "outline_px": null
+  },
+  {
+   "shot": 12,
+   "start_frame": 1357,
+   "end_frame": 1407,
+   "clean_first_frame": 1360,
+   "clean_last_frame": 1404,
+   "start_s": 45.2,
+   "end_s": 46.9,
+   "dur_s": 1.717,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1353,
+    "frames": 7,
+    "bridge": "none"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 1,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 0,
+   "longest_static_run_note": null,
+   "vo": "shoulder to shoulder, close enough",
+   "music_lufs_mean": -28.9,
+   "vo_minus_music_gap_db": 14.4,
+   "sfx_candidates_s_heuristic": [
+    46.67
+   ],
+   "head_width_pct": 3.5,
+   "outline_px": null
+  },
+  {
+   "shot": 13,
+   "start_frame": 1408,
+   "end_frame": 1452,
+   "clean_first_frame": 1411,
+   "clean_last_frame": 1449,
+   "start_s": 46.9,
+   "end_s": 48.4,
+   "dur_s": 1.517,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1405,
+    "frames": 6,
+    "bridge": "helmets to helmets, shield (shape match)"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 2,
+    "character": 1,
+    "face": 5,
+    "prop_fx": 0
+   },
+   "longest_static_run_f": 0,
+   "longest_static_run_note": null,
+   "vo": "to see their teeth. That's",
+   "music_lufs_mean": -29.2,
+   "vo_minus_music_gap_db": 14.9,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 28,
+   "outline_px": null
+  },
+  {
+   "shot": 14,
+   "start_frame": 1453,
+   "end_frame": 1525,
+   "clean_first_frame": 1457,
+   "clean_last_frame": 1521,
+   "start_s": 48.4,
+   "end_s": 50.833,
+   "dur_s": 2.417,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1450,
+    "frames": 7,
+    "bridge": "weak: helmet"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 0,
+    "character": 5,
+    "face": 7,
+    "prop_fx": 3
+   },
+   "longest_static_run_f": 9,
+   "longest_static_run_note": null,
+   "vo": "when he rips off the coat and lights the rope. The spark",
+   "music_lufs_mean": -29.6,
+   "vo_minus_music_gap_db": 15.7,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 18,
+   "outline_px": null
+  },
+  {
+   "shot": 15,
+   "start_frame": 1526,
+   "end_frame": 1758,
+   "clean_first_frame": 1530,
+   "clean_last_frame": 1756,
+   "start_s": 50.833,
+   "end_s": 58.6,
+   "dur_s": 7.783,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1522,
+    "frames": 8,
+    "bridge": "board + rope (shape match)"
+   },
+   "camera_takes": 11,
+   "changes": {
+    "camera": 11,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 11
+   },
+   "longest_static_run_f": 4,
+   "longest_static_run_note": null,
+   "vo": "races down it and splits into 82 [music] tiny flames and each one hits a tube of gunpowder strapped to an arrow, turning every one of them",
+   "music_lufs_mean": -31.9,
+   "vo_minus_music_gap_db": 17.6,
+   "sfx_candidates_s_heuristic": [
+    55.15,
+    57.38
+   ],
+   "head_width_pct": null,
+   "outline_px": null
+  },
+  {
+   "shot": 16,
+   "start_frame": 1759,
+   "end_frame": 1812,
+   "clean_first_frame": 1762,
+   "clean_last_frame": 1810,
+   "start_s": 58.6,
+   "end_s": 60.4,
+   "dur_s": 1.783,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1757,
+    "frames": 5,
+    "bridge": "same cart, heads ghost"
+   },
+   "camera_takes": 1,
+   "changes": {
+    "camera": 1,
+    "character": 3,
+    "face": 10,
+    "prop_fx": 5
+   },
+   "longest_static_run_f": 8,
+   "longest_static_run_note": null,
+   "vo": "into a rocket. All 82",
+   "music_lufs_mean": -26.8,
+   "vo_minus_music_gap_db": 13.1,
+   "sfx_candidates_s_heuristic": [
+    59.88
+   ],
+   "head_width_pct": 20.6,
+   "outline_px": "10-12"
+  },
+  {
+   "shot": 17,
+   "start_frame": 1813,
+   "end_frame": 1911,
+   "clean_first_frame": 1815,
+   "clean_last_frame": 1907,
+   "start_s": 60.4,
+   "end_s": 63.7,
+   "dur_s": 3.3,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1811,
+    "frames": 4,
+    "bridge": "smoke puff, position match"
+   },
+   "camera_takes": 4,
+   "changes": {
+    "camera": 5,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 6
+   },
+   "longest_static_run_f": 2,
+   "longest_static_run_note": null,
+   "vo": "blast off the cart at once, flying every which way. But with the",
+   "music_lufs_mean": -24.0,
+   "vo_minus_music_gap_db": 9.3,
+   "sfx_candidates_s_heuristic": [
+    62.67
+   ],
+   "head_width_pct": 1.5,
+   "outline_px": null
+  },
+  {
+   "shot": 18,
+   "start_frame": 1912,
+   "end_frame": 1964,
+   "clean_first_frame": 1916,
+   "clean_last_frame": 1960,
+   "start_s": 63.7,
+   "end_s": 65.467,
+   "dur_s": 1.75,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1908,
+    "frames": 8,
+    "bridge": "smoke-trail lattice"
+   },
+   "camera_takes": 3,
+   "changes": {
+    "camera": 3,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 6
+   },
+   "longest_static_run_f": 2,
+   "longest_static_run_note": null,
+   "vo": "army packed that tight, not a single",
+   "music_lufs_mean": -22.7,
+   "vo_minus_music_gap_db": 7.4,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": null,
+   "outline_px": null
+  },
+  {
+   "shot": 19,
+   "start_frame": 1965,
+   "end_frame": 2005,
+   "clean_first_frame": 1968,
+   "clean_last_frame": 2005,
+   "start_s": 65.467,
+   "end_s": 66.833,
+   "dur_s": 1.383,
+   "join_in": {
+    "type": "cross-dissolve",
+    "first_blend_frame": 1961,
+    "frames": 7,
+    "bridge": "fireball to fireball (shape match)"
+   },
+   "camera_takes": 2,
+   "changes": {
+    "camera": 2,
+    "character": 0,
+    "face": 4,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 19,
+   "longest_static_run_note": null,
+   "vo": "[music] one misses.",
+   "music_lufs_mean": -21.5,
+   "vo_minus_music_gap_db": null,
+   "sfx_candidates_s_heuristic": [],
+   "head_width_pct": 29.5,
+   "outline_px": "13-15"
+  }
+ ],
+ "captions": [
+  {
+   "on": 1,
+   "off": 4,
+   "text": "He"
+  },
+  {
+   "on": 5,
+   "off": 14,
+   "text": "drilled"
+  },
+  {
+   "on": 15,
+   "off": 34,
+   "text": "82"
+  },
+  {
+   "on": 35,
+   "off": 47,
+   "text": "holes"
+  },
+  {
+   "on": 48,
+   "off": 53,
+   "text": "into"
+  },
+  {
+   "on": 54,
+   "off": 55,
+   "text": "the"
+  },
+  {
+   "on": 56,
+   "off": 68,
+   "text": "wood"
+  },
+  {
+   "on": 69,
+   "off": 77,
+   "text": "because"
+  },
+  {
+   "on": 78,
+   "off": 86,
+   "text": "down"
+  },
+  {
+   "on": 87,
+   "off": 89,
+   "text": "the"
+  },
+  {
+   "on": 90,
+   "off": 100,
+   "text": "hill"
+  },
+  {
+   "on": 101,
+   "off": 119,
+   "text": "an army"
+  },
+  {
+   "on": 120,
+   "off": 123,
+   "text": "is"
+  },
+  {
+   "on": 124,
+   "off": 134,
+   "text": "marching"
+  },
+  {
+   "on": 135,
+   "off": 146,
+   "text": "straight"
+  },
+  {
+   "on": 147,
+   "off": 167,
+   "text": "for his fort."
+  },
+  {
+   "on": 168,
+   "off": 171,
+   "text": "And"
+  },
+  {
+   "on": 172,
+   "off": 178,
+   "text": "while"
+  },
+  {
+   "on": 179,
+   "off": 190,
+   "text": "everyone"
+  },
+  {
+   "on": 191,
+   "off": 195,
+   "text": "else"
+  },
+  {
+   "on": 196,
+   "off": 207,
+   "text": "sharpens"
+  },
+  {
+   "on": 208,
+   "off": 225,
+   "text": "swords,"
+  },
+  {
+   "on": 226,
+   "off": 235,
+   "text": "he's in"
+  },
+  {
+   "on": 236,
+   "off": 252,
+   "text": "the corner,"
+  },
+  {
+   "on": 253,
+   "off": 265,
+   "text": "still"
+  },
+  {
+   "on": 266,
+   "off": 280,
+   "text": "drilling."
+  },
+  {
+   "on": 281,
+   "off": 285,
+   "text": "His"
+  },
+  {
+   "on": 286,
+   "off": 298,
+   "text": "commander"
+  },
+  {
+   "on": 299,
+   "off": 312,
+   "text": "asks,"
+  },
+  {
+   "on": 313,
+   "off": 320,
+   "text": "Are we"
+  },
+  {
+   "on": 321,
+   "off": 333,
+   "text": "fighting"
+  },
+  {
+   "on": 334,
+   "off": 347,
+   "text": "them or"
+  },
+  {
+   "on": 348,
+   "off": 360,
+   "text": "grating"
+  },
+  {
+   "on": 361,
+   "off": 379,
+   "text": "cheese?"
+  },
+  {
+   "on": 380,
+   "off": 388,
+   "text": "But"
+  },
+  {
+   "on": 389,
+   "off": 398,
+   "text": "it gets"
+  },
+  {
+   "on": 399,
+   "off": 417,
+   "text": "weirder."
+  },
+  {
+   "on": 418,
+   "off": 422,
+   "text": "He"
+  },
+  {
+   "on": 423,
+   "off": 432,
+   "text": "bolts"
+  },
+  {
+   "on": 433,
+   "off": 443,
+   "text": "the wood"
+  },
+  {
+   "on": 444,
+   "off": 451,
+   "text": "onto"
+  },
+  {
+   "on": 452,
+   "off": 465,
+   "text": "a cart"
+  },
+  {
+   "on": 466,
+   "off": 470,
+   "text": "and"
+  },
+  {
+   "on": 471,
+   "off": 477,
+   "text": "into"
+  },
+  {
+   "on": 478,
+   "off": 490,
+   "text": "every"
+  },
+  {
+   "on": 491,
+   "off": 499,
+   "text": "hole"
+  },
+  {
+   "on": 500,
+   "off": 505,
+   "text": "goes"
+  },
+  {
+   "on": 506,
+   "off": 515,
+   "text": "something"
+  },
+  {
+   "on": 516,
+   "off": 529,
+   "text": "long"
+  },
+  {
+   "on": 530,
+   "off": 533,
+   "text": "and"
+  },
+  {
+   "on": 534,
+   "off": 547,
+   "text": "thin."
+  },
+  {
+   "on": 548,
+   "off": 557,
+   "text": "Wrapped"
+  },
+  {
+   "on": 558,
+   "off": 560,
+   "text": "in"
+  },
+  {
+   "on": 561,
+   "off": 575,
+   "text": "paper,"
+  },
+  {
+   "on": 576,
+   "off": 584,
+   "text": "each"
+  },
+  {
+   "on": 585,
+   "off": 605,
+   "text": "with a string."
+  },
+  {
+   "on": 606,
+   "off": 616,
+   "text": "Then"
+  },
+  {
+   "on": 617,
+   "off": 633,
+   "text": "he twists"
+  },
+  {
+   "on": 634,
+   "off": 641,
+   "text": "all"
+  },
+  {
+   "on": 642,
+   "off": 657,
+   "text": "the strings"
+  },
+  {
+   "on": 658,
+   "off": 663,
+   "text": "into"
+  },
+  {
+   "on": 664,
+   "off": 673,
+   "text": "one"
+  },
+  {
+   "on": 674,
+   "off": 682,
+   "text": "rope"
+  },
+  {
+   "on": 683,
+   "off": 700,
+   "text": "nobody's"
+  },
+  {
+   "on": 701,
+   "off": 708,
+   "text": "allowed"
+  },
+  {
+   "on": 709,
+   "off": 711,
+   "text": "to"
+  },
+  {
+   "on": 712,
+   "off": 723,
+   "text": "touch."
+  },
+  {
+   "on": 724,
+   "off": 731,
+   "text": "One"
+  },
+  {
+   "on": 732,
+   "off": 741,
+   "text": "soldier"
+  },
+  {
+   "on": 742,
+   "off": 754,
+   "text": "reaches"
+  },
+  {
+   "on": 755,
+   "off": 764,
+   "text": "for it"
+  },
+  {
+   "on": 765,
+   "off": 769,
+   "text": "and he"
+  },
+  {
+   "on": 770,
+   "off": 783,
+   "text": "slaps"
+  },
+  {
+   "on": 784,
+   "off": 786,
+   "text": "his"
+  },
+  {
+   "on": 787,
+   "off": 793,
+   "text": "hand"
+  },
+  {
+   "on": 794,
+   "off": 813,
+   "text": "so hard"
+  },
+  {
+   "on": 814,
+   "off": 826,
+   "text": "the whole"
+  },
+  {
+   "on": 827,
+   "off": 839,
+   "text": "fort"
+  },
+  {
+   "on": 840,
+   "off": 848,
+   "text": "hears"
+  },
+  {
+   "on": 849,
+   "off": 854,
+   "text": "it."
+  },
+  {
+   "on": 855,
+   "off": 862,
+   "text": "That"
+  },
+  {
+   "on": 863,
+   "off": 873,
+   "text": "night,"
+  },
+  {
+   "on": 874,
+   "off": 881,
+   "text": "it"
+  },
+  {
+   "on": 882,
+   "off": 900,
+   "text": "pours."
+  },
+  {
+   "on": 901,
+   "off": 909,
+   "text": "So he"
+  },
+  {
+   "on": 910,
+   "off": 918,
+   "text": "throws"
+  },
+  {
+   "on": 919,
+   "off": 922,
+   "text": "his"
+  },
+  {
+   "on": 923,
+   "off": 931,
+   "text": "coat"
+  },
+  {
+   "on": 932,
+   "off": 938,
+   "text": "over"
+  },
+  {
+   "on": 939,
+   "off": 952,
+   "text": "the cart"
+  },
+  {
+   "on": 953,
+   "off": 957,
+   "text": "and"
+  },
+  {
+   "on": 958,
+   "off": 972,
+   "text": "lies on"
+  },
+  {
+   "on": 973,
+   "off": 980,
+   "text": "top"
+  },
+  {
+   "on": 981,
+   "off": 986,
+   "text": "of it"
+  },
+  {
+   "on": 987,
+   "off": 993,
+   "text": "like a"
+  },
+  {
+   "on": 994,
+   "off": 1004,
+   "text": "human"
+  },
+  {
+   "on": 1005,
+   "off": 1020,
+   "text": "umbrella."
+  },
+  {
+   "on": 1021,
+   "off": 1028,
+   "text": "One"
+  },
+  {
+   "on": 1029,
+   "off": 1035,
+   "text": "drop"
+  },
+  {
+   "on": 1036,
+   "off": 1044,
+   "text": "gets"
+  },
+  {
+   "on": 1045,
+   "off": 1056,
+   "text": "in there"
+  },
+  {
+   "on": 1057,
+   "off": 1062,
+   "text": "and"
+  },
+  {
+   "on": 1063,
+   "off": 1069,
+   "text": "we're"
+  },
+  {
+   "on": 1070,
+   "off": 1079,
+   "text": "all"
+  },
+  {
+   "on": 1080,
+   "off": 1092,
+   "text": "dead."
+  },
+  {
+   "on": 1093,
+   "off": 1096,
+   "text": "The"
+  },
+  {
+   "on": 1097,
+   "off": 1103,
+   "text": "next"
+  },
+  {
+   "on": 1104,
+   "off": 1116,
+   "text": "morning,"
+  },
+  {
+   "on": 1117,
+   "off": 1130,
+   "text": "ladders"
+  },
+  {
+   "on": 1131,
+   "off": 1144,
+   "text": "slam"
+  },
+  {
+   "on": 1145,
+   "off": 1152,
+   "text": "against"
+  },
+  {
+   "on": 1153,
+   "off": 1166,
+   "text": "the walls"
+  },
+  {
+   "on": 1167,
+   "off": 1173,
+   "text": "and the"
+  },
+  {
+   "on": 1174,
+   "off": 1184,
+   "text": "army"
+  },
+  {
+   "on": 1185,
+   "off": 1204,
+   "text": "charges."
+  },
+  {
+   "on": 1205,
+   "off": 1217,
+   "text": "Everyone"
+  },
+  {
+   "on": 1218,
+   "off": 1233,
+   "text": "screams"
+  },
+  {
+   "on": 1234,
+   "off": 1240,
+   "text": "at him"
+  },
+  {
+   "on": 1241,
+   "off": 1252,
+   "text": "to do"
+  },
+  {
+   "on": 1253,
+   "off": 1267,
+   "text": "something,"
+  },
+  {
+   "on": 1268,
+   "off": 1271,
+   "text": "but"
+  },
+  {
+   "on": 1272,
+   "off": 1281,
+   "text": "he just"
+  },
+  {
+   "on": 1282,
+   "off": 1295,
+   "text": "watches"
+  },
+  {
+   "on": 1296,
+   "off": 1299,
+   "text": "them"
+  },
+  {
+   "on": 1300,
+   "off": 1304,
+   "text": "get"
+  },
+  {
+   "on": 1305,
+   "off": 1321,
+   "text": "closer"
+  },
+  {
+   "on": 1322,
+   "off": 1341,
+   "text": "and closer"
+  },
+  {
+   "on": 1342,
+   "off": 1350,
+   "text": "until"
+  },
+  {
+   "on": 1351,
+   "off": 1353,
+   "text": "they're"
+  },
+  {
+   "on": 1354,
+   "off": 1363,
+   "text": "packed"
+  },
+  {
+   "on": 1364,
+   "off": 1377,
+   "text": "shoulder"
+  },
+  {
+   "on": 1378,
+   "off": 1379,
+   "text": "to"
+  },
+  {
+   "on": 1380,
+   "off": 1393,
+   "text": "shoulder,"
+  },
+  {
+   "on": 1394,
+   "off": 1404,
+   "text": "close"
+  },
+  {
+   "on": 1405,
+   "off": 1411,
+   "text": "enough"
+  },
+  {
+   "on": 1412,
+   "off": 1419,
+   "text": "to see"
+  },
+  {
+   "on": 1420,
+   "off": 1423,
+   "text": "their"
+  },
+  {
+   "on": 1424,
+   "off": 1439,
+   "text": "teeth."
+  },
+  {
+   "on": 1440,
+   "off": 1449,
+   "text": "That's"
+  },
+  {
+   "on": 1450,
+   "off": 1454,
+   "text": "when"
+  },
+  {
+   "on": 1455,
+   "off": 1467,
+   "text": "he rips"
+  },
+  {
+   "on": 1468,
+   "off": 1473,
+   "text": "off"
+  },
+  {
+   "on": 1474,
+   "off": 1476,
+   "text": "the"
+  },
+  {
+   "on": 1477,
+   "off": 1484,
+   "text": "coat"
+  },
+  {
+   "on": 1485,
+   "off": 1489,
+   "text": "and"
+  },
+  {
+   "on": 1490,
+   "off": 1500,
+   "text": "lights"
+  },
+  {
+   "on": 1501,
+   "off": 1513,
+   "text": "the rope."
+  },
+  {
+   "on": 1514,
+   "off": 1531,
+   "text": "The spark"
+  },
+  {
+   "on": 1532,
+   "off": 1546,
+   "text": "races"
+  },
+  {
+   "on": 1547,
+   "off": 1557,
+   "text": "down it"
+  },
+  {
+   "on": 1558,
+   "off": 1561,
+   "text": "and"
+  },
+  {
+   "on": 1562,
+   "off": 1575,
+   "text": "splits"
+  },
+  {
+   "on": 1576,
+   "off": 1601,
+   "text": "into 82"
+  },
+  {
+   "on": 1602,
+   "off": 1614,
+   "text": "tiny"
+  },
+  {
+   "on": 1615,
+   "off": 1630,
+   "text": "flames,"
+  },
+  {
+   "on": 1631,
+   "off": 1636,
+   "text": "and"
+  },
+  {
+   "on": 1637,
+   "off": 1645,
+   "text": "each"
+  },
+  {
+   "on": 1646,
+   "off": 1653,
+   "text": "one"
+  },
+  {
+   "on": 1654,
+   "off": 1659,
+   "text": "hits"
+  },
+  {
+   "on": 1660,
+   "off": 1670,
+   "text": "a tube"
+  },
+  {
+   "on": 1671,
+   "off": 1674,
+   "text": "of"
+  },
+  {
+   "on": 1675,
+   "off": 1691,
+   "text": "gunpowder"
+  },
+  {
+   "on": 1692,
+   "off": 1702,
+   "text": "strapped"
+  },
+  {
+   "on": 1703,
+   "off": 1710,
+   "text": "to an"
+  },
+  {
+   "on": 1711,
+   "off": 1722,
+   "text": "arrow,"
+  },
+  {
+   "on": 1723,
+   "off": 1733,
+   "text": "turning"
+  },
+  {
+   "on": 1734,
+   "off": 1746,
+   "text": "every"
+  },
+  {
+   "on": 1747,
+   "off": 1761,
+   "text": "one of them"
+  },
+  {
+   "on": 1762,
+   "off": 1773,
+   "text": "into a"
+  },
+  {
+   "on": 1774,
+   "off": 1790,
+   "text": "rocket."
+  },
+  {
+   "on": 1791,
+   "off": 1816,
+   "text": "All 82"
+  },
+  {
+   "on": 1817,
+   "off": 1829,
+   "text": "blast"
+  },
+  {
+   "on": 1830,
+   "off": 1835,
+   "text": "off"
+  },
+  {
+   "on": 1836,
+   "off": 1845,
+   "text": "the card",
+   "note": "[sic] VO says \"cart\" (words.tsv 61.20 s); confirmed on full-res f1840"
+  },
+  {
+   "on": 1846,
+   "off": 1847,
+   "text": "at"
+  },
+  {
+   "on": 1848,
+   "off": 1858,
+   "text": "once,"
+  },
+  {
+   "on": 1859,
+   "off": 1870,
+   "text": "flying"
+  },
+  {
+   "on": 1871,
+   "off": 1882,
+   "text": "every"
+  },
+  {
+   "on": 1883,
+   "off": 1889,
+   "text": "which"
+  },
+  {
+   "on": 1890,
+   "off": 1899,
+   "text": "way."
+  },
+  {
+   "on": 1900,
+   "off": 1903,
+   "text": "But"
+  },
+  {
+   "on": 1904,
+   "off": 1907,
+   "text": "with"
+  },
+  {
+   "on": 1908,
+   "off": 1919,
+   "text": "the army"
+  },
+  {
+   "on": 1920,
+   "off": 1929,
+   "text": "packed"
+  },
+  {
+   "on": 1930,
+   "off": 1938,
+   "text": "that"
+  },
+  {
+   "on": 1939,
+   "off": 1950,
+   "text": "tight."
+  },
+  {
+   "on": 1951,
+   "off": 1959,
+   "text": "Not a"
+  },
+  {
+   "on": 1960,
+   "off": 1975,
+   "text": "single"
+  },
+  {
+   "on": 1976,
+   "off": 1984,
+   "text": "one"
+  },
+  {
+   "on": 1985,
+   "off": 2005,
+   "text": "misses."
+  }
+ ]
+}

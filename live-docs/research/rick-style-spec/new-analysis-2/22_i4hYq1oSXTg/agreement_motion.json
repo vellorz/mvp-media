@@ -1,0 +1,2271 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "fields": {
+  "actions.anticipation_f": {
+   "ok": 53,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 98.1
+  },
+  "actions.bob_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.cadence_f": {
+   "ok": 2,
+   "compared": 2,
+   "one_sided": 5,
+   "rate": 100.0
+  },
+  "actions.elbow_deg": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 9,
+   "rate": 100.0
+  },
+  "actions.end_f": {
+   "ok": 20,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 37.0
+  },
+  "actions.found": {
+   "ok": 54,
+   "compared": 55,
+   "one_sided": 0,
+   "rate": 98.2
+  },
+  "actions.knee_deg": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.motion_type": {
+   "ok": 24,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 44.4
+  },
+  "actions.overshoot_f": {
+   "ok": 53,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 98.1
+  },
+  "actions.poses_per_step": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 2,
+   "rate": null
+  },
+  "actions.settle_f": {
+   "ok": 54,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "actions.start_f": {
+   "ok": 25,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 46.3
+  },
+  "actions.stride_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 2,
+   "rate": null
+  },
+  "actions.torso_tilt_deg": {
+   "ok": 1,
+   "compared": 4,
+   "one_sided": 12,
+   "rate": 25.0
+  },
+  "actions.travel_f": {
+   "ok": 13,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 24.1
+  },
+  "assets.blur": {
+   "ok": 54,
+   "compared": 64,
+   "one_sided": 0,
+   "rate": 84.4
+  },
+  "assets.bounces": {
+   "ok": 64,
+   "compared": 64,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.class": {
+   "ok": 41,
+   "compared": 64,
+   "one_sided": 0,
+   "rate": 64.1
+  },
+  "assets.easing": {
+   "ok": 24,
+   "compared": 64,
+   "one_sided": 0,
+   "rate": 37.5
+  },
+  "assets.end_f": {
+   "ok": 31,
+   "compared": 64,
+   "one_sided": 0,
+   "rate": 48.4
+  },
+  "assets.found": {
+   "ok": 64,
+   "compared": 64,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.loop_f": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.on_twos": {
+   "ok": 63,
+   "compared": 64,
+   "one_sided": 0,
+   "rate": 98.4
+  },
+  "assets.overshoot": {
+   "ok": 64,
+   "compared": 64,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.rot_deg_per_f": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 6,
+   "rate": 100.0
+  },
+  "assets.start_f": {
+   "ok": 41,
+   "compared": 64,
+   "one_sided": 0,
+   "rate": 64.1
+  },
+  "characters.H_px": {
+   "ok": 14,
+   "compared": 20,
+   "one_sided": 7,
+   "rate": 70.0
+  },
+  "characters.arm_class": {
+   "ok": 16,
+   "compared": 28,
+   "one_sided": 0,
+   "rate": 57.1
+  },
+  "characters.arm_thick_px": {
+   "ok": 0,
+   "compared": 3,
+   "one_sided": 9,
+   "rate": 0.0
+  },
+  "characters.eye_size_pct_H": {
+   "ok": 7,
+   "compared": 11,
+   "one_sided": 13,
+   "rate": 63.6
+  },
+  "characters.eye_spacing_pct_H": {
+   "ok": 10,
+   "compared": 11,
+   "one_sided": 11,
+   "rate": 90.9
+  },
+  "characters.fingers": {
+   "ok": 28,
+   "compared": 28,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "characters.hand_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 4,
+   "rate": null
+  },
+  "characters.head_aspect": {
+   "ok": 4,
+   "compared": 7,
+   "one_sided": 19,
+   "rate": 57.1
+  },
+  "characters.leg_class": {
+   "ok": 17,
+   "compared": 28,
+   "one_sided": 0,
+   "rate": 60.7
+  },
+  "characters.leg_len_H": {
+   "ok": 2,
+   "compared": 3,
+   "one_sided": 9,
+   "rate": 66.7
+  },
+  "characters.outline_px": {
+   "ok": 3,
+   "compared": 8,
+   "one_sided": 17,
+   "rate": 37.5
+  },
+  "characters.torso_h_H": {
+   "ok": 3,
+   "compared": 13,
+   "one_sided": 11,
+   "rate": 23.1
+  },
+  "characters.torso_w_H": {
+   "ok": 3,
+   "compared": 10,
+   "one_sided": 14,
+   "rate": 30.0
+  },
+  "characters.total_h_H": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 7,
+   "rate": 0.0
+  }
+ },
+ "categories": {
+  "actions": {
+   "ok": 300,
+   "compared": 440,
+   "one_sided": 32,
+   "rate": 68.2
+  },
+  "characters": {
+   "ok": 107,
+   "compared": 171,
+   "one_sided": 121,
+   "rate": 62.6
+  },
+  "assets": {
+   "ok": 448,
+   "compared": 578,
+   "one_sided": 6,
+   "rate": 77.5
+  }
+ },
+ "misses": [
+  {
+   "field": "actions.torso_tilt_deg",
+   "item": "action 0 C1 other: crank brace drill f1-34",
+   "A": 22,
+   "B": 15
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 1 C3 walk f97-140",
+   "A": 97,
+   "B": 102
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 1 C3 walk f97-140",
+   "A": 43,
+   "B": 39
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 3 C3 bearer walk f147-174",
+   "A": 174,
+   "B": 178
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 3 C3 bearer walk f147-174",
+   "A": 27,
+   "B": 31
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 4 C2 ride f147-174",
+   "A": 174,
+   "B": 178
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 4 C2 ride f147-174",
+   "A": 0,
+   "B": 31
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 5 C5 other: sharpen sword f186-208",
+   "A": 186,
+   "B": 181
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 5 C5 other: sharpen sword f186-208",
+   "A": 208,
+   "B": 221
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 5 C5 other: sharpen sword f186-208",
+   "A": 22,
+   "B": 40
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 6 C6 turn f191-193",
+   "A": 191,
+   "B": 182
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 6 C6 turn f191-193",
+   "A": 193,
+   "B": 185
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 10 C1 other: crank brace drill f241-375",
+   "A": 134,
+   "B": 132
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 11 C10 talk-gesture f313-363",
+   "A": 363,
+   "B": 348
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 11 C10 talk-gesture f313-363",
+   "A": 50,
+   "B": 35
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 11 C10 talk-gesture f313-363",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 12 C10 recoil f364-372",
+   "A": 372,
+   "B": 367
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 12 C10 recoil f364-372",
+   "A": 6,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 12 C10 recoil f364-372",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 13 C1 lift f375-377",
+   "A": 377,
+   "B": 383
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 13 C1 lift f375-377",
+   "A": 2,
+   "B": 9
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 13 C1 lift f375-377",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 14 C1 carry f377-389",
+   "A": 377,
+   "B": 383
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 14 C1 carry f377-389",
+   "A": 12,
+   "B": 6
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 14 C1 carry f377-389",
+   "A": "cycle",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 15 C10 turn f379-389",
+   "A": 379,
+   "B": 375
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 15 C10 turn f379-389",
+   "A": 389,
+   "B": 381
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 15 C10 turn f379-389",
+   "A": 10,
+   "B": 6
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 15 C10 turn f379-389",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 17 guard other f395-411",
+   "A": 411,
+   "B": 404
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 17 guard other f395-411",
+   "A": 0,
+   "B": 7
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 17 guard other f395-411",
+   "A": "none",
+   "B": "tween"
+  },
+  {
+   "field": "actions.torso_tilt_deg",
+   "item": "action 17 guard other f395-411",
+   "A": 27,
+   "B": 20
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 18 guard stand-up f412-415",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 20 craftsman lift f413-420",
+   "A": 420,
+   "B": 417
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 20 craftsman lift f413-420",
+   "A": 7,
+   "B": 5
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 21 craftsman other f421-421",
+   "A": 421,
+   "B": 417
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 21 craftsman other f421-421",
+   "A": 421,
+   "B": 426
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 21 craftsman other f421-421",
+   "A": 1,
+   "B": 9
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 21 craftsman other f421-421",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 23 craftsman stand-up f441-442",
+   "A": 441,
+   "B": 439
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 23 craftsman stand-up f441-442",
+   "A": 2,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 25 craftsman push f453-459",
+   "A": "redraw",
+   "B": "tween"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 26 craftsman stand-up f460-460",
+   "A": 460,
+   "B": 463
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 26 craftsman stand-up f460-460",
+   "A": 1,
+   "B": 4
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 27 craftsman turn f469-470",
+   "A": 469,
+   "B": 464
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 27 craftsman turn f469-470",
+   "A": 2,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 27 craftsman turn f469-470",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 28 craftsman other f471-490",
+   "A": 490,
+   "B": 479
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 28 craftsman other f471-490",
+   "A": 0,
+   "B": 10
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 28 craftsman other f471-490",
+   "A": "none",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 29 craftsman other f510-577",
+   "A": 510,
+   "B": 528
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 29 craftsman other f510-577",
+   "A": 577,
+   "B": 582
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 29 craftsman other f510-577",
+   "A": 0,
+   "B": 54
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 29 craftsman other f510-577",
+   "A": "none",
+   "B": "tween"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 30 craftsman other f620-652",
+   "A": 652,
+   "B": 636
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 30 craftsman other f620-652",
+   "A": 0,
+   "B": 15
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 30 craftsman other f620-652",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.torso_tilt_deg",
+   "item": "action 30 craftsman other f620-652",
+   "A": 20,
+   "B": 35
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 31 craftsman walk f658-688",
+   "A": 658,
+   "B": 666
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 31 craftsman walk f658-688",
+   "A": 30,
+   "B": 23
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 32 craftsman strike/hit f689-697",
+   "A": 697,
+   "B": 694
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 32 craftsman strike/hit f689-697",
+   "A": 8,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 32 craftsman strike/hit f689-697",
+   "A": "redraw",
+   "B": "snap"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 34 green helmeted soldier walk f728-740",
+   "A": 728,
+   "B": 721
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 34 green helmeted soldier walk f728-740",
+   "A": 12,
+   "B": 20
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 35 green helmeted soldier reach/grab f741-746",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 37 craftsman emote (arms) f754-777",
+   "A": 754,
+   "B": 757
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 37 craftsman emote (arms) f754-777",
+   "A": 777,
+   "B": 770
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 37 craftsman emote (arms) f754-777",
+   "A": 0,
+   "B": 13
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 37 craftsman emote (arms) f754-777",
+   "A": "none",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 38 craftsman strike/hit f770-779",
+   "A": 779,
+   "B": 781
+  },
+  {
+   "field": "actions.overshoot_f",
+   "item": "action 38 craftsman strike/hit f770-779",
+   "A": 0,
+   "B": 2
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 40 crowd react (body) f779-795",
+   "A": 779,
+   "B": 795
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 40 crowd react (body) f779-795",
+   "A": 795,
+   "B": 803
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 40 crowd react (body) f779-795",
+   "A": 0,
+   "B": 8
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 40 crowd react (body) f779-795",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 41 blue/green/white soldiers walk f645-668",
+   "A": 645,
+   "B": 648
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 41 blue/green/white soldiers walk f645-668",
+   "A": 668,
+   "B": 665
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 41 blue/green/white soldiers walk f645-668",
+   "A": 0,
+   "B": 17
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 42 C1 turn f806-807",
+   "A": 806,
+   "B": 798
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 42 C1 turn f806-807",
+   "A": 807,
+   "B": 804
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 42 C1 turn f806-807",
+   "A": 1,
+   "B": 6
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 42 C1 turn f806-807",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.found",
+   "item": "action 43 C1 other (knee lift / one-leg stance) f807-813",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 44 C1 recoil f886-886",
+   "A": 0,
+   "B": 2
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 44 C1 recoil f886-886",
+   "A": "none",
+   "B": "snap"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 45 C1 throw f911-921",
+   "A": 911,
+   "B": 915
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 45 C1 throw f911-921",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 46 C1 climb f939-958",
+   "A": 939,
+   "B": 942
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 46 C1 climb f939-958",
+   "A": 958,
+   "B": 952
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 46 C1 climb f939-958",
+   "A": 19,
+   "B": 10
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 47 C1 other (lie down) f959-982",
+   "A": 959,
+   "B": 953
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 47 C1 other (lie down) f959-982",
+   "A": 982,
+   "B": 973
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 48 C1 talk-gesture f1077-1084",
+   "A": 1077,
+   "B": 1081
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 48 C1 talk-gesture f1077-1084",
+   "A": 1084,
+   "B": 1096
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 48 C1 talk-gesture f1077-1084",
+   "A": 5,
+   "B": 2
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 49 C1 stand-up f1148-1152",
+   "A": 1148,
+   "B": 1138
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 49 C1 stand-up f1148-1152",
+   "A": 1152,
+   "B": 1154
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 49 C1 stand-up f1148-1152",
+   "A": 4,
+   "B": 15
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 49 C1 stand-up f1148-1152",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 50 C4 army crowd walk f1172-1203",
+   "A": 1172,
+   "B": 1176
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 50 C4 army crowd walk f1172-1203",
+   "A": 1203,
+   "B": 1211
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 50 C4 army crowd walk f1172-1203",
+   "A": 31,
+   "B": 35
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 50 C4 army crowd walk f1172-1203",
+   "A": "none",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 51 C2 walk f1213-1226",
+   "A": 1213,
+   "B": 1216
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 51 C2 walk f1213-1226",
+   "A": 1226,
+   "B": 1231
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 51 C2 walk f1213-1226",
+   "A": 13,
+   "B": 15
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 51 C2 walk f1213-1226",
+   "A": "tween",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 52 C2+C3 react (body) f1237-1250",
+   "A": 1250,
+   "B": 1242
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 52 C2+C3 react (body) f1237-1250",
+   "A": 12,
+   "B": 6
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 53 C3 point f1253-1256",
+   "A": 1253,
+   "B": 1255
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 53 C3 point f1253-1256",
+   "A": 1256,
+   "B": 1259
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 53 C3 point f1253-1256",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 54 C5 climb f1311-1326",
+   "A": 1326,
+   "B": 1330
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 54 C5 climb f1311-1326",
+   "A": 15,
+   "B": 18
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 55 C5 emote (arms) f1325-1331",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 56 C6 crowd walk f1358-1405",
+   "A": 47,
+   "B": 44
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 57 C1 pull f1458-1468",
+   "A": 1458,
+   "B": 1463
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 57 C1 pull f1458-1468",
+   "A": 9,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 57 C1 pull f1458-1468",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 58 C2 other (hand torch over) f1478-1490",
+   "A": 1478,
+   "B": 1475
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 58 C2 other (hand torch over) f1478-1490",
+   "A": 1490,
+   "B": 1484
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 58 C2 other (hand torch over) f1478-1490",
+   "A": 11,
+   "B": 9
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 59 C1/C2 reach/grab f1490-1500",
+   "A": 1490,
+   "B": 1482
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 59 C1/C2 reach/grab f1490-1500",
+   "A": 1500,
+   "B": 1486
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 59 C1/C2 reach/grab f1490-1500",
+   "A": 10,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 59 C1/C2 reach/grab f1490-1500",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 60 C1 lift f1513-1517",
+   "A": 1513,
+   "B": 1499
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 60 C1 lift f1513-1517",
+   "A": 1517,
+   "B": 1504
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 60 C1 lift f1513-1517",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 61 C1 headband engineer turn f1765-1772",
+   "A": 1765,
+   "B": 1771
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 61 C1 headband engineer turn f1765-1772",
+   "A": 1772,
+   "B": 1774
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 61 C1 headband engineer turn f1765-1772",
+   "A": 6,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 61 C1 headband engineer turn f1765-1772",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 62 C2 helmet officer react (body) f1779-1787",
+   "A": 1779,
+   "B": 1781
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 62 C2 helmet officer react (body) f1779-1787",
+   "A": 8,
+   "B": 5
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 62 C2 helmet officer react (body) f1779-1787",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 63 C2 helmet officer other (idle head wobble) f1788-1809",
+   "A": 22,
+   "B": 24
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 63 C2 helmet officer other (idle head wobble) f1788-1809",
+   "A": "tween",
+   "B": "cycle"
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 0 C1 driller (red quilted tunic, headband) f1",
+   "A": 0.82,
+   "B": 0.95
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 0 C1 driller (red quilted tunic, headband) f1",
+   "A": 16.5,
+   "B": 14
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 0 C1 driller (red quilted tunic, headband) f1",
+   "A": 16.3,
+   "B": 10
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 0 C1 driller (red quilted tunic, headband) f1",
+   "A": 14,
+   "B": 12
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 0 C1 driller (red quilted tunic, headband) f1",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 1 C2 army commander (samurai kabuto, black f110",
+   "A": 1.49,
+   "B": 1.58
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 1 C2 army commander (samurai kabuto, black f110",
+   "A": 1.45,
+   "B": 2.0
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 2 C3 yellow foot soldier (kettle helmet) f110",
+   "A": 1.4,
+   "B": 1.49
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 2 C3 yellow foot soldier (kettle helmet) f110",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 2 C3 yellow foot soldier (kettle helmet) f110",
+   "A": "curved noodle",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 3 C5 chainmail-coif sharpeners (x2) f190",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 4 C6 ginger beard, flat cap, green tunic f190",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 5 C7 white-striped turban soldier f184",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 5 C7 white-striped turban soldier f184",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 8 C10 fort commander (red plume, blue stud f300",
+   "A": 1.3,
+   "B": 1.49
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 8 C10 fort commander (red plume, blue stud f300",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 9 craftsman f655",
+   "A": 0.94,
+   "B": 0.7
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 9 craftsman f655",
+   "A": 0.85,
+   "B": 1.06
+  },
+  {
+   "field": "characters.eye_spacing_pct_H",
+   "item": "char 9 craftsman f655",
+   "A": 35,
+   "B": 28
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 9 craftsman f655",
+   "A": 9,
+   "B": 7
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 9 craftsman f655",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 10 guard f420",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 11 green helmeted soldier f727",
+   "A": 166,
+   "B": 175
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 11 green helmeted soldier f727",
+   "A": 1.24,
+   "B": 1.06
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 11 green helmeted soldier f727",
+   "A": 6,
+   "B": 8
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 11 green helmeted soldier f727",
+   "A": "jointed 2-segment",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 12 blue-tunic soldier f655",
+   "A": 15,
+   "B": 25
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 12 blue-tunic soldier f655",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 13 white-robe turban soldier f727",
+   "A": 104,
+   "B": 110
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 14 dark-cap orange-collar soldier f727",
+   "A": "[uncertain]",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 14 dark-cap orange-collar soldier f727",
+   "A": "rigid card",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 15 guard-2 (same as guard) f727",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 16 C1 commander (red quilted coat / beige u f933",
+   "A": 230,
+   "B": 215
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 16 C1 commander (red quilted coat / beige u f933",
+   "A": 0.92,
+   "B": 0.7
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 16 C1 commander (red quilted coat / beige u f933",
+   "A": 1.06,
+   "B": 0.96
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 16 C1 commander (red quilted coat / beige u f933",
+   "A": 0.58,
+   "B": 0.84
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 16 C1 commander (red quilted coat / beige u f933",
+   "A": 12,
+   "B": 16
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 16 C1 commander (red quilted coat / beige u f933",
+   "A": 23,
+   "B": 12
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 16 C1 commander (red quilted coat / beige u f933",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 16 C1 commander (red quilted coat / beige u f933",
+   "A": "jointed 2-segment",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 17 C2 green guard (grey brimmed kettle hat, f1060",
+   "A": 360,
+   "B": 309
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 17 C2 green guard (grey brimmed kettle hat, f1060",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 17 C2 green guard (grey brimmed kettle hat, f1060",
+   "A": "jointed 2-segment",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 18 C3 samurai general under parasol f1195",
+   "A": 1.5,
+   "B": 1.61
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 19 C4 yellow spearman (army, FG right) f1195",
+   "A": 1.47,
+   "B": 1.56
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 19 C4 yellow spearman (army, FG right) f1195",
+   "A": "jointed 2-segment",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 20 C1 inventor (white tunic, headband, curl f1500",
+   "A": 1.18,
+   "B": 1.09
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 20 C1 inventor (white tunic, headband, curl f1500",
+   "A": 0.75,
+   "B": 0.98
+  },
+  {
+   "field": "characters.total_h_H",
+   "item": "char 20 C1 inventor (white tunic, headband, curl f1500",
+   "A": 3.47,
+   "B": 3.14
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 20 C1 inventor (white tunic, headband, curl f1500",
+   "A": 6,
+   "B": 13
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 20 C1 inventor (white tunic, headband, curl f1500",
+   "A": 10,
+   "B": 12
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 21 C2 soldier (blue studded coat, beard, st f1500",
+   "A": 1.43,
+   "B": 1.31
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 22 C3 officer (green uniform, orange beard, f1250",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 22 C3 officer (green uniform, orange beard, f1250",
+   "A": "rigid card",
+   "B": "jointed 2-segment"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 23 C4 small clerk (pale green robe, round g f1250",
+   "A": "hidden",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 25 C6 enemy army soldiers (crowd + close ro f1420",
+   "A": 205,
+   "B": 220
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 25 C6 enemy army soldiers (crowd + close ro f1420",
+   "A": 0.74,
+   "B": 0.58
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 26 C1 headband engineer f1800",
+   "A": 200,
+   "B": 209
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 26 C1 headband engineer f1800",
+   "A": 1.35,
+   "B": 1.14
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 26 C1 headband engineer f1800",
+   "A": 0.93,
+   "B": 1.05
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 26 C1 headband engineer f1800",
+   "A": 13,
+   "B": 10
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 26 C1 headband engineer f1800",
+   "A": 10.5,
+   "B": 6
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 27 C2 helmet officer f1800",
+   "A": 1.68,
+   "B": 1.06
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 27 C2 helmet officer f1800",
+   "A": 1.15,
+   "B": 1.06
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 0 brace drill crank f1-56",
+   "A": 56,
+   "B": 34
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 0 brace drill crank f1-56",
+   "A": "loop cycle",
+   "B": "rigid rotate"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 1 wood chips f37-60",
+   "A": 60,
+   "B": 56
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 1 wood chips f37-60",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 2 auger bit pull-out (multi-image smear f5 f57-61",
+   "A": "snap",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 3 army dust trail f75-140",
+   "A": 140,
+   "B": 100
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 3 army dust trail f75-140",
+   "A": "stream/flow",
+   "B": "float/bob"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 3 army dust trail f75-140",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 4 army crowd f81-140",
+   "A": 81,
+   "B": 73
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 4 army crowd f81-140",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 5 parasol f97-140",
+   "A": "float/bob",
+   "B": "drive/ride"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 5 parasol f97-140",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 6 palanquin f147-174",
+   "A": 174,
+   "B": 178
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 7 dust cloud (dissolve bridge) f147-176",
+   "A": 176,
+   "B": 188
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 7 dust cloud (dissolve bridge) f147-176",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 8 grindstone sparks f185-205",
+   "A": 185,
+   "B": 196
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 8 grindstone sparks f185-205",
+   "A": 205,
+   "B": 217
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 8 grindstone sparks f185-205",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 9 grindstone wheel f186-210",
+   "A": 186,
+   "B": 181
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 9 grindstone wheel f186-210",
+   "A": 210,
+   "B": 221
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 10 golden wood shavings (curls) f337-389",
+   "A": 337,
+   "B": 347
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 10 golden wood shavings (curls) f337-389",
+   "A": 389,
+   "B": 378
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 10 golden wood shavings (curls) f337-389",
+   "A": "stream/flow",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 10 golden wood shavings (curls) f337-389",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 11 perforated board f375-389",
+   "A": "snap then linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 12 board (flies to cart) f421-427",
+   "A": 421,
+   "B": 417
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 12 board (flies to cart) f421-427",
+   "A": "linear",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 13 board gold edge glow f428-445",
+   "A": 428,
+   "B": 433
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 13 board gold edge glow f428-445",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 14 wheel onto axle f451-458",
+   "A": 451,
+   "B": 453
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 15 rocket #1 f479-492",
+   "A": 492,
+   "B": 485
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 15 rocket #1 f479-492",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 16 rocket volley (~60) f498-580",
+   "A": 498,
+   "B": 486
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 16 rocket volley (~60) f498-580",
+   "A": 580,
+   "B": 576
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 16 rocket volley (~60) f498-580",
+   "A": "stream/flow",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 16 rocket volley (~60) f498-580",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 17 glowing string end f581-602",
+   "A": "fall",
+   "B": "stream/flow"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 18 strings converge/twist f606-624",
+   "A": 624,
+   "B": 616
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 18 strings converge/twist f606-624",
+   "A": "swing",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 19 rope coil f665-673",
+   "A": "rigid translate",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 20 dirt clump/hole decal f691-700",
+   "A": 700,
+   "B": 697
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 20 dirt clump/hole decal f691-700",
+   "A": "particle burst",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 20 dirt clump/hole decal f691-700",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 21 rage veins (flat red) f754-778",
+   "A": "loop cycle",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 21 rage veins (flat red) f754-778",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.on_twos",
+   "item": "asset 21 rage veins (flat red) f754-778",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 22 levitating pebbles f757-783",
+   "A": 783,
+   "B": 776
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 22 levitating pebbles f757-783",
+   "A": "ease-in",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 23 dark rage aura f762-777",
+   "A": "ease-in",
+   "B": "linear"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 23 dark rage aura f762-777",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 24 magenta shockwave ring f779-782",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 25 helmet knocked off f779-810",
+   "A": 810,
+   "B": 794
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 25 helmet knocked off f779-810",
+   "A": "fall",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 25 helmet knocked off f779-810",
+   "A": "[uncertain]",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 26 ground collapse f778-790",
+   "A": 790,
+   "B": 783
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 26 ground collapse f778-790",
+   "A": "ease-in",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 27 dust burst f778-782",
+   "A": 782,
+   "B": 780
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 27 dust burst f778-782",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 28 flying helmet (knocked off by the slap a f803-820",
+   "A": 803,
+   "B": 806
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 28 flying helmet (knocked off by the slap a f803-820",
+   "A": "linear [uncertain]",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 29 rain streaks + ground ripple rings f867-1110",
+   "A": 1110,
+   "B": 1100
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 29 rain streaks + ground ripple rings f867-1110",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 29 rain streaks + ground ripple rings f867-1110",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 30 single raindrop onto the commander's for f878-899",
+   "A": 878,
+   "B": 883
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 30 single raindrop onto the commander's for f878-899",
+   "A": "accelerating [uncertain: snap push at f882-883]",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 32 lanterns f867-1110",
+   "A": 1110,
+   "B": 1100
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 32 lanterns f867-1110",
+   "A": "float/bob",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 32 lanterns f867-1110",
+   "A": "n/a (static emitters with bloom)",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 33 siege ladders slamming onto the wall (ba f1113-1146",
+   "A": 1113,
+   "B": 1110
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 33 siege ladders slamming onto the wall (ba f1113-1146",
+   "A": 1146,
+   "B": 1158
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 33 siege ladders slamming onto the wall (ba f1113-1146",
+   "A": "snap [uncertain]",
+   "B": "ease-in"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 34 general's parasol f1172-1203",
+   "A": 1172,
+   "B": 1176
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 34 general's parasol f1172-1203",
+   "A": 1203,
+   "B": 1211
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 34 general's parasol f1172-1203",
+   "A": "float/bob",
+   "B": "drive/ride"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 34 general's parasol f1172-1203",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 35 dust cloud behind the army f1172-1203",
+   "A": 1172,
+   "B": 1176
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 35 dust cloud behind the army f1172-1203",
+   "A": 1203,
+   "B": 1211
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 35 dust cloud behind the army f1172-1203",
+   "A": "stream/flow",
+   "B": "float/bob"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 35 dust cloud behind the army f1172-1203",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 37 boar banners (cloth) f1372-1408",
+   "A": 1408,
+   "B": 1404
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 38 pink cart cover f1458-1478",
+   "A": 1458,
+   "B": 1465
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 39 rope ignition glow f1500-1521",
+   "A": "particle burst",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 39 rope ignition glow f1500-1521",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 40 spark travelling up fuse rope f1529-1566",
+   "A": 1529,
+   "B": 1537
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 40 spark travelling up fuse rope f1529-1566",
+   "A": "rigid translate",
+   "B": "stream/flow"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 41 burnt rope darkening behind spark f1550-1604",
+   "A": 1604,
+   "B": 1568
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 42 flame splitting into 82 fuses (glow spre f1562-1604",
+   "A": 1562,
+   "B": 1569
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 42 flame splitting into 82 fuses (glow spre f1562-1604",
+   "A": 1604,
+   "B": 1608
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 43 fuse fan fire f1605-1614",
+   "A": 1614,
+   "B": 1640
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 43 fuse fan fire f1605-1614",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 44 single arrow rising (snaps upright 1662- f1658-1668",
+   "A": 1668,
+   "B": 1663
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 44 single arrow rising (snaps upright 1662- f1658-1668",
+   "A": "ease-in",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 45 glow on rocket tube bands f1693-1716",
+   "A": 1693,
+   "B": 1681
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 45 glow on rocket tube bands f1693-1716",
+   "A": 1716,
+   "B": 1722
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 45 glow on rocket tube bands f1693-1716",
+   "A": "ease-in-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 46 arrow drops back into slot f1717-1734",
+   "A": 1717,
+   "B": 1724
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 47 spark glints running down fuse lines f1735-1756",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 48 cart glow rays f1774-1800",
+   "A": 1800,
+   "B": 1810
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 48 cart glow rays f1774-1800",
+   "A": "stream/flow",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 48 cart glow rays f1774-1800",
+   "A": "ease-in",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 49 smoke billow behind cart f1789-1809",
+   "A": 1789,
+   "B": 1785
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 49 smoke billow behind cart f1789-1809",
+   "A": 1809,
+   "B": 1821
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 50 sparks at cart f1797-1810",
+   "A": 1797,
+   "B": 1785
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 50 sparks at cart f1797-1810",
+   "A": 1810,
+   "B": 1821
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 50 sparks at cart f1797-1810",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 51 muzzle flash f1823-1825",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 52 rocket swarm plume f1825-1866",
+   "A": 1866,
+   "B": 1850
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 52 rocket swarm plume f1825-1866",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 52 rocket swarm plume f1825-1866",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 53 smoke trails (looping zigzags) f1835-1906",
+   "A": 1835,
+   "B": 1838
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 53 smoke trails (looping zigzags) f1835-1906",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 54 descending rockets f1900-1906",
+   "A": 1900,
+   "B": 1888
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 54 descending rockets f1900-1906",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 54 descending rockets f1900-1906",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 55 falling rockets f1908-1925",
+   "A": 1908,
+   "B": 1903
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 55 falling rockets f1908-1925",
+   "A": 1925,
+   "B": 1916
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 55 falling rockets f1908-1925",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 55 falling rockets f1908-1925",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 56 first explosion pops f1917-1919",
+   "A": "particle burst",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 56 first explosion pops f1917-1919",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 59 debris chunks f1936-1955",
+   "A": 1955,
+   "B": 1952
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 59 debris chunks f1936-1955",
+   "A": "fall",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 59 debris chunks f1936-1955",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 60 orange zigzag fire streak f1937-1956",
+   "A": "rigid translate",
+   "B": "stream/flow"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 60 orange zigzag fire streak f1937-1956",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 61 mushroom cloud f1959-2005",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 62 dust layer behind C1 removed (1 f swap) f1975-1975",
+   "A": "other: layer swap",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 62 dust layer behind C1 removed (1 f swap) f1975-1975",
+   "A": "n/a",
+   "B": "linear"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 63 sky grade swap (1 f) f1991-1991",
+   "A": "other: grade swap",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 63 sky grade swap (1 f) f1991-1991",
+   "A": "n/a",
+   "B": "linear"
+  }
+ ]
+}

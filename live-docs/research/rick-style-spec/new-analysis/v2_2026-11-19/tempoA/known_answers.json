@@ -1,0 +1,344 @@
+[
+ {
+  "file": "kt00_bf_bed.wav",
+  "tempo_bpm": 120.0,
+  "other_candidates": [],
+  "stable": true,
+  "key_signature": "F major / D minor",
+  "tonic": "F",
+  "mode": "major",
+  "note_octave": {
+   "ACF_family": 60.0,
+   "DFT_family": 120.0,
+   "weaker_peaks": [
+    {
+     "bpm": 80.0,
+     "strength": 0.31,
+     "ratio": 0.667
+    },
+    {
+     "bpm": 160.0,
+     "strength": 0.174,
+     "ratio": 1.333
+    },
+    {
+     "bpm": 90.0,
+     "strength": 0.132,
+     "ratio": 0.75
+    }
+   ]
+  },
+  "key_votes": {
+   "bass_pc_weight": -0.046,
+   "bass_pc_strong_beats": -0.016,
+   "chord_duration": -0.172,
+   "chord_arrivals": -0.067,
+   "first_chord": 1.0,
+   "last_chord": 0.0
+  }
+ },
+ {
+  "file": "kt01.wav",
+  "tempo_bpm": 96.0,
+  "other_candidates": [],
+  "stable": true,
+  "key_signature": "F major / D minor",
+  "tonic": "D",
+  "mode": "minor",
+  "note_octave": {
+   "ACF_family": 96.0,
+   "DFT_family": 95.99,
+   "weaker_peaks": [
+    {
+     "bpm": 64.0,
+     "strength": 0.369,
+     "ratio": 0.667
+    },
+    {
+     "bpm": 144.0,
+     "strength": 0.284,
+     "ratio": 1.5
+    },
+    {
+     "bpm": 128.0,
+     "strength": 0.219,
+     "ratio": 1.333
+    }
+   ]
+  },
+  "key_votes": {
+   "bass_pc_weight": -0.107,
+   "bass_pc_strong_beats": -0.024,
+   "chord_duration": -0.027,
+   "chord_arrivals": 0.091,
+   "first_chord": -1.0,
+   "last_chord": 0.0
+  }
+ },
+ {
+  "file": "kt02.wav",
+  "tempo_bpm": 84.0,
+  "other_candidates": [],
+  "stable": true,
+  "key_signature": "C major / A minor",
+  "tonic": "A",
+  "mode": "minor",
+  "note_octave": {
+   "ACF_family": 83.96,
+   "DFT_family": 84.0,
+   "weaker_peaks": [
+    {
+     "bpm": 167.86,
+     "strength": 0.594,
+     "ratio": 1.999
+    },
+    {
+     "bpm": 125.9,
+     "strength": 0.586,
+     "ratio": 1.5
+    },
+    {
+     "bpm": 62.99,
+     "strength": 0.298,
+     "ratio": 0.75
+    }
+   ]
+  },
+  "key_votes": {
+   "bass_pc_weight": -0.075,
+   "bass_pc_strong_beats": -0.113,
+   "chord_duration": 0.111,
+   "chord_arrivals": 0.0,
+   "first_chord": -1.0,
+   "last_chord": 0.0
+  }
+ },
+ {
+  "file": "kt03.wav",
+  "tempo_bpm": 104.4,
+  "other_candidates": [],
+  "stable": true,
+  "key_signature": "G major / E minor",
+  "tonic": "G",
+  "mode": "major",
+  "note_octave": {
+   "ACF_family": 104.37,
+   "DFT_family": 104.5,
+   "weaker_peaks": [
+    {
+     "bpm": 156.56,
+     "strength": 0.257,
+     "ratio": 1.499
+    },
+    {
+     "bpm": 69.65,
+     "strength": 0.227,
+     "ratio": 0.667
+    },
+    {
+     "bpm": 139.38,
+     "strength": 0.161,
+     "ratio": 1.334
+    }
+   ]
+  },
+  "key_votes": {
+   "bass_pc_weight": -0.0,
+   "bass_pc_strong_beats": 0.051,
+   "chord_duration": 0.038,
+   "chord_arrivals": -0.077,
+   "first_chord": 1.0,
+   "last_chord": 0.0
+  }
+ },
+ {
+  "file": "kt04.wav",
+  "tempo_bpm": 75.0,
+  "other_candidates": [],
+  "stable": true,
+  "key_signature": "G major / E minor",
+  "tonic": "E",
+  "mode": "minor",
+  "note_octave": {
+   "ACF_family": 75.0,
+   "DFT_family": 150.0,
+   "weaker_peaks": [
+    {
+     "bpm": 150.0,
+     "strength": 0.725,
+     "ratio": 2.0
+    },
+    {
+     "bpm": 112.5,
+     "strength": 0.254,
+     "ratio": 1.5
+    },
+    {
+     "bpm": 100.01,
+     "strength": 0.154,
+     "ratio": 1.333
+    }
+   ]
+  },
+  "key_votes": {
+   "bass_pc_weight": -0.085,
+   "bass_pc_strong_beats": -0.143,
+   "chord_duration": -0.111,
+   "chord_arrivals": 0.0,
+   "first_chord": -1.0,
+   "last_chord": 0.0
+  }
+ },
+ {
+  "file": "kt05.wav",
+  "tempo_bpm": 92.0,
+  "other_candidates": [],
+  "stable": true,
+  "key_signature": "D# major / C minor",
+  "tonic": "C",
+  "mode": "minor",
+  "note_octave": {
+   "ACF_family": 91.97,
+   "DFT_family": 92.03,
+   "weaker_peaks": [
+    {
+     "bpm": 61.35,
+     "strength": 0.55,
+     "ratio": 0.667
+    },
+    {
+     "bpm": 122.73,
+     "strength": 0.418,
+     "ratio": 1.335
+    },
+    {
+     "bpm": 68.98,
+     "strength": 0.24,
+     "ratio": 0.75
+    }
+   ]
+  },
+  "key_votes": {
+   "bass_pc_weight": -0.163,
+   "bass_pc_strong_beats": -0.113,
+   "chord_duration": 0.083,
+   "chord_arrivals": 0.375,
+   "first_chord": -1.0,
+   "last_chord": 0.0
+  }
+ },
+ {
+  "file": "kt06.wav",
+  "tempo_bpm": 131.9,
+  "other_candidates": [],
+  "stable": true,
+  "key_signature": "A# major / G minor",
+  "tonic": "A#",
+  "mode": "major",
+  "note_octave": {
+   "ACF_family": 65.97,
+   "DFT_family": 132.0,
+   "weaker_peaks": [
+    {
+     "bpm": 65.97,
+     "strength": 0.763,
+     "ratio": 0.5
+    },
+    {
+     "bpm": 87.96,
+     "strength": 0.24,
+     "ratio": 0.667
+    },
+    {
+     "bpm": 98.92,
+     "strength": 0.182,
+     "ratio": 0.75
+    }
+   ]
+  },
+  "key_votes": {
+   "bass_pc_weight": -0.034,
+   "bass_pc_strong_beats": -0.023,
+   "chord_duration": -0.016,
+   "chord_arrivals": -0.067,
+   "first_chord": 1.0,
+   "last_chord": 0.0
+  }
+ },
+ {
+  "file": "kt07.wav",
+  "tempo_bpm": 99.2,
+  "other_candidates": [],
+  "stable": true,
+  "key_signature": "A major / F# minor",
+  "tonic": "F#",
+  "mode": "minor",
+  "note_octave": {
+   "ACF_family": 99.22,
+   "DFT_family": 99.3,
+   "weaker_peaks": [
+    {
+     "bpm": 148.78,
+     "strength": 0.518,
+     "ratio": 1.499
+    },
+    {
+     "bpm": 74.5,
+     "strength": 0.275,
+     "ratio": 0.751
+    },
+    {
+     "bpm": 66.2,
+     "strength": 0.179,
+     "ratio": 0.667
+    }
+   ]
+  },
+  "key_votes": {
+   "bass_pc_weight": -0.04,
+   "bass_pc_strong_beats": -0.038,
+   "chord_duration": 0.1,
+   "chord_arrivals": 0.091,
+   "first_chord": -1.0,
+   "last_chord": 0.0
+  }
+ },
+ {
+  "file": "kt08.wav",
+  "tempo_bpm": 111.9,
+  "other_candidates": [],
+  "stable": true,
+  "key_signature": "G# major / F minor",
+  "tonic": "F",
+  "mode": "minor",
+  "note_octave": {
+   "ACF_family": 111.92,
+   "DFT_family": 111.98,
+   "weaker_peaks": [
+    {
+     "bpm": 168.18,
+     "strength": 0.644,
+     "ratio": 1.502
+    },
+    {
+     "bpm": 83.95,
+     "strength": 0.381,
+     "ratio": 0.75
+    },
+    {
+     "bpm": 74.66,
+     "strength": 0.094,
+     "ratio": 0.667
+    }
+   ]
+  },
+  "key_votes": {
+   "bass_pc_weight": -0.044,
+   "bass_pc_strong_beats": -0.038,
+   "chord_duration": 0.143,
+   "chord_arrivals": 0.077,
+   "first_chord": -1.0,
+   "last_chord": 0.0
+  }
+ }
+]

@@ -1,0 +1,6225 @@
+{
+ "rule": "char_select.py - choose, BEFORE measuring, the frames on which each character item is measured.\n\nRule (pre-registered in new-analysis-3/characters/PREREGISTRATION.md):\n  item list = merged.json 'characters' (first measurer) of the 7 videos.\n  shot = pacing.json shot containing measure_frame; dissolve frames excluded.\n  every 2nd frame of the shot is decoded at 540x960; heads by chartools.detect_heads.\n  identity at measure_frame (or the nearest decoded frame): the head minimising\n     |w - H1/2|/(H1/2)  (H1 = first measurer H_px; term dropped if null; then \"largest\")\n   + |cx - xB|/100      (xB = centre of the 'x a-b' fill range in the second measurer's note,\n                         used for identity only; term dropped if absent)\n  tracking: frame to frame (step 2) nearest centre within max(12 px, 0.35 w) and width ratio 0.8..1.25 (half res).\n  eligible frame: head bbox >= 4 px (half res) from every edge; body box (head top .. head top + 3.6 w,\n     centre +- 1.2 w) inside the frame; no other head overlaps the body box by > 15 % of that head;\n     no caption pixels inside the body box.\n  frame 1 = eligible frame with the largest head width (ties: nearest to the shot middle);\n  frame 2 = best eligible frame >= 12 f away from frame 1.\n  No eligible frame: best frame by head width, flagged with the failed tests (\"partial body\").\n  No head at all: \"not selectable\".\nOutput: selected_frames.json (track folder) and scratch copy.\n",
+ "amendments": "see PREREGISTRATION.md S1, S2",
+ "items": [
+  {
+   "video": "03_7xS87iActkU",
+   "id": 0,
+   "label": "C1 young engineer (striped cap)",
+   "measure_frame": 70,
+   "H1": 234,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 112
+   },
+   "identity": {
+    "frame": 69,
+    "cost": 1.186,
+    "w_half": 116,
+    "cx_half": 297.0,
+    "used_xB": true,
+    "H_ref": 234,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 33,
+   "eligible_frames": 12,
+   "frame1": {
+    "frame": 35,
+    "w_half": 159,
+    "box_full": [
+     306,
+     758,
+     624,
+     974
+    ],
+    "fails": [],
+    "dmid": 21.5
+   },
+   "frame2": {
+    "frame": 23,
+    "w_half": 156,
+    "box_full": [
+     320,
+     770,
+     632,
+     972
+    ],
+    "fails": [],
+    "dmid": 33.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 1,
+   "label": "W1 old worker on plank (brown bowler, red plaid, grey beard) = S2c",
+   "measure_frame": 241,
+   "H1": null,
+   "shot": {
+    "n": 2,
+    "start_f": 113,
+    "end_f": 352
+   },
+   "identity": {
+    "frame": 325,
+    "cost": 1.744,
+    "w_half": 107,
+    "cx_half": 422.5,
+    "used_xB": false,
+    "H_ref": 78,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 325,
+    "w_half": 107,
+    "box_full": [
+     738,
+     1172,
+     952,
+     1302
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 92.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 2,
+   "label": "C3 tycoon (top hat, black frock coat, sash)",
+   "measure_frame": 345,
+   "H1": 263,
+   "shot": {
+    "n": 2,
+    "start_f": 113,
+    "end_f": 352
+   },
+   "identity": {
+    "frame": 345,
+    "cost": 0.049,
+    "w_half": 125,
+    "cx_half": 330.5,
+    "used_xB": false,
+    "H_ref": 263,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 8,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 343,
+    "w_half": 125,
+    "box_full": [
+     536,
+     998,
+     786,
+     1162
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (6 %)"
+    ],
+    "dmid": 110.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 3,
+   "label": "S2a sleepy worker (brown cowboy hat, grey hair, brown jacket)",
+   "measure_frame": 380,
+   "H1": null,
+   "shot": {
+    "n": 3,
+    "start_f": 353,
+    "end_f": 407
+   },
+   "identity": {
+    "frame": 379,
+    "cost": -0.083,
+    "w_half": 83,
+    "cx_half": 458.5,
+    "used_xB": false,
+    "H_ref": null,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 17,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 395,
+    "w_half": 101,
+    "box_full": [
+     822,
+     872,
+     1024,
+     1014
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 15.0
+   },
+   "frame2": {
+    "frame": 383,
+    "w_half": 91,
+    "box_full": [
+     828,
+     876,
+     1010,
+     1004
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 3.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 4,
+   "label": "S2b worker (dark flat cap, olive shirt, belt)",
+   "measure_frame": 380,
+   "H1": 144,
+   "shot": {
+    "n": 3,
+    "start_f": 353,
+    "end_f": 407
+   },
+   "identity": {
+    "frame": 379,
+    "cost": 0.153,
+    "w_half": 83,
+    "cx_half": 458.5,
+    "used_xB": false,
+    "H_ref": 144,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 17,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 395,
+    "w_half": 101,
+    "box_full": [
+     822,
+     872,
+     1024,
+     1014
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 15.0
+   },
+   "frame2": {
+    "frame": 383,
+    "w_half": 91,
+    "box_full": [
+     828,
+     876,
+     1010,
+     1004
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 3.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 5,
+   "label": "boss (bowler, mustard waistcoat, cane)",
+   "measure_frame": 413,
+   "H1": 246,
+   "shot": {
+    "n": 4,
+    "start_f": 408,
+    "end_f": 653
+   },
+   "identity": {
+    "frame": 412,
+    "cost": 0.081,
+    "w_half": 113,
+    "cx_half": 261.5,
+    "used_xB": false,
+    "H_ref": 246,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 31,
+   "eligible_frames": 5,
+   "frame1": {
+    "frame": 472,
+    "w_half": 167,
+    "box_full": [
+     364,
+     590,
+     698,
+     824
+    ],
+    "fails": [],
+    "dmid": 58.5
+   },
+   "frame2": {
+    "frame": 424,
+    "w_half": 144,
+    "box_full": [
+     428,
+     586,
+     716,
+     808
+    ],
+    "fails": [],
+    "dmid": 106.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 6,
+   "label": "engineer (striped cap, teal vest, red neckerchief)",
+   "measure_frame": 615,
+   "H1": 268,
+   "shot": {
+    "n": 4,
+    "start_f": 408,
+    "end_f": 653
+   },
+   "identity": {
+    "frame": 614,
+    "cost": 0.03,
+    "w_half": 130,
+    "cx_half": 184.0,
+    "used_xB": false,
+    "H_ref": 268,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 23,
+   "eligible_frames": 23,
+   "frame1": {
+    "frame": 634,
+    "w_half": 138,
+    "box_full": [
+     302,
+     840,
+     578,
+     1012
+    ],
+    "fails": [],
+    "dmid": 103.5
+   },
+   "frame2": {
+    "frame": 622,
+    "w_half": 132,
+    "box_full": [
+     226,
+     876,
+     490,
+     1056
+    ],
+    "fails": [],
+    "dmid": 91.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 7,
+   "label": "navy worker (navy uniform, 'VP' peaked cap)",
+   "measure_frame": 706,
+   "H1": 353,
+   "shot": {
+    "n": 5,
+    "start_f": 654,
+    "end_f": 788
+   },
+   "identity": {
+    "frame": 700,
+    "cost": 0.45,
+    "w_half": 256,
+    "cx_half": 370.0,
+    "used_xB": false,
+    "H_ref": 353,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 2,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 700,
+    "w_half": 256,
+    "box_full": [
+     484,
+     272,
+     996,
+     618
+    ],
+    "fails": [
+     "body box leaves frame",
+     "other head in body box"
+    ],
+    "dmid": 21.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 8,
+   "label": "top-hat tycoon (black frock coat, top hat w/ gold band, mallet)",
+   "measure_frame": 754,
+   "H1": 205,
+   "shot": {
+    "n": 5,
+    "start_f": 654,
+    "end_f": 788
+   },
+   "identity": {
+    "frame": 748,
+    "cost": 1.4,
+    "w_half": 246,
+    "cx_half": 123.0,
+    "used_xB": false,
+    "H_ref": 205,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 2,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 746,
+    "w_half": 301,
+    "box_full": [
+     0,
+     0,
+     602,
+     346
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame"
+    ],
+    "dmid": 25.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 9,
+   "label": "C1 top-hat tycoon",
+   "measure_frame": 815,
+   "H1": 178,
+   "shot": {
+    "n": 6,
+    "start_f": 789,
+    "end_f": 856
+   },
+   "identity": {
+    "frame": 815,
+    "cost": 0.056,
+    "w_half": 84,
+    "cx_half": 269.0,
+    "used_xB": false,
+    "H_ref": 178,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 16,
+   "eligible_frames": 11,
+   "frame1": {
+    "frame": 831,
+    "w_half": 108,
+    "box_full": [
+     428,
+     716,
+     644,
+     886
+    ],
+    "fails": [],
+    "dmid": 8.5
+   },
+   "frame2": {
+    "frame": 819,
+    "w_half": 93,
+    "box_full": [
+     446,
+     746,
+     632,
+     890
+    ],
+    "fails": [],
+    "dmid": 3.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 10,
+   "label": "C2 bowler passenger (black hair, yellow coat)",
+   "measure_frame": 905,
+   "H1": 445,
+   "shot": {
+    "n": 7,
+    "start_f": 857,
+    "end_f": 938
+   },
+   "identity": {
+    "frame": 899,
+    "cost": 0.128,
+    "w_half": 194,
+    "cx_half": 289.0,
+    "used_xB": false,
+    "H_ref": 445,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 899,
+    "w_half": 194,
+    "box_full": [
+     384,
+     960,
+     772,
+     1240
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 1.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 12,
+   "label": "C4 boater bystander",
+   "measure_frame": 960,
+   "H1": 75,
+   "shot": {
+    "n": 8,
+    "start_f": 939,
+    "end_f": 1084
+   },
+   "identity": {
+    "frame": 1005,
+    "cost": 0.52,
+    "w_half": 57,
+    "cx_half": 459.5,
+    "used_xB": false,
+    "H_ref": 75,
+    "ok": false
+   },
+   "status": "full body",
+   "tracked_frames": 1,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 1005,
+    "w_half": 57,
+    "box_full": [
+     862,
+     14,
+     976,
+     94
+    ],
+    "fails": [],
+    "dmid": 6.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 11,
+   "label": "C3 newsreader (grey bowler, brown suit)",
+   "measure_frame": 1018,
+   "H1": 315,
+   "shot": {
+    "n": 8,
+    "start_f": 939,
+    "end_f": 1084
+   },
+   "identity": {
+    "frame": 1017,
+    "cost": 0.067,
+    "w_half": 147,
+    "cx_half": 360.5,
+    "used_xB": false,
+    "H_ref": 315,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 7,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1007,
+    "w_half": 226,
+    "box_full": [
+     216,
+     722,
+     668,
+     1038
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 4.5
+   },
+   "frame2": {
+    "frame": 1019,
+    "w_half": 131,
+    "box_full": [
+     668,
+     892,
+     930,
+     1074
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 7.5
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 13,
+   "label": "C5 conductor (black bowler, yellow vest, ALL ABOARD sign)",
+   "measure_frame": 1063,
+   "H1": 215,
+   "shot": {
+    "n": 8,
+    "start_f": 939,
+    "end_f": 1084
+   },
+   "identity": {
+    "frame": 1063,
+    "cost": 0.07,
+    "w_half": 100,
+    "cx_half": 147.0,
+    "used_xB": false,
+    "H_ref": 215,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 12,
+   "eligible_frames": 9,
+   "frame1": {
+    "frame": 1061,
+    "w_half": 104,
+    "box_full": [
+     164,
+     898,
+     372,
+     1060
+    ],
+    "fails": [],
+    "dmid": 49.5
+   },
+   "frame2": {
+    "frame": 1075,
+    "w_half": 95,
+    "box_full": [
+     272,
+     914,
+     462,
+     1040
+    ],
+    "fails": [],
+    "dmid": 63.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 14,
+   "label": "C6 crowd extras",
+   "measure_frame": 1063,
+   "H1": 70,
+   "shot": {
+    "n": 8,
+    "start_f": 939,
+    "end_f": 1084
+   },
+   "identity": {
+    "frame": 1063,
+    "cost": 1.857,
+    "w_half": 100,
+    "cx_half": 147.0,
+    "used_xB": false,
+    "H_ref": 70,
+    "ok": false
+   },
+   "status": "full body",
+   "tracked_frames": 12,
+   "eligible_frames": 9,
+   "frame1": {
+    "frame": 1061,
+    "w_half": 104,
+    "box_full": [
+     164,
+     898,
+     372,
+     1060
+    ],
+    "fails": [],
+    "dmid": 49.5
+   },
+   "frame2": {
+    "frame": 1075,
+    "w_half": 95,
+    "box_full": [
+     272,
+     914,
+     462,
+     1040
+    ],
+    "fails": [],
+    "dmid": 63.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 16,
+   "label": "C8 walker with paper (maybe C3)",
+   "measure_frame": 1075,
+   "H1": 60,
+   "shot": {
+    "n": 8,
+    "start_f": 939,
+    "end_f": 1084
+   },
+   "identity": {
+    "frame": 1075,
+    "cost": 2.167,
+    "w_half": 95,
+    "cx_half": 183.5,
+    "used_xB": false,
+    "H_ref": 60,
+    "ok": false
+   },
+   "status": "full body",
+   "tracked_frames": 12,
+   "eligible_frames": 9,
+   "frame1": {
+    "frame": 1061,
+    "w_half": 104,
+    "box_full": [
+     164,
+     898,
+     372,
+     1060
+    ],
+    "fails": [],
+    "dmid": 49.5
+   },
+   "frame2": {
+    "frame": 1075,
+    "w_half": 95,
+    "box_full": [
+     272,
+     914,
+     462,
+     1040
+    ],
+    "fails": [],
+    "dmid": 63.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 15,
+   "label": "C7 rail worker (striped cap, teal vest, red neckerchief)",
+   "measure_frame": 1125,
+   "H1": 225,
+   "shot": {
+    "n": 9,
+    "start_f": 1085,
+    "end_f": 1321
+   },
+   "identity": {
+    "frame": 1133,
+    "cost": 0.013,
+    "w_half": 114,
+    "cx_half": 161.0,
+    "used_xB": false,
+    "H_ref": 225,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 1,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 1133,
+    "w_half": 114,
+    "box_full": [
+     208,
+     742,
+     436,
+     922
+    ],
+    "fails": [],
+    "dmid": 70.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 17,
+   "label": "W worker (striped engineer cap)",
+   "measure_frame": 1350,
+   "H1": 320,
+   "shot": {
+    "n": 10,
+    "start_f": 1322,
+    "end_f": 1440
+   },
+   "identity": {
+    "frame": 1350,
+    "cost": 0.044,
+    "w_half": 153,
+    "cx_half": 190.5,
+    "used_xB": false,
+    "H_ref": 320,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 43,
+   "eligible_frames": 8,
+   "frame1": {
+    "frame": 1352,
+    "w_half": 158,
+    "box_full": [
+     222,
+     780,
+     538,
+     982
+    ],
+    "fails": [],
+    "dmid": 29.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 18,
+   "label": "B boss (bowler hat, gold vest, cane)",
+   "measure_frame": 1350,
+   "H1": 237,
+   "shot": {
+    "n": 10,
+    "start_f": 1322,
+    "end_f": 1440
+   },
+   "identity": {
+    "frame": 1350,
+    "cost": 0.038,
+    "w_half": 114,
+    "cx_half": 354.0,
+    "used_xB": false,
+    "H_ref": 237,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 49,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1412,
+    "w_half": 167,
+    "box_full": [
+     564,
+     350,
+     898,
+     598
+    ],
+    "fails": [
+     "body box leaves frame",
+     "other head in body box"
+    ],
+    "dmid": 31.0
+   },
+   "frame2": {
+    "frame": 1424,
+    "w_half": 166,
+    "box_full": [
+     576,
+     348,
+     908,
+     598
+    ],
+    "fails": [
+     "body box leaves frame",
+     "other head in body box"
+    ],
+    "dmid": 43.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 19,
+   "label": "T top-hat man in deckchair (far)",
+   "measure_frame": 1564,
+   "H1": 69,
+   "shot": {
+    "n": 11,
+    "start_f": 1441,
+    "end_f": 1634
+   },
+   "identity": {
+    "frame": 1585,
+    "cost": 2.101,
+    "w_half": 107,
+    "cx_half": 253.5,
+    "used_xB": false,
+    "H_ref": 69,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1585,
+    "w_half": 107,
+    "box_full": [
+     400,
+     884,
+     614,
+     1052
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (5 %)"
+    ],
+    "dmid": 47.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 20,
+   "label": "C1 top-hat sunbather",
+   "measure_frame": 1625,
+   "H1": 287,
+   "shot": {
+    "n": 11,
+    "start_f": 1441,
+    "end_f": 1634
+   },
+   "identity": {
+    "frame": 1617,
+    "cost": 0.15,
+    "w_half": 122,
+    "cx_half": 298.0,
+    "used_xB": false,
+    "H_ref": 287,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 8,
+   "eligible_frames": 6,
+   "frame1": {
+    "frame": 1617,
+    "w_half": 122,
+    "box_full": [
+     474,
+     804,
+     718,
+     994
+    ],
+    "fails": [],
+    "dmid": 79.5
+   },
+   "frame2": {
+    "frame": 1605,
+    "w_half": 93,
+    "box_full": [
+     512,
+     818,
+     698,
+     954
+    ],
+    "fails": [],
+    "dmid": 67.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 21,
+   "label": "C2 track worker",
+   "measure_frame": 1666,
+   "H1": 421,
+   "shot": {
+    "n": 12,
+    "start_f": 1635,
+    "end_f": 1782
+   },
+   "identity": {
+    "frame": 1665,
+    "cost": 0.002,
+    "w_half": 211,
+    "cx_half": 254.5,
+    "used_xB": false,
+    "H_ref": 421,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 30,
+   "eligible_frames": 10,
+   "frame1": {
+    "frame": 1685,
+    "w_half": 213,
+    "box_full": [
+     320,
+     342,
+     746,
+     640
+    ],
+    "fails": [],
+    "dmid": 23.5
+   },
+   "frame2": {
+    "frame": 1665,
+    "w_half": 211,
+    "box_full": [
+     298,
+     396,
+     720,
+     694
+    ],
+    "fails": [],
+    "dmid": 43.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "03_7xS87iActkU",
+   "id": 22,
+   "label": "C3 bald old man",
+   "measure_frame": 1955,
+   "H1": 196,
+   "shot": {
+    "n": 15,
+    "start_f": 1935,
+    "end_f": 1955
+   },
+   "identity": {
+    "frame": 1943,
+    "cost": 0.286,
+    "w_half": 126,
+    "cx_half": 124.0,
+    "used_xB": false,
+    "H_ref": 196,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1943,
+    "w_half": 126,
+    "box_full": [
+     122,
+     1412,
+     374,
+     1604
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 2.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 0,
+   "label": "A ejected employee",
+   "measure_frame": 57,
+   "H1": 355,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 74
+   },
+   "identity": {
+    "frame": 59,
+    "cost": 1.11,
+    "w_half": 28,
+    "cx_half": 295.0,
+    "used_xB": true,
+    "H_ref": 355,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 59,
+    "w_half": 28,
+    "box_full": [
+     562,
+     1178,
+     618,
+     1236
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (30 %)"
+    ],
+    "dmid": 21.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 1,
+   "label": "B boss",
+   "measure_frame": 110,
+   "H1": 470,
+   "shot": {
+    "n": 2,
+    "start_f": 75,
+    "end_f": 140
+   },
+   "identity": {
+    "frame": 109,
+    "cost": 0.056,
+    "w_half": 229,
+    "cx_half": 224.5,
+    "used_xB": true,
+    "H_ref": 470,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 25,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 135,
+    "w_half": 298,
+    "box_full": [
+     80,
+     568,
+     676,
+     1044
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 27.5
+   },
+   "frame2": {
+    "frame": 87,
+    "w_half": 266,
+    "box_full": [
+     168,
+     306,
+     700,
+     726
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 20.5
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 2,
+   "label": "C employee you",
+   "measure_frame": 150,
+   "H1": 315,
+   "shot": {
+    "n": 3,
+    "start_f": 141,
+    "end_f": 238
+   },
+   "identity": {
+    "frame": 149,
+    "cost": 0.026,
+    "w_half": 157,
+    "cx_half": 296.5,
+    "used_xB": true,
+    "H_ref": 315,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 13,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 145,
+    "w_half": 168,
+    "box_full": [
+     434,
+     722,
+     770,
+     944
+    ],
+    "fails": [
+     "body box leaves frame",
+     "other head in body box"
+    ],
+    "dmid": 44.5
+   },
+   "frame2": {
+    "frame": 157,
+    "w_half": 145,
+    "box_full": [
+     424,
+     732,
+     714,
+     918
+    ],
+    "fails": [
+     "other head in body box"
+    ],
+    "dmid": 32.5
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 3,
+   "label": "D guy feet up",
+   "measure_frame": 320,
+   "H1": 380,
+   "shot": {
+    "n": 5,
+    "start_f": 285,
+    "end_f": 414
+   },
+   "identity": {
+    "frame": 319,
+    "cost": 0.055,
+    "w_half": 199,
+    "cx_half": 296.5,
+    "used_xB": true,
+    "H_ref": 380,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 24,
+   "eligible_frames": 7,
+   "frame1": {
+    "frame": 327,
+    "w_half": 149,
+    "box_full": [
+     442,
+     828,
+     740,
+     1026
+    ],
+    "fails": [],
+    "dmid": 22.5
+   },
+   "frame2": {
+    "frame": 359,
+    "w_half": 102,
+    "box_full": [
+     408,
+     754,
+     612,
+     886
+    ],
+    "fails": [],
+    "dmid": 9.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 4,
+   "label": "C1 desk slacker",
+   "measure_frame": 400,
+   "H1": 203,
+   "shot": {
+    "n": 5,
+    "start_f": 285,
+    "end_f": 414
+   },
+   "identity": {
+    "frame": 399,
+    "cost": 0.087,
+    "w_half": 97,
+    "cx_half": 196.5,
+    "used_xB": true,
+    "H_ref": 203,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 12,
+   "eligible_frames": 5,
+   "frame1": {
+    "frame": 411,
+    "w_half": 103,
+    "box_full": [
+     264,
+     842,
+     470,
+     978
+    ],
+    "fails": [],
+    "dmid": 61.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 6,
+   "label": "C3 boss",
+   "measure_frame": 432,
+   "H1": 423,
+   "shot": {
+    "n": 6,
+    "start_f": 415,
+    "end_f": 484
+   },
+   "identity": {
+    "frame": 431,
+    "cost": 0.036,
+    "w_half": 206,
+    "cx_half": 268.0,
+    "used_xB": true,
+    "H_ref": 423,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 33,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 479,
+    "w_half": 244,
+    "box_full": [
+     280,
+     464,
+     768,
+     846
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 29.5
+   },
+   "frame2": {
+    "frame": 467,
+    "w_half": 237,
+    "box_full": [
+     288,
+     496,
+     762,
+     868
+    ],
+    "fails": [
+     "body box leaves frame",
+     "other head in body box"
+    ],
+    "dmid": 17.5
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 5,
+   "label": "C2 office worker (you)",
+   "measure_frame": 590,
+   "H1": 738,
+   "shot": {
+    "n": 9,
+    "start_f": 578,
+    "end_f": 604
+   },
+   "identity": {
+    "frame": 590,
+    "cost": 0.133,
+    "w_half": 385,
+    "cx_half": 290.5,
+    "used_xB": true,
+    "H_ref": 738,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 11,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 584,
+    "w_half": 435,
+    "box_full": [
+     122,
+     722,
+     992,
+     1270
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 7.0
+   },
+   "frame2": {
+    "frame": 600,
+    "w_half": 410,
+    "box_full": [
+     174,
+     724,
+     994,
+     1280
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 9.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 8,
+   "label": "C5 green-shirt sunbather (same as C1 [uncertain])",
+   "measure_frame": 624,
+   "H1": null,
+   "shot": {
+    "n": 10,
+    "start_f": 605,
+    "end_f": 644
+   },
+   "identity": {
+    "frame": 623,
+    "cost": 0.107,
+    "w_half": 134,
+    "cx_half": 473.0,
+    "used_xB": false,
+    "H_ref": 242,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 17,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 607,
+    "w_half": 167,
+    "box_full": [
+     746,
+     1250,
+     1080,
+     1736
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame"
+    ],
+    "dmid": 17.5
+   },
+   "frame2": {
+    "frame": 619,
+    "w_half": 144,
+    "box_full": [
+     792,
+     1260,
+     1080,
+     1618
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame"
+    ],
+    "dmid": 5.5
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 7,
+   "label": "C4 purple coworker (glasses)",
+   "measure_frame": 690,
+   "H1": 296,
+   "shot": {
+    "n": 11,
+    "start_f": 645,
+    "end_f": 770
+   },
+   "identity": {
+    "frame": 689,
+    "cost": 0.117,
+    "w_half": 140,
+    "cx_half": 100.0,
+    "used_xB": true,
+    "H_ref": 296,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 3,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 693,
+    "w_half": 152,
+    "box_full": [
+     0,
+     838,
+     304,
+     1068
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame",
+     "caption covers > 5 % of body box (7 %)"
+    ],
+    "dmid": 14.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 13,
+   "label": "POV hands (you, first-person)",
+   "measure_frame": 745,
+   "H1": 0,
+   "shot": {
+    "n": 11,
+    "start_f": 645,
+    "end_f": 770
+   },
+   "identity": {
+    "frame": 747,
+    "cost": -0.082,
+    "w_half": 82,
+    "cx_half": 310.0,
+    "used_xB": false,
+    "H_ref": null,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 747,
+    "w_half": 82,
+    "box_full": [
+     538,
+     1016,
+     702,
+     1226
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (12 %)"
+    ],
+    "dmid": 39.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 9,
+   "label": "P (you, blue shirt, lanyard)",
+   "measure_frame": 830,
+   "H1": 201,
+   "shot": {
+    "n": 12,
+    "start_f": 771,
+    "end_f": 862
+   },
+   "identity": {
+    "frame": 829,
+    "cost": 2.212,
+    "w_half": 99,
+    "cx_half": 293.5,
+    "used_xB": true,
+    "H_ref": 201,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 20,
+   "eligible_frames": 5,
+   "frame1": {
+    "frame": 805,
+    "w_half": 142,
+    "box_full": [
+     454,
+     704,
+     738,
+     888
+    ],
+    "fails": [],
+    "dmid": 11.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 10,
+   "label": "NG (new guy, white shirt, green tie)",
+   "measure_frame": 830,
+   "H1": 210,
+   "shot": {
+    "n": 12,
+    "start_f": 771,
+    "end_f": 862
+   },
+   "identity": {
+    "frame": 829,
+    "cost": 0.152,
+    "w_half": 99,
+    "cx_half": 293.5,
+    "used_xB": true,
+    "H_ref": 210,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 20,
+   "eligible_frames": 5,
+   "frame1": {
+    "frame": 805,
+    "w_half": 142,
+    "box_full": [
+     454,
+     704,
+     738,
+     888
+    ],
+    "fails": [],
+    "dmid": 11.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 11,
+   "label": "BOSS (grey hair, dark navy suit)",
+   "measure_frame": 975,
+   "H1": 700,
+   "shot": {
+    "n": 13,
+    "start_f": 863,
+    "end_f": 1002
+   },
+   "identity": {
+    "frame": 899,
+    "cost": 0.831,
+    "w_half": 59,
+    "cx_half": 487.5,
+    "used_xB": false,
+    "H_ref": 700,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 899,
+    "w_half": 59,
+    "box_full": [
+     916,
+     1706,
+     1034,
+     1854
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 33.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 12,
+   "label": "CG (corner guy, teal sweater, feet on desk)",
+   "measure_frame": 1020,
+   "H1": 266,
+   "shot": {
+    "n": 14,
+    "start_f": 1003,
+    "end_f": 1094
+   },
+   "identity": {
+    "frame": 1019,
+    "cost": 0.06,
+    "w_half": 128,
+    "cx_half": 407.0,
+    "used_xB": true,
+    "H_ref": 266,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 18,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 1007,
+    "w_half": 117,
+    "box_full": [
+     676,
+     874,
+     910,
+     1028
+    ],
+    "fails": [],
+    "dmid": 41.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 18,
+   "label": "night office background workers (3, tiny)",
+   "measure_frame": 1170,
+   "H1": null,
+   "shot": {
+    "n": 15,
+    "start_f": 1095,
+    "end_f": 1188
+   },
+   "status": "not selectable",
+   "why": "no head disc detected in shot"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 15,
+   "label": "idle man (IM, first seen before range)",
+   "measure_frame": 1240,
+   "H1": 336,
+   "shot": {
+    "n": 16,
+    "start_f": 1189,
+    "end_f": 1280
+   },
+   "identity": {
+    "frame": 1239,
+    "cost": 0.079,
+    "w_half": 166,
+    "cx_half": 148.0,
+    "used_xB": true,
+    "H_ref": 336,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 41,
+   "eligible_frames": 7,
+   "frame1": {
+    "frame": 1233,
+    "w_half": 137,
+    "box_full": [
+     226,
+     834,
+     500,
+     1022
+    ],
+    "fails": [],
+    "dmid": 1.5
+   },
+   "frame2": {
+    "frame": 1221,
+    "w_half": 108,
+    "box_full": [
+     324,
+     876,
+     540,
+     1018
+    ],
+    "fails": [],
+    "dmid": 13.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 14,
+   "label": "new hire (NH)",
+   "measure_frame": 1312,
+   "H1": 242,
+   "shot": {
+    "n": 17,
+    "start_f": 1281,
+    "end_f": 1358
+   },
+   "identity": {
+    "frame": 1311,
+    "cost": 0.049,
+    "w_half": 116,
+    "cx_half": 375.0,
+    "used_xB": true,
+    "H_ref": 242,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 8,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 1311,
+    "w_half": 116,
+    "box_full": [
+     634,
+     854,
+     866,
+     1014
+    ],
+    "fails": [],
+    "dmid": 8.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 16,
+   "label": "yellow-shirt colleague",
+   "measure_frame": 1432,
+   "H1": 354,
+   "shot": {
+    "n": 19,
+    "start_f": 1429,
+    "end_f": 1489
+   },
+   "identity": {
+    "frame": 1433,
+    "cost": 0.045,
+    "w_half": 177,
+    "cx_half": 435.5,
+    "used_xB": true,
+    "H_ref": 354,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 5,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1435,
+    "w_half": 181,
+    "box_full": [
+     710,
+     828,
+     1072,
+     1060
+    ],
+    "fails": [
+     "body box leaves frame",
+     "caption covers > 5 % of body box (9 %)"
+    ],
+    "dmid": 24.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 17,
+   "label": "purple-shirt colleague (glasses)",
+   "measure_frame": 1432,
+   "H1": null,
+   "shot": {
+    "n": 19,
+    "start_f": 1429,
+    "end_f": 1489
+   },
+   "identity": {
+    "frame": 1433,
+    "cost": 0.804,
+    "w_half": 168,
+    "cx_half": 84.0,
+    "used_xB": true,
+    "H_ref": 325,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 2,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1433,
+    "w_half": 168,
+    "box_full": [
+     0,
+     814,
+     336,
+     1044
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame",
+     "caption covers > 5 % of body box (10 %)"
+    ],
+    "dmid": 26.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 20,
+   "label": "Employee (black hair, light-blue shirt, navy striped tie, ID badge)",
+   "measure_frame": 1461,
+   "H1": 300,
+   "shot": {
+    "n": 19,
+    "start_f": 1429,
+    "end_f": 1489
+   },
+   "identity": {
+    "frame": 1461,
+    "cost": 0.024,
+    "w_half": 149,
+    "cx_half": 301.5,
+    "used_xB": true,
+    "H_ref": 300,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 2,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1461,
+    "w_half": 149,
+    "box_full": [
+     454,
+     834,
+     752,
+     1040
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (10 %)"
+    ],
+    "dmid": 2.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "12_0m6G8pDtzNs",
+   "id": 19,
+   "label": "Boss (grey hair, navy suit, red tie)",
+   "measure_frame": 1600,
+   "H1": 366,
+   "shot": {
+    "n": 20,
+    "start_f": 1490,
+    "end_f": 1815
+   },
+   "identity": {
+    "frame": 1600,
+    "cost": 0.019,
+    "w_half": 180,
+    "cx_half": 218.0,
+    "used_xB": true,
+    "H_ref": 366,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 39,
+   "eligible_frames": 3,
+   "frame1": {
+    "frame": 1590,
+    "w_half": 163,
+    "box_full": [
+     388,
+     746,
+     714,
+     994
+    ],
+    "fails": [],
+    "dmid": 62.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 5,
+   "label": "F 3D plush hyena figurehead (prop-creature)",
+   "measure_frame": 110,
+   "H1": 0,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 181
+   },
+   "identity": {
+    "frame": 117,
+    "cost": 0.858,
+    "w_half": 62,
+    "cx_half": 308.0,
+    "used_xB": true,
+    "H_ref": null,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 30,
+   "eligible_frames": 30,
+   "frame1": {
+    "frame": 167,
+    "w_half": 83,
+    "box_full": [
+     604,
+     744,
+     770,
+     874
+    ],
+    "fails": [],
+    "dmid": 76.0
+   },
+   "frame2": {
+    "frame": 149,
+    "w_half": 81,
+    "box_full": [
+     558,
+     760,
+     720,
+     880
+    ],
+    "fails": [],
+    "dmid": 58.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 2,
+   "label": "C eyepatch sailor (pirate crew)",
+   "measure_frame": 145,
+   "H1": 115,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 181
+   },
+   "identity": {
+    "frame": 145,
+    "cost": 2.059,
+    "w_half": 79,
+    "cx_half": 318.5,
+    "used_xB": true,
+    "H_ref": 115,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 30,
+   "eligible_frames": 30,
+   "frame1": {
+    "frame": 167,
+    "w_half": 83,
+    "box_full": [
+     604,
+     744,
+     770,
+     874
+    ],
+    "fails": [],
+    "dmid": 76.0
+   },
+   "frame2": {
+    "frame": 149,
+    "w_half": 81,
+    "box_full": [
+     558,
+     760,
+     720,
+     880
+    ],
+    "fails": [],
+    "dmid": 58.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 3,
+   "label": "D bandana sailor (pirate crew)",
+   "measure_frame": 145,
+   "H1": 110,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 181
+   },
+   "identity": {
+    "frame": 145,
+    "cost": 1.424,
+    "w_half": 79,
+    "cx_half": 318.5,
+    "used_xB": true,
+    "H_ref": 110,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 30,
+   "eligible_frames": 30,
+   "frame1": {
+    "frame": 167,
+    "w_half": 83,
+    "box_full": [
+     604,
+     744,
+     770,
+     874
+    ],
+    "fails": [],
+    "dmid": 76.0
+   },
+   "frame2": {
+    "frame": 149,
+    "w_half": 81,
+    "box_full": [
+     558,
+     760,
+     720,
+     880
+    ],
+    "fails": [],
+    "dmid": 58.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 4,
+   "label": "E pirate captain (pirate crew)",
+   "measure_frame": 145,
+   "H1": 130,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 181
+   },
+   "identity": {
+    "frame": 145,
+    "cost": 0.215,
+    "w_half": 79,
+    "cx_half": 318.5,
+    "used_xB": true,
+    "H_ref": 130,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 30,
+   "eligible_frames": 30,
+   "frame1": {
+    "frame": 167,
+    "w_half": 83,
+    "box_full": [
+     604,
+     744,
+     770,
+     874
+    ],
+    "fails": [],
+    "dmid": 76.0
+   },
+   "frame2": {
+    "frame": 149,
+    "w_half": 81,
+    "box_full": [
+     558,
+     760,
+     720,
+     880
+    ],
+    "fails": [],
+    "dmid": 58.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 1,
+   "label": "B naval captain",
+   "measure_frame": 188,
+   "H1": 150,
+   "shot": {
+    "n": 2,
+    "start_f": 182,
+    "end_f": 386
+   },
+   "identity": {
+    "frame": 190,
+    "cost": 2.381,
+    "w_half": 88,
+    "cx_half": 496.0,
+    "used_xB": true,
+    "H_ref": 150,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 24,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 222,
+    "w_half": 113,
+    "box_full": [
+     572,
+     698,
+     798,
+     866
+    ],
+    "fails": [],
+    "dmid": 62.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 0,
+   "label": "A chef",
+   "measure_frame": 200,
+   "H1": 208,
+   "shot": {
+    "n": 2,
+    "start_f": 182,
+    "end_f": 386
+   },
+   "identity": {
+    "frame": 200,
+    "cost": 0.051,
+    "w_half": 99,
+    "cx_half": 392.5,
+    "used_xB": true,
+    "H_ref": 208,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 24,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 222,
+    "w_half": 113,
+    "box_full": [
+     572,
+     698,
+     798,
+     866
+    ],
+    "fails": [],
+    "dmid": 62.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 6,
+   "label": "C1 Gravy Boat captain",
+   "measure_frame": 400,
+   "H1": 332,
+   "shot": {
+    "n": 3,
+    "start_f": 387,
+    "end_f": 495
+   },
+   "identity": {
+    "frame": 399,
+    "cost": 0.033,
+    "w_half": 161,
+    "cx_half": 104.5,
+    "used_xB": true,
+    "H_ref": 332,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 19,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 429,
+    "w_half": 181,
+    "box_full": [
+     54,
+     938,
+     416,
+     1188
+    ],
+    "fails": [
+     "body box leaves frame",
+     "other head in body box",
+     "caption covers > 5 % of body box (7 %)"
+    ],
+    "dmid": 12.0
+   },
+   "frame2": {
+    "frame": 417,
+    "w_half": 167,
+    "box_full": [
+     34,
+     946,
+     368,
+     1196
+    ],
+    "fails": [
+     "body box leaves frame",
+     "other head in body box",
+     "caption covers > 5 % of body box (6 %)"
+    ],
+    "dmid": 24.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 7,
+   "label": "C2 chef",
+   "measure_frame": 400,
+   "H1": 349,
+   "shot": {
+    "n": 3,
+    "start_f": 387,
+    "end_f": 495
+   },
+   "identity": {
+    "frame": 399,
+    "cost": 0.037,
+    "w_half": 168,
+    "cx_half": 322.0,
+    "used_xB": true,
+    "H_ref": 349,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 49,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 489,
+    "w_half": 205,
+    "box_full": [
+     548,
+     818,
+     958,
+     1108
+    ],
+    "fails": [
+     "body box leaves frame",
+     "caption covers > 5 % of body box (8 %)"
+    ],
+    "dmid": 48.0
+   },
+   "frame2": {
+    "frame": 475,
+    "w_half": 203,
+    "box_full": [
+     548,
+     812,
+     954,
+     1096
+    ],
+    "fails": [
+     "body box leaves frame",
+     "caption covers > 5 % of body box (7 %)"
+    ],
+    "dmid": 34.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 8,
+   "label": "P1 hook pirate (parrot on hat)",
+   "measure_frame": 576,
+   "H1": 219,
+   "shot": {
+    "n": 5,
+    "start_f": 569,
+    "end_f": 684
+   },
+   "identity": {
+    "frame": 581,
+    "cost": 0.534,
+    "w_half": 108,
+    "cx_half": 54.0,
+    "used_xB": true,
+    "H_ref": 219,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 581,
+    "w_half": 108,
+    "box_full": [
+     0,
+     700,
+     216,
+     836
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame"
+    ],
+    "dmid": 45.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 9,
+   "label": "P2 bandana pirate (orange)",
+   "measure_frame": 700,
+   "H1": 261,
+   "shot": {
+    "n": 6,
+    "start_f": 685,
+    "end_f": 814
+   },
+   "identity": {
+    "frame": 699,
+    "cost": 0.102,
+    "w_half": 123,
+    "cx_half": 116.5,
+    "used_xB": true,
+    "H_ref": 261,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 9,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 707,
+    "w_half": 154,
+    "box_full": [
+     20,
+     962,
+     328,
+     1158
+    ],
+    "fails": [
+     "body box leaves frame",
+     "caption covers > 5 % of body box (6 %)"
+    ],
+    "dmid": 42.5
+   },
+   "frame2": {
+    "frame": 695,
+    "w_half": 116,
+    "box_full": [
+     136,
+     992,
+     368,
+     1138
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 54.5
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 10,
+   "label": "P3 eyepatch pirate (black suit)",
+   "measure_frame": 700,
+   "H1": 295,
+   "shot": {
+    "n": 6,
+    "start_f": 685,
+    "end_f": 814
+   },
+   "identity": {
+    "frame": 699,
+    "cost": 0.278,
+    "w_half": 118,
+    "cx_half": 411.0,
+    "used_xB": true,
+    "H_ref": 295,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 10,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 695,
+    "w_half": 110,
+    "box_full": [
+     696,
+     894,
+     916,
+     1046
+    ],
+    "fails": [],
+    "dmid": 54.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 11,
+   "label": "P4 pirate captain (red coat, feather hat)",
+   "measure_frame": 745,
+   "H1": 289,
+   "shot": {
+    "n": 6,
+    "start_f": 685,
+    "end_f": 814
+   },
+   "identity": {
+    "frame": 745,
+    "cost": 0.036,
+    "w_half": 140,
+    "cx_half": 247.0,
+    "used_xB": true,
+    "H_ref": 289,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 28,
+   "eligible_frames": 13,
+   "frame1": {
+    "frame": 769,
+    "w_half": 162,
+    "box_full": [
+     314,
+     636,
+     638,
+     866
+    ],
+    "fails": [],
+    "dmid": 19.5
+   },
+   "frame2": {
+    "frame": 755,
+    "w_half": 147,
+    "box_full": [
+     348,
+     642,
+     642,
+     862
+    ],
+    "fails": [],
+    "dmid": 5.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 12,
+   "label": "captain (red coat, bicorne + plume)",
+   "measure_frame": 780,
+   "H1": 328,
+   "shot": {
+    "n": 6,
+    "start_f": 685,
+    "end_f": 814
+   },
+   "identity": {
+    "frame": 779,
+    "cost": 0.033,
+    "w_half": 159,
+    "cx_half": 238.5,
+    "used_xB": true,
+    "H_ref": 328,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 10,
+   "eligible_frames": 5,
+   "frame1": {
+    "frame": 783,
+    "w_half": 160,
+    "box_full": [
+     318,
+     636,
+     638,
+     892
+    ],
+    "fails": [],
+    "dmid": 33.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 15,
+   "label": "red-bandana sailor (teal shirt)",
+   "measure_frame": 910,
+   "H1": 193,
+   "shot": {
+    "n": 8,
+    "start_f": 898,
+    "end_f": 925
+   },
+   "identity": {
+    "frame": 910,
+    "cost": 1.051,
+    "w_half": 95,
+    "cx_half": 274.5,
+    "used_xB": true,
+    "H_ref": 193,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 7,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 920,
+    "w_half": 111,
+    "box_full": [
+     440,
+     1110,
+     662,
+     1330
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (9 %)"
+    ],
+    "dmid": 8.5
+   },
+   "frame2": {
+    "frame": 908,
+    "w_half": 92,
+    "box_full": [
+     458,
+     1086,
+     642,
+     1280
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (6 %)"
+    ],
+    "dmid": 3.5
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 16,
+   "label": "blue officer (tricorn, mustache)",
+   "measure_frame": 910,
+   "H1": 134,
+   "shot": {
+    "n": 8,
+    "start_f": 898,
+    "end_f": 925
+   },
+   "identity": {
+    "frame": 910,
+    "cost": 1.995,
+    "w_half": 95,
+    "cx_half": 274.5,
+    "used_xB": true,
+    "H_ref": 134,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 7,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 920,
+    "w_half": 111,
+    "box_full": [
+     440,
+     1110,
+     662,
+     1330
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (9 %)"
+    ],
+    "dmid": 8.5
+   },
+   "frame2": {
+    "frame": 908,
+    "w_half": 92,
+    "box_full": [
+     458,
+     1086,
+     642,
+     1280
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (6 %)"
+    ],
+    "dmid": 3.5
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 14,
+   "label": "yellow-coat sailor (sou'wester)",
+   "measure_frame": 950,
+   "H1": 255,
+   "shot": {
+    "n": 9,
+    "start_f": 926,
+    "end_f": 1102
+   },
+   "identity": {
+    "frame": 950,
+    "cost": 1.855,
+    "w_half": 123,
+    "cx_half": 220.5,
+    "used_xB": true,
+    "H_ref": 255,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 55,
+   "eligible_frames": 17,
+   "frame1": {
+    "frame": 966,
+    "w_half": 133,
+    "box_full": [
+     474,
+     744,
+     740,
+     944
+    ],
+    "fails": [],
+    "dmid": 48.0
+   },
+   "frame2": {
+    "frame": 952,
+    "w_half": 125,
+    "box_full": [
+     328,
+     768,
+     578,
+     954
+    ],
+    "fails": [],
+    "dmid": 62.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 13,
+   "label": "chef (white toque, apron)",
+   "measure_frame": 1000,
+   "H1": 245,
+   "shot": {
+    "n": 9,
+    "start_f": 926,
+    "end_f": 1102
+   },
+   "identity": {
+    "frame": 1000,
+    "cost": 0.077,
+    "w_half": 118,
+    "cx_half": 370.0,
+    "used_xB": true,
+    "H_ref": 245,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 55,
+   "eligible_frames": 17,
+   "frame1": {
+    "frame": 966,
+    "w_half": 133,
+    "box_full": [
+     474,
+     744,
+     740,
+     944
+    ],
+    "fails": [],
+    "dmid": 48.0
+   },
+   "frame2": {
+    "frame": 952,
+    "w_half": 125,
+    "box_full": [
+     328,
+     768,
+     578,
+     954
+    ],
+    "fails": [],
+    "dmid": 62.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 17,
+   "label": "blue-bandana pirate (orange shirt)",
+   "measure_frame": 1150,
+   "H1": 219,
+   "shot": {
+    "n": 10,
+    "start_f": 1103,
+    "end_f": 1170
+   },
+   "identity": {
+    "frame": 1149,
+    "cost": 0.578,
+    "w_half": 76,
+    "cx_half": 331.0,
+    "used_xB": true,
+    "H_ref": 219,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 4,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1153,
+    "w_half": 83,
+    "box_full": [
+     602,
+     1084,
+     768,
+     1290
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (5 %)"
+    ],
+    "dmid": 16.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 19,
+   "label": "blue-bandana pirate (first seen before range, S5 1100-1174)",
+   "measure_frame": 1165,
+   "H1": 250,
+   "shot": {
+    "n": 10,
+    "start_f": 1103,
+    "end_f": 1170
+   },
+   "identity": {
+    "frame": 1165,
+    "cost": 0.609,
+    "w_half": 92,
+    "cx_half": 360.0,
+    "used_xB": true,
+    "H_ref": 250,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 4,
+   "eligible_frames": 4,
+   "frame1": {
+    "frame": 1165,
+    "w_half": 92,
+    "box_full": [
+     628,
+     1114,
+     812,
+     1330
+    ],
+    "fails": [],
+    "dmid": 28.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 18,
+   "label": "chef (white toque, white apron, red neckerchief) - first seen before range (S4 923-1105); measured here",
+   "measure_frame": 1430,
+   "H1": 390,
+   "shot": {
+    "n": 12,
+    "start_f": 1287,
+    "end_f": 1497
+   },
+   "identity": {
+    "frame": 1429,
+    "cost": 0.04,
+    "w_half": 195,
+    "cx_half": 270.5,
+    "used_xB": true,
+    "H_ref": 390,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 24,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1417,
+    "w_half": 204,
+    "box_full": [
+     418,
+     670,
+     826,
+     946
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 25.0
+   },
+   "frame2": {
+    "frame": 1441,
+    "w_half": 203,
+    "box_full": [
+     342,
+     700,
+     748,
+     966
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 49.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 20,
+   "label": "crew_chef",
+   "measure_frame": 1795,
+   "H1": 24,
+   "shot": {
+    "n": 16,
+    "start_f": 1789,
+    "end_f": 1826
+   },
+   "status": "not selectable",
+   "why": "no head disc detected in shot"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 21,
+   "label": "crew_sailor_yellow",
+   "measure_frame": 1795,
+   "H1": 24,
+   "shot": {
+    "n": 16,
+    "start_f": 1789,
+    "end_f": 1826
+   },
+   "status": "not selectable",
+   "why": "no head disc detected in shot"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 22,
+   "label": "crew_captain",
+   "measure_frame": 1799,
+   "H1": 20,
+   "shot": {
+    "n": 16,
+    "start_f": 1789,
+    "end_f": 1826
+   },
+   "status": "not selectable",
+   "why": "no head disc detected in shot"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 23,
+   "label": "pirate_captain",
+   "measure_frame": 1935,
+   "H1": 42,
+   "shot": {
+    "n": 17,
+    "start_f": 1827,
+    "end_f": 1937
+   },
+   "identity": {
+    "frame": 1925,
+    "cost": 2.81,
+    "w_half": 80,
+    "cx_half": 149.0,
+    "used_xB": false,
+    "H_ref": 42,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1925,
+    "w_half": 80,
+    "box_full": [
+     218,
+     1200,
+     378,
+     1306
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (14 %)"
+    ],
+    "dmid": 43.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "04_Mz72MuPgnGY",
+   "id": 24,
+   "label": "pirates_other_x3",
+   "measure_frame": 1935,
+   "H1": 30,
+   "shot": {
+    "n": 17,
+    "start_f": 1827,
+    "end_f": 1937
+   },
+   "identity": {
+    "frame": 1925,
+    "cost": 4.333,
+    "w_half": 80,
+    "cx_half": 149.0,
+    "used_xB": false,
+    "H_ref": 30,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1925,
+    "w_half": 80,
+    "box_full": [
+     218,
+     1200,
+     378,
+     1306
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (14 %)"
+    ],
+    "dmid": 43.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 0,
+   "label": "A buried man (ginger, black suit, handlebar mustache)",
+   "measure_frame": 1,
+   "H1": 220,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 99
+   },
+   "identity": {
+    "frame": 1,
+    "cost": 0.1,
+    "w_half": 99,
+    "cx_half": 262.5,
+    "used_xB": false,
+    "H_ref": 220,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 6,
+   "eligible_frames": 3,
+   "frame1": {
+    "frame": 1,
+    "w_half": 99,
+    "box_full": [
+     426,
+     740,
+     624,
+     912
+    ],
+    "fails": [],
+    "dmid": 49.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 1,
+   "label": "B gravedigger (brown brimmed hat, blue plaid coat, cigarette)",
+   "measure_frame": 1,
+   "H1": 230,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 99
+   },
+   "identity": {
+    "frame": 1,
+    "cost": 0.139,
+    "w_half": 99,
+    "cx_half": 262.5,
+    "used_xB": false,
+    "H_ref": 230,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 6,
+   "eligible_frames": 3,
+   "frame1": {
+    "frame": 1,
+    "w_half": 99,
+    "box_full": [
+     426,
+     740,
+     624,
+     912
+    ],
+    "fails": [],
+    "dmid": 49.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 3,
+   "label": "D neighbour at window (red-white striped nightcap)",
+   "measure_frame": 145,
+   "H1": 255,
+   "shot": {
+    "n": 2,
+    "start_f": 100,
+    "end_f": 304
+   },
+   "identity": {
+    "frame": 132,
+    "cost": 0.427,
+    "w_half": 73,
+    "cx_half": 145.5,
+    "used_xB": false,
+    "H_ref": 255,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 132,
+    "w_half": 73,
+    "box_full": [
+     218,
+     1442,
+     364,
+     1600
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 70.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 2,
+   "label": "C man in coffin (cross-section diagram; brown striped hair, beige striped shroud)",
+   "measure_frame": 290,
+   "H1": 370,
+   "shot": {
+    "n": 2,
+    "start_f": 100,
+    "end_f": 304
+   },
+   "identity": {
+    "frame": 262,
+    "cost": 0.4,
+    "w_half": 259,
+    "cx_half": 374.5,
+    "used_xB": false,
+    "H_ref": 370,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 4,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 260,
+    "w_half": 299,
+    "box_full": [
+     482,
+     1144,
+     1080,
+     1366
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame",
+     "caption covers > 5 % of body box (6 %)"
+    ],
+    "dmid": 58.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 4,
+   "label": "C1 neighbour in nightcap",
+   "measure_frame": 415,
+   "H1": 335,
+   "shot": {
+    "n": 4,
+    "start_f": 399,
+    "end_f": 520
+   },
+   "identity": {
+    "frame": 415,
+    "cost": 0.081,
+    "w_half": 154,
+    "cx_half": 404.0,
+    "used_xB": false,
+    "H_ref": 335,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 17,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 409,
+    "w_half": 132,
+    "box_full": [
+     606,
+     858,
+     870,
+     1028
+    ],
+    "fails": [],
+    "dmid": 50.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 8,
+   "label": "C5 porch neighbours (crowd)",
+   "measure_frame": 557,
+   "H1": 18,
+   "shot": {
+    "n": 5,
+    "start_f": 521,
+    "end_f": 566
+   },
+   "status": "not selectable",
+   "why": "no head disc detected in shot"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 5,
+   "label": "C2 mustache man (red)",
+   "measure_frame": 590,
+   "H1": 342,
+   "shot": {
+    "n": 6,
+    "start_f": 567,
+    "end_f": 659
+   },
+   "identity": {
+    "frame": 589,
+    "cost": 0.035,
+    "w_half": 165,
+    "cx_half": 195.5,
+    "used_xB": false,
+    "H_ref": 342,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 41,
+   "eligible_frames": 8,
+   "frame1": {
+    "frame": 587,
+    "w_half": 162,
+    "box_full": [
+     230,
+     648,
+     554,
+     958
+    ],
+    "fails": [],
+    "dmid": 26.0
+   },
+   "frame2": {
+    "frame": 575,
+    "w_half": 138,
+    "box_full": [
+     266,
+     702,
+     542,
+     962
+    ],
+    "fails": [],
+    "dmid": 38.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 6,
+   "label": "C3 woman in braid band",
+   "measure_frame": 590,
+   "H1": 300,
+   "shot": {
+    "n": 6,
+    "start_f": 567,
+    "end_f": 659
+   },
+   "identity": {
+    "frame": 589,
+    "cost": 0.027,
+    "w_half": 154,
+    "cx_half": 456.0,
+    "used_xB": false,
+    "H_ref": 300,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 19,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 615,
+    "w_half": 180,
+    "box_full": [
+     660,
+     864,
+     1020,
+     1080
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 2.0
+   },
+   "frame2": {
+    "frame": 603,
+    "w_half": 163,
+    "box_full": [
+     740,
+     892,
+     1066,
+     1112
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 10.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 7,
+   "label": "C4 background man in striped beanie",
+   "measure_frame": 590,
+   "H1": 133,
+   "shot": {
+    "n": 6,
+    "start_f": 567,
+    "end_f": 659
+   },
+   "identity": {
+    "frame": 589,
+    "cost": 1.316,
+    "w_half": 154,
+    "cx_half": 456.0,
+    "used_xB": false,
+    "H_ref": 133,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 19,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 615,
+    "w_half": 180,
+    "box_full": [
+     660,
+     864,
+     1020,
+     1080
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 2.0
+   },
+   "frame2": {
+    "frame": 603,
+    "w_half": 163,
+    "box_full": [
+     740,
+     892,
+     1066,
+     1112
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 10.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 9,
+   "label": "C6 doctor (pyjamas, glasses)",
+   "measure_frame": 690,
+   "H1": 147,
+   "shot": {
+    "n": 7,
+    "start_f": 660,
+    "end_f": 714
+   },
+   "identity": {
+    "frame": 680,
+    "cost": 0.17,
+    "w_half": 61,
+    "cx_half": 316.5,
+    "used_xB": false,
+    "H_ref": 147,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 6,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 674,
+    "w_half": 63,
+    "box_full": [
+     540,
+     1184,
+     666,
+     1304
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (13 %)"
+    ],
+    "dmid": 13.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 10,
+   "label": "doctor (glasses, striped nightshirt)",
+   "measure_frame": 760,
+   "H1": 355,
+   "shot": {
+    "n": 8,
+    "start_f": 715,
+    "end_f": 818
+   },
+   "identity": {
+    "frame": 759,
+    "cost": 0.121,
+    "w_half": 156,
+    "cx_half": 244.0,
+    "used_xB": false,
+    "H_ref": 355,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 46,
+   "eligible_frames": 28,
+   "frame1": {
+    "frame": 757,
+    "w_half": 175,
+    "box_full": [
+     306,
+     658,
+     656,
+     926
+    ],
+    "fails": [],
+    "dmid": 9.5
+   },
+   "frame2": {
+    "frame": 777,
+    "w_half": 167,
+    "box_full": [
+     240,
+     614,
+     574,
+     920
+    ],
+    "fails": [],
+    "dmid": 10.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 11,
+   "label": "tall man, yellow coat, lantern (BG left)",
+   "measure_frame": 760,
+   "H1": 232,
+   "shot": {
+    "n": 8,
+    "start_f": 715,
+    "end_f": 818
+   },
+   "identity": {
+    "frame": 759,
+    "cost": 0.164,
+    "w_half": 97,
+    "cx_half": 391.5,
+    "used_xB": false,
+    "H_ref": 232,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 5,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 765,
+    "w_half": 100,
+    "box_full": [
+     656,
+     370,
+     856,
+     550
+    ],
+    "fails": [
+     "other head in body box"
+    ],
+    "dmid": 1.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 12,
+   "label": "moustache man, red coat (BG right)",
+   "measure_frame": 760,
+   "H1": 205,
+   "shot": {
+    "n": 8,
+    "start_f": 715,
+    "end_f": 818
+   },
+   "identity": {
+    "frame": 759,
+    "cost": 0.054,
+    "w_half": 97,
+    "cx_half": 391.5,
+    "used_xB": false,
+    "H_ref": 205,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 5,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 765,
+    "w_half": 100,
+    "box_full": [
+     656,
+     370,
+     856,
+     550
+    ],
+    "fails": [
+     "other head in body box"
+    ],
+    "dmid": 1.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 13,
+   "label": "wife (hair bun, burgundy dress, rocking chair)",
+   "measure_frame": 990,
+   "H1": 612,
+   "shot": {
+    "n": 10,
+    "start_f": 876,
+    "end_f": 1121
+   },
+   "identity": {
+    "frame": 982,
+    "cost": 0.167,
+    "w_half": 255,
+    "cx_half": 260.5,
+    "used_xB": false,
+    "H_ref": 612,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 982,
+    "w_half": 255,
+    "box_full": [
+     266,
+     790,
+     776,
+     1202
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 16.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 16,
+   "label": "Townsperson, red coat (angry creditor, crowd)",
+   "measure_frame": 1190,
+   "H1": 97,
+   "shot": {
+    "n": 11,
+    "start_f": 1122,
+    "end_f": 1206
+   },
+   "identity": {
+    "frame": 1192,
+    "cost": 0.299,
+    "w_half": 63,
+    "cx_half": 486.5,
+    "used_xB": false,
+    "H_ref": 97,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 6,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1194,
+    "w_half": 67,
+    "box_full": [
+     906,
+     890,
+     1040,
+     1004
+    ],
+    "fails": [
+     "body box leaves frame",
+     "caption covers > 5 % of body box (9 %)"
+    ],
+    "dmid": 30.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 17,
+   "label": "Coroner A. Hale (arm only)",
+   "measure_frame": 1214,
+   "H1": 0,
+   "shot": {
+    "n": 12,
+    "start_f": 1207,
+    "end_f": 1240
+   },
+   "identity": {
+    "frame": 1225,
+    "cost": -0.433,
+    "w_half": 433,
+    "cx_half": 275.5,
+    "used_xB": false,
+    "H_ref": null,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 6,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1225,
+    "w_half": 433,
+    "box_full": [
+     118,
+     468,
+     984,
+     1036
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 1.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 14,
+   "label": "Man (S. Holt, ginger hair, moustache, black suit)",
+   "measure_frame": 1349,
+   "H1": 316,
+   "shot": {
+    "n": 13,
+    "start_f": 1241,
+    "end_f": 1390
+   },
+   "identity": {
+    "frame": 1349,
+    "cost": 0.032,
+    "w_half": 153,
+    "cx_half": 279.5,
+    "used_xB": false,
+    "H_ref": 316,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1349,
+    "w_half": 153,
+    "box_full": [
+     406,
+     118,
+     712,
+     318
+    ],
+    "fails": [
+     "other head in body box"
+    ],
+    "dmid": 33.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 15,
+   "label": "Woman (widow, black bun with gold pin, purple dress)",
+   "measure_frame": 1349,
+   "H1": 309,
+   "shot": {
+    "n": 13,
+    "start_f": 1241,
+    "end_f": 1390
+   },
+   "identity": {
+    "frame": 1349,
+    "cost": 0.01,
+    "w_half": 153,
+    "cx_half": 279.5,
+    "used_xB": false,
+    "H_ref": 309,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1349,
+    "w_half": 153,
+    "box_full": [
+     406,
+     118,
+     712,
+     318
+    ],
+    "fails": [
+     "other head in body box"
+    ],
+    "dmid": 33.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "10_GM9UKnZ6JFw",
+   "id": 18,
+   "label": "widow",
+   "measure_frame": 1770,
+   "H1": 267,
+   "shot": {
+    "n": 18,
+    "start_f": 1582,
+    "end_f": 1785
+   },
+   "identity": {
+    "frame": 1770,
+    "cost": 0.041,
+    "w_half": 128,
+    "cx_half": 309.0,
+    "used_xB": false,
+    "H_ref": 267,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 20,
+   "eligible_frames": 6,
+   "frame1": {
+    "frame": 1756,
+    "w_half": 127,
+    "box_full": [
+     520,
+     782,
+     774,
+     972
+    ],
+    "fails": [],
+    "dmid": 72.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 0,
+   "label": "inventor (blue robe, hair bun + gold hairpin)",
+   "measure_frame": 97,
+   "H1": 335,
+   "shot": {
+    "n": 2,
+    "start_f": 93,
+    "end_f": 225
+   },
+   "identity": {
+    "frame": 97,
+    "cost": 0.027,
+    "w_half": 163,
+    "cx_half": 188.5,
+    "used_xB": true,
+    "H_ref": 335,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 33,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 157,
+    "w_half": 251,
+    "box_full": [
+     316,
+     950,
+     818,
+     1328
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 2.0
+   },
+   "frame2": {
+    "frame": 145,
+    "w_half": 229,
+    "box_full": [
+     292,
+     784,
+     750,
+     1094
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 14.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 1,
+   "label": "emperor (mian-guan crown, moustache, purple robe)",
+   "measure_frame": 176,
+   "H1": 424,
+   "shot": {
+    "n": 2,
+    "start_f": 93,
+    "end_f": 225
+   },
+   "identity": {
+    "frame": 175,
+    "cost": 0.009,
+    "w_half": 210,
+    "cx_half": 270.0,
+    "used_xB": true,
+    "H_ref": 424,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 12,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 191,
+    "w_half": 149,
+    "box_full": [
+     446,
+     746,
+     744,
+     1020
+    ],
+    "fails": [],
+    "dmid": 32.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 2,
+   "label": "guard left (scale-mail, red skirt, spear)",
+   "measure_frame": 215,
+   "H1": null,
+   "shot": {
+    "n": 2,
+    "start_f": 93,
+    "end_f": 225
+   },
+   "identity": {
+    "frame": 219,
+    "cost": 1.223,
+    "w_half": 91,
+    "cx_half": 221.5,
+    "used_xB": true,
+    "H_ref": 172,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 1,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 219,
+    "w_half": 91,
+    "box_full": [
+     352,
+     940,
+     534,
+     1046
+    ],
+    "fails": [],
+    "dmid": 60.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 3,
+   "label": "guard right (same design as guard left)",
+   "measure_frame": 215,
+   "H1": 165,
+   "shot": {
+    "n": 2,
+    "start_f": 93,
+    "end_f": 225
+   },
+   "identity": {
+    "frame": 219,
+    "cost": 2.016,
+    "w_half": 91,
+    "cx_half": 221.5,
+    "used_xB": true,
+    "H_ref": 165,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 1,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 219,
+    "w_half": 91,
+    "box_full": [
+     352,
+     940,
+     534,
+     1046
+    ],
+    "fails": [],
+    "dmid": 60.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 5,
+   "label": "OFF sleeping official (blue robe, topknot)",
+   "measure_frame": 585,
+   "H1": 266,
+   "shot": {
+    "n": 5,
+    "start_f": 537,
+    "end_f": 614
+   },
+   "identity": {
+    "frame": 581,
+    "cost": 3.674,
+    "w_half": 52,
+    "cx_half": 444.0,
+    "used_xB": true,
+    "H_ref": 266,
+    "ok": false
+   },
+   "status": "full body",
+   "tracked_frames": 1,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 581,
+    "w_half": 52,
+    "box_full": [
+     836,
+     840,
+     940,
+     916
+    ],
+    "fails": [],
+    "dmid": 5.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 6,
+   "label": "SRV green-robed servant (BG, red headband)",
+   "measure_frame": 585,
+   "H1": 118,
+   "shot": {
+    "n": 5,
+    "start_f": 537,
+    "end_f": 614
+   },
+   "identity": {
+    "frame": 581,
+    "cost": 0.121,
+    "w_half": 52,
+    "cx_half": 444.0,
+    "used_xB": true,
+    "H_ref": 118,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 1,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 581,
+    "w_half": 52,
+    "box_full": [
+     836,
+     840,
+     940,
+     916
+    ],
+    "fails": [],
+    "dmid": 5.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 7,
+   "label": "CL courtier left (purple robe, black hat red band)",
+   "measure_frame": 690,
+   "H1": 213,
+   "shot": {
+    "n": 7,
+    "start_f": 677,
+    "end_f": 723
+   },
+   "identity": {
+    "frame": 689,
+    "cost": 0.091,
+    "w_half": 100,
+    "cx_half": 212.0,
+    "used_xB": true,
+    "H_ref": 213,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 9,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 695,
+    "w_half": 103,
+    "box_full": [
+     334,
+     756,
+     540,
+     918
+    ],
+    "fails": [],
+    "dmid": 5.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 8,
+   "label": "GD helmeted guard (grey helmet, red plume)",
+   "measure_frame": 690,
+   "H1": 120,
+   "shot": {
+    "n": 7,
+    "start_f": 677,
+    "end_f": 723
+   },
+   "identity": {
+    "frame": 689,
+    "cost": 1.659,
+    "w_half": 100,
+    "cx_half": 212.0,
+    "used_xB": true,
+    "H_ref": 120,
+    "ok": false
+   },
+   "status": "full body",
+   "tracked_frames": 9,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 695,
+    "w_half": 103,
+    "box_full": [
+     334,
+     756,
+     540,
+     918
+    ],
+    "fails": [],
+    "dmid": 5.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 9,
+   "label": "CR courtier right (yellow face, black hat gold band, green robe)",
+   "measure_frame": 690,
+   "H1": 190,
+   "shot": {
+    "n": 7,
+    "start_f": 677,
+    "end_f": 723
+   },
+   "identity": {
+    "frame": 689,
+    "cost": 2.66,
+    "w_half": 100,
+    "cx_half": 212.0,
+    "used_xB": true,
+    "H_ref": 190,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 9,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 695,
+    "w_half": 103,
+    "box_full": [
+     334,
+     756,
+     540,
+     918
+    ],
+    "fails": [],
+    "dmid": 5.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 10,
+   "label": "CM courtier middle (small white face, sweat drop)",
+   "measure_frame": 690,
+   "H1": 112,
+   "shot": {
+    "n": 7,
+    "start_f": 677,
+    "end_f": 723
+   },
+   "identity": {
+    "frame": 689,
+    "cost": 2.548,
+    "w_half": 100,
+    "cx_half": 212.0,
+    "used_xB": true,
+    "H_ref": 112,
+    "ok": false
+   },
+   "status": "full body",
+   "tracked_frames": 9,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 695,
+    "w_half": 103,
+    "box_full": [
+     334,
+     756,
+     540,
+     918
+    ],
+    "fails": [],
+    "dmid": 5.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 4,
+   "label": "EMP emperor",
+   "measure_frame": 744,
+   "H1": 318,
+   "shot": {
+    "n": 8,
+    "start_f": 724,
+    "end_f": 808
+   },
+   "identity": {
+    "frame": 744,
+    "cost": 0.028,
+    "w_half": 155,
+    "cx_half": 275.5,
+    "used_xB": true,
+    "H_ref": 318,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 34,
+   "eligible_frames": 12,
+   "frame1": {
+    "frame": 798,
+    "w_half": 167,
+    "box_full": [
+     332,
+     714,
+     666,
+     982
+    ],
+    "fails": [],
+    "dmid": 32.0
+   },
+   "frame2": {
+    "frame": 752,
+    "w_half": 163,
+    "box_full": [
+     310,
+     744,
+     636,
+     992
+    ],
+    "fails": [],
+    "dmid": 14.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 11,
+   "label": "emperor",
+   "measure_frame": 790,
+   "H1": 349,
+   "shot": {
+    "n": 8,
+    "start_f": 724,
+    "end_f": 808
+   },
+   "identity": {
+    "frame": 790,
+    "cost": 0.034,
+    "w_half": 169,
+    "cx_half": 242.5,
+    "used_xB": true,
+    "H_ref": 349,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 34,
+   "eligible_frames": 12,
+   "frame1": {
+    "frame": 798,
+    "w_half": 167,
+    "box_full": [
+     332,
+     714,
+     666,
+     982
+    ],
+    "fails": [],
+    "dmid": 32.0
+   },
+   "frame2": {
+    "frame": 752,
+    "w_half": 163,
+    "box_full": [
+     310,
+     744,
+     636,
+     992
+    ],
+    "fails": [],
+    "dmid": 14.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 13,
+   "label": "peasant_brown",
+   "measure_frame": 840,
+   "H1": 125,
+   "shot": {
+    "n": 9,
+    "start_f": 809,
+    "end_f": 892
+   },
+   "identity": {
+    "frame": 853,
+    "cost": 4.185,
+    "w_half": 60,
+    "cx_half": 448.0,
+    "used_xB": true,
+    "H_ref": 125,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 14,
+   "eligible_frames": 3,
+   "frame1": {
+    "frame": 857,
+    "w_half": 63,
+    "box_full": [
+     852,
+     1004,
+     978,
+     1100
+    ],
+    "fails": [],
+    "dmid": 6.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 14,
+   "label": "peasant_blue",
+   "measure_frame": 840,
+   "H1": 113,
+   "shot": {
+    "n": 9,
+    "start_f": 809,
+    "end_f": 892
+   },
+   "identity": {
+    "frame": 853,
+    "cost": 0.307,
+    "w_half": 60,
+    "cx_half": 448.0,
+    "used_xB": true,
+    "H_ref": 113,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 14,
+   "eligible_frames": 3,
+   "frame1": {
+    "frame": 857,
+    "w_half": 63,
+    "box_full": [
+     852,
+     1004,
+     978,
+     1100
+    ],
+    "fails": [],
+    "dmid": 6.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 12,
+   "label": "inventor",
+   "measure_frame": 1105,
+   "H1": 164,
+   "shot": {
+    "n": 12,
+    "start_f": 995,
+    "end_f": 1118
+   },
+   "identity": {
+    "frame": 1083,
+    "cost": 0.061,
+    "w_half": 86,
+    "cx_half": 283.0,
+    "used_xB": true,
+    "H_ref": 164,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1083,
+    "w_half": 86,
+    "box_full": [
+     480,
+     792,
+     652,
+     910
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (10 %)"
+    ],
+    "dmid": 26.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 16,
+   "label": "GA guard A",
+   "measure_frame": 1225,
+   "H1": 258,
+   "shot": {
+    "n": 14,
+    "start_f": 1216,
+    "end_f": 1310
+   },
+   "identity": {
+    "frame": 1224,
+    "cost": 0.059,
+    "w_half": 124,
+    "cx_half": 307.0,
+    "used_xB": true,
+    "H_ref": 258,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 14,
+   "eligible_frames": 4,
+   "frame1": {
+    "frame": 1226,
+    "w_half": 124,
+    "box_full": [
+     490,
+     1022,
+     738,
+     1184
+    ],
+    "fails": [],
+    "dmid": 37.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 17,
+   "label": "GB guard B",
+   "measure_frame": 1290,
+   "H1": 284,
+   "shot": {
+    "n": 14,
+    "start_f": 1216,
+    "end_f": 1310
+   },
+   "identity": {
+    "frame": 1290,
+    "cost": 0.053,
+    "w_half": 147,
+    "cx_half": 341.5,
+    "used_xB": true,
+    "H_ref": 284,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1290,
+    "w_half": 147,
+    "box_full": [
+     536,
+     1080,
+     830,
+     1268
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 27.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 15,
+   "label": "INV inventor",
+   "measure_frame": 1345,
+   "H1": 254,
+   "shot": {
+    "n": 15,
+    "start_f": 1311,
+    "end_f": 1383
+   },
+   "identity": {
+    "frame": 1345,
+    "cost": 0.042,
+    "w_half": 122,
+    "cx_half": 262.0,
+    "used_xB": true,
+    "H_ref": 254,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 32,
+   "eligible_frames": 22,
+   "frame1": {
+    "frame": 1369,
+    "w_half": 137,
+    "box_full": [
+     354,
+     858,
+     628,
+     1078
+    ],
+    "fails": [],
+    "dmid": 22.0
+   },
+   "frame2": {
+    "frame": 1343,
+    "w_half": 128,
+    "box_full": [
+     398,
+     876,
+     654,
+     1058
+    ],
+    "fails": [],
+    "dmid": 4.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "14_VS1Z_Q-Klt8",
+   "id": 18,
+   "label": "spider",
+   "measure_frame": 1606,
+   "H1": 47,
+   "shot": {
+    "n": 17,
+    "start_f": 1461,
+    "end_f": 1669
+   },
+   "identity": {
+    "frame": 1655,
+    "cost": 2.325,
+    "w_half": 54,
+    "cx_half": 54.0,
+    "used_xB": true,
+    "H_ref": 47,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1655,
+    "w_half": 54,
+    "box_full": [
+     54,
+     708,
+     162,
+     812
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 90.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 0,
+   "label": "C1 driller (red quilted tunic, headband)",
+   "measure_frame": 1,
+   "H1": 312,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 145
+   },
+   "identity": {
+    "frame": 1,
+    "cost": 0.041,
+    "w_half": 150,
+    "cx_half": 205.0,
+    "used_xB": true,
+    "H_ref": 312,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 17,
+   "eligible_frames": 14,
+   "frame1": {
+    "frame": 27,
+    "w_half": 162,
+    "box_full": [
+     242,
+     706,
+     566,
+     966
+    ],
+    "fails": [],
+    "dmid": 46.0
+   },
+   "frame2": {
+    "frame": 13,
+    "w_half": 157,
+    "box_full": [
+     252,
+     716,
+     566,
+     968
+    ],
+    "fails": [],
+    "dmid": 60.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 1,
+   "label": "C2 army commander (samurai kabuto, black lamellar)",
+   "measure_frame": 110,
+   "H1": 131,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 145
+   },
+   "identity": {
+    "frame": 61,
+    "cost": 1.86,
+    "w_half": 120,
+    "cx_half": 176.0,
+    "used_xB": true,
+    "H_ref": 131,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 61,
+    "w_half": 120,
+    "box_full": [
+     232,
+     0,
+     472,
+     80
+    ],
+    "fails": [
+     "head touches frame edge"
+    ],
+    "dmid": 12.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 2,
+   "label": "C3 yellow foot soldier (kettle helmet)",
+   "measure_frame": 110,
+   "H1": 134,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 145
+   },
+   "identity": {
+    "frame": 61,
+    "cost": 1.884,
+    "w_half": 120,
+    "cx_half": 176.0,
+    "used_xB": true,
+    "H_ref": 134,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 61,
+    "w_half": 120,
+    "box_full": [
+     232,
+     0,
+     472,
+     80
+    ],
+    "fails": [
+     "head touches frame edge"
+    ],
+    "dmid": 12.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 5,
+   "label": "C7 white-striped turban soldier",
+   "measure_frame": 184,
+   "H1": null,
+   "shot": {
+    "n": 3,
+    "start_f": 181,
+    "end_f": 238
+   },
+   "identity": {
+    "frame": 209,
+    "cost": 4.983,
+    "w_half": 77,
+    "cx_half": 38.5,
+    "used_xB": true,
+    "H_ref": 121,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 209,
+    "w_half": 77,
+    "box_full": [
+     0,
+     840,
+     154,
+     954
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame"
+    ],
+    "dmid": 0.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 3,
+   "label": "C5 chainmail-coif sharpeners (x2)",
+   "measure_frame": 190,
+   "H1": null,
+   "shot": {
+    "n": 3,
+    "start_f": 181,
+    "end_f": 238
+   },
+   "identity": {
+    "frame": 209,
+    "cost": 0.973,
+    "w_half": 77,
+    "cx_half": 38.5,
+    "used_xB": true,
+    "H_ref": 121,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 209,
+    "w_half": 77,
+    "box_full": [
+     0,
+     840,
+     154,
+     954
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame"
+    ],
+    "dmid": 0.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 4,
+   "label": "C6 ginger beard, flat cap, green tunic",
+   "measure_frame": 190,
+   "H1": null,
+   "shot": {
+    "n": 3,
+    "start_f": 181,
+    "end_f": 238
+   },
+   "identity": {
+    "frame": 209,
+    "cost": 4.771,
+    "w_half": 77,
+    "cx_half": 38.5,
+    "used_xB": true,
+    "H_ref": 257,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 209,
+    "w_half": 77,
+    "box_full": [
+     0,
+     840,
+     154,
+     954
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame"
+    ],
+    "dmid": 0.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 6,
+   "label": "C8 blond, blue tunic",
+   "measure_frame": 230,
+   "H1": 365,
+   "shot": {
+    "n": 3,
+    "start_f": 181,
+    "end_f": 238
+   },
+   "identity": {
+    "frame": 229,
+    "cost": 0.221,
+    "w_half": 169,
+    "cx_half": 408.5,
+    "used_xB": true,
+    "H_ref": 365,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 12,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 217,
+    "w_half": 126,
+    "box_full": [
+     234,
+     804,
+     486,
+     984
+    ],
+    "fails": [],
+    "dmid": 7.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 7,
+   "label": "C9 kettle-hat, green tunic",
+   "measure_frame": 230,
+   "H1": 363,
+   "shot": {
+    "n": 3,
+    "start_f": 181,
+    "end_f": 238
+   },
+   "identity": {
+    "frame": 229,
+    "cost": 0.148,
+    "w_half": 171,
+    "cx_half": 218.5,
+    "used_xB": true,
+    "H_ref": 363,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 9,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 235,
+    "w_half": 194,
+    "box_full": [
+     326,
+     850,
+     714,
+     1090
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 25.5
+   },
+   "frame2": {
+    "frame": 223,
+    "w_half": 137,
+    "box_full": [
+     152,
+     798,
+     426,
+     980
+    ],
+    "fails": [
+     "body box leaves frame",
+     "other head in body box"
+    ],
+    "dmid": 13.5
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 8,
+   "label": "C10 fort commander (red plume, blue studded armour, beard)",
+   "measure_frame": 300,
+   "H1": 299,
+   "shot": {
+    "n": 4,
+    "start_f": 239,
+    "end_f": 392
+   },
+   "identity": {
+    "frame": 299,
+    "cost": 0.205,
+    "w_half": 130,
+    "cx_half": 199.0,
+    "used_xB": true,
+    "H_ref": 299,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 14,
+   "eligible_frames": 8,
+   "frame1": {
+    "frame": 309,
+    "w_half": 144,
+    "box_full": [
+     264,
+     804,
+     552,
+     990
+    ],
+    "fails": [],
+    "dmid": 6.5
+   },
+   "frame2": {
+    "frame": 295,
+    "w_half": 133,
+    "box_full": [
+     226,
+     806,
+     492,
+     986
+    ],
+    "fails": [],
+    "dmid": 20.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 10,
+   "label": "guard",
+   "measure_frame": 420,
+   "H1": 268,
+   "shot": {
+    "n": 5,
+    "start_f": 393,
+    "end_f": 428
+   },
+   "identity": {
+    "frame": 421,
+    "cost": 3.327,
+    "w_half": 114,
+    "cx_half": 393.0,
+    "used_xB": true,
+    "H_ref": 268,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 2,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 421,
+    "w_half": 114,
+    "box_full": [
+     672,
+     848,
+     900,
+     1032
+    ],
+    "fails": [],
+    "dmid": 10.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 9,
+   "label": "craftsman",
+   "measure_frame": 655,
+   "H1": 268,
+   "shot": {
+    "n": 6,
+    "start_f": 429,
+    "end_f": 870
+   },
+   "identity": {
+    "frame": 655,
+    "cost": 0.04,
+    "w_half": 129,
+    "cx_half": 250.5,
+    "used_xB": true,
+    "H_ref": 268,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 22,
+   "eligible_frames": 15,
+   "frame1": {
+    "frame": 641,
+    "w_half": 150,
+    "box_full": [
+     458,
+     664,
+     758,
+     910
+    ],
+    "fails": [],
+    "dmid": 8.5
+   },
+   "frame2": {
+    "frame": 679,
+    "w_half": 137,
+    "box_full": [
+     590,
+     416,
+     864,
+     608
+    ],
+    "fails": [],
+    "dmid": 29.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 12,
+   "label": "blue-tunic soldier",
+   "measure_frame": 655,
+   "H1": null,
+   "shot": {
+    "n": 6,
+    "start_f": 429,
+    "end_f": 870
+   },
+   "identity": {
+    "frame": 655,
+    "cost": 2.246,
+    "w_half": 129,
+    "cx_half": 250.5,
+    "used_xB": true,
+    "H_ref": 218,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 22,
+   "eligible_frames": 15,
+   "frame1": {
+    "frame": 641,
+    "w_half": 150,
+    "box_full": [
+     458,
+     664,
+     758,
+     910
+    ],
+    "fails": [],
+    "dmid": 8.5
+   },
+   "frame2": {
+    "frame": 679,
+    "w_half": 137,
+    "box_full": [
+     590,
+     416,
+     864,
+     608
+    ],
+    "fails": [],
+    "dmid": 29.5
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 11,
+   "label": "green helmeted soldier",
+   "measure_frame": 727,
+   "H1": 166,
+   "shot": {
+    "n": 6,
+    "start_f": 429,
+    "end_f": 870
+   },
+   "identity": {
+    "frame": 725,
+    "cost": 3.042,
+    "w_half": 82,
+    "cx_half": 445.0,
+    "used_xB": true,
+    "H_ref": 166,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 725,
+    "w_half": 82,
+    "box_full": [
+     808,
+     668,
+     972,
+     772
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 75.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 13,
+   "label": "white-robe turban soldier",
+   "measure_frame": 727,
+   "H1": 104,
+   "shot": {
+    "n": 6,
+    "start_f": 429,
+    "end_f": 870
+   },
+   "identity": {
+    "frame": 725,
+    "cost": 2.669,
+    "w_half": 82,
+    "cx_half": 445.0,
+    "used_xB": true,
+    "H_ref": 104,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 725,
+    "w_half": 82,
+    "box_full": [
+     808,
+     668,
+     972,
+     772
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 75.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 14,
+   "label": "dark-cap orange-collar soldier",
+   "measure_frame": 727,
+   "H1": null,
+   "shot": {
+    "n": 6,
+    "start_f": 429,
+    "end_f": 870
+   },
+   "identity": {
+    "frame": 725,
+    "cost": -0.082,
+    "w_half": 82,
+    "cx_half": 445.0,
+    "used_xB": false,
+    "H_ref": null,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 725,
+    "w_half": 82,
+    "box_full": [
+     808,
+     668,
+     972,
+     772
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 75.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 15,
+   "label": "guard-2 (same as guard)",
+   "measure_frame": 727,
+   "H1": 112,
+   "shot": {
+    "n": 6,
+    "start_f": 429,
+    "end_f": 870
+   },
+   "identity": {
+    "frame": 725,
+    "cost": 1.889,
+    "w_half": 82,
+    "cx_half": 445.0,
+    "used_xB": true,
+    "H_ref": 112,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 725,
+    "w_half": 82,
+    "box_full": [
+     808,
+     668,
+     972,
+     772
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 75.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 16,
+   "label": "C1 commander (red quilted coat / beige undershirt, headband)",
+   "measure_frame": 933,
+   "H1": 230,
+   "shot": {
+    "n": 7,
+    "start_f": 871,
+    "end_f": 1104
+   },
+   "identity": {
+    "frame": 931,
+    "cost": 0.169,
+    "w_half": 99,
+    "cx_half": 342.5,
+    "used_xB": true,
+    "H_ref": 230,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 2,
+   "eligible_frames": 2,
+   "frame1": {
+    "frame": 931,
+    "w_half": 99,
+    "box_full": [
+     586,
+     852,
+     784,
+     998
+    ],
+    "fails": [],
+    "dmid": 56.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 17,
+   "label": "C2 green guard (grey brimmed kettle hat, round glasses)",
+   "measure_frame": 1060,
+   "H1": 360,
+   "shot": {
+    "n": 7,
+    "start_f": 871,
+    "end_f": 1104
+   },
+   "identity": {
+    "frame": 1059,
+    "cost": 0.221,
+    "w_half": 143,
+    "cx_half": 184.5,
+    "used_xB": true,
+    "H_ref": 360,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 1,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1059,
+    "w_half": 143,
+    "box_full": [
+     226,
+     1100,
+     512,
+     1322
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 71.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 18,
+   "label": "C3 samurai general under parasol",
+   "measure_frame": 1195,
+   "H1": 140,
+   "shot": {
+    "n": 9,
+    "start_f": 1175,
+    "end_f": 1214
+   },
+   "status": "not selectable",
+   "why": "no head disc detected in shot"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 19,
+   "label": "C4 yellow spearman (army, FG right)",
+   "measure_frame": 1195,
+   "H1": 140,
+   "shot": {
+    "n": 9,
+    "start_f": 1175,
+    "end_f": 1214
+   },
+   "status": "not selectable",
+   "why": "no head disc detected in shot"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 22,
+   "label": "C3 officer (green uniform, orange beard, navy cap)",
+   "measure_frame": 1250,
+   "H1": null,
+   "shot": {
+    "n": 10,
+    "start_f": 1215,
+    "end_f": 1304
+   },
+   "identity": {
+    "frame": 1249,
+    "cost": 1.146,
+    "w_half": 90,
+    "cx_half": 288.0,
+    "used_xB": true,
+    "H_ref": 202,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 2,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1249,
+    "w_half": 90,
+    "box_full": [
+     486,
+     818,
+     666,
+     966
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (6 %)"
+    ],
+    "dmid": 10.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 23,
+   "label": "C4 small clerk (pale green robe, round glasses, helmet)",
+   "measure_frame": 1250,
+   "H1": null,
+   "shot": {
+    "n": 10,
+    "start_f": 1215,
+    "end_f": 1304
+   },
+   "identity": {
+    "frame": 1249,
+    "cost": 2.895,
+    "w_half": 90,
+    "cx_half": 288.0,
+    "used_xB": true,
+    "H_ref": 95,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 2,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1249,
+    "w_half": 90,
+    "box_full": [
+     486,
+     818,
+     666,
+     966
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (6 %)"
+    ],
+    "dmid": 10.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 24,
+   "label": "C5 grinning enemy soldier (spiked helmet, yellow tabard with black horse)",
+   "measure_frame": 1345,
+   "H1": null,
+   "shot": {
+    "n": 11,
+    "start_f": 1305,
+    "end_f": 1354
+   },
+   "identity": {
+    "frame": 1329,
+    "cost": 0.107,
+    "w_half": 146,
+    "cx_half": 268.0,
+    "used_xB": true,
+    "H_ref": 325,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 2,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1329,
+    "w_half": 146,
+    "box_full": [
+     390,
+     1388,
+     682,
+     1560
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 0.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 25,
+   "label": "C6 enemy army soldiers (crowd + close row)",
+   "measure_frame": 1420,
+   "H1": 205,
+   "shot": {
+    "n": 13,
+    "start_f": 1409,
+    "end_f": 1452
+   },
+   "identity": {
+    "frame": 1429,
+    "cost": 1.172,
+    "w_half": 99,
+    "cx_half": 366.5,
+    "used_xB": true,
+    "H_ref": 205,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 11,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1447,
+    "w_half": 114,
+    "box_full": [
+     560,
+     978,
+     788,
+     1166
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (12 %)"
+    ],
+    "dmid": 16.5
+   },
+   "frame2": {
+    "frame": 1435,
+    "w_half": 102,
+    "box_full": [
+     618,
+     968,
+     822,
+     1142
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (16 %)"
+    ],
+    "dmid": 4.5
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 20,
+   "label": "C1 inventor (white tunic, headband, curly hair)",
+   "measure_frame": 1500,
+   "H1": 193,
+   "shot": {
+    "n": 14,
+    "start_f": 1453,
+    "end_f": 1524
+   },
+   "identity": {
+    "frame": 1499,
+    "cost": 2.688,
+    "w_half": 125,
+    "cx_half": 477.5,
+    "used_xB": true,
+    "H_ref": 193,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 3,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1499,
+    "w_half": 125,
+    "box_full": [
+     830,
+     1314,
+     1080,
+     1450
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame"
+    ],
+    "dmid": 10.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 21,
+   "label": "C2 soldier (blue studded coat, beard, steel helmet, red plume)",
+   "measure_frame": 1500,
+   "H1": 199,
+   "shot": {
+    "n": 14,
+    "start_f": 1453,
+    "end_f": 1524
+   },
+   "identity": {
+    "frame": 1499,
+    "cost": 3.936,
+    "w_half": 125,
+    "cx_half": 477.5,
+    "used_xB": true,
+    "H_ref": 199,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 3,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1499,
+    "w_half": 125,
+    "box_full": [
+     830,
+     1314,
+     1080,
+     1450
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame"
+    ],
+    "dmid": 10.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 26,
+   "label": "C1 headband engineer",
+   "measure_frame": 1800,
+   "H1": 200,
+   "shot": {
+    "n": 16,
+    "start_f": 1760,
+    "end_f": 1812
+   },
+   "identity": {
+    "frame": 1800,
+    "cost": 0.02,
+    "w_half": 98,
+    "cx_half": 70.0,
+    "used_xB": true,
+    "H_ref": 200,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 20,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1802,
+    "w_half": 99,
+    "box_full": [
+     40,
+     908,
+     238,
+     1060
+    ],
+    "fails": [
+     "body box leaves frame",
+     "caption covers > 5 % of body box (9 %)"
+    ],
+    "dmid": 16.0
+   },
+   "frame2": {
+    "frame": 1786,
+    "w_half": 96,
+    "box_full": [
+     44,
+     874,
+     236,
+     1024
+    ],
+    "fails": [
+     "body box leaves frame",
+     "caption covers > 5 % of body box (7 %)"
+    ],
+    "dmid": 0.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "22_i4hYq1oSXTg",
+   "id": 27,
+   "label": "C2 helmet officer",
+   "measure_frame": 1800,
+   "H1": 205,
+   "shot": {
+    "n": 16,
+    "start_f": 1760,
+    "end_f": 1812
+   },
+   "identity": {
+    "frame": 1800,
+    "cost": 1.514,
+    "w_half": 98,
+    "cx_half": 70.0,
+    "used_xB": true,
+    "H_ref": 205,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 20,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1802,
+    "w_half": 99,
+    "box_full": [
+     40,
+     908,
+     238,
+     1060
+    ],
+    "fails": [
+     "body box leaves frame",
+     "caption covers > 5 % of body box (9 %)"
+    ],
+    "dmid": 16.0
+   },
+   "frame2": {
+    "frame": 1786,
+    "w_half": 96,
+    "box_full": [
+     44,
+     874,
+     236,
+     1024
+    ],
+    "fails": [
+     "body box leaves frame",
+     "caption covers > 5 % of body box (7 %)"
+    ],
+    "dmid": 0.0
+   },
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 0,
+   "label": "A farmer (red-white trucker cap, teal shirt)",
+   "measure_frame": 1,
+   "H1": 187,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 284
+   },
+   "identity": {
+    "frame": 1,
+    "cost": 0.075,
+    "w_half": 87,
+    "cx_half": 189.5,
+    "used_xB": true,
+    "H_ref": 187,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 4,
+   "eligible_frames": 4,
+   "frame1": {
+    "frame": 7,
+    "w_half": 90,
+    "box_full": [
+     318,
+     704,
+     498,
+     830
+    ],
+    "fails": [],
+    "dmid": 135.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 1,
+   "label": "B driver of white SUV (head only, in windscreen)",
+   "measure_frame": 86,
+   "H1": 35,
+   "shot": {
+    "n": 1,
+    "start_f": 1,
+    "end_f": 284
+   },
+   "identity": {
+    "frame": 27,
+    "cost": 5.018,
+    "w_half": 62,
+    "cx_half": 204.0,
+    "used_xB": true,
+    "H_ref": 35,
+    "ok": false
+   },
+   "status": "full body",
+   "tracked_frames": 1,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 27,
+    "w_half": 62,
+    "box_full": [
+     346,
+     834,
+     470,
+     918
+    ],
+    "fails": [],
+    "dmid": 115.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 2,
+   "label": "C1 ladder worker",
+   "measure_frame": 372,
+   "H1": 145,
+   "shot": {
+    "n": 3,
+    "start_f": 365,
+    "end_f": 519
+   },
+   "identity": {
+    "frame": 387,
+    "cost": 2.02,
+    "w_half": 79,
+    "cx_half": 500.5,
+    "used_xB": true,
+    "H_ref": 145,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 3,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 391,
+    "w_half": 83,
+    "box_full": [
+     914,
+     286,
+     1080,
+     458
+    ],
+    "fails": [
+     "head touches frame edge",
+     "body box leaves frame"
+    ],
+    "dmid": 51.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 3,
+   "label": "C2 hi-vis worker",
+   "measure_frame": 420,
+   "H1": 118,
+   "shot": {
+    "n": 3,
+    "start_f": 365,
+    "end_f": 519
+   },
+   "identity": {
+    "frame": 419,
+    "cost": 0.005,
+    "w_half": 59,
+    "cx_half": 95.5,
+    "used_xB": true,
+    "H_ref": 118,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 12,
+   "eligible_frames": 12,
+   "frame1": {
+    "frame": 439,
+    "w_half": 59,
+    "box_full": [
+     122,
+     1116,
+     240,
+     1198
+    ],
+    "fails": [],
+    "dmid": 3.0
+   },
+   "frame2": {
+    "frame": 419,
+    "w_half": 59,
+    "box_full": [
+     132,
+     1166,
+     250,
+     1244
+    ],
+    "fails": [],
+    "dmid": 23.0
+   },
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 4,
+   "label": "C3 tow-truck guy",
+   "measure_frame": 575,
+   "H1": 242,
+   "shot": {
+    "n": 4,
+    "start_f": 520,
+    "end_f": 659
+   },
+   "identity": {
+    "frame": 574,
+    "cost": 0.035,
+    "w_half": 118,
+    "cx_half": 278.0,
+    "used_xB": true,
+    "H_ref": 242,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 8,
+   "eligible_frames": 5,
+   "frame1": {
+    "frame": 580,
+    "w_half": 120,
+    "box_full": [
+     476,
+     846,
+     716,
+     998
+    ],
+    "fails": [],
+    "dmid": 9.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 6,
+   "label": "C5 crashed driver",
+   "measure_frame": 606,
+   "H1": 30,
+   "shot": {
+    "n": 4,
+    "start_f": 520,
+    "end_f": 659
+   },
+   "identity": {
+    "frame": 606,
+    "cost": 6.737,
+    "w_half": 90,
+    "cx_half": 412.0,
+    "used_xB": true,
+    "H_ref": 30,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 4,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 610,
+    "w_half": 93,
+    "box_full": [
+     734,
+     1018,
+     920,
+     1150
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (13 %)"
+    ],
+    "dmid": 20.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 5,
+   "label": "C4 sheriff",
+   "measure_frame": 680,
+   "H1": 290,
+   "shot": {
+    "n": 5,
+    "start_f": 660,
+    "end_f": 687
+   },
+   "status": "not selectable",
+   "why": "no head disc detected in shot"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 8,
+   "label": "Pedestrian visor walker",
+   "measure_frame": 745,
+   "H1": 128,
+   "shot": {
+    "n": 7,
+    "start_f": 733,
+    "end_f": 815
+   },
+   "identity": {
+    "frame": 759,
+    "cost": 0.897,
+    "w_half": 76,
+    "cx_half": 316.0,
+    "used_xB": true,
+    "H_ref": 128,
+    "ok": true
+   },
+   "status": "partial body",
+   "tracked_frames": 2,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 761,
+    "w_half": 88,
+    "box_full": [
+     506,
+     1152,
+     682,
+     1238
+    ],
+    "fails": [
+     "caption covers > 5 % of body box (8 %)"
+    ],
+    "dmid": 13.0
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 7,
+   "label": "Sheriff",
+   "measure_frame": 880,
+   "H1": 338,
+   "shot": {
+    "n": 9,
+    "start_f": 861,
+    "end_f": 938
+   },
+   "identity": {
+    "frame": 879,
+    "cost": 0.043,
+    "w_half": 163,
+    "cx_half": 265.5,
+    "used_xB": true,
+    "H_ref": 338,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 5,
+   "eligible_frames": 3,
+   "frame1": {
+    "frame": 879,
+    "w_half": 163,
+    "box_full": [
+     368,
+     742,
+     694,
+     994
+    ],
+    "fails": [],
+    "dmid": 20.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 9,
+   "label": "Tow-truck guy",
+   "measure_frame": 1040,
+   "H1": 250,
+   "shot": {
+    "n": 10,
+    "start_f": 939,
+    "end_f": 1069
+   },
+   "identity": {
+    "frame": 1039,
+    "cost": 0.099,
+    "w_half": 118,
+    "cx_half": 288.0,
+    "used_xB": true,
+    "H_ref": 250,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 10,
+   "eligible_frames": 3,
+   "frame1": {
+    "frame": 1053,
+    "w_half": 116,
+    "box_full": [
+     450,
+     1006,
+     682,
+     1176
+    ],
+    "fails": [],
+    "dmid": 49.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 10,
+   "label": "Deputy",
+   "measure_frame": 1095,
+   "H1": 166,
+   "shot": {
+    "n": 11,
+    "start_f": 1070,
+    "end_f": 1122
+   },
+   "identity": {
+    "frame": 1086,
+    "cost": 0.154,
+    "w_half": 76,
+    "cx_half": 440.0,
+    "used_xB": true,
+    "H_ref": 166,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 1,
+   "eligible_frames": 1,
+   "frame1": {
+    "frame": 1086,
+    "w_half": 76,
+    "box_full": [
+     804,
+     768,
+     956,
+     874
+    ],
+    "fails": [],
+    "dmid": 10.0
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 11,
+   "label": "Sheriff",
+   "measure_frame": 1135,
+   "H1": 246,
+   "shot": {
+    "n": 12,
+    "start_f": 1123,
+    "end_f": 1206
+   },
+   "identity": {
+    "frame": 1151,
+    "cost": 3.102,
+    "w_half": 210,
+    "cx_half": 112.0,
+    "used_xB": true,
+    "H_ref": 246,
+    "ok": false
+   },
+   "status": "partial body",
+   "tracked_frames": 3,
+   "eligible_frames": 0,
+   "frame1": {
+    "frame": 1151,
+    "w_half": 210,
+    "box_full": [
+     14,
+     880,
+     434,
+     1110
+    ],
+    "fails": [
+     "body box leaves frame"
+    ],
+    "dmid": 13.5
+   },
+   "frame2": null,
+   "rule": "no eligible frame: largest tracked head; failed tests listed"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 12,
+   "label": "C2 Sheriff",
+   "measure_frame": 1560,
+   "H1": 338,
+   "shot": {
+    "n": 17,
+    "start_f": 1553,
+    "end_f": 1638
+   },
+   "identity": {
+    "frame": 1559,
+    "cost": 0.11,
+    "w_half": 153,
+    "cx_half": 272.5,
+    "used_xB": true,
+    "H_ref": 338,
+    "ok": true
+   },
+   "status": "full body",
+   "tracked_frames": 12,
+   "eligible_frames": 4,
+   "frame1": {
+    "frame": 1561,
+    "w_half": 154,
+    "box_full": [
+     392,
+     810,
+     700,
+     1030
+    ],
+    "fails": [],
+    "dmid": 34.5
+   },
+   "frame2": null,
+   "rule": "largest tracked head among eligible frames of the shot (eligible = head inside frame, body box 3.6H x 2.4H inside frame, no other head or caption in it)"
+  },
+  {
+   "video": "24_aD73kaL_PtY",
+   "id": 13,
+   "label": "C1 POV driver (hands only)",
+   "measure_frame": 1660,
+   "H1": null,
+   "shot": {
+    "n": 18,
+    "start_f": 1639,
+    "end_f": 1743
+   },
+   "status": "not selectable",
+   "why": "no head disc detected in shot"
+  }
+ ]
+}

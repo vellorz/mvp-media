@@ -1,0 +1,4 @@
+join_index,recorded_start,recorded_len,auto_start,auto_len,residual,flag,differs_gt2,contrast,why,type
+5,567,7,566,8,9.3,ok,no,82.93,,shape-matched dissolve
+11,1005,5,1004,8,4.25,low,yes,80.04,frame B not clean (median w after B = 1.07),dissolve
+12,1038,6,1038,7,7.65,ok,no,77.2,,shape-matched dissolve

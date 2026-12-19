@@ -1,0 +1,20 @@
+start_frame,len_f,type
+283,4,dissolve
+361,9,match dissolve
+517,6,dissolve
+657,6,match dissolve
+688,0,hard cut
+733,0,hard cut
+816,0,hard cut
+861,0,hard cut
+939,0,hard cut
+1070,0,hard cut
+1123,0,hard cut
+1207,0,hard cut
+1301,7,iris
+1370,0,hard cut
+1474,0,hard cut
+1553,0,hard cut
+1639,0,hard cut
+1742,4,FG wipe
+1755,0,hard cut

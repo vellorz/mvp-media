@@ -1,0 +1,5354 @@
+{
+ "tool": "s1",
+ "n_moves": 52,
+ "summary": {
+  "scale": {
+   "n": 52,
+   "ok": 47,
+   "rate": 90.4,
+   "mark": 90,
+   "mark_source": "definitions v5",
+   "passed": true
+  },
+  "roll": {
+   "n": 52,
+   "ok": 52,
+   "rate": 100.0,
+   "mark": 90,
+   "mark_source": "definitions v5",
+   "passed": true
+  },
+  "pan": {
+   "n": 52,
+   "ok": 52,
+   "rate": 100.0,
+   "mark": 90,
+   "mark_source": "definitions v5",
+   "passed": true
+  },
+  "tilt": {
+   "n": 52,
+   "ok": 51,
+   "rate": 98.1,
+   "mark": 90,
+   "mark_source": "definitions v5",
+   "passed": true
+  },
+  "ranking": {
+   "n": 40,
+   "ok": 30,
+   "rate": 75.0,
+   "mark": 90,
+   "mark_source": "definitions v5",
+   "passed": false
+  },
+  "far.dx": {
+   "n": 52,
+   "ok": 52,
+   "rate": 100.0,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": true
+  },
+  "far.dy": {
+   "n": 52,
+   "ok": 51,
+   "rate": 98.1,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": true
+  },
+  "far.scale": {
+   "n": 52,
+   "ok": 49,
+   "rate": 94.2,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": true
+  },
+  "char.dx": {
+   "n": 52,
+   "ok": 48,
+   "rate": 92.3,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": true
+  },
+  "char.dy": {
+   "n": 52,
+   "ok": 50,
+   "rate": 96.2,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": true
+  },
+  "char.scale": {
+   "n": 52,
+   "ok": 47,
+   "rate": 90.4,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": true
+  },
+  "near.dx": {
+   "n": 52,
+   "ok": 48,
+   "rate": 92.3,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": true
+  },
+  "near.dy": {
+   "n": 52,
+   "ok": 48,
+   "rate": 92.3,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": true
+  },
+  "near.scale": {
+   "n": 52,
+   "ok": 44,
+   "rate": 84.6,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": false
+  },
+  "parallax": {
+   "n": 48,
+   "ok": 35,
+   "rate": 72.9,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": false
+  },
+  "depth_ratio": {
+   "n": 40,
+   "ok": 28,
+   "rate": 70.0,
+   "mark": 90,
+   "mark_source": "added (PREREG_camera3d, amendment T1-a)",
+   "passed": false
+  }
+ },
+ "by_type": {
+  "push-in": {
+   "scale": [
+    7,
+    8
+   ],
+   "roll": [
+    8,
+    8
+   ],
+   "pan": [
+    8,
+    8
+   ],
+   "tilt": [
+    8,
+    8
+   ],
+   "ranking": [
+    8,
+    8
+   ],
+   "far.dx": [
+    8,
+    8
+   ],
+   "far.dy": [
+    8,
+    8
+   ],
+   "far.scale": [
+    8,
+    8
+   ],
+   "char.dx": [
+    7,
+    8
+   ],
+   "char.dy": [
+    7,
+    8
+   ],
+   "char.scale": [
+    7,
+    8
+   ],
+   "near.dx": [
+    7,
+    8
+   ],
+   "near.dy": [
+    7,
+    8
+   ],
+   "near.scale": [
+    6,
+    8
+   ],
+   "parallax": [
+    5,
+    8
+   ],
+   "depth_ratio": [
+    7,
+    8
+   ]
+  },
+  "orbit": {
+   "scale": [
+    4,
+    4
+   ],
+   "roll": [
+    4,
+    4
+   ],
+   "pan": [
+    4,
+    4
+   ],
+   "tilt": [
+    4,
+    4
+   ],
+   "ranking": [
+    2,
+    4
+   ],
+   "far.dx": [
+    4,
+    4
+   ],
+   "far.dy": [
+    4,
+    4
+   ],
+   "far.scale": [
+    4,
+    4
+   ],
+   "char.dx": [
+    2,
+    4
+   ],
+   "char.dy": [
+    4,
+    4
+   ],
+   "char.scale": [
+    4,
+    4
+   ],
+   "near.dx": [
+    2,
+    4
+   ],
+   "near.dy": [
+    3,
+    4
+   ],
+   "near.scale": [
+    3,
+    4
+   ],
+   "parallax": [
+    4,
+    4
+   ],
+   "depth_ratio": [
+    0,
+    4
+   ]
+  },
+  "crash push": {
+   "scale": [
+    3,
+    4
+   ],
+   "roll": [
+    4,
+    4
+   ],
+   "pan": [
+    4,
+    4
+   ],
+   "tilt": [
+    4,
+    4
+   ],
+   "ranking": [
+    3,
+    4
+   ],
+   "far.dx": [
+    4,
+    4
+   ],
+   "far.dy": [
+    4,
+    4
+   ],
+   "far.scale": [
+    4,
+    4
+   ],
+   "char.dx": [
+    4,
+    4
+   ],
+   "char.dy": [
+    4,
+    4
+   ],
+   "char.scale": [
+    3,
+    4
+   ],
+   "near.dx": [
+    4,
+    4
+   ],
+   "near.dy": [
+    3,
+    4
+   ],
+   "near.scale": [
+    2,
+    4
+   ],
+   "parallax": [
+    2,
+    4
+   ],
+   "depth_ratio": [
+    2,
+    4
+   ]
+  },
+  "drift": {
+   "scale": [
+    2,
+    2
+   ],
+   "roll": [
+    2,
+    2
+   ],
+   "pan": [
+    2,
+    2
+   ],
+   "tilt": [
+    2,
+    2
+   ],
+   "ranking": [
+    1,
+    2
+   ],
+   "far.dx": [
+    2,
+    2
+   ],
+   "far.dy": [
+    2,
+    2
+   ],
+   "far.scale": [
+    2,
+    2
+   ],
+   "char.dx": [
+    2,
+    2
+   ],
+   "char.dy": [
+    2,
+    2
+   ],
+   "char.scale": [
+    2,
+    2
+   ],
+   "near.dx": [
+    1,
+    2
+   ],
+   "near.dy": [
+    2,
+    2
+   ],
+   "near.scale": [
+    2,
+    2
+   ],
+   "parallax": [
+    1,
+    2
+   ],
+   "depth_ratio": [
+    1,
+    2
+   ]
+  },
+  "push+pan": {
+   "scale": [
+    4,
+    4
+   ],
+   "roll": [
+    4,
+    4
+   ],
+   "pan": [
+    4,
+    4
+   ],
+   "tilt": [
+    4,
+    4
+   ],
+   "ranking": [
+    4,
+    4
+   ],
+   "far.dx": [
+    4,
+    4
+   ],
+   "far.dy": [
+    4,
+    4
+   ],
+   "far.scale": [
+    4,
+    4
+   ],
+   "char.dx": [
+    4,
+    4
+   ],
+   "char.dy": [
+    4,
+    4
+   ],
+   "char.scale": [
+    4,
+    4
+   ],
+   "near.dx": [
+    4,
+    4
+   ],
+   "near.dy": [
+    4,
+    4
+   ],
+   "near.scale": [
+    3,
+    4
+   ],
+   "parallax": [
+    4,
+    4
+   ],
+   "depth_ratio": [
+    4,
+    4
+   ]
+  },
+  "truck": {
+   "scale": [
+    4,
+    4
+   ],
+   "roll": [
+    4,
+    4
+   ],
+   "pan": [
+    4,
+    4
+   ],
+   "tilt": [
+    4,
+    4
+   ],
+   "ranking": [
+    2,
+    4
+   ],
+   "far.dx": [
+    4,
+    4
+   ],
+   "far.dy": [
+    4,
+    4
+   ],
+   "far.scale": [
+    4,
+    4
+   ],
+   "char.dx": [
+    3,
+    4
+   ],
+   "char.dy": [
+    4,
+    4
+   ],
+   "char.scale": [
+    4,
+    4
+   ],
+   "near.dx": [
+    4,
+    4
+   ],
+   "near.dy": [
+    4,
+    4
+   ],
+   "near.scale": [
+    4,
+    4
+   ],
+   "parallax": [
+    2,
+    4
+   ],
+   "depth_ratio": [
+    2,
+    4
+   ]
+  },
+  "tilt": {
+   "scale": [
+    4,
+    4
+   ],
+   "roll": [
+    4,
+    4
+   ],
+   "pan": [
+    4,
+    4
+   ],
+   "tilt": [
+    3,
+    4
+   ],
+   "ranking": [
+    0,
+    0
+   ],
+   "far.dx": [
+    4,
+    4
+   ],
+   "far.dy": [
+    3,
+    4
+   ],
+   "far.scale": [
+    4,
+    4
+   ],
+   "char.dx": [
+    4,
+    4
+   ],
+   "char.dy": [
+    3,
+    4
+   ],
+   "char.scale": [
+    4,
+    4
+   ],
+   "near.dx": [
+    4,
+    4
+   ],
+   "near.dy": [
+    3,
+    4
+   ],
+   "near.scale": [
+    4,
+    4
+   ],
+   "parallax": [
+    4,
+    4
+   ],
+   "depth_ratio": [
+    0,
+    0
+   ]
+  },
+  "pull-out": {
+   "scale": [
+    5,
+    8
+   ],
+   "roll": [
+    8,
+    8
+   ],
+   "pan": [
+    8,
+    8
+   ],
+   "tilt": [
+    8,
+    8
+   ],
+   "ranking": [
+    5,
+    8
+   ],
+   "far.dx": [
+    8,
+    8
+   ],
+   "far.dy": [
+    8,
+    8
+   ],
+   "far.scale": [
+    5,
+    8
+   ],
+   "char.dx": [
+    8,
+    8
+   ],
+   "char.dy": [
+    8,
+    8
+   ],
+   "char.scale": [
+    5,
+    8
+   ],
+   "near.dx": [
+    8,
+    8
+   ],
+   "near.dy": [
+    8,
+    8
+   ],
+   "near.scale": [
+    7,
+    8
+   ],
+   "parallax": [
+    4,
+    8
+   ],
+   "depth_ratio": [
+    6,
+    8
+   ]
+  },
+  "roll": {
+   "scale": [
+    4,
+    4
+   ],
+   "roll": [
+    4,
+    4
+   ],
+   "pan": [
+    4,
+    4
+   ],
+   "tilt": [
+    4,
+    4
+   ],
+   "ranking": [
+    0,
+    0
+   ],
+   "far.dx": [
+    4,
+    4
+   ],
+   "far.dy": [
+    4,
+    4
+   ],
+   "far.scale": [
+    4,
+    4
+   ],
+   "char.dx": [
+    4,
+    4
+   ],
+   "char.dy": [
+    4,
+    4
+   ],
+   "char.scale": [
+    4,
+    4
+   ],
+   "near.dx": [
+    4,
+    4
+   ],
+   "near.dy": [
+    4,
+    4
+   ],
+   "near.scale": [
+    4,
+    4
+   ],
+   "parallax": [
+    0,
+    0
+   ],
+   "depth_ratio": [
+    0,
+    0
+   ]
+  },
+  "pan": {
+   "scale": [
+    4,
+    4
+   ],
+   "roll": [
+    4,
+    4
+   ],
+   "pan": [
+    4,
+    4
+   ],
+   "tilt": [
+    4,
+    4
+   ],
+   "ranking": [
+    0,
+    0
+   ],
+   "far.dx": [
+    4,
+    4
+   ],
+   "far.dy": [
+    4,
+    4
+   ],
+   "far.scale": [
+    4,
+    4
+   ],
+   "char.dx": [
+    4,
+    4
+   ],
+   "char.dy": [
+    4,
+    4
+   ],
+   "char.scale": [
+    4,
+    4
+   ],
+   "near.dx": [
+    4,
+    4
+   ],
+   "near.dy": [
+    4,
+    4
+   ],
+   "near.scale": [
+    4,
+    4
+   ],
+   "parallax": [
+    4,
+    4
+   ],
+   "depth_ratio": [
+    0,
+    0
+   ]
+  },
+  "crane": {
+   "scale": [
+    4,
+    4
+   ],
+   "roll": [
+    4,
+    4
+   ],
+   "pan": [
+    4,
+    4
+   ],
+   "tilt": [
+    4,
+    4
+   ],
+   "ranking": [
+    3,
+    4
+   ],
+   "far.dx": [
+    4,
+    4
+   ],
+   "far.dy": [
+    4,
+    4
+   ],
+   "far.scale": [
+    4,
+    4
+   ],
+   "char.dx": [
+    4,
+    4
+   ],
+   "char.dy": [
+    4,
+    4
+   ],
+   "char.scale": [
+    4,
+    4
+   ],
+   "near.dx": [
+    4,
+    4
+   ],
+   "near.dy": [
+    4,
+    4
+   ],
+   "near.scale": [
+    4,
+    4
+   ],
+   "parallax": [
+    4,
+    4
+   ],
+   "depth_ratio": [
+    4,
+    4
+   ]
+  },
+  "push+roll": {
+   "scale": [
+    2,
+    2
+   ],
+   "roll": [
+    2,
+    2
+   ],
+   "pan": [
+    2,
+    2
+   ],
+   "tilt": [
+    2,
+    2
+   ],
+   "ranking": [
+    2,
+    2
+   ],
+   "far.dx": [
+    2,
+    2
+   ],
+   "far.dy": [
+    2,
+    2
+   ],
+   "far.scale": [
+    2,
+    2
+   ],
+   "char.dx": [
+    2,
+    2
+   ],
+   "char.dy": [
+    2,
+    2
+   ],
+   "char.scale": [
+    2,
+    2
+   ],
+   "near.dx": [
+    2,
+    2
+   ],
+   "near.dy": [
+    2,
+    2
+   ],
+   "near.scale": [
+    1,
+    2
+   ],
+   "parallax": [
+    1,
+    2
+   ],
+   "depth_ratio": [
+    2,
+    2
+   ]
+  }
+ },
+ "rows": [
+  {
+   "clip": "s51",
+   "type": "push-in",
+   "a": 13,
+   "b": 95,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.4272262690593063,
+    1.446316
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.002173093756121025,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -0.02289976469230455,
+    0.046044
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.13527346665333914,
+    -0.204897
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -0.02289976469230455,
+    0.046044
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.13527346665333914,
+    -0.204897
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.1194940091201195,
+    1.114629
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -0.11494826191156765,
+    0.17806
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.20711465784000183,
+    -0.781327
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.4272262690593063,
+    1.446316
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -0.8642134148359277,
+    1.267112
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.8200210711412836,
+    -4.839783
+   ],
+   "near.scale": false,
+   "near.scale_val": [
+    3.936539105432179,
+    4.383519
+   ],
+   "parallax": false,
+   "parallax_val": [
+    12.131915512764106,
+    13.66441
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.990493051304214,
+    7.5
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s51",
+   "type": "orbit",
+   "a": 113,
+   "b": 167,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0197745742138793,
+    1.037227
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.032803310727272474,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -22.814018470273563,
+    -19.132255
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.08086108345263317,
+    -0.141529
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -22.814018470273563,
+    -19.132255
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.08086108345263317,
+    -0.141529
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0196486723198501,
+    1.020718
+   ],
+   "char.dx": false,
+   "char.dx_val": [
+    -19.66544507492026,
+    -28.932401
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.2401090322346337,
+    -0.221143
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0197745742138793,
+    1.037227
+   ],
+   "near.dx": false,
+   "near.dx_val": [
+    40.91324981277222,
+    -51.959478
+   ],
+   "near.dy": false,
+   "near.dy_val": [
+    -6.4016454245783905,
+    -0.407976
+   ],
+   "near.scale": false,
+   "near.scale_val": [
+    1.0196100620617696,
+    1.077104
+   ],
+   "parallax": true,
+   "parallax_val": [
+    2.7444359896235273,
+    2.60389
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    294.8362585952194,
+    7.5
+   ],
+   "ranking": false,
+   "ranking_val": {
+    "far": 3,
+    "char": 1,
+    "near": 1
+   }
+  },
+  {
+   "clip": "s51",
+   "type": "crash push",
+   "a": 187,
+   "b": 197,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.285535858792711,
+    1.319585
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.015338539950750255,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -0.021828274055590353,
+    0.005567
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.005540818570419029,
+    -0.026338
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -0.021828274055590353,
+    0.005567
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.005540818570419029,
+    -0.026338
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.090298894724437,
+    1.087812
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -0.4485511009459565,
+    0.020162
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.2382275389774217,
+    -0.094437
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.285535858792711,
+    1.319585
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -1.2484391724093085,
+    0.094403
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.6739537124420458,
+    -0.417749
+   ],
+   "near.scale": false,
+   "near.scale_val": [
+    1.651648573571283,
+    2.535243
+   ],
+   "parallax": false,
+   "parallax_val": [
+    5.835120448063635,
+    11.05408
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    4.766410728815536,
+    7.5
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s51",
+   "type": "drift",
+   "a": 215,
+   "b": 246,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0204505558282138,
+    1.022028
+   ],
+   "roll": true,
+   "roll_val": [
+    0.032883105751920653,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    1.2743454517042168,
+    1.227572
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.03625126457346065,
+    0.04048
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    1.2743454517042168,
+    1.227572
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.03625126457346065,
+    0.04048
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0063952057592267,
+    1.007236
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    3.8299307399210156,
+    3.736884
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.11784658856499894,
+    0.123187
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0204505558282138,
+    1.022028
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    9.413914364589195,
+    9.661975
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.2961404234828535,
+    0.318268
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0511184350144054,
+    1.056959
+   ],
+   "parallax": true,
+   "parallax_val": [
+    7.3133353640868854,
+    7.6859
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    7.666204224030198,
+    7.5
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s51",
+   "type": "push+pan",
+   "a": 263,
+   "b": 331,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.2683677501468367,
+    1.262068
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.12633438322832538,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    11.76548556370134,
+    11.599757
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.17309364563109497,
+    -0.120429
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    11.76548556370134,
+    11.599757
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.17309364563109497,
+    -0.120429
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0833468090393201,
+    1.077303
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    11.590630182036882,
+    11.650653
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.48588572781588607,
+    -0.438201
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.2683677501468367,
+    1.262068
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    10.997481709549632,
+    12.04053
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -1.6863105612946208,
+    -1.750321
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.9787547371893184,
+    2.057138
+   ],
+   "parallax": true,
+   "parallax_val": [
+    2.9255333547466926,
+    3.15756
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.616636486950359,
+    7.5
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s51",
+   "type": "truck",
+   "a": 351,
+   "b": 389,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0005130355448937,
+    1.001833
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.011510528942687255,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -2.498725341196493,
+    -2.279583
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.03009764900884449,
+    0.01522
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -2.498725341196493,
+    -2.279583
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.03009764900884449,
+    0.01522
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0005130355448937,
+    1.00061
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -2.498725341196493,
+    -6.845477
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.03009764900884449,
+    0.045704
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0005130355448937,
+    1.001833
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -16.807983152583528,
+    -17.151657
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.1687232412634761,
+    0.114513
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0026706986572163,
+    1.004595
+   ],
+   "parallax": false,
+   "parallax_val": [
+    6.726422804830684,
+    7.50076
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    5.1130843501136445,
+    7.5
+   ],
+   "ranking": false,
+   "ranking_val": {
+    "far": 1,
+    "char": 1,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s51",
+   "type": "tilt",
+   "a": 409,
+   "b": 441,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0046379585683165,
+    1.002743
+   ],
+   "roll": true,
+   "roll_val": [
+    0.001802944566526896,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.2242361449675017,
+    0.147297
+   ],
+   "tilt": true,
+   "tilt_val": [
+    5.188662899988164,
+    5.664486
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.2242361449675017,
+    0.147297
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    5.188662899988164,
+    5.664486
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0046379585683165,
+    1.002743
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.2242361449675017,
+    0.147297
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    5.188662899988164,
+    5.664486
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0046379585683165,
+    1.002743
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.2242361449675017,
+    0.147297
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    5.188662899988164,
+    5.664486
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0046379585683165,
+    1.002743
+   ],
+   "parallax": true,
+   "parallax_val": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "clip": "s51",
+   "type": "pull-out",
+   "a": 460,
+   "b": 514,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    0.7394969090680872,
+    0.73151
+   ],
+   "roll": true,
+   "roll_val": [
+    0.06020483355705928,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -0.32443730769900697,
+    -0.315153
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.06400676151046744,
+    -0.025472
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -0.32443730769900697,
+    -0.315153
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.06400676151046744,
+    -0.025472
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    0.8873122885919689,
+    0.890913
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -0.7331608139558015,
+    -0.777981
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.060536786677746576,
+    -0.063096
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    0.7394969090680872,
+    0.73151
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -1.3344565572881535,
+    -1.390652
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.055616415894033835,
+    -0.113294
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.5220408982830125,
+    0.521944
+   ],
+   "parallax": true,
+   "parallax_val": [
+    5.434133501172705,
+    5.62712
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    7.207840314130723,
+    7.5
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s51",
+   "type": "roll",
+   "a": 533,
+   "b": 556,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    0.9999604676297742,
+    1.0
+   ],
+   "roll": true,
+   "roll_val": [
+    7.410838537427327,
+    7.40365
+   ],
+   "pan": true,
+   "pan_val": [
+    -0.003445333710961525,
+    -0.0
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.0006179369226266829,
+    0.0
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -0.003445333710961525,
+    -0.0
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.0006179369226266829,
+    0.0
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    0.9999604676297742,
+    1.0
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -0.003445333710961525,
+    -0.0
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.0006179369226266829,
+    0.0
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    0.9999604676297742,
+    1.0
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -0.003445333710961525,
+    -0.0
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.0006179369226266829,
+    0.0
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.9999604676297742,
+    1.0
+   ]
+  },
+  {
+   "clip": "s51",
+   "type": "pan",
+   "a": 573,
+   "b": 604,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0231062223446035,
+    1.016675
+   ],
+   "roll": true,
+   "roll_val": [
+    0.13818159716477674,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -16.759364918626368,
+    -16.505997
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.14308218917610324,
+    0.095226
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -16.759364918626368,
+    -16.505997
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.14308218917610324,
+    0.095226
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0231062223446035,
+    1.016675
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -16.759364918626368,
+    -16.505997
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.14308218917610324,
+    0.095226
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0231062223446035,
+    1.016675
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -16.759364918626368,
+    -16.505997
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.14308218917610324,
+    0.095226
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0231062223446035,
+    1.016675
+   ],
+   "parallax": true,
+   "parallax_val": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "clip": "s51",
+   "type": "crane",
+   "a": 625,
+   "b": 651,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0024964497835074,
+    1.002849
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.0002499547087372215,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.02888325282354058,
+    0.02725
+   ],
+   "tilt": true,
+   "tilt_val": [
+    1.269520123655159,
+    1.215899
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.02888325282354058,
+    0.02725
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    1.269520123655159,
+    1.215899
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.001023594524496,
+    1.000948
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.08390730917229634,
+    0.081839
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    3.709871086075959,
+    3.651639
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0024964497835074,
+    1.002849
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.20545641090281894,
+    0.205097
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    9.10309215369736,
+    9.151349
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0058827182041359,
+    1.007147
+   ],
+   "parallax": true,
+   "parallax_val": [
+    7.160750015753826,
+    7.50138
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.074903301620277,
+    7.5
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s51",
+   "type": "pull-out",
+   "a": 668,
+   "b": 730,
+   "status": "ok",
+   "scale": false,
+   "scale_val": [
+    0.751105504478336,
+    0.585495
+   ],
+   "roll": true,
+   "roll_val": [
+    0.29803012712907284,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.11010285074194018,
+    -0.164573
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -1.0412164719910006,
+    -0.314309
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.11010285074194018,
+    -0.164573
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -1.0412164719910006,
+    -0.314309
+   ],
+   "far.scale": false,
+   "far.scale_val": [
+    0.751105504478336,
+    0.808863
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.11010285074194018,
+    -0.357927
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -1.0412164719910006,
+    -0.690961
+   ],
+   "char.scale": false,
+   "char.scale_val": [
+    0.751105504478336,
+    0.585495
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -0.6181566091723417,
+    -0.552827
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.9026523123343821,
+    -1.078222
+   ],
+   "near.scale": false,
+   "near.scale_val": [
+    0.32474839614369955,
+    0.361735
+   ],
+   "parallax": false,
+   "parallax_val": [
+    3.8758011369458383,
+    4.79274
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.267412799744021,
+    7.5
+   ],
+   "ranking": false,
+   "ranking_val": {
+    "far": 1,
+    "char": 1,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s51",
+   "type": "push-in",
+   "a": 748,
+   "b": 800,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.2110924316755,
+    1.209544
+   ],
+   "roll": true,
+   "roll_val": [
+    0.01729358654188985,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.05148833150860389,
+    0.045756
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.05032644138990368,
+    0.067596
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.05148833150860389,
+    0.045756
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.05032644138990368,
+    0.067596
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0637269886274865,
+    1.061274
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.26939905636668177,
+    0.15615
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.19714064080694982,
+    0.229047
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.2110924316755,
+    1.209544
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.9629335429744507,
+    0.565254
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.6643788541999502,
+    0.806728
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.6801822378240374,
+    1.764568
+   ],
+   "parallax": false,
+   "parallax_val": [
+    8.41234000309234,
+    9.54728
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.75715351089435,
+    7.5
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s52",
+   "type": "crane",
+   "a": 13,
+   "b": 38,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    0.9991427990401212,
+    0.999924
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.012941467506810984,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.03504875494041084,
+    0.032801
+   ],
+   "tilt": true,
+   "tilt_val": [
+    2.671562673247987,
+    2.541582
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.03504875494041084,
+    0.032801
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    2.671562673247987,
+    2.541582
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    0.9997361418792613,
+    0.999977
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.1043054577339338,
+    0.109335
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    8.434539622554631,
+    8.471685
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    0.9991427990401212,
+    0.999924
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.24739662591168063,
+    0.262387
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    20.26922813051141,
+    20.330827
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.9969858299872765,
+    0.999818
+   ],
+   "parallax": true,
+   "parallax_val": [
+    7.598616427088167,
+    7.99996
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.561961918235537,
+    8.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s52",
+   "type": "push-in",
+   "a": 58,
+   "b": 131,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.393671302813026,
+    1.451344
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.0017832279607135717,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -0.38289857657471454,
+    -0.382599
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.0641189711160095,
+    0.045867
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -0.38289857657471454,
+    -0.382599
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.0641189711160095,
+    0.045867
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.104360421452869,
+    1.102893
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -1.735063845356506,
+    -1.671761
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.6162843564598752,
+    0.199339
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.393671302813026,
+    1.451344
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -13.222770962612836,
+    -10.596765
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    5.2801543186316025,
+    1.214824
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    3.8527524189642026,
+    3.942738
+   ],
+   "parallax": true,
+   "parallax_val": [
+    13.697792468006703,
+    14.02909
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    7.837636229516227,
+    8.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s52",
+   "type": "roll",
+   "a": 150,
+   "b": 174,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.000020231501376,
+    1.0
+   ],
+   "roll": true,
+   "roll_val": [
+    -3.668631867965717,
+    -3.66705
+   ],
+   "pan": true,
+   "pan_val": [
+    0.0021089625331716924,
+    -0.0
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.0016995615152974135,
+    -0.0
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.0021089625331716924,
+    -0.0
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.0016995615152974135,
+    -0.0
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.000020231501376,
+    1.0
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.0021089625331716924,
+    -0.0
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.0016995615152974135,
+    -0.0
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.000020231501376,
+    1.0
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.0021089625331716924,
+    -0.0
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.0016995615152974135,
+    -0.0
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.000020231501376,
+    1.0
+   ]
+  },
+  {
+   "clip": "s52",
+   "type": "push+pan",
+   "a": 195,
+   "b": 247,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.3277213026965535,
+    1.338022
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.04616783886444528,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -8.527125362763044,
+    -8.505006
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.16899458424617228,
+    0.168722
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -8.527125362763044,
+    -8.505006
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.16899458424617228,
+    0.168722
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0873839797911524,
+    1.084523
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -8.8393059839018,
+    -8.861654
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.5959055058619475,
+    0.498042
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.3277213026965535,
+    1.338022
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -10.34222243793422,
+    -10.63994
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    2.472602136551198,
+    1.98515
+   ],
+   "near.scale": false,
+   "near.scale_val": [
+    2.3827764797552633,
+    2.5178
+   ],
+   "parallax": true,
+   "parallax_val": [
+    4.789912647605107,
+    5.14177
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    7.461068007690326,
+    8.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s52",
+   "type": "pan",
+   "a": 267,
+   "b": 286,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0086443497336803,
+    1.008691
+   ],
+   "roll": true,
+   "roll_val": [
+    0.10027711592060295,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -15.010895289322542,
+    -15.021506
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.12937248279385472,
+    -0.129101
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -15.010895289322542,
+    -15.021506
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.12937248279385472,
+    -0.129101
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0086443497336803,
+    1.008691
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -15.010895289322542,
+    -15.021506
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.12937248279385472,
+    -0.129101
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0086443497336803,
+    1.008691
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -15.010895289322542,
+    -15.021506
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.12937248279385472,
+    -0.129101
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0086443497336803,
+    1.008691
+   ],
+   "parallax": true,
+   "parallax_val": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "clip": "s52",
+   "type": "truck",
+   "a": 306,
+   "b": 352,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0006773402462714,
+    1.002005
+   ],
+   "roll": true,
+   "roll_val": [
+    0.040240648455621184,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -3.9161463774092806,
+    -2.692417
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.030446105100476,
+    0.013205
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -3.9161463774092806,
+    -2.692417
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.030446105100476,
+    0.013205
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0006773402462714,
+    1.000601
+   ],
+   "char.dx": false,
+   "char.dx_val": [
+    -3.9161463774092806,
+    -8.984817
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.030446105100476,
+    0.044068
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0006773402462714,
+    1.002005
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -21.147235059475296,
+    -21.612177
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.0899889702565441,
+    0.106002
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.003352065670595,
+    1.004827
+   ],
+   "parallax": false,
+   "parallax_val": [
+    5.398888570301238,
+    8.00071
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    4.831551445908944,
+    8.0
+   ],
+   "ranking": false,
+   "ranking_val": {
+    "far": 1,
+    "char": 1,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s52",
+   "type": "crash push",
+   "a": 371,
+   "b": 378,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.172010545843417,
+    1.172109
+   ],
+   "roll": true,
+   "roll_val": [
+    0.016802116514375888,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.19422135271995516,
+    0.183006
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.05758155492648243,
+    -0.058008
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.19422135271995516,
+    0.183006
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.05758155492648243,
+    -0.058008
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0455035631791105,
+    1.046077
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.6327438284317829,
+    0.68267
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.18931221008225899,
+    -0.215744
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.172010545843417,
+    1.172109
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    2.015708946235851,
+    2.150586
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.6047887006037082,
+    -0.673561
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.570951668412596,
+    1.544337
+   ],
+   "parallax": true,
+   "parallax_val": [
+    10.142586298314917,
+    9.65418
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    8.351669367153585,
+    8.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s52",
+   "type": "push+roll",
+   "a": 393,
+   "b": 440,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.2522762885836662,
+    1.255803
+   ],
+   "roll": true,
+   "roll_val": [
+    -5.251143726219319,
+    -5.25786
+   ],
+   "pan": true,
+   "pan_val": [
+    0.19891638714562357,
+    0.183923
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.10582487977690272,
+    0.097252
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.19891638714562357,
+    0.183923
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.10582487977690272,
+    0.097252
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0679463294285771,
+    1.065086
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.761801612680794,
+    0.721224
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.4164162005381833,
+    0.379555
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.2522762885836662,
+    1.255803
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    2.441660093075421,
+    2.674387
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    1.3433278960910577,
+    1.382541
+   ],
+   "near.scale": false,
+   "near.scale_val": [
+    1.802401644463737,
+    1.956508
+   ],
+   "parallax": false,
+   "parallax_val": [
+    8.969464311989308,
+    10.64567
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.997807844584621,
+    8.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s52",
+   "type": "orbit",
+   "a": 457,
+   "b": 507,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0589184077840936,
+    1.103157
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.4905406573277703,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    45.17827967152018,
+    42.261712
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.32638554528077773,
+    -0.282993
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    45.17827967152018,
+    42.261712
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.32638554528077773,
+    -0.282993
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0589184077840936,
+    1.051246
+   ],
+   "char.dx": false,
+   "char.dx_val": [
+    45.17827967152018,
+    67.477957
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.32638554528077773,
+    -0.483428
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0589184077840936,
+    1.103157
+   ],
+   "near.dx": false,
+   "near.dx_val": [
+    138.06998036071022,
+    124.376938
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -1.127170358539254,
+    -0.899514
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.2469343246458466,
+    1.225571
+   ],
+   "parallax": true,
+   "parallax_val": [
+    2.6927435301729705,
+    2.61332
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    5.810366355037843,
+    8.0
+   ],
+   "ranking": false,
+   "ranking_val": {
+    "far": 1,
+    "char": 1,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s52",
+   "type": "pull-out",
+   "a": 526,
+   "b": 571,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    0.6101154093952126,
+    0.607304
+   ],
+   "roll": true,
+   "roll_val": [
+    0.01968259551036244,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.43239191695726553,
+    0.46933
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.09878188233885274,
+    0.200698
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.43239191695726553,
+    0.46933
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.09878188233885274,
+    0.200698
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    0.8342058119086329,
+    0.837287
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    1.0741141332753117,
+    1.135106
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.43202895384938006,
+    0.487728
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    0.6101154093952126,
+    0.607304
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    1.697659799696754,
+    1.758875
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.7554619288968094,
+    0.759093
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.3923802682448363,
+    0.392718
+   ],
+   "parallax": true,
+   "parallax_val": [
+    5.16383076425326,
+    5.26223
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    7.789053833017706,
+    8.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s52",
+   "type": "tilt",
+   "a": 586,
+   "b": 603,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0078735568196064,
+    1.007961
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.00021396805028253577,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.1770123298810286,
+    0.17031
+   ],
+   "tilt": true,
+   "tilt_val": [
+    9.566342072072018,
+    9.585938
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.1770123298810286,
+    0.17031
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    9.566342072072018,
+    9.585938
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0078735568196064,
+    1.007961
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.1770123298810286,
+    0.17031
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    9.566342072072018,
+    9.585938
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0078735568196064,
+    1.007961
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.1770123298810286,
+    0.17031
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    9.566342072072018,
+    9.585938
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0078735568196064,
+    1.007961
+   ],
+   "parallax": true,
+   "parallax_val": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "clip": "s52",
+   "type": "push-in",
+   "a": 621,
+   "b": 660,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.3093302438058034,
+    1.312503
+   ],
+   "roll": true,
+   "roll_val": [
+    0.01345472344221234,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.23957189638969742,
+    0.212288
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.0550752960662256,
+    0.078713
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.23957189638969742,
+    0.212288
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.0550752960662256,
+    0.078713
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0767661199969236,
+    1.076895
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.8556663354974918,
+    0.860912
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.3082053698432988,
+    0.317709
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.3093302438058034,
+    1.312503
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    3.6547328977591347,
+    3.645075
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    1.4568840925230593,
+    1.317177
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    2.3657676683792186,
+    2.33553
+   ],
+   "parallax": true,
+   "parallax_val": [
+    11.648775426867838,
+    11.45611
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    8.098891825289657,
+    8.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s52",
+   "type": "pull-out",
+   "a": 680,
+   "b": 723,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    0.5644064006146087,
+    0.562454
+   ],
+   "roll": true,
+   "roll_val": [
+    0.038417730563118646,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.26726714131293056,
+    0.308803
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.045152045823323064,
+    0.091932
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.26726714131293056,
+    0.308803
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.045152045823323064,
+    0.091932
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    0.8052180249818254,
+    0.810437
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.6867876642545483,
+    0.71445
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.1676747230334049,
+    0.213633
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    0.5644064006146087,
+    0.562454
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    1.0536792531816117,
+    1.063795
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.35328521776281246,
+    0.319284
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.35380272659145584,
+    0.349815
+   ],
+   "parallax": true,
+   "parallax_val": [
+    4.796036327259375,
+    4.99698
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    7.547201812033319,
+    8.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "push-in",
+   "a": 9,
+   "b": 78,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.4926874031386093,
+    1.481007
+   ],
+   "roll": true,
+   "roll_val": [
+    0.020565598988691293,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -0.31673993501655145,
+    -0.391002
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.13410758823768631,
+    0.196649
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -0.31673993501655145,
+    -0.391002
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.13410758823768631,
+    0.196649
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.1149467604316576,
+    1.115984
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -1.4143861879173132,
+    -1.617901
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.43753234502773347,
+    0.809239
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.4926874031386093,
+    1.481007
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -8.409561906348637,
+    -9.549339
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    2.380462214383622,
+    4.599789
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    3.9001864333856076,
+    3.8816
+   ],
+   "parallax": true,
+   "parallax_val": [
+    12.50494789552906,
+    12.36817
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    7.2114004681758415,
+    7.14286
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "pan",
+   "a": 96,
+   "b": 131,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.006936133902664,
+    1.008628
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.2377045012302582,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -17.999265506884406,
+    -18.285343
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.0647538664442789,
+    0.102806
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -17.999265506884406,
+    -18.285343
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.0647538664442789,
+    0.102806
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.006936133902664,
+    1.008628
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -17.999265506884406,
+    -18.285343
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.0647538664442789,
+    0.102806
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.006936133902664,
+    1.008628
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -17.999265506884406,
+    -18.285343
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.0647538664442789,
+    0.102806
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.006936133902664,
+    1.008628
+   ],
+   "parallax": true,
+   "parallax_val": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "clip": "s53",
+   "type": "pull-out",
+   "a": 147,
+   "b": 191,
+   "status": "ok",
+   "scale": false,
+   "scale_val": [
+    0.8067563739465866,
+    0.690733
+   ],
+   "roll": true,
+   "roll_val": [
+    0.0354869506968909,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    1.293679978414117,
+    0.506166
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.29263617954757254,
+    0.059081
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    1.293679978414117,
+    0.506166
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.29263617954757254,
+    0.059081
+   ],
+   "far.scale": false,
+   "far.scale_val": [
+    0.8067563739465866,
+    0.874545
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    1.293679978414117,
+    1.249552
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.29263617954757254,
+    0.146187
+   ],
+   "char.scale": false,
+   "char.scale_val": [
+    0.8067563739465866,
+    0.690733
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    2.2267539094068063,
+    2.044296
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.07497724324102488,
+    0.239754
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.49060276664517377,
+    0.494799
+   ],
+   "parallax": false,
+   "parallax_val": [
+    3.2417738630438953,
+    5.24702
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    4.330647295379808,
+    7.14286
+   ],
+   "ranking": false,
+   "ranking_val": {
+    "far": 1,
+    "char": 1,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "push-in",
+   "a": 207,
+   "b": 288,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.2345619892161728,
+    1.235762
+   ],
+   "roll": true,
+   "roll_val": [
+    0.008772838909797102,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.06913153540728621,
+    0.122999
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.10227047029320721,
+    0.079296
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.06913153540728621,
+    0.122999
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.10227047029320721,
+    0.079296
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.069136473275886,
+    1.065011
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.41557771609417515,
+    0.445573
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.2799985139811412,
+    0.286434
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.2345619892161728,
+    1.235762
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    1.5285540899426704,
+    1.457002
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.8513707770610955,
+    0.928107
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.7661274568965288,
+    1.77363
+   ],
+   "parallax": true,
+   "parallax_val": [
+    8.50714344792618,
+    9.09797
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.7067442355439635,
+    7.14286
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "orbit",
+   "a": 307,
+   "b": 365,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0248986477414543,
+    1.024764
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.39913664673911764,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    26.858625477689035,
+    26.604936
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.10602907242436288,
+    -0.107406
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    26.858625477689035,
+    26.604936
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.10602907242436288,
+    -0.107406
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0140569602592904,
+    1.01439
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    40.19528537527437,
+    40.590718
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.18709278208542438,
+    -0.176081
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0248986477414543,
+    1.024764
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    67.79337960480238,
+    67.806909
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.3505046458428218,
+    -0.297974
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0470880001686376,
+    1.047836
+   ],
+   "parallax": true,
+   "parallax_val": [
+    2.460529302017828,
+    2.48278
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    3.7892785478003828,
+    7.14286
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "push+pan",
+   "a": 384,
+   "b": 429,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.400133717343195,
+    1.385128
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.08708485040196914,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    15.272473997024969,
+    15.290936
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.026273275820708854,
+    -0.000375
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    15.272473997024969,
+    15.290936
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.026273275820708854,
+    -0.000375
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0984366343684953,
+    1.100438
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    16.65806444333662,
+    16.920354
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.461471435560797,
+    -0.329571
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.400133717343195,
+    1.385128
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    22.5920413449605,
+    24.658875
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -2.433250223401302,
+    -1.817034
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    2.628507467544992,
+    2.711613
+   ],
+   "parallax": true,
+   "parallax_val": [
+    3.2656416354551285,
+    3.3834
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    7.265592242751361,
+    7.14286
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "pull-out",
+   "a": 452,
+   "b": 497,
+   "status": "ok",
+   "scale": false,
+   "scale_val": [
+    0.785610938715881,
+    0.634542
+   ],
+   "roll": true,
+   "roll_val": [
+    0.12597436599926887,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.7936685309938853,
+    -0.019148
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.14146145573885013,
+    0.414885
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.7936685309938853,
+    -0.019148
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.14146145573885013,
+    0.414885
+   ],
+   "far.scale": false,
+   "far.scale_val": [
+    0.785610938715881,
+    0.844177
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.7936685309938853,
+    -0.045093
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.14146145573885013,
+    0.978034
+   ],
+   "char.scale": false,
+   "char.scale_val": [
+    0.785610938715881,
+    0.634542
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.02232679505298123,
+    -0.070311
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.893859113288163,
+    1.526454
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.44310485918574805,
+    0.432416
+   ],
+   "parallax": false,
+   "parallax_val": [
+    3.3489318318099888,
+    4.94619
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    4.601575522847813,
+    7.14286
+   ],
+   "ranking": false,
+   "ranking_val": {
+    "far": 1,
+    "char": 1,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "crash push",
+   "a": 516,
+   "b": 526,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.143197163923587,
+    1.143754
+   ],
+   "roll": true,
+   "roll_val": [
+    0.0016920767033668561,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.2308047426390974,
+    0.204177
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.027119329310245636,
+    -0.038283
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.2308047426390974,
+    0.204177
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.027119329310245636,
+    -0.038283
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0416529213426922,
+    1.041903
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.6811916793518086,
+    0.699906
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.09865483920078096,
+    -0.131031
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.143197163923587,
+    1.143754
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    1.8633268881879734,
+    1.958785
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.28640375305808874,
+    -0.365252
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.4097109781809447,
+    1.40312
+   ],
+   "parallax": true,
+   "parallax_val": [
+    8.403617231634634,
+    8.25154
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    7.268574562497251,
+    7.14286
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "roll",
+   "a": 541,
+   "b": 566,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.00001813313567,
+    1.0
+   ],
+   "roll": true,
+   "roll_val": [
+    -5.313172956068026,
+    -5.32125
+   ],
+   "pan": true,
+   "pan_val": [
+    0.005135613800946346,
+    -0.0
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.0060672757459023785,
+    -0.0
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.005135613800946346,
+    -0.0
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.0060672757459023785,
+    -0.0
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.00001813313567,
+    1.0
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.005135613800946346,
+    -0.0
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.0060672757459023785,
+    -0.0
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.00001813313567,
+    1.0
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.005135613800946346,
+    -0.0
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.0060672757459023785,
+    -0.0
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.00001813313567,
+    1.0
+   ]
+  },
+  {
+   "clip": "s53",
+   "type": "crane",
+   "a": 583,
+   "b": 625,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    0.9991617653243138,
+    1.002421
+   ],
+   "roll": true,
+   "roll_val": [
+    0.03500589986246451,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -0.08585368968745663,
+    -0.056127
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -1.9900124998362578,
+    -1.848235
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -0.08585368968745663,
+    -0.056127
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -1.9900124998362578,
+    -1.848235
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    0.9991617653243138,
+    1.000774
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -0.08585368968745663,
+    -0.175561
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -1.9900124998362578,
+    -5.78111
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    0.9991617653243138,
+    1.002421
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -0.12692952733998564,
+    -0.401988
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -13.653412562290809,
+    -13.237257
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.9958252400148059,
+    1.005547
+   ],
+   "parallax": true,
+   "parallax_val": [
+    7.224891962344172,
+    7.14349
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.022474566739781,
+    7.14286
+   ],
+   "ranking": false,
+   "ranking_val": {
+    "far": 1,
+    "char": 1,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "drift",
+   "a": 640,
+   "b": 695,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0071096931835297,
+    1.020108
+   ],
+   "roll": true,
+   "roll_val": [
+    0.01737060485834681,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -2.8168577215909143,
+    -1.560229
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -1.1840707047456671,
+    0.049768
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -2.8168577215909143,
+    -1.560229
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -1.1840707047456671,
+    0.049768
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0071096931835297,
+    1.006348
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -2.8168577215909143,
+    -4.942874
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -1.1840707047456671,
+    0.157679
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0071096931835297,
+    1.020108
+   ],
+   "near.dx": false,
+   "near.dx_val": [
+    -2.8168577215909143,
+    -11.600104
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -1.1840707047456671,
+    0.370093
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0071096931835297,
+    1.047183
+   ],
+   "parallax": false,
+   "parallax_val": [
+    1.0,
+    7.29332
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    null,
+    7.14286
+   ],
+   "ranking": false,
+   "ranking_val": {
+    "far": 1,
+    "char": 1,
+    "near": 1
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "truck",
+   "a": 710,
+   "b": 757,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    0.9985430455520052,
+    0.998159
+   ],
+   "roll": true,
+   "roll_val": [
+    0.02249586723976904,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    5.662979497028195,
+    5.67583
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.023383645039890173,
+    0.028406
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    5.662979497028195,
+    5.67583
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.023383645039890173,
+    0.028406
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    0.9994673038993273,
+    0.99941
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    18.0997125778518,
+    17.719097
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.09838224840006404,
+    0.08868
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    0.9985430455520052,
+    0.998159
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    40.37103585810601,
+    40.423782
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.23264055609024228,
+    0.202312
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.9966756482922209,
+    0.995802
+   ],
+   "parallax": true,
+   "parallax_val": [
+    7.13756860397982,
+    7.14232
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.8188641559577565,
+    7.14286
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s53",
+   "type": "tilt",
+   "a": 777,
+   "b": 798,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0044083419240208,
+    1.004791
+   ],
+   "roll": true,
+   "roll_val": [
+    0.008140950574150698,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -0.18111103808769888,
+    -0.250473
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -10.929702470425807,
+    -11.119063
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -0.18111103808769888,
+    -0.250473
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -10.929702470425807,
+    -11.119063
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0044083419240208,
+    1.004791
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -0.18111103808769888,
+    -0.250473
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -10.929702470425807,
+    -11.119063
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0044083419240208,
+    1.004791
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -0.18111103808769888,
+    -0.250473
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -10.929702470425807,
+    -11.119063
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0044083419240208,
+    1.004791
+   ],
+   "parallax": true,
+   "parallax_val": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "clip": "s54",
+   "type": "orbit",
+   "a": 11,
+   "b": 69,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.030929580288893,
+    1.029943
+   ],
+   "roll": true,
+   "roll_val": [
+    0.30659375499932584,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -29.53642858257196,
+    -29.253791
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.24761871419180775,
+    -0.225811
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -29.53642858257196,
+    -29.253791
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.24761871419180775,
+    -0.225811
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0179449856987295,
+    1.014934
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -47.226385024245936,
+    -47.008747
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.3937861692461552,
+    -0.374378
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.030929580288893,
+    1.029943
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -65.07956294278256,
+    -66.602403
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.5386816618618024,
+    -0.534644
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0408433447172996,
+    1.046551
+   ],
+   "parallax": true,
+   "parallax_val": [
+    2.1629540767282083,
+    2.22224
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    2.969333684556413,
+    7.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s54",
+   "type": "push+roll",
+   "a": 84,
+   "b": 134,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.2031147483612918,
+    1.195947
+   ],
+   "roll": true,
+   "roll_val": [
+    5.905549452064028,
+    5.92236
+   ],
+   "pan": true,
+   "pan_val": [
+    0.15252748959297874,
+    0.111047
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.11453807075534783,
+    0.07273
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.15252748959297874,
+    0.111047
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.11453807075534783,
+    0.07273
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0455717472017485,
+    1.043984
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.5350067047049518,
+    0.494448
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.2636893497377576,
+    0.323267
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.2031147483612918,
+    1.195947
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    1.0315841456049089,
+    1.05466
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.4571635492404861,
+    0.687758
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.4076116385491801,
+    1.418278
+   ],
+   "parallax": true,
+   "parallax_val": [
+    7.617634541830534,
+    8.11924
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.637589099706475,
+    7.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s54",
+   "type": "truck",
+   "a": 151,
+   "b": 196,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0041924981829444,
+    1.004156
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.0022314072135455423,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -6.205455973515102,
+    -6.12916
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.02945472534112407,
+    0.025775
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -6.205455973515102,
+    -6.12916
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.02945472534112407,
+    0.025775
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0011112945180543,
+    1.001065
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -23.58188688213605,
+    -23.894792
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.09839552699872318,
+    0.100484
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0041924981829444,
+    1.004156
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -43.040013388211,
+    -43.125914
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.17555800091864526,
+    0.181357
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.007663855966871,
+    1.007504
+   ],
+   "parallax": true,
+   "parallax_val": [
+    6.918965878187232,
+    7.00096
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.805809888734624,
+    7.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s54",
+   "type": "push+pan",
+   "a": 212,
+   "b": 269,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.2324726641268466,
+    1.225521
+   ],
+   "roll": true,
+   "roll_val": [
+    0.05922597245218713,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -14.932058084483183,
+    -15.014667
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.2642841290368144,
+    -0.196723
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -14.932058084483183,
+    -15.014667
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.2642841290368144,
+    -0.196723
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0609869388664357,
+    1.05322
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -14.306381831083312,
+    -14.574635
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.603751678203667,
+    -0.448896
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.2324726641268466,
+    1.225521
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -13.394388637882551,
+    -13.917491
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -1.1101124665986006,
+    -0.830024
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.4879757994133846,
+    1.487609
+   ],
+   "parallax": true,
+   "parallax_val": [
+    1.5217759189480937,
+    1.53261
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.540447383941398,
+    7.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s54",
+   "type": "push-in",
+   "a": 292,
+   "b": 359,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.4449039357759261,
+    1.494116
+   ],
+   "roll": true,
+   "roll_val": [
+    0.006969686817014036,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.07328833685658377,
+    0.099
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.3546851070162956,
+    0.23569
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.07328833685658377,
+    0.099
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.3546851070162956,
+    0.23569
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0967523351690627,
+    1.092942
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.006522888894088047,
+    0.525499
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    2.207695929288344,
+    1.24404
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.4449039357759261,
+    1.494116
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -0.17023125438730294,
+    1.558303
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    7.129976619273583,
+    3.637955
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    2.370800519306199,
+    2.470888
+   ],
+   "parallax": true,
+   "parallax_val": [
+    9.521755453996269,
+    10.18043
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.55693001218095,
+    7.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s54",
+   "type": "roll",
+   "a": 376,
+   "b": 394,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0000442462690275,
+    1.0
+   ],
+   "roll": true,
+   "roll_val": [
+    -2.8814922442806132,
+    -2.88318
+   ],
+   "pan": true,
+   "pan_val": [
+    0.012767374804735918,
+    0.0
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.0017362759385501174,
+    -0.0
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.012767374804735918,
+    0.0
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.0017362759385501174,
+    -0.0
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0000442462690275,
+    1.0
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.012767374804735918,
+    0.0
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.0017362759385501174,
+    -0.0
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0000442462690275,
+    1.0
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.012767374804735918,
+    0.0
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.0017362759385501174,
+    -0.0
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0000442462690275,
+    1.0
+   ]
+  },
+  {
+   "clip": "s54",
+   "type": "pull-out",
+   "a": 414,
+   "b": 456,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    0.7664131147572371,
+    0.763675
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.012361471925404285,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    -0.29562595502560035,
+    -0.282138
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.08522828914029408,
+    0.007457
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    -0.29562595502560035,
+    -0.282138
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.08522828914029408,
+    0.007457
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    0.9205116195492214,
+    0.926224
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    -0.8537291356605936,
+    -0.904585
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    0.02050194842537323,
+    0.023942
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    0.7664131147572371,
+    0.763675
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    -1.303535790060098,
+    -1.369361
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    0.1055352071058735,
+    0.036282
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.6422153663839554,
+    0.642491
+   ],
+   "parallax": true,
+   "parallax_val": [
+    5.340869795635878,
+    5.77112
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    6.448665359823514,
+    7.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s54",
+   "type": "push-in",
+   "a": 474,
+   "b": 560,
+   "status": "ok",
+   "scale": false,
+   "scale_val": [
+    10.712070350969775,
+    1.221457
+   ],
+   "roll": true,
+   "roll_val": [
+    0.04916853053801623,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.08519417223638996,
+    0.247073
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.5156960285695789,
+    -0.072996
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.08519417223638996,
+    0.247073
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.5156960285695789,
+    -0.072996
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0689223443897669,
+    1.048901
+   ],
+   "char.dx": false,
+   "char.dx_val": [
+    15.530642043630975,
+    1.117934
+   ],
+   "char.dy": false,
+   "char.dy_val": [
+    44.69528903663208,
+    -0.329647
+   ],
+   "char.scale": false,
+   "char.scale_val": [
+    10.712070350969775,
+    1.221457
+   ],
+   "near.dx": false,
+   "near.dx_val": [
+    -3.6959485628475015,
+    2.442318
+   ],
+   "near.dy": false,
+   "near.dy_val": [
+    -10.090993087187634,
+    -0.718067
+   ],
+   "near.scale": false,
+   "near.scale_val": [
+    1.2862052245021862,
+    1.484451
+   ],
+   "parallax": false,
+   "parallax_val": [
+    330.71084116901744,
+    8.2766
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    27.54775644887437,
+    7.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s54",
+   "type": "tilt",
+   "a": 576,
+   "b": 606,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0030548181022525,
+    1.008736
+   ],
+   "roll": true,
+   "roll_val": [
+    0.00073640441005172,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.09323216012481444,
+    0.188275
+   ],
+   "tilt": false,
+   "tilt_val": [
+    6.94748241311378,
+    13.09399
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.09323216012481444,
+    0.188275
+   ],
+   "far.dy": false,
+   "far.dy_val": [
+    6.94748241311378,
+    13.09399
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0030548181022525,
+    1.008736
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.09323216012481444,
+    0.188275
+   ],
+   "char.dy": false,
+   "char.dy_val": [
+    6.94748241311378,
+    13.09399
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0030548181022525,
+    1.008736
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.09323216012481444,
+    0.188275
+   ],
+   "near.dy": false,
+   "near.dy_val": [
+    6.94748241311378,
+    13.09399
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0030548181022525,
+    1.008736
+   ],
+   "parallax": true,
+   "parallax_val": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "clip": "s54",
+   "type": "pull-out",
+   "a": 622,
+   "b": 674,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    0.6061881173446606,
+    0.60081
+   ],
+   "roll": true,
+   "roll_val": [
+    -0.09409664298028632,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.7470928155914672,
+    0.492177
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.8417148646623159,
+    -0.426489
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.7470928155914672,
+    0.492177
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.8417148646623159,
+    -0.426489
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    0.8368607192679619,
+    0.853868
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    1.393897454184675,
+    1.345965
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -1.3499765734799496,
+    -1.169996
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    0.6061881173446606,
+    0.60081
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    1.7994575395936054,
+    1.83593
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -1.66948283380408,
+    -1.598764
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    0.4616055370658494,
+    0.455836
+   ],
+   "parallax": false,
+   "parallax_val": [
+    4.284833041135287,
+    4.97106
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    5.9795060763978665,
+    7.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s54",
+   "type": "crane",
+   "a": 691,
+   "b": 723,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0010967861132485,
+    1.001022
+   ],
+   "roll": true,
+   "roll_val": [
+    0.04926797358801688,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.035274295011723314,
+    0.02978
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -1.998086197006934,
+    -1.884085
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.035274295011723314,
+    0.02978
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -1.998086197006934,
+    -1.884085
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.000286881021649,
+    1.000263
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    0.13356964459654186,
+    0.115861
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -7.05351133102622,
+    -7.330163
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0010967861132485,
+    1.001022
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    0.2569342617627407,
+    0.208648
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -13.353196342465393,
+    -13.200435
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0025457178277342,
+    1.001841
+   ],
+   "parallax": true,
+   "parallax_val": [
+    6.677636045485304,
+    7.00027
+   ],
+   "depth_ratio": true,
+   "depth_ratio_val": [
+    5.7591067490154195,
+    7.0
+   ],
+   "ranking": true,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 3
+   }
+  },
+  {
+   "clip": "s54",
+   "type": "pan",
+   "a": 744,
+   "b": 775,
+   "status": "ok",
+   "scale": true,
+   "scale_val": [
+    1.0031545550375613,
+    1.004328
+   ],
+   "roll": true,
+   "roll_val": [
+    0.17615333992211743,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    18.059310958476523,
+    18.106054
+   ],
+   "tilt": true,
+   "tilt_val": [
+    -0.02761296431740945,
+    -0.012546
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    18.059310958476523,
+    18.106054
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    -0.02761296431740945,
+    -0.012546
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0031545550375613,
+    1.004328
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    18.059310958476523,
+    18.106054
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    -0.02761296431740945,
+    -0.012546
+   ],
+   "char.scale": true,
+   "char.scale_val": [
+    1.0031545550375613,
+    1.004328
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    18.059310958476523,
+    18.106054
+   ],
+   "near.dy": true,
+   "near.dy_val": [
+    -0.02761296431740945,
+    -0.012546
+   ],
+   "near.scale": true,
+   "near.scale_val": [
+    1.0031545550375613,
+    1.004328
+   ],
+   "parallax": true,
+   "parallax_val": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "clip": "s54",
+   "type": "crash push",
+   "a": 792,
+   "b": 797,
+   "status": "ok",
+   "scale": false,
+   "scale_val": [
+    1.4179295057757544,
+    1.207426
+   ],
+   "roll": true,
+   "roll_val": [
+    0.040042799583856085,
+    0.0
+   ],
+   "pan": true,
+   "pan_val": [
+    0.11810275688934216,
+    0.18306
+   ],
+   "tilt": true,
+   "tilt_val": [
+    0.12034128153172692,
+    0.018829
+   ],
+   "far.dx": true,
+   "far.dx_val": [
+    0.11810275688934216,
+    0.18306
+   ],
+   "far.dy": true,
+   "far.dy_val": [
+    0.12034128153172692,
+    0.018829
+   ],
+   "far.scale": true,
+   "far.scale_val": [
+    1.0476018011147976,
+    1.046206
+   ],
+   "char.dx": true,
+   "char.dx_val": [
+    1.7861012180521834,
+    0.821054
+   ],
+   "char.dy": true,
+   "char.dy_val": [
+    3.747180194990965,
+    0.08436
+   ],
+   "char.scale": false,
+   "char.scale_val": [
+    1.4179295057757544,
+    1.207426
+   ],
+   "near.dx": true,
+   "near.dx_val": [
+    4.698458291452089,
+    1.770199
+   ],
+   "near.dy": false,
+   "near.dy_val": [
+    10.07356862929002,
+    0.181604
+   ],
+   "near.scale": false,
+   "near.scale_val": [
+    2.0644586114223418,
+    1.447799
+   ],
+   "parallax": false,
+   "parallax_val": [
+    26.638013086477205,
+    8.1953
+   ],
+   "depth_ratio": false,
+   "depth_ratio_val": [
+    11.390223281033084,
+    7.0
+   ],
+   "ranking": false,
+   "ranking_val": {
+    "far": 1,
+    "char": 2,
+    "near": 2
+   }
+  }
+ ]
+}

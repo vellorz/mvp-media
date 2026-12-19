@@ -1,0 +1,117 @@
+{
+ "seed": 5,
+ "tonic": "G",
+ "mode": "major",
+ "bpm": 75.0,
+ "beats_per_bar": 4,
+ "loop_s": 6.4,
+ "beats_per_loop": 8,
+ "swing_design_db": 8.0,
+ "gap_design_db": 17.0,
+ "gain_law": [
+  [
+   0.0,
+   -5.015793082850072
+  ],
+  [
+   5.446741669587643,
+   0.0
+  ],
+  [
+   11.21840939518864,
+   -0.023498220343120657
+  ],
+  [
+   16.411608710328302,
+   -0.7280658092726586
+  ],
+  [
+   21.029179406701935,
+   -8.0
+  ],
+  [
+   28.839937936480602,
+   -6.379676196028405
+  ],
+  [
+   36.34570387194707,
+   -4.227275889466905
+  ]
+ ],
+ "real_bed": null,
+ "sfx": [
+  {
+   "t": 1.6746,
+   "frame": 51,
+   "over_bed_dB": 9.7,
+   "class": "whoosh"
+  },
+  {
+   "t": 12.3278,
+   "frame": 370,
+   "over_bed_dB": 13.7,
+   "class": "whoosh"
+  },
+  {
+   "t": 13.8289,
+   "frame": 415,
+   "over_bed_dB": 8.9,
+   "class": "impact"
+  },
+  {
+   "t": 15.0189,
+   "frame": 451,
+   "over_bed_dB": 13.5,
+   "class": "impact"
+  },
+  {
+   "t": 16.4885,
+   "frame": 495,
+   "over_bed_dB": 9.2,
+   "class": "pop"
+  },
+  {
+   "t": 24.8131,
+   "frame": 745,
+   "over_bed_dB": 10.4,
+   "class": "pop"
+  },
+  {
+   "t": 26.1147,
+   "frame": 784,
+   "over_bed_dB": 9.9,
+   "class": "tone"
+  },
+  {
+   "t": 27.724,
+   "frame": 832,
+   "over_bed_dB": 9.6,
+   "class": "tone"
+  },
+  {
+   "t": 28.8002,
+   "frame": 865,
+   "over_bed_dB": 13.8,
+   "class": "whoosh"
+  },
+  {
+   "t": 30.9942,
+   "frame": 930,
+   "over_bed_dB": 10.9,
+   "class": "tone"
+  },
+  {
+   "t": 32.4513,
+   "frame": 974,
+   "over_bed_dB": 13.1,
+   "class": "pop"
+  },
+  {
+   "t": 34.9074,
+   "frame": 1048,
+   "over_bed_dB": 13.0,
+   "class": "impact"
+  }
+ ],
+ "duration_s": 40.0
+}

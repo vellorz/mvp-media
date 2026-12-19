@@ -1,0 +1,66 @@
+{
+ "21_e9NoHjAXYIY": {
+  "acf_peak_bpm_hop512": 98.02,
+  "beat_regress_bpm_hop512": 97.91,
+  "acf_peak_bpm_hop256": 97.91,
+  "beat_regress_bpm_hop256": 99.89,
+  "acf_peak_bpm_hop128": 97.95,
+  "beat_regress_bpm_hop128": 102.24
+ },
+ "22_i4hYq1oSXTg": {
+  "acf_peak_bpm_hop512": 75.65,
+  "beat_regress_bpm_hop512": 113.12,
+  "acf_peak_bpm_hop256": 75.57,
+  "beat_regress_bpm_hop256": 113.14,
+  "acf_peak_bpm_hop128": 75.56,
+  "beat_regress_bpm_hop128": 115.96
+ },
+ "23_TRUkQ1wbV2E": {
+  "acf_peak_bpm_hop512": 99.89,
+  "beat_regress_bpm_hop512": 100.13,
+  "acf_peak_bpm_hop256": 99.94,
+  "beat_regress_bpm_hop256": 100.13,
+  "acf_peak_bpm_hop128": 99.96,
+  "beat_regress_bpm_hop128": 100.21
+ },
+ "24_aD73kaL_PtY": {
+  "acf_peak_bpm_hop512": 86.1,
+  "beat_regress_bpm_hop512": 118.31,
+  "acf_peak_bpm_hop256": 86.08,
+  "beat_regress_bpm_hop256": 119.38,
+  "acf_peak_bpm_hop128": 86.06,
+  "beat_regress_bpm_hop128": 120.85
+ },
+ "25_R-mWVMM-LAs": {
+  "acf_peak_bpm_hop512": 92.05,
+  "beat_regress_bpm_hop512": 91.87,
+  "acf_peak_bpm_hop256": 91.92,
+  "beat_regress_bpm_hop256": 93.17,
+  "acf_peak_bpm_hop128": 91.85,
+  "beat_regress_bpm_hop128": 95.79
+ },
+ "10_GM9UKnZ6JFw": {
+  "acf_peak_bpm_hop512": 99.35,
+  "beat_regress_bpm_hop512": 99.34,
+  "acf_peak_bpm_hop256": 99.49,
+  "beat_regress_bpm_hop256": 100.31,
+  "acf_peak_bpm_hop128": 99.56,
+  "beat_regress_bpm_hop128": 103.16
+ },
+ "14_VS1Z_Q-Klt8": {
+  "acf_peak_bpm_hop512": 97.37,
+  "beat_regress_bpm_hop512": 98.33,
+  "acf_peak_bpm_hop256": 97.28,
+  "beat_regress_bpm_hop256": 98.29,
+  "acf_peak_bpm_hop128": 97.1,
+  "beat_regress_bpm_hop128": 100.11
+ },
+ "BF_round3_small": {
+  "acf_peak_bpm_hop512": 120.07,
+  "beat_regress_bpm_hop512": 120.01,
+  "acf_peak_bpm_hop256": 120.1,
+  "beat_regress_bpm_hop256": 120.01,
+  "acf_peak_bpm_hop128": 120.1,
+  "beat_regress_bpm_hop128": 120.01
+ }
+}

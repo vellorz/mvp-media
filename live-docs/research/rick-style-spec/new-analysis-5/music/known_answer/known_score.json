@@ -1,0 +1,4752 @@
+{
+ "scores": {
+  "uvr": {
+   "key_K1": {
+    "n": 24,
+    "rate": 0.583,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_K2": {
+    "n": 24,
+    "rate": 0.5,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_K3": {
+    "n": 24,
+    "rate": 0.417,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_K4": {
+    "n": 24,
+    "rate": 0.292,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KA": {
+    "n": 24,
+    "rate": 0.542,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KB": {
+    "n": 24,
+    "rate": 0.417,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KC": {
+    "n": 24,
+    "rate": 0.708,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KC2": {
+    "n": 24,
+    "rate": 0.458,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KE": {
+    "n": 24,
+    "rate": 0.667,
+    "mark": 0.9,
+    "passes": false
+   },
+   "tempo_T1_f": {
+    "n": 24,
+    "rate": 0.792,
+    "mark": 0.9,
+    "passes": false
+   },
+   "tempo_unfolded_T1_f": {
+    "n": 24,
+    "rate": 0.667,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_T2_f": {
+    "n": 24,
+    "rate": 0.833,
+    "mark": 0.9,
+    "passes": false
+   },
+   "tempo_unfolded_T2_f": {
+    "n": 24,
+    "rate": 0.458,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_T3_f": {
+    "n": 24,
+    "rate": 1.0,
+    "mark": 0.9,
+    "passes": true
+   },
+   "tempo_unfolded_T3_f": {
+    "n": 24,
+    "rate": 0.667,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_TA": {
+    "n": 24,
+    "rate": 0.875,
+    "mark": 0.9,
+    "passes": false
+   },
+   "tempo_unfolded_TA": {
+    "n": 24,
+    "rate": 0.875,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_TC": {
+    "n": 24,
+    "rate": 0.917,
+    "mark": 0.9,
+    "passes": true
+   },
+   "tempo_unfolded_TC": {
+    "n": 24,
+    "rate": 0.792,
+    "mark": 0.9,
+    "passes": null
+   },
+   "loop_L1": {
+    "n": 24,
+    "rate": 0.917,
+    "mark": 0.9,
+    "passes": true
+   },
+   "loop_multiple_L1": {
+    "n": 24,
+    "rate": 0.042,
+    "mark": 0.9,
+    "passes": null
+   },
+   "loop_L2": {
+    "n": 24,
+    "rate": 0.833,
+    "mark": 0.9,
+    "passes": false
+   },
+   "loop_multiple_L2": {
+    "n": 24,
+    "rate": 0.083,
+    "mark": 0.9,
+    "passes": null
+   },
+   "loop_L3": {
+    "n": 24,
+    "rate": 1.0,
+    "mark": 0.9,
+    "passes": true
+   },
+   "loop_multiple_L3": {
+    "n": 24,
+    "rate": 0.0,
+    "mark": 0.9,
+    "passes": null
+   },
+   "mood_GA": {
+    "n": 24,
+    "rate": 0.208,
+    "mark": 0.75,
+    "passes": false
+   },
+   "genre_GA": {
+    "n": 24,
+    "rate": 0.375,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instrec_GA": {
+    "n": 24,
+    "rate": 0.582,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instprec_GA": {
+    "n": 24,
+    "rate": 0.447,
+    "mark": null,
+    "passes": null
+   },
+   "mood_GB": {
+    "n": 24,
+    "rate": 0.208,
+    "mark": 0.75,
+    "passes": false
+   },
+   "genre_GB": {
+    "n": 24,
+    "rate": 0.25,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instrec_GB": {
+    "n": 24,
+    "rate": 0.47,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instprec_GB": {
+    "n": 24,
+    "rate": 0.45,
+    "mark": null,
+    "passes": null
+   },
+   "mood_GC": {
+    "n": 24,
+    "rate": 0.208,
+    "mark": 0.75,
+    "passes": false
+   },
+   "genre_GC": {
+    "n": 24,
+    "rate": 0.333,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instrec_GC": {
+    "n": 24,
+    "rate": 0.335,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instprec_GC": {
+    "n": 24,
+    "rate": 0.604,
+    "mark": null,
+    "passes": null
+   },
+   "beat_energy_EA": {
+    "n": 72,
+    "rate": 0.903,
+    "mark": 0.75,
+    "passes": true
+   },
+   "beat_density_EA": {
+    "n": 72,
+    "rate": 0.611,
+    "mark": 0.75,
+    "passes": false
+   },
+   "beat_energy_EB": {
+    "n": 72,
+    "rate": 0.764,
+    "mark": 0.75,
+    "passes": true
+   },
+   "beat_density_EB": {
+    "n": 72,
+    "rate": 0.611,
+    "mark": 0.75,
+    "passes": false
+   },
+   "beat_energy_EC": {
+    "n": 72,
+    "rate": 0.847,
+    "mark": 0.75,
+    "passes": true
+   },
+   "beat_density_EC": {
+    "n": 72,
+    "rate": 0.583,
+    "mark": 0.75,
+    "passes": false
+   }
+  },
+  "dm": {
+   "key_K1": {
+    "n": 24,
+    "rate": 0.5,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_K2": {
+    "n": 24,
+    "rate": 0.542,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_K3": {
+    "n": 24,
+    "rate": 0.417,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_K4": {
+    "n": 24,
+    "rate": 0.292,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KA": {
+    "n": 24,
+    "rate": 0.458,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KB": {
+    "n": 24,
+    "rate": 0.417,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KC": {
+    "n": 24,
+    "rate": 0.667,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KC2": {
+    "n": 24,
+    "rate": 0.458,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KE": {
+    "n": 24,
+    "rate": 0.583,
+    "mark": 0.9,
+    "passes": false
+   },
+   "tempo_T1_f": {
+    "n": 24,
+    "rate": 0.708,
+    "mark": 0.9,
+    "passes": false
+   },
+   "tempo_unfolded_T1_f": {
+    "n": 24,
+    "rate": 0.667,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_T2_f": {
+    "n": 24,
+    "rate": 0.792,
+    "mark": 0.9,
+    "passes": false
+   },
+   "tempo_unfolded_T2_f": {
+    "n": 24,
+    "rate": 0.458,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_T3_f": {
+    "n": 24,
+    "rate": 0.958,
+    "mark": 0.9,
+    "passes": true
+   },
+   "tempo_unfolded_T3_f": {
+    "n": 24,
+    "rate": 0.583,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_TA": {
+    "n": 24,
+    "rate": 0.75,
+    "mark": 0.9,
+    "passes": false
+   },
+   "tempo_unfolded_TA": {
+    "n": 24,
+    "rate": 0.75,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_TC": {
+    "n": 24,
+    "rate": 0.917,
+    "mark": 0.9,
+    "passes": true
+   },
+   "tempo_unfolded_TC": {
+    "n": 24,
+    "rate": 0.75,
+    "mark": 0.9,
+    "passes": null
+   },
+   "loop_L1": {
+    "n": 24,
+    "rate": 0.958,
+    "mark": 0.9,
+    "passes": true
+   },
+   "loop_multiple_L1": {
+    "n": 24,
+    "rate": 0.0,
+    "mark": 0.9,
+    "passes": null
+   },
+   "loop_L2": {
+    "n": 24,
+    "rate": 0.833,
+    "mark": 0.9,
+    "passes": false
+   },
+   "loop_multiple_L2": {
+    "n": 24,
+    "rate": 0.042,
+    "mark": 0.9,
+    "passes": null
+   },
+   "loop_L3": {
+    "n": 24,
+    "rate": 1.0,
+    "mark": 0.9,
+    "passes": true
+   },
+   "loop_multiple_L3": {
+    "n": 24,
+    "rate": 0.0,
+    "mark": 0.9,
+    "passes": null
+   },
+   "mood_GA": {
+    "n": 24,
+    "rate": 0.167,
+    "mark": 0.75,
+    "passes": false
+   },
+   "genre_GA": {
+    "n": 24,
+    "rate": 0.458,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instrec_GA": {
+    "n": 24,
+    "rate": 0.62,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instprec_GA": {
+    "n": 24,
+    "rate": 0.438,
+    "mark": null,
+    "passes": null
+   },
+   "mood_GB": {
+    "n": 24,
+    "rate": 0.25,
+    "mark": 0.75,
+    "passes": false
+   },
+   "genre_GB": {
+    "n": 24,
+    "rate": 0.25,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instrec_GB": {
+    "n": 24,
+    "rate": 0.436,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instprec_GB": {
+    "n": 24,
+    "rate": 0.417,
+    "mark": null,
+    "passes": null
+   },
+   "mood_GC": {
+    "n": 24,
+    "rate": 0.25,
+    "mark": 0.75,
+    "passes": false
+   },
+   "genre_GC": {
+    "n": 24,
+    "rate": 0.333,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instrec_GC": {
+    "n": 24,
+    "rate": 0.334,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instprec_GC": {
+    "n": 24,
+    "rate": 0.597,
+    "mark": null,
+    "passes": null
+   }
+  },
+  "clean": {
+   "key_K1": {
+    "n": 24,
+    "rate": 0.542,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_K2": {
+    "n": 24,
+    "rate": 0.5,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_K3": {
+    "n": 24,
+    "rate": 0.458,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_K4": {
+    "n": 24,
+    "rate": 0.292,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KA": {
+    "n": 24,
+    "rate": 0.5,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KB": {
+    "n": 24,
+    "rate": 0.458,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KC": {
+    "n": 24,
+    "rate": 0.75,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KC2": {
+    "n": 24,
+    "rate": 0.458,
+    "mark": 0.9,
+    "passes": false
+   },
+   "key_KE": {
+    "n": 24,
+    "rate": 0.5,
+    "mark": 0.9,
+    "passes": false
+   },
+   "tempo_T1_f": {
+    "n": 24,
+    "rate": 0.917,
+    "mark": 0.9,
+    "passes": true
+   },
+   "tempo_unfolded_T1_f": {
+    "n": 24,
+    "rate": 0.875,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_T2_f": {
+    "n": 24,
+    "rate": 0.958,
+    "mark": 0.9,
+    "passes": true
+   },
+   "tempo_unfolded_T2_f": {
+    "n": 24,
+    "rate": 0.583,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_T3_f": {
+    "n": 24,
+    "rate": 1.0,
+    "mark": 0.9,
+    "passes": true
+   },
+   "tempo_unfolded_T3_f": {
+    "n": 24,
+    "rate": 0.667,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_TA": {
+    "n": 24,
+    "rate": 0.875,
+    "mark": 0.9,
+    "passes": false
+   },
+   "tempo_unfolded_TA": {
+    "n": 24,
+    "rate": 0.792,
+    "mark": 0.9,
+    "passes": null
+   },
+   "tempo_TC": {
+    "n": 24,
+    "rate": 1.0,
+    "mark": 0.9,
+    "passes": true
+   },
+   "tempo_unfolded_TC": {
+    "n": 24,
+    "rate": 0.958,
+    "mark": 0.9,
+    "passes": null
+   },
+   "loop_L1": {
+    "n": 24,
+    "rate": 0.958,
+    "mark": 0.9,
+    "passes": true
+   },
+   "loop_multiple_L1": {
+    "n": 24,
+    "rate": 0.042,
+    "mark": 0.9,
+    "passes": null
+   },
+   "loop_L2": {
+    "n": 24,
+    "rate": 0.792,
+    "mark": 0.9,
+    "passes": false
+   },
+   "loop_multiple_L2": {
+    "n": 24,
+    "rate": 0.125,
+    "mark": 0.9,
+    "passes": null
+   },
+   "loop_L3": {
+    "n": 24,
+    "rate": 0.875,
+    "mark": 0.9,
+    "passes": false
+   },
+   "loop_multiple_L3": {
+    "n": 24,
+    "rate": 0.125,
+    "mark": 0.9,
+    "passes": null
+   },
+   "mood_GA": {
+    "n": 24,
+    "rate": 0.333,
+    "mark": 0.75,
+    "passes": false
+   },
+   "genre_GA": {
+    "n": 24,
+    "rate": 0.292,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instrec_GA": {
+    "n": 24,
+    "rate": 0.566,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instprec_GA": {
+    "n": 24,
+    "rate": 0.449,
+    "mark": null,
+    "passes": null
+   },
+   "mood_GB": {
+    "n": 24,
+    "rate": 0.167,
+    "mark": 0.75,
+    "passes": false
+   },
+   "genre_GB": {
+    "n": 24,
+    "rate": 0.458,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instrec_GB": {
+    "n": 24,
+    "rate": 0.431,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instprec_GB": {
+    "n": 24,
+    "rate": 0.433,
+    "mark": null,
+    "passes": null
+   },
+   "mood_GC": {
+    "n": 24,
+    "rate": 0.25,
+    "mark": 0.75,
+    "passes": false
+   },
+   "genre_GC": {
+    "n": 24,
+    "rate": 0.375,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instrec_GC": {
+    "n": 24,
+    "rate": 0.348,
+    "mark": 0.75,
+    "passes": false
+   },
+   "instprec_GC": {
+    "n": 24,
+    "rate": 0.601,
+    "mark": null,
+    "passes": null
+   }
+  }
+ },
+ "per_clip": {
+  "k01": {
+   "uvr": {
+    "K1": "F major",
+    "K2": "F major",
+    "K3": "A minor",
+    "K4": "B minor",
+    "KA": "F major",
+    "KB": "D minor",
+    "KC": "F major",
+    "KC2": "F major",
+    "KE": "D minor",
+    "T1_f": 123.05,
+    "T2_f": 120.73,
+    "T3_f": 121.9,
+    "TA": 123.05,
+    "TC": 121.92,
+    "L1": 7.882,
+    "L2": 7.866,
+    "L3": 7.866,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   },
+   "dm": {
+    "K1": "F major",
+    "K2": "F major",
+    "K3": "A minor",
+    "K4": "B minor",
+    "KA": "F major",
+    "KB": "D minor",
+    "KC": "F major",
+    "KC2": "F major",
+    "KE": "D minor",
+    "T1_f": 123.05,
+    "T2_f": 121.06,
+    "T3_f": 121.9,
+    "TA": 123.05,
+    "TC": 122.4,
+    "L1": 7.876,
+    "L2": 7.863,
+    "L3": 7.866,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   },
+   "clean": {
+    "K1": "F major",
+    "K2": "F major",
+    "K3": "A minor",
+    "K4": "B minor",
+    "KA": "F major",
+    "KB": "D minor",
+    "KC": "F major",
+    "KC2": "F major",
+    "KE": "D minor",
+    "T1_f": 123.05,
+    "T2_f": 121.13,
+    "T3_f": 121.9,
+    "TA": 123.05,
+    "TC": 121.95,
+    "L1": 7.875,
+    "L2": 7.863,
+    "L3": 7.864,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "ambient",
+     "inst": [
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   }
+  },
+  "k02": {
+   "uvr": {
+    "K1": "F major",
+    "K2": "F major",
+    "K3": "C major",
+    "K4": "B minor",
+    "KA": "F major",
+    "KB": "D minor",
+    "KC": "F major",
+    "KC2": "F major",
+    "KE": "D minor",
+    "T1_f": 120.19,
+    "T2_f": 117.61,
+    "T3_f": 120.0,
+    "TA": 120.19,
+    "TC": 119.92,
+    "L1": 8.004,
+    "L2": 8.001,
+    "L3": 8.002,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.86
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pad",
+      "strings"
+     ],
+     "rec": 0.43
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.43
+    }
+   },
+   "dm": {
+    "K1": "F major",
+    "K2": "F major",
+    "K3": "D minor",
+    "K4": "B minor",
+    "KA": "F major",
+    "KB": "D minor",
+    "KC": "F major",
+    "KC2": "F major",
+    "KE": "D minor",
+    "T1_f": 120.19,
+    "T2_f": 117.7,
+    "T3_f": 120.0,
+    "TA": 120.19,
+    "TC": 119.76,
+    "L1": 8.006,
+    "L2": 2.0,
+    "L3": 8.002,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "percussion",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.86
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pad",
+      "strings"
+     ],
+     "rec": 0.43
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.43
+    }
+   },
+   "clean": {
+    "K1": "F major",
+    "K2": "F major",
+    "K3": "D minor",
+    "K4": "B minor",
+    "KA": "F major",
+    "KB": "D minor",
+    "KC": "F major",
+    "KC2": "F major",
+    "KE": "D minor",
+    "T1_f": 120.19,
+    "T2_f": 119.61,
+    "T3_f": 120.0,
+    "TA": 120.19,
+    "TC": 119.89,
+    "L1": 8.001,
+    "L2": 8.0,
+    "L3": 8.001,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "ambient",
+     "inst": [
+      "guitar",
+      "lead synth",
+      "piano/keys"
+     ],
+     "rec": 0.29
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.43
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.43
+    }
+   }
+  },
+  "k03": {
+   "uvr": {
+    "K1": "E minor",
+    "K2": "C major",
+    "K3": "A minor",
+    "K4": "B minor",
+    "KA": "C major",
+    "KB": "E minor",
+    "KC": "A minor",
+    "KC2": "C major",
+    "KE": "A minor",
+    "T1_f": 117.45,
+    "T2_f": 118.23,
+    "T3_f": 117.7,
+    "TA": 117.45,
+    "TC": 117.6,
+    "L1": 8.137,
+    "L2": 8.135,
+    "L3": 8.14,
+    "GA": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   },
+   "dm": {
+    "K1": "E minor",
+    "K2": "C major",
+    "K3": "A minor",
+    "K4": "B minor",
+    "KA": "C major",
+    "KB": "F major",
+    "KC": "A minor",
+    "KC2": "C major",
+    "KE": "A minor",
+    "T1_f": 117.45,
+    "T2_f": 117.3,
+    "T3_f": 117.7,
+    "TA": 117.45,
+    "TC": 117.61,
+    "L1": 8.136,
+    "L2": 8.135,
+    "L3": 8.139,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "UK garage",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "pad",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    }
+   },
+   "clean": {
+    "K1": "C major",
+    "K2": "C major",
+    "K3": "A minor",
+    "K4": "B minor",
+    "KA": "C major",
+    "KB": "F major",
+    "KC": "A minor",
+    "KC2": "C major",
+    "KE": "A minor",
+    "T1_f": 117.45,
+    "T2_f": 117.79,
+    "T3_f": 117.7,
+    "TA": 117.45,
+    "TC": 117.87,
+    "L1": 8.139,
+    "L2": 8.139,
+    "L3": 8.141,
+    "GA": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   }
+  },
+  "k04": {
+   "uvr": {
+    "K1": "A# major",
+    "K2": "A# major",
+    "K3": "G minor",
+    "K4": "F major",
+    "KA": "A# major",
+    "KB": "D# major",
+    "KC": "A# major",
+    "KC2": "A# major",
+    "KE": "G minor",
+    "T1_f": 123.05,
+    "T2_f": 124.21,
+    "T3_f": 124.0,
+    "TA": 123.05,
+    "TC": 124.01,
+    "L1": 7.746,
+    "L2": 7.743,
+    "L3": 7.746,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.71
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pad",
+      "strings"
+     ],
+     "rec": 0.57
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "other",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "pad",
+      "snare/clap"
+     ],
+     "rec": 0.71
+    }
+   },
+   "dm": {
+    "K1": "A# major",
+    "K2": "A# major",
+    "K3": "G minor",
+    "K4": "E minor",
+    "KA": "A# major",
+    "KB": "D# major",
+    "KC": "A# major",
+    "KC2": "A# major",
+    "KE": "G minor",
+    "T1_f": 123.05,
+    "T2_f": 93.53,
+    "T3_f": 124.0,
+    "TA": 123.05,
+    "TC": 123.98,
+    "L1": 7.743,
+    "L2": 7.741,
+    "L3": 7.745,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "percussion",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.71
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pad",
+      "strings"
+     ],
+     "rec": 0.57
+    },
+    "GC": {
+     "mood": "tense",
+     "genre": "other",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "snare/clap"
+     ],
+     "rec": 0.57
+    }
+   },
+   "clean": {
+    "K1": "A# major",
+    "K2": "A# major",
+    "K3": "G minor",
+    "K4": "F major",
+    "KA": "A# major",
+    "KB": "D# major",
+    "KC": "A# major",
+    "KC2": "A# major",
+    "KE": "G minor",
+    "T1_f": 123.05,
+    "T2_f": 124.21,
+    "T3_f": 124.1,
+    "TA": 123.05,
+    "TC": 123.97,
+    "L1": 7.744,
+    "L2": 7.745,
+    "L3": 7.746,
+    "GA": {
+     "mood": "playful",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.71
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.57
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "pad",
+      "snare/clap"
+     ],
+     "rec": 0.71
+    }
+   }
+  },
+  "k05": {
+   "uvr": {
+    "K1": "E major",
+    "K2": "E major",
+    "K3": "A major",
+    "K4": "F minor",
+    "KA": "E major",
+    "KB": "E major",
+    "KC": "E major",
+    "KC2": "E major",
+    "KE": "E major",
+    "T1_f": 117.45,
+    "T2_f": 115.91,
+    "T3_f": 116.0,
+    "TA": 114.84,
+    "TC": 116.72,
+    "L1": 8.28,
+    "L2": 16.544,
+    "L3": 8.274,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.8
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.4
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.6
+    }
+   },
+   "dm": {
+    "K1": "E major",
+    "K2": "E major",
+    "K3": "A major",
+    "K4": "B major",
+    "KA": "E major",
+    "KB": "E major",
+    "KC": "E major",
+    "KC2": "E major",
+    "KE": "E major",
+    "T1_f": 117.45,
+    "T2_f": 115.94,
+    "T3_f": 116.0,
+    "TA": 117.45,
+    "TC": 115.86,
+    "L1": 8.283,
+    "L2": 8.275,
+    "L3": 8.279,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "percussion",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.8
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "woodwind"
+     ],
+     "rec": 0.4
+    },
+    "GC": {
+     "mood": "calm",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.6
+    }
+   },
+   "clean": {
+    "K1": "E major",
+    "K2": "E major",
+    "K3": "A major",
+    "K4": "B major",
+    "KA": "E major",
+    "KB": "E major",
+    "KC": "E major",
+    "KC2": "E major",
+    "KE": "E major",
+    "T1_f": 114.84,
+    "T2_f": 115.86,
+    "T3_f": 116.0,
+    "TA": 114.84,
+    "TC": 115.88,
+    "L1": 8.28,
+    "L2": 16.546,
+    "L3": 16.548,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.6
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.4
+    },
+    "GC": {
+     "mood": "calm",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.6
+    }
+   }
+  },
+  "k06": {
+   "uvr": {
+    "K1": "C major",
+    "K2": "C major",
+    "K3": "A minor",
+    "K4": "F major",
+    "KA": "C major",
+    "KB": "G major",
+    "KC": "C major",
+    "KC2": "C major",
+    "KE": "C major",
+    "T1_f": 123.05,
+    "T2_f": 122.39,
+    "T3_f": 121.9,
+    "TA": 123.05,
+    "TC": 121.87,
+    "L1": 7.868,
+    "L2": 7.865,
+    "L3": 7.863,
+    "GA": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "snare/clap"
+     ],
+     "rec": 0.5
+    }
+   },
+   "dm": {
+    "K1": "C major",
+    "K2": "C major",
+    "K3": "A minor",
+    "K4": "F major",
+    "KA": "C major",
+    "KB": "G major",
+    "KC": "C major",
+    "KC2": "C major",
+    "KE": "C major",
+    "T1_f": 123.05,
+    "T2_f": 122.25,
+    "T3_f": 121.9,
+    "TA": 123.05,
+    "TC": 122.06,
+    "L1": 7.868,
+    "L2": 7.863,
+    "L3": 7.863,
+    "GA": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "jazz/swing",
+     "inst": [
+      "brass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.17
+    },
+    "GC": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "snare/clap"
+     ],
+     "rec": 0.5
+    }
+   },
+   "clean": {
+    "K1": "C major",
+    "K2": "C major",
+    "K3": "A minor",
+    "K4": "F major",
+    "KA": "C major",
+    "KB": "G major",
+    "KC": "C major",
+    "KC2": "C major",
+    "KE": "C major",
+    "T1_f": 123.05,
+    "T2_f": 122.19,
+    "T3_f": 121.9,
+    "TA": 123.05,
+    "TC": 122.14,
+    "L1": 7.868,
+    "L2": 7.863,
+    "L3": 7.862,
+    "GA": {
+     "mood": "playful",
+     "genre": "ambient",
+     "inst": [
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "snare/clap"
+     ],
+     "rec": 0.5
+    }
+   }
+  },
+  "k07": {
+   "uvr": {
+    "K1": "A# major",
+    "K2": "A# major",
+    "K3": "G minor",
+    "K4": "F major",
+    "KA": "A# major",
+    "KB": "D# major",
+    "KC": "G minor",
+    "KC2": "A# major",
+    "KE": "G minor",
+    "T1_f": 120.19,
+    "T2_f": 119.99,
+    "T3_f": 120.0,
+    "TA": 120.19,
+    "TC": 119.99,
+    "L1": 8.0,
+    "L2": 7.998,
+    "L3": 8.0,
+    "GA": {
+     "mood": "warm",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   },
+   "dm": {
+    "K1": "A# major",
+    "K2": "A# major",
+    "K3": "A minor",
+    "K4": "E minor",
+    "KA": "A# major",
+    "KB": "D# major",
+    "KC": "G minor",
+    "KC2": "A# major",
+    "KE": "G minor",
+    "T1_f": 120.19,
+    "T2_f": 120.04,
+    "T3_f": 120.0,
+    "TA": 120.19,
+    "TC": 120.06,
+    "L1": 7.999,
+    "L2": 7.998,
+    "L3": 7.999,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "percussion",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   },
+   "clean": {
+    "K1": "A# major",
+    "K2": "A# major",
+    "K3": "G minor",
+    "K4": "B minor",
+    "KA": "A# major",
+    "KB": "D# major",
+    "KC": "A# major",
+    "KC2": "A# major",
+    "KE": "G minor",
+    "T1_f": 120.19,
+    "T2_f": 119.91,
+    "T3_f": 120.0,
+    "TA": 120.19,
+    "TC": 120.06,
+    "L1": 8.0,
+    "L2": 7.999,
+    "L3": 8.0,
+    "GA": {
+     "mood": "playful",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   }
+  },
+  "k08": {
+   "uvr": {
+    "K1": "D major",
+    "K2": "D major",
+    "K3": "A major",
+    "K4": "G# minor",
+    "KA": "D major",
+    "KB": "G major",
+    "KC": "D major",
+    "KC2": "D major",
+    "KE": "B minor",
+    "T1_f": 117.45,
+    "T2_f": 117.83,
+    "T3_f": 118.2,
+    "TA": 117.45,
+    "TC": 118.09,
+    "L1": 8.137,
+    "L2": 8.136,
+    "L3": 8.143,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pad",
+      "strings"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   },
+   "dm": {
+    "K1": "D major",
+    "K2": "D major",
+    "K3": "A major",
+    "K4": "B minor",
+    "KA": "D major",
+    "KB": "D major",
+    "KC": "D major",
+    "KC2": "D major",
+    "KE": "D major",
+    "T1_f": 120.19,
+    "T2_f": 118.2,
+    "T3_f": 118.2,
+    "TA": 117.45,
+    "TC": 117.27,
+    "L1": 8.135,
+    "L2": 8.128,
+    "L3": 8.141,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "UK garage",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pad",
+      "strings"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "calm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   },
+   "clean": {
+    "K1": "D major",
+    "K2": "D major",
+    "K3": "A major",
+    "K4": "G major",
+    "KA": "D major",
+    "KB": "G major",
+    "KC": "D major",
+    "KC2": "D major",
+    "KE": "D major",
+    "T1_f": 117.45,
+    "T2_f": 117.48,
+    "T3_f": 117.7,
+    "TA": 78.3,
+    "TC": 117.7,
+    "L1": 8.136,
+    "L2": 8.139,
+    "L3": 8.142,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "ambient",
+     "inst": [
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "calm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.67
+    }
+   }
+  },
+  "k09": {
+   "uvr": {
+    "K1": "G major",
+    "K2": "C major",
+    "K3": "G major",
+    "K4": "G major",
+    "KA": "C major",
+    "KB": "C major",
+    "KC": "G major",
+    "KC2": "G major",
+    "KE": "C major",
+    "T1_f": 112.35,
+    "T2_f": 66.03,
+    "T3_f": 66.0,
+    "TA": 107.67,
+    "TC": 66.01,
+    "L1": 7.279,
+    "L2": 7.271,
+    "L3": 7.272,
+    "GA": {
+     "mood": "warm",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "percussion",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.17
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "dm": {
+    "K1": "G major",
+    "K2": "G major",
+    "K3": "G major",
+    "K4": "G major",
+    "KA": "C major",
+    "KB": "C major",
+    "KC": "G major",
+    "KC2": "G major",
+    "KE": "C major",
+    "T1_f": 123.05,
+    "T2_f": 66.08,
+    "T3_f": 66.0,
+    "TA": 114.84,
+    "TC": 66.15,
+    "L1": 7.279,
+    "L2": 7.27,
+    "L3": 7.274,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "percussion",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap",
+      "woodwind"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.17
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "other",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "clean": {
+    "K1": "G major",
+    "K2": "C major",
+    "K3": "G major",
+    "K4": "G major",
+    "KA": "G major",
+    "KB": "C major",
+    "KC": "G major",
+    "KC2": "G major",
+    "KE": "E minor",
+    "T1_f": 103.36,
+    "T2_f": 66.11,
+    "T3_f": 66.0,
+    "TA": 105.47,
+    "TC": 66.23,
+    "L1": 7.277,
+    "L2": 7.27,
+    "L3": 7.27,
+    "GA": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "percussion",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap",
+      "woodwind"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "piano/keys",
+      "strings"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "other",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   }
+  },
+  "k10": {
+   "uvr": {
+    "K1": "G# minor",
+    "K2": "E major",
+    "K3": "G# minor",
+    "K4": "G# minor",
+    "KA": "E major",
+    "KB": "C# minor",
+    "KC": "C# minor",
+    "KC2": "E major",
+    "KE": "C# minor",
+    "T1_f": 66.25,
+    "T2_f": 100.0,
+    "T3_f": 67.0,
+    "TA": 66.25,
+    "TC": 66.66,
+    "L1": 7.161,
+    "L2": 7.16,
+    "L3": 7.161,
+    "GA": {
+     "mood": "warm",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pad",
+      "strings"
+     ],
+     "rec": 0.17
+    },
+    "GC": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "dm": {
+    "K1": "G# minor",
+    "K2": "E major",
+    "K3": "G# minor",
+    "K4": "G# minor",
+    "KA": "E major",
+    "KB": "C# minor",
+    "KC": "C# minor",
+    "KC2": "E major",
+    "KE": "C# minor",
+    "T1_f": 68.0,
+    "T2_f": 100.0,
+    "T3_f": 67.0,
+    "TA": 68.0,
+    "TC": 67.01,
+    "L1": 7.163,
+    "L2": 7.159,
+    "L3": 7.159,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.17
+    },
+    "GC": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "clean": {
+    "K1": "G# minor",
+    "K2": "E major",
+    "K3": "G# minor",
+    "K4": "G# minor",
+    "KA": "E major",
+    "KB": "C# minor",
+    "KC": "C# minor",
+    "KC2": "E major",
+    "KE": "C# minor",
+    "T1_f": 68.0,
+    "T2_f": 66.89,
+    "T3_f": 67.0,
+    "TA": 68.0,
+    "TC": 66.96,
+    "L1": 7.166,
+    "L2": 7.159,
+    "L3": 7.16,
+    "GA": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap",
+      "woodwind"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "guitar",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   }
+  },
+  "k11": {
+   "uvr": {
+    "K1": "D# major",
+    "K2": "D# major",
+    "K3": "F minor",
+    "K4": "B major",
+    "KA": "D# major",
+    "KB": "F minor",
+    "KC": "D# major",
+    "KC2": "D# major",
+    "KE": "D# major",
+    "T1_f": 65.42,
+    "T2_f": 97.56,
+    "T3_f": 65.0,
+    "TA": 64.6,
+    "TC": 64.97,
+    "L1": 7.39,
+    "L2": 7.389,
+    "L3": 7.391,
+    "GA": {
+     "mood": "warm",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "percussion",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.17
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "dm": {
+    "K1": "D# major",
+    "K2": "D# major",
+    "K3": "F minor",
+    "K4": "B major",
+    "KA": "D# major",
+    "KB": "F minor",
+    "KC": "D# major",
+    "KC2": "D# major",
+    "KE": "D# major",
+    "T1_f": 66.25,
+    "T2_f": 97.54,
+    "T3_f": 65.0,
+    "TA": 64.6,
+    "TC": 65.02,
+    "L1": 7.389,
+    "L2": 7.391,
+    "L3": 7.392,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "percussion",
+      "piano/keys",
+      "snare/clap",
+      "woodwind"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.17
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "clean": {
+    "K1": "D# major",
+    "K2": "D# major",
+    "K3": "F minor",
+    "K4": "B major",
+    "KA": "D# major",
+    "KB": "D# major",
+    "KC": "D# major",
+    "KC2": "D# major",
+    "KE": "D# major",
+    "T1_f": 64.6,
+    "T2_f": 65.11,
+    "T3_f": 65.0,
+    "TA": 65.42,
+    "TC": 64.97,
+    "L1": 7.387,
+    "L2": 7.388,
+    "L3": 7.392,
+    "GA": {
+     "mood": "playful",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap",
+      "woodwind"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "guitar",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   }
+  },
+  "k12": {
+   "uvr": {
+    "K1": "E major",
+    "K2": "A major",
+    "K3": "E major",
+    "K4": "E major",
+    "KA": "A major",
+    "KB": "E major",
+    "KC": "E major",
+    "KC2": "A major",
+    "KE": "F# minor",
+    "T1_f": 68.0,
+    "T2_f": 82.43,
+    "T3_f": 66.0,
+    "TA": 66.25,
+    "TC": 65.95,
+    "L1": 7.275,
+    "L2": 3.642,
+    "L3": 7.272,
+    "GA": {
+     "mood": "calm",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   },
+   "dm": {
+    "K1": "E major",
+    "K2": "A major",
+    "K3": "E major",
+    "K4": "E major",
+    "KA": "E major",
+    "KB": "E major",
+    "KC": "E major",
+    "KC2": "A major",
+    "KE": "E major",
+    "T1_f": 111.14,
+    "T2_f": 65.98,
+    "T3_f": 66.0,
+    "TA": 103.36,
+    "TC": 65.85,
+    "L1": 7.276,
+    "L2": 3.641,
+    "L3": 7.272,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "woodwind"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   },
+   "clean": {
+    "K1": "E major",
+    "K2": "A major",
+    "K3": "E major",
+    "K4": "E major",
+    "KA": "E major",
+    "KB": "E major",
+    "KC": "E major",
+    "KC2": "A major",
+    "KE": "E major",
+    "T1_f": 66.25,
+    "T2_f": 82.46,
+    "T3_f": 66.0,
+    "TA": 87.59,
+    "TC": 65.97,
+    "L1": 7.275,
+    "L2": 3.642,
+    "L3": 7.27,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.5
+    }
+   }
+  },
+  "k13": {
+   "uvr": {
+    "K1": "D minor",
+    "K2": "F major",
+    "K3": "D minor",
+    "K4": "D minor",
+    "KA": "D minor",
+    "KB": "D minor",
+    "KC": "D minor",
+    "KC2": "F major",
+    "KE": "D minor",
+    "T1_f": 66.25,
+    "T2_f": 90.08,
+    "T3_f": 89.9,
+    "TA": 92.29,
+    "TC": 64.14,
+    "L1": 10.666,
+    "L2": 10.662,
+    "L3": 10.662,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "brass",
+      "choir/vocal chops",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.75
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   },
+   "dm": {
+    "K1": "A minor",
+    "K2": "F major",
+    "K3": "A minor",
+    "K4": "D minor",
+    "KA": "F major",
+    "KB": "D minor",
+    "KC": "D minor",
+    "KC2": "F major",
+    "KE": "D minor",
+    "T1_f": 112.35,
+    "T2_f": 78.22,
+    "T3_f": 89.9,
+    "TA": 103.36,
+    "TC": 108.68,
+    "L1": 10.667,
+    "L2": 10.655,
+    "L3": 10.663,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "tense",
+     "genre": "melodic house",
+     "inst": [
+      "brass",
+      "choir/vocal chops",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.75
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   },
+   "clean": {
+    "K1": "D minor",
+    "K2": "F major",
+    "K3": "D minor",
+    "K4": "D minor",
+    "KA": "C major",
+    "KB": "D minor",
+    "KC": "D minor",
+    "KC2": "F major",
+    "KE": "C major",
+    "T1_f": 89.1,
+    "T2_f": 90.03,
+    "T3_f": 89.9,
+    "TA": 89.1,
+    "TC": 89.87,
+    "L1": 10.665,
+    "L2": 10.66,
+    "L3": 10.66,
+    "GA": {
+     "mood": "epic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "brass",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.5
+    },
+    "GB": {
+     "mood": "epic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "brass",
+      "choir/vocal chops",
+      "pad",
+      "strings"
+     ],
+     "rec": 0.75
+    },
+    "GC": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   }
+  },
+  "k14": {
+   "uvr": {
+    "K1": "E minor",
+    "K2": "E minor",
+    "K3": "E minor",
+    "K4": "E minor",
+    "KA": "E minor",
+    "KB": "E minor",
+    "KC": "E minor",
+    "KC2": "G major",
+    "KE": "E minor",
+    "T1_f": 66.25,
+    "T2_f": 100.0,
+    "T3_f": 100.0,
+    "TA": 105.47,
+    "TC": 99.7,
+    "L1": 9.598,
+    "L2": 9.6,
+    "L3": 9.602,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "brass",
+      "choir/vocal chops",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   },
+   "dm": {
+    "K1": "E minor",
+    "K2": "B minor",
+    "K3": "E minor",
+    "K4": "B minor",
+    "KA": "E minor",
+    "KB": "E minor",
+    "KC": "E minor",
+    "KC2": "G major",
+    "KE": "E minor",
+    "T1_f": 112.35,
+    "T2_f": 100.0,
+    "T3_f": 100.0,
+    "TA": 103.36,
+    "TC": 99.72,
+    "L1": 9.599,
+    "L2": 9.6,
+    "L3": 9.601,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "tense",
+     "genre": "ambient",
+     "inst": [
+      "brass",
+      "choir/vocal chops",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   },
+   "clean": {
+    "K1": "E minor",
+    "K2": "E minor",
+    "K3": "E minor",
+    "K4": "E minor",
+    "KA": "E minor",
+    "KB": "E minor",
+    "KC": "E minor",
+    "KC2": "G major",
+    "KE": "E minor",
+    "T1_f": 99.38,
+    "T2_f": 100.0,
+    "T3_f": 100.0,
+    "TA": 99.38,
+    "TC": 99.99,
+    "L1": 9.598,
+    "L2": 9.6,
+    "L3": 9.6,
+    "GA": {
+     "mood": "tense",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "piano/keys",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.5
+    },
+    "GB": {
+     "mood": "epic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "brass",
+      "choir/vocal chops",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   }
+  },
+  "k15": {
+   "uvr": {
+    "K1": "A minor",
+    "K2": "F major",
+    "K3": "A minor",
+    "K4": "B minor",
+    "KA": "F major",
+    "KB": "B minor",
+    "KC": "D minor",
+    "KC2": "F major",
+    "KE": "F major",
+    "T1_f": 126.05,
+    "T2_f": 79.64,
+    "T3_f": 80.0,
+    "TA": 79.51,
+    "TC": 79.42,
+    "L1": 11.999,
+    "L2": 12.003,
+    "L3": 12.003,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.0
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.67
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "dm": {
+    "K1": "A minor",
+    "K2": "F major",
+    "K3": "A minor",
+    "K4": "B minor",
+    "KA": "F major",
+    "KB": "B minor",
+    "KC": "D minor",
+    "KC2": "F major",
+    "KE": "D minor",
+    "T1_f": 109.96,
+    "T2_f": 79.77,
+    "T3_f": 80.0,
+    "TA": 105.47,
+    "TC": 80.1,
+    "L1": 11.999,
+    "L2": 12.001,
+    "L3": 12.003,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.33
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "pad",
+      "pluck/arp synth",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.67
+    },
+    "GC": {
+     "mood": "mysterious",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "clean": {
+    "K1": "C major",
+    "K2": "F major",
+    "K3": "A# major",
+    "K4": "B minor",
+    "KA": "F major",
+    "KB": "B minor",
+    "KC": "D minor",
+    "KC2": "F major",
+    "KE": "F major",
+    "T1_f": 107.67,
+    "T2_f": 80.05,
+    "T3_f": 80.0,
+    "TA": 79.51,
+    "TC": 80.0,
+    "L1": 11.999,
+    "L2": 12.0,
+    "L3": 12.001,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "lead synth",
+      "piano/keys"
+     ],
+     "rec": 0.0
+    },
+    "GB": {
+     "mood": "warm",
+     "genre": "melodic house",
+     "inst": [
+      "lead synth",
+      "pad",
+      "piano/keys",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.67
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   }
+  },
+  "k16": {
+   "uvr": {
+    "K1": "C major",
+    "K2": "C major",
+    "K3": "C major",
+    "K4": "C major",
+    "KA": "C major",
+    "KB": "C major",
+    "KC": "C major",
+    "KC2": "C major",
+    "KE": "C major",
+    "T1_f": 109.96,
+    "T2_f": 110.03,
+    "T3_f": 110.1,
+    "TA": 109.96,
+    "TC": 109.85,
+    "L1": 8.734,
+    "L2": 3.271,
+    "L3": 8.726,
+    "GA": {
+     "mood": "calm",
+     "genre": "acoustic/folk",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   },
+   "dm": {
+    "K1": "C major",
+    "K2": "C major",
+    "K3": "C major",
+    "K4": "C major",
+    "KA": "C major",
+    "KB": "C major",
+    "KC": "C major",
+    "KC2": "C major",
+    "KE": "C major",
+    "T1_f": 109.96,
+    "T2_f": 110.16,
+    "T3_f": 110.1,
+    "TA": 109.96,
+    "TC": 110.18,
+    "L1": 8.731,
+    "L2": 3.272,
+    "L3": 8.729,
+    "GA": {
+     "mood": "calm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "brass",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "other",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   },
+   "clean": {
+    "K1": "C major",
+    "K2": "C major",
+    "K3": "C major",
+    "K4": "C major",
+    "KA": "C major",
+    "KB": "C major",
+    "KC": "C major",
+    "KC2": "C major",
+    "KE": "C major",
+    "T1_f": 109.96,
+    "T2_f": 110.02,
+    "T3_f": 110.1,
+    "TA": 109.96,
+    "TC": 109.94,
+    "L1": 4.361,
+    "L2": 3.269,
+    "L3": 4.357,
+    "GA": {
+     "mood": "melancholic",
+     "genre": "acoustic/folk",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings"
+     ],
+     "rec": 0.0
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.25
+    },
+    "GC": {
+     "mood": "calm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   }
+  },
+  "k17": {
+   "uvr": {
+    "K1": "A# major",
+    "K2": "A# major",
+    "K3": "A# major",
+    "K4": "A# major",
+    "KA": "A# major",
+    "KB": "A# major",
+    "KC": "A# major",
+    "KC2": "A# major",
+    "KE": "A# major",
+    "T1_f": 105.47,
+    "T2_f": 103.99,
+    "T3_f": 104.0,
+    "TA": 103.36,
+    "TC": 104.12,
+    "L1": 9.226,
+    "L2": 9.225,
+    "L3": 9.229,
+    "GA": {
+     "mood": "calm",
+     "genre": "acoustic/folk",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.33
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "brass",
+      "choir/vocal chops",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.67
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   },
+   "dm": {
+    "K1": "A# major",
+    "K2": "A# major",
+    "K3": "A# major",
+    "K4": "A# major",
+    "KA": "A# major",
+    "KB": "A# major",
+    "KC": "A# major",
+    "KC2": "A# major",
+    "KE": "A# major",
+    "T1_f": 103.36,
+    "T2_f": 103.98,
+    "T3_f": 104.0,
+    "TA": 103.36,
+    "TC": 103.83,
+    "L1": 9.226,
+    "L2": 9.223,
+    "L3": 9.226,
+    "GA": {
+     "mood": "calm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.33
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "brass",
+      "choir/vocal chops",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.67
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   },
+   "clean": {
+    "K1": "A# major",
+    "K2": "A# major",
+    "K3": "A# major",
+    "K4": "A# major",
+    "KA": "A# major",
+    "KB": "A# major",
+    "KC": "A# major",
+    "KC2": "A# major",
+    "KE": "A# major",
+    "T1_f": 103.36,
+    "T2_f": 104.02,
+    "T3_f": 104.0,
+    "TA": 103.36,
+    "TC": 103.99,
+    "L1": 9.229,
+    "L2": 9.231,
+    "L3": 9.232,
+    "GA": {
+     "mood": "warm",
+     "genre": "acoustic/folk",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.33
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.67
+    },
+    "GC": {
+     "mood": "calm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   }
+  },
+  "k18": {
+   "uvr": {
+    "K1": "D major",
+    "K2": "D major",
+    "K3": "D major",
+    "K4": "D major",
+    "KA": "D major",
+    "KB": "D major",
+    "KC": "D major",
+    "KC2": "D major",
+    "KE": "D major",
+    "T1_f": 99.38,
+    "T2_f": 100.0,
+    "T3_f": 100.0,
+    "TA": 99.38,
+    "TC": 99.87,
+    "L1": 9.602,
+    "L2": 9.602,
+    "L3": 9.602,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "woodwind"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bells/mallets",
+      "brass",
+      "pizzicato strings",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.75
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "hi-hat",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   },
+   "dm": {
+    "K1": "D major",
+    "K2": "D major",
+    "K3": "D major",
+    "K4": "D major",
+    "KA": "D major",
+    "KB": "D major",
+    "KC": "D major",
+    "KC2": "D major",
+    "KE": "D major",
+    "T1_f": 99.38,
+    "T2_f": 99.97,
+    "T3_f": 100.0,
+    "TA": 99.38,
+    "TC": 100.0,
+    "L1": 9.608,
+    "L2": 9.6,
+    "L3": 9.603,
+    "GA": {
+     "mood": "calm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "woodwind"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bells/mallets",
+      "lead synth",
+      "pizzicato strings",
+      "pluck/arp synth",
+      "woodwind"
+     ],
+     "rec": 0.75
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "hi-hat",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   },
+   "clean": {
+    "K1": "D major",
+    "K2": "D major",
+    "K3": "D major",
+    "K4": "D major",
+    "KA": "D major",
+    "KB": "D major",
+    "KC": "D major",
+    "KC2": "D major",
+    "KE": "D major",
+    "T1_f": 99.38,
+    "T2_f": 100.0,
+    "T3_f": 100.0,
+    "TA": 99.38,
+    "TC": 99.99,
+    "L1": 9.604,
+    "L2": 19.201,
+    "L3": 19.201,
+    "GA": {
+     "mood": "melancholic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "lead synth",
+      "piano/keys",
+      "woodwind"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "lead synth",
+      "piano/keys",
+      "pizzicato strings",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.25
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "hi-hat",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.0
+    }
+   }
+  },
+  "k19": {
+   "uvr": {
+    "K1": "D# major",
+    "K2": "G# major",
+    "K3": "A# minor",
+    "K4": "B major",
+    "KA": "G# major",
+    "KB": "F minor",
+    "KC": "F minor",
+    "KC2": "G# major",
+    "KE": "F minor",
+    "T1_f": 76.0,
+    "T2_f": 76.05,
+    "T3_f": 76.0,
+    "TA": 76.0,
+    "TC": 75.98,
+    "L1": 12.632,
+    "L2": 12.635,
+    "L3": 12.636,
+    "GA": {
+     "mood": "calm",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "piano/keys",
+      "strings"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.17
+    }
+   },
+   "dm": {
+    "K1": "D# major",
+    "K2": "G# major",
+    "K3": "A# minor",
+    "K4": "B major",
+    "KA": "G# major",
+    "KB": "F minor",
+    "KC": "D# major",
+    "KC2": "G# major",
+    "KE": "F minor",
+    "T1_f": 76.0,
+    "T2_f": 76.02,
+    "T3_f": 76.0,
+    "TA": 76.0,
+    "TC": 75.85,
+    "L1": 12.639,
+    "L2": 12.632,
+    "L3": 12.641,
+    "GA": {
+     "mood": "calm",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "bass",
+      "brass",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.17
+    },
+    "GC": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.17
+    }
+   },
+   "clean": {
+    "K1": "D# major",
+    "K2": "G# major",
+    "K3": "A# minor",
+    "K4": "B major",
+    "KA": "G# major",
+    "KB": "F minor",
+    "KC": "D# major",
+    "KC2": "G# major",
+    "KE": "F minor",
+    "T1_f": 76.0,
+    "T2_f": 76.0,
+    "T3_f": 76.0,
+    "TA": 76.0,
+    "TC": 75.94,
+    "L1": 12.635,
+    "L2": 12.636,
+    "L3": 12.639,
+    "GA": {
+     "mood": "melancholic",
+     "genre": "pop/rock",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.83
+    },
+    "GB": {
+     "mood": "warm",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "guitar",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "kick",
+      "pad"
+     ],
+     "rec": 0.17
+    }
+   }
+  },
+  "k20": {
+   "uvr": {
+    "K1": "C major",
+    "K2": "C major",
+    "K3": "C major",
+    "K4": "G# major",
+    "KA": "C major",
+    "KB": "C major",
+    "KC": "C major",
+    "KC2": "C major",
+    "KE": "C major",
+    "T1_f": 95.7,
+    "T2_f": 96.0,
+    "T3_f": 96.0,
+    "TA": 95.7,
+    "TC": 95.91,
+    "L1": 19.997,
+    "L2": 9.999,
+    "L3": 9.997,
+    "GA": {
+     "mood": "calm",
+     "genre": "acoustic/folk",
+     "inst": [
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "brass",
+      "guitar",
+      "lead synth",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.25
+    }
+   },
+   "dm": {
+    "K1": "C major",
+    "K2": "C major",
+    "K3": "C major",
+    "K4": "B minor",
+    "KA": "C major",
+    "KB": "C major",
+    "KC": "C major",
+    "KC2": "C major",
+    "KE": "C major",
+    "T1_f": 95.7,
+    "T2_f": 96.0,
+    "T3_f": 96.0,
+    "TA": 95.7,
+    "TC": 95.91,
+    "L1": 9.998,
+    "L2": 10.0,
+    "L3": 9.996,
+    "GA": {
+     "mood": "calm",
+     "genre": "acoustic/folk",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.5
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.5
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.25
+    }
+   },
+   "clean": {
+    "K1": "C major",
+    "K2": "C major",
+    "K3": "C major",
+    "K4": "A minor",
+    "KA": "C major",
+    "KB": "C major",
+    "KC": "C major",
+    "KC2": "C major",
+    "KE": "C major",
+    "T1_f": 95.7,
+    "T2_f": 96.0,
+    "T3_f": 96.0,
+    "TA": 95.7,
+    "TC": 95.96,
+    "L1": 9.998,
+    "L2": 9.999,
+    "L3": 9.998,
+    "GA": {
+     "mood": "playful",
+     "genre": "acoustic/folk",
+     "inst": [
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.25
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "lead synth",
+      "piano/keys",
+      "pizzicato strings",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.0
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.25
+    }
+   }
+  },
+  "k21": {
+   "uvr": {
+    "K1": "D# minor",
+    "K2": "B major",
+    "K3": "F minor",
+    "K4": "F major",
+    "KA": "B major",
+    "KB": "F major",
+    "KC": "F# major",
+    "KC2": "B major",
+    "KE": "B major",
+    "T1_f": 66.25,
+    "T2_f": 96.03,
+    "T3_f": 72.0,
+    "TA": 64.6,
+    "TC": 95.0,
+    "L1": 13.336,
+    "L2": 13.342,
+    "L3": 13.34,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.0
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.67
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "dm": {
+    "K1": "D# minor",
+    "K2": "B major",
+    "K3": "A major",
+    "K4": "B major",
+    "KA": "B major",
+    "KB": "C minor",
+    "KC": "F# major",
+    "KC2": "B major",
+    "KE": "B major",
+    "T1_f": 114.84,
+    "T2_f": 93.39,
+    "T3_f": 97.85,
+    "TA": 109.96,
+    "TC": 68.2,
+    "L1": 13.335,
+    "L2": 13.334,
+    "L3": 13.337,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.0
+    },
+    "GB": {
+     "mood": "tense",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "choir/vocal chops",
+      "pad",
+      "pluck/arp synth",
+      "woodwind"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "clean": {
+    "K1": "D# minor",
+    "K2": "B major",
+    "K3": "G# minor",
+    "K4": "B major",
+    "KA": "B major",
+    "KB": "B major",
+    "KC": "F# major",
+    "KC2": "B major",
+    "KE": "B major",
+    "T1_f": 71.78,
+    "T2_f": 71.91,
+    "T3_f": 72.0,
+    "TA": 71.78,
+    "TC": 71.98,
+    "L1": 13.337,
+    "L2": 13.341,
+    "L3": 13.341,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "lead synth",
+      "piano/keys",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.33
+    },
+    "GB": {
+     "mood": "warm",
+     "genre": "melodic house",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.67
+    },
+    "GC": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   }
+  },
+  "k22": {
+   "uvr": {
+    "K1": "A minor",
+    "K2": "A minor",
+    "K3": "E minor",
+    "K4": "E minor",
+    "KA": "A minor",
+    "KB": "E minor",
+    "KC": "A minor",
+    "KC2": "C major",
+    "KE": "A minor",
+    "T1_f": 69.83,
+    "T2_f": 72.03,
+    "T3_f": 72.0,
+    "TA": 71.78,
+    "TC": 71.83,
+    "L1": 13.336,
+    "L2": 13.338,
+    "L3": 13.339,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.67
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "lo-fi hip-hop",
+     "inst": [
+      "bass",
+      "brass",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.67
+    },
+    "GC": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "dm": {
+    "K1": "A minor",
+    "K2": "A minor",
+    "K3": "E minor",
+    "K4": "B minor",
+    "KA": "A minor",
+    "KB": "E minor",
+    "KC": "A minor",
+    "KC2": "C major",
+    "KE": "A minor",
+    "T1_f": 103.36,
+    "T2_f": 72.12,
+    "T3_f": 72.0,
+    "TA": 71.78,
+    "TC": 71.98,
+    "L1": 13.332,
+    "L2": 13.338,
+    "L3": 13.339,
+    "GA": {
+     "mood": "calm",
+     "genre": "acoustic/folk",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings"
+     ],
+     "rec": 1.0
+    },
+    "GB": {
+     "mood": "melancholic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.67
+    },
+    "GC": {
+     "mood": "melancholic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   },
+   "clean": {
+    "K1": "A minor",
+    "K2": "A minor",
+    "K3": "E minor",
+    "K4": "E minor",
+    "KA": "A minor",
+    "KB": "E minor",
+    "KC": "A minor",
+    "KC2": "C major",
+    "KE": "A minor",
+    "T1_f": 71.78,
+    "T2_f": 71.99,
+    "T3_f": 72.0,
+    "TA": 71.78,
+    "TC": 71.99,
+    "L1": 13.336,
+    "L2": 13.34,
+    "L3": 13.34,
+    "GA": {
+     "mood": "melancholic",
+     "genre": "pop/rock",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 1.0
+    },
+    "GB": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "brass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.33
+    },
+    "GC": {
+     "mood": "melancholic",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.33
+    }
+   }
+  },
+  "k23": {
+   "uvr": {
+    "K1": "E major",
+    "K2": "B major",
+    "K3": "E major",
+    "K4": "E major",
+    "KA": "E major",
+    "KB": "E major",
+    "KC": "E major",
+    "KC2": "E major",
+    "KE": "E major",
+    "T1_f": 99.38,
+    "T2_f": 99.95,
+    "T3_f": 100.0,
+    "TA": 99.38,
+    "TC": 99.73,
+    "L1": 2.042,
+    "L2": 2.399,
+    "L3": 9.593,
+    "GA": {
+     "mood": "calm",
+     "genre": "pop/rock",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.71
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "pad",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.29
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "other",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.29
+    }
+   },
+   "dm": {
+    "K1": "B major",
+    "K2": "E major",
+    "K3": "E major",
+    "K4": "E major",
+    "KA": "B major",
+    "KB": "E major",
+    "KC": "B major",
+    "KC2": "E major",
+    "KE": "B major",
+    "T1_f": 99.38,
+    "T2_f": 99.83,
+    "T3_f": 100.0,
+    "TA": 99.38,
+    "TC": 99.42,
+    "L1": 2.392,
+    "L2": 2.4,
+    "L3": 9.594,
+    "GA": {
+     "mood": "calm",
+     "genre": "pop/rock",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.71
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "strings",
+      "woodwind"
+     ],
+     "rec": 0.29
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "other",
+     "inst": [
+      "bass",
+      "kick",
+      "pad",
+      "snare/clap"
+     ],
+     "rec": 0.43
+    }
+   },
+   "clean": {
+    "K1": "B major",
+    "K2": "B major",
+    "K3": "E major",
+    "K4": "E major",
+    "KA": "B major",
+    "KB": "E major",
+    "KC": "E major",
+    "KC2": "E major",
+    "KE": "B major",
+    "T1_f": 99.38,
+    "T2_f": 100.0,
+    "T3_f": 100.0,
+    "TA": 99.38,
+    "TC": 99.94,
+    "L1": 9.602,
+    "L2": 2.399,
+    "L3": 9.596,
+    "GA": {
+     "mood": "playful",
+     "genre": "pop/rock",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.71
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "brass",
+      "guitar",
+      "lead synth",
+      "strings"
+     ],
+     "rec": 0.43
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "other",
+     "inst": [
+      "bass",
+      "kick",
+      "pad",
+      "snare/clap"
+     ],
+     "rec": 0.43
+    }
+   }
+  },
+  "k24": {
+   "uvr": {
+    "K1": "G minor",
+    "K2": "G minor",
+    "K3": "G minor",
+    "K4": "G minor",
+    "KA": "C minor",
+    "KB": "G minor",
+    "KC": "G minor",
+    "KC2": "D# major",
+    "KE": "D# major",
+    "T1_f": 95.7,
+    "T2_f": 94.98,
+    "T3_f": 94.9,
+    "TA": 95.7,
+    "TC": 94.94,
+    "L1": 10.108,
+    "L2": 10.107,
+    "L3": 10.107,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap",
+      "woodwind"
+     ],
+     "rec": 0.8
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pad",
+      "strings"
+     ],
+     "rec": 0.6
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.6
+    }
+   },
+   "dm": {
+    "K1": "G minor",
+    "K2": "G minor",
+    "K3": "G minor",
+    "K4": "G minor",
+    "KA": "C minor",
+    "KB": "G minor",
+    "KC": "G minor",
+    "KC2": "A# major",
+    "KE": "D# major",
+    "T1_f": 95.7,
+    "T2_f": 95.0,
+    "T3_f": 95.2,
+    "TA": 95.7,
+    "TC": 94.94,
+    "L1": 10.107,
+    "L2": 10.108,
+    "L3": 10.105,
+    "GA": {
+     "mood": "calm",
+     "genre": "ambient",
+     "inst": [
+      "bass",
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "piano/keys",
+      "snare/clap"
+     ],
+     "rec": 0.8
+    },
+    "GB": {
+     "mood": "comic",
+     "genre": "jazz/swing",
+     "inst": [
+      "bass",
+      "brass",
+      "lead synth",
+      "pad",
+      "strings"
+     ],
+     "rec": 0.6
+    },
+    "GC": {
+     "mood": "comic",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.4
+    }
+   },
+   "clean": {
+    "K1": "G minor",
+    "K2": "G minor",
+    "K3": "G minor",
+    "K4": "G minor",
+    "KA": "C minor",
+    "KB": "G minor",
+    "KC": "G minor",
+    "KC2": "D# major",
+    "KE": "D# major",
+    "T1_f": 95.7,
+    "T2_f": 94.97,
+    "T3_f": 95.2,
+    "TA": 95.7,
+    "TC": 94.95,
+    "L1": 10.108,
+    "L2": 10.105,
+    "L3": 10.104,
+    "GA": {
+     "mood": "mysterious",
+     "genre": "ambient",
+     "inst": [
+      "guitar",
+      "hi-hat",
+      "kick",
+      "lead synth",
+      "pluck/arp synth",
+      "snare/clap"
+     ],
+     "rec": 0.6
+    },
+    "GB": {
+     "mood": "playful",
+     "genre": "cartoon/comedic",
+     "inst": [
+      "bass",
+      "lead synth",
+      "pad",
+      "pluck/arp synth",
+      "strings"
+     ],
+     "rec": 0.6
+    },
+    "GC": {
+     "mood": "warm",
+     "genre": "orchestral/cinematic",
+     "inst": [
+      "bass",
+      "hi-hat",
+      "kick",
+      "pad"
+     ],
+     "rec": 0.6
+    }
+   }
+  }
+ }
+}

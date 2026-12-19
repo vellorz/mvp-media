@@ -1,0 +1,174 @@
+{
+ "2": {
+  "frame": 168,
+  "bbox": [
+   400,
+   770,
+   620,
+   1080
+  ],
+  "note": "miner in beanie; top scan landed on an eye under the hair fringe (excluded)",
+  "exclude": [
+   "top"
+  ]
+ },
+ "3": {
+  "frame": 299,
+  "bbox": [
+   340,
+   760,
+   680,
+   1050
+  ],
+  "note": "hero; hat brim on top, dark tunnel on both sides"
+ },
+ "4": {
+  "frame": 402,
+  "bbox": [
+   390,
+   760,
+   600,
+   990
+  ],
+  "note": "hero; top scan on the hat brim (excluded); left run 15 px is the shade side [uncertain]",
+  "exclude": [
+   "top"
+  ]
+ },
+ "5": {
+  "frame": 525,
+  "bbox": [
+   600,
+   720,
+   1060,
+   1090
+  ],
+  "note": "hero (front, largest; assayer at left is cut by the frame)"
+ },
+ "6": {
+  "frame": 609,
+  "bbox": [
+   240,
+   850,
+   360,
+   980
+  ],
+  "note": "top-hat man in the car (largest of 4 small heads); top on the hat"
+ },
+ "7": {
+  "frame": 690,
+  "bbox": [
+   160,
+   740,
+   370,
+   990
+  ],
+  "note": "top-hat man (19.7 %) vs hero 17.5 %"
+ },
+ "8": {
+  "frame": 780,
+  "bbox": [
+   680,
+   690,
+   1080,
+   960
+  ],
+  "note": "expert in bowler; face cut by the right frame edge (fill is a lower bound); left on grey hair tuft"
+ },
+ "9": {
+  "frame": 845,
+  "bbox": [
+   370,
+   720,
+   720,
+   990
+  ],
+  "note": "expert; left cheek line touches the grey hair tuft (excluded); right/top on dark tunnel/hat",
+  "exclude": [
+   "left"
+  ]
+ },
+ "13": {
+  "frame": 1057,
+  "bbox": [
+   290,
+   740,
+   620,
+   1080
+  ],
+  "note": "expert in bowler (CU-size)"
+ },
+ "14": {
+  "frame": 1183,
+  "bbox": [
+   400,
+   620,
+   800,
+   1070
+  ],
+  "note": "rich man in top hat"
+ },
+ "15": {
+  "frame": 1328,
+  "bbox": [
+   60,
+   660,
+   370,
+   990
+  ],
+  "note": "rich man (largest); dark wall on the sides"
+ },
+ "16": {
+  "frame": 1374,
+  "bbox": [
+   740,
+   870,
+   990,
+   1110
+  ],
+  "note": "miner in beanie (218 px) vs hero 208 px; top scan on the teeth (excluded)",
+  "exclude": [
+   "top"
+  ]
+ },
+ "17": {
+  "frame": 1462,
+  "bbox": [
+   320,
+   760,
+   860,
+   1260
+  ],
+  "note": "rich man CU; dark tunnel on both sides, hat on top"
+ },
+ "20": {
+  "frame": 1627,
+  "bbox": [
+   340,
+   640,
+   580,
+   900
+  ],
+  "note": "rich man with monocle, hands on head [uncertain: fill row stops at the monocle side]"
+ },
+ "22": {
+  "frame": 1657,
+  "bbox": [
+   310,
+   970,
+   490,
+   1130
+  ],
+  "note": "rich man running out of the dust (small)"
+ },
+ "23": {
+  "frame": 1752,
+  "bbox": [
+   90,
+   650,
+   530,
+   1030
+  ],
+  "note": "rich man in front of gold vein"
+ }
+}

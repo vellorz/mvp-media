@@ -1,0 +1,16 @@
+start_frame,len_f,note
+164,8,S01>S02 true range from BF thread
+293,6,S02>S03 true range from BF thread
+427,7,S03>S04 true range from BF thread
+521,9,S04>S05 true range from BF thread
+644,10,S05>S06 true range from BF thread
+776,7,S06>S07 true range from BF thread
+868,0,S07>S08 true range from BF thread
+932,8,S08>S09 true range from BF thread
+1009,6,S09>S10 true range from BF thread
+1052,7,S10>S11 true range from BF thread
+1115,12,S11>S12 true range from BF thread
+1211,9,S12>S13 true range from BF thread
+1353,8,S13>S14 true range from BF thread
+1482,7,S14>S15 true range from BF thread
+1557,10,S15>S16 true range from BF thread

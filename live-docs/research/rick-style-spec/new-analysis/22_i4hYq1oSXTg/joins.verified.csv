@@ -1,0 +1,19 @@
+start_frame,len_f,type,bridge,source
+140,9,dissolve,general+umbrella,auto
+174,13,dissolve,dust puff>head,auto(corrected 171/12)
+236,6,dissolve,head>head,auto(corrected 238/2)
+389,6,dissolve,head>head,auto(corrected 391/4)
+424,11,dissolve,board,auto(corrected 426/14)
+866,10,dissolve,general + rope coil>wheel,added
+1100,10,dissolve,same cart,auto(corrected 1104/12)
+1171,5,dissolve,thematic umbrella,auto
+1210,9,dissolve,weak helmet,auto(corrected 1213/4)
+1301,6,dissolve,weak heads,auto
+1353,7,dissolve,none,auto
+1405,6,dissolve,helmets,auto(corrected 1407/4)
+1450,7,dissolve,weak helmet,auto
+1522,8,dissolve,board+rope,auto
+1757,5,dissolve,same cart,auto(corrected 1760/4)
+1811,4,dissolve,smoke puff,auto
+1908,8,dissolve,smoke lattice,auto
+1961,7,dissolve,fireball>mushroom cloud,auto(corrected 1964/2)

@@ -1,0 +1,986 @@
+{
+ "video": "24_aD73kaL_PtY",
+ "range": [
+  1,
+  357
+ ],
+ "frames_viewed": 357,
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 283,
+   "len_f": 4,
+   "type": "dissolve",
+   "bridge": "same tree, wide to close: the sign's red header lands where the tree crown sat (screen centre, x 50 %, y 35-45 %)",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1,
+   "end_frame": 284,
+   "complete_in_range": true,
+   "hold_frames": 4,
+   "moving_frames": 280,
+   "depth_layers": 3,
+   "parallax_ratio": 2.4
+  },
+  {
+   "start_frame": 285,
+   "end_frame": 357,
+   "complete_in_range": false,
+   "hold_frames": 8,
+   "moving_frames": 65,
+   "depth_layers": 3,
+   "parallax_ratio": 2.5
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1,
+   "start_f": 2,
+   "end_f": 25,
+   "type": "push-in",
+   "scale_ratio": 1.162,
+   "pan_pct_w": 2.1,
+   "tilt_pct_w": 0.0,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 26,
+   "end_f": 57,
+   "type": "compound: crane-up pull-out",
+   "scale_ratio": 0.266,
+   "pan_pct_w": -20.6,
+   "tilt_pct_w": 59.5,
+   "easing": "ease-out",
+   "follows": "falling tree / reveals tree whole"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 58,
+   "end_f": 95,
+   "type": "pan (slow drift with slight push)",
+   "scale_ratio": 1.022,
+   "pan_pct_w": -2.3,
+   "tilt_pct_w": -0.3,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 96,
+   "end_f": 101,
+   "type": "shake (impact jolt)",
+   "scale_ratio": 1.019,
+   "pan_pct_w": -0.3,
+   "tilt_pct_w": -0.9,
+   "easing": "snap",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 102,
+   "end_f": 123,
+   "type": "compound: push-in + crane-down",
+   "scale_ratio": 1.937,
+   "pan_pct_w": 19.9,
+   "tilt_pct_w": -39.1,
+   "easing": "ease-out",
+   "follows": "detached wheel down to the seated man"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 124,
+   "end_f": 150,
+   "type": "push-in",
+   "scale_ratio": 1.093,
+   "pan_pct_w": 1.2,
+   "tilt_pct_w": 2.9,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 151,
+   "end_f": 186,
+   "type": "compound: crane-up pull-out",
+   "scale_ratio": 0.076,
+   "pan_pct_w": -22.4,
+   "tilt_pct_w": 30.4,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 187,
+   "end_f": 231,
+   "type": "pull-out (slow drift)",
+   "scale_ratio": 0.935,
+   "pan_pct_w": 1.2,
+   "tilt_pct_w": 0.0,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 232,
+   "end_f": 261,
+   "type": "compound: push-in + crane-down",
+   "scale_ratio": 3.607,
+   "pan_pct_w": 19.6,
+   "tilt_pct_w": -18.4,
+   "easing": "ease-in-out",
+   "follows": "tree held near frame centre"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 262,
+   "end_f": 284,
+   "type": "push-in (slow drift)",
+   "scale_ratio": 1.034,
+   "pan_pct_w": -0.1,
+   "tilt_pct_w": -0.2,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 285,
+   "start_f": 288,
+   "end_f": 311,
+   "type": "compound: pull-out + truck/pan",
+   "scale_ratio": 0.287,
+   "pan_pct_w": -49.9,
+   "tilt_pct_w": 57.4,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 285,
+   "start_f": 315,
+   "end_f": 326,
+   "type": "shake (impact jolt)",
+   "scale_ratio": 1.02,
+   "pan_pct_w": 0.5,
+   "tilt_pct_w": -1.0,
+   "easing": "snap",
+   "follows": null
+  },
+  {
+   "shot_start": 285,
+   "start_f": 327,
+   "end_f": 353,
+   "type": "compound: push-in + truck",
+   "scale_ratio": 3.025,
+   "pan_pct_w": 47.7,
+   "tilt_pct_w": -64.1,
+   "easing": "ease-out",
+   "follows": "rolling wheel to the sign"
+  }
+ ],
+ "characters": [
+  {
+   "label": "A farmer (red-white trucker cap, teal shirt)",
+   "first_frame": 1,
+   "measure_frame": 1,
+   "H_px": 187,
+   "head_aspect": 0.93,
+   "outline_px": 6.5,
+   "torso_h_H": 0.96,
+   "torso_w_H": 0.66,
+   "leg_len_H": 1.26,
+   "total_h_H": 3.15,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": 11,
+   "hand_pct_H": 13,
+   "foot_pct_H": 18,
+   "eye_size_pct_H": 11.8,
+   "eye_spacing_pct_H": 28,
+   "fingers": false,
+   "shading": "flat fill + cel shade band on torso (lit #30bca2 / shade #1c7669), no head shading",
+   "palette": {
+    "head": "#fbf7f3",
+    "outline": "#272420",
+    "torso": "#27b59c",
+    "legs": "#26201f"
+   }
+  },
+  {
+   "label": "B driver of white SUV (head only, in windscreen)",
+   "first_frame": 84,
+   "measure_frame": 86,
+   "H_px": 35,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "[uncertain] too small",
+   "palette": {
+    "head": "#f5f5f5",
+    "outline": "[uncertain]",
+    "torso": "n/a",
+    "legs": "n/a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1,
+   "character": "A",
+   "class": "other (show seed: arm lift + knee shift)",
+   "start_f": 1,
+   "end_f": 7,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 6,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "video opens mid-motion; seed held at arm's end"
+  },
+  {
+   "shot_start": 1,
+   "character": "A",
+   "class": "other (plant: crouch and place seed)",
+   "start_f": 7,
+   "end_f": 13,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": 120,
+   "torso_tilt_deg": 59,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "f8-f9 old and new leg drawings cross-faded (ghost leg at partial opacity), seed motion-blurred f8; torso is the same bean rotated 6 -> 59 deg in 2 f; seed released into hole f12"
+  },
+  {
+   "shot_start": 1,
+   "character": "A",
+   "class": "react (body)",
+   "start_f": 19,
+   "end_f": 25,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": -15,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "rises from crouch to upright in f19-22 with O-eyes swap at f20, then leans back about 15 deg looking up at the dropping tree f22-24 [tilt estimated by eye]"
+  },
+  {
+   "shot_start": 1,
+   "character": "A",
+   "class": "fall",
+   "start_f": 29,
+   "end_f": 35,
+   "anticipation_f": 1,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "knocked onto his bottom by the landing (legs up f31, seated legs out f33); timing +/-2 f because camera cranes fast and head shrinks to about 5 % W"
+  },
+  {
+   "shot_start": 1,
+   "character": "A",
+   "class": "stand-up",
+   "start_f": 139,
+   "end_f": 150,
+   "anticipation_f": 2,
+   "travel_f": 8,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": 134,
+   "knee_deg": 140,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "torso rocks forward from 16 deg back-lean (f139-140), body rises smoothly f141-148 while legs re-draw, arms go to hips (akimbo, elbows 128 and 141 deg at f150); knees 134 and 146 deg at f150"
+  }
+ ],
+ "holds": [
+  {
+   "character": "A",
+   "start_f": 13,
+   "end_f": 18
+  },
+  {
+   "character": "A",
+   "start_f": 36,
+   "end_f": 111
+  },
+  {
+   "character": "A",
+   "start_f": 112,
+   "end_f": 138
+  },
+  {
+   "character": "A",
+   "start_f": 150,
+   "end_f": 160
+  },
+  {
+   "character": "A",
+   "start_f": 161,
+   "end_f": 282
+  }
+ ],
+ "faces": [
+  {
+   "character": "A",
+   "frame": 1,
+   "expression": "smug half-lid smirk"
+  },
+  {
+   "character": "A",
+   "frame": 17,
+   "expression": "toothy grin"
+  },
+  {
+   "character": "A",
+   "frame": 18,
+   "expression": "laugh, closed eyes ^^"
+  },
+  {
+   "character": "A",
+   "frame": 19,
+   "expression": "eyes closed, neutral mouth"
+  },
+  {
+   "character": "A",
+   "frame": 20,
+   "expression": "startle: round O-eyes, small o mouth"
+  },
+  {
+   "character": "A",
+   "frame": 22,
+   "expression": "O-eyes looking up, open mouth"
+  },
+  {
+   "character": "A",
+   "frame": 112,
+   "expression": "neutral dot eyes (first readable after wide)"
+  },
+  {
+   "character": "A",
+   "frame": 117,
+   "expression": "eyes closing"
+  },
+  {
+   "character": "A",
+   "frame": 118,
+   "expression": "eyes closed"
+  },
+  {
+   "character": "A",
+   "frame": 119,
+   "expression": "unimpressed half-lid, flat mouth"
+  },
+  {
+   "character": "A",
+   "frame": 151,
+   "expression": "eyes closed (blink)"
+  },
+  {
+   "character": "A",
+   "frame": 154,
+   "expression": "half-lid side glance"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 1,
+   "object": "seed (held, dropped in hole)",
+   "class": "fall",
+   "start_f": 9,
+   "end_f": 12,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "dirt clumps popping from the hole",
+   "class": "particle burst",
+   "start_f": 13,
+   "end_f": 18,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "full-grown tree dropping from the sky",
+   "class": "fall",
+   "start_f": 17,
+   "end_f": 24,
+   "easing": "ease-in (accelerating, g = 9.5 screen heights/s^2, R2 0.999)",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 0,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     17,
+     39
+    ],
+    [
+     18,
+     146
+    ],
+    [
+     19,
+     264
+    ],
+    [
+     20,
+     392
+    ],
+    [
+     21,
+     532
+    ],
+    [
+     22,
+     703
+    ],
+    [
+     23,
+     922
+    ]
+   ]
+  },
+  {
+   "shot_start": 1,
+   "object": "dust cloud at tree landing",
+   "class": "particle burst",
+   "start_f": 25,
+   "end_f": 40,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "white SUV approaching on the road",
+   "class": "drive/ride",
+   "start_f": 1,
+   "end_f": 86,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "white SUV swerve and side-slide into tree, dust trail",
+   "class": "drive/ride",
+   "start_f": 86,
+   "end_f": 96,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "white SUV impact: body crumples, rear lifts and drops",
+   "class": "wobble/spring",
+   "start_f": 96,
+   "end_f": 110,
+   "easing": "ease-out",
+   "overshoot": true,
+   "bounces": 1,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "crash debris and leaves",
+   "class": "particle burst",
+   "start_f": 103,
+   "end_f": 160,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "detached wheel 1: flies off, rolls and rocks toward camera-left",
+   "class": "roll",
+   "start_f": 104,
+   "end_f": 133,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "wheel 1 topples flat and coin-wobbles",
+   "class": "fall",
+   "start_f": 133,
+   "end_f": 140,
+   "easing": "ease-in",
+   "overshoot": true,
+   "bounces": 0,
+   "rot_deg_per_f": 30,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "yellow leaf lands on the man's face and slides down his body",
+   "class": "float/bob",
+   "start_f": 136,
+   "end_f": 150,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 285,
+   "object": "blue minivan drives in from right",
+   "class": "drive/ride",
+   "start_f": 309,
+   "end_f": 316,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 285,
+   "object": "blue minivan impact: rear tips up about 20-25 deg then drops",
+   "class": "rigid rotate",
+   "start_f": 316,
+   "end_f": 328,
+   "easing": "ease-out up, ease-in down",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 4,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 285,
+   "object": "wheel 2 pops at impact, rolls left to the sign and falls flat",
+   "class": "roll",
+   "start_f": 316,
+   "end_f": 353,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 285,
+   "object": "sign numeral split-flap 7 -> 0",
+   "class": "rigid rotate",
+   "start_f": 340,
+   "end_f": 342,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 60,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1,
+   "off": 9,
+   "text": "If you"
+  },
+  {
+   "on": 10,
+   "off": 18,
+   "text": "plant"
+  },
+  {
+   "on": 19,
+   "off": 34,
+   "text": "a tree"
+  },
+  {
+   "on": 35,
+   "off": 45,
+   "text": "beside"
+  },
+  {
+   "on": 46,
+   "off": 48,
+   "text": "an"
+  },
+  {
+   "on": 49,
+   "off": 56,
+   "text": "empty"
+  },
+  {
+   "on": 57,
+   "off": 70,
+   "text": "road,"
+  },
+  {
+   "on": 71,
+   "off": 81,
+   "text": "cars"
+  },
+  {
+   "on": 82,
+   "off": 85,
+   "text": "will"
+  },
+  {
+   "on": 86,
+   "off": 96,
+   "text": "steer"
+  },
+  {
+   "on": 97,
+   "off": 107,
+   "text": "right"
+  },
+  {
+   "on": 108,
+   "off": 116,
+   "text": "into"
+  },
+  {
+   "on": 117,
+   "off": 123,
+   "text": "it."
+  },
+  {
+   "on": 124,
+   "off": 126,
+   "text": "You"
+  },
+  {
+   "on": 127,
+   "off": 135,
+   "text": "see,"
+  },
+  {
+   "on": 136,
+   "off": 148,
+   "text": "the road"
+  },
+  {
+   "on": 149,
+   "off": 157,
+   "text": "runs"
+  },
+  {
+   "on": 158,
+   "off": 168,
+   "text": "dead"
+  },
+  {
+   "on": 169,
+   "off": 179,
+   "text": "straight"
+  },
+  {
+   "on": 180,
+   "off": 184,
+   "text": "for"
+  },
+  {
+   "on": 185,
+   "off": 202,
+   "text": "miles,"
+  },
+  {
+   "on": 203,
+   "off": 207,
+   "text": "and"
+  },
+  {
+   "on": 208,
+   "off": 221,
+   "text": "the only thing"
+  },
+  {
+   "on": 222,
+   "off": 234,
+   "text": "beside"
+  },
+  {
+   "on": 235,
+   "off": 239,
+   "text": "it"
+  },
+  {
+   "on": 240,
+   "off": 250,
+   "text": "is this"
+  },
+  {
+   "on": 251,
+   "off": 260,
+   "text": "one"
+  },
+  {
+   "on": 261,
+   "off": 274,
+   "text": "tree."
+  },
+  {
+   "on": 275,
+   "off": 282,
+   "text": "But"
+  },
+  {
+   "on": 283,
+   "off": 300,
+   "text": "somehow"
+  },
+  {
+   "on": 301,
+   "off": 315,
+   "text": "somebody"
+  },
+  {
+   "on": 316,
+   "off": 328,
+   "text": "hits it"
+  },
+  {
+   "on": 329,
+   "off": 352,
+   "text": "every week."
+  },
+  {
+   "on": 353,
+   "off": 363,
+   "text": "So"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 12,
+   "what": "seed drops into hole"
+  },
+  {
+   "frame": 14,
+   "what": "dirt pops from hole"
+  },
+  {
+   "frame": 17,
+   "what": "tree falls in from top (whoosh)"
+  },
+  {
+   "frame": 24,
+   "what": "tree lands: heavy thud + dust"
+  },
+  {
+   "frame": 26,
+   "what": "crane-up whoosh starts"
+  },
+  {
+   "frame": 33,
+   "what": "man knocked onto his bottom"
+  },
+  {
+   "frame": 84,
+   "what": "tyre skid / swerve with dust trail"
+  },
+  {
+   "frame": 96,
+   "what": "car hits tree: crash + camera jolt"
+  },
+  {
+   "frame": 103,
+   "what": "debris and glass scatter"
+  },
+  {
+   "frame": 108,
+   "what": "wheel tears off"
+  },
+  {
+   "frame": 113,
+   "what": "wheel rolling on grass"
+  },
+  {
+   "frame": 136,
+   "what": "wheel slaps down flat, coin wobble to f139"
+  },
+  {
+   "frame": 139,
+   "what": "leaf lands on face"
+  },
+  {
+   "frame": 141,
+   "what": "man stands up"
+  },
+  {
+   "frame": 151,
+   "what": "crane-up whoosh"
+  },
+  {
+   "frame": 232,
+   "what": "push-in whoosh"
+  },
+  {
+   "frame": 288,
+   "what": "pull-out whoosh"
+  },
+  {
+   "frame": 309,
+   "what": "minivan engine approaching"
+  },
+  {
+   "frame": 316,
+   "what": "minivan hits tree: crash + camera jolt"
+  },
+  {
+   "frame": 327,
+   "what": "minivan rear drops: thud; push-in whoosh starts"
+  },
+  {
+   "frame": 340,
+   "what": "sign numeral flips 7 to 0: flap click"
+  },
+  {
+   "frame": 353,
+   "what": "tyre falls flat at sign: thud"
+  }
+ ]
+}

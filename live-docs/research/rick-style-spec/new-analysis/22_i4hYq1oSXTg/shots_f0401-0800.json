@@ -1,0 +1,246 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "range": [
+  401,
+  800
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 424,
+   "len_f": 11,
+   "type": "dissolve",
+   "bridge": "the board itself: thrown-up board (outgoing, centre-right) dissolves into the same board on the cart (incoming, centre-left, gold glow); join on VO 'bolts' f424",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 401,
+   "end_frame": 434,
+   "complete_in_range": false,
+   "camera": "near-static two-shot MS, slow ease-in tilt/pedestal accelerating 406-424 into the dissolve (starts ~f394 after dissolve f390-393)",
+   "changes": {
+    "camera": 2,
+    "character": 2,
+    "face": 2,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 11
+  },
+  {
+   "start_frame": 424,
+   "end_frame": 800,
+   "complete_in_range": false,
+   "camera": "ONE continuous take (first clean f435, runs past f840; detector suggests to ~f1103): T1 hold-drift 435-458, T2 push-in to board 459-552, T3 under board + tilt up 553-576, T4 tilt down sticks following string 577-605, T5 pull back/truck right 606-640, T6 pull-out + arc left to soldiers 641-707, T7 low orbit left 708-773 (near-hold 758-773), T8 screen shake 776-781 then crane-up pull-out wide 782-800+",
+   "changes": {
+    "camera": 14,
+    "character": 17,
+    "face": 37,
+    "prop_fx": 26
+   },
+   "longest_static_run_f": 8
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 399,
+   "off": 417,
+   "text": "weirder."
+  },
+  {
+   "on": 418,
+   "off": 422,
+   "text": "He"
+  },
+  {
+   "on": 423,
+   "off": 432,
+   "text": "bolts"
+  },
+  {
+   "on": 433,
+   "off": 443,
+   "text": "the wood"
+  },
+  {
+   "on": 444,
+   "off": 451,
+   "text": "onto"
+  },
+  {
+   "on": 452,
+   "off": 465,
+   "text": "a cart"
+  },
+  {
+   "on": 466,
+   "off": 470,
+   "text": "and"
+  },
+  {
+   "on": 471,
+   "off": 477,
+   "text": "into"
+  },
+  {
+   "on": 478,
+   "off": 490,
+   "text": "every"
+  },
+  {
+   "on": 491,
+   "off": 499,
+   "text": "hole"
+  },
+  {
+   "on": 500,
+   "off": 505,
+   "text": "goes"
+  },
+  {
+   "on": 506,
+   "off": 515,
+   "text": "something"
+  },
+  {
+   "on": 516,
+   "off": 529,
+   "text": "long"
+  },
+  {
+   "on": 530,
+   "off": 533,
+   "text": "and"
+  },
+  {
+   "on": 534,
+   "off": 547,
+   "text": "thin."
+  },
+  {
+   "on": 548,
+   "off": 557,
+   "text": "Wrapped"
+  },
+  {
+   "on": 558,
+   "off": 560,
+   "text": "in"
+  },
+  {
+   "on": 561,
+   "off": 575,
+   "text": "paper,"
+  },
+  {
+   "on": 576,
+   "off": 584,
+   "text": "each"
+  },
+  {
+   "on": 585,
+   "off": 605,
+   "text": "with a string."
+  },
+  {
+   "on": 606,
+   "off": 616,
+   "text": "Then"
+  },
+  {
+   "on": 617,
+   "off": 633,
+   "text": "he twists"
+  },
+  {
+   "on": 634,
+   "off": 641,
+   "text": "all"
+  },
+  {
+   "on": 642,
+   "off": 657,
+   "text": "the strings"
+  },
+  {
+   "on": 658,
+   "off": 663,
+   "text": "into"
+  },
+  {
+   "on": 664,
+   "off": 673,
+   "text": "one"
+  },
+  {
+   "on": 674,
+   "off": 682,
+   "text": "rope"
+  },
+  {
+   "on": 683,
+   "off": 700,
+   "text": "nobody's"
+  },
+  {
+   "on": 701,
+   "off": 708,
+   "text": "allowed"
+  },
+  {
+   "on": 709,
+   "off": 711,
+   "text": "to"
+  },
+  {
+   "on": 712,
+   "off": 723,
+   "text": "touch."
+  },
+  {
+   "on": 724,
+   "off": 731,
+   "text": "One"
+  },
+  {
+   "on": 732,
+   "off": 741,
+   "text": "soldier"
+  },
+  {
+   "on": 742,
+   "off": 754,
+   "text": "reaches"
+  },
+  {
+   "on": 755,
+   "off": 764,
+   "text": "for it"
+  },
+  {
+   "on": 765,
+   "off": 769,
+   "text": "and he"
+  },
+  {
+   "on": 770,
+   "off": 783,
+   "text": "slaps"
+  },
+  {
+   "on": 784,
+   "off": 786,
+   "text": "his"
+  },
+  {
+   "on": 787,
+   "off": 793,
+   "text": "hand"
+  },
+  {
+   "on": 794,
+   "off": 813,
+   "text": "so hard"
+  }
+ ]
+}

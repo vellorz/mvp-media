@@ -1,0 +1,66 @@
+[
+ {
+  "file": "/root/known/tempo/kt01.wav",
+  "bpm": 96.0,
+  "key": "D minor",
+  "kick": "four",
+  "swing": 0.0,
+  "lead": "mallet"
+ },
+ {
+  "file": "/root/known/tempo/kt02.wav",
+  "bpm": 84.0,
+  "key": "A minor",
+  "kick": "half",
+  "swing": 0.15,
+  "lead": "saw"
+ },
+ {
+  "file": "/root/known/tempo/kt03.wav",
+  "bpm": 104.5,
+  "key": "G major",
+  "kick": "four",
+  "swing": 0.0,
+  "lead": "saw"
+ },
+ {
+  "file": "/root/known/tempo/kt04.wav",
+  "bpm": 75.0,
+  "key": "E minor",
+  "kick": "four",
+  "swing": 0.2,
+  "lead": "mallet"
+ },
+ {
+  "file": "/root/known/tempo/kt05.wav",
+  "bpm": 92.0,
+  "key": "C minor",
+  "kick": "broken",
+  "swing": 0.0,
+  "lead": "saw"
+ },
+ {
+  "file": "/root/known/tempo/kt06.wav",
+  "bpm": 132.0,
+  "key": "A# major",
+  "kick": "four",
+  "swing": 0.1,
+  "lead": "mallet"
+ },
+ {
+  "file": "/root/known/tempo/kt07.wav",
+  "bpm": 99.3,
+  "key": "F# minor",
+  "kick": "half",
+  "swing": 0.0,
+  "lead": "mallet"
+ },
+ {
+  "file": "/root/known/tempo/kt08.wav",
+  "bpm": 112.0,
+  "key": "F minor",
+  "kick": "none",
+  "swing": 0.0,
+  "lead": "saw"
+ }
+]

@@ -1,0 +1,1521 @@
+{
+ "video": "12_0m6G8pDtzNs",
+ "fields": {
+  "actions.anticipation_f": {
+   "ok": 52,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 96.3
+  },
+  "actions.bob_pct_H": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 1,
+   "rate": null
+  },
+  "actions.cadence_f": {
+   "ok": 2,
+   "compared": 3,
+   "one_sided": 5,
+   "rate": 66.7
+  },
+  "actions.elbow_deg": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 7,
+   "rate": null
+  },
+  "actions.end_f": {
+   "ok": 34,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 63.0
+  },
+  "actions.found": {
+   "ok": 54,
+   "compared": 55,
+   "one_sided": 0,
+   "rate": 98.2
+  },
+  "actions.motion_type": {
+   "ok": 32,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 59.3
+  },
+  "actions.overshoot_f": {
+   "ok": 53,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 98.1
+  },
+  "actions.poses_per_step": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 2,
+   "rate": null
+  },
+  "actions.settle_f": {
+   "ok": 50,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 92.6
+  },
+  "actions.start_f": {
+   "ok": 43,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 79.6
+  },
+  "actions.torso_tilt_deg": {
+   "ok": 2,
+   "compared": 3,
+   "one_sided": 5,
+   "rate": 66.7
+  },
+  "actions.travel_f": {
+   "ok": 33,
+   "compared": 54,
+   "one_sided": 0,
+   "rate": 61.1
+  },
+  "assets.blur": {
+   "ok": 24,
+   "compared": 35,
+   "one_sided": 0,
+   "rate": 68.6
+  },
+  "assets.bounces": {
+   "ok": 35,
+   "compared": 35,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.class": {
+   "ok": 25,
+   "compared": 35,
+   "one_sided": 0,
+   "rate": 71.4
+  },
+  "assets.easing": {
+   "ok": 8,
+   "compared": 35,
+   "one_sided": 0,
+   "rate": 22.9
+  },
+  "assets.end_f": {
+   "ok": 22,
+   "compared": 35,
+   "one_sided": 0,
+   "rate": 62.9
+  },
+  "assets.found": {
+   "ok": 35,
+   "compared": 35,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.loop_f": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 2,
+   "rate": 100.0
+  },
+  "assets.on_twos": {
+   "ok": 35,
+   "compared": 35,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "assets.overshoot": {
+   "ok": 34,
+   "compared": 35,
+   "one_sided": 0,
+   "rate": 97.1
+  },
+  "assets.rot_deg_per_f": {
+   "ok": 0,
+   "compared": 0,
+   "one_sided": 8,
+   "rate": null
+  },
+  "assets.start_f": {
+   "ok": 27,
+   "compared": 35,
+   "one_sided": 0,
+   "rate": 77.1
+  },
+  "characters.H_px": {
+   "ok": 10,
+   "compared": 16,
+   "one_sided": 5,
+   "rate": 62.5
+  },
+  "characters.arm_class": {
+   "ok": 16,
+   "compared": 21,
+   "one_sided": 0,
+   "rate": 76.2
+  },
+  "characters.arm_thick_px": {
+   "ok": 3,
+   "compared": 9,
+   "one_sided": 11,
+   "rate": 33.3
+  },
+  "characters.eye_size_pct_H": {
+   "ok": 3,
+   "compared": 5,
+   "one_sided": 11,
+   "rate": 60.0
+  },
+  "characters.eye_spacing_pct_H": {
+   "ok": 6,
+   "compared": 7,
+   "one_sided": 10,
+   "rate": 85.7
+  },
+  "characters.fingers": {
+   "ok": 21,
+   "compared": 21,
+   "one_sided": 0,
+   "rate": 100.0
+  },
+  "characters.foot_pct_H": {
+   "ok": 0,
+   "compared": 1,
+   "one_sided": 5,
+   "rate": 0.0
+  },
+  "characters.hand_pct_H": {
+   "ok": 1,
+   "compared": 1,
+   "one_sided": 9,
+   "rate": 100.0
+  },
+  "characters.head_aspect": {
+   "ok": 11,
+   "compared": 15,
+   "one_sided": 3,
+   "rate": 73.3
+  },
+  "characters.leg_class": {
+   "ok": 12,
+   "compared": 21,
+   "one_sided": 0,
+   "rate": 57.1
+  },
+  "characters.leg_len_H": {
+   "ok": 1,
+   "compared": 4,
+   "one_sided": 6,
+   "rate": 25.0
+  },
+  "characters.outline_px": {
+   "ok": 7,
+   "compared": 14,
+   "one_sided": 5,
+   "rate": 50.0
+  },
+  "characters.torso_h_H": {
+   "ok": 3,
+   "compared": 10,
+   "one_sided": 5,
+   "rate": 30.0
+  },
+  "characters.torso_w_H": {
+   "ok": 8,
+   "compared": 11,
+   "one_sided": 3,
+   "rate": 72.7
+  },
+  "characters.total_h_H": {
+   "ok": 2,
+   "compared": 4,
+   "one_sided": 3,
+   "rate": 50.0
+  }
+ },
+ "categories": {
+  "actions": {
+   "ok": 355,
+   "compared": 439,
+   "one_sided": 20,
+   "rate": 80.9
+  },
+  "characters": {
+   "ok": 104,
+   "compared": 160,
+   "one_sided": 76,
+   "rate": 65.0
+  },
+  "assets": {
+   "ok": 246,
+   "compared": 316,
+   "one_sided": 10,
+   "rate": 77.8
+  }
+ },
+ "misses": [
+  {
+   "field": "actions.start_f",
+   "item": "action 0 hand strike/hit f13-37",
+   "A": 13,
+   "B": 1
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 0 hand strike/hit f13-37",
+   "A": 16,
+   "B": 27
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 2 A other: stuck in ceiling vibrating f42-45",
+   "A": "redraw",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 3 A fall f46-51",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 4 A react (body) f51-53",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 4 A react (body) f51-53",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 4 A react (body) f51-53",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 8 C stumble f179-197",
+   "A": 12,
+   "B": 17
+  },
+  {
+   "field": "actions.overshoot_f",
+   "item": "action 8 C stumble f179-197",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 8 C stumble f179-197",
+   "A": 4,
+   "B": 0
+  },
+  {
+   "field": "actions.torso_tilt_deg",
+   "item": "action 8 C stumble f179-197",
+   "A": 32,
+   "B": 25
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 9 C walk f197-212",
+   "A": 212,
+   "B": 206
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 9 C walk f197-212",
+   "A": 15,
+   "B": 10
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 10 B reach/grab f206-211",
+   "A": 206,
+   "B": 204
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 10 B reach/grab f206-211",
+   "A": 211,
+   "B": 208
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 10 B reach/grab f206-211",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 10 B reach/grab f206-211",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 11 B push f217-222",
+   "A": 217,
+   "B": 220
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 11 B push f217-222",
+   "A": 222,
+   "B": 225
+  },
+  {
+   "field": "actions.anticipation_f",
+   "item": "action 11 B push f217-222",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 12 D lift f330-342",
+   "A": 330,
+   "B": 316
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 12 D lift f330-342",
+   "A": 10,
+   "B": 25
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 14 C2 react (body) f379-391",
+   "A": 391,
+   "B": 383
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 14 C2 react (body) f379-391",
+   "A": 2,
+   "B": 4
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 14 C2 react (body) f379-391",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 15 C1 other: show phone f385-391",
+   "A": 5,
+   "B": 7
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 16 C2 turn f373-373",
+   "A": 373,
+   "B": 377
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 16 C2 turn f373-373",
+   "A": 373,
+   "B": 379
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 17 C3 other: open gift box (front panel drop) f460-463",
+   "A": "redraw",
+   "B": "tween"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 18 C3 lift f463-467",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 20 C3 talk-gesture f488-512",
+   "A": 512,
+   "B": 500
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 21 C4 purple turn f682-682",
+   "A": 682,
+   "B": 684
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 22 C4 white-shirt turn f693-697",
+   "A": 697,
+   "B": 695
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 22 C4 white-shirt turn f693-697",
+   "A": 4,
+   "B": 2
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 22 C4 white-shirt turn f693-697",
+   "A": "redraw",
+   "B": "snap"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 23 C4 green turn f709-709",
+   "A": 709,
+   "B": 711
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 24 POV (C2) walk f648-713",
+   "A": 713,
+   "B": 724
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 24 POV (C2) walk f648-713",
+   "A": 65,
+   "B": 76
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 25 POV (C2) drop f714-719",
+   "A": 719,
+   "B": 721
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 25 POV (C2) drop f714-719",
+   "A": 5,
+   "B": 7
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 26 POV (C2) lift f713-726",
+   "A": 726,
+   "B": 740
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 26 POV (C2) lift f713-726",
+   "A": 13,
+   "B": 27
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 27 POV hands lift f727-745",
+   "A": 727,
+   "B": 713
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 27 POV hands lift f727-745",
+   "A": 745,
+   "B": 740
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 27 POV hands lift f727-745",
+   "A": 18,
+   "B": 27
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 28 POV hands reach/grab f740-748",
+   "A": 3,
+   "B": 9
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 30 NG other (leg kick/dangle) f825-829",
+   "A": 829,
+   "B": 835
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 30 NG other (leg kick/dangle) f825-829",
+   "A": 1,
+   "B": 9
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 32 P react (body) f841-842",
+   "A": 841,
+   "B": 839
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 32 P react (body) f841-842",
+   "A": 1,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 32 P react (body) f841-842",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 34 CG lift f1060-1063",
+   "A": 4,
+   "B": 1
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 34 CG lift f1060-1063",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 35 CG drop f1070-1072",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 37 NH lift f1239-1244",
+   "A": 1239,
+   "B": 1242
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 37 NH lift f1239-1244",
+   "A": 5,
+   "B": 1
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 37 NH lift f1239-1244",
+   "A": "tween",
+   "B": "snap"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 38 NH drop f1257-1259",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 39 NH walk f1298-1321",
+   "A": "redraw",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 40 NH other (lean/peer) f1322-1327",
+   "A": 5,
+   "B": 3
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 40 NH other (lean/peer) f1322-1327",
+   "A": "tween",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 41 NH stand-up f1339-1341",
+   "A": 1339,
+   "B": 1337
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 41 NH stand-up f1339-1341",
+   "A": 1341,
+   "B": 1339
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 41 NH stand-up f1339-1341",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 42 NH (in doorway) turn f1440-1442",
+   "A": 1440,
+   "B": 1431
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 42 NH (in doorway) turn f1440-1442",
+   "A": 1442,
+   "B": 1432
+  },
+  {
+   "field": "actions.found",
+   "item": "action 43 BG worker (green, glasses) emote (arms) f1111-1188",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 44 Employee turn f1459-1461",
+   "A": 1461,
+   "B": 1463
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 44 Employee turn f1459-1461",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 47 Boss reach/grab f1553-1557",
+   "A": 1557,
+   "B": 1555
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 47 Boss reach/grab f1553-1557",
+   "A": 4,
+   "B": 2
+  },
+  {
+   "field": "actions.start_f",
+   "item": "action 48 Boss walk f1593-1607",
+   "A": 1593,
+   "B": 1581
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 48 Boss walk f1593-1607",
+   "A": 15,
+   "B": 26
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 48 Boss walk f1593-1607",
+   "A": "redraw",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 49 Boss reach/grab f1608-1611",
+   "A": 1611,
+   "B": 1609
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 49 Boss reach/grab f1608-1611",
+   "A": 3,
+   "B": 1
+  },
+  {
+   "field": "actions.travel_f",
+   "item": "action 50 Boss pull f1620-1624",
+   "A": 3,
+   "B": 6
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 50 Boss pull f1620-1624",
+   "A": "snap",
+   "B": "tween"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 51 Boss reach/grab f1662-1666",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 52 Boss drop f1715-1717",
+   "A": "snap",
+   "B": "redraw"
+  },
+  {
+   "field": "actions.motion_type",
+   "item": "action 53 Boss walk f1717-1735",
+   "A": "redraw",
+   "B": "cycle"
+  },
+  {
+   "field": "actions.cadence_f",
+   "item": "action 53 Boss walk f1717-1735",
+   "A": 6,
+   "B": 4
+  },
+  {
+   "field": "actions.end_f",
+   "item": "action 54 Boss sit f1735-1740",
+   "A": 1740,
+   "B": 1738
+  },
+  {
+   "field": "actions.settle_f",
+   "item": "action 54 Boss sit f1735-1740",
+   "A": 2,
+   "B": 0
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 0 A ejected employee f57",
+   "A": 1.2,
+   "B": 1.28
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 0 A ejected employee f57",
+   "A": "curved noodle",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 1 B boss f110",
+   "A": 0.93,
+   "B": 0.78
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 1 B boss f110",
+   "A": 25,
+   "B": 27
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 1 B boss f110",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 1 B boss f110",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 2 C employee you f150",
+   "A": 0.9,
+   "B": 0.81
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 3 D guy feet up f320",
+   "A": 380,
+   "B": 393
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 3 D guy feet up f320",
+   "A": 27,
+   "B": 25
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 3 D guy feet up f320",
+   "A": 15,
+   "B": 9
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 3 D guy feet up f320",
+   "A": "curved noodle",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 4 C1 desk slacker f400",
+   "A": 203,
+   "B": 220
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 4 C1 desk slacker f400",
+   "A": 1.06,
+   "B": 0.89
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 4 C1 desk slacker f400",
+   "A": 0.98,
+   "B": 0.68
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 4 C1 desk slacker f400",
+   "A": 17,
+   "B": 14
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 4 C1 desk slacker f400",
+   "A": 16,
+   "B": 8
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 4 C1 desk slacker f400",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 4 C1 desk slacker f400",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 5 C2 office worker (you) f590",
+   "A": 60,
+   "B": 45
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 5 C2 office worker (you) f590",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 6 C3 boss f432",
+   "A": 26,
+   "B": 9
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 6 C3 boss f432",
+   "A": "curved noodle [uncertain]",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 7 C4 purple coworker (glasses) f690",
+   "A": 296,
+   "B": 270
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 7 C4 purple coworker (glasses) f690",
+   "A": 0.91,
+   "B": 1.06
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 7 C4 purple coworker (glasses) f690",
+   "A": 0.91,
+   "B": 1.04
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 7 C4 purple coworker (glasses) f690",
+   "A": 0.72,
+   "B": 0.96
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 7 C4 purple coworker (glasses) f690",
+   "A": 1.3,
+   "B": 1.41
+  },
+  {
+   "field": "characters.total_h_H",
+   "item": "char 7 C4 purple coworker (glasses) f690",
+   "A": 3.24,
+   "B": 3.53
+  },
+  {
+   "field": "characters.foot_pct_H",
+   "item": "char 7 C4 purple coworker (glasses) f690",
+   "A": 20,
+   "B": 24
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 7 C4 purple coworker (glasses) f690",
+   "A": 17,
+   "B": 5
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 8 C5 green-shirt sunbather (same as C1 [un f624",
+   "A": "hidden",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 9 P (you, blue shirt, lanyard) f830",
+   "A": 14,
+   "B": 12
+  },
+  {
+   "field": "characters.eye_spacing_pct_H",
+   "item": "char 9 P (you, blue shirt, lanyard) f830",
+   "A": 22,
+   "B": 30
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 9 P (you, blue shirt, lanyard) f830",
+   "A": 10,
+   "B": 12
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 10 NG (new guy, white shirt, green tie) f830",
+   "A": 210,
+   "B": 249
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 10 NG (new guy, white shirt, green tie) f830",
+   "A": 0.92,
+   "B": 0.78
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 10 NG (new guy, white shirt, green tie) f830",
+   "A": 0.79,
+   "B": 0.62
+  },
+  {
+   "field": "characters.eye_size_pct_H",
+   "item": "char 10 NG (new guy, white shirt, green tie) f830",
+   "A": 23,
+   "B": 15
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 10 NG (new guy, white shirt, green tie) f830",
+   "A": "jointed 2-segment",
+   "B": "curved noodle"
+  },
+  {
+   "field": "characters.arm_class",
+   "item": "char 11 BOSS (grey hair, dark navy suit) f975",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 12 CG (corner guy, teal sweater, feet on de f1020",
+   "A": "curved noodle",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 13 POV hands (you, first-person) f745",
+   "A": 88,
+   "B": 45
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 14 new hire (NH) f1312",
+   "A": 242,
+   "B": 268
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 14 new hire (NH) f1312",
+   "A": 1.04,
+   "B": 0.96
+  },
+  {
+   "field": "characters.torso_w_H",
+   "item": "char 14 new hire (NH) f1312",
+   "A": 0.71,
+   "B": 0.79
+  },
+  {
+   "field": "characters.arm_thick_px",
+   "item": "char 14 new hire (NH) f1312",
+   "A": 18.5,
+   "B": 16
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 14 new hire (NH) f1312",
+   "A": 5,
+   "B": 9
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 15 idle man (IM, first seen before range) f1240",
+   "A": "curved noodle",
+   "B": "rigid card"
+  },
+  {
+   "field": "characters.H_px",
+   "item": "char 16 yellow-shirt colleague f1432",
+   "A": 354,
+   "B": 340
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 16 yellow-shirt colleague f1432",
+   "A": 1.33,
+   "B": 1.24
+  },
+  {
+   "field": "characters.outline_px",
+   "item": "char 16 yellow-shirt colleague f1432",
+   "A": 5,
+   "B": 7
+  },
+  {
+   "field": "characters.torso_h_H",
+   "item": "char 19 Boss (grey hair, navy suit, red tie) f1600",
+   "A": 0.91,
+   "B": 1.02
+  },
+  {
+   "field": "characters.leg_len_H",
+   "item": "char 19 Boss (grey hair, navy suit, red tie) f1600",
+   "A": 1.54,
+   "B": 1.19
+  },
+  {
+   "field": "characters.total_h_H",
+   "item": "char 19 Boss (grey hair, navy suit, red tie) f1600",
+   "A": 3.4,
+   "B": 3.29
+  },
+  {
+   "field": "characters.head_aspect",
+   "item": "char 20 Employee (black hair, light-blue shirt,  f1461",
+   "A": 0.9,
+   "B": 0.99
+  },
+  {
+   "field": "characters.leg_class",
+   "item": "char 20 Employee (black hair, light-blue shirt,  f1461",
+   "A": "curved noodle",
+   "B": "hidden"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 0 FIRE button dome f37-38",
+   "A": "scale pop",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 0 FIRE button dome f37-38",
+   "A": "snap",
+   "B": "none (snap)"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 0 FIRE button dome f37-38",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 1 impact burst lines f37-38",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 1 impact burst lines f37-38",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 3 dust puffs f40-56",
+   "A": "float/bob",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 3 dust puffs f40-56",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 3 dust puffs f40-56",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 4 ceiling tile f41-42",
+   "A": 41,
+   "B": 47
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 4 ceiling tile f41-42",
+   "A": 42,
+   "B": 51
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 4 ceiling tile f41-42",
+   "A": "rigid rotate",
+   "B": "fall"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 4 ceiling tile f41-42",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 5 speed/motion lines f40-50",
+   "A": "particle burst",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 6 key sparkle f113-118",
+   "A": 118,
+   "B": 120
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 6 key sparkle f113-118",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 7 key + STORAGE fob f96-101",
+   "A": 96,
+   "B": 100
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 7 key + STORAGE fob f96-101",
+   "A": 101,
+   "B": 132
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 7 key + STORAGE fob f96-101",
+   "A": "rigid translate",
+   "B": "swing"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 7 key + STORAGE fob f96-101",
+   "A": "ease-out",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 8 door f221-230",
+   "A": 230,
+   "B": 228
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 9 dust puffs at C's feet f191-196",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 10 phone f330-342",
+   "A": 330,
+   "B": 316
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 10 phone f330-342",
+   "A": "ease-in-out",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 11 clock second hand f286-363",
+   "A": 286,
+   "B": 300
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 11 clock second hand f286-363",
+   "A": 363,
+   "B": 374
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 12 gift box front panel f460-462",
+   "A": "snap",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 13 gift box lid f463-466",
+   "A": "rigid rotate",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 13 gift box lid f463-466",
+   "A": "ease-out [uncertain]",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 14 moth (flat 2D) f465-480",
+   "A": 480,
+   "B": 477
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 14 moth (flat 2D) f465-480",
+   "A": "ease-out",
+   "B": "linear"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 15 phone screen (payroll notification) f545-545",
+   "A": "snap",
+   "B": "none (snap)"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 16 POV arms at bottom edge f541-561",
+   "A": 541,
+   "B": 529
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 16 POV arms at bottom edge f541-561",
+   "A": 561,
+   "B": 557
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 16 POV arms at bottom edge f541-561",
+   "A": "rigid translate",
+   "B": "loop cycle"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 16 POV arms at bottom edge f541-561",
+   "A": "ease-in",
+   "B": "none (snap)"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 17 KEN mug (held, POV) f648-713",
+   "A": "sine",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 18 KEN mug lowering out f714-719",
+   "A": 719,
+   "B": 721
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 18 KEN mug lowering out f714-719",
+   "A": "fall",
+   "B": "rigid translate"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 19 maneki-neko cat figurine eyes f658-658",
+   "A": "snap",
+   "B": "none (snap)"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 20 phone (Inbox (0), cobwebbed mailbox icon f727-745",
+   "A": 727,
+   "B": 713
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 20 phone (Inbox (0), cobwebbed mailbox icon f727-745",
+   "A": 745,
+   "B": 740
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 21 phone UI list (pull-to-refresh slide + s f744-748",
+   "A": 748,
+   "B": 755
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 21 phone UI list (pull-to-refresh slide + s f744-748",
+   "A": "ease-out [uncertain]",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 22 calendar page 1 (NOV FRI 4 -> 11) f863-868",
+   "A": "ease-in",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 22 calendar page 1 (NOV FRI 4 -> 11) f863-868",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 23 calendar page 2 (11 -> 18) f873-877",
+   "A": "ease-in",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 23 calendar page 2 (11 -> 18) f873-877",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 24 calendar page 3 (18 -> 25) f882-887",
+   "A": "ease-in",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 24 calendar page 3 (18 -> 25) f882-887",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 25 office door f890-891",
+   "A": "snap",
+   "B": "none (snap)"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 26 teeth sparkle glint (flat 2D star FX) f929-933",
+   "A": 933,
+   "B": 935
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 26 teeth sparkle glint (flat 2D star FX) f929-933",
+   "A": "n/a",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 26 teeth sparkle glint (flat 2D star FX) f929-933",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 27 dust puff under heels f1071-1079",
+   "A": "ease-out [uncertain]",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 27 dust puff under heels f1071-1079",
+   "A": false,
+   "B": true
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 28 office door f1293-1299",
+   "A": 1299,
+   "B": 1297
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 28 office door f1293-1299",
+   "A": "linear",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.overshoot",
+   "item": "asset 28 office door f1293-1299",
+   "A": true,
+   "B": false
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 29 drink cup (in NH hand) f1239-1259",
+   "A": 1239,
+   "B": 1242
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 29 drink cup (in NH hand) f1239-1259",
+   "A": "ease-out",
+   "B": "none (snap)"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 30 room door (Career Development Room) f1466-1473",
+   "A": "ease-in [uncertain]",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.start_f",
+   "item": "asset 31 electrical panel door f1621-1624",
+   "A": 1621,
+   "B": 1619
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 31 electrical panel door f1621-1624",
+   "A": "snap",
+   "B": "ease-in-out"
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 32 monitor glow + lucky-cat belly light swi f1690-1690",
+   "A": "other (light state swap)",
+   "B": "scale pop"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 32 monitor glow + lucky-cat belly light swi f1690-1690",
+   "A": "snap",
+   "B": "none (snap)"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 33 folding chair f1726-1730",
+   "A": "[uncertain]",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.end_f",
+   "item": "asset 34 cat whisker lines streaking across boss  f1660-1662",
+   "A": 1662,
+   "B": 1669
+  },
+  {
+   "field": "assets.class",
+   "item": "asset 34 cat whisker lines streaking across boss  f1660-1662",
+   "A": "other (1-3 f line glitch)",
+   "B": "particle burst"
+  },
+  {
+   "field": "assets.easing",
+   "item": "asset 34 cat whisker lines streaking across boss  f1660-1662",
+   "A": "n/a",
+   "B": "ease-out"
+  },
+  {
+   "field": "assets.blur",
+   "item": "asset 34 cat whisker lines streaking across boss  f1660-1662",
+   "A": false,
+   "B": true
+  }
+ ]
+}

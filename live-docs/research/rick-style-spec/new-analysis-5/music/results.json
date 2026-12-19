@@ -1,0 +1,356 @@
+{
+ "track": "music (loop 4)",
+ "prereg": "new-analysis-5/music/PREREG_music_v6.md (amendment A1)",
+ "known_answer": {
+  "n_clips": 24,
+  "file": "known_answer/known_score.json",
+  "truth": "known_answer/truth_all.json"
+ },
+ "fields": [
+  {
+   "field": "key and mode",
+   "known_answer_rates_uvr_dm_clean": {
+    "K1": {
+     "uvr": 0.583,
+     "dm": 0.5,
+     "clean": 0.542
+    },
+    "K2": {
+     "uvr": 0.5,
+     "dm": 0.542,
+     "clean": 0.5
+    },
+    "K3": {
+     "uvr": 0.417,
+     "dm": 0.417,
+     "clean": 0.458
+    },
+    "K4": {
+     "uvr": 0.292,
+     "dm": 0.292,
+     "clean": 0.292
+    },
+    "KA": {
+     "uvr": 0.542,
+     "dm": 0.458,
+     "clean": 0.5
+    },
+    "KB": {
+     "uvr": 0.417,
+     "dm": 0.417,
+     "clean": 0.458
+    },
+    "KC": {
+     "uvr": 0.708,
+     "dm": 0.667,
+     "clean": 0.75
+    },
+    "KC2": {
+     "uvr": 0.458,
+     "dm": 0.458,
+     "clean": 0.458
+    },
+    "KE": {
+     "uvr": 0.667,
+     "dm": 0.583,
+     "clean": 0.5
+    }
+   },
+   "passing_methods_uvr": [],
+   "real_pair": "key KC vs KE [failed known]",
+   "n": 7,
+   "agree": 6,
+   "rate_v6": 0.857,
+   "status": "UNCERTAIN (fewer than 2 methods pass known answers)",
+   "per_video_agree": {
+    "03_7xS87iActkU": true,
+    "12_0m6G8pDtzNs": true,
+    "04_Mz72MuPgnGY": true,
+    "10_GM9UKnZ6JFw": true,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": true,
+    "24_aD73kaL_PtY": true
+   }
+  },
+  {
+   "field": "tempo (+-3 BPM, folded 64-128)",
+   "known_answer_rates_uvr_dm_clean": {
+    "T1_f": {
+     "uvr": 0.792,
+     "dm": 0.708,
+     "clean": 0.917
+    },
+    "T2_f": {
+     "uvr": 0.833,
+     "dm": 0.792,
+     "clean": 0.958
+    },
+    "T3_f": {
+     "uvr": 1.0,
+     "dm": 0.958,
+     "clean": 1.0
+    },
+    "TA": {
+     "uvr": 0.875,
+     "dm": 0.75,
+     "clean": 0.875
+    },
+    "TC": {
+     "uvr": 0.917,
+     "dm": 0.917,
+     "clean": 1.0
+    }
+   },
+   "passing_methods_uvr": [
+    "T3_f",
+    "TC"
+   ],
+   "real_pair": "tempo T3 vs TC (+-3 BPM, folded)",
+   "n": 7,
+   "agree": 4,
+   "rate_v6": 0.571,
+   "status": "UNCERTAIN (passing methods agree on 4 of 7)",
+   "per_video_agree": {
+    "03_7xS87iActkU": true,
+    "12_0m6G8pDtzNs": true,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": true,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": true
+   }
+  },
+  {
+   "field": "loop length (+-0.3 s)",
+   "known_answer_rates_uvr_dm_clean": {
+    "L1": {
+     "uvr": 0.917,
+     "dm": 0.958,
+     "clean": 0.958
+    },
+    "L2": {
+     "uvr": 0.833,
+     "dm": 0.833,
+     "clean": 0.792
+    },
+    "L3": {
+     "uvr": 1.0,
+     "dm": 1.0,
+     "clean": 0.875
+    }
+   },
+   "passing_methods_uvr": [
+    "L1",
+    "L3"
+   ],
+   "real_pair": "loop L1 vs L3 (+-0.3 s)",
+   "n": 7,
+   "agree": 5,
+   "rate_v6": 0.714,
+   "status": "UNCERTAIN (passing methods agree on 5 of 7)",
+   "per_video_agree": {
+    "03_7xS87iActkU": true,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": true,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": true,
+    "22_i4hYq1oSXTg": true,
+    "24_aD73kaL_PtY": true
+   }
+  },
+  {
+   "field": "mood (8 classes)",
+   "known_answer_rates_uvr_dm_clean": {
+    "GA": {
+     "uvr": 0.208,
+     "dm": 0.167,
+     "clean": 0.333
+    },
+    "GB": {
+     "uvr": 0.208,
+     "dm": 0.25,
+     "clean": 0.167
+    },
+    "GC": {
+     "uvr": 0.208,
+     "dm": 0.25,
+     "clean": 0.25
+    }
+   },
+   "passing_methods_uvr": [],
+   "real_pair": "mood GA vs GB [failed known]",
+   "n": 7,
+   "agree": 0,
+   "rate_v6": 0.0,
+   "status": "UNCERTAIN (fewer than 2 methods pass known answers)",
+   "per_video_agree": {
+    "03_7xS87iActkU": false,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": false
+   }
+  },
+  {
+   "field": "genre family",
+   "known_answer_rates_uvr_dm_clean": {
+    "GA": {
+     "uvr": 0.375,
+     "dm": 0.458,
+     "clean": 0.292
+    },
+    "GB": {
+     "uvr": 0.25,
+     "dm": 0.25,
+     "clean": 0.458
+    },
+    "GC": {
+     "uvr": 0.333,
+     "dm": 0.333,
+     "clean": 0.375
+    }
+   },
+   "passing_methods_uvr": [],
+   "real_pair": "genre GA vs GB [failed known]",
+   "n": 7,
+   "agree": 0,
+   "rate_v6": 0.0,
+   "status": "UNCERTAIN (fewer than 2 methods pass known answers)",
+   "per_video_agree": {
+    "03_7xS87iActkU": false,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": false
+   }
+  },
+  {
+   "field": "instrument recall",
+   "known_answer_rates_uvr_dm_clean": {
+    "GA": {
+     "uvr": 0.582,
+     "dm": 0.62,
+     "clean": 0.566
+    },
+    "GB": {
+     "uvr": 0.47,
+     "dm": 0.436,
+     "clean": 0.431
+    },
+    "GC": {
+     "uvr": 0.335,
+     "dm": 0.334,
+     "clean": 0.348
+    }
+   },
+   "passing_methods_uvr": [],
+   "real_pair": "instruments GA vs GB [failed known]",
+   "n": 7,
+   "agree": 0,
+   "rate_v6": 0.0,
+   "status": "UNCERTAIN (fewer than 2 methods pass known answers)",
+   "per_video_agree": {
+    "03_7xS87iActkU": false,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": false
+   }
+  },
+  {
+   "field": "beat energy change (>=3 dB)",
+   "known_answer_rates_uvr_dm_clean": {
+    "EA": {
+     "uvr": 0.903,
+     "dm": null,
+     "clean": null
+    },
+    "EB": {
+     "uvr": 0.764,
+     "dm": null,
+     "clean": null
+    },
+    "EC": {
+     "uvr": 0.847,
+     "dm": null,
+     "clean": null
+    }
+   },
+   "passing_methods_uvr": [
+    "EA",
+    "EB",
+    "EC"
+   ],
+   "real_pair": "beat energy EA vs EB (all 3 boundaries)",
+   "n": 7,
+   "agree": 5,
+   "rate_v6": 0.714,
+   "status": "UNCERTAIN (passing methods agree on 5 of 7)",
+   "per_video_agree": {
+    "03_7xS87iActkU": true,
+    "12_0m6G8pDtzNs": true,
+    "04_Mz72MuPgnGY": true,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": true,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": true
+   }
+  },
+  {
+   "field": "beat density change (>=25 %)",
+   "known_answer_rates_uvr_dm_clean": {
+    "EA": {
+     "uvr": 0.611,
+     "dm": null,
+     "clean": null
+    },
+    "EB": {
+     "uvr": 0.611,
+     "dm": null,
+     "clean": null
+    },
+    "EC": {
+     "uvr": 0.583,
+     "dm": null,
+     "clean": null
+    }
+   },
+   "passing_methods_uvr": [],
+   "real_pair": "beat density EA vs EC [failed known]",
+   "n": 7,
+   "agree": 0,
+   "rate_v6": 0.0,
+   "status": "UNCERTAIN (fewer than 2 methods pass known answers)",
+   "per_video_agree": {
+    "03_7xS87iActkU": false,
+    "12_0m6G8pDtzNs": false,
+    "04_Mz72MuPgnGY": false,
+    "10_GM9UKnZ6JFw": false,
+    "14_VS1Z_Q-Klt8": false,
+    "22_i4hYq1oSXTg": false,
+    "24_aD73kaL_PtY": false
+   }
+  },
+  {
+   "field": "beat energy EA vs EB per boundary",
+   "n": 21,
+   "agree": 19
+  }
+ ],
+ "real_values": "real_values.json",
+ "storybeats": "storybeats.json",
+ "listening_sheet": "LISTENING_SHEET.md",
+ "models": {
+  "essentia": "essentia-tensorflow 2.1b6.dev1389; discogs-effnet-bs64-1 + genre_discogs400, mtg_jamendo_moodtheme, mtg_jamendo_instrument heads (essentia.upf.edu, free)",
+  "clap": "laion/larger_clap_music_and_speech via transformers 5.23.0 (HuggingFace, free)",
+  "separators": "UVR-MDX-NET-Inst_HQ_3 (rea_video, au_sep.py) and htdemucs (demucs 4.1.0, au_demucs.py)",
+  "render": "fluidsynth 2.3.4 + FluidR3_GM soundfont",
+  "measurer": "Opus (this agent); no Sonnet labellers used"
+ }
+}

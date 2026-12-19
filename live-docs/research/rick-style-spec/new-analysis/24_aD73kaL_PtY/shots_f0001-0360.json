@@ -1,0 +1,47 @@
+{
+  "video": "24_aD73kaL_PtY",
+  "range": [1, 360],
+  "joins": [
+    {"first_blend_frame": 284, "len_f": 3, "type": "dissolve", "bridge": "same tree/location: far full tree -> low-angle overhead branch + DAYS SINCE LAST CRASH sign; sign panel lands inside the old crown's screen area (loose position match)", "auto_detected": true}
+  ],
+  "shots": [
+    {"start_frame": 1, "end_frame": 283, "complete_in_range": true, "camera": "one 3D take, 9 beats: slow crane-down drift f1-24; fast pull-out+tilt-up f25-56; slow truck f57-101; fast push-in to ground f102-123; slow push f124-150; crane-up to aerial f151-184; near-static aerial hold f185-231; descend/push to road level f232-261; slow drift f262-283", "changes": {"camera": 9, "character": 8, "face": 18, "prop_fx": 11}, "longest_static_run_f": 47},
+    {"start_frame": 287, "end_frame": 361, "complete_in_range": false, "camera": "pull-back+tilt-down reveal f287-311; hold with impact bump f311-326; push-in+tilt-up to sign f326-353; static hold f353-361; next dissolve f362-369 outside range", "changes": {"camera": 5, "character": 0, "face": 0, "prop_fx": 8}, "longest_static_run_f": 8}
+  ],
+  "caption_events": [
+    {"on": 1, "off": 9, "text": "If you"},
+    {"on": 10, "off": 18, "text": "plant"},
+    {"on": 19, "off": 34, "text": "a tree"},
+    {"on": 35, "off": 45, "text": "beside"},
+    {"on": 46, "off": 48, "text": "an"},
+    {"on": 49, "off": 56, "text": "empty"},
+    {"on": 57, "off": 70, "text": "road,"},
+    {"on": 71, "off": 81, "text": "cars"},
+    {"on": 82, "off": 85, "text": "will"},
+    {"on": 86, "off": 96, "text": "steer"},
+    {"on": 97, "off": 107, "text": "right"},
+    {"on": 108, "off": 116, "text": "into"},
+    {"on": 117, "off": 123, "text": "it."},
+    {"on": 124, "off": 126, "text": "You"},
+    {"on": 127, "off": 135, "text": "see,"},
+    {"on": 136, "off": 148, "text": "the road"},
+    {"on": 149, "off": 157, "text": "runs"},
+    {"on": 158, "off": 168, "text": "dead"},
+    {"on": 169, "off": 179, "text": "straight"},
+    {"on": 180, "off": 184, "text": "for"},
+    {"on": 185, "off": 202, "text": "miles,"},
+    {"on": 203, "off": 207, "text": "and"},
+    {"on": 208, "off": 221, "text": "the only thing"},
+    {"on": 222, "off": 234, "text": "beside"},
+    {"on": 235, "off": 239, "text": "it"},
+    {"on": 240, "off": 250, "text": "is this"},
+    {"on": 251, "off": 260, "text": "one"},
+    {"on": 261, "off": 274, "text": "tree."},
+    {"on": 275, "off": 282, "text": "But"},
+    {"on": 283, "off": 300, "text": "somehow"},
+    {"on": 301, "off": 315, "text": "somebody"},
+    {"on": 316, "off": 328, "text": "hits it"},
+    {"on": 329, "off": 352, "text": "every week."},
+    {"on": 353, "off": 363, "text": "So"}
+  ]
+}

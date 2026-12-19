@@ -1,0 +1,1 @@
+# new-analysis-5 (loop 4, 2026-11-20/21): definitions _agent-prompts/definitions_v6_2026-11-20.md; inventory/, motion/, camera/, music/ REPORT.md; GUIDE_v1.6_addendum.md; RENDER_SPEC_v1.5.md; GUIDE_DIFF_v1.5_to_v1.6.diff. Guide v1.6 sha 81da39996fbf45bb08de9c9d00ca454513f64ccd1799ae7b9a8f26a174dc8b7b.

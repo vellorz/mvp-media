@@ -1,0 +1,15 @@
+start_frame,len_f,type
+113,0,"hidden cut (under smoke; found by measurer B, confirmed by orchestrator on strip f109-116)"
+349,8,dissolve
+404,8,dissolve
+650,8,dissolve
+785,7,dissolve
+852,9,dissolve
+934,9,match dissolve
+1080,9,dissolve
+1322,0,hard cut (jump cut same setup; measurer B rejected; orchestrator: boss pops in and flag shifts in one frame) [uncertain]
+1435,12,dissolve
+1630,10,match dissolve
+1777,12,dissolve
+1887,8,dissolve
+1933,4,hidden cut

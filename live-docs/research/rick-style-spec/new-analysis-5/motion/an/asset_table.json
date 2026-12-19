@@ -1,0 +1,185 @@
+{
+ "drifts": {
+  "n": 30,
+  "dur_f_median": 28.5,
+  "p10": 10.0,
+  "p90": 47.0,
+  "ms_median": 950,
+  "easing_A_top2": [
+   [
+    "linear",
+    11
+   ],
+   [
+    "ease-out",
+    10
+   ]
+  ]
+ },
+ "bursts": {
+  "n": 20,
+  "dur_f_median": 14.25,
+  "p10": 8.0,
+  "p90": 47.0,
+  "ms_median": 475,
+  "easing_A_top2": [
+   [
+    "ease-out",
+    8
+   ],
+   [
+    "ease-in",
+    7
+   ]
+  ]
+ },
+ "falls": {
+  "n": 20,
+  "dur_f_median": 12.5,
+  "p10": 8.0,
+  "p90": 39.0,
+  "ms_median": 417,
+  "easing_A_top2": [
+   [
+    "ease-in",
+    13
+   ],
+   [
+    "ease-out",
+    5
+   ]
+  ]
+ },
+ "rotates": {
+  "n": 17,
+  "dur_f_median": 9.5,
+  "p10": 5.0,
+  "p90": 31.0,
+  "ms_median": 317,
+  "easing_A_top2": [
+   [
+    "ease-out",
+    8
+   ],
+   [
+    "ease-in",
+    5
+   ]
+  ]
+ },
+ "slides": {
+  "n": 16,
+  "dur_f_median": 19.25,
+  "p10": 4.0,
+  "p90": 47.0,
+  "ms_median": 642,
+  "easing_A_top2": [
+   [
+    "ease-in",
+    5
+   ],
+   [
+    "linear",
+    4
+   ]
+  ]
+ },
+ "drives": {
+  "n": 14,
+  "dur_f_median": 47.0,
+  "p10": 20.0,
+  "p90": 47.0,
+  "ms_median": 1567,
+  "easing_A_top2": [
+   [
+    "ease-out",
+    6
+   ],
+   [
+    "linear",
+    6
+   ]
+  ]
+ },
+ "flows": {
+  "n": 11,
+  "dur_f_median": 29.0,
+  "p10": 18.0,
+  "p90": 47.0,
+  "ms_median": 967,
+  "easing_A_top2": [
+   [
+    "linear",
+    5
+   ],
+   [
+    "ease-out",
+    3
+   ]
+  ]
+ },
+ "loops": {
+  "n": 7,
+  "dur_f_median": 38.0,
+  "p10": 15.5,
+  "p90": 47.0,
+  "ms_median": 1267,
+  "easing_A_top2": [
+   [
+    "ease-out",
+    3
+   ],
+   [
+    "linear",
+    2
+   ]
+  ]
+ },
+ "sways": {
+  "n": 6,
+  "dur_f_median": 25.0,
+  "p10": 8.0,
+  "p90": 47.0,
+  "ms_median": 833,
+  "easing_A_top2": [
+   [
+    "ease-in-out",
+    4
+   ],
+   [
+    "linear",
+    2
+   ]
+  ]
+ },
+ "scale pop": {
+  "n": 3,
+  "dur_f_median": 34.5,
+  "p10": 5.5,
+  "p90": 47.0,
+  "ms_median": 1150,
+  "easing_A_top2": [
+   [
+    "linear",
+    2
+   ],
+   [
+    "ease-out",
+    1
+   ]
+  ]
+ },
+ "bounces": {
+  "n": 1,
+  "dur_f_median": 14.0,
+  "p10": 14.0,
+  "p90": 14.0,
+  "ms_median": 467,
+  "easing_A_top2": [
+   [
+    "snap",
+    1
+   ]
+  ]
+ }
+}

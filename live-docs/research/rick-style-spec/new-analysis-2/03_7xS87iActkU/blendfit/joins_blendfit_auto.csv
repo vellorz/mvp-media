@@ -1,0 +1,12 @@
+join_index,recorded_start,recorded_len,auto_start,auto_len,residual,flag,differs_gt2,contrast,why,type
+2,349,8,348,9,17.95,ok,no,89.37,,dissolve
+3,404,8,403,10,10.98,ok,no,101.68,,dissolve
+4,650,8,649,10,12.41,ok,no,93.97,,dissolve
+5,785,7,784,9,13.78,ok,no,87.84,,dissolve
+6,852,9,852,9,15.72,ok,no,100.59,,dissolve
+7,934,9,934,10,5.68,ok,no,94.79,,match dissolve
+8,1080,9,1079,10,25.11,low,no,82.67,another run of >= 2 frames with w 0.1-0.9 in window,dissolve
+10,1435,12,1435,10,9.67,ok,no,104.35,,dissolve
+11,1630,10,1631,9,10.46,low,no,98.11,another run of >= 2 frames with w 0.1-0.9 in window,match dissolve
+12,1777,12,1778,12,11.55,ok,no,78.5,,dissolve
+13,1887,8,1886,9,16.36,ok,no,97.32,,dissolve

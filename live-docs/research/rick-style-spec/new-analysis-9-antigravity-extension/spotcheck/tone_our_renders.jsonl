@@ -1,0 +1,6 @@
+run-a/sat-barcelona/video/bcn_r3t_2k.mp4
+{"v": "bc", "luma": 0.466, "minluma_1s": 0.317, "p2": 0.1, "p98": 0.918, "sat": 0.491, "vig": 0.809, "vigmin": 0.277}
+run-a/fri-nuremberg/nb_r4c_2k.mp4
+{"v": "nb", "luma": 0.496, "minluma_1s": 0.358, "p2": 0.109, "p98": 0.904, "sat": 0.401, "vig": 0.654, "vigmin": 0.322}
+extra-videos/tue-cape-cod/round6d/cc_r6d_small.mp4
+{"v": "cc", "luma": 0.536, "minluma_1s": 0.351, "p2": 0.118, "p98": 0.912, "sat": 0.364, "vig": 1.11, "vigmin": 0.316}

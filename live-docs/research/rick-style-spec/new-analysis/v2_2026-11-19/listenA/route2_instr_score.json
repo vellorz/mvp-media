@@ -1,0 +1,296 @@
+{
+ "kick": {
+  "right": 44,
+  "n_checks": 47,
+  "n_pos": 20,
+  "validated": false,
+  "fails": [
+   "L_hat",
+   "X_snare",
+   "X_clap"
+  ]
+ },
+ "snare": {
+  "right": 31,
+  "n_checks": 55,
+  "n_pos": 7,
+  "validated": false,
+  "fails": [
+   "L_kick",
+   "L_hat",
+   "full",
+   "full_no_hat",
+   "full_no_bass",
+   "full_no_mal",
+   "full_no_plk",
+   "full_no_pad",
+   "drums_only",
+   "bass_kick",
+   "lead_for_mal",
+   "B_kick",
+   "B_mar_kick",
+   "B_bell",
+   "piano_kick_hat_bass",
+   "strings_kick_bass",
+   "kt00_bf_bed",
+   "kt01",
+   "kt02",
+   "kt03",
+   "kt04",
+   "kt05",
+   "kt06",
+   "kt07"
+  ]
+ },
+ "hat": {
+  "right": 48,
+  "n_checks": 55,
+  "n_pos": 27,
+  "validated": false,
+  "fails": [
+   "full_no_kick",
+   "plk_bass_hat",
+   "X_snare",
+   "B_glk_hat_bass",
+   "X_clap",
+   "flute_hat_pad",
+   "kt08"
+  ]
+ },
+ "bass": {
+  "right": 54,
+  "n_checks": 55,
+  "n_pos": 29,
+  "validated": false,
+  "fails": [
+   "piano_kick_hat_bass"
+  ]
+ },
+ "pluck": {
+  "right": 38,
+  "n_checks": 42,
+  "n_pos": 13,
+  "validated": false,
+  "fails": [
+   "L_bass",
+   "bass_kick",
+   "B_glock",
+   "B_glk_hat_bass"
+  ]
+ },
+ "mallet": {
+  "right": 48,
+  "n_checks": 52,
+  "n_pos": 17,
+  "validated": false,
+  "fails": [
+   "full_no_mal",
+   "plk_bass_hat",
+   "B_bell",
+   "bell_plk_bass"
+  ]
+ },
+ "piano": {
+  "right": 52,
+  "n_checks": 55,
+  "n_pos": 3,
+  "validated": false,
+  "fails": [
+   "X_piano",
+   "piano_kick_hat_bass",
+   "piano_strings"
+  ]
+ },
+ "pad": {
+  "right": 26,
+  "n_checks": 43,
+  "n_pos": 15,
+  "validated": false,
+  "fails": [
+   "full",
+   "full_no_kick",
+   "full_no_hat",
+   "full_no_bass",
+   "full_no_mal",
+   "full_no_plk",
+   "no_drums",
+   "mal_pad",
+   "full_plus_snare",
+   "lead_for_mal",
+   "lead_pad_bass",
+   "X_piano",
+   "X_brass",
+   "X_flute",
+   "brass_kit_bass",
+   "flute_hat_pad",
+   "kt00_bf_bed"
+  ]
+ },
+ "lead": {
+  "right": 32,
+  "n_checks": 49,
+  "n_pos": 3,
+  "validated": false,
+  "fails": [
+   "L_pad",
+   "full",
+   "full_no_hat",
+   "full_no_mal",
+   "full_no_pad",
+   "no_drums",
+   "mal_pad",
+   "B_glock",
+   "B_glk_hat_bass",
+   "X_piano",
+   "X_strings",
+   "X_choir",
+   "piano_kick_hat_bass",
+   "strings_kick_bass",
+   "choir_pad_bass",
+   "piano_strings",
+   "kt00_bf_bed"
+  ]
+ },
+ "strings": {
+  "right": 52,
+  "n_checks": 55,
+  "n_pos": 3,
+  "validated": false,
+  "fails": [
+   "full_no_mal",
+   "X_lead",
+   "lead_for_mal"
+  ]
+ },
+ "brass": {
+  "right": 43,
+  "n_checks": 55,
+  "n_pos": 2,
+  "validated": false,
+  "fails": [
+   "bass_kick",
+   "X_lead",
+   "lead_for_mal",
+   "lead_pad_bass",
+   "X_strings",
+   "X_brass",
+   "X_flute",
+   "X_choir",
+   "strings_kick_bass",
+   "flute_hat_pad",
+   "choir_pad_bass",
+   "piano_strings"
+  ]
+ },
+ "flute": {
+  "right": 38,
+  "n_checks": 55,
+  "n_pos": 2,
+  "validated": false,
+  "fails": [
+   "L_bass",
+   "L_pad",
+   "full_no_mal",
+   "full_no_plk",
+   "bass_kick",
+   "X_lead",
+   "full_plus_snare",
+   "lead_for_mal",
+   "lead_pad_bass",
+   "X_piano",
+   "choir_pad_bass",
+   "piano_strings",
+   "kt01",
+   "kt04",
+   "kt05",
+   "kt07",
+   "kt08"
+  ]
+ },
+ "eguitar": {
+  "right": 53,
+  "n_checks": 55,
+  "n_pos": 2,
+  "validated": false,
+  "fails": [
+   "X_egtr",
+   "egtr_kit_bass"
+  ]
+ },
+ "choir": {
+  "right": 55,
+  "n_checks": 55,
+  "n_pos": 2,
+  "validated": true,
+  "fails": []
+ },
+ "drums_any": {
+  "right": 49,
+  "n_checks": 55,
+  "n_pos": 35,
+  "validated": false,
+  "fails": [
+   "full_no_kick",
+   "plk_bass_hat",
+   "B_glk_hat_bass",
+   "B_bell",
+   "flute_hat_pad",
+   "kt08"
+  ]
+ },
+ "bass_any": {
+  "right": 54,
+  "n_checks": 55,
+  "n_pos": 29,
+  "validated": false,
+  "fails": [
+   "piano_kick_hat_bass"
+  ]
+ },
+ "struck_any": {
+  "right": 43,
+  "n_checks": 47,
+  "n_pos": 26,
+  "validated": false,
+  "fails": [
+   "L_bass",
+   "bass_kick",
+   "B_bell",
+   "piano_strings"
+  ]
+ },
+ "sustained_any": {
+  "right": 30,
+  "n_checks": 45,
+  "n_pos": 23,
+  "validated": false,
+  "fails": [
+   "L_bass",
+   "full",
+   "full_no_kick",
+   "full_no_hat",
+   "full_no_bass",
+   "full_no_mal",
+   "full_no_plk",
+   "full_no_pad",
+   "bass_kick",
+   "full_plus_snare",
+   "B_glock",
+   "B_glk_hat_bass",
+   "X_piano",
+   "piano_kick_hat_bass",
+   "kt00_bf_bed"
+  ]
+ },
+ "melodic_any": {
+  "right": 52,
+  "n_checks": 55,
+  "n_pos": 45,
+  "validated": false,
+  "fails": [
+   "L_bass",
+   "bass_kick",
+   "B_bell"
+  ]
+ }
+}

@@ -1,0 +1,2634 @@
+{
+ "amendment": "M2",
+ "added_utc": "2026-11-20T20:47:49Z",
+ "statement": "POST-HOC: added AFTER seeing the v3/v4 results; guidance with stated windows only, never rule; no earlier number or tolerance changed. Denominator = all 414 logged items (2 without a tool track count as disagreements); a missing value on either side counts as a disagreement. Core window = frames with 3-frame-mean speed >= 25 % of the track peak. Fall g uses a relaxed post-hoc R2 >= 0.9 (preregistered: 0.98).",
+ "per_class": {
+  "ALL": {
+   "n": 414,
+   "core_duration_f": {
+    "A": {
+     "n": 412,
+     "p10": 5,
+     "median": 22.0,
+     "p90": 53
+    },
+    "A_C_agreed_pm3": {
+     "n": 271,
+     "p10": 4,
+     "median": 20,
+     "p90": 49
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 414,
+     "p10": 5,
+     "median": 18.0,
+     "p90": 84
+    },
+    "M2": {
+     "n": 396,
+     "p10": 5,
+     "median": 18.5,
+     "p90": 83
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 212,
+     "p10": 4.0,
+     "median": 11.5,
+     "p90": 58.0
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 104,
+     "ease-out": 79,
+     "ease-in": 70,
+     "ease-in-out": 36,
+     "snap": 5,
+     "n/a": 1
+    },
+    "A_C_agreed_core": {
+     "linear": 146,
+     "ease-out": 43,
+     "snap": 41,
+     "ease-in": 22,
+     "ease-in-out": 10,
+     "n/a": 1
+    },
+    "M1_M2_agreed": {
+     "linear": 90,
+     "ease-out": 50,
+     "ease-in": 27,
+     "ease-in-out": 17
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 412,
+     "rate": 0.066
+    },
+    "A_C_agreed": {
+     "n": 382,
+     "rate": 0.037
+    },
+    "M1": {
+     "n": 414,
+     "rate": 0.024
+    },
+    "M1_M2_agreed": {
+     "n": 389,
+     "rate": 0.01
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 412,
+     "rate": 0.333
+    },
+    "A_C_agreed": {
+     "n": 332,
+     "rate": 0.283
+    },
+    "M1": {
+     "n": 414,
+     "rate": 0.029
+    },
+    "M1_M2_agreed": {
+     "n": 384,
+     "rate": 0.008
+    }
+   },
+   "loop_f": {
+    "A": {
+     "n": 10,
+     "p10": 4,
+     "median": 6.5,
+     "p90": 18
+    },
+    "C": {
+     "n": 7,
+     "p10": 7,
+     "median": 15,
+     "p90": 32
+    },
+    "M1": {
+     "n": 14,
+     "p10": 2,
+     "median": 13.0,
+     "p90": 16
+    },
+    "M2": {
+     "n": 12,
+     "p10": 4,
+     "median": 11.5,
+     "p90": 38
+    },
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": {
+     "n": 6,
+     "p10": 8,
+     "median": 11.5,
+     "p90": 19
+    }
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": {
+     "n": 5,
+     "p10": 0.54,
+     "median": 1.5,
+     "p90": 9.22
+    },
+    "C": {
+     "n": 6,
+     "p10": 1.42,
+     "median": 2.65,
+     "p90": 81.27
+    },
+    "M1": {
+     "n": 24,
+     "p10": 0.63,
+     "median": 4.715,
+     "p90": 11.4
+    },
+    "M2": {
+     "n": 12,
+     "p10": 2.23,
+     "median": 5.115,
+     "p90": 9.9
+    }
+   }
+  },
+  "particle burst": {
+   "n": 67,
+   "core_duration_f": {
+    "A": {
+     "n": 66,
+     "p10": 7,
+     "median": 22.0,
+     "p90": 43
+    },
+    "A_C_agreed_pm3": {
+     "n": 42,
+     "p10": 6,
+     "median": 22.0,
+     "p90": 39
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 67,
+     "p10": 5,
+     "median": 16,
+     "p90": 42
+    },
+    "M2": {
+     "n": 64,
+     "p10": 5,
+     "median": 17.0,
+     "p90": 40
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 34,
+     "p10": 4.0,
+     "median": 11.5,
+     "p90": 38.0
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "ease-in": 17,
+     "linear": 14,
+     "ease-out": 13,
+     "ease-in-out": 6,
+     "snap": 1,
+     "n/a": 1
+    },
+    "A_C_agreed_core": {
+     "linear": 21,
+     "ease-out": 8,
+     "ease-in": 8,
+     "snap": 4,
+     "ease-in-out": 1,
+     "n/a": 1
+    },
+    "M1_M2_agreed": {
+     "ease-out": 21,
+     "linear": 9
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 66,
+     "rate": 0.076
+    },
+    "A_C_agreed": {
+     "n": 62,
+     "rate": 0.048
+    },
+    "M1": {
+     "n": 67,
+     "rate": 0.015
+    },
+    "M1_M2_agreed": {
+     "n": 63,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 66,
+     "rate": 0.333
+    },
+    "A_C_agreed": {
+     "n": 55,
+     "rate": 0.309
+    },
+    "M1": {
+     "n": 67,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 64,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": {
+     "n": 2,
+     "p10": 7,
+     "median": 12.5,
+     "p90": 18
+    },
+    "C": null,
+    "M1": null,
+    "M2": null,
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": null,
+    "M1": {
+     "n": 1,
+     "p10": 3.77,
+     "median": 3.77,
+     "p90": 3.77
+    },
+    "M2": null
+   }
+  },
+  "stream/flow": {
+   "n": 50,
+   "core_duration_f": {
+    "A": {
+     "n": 50,
+     "p10": 5,
+     "median": 36.5,
+     "p90": 102
+    },
+    "A_C_agreed_pm3": {
+     "n": 22,
+     "p10": 3,
+     "median": 13.0,
+     "p90": 62
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 50,
+     "p10": 16,
+     "median": 57.0,
+     "p90": 133
+    },
+    "M2": {
+     "n": 50,
+     "p10": 15,
+     "median": 59.0,
+     "p90": 147
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 18,
+     "p10": 9.5,
+     "median": 63.5,
+     "p90": 112.0
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 11,
+     "ease-out": 11,
+     "ease-in": 8,
+     "ease-in-out": 2
+    },
+    "A_C_agreed_core": {
+     "linear": 14,
+     "snap": 4,
+     "ease-out": 3,
+     "ease-in-out": 2,
+     "ease-in": 2
+    },
+    "M1_M2_agreed": {
+     "linear": 36
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 50,
+     "rate": 0.08
+    },
+    "A_C_agreed": {
+     "n": 45,
+     "rate": 0.022
+    },
+    "M1": {
+     "n": 50,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 50,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 50,
+     "rate": 0.32
+    },
+    "A_C_agreed": {
+     "n": 41,
+     "rate": 0.293
+    },
+    "M1": {
+     "n": 50,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 50,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": {
+     "n": 1,
+     "p10": 15,
+     "median": 15,
+     "p90": 15
+    },
+    "C": {
+     "n": 3,
+     "p10": 5,
+     "median": 32,
+     "p90": 47
+    },
+    "M1": null,
+    "M2": null,
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": {
+     "n": 1,
+     "p10": 1.42,
+     "median": 1.42,
+     "p90": 1.42
+    },
+    "M1": null,
+    "M2": null
+   }
+  },
+  "fall": {
+   "n": 42,
+   "core_duration_f": {
+    "A": {
+     "n": 42,
+     "p10": 3,
+     "median": 18.5,
+     "p90": 33
+    },
+    "A_C_agreed_pm3": {
+     "n": 34,
+     "p10": 3,
+     "median": 16.5,
+     "p90": 32
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 42,
+     "p10": 5,
+     "median": 10.0,
+     "p90": 22
+    },
+    "M2": {
+     "n": 41,
+     "p10": 5,
+     "median": 11,
+     "p90": 20
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 31,
+     "p10": 5.0,
+     "median": 10.5,
+     "p90": 19.5
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "ease-out": 8,
+     "linear": 7,
+     "ease-in": 7,
+     "ease-in-out": 4
+    },
+    "A_C_agreed_core": {
+     "linear": 16,
+     "snap": 7,
+     "ease-out": 3,
+     "ease-in": 2,
+     "ease-in-out": 2
+    },
+    "M1_M2_agreed": {
+     "ease-in": 22,
+     "linear": 2,
+     "ease-out": 1
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 42,
+     "rate": 0.048
+    },
+    "A_C_agreed": {
+     "n": 40,
+     "rate": 0.025
+    },
+    "M1": {
+     "n": 42,
+     "rate": 0.071
+    },
+    "M1_M2_agreed": {
+     "n": 39,
+     "rate": 0.026
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 42,
+     "rate": 0.357
+    },
+    "A_C_agreed": {
+     "n": 33,
+     "rate": 0.273
+    },
+    "M1": {
+     "n": 42,
+     "rate": 0.071
+    },
+    "M1_M2_agreed": {
+     "n": 38,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": null,
+    "C": null,
+    "M1": null,
+    "M2": null,
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": {
+     "n": 1,
+     "p10": 15.68,
+     "median": 15.68,
+     "p90": 15.68
+    },
+    "M1": {
+     "n": 21,
+     "p10": 1.41,
+     "median": 4.74,
+     "p90": 11.4
+    },
+    "M2": {
+     "n": 12,
+     "p10": 2.23,
+     "median": 5.115,
+     "p90": 9.9
+    }
+   }
+  },
+  "rigid translate": {
+   "n": 41,
+   "core_duration_f": {
+    "A": {
+     "n": 40,
+     "p10": 5,
+     "median": 18.5,
+     "p90": 45
+    },
+    "A_C_agreed_pm3": {
+     "n": 28,
+     "p10": 5,
+     "median": 16.5,
+     "p90": 34
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 41,
+     "p10": 5,
+     "median": 12,
+     "p90": 30
+    },
+    "M2": {
+     "n": 40,
+     "p10": 4,
+     "median": 15.0,
+     "p90": 29
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 23,
+     "p10": 4.0,
+     "median": 9.0,
+     "p90": 26.0
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 13,
+     "ease-in": 8,
+     "ease-out": 6,
+     "ease-in-out": 1
+    },
+    "A_C_agreed_core": {
+     "linear": 16,
+     "ease-out": 7,
+     "snap": 5
+    },
+    "M1_M2_agreed": {
+     "ease-out": 9,
+     "linear": 5,
+     "ease-in-out": 1
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 40,
+     "rate": 0.05
+    },
+    "A_C_agreed": {
+     "n": 38,
+     "rate": 0.026
+    },
+    "M1": {
+     "n": 41,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 39,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 40,
+     "rate": 0.375
+    },
+    "A_C_agreed": {
+     "n": 30,
+     "rate": 0.3
+    },
+    "M1": {
+     "n": 41,
+     "rate": 0.049
+    },
+    "M1_M2_agreed": {
+     "n": 39,
+     "rate": 0.026
+    }
+   },
+   "loop_f": {
+    "A": null,
+    "C": {
+     "n": 1,
+     "p10": 13,
+     "median": 13,
+     "p90": 13
+    },
+    "M1": {
+     "n": 2,
+     "p10": 2,
+     "median": 5.0,
+     "p90": 8
+    },
+    "M2": {
+     "n": 1,
+     "p10": 3,
+     "median": 3,
+     "p90": 3
+    },
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": {
+     "n": 1,
+     "p10": 1.81,
+     "median": 1.81,
+     "p90": 1.81
+    },
+    "C": {
+     "n": 1,
+     "p10": 3.85,
+     "median": 3.85,
+     "p90": 3.85
+    },
+    "M1": null,
+    "M2": null
+   }
+  },
+  "rigid rotate": {
+   "n": 38,
+   "core_duration_f": {
+    "A": {
+     "n": 38,
+     "p10": 5,
+     "median": 17.5,
+     "p90": 44
+    },
+    "A_C_agreed_pm3": {
+     "n": 30,
+     "p10": 4,
+     "median": 16.0,
+     "p90": 40
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 38,
+     "p10": 3,
+     "median": 10.0,
+     "p90": 34
+    },
+    "M2": {
+     "n": 36,
+     "p10": 4,
+     "median": 9.0,
+     "p90": 41
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 24,
+     "p10": 3.5,
+     "median": 7.5,
+     "p90": 19.0
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 10,
+     "ease-in": 7,
+     "ease-out": 6,
+     "ease-in-out": 4,
+     "snap": 1
+    },
+    "A_C_agreed_core": {
+     "linear": 15,
+     "snap": 6,
+     "ease-out": 5,
+     "ease-in": 3,
+     "ease-in-out": 1
+    },
+    "M1_M2_agreed": {
+     "linear": 5,
+     "ease-out": 4,
+     "ease-in": 2,
+     "ease-in-out": 2
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 38,
+     "rate": 0.053
+    },
+    "A_C_agreed": {
+     "n": 37,
+     "rate": 0.054
+    },
+    "M1": {
+     "n": 38,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 36,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 38,
+     "rate": 0.237
+    },
+    "A_C_agreed": {
+     "n": 29,
+     "rate": 0.172
+    },
+    "M1": {
+     "n": 38,
+     "rate": 0.053
+    },
+    "M1_M2_agreed": {
+     "n": 33,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": {
+     "n": 1,
+     "p10": 28,
+     "median": 28,
+     "p90": 28
+    },
+    "C": {
+     "n": 1,
+     "p10": 15,
+     "median": 15,
+     "p90": 15
+    },
+    "M1": null,
+    "M2": null,
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": {
+     "n": 1,
+     "p10": 9.22,
+     "median": 9.22,
+     "p90": 9.22
+    },
+    "C": null,
+    "M1": null,
+    "M2": null
+   }
+  },
+  "scale pop": {
+   "n": 30,
+   "core_duration_f": {
+    "A": {
+     "n": 30,
+     "p10": 5,
+     "median": 15.5,
+     "p90": 38
+    },
+    "A_C_agreed_pm3": {
+     "n": 22,
+     "p10": 5,
+     "median": 18.0,
+     "p90": 38
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 30,
+     "p10": 1,
+     "median": 5.0,
+     "p90": 26
+    },
+    "M2": {
+     "n": 30,
+     "p10": 1,
+     "median": 6.0,
+     "p90": 19
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 25,
+     "p10": 1.0,
+     "median": 4.5,
+     "p90": 18.0
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 8,
+     "ease-in-out": 3,
+     "ease-out": 3,
+     "snap": 2,
+     "ease-in": 2
+    },
+    "A_C_agreed_core": {
+     "linear": 13,
+     "snap": 4,
+     "ease-out": 3
+    },
+    "M1_M2_agreed": {
+     "ease-out": 8,
+     "linear": 3,
+     "ease-in-out": 1
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 30,
+     "rate": 0.033
+    },
+    "A_C_agreed": {
+     "n": 28,
+     "rate": 0.0
+    },
+    "M1": {
+     "n": 30,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 30,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 30,
+     "rate": 0.367
+    },
+    "A_C_agreed": {
+     "n": 28,
+     "rate": 0.357
+    },
+    "M1": {
+     "n": 30,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 28,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": null,
+    "C": null,
+    "M1": null,
+    "M2": null,
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": null,
+    "M1": null,
+    "M2": null
+   }
+  },
+  "float/bob": {
+   "n": 26,
+   "core_duration_f": {
+    "A": {
+     "n": 26,
+     "p10": 5,
+     "median": 31.0,
+     "p90": 112
+    },
+    "A_C_agreed_pm3": {
+     "n": 11,
+     "p10": 6,
+     "median": 43,
+     "p90": 64
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 26,
+     "p10": 15,
+     "median": 36.0,
+     "p90": 110
+    },
+    "M2": {
+     "n": 24,
+     "p10": 11,
+     "median": 44.0,
+     "p90": 134
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 9,
+     "p10": 9.5,
+     "median": 16.0,
+     "p90": 46.5
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 8,
+     "ease-out": 6,
+     "ease-in-out": 2,
+     "ease-in": 2
+    },
+    "A_C_agreed_core": {
+     "linear": 10,
+     "ease-in": 1,
+     "snap": 1,
+     "ease-out": 1
+    },
+    "M1_M2_agreed": {
+     "linear": 9,
+     "ease-in-out": 2,
+     "ease-out": 1
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 26,
+     "rate": 0.038
+    },
+    "A_C_agreed": {
+     "n": 23,
+     "rate": 0.0
+    },
+    "M1": {
+     "n": 26,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 24,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 26,
+     "rate": 0.269
+    },
+    "A_C_agreed": {
+     "n": 23,
+     "rate": 0.261
+    },
+    "M1": {
+     "n": 26,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 24,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": null,
+    "C": null,
+    "M1": {
+     "n": 2,
+     "p10": 2,
+     "median": 8.5,
+     "p90": 15
+    },
+    "M2": {
+     "n": 1,
+     "p10": 15,
+     "median": 15,
+     "p90": 15
+    },
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": {
+     "n": 1,
+     "p10": 15,
+     "median": 15,
+     "p90": 15
+    }
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": null,
+    "M1": {
+     "n": 1,
+     "p10": 0.56,
+     "median": 0.56,
+     "p90": 0.56
+    },
+    "M2": null
+   }
+  },
+  "other": {
+   "n": 26,
+   "core_duration_f": {
+    "A": {
+     "n": 26,
+     "p10": 5,
+     "median": 14.5,
+     "p90": 36
+    },
+    "A_C_agreed_pm3": {
+     "n": 12,
+     "p10": 2,
+     "median": 11.5,
+     "p90": 29
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 26,
+     "p10": 1,
+     "median": 16.5,
+     "p90": 88
+    },
+    "M2": {
+     "n": 24,
+     "p10": 2,
+     "median": 17.5,
+     "p90": 88
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 9,
+     "p10": 1.5,
+     "median": 9.5,
+     "p90": 88.0
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "ease-out": 9,
+     "ease-in": 5,
+     "linear": 3,
+     "ease-in-out": 3,
+     "snap": 1
+    },
+    "A_C_agreed_core": {
+     "linear": 5,
+     "snap": 3,
+     "ease-out": 2,
+     "ease-in-out": 1
+    },
+    "M1_M2_agreed": {
+     "linear": 2,
+     "ease-in": 1
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 26,
+     "rate": 0.038
+    },
+    "A_C_agreed": {
+     "n": 25,
+     "rate": 0.04
+    },
+    "M1": {
+     "n": 26,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 24,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 26,
+     "rate": 0.269
+    },
+    "A_C_agreed": {
+     "n": 20,
+     "rate": 0.2
+    },
+    "M1": {
+     "n": 26,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 24,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": {
+     "n": 1,
+     "p10": 6,
+     "median": 6,
+     "p90": 6
+    },
+    "C": null,
+    "M1": null,
+    "M2": {
+     "n": 1,
+     "p10": 38,
+     "median": 38,
+     "p90": 38
+    },
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": {
+     "n": 1,
+     "p10": 1.5,
+     "median": 1.5,
+     "p90": 1.5
+    },
+    "C": {
+     "n": 1,
+     "p10": 1.45,
+     "median": 1.45,
+     "p90": 1.45
+    },
+    "M1": null,
+    "M2": null
+   }
+  },
+  "loop cycle": {
+   "n": 25,
+   "core_duration_f": {
+    "A": {
+     "n": 25,
+     "p10": 7,
+     "median": 47,
+     "p90": 78
+    },
+    "A_C_agreed_pm3": {
+     "n": 19,
+     "p10": 8,
+     "median": 47,
+     "p90": 78
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 25,
+     "p10": 24,
+     "median": 55,
+     "p90": 116
+    },
+    "M2": {
+     "n": 22,
+     "p10": 23,
+     "median": 46.0,
+     "p90": 115
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 8,
+     "p10": 24.0,
+     "median": 36.75,
+     "p90": 86.5
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 11,
+     "ease-out": 4,
+     "ease-in": 4,
+     "ease-in-out": 3
+    },
+    "A_C_agreed_core": {
+     "linear": 10,
+     "ease-in": 2,
+     "ease-out": 2,
+     "snap": 1,
+     "ease-in-out": 1
+    },
+    "M1_M2_agreed": {
+     "linear": 5
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 25,
+     "rate": 0.16
+    },
+    "A_C_agreed": {
+     "n": 23,
+     "rate": 0.087
+    },
+    "M1": {
+     "n": 25,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 22,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 25,
+     "rate": 0.36
+    },
+    "A_C_agreed": {
+     "n": 19,
+     "rate": 0.158
+    },
+    "M1": {
+     "n": 25,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 22,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": {
+     "n": 2,
+     "p10": 4,
+     "median": 5.0,
+     "p90": 6
+    },
+    "C": null,
+    "M1": {
+     "n": 1,
+     "p10": 16,
+     "median": 16,
+     "p90": 16
+    },
+    "M2": {
+     "n": 1,
+     "p10": 16,
+     "median": 16,
+     "p90": 16
+    },
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": {
+     "n": 1,
+     "p10": 16,
+     "median": 16,
+     "p90": 16
+    }
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": {
+     "n": 1,
+     "p10": 0.66,
+     "median": 0.66,
+     "p90": 0.66
+    },
+    "C": null,
+    "M1": null,
+    "M2": null
+   }
+  },
+  "drive/ride": {
+   "n": 21,
+   "core_duration_f": {
+    "A": {
+     "n": 21,
+     "p10": 2,
+     "median": 12,
+     "p90": 52
+    },
+    "A_C_agreed_pm3": {
+     "n": 15,
+     "p10": 2,
+     "median": 12,
+     "p90": 65
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 21,
+     "p10": 8,
+     "median": 28,
+     "p90": 88
+    },
+    "M2": {
+     "n": 19,
+     "p10": 8,
+     "median": 35,
+     "p90": 100
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 7,
+     "p10": 7.5,
+     "median": 16.0,
+     "p90": 83.5
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "ease-out": 4,
+     "ease-in": 4,
+     "ease-in-out": 3,
+     "linear": 2
+    },
+    "A_C_agreed_core": {
+     "linear": 4,
+     "snap": 4,
+     "ease-out": 3,
+     "ease-in-out": 2
+    },
+    "M1_M2_agreed": {
+     "linear": 10,
+     "ease-in-out": 1,
+     "ease-out": 1
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 21,
+     "rate": 0.048
+    },
+    "A_C_agreed": {
+     "n": 17,
+     "rate": 0.059
+    },
+    "M1": {
+     "n": 21,
+     "rate": 0.095
+    },
+    "M1_M2_agreed": {
+     "n": 17,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 21,
+     "rate": 0.429
+    },
+    "A_C_agreed": {
+     "n": 15,
+     "rate": 0.4
+    },
+    "M1": {
+     "n": 21,
+     "rate": 0.048
+    },
+    "M1_M2_agreed": {
+     "n": 18,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": {
+     "n": 1,
+     "p10": 12,
+     "median": 12,
+     "p90": 12
+    },
+    "C": null,
+    "M1": null,
+    "M2": null,
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": {
+     "n": 1,
+     "p10": 1.22,
+     "median": 1.22,
+     "p90": 1.22
+    },
+    "M1": null,
+    "M2": null
+   }
+  },
+  "swing": {
+   "n": 20,
+   "core_duration_f": {
+    "A": {
+     "n": 20,
+     "p10": 7,
+     "median": 28.0,
+     "p90": 49
+    },
+    "A_C_agreed_pm3": {
+     "n": 15,
+     "p10": 7,
+     "median": 32,
+     "p90": 52
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 20,
+     "p10": 6,
+     "median": 17.5,
+     "p90": 43
+    },
+    "M2": {
+     "n": 20,
+     "p10": 6,
+     "median": 24.5,
+     "p90": 44
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 12,
+     "p10": 4.0,
+     "median": 14.0,
+     "p90": 37.5
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 7,
+     "ease-in": 2,
+     "ease-in-out": 2,
+     "ease-out": 2
+    },
+    "A_C_agreed_core": {
+     "linear": 10,
+     "ease-out": 2,
+     "ease-in": 1,
+     "snap": 1
+    },
+    "M1_M2_agreed": {
+     "ease-in-out": 10
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 20,
+     "rate": 0.1
+    },
+    "A_C_agreed": {
+     "n": 18,
+     "rate": 0.056
+    },
+    "M1": {
+     "n": 20,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 20,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 20,
+     "rate": 0.25
+    },
+    "A_C_agreed": {
+     "n": 17,
+     "rate": 0.235
+    },
+    "M1": {
+     "n": 20,
+     "rate": 0.05
+    },
+    "M1_M2_agreed": {
+     "n": 19,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": null,
+    "C": null,
+    "M1": {
+     "n": 7,
+     "p10": 8,
+     "median": 14,
+     "p90": 15
+    },
+    "M2": {
+     "n": 6,
+     "p10": 8,
+     "median": 14.0,
+     "p90": 40
+    },
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": {
+     "n": 3,
+     "p10": 3,
+     "median": 8,
+     "p90": 19
+    }
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": {
+     "n": 1,
+     "p10": 0.54,
+     "median": 0.54,
+     "p90": 0.54
+    },
+    "C": null,
+    "M1": null,
+    "M2": null
+   }
+  },
+  "cloth flap": {
+   "n": 8,
+   "core_duration_f": {
+    "A": {
+     "n": 8,
+     "p10": 9,
+     "median": 35.5,
+     "p90": 46
+    },
+    "A_C_agreed_pm3": {
+     "n": 5,
+     "p10": 8,
+     "median": 14,
+     "p90": 46
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 8,
+     "p10": 7,
+     "median": 29.0,
+     "p90": 133
+    },
+    "M2": {
+     "n": 7,
+     "p10": 5,
+     "median": 16,
+     "p90": 73
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 3,
+     "p10": 5.5,
+     "median": 6.0,
+     "p90": 17.0
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "ease-out": 2,
+     "linear": 2,
+     "ease-in": 1,
+     "ease-in-out": 1
+    },
+    "A_C_agreed_core": {
+     "linear": 2,
+     "ease-out": 1,
+     "ease-in": 1
+    },
+    "M1_M2_agreed": {
+     "linear": 2,
+     "ease-out": 1,
+     "ease-in": 1
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 8,
+     "rate": 0.125
+    },
+    "A_C_agreed": {
+     "n": 8,
+     "rate": 0.125
+    },
+    "M1": {
+     "n": 8,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 7,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 8,
+     "rate": 0.25
+    },
+    "A_C_agreed": {
+     "n": 4,
+     "rate": 0.25
+    },
+    "M1": {
+     "n": 8,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 7,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": {
+     "n": 1,
+     "p10": 5,
+     "median": 5,
+     "p90": 5
+    },
+    "C": {
+     "n": 1,
+     "p10": 7,
+     "median": 7,
+     "p90": 7
+    },
+    "M1": null,
+    "M2": null,
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": null,
+    "M1": null,
+    "M2": null
+   }
+  },
+  "wobble/spring": {
+   "n": 8,
+   "core_duration_f": {
+    "A": {
+     "n": 8,
+     "p10": 22,
+     "median": 30.0,
+     "p90": 43
+    },
+    "A_C_agreed_pm3": {
+     "n": 6,
+     "p10": 24,
+     "median": 38.5,
+     "p90": 57
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 8,
+     "p10": 10,
+     "median": 21.0,
+     "p90": 38
+    },
+    "M2": {
+     "n": 8,
+     "p10": 9,
+     "median": 27.0,
+     "p90": 37
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 5,
+     "p10": 8.0,
+     "median": 20.5,
+     "p90": 37.5
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 3,
+     "ease-out": 2,
+     "ease-in-out": 1,
+     "ease-in": 1
+    },
+    "A_C_agreed_core": {
+     "linear": 4,
+     "ease-out": 2
+    },
+    "M1_M2_agreed": {
+     "ease-out": 3,
+     "ease-in": 1
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 8,
+     "rate": 0.0
+    },
+    "A_C_agreed": {
+     "n": 8,
+     "rate": 0.0
+    },
+    "M1": {
+     "n": 8,
+     "rate": 0.25
+    },
+    "M1_M2_agreed": {
+     "n": 7,
+     "rate": 0.143
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 8,
+     "rate": 0.5
+    },
+    "A_C_agreed": {
+     "n": 7,
+     "rate": 0.429
+    },
+    "M1": {
+     "n": 8,
+     "rate": 0.25
+    },
+    "M1_M2_agreed": {
+     "n": 7,
+     "rate": 0.143
+    }
+   },
+   "loop_f": {
+    "A": null,
+    "C": null,
+    "M1": {
+     "n": 2,
+     "p10": 8,
+     "median": 10.0,
+     "p90": 12
+    },
+    "M2": {
+     "n": 1,
+     "p10": 8,
+     "median": 8,
+     "p90": 8
+    },
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": {
+     "n": 1,
+     "p10": 8,
+     "median": 8,
+     "p90": 8
+    }
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": null,
+    "M1": null,
+    "M2": null
+   }
+  },
+  "roll": {
+   "n": 5,
+   "core_duration_f": {
+    "A": {
+     "n": 5,
+     "p10": 11,
+     "median": 20,
+     "p90": 32
+    },
+    "A_C_agreed_pm3": {
+     "n": 5,
+     "p10": 11,
+     "median": 20,
+     "p90": 32
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 5,
+     "p10": 14,
+     "median": 30,
+     "p90": 38
+    },
+    "M2": {
+     "n": 4,
+     "p10": 24,
+     "median": 28.0,
+     "p90": 37
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 3,
+     "p10": 24.5,
+     "median": 32.5,
+     "p90": 37.5
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 1,
+     "ease-in-out": 1,
+     "ease-in": 1,
+     "ease-out": 1
+    },
+    "A_C_agreed_core": {
+     "linear": 2,
+     "ease-in": 2,
+     "ease-out": 1
+    },
+    "M1_M2_agreed": {
+     "linear": 2
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 5,
+     "rate": 0.0
+    },
+    "A_C_agreed": {
+     "n": 5,
+     "rate": 0.0
+    },
+    "M1": {
+     "n": 5,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 4,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 5,
+     "rate": 0.6
+    },
+    "A_C_agreed": {
+     "n": 4,
+     "rate": 0.5
+    },
+    "M1": {
+     "n": 5,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 4,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": null,
+    "C": null,
+    "M1": null,
+    "M2": null,
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": null,
+    "M1": null,
+    "M2": null
+   }
+  },
+  "crowd cycle": {
+   "n": 4,
+   "core_duration_f": {
+    "A": {
+     "n": 4,
+     "p10": 7,
+     "median": 29.5,
+     "p90": 44
+    },
+    "A_C_agreed_pm3": {
+     "n": 3,
+     "p10": 7,
+     "median": 32,
+     "p90": 44
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 4,
+     "p10": 13,
+     "median": 37.0,
+     "p90": 60
+    },
+    "M2": {
+     "n": 4,
+     "p10": 9,
+     "median": 46.0,
+     "p90": 69
+    },
+    "M1_M2_agreed_pm3": null
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 2,
+     "ease-in": 1,
+     "ease-out": 1
+    },
+    "A_C_agreed_core": {
+     "linear": 2
+    },
+    "M1_M2_agreed": {}
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 4,
+     "rate": 0.0
+    },
+    "A_C_agreed": {
+     "n": 3,
+     "rate": 0.0
+    },
+    "M1": {
+     "n": 4,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 4,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 4,
+     "rate": 0.5
+    },
+    "A_C_agreed": {
+     "n": 4,
+     "rate": 0.5
+    },
+    "M1": {
+     "n": 4,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 4,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": {
+     "n": 1,
+     "p10": 4,
+     "median": 4,
+     "p90": 4
+    },
+    "C": {
+     "n": 1,
+     "p10": 16,
+     "median": 16,
+     "p90": 16
+    },
+    "M1": null,
+    "M2": {
+     "n": 1,
+     "p10": 8,
+     "median": 8,
+     "p90": 8
+    },
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": {
+     "n": 1,
+     "p10": 81.27,
+     "median": 81.27,
+     "p90": 81.27
+    },
+    "M1": null,
+    "M2": null
+   }
+  },
+  "bounce": {
+   "n": 2,
+   "core_duration_f": {
+    "A": {
+     "n": 2,
+     "p10": 4,
+     "median": 12.0,
+     "p90": 20
+    },
+    "A_C_agreed_pm3": {
+     "n": 1,
+     "p10": 4,
+     "median": 4,
+     "p90": 4
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 2,
+     "p10": 10,
+     "median": 15.5,
+     "p90": 21
+    },
+    "M2": {
+     "n": 2,
+     "p10": 10,
+     "median": 10.0,
+     "p90": 10
+    },
+    "M1_M2_agreed_pm3": {
+     "n": 1,
+     "p10": 10.0,
+     "median": 10.0,
+     "p90": 10.0
+    }
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "ease-out": 1,
+     "linear": 1
+    },
+    "A_C_agreed_core": {
+     "snap": 1,
+     "linear": 1
+    },
+    "M1_M2_agreed": {
+     "ease-out": 1
+    }
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 2,
+     "rate": 0.5
+    },
+    "A_C_agreed": {
+     "n": 1,
+     "rate": 0.0
+    },
+    "M1": {
+     "n": 2,
+     "rate": 1.0
+    },
+    "M1_M2_agreed": {
+     "n": 2,
+     "rate": 1.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 2,
+     "rate": 0.5
+    },
+    "A_C_agreed": {
+     "n": 2,
+     "rate": 0.5
+    },
+    "M1": {
+     "n": 2,
+     "rate": 0.5
+    },
+    "M1_M2_agreed": {
+     "n": 2,
+     "rate": 0.5
+    }
+   },
+   "loop_f": {
+    "A": null,
+    "C": null,
+    "M1": null,
+    "M2": null,
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": null,
+    "M1": {
+     "n": 1,
+     "p10": 6.4,
+     "median": 6.4,
+     "p90": 6.4
+    },
+    "M2": null
+   }
+  },
+  "shatter": {
+   "n": 1,
+   "core_duration_f": {
+    "A": {
+     "n": 1,
+     "p10": 36,
+     "median": 36,
+     "p90": 36
+    },
+    "A_C_agreed_pm3": {
+     "n": 1,
+     "p10": 36,
+     "median": 36,
+     "p90": 36
+    }
+   },
+   "logged_duration_f": {
+    "M1": {
+     "n": 1,
+     "p10": 13,
+     "median": 13,
+     "p90": 13
+    },
+    "M2": {
+     "n": 1,
+     "p10": 6,
+     "median": 6,
+     "p90": 6
+    },
+    "M1_M2_agreed_pm3": null
+   },
+   "easing_mix": {
+    "A_C_agreed_whole": {
+     "linear": 1
+    },
+    "A_C_agreed_core": {
+     "linear": 1
+    },
+    "M1_M2_agreed": {}
+   },
+   "bounce_rate": {
+    "A": {
+     "n": 1,
+     "rate": 0.0
+    },
+    "A_C_agreed": {
+     "n": 1,
+     "rate": 0.0
+    },
+    "M1": {
+     "n": 1,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 1,
+     "rate": 0.0
+    }
+   },
+   "overshoot_rate": {
+    "A": {
+     "n": 1,
+     "rate": 0.0
+    },
+    "A_C_agreed": {
+     "n": 1,
+     "rate": 0.0
+    },
+    "M1": {
+     "n": 1,
+     "rate": 0.0
+    },
+    "M1_M2_agreed": {
+     "n": 1,
+     "rate": 0.0
+    }
+   },
+   "loop_f": {
+    "A": null,
+    "C": null,
+    "M1": null,
+    "M2": null,
+    "A_C_agreed_pm1": null,
+    "M1_M2_agreed_pm1": null
+   },
+   "fall_g_Hps2_relaxed_R2_0p9": {
+    "A": null,
+    "C": null,
+    "M1": null,
+    "M2": null
+   }
+  }
+ },
+ "flat_fx": {
+  "spark": {
+   "n": 6,
+   "coreA_dur": {
+    "n": 6,
+    "p10": 11,
+    "median": 23.0,
+    "p90": 34
+   },
+   "M1_dur": {
+    "n": 6,
+    "p10": 6,
+    "median": 9.5,
+    "p90": 21
+   },
+   "M2_dur": {
+    "n": 6,
+    "p10": 6,
+    "median": 7.5,
+    "p90": 22
+   },
+   "frames_to_90pct_size": {
+    "n": 6,
+    "p10": 4,
+    "median": 7.0,
+    "p90": 22
+   },
+   "examples": [
+    {
+     "video": "03_7xS87iActkU",
+     "id": 18,
+     "object": "sparks from strike",
+     "A_dur": 34,
+     "coreA_dur": 34,
+     "coreC_dur": 34,
+     "M1_dur": 12,
+     "M2_dur": 17,
+     "frames_to_90pct_size": 13,
+     "peak_size_px_1080": 366.4,
+     "easing_A": "linear",
+     "easing_C": "linear"
+    },
+    {
+     "video": "03_7xS87iActkU",
+     "id": 41,
+     "object": "sparks off the hot rail",
+     "A_dur": 30,
+     "coreA_dur": 11,
+     "coreC_dur": 11,
+     "M1_dur": 11,
+     "M2_dur": 6,
+     "frames_to_90pct_size": 4,
+     "peak_size_px_1080": 445.4,
+     "easing_A": "ease-in",
+     "easing_C": "ease-in"
+    },
+    {
+     "video": "22_i4hYq1oSXTg",
+     "id": 8,
+     "object": "grindstone sparks",
+     "A_dur": 24,
+     "coreA_dur": 25,
+     "coreC_dur": 26,
+     "M1_dur": 21,
+     "M2_dur": 22,
+     "frames_to_90pct_size": 3,
+     "peak_size_px_1080": 196.2,
+     "easing_A": "ease-in",
+     "easing_C": "ease-in"
+    },
+    {
+     "video": "24_aD73kaL_PtY",
+     "id": 48,
+     "object": "orange sparks",
+     "A_dur": 22,
+     "coreA_dur": 21,
+     "coreC_dur": 14,
+     "M1_dur": 8,
+     "M2_dur": 8,
+     "frames_to_90pct_size": 22,
+     "peak_size_px_1080": 909.2,
+     "easing_A": "ease-out",
+     "easing_C": "ease-out"
+    },
+    {
+     "video": "04_Mz72MuPgnGY",
+     "id": 16,
+     "object": "hook impact sparks on railing",
+     "A_dur": 29,
+     "coreA_dur": 29,
+     "coreC_dur": 29,
+     "M1_dur": 6,
+     "M2_dur": 7,
+     "frames_to_90pct_size": 8,
+     "peak_size_px_1080": 261.7,
+     "easing_A": "linear",
+     "easing_C": "linear"
+    },
+    {
+     "video": "24_aD73kaL_PtY",
+     "id": 15,
+     "object": "nail-gun sparks",
+     "A_dur": 15,
+     "coreA_dur": 10,
+     "coreC_dur": 4,
+     "M1_dur": 5,
+     "M2_dur": 4,
+     "frames_to_90pct_size": 6,
+     "peak_size_px_1080": 215.5,
+     "easing_A": "ease-in-out",
+     "easing_C": "ease-in-out"
+    }
+   ]
+  },
+  "ring": {
+   "n": 4,
+   "coreA_dur": {
+    "n": 4,
+    "p10": 8,
+    "median": 27.0,
+    "p90": 38
+   },
+   "M1_dur": {
+    "n": 4,
+    "p10": 4,
+    "median": 15.5,
+    "p90": 44
+   },
+   "M2_dur": {
+    "n": 4,
+    "p10": 5,
+    "median": 13.5,
+    "p90": 20
+   },
+   "frames_to_90pct_size": {
+    "n": 4,
+    "p10": 5,
+    "median": 10.5,
+    "p90": 17
+   },
+   "examples": [
+    {
+     "video": "04_Mz72MuPgnGY",
+     "id": 3,
+     "object": "foam ring (flat white outlined)",
+     "A_dur": 40,
+     "coreA_dur": 38,
+     "coreC_dur": 36,
+     "M1_dur": 44,
+     "M2_dur": 20,
+     "frames_to_90pct_size": 5,
+     "peak_size_px_1080": 495.6,
+     "easing_A": "ease-in",
+     "easing_C": "linear"
+    },
+    {
+     "video": "22_i4hYq1oSXTg",
+     "id": 24,
+     "object": "magenta shockwave ring",
+     "A_dur": 28,
+     "coreA_dur": 28,
+     "coreC_dur": 27,
+     "M1_dur": 4,
+     "M2_dur": 5,
+     "frames_to_90pct_size": 14,
+     "peak_size_px_1080": 461.2,
+     "easing_A": "linear",
+     "easing_C": "linear"
+    },
+    {
+     "video": "24_aD73kaL_PtY",
+     "id": 52,
+     "object": "vortex ring / sky hole opening",
+     "A_dur": 15,
+     "coreA_dur": 26,
+     "coreC_dur": 22,
+     "M1_dur": 19,
+     "M2_dur": 17,
+     "frames_to_90pct_size": 7,
+     "peak_size_px_1080": 1277.0,
+     "easing_A": "linear",
+     "easing_C": "ease-in-out"
+    },
+    {
+     "video": "04_Mz72MuPgnGY",
+     "id": 13,
+     "object": "oil splash ring on sea",
+     "A_dur": 23,
+     "coreA_dur": 8,
+     "coreC_dur": 7,
+     "M1_dur": 12,
+     "M2_dur": 10,
+     "frames_to_90pct_size": 17,
+     "peak_size_px_1080": 195.7,
+     "easing_A": "ease-out",
+     "easing_C": "ease-out"
+    }
+   ]
+  },
+  "speed lines": {
+   "n": 4,
+   "coreA_dur": {
+    "n": 4,
+    "p10": 6,
+    "median": 12.0,
+    "p90": 17
+   },
+   "M1_dur": {
+    "n": 4,
+    "p10": 2,
+    "median": 8.0,
+    "p90": 14
+   },
+   "M2_dur": {
+    "n": 4,
+    "p10": 3,
+    "median": 9.0,
+    "p90": 15
+   },
+   "frames_to_90pct_size": {
+    "n": 4,
+    "p10": 0,
+    "median": 8.0,
+    "p90": 12
+   },
+   "examples": [
+    {
+     "video": "12_0m6G8pDtzNs",
+     "id": 5,
+     "object": "speed/motion lines",
+     "A_dur": 18,
+     "coreA_dur": 6,
+     "coreC_dur": 6,
+     "M1_dur": 11,
+     "M2_dur": 12,
+     "frames_to_90pct_size": 0,
+     "peak_size_px_1080": 445.8,
+     "easing_A": "ease-in-out",
+     "easing_C": "ease-out"
+    },
+    {
+     "video": "14_VS1Z_Q-Klt8",
+     "id": 4,
+     "object": "speed lines (white radial strokes)",
+     "A_dur": 21,
+     "coreA_dur": 17,
+     "coreC_dur": 3,
+     "M1_dur": 14,
+     "M2_dur": 15,
+     "frames_to_90pct_size": 10,
+     "peak_size_px_1080": 1074.5,
+     "easing_A": "linear",
+     "easing_C": "ease-in"
+    },
+    {
+     "video": "12_0m6G8pDtzNs",
+     "id": 1,
+     "object": "impact burst lines",
+     "A_dur": 18,
+     "coreA_dur": 11,
+     "coreC_dur": 9,
+     "M1_dur": 2,
+     "M2_dur": 3,
+     "frames_to_90pct_size": 6,
+     "peak_size_px_1080": 557.8,
+     "easing_A": "ease-in-out",
+     "easing_C": "ease-in-out"
+    },
+    {
+     "video": "04_Mz72MuPgnGY",
+     "id": 59,
+     "object": "spiky yellow burst lines",
+     "A_dur": 24,
+     "coreA_dur": 13,
+     "coreC_dur": 17,
+     "M1_dur": 5,
+     "M2_dur": 6,
+     "frames_to_90pct_size": 12,
+     "peak_size_px_1080": 370.4,
+     "easing_A": "ease-in",
+     "easing_C": "ease-in-out"
+    }
+   ]
+  },
+  "foam/splash": {
+   "n": 5,
+   "coreA_dur": {
+    "n": 5,
+    "p10": 7,
+    "median": 24,
+    "p90": 49
+   },
+   "M1_dur": {
+    "n": 5,
+    "p10": 6,
+    "median": 12,
+    "p90": 28
+   },
+   "M2_dur": {
+    "n": 5,
+    "p10": 6,
+    "median": 12,
+    "p90": 44
+   },
+   "frames_to_90pct_size": {
+    "n": 5,
+    "p10": 0,
+    "median": 5,
+    "p90": 19
+   },
+   "examples": [
+    {
+     "video": "04_Mz72MuPgnGY",
+     "id": 1,
+     "object": "splash crown (flat 2D, outlined)",
+     "A_dur": 50,
+     "coreA_dur": 49,
+     "coreC_dur": 49,
+     "M1_dur": 28,
+     "M2_dur": 23,
+     "frames_to_90pct_size": 7,
+     "peak_size_px_1080": 513.7,
+     "easing_A": "linear",
+     "easing_C": "linear"
+    },
+    {
+     "video": "04_Mz72MuPgnGY",
+     "id": 58,
+     "object": "white crash splash cloud (flat, outlined)",
+     "A_dur": 32,
+     "coreA_dur": 30,
+     "coreC_dur": 35,
+     "M1_dur": 20,
+     "M2_dur": 44,
+     "frames_to_90pct_size": 19,
+     "peak_size_px_1080": 692.2,
+     "easing_A": "linear",
+     "easing_C": "linear"
+    },
+    {
+     "video": "04_Mz72MuPgnGY",
+     "id": 63,
+     "object": "splash crowns (flat white zigzag)",
+     "A_dur": 18,
+     "coreA_dur": 16,
+     "coreC_dur": 16,
+     "M1_dur": 12,
+     "M2_dur": 12,
+     "frames_to_90pct_size": 5,
+     "peak_size_px_1080": 118.6,
+     "easing_A": "linear",
+     "easing_C": "ease-out"
+    },
+    {
+     "video": "04_Mz72MuPgnGY",
+     "id": 20,
+     "object": "beer foam splash puffs (2D)",
+     "A_dur": 16,
+     "coreA_dur": 7,
+     "coreC_dur": 7,
+     "M1_dur": 6,
+     "M2_dur": 6,
+     "frames_to_90pct_size": 0,
+     "peak_size_px_1080": 362.9,
+     "easing_A": "ease-out",
+     "easing_C": "ease-out"
+    },
+    {
+     "video": "24_aD73kaL_PtY",
+     "id": 94,
+     "object": "water splash at front wheel",
+     "A_dur": 3,
+     "coreA_dur": 24,
+     "coreC_dur": 7,
+     "M1_dur": 9,
+     "M2_dur": 7,
+     "frames_to_90pct_size": 4,
+     "peak_size_px_1080": 209.4,
+     "easing_A": "snap",
+     "easing_C": "ease-out"
+    }
+   ]
+  },
+  "flash": {
+   "n": 5,
+   "coreA_dur": {
+    "n": 5,
+    "p10": 6,
+    "median": 12,
+    "p90": 22
+   },
+   "M1_dur": {
+    "n": 5,
+    "p10": 3,
+    "median": 5,
+    "p90": 7
+   },
+   "M2_dur": {
+    "n": 5,
+    "p10": 4,
+    "median": 7,
+    "p90": 9
+   },
+   "frames_to_90pct_size": {
+    "n": 5,
+    "p10": 1,
+    "median": 8,
+    "p90": 14
+   },
+   "examples": [
+    {
+     "video": "22_i4hYq1oSXTg",
+     "id": 51,
+     "object": "muzzle flash",
+     "A_dur": 21,
+     "coreA_dur": 12,
+     "coreC_dur": 12,
+     "M1_dur": 3,
+     "M2_dur": 4,
+     "frames_to_90pct_size": 7,
+     "peak_size_px_1080": 751.2,
+     "easing_A": "ease-in",
+     "easing_C": "ease-in"
+    },
+    {
+     "video": "14_VS1Z_Q-Klt8",
+     "id": 1,
+     "object": "glint star on ball/teeth",
+     "A_dur": 15,
+     "coreA_dur": 12,
+     "coreC_dur": 12,
+     "M1_dur": 5,
+     "M2_dur": 7,
+     "frames_to_90pct_size": 11,
+     "peak_size_px_1080": 197.0,
+     "easing_A": "ease-in",
+     "easing_C": "linear"
+    },
+    {
+     "video": "12_0m6G8pDtzNs",
+     "id": 26,
+     "object": "teeth sparkle glint (flat 2D star FX)",
+     "A_dur": 20,
+     "coreA_dur": 20,
+     "coreC_dur": 16,
+     "M1_dur": 5,
+     "M2_dur": 7,
+     "frames_to_90pct_size": 1,
+     "peak_size_px_1080": 275.7,
+     "easing_A": "ease-out",
+     "easing_C": "ease-out"
+    },
+    {
+     "video": "14_VS1Z_Q-Klt8",
+     "id": 9,
+     "object": "impact burst (white 2D teardrop ticks + 4-point sparkle) at frog mouth",
+     "A_dur": 25,
+     "coreA_dur": 6,
+     "coreC_dur": 6,
+     "M1_dur": 7,
+     "M2_dur": 9,
+     "frames_to_90pct_size": 8,
+     "peak_size_px_1080": 133.1,
+     "easing_A": "ease-in-out",
+     "easing_C": "ease-out"
+    },
+    {
+     "video": "12_0m6G8pDtzNs",
+     "id": 6,
+     "object": "key sparkle",
+     "A_dur": 30,
+     "coreA_dur": 22,
+     "coreC_dur": 30,
+     "M1_dur": 6,
+     "M2_dur": 9,
+     "frames_to_90pct_size": 14,
+     "peak_size_px_1080": 192.8,
+     "easing_A": "ease-out",
+     "easing_C": "linear"
+    }
+   ]
+  }
+ }
+}

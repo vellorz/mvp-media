@@ -1,0 +1,66 @@
+{
+ "S2": [
+  {
+   "t": 7.221,
+   "dur_ms": 15.0,
+   "rise_ms": 5.0,
+   "centroid_hz": 2513,
+   "flatness": 0.0682,
+   "peak_share": 0.675,
+   "class": "pop"
+  },
+  {
+   "t": 14.486,
+   "dur_ms": 135.0,
+   "rise_ms": 80.0,
+   "centroid_hz": 1893,
+   "flatness": 0.0356,
+   "peak_share": 0.12,
+   "class": "whoosh"
+  },
+  {
+   "t": 28.696,
+   "dur_ms": 15.0,
+   "rise_ms": 0.0,
+   "centroid_hz": 3566,
+   "flatness": 0.0224,
+   "peak_share": 0.87,
+   "class": "pop"
+  },
+  {
+   "t": 29.716,
+   "dur_ms": 25.0,
+   "rise_ms": 0.0,
+   "centroid_hz": 3703,
+   "flatness": 0.1054,
+   "peak_share": 0.314,
+   "class": "pop"
+  },
+  {
+   "t": 30.976,
+   "dur_ms": 60.0,
+   "rise_ms": 50.0,
+   "centroid_hz": 479,
+   "flatness": 0.0003,
+   "peak_share": 0.612,
+   "class": "impact"
+  }
+ ],
+ "score": {
+  "n_ref": 12,
+  "n_det": 5,
+  "tp": 3,
+  "P": 0.6,
+  "R": 0.25,
+  "F": 0.353,
+  "class_ok": 2
+ },
+ "S1_vs_S2": {
+  "n_ref": 13,
+  "n_det": 5,
+  "tp": 3,
+  "P": 0.6,
+  "R": 0.231,
+  "F": 0.333
+ }
+}

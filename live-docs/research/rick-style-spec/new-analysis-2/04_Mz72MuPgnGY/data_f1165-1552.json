@@ -1,0 +1,1098 @@
+{
+ "video": "04_Mz72MuPgnGY",
+ "range": [
+  1165,
+  1552
+ ],
+ "frames_viewed": 388,
+ "sheets_opened": [
+  "sheet_f1129-1152.jpg (context)",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg",
+  "sheet_f1249-1272.jpg",
+  "sheet_f1273-1296.jpg",
+  "sheet_f1297-1320.jpg",
+  "sheet_f1321-1344.jpg",
+  "sheet_f1345-1368.jpg",
+  "sheet_f1369-1392.jpg",
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg",
+  "sheet_f1489-1512.jpg",
+  "sheet_f1513-1536.jpg",
+  "sheet_f1537-1560.jpg",
+  "sheet_f1561-1584.jpg (context)"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 1167,
+   "len_f": 8,
+   "type": "dissolve",
+   "bridge": "none clear; green ship-lantern glow carries across [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1282,
+   "len_f": 9,
+   "type": "match dissolve",
+   "bridge": "wave wall/storm -> round porthole whose painted view is the same storm, porthole centred over the wave crest",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1494,
+   "len_f": 8,
+   "type": "match dissolve",
+   "bridge": "chef head + bowl (round, frame centre) -> top-down bowl (round) at the same x, ring centred on the head/bowl",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1165,
+   "end_frame": 1169,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 5,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1170,
+   "end_frame": 1287,
+   "complete_in_range": true,
+   "hold_frames": 10,
+   "moving_frames": 108,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1288,
+   "end_frame": 1497,
+   "complete_in_range": true,
+   "hold_frames": 3,
+   "moving_frames": 207,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1498,
+   "end_frame": 1552,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 55,
+   "depth_layers": 2,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1100,
+   "start_f": 1165,
+   "end_f": 1174,
+   "type": "pan",
+   "scale_ratio": 1.002,
+   "pan_pct_w": 10.97,
+   "tilt_pct_w": -4.55,
+   "easing": "linear (template fit; speed rises 0.78->1.38->1.90 %W/f into the join; 1167-1174 contaminated by the dissolve)",
+   "follows": "blue-bandana pirate on the rope"
+  },
+  {
+   "shot_start": 1170,
+   "start_f": 1175,
+   "end_f": 1184,
+   "type": "drift",
+   "scale_ratio": 1.017,
+   "pan_pct_w": 0.03,
+   "tilt_pct_w": 0.15,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1170,
+   "start_f": 1190,
+   "end_f": 1247,
+   "type": "compound",
+   "scale_ratio": 1.129,
+   "pan_pct_w": -8.19,
+   "tilt_pct_w": 20.81,
+   "easing": "ease-in-out",
+   "follows": "rising wave crest (camera tilts up as the wall rises)"
+  },
+  {
+   "shot_start": 1170,
+   "start_f": 1248,
+   "end_f": 1277,
+   "type": "push-in",
+   "scale_ratio": 1.079,
+   "pan_pct_w": -1.34,
+   "tilt_pct_w": -1.06,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1286,
+   "end_f": 1344,
+   "type": "compound",
+   "scale_ratio": 0.338,
+   "pan_pct_w": -59.74,
+   "tilt_pct_w": -31.56,
+   "easing": "ease-out (1286-1300 accelerating 1.9->4.3 %W/f, then ease-out to 0.17 at 1344)",
+   "follows": null
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1348,
+   "end_f": 1403,
+   "type": "push-in",
+   "scale_ratio": 1.897,
+   "pan_pct_w": 0.39,
+   "tilt_pct_w": 11.32,
+   "easing": "ease-in-out",
+   "follows": "chef (tilt down with his duck 1368-1376, tilt up with his rise 1377-1389)"
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1404,
+   "end_f": 1421,
+   "type": "pan",
+   "scale_ratio": 1.044,
+   "pan_pct_w": -5.37,
+   "tilt_pct_w": 1.3,
+   "easing": "ease-in-out",
+   "follows": "storm-oil can being set down at frame right"
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1422,
+   "end_f": 1438,
+   "type": "pan",
+   "scale_ratio": 0.983,
+   "pan_pct_w": 5.87,
+   "tilt_pct_w": 1.0,
+   "easing": "ease-in-out",
+   "follows": "chef arm returning to the bowl"
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1447,
+   "end_f": 1463,
+   "type": "tilt",
+   "scale_ratio": 1.041,
+   "pan_pct_w": -0.5,
+   "tilt_pct_w": -16.81,
+   "easing": "ease-in-out",
+   "follows": "chef ducking to bowl level"
+  },
+  {
+   "shot_start": 1288,
+   "start_f": 1464,
+   "end_f": 1493,
+   "type": "push-in",
+   "scale_ratio": 1.175,
+   "pan_pct_w": -0.05,
+   "tilt_pct_w": 0.83,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1498,
+   "start_f": 1502,
+   "end_f": 1525,
+   "type": "push-in",
+   "scale_ratio": 1.38,
+   "pan_pct_w": -0.69,
+   "tilt_pct_w": -12.09,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1498,
+   "start_f": 1526,
+   "end_f": 1552,
+   "type": "push-in",
+   "scale_ratio": 1.735,
+   "pan_pct_w": -2.48,
+   "tilt_pct_w": -3.28,
+   "easing": "ease-in (continues past 1552 into the next dissolve ~1570)",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "chef (white toque, white apron, red neckerchief) - first seen before range (S4 923-1105); measured here",
+   "first_frame": 1293,
+   "measure_frame": 1430,
+   "H_px": 390,
+   "head_aspect": null,
+   "outline_px": 10,
+   "torso_h_H": null,
+   "torso_w_H": 0.71,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "hidden",
+   "arm_thick_px": 24,
+   "hand_pct_H": 12,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 14.6,
+   "eye_spacing_pct_H": 26.5,
+   "fingers": false,
+   "shading": "flat white fill; outline thin on lit side (10 px) and heavy on shaded side (24 px); pale lavender shading on hat; pink blush ovals only on the proud/blow faces",
+   "palette": {
+    "head": "#fffcfa",
+    "outline": "#2c0e16",
+    "torso": "#fffeff",
+    "legs": "n/a (hidden)"
+   }
+  },
+  {
+   "label": "blue-bandana pirate (first seen before range, S5 1100-1174)",
+   "first_frame": 1165,
+   "measure_frame": 1165,
+   "H_px": 250,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat head; orange torso with soft gradient (#ec8743 lit to darker lower right)",
+   "palette": {
+    "head": "#fffcff",
+    "outline": "#302243",
+    "torso": "#ec8743",
+    "legs": "#220c21"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1100,
+   "character": "blue-bandana pirate",
+   "class": "ride",
+   "start_f": 1165,
+   "end_f": 1174,
+   "anticipation_f": 0,
+   "travel_f": 10,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "rope swing continuing from before the range; body rigid, rotates with rope; noodle legs trail; visible until the dissolve ends 1174; start is before range"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "talk-gesture",
+   "start_f": 1352,
+   "end_f": 1355,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 2,
+   "motion_type": "snap",
+   "elbow_deg": 170,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "left arm lets go of the spoon (spoon stays in the pot) and snaps up beside the head in 1 frame (1351->1352); small settles 1353-1354; held 1355-1366"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (lower arm, reach under counter)",
+   "start_f": 1367,
+   "end_f": 1371,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "raised arm drops to horizontal (1369-1370) then down toward the counter; a new arm drawing each frame"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (duck behind counter)",
+   "start_f": 1371,
+   "end_f": 1374,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "whole body slides down as one rigid piece until only hat + eyes show over the counter; camera tilts down with him; held 1374-1379"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "lift",
+   "start_f": 1379,
+   "end_f": 1383,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "rises back up holding the STORM OIL can at chest; the can FADES IN (semi-transparent 1379-1381, opaque 1382) instead of being drawn emerging from behind the counter; overshoot not measurable because the camera tilts up at the same time [uncertain]"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (set down can)",
+   "start_f": 1413,
+   "end_f": 1418,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": 120,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "can slides from chest to the counter at frame right while the arm re-draws; camera pans right with it; hand stays on can 1418-1424"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "reach/grab",
+   "start_f": 1424,
+   "end_f": 1431,
+   "anticipation_f": 0,
+   "travel_f": 7,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": 50,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hand leaves the can, both arms come to rest around the bowl (left elbow sharply bent ~50 deg at f1430, right ~110 deg); camera pans back left"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (duck to bowl level)",
+   "start_f": 1448,
+   "end_f": 1458,
+   "anticipation_f": 0,
+   "travel_f": 10,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arms re-pose 1448-1453 (a stick/spoon shape crosses to the bowl 1454-1455), head slides down 1453-1458 until chin is on the counter; camera tilts down with him"
+  },
+  {
+   "shot_start": 1288,
+   "character": "chef",
+   "class": "other (blow on soup)",
+   "start_f": 1461,
+   "end_f": 1497,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "none",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "body held; only the face changes (puffed cheeks, blush, o-mouth) plus 3 white blow arcs under the mouth; held into the dissolve"
+  }
+ ],
+ "holds": [
+  {
+   "character": "chef",
+   "start_f": 1300,
+   "end_f": 1351
+  },
+  {
+   "character": "chef",
+   "start_f": 1355,
+   "end_f": 1366
+  },
+  {
+   "character": "chef",
+   "start_f": 1374,
+   "end_f": 1379
+  },
+  {
+   "character": "chef",
+   "start_f": 1383,
+   "end_f": 1412
+  },
+  {
+   "character": "chef",
+   "start_f": 1418,
+   "end_f": 1424
+  },
+  {
+   "character": "chef",
+   "start_f": 1431,
+   "end_f": 1447
+  },
+  {
+   "character": "chef",
+   "start_f": 1458,
+   "end_f": 1497
+  }
+ ],
+ "faces": [
+  {
+   "character": "blue-bandana pirate",
+   "frame": 1165,
+   "expression": "shocked o-mouth, ring eyes looking up"
+  },
+  {
+   "character": "chef",
+   "frame": 1296,
+   "expression": "half-lid deadpan, flat mouth"
+  },
+  {
+   "character": "chef",
+   "frame": 1316,
+   "expression": "half-lid smirk"
+  },
+  {
+   "character": "chef",
+   "frame": 1333,
+   "expression": "blink (closed lines, smirk kept) 1 f"
+  },
+  {
+   "character": "chef",
+   "frame": 1334,
+   "expression": "half-lid, slight smile"
+  },
+  {
+   "character": "chef",
+   "frame": 1350,
+   "expression": "eyes closed content 2 f"
+  },
+  {
+   "character": "chef",
+   "frame": 1352,
+   "expression": "smug smile, raised brows"
+  },
+  {
+   "character": "chef",
+   "frame": 1367,
+   "expression": "eyes closed smug (3 f)"
+  },
+  {
+   "character": "chef",
+   "frame": 1370,
+   "expression": "half-lid side glance"
+  },
+  {
+   "character": "chef",
+   "frame": 1372,
+   "expression": "determined brows (behind counter)"
+  },
+  {
+   "character": "chef",
+   "frame": 1386,
+   "expression": "blink 2 f"
+  },
+  {
+   "character": "chef",
+   "frame": 1388,
+   "expression": "half-lid, down-turned mouth"
+  },
+  {
+   "character": "chef",
+   "frame": 1390,
+   "expression": "proud: closed-mouth grin with cheek curves + blush"
+  },
+  {
+   "character": "chef",
+   "frame": 1403,
+   "expression": "half-lid smirk"
+  },
+  {
+   "character": "chef",
+   "frame": 1414,
+   "expression": "blink 1 f"
+  },
+  {
+   "character": "chef",
+   "frame": 1415,
+   "expression": "knowing: angled brows, small mouth"
+  },
+  {
+   "character": "chef",
+   "frame": 1438,
+   "expression": "blink 2 f"
+  },
+  {
+   "character": "chef",
+   "frame": 1440,
+   "expression": "smirk"
+  },
+  {
+   "character": "chef",
+   "frame": 1444,
+   "expression": "blink 2 f"
+  },
+  {
+   "character": "chef",
+   "frame": 1446,
+   "expression": "smirk"
+  },
+  {
+   "character": "chef",
+   "frame": 1454,
+   "expression": "blink 2 f"
+  },
+  {
+   "character": "chef",
+   "frame": 1456,
+   "expression": "focused, small o-mouth"
+  },
+  {
+   "character": "chef",
+   "frame": 1461,
+   "expression": "blow face (puffed cheek curves, blush, dark o-mouth) cross-faded in over 1461-1464"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 1100,
+   "object": "swing rope + pirate",
+   "class": "swing",
+   "start_f": 1165,
+   "end_f": 1174,
+   "easing": "n/a (continues from before range)",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1170,
+   "object": "rain streaks",
+   "class": "stream/flow",
+   "start_f": 1165,
+   "end_f": 1287,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1170,
+   "object": "wave wall rising behind the two ships",
+   "class": "rigid translate",
+   "start_f": 1188,
+   "end_f": 1281,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1170,
+   "object": "lightning flash (whole-frame relight) x3",
+   "class": "other (light flash; not in closed list)",
+   "start_f": 1182,
+   "end_f": 1272,
+   "easing": "on 2 f, dip 1 f, on 2 f, then ~8 f decay",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": true,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1170,
+   "object": "two ships",
+   "class": "float/bob",
+   "start_f": 1175,
+   "end_f": 1281,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1288,
+   "object": "pot steam wisps",
+   "class": "stream/flow",
+   "start_f": 1288,
+   "end_f": 1497,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1288,
+   "object": "porthole storm view (lightning bolts, violet flash spilling onto the galley wall)",
+   "class": "other (light flash)",
+   "start_f": 1293,
+   "end_f": 1372,
+   "easing": "flash 1360-1361 on, 1362 dip, 1363-1364 on, decay",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": true,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1288,
+   "object": "STORM OIL can appears (opacity fade-in during the lift)",
+   "class": "scale pop",
+   "start_f": 1379,
+   "end_f": 1382,
+   "easing": "linear opacity ramp ~3 f",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1288,
+   "object": "sparkle/glint particles drifting right from the can",
+   "class": "particle burst",
+   "start_f": 1393,
+   "end_f": 1410,
+   "easing": "linear drift",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1288,
+   "object": "STORM OIL can set down on the counter",
+   "class": "rigid translate",
+   "start_f": 1413,
+   "end_f": 1418,
+   "easing": "ease-in-out [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1288,
+   "object": "bowl steam / white glow",
+   "class": "stream/flow",
+   "start_f": 1415,
+   "end_f": 1456,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1288,
+   "object": "blow arcs under the chef's mouth (3 white arcs)",
+   "class": "loop cycle",
+   "start_f": 1464,
+   "end_f": 1497,
+   "easing": "fade in 1464-1466",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1498,
+   "object": "soup surface: ripple rings + oil spots (top-down)",
+   "class": "loop cycle",
+   "start_f": 1498,
+   "end_f": 1552,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1162,
+   "off": 1173,
+   "text": "ahead,"
+  },
+  {
+   "on": 1174,
+   "off": 1189,
+   "text": "a wave"
+  },
+  {
+   "on": 1190,
+   "off": 1198,
+   "text": "big"
+  },
+  {
+   "on": 1199,
+   "off": 1205,
+   "text": "enough"
+  },
+  {
+   "on": 1206,
+   "off": 1208,
+   "text": "to"
+  },
+  {
+   "on": 1209,
+   "off": 1221,
+   "text": "swallow"
+  },
+  {
+   "on": 1222,
+   "off": 1232,
+   "text": "both"
+  },
+  {
+   "on": 1233,
+   "off": 1244,
+   "text": "ships"
+  },
+  {
+   "on": 1245,
+   "off": 1260,
+   "text": "rises"
+  },
+  {
+   "on": 1261,
+   "off": 1267,
+   "text": "out of"
+  },
+  {
+   "on": 1268,
+   "off": 1269,
+   "text": "the"
+  },
+  {
+   "on": 1270,
+   "off": 1283,
+   "text": "dark."
+  },
+  {
+   "on": 1284,
+   "off": 1287,
+   "text": "You"
+  },
+  {
+   "on": 1288,
+   "off": 1296,
+   "text": "see,"
+  },
+  {
+   "on": 1297,
+   "off": 1311,
+   "text": "sailors"
+  },
+  {
+   "on": 1312,
+   "off": 1323,
+   "text": "really"
+  },
+  {
+   "on": 1324,
+   "off": 1333,
+   "text": "carried"
+  },
+  {
+   "on": 1334,
+   "off": 1343,
+   "text": "oil"
+  },
+  {
+   "on": 1344,
+   "off": 1354,
+   "text": "just"
+  },
+  {
+   "on": 1355,
+   "off": 1370,
+   "text": "for this."
+  },
+  {
+   "on": 1371,
+   "off": 1382,
+   "text": "They called"
+  },
+  {
+   "on": 1383,
+   "off": 1386,
+   "text": "it"
+  },
+  {
+   "on": 1387,
+   "off": 1403,
+   "text": "storm"
+  },
+  {
+   "on": 1404,
+   "off": 1414,
+   "text": "oil."
+  },
+  {
+   "on": 1415,
+   "off": 1422,
+   "text": "Ever"
+  },
+  {
+   "on": 1423,
+   "off": 1431,
+   "text": "blown"
+  },
+  {
+   "on": 1432,
+   "off": 1435,
+   "text": "on"
+  },
+  {
+   "on": 1436,
+   "off": 1443,
+   "text": "a bowl"
+  },
+  {
+   "on": 1444,
+   "off": 1446,
+   "text": "of"
+  },
+  {
+   "on": 1447,
+   "off": 1457,
+   "text": "soup."
+  },
+  {
+   "on": 1458,
+   "off": 1471,
+   "text": "The broth"
+  },
+  {
+   "on": 1472,
+   "off": 1490,
+   "text": "ripples,"
+  },
+  {
+   "on": 1491,
+   "off": 1494,
+   "text": "but"
+  },
+  {
+   "on": 1495,
+   "off": 1510,
+   "text": "the oily"
+  },
+  {
+   "on": 1511,
+   "off": 1521,
+   "text": "spots"
+  },
+  {
+   "on": 1522,
+   "off": 1529,
+   "text": "stay"
+  },
+  {
+   "on": 1530,
+   "off": 1547,
+   "text": "perfectly"
+  },
+  {
+   "on": 1548,
+   "off": 1560,
+   "text": "smooth"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1163,
+   "what": "[picture only] camera whips/pans with the rope swing into the dissolve (whoosh)"
+  },
+  {
+   "frame": 1182,
+   "what": "[picture only] lightning flash 1 (on 1182, 1184-1185) - thunder crack"
+  },
+  {
+   "frame": 1190,
+   "what": "[picture only] wave wall starts rising on the horizon (rumble/swell, continues to ~1281)"
+  },
+  {
+   "frame": 1220,
+   "what": "[picture only] lightning flash 2 (1220-1221, 1223-1224)"
+  },
+  {
+   "frame": 1260,
+   "what": "[picture only] lightning flash 3 (1260-1261, 1263-1264)"
+  },
+  {
+   "frame": 1282,
+   "what": "[picture only] dissolve into the galley: storm ambience -> muffled interior"
+  },
+  {
+   "frame": 1293,
+   "what": "[picture only] lightning bolts in the porthole"
+  },
+  {
+   "frame": 1352,
+   "what": "[picture only] chef's arm snaps up (gesture)"
+  },
+  {
+   "frame": 1360,
+   "what": "[picture only] lightning flash through the porthole lights the galley wall violet"
+  },
+  {
+   "frame": 1371,
+   "what": "[picture only] chef ducks behind the counter (rustle/clank)"
+  },
+  {
+   "frame": 1379,
+   "what": "[picture only] STORM OIL can appears as he rises (pop/clink)"
+  },
+  {
+   "frame": 1393,
+   "what": "[picture only] sparkle particles off the can (twinkle)"
+  },
+  {
+   "frame": 1417,
+   "what": "[picture only] can set down on the counter (thunk)"
+  },
+  {
+   "frame": 1453,
+   "what": "[picture only] chef ducks to bowl level"
+  },
+  {
+   "frame": 1461,
+   "what": "[picture only] chef starts blowing on the soup (blow/breath, to ~1497)"
+  },
+  {
+   "frame": 1494,
+   "what": "[picture only] dissolve to top-down bowl"
+  },
+  {
+   "frame": 1526,
+   "what": "[picture only] push-in accelerates into the next join (rising whoosh, continues past 1552)"
+  }
+ ]
+}

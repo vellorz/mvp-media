@@ -1,0 +1,1339 @@
+{
+ "video": "03_7xS87iActkU",
+ "range": [
+  392,
+  782
+ ],
+ "frames_viewed": 391,
+ "sheets_opened": [
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg",
+  "sheet_f0433-0456.jpg",
+  "sheet_f0457-0480.jpg",
+  "sheet_f0481-0504.jpg",
+  "sheet_f0505-0528.jpg",
+  "sheet_f0529-0552.jpg",
+  "sheet_f0553-0576.jpg",
+  "sheet_f0577-0600.jpg",
+  "sheet_f0601-0624.jpg",
+  "sheet_f0625-0648.jpg",
+  "sheet_f0649-0672.jpg",
+  "sheet_f0673-0696.jpg",
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg",
+  "sheet_f0745-0768.jpg",
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 404,
+   "len_f": 8,
+   "type": "dissolve",
+   "bridge": "round head row: boss head (x~0.47W,y~0.40H) fades in over the seated workers' heads at the same height; both shots moving",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 650,
+   "len_f": 8,
+   "type": "dissolve",
+   "bridge": "horizontal band match: orange ballast shoulder/embankment edge at y~0.35-0.40H becomes the bridge deck edge; outgoing whip-pan still moving",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 784,
+   "len_f": 11,
+   "type": "dissolve",
+   "bridge": "[outside range end; noted only] bridge deck -> train car side; blendfit 3-97% f784-794",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 392,
+   "end_frame": 411,
+   "complete_in_range": false,
+   "hold_frames": 4,
+   "moving_frames": 16,
+   "depth_layers": null,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 404,
+   "end_frame": 657,
+   "complete_in_range": true,
+   "hold_frames": 9,
+   "moving_frames": 245,
+   "depth_layers": 3,
+   "parallax_ratio": 2.0
+  },
+  {
+   "start_frame": 650,
+   "end_frame": 782,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 133,
+   "depth_layers": 3,
+   "parallax_ratio": 2.6
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 392,
+   "start_f": 392,
+   "end_f": 403,
+   "type": "drift (slow pan right)",
+   "scale_ratio": 0.998,
+   "pan_pct_w": 1.9,
+   "tilt_pct_w": 0.6,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 404,
+   "start_f": 405,
+   "end_f": 409,
+   "type": "drift",
+   "scale_ratio": 0.999,
+   "pan_pct_w": 0.5,
+   "tilt_pct_w": 0.1,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 404,
+   "start_f": 410,
+   "end_f": 447,
+   "type": "compound push-in + crane down to rail level (+ roll)",
+   "scale_ratio": 2.62,
+   "pan_pct_w": 60.9,
+   "tilt_pct_w": -105.3,
+   "easing": "ease-in-out",
+   "follows": "boss (head held ~x0.45-0.6W while he bends)"
+  },
+  {
+   "shot_start": 404,
+   "start_f": 448,
+   "end_f": 478,
+   "type": "compound crane up + pull back",
+   "scale_ratio": 0.987,
+   "pan_pct_w": -65.4,
+   "tilt_pct_w": 60.7,
+   "easing": "ease-in",
+   "follows": "boss standing up"
+  },
+  {
+   "shot_start": 404,
+   "start_f": 479,
+   "end_f": 494,
+   "type": "push-in",
+   "scale_ratio": 1.118,
+   "pan_pct_w": -0.2,
+   "tilt_pct_w": 5.2,
+   "easing": "linear",
+   "follows": "boss"
+  },
+  {
+   "shot_start": 404,
+   "start_f": 495,
+   "end_f": 533,
+   "type": "orbit (around boss, cliff wall swings in) + push-in",
+   "scale_ratio": 1.443,
+   "pan_pct_w": -76.3,
+   "tilt_pct_w": -5.9,
+   "easing": "ease-in-out",
+   "follows": "boss held centre x~0.5W"
+  },
+  {
+   "shot_start": 404,
+   "start_f": 535,
+   "end_f": 622,
+   "type": "orbit back + pull-out (two-shot reveal of engineer)",
+   "scale_ratio": 0.497,
+   "pan_pct_w": 149.6,
+   "tilt_pct_w": 18.1,
+   "easing": "ease-out",
+   "follows": "boss then two-shot"
+  },
+  {
+   "shot_start": 404,
+   "start_f": 631,
+   "end_f": 657,
+   "type": "object-follow whip pan + push-in (into dissolve)",
+   "scale_ratio": 1.53,
+   "pan_pct_w": 98.1,
+   "tilt_pct_w": -33.1,
+   "easing": "ease-out",
+   "follows": "thrown object (spike) to its landing in ballast"
+  },
+  {
+   "shot_start": 650,
+   "start_f": 654,
+   "end_f": 672,
+   "type": "push-in (slow)",
+   "scale_ratio": 1.152,
+   "pan_pct_w": 4.2,
+   "tilt_pct_w": -3.4,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 650,
+   "start_f": 673,
+   "end_f": 688,
+   "type": "compound truck/pan + push toward navy worker",
+   "scale_ratio": 1.361,
+   "pan_pct_w": 38.9,
+   "tilt_pct_w": 5.3,
+   "easing": "ease-in",
+   "follows": "navy worker"
+  },
+  {
+   "shot_start": 650,
+   "start_f": 689,
+   "end_f": 702,
+   "type": "orbit/crane to frontal on navy worker [uncertain: tool unreliable, FG character fills frame]",
+   "scale_ratio": null,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "[uncertain]",
+   "follows": "navy worker"
+  },
+  {
+   "shot_start": 650,
+   "start_f": 703,
+   "end_f": 712,
+   "type": "pull-out (slow)",
+   "scale_ratio": 0.941,
+   "pan_pct_w": -0.2,
+   "tilt_pct_w": 0.7,
+   "easing": "linear",
+   "follows": "navy worker"
+  },
+  {
+   "shot_start": 650,
+   "start_f": 713,
+   "end_f": 731,
+   "type": "push-in past worker down to rail",
+   "scale_ratio": 3.21,
+   "pan_pct_w": 17.3,
+   "tilt_pct_w": -15.0,
+   "easing": "ease-out",
+   "follows": "marble released on rail"
+  },
+  {
+   "shot_start": 650,
+   "start_f": 732,
+   "end_f": 768,
+   "type": "object-follow pan along rail + pull-out reveal of top-hat man",
+   "scale_ratio": 0.397,
+   "pan_pct_w": -196.2,
+   "tilt_pct_w": 24.2,
+   "easing": "ease-out",
+   "follows": "rolling marble, then top-hat man"
+  },
+  {
+   "shot_start": 650,
+   "start_f": 769,
+   "end_f": 782,
+   "type": "pull-out (slow drift, continues to dissolve ~f789)",
+   "scale_ratio": 0.954,
+   "pan_pct_w": 1.9,
+   "tilt_pct_w": -0.5,
+   "easing": "linear",
+   "follows": "top-hat man"
+  }
+ ],
+ "characters": [
+  {
+   "label": "boss (bowler, mustard waistcoat, cane)",
+   "first_frame": 404,
+   "measure_frame": 413,
+   "H_px": 246,
+   "head_aspect": 1.07,
+   "outline_px": 10,
+   "torso_h_H": 0.83,
+   "torso_w_H": 0.95,
+   "leg_len_H": 1.28,
+   "total_h_H": 3.1,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "rigid card",
+   "arm_thick_px": 19,
+   "hand_pct_H": 12,
+   "foot_pct_H": 8,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill + flat cel shadow band on waistcoat; scene tint; no DOF",
+   "palette": {
+    "head": "#fcf8f5",
+    "outline": "#372a3b",
+    "torso": "#cfa52f",
+    "legs": "#352831"
+   }
+  },
+  {
+   "label": "engineer (striped cap, teal vest, red neckerchief)",
+   "first_frame": 392,
+   "measure_frame": 615,
+   "H_px": 268,
+   "head_aspect": null,
+   "outline_px": 12,
+   "torso_h_H": 0.98,
+   "torso_w_H": null,
+   "leg_len_H": 1.37,
+   "total_h_H": 3.36,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#fdf7f7",
+    "outline": "#3a2d34",
+    "torso": "#2fb59a",
+    "legs": "#39292c"
+   }
+  },
+  {
+   "label": "navy worker (navy uniform, 'VP' peaked cap)",
+   "first_frame": 651,
+   "measure_frame": 706,
+   "H_px": 353,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + cel band; gloss on cap peak",
+   "palette": {
+    "head": "#fcf8f9",
+    "outline": "#362930",
+    "torso": "#2c3f78",
+    "legs": "#2a2230"
+   }
+  },
+  {
+   "label": "top-hat tycoon (black frock coat, top hat w/ gold band, mallet)",
+   "first_frame": 651,
+   "measure_frame": 754,
+   "H_px": 205,
+   "head_aspect": null,
+   "outline_px": 9,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat; hat gloss highlight",
+   "palette": {
+    "head": "#fdf8f5",
+    "outline": "#3b3235",
+    "torso": "#2f2629",
+    "legs": "#2f2629"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 392,
+   "character": "bearded worker",
+   "class": "other (lower food from mouth)",
+   "start_f": 391,
+   "end_f": 393,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "sandwich lowered from mouth in 1 f"
+  },
+  {
+   "shot_start": 404,
+   "character": "boss",
+   "class": "other (lean down to inspect rail)",
+   "start_f": 424,
+   "end_f": 431,
+   "anticipation_f": 0,
+   "travel_f": 7,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 50,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "whole body rotates forward as one rigid card; tilt [uncertain] (camera roll)"
+  },
+  {
+   "shot_start": 404,
+   "character": "boss",
+   "class": "stand-up",
+   "start_f": 465,
+   "end_f": 474,
+   "anticipation_f": 0,
+   "travel_f": 9,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 5,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "rotates back upright while camera cranes up"
+  },
+  {
+   "shot_start": 404,
+   "character": "boss",
+   "class": "other (hand to hip, akimbo)",
+   "start_f": 466,
+   "end_f": 471,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 75,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "elbow ~75 deg measured f485"
+  },
+  {
+   "shot_start": 404,
+   "character": "boss",
+   "class": "turn",
+   "start_f": 500,
+   "end_f": 501,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "front -> 3/4 drawing swap; arm from hip to belly"
+  },
+  {
+   "shot_start": 404,
+   "character": "boss",
+   "class": "emote (arms) - cane raise",
+   "start_f": 535,
+   "end_f": 542,
+   "anticipation_f": 0,
+   "travel_f": 7,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "cane rotates ~80 deg about hand, ~11 deg/f, held horizontal 542-586"
+  },
+  {
+   "shot_start": 404,
+   "character": "boss",
+   "class": "turn",
+   "start_f": 587,
+   "end_f": 587,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head swaps to back view toward engineer"
+  },
+  {
+   "shot_start": 404,
+   "character": "boss",
+   "class": "reach/grab",
+   "start_f": 593,
+   "end_f": 597,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm out to engineer; hand-over of object 597-605"
+  },
+  {
+   "shot_start": 404,
+   "character": "engineer",
+   "class": "reach/grab",
+   "start_f": 595,
+   "end_f": 598,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "takes object from boss"
+  },
+  {
+   "shot_start": 404,
+   "character": "boss",
+   "class": "turn",
+   "start_f": 610,
+   "end_f": 610,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "back view -> front, gritted teeth"
+  },
+  {
+   "shot_start": 404,
+   "character": "engineer",
+   "class": "throw",
+   "start_f": 625,
+   "end_f": 629,
+   "anticipation_f": 2,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm swings back 625-627 (anticipation), forward release 628-629; object exits frame left f631"
+  },
+  {
+   "shot_start": 650,
+   "character": "navy worker",
+   "class": "stand-up",
+   "start_f": 694,
+   "end_f": 700,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "[uncertain] confounded with camera orbit"
+  },
+  {
+   "shot_start": 650,
+   "character": "navy worker",
+   "class": "drop",
+   "start_f": 714,
+   "end_f": 722,
+   "anticipation_f": 0,
+   "travel_f": 8,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "lowers white marble to rail, released ~f722"
+  },
+  {
+   "shot_start": 650,
+   "character": "top-hat tycoon",
+   "class": "lift",
+   "start_f": 758,
+   "end_f": 759,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "mallet from horizontal to overhead"
+  },
+  {
+   "shot_start": 650,
+   "character": "top-hat tycoon",
+   "class": "strike/hit",
+   "start_f": 768,
+   "end_f": 769,
+   "anticipation_f": 9,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "overhead hold 759-768 is the wind-up; strike in 1 f, sparks f770"
+  },
+  {
+   "shot_start": 650,
+   "character": "top-hat tycoon",
+   "class": "lift",
+   "start_f": 779,
+   "end_f": 781,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "raises mallet for second blow (continues past range)"
+  }
+ ],
+ "holds": [
+  {
+   "character": "seated workers",
+   "start_f": 392,
+   "end_f": 404
+  },
+  {
+   "character": "boss",
+   "start_f": 412,
+   "end_f": 423
+  },
+  {
+   "character": "boss",
+   "start_f": 474,
+   "end_f": 499
+  },
+  {
+   "character": "boss",
+   "start_f": 502,
+   "end_f": 534
+  },
+  {
+   "character": "boss",
+   "start_f": 543,
+   "end_f": 586
+  },
+  {
+   "character": "boss",
+   "start_f": 611,
+   "end_f": 631
+  },
+  {
+   "character": "engineer",
+   "start_f": 569,
+   "end_f": 594
+  },
+  {
+   "character": "engineer",
+   "start_f": 606,
+   "end_f": 624
+  },
+  {
+   "character": "navy worker",
+   "start_f": 700,
+   "end_f": 713
+  },
+  {
+   "character": "top-hat tycoon",
+   "start_f": 759,
+   "end_f": 768
+  }
+ ],
+ "faces": [
+  {
+   "character": "engineer",
+   "frame": 393,
+   "expression": "wide O-eyes grin"
+  },
+  {
+   "character": "green worker",
+   "frame": 393,
+   "expression": "squint"
+  },
+  {
+   "character": "green worker",
+   "frame": 394,
+   "expression": "eyes closed"
+  },
+  {
+   "character": "bearded worker",
+   "frame": 394,
+   "expression": "eyes closed smile"
+  },
+  {
+   "character": "boss",
+   "frame": 412,
+   "expression": "frown"
+  },
+  {
+   "character": "boss",
+   "frame": 421,
+   "expression": "skeptical one brow"
+  },
+  {
+   "character": "boss",
+   "frame": 423,
+   "expression": "wide O-eyes surprise"
+  },
+  {
+   "character": "boss",
+   "frame": 433,
+   "expression": "flat closed eyes"
+  },
+  {
+   "character": "boss",
+   "frame": 435,
+   "expression": "suspicious raised brow"
+  },
+  {
+   "character": "boss",
+   "frame": 451,
+   "expression": "angry squint"
+  },
+  {
+   "character": "boss",
+   "frame": 469,
+   "expression": "one-eye squint"
+  },
+  {
+   "character": "boss",
+   "frame": 471,
+   "expression": "angry frown"
+  },
+  {
+   "character": "boss",
+   "frame": 506,
+   "expression": "clenched >< eyes, wavy mouth"
+  },
+  {
+   "character": "boss",
+   "frame": 507,
+   "expression": "gritted teeth rage"
+  },
+  {
+   "character": "boss",
+   "frame": 515,
+   "expression": "purple fill rising (to 521)"
+  },
+  {
+   "character": "boss",
+   "frame": 544,
+   "expression": "lip-sync starts"
+  },
+  {
+   "character": "boss",
+   "frame": 587,
+   "expression": "back view"
+  },
+  {
+   "character": "boss",
+   "frame": 610,
+   "expression": "gritted teeth (white again)"
+  },
+  {
+   "character": "boss",
+   "frame": 632,
+   "expression": "wide O-eyes shock"
+  },
+  {
+   "character": "boss",
+   "frame": 634,
+   "expression": "O mouth"
+  },
+  {
+   "character": "engineer",
+   "frame": 569,
+   "expression": "smug half-lid"
+  },
+  {
+   "character": "engineer",
+   "frame": 597,
+   "expression": "smirk"
+  },
+  {
+   "character": "navy worker",
+   "frame": 698,
+   "expression": "half-lid"
+  },
+  {
+   "character": "navy worker",
+   "frame": 700,
+   "expression": "neutral o-mouth"
+  },
+  {
+   "character": "top-hat tycoon",
+   "frame": 753,
+   "expression": "smug grin, hair over eye"
+  },
+  {
+   "character": "top-hat tycoon",
+   "frame": 758,
+   "expression": "smirk"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "boss",
+   "start_f": 544,
+   "end_f": 586,
+   "frames_per_shape": 2.5
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 404,
+   "object": "purple face fill (rage FX)",
+   "class": "stream/flow",
+   "start_f": 515,
+   "end_f": 521,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 404,
+   "object": "steam puffs from head",
+   "class": "loop cycle",
+   "start_f": 524,
+   "end_f": 606,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 404,
+   "object": "cane",
+   "class": "rigid rotate",
+   "start_f": 535,
+   "end_f": 542,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 11,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 404,
+   "object": "purple face fill draining",
+   "class": "stream/flow",
+   "start_f": 601,
+   "end_f": 610,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 404,
+   "object": "thrown spike/object",
+   "class": "rigid translate",
+   "start_f": 628,
+   "end_f": 647,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 404,
+   "object": "birds in sky",
+   "class": "float/bob",
+   "start_f": 409,
+   "end_f": 640,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 650,
+   "object": "crane steam plume",
+   "class": "stream/flow",
+   "start_f": 650,
+   "end_f": 782,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 650,
+   "object": "glass marble on rail",
+   "class": "roll",
+   "start_f": 722,
+   "end_f": 746,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 650,
+   "object": "mallet",
+   "class": "rigid rotate",
+   "start_f": 758,
+   "end_f": 781,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 650,
+   "object": "sparks from strike",
+   "class": "particle burst",
+   "start_f": 770,
+   "end_f": 781,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 650,
+   "object": "bunting flags",
+   "class": "cloth flap",
+   "start_f": 650,
+   "end_f": 782,
+   "easing": "[uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 382,
+   "off": 400,
+   "text": "on the job."
+  },
+  {
+   "on": 401,
+   "off": 404,
+   "text": "And"
+  },
+  {
+   "on": 405,
+   "off": 407,
+   "text": "when"
+  },
+  {
+   "on": 408,
+   "off": 420,
+   "text": "his boss"
+  },
+  {
+   "on": 421,
+   "off": 426,
+   "text": "sees"
+  },
+  {
+   "on": 427,
+   "off": 441,
+   "text": "a finger"
+  },
+  {
+   "on": 442,
+   "off": 450,
+   "text": "wide"
+  },
+  {
+   "on": 451,
+   "off": 459,
+   "text": "gap"
+  },
+  {
+   "on": 460,
+   "off": 468,
+   "text": "between"
+  },
+  {
+   "on": 469,
+   "off": 480,
+   "text": "every"
+  },
+  {
+   "on": 481,
+   "off": 490,
+   "text": "single"
+  },
+  {
+   "on": 491,
+   "off": 501,
+   "text": "rail,"
+  },
+  {
+   "on": 502,
+   "off": 506,
+   "text": "his"
+  },
+  {
+   "on": 507,
+   "off": 517,
+   "text": "face"
+  },
+  {
+   "on": 518,
+   "off": 524,
+   "text": "goes"
+  },
+  {
+   "on": 525,
+   "off": 542,
+   "text": "purple."
+  },
+  {
+   "on": 543,
+   "off": 548,
+   "text": "You're"
+  },
+  {
+   "on": 549,
+   "off": 560,
+   "text": "wrecking"
+  },
+  {
+   "on": 561,
+   "off": 586,
+   "text": "my railroad."
+  },
+  {
+   "on": 587,
+   "off": 592,
+   "text": "But"
+  },
+  {
+   "on": 593,
+   "off": 605,
+   "text": "he won't"
+  },
+  {
+   "on": 606,
+   "off": 621,
+   "text": "close a"
+  },
+  {
+   "on": 622,
+   "off": 635,
+   "text": "single"
+  },
+  {
+   "on": 636,
+   "off": 647,
+   "text": "one."
+  },
+  {
+   "on": 648,
+   "off": 658,
+   "text": "The other"
+  },
+  {
+   "on": 659,
+   "off": 670,
+   "text": "company"
+  },
+  {
+   "on": 671,
+   "off": 678,
+   "text": "lays"
+  },
+  {
+   "on": 679,
+   "off": 682,
+   "text": "their"
+  },
+  {
+   "on": 683,
+   "off": 693,
+   "text": "rails"
+  },
+  {
+   "on": 694,
+   "off": 701,
+   "text": "end"
+  },
+  {
+   "on": 702,
+   "off": 717,
+   "text": "to end,"
+  },
+  {
+   "on": 718,
+   "off": 731,
+   "text": "perfectly"
+  },
+  {
+   "on": 732,
+   "off": 745,
+   "text": "smooth"
+  },
+  {
+   "on": 746,
+   "off": 750,
+   "text": "and"
+  },
+  {
+   "on": 751,
+   "off": 765,
+   "text": "finishes"
+  },
+  {
+   "on": 766,
+   "off": 779,
+   "text": "first."
+  },
+  {
+   "on": 780,
+   "off": 784,
+   "text": "Their"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 404,
+   "what": "dissolve to boss scene"
+  },
+  {
+   "frame": 421,
+   "what": "crash crane-down/push starts (whoosh)"
+  },
+  {
+   "frame": 423,
+   "what": "boss surprise face swap"
+  },
+  {
+   "frame": 465,
+   "what": "boss stands up, camera cranes up (whoosh)"
+  },
+  {
+   "frame": 507,
+   "what": "gritted-teeth rage face"
+  },
+  {
+   "frame": 515,
+   "what": "purple fill rises (boil)"
+  },
+  {
+   "frame": 524,
+   "what": "steam puffs pop on (hiss)"
+  },
+  {
+   "frame": 535,
+   "what": "cane swish up"
+  },
+  {
+   "frame": 544,
+   "what": "quoted line lip-sync starts"
+  },
+  {
+   "frame": 587,
+   "what": "boss turns away"
+  },
+  {
+   "frame": 601,
+   "what": "purple drains"
+  },
+  {
+   "frame": 627,
+   "what": "engineer throw (whoosh)"
+  },
+  {
+   "frame": 632,
+   "what": "camera whip pan follows object (whoosh)"
+  },
+  {
+   "frame": 645,
+   "what": "object lands in ballast (clink)"
+  },
+  {
+   "frame": 650,
+   "what": "dissolve to bridge (steam crane ambience)"
+  },
+  {
+   "frame": 713,
+   "what": "push-in down to rail"
+  },
+  {
+   "frame": 722,
+   "what": "marble released, rolls on rail (roll) to ~746"
+  },
+  {
+   "frame": 733,
+   "what": "fast pan along rail (whoosh)"
+  },
+  {
+   "frame": 758,
+   "what": "mallet raised"
+  },
+  {
+   "frame": 769,
+   "what": "mallet strikes spike (clang) + sparks f770"
+  },
+  {
+   "frame": 780,
+   "what": "mallet raised again"
+  }
+ ]
+}

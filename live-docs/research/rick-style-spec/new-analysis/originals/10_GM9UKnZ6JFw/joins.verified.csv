@@ -1,0 +1,19 @@
+start_frame,len_f,type,bridge,source
+96,11,dissolve (3D bell-post close-up to flat 2D cross-section diagram),bell post string and bell sit at the same screen position in both layers,frame-log (start moved 97 to 96 after frame view)
+299,11,dissolve (diagram to snowy night graveyard),vertical string/tube of the diagram to vertical bell post and string; camera keeps moving up,frame-log
+394,14,dissolve (night graveyard to neighbour's attic bedroom),lit house window to bedroom window; warm light bridges,frame-log
+514,13,dissolve (bedroom window push-through to snowy street),window mullion cross and snowy fence to street,frame-log
+562,14,dissolve (street porches to porch interior with three characters),right-hand porch with figures to porch interior,frame-log
+655,13,dissolve (porch to wide street with doctor dragged),doctor's shop-sign porch bridges,frame-log
+710,13,dissolve (doctor lying on snow to doctor seated),doctor body in same screen spot; warm lamp bridges,frame-log
+814,13,dissolve (warm porch to blue house exterior at night),none (warm to cold palette shift),frame-log (auto 802/20 was a false long blend)
+870,12,dissolve (exterior bay window to interior parlour),window rectangle to interior window behind the wife (shape-matched push-through),frame-log (start 869 to 870 after frame view)
+1116,9,dissolve (night bedroom bell wall to open coffin with hand bell),wall bell to hand bell (loose); night blue to warm day,frame-log
+1181,2,push-through plus 2-frame micro-dissolve (coffin room window glass to exterior creditor queue),camera passes through window glass; porch post ghosts at 1182,frame-log + scene-detect (1181/1183 flagged; auto missed)
+1205,6,dissolve (creditor queue garden bed to death-certificate close-up),clipboard rectangle lands on garden-bed rectangle,frame-log (length 7 to 6 after frame view; auto 1205/2 length too short)
+1237,8,dissolve (head in coffin to head buried in soil),same head at same screen spot,frame-log (auto 1240/2 too short and late)
+1386,13,dissolve (day garden shovel to night door with shovel),shovel at same screen x (~50 %),frame-log
+1435,8,dissolve (wife in rocking chair medium wide to close-up),head at the same screen x (scale-matched),frame-log (auto 1432/10 early)
+1468,6,dissolve (close-up of wife to medium-wide pull-back),big head to small head at same x,frame-log (auto missed)
+1538,8,dissolve (medium shot to high-angle wide parlour),medium head ghosts over the window area,frame-log
+1578,8,dissolve (parlour wife to snowy dawn bell post),wife's round head to the round gold bell at same screen position,frame-log

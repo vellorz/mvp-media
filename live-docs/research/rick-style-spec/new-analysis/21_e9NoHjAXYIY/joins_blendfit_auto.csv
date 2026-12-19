@@ -1,0 +1,11 @@
+join_index,recorded_start,recorded_len,auto_start,auto_len,residual,flag,differs_gt2,contrast,why,type
+3,143,7,143,6,15.37,ok,no,109.7,,dissolve (SUV front to SUV-cockpit POV looking at the red car ahead)
+5,306,10,306,10,8.06,ok,no,106.47,,dissolve with a bottom-up soft wipe (grey road to lawn enters from the bottom first)
+7,480,6,478,7,38.53,low,no,101.95,frame A not clean (median w before A = 0.08),dissolve with a diagonal wipe edge (money confetti to red car side)
+8,557,6,557,5,13.6,ok,no,96.93,,mood/time dissolve (teal car day to red car head-on dusk; blue to purple palette flip)
+9,830,9,828,11,9.89,ok,no,93.8,,dissolve (dusk highway to garage interior; palette flip purple to grey-violet)
+11,965,8,965,8,10.77,ok,no,101.42,,dissolve (night crash to office)
+15,1399,8,1399,10,10.97,low,no,73.89,frame B not clean (median w after B = 1.07); another run of >= 2 frames with w 0.1-0.9 in window,dissolve (side of wagon to POV through windscreen; exposure settles over 1405-1409)
+16,1498,9,1498,9,7.11,ok,no,89.45,,dissolve (windscreen POV to inside the quiet guy's cabin)
+18,1686,12,1686,11,4.04,ok,no,86.31,,dissolve (character fades out to an empty dashcam road; HUD timestamp and MPH keep running)
+19,1803,5,1803,4,4.87,ok,no,83.94,,dissolve (dashcam road to inside the car close-up)

@@ -1,0 +1,447 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "sampled_shots": [
+  1,
+  7,
+  9
+ ],
+ "items": [
+  {
+   "shot": 1,
+   "field": "cap_height_px",
+   "recorded": 55.0,
+   "remeasured": 55.0,
+   "tolerance": "+/-2 px",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "baseline_pctH",
+   "recorded": 71.67,
+   "remeasured": 71.67,
+   "tolerance": "+/-0.3",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "caption_text",
+   "recorded": "because",
+   "remeasured": "because",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "caption_words",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "head_outer_pctW",
+   "recorded": 5.09,
+   "remeasured": 4.26,
+   "tolerance": "+/-1.5 %W",
+   "agree": true,
+   "note": "mine 46 px; record 55 px"
+  },
+  {
+   "shot": 1,
+   "field": "outline_median",
+   "recorded": 2.0,
+   "remeasured": "unreadable",
+   "tolerance": "+/-2 px; both unreadable agree",
+   "agree": false,
+   "note": "borderline: record = left 2 and right 2 -> median 2. I excluded the left scan because it lies on a mortar line of the wall next to the helmet, not on the head outline (z_22_70.png); right scan (2 px, helmet outline) is clean, so only 1 clean scan -> unreadable. I believe my reading (the helmet is grey on a grey wall, left edge is not an ink outline). Judgment call on a tiny background head (helmet ~44 px wide)."
+  },
+  {
+   "shot": 1,
+   "field": "mean_luma",
+   "recorded": 0.445,
+   "remeasured": 0.4453,
+   "tolerance": "+/-0.01",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "cam_fast_moves",
+   "recorded": 2,
+   "remeasured": 2,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "cam_all_moves",
+   "recorded": 5,
+   "remeasured": 5,
+   "tolerance": "+/-2",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "cam_longest_static_f",
+   "recorded": 9,
+   "remeasured": 9,
+   "tolerance": "+/-6 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "cam_static_gt45",
+   "recorded": false,
+   "remeasured": false,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "boundary_end_start",
+   "recorded": 140,
+   "remeasured": 141,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "boundary_end_len",
+   "recorded": 9,
+   "remeasured": 7,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 1,
+   "field": "boundary_end_type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "cap_height_px",
+   "recorded": 54.0,
+   "remeasured": 54.0,
+   "tolerance": "+/-2 px",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "baseline_pctH",
+   "recorded": 71.67,
+   "remeasured": 71.67,
+   "tolerance": "+/-0.3",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "caption_text",
+   "recorded": "like a",
+   "remeasured": "like a",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "caption_words",
+   "recorded": 2,
+   "remeasured": 2,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "head_outer_pctW",
+   "recorded": 18.43,
+   "remeasured": 16.76,
+   "tolerance": "+/-1.5 %W",
+   "agree": false,
+   "note": "consequence of the outline disagreement: with 'unreadable' the outer width falls back to fill only (181 px, 16.76 %); with the record's derived 181+2*9=199 px it is 18.43 %. Same head, same fill. Judgment call (scan exclusion), not a tool error."
+  },
+  {
+   "shot": 7,
+   "field": "outline_median",
+   "recorded": 9.0,
+   "remeasured": "unreadable",
+   "tolerance": "+/-2 px; both unreadable agree",
+   "agree": false,
+   "note": "borderline: record = scans 13 (left) and 5 (top) -> median 9 (2 scans). I excluded the top scan (stroke under a headband, read as headwear) and the right scan (hairline/collar notch), leaving 1 clean scan -> unreadable. On re-reading the convention in the tool docstring a top scan on a LIGHT headband underside line is kept; my zoom (z_22_987.png) shows a light grey band above the stroke, so the record's reading is probably right and my exclusion was a judgment error. Counted as disagree because the blind value was recorded first. [uncertain]"
+  },
+  {
+   "shot": 7,
+   "field": "mean_luma",
+   "recorded": 0.236,
+   "remeasured": 0.2357,
+   "tolerance": "+/-0.01",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "cam_fast_moves",
+   "recorded": 3,
+   "remeasured": 3,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "cam_all_moves",
+   "recorded": 7,
+   "remeasured": 7,
+   "tolerance": "+/-2",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "cam_longest_static_f",
+   "recorded": 6,
+   "remeasured": 6,
+   "tolerance": "+/-6 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "cam_static_gt45",
+   "recorded": false,
+   "remeasured": false,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "boundary_start_start",
+   "recorded": 866,
+   "remeasured": 866,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "boundary_start_len",
+   "recorded": 10,
+   "remeasured": 9,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "boundary_start_type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "boundary_end_start",
+   "recorded": 1100,
+   "remeasured": 1101,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "boundary_end_len",
+   "recorded": 10,
+   "remeasured": 9,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 7,
+   "field": "boundary_end_type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "cap_height_px",
+   "recorded": 54.0,
+   "remeasured": 54.0,
+   "tolerance": "+/-2 px",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "baseline_pctH",
+   "recorded": 71.67,
+   "remeasured": 71.67,
+   "tolerance": "+/-0.3",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "caption_text",
+   "recorded": "charges.",
+   "remeasured": "charges.",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "caption_words",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "head_outer_pctW",
+   "recorded": 11.94,
+   "remeasured": 11.94,
+   "tolerance": "+/-1.5 %W",
+   "agree": true,
+   "note": "mine 129 px; record 129 px"
+  },
+  {
+   "shot": 9,
+   "field": "outline_median",
+   "recorded": "unreadable",
+   "remeasured": "unreadable",
+   "tolerance": "+/-2 px; both unreadable agree",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "mean_luma",
+   "recorded": 0.452,
+   "remeasured": 0.4521,
+   "tolerance": "+/-0.01",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "cam_fast_moves",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "cam_all_moves",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "+/-2",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "cam_longest_static_f",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-6 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "cam_static_gt45",
+   "recorded": false,
+   "remeasured": false,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "boundary_start_start",
+   "recorded": 1171,
+   "remeasured": 1171,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "boundary_start_len",
+   "recorded": 5,
+   "remeasured": 5,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "boundary_start_type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "boundary_end_start",
+   "recorded": 1210,
+   "remeasured": 1211,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "shot": 9,
+   "field": "boundary_end_len",
+   "recorded": 9,
+   "remeasured": 6,
+   "tolerance": "+/-2 f",
+   "agree": false,
+   "note": "Mine: blend frames 1211-1216 (6 f; clean 1210 and 1217); record: 1210 len 9. Projection weights w.py (A=1210,B=1217) rise linearly 0.14,0.30,0.45,0.60,0.74,0.88 over 1211-1216 (step ~0.15 = 1/7), which is a 6-frame dissolve; visually 1212-1216 carry ghosts, 1211 very faint. Frame 1217/1218 show no ghost (s22_1210b.png). The shot has fast camera motion, so the clean-frame projection in the record is probably polluted at the ends (weights of 0.07 at 1209 and 0.99 at 1219 in my own run); I believe 6 f. Cause: definition (blend-weight projection is unreliable under fast camera motion), not the tool. [uncertain]"
+  },
+  {
+   "shot": 9,
+   "field": "boundary_end_type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  }
+ ],
+ "summary": {
+  "counted": 48,
+  "agree": 44,
+  "pct": 91.7
+ }
+}

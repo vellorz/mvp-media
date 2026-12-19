@@ -1,0 +1,618 @@
+{
+ "video": "25_R-mWVMM-LAs",
+ "sampled_shots": [
+  6,
+  12
+ ],
+ "items": [
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "in-join first blended frame",
+   "recorded": 543,
+   "remeasured": 543,
+   "tolerance": "+/-2f",
+   "agree": true,
+   "note": "strip m543.png frames 540-551: first faint ghost f543, clean f548"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "in-join blend length f",
+   "recorded": 6,
+   "remeasured": 5,
+   "tolerance": "+/-2f",
+   "agree": true,
+   "note": "visual ghost f543-f547; weight fit confounded by captain body crossing frame"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "in-join type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve (shape-matched moon ring/lantern)",
+   "tolerance": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "out-join first blended frame",
+   "recorded": 573,
+   "remeasured": 572,
+   "tolerance": "+/-2f",
+   "agree": true,
+   "note": "faint ring f572, clear f573; weight fit 0.098 at f572"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "out-join blend length f",
+   "recorded": 6,
+   "remeasured": 6,
+   "tolerance": "+/-2f",
+   "agree": true,
+   "note": "visual last ghost f577, clean f578 (weight-fit with motion confound gives 8)"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "out-join type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "duration f (pacing shot list 546-575)",
+   "recorded": 30,
+   "remeasured": 29.5,
+   "tolerance": "+/-3f",
+   "agree": true,
+   "note": "midpoint convention"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "caption cap height px",
+   "recorded": null,
+   "remeasured": "53 (ascender h/t/l, white fill luma scan, f560)",
+   "tolerance": "+/-4px",
+   "agree": null,
+   "note": "not recorded for f560 (contaminated row); general rule 53-55 px"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "caption baseline % H",
+   "recorded": null,
+   "remeasured": "71.7 (bottom row 1376 / 1920)",
+   "tolerance": "+/-0.6",
+   "agree": null,
+   "note": "not recorded for f560"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "caption word count",
+   "recorded": null,
+   "remeasured": 2,
+   "tolerance": "exact",
+   "agree": null,
+   "note": "text \"the gate\"; not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "caption text",
+   "recorded": null,
+   "remeasured": "the gate",
+   "tolerance": null,
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "largest head width % W (cream fill, f560 guard)",
+   "recorded": 21.6,
+   "remeasured": 21.3,
+   "tolerance": "+/-3pts",
+   "agree": true,
+   "note": "fill-only visible 726-956 px (hat occludes right side); outer silhouette incl hat/outline about 26.9 [uncertain, hat merges with spear]"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "head outline px",
+   "recorded": null,
+   "remeasured": "unreadable (dark bg ~40-70 vs outline 0-30; midpoint criterion fails)",
+   "tolerance": "+/-3px",
+   "agree": null,
+   "note": "not recorded per head"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "mean luma f560",
+   "recorded": 0.29,
+   "remeasured": 0.307,
+   "tolerance": "+/-0.03",
+   "agree": true,
+   "note": "Rec.601 full-res vs analyst Rec.709 135x240"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "camera moves (a fast >2px/f at 540w / b all)",
+   "recorded": null,
+   "remeasured": "a=2 (f549-561 up-tilt ~8 px/f; f563-571 ~3-5 px/f), b=2",
+   "tolerance": "+/-1",
+   "agree": null,
+   "note": "not recorded per shot"
+  },
+  {
+   "part": "A",
+   "shot": 6,
+   "field": "camera static >45 f",
+   "recorded": "none (pacing.json longest_still_run_f 6, still_runs_over_15f 0)",
+   "remeasured": "no",
+   "tolerance": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "in-join first frame",
+   "recorded": 1629,
+   "remeasured": 1629,
+   "tolerance": "+/-2f",
+   "agree": true,
+   "note": "weight 0.016 (f1628) -> 0.916 (f1629)"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "in-join blend length f",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "in-join type",
+   "recorded": "hard",
+   "remeasured": "hard",
+   "tolerance": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "out-join first blended frame",
+   "recorded": 1736,
+   "remeasured": 1735,
+   "tolerance": "+/-2f",
+   "agree": true,
+   "note": "faint rooftop ghost f1735; projection weight >0.03 from f1737 (white-out masks early frames)"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "out-join blend length f",
+   "recorded": 7,
+   "remeasured": 7,
+   "tolerance": "+/-2f",
+   "agree": true,
+   "note": "ghost f1735-1741 visual, fit-based end f1743 (8)"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "out-join type",
+   "recorded": "dissolve through white-out",
+   "remeasured": "dissolve through white-out (fireball -> rooftop)",
+   "tolerance": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "duration f (1629-1738)",
+   "recorded": 110,
+   "remeasured": 109.5,
+   "tolerance": "+/-3f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption cap height px",
+   "recorded": null,
+   "remeasured": "53 (l; f 55 curved top), f1683",
+   "tolerance": "+/-4px",
+   "agree": null,
+   "note": "f1650/f1700 contaminated rows, not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption baseline % H",
+   "recorded": null,
+   "remeasured": "71.7 (1376/1920)",
+   "tolerance": "+/-0.6",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption word count",
+   "recorded": null,
+   "remeasured": 1,
+   "tolerance": "exact",
+   "agree": null,
+   "note": "f1683 \"lifts\"; not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption text",
+   "recorded": null,
+   "remeasured": "lifts",
+   "tolerance": null,
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "largest head width % W (cream fill, f1650 samurai)",
+   "recorded": "12-14",
+   "remeasured": 14.3,
+   "tolerance": "+/-3pts",
+   "agree": true,
+   "note": "same frame f1650 fill blob 465-619 = 154 px; at f1683 (camera pulling back, bigger) face fill 190 px = 17.6, helmet brim outer 276 px = 25.6 (antlers 33.5)"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "head outline px",
+   "recorded": null,
+   "remeasured": "unreadable (face edge touches black hair/beard, helmet dark on dark)",
+   "tolerance": "+/-3px",
+   "agree": null,
+   "note": "not recorded per head"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "mean luma (analyst f1650 0.37 / f1700 0.36)",
+   "recorded": 0.37,
+   "remeasured": 0.37,
+   "tolerance": "+/-0.03",
+   "agree": true,
+   "note": "my f1650 0.370, f1683 0.371"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "camera moves (a fast / b all)",
+   "recorded": null,
+   "remeasured": "a=1 (f1677-1708 tilt/pull-back, peak ~18 px/f at 540w), b=2 (plus slow drift f1641-1670 <=1.9 px/f)",
+   "tolerance": "+/-1",
+   "agree": null,
+   "note": "not recorded per shot"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "camera static >45 f",
+   "recorded": "none (pacing.json longest_still_run_f 6)",
+   "remeasured": "no (longest background-still run ~23 f, f1713-1735)",
+   "tolerance": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "n shots",
+   "recorded": 13,
+   "remeasured": 13,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "ASL s",
+   "recorded": 4.544,
+   "remeasured": 4.5436,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "median s",
+   "recorded": 3.333,
+   "remeasured": 3.3333,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "min s",
+   "recorded": 0.467,
+   "remeasured": 0.4667,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "max s",
+   "recorded": 15.167,
+   "remeasured": 15.1667,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "P10 s",
+   "recorded": 0.866,
+   "remeasured": 0.8667,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "P90 s",
+   "recorded": 11.767,
+   "remeasured": 11.7667,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "shots per min",
+   "recorded": 13.21,
+   "remeasured": 13.205,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share <1 s",
+   "recorded": 0.154,
+   "remeasured": 0.1538,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share <2 s",
+   "recorded": 0.308,
+   "remeasured": 0.3077,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share >4 s",
+   "recorded": 0.231,
+   "remeasured": 0.2308,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins",
+   "recorded": 12,
+   "remeasured": 12,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins per 10 s",
+   "recorded": 2.03,
+   "remeasured": 2.0316,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins len<=3 (pacing.json fast_or_hard)",
+   "recorded": 8,
+   "remeasured": 8,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins len>3 (pacing.json dissolves)",
+   "recorded": 4,
+   "remeasured": 4,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "median len of joins >3 f",
+   "recorded": 6.5,
+   "remeasured": 6.5,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "words per s",
+   "recorded": 3.66,
+   "remeasured": 3.6641,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "s from last word start to end",
+   "recorded": 0.567,
+   "remeasured": 0.5667,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix integrated LUFS",
+   "recorded": -14.1,
+   "remeasured": -14.1,
+   "tolerance": "0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix LRA LU",
+   "recorded": 2.4,
+   "remeasured": 2.4,
+   "tolerance": "0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix true peak dBTP",
+   "recorded": -2.0,
+   "remeasured": -2.0,
+   "tolerance": "0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "vocals integrated LUFS",
+   "recorded": -14.31,
+   "remeasured": -14.3,
+   "tolerance": "0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music integrated LUFS",
+   "recorded": -29.38,
+   "remeasured": -29.3,
+   "tolerance": "0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "VO minus music dB (integrated)",
+   "recorded": 15.07,
+   "remeasured": 15.0,
+   "tolerance": "1.0",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "tempo BPM",
+   "recorded": 92.3,
+   "remeasured": "beat_track 92.29; tempo hop512 92.29; tempo hop256 92.29 (beat_track hop256 92.29)",
+   "tolerance": "2 % (2 of 3)",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "key",
+   "recorded": "A minor",
+   "remeasured": "A minor (chroma_stft KS r=0.746; D minor 0.594); chroma_cens ranks D minor 0.541 just above A minor 0.530",
+   "tolerance": "exact",
+   "agree": true,
+   "note": "primary estimator agrees; cens near-tie with D minor (A minor 2nd), i.e. mildly uncertain"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music short-term range dB",
+   "recorded": 15.01,
+   "remeasured": 14.6,
+   "tolerance": "3 dB",
+   "agree": true,
+   "note": "EBU S (3 s K-weighted) max-min after 3 s; plain 3 s RMS gives 12.2 (also within 3)"
+  }
+ ],
+ "summary": {
+  "counted": 47,
+  "agree": 47,
+  "pct": 100.0,
+  "by_part": {
+   "A": [
+    20,
+    20
+   ],
+   "B": [
+    18,
+    18
+   ],
+   "C": [
+    9,
+    9
+   ]
+  }
+ }
+}

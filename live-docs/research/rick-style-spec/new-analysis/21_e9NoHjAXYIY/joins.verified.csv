@@ -1,0 +1,20 @@
+start_frame,len_f,type,bridge,source
+38,0,hard cut hidden in a fast camera sweep (interior seat view jumps to exterior through the windscreen),driver head stays near the same screen area (right of centre) before and after,added
+100,0,hard cut (punch-in on the impact: wide to tight on white SUV + red car),white SUV and red car bumper contact stays at the same spot,auto
+143,7,dissolve (SUV front to SUV-cockpit POV looking at the red car ahead),red car ahead sits at right of centre where the red car side was; dash gauges ghost over the SUV grille,auto
+210,0,hard cut (cockpit POV to ground-level cartoon two-shot),red car at right edge in both,auto
+306,10,dissolve with a bottom-up soft wipe (grey road to lawn enters from the bottom first),red car body to red car body at same screen area; yellow-shirt character to yellow-shirt character,auto
+388,0,hard cut (lawn/insurance-agent shot to house and hospital-bed shot),red car stays at the right edge,auto
+480,6,dissolve with a diagonal wipe edge (money confetti to red car side),red car door sweeps in over the money pile from the right,auto
+557,6,mood/time dissolve (teal car day to red car head-on dusk; blue to purple palette flip),teal car to red car front at the same centre-lower position,auto
+830,9,dissolve (dusk highway to garage interior; palette flip purple to grey-violet),standing yellow-shirt character fades in at lower-centre above the car pair,auto
+885,0,hard cut (money pile day-lit garage to night driveway),money pile bottom-left to money pile bottom-left,auto
+965,8,dissolve (night crash to office),yellow-shirt crash character at left to framed portrait column at left,auto
+1102,0,hard cut (office to pool at night),speaker head at the same height near centre,auto
+1162,0,hard cut (pool to night driveway with cop),yellow-shirt character at left in both,auto
+1308,6,wipe behind a foreground object (windscreen wiper sweeps right to left over the old scene and uncovers the new one),wiper blade is the bridge,added
+1399,8,dissolve (side of wagon to POV through windscreen; exposure settles over 1405-1409),window glass plane to windscreen glass plane; dash gauges ghost in the door,auto
+1498,9,dissolve (windscreen POV to inside the quiet guy's cabin),yellow-shirt character at left of red car to the yellow-shirt character at the passenger side,auto
+1658,0,hard cut (character on windshield to dashcam POV with HUD),character head near same height; HUD appears,ffmpeg
+1686,12,dissolve (character fades out to an empty dashcam road; HUD timestamp and MPH keep running),dash-top shape and HUD stay,auto
+1803,5,dissolve (dashcam road to inside the car close-up),dash-top reflection to windscreen with dashcam mount,auto

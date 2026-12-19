@@ -1,0 +1,123 @@
+{
+ "clean": {
+  "n": 185,
+  "right": 112,
+  "acc": 0.6054,
+  "passed": false,
+  "confusion": {
+   "short": {
+    "short": 96,
+    "unclassified": 1
+   },
+   "sweep": {
+    "unclassified": 23,
+    "tonal": 4,
+    "short": 32
+   },
+   "tonal": {
+    "tonal": 16,
+    "short": 10,
+    "unclassified": 3
+   }
+  },
+  "two_class": {
+   "short+sweep": 0.7784,
+   "short+tonal": 0.6595,
+   "sweep+tonal": 0.627
+  }
+ },
+ "mix": {
+  "n": 185,
+  "right": 26,
+  "acc": 0.1405,
+  "passed": false,
+  "confusion": {
+   "short": {
+    "unclassified": 42,
+    "tonal": 55
+   },
+   "sweep": {
+    "tonal": 51,
+    "unclassified": 8
+   },
+   "tonal": {
+    "tonal": 26,
+    "unclassified": 3
+   }
+  },
+  "two_class": {
+   "short+sweep": 0.1405,
+   "short+tonal": 0.4378,
+   "sweep+tonal": 0.4162
+  }
+ },
+ "other": {
+  "n": 185,
+  "right": 44,
+  "acc": 0.2378,
+  "passed": false,
+  "confusion": {
+   "short": {
+    "short": 19,
+    "tonal": 65,
+    "unclassified": 13
+   },
+   "sweep": {
+    "tonal": 38,
+    "unclassified": 18,
+    "short": 3
+   },
+   "tonal": {
+    "tonal": 25,
+    "unclassified": 4
+   }
+  },
+  "two_class": {
+   "short+sweep": 0.2541,
+   "short+tonal": 0.5892,
+   "sweep+tonal": 0.4432
+  }
+ },
+ "residual": {
+  "n": 185,
+  "right": 30,
+  "acc": 0.1622,
+  "passed": false,
+  "confusion": {
+   "short": {
+    "unclassified": 46,
+    "tonal": 46,
+    "short": 5
+   },
+   "sweep": {
+    "tonal": 34,
+    "unclassified": 18,
+    "short": 7
+   },
+   "tonal": {
+    "tonal": 25,
+    "unclassified": 4
+   }
+  },
+  "two_class": {
+   "short+sweep": 0.2,
+   "short+tonal": 0.4108,
+   "sweep+tonal": 0.3459
+  }
+ },
+ "dropped": [
+  "cut_hit",
+  "glitch",
+  "impact",
+  "logo_sting",
+  "pro_glitch",
+  "pro_impact",
+  "pro_logo_sting",
+  "pro_shimmer",
+  "pro_sub_drop",
+  "pro_typing_run",
+  "pro_zip",
+  "sub_drop"
+ ],
+ "n_dropped_sounds": 67
+}

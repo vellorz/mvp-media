@@ -1,0 +1,227 @@
+{
+ "tool": "sfxB",
+ "loop_period_s": 12.212,
+ "n_runs": 22,
+ "events": [
+  {
+   "t": 0.244,
+   "t_peak": 0.304,
+   "frame": 8,
+   "over_bed_dB": 6.2,
+   "dur_ms": 69,
+   "centroid_hz": 757,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 0.504,
+   "t_peak": 0.579,
+   "frame": 16,
+   "over_bed_dB": 6.2,
+   "dur_ms": 1207,
+   "centroid_hz": 1685,
+   "loop_repeats": 1,
+   "class": "noise sweep/whoosh"
+  },
+  {
+   "t": 0.678,
+   "t_peak": 0.728,
+   "frame": 21,
+   "over_bed_dB": 12.4,
+   "dur_ms": 668,
+   "centroid_hz": 1353,
+   "loop_repeats": 1,
+   "class": "noise sweep/whoosh"
+  },
+  {
+   "t": 3.098,
+   "t_peak": 3.058,
+   "frame": 94,
+   "over_bed_dB": 7.5,
+   "dur_ms": 354,
+   "centroid_hz": 250,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 9.843,
+   "t_peak": 9.942,
+   "frame": 296,
+   "over_bed_dB": 6.6,
+   "dur_ms": 319,
+   "centroid_hz": 563,
+   "loop_repeats": 1,
+   "class": "noise sweep/whoosh"
+  },
+  {
+   "t": 11.334,
+   "t_peak": 11.384,
+   "frame": 341,
+   "over_bed_dB": 6.9,
+   "dur_ms": 34,
+   "centroid_hz": 105,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 23.636,
+   "t_peak": 23.686,
+   "frame": 710,
+   "over_bed_dB": 13.0,
+   "dur_ms": 89,
+   "centroid_hz": 403,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 25.637,
+   "t_peak": 25.687,
+   "frame": 770,
+   "over_bed_dB": 11.1,
+   "dur_ms": 44,
+   "centroid_hz": 178,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 25.821,
+   "t_peak": 25.866,
+   "frame": 776,
+   "over_bed_dB": 6.1,
+   "dur_ms": 424,
+   "centroid_hz": 1400,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh"
+  },
+  {
+   "t": 25.821,
+   "t_peak": 25.941,
+   "frame": 776,
+   "over_bed_dB": 6.6,
+   "dur_ms": 424,
+   "centroid_hz": 1400,
+   "loop_repeats": 0,
+   "class": "noise sweep/whoosh"
+  },
+  {
+   "t": 28.43,
+   "t_peak": 28.48,
+   "frame": 854,
+   "over_bed_dB": 6.3,
+   "dur_ms": 29,
+   "centroid_hz": 138,
+   "loop_repeats": 2,
+   "class": "low thud"
+  },
+  {
+   "t": 28.515,
+   "t_peak": 28.565,
+   "frame": 856,
+   "over_bed_dB": 6.8,
+   "dur_ms": 29,
+   "centroid_hz": 231,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 29.433,
+   "t_peak": 29.428,
+   "frame": 884,
+   "over_bed_dB": 6.0,
+   "dur_ms": 54,
+   "centroid_hz": 271,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 30.426,
+   "t_peak": 30.476,
+   "frame": 914,
+   "over_bed_dB": 6.1,
+   "dur_ms": 114,
+   "centroid_hz": 174,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 30.695,
+   "t_peak": 30.675,
+   "frame": 922,
+   "over_bed_dB": 6.2,
+   "dur_ms": 44,
+   "centroid_hz": 226,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 33.639,
+   "t_peak": 33.688,
+   "frame": 1010,
+   "over_bed_dB": 9.5,
+   "dur_ms": 129,
+   "centroid_hz": 167,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 42.459,
+   "t_peak": 42.503,
+   "frame": 1275,
+   "over_bed_dB": 6.5,
+   "dur_ms": 189,
+   "centroid_hz": 3471,
+   "loop_repeats": 0,
+   "class": "mid hit"
+  },
+  {
+   "t": 50.755,
+   "t_peak": 50.805,
+   "frame": 1524,
+   "over_bed_dB": 6.2,
+   "dur_ms": 34,
+   "centroid_hz": 81,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 50.81,
+   "t_peak": 51.104,
+   "frame": 1525,
+   "over_bed_dB": 12.2,
+   "dur_ms": 364,
+   "centroid_hz": 86,
+   "loop_repeats": 0,
+   "class": "low thud"
+  },
+  {
+   "t": 52.246,
+   "t_peak": 52.521,
+   "frame": 1568,
+   "over_bed_dB": 10.9,
+   "dur_ms": 34,
+   "centroid_hz": 206,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 61.765,
+   "t_peak": 61.83,
+   "frame": 1854,
+   "over_bed_dB": 14.9,
+   "dur_ms": 249,
+   "centroid_hz": 329,
+   "loop_repeats": 1,
+   "class": "low thud"
+  },
+  {
+   "t": 65.132,
+   "t_peak": 64.952,
+   "frame": 1955,
+   "over_bed_dB": 13.9,
+   "dur_ms": 39,
+   "centroid_hz": 19605,
+   "loop_repeats": 0,
+   "class": "bright click/pop"
+  }
+ ]
+}

@@ -1,0 +1,743 @@
+{
+ "21_e9NoHjAXYIY": {
+  "tempo_class": "no stable tempo",
+  "tempo_bpm": 63.9,
+  "family_estimates": {
+   "autocorr": 115.36,
+   "comb_fold": 63.01,
+   "joint_peak": 97.77,
+   "grid_rule_choice": 63.95
+  },
+  "families_agree": false,
+  "other_candidates": [
+   {
+    "bpm": 97.8,
+    "strength": 1.0,
+    "ratio": 1.529
+   }
+  ],
+  "windows_within_1.5pct_share": 0.538,
+  "stable": false,
+  "candidate_stability": {
+   "63.9": {
+    "stable": false,
+    "share": 0.462
+   },
+   "97.8": {
+    "stable": false,
+    "share": 0.538
+   }
+  },
+  "stable_candidates": [],
+  "speech_test": {
+   "T_speech_band_added": 97.77,
+   "T_speech_band_only": 88.91,
+   "vocals_subtracted": {
+    "tempo_bpm": 97.8,
+    "stable": true,
+    "stable_fraction": 0.923,
+    "key_signature": "G major / E minor",
+    "tonic": "E",
+    "mode": "minor"
+   },
+   "T_changed_by_vocal_subtraction": true,
+   "key_signature_changed": false,
+   "tonic_changed": false,
+   "caveat": "stems/vocals.wav has ~0.96-0.99 of the original rms (separator put most of the mix in it); residual original-minus-vocals is only 0.14-0.24 of original rms, so this test is NOT a clean speech-free signal"
+  },
+  "key_signature": "G major / E minor",
+  "tonic": "E",
+  "mode": "minor",
+  "tonic_evidence": {
+   "first_sustained_root": null,
+   "first_runs_(root,dur_s,start_s)": [],
+   "n_sustained_runs": 0,
+   "root_duration_shares": {},
+   "scores": {
+    "major": 0.0,
+    "minor": 0.0
+   },
+   "margin": 0.0,
+   "sig_scores_top3": [
+    [
+     "G major",
+     0.609
+    ],
+    [
+     "D major",
+     0.605
+    ],
+    [
+     "C major",
+     0.602
+    ]
+   ],
+   "tonic_verified": false
+  }
+ },
+ "22_i4hYq1oSXTg": {
+  "tempo_class": "no stable tempo",
+  "tempo_bpm": 102.3,
+  "family_estimates": {
+   "autocorr": 101.91,
+   "comb_fold": 60.24,
+   "joint_peak": 60.23,
+   "grid_rule_choice": 102.57
+  },
+  "families_agree": false,
+  "other_candidates": [
+   {
+    "bpm": 60.2,
+    "strength": 1.0,
+    "ratio": 0.587
+   },
+   {
+    "bpm": 68.1,
+    "strength": 0.981,
+    "ratio": 0.664
+   }
+  ],
+  "windows_within_1.5pct_share": 0.643,
+  "stable": false,
+  "candidate_stability": {
+   "102.3": {
+    "stable": false,
+    "share": 0.643
+   },
+   "60.2": {
+    "stable": false,
+    "share": 0.214
+   },
+   "68.1": {
+    "stable": false,
+    "share": 0.214
+   }
+  },
+  "stable_candidates": [],
+  "speech_test": {
+   "T_speech_band_added": 60.23,
+   "T_speech_band_only": 72.41,
+   "vocals_subtracted": {
+    "tempo_bpm": 113.4,
+    "stable": true,
+    "stable_fraction": 0.857,
+    "key_signature": "F major / D minor",
+    "tonic": "D",
+    "mode": "minor"
+   },
+   "T_changed_by_vocal_subtraction": true,
+   "key_signature_changed": false,
+   "tonic_changed": true,
+   "caveat": "stems/vocals.wav has ~0.96-0.99 of the original rms (separator put most of the mix in it); residual original-minus-vocals is only 0.14-0.24 of original rms, so this test is NOT a clean speech-free signal"
+  },
+  "key_signature": "F major / D minor",
+  "tonic": "F",
+  "mode": "major",
+  "tonic_evidence": {
+   "first_sustained_root": "F",
+   "first_runs_(root,dur_s,start_s)": [
+    [
+     "F",
+     1.21,
+     29.4
+    ],
+    [
+     "E",
+     0.98,
+     50.5
+    ]
+   ],
+   "n_sustained_runs": 2,
+   "root_duration_shares": {
+    "E": 0.447,
+    "F": 0.553
+   },
+   "scores": {
+    "major": 1.5531914891082557,
+    "minor": 0.0
+   },
+   "margin": 1.553,
+   "sig_scores_top3": [
+    [
+     "F major",
+     0.623
+    ],
+    [
+     "C major",
+     0.617
+    ],
+    [
+     "A# major",
+     0.614
+    ]
+   ],
+   "tonic_verified": true
+  }
+ },
+ "23_TRUkQ1wbV2E": {
+  "tempo_class": "tempo",
+  "tempo_bpm": 100.0,
+  "family_estimates": {
+   "autocorr": 100.01,
+   "comb_fold": 99.99,
+   "joint_peak": 99.99,
+   "grid_rule_choice": 99.99
+  },
+  "families_agree": true,
+  "other_candidates": [],
+  "windows_within_1.5pct_share": 0.385,
+  "stable": false,
+  "candidate_stability": {
+   "100.0": {
+    "stable": false,
+    "share": 0.385
+   }
+  },
+  "stable_candidates": [],
+  "speech_test": {
+   "T_speech_band_added": 99.99,
+   "T_speech_band_only": 100.0,
+   "vocals_subtracted": {
+    "tempo_bpm": 100.0,
+    "stable": true,
+    "stable_fraction": 0.923,
+    "key_signature": "F major / D minor",
+    "tonic": "D",
+    "mode": "minor"
+   },
+   "T_changed_by_vocal_subtraction": false,
+   "key_signature_changed": true,
+   "tonic_changed": true,
+   "caveat": "stems/vocals.wav has ~0.96-0.99 of the original rms (separator put most of the mix in it); residual original-minus-vocals is only 0.14-0.24 of original rms, so this test is NOT a clean speech-free signal"
+  },
+  "key_signature": "C major / A minor",
+  "tonic": "A",
+  "mode": "minor",
+  "tonic_evidence": {
+   "first_sustained_root": "E",
+   "first_runs_(root,dur_s,start_s)": [
+    [
+     "E",
+     1.25,
+     1.6
+    ],
+    [
+     "E",
+     0.93,
+     7.9
+    ],
+    [
+     "E",
+     1.07,
+     14.0
+    ],
+    [
+     "A",
+     0.93,
+     18.7
+    ]
+   ],
+   "n_sustained_runs": 4,
+   "root_duration_shares": {
+    "E": 0.778,
+    "A": 0.222
+   },
+   "scores": {
+    "major": 0.0,
+    "minor": 0.2222222221690538
+   },
+   "margin": 0.222,
+   "sig_scores_top3": [
+    [
+     "C major",
+     0.62
+    ],
+    [
+     "F major",
+     0.618
+    ],
+    [
+     "A# major",
+     0.613
+    ]
+   ],
+   "tonic_verified": false
+  }
+ },
+ "24_aD73kaL_PtY": {
+  "tempo_class": "no stable tempo",
+  "tempo_bpm": 111.0,
+  "family_estimates": {
+   "autocorr": 111.06,
+   "comb_fold": 71.01,
+   "joint_peak": 110.73,
+   "grid_rule_choice": 110.73
+  },
+  "families_agree": false,
+  "other_candidates": [
+   {
+    "bpm": 81.8,
+    "strength": 0.958,
+    "ratio": 0.739
+   },
+   {
+    "bpm": 67.3,
+    "strength": 0.859,
+    "ratio": 0.608
+   }
+  ],
+  "windows_within_1.5pct_share": 0.417,
+  "stable": false,
+  "candidate_stability": {
+   "111.0": {
+    "stable": false,
+    "share": 0.417
+   },
+   "81.8": {
+    "stable": false,
+    "share": 0.5
+   },
+   "67.3": {
+    "stable": false,
+    "share": 0.167
+   }
+  },
+  "stable_candidates": [],
+  "speech_test": {
+   "T_speech_band_added": 110.73,
+   "T_speech_band_only": 93.03,
+   "vocals_subtracted": {
+    "tempo_bpm": 86.9,
+    "stable": false,
+    "stable_fraction": 0.583,
+    "key_signature": "F major / D minor",
+    "tonic": "D",
+    "mode": "minor"
+   },
+   "T_changed_by_vocal_subtraction": true,
+   "key_signature_changed": true,
+   "tonic_changed": true,
+   "caveat": "stems/vocals.wav has ~0.96-0.99 of the original rms (separator put most of the mix in it); residual original-minus-vocals is only 0.14-0.24 of original rms, so this test is NOT a clean speech-free signal"
+  },
+  "key_signature": "A# major / G minor",
+  "tonic": "G",
+  "mode": "minor",
+  "tonic_evidence": {
+   "first_sustained_root": "D#",
+   "first_runs_(root,dur_s,start_s)": [
+    [
+     "D#",
+     0.88,
+     1.1
+    ],
+    [
+     "D",
+     1.11,
+     22.9
+    ],
+    [
+     "F#",
+     0.84,
+     45.4
+    ]
+   ],
+   "n_sustained_runs": 3,
+   "root_duration_shares": {
+    "D": 0.558,
+    "D#": 0.442
+   },
+   "scores": {
+    "major": 0.0,
+    "minor": 0.0
+   },
+   "margin": 0.0,
+   "sig_scores_top3": [
+    [
+     "A# major",
+     0.609
+    ],
+    [
+     "C major",
+     0.603
+    ],
+    [
+     "A major",
+     0.602
+    ]
+   ],
+   "tonic_verified": false
+  }
+ },
+ "25_R-mWVMM-LAs": {
+  "tempo_class": "no stable tempo",
+  "tempo_bpm": 93.5,
+  "family_estimates": {
+   "autocorr": 93.08,
+   "comb_fold": 70.3,
+   "joint_peak": 94.78,
+   "grid_rule_choice": 93.88
+  },
+  "families_agree": false,
+  "other_candidates": [
+   {
+    "bpm": 61.2,
+    "strength": 0.92,
+    "ratio": 0.652
+   }
+  ],
+  "windows_within_1.5pct_share": 0.417,
+  "stable": false,
+  "candidate_stability": {
+   "93.5": {
+    "stable": false,
+    "share": 0.5
+   },
+   "61.2": {
+    "stable": false,
+    "share": 0.5
+   }
+  },
+  "stable_candidates": [],
+  "speech_test": {
+   "T_speech_band_added": 92.99,
+   "T_speech_band_only": 61.22,
+   "vocals_subtracted": {
+    "tempo_bpm": 91.9,
+    "stable": true,
+    "stable_fraction": 0.75,
+    "key_signature": "F major / D minor",
+    "tonic": "D",
+    "mode": "minor"
+   },
+   "T_changed_by_vocal_subtraction": true,
+   "key_signature_changed": true,
+   "tonic_changed": true,
+   "caveat": "stems/vocals.wav has ~0.96-0.99 of the original rms (separator put most of the mix in it); residual original-minus-vocals is only 0.14-0.24 of original rms, so this test is NOT a clean speech-free signal"
+  },
+  "key_signature": "C major / A minor",
+  "tonic": "A",
+  "mode": "minor",
+  "tonic_evidence": {
+   "first_sustained_root": null,
+   "first_runs_(root,dur_s,start_s)": [],
+   "n_sustained_runs": 0,
+   "root_duration_shares": {},
+   "scores": {
+    "major": 0.0,
+    "minor": 0.0
+   },
+   "margin": 0.0,
+   "sig_scores_top3": [
+    [
+     "C major",
+     0.61
+    ],
+    [
+     "A# major",
+     0.601
+    ],
+    [
+     "F major",
+     0.6
+    ]
+   ],
+   "tonic_verified": false
+  }
+ },
+ "10_GM9UKnZ6JFw": {
+  "tempo_class": "tempo",
+  "tempo_bpm": 111.5,
+  "family_estimates": {
+   "autocorr": 149.42,
+   "comb_fold": 63.5,
+   "joint_peak": 75.0,
+   "grid_rule_choice": 111.5
+  },
+  "families_agree": false,
+  "other_candidates": [
+   {
+    "bpm": 75.0,
+    "strength": 1.0,
+    "ratio": 0.673
+   },
+   {
+    "bpm": 64.0,
+    "strength": 0.875,
+    "ratio": 0.574
+   },
+   {
+    "bpm": 149.4,
+    "strength": 0.857,
+    "ratio": 1.34
+   }
+  ],
+  "windows_within_1.5pct_share": 0.417,
+  "stable": false,
+  "candidate_stability": {
+   "111.5": {
+    "stable": false,
+    "share": 0.417
+   },
+   "75.0": {
+    "stable": false,
+    "share": 0.25
+   },
+   "64.0": {
+    "stable": false,
+    "share": 0.667
+   },
+   "149.4": {
+    "stable": true,
+    "share": 0.75
+   }
+  },
+  "stable_candidates": [
+   149.4
+  ],
+  "speech_test": {
+   "T_speech_band_added": 75.0,
+   "T_speech_band_only": 71.89,
+   "vocals_subtracted": {
+    "tempo_bpm": 66.7,
+    "stable": true,
+    "stable_fraction": 0.75,
+    "key_signature": "F major / D minor",
+    "tonic": "D",
+    "mode": "minor"
+   },
+   "T_changed_by_vocal_subtraction": true,
+   "key_signature_changed": false,
+   "tonic_changed": false,
+   "caveat": "stems/vocals.wav has ~0.96-0.99 of the original rms (separator put most of the mix in it); residual original-minus-vocals is only 0.14-0.24 of original rms, so this test is NOT a clean speech-free signal"
+  },
+  "key_signature": "F major / D minor",
+  "tonic": "D",
+  "mode": "minor",
+  "tonic_evidence": {
+   "first_sustained_root": "D",
+   "first_runs_(root,dur_s,start_s)": [
+    [
+     "D",
+     0.93,
+     29.4
+    ],
+    [
+     "C#",
+     1.11,
+     33.4
+    ]
+   ],
+   "n_sustained_runs": 2,
+   "root_duration_shares": {
+    "D": 1.0
+   },
+   "scores": {
+    "major": 0.0,
+    "minor": 1.99999999892334
+   },
+   "margin": 2.0,
+   "sig_scores_top3": [
+    [
+     "F major",
+     0.629
+    ],
+    [
+     "A# major",
+     0.614
+    ],
+    [
+     "C major",
+     0.611
+    ]
+   ],
+   "tonic_verified": true
+  }
+ },
+ "14_VS1Z_Q-Klt8": {
+  "tempo_class": "no stable tempo",
+  "tempo_bpm": 140.5,
+  "family_estimates": {
+   "autocorr": 62.21,
+   "comb_fold": 64.98,
+   "joint_peak": 62.49,
+   "grid_rule_choice": 140.5
+  },
+  "families_agree": false,
+  "other_candidates": [
+   {
+    "bpm": 62.5,
+    "strength": 1.0,
+    "ratio": 0.445
+   },
+   {
+    "bpm": 86.8,
+    "strength": 0.982,
+    "ratio": 0.618
+   },
+   {
+    "bpm": 62.2,
+    "strength": 0.914,
+    "ratio": 0.442
+   },
+   {
+    "bpm": 70.8,
+    "strength": 0.864,
+    "ratio": 0.504
+   }
+  ],
+  "windows_within_1.5pct_share": 0.214,
+  "stable": false,
+  "candidate_stability": {
+   "140.5": {
+    "stable": false,
+    "share": 0.214
+   },
+   "62.5": {
+    "stable": false,
+    "share": 0.571
+   },
+   "86.8": {
+    "stable": false,
+    "share": 0.357
+   },
+   "62.2": {
+    "stable": false,
+    "share": 0.571
+   },
+   "70.8": {
+    "stable": false,
+    "share": 0.071
+   }
+  },
+  "stable_candidates": [],
+  "speech_test": {
+   "T_speech_band_added": 70.72,
+   "T_speech_band_only": 70.3,
+   "vocals_subtracted": {
+    "tempo_bpm": 96.7,
+    "stable": false,
+    "stable_fraction": 0.714,
+    "key_signature": "A# major / G minor",
+    "tonic": "G",
+    "mode": "minor"
+   },
+   "T_changed_by_vocal_subtraction": true,
+   "key_signature_changed": false,
+   "tonic_changed": false,
+   "caveat": "stems/vocals.wav has ~0.96-0.99 of the original rms (separator put most of the mix in it); residual original-minus-vocals is only 0.14-0.24 of original rms, so this test is NOT a clean speech-free signal"
+  },
+  "key_signature": "A# major / G minor",
+  "tonic": "G",
+  "mode": "minor",
+  "tonic_evidence": {
+   "first_sustained_root": null,
+   "first_runs_(root,dur_s,start_s)": [],
+   "n_sustained_runs": 0,
+   "root_duration_shares": {},
+   "scores": {
+    "major": 0.0,
+    "minor": 0.0
+   },
+   "margin": 0.0,
+   "sig_scores_top3": [
+    [
+     "A# major",
+     0.621
+    ],
+    [
+     "C major",
+     0.608
+    ],
+    [
+     "G major",
+     0.601
+    ]
+   ],
+   "tonic_verified": false
+  }
+ },
+ "BF_round3_small": {
+  "tempo_class": "tempo",
+  "tempo_bpm": 120.0,
+  "family_estimates": {
+   "autocorr": 120.19,
+   "comb_fold": 119.99,
+   "joint_peak": 119.99,
+   "grid_rule_choice": 119.99
+  },
+  "families_agree": true,
+  "other_candidates": [],
+  "windows_within_1.5pct_share": 1.0,
+  "stable": true,
+  "candidate_stability": {
+   "120.0": {
+    "stable": true,
+    "share": 1.0
+   }
+  },
+  "stable_candidates": [
+   120.0
+  ],
+  "speech_test": {
+   "T_speech_band_added": 120.0,
+   "T_speech_band_only": 61.01,
+   "vocals_subtracted": {
+    "tempo_bpm": 120.0,
+    "stable": true,
+    "stable_fraction": 1.0,
+    "key_signature": "F major / D minor",
+    "tonic": "D",
+    "mode": "minor"
+   },
+   "T_changed_by_vocal_subtraction": false,
+   "key_signature_changed": false,
+   "tonic_changed": false,
+   "caveat": "stems/vocals.wav has ~0.96-0.99 of the original rms (separator put most of the mix in it); residual original-minus-vocals is only 0.14-0.24 of original rms, so this test is NOT a clean speech-free signal"
+  },
+  "key_signature": "F major / D minor",
+  "tonic": "D",
+  "mode": "minor",
+  "tonic_evidence": {
+   "first_sustained_root": null,
+   "first_runs_(root,dur_s,start_s)": [
+    [
+     "G#",
+     0.88,
+     24.4
+    ],
+    [
+     "D#",
+     0.88,
+     37.5
+    ]
+   ],
+   "n_sustained_runs": 2,
+   "root_duration_shares": {},
+   "scores": {
+    "major": 0.0,
+    "minor": 0.0
+   },
+   "margin": 0.0,
+   "sig_scores_top3": [
+    [
+     "F major",
+     0.662
+    ],
+    [
+     "A# major",
+     0.651
+    ],
+    [
+     "C major",
+     0.648
+    ]
+   ],
+   "tonic_verified": false
+  }
+ },
+ "_meta": {
+  "tool": "measure_frozen.py",
+  "sha256": "e1a9581100602c6d9320e08444bfb9f95e49c8b47d0f99338e4a9e0d6da4f3eb",
+  "class_rule": "tempo if T stable, or the two families agree (1.5 %, x2, x0.5), or any >=0.85 candidate passes the stability test"
+ }
+}

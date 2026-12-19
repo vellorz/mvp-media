@@ -1,0 +1,2229 @@
+{
+ "by": "sonnet-agent",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-0.87",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Scholar in a blue robe with a stick pressing a bronze ball into the gold dragon's mouth on the grey bronze jar; this rea-video shot is only the first 0.87 s of the opening move (slow drift, then a 10-frame snap push-in starts at f21).",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on the action object (ball in the dragon's mouth)."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon throne hall, a bean-head scholar in a blue robe beside a large grey bronze jar with a gold dragon head, small grey frog at its base",
+    "video_prompt": "Slow drift, then a snap push-in and truck right to a close-up of the dragon's mouth",
+    "video_prompt_en": "Slow drift, then a snap push-in and truck right to a close-up of the dragon's mouth"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "scholar",
+    "emotion": "deadpan",
+    "intensity": "mid",
+    "face": "half-lidded eyes, flat mouth",
+    "body": "raises stick toward the dragon mouth",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded eyes, flat mouth; raises stick toward the dragon mouth"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "0.87-3.07",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Snap push-in (f21-30) to an extreme close-up of the ball in the gold dragon's jaws with a glint, slow drift, then a crane-up/arc over the jar that reveals the emperor and two guards at the end (f59-80); static hold to f92.",
+   "narrative": {
+    "role": "hook",
+    "point": "Show the mechanism up close, then the audience (emperor)."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Extreme close-up of a gold 3D dragon head holding a bronze ball in its open jaws, warm firelight glint",
+    "video_prompt": "Snap push-in to the jaws, drift, crane up and arc over the jar to reveal a throne hall",
+    "video_prompt_en": "Snap push-in to the jaws, drift, crane up and arc over the jar to reveal a throne hall"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "scholar",
+    "emotion": "deadpan",
+    "intensity": "mid",
+    "face": "",
+    "body": "stick pushes the ball into the jaws",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "stick pushes the ball into the jaws"
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "3.07-3.43",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Hard cut at f92/93 back to the opening framing (bookend): locked medium of the scholar beside the jar with a slight drift. Only 0.36 s on screen as a rea-video shot; the rest of the shot continues in #4 and #5.",
+   "narrative": {
+    "role": "context",
+    "point": "Bookend return so the same speaker continues."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Same hall framing as shot 1: scholar left, jar right",
+    "video_prompt": "Locked medium with a slight drift",
+    "video_prompt_en": "Locked medium with a slight drift"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "scholar",
+    "emotion": "stern",
+    "intensity": "mid",
+    "face": "brows lowered, flat mouth",
+    "body": "raises one finger",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "brows lowered, flat mouth; raises one finger"
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "3.43-3.97",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Continuation of the locked medium of the scholar wagging a finger and warning 'if this ever falls out'; rea-video's cut at 3.43 s is not a verified join (verified list has no join at f104).",
+   "narrative": {
+    "role": "info",
+    "point": "The warning that sets up the whole story."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Scholar warning with a raised finger beside the bronze jar",
+    "video_prompt": "Locked medium, slight drift",
+    "video_prompt_en": "Locked medium, slight drift"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "scholar",
+    "emotion": "stern",
+    "intensity": "mid",
+    "face": "brows low, mouth open",
+    "body": "wags finger",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "brows low, mouth open; wags finger"
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "3.97-7.40",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Scholar warns, a 2D ghost ball drops from the dragon into the frog's mouth (f121-131), he panics (sweat drop, arm up, 'run'); orbit/push with speed lines, then a whip with a hidden hard cut (f161) to the throne hall, fly down the carpet and push to the emperor who cracks a laugh and the court bursts out laughing.",
+   "narrative": {
+    "role": "turn",
+    "point": "Panic warning vs the court laughing: the premise's irony."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon throne hall, emperor on a red throne flanked by two guards, stern face",
+    "video_prompt": "Fly down the carpet and push in on the emperor, then pull back as he laughs",
+    "video_prompt_en": "Fly down the carpet and push in on the emperor, then pull back as he laughs"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "scholar then emperor",
+    "emotion": "panic",
+    "intensity": "mid",
+    "face": "scholar: wide eyes, sweat drop; emperor: stern face then fanged laugh",
+    "body": "scholar arm up; emperor shakes with laughter",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "scholar: wide eyes, sweat drop; emperor: stern face then fanged laugh; scholar arm up; emperor shakes with laughter"
+   },
+   "split_suggestion": {
+    "cuts": [
+     5.33
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "rea-video merged the scholar shot and the throne-hall shot; verified hard cut under the whip at f161 (5.33 s)."
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "7.40-13.50",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "6 s 6-frame dissolve into a wide of the bronze jar: orbit with slow push-in, then crane-down to a low angle on the frog under the dragon spout; eight gold dragons and eight frogs; courtiers laugh at the jar.",
+   "narrative": {
+    "role": "context",
+    "point": "Explain the device: eight dragons, eight frogs."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Wide of a giant bronze jar with eight gold dragon heads and frogs, throne hall behind",
+    "video_prompt": "Orbit with slow push-in, then crane down to a low angle on a frog under a dragon spout",
+    "video_prompt_en": "Orbit with slow push-in, then crane down to a low angle on a frog under a dragon spout"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "courtiers",
+    "emotion": "amused",
+    "intensity": "mid",
+    "face": "closed laughing eyes",
+    "body": "bodies shake",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "closed laughing eyes; bodies shake"
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "13.50-17.83",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Emperor on a palace balcony; crane up reveals a vast army in the courtyard, crane down back to the emperor. S-curve 8-frame dissolve in.",
+   "narrative": {
+    "role": "context",
+    "point": "Why the emperor won't run: biggest army in the world."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D cartoon palace balcony, stern emperor in the foreground, large army in the courtyard below",
+    "video_prompt": "Crane up to reveal the army, crane back down to the emperor",
+    "video_prompt_en": "Crane up to reveal the army, crane back down to the emperor"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "emperor",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "heavy-lidded, small frown",
+    "body": "stands still",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "heavy-lidded, small frown; stands still"
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "17.83-18.97",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Throne hall interior with the 3D jar; a scientist sleeps under cobwebs, a ball drops into a frog, he jolts awake; slow push-in then fast push-in to the frog's mouth with the gold ball.",
+   "narrative": {
+    "role": "proof",
+    "point": "Weeks later: a ball falls and nothing happens."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised throne hall with the bronze jar, a sleeping scientist with cobwebs, a frog with an open mouth",
+    "video_prompt": "Slow push-in then a fast push-in on the frog mouth and gold ball",
+    "video_prompt_en": "Slow push-in then a fast push-in on the frog mouth and gold ball"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "scientist",
+    "emotion": "startled",
+    "intensity": "mid",
+    "face": "eyes pop wide",
+    "body": "jolts upright",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes pop wide; jolts upright"
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "18.97-22.60",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Fast push to the frog mouth, then a 5-frame dissolve (f611-615) from the round frog mouth to a macro of a round gold wine bowl with the emperor's reflection; pull back with tilt up, not even a ripple. Ends in a dissolve to the banquet table.",
+   "narrative": {
+    "role": "turn",
+    "point": "Nothing moved, not even a ripple: the device looks useless."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Macro of a gold wine bowl with the emperor's pink reflected face",
+    "video_prompt": "Pull back with tilt up from the bowl",
+    "video_prompt_en": "Pull back with tilt up from the bowl"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "emperor",
+    "emotion": "bored",
+    "intensity": "mid",
+    "face": "half-lidded reflected face",
+    "body": "still",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded reflected face; still"
+   },
+   "split_suggestion": {
+    "cuts": [
+     20.42
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "Contains a shape-matched dissolve at about 20.42 s (verified at f611-615; rea-video saw no cut)."
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "22.60-24.03",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Banquet table with four courtiers laughing; the front-left courtier tips backwards off the bench, the right courtier cry-laughs. Slow pull-out with drift right.",
+   "narrative": {
+    "role": "mood",
+    "point": "The court laughs harder."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Banquet table with four laughing courtiers",
+    "video_prompt": "Slow pull-out with a drift right",
+    "video_prompt_en": "Slow pull-out with a drift right"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "courtiers",
+    "emotion": "amused",
+    "intensity": "mid",
+    "face": "tears, open mouths",
+    "body": "one falls backward",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "tears, open mouths; one falls backward"
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "24.03-26.87",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Wide shot of the emperor on his throne: cry-laughs, snaps to deadpan, raises a goblet and winks; push-in of 30 percent.",
+   "narrative": {
+    "role": "turn",
+    "point": "The emperor calls it 'the world's most expensive toy'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Wide of an emperor in a gothic throne holding a goblet",
+    "video_prompt": "Push-in with ease-out",
+    "video_prompt_en": "Push-in with ease-out"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "emperor",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "deadpan then wink",
+    "body": "raises goblet",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "deadpan then wink; raises goblet"
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "26.87-29.70",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "City gate: the inventor is flung through the archway, lands with a dust puff, the jar on its cart drops in behind him; two townsfolk laugh. 4-frame shape-matched dissolve in (emperor's round head over the round arch).",
+   "narrative": {
+    "role": "turn",
+    "point": "The inventor and his jar are thrown out of the city."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Stylised 3D city gate in sunlight, townsfolk laughing",
+    "video_prompt": "Pull-out then push-in on the jar drifting up-left",
+    "video_prompt_en": "Pull-out then push-in on the jar drifting up-left"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "inventor",
+    "emotion": "dazed",
+    "intensity": "mid",
+    "face": "closed eyes",
+    "body": "flung through the arch",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "closed eyes; flung through the arch"
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "29.70-31.83",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Sunset silhouette of the inventor dragging the cart up a diagonal slope; hill layer scrolls as a treadmill parallax, birds cross from f917.",
+   "narrative": {
+    "role": "mood",
+    "point": "Exile up a hill."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Sunset hill silhouette with a lone figure dragging a cart",
+    "video_prompt": "Locked sky, hill layer scrolling down-left",
+    "video_prompt_en": "Locked sky, hill layer scrolling down-left"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "inventor",
+    "emotion": "tired",
+    "intensity": "mid",
+    "face": "small figure",
+    "body": "pulls the cart",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "small figure; pulls the cart"
+   }
+  },
+  {
+   "id": "shot_014",
+   "time": "31.83-33.07",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Hilltop camp at golden hour: castle in the background, jar at right, inventor sitting by a fire, cooking pot, laundry, cabbage patch. Warm-to-warm 7-frame dissolve in.",
+   "narrative": {
+    "role": "context",
+    "point": "He lives there alone."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Golden-hour hilltop camp with a castle behind and a jar at right",
+    "video_prompt": "Slow push-in with slight tilt down",
+    "video_prompt_en": "Slow push-in with slight tilt down"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "inventor",
+    "emotion": "calm",
+    "intensity": "mid",
+    "face": "closed eyes",
+    "body": "sits by the fire",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "closed eyes; sits by the fire"
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "33.07-37.17",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Night: extreme close-up of the sleeping inventor ('Z's) against the jar; a ball drops into a toad, then a second, then all eight (f1071-1080); he wakes and startles. Camera pulls out about 3.7x.",
+   "narrative": {
+    "role": "turn",
+    "point": "The balls fall: the device works."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Night close-up of a sleeping bean-head inventor, Zs, gold dragon heads of the jar behind",
+    "video_prompt": "Slight push, then pull-out 3.7x with tilt up",
+    "video_prompt_en": "Slight push, then pull-out 3.7x with tilt up"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "inventor",
+    "emotion": "startled",
+    "intensity": "mid",
+    "face": "closed eyes then wide eyes",
+    "body": "wakes up",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "closed eyes then wide eyes; wakes up"
+   }
+  },
+  {
+   "id": "shot_016",
+   "time": "37.17-40.50",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Night city gate seen through wooden portcullis bars, torches either side; the inventor runs toward camera with a lantern, screaming, sweats and grins. 5-frame dome-to-arch shape-matched dissolve in.",
+   "narrative": {
+    "role": "turn",
+    "point": "He runs to warn the city."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Night gate behind wooden bars with torches, a bean-head man with a lantern",
+    "video_prompt": "Slow push-in with slight drift",
+    "video_prompt_en": "Slow push-in with slight drift"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "inventor",
+    "emotion": "panic",
+    "intensity": "mid",
+    "face": "sweat, stare, grin",
+    "body": "runs with a lantern",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "sweat, stare, grin; runs with a lantern"
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "40.50-43.63",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Two guards on a moonlit castle wall walk: guard one talks as the camera moves past him, guard two taunts 'did your frogs get hungry again' and laughs.",
+   "narrative": {
+    "role": "turn",
+    "point": "Nobody believes him."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Moonlit castle wall walk with two armoured guards",
+    "video_prompt": "Truck right and push past guard one",
+    "video_prompt_en": "Truck right and push past guard one"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "guards",
+    "emotion": "mocking",
+    "intensity": "mid",
+    "face": "smirk, laugh",
+    "body": "guard two leans and laughs",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "smirk, laugh; guard two leans and laughs"
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "43.63-46.07",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Dejected inventor walks down the road toward the camera with a lantern; gate and castle behind at night; slow dolly-out matched to the walk.",
+   "narrative": {
+    "role": "mood",
+    "point": "They laughed him all the way back up the hill."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Night road, a bean-head man with a lantern walking toward camera, castle behind",
+    "video_prompt": "Slow dolly-out matching the walk",
+    "video_prompt_en": "Slow dolly-out matching the walk"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "inventor",
+    "emotion": "dejected",
+    "intensity": "mid",
+    "face": "flat mouth, drooped eyes",
+    "body": "walks toward camera",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "flat mouth, drooped eyes; walks toward camera"
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "46.07-48.70",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Night turns to day (7-frame dissolve): the inventor stands by the jar on a hill; the palace tower topples (f1399-1404), dust column; crash push-in toward the palace; slow drift up the smoke column; 10-frame dust-to-jar-glow dissolve at the end.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The palace is rubble: he was right."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Daytime hill with a bronze jar and a distant palace collapsing in a dust column",
+    "video_prompt": "Static, crash push-in toward the palace, slow drift up the smoke",
+    "video_prompt_en": "Static, crash push-in toward the palace, slow drift up the smoke"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "inventor",
+    "emotion": "shocked",
+    "intensity": "mid",
+    "face": "wide eyes",
+    "body": "stands by the jar",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wide eyes; stands by the jar"
+   }
+  },
+  {
+   "id": "shot_020",
+   "time": "48.70-55.40",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "3D interior of the jar: top-down crane/dive along a bronze pendulum with a rod pointing at each dragon; roll/orbit, second orbit; the move continues to the rod and a wall lamp.",
+   "narrative": {
+    "role": "info",
+    "point": "How it works: a pendulum nudged by the quake snaps a rod and opens a dragon's jaw."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-down 3D bronze jar interior with a pendulum and rods in warm light",
+    "video_prompt": "Crane down along the pendulum with a slight orbit, then tilt up the rod to a wall lamp",
+    "video_prompt_en": "Crane down along the pendulum with a slight orbit, then tilt up the rod to a wall lamp"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_021",
+   "time": "55.40-58.40",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.62,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.3,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Rod snaps: the white lamp oval maps onto the dragon's snout (6-frame dissolve after a glow lift); exterior close-up of the jar wall: dragon jaw opens, the ball rolls out, bronze frogs below, sunset behind.",
+   "narrative": {
+    "role": "info",
+    "point": "One ball falls when a rod snaps the dragon's jaw."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Exterior close-up of a bronze jar wall with a gold dragon head, open jaw, ball and frog below",
+    "video_prompt": "Locked, then slow tilt-down following the ball",
+    "video_prompt_en": "Locked, then slow tilt-down following the ball"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "58.40-64.83",
+   "label_probs": {
+    "live_action": 0.0,
+    "ai_video": 0.08,
+    "avatar": 0.0,
+    "cg_3d": 0.5,
+    "code_render": 0.0,
+    "screen_capture": 0.0,
+    "still_motion": 0.0,
+    "static_hold": 0.0,
+    "anim_2d": 0.42,
+    "stop_motion": 0.0,
+    "film_footage": 0.0
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat bean-head cartoon characters with uniform inked outlines and lip-flap/face-swap animation (scholar, emperor, guards, inventor): 2D character cards, not photographed people",
+    "Painted 3D sets and props (bronze jar with gold dragons, throne hall, city gate, hill, jar interior) with gliding virtual-camera moves, depth of field and glow: rendered scenes, not lens footage",
+    "Stable line work and shape-matched 4-10 frame dissolves between scenes, native 30 fps; the tool's live-action scores (noise/temporal-noise) are a YouTube transcode artefact on a rendered cartoon"
+   ],
+   "description": "Flat-shaded mountain in peach haze, pan right and crane down over fields to a wide of the jar in a garden; 9-frame crack-matched dissolve (f1849-1857) to a cobblestone street with a glowing lava crack, pedestal-down through the ground into a 2D geology cut-away under a ruined town.",
+   "narrative": {
+    "role": "payoff",
+    "point": "One ball means a distant tremor; all eight mean the biggest earthquake right underneath."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Flat-shaded mountain in peach haze over green fields, then a bronze jar in a garden",
+    "video_prompt": "Pan right and crane down to the jar, then pedestal-down through a cracked street into strata",
+    "video_prompt_en": "Pan right and crane down to the jar, then pedestal-down through a cracked street into strata"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "split_suggestion": {
+    "cuts": [
+     61.75
+    ],
+    "labels": [
+     "cg_3d",
+     "anim_2d"
+    ],
+    "note": "Contains a crack-matched dissolve at about 61.75 s (verified f1849-1857) into the geology cut-away."
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "No physical camera: always-moving virtual 3D camera (snap push-in, crane/orbit, pull-outs up to 10x, fly-through whip, top-down dive).",
+   "gear_guess": "Rendered 3D sets with flat 2D character cards (rea-video's live-action label is a transcode artefact)."
+  },
+  "lighting": {
+   "lighting_overall": "Painted per scene: warm throne-hall light, golden-hour and night grades, glowing gold highlights."
+  },
+  "grade": {
+   "grade_overall": "Saturated warm palette with day-to-night grade swaps carried by dissolves."
+  },
+  "editing": {
+   "editing": "20 joins in 64.8 s: 18 dissolves (4-10 f) and 2 hard cuts (one hidden under a whip); camera moves continue through joins."
+  },
+  "format": {
+   "format": "Vertical cartoon explainer with word-by-word bottom captions."
+  }
+ },
+ "story": {
+  "summary": "A 64.8 s cartoon explainer of the ancient seismoscope jar: a laughed-at inventor's frog-and-dragon jar drops its balls the night before an earthquake destroys the city, then the pendulum mechanism is shown.",
+  "hook": "0.0-3.1 s: a close view of a bronze ball placed in a gold dragon's mouth with the warning 'if this ever falls out, run'; the snap push-in at 0.7 s and a hard-cut bookend at 3.07 s set the premise before the court laughs (5.3-7.4 s).",
+  "highlights": [
+   "0-7 s: premise as a warning plus the court's laughter (irony: the audience is told the device matters while everyone mocks it).",
+   "Scenes are joined by 4-10 frame dissolves matched on shape (head to gate arch at 26.8 s, dome to portcullis at 37.2 s, dust to jar glow at 48.5 s, lamp to snout at 55.6 s); only 2 hard cuts in 64.8 s (3.07 s and a whip-hidden cut at 5.33 s).",
+   "The reveal is staged twice: balls drop at night (33-37 s) then the mechanism is shown from inside the jar (48-58 s), with camera moves riding the pendulum and rod so the explanation is a single motion.",
+   "58-64 s: a mountain-to-jar sweep and a crack-matched dissolve into a geology cut-away turns the gadget into the 'biggest earthquake' payoff."
+  ]
+ },
+ "cast": {
+  "style": "Flat bean-head cartoon characters with uniform ink outlines in painted 3D sets; warm throne-hall reds, sunset oranges, night blues; glowing gold dragons as the visual anchor.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Scholar/inventor",
+    "kind": "cartoon",
+    "look": "round white head, black topknot with gold pin, blue robe with orange belt",
+    "role": "inventor of the jar, laughed at and exiled",
+    "voice": "narrator only",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     12,
+     13,
+     14,
+     15,
+     16,
+     18,
+     19
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Emperor",
+    "kind": "cartoon",
+    "look": "black hat with beaded fringe, drooping moustache, dark robe with red X",
+    "role": "mocking ruler",
+    "voice": "narrator only",
+    "shots": [
+     5,
+     7,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Courtiers and guards",
+    "kind": "cartoon",
+    "look": "armoured guards with plumed helmets, courtiers in green and red",
+    "role": "laughing court, taunting wall guards",
+    "voice": "narrator only",
+    "shots": [
+     5,
+     6,
+     10,
+     17
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "throne hall with bronze jar",
+    "when": "day/interior",
+    "look": "gothic throne, red carpet, rose window",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "city gate, hill, camp, wall walk, road",
+    "when": "day to sunset to night",
+    "look": "stone gate, sunset hill, torches",
+    "shots": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "id": "S3",
+    "where": "jar interior and exterior wall",
+    "when": "warm interior light",
+    "look": "bronze pendulum and rods, gold dragons",
+    "shots": [
+     20,
+     21
+    ]
+   },
+   {
+    "id": "S4",
+    "where": "mountain, garden, cracked street, strata cut-away",
+    "when": "sunset",
+    "look": "peach haze, glowing lava crack, layered soil",
+    "shots": [
+     22
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "bronze jar with eight gold dragons and eight frogs",
+    "note": "central device",
+    "shots": [
+     1,
+     2,
+     6,
+     8,
+     15,
+     19,
+     20,
+     21,
+     22
+    ]
+   },
+   {
+    "name": "gold ball",
+    "note": "drops from dragon mouth to frog mouth",
+    "shots": [
+     1,
+     5,
+     8,
+     9,
+     15,
+     21
+    ]
+   },
+   {
+    "name": "wine bowl",
+    "note": "proves no ripple",
+    "shots": [
+     9
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

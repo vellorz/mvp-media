@@ -1,0 +1,1510 @@
+[
+ {
+  "id": "13_07",
+  "usable": true,
+  "character": "glasses man in teal shirt, right of centre, holding a phone up",
+  "head": {
+   "type": "tilt",
+   "start_f": 721,
+   "end_f": 723,
+   "from_angle": "F",
+   "to_angle": "R1",
+   "n_drawings": 2
+  },
+  "expression_change_frames": [
+   721,
+   723
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "hold_prop",
+    "to_pose": "grab",
+    "start_f": 722,
+    "end_f": 723,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "lean_fwd",
+   "start_f": 722,
+   "end_f": 723,
+   "deg": 25
+  },
+  "legs": {
+   "type": "knee_bend",
+   "start_f": 722,
+   "end_f": 723
+  },
+  "leader": "head",
+  "frozen_parts_while_moving": [],
+  "confidence": "medium",
+  "note": "Man drops the raised phone arm and bends forward over the chair; head turns first at f721."
+ },
+ {
+  "id": "13_08",
+  "usable": true,
+  "character": "girl in bed with only head above blanket",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   969,
+   970,
+   971,
+   976,
+   977
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "torso"
+  ],
+  "confidence": "medium",
+  "note": "Only face changes: blink then wide-eyed alarm, blink again; camera slowly drifts."
+ },
+ {
+  "id": "13_09",
+  "usable": true,
+  "character": "orange cat sitting on floor",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1043,
+   1047
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Cat only closes and reopens eyes while camera tilts; crossfade to new shot from f1049."
+ },
+ {
+  "id": "13_10",
+  "usable": true,
+  "character": "man in cap with headlamp holding baseball bat on shoulder",
+  "head": {
+   "type": "tilt",
+   "start_f": 1146,
+   "end_f": 1148,
+   "from_angle": "F",
+   "to_angle": "F",
+   "n_drawings": 2
+  },
+  "expression_change_frames": [
+   1132,
+   1134,
+   1135,
+   1136
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "hold_prop",
+    "to_pose": "dip",
+    "start_f": 1144,
+    "end_f": 1148,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "lean_side",
+   "start_f": 1146,
+   "end_f": 1148,
+   "deg": 10
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Talks, then lowers and swings the bat down off his shoulder while head tilts; camera drifts down."
+ },
+ {
+  "id": "13_11",
+  "usable": false,
+  "character": "none",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [],
+  "confidence": "high",
+  "note": "Extreme close-up of red furniture; only camera drift, no character motion."
+ },
+ {
+  "id": "13_12",
+  "usable": true,
+  "character": "legs and blue shoes of a character in teal shirt (body cropped)",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "step",
+   "start_f": 1271,
+   "end_f": 1279
+  },
+  "leader": "legs",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Only legs visible; screen-left leg bent back then planted straight, settling by f1279."
+ },
+ {
+  "id": "13_13",
+  "usable": true,
+  "character": "figure in dark balaclava in front of red door",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1531,
+   1532
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [],
+  "confidence": "medium",
+  "note": "Only a blink at f1531; slight camera drift otherwise."
+ },
+ {
+  "id": "21_00",
+  "usable": false,
+  "character": "none",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [],
+  "confidence": "high",
+  "note": "3D car crash; tiny character in car window does not visibly move."
+ },
+ {
+  "id": "21_01",
+  "usable": true,
+  "character": "cartoon driver face behind windshield of white SUV",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   139,
+   140
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Only a small mouth change before crossfade to a new shot from f144."
+ },
+ {
+  "id": "21_02",
+  "usable": true,
+  "character": "yellow-shirt man leaning on red car, crying then smug",
+  "head": {
+   "type": "tilt",
+   "start_f": 219,
+   "end_f": 219,
+   "from_angle": "F",
+   "to_angle": "R1",
+   "n_drawings": 0
+  },
+  "expression_change_frames": [
+   219,
+   227,
+   229
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "reach",
+    "to_pose": "point_up",
+    "start_f": 217,
+    "end_f": 218,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   },
+   {
+    "side": "screenL",
+    "from_pose": "point_up",
+    "to_pose": "point_out",
+    "start_f": 225,
+    "end_f": 228,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "lean_back",
+   "start_f": 219,
+   "end_f": 219,
+   "deg": 10
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Arm rises to a finger-up point, then face snaps to smug; later arm drops to point out and he cries again."
+ },
+ {
+  "id": "21_03",
+  "usable": true,
+  "character": "dark-suited man swinging a PAID sign on a pole",
+  "head": {
+   "type": "snap",
+   "start_f": 364,
+   "end_f": 364,
+   "from_angle": "R2",
+   "to_angle": "F",
+   "n_drawings": 0
+  },
+  "expression_change_frames": [
+   364,
+   375
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "hold_prop",
+    "to_pose": "point_out",
+    "start_f": 359,
+    "end_f": 373,
+    "motion": "tween",
+    "anticipation_f": 3,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "lean_back",
+   "start_f": 359,
+   "end_f": 364,
+   "deg": 15
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "legs"
+  ],
+  "confidence": "medium",
+  "note": "Pulls the sign up and back for a few frames, then swings it down to point at the car, settling at f373."
+ },
+ {
+  "id": "21_04",
+  "usable": true,
+  "character": "dark-suited man with briefcase of money beside hospital bed",
+  "head": {
+   "type": "other",
+   "start_f": 433,
+   "end_f": 440,
+   "from_angle": "L2",
+   "to_angle": "F",
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   433,
+   440,
+   444
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "hold_prop",
+    "to_pose": "lift",
+    "start_f": 430,
+    "end_f": 432,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   },
+   {
+    "side": "screenR",
+    "from_pose": "lift",
+    "to_pose": "throw",
+    "start_f": 443,
+    "end_f": 444,
+    "motion": "snap",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Pulls money from the case and tosses it to the patient; small figures, hard to read."
+ },
+ {
+  "id": "21_05",
+  "usable": true,
+  "character": "character face in window of teal car",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   709,
+   713
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Car drives with camera tracking; only tiny face changes visible."
+ },
+ {
+  "id": "21_06",
+  "usable": true,
+  "character": "suited man at desk flipping a days-since counter",
+  "head": {
+   "type": "tilt",
+   "start_f": 1057,
+   "end_f": 1059,
+   "from_angle": "F",
+   "to_angle": "R1",
+   "n_drawings": 1
+  },
+  "expression_change_frames": [
+   1051,
+   1052,
+   1054,
+   1055,
+   1056,
+   1058,
+   1059,
+   1061,
+   1063,
+   1065,
+   1067,
+   1069
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "reach",
+    "start_f": 1054,
+    "end_f": 1055,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   },
+   {
+    "side": "screenL",
+    "from_pose": "reach",
+    "to_pose": "grab",
+    "start_f": 1061,
+    "end_f": 1066,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "torso"
+  ],
+  "confidence": "medium",
+  "note": "Lip-syncs while reaching to the counter and flipping it from 2 to 0."
+ },
+ {
+  "id": "21_07",
+  "usable": true,
+  "character": "yellow-shirt man in pool holding phone to ear",
+  "head": {
+   "type": "tilt",
+   "start_f": 1152,
+   "end_f": 1155,
+   "from_angle": "F",
+   "to_angle": "R1",
+   "n_drawings": 2
+  },
+  "expression_change_frames": [
+   1149,
+   1150,
+   1151,
+   1152,
+   1153,
+   1155,
+   1157,
+   1160
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "palm",
+    "start_f": 1150,
+    "end_f": 1155,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "torso"
+  ],
+  "confidence": "medium",
+  "note": "Stops crying, starts talking with free-hand gestures and head tilt; hard cut at f1162."
+ },
+ {
+  "id": "21_08",
+  "usable": true,
+  "character": "green-shirt man in front of ranger at night",
+  "head": {
+   "type": "other",
+   "start_f": 1233,
+   "end_f": 1235,
+   "from_angle": "F",
+   "to_angle": "L1",
+   "n_drawings": 1
+  },
+  "expression_change_frames": [
+   1228,
+   1233,
+   1236
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "step",
+   "start_f": 1236,
+   "end_f": 1240
+  },
+  "leader": "head",
+  "frozen_parts_while_moving": [
+   "arms"
+  ],
+  "confidence": "low",
+  "note": "Camera tracks while he glances and shifts his feet; small and dark."
+ },
+ {
+  "id": "21_09",
+  "usable": true,
+  "character": "green-shirt man holding a ticket next to ranger",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1299,
+   1303
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "hold_prop",
+    "to_pose": "hold_prop",
+    "start_f": 1301,
+    "end_f": 1305,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "torso",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Ticket hand drifts down and right; wipe transition from f1308."
+ },
+ {
+  "id": "21_10",
+  "usable": true,
+  "character": "yellow-shirt man by car on highway clutching his neck",
+  "head": {
+   "type": "tilt",
+   "start_f": 1469,
+   "end_f": 1471,
+   "from_angle": "F",
+   "to_angle": "L1",
+   "n_drawings": 1
+  },
+  "expression_change_frames": [
+   1466,
+   1468
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "grab",
+    "start_f": 1468,
+    "end_f": 1468,
+    "motion": "snap",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   },
+   {
+    "side": "screenR",
+    "from_pose": "rest",
+    "to_pose": "grab",
+    "start_f": 1468,
+    "end_f": 1468,
+    "motion": "snap",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "lean_side",
+   "start_f": 1469,
+   "end_f": 1471,
+   "deg": 10
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Both hands snap to neck with crying face, then he sways; tiny figure, moving camera."
+ },
+ {
+  "id": "21_11",
+  "usable": true,
+  "character": "yellow-shirt passenger behind driver, at centre",
+  "head": {
+   "type": "tilt",
+   "start_f": 1579,
+   "end_f": 1580,
+   "from_angle": "F",
+   "to_angle": "L1",
+   "n_drawings": 0
+  },
+  "expression_change_frames": [
+   1579,
+   1583
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "rest",
+    "to_pose": "point_out",
+    "start_f": 1585,
+    "end_f": 1586,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "head",
+  "frozen_parts_while_moving": [],
+  "confidence": "low",
+  "note": "Passenger glances, then raises an arm to point; partly hidden by the driver."
+ },
+ {
+  "id": "21_12",
+  "usable": true,
+  "character": "yellow-shirt man with sunglasses on head",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1657,
+   1659,
+   1665
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "arms",
+   "torso"
+  ],
+  "confidence": "medium",
+  "note": "Hard cut at f1658 from pressed-on-windshield to front view; afterwards only the face changes."
+ },
+ {
+  "id": "21_13",
+  "usable": false,
+  "character": "none",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [],
+  "confidence": "high",
+  "note": "Windshield view with wipers and red car; no character."
+ },
+ {
+  "id": "23_00",
+  "usable": true,
+  "character": "miner in yellow beanie talking",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   251,
+   252,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "arms",
+   "torso"
+  ],
+  "confidence": "medium",
+  "note": "Lip-sync only; body held while camera drifts slightly."
+ },
+ {
+  "id": "23_01",
+  "usable": true,
+  "character": "man in brown hat with headlamp at counter",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   499,
+   501,
+   502,
+   503,
+   504,
+   505,
+   506
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "grab",
+    "start_f": 507,
+    "end_f": 509,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "lean_fwd",
+   "start_f": 508,
+   "end_f": 509,
+   "deg": 15
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [],
+  "confidence": "medium",
+  "note": "Eye darts and blink, then he slaps a bill on the counter and leans toward camera."
+ },
+ {
+  "id": "23_02",
+  "usable": false,
+  "character": "none",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [],
+  "confidence": "high",
+  "note": "Static bill and gold pan; no character."
+ },
+ {
+  "id": "23_03",
+  "usable": true,
+  "character": "top-hat man with moustache by mine entrance",
+  "head": {
+   "type": "tilt",
+   "start_f": 677,
+   "end_f": 679,
+   "from_angle": "F",
+   "to_angle": "F",
+   "n_drawings": 3
+  },
+  "expression_change_frames": [
+   677,
+   678,
+   679,
+   684
+  ],
+  "arms": [],
+  "torso": {
+   "type": "lean_back",
+   "start_f": 677,
+   "end_f": 679,
+   "deg": 10
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "simultaneous",
+  "frozen_parts_while_moving": [
+   "legs"
+  ],
+  "confidence": "medium",
+  "note": "Recovers from a laugh to upright startled face over two in-between drawings; camera pans from f689."
+ },
+ {
+  "id": "23_04",
+  "usable": true,
+  "character": "man in bowler hat and glasses with a magnifier",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   933,
+   936
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "rest",
+    "to_pose": "point_out",
+    "start_f": 933,
+    "end_f": 934,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   },
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "lift",
+    "start_f": 941,
+    "end_f": 945,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "torso"
+  ],
+  "confidence": "low",
+  "note": "Hard cut at f931; points behind himself then lifts the magnifier while camera pushes in."
+ },
+ {
+  "id": "23_05",
+  "usable": true,
+  "character": "tall top-hat man laughing, right of small bowler man",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1073,
+   1078,
+   1080,
+   1084,
+   1086
+  ],
+  "arms": [],
+  "torso": {
+   "type": "bob",
+   "start_f": 1072,
+   "end_f": 1087,
+   "deg": null
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "torso",
+  "frozen_parts_while_moving": [
+   "arms",
+   "legs"
+  ],
+  "confidence": "low",
+  "note": "Hard cut at f1071; laughs with slight body bob, arms held."
+ },
+ {
+  "id": "23_06",
+  "usable": true,
+  "character": "tall top-hat man laughing",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1117,
+   1120,
+   1123
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "rest",
+    "to_pose": "point_out",
+    "start_f": 1127,
+    "end_f": 1131,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "torso"
+  ],
+  "confidence": "medium",
+  "note": "Laughs, then swings his free arm out toward the small man."
+ },
+ {
+  "id": "23_07",
+  "usable": true,
+  "character": "tall top-hat man laughing",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1185,
+   1187,
+   1188,
+   1190,
+   1195
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "torso"
+  ],
+  "confidence": "low",
+  "note": "Laughing mouth shapes while camera zooms in; body otherwise held."
+ },
+ {
+  "id": "23_08",
+  "usable": true,
+  "character": "miner in yellow beanie talking to ranger",
+  "head": {
+   "type": "tilt",
+   "start_f": 1236,
+   "end_f": 1239,
+   "from_angle": "F",
+   "to_angle": "F",
+   "n_drawings": 2
+  },
+  "expression_change_frames": [
+   1236,
+   1239,
+   1244,
+   1249,
+   1251,
+   1252
+  ],
+  "arms": [],
+  "torso": {
+   "type": "lean_side",
+   "start_f": 1236,
+   "end_f": 1239,
+   "deg": 10
+  },
+  "legs": {
+   "type": "still",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "simultaneous",
+  "frozen_parts_while_moving": [
+   "arms",
+   "legs"
+  ],
+  "confidence": "medium",
+  "note": "Talks with a head and body sway over f1236-1239, then smiles and gasps."
+ },
+ {
+  "id": "23_09",
+  "usable": true,
+  "character": "top-hat man handing money from a briefcase",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "hold_prop",
+    "to_pose": "reach",
+    "start_f": 1297,
+    "end_f": 1312,
+    "motion": "cycle",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "arm",
+  "frozen_parts_while_moving": [
+   "head",
+   "torso"
+  ],
+  "confidence": "medium",
+  "note": "Hard cut at f1296; repeated arm cycles passing money stacks to the ranger."
+ },
+ {
+  "id": "23_10",
+  "usable": true,
+  "character": "miner in yellow beanie who runs off",
+  "head": {
+   "type": "inbetween1",
+   "start_f": 1346,
+   "end_f": 1347,
+   "from_angle": "L1",
+   "to_angle": "F",
+   "n_drawings": 1
+  },
+  "expression_change_frames": [
+   1346,
+   1347,
+   1352,
+   1353
+  ],
+  "arms": [
+   {
+    "side": "screenR",
+    "from_pose": "rest",
+    "to_pose": "swing",
+    "start_f": 1349,
+    "end_f": 1357,
+    "motion": "cycle",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "lean_fwd",
+   "start_f": 1352,
+   "end_f": 1353,
+   "deg": 25
+  },
+  "legs": {
+   "type": "run",
+   "start_f": 1352,
+   "end_f": 1357
+  },
+  "leader": "head",
+  "frozen_parts_while_moving": [],
+  "confidence": "medium",
+  "note": "Stops laughing, faces front, then leans forward and runs off screen right."
+ },
+ {
+  "id": "23_11",
+  "usable": true,
+  "character": "top-hat man holding dynamite on shoulder",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1459,
+   1460
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "arms",
+   "torso"
+  ],
+  "confidence": "medium",
+  "note": "Laughs then closes mouth; dynamite arm held; camera drifts."
+ },
+ {
+  "id": "23_12",
+  "usable": true,
+  "character": "top-hat man holding dynamite stick across chest",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1509
+  ],
+  "arms": [
+   {
+    "side": "screenL",
+    "from_pose": "hold_prop",
+    "to_pose": "hold_prop",
+    "start_f": 1509,
+    "end_f": 1511,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   },
+   {
+    "side": "screenR",
+    "from_pose": "hold_prop",
+    "to_pose": "hold_prop",
+    "start_f": 1509,
+    "end_f": 1511,
+    "motion": "tween",
+    "anticipation_f": 0,
+    "settle_f": 0,
+    "elbow_deg_end": null
+   }
+  ],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "simultaneous",
+  "frozen_parts_while_moving": [
+   "torso"
+  ],
+  "confidence": "medium",
+  "note": "Holds dynamite steady, then expression changes and hands tilt the stick down."
+ },
+ {
+  "id": "23_13",
+  "usable": true,
+  "character": "top-hat man in mine tunnel with hand behind head",
+  "head": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "from_angle": null,
+   "to_angle": null,
+   "n_drawings": null
+  },
+  "expression_change_frames": [
+   1621,
+   1623,
+   1626
+  ],
+  "arms": [],
+  "torso": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null,
+   "deg": null
+  },
+  "legs": {
+   "type": "none",
+   "start_f": null,
+   "end_f": null
+  },
+  "leader": "single_part",
+  "frozen_parts_while_moving": [
+   "arms",
+   "torso"
+  ],
+  "confidence": "low",
+  "note": "Hard cut at f1614 from dynamite close-up; then only face changes (wink, monocle eye)."
+ }
+]

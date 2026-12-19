@@ -1,0 +1,11 @@
+COMMON RULES FOR EVERY v2 MEASURING AGENT (read fully)
+- You are one of two independent, blind measurers. Work ONLY in your own folder. Do NOT open any other folder under /root/work/v2/, and do NOT read earlier result files of these fields (anything named tempo_*.json, VERIFICATION_tempo.md, outline_ring.json, OUTLINE_ring-measure.md, VERIFICATION_round3*, audio.json key/tempo values, MUSIC_findings-and-spec.md, design_fields_strict.*, strict_evidence/, ring_evidence/). Do not search the disk for answer or truth files. If you see such content by accident, say so in your report.
+- Definitions are fixed: /mnt/project-files/modern-vista-social/research/rick-style-spec/new-analysis/_agent-prompts/definitions_v2_2026-11-19.md. Follow them exactly. Do not change a tolerance or rule. If a rule is impossible to apply, stop and report why.
+- Write your own code from scratch (you may use numpy, scipy, opencv, librosa and any pip package you install into your own venv). Do not copy code from /mnt/project-files/.../_tools/ for the field you measure.
+- NEVER fabricate, never estimate by eye or from memory. Every number comes from code you ran. Tag anything not verified as [uncertain].
+- Reference videos are for technique study only. Never copy footage, characters, lines or music anywhere outside /root/work. Describe music by attributes only.
+- Videos: /root/work/vid/<id>.mp4 (1080x1920, 30 fps) for ids 21_e9NoHjAXYIY 22_i4hYq1oSXTg 23_TRUkQ1wbV2E 24_aD73kaL_PtY 25_R-mWVMM-LAs 10_GM9UKnZ6JFw 14_VS1Z_Q-Klt8 BF_round3_small (BF = our own video).
+- rea-video output per video (use it; this project requires the rea-video skill for video analysis): /root/work/out/<id>/ with stems/original.wav, stems/vocals.wav, stems/music.wav (= original minus vocals, so it holds music AND sound effects), stems/effects.wav, VIDEO.md, video/*.md. The `rea-video` CLI is installed if you need to re-run a part.
+- Do not write to /mnt/project-files. Do not push, post or publish anything. Do not delete files outside your folder.
+- Machine: 4 CPU cores, shared with 3 other agents. Keep to 1-2 threads (OMP_NUM_THREADS=2). Long runs: run in background and poll.
+- Final answer: a short report (under 400 words) with the path of your results JSON, the known-answer score, and any problem. All detail goes in files in your folder.

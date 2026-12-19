@@ -1,0 +1,1044 @@
+{
+ "video": "12_0m6G8pDtzNs",
+ "range": [
+  1090,
+  1452
+ ],
+ "frames_viewed": 363,
+ "sheets_opened": [
+  "sheet_f1057-1080.jpg",
+  "sheet_f1081-1104.jpg",
+  "sheet_f1105-1128.jpg",
+  "sheet_f1129-1152.jpg",
+  "sheet_f1153-1176.jpg",
+  "sheet_f1177-1200.jpg",
+  "sheet_f1201-1224.jpg",
+  "sheet_f1225-1248.jpg",
+  "sheet_f1249-1272.jpg",
+  "sheet_f1273-1296.jpg",
+  "sheet_f1297-1320.jpg",
+  "sheet_f1321-1344.jpg",
+  "sheet_f1345-1368.jpg",
+  "sheet_f1369-1392.jpg",
+  "sheet_f1393-1416.jpg",
+  "sheet_f1417-1440.jpg",
+  "sheet_f1441-1464.jpg",
+  "sheet_f1465-1488.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 1092,
+   "len_f": 6,
+   "type": "match dissolve",
+   "bridge": "lit office interior (man at desk) -> same interior seen through the lit window from outside, same screen spot; both shots pulling out",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1184,
+   "len_f": 9,
+   "type": "match dissolve",
+   "bridge": "warm lit window (50%W, 45%H) -> two warm-lit heads at the same spot",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1275,
+   "len_f": 11,
+   "type": "dissolve",
+   "bridge": "left head -> MON 28 calendar at about the same spot (weak) [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1354,
+   "len_f": 10,
+   "type": "match dissolve",
+   "bridge": "empty desk + chair (wide) -> same desk + chair close, push continues",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1425,
+   "len_f": 8,
+   "type": "dissolve",
+   "bridge": "coffee rings -> round heads at similar height [uncertain]",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1090,
+   "end_frame": 1094,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 5,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1095,
+   "end_frame": 1188,
+   "complete_in_range": true,
+   "hold_frames": 9,
+   "moving_frames": 85,
+   "depth_layers": 2,
+   "parallax_ratio": 1.0
+  },
+  {
+   "start_frame": 1189,
+   "end_frame": 1280,
+   "complete_in_range": true,
+   "hold_frames": 3,
+   "moving_frames": 89,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1281,
+   "end_frame": 1358,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 78,
+   "depth_layers": 3,
+   "parallax_ratio": -2.6
+  },
+  {
+   "start_frame": 1359,
+   "end_frame": 1428,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 70,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 1429,
+   "end_frame": 1452,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 24,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1090,
+   "start_f": 1088,
+   "end_f": 1095,
+   "type": "pull-out",
+   "scale_ratio": 0.755,
+   "pan_pct_w": -1.26,
+   "tilt_pct_w": 1.45,
+   "easing": "linear (tail of earlier move, partial)",
+   "follows": null
+  },
+  {
+   "shot_start": 1095,
+   "start_f": 1096,
+   "end_f": 1132,
+   "type": "pull-out",
+   "scale_ratio": 0.254,
+   "pan_pct_w": 8.84,
+   "tilt_pct_w": -9.56,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1095,
+   "start_f": 1142,
+   "end_f": 1188,
+   "type": "push-in",
+   "scale_ratio": 1.52,
+   "pan_pct_w": -7.92,
+   "tilt_pct_w": 4.96,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 1189,
+   "start_f": 1189,
+   "end_f": 1266,
+   "type": "push-in",
+   "scale_ratio": 2.393,
+   "pan_pct_w": -10.72,
+   "tilt_pct_w": -2.6,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1189,
+   "start_f": 1270,
+   "end_f": 1280,
+   "type": "drift",
+   "scale_ratio": 0.996,
+   "pan_pct_w": 0.54,
+   "tilt_pct_w": 0.12,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1281,
+   "start_f": 1281,
+   "end_f": 1300,
+   "type": "drift",
+   "scale_ratio": 1.015,
+   "pan_pct_w": 1.62,
+   "tilt_pct_w": 0.29,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1281,
+   "start_f": 1301,
+   "end_f": 1358,
+   "type": "orbit",
+   "scale_ratio": 1.432,
+   "pan_pct_w": -117.45,
+   "tilt_pct_w": -20.07,
+   "easing": "ease-in",
+   "follows": "new hire (held ~50-70 %W, lags), then passes him to reveal the empty desk"
+  },
+  {
+   "shot_start": 1359,
+   "start_f": 1359,
+   "end_f": 1428,
+   "type": "push-in",
+   "scale_ratio": 1.664,
+   "pan_pct_w": 6.32,
+   "tilt_pct_w": -1.85,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1429,
+   "start_f": 1429,
+   "end_f": 1452,
+   "type": "push-in",
+   "scale_ratio": 1.592,
+   "pan_pct_w": 0.7,
+   "tilt_pct_w": 0.54,
+   "easing": "linear",
+   "follows": null
+  }
+ ],
+ "characters": [
+  {
+   "label": "new hire (NH)",
+   "first_frame": 1184,
+   "measure_frame": 1312,
+   "H_px": 242,
+   "head_aspect": 0.98,
+   "outline_px": 5,
+   "torso_h_H": 1.04,
+   "torso_w_H": 0.71,
+   "leg_len_H": 1.4,
+   "total_h_H": 3.52,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 18.5,
+   "hand_pct_H": null,
+   "foot_pct_H": 23,
+   "eye_size_pct_H": 14.0,
+   "eye_spacing_pct_H": 27.3,
+   "fingers": false,
+   "shading": "flat fill taking scene tint + dark band on screen-right/lower edge (outline 18-28 px there vs 4-6 px on the left)",
+   "palette": {
+    "head": "#ebf7ff (S3 cool) / #fff1d7 (S2 warm)",
+    "outline": "#00001b",
+    "torso": "#446aab",
+    "legs": "#000534"
+   }
+  },
+  {
+   "label": "idle man (IM, first seen before range)",
+   "first_frame": 1090,
+   "measure_frame": 1240,
+   "H_px": 336,
+   "head_aspect": null,
+   "outline_px": 7,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + scene tint, thicker dark edge on right (12 px vs 7 px left)",
+   "palette": {
+    "head": "#f4d1a7",
+    "outline": "#171810",
+    "torso": "#116c67",
+    "legs": "#1f1629"
+   }
+  },
+  {
+   "label": "yellow-shirt colleague",
+   "first_frame": 1425,
+   "measure_frame": 1432,
+   "H_px": 354,
+   "head_aspect": 0.95,
+   "outline_px": 5,
+   "torso_h_H": 0.98,
+   "torso_w_H": 0.67,
+   "leg_len_H": 1.33,
+   "total_h_H": 3.4,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": 20,
+   "hand_pct_H": 13,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill, dark band right/bottom (26-28 px) vs 3-6 px left",
+   "palette": {
+    "head": "#fffdff",
+    "outline": "#2d2230",
+    "torso": "#f4d668",
+    "legs": "#16184b"
+   }
+  },
+  {
+   "label": "purple-shirt colleague (glasses)",
+   "first_frame": 1425,
+   "measure_frame": 1432,
+   "H_px": null,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat, dark band right/bottom 26-27 px",
+   "palette": {
+    "head": "#fffdff",
+    "outline": "#30252d",
+    "torso": "#6c4890",
+    "legs": "#1b0e18"
+   }
+  },
+  {
+   "label": "night office background workers (3, tiny)",
+   "first_frame": 1105,
+   "measure_frame": 1170,
+   "H_px": null,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat, blue night tint",
+   "palette": {
+    "head": "#8fb0e8",
+    "outline": "#0d1960",
+    "torso": "#2e8a5a",
+    "legs": "n/a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 1189,
+   "character": "NH",
+   "class": "other (feet up onto desk)",
+   "start_f": 1218,
+   "end_f": 1221,
+   "anticipation_f": 1,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "1218 legs drop into view below desk edge, 1219 swung up mid-air, 1220 land, 1221 settled; lands on VO 'kick' (f1220.2)"
+  },
+  {
+   "shot_start": 1189,
+   "character": "NH",
+   "class": "lift",
+   "start_f": 1239,
+   "end_f": 1244,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "raises cup to mouth (sip), held 1244-1256 [arm drawing change uncertain]"
+  },
+  {
+   "shot_start": 1189,
+   "character": "NH",
+   "class": "drop",
+   "start_f": 1257,
+   "end_f": 1259,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "lowers cup with grin swap on 1257"
+  },
+  {
+   "shot_start": 1281,
+   "character": "NH",
+   "class": "walk",
+   "start_f": 1298,
+   "end_f": 1321,
+   "anticipation_f": 0,
+   "travel_f": 23,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": 6,
+   "poses_per_step": 3,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "pops in mid-stride on 1298 (no entry frames); walks diagonally toward camera; cadence ~6 f [uncertain +/-1]; legs partly hidden by desk 1313-1318"
+  },
+  {
+   "shot_start": 1281,
+   "character": "NH",
+   "class": "other (lean/peer)",
+   "start_f": 1322,
+   "end_f": 1327,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 50,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "bends forward toward the empty desk; torso ~45-55 deg from vertical [eye estimate on 1330]; held 1327-1338"
+  },
+  {
+   "shot_start": 1281,
+   "character": "NH",
+   "class": "stand-up",
+   "start_f": 1339,
+   "end_f": 1341,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "straightens with half-lid face; leaves frame left 1342 as the camera orbits on"
+  },
+  {
+   "shot_start": 1429,
+   "character": "NH (in doorway)",
+   "class": "turn",
+   "start_f": 1440,
+   "end_f": 1442,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head tilt/glance change with face swap"
+  },
+  {
+   "shot_start": 1095,
+   "character": "BG worker (green, glasses)",
+   "class": "emote (arms)",
+   "start_f": 1111,
+   "end_f": 1188,
+   "anticipation_f": 0,
+   "travel_f": 0,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arms horizontal/raised alternating, tiny figure; loop length [uncertain]"
+  }
+ ],
+ "holds": [
+  {
+   "character": "IM",
+   "start_f": 1090,
+   "end_f": 1094
+  },
+  {
+   "character": "IM",
+   "start_f": 1189,
+   "end_f": 1280
+  },
+  {
+   "character": "NH",
+   "start_f": 1189,
+   "end_f": 1217
+  },
+  {
+   "character": "NH",
+   "start_f": 1222,
+   "end_f": 1238
+  },
+  {
+   "character": "NH",
+   "start_f": 1244,
+   "end_f": 1256
+  },
+  {
+   "character": "NH",
+   "start_f": 1260,
+   "end_f": 1280
+  },
+  {
+   "character": "NH",
+   "start_f": 1327,
+   "end_f": 1338
+  },
+  {
+   "character": "NH (doorway)",
+   "start_f": 1429,
+   "end_f": 1439
+  },
+  {
+   "character": "NH (doorway)",
+   "start_f": 1443,
+   "end_f": 1452
+  },
+  {
+   "character": "yellow",
+   "start_f": 1429,
+   "end_f": 1452
+  },
+  {
+   "character": "purple",
+   "start_f": 1429,
+   "end_f": 1452
+  }
+ ],
+ "faces": [
+  {
+   "character": "NH",
+   "frame": 1193,
+   "expression": "skeptical half-lid"
+  },
+  {
+   "character": "NH",
+   "frame": 1194,
+   "expression": "raised-brow side glance"
+  },
+  {
+   "character": "NH",
+   "frame": 1196,
+   "expression": "neutral half-lid"
+  },
+  {
+   "character": "NH",
+   "frame": 1197,
+   "expression": "blink closed (2 f)"
+  },
+  {
+   "character": "NH",
+   "frame": 1199,
+   "expression": "skeptical half-lid"
+  },
+  {
+   "character": "NH",
+   "frame": 1203,
+   "expression": "neutral dot eyes, slight frown"
+  },
+  {
+   "character": "NH",
+   "frame": 1205,
+   "expression": "skeptical half-lid"
+  },
+  {
+   "character": "NH",
+   "frame": 1209,
+   "expression": "side-eye skeptical"
+  },
+  {
+   "character": "NH",
+   "frame": 1211,
+   "expression": "closed flat lines (2 f)"
+  },
+  {
+   "character": "NH",
+   "frame": 1213,
+   "expression": "half-lid side-eye"
+  },
+  {
+   "character": "NH",
+   "frame": 1219,
+   "expression": "smirk side-eye"
+  },
+  {
+   "character": "NH",
+   "frame": 1221,
+   "expression": "half-lid smirk"
+  },
+  {
+   "character": "NH",
+   "frame": 1222,
+   "expression": "closed content smile"
+  },
+  {
+   "character": "NH",
+   "frame": 1224,
+   "expression": "dot-eye smile"
+  },
+  {
+   "character": "NH",
+   "frame": 1233,
+   "expression": "half-lid smirk + brow"
+  },
+  {
+   "character": "NH",
+   "frame": 1238,
+   "expression": "closed relaxed"
+  },
+  {
+   "character": "NH",
+   "frame": 1239,
+   "expression": "closed, o pucker (sip)"
+  },
+  {
+   "character": "NH",
+   "frame": 1257,
+   "expression": "open grin laugh ^^"
+  },
+  {
+   "character": "NH",
+   "frame": 1266,
+   "expression": "closed calm smile"
+  },
+  {
+   "character": "NH",
+   "frame": 1298,
+   "expression": "dot-eye smile"
+  },
+  {
+   "character": "NH",
+   "frame": 1321,
+   "expression": "closed-eye smug smile"
+  },
+  {
+   "character": "NH",
+   "frame": 1323,
+   "expression": "dot-eye smile"
+  },
+  {
+   "character": "NH",
+   "frame": 1325,
+   "expression": "closed content"
+  },
+  {
+   "character": "NH",
+   "frame": 1329,
+   "expression": "dot-eye smile"
+  },
+  {
+   "character": "NH",
+   "frame": 1339,
+   "expression": "half-lid smug"
+  },
+  {
+   "character": "NH",
+   "frame": 1341,
+   "expression": "half-lid deadpan"
+  },
+  {
+   "character": "NH",
+   "frame": 1432,
+   "expression": "worried wide eyes, wavy mouth"
+  },
+  {
+   "character": "NH",
+   "frame": 1440,
+   "expression": "annoyed half-lid frown"
+  },
+  {
+   "character": "NH",
+   "frame": 1442,
+   "expression": "half-lid glance up-right"
+  },
+  {
+   "character": "IM",
+   "frame": 1090,
+   "expression": "content closed-eye smile (held, no swap in range)"
+  },
+  {
+   "character": "yellow",
+   "frame": 1431,
+   "expression": "blink closed (1 f)"
+  },
+  {
+   "character": "yellow",
+   "frame": 1432,
+   "expression": "half-lid deadpan"
+  },
+  {
+   "character": "purple",
+   "frame": 1431,
+   "expression": "neutral, glasses"
+  }
+ ],
+ "lipsync": [],
+ "assets": [
+  {
+   "shot_start": 1281,
+   "object": "office door",
+   "class": "rigid rotate",
+   "start_f": 1293,
+   "end_f": 1299,
+   "easing": "linear",
+   "overshoot": true,
+   "bounces": 0,
+   "rot_deg_per_f": 18,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1189,
+   "object": "drink cup (in NH hand)",
+   "class": "rigid translate",
+   "start_f": 1239,
+   "end_f": 1259,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1088,
+   "off": 1093,
+   "text": "looks"
+  },
+  {
+   "on": 1094,
+   "off": 1105,
+   "text": "happier"
+  },
+  {
+   "on": 1106,
+   "off": 1110,
+   "text": "than"
+  },
+  {
+   "on": 1111,
+   "off": 1124,
+   "text": "anyone"
+  },
+  {
+   "on": 1125,
+   "off": 1126,
+   "text": "in"
+  },
+  {
+   "on": 1127,
+   "off": 1143,
+   "text": "the building."
+  },
+  {
+   "on": 1144,
+   "off": 1155,
+   "text": "So"
+  },
+  {
+   "on": 1156,
+   "off": 1168,
+   "text": "if they want"
+  },
+  {
+   "on": 1169,
+   "off": 1176,
+   "text": "to pay"
+  },
+  {
+   "on": 1177,
+   "off": 1179,
+   "text": "you"
+  },
+  {
+   "on": 1180,
+   "off": 1186,
+   "text": "to do"
+  },
+  {
+   "on": 1187,
+   "off": 1198,
+   "text": "nothing,"
+  },
+  {
+   "on": 1199,
+   "off": 1215,
+   "text": "fine."
+  },
+  {
+   "on": 1216,
+   "off": 1220,
+   "text": "You"
+  },
+  {
+   "on": 1221,
+   "off": 1226,
+   "text": "kick"
+  },
+  {
+   "on": 1227,
+   "off": 1230,
+   "text": "your"
+  },
+  {
+   "on": 1231,
+   "off": 1241,
+   "text": "feet up"
+  },
+  {
+   "on": 1242,
+   "off": 1249,
+   "text": "right"
+  },
+  {
+   "on": 1250,
+   "off": 1256,
+   "text": "next"
+  },
+  {
+   "on": 1257,
+   "off": 1267,
+   "text": "to him."
+  },
+  {
+   "on": 1268,
+   "off": 1279,
+   "text": "Then"
+  },
+  {
+   "on": 1280,
+   "off": 1288,
+   "text": "one"
+  },
+  {
+   "on": 1289,
+   "off": 1303,
+   "text": "Monday"
+  },
+  {
+   "on": 1304,
+   "off": 1308,
+   "text": "you"
+  },
+  {
+   "on": 1309,
+   "off": 1326,
+   "text": "walk in"
+  },
+  {
+   "on": 1327,
+   "off": 1332,
+   "text": "and"
+  },
+  {
+   "on": 1333,
+   "off": 1336,
+   "text": "he's"
+  },
+  {
+   "on": 1337,
+   "off": 1350,
+   "text": "gone."
+  },
+  {
+   "on": 1351,
+   "off": 1357,
+   "text": "His"
+  },
+  {
+   "on": 1358,
+   "off": 1366,
+   "text": "chair"
+  },
+  {
+   "on": 1367,
+   "off": 1369,
+   "text": "is"
+  },
+  {
+   "on": 1370,
+   "off": 1378,
+   "text": "pushed"
+  },
+  {
+   "on": 1379,
+   "off": 1387,
+   "text": "in,"
+  },
+  {
+   "on": 1388,
+   "off": 1404,
+   "text": "his desk"
+  },
+  {
+   "on": 1405,
+   "off": 1408,
+   "text": "is"
+  },
+  {
+   "on": 1409,
+   "off": 1420,
+   "text": "cleared,"
+  },
+  {
+   "on": 1421,
+   "off": 1427,
+   "text": "and"
+  },
+  {
+   "on": 1428,
+   "off": 1441,
+   "text": "nobody"
+  },
+  {
+   "on": 1442,
+   "off": 1445,
+   "text": "will"
+  },
+  {
+   "on": 1446,
+   "off": 1454,
+   "text": "tell you"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 1095,
+   "what": "exterior night city ambience starts (dissolve to outside) [picture only]"
+  },
+  {
+   "frame": 1096,
+   "what": "fast pull-out away from window, whoosh candidate [picture only]"
+  },
+  {
+   "frame": 1189,
+   "what": "back to warm interior ambience [picture only]"
+  },
+  {
+   "frame": 1220,
+   "what": "feet land on desk, thud [picture only]"
+  },
+  {
+   "frame": 1243,
+   "what": "straw sip/slurp 1243-1256 [picture only]"
+  },
+  {
+   "frame": 1257,
+   "what": "grin/laugh [picture only]"
+  },
+  {
+   "frame": 1293,
+   "what": "door handle/latch and door swing 1293-1297, bump on 1298 rebound [picture only]"
+  },
+  {
+   "frame": 1301,
+   "what": "footstep [picture only]"
+  },
+  {
+   "frame": 1309,
+   "what": "footstep [picture only]"
+  },
+  {
+   "frame": 1319,
+   "what": "footstep [picture only]"
+  },
+  {
+   "frame": 1330,
+   "what": "fast orbit swing reveal of empty desk 1330-1340, whoosh candidate [picture only]"
+  },
+  {
+   "frame": 1337,
+   "what": "empty desk revealed on 'gone.' [picture only]"
+  },
+  {
+   "frame": 1429,
+   "what": "corridor ambience / colleagues [picture only]"
+  }
+ ]
+}

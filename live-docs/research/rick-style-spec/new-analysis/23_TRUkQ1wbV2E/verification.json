@@ -1,0 +1,769 @@
+{
+ "video": "23_TRUkQ1wbV2E",
+ "sampled_shots": [
+  8,
+  17,
+  18
+ ],
+ "items": [
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "start boundary first frame",
+   "recorded": 737,
+   "remeasured": 737,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "hard cut: frame-diff spike (mean abs diff 57.8/49.3/62.2... = 1-frame jump)"
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "start blend length f",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "start type",
+   "recorded": "hard",
+   "remeasured": "hard",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "end boundary first frame (next shot)",
+   "recorded": 825,
+   "remeasured": 825,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "hard cut: 1-frame diff spike"
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "end blend length f",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "end type",
+   "recorded": "hard",
+   "remeasured": "hard",
+   "tolerance": "type match (blend<=3 f vs hard agree)",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "duration f",
+   "recorded": 88,
+   "remeasured": 88,
+   "tolerance": "+/-3 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "caption cap/ascender height px @1920",
+   "recorded": 40,
+   "remeasured": 53,
+   "tolerance": "+/-4 px",
+   "agree": false,
+   "note": "Analyst f770 value is an x-height-only word (their own text: lowercase-only words 39-40 px, cap/ascender words 52-53); mine is the capital H of 'He' at f781 (strict def). Letter-choice artefact; per strict definition my 53 is the cap height and their global cap statement (52-53) agrees."
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "caption baseline % H",
+   "recorded": 71.7,
+   "remeasured": 71.67,
+   "tolerance": "+/-0.6 %",
+   "agree": true,
+   "note": "baseline = bottom row of white fill of non-descender letters (1376/1920)"
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "caption words",
+   "recorded": null,
+   "remeasured": 1,
+   "tolerance": "exact",
+   "agree": null,
+   "note": "not recorded per shot (analyst gives only global 1.27 words/caption)"
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "caption text",
+   "recorded": null,
+   "remeasured": "He",
+   "tolerance": "-",
+   "agree": null,
+   "note": "not recorded per shot"
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "largest head width % W",
+   "recorded": 21,
+   "remeasured": "34.5 outer (right edge clipped by frame edge, so lower bound); fill-only 31.7",
+   "tolerance": "+/-3 pts",
+   "agree": false,
+   "note": "Analyst: 'visual estimate; auto head-blob picked the candle'. Head (bowler hat expert) at f781 spans x 707 to >=1078 outer / 730-1072 fill: clearly ~32-35 % W. Mine is right."
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "head outline width px",
+   "recorded": null,
+   "remeasured": "unreadable (right edge merges with dark background, left edge covered by hand/arm)",
+   "tolerance": "+/-3 px",
+   "agree": null,
+   "note": "not recorded per shot (analyst outline px are for the caption)"
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "mean luma 0-1 (PIL L, BT.601)",
+   "recorded": 0.429,
+   "remeasured": 0.431,
+   "tolerance": "+/-0.03",
+   "agree": true,
+   "note": "analyst = mean RGB/255 at f770; mine = full-res L at mid frame"
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "camera moves (analyst camera events vs my (b) all moves)",
+   "recorded": 3,
+   "remeasured": 3,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": "analyst = camera_event_frames in 737-824 (740,780,813); mine (b) all moves: tiny jolt 738-744, fast pan 770-788, fast move 802-824 (a=2 fast)"
+  },
+  {
+   "part": "A",
+   "shot": 8,
+   "field": "camera static >45 f (bg <0.3 px/f at 540 w)",
+   "recorded": "no (pacing.json: longest still run 2 f globally)",
+   "remeasured": "no (max static run 25 f)",
+   "tolerance": "match",
+   "agree": true,
+   "note": "my per-frame LK + RANSAC partial-affine background shift, script /root/work/zoom/verify/cam23.py"
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "start boundary first frame",
+   "recorded": 1388,
+   "remeasured": 1388,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "hard cut: frame-diff spike (mean abs diff 57.8/49.3/62.2... = 1-frame jump)"
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "start blend length f",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "start type",
+   "recorded": "hard",
+   "remeasured": "hard",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "end boundary first frame (next shot)",
+   "recorded": 1537,
+   "remeasured": 1537,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "hard cut: 1-frame diff spike"
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "end blend length f",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "end type",
+   "recorded": "hard",
+   "remeasured": "hard",
+   "tolerance": "type match (blend<=3 f vs hard agree)",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "duration f",
+   "recorded": 149,
+   "remeasured": 149,
+   "tolerance": "+/-3 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "caption cap/ascender height px @1920",
+   "recorded": 48,
+   "remeasured": 55,
+   "tolerance": "+/-4 px",
+   "agree": false,
+   "note": "Analyst f1470 caption is 'suit.' and 48 px is the short ascender 't'; mine is the 'h' (ascender) of 'of his' at f1462 (55). Both plausible for their letters; strict-def 'h' is taller than 't'. Letter-choice artefact; their f1420 value 53 would agree."
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "caption baseline % H",
+   "recorded": 71.7,
+   "remeasured": 71.67,
+   "tolerance": "+/-0.6 %",
+   "agree": true,
+   "note": "baseline = bottom row of white fill of non-descender letters (1376/1920)"
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "caption words",
+   "recorded": null,
+   "remeasured": 2,
+   "tolerance": "exact",
+   "agree": null,
+   "note": "not recorded per shot (analyst gives only global 1.27 words/caption)"
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "caption text",
+   "recorded": null,
+   "remeasured": "of his",
+   "tolerance": "-",
+   "agree": null,
+   "note": "not recorded per shot"
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "largest head width % W",
+   "recorded": 19.4,
+   "remeasured": "54.1 outer (292-876 at y=925), fill-only 49.5",
+   "tolerance": "+/-3 pts",
+   "agree": false,
+   "note": "Analyst table f1470 = 19.4 % 'blob (head+hat tilted)' but the same note says 'the push-in continues to head ~54 % W'. The camera finishes the push-in by f1451, so at f1470 the head is ~54 %: the 19.4 table value is a wrong blob; the ~54 prose agrees with mine. Counted as disagree because the recorded table value conflicts."
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "head outline width px",
+   "recorded": null,
+   "remeasured": "11 px (3 scans, right edge, y=925/975/1000: 10,11,11; left side thicker, not used)",
+   "tolerance": "+/-3 px",
+   "agree": null,
+   "note": "not recorded per shot (analyst outline px are for the caption)"
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "mean luma 0-1 (PIL L, BT.601)",
+   "recorded": 0.37,
+   "remeasured": 0.384,
+   "tolerance": "+/-0.03",
+   "agree": true,
+   "note": "analyst = mean RGB/255 at f1470; mine = full-res L at mid frame"
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "camera moves (analyst camera events vs my (b) all moves)",
+   "recorded": 11,
+   "remeasured": 4,
+   "tolerance": "+/-1",
+   "agree": false,
+   "note": "analyst events (onsets + speed bursts, 11 in 1388-1536) vs my eased moves: fast push 1419-1450 and fast 1483-1493, slow drifts 1456-1478 and 1498-1511 [uncertain: character fills frame, RANSAC may lock on character]; different definition (events vs moves)"
+  },
+  {
+   "part": "A",
+   "shot": 17,
+   "field": "camera static >45 f (bg <0.3 px/f at 540 w)",
+   "recorded": "no (pacing.json: longest still run 2 f globally)",
+   "remeasured": "no (max static run 27 f)",
+   "tolerance": "match",
+   "agree": true,
+   "note": "my per-frame LK + RANSAC partial-affine background shift, script /root/work/zoom/verify/cam23.py"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "start boundary first frame",
+   "recorded": 1537,
+   "remeasured": 1537,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "hard cut: frame-diff spike (mean abs diff 57.8/49.3/62.2... = 1-frame jump)"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "start blend length f",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "start type",
+   "recorded": "hard",
+   "remeasured": "hard",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "end boundary first frame (next shot)",
+   "recorded": 1556,
+   "remeasured": 1556,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "1556: new scene appears at f1556 behind the yellow pole sweep (strip /root/work/zoom/verify/v18b.jpg, t1556_*.jpg); no intermediate blend frames"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "end blend length f",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "end type",
+   "recorded": "wipe hidden behind foreground pole (0 f)",
+   "remeasured": "hidden wipe behind pole, 0 blend frames",
+   "tolerance": "type match (blend<=3 f vs hard agree)",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "duration f",
+   "recorded": 19,
+   "remeasured": 19,
+   "tolerance": "+/-3 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption cap/ascender height px @1920",
+   "recorded": 53,
+   "remeasured": 53,
+   "tolerance": "+/-4 px",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption baseline % H",
+   "recorded": 71.7,
+   "remeasured": 71.67,
+   "tolerance": "+/-0.6 %",
+   "agree": true,
+   "note": "baseline = bottom row of white fill of non-descender letters (1376/1920)"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption words",
+   "recorded": null,
+   "remeasured": 2,
+   "tolerance": "exact",
+   "agree": null,
+   "note": "not recorded per shot (analyst gives only global 1.27 words/caption)"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption text",
+   "recorded": null,
+   "remeasured": "he just",
+   "tolerance": "-",
+   "agree": null,
+   "note": "not recorded per shot"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "largest head width % W",
+   "recorded": null,
+   "remeasured": "no character (macro dynamite/pole; only dark hand-ball at left edge)",
+   "tolerance": "+/-3 pts",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "head outline width px",
+   "recorded": null,
+   "remeasured": "no character",
+   "tolerance": "+/-3 px",
+   "agree": null,
+   "note": "not recorded per shot (analyst outline px are for the caption)"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "mean luma 0-1 (PIL L, BT.601)",
+   "recorded": 0.198,
+   "remeasured": 0.224,
+   "tolerance": "+/-0.03",
+   "agree": true,
+   "note": "analyst = mean RGB/255 at f1545; mine = full-res L at mid frame"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "camera moves (analyst camera events vs my (b) all moves)",
+   "recorded": 2,
+   "remeasured": 1,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": "analyst events 1543,1551; mine: one continuous eased whip 1538-1554 (peak 10.3 px/f at 540 w), fast=1"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "camera static >45 f (bg <0.3 px/f at 540 w)",
+   "recorded": "no (pacing.json: longest still run 2 f globally)",
+   "remeasured": "no (max static run 0 f)",
+   "tolerance": "match",
+   "agree": true,
+   "note": "my per-frame LK + RANSAC partial-affine background shift, script /root/work/zoom/verify/cam23.py"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "shots n",
+   "recorded": 23,
+   "remeasured": 23,
+   "tolerance": "exact",
+   "agree": true,
+   "note": "own script /root/work/zoom/verify/b.py"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "ASL s",
+   "recorded": 2.655,
+   "remeasured": 2.655,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "median s",
+   "recorded": 2.133,
+   "remeasured": 2.133,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "min s",
+   "recorded": 0.067,
+   "remeasured": 0.0667,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "max s",
+   "recorded": 7.5,
+   "remeasured": 7.5,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "P10 s",
+   "recorded": 0.9,
+   "remeasured": 0.9,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "P90 s",
+   "recorded": 5.393,
+   "remeasured": 5.3933,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "shots per min",
+   "recorded": 22.6,
+   "remeasured": 22.598,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share <1 s",
+   "recorded": 0.217,
+   "remeasured": 0.2174,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share <2 s",
+   "recorded": 0.435,
+   "remeasured": 0.4348,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share >4 s",
+   "recorded": 0.217,
+   "remeasured": 0.2174,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins per 10 s",
+   "recorded": 3.6,
+   "remeasured": 3.603,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins len_f<=3 (pacing.json fast_or_hard)",
+   "recorded": 19,
+   "remeasured": 19,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins len_f>3 (pacing.json dissolves)",
+   "recorded": 3,
+   "remeasured": 3,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "median len of joins >3 f",
+   "recorded": 6.0,
+   "remeasured": 6.0,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "words per s",
+   "recorded": 3.81,
+   "remeasured": 3.81,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "s from last word start to end",
+   "recorded": 0.367,
+   "remeasured": 0.367,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "original integrated LUFS",
+   "recorded": -14.1,
+   "remeasured": -14.1,
+   "tolerance": "+/-0.5 (gap +/-1.0)",
+   "agree": true,
+   "note": "ffmpeg ebur128=peak=true"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "original LRA LU",
+   "recorded": 2.7,
+   "remeasured": 2.7,
+   "tolerance": "+/-0.5 (gap +/-1.0)",
+   "agree": true,
+   "note": "ffmpeg ebur128=peak=true"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "original true peak dBTP",
+   "recorded": -1.7,
+   "remeasured": -1.7,
+   "tolerance": "+/-0.5 (gap +/-1.0)",
+   "agree": true,
+   "note": "ffmpeg ebur128=peak=true"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "vocals integrated LUFS",
+   "recorded": -14.37,
+   "remeasured": -14.3,
+   "tolerance": "+/-0.5 (gap +/-1.0)",
+   "agree": true,
+   "note": "ffmpeg ebur128=peak=true"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music integrated LUFS",
+   "recorded": -27.45,
+   "remeasured": -27.4,
+   "tolerance": "+/-0.5 (gap +/-1.0)",
+   "agree": true,
+   "note": "ffmpeg ebur128=peak=true"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "VO minus music gap dB (by_integrated)",
+   "recorded": 13.08,
+   "remeasured": 13.1,
+   "tolerance": "+/-0.5 (gap +/-1.0)",
+   "agree": true,
+   "note": "ffmpeg ebur128=peak=true"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "tempo BPM",
+   "recorded": 99.4,
+   "remeasured": "beat_track 99.38; feature.tempo hop512 99.38; hop256 99.38",
+   "tolerance": "within 2 % (2 of 3)",
+   "agree": true,
+   "note": "librosa, 22050 Hz"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "key",
+   "recorded": "A minor",
+   "remeasured": "A minor (r=0.681; next D minor 0.647, A major 0.629)",
+   "tolerance": "exact",
+   "agree": true,
+   "note": "chroma_stft mean + Krumhansl-Schmuckler"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music short-term range dB",
+   "recorded": 12.54,
+   "remeasured": "12.26 (3 s RMS window, 0.5 s hop; ebur128 S 11.5)",
+   "tolerance": "+/-3",
+   "agree": true,
+   "note": ""
+  }
+ ],
+ "summary": {
+  "counted": 64,
+  "agree": 59,
+  "pct": 92.2,
+  "by_part": {
+   "A": [
+    33,
+    38
+   ],
+   "B": [
+    17,
+    17
+   ],
+   "C": [
+    9,
+    9
+   ]
+  }
+ }
+}

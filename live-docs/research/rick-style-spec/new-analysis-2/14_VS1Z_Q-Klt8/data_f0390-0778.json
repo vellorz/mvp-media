@@ -1,0 +1,1326 @@
+{
+ "video": "14_VS1Z_Q-Klt8",
+ "range": [
+  390,
+  778
+ ],
+ "frames_viewed": 389,
+ "sheets_opened": [
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg",
+  "sheet_f0433-0456.jpg",
+  "sheet_f0457-0480.jpg",
+  "sheet_f0481-0504.jpg",
+  "sheet_f0505-0528.jpg",
+  "sheet_f0529-0552.jpg",
+  "sheet_f0553-0576.jpg",
+  "sheet_f0577-0600.jpg",
+  "sheet_f0601-0624.jpg",
+  "sheet_f0625-0648.jpg",
+  "sheet_f0649-0672.jpg",
+  "sheet_f0673-0696.jpg",
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg",
+  "sheet_f0745-0768.jpg",
+  "sheet_f0769-0792.jpg",
+  "sheet_f0793-0816.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 404,
+   "len_f": 7,
+   "type": "dissolve",
+   "bridge": "none (frog statue/jar -> emperor on balcony; no shape at same spot)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 534,
+   "len_f": 7,
+   "type": "dissolve",
+   "bridge": "standing robed figure -> standing robed figure (emperor x55% -> official x30% W; loose)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 612,
+   "len_f": 5,
+   "type": "match dissolve",
+   "bridge": "frog's round open mouth holding gold ball -> round wine bowl with emperor face reflection, both centred ~50% W, ~47% H",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 674,
+   "len_f": 7,
+   "type": "dissolve",
+   "bridge": "emperor's round white head -> row of round white courtier heads at similar height (partial)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 721,
+   "len_f": 6,
+   "type": "match dissolve",
+   "bridge": "laughing courtier heads -> emperor's laughing head; cry-laugh expression carried across the join",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 390,
+   "end_frame": 410,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 21,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 404,
+   "end_frame": 540,
+   "complete_in_range": true,
+   "hold_frames": 3,
+   "moving_frames": 134,
+   "depth_layers": 4,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 534,
+   "end_frame": 616,
+   "complete_in_range": true,
+   "hold_frames": 12,
+   "moving_frames": 71,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 612,
+   "end_frame": 680,
+   "complete_in_range": true,
+   "hold_frames": 3,
+   "moving_frames": 66,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 674,
+   "end_frame": 726,
+   "complete_in_range": true,
+   "hold_frames": 2,
+   "moving_frames": 51,
+   "depth_layers": 3,
+   "parallax_ratio": 2.6
+  },
+  {
+   "start_frame": 721,
+   "end_frame": 778,
+   "complete_in_range": false,
+   "hold_frames": 6,
+   "moving_frames": 52,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 390,
+   "start_f": 390,
+   "end_f": 403,
+   "type": "compound (tilt-down/crane-down tail, slight pull-out)",
+   "scale_ratio": 0.966,
+   "pan_pct_w": -0.7,
+   "tilt_pct_w": -12.5,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 404,
+   "start_f": 408,
+   "end_f": 463,
+   "type": "compound: crane up + tilt down pivot reveal (FG down, BG up)",
+   "scale_ratio": 0.893,
+   "pan_pct_w": 0.1,
+   "tilt_pct_w": -43.6,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 404,
+   "start_f": 466,
+   "end_f": 522,
+   "type": "compound: crane down + tilt up (return to emperor)",
+   "scale_ratio": 1.155,
+   "pan_pct_w": -0.8,
+   "tilt_pct_w": 34.1,
+   "easing": "ease-in-out",
+   "follows": "emperor (returns to a MS on him)"
+  },
+  {
+   "shot_start": 404,
+   "start_f": 523,
+   "end_f": 540,
+   "type": "push-in (drift into dissolve)",
+   "scale_ratio": 1.034,
+   "pan_pct_w": -0.1,
+   "tilt_pct_w": 0.8,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 534,
+   "start_f": 542,
+   "end_f": 569,
+   "type": "push-in (slow drift, slight pan)",
+   "scale_ratio": 1.036,
+   "pan_pct_w": -1.5,
+   "tilt_pct_w": -1.8,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 534,
+   "start_f": 570,
+   "end_f": 576,
+   "type": "shake (1-frame punch-in jolt on impact, ease back)",
+   "scale_ratio": 1.034,
+   "pan_pct_w": -0.1,
+   "tilt_pct_w": -0.1,
+   "easing": "snap",
+   "follows": null
+  },
+  {
+   "shot_start": 534,
+   "start_f": 588,
+   "end_f": 616,
+   "type": "push-in + crane down (crash push into match dissolve)",
+   "scale_ratio": 4.869,
+   "pan_pct_w": 2.1,
+   "tilt_pct_w": -78.6,
+   "easing": "ease-in-out",
+   "follows": "gold ball / frog mouth"
+  },
+  {
+   "shot_start": 612,
+   "start_f": 617,
+   "end_f": 622,
+   "type": "push-in (carried through dissolve)",
+   "scale_ratio": 1.274,
+   "pan_pct_w": -0.3,
+   "tilt_pct_w": -2.4,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 612,
+   "start_f": 623,
+   "end_f": 659,
+   "type": "pull-out + crane up-right with rack focus (bowl -> emperor)",
+   "scale_ratio": 0.104,
+   "pan_pct_w": -38.5,
+   "tilt_pct_w": 92.4,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 612,
+   "start_f": 661,
+   "end_f": 680,
+   "type": "push-in (ramps into dissolve)",
+   "scale_ratio": 1.112,
+   "pan_pct_w": 0.4,
+   "tilt_pct_w": 0.3,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 674,
+   "start_f": 682,
+   "end_f": 720,
+   "type": "compound: truck + slight pull-out",
+   "scale_ratio": 0.912,
+   "pan_pct_w": 6.9,
+   "tilt_pct_w": -0.2,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 721,
+   "start_f": 724,
+   "end_f": 772,
+   "type": "push-in",
+   "scale_ratio": 1.347,
+   "pan_pct_w": 4.9,
+   "tilt_pct_w": 3.4,
+   "easing": "ease-out",
+   "follows": "emperor on throne"
+  }
+ ],
+ "characters": [
+  {
+   "label": "EMP emperor",
+   "first_frame": 404,
+   "measure_frame": 744,
+   "H_px": 318,
+   "head_aspect": 0.71,
+   "outline_px": 20,
+   "torso_h_H": 2.07,
+   "torso_w_H": 0.71,
+   "leg_len_H": null,
+   "total_h_H": 2.8,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": 14,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 6.0,
+   "eye_spacing_pct_H": 25.0,
+   "fingers": false,
+   "shading": "flat fill + soft gradient on robe, thin white rim highlight on robe edge, takes scene tint",
+   "palette": {
+    "head": "#F9F9DF",
+    "outline": "#452C25",
+    "torso": "#2B1D36",
+    "legs": "n/a (robe #2B1D36, hem #7A192B)"
+   }
+  },
+  {
+   "label": "OFF sleeping official (blue robe, topknot)",
+   "first_frame": 536,
+   "measure_frame": 585,
+   "H_px": 266,
+   "head_aspect": 0.74,
+   "outline_px": 11,
+   "torso_h_H": 1.95,
+   "torso_w_H": 0.64,
+   "leg_len_H": null,
+   "total_h_H": 2.7,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": 14,
+   "hand_pct_H": 11.3,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 19.0,
+   "eye_spacing_pct_H": 27.0,
+   "fingers": false,
+   "shading": "flat fill, stipple stubble dots, soft gradient on robe",
+   "palette": {
+    "head": "#ECECED",
+    "outline": "#42353E",
+    "torso": "#2A458A",
+    "legs": "n/a (robe skirt #2A458A)"
+   }
+  },
+  {
+   "label": "SRV green-robed servant (BG, red headband)",
+   "first_frame": 559,
+   "measure_frame": 585,
+   "H_px": 118,
+   "head_aspect": 0.72,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat [uncertain, small]",
+   "palette": {
+    "head": "#F9F8E9",
+    "outline": "[uncertain]",
+    "torso": "#55755D",
+    "legs": "[uncertain]"
+   }
+  },
+  {
+   "label": "CL courtier left (purple robe, black hat red band)",
+   "first_frame": 674,
+   "measure_frame": 690,
+   "H_px": 213,
+   "head_aspect": 0.84,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + warm candle tint",
+   "palette": {
+    "head": "#F7F7EB",
+    "outline": "[uncertain]",
+    "torso": "#422625",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "GD helmeted guard (grey helmet, red plume)",
+   "first_frame": 674,
+   "measure_frame": 690,
+   "H_px": 120,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat, pink blush ovals",
+   "palette": {
+    "head": "#F9F8F6",
+    "outline": "[uncertain]",
+    "torso": "#8B4F42",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "CR courtier right (yellow face, black hat gold band, green robe)",
+   "first_frame": 674,
+   "measure_frame": 690,
+   "H_px": 190,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + blush + warm tint",
+   "palette": {
+    "head": "#E6D7AA",
+    "outline": "[uncertain]",
+    "torso": "#3C4B44",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "CM courtier middle (small white face, sweat drop)",
+   "first_frame": 674,
+   "measure_frame": 690,
+   "H_px": 112,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat",
+   "palette": {
+    "head": "#F8FAE0",
+    "outline": "[uncertain]",
+    "torso": "[uncertain]",
+    "legs": "n/a"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 404,
+   "character": "EMP",
+   "class": "point",
+   "start_f": 428,
+   "end_f": 431,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 120,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm swings out from robe to his right, toward the army, on 'biggest' (word f429); elbow angle approx, from 540 crops; held 431-467"
+  },
+  {
+   "shot_start": 404,
+   "character": "EMP",
+   "class": "other (arm down)",
+   "start_f": 467,
+   "end_f": 470,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm hidden again, face swaps to stern open eyes at 470 on 'and' (f472)"
+  },
+  {
+   "shot_start": 404,
+   "character": "EMP",
+   "class": "other (fist to belt)",
+   "start_f": 513,
+   "end_f": 516,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "short noodle arm with dark round fist appears at belt on 'a jar.' (word f512)"
+  },
+  {
+   "shot_start": 534,
+   "character": "OFF",
+   "class": "other (doze slump, time-lapse)",
+   "start_f": 540,
+   "end_f": 546,
+   "anticipation_f": 0,
+   "travel_f": 6,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head box top y 1061->1090 px, eyes swap to asleep at 540; stubble fades in 545-547"
+  },
+  {
+   "shot_start": 534,
+   "character": "OFF",
+   "class": "react (body)",
+   "start_f": 570,
+   "end_f": 581,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 1,
+   "settle_f": 6,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": 1.18,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "jolts upright on the ball impact: head top y ~1090 (asleep) -> 942 at f575 (overshoot 46 px = 0.17 H above final) -> settles to 988 by f581; head box h/w 0.71 -> 0.84 during settle (possible stretch, uncertain)"
+  },
+  {
+   "shot_start": 534,
+   "character": "OFF",
+   "class": "emote (arms)",
+   "start_f": 572,
+   "end_f": 577,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": 120,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "startle arm pops up 572-573 (curved stick arm 14 px, dark round fist 30 px), held to 576, gone at 577"
+  },
+  {
+   "shot_start": 674,
+   "character": "CR",
+   "class": "react (body)",
+   "start_f": 687,
+   "end_f": 695,
+   "anticipation_f": 0,
+   "travel_f": 8,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head rocks back into a laugh after shock face 679-684 and in-between faces 685-686"
+  },
+  {
+   "shot_start": 674,
+   "character": "CL",
+   "class": "fall",
+   "start_f": 697,
+   "end_f": 708,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 6,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 75,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "laughing courtier tips backward off the bench: whole body card rotates ~75 deg in 697-702 (~15 deg/f, estimated from crops), legs kick up 701-702 (redrawn), sinks 703-708, then lies laughing"
+  },
+  {
+   "shot_start": 721,
+   "character": "EMP",
+   "class": "other (lean)",
+   "start_f": 745,
+   "end_f": 750,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 9,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "body leans to screen-left: head-centre to hem-centre axis 3 deg (f744) -> 9 deg (f760); hat tilts with head"
+  }
+ ],
+ "holds": [
+  {
+   "character": "EMP",
+   "start_f": 405,
+   "end_f": 427
+  },
+  {
+   "character": "EMP",
+   "start_f": 431,
+   "end_f": 467
+  },
+  {
+   "character": "EMP",
+   "start_f": 470,
+   "end_f": 512
+  },
+  {
+   "character": "EMP",
+   "start_f": 516,
+   "end_f": 533
+  },
+  {
+   "character": "OFF",
+   "start_f": 546,
+   "end_f": 569
+  },
+  {
+   "character": "OFF",
+   "start_f": 581,
+   "end_f": 591
+  },
+  {
+   "character": "SRV",
+   "start_f": 559,
+   "end_f": 600
+  },
+  {
+   "character": "EMP",
+   "start_f": 645,
+   "end_f": 675
+  },
+  {
+   "character": "CL",
+   "start_f": 708,
+   "end_f": 726
+  },
+  {
+   "character": "EMP",
+   "start_f": 723,
+   "end_f": 744
+  },
+  {
+   "character": "EMP",
+   "start_f": 750,
+   "end_f": 778
+  }
+ ],
+ "faces": [
+  {
+   "character": "EMP",
+   "frame": 405,
+   "expression": "stern half-lid frown (neutral)"
+  },
+  {
+   "character": "EMP",
+   "frame": 428,
+   "expression": "smug closed eyes (proud)"
+  },
+  {
+   "character": "EMP",
+   "frame": 470,
+   "expression": "stern open eyes"
+  },
+  {
+   "character": "EMP",
+   "frame": 495,
+   "expression": "skeptical raised brow [uncertain]"
+  },
+  {
+   "character": "EMP",
+   "frame": 522,
+   "expression": "squint [uncertain]"
+  },
+  {
+   "character": "EMP",
+   "frame": 524,
+   "expression": "stern half-lid"
+  },
+  {
+   "character": "OFF",
+   "frame": 538,
+   "expression": "awake half-lid smile"
+  },
+  {
+   "character": "OFF",
+   "frame": 540,
+   "expression": "asleep = = eyes, small o snore mouth"
+  },
+  {
+   "character": "OFF",
+   "frame": 545,
+   "expression": "asleep + stubble"
+  },
+  {
+   "character": "OFF",
+   "frame": 570,
+   "expression": "startle O mouth"
+  },
+  {
+   "character": "OFF",
+   "frame": 571,
+   "expression": "wide O eyes"
+  },
+  {
+   "character": "OFF",
+   "frame": 573,
+   "expression": "half-lid, gritted teeth"
+  },
+  {
+   "character": "OFF",
+   "frame": 575,
+   "expression": "dot eyes, teeth"
+  },
+  {
+   "character": "OFF",
+   "frame": 577,
+   "expression": "flat eyes, teeth"
+  },
+  {
+   "character": "OFF",
+   "frame": 579,
+   "expression": "dot eyes, teeth"
+  },
+  {
+   "character": "OFF",
+   "frame": 581,
+   "expression": "flat eyes, teeth"
+  },
+  {
+   "character": "OFF",
+   "frame": 583,
+   "expression": "squint"
+  },
+  {
+   "character": "OFF",
+   "frame": 584,
+   "expression": "wide ring eyes, gritted teeth (shock)"
+  },
+  {
+   "character": "OFF",
+   "frame": 592,
+   "expression": "blink (flat eyes)"
+  },
+  {
+   "character": "OFF",
+   "frame": 594,
+   "expression": "wide ring eyes"
+  },
+  {
+   "character": "OFF",
+   "frame": 597,
+   "expression": "deadpan half-lid side glance"
+  },
+  {
+   "character": "SRV",
+   "frame": 571,
+   "expression": "wide O eyes"
+  },
+  {
+   "character": "SRV",
+   "frame": 572,
+   "expression": "wide O eyes + sweat drop"
+  },
+  {
+   "character": "EMP",
+   "frame": 637,
+   "expression": "stern half-lid deadpan (wine reflection matched)"
+  },
+  {
+   "character": "EMP",
+   "frame": 656,
+   "expression": "blink 656-657"
+  },
+  {
+   "character": "EMP",
+   "frame": 658,
+   "expression": "stern half-lid"
+  },
+  {
+   "character": "EMP",
+   "frame": 667,
+   "expression": "blink 667-668"
+  },
+  {
+   "character": "EMP",
+   "frame": 669,
+   "expression": "stern half-lid"
+  },
+  {
+   "character": "CR",
+   "frame": 679,
+   "expression": "shock wide O eyes + blush"
+  },
+  {
+   "character": "CR",
+   "frame": 685,
+   "expression": "in-between half-closed"
+  },
+  {
+   "character": "CR",
+   "frame": 686,
+   "expression": "in-between flat"
+  },
+  {
+   "character": "CR",
+   "frame": 687,
+   "expression": "laugh ^^ open grin"
+  },
+  {
+   "character": "CR",
+   "frame": 709,
+   "expression": "cry-laugh tears [uncertain frame]"
+  },
+  {
+   "character": "CL",
+   "frame": 679,
+   "expression": "laugh closed eyes grin"
+  },
+  {
+   "character": "CL",
+   "frame": 701,
+   "expression": "cry-laugh tears"
+  },
+  {
+   "character": "EMP",
+   "frame": 723,
+   "expression": "cry-laugh tear chains, open grin"
+  },
+  {
+   "character": "EMP",
+   "frame": 736,
+   "expression": "tears cross-fade out 736-737"
+  },
+  {
+   "character": "EMP",
+   "frame": 738,
+   "expression": "closed arched eyes, frown"
+  },
+  {
+   "character": "EMP",
+   "frame": 741,
+   "expression": "closed flat eyes"
+  },
+  {
+   "character": "EMP",
+   "frame": 742,
+   "expression": "stern half-lid"
+  },
+  {
+   "character": "EMP",
+   "frame": 751,
+   "expression": "blink-ish flat eyes"
+  },
+  {
+   "character": "EMP",
+   "frame": 752,
+   "expression": "lip-sync begins, stern eyes"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "EMP",
+   "start_f": 752,
+   "end_f": 778,
+   "frames_per_shape": 1.8
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 534,
+   "object": "time-lapse ghost figures (motion-blurred passers-by, right side)",
+   "class": "rigid translate",
+   "start_f": 538,
+   "end_f": 544,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 534,
+   "object": "cobweb / pigeon / stubble / light streaks fade in (time-lapse)",
+   "class": "other (opacity fade-in, not in closed list)",
+   "start_f": 544,
+   "end_f": 551,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 534,
+   "object": "gold ball from dragon mouth into frog mouth",
+   "class": "fall",
+   "start_f": 559,
+   "end_f": 569,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     559,
+     1022
+    ],
+    [
+     560,
+     1037
+    ],
+    [
+     561,
+     1057
+    ],
+    [
+     562,
+     1078
+    ],
+    [
+     563,
+     1105
+    ],
+    [
+     564,
+     1139
+    ],
+    [
+     565,
+     1175
+    ],
+    [
+     566,
+     1216
+    ],
+    [
+     567,
+     1265
+    ]
+   ]
+  },
+  {
+   "shot_start": 534,
+   "object": "impact burst (white 2D teardrop ticks + 4-point sparkle) at frog mouth",
+   "class": "scale pop",
+   "start_f": 570,
+   "end_f": 576,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 534,
+   "object": "pigeon takes off from jar and flies out top-left",
+   "class": "rigid translate",
+   "start_f": 570,
+   "end_f": 584,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 534,
+   "object": "white flecks/feathers drifting down in front of jar",
+   "class": "particle burst",
+   "start_f": 571,
+   "end_f": 592,
+   "easing": "linear",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 612,
+   "object": "fly lands on wine surface",
+   "class": "rigid translate",
+   "start_f": 618,
+   "end_f": 624,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 674,
+   "object": "brazier fire and candle flames",
+   "class": "loop cycle",
+   "start_f": 674,
+   "end_f": 726,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 388,
+   "off": 398,
+   "text": "mouth."
+  },
+  {
+   "on": 399,
+   "off": 404,
+   "text": "But"
+  },
+  {
+   "on": 405,
+   "off": 420,
+   "text": "the emperor"
+  },
+  {
+   "on": 421,
+   "off": 427,
+   "text": "had the"
+  },
+  {
+   "on": 428,
+   "off": 442,
+   "text": "biggest"
+  },
+  {
+   "on": 443,
+   "off": 450,
+   "text": "army"
+  },
+  {
+   "on": 451,
+   "off": 469,
+   "text": "in the world,"
+  },
+  {
+   "on": 470,
+   "off": 475,
+   "text": "and"
+  },
+  {
+   "on": 476,
+   "off": 487,
+   "text": "he wasn't"
+  },
+  {
+   "on": 488,
+   "off": 496,
+   "text": "about"
+  },
+  {
+   "on": 497,
+   "off": 506,
+   "text": "to run"
+  },
+  {
+   "on": 507,
+   "off": 512,
+   "text": "from"
+  },
+  {
+   "on": 513,
+   "off": 529,
+   "text": "a jar."
+  },
+  {
+   "on": 530,
+   "off": 539,
+   "text": "Weeks"
+  },
+  {
+   "on": 540,
+   "off": 552,
+   "text": "later,"
+  },
+  {
+   "on": 553,
+   "off": 566,
+   "text": "a ball"
+  },
+  {
+   "on": 567,
+   "off": 576,
+   "text": "fell,"
+  },
+  {
+   "on": 577,
+   "off": 582,
+   "text": "but"
+  },
+  {
+   "on": 583,
+   "off": 594,
+   "text": "nothing"
+  },
+  {
+   "on": 595,
+   "off": 608,
+   "text": "happened."
+  },
+  {
+   "on": 609,
+   "off": 614,
+   "text": "Not"
+  },
+  {
+   "on": 615,
+   "off": 622,
+   "text": "even a"
+  },
+  {
+   "on": 623,
+   "off": 635,
+   "text": "ripple"
+  },
+  {
+   "on": 636,
+   "off": 640,
+   "text": "in the"
+  },
+  {
+   "on": 641,
+   "off": 653,
+   "text": "emperor's"
+  },
+  {
+   "on": 654,
+   "off": 666,
+   "text": "wine."
+  },
+  {
+   "on": 667,
+   "off": 678,
+   "text": "Now"
+  },
+  {
+   "on": 679,
+   "off": 693,
+   "text": "they laughed"
+  },
+  {
+   "on": 694,
+   "off": 704,
+   "text": "even"
+  },
+  {
+   "on": 705,
+   "off": 722,
+   "text": "harder."
+  },
+  {
+   "on": 723,
+   "off": 738,
+   "text": "The Emperor"
+  },
+  {
+   "on": 739,
+   "off": 746,
+   "text": "called"
+  },
+  {
+   "on": 747,
+   "off": 748,
+   "text": "it"
+  },
+  {
+   "on": 749,
+   "off": 762,
+   "text": "the world's"
+  },
+  {
+   "on": 763,
+   "off": 769,
+   "text": "most"
+  },
+  {
+   "on": 770,
+   "off": 788,
+   "text": "expensive"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 404,
+   "what": "scene change jar hall -> sunny balcony (ambience change) [picture only]"
+  },
+  {
+   "frame": 420,
+   "what": "crane-over reveal of the massed army begins accelerating (whoosh / crowd swell) [picture only]"
+  },
+  {
+   "frame": 466,
+   "what": "camera swings back down to the emperor (reverse whoosh) [picture only]"
+  },
+  {
+   "frame": 534,
+   "what": "dissolve to hall; 'Weeks later' time-lapse blur ghosts 538-544 (time-lapse whoosh) [picture only]"
+  },
+  {
+   "frame": 559,
+   "what": "gold ball drops out of the dragon mouth (clink) [picture only]"
+  },
+  {
+   "frame": 570,
+   "what": "ball lands in frog mouth: impact burst + 1-frame camera jolt (metal clang) [picture only]"
+  },
+  {
+   "frame": 570,
+   "what": "pigeon bursts off the jar, wing flaps to f584 [picture only]"
+  },
+  {
+   "frame": 571,
+   "what": "official jolts awake (startle) [picture only]"
+  },
+  {
+   "frame": 588,
+   "what": "crash push-in toward the frog starts, peaks f604 (whoosh) [picture only]"
+  },
+  {
+   "frame": 619,
+   "what": "fly buzzes in, lands on wine f624 [picture only]"
+  },
+  {
+   "frame": 623,
+   "what": "big pull-out from bowl to emperor (whoosh) [picture only]"
+  },
+  {
+   "frame": 679,
+   "what": "court laughter scene (crowd laughter ambience) [picture only]"
+  },
+  {
+   "frame": 702,
+   "what": "courtier tips backward off the bench (thud) [picture only]"
+  },
+  {
+   "frame": 723,
+   "what": "emperor cry-laughing on throne [picture only]"
+  },
+  {
+   "frame": 752,
+   "what": "emperor mouths words (character voice?) [picture only]"
+  }
+ ]
+}

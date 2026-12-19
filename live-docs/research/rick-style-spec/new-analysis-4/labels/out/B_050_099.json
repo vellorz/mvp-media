@@ -1,0 +1,1261 @@
+[
+ {
+  "window_id": "w050",
+  "actions": [
+   {
+    "type": "tween",
+    "start": 12,
+    "end": 18,
+    "overshoot": "no",
+    "confidence": 0.7
+   },
+   {
+    "type": "walk",
+    "start": 18,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 18,
+    "end": 19,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "dissolve at start ignored; door swings open 12-18; office worker steps in 18-35 toward camera (running at 35); camera moves"
+ },
+ {
+  "window_id": "w051",
+  "actions": [
+   {
+    "type": "face change",
+    "start": 16,
+    "end": 18,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 17,
+    "end": 20,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 22,
+    "end": 24,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "cycle",
+    "start": 17,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "three pirates start laughing: bandana pirate eyes squint shut at 17, left pirate squints ~19, captain squints at 23; bodies bob slightly while laughing; camera pans/zooms slightly"
+ },
+ {
+  "window_id": "w052",
+  "actions": [
+   {
+    "type": "walk",
+    "start": 21,
+    "end": 30,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "face change",
+    "start": 28,
+    "end": 32,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "gesture",
+    "start": 31,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.6
+   }
+  ],
+  "notes": "camera pushes in on fire alarm; big man enters from right 21-30 and leans in (head and body); eye closes into happy squint with grin ~30-33; arm rises toward the lock 31-35 (running at 35)"
+ },
+ {
+  "window_id": "w053",
+  "actions": [
+   {
+    "type": "none",
+    "start": null,
+    "end": null,
+    "overshoot": "no",
+    "confidence": 0.6
+   }
+  ],
+  "notes": "slow camera drift; dragon head static; tiny creature at bottom left rises slightly ~20-35 (small, camera)"
+ },
+ {
+  "window_id": "w054",
+  "actions": [
+   {
+    "type": "walk",
+    "start": 13,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "gesture",
+    "start": 19,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "impact",
+    "start": 32,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.5
+   }
+  ],
+  "notes": "camera moves along rail; top-hat man appears at 13-14 and walks along track away from camera until 35 (still running); swings pick/hammer 19-35, strikes rail with sparks at 32 onward"
+ },
+ {
+  "window_id": "w055",
+  "actions": [
+   {
+    "type": "walk",
+    "start": 0,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 5,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "mouth change",
+    "start": 12,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "mouth change",
+    "start": 31,
+    "end": 33,
+    "overshoot": "no",
+    "confidence": 0.5
+   }
+  ],
+  "notes": "lantern man walks toward the gate bars and gets bigger through whole window (running at 0 and 35); worried face then grin at 12-14; sweat drop appears ~26; smile drops to flat mouth 31-33; camera also fixed"
+ },
+ {
+  "window_id": "w056",
+  "actions": [
+   {
+    "type": "redraw",
+    "start": 0,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "lightning crack in cross-section flickers/redrawn; layered strata static; camera slight drift"
+ },
+ {
+  "window_id": "w057",
+  "actions": [
+   {
+    "type": "mouth change",
+    "start": 0,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.7
+   },
+   {
+    "type": "gesture",
+    "start": 10,
+    "end": 23,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "face change",
+    "start": 22,
+    "end": 24,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "gesture",
+    "start": 21,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "big soldier speaks, mouth shapes change throughout; small char winds a crank/handle with arm 10-23 (yellow spring/spiral appears 21+); soldier eyes shut/squint at 23-24; small man expression mostly constant; head shifts slightly"
+ },
+ {
+  "window_id": "w058",
+  "actions": [
+   {
+    "type": "face change",
+    "start": 0,
+    "end": 6,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "face change",
+    "start": 7,
+    "end": 9,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "gesture",
+    "start": 3,
+    "end": 8,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "king mostly static while camera cranes up and back; brows/eyes shift to squint-frown 5-9 (eyes close at 8); arm moves 3-8; rest is camera move"
+ },
+ {
+  "window_id": "w059",
+  "actions": [
+   {
+    "type": "walk",
+    "start": 22,
+    "end": 29,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "camera moves down snowy street; tiny people appear on porches ~22-29 (small, uncertain); dissolve at 33-35 ignored"
+ },
+ {
+  "window_id": "w060",
+  "actions": [
+   {
+    "type": "face change",
+    "start": 1,
+    "end": 5,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 8,
+    "end": 9,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "gesture",
+    "start": 12,
+    "end": 18,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "sit",
+    "start": 24,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "boy blinks/eyes half closed 1-4, opens 5-7; eyes close in smile 8-9, hold; hand raised to ear/hat 12-18 and held until 25; lies/slumps down under blanket 23-30 (lies down; used sit as nearest) then settles; hat covers eyes"
+ },
+ {
+  "window_id": "w061",
+  "actions": [
+   {
+    "type": "walk",
+    "start": 0,
+    "end": 22,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "gesture",
+    "start": 21,
+    "end": 24,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "impact",
+    "start": 23,
+    "end": 24,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "fall",
+    "start": 23,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 17,
+    "end": 20,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "mouth change",
+    "start": 18,
+    "end": 20,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "green soldier walks beside red-clad man 0-22; red man slaps (red arc) at 23, soldier is knocked up/away with helmet flying off, helmet falls to 35 (running); soldier eyes squint 18-19 then wide; camera pull back; red spatter effects"
+ },
+ {
+  "window_id": "w062",
+  "actions": [
+   {
+    "type": "face change",
+    "start": 18,
+    "end": 19,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 23,
+    "end": 24,
+    "overshoot": "no",
+    "confidence": 0.7
+   },
+   {
+    "type": "throw",
+    "start": 24,
+    "end": 31,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "fall",
+    "start": 26,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 33,
+    "end": 34,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "camera zoom toward train window; man eyes wide at 18 then back to flat; sweat drop at 14; eyes become round glasses-wide at 24; brown liquid flung out of cup and splashes onto face/falls 24-35; mouth droops 33"
+ },
+ {
+  "window_id": "w063",
+  "actions": [
+   {
+    "type": "face change",
+    "start": 8,
+    "end": 9,
+    "overshoot": "no",
+    "confidence": 0.7
+   },
+   {
+    "type": "face change",
+    "start": 16,
+    "end": 17,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 19,
+    "end": 20,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 23,
+    "end": 24,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 22,
+    "end": 23,
+    "overshoot": "no",
+    "confidence": 0.3
+   },
+   {
+    "type": "gesture",
+    "start": 2,
+    "end": 3,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "buried man eyes snap wide at 9; squint at 17; mouth grit at 19; wide eyes with antennae at 20-22; back to worried 23-24; sweat drop at ~3; second character at window top static-ish with slow drift"
+ },
+ {
+  "window_id": "w064",
+  "actions": [
+   {
+    "type": "fall",
+    "start": 0,
+    "end": 16,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 0,
+    "end": 3,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "mouth change",
+    "start": 3,
+    "end": 9,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "gesture",
+    "start": 5,
+    "end": 23,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "money bundle drops onto lap and piles up, bills flutter down to 16+; glasses drop onto eyes 0-3; smile widens to grin 3-9; arm raises and fans money 5-23; dissolve at 35 ignored"
+ },
+ {
+  "window_id": "w065",
+  "actions": [
+   {
+    "type": "face change",
+    "start": 6,
+    "end": 8,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 13,
+    "end": 15,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "mouth change",
+    "start": 17,
+    "end": 24,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "mouth change",
+    "start": 28,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "chef blinks 6-8; eyes half-closed 13-15; mouth opens in speech 17-24 and again 28-35; officer at left leaves frame 0-5 (camera pan); camera push"
+ },
+ {
+  "window_id": "w066",
+  "actions": [
+   {
+    "type": "none",
+    "start": null,
+    "end": null,
+    "overshoot": "no",
+    "confidence": 0.75
+   }
+  ],
+  "notes": "slow camera orbit around static bronze jar"
+ },
+ {
+  "window_id": "w067",
+  "actions": [
+   {
+    "type": "stand",
+    "start": 24,
+    "end": 28,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "gesture",
+    "start": 28,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "driver gets up/appears at truck door and moves out from 24 (door opens ~27), still moving at 35; camera pans down and back"
+ },
+ {
+  "window_id": "w068",
+  "actions": [
+   {
+    "type": "mouth change",
+    "start": 5,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "gesture",
+    "start": 0,
+    "end": 5,
+    "overshoot": "no",
+    "confidence": 0.3
+   },
+   {
+    "type": "walk",
+    "start": 31,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "purple man speaks, mouth shapes change throughout (grit to flat at 5-6, open 8, etc.); cane/arm moves 0-5; small char enters from left at ~31; camera moves"
+ },
+ {
+  "window_id": "w069",
+  "actions": [
+   {
+    "type": "walk",
+    "start": 6,
+    "end": 12,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "gesture",
+    "start": 9,
+    "end": 12,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "face change",
+    "start": 19,
+    "end": 20,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "face change",
+    "start": 32,
+    "end": 33,
+    "overshoot": "no",
+    "confidence": 0.7
+   }
+  ],
+  "notes": "man enters from left (camera tilt down too), raises hand to head 9-12; blink ~19; eyes go wide at 33"
+ },
+ {
+  "window_id": "w070",
+  "actions": [
+   {
+    "type": "turn",
+    "start": 3,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 12,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "mouth change",
+    "start": 12,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "fall",
+    "start": 26,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.7
+   }
+  ],
+  "notes": "man in chair turns head from facing away to camera (hat to face) 3-14; mouth open at 12-13 then closes; chair tips backward and flips 26 to end (still moving at 35); camera push"
+ },
+ {
+  "window_id": "w071",
+  "actions": [
+   {
+    "type": "gesture",
+    "start": 0,
+    "end": 11,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "face change",
+    "start": 15,
+    "end": 20,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "gesture",
+    "start": 19,
+    "end": 22,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 29,
+    "end": 31,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "king head sways/tilts 0-11; brow lowers and eye squints 15-20, wink at 20; arm raises goblet 19-22 and holds; mouth shifts 29-33; dissolve to new scene at 35 ignored"
+ },
+ {
+  "window_id": "w072",
+  "actions": [
+   {
+    "type": "tween",
+    "start": 0,
+    "end": 8,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "gesture",
+    "start": 11,
+    "end": 19,
+    "overshoot": "no",
+    "confidence": 0.7
+   },
+   {
+    "type": "gesture",
+    "start": 19,
+    "end": 23,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 18,
+    "end": 20,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 24,
+    "end": 26,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "tween",
+    "start": 20,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.5
+   }
+  ],
+  "notes": "woman camera/head moves up 0-8; shovel swings down and digs 11-19, lifts 19-27; blinks at 18-20 and 24-26; buried man pops out of ground 20-23 and rises/stands, still moving at 35; dirt flies"
+ },
+ {
+  "window_id": "w073",
+  "actions": [
+   {
+    "type": "walk",
+    "start": 0,
+    "end": 6,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "impact",
+    "start": 6,
+    "end": 12,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "fall",
+    "start": 13,
+    "end": 17,
+    "overshoot": "no",
+    "confidence": 0.5
+   }
+  ],
+  "notes": "sheriff car drives into tree, nose rides up, drops back and settles; camera drift"
+ },
+ {
+  "window_id": "w074",
+  "actions": [
+   {
+    "type": "none",
+    "start": null,
+    "end": null,
+    "overshoot": "no",
+    "confidence": 0.8
+   }
+  ],
+  "notes": "camera move down road; static crashed car"
+ },
+ {
+  "window_id": "w075",
+  "actions": [
+   {
+    "type": "none",
+    "start": null,
+    "end": null,
+    "overshoot": "no",
+    "confidence": 0.7
+   }
+  ],
+  "notes": "fast camera fly-through of 3D scene; tiny man on gold pile at end static"
+ },
+ {
+  "window_id": "w076",
+  "actions": [
+   {
+    "type": "tween",
+    "start": 0,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "walk",
+    "start": 4,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "face change",
+    "start": 10,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "pirate swings on rope, running at 0 and 35; second small char climbs rigging at left 4-14 then swings out; expression gets angrier; camera push"
+ },
+ {
+  "window_id": "w077",
+  "actions": [
+   {
+    "type": "turn",
+    "start": 0,
+    "end": 12,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "mouth change",
+    "start": 0,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "dog figurehead turns head toward camera while camera pushes in; flag mouth open; mostly camera move"
+ },
+ {
+  "window_id": "w078",
+  "actions": [
+   {
+    "type": "snap",
+    "start": 14,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "walk",
+    "start": 14,
+    "end": 32,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "spider appears at 14 on pendulum bob, then crawls up and off by 32; camera swoops"
+ },
+ {
+  "window_id": "w079",
+  "actions": [
+   {
+    "type": "walk",
+    "start": 3,
+    "end": 12,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 13,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "gesture",
+    "start": 12,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "mouth change",
+    "start": 13,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "yellow-coat char walks in from right and stops near chef; expression changes from worried to eyes-closed grimace at 14; arm moves; chef gaze shifts ~24; camera moves"
+ },
+ {
+  "window_id": "w080",
+  "actions": [
+   {
+    "type": "face change",
+    "start": 0,
+    "end": 1,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "mouth change",
+    "start": 13,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.7
+   },
+   {
+    "type": "face change",
+    "start": 14,
+    "end": 15,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "gesture",
+    "start": 21,
+    "end": 24,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "eyes open at start; mouth opens into big grin at 14, eyes flicker 14-16; rope swings 21-26; dissolve at end ignored"
+ },
+ {
+  "window_id": "w081",
+  "actions": [
+   {
+    "type": "tween",
+    "start": 9,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "impact",
+    "start": 14,
+    "end": 18,
+    "overshoot": "no",
+    "confidence": 0.7
+   },
+   {
+    "type": "fall",
+    "start": 19,
+    "end": 27,
+    "overshoot": "no",
+    "confidence": 0.5
+   }
+  ],
+  "notes": "car drives in from right, hits tree and rides up, then drops back down; camera tilt up at end"
+ },
+ {
+  "window_id": "w082",
+  "actions": [
+   {
+    "type": "tween",
+    "start": 0,
+    "end": 12,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "bundle of arrows fans/spreads while camera moves; mostly camera"
+ },
+ {
+  "window_id": "w083",
+  "actions": [
+   {
+    "type": "face change",
+    "start": 3,
+    "end": 6,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 13,
+    "end": 17,
+    "overshoot": "no",
+    "confidence": 0.6
+   }
+  ],
+  "notes": "two blinks; slow camera push"
+ },
+ {
+  "window_id": "w084",
+  "actions": [
+   {
+    "type": "cycle",
+    "start": 11,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 13,
+    "end": 16,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "tween",
+    "start": 17,
+    "end": 22,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "bell swings from 11 to end; blurry face blinks and slides down out of view"
+ },
+ {
+  "window_id": "w085",
+  "actions": [
+   {
+    "type": "snap",
+    "start": 7,
+    "end": 8,
+    "overshoot": "no",
+    "confidence": 0.3
+   },
+   {
+    "type": "face change",
+    "start": 22,
+    "end": 23,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "hand/keyboard area changes 7-8 and crumbs; seated char eyes close in smile ~22; camera pan"
+ },
+ {
+  "window_id": "w086",
+  "actions": [
+   {
+    "type": "turn",
+    "start": 0,
+    "end": 5,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "face change",
+    "start": 12,
+    "end": 15,
+    "overshoot": "no",
+    "confidence": 0.6
+   }
+  ],
+  "notes": "small char head turns to camera then wide eyes go flat; dissolve at 33-35 ignored"
+ },
+ {
+  "window_id": "w087",
+  "actions": [
+   {
+    "type": "face change",
+    "start": 0,
+    "end": 1,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 6,
+    "end": 7,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "gesture",
+    "start": 13,
+    "end": 19,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 15,
+    "end": 17,
+    "overshoot": "no",
+    "confidence": 0.5
+   },
+   {
+    "type": "face change",
+    "start": 21,
+    "end": 28,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "chef blinks at 0, 6, ~16; head dips toward bowl 13-19; cheeks/mouth expression appears 21-28; camera push"
+ },
+ {
+  "window_id": "w088",
+  "actions": [
+   {
+    "type": "none",
+    "start": null,
+    "end": null,
+    "overshoot": "no",
+    "confidence": 0.8
+   }
+  ],
+  "notes": "camera tilt down building; tiny characters static"
+ },
+ {
+  "window_id": "w089",
+  "actions": [
+   {
+    "type": "fall",
+    "start": 14,
+    "end": 29,
+    "overshoot": "no",
+    "confidence": 0.6
+   }
+  ],
+  "notes": "small tool/hammer falls from plank; camera tilt down; character on plank static"
+ },
+ {
+  "window_id": "w090",
+  "actions": [
+   {
+    "type": "walk",
+    "start": 0,
+    "end": 10,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "tween",
+    "start": 7,
+    "end": 31,
+    "overshoot": "no",
+    "confidence": 0.5
+   }
+  ],
+  "notes": "man walks/runs at left until leaving; umbrella blown up and away; tornado ring expands (camera/3D)"
+ },
+ {
+  "window_id": "w091",
+  "actions": [
+   {
+    "type": "face change",
+    "start": 9,
+    "end": 11,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "mouth change",
+    "start": 12,
+    "end": 14,
+    "overshoot": "no",
+    "confidence": 0.4
+   },
+   {
+    "type": "face change",
+    "start": 26,
+    "end": 28,
+    "overshoot": "no",
+    "confidence": 0.6
+   }
+  ],
+  "notes": "chef blinks twice; smile appears; camera push"
+ },
+ {
+  "window_id": "w092",
+  "actions": [
+   {
+    "type": "tween",
+    "start": 26,
+    "end": 31,
+    "overshoot": "no",
+    "confidence": 0.3
+   },
+   {
+    "type": "tween",
+    "start": 33,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "woman enters from right (may be camera); bird appears at 34, running at 35; camera pull-back"
+ },
+ {
+  "window_id": "w093",
+  "actions": [
+   {
+    "type": "tween",
+    "start": 7,
+    "end": 11,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 8,
+    "end": 9,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "face change",
+    "start": 23,
+    "end": 26,
+    "overshoot": "no",
+    "confidence": 0.6
+   },
+   {
+    "type": "gesture",
+    "start": 14,
+    "end": 19,
+    "overshoot": "no",
+    "confidence": 0.6
+   }
+  ],
+  "notes": "right char leans in; eyes open at 9; blink 23-26; seated char raises phone; camera zoom"
+ },
+ {
+  "window_id": "w094",
+  "actions": [
+   {
+    "type": "cycle",
+    "start": 24,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.8
+   }
+  ],
+  "notes": "wiper sweeps across windshield, still running at 35"
+ },
+ {
+  "window_id": "w095",
+  "actions": [
+   {
+    "type": "tween",
+    "start": 20,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.3
+   }
+  ],
+  "notes": "ship rises on wave; camera/3D"
+ },
+ {
+  "window_id": "w096",
+  "actions": [
+   {
+    "type": "walk",
+    "start": 6,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "army marches far away; camera move"
+ },
+ {
+  "window_id": "w097",
+  "actions": [
+   {
+    "type": "none",
+    "start": null,
+    "end": null,
+    "overshoot": "no",
+    "confidence": 0.8
+   }
+  ],
+  "notes": "camera move, caption only"
+ },
+ {
+  "window_id": "w098",
+  "actions": [
+   {
+    "type": "cycle",
+    "start": 17,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.6
+   }
+  ],
+  "notes": "bell swings, runs to 35; snow falls"
+ },
+ {
+  "window_id": "w099",
+  "actions": [
+   {
+    "type": "tween",
+    "start": 17,
+    "end": 35,
+    "overshoot": "no",
+    "confidence": 0.4
+   }
+  ],
+  "notes": "arrow flies across (3D); camera move; character leaves frame"
+ }
+]

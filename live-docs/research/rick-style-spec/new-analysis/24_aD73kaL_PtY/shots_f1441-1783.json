@@ -1,0 +1,315 @@
+{
+ "video": "24_aD73kaL_PtY",
+ "range": [
+  1441,
+  1783
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 1474,
+   "len_f": 0,
+   "type": "hard",
+   "bridge": "none (cut on word onset 'especially', 0 f)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1553,
+   "len_f": 0,
+   "type": "hard",
+   "bridge": "none (cut 1 f after 'So')",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1639,
+   "len_f": 0,
+   "type": "hard",
+   "bridge": "none (cut on word onset 'And', 0 f)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 1742,
+   "len_f": 3,
+   "type": "wipe (foreground windshield-wiper wipe)",
+   "bridge": "wiper blade as wipe edge; neon sign held at same screen spot; reveals tree->stump, lit->dead sign, warm->cool",
+   "auto_detected": false
+  },
+  {
+   "first_blend_frame": 1755,
+   "len_f": 0,
+   "type": "hard",
+   "bridge": "none (after accelerating crash push; auto 1754,16 is the push, not a blend)",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1370,
+   "end_frame": 1473,
+   "complete_in_range": false,
+   "camera": "high rear follow of the cruiser at night, crane settled ~1405, slow follow in range",
+   "changes": {
+    "camera": 0,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 1
+   },
+   "longest_static_run_f": 32
+  },
+  {
+   "start_frame": 1474,
+   "end_frame": 1552,
+   "complete_in_range": true,
+   "camera": "driver POV, continuous forward travel (sign grows ~2x)",
+   "changes": {
+    "camera": 1,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 5
+   },
+   "longest_static_run_f": 37
+  },
+  {
+   "start_frame": 1553,
+   "end_frame": 1638,
+   "complete_in_range": true,
+   "camera": "frontal MCU through windshield: slow push 1553-1570, crash push 1571-1590 (head ~31%->~55% W), near-hold 1590-1638; in-shot dark light ramp 1588-1597",
+   "changes": {
+    "camera": 3,
+    "character": 0,
+    "face": 8,
+    "prop_fx": 3
+   },
+   "longest_static_run_f": 22
+  },
+  {
+   "start_frame": 1639,
+   "end_frame": 1744,
+   "complete_in_range": true,
+   "camera": "driver POV hands on wheel: forward drift, yaw right ~1696-1712 with wheel turn, aim held; ends in wiper wipe 1742-1744",
+   "changes": {
+    "camera": 3,
+    "character": 2,
+    "face": 0,
+    "prop_fx": 3
+   },
+   "longest_static_run_f": 24
+  },
+  {
+   "start_frame": 1745,
+   "end_frame": 1754,
+   "complete_in_range": true,
+   "camera": "driver POV crash push (accelerating) into the stump sign",
+   "changes": {
+    "camera": 1,
+    "character": 0,
+    "face": 0,
+    "prop_fx": 2
+   },
+   "longest_static_run_f": 0
+  },
+  {
+   "start_frame": 1755,
+   "end_frame": 1783,
+   "complete_in_range": true,
+   "camera": "LOCKED long-lens side profile; car crashes into stump, settles; final 8 f hold; end of video, no end card",
+   "changes": {
+    "camera": 0,
+    "character": 4,
+    "face": 0,
+    "prop_fx": 5
+   },
+   "longest_static_run_f": 8
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1439,
+   "off": 1442,
+   "text": "out"
+  },
+  {
+   "on": 1443,
+   "off": 1449,
+   "text": "like a"
+  },
+  {
+   "on": 1450,
+   "off": 1469,
+   "text": "lighthouse."
+  },
+  {
+   "on": 1470,
+   "off": 1488,
+   "text": "Especially"
+  },
+  {
+   "on": 1489,
+   "off": 1494,
+   "text": "with a"
+  },
+  {
+   "on": 1495,
+   "off": 1507,
+   "text": "giant"
+  },
+  {
+   "on": 1508,
+   "off": 1520,
+   "text": "flashing"
+  },
+  {
+   "on": 1521,
+   "off": 1528,
+   "text": "arrow"
+  },
+  {
+   "on": 1529,
+   "off": 1539,
+   "text": "pointing"
+  },
+  {
+   "on": 1540,
+   "off": 1548,
+   "text": "at it."
+  },
+  {
+   "on": 1549,
+   "off": 1554,
+   "text": "So"
+  },
+  {
+   "on": 1555,
+   "off": 1566,
+   "text": "every"
+  },
+  {
+   "on": 1567,
+   "off": 1577,
+   "text": "driver's"
+  },
+  {
+   "on": 1578,
+   "off": 1584,
+   "text": "eyes"
+  },
+  {
+   "on": 1585,
+   "off": 1595,
+   "text": "lock"
+  },
+  {
+   "on": 1596,
+   "off": 1608,
+   "text": "onto it"
+  },
+  {
+   "on": 1609,
+   "off": 1612,
+   "text": "and"
+  },
+  {
+   "on": 1613,
+   "off": 1621,
+   "text": "won't"
+  },
+  {
+   "on": 1622,
+   "off": 1637,
+   "text": "let go."
+  },
+  {
+   "on": 1638,
+   "off": 1640,
+   "text": "And"
+  },
+  {
+   "on": 1641,
+   "off": 1647,
+   "text": "while"
+  },
+  {
+   "on": 1648,
+   "off": 1651,
+   "text": "they"
+  },
+  {
+   "on": 1652,
+   "off": 1665,
+   "text": "stare"
+  },
+  {
+   "on": 1666,
+   "off": 1670,
+   "text": "their"
+  },
+  {
+   "on": 1671,
+   "off": 1679,
+   "text": "hands"
+  },
+  {
+   "on": 1680,
+   "off": 1698,
+   "text": "slowly"
+  },
+  {
+   "on": 1699,
+   "off": 1706,
+   "text": "turn"
+  },
+  {
+   "on": 1707,
+   "off": 1716,
+   "text": "the wheel"
+  },
+  {
+   "on": 1717,
+   "off": 1727,
+   "text": "toward"
+  },
+  {
+   "on": 1728,
+   "off": 1732,
+   "text": "it,"
+  },
+  {
+   "on": 1733,
+   "off": 1741,
+   "text": "even"
+  },
+  {
+   "on": 1742,
+   "off": 1746,
+   "text": "when"
+  },
+  {
+   "on": 1747,
+   "off": 1750,
+   "text": "it's"
+  },
+  {
+   "on": 1751,
+   "off": 1760,
+   "text": "just a"
+  },
+  {
+   "on": 1761,
+   "off": 1783,
+   "text": "stump."
+  }
+ ],
+ "ending": {
+  "last_word": "stump.",
+  "last_word_start_s": 58.7,
+  "last_word_frame": 1762,
+  "last_frame": 1783,
+  "last_frame_start_s": 59.4,
+  "video_end_s": 59.433,
+  "audio_end_s": 59.49,
+  "last_word_to_last_frame_f": 21,
+  "vo_energy_end_s_approx": 59.1,
+  "end_card": false,
+  "final_image": "locked night side view: cruiser nose-up on the stump, hubcap on road, headlight on tilted dead 'DON'T HIT THIS TREE' sign, steam, caption 'stump.'",
+  "loop": "narrative loop only (stump -> 'If you plant a tree'); f1 day planting vs f1783 night stump, no visual match"
+ }
+}

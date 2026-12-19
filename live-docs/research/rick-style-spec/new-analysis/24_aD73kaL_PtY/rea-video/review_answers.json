@@ -1,0 +1,2148 @@
+{
+ "by": "opus-synthesis",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-9.43",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Planter character is a flat 2D card with 7-9 px outline (f5) on a 3D roadside set; tree drops in from the sky f17-24; car crash f97-107 with physics debris",
+    "9 eased camera beats in one take (crane-down, pull-out, truck, push, crane-up to aerial, hold f185-231, descend, drift)",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Opening one-take on a straight country road: a capped planter in a teal jacket plants a sapling, a full-grown tree drops from the sky beside him, a white SUV swerves into it, then the camera cranes up to an aerial of the endless straight road with the single tree and descends back to it.",
+   "narrative": {
+    "role": "hook",
+    "point": "State the paradox as a rule and prove it on screen in the first four seconds."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, ground-level medium-wide shot of a flat cartoon character with a round white head, red-white trucker cap and teal jacket holding a sapling beside a dirt hole, straight two-lane country road and wire fence running to the horizon on the right, bright hazy daylight, stylised 3D grass in soft-focus foreground.",
+    "video_prompt": "Medium-wide ground-level shot; the character plants a sapling, a full tree drops from above beside him and knocks him onto his back; camera pulls out and tilts up, a white SUV drives in and swerves into the trunk; camera pushes to ground level, then cranes up to a high aerial of a dead-straight road with one tree beside it, holds, and descends back to road level.",
+    "video_prompt_en": "Medium-wide ground-level shot; the character plants a sapling, a full tree drops from above beside him and knocks him onto his back; camera pulls out and tilts up, a white SUV drives in and swerves into the trunk; camera pushes to ground level, then cranes up to a high aerial of a dead-straight road with one tree beside it, holds, and descends back to road level."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium-wide to aerial",
+     "camera_angle": "ground level, then high aerial",
+     "composition": "thirds, then symmetric road-centre axis"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "wide (~28-35 mm feel)",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, daytime, rural road",
+     "key_light": "high sun from left-back, soft cast shadows",
+     "light_quality": "soft",
+     "fill_light": "sky fill",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "none",
+     "color_temp": "neutral-warm daylight",
+     "lighting_setup": "single sun key + sky dome, aerial haze"
+    },
+    "grade": {
+     "color_grade": "bright clean toon grade, lifted blacks (p2 0.15-0.22), sat 0.29-0.34"
+    }
+   },
+   "performance": {
+    "who": "A (planter)",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "half-lid smirk, then ^^ grin, then wide O-eyes looking up, wince, flat deadpan half-lid",
+    "body": "bends to plant, knocked back to sitting, stands up hands on hips",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "smirk holding sapling"
+     },
+     {
+      "t": 0.6,
+      "state": "5 face swaps in 5 frames as the tree lands, O-eyes"
+     },
+     {
+      "t": 3.2,
+      "state": "wince then angry brows as car hits"
+     },
+     {
+      "t": 3.7,
+      "state": "deadpan half-lid"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lid smirk; at 0.6s eyes go wide and look up as a tree lands; at 3.2s squeezes eyes shut; ends with flat half-lid stare"
+   },
+   "overlay_text": [
+    "If you",
+    "plant",
+    "a tree",
+    "beside",
+    "an",
+    "empty",
+    "road,",
+    "cars",
+    "will",
+    "steer",
+    "right",
+    "into",
+    "it.",
+    "You",
+    "see,",
+    "the road",
+    "runs",
+    "dead",
+    "straight",
+    "for",
+    "miles,",
+    "and",
+    "the only thing",
+    "beside",
+    "it",
+    "is this",
+    "one",
+    "tree.",
+    "But",
+    "somehow"
+   ]
+  },
+  {
+   "id": "shot_002",
+   "time": "9.43-12.10",
+   "label_probs": {
+    "cg_3d": 0.95,
+    "anim_2d": 0.02,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Same roadside tree; a 3D blue van hits it f315, tyre rolls under a DAYS SINCE LAST CRASH sign whose split-flap digit flips 7 to 0 in 3 frames (f340-342)",
+    "Dissolve in f284-286 (3 f) and out f362-369 (8 f)",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Low angle under the tree branch on a red DAYS SINCE LAST CRASH road sign; camera pulls back as a blue van slams into the trunk, its tyre rolls over and settles as the sign base while the counter flips from 7 to 0.",
+   "narrative": {
+    "role": "proof",
+    "point": "Turn the claim into a running count with an in-world counter reset by a fresh crash."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, low-angle close shot under an oak branch of a red road sign reading a crash-day counter with a black flip-card digit, stylised 3D grass and fence, wheat field, blue sky.",
+    "video_prompt": "Camera pulls back and tilts down from the sign to a side view of the trunk; a blue van drives in from the right and hits the tree; a tyre rolls to the sign and falls flat; camera pushes back in and up as the flip digit turns to zero, then holds.",
+    "video_prompt_en": "Camera pulls back and tilts down from the sign to a side view of the trunk; a blue van drives in from the right and hits the tree; a tyre rolls to the sign and falls flat; camera pushes back in and up as the flip digit turns to zero, then holds."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close to wide",
+     "camera_angle": "low angle",
+     "composition": "sign centred, trunk right third"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~30 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, daytime",
+     "key_light": "sun from right-back",
+     "light_quality": "soft",
+     "fill_light": "sky fill",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "none",
+     "color_temp": "neutral daylight",
+     "lighting_setup": "sun + sky"
+    },
+    "grade": {
+     "color_grade": "clean bright, p2 0.11-0.12"
+    }
+   },
+   "performance": null,
+   "overlay_text": [
+    "somehow",
+    "somebody",
+    "hits it",
+    "every week.",
+    "So"
+   ]
+  },
+  {
+   "id": "shot_003",
+   "time": "12.10-17.27",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "A 2D worker on a ladder and a 2D hi-vis official in front of a 3D marquee arrow sign; arrow pops in f390, bulbs f401, HIT THIS TREE panel f407, DON'T plank f424-445",
+    "In-shot day-to-dusk relight f441-460 (luma 0.50 to 0.27), two cars crash f484 and f497; auto 442/16 blend candidate is this relight, not a join",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Roadside oak: a worker nails a giant bulb-lit marquee arrow to the trunk, an official presents it, a DON'T plank is lowered onto the HIT THIS TREE panel, the light drops from day to dusk inside the shot and two cars crash into the tree.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the obvious fix and stage its failure with staged prop pops synced to the words."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, wide shot of a big roadside oak with a giant red-and-cream marquee arrow sign with bulbs curling around the trunk, a cartoon worker on a ladder and a cartoon official in a yellow vest, daylight, wheat field behind.",
+    "video_prompt": "Camera pulls back and pans left from the worker to reveal a giant arrow sign that pops in and lights up; a panel drops in, a second plank lowers into it; the daylight dims to dusk; camera pulls out as two cars crash into the trunk one after another.",
+    "video_prompt_en": "Camera pulls back and pans left from the worker to reveal a giant arrow sign that pops in and lights up; a panel drops in, a second plank lowers into it; the daylight dims to dusk; camera pulls out as two cars crash into the trunk one after another."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide",
+     "camera_angle": "eye level",
+     "composition": "trunk as vertical axis, arrow as leading curve"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~30-35 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, day to dusk in-shot",
+     "key_light": "sun upper-left-back, then emissive marquee bulbs",
+     "light_quality": "soft",
+     "fill_light": "sky fill dropping at dusk",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "marquee bulbs, headlights",
+     "color_temp": "warm day to blue-grey dusk",
+     "lighting_setup": "sun key ramped down, bulbs as key at dusk"
+    },
+    "grade": {
+     "color_grade": "day p98 0.94 then dusk/night p98 0.72-0.77 (below guide)"
+    }
+   },
+   "performance": {
+    "who": "C (worker) and D (hi-vis official)",
+    "emotion": "proud",
+    "intensity": "mid",
+    "face": "official: sceptical half-lid, then ^^ closed-eye grin, then round O-eyes; worker: deadpan, frown, ^^ grin",
+    "body": "official spreads arms in presenting pose, recoils at the crash; worker hammers on the ladder",
+    "arc": [
+     {
+      "t": 1.8,
+      "state": "official arms out, ^^ grin"
+     },
+     {
+      "t": 4.1,
+      "state": "official O-eyes as cars crash"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": true,
+    "backdrop": "busy",
+    "en": "official spreads arms with closed-eye grin; at 4.1s eyes go round as cars crash behind"
+   },
+   "overlay_text": [
+    "the town",
+    "nails a",
+    "giant",
+    "flashing",
+    "arrow",
+    "to it",
+    "so",
+    "nobody",
+    "can",
+    "miss",
+    "it.",
+    "Yet",
+    "the crashes",
+    "double.",
+    "The tow"
+   ]
+  },
+  {
+   "id": "shot_004",
+   "time": "17.27-21.93",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D red tow truck with hand-lettered TREE TOWING / CASH ONLY board; 2D driver with 8-9 px outline (f585) climbs out, sits in a lawn chair, money particles accumulate",
+    "47 f orbit f564-610; one-frame pose pop standing to seated f600-601",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Tow truck parked at the tree: the driver climbs out with a lawn chair, the camera orbits as he sets up beside the road with the crashed blue car and the arrow sign behind him, and money rains into his lap while he grins in sunglasses.",
+   "narrative": {
+    "role": "proof",
+    "point": "Add a profiteer whose gain shows the problem has become an economy."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, low three-quarter shot of a cartoon tow-truck driver in a red-white cap and teal shirt sitting in a green checker lawn chair at a roadside, red tow truck behind, crashed blue car steaming at the oak with a marquee arrow sign, bright day.",
+    "video_prompt": "Close on the driver in the cab, camera pulls back and descends as he climbs out with a chair; camera orbits left around him as he walks forward; he drops into the chair and banknotes tumble into his lap while he puts on sunglasses.",
+    "video_prompt_en": "Close on the driver in the cab, camera pulls back and descends as he climbs out with a chair; camera orbits left around him as he walks forward; he drops into the chair and banknotes tumble into his lap while he puts on sunglasses."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up to medium-wide",
+     "camera_angle": "slightly low",
+     "composition": "driver right of centre, road diagonal leading line"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~30 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, daytime",
+     "key_light": "sun upper-right behind",
+     "light_quality": "soft",
+     "fill_light": "sky fill",
+     "rim_light": "soft backlit rim",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "none",
+     "color_temp": "warm daylight",
+     "lighting_setup": "sun backlight + sky"
+    },
+    "grade": {
+     "color_grade": "bright, p98 0.97"
+    }
+   },
+   "performance": {
+    "who": "B (tow-truck guy)",
+    "emotion": "smug",
+    "intensity": "high",
+    "face": "smug half-lid smile, squint grin, ^^, round eyes with o mouth, sunglasses wide toothy grin",
+    "body": "climbs out, hops down, hands on hips, pops into seated pose, tosses money",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "smug in cab"
+     },
+     {
+      "t": 2.7,
+      "state": "hands on hips"
+     },
+     {
+      "t": 2.8,
+      "state": "seated in chair"
+     },
+     {
+      "t": 3.6,
+      "state": "sunglasses toothy grin with money"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": true,
+    "backdrop": "busy",
+    "en": "smug half-lid smile; climbs down, hands on hips; sits in a lawn chair; at 3.6s puts on sunglasses and grins widely as bills fall"
+   },
+   "overlay_text": [
+    "The tow",
+    "truck",
+    "guy",
+    "starts",
+    "parking",
+    "out",
+    "there",
+    "with a",
+    "lawn",
+    "chair",
+    "and",
+    "he's",
+    "never",
+    "made",
+    "more",
+    "money",
+    "in his",
+    "life.",
+    "Eventually,"
+   ]
+  },
+  {
+   "id": "shot_005",
+   "time": "21.93-22.90",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D storefronts with tiled brick, glossy patrol car; 2D sheriff head with floating Z letters f658-662, wakes f669",
+    "Dissolve in f658-663, hard cut out on \"drives\" f688",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Low angle under a SHERIFF'S OFFICE hanging board: the sheriff dozes in his parked green-white patrol car, Zs float up and he wakes with an irritated look.",
+   "narrative": {
+    "role": "context",
+    "point": "Bring in the authority figure who will take the problem on personally."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, worm's-eye shot of a cartoon sheriff with a brown campaign hat and aviators on the brim asleep in a white-green patrol car window under a green SHERIFF'S OFFICE board, small-town brick storefronts, blue sky.",
+    "video_prompt": "Slow low-angle drift; letter Zs float up from the sleeping sheriff and fade; he lifts his head and opens his eyes half way.",
+    "video_prompt_en": "Slow low-angle drift; letter Zs float up from the sleeping sheriff and fade; he lifts his head and opens his eyes half way."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium",
+     "camera_angle": "worm's-eye low angle",
+     "composition": "board top-right, head below centre"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~24 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, daytime, small town",
+     "key_light": "hard sun",
+     "light_quality": "hard",
+     "fill_light": "sky fill",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "light bar (off)",
+     "color_temp": "neutral/cool",
+     "lighting_setup": "sun + sky"
+    },
+    "grade": {
+     "color_grade": "sat 0.39, clean"
+    }
+   },
+   "performance": {
+    "who": "E (sheriff)",
+    "emotion": "annoyed",
+    "intensity": "low",
+    "face": "eyes closed asleep, mustache droops, then flat half-lid stare",
+    "body": "head lifts",
+    "arc": [
+     {
+      "t": 0.4,
+      "state": "wakes, half-lid"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "busy",
+    "en": "eyes closed with floating Zs; at 0.4s lifts head and stares with half-closed eyes"
+   },
+   "overlay_text": [
+    "Eventually,",
+    "the",
+    "sheriff",
+    "drives"
+   ]
+  },
+  {
+   "id": "shot_006",
+   "time": "22.90-24.40",
+   "label_probs": {
+    "cg_3d": 0.95,
+    "anim_2d": 0.02,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Chase camera behind a white SUV with red stripe (a different model from the green-white cruiser used from shot 7 on); box buildings, volumetric smoke plume",
+    "Clean CG town, no ink, crisp lane paint",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Chase camera behind the sheriff's SUV driving down the main street of a small clean-CG town toward a smoke plume on the horizon; the car pulls away and shrinks.",
+   "narrative": {
+    "role": "context",
+    "point": "Send the authority figure to the scene and plant the destination in the background before it is named."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, low chase shot behind a white SUV on a two-lane town main street with double yellow line, brick shopfronts left and right, factory tower and dark smoke plume on the horizon, blue sky.",
+    "video_prompt": "Low camera follows behind the SUV but slower than it, so the car pulls away down the centre line toward the smoke on the horizon.",
+    "video_prompt_en": "Low camera follows behind the SUV but slower than it, so the car pulls away down the centre line toward the smoke on the horizon."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide",
+     "camera_angle": "low (~1 m)",
+     "composition": "one-point perspective, symmetric"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~28-35 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, daytime, town",
+     "key_light": "sun front-left, hard car shadow",
+     "light_quality": "hard",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "tail lights",
+     "color_temp": "cool daylight",
+     "lighting_setup": "sun + sky"
+    },
+    "grade": {
+     "color_grade": "cool, sat 0.25-0.29"
+    }
+   },
+   "performance": null,
+   "overlay_text": [
+    "drives",
+    "out",
+    "to see",
+    "what's",
+    "going",
+    "on.",
+    "He goes"
+   ]
+  },
+  {
+   "id": "shot_007",
+   "time": "24.40-27.17",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "3D radar sign YOUR SPEED lights amber LED 15 exactly on the spoken number (f742 = 0 f)",
+    "2D power-walker in purple tracksuit (walk cycle on ones) overtakes the crawling cruiser; ease-in-out push 755-785 to a CU of the sheriff (head >=53 % W, outline 20-24 px)",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Side-on: the sheriff creeps past a YOUR SPEED radar sign that reads 15 while a power-walking pedestrian keeps pace; the camera pushes into a close-up of the sheriff gripping the wheel with wide O-eyes.",
+   "narrative": {
+    "role": "info",
+    "point": "Quantify the caution with one number so the coming crash is clearly not about speed."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, side view of a white-green sheriff SUV crawling past a roadside radar speed sign showing 15, a cartoon power-walker in a purple tracksuit beside it, cornfield and sky behind.",
+    "video_prompt": "Camera trucks left at walking pace with the car and walker; the speed sign lights 15; camera eases in to a close-up of the sheriff through the driver window, holding the wheel with wide eyes.",
+    "video_prompt_en": "Camera trucks left at walking pace with the car and walker; the speed sign lights 15; camera eases in to a close-up of the sheriff through the driver window, holding the wheel with wide eyes."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide to close-up",
+     "camera_angle": "eye level",
+     "composition": "thirds, then CU right-weighted"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~35 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, daytime",
+     "key_light": "sun front-left",
+     "light_quality": "hard",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "amber LED sign",
+     "color_temp": "neutral",
+     "lighting_setup": "sun + sky"
+    },
+    "grade": {
+     "color_grade": "sat 0.23, p98 0.97"
+    }
+   },
+   "performance": {
+    "who": "E (sheriff), F (power-walker)",
+    "emotion": "tense",
+    "intensity": "mid",
+    "face": "sheriff: fixed wide O-eyes behind round rings, mustache twitch; walker: neutral dot eyes",
+    "body": "both hands on wheel; walker strides",
+    "arc": [
+     {
+      "t": 2.1,
+      "state": "mustache twitch in close-up"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "clean",
+    "en": "wide fixed eyes, both hands on the wheel, small mustache twitch"
+   },
+   "overlay_text": [
+    "He goes",
+    "15",
+    "miles",
+    "an hour",
+    "with",
+    "both",
+    "hands",
+    "on the",
+    "wheel",
+    "and"
+   ]
+  },
+  {
+   "id": "shot_008",
+   "time": "27.17-28.67",
+   "label_probs": {
+    "cg_3d": 0.95,
+    "anim_2d": 0.02,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Side wide of the oak with the bulb-framed DON'T HIT THIS TREE sign; cruiser creeps in and hits f825, rear bounces f826-832",
+    "Hard cut in at f816 and out at f861 (the f861 cut was missed by the auto detector)",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Side-on wide of the tree and its neon arrow sign: the cruiser rolls in at a crawl and taps into the trunk, its rear wheels hop up and drop.",
+   "narrative": {
+    "role": "turn",
+    "point": "Deliver the absurd result: even the slowest, most careful driver hits it."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, low side-on wide shot of a big oak with a red bulb-lit arrow sign reading DON'T HIT THIS TREE, white-green patrol SUV on the road, canopy filling the top of frame, grass in blurred foreground.",
+    "video_prompt": "Near-static wide; the patrol SUV rolls in from the right and bumps into the trunk, the rear lifts and drops; camera eases into a push to the right before the cut.",
+    "video_prompt_en": "Near-static wide; the patrol SUV rolls in from the right and bumps into the trunk, the rear lifts and drops; camera eases into a push to the right before the cut."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide",
+     "camera_angle": "low",
+     "composition": "top-heavy canopy, low horizon"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~30 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, daytime",
+     "key_light": "high sun",
+     "light_quality": "hard leaf shadows",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "marquee bulbs",
+     "color_temp": "neutral-warm",
+     "lighting_setup": "sun + sky"
+    },
+    "grade": {
+     "color_grade": "most saturated shot, sat 0.42"
+    }
+   },
+   "performance": null,
+   "overlay_text": [
+    "and",
+    "slams",
+    "right",
+    "into",
+    "it.",
+    "He"
+   ]
+  },
+  {
+   "id": "shot_009",
+   "time": "28.67-31.27",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "2D sheriff full body (head 35 % W, outline 6-7 px f882) climbs out; road cracks into low-poly shards f880, red glowing emissive eyes with bloom f884, red 2D anger squiggles, sky ramps to storm grey f892-905 in-shot",
+    "Axe flies in on an arc f916-927 and snaps into his hand with lightning f928",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Low hero angle: the furious sheriff climbs out in front of the neon arrow sign, the road cracks under his feet, his eyes glow red, debris levitates, the sky turns to storm and an axe flies from the tow truck into his hand with a lightning strike.",
+   "narrative": {
+    "role": "turn",
+    "point": "Escalate the authority figure's anger into a supernatural, over-the-top reaction."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, low-angle full shot of a cartoon sheriff in khaki shirt and brown hat standing on a cracked road in front of a giant red marquee arrow sign, eyes glowing red, red squiggles around him, stormy grey sky.",
+    "video_prompt": "Camera pushes in and cranes up low as the sheriff climbs out of the car and plants his feet; the asphalt cracks into shards, his eyes glow, the sky darkens; camera pulls back and orbits right with a slight roll; an axe spins in and lands in his raised hand with a lightning flash.",
+    "video_prompt_en": "Camera pushes in and cranes up low as the sheriff climbs out of the car and plants his feet; the asphalt cracks into shards, his eyes glow, the sky darkens; camera pulls back and orbits right with a slight roll; an axe spins in and lands in his raised hand with a lightning flash."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium-full",
+     "camera_angle": "low (knee height)",
+     "composition": "centred hero framing, neon ring as halo"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~24 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, day turning to storm in-shot",
+     "key_light": "sun front-left then flat storm light, lightning flashes",
+     "light_quality": "hard then flat",
+     "fill_light": "storm ambient",
+     "rim_light": "red eye glow bloom",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "neon sign bulbs",
+     "color_temp": "neutral to violet-grey",
+     "lighting_setup": "sun ramped to overcast, emissive eyes, lightning"
+    },
+    "grade": {
+     "color_grade": "in-shot grade ramp to storm"
+    }
+   },
+   "performance": {
+    "who": "E (sheriff)",
+    "emotion": "angry",
+    "intensity": "high",
+    "face": "V brows, gritted teeth under the mustache, eyes turn glowing red, upper face darkens",
+    "body": "climbs down, square wide stance, legs tremble, right arm raised gripping the axe",
+    "arc": [
+     {
+      "t": 0.2,
+      "state": "angry brows"
+     },
+     {
+      "t": 0.8,
+      "state": "red glowing eyes"
+     },
+     {
+      "t": 2.2,
+      "state": "axe lands in raised hand with lightning"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": true,
+    "backdrop": "busy",
+    "en": "brows angled down, teeth clenched; at 0.8s eyes glow red; trembling wide stance; at 2.2s raises an axe as lightning strikes"
+   },
+   "overlay_text": [
+    "climbs",
+    "out",
+    "furious,",
+    "grabs",
+    "an axe",
+    "off",
+    "the tow",
+    "truck"
+   ]
+  },
+  {
+   "id": "shot_010",
+   "time": "31.27-35.63",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "One take with 8 camera beats: chop with white crescent smear frames f952-953 on the axe, tree launched straight up into a cloud-ring sky hole with radial god rays f966-1009, crane down to the tow guy who tips over in his chair f1048-1057",
+    "Low-poly turf shards, painted cloud ring; palette flips storm to bright sky inside the shot f972-984",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Reverse angle behind the tree: the sheriff swings the axe, the tree is launched into the sky through a ring of clouds that opens a sunlit hole with god rays, and the camera descends to the tow-truck guy in his lawn chair who watches deadpan and topples over.",
+   "narrative": {
+    "role": "turn",
+    "point": "Remove the cause in the most exaggerated way and show the side character losing his windfall."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, low reverse angle behind a big oak trunk at storm light, cartoon sheriff with an axe beside it, a beach umbrella and a seated cartoon man in a lawn chair in the background, cracked turf foreground.",
+    "video_prompt": "Camera trucks right as the sheriff swings an axe into the trunk; the tree shoots straight up and the camera tilts up and pulls back to follow it into a ring of white cloud that opens a bright blue hole with radial light rays; camera descends and cranes down to a seated man in a lawn chair who turns, stares, and tips over backwards.",
+    "video_prompt_en": "Camera trucks right as the sheriff swings an axe into the trunk; the tree shoots straight up and the camera tilts up and pulls back to follow it into a ring of white cloud that opens a bright blue hole with radial light rays; camera descends and cranes down to a seated man in a lawn chair who turns, stares, and tips over backwards."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide to medium",
+     "camera_angle": "low, then up-tilt to sky, then eye level",
+     "composition": "trunk splits frame, then radial sky, then thirds"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~24-35 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, storm turning to bright day in-shot",
+     "key_light": "storm ambient + lightning, then bright top sun with god rays",
+     "light_quality": "flat then bright",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "lightning, glow at the cut",
+     "color_temp": "violet-brown to sky blue",
+     "lighting_setup": "ambient + volumetric god rays"
+    },
+    "grade": {
+     "color_grade": "storm luma 0.27 p98 0.58 to day luma 0.67"
+    }
+   },
+   "performance": {
+    "who": "E (sheriff), B (tow-truck guy)",
+    "emotion": "deadpan",
+    "intensity": "mid",
+    "face": "tow guy: back of head looking up, turns to camera with small o mouth, then flat half-lid stare held through the fall",
+    "body": "sheriff wind-up, overhead swing, lunge; tow guy reclined in chair, tips over backwards rigidly",
+    "arc": [
+     {
+      "t": 0.4,
+      "state": "axe swing"
+     },
+     {
+      "t": 3.2,
+      "state": "tow guy turns, o mouth"
+     },
+     {
+      "t": 3.6,
+      "state": "deadpan half-lid"
+     },
+     {
+      "t": 3.6,
+      "state": "chair tips back and lands"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": true,
+    "backdrop": "busy",
+    "en": "axe swing with a white arc; tree flies up into a hole in the clouds; seated man turns with a small o mouth, then stares half-lidded and tips over backwards in his chair"
+   },
+   "overlay_text": [
+    "truck",
+    "and",
+    "chops",
+    "the thing",
+    "down.",
+    "While",
+    "the tow",
+    "truck",
+    "guy",
+    "watches",
+    "his",
+    "whole",
+    "business",
+    "fall",
+    "over.",
+    "The"
+   ]
+  },
+  {
+   "id": "shot_011",
+   "time": "35.63-37.40",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Garage with cinder-block walls and fluorescent fixtures (near-photoreal CG); 2D mechanic (head 15.7 % W, outline 11-12 px f1095) with 10 face swaps in 42 frames",
+    "Instant model swap wrecked to repaired cruiser f1105, crack fades 4 f, lightbar drops in f1111-1112; same-setup reframe jump f1103 (not a join)",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Garage: the tow-truck guy, now a mechanic on a red step stool, works on the wrecked cruiser; in a jump the car is instantly repaired and a new lightbar drops onto its roof while he smiles contentedly.",
+   "narrative": {
+    "role": "context",
+    "point": "Reset the situation fast so the authority figure can repeat his mistake."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, eye-level shot in a cinder-block garage with fluorescent lights, a wrecked white-green SUV with crumpled hood and cracked windshield, a cartoon mechanic in a red-white cap and teal shirt standing on a red step stool beside it.",
+    "video_prompt": "Slow push-in; the mechanic works on the car, a small jump, the car is suddenly repaired and a lightbar drops onto the roof; he smiles with eyes closed.",
+    "video_prompt_en": "Slow push-in; the mechanic works on the car, a small jump, the car is suddenly repaired and a lightbar drops onto the roof; he smiles with eyes closed."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium-wide",
+     "camera_angle": "eye level",
+     "composition": "car centre-left, character right third"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~35 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "indoor garage",
+     "key_light": "overhead fluorescent",
+     "light_quality": "soft",
+     "fill_light": "warm fill",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "fluorescent fixtures",
+     "color_temp": "warm-neutral",
+     "lighting_setup": "top fluorescent + AO"
+    },
+    "grade": {
+     "color_grade": "low sat 0.20"
+    }
+   },
+   "performance": {
+    "who": "B (tow-truck guy as mechanic)",
+    "emotion": "pleased",
+    "intensity": "mid",
+    "face": "smug side-glance smirk, closed-eye smile, toothy grin, cocky brows, ^^ content smile",
+    "body": "arm up on the roof, leans over the hood, upright with lightbar",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "smirk"
+     },
+     {
+      "t": 1.1,
+      "state": "leans over hood"
+     },
+     {
+      "t": 1.4,
+      "state": "^^ content"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": true,
+    "backdrop": "busy",
+    "en": "rapid face changes from smirk to grin; leans over the hood; ends with closed-eye smile next to the repaired car"
+   },
+   "overlay_text": [
+    "The",
+    "second",
+    "his",
+    "cruiser's",
+    "fixed,",
+    "the",
+    "sheriff"
+   ]
+  },
+  {
+   "id": "shot_012",
+   "time": "37.40-40.20",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "2D sheriff head (24 % W) framed in the driver window of the 3D cruiser, then a 45 f ease-out crane to a high aerial",
+    "Flat painted cloud cards and painted crack decals on the road; the sign + stump are planted tiny far up-left at f1180, 27 f before the cut",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Tracking beside the repaired cruiser with the stern sheriff in the window, then a crane up and back to a high aerial as the car drives the empty road toward the tiny sign and stump in the distance.",
+   "narrative": {
+    "role": "context",
+    "point": "Re-establish the empty-road setup and plant the target before the second crash."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, tracking medium shot through the driver window of a white-green sheriff SUV, cartoon sheriff with brown hat and mustache, field and sky behind.",
+    "video_prompt": "Camera tracks beside the car, then cranes up and pulls back into a high aerial following the car along a straight road; far ahead a small red sign and a stump appear.",
+    "video_prompt_en": "Camera tracks beside the car, then cranes up and pulls back into a high aerial following the car along a straight road; far ahead a small red sign and a stump appear."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium to aerial",
+     "camera_angle": "eye level to high angle",
+     "composition": "frame-in-frame window, then road diagonals"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~35 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, afternoon",
+     "key_light": "low warm sun upper right",
+     "light_quality": "soft",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "none",
+     "color_temp": "warm",
+     "lighting_setup": "sun + sky"
+    },
+    "grade": {
+     "color_grade": "sat 0.27-0.28"
+    }
+   },
+   "performance": {
+    "who": "E (sheriff)",
+    "emotion": "calm",
+    "intensity": "low",
+    "face": "stern half-lid, unchanged",
+    "body": "idle head bob with the car",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "clean",
+    "en": "stern half-closed eyes, head bobbing slightly with the car"
+   },
+   "overlay_text": [
+    "sheriff",
+    "drives",
+    "back",
+    "out to",
+    "enjoy",
+    "his",
+    "nice",
+    "empty",
+    "road",
+    "and"
+   ]
+  },
+  {
+   "id": "shot_013",
+   "time": "40.20-43.53",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Locked lateral wide: the cruiser hits the stump f1231, stands vertical on its nose for 22 f, falls back f1255-1258; then truck/push and an 8 f crash push into the sheriff's eye",
+    "Pupil-mask push-through f1301-1307: the next POV is seen inside the dark pupil which scales to full frame (rea-video calls it a zoom transition into #14; it belongs here)",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Lateral wide of the marquee sign and the stump: the cruiser drives in, rides up the stump and balances vertically before falling back; the camera trucks and pushes in to the dazed sheriff and crashes into his eye, whose pupil carries the next scene.",
+   "narrative": {
+    "role": "turn",
+    "point": "Repeat the crash even after the cause is gone, then ask why."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, locked eye-level lateral wide of a flat field roadside with a red bulb-lit arrow sign pointing down at a tree stump, painted cloud cards in a blue sky, road band across the bottom.",
+    "video_prompt": "Locked wide; a patrol SUV enters from the right, hits the stump, flips up onto its nose and balances, then falls back; camera trucks right and pushes into the sheriff in the window, then rushes into his eye until the dark pupil fills the frame.",
+    "video_prompt_en": "Locked wide; a patrol SUV enters from the right, hits the stump, flips up onto its nose and balances, then falls back; camera trucks right and pushes into the sheriff in the window, then rushes into his eye until the dark pupil fills the frame."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide to extreme close-up",
+     "camera_angle": "eye level",
+     "composition": "flat lateral staging, empty right two-thirds as look-room"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~50 mm feel lateral, then push",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "outdoor, daytime",
+     "key_light": "sun right-back",
+     "light_quality": "soft",
+     "fill_light": "sky",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "marquee bulbs",
+     "color_temp": "warm",
+     "lighting_setup": "sun + sky"
+    },
+    "grade": {
+     "color_grade": "p2 0.21-0.29 lifted, p98 0.87-0.97"
+    }
+   },
+   "performance": {
+    "who": "E (sheriff)",
+    "emotion": "surprised",
+    "intensity": "mid",
+    "face": "dazed half-lid with stars circling the hat, then wide round O-eyes with raised brows",
+    "body": "seated in car",
+    "arc": [
+     {
+      "t": 2.5,
+      "state": "stars circling hat"
+     },
+     {
+      "t": 2.8,
+      "state": "O-eyes"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "clean",
+    "en": "dazed with stars circling the hat; at 2.8s eyes snap wide open"
+   },
+   "overlay_text": [
+    "and",
+    "plows",
+    "straight",
+    "into the stump.",
+    "So",
+    "how does this",
+    "keep",
+    "happening?"
+   ]
+  },
+  {
+   "id": "shot_014",
+   "time": "43.53-45.63",
+   "label_probs": {
+    "cg_3d": 0.95,
+    "anim_2d": 0.02,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Driver POV at night in rain: CG dashboard with legible gauges, overhead green TARGET FIXATION sign whose letters bolden and glow on the spoken words (f1333, ~f1351)",
+    "Constant slow dolly; wiper cycle f1315-1328",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Night driver's-eye view through a rainy windshield: a green highway sign reading TARGET FIXATION approaches overhead while the sheriff's stick arms hold the wheel and the wipers sweep.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Name the mechanism on an in-world sign at the moment it is spoken."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, night driver POV through a rain-streaked windshield, dark dashboard and steering wheel in the lower half, green overhead highway sign ahead, foggy road lit by headlights.",
+    "video_prompt": "Constant slow forward travel at night in rain; a green overhead sign grows toward the top of frame and its two words light up one after the other; wipers sweep once.",
+    "video_prompt_en": "Constant slow forward travel at night in rain; a green overhead sign grows toward the top of frame and its two words light up one after the other; wipers sweep once."
+   },
+   "performance": null,
+   "aspects": {
+    "framing": {
+     "shot_size": "POV",
+     "camera_angle": "driver eye level",
+     "composition": "windshield top / dashboard bottom split, centre axis"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~24 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "night, rain, inside car",
+     "key_light": "headlights into fog",
+     "light_quality": "soft",
+     "fill_light": "none",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "gauges, headlights",
+     "color_temp": "cold blue-grey",
+     "lighting_setup": "headlight cone + fog"
+    },
+    "grade": {
+     "color_grade": "luma 0.27, p98 0.71"
+    }
+   },
+   "overlay_text": [
+    "Well,",
+    "it's",
+    "called",
+    "target",
+    "fixation",
+    "after"
+   ]
+  },
+  {
+   "id": "shot_015",
+   "time": "45.63-49.10",
+   "label_probs": {
+    "cg_3d": 0.95,
+    "anim_2d": 0.02,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Night rain follow camera behind the cruiser; the lone tree on the horizon emits a rotating lighthouse beam that flares into the lens on \"sticks\" (f1429)",
+    "Flat painted dark cloud shapes; red tail-light reflections; no characters",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "High follow shot behind the cruiser at night in rain, the road converging on a lone tree at the horizon that sweeps a lighthouse beam across the dark.",
+   "narrative": {
+    "role": "info",
+    "point": "Make the explanation literal with a visual simile staged in the scene."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, high rear follow shot at night in rain behind a white SUV with red tail lights on a straight road converging on a lone tree at the horizon, dark painted clouds.",
+    "video_prompt": "Camera rises and settles behind the car as it drives toward the distant tree; a beam of light rotates from the tree and sweeps across the camera with a flare.",
+    "video_prompt_en": "Camera rises and settles behind the car as it drives toward the distant tree; a beam of light rotates from the tree and sweeps across the camera with a flare."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide",
+     "camera_angle": "high rear three-quarter",
+     "composition": "one-point perspective, car-tree axis"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~35 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "night, rain, rural road",
+     "key_light": "headlights, rotating beam from the tree",
+     "light_quality": "soft",
+     "fill_light": "none",
+     "rim_light": "red tail-light bloom",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "tail lights, beam",
+     "color_temp": "cool with one warm emitter",
+     "lighting_setup": "emitters + fog"
+    },
+    "grade": {
+     "color_grade": "luma 0.27-0.37, p98 0.56-0.78"
+    }
+   },
+   "performance": null,
+   "overlay_text": [
+    "after",
+    "miles",
+    "of",
+    "nothing,",
+    "that",
+    "tree",
+    "sticks",
+    "out",
+    "like a",
+    "lighthouse.",
+    "Especially"
+   ]
+  },
+  {
+   "id": "shot_016",
+   "time": "49.10-51.73",
+   "label_probs": {
+    "cg_3d": 0.95,
+    "anim_2d": 0.02,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Driver POV in rain: CG dashboard, semi-real 3D leaf-card tree, neon arrow sign ignites f1497 (2 f after \"giant\") and grows to the brightest element",
+    "Wiper sweep f1535-1548 (planted wiper beat)",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Driver's-eye view at night: the tree with its DON'T HIT THIS TREE marquee sign approaches on the right; the neon arrow flares on and dominates the windshield.",
+   "narrative": {
+    "role": "info",
+    "point": "Show how a warning sign actually pulls the eye toward the hazard."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, night driver POV through rainy windshield, dark dashboard and wheel in the lower half, big roadside tree on the right with a red-orange neon arrow sign, fog.",
+    "video_prompt": "Constant forward travel; the neon arrow sign ignites and glows brighter as the car approaches; one wiper sweep.",
+    "video_prompt_en": "Constant forward travel; the neon arrow sign ignites and glows brighter as the car approaches; one wiper sweep."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "POV",
+     "camera_angle": "driver eye level",
+     "composition": "world top half / dash bottom half, sign right third"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~28-35 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "night, rain, inside car",
+     "key_light": "neon sign + headlights",
+     "light_quality": "soft",
+     "fill_light": "none",
+     "rim_light": "none",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "neon sign, gauges",
+     "color_temp": "blue-grey with orange neon",
+     "lighting_setup": "neon key + fog"
+    },
+    "grade": {
+     "color_grade": "luma 0.28, p98 0.79"
+    }
+   },
+   "performance": null,
+   "overlay_text": [
+    "Especially",
+    "with a",
+    "giant",
+    "flashing",
+    "arrow",
+    "pointing",
+    "at it.",
+    "So"
+   ]
+  },
+  {
+   "id": "shot_017",
+   "time": "51.73-54.60",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.11,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "2D sheriff head (28.2 % W measured f1560) behind the 3D windshield, wiper crosses his face f1574-1590; swap to hypnotised eyes with the arrow drawn inside each eye ring f1588-1590",
+    "In-shot environment dim f1588-1597 (luma 0.28 to 0.18, face stays bright); auto 1590/10 blend candidate is this ramp, not a join; TIMBER tree air freshener",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Through the windshield: the stern sheriff behind the wheel, a wiper passes, the camera pushes in and his eyes turn into round hypnotic rings showing the red arrow while everything except his lit face goes dark.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Show the eyes locking on as a visible change in the character."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, frontal medium close-up through a patrol car windshield at night, cartoon sheriff with brown cowboy hat, gold aviators on the brim and a thick mustache, warm light on the face, small tree air freshener on the left, red-blue lightbar at top.",
+    "video_prompt": "Slow push-in through the windshield; a wiper crosses; the push speeds up; the sheriff's eyes become large rings with an arrow pattern inside; the surroundings darken until only his face is lit; his lids droop once and open.",
+    "video_prompt_en": "Slow push-in through the windshield; a wiper crosses; the push speeds up; the sheriff's eyes become large rings with an arrow pattern inside; the surroundings darken until only his face is lit; his lids droop once and open."
+   },
+   "performance": {
+    "who": "E (sheriff)",
+    "emotion": "hypnotised",
+    "intensity": "high",
+    "face": "stern squint, small dot eyes, then large O-rings with the arrow pattern inside, blush ovals; lids droop and rise once",
+    "body": "still, upright",
+    "arc": [
+     {
+      "t": 1.2,
+      "state": "O-rings with arrow pattern"
+     },
+     {
+      "t": 2.3,
+      "state": "lids droop"
+     },
+     {
+      "t": 2.5,
+      "state": "lids open"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "clean",
+    "en": "stern squint; at 1.2s eyes become large rings with an arrow pattern inside; at 2.3s lids droop slowly and rise"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up to close-up",
+     "camera_angle": "eye level, slightly high",
+     "composition": "centre axis, frame-in-frame windshield"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~50 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "night, inside car",
+     "key_light": "warm low-front from the neon sign",
+     "light_quality": "soft",
+     "fill_light": "cool sky fill, then none",
+     "rim_light": "bloom on face edge",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "lightbar",
+     "color_temp": "warm face vs blue-violet night",
+     "lighting_setup": "warm key, environment dimmed in-shot"
+    },
+    "grade": {
+     "color_grade": "dims to luma 0.17, p2 0.046"
+    }
+   },
+   "overlay_text": [
+    "So",
+    "every",
+    "driver's",
+    "eyes",
+    "lock",
+    "onto it",
+    "and",
+    "won't",
+    "let go.",
+    "And"
+   ]
+  },
+  {
+   "id": "shot_018",
+   "time": "54.60-58.47",
+   "label_probs": {
+    "cg_3d": 0.95,
+    "anim_2d": 0.02,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Driver POV: dark mitten hands on the CG wheel turn it toward the sign f1693-1712 while the camera yaws; wiper cycle f1654-1668",
+    "Hidden join: a foreground windshield-wiper wipe f1742-1744 swaps the lit tree and sign for a bare stump and a dead tilted sign, warm to cool; then an accelerating crash push f1745-1754",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Driver's-eye view: the hands slowly turn the wheel toward the glowing sign; a wiper sweeps and reveals that the tree is gone, only a stump with a dead, tilted sign remains, and the car rushes into it.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Reveal through a wipe that the target was never needed, only the fixation."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, night driver POV, dark hands on the steering wheel at 9 and 3, glowing marquee arrow sign on a tree to the right through a rainy windshield.",
+    "video_prompt": "Forward drift; the hands rotate the wheel and the view yaws toward the glowing sign; a wiper blade sweeps across the glass and behind it the tree is replaced by a stump with an unlit tilted sign; the camera rushes toward it.",
+    "video_prompt_en": "Forward drift; the hands rotate the wheel and the view yaws toward the glowing sign; a wiper blade sweeps across the glass and behind it the tree is replaced by a stump with an unlit tilted sign; the camera rushes toward it."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "POV",
+     "camera_angle": "driver eye level",
+     "composition": "wheel centred, sign pulled to centre"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (smooth eased moves, no handheld)",
+     "lens": "~28-35 mm feel",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "night, rain, inside car",
+     "key_light": "neon sign right, then cool headlights",
+     "light_quality": "soft",
+     "fill_light": "none",
+     "rim_light": "wheel rim specular",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "neon sign, gauges",
+     "color_temp": "warm-dark, then cool after the wipe",
+     "lighting_setup": "neon key, then headlight key"
+    },
+    "grade": {
+     "color_grade": "luma 0.20-0.24"
+    }
+   },
+   "performance": null,
+   "overlay_text": [
+    "And",
+    "while",
+    "they",
+    "stare",
+    "their",
+    "hands",
+    "slowly",
+    "turn",
+    "the wheel",
+    "toward",
+    "it,",
+    "even",
+    "when",
+    "it's",
+    "just a"
+   ],
+   "split_suggestion": {
+    "cuts": [
+     58.067
+    ],
+    "labels": [
+     "cg_3d",
+     "cg_3d"
+    ],
+    "note": "Foreground windshield-wiper wipe f1742-1744 (58.03-58.10 s) is a verified join: lit tree + neon sign before, bare stump + dead tilted sign after (palette warm to cool), sign kept at the same screen spot as the bridge. No luma spike, so the cut detector missed it."
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "58.47-59.43",
+   "label_probs": {
+    "cg_3d": 0.95,
+    "anim_2d": 0.02,
+    "ai_video": 0.03
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Locked long-lens side profile for all 29 frames (road and cloud positions fixed); cruiser hits the stump f1759, hubcap rolls off, rear lifts and settles, steam",
+    "Flat painted two-value cloud masses; no end card; the \"static graphic\" overlay is the in-world SHERIFF livery",
+    "Stylised game-engine 3D set (true perspective, stable geometry frame to frame, CG lighting/shadows, stylised grass/leaf cards) with flat 2D drawn cartoon characters (monoline dark outline, hard face swaps on single frames) composited as cards; in-world sign text is identical and legible across shots (no AI glyph drift); no sensor noise pattern, no handheld shake, no real photographed material. The tool's \"photographic texture / temporal noise\" evidence is rain, grass and foliage detail plus YouTube compression, not a camera sensor."
+   ],
+   "description": "Final locked side view at night in rain: the cruiser drives into the stump under the dead DON'T HIT THIS TREE sign, bounces, a hubcap rolls away and steam rises as the car settles.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Land the physical punchline on the last word and end without a card."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16, locked side-profile night shot, rain, a tilted red marquee sign and a stump at the left, white-green patrol SUV at the right edge, two large dark painted cloud shapes filling the sky.",
+    "video_prompt": "Locked camera; the SUV drives in from the right into the stump, the rear lifts and bounces, a hubcap pops off and rolls left, the headlight beam points up at the sign, steam rises, and the frame holds.",
+    "video_prompt_en": "Locked camera; the SUV drives in from the right into the stump, the rear lifts and bounces, a hubcap pops off and rolls left, the headlight beam points up at the sign, steam rises, and the frame holds."
+   },
+   "performance": null,
+   "aspects": {
+    "framing": {
+     "shot_size": "wide",
+     "camera_angle": "eye level, side profile",
+     "composition": "action band in the lower third, sky 70 %"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera, locked",
+     "lens": "long lens (flat perspective)",
+     "speed": "normal (30 fps render)"
+    },
+    "lighting": {
+     "location": "night, rain, rural road",
+     "key_light": "cool sky ambient + headlight cone",
+     "light_quality": "soft",
+     "fill_light": "none",
+     "rim_light": "red tail-light bloom",
+     "catchlight": "n/a (2D drawn eyes, no catchlights)",
+     "practicals": "headlight, tail lights",
+     "color_temp": "cool blue-violet",
+     "lighting_setup": "ambient + headlight"
+    },
+    "grade": {
+     "color_grade": "luma 0.21, p98 0.41 (lowest)"
+    }
+   },
+   "overlay_text": [
+    "just a",
+    "stump."
+   ]
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "virtual 3D cameras in a game-engine scene: eased push/pull/crane/orbit/truck moves, POV rigs inside the car, one locked long-lens final shot; no handheld",
+   "gear_guess": "real-time 3D engine (Unreal-like look: volumetric fog, rain particles, bloom) with 2D character cards; no physical camera"
+  },
+  "lighting": {
+   "lighting_overall": "motivated CG lighting: sun + sky by day, storm ambient with lightning, emissive neon/marquee bulbs, headlight cones in fog at night; in-shot relights (day to dusk f441-460, storm f892-905, dim f1588-1597)"
+  },
+  "grade": {
+   "grade_overall": "clean toon grade, lifted blacks; day luma 0.44-0.67, night luma 0.17-0.38 with p98 0.41-0.85 (darker than the guide); sat 0.18-0.42"
+  },
+  "editing": {
+   "editing": "20 shots (19 joins: 4 dissolves 3-8 f, 13 hard cuts, 1 pupil push-through 7 f, 1 wiper wipe 3 f); 9.4 s opening one-take; joins on word onsets (84 % within 2 f)"
+  },
+  "format": {
+   "format": "faceless 3D-animated story short with 2D cartoon characters, word-by-word captions and a single narrator"
+  }
+ },
+ "story": {
+  "summary": "An animated cartoon fable about a lone roadside tree that everyone crashes into, escalating through a warning sign, a profiteering tow driver and an axe-wielding sheriff, then revealing the real cause (target fixation) and proving it with a final crash into the stump.",
+  "hook": "0-4 s: the first words state a paradoxical rule (\"plant a tree beside an empty road and cars will hit it\") while the picture proves it at once: a tree drops from the sky next to the planter (f17-24) and an SUV swerves into it at 3.2 s (f97), all inside one continuous camera take.",
+  "highlights": [
+   "0-9.4 s: one 283-frame take with 9 eased camera beats, including a crane up to an aerial of the dead-straight road at 5-7.7 s, sells the \"only one tree\" premise without a single cut.",
+   "11.3 s and 24.7 s: facts are delivered as in-world props hit on the word: a crash-day counter flips 7 to 0, a radar sign lights \"15\" on the spoken \"15\" (0 f).",
+   "43.3-43.5 s: a crash push into the sheriff's eye turns his pupil into the window to the next scene (TARGET FIXATION sign), so the reveal arrives through the character.",
+   "58.0-58.1 s: the windshield wiper, planted three times before, wipes the tree away to a stump just before \"it's just a stump\", and the final crash lands on the last word with no end card."
+  ]
+ },
+ "cast": {
+  "style": "Stylised game-engine 3D sets (clean CG geometry, stylised grass and foliage, painted bark, painted cloud cards) with flat 2D drawn cartoon characters (round white heads, dark monoline outlines, bean/stick bodies); day exteriors bright and clean, night storm sequence dark blue-violet with warm neon.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "the planter",
+    "kind": "cartoon",
+    "look": "round white head, red-white trucker cap, brown hair tuft, teal jacket with buttons, narrow capsule body (~50 % head width), stick limbs",
+    "role": "demonstrates the opening rule",
+    "voice": "none (narrated)",
+    "shots": [
+     1
+    ]
+   },
+   {
+    "id": "B",
+    "name": "the tow-truck guy / mechanic",
+    "kind": "cartoon",
+    "look": "round white head, red-white trucker cap, teal bowling shirt, bean body ~70 % head width, noodle limbs; sunglasses in shot 4",
+    "role": "profiteer whose business depends on the crashes; later repairs the cruiser",
+    "voice": "none",
+    "shots": [
+     4,
+     5,
+     10,
+     11
+    ]
+   },
+   {
+    "id": "C",
+    "name": "the worker",
+    "kind": "cartoon",
+    "look": "orange hard hat, green shirt, tool belt",
+    "role": "nails up the arrow sign",
+    "voice": "none",
+    "shots": [
+     3
+    ]
+   },
+   {
+    "id": "D",
+    "name": "the official",
+    "kind": "cartoon",
+    "look": "white helmet, yellow hi-vis vest, thin stick legs",
+    "role": "presents the warning sign",
+    "voice": "none",
+    "shots": [
+     3
+    ]
+   },
+   {
+    "id": "E",
+    "name": "the sheriff",
+    "kind": "cartoon",
+    "look": "round white head, brown campaign/cowboy hat with gold aviators on the brim, thick brown mustache, khaki/olive shirt with badge, capsule torso ~80 % head width, bowed noodle legs",
+    "role": "authority who crashes, chops the tree down, crashes again",
+    "voice": "none",
+    "shots": [
+     5,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     17,
+     18,
+     19
+    ]
+   },
+   {
+    "id": "F",
+    "name": "the power-walker",
+    "kind": "cartoon",
+    "look": "purple tracksuit with white stripes, teal visor",
+    "role": "shows how slow the sheriff drives",
+    "voice": "none",
+    "shots": [
+     7
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "straight rural two-lane road with a lone roadside oak, fence and wheat fields",
+    "when": "day, dusk, storm",
+    "look": "bright stylised CG, painted bark, two-tone leaf masses",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     8,
+     9,
+     10,
+     12,
+     13
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "small-town main street with sheriff's office",
+    "when": "day",
+    "look": "clean box buildings, tiled brick, glossy cars",
+    "shots": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "S3",
+    "where": "garage",
+    "when": "day interior",
+    "look": "cinder-block, fluorescent, near-photoreal CG",
+    "shots": [
+     11
+    ]
+   },
+   {
+    "id": "S4",
+    "where": "same road at night in rain, inside and outside the cruiser",
+    "when": "night storm",
+    "look": "dark blue-violet, fog, warm neon accents",
+    "shots": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "DAYS SINCE LAST CRASH counter sign",
+    "note": "split-flap digit 7 to 0",
+    "shots": [
+     2,
+     3
+    ]
+   },
+   {
+    "name": "DON'T HIT THIS TREE marquee arrow sign",
+    "note": "red-cream bulb-lit arrow; lit by day, neon at night, dead after the wipe",
+    "shots": [
+     3,
+     4,
+     8,
+     9,
+     10,
+     13,
+     16,
+     18,
+     19
+    ]
+   },
+   {
+    "name": "TREE TOWING / CASH ONLY tow truck and lawn chair",
+    "note": "profiteer gag",
+    "shots": [
+     4,
+     9,
+     10
+    ]
+   },
+   {
+    "name": "YOUR SPEED radar sign",
+    "note": "LED 15",
+    "shots": [
+     7
+    ]
+   },
+   {
+    "name": "sheriff cruiser",
+    "note": "white SUV with red stripe in shot 6, green-white SHERIFF SUV from shot 7 on (model swap)",
+    "shots": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     15,
+     19
+    ]
+   },
+   {
+    "name": "axe",
+    "note": "flies into the sheriff's hand",
+    "shots": [
+     9,
+     10
+    ]
+   },
+   {
+    "name": "TARGET FIXATION overhead sign",
+    "note": "letters glow on the words",
+    "shots": [
+     14
+    ]
+   },
+   {
+    "name": "TIMBER tree air freshener",
+    "note": "pun detail",
+    "shots": [
+     17
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": false,
+    "what": "in-world detail: dashboard / interior of the 3D cruiser (green turtle toy) seen through the camera move, not a sticker"
+   },
+   {
+    "id": "sticker_02",
+    "is_overlay": false,
+    "what": "in-world sun dot and god-ray sky hole of the 3D scene, not a sticker"
+   }
+  ],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_002",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_003",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_004",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_005",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_006",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_007",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_008",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_009",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_010",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_011",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_012",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_013",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_014",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_015",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_016",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_017",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_018",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_019",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_020",
+    "kind": "scene"
+   },
+   {
+    "id": "text_021",
+    "kind": "scene"
+   },
+   {
+    "id": "text_022",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_023",
+    "kind": "scene"
+   },
+   {
+    "id": "text_024",
+    "kind": "scene"
+   },
+   {
+    "id": "text_025",
+    "kind": "scene"
+   },
+   {
+    "id": "text_026",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_027",
+    "kind": "scene"
+   },
+   {
+    "id": "text_028",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_029",
+    "kind": "scene"
+   },
+   {
+    "id": "text_030",
+    "kind": "scene"
+   },
+   {
+    "id": "text_031",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_032",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_033",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_034",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_035",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_036",
+    "kind": "scene"
+   },
+   {
+    "id": "text_037",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_038",
+    "kind": "scene"
+   },
+   {
+    "id": "text_039",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_040",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_041",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_042",
+    "kind": "scene"
+   },
+   {
+    "id": "text_043",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_044",
+    "kind": "scene"
+   },
+   {
+    "id": "text_045",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_046",
+    "kind": "scene"
+   },
+   {
+    "id": "text_047",
+    "kind": "scene"
+   },
+   {
+    "id": "text_048",
+    "kind": "scene"
+   },
+   {
+    "id": "text_049",
+    "kind": "scene"
+   },
+   {
+    "id": "text_050",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_051",
+    "kind": "scene"
+   },
+   {
+    "id": "text_052",
+    "kind": "scene"
+   },
+   {
+    "id": "text_054",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_053",
+    "kind": "scene"
+   },
+   {
+    "id": "text_055",
+    "kind": "scene"
+   },
+   {
+    "id": "text_056",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_057",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_058",
+    "kind": "scene"
+   },
+   {
+    "id": "text_059",
+    "kind": "scene"
+   },
+   {
+    "id": "text_060",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_061",
+    "kind": "scene"
+   },
+   {
+    "id": "text_062",
+    "kind": "scene"
+   },
+   {
+    "id": "text_063",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_064",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_065",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_066",
+    "kind": "scene"
+   },
+   {
+    "id": "text_067",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_068",
+    "kind": "scene"
+   },
+   {
+    "id": "text_069",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_070",
+    "kind": "scene"
+   },
+   {
+    "id": "text_071",
+    "kind": "scene"
+   },
+   {
+    "id": "text_072",
+    "kind": "scene"
+   },
+   {
+    "id": "text_073",
+    "kind": "scene"
+   },
+   {
+    "id": "text_074",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_075",
+    "kind": "scene"
+   },
+   {
+    "id": "text_076",
+    "kind": "scene"
+   },
+   {
+    "id": "text_077",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_078",
+    "kind": "scene"
+   },
+   {
+    "id": "text_079",
+    "kind": "scene"
+   },
+   {
+    "id": "text_080",
+    "kind": "subtitle"
+   }
+  ],
+  "missed": []
+ }
+}

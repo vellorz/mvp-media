@@ -1,0 +1,1431 @@
+{
+ "video": "12_0m6G8pDtzNs",
+ "range": [
+  364,
+  726
+ ],
+ "frames_viewed": 363,
+ "sheets_opened": [
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg",
+  "sheet_f0433-0456.jpg",
+  "sheet_f0457-0480.jpg",
+  "sheet_f0481-0504.jpg",
+  "sheet_f0505-0528.jpg",
+  "sheet_f0529-0552.jpg",
+  "sheet_f0553-0576.jpg",
+  "sheet_f0577-0600.jpg",
+  "sheet_f0601-0624.jpg",
+  "sheet_f0625-0648.jpg",
+  "sheet_f0649-0672.jpg",
+  "sheet_f0673-0696.jpg",
+  "sheet_f0697-0720.jpg",
+  "sheet_f0721-0744.jpg",
+  "sheet_f0745-0768.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 412,
+   "len_f": 5,
+   "type": "dissolve",
+   "bridge": "none [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 483,
+   "len_f": 5,
+   "type": "dissolve",
+   "bridge": "boss at centre x (same subject), door to door",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 523,
+   "len_f": 4,
+   "type": "match dissolve",
+   "bridge": "taped empty desk",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 576,
+   "len_f": 4,
+   "type": "match dissolve",
+   "bridge": "phone at frame centre (desk to chest) / round head over phone spot",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 602,
+   "len_f": 5,
+   "type": "dissolve",
+   "bridge": "round head to two round heads [uncertain]",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 641,
+   "len_f": 7,
+   "type": "dissolve",
+   "bridge": "none (palette flip warm to white/blue)",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 364,
+   "end_frame": 411,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 48,
+   "depth_layers": 3,
+   "parallax_ratio": 2.1
+  },
+  {
+   "start_frame": 417,
+   "end_frame": 482,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 66,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 488,
+   "end_frame": 522,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 35,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 527,
+   "end_frame": 575,
+   "complete_in_range": true,
+   "hold_frames": 1,
+   "moving_frames": 48,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 580,
+   "end_frame": 601,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 22,
+   "depth_layers": 2,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 607,
+   "end_frame": 640,
+   "complete_in_range": true,
+   "hold_frames": 0,
+   "moving_frames": 34,
+   "depth_layers": 2,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 648,
+   "end_frame": 726,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 79,
+   "depth_layers": 4,
+   "parallax_ratio": 5.0
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 364,
+   "start_f": 364,
+   "end_f": 393,
+   "type": "truck right + tilt up (compound, slight pull-back)",
+   "scale_ratio": 0.962,
+   "pan_pct_w": -9.7,
+   "tilt_pct_w": 7.1,
+   "easing": "linear",
+   "follows": "C2 entry (partial)"
+  },
+  {
+   "shot_start": 364,
+   "start_f": 394,
+   "end_f": 411,
+   "type": "push-in + slowing truck",
+   "scale_ratio": 1.061,
+   "pan_pct_w": -5.6,
+   "tilt_pct_w": 1.6,
+   "easing": "ease-out (decelerating into join)",
+   "follows": null
+  },
+  {
+   "shot_start": 417,
+   "start_f": 417,
+   "end_f": 482,
+   "type": "tilt down + push-in (compound)",
+   "scale_ratio": 1.308,
+   "pan_pct_w": -1.2,
+   "tilt_pct_w": -17.1,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 488,
+   "start_f": 488,
+   "end_f": 522,
+   "type": "push-in",
+   "scale_ratio": 1.197,
+   "pan_pct_w": -0.8,
+   "tilt_pct_w": 2.6,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 527,
+   "start_f": 528,
+   "end_f": 575,
+   "type": "push-in + tilt (hit push)",
+   "scale_ratio": 3.216,
+   "pan_pct_w": 0.0,
+   "tilt_pct_w": -7.2,
+   "easing": "ease-in",
+   "follows": null
+  },
+  {
+   "shot_start": 580,
+   "start_f": 580,
+   "end_f": 601,
+   "type": "push-in",
+   "scale_ratio": 1.106,
+   "pan_pct_w": 0.2,
+   "tilt_pct_w": 1.3,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 607,
+   "start_f": 607,
+   "end_f": 640,
+   "type": "push-in (top-down)",
+   "scale_ratio": 1.188,
+   "pan_pct_w": 0.0,
+   "tilt_pct_w": 0.3,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 648,
+   "start_f": 648,
+   "end_f": 709,
+   "type": "POV forward dolly + pan right, sine walk bob 15 f/step",
+   "scale_ratio": 1.513,
+   "pan_pct_w": -21.3,
+   "tilt_pct_w": 9.7,
+   "easing": "linear",
+   "follows": "POV (held mug screen-locked)"
+  },
+  {
+   "shot_start": 648,
+   "start_f": 710,
+   "end_f": 726,
+   "type": "tilt down + push-in toward raised phone (continues past range)",
+   "scale_ratio": 1.474,
+   "pan_pct_w": -1.6,
+   "tilt_pct_w": -10.5,
+   "easing": "ease-in",
+   "follows": "POV phone"
+  }
+ ],
+ "characters": [
+  {
+   "label": "C1 desk slacker",
+   "first_frame": 337,
+   "measure_frame": 400,
+   "H_px": 203,
+   "head_aspect": 1.06,
+   "outline_px": 16,
+   "torso_h_H": 0.98,
+   "torso_w_H": 0.91,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "jointed 2-segment",
+   "leg_class": "jointed 2-segment",
+   "arm_thick_px": 17,
+   "hand_pct_H": 15,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + gloss stripe on shirt, takes scene light; outline 16 px left / 5-6 px right",
+   "palette": {
+    "head": "#fed78a",
+    "outline": "#2b1311",
+    "torso": "#15b0a2",
+    "legs": "#2b1311"
+   }
+  },
+  {
+   "label": "C2 office worker (you)",
+   "first_frame": 366,
+   "measure_frame": 590,
+   "H_px": 738,
+   "head_aspect": 0.98,
+   "outline_px": 60,
+   "torso_h_H": 1.08,
+   "torso_w_H": 0.79,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": 20,
+   "hand_pct_H": 13,
+   "foot_pct_H": 26,
+   "eye_size_pct_H": 14.8,
+   "eye_spacing_pct_H": 30,
+   "fingers": false,
+   "shading": "flat + lilac gradient on shadow side + gloss stripes; crescent outline 18 px thin / 60 px thick at CU (f590); torso/limb values from f400 (H 306)",
+   "palette": {
+    "head": "#cfd3de",
+    "outline": "#201825",
+    "torso": "#3c8bea",
+    "legs": "#3b3456"
+   }
+  },
+  {
+   "label": "C3 boss",
+   "first_frame": 412,
+   "measure_frame": 432,
+   "H_px": 423,
+   "head_aspect": 0.92,
+   "outline_px": 26,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle [uncertain]",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": 13,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat; outline 9 px left / 26 px right; yellow mitten hands",
+   "palette": {
+    "head": "#e8e6e7",
+    "outline": "#1e141c",
+    "torso": "#261829",
+    "legs": "#1e141c"
+   }
+  },
+  {
+   "label": "C4 purple coworker (glasses)",
+   "first_frame": 644,
+   "measure_frame": 690,
+   "H_px": 296,
+   "head_aspect": 0.91,
+   "outline_px": 17,
+   "torso_h_H": 0.91,
+   "torso_w_H": 0.72,
+   "leg_len_H": 1.3,
+   "total_h_H": 3.24,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": 20,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat + gloss stripe; outline 5-6 px left / 17 px right",
+   "palette": {
+    "head": "#f2f2f2",
+    "outline": "#342b2e",
+    "torso": "#af73f7",
+    "legs": "#342b2e"
+   }
+  },
+  {
+   "label": "C5 green-shirt sunbather (same as C1 [uncertain])",
+   "first_frame": 602,
+   "measure_frame": 624,
+   "H_px": null,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "hidden",
+   "leg_class": "rigid card",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat, top-down, sunglasses",
+   "palette": {
+    "head": "#fed78a",
+    "outline": "#2b1311",
+    "torso": "#3cb04a",
+    "legs": "#2b1311"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 364,
+   "character": "C2",
+   "class": "walk",
+   "start_f": 366,
+   "end_f": 378,
+   "anticipation_f": 0,
+   "travel_f": 12,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": 9,
+   "poses_per_step": 2,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "enters from right edge; body slides smoothly while 2 leg drawings swap; cadence [uncertain], partly off-frame"
+  },
+  {
+   "shot_start": 364,
+   "character": "C2",
+   "class": "react (body)",
+   "start_f": 379,
+   "end_f": 391,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 37,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "lean toward C1 to peek at phone: travel 379-381, held 381-385, return 386-390, first held 391; tilt estimated 35-40"
+  },
+  {
+   "shot_start": 364,
+   "character": "C1",
+   "class": "other: show phone",
+   "start_f": 385,
+   "end_f": 391,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 1,
+   "motion_type": "redraw",
+   "elbow_deg": 90,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "phone rotated through 5 drawings in 5 f to show beach screen on 'vacation.' (385); elbow estimated"
+  },
+  {
+   "shot_start": 364,
+   "character": "C2",
+   "class": "turn",
+   "start_f": 373,
+   "end_f": 373,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head 3/4 to front"
+  },
+  {
+   "shot_start": 417,
+   "character": "C3",
+   "class": "other: open gift box (front panel drop)",
+   "start_f": 460,
+   "end_f": 463,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "on 'nothing.' (461)"
+  },
+  {
+   "shot_start": 417,
+   "character": "C3",
+   "class": "lift",
+   "start_f": 463,
+   "end_f": 467,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "lid lifted up-right by both yellow mitten hands, held 467-482"
+  },
+  {
+   "shot_start": 488,
+   "character": "C2",
+   "class": "sit",
+   "start_f": 490,
+   "end_f": 493,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "back-view rigid slide down 325 px (0.58 FG head width), steps 59/98/107/61 px ease-in-out; word 'sit' 487"
+  },
+  {
+   "shot_start": 488,
+   "character": "C3",
+   "class": "talk-gesture",
+   "start_f": 488,
+   "end_f": 512,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm out palm-up 488-498, change 499-500, out 501-510, down by 512 [uncertain, small figure]"
+  },
+  {
+   "shot_start": 648,
+   "character": "C4 purple",
+   "class": "turn",
+   "start_f": 682,
+   "end_f": 682,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "back to front in 1 f on 'starts' (682)"
+  },
+  {
+   "shot_start": 648,
+   "character": "C4 white-shirt",
+   "class": "turn",
+   "start_f": 693,
+   "end_f": 697,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "head snap 693 then torso rotates 693-697; 'staring' 692"
+  },
+  {
+   "shot_start": 648,
+   "character": "C4 green",
+   "class": "turn",
+   "start_f": 709,
+   "end_f": 709,
+   "anticipation_f": 0,
+   "travel_f": 1,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "back to front with glasses; 'you' 709"
+  },
+  {
+   "shot_start": 648,
+   "character": "POV (C2)",
+   "class": "walk",
+   "start_f": 648,
+   "end_f": 713,
+   "anticipation_f": 0,
+   "travel_f": 65,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "cycle",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": 15,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "first-person walk: held mug bob sine, 27 px p-p vertical, 30 f / 12 px lateral sway"
+  },
+  {
+   "shot_start": 648,
+   "character": "POV (C2)",
+   "class": "drop",
+   "start_f": 714,
+   "end_f": 719,
+   "anticipation_f": 0,
+   "travel_f": 5,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "mug hand lowers out of frame, accelerating (11.4 H/s2)"
+  },
+  {
+   "shot_start": 648,
+   "character": "POV (C2)",
+   "class": "lift",
+   "start_f": 713,
+   "end_f": 726,
+   "anticipation_f": 0,
+   "travel_f": 13,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "phone raised from below frame toward camera, continues past range"
+  }
+ ],
+ "holds": [
+  {
+   "character": "C1",
+   "start_f": 364,
+   "end_f": 384
+  },
+  {
+   "character": "C1",
+   "start_f": 391,
+   "end_f": 411
+  },
+  {
+   "character": "C2",
+   "start_f": 391,
+   "end_f": 411
+  },
+  {
+   "character": "C3",
+   "start_f": 417,
+   "end_f": 459
+  },
+  {
+   "character": "C3",
+   "start_f": 467,
+   "end_f": 482
+  },
+  {
+   "character": "C2",
+   "start_f": 494,
+   "end_f": 522
+  },
+  {
+   "character": "C3",
+   "start_f": 512,
+   "end_f": 522
+  },
+  {
+   "character": "C2",
+   "start_f": 580,
+   "end_f": 601
+  },
+  {
+   "character": "C2",
+   "start_f": 607,
+   "end_f": 640
+  },
+  {
+   "character": "C5",
+   "start_f": 607,
+   "end_f": 640
+  },
+  {
+   "character": "C4 purple",
+   "start_f": 648,
+   "end_f": 681
+  },
+  {
+   "character": "C4 purple",
+   "start_f": 683,
+   "end_f": 726
+  },
+  {
+   "character": "C4 white-shirt",
+   "start_f": 648,
+   "end_f": 692
+  },
+  {
+   "character": "C4 white-shirt",
+   "start_f": 697,
+   "end_f": 726
+  },
+  {
+   "character": "C4 yellow",
+   "start_f": 648,
+   "end_f": 699
+  },
+  {
+   "character": "C4 yellow",
+   "start_f": 700,
+   "end_f": 726
+  },
+  {
+   "character": "C4 green",
+   "start_f": 648,
+   "end_f": 708
+  },
+  {
+   "character": "C4 green",
+   "start_f": 709,
+   "end_f": 726
+  }
+ ],
+ "faces": [
+  {
+   "character": "C1",
+   "frame": 364,
+   "expression": "smug half-lid"
+  },
+  {
+   "character": "C1",
+   "frame": 378,
+   "expression": "half-close"
+  },
+  {
+   "character": "C1",
+   "frame": 379,
+   "expression": "eyes closed content"
+  },
+  {
+   "character": "C1",
+   "frame": 381,
+   "expression": "half-lid"
+  },
+  {
+   "character": "C1",
+   "frame": 383,
+   "expression": "dot eyes smile"
+  },
+  {
+   "character": "C2",
+   "frame": 369,
+   "expression": "3/4 suspicious half-lid"
+  },
+  {
+   "character": "C2",
+   "frame": 373,
+   "expression": "front half-lid"
+  },
+  {
+   "character": "C2",
+   "frame": 378,
+   "expression": "smug squint"
+  },
+  {
+   "character": "C2",
+   "frame": 380,
+   "expression": "dot eyes smile"
+  },
+  {
+   "character": "C2",
+   "frame": 394,
+   "expression": "blink half"
+  },
+  {
+   "character": "C2",
+   "frame": 395,
+   "expression": "blink closed"
+  },
+  {
+   "character": "C2",
+   "frame": 396,
+   "expression": "blink half"
+  },
+  {
+   "character": "C2",
+   "frame": 397,
+   "expression": "smile"
+  },
+  {
+   "character": "C3",
+   "frame": 417,
+   "expression": "^^ open laugh"
+  },
+  {
+   "character": "C3",
+   "frame": 419,
+   "expression": "^^ small smile"
+  },
+  {
+   "character": "C3",
+   "frame": 420,
+   "expression": "^^ teeth line"
+  },
+  {
+   "character": "C3",
+   "frame": 422,
+   "expression": "^^ open laugh"
+  },
+  {
+   "character": "C3",
+   "frame": 428,
+   "expression": "^^ teeth"
+  },
+  {
+   "character": "C3",
+   "frame": 429,
+   "expression": "^^ gritted teeth grin (held to 456)"
+  },
+  {
+   "character": "C3",
+   "frame": 457,
+   "expression": "^^ open smile"
+  },
+  {
+   "character": "C3",
+   "frame": 458,
+   "expression": "^^ open teeth"
+  },
+  {
+   "character": "C3",
+   "frame": 462,
+   "expression": "^^ small teeth"
+  },
+  {
+   "character": "C3",
+   "frame": 465,
+   "expression": "^^ gritted"
+  },
+  {
+   "character": "C3",
+   "frame": 466,
+   "expression": "^^ open O laugh"
+  },
+  {
+   "character": "C3",
+   "frame": 469,
+   "expression": "^^ open"
+  },
+  {
+   "character": "C3",
+   "frame": 470,
+   "expression": "^^ wide teeth grin (held to 480)"
+  },
+  {
+   "character": "C3",
+   "frame": 481,
+   "expression": "^^ open"
+  },
+  {
+   "character": "C3",
+   "frame": 482,
+   "expression": "^^ gritted"
+  },
+  {
+   "character": "C3",
+   "frame": 489,
+   "expression": "gritted"
+  },
+  {
+   "character": "C3",
+   "frame": 490,
+   "expression": "open teeth"
+  },
+  {
+   "character": "C3",
+   "frame": 493,
+   "expression": "open smile"
+  },
+  {
+   "character": "C3",
+   "frame": 494,
+   "expression": "wide O"
+  },
+  {
+   "character": "C3",
+   "frame": 495,
+   "expression": "teeth"
+  },
+  {
+   "character": "C3",
+   "frame": 499,
+   "expression": "O"
+  },
+  {
+   "character": "C3",
+   "frame": 500,
+   "expression": "teeth"
+  },
+  {
+   "character": "C3",
+   "frame": 512,
+   "expression": "teeth grin (held to 519)"
+  },
+  {
+   "character": "C3",
+   "frame": 520,
+   "expression": "gritted"
+  },
+  {
+   "character": "C2",
+   "frame": 580,
+   "expression": "O-eyes + wavy mouth (stunned)"
+  },
+  {
+   "character": "C2",
+   "frame": 582,
+   "expression": "O-eyes + teeth grin"
+  },
+  {
+   "character": "C2",
+   "frame": 583,
+   "expression": "dot eyes + wide teeth grin"
+  },
+  {
+   "character": "cat figurine",
+   "frame": 658,
+   "expression": "^^ to O-eyes stare"
+  },
+  {
+   "character": "C4 purple",
+   "frame": 682,
+   "expression": "stern + glasses (front)"
+  },
+  {
+   "character": "C4 white-shirt",
+   "frame": 693,
+   "expression": "O-eyes worried"
+  },
+  {
+   "character": "C4 yellow",
+   "frame": 700,
+   "expression": "^^ to O-eyes"
+  },
+  {
+   "character": "C4 green",
+   "frame": 709,
+   "expression": "glasses neutral (front)"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "C3",
+   "start_f": 416,
+   "end_f": 428,
+   "frames_per_shape": 2.2
+  },
+  {
+   "character": "C3",
+   "start_f": 457,
+   "end_f": 469,
+   "frames_per_shape": 2.2
+  },
+  {
+   "character": "C3",
+   "start_f": 488,
+   "end_f": 511,
+   "frames_per_shape": 2.5
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 417,
+   "object": "gift box front panel",
+   "class": "rigid rotate",
+   "start_f": 460,
+   "end_f": 462,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 417,
+   "object": "gift box lid",
+   "class": "rigid rotate",
+   "start_f": 463,
+   "end_f": 466,
+   "easing": "ease-out [uncertain]",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 17.5,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 417,
+   "object": "moth (flat 2D)",
+   "class": "float/bob",
+   "start_f": 465,
+   "end_f": 480,
+   "easing": "ease-out",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 2,
+   "fall_samples": [
+    [
+     465,
+     1106
+    ],
+    [
+     466,
+     1082
+    ],
+    [
+     467,
+     1051
+    ],
+    [
+     468,
+     1021
+    ],
+    [
+     469,
+     989
+    ],
+    [
+     470,
+     960
+    ],
+    [
+     471,
+     934
+    ],
+    [
+     472,
+     918
+    ]
+   ]
+  },
+  {
+   "shot_start": 527,
+   "object": "phone screen (payroll notification)",
+   "class": "scale pop",
+   "start_f": 545,
+   "end_f": 545,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 527,
+   "object": "POV arms at bottom edge",
+   "class": "rigid translate",
+   "start_f": 541,
+   "end_f": 561,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 648,
+   "object": "KEN mug (held, POV)",
+   "class": "float/bob",
+   "start_f": 648,
+   "end_f": 713,
+   "easing": "sine",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": 15,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 648,
+   "object": "KEN mug lowering out",
+   "class": "fall",
+   "start_f": 714,
+   "end_f": 719,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     714,
+     1421
+    ],
+    [
+     715,
+     1447
+    ],
+    [
+     716,
+     1503
+    ],
+    [
+     717,
+     1589
+    ],
+    [
+     718,
+     1699
+    ],
+    [
+     719,
+     1818
+    ]
+   ]
+  },
+  {
+   "shot_start": 648,
+   "object": "maneki-neko cat figurine eyes",
+   "class": "scale pop",
+   "start_f": 658,
+   "end_f": 658,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 361,
+   "off": 373,
+   "text": "his phone"
+  },
+  {
+   "on": 374,
+   "off": 377,
+   "text": "like"
+  },
+  {
+   "on": 378,
+   "off": 385,
+   "text": "he's on"
+  },
+  {
+   "on": 386,
+   "off": 405,
+   "text": "vacation."
+  },
+  {
+   "on": 406,
+   "off": 415,
+   "text": "Your new"
+  },
+  {
+   "on": 416,
+   "off": 430,
+   "text": "job,"
+  },
+  {
+   "on": 431,
+   "off": 441,
+   "text": "your boss"
+  },
+  {
+   "on": 442,
+   "off": 454,
+   "text": "says,"
+  },
+  {
+   "on": 455,
+   "off": 460,
+   "text": "is"
+  },
+  {
+   "on": 461,
+   "off": 478,
+   "text": "nothing."
+  },
+  {
+   "on": 479,
+   "off": 486,
+   "text": "Just"
+  },
+  {
+   "on": 487,
+   "off": 491,
+   "text": "sit"
+  },
+  {
+   "on": 492,
+   "off": 495,
+   "text": "here"
+  },
+  {
+   "on": 496,
+   "off": 503,
+   "text": "until"
+  },
+  {
+   "on": 504,
+   "off": 522,
+   "text": "six and"
+  },
+  {
+   "on": 523,
+   "off": 526,
+   "text": "you're"
+  },
+  {
+   "on": 527,
+   "off": 541,
+   "text": "thinking,"
+  },
+  {
+   "on": 542,
+   "off": 555,
+   "text": "Wait,"
+  },
+  {
+   "on": 556,
+   "off": 561,
+   "text": "I'm"
+  },
+  {
+   "on": 562,
+   "off": 567,
+   "text": "getting"
+  },
+  {
+   "on": 568,
+   "off": 577,
+   "text": "paid"
+  },
+  {
+   "on": 578,
+   "off": 582,
+   "text": "for"
+  },
+  {
+   "on": 583,
+   "off": 594,
+   "text": "this."
+  },
+  {
+   "on": 595,
+   "off": 600,
+   "text": "At"
+  },
+  {
+   "on": 601,
+   "off": 615,
+   "text": "first"
+  },
+  {
+   "on": 616,
+   "off": 623,
+   "text": "it's"
+  },
+  {
+   "on": 624,
+   "off": 646,
+   "text": "paradise."
+  },
+  {
+   "on": 647,
+   "off": 660,
+   "text": "Then"
+  },
+  {
+   "on": 661,
+   "off": 682,
+   "text": "your coworkers"
+  },
+  {
+   "on": 683,
+   "off": 690,
+   "text": "start"
+  },
+  {
+   "on": 691,
+   "off": 704,
+   "text": "staring"
+  },
+  {
+   "on": 705,
+   "off": 717,
+   "text": "when you walk"
+  },
+  {
+   "on": 718,
+   "off": 732,
+   "text": "past"
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 366,
+   "what": "C2 footsteps walk-in (366-378) [picture only]"
+  },
+  {
+   "frame": 379,
+   "what": "C2 lean-in whoosh [picture only]"
+  },
+  {
+   "frame": 385,
+   "what": "phone flip swish (385-390) [picture only]"
+  },
+  {
+   "frame": 460,
+   "what": "gift box front panel drops [picture only]"
+  },
+  {
+   "frame": 463,
+   "what": "box lid pops up [picture only]"
+  },
+  {
+   "frame": 465,
+   "what": "moth flutters out (465-480) [picture only]"
+  },
+  {
+   "frame": 490,
+   "what": "C2 sits, thump at 493 [picture only]"
+  },
+  {
+   "frame": 545,
+   "what": "phone payroll notification lights up [picture only]"
+  },
+  {
+   "frame": 546,
+   "what": "hit push whoosh, peak 566 [picture only]"
+  },
+  {
+   "frame": 653,
+   "what": "POV footsteps every 15 f (653,668,683,698,713) [picture only]"
+  },
+  {
+   "frame": 658,
+   "what": "cat figurine eyes snap to stare [picture only]"
+  },
+  {
+   "frame": 682,
+   "what": "purple coworker turns to stare [picture only]"
+  },
+  {
+   "frame": 693,
+   "what": "white-shirt coworker turns to stare [picture only]"
+  },
+  {
+   "frame": 700,
+   "what": "yellow coworker stares [picture only]"
+  },
+  {
+   "frame": 709,
+   "what": "green coworker turns to stare [picture only]"
+  },
+  {
+   "frame": 713,
+   "what": "phone raised into view whoosh (713-726) [picture only]"
+  }
+ ]
+}

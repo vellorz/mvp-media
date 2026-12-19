@@ -1,0 +1,17 @@
+s1 64 focal [('s61', 1.019, 1.008, 5), ('s62', 1.389, 1.3766, 6), ('s63', 1.852, 1.8317, 5), ('s64', 1.019, 1.008, 7), ('s65', 1.389, 1.3766, 13), ('s66', 1.852, 1.8799, 7), ('s67', 1.019, 1.008, 8), ('s68', 1.389, 1.3766, 3)]
+  scale        n= 64 ok= 36 rate= 56.2 pass=False
+  roll         n= 64 ok= 43 rate= 67.2 pass=False
+  pan          n= 64 ok= 32 rate= 50.0 pass=False
+  tilt         n= 64 ok= 54 rate= 84.4 pass=False
+  ranking      n= 48 ok= 29 rate= 60.4 pass=False
+  parallax     n= 64 ok= 17 rate= 26.6 pass=False
+  far.dx       n= 64 ok= 32 rate= 50.0 pass=False
+  far.dy       n= 64 ok= 54 rate= 84.4 pass=False
+  far.scale    n= 64 ok= 39 rate= 60.9 pass=False
+  char.dx      n= 64 ok= 31 rate= 48.4 pass=False
+  char.dy      n= 64 ok= 60 rate= 93.8 pass=True
+  char.scale   n= 64 ok= 36 rate= 56.2 pass=False
+  near.dx      n= 64 ok= 16 rate= 25.0 pass=False
+  near.dy      n= 64 ok= 40 rate= 62.5 pass=False
+  near.scale   n= 64 ok= 23 rate= 35.9 pass=False
+  ease         n= 64 ok= 48 rate= 75.0 pass=False

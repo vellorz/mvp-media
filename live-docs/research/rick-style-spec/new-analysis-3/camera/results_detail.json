@@ -1,0 +1,785 @@
+{
+ "rows": [
+  {
+   "field": "camera (far band T, method 3).scale",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 135,
+   "rate_v3": 45.8,
+   "rate_v4": 70.3,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "camera (far band T, method 3).pan",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 149,
+   "rate_v3": 59.9,
+   "rate_v4": 77.6,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "camera (far band T, method 3).tilt",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 145,
+   "rate_v3": 54.2,
+   "rate_v4": 75.5,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "camera (far band T, method 3).roll",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 119,
+   "rate_v3": null,
+   "rate_v4": 62.0,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "character plane (band M, method 3).scale",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 133,
+   "rate_v3": 43.8,
+   "rate_v4": 69.3,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "character plane (band M, method 3).pan",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 150,
+   "rate_v3": 59.4,
+   "rate_v4": 78.1,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "character plane (band M, method 3).tilt",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 148,
+   "rate_v3": 59.9,
+   "rate_v4": 77.1,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "character plane (band M, method 3).roll",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 117,
+   "rate_v3": null,
+   "rate_v4": 60.9,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "near band (B, method 3).scale",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 116,
+   "rate_v3": 37.5,
+   "rate_v4": 60.4,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "near band (B, method 3).pan",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 117,
+   "rate_v3": 49.5,
+   "rate_v4": 60.9,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "near band (B, method 3).tilt",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 125,
+   "rate_v3": 47.4,
+   "rate_v4": 65.1,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "near band (B, method 3).roll",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 94,
+   "rate_v3": null,
+   "rate_v4": 49.0,
+   "status": "uncertain",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "type (v3 rule on band T)",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 166,
+   "rate_v3": 86.5,
+   "rate_v4": 86.5,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "peak speed frame +-2 f",
+   "pair": "L-D",
+   "n": 129,
+   "agree_v4": 110,
+   "rate_v3": null,
+   "rate_v4": 85.3,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "ease class",
+   "pair": "L-D",
+   "n": 192,
+   "agree_v4": 179,
+   "rate_v3": 92.7,
+   "rate_v4": 93.2,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "speed profile r >= 0.9",
+   "pair": "L-D",
+   "n": 129,
+   "agree_v4": 118,
+   "rate_v3": null,
+   "rate_v4": 91.5,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "layer ranking (band moving most)",
+   "pair": "L-D",
+   "n": 190,
+   "agree_v4": 167,
+   "rate_v3": null,
+   "rate_v4": 87.9,
+   "status": "guidance",
+   "note": "fixed v3 move list"
+  },
+  {
+   "field": "own-segmentation start",
+   "pair": "L-D.T3",
+   "n": 165,
+   "agree_v4": 161,
+   "rate_v3": 97.6,
+   "rate_v4": 97.6,
+   "status": "guidance",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation end",
+   "pair": "L-D.T3",
+   "n": 165,
+   "agree_v4": 151,
+   "rate_v3": 91.5,
+   "rate_v4": 91.5,
+   "status": "guidance",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation hold_share",
+   "pair": "L-D.T3",
+   "n": 129,
+   "agree_v4": 121,
+   "rate_v3": 93.8,
+   "rate_v4": 93.8,
+   "status": "guidance",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation n_moves",
+   "pair": "L-D.T3",
+   "n": 129,
+   "agree_v4": 119,
+   "rate_v3": 92.2,
+   "rate_v4": 92.2,
+   "status": "guidance",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation T3.scale",
+   "pair": "L-D.T3",
+   "n": 165,
+   "agree_v4": 110,
+   "rate_v3": 38.8,
+   "rate_v4": 66.7,
+   "status": "uncertain",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation T3.pan",
+   "pair": "L-D.T3",
+   "n": 165,
+   "agree_v4": 123,
+   "rate_v3": 58.2,
+   "rate_v4": 74.5,
+   "status": "uncertain",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation T3.tilt",
+   "pair": "L-D.T3",
+   "n": 165,
+   "agree_v4": 120,
+   "rate_v3": 47.9,
+   "rate_v4": 72.7,
+   "status": "uncertain",
+   "note": "each tracker segments its own band-T track (camstats)"
+  },
+  {
+   "field": "own-segmentation ease",
+   "pair": "L-D.T3",
+   "n": 165,
+   "agree_v4": 150,
+   "rate_v3": 92.1,
+   "rate_v4": 90.9,
+   "status": "guidance",
+   "note": "each tracker segments its own band-T track (camstats)"
+  }
+ ],
+ "three_methods_camera_size_LD": {
+  "method 1 slowest layer": {
+   "scale": [
+    40.6,
+    63.5,
+    192
+   ],
+   "pan": [
+    54.2,
+    69.3,
+    192
+   ],
+   "tilt": [
+    52.6,
+    71.4,
+    192
+   ],
+   "roll": [
+    null,
+    60.9,
+    192
+   ]
+  },
+  "method 2 band T, own sampling": {
+   "scale": [
+    44.3,
+    69.3,
+    192
+   ],
+   "pan": [
+    56.8,
+    76.6,
+    192
+   ],
+   "tilt": [
+    54.7,
+    78.6,
+    192
+   ],
+   "roll": [
+    null,
+    59.4,
+    192
+   ]
+  },
+  "method 3 band T, shared sampling + continuity": {
+   "scale": [
+    45.8,
+    70.3,
+    192
+   ],
+   "pan": [
+    59.9,
+    77.6,
+    192
+   ],
+   "tilt": [
+    54.2,
+    75.5,
+    192
+   ],
+   "roll": [
+    null,
+    62.0,
+    192
+   ]
+  }
+ },
+ "old_A_vs_new_bandT3": {
+  "A-L": {
+   "scale": [
+    18.8,
+    47.4
+   ],
+   "pan": [
+    30.2,
+    45.3
+   ],
+   "tilt": [
+    9.9,
+    9.4
+   ],
+   "roll": [
+    null,
+    38.5
+   ]
+  },
+  "A-D": {
+   "scale": [
+    18.8,
+    42.2
+   ],
+   "pan": [
+    26.0,
+    35.9
+   ],
+   "tilt": [
+    12.0,
+    10.4
+   ],
+   "roll": [
+    null,
+    31.8
+   ]
+  }
+ },
+ "v3_cam_agree_own": {
+  "A-L.BG": {
+   "hold_share": {
+    "ok": 99,
+    "n": 129,
+    "rate": 76.7
+   },
+   "n_moves": {
+    "ok": 103,
+    "n": 129,
+    "rate": 79.8
+   },
+   "start": {
+    "ok": 156,
+    "n": 176,
+    "rate": 88.6
+   },
+   "end": {
+    "ok": 143,
+    "n": 176,
+    "rate": 81.2
+   },
+   "type": {
+    "ok": 124,
+    "n": 176,
+    "rate": 70.5
+   },
+   "scale": {
+    "ok": 40,
+    "n": 176,
+    "rate": 22.7
+   },
+   "pan": {
+    "ok": 79,
+    "n": 176,
+    "rate": 44.9
+   },
+   "tilt": {
+    "ok": 70,
+    "n": 176,
+    "rate": 39.8
+   },
+   "ease": {
+    "ok": 143,
+    "n": 176,
+    "rate": 81.2
+   }
+  },
+  "A-D.BG": {
+   "hold_share": {
+    "ok": 96,
+    "n": 129,
+    "rate": 74.4
+   },
+   "n_moves": {
+    "ok": 100,
+    "n": 129,
+    "rate": 77.5
+   },
+   "start": {
+    "ok": 154,
+    "n": 179,
+    "rate": 86.0
+   },
+   "end": {
+    "ok": 140,
+    "n": 179,
+    "rate": 78.2
+   },
+   "type": {
+    "ok": 118,
+    "n": 179,
+    "rate": 65.9
+   },
+   "scale": {
+    "ok": 35,
+    "n": 179,
+    "rate": 19.6
+   },
+   "pan": {
+    "ok": 75,
+    "n": 179,
+    "rate": 41.9
+   },
+   "tilt": {
+    "ok": 69,
+    "n": 179,
+    "rate": 38.5
+   },
+   "ease": {
+    "ok": 140,
+    "n": 179,
+    "rate": 78.2
+   }
+  },
+  "L-D.BG": {
+   "hold_share": {
+    "ok": 113,
+    "n": 129,
+    "rate": 87.6
+   },
+   "n_moves": {
+    "ok": 107,
+    "n": 129,
+    "rate": 82.9
+   },
+   "start": {
+    "ok": 172,
+    "n": 189,
+    "rate": 91.0
+   },
+   "end": {
+    "ok": 162,
+    "n": 189,
+    "rate": 85.7
+   },
+   "type": {
+    "ok": 153,
+    "n": 189,
+    "rate": 81.0
+   },
+   "scale": {
+    "ok": 77,
+    "n": 189,
+    "rate": 40.7
+   },
+   "pan": {
+    "ok": 94,
+    "n": 189,
+    "rate": 49.7
+   },
+   "tilt": {
+    "ok": 93,
+    "n": 189,
+    "rate": 49.2
+   },
+   "ease": {
+    "ok": 157,
+    "n": 189,
+    "rate": 83.1
+   }
+  },
+  "A-L.T": {
+   "hold_share": {
+    "ok": 94,
+    "n": 129,
+    "rate": 72.9
+   },
+   "n_moves": {
+    "ok": 97,
+    "n": 129,
+    "rate": 75.2
+   },
+   "start": {
+    "ok": 141,
+    "n": 163,
+    "rate": 86.5
+   },
+   "end": {
+    "ok": 121,
+    "n": 163,
+    "rate": 74.2
+   },
+   "type": {
+    "ok": 97,
+    "n": 163,
+    "rate": 59.5
+   },
+   "scale": {
+    "ok": 22,
+    "n": 163,
+    "rate": 13.5
+   },
+   "pan": {
+    "ok": 48,
+    "n": 163,
+    "rate": 29.4
+   },
+   "tilt": {
+    "ok": 10,
+    "n": 163,
+    "rate": 6.1
+   },
+   "ease": {
+    "ok": 113,
+    "n": 163,
+    "rate": 69.3
+   }
+  },
+  "A-D.T": {
+   "hold_share": {
+    "ok": 100,
+    "n": 129,
+    "rate": 77.5
+   },
+   "n_moves": {
+    "ok": 96,
+    "n": 129,
+    "rate": 74.4
+   },
+   "start": {
+    "ok": 141,
+    "n": 162,
+    "rate": 87.0
+   },
+   "end": {
+    "ok": 122,
+    "n": 162,
+    "rate": 75.3
+   },
+   "type": {
+    "ok": 99,
+    "n": 162,
+    "rate": 61.1
+   },
+   "scale": {
+    "ok": 20,
+    "n": 162,
+    "rate": 12.3
+   },
+   "pan": {
+    "ok": 41,
+    "n": 162,
+    "rate": 25.3
+   },
+   "tilt": {
+    "ok": 11,
+    "n": 162,
+    "rate": 6.8
+   },
+   "ease": {
+    "ok": 109,
+    "n": 162,
+    "rate": 67.3
+   }
+  },
+  "L-D.T": {
+   "hold_share": {
+    "ok": 118,
+    "n": 129,
+    "rate": 91.5
+   },
+   "n_moves": {
+    "ok": 115,
+    "n": 129,
+    "rate": 89.1
+   },
+   "start": {
+    "ok": 163,
+    "n": 168,
+    "rate": 97.0
+   },
+   "end": {
+    "ok": 150,
+    "n": 168,
+    "rate": 89.3
+   },
+   "type": {
+    "ok": 142,
+    "n": 168,
+    "rate": 84.5
+   },
+   "scale": {
+    "ok": 63,
+    "n": 168,
+    "rate": 37.5
+   },
+   "pan": {
+    "ok": 90,
+    "n": 168,
+    "rate": 53.6
+   },
+   "tilt": {
+    "ok": 81,
+    "n": 168,
+    "rate": 48.2
+   },
+   "ease": {
+    "ok": 141,
+    "n": 168,
+    "rate": 83.9
+   }
+  },
+  "A-L.T3": {
+   "hold_share": {
+    "ok": 98,
+    "n": 129,
+    "rate": 76.0
+   },
+   "n_moves": {
+    "ok": 98,
+    "n": 129,
+    "rate": 76.0
+   },
+   "start": {
+    "ok": 142,
+    "n": 161,
+    "rate": 88.2
+   },
+   "end": {
+    "ok": 122,
+    "n": 161,
+    "rate": 75.8
+   },
+   "type": {
+    "ok": 102,
+    "n": 161,
+    "rate": 63.4
+   },
+   "scale": {
+    "ok": 23,
+    "n": 161,
+    "rate": 14.3
+   },
+   "pan": {
+    "ok": 49,
+    "n": 161,
+    "rate": 30.4
+   },
+   "tilt": {
+    "ok": 9,
+    "n": 161,
+    "rate": 5.6
+   },
+   "ease": {
+    "ok": 111,
+    "n": 161,
+    "rate": 68.9
+   }
+  },
+  "A-D.T3": {
+   "hold_share": {
+    "ok": 96,
+    "n": 129,
+    "rate": 74.4
+   },
+   "n_moves": {
+    "ok": 97,
+    "n": 129,
+    "rate": 75.2
+   },
+   "start": {
+    "ok": 139,
+    "n": 160,
+    "rate": 86.9
+   },
+   "end": {
+    "ok": 120,
+    "n": 160,
+    "rate": 75.0
+   },
+   "type": {
+    "ok": 94,
+    "n": 160,
+    "rate": 58.8
+   },
+   "scale": {
+    "ok": 23,
+    "n": 160,
+    "rate": 14.4
+   },
+   "pan": {
+    "ok": 41,
+    "n": 160,
+    "rate": 25.6
+   },
+   "tilt": {
+    "ok": 10,
+    "n": 160,
+    "rate": 6.2
+   },
+   "ease": {
+    "ok": 106,
+    "n": 160,
+    "rate": 66.2
+   }
+  },
+  "L-D.T3": {
+   "hold_share": {
+    "ok": 121,
+    "n": 129,
+    "rate": 93.8
+   },
+   "n_moves": {
+    "ok": 119,
+    "n": 129,
+    "rate": 92.2
+   },
+   "start": {
+    "ok": 161,
+    "n": 165,
+    "rate": 97.6
+   },
+   "end": {
+    "ok": 151,
+    "n": 165,
+    "rate": 91.5
+   },
+   "type": {
+    "ok": 136,
+    "n": 165,
+    "rate": 82.4
+   },
+   "scale": {
+    "ok": 55,
+    "n": 165,
+    "rate": 33.3
+   },
+   "pan": {
+    "ok": 87,
+    "n": 165,
+    "rate": 52.7
+   },
+   "tilt": {
+    "ok": 74,
+    "n": 165,
+    "rate": 44.8
+   },
+   "ease": {
+    "ok": 143,
+    "n": 165,
+    "rate": 86.7
+   }
+  }
+ }
+}

@@ -1,0 +1,1150 @@
+{
+ "video": "14_VS1Z_Q-Klt8",
+ "range": [
+  1,
+  389
+ ],
+ "frames_viewed": 389,
+ "sheets_opened": [
+  "sheet_f0001-0024.jpg",
+  "sheet_f0025-0048.jpg",
+  "sheet_f0049-0072.jpg",
+  "sheet_f0073-0096.jpg",
+  "sheet_f0097-0120.jpg",
+  "sheet_f0121-0144.jpg",
+  "sheet_f0145-0168.jpg",
+  "sheet_f0169-0192.jpg",
+  "sheet_f0193-0216.jpg",
+  "sheet_f0217-0240.jpg",
+  "sheet_f0241-0264.jpg",
+  "sheet_f0265-0288.jpg",
+  "sheet_f0289-0312.jpg",
+  "sheet_f0313-0336.jpg",
+  "sheet_f0337-0360.jpg",
+  "sheet_f0361-0384.jpg",
+  "sheet_f0385-0408.jpg",
+  "sheet_f0409-0432.jpg"
+ ],
+ "joins": [
+  {
+   "first_blend_frame": 93,
+   "len_f": 0,
+   "type": "hard cut",
+   "bridge": "none (cut 92|93; same set, throne wide -> inventor MS)",
+   "auto_detected": true
+  },
+  {
+   "first_blend_frame": 222,
+   "len_f": 8,
+   "type": "dissolve",
+   "bridge": "[uncertain] jar body lands at screen centre where the emperor stood; no matching shape",
+   "auto_detected": true
+  }
+ ],
+ "shots": [
+  {
+   "start_frame": 1,
+   "end_frame": 92,
+   "complete_in_range": true,
+   "hold_frames": 21,
+   "moving_frames": 70,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 93,
+   "end_frame": 224,
+   "complete_in_range": true,
+   "hold_frames": 26,
+   "moving_frames": 105,
+   "depth_layers": 3,
+   "parallax_ratio": null
+  },
+  {
+   "start_frame": 225,
+   "end_frame": 389,
+   "complete_in_range": false,
+   "hold_frames": 0,
+   "moving_frames": 164,
+   "depth_layers": 4,
+   "parallax_ratio": 1.2
+  }
+ ],
+ "camera_moves": [
+  {
+   "shot_start": 1,
+   "start_f": 2,
+   "end_f": 16,
+   "type": "push-in",
+   "scale_ratio": 1.062,
+   "pan_pct_w": 0.8,
+   "tilt_pct_w": -0.1,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 20,
+   "end_f": 31,
+   "type": "push-in (crash push + pan to dragon head)",
+   "scale_ratio": 3.57,
+   "pan_pct_w": -40.0,
+   "tilt_pct_w": -13.0,
+   "easing": "ease-in-out",
+   "follows": "bronze ball / dragon head"
+  },
+  {
+   "shot_start": 1,
+   "start_f": 39,
+   "end_f": 52,
+   "type": "push-in (creep)",
+   "scale_ratio": 1.032,
+   "pan_pct_w": 0.0,
+   "tilt_pct_w": 0.0,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 1,
+   "start_f": 57,
+   "end_f": 82,
+   "type": "crane (up over jar lid) + pull-out, compound",
+   "scale_ratio": 0.417,
+   "pan_pct_w": -88.0,
+   "tilt_pct_w": 165.5,
+   "easing": "ease-in-out (ease-in f57-68, ease-out f69-82)",
+   "follows": null
+  },
+  {
+   "shot_start": 93,
+   "start_f": 98,
+   "end_f": 135,
+   "type": "push-in",
+   "scale_ratio": 1.191,
+   "pan_pct_w": 0.3,
+   "tilt_pct_w": 0.7,
+   "easing": "ease-in-out",
+   "follows": null
+  },
+  {
+   "shot_start": 93,
+   "start_f": 140,
+   "end_f": 152,
+   "type": "push-in + pan (shock push with speed lines), compound",
+   "scale_ratio": 1.126,
+   "pan_pct_w": 22.6,
+   "tilt_pct_w": 18.9,
+   "easing": "ease-in-out",
+   "follows": "inventor"
+  },
+  {
+   "shot_start": 93,
+   "start_f": 157,
+   "end_f": 173,
+   "type": "push-in fly-through (swoop past inventor to throne), compound",
+   "scale_ratio": null,
+   "pan_pct_w": null,
+   "tilt_pct_w": null,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 93,
+   "start_f": 184,
+   "end_f": 214,
+   "type": "pull-out",
+   "scale_ratio": 0.52,
+   "pan_pct_w": -0.9,
+   "tilt_pct_w": -11.7,
+   "easing": "ease-out",
+   "follows": null
+  },
+  {
+   "shot_start": 225,
+   "start_f": 227,
+   "end_f": 315,
+   "type": "orbit (around jar)",
+   "scale_ratio": 0.937,
+   "pan_pct_w": 75.8,
+   "tilt_pct_w": -41.8,
+   "easing": "linear",
+   "follows": "jar (pivot locked)"
+  },
+  {
+   "shot_start": 225,
+   "start_f": 316,
+   "end_f": 330,
+   "type": "push-in (slow)",
+   "scale_ratio": 1.037,
+   "pan_pct_w": 1.1,
+   "tilt_pct_w": -0.9,
+   "easing": "linear",
+   "follows": null
+  },
+  {
+   "shot_start": 225,
+   "start_f": 331,
+   "end_f": 365,
+   "type": "push-in + crane down (low angle), compound",
+   "scale_ratio": 1.255,
+   "pan_pct_w": -8.8,
+   "tilt_pct_w": 36.0,
+   "easing": "ease-in-out",
+   "follows": "front dragon head"
+  },
+  {
+   "shot_start": 225,
+   "start_f": 366,
+   "end_f": 389,
+   "type": "tilt (down to frog), continues past range",
+   "scale_ratio": 0.956,
+   "pan_pct_w": -2.9,
+   "tilt_pct_w": -25.8,
+   "easing": "linear",
+   "follows": "frog"
+  }
+ ],
+ "characters": [
+  {
+   "label": "inventor (blue robe, hair bun + gold hairpin)",
+   "first_frame": 1,
+   "measure_frame": 97,
+   "H_px": 335,
+   "head_aspect": 0.9,
+   "outline_px": 7,
+   "torso_h_H": 0.98,
+   "torso_w_H": 0.64,
+   "leg_len_H": 0.19,
+   "total_h_H": 3.3,
+   "arm_class": "curved noodle",
+   "leg_class": "rigid card",
+   "arm_thick_px": 12,
+   "hand_pct_H": 12,
+   "foot_pct_H": 24,
+   "eye_size_pct_H": 10,
+   "eye_spacing_pct_H": 21,
+   "fingers": true,
+   "shading": "flat fill, no cel band; takes scene relight (fill #f7f9f8 -> #c7c8bf f102-117); outline thick on right (19 px) thin on left (7 px)",
+   "palette": {
+    "head": "#f7f9f8",
+    "outline": "#513d49",
+    "torso": "#507cc3",
+    "legs": "#231427"
+   }
+  },
+  {
+   "label": "emperor (mian-guan crown, moustache, purple robe)",
+   "first_frame": 71,
+   "measure_frame": 176,
+   "H_px": 424,
+   "head_aspect": null,
+   "outline_px": 10,
+   "torso_h_H": 1.79,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "hidden",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": 9,
+   "eye_spacing_pct_H": 20.5,
+   "fingers": false,
+   "shading": "flat fill, blush and tear FX decals; outline thick right (26 px) thin left (10 px)",
+   "palette": {
+    "head": "#faf7f2",
+    "outline": "#492d39",
+    "torso": "#2c2044",
+    "legs": "n/a"
+   }
+  },
+  {
+   "label": "guard left (scale-mail, red skirt, spear)",
+   "first_frame": 68,
+   "measure_frame": 215,
+   "H_px": null,
+   "head_aspect": null,
+   "outline_px": null,
+   "torso_h_H": null,
+   "torso_w_H": null,
+   "leg_len_H": null,
+   "total_h_H": null,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill + drawn scale-mail texture on armour",
+   "palette": {
+    "head": "#f8f7fa",
+    "outline": "#4e3d47",
+    "torso": "#492d2c",
+    "legs": "#842636"
+   }
+  },
+  {
+   "label": "guard right (same design as guard left)",
+   "first_frame": 68,
+   "measure_frame": 215,
+   "H_px": 165,
+   "head_aspect": 0.85,
+   "outline_px": null,
+   "torso_h_H": 2.28,
+   "torso_w_H": null,
+   "leg_len_H": 0.36,
+   "total_h_H": 3.65,
+   "arm_class": "curved noodle",
+   "leg_class": "curved noodle",
+   "arm_thick_px": null,
+   "hand_pct_H": null,
+   "foot_pct_H": null,
+   "eye_size_pct_H": null,
+   "eye_spacing_pct_H": null,
+   "fingers": false,
+   "shading": "flat fill + drawn scale-mail texture",
+   "palette": {
+    "head": "#f8f7fa",
+    "outline": "#4e3d47",
+    "torso": "#492d2c",
+    "legs": "#842636"
+   }
+  }
+ ],
+ "actions": [
+  {
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "talk-gesture",
+   "start_f": 98,
+   "end_f": 101,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "raised pointing arm drops to belly; noodle arm redrawn each frame"
+  },
+  {
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "point",
+   "start_f": 102,
+   "end_f": 104,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "index finger at dragon on 'this'; held f104-116"
+  },
+  {
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "talk-gesture",
+   "start_f": 117,
+   "end_f": 121,
+   "anticipation_f": 2,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm dips down f117-119 (anticipation) then re-points up-right at the ball f120-121 on 'falls'"
+  },
+  {
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "drop",
+   "start_f": 122,
+   "end_f": 125,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "arm falls to side, hand opens to 4 spread fingers (f124)"
+  },
+  {
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "emote (arms)",
+   "start_f": 141,
+   "end_f": 144,
+   "anticipation_f": 0,
+   "travel_f": 3,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 0,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "both arms fling out to the sides (panic) on 'run.'"
+  },
+  {
+   "shot_start": 93,
+   "character": "inventor",
+   "class": "turn",
+   "start_f": 144,
+   "end_f": 148,
+   "anticipation_f": 0,
+   "travel_f": 4,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "redraw",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 10,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "body flips to face screen-right, arm points back-left (exit); held f148-158 while camera shakes"
+  },
+  {
+   "shot_start": 93,
+   "character": "emperor",
+   "class": "emote (arms)",
+   "start_f": 184,
+   "end_f": 186,
+   "anticipation_f": 0,
+   "travel_f": 2,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "snap",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": null,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "hand to belly as laugh breaks on 'burst'"
+  },
+  {
+   "shot_start": 93,
+   "character": "emperor",
+   "class": "react (body)",
+   "start_f": 185,
+   "end_f": 196,
+   "anticipation_f": 0,
+   "travel_f": 11,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 15,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "lean right f185-188 then topple left onto left guard f194-196; head tilt ~25 deg [eye estimate]"
+  },
+  {
+   "shot_start": 93,
+   "character": "emperor",
+   "class": "other (laugh sway)",
+   "start_f": 196,
+   "end_f": 224,
+   "anticipation_f": 0,
+   "travel_f": 28,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 7,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "changes every frame with camera still (f211-221 box diff 7-14), no repeat found = non-cyclic sway [uncertain]"
+  },
+  {
+   "shot_start": 93,
+   "character": "guard left",
+   "class": "react (body)",
+   "start_f": 186,
+   "end_f": 224,
+   "anticipation_f": 0,
+   "travel_f": 38,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 10,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "laughing lean back with tears, moves every frame"
+  },
+  {
+   "shot_start": 93,
+   "character": "guard right",
+   "class": "react (body)",
+   "start_f": 186,
+   "end_f": 224,
+   "anticipation_f": 0,
+   "travel_f": 38,
+   "overshoot_f": 0,
+   "settle_f": 0,
+   "motion_type": "tween",
+   "elbow_deg": null,
+   "knee_deg": null,
+   "torso_tilt_deg": 10,
+   "squash_stretch": null,
+   "cadence_f": null,
+   "poses_per_step": null,
+   "stride_H": null,
+   "bob_pct_H": null,
+   "note": "surprise f186 -> laugh f194; leans right; 1-frame holds at f211, f218"
+  }
+ ],
+ "holds": [
+  {
+   "character": "inventor",
+   "start_f": 1,
+   "end_f": 22
+  },
+  {
+   "character": "inventor",
+   "start_f": 104,
+   "end_f": 116
+  },
+  {
+   "character": "inventor",
+   "start_f": 125,
+   "end_f": 140
+  },
+  {
+   "character": "inventor",
+   "start_f": 148,
+   "end_f": 158
+  },
+  {
+   "character": "emperor",
+   "start_f": 163,
+   "end_f": 183
+  },
+  {
+   "character": "guard left",
+   "start_f": 163,
+   "end_f": 185
+  },
+  {
+   "character": "guard right",
+   "start_f": 163,
+   "end_f": 185
+  }
+ ],
+ "faces": [
+  {
+   "character": "inventor",
+   "frame": 1,
+   "expression": "smug half-lid smirk"
+  },
+  {
+   "character": "inventor",
+   "frame": 9,
+   "expression": "eyes closed flat lines"
+  },
+  {
+   "character": "inventor",
+   "frame": 15,
+   "expression": "wide O-eyes with pupils"
+  },
+  {
+   "character": "inventor",
+   "frame": 93,
+   "expression": "smug half-lid smirk"
+  },
+  {
+   "character": "inventor",
+   "frame": 95,
+   "expression": "eyes closed (blink 2 f)"
+  },
+  {
+   "character": "inventor",
+   "frame": 97,
+   "expression": "smug half-lid smirk"
+  },
+  {
+   "character": "inventor",
+   "frame": 98,
+   "expression": "eyes closed, talking"
+  },
+  {
+   "character": "inventor",
+   "frame": 100,
+   "expression": "neutral half-lid, mouth open"
+  },
+  {
+   "character": "inventor",
+   "frame": 102,
+   "expression": "stern neutral"
+  },
+  {
+   "character": "inventor",
+   "frame": 105,
+   "expression": "stern, 'o' mouth"
+  },
+  {
+   "character": "inventor",
+   "frame": 108,
+   "expression": "eyes closed (blink 2 f)"
+  },
+  {
+   "character": "inventor",
+   "frame": 110,
+   "expression": "squint"
+  },
+  {
+   "character": "inventor",
+   "frame": 111,
+   "expression": "wide O-eyes alarm"
+  },
+  {
+   "character": "inventor",
+   "frame": 118,
+   "expression": "squint (1 f)"
+  },
+  {
+   "character": "inventor",
+   "frame": 119,
+   "expression": "flat-lid stern"
+  },
+  {
+   "character": "inventor",
+   "frame": 121,
+   "expression": "angry shout, wide-open mouth"
+  },
+  {
+   "character": "inventor",
+   "frame": 125,
+   "expression": "stern talking"
+  },
+  {
+   "character": "inventor",
+   "frame": 130,
+   "expression": "eyes closed (blink 2 f)"
+  },
+  {
+   "character": "inventor",
+   "frame": 132,
+   "expression": "squint-O"
+  },
+  {
+   "character": "inventor",
+   "frame": 133,
+   "expression": "wide O-eyes, angry brows"
+  },
+  {
+   "character": "inventor",
+   "frame": 138,
+   "expression": "wide O-eyes + sweat drop"
+  },
+  {
+   "character": "inventor",
+   "frame": 142,
+   "expression": "eyes closed (blink 2 f)"
+  },
+  {
+   "character": "inventor",
+   "frame": 144,
+   "expression": "panic O-eyes, open mouth, sweat"
+  },
+  {
+   "character": "emperor",
+   "frame": 169,
+   "expression": "frown, half-lid"
+  },
+  {
+   "character": "emperor",
+   "frame": 174,
+   "expression": "eyes closed (blink 2 f)"
+  },
+  {
+   "character": "emperor",
+   "frame": 176,
+   "expression": "frown half-lid"
+  },
+  {
+   "character": "emperor",
+   "frame": 177,
+   "expression": "frown + blush"
+  },
+  {
+   "character": "emperor",
+   "frame": 178,
+   "expression": "eyes closed holding laugh"
+  },
+  {
+   "character": "emperor",
+   "frame": 179,
+   "expression": "squeezed eyes, trembling mouth"
+  },
+  {
+   "character": "emperor",
+   "frame": 182,
+   "expression": "suppressed toothy grin"
+  },
+  {
+   "character": "emperor",
+   "frame": 184,
+   "expression": "laugh ^^ open grin"
+  },
+  {
+   "character": "emperor",
+   "frame": 196,
+   "expression": "cry-laugh, tears"
+  },
+  {
+   "character": "guard right",
+   "frame": 169,
+   "expression": "side-glance smirk"
+  },
+  {
+   "character": "guard right",
+   "frame": 186,
+   "expression": "O-eyes surprise + blush"
+  },
+  {
+   "character": "guard right",
+   "frame": 194,
+   "expression": "laugh ^^ grin"
+  },
+  {
+   "character": "guard right",
+   "frame": 205,
+   "expression": "cry-laugh tears"
+  },
+  {
+   "character": "guard left",
+   "frame": 169,
+   "expression": "frown"
+  },
+  {
+   "character": "guard left",
+   "frame": 187,
+   "expression": "cry-laugh tears, open mouth"
+  }
+ ],
+ "lipsync": [
+  {
+   "character": "inventor",
+   "start_f": 98,
+   "end_f": 136,
+   "frames_per_shape": 3.3
+  }
+ ],
+ "assets": [
+  {
+   "shot_start": 1,
+   "object": "pole holding bronze ball",
+   "class": "rigid translate",
+   "start_f": 41,
+   "end_f": 43,
+   "easing": "snap",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "glint star on ball/teeth",
+   "class": "scale pop",
+   "start_f": 54,
+   "end_f": 58,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 1,
+   "object": "brazier flames (BG)",
+   "class": "loop cycle",
+   "start_f": 1,
+   "end_f": 92,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 93,
+   "object": "ball (flat 2D disc, dashed outline, ghost trail)",
+   "class": "fall",
+   "start_f": 119,
+   "end_f": 130,
+   "easing": "ease-in",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": 0,
+   "squash_stretch": null,
+   "blur": true,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": [
+    [
+     122,
+     1074
+    ],
+    [
+     124,
+     1165
+    ],
+    [
+     125,
+     1224
+    ],
+    [
+     126,
+     1293
+    ],
+    [
+     127,
+     1373
+    ],
+    [
+     128,
+     1463
+    ],
+    [
+     129,
+     1562
+    ],
+    [
+     130,
+     1675
+    ]
+   ]
+  },
+  {
+   "shot_start": 93,
+   "object": "speed lines (white radial strokes)",
+   "class": "particle burst",
+   "start_f": 143,
+   "end_f": 156,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  },
+  {
+   "shot_start": 225,
+   "object": "dust specks (white floating dots)",
+   "class": "float/bob",
+   "start_f": 370,
+   "end_f": 389,
+   "easing": "n/a",
+   "overshoot": false,
+   "bounces": 0,
+   "rot_deg_per_f": null,
+   "squash_stretch": null,
+   "blur": false,
+   "on_twos": false,
+   "loop_f": null,
+   "fall_samples": []
+  }
+ ],
+ "caption_events": [
+  {
+   "on": 1,
+   "off": 4,
+   "text": "He"
+  },
+  {
+   "on": 5,
+   "off": 10,
+   "text": "put a"
+  },
+  {
+   "on": 11,
+   "off": 23,
+   "text": "bronze"
+  },
+  {
+   "on": 24,
+   "off": 37,
+   "text": "ball in"
+  },
+  {
+   "on": 38,
+   "off": 53,
+   "text": "a dragon's"
+  },
+  {
+   "on": 54,
+   "off": 65,
+   "text": "mouth"
+  },
+  {
+   "on": 66,
+   "off": 72,
+   "text": "and"
+  },
+  {
+   "on": 73,
+   "off": 79,
+   "text": "told"
+  },
+  {
+   "on": 80,
+   "off": 96,
+   "text": "the emperor,"
+  },
+  {
+   "on": 97,
+   "off": 101,
+   "text": "if"
+  },
+  {
+   "on": 102,
+   "off": 117,
+   "text": "this ever"
+  },
+  {
+   "on": 118,
+   "off": 126,
+   "text": "falls"
+  },
+  {
+   "on": 127,
+   "off": 136,
+   "text": "out,"
+  },
+  {
+   "on": 137,
+   "off": 154,
+   "text": "run."
+  },
+  {
+   "on": 155,
+   "off": 180,
+   "text": "The whole court"
+  },
+  {
+   "on": 181,
+   "off": 193,
+   "text": "burst"
+  },
+  {
+   "on": 194,
+   "off": 198,
+   "text": "out"
+  },
+  {
+   "on": 199,
+   "off": 214,
+   "text": "laughing."
+  },
+  {
+   "on": 215,
+   "off": 218,
+   "text": "You"
+  },
+  {
+   "on": 219,
+   "off": 227,
+   "text": "see,"
+  },
+  {
+   "on": 228,
+   "off": 234,
+   "text": "there"
+  },
+  {
+   "on": 235,
+   "off": 239,
+   "text": "were"
+  },
+  {
+   "on": 240,
+   "off": 248,
+   "text": "eight"
+  },
+  {
+   "on": 249,
+   "off": 264,
+   "text": "dragons"
+  },
+  {
+   "on": 265,
+   "off": 276,
+   "text": "coiled"
+  },
+  {
+   "on": 277,
+   "off": 285,
+   "text": "around"
+  },
+  {
+   "on": 286,
+   "off": 301,
+   "text": "a giant"
+  },
+  {
+   "on": 302,
+   "off": 312,
+   "text": "bronze"
+  },
+  {
+   "on": 313,
+   "off": 325,
+   "text": "jar,"
+  },
+  {
+   "on": 326,
+   "off": 334,
+   "text": "each"
+  },
+  {
+   "on": 335,
+   "off": 342,
+   "text": "holding"
+  },
+  {
+   "on": 343,
+   "off": 356,
+   "text": "a ball"
+  },
+  {
+   "on": 357,
+   "off": 363,
+   "text": "over"
+  },
+  {
+   "on": 364,
+   "off": 378,
+   "text": "a frog's"
+  },
+  {
+   "on": 379,
+   "off": 387,
+   "text": "open"
+  },
+  {
+   "on": 388,
+   "off": 398,
+   "text": "mouth."
+  }
+ ],
+ "sound_picture_events": [
+  {
+   "frame": 21,
+   "what": "crash push-in starts (whoosh) [picture only]"
+  },
+  {
+   "frame": 42,
+   "what": "pole withdrawn from dragon mouth (clink) [picture only]"
+  },
+  {
+   "frame": 54,
+   "what": "glint sparkle on ball [picture only]"
+  },
+  {
+   "frame": 58,
+   "what": "crane-up over lid starts (whoosh) [picture only]"
+  },
+  {
+   "frame": 93,
+   "what": "hard cut [picture only]"
+  },
+  {
+   "frame": 102,
+   "what": "lights dim (relight) [picture only]"
+  },
+  {
+   "frame": 119,
+   "what": "ball released from dragon mouth, lights come back [picture only]"
+  },
+  {
+   "frame": 130,
+   "what": "ball lands in frog mouth (clunk) [picture only]"
+  },
+  {
+   "frame": 141,
+   "what": "panic arms + shock push + speed lines [picture only]"
+  },
+  {
+   "frame": 157,
+   "what": "fly-through swoop (whoosh) [picture only]"
+  },
+  {
+   "frame": 184,
+   "what": "court bursts out laughing (laughter) [picture only]"
+  },
+  {
+   "frame": 222,
+   "what": "dissolve to jar orbit [picture only]"
+  }
+ ]
+}

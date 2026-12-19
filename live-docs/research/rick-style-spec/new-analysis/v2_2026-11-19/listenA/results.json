@@ -1,0 +1,306 @@
+{
+ "21_e9NoHjAXYIY": {
+  "instruments": {
+   "choir or vocal pad": {
+    "answer": "yes",
+    "windows_yes_share": 0.57,
+    "score": {
+     "other": {
+      "z": 2.26,
+      "rel_db": -6.7
+     },
+     "vocals": {
+      "z": 1.46,
+      "rel_db": -13.0
+     }
+    },
+    "signal": "Demucs htdemucs_6s on stems/music.wav",
+    "on_original_wav": {
+     "answer": "no",
+     "windows_yes_share": 0.29,
+     "score": {
+      "other": {
+       "z": 2.12,
+       "rel_db": -26.5
+      },
+      "vocals": {
+       "z": -0.46,
+       "rel_db": -0.1
+      }
+     }
+    },
+    "note": "validated only on 2 synthetic choir items + 53 items without choir; speech was not in the known set [uncertain]"
+   }
+  },
+  "genre_hints": [],
+  "mood_hints": [],
+  "sfx_events": [],
+  "not_validated": "all other instrument questions, genre/mood, SFX types: see hints_unverified.json"
+ },
+ "22_i4hYq1oSXTg": {
+  "instruments": {
+   "choir or vocal pad": {
+    "answer": "no",
+    "windows_yes_share": 0.14,
+    "score": {
+     "other": {
+      "z": 1.42,
+      "rel_db": -10.4
+     },
+     "vocals": {
+      "z": 0.66,
+      "rel_db": -22.6
+     }
+    },
+    "signal": "Demucs htdemucs_6s on stems/music.wav",
+    "on_original_wav": {
+     "answer": "yes",
+     "windows_yes_share": 0.0,
+     "score": {
+      "other": {
+       "z": 2.09,
+       "rel_db": -23.2
+      },
+      "vocals": {
+       "z": -0.53,
+       "rel_db": -0.3
+      }
+     }
+    },
+    "note": "validated only on 2 synthetic choir items + 53 items without choir; speech was not in the known set [uncertain]"
+   }
+  },
+  "genre_hints": [],
+  "mood_hints": [],
+  "sfx_events": [],
+  "not_validated": "all other instrument questions, genre/mood, SFX types: see hints_unverified.json"
+ },
+ "23_TRUkQ1wbV2E": {
+  "instruments": {
+   "choir or vocal pad": {
+    "answer": "no",
+    "windows_yes_share": 0.0,
+    "score": {
+     "other": {
+      "z": 0.96,
+      "rel_db": -9.5
+     },
+     "vocals": {
+      "z": 0.67,
+      "rel_db": -21.5
+     }
+    },
+    "signal": "Demucs htdemucs_6s on stems/music.wav",
+    "on_original_wav": {
+     "answer": "no",
+     "windows_yes_share": 0.0,
+     "score": {
+      "other": {
+       "z": 1.44,
+       "rel_db": -24.3
+      },
+      "vocals": {
+       "z": -0.56,
+       "rel_db": -0.3
+      }
+     }
+    },
+    "note": "validated only on 2 synthetic choir items + 53 items without choir; speech was not in the known set [uncertain]"
+   }
+  },
+  "genre_hints": [],
+  "mood_hints": [],
+  "sfx_events": [],
+  "not_validated": "all other instrument questions, genre/mood, SFX types: see hints_unverified.json"
+ },
+ "24_aD73kaL_PtY": {
+  "instruments": {
+   "choir or vocal pad": {
+    "answer": "no",
+    "windows_yes_share": 0.17,
+    "score": {
+     "other": {
+      "z": 1.74,
+      "rel_db": -12.5
+     },
+     "vocals": {
+      "z": 1.27,
+      "rel_db": -22.9
+     }
+    },
+    "signal": "Demucs htdemucs_6s on stems/music.wav",
+    "on_original_wav": {
+     "answer": "no",
+     "windows_yes_share": 0.0,
+     "score": {
+      "other": {
+       "z": 2.11,
+       "rel_db": -29.8
+      },
+      "vocals": {
+       "z": -0.52,
+       "rel_db": -0.3
+      }
+     }
+    },
+    "note": "validated only on 2 synthetic choir items + 53 items without choir; speech was not in the known set [uncertain]"
+   }
+  },
+  "genre_hints": [],
+  "mood_hints": [],
+  "sfx_events": [],
+  "not_validated": "all other instrument questions, genre/mood, SFX types: see hints_unverified.json"
+ },
+ "25_R-mWVMM-LAs": {
+  "instruments": {
+   "choir or vocal pad": {
+    "answer": "no",
+    "windows_yes_share": 0.0,
+    "score": {
+     "other": {
+      "z": 1.35,
+      "rel_db": -12.0
+     },
+     "vocals": {
+      "z": 1.05,
+      "rel_db": -20.2
+     }
+    },
+    "signal": "Demucs htdemucs_6s on stems/music.wav",
+    "on_original_wav": {
+     "answer": "no",
+     "windows_yes_share": 0.0,
+     "score": {
+      "other": {
+       "z": 1.09,
+       "rel_db": -26.5
+      },
+      "vocals": {
+       "z": -0.35,
+       "rel_db": -0.2
+      }
+     }
+    },
+    "note": "validated only on 2 synthetic choir items + 53 items without choir; speech was not in the known set [uncertain]"
+   }
+  },
+  "genre_hints": [],
+  "mood_hints": [],
+  "sfx_events": [],
+  "not_validated": "all other instrument questions, genre/mood, SFX types: see hints_unverified.json"
+ },
+ "10_GM9UKnZ6JFw": {
+  "instruments": {
+   "choir or vocal pad": {
+    "answer": "no",
+    "windows_yes_share": 0.0,
+    "score": {
+     "other": {
+      "z": 0.96,
+      "rel_db": -3.6
+     },
+     "vocals": {
+      "z": 0.91,
+      "rel_db": -27.7
+     }
+    },
+    "signal": "Demucs htdemucs_6s on stems/music.wav",
+    "on_original_wav": {
+     "answer": "no",
+     "windows_yes_share": 0.0,
+     "score": {
+      "other": {
+       "z": 1.24,
+       "rel_db": -18.8
+      },
+      "vocals": {
+       "z": -0.43,
+       "rel_db": -0.1
+      }
+     }
+    },
+    "note": "validated only on 2 synthetic choir items + 53 items without choir; speech was not in the known set [uncertain]"
+   }
+  },
+  "genre_hints": [],
+  "mood_hints": [],
+  "sfx_events": [],
+  "not_validated": "all other instrument questions, genre/mood, SFX types: see hints_unverified.json"
+ },
+ "14_VS1Z_Q-Klt8": {
+  "instruments": {
+   "choir or vocal pad": {
+    "answer": "no",
+    "windows_yes_share": 0.14,
+    "score": {
+     "other": {
+      "z": 1.53,
+      "rel_db": -10.7
+     },
+     "vocals": {
+      "z": 1.32,
+      "rel_db": -20.1
+     }
+    },
+    "signal": "Demucs htdemucs_6s on stems/music.wav",
+    "on_original_wav": {
+     "answer": "no",
+     "windows_yes_share": 0.0,
+     "score": {
+      "other": {
+       "z": 1.67,
+       "rel_db": -27.0
+      },
+      "vocals": {
+       "z": -0.75,
+       "rel_db": -0.2
+      }
+     }
+    },
+    "note": "validated only on 2 synthetic choir items + 53 items without choir; speech was not in the known set [uncertain]"
+   }
+  },
+  "genre_hints": [],
+  "mood_hints": [],
+  "sfx_events": [],
+  "not_validated": "all other instrument questions, genre/mood, SFX types: see hints_unverified.json"
+ },
+ "BF_round3_small": {
+  "instruments": {
+   "choir or vocal pad": {
+    "answer": "no",
+    "windows_yes_share": 0.0,
+    "score": {
+     "other": {
+      "z": 0.74,
+      "rel_db": -2.8
+     },
+     "vocals": {
+      "z": 1.37,
+      "rel_db": -15.2
+     }
+    },
+    "signal": "Demucs htdemucs_6s on stems/music.wav",
+    "on_original_wav": {
+     "answer": "no",
+     "windows_yes_share": 0.0,
+     "score": {
+      "other": {
+       "z": 1.13,
+       "rel_db": -21.5
+      },
+      "vocals": {
+       "z": -0.44,
+       "rel_db": -0.1
+      }
+     }
+    },
+    "note": "validated only on 2 synthetic choir items + 53 items without choir; speech was not in the known set [uncertain]"
+   }
+  },
+  "genre_hints": [],
+  "mood_hints": [],
+  "sfx_events": [],
+  "not_validated": "all other instrument questions, genre/mood, SFX types: see hints_unverified.json"
+ }
+}

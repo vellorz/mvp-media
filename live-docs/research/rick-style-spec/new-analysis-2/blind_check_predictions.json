@@ -1,0 +1,2102 @@
+[
+ {
+  "video": "03",
+  "idx": 0,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   7,
+   13
+  ],
+  "n_camera_moves": [
+   3,
+   6
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "03",
+  "idx": 1,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   7,
+   13
+  ],
+  "n_camera_moves": [
+   7,
+   10
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "03",
+  "idx": 4,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   7,
+   13
+  ],
+  "n_camera_moves": [
+   3,
+   6
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "03",
+  "idx": 5,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   7,
+   13
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "03",
+  "idx": 6,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   7,
+   13
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "03",
+  "idx": 8,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   7,
+   13
+  ],
+  "n_camera_moves": [
+   7,
+   10
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.1 3 hard cuts in #03, f1322 jump cut, x.6 end burst"
+ },
+ {
+  "video": "03",
+  "idx": 9,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   7,
+   13
+  ],
+  "n_camera_moves": [
+   3,
+   6
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "03",
+  "idx": 10,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   7,
+   13
+  ],
+  "n_camera_moves": [
+   5,
+   8
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "03",
+  "idx": 13,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   7,
+   13
+  ],
+  "n_camera_moves": [
+   0,
+   3
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.1 3 hard cuts in #03, f1322 jump cut, x.6 end burst"
+ },
+ {
+  "video": "03",
+  "idx": 14,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   7,
+   13
+  ],
+  "n_camera_moves": [
+   0,
+   2
+  ],
+  "hold_share": [
+   0.7,
+   1.0
+  ],
+  "caption_swaps_per_s": [
+   1.4,
+   2.9
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.1 3 hard cuts in #03, f1322 jump cut, x.6 end burst; x.2 ending hold 23-86 f"
+ },
+ {
+  "video": "12",
+  "idx": 2,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "12",
+  "idx": 3,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "12",
+  "idx": 8,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   0,
+   3
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "12",
+  "idx": 9,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   0,
+   3
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "12",
+  "idx": 10,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   3,
+   6
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "12",
+  "idx": 12,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   4,
+   7
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "12",
+  "idx": 13,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "12",
+  "idx": 15,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "12",
+  "idx": 17,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "12",
+  "idx": 18,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "04",
+  "idx": 0,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   6,
+   12
+  ],
+  "n_camera_moves": [
+   4,
+   7
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.2 opening one-take f1-176"
+ },
+ {
+  "video": "04",
+  "idx": 2,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   6,
+   12
+  ],
+  "n_camera_moves": [
+   3,
+   6
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "04",
+  "idx": 3,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   6,
+   12
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "04",
+  "idx": 4,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   6,
+   12
+  ],
+  "n_camera_moves": [
+   3,
+   6
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "04",
+  "idx": 5,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   6,
+   12
+  ],
+  "n_camera_moves": [
+   3,
+   6
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "04",
+  "idx": 8,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   6,
+   12
+  ],
+  "n_camera_moves": [
+   5,
+   8
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "04",
+  "idx": 9,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   6,
+   12
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "04",
+  "idx": 11,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   6,
+   12
+  ],
+  "n_camera_moves": [
+   6,
+   9
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "04",
+  "idx": 13,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   6,
+   12
+  ],
+  "n_camera_moves": [
+   3,
+   6
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "04",
+  "idx": 16,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   6,
+   12
+  ],
+  "n_camera_moves": [
+   0,
+   3
+  ],
+  "hold_share": [
+   0.62,
+   0.92
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.2 ending hold 23-86 f"
+ },
+ {
+  "video": "10",
+  "idx": 0,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.2 opening dive then tilt-up"
+ },
+ {
+  "video": "10",
+  "idx": 3,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   3,
+   6
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "10",
+  "idx": 4,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "10",
+  "idx": 5,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "10",
+  "idx": 6,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "10",
+  "idx": 7,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "10",
+  "idx": 13,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "10",
+  "idx": 14,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   0,
+   3
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "10",
+  "idx": 16,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   0,
+   3
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "10",
+  "idx": 17,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   6,
+   9
+  ],
+  "hold_share": [
+   0.1,
+   0.4
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.2 ending hold 23-86 f"
+ },
+ {
+  "video": "14",
+  "idx": 0,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "14",
+  "idx": 1,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   3,
+   6
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "14",
+  "idx": 2,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   5,
+   8
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "14",
+  "idx": 4,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "14",
+  "idx": 12,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "14",
+  "idx": 13,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "14",
+  "idx": 14,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   0,
+   2
+  ],
+  "hold_share": [
+   0.7,
+   1.0
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; aa 65 f hold f1307-1378"
+ },
+ {
+  "video": "14",
+  "idx": 15,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "14",
+  "idx": 17,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "14",
+  "idx": 19,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   4,
+   10
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.3,
+   0.6
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.2 ending hold 23-86 f"
+ },
+ {
+  "video": "22",
+  "idx": 1,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   0,
+   3
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "22",
+  "idx": 4,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   0,
+   3
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "22",
+  "idx": 9,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "22",
+  "idx": 10,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "22",
+  "idx": 11,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "22",
+  "idx": 13,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "22",
+  "idx": 14,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   7,
+   10
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.1 #22 10-12 f at the end"
+ },
+ {
+  "video": "22",
+  "idx": 15,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.1 #22 10-12 f at the end"
+ },
+ {
+  "video": "22",
+  "idx": 16,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.1 #22 10-12 f at the end"
+ },
+ {
+  "video": "22",
+  "idx": 18,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   8,
+   14
+  ],
+  "n_camera_moves": [
+   0,
+   3
+  ],
+  "hold_share": [
+   0.4,
+   0.7
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.1 #22 10-12 f at the end; x.2 ending hold 23-86 f"
+ },
+ {
+  "video": "24",
+  "idx": 0,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   8,
+   11
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.2 opening one-take 10 camera phases"
+ },
+ {
+  "video": "24",
+  "idx": 1,
+  "join_out_kind": "dissolve",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; x.2 \"shot f361-516\" overlaps this shot end, so a blend"
+ },
+ {
+  "video": "24",
+  "idx": 5,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "24",
+  "idx": 6,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "24",
+  "idx": 7,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "24",
+  "idx": 8,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "24",
+  "idx": 10,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   1,
+   4
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "24",
+  "idx": 11,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "24",
+  "idx": 14,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   2,
+   5
+  ],
+  "hold_share": [
+   0.0,
+   0.25
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions"
+ },
+ {
+  "video": "24",
+  "idx": 16,
+  "join_out_kind": "hard cut",
+  "dissolve_len_f": [
+   3,
+   9
+  ],
+  "n_camera_moves": [
+   0,
+   3
+  ],
+  "hold_share": [
+   0.42,
+   0.72
+  ],
+  "caption_swaps_per_s": [
+   2.2,
+   3.7
+  ],
+  "caption_max_words": [
+   1,
+   3
+  ],
+  "caption_dwell_median_f": [
+   6,
+   14
+  ],
+  "basis": "x.1 per-video join mix + dissolve median; x.2 move rate 416/13225 f and hold share median 0.03/p90 0.24; x.7 captions; aa 48 f hold f1591-1638"
+ }
+]

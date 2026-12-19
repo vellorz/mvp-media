@@ -1,0 +1,233 @@
+{
+ "03_7xS87iActkU": {
+  "beats": [
+   {
+    "name": "start",
+    "t0": 0.0,
+    "t1": 3.36
+   },
+   {
+    "name": "build-up",
+    "t0": 3.36,
+    "t1": 54.4
+   },
+   {
+    "name": "climax",
+    "t0": 54.4,
+    "t1": 59.36
+   },
+   {
+    "name": "payoff",
+    "t0": 59.36,
+    "t1": 65.167
+   }
+  ],
+  "sentences": 18,
+  "sentences_placement_raw": 18,
+  "payoff_start_s": 59.36,
+  "duration_s": 65.167,
+  "notes": [],
+  "climax_sentence_starts": [
+   54.4,
+   58.24
+  ]
+ },
+ "12_0m6G8pDtzNs": {
+  "beats": [
+   {
+    "name": "start",
+    "t0": 0.0,
+    "t1": 4.4
+   },
+   {
+    "name": "build-up",
+    "t0": 4.4,
+    "t1": 45.04
+   },
+   {
+    "name": "climax",
+    "t0": 45.04,
+    "t1": 55.0
+   },
+   {
+    "name": "payoff",
+    "t0": 55.0,
+    "t1": 60.5
+   }
+  ],
+  "sentences": 17,
+  "sentences_placement_raw": 17,
+  "payoff_start_s": 55.0,
+  "duration_s": 60.5,
+  "notes": [],
+  "climax_sentence_starts": [
+   45.04,
+   49.12
+  ]
+ },
+ "04_Mz72MuPgnGY": {
+  "beats": [
+   {
+    "name": "start",
+    "t0": 0.0,
+    "t1": 5.52
+   },
+   {
+    "name": "build-up",
+    "t0": 5.52,
+    "t1": 48.6
+   },
+   {
+    "name": "climax",
+    "t0": 48.6,
+    "t1": 60.36
+   },
+   {
+    "name": "payoff",
+    "t0": 60.36,
+    "t1": 64.567
+   }
+  ],
+  "sentences": 17,
+  "sentences_placement_raw": 17,
+  "payoff_start_s": 60.36,
+  "duration_s": 64.567,
+  "notes": [],
+  "climax_sentence_starts": [
+   48.6,
+   55.92
+  ]
+ },
+ "10_GM9UKnZ6JFw": {
+  "beats": [
+   {
+    "name": "start",
+    "t0": 0.0,
+    "t1": 3.12
+   },
+   {
+    "name": "build-up",
+    "t0": 3.12,
+    "t1": 38.36
+   },
+   {
+    "name": "climax",
+    "t0": 38.36,
+    "t1": 53.88
+   },
+   {
+    "name": "payoff",
+    "t0": 53.88,
+    "t1": 59.5
+   }
+  ],
+  "sentences": 16,
+  "sentences_placement_raw": 16,
+  "payoff_start_s": 53.88,
+  "duration_s": 59.5,
+  "notes": [],
+  "climax_sentence_starts": [
+   38.36,
+   45.88
+  ]
+ },
+ "14_VS1Z_Q-Klt8": {
+  "beats": [
+   {
+    "name": "start",
+    "t0": 0.0,
+    "t1": 5.2
+   },
+   {
+    "name": "build-up",
+    "t0": 5.2,
+    "t1": 52.4
+   },
+   {
+    "name": "climax",
+    "t0": 52.4,
+    "t1": 60.28
+   },
+   {
+    "name": "payoff",
+    "t0": 60.28,
+    "t1": 64.833
+   }
+  ],
+  "sentences": 21,
+  "sentences_placement_raw": 21,
+  "payoff_start_s": 60.28,
+  "duration_s": 64.833,
+  "notes": [],
+  "climax_sentence_starts": [
+   52.4,
+   58.2
+  ]
+ },
+ "22_i4hYq1oSXTg": {
+  "beats": [
+   {
+    "name": "start",
+    "t0": 0.0,
+    "t1": 5.7
+   },
+   {
+    "name": "build-up",
+    "t0": 5.7,
+    "t1": 50.6
+   },
+   {
+    "name": "climax",
+    "t0": 50.6,
+    "t1": 63.4
+   },
+   {
+    "name": "payoff",
+    "t0": 63.4,
+    "t1": 66.833
+   }
+  ],
+  "sentences": 16,
+  "sentences_placement_raw": 16,
+  "payoff_start_s": 63.4,
+  "duration_s": 66.833,
+  "notes": [],
+  "climax_sentence_starts": [
+   50.6,
+   59.8
+  ]
+ },
+ "24_aD73kaL_PtY": {
+  "beats": [
+   {
+    "name": "start",
+    "t0": 0.0,
+    "t1": 4.2
+   },
+   {
+    "name": "build-up",
+    "t0": 4.2,
+    "t1": 43.6
+   },
+   {
+    "name": "climax",
+    "t0": 43.6,
+    "t1": 54.6
+   },
+   {
+    "name": "payoff",
+    "t0": 54.6,
+    "t1": 59.433
+   }
+  ],
+  "sentences": 14,
+  "sentences_placement_raw": 14,
+  "payoff_start_s": 54.6,
+  "duration_s": 59.433,
+  "notes": [],
+  "climax_sentence_starts": [
+   43.6,
+   45.6
+  ]
+ }
+}

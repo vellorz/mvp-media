@@ -1,0 +1,598 @@
+{
+ "video": "10_GM9UKnZ6JFw",
+ "sampled_shots": [
+  12,
+  18
+ ],
+ "items": [
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "boundary_in first blended frame",
+   "recorded": 1181,
+   "remeasured": 1181,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "Montage 1177-1188 (v10/m1.jpg): camera passes through window glass, faint glass ghost at 1181-1182, porch post arrives 1183. Weight fit unusable (fast camera move); visual call."
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "boundary_in blend length (f)",
+   "recorded": 2,
+   "remeasured": 2,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "1181-1182 [uncertain +/-1]."
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "boundary_in type",
+   "recorded": "push-through + 2f micro-dissolve (fast/hard, len<=3)",
+   "remeasured": "push-through + 2f micro-dissolve (<=3 f)",
+   "tolerance": "hard vs blended; both <=3 f counts as agree",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "boundary_out first blended frame",
+   "recorded": 1205,
+   "remeasured": 1205,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "Montage 1201-1212 (v10/m2.jpg): ghost of certificate first visible 1205."
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "boundary_out blend length (f)",
+   "recorded": 6,
+   "remeasured": "5-6 (1205-1209, clean by 1210) [uncertain]",
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "Weights between 0.03 and 0.97 by projection fit are contaminated by zooming clipboard (0.074 at 1205 ... 0.61 at 1210); visual call."
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "boundary_out type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "duration (f, midpoint to midpoint)",
+   "recorded": 26,
+   "remeasured": 26,
+   "tolerance": "+/-3 f",
+   "agree": true,
+   "note": "mid(join11)=1181, mid(join12)=1204+3=1207 -> 26 f (0.867 s)."
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption cap height px",
+   "recorded": null,
+   "remeasured": "53 (ascender h, white fill >240, frame 1194 full-res; letters h/l/f rows 1323-1375)",
+   "tolerance": "+/-4 px",
+   "agree": null,
+   "note": "not recorded (analysis.md only gives caption line height about 5 % of frame)"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption baseline y % H",
+   "recorded": null,
+   "remeasured": "71.6 (bottom row 1375, +1 -> 1376/1920 = 71.7)",
+   "tolerance": "+/-0.6",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption word count / text",
+   "recorded": null,
+   "remeasured": "3 / \"half the town,\"",
+   "tolerance": "exact",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "largest head width % W",
+   "recorded": null,
+   "remeasured": "outer 14.5 (x 896-1052, red-suited man, row 950); fill-only 13.3 (900-1043)",
+   "tolerance": "+/-3 pts",
+   "agree": null,
+   "note": "not recorded; right edge sits against a dark pole so outer right is [uncertain +/-1 pt]"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "head outline width px",
+   "recorded": null,
+   "remeasured": "left edge rows 940/950/960: 7, 4, 6 -> median 6 (threshold = fill 248/outline ~10 midpoint ~129)",
+   "tolerance": "+/-3 px",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "mean luma 0-1",
+   "recorded": null,
+   "remeasured": "0.557 (Rec.601 of 1080x1920 frame 1194; Rec.709 0.574)",
+   "tolerance": "+/-0.03",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "camera moves fast (>2 px/f @540w)",
+   "recorded": 1,
+   "remeasured": "(a) fast=1; (b) all=1: one decelerating eased push 5.5 px/f peak (1188) down to 0.3 px/f at 1204 (LK + RANSAC partial affine)",
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": "recorded = pacing.json events.camera_event_frames inside the shot: [1189] only"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "camera static >45 f",
+   "recorded": null,
+   "remeasured": "no (shot is 26 f long)",
+   "tolerance": "bool",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "boundary_in first blended frame",
+   "recorded": 1538,
+   "remeasured": 1538,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "Blend-weight fit 1537->1547: 1538 w=0.074 ... 1545 0.934, 1546 0.984."
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "boundary_in blend length (f)",
+   "recorded": 8,
+   "remeasured": 8,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "frames with 0.03<w<0.97: 1538-1545"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "boundary_in type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "boundary_out first blended frame",
+   "recorded": 1578,
+   "remeasured": 1578,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "Fit 1577->1587: 1578 w=0.077 ... 1585 0.927, 1586 0.972 (borderline)."
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "boundary_out blend length (f)",
+   "recorded": 8,
+   "remeasured": "8 (1578-1585; 1586 = 0.972 borderline)",
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "boundary_out type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "type match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "duration (f, midpoint to midpoint)",
+   "recorded": 40,
+   "remeasured": 40,
+   "tolerance": "+/-3 f",
+   "agree": true,
+   "note": "1541 -> 1581."
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption cap height px",
+   "recorded": null,
+   "remeasured": "53 (t of \"minutes\", frame 1547 rows 1324-1376; mid frame 1561 word \"sunrise\" has no ascender, i-dot 54)",
+   "tolerance": "+/-4 px",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption baseline y % H",
+   "recorded": null,
+   "remeasured": "71.7 (1376/1920)",
+   "tolerance": "+/-0.6",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption word count / text",
+   "recorded": null,
+   "remeasured": "1 / \"sunrise\" (frame 1561)",
+   "tolerance": "exact",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "largest head width % W",
+   "recorded": null,
+   "remeasured": "fill-only 15.7 (x 405-575, row 950, wife); outer ~16.3 [uncertain: outline merges into dark background]",
+   "tolerance": "+/-3 pts",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "head outline width px",
+   "recorded": "not recorded",
+   "remeasured": "unreadable (dark stove/chair background behind outline on both sides; DOF blur)",
+   "tolerance": "+/-3 px",
+   "agree": null,
+   "note": "not counted"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "mean luma 0-1",
+   "recorded": null,
+   "remeasured": "0.264 (Rec.601, frame 1561; Rec.709 0.247)",
+   "tolerance": "+/-0.03",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "camera moves fast (>2 px/f @540w)",
+   "recorded": 0,
+   "remeasured": "(a) fast=0; (b) all=1: slow continuous push-in 0.1-0.4 px/f, scale 1.002/f",
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": "recorded = no camera event frames inside 1542-1581 in pacing.json"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "camera static >45 f",
+   "recorded": null,
+   "remeasured": "no (shot is only 40 f; background <0.3 px/f for ~30 f of it)",
+   "tolerance": "bool",
+   "agree": null,
+   "note": "not recorded"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "shots",
+   "recorded": 19,
+   "remeasured": 19,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "ASL s",
+   "recorded": 3.132,
+   "remeasured": 3.1316,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "median s",
+   "recorded": 2.367,
+   "remeasured": 2.3667,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "min s",
+   "recorded": 0.867,
+   "remeasured": 0.8667,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "max s",
+   "recorded": 8.15,
+   "remeasured": 8.15,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "P10 s",
+   "recorded": 1.093,
+   "remeasured": 1.0933,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "P90 s",
+   "recorded": 6.774,
+   "remeasured": 6.7733,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "shots per min",
+   "recorded": 19.16,
+   "remeasured": 19.16,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share <1 s",
+   "recorded": 0.053,
+   "remeasured": 0.0526,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share <2 s",
+   "recorded": 0.421,
+   "remeasured": 0.4211,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share >4 s",
+   "recorded": 0.211,
+   "remeasured": 0.2105,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins per 10 s",
+   "recorded": 3.03,
+   "remeasured": 3.025,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins len<=3",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins len>3",
+   "recorded": 17,
+   "remeasured": 17,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "median len of joins >3 (f)",
+   "recorded": 11.0,
+   "remeasured": 11.0,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "narration words",
+   "recorded": 220,
+   "remeasured": 206,
+   "tolerance": "exact",
+   "agree": false,
+   "note": "words.tsv has 206 rows (no header, 2 columns). Analyst count 220 not reproducible from this file; I trust my count from the given file (analyst may have used a different tokenisation or file version) [uncertain cause]."
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "words per second",
+   "recorded": 3.71,
+   "remeasured": 3.47,
+   "tolerance": "0.02",
+   "agree": false,
+   "note": "206/(58.92+0.45-0.0)=3.470; 220 gives 3.71, so the gap follows from the word count."
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "seconds from last word start to video end",
+   "recorded": 0.58,
+   "remeasured": 0.58,
+   "tolerance": "0.02",
+   "agree": true,
+   "note": "last word start 58.92 (hers.), end 59.5"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix integrated LUFS",
+   "recorded": -14.0,
+   "remeasured": -14.0,
+   "tolerance": "0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix LRA LU",
+   "recorded": 2.3,
+   "remeasured": 2.3,
+   "tolerance": "0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix true peak dBTP",
+   "recorded": -1.9,
+   "remeasured": -1.9,
+   "tolerance": "0.5",
+   "agree": true,
+   "note": "ffmpeg ebur128=peak=true summary"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "vocals integrated LUFS",
+   "recorded": -14.25,
+   "remeasured": -14.2,
+   "tolerance": "0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music integrated LUFS",
+   "recorded": -28.58,
+   "remeasured": -28.5,
+   "tolerance": "0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "VO minus music dB (by integrated)",
+   "recorded": 14.33,
+   "remeasured": 14.3,
+   "tolerance": "1.0",
+   "agree": true,
+   "note": "-14.2 - (-28.5)"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "tempo BPM",
+   "recorded": 99.4,
+   "remeasured": "beat_track 99.38; feature.tempo hop512 99.38; hop256 99.38",
+   "tolerance": "2 % (>=2 of 3 estimators)",
+   "agree": true,
+   "note": "all three equal; not octave"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "key",
+   "recorded": "D minor",
+   "remeasured": "D minor (r=0.860; D major 0.578; A major 0.480; chroma_cens + K-S)",
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music short-term range dB",
+   "recorded": 16.67,
+   "remeasured": "14.3 (ffmpeg ebur128 3 s short-term, K-weighted, windows ending t>=3 s); plain RMS 3 s windows hop 0.5 s gives 10.9",
+   "tolerance": "3 dB (window method differs)",
+   "agree": true,
+   "note": "difference 2.4 dB with the K-weighted method; RMS method would be 5.8 dB away, so this agree depends on the method (analyst curve is K-weighted LUFS 3 s, centred 1.5-57.5 s)"
+  }
+ ],
+ "summary": {
+  "counted": 43,
+  "agree": 41,
+  "pct": 95.3,
+  "by_part": {
+   "A": [
+    16,
+    16
+   ],
+   "B": [
+    16,
+    18
+   ],
+   "C": [
+    9,
+    9
+   ]
+  }
+ }
+}

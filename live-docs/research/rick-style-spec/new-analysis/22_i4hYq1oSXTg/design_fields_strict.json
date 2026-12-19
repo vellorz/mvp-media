@@ -1,0 +1,741 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "method": "strict_design.py + verify-definitions.md",
+ "tool": "/mnt/project-files/modern-vista-social/research/rick-style-spec/new-analysis/_tools/strict_design.py",
+ "conventions": "mid-shot frame of the clean range (joins.verified.csv); head = largest real head chosen by eye, bbox given to the tool, every scan checked on a 4x zoom crop, scans on headwear/hair/adjacent objects excluded (never typed in); shot size by strict outer head width: CU >= 35 % W, MS 15-35 % W, WS < 15 % W",
+ "shots": [
+  {
+   "shot": 1,
+   "start_f": 1,
+   "end_f": 139,
+   "frame": 70,
+   "cap_frame": 70,
+   "cap_height_px": 55.0,
+   "baseline_pct": 71.67,
+   "caption_text": "because",
+   "caption_words": 1,
+   "head_outer_px": 55,
+   "head_outer_pctW": 5.09,
+   "head_fill_pctW": 4.26,
+   "outline_scans_px": [
+    2,
+    2,
+    "x"
+   ],
+   "outline_px": 2.0,
+   "mean_luma": 0.445,
+   "cam_fast_moves": 2,
+   "cam_all_moves": 5,
+   "cam_longest_static_f": 9,
+   "cam_static_gt45": false,
+   "notes": "wide: only two small soldiers on the wall walk (largest of the two); very small head [uncertain]. Scans (left, right, top) raw: left 2; right 2; top 12 rejected: run too long. Outer width method: fill width + left and right cheek runs | camera fast runs [[29, 44], [61, 106]]; all moves [(2, 28, 'drift'), (29, 44, 'fast'), (61, 106, 'fast'), (107, 118, 'drift'), (124, 138, 'drift')]; median bg speed 1.27 px/f (top-third 1.39, side strips 0.984)"
+  },
+  {
+   "shot": 2,
+   "start_f": 149,
+   "end_f": 173,
+   "frame": 161,
+   "cap_frame": 169,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "for his fort.",
+   "caption_words": 3,
+   "head_outer_px": 142,
+   "head_outer_pctW": 13.15,
+   "head_fill_pctW": 13.15,
+   "outline_scans_px": [
+    "x",
+    13,
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.513,
+   "cam_fast_moves": 0,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 0,
+   "cam_static_gt45": false,
+   "notes": "cap height from f169 caption 'And' (mid-frame caption 'for his fort.' has no capital/h,t,l,k,b,d, or only 'f') | samurai (largest of samurai / front soldier 139 px fill); left cheek line touches brown hair, excluded; top is the helmet (tool rejects). Scans (left, right, top) raw: left 3 rejected: excluded by analyst on visual check (); right 13; top 15 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs []; all moves [(150, 173, 'drift')]; median bg speed 0.57 px/f (top-third 0.41, side strips 1.019)"
+  },
+  {
+   "shot": 3,
+   "start_f": 187,
+   "end_f": 235,
+   "frame": 211,
+   "cap_frame": 211,
+   "cap_height_px": 55.0,
+   "baseline_pct": 71.67,
+   "caption_text": "swords,",
+   "caption_words": 1,
+   "head_outer_px": 231,
+   "head_outer_pctW": 21.39,
+   "head_fill_pctW": 21.39,
+   "outline_scans_px": [
+    18,
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.353,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 0,
+   "cam_static_gt45": false,
+   "notes": "bearded man with cap (largest of three); right cheek touches orange hair/beard, excluded; top is the cap (tool rejects). Scans (left, right, top) raw: left 18; right 6 rejected: excluded by analyst on visual check (); top 74 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[188, 235]]; all moves [(188, 235, 'fast')]; median bg speed 11.08 px/f (top-third 6.29, side strips 11.665)"
+  },
+  {
+   "shot": 4,
+   "start_f": 242,
+   "end_f": 388,
+   "frame": 315,
+   "cap_frame": 315,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "Are we",
+   "caption_words": 2,
+   "head_outer_px": 311,
+   "head_outer_pctW": 28.8,
+   "head_fill_pctW": 28.8,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.323,
+   "cam_fast_moves": 2,
+   "cam_all_moves": 6,
+   "cam_longest_static_f": 25,
+   "cam_static_gt45": false,
+   "notes": "helmeted general; left cheek outline merges with dark hair, top is the helmet rim, both excluded. Scans (left, right, top) raw: left 22 rejected: excluded by analyst on visual check (); right 106 rejected: run hits window end; top 20 rejected: excluded by analyst on visual check (). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[258, 292], [367, 388]]; all moves [(243, 257, 'drift'), (258, 292, 'fast'), (293, 311, 'drift'), (337, 344, 'drift'), (359, 366, 'drift'), (367, 388, 'fast')]; median bg speed 1.45 px/f (top-third 0.86, side strips 1.415)"
+  },
+  {
+   "shot": 5,
+   "start_f": 395,
+   "end_f": 423,
+   "frame": 409,
+   "cap_frame": 409,
+   "cap_height_px": 55.0,
+   "baseline_pct": 71.67,
+   "caption_text": "weirder.",
+   "caption_words": 1,
+   "head_outer_px": 312,
+   "head_outer_pctW": 28.89,
+   "head_fill_pctW": 28.89,
+   "outline_scans_px": [
+    "x",
+    "x",
+    5
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.411,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 2,
+   "cam_longest_static_f": 0,
+   "cam_static_gt45": false,
+   "notes": "headband man (fill 312 vs helmet man 265); lower face hidden by the machine, fill may follow the machine edge [uncertain]; left scan at the machine junction excluded. Scans (left, right, top) raw: left 1 rejected: excluded by analyst on visual check (); right 108 rejected: run hits window end; top 5. Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[405, 423]]; all moves [(396, 404, 'drift'), (405, 423, 'fast')]; median bg speed 2.42 px/f (top-third 0.59, side strips 2.105)"
+  },
+  {
+   "shot": 6,
+   "start_f": 435,
+   "end_f": 865,
+   "frame": 650,
+   "cap_frame": 650,
+   "cap_height_px": 53.0,
+   "baseline_pct": 71.67,
+   "caption_text": "the strings",
+   "caption_words": 2,
+   "head_outer_px": 298,
+   "head_outer_pctW": 27.59,
+   "head_fill_pctW": 25.28,
+   "outline_scans_px": [
+    "x",
+    18,
+    7
+   ],
+   "outline_px": 12.5,
+   "mean_luma": 0.323,
+   "cam_fast_moves": 2,
+   "cam_all_moves": 4,
+   "cam_longest_static_f": 8,
+   "cam_static_gt45": false,
+   "notes": "headband man; left cheek on hair (tool rejects); top = light headband line (kept). Scans (left, right, top) raw: left 93 rejected: run hits window end; right 18; top 7. Outer width method: derived fill+2*outline | camera fast runs [[455, 728], [737, 865]]; all moves [(444, 454, 'drift'), (455, 728, 'fast'), (729, 736, 'drift'), (737, 865, 'fast')]; median bg speed 6.43 px/f (top-third 6.30, side strips 5.231)"
+  },
+  {
+   "shot": 7,
+   "start_f": 876,
+   "end_f": 1099,
+   "frame": 987,
+   "cap_frame": 987,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "like a",
+   "caption_words": 2,
+   "head_outer_px": 199,
+   "head_outer_pctW": 18.43,
+   "head_fill_pctW": 16.76,
+   "outline_scans_px": [
+    13,
+    "x",
+    5
+   ],
+   "outline_px": 9.0,
+   "mean_luma": 0.236,
+   "cam_fast_moves": 3,
+   "cam_all_moves": 7,
+   "cam_longest_static_f": 6,
+   "cam_static_gt45": false,
+   "notes": "man at the cart; right cheek touches hair/collar, excluded; top = light headband/cap line (kept). Scans (left, right, top) raw: left 13; right 6 rejected: excluded by analyst on visual check (); top 5. Outer width method: derived fill+2*outline | camera fast runs [[877, 887], [900, 979], [1009, 1034]]; all moves [(877, 887, 'fast'), (888, 899, 'drift'), (900, 979, 'fast'), (980, 1008, 'drift'), (1009, 1034, 'fast'), (1035, 1060, 'drift'), (1067, 1089, 'drift')]; median bg speed 2.26 px/f (top-third 3.21, side strips 2.163)"
+  },
+  {
+   "shot": 8,
+   "start_f": 1110,
+   "end_f": 1170,
+   "frame": 1140,
+   "cap_frame": 1140,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "slam",
+   "caption_words": 1,
+   "head_outer_px": 161,
+   "head_outer_pctW": 14.91,
+   "head_fill_pctW": 14.91,
+   "outline_scans_px": [
+    "x",
+    3,
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.394,
+   "cam_fast_moves": 0,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 27,
+   "cam_static_gt45": false,
+   "notes": "man lying on the cart; top line touches dark hair, excluded. Scans (left, right, top) raw: left 55 rejected: run hits window end; right 3; top 10 rejected: excluded by analyst on visual check (). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs []; all moves [(1138, 1145, 'drift')]; median bg speed 0.16 px/f (top-third 0.30, side strips 0.145)"
+  },
+  {
+   "shot": 9,
+   "start_f": 1176,
+   "end_f": 1209,
+   "frame": 1192,
+   "cap_frame": 1192,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "charges.",
+   "caption_words": 1,
+   "head_outer_px": 129,
+   "head_outer_pctW": 11.94,
+   "head_fill_pctW": 11.94,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.452,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 0,
+   "cam_static_gt45": false,
+   "notes": "samurai (fill 129 vs front soldier 120); top scan hits the open mouth (fill is the lower face), excluded. Scans (left, right, top) raw: left 43 rejected: run hits window end; right 43 rejected: run hits window end; top 4 rejected: excluded by analyst on visual check (). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[1177, 1209]]; all moves [(1177, 1209, 'fast')]; median bg speed 8.69 px/f (top-third 6.15, side strips 4.864)"
+  },
+  {
+   "shot": 10,
+   "start_f": 1219,
+   "end_f": 1300,
+   "frame": 1259,
+   "cap_frame": 1259,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "something,",
+   "caption_words": 1,
+   "head_outer_px": 198,
+   "head_outer_pctW": 18.33,
+   "head_fill_pctW": 18.33,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.511,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 2,
+   "cam_longest_static_f": 14,
+   "cam_static_gt45": false,
+   "notes": "helmeted general (fill 198 vs headband man 168); left merges with dark hair, top is the helmet rim. Scans (left, right, top) raw: left 15 rejected: excluded by analyst on visual check (); right 24 rejected: colour change inside run (hair/shadow/other object); top 4 rejected: excluded by analyst on visual check (). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[1275, 1292]]; all moves [(1267, 1274, 'drift'), (1275, 1292, 'fast')]; median bg speed 0.24 px/f (top-third 0.42, side strips 0.317)"
+  },
+  {
+   "shot": 11,
+   "start_f": 1307,
+   "end_f": 1352,
+   "frame": 1329,
+   "cap_frame": 1329,
+   "cap_height_px": 54.5,
+   "baseline_pct": 71.67,
+   "caption_text": "and closer",
+   "caption_words": 2,
+   "head_outer_px": 304,
+   "head_outer_pctW": 28.15,
+   "head_fill_pctW": 28.15,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.486,
+   "cam_fast_moves": 0,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 4,
+   "cam_static_gt45": false,
+   "notes": "front soldier CU; caption 'and closer' sits over the upper face (top scan hits a caption glyph); left merges with the dark tunic. Scans (left, right, top) raw: left 35 rejected: excluded by analyst on visual check (); right 38 rejected: colour change inside run (hair/shadow/other object); top 11 rejected: excluded by analyst on visual check (). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs []; all moves [(1308, 1351, 'drift')]; median bg speed 1.03 px/f (top-third 0.91, side strips 1.06)"
+  },
+  {
+   "shot": 12,
+   "start_f": 1360,
+   "end_f": 1404,
+   "frame": 1382,
+   "cap_frame": 1382,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "shoulder,",
+   "caption_words": 1,
+   "head_outer_px": 87,
+   "head_outer_pctW": 8.06,
+   "head_fill_pctW": 8.06,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.4,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 0,
+   "cam_static_gt45": false,
+   "notes": "front-row soldier x~267-365 (largest of 5 front heads measured: 87/82/79/78/77 px fill); both cheeks touch dark hair/helmet flaps. Scans (left, right, top) raw: left 2 rejected: excluded by analyst on visual check (); right 4 rejected: excluded by analyst on visual check (); top 12 rejected: run too long. Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[1361, 1404]]; all moves [(1361, 1404, 'fast')]; median bg speed 7.01 px/f (top-third 9.53, side strips 7.26)"
+  },
+  {
+   "shot": 13,
+   "start_f": 1411,
+   "end_f": 1449,
+   "frame": 1430,
+   "cap_frame": 1430,
+   "cap_height_px": 53.5,
+   "baseline_pct": 71.67,
+   "caption_text": "teeth.",
+   "caption_words": 1,
+   "head_outer_px": 235,
+   "head_outer_pctW": 21.76,
+   "head_fill_pctW": 21.76,
+   "outline_scans_px": [
+    "x",
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.477,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 0,
+   "cam_static_gt45": false,
+   "notes": "helmeted soldier CU (fill 235 vs neighbour 207); both cheek lines touch helmet cheek flaps; top is the helmet. Scans (left, right, top) raw: left 6 rejected: excluded by analyst on visual check (); right 3 rejected: excluded by analyst on visual check (); top 21 rejected: colour change inside run (hair/shadow/other object). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[1416, 1449]]; all moves [(1416, 1449, 'fast')]; median bg speed 3.23 px/f (top-third 1.06, side strips 3.337)"
+  },
+  {
+   "shot": 14,
+   "start_f": 1457,
+   "end_f": 1521,
+   "frame": 1489,
+   "cap_frame": 1489,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "and",
+   "caption_words": 1,
+   "head_outer_px": 203,
+   "head_outer_pctW": 18.8,
+   "head_fill_pctW": 17.96,
+   "outline_scans_px": [
+    "x",
+    5,
+    4
+   ],
+   "outline_px": 4.5,
+   "mean_luma": 0.56,
+   "cam_fast_moves": 0,
+   "cam_all_moves": 0,
+   "cam_longest_static_f": 33,
+   "cam_static_gt45": false,
+   "notes": "helmeted general (fill 194 vs headband man 188); left on hair (tool rejects); top = thin line under the light helmet (kept). Scans (left, right, top) raw: left 65 rejected: run hits window end; right 5; top 4. Outer width method: derived fill+2*outline | camera fast runs []; all moves []; median bg speed 0.22 px/f (top-third 0.67, side strips 0.276)"
+  },
+  {
+   "shot": 15,
+   "start_f": 1530,
+   "end_f": 1756,
+   "frame": 1643,
+   "cap_frame": 1643,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "each",
+   "caption_words": 1,
+   "head_outer_px": "no character",
+   "head_outer_pctW": "no character",
+   "head_fill_pctW": "no character",
+   "outline_scans_px": [],
+   "outline_px": "no character",
+   "mean_luma": 0.627,
+   "cam_fast_moves": 3,
+   "cam_all_moves": 5,
+   "cam_longest_static_f": 1,
+   "cam_static_gt45": false,
+   "notes": "camera fast runs [[1542, 1631], [1657, 1693], [1700, 1756]]; all moves [(1531, 1541, 'drift'), (1542, 1631, 'fast'), (1632, 1656, 'drift'), (1657, 1693, 'fast'), (1700, 1756, 'fast')]; median bg speed 3.88 px/f (top-third 7.74, side strips 4.526)"
+  },
+  {
+   "shot": 16,
+   "start_f": 1762,
+   "end_f": 1810,
+   "frame": 1786,
+   "cap_frame": 1786,
+   "cap_height_px": 53.5,
+   "baseline_pct": 71.67,
+   "caption_text": "rocket.",
+   "caption_words": 1,
+   "head_outer_px": 204,
+   "head_outer_pctW": 18.89,
+   "head_fill_pctW": 18.89,
+   "outline_scans_px": [
+    13,
+    "x",
+    "x"
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.563,
+   "cam_fast_moves": 0,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 0,
+   "cam_static_gt45": false,
+   "notes": "helmeted general (fill 204 vs headband man 203 at frame edge); top is the dark helmet rim; right on hair (tool rejects). Scans (left, right, top) raw: left 13; right 25 rejected: colour change inside run (hair/shadow/other object); top 16 rejected: excluded by analyst on visual check (). Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs []; all moves [(1763, 1810, 'drift')]; median bg speed 1.09 px/f (top-third 0.63, side strips 0.97)"
+  },
+  {
+   "shot": 17,
+   "start_f": 1815,
+   "end_f": 1907,
+   "frame": 1861,
+   "cap_frame": 1886,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "flying",
+   "caption_words": 1,
+   "frame_head": 1861,
+   "head_outer_px": "unreadable",
+   "head_outer_pctW": "unreadable",
+   "head_fill_pctW": "unreadable",
+   "outline_scans_px": [],
+   "outline_px": "unreadable",
+   "mean_luma": 0.573,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 2,
+   "cam_longest_static_f": 1,
+   "cam_static_gt45": false,
+   "notes": "cap height from f1886 caption 'which' (mid-frame caption 'flying' has no capital/h,t,l,k,b,d, or only 'f') | army crowd only, heads ~30-40 px; tool cannot segment single crowd heads reliably (fill leaks): unreadable | camera fast runs [[1823, 1895]]; all moves [(1823, 1895, 'fast'), (1896, 1907, 'drift')]; median bg speed 7.24 px/f (top-third 2.30, side strips 5.665)"
+  },
+  {
+   "shot": 18,
+   "start_f": 1916,
+   "end_f": 1960,
+   "frame": 1938,
+   "cap_frame": 1938,
+   "cap_height_px": 53.5,
+   "baseline_pct": 71.67,
+   "caption_text": "that",
+   "caption_words": 1,
+   "head_outer_px": "no character",
+   "head_outer_pctW": "no character",
+   "head_fill_pctW": "no character",
+   "outline_scans_px": [],
+   "outline_px": "no character",
+   "mean_luma": 0.515,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 2,
+   "cam_longest_static_f": 1,
+   "cam_static_gt45": false,
+   "notes": "camera fast runs [[1932, 1960]]; all moves [(1917, 1931, 'drift'), (1932, 1960, 'fast')]; median bg speed 6.71 px/f (top-third 7.63, side strips 5.068)"
+  },
+  {
+   "shot": 19,
+   "start_f": 1968,
+   "end_f": 2005,
+   "frame": 1986,
+   "cap_frame": 1968,
+   "cap_height_px": 54.0,
+   "baseline_pct": 71.67,
+   "caption_text": "misses.",
+   "caption_words": 1,
+   "head_outer_px": 304,
+   "head_outer_pctW": 28.15,
+   "head_fill_pctW": 28.15,
+   "outline_scans_px": [
+    "x",
+    "x",
+    7
+   ],
+   "outline_px": "unreadable",
+   "mean_luma": 0.527,
+   "cam_fast_moves": 1,
+   "cam_all_moves": 1,
+   "cam_longest_static_f": 23,
+   "cam_static_gt45": false,
+   "notes": "cap height from f1968 caption 'single' (mid-frame caption 'misses.' has no capital/h,t,l,k,b,d, or only 'f') | headband man; right scan sits at the corner of the hair notch, excluded; left on hair (tool rejects). Scans (left, right, top) raw: left 104 rejected: run hits window end; right 17 rejected: excluded by analyst on visual check (); top 7. Outer width method: fill only (outline unreadable) | outer width = fill width (lower bound; outline unreadable) | camera fast runs [[1969, 1981]]; all moves [(1969, 1981, 'fast')]; median bg speed 0.09 px/f (top-third 5.59, side strips 4.315)"
+  }
+ ],
+ "disputes": [
+  {
+   "item": "Shot 12 largest head width (analyst 3.5 % W vs verifier ~10 % W at f1382)",
+   "result": "The analyst value is the distant crowd and is wrong. Strict at f1382: largest head = front-row soldier at x 267-365 (five front-row heads measured: fill 87, 82, 79, 78, 77 px). Fill-only width 87 px = 8.1 % W. Outline unreadable (both cheek lines run into dark hair / helmet cheek flaps; top is the helmet), so the strict outer width is >= 8.1 % W; the tool's raw cheek runs (2 and 4 px) would give 95 px = 8.8 % W. The verifier's 104-111 px (9.6-10.3 %) includes the helmet; the strict definition measures the head silhouette, not headwear. Strict record: 8.1 % W fill (outer 8.1-8.8 % W).",
+   "evidence": "/root/work/strict/dbg/22_H12.png (debug), disp22_outline_zoom.png (last tiles), crop of the front row with x/y labels; run log in /root/work/strict/22_i4hYq1oSXTg_heads.json"
+  },
+  {
+   "item": "Shot 18 out-blend near f1960-1969 (analyst start 1961 len 7 vs verifier start 1960 len 10)",
+   "result": "Motion-compensated per-frame fit I_t = (1-w)*Wa(A) + w*Wb(B), A = clean f1957, B = clean f1973, Wa/Wb = ECC affine warps onto frame t, on the bottom region (rows 80-100 % H: parapet -> wall; caption band excluded; reference residual on neighbour frames 8-10). w: 1959 -0.02, 1960 0.037, 1961 0.007, 1962 0.036, 1963 0.142, 1964 0.266, 1965 0.438, 1966 0.620, 1967 0.770, 1968 0.918, 1969 0.981, 1970 0.991. Frames 1960-1962 sit at the noise level of w (0.01-0.04) while the fit residual jumps from 9 to 27-28: this is a brightening haze inside shot 18, not a mix towards shot 19. The dissolve itself (0.03 < w < 0.97, monotonic) runs f1963-f1968 = 6 f. Counting the haze lead-in, the visible transition is f1960-f1968 = 9 f. The last blended frame is 1968 (w 0.981 at 1969), not 1969. Verdict: analyst 1961/7 is within +/-2 of the strict dissolve (1963/6); the verifier's start 1960 is right only if the haze is counted, and its end 1969 is 1 f late. A full-frame fit is unstable (explosion growth is non-linear) and was not used.",
+   "evidence": "/root/work/strict/blendfit_mc.py; outputs /root/work/strict/dbg/disp22_blend_bottom.txt (used) and disp22_blend_full.txt (rejected); frame strip f1956-1973 viewed (haze from 1960, character ghost from 1963)."
+  },
+  {
+   "item": "Synthesis claim: medium-shot head outlines 11-18 px (f20, f640, f1290, f1990) vs master guide 6-10 px",
+   "result": "Strict 3 scans (left, right, top): f20 = 14, x (hair sideburn block, colour change), 9 (light headband line) -> 11.5 px, head outer 348 px = 32.2 % W, ratio 3.3 %. f640 = x (hair, run to window end), x (hair, colour change), 8 -> unreadable. f1290 = x (hair block), x (red feather), 9 -> unreadable. f1990 = 10, x (17 px at the corner of the hairline notch, excluded on the zoom crop), 7 -> 8.5 px, outer 331 px = 30.6 % W, ratio 2.6 %. Clean single scans across the four frames: 7-14 px (sides 10-14, headband/top lines 7-9). The 11-18 px claim is too high: 15-18 px values came from places where the line merges with hair. Strict MS median is 8.5-11.5 px (readable frames), i.e. the upper end of the guide's 6-10 px band and up to ~1.5 px above it, at ~2.6-3.3 % of the outer head width (not 3.5-4.8 %).",
+   "evidence": "/root/work/strict/dbg/disp22_h20.png, disp22_h640.png, disp22_h1290.png, disp22_h1990.png; 4x crops disp22_outline_zoom.png"
+  }
+ ],
+ "differences": [
+  {
+   "shot": 1,
+   "field": "largest head % W",
+   "old": 33,
+   "new": 5.09,
+   "why": "strict outer width of the largest head at mid-shot f70; earlier value was taken at another moment/definition (earlier note: None)"
+  },
+  {
+   "shot": 1,
+   "field": "outline px",
+   "old": "11-13",
+   "new": 2.0,
+   "why": "3-scan strict median; scans [2, 2, 'x']"
+  },
+  {
+   "shot": 1,
+   "field": "longest static run f",
+   "old": 2,
+   "new": 9,
+   "why": "background speed < 0.3 px/f at 540 w"
+  },
+  {
+   "shot": 1,
+   "field": "cap height px",
+   "old": "53-54 (video-wide)",
+   "new": 55.0,
+   "why": "tallest-third ascender/capital at f70"
+  },
+  {
+   "shot": 2,
+   "field": "largest head % W",
+   "old": 18,
+   "new": 13.15,
+   "why": "strict outer width of the largest head at mid-shot f161; earlier value was taken at another moment/definition (earlier note: None)"
+  },
+  {
+   "shot": 3,
+   "field": "largest head % W",
+   "old": 31,
+   "new": 21.39,
+   "why": "strict outer width of the largest head at mid-shot f211; earlier value was taken at another moment/definition (earlier note: None)"
+  },
+  {
+   "shot": 3,
+   "field": "cap height px",
+   "old": "53-54 (video-wide)",
+   "new": 55.0,
+   "why": "tallest-third ascender/capital at f211"
+  },
+  {
+   "shot": 4,
+   "field": "outline px",
+   "old": "6-10",
+   "new": "unreadable",
+   "why": "3-scan strict median; scans ['x', 'x', 'x']"
+  },
+  {
+   "shot": 4,
+   "field": "longest static run f",
+   "old": 3,
+   "new": 25,
+   "why": "background speed < 0.3 px/f at 540 w"
+  },
+  {
+   "shot": 5,
+   "field": "outline px",
+   "old": "10-14",
+   "new": "unreadable",
+   "why": "3-scan strict median; scans ['x', 'x', 5]"
+  },
+  {
+   "shot": 5,
+   "field": "cap height px",
+   "old": "53-54 (video-wide)",
+   "new": 55.0,
+   "why": "tallest-third ascender/capital at f409"
+  },
+  {
+   "shot": 6,
+   "field": "largest head % W",
+   "old": 31.5,
+   "new": 27.59,
+   "why": "strict outer width of the largest head at mid-shot f650; earlier value was taken at another moment/definition (earlier note: None)"
+  },
+  {
+   "shot": 6,
+   "field": "camera moves",
+   "old": 10,
+   "new": "fast 2 / all 4",
+   "why": "earlier \"camera takes/beats\" vs strict background-flow counts"
+  },
+  {
+   "shot": 7,
+   "field": "largest head % W",
+   "old": 50,
+   "new": 18.43,
+   "why": "strict outer width of the largest head at mid-shot f987; earlier value was taken at another moment/definition (earlier note: None)"
+  },
+  {
+   "shot": 7,
+   "field": "camera moves",
+   "old": 9,
+   "new": "fast 3 / all 7",
+   "why": "earlier \"camera takes/beats\" vs strict background-flow counts"
+  },
+  {
+   "shot": 9,
+   "field": "largest head % W",
+   "old": 17,
+   "new": 11.94,
+   "why": "strict outer width of the largest head at mid-shot f1192; earlier value was taken at another moment/definition (earlier note: None)"
+  },
+  {
+   "shot": 10,
+   "field": "largest head % W",
+   "old": 34.7,
+   "new": 18.33,
+   "why": "strict outer width of the largest head at mid-shot f1259; earlier value was taken at another moment/definition (earlier note: None)"
+  },
+  {
+   "shot": 10,
+   "field": "outline px",
+   "old": "15-18",
+   "new": "unreadable",
+   "why": "3-scan strict median; scans ['x', 'x', 'x']"
+  },
+  {
+   "shot": 10,
+   "field": "camera moves",
+   "old": 4,
+   "new": "fast 1 / all 2",
+   "why": "earlier \"camera takes/beats\" vs strict background-flow counts"
+  },
+  {
+   "shot": 10,
+   "field": "longest static run f",
+   "old": 6,
+   "new": 14,
+   "why": "background speed < 0.3 px/f at 540 w"
+  },
+  {
+   "shot": 11,
+   "field": "largest head % W",
+   "old": 33,
+   "new": 28.15,
+   "why": "strict outer width of the largest head at mid-shot f1329; earlier value was taken at another moment/definition (earlier note: None)"
+  },
+  {
+   "shot": 11,
+   "field": "longest static run f",
+   "old": 20,
+   "new": 4,
+   "why": "background speed < 0.3 px/f at 540 w"
+  },
+  {
+   "shot": 11,
+   "field": "cap height px",
+   "old": "53-54 (video-wide)",
+   "new": 54.5,
+   "why": "tallest-third ascender/capital at f1329"
+  },
+  {
+   "shot": 12,
+   "field": "largest head % W",
+   "old": 3.5,
+   "new": 8.06,
+   "why": "strict outer width of the largest head at mid-shot f1382; earlier value was taken at another moment/definition (earlier note: None)"
+  },
+  {
+   "shot": 13,
+   "field": "largest head % W",
+   "old": 28,
+   "new": 21.76,
+   "why": "strict outer width of the largest head at mid-shot f1430; earlier value was taken at another moment/definition (earlier note: None)"
+  },
+  {
+   "shot": 14,
+   "field": "outline px",
+   "old": null,
+   "new": 4.5,
+   "why": "earlier record had none; scans ['x', 5, 4]"
+  },
+  {
+   "shot": 14,
+   "field": "longest static run f",
+   "old": 9,
+   "new": 33,
+   "why": "background speed < 0.3 px/f at 540 w"
+  },
+  {
+   "shot": 15,
+   "field": "camera moves",
+   "old": 11,
+   "new": "fast 3 / all 5",
+   "why": "earlier \"camera takes/beats\" vs strict background-flow counts"
+  },
+  {
+   "shot": 16,
+   "field": "outline px",
+   "old": "10-12",
+   "new": "unreadable",
+   "why": "3-scan strict median; scans [13, 'x', 'x']"
+  },
+  {
+   "shot": 16,
+   "field": "longest static run f",
+   "old": 8,
+   "new": 0,
+   "why": "background speed < 0.3 px/f at 540 w"
+  },
+  {
+   "shot": 17,
+   "field": "largest head % W",
+   "old": 1.5,
+   "new": "unreadable",
+   "why": "no measurable head at the strict frame"
+  },
+  {
+   "shot": 17,
+   "field": "camera moves",
+   "old": 4,
+   "new": "fast 1 / all 2",
+   "why": "earlier \"camera takes/beats\" vs strict background-flow counts"
+  },
+  {
+   "shot": 19,
+   "field": "outline px",
+   "old": "13-15",
+   "new": "unreadable",
+   "why": "3-scan strict median; scans ['x', 'x', 7]"
+  }
+ ]
+}

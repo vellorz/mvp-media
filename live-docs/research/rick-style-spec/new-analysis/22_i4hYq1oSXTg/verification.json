@@ -1,0 +1,618 @@
+{
+ "video": "22_i4hYq1oSXTg",
+ "sampled_shots": [
+  12,
+  18
+ ],
+ "items": [
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "in_boundary_first_blended_frame",
+   "recorded": 1353,
+   "remeasured": 1352,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "tiles j11_1..3.jpg: faint at 1352, clear at 1353, ghost gone ~1357"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "in_blend_len_f",
+   "recorded": 7,
+   "remeasured": 6,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "blend-weight fit (j11 fit): .09@1352 .17 .27 .41 .55 .69 .78@1358 then camera-drift plateau"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "in_type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "out_boundary_first_blended_frame",
+   "recorded": 1405,
+   "remeasured": 1405,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "tiles j12_1..2.jpg"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "out_blend_len_f",
+   "recorded": 6,
+   "remeasured": 6,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "1405..1410"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "out_type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "duration_f",
+   "recorded": 51.5,
+   "remeasured": 53,
+   "tolerance": "+/-3 f",
+   "agree": true,
+   "note": "mine: mids 1354.0 -> 1407.0 = 53 f; with analyst blends 51.5"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption_cap_height_px",
+   "recorded": 54,
+   "remeasured": 53,
+   "tolerance": "+/-4 px",
+   "agree": true,
+   "note": "recorded value is the video-wide caption system value (ascender/cap 54 px, later logs 53); mine: ascender top 1323 to baseline 1375 on \"shoulder,\" (no capital in word), white fill only, frame 1382 full-res"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption_baseline_pct_H",
+   "recorded": 71.7,
+   "remeasured": 71.6,
+   "tolerance": "+/-0.6 %H",
+   "agree": true,
+   "note": "baseline row 1375 of 1920 (video-wide recorded)"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption_word_count",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "caption_text",
+   "recorded": "shoulder,",
+   "remeasured": "shoulder,",
+   "tolerance": "exact",
+   "agree": true,
+   "note": "caption on 1380-1393 in shots_master"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "head_width_pct_W",
+   "recorded": 3.5,
+   "remeasured": 10.0,
+   "tolerance": "+/-3 pts",
+   "agree": false,
+   "note": "largest head = front-row soldier, helmet+head ~104-111 px wide at x~255-366 (y~1000-1150) in full-res frame 1382 (see head12.png); analyst value 3.5 matches the distant crowd, not the largest head"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "head_outline_px",
+   "recorded": null,
+   "remeasured": 3.3,
+   "tolerance": "+/-3 px",
+   "agree": null,
+   "note": "not recorded (analyst outline_px null); mine ~3.3 px black stroke on the face edge"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "mean_luma",
+   "recorded": 0.399,
+   "remeasured": 0.4,
+   "tolerance": "+/-0.03",
+   "agree": true,
+   "note": "recorded at f1380 (0.399); mine f1382 full-res png Rec.709 on RGB = 0.400"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "camera_moves",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": "LK optical flow + RANSAC: steady lateral truck ~ -12 px/f (@1080) through the whole shot, no ease or stop"
+  },
+  {
+   "part": "A",
+   "shot": 12,
+   "field": "camera_static_gt45f",
+   "recorded": false,
+   "remeasured": false,
+   "tolerance": "match",
+   "agree": true,
+   "note": "longest static run 0 f recorded; mine none"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "in_boundary_first_blended_frame",
+   "recorded": 1908,
+   "remeasured": 1908,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "tiles j17_1..3.jpg"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "in_blend_len_f",
+   "recorded": 8,
+   "remeasured": 10,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "soft-shouldered dissolve; fit w .17@1908 -> .89@1917 (borderline: diff exactly 2)"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "in_type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "out_boundary_first_blended_frame",
+   "recorded": 1961,
+   "remeasured": 1960,
+   "tolerance": "+/-2 f",
+   "agree": true,
+   "note": "tiles j18_1..4, j18b_1.jpg; haze visible from 65.301 s (f1960), wall/character ghost from f1962"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "out_blend_len_f",
+   "recorded": 7,
+   "remeasured": 10,
+   "tolerance": "+/-2 f",
+   "agree": false,
+   "note": "ghost of the old fireball/parapet and the incoming wall+character are still visible to about f1969-1970; foreground-region weight fit .16@1963 .38@1965 .63@1967 .80@1969 .88@1971. Analyst ends the blend at 1967 (clean 1968). Mine 10 f (1960-1969); difference 3 f"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "out_type",
+   "recorded": "dissolve",
+   "remeasured": "dissolve",
+   "tolerance": "match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "duration_f",
+   "recorded": 52.5,
+   "remeasured": 52,
+   "tolerance": "+/-3 f",
+   "agree": true,
+   "note": "mine mids 1912.0 -> 1964.0; analyst dur_s 1.75"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption_cap_height_px",
+   "recorded": 53,
+   "remeasured": 53,
+   "tolerance": "+/-4 px",
+   "agree": true,
+   "note": "capital N of \"Not a\" (f1955 full-res) and ascender of \"tight.\" (f1939) both 53 px (1323-1375), white fill"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption_baseline_pct_H",
+   "recorded": 71.7,
+   "remeasured": 71.6,
+   "tolerance": "+/-0.6 %H",
+   "agree": true,
+   "note": "baseline row 1375"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption_word_count",
+   "recorded": 1,
+   "remeasured": 1,
+   "tolerance": "exact",
+   "agree": true,
+   "note": "mid-shot frame 1939"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "caption_text",
+   "recorded": "tight.",
+   "remeasured": "tight.",
+   "tolerance": "exact",
+   "agree": true,
+   "note": "shots_master caption 1939-1950"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "head_width_pct_W",
+   "recorded": "no character",
+   "remeasured": "no character",
+   "tolerance": "match",
+   "agree": true,
+   "note": "no character anywhere in the clean part of the shot (explosion, army specks only)"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "head_outline_px",
+   "recorded": null,
+   "remeasured": null,
+   "tolerance": "n/a",
+   "agree": null,
+   "note": "not recorded / not applicable"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "mean_luma",
+   "recorded": 0.463,
+   "remeasured": 0.473,
+   "tolerance": "+/-0.03",
+   "agree": true,
+   "note": "compared at the analyst frame f1930 (0.463); mine same frame 0.473 full-res png. Mid-shot f1939 = 0.525 (analyst gives f1950 0.562, mine 0.560)"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "camera_moves",
+   "recorded": 3,
+   "remeasured": 2,
+   "tolerance": "+/-1",
+   "agree": true,
+   "note": "flow: decaying move to f1930, then tilt/zoom ramp 1931-1944, bump 1946-1951; explosion growth contaminates the estimate after ~1940 (2-3)"
+  },
+  {
+   "part": "A",
+   "shot": 18,
+   "field": "camera_static_gt45f",
+   "recorded": false,
+   "remeasured": false,
+   "tolerance": "match",
+   "agree": true,
+   "note": "longest static run 2 f recorded; mine none"
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "n_shots",
+   "recorded": 19,
+   "remeasured": 19,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "ASL_s",
+   "recorded": 3.518,
+   "remeasured": 3.5175,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "median_s",
+   "recorded": 1.95,
+   "remeasured": 1.95,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "min_s",
+   "recorded": 1.2,
+   "remeasured": 1.2,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "max_s",
+   "recorded": 14.717,
+   "remeasured": 14.7167,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "P10_s",
+   "recorded": 1.344,
+   "remeasured": 1.3433,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "P90_s",
+   "recorded": 7.786,
+   "remeasured": 7.7867,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "shots_per_min",
+   "recorded": 17.06,
+   "remeasured": 17.0574,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share_lt1",
+   "recorded": 0.0,
+   "remeasured": 0.0,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share_lt2",
+   "recorded": 0.526,
+   "remeasured": 0.5263,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "share_gt4",
+   "recorded": 0.263,
+   "remeasured": 0.2632,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins_per_10s",
+   "recorded": 2.69,
+   "remeasured": 2.6933,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins_len_le3",
+   "recorded": 0,
+   "remeasured": 0,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "joins_len_gt3",
+   "recorded": 18,
+   "remeasured": 18,
+   "tolerance": "exact",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "median_len_joins_gt3_f",
+   "recorded": 7.0,
+   "remeasured": 7.0,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "words_per_s",
+   "recorded": 3.59,
+   "remeasured": 3.5859,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "B",
+   "shot": null,
+   "field": "s_last_word_start_to_end",
+   "recorded": 0.633,
+   "remeasured": 0.6333,
+   "tolerance": "+/-0.02",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix_I_LUFS",
+   "recorded": -14.1,
+   "remeasured": -14.1,
+   "tolerance": "+/-0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix_LRA_LU",
+   "recorded": 2.9,
+   "remeasured": 2.9,
+   "tolerance": "+/-0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "mix_true_peak_dBTP",
+   "recorded": -2.0,
+   "remeasured": -2.0,
+   "tolerance": "+/-0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "vocals_I_LUFS",
+   "recorded": -14.43,
+   "remeasured": -14.4,
+   "tolerance": "+/-0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music_I_LUFS",
+   "recorded": -27.55,
+   "remeasured": -27.5,
+   "tolerance": "+/-0.5",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music_to_vo_gap_dB_by_integrated",
+   "recorded": 13.12,
+   "remeasured": 13.1,
+   "tolerance": "+/-1.0",
+   "agree": true,
+   "note": "-14.4 - (-27.5)"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "tempo_bpm_beat_track",
+   "recorded": 112.3,
+   "remeasured": 112.35,
+   "tolerance": "2 %",
+   "agree": true,
+   "note": "librosa.beat.beat_track on music.wav, sr 22050"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "tempo_bpm_feature_tempo_hop256",
+   "recorded": 112.3,
+   "remeasured": 112.35,
+   "tolerance": "2 %",
+   "agree": true,
+   "note": "librosa.feature.tempo hop 256 (hop 512 also 112.35); compared with recorded bpm_tempogram_mean 112.3"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "key",
+   "recorded": "D minor",
+   "remeasured": "D minor",
+   "tolerance": "exact",
+   "agree": true,
+   "note": "chroma_stft + Krumhansl-Schmuckler: D minor r=.741, A minor .668, F major .617"
+  },
+  {
+   "part": "C",
+   "shot": null,
+   "field": "music_level_range_dB",
+   "recorded": 13.56,
+   "remeasured": 12.49,
+   "tolerance": "+/-3 dB",
+   "agree": true,
+   "note": "RMS dBFS over 3 s windows, 0.5 s hop, music.wav (recorded used a different window method)"
+  }
+ ],
+ "summary": {
+  "counted": 57,
+  "agree": 55,
+  "pct": 96.5,
+  "by_part": {
+   "A": [
+    28,
+    30
+   ],
+   "B": [
+    17,
+    17
+   ],
+   "C": [
+    10,
+    10
+   ]
+  }
+ }
+}

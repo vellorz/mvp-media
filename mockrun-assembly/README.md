@@ -21,3 +21,9 @@ Code on occupu mockrun-sets/: `blender -b -P street.py -- RIVER out.blend` (vari
 APPEND collections SET_STREET, LIGHTS, FX, MARKS (+ FX_SRC hidden sources). Street along +X, facades y=2.6 facing -Y, shop door x=0
 (shop_doorL/R carry 'door_hinge_x'), MARK_walk_start (-8,1), MARK_walk_end (-0.9,1), MARK_shopdoor, MARK_queue_0..11; suggested cams CAM_truck_*.
 Each key light has a hidden _CHR twin (light linking via lightlink.apply).
+
+## Cast (track C note 22:59Z)
+8lsacm@0124b8ac charfix/kit_lisbon/face2cards (monk_*, shopman_*; +blink/+browup/+look; @QR/@QL/@PR/@PL/@B) and kit_lisbon/bodycards
+(btop/btopback/body, _btop_y+NNN, _armsX.png crossed arms 0.012 m in front of torso, rest arms hidden). Env: FACEVARDIR=TURNDIR=face2cards,
+BODYTURNDIR=bodycards, TURNPLAN json or root 'yaw'. Then checks/turnsync.py + checks/facealive.py. Boy + soldier kits next.
+Street: occupu@79fba46 mockrun-sets/blends/street_RIVER.blend (+QUEUE_DAY, QUEUE_DUSK, NOW).

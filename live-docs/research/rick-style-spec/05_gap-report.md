@@ -2233,3 +2233,7 @@ Story uniqueness gate and humour rows added (BUILD_ORDER_v6 step 0b, rules 692-6
 ## BE.3 (Dec 19 2026 ~02:40Z, workflow-video thread) Still tests of the two INFERRED video-3 ideas
 - Crowds: Rick copies one outfit/body for every extra of a role and varies the faces (#22 soldier row at 48 s, far army identical at 52 s; #34 soldiers). ADOPTED as rule 713.
 - Face shade: Rick's faces stay evenly white beside a lit lantern (#04 46 s, L50 99.6 on all four sides); night only tints the whole face. WinkLore's moving shadow side REJECTED, rule 714.
+
+## BE.4 (Dec 19 2026 ~03:00Z, workflow-video thread) Skill technical methods adopted + two 15 s samples
+- Owner: adopt all of the skill's technical methods. Adopted as rules 715-722 (door-turn body, camera-facing head card, card-shaped and contact shadows, deterministic direction, lamp halo + motes, rounded shading on bodies only, action timing curve [INFERRED], Remotion texture/blackdetect guard). Rick-contradicting methods stay out (shine, plum ink, face tone, bell-only camera, SFX density, colour targets).
+- Sample B (skill engine + our rules) learned: (1) the skill's palace look is far darker than Rick (L50 20.8 vs Rick median 48.4, shadow area 66 % vs 23 %), so a skill-style set needs a brighter key before use; (2) collisions.ts caught 2 real faults on the extended shot (official's pointing hand in a lamp stand, sword through the gardener's neck after the hook) and both were fixed by moving the actor / raising the arm; (3) Remotion rendered frames 0-1 black (texture race) -> rule 722.

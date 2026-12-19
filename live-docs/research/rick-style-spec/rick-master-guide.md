@@ -2442,3 +2442,6 @@ Section x, numbers added, nothing replaced. MEASURED on 35 Rick videos (whole vi
 
 ## ADDENDUM v2.105 (Dec 19 2026): crowds and face light (gap BE.3)
 Section c (cast), added: extras of one role are copies of one outfit and body with different faces; far crowds may be identical (#22, #34). Section e (light), added: faces get no lamp-driven shadow side; the scene only tints the whole face (#04 46 s, #22 32 s, #34 12 s). Rules 713-714.
+
+## ADDENDUM v2.106 (Dec 19 2026): skill technical methods (gap BE.4)
+Section c (cast), added: the body turns on its own vertical axis while the head card keeps facing the camera (door turn); card bodies carry the outfit as a wrapped texture that slides when they turn. Section e (light), added: card-shaped cast shadows plus contact shadows; practical lamps get a halo and motes; rounded shading on bodies only. Section g (motion), added: anticipation 4-6 f / action 1-2 f / overshoot / settle 6-10 f, damped prop wobble, reactions chained +3..+9 f [INFERRED]. Rules 715-722.

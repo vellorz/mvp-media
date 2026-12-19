@@ -25,7 +25,7 @@ import mats as M, envfx as FX
 
 FY = 2.6
 VARIANTS = {
-    'RIVER':      dict(sun_pos=(-0.62, -0.55, 0.95), sun_E=4.6, sun_rgb=(1.0, 0.93, 0.80), sky_zen=(0.05, 0.16, 0.50), sky_hor=(0.55, 0.70, 0.85),
+    'RIVER':      dict(sun_pos=(-0.62, -0.55, 0.95), sun_E=3.8, sun_rgb=(1.0, 0.93, 0.80), sky_zen=(0.05, 0.16, 0.50), sky_hor=(0.55, 0.70, 0.85),
                        sky_S=1.0, fill_E=60, fill_rgb=(0.75, 0.85, 1.0), lanterns=0.0, shopglow=40, era='old', fx=('gulls', 'dust', 'sparkle')),
     'QUEUE_DAY':  dict(sun_pos=(-0.92, -0.45, 0.36), sun_E=4.0, sun_rgb=(1.0, 0.78, 0.52), sky_zen=(0.10, 0.20, 0.48), sky_hor=(0.95, 0.72, 0.45),
                        sky_S=0.9, fill_E=50, fill_rgb=(0.70, 0.78, 1.0), lanterns=0.0, shopglow=60, era='old', fx=('pigeons', 'dust', 'sparkle')),
@@ -91,6 +91,14 @@ def window(x, z, w, h, wall_y, frame_m, shutter_m, glass_m, balcony=False, iron_
     for sx in (-1, 1): box('win_jamb', (x + sx * (w / 2 + 0.07), wall_y - 0.03, z), (0.14, 0.10, h + 0.28), frame_m, 0.01)
     box('win_lintel', (x, wall_y - 0.04, z + h / 2 + 0.10), (w + 0.34, 0.12, 0.2), frame_m, 0.01)
     box('win_sill', (x, wall_y - 0.07, z - h / 2 - 0.06), (w + 0.30, 0.18, 0.08), frame_m, 0.01)
+    # lace curtain / blind behind the glass on most windows (Rick windows show interiors/curtains, not black holes)
+    if rnd and rnd.random() < 0.75:
+        cm = M.cloth('st_lace', (0.70, 0.66, 0.58)) if rnd.random() < 0.6 else M.cloth('st_curtain_red', (0.35, 0.06, 0.05))
+        for sx in (-1, 1): box('win_curtain', (x + sx * w * 0.3, wall_y - 0.002, z + 0.05), (w * 0.32, 0.004, h * 0.9), cm)
+    if rnd and balcony is False and rnd.random() < 0.35:   # flower box on the sill
+        box('flowerbox', (x, wall_y - 0.2, z - h / 2 + 0.06), (w * 0.9, 0.18, 0.16), M.planks('st_flowerbox', (0.25, 0.10, 0.05), axis='X'), 0.006)
+        for k in range(5):
+            o = cyl('flower', (x - w * 0.36 + k * w * 0.18, wall_y - 0.2, z - h / 2 + 0.2), 0.07, 0.12, M.flat(f'st_flower{k % 3}', ((0.55, 0.03, 0.05), (0.75, 0.45, 0.02), (0.06, 0.25, 0.05))[k % 3], 0.8), 8)
     # sash bars
     box('win_bar', (x, wall_y + 0.03, z), (0.03, 0.03, h), shutter_m); box('win_bar', (x, wall_y + 0.03, z + h * 0.18), (w, 0.03, 0.03), shutter_m)
     # half-open shutters on some windows
@@ -99,6 +107,8 @@ def window(x, z, w, h, wall_y, frame_m, shutter_m, glass_m, balcony=False, iron_
             o = box('win_shutter', (x + sx * (w / 2 + 0.17 + w / 4), wall_y - 0.12, z), (w / 2, 0.035, h), shutter_m, 0.006)
             o.rotation_euler[2] = sx * math.radians(rnd.uniform(-20, 20))
     if balcony:
+        if rnd and rnd.random() < 0.5:   # pots on the balcony
+            for k in range(2): cyl('balpot', (x - 0.3 + k * 0.6, wall_y - 0.3, z - h / 2 + 0.15), 0.1, 0.18, M.flat('st_terracotta', (0.45, 0.16, 0.06), 0.85), 12, r2=0.13)
         bw = w + 0.6; by = wall_y - 0.42; bz = z - h / 2 - 0.02
         box('bal_slab', (x, wall_y - 0.22, bz), (bw, 0.46, 0.07), frame_m, 0.01)
         box('bal_rail', (x, by, bz + 0.95), (bw, 0.035, 0.035), iron_m)
@@ -113,7 +123,7 @@ def building(x0, w, floors, wall_m, frame_m, shutter_m, roof_m, iron_m, rnd, gro
     box(f'{name}_wall', (x, FY + 3.0, h / 2), (w, 6.0, h), wall_m)
     # pilasters + base band + cornice in stone
     for sx in (-1, 1): box(f'{name}_pil', (x + sx * (w / 2 - 0.15), FY - 0.05, h / 2), (0.3, 0.12, h), frame_m, 0.01)
-    box(f'{name}_base', (x, FY - 0.04, 0.3), (w, 0.10, 0.6), frame_m, 0.01)
+    box(f'{name}_base', (x, FY - 0.04, 0.3), (w, 0.10, 0.6), M.stone('st_basestone', (0.40, 0.37, 0.32)), 0.01)
     box(f'{name}_band', (x, FY - 0.05, fh + 0.05), (w, 0.12, 0.14), frame_m, 0.01)
     box(f'{name}_corn', (x, FY - 0.18, h - 0.05), (w + 0.1, 0.4, 0.22), frame_m, 0.02)
     # roof: canal-tile slope back from the cornice + eaves board
@@ -138,7 +148,7 @@ def shopfront(x, era, rnd, glow_E):
     frame_m = M.stone('st_lime'); door_m = M.planks('st_door_green' if era == 'old' else 'st_door_blue',
                                                        (0.05, 0.12, 0.07) if era == 'old' else (0.02, 0.05, 0.16), board=0.12)
     dw, dh = 1.5, 2.6
-    box('shop_doorhole', (x, FY + 0.12, dh / 2), (dw, 0.2, dh), M.flat('st_dark', (0.012, 0.012, 0.014), 0.9))
+    # (door opening is a boolean hole into the lit shop interior; S10 door swings open onto it)
     for sx in (-1, 1):
         o = box(f'shop_door{"L" if sx < 0 else "R"}', (x + sx * dw / 4, FY + 0.02, dh / 2), (dw / 2 - 0.02, 0.07, dh - 0.02), door_m, 0.008)
         o['door_hinge_x'] = x + sx * dw / 2   # hinge on the outer edge (S10 door opens)
@@ -161,7 +171,7 @@ def shopfront(x, era, rnd, glow_E):
                 cyl('sugarcone_tip', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.29), 0.032, 0.05, M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7), 12, r2=0.0)
             else:
                 box('tartbox', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.06), (0.2, 0.2, 0.1), M.flat('st_box', (0.80, 0.78, 0.72), 0.6), 0.005)
-    box('shop_glass', (wx, FY - 0.0, 1.55), (ww, 0.015, wh), M.glass_dark('st_shopglass'))
+    box('shop_glass', (wx, FY - 0.0, 1.55), (ww, 0.015, wh), M.glass_clear())
     for sx in (-1, 1): box('shop_wjamb', (wx + sx * (ww / 2 + 0.08), FY - 0.05, 1.55), (0.16, 0.12, wh + 0.2), frame_m, 0.01)
     box('shop_wsill', (wx, FY - 0.1, 0.70), (ww + 0.35, 0.22, 0.08), frame_m, 0.01)
     box('shop_wlintel', (wx, FY - 0.06, 2.45), (ww + 0.35, 0.14, 0.2), frame_m, 0.01)
@@ -184,7 +194,8 @@ def shopfront(x, era, rnd, glow_E):
 
 def sack(loc, rnd, m):
     o = cyl('sack', (loc[0], loc[1], loc[2] + 0.32), 0.24, 0.62, m, 20)
-    o.scale = (1.0, rnd.uniform(0.8, 0.95), 1.0); o.rotation_euler[2] = rnd.uniform(0, 3)
+    o.scale = (1.15, rnd.uniform(0.85, 1.0), 0.85); o.rotation_euler[2] = rnd.uniform(0, 3)
+    cyl('sack_tie', (loc[0], loc[1], loc[2] + 0.56), 0.05, 0.06, M.cloth('st_rope', (0.50, 0.38, 0.22)), 10)
     sd = o.modifiers.new('fat', 'CAST'); sd.factor = 0.55; sd.cast_type = 'SPHERE'
     sub = o.modifiers.new('sub', 'SUBSURF'); sub.levels = 2; sub.render_levels = 2
     me = o.data; bm = bmesh.new(); bm.from_mesh(me)
@@ -261,11 +272,11 @@ def build(variant):
     SET = coll('SET_STREET'); coll('LIGHTS'); coll('MARKS'); coll('FX')
     for n in ('LL_chr_only', 'LL_chr_cards', 'LL_twins'): coll(n)   # assembly fills these with the cast (rvk7 convention)
     era = V['era']
-    wall_cols = [(0.78, 0.55, 0.30), (0.80, 0.68, 0.48), (0.70, 0.38, 0.32), (0.82, 0.78, 0.68), (0.55, 0.62, 0.55), (0.78, 0.60, 0.42)]
+    wall_cols = [(0.60, 0.36, 0.17), (0.62, 0.50, 0.30), (0.52, 0.24, 0.20), (0.64, 0.60, 0.50), (0.36, 0.45, 0.40), (0.60, 0.42, 0.26)]   # lime-wash pastels, kept under L~85 so the sunlit facade doesn't clip
     frame_m = M.stone('st_lime'); shutter_m = M.planks('st_shutter', (0.06, 0.16, 0.10), board=0.09)
     roof_m = M.tiles_roof('st_roof'); iron_m = M.flat('st_iron', (0.03, 0.03, 0.03), 0.5, 0.6)
     # street, pavement, curb, quay
-    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.cobbles('st_setts'))
+    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.scan('st_setts', 'PavingStones138_2K-JPG', (0.20, 0.19, 0.17), tile=1.6, keep_hue=0.3, fallback=lambda: M.cobbles('st_setts_p')))
     box('pavement', (0, (1.6 + FY) / 2, 0.02), (80, FY - 1.6 + 0.01, 0.12),
         M.cobbles('st_calcada', (0.70, 0.68, 0.62), (0.58, 0.56, 0.50), (0.25, 0.24, 0.22), 0.08) if era == 'old' else M.azulejo('st_calcada_now', (0.04, 0.04, 0.05), (0.78, 0.77, 0.72), 0.4))
     box('curb', (0, 1.6, 0.04), (80, 0.18, 0.16), frame_m, 0.02)
@@ -295,8 +306,22 @@ def build(variant):
                 for sx in (-1, 1): box('gf_jamb', (gx + sx * 0.6, FY - 0.05, 1.2), (0.2, 0.12, 2.5), frame_m, 0.01)
                 box('gf_lintel', (gx, FY - 0.06, 2.5), (1.4, 0.14, 0.2), frame_m, 0.01)
     shopfront(0.0, era, rnd, V['shopglow'])
+    shopwall = next(o for o in SET.objects if o.name.startswith('bld') and o.name.endswith('_wall') and abs(o.location.x - 1.1) < 0.01)
+    for (cx, cz, cw, ch) in ((0.0, 1.3, 1.5, 2.6), (2.15, 1.55, 1.7, 1.6)):
+        cut = box('cut', (cx, FY + 0.5, cz), (cw, 1.4, ch), M.flat('st_cut', (0, 0, 0)))
+        cut.hide_render = True; cut.hide_viewport = True
+        for tgt in (shopwall, bpy.data.objects[shopwall.name.replace('_wall', '_base')]):
+            bm_ = tgt.modifiers.new('hole', 'BOOLEAN'); bm_.object = cut; bm_.operation = 'DIFFERENCE'; bm_.solver = 'EXACT'   # FAST fails here (coplanar faces)
+    # shop interior box seen through the window/door: floor, side walls, ceiling (warm, lit by ST_shopglow)
+    inm = M.plaster('st_shopwall', (0.40, 0.28, 0.16))
+    box('shopin_floor', (1.1, FY + 2.0, 0.0), (5.0, 3.0, 0.05), M.planks('st_shopfloor', (0.22, 0.12, 0.05), axis='Y'))
+    box('shopin_back', (1.1, FY + 3.4, 1.6), (5.0, 0.05, 3.2), inm)
+    box('shopin_ceil', (1.1, FY + 2.0, 3.0), (5.0, 3.0, 0.05), inm)
+    for sx in (-1.4, 3.6): box('shopin_side', (sx, FY + 2.0, 1.6), (0.05, 3.0, 3.2), inm)
+    for k in range(3): box('shopin_shelf', (1.1, FY + 3.2, 0.8 + k * 0.6), (4.0, 0.35, 0.04), M.planks('st_shelf', (0.22, 0.11, 0.04), axis='X'))
+    box('shopin_counter', (1.4, FY + 2.0, 0.5), (2.6, 0.6, 1.0), M.planks('st_counter', (0.20, 0.10, 0.04), axis='X'), 0.01)
     # ---- dressing (Rick: 12 props per frame, foreground occluders)
-    sackm = M.cloth('st_sacking', (0.55, 0.44, 0.28)); wood = M.planks('st_barrelwood', (0.28, 0.15, 0.06), board=0.11)
+    sackm = M.cloth('st_sacking', (0.30, 0.22, 0.12)); wood = M.planks('st_barrelwood', (0.28, 0.15, 0.06), board=0.11)
     hoop = M.flat('st_hoop', (0.05, 0.05, 0.05), 0.5, 0.7)
     for (sx, sy) in ((-2.0, 2.15), (-1.55, 2.25), (-1.8, 1.85), (2.6, 2.0), (3.05, 2.15)):
         sack((sx, sy, 0.08), rnd, sackm)
@@ -352,7 +377,21 @@ def build(variant):
     # ---- light: sky world, sun, fill; _CHR twins for the character light linking (rvk7 convention)
     import rickset as RS
     sun_dir = Vector(V['sun_pos']).normalized()   # direction TO the sun
+    hdr = os.path.join(M.PH, 'hdri', 'kloofendal_48d_partly_cloudy_puresky_2k.hdr')
     RS.sky_grad(zen=V['sky_zen'], hor=V['sky_hor'], strength=V['sky_S'], sun_glow=(sun_dir, 0.6))
+    if os.path.exists(hdr) and variant != 'QUEUE_DUSK':
+        w = sc.world; N_, L_ = w.node_tree.nodes, w.node_tree.links; out = next(n for n in N_ if n.type == 'OUTPUT_WORLD')
+        bg_grad = out.inputs['Surface'].links[0].from_node
+        tc_ = N_.new('ShaderNodeTexCoord'); mp_ = N_.new('ShaderNodeMapping'); mp_.inputs['Rotation'].default_value[2] = math.radians(200)
+        env = N_.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(hdr, check_existing=True)
+        L_.new(tc_.outputs['Generated'], mp_.inputs['Vector']); L_.new(mp_.outputs['Vector'], env.inputs['Vector'])
+        # clouds from the HDRI, blue from our gradient: overlay-mix keeps Rick's saturated zenith
+        mx_ = N_.new('ShaderNodeMix'); mx_.data_type = 'RGBA'; mx_.blend_type = 'SCREEN'; mx_.inputs['Factor'].default_value = 0.85
+        grad_col = bg_grad.inputs['Color'].links[0].from_socket
+        sat_ = N_.new('ShaderNodeHueSaturation'); sat_.inputs['Saturation'].default_value = 0.0; L_.new(env.outputs['Color'], sat_.inputs['Color'])
+        cl_ = N_.new('ShaderNodeMapRange'); cl_.data_type = 'FLOAT_VECTOR'; cl_.inputs[9].default_value = (0.55, 0.55, 0.55); cl_.inputs[10].default_value = (1.4, 1.4, 1.4)
+        L_.new(sat_.outputs['Color'], cl_.inputs[6])
+        L_.new(grad_col, mx_.inputs[6]); L_.new(cl_.outputs[1], mx_.inputs[7]); L_.new(mx_.outputs[2], bg_grad.inputs['Color'])
     sd = bpy.data.lights.new('ST_sun', 'SUN'); sd.energy = V['sun_E']; sd.color = V['sun_rgb']; sd.angle = math.radians(1.2)
     so = bpy.data.objects.new('ST_sun', sd); link(so, coll('LIGHTS'))
     so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()
@@ -368,7 +407,7 @@ def build(variant):
     fxc = coll('FX')
     if 'gulls' in V['fx']: FX.birds('fx_gulls', (-30, -14, 9), (30, -10, 11), count=4, coll=fxc)
     if 'pigeons' in V['fx']: FX.birds('fx_pigeons', (-25, 0, 6), (25, 2, 7.5), count=3, span=0.55, flap_hz=5.0, rgb=(0.45, 0.47, 0.50), period=3.0, coll=fxc, seed=11)
-    if 'dust' in V['fx']: FX.motes('fx_dust', (-14, -3.2, 0.2), (14, FY - 0.2, 3.0), count=900, size=0.008, vel=(0.12, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.92, 0.78), emit=0.05)
+    if 'dust' in V['fx']: FX.motes('fx_dust', (-14, -3.2, 0.2), (14, FY - 0.2, 3.0), count=500, size=0.005, vel=(0.12, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.92, 0.78), emit=0.05)
     if 'motes_lantern' in V['fx']:
         for k, L in enumerate(lan):
             x, y, z = L.location; FX.motes(f'fx_lmotes{k}', (x - 1.2, y - 1.4, z - 1.6), (x + 1.2, y + 0.4, z + 0.6), count=160, size=0.006, coll=fxc, rgb=(1.0, 0.8, 0.5), emit=0.4, seed=20 + k)
@@ -403,7 +442,9 @@ if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     variant, outb = a[0], a[1]
     build(variant)
-    bpy.ops.wm.save_as_mainfile(filepath=outb)
+    try: bpy.ops.file.pack_all()   # textures travel inside the blend (PC / cloud / assembly)
+    except Exception as e: print('PACK_WARN', e)
+    bpy.ops.wm.save_as_mainfile(filepath=outb, compress=True)
     if '--still' in a:
         i = a.index('--still'); fr = int(os.environ.get('FRAME', '30')); bpy.context.scene.frame_set(fr)
         for cam in a[i + 2].split(','):

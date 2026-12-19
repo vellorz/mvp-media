@@ -163,8 +163,8 @@ def glass_dark(name='st_glass'):
     """window panes seen from the street: dark, slightly blue, sky reflection (Rick windows read dark with a sheen)."""
     m, nt = _new(name)
     if nt is None: return m
-    p = nt.nodes['Principled BSDF']; p.inputs['Base Color'].default_value = (0.02, 0.03, 0.04, 1)
-    p.inputs['Roughness'].default_value = 0.08; p.inputs['Specular IOR Level'].default_value = 0.8; return m
+    p = nt.nodes['Principled BSDF']; p.inputs['Base Color'].default_value = (0.10, 0.12, 0.14, 1)
+    p.inputs['Roughness'].default_value = 0.2; p.inputs['Specular IOR Level'].default_value = 0.8; return m
 
 def water(name='st_water', deep=(0.03, 0.10, 0.12), shallow=(0.10, 0.22, 0.22)):
     m, nt = _new(name)
@@ -183,3 +183,68 @@ def emit(name, rgb, strength):
     if nt is None: return m
     N = nt.nodes; p = N['Principled BSDF']; p.inputs['Base Color'].default_value = (*rgb, 1)
     p.inputs['Emission Color'].default_value = (*rgb, 1); p.inputs['Emission Strength'].default_value = strength; return m
+
+# ---------------------------------------------------------------- scanned textures (Poly Haven / ambientCG CC0 cache)
+PH = os.environ.get('PH_ROOT', '/tmp/rel/ph/polyhaven/ue5_phcache')
+def _maps(tex):
+    """find diff/nor/rough for a Poly Haven (tex/<id>/diff_2k.jpg) or ambientCG (acg/<id>/<id>_Color.jpg) folder."""
+    for d in (os.path.join(PH, 'tex', tex), os.path.join(PH, 'acg', tex)):
+        if not os.path.isdir(d): continue
+        g = lambda *pats: next((p for pat in pats for p in glob.glob(os.path.join(d, pat))), None)
+        return dict(diff=g('diff_*.jpg', '*_Color.jpg'), nor=g('nor_gl*.jpg', 'nor_*.jpg', '*_NormalGL.jpg'), rough=g('rough_*.jpg', '*_Roughness.jpg'))
+    return None
+
+def scan(name, tex, rgb, tile=1.0, keep_hue=0.35, normal=1.0, fallback=None):
+    """scanned surface tinted so its AVERAGE linear colour ~ rgb (Rick: clean, value-matched; asset-lib lesson: raw scans
+    render ~20 L too dark). Object-space box projection. Falls back to `fallback()` when the cache is missing."""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    mp_ = _maps(tex)
+    if not mp_ or not mp_['diff']:
+        return fallback() if fallback else flat(name, rgb)
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; p = N['Principled BSDF']
+    tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / tile,) * 3
+    L.new(tc.outputs['Object'], mp.inputs['Vector'])
+    def img(path, nc):
+        it = N.new('ShaderNodeTexImage'); it.image = bpy.data.images.load(path, check_existing=True)
+        if nc: it.image.colorspace_settings.name = 'Non-Color'
+        it.projection = 'BOX'; it.projection_blend = 0.25; L.new(mp.outputs[0], it.inputs['Vector']); return it
+    d = img(mp_['diff'], False)
+    # mean linear luma of the scan -> gain so the average lands on rgb
+    import numpy as np
+    im = d.image; a = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(a); a = a.reshape(-1, 4)[::131, :3]
+    mean = float((a @ np.array([.2126, .7152, .0722], dtype=np.float32)).mean()); mean = max(mean, 0.03)
+    hs = N.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = keep_hue; L.new(d.outputs['Color'], hs.inputs['Color'])
+    ti = N.new('ShaderNodeMix'); ti.data_type = 'RGBA'; ti.blend_type = 'MULTIPLY'; ti.inputs['Factor'].default_value = 1.0
+    ti.inputs[7].default_value = (*(min(c / mean, 6.0) for c in rgb), 1); L.new(hs.outputs['Color'], ti.inputs[6])
+    dr, _ = _drift(N, L, (1, 1, 1), 0.12, 0.08)
+    t2 = N.new('ShaderNodeMix'); t2.data_type = 'RGBA'; t2.blend_type = 'MULTIPLY'; t2.inputs['Factor'].default_value = 1.0
+    L.new(ti.outputs[2], t2.inputs[6]); L.new(dr, t2.inputs[7]); L.new(t2.outputs[2], p.inputs['Base Color'])
+    if mp_['rough']:
+        r = img(mp_['rough'], True); L.new(r.outputs['Color'], p.inputs['Roughness'])
+    if mp_['nor']:
+        n = img(mp_['nor'], True); nm = N.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = normal
+        L.new(n.outputs['Color'], nm.inputs['Color']); L.new(nm.outputs['Normal'], p.inputs['Normal'])
+    p.inputs['Specular IOR Level'].default_value = 0.35
+    m['scan'] = tex
+    return m
+
+def gltf(path, name, coll):
+    """import a glTF model once into a hidden source collection; returns the root object list (to be instanced/copied)."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    for o in new:
+        for u in list(o.users_collection): u.objects.unlink(o)
+        coll.objects.link(o)
+    return new
+
+def glass_clear(name='st_glass_clear'):
+    """shop display glass: mostly transparent, sky/street reflection at grazing angles (fresnel)."""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; out = N['Material Output']
+    N.remove(N['Principled BSDF']); tr = N.new('ShaderNodeBsdfTransparent'); gl = N.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.04
+    fr = N.new('ShaderNodeLayerWeight'); fr.inputs['Blend'].default_value = 0.25
+    mx = N.new('ShaderNodeMixShader'); L.new(fr.outputs['Fresnel'], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(gl.outputs[0], mx.inputs[2])
+    L.new(mx.outputs[0], out.inputs[0]); return m

@@ -2429,3 +2429,10 @@ Section g: Template A stays; add the layer in SCRIPT_HUMOUR_RULES.md (rows H1-H1
 
 ## ADDENDUM v2.102 (Dec 19 2026): hook motion numbers and check calibration (gap BD.2)
 Section x (camera/motion), added numbers, nothing replaced. MEASURED on 35 Rick openings (first 8.1 s, WinkLore quieto: mean grey change per 0.5 s on a 135x240 copy at 15 fps): window p10 4.06, median 12.00; per-video mean of the 0-3 s windows p10 8.3, median 13.3, min 4.5. Camera still share in 0-8.1 s (optical flow, < 1.5 px/f at 1080): median 29 %, p90 47 %, max 54 %. Rick openings start mid-action with a prop and 2-3 eased camera moves in 0-3 s (AG T228, 3 videos, INFERRED). Automatic checks that Rick himself fails are guidance only (rule 698). Gate: hookgate.py, BUILD_ORDER_v7 step 9b, rule 696.
+
+## ADDENDUM v2.103 (Dec 19 2026, thread "Test ElevenLabs SFX and music"): music source, SFX mixer (gap BE.1)
+(1) Music comes from ElevenLabs Music (owner approved): 2 takes per cue, keep only takes that measure minor (keyest.py); "minor" in the prompt worked 1 time in 3. CC0 FreePD stays as fallback. Rule 702.
+(2) Our SFX were weak because of the MIXER, not the library: they sat ~10 dB too low and too narrow in the side channel. Peak 6 dB under the VO, a 6 ms Haas copy at x0.3, then the 192 auto-cap. Rule 704.
+(3) SFX low-pass at ~6 kHz, not 2.6 kHz (measured closer to Rick). Rule 705 amends 192.
+(4) ElevenLabs SFX (proposed, owner OK pending) match good CC0 on impacts and beat our CC0 on paper/page/tear foley. Rule 703.
+Additions only, nothing replaced.

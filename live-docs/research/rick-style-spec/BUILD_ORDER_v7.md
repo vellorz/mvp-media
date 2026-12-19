@@ -322,3 +322,8 @@ Three YouTube workflow videos on cloning RicksClips with Claude (WinkLore wE_JCZ
 5. Script/humour lessons were folded by the story thread (v6 step 1, H1-H12, rules 692-695).
 6. Ignored (conflict with Rick or our locked rules): handheld drift, 1.5 s expression limit, music ducking 15 dB, ~3 SFX/s, grade from a favourite frame, WinkLore STYLE_NUMBERS (L50 >= 52, still 9-17 %), cylinder-wrapped clothes, free-voice drafts, 38-46 s retention-auditor length. Logged unverified: view/retention numbers, four-scale framing shares, crowd face variety.
 7. Light check (labstats, 35 Rick): Reykjavik L50 38.0 vs Rick 48.4, chroma p90 39.8 vs 48.3, shadow area 34 % vs 23 %: confirms open fault 3 (light) and its rank; no new number.
+
+## L. Audio amendment (Dec 19 2026, thread "Test ElevenLabs SFX and music"; appended, nothing above changed)
+- Item 10 (Music): source is ElevenLabs Music (rule 702). Per cue 2 takes, KEYCHECK every take (>= 2/3 windows minor) before the mix; CC0 FreePD only as fallback. Log the licence line.
+- Item 11 (SFX): mixer per rule 704 (peak 6 dB under VO, Haas 6 ms x0.3, auto-cap to >= 8.5 dB under VO in 400 ms), LP ~6 kHz (rule 705). Source: CC0 or ElevenLabs SFX (rule 703 proposed; owner OK pending). Code: mvp-bridge claude/project-thread-3laqh6 work/sfxtest-2026-12-19/round2/code/exp3.py.
+- Step 11 gate adds: KEYCHECK PASS on every music take used; SFX event distance to Rick reported (Reykjavik v2f baseline 9.40; target <= 6.5).

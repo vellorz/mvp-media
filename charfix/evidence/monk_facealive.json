@@ -1,0 +1,18 @@
+{
+ "maxrun": 24,
+ "chars": {
+  "S01_monk": {
+   "frames": 60,
+   "swaps_per_s": 6.5,
+   "longest": 13,
+   "p90": 8,
+   "worst_run": [
+    48,
+    60
+   ],
+   "worst_drawing": "S01_monk_d_neutral",
+   "verdict": "PASS"
+  }
+ },
+ "verdict": "PASS"
+}

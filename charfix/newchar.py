@@ -1,0 +1,230 @@
+"""newchar.py (track C, fix 14): NEW CHARACTERS for the Lisbon mock run, built from traced Rick parts.
+
+Rick-style rules kept: one flat bean torso card (bean16 silhouette of an existing approved kind), flat garment colours with a soft
+cylinder gradient (depth16 look, no gloss), near-black ink outline at the card's own width, noodle arms/legs and mittens reused from the
+base kind, face2 heads (traced Rick eyes/brows/mouths) from the base kind + new hair/head pieces drawn as flat shapes.
+
+  monk     : head = choirman face2 cards (bald disc, standard face2 parts) + TONSURE ring of brown hair (bald crown above);
+             torso = brown hooded robe: cowl/hood collar round the neck, rope belt with knot and hanging cords, centre fold line;
+             back = plain robe with the hood hanging down the back.
+  shopman  : head = guestM face2 cards (traced Rick moustache, side tufts); torso = white shirt, dark green waistcoat, cream apron
+             tied at the waist; back = waistcoat back + apron bow.
+Writes face cards (<kind>_h_<key>@F/@L1..@R3 + h_back) into FACEOUT and body cards (<kind>_btop/_btopback/_body + copies of the
+base kind's arm/leg/hand cards) into BODYOUT, then turncards.py / bodyturn.py / facevariants.py make the turn views and micro-variants.
+Usage: python3 newchar.py FACESRC BODYSRC FACEOUT BODYOUT [monk,shopman]
+"""
+import os, sys, glob, shutil
+import numpy as np, cv2
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import turncards as T
+
+INK = T.INK
+SPECS = {
+    'monk': dict(head='choirman', body='girl', hair=(92, 60, 36), robe=(112, 74, 44), robe_dark=(84, 54, 32), rope=(201, 168, 112)),
+    'shopman': dict(head='guestM', body='girl', shirt=(244, 240, 232), vest=(47, 74, 58), apron=(236, 228, 210)),
+}
+
+
+def load(p): return np.array(Image.open(p).convert('RGBA'))
+
+
+def save(a, p): Image.fromarray(a.astype(np.uint8), 'RGBA').save(p, compress_level=6)
+
+
+# ---------------------------------------------------------------- heads
+
+def tonsure_region(shape, cy):
+    """front view: ring of hair round the head at temple height, bald dome above, down to the ears at the sides."""
+    H, W = shape[:2]
+    X = np.arange(W)[None, :].astype(float); Y = np.arange(H)[:, None].astype(float)
+    u = np.clip((X - T.CX) / T.RX_IN, -1, 1)
+    top = cy - 0.60 * T.RY_IN + 0.38 * T.RY_IN * u ** 2          # dome edge dips toward the ears
+    bot = cy - 0.43 * T.RY_IN + 0.62 * T.RY_IN * u ** 4           # band thickens to ear level at the sides
+    inner = T.ell_mask(shape, T.CX, cy, T.RX_IN, T.RY_IN)
+    return inner & (Y >= top) & (Y <= bot)
+
+
+def paint_ring(img, region, col, cy):
+    T.paint_hair(img, region, col, cy, strands=False)
+    # short strand ticks along the band (hair texture), ink edges
+    H, W = region.shape
+    m = np.zeros((H, W), np.uint8)
+    dark = tuple(int(c * 0.72) for c in col)
+    ys, xs = np.nonzero(region)
+    for x in range(int(T.CX - T.RX_IN), int(T.CX + T.RX_IN), 46):
+        col_y = ys[xs == x]
+        if len(col_y) < 12: continue
+        y0, y1 = col_y.min() + 6, col_y.max() - 6
+        cv2.line(m, (x, int(y0)), (x + 10, int(y1)), 255, 5, cv2.LINE_AA)
+    img[(m > 127) & region, :3] = dark
+    T.ink_edge(img, region, T.ell_mask(img.shape, T.CX, cy, T.RX_IN, T.RY_IN), w=9)
+
+
+def monk_heads(src, out, spec):
+    base = spec['head']
+    back = load(os.path.join(src, f'{base}_h_back.png')); cy = T.disc_cy(back)
+    reg = tonsure_region(back.shape, cy)
+    n = 0
+    for p in sorted(glob.glob(os.path.join(src, f'{base}_h_*.png'))):
+        fn = os.path.basename(p).replace(base + '_h_', 'monk_h_', 1)
+        a = load(p)
+        if a.shape != back.shape: continue
+        r = reg.copy()
+        if fn == 'monk_h_back.png':
+            # legacy back card: the ring goes all the way round at the same height
+            pass
+        # never paint over features: features sit below the band (eyes at cy-ish), brows at cy-0.28R; keep band above brows
+        paint_ring(a, r, spec['hair'], cy)
+        save(a, os.path.join(out, fn)); n += 1
+    return n
+
+
+def alias_heads(src, out, base, kind):
+    n = 0
+    for p in sorted(glob.glob(os.path.join(src, f'{base}_h_*.png'))):
+        shutil.copyfile(p, os.path.join(out, os.path.basename(p).replace(base + '_h_', kind + '_h_', 1))); n += 1
+    return n
+
+
+# ---------------------------------------------------------------- bodies
+
+def silhouette(card):
+    return card[..., 3] > 128
+
+
+def flat_fill(sil, col, w_ink=15, grad=0.14):
+    """flat garment fill with a soft horizontal cylinder gradient and an ink outline at w_ink."""
+    H, W = sil.shape
+    out = np.zeros((H, W, 4), np.uint8)
+    xs = np.nonzero(sil.any(0))[0]; cx = (xs.min() + xs.max()) / 2; hw = (xs.max() - xs.min()) / 2
+    u = np.clip((np.arange(W) - cx) / hw, -1, 1)
+    shade = 1 - grad * (np.abs(u) ** 2.2)[None, :]
+    rgb = np.array(col, float)[None, None, :] * shade[..., None]
+    out[..., :3] = np.clip(np.broadcast_to(rgb, (H, W, 3)), 0, 255)
+    out[..., 3] = np.where(sil, 255, 0)
+    ink_ring(out, sil, w_ink)
+    return out, cx, hw
+
+
+def ink_ring(out, sil, w):
+    er = cv2.erode(sil.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * w + 1, 2 * w + 1)))
+    ring = sil & (er == 0)
+    out[ring, :3] = INK
+
+
+def shape_mask(H, W, draw):
+    m = np.zeros((H, W), np.uint8); draw(m); return m > 0
+
+
+def paint(out, mask, col, sil, ink=8):
+    mask = mask & sil
+    out[mask, :3] = col
+    e = cv2.erode(mask.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ink + 1, 2 * ink + 1)))
+    edge = mask & (e == 0)
+    out[edge, :3] = INK
+
+
+def monk_body(bsrc, spec, back=False):
+    base = load(os.path.join(bsrc, f"{spec['body']}_btop.png"))
+    sil = silhouette(base); H, W = sil.shape
+    out, cx, hw = flat_fill(sil, spec['robe'])
+    ys = np.nonzero(sil.any(1))[0]; y0, y1 = ys.min(), ys.max(); hh = y1 - y0
+    if not back:
+        # hood / cowl collar: a darker crescent round the neck opening
+        cowl = shape_mask(H, W, lambda m: cv2.ellipse(m, (int(cx), int(y0 + 0.02 * hh)), (int(hw * 0.92), int(hh * 0.20)), 0, 0, 180, 255, -1))
+        neck = shape_mask(H, W, lambda m: cv2.ellipse(m, (int(cx), int(y0 - 0.02 * hh)), (int(hw * 0.48), int(hh * 0.11)), 0, 0, 180, 255, -1))
+        paint(out, cowl, spec['robe_dark'], sil)
+        paint(out, neck & sil, tuple(int(c * 0.55) for c in spec['robe']), sil, ink=6)
+        # centre fold line under the cowl
+        cv2.line(out, (int(cx + 6), int(y0 + 0.24 * hh)), (int(cx + 2), int(y1 - 0.06 * hh)), (*INK, 255), 5, cv2.LINE_AA)
+    else:
+        # hood hanging down the back: pointed sack shape
+        hood = shape_mask(H, W, lambda m: cv2.fillPoly(m, [np.array([[cx - hw * 0.78, y0 + 0.02 * hh], [cx + hw * 0.78, y0 + 0.02 * hh],
+                                                                      [cx + hw * 0.55, y0 + 0.28 * hh], [cx, y0 + 0.46 * hh],
+                                                                      [cx - hw * 0.55, y0 + 0.28 * hh]], np.int32)], 255))
+        paint(out, hood, spec['robe_dark'], sil)
+    # rope belt with knot and two hanging cords
+    by = int(y0 + 0.60 * hh)
+    belt = shape_mask(H, W, lambda m: cv2.line(m, (int(cx - hw * 1.2), by), (int(cx + hw * 1.2), by + 6), 255, 22))
+    paint(out, belt, spec['rope'], sil, ink=5)
+    kx = int(cx - hw * 0.30) if not back else int(cx + hw * 0.30)
+    knot = shape_mask(H, W, lambda m: cv2.circle(m, (kx, by + 3), 19, 255, -1))
+    paint(out, knot, spec['rope'], sil, ink=5)
+    if not back:
+        for dx, ln in ((-8, 0.24), (10, 0.18)):
+            cord = shape_mask(H, W, lambda m, dx=dx, ln=ln: cv2.line(m, (kx + dx, by + 14), (kx + dx + 4, int(by + ln * hh)), 255, 14))
+            paint(out, cord, spec['rope'], sil, ink=4)
+    ink_ring(out, sil, 15)
+    return out
+
+
+def shopman_body(bsrc, spec, back=False):
+    base = load(os.path.join(bsrc, f"{spec['body']}_btop.png"))
+    sil = silhouette(base); H, W = sil.shape
+    out, cx, hw = flat_fill(sil, spec['shirt'], grad=0.10)
+    ys = np.nonzero(sil.any(1))[0]; y0, y1 = ys.min(), ys.max(); hh = y1 - y0
+    X = np.arange(W)[None, :]; Y = np.arange(H)[:, None]
+    if not back:
+        # waistcoat: two side panels meeting in a V below the collar, down to the waist
+        v_top, v_bot = y0 + 0.10 * hh, y0 + 0.60 * hh
+        half = np.clip((Y - v_top) / (v_bot - v_top), 0, 1) * hw * 0.10 + hw * 0.16
+        vest = (np.abs(X - cx) > half) & (Y < y0 + 0.66 * hh) & (Y > y0)
+        paint(out, vest, spec['vest'], sil)
+        for k in range(3):
+            yb = int(y0 + (0.30 + 0.11 * k) * hh)
+            cv2.circle(out, (int(cx + hw * 0.24), yb), 9, (*INK, 255), -1, cv2.LINE_AA)
+        # collar points
+        for s in (-1, 1):
+            pts = np.array([[cx + s * 6, y0 + 0.03 * hh], [cx + s * hw * 0.34, y0 + 0.03 * hh], [cx + s * hw * 0.12, y0 + 0.16 * hh]], np.int32)
+            m = shape_mask(H, W, lambda m, pts=pts: cv2.fillPoly(m, [pts], 255))
+            paint(out, m, spec['shirt'], sil, ink=5)
+        # apron: from chest to the hem, narrower than the body, with a neck strap and waist ties
+        apron = (np.abs(X - cx) < hw * 0.62) & (Y > y0 + 0.40 * hh)
+        paint(out, apron, spec['apron'], sil)
+        tie = shape_mask(H, W, lambda m: cv2.line(m, (int(cx - hw * 1.2), int(y0 + 0.47 * hh)), (int(cx + hw * 1.2), int(y0 + 0.47 * hh)), 255, 14))
+        paint(out, tie, spec['apron'], sil, ink=4)
+        pocket = shape_mask(H, W, lambda m: cv2.rectangle(m, (int(cx - hw * 0.30), int(y0 + 0.66 * hh)), (int(cx + hw * 0.30), int(y0 + 0.80 * hh)), 255, -1))
+        paint(out, pocket, tuple(int(c * 0.93) for c in spec['apron']), sil, ink=5)
+    else:
+        vest = Y < y0 + 0.66 * hh
+        paint(out, vest, spec['vest'], sil)
+        tie = shape_mask(H, W, lambda m: cv2.line(m, (int(cx - hw * 1.2), int(y0 + 0.50 * hh)), (int(cx + hw * 1.2), int(y0 + 0.50 * hh)), 255, 14))
+        paint(out, tie, spec['apron'], sil, ink=4)
+        bow = shape_mask(H, W, lambda m: [cv2.ellipse(m, (int(cx + s * 26), int(y0 + 0.50 * hh)), (26, 16), 0, 0, 360, 255, -1) for s in (-1, 1)])
+        paint(out, bow, spec['apron'], sil, ink=5)
+        for s in (-1, 1):
+            tail = shape_mask(H, W, lambda m, s=s: cv2.line(m, (int(cx), int(y0 + 0.52 * hh)), (int(cx + s * 30), int(y0 + 0.70 * hh)), 255, 12))
+            paint(out, tail, spec['apron'], sil, ink=4)
+        cv2.line(out, (int(cx), int(y0 + 0.66 * hh)), (int(cx), int(y1 - 0.04 * hh)), (*INK, 255), 4, cv2.LINE_AA)
+    ink_ring(out, sil, 15)
+    return out
+
+
+def bodies(bsrc, bout, kind, spec):
+    fn = monk_body if kind == 'monk' else shopman_body
+    front, back = fn(bsrc, spec), fn(bsrc, spec, back=True)
+    save(front, os.path.join(bout, f'{kind}_btop.png'))
+    save(back, os.path.join(bout, f'{kind}_btopback.png'))
+    # full body card = legs + torso (same frame), and every limb/hand/leg card of the base kind under the new name
+    legs = load(os.path.join(bsrc, f"{spec['body']}_blegs.png"))
+    a = front[..., 3:4].astype(float) / 255
+    body = (front.astype(float) * a + legs.astype(float) * (1 - a)); body[..., 3] = np.maximum(front[..., 3], legs[..., 3])
+    save(body, os.path.join(bout, f'{kind}_body.png'))
+    n = 0
+    for p in glob.glob(os.path.join(bsrc, f"{spec['body']}_*.png")):
+        b = os.path.basename(p)[len(spec['body']) + 1:]
+        if b.startswith(('btop', 'body')): continue
+        shutil.copyfile(p, os.path.join(bout, f'{kind}_{b}')); n += 1
+    return n
+
+
+if __name__ == '__main__':
+    fs, bs, fo, bo = sys.argv[1:5]
+    kinds = sys.argv[5].split(',') if len(sys.argv) > 5 else list(SPECS)
+    os.makedirs(fo, exist_ok=True); os.makedirs(bo, exist_ok=True)
+    for k in kinds:
+        sp = SPECS[k]
+        nh = monk_heads(fs, fo, sp) if k == 'monk' else alias_heads(fs, fo, sp['head'], k)
+        nb = bodies(bs, bo, k, sp)
+        print(k, 'head cards', nh, 'limb cards', nb, flush=True)

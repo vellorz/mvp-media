@@ -1,0 +1,24 @@
+{
+ "cards": {
+  "shopman_armsX.png": [],
+  "shopman_armsX_y+015.png": [],
+  "shopman_armsX_y+030.png": [],
+  "shopman_armsX_y+045.png": [],
+  "shopman_armsX_y+060.png": [],
+  "shopman_armsX_y-015.png": [],
+  "shopman_armsX_y-030.png": [],
+  "shopman_armsX_y-045.png": [],
+  "shopman_armsX_y-060.png": [],
+  "monk_armsX.png": [],
+  "monk_armsX_y+015.png": [],
+  "monk_armsX_y+030.png": [],
+  "monk_armsX_y+045.png": [],
+  "monk_armsX_y+060.png": [],
+  "monk_armsX_y-015.png": [],
+  "monk_armsX_y-030.png": [],
+  "monk_armsX_y-045.png": [],
+  "monk_armsX_y-060.png": []
+ },
+ "fail": 0,
+ "verdict": "PASS"
+}

@@ -32,7 +32,7 @@ def outline_w(a):
         xs = np.nonzero(al[y])[0]
         if len(xs) == 0: continue
         x = xs.min(); n = 0
-        while x + n < a.shape[1] and al[y, x + n] and a[y, x + n, :3].astype(int).sum() < 260: n += 1
+        while x + n < a.shape[1] and al[y, x + n] and np.abs(a[y, x + n, :3].astype(int) - np.array(INK)).sum() < 60: n += 1
         runs.append(n)
     return int(np.median(runs)) if runs else 15
 

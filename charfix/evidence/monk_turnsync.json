@@ -1,0 +1,11 @@
+{
+ "chars": {
+  "S01_monk": {
+   "fail_frames": 0,
+   "first": []
+  }
+ },
+ "fail_frames": 0,
+ "frames": 60,
+ "verdict": "PASS"
+}

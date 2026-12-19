@@ -28,6 +28,8 @@ RX_OUT, RY_OUT = 402.0, 387.0      # head disc incl. ink (faces152 W=754), measu
 INK_W = 26                         # ring ink thickness (px)
 RX_IN, RY_IN = RX_OUT - INK_W, RY_OUT - INK_W
 CX = 512.0
+# kinds whose hair is a ring round the head (monk tonsure): the back card keeps the ring, turned views add no back hair
+STYLE_OVERRIDE = {'monk': 'ring'}
 INK = (49, 27, 41)
 SKIN = (251, 244, 241)
 SHADE = (220, 214, 212)
@@ -234,15 +236,17 @@ def under(card, layer):
 
 # ---------------------------------------------------------------- views
 
-def view_back(back, front_base, cy):
-    hair, col, style = hair_info(front_base, cy)
+def view_back(back, front_base, cy, style=None):
+    hair, col, style0 = hair_info(front_base, cy)
+    style = style or style0
     out = back.copy()
-    if style == 'none':
+    if style in ('none', 'ring'):
         return out, style
     inner = ell_mask(back.shape, CX, cy, RX_IN, RY_IN)
     if style == 'side':
         ys = np.nonzero(hair[:, :int(CX - 0.8 * RX_IN)].any(1) | hair[:, int(CX + 0.8 * RX_IN):].any(1))[0]
-        region = inner & side_band(back.shape, cy, ys.min(), ys.max(), CX, RX_OUT * 1.2)
+        ym, yh = (ys.min() + ys.max()) / 2, 0.22 * (ys.max() - ys.min())
+        region = inner & side_band(back.shape, cy, ym - yh, ym + yh, CX, RX_OUT * 1.2, sag=24)
     else:
         region = inner & ycut_mask(back.shape, cy, style)
     paint_hair(out, region, col, cy)
@@ -286,7 +290,7 @@ def view_p(card, back, base, fm, cy, hair_style, hair_col):
     elif hair_style == 'side':
         hair, _, _ = hair_info(base, cy)
         ys = np.nonzero(hair[:, :int(CX - 0.8 * RX_IN)].any(1) | hair[:, int(CX + 0.8 * RX_IN):].any(1))[0]
-        region = inner & ell_mask(card.shape, CX - 0.62 * RX_IN, (ys.min() + ys.max()) / 2, 0.50 * RX_IN, (ys.max() - ys.min()) / 2 + 12)
+        region = inner & ell_mask(card.shape, CX - 0.95 * RX_IN, (ys.min() + ys.max()) / 2, 0.26 * RX_IN, 0.36 * (ys.max() - ys.min()))
         paint_hair(out, region, hair_col, cy, strands=False)
         ink_edge(out, region, inner, w=9)
     ylim = cy + 0.25 * RY_IN          # eyes/brows above, mouth/moustache below
@@ -335,7 +339,8 @@ def run(src, out, kinds, keys):
         neutral = load(os.path.join(src, f'{kind}_h_neutral@F.png'))
         fm0, base0 = features(neutral, back, cy)
         hair, hcol, style = hair_info(base0, cy)
-        b, _ = view_back(back, base0, cy)
+        style = STYLE_OVERRIDE.get(kind, style)
+        b, _ = view_back(back, base0, cy, style)
         save(b, os.path.join(out, f'{kind}_h_back@B.png'))
         ks = kind_keys(src, kind) if keys == ['all'] else keys
         n = 0

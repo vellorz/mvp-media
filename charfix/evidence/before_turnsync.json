@@ -1,0 +1,44 @@
+{
+ "chars": {
+  "S01_girl": {
+   "fail_frames": 8,
+   "first": [
+    [
+     20,
+     "body F head QR"
+    ],
+    [
+     21,
+     "body F head QR"
+    ],
+    [
+     36,
+     "body F head B"
+    ],
+    [
+     37,
+     "body F head B"
+    ],
+    [
+     38,
+     "body F head B"
+    ],
+    [
+     39,
+     "body F head B"
+    ],
+    [
+     40,
+     "body F head B"
+    ],
+    [
+     41,
+     "body F head B"
+    ]
+   ]
+  }
+ },
+ "fail_frames": 8,
+ "frames": 60,
+ "verdict": "FAIL"
+}

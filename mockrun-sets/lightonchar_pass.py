@@ -14,29 +14,80 @@
 # (tint, cast shadows from the set). Cast shadows on the floor stay on the _SHW twins (717).
 # Env overrides: LOC_SHADE, LOC_K, LOC_E0, LOC_E1, LOC_MAXD, LOC_ONLY (one shot, e.g. S06).
 # Idempotent: materials already carrying node 'LOC_f' are skipped.
-import bpy, os, mathutils
+import bpy, os, math, mathutils
 
-SHADE = float(os.environ.get('LOC_SHADE', '0.66'))   # shade/lit ratio (rule 723 band 0.55-0.80)
-K = float(os.environ.get('LOC_K', '0.9'))             # dome flatness: weight of the true card normal
+SHADE = float(os.environ.get('LOC_SHADE', '0.50'))   # emission factor on the shade side (rule 723 band 0.55-0.80 measured)
+SHADE_B = float(os.environ.get('LOC_SHADE_B', '0.20'))  # base-colour factor on the shade side: the key twin must not light it,
+                                                     # else a bright lit side clips and the shade side clips with it
+# white face cards clip on the lit side, so the same factors read weaker on a face than on a body: faces get their own
+SHADE_F = float(os.environ.get('LOC_SHADE_F', '0.34'))
+SHADE_BF = float(os.environ.get('LOC_SHADE_BF', '0.12'))
+K = float(os.environ.get('LOC_K', '0.15'))             # dome flatness: weight of the true card normal
 E0 = float(os.environ.get('LOC_E0', '-0.06'))         # terminator: dot(bent normal, light dir) from E0 (shade) ..
-E1 = float(os.environ.get('LOC_E1', '0.10'))          # .. to E1 (lit); E1-E0 sets the soft band width
+E1 = float(os.environ.get('LOC_E1', '0.08'))          # .. to E1 (lit); E1-E0 sets the soft band width
 MAXD = float(os.environ.get('LOC_MAXD', '9.0'))       # point/spot lights further than this (m) do not count as the key
 ONLY = os.environ.get('LOC_ONLY', '')
 import json
 try: SHOTS = json.loads(bpy.context.scene.get('shots', '{}'))
 except Exception: SHOTS = {}
 
+_ABOX = {}
+def alpha_bbox(img):
+    """Opaque-pixel bbox of a card image in UV (u0, v0, u1, v1), cached; None if unreadable or fully opaque/empty."""
+    if img is None: return None
+    k = img.name
+    if k in _ABOX: return _ABOX[k]
+    r = None
+    try:
+        import numpy as np
+        w, h = img.size
+        if w and h and img.source in ('FILE', 'GENERATED'):
+            a = np.empty(w * h * 4, dtype=np.float32); img.pixels.foreach_get(a)
+            a = a.reshape(h, w, 4)[::2, ::2, 3] > 0.5
+            ys, xs = np.nonzero(a)
+            if len(xs) and not a.all():
+                hh, ww = a.shape
+                r = (xs.min() / ww, ys.min() / hh, (xs.max() + 1) / ww, (ys.max() + 1) / hh)
+    except Exception as e:
+        print('LOC alpha_bbox fail', k, e)
+    _ABOX[k] = r; return r
+
+def card_image(o):
+    m = o.material_slots[0].material if o.material_slots else None
+    if not m or not m.use_nodes: return None
+    for n in m.node_tree.nodes:
+        if n.type == 'TEX_IMAGE' and n.image is not None and n.outputs['Alpha'].is_linked: return n.image
+    for n in m.node_tree.nodes:
+        if n.type == 'TEX_IMAGE' and n.image is not None: return n.image
+    return None
+
 def card_axes(o):
-    """Return (centre, half extents) in object space and whether the mesh is a flat card (one axis ~0)."""
+    """Return (centre, half extents) in object space and whether the mesh is a flat card (one axis ~0).
+    For a UV-mapped flat card the extents are those of the opaque part of its image (a body card on a big canvas
+    would otherwise put the terminator at the canvas middle, e.g. on the legs)."""
     vs = [v.co for v in o.data.vertices]
     if not vs: return None
     mn = mathutils.Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs)))
     mx = mathutils.Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
     c = (mn + mx) / 2; h = (mx - mn) / 2
     flat = min(h) < 1e-4 * max(max(h), 1e-6)
+    if flat and o.data.uv_layers and os.environ.get('LOC_ALPHA_BOX', '1') == '1':
+        try:
+            import numpy as np
+            uvl = o.data.uv_layers.active.data
+            U = np.array([[uvl[li].uv[0], uvl[li].uv[1], 1.0] for li in range(len(o.data.loops))])
+            P = np.array([tuple(o.data.vertices[l.vertex_index].co) for l in o.data.loops])
+            M, res, rk, _ = np.linalg.lstsq(U, P, rcond=None)
+            bb = alpha_bbox(card_image(o))
+            if rk == 3 and bb and float(np.abs(U @ M - P).max()) < 1e-3:
+                cs = [mathutils.Vector(tuple(np.array([u, v, 1.0]) @ M)) for u in (bb[0], bb[2]) for v in (bb[1], bb[3])]
+                mn2 = mathutils.Vector([min(q[i] for q in cs) for i in range(3)]); mx2 = mathutils.Vector([max(q[i] for q in cs) for i in range(3)])
+                c = (mn2 + mx2) / 2; h = (mx2 - mn2) / 2
+        except Exception as e:
+            print('LOC card_axes uv fit fail', o.name, e)
     return c, h, flat
 
-def patch_material(m):
+def patch_material(m, head=False):
     nt = m.node_tree
     if 'LOC_f' in nt.nodes: return False
     p = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
@@ -58,7 +109,7 @@ def patch_material(m):
     dot = N('ShaderNodeVectorMath'); dot.operation = 'DOT_PRODUCT'
     f = N('ShaderNodeMapRange'); f.name = 'LOC_f'; f.interpolation_type = 'SMOOTHERSTEP'
     f.inputs['From Min'].default_value = E0; f.inputs['From Max'].default_value = E1
-    f.inputs['To Min'].default_value = SHADE; f.inputs['To Max'].default_value = 1.0
+    f.inputs['To Min'].default_value = SHADE_F if head else SHADE; f.inputs['To Max'].default_value = 1.0
     on = attr('lc_on')                                                    # 0 = character not reached by a motivated light: factor 1
     mixf = N('ShaderNodeMix'); mixf.data_type = 'FLOAT'; mixf.inputs['A'].default_value = 1.0
     L(tc.outputs['Object'], sub.inputs[0]); L(ac.outputs['Vector'], sub.inputs[1])
@@ -71,6 +122,11 @@ def patch_material(m):
     L(nrm.outputs['Vector'], dot.inputs[0]); L(ldn.outputs['Vector'], dot.inputs[1])
     L(dot.outputs['Value'], f.inputs['Value'])
     L(on.outputs['Fac'], mixf.inputs['Factor']); L(f.outputs['Result'], mixf.inputs['B'])
+    fb = N('ShaderNodeMapRange'); fb.name = 'LOC_fb'; fb.interpolation_type = 'SMOOTHERSTEP'
+    fb.inputs['From Min'].default_value = E0; fb.inputs['From Max'].default_value = E1
+    fb.inputs['To Min'].default_value = SHADE_BF if head else SHADE_B; fb.inputs['To Max'].default_value = 1.0
+    mixb = N('ShaderNodeMix'); mixb.data_type = 'FLOAT'; mixb.inputs['A'].default_value = 1.0
+    L(dot.outputs['Value'], fb.inputs['Value']); L(on.outputs['Fac'], mixb.inputs['Factor']); L(fb.outputs['Result'], mixb.inputs['B'])
     # skinside's painted UV-X side tone (static, one side per shot) is superseded by this dynamic shade: neutralise it
     for n in nt.nodes:
         if n.type == 'MAP_RANGE' and n.inputs['Value'].is_linked and n.inputs['Value'].links[0].from_node.type == 'SEPXYZ' \
@@ -87,8 +143,8 @@ def patch_material(m):
             src = i.links[0].from_socket; nt.links.remove(i.links[0]); L(src, sc_.inputs[0])
         else:
             sc_.inputs[0].default_value = i.default_value[:3]
-        L(mixf.outputs['Result'], sc_.inputs['Scale']); L(sc_.outputs['Vector'], i)
-    for k_, n in enumerate((tc, ac, ar, am, lp, on, sub, div, msk, vt, geo, sk, add, nrm, ld, ldn, dot, f, mixf, *made)):
+        L((mixb if sock == 'Base Color' else mixf).outputs['Result'], sc_.inputs['Scale']); L(sc_.outputs['Vector'], i)
+    for k_, n in enumerate((tc, ac, ar, am, lp, on, sub, div, msk, vt, geo, sk, add, nrm, ld, ldn, dot, f, mixf, fb, mixb, *made)):
         n.location = (p.location.x - 1600 + 180 * (k_ % 10), p.location.y - 500 - 200 * (k_ // 10)); n.label = 'LOC'
     return True
 
@@ -110,6 +166,26 @@ def key_light_for(objs, lights):
         if v > bv: bv, best = v, (l.name, pos)
     return best
 
+SIDE_MIN = float(os.environ.get('LOC_SIDE', '0.5'))
+
+def side_cheat(pos, c, cam):
+    """Rule 723 readability: a key that sits almost on the camera axis shades nothing visible. Swing the virtual
+    shading point around the camera's up axis until its screen-side component is at least SIDE_MIN, keeping the
+    real light's side (or screen-left when dead-on) and its height. Cartoon cheat, like Rick's fixed side keys."""
+    if cam is None: return pos, False
+    q = cam.matrix_world.to_quaternion(); xa = q @ mathutils.Vector((1, 0, 0)); ya = q @ mathutils.Vector((0, 1, 0)); za = q @ mathutils.Vector((0, 0, 1))
+    d = pos - c; L = d.length
+    if L < 1e-6: return pos, False
+    x, y, z = d.dot(xa), d.dot(ya), d.dot(za)
+    hor = math.hypot(x, z)
+    if hor < 1e-6 or abs(x) / L >= SIDE_MIN: return pos, False
+    sx = 1.0 if x >= 0 else -1.0
+    if abs(x) < 1e-3 * L: sx = -1.0
+    nx = SIDE_MIN * L
+    if nx > hor: nx = hor * 0.95
+    nz = math.copysign(math.sqrt(max(hor * hor - nx * nx, 0.0)), z if abs(z) > 1e-6 else 1.0)
+    return c + xa * (sx * nx) + ya * y + za * nz, True
+
 def run():
     nobj = nmat = 0; mats = set()
     for col in bpy.data.collections:
@@ -129,9 +205,15 @@ def run():
             for s in o.material_slots:
                 if s.material and s.material.name not in mats:
                     mats.add(s.material.name)
-                    if patch_material(s.material): nmat += 1
+                    if patch_material(s.material, head='_d_' in o.name or '_h_' in s.material.name): nmat += 1
     # per character root: pick its motivated key light, store the light position on every card of that character
     lights = [o for o in bpy.data.objects if o.type == 'LIGHT' and o.name.endswith('_CHR')]
+    # a shade factor cannot darken a lit side that is already blown out (lit face luma >= 245 measures ratio ~1.0):
+    # LOC_TWIN_SCALE scales every *_CHR twin light (character-only lights) so the lit side stays under clip
+    ts = float(os.environ.get('LOC_TWIN_SCALE', '1.0'))
+    if ts != 1.0 and not bpy.context.scene.get('lightonchar_twin_scaled'):
+        for l in lights: l.data.energy *= ts
+        bpy.context.scene['lightonchar_twin_scaled'] = ts
     keys = {}
     for col in bpy.data.collections:
         if not col.name.startswith('CHR_') or (ONLY and col.name != 'CHR_' + ONLY): continue
@@ -144,12 +226,19 @@ def run():
             if not cards: continue
             heads = [o for o in cards if '_d_' in o.name] or cards
             k = key_light_for(heads, lights)
+            cheat = False
+            if k:
+                cam = bpy.data.objects.get('cam_' + sh) or bpy.data.objects.get('CAM_' + sh) or bpy.context.scene.camera
+                c = sum((o.matrix_world.translation for o in heads), mathutils.Vector()) / len(heads)
+                lp, cheat = side_cheat(k[1], c, cam)
+                k = (k[0], lp)
+            off = os.environ.get('LOC_OFF', '') == '1'   # reference render for the checker: patched, shade disabled
             for o in cards:
-                o['lc_on'] = 1.0 if k else 0.0
+                o['lc_on'] = 1.0 if (k and not off) else 0.0
                 o['lc_lp'] = list(k[1]) if k else [0.0, 0.0, 1000.0]
-            keys[r.name] = k[0] if k else None
+            keys[r.name] = (k[0] + ('+side' if cheat else '')) if k else None
     bpy.context.scene['lightonchar_keys'] = str(keys)
-    bpy.context.scene['lightonchar'] = f'SHADE={SHADE} K={K} E0={E0} E1={E1} objs={nobj} mats={nmat}'
+    bpy.context.scene['lightonchar'] = f'SHADE={SHADE} SHADE_B={SHADE_B} SHADE_F={SHADE_F} SHADE_BF={SHADE_BF} K={K} E0={E0} E1={E1} objs={nobj} mats={nmat}'
     print('KEYS', keys, flush=True)
     print('LIGHTONCHAR', bpy.context.scene['lightonchar'], flush=True)
 

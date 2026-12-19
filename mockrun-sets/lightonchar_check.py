@@ -40,7 +40,12 @@ def probe(shot, frames, out_json):
     def px(v):
         p = w2c(sc, cam, v); return (p.x * W, (1 - p.y) * H, p.z)
     def box(o):
-        cs = [px(o.matrix_world @ Vector(c)) for c in o.bound_box]
+        if 'lc_c' in o and 'lc_r' in o:   # opaque part of the card (pass computes it from the image alpha)
+            c0 = Vector(o['lc_c']); r0 = Vector(o['lc_r'])
+            pts = [c0 + Vector((sx * r0.x, sy * r0.y, sz * r0.z)) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+        else:
+            pts = [Vector(c) for c in o.bound_box]
+        cs = [px(o.matrix_world @ p) for p in pts]
         xs = [c[0] for c in cs]; ys = [c[1] for c in cs]
         return [min(xs), min(ys), max(xs), max(ys)]
     col = bpy.data.collections.get('CHR_' + shot)
@@ -84,8 +89,10 @@ def _luma(img):
     a = np.asarray(img.convert('RGB'), dtype=np.float32)
     return 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
 
-def card_shade(Y, bx, u, min_luma=70.0):
-    """ratio / angle / terminator on one card box; u = unit light direction on screen (towards the light)."""
+def card_shade(Y, bx, u, min_luma=70.0, R=None):
+    """ratio / angle / terminator on one card box; u = unit light direction on screen (towards the light).
+    R = luma of the same frame rendered with the pass off (LOC_OFF=1): then every value is after/before per pixel,
+    so painted content (hood, hair, eyes, belt) no longer reads as shade; lit_luma stays the real lit-side luma."""
     import numpy as np
     x0, y0, x1, y1 = bx; H, W = Y.shape
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; rx, ry = (x1 - x0) / 2 * 0.85, (y1 - y0) / 2 * 0.85
@@ -94,7 +101,12 @@ def card_shade(Y, bx, u, min_luma=70.0):
     if X1 - X0 < 8 or Y1 - Y0 < 8: return None
     yy, xx = np.mgrid[Y0:Y1, X0:X1]
     m = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1
-    v = Y[Y0:Y1, X0:X1]; m &= v >= min_luma
+    v = Y[Y0:Y1, X0:X1]
+    if R is not None:
+        rv = R[Y0:Y1, X0:X1]; m &= rv >= min_luma; real = v
+        v = 100.0 * v / np.maximum(rv, 1.0)
+    else:
+        m &= v >= min_luma; real = v
     if m.sum() < 50: return None
     dx = (xx[m] - cx); dy = (yy[m] - cy); L = v[m]
     s = (dx * u[0] + dy * u[1]) / max(rx, ry)          # -1 (away from light) .. +1 (towards light)
@@ -117,8 +129,9 @@ def card_shade(Y, bx, u, min_luma=70.0):
         if hi - lo > 4:
             a10 = c[np.argmax(p >= lo + 0.1 * (hi - lo))]; a90 = c[np.argmax(p >= lo + 0.9 * (hi - lo))]
             term = float(abs(a90 - a10) / 2)        # fraction of card width
+    litreal = real[m][s > 0.33]
     return {'ratio': round(ratio, 3), 'angle': round(ang, 1), 'term': None if term is None else round(term, 3),
-            'lit_luma': round(float(np.median(lit)), 1), 'n': int(m.sum())}
+            'lit_luma': round(float(np.median(litreal)), 1), 'n': int(m.sum()), 'ref': R is not None}
 
 def floor_shadow(Y, foot, sdir, slen):
     """Darkest of 16 directions around the foot point vs the predicted shadow direction; also predicted vs mirrored patch."""
@@ -156,17 +169,18 @@ def shadow_from_diff(Yon, Yoff, ents, thr=6.0):
         out[i] = {'area_px': int(k.sum()), 'angle': round(ang, 1), 'centroid_dist_px': round(n, 1)}
     return out
 
-def measure_frame(png, ents, off_png=None):
+def measure_frame(png, ents, off_png=None, ref_png=None):
     from PIL import Image
     Y = _luma(Image.open(png)); res = []
+    R = _luma(Image.open(ref_png)) if ref_png and os.path.exists(ref_png) else None
     sd = shadow_from_diff(Y, _luma(Image.open(off_png)), ents) if off_png and os.path.exists(off_png) else {}
     for e in ents:
         if e.get('on', 0) < 0.5: res.append({'char': e['char'], 'skip': 'no motivated light'}); continue
         u = e['light_dir']
         if e.get('side', 1) < SIDE_MIN:
             res.append({'char': e['char'], 'skip': 'key along view axis (side %.2f): direction test n/a' % e['side']}); continue
-        r = {'char': e['char'], 'face': card_shade(Y, e['head_box'], u)}
-        if 'body_box' in e: r['body'] = card_shade(Y, e['body_box'], u, min_luma=25.0)
+        r = {'char': e['char'], 'face': card_shade(Y, e['head_box'], u, R=R)}
+        if 'body_box' in e: r['body'] = card_shade(Y, e['body_box'], u, min_luma=25.0, R=R)
         i = ents.index(e)
         if i in sd: r['shadow'] = sd[i]
         elif 'shadow_dir' in e and not off_png: r['shadow'] = floor_shadow(Y, e['foot'], e['shadow_dir'], e['shadow_len_px'])
@@ -198,8 +212,8 @@ def main(argv):
     for f, ents in pr['frames'].items():
         png = src if src.endswith('.png') else os.path.join(src, 'f_%04d.png' % int(f))
         if not os.path.exists(png): continue
-        off = png[:-4] + '_noshw.png'
-        rr = measure_frame(png, ents, off); per[f] = rr; rows += rr
+        off = png[:-4] + '_noshw.png'; ref = png[:-4] + '_lcoff.png'   # shadow twins hidden / light pass off
+        rr = measure_frame(png, ents, off, ref); per[f] = rr; rows += rr
     rep = {'shot': pr['shot'], 'verdict': verdict(rows), 'frames': per,
            'limits': {'ratio': [RATIO_LO, RATIO_HI], 'angle_max': ANGLE_MAX, 'shadow_max': SHADOW_MAX, 'term_warn': [TERM_LO, TERM_HI]}}
     s = json.dumps(rep, indent=1)

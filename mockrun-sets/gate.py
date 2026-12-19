@@ -1,0 +1,191 @@
+"""gate.py: monastery gate street, early morning (track S, mock run 2026-12-19, fix 8; lead OUTLINE GATE).
+Generic Manueline-flavoured limestone gate (rope moulding, pinnacles, a blank shield): NOT a copy of a real facade.
+Early morning: low warm sun from screen-left, long shadows, cool sky fill. FX: leaves blowing, pigeons, a dust burst
+on the gate slam (frame = env GATE_SLAM_F, default 40), the nailed notice flaps (time-driven wave).
+
+Layout: the monastery wall stands at y = WY (3.0) facing -Y; the gateway (3.2 m wide, 4.6 m high arch) is centred on
+x = 0. Gate leaves GATE_leafL / GATE_leafR have their ORIGIN ON THE HINGE (x = -/+1.6), closed at rotation 0; they open
+inward (+Y) with rotation_euler.z = -/+ angle. Lock plate + keyhole on the right leaf (MARK_lock), key object KEY_big
+(origin = bit end, parented to nothing; place it at MARK_lock for S02). Notice paper NOTICE_paper on the left leaf.
+Marks: MARK_gate_center, MARK_monk (0, 0.6), MARK_soldier_L (-1.1, 2.6), MARK_soldier_R (1.1, 2.6), MARK_lock,
+MARK_march_end (8, -0.5). Cams: CAM_gate_wide_low, CAM_gate_medium, CAM_lock_close, CAM_gate_high.
+usage: blender -b -P gate.py -- OUT.blend [--still OUT.png CAMS PCT SPP]
+"""
+import bpy, bmesh, math, random, sys, os
+from mathutils import Vector
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'kit'))
+import mats as M, envfx as FX, street as S
+
+WY = 3.0; GW = 3.2; GH = 4.6   # wall plane, gateway width, arch apex height
+
+def arch_cutter(name, w, h, depth, y):
+    r = w / 2; spring = h - r
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    pts = [(-r, 0), (-r, spring)] + [(-r * math.cos(math.pi * k / 24), spring + r * math.sin(math.pi * k / 24)) for k in range(1, 24)] + [(r, spring), (r, 0)]
+    front = [bm.verts.new((x, -depth / 2, z)) for x, z in pts]; back = [bm.verts.new((x, depth / 2, z)) for x, z in pts]
+    bm.faces.new(front); bm.faces.new(list(reversed(back)))
+    n = len(pts)
+    for i in range(n): bm.faces.new((front[i], front[(i + 1) % n], back[(i + 1) % n], back[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); o.location = (0, y, 0); S.link(o); o.hide_render = True; o.hide_viewport = True
+    return o
+
+def leaf(name, side, wood, iron):
+    """one gate leaf: planks + iron straps + studs; mesh offset so the object origin is the hinge."""
+    lw = GW / 2 - 0.02; r = GW / 2; spring = GH - r
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    # leaf outline follows the arch: x from 0 (hinge) to lw*(-side)... build in leaf-local coords, hinge at x=0
+    prof = []
+    for k in range(13):
+        t = k / 12; xx = t * lw
+        xa = (r - xx) if side < 0 else (r - xx)   # distance from the centre line
+        zt = spring + math.sqrt(max(0.0, r * r - (r - xx) ** 2)) - 0.03
+        prof.append((xx, zt))
+    vf = [bm.verts.new((0, -0.06, 0.02))] + [bm.verts.new((x_, -0.06, z_)) for x_, z_ in prof] + [bm.verts.new((lw, -0.06, 0.02))]
+    vb = [bm.verts.new((v.co.x, 0.06, v.co.z)) for v in vf]
+    bm.faces.new(vf); bm.faces.new(list(reversed(vb)))
+    n = len(vf)
+    for i in range(n): bm.faces.new((vf[i], vf[(i + 1) % n], vb[(i + 1) % n], vb[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if side > 0:   # mirror for the right leaf: hinge at x=0, leaf extends to -x
+        for v in bm.verts: v.co.x = -v.co.x
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free(); me.materials.append(wood)
+    o = bpy.data.objects.new(name, me); o.location = (side * r, WY, 0); S.link(o)
+    o['hinge_x'] = side * r; o['open_sign'] = -side   # rotation_euler.z = open_sign * angle opens inward (+Y)
+    bv = o.modifiers.new('bv', 'BEVEL'); bv.width = 0.01; bv.segments = 2
+    sgn = -side
+    for zz in (0.6, 1.9, 3.2):   # iron straps with studs, parented to the leaf
+        st = S.box(f'{name}_strap', (sgn * lw / 2, -0.075, zz), (lw - 0.1, 0.02, 0.12), iron, 0.004); st.parent = o
+        for k in range(6):
+            sd = S.cyl(f'{name}_stud', (sgn * (0.12 + k * (lw - 0.24) / 5), -0.09, zz), 0.022, 0.02, iron, 8, rot=(math.radians(90), 0, 0)); sd.parent = o
+    return o
+
+def build():
+    rnd = random.Random(3)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.render.fps = 30
+    sc.render.resolution_x, sc.render.resolution_y = 1440, 2560
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'
+    sc.cycles.samples = 64; sc.cycles.use_denoising = True; sc.cycles.transparent_max_bounces = 48
+    sc['set_name'] = 'GATE'
+    S.SET = S.coll('SET_GATE'); SET = S.SET; S.coll('LIGHTS'); S.coll('MARKS'); fxc = S.coll('FX')
+    for n in ('LL_chr_only', 'LL_chr_cards', 'LL_twins'): S.coll(n)
+    lime = M.stone('gt_lime', (0.66, 0.62, 0.53)); limew = M.plaster('gt_whitewash', (0.56, 0.54, 0.49))
+    wood = M.planks('gt_gatewood', (0.20, 0.10, 0.04), board=0.16); iron = M.flat('gt_iron', (0.025, 0.025, 0.027), 0.45, 0.7)
+    roof = M.tiles_roof('gt_roof')
+    setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.22, 0.20, 0.17), tile=1.6, keep_hue=0.3, fallback=lambda: M.cobbles('gt_setts_p'))
+    # ground: street + a stone threshold step under the gate
+    S.box('gt_street', (0, -4, -0.05), (60, 16, 0.1), setts)
+    S.box('gt_threshold', (0, WY - 0.35, 0.06), (GW + 1.4, 0.9, 0.12), lime, 0.02)
+    # monastery wall with the arch cut, crenel-less coping, buttresses
+    wall = S.box('gt_wall', (0, WY + 0.6, 4.0), (40, 1.2, 8.0), limew)
+    cut = arch_cutter('gt_archcut', GW, GH, 2.0, WY + 0.6)
+    b = wall.modifiers.new('arch', 'BOOLEAN'); b.object = cut; b.operation = 'DIFFERENCE'; b.solver = 'EXACT'
+    S.box('gt_coping', (0, WY + 0.55, 8.05), (40, 1.4, 0.18), lime, 0.02)
+    for bx in (-9, -4.4, 4.4, 9):
+        S.box('gt_buttress', (bx, WY - 0.25, 2.6), (0.9, 0.7, 5.2), lime, 0.03)
+        S.box('gt_buttcap', (bx, WY - 0.35, 5.35), (0.9, 0.6, 0.5), lime, 0.03, rot=(math.radians(-30), 0, 0))
+    # arch surround: voussoirs, rope moulding (Manueline flavour), pinnacles, a blank shield + cross-less niche
+    r = GW / 2; spring = GH - r
+    for k in range(15):
+        a = math.pi * k / 14; x = -(r + 0.22) * math.cos(a); z = spring + (r + 0.22) * math.sin(a)
+        o = S.box('gt_vous', (x, WY - 0.08, z), (0.42, 0.22, 0.30), lime, 0.015); o.rotation_euler = (0, -(a - math.pi / 2), 0)
+    for side in (-1, 1): S.box('gt_jamb', (side * (r + 0.22), WY - 0.08, spring / 2), (0.44, 0.22, spring), lime, 0.015)
+    for k in range(70):   # twisted rope: tilted ellipsoids along the outer arch + jambs
+        t = k / 69; L_ = 2 * spring + math.pi * (r + 0.5)
+        dpos = t * L_
+        if dpos < spring: x, z, ang = -(r + 0.5), dpos, 0
+        elif dpos < spring + math.pi * (r + 0.5):
+            a = (dpos - spring) / (r + 0.5); x, z, ang = -(r + 0.5) * math.cos(a), spring + (r + 0.5) * math.sin(a), a - math.pi / 2
+        else: x, z, ang = (r + 0.5), L_ - dpos, 0
+        o = S.cyl('gt_rope', (x, WY - 0.14, z), 0.07, 0.2, lime, 10); o.scale = (1, 1, 1.4)
+        o.rotation_euler = (math.radians(35), -ang, 0)
+    for side in (-1, 1):
+        S.cyl('gt_pinnacle', (side * (r + 0.6), WY - 0.1, GH + 0.9), 0.14, 1.2, lime, 8, r2=0.0)
+        S.box('gt_pinbase', (side * (r + 0.6), WY - 0.1, GH + 0.2), (0.32, 0.32, 0.3), lime, 0.02)
+    sh = S.lathe('gt_shield', [(0.0, -0.32), (0.18, -0.25), (0.26, 0.0), (0.26, 0.28), (0.0, 0.3)], (0, WY - 0.2, GH + 0.75), lime)
+    sh.rotation_euler = (math.radians(90), 0, 0); sh.scale = (1, 1, 0.12)
+    # gate leaves (origin on hinges), lock, key, notice
+    lL = leaf('GATE_leafL', -1, wood, iron); lR = leaf('GATE_leafR', 1, wood, iron)
+    lock = S.box('GATE_lockplate', (-0.25, -0.1, 1.25), (0.22, 0.03, 0.3), iron, 0.006); lock.parent = lR
+    kh = S.box('GATE_keyhole', (-0.25, -0.118, 1.22), (0.025, 0.01, 0.07), M.flat('gt_black', (0.0, 0.0, 0.0), 0.9)); kh.parent = lR
+    S.empty('MARK_lock', (r - 0.25 - 0.0 + -r * 0 + 0.0 - 0.0 + (1.6 - 0.25 - 1.6) + 0.0, WY - 0.13, 1.22))
+    bpy.data.objects['MARK_lock'].location = (1.6 - 0.25, WY - 0.13, 1.22)
+    key = S.lathe('KEY_big', [(0.0, 0.0), (0.018, 0.0), (0.018, 0.16), (0.012, 0.17), (0.012, 0.0)], (3.0, 1.85, 0.52), iron)
+    key.rotation_euler = (0, math.radians(90), math.radians(25))  # rests on the bench until a character picks it up
+    bow = S.lathe('KEY_bow', [(0.04, -0.01), (0.06, -0.01), (0.06, 0.01), (0.04, 0.01)], (0, 0, 0.19), iron); bow.parent = key
+    bit = S.box('KEY_bit', (0.03, 0, 0.02), (0.05, 0.012, 0.04), iron); bit.parent = key
+    key['note'] = 'origin = shaft end; rests on gt_bench; animate to MARK_lock with rotation (90,0,0) for the insert shot'
+    # notice paper on the left leaf, flapping via a time-driven wave (lower corner lifts in the wind)
+    me = bpy.data.meshes.new('notice'); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=8, y_segments=10, size=0.5); bm.to_mesh(me); bm.free()
+    nt = bpy.data.objects.new('NOTICE_paper', me); S.link(nt); nt.scale = (0.42, 0.55, 1); nt.rotation_euler = (math.radians(90), 0, 0)
+    nt.location = (0.75, -0.085, 1.75); nt.parent = lL
+    pm = M.cloth('gt_paper', (0.80, 0.76, 0.62), 0.9); me.materials.append(pm)
+    txt = S.text('EDITAL', (0.75, -0.092, 1.92), 0.09, M.flat('gt_ink', (0.03, 0.03, 0.03), 0.9), name='NOTICE_word', extrude=0.0); txt.parent = lL
+    wv = nt.modifiers.new('flap', 'WAVE'); wv.use_normal = True; wv.use_x = False; wv.use_y = False; wv.height = 0.03; wv.width = 0.4; wv.speed = 0.15
+    wv.start_position_x = -0.5; wv.start_position_y = -0.5; wv.falloff_radius = 0.9
+    # bell tower behind the wall + monastery roofs
+    S.box('gt_tower', (5.5, WY + 4.0, 7.5), (3.2, 3.2, 15.0), limew)
+    for side in (-1, 1):
+        S.box('gt_belfry', (5.5, WY + 2.38, 12.6), (1.0, 0.05, 1.8), M.flat('gt_dark', (0.02, 0.02, 0.02), 0.9))
+    S.cyl('gt_bell', (5.5, WY + 2.6, 12.4), 0.38, 0.6, M.flat('gt_bronze', (0.35, 0.22, 0.08), 0.35, 1.0), 20, r2=0.18)
+    S.cyl('gt_spire', (5.5, WY + 4.0, 16.3), 1.9, 2.6, roof, 4, r2=0.0).rotation_euler[2] = math.radians(45)
+    me = bpy.data.meshes.new('gt_roofm'); me.from_pydata([(-20, 0, 0), (20, 0, 0), (20, 5, 2.2), (-20, 5, 2.2)], [], [(0, 1, 2, 3)])
+    ro = bpy.data.objects.new('gt_roof', me); ro.location = (0, WY + 1.3, 8.2); me.materials.append(roof); S.link(ro); ro.modifiers.new('sol', 'SOLIDIFY').thickness = 0.06
+    # cypress trees behind the wall (dark green cones) + an olive tree in a stone planter + a bench (props per frame)
+    leafm = M.cloth('gt_cypress', (0.03, 0.08, 0.03), 0.9)
+    for k, tx in enumerate((-12, -7.5, 11.5)):
+        o = S.cyl('gt_cypress', (tx, WY + 3, 6.5), 1.0, 9.0, leafm, 12, r2=0.15); o.modifiers.new('sub', 'SUBSURF').levels = 1
+    S.box('gt_planter', (-5.5, 1.6, 0.35), (1.1, 1.1, 0.7), lime, 0.03)
+    S.cyl('gt_olivetrunk', (-5.5, 1.6, 1.5), 0.09, 1.7, M.planks('gt_bark', (0.18, 0.14, 0.10), axis='Z'), 8)
+    for k in range(7):
+        o = S.cyl('gt_olive', (-5.5 + rnd.uniform(-0.6, 0.6), 1.6 + rnd.uniform(-0.4, 0.4), 2.5 + rnd.uniform(-0.2, 0.4)), 0.45, 0.6, M.cloth('gt_oliveleaf', (0.12, 0.17, 0.07)), 10)
+        o.modifiers.new('sub', 'SUBSURF').levels = 2
+    S.box('gt_bench', (3.4, 1.9, 0.45), (1.8, 0.45, 0.1), lime, 0.02)
+    for sx in (-0.7, 0.7): S.box('gt_benchleg', (3.4 + sx, 1.9, 0.2), (0.2, 0.4, 0.4), lime, 0.02)
+    # houses across the street edge (left/right) to close the frame in wide shots
+    for k, (hx, w_, c) in enumerate(((-16, 6, (0.62, 0.45, 0.25)), (15.5, 7, (0.58, 0.30, 0.24)))):
+        S.box(f'gt_house{k}', (hx, 1.0, 4.5), (w_, 6, 9), M.plaster(f'gt_house{k}', c))
+    # foreground occluders for low wides: a stone mounting block + a basket
+    S.box('gt_block', (-2.6, -2.4, 0.3), (0.8, 0.6, 0.6), lime, 0.03)
+    S.cyl('gt_basket', (2.8, -2.2, 0.22), 0.3, 0.44, M.planks('gt_wicker', (0.40, 0.28, 0.12), board=0.04, axis='X'), 16, r2=0.36)
+    # ---- light: low warm morning sun from screen-left, cool sky; _CHR twin (lightlink.apply enables it)
+    import rickset as RS
+    sun_dir = Vector((-0.88, -0.42, 0.26)).normalized()
+    RS.sky_grad(zen=(0.07, 0.18, 0.48), hor=(0.95, 0.78, 0.60), strength=1.0, sun_glow=(sun_dir, 0.9))
+    hdr = os.path.join(M.PH, 'hdri', 'kloofendal_48d_partly_cloudy_puresky_2k.hdr')
+    sd = bpy.data.lights.new('GT_sun', 'SUN'); sd.energy = 3.4; sd.color = (1.0, 0.80, 0.58); sd.angle = math.radians(1.0)
+    so = bpy.data.objects.new('GT_sun', sd); S.link(so, S.coll('LIGHTS')); so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()
+    fd = bpy.data.lights.new('GT_fill', 'AREA'); fd.energy = 900; fd.color = (0.72, 0.82, 1.0); fd.size = 30
+    fo = bpy.data.objects.new('GT_fill', fd); fo.location = (6, -25, 14); fo.rotation_euler = (math.radians(65), 0, math.radians(10)); S.link(fo, S.coll('LIGHTS'))
+    t = so.copy(); t.data = so.data.copy(); t.name = 'GT_sun_CHR'; S.link(t, S.coll('LIGHTS')); t.hide_render = True; so['chr_twin'] = t.name
+    # ---- FX
+    FX.leaves('fx_leaves', (-10, -4, 0.05), (10, WY - 0.3, 3.0), count=45, wind=(1.4, 0.15, -0.25), coll=fxc)
+    FX.birds('fx_pigeons', (-18, -1, 6.5), (18, 1, 9.0), count=3, span=0.55, flap_hz=5.0, rgb=(0.45, 0.47, 0.50), period=3.5, coll=fxc, seed=4)
+    FX.motes('fx_dust', (-6, -3, 0.2), (6, WY - 0.3, 3.0), count=400, size=0.005, vel=(0.10, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.9, 0.75), emit=0.05)
+    # ---- marks + cams
+    S.empty('MARK_gate_center', (0, WY - 0.1, 0.06)); S.empty('MARK_monk', (0, 0.6, 0.06))
+    S.empty('MARK_soldier_L', (-1.1, WY - 0.4, 0.06)); S.empty('MARK_soldier_R', (1.1, WY - 0.4, 0.06)); S.empty('MARK_march_end', (8, -0.5, 0.06))
+    cams = {'CAM_gate_wide_low': ((0.4, -8.6, 0.7), (97, 0, 0), 18), 'CAM_gate_medium': ((0.3, -2.6, 1.45), (88, 0, 4), 32),
+            'CAM_lock_close': ((1.62, WY - 1.35, 1.38), (82, 0, 10), 40), 'CAM_gate_high': ((-2.0, -9.0, 4.5), (70, 0, -10), 24)}
+    for n, (loc, rot, lens) in cams.items():
+        cd = bpy.data.cameras.new(n); cd.lens = lens; co = bpy.data.objects.new(n, cd); co.location = loc
+        co.rotation_euler = tuple(math.radians(a) for a in rot); S.link(co, S.coll('MARKS'))
+    sc.camera = bpy.data.objects['CAM_gate_wide_low']
+    # puff cards of the slam burst face the wide camera (they follow whichever camera object is passed)
+    slam = int(os.environ.get('GATE_SLAM_F', '40'))
+    FX.burst('fx_slamdust', (0, WY - 0.45, 0.12), frame=slam, count=30, speed=1.8, r0=0.12, r1=0.6, coll=fxc,
+             cam=bpy.data.objects['CAM_gate_wide_low'], rgb=(0.78, 0.70, 0.56))
+    return sc
+
+if __name__ == '__main__':
+    a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    outb = a[0]; build()
+    try: bpy.ops.file.pack_all()
+    except Exception as e: print('PACK_WARN', e)
+    bpy.ops.wm.save_as_mainfile(filepath=outb, compress=True)
+    if '--still' in a:
+        i = a.index('--still'); bpy.context.scene.frame_set(int(os.environ.get('FRAME', '46')))
+        for cam in a[i + 2].split(','): S.still(a[i + 1].replace('.png', f'_{cam}.png'), cam, int(a[i + 3]), int(a[i + 4]))
+    print('GATE_OK', outb)

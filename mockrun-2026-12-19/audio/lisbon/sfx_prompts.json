@@ -1,0 +1,107 @@
+{
+ "impact_gate_wood": {
+  "prompt": "gate hits on a wooden surface, one punchy cartoon impact thud, dry, no reverb",
+  "group": "thud",
+  "n": 1
+ },
+ "step_stone": {
+  "prompt": "Single cartoon footstep on stone floor, soft heel then toe, short and dry, no reverb",
+  "group": "foley",
+  "n": 5
+ },
+ "press_key_metal": {
+  "prompt": "Press on key, one crisp short mechanical click-thump, dry",
+  "group": "click",
+  "n": 2
+ },
+ "grab": {
+  "prompt": "Hand grabs spoon, quick firm grip rustle, short and dry",
+  "group": "foley",
+  "n": 3
+ },
+ "paper": {
+  "prompt": "notice handled, quick crisp paper rustle, short, dry",
+  "group": "foley",
+  "n": 2
+ },
+ "impact_belly_cloth": {
+  "prompt": "belly hits on a cloth surface, one punchy cartoon impact thud, dry, no reverb",
+  "group": "thud",
+  "n": 1
+ },
+ "impact_head_wood": {
+  "prompt": "spoon on head hits on a wooden surface, one punchy cartoon impact thud, dry, no reverb",
+  "group": "thud",
+  "n": 1
+ },
+ "door_knock_wood": {
+  "prompt": "knock opens and shuts with a short dry clunk",
+  "group": "thud",
+  "n": 1
+ },
+ "door_open_wood": {
+  "prompt": "open opens and shuts with a short dry clunk",
+  "group": "thud",
+  "n": 1
+ },
+ "impact_crack": {
+  "prompt": "egg crack hits, one punchy cartoon impact thud, dry, no reverb",
+  "group": "thud",
+  "n": 1
+ },
+ "press_whisk_metal": {
+  "prompt": "Press on whisk, one crisp short mechanical click-thump, dry",
+  "group": "click",
+  "n": 1
+ },
+ "press_dough_metal": {
+  "prompt": "Press on dough, one crisp short mechanical click-thump, dry",
+  "group": "click",
+  "n": 2
+ },
+ "put_down_tray_metal": {
+  "prompt": "tray set down firmly on a metal surface, one solid short thud, dry close foley",
+  "group": "thud",
+  "n": 2
+ },
+ "impact_bite": {
+  "prompt": "bite hits, one punchy cartoon impact thud, dry, no reverb",
+  "group": "thud",
+  "n": 1
+ },
+ "crowd": {
+  "prompt": "Small crowd gasps briefly, short, dry",
+  "group": "foley",
+  "n": 3
+ },
+ "drop_cloth_cloth": {
+  "prompt": "cloth dropped on a cloth surface, one heavy bouncy thud, slightly exaggerated cartoon weight, dry",
+  "group": "thud",
+  "n": 1
+ },
+ "door_door_metal": {
+  "prompt": "oven door opens and shuts with a short dry clunk",
+  "group": "thud",
+  "n": 2
+ },
+ "whoosh": {
+  "prompt": "Short soft cartoon cloth swish, quick, airy, not loud",
+  "group": "whoosh",
+  "n": 1
+ },
+ "door_door_wood": {
+  "prompt": "door opens and shuts with a short dry clunk",
+  "group": "thud",
+  "n": 2
+ },
+ "put_down_plate_wood": {
+  "prompt": "plate set down firmly on a wooden surface, one solid short thud, dry close foley",
+  "group": "thud",
+  "n": 1
+ },
+ "step_wood": {
+  "prompt": "Single cartoon footstep on wooden floor, soft heel then toe, short and dry, no reverb",
+  "group": "foley",
+  "n": 1
+ }
+}

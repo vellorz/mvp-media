@@ -1,0 +1,18 @@
+# Mock run 2026-12-19, track A (fix 10): ElevenLabs SFX + music, rule 704 mixer, audio gate
+
+Package `rickaudio/` (python3, numpy/scipy/soundfile/pyloudnorm/librosa, ffmpeg):
+- `sfxplan.py OUT contacts.json [--cuts cuts.json]` -> sfx_edl.json + sfx_prompts.json (dedupe 2 f, footstep thinning >30/min, group gains, prompt keys).
+- `elbank.py` -> picks the EL take closest to Rick's class median (rule 703), prep = mono, LP 6 kHz (705), onset trim, class caps; fallback chain key -> kind_surface -> kind -> group -> CC0.
+- `mixer.py mixplan.json OUT` -> bed (150 ms xfades, width 0.6 M/S, -3 dB duck, +6 dB gap swell, dropouts), SFX per rule 704 (peak 6 dB under VO p99.9, Haas 6 ms x0.3, auto-trim to >= 8.5 dB under VO in 400 ms), bed calibrated to VO-minus-bed 20.8 dB, master -14 LUFS / -1.5 dBTP. Writes mix.wav, stems, mix_report.json.
+- `audiogate.py` -> L1-L5 loudness, W1 width, S1-S5 SFX sync/coverage/rule 704, B1-B4 bed, K1 music key. `--rick DIR` runs the mix-level checks on Rick (rule 698). Exit 2 on fail.
+- `sfxdist.py MIX sfx_edl.json` -> mean SFX distance to Rick (round-2 method; shipped v2f = 9.39, matches the 9.40 reported).
+- `keyest.py` -> Krumhansl key per 6 s window (from round 2).
+
+Rick calibration (`rick_mix_bands.json`, 35 mixes): I p50 -14.12 LUFS, tp max -1.29, 3 s spread p95 2.63 LU, side-mid p10/p50/p90 -32.4/-30.2/-27.0 dB.
+Gate on Rick: L1 35/35, L2 35/35, L3 34/35, L4 35/35, L5 35/35, W1 28/35 (p10-p90 band by design); S2 Rick-level PASS on 4/4 measured videos.
+
+Bench (`bench_v2f/`, Reykjavik v2f VO, 30 contacts): GATE PASS. L1 -14.0, tp -1.5, W1 -30.05, S1 30/30, S2 100 % (median 0 f), S5 30/30, B1 20.78, K1 pass. WARN: S4 30.2/min, B3 13.3 (Rick 6.5-8).
+SFX distance: 7.28 new mixer vs 9.39 shipped CC0 (round-2 EL one-off 6.47). Bed width sweep: 0.25 -> 5.95 but too narrow (-35.3 dB), 0.6 -> 7.11 at Rick's median width (chosen), 0.75 -> 7.81.
+
+Music key check (rule 702): naming the scale and chord loop in the prompt is what makes takes minor (m1c 100 % D minor, m2a 100 % E minor; un-named prompts 22-60 %).
+`lisbon/`: SFX plan for the Lisbon story (35 events, 30.3/min, 21 prompt keys).

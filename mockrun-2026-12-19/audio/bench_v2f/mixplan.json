@@ -1,0 +1,26 @@
+{
+ "vo": "/home/user/mvp-bridge/work/sfxtest-2026-12-19/stems/v2f_vocals.flac",
+ "length_s": 59.533,
+ "sfx_edl": "plan/sfx_edl.json",
+ "sfx_bank": "bank",
+ "cues": [
+  {
+   "file": "/home/user/audio_work/music/m1c.mp3",
+   "t0": 0.0,
+   "t1": 29.83,
+   "src_in": 0.0
+  },
+  {
+   "file": "/home/user/audio_work/music/m2a.mp3",
+   "t0": 29.83,
+   "t1": 59.533,
+   "src_in": 4.0
+  }
+ ],
+ "dropouts": [
+  {
+   "t0": 14.33,
+   "t1": 14.93
+  }
+ ]
+}

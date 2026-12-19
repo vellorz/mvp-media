@@ -1,0 +1,275 @@
+{
+ "fps": 30,
+ "events": [
+  {
+   "f": 60,
+   "kind": "step",
+   "what": "kid runs to bookseller",
+   "surface": "wood",
+   "pan": 0.22,
+   "shot": "S02",
+   "char": ""
+  },
+  {
+   "f": 150,
+   "kind": "put_down",
+   "what": "empty crate on bare shelf",
+   "surface": "wood",
+   "pan": -0.03,
+   "shot": "S03",
+   "char": ""
+  },
+  {
+   "f": 232,
+   "kind": "press",
+   "what": "customs stamp",
+   "surface": "wood",
+   "pan": 0.05,
+   "shot": "S04",
+   "char": ""
+  },
+  {
+   "f": 290,
+   "kind": "put_down",
+   "what": "crate held back",
+   "surface": "wood",
+   "pan": -0.19,
+   "shot": "S04",
+   "char": ""
+  },
+  {
+   "f": 336,
+   "kind": "contact",
+   "what": "stack of books lifted",
+   "surface": "wood",
+   "pan": 0.01,
+   "shot": "S06",
+   "char": ""
+  },
+  {
+   "f": 352,
+   "kind": "face_swap",
+   "what": "fishwife",
+   "surface": "wood",
+   "pan": 0.07,
+   "shot": "S06",
+   "char": ""
+  },
+  {
+   "f": 372,
+   "kind": "face_swap",
+   "what": "fisherman laughs",
+   "surface": "wood",
+   "pan": -0.24,
+   "shot": "S07",
+   "char": ""
+  },
+  {
+   "f": 415,
+   "kind": "contact",
+   "what": "book tapped",
+   "surface": "wood",
+   "pan": -0.12,
+   "shot": "S07",
+   "char": ""
+  },
+  {
+   "f": 456,
+   "kind": "impact",
+   "what": "knee slap homework",
+   "surface": "wood",
+   "pan": -0.25,
+   "shot": "S07",
+   "char": ""
+  },
+  {
+   "f": 512,
+   "kind": "contact",
+   "what": "songbook shut",
+   "surface": "wood",
+   "pan": 0.19,
+   "shot": "S08",
+   "char": ""
+  },
+  {
+   "f": 560,
+   "kind": "impact",
+   "what": "press lever clunk",
+   "surface": "wood",
+   "pan": 0.06,
+   "shot": "S09",
+   "char": ""
+  },
+  {
+   "f": 630,
+   "kind": "paper",
+   "what": "journal sheet slides off press",
+   "surface": "wood",
+   "pan": -0.06,
+   "shot": "S10",
+   "char": ""
+  },
+  {
+   "f": 712,
+   "kind": "paper",
+   "what": "envelope from bag",
+   "surface": "wood",
+   "pan": 0.09,
+   "shot": "S11",
+   "char": ""
+  },
+  {
+   "f": 748,
+   "kind": "door",
+   "what": "letter through door",
+   "surface": "wood",
+   "pan": 0.09,
+   "shot": "S11",
+   "char": ""
+  },
+  {
+   "f": 814,
+   "kind": "page",
+   "what": "page turn",
+   "surface": "wood",
+   "pan": 0.2,
+   "shot": "S12",
+   "char": ""
+  },
+  {
+   "f": 837,
+   "kind": "click",
+   "what": "pen click",
+   "surface": "wood",
+   "pan": -0.26,
+   "shot": "S12",
+   "char": ""
+  },
+  {
+   "f": 947,
+   "kind": "tear",
+   "what": "wrap torn",
+   "surface": "wood",
+   "pan": -0.19,
+   "shot": "S15",
+   "char": ""
+  },
+  {
+   "f": 1000,
+   "kind": "face_swap",
+   "what": "kid it worked",
+   "surface": "wood",
+   "pan": 0.06,
+   "shot": "S15",
+   "char": ""
+  },
+  {
+   "f": 1090,
+   "kind": "page",
+   "what": "book opens",
+   "surface": "wood",
+   "pan": -0.1,
+   "shot": "S17",
+   "char": ""
+  },
+  {
+   "f": 1140,
+   "kind": "face_swap",
+   "what": "fisherman kids",
+   "surface": "wood",
+   "pan": 0.21,
+   "shot": "S17",
+   "char": ""
+  },
+  {
+   "f": 1230,
+   "kind": "contact",
+   "what": "hand on counter",
+   "surface": "wood",
+   "pan": -0.16,
+   "shot": "S19",
+   "char": ""
+  },
+  {
+   "f": 1290,
+   "kind": "press",
+   "what": "customs stamp",
+   "surface": "wood",
+   "pan": -0.0,
+   "shot": "S20",
+   "char": ""
+  },
+  {
+   "f": 1354,
+   "kind": "paper",
+   "what": "paper sheet slide",
+   "surface": "wood",
+   "pan": -0.03,
+   "shot": "S21",
+   "char": ""
+  },
+  {
+   "f": 1410,
+   "kind": "impact",
+   "what": "paper roll lands",
+   "surface": "wood",
+   "pan": -0.13,
+   "shot": "S21",
+   "char": ""
+  },
+  {
+   "f": 1470,
+   "kind": "page",
+   "what": "page",
+   "surface": "wood",
+   "pan": 0.3,
+   "shot": "S23",
+   "char": ""
+  },
+  {
+   "f": 1530,
+   "kind": "paper",
+   "what": "list lands on mat",
+   "surface": "wood",
+   "pan": 0.2,
+   "shot": "S24",
+   "char": ""
+  },
+  {
+   "f": 1640,
+   "kind": "drop",
+   "what": "books flood",
+   "surface": "wood",
+   "pan": -0.15,
+   "shot": "S26",
+   "char": ""
+  },
+  {
+   "f": 1655,
+   "kind": "face_swap",
+   "what": "grandma",
+   "surface": "wood",
+   "pan": 0.01,
+   "shot": "S26",
+   "char": ""
+  },
+  {
+   "f": 1676,
+   "kind": "face_swap",
+   "what": "fisherman",
+   "surface": "wood",
+   "pan": -0.26,
+   "shot": "S27",
+   "char": ""
+  },
+  {
+   "f": 1770,
+   "kind": "contact",
+   "what": "book closes",
+   "surface": "wood",
+   "pan": -0.06,
+   "shot": "S27",
+   "char": ""
+  }
+ ]
+}

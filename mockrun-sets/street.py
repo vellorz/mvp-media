@@ -1,0 +1,411 @@
+"""street.py: Lisbon river street with the sugar shop front (track S, mock run 2026-12-19, fix 8).
+One set, four variants (lead OUTLINE.md):
+  RIVER       1834 mid-morning, sun high from screen-left, cool river fill, gulls, water glints, drifting dust
+  QUEUE_DAY   1834 late afternoon gold sun (day 1-2), pigeons, breeze dust
+  QUEUE_DUSK  1834 dusk (day 3), 3 street lanterns + shop window glow lit, warm pools + shadows, motes in lantern light
+  NOW         today: same shop front with tiles + blue awning, tram rails, modern queue dressing, bright midday sun
+Generic Lisbon look (lime-washed pastel facades, limestone surrounds, iron balconies, canal-tile roofs, setts); not a copy
+of any real facade. Semi-real Rick tier: painted surfaces, no ink, warm key / cool fill, painterly sky, foreground props.
+
+Layout (metres, Z up): the street runs along +X. Facades stand at y = FY (2.6) facing -Y. Pavement y 1.6..FY, street
+y -3.5..1.6, quay coping at y -3.5..-4.1, river beyond (water at z = -1.0). Shop door centre x = 0 (the knock).
+Camera looking +Y sees facades; looking -Y sees quay, moored boats and the far bank.
+Marks (empties): MARK_shopdoor, MARK_walk_start (-8,1.0), MARK_walk_end (-0.9,1.0), MARK_queue_0..11 (queue line),
+MARK_cart, MARK_table. Suggested cams: CAM_wide_front, CAM_truck_S08, CAM_door_close, CAM_reverse_river.
+Lights: ST_sun (+ ST_sun_CHR for characters, rule 723 light linking like rvk7), ST_fill, lantern lights ST_lantern<i>
+(+ _CHR), ST_shopglow (+ _CHR). LL_chr_only / LL_chr_cards collections are created empty for the assembly to fill.
+
+usage: blender -b -P street.py -- VARIANT OUT.blend [--still OUT.png CAM PCT SPP]
+   or: python3.11 street.py VARIANT OUT.blend ...  (bpy module)
+"""
+import bpy, bmesh, math, random, sys, os
+from mathutils import Vector
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'kit'))
+import mats as M, envfx as FX
+
+FY = 2.6
+VARIANTS = {
+    'RIVER':      dict(sun_pos=(-0.62, -0.55, 0.95), sun_E=4.6, sun_rgb=(1.0, 0.93, 0.80), sky_zen=(0.05, 0.16, 0.50), sky_hor=(0.55, 0.70, 0.85),
+                       sky_S=1.0, fill_E=60, fill_rgb=(0.75, 0.85, 1.0), lanterns=0.0, shopglow=40, era='old', fx=('gulls', 'dust', 'sparkle')),
+    'QUEUE_DAY':  dict(sun_pos=(-0.92, -0.45, 0.36), sun_E=4.0, sun_rgb=(1.0, 0.78, 0.52), sky_zen=(0.10, 0.20, 0.48), sky_hor=(0.95, 0.72, 0.45),
+                       sky_S=0.9, fill_E=50, fill_rgb=(0.70, 0.78, 1.0), lanterns=0.0, shopglow=60, era='old', fx=('pigeons', 'dust', 'sparkle')),
+    'QUEUE_DUSK': dict(sun_pos=(-0.95, -0.25, 0.07), sun_E=1.2, sun_rgb=(1.0, 0.55, 0.30), sky_zen=(0.04, 0.05, 0.20), sky_hor=(0.85, 0.42, 0.28),
+                       sky_S=0.55, fill_E=35, fill_rgb=(0.50, 0.55, 0.95), lanterns=90.0, shopglow=160, era='old', fx=('motes_lantern', 'pigeons')),
+    'NOW':        dict(sun_pos=(-0.35, -0.45, 1.25), sun_E=5.0, sun_rgb=(1.0, 0.96, 0.88), sky_zen=(0.04, 0.17, 0.55), sky_hor=(0.60, 0.75, 0.90),
+                       sky_S=1.05, fill_E=60, fill_rgb=(0.78, 0.87, 1.0), lanterns=0.0, shopglow=50, era='now', fx=('pigeons', 'steam_boxes', 'dust')),
+}
+
+def coll(name, parent=None):
+    c = bpy.data.collections.get(name) or bpy.data.collections.new(name)
+    if c.name not in [x.name for x in (parent or bpy.context.scene.collection).children]:
+        (parent or bpy.context.scene.collection).children.link(c)
+    return c
+
+SET = None
+def link(o, c=None):
+    for u in list(o.users_collection): u.objects.unlink(o)
+    (c or SET).objects.link(o); return o
+
+def box(name, loc, size, mat, bevel=0.0, rot=(0, 0, 0), c=None):
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co = Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2]))   # real size in the mesh: object-space textures keep their scale
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); o.location = loc; o.rotation_euler = rot
+    me.materials.append(mat); link(o, c)
+    if bevel:
+        b = o.modifiers.new('bv', 'BEVEL'); b.width = bevel; b.segments = 2; b.limit_method = 'ANGLE'
+    return o
+
+def cyl(name, loc, r, h, mat, verts=24, rot=(0, 0, 0), c=None, r2=None):
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=verts, radius1=r, radius2=r if r2 is None else r2, depth=h); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); o.location = loc; o.rotation_euler = rot; me.materials.append(mat); link(o, c)
+    for p in me.polygons: p.use_smooth = True
+    return o
+
+def lathe(name, prof, loc, mat, segs=28, c=None):
+    """surface of revolution around Z from [(r,z),...]"""
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); rings = []
+    for (r, z) in prof:
+        rings.append([bm.verts.new((r * math.cos(2 * math.pi * k / segs), r * math.sin(2 * math.pi * k / segs), z)) for k in range(segs)])
+    for a, b in zip(rings[:-1], rings[1:]):
+        for k in range(segs): bm.faces.new((a[k], a[(k + 1) % segs], b[(k + 1) % segs], b[k]))
+    bm.faces.new(list(reversed(rings[0]))); bm.faces.new(rings[-1]); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    o = bpy.data.objects.new(name, me); o.location = loc; me.materials.append(mat); link(o, c); return o
+
+def text(body, loc, size, mat, rot=(math.radians(90), 0, 0), name='st_txt', extrude=0.01, font=None):
+    cu = bpy.data.curves.new(name, 'FONT'); cu.body = body; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = extrude
+    f = font or '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
+    if os.path.exists(f): cu.font = bpy.data.fonts.load(f, check_existing=True)
+    o = bpy.data.objects.new(name, cu); o.location = loc; o.rotation_euler = rot; cu.materials.append(mat); link(o); return o
+
+def empty(name, loc):
+    o = bpy.data.objects.new(name, None); o.location = loc; o.empty_display_size = 0.3; link(o, coll('MARKS')); return o
+
+# ---------------------------------------------------------------- building blocks
+def window(x, z, w, h, wall_y, frame_m, shutter_m, glass_m, balcony=False, iron_m=None, rnd=None, lit=None):
+    d = 0.18
+    box('win_hole', (x, wall_y + 0.01, z), (w, 0.02, h), glass_m)
+    box('win_back', (x, wall_y + d, z), (w, 0.02, h), lit or M.plaster('st_roomdark', (0.06, 0.045, 0.035)))
+    for sx in (-1, 1): box('win_jamb', (x + sx * (w / 2 + 0.07), wall_y - 0.03, z), (0.14, 0.10, h + 0.28), frame_m, 0.01)
+    box('win_lintel', (x, wall_y - 0.04, z + h / 2 + 0.10), (w + 0.34, 0.12, 0.2), frame_m, 0.01)
+    box('win_sill', (x, wall_y - 0.07, z - h / 2 - 0.06), (w + 0.30, 0.18, 0.08), frame_m, 0.01)
+    # sash bars
+    box('win_bar', (x, wall_y + 0.03, z), (0.03, 0.03, h), shutter_m); box('win_bar', (x, wall_y + 0.03, z + h * 0.18), (w, 0.03, 0.03), shutter_m)
+    # half-open shutters on some windows
+    if rnd and rnd.random() < 0.55:
+        for sx in (-1, 1):
+            o = box('win_shutter', (x + sx * (w / 2 + 0.17 + w / 4), wall_y - 0.12, z), (w / 2, 0.035, h), shutter_m, 0.006)
+            o.rotation_euler[2] = sx * math.radians(rnd.uniform(-20, 20))
+    if balcony:
+        bw = w + 0.6; by = wall_y - 0.42; bz = z - h / 2 - 0.02
+        box('bal_slab', (x, wall_y - 0.22, bz), (bw, 0.46, 0.07), frame_m, 0.01)
+        box('bal_rail', (x, by, bz + 0.95), (bw, 0.035, 0.035), iron_m)
+        box('bal_rail', (x, by, bz + 0.10), (bw, 0.03, 0.03), iron_m)
+        for k in range(int(bw / 0.11) + 1):
+            box('bal_bar', (x - bw / 2 + k * bw / int(bw / 0.11), by, bz + 0.52), (0.016, 0.016, 0.84), iron_m)
+        for sx in (-1, 1):
+            box('bal_side', (x + sx * bw / 2, wall_y - 0.22, bz + 0.52), (0.016, 0.42, 0.84), iron_m)
+
+def building(x0, w, floors, wall_m, frame_m, shutter_m, roof_m, iron_m, rnd, ground='plain', fh=3.1, name='bld'):
+    h = floors * fh + 0.6; x = x0 + w / 2
+    box(f'{name}_wall', (x, FY + 3.0, h / 2), (w, 6.0, h), wall_m)
+    # pilasters + base band + cornice in stone
+    for sx in (-1, 1): box(f'{name}_pil', (x + sx * (w / 2 - 0.15), FY - 0.05, h / 2), (0.3, 0.12, h), frame_m, 0.01)
+    box(f'{name}_base', (x, FY - 0.04, 0.3), (w, 0.10, 0.6), frame_m, 0.01)
+    box(f'{name}_band', (x, FY - 0.05, fh + 0.05), (w, 0.12, 0.14), frame_m, 0.01)
+    box(f'{name}_corn', (x, FY - 0.18, h - 0.05), (w + 0.1, 0.4, 0.22), frame_m, 0.02)
+    # roof: canal-tile slope back from the cornice + eaves board
+    rd = 3.4; rise = 1.5
+    me = bpy.data.meshes.new(f'{name}_roof')
+    vs = [(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, rd, rise), (-w / 2, rd, rise)]
+    me.from_pydata(vs, [], [(0, 1, 2, 3)]); o = bpy.data.objects.new(f'{name}_roof', me); o.location = (x, FY - 0.35, h + 0.05)
+    me.materials.append(roof_m); link(o); sol = o.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = 0.06
+    # chimney
+    if rnd.random() < 0.6: box(f'{name}_chim', (x + rnd.uniform(-w / 3, w / 3), FY + 2.2, h + 1.4), (0.5, 0.5, 1.4), wall_m, 0.02)
+    # upper floor windows
+    n = max(1, int(w / 2.0))
+    for f in range(1, floors):
+        z = f * fh + 1.35
+        for k in range(n):
+            wx = x0 + (k + 0.5) * w / n
+            window(wx, z, 0.95, 1.65, FY, frame_m, shutter_m, M.glass_dark(), balcony=(f == 1 and rnd.random() < 0.7), iron_m=iron_m, rnd=rnd)
+    return h
+
+def shopfront(x, era, rnd, glow_E):
+    """the sugar shop (old) / pastry shop (now): double wooden door at x (knock), display window to the right, sign board."""
+    frame_m = M.stone('st_lime'); door_m = M.planks('st_door_green' if era == 'old' else 'st_door_blue',
+                                                       (0.05, 0.12, 0.07) if era == 'old' else (0.02, 0.05, 0.16), board=0.12)
+    dw, dh = 1.5, 2.6
+    box('shop_doorhole', (x, FY + 0.12, dh / 2), (dw, 0.2, dh), M.flat('st_dark', (0.012, 0.012, 0.014), 0.9))
+    for sx in (-1, 1):
+        o = box(f'shop_door{"L" if sx < 0 else "R"}', (x + sx * dw / 4, FY + 0.02, dh / 2), (dw / 2 - 0.02, 0.07, dh - 0.02), door_m, 0.008)
+        o['door_hinge_x'] = x + sx * dw / 2   # hinge on the outer edge (S10 door opens)
+        for k in range(3): box('door_panel', (x + sx * dw / 4, FY - 0.025, 0.45 + k * 0.8), (dw / 2 - 0.22, 0.02, 0.6), door_m, 0.006)
+    box('shop_knocker', (x + 0.18, FY - 0.04, 1.35), (0.05, 0.04, 0.14), M.flat('st_brass', (0.55, 0.38, 0.12), 0.35, 1.0))
+    # stone surround with an arch-like lintel
+    for sx in (-1, 1): box('shop_jamb', (x + sx * (dw / 2 + 0.12), FY - 0.06, dh / 2 + 0.1), (0.24, 0.14, dh + 0.2), frame_m, 0.015)
+    box('shop_lintel', (x, FY - 0.07, dh + 0.25), (dw + 0.6, 0.16, 0.3), frame_m, 0.015)
+    box('shop_step', (x, FY - 0.25, 0.06), (dw + 0.7, 0.5, 0.12), frame_m, 0.01)
+    # display window right of the door with goods + warm interior glow
+    wx = x + 2.15; ww, wh = 1.7, 1.6
+    glow = M.emit('st_shopglow', (1.0, 0.72, 0.42), 0.0) if False else M.flat('st_shopin', (0.25, 0.14, 0.06), 0.8)
+    box('shop_win_back', (wx, FY + 0.9, 1.6), (ww, 0.05, 2.2), M.plaster('st_shopwall', (0.40, 0.28, 0.16)))
+    for k in range(3):
+        box('shop_win_shelf', (wx, FY + 0.6, 1.0 + k * 0.5), (ww, 0.4, 0.03), M.planks('st_shelf', (0.22, 0.11, 0.04), axis='X'))
+        for j in range(6):   # goods: sugar cones in blue paper (old) / tart boxes (now)
+            gx = wx - ww / 2 + 0.15 + j * (ww - 0.3) / 5
+            if era == 'old':
+                o = cyl('sugarcone', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.16), 0.07, 0.3, M.cloth('st_bluepaper', (0.03, 0.08, 0.30)), 16, r2=0.0)
+                cyl('sugarcone_tip', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.29), 0.032, 0.05, M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7), 12, r2=0.0)
+            else:
+                box('tartbox', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.06), (0.2, 0.2, 0.1), M.flat('st_box', (0.80, 0.78, 0.72), 0.6), 0.005)
+    box('shop_glass', (wx, FY - 0.0, 1.55), (ww, 0.015, wh), M.glass_dark('st_shopglass'))
+    for sx in (-1, 1): box('shop_wjamb', (wx + sx * (ww / 2 + 0.08), FY - 0.05, 1.55), (0.16, 0.12, wh + 0.2), frame_m, 0.01)
+    box('shop_wsill', (wx, FY - 0.1, 0.70), (ww + 0.35, 0.22, 0.08), frame_m, 0.01)
+    box('shop_wlintel', (wx, FY - 0.06, 2.45), (ww + 0.35, 0.14, 0.2), frame_m, 0.01)
+    box('shop_riser', (wx, FY - 0.03, 0.36), (ww + 0.2, 0.08, 0.68), door_m, 0.006)
+    # sign board over door + window
+    sign_m = M.planks('st_sign', (0.30, 0.22, 0.10) if era == 'old' else (0.02, 0.05, 0.18), board=0.2, axis='X')
+    box('shop_sign', (x + 1.1, FY - 0.12, 3.0), (4.4, 0.06, 0.5), sign_m, 0.01)
+    word = 'AÇÚCAR' if era == 'old' else 'PASTELARIA'
+    text(word, (x + 1.1, FY - 0.16, 3.0), 0.36, M.flat('st_signink', (0.85, 0.70, 0.25) if era == 'old' else (0.90, 0.90, 0.86), 0.4, 0.3 if era == 'old' else 0.0), name='shop_word', extrude=0.008)
+    # warm interior light behind the window (lit in the dusk variant / visible glow)
+    ld = bpy.data.lights.new('ST_shopglow', 'AREA'); ld.energy = glow_E; ld.color = (1.0, 0.72, 0.42); ld.size = 1.4
+    lo = bpy.data.objects.new('ST_shopglow', ld); lo.location = (wx, FY + 0.5, 2.2); lo.rotation_euler = (math.radians(90), 0, 0); link(lo, coll('LIGHTS'))
+    if era == 'now':   # blue awning
+        aw = M.cloth('st_awning', (0.02, 0.08, 0.30))
+        me = bpy.data.meshes.new('awning'); vs = [(-2.6, 0, 0), (2.6, 0, 0), (2.6, -1.3, -0.55), (-2.6, -1.3, -0.55)]
+        me.from_pydata(vs, [], [(0, 1, 2, 3)]); o = bpy.data.objects.new('awning', me); o.location = (x + 1.1, FY - 0.15, 3.45)
+        me.materials.append(aw); link(o); o.modifiers.new('sol', 'SOLIDIFY').thickness = 0.02
+        box('awning_valance', (x + 1.1, FY - 1.45, 2.80), (5.2, 0.02, 0.22), aw)
+    return frame_m
+
+def sack(loc, rnd, m):
+    o = cyl('sack', (loc[0], loc[1], loc[2] + 0.32), 0.24, 0.62, m, 20)
+    o.scale = (1.0, rnd.uniform(0.8, 0.95), 1.0); o.rotation_euler[2] = rnd.uniform(0, 3)
+    sd = o.modifiers.new('fat', 'CAST'); sd.factor = 0.55; sd.cast_type = 'SPHERE'
+    sub = o.modifiers.new('sub', 'SUBSURF'); sub.levels = 2; sub.render_levels = 2
+    me = o.data; bm = bmesh.new(); bm.from_mesh(me)
+    for v in bm.verts:
+        if v.co.z > 0.25: v.co.x *= 0.55; v.co.y *= 0.55
+    bm.to_mesh(me); bm.free()
+    return o
+
+def barrel(loc, m, hoop_m, h=0.9, r=0.30):
+    prof = [(r * 0.86, 0), (r * 0.95, h * 0.2), (r, h * 0.5), (r * 0.95, h * 0.8), (r * 0.86, h)]
+    o = lathe('barrel', prof, loc, m)
+    for z in (0.1, 0.3, 0.7, 0.9):
+        rr = r * (0.88 + 0.12 * (1 - abs(z - 0.5) * 2) ** 0.7) + 0.006
+        cyl('hoop', (loc[0], loc[1], loc[2] + z * h), rr, 0.04, hoop_m, 28)
+    return o
+
+def boat(loc, length=7.0, beam=2.2, rgb=(0.35, 0.06, 0.04), rz=0.0, seed=0, sail=True):
+    """own-built Tagus-style cargo boat: lofted hull, gunwale, mast with furled sail. origin = waterline amidships."""
+    rnd = random.Random(seed); hull_m = M.planks(f'st_hull{seed}', rgb, board=0.16, axis='Y'); trim = M.planks('st_hulltrim', (0.55, 0.45, 0.25), board=0.2, axis='Y')
+    me = bpy.data.meshes.new('boat'); bm = bmesh.new(); rings = []; NS, NR = 12, 10
+    for i in range(NS):
+        t = i / (NS - 1); y = (t - 0.5) * length
+        w = beam / 2 * math.sin(math.pi * (0.08 + 0.84 * t)) ** 0.7
+        sheer = 0.7 + 0.5 * (abs(t - 0.5) * 2) ** 2; keel = -0.5
+        ring = []
+        for j in range(NR + 1):
+            a = math.pi * j / NR; sx = -math.cos(a); sz = math.sin(a)
+            ring.append(bm.verts.new((sx * w, y, sheer - sz * (sheer - keel))))
+        rings.append(ring)
+    for a, b in zip(rings[:-1], rings[1:]):
+        for j in range(NR): bm.faces.new((a[j], a[j + 1], b[j + 1], b[j]))
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    o = bpy.data.objects.new('boat_hull', me); me.materials.append(hull_m); link(o)
+    sol = o.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = 0.06
+    parts = [o]
+    parts.append(box('boat_deck', (0, 0, 0.62), (beam * 0.8, length * 0.75, 0.04), trim))
+    if sail:
+        parts.append(cyl('boat_mast', (0, length * 0.12, 3.3), 0.07, 5.6, trim, 12))
+        parts.append(cyl('boat_yard', (0, length * 0.12, 4.6), 0.045, 4.4, trim, 10, rot=(0, math.radians(90), math.radians(rnd.uniform(-25, 25)))))
+        s = cyl('boat_sail', (0, length * 0.12, 4.45), 0.16, 3.6, M.cloth('st_sail', (0.75, 0.66, 0.50)), 14, rot=(0, math.radians(90), parts[-1].rotation_euler[2]))
+        s.scale = (1.0, 1.25, 1.0); parts.append(s)
+    host = bpy.data.objects.new('boat', None); link(host)
+    for p in parts: p.parent = host
+    host.location = loc; host.rotation_euler[2] = rz
+    return host
+
+def lantern(name, loc, E, wall_y=None):
+    """wall bracket oil lantern: iron arm, glass box, candle emitter + point light (+ _CHR twin). rule 719 halo via bloom."""
+    iron = M.flat('st_iron', (0.03, 0.03, 0.03), 0.5, 0.6)
+    x, y, z = loc
+    if wall_y is not None: box(f'{name}_arm', (x, (wall_y + y) / 2, z + 0.32), (0.04, abs(wall_y - y), 0.04), iron)
+    box(f'{name}_cap', (x, y, z + 0.27), (0.24, 0.24, 0.05), iron)
+    for sx in (-1, 1):
+        for sy in (-1, 1): box(f'{name}_post', (x + sx * 0.1, y + sy * 0.1, z + 0.05), (0.02, 0.02, 0.42), iron)
+    on = E > 0
+    gm = M.emit('st_flame_on' if on else 'st_flame_off', (1.0, 0.62, 0.25), 12.0 if on else 0.0)
+    cyl(f'{name}_flame', (x, y, z + 0.02), 0.03, 0.10, gm, 10)
+    pane = M.flat('st_lanternglass', (0.9, 0.85, 0.7), 0.1)
+    ld = bpy.data.lights.new(name, 'POINT'); ld.energy = E; ld.color = (1.0, 0.62, 0.30); ld.shadow_soft_size = 0.05
+    lo = bpy.data.objects.new(name, ld); lo.location = (x, y, z + 0.03); link(lo, coll('LIGHTS'))
+    return lo
+
+# ---------------------------------------------------------------- the set
+def build(variant):
+    global SET
+    V = VARIANTS[variant]; rnd = random.Random(7)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.render.fps = 30
+    sc.render.resolution_x, sc.render.resolution_y = 1440, 2560
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'
+    sc.cycles.samples = 64; sc.cycles.use_denoising = True; sc.cycles.transparent_max_bounces = 48
+    sc['set_name'] = 'STREET'; sc['set_variant'] = variant
+    SET = coll('SET_STREET'); coll('LIGHTS'); coll('MARKS'); coll('FX')
+    for n in ('LL_chr_only', 'LL_chr_cards', 'LL_twins'): coll(n)   # assembly fills these with the cast (rvk7 convention)
+    era = V['era']
+    wall_cols = [(0.78, 0.55, 0.30), (0.80, 0.68, 0.48), (0.70, 0.38, 0.32), (0.82, 0.78, 0.68), (0.55, 0.62, 0.55), (0.78, 0.60, 0.42)]
+    frame_m = M.stone('st_lime'); shutter_m = M.planks('st_shutter', (0.06, 0.16, 0.10), board=0.09)
+    roof_m = M.tiles_roof('st_roof'); iron_m = M.flat('st_iron', (0.03, 0.03, 0.03), 0.5, 0.6)
+    # street, pavement, curb, quay
+    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.cobbles('st_setts'))
+    box('pavement', (0, (1.6 + FY) / 2, 0.02), (80, FY - 1.6 + 0.01, 0.12),
+        M.cobbles('st_calcada', (0.70, 0.68, 0.62), (0.58, 0.56, 0.50), (0.25, 0.24, 0.22), 0.08) if era == 'old' else M.azulejo('st_calcada_now', (0.04, 0.04, 0.05), (0.78, 0.77, 0.72), 0.4))
+    box('curb', (0, 1.6, 0.04), (80, 0.18, 0.16), frame_m, 0.02)
+    box('quay_coping', (0, -3.8, -0.02), (80, 0.6, 0.2), frame_m, 0.02)
+    box('quay_wall', (0, -4.15, -0.75), (80, 0.3, 1.5), M.stone('st_quaystone', (0.42, 0.40, 0.35)), 0.0)
+    w = box('river', (0, -60, -1.0), (400, 112, 0.02), M.water()); FX.water_sparkle(w.data.materials[0]) if 'sparkle' in V['fx'] else None
+    box('farbank', (0, -230, 6), (900, 10, 14), M.plaster('st_farbank', (0.30, 0.38, 0.30)))   # haze makes it a soft band
+    for k in range(40):   # far bank houses: tiny pale boxes (read as a town across the river under haze)
+        fx = rnd.uniform(-300, 300); box('farhouse', (fx, -222, rnd.uniform(9, 16)), (rnd.uniform(4, 9), 4, rnd.uniform(3, 6)), M.plaster('st_farhouse', (0.75, 0.72, 0.65)))
+    # facades: run of buildings, the shop at x=0
+    # shop building spans x -2.6..4.8 (door at 0, window at 2.15); others fill left and right
+    spans = [(-2.6, 7.4)]; x = -2.6
+    while x > -30: wb = rnd.choice((5.2, 6.0, 6.8)); spans.insert(0, (x - wb, wb)); x -= wb
+    x = 4.8
+    while x < 32: wb = rnd.choice((5.2, 6.0, 6.8, 7.4)); spans.append((x, wb)); x += wb
+    for i, (xs, wbld) in enumerate(spans):
+        floors = 4 if xs == -2.6 else rnd.choice((3, 4, 4, 5))
+        wm = M.plaster(f'st_wall{i % len(wall_cols)}', wall_cols[i % len(wall_cols)])
+        if era == 'now' and i % 3 == 1 and xs != -2.6: wm = M.azulejo(f'st_tilewall{i}', tile=0.15)
+        if era == 'now' and xs == -2.6: wm = M.azulejo('st_shoptiles', tile=0.15)
+        building(xs, wbld, floors, wm, frame_m, shutter_m, roof_m, iron_m, rnd, name=f'bld{i}')
+        if xs != -2.6:   # other ground floors: plain doors
+            nd = max(1, int(wbld / 2.4))
+            for k in range(nd):
+                gx = xs + (k + 0.5) * wbld / nd
+                box('gf_door', (gx, FY + 0.02, 1.15), (1.0, 0.06, 2.3), M.planks(f'st_gfdoor{(i + k) % 3}', ((0.06, 0.12, 0.08), (0.25, 0.10, 0.05), (0.03, 0.06, 0.16))[(i + k) % 3], board=0.1), 0.006)
+                for sx in (-1, 1): box('gf_jamb', (gx + sx * 0.6, FY - 0.05, 1.2), (0.2, 0.12, 2.5), frame_m, 0.01)
+                box('gf_lintel', (gx, FY - 0.06, 2.5), (1.4, 0.14, 0.2), frame_m, 0.01)
+    shopfront(0.0, era, rnd, V['shopglow'])
+    # ---- dressing (Rick: 12 props per frame, foreground occluders)
+    sackm = M.cloth('st_sacking', (0.55, 0.44, 0.28)); wood = M.planks('st_barrelwood', (0.28, 0.15, 0.06), board=0.11)
+    hoop = M.flat('st_hoop', (0.05, 0.05, 0.05), 0.5, 0.7)
+    for (sx, sy) in ((-2.0, 2.15), (-1.55, 2.25), (-1.8, 1.85), (2.6, 2.0), (3.05, 2.15)):
+        sack((sx, sy, 0.08), rnd, sackm)
+    for (bx, by) in ((4.0, 2.05), (4.7, 2.2), (-3.2, 2.1)): barrel((bx, by, 0.08), wood, hoop)
+    if era == 'old':   # trestle table with sugar cones (MARK_table), hand cart, quay bollards + rope, crates
+        tm = M.planks('st_table', (0.30, 0.17, 0.07), axis='X')
+        box('table_top', (-5.0, 2.0, 0.85), (1.6, 0.7, 0.05), tm, 0.006)
+        for sx in (-1, 1):
+            for sy in (-1, 1): box('table_leg', (-5.0 + sx * 0.7, 2.0 + sy * 0.28, 0.45), (0.05, 0.05, 0.8), tm)
+        for k in range(5):
+            cyl('cone', (-5.6 + k * 0.3, 2.0, 1.05), 0.08, 0.36, M.cloth('st_bluepaper', (0.03, 0.08, 0.30)), 16, r2=0.0)
+        empty('MARK_table', (-5.0, 2.0, 0.875))
+        # hand cart on the street edge
+        cm = M.planks('st_cart', (0.32, 0.20, 0.09), axis='Y')
+        box('cart_bed', (-9.0, 0.6, 0.75), (1.1, 1.8, 0.08), cm, 0.008)
+        for sy in (-1, 1): box('cart_side', (-9.0 + sy * 0.55, 0.6, 0.92), (0.05, 1.8, 0.3), cm, 0.006)
+        for sx in (-1, 1): cyl('cart_wheel', (-9.0 + sx * 0.62, 0.9, 0.48), 0.48, 0.07, cm, 24, rot=(0, math.radians(90), 0))
+        box('cart_shaft', (-9.0, -0.6, 0.65), (0.6, 1.3, 0.05), cm)
+        sack((-9.1, 0.4, 0.8), rnd, sackm); sack((-8.85, 0.95, 0.8), rnd, sackm)
+        empty('MARK_cart', (-9.0, 0.6, 0.8))
+    else:   # NOW: tram rails, cafe table, bins? (keep it generic), queue posts
+        for ry in (-0.8, 0.6):
+            for o in (-0.36, 0.36): box('rail', (0, ry + o, 0.005), (80, 0.07, 0.02), M.flat('st_rail', (0.30, 0.30, 0.31), 0.25, 1.0))
+        tm = M.flat('st_cafe', (0.05, 0.05, 0.05), 0.4, 0.8)
+        for k, cx in enumerate((-5.5, -7.2)):
+            cyl('cafe_top', (cx, 2.0, 0.75), 0.35, 0.03, M.flat('st_marble', (0.80, 0.79, 0.76), 0.25), 24); cyl('cafe_leg', (cx, 2.0, 0.37), 0.03, 0.74, tm, 10)
+    for k in range(7):   # quay bollards + rope coils (foreground occluders for reverse/low shots)
+        bx = -24 + k * 8 + rnd.uniform(-0.8, 0.8)
+        lathe('bollard', [(0.16, 0), (0.18, 0.1), (0.14, 0.45), (0.2, 0.55), (0.2, 0.62), (0.0, 0.64)], (bx, -3.65, 0.08), iron_m)
+    for k in range(4):
+        cx = -12 + k * 6.5
+        rope = bpy.data.curves.new('rope', 'CURVE'); rope.dimensions = '3D'; rope.bevel_depth = 0.022; sp = rope.splines.new('POLY')
+        pts = []
+        for L_ in range(2):
+            for j in range(5 * 32):
+                t = j / 160; a = t * 5 * 2 * math.pi; r = 0.12 + 0.2 * (t if L_ % 2 == 0 else 1 - t); pts.append((math.cos(a) * r, math.sin(a) * r, 0.025 + L_ * 0.04))
+        sp.points.add(len(pts) - 1)
+        for p, (x, y, z) in zip(sp.points, pts): p.co = (x, y, z, 1)
+        ro = bpy.data.objects.new('ropecoil', rope); ro.location = (cx, -3.2, 0.0); rope.materials.append(M.cloth('st_rope', (0.50, 0.38, 0.22))); link(ro)
+    if era == 'old':
+        for k, (bx, by, rz, c) in enumerate(((-10, -8.5, 0.15, (0.35, 0.06, 0.04)), (2.5, -9.5, -0.1, (0.10, 0.16, 0.25)), (15, -8.8, 0.05, (0.30, 0.20, 0.06)))):
+            boat((bx, by, -1.0), rz=math.pi / 2 + rz, rgb=c, seed=k)
+    else:
+        boat((6, -12, -1.0), rz=math.pi / 2, rgb=(0.85, 0.85, 0.82), seed=9, sail=False)
+    # crates on the quay
+    cm = M.planks('st_crate', (0.40, 0.26, 0.12), board=0.1)
+    for k, (cx, cy) in enumerate(((-6.5, -3.0), (-6.0, -2.95), (7.5, -3.05))):
+        box('crate', (cx, cy, 0.30), (0.62, 0.5, 0.5), cm, 0.012)
+    # street lanterns on wall brackets (lit only at dusk)
+    lan = []
+    for k, lx in enumerate((-6.0, 3.4, 12.0)):
+        lan.append(lantern(f'ST_lantern{k}', (lx, FY - 0.55, 3.0), V['lanterns'], wall_y=FY))
+    # ---- light: sky world, sun, fill; _CHR twins for the character light linking (rvk7 convention)
+    import rickset as RS
+    sun_dir = Vector(V['sun_pos']).normalized()   # direction TO the sun
+    RS.sky_grad(zen=V['sky_zen'], hor=V['sky_hor'], strength=V['sky_S'], sun_glow=(sun_dir, 0.6))
+    sd = bpy.data.lights.new('ST_sun', 'SUN'); sd.energy = V['sun_E']; sd.color = V['sun_rgb']; sd.angle = math.radians(1.2)
+    so = bpy.data.objects.new('ST_sun', sd); link(so, coll('LIGHTS'))
+    so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()
+    fd = bpy.data.lights.new('ST_fill', 'AREA'); fd.energy = V['fill_E'] * 20; fd.color = V['fill_rgb']; fd.size = 30
+    fo = bpy.data.objects.new('ST_fill', fd); fo.location = (0, -25, 12); fo.rotation_euler = (math.radians(70), 0, 0); link(fo, coll('LIGHTS'))
+    fo.data.cycles.cast_shadow = False if hasattr(fo.data, 'cycles') else None
+    for L in [so] + lan + [bpy.data.objects['ST_shopglow']]:
+        if L.data.energy <= 0: continue
+        t = L.copy(); t.data = L.data.copy(); t.name = L.name + '_CHR'; link(t, coll('LIGHTS'))
+        t.hide_render = True   # enabled by lightlink.apply() once the cast is in the blend
+        L['chr_twin'] = t.name
+    # ---- FX
+    fxc = coll('FX')
+    if 'gulls' in V['fx']: FX.birds('fx_gulls', (-30, -14, 9), (30, -10, 11), count=4, coll=fxc)
+    if 'pigeons' in V['fx']: FX.birds('fx_pigeons', (-25, 0, 6), (25, 2, 7.5), count=3, span=0.55, flap_hz=5.0, rgb=(0.45, 0.47, 0.50), period=3.0, coll=fxc, seed=11)
+    if 'dust' in V['fx']: FX.motes('fx_dust', (-14, -3.2, 0.2), (14, FY - 0.2, 3.0), count=900, size=0.008, vel=(0.12, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.92, 0.78), emit=0.05)
+    if 'motes_lantern' in V['fx']:
+        for k, L in enumerate(lan):
+            x, y, z = L.location; FX.motes(f'fx_lmotes{k}', (x - 1.2, y - 1.4, z - 1.6), (x + 1.2, y + 0.4, z + 0.6), count=160, size=0.006, coll=fxc, rgb=(1.0, 0.8, 0.5), emit=0.4, seed=20 + k)
+    sc.cycles.volume_bounces = 0
+    # aerial haze: a local volume slab over the river only (a world volume would black out the sky)
+    hz = box('fx_haze', (0, -120, 10), (900, 220, 40), M.flat('st_hazedummy', (1, 1, 1)), c=fxc)
+    hm = bpy.data.materials.new('st_haze'); hm.use_nodes = True; hN = hm.node_tree.nodes; hN.remove(hN['Principled BSDF'])
+    hv = hN.new('ShaderNodeVolumeScatter'); hv.inputs['Density'].default_value = 0.006 if variant != 'QUEUE_DUSK' else 0.008
+    hv.inputs['Color'].default_value = (0.80, 0.86, 0.95, 1) if variant != 'QUEUE_DUSK' else (0.75, 0.55, 0.60, 1)
+    hm.node_tree.links.new(hv.outputs[0], hN['Material Output'].inputs['Volume']); hz.data.materials[0] = hm; hz.visible_shadow = False
+    # ---- marks + suggested cameras
+    empty('MARK_shopdoor', (0, FY - 0.35, 0.08)); empty('MARK_walk_start', (-8.0, 1.0, 0.08)); empty('MARK_walk_end', (-0.9, 1.0, 0.08))
+    for k in range(12): empty(f'MARK_queue_{k}', (0.9 + k * 0.75, 1.2 + (0.25 if k % 2 else 0.0), 0.08))
+    cams = {
+        'CAM_wide_front': ((0.5, -3.2, 1.5), (86, 0, 0), 20),
+        'CAM_truck_S08': ((-5.5, -2.8, 1.35), (88, 0, -8), 24),
+        'CAM_door_close': ((0.9, -0.3, 1.45), (86, 0, 18), 35),
+        'CAM_reverse_river': ((1.0, 2.0, 1.6), (85, 0, 180), 24),
+    }
+    for n, (loc, rot, lens) in cams.items():
+        cd = bpy.data.cameras.new(n); cd.lens = lens; cd.sensor_width = 36
+        co = bpy.data.objects.new(n, cd); co.location = loc; co.rotation_euler = tuple(math.radians(a) for a in rot); link(co, coll('MARKS'))
+    sc.camera = bpy.data.objects['CAM_wide_front']
+    # light-linking collections hold the receivers; give the set ONE dummy so empty INCLUDE never lights the set
+    return sc
+
+def still(out, cam, pct=25, spp=16):
+    sc = bpy.context.scene; sc.camera = bpy.data.objects[cam]; sc.render.resolution_percentage = pct; sc.cycles.samples = spp
+    sc.render.filepath = out; bpy.ops.render.render(write_still=True)
+
+if __name__ == '__main__':
+    a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    variant, outb = a[0], a[1]
+    build(variant)
+    bpy.ops.wm.save_as_mainfile(filepath=outb)
+    if '--still' in a:
+        i = a.index('--still'); fr = int(os.environ.get('FRAME', '30')); bpy.context.scene.frame_set(fr)
+        for cam in a[i + 2].split(','):
+            still(a[i + 1].replace('.png', f'_{cam}.png'), cam, int(a[i + 3]), int(a[i + 4]))
+    print('STREET_OK', variant, outb)

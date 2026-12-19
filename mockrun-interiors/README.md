@@ -1,0 +1,33 @@
+# mockrun-interiors (track S2, mock run 2026-12-19): Lisbon bakery INTERIOR sets SHOP / PAY / VAULT
+
+Branch vellorz/mvp-media `claude/project-thread-27tbj3`. Blender 4.2 (PC 4.2.23; cloud `bpy==4.2.0` in a python3.11 venv). Needs `envfx.py` from track S
+(vellorz/mvp-media `claude/project-thread-occupu` mockrun-sets/): set `S_KIT=<that folder>`.
+
+| File | What |
+|---|---|
+| bakery.py | `python bakery.py SHOP|PAY|VAULT out.blend` (PC: `blender -b -P bakery.py -- PAY out.blend`). Builds the set, lights, env FX, marks, camera stations. |
+| mats.py | procedural semi-real surfaces (plaster, terracotta, Lisbon azulejo dado, brick + soot, limestone, wood grain, iron/brass/tin/copper, burlap, tart custard with black spots, flame). Uses a Poly Haven scan instead when `PH_CACHE` holds it on disk (PC D:\AI\polyhaven; layout `tex/<id>/diff_*`), no network. |
+| s2check.py | `python s2check.py X.blend [CAM ...]`: POSTER check (whole poster incl. frame + mat border inside the 9:16 frame with 2 % margin, 49 rays from the lens unoccluded, height share) on S25_END by default + SET LINT (>=1 `_CHR` key, env FX present, no plain untextured mesh, front wall camera-invisible). Exit 1 on FAIL. |
+| still.py | cloud CPU preview still: `python still.py X.blend CAM out.png [PCT SPP FRAME]` (points the steam cards at CAM). |
+
+## What each set holds
+- **SHOP** (S10, S11, S19, S21): 7 x 6 x 3.4 m. Whitewashed plaster over a blue-white azulejo dado + rail, terracotta floor, beamed ceiling. Back: counter (panelled oak, dark top, tray of burnt-spot tarts, jar, ledger, brass scale), shelf runs (sugar cones in blue paper, glazed jars, copper), copper pans on a rail. Left: brick dome oven with arched mouth, sooty chamber, embers + 6 licking flames (driver-animated), tray of tarts INSIDE the oven (S11 paddle pull), paddle + log pile, cooling tray with steam. Centre: work table (flour, bowl of cream, 5 eggs, whisk, rolling pin, tart tins with dough + empty). Right: window (mullions, sill, sky card, facade across the street), sacks + barrels. Hanging brass oil lamp.
+- **PAY** (S25): same shop, warm low late-day sun across to the back wall, and the framed Lisbon poster (0.82 x 1.23 m + mat + oak frame) centred behind the counter. `POSTER=` path (default lead/poster 1x; use the 4x file on the PC for 1440x2560).
+- **VAULT** (S20): 2.6 m stone room, strapped oak door with lock plate + keyhole + ring (hinge pivot `S2_vault_door_pv`), table with iron recipe box (lid pivot `S2_ironbox_lid_pv`, brass hasp + padlock), folded recipe paper, ledger shelf, lantern on the table (warm pool, volume halo, motes), cold fill.
+- **S19 new ovens**: collection `S2_S19_new_ovens` (hidden): two square brick ovens on iron wheels, door pivots `S2_bigoven{1,2}_door_pv` (rotate Z), fire lights `*_fire_CHR_S19` (rename to `*_fire_CHR` in the S19 shot so lightonchar uses them).
+
+## Lights (rule 723: key lights end with `_CHR`)
+SHOP: `S2_SHOP_window_sun_CHR` (sun through the window, cool-warm), `S2_oven_fire_CHR` (orange, flicker), `S2_oil_lamp_CHR` (warm, flicker). Fills: window area fill, ceiling bounce, oven inner fire. PAY: `S2_PAY_window_sun_CHR` low and warm + poster picture light. VAULT: `S2_vault_lantern_CHR` (flicker) + cold fill.
+All flicker / flame motion = drivers on frame (no keys, no caches): any frame renders on its own.
+
+## Env FX (envfx.py from track S)
+Flour motes only along the window sun shaft (rule 719), sun-beam volume (`BEAMDEN`), steam off the cooling tray and the counter tray, oven smoke wisp, heat shimmer card over the oven mouth (refractive, 4D noise), vault motes + lantern halo. Steam/smoke cards face `S2_FX_FACE`, an empty that copies the rotation of the camera in its `follow_cam` constraint: set that target to each shot camera.
+
+## Marks + camera stations
+Empties `S2_MARK_*` (monk_table, monk_oven, counter_server, counter_customer, vault_shopman, vault_door_in, vault_keyhole). Cameras `S2_CAM_S10_A`, `S10_B_topdown`, `S11`, `S19`, `S21`, `WIDE`, `S25_A`, `S25_END`, `S20_A`, `S20_B`, `S20_KEY` are starting stations; track K owns the moves.
+
+## Env knobs
+SPP, RW/RH, EXPO (shop), VEXPO (vault), SUNW, BEAMW, BEAMDEN, MOTES, BOUNCEW, FIREW, FIREEM, LANTERN_W, VFILL, HALODEN, POSTER, POSTER_EMIT, PH_CACHE, S2_SCAN.
+
+## Status (see WORKBOARD S2 RESUME block)
+v1 sets build + pass s2check (poster S25_END: inside, 0/49 occluded, 54 % of frame height). Cloud preview stills in stills/. Open: fire mouth reads near-white at low res (tune FIREEM on a PC still), sun-beam volume faint in previews, scanned textures on the PC (PH_CACHE) not yet tried, Astra Rick-interior measurements (astra/) pending to tune density/light bands.

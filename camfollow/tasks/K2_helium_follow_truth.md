@@ -9,3 +9,4 @@ For EACH image answer, from the pictures only:
   one-line reason
 Output: camfollow/tasks/K2_REPORT.json (list of 30 objects with id + the fields) and a 10-line K2_REPORT.md summary (counts per camera class). Do not open any other file in camfollow/tasks/ (no answer keys). Commit on a new branch claude/k2-helium from claude/project-thread-nomqq7 and push.
 Purpose: ground truth to measure rickfollow.py's follow detector precision/recall (rule 698 check of the check).
+CHECKPOINTS (owner, Dec 19 22:48Z: usage may run out; work resumes later): write results, method and partial outputs to disk as you go; keep a running PROGRESS file (camfollow/tasks/<id>_PROGRESS.md: done / in progress / next / file paths) and commit + push to your branch after every finished sub-step and at least every 30 minutes. A restarted worker reads PROGRESS first and continues from it, never redoes finished items.

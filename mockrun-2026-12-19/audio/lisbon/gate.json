@@ -1,0 +1,110 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "name": "L1 integrated LUFS",
+   "value": "-14.0",
+   "pass_": true,
+   "gate": "-14.0 +-0.5"
+  },
+  {
+   "name": "L2 true peak dBTP",
+   "value": "-2.28",
+   "pass_": true,
+   "gate": "<= -1.0"
+  },
+  {
+   "name": "L3 3s spread p10-p90 LU",
+   "value": "1.09",
+   "pass_": true,
+   "gate": "<= 2.7"
+  },
+  {
+   "name": "L4 loudest 3s over I LU",
+   "value": "1.1",
+   "pass_": true,
+   "gate": "<= 3.0"
+  },
+  {
+   "name": "L5 last 3s vs I LU",
+   "value": "0.23",
+   "pass_": true,
+   "gate": ">= -1.75"
+  },
+  {
+   "name": "W1 side-mid dB",
+   "value": "-30.26",
+   "pass_": true,
+   "gate": "-32.4..-27.0"
+  },
+  {
+   "name": "S1 contacts with SFX",
+   "value": "35/35",
+   "pass_": true,
+   "gate": "all"
+  },
+  {
+   "name": "S2 sync within +-1 f",
+   "value": "100% (median |d| 0.00 f, n=35)",
+   "pass_": true,
+   "gate": ">=90 %, med<=1 f"
+  },
+  {
+   "name": "S3 SFX on plain cuts",
+   "value": "0",
+   "pass_": true,
+   "gate": "0"
+  },
+  {
+   "name": "S4 contact SFX per min",
+   "value": "31.3",
+   "pass_": true,
+   "gate": "18-30 (warn)"
+  },
+  {
+   "name": "S5 SFX >= 8.5 dB under VO (400 ms)",
+   "value": "35/35",
+   "pass_": true,
+   "gate": "all"
+  },
+  {
+   "name": "B1 VO minus bed dB",
+   "value": "20.8",
+   "pass_": true,
+   "gate": "17.40-21.41"
+  },
+  {
+   "name": "B2 bed range p5-p95 dB",
+   "value": "14.47",
+   "pass_": true,
+   "gate": "8.05-14.53"
+  },
+  {
+   "name": "B3 strong onsets /10 s",
+   "value": "7.61",
+   "pass_": true,
+   "gate": "6.47-8.04 (warn)"
+  },
+  {
+   "name": "B4 longest unplanned bed gap s",
+   "value": "0.3",
+   "pass_": true,
+   "gate": "< 1.0"
+  },
+  {
+   "name": "K1 key m1_lis_d.mp3",
+   "value": "67% minor (Dmaj)",
+   "pass_": true,
+   "gate": ">= 67 % windows minor"
+  },
+  {
+   "name": "K1 key m2_lis_b.mp3",
+   "value": "100% minor (Dmin)",
+   "pass_": true,
+   "gate": ">= 67 % windows minor"
+  }
+ ],
+ "warn": [
+  "S4 density 31.3/min outside 18-30"
+ ]
+}

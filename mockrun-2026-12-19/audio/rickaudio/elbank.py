@@ -19,7 +19,11 @@ def prep(path, group=None):
     b = 480; n = len(y) // b; r = 20 * np.log10(np.sqrt((y[:n * b].reshape(n, b) ** 2).mean(1)) + 1e-9); k = int(np.argmax(r))
     on = next(i for i in range(n) if r[i] > r[k] - 20); y = y[max(0, on * b - 240):][:int(CAP.get(group, 1.0) * SR)].copy()
     f = min(int(0.4 * len(y)), 4800) if group else min(2400, len(y) // 4); y[-f:] *= np.linspace(1, 0, f) ** 2
+    if group in TILT_GROUPS:   # tone match: pick the high-pass that brings centroid + <250 Hz share closest to Rick's class median
+        best = min(((dist(z, group), hz, z) for hz, z in [(0, y)] + [(hz, ss.sosfilt(ss.butter(2, hz, 'hp', fs=SR, output='sos'), y)) for hz in HP_STEPS]), key=lambda t: t[0])
+        y = best[2] * (np.max(np.abs(y)) / (np.max(np.abs(best[2])) + 1e-9))
     return y
+TILT_GROUPS = ('foley',); HP_STEPS = (150, 300, 500, 800, 1200)   # EL foley takes measured 4-7 MAD darker than Rick; foley-only tilt: Lisbon 8.12 -> 7.70, bench 7.28 unchanged; click tilt made both worse
 def dist(y, g):
     f, P = ss.welch(y, SR, nperseg=min(2048, len(y))); P = P + 1e-20
     c = np.log((f * P).sum() / P.sum()); lo = P[f < 250].sum() / P.sum()

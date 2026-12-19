@@ -1,0 +1,10 @@
+{"vo": "/mnt/project-files/mock-run-2026-12-19/lead/vo/take1_final.wav",
+ "length_s": 67.0,
+ "sfx_edl": "plan/sfx_edl.json",
+ "sfx_bank": "/home/user/audio_work/bank",
+ "cues": [
+  {"file": "/home/user/audio_work/music/m1_lis_d.mp3", "t0": 0.0, "t1": 52.2, "src_in": 0.0},
+  {"file": "/home/user/audio_work/music/m2_lis_b.mp3", "t0": 52.2, "t1": 67.0, "src_in": 0.0}
+ ],
+ "dropouts": [{"t0": 51.9, "t1": 52.3}]
+}

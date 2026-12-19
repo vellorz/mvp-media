@@ -16,3 +16,9 @@ SFX distance: 7.28 new mixer vs 9.39 shipped CC0 (round-2 EL one-off 6.47). Bed 
 
 Music key check (rule 702): naming the scale and chord loop in the prompt is what makes takes minor (m1c 100 % D minor, m2a 100 % E minor; un-named prompts 22-60 %).
 `lisbon/`: SFX plan for the Lisbon story (35 events, 30.3/min, 21 prompt keys).
+
+## 22:55 update
+- mixer: bed width is now calibrated per mix to Rick's median side-mid (-30.2 dB) unless `bed_width` is set. Fixed 0.6 gave -30.05 on the bench but -33.2 (W1 FAIL) on Lisbon, whose EL cues are narrower. Auto: bench -30.05, Lisbon -30.37.
+- elbank: foley takes get a tone-match high-pass (0/150/300/500/800/1200 Hz, the one closest to Rick's foley centroid + low share). Lisbon SFX distance 8.12 -> 7.70, bench unchanged 7.28. Same on clicks made both worse, so it is foley only.
+- Lisbon draft mix (locked VO take1_final, rough pre-VO contact times): AUDIOGATE PASS, -14.0 LUFS, tp -2.3, W1 -30.4, S1 35/35, S2 100 %, S5 35/35, B1 20.8, K1 m1 67 % D minor (3rd take; first two 22 % and 56 %), m2 100 % D minor. WARN S4 31.3/min. Main remaining gap: foley/steps/crowd still 4-7 MAD darker and longer than Rick in the mix (music bed in the side channel); A1 worker measures Rick per-class levels to settle it.
+- Music prompt rule (candidate): name the key, the scale and the chord loop ("D minor (D natural minor scale) ... Dm - Gm - A7 - Dm, never major"). Un-named prompts: 22-60 % minor windows; named: 67-100 % (4 of 5 takes passed).

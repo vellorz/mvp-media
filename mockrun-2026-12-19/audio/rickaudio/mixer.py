@@ -11,7 +11,7 @@ then every event auto-trimmed to >= 8.5 dB under VO over its 400 ms (rule 192/70
 Master: -14.0 LUFS integrated, true peak <= -1.5 dBTP (lookahead limiter), last 3 s >= -1.5 LU vs integrated."""
 import sys, os, json, numpy as np, soundfile as sf, pyloudnorm as pyln, scipy.signal as ss
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from measure import load, SR, true_peak_db, loud, vo_minus_bed
+from measure import load, SR, true_peak_db, loud, vo_minus_bed, side_mid_db
 import elbank
 def blk(x, b=4800):
     n = len(x) // b; return 20 * np.log10(np.sqrt((x[:n * b].reshape(n, b) ** 2).mean(1)) + 1e-9)
@@ -55,7 +55,7 @@ def limiter(M, ceil_db=-1.5, look_ms=5, rel_ms=80):
 def mix(plan, out):
     V = load(plan['vo']); N = int(plan.get('length_s', V.shape[1] / SR) * SR); V = np.pad(V, ((0, 0), (0, max(0, N - V.shape[1]))))[:, :N]
     B = build_bed(plan, N)
-    w = plan.get('bed_width', 0.6)   # 0.6 lands the mix side/mid at Rick's median (-30.2 dB, 35 videos) and cut SFX distance 8.5 -> 7.2 on the bench   # mid/side width of the bed (1 = as delivered)
+    w = plan.get('bed_width', 0.6)  # start point; auto width calibration below when bed_width is not set.   # 0.6 lands the mix side/mid at Rick's median (-30.2 dB, 35 videos) and cut SFX distance 8.5 -> 7.2 on the bench   # mid/side width of the bed (1 = as delivered)
     if w != 1.0: Mb, Sb = (B[0] + B[1]) / 2, (B[0] - B[1]) / 2 * w; B = np.stack([Mb + Sb, Mb - Sb])
     act, hop = vo_activity(V)
     vb = blk(V.mean(0), hop); bb = blk(B.mean(0), hop); n = min(len(vb), len(bb)); sp = act[:n]
@@ -99,6 +99,14 @@ def mix(plan, out):
     for it in range(3):
         cur = vo_minus_bed(V.mean(0), B.mean(0) + S.mean(0)); B *= 10 ** ((cur - tgt) / 20)
         if abs(cur - tgt) < 0.2: break
+    # width: steer the bed's side channel so the mix side-mid lands on Rick's median (-30.2 dB, 35 mixes; W1 band p10-p90 -32.4..-27.0).
+    # A fixed bed_width (0.6) hit -30.05 on the Reykjavik bench but -33.2 on Lisbon (narrower EL cues), so it is calibrated per mix unless bed_width is given.
+    if 'bed_width' not in plan:
+        wt = plan.get('width_target_db', -30.2)
+        for it in range(4):
+            cur = side_mid_db(V + B + S)
+            if abs(cur - wt) < 0.3: break
+            Mb, Sb = (B[0] + B[1]) / 2, (B[0] - B[1]) / 2 * 10 ** ((wt - cur) / 20); B = np.stack([Mb + Sb, Mb - Sb])
     M = V + B + S
     # master: -14 LUFS, TP <= -1.5, end lift
     meter = pyln.Meter(SR)

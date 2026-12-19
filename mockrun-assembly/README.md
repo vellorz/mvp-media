@@ -12,6 +12,12 @@ PC work dir: D:\AI\MVP-render\mockrun\assembly. Hand-off to R: render/QUEUE.md l
 | 3 | walkphase_fix.py, bodyfix.py (per-character seeded profiles, contact hands world-locked) | M | before snaphold |
 | 4 | face/lip passes, bl_facealive, bl_turnsync (ONE yaw per frame), headseat/facefront/v4ink | C | TURNPLAN json from shotspec |
 | 5 | camfollow.apply_plan(camera_plan.json, subjects filled) | K | keys on delta transforms + lens; S25 poster pull is B's (nochain 40-100 %) |
-| 6 | lightonchar_pass.py (rule 723) | S | after face/turn passes |
+| 6 | lightlink.apply(cast_card_objects, shadow_twin_objects) (mockrun-sets/lightlink.py), then lightonchar_pass.py (rule 723, LOC_SHADE=0.45) LAST before render | S | idempotent; re-run after any fix |
 | 7 | nofs, csoff; grips re-keyed LAST (BUILD_ORDER I.3); headpass HP_MODE=fit | M/B | |
 | 8 | gates (all must PASS before R): clipgate, faceclear, blcollide --contacts + handprop, walkphase, bodymotion, turnsync, facealive, facesanity, camfollow_check, lightonchar_check | all | failing shot is not queued |
+
+## Sets (track S note 22:49Z)
+Code on occupu mockrun-sets/: `blender -b -P street.py -- RIVER out.blend` (variants RIVER, QUEUE_DAY, QUEUE_DUSK, NOW); gate.py (GATE) ~90 min; blends later under mockrun-sets/blends/.
+APPEND collections SET_STREET, LIGHTS, FX, MARKS (+ FX_SRC hidden sources). Street along +X, facades y=2.6 facing -Y, shop door x=0
+(shop_doorL/R carry 'door_hinge_x'), MARK_walk_start (-8,1), MARK_walk_end (-0.9,1), MARK_shopdoor, MARK_queue_0..11; suggested cams CAM_truck_*.
+Each key light has a hidden _CHR twin (light linking via lightlink.apply).

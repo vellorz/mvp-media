@@ -18,7 +18,7 @@ from mathutils import Vector, Quaternion, Euler
 a = sys.argv[sys.argv.index('--') + 1:]; PROBE, OUT = a[0], a[1]; CJ = a[2] if len(a) > 2 else None
 E = os.environ.get; O = bpy.data.objects; sc = bpy.context.scene
 DIP = float(E('DIP', .025)); TILT = math.radians(float(E('TILT', 3.0))); ANT = int(E('ANT', 2)); SETTLE = int(E('SETTLE', 6))
-IDLEMAX = int(E('IDLEMAX', 30)); BEAT = int(E('BEAT', 24)); IDLETILT = math.radians(float(E('IDLETILT', 1.2))); MOVE = float(E('MOVE', .012))
+IDLEMAX = int(E('IDLEMAX', 30)); BEAT = int(E('BEAT', 24)); IDLETILT = math.radians(float(E('IDLETILT', 1.2))); MOVE = float(E('MOVE', .012)); FOLGAIN = float(E('FOLGAIN', .22)); FOLMAX = float(E('FOLMAX', .05))
 ONLY = set(filter(None, E('SHOTS', '').split(','))); CHS = set(filter(None, E('CHARS', '').split(',')))
 P = json.load(open(PROBE)); SH = P['shots']
 # PER-CHARACTER MOTION PROFILE (owner Dec 19 22:35Z: "no pre-planned approach, every character has his own fluid motions").
@@ -107,19 +107,44 @@ for ch, c in sorted(P['chars'].items()):
                     g += max(18, int(pr['beat'] * rr.uniform(.7, 1.35)))
                 run = []
             elif not still: run = []
-    if beats: plans.append((ch, S, sorted(beats, key=lambda b: b[1]), (fr[0], fr[-1]), HW))
+    # FOLLOW: hips (_lean pivot) carry part of the hands' travel, lagged LAG f, clamped; legs (cards under _whole) stay planted
+    pr = profile(ch); fol = {}
+    if E('NOFOLLOW', '0') != '1':
+        right, fwd = campose(fr[0])
+        hx = {}
+        for f in fr:
+            v = [rel(f, k) for k in ('hand-1', 'hand1') if rel(f, k) is not None]
+            if v: hx[f] = sum(v, Vector()) / len(v)
+        if hx:
+            base = Vector([st.median([hx[f][i] for f in hx]) for i in range(3)])
+            lag = 1 + int(pr['jit_t']); gain = FOLGAIN * pr['tilt']
+            raw = {f: (hx[f] - base) for f in hx}
+            for f in fr:
+                g = f - lag
+                if g not in raw: continue
+                d = raw[g] * gain; d.z = 0
+                d = right * d.dot(right) + fwd * (.3 * d.dot(fwd))
+                if d.length > FOLMAX * HW: d = d.normalized() * FOLMAX * HW
+                d.z = -.4 * d.length
+                fol[f] = d
+            # smooth 5 f so the hips ease, not jitter
+            ks = sorted(fol); sm = {}
+            for f in ks:
+                w = [fol[g] for g in range(f - 2, f + 3) if g in fol]; sm[f] = sum(w, Vector()) / len(w)
+            fol = sm
+    if beats or fol: plans.append((ch, S, sorted(beats, key=lambda b: b[1]), (fr[0], fr[-1]), HW, fol))
 # ---- apply: compute world-locked hand positions first, then key whole scale + lean tilt, then re-lock hands ----
 log = []
-need = sorted({f for ch, S, beats, (a0, a1), HW in plans for b in beats for f in range(max(a0, b[1] - ANT - 1), min(a1, b[2] + SETTLE + 8) + 1)})
+need = sorted({f for ch, S, beats, (a0, a1), HW, fol in plans for b in beats for f in range(max(a0, b[1] - ANT - 12), min(a1, b[2] + SETTLE + 14) + 1)} | {f for p_ in plans for f in p_[5]})
 lock = {}
 for f in need:
     sc.frame_set(f)
-    for ch, S, beats, rng, HW in plans:
+    for ch, S, beats, rng, HW, fol in plans:
         for sd in ('-1', '1'):
             if f in contacts.get((ch, sd), ()):
                 h = O.get(ch + '_h3' + sd)
                 if h: lock[(h.name, f)] = h.matrix_world.translation.copy()
-for ch, S, beats, (a0, a1), HW in plans:
+for ch, S, beats, (a0, a1), HW, fol in plans:
     wh = O.get(ch + '_whole'); ln = O.get(ch + '_lean')
     if not ln: continue
     fz = [fc_get(wh, 'scale', i) for i in range(3)] if wh else None
@@ -141,17 +166,27 @@ for ch, S, beats, (a0, a1), HW in plans:
             prof_t = [(s, 0.0), (s + w, tl)]; prof_z = [(s, 1.0), (s + w - 1, 1 + .005 * J()), (s + w + 2, 1.0)]
         for f, ang in prof_t:
             if not (a0 <= f <= a1): continue
-            base = Euler([c.evaluate(f) for c in fr_], ln.rotation_mode if ln.rotation_mode in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX') else 'XYZ')
+            base = Euler([(c.evaluate(f) if len(c.keyframe_points) else ln.rotation_euler[i]) for i, c in enumerate(fr_)], ln.rotation_mode if ln.rotation_mode in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX') else 'XYZ')
             q = Quaternion(axis, ang) @ base.to_quaternion()
             ne = q.to_euler(base.order, base)
             for i, c in enumerate(fr_): key(c, f, ne[i])
         if fz:
             for f, z in prof_z:
                 if not (a0 <= f <= a1): continue
-                b0 = [c.evaluate(f) for c in fz]
+                b0 = [(c.evaluate(f) if len(c.keyframe_points) else wh.scale[i]) for i, c in enumerate(fz)]
                 key(fz[2], f, b0[2] * z); key(fz[0], f, b0[0] / math.sqrt(z)); key(fz[1], f, b0[1] / math.sqrt(z))
+    if fol:
+        fl = [fc_get(ln, 'location', i) for i in range(3)]
+        b0 = {f: Vector([(c.evaluate(f) if len(c.keyframe_points) else ln.location[i]) for i, c in enumerate(fl)]) for f in fol}
+        PMI = {}
+        for f in sorted(fol):
+            sc.frame_set(f); PMI[f] = (ln.parent.matrix_world @ ln.matrix_parent_inverse).inverted().to_3x3() if ln.parent else None
+        for f, d in fol.items():
+            dl = PMI[f] @ d if PMI[f] is not None else d
+            for i, c in enumerate(fl): kp = key(c, f, b0[f][i] + dl[i]); kp.interpolation = 'LINEAR'
+        for c in fl: c.update()
     for c in fr_ + (fz or []): c.update()
-    log.append('%s %s profile tilt x%.2f dip x%.2f ant %d settle %d keep %.2f beat %d | %d gesture beats, %d idle beats, HW %.2f' % (S, ch, PRF['tilt'], PRF['dip'], PRF['ant'], PRF['settle'], PRF['keep'], PRF['beat'], sum(1 for b in beats if b[0] == 'g'), sum(1 for b in beats if b[0] == 'i'), HW))
+    log.append('%s %s follow %d f, profile tilt x%.2f dip x%.2f ant %d settle %d keep %.2f beat %d | %d gesture beats, %d idle beats, HW %.2f' % (S, ch, len(fol), PRF['tilt'], PRF['dip'], PRF['ant'], PRF['settle'], PRF['keep'], PRF['beat'], sum(1 for b in beats if b[0] == 'g'), sum(1 for b in beats if b[0] == 'i'), HW))
 # re-lock hands that touch something (world position before the fix)
 if lock:
     byo = {}

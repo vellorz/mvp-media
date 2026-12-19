@@ -35,7 +35,11 @@ meshes = [o for o in sc.objects if o.type == "MESH" and not o.hide_render]
 def top(o):
     while o.parent: o = o.parent
     return o
+_anim = {}
 def animated(o):
+    if o.name in _anim: return _anim[o.name]
+    _anim[o.name] = _animated(o); return _anim[o.name]
+def _animated(o):
     p = o
     while p:
         if p.animation_data and p.animation_data.action: return True
@@ -76,14 +80,21 @@ if "--contacts" in argv:
     if "--start" in argv: ranges_ = [(S, max(a, f0), min(b, f1)) for S, a, b in ranges_ if b >= f0 and a <= f1]
     out = {'fps': sc.render.fps, 'frames': {}, 'hw': {}, 'targets': {}, 'shots': SH}
     HANDR = float(arg("--handr", .06))   # mitten radius in HW (Rick hand dot ~.07 HW wide; our mitten ~.12 HW)
-    static_tree = {}
+    static_tree = {}; sbox = {}; _closed = {}
+    def closed(o):
+        if o.name not in _closed:
+            from collections import Counter
+            me = o.data if o.type == 'MESH' else None
+            cnt = Counter(tuple(sorted(e)) for p in me.polygons for e in p.edge_keys) if me else {}
+            _closed[o.name] = bool(cnt) and all(v == 2 for v in cnt.values())
+        return _closed[o.name]
     for S, a, b in ranges_:
         chs = [r for r in roots if r.name.startswith(S + '_')] if S != 'ALL' else roots
         hands = [o for r in chs for o in r.children_recursive if o.type == 'MESH' and HRX.search(o.name) and not o.name.endswith('_SHW')]
         for r in chs: out['hw'][r.name] = HWof(r.name)
         # candidate targets: non-rig meshes (set pieces, props) + props parented under a character (held props)
         cands = [o for o in meshes if (charof(o) is None) or not RIG.search(o.name[len(charof(o)):])]
-        cands = [o for o in cands if not o.name.startswith(('CS_', 'SA_mote')) and not re.search(r'(_ink|shadow|sky|_SHW|mote|dust|steam|rain|leaf|glow|light|haze)', o.name.lower())]
+        cands = [o for o in cands if not o.name.startswith(('CS_', 'SA_mote')) and not re.search(r'(_ink|shadow|sky|_shw|mote|dust|steam|rain|leaf|glow|light|haze)', o.name.lower())]
         for f in range(a, b + 1, st):
             sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
             vh = [h for h in hands if vis(h, f)]
@@ -96,8 +107,11 @@ if "--contacts" in argv:
             rec = {}
             live = []
             for o in cands:
-                bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
-                lo = Vector((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb))); hi = Vector((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
+                if o.name in sbox: lo, hi = sbox[o.name]
+                else:
+                    bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+                    lo = Vector((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb))); hi = Vector((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
+                    if not (animated(o) or charof(o)): sbox[o.name] = (lo, hi)
                 for hn, (c, rad, ch) in HC.items():
                     R = 1.5 * out['hw'].get(ch, .3)
                     if all(lo[i] - R <= c[i] <= hi[i] + R for i in range(3)):
@@ -125,7 +139,7 @@ if "--contacts" in argv:
                         hh = t.ray_cast(o_, Vector((1, .0013, .0007)))
                         if hh[0] is None: break
                         n_ += 1; o_ = hh[0] + Vector((1e-4, 0, 0))
-                    inside = (n_ % 2 == 1)
+                    inside = (n_ % 2 == 1) and closed(o)   # parity only means something on a closed mesh
                     cur = rec.setdefault(hn, {'c': [round(x, 5) for x in c], 'r': round(rad, 5), 'ch': ch, 'near': []})
                     cur['near'].append([o.name, round(-dist - rad if inside else dist - rad, 5), int(inside)])
                     if o.name not in out['targets']:

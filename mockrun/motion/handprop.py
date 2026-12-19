@@ -7,7 +7,8 @@ Per hand (side), per frame: nearest target + signed surface distance d (HW units
 Episode = run of contact frames on one target (1-frame gaps bridged), >= MINEP frames. Faults:
   SLIP     hand moves > SLIP HW/f relative to the contacted point of the target (target motion removed)        per frame
   SLIDE    accumulated relative drift over an episode > SLIDE HW                                                  per episode
-  POP      hand world step > POP HW in one frame and > 3x the median step of its +-3 f neighbours (card or key pop) per frame
+  POP      hand world step > POP HW in one frame (> 3x its +-3 f neighbours) that comes BACK within 3 f, or happens while the hand
+           touches a prop. A jump that lands and holds is a Rick SNAP (A7: comedic beats snap in 1 f), counted but not failed.
   THROUGH  hand centre inside a closed target deeper than THRU x mitten radius                                    per frame
   SNAPGRAB contact starts with < REACH approach frames (hand closing on the target) from >= .10 HW away             per episode
   SNAPREL  hand leaves contact by > .25 HW in one frame (no visible release)                                      per episode
@@ -16,7 +17,7 @@ Thresholds (Rick-anchored, INFERRED until Q5 lands): CT .05, MINEP 3, SLIP .02, 
 Exit 1 on any fault. --worst lists the N worst frames per fault kind (for stills).
 """
 import json, sys, re, math, statistics as st
-CT, MINEP, SLIP, SLIDE, POP, THRU, REACH = .05, 3, .02, .12, .15, .5, 2
+CT, MINEP, SLIP, SLIDE, POP, THRU, REACH, SNAPMAX = .05, 3, .02, .12, .15, .5, 2, 15
 def side_key(h):
     m = re.search(r'^(.*?)_h3?(-?1)_hand', h); return (m.group(1), m.group(2)) if m else (h, '')
 def mat(M): return [M[0:4], M[4:8], M[8:12], M[12:16]]
@@ -48,7 +49,7 @@ def analyse(d):
         for h, r in rec.items():
             ch, sd = side_key(h)
             tracks.setdefault((ch, sd), {})[f] = dict(r, name=h)
-    faults = []; episodes = []
+    faults = []; episodes = []; snaps = []
     for (ch, sd), T in sorted(tracks.items()):
         HW = hw.get(ch, .3); fs = sorted(T)
         # POP: world step spikes (hand card swaps included)
@@ -57,7 +58,13 @@ def analyse(d):
             if in_handle(d, ch, f) or in_handle(d, ch, f - 1): continue
             nb = [step[g] for g in range(f - 3, f + 4) if g != f and g in step]
             if v > POP and nb and v > 3 * max(st.median(nb), .01):
-                faults.append(dict(kind='POP', ch=ch, side=sd, f=f, val=round(v, 3), what='hand jumps %.2f HW in 1 f (neighbours %.2f)' % (v, st.median(nb))))
+                # Rick SNAPS comedic beats in 1 f and then HOLDS (A7, #34 f1051-1052): a jump that lands and holds is a snap.
+                # A POP is a spike that comes back within 3 f (glitch), or any jump while the hand touches a prop.
+                back = any(g in T and math.dist(T[g]['c'], T[f - 1]['c']) / HW < .3 * v for g in range(f + 1, f + 4))
+                touching = bool(T[f - 1].get('near')) and T[f - 1]['near'][0][1] / HW <= CT
+                if back or touching:
+                    faults.append(dict(kind='POP', ch=ch, side=sd, f=f, val=round(v, 3), what='hand jumps %.2f HW in 1 f and %s' % (v, 'comes back (spike)' if back else 'was on %s' % T[f - 1]['near'][0][0])))
+                else: snaps.append(dict(ch=ch, side=sd, f=f, val=round(v, 3)))
         # contacts
         near = {f: (T[f]['near'][0] if T[f]['near'] else None) for f in fs}
         for f in fs:
@@ -100,6 +107,7 @@ def analyse(d):
                 if dj > .25: faults.append(dict(kind='SNAPREL', ch=ch, side=sd, f=b + 1, val=round(min(dj, 9), 2), what='release of %s jumps %.2f HW in 1 f' % (tg, min(dj, 9))))
             if drift > SLIDE: faults.append(dict(kind='SLIDE', ch=ch, side=sd, f=worst[1] or a, val=round(drift, 3), what='hand drifts %.2f HW over a %d-f hold of %s' % (drift, b - a + 1, tg)))
             episodes.append(dict(ch=ch, side=sd, target=tg, a=a, b=b, approach=app, drift=round(drift, 3), mat=d['targets'].get(tg, {}).get('mat', [])))
+    analyse.snaps = snaps
     return faults, episodes
 
 SURF = [('metal', r'iron|metal|steel|brass|tin|chrome|press'), ('wood', r'wood|plank|oak|pine|crate|desk|table|shelf|bench|door'),
@@ -129,5 +137,9 @@ if __name__ == '__main__':
             ev.append(dict(f=e['a'], kind='grab', what=e['target'], surface=sf, char=e['ch'], shot=e['ch'].split('_')[0]))
             ev.append(dict(f=e['b'] + 1, kind='release', what=e['target'], surface=sf, char=e['ch'], shot=e['ch'].split('_')[0]))
         json.dump(dict(fps=d.get('fps', 30), source='handprop.py', events=sorted(ev, key=lambda x: x['f'])), open(a[a.index('--events') + 1], 'w'), indent=1)
+    sn = getattr(analyse, 'snaps', []); nf = len(d['frames']) or 1; rate = len(sn) * 60.0 * d.get('fps', 30) / nf / 30 * 30 / d.get('fps', 30)
+    rate = len(sn) / (nf / d.get('fps', 30) / 60.0)
+    print('SNAPS (1-f jump then hold): %d = %.1f per minute of probed frames (Rick: 60 arm snaps in 7 videos ~ 8.6/min; gate SNAPMAX %d/min, INFERRED)' % (len(sn), rate, SNAPMAX))
+    if rate > SNAPMAX: faults.append(dict(kind='SNAPRATE', ch='*', side='', f=0, val=round(rate, 1), what='%.1f hand snaps/min > %d (Rick ~8.6)' % (rate, SNAPMAX))); kinds.setdefault('SNAPRATE', []).append(faults[-1])
     print('HANDPROP', 'OK' if not faults else 'FAIL', {k: len(v) for k, v in kinds.items()})
     sys.exit(1 if faults else 0)

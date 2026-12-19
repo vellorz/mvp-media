@@ -1,0 +1,13 @@
+VO PACE GATE (rule 324) sun-strasbourg, takes B and C, written 2026-11-24T05:55Z (pause trim gapcut4.py MAXG 0.14 REL 18 on both, no speed change)
+Take B (node AIUvN79khIUBi9si5WfK, gen daxu39hTXfEHAxghLomT, script GATE v1 233 words): 3.418 w/s PASS, gaps PASS, runtime 68.76 PASS, F0 179 Hz;
+  turn 'But then the town' 46.90 s = 68.2 % [70-75] FAIL -> SCRIPT_GATE.md GATE v2 moved words before the turn.
+Take C (node 4xyeMFMkdH9fQ0JKbwF9, gen 7sOMoUcmgghzzLaxyRGb, script GATE v2 229 words): 229 words / 67.70 s = 3.383 w/s [3.4-4.1] FAIL;
+  turn 48.76 s = 71.4 % PASS, You see 4.28 s, quote 11.72 s, escalations 18.70/23.50/28.06 s, reveal 75.6/81.7/87.5 %, gaps 0 over 0.8 s.
+  Cause: the cut payoff words ("Millions of people come each year") were among the fastest; the added short sentences keep their pauses.
+  A tighter REL (14 dB) would only reach 3.397 and was NOT used (no tuning the trim to pass).
+Fix -> GATE v3: merge two sentence breaks after the turn ("And that fair? Still here." + payoff -> one sentence), "cathedral" -> "church", drop "little". Take D.
+
+Take D (node 8l61pvR6Q9L8zf5XwNj5, gen 0et88s1Vf8YxWyk2psmc, script GATE v3 229 words): 229 / 67.42 s = 3.397 w/s [3.4-4.1] FAIL by 0.003 (0.02 s);
+  turn 48.60 s = 71.4 % PASS; You see 4.40 s, quote 11.80 s, escalations 18.8/23.8/28.6 s, reveal 75.6/81.5/87.4 %, runtime 68.02 s, 0 gaps over 0.8 s.
+  Not rounded up and not trimmed harder: the gate is 3.4. Four takes so far read 3.34-3.42, so Drew sits at about 3.4 for this text.
+Fix -> GATE v4: fewer syllables and one fewer sentence pause before the turn ("gingerbread" -> "sweets", "heard him. They did not laugh." -> "heard him, and they did not laugh."). Take E.

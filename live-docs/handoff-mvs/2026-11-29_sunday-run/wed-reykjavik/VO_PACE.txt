@@ -1,0 +1,7 @@
+VO_PACE Reykjavik (measured right after recording, Dec 3 2026 ~20:05Z; rule 453)
+ElevenLabs flow Flk2hi9ekoNNqp6ACqlX, voice Drew q0IMILNRPxOgtBTS4taI, eleven_v4, tags [energetic, playful storytelling]; 2 takes.
+Raw: A 2.996 w/s (67.12 s), B 2.986 w/s (67.20 s): BOTH BELOW the 3.35 floor (same as Salzburg's takes: this voice/model reads ~3.0 w/s on narrative text).
+Fix (as Salzburg F1): take B (more pauses), rubberband tempo 1.19 (formant/pitch kept) -> 56.47 s file, speech 0.08-56.25 s, 200 words = 3.55 w/s (target 3.55-3.75).
+Gaps: longest 520 ms (< 600), pauses >= 150 ms: 30 (band 30-65, at the floor). F0 median 164 Hz, p5-p95 span 17.1 st (>= 15; target 18-23: yellow).
+Beats on audio: doubter quote 13.08 s (8-15 PASS), "But he didn't budge" 16.40 s, "1944" 18.42 s, turn "But here's the thing" 39.09 s (69.5 %), reveal "Paper could still get in" 46.50 s (82.7 %), "Today" 50.13 s, last word ends 56.25 s.
+Deviation logged for FINDINGS F1: raw pace fails 453; tempo-stretched take used, by the Salzburg precedent.

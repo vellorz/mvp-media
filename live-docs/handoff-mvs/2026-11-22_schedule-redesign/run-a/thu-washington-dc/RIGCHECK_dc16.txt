@@ -1,0 +1,9 @@
+dc16 2026-11-23T17:39Z
+COMBO_NO S05_clerk wag 430  talk ['arm', 'arm_letter'] None
+COMBO_NO S05_clerk wag 466  talk ['arm', 'arm_letter'] None
+COMBO_NO S13_ed clutch 1334   ['arm', 'arm_quill'] None
+COMBO_NO S19_blueB clutch 1802   ['arm', 'arm_plate'] None
+COMBO_NO S20_kidT fist_pump 1930   ['arm', 'arm_fork'] None
+RIGCHECK_FAULTS 0
+RIGCHECK_FAULTS 0
+SCENE_OK all

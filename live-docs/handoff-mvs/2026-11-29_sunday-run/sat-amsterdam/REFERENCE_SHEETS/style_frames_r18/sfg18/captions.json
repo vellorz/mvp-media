@@ -1,0 +1,154 @@
+[
+ {
+  "shot": "S01",
+  "frame": 40,
+  "text": "a teacher",
+  "start": 40,
+  "end": 46,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S02",
+  "frame": 100,
+  "text": "a steamboat,",
+  "start": 92,
+  "end": 109,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S03",
+  "frame": 145,
+  "text": "off.",
+  "start": 143,
+  "end": 159,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S04",
+  "frame": 280,
+  "text": "paddles",
+  "start": 269,
+  "end": 285,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S05",
+  "frame": 380,
+  "text": "a smoky",
+  "start": 371,
+  "end": 387,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S06",
+  "frame": 470,
+  "text": "for",
+  "start": 469,
+  "end": 477,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S07",
+  "frame": 560,
+  "text": "saint's",
+  "start": 559,
+  "end": 569,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S08",
+  "frame": 690,
+  "text": "puffs",
+  "start": 688,
+  "end": 695,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S09",
+  "frame": 780,
+  "text": "was already",
+  "start": 769,
+  "end": 786,
+  "scrim": 0.45
+ },
+ {
+  "shot": "S10",
+  "frame": 900,
+  "text": "horse",
+  "start": 898,
+  "end": 909,
+  "scrim": 0.0
+ },
+ {
+  "shot": "S11",
+  "frame": 1030,
+  "text": "all.",
+  "start": 1030,
+  "end": 1044,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S12",
+  "frame": 1090,
+  "text": "hit",
+  "start": 1090,
+  "end": 1099,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S13",
+  "frame": 1180,
+  "text": "in",
+  "start": 1180,
+  "end": 1186,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S14",
+  "frame": 1300,
+  "text": "sink,",
+  "start": 1298,
+  "end": 1305,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S15",
+  "frame": 1440,
+  "text": "but this",
+  "start": 1439,
+  "end": 1449,
+  "scrim": 0.45
+ },
+ {
+  "shot": "S16",
+  "frame": 1600,
+  "text": "Spain,",
+  "start": 1590,
+  "end": 1606,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S17",
+  "frame": 1672,
+  "text": "weeks",
+  "start": 1670,
+  "end": 1681,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S17",
+  "frame": 1760,
+  "text": "the Netherlands",
+  "start": 1752,
+  "end": 1765,
+  "scrim": 0.3
+ },
+ {
+  "shot": "S18",
+  "frame": 1850,
+  "text": "one",
+  "start": 1845,
+  "end": 1851,
+  "scrim": 0.3
+ }
+]

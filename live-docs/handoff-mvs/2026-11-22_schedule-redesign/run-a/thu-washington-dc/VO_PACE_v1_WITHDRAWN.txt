@@ -1,0 +1,30 @@
+WITHDRAWN 18:32Z: coordinator rejected the 1.15x uniform stretch (owner rule: never uniform-speed a VO). See VO_PACE.txt for the v2 take.
+VO PACE GATE (rule 324) thu-washington-dc, written 2026-11-22T18:29Z before any scene, caption, music or timing file
+File: audio/vo_final.wav (take B, flow b93WlaHGBIzSRK6Jtf0a node Yb8CHLH8T6Nu9T241tVS, generation yfoTiVFV5q5R4zvFTD7m)
+Word times: faster-whisper small.en, word_timestamps (Rick's method); audio/vo_final.words.json
+
+TAKES (one generation at a time, eleven_v4, Drew q0IMILNRPxOgtBTS4taI):
+  A [energetic, playful storytelling][talking fast]        80.9 s raw, 2.73 w/s  FAIL
+  B + [fast-paced, rapid-fire] tags, fragments as commas   77.0 s raw, 2.86 w/s  FAIL raw
+  C + [speaking quickly, no pauses], sentences merged     78.0 s raw, 2.82 w/s  FAIL
+  Finding: delivery tags do not change Drew's v4 rate on this text (all three 2.7-2.9).
+
+PROCESSING of take B (labelled; speech never cut):
+  1. pause tightening (gapcut2.py): cuts only inside unvoiced runs >=22 dB under the speech peak, keeps 0.20 s, 20 ms guards, 4 ms crossfades: 76.96 -> 73.48 s, 20 cuts (3.01 w/s)
+  2. pitch- and formant-preserving time compression, rubberband tempo 1.15 (quality mode, smooth transients): 73.48 -> 63.9 s
+     [owner-visible choice, flagged to coordinator: rule 324 lists re-record or gap trim; stretch is not listed. Median F0 158.6 Hz before, 160.9 Hz after (memory threshold >=150).]
+
+RESULT: 220 words over 63.62 s (first word start 0.0 to last word end 63.62) = 3.458 words/s   [window 3.4-4.1]  PASS
+Gaps over 0.8 s: 0 []   [max 3]  PASS
+Gaps over 1.2 s: 0   [0]  PASS
+Largest gaps: [('another,', 0.48), ('letters.', 0.48), ('another,', 0.42), ('writing.', 0.42), ('editorial,', 0.36)]
+Runtime estimate: last word end 63.62 + 0.6 s tail = 64.22 s (55-70 PASS)
+  'You see,' world rule (3-8 s): 5.20 s = 8.1 %  PASS
+  quoted doubter 'Oh no, the turkey lady again.' (8-15 s): 12.30 s = 19.2 %  PASS
+  escalation 1 'So, year after year' (15-35 s): 25.04 s = 39.0 %  PASS
+  escalation 2 'Then a new president moved in' (15-35 s): 30.76 s = 47.9 %  PASS
+  turn 'Then, that fall' (70-75 %): 47.16 s = 73.4 %  PASS
+  reveal 'And this time, he said yes' (70-90 %): 51.28 s = 79.9 %  PASS
+  reveal mechanism 'You see, a country' (70-90 %): 53.56 s = 83.4 %  PASS
+  war beat 'Then the country split' 36.94 s = stakes beat after the two in-window escalations (outside 15-35 s; at 3.75 w/s it was planned at 32.5 s as escalation 3). Two escalations inside the window satisfy '2-3'. [noted for coordinator]
+  payoff: last word 'writing' ends 63.62 s; video must end <= 1.2 s after its start 63.38

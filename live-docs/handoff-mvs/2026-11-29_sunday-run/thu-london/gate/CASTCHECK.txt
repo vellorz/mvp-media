@@ -1,0 +1,14 @@
+CASTCHECK (rule 329) det cast, rig from lib.py, BSY 1.03
+cmdo       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+dockA      PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+dockB      PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+offA       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+offB       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+mayor      PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+lordm      PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidA       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidB       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+visW       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+visM       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+vendor     PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+RESULT PASS

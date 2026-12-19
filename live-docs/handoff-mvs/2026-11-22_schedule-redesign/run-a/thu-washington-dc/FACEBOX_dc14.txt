@@ -1,0 +1,44 @@
+FACEBOX_OK 2087
+FACECUT S04 S04_clerk_hp 26 315 340
+FACECUT S04 S04_mail_hp 23 304 378
+FACECUT S06 S06_printer_hp 11 551 561
+FACECUT S11 S11_presA_hp 8 976 1053
+FACECUT S11 S11_presB_hp 7 1047 1087
+FACECUT S11 S11_presC_hp 7 1082 1120
+FACECUT S11 S11_presD_hp 18 1114 1230
+FACECUT S12 S12_clerk_hp 15 1238 1274
+FACECUT S19 S19_town_hp 14 1839 1852
+FACECUT S21 S21_kid_hp 9 2003 2011
+CAPCLASH S11 S11_presD_hp 6 1221 1226
+CAPCLASH S21 S21_kid_hp 2 1991 1992
+HEADW S01 S01_ed_hp min 24.9 max 37.6 %W
+HEADW S02 S02_pres_hp min 24.2 max 26.4 %W
+HEADW S03 S03_clerk_hp min 24.6 max 27.3 %W
+HEADW S04 S04_clerk_hp min 18.8 max 25.5 %W
+HEADW S04 S04_mail_hp min 21.5 max 35.0 %W
+HEADW S05 S05_clerk_hp min 26.3 max 30.7 %W
+HEADW S06 S06_ed_hp min 28.6 max 31.8 %W
+HEADW S06 S06_printer_hp min 18.9 max 22.3 %W
+HEADW S07 S07_ed_hp min 35.2 max 40.1 %W
+HEADW S08 S08_ed_hp min 16.3 max 25.8 %W
+HEADW S09 S09_ed_hp min 20.9 max 21.3 %W
+HEADW S09 S09_printer_hp min 25.6 max 26.1 %W
+HEADW S10 S10_ed_hp min 27.8 max 37.9 %W
+HEADW S11 S11_presA_hp min 23.7 max 27.4 %W
+HEADW S11 S11_presB_hp min 22.9 max 27.0 %W
+HEADW S11 S11_presC_hp min 23.7 max 26.3 %W
+HEADW S11 S11_presD_hp min 23.8 max 37.1 %W
+HEADW S12 S12_clerk_hp min 26.4 max 31.6 %W
+HEADW S13 S13_ed_hp min 26.4 max 36.4 %W
+HEADW S16 S16_mail_hp min 5.1 max 11.9 %W
+HEADW S18 S18_pres_hp min 27.7 max 28.9 %W
+HEADW S19 S19_blueA_hp min 26.1 max 31.4 %W
+HEADW S19 S19_blueB_hp min 13.6 max 14.9 %W
+HEADW S19 S19_greyA_hp min 17.3 max 17.7 %W
+HEADW S19 S19_greyB_hp min 13.4 max 14.6 %W
+HEADW S19 S19_town_hp min 12.1 max 12.3 %W
+HEADW S20 S20_dadT_hp min 31.7 max 33.2 %W
+HEADW S20 S20_grandT_hp min 16.3 max 17.1 %W
+HEADW S20 S20_kidT_hp min 16.7 max 17.6 %W
+HEADW S20 S20_momT_hp min 17.0 max 17.2 %W
+HEADW S21 S21_kid_hp min 19.3 max 28.3 %W

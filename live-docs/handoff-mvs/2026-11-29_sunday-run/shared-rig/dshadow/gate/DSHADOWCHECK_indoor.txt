@@ -1,0 +1,31 @@
+DSHADOWCHECK /root/cc/probe/in
+frames 20 characters ['chA', 'chB']
+tint median 0.352 (rule 410 guidance 0.30-0.45) min 0.277 max 0.424
+standing-character worst area change 0.000 (limit 0.10)
+FAILS 0
+f0 shadow_px 792 hole 0.0000 overlaps []
+f6 shadow_px 847 hole 0.0000 overlaps []
+f12 shadow_px 921 hole 0.0000 overlaps []
+f18 shadow_px 889 hole 0.0023 overlaps []
+f24 shadow_px 965 hole 0.0000 overlaps []
+f30 shadow_px 1024 hole 0.0010 overlaps []
+f36 shadow_px 1051 hole 0.0068 overlaps []
+f42 shadow_px 1066 hole 0.0019 overlaps []
+f48 shadow_px 1130 hole 0.0080 overlaps []
+f54 shadow_px 1206 hole 0.0042 overlaps []
+f60 shadow_px 1237 hole 0.0033 overlaps []
+f66 shadow_px 1083 hole 0.0046 overlaps []
+f72 shadow_px 997 hole 0.0031 overlaps []
+f78 shadow_px 871 hole 0.0092 overlaps []
+f84 shadow_px 842 hole 0.0000 overlaps []
+f90 shadow_px 1096 hole 0.0009 overlaps []
+f96 shadow_px 1209 hole 0.0000 overlaps []
+f102 shadow_px 1249 hole 0.0032 overlaps []
+f108 shadow_px 1191 hole 0.0042 overlaps []
+f114 shadow_px 1205 hole 0.0000 overlaps []
+chA TREND f12 area change 0.713 (at frame edge)
+chA TREND f24 area change 0.407 (at frame edge)
+chA TREND f72 area change 0.355 (at frame edge)
+chA TREND f78 area change 0.475 (at frame edge)
+chA TREND f90 area change 0.687 (at frame edge)
+chA no shadow on frames [0, 6] (off screen or hidden?)

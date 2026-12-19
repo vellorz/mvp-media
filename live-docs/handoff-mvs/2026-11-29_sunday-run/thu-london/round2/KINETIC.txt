@@ -1,0 +1,4 @@
+KINETIC move=64.0(LOW) burst=10.5(PASS) p90=21.4(PASS) maxhold_s=4.63(PASS) hook=66.3(PASS) maxgap_s=22.43(INFO) median=2.04 jumps=8
+gap lower bound: only fast bursts and frame jumps count as state changes; dissolves are not detected
+Rick 01-19: move 85 %, burst (>=20 px/f) 12-25 % (median 17), p90 >=25, typical longest still <2 s, state change every 1.6-3.5 s, hook >=40 px/f by 2.5 s
+isolated frame jumps (planned cut? else pop/orphan key, rule 77/393): [698, 800, 1150, 1322, 1395, 1480, 1665, 1735]

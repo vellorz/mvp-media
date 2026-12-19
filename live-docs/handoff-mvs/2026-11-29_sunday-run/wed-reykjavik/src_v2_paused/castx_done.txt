@@ -1,0 +1,8 @@
+fishwife PART_OK 22:00
+girl PART_OK 22:00
+grandma PART_OK 22:00
+postman PART_OK 22:04
+teen PART_OK 22:04
+sailor PART_OK 22:05
+CASTX_DONE 22:05
+TEX_SAVED new cast/legs textures only (5706 files, 234M); older tex rebuilt by cast.py SKIPEXIST

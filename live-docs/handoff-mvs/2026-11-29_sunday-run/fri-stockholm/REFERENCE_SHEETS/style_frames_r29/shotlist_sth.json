@@ -1,0 +1,1958 @@
+{
+ "video": "stockholm",
+ "genre": "daylight",
+ "tier": "heavy",
+ "fps": 30,
+ "looks": {
+  "410": "used",
+  "411": "used",
+  "412": "used",
+  "429": "used",
+  "430": "used",
+  "433": "used"
+ },
+ "scenes": [
+  {
+   "mask_npy": "/root/cc/maskbox/S01_0008_ids.npy",
+   "id": "S01",
+   "start": 0,
+   "end": 88,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "close",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": true,
+   "busy_or_dark": false,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S01_0008.png",
+   "still_frame": 8,
+   "faces_in_frame": false,
+   "still_seed2": "/root/cc/style_s2_g/S01_0008.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S02_0160_ids.npy",
+   "id": "S02",
+   "start": 82,
+   "end": 170,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.1657,
+      0.4136,
+      0.2995,
+      0.4772
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.0988,
+      0.3739,
+      0.3859,
+      0.73
+     ],
+     "torso": [
+      0.1996,
+      0.4845,
+      0.2643,
+      0.5315
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "plaid coat",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": null,
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S02_0160.png",
+   "still_frame": 160,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S02_0160.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S03_0290_ids.npy",
+   "id": "S03",
+   "start": 164,
+   "end": 318,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "helper",
+     "box": [
+      0.5918,
+      0.4185,
+      0.8134,
+      0.5189
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "inventor",
+     "box": [
+      0.1282,
+      0.4077,
+      0.3272,
+      0.4946
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "helper",
+     "box": [
+      0.4363,
+      0.3708,
+      0.897,
+      0.9323
+     ],
+     "torso": [
+      0.6435,
+      0.5323,
+      0.7496,
+      0.6098
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "tweed jacket weave",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.166,
+     "mask_id": 20
+    },
+    {
+     "name": "inventor",
+     "box": [
+      0,
+      0.3786,
+      0.5151,
+      0.8604
+     ],
+     "torso": [
+      0.1597,
+      0.5128,
+      0.2588,
+      0.5811
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "corduroy ribs",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.152,
+     "mask_id": 23
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S03_0290.png",
+   "still_frame": 290,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S03_0290.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S04_0400_ids.npy",
+   "id": "S04",
+   "start": 312,
+   "end": 460,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "wide",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.4739,
+      0.4451,
+      0.6429,
+      0.5262
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "nephew",
+     "box": [
+      0.1718,
+      0.4316,
+      0.2698,
+      0.4758
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "niece",
+     "box": [
+      0.348,
+      0.4316,
+      0.4462,
+      0.4774
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.4141,
+      0.3966,
+      0.7512,
+      0.8425
+     ],
+     "torso": [
+      0.5145,
+      0.5368,
+      0.595,
+      0.5954
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "plaid coat",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.162,
+     "mask_id": 20
+    },
+    {
+     "name": "nephew",
+     "box": [
+      0.1183,
+      0.3778,
+      0.3623,
+      0.6643
+     ],
+     "torso": [
+      0.198,
+      0.4812,
+      0.2454,
+      0.5149
+     ],
+     "key_side": "right",
+     "hero": false,
+     "costume_texture": "",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.058,
+     "mask_id": 23
+    },
+    {
+     "name": "niece",
+     "box": [
+      0.2724,
+      0.4052,
+      0.5178,
+      0.6706
+     ],
+     "torso": [
+      0.3729,
+      0.482,
+      0.4201,
+      0.5173
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "quilt stitching",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.129,
+     "mask_id": 26
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S04_0400.png",
+   "still_frame": 400,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S04_0400.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S05_0520_ids.npy",
+   "id": "S05",
+   "start": 454,
+   "end": 560,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "sky": null,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "helper",
+     "box": [
+      0.1967,
+      0.4717,
+      0.3693,
+      0.5532
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "helper",
+     "box": [
+      0.0363,
+      0.4411,
+      0.4539,
+      0.8815
+     ],
+     "torso": [
+      0.225,
+      0.5566,
+      0.3088,
+      0.6151
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "tweed jacket weave",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.182,
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": true,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S05_0520.png",
+   "still_frame": 520,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S05_0520.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S06_0600_ids.npy",
+   "id": "S06",
+   "start": 556,
+   "end": 646,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.0156,
+      0.3952,
+      0.249,
+      0.5088
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "nephew",
+     "box": [
+      0.4489,
+      0.4028,
+      0.6876,
+      0.5154
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0,
+      0.3419,
+      0.4817,
+      0.9097
+     ],
+     "torso": [
+      0.0569,
+      0.5161,
+      0.1718,
+      0.5946
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "plaid coat",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.146,
+     "mask_id": 20
+    },
+    {
+     "name": "nephew",
+     "box": [
+      0.2183,
+      0.2989,
+      0.8581,
+      0.9222
+     ],
+     "torso": [
+      0.5245,
+      0.521,
+      0.6436,
+      0.6031
+     ],
+     "key_side": "right",
+     "hero": false,
+     "costume_texture": "",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.079,
+     "mask_id": 26
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S06_0600.png",
+   "still_frame": 600,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S06_0600.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S07_0740_ids.npy",
+   "id": "S07",
+   "start": 640,
+   "end": 776,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.24
+   ],
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "helper",
+     "box": [
+      0.6101,
+      0.7689,
+      0.74,
+      0.8394
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "helper",
+     "box": [
+      0.4988,
+      0.7474,
+      0.7956,
+      1
+     ],
+     "torso": [
+      0.6033,
+      0.8271,
+      0.677,
+      0.8769
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "tweed jacket weave",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.099,
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": true,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S07_0740.png",
+   "still_frame": 740,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S07_0740.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S08_0880_ids.npy",
+   "id": "S08",
+   "start": 770,
+   "end": 904,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "ots",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.3256,
+      0.4037,
+      0.457,
+      0.4674
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "helper",
+     "box": [
+      0.5025,
+      0.574,
+      0.7988,
+      0.7014
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "lawyer",
+     "box": [
+      0.2032,
+      0.4037,
+      0.3287,
+      0.4586
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "state",
+     "box": [
+      0.6327,
+      0.4206,
+      0.7751,
+      0.4854
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.2905,
+      0.3669,
+      0.547,
+      0.5815
+     ],
+     "torso": [
+      0.3546,
+      0.473,
+      0.4155,
+      0.5161
+     ],
+     "key_side": "left",
+     "hero": false,
+     "costume_texture": "plaid coat",
+     "shading": "cylinder",
+     "legs_hidden": true,
+     "legs_visible_ratio": 0.009,
+     "mask_id": 20
+    },
+    {
+     "name": "helper",
+     "box": [
+      0.3627,
+      0.5263,
+      0.9053,
+      1
+     ],
+     "torso": [
+      0.599,
+      0.7091,
+      0.7284,
+      0.7929
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "tweed jacket weave",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.053,
+     "mask_id": 23
+    },
+    {
+     "name": "lawyer",
+     "box": [
+      0.1586,
+      0.345,
+      0.4123,
+      0.5753
+     ],
+     "torso": [
+      0.2382,
+      0.4645,
+      0.2988,
+      0.5067
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "tweed weave",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.18,
+     "mask_id": 26
+    },
+    {
+     "name": "state",
+     "box": [
+      0.5127,
+      0.3888,
+      0.8262,
+      0.5995
+     ],
+     "torso": [
+      0.6632,
+      0.4919,
+      0.7312,
+      0.5393
+     ],
+     "key_side": "left",
+     "hero": false,
+     "costume_texture": "",
+     "shading": "cylinder",
+     "legs_hidden": true,
+     "legs_visible_ratio": 0.0,
+     "mask_id": 29
+    }
+   ],
+   "fg_bokeh": true,
+   "fg_box": [
+    0.0353,
+    0.4362,
+    0.1998,
+    0.6399
+   ],
+   "fg_mask_id": 5,
+   "focus_box": [
+    0.5025,
+    0.574,
+    0.7988,
+    0.7014
+   ],
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S08_0880.png",
+   "still_frame": 880,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S08_0880.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S09_0940_ids.npy",
+   "id": "S09",
+   "start": 900,
+   "end": 982,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.2411,
+      0.3055,
+      0.5329,
+      0.4695
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.1738,
+      0.2794,
+      0.6762,
+      0.9104
+     ],
+     "torso": [
+      0.3325,
+      0.4753,
+      0.4473,
+      0.5594
+     ],
+     "key_side": "right",
+     "hero": false,
+     "costume_texture": "plaid coat",
+     "shading": "cylinder",
+     "legs_hidden": true,
+     "legs_visible_ratio": 0.005,
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S09_0940.png",
+   "still_frame": 940,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S09_0940.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S10_1060_ids.npy",
+   "id": "S10",
+   "start": 978,
+   "end": 1088,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.1314,
+      0.223,
+      0.2967,
+      0.3035
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "helper",
+     "box": [
+      0.3779,
+      0.3496,
+      0.6295,
+      0.4587
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "lawyer",
+     "box": [
+      0.7325,
+      0.2446,
+      0.9006,
+      0.3186
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "aunt",
+     "box": [
+      0.0974,
+      0.181,
+      0.472,
+      0.5753
+     ],
+     "torso": [
+      0.1862,
+      0.3081,
+      0.2647,
+      0.3622
+     ],
+     "key_side": "right",
+     "hero": false,
+     "costume_texture": "plaid coat",
+     "shading": "cylinder",
+     "legs_hidden": true,
+     "legs_visible_ratio": 0.02,
+     "mask_id": 20
+    },
+    {
+     "name": "helper",
+     "box": [
+      0.2863,
+      0.2966,
+      0.7137,
+      0.8628
+     ],
+     "torso": [
+      0.4387,
+      0.4725,
+      0.5554,
+      0.5535
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "tweed jacket weave",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": null,
+     "mask_id": 23
+    },
+    {
+     "name": "lawyer",
+     "box": [
+      0.5808,
+      0.1677,
+      0.9414,
+      0.6112
+     ],
+     "torso": [
+      0.7662,
+      0.3267,
+      0.8475,
+      0.3831
+     ],
+     "key_side": "left",
+     "hero": false,
+     "costume_texture": "tweed weave",
+     "shading": "cylinder",
+     "legs_hidden": true,
+     "legs_visible_ratio": 0.026,
+     "mask_id": 26
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S10_1060.png",
+   "still_frame": 1060,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S10_1060.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S11_1150_ids.npy",
+   "id": "S11",
+   "start": 1080,
+   "end": 1208,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S11_1150.png",
+   "still_frame": 1150,
+   "faces_in_frame": false,
+   "still_seed2": "/root/cc/style_s2_g/S11_1150.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S12_1244_ids.npy",
+   "id": "S12",
+   "start": 1204,
+   "end": 1294,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "close",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S12_1244.png",
+   "still_frame": 1244,
+   "faces_in_frame": false,
+   "still_seed2": "/root/cc/style_s2_g/S12_1244.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S13_1330_ids.npy",
+   "id": "S13",
+   "start": 1288,
+   "end": 1400,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "close",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": true,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S13_1330.png",
+   "still_frame": 1330,
+   "faces_in_frame": false,
+   "still_seed2": "/root/cc/style_s2_g/S13_1330.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S14_1480_ids.npy",
+   "id": "S14",
+   "start": 1394,
+   "end": 1566,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "gM",
+     "box": [
+      0.517,
+      0.581,
+      0.652,
+      0.6436
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "laureate",
+     "box": [
+      0.2959,
+      0.4511,
+      0.4021,
+      0.4995
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "gM",
+     "box": [
+      0.4155,
+      0.5216,
+      0.7109,
+      0.8925
+     ],
+     "torso": [
+      0.5492,
+      0.6506,
+      0.6134,
+      0.697
+     ],
+     "key_side": "left",
+     "hero": false,
+     "costume_texture": "",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.16,
+     "mask_id": 20
+    },
+    {
+     "name": "laureate",
+     "box": [
+      0.2197,
+      0.406,
+      0.4734,
+      0.7081
+     ],
+     "torso": [
+      0.323,
+      0.5061,
+      0.375,
+      0.5438
+     ],
+     "key_side": "left",
+     "hero": false,
+     "costume_texture": "",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.172,
+     "mask_id": 29
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S14_1480.png",
+   "still_frame": 1480,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S14_1480.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S15_1600_ids.npy",
+   "id": "S15",
+   "start": 1560,
+   "end": 1668,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "close",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S15_1600.png",
+   "still_frame": 1600,
+   "faces_in_frame": false,
+   "still_seed2": "/root/cc/style_s2_g/S15_1600.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S16_1740_ids.npy",
+   "id": "S16",
+   "start": 1662,
+   "end": 1776,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "inventor",
+     "box": [
+      0.542,
+      0.3455,
+      0.6967,
+      0.4082
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "witA",
+     "box": [
+      0.0999,
+      0.4795,
+      0.3254,
+      0.575
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "witB",
+     "box": [
+      0.3268,
+      0.4637,
+      0.5464,
+      0.5599
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "inventor",
+     "box": [
+      0.4599,
+      0.3161,
+      0.8734,
+      0.5518
+     ],
+     "torso": [
+      0.5766,
+      0.4259,
+      0.649,
+      0.4756
+     ],
+     "key_side": "right",
+     "hero": false,
+     "costume_texture": "corduroy ribs",
+     "shading": "cylinder",
+     "legs_hidden": true,
+     "legs_visible_ratio": 0.014,
+     "mask_id": 20
+    },
+    {
+     "name": "witA",
+     "box": [
+      0,
+      0.4107,
+      0.4706,
+      0.9159
+     ],
+     "torso": [
+      0.1635,
+      0.5817,
+      0.2693,
+      0.6508
+     ],
+     "key_side": "right",
+     "hero": false,
+     "costume_texture": "",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.11,
+     "mask_id": 23
+    },
+    {
+     "name": "witB",
+     "box": [
+      0.1669,
+      0.381,
+      0.6901,
+      0.8792
+     ],
+     "torso": [
+      0.3914,
+      0.5671,
+      0.4956,
+      0.6336
+     ],
+     "key_side": "right",
+     "hero": false,
+     "costume_texture": "",
+     "shading": "cylinder",
+     "legs_hidden": false,
+     "legs_visible_ratio": 0.108,
+     "mask_id": 26
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S16_1740.png",
+   "still_frame": 1740,
+   "faces_in_frame": true,
+   "still_seed2": "/root/cc/style_s2_g/S16_1740.png"
+  },
+  {
+   "mask_npy": "/root/cc/maskbox/S17_1941_ids.npy",
+   "id": "S17",
+   "start": 1770,
+   "end": 1941,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "sky": null,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "fg_mask_id": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": true,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "S17_1941.png",
+   "still_frame": 1941,
+   "faces_in_frame": false,
+   "still_seed2": "/root/cc/style_s2_g/S17_1941.png"
+  }
+ ],
+ "relights": [
+  {
+   "name": "POP flash (S12)",
+   "start": 1240,
+   "end": 1256
+  },
+  {
+   "name": "hall lights up on prize day (S14)",
+   "start": 1404,
+   "end": 1430
+  }
+ ],
+ "fx_cards": [
+  {
+   "name": "fuse spark",
+   "start": 2,
+   "end": 22,
+   "border_px": 3
+  },
+  {
+   "name": "second fizz",
+   "start": 30,
+   "end": 50,
+   "border_px": 3
+  },
+  {
+   "name": "steam puffs over the rage face",
+   "start": 920,
+   "end": 938,
+   "border_px": 3
+  },
+  {
+   "name": "POP puff",
+   "start": 1240,
+   "end": 1252,
+   "border_px": 3
+  }
+ ],
+ "gags": [
+  {
+   "name": "aunt rubber noodle arms: they stretch out 2.3x across the parlour toward the lamp, flail and snap back (S02, gags.noodle; r23: description matched to the animation)",
+   "start": 92,
+   "end": 152
+  },
+  {
+   "name": "aunt rage-red face (hue swap)",
+   "start": 918,
+   "end": 980
+  }
+ ],
+ "text_margin": "PASS 13/13 bordered text panels centred, margins >= 8 %, imbalance <= 8 % (textmargin_sth.py, rule 442)",
+ "clipcheck": "see clipchk/CLIP_r19b.txt (rule 440, blocking)",
+ "limbs": {
+  "noodle": "every arm and leg is one curved tube, no elbow or knee joint (cast.py noodle(), rule 438 widths LW 15-17 with a trouser fill, AW 26)",
+  "mitten_hands": "round mitten, no fingers or thumb (cast.py mitt())",
+  "smear": "ghost smear: outgoing arm drawing lingers 2 f at 0.45/0.2 on every pose landing, frames 137,140,143,146,149,156,238,255,263,285,332,341,353,367,478,480,502,522,538,568"
+ },
+ "reflective_surface": {
+  "name": "lacquered red prize-hall stage",
+  "roughness": 0.08,
+  "scene": "S14"
+ },
+ "roughness_range": [
+  0.08,
+  0.2
+ ],
+ "captions": [
+  {
+   "start": 8,
+   "end": 9,
+   "text": "man",
+   "box": [
+    0.3954,
+    0.6828,
+    0.6037,
+    0.7286
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 160,
+   "end": 161,
+   "text": "You see,",
+   "box": [
+    0.3194,
+    0.6771,
+    0.6796,
+    0.7349
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 290,
+   "end": 291,
+   "text": "helper",
+   "box": [
+    0.3565,
+    0.6755,
+    0.6435,
+    0.7359
+   ],
+   "stroke_px": 6,
+   "scrim": 0.0
+  },
+  {
+   "start": 400,
+   "end": 401,
+   "text": "strangers?",
+   "box": [
+    0.2759,
+    0.6766,
+    0.7241,
+    0.7365
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 520,
+   "end": 521,
+   "text": "make that",
+   "box": [
+    0.2833,
+    0.6755,
+    0.7157,
+    0.7286
+   ],
+   "stroke_px": 6,
+   "scrim": 0.0
+  },
+  {
+   "start": 600,
+   "end": 601,
+   "text": "get the",
+   "box": [
+    0.3407,
+    0.6755,
+    0.6593,
+    0.7365
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 740,
+   "end": 741,
+   "text": "so no",
+   "box": [
+    0.3759,
+    0.6828,
+    0.6231,
+    0.7286
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 880,
+   "end": 881,
+   "text": "and",
+   "box": [
+    0.4074,
+    0.6755,
+    0.5926,
+    0.7286
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 940,
+   "end": 941,
+   "text": "fight:",
+   "box": [
+    0.3759,
+    0.6724,
+    0.6231,
+    0.7365
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 1060,
+   "end": 1061,
+   "text": "line",
+   "box": [
+    0.4083,
+    0.6724,
+    0.5907,
+    0.7286
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 1150,
+   "end": 1151,
+   "text": "for science,",
+   "box": [
+    0.2583,
+    0.6724,
+    0.7417,
+    0.7349
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 1244,
+   "end": 1245,
+   "text": "paid for",
+   "box": [
+    0.3315,
+    0.6724,
+    0.6685,
+    0.7359
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 1330,
+   "end": 1331,
+   "text": "in,",
+   "box": [
+    0.4324,
+    0.6724,
+    0.5667,
+    0.7349
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 1480,
+   "end": 1481,
+   "text": "handed",
+   "box": [
+    0.3343,
+    0.6755,
+    0.6648,
+    0.7286
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 1600,
+   "end": 1601,
+   "text": "in",
+   "box": [
+    0.4435,
+    0.6724,
+    0.5565,
+    0.7281
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 1740,
+   "end": 1741,
+   "text": "his",
+   "box": [
+    0.4231,
+    0.6724,
+    0.5759,
+    0.7286
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  },
+  {
+   "start": 1941,
+   "end": 1942,
+   "text": "peace.",
+   "box": [
+    0.3546,
+    0.6828,
+    0.6454,
+    0.7359
+   ],
+   "stroke_px": 6,
+   "scrim": 0.3
+  }
+ ],
+ "acts": [
+  {
+   "name": "act 1 (S01-S05)",
+   "easter_eggs": [
+    "DYNAMITE 1867 stencilled crate in the lab (S03)"
+   ]
+  },
+  {
+   "name": "act 2 (S06-S13)",
+   "easter_eggs": [
+    "the thrown will still in the parlour bin when the family gives in (S13)",
+    "KR stamped money bag (S09)"
+   ]
+  },
+  {
+   "name": "act 3 (S14-S17)",
+   "easter_eggs": [
+    "the PEACE dove flies back over Stockholm (S17)"
+   ]
+  }
+ ],
+ "prop_state": [
+  {
+   "prop": "the will",
+   "act": 1,
+   "state": "flat on the parlour table",
+   "shot": "S01"
+  },
+  {
+   "prop": "the will",
+   "act": 2,
+   "state": "thrown, lands in the bin",
+   "shot": "S06"
+  },
+  {
+   "prop": "the will",
+   "act": 2,
+   "state": "still crumpled in the bin beside the table (the flat sheet on the table is the blue STATUTES the stamp lands on)",
+   "shot": "S13",
+   "frame": 1300
+  },
+  {
+   "prop": "the prize statutes",
+   "act": 2,
+   "state": "blue printed sheet on the parlour table, stamped APPROVED",
+   "shot": "S13",
+   "frame": 1340
+  },
+  {
+   "prop": "dynamite stick",
+   "act": 2,
+   "state": "POP: turns into a dove",
+   "shot": "S12",
+   "frame": 1246
+  },
+  {
+   "prop": "the dove",
+   "act": 3,
+   "state": "flies back over Stockholm (callback)",
+   "shot": "S17",
+   "frame": 1840
+  },
+  {
+   "prop": "the will scroll",
+   "act": 2,
+   "state": "unrolled to the floor",
+   "shot": "S10"
+  }
+ ],
+ "origin_props": [
+  {
+   "prop": "the will in the parlour bin",
+   "left_at": "S06"
+  }
+ ],
+ "opener_transient_f": 2,
+ "hook": {
+  "type": "flip",
+  "speed": 141.8,
+  "t": 1.0
+ },
+ "transitions": [
+  {
+   "type": "dissolve",
+   "at": 82,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 164,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 312,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 454,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 556,
+   "len": 5,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 640,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 770,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 900,
+   "len": 5,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 978,
+   "len": 5,
+   "peak": 0
+  },
+  {
+   "type": "portal",
+   "at": 1080,
+   "len": 9,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 1204,
+   "len": 5,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 1288,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 1394,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 1560,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 1662,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "dissolve",
+   "at": 1770,
+   "len": 7,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 82,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 164,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 312,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 454,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 556,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 640,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 770,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 900,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 978,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 1204,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 1394,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 1662,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "whip",
+   "at": 1770,
+   "len": 12,
+   "peak": 0
+  },
+  {
+   "type": "dive",
+   "at": 1300,
+   "len": 40,
+   "peak": 0
+  },
+  {
+   "type": "dive",
+   "at": 1562,
+   "len": 40,
+   "peak": 0
+  }
+ ],
+ "holds": [],
+ "edit_mode": "classic",
+ "new_archetype": "vertical paper tear portal (Rick #17), S10 -> S11",
+ "number_beats": [
+  {
+   "text": "five prizes",
+   "prop": true
+  },
+  {
+   "text": "1897-1900 calendar",
+   "prop": true
+  },
+  {
+   "text": "1901",
+   "prop": true
+  },
+  {
+   "text": "December 10th",
+   "prop": true
+  }
+ ],
+ "state_changes_per_s": 0.62
+}

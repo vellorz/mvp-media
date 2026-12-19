@@ -1,0 +1,31 @@
+DSHADOWCHECK /root/cc/probe/out
+frames 20 characters ['chA', 'chB']
+tint median 0.411 (rule 410 guidance 0.30-0.45) min 0.408 max 0.414
+standing-character worst area change 0.000 (limit 0.10)
+FAILS 0
+f0 shadow_px 1209 hole 0.0000 overlaps []
+f6 shadow_px 1234 hole 0.0000 overlaps []
+f12 shadow_px 1293 hole 0.0000 overlaps []
+f18 shadow_px 1334 hole 0.0000 overlaps []
+f24 shadow_px 1476 hole 0.0007 overlaps []
+f30 shadow_px 1644 hole 0.0012 overlaps []
+f36 shadow_px 1869 hole 0.0011 overlaps []
+f42 shadow_px 1951 hole 0.0000 overlaps [('chA', 'chB', 60, 0.024)]
+f48 shadow_px 1970 hole 0.0015 overlaps [('chA', 'chB', 93, 0.015)]
+f54 shadow_px 1874 hole 0.0011 overlaps [('chA', 'chB', 173, 0.013)]
+f60 shadow_px 1899 hole 0.0021 overlaps [('chA', 'chB', 139, 0.013)]
+f66 shadow_px 1979 hole 0.0010 overlaps [('chA', 'chB', 38, 0.007)]
+f72 shadow_px 1947 hole 0.0031 overlaps []
+f78 shadow_px 1911 hole 0.0016 overlaps []
+f84 shadow_px 1834 hole 0.0005 overlaps []
+f90 shadow_px 1764 hole 0.0000 overlaps []
+f96 shadow_px 1618 hole 0.0006 overlaps []
+f102 shadow_px 1471 hole 0.0007 overlaps []
+f108 shadow_px 1482 hole 0.0007 overlaps []
+f114 shadow_px 1474 hole 0.0007 overlaps []
+chA TREND f12 area change 0.663 (at frame edge)
+chA TREND f24 area change 0.506 (at frame edge)
+chA TREND f30 area change 0.400 (at frame edge)
+chA TREND f36 area change 0.357 (at frame edge)
+chA TREND f102 area change 0.358 (steady, no reversal)
+chA no shadow on frames [0, 6] (off screen or hidden?)

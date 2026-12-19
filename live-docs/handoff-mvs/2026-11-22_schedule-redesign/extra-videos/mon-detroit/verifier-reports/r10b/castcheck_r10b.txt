@@ -1,0 +1,21 @@
+CASTCHECK (rule 329) det cast, rig from lib.py, BSY 0.91
+radioman   PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+seller     PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+lion       PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+lion2      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+bear       PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+fanman     PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+fanlady    PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+fanold     PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+newsboy    PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+dad34      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+mom34      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+gramps     PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kid34      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+operator   PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+clerk      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+dadM       PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+momM       PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidM       PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+grandmaM   PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+RESULT PASS

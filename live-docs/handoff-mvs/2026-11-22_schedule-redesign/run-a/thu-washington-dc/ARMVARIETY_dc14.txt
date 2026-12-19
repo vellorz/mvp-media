@@ -1,0 +1,19 @@
+SHOT S01 {'S01_ed': ['write']}
+SHOT S02 {'S02_pres': ['shrug', 'throw']}
+SHOT S03 {'S03_clerk': ['point', 'present', 'shrug']}
+SHOT S04 {'S04_mail': ['throw'], 'S04_clerk': ['head_grab']}
+SHOT S05 {'S05_clerk': ['wag']}
+SHOT S06 {'S06_ed': ['fist_pump', 'present'], 'S06_printer': ['carry']}
+SHOT S08 {'S08_ed': ['point', 'reach_high']}
+SHOT S09 {'S09_printer': ['press'], 'S09_ed': ['present']}
+SHOT S10 {'S10_ed': ['write']}
+SHOT S11 {'S11_presA': ['throw'], 'S11_presB': ['drop'], 'S11_presC': ['flick'], 'S11_presD': ['head_grab', 'wave']}
+SHOT S12 {'S12_clerk': ['carry']}
+SHOT S13 {'S13_ed': ['clutch', 'point', 'write']}
+SHOT S16 {'S16_mail': ['carry'], 'S16_town': ['clutch']}
+SHOT S18 {'S18_pres': ['present', 'stamp']}
+SHOT S19 {'S19_blueA': ['offer'], 'S19_greyA': ['shrug'], 'S19_blueB': ['clutch'], 'S19_greyB': ['wave'], 'S19_town': ['carry', 'present']}
+SHOT S20 {'S20_dadT': ['eat'], 'S20_kidT': ['fist_pump'], 'S20_momT': ['offer'], 'S20_grandT': ['wave']}
+SHOT S21 {'S21_kid': ['wave']}
+ARMVARIETY 42 actions 18 kinds of move FAIL 0
+TURNS 38 changes over 28 characters

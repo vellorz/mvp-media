@@ -1,0 +1,24 @@
+VO PACE GATE (rules 324, 338, 339, 325 re-check)  written 2026-11-24T04:45Z, before any scene file
+Script v4 (SCRIPT_GATE.md, gate v2). ElevenLabs Drew q0IMILNRPxOgtBTS4taI, eleven_v4, flow Aj3oTC3DZVVvxxCPxHVG.
+Chosen: take C = generation ZhsMMNZpvLXyb7M41LxY (audio/vo_raw_takeC.mp3 -> audio/vo_trim.wav).
+
+RAW (rule 338, faster-whisper small.en word times, words / first-to-last word span):
+  take C  206 words / 61.52 s = 3.35 w/s   (floor 3.25: PASS)
+  take D  205 heard / 63.36 s = 3.24 w/s   (under 3.25: rejected)
+  v3 takes A 3.27, B 3.30 (withdrawn: turn at 67.9 % on real audio, see SCRIPT_GATE gate v2)
+PAUSE TRIM (rule 339): only pauses under -45 dBFS lasting >= 150 ms shortened to 140 ms (70 ms kept each side); 3.52 s removed;
+  seconds above -40 dBFS before 39.742, after 39.742 (no voice removed); re-transcription hears all 206 words incl. every final "s".
+TRIMMED (rule 324): 206 words / 58.00 s = 3.53 w/s  (3.4-4.1: PASS)
+GAPS (rule 179): none over 0.8 s; largest 0.48, 0.48, 0.46, 0.42, 0.40 s  (PASS)
+BEATS on real word times, runtime = 58.30 s + 0.6 s = 58.90 s (rule 325):
+  "You see," world rule        5.76 s   (3-8 s)      PASS
+  doubter quote "Who joins"   11.96 s   (8-15 s)     PASS
+  escalation 1 "But he asked" 18.00 s   (15-35 s)    PASS
+  escalation 2 "Then one night" 27.12 s (15-35 s)    PASS
+  escalation 3 "nine days"    34.04 s   (15-35 s)    PASS
+  turn "Most folks"           42.36 s = 71.9 %  (70-75 %)  PASS
+  reveal "You see, that little club" 49.98 s = 84.8 %  (70-90 %)  PASS
+  payoff last word "paper"    57.76 s (last word)    PASS
+PITCH: F0 median 160.5 Hz (Drew energetic 160-180; under 150 = re-record) PASS; swing 16.7 semitones (>= 12) PASS
+Whisper heard "Kans Kamper" as one token "KansKamper"; split at its midpoint in the words json (captions use the script text).
+RESULT: PASS. Building on take C.

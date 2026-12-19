@@ -1,0 +1,16 @@
+CASTCHECK (rule 329) det cast, rig from lib.py, BSY 1.07
+priest     PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+teacher    PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+choirman   PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+organbuilder PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+singerW    PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+singerM    PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+emperor    PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+tsar       PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+gent       PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+archivist  PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidS       PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+womanS     PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+guestM     PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+guestW     PASS torso 1.04 legs 1.71 total 3.76 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+RESULT PASS

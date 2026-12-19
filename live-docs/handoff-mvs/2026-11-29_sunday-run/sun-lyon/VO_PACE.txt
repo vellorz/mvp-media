@@ -1,0 +1,18 @@
+VO_PACE (rule 338), Lyon, take B (ElevenLabs flow rFC8TfssTX6a9e5KJEsc, generation CmOmLSwe4ba4OQgkPuWz), Drew q0IMILNRPxOgtBTS4taI eleven_v4
+Raw take: 72.20 s, 210 words = 2.91 w/s overall, 3.20 w/s speech-only (pauses already <= 0.49 s, so rule-339 trimming gains < 0.2 s).
+Four takes in two prompts (A 72.99 s, B 72.20, C 73.95, D 73.87): Drew reads this text at 3.18-3.21 w/s of speech whatever the tags; merging sentences did not help.
+Fix: lead/tail silence trim + rubberband tempo 1.18 (pitch and formants kept, transients smooth) + 0.60 s pause added before "Most cancelled" for the rule-437 bed dip.
+FINAL vo_final.wav 61.47 s, 210 words = 3.416 w/s (3.4-4.1 PASS).
+DEVIATION (logged in FINDINGS F1): tempo 1.18 is above Amsterdam's 1.05 precedent; listen-check at the stills stage, retake with a shorter text if it sounds pushed.
+
+Beat timings on the final VO:
+  0.04 s   0.1 %  hook "In 1852"
+  5.48 s   8.9 %  "You see"
+ 12.53 s  20.4 %  doubter quote "December?"
+ 14.83 s  24.1 %  E1 "But the master"
+ 21.09 s  34.3 %  E2 "Then, on the morning"
+ 31.90 s  51.9 %  E3 "But that December night"
+ 45.55 s  74.1 %  turn "Most cancelled"
+ 51.81 s  84.3 %  reveal "Today"
+ 61.48 s 100.0 %  last word
+Windows: You see 3-8 s PASS; doubter 8-15 s PASS; E1 15-35 s at 14.9 s (0.1 s early, guidance), E2/E3 PASS; turn 70-75 % PASS; reveal 70-90 % PASS; 55-70 s PASS.

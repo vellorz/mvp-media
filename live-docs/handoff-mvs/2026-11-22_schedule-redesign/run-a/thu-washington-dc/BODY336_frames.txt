@@ -1,0 +1,31 @@
+S01 S01_ed       f35 torso 0.95 legs 1.12 H (dress: legs exempt)
+S02 S02_pres     f113 torso 0.96 legs 1.13 H
+S03 S03_clerk    f229 torso 0.95 legs 1.17 H
+S04 S04_mail     f353 torso 0.94 legs 1.12 H
+S04 S04_clerk    f353 torso 0.96 legs 1.16 H
+S05 S05_clerk    f455 torso 0.95 legs 1.13 H
+S06 S06_ed       f559 torso 0.92 legs 1.10 H (dress: legs exempt)
+S07 S07_ed       f649 torso 0.99 legs 1.20 H (dress: legs exempt)
+S08 S08_ed       f737 torso 0.99 legs 1.22 H (dress: legs exempt)
+S09 S09_printer  f847 torso 0.94 legs 1.11 H
+S09 S09_ed       f847 torso 0.96 legs 1.20 H (dress: legs exempt)
+S10 S10_ed       f932 torso 0.92 legs 1.04 H (dress: legs exempt)
+S11 S11_presA    f1017 torso 0.96 legs 1.14 H
+S11 S11_presB    f1069 torso 0.96 legs 1.16 H
+S11 S11_presC    f1103 torso 0.96 legs 1.14 H
+S13 S13_ed       f1349 torso 0.94 legs 1.11 H (dress: legs exempt)
+S16 S16_mail     f1541 torso 0.99 legs 1.25 H
+S16 S16_town     f1541 torso 0.99 legs 1.26 H (dress: legs exempt)
+S18 S18_pres     f1685 torso 0.95 legs 1.11 H
+S19 S19_blueA    f1809 torso 0.90 legs 1.04 H
+S19 S19_greyA    f1809 torso 0.96 legs 1.17 H
+S19 S19_blueB    f1809 torso 0.97 legs 1.18 H
+S19 S19_greyB    f1809 torso 0.97 legs 1.19 H
+S20 S20_grandT   f1933 torso 0.97 legs 1.16 H
+S20 S20_momT     f1933 torso 0.96 legs 1.14 H
+S20 S20_dadT     f1933 torso 0.86 legs 0.95 H
+S20 S20_kidT     f1933 torso 1.04 legs 0.88 H
+MEDIAN torso 0.96 (>=0.90) legs 1.14 (>=1.15) n=27/19
+RESULT_336B FAIL
+
+RULE 336b MEDIANS excluding S19/S20 (pitched 16-17 deg, judged on the sheet) and dress figures: torso 0.96 legs 1.14 n=11

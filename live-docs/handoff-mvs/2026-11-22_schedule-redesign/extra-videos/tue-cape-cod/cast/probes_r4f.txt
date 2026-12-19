@@ -1,0 +1,30 @@
+SCENE_OK all
+ARMPROBE 0 samples 0 pairs
+CAPPROBE 0
+OCCPROBE_DONE
+CHECK_FLOAT FAIL 4
+CHECK_WALKCLIP PASS 0
+MOVING_SHARE 98.5
+PITCH_UP_FAILS []
+JOIN_306_DOUBLE_PUSH []
+RESULT PASS
+LIMBCHECK instances 55 fail 0 []
+LIMBCHECK torso_H median 1.077 range 1.077 1.077  legs_H median 1.209 range 1.209 1.209
+LIMBCHECK_DONE
+FACECOUNT distinct 25 ['angry_squint', 'annoyed', 'blink', '
+FACECOUNT elder 7 ['deadpan', 'laugh', 'proud', 'talkA', 'ta
+FACECOUNT master 5 ['deadpan', 'grin', 'happy', 'neutral', '
+FACECOUNT nausetA 4 ['blink', 'deadpan', 'neutral', 'worried
+FACECOUNT nausetB 4 ['blink', 'deadpan', 'neutral', 'worried
+FACECOUNT nausetC 7 ['blink', 'deadpan', 'grin', 'happy', 'n
+FACECOUNT pilgrimA 12 ['angry_squint', 'blink', 'deadpan', '
+FACECOUNT pilgrimB 12 ['angry_squint', 'blink', 'deadpan', '
+FACECOUNT pilgrimC 13 ['angry_squint', 'blink', 'deadpan', '
+FACECOUNT pilgrimD 7 ['blink', 'deadpan', 'grin', 'happy', '
+FACECOUNT sailorA 10 ['angry_squint', 'annoyed', 'deadpan', 
+FACECOUNT sailorB 9 ['angry_squint', 'blink', 'deadpan', 'de
+FACECOUNT tourA 4 ['grin', 'happy', 'laugh', 'open_smile']
+FACECOUNT tourB 5 ['cool_shades', 'grin', 'happy', 'open_smi
+FACECOUNT townA 7 ['angry_squint', 'deadpan', 'happy', 'neut
+FACECOUNT townB 7 ['angry_squint', 'deadpan', 'happy', 'neut
+SHEET_DONE 15

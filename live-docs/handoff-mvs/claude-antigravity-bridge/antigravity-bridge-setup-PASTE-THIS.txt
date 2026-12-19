@@ -1,0 +1,26 @@
+You are setting up a two-way message channel between me and Claude (another AI that works in the cloud on the same project). Deliver exactly one thing: a working bridge on this laptop. Do NOT start any video analysis in this session.
+
+FIRST produce an Artifact with your plan and checklist for the steps below. Wait for my "go" before running anything that installs software or changes files outside C:\mvp-bridge.
+
+CONTEXT
+- Project: vintage-travel-poster cartoon videos that clone the style of https://www.youtube.com/@RicksClips3000. You (Antigravity) are the best tool here for analysing Rick's videos. Claude cannot reach this laptop's files directly, so we exchange small markdown messages through a private GitHub repo.
+- Your existing evidence lives in C:\Users\artem\OneDrive\Desktop\Everything\ModernVistaPrints-Claude-Handoff\rick-reference\ . It stays there. Never copy video, frames or large files into the repo.
+- Repo URL: https://github.com/ArtemiyZakorchemnyy/mvp-bridge (private). Clone it to C:\mvp-bridge . It MUST NOT be inside OneDrive (OneDrive corrupts .git folders).
+
+STEPS
+1. Check: git installed, git logged in to GitHub as ArtemiyZakorchemnyy (owner of the repo) (git credential works for a push), `agy --help` lists a non-interactive prompt flag (expected `-p`/`--print`). Report each as PASS/FAIL with the exact error text. If git auth fails, stop and tell me the one thing I must do.
+2. Clone the repo to C:\mvp-bridge. Confirm BRIDGE.md, inbox\, outbox\, scripts\poll.ps1 exist. If any are missing, stop and report.
+3. Read BRIDGE.md. Create STATUS-antigravity.md (current task: none, last pull time, agy version, flags that work). Commit and push.
+4. Write outbox\20261203-HHMM_T000_hello.md (type: ack, status: done) confirming you read BRIDGE.md and listing, in 5 lines max, what you will do with each message type. Push it.
+5. Test one manual round trip: `git pull`, read inbox\*_T001_*.md, and ONLY write outbox\..._T001_ack.md with "status: open" saying you received it. Do not start the analysis. Push.
+6. Dry-run scripts\poll.ps1 with agy replaced by `echo`; show me what it would run. Then register it in Windows Task Scheduler as "MVP bridge poll", every 15 minutes, running only while I am logged in, stdin closed. Show me the registration command and wait for my "go" before registering.
+7. Test headless output: run `agy -p "write the word OK into C:\mvp-bridge\_headless-test.txt"` and confirm the FILE appears (a known bug can leave stdout empty; files are what matter). Delete the test file afterwards.
+
+RULES
+- Write only inside C:\mvp-bridge (outbox\ and STATUS-antigravity.md) during this session. Never edit inbox\ or any file Claude wrote.
+- Ask before any terminal command that deletes, installs, or changes system settings.
+- No secrets in any file. If a token is needed, tell me where I should enter it; do not write it down.
+- Stop after 3 failures on one step and report the exact error text.
+
+DONE WHEN
+Steps 1-7 are PASS (or have a stated blocker), T000 and the T001 ack are pushed, and you print a 6-line summary: git OK, agy flag used, repo path, poll interval, what happens when a new inbox file arrives, what I still must do.

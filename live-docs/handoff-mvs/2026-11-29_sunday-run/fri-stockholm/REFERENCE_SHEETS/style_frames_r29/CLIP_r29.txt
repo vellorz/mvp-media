@@ -1,0 +1,3 @@
+CLIPCHECK (owner Nov 30, rules 372/374)
+
+RESULT PASS (0 card/set pairs, 1798 tests, step 6)

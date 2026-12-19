@@ -1,0 +1,3 @@
+CONTACTCHECK (rules 372/376)
+
+RESULT PASS (0 faults, 527 set meshes, 27 characters)

@@ -1,0 +1,37 @@
+# Scene build v5e (Nov 24 ~09:35Z), src/scene_sb.py, 22 shots, 5 sets
+- Build: SCENE_OK, COMBOS 39 measured/approved + 16 walks (lib.combo, walks v3). No new or inferred moves.
+- lib.rigcheck (every 6th frame 0-2040): **0 faults** (`RIGCHECK_v5e.txt`). v4 had 69:
+  - 66 COPLANAR_CARD on the 0.8-scale kids: the kid roots now scale (0.8, 1.0, 0.8), so card depth gaps stay 1.25 mm.
+  - 3 FOOT during hops: AIR is now loaded into rigcheck.
+  - 1 SHADOW_OVERLAP S10 (0.02 mm): the scaled kid's blob height is now divided back by its scale.
+- Set dressing (v5): banners, barrels, crates, lantern posts and pennants in the square; carpet, candle stands and banners in the nave; shelf, books and candlestick in the council; rug, plates, pots and a picture in the rooms. Background crowds in S02, S13, S20 and S21.
+- Camera dolly-in on 11 shots, from the set sheet: our heads read smaller than Rick's.
+- Framing fixes after the st9 stills:
+  - S01: preacher, kid and saint sign now share the frame (before, both people were out of frame).
+  - S12: the kid in the foreground is pushed back.
+  - S19: the reader is whole before the push to the chronicle.
+  - S21: people first, then a tilt up to the tree on "the big tree".
+- Test stills: `TEST_STILLS/test_stills_v5e_grid.jpg`, 28 frames at 25 %, Cycles 6 spp, CPU.
+- Set sheet beside Rick frames: `REFERENCE_SHEETS/SETS_v1_sheet.jpg`.
+- Known and open:
+  - S05: a stall awning edge and a pole cross the bottom of the frame while the camera rises up the church front. I kept them as foreground depth.
+  - S21: the tree canopy reads dark underneath.
+  - Our sets are still less dense than Rick's.
+
+## v5f-v5h (Nov 24, about 10:00-12:55Z): run lead's conditional-OK fixes
+- **S07 pulpit:** now a goblet-shaped Gothic pulpit in dark oak. It has eight arched panels with gilt posts and rail, a red cloth with a gold cross facing the camera, and a railed stair. Before, it read as a pink drum.
+- **S05:** the camera rises to the right of the stall row, so no awning or pole crosses the frame.
+- **S21 tree:** three warm fill lights sit under the tiers, with a bulb ring along each tier's lower rim. The underside is now lit.
+- **Set dressing:**
+  - Nave: two iron candle chandeliers.
+  - Council: Strasbourg arms (a white shield with a red bend) in a gilt frame, gold table fringe, inkwell with quill, and a red seal.
+  - Snow square: a snow-capped well and a sledge with gifts.
+- **S20-S22 light (v5h):** the market key lights changed from (1.0,0.80,0.55) to (1.0,0.87,0.72). Graded S20 faces were B/R 0.80, even with the grade's B gain at 1.22.
+- **Checks:**
+  - rigcheck: 0 faults (`RIGCHECK_v5h.txt`).
+  - Graded skin: 22/22 in the rule 355 band (`SKIN355_graded_sb.txt`).
+  - Stills of the fixes: `TEST_STILLS/test_stills_v5f_fixes_grid.jpg`. The v5g/v5h changes after those stills are the smaller pulpit arches and the market light only.
+- **PC package sb1:** mvp-media claude/project-thread-f4gp4a, commit 1221ca8, folder engine/cartoon-3d/render-test/sb1.
+  - Size and checksum: 100,599,625 bytes, sha dde3c76e...1407.
+  - Face images that never render were dropped (slim_sb.py), taking it from 576 MB to 101 MB. The full pack needed about 11 GB of RAM to load.
+  - Slim check: 5/7 frames bit-identical to the source blend. S20/S21 mean difference is under 0.1/255 (sampling noise).

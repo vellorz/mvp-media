@@ -1,0 +1,23 @@
+VO PACE GATE (rule 324) sun-strasbourg, take E, written 2026-11-24T06:15Z before any scene, caption, music or timing file
+Take E: flow vewPd4q3VNAemPi0a6aU node 9alkRLjogfk4WEDScbux generation KEnRPkZhT1XPtjAEsmOV (73.92 s raw); script = SCRIPT_GATE.md GATE v4 (230 words, vo_text.txt)
+Tags: [energetic, playful storytelling] [talking fast]; [amused] kids' line; [talking fast]; [building excitement] [talking fast] turn; [talking fast] reveal
+Earlier takes withdrawn, none used: A (VO_PACE_takeA_FAIL.txt), B, C, D (VO_PACE_takeB_takeC_FAIL.txt). No speed change on any take.
+Word times: faster-whisper small.en word_timestamps; audio/vo_final.words.json (ASR writes 450 as one token and 'St.' for Saint; script count 230 used)
+Pause trim: DC's gapcut4.py (audio/gapcut4.py), MAXG 0.14 s, REL 18 dB, same as DC take D; speech never cut or stretched; 73.92 -> 67.20 s, 31 pauses shortened (audio/vo_final.cutlog.json)
+
+RESULT: 230 words over 66.90 s = 3.438 words/s  [3.4-4.1]  PASS
+Gaps over 0.8 s: 0  [max 3]  PASS;  over 1.2 s: 0  [0]  PASS
+Largest gaps: [('You?', 0.4), ('laugh.', 0.4), ('toys?', 0.38), ('St.', 0.36), ('St.', 0.36)]
+Median F0 179.0 Hz (energetic Drew 160-180; re-record under 150)
+Runtime: last word end 66.90 + 0.6 s tail = 67.50 s  [55-70]  PASS
+  'You see,' world rule (3-8 s): 4.24 s  PASS
+  quoted doubter 'Then who brings the toys? You?' (8-15 s): 11.72 s  PASS
+  escalation 1 'So in one sermon' (15-35 s): 18.72 s  PASS
+  escalation 2 'Then the town council' (15-35 s): 23.56 s  PASS
+  escalation 3 'Two days before' (15-35 s): 28.32 s  PASS
+  turn 'But then the town' (70-75 %): 48.04 s = 71.2 %  PASS
+  reveal (trees) 'They brought' (70-90 %): 50.92 s = 75.4 %  PASS
+  reveal mechanism 'You see, it's one of the first' (70-90 %): 55.02 s = 81.5 %  PASS
+  reveal market 'And that fair is still here' (70-90 %): 58.86 s = 87.2 %  PASS
+  payoff word 'Nicholas' starts 66.90 s; video must end by 68.10 s (rule 178)
+ALL ROWS PASS: scene build may start on these word times.

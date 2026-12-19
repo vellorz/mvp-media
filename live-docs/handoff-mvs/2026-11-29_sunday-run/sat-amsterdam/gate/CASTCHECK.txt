@@ -1,0 +1,17 @@
+CASTCHECK (rule 329) det cast, rig from lib.py, BSY 1.03
+teach      PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+friendA    PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+friendB    PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidA       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidB       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidC       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidD       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+saint      PASS torso 1.00 legs 1.65 total 3.65 H  robe 2.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+sailorA    PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+sailorB    PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidM1      PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidM2      PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidM3      PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+mum        PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+dad        PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+RESULT PASS

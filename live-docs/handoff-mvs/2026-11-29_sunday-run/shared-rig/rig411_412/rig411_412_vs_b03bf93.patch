@@ -1,0 +1,392 @@
+--- /root/ldn/repo/engine/cartoon-3d/render/blender/bcn/cast.py	2026-11-29 18:21:44.825819010 +0000
++++ cast.py	2026-11-29 19:22:27.421528564 +0000
+@@ -76,6 +76,7 @@
+     #   # library round 2: Rick hairstyles; TD = face slide toward the turned side
+     if HD: hs='_hairdo'; X.hairdo_back(d,HD,hair,K)
+     if hs=='bun': d.ellipse([382,40,642,280],fill=hair,outline=K,width=OUT)
++    if hs=='bob': d.rounded_rectangle([70,200,954,800],250,fill=hair,outline=K,width=OUT)   # ldn: approved M1 side-part bob, back hair to the jaw
+     if hs=='long': d.rounded_rectangle([100,260,924,980],200,fill=hair,outline=K,width=OUT)
+     if hs=='mullet': d.rounded_rectangle([170,320,854,1010],140,fill=hair,outline=K,width=OUT)   # back hair, crown to shoulders
+     if hs=='tied': d.rounded_rectangle([150,250,874,1000],180,fill=hair,outline=K,width=OUT)   # cc: long hair falling behind the shoulders
+@@ -92,7 +93,7 @@
+         ov=Image.new('RGBA',(1024,1024),(0,0,0,0)); od=ImageDraw.Draw(ov); od.ellipse([130,158,894,922],fill=(170,60,170,120)); im.alpha_composite(ov); d=ImageDraw.Draw(im)
+     if 'gloom' in ex or 'redglow' in ex: X.pre(im,ex); d=ImageDraw.Draw(im)   # library: rage gloom on the head top
+     PRE=im.copy() if c.get('hat3d') else None   # library round 3: head before any front hair, to undo hair under a hat
+-    if hs in('short','bald','bun','mullet','tied','white'):   # r9: hairlines raised with the features (hair ends ~285, brows at 300)
++    if hs in('short','bald','bun','mullet','tied','white','bob'):   # r9: hairlines raised with the features (hair ends ~285, brows at 300)
+         if hs=='short': d.chord([150,150,874,420],180,360,fill=hair,outline=K,width=OUT)
+         if hs=='bun': d.chord([150,150,874,410],180,360,fill=hair,outline=K,width=OUT)
+         if hs=='bald':
+@@ -100,6 +101,9 @@
+         if hs=='mullet': d.chord([150,150,874,420],180,360,fill=hair,outline=K,width=OUT)
+         if hs=='tied': d.chord([150,150,874,420],180,360,fill=hair,outline=K,width=OUT)
+         if hs=='white': d.chord([200,160,824,380],180,360,fill=hair,outline=K,width=OUT)
++        if hs=='bob':   # ldn M1: crown cap with a side part, fringe swept to one side
++            d.chord([140,140,884,440],180,360,fill=hair,outline=K,width=OUT); d.pieslice([150,150,700,560],185,290,fill=hair,outline=K,width=OUT-4)
++            d.arc([330,175,760,420],200,245,fill=tuple(min(255,int(v*1.4)+30) for v in hair[:3])+(255,),width=10)
+     if HD: X.hairdo(d,HD,hair,K,dx=TD//3)
+     base=im; im,d=new(1024,1024)   # hats on their own layer, squashed x0.6 from the top (peaks end <= 245)
+     hat=c.get('hat')
+@@ -171,6 +175,13 @@
+ # slim column garment (narrower than the head), long coat/robe to the shins, hard cel shadow on the left third,
+ # light rim on the right, ink detail (collar, placket, buttons, belt + buckle, hem band, fold lines),
+ # stick legs with small shoes; thin sleeves with a cuff and a small hand. Drawn at 2x and downsampled (clean edges).
++# ldn (rule 412, owner Nov 27 + rule 431): TALLER UPRIGHT BUILD. Legs get LEGX extra px (of the 800 px card); body/leg canvases grow
++# from 1100 to H1 rows at the bottom; torso rows keep their pixel rows, so every torso/arm/head pivot moves up by the same amount
++# (lib.LEG_DZ). Leg geometry is drawn in the old 1100-row space and mapped by _my(): rows below the hip line Y0L stretch by LS,
++# foot ellipses keep their size (only their centre row moves). LEGX 150 -> legs ~1.63 H, total ~3.61 H (Rick #24 3.72/1.56, #25 3.93/1.62).
++LEGX=150; H1=1100+LEGX; Y0L=545-120; LS=(1056+LEGX-Y0L)/(1056-Y0L)
++def _my(y): return y if y<=Y0L else Y0L+(y-Y0L)*LS
++def _LP(P): return [(x,_my(y)) for x,y in P]
+ SS=2; BOUT=17   # round 4: body outline as heavy as the head's (verifier: thin body outlines vs heads)
+ def lt(c,f=1.12): return tuple(min(255,int(v*f)) for v in c[:3])+(255,)
+ GB={'tall':(98,175,215),'short':(98,180,222),'round':(98,200,238)}   # r8b: one build for all (guide v1.3 x.3: torso 1.00 H, legs 1.25-1.3 H, total 3.2-3.35 H); kinds differ in width only   # top px, shoulder half-width, hem half-width
+@@ -192,9 +203,65 @@
+     return pts,y0,w0,w1,y1
+ def _S(p): return [(x*SS,y*SS) for x,y in p]
+ def _hw(y,y0,w0,w1,y1): return w0+(w1-w0)*max(0,min(1,(y-y0-70)/(y1-y0-70)))
++
++# ldn (rule 411, owner Nov 27 + rule 431): SHADED CHARACTERS like Rick #21-#25. (a) cylinder falloff 12 % across the torso (light from the
++# upper right) on top of a softer cel crescent; (b) a 2-3 px rim on the lit edge tinted by the scene light (cast.json "rim": amber lamp
++# f8c70f default, "moon" bec9e2, "pink" f6dae1); (c) one costume texture tier per hero (cast.json "tex": knit, tweed, cord, quilt, plaid),
++# drawn inside the garment. Heads stay flat cream (head_shade unchanged), ink stays plum and unlit.
++RIMS={'amber':(248,199,15),'moon':(190,201,226),'pink':(246,218,225)}
++CREASE=0.84   # cel crescent tone (was 0.74, flat-era); the cylinder falloff carries the rest
++def _tex411(c,W,H,R,y0,y1):
++    t=c.get('tex'); L=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(L); s=lambda v:int(v*SS)
++    if not t: return L
++    a=dk(R,0.80); b=lt(R,1.18)
++    if t=='knit':   # Norwegian sweater: cream yoke band with a row of eight-point stars and dots, ribbed hem
++        cr=tuple(c.get('knit2',(236,228,210)))+(255,); yb0,yb1=y0+40,y0+190
++        d.rectangle([0,s(yb0),W,s(yb1)],fill=cr)
++        for x in range(250,560,62):
++            cx,cy=x,(yb0+yb1)/2
++            for k in range(8):
++                an=math.radians(k*45); d.line([s(cx),s(cy),s(cx+24*math.cos(an)),s(cy+24*math.sin(an))],fill=R,width=s(9))
++            d.ellipse([s(cx+27),s(yb0+14),s(cx+37),s(yb0+24)],fill=R); d.ellipse([s(cx+27),s(yb1-24),s(cx+37),s(yb1-14)],fill=R)
++        for x in range(200,620,24): d.line([s(x),s(yb0+2),s(x+12),s(yb0+14)],fill=R,width=s(5)); d.line([s(x),s(yb1-2),s(x+12),s(yb1-14)],fill=R,width=s(5))
++        for x in range(200,620,18): d.line([s(x),s(y1-70),s(x),s(y1+40)],fill=a,width=s(5))
++    elif t=='tweed':   # herringbone
++        for x in range(150,660,28):
++            for y in range(y0,y1+60,22): d.line([s(x),s(y),s(x+12),s(y+14)] if (x//28)%2 else [s(x+12),s(y),s(x),s(y+14)],fill=a,width=s(3))
++    elif t=='cord':   # corduroy ribs with dots
++        for x in range(150,660,20): d.line([s(x),s(y0),s(x),s(y1+60)],fill=a,width=s(4))
++        for x in range(160,660,40):
++            for y in range(y0+20,y1+60,40): d.ellipse([s(x-3),s(y-3),s(x+3),s(y+3)],fill=b)
++    elif t=='quilt':   # quilted diamond stitching
++        for k in range(-12,14):
++            x0=400+k*60
++            for y in range(y0,y1+60,16): d.line([s(x0+(y-y0)),s(y),s(x0+(y-y0)+8),s(y+8)],fill=a,width=s(3)); d.line([s(x0-(y-y0)),s(y),s(x0-(y-y0)-8),s(y+8)],fill=a,width=s(3))
++    elif t=='plaid':
++        p=tuple(c.get('plaid2',(150,40,40)))+(110,)
++        for x in range(150,660,70): d.rectangle([s(x),0,s(x+18),H],fill=p)
++        for y in range(y0,y1+60,70): d.rectangle([0,s(y),W,s(y+18)],fill=p)
++        for x in range(185,660,70): d.line([s(x),0,s(x),H],fill=a,width=s(3))
++    return L
++def _shade411(im,gm,c,y0,w0,w1,y1):
++    W,H=im.size; A=np.asarray(im).astype(np.float32); g=np.asarray(gm)>0
++    cols=np.nonzero(g.any(0))[0]
++    if len(cols)==0: return im
++    xl,xr=cols[0],cols[-1]; u=(np.arange(W)-(xl+xr)/2)/max(1,(xr-xl)/2)   # -1 left (shadow) .. +1 right (lit)
++    f=1.0-0.12*np.clip((1-u)/2,0,1)**1.3   # 12 % falloff across the body
++    A[...,:3]=np.where(g[...,None],A[...,:3]*f[None,:,None],A[...,:3])
++    out=Image.fromarray(A.clip(0,255).astype(np.uint8),'RGBA')
++    # rim: inside the lit-side outline, 3 px (6 at SS) band just inside the ink, environment tint
++    rc=RIMS.get(c.get('rim','amber'),RIMS['amber']) if isinstance(c.get('rim','amber'),str) else tuple(c['rim'])
++    from PIL import ImageChops as _C
++    er1=gm.filter(ImageFilter.MinFilter(2*(BOUT//2)*SS//2+1)); er2=er1.filter(ImageFilter.MinFilter(2*3*SS+1))
++    band=_C.subtract(er1,er2)
++    side=Image.fromarray(((u[None,:]>0.25)&np.ones((H,1),bool)).astype(np.uint8)*255).filter(ImageFilter.GaussianBlur(8*SS))
++    top_=Image.fromarray((np.arange(H)[:,None]<(y1-30)*SS).repeat(W,1).astype(np.uint8)*255)
++    m=_C.multiply(_C.multiply(band,side),top_).point(lambda v:int(v*0.85))
++    out.paste(Image.new('RGBA',(W,H),tuple(rc)+(255,)),(0,0),m)
++    return out
+ def body(name,stride=0):
+     c=C[name]; kind=c.get('body','tall'); R=tuple(c['coat'])+(255,); cue=c.get('cue')
+-    W,H=800*SS,1100*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
++    W,H=800*SS,H1*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+     legc=dk(tuple(c.get('legs',(40,36,40))),0.8); shoe=(34,26,22,255)
+     pts,y0,w0,w1,y1=_sil(kind); s=lambda v:int(v*SS)
+     # legs (thin sticks) + small shoes; stride poses spread the feet, one lifted
+@@ -205,6 +272,7 @@
+         x=400+sx*62; fx=x+sx*20+(sx*60 if stride else 0); lift=(70 if (stride==1 and sx<0) or (stride==2 and sx>0) else 0); fy=1056-lift
+         y_0=y1-60; cx_=(x+fx)/2+sx*30; cy_=(y_0+fy)/2
+         P=[((1-t)**2*x+2*(1-t)*t*cx_+t*t*fx,(1-t)**2*y_0+2*(1-t)*t*cy_+t*t*fy) for t in [i/24 for i in range(25)]]
++        P=_LP(P); fy=_my(fy)
+         d.line(_S(P),fill=K,width=s(LW),joint='curve')
+         d.line(_S(P),fill=legc,width=s(LW-14),joint='curve')   # r6det: filled tube (trouser colour) inside the ink
+         for p_ in (P[0],P[-1]): d.ellipse([s(p_[0]-LW/2),s(p_[1]-LW/2),s(p_[0]+LW/2),s(p_[1]+LW/2)],fill=K)
+@@ -212,11 +280,12 @@
+     # garment base
+     gm=Image.new('L',(W,H),0); ImageDraw.Draw(gm).polygon(_S(pts),fill=255)
+     base=Image.new('RGBA',(W,H),R); im.paste(base,(0,0),gm); d=ImageDraw.Draw(im)
++    _tx=_tex411(c,W,H,R,y0,y1); im.paste(_tx,(0,0),Image.composite(_tx.split()[3],Image.new('L',(W,H),0),gm)); d=ImageDraw.Draw(im)   # ldn rule 411(c)
+     L=[]   # detail layer drawn clipped to the garment
+     det=Image.new('RGBA',(W,H),(0,0,0,0)); dd=ImageDraw.Draw(det)
+-    shade=dk(R,0.74); rim=lt(R,1.16); line2=dk(R,0.52)
++    shade=dk(R,CREASE); rim=lt(R,1.10); line2=dk(R,0.52)   # ldn rule 411: softer crescent (cylinder falloff in _shade411)
+     # hard cel shadow: left third, slightly curved edge (light from the upper right, Rick-style)
+-    sh=[(400-260,0)]+[(400-60-int(40*math.sin(math.pi*t)), int(1100*t)) for t in [i/20 for i in range(21)]]+[(400-260,1100)]
++    sh=[(400-260,0)]+[(400-60-int(40*math.sin(math.pi*t)), int(H1*t)) for t in [i/20 for i in range(21)]]+[(400-260,H1)]
+     dd.polygon(_S(sh),fill=shade)
+     dd.polygon(_S([(400+w0-16,y0+40),(400+w0+30,y0+40),(400+w0+30+(w1-w0)*0.5+40,(y0+y1)/2),(400+w1+40,y1),(400+w1-22,y1),(400+(w0+w1)/2+24-19,(y0+y1)/2)]),fill=rim)   # rim follows the bulge
+     hemh=34 if cue not in('apron',) else 0
+@@ -308,6 +377,21 @@
+         for k in range(3): yy=y0+90+k*34; dd.line(_S([(384,yy),(416,yy+20)]),fill=(120,96,70,255),width=s(5)); dd.line(_S([(416,yy),(384,yy+20)]),fill=(120,96,70,255),width=s(5))
+         dd.rectangle([0,s(y1-120),W,s(y1-96)],fill=dk(R,0.86))   # shirt tucked into the knickerbockers
+         folds(3)
++    elif cue=='chain':   # ldn: civic chain of office over a dark coat (generic gold links + plain round badge; no arms or crest)
++        lapels(dk(R,0.72),shirt=(250,248,244,255)); placket(400,y0+230); buttons((400,),[y0+290,beltY+40],col=(40,36,40,255),r=11)
++        for k in range(17):
++            t=k/16; x=400-150+300*t; y=y0+30+190*(1-(2*t-1)**2)
++            dd.ellipse([s(x-15),s(y-11),s(x+15),s(y+11)],fill=(222,186,74,255),outline=K,width=s(4))
++        dd.ellipse([s(400-36),s(y0+226),s(400+36),s(y0+298)],fill=(232,198,84,255),outline=K,width=s(6)); dd.ellipse([s(400-18),s(y0+244),s(400+18),s(y0+280)],fill=(190,150,50,255))
++        folds(3)
++    elif cue=='sweater':   # ldn: roll-neck wool jumper (the knit yoke comes from "tex": "knit")
++        dd.rounded_rectangle([s(400-120),s(y0-14),s(400+120),s(y0+40)],s(18),fill=dk(R,0.86),outline=K,width=s(7))
++        for x in range(290,520,22): dd.line([s(x),s(y0-8),s(x),s(y0+36)],fill=dk(R,0.7),width=s(4))
++    elif cue=='duffel':   # ldn: dock worker's heavy jacket with toggles and a patch pocket
++        placket(400,y0+40); 
++        for y in (y0+110,y0+200,beltY+30): dd.rounded_rectangle([s(380),s(y-10),s(420),s(y+10)],s(8),fill=(214,196,150,255),outline=K,width=s(4))
++        dd.rounded_rectangle([s(450),s(beltY+40),s(590),s(beltY+150)],s(12),fill=dk(R,0.86),outline=K,width=s(6))
++        folds(3)
+     elif cue=='vest':
+         dd.polygon(_S([(400-100,y0),(400+100,y0),(400+80,y1),(400-80,y1)]),fill=(240,238,232,255))
+         for sx in(-1,1): dd.polygon(_S([(400+sx*100,y0-10),(400+sx*20,y0+260),(400+sx*20,y1),(400+sx*260,y1),(400+sx*260,y0-10)]),fill=dk(R,0.8),outline=K,width=s(7))
+@@ -315,7 +399,7 @@
+         folds(3)
+     # clip detail to the garment, paste
+     clip=Image.new('RGBA',(W,H),(0,0,0,0)); clip.paste(det,(0,0),Image.composite(det.split()[3],Image.new('L',(W,H),0),gm))
+-    im.alpha_composite(clip); d=ImageDraw.Draw(im)
++    im.alpha_composite(clip); im=_shade411(im,gm,c,y0,w0,w1,y1); d=ImageDraw.Draw(im)   # ldn rule 411(a,b)
+     if cue=='pilgrim':   # cc: plain white falling collar over the shoulders
+         cw_=min(215,w0-45)   # r4 (castcheck shoulder join, Detroit b54a72c): the collar stays inside the torso outline so the arm grows out of the side
+         d.chord([s(400-cw_),s(y0-70),s(400+cw_),s(y0+150)],0,180,fill=(248,246,238,255),outline=K,width=s(8)); d.line([s(400),s(y0+40),s(400),s(y0+148)],fill=K,width=s(6))
+@@ -326,7 +410,7 @@
+         for yy in (y0+110,y0+190): d.line([s(452),s(yy),s(518),s(yy)],fill=(250,250,250,255),width=s(16))
+         for k in range(5): d.line([s(458+k*14),s(y0+330),s(458+k*14),s(y0+362)],fill=sc,width=s(6))
+     d.line(_S(pts+[pts[0]]),fill=K,width=s(BOUT),joint='curve')
+-    return im.resize((800,1100),Image.LANCZOS)
++    return im.resize((800,H1),Image.LANCZOS)
+ def arm(name,prop=None,straight=None):
+     # r8b (guide v1.3 x.3, rule 253 reversed): ONE smooth noodle stroke, no elbow joint, 5.5 % of head width thick (38 px; head 0.43 m = 694 arm px),
+     # ending in a plain round mitten 12 % of head width (83 px), no thumb, no fingers. Drawn straight here; noodle() curves it.
+@@ -376,11 +460,20 @@
+         d.arc([150,680,250,770],180,360,fill=K,width=14); d.rounded_rectangle([40,725,360,880],16,fill=(120,72,40,255),outline=K,width=12)
+         d.line([40,772,360,772],fill=dk((120,72,40),0.6),width=8)
+         for x in(90,310): d.rectangle([x-14,715,x+14,880],fill=(90,54,30,255),outline=K,width=5)
++    if prop=='tag':   # ldn: paper gift tag on a string hanging from the mitten ("TIL KONGEN" reads in the S03 insert, here just a cream tag)
++        d.line([200,712,206,790],fill=(150,30,40,255),width=6); d.polygon([(150,790),(262,790),(262,880),(150,880),(130,835)],fill=(236,222,186,255),outline=K); d.ellipse([140,826,156,842],fill=K)
++        d.line([170,818,246,818],fill=(150,30,40,255),width=10); d.line([178,850,238,850],fill=(60,80,64,255),width=8)
++    if prop=='songbook':   # ldn: open carol songbook held from below (red cover, two cream pages with a staff)
++        d.polygon([(70,700),(330,700),(340,820),(60,820)],fill=(170,40,48,255),outline=K); d.polygon([(84,690),(198,700),(198,808),(80,800)],fill=(246,240,222,255),outline=K); d.polygon([(202,700),(316,690),(320,800),(202,808)],fill=(246,240,222,255),outline=K)
++        for k in range(3): d.line([96,722+k*22,186,728+k*22],fill=(90,86,80,255),width=4); d.line([214,728+k*22,304,722+k*22],fill=(90,86,80,255),width=4)
++        d.ellipse([120,736,138,750],fill=K); d.ellipse([250,746,268,760],fill=K); mitt()
++    if prop=='mug':   # ldn: hot drink mug (market stall)
++        d.rounded_rectangle([140,700,260,830],16,fill=(196,60,52,255),outline=K,width=10); d.arc([240,730,300,800],270,90,fill=K,width=12); d.line([150,720,250,720],fill=(246,240,222,255),width=10); mitt()
+     if prop=='phone': d.rounded_rectangle([160,640,240,780],12,fill=(40,40,48,255),outline=K,width=8); mitt()
+     if prop in ('box','bag','paper','megaphone','camera'): mitt()   # the mitten sits over the prop so it is held, not floating
+     return noodle(im,BEND.get(prop,18) if straight is None else straight)
+ # r7 (owner Nov 19: forearms stuck out sideways and swung across faces): natural hang 18 deg; 'armS' = straight card for raised and gripping arms
+-BEND={'suitcase':0,'ball':10,'dumbbell':8,'musket':0,'shovel':6,'spyglass':25,'quill':30,'bow':4,'cane':10,'basket':22,'oar':0,'lantern':18,'phone':28,'pennant':0,'megaphone':15,'paper':20,'bag':20,'box':25,'camera':25,'chalk':30,'pen':30,'redpen':30}
++BEND={'suitcase':0,'ball':10,'dumbbell':8,'musket':0,'shovel':6,'spyglass':25,'quill':30,'bow':4,'cane':10,'basket':22,'oar':0,'lantern':18,'phone':28,'pennant':0,'megaphone':15,'paper':20,'bag':20,'box':25,'camera':25,'chalk':30,'pen':30,'redpen':30,'tag':16,'songbook':24,'mug':26}
+ AW=50   # rule 336a (DC 09eca41)   # r4 (rule 329, from Detroit e1ed5d1: Rick arms 5.5-6 % H): was 38
+ NBOW=110   # r4: control-point offset in px (sagitta = NBOW/2)
+ def noodle(hand,deg,ey=330):
+@@ -468,14 +561,15 @@
+     # leg tubes redrawn from higher up (same curve as body(), start 120 px above the hem) and laid BEHIND, so a leaning torso never
+     # uncovers a cut leg top
+     c=C[name]; legc=dk(tuple(c.get('legs',(40,36,40))),0.8); y1=_sil(kind)[4]; LW=34
+-    W,H=800*SS,1100*SS; ul=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ul); s_=lambda v:int(v*SS)
++    W,H=800*SS,H1*SS; ul=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ul); s_=lambda v:int(v*SS)
+     for sx in(-1,1):
+         x=400+sx*62; fx=x+sx*20+(sx*60 if stride else 0); lift=(70 if (stride==1 and sx<0) or (stride==2 and sx>0) else 0); fy=1056-lift
+         y_0=y1-60; cx_=(x+fx)/2+sx*30; cy_=(y_0+fy)/2
+         P=[((1-t)**2*x+2*(1-t)*t*cx_+t*t*fx,(1-t)**2*y_0+2*(1-t)*t*cy_+t*t*fy) for t in [i/24 for i in range(25)]]
+         P=[(x+(P[1][0]-x)*-5*k/5,y_0-60*k/5) for k in range(5,0,-1)]+P   # extend the tube straight up 60 px
++        P=_LP(P)
+         d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=legc,width=s_(LW-16),joint='curve')
+-    ul=ul.resize((800,1100),Image.LANCZOS); ul.putalpha(_C.multiply(ul.getchannel('A'),m.point(lambda v:255 if v>0 else 0)))
++    ul=ul.resize((800,H1),Image.LANCZOS); ul.putalpha(_C.multiply(ul.getchannel('A'),m.point(lambda v:255 if v>0 else 0)))
+     out=Image.new('RGBA',im.size,(0,0,0,0)); out.alpha_composite(ul); out.alpha_composite(legs)
+     return top,out
+ POSE_W,POSE_H,POSE_MARGIN=1600,1800,20   # r5b (owner Nov 23 test clip: a shrugging hand was cut off by a straight 'wall graphic' edge): 14 of 45 pose drawings ran past the old 1200 px canvas; shoulder stays at the canvas centre
+@@ -542,14 +636,15 @@
+     from PIL import ImageFilter as _F, ImageChops as _C
+     c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
+     legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=34; s_=lambda v:int(v*SS)
+-    W,H=800*SS,1100*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
++    W,H=800*SS,H1*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+     fwd,bk=((1,-1) if phase in (1,2) else (-1,1))
+     def leg(x,knee,foot,lift_toe,col=None):
+         h0=(x,y1-120); cpt=(2*knee[0]-(h0[0]+foot[0])/2,2*knee[1]-(h0[1]+foot[1])/2)   # one noodle curve through the knee (Rick legs bend, no joint)
+         P=[((1-t)**2*h0[0]+2*(1-t)*t*cpt[0]+t*t*foot[0],(1-t)**2*h0[1]+2*(1-t)*t*cpt[1]+t*t*foot[1]) for t in [i/28 for i in range(29)]]
++        P=_LP(P)
+         d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col or legc,width=s_(LW-16),joint='curve')
+         for p_ in (P[0],P[-1]): d.ellipse([s_(p_[0]-LW/2),s_(p_[1]-LW/2),s_(p_[0]+LW/2),s_(p_[1]+LW/2)],fill=K)
+-        fx,fy=foot; d.ellipse([s_(fx-30+side*16),s_(fy-14-lift_toe),s_(fx+34+side*16),s_(fy+18-lift_toe)],fill=K)
++        fx,fy=foot; fy=_my(fy); d.ellipse([s_(fx-30+side*16),s_(fy-14-lift_toe),s_(fx+34+side*16),s_(fy+18-lift_toe)],fill=K)
+     # the leg on the far side of the body is drawn first and a shade darker, so phases 3/4 read as the other leg (front-on cards)
+     farleg=('near' if phase in (3,4) else 'far')
+     for who,sx in sorted((('near',side*fwd),('far',side*bk)),key=lambda w:w[0]!=farleg):
+@@ -560,7 +655,7 @@
+         else:               # air: front knee lifted, back foot kicked up behind
+             if who=='near': leg(x,(x+side*150,y1+120),(x+side*120,y1+330),0,col)
+             else: leg(x,(x-side*60,y1+240),(x-side*220,y1+170),0,col)
+-    return im.resize((800,1100),Image.LANCZOS)   # sits 1.5 mm behind the torso card, which covers the hip ends
++    return im.resize((800,H1),Image.LANCZOS)   # sits 1.5 mm behind the torso card, which covers the hip ends
+ FX_SIZE=600
+ def fx(kind):
+     """2D effect cards, 600x600, drawn in our ink colour. Anchor = card centre."""
+@@ -647,17 +742,18 @@
+     """legs card for a turned body: kind 'turn' (both feet point to `side`) or 'back' (feet seen from behind)"""
+     c=C[name]; k_=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(k_)
+     legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=34; s_=lambda v:int(v*SS)
+-    im=Image.new('RGBA',(800*SS,1100*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
++    im=Image.new('RGBA',(800*SS,H1*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
+     for sx in (-1,1):
+         x=400+sx*(44 if kind=='turn' else 56); fx=x+(side*14 if kind=='turn' else sx*8); fy=1056
+         y_0=y1-120; cx_=(x+fx)/2+(side*18 if kind=='turn' else sx*14); cy_=(y_0+fy)/2
+         P=[((1-t)**2*x+2*(1-t)*t*cx_+t*t*fx,(1-t)**2*y_0+2*(1-t)*t*cy_+t*t*fy) for t in [i/24 for i in range(25)]]
+         col=dk(legc,0.7) if (kind=='turn' and sx==-side) else legc   # far leg a shade darker
++        P=_LP(P); fy=_my(fy)
+         d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col,width=s_(LW-16),joint='curve')
+         for p_ in (P[0],P[-1]): d.ellipse([s_(p_[0]-LW/2),s_(p_[1]-LW/2),s_(p_[0]+LW/2),s_(p_[1]+LW/2)],fill=K)
+         if kind=='turn': d.ellipse([s_(fx-24+side*30),s_(fy-14),s_(fx+40+side*30),s_(fy+18)],fill=K)   # foot pointing to the side
+         else: d.ellipse([s_(fx-26),s_(fy-12),s_(fx+26),s_(fy+16)],fill=K)                             # heel seen from behind
+-    return im.resize((800,1100),Image.LANCZOS)
++    return im.resize((800,H1),Image.LANCZOS)
+ TOP_TURNS={'q':45,'qb':135,'back':180}
+ # ---- ROUND 8b (owner review 2, Nov 23 14:46Z): clap hands higher and touching; chin taps higher on the face; clap dashes start
+ # outside the body outline. These hands sit IN FRONT of the face (owner asked for it; exception to rule 268, see FRONT_POSES).
+@@ -696,13 +792,14 @@
+     side +1 = walking toward screen right. No airborne drawing: one foot is always on row 1056."""
+     c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
+     legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=34; s_=lambda v:int(v*SS)
+-    W,H=800*SS,1100*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
++    W,H=800*SS,H1*SS; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+     def leg(x,knee,foot,lift_toe,col=None,heel=False):
+         h0=(x,y1-120); cpt=(2*knee[0]-(h0[0]+foot[0])/2,2*knee[1]-(h0[1]+foot[1])/2)
+         P=[((1-t)**2*h0[0]+2*(1-t)*t*cpt[0]+t*t*foot[0],(1-t)**2*h0[1]+2*(1-t)*t*cpt[1]+t*t*foot[1]) for t in [i/28 for i in range(29)]]
++        P=_LP(P)
+         d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col or legc,width=s_(LW-16),joint='curve')
+         for p_ in (P[0],P[-1]): d.ellipse([s_(p_[0]-LW/2),s_(p_[1]-LW/2),s_(p_[0]+LW/2),s_(p_[1]+LW/2)],fill=K)
+-        fx,fy=foot; d.ellipse([s_(fx-30+side*16),s_(fy-14-lift_toe),s_(fx+34+side*16),s_(fy+18-lift_toe)],fill=K)
++        fx,fy=foot; fy=_my(fy); d.ellipse([s_(fx-30+side*16),s_(fy-14-lift_toe),s_(fx+34+side*16),s_(fy+18-lift_toe)],fill=K)
+     farleg=('near' if phase in (3,4) else 'far')
+     fwd,bk=((1,-1) if phase in (1,2) else (-1,1))
+     for who,sx in sorted((('near',side*fwd),('far',side*bk)),key=lambda w:w[0]!=farleg):
+@@ -713,7 +810,7 @@
+         else:               # passing: support leg under the hip, swing foot lifted beside it
+             if who=='near': leg(x,(x+side*6,y1+250),(x+side*10,1056),0,col)
+             else: leg(x,(x+side*40,y1+190),(x-side*10,996),0,col)
+-    return im.resize((800,1100),Image.LANCZOS)
++    return im.resize((800,H1),Image.LANCZOS)
+ # ---- ROUND 9 (owner Nov 23 10:49 AM CT: the round-8 walk "feels unnatural"; vary stride by situation, better arms and legs).
+ # Rick #12 f145-205: legs redrawn every 2 f, noodle legs that bend at the knee as the foot swings, a step every ~7.5 f (median of 23
+ # Rick walk cadences), no squash and stretch on walks, bodies slide while the legs cycle, arms hang and swing a little about the shoulder
+@@ -731,7 +828,7 @@
+     are half a cycle apart; one foot is always on row 1056 (each leg is in stance for half the cycle)."""
+     W_=WALK_STYLES[style]; c=C[name]; kind=c.get('body','tall'); pts,y0,w0,w1,y1=_sil(kind)
+     legc=dk(tuple(c.get('legs',(40,36,40))),0.8); LW=34; s_=lambda v:int(v*SS)
+-    im=Image.new('RGBA',(800*SS,1100*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
++    im=Image.new('RGBA',(800*SS,H1*SS),(0,0,0,0)); d=ImageDraw.Draw(im)
+     side=-1 if view=='L' else 1; hy=y1-120; L0=1056-hy; Lc=L0*1.01
+     def foot_at(p):
+         if p<0.5:   # stance: foot flat, slides from front to back; heel rises in the last fifth (toe-off)
+@@ -752,6 +849,7 @@
+         def lerp(P_,Q_,t): return (P_[0]+(Q_[0]-P_[0])*t,P_[1]+(Q_[1]-P_[1])*t)
+         S0,F0=(hx,hy),(fx_,fy); A_=lerp(Kn,S0,0.30); B_=lerp(Kn,F0,0.30)
+         P=[lerp(S0,A_,k/12) for k in range(13)]+[((1-t)**2*A_[0]+2*(1-t)*t*Kn[0]+t*t*B_[0],(1-t)**2*A_[1]+2*(1-t)*t*Kn[1]+t*t*B_[1]) for t in [k/16 for k in range(1,17)]]+[lerp(B_,F0,k/12) for k in range(1,13)]
++        P=_LP(P); fy=_my(fy)
+         d.line(_S(P),fill=K,width=s_(LW),joint='curve'); d.line(_S(P),fill=col,width=s_(LW-16),joint='curve')
+         for p_ in (P[0],P[-1]): d.ellipse([s_(p_[0]-LW/2),s_(p_[1]-LW/2),s_(p_[0]+LW/2),s_(p_[1]+LW/2)],fill=K)
+         if view=='F': d.ellipse([s_(fx_-28),s_(fy-14-toe),s_(fx_+28),s_(fy+16-toe)],fill=K)
+@@ -759,7 +857,7 @@
+     p=i/W_['n']; hs=40 if view=='F' else 20   # hips: wide apart from the front, nearly one line from the side (legs overlap, never an X)
+     draw(400+(-hs if view=='F' else -side*hs),(p+0.5)%1.0,dk(legc,0.7),-1)   # leg B, far / darker, first
+     draw(400+(hs if view=='F' else side*hs),p,legc,1)                        # leg A
+-    return im.resize((800,1100),Image.LANCZOS)
++    return im.resize((800,H1),Image.LANCZOS)
+ # ---- ROUND 10 (owner Nov 23 2:31 PM CT: walk arms swung together and stayed bent inward; arms must swing opposite each other, changing
+ # with each step). Rick #24 f733-771 (pedestrian walking across, 3/4 body): the arm on the trailing side hangs in FRONT of the torso and
+ # swings forward (hand toward the walk direction, elbow softly bent, hand up to the belly) and back (nearly straight, hand behind the
+--- /root/ldn/repo/engine/cartoon-3d/render/blender/bcn/lib.py	2026-11-29 18:21:44.825819010 +0000
++++ lib.py	2026-11-29 18:34:44.257110728 +0000
+@@ -181,6 +181,9 @@
+ CI=XL.expand(json.load(open('/root/cc/src/cast.json')))
+ # r7 (round-6 visual: round bodies torso 0.63, legs 0.88 head-heights; need 0.7-1.05 / 0.9-1.5): round body cards stretched 1.118x up from the feet
+ BSY={'tall':1.035,'short':1.035,'round':1.035}   # bcn: 1.035 (1.045 put legs on the 1.30 H edge on this rig); rule 336 rig fix ported from DC z0l0eh 09eca41 (torso ~1.0 H, legs ~1.25 H, total ~3.25 H); was 0.91
++LEGX=150; H1=1100+LEGX   # ldn rule 412: = cast.LEGX/H1 (taller legs; body/leg cards H1 rows)
++HR=H1/1100.0
++def LEG_DZ(sy): return 1.1*sy*LEGX/1100.0   # every torso/arm/head pivot moves up by this
+ ARM_Q=0.91   # arm cards keep their rule-329 size   # det r4: body cards z 0.91 about the feet (torso/legs were 1.10/1.36 head widths)
+ BSY0=1.0   # r8b: one Rick build for every kind (cast.py GB/HEMY), no stretch
+ # r8b (owner Nov 20: clone Rick's build; guide v1.3 x.3): head 0.43 m wide = H; torso 0.962->0.532 = 1.00 H; legs 0.532->-0.014 = 1.27 H;
+@@ -213,12 +216,12 @@
+     z=0.0025+0.0011*(_SHN[0]%12); _SHN[0]+=1; return z   # bcn r3: %4 put the 1st and 5th blob of a 12-founder shot on one plane (rigcheck SHADOW_OVERLAP S10/S12)
+ 
+ def char(inst,kind,shot,loc,rng,face0=None,arms=('arm','arm'),scale=1.0,walker=False,camname=None):
+-    c=CI[kind]; top,shx,shz=GEO[c['body']]; _q=BSY[c['body']]; top=-0.04+(top+0.04)*_q+FOOT_LIFT; shz=-0.04+(shz+0.04)*_q+FOOT_LIFT; C=chr_coll(shot)
++    c=CI[kind]; top,shx,shz=GEO[c['body']]; _q=BSY[c['body']]; top=-0.04+(top+0.04)*_q+FOOT_LIFT+LEG_DZ(_q); shz=-0.04+(shz+0.04)*_q+FOOT_LIFT+LEG_DZ(_q); C=chr_coll(shot)
+     root=empty(inst,loc,coll=C); root.scale=(scale,)*3
+     bb=root.constraints.new('LOCKED_TRACK'); bb.target=CAM[camname or shot]; bb.track_axis='TRACK_NEGATIVE_Y'; bb.lock_axis='LOCK_Z'
+     bodies={}
+     for key in (['body','bodyw1','bodyw2'] if walker else ['body']):
+-        sy=BSY[c['body']]; b=plane(f'{inst}_{key}',(0,0,0),0.8,1.1*sy,card_mat(f'{kind}_{key}',f'{kind}_{key}'),coll=C); b.parent=root; b.location=(0,0,-0.04+0.55*sy+FOOT_LIFT); bodies[key]=b
++        sy=BSY[c['body']]; b=plane(f'{inst}_{key}',(0,0,0),0.8,1.1*sy*HR,card_mat(f'{kind}_{key}',f'{kind}_{key}'),coll=C); b.parent=root; b.location=(0,0,-0.04+0.55*sy*HR+FOOT_LIFT); bodies[key]=b
+     hp=empty(inst+'_hp',(0,0,top),root,coll=C)
+     _sk=XL.SKIN.get(c.get('skin'),(252,246,236)) if isinstance(c.get('skin'),str) else tuple(c.get('skin',(252,246,236)))[:3]; neck=plane(inst+'_head',(0,0,0),0.16*HS,0.16*HS,flat('skin_'+str(_sk[0])+'_'+str(_sk[1]),lin(_sk),0.9),coll=C); neck.parent=hp; neck.location=(0,0.004,0.04)
+     F={}
+@@ -411,10 +414,10 @@
+     lean 0 the character looks exactly as before; the original body card is hidden for this character (finish())."""
+     if 'split' in ch: return ch['lean']   # r6b: 'in', not truthiness (a bpy object tested falsy here and the rig was rebuilt on every combo call)
+     c=CI[ch['kind']]; sy=BSY[c['body']]; C_=chr_coll(ch['shot'])
+-    zc=-0.04+0.55*sy+FOOT_LIFT; zh=-0.04+1.1*sy*(1-HIP_ROW/1100)+FOOT_LIFT   # r5b FOOT_LIFT (rule 354b): same lift as char()
++    zc=-0.04+0.55*sy*HR+FOOT_LIFT; zh=-0.04+1.1*sy*(H1-HIP_ROW)/1100+FOOT_LIFT   # ldn rule 412: H1-row cards   # r5b FOOT_LIFT (rule 354b): same lift as char()
+     wh=empty(ch['inst']+'_whole',(0,0,0),ch['root'],coll=C_)
+     ln=empty(ch['inst']+'_lean',(0,0,zh),wh,coll=C_)
+-    tp=plane(f"{ch['inst']}_btop",(0,0,0),0.8,1.1*sy,card_mat(f"{ch['kind']}_btop",f"{ch['kind']}_btop"),coll=C_); tp.parent=ln; tp.location=(0,0,zc-zh)
++    tp=plane(f"{ch['inst']}_btop",(0,0,0),0.8,1.1*sy*HR,card_mat(f"{ch['kind']}_btop",f"{ch['kind']}_btop"),coll=C_); tp.parent=ln; tp.location=(0,0,zc-zh)
+     for o in [ch['hp']]+[ch['A'][sx]['piv'] for sx in (-1,1)]:
+         x,y,z=o.location; o.parent=ln; o.location=(x,y,z-zh)
+     ch['top']=ch['top']-zh   # head pivot z is now measured from the hip
+@@ -436,7 +439,7 @@
+     L=ch['split']['legs']
+     if key in L: return L[key]
+     c=CI[ch['kind']]; sy=BSY[c['body']]; t=f"{ch['kind']}_{LEGTEX[key]}"
+-    b=plane(f"{ch['inst']}_body_{LEGTEX[key]}",(0,0,0),0.8,1.1*sy,card_mat(t,t),coll=chr_coll(ch['shot']))   # '_body' in the name: rigcheck FOOT tests it
++    b=plane(f"{ch['inst']}_body_{LEGTEX[key]}",(0,0,0),0.8,1.1*sy*HR,card_mat(t,t),coll=chr_coll(ch['shot']))   # '_body' in the name: rigcheck FOOT tests it
+     b.parent=ch['split']['whole']; b.location=(0,0.0015,ch['split']['zc']); L[key]=b; return b   # 1.5 mm behind the torso card (rule 354b: no coplanar cards)
+ _setface=face
+ def combo(ch,f,name,side=1,face=None,frm=0,face2=None):
+@@ -492,7 +495,7 @@
+     T_=ch['split'].setdefault('tops',{})
+     if key in T_: return T_[key]
+     c=CI[ch['kind']]; sy=BSY[c['body']]; t=f"{ch['kind']}_{TOPTEX[key]}"
+-    o=plane(f"{ch['inst']}_btop_{key}",(0,0,0),0.8,1.1*sy,card_mat(t,t),coll=chr_coll(ch['shot'])); o.parent=ch['lean']
++    o=plane(f"{ch['inst']}_btop_{key}",(0,0,0),0.8,1.1*sy*HR,card_mat(t,t),coll=chr_coll(ch['shot'])); o.parent=ch['lean']
+     o.location=ch['split']['top'].location.copy(); vis(o,[]); T_[key]=o; return o
+ FX_Y={'head':-0.016,'torso':-0.0108,'feet':-0.002,'behind':0.004}   # r7 depths (rule 354b: >= 1 mm from every other card layer)
+ def _fx_card(ch,kind,anchor,dx,dz,size,side):
+--- /root/ldn/repo/engine/cartoon-3d/render/blender/bcn/expressions.py	2026-11-29 18:21:44.825819010 +0000
++++ expressions.py	2026-11-29 18:36:34.909127691 +0000
+@@ -1015,3 +1015,18 @@
+     for k in range(5): L.line([(300 + k * 90, 120), (296 + k * 92, by - 100)], dk_(col, 0.88), 6)   # straw weave
+     lay = L.done().rotate(-tilt, resample=Image.BICUBIC, center=(CX, by + top), translate=(int(dx), 0))
+     return lay, by
++# ldn: naval officer's peaked cap (WWII Royal Navy shape, plain gold badge, no insignia): white cover, black band, black peak seen from below
++_hat3d_layer_ldn = hat3d_layer
++def hat3d_layer(name, col, K, tilt=0, dx=0, col2=None, top=0, bottom=0):
++    if name != 'navycap3d': return _hat3d_layer_ldn(name, col, K, tilt, dx, col2, top, bottom)
++    L = _L(top, bottom); col = tuple(col)[:3] + (255,); sh = dk_(col, 0.84); W = 20; by = 262
++    crown = _cr([(110, by - 10), (120, 120), (300, 40), (512, 22), (724, 40), (904, 120), (914, by - 10), (512, by - 30)], 8)
++    L.shapes([crown], col, K, W)
++    L.clipdraw([crown], lambda dd: dd.polygon(L.p([(700, 20), (930, 20), (930, by), (720, by)]), fill=sh))
++    band = [(214, by - 64), (810, by - 64), (800, by + 8), (224, by + 8)]
++    L.poly(band, (24, 22, 30, 255), K, 14)
++    peak = _cr([(250, by - 4), (512, by + 10), (774, by - 4), (744, by + 40), (512, by + 58), (280, by + 40)], 6)
++    L.shapes([peak], (18, 18, 22, 255), K, 14)
++    L.ell([474, by - 96, 550, by - 20], (214, 180, 80, 255), K, 9)   # plain gold badge, no crown or anchor
++    lay = L.done().rotate(-tilt, resample=Image.BICUBIC, center=(CX, by + top), translate=(int(dx), 0))
++    return lay, by

@@ -1,0 +1,118 @@
+# ======================= SET A: Reykjavik bookshop (x=0), 1940s, evening: shelves, counter, the bare gift shelf (UPPSELT), window, wall calendar =======================
+AX = 0
+room(AX, 6.0, 6.0, 3.0, surf('wp_shop', 'wp_shop', (2, 2)), surf('wood_rvk', 'wood_rvk', (1.4, 1.4)), win=('R', 0.6, 1.6, 0.9, 2.4), ceil_col=(190, 176, 150))
+KEY_A = spot_at('A_key', (AX + 1.6, 0.2, 2.2), (AX + 0.2, 1.0, 0.6), 2200, col=(1.0, 0.8, 0.52), angle=80)   # key = the shop lamp over the counter (visible)
+plight('A_fill', (AX - 1.0, -2.4, 2.4), 120, (0.78, 0.84, 1.0), 3.0, 'AREA', shadow=False).rotation_euler = (math.radians(70), 0, math.radians(200))
+for k, x in enumerate((-2.0, -0.6, 0.8)): box(f'A_shelf{k}', (AX + x, 2.75, 1.4), (1.35, 0.4, 2.8), surf('shelf', 'shelf', (1, 1)), bv=0.02)
+box('A_giftshelf', (AX + 2.1, 2.7, 1.3), (1.1, 0.5, 2.6), DWOOD, bv=0.02)   # the toy/gift shelf: empty boards only
+for j in range(4): box(f'A_giftboard{j}', (AX + 2.1, 2.55, 0.35 + j * 0.6), (1.0, 0.45, 0.04), WOOD, bv=0.005)
+card('A_uppselt', (AX + 2.1, 2.42, 2.45), 0.9, 0.23, 'sign_uppselt', emit=0.45, ink=True)
+box('A_counter', (AX + 0.3, 1.3, 0.5), (2.0, 0.7, 1.0), WOOD, bv=0.03)
+cyl('A_lampbase', (AX + 1.0, 1.35, 1.02), 0.08, 0.05, flat('brass', lin((176, 136, 64)), 0.35, metal=0.6), v=20)
+cyl('A_lampglass', (AX + 1.0, 1.35, 1.2), 0.07, 0.26, flat('lampglassA', lin((255, 214, 140)), 0.3, emit=3.5), v=20, r2=0.05)
+plight('A_lamppool', (AX + 1.0, 1.35, 1.18), 45, (1.0, 0.75, 0.45), 0.05, 'POINT', shadow=False)
+BSTACK = []
+for j in range(5):   # the book stack on the counter (grows in S12)
+    b_ = box(f'A_bk{j}', (AX - 0.3, 1.3, 1.04 + j * 0.06), (0.36, 0.26, 0.055), surf(f'bk{j % 4}', f'book{j % 4}', (1, 1)), bv=0.005); b_.rotation_euler = (0, 0, math.radians(R.uniform(-8, 8))); BSTACK.append(b_)
+CALS_A = {y: frame_pic(f'A_cal{y}', (AX - 1.3, 2.52, 2.2), 0.34, 0.42, f'cal{y}', frame_col=(110, 76, 44)) for y in (1943, 1946, 1951, 1957, 1963)}
+T_A = DS.lamp_target(KEY_A, 'SHT_A')
+# ======================= SET G: print shop (x=100): the press (boxes + rollers), paper stacks, the catalogue on the delivery board, 1944 calendar =======================
+GX = 100
+room(GX, 6.5, 6.0, 3.0, surf('wp_print', 'wp_print', (2, 2)), surf('wood_dark', 'wood_dark', (1.4, 1.4)), win=('L', 0.4, 1.6, 0.9, 2.4))
+KEY_G = spot_at('G_key', (GX - 2.0, 0.4, 2.3), (GX + 0.2, 1.1, 0.5), 2200, col=(1.0, 0.82, 0.58), angle=80)
+plight('G_fill', (GX + 1.5, -2.4, 2.4), 110, (0.8, 0.86, 1.0), 3.0, 'AREA', shadow=False).rotation_euler = (math.radians(70), 0, math.radians(160))
+IRON = flat('pressiron', lin((60, 70, 76)), 0.45, metal=0.5)
+box('G_press', (GX + 0.6, 2.0, 0.6), (1.6, 1.0, 1.2), IRON, bv=0.04); box('G_presstop', (GX + 0.6, 2.0, 1.5), (1.2, 0.8, 0.6), IRON, bv=0.04)
+ROLL = []
+for k, z in enumerate((1.25, 1.55)): ROLL.append(cyl(f'G_roller{k}', (GX + 0.6, 1.45, z), 0.12, 1.3, flat('roller', lin((40, 40, 46)), 0.3), v=20, rot=(0, math.pi / 2, 0)))
+cyl('G_wheel', (GX + 1.5, 2.0, 1.0), 0.45, 0.08, flat('wheel', lin((150, 40, 40)), 0.4), v=24, rot=(0, math.pi / 2, 0))
+box('G_board', (GX - 0.6, 1.4, 0.45), (1.2, 0.7, 0.9), WOOD, bv=0.02)
+for j in range(6): box(f'G_paper{j}', (GX - 1.9, 2.3, 0.05 + j * 0.1), (0.8, 0.6, 0.09), flat('paperstack', lin((246, 242, 230)), 0.8), bv=0.005)
+CAT_G = plane('G_cat', (GX - 0.55, 1.35, 0.905), 0.30, 0.41, card_mat('cat1944', 'cat1944', emit=0.3), horiz=True); CAT_G['noink'] = 1
+CATS_G = [plane(f'G_cats{j}', (GX - 0.85, 1.5, 0.905 + j * 0.012), 0.30, 0.41, card_mat('cat1944', 'cat1944', emit=0.3), horiz=True) for j in range(6)]
+card('G_sign', (GX, 2.92, 2.45), 2.0, 0.38, 'sign_prent', emit=0.45, ink=True)
+frame_pic('G_cal', (GX + 2.2, 2.92, 1.9), 0.34, 0.42, 'cal1944', frame_col=(110, 76, 44))
+PROLL = cyl('G_paperroll', (GX - 2.2, 0.8, 0.35), 0.35, 1.0, flat('paperroll', lin((246, 242, 230)), 0.7), v=24, rot=(0, math.pi / 2, 0))
+T_G = DS.lamp_target(KEY_G, 'SHT_G')
+# ======================= SET N: family living room (x=200): sofa, Christmas tree with lights, wrapped gifts, rug, window to the snowy night =======================
+NX = 200
+room(NX, 7.0, 6.0, 3.0, surf('wp_living', 'wp_living', (2, 2)), surf('wood_rvk', 'wood_rvk', (1.4, 1.4)), win=('B', -1.6, 1.4, 0.9, 2.3), ceil_col=(220, 206, 180))
+KEY_N = spot_at('N_key', (NX + 2.6, 0.6, 2.4), (NX - 0.2, 1.2, 0.4), 2400, col=(1.0, 0.8, 0.52), angle=90)   # key = the standard lamp right of the sofa (visible)
+plight('N_fill', (NX - 2.0, -2.6, 2.4), 120, (0.76, 0.82, 1.0), 3.0, 'AREA', shadow=False).rotation_euler = (math.radians(70), 0, math.radians(200))
+SOFA = flat('sofa', lin((70, 110, 120)), 0.85)
+box('N_sofa', (NX - 0.2, 2.3, 0.25), (2.4, 0.9, 0.5), SOFA, bv=0.08); box('N_sofaback', (NX - 0.2, 2.72, 0.7), (2.4, 0.22, 0.9), SOFA, bv=0.08)
+for sx in (-1, 1): box(f'N_sofaarm{sx}', (NX - 0.2 + sx * 1.2, 2.3, 0.5), (0.2, 0.9, 0.5), SOFA, bv=0.06)
+cyl('N_lamp', (NX + 1.5, 2.6, 0.8), 0.03, 1.6, flat('brass', lin((176, 136, 64)), 0.35, metal=0.6), v=10)
+cyl('N_lampshade', (NX + 1.5, 2.6, 1.7), 0.22, 0.3, flat('shade', lin((250, 220, 160)), 0.6, emit=2.5), v=20, r2=0.14)
+plight('N_lamppool', (NX + 1.5, 2.6, 1.6), 50, (1.0, 0.75, 0.45), 0.08, 'POINT', shadow=False)
+card('N_rug', (NX - 0.2, 0.9, 0.012), 3.0, 1.8, 'wrap_green', emit=0.15).rotation_euler = (math.radians(-90), 0, 0)
+cyl('N_tree', (NX + 2.3, 1.8, 1.1), 0.75, 2.2, flat('fir', lin((50, 110, 70)), 0.8), v=14, r2=0.02)
+TBULBS = [sph(f'N_tb{j}', (NX + 2.3 + 0.5 * math.cos(j * 2.4) * (1 - j / 16), 1.8 - 0.5 * math.sin(j * 2.4) * (1 - j / 16) - 0.2, 0.3 + j * 0.13), 0.04, flat('treebulb', lin((255, 220, 140)), 0.4, emit=3.0)) for j in range(14)]
+GIFTS = []
+for j, (x, y, s_, w_) in enumerate(((1.9, 1.2, 0.30, 'wrap_red'), (2.6, 1.1, 0.24, 'wrap_green'), (2.2, 0.9, 0.22, 'wrap_red'))):
+    GIFTS.append(box(f'N_gift{j}', (NX + x, y, s_ / 2), (s_ * 1.3, s_, s_), surf(f'gw{j}', w_, (1, 1)), bv=0.01))
+CAT_N = plane('N_cat', (NX - 0.2, 1.6, 0.52), 0.30, 0.41, card_mat('cat1944N', 'cat1944', emit=0.3), horiz=True); CAT_N['noink'] = 1
+T_N = DS.lamp_target(KEY_N, 'SHT_N')
+# ======================= SET V: Reykjavik harbour street (x=300), outdoor: snowy lane, corrugated-iron houses, harbour edge, fishing boat, mountain across the bay =======================
+VX = 300
+box('V_ground', (VX, 0, -0.05), (120, 80, 0.1), surf('snow_rvk', 'snow_rvk', (6, 6)), bv=0)['noink'] = 1
+box('V_lane', (VX, 0.2, -0.02), (120, 3.4, 0.06), surf('cobbles_slz', 'cobbles_slz', (3, 3)), bv=0)['noink'] = 1
+for i, x in enumerate([-13.5, -7.5, -1.5, 4.5, 10.5, 16.5, -19.5]): building(f'V_h{i}', VX + x, 5.4, 5.6, 6.6 + (i % 2) * 1.0, f'facR{i % 5}', depth=5.0, roof=(60, 60, 70) if i % 2 else (170, 50, 44))
+VHN = []
+for i, x in enumerate([-13.5, -7.5, -1.5, 4.5, 10.5, 16.5, -19.5]):
+    o_ = card(f'V_hn{i}', (VX + x, 2.68, 3.3 + (i % 2) * 0.5), 5.6, 6.6 + (i % 2) * 1.0, f'facRN{i % 5}', emit=0.5); VHN.append(o_)
+box('V_quay', (VX, -4.2, 0.2), (120, 1.6, 0.4), flat('quaystone', lin((120, 116, 112)), 0.8), bv=0.02)
+box('V_sea', (VX, -40, -0.3), (160, 70, 0.1), surf('sea', 'sea', (10, 10)), bv=0)['noink'] = 1
+BOAT = empty('V_boat', (VX - 4.0, -6.2, 0))
+for nm, c_, s_, col in (('hull', (0, 0, 0.1), (4.2, 1.4, 0.8), (40, 90, 140)), ('cabin', (0.8, 0, 0.9), (1.2, 1.0, 0.9), (240, 238, 228)), ('stripe', (0, 0, 0.42), (4.25, 1.45, 0.12), (190, 50, 44))):
+    o = box(f'V_boat_{nm}', c_, s_, flat(f'boat{nm}', lin(col), 0.6), bv=0.08); o.parent = BOAT
+m_ = cyl('V_boat_mast', (0, 0, 0), 0.06, 3.0, DWOOD, v=10); m_.parent = BOAT; m_.location = (-0.6, 0, 1.9)
+for i, x in enumerate([-10, -4, 2, 8, 14]):
+    cyl(f'V_lamp{i}', (VX + x, 2.4, 1.6), 0.05, 3.2, flat('iron', lin((52, 62, 58)), 0.6), v=10)
+    box(f'V_lampc{i}', (VX + x, 2.4, 3.3), (0.28, 0.28, 0.36), flat('lampglassV', lin((255, 214, 140)), 0.4, emit=2.5), bv=0.02)
+card('V_shopsign', (VX - 1.5, 2.66, 3.9), 2.2, 0.42, 'sign_bokabud', emit=0.45, ink=True)
+# today (S17): a book stall with lights and the JOLABOKAFLOD banner, a tree, the poster on an easel
+box('V_stall', (VX + 2.4, 3.4, 1.0), (2.0, 1.0, 2.0), WOOD, bv=0.02); box('V_stallroof', (VX + 2.4, 3.3, 2.15), (2.3, 1.3, 0.14), flat('stallroof', lin((170, 50, 50)), 0.7), bv=0.02)
+for j in range(8): sph(f'V_bulb{j}', (VX + 1.4 + j * 0.28, 2.66, 2.0), 0.035, flat('bulb', lin((255, 220, 140)), 0.4, emit=4.0))
+card('V_banner', (VX + 2.4, 2.62, 2.5), 2.2, 0.42, 'sign_jbf', emit=0.5, ink=True)
+for j in range(10): box(f'V_stallbk{j}', (VX + 1.6 + (j % 5) * 0.36, 2.75 + (j // 5) * 0.2, 1.02 + (j // 5) * 0.06), (0.3, 0.2, 0.05), surf(f'sbk{j % 4}', f'book{j % 4}', (1, 1)), bv=0.004)
+cyl('V_tree', (VX - 0.6, 4.4, 1.5), 1.0, 3.0, flat('fir', lin((50, 110, 70)), 0.8), v=14, r2=0.02)
+for j in range(12): sph(f'V_orn{j}', (VX - 0.6 + 0.55 * math.cos(j * 2.4) * (1 - j / 14), 4.4 - 0.55 * math.sin(j * 2.4) * (1 - j / 14) - 0.25, 0.4 + j * 0.2), 0.05, flat(f'orn{j % 3}', lin([(220, 60, 60), (240, 200, 80), (240, 240, 240)][j % 3]), 0.3, emit=1.0))
+EASEL = flat('easel', lin((120, 80, 46)), 0.7)
+EZX, EZY = VX + 0.6, 1.5
+for sx in (-1, 1): box(f'V_easel_leg{sx}', (EZX + sx * 0.32, EZY + 0.08, 0.85), (0.05, 0.05, 1.7), EASEL, bv=0.005).rotation_euler = (math.radians(-8), math.radians(sx * 9), 0)
+box('V_easel_ledge', (EZX, EZY, 0.62), (0.8, 0.1, 0.04), EASEL, bv=0.005)
+POSTER_IMG = '/root/cc/tex/poster_reykjavik.png' if os.path.exists('/root/cc/tex/poster_reykjavik.png') else 'poster_standin'
+pw, ph = 0.70, 1.05
+PST = plane('V_poster', (EZX, EZY - 0.06, 0.64 + ph / 2 + 0.02), pw, ph, card_mat('poster', POSTER_IMG, emit=0.55), coll=L.C_NOI, face='-Y'); PST['noink'] = 1
+PST.rotation_euler = (math.radians(-8), 0, 0)
+box('V_poster_back', (EZX, EZY - 0.035, 0.64 + ph / 2 + 0.02), (pw + 0.04, 0.02, ph + 0.04), flat('posterback', lin((60, 50, 44)), 0.8), bv=0).rotation_euler = (math.radians(-8), 0, 0)
+for o_ in [o for o in bpy.data.objects if o.name.startswith(('V_stall', 'V_bulb', 'V_tree', 'V_orn', 'V_easel', 'V_poster', 'V_banner'))]: vis(o_, [SH['S17']])
+for o_ in VHN: vis(o_, [SH['S08'], SH['S17']])
+mt = card('V_mtn', (VX, -60, 10), 170, 42, 'esja_day', emit=0.8, rotz=math.pi); mt.visible_shadow = False
+mtn = card('V_mtnN', (VX, -59.5, 10), 170, 42, 'esja_night', emit=0.8, rotz=math.pi); mtn.visible_shadow = False
+DAYV = [SH['S04'], SH['S05'], SH['S06'], SH['S13']]; NIGHTV = [SH['S08'], SH['S17']]
+vis(mt, DAYV); vis(mtn, NIGHTV)
+skv = card('V_sky', (VX, -70, 22), 220, 80, 'sky_day', emit=1.0, rotz=math.pi); skv.visible_shadow = False; skv['fly'] = 1
+skn = card('V_skyN', (VX, -69.5, 22), 220, 80, 'sky_night', emit=1.0, rotz=math.pi); skn.visible_shadow = False; skn['fly'] = 1
+skb = card('V_skyB', (VX, 70, 22), 220, 80, 'sky_day', emit=1.0); skb.visible_shadow = False; skb['fly'] = 1
+skbn = card('V_skyBN', (VX, 69.5, 22), 220, 80, 'sky_night', emit=1.0); skbn.visible_shadow = False; skbn['fly'] = 1
+vis(skv, DAYV); vis(skb, DAYV); vis(skn, NIGHTV); vis(skbn, NIGHTV)
+T_SUNV = DS.sun_target(SUNV)
+# ======================= SET W: customs quay (x=500), outdoor day: cargo steamer, quay, TOLLUR booth, toy crates and paper rolls =======================
+WX = 500
+box('W_sea', (WX, 20, -0.35), (300, 60, 0.1), surf('sea', 'sea', (12, 12)), bv=0)['noink'] = 1
+box('W_quay', (WX, -4, -0.05), (60, 16, 0.1), surf('cobbles_slz', 'cobbles_slz', (4, 4)), bv=0)['noink'] = 1
+SHIP = empty('W_ship', (WX - 1, 8.5, 0))
+HULL = flat('hull', lin((50, 56, 70)), 0.7)
+for nm, c_, s_, col in (('hull', (0, 0, 0.8), (14.0, 3.4, 2.4), (50, 56, 70)), ('deck', (0, 0, 2.05), (13.4, 3.2, 0.1), (150, 110, 80)), ('bridge', (-3.0, 0, 3.1), (2.6, 2.6, 2.0), (236, 232, 222))):
+    o = box(f'W_{nm}', c_, s_, flat(f'ship{nm}', lin(col), 0.7), bv=0.1); o.parent = SHIP
+fn = cyl('W_funnel', (0, 0, 0), 0.5, 2.0, flat('funnel', lin((190, 50, 44)), 0.5), v=20); fn.parent = SHIP; fn.location = (-1.0, 0, 4.4)
+card('W_tollsign', (WX + 3.0, 0.9, 2.65), 1.4, 0.36, 'sign_tollur', emit=0.45, ink=True)
+box('W_booth', (WX + 3.0, 1.4, 1.2), (1.6, 1.2, 2.4), flat('booth', lin((220, 214, 196)), 0.7), bv=0.04); box('W_boothroof', (WX + 3.0, 1.4, 2.45), (1.9, 1.5, 0.12), flat('boothroof', lin((60, 70, 90)), 0.6), bv=0.03)
+CRATES = [box(f'W_crate{k}', (WX - 2.2 + (k % 3) * 0.75, 2.0 + (k // 3) * 0.7, 0.35), (0.7, 0.6, 0.7), surf('crate_toys', 'crate_toys', (1, 1)), bv=0.02) for k in range(5)]
+PROLLS = [cyl(f'W_roll{k}', (WX + 0.6 + k * 0.9, 3.0, 0.45), 0.45, 1.1, flat('paperroll', lin((246, 242, 230)), 0.7), v=24, rot=(math.pi / 2, 0, 0)) for k in range(3)]
+for k, p_ in enumerate(PROLLS): card(f'W_rolllab{k}', (WX + 0.6 + k * 0.9, 2.44, 0.45), 0.5, 0.42, 'crate_paper', emit=0.35, ink=True)
+skw = card('W_sky', (WX, 90, 24), 300, 90, 'sky_day', emit=1.0); skw.visible_shadow = False; skw['fly'] = 1
+mw = card('W_mtn', (WX, 60, 10), 170, 42, 'esja_day', emit=0.8); mw.visible_shadow = False
+T_SUNW = DS.sun_target(SUNW)

@@ -1,0 +1,17 @@
+CASTCHECK (rule 329) det cast, rig from lib.py, BSY 1.00
+pilgrimA   PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+pilgrimB   PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+pilgrimC   PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+pilgrimD   PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+master     PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+sailorA    PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+sailorB    PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+nausetA    PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+nausetB    PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+nausetC    PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+elder      PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+townA      PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+townB      PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+tourA      PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+tourB      PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+RESULT PASS

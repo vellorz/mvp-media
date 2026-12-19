@@ -1,0 +1,6 @@
+INK S03_0200.png heads 1 rgb (52, 30, 49) sat 0.42 ok
+INK S05_0450.png heads 1 rgb (51, 29, 49) sat 0.43 ok
+INK S09_0850.png heads 2 rgb (47, 25, 47) sat 0.46 ok
+INK S13_1350.png heads 1 rgb (36, 15, 43) sat 0.65 OUT
+INK S20_1950.png heads 4 rgb (72, 43, 53) sat 0.4 ok
+INK_OUT 1 of 5

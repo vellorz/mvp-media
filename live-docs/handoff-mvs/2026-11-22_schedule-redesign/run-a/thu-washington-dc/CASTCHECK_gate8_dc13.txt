@@ -1,0 +1,20 @@
+CASTCHECK (rule 329) dc cast, rig from lib.py, BSY 1.04
+editor     PASS torso 1.02 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins (skeleton under ankle skirt; feet visible)
+clerk      PASS torso 1.01 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presA      PASS torso 1.02 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presB      PASS torso 1.01 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presC      PASS torso 1.02 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presD      PASS torso 1.01 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presE      PASS torso 1.01 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+printer    PASS torso 1.02 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+mailman    PASS torso 1.01 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+blueA      PASS torso 1.01 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+blueB      PASS torso 1.02 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+greyA      PASS torso 1.01 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+greyB      PASS torso 1.02 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+townW      PASS torso 1.02 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins (skeleton under ankle skirt; feet visible)
+momT       PASS torso 1.02 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+dadT       PASS torso 1.01 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidT       PASS torso 1.02 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+grandT     PASS torso 1.02 legs 1.30 total 3.31 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+RESULT PASS

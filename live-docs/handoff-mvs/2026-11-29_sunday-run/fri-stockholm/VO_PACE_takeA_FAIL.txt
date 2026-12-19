@@ -1,0 +1,7 @@
+VO PACE GATE (rule 324/338) fri-stockholm take A, 2026-11-29 ~18:50Z. FAIL, not used.
+ElevenLabs flow 7USE675T2gcyVyzd8B1S node JBQz5sb2d7TL2oUNHW3Y generation ELT6ypZCXmkeBzmQ1YMn, Drew eleven_v4, 81.2 s raw, script v1 (223 words).
+Tags: [energetic, playful storytelling] [talking fast]; [mocking] doubter; [talking fast] x3; [building excitement] turn.
+Pause trim gapcut4.py MAXG 0.14 REL 18: 81.2 -> 73.68 s, 35 pauses.
+RESULT: 223 words / 72.8 s = 3.05 w/s (raw 2.75) -> FAIL (3.4-4.1; raw under 3.25 = re-record, rule 338). Runtime 73.9 s > 70 FAIL.
+Per third: 3.12 / 2.82 / 3.28 w/s. Largest gaps: 'Fast.' 0.82, 'medicine,' 0.82 (list commas and the colon/ellipsis build pauses).
+Fix for take B: script v2 (218 words) removes the colon list and ellipsis, more [talking fast] restates.

@@ -1,0 +1,23 @@
+S01_0100    partyA        B/R 0.847  G/R 0.893  PASS
+S01_0100    townA         B/R 0.839  G/R 0.900  PASS
+S01_0100    townB         B/R 0.595  G/R 0.744  FAIL
+S03_0250    arch          B/R 0.838  G/R 0.903  PASS
+S04_0380    arch          B/R 0.844  G/R 0.898  PASS
+S04_0380    partyA        B/R 0.840  G/R 0.905  PASS
+S04_0380    partyB        B/R 0.847  G/R 0.908  PASS
+S04_0450    partyA        B/R 0.839  G/R 0.895  PASS
+S07_0770    partyB        B/R 0.847  G/R 0.904  PASS
+S07_0770    partyC        B/R 0.844  G/R 0.901  PASS
+S08_0900    arch          B/R 0.830  G/R 0.897  PASS
+S08_0900    photog        B/R 0.839  G/R 0.890  PASS
+S09_1040    arch          B/R 0.851  G/R 0.910  PASS
+S10_1110    arch          B/R 0.886  G/R 0.915  PASS
+S12_1300    giver         B/R 0.855  G/R 0.908  PASS
+S13_1380    partyA        B/R 0.841  G/R 0.900  PASS
+S13_1380    partyB        B/R 0.841  G/R 0.902  PASS
+S14_1460    arch          B/R 0.838  G/R 0.903  PASS
+S16_1640    giver         B/R 0.854  G/R 0.908  PASS
+S16_1640    recip         B/R 0.849  G/R 0.908  PASS
+S17_1780    christkind    B/R 0.629  G/R 0.760  FAIL
+S18_1830    partyA        B/R 0.873  G/R 0.960  FAIL
+SKIN_VIDEO median B/R 0.843 G/R 0.902 pass 19 / 22

@@ -1,0 +1,12 @@
+RULE 333a scan (dc8): turned share per multi-character shot, hat tilt range, featured combos
+S04 2/2 turned PASS
+S06 2/2 turned PASS
+S09 2/2 turned PASS
+S11 2/4 turned PASS
+S16 2/2 turned PASS
+S19 5/5 turned PASS
+S20 4/4 turned PASS
+hats [('clerk', 'visor3d', 5), ('printer', 'beanie3d', -11), ('mailman', 'kepi3d', 10), ('blueA', 'kepi3d', 7), ('blueB', 'kepi3d', -6), ('greyA', 'kepi3d', -7), ('greyB', 'kepi3d', 6), ('townW', 'beanie3d', 6), ('kidT', 'beanie3d', -8)]
+flat hats left []
+tilt in 4-12: True
+RESULT PASS

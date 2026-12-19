@@ -1,0 +1,881 @@
+{
+ "priest": {
+  "library": [
+   "happy",
+   "grin",
+   "determined",
+   "proud",
+   "smile",
+   "worried",
+   "nervous",
+   "shock",
+   "surprise",
+   "stunned",
+   "smug",
+   "open_smile",
+   "sigh",
+   "content",
+   "blink",
+   "neutral",
+   "look_up",
+   "skeptical",
+   "worried",
+   "look_up"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   84,
+   78,
+   100
+  ],
+  "legs": [
+   44,
+   40,
+   52
+  ],
+  "cue": "pilgrim",
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.35,
+  "props": [
+   "will",
+   "songbook"
+  ],
+  "hair": [
+   92,
+   62,
+   40
+  ],
+  "hairdo": "sidepart",
+  "rim": "amber",
+  "tex": "tweed"
+ },
+ "teacher": {
+  "library": [
+   "happy",
+   "grin",
+   "determined",
+   "proud",
+   "smile",
+   "worried",
+   "nervous",
+   "shock",
+   "surprise",
+   "stunned",
+   "smug",
+   "open_smile",
+   "sigh",
+   "content",
+   "blink",
+   "neutral",
+   "look_up",
+   "skeptical"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   128,
+   92,
+   62
+  ],
+  "legs": [
+   60,
+   50,
+   44
+  ],
+  "cue": "vest",
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.35,
+  "props": [
+   "quill",
+   "songbook"
+  ],
+  "hair": [
+   70,
+   48,
+   32
+  ],
+  "fhair": "pencil",
+  "fhaircol": [
+   70,
+   48,
+   32
+  ],
+  "rim": "amber",
+  "tex": "tweed",
+  "hairdo": "cowlick"
+ },
+ "choirman": {
+  "library": [
+   "laugh",
+   "cry_laugh",
+   "smug",
+   "smug_grin",
+   "angry",
+   "angry_squint",
+   "shout",
+   "annoyed",
+   "skeptical",
+   "side_eye",
+   "shock",
+   "stunned",
+   "sad",
+   "sigh",
+   "frown",
+   "blink",
+   "neutral",
+   "manic_grin",
+   "nervous",
+   "startle",
+   "closed_annoyed",
+   "happy",
+   "grin",
+   "open_smile",
+   "surprise"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   84,
+   120,
+   92
+  ],
+  "legs": [
+   50,
+   50,
+   44
+  ],
+  "cue": "sweater",
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [
+   "songbook"
+  ],
+  "hair": [
+   160,
+   150,
+   140
+  ],
+  "rim": "amber",
+  "tex": "knit",
+  "hairdo": "messy",
+  "fhair": "chevron",
+  "fhaircol": [
+   160,
+   150,
+   140
+  ],
+  "faces": {
+   "talkA": [
+    "dot",
+    "up",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "up",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "up",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "up",
+    "line"
+   ]
+  }
+ },
+ "organbuilder": {
+  "library": [
+   "happy",
+   "grin",
+   "determined",
+   "proud",
+   "smile",
+   "worried",
+   "nervous",
+   "shock",
+   "surprise",
+   "stunned",
+   "smug",
+   "open_smile",
+   "sigh",
+   "content",
+   "blink",
+   "neutral",
+   "look_up",
+   "skeptical"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   150,
+   110,
+   70
+  ],
+  "legs": [
+   60,
+   52,
+   44
+  ],
+  "cue": "apron",
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [
+   "bag",
+   "will"
+  ],
+  "hair": [
+   120,
+   90,
+   60
+  ],
+  "hairdo": "messy",
+  "fhair": "droop",
+  "fhaircol": [
+   120,
+   90,
+   60
+  ],
+  "hat3d": "flatcap3d",
+  "hatcol": [
+   90,
+   74,
+   60
+  ],
+  "hat_tilt": 8,
+  "rim": "amber"
+ },
+ "singerW": {
+  "library": [
+   "happy",
+   "grin",
+   "determined",
+   "proud",
+   "smile",
+   "worried",
+   "nervous",
+   "shock",
+   "surprise",
+   "stunned",
+   "smug",
+   "open_smile",
+   "sigh",
+   "content",
+   "blink",
+   "neutral",
+   "look_up",
+   "skeptical"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   190,
+   60,
+   64
+  ],
+  "legs": [
+   60,
+   40,
+   40
+  ],
+  "cue": "apron",
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [
+   "songbook"
+  ],
+  "hair": [
+   180,
+   120,
+   60
+  ],
+  "hairstyle": "bun",
+  "rim": "amber"
+ },
+ "singerM": {
+  "library": [
+   "happy",
+   "grin",
+   "determined",
+   "proud",
+   "smile",
+   "worried",
+   "nervous",
+   "shock",
+   "surprise",
+   "stunned",
+   "smug",
+   "open_smile",
+   "sigh",
+   "content",
+   "blink",
+   "neutral",
+   "look_up",
+   "skeptical"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   70,
+   104,
+   74
+  ],
+  "legs": [
+   70,
+   56,
+   40
+  ],
+  "cue": "vest",
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [
+   "songbook"
+  ],
+  "hair": [
+   100,
+   70,
+   40
+  ],
+  "hairdo": "sidepart",
+  "fhair": "curled",
+  "fhaircol": [
+   100,
+   70,
+   40
+  ],
+  "rim": "amber",
+  "hat3d": "tophat3d",
+  "hatcol": [
+   60,
+   80,
+   56
+  ],
+  "hat_tilt": 6
+ },
+ "emperor": {
+  "library": [
+   "happy",
+   "grin",
+   "determined",
+   "proud",
+   "smile",
+   "worried",
+   "nervous",
+   "shock",
+   "surprise",
+   "stunned",
+   "smug",
+   "open_smile",
+   "sigh",
+   "content",
+   "blink",
+   "neutral",
+   "look_up",
+   "skeptical"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   226,
+   222,
+   208
+  ],
+  "legs": [
+   170,
+   40,
+   44
+  ],
+  "cue": "chain",
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [],
+  "hair": [
+   200,
+   196,
+   186
+  ],
+  "hairdo": "sidepart",
+  "fhair": "curled",
+  "fhaircol": [
+   200,
+   196,
+   186
+  ],
+  "rim": "amber"
+ },
+ "tsar": {
+  "library": [
+   "happy",
+   "grin",
+   "determined",
+   "proud",
+   "smile",
+   "worried",
+   "nervous",
+   "shock",
+   "surprise",
+   "stunned",
+   "smug",
+   "open_smile",
+   "sigh",
+   "content",
+   "blink",
+   "neutral",
+   "look_up",
+   "skeptical"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   64,
+   110,
+   80
+  ],
+  "legs": [
+   40,
+   40,
+   44
+  ],
+  "cue": "chain",
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [],
+  "hair": [
+   120,
+   90,
+   60
+  ],
+  "hairdo": "cowlick",
+  "fhair": "sideburns",
+  "fhaircol": [
+   120,
+   90,
+   60
+  ],
+  "rim": "amber"
+ },
+ "gent": {
+  "library": [
+   "happy",
+   "grin",
+   "determined",
+   "proud",
+   "smile",
+   "worried",
+   "nervous",
+   "shock",
+   "surprise",
+   "stunned",
+   "smug",
+   "open_smile",
+   "sigh",
+   "content",
+   "blink",
+   "neutral",
+   "look_up",
+   "skeptical"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   120,
+   64,
+   56
+  ],
+  "legs": [
+   44,
+   40,
+   40
+  ],
+  "cue": "bowtie",
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [
+   "will",
+   "songbook"
+  ],
+  "hair": [
+   90,
+   70,
+   56
+  ],
+  "hairdo": "cowlick",
+  "fhair": "chevron",
+  "fhaircol": [
+   90,
+   70,
+   56
+  ],
+  "hat3d": "tophat3d",
+  "hatcol": [
+   40,
+   34,
+   34
+  ],
+  "hat_tilt": 9,
+  "rim": "amber",
+  "tex": "tweed"
+ },
+ "archivist": {
+  "library": [
+   "happy",
+   "grin",
+   "determined",
+   "proud",
+   "smile",
+   "worried",
+   "nervous",
+   "shock",
+   "surprise",
+   "stunned",
+   "smug",
+   "open_smile",
+   "sigh",
+   "content",
+   "blink",
+   "neutral",
+   "look_up",
+   "skeptical"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   150,
+   120,
+   176
+  ],
+  "legs": [
+   50,
+   50,
+   60
+  ],
+  "cue": "sweater",
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [
+   "will",
+   "songbook"
+  ],
+  "hair": [
+   110,
+   70,
+   40
+  ],
+  "hairstyle": "bob",
+  "hat_tilt": 7,
+  "rim": "amber",
+  "tex": "knit"
+ },
+ "kidS": {
+  "library": [
+   "happy",
+   "smile",
+   "neutral",
+   "grin",
+   "surprise",
+   "proud",
+   "open_smile",
+   "blink",
+   "skeptical",
+   "content",
+   "shock",
+   "laugh"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   200,
+   60,
+   60
+  ],
+  "legs": [
+   50,
+   50,
+   70
+  ],
+  "cue": "scarf",
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.35,
+  "props": [
+   "songbook"
+  ],
+  "hair": [
+   230,
+   200,
+   120
+  ],
+  "hairdo": "bangs",
+  "hat3d": "beanie3d",
+  "hatcol": [
+   60,
+   110,
+   170
+  ],
+  "hat_tilt": 8,
+  "scarf": [
+   60,
+   130,
+   90
+  ],
+  "rim": "amber",
+  "tex": "knit"
+ },
+ "womanS": {
+  "library": [
+   "happy",
+   "smile",
+   "neutral",
+   "grin",
+   "surprise",
+   "proud",
+   "open_smile",
+   "blink",
+   "skeptical",
+   "content",
+   "shock",
+   "laugh"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   70,
+   96,
+   150
+  ],
+  "legs": [
+   50,
+   50,
+   60
+  ],
+  "cue": "scarf",
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [
+   "songbook"
+  ],
+  "hair": [
+   110,
+   70,
+   40
+  ],
+  "hairstyle": "bob",
+  "hat3d": "beanie3d",
+  "hatcol": [
+   200,
+   60,
+   70
+  ],
+  "hat_tilt": 7,
+  "scarf": [
+   236,
+   196,
+   80
+  ],
+  "rim": "amber",
+  "tex": "knit"
+ },
+ "guestM": {
+  "library": [
+   "happy",
+   "smile",
+   "neutral",
+   "grin",
+   "surprise",
+   "proud",
+   "open_smile",
+   "blink",
+   "skeptical",
+   "content",
+   "shock",
+   "laugh"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   73,
+   85,
+   73
+  ],
+  "legs": [
+   40,
+   40,
+   40
+  ],
+  "cue": "vest",
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [
+   "songbook"
+  ],
+  "hair": [
+   200,
+   170,
+   110
+  ],
+  "hairdo": "spiky",
+  "fhair": "king",
+  "fhaircol": [
+   200,
+   170,
+   110
+  ],
+  "rim": "amber"
+ },
+ "guestW": {
+  "library": [
+   "happy",
+   "smile",
+   "neutral",
+   "grin",
+   "surprise",
+   "proud",
+   "open_smile",
+   "blink",
+   "skeptical",
+   "content",
+   "shock",
+   "laugh"
+  ],
+  "feat_scale": "rick",
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "coat": [
+   170,
+   90,
+   70
+  ],
+  "legs": [
+   60,
+   40,
+   40
+  ],
+  "cue": "pearls",
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [
+   "songbook"
+  ],
+  "hair": [
+   60,
+   40,
+   30
+  ],
+  "hairstyle": "bun",
+  "rim": "amber"
+ }
+}

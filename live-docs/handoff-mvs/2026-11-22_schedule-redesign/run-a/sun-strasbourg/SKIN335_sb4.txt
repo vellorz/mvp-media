@@ -1,0 +1,38 @@
+RULE 335 SKIN PROBE (raw renders, 25 %, cheek point 0.22 H below / 0.18 H beside the head-disc centre, 5x5 median)
+S01 S01_pre        RGB 198 191 181  G/R 0.965 B/R 0.914
+S03 S03_pre        RGB 201 193 184  G/R 0.960 B/R 0.915
+S03 S03_kA         RGB 199 191 182  G/R 0.960 B/R 0.915
+S07 S07_pre        RGB 208 191 176  G/R 0.918 B/R 0.846
+S08 S08_cA         RGB 192 179 164  G/R 0.932 B/R 0.854
+S08 S08_cB         RGB 185 176 162  G/R 0.951 B/R 0.876
+S12 S12_sell       RGB 140 133 126  G/R 0.950 B/R 0.900
+S12 S12_kA         RGB 154 144 136  G/R 0.935 B/R 0.883
+S13 S13_w0         RGB 193 186 178  G/R 0.964 B/R 0.922
+S13 S13_w2         RGB 186 179 170  G/R 0.962 B/R 0.914
+S13 S13_w3         RGB 184 177 168  G/R 0.962 B/R 0.913
+S13 S13_w4         RGB 188 174 166  G/R 0.926 B/R 0.883
+S14 S14_mom        RGB 202 186 168  G/R 0.921 B/R 0.832
+S15 S15_k1         RGB 186 169 154  G/R 0.909 B/R 0.828
+S15 S15_k2         RGB 184 168 153  G/R 0.913 B/R 0.832
+S16 S16_pre        RGB 192 185 176  G/R 0.964 B/R 0.917
+S18 S18_mom        RGB 203 187 171  G/R 0.921 B/R 0.842
+S18 S18_kC         RGB 181 160 149  G/R 0.884 B/R 0.823
+S18 S18_kB         RGB 172 144 131  G/R 0.837 B/R 0.762
+S19 S19_cC         RGB 178 162 148  G/R 0.910 B/R 0.831
+S21 S21_tA         RGB 92 28 25  PROBE MISS (point on a prop/hat, excluded)
+S21 S21_tB         RGB 164 149 129  G/R 0.909 B/R 0.787
+S21 S21_kid        RGB 167 151 131  G/R 0.904 B/R 0.784
+S22 S22_vend       RGB 178 165 149  G/R 0.927 B/R 0.837
+S01 median G/R 0.965 B/R 0.914 n=1
+S03 median G/R 0.960 B/R 0.915 n=2
+S07 median G/R 0.918 B/R 0.846 n=1
+S08 median G/R 0.942 B/R 0.865 n=2
+S12 median G/R 0.943 B/R 0.892 n=2
+S13 median G/R 0.962 B/R 0.914 n=4
+S14 median G/R 0.921 B/R 0.832 n=1
+S15 median G/R 0.911 B/R 0.830 n=2
+S16 median G/R 0.964 B/R 0.917 n=1
+S18 median G/R 0.884 B/R 0.823 n=3
+S19 median G/R 0.910 B/R 0.831 n=1
+S21 median G/R 0.906 B/R 0.786 n=2
+S22 median G/R 0.927 B/R 0.837 n=1

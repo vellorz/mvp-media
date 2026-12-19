@@ -1,0 +1,1610 @@
+{
+ "video": "amsterdam",
+ "genre": "mixed",
+ "tier": "hybrid",
+ "fps": 30,
+ "looks": {
+  "410": "used",
+  "411": "used",
+  "412": "used",
+  "429": "used",
+  "430": "used",
+  "433": "used"
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 66,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.5486,
+      0.5133,
+      0.7194,
+      0.607
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 20
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.4903,
+      0.4933,
+      0.7694,
+      0.8469
+     ],
+     "torso": [
+      0.5764,
+      0.6062,
+      0.6833,
+      0.6344
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "quilted vest stitching",
+     "shading": "cylinder",
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S01_0040.png",
+   "still_frame": 40,
+   "sky": null,
+   "still_seed2": "sfg18_s2/S01_0040.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S01_0040.npy"
+  },
+  {
+   "id": "S02",
+   "start": 66,
+   "end": 118,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.3792,
+      0.2453,
+      0.6597,
+      0.4062
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 20
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.2208,
+      0.2253,
+      0.8139,
+      0.5664
+     ],
+     "torso": [
+      0.4278,
+      0.4055,
+      0.6069,
+      0.5398
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": false,
+     "costume_texture": "quilted vest stitching",
+     "shading": "cylinder",
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S02_0100.png",
+   "still_frame": 100,
+   "still_seed2": "sfg18_s2/S02_0100.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S02_0100.npy"
+  },
+  {
+   "id": "S03",
+   "start": 118,
+   "end": 158,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": true,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S03_0145.png",
+   "still_frame": 145,
+   "still_seed2": "sfg18_s2/S03_0145.png",
+   "faces_in_frame": false,
+   "mask_npy": "mask18/S03_0145.npy"
+  },
+  {
+   "id": "S04",
+   "start": 158,
+   "end": 320,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "kidB",
+     "box": [
+      0.6681,
+      0.5023,
+      0.7819,
+      0.5586
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 29
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "kidB",
+     "box": [
+      0.6,
+      0.4823,
+      0.8347,
+      0.7047
+     ],
+     "torso": [
+      0.6833,
+      0.5586,
+      0.7514,
+      0.6094
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "plaid shirt",
+     "shading": "cylinder",
+     "mask_id": 29
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S04_0280.png",
+   "still_frame": 280,
+   "sky": [
+    0.0,
+    0.18
+   ],
+   "still_seed2": "sfg18_s2/S04_0280.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S04_0280.npy"
+  },
+  {
+   "id": "S05",
+   "start": 320,
+   "end": 426,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "shot": "medium",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "friendA",
+     "box": [
+      0.3681,
+      0.3719,
+      0.6042,
+      0.5273
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 23
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "friendA",
+     "box": [
+      0.3126,
+      0.3519,
+      0.6694,
+      0.8172
+     ],
+     "torso": [
+      0.4264,
+      0.5273,
+      0.5556,
+      0.6289
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "waistcoat with brass buttons and pocket seams",
+     "shading": "cylinder",
+     "mask_id": 23
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S05_0380.png",
+   "still_frame": 380,
+   "still_seed2": "sfg18_s2/S05_0380.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S05_0380.npy"
+  },
+  {
+   "id": "S06",
+   "start": 426,
+   "end": 500,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "shot": "close",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.2236,
+      0.1953,
+      0.7583,
+      0.5
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 20
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.0208,
+      0.1753,
+      0.9625,
+      0.7875
+     ],
+     "torso": [
+      0.3125,
+      0.5,
+      0.6708,
+      0.6453
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "quilted vest stitching",
+     "shading": "cylinder",
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": true,
+   "fg_box": [
+    0.0,
+    0.7641,
+    0.7722,
+    1.0
+   ],
+   "focus_box": [
+    0.2236,
+    0.1953,
+    0.7583,
+    0.5
+   ],
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S06_0470.png",
+   "still_frame": 470,
+   "still_seed2": "sfg18_s2/S06_0470.png",
+   "faces_in_frame": true,
+   "fg_mask_id": 199,
+   "mask_npy": "mask18/S06_0470.npy"
+  },
+  {
+   "id": "S07",
+   "start": 500,
+   "end": 598,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.6264,
+      0.4258,
+      0.8306,
+      0.5391
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 20
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.5083,
+      0.4058,
+      0.9403,
+      0.8273
+     ],
+     "torso": [
+      0.6569,
+      0.5391,
+      0.7917,
+      0.6414
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "quilted vest stitching",
+     "shading": "cylinder",
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S07_0560.png",
+   "still_frame": 560,
+   "still_seed2": "sfg18_s2/S07_0560.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S07_0560.npy"
+  },
+  {
+   "id": "S08",
+   "start": 598,
+   "end": 728,
+   "beat": "day",
+   "vignette": "open",
+   "exterior": true,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S08_0690.png",
+   "still_frame": 690,
+   "sky": [
+    0.0,
+    0.22
+   ],
+   "still_seed2": "sfg18_s2/S08_0690.png",
+   "faces_in_frame": false,
+   "mask_npy": "mask18/S08_0690.npy"
+  },
+  {
+   "id": "S09",
+   "start": 728,
+   "end": 815,
+   "beat": "day",
+   "vignette": "open",
+   "exterior": true,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "saint",
+     "box": [
+      0.0806,
+      0.4266,
+      0.1458,
+      0.4688
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 20
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "saint",
+     "box": [
+      0,
+      0.4066,
+      0.2069,
+      0.5617
+     ],
+     "torso": [
+      0.0806,
+      0.4688,
+      0.125,
+      0.5406
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": false,
+     "costume_texture": "robe with gold-braid trim and embroidered cross",
+     "shading": "cylinder",
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S09_0780.png",
+   "still_frame": 780,
+   "sky": [
+    0.0,
+    0.33
+   ],
+   "still_seed2": "sfg18_s2/S09_0780.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S09_0780.npy"
+  },
+  {
+   "id": "S10",
+   "start": 815,
+   "end": 961,
+   "beat": "dark",
+   "vignette": "pool",
+   "exterior": true,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "saint",
+     "box": [
+      0.2639,
+      0.2359,
+      0.3694,
+      0.3047
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 20
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "saint",
+     "box": [
+      0.1625,
+      0.2159,
+      0.4653,
+      0.4289
+     ],
+     "torso": [
+      0.2764,
+      0.3047,
+      0.3514,
+      0.3539
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "robe with gold-braid trim and embroidered cross",
+     "shading": "cylinder",
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S10_0900.png",
+   "still_frame": 900,
+   "sky": [
+    0.0,
+    0.4
+   ],
+   "still_seed2": "sfg18_s2/S10_0900.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S10_0900.npy"
+  },
+  {
+   "id": "S11",
+   "start": 961,
+   "end": 1045,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S11_1030.png",
+   "still_frame": 1030,
+   "still_seed2": "sfg18_s2/S11_1030.png",
+   "faces_in_frame": false,
+   "mask_npy": "mask18/S11_1030.npy"
+  },
+  {
+   "id": "S12",
+   "start": 1045,
+   "end": 1120,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.4514,
+      0.4703,
+      0.675,
+      0.5961
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 26
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.3208,
+      0.4503,
+      0.8042,
+      0.9312
+     ],
+     "torso": [
+      0.4875,
+      0.5961,
+      0.6375,
+      0.7125
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "quilted vest stitching",
+     "shading": "cylinder",
+     "mask_id": 26
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S12_1090.png",
+   "still_frame": 1090,
+   "sky": null,
+   "still_seed2": "sfg18_s2/S12_1090.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S12_1090.npy"
+  },
+  {
+   "id": "S13",
+   "start": 1120,
+   "end": 1237,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.4931,
+      0.4359,
+      0.7056,
+      0.5555
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 20
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "teach",
+     "box": [
+      0.3653,
+      0.4159,
+      0.8306,
+      0.8648
+     ],
+     "torso": [
+      0.5278,
+      0.5555,
+      0.6681,
+      0.6648
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "quilted vest stitching",
+     "shading": "cylinder",
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S13_1180.png",
+   "still_frame": 1180,
+   "still_seed2": "sfg18_s2/S13_1180.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S13_1180.npy"
+  },
+  {
+   "id": "S14",
+   "start": 1237,
+   "end": 1365,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "friendA",
+     "box": [
+      0.2278,
+      0.4055,
+      0.4014,
+      0.5195
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 20
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "friendA",
+     "box": [
+      0.1431,
+      0.3855,
+      0.4944,
+      0.7359
+     ],
+     "torso": [
+      0.2708,
+      0.5195,
+      0.3667,
+      0.5945
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "waistcoat with brass buttons and pocket seams",
+     "shading": "cylinder",
+     "mask_id": 20
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S14_1300.png",
+   "still_frame": 1300,
+   "sky": [
+    0.0,
+    0.2
+   ],
+   "still_seed2": "sfg18_s2/S14_1300.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S14_1300.npy"
+  },
+  {
+   "id": "S15a",
+   "start": 1365,
+   "end": 1452,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "friendB",
+     "box": [
+      0.3194,
+      0.5055,
+      0.4514,
+      0.5945
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 23
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "friendB",
+     "box": [
+      0.1889,
+      0.4855,
+      0.5444,
+      0.7781
+     ],
+     "torso": [
+      0.3264,
+      0.5945,
+      0.4069,
+      0.6164
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "quilted vest stitching",
+     "shading": "cylinder",
+     "mask_id": 23
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S15_1440.png",
+   "still_frame": 1440,
+   "sky": [
+    0.0,
+    0.45
+   ],
+   "still_seed2": "sfg18_s2/S15_1440.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S15_1440.npy"
+  },
+  {
+   "id": "S16b",
+   "start": 1560,
+   "end": 1648,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "dad",
+     "box": [
+      0.4569,
+      0.518,
+      0.5986,
+      0.6133
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 35
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "dad",
+     "box": [
+      0.3944,
+      0.498,
+      0.6597,
+      0.8
+     ],
+     "torso": [
+      0.4833,
+      0.6133,
+      0.5708,
+      0.6789
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": true,
+     "costume_texture": "corduroy jacket ribs",
+     "shading": "cylinder",
+     "mask_id": 35
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S16_1600.png",
+   "still_frame": 1600,
+   "sky": [
+    0.0,
+    0.3
+   ],
+   "still_seed2": "sfg18_s2/S16_1600.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S16_1600.npy"
+  },
+  {
+   "id": "S17a",
+   "start": 1648,
+   "end": 1702,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": true,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S17_1672.png",
+   "still_frame": 1672,
+   "still_seed2": "sfg18_s2/S17_1672.png",
+   "faces_in_frame": false,
+   "mask_npy": "mask18/S17_1672.npy"
+  },
+  {
+   "id": "S17b",
+   "start": 1702,
+   "end": 1801,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "shot": "medium",
+   "speaking": false,
+   "head_boxes": [
+    {
+     "name": "mum",
+     "box": [
+      0.6542,
+      0.3516,
+      0.8194,
+      0.4359
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ],
+     "mask_id": 26
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "mum",
+     "box": [
+      0.5987,
+      0.3316,
+      0.8694,
+      0.5008
+     ],
+     "torso": [
+      0.6875,
+      0.4453,
+      0.7806,
+      0.4609
+     ],
+     "key_side": "left",
+     "hero": true,
+     "legs_visible": false,
+     "costume_texture": "knit cardigan cable",
+     "shading": "cylinder",
+     "mask_id": 26
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S17_1760.png",
+   "still_frame": 1760,
+   "still_seed2": "sfg18_s2/S17_1760.png",
+   "faces_in_frame": true,
+   "mask_npy": "mask18/S17_1760.npy"
+  },
+  {
+   "id": "S18",
+   "start": 1801,
+   "end": 1941,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": true,
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "sfg18/S18_1850.png",
+   "still_frame": 1850,
+   "sky": null,
+   "still_seed2": "sfg18_s2/S18_1850.png",
+   "faces_in_frame": false,
+   "mask_npy": "mask18/S18_1850.npy"
+  }
+ ],
+ "relights": [
+  {
+   "name": "S18 bookshop window lights up",
+   "start": 1828,
+   "end": 1852
+  },
+  {
+   "name": "S11 fire flares as the parcels land",
+   "start": 1016,
+   "end": 1034
+  }
+ ],
+ "fx_cards": [
+  {
+   "name": "S11 soot puffs",
+   "start": 1023,
+   "end": 1045,
+   "border_px": 3
+  },
+  {
+   "name": "S13 music notes",
+   "start": 1130,
+   "end": 1152,
+   "border_px": 3
+  },
+  {
+   "name": "S15 contraption burst puff",
+   "start": 1412,
+   "end": 1430,
+   "border_px": 3
+  },
+  {
+   "name": "S15 steamer whistle steam",
+   "start": 1426,
+   "end": 1448,
+   "border_px": 3
+  }
+ ],
+ "limbs": {
+  "noodle": "arms: one smooth quadratic tube per arm (cast.pose_arm, rule 438), legs filled tubes LW 36/41 (438 +20 %); no elbow corner",
+  "mitten_hands": "100 px mitten disc, zero fingers (cast.pose_arm / arm())",
+  "smear": "every arm pose swap shows a 1-frame _m in-between card with 2 trailing ghost drawings (alpha 70/130) [INFERRED from Rick #01 #06 #22 #28]; S15 friendA noodle stretch 1428-1488"
+ },
+ "gags": [
+  {
+   "name": "S06 blush hue flood",
+   "start": 430,
+   "end": 496
+  },
+  {
+   "name": "S15 friendA noodle arms",
+   "start": 1428,
+   "end": 1488
+  }
+ ],
+ "reflective_surface": {
+  "name": "rain puddle on the night quay (paper boat afloat)",
+  "roughness": 0.06,
+  "scene": "S18"
+ },
+ "roughness_range": [
+  0.08,
+  0.22
+ ],
+ "captions": [
+  {
+   "start": 40,
+   "end": 46,
+   "text": "a teacher",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 92,
+   "end": 109,
+   "text": "a steamboat,",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 143,
+   "end": 159,
+   "text": "off.",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 269,
+   "end": 285,
+   "text": "paddles",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 371,
+   "end": 387,
+   "text": "a smoky",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 469,
+   "end": 477,
+   "text": "for",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 559,
+   "end": 569,
+   "text": "saint's",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 688,
+   "end": 695,
+   "text": "puffs",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 769,
+   "end": 786,
+   "text": "was already",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.45
+  },
+  {
+   "start": 898,
+   "end": 909,
+   "text": "horse",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 1030,
+   "end": 1044,
+   "text": "all.",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1090,
+   "end": 1099,
+   "text": "hit",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1180,
+   "end": 1186,
+   "text": "in",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1298,
+   "end": 1305,
+   "text": "sink,",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1439,
+   "end": 1449,
+   "text": "but this",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.45
+  },
+  {
+   "start": 1590,
+   "end": 1606,
+   "text": "Spain,",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1670,
+   "end": 1681,
+   "text": "weeks",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1752,
+   "end": 1765,
+   "text": "the Netherlands",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1845,
+   "end": 1851,
+   "text": "one",
+   "box": [
+    0.05,
+    0.655,
+    0.95,
+    0.745
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  }
+ ],
+ "acts": [
+  {
+   "name": "act 1 (S01-S09)",
+   "easter_eggs": [
+    "toy steamboat on the schoolroom shelf (S05/S07)"
+   ]
+  },
+  {
+   "name": "act 2 (S10-S13)",
+   "easter_eggs": [
+    "carrot in a wooden clog on the hearth (S11)"
+   ]
+  },
+  {
+   "name": "act 3 (S14-S18)",
+   "easter_eggs": [
+    "the same toy steamboat on the living-room mantel (S17)",
+    "paper boat afloat in the S18 puddle"
+   ]
+  }
+ ],
+ "prop_state": [
+  {
+   "prop": "sketch page",
+   "act": 1,
+   "state": "blank -> steamboat drawn",
+   "shot": "S03"
+  },
+  {
+   "prop": "picture book",
+   "act": 1,
+   "state": "new, held up",
+   "shot": "S07"
+  },
+  {
+   "prop": "picture book",
+   "act": 2,
+   "state": "in the shop window",
+   "shot": "S12"
+  },
+  {
+   "prop": "picture book",
+   "act": 3,
+   "state": "old, on a stand beside the poster",
+   "shot": "S18"
+  },
+  {
+   "prop": "calendar",
+   "act": 3,
+   "state": "4 torn off -> 5",
+   "shot": "S17"
+  },
+  {
+   "prop": "toy steamboat",
+   "act": 3,
+   "state": "schoolroom shelf -> family mantel",
+   "shot": "S17"
+  }
+ ],
+ "origin_props": [
+  {
+   "prop": "picture book",
+   "left_at": "S07"
+  },
+  {
+   "prop": "toy steamboat",
+   "left_at": "S05"
+  }
+ ],
+ "opener_transient_f": 1,
+ "hook": {
+  "type": "flip",
+  "speed": 44,
+  "t": 0.3
+ },
+ "transitions": [
+  {
+   "type": "dive",
+   "at": 0,
+   "len": 20,
+   "peak": 60
+  },
+  {
+   "type": "dissolve",
+   "at": 66,
+   "len": 6
+  },
+  {
+   "type": "dissolve",
+   "at": 118,
+   "len": 6
+  },
+  {
+   "type": "portal",
+   "at": 158,
+   "len": 8,
+   "peak": 300
+  },
+  {
+   "type": "whip",
+   "at": 320,
+   "len": 11
+  },
+  {
+   "type": "dissolve",
+   "at": 426,
+   "len": 6
+  },
+  {
+   "type": "dissolve",
+   "at": 500,
+   "len": 6
+  },
+  {
+   "type": "portal",
+   "at": 606,
+   "len": 8,
+   "peak": 280
+  },
+  {
+   "type": "dissolve",
+   "at": 728,
+   "len": 6
+  },
+  {
+   "type": "cut",
+   "at": 815,
+   "len": 1
+  },
+  {
+   "type": "cut",
+   "at": 961,
+   "len": 1
+  },
+  {
+   "type": "cut",
+   "at": 1045,
+   "len": 1
+  },
+  {
+   "type": "cut",
+   "at": 1120,
+   "len": 1
+  },
+  {
+   "type": "dissolve",
+   "at": 1237,
+   "len": 6
+  },
+  {
+   "type": "cut",
+   "at": 1365,
+   "len": 1
+  },
+  {
+   "type": "whip",
+   "at": 1452,
+   "len": 11
+  },
+  {
+   "type": "cut",
+   "at": 1490,
+   "len": 1
+  },
+  {
+   "type": "whip",
+   "at": 1560,
+   "len": 11
+  },
+  {
+   "type": "cut",
+   "at": 1648,
+   "len": 1
+  },
+  {
+   "type": "whip",
+   "at": 1698,
+   "len": 11
+  },
+  {
+   "type": "cut",
+   "at": 1801,
+   "len": 1
+  }
+ ],
+ "holds": [],
+ "edit_mode": "escalation",
+ "new_archetype": "paper-tear page portal (the sketch page rips open onto the 1850 harbour, S03 -> S04)",
+ "number_beats": [
+  {
+   "text": "1850",
+   "prop": true
+  },
+  {
+   "text": "5 (calendar)",
+   "prop": true
+  }
+ ],
+ "state_changes_per_s": 0.62
+}

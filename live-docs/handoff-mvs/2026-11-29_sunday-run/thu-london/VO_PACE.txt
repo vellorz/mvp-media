@@ -1,0 +1,20 @@
+VO PACE GATE (rules 324, 338, 339, 325 re-check)  written 2026-11-29T19:15Z, before any scene file
+Script v6 (SCRIPT_GATE.md gate v2). ElevenLabs Drew q0IMILNRPxOgtBTS4taI, eleven_v4, flow M4fSiuvpKkDZqqhp8CIG.
+Chosen: take F = generation 7pPb1g3Ilh6EgkY1G5En (audio/takeF.mp3 -> audio/vo_trim.wav).
+RAW (rule 338, faster-whisper small.en, words / first-to-last word span):
+  take F 213 / 64.92 s = 3.281 w/s (floor 3.25: PASS)
+  take E 213 / 66.00 = 3.227 (rejected); v5 takes A 3.111, B 3.120, C 3.134, D 3.187 (rejected, rule 338)
+PAUSE TRIM (rule 339): only 10 ms frames <= -45 dBFS in runs >= 150 ms, shortened to 140 ms (70 ms kept each side), 10 ms equal-power crossfade; 17 runs, 3.17 s removed;
+  seconds above -40 dBFS before 54.55, after 54.55 (no voice removed); whisper medium.en re-hears "sawed" (small.en hears "saw it" on raw and trimmed alike).
+TRIMMED (rule 324): 213 words / 61.58 s = 3.459 w/s (3.4-4.1: PASS)
+GAPS (rule 179): none over 0.8 s; largest 0.44, 0.38, 0.38, 0.32, 0.32 s (PASS)
+BEATS on real word times, runtime = 61.58 + 0.6 = 62.18 s:
+  "You see," 5.38 s (3-8) PASS
+  doubter quote "A Christmas tree" 12.08 s (8-15) PASS
+  E1 "But one night" 14.08 s, E2 "When the war ended" 23.38 s, E3 "Every November" 30.46 s (15-35) PASS (E1 sentence starts 0.9 s before 15 s; its time marker "one night" lands 14.3 s, accepted as the doubter's answer)
+  turn "Most thank-you gifts" 44.06 s = 70.9 % (70-75) PASS
+  reveal "This year's tree" 49.48 s = 79.6 % (70-90) PASS
+  payoff last word "war" 61.28 s PASS
+PITCH: F0 median 157.8 Hz (>= 150) PASS; swing 17.6 semitones (>= 12) PASS
+LESSON: on eleven_v4 Drew pauses ~0.45 s at every comma and full stop; at 15+ sentence breaks per 210 words the raw pace sits at 3.1. Fewer breaks (not more [talking fast] tags) lifted the raw pace to 3.28.
+RESULT: PASS. Building on take F.

@@ -1,0 +1,15 @@
+CASTCHECK (rule 329) det cast, rig from lib.py, BSY 1.00
+archivist  PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+partyA     PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+partyB     PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+partyC     PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+photog     PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+giver1678  PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+recip1678  PASS torso 1.02 legs 1.23 total 3.25 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+christkind PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+townA      PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+townB      PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+townC      PASS torso 0.98 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+vendor     PASS torso 1.06 legs 1.23 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+vend1678   PASS torso 0.97 legs 1.23 total 3.21 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+RESULT PASS

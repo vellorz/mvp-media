@@ -1,0 +1,6 @@
+You are an INDEPENDENT owner's-eye reviewer (rule 378) of the Nuremberg round 3 video. You did not build it.
+First read /mnt/project-files/modern-vista-social/handoff/2026-11-22_schedule-redesign/run-a/fri-nuremberg/verify/COMMON_nb_r3.md (read-only inputs; write ONLY /root/nb/verify/r3/eyepass_report.md).
+Video /root/nb/out/nb_r3_2k.mp4, sheets /root/nb/out/r3/eye/sheet_*.jpg (2 fps), questions /root/nb/out/r3/eye/QUESTIONS.md. Pull 2K frames and crops with ffmpeg into /tmp/claude-eye3/.
+Answer the 8 questions for every shot (S04 has setups A 332-422, B 423-476, C 477-504), with timestamps; mark criticals. Look hardest at the 8 re-rendered shots (S01 S04 S05 S07 S08 S11 S17 S18).
+Then open fri-nuremberg/verify/round2/eyepass_report.md and give BEFORE/AFTER for its critical (S11 open book: must read as an OPEN book with readable page) and its minors in the re-rendered shots. Also check: S08 photographer's hand on the camera at the flashes; S18 candles leave with her body, never alone at the edge; the green-vest man (partyC) face in S07 reads clean.
+End with the critical count.

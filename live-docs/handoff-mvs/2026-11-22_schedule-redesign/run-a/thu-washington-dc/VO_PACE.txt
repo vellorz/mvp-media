@@ -1,0 +1,24 @@
+VO PACE GATE (rule 324) thu-washington-dc, v2 take, written 2026-11-22T18:35Z before any scene, caption, music or timing file
+v1 (stretched 1.15x) is WITHDRAWN: VO_PACE_v1_WITHDRAWN.txt. No uniform speed change in this file.
+Take D: flow b93WlaHGBIzSRK6Jtf0a node H9LkOj13h4Rt9Zc6eRPh generation V6qAfRqKo4GrrGCXyU9a; script = SCRIPT_GATE.md GATE v2 (237 words, 1.27 syllables/word)
+Tags: [energetic, playful storytelling] [talking fast]; [amused] clerk line; [talking fast]; [curious, building excitement] turn; [impressed] reveal
+Word times: faster-whisper small.en word_timestamps; file audio/vo_final.words.json
+
+Raw take D: 236 ASR words over 76.66 s = 3.08 w/s (raw, before pause trim). Takes A-C (v1 script, 1.60 syl/word): 2.73-2.86 raw.
+Pause trim (gapcut4.py, the only processing): each pause cut only inside its longest run that is unvoiced (Praat pitch) and >=18 dB under the speech peak; 0.14 s of that run kept + 20 ms guards; 4 ms crossfades; speech never cut or stretched.
+  76.96 s -> 68.99 s, 34 pauses shortened, 7.83 s removed; loudest removed 10 ms piece -18.8 dB re speech peak (audio/vo_final.cutlog.json)
+
+RESULT: 237 words (script 237) over 68.68 s = 3.451 words/s  [3.4-4.1]  PASS
+Gaps over 0.8 s: 0  [max 3]  PASS;  over 1.2 s: 0  [0]  PASS
+Largest gaps: [('in.', 0.52), ('years.', 0.46), ('next.', 0.36), ('see,', 0.36), ('next.', 0.34)]
+Median F0 157.6 Hz (energetic Drew 160-180; re-record under 150)
+Runtime: last word end 68.68 + 0.6 s tail = 69.28 s  [55-70]  PASS
+  'You see,' world rule (3-8 s): 5.32 s = 7.7 %  PASS
+  quoted doubter 'Oh no, it's the turkey lady again.' (8-15 s): 13.96 s = 20.2 %  PASS
+  escalation 1 'So year after year' (15-35 s): 26.96 s = 38.9 %  PASS
+  escalation 2 'Then a new president moved in' (15-35 s): 32.58 s = 47.0 %  PASS
+  turn 'Then, that fall' (70-75 %): 49.64 s = 71.7 %  PASS
+  reveal 'And this time, he said yes' (70-90 %): 54.60 s = 78.8 %  PASS
+  reveal mechanism 'You see, a land at war' (70-90 %): 57.62 s = 83.2 %  PASS
+  war beat 'Then the whole land split' 38.82 s: stakes beat after the two in-window escalations (coordinator 18:30Z: fine)
+  payoff word 'writing' starts 68.36 s; video must end by 69.56 s (rule 178)

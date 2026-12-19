@@ -1,0 +1,604 @@
+{
+ "cmdo": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [
+   "tag"
+  ],
+  "coat": [
+   52,
+   66,
+   92
+  ],
+  "legs": [
+   58,
+   56,
+   52
+  ],
+  "cue": "sweater",
+  "tex": "knit",
+  "knit2": [
+   236,
+   228,
+   210
+  ],
+  "rim": "amber",
+  "hair": [
+   170,
+   120,
+   70
+  ],
+  "hairstyle": "short",
+  "fhair": "stubbledots",
+  "fhaircol": [
+   150,
+   104,
+   60
+  ],
+  "hat3d": "beanie3d",
+  "hatcol": [
+   150,
+   40,
+   40
+  ],
+  "hat_tilt": -6,
+  "scarf": [
+   150,
+   40,
+   40
+  ]
+ },
+ "dockA": {
+  "faces": {
+   "talkA": [
+    "dot",
+    "angry",
+    "open"
+   ],
+   "talkB": [
+    "dot",
+    "angry",
+    "o"
+   ],
+   "talkC": [
+    "dot",
+    "angry",
+    "wide"
+   ],
+   "talkD": [
+    "dot",
+    "angry",
+    "line"
+   ]
+  },
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [],
+  "coat": [
+   110,
+   84,
+   56
+  ],
+  "legs": [
+   60,
+   52,
+   44
+  ],
+  "cue": "duffel",
+  "tex": "quilt",
+  "rim": "amber",
+  "hair": [
+   40,
+   30,
+   26
+  ],
+  "hairdo": "cowlick",
+  "fhair": "chevron",
+  "fhaircol": [
+   40,
+   30,
+   26
+  ],
+  "hat3d": "flatcap3d",
+  "hatcol": [
+   96,
+   90,
+   80
+  ],
+  "hat_tilt": 7
+ },
+ "dockB": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [],
+  "coat": [
+   70,
+   80,
+   70
+  ],
+  "legs": [
+   50,
+   46,
+   44
+  ],
+  "cue": "scarf",
+  "scarf": [
+   200,
+   170,
+   80
+  ],
+  "tex": "tweed",
+  "rim": "amber",
+  "hair": [
+   120,
+   96,
+   70
+  ],
+  "hairdo": "messy",
+  "fhair": "walrus",
+  "fhaircol": [
+   120,
+   96,
+   70
+  ],
+  "hat3d": "flatcap3d",
+  "hatcol": [
+   70,
+   64,
+   60
+  ],
+  "hat_tilt": -8
+ },
+ "offA": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [],
+  "coat": [
+   52,
+   72,
+   132
+  ],
+  "legs": [
+   26,
+   30,
+   50
+  ],
+  "cue": "blazer",
+  "tex": "cord",
+  "rim": "amber",
+  "hair": [
+   60,
+   44,
+   32
+  ],
+  "hairdo": "sidepart",
+  "fhair": "pencil",
+  "fhaircol": [
+   60,
+   44,
+   32
+  ],
+  "hat3d": "navycap3d",
+  "hatcol": [
+   246,
+   244,
+   238
+  ],
+  "hat_tilt": 5
+ },
+ "offB": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [],
+  "coat": [
+   52,
+   72,
+   132
+  ],
+  "legs": [
+   26,
+   30,
+   50
+  ],
+  "cue": "blazer",
+  "tex": "cord",
+  "rim": "amber",
+  "hair": [
+   30,
+   26,
+   24
+  ],
+  "hairdo": "bangs",
+  "hat3d": "navycap3d",
+  "hatcol": [
+   246,
+   244,
+   238
+  ],
+  "hat_tilt": -6
+ },
+ "mayor": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [],
+  "coat": [
+   150,
+   40,
+   50
+  ],
+  "legs": [
+   40,
+   36,
+   44
+  ],
+  "cue": "scarf",
+  "scarf": [
+   236,
+   228,
+   210
+  ],
+  "tex": "plaid",
+  "plaid2": [
+   60,
+   30,
+   40
+  ],
+  "rim": "moon",
+  "hair": [
+   200,
+   160,
+   90
+  ],
+  "hairstyle": "bob"
+ },
+ "lordm": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [],
+  "coat": [
+   70,
+   72,
+   92
+  ],
+  "legs": [
+   30,
+   30,
+   36
+  ],
+  "cue": "chain",
+  "tex": "tweed",
+  "rim": "moon",
+  "hair": [
+   110,
+   110,
+   116
+  ],
+  "hairdo": "sidepart",
+  "fhair": "toothbrush",
+  "fhaircol": [
+   110,
+   110,
+   116
+  ]
+ },
+ "kidA": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [
+   "songbook"
+  ],
+  "coat": [
+   60,
+   110,
+   150
+  ],
+  "legs": [
+   40,
+   40,
+   60
+  ],
+  "cue": "sweater",
+  "tex": "knit",
+  "knit2": [
+   246,
+   240,
+   226
+  ],
+  "rim": "moon",
+  "hair": [
+   200,
+   160,
+   90
+  ],
+  "hairstyle": "short",
+  "hat3d": "beanie3d",
+  "hatcol": [
+   220,
+   180,
+   60
+  ],
+  "hat_tilt": 8,
+  "scarf": [
+   220,
+   180,
+   60
+  ]
+ },
+ "kidB": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [
+   "songbook"
+  ],
+  "coat": [
+   170,
+   60,
+   60
+  ],
+  "legs": [
+   50,
+   40,
+   40
+  ],
+  "cue": "scarf",
+  "scarf": [
+   246,
+   240,
+   226
+  ],
+  "tex": "quilt",
+  "rim": "moon",
+  "hair": [
+   60,
+   40,
+   30
+  ],
+  "hairstyle": "bun"
+ },
+ "visW": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": "rick_warm",
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.4,
+  "props": [
+   "phone"
+  ],
+  "coat": [
+   60,
+   120,
+   110
+  ],
+  "legs": [
+   50,
+   50,
+   60
+  ],
+  "cue": "scarf",
+  "scarf": [
+   220,
+   190,
+   90
+  ],
+  "tex": "quilt",
+  "rim": "amber",
+  "hair": [
+   50,
+   36,
+   30
+  ],
+  "hairstyle": "bun"
+ },
+ "visM": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": 1,
+  "turn": 0.4,
+  "props": [
+   "mug"
+  ],
+  "coat": [
+   130,
+   90,
+   60
+  ],
+  "legs": [
+   50,
+   56,
+   70
+  ],
+  "cue": "blazer",
+  "tex": "cord",
+  "rim": "amber",
+  "hair": [
+   30,
+   24,
+   22
+  ],
+  "hairdo": "curly",
+  "fhair": "goatee",
+  "fhaircol": [
+   30,
+   24,
+   22
+  ],
+  "hat3d": "trucker",
+  "hatcol": [
+   60,
+   70,
+   120
+  ],
+  "hat_tilt": -9
+ },
+ "vendor": {
+  "faces": {},
+  "library": "all",
+  "feat_scale": "rick",
+  "turns": "all",
+  "poses": "all",
+  "combos": true,
+  "skin": [
+   255,
+   214,
+   178
+  ],
+  "body": "tall",
+  "mouth_side": -1,
+  "turn": -0.45,
+  "props": [
+   "mug"
+  ],
+  "coat": [
+   60,
+   90,
+   70
+  ],
+  "legs": [
+   54,
+   48,
+   44
+  ],
+  "cue": "apron",
+  "tex": "plaid",
+  "plaid2": [
+   150,
+   40,
+   40
+  ],
+  "rim": "amber",
+  "hair": [
+   90,
+   70,
+   56
+  ],
+  "hairdo": "bowl",
+  "fhair": "king",
+  "fhaircol": [
+   90,
+   70,
+   56
+  ]
+ }
+}

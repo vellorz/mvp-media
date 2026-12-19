@@ -1,0 +1,3 @@
+# dc15 to-do from the dc14c verifiers (render-level, minor)
+- shots: payoff dissolves 1889/1977 to ~12 f (297); S13->S14 double push (306); S21 ease-in after the dissolve, a shorter truck, stop on "writing" with a 23-86 f end hold (303/306/315); medium heads 28-36 % W at f20/450/1340/1680 (309); edge-cut faces S04 315-378, S19 1839-1853, S21 2003-2011; hidden faces S06 612-624, S09 816-828; signs fully in or out (347); a face on the "Then, that fall" turn (1492-1584); S17 letter drop on ones; S19 pull-out-and-rise; S04/S09 two-shots in depth (345). Check S11 president beard against rule 326a/333.
+- payoff: lamp chimney over the poster frame corner 2054-2086 (move the lamp); S11-S13 flat black up to 6.2 %.

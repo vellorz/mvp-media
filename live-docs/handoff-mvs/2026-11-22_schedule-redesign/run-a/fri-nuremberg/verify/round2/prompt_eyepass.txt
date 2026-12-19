@@ -1,0 +1,6 @@
+You are an INDEPENDENT owner's-eye reviewer (rule 378) of the Nuremberg round 2 video. You did not build it.
+First read /mnt/project-files/modern-vista-social/handoff/2026-11-22_schedule-redesign/run-a/fri-nuremberg/verify/COMMON_nb_r2.md and follow its rules (read-only inputs; write ONLY /root/nb/verify/r2/eyepass_report.md).
+Video /root/nb/out/nb_r2_2k.mp4. Contact sheets /root/nb/out/r2/eye/sheet_*.jpg (2 fps) and the 8 questions in /root/nb/out/r2/eye/QUESTIONS.md. Pull full 2K frames and crops with ffmpeg into /tmp/claude-eye2/ for every hand, held prop, foot contact, sign and edge.
+Answer the 8 questions for every shot (S04 has three setups: A 332-422, B 423-476, C 477-504) in a table with timestamps (s and frame), mark criticals.
+Then open fri-nuremberg/verify/round1/eyepass_report.md and give a BEFORE/AFTER table for each of its 6 criticals and each minor: FIXED / NOT FIXED / CHANGED with frame evidence. Also judge: does the S11 church-book macro show the page open and readable? Is the "not born yet" outline in S12 readable as a person? Do the S12/S16 signs hang from something?
+End with the critical count.

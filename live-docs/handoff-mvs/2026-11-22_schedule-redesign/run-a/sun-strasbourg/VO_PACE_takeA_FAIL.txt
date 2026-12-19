@@ -1,0 +1,6 @@
+VO PACE GATE (rule 324) sun-strasbourg, take A, written 2026-11-24T05:20Z before any scene work
+Take A: flow vewPd4q3VNAemPi0a6aU node XAvxTuVZm3A8O76XUSBx generation ubmRGj3TEUXnstoaehRr (77.76 s raw)
+Pause trim: DC's gapcut4.py, MAXG 0.14 s, REL 18 dB (same settings as DC take D); 32 pauses shortened, 77.76 -> 70.05 s
+RESULT: 233 script words over 69.72 s = 3.342 words/s [3.4-4.1] FAIL; runtime 69.72 + 0.6 = 70.3 s [55-70] FAIL
+Cause: the last 22 s (from the turn tag [curious, building excitement] and [impressed]) read at 3.05 w/s vs 3.5 w/s before (per-sentence rates in audio/vo_A_trim.words.json): the mood tags slowed Drew down.
+Action: take B, same text, [talking fast] re-stated after each mood tag. No speed change applied to take A (owner rejected atempo Nov 13). Take A is not used.

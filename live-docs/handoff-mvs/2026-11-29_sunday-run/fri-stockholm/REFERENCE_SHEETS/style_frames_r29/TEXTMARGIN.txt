@@ -1,0 +1,15 @@
+PASS cal1897.png year: margins top 0.25 bottom 0.26 left 0.24 right 0.23
+PASS cal1898.png year: margins top 0.25 bottom 0.26 left 0.24 right 0.23
+PASS cal1899.png year: margins top 0.25 bottom 0.26 left 0.24 right 0.23
+PASS cal1900.png year: margins top 0.25 bottom 0.26 left 0.24 right 0.23
+PASS plq0.png text: margins top 0.27 bottom 0.27 left 0.17 right 0.17
+PASS plq1.png text: margins top 0.32 bottom 0.32 left 0.13 right 0.13
+PASS plq2.png text: margins top 0.29 bottom 0.29 left 0.14 right 0.14
+PASS plq3.png text: margins top 0.33 bottom 0.34 left 0.14 right 0.14
+PASS plq4.png text: margins top 0.27 bottom 0.27 left 0.25 right 0.25
+PASS dyn_label.png text: margins top 0.33 bottom 0.34 left 0.17 right 0.17
+PASS sign_bank.png text: margins top 0.26 bottom 0.26 left 0.29 right 0.28
+PASS sign_hall.png text: margins top 0.27 bottom 0.27 left 0.22 right 0.21
+PASS sign_club.png text: margins top 0.38 bottom 0.39 left 0.13 right 0.13
+PASS banner1901.png text: margins top 0.39 bottom 0.39 left 0.14 right 0.14
+RESULT PASS

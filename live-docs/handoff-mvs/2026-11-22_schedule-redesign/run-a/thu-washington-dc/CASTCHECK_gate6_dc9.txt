@@ -1,0 +1,20 @@
+CASTCHECK (rule 329) dc cast, rig from lib.py, BSY 0.91
+editor     PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins (skeleton under ankle skirt; feet visible)
+clerk      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presA      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presB      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presC      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presD      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presE      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+printer    PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+mailman    PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+blueA      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+blueB      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+greyA      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+greyB      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+townW      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins (skeleton under ankle skirt; feet visible)
+momT       PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+dadT       PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidT       PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+grandT     PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+RESULT PASS

@@ -1,0 +1,19 @@
+   0.0-   5.8s   0.0% [21w] A Reykjavik bookseller wanted every kid in Iceland to get a gift on Christmas Eve, but the shops were almost bare.
+   5.8-  10.1s  10.5% [16w] You see, it was the 1940s, and strict money rules kept most gifts from coming in.
+  10.1-  15.9s  18.5% [21w] So he held up a stack of books, and a fisherman laughed, "A book? For Christmas? That's homework, not a gift!"
+  15.9-  17.0s  29.0% [ 4w] But he didn't budge.
+  17.0-  21.4s  31.0% [16w] Then, in 1944, a big list of the new books came out, the Journal of Books.
+  21.4-  24.4s  39.0% [11w] And it went to every home in the land, for free.
+  24.4-  28.5s  44.5% [15w] Families sat down, read every page, and picked out books to give on Christmas Eve.
+  28.5-  32.3s  52.0% [14w] That night, kids all over the land tore off the wrap and found books.
+  32.3-  32.9s  59.0% [ 2w] It worked.
+  32.9-  35.3s  60.0% [ 9w] Year after year, books stayed the number one gift.
+  35.3-  37.0s  64.5% [ 6w] Even the fisherman's kids got one.
+  37.0-  38.1s  67.5% [ 4w] But here's the thing.
+  38.1-  40.3s  69.5% [ 8w] It was not just a love of stories.
+  40.3-  45.5s  73.5% [19w] Back then, almost everything from abroad was held back, but the rules for paper were looser than the rest.
+  45.5-  48.2s  83.0% [10w] Paper could still get in, so books took over Christmas.
+  48.2-  53.7s  88.0% [20w] Today, the day that list lands is the day the holidays start, and they call it the Christmas book flood.
+  53.7-  54.8s  98.0% [ 4w] Not bad for homework.
+total 200 w, 17 sentences, 54.8s @3.65; 57.1s@3.5; syl/w 1.27; FK 3.98; micro<=6w 5; max 21
+hinge share 0.29411764705882354

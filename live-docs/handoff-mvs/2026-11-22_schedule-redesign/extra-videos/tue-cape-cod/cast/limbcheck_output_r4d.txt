@@ -1,0 +1,3 @@
+LIMBCHECK instances 55 fail 0 []
+LIMBCHECK torso_H median 1.077 range 1.077 1.077  legs_H median 1.209 range 1.209 1.209
+LIMBCHECK_DONE

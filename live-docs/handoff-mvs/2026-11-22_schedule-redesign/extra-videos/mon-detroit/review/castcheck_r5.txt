@@ -1,0 +1,21 @@
+CASTCHECK (rule 329) det cast, rig from lib.py, BSY 0.91
+radioman   PASS torso 0.90 legs 1.16 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+seller     PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+lion       PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+lion2      PASS torso 0.90 legs 1.16 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+bear       PASS torso 0.90 legs 1.16 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+fanman     PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+fanlady    PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+fanold     PASS torso 0.90 legs 1.16 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+newsboy    PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+dad34      PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+mom34      PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+gramps     PASS torso 0.90 legs 1.16 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+kid34      PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+operator   PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+clerk      PASS torso 0.90 legs 1.16 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+dadM       PASS torso 0.90 legs 1.16 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+momM       PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+kidM       PASS torso 0.90 legs 1.17 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+grandmaM   PASS torso 0.90 legs 1.16 total 3.07 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+RESULT PASS

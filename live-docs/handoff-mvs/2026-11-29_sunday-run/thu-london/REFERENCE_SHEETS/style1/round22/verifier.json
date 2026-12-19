@@ -1,0 +1,98 @@
+{
+ "9": {
+  "verdict": "FAIL",
+  "frame": "S10 996",
+  "scene": "S10",
+  "crop": [0.05, 0.42, 0.4, 0.72],
+  "crop_note": "the mayor's red coat: grey-white cross-shaped speckle blobs, not tartan lines; also S11 1100 kidB's coat and S18 1768 vendor's green apron",
+  "reason": "Not passing, with little visible change from round 21. What holds: the officers' pinstripe stays on the navy tunic cloth only (S05 470, S06 560, S07 680), the knit yokes read as knit (S01, S02, S08, S11 kidA), and visM's legs in S16 1630 are now plain ink, so the rivet pattern no longer runs onto the legs. That part of the change shows. Still failing: (1) In S10 996 and 1012 the mayor's coat is still flat red with grey-white cross-shaped speckle smudges around the buttons. There are no dark lines running across the cloth in two directions, so it does not read as tartan. (2) In S11 1100 kidB's coat is still a cream-orange-red gradient with faint ghost checks and a stray smile-like mark on the lower coat, not the check he wears in S08 760. (3) In S18 1768 and 1790 the vendor's 'apron stripes' do not read as stripes. The green apron has white panels crossed by a brown speckled lattice that looks like dotted dirt or stitching. Rick's costumes (r22, r24) carry one clean, even, solid-line pattern that reads at phone size and stays the same from shot to shot. Fix: draw the mayor's coat as solid red with 2-3 px dark crimson/navy lines in both directions plus one thin cream line, with no speckle layer. Lock kidB's S11 coat to the S08 check material and remove the mark on it. Give the vendor flat solid vertical apron stripes at least 3 px wide in two colours, with no dithered brown dots."
+ },
+ "11": {
+  "verdict": "FAIL",
+  "frame": "S16 1630",
+  "scene": "S16",
+  "crop": [0.55, 0.38, 1.0, 0.75],
+  "crop_note": "visM's head, cap and vest: thin pale line on both the left and right side, no warm band outside the ink on the key side; compare S04 380 commando and dockB, where the key side is warmer",
+  "reason": "Partly improved, still failing on the declared frame. Better: in S04 380 the commando and dockB now show a wider warm cream line on the right (key) side of the head and body, and a thinner one on the left, so the wide shot has some direction. S01 60, S06 560 and S07 680 also show a lighter right edge. Still failing: in S16 1630 visM carries nearly the same thin pale-cream line on both the left and right edges of his head, cap and vest. The gold on the ink ring shows only as a faint peach glow inside the head on the right, not as a band outside the ink. At phone size he reads as having an even sticker outline, not light coming from the right. Rick's r22 rim is a single warm line on the key side only, clearly brighter and wider than anything on the shadow side. Fix: in S16, put a 3-4 px warm cream-gold band outside the ink on the right side of visM and visW, and cut the left side back to the thin cool row 12 rim. Check that the band survives the grade."
+ },
+ "12": {
+  "verdict": "FAIL",
+  "frame": "S18 1768",
+  "scene": "S18",
+  "crop": [0.1, 0.47, 0.35, 0.62],
+  "crop_note": "the vendor's head and shoulders: outline still a mid plum-lilac, not dark ink; also S06 560 offA's arms and left side",
+  "reason": "Improved, still not passing. Better: the shadow-side rim is now an unbroken thin pale line on most heads (S01 60, S02 200, S04 380 dockers and commando, S16 1630 visM, S18 vendor head), with no dashes there, close to Rick's r05 and r19 halo. Still failing: (1) The S18 vendor's outline is still a mid plum-lilac line. Measured, its darkest pixels average about RGB 85/56/88, against about 39/20/42 for visM in S16, so he still reads as a faded print beside the rest of the cast, even with a pale rim outside it. (2) In S06 560 offA's raised arms have the rim only in short pieces: it runs across the top of the mittens and stops, the arms below have almost none, and his left body edge still has ragged dark bites with loose white flecks. Rick's sticker rim is one thin, unbroken pale line outside a dark ink line on every character. Fix: put the S18 vendor (both 1768 and 1790) on the same near-black plum ink as the cast, at least as dark as RGB 45/25/50. In S06, carry the solid rim down both raised arms and the left side of offA, and clean the bitten ink edge."
+ },
+ "13": {
+  "verdict": "PASS",
+  "frame": "S08 760",
+  "scene": "S08",
+  "crop": [0.0, 0.6, 1.0, 0.92],
+  "crop_note": "snow foreground: hard-edged cast shadows under the cast, all falling the same way",
+  "reason": "Holds. In S08 760 every character casts a hard-edged shadow in one direction, and kidA's shows head, body and arms. S10 996, 1012 and 1055 and S11 1100 agree with a single sun, and the trees in S09 805 and S10 throw long, matching shadows across the snow. At night S04 380 throws soft deck shadows from the dockers in one direction. This matches Rick's r22 and r24 grounding. Weak spots, unchanged: S16 1630 shadows are still thin leg streaks with little body shape, and the commando in S01 60 and S02 200 casts almost nothing on the deck."
+ },
+ "14": {
+  "verdict": "PASS",
+  "frame": "S14 1360",
+  "scene": "S14",
+  "crop": [0.0, 0.42, 1.0, 1.0],
+  "crop_note": "gift boxes on the shelf, brass knob, window patch on the floor",
+  "reason": "Unchanged and still passing. One warm window key throws a four-pane patch with mullions on the floor, the brass knob casts a crisp shadow, and the boxes cast shadows in one direction on the back panel, in line with Rick's r21 and r23 window light. S18 1768 and 1790 stay warm and lamp-lit (two overhead lamps visible in 1790), and the stall, boxes and vendor agree with them. S05 470 has a warm doorway glow behind the officers. Minor, unchanged: the floor patch is still close to clipped white; bring it down to about 90 % white."
+ },
+ "17": {
+  "verdict": "PASS",
+  "frame": "S17 1724",
+  "scene": "S17",
+  "crop": [0.15, 0.08, 0.95, 0.45],
+  "crop_note": "inked spark rays and dots behind the treetop cone; also S10 996/1012 sawdust card, S10 1055 snow rings, S12 1200 smoke puffs",
+  "reason": "Holds. In S17 1724 the inked white rays and yellow dots sit behind the top cone and stop at its silhouette. The sawdust chips and rays at the cut (S10 996, 1012), the snow rings around the stump (S10 1055) and the inked smoke-puff chain (S12 1200) are all flat inked cards with a dark border that read at phone size, like Rick's r04 and r15 cards. Minor, unchanged: the 1055 snow rings are still mostly thin outline ellipses with little burst direction; a radial puff would read stronger."
+ },
+ "18": {
+  "verdict": "FAIL",
+  "frame": "S16 1618",
+  "scene": "S16",
+  "crop": [0.25, 0.5, 0.7, 0.72],
+  "crop_note": "visW's stretch arm and the two dotted bead trails under it",
+  "reason": "The flood passes again: S16 1618 has a flat warm sunburst behind the cast, like Rick's r08 gag floods. The stretch arm has changed only a little. It now bows slightly, but it still reads as a long, nearly straight tube rising from visW's waist to the mitten, not a clearly drooping rubber limb. The declared change to the smear ghosts does not show. There are no flat faded-plum arm copies. The still shows the same two sparse trails of small grey-brown beads and dashes under the arm, which read as a dotted motion line or dirt, and their tail runs into visW's coat at the waist. Rick's r08 and r03 gag limbs are clearly elastic, and their smears are clean flat shapes. Fix: check that the new ghost pass is in the render that made these stills. Draw each ghost as one filled arm-shaped silhouette in flat faded plum at about 55 % and 32 % opacity, offset back along the motion, with no dots. Make the mid-span sag at least 10-15 % of the arm's length so it reads at phone size."
+ },
+ "20": {
+  "verdict": "PASS",
+  "frame": "S16 1630",
+  "scene": "S16",
+  "crop": [0.0, 0.3, 1.0, 0.99],
+  "crop_note": "JOLLY CHEERY / 21 m · Oslo · 2026 sign and gold 21 m numerals; also S03 280, S08 760, S09 805, S15 1440, S18 1768 and 1790",
+  "reason": "Holds. World text is solid and legible, on the level of Rick's r19 and r09: the S16 1630 sign and gold '21 m' numerals, the S03 TIL KONGEN / God Jul! tag, FRED! 1945 (S08), the 1947 numerals (S09), the S15 plaque, SPY NOVEL (S05), the S13 and S17 JOLLY CHEERY signs, the clock face (S17 1712) and the LONDON poster (S18). Open notes, all unchanged from round 21: (1) in S18 1790 the 'commando' caption still covers 'KONGEN' on the tag; (2) in S18 1768 the tag's hole end still touches the left frame edge; (3) the S13 1290 sign is too small to read on a phone. Fix: move the S18 tag about 6 % lower and inward."
+ },
+ "22": {
+  "verdict": "PASS",
+  "frame": "S18 1768",
+  "scene": "S18",
+  "crop": [0.0, 0.45, 1.0, 0.85],
+  "crop_note": "market stall: TIL KONGEN tag at the counter edge, gift boxes and vendor",
+  "reason": "Holds. The TIL KONGEN tag is tied to the tree in S03 280 and pays off on the stall counter in S18 1768 and 1790. The Oslo tree stands with the saw in S10 996 and 1012, lies felled by its stump in S10 1055 and rides on the ship's deck in S12 1200. The 1942 tree is carried by the officers in S06 560. The SPY NOVEL egg (S05 470) and the 1947 numerals (S09 805) are on screen. This matches how Rick's r22 and r17 pay props off in frame. Minor, unchanged: the tag lies on the counter with no string, and the 1790 caption covers part of it."
+ },
+ "28": {
+  "verdict": "FAIL",
+  "frame": "S16 1618",
+  "scene": "S16",
+  "crop": [0.05, 0.42, 0.75, 0.85],
+  "crop_note": "visW's stretch arm; also S10 1012 saw-ghost speckle patch beside the mayor's legs",
+  "reason": "Close, still failing on the gag frame. Holds: legs are thin single tubes at about Rick's width on every hero, and the ordinary arms are soft curved tubes with no elbow corners (S01 60 commando, S08 760 kids, S10 1055 raised arms, S16 1630 visM's pointing arm). Still failing: (1) The S16 1618 stretch arm, the declared gag, still reads as a near-straight rod with only a gentle bow. The doubled droop is not visible at phone size. (2) In S10 1012 the saw-stroke ghost is still a grey speckle rectangle beside the mayor's legs, not a lagged copy of a limb. Rick's limbs are thin, curved single tubes in every pose, and his gag limbs (r08, r03) sag and bend clearly. Fix: give the S16 stretch arm a visible mid-span sag of at least 10-15 % of its length, and replace the S10 1012 speckle patch with flat 55 % and 32 % copies of the mayor's arm."
+ },
+ "clip": {
+  "verdict": "PASS",
+  "frame": "S10 1055",
+  "scene": "S10",
+  "crop": [0.38, 0.5, 0.62, 0.66],
+  "crop_note": "felled log butt resting against the stump top, not passing into it; all other stills checked",
+  "reason": "No interpenetration found in any of the 24 stills. Checked and clean: S01 60, S02 200 and S04 380 commando stands in front of the tree, with his arm in front of the cone; S10 996 and 1012 saw blade sits in the cut and the handle is held in front of the mayor; S10 1055 log lies on the snow with its butt resting at the stump top; S12 1200 tree and mast on deck; S13 1290 and S17 tree in front of the column; S16 1618 and 1630 arms cross in front of the sign post, and the numerals are clear of visM's feet; S17 1724 rays stop at the cone silhouette; S18 1768 vendor's mitten stops short of the red box, and in 1790 his hand rests on the counter beside it. Staging notes, not clips: in S06 560 offA's left mitten is still left of the log's end, so the log reads as held by one hand; and in S16 1618 the tail of the dotted smear trail runs onto visW's coat at the waist."
+ },
+ "text_margin": {
+  "verdict": "PASS",
+  "frame": "S15 1440",
+  "scene": "S15",
+  "crop": [0.05, 0.35, 0.95, 0.64],
+  "crop_note": "plaque: every line centred inside the inner rule",
+  "reason": "No offenders found. The S15 1440 plaque lines are centred with balanced side margins. The S08 760 FRED! 1945 banner, the S16 1630 JOLLY CHEERY sign, the small S13 1290 and S17 1724/1732 signs, the S03 280 tag (text centred to the right of the hole), the S18 1768 and 1790 tags and the S18 LONDON poster are all centred with even borders. S05 SPY NOVEL is a cover layout. This matches the even margins of Rick's r21 plaque. The 1790 caption over the tag and the 1768 tag at the frame edge are row 20 notes, not margin faults."
+ }
+}

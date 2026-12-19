@@ -1,0 +1,226 @@
+{
+ "S01": {
+  "faces": 5,
+  "raw": [
+   0.919,
+   0.855
+  ],
+  "graded": [
+   0.924,
+   0.854
+  ],
+  "satk": 1.0,
+  "result": "PASS"
+ },
+ "S02": {
+  "faces": 0,
+  "note": "no lit face in the probe frames"
+ },
+ "S03": {
+  "faces": 6,
+  "raw": [
+   0.923,
+   0.865
+  ],
+  "graded": [
+   0.925,
+   0.865
+  ],
+  "satk": 2.4,
+  "result": "PASS"
+ },
+ "S04": {
+  "faces": 5,
+  "raw": [
+   0.922,
+   0.86
+  ],
+  "graded": [
+   0.926,
+   0.859
+  ],
+  "satk": 1.9,
+  "result": "PASS"
+ },
+ "S05": {
+  "faces": 2,
+  "raw": [
+   0.925,
+   0.867
+  ],
+  "graded": [
+   0.94,
+   0.892
+  ],
+  "satk": 0.8,
+  "result": "PASS"
+ },
+ "S06": {
+  "faces": 0,
+  "note": "no lit face in the probe frames"
+ },
+ "S07": {
+  "faces": 2,
+  "raw": [
+   0.925,
+   0.867
+  ],
+  "graded": [
+   0.932,
+   0.879
+  ],
+  "satk": 0.9,
+  "result": "PASS"
+ },
+ "S08": {
+  "faces": 4,
+  "raw": [
+   0.93,
+   0.875
+  ],
+  "graded": [
+   0.944,
+   0.898
+  ],
+  "satk": 0.8,
+  "result": "PASS"
+ },
+ "S09": {
+  "faces": 7,
+  "raw": [
+   0.929,
+   0.872
+  ],
+  "graded": [
+   0.94,
+   0.871
+  ],
+  "satk": 1.4,
+  "result": "PASS"
+ },
+ "S10": {
+  "faces": 20,
+  "raw": [
+   0.927,
+   0.874
+  ],
+  "graded": [
+   0.947,
+   0.896
+  ],
+  "satk": 0.8,
+  "result": "PASS"
+ },
+ "S11": {
+  "faces": 0,
+  "note": "no lit face in the probe frames"
+ },
+ "S12": {
+  "faces": 12,
+  "raw": [
+   0.927,
+   0.868
+  ],
+  "graded": [
+   0.947,
+   0.899
+  ],
+  "satk": 0.8,
+  "result": "PASS"
+ },
+ "S13": {
+  "faces": 5,
+  "raw": [
+   0.92,
+   0.859
+  ],
+  "graded": [
+   0.945,
+   0.879
+  ],
+  "satk": 2.2,
+  "result": "PASS"
+ },
+ "S14": {
+  "faces": 6,
+  "raw": [
+   0.926,
+   0.866
+  ],
+  "graded": [
+   0.926,
+   0.863
+  ],
+  "satk": 2.4,
+  "result": "PASS"
+ },
+ "S15": {
+  "faces": 1,
+  "raw": [
+   0.92,
+   0.86
+  ],
+  "graded": [
+   0.939,
+   0.864
+  ],
+  "satk": 2.4,
+  "result": "PASS"
+ },
+ "S16": {
+  "faces": 6,
+  "raw": [
+   0.922,
+   0.861
+  ],
+  "graded": [
+   0.923,
+   0.862
+  ],
+  "satk": 2.3,
+  "result": "PASS"
+ },
+ "S17": {
+  "faces": 3,
+  "raw": [
+   0.924,
+   0.86
+  ],
+  "graded": [
+   0.923,
+   0.856
+  ],
+  "satk": 2.3,
+  "result": "PASS"
+ },
+ "S18": {
+  "faces": 6,
+  "raw": [
+   0.924,
+   0.86
+  ],
+  "graded": [
+   0.924,
+   0.863
+  ],
+  "satk": 2.4,
+  "result": "PASS"
+ },
+ "S19": {
+  "faces": 6,
+  "raw": [
+   0.923,
+   0.868
+  ],
+  "graded": [
+   0.924,
+   0.868
+  ],
+  "satk": 2.4,
+  "result": "PASS"
+ },
+ "S20": {
+  "faces": 0,
+  "note": "no lit face in the probe frames"
+ }
+}

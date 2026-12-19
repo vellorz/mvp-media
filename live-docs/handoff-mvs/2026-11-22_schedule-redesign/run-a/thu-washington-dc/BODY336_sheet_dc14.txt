@@ -1,0 +1,19 @@
+editor   PASS torso_w(widest) 0.80 H at 0.56 of torso height, hem 0.49 H, leg 7.0% H, arm 6.8% H
+clerk    PASS torso_w(widest) 0.81 H at 0.56 of torso height, hem 0.50 H, leg 7.0% H, arm 6.8% H
+presA    PASS torso_w(widest) 0.80 H at 0.56 of torso height, hem 0.49 H, leg 7.0% H, arm 6.8% H
+presB    PASS torso_w(widest) 0.81 H at 0.56 of torso height, hem 0.50 H, leg 7.0% H, arm 6.8% H
+presC    PASS torso_w(widest) 0.80 H at 0.56 of torso height, hem 0.49 H, leg 7.0% H, arm 6.8% H
+presD    PASS torso_w(widest) 0.81 H at 0.56 of torso height, hem 0.50 H, leg 7.0% H, arm 6.8% H
+presE    PASS torso_w(widest) 0.81 H at 0.56 of torso height, hem 0.50 H, leg 7.0% H, arm 6.8% H
+printer  PASS torso_w(widest) 0.80 H at 0.56 of torso height, hem 0.49 H, leg 7.0% H, arm 6.8% H
+mailman  PASS torso_w(widest) 0.81 H at 0.57 of torso height, hem 0.50 H, leg 7.0% H, arm 6.8% H
+blueA    PASS torso_w(widest) 0.81 H at 0.56 of torso height, hem 0.50 H, leg 7.0% H, arm 6.8% H
+blueB    PASS torso_w(widest) 0.80 H at 0.56 of torso height, hem 0.49 H, leg 7.0% H, arm 6.8% H
+greyA    PASS torso_w(widest) 0.81 H at 0.56 of torso height, hem 0.50 H, leg 7.0% H, arm 6.8% H
+greyB    PASS torso_w(widest) 0.80 H at 0.56 of torso height, hem 0.49 H, leg 7.0% H, arm 6.8% H
+townW    PASS torso_w(widest) 0.80 H at 0.56 of torso height, hem 0.49 H, leg 7.0% H, arm 6.8% H
+momT     PASS torso_w(widest) 0.80 H at 0.57 of torso height, hem 0.49 H, leg 7.0% H, arm 6.8% H
+dadT     PASS torso_w(widest) 0.81 H at 0.56 of torso height, hem 0.50 H, leg 7.0% H, arm 6.8% H
+kidT     PASS torso_w(widest) 0.80 H at 0.56 of torso height, hem 0.49 H, leg 7.0% H, arm 6.8% H
+grandT   PASS torso_w(widest) 0.80 H at 0.56 of torso height, hem 0.49 H, leg 7.0% H, arm 6.8% H
+RESULT PASS

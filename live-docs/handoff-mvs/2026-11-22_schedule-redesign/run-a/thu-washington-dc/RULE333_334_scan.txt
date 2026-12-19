@@ -1,0 +1,11 @@
+RULE 333a/333c/334 scan (dc9), library v7vnb2 cd3a329 + DC addition kepi3d
+S04 2/2 turned PASS
+S06 2/2 turned PASS
+S09 2/2 turned PASS
+S11 2/4 turned PASS
+S16 2/2 turned PASS
+S19 5/5 turned PASS
+S20 4/4 turned PASS
+featured combo duplicates {}
+items used: [('fhair', 'chevron'), ('fhair', 'curled'), ('fhair', 'droop'), ('fhair', 'fullbeard'), ('fhair', 'goatee'), ('fhair', 'king'), ('fhair', 'pencil'), ('fhair', 'walrus'), ('hairdo', 'bangs'), ('hairdo', 'bowl'), ('hairdo', 'messy'), ('hairdo', 'sidepart'), ('hat3d', 'flatcap3d'), ('hat3d', 'kepi3d'), ('hat3d', 'tophat3d')]
+RESULT PASS

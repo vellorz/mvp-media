@@ -1,0 +1,9 @@
+A01_mitre3d: PASS
+A02_robe_crozier: PASS
+A03_horse: PASS
+A04_steamer: PASS
+A05_gags: PASS
+S01_canal_1850: PASS
+S02_schoolroom: PASS
+S03_rooftops_night: PASS
+S04_harbour_livingroom_bookshop: FAIL

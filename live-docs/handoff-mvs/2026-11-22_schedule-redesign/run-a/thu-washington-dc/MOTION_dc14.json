@@ -1,0 +1,756 @@
+{
+"acts": [
+{
+"shot": "S01",
+"inst": "S01_ed",
+"kind": "editor",
+"act": "write",
+"f": 0
+},
+{
+"shot": "S02",
+"inst": "S02_pres",
+"kind": "presA",
+"act": "throw",
+"f": 96
+},
+{
+"shot": "S02",
+"inst": "S02_pres",
+"kind": "presA",
+"act": "shrug",
+"f": 122
+},
+{
+"shot": "S03",
+"inst": "S03_clerk",
+"kind": "clerk",
+"act": "point",
+"f": 190
+},
+{
+"shot": "S03",
+"inst": "S03_clerk",
+"kind": "clerk",
+"act": "present",
+"f": 236
+},
+{
+"shot": "S03",
+"inst": "S03_clerk",
+"kind": "clerk",
+"act": "shrug",
+"f": 280
+},
+{
+"shot": "S04",
+"inst": "S04_mail",
+"kind": "mailman",
+"act": "throw",
+"f": 316
+},
+{
+"shot": "S04",
+"inst": "S04_clerk",
+"kind": "clerk",
+"act": "head_grab",
+"f": 384
+},
+{
+"shot": "S05",
+"inst": "S05_clerk",
+"kind": "clerk",
+"act": "wag",
+"f": 430
+},
+{
+"shot": "S05",
+"inst": "S05_clerk",
+"kind": "clerk",
+"act": "wag",
+"f": 466
+},
+{
+"shot": "S06",
+"inst": "S06_ed",
+"kind": "editor",
+"act": "present",
+"f": 536
+},
+{
+"shot": "S06",
+"inst": "S06_ed",
+"kind": "editor",
+"act": "fist_pump",
+"f": 584
+},
+{
+"shot": "S06",
+"inst": "S06_printer",
+"kind": "printer",
+"act": "carry",
+"f": 494
+},
+{
+"shot": "S08",
+"inst": "S08_ed",
+"kind": "editor",
+"act": "reach_high",
+"f": 713
+},
+{
+"shot": "S08",
+"inst": "S08_ed",
+"kind": "editor",
+"act": "point",
+"f": 770
+},
+{
+"shot": "S09",
+"inst": "S09_printer",
+"kind": "printer",
+"act": "press",
+"f": 802
+},
+{
+"shot": "S09",
+"inst": "S09_ed",
+"kind": "editor",
+"act": "present",
+"f": 846
+},
+{
+"shot": "S10",
+"inst": "S10_ed",
+"kind": "editor",
+"act": "write",
+"f": 886
+},
+{
+"shot": "S11",
+"inst": "S11_presA",
+"kind": "presA",
+"act": "throw",
+"f": 1034
+},
+{
+"shot": "S11",
+"inst": "S11_presB",
+"kind": "presB",
+"act": "drop",
+"f": 1062
+},
+{
+"shot": "S11",
+"inst": "S11_presC",
+"kind": "presC",
+"act": "flick",
+"f": 1098
+},
+{
+"shot": "S11",
+"inst": "S11_presD",
+"kind": "presD",
+"act": "wave",
+"f": 1134
+},
+{
+"shot": "S11",
+"inst": "S11_presD",
+"kind": "presD",
+"act": "head_grab",
+"f": 1198
+},
+{
+"shot": "S12",
+"inst": "S12_clerk",
+"kind": "clerk",
+"act": "carry",
+"f": 1234
+},
+{
+"shot": "S13",
+"inst": "S13_ed",
+"kind": "editor",
+"act": "write",
+"f": 1308
+},
+{
+"shot": "S13",
+"inst": "S13_ed",
+"kind": "editor",
+"act": "clutch",
+"f": 1334
+},
+{
+"shot": "S13",
+"inst": "S13_ed",
+"kind": "editor",
+"act": "point",
+"f": 1368
+},
+{
+"shot": "S16",
+"inst": "S16_mail",
+"kind": "mailman",
+"act": "carry",
+"f": 1484
+},
+{
+"shot": "S16",
+"inst": "S16_town",
+"kind": "townW",
+"act": "clutch",
+"f": 1526
+},
+{
+"shot": "S18",
+"inst": "S18_pres",
+"kind": "presE",
+"act": "stamp",
+"f": 1670
+},
+{
+"shot": "S18",
+"inst": "S18_pres",
+"kind": "presE",
+"act": "present",
+"f": 1698
+},
+{
+"shot": "S19",
+"inst": "S19_blueA",
+"kind": "blueA",
+"act": "offer",
+"f": 1790
+},
+{
+"shot": "S19",
+"inst": "S19_greyA",
+"kind": "greyA",
+"act": "shrug",
+"f": 1796
+},
+{
+"shot": "S19",
+"inst": "S19_blueB",
+"kind": "blueB",
+"act": "clutch",
+"f": 1802
+},
+{
+"shot": "S19",
+"inst": "S19_greyB",
+"kind": "greyB",
+"act": "wave",
+"f": 1808
+},
+{
+"shot": "S19",
+"inst": "S19_town",
+"kind": "townW",
+"act": "carry",
+"f": 1726
+},
+{
+"shot": "S19",
+"inst": "S19_town",
+"kind": "townW",
+"act": "present",
+"f": 1864
+},
+{
+"shot": "S20",
+"inst": "S20_dadT",
+"kind": "dadT",
+"act": "eat",
+"f": 1890
+},
+{
+"shot": "S20",
+"inst": "S20_kidT",
+"kind": "kidT",
+"act": "fist_pump",
+"f": 1930
+},
+{
+"shot": "S20",
+"inst": "S20_momT",
+"kind": "momT",
+"act": "offer",
+"f": 1912
+},
+{
+"shot": "S20",
+"inst": "S20_grandT",
+"kind": "grandT",
+"act": "wave",
+"f": 1948
+},
+{
+"shot": "S21",
+"inst": "S21_kid",
+"kind": "kidT",
+"act": "wave",
+"f": 1996
+}
+],
+"turns": [
+{
+"shot": "S01",
+"inst": "S01_ed",
+"kind": "editor",
+"frames": [
+22,
+24,
+46,
+48
+],
+"face": "determined"
+},
+{
+"shot": "S02",
+"inst": "S02_pres",
+"kind": "presA",
+"frames": [
+118,
+120,
+142,
+144
+],
+"face": "skeptical"
+},
+{
+"shot": "S03",
+"inst": "S03_clerk",
+"kind": "clerk",
+"frames": [
+190,
+192,
+214,
+216
+],
+"face": "neutral"
+},
+{
+"shot": "S03",
+"inst": "S03_clerk",
+"kind": "clerk",
+"frames": [
+262,
+264,
+286,
+288
+],
+"face": "neutral"
+},
+{
+"shot": "S04",
+"inst": "S04_mail",
+"kind": "mailman",
+"frames": [
+356,
+358,
+380,
+382
+],
+"face": "neutral"
+},
+{
+"shot": "S04",
+"inst": "S04_clerk",
+"kind": "clerk",
+"frames": [
+360,
+362,
+384,
+386
+],
+"face": "neutral"
+},
+{
+"shot": "S06",
+"inst": "S06_ed",
+"kind": "editor",
+"frames": [
+546,
+548,
+570,
+572
+],
+"face": "determined"
+},
+{
+"shot": "S06",
+"inst": "S06_ed",
+"kind": "editor",
+"frames": [
+582,
+584,
+606,
+608
+],
+"face": "determined"
+},
+{
+"shot": "S06",
+"inst": "S06_printer",
+"kind": "printer",
+"frames": [
+549,
+551,
+573,
+575
+],
+"face": "grin"
+},
+{
+"shot": "S06",
+"inst": "S06_printer",
+"kind": "printer",
+"frames": [
+582,
+584,
+606,
+608
+],
+"face": "happy"
+},
+{
+"shot": "S08",
+"inst": "S08_ed",
+"kind": "editor",
+"frames": [
+719,
+721,
+743,
+745
+],
+"face": "proud"
+},
+{
+"shot": "S08",
+"inst": "S08_ed",
+"kind": "editor",
+"frames": [
+761,
+763,
+785,
+787
+],
+"face": "determined"
+},
+{
+"shot": "S09",
+"inst": "S09_printer",
+"kind": "printer",
+"frames": [
+853,
+855,
+877,
+879
+],
+"face": "grin"
+},
+{
+"shot": "S09",
+"inst": "S09_ed",
+"kind": "editor",
+"frames": [
+853,
+855,
+877,
+879
+],
+"face": "determined"
+},
+{
+"shot": "S10",
+"inst": "S10_ed",
+"kind": "editor",
+"frames": [
+928,
+930,
+952,
+954
+],
+"face": "determined"
+},
+{
+"shot": "S11",
+"inst": "S11_presA",
+"kind": "presA",
+"frames": [
+988,
+990,
+1012,
+1014
+],
+"face": "skeptical"
+},
+{
+"shot": "S11",
+"inst": "S11_presD",
+"kind": "presD",
+"frames": [
+1154,
+1156,
+1178,
+1180
+],
+"face": "neutral"
+},
+{
+"shot": "S11",
+"inst": "S11_presD",
+"kind": "presD",
+"frames": [
+1196,
+1198,
+1220,
+1222
+],
+"face": "neutral"
+},
+{
+"shot": "S12",
+"inst": "S12_clerk",
+"kind": "clerk",
+"frames": [
+1262,
+1264,
+1286,
+1288
+],
+"face": "neutral"
+},
+{
+"shot": "S13",
+"inst": "S13_ed",
+"kind": "editor",
+"frames": [
+1340,
+1342,
+1364,
+1366
+],
+"face": "determined"
+},
+{
+"shot": "S16",
+"inst": "S16_mail",
+"kind": "mailman",
+"frames": [
+1534,
+1536,
+1558,
+1560
+],
+"face": "neutral"
+},
+{
+"shot": "S16",
+"inst": "S16_town",
+"kind": "townW",
+"frames": [
+1548,
+1550,
+1572,
+1574
+],
+"face": "smile"
+},
+{
+"shot": "S18",
+"inst": "S18_pres",
+"kind": "presE",
+"frames": [
+1682,
+1684,
+1706,
+1708
+],
+"face": "neutral"
+},
+{
+"shot": "S19",
+"inst": "S19_blueA",
+"kind": "blueA",
+"frames": [
+1784,
+1786,
+1808,
+1810
+],
+"face": "happy"
+},
+{
+"shot": "S19",
+"inst": "S19_blueA",
+"kind": "blueA",
+"frames": [
+1851,
+1853,
+1875,
+1877
+],
+"face": "content"
+},
+{
+"shot": "S19",
+"inst": "S19_greyA",
+"kind": "greyA",
+"frames": [
+1778,
+1780,
+1802,
+1804
+],
+"face": "content"
+},
+{
+"shot": "S19",
+"inst": "S19_greyA",
+"kind": "greyA",
+"frames": [
+1840,
+1842,
+1864,
+1866
+],
+"face": "content"
+},
+{
+"shot": "S19",
+"inst": "S19_blueB",
+"kind": "blueB",
+"frames": [
+1791,
+1793,
+1815,
+1817
+],
+"face": "proud"
+},
+{
+"shot": "S19",
+"inst": "S19_blueB",
+"kind": "blueB",
+"frames": [
+1839,
+1841,
+1863,
+1865
+],
+"face": "grin"
+},
+{
+"shot": "S19",
+"inst": "S19_greyB",
+"kind": "greyB",
+"frames": [
+1789,
+1791,
+1813,
+1815
+],
+"face": "content"
+},
+{
+"shot": "S19",
+"inst": "S19_greyB",
+"kind": "greyB",
+"frames": [
+1851,
+1853,
+1875,
+1877
+],
+"face": "content"
+},
+{
+"shot": "S19",
+"inst": "S19_town",
+"kind": "townW",
+"frames": [
+1781,
+1783,
+1805,
+1807
+],
+"face": "look_up"
+},
+{
+"shot": "S19",
+"inst": "S19_town",
+"kind": "townW",
+"frames": [
+1837,
+1839,
+1861,
+1863
+],
+"face": "look_up"
+},
+{
+"shot": "S20",
+"inst": "S20_grandT",
+"kind": "grandT",
+"frames": [
+1945,
+1947,
+1969,
+1971
+],
+"face": "happy"
+},
+{
+"shot": "S20",
+"inst": "S20_momT",
+"kind": "momT",
+"frames": [
+1931,
+1933,
+1955,
+1957
+],
+"face": "happy"
+},
+{
+"shot": "S20",
+"inst": "S20_dadT",
+"kind": "dadT",
+"frames": [
+1930,
+1932,
+1954,
+1956
+],
+"face": "cry_laugh"
+},
+{
+"shot": "S20",
+"inst": "S20_kidT",
+"kind": "kidT",
+"frames": [
+1937,
+1939,
+1961,
+1963
+],
+"face": "open_smile"
+},
+{
+"shot": "S21",
+"inst": "S21_kid",
+"kind": "kidT",
+"frames": [
+1999,
+2001,
+2023,
+2025
+],
+"face": "happy"
+}
+]
+}

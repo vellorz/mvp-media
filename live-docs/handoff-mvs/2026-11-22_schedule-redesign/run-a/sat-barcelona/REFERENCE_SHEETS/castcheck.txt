@@ -1,0 +1,26 @@
+CASTCHECK (rule 329) det cast, rig from lib.py, BSY 1.03
+hero       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+heroH      PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+heroK      PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+pal        PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+engA       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+engB       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+german     PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+locA       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+locB       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+locC       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+locD       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+clerk      PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+gymA       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+gymB       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+engT1      PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+engT2      PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+keeper     PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+palK       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+vendor     PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+tourW      PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+tourM      PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+swiss2     PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+locE       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+locF       PASS torso 1.00 legs 1.29 total 3.29 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+RESULT PASS

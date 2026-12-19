@@ -1,0 +1,12 @@
+# Rule 430 comic gag FX cards (shared; Amsterdam builder, 2026-11-29)
+Base: Barcelona bcn pipeline (mvp-media claude/project-thread-icrzj6 b03bf93), layout /root/cc/src, /root/cc/tex. No change to lib.py or cast.py: two new files.
+- `gag_tex.py` (PIL, run after cast.py): `python3 gag_tex.py CHAR:FACE:TONE[:STEPS] ...` re-colours only the SKIN pixels of an existing head texture (ink, eyes, teeth, mouth, hair, hats untouched; skin found by equal per-channel ratio to the cast skin) and writes `{char}_h_{face}~{tone}{k}.png` + tinted `blink` + `gag_neck.json`. Tones: blush #e37a73 (Rick #31 five-step), rage, plum (#03), sick sage (#31), envy.
+- `gags.py` (Blender, `import gags as G` after `import lib as L`):
+  - `G.hue(ch,f0,f1,face,tone,steps=5,ramp=2)` face/head hue swap drawn into the head card; steps up, holds, steps back down by f1.
+  - `G.noodle(ch,f0,f1,sides=(-1,1),peak=1.85,deg=52)` rubber ARMS only (rule 310 keeps legs), thrown outward, wobble, snap back with a small undershoot. Do not overlap a combo on the same arms in that window.
+  - `G.flood(f0,f1,rgb,lights=None)` whole-room colour flood made by the LIGHTS and world colour (4 f in, 6 f out), never the grade.
+  - After `L.finish(ch)` call `G.finalize(ch)` (tinted blinks, neck disc follows the tone). `G.report()` prints GAG lines for the shot list.
+  - Enforced: each gag 60-120 f (2-4 s), max 2 per video (env GAG_TEST_MAX only for this preview), refuses frames where the character has lipsync (gags.py wraps L.lipsync to record them).
+- Test: `gagtest.py` (two characters, one room, sun + window area light) + `rend.py`; 10 frames at 25 % in ~35 s on 4 CPUs. Preview beside Rick: `GAG_PREVIEW_beside_Rick.jpg` (Rick #31 blush and #28 noodle from research/.../new-analysis-9.../spotcheck/; no #28 PANIC frame on disk, so the flood row has ours only).
+- Gate (rule 430 / 366b): the preview never holds a render. Results seen: blush ramps cleanly 5 steps and back, blinks stay tinted, ink unchanged; noodle arms read as rubber, no card swap, feet planted; flood tints walls/floor/clothes, face cards stay a little lighter (emission 0.25), returns exactly to the base colours at f198.
+- Known limits [INFERRED]: Rick's #31 step 5 is more saturated than our step 5 (we stop at #e37a73 per the extension's measured end colour). The flood does not tint emissive set cards (signs, lamps) - add them to `lights` or swap their material if a scene has many.

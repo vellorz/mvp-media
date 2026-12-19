@@ -1,0 +1,1660 @@
+{
+ "video": "london_style1",
+ "genre": "mixed",
+ "tier": "hybrid",
+ "fps": 30,
+ "looks": {
+  "410": "used",
+  "411": "used",
+  "412": "used",
+  "429": "used",
+  "430": "used",
+  "433": "used"
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 166,
+   "beat": "dark",
+   "vignette": "pool",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.3
+   ],
+   "shot": "medium",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "cmdo",
+     "box": [
+      0.525,
+      0.418,
+      0.713,
+      0.522
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "cmdo",
+     "box": [
+      0.445,
+      0.418,
+      0.836,
+      0.72
+     ],
+     "torso": [
+      0.486,
+      0.487,
+      0.753,
+      0.719
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "Norwegian knit snowflake yoke",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S01_0060.png",
+   "still_frame": 60
+  },
+  {
+   "id": "S02",
+   "start": 156,
+   "end": 266,
+   "beat": "dark",
+   "vignette": "pool",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.3
+   ],
+   "shot": "medium",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "cmdo",
+     "box": [
+      0.221,
+      0.401,
+      0.465,
+      0.538
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "cmdo",
+     "box": [
+      0.11,
+      0.401,
+      0.527,
+      0.807
+     ],
+     "torso": [
+      0.167,
+      0.491,
+      0.519,
+      0.807
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "Norwegian knit snowflake yoke",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S02_0200.png",
+   "still_frame": 200
+  },
+  {
+   "id": "S03",
+   "start": 258,
+   "end": 306,
+   "beat": "dark",
+   "vignette": "pool",
+   "exterior": true,
+   "sky": null,
+   "shot": "close",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": true,
+   "busy_or_dark": true,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S03_0280.png",
+   "still_frame": 280
+  },
+  {
+   "id": "S04",
+   "start": 298,
+   "end": 430,
+   "beat": "dark",
+   "vignette": "pool",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.32
+   ],
+   "shot": "wide",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "dockA",
+     "box": [
+      0.249,
+      0.429,
+      0.406,
+      0.516
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "dockB",
+     "box": [
+      0.066,
+      0.432,
+      0.206,
+      0.508
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "cmdo",
+     "box": [
+      0.665,
+      0.433,
+      0.798,
+      0.507
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "dockA",
+     "box": [
+      0.174,
+      0.429,
+      0.481,
+      0.687
+     ],
+     "torso": [
+      0.215,
+      0.486,
+      0.441,
+      0.687
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "corduroy work jacket",
+     "shading": "cylinder"
+    },
+    {
+     "name": "dockB",
+     "box": [
+      0,
+      0.432,
+      0.273,
+      0.657
+     ],
+     "torso": [
+      0.036,
+      0.481,
+      0.24,
+      0.657
+     ],
+     "key_side": "right",
+     "hero": false,
+     "costume_texture": "quilted waistcoat",
+     "shading": "cylinder"
+    },
+    {
+     "name": "cmdo",
+     "box": [
+      0.601,
+      0.433,
+      0.887,
+      0.652
+     ],
+     "torso": [
+      0.634,
+      0.481,
+      0.827,
+      0.652
+     ],
+     "key_side": "right",
+     "hero": false,
+     "costume_texture": "Norwegian knit snowflake yoke",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S04_0380.png",
+   "still_frame": 380
+  },
+  {
+   "id": "S05",
+   "start": 420,
+   "end": 506,
+   "beat": "dark",
+   "vignette": "pool",
+   "exterior": true,
+   "sky": null,
+   "shot": "medium",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "offA",
+     "box": [
+      0.287,
+      0.484,
+      0.441,
+      0.57
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "offB",
+     "box": [
+      0.539,
+      0.487,
+      0.678,
+      0.566
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "offA",
+     "box": [
+      0.194,
+      0.484,
+      0.53,
+      0.745
+     ],
+     "torso": [
+      0.251,
+      0.54,
+      0.475,
+      0.745
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "navy pinstripe tunic",
+     "shading": "cylinder"
+    },
+    {
+     "name": "offB",
+     "box": [
+      0.457,
+      0.487,
+      0.763,
+      0.725
+     ],
+     "torso": [
+      0.508,
+      0.538,
+      0.711,
+      0.725
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "navy pinstripe tunic",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S05_0470.png",
+   "still_frame": 470
+  },
+  {
+   "id": "S06",
+   "start": 496,
+   "end": 642,
+   "beat": "dark",
+   "vignette": "pool",
+   "exterior": true,
+   "sky": null,
+   "shot": "medium",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "offA",
+     "box": [
+      0.502,
+      0.458,
+      0.756,
+      0.597
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "offB",
+     "box": [
+      0.735,
+      0.442,
+      0.927,
+      0.545
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "offA",
+     "box": [
+      0.324,
+      0.458,
+      0.89,
+      0.83
+     ],
+     "torso": [
+      0.324,
+      0.458,
+      0.89,
+      0.83
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "navy pinstripe tunic",
+     "shading": "cylinder"
+    },
+    {
+     "name": "offB",
+     "box": [
+      0.606,
+      0.442,
+      1,
+      0.719
+     ],
+     "torso": [
+      0.606,
+      0.442,
+      1,
+      0.719
+     ],
+     "key_side": "right",
+     "hero": false,
+     "costume_texture": "navy pinstripe tunic",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S06_0560.png",
+   "still_frame": 560
+  },
+  {
+   "id": "S07",
+   "start": 632,
+   "end": 708,
+   "beat": "dark",
+   "vignette": "pool",
+   "exterior": true,
+   "sky": null,
+   "shot": "close",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "offB",
+     "box": [
+      0.005,
+      0.388,
+      0.392,
+      0.605
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "offB",
+     "box": [
+      0,
+      0.388,
+      0.605,
+      1
+     ],
+     "torso": [
+      0,
+      0.528,
+      0.474,
+      1
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "navy pinstripe tunic",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S07_0680.png",
+   "still_frame": 680
+  },
+  {
+   "id": "S08",
+   "start": 698,
+   "end": 800,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "sky": null,
+   "shot": "wide",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "kidA",
+     "box": [
+      0.095,
+      0.597,
+      0.264,
+      0.69
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "visW",
+     "box": [
+      0.53,
+      0.591,
+      0.621,
+      0.643
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "visM",
+     "box": [
+      0.748,
+      0.595,
+      0.875,
+      0.673
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "kidB",
+     "box": [
+      0.366,
+      0.593,
+      0.468,
+      0.651
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "kidA",
+     "box": [
+      0,
+      0.597,
+      0.355,
+      0.885
+     ],
+     "torso": [
+      0.043,
+      0.655,
+      0.297,
+      0.885
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "knit sweater pattern",
+     "shading": "cylinder"
+    },
+    {
+     "name": "visW",
+     "box": [
+      0.488,
+      0.591,
+      0.671,
+      0.743
+     ],
+     "torso": [
+      0.511,
+      0.625,
+      0.64,
+      0.743
+     ],
+     "key_side": "left",
+     "hero": false,
+     "costume_texture": "quilted jacket",
+     "shading": "cylinder"
+    },
+    {
+     "name": "visM",
+     "box": [
+      0.677,
+      0.595,
+      0.956,
+      0.809
+     ],
+     "torso": [
+      0.722,
+      0.639,
+      0.913,
+      0.809
+     ],
+     "key_side": "left",
+     "hero": false,
+     "costume_texture": "leather vest rivets",
+     "shading": "cylinder"
+    },
+    {
+     "name": "kidB",
+     "box": [
+      0.304,
+      0.593,
+      0.527,
+      0.77
+     ],
+     "torso": [
+      0.34,
+      0.631,
+      0.49,
+      0.77
+     ],
+     "key_side": "left",
+     "hero": false,
+     "costume_texture": "plaid coat",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S08_0760.png",
+   "still_frame": 760
+  },
+  {
+   "id": "S09",
+   "start": 800,
+   "end": 916,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.45
+   ],
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S09_0805.png",
+   "still_frame": 805
+  },
+  {
+   "id": "S10",
+   "start": 906,
+   "end": 1066,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.18
+   ],
+   "shot": "wide",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "mayor",
+     "box": [
+      0.086,
+      0.451,
+      0.261,
+      0.547
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "lordm",
+     "box": [
+      0.692,
+      0.448,
+      0.831,
+      0.523
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "mayor",
+     "box": [
+      0.006,
+      0.451,
+      0.32,
+      0.731
+     ],
+     "torso": [
+      0.049,
+      0.511,
+      0.303,
+      0.731
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "red plaid coat + chain",
+     "shading": "cylinder"
+    },
+    {
+     "name": "lordm",
+     "box": [
+      0.641,
+      0.448,
+      0.894,
+      0.672
+     ],
+     "torso": [
+      0.659,
+      0.496,
+      0.86,
+      0.672
+     ],
+     "key_side": "left",
+     "hero": false,
+     "costume_texture": "navy coat rivets",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S10_0996.png",
+   "still_frame": 996
+  },
+  {
+   "id": "S11",
+   "start": 1056,
+   "end": 1150,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.22
+   ],
+   "shot": "medium",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "kidA",
+     "box": [
+      0.18,
+      0.359,
+      0.447,
+      0.509
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "kidB",
+     "box": [
+      0.667,
+      0.374,
+      0.897,
+      0.502
+     ],
+     "speaking": false,
+     "focal": false,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "kidA",
+     "box": [
+      0.05,
+      0.359,
+      0.539,
+      0.804
+     ],
+     "torso": [
+      0.121,
+      0.459,
+      0.505,
+      0.804
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "knit sweater pattern",
+     "shading": "cylinder"
+    },
+    {
+     "name": "kidB",
+     "box": [
+      0.589,
+      0.374,
+      1,
+      0.754
+     ],
+     "torso": [
+      0.616,
+      0.458,
+      0.948,
+      0.754
+     ],
+     "key_side": "left",
+     "hero": false,
+     "costume_texture": "plaid coat",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S11_1100.png",
+   "still_frame": 1100
+  },
+  {
+   "id": "S12",
+   "start": 1150,
+   "end": 1258,
+   "beat": "day",
+   "vignette": "open",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.36
+   ],
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S12_1200.png",
+   "still_frame": 1200
+  },
+  {
+   "id": "S13",
+   "start": 1248,
+   "end": 1322,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.5
+   ],
+   "shot": "wide",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S13_1290.png",
+   "still_frame": 1290
+  },
+  {
+   "id": "S14",
+   "start": 1322,
+   "end": 1395,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": false,
+   "sky": null,
+   "shot": "close",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": false,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S14_1360.png",
+   "still_frame": 1360
+  },
+  {
+   "id": "S15",
+   "start": 1395,
+   "end": 1490,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "sky": null,
+   "shot": "close",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S15_1440.png",
+   "still_frame": 1440
+  },
+  {
+   "id": "S16",
+   "start": 1480,
+   "end": 1665,
+   "beat": "day",
+   "vignette": "daylight",
+   "exterior": true,
+   "sky": null,
+   "shot": "medium",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "visW",
+     "box": [
+      0.271,
+      0.452,
+      0.43,
+      0.541
+     ],
+     "speaking": false,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    },
+    {
+     "name": "visM",
+     "box": [
+      0.583,
+      0.448,
+      0.781,
+      0.571
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "visW",
+     "box": [
+      0.193,
+      0.452,
+      0.521,
+      0.716
+     ],
+     "torso": [
+      0.235,
+      0.509,
+      0.465,
+      0.716
+     ],
+     "key_side": "left",
+     "hero": true,
+     "costume_texture": "quilted jacket",
+     "shading": "cylinder"
+    },
+    {
+     "name": "visM",
+     "box": [
+      0.387,
+      0.448,
+      1,
+      0.773
+     ],
+     "torso": [
+      0.54,
+      0.518,
+      0.824,
+      0.773
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "leather vest rivets",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": false,
+   "busy_or_dark": false,
+   "pale_rim": false,
+   "visible_light_source": false,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S16_1630.png",
+   "still_frame": 1630
+  },
+  {
+   "id": "S17",
+   "start": 1665,
+   "end": 1735,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": true,
+   "sky": [
+    0.0,
+    0.4
+   ],
+   "shot": "close",
+   "speaking": false,
+   "head_boxes": [],
+   "char_boxes": [],
+   "fg_bokeh": false,
+   "fg_box": null,
+   "focus_box": null,
+   "macro": true,
+   "busy_or_dark": true,
+   "pale_rim": false,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S17_1732.png",
+   "still_frame": 1732
+  },
+  {
+   "id": "S18",
+   "start": 1735,
+   "end": 1866,
+   "beat": "lit",
+   "vignette": "pool",
+   "exterior": true,
+   "sky": null,
+   "shot": "medium",
+   "speaking": true,
+   "head_boxes": [
+    {
+     "name": "vendor",
+     "box": [
+      0,
+      0.513,
+      0.131,
+      0.631
+     ],
+     "speaking": true,
+     "focal": true,
+     "skin_ref": [
+      0.92,
+      0.86
+     ]
+    }
+   ],
+   "char_boxes": [
+    {
+     "name": "vendor",
+     "box": [
+      0,
+      0.513,
+      0.237,
+      0.827
+     ],
+     "torso": [
+      0,
+      0.578,
+      0.173,
+      0.827
+     ],
+     "key_side": "right",
+     "hero": true,
+     "costume_texture": "striped apron",
+     "shading": "cylinder"
+    }
+   ],
+   "fg_bokeh": true,
+   "fg_box": [
+    0.0,
+    0.0,
+    1.0,
+    0.22
+   ],
+   "focus_box": [
+    0,
+    0.513,
+    0.131,
+    0.631
+   ],
+   "macro": false,
+   "busy_or_dark": true,
+   "pale_rim": true,
+   "visible_light_source": true,
+   "shadow": "directional",
+   "organic": false,
+   "still": "g_S18_1790.png",
+   "still_frame": 1790
+  }
+ ],
+ "relights": [
+  {
+   "name": "Savoy door opens, warm flood on the wet street",
+   "start": 440,
+   "end": 462
+  },
+  {
+   "name": "Trafalgar tree lights on at 6 PM (ambient dims, bulbs hot)",
+   "start": 1716,
+   "end": 1734
+  }
+ ],
+ "fx_cards": [
+  {
+   "name": "sawdust spray",
+   "start": 986,
+   "end": 1004,
+   "border_px": 3
+  },
+  {
+   "name": "tree lights spark burst",
+   "start": 1718,
+   "end": 1730,
+   "border_px": 3
+  },
+  {
+   "name": "snow burst when the tree lands",
+   "start": 1049,
+   "end": 1062,
+   "border_px": 3
+  },
+  {
+   "name": "mug steam puffs",
+   "start": 1760,
+   "end": 1778,
+   "border_px": 3
+  }
+ ],
+ "gags": [
+  {
+   "name": "noodle arm stretch (430 rubber limb)",
+   "start": 1600,
+   "end": 1662
+  }
+ ],
+ "reflective_surface": {
+  "name": "rain-wet paving and deck puddles",
+  "roughness": 0.06,
+  "scene": "S05"
+ },
+ "roughness_range": [
+  0.06,
+  0.22
+ ],
+ "captions": [
+  {
+   "start": 60,
+   "end": 70,
+   "text": "commando",
+   "box": [
+    0.281,
+    0.684,
+    0.724,
+    0.723
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 200,
+   "end": 210,
+   "text": "was",
+   "box": [
+    0.419,
+    0.692,
+    0.585,
+    0.723
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 280,
+   "end": 290,
+   "text": "was",
+   "box": [
+    0.419,
+    0.692,
+    0.585,
+    0.723
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 380,
+   "end": 390,
+   "text": "tree",
+   "box": [
+    0.417,
+    0.688,
+    0.588,
+    0.723
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 470,
+   "end": 480,
+   "text": "dinner",
+   "box": [
+    0.371,
+    0.681,
+    0.634,
+    0.723
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 560,
+   "end": 570,
+   "text": "other",
+   "box": [
+    0.392,
+    0.684,
+    0.613,
+    0.723
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 680,
+   "end": 690,
+   "text": "novels,",
+   "box": [
+    0.362,
+    0.684,
+    0.644,
+    0.73
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 760,
+   "end": 770,
+   "text": "forget.",
+   "box": [
+    0.365,
+    0.684,
+    0.639,
+    0.731
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 805,
+   "end": 815,
+   "text": "1947,",
+   "box": [
+    0.402,
+    0.685,
+    0.603,
+    0.73
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 996,
+   "end": 1006,
+   "text": "hike",
+   "box": [
+    0.415,
+    0.681,
+    0.593,
+    0.723
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1100,
+   "end": 1110,
+   "text": "even",
+   "box": [
+    0.404,
+    0.692,
+    0.599,
+    0.723
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1200,
+   "end": 1210,
+   "text": "sea",
+   "box": [
+    0.431,
+    0.692,
+    0.572,
+    0.723
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 1290,
+   "end": 1300,
+   "text": "gets",
+   "box": [
+    0.412,
+    0.688,
+    0.594,
+    0.731
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 1360,
+   "end": 1370,
+   "text": "forgotten",
+   "box": [
+    0.312,
+    0.684,
+    0.69,
+    0.731
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 1440,
+   "end": 1450,
+   "text": "plaque",
+   "box": [
+    0.367,
+    0.684,
+    0.641,
+    0.731
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1630,
+   "end": 1640,
+   "text": "Yes,",
+   "box": [
+    0.418,
+    0.686,
+    0.587,
+    0.73
+   ],
+   "stroke_px": 5,
+   "scrim": 0.3
+  },
+  {
+   "start": 1732,
+   "end": 1742,
+   "text": "at 6.",
+   "box": [
+    0.413,
+    0.685,
+    0.593,
+    0.724
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  },
+  {
+   "start": 1790,
+   "end": 1800,
+   "text": "commando",
+   "box": [
+    0.281,
+    0.684,
+    0.724,
+    0.723
+   ],
+   "stroke_px": 5,
+   "scrim": 0.0
+  }
+ ],
+ "acts": [
+  {
+   "name": "act 1 (1942 night)",
+   "easter_eggs": [
+    "SPY NOVEL paperback on the Savoy step",
+    "TIL KONGEN tag reused on the market stall"
+   ]
+  },
+  {
+   "name": "act 2 (Oslo snow)",
+   "easter_eggs": [
+    "1947 numeral is the first one in the year field"
+   ]
+  },
+  {
+   "name": "act 3 (today)",
+   "easter_eggs": [
+    "TIL KONGEN gift tag hanging on the stall"
+   ]
+  }
+ ],
+ "prop_state": [
+  {
+   "prop": "TIL KONGEN gift tag",
+   "act": 1,
+   "state": "tied to the tree",
+   "shot": "S03"
+  },
+  {
+   "prop": "TIL KONGEN gift tag",
+   "act": 3,
+   "state": "hanging on the market stall",
+   "shot": "S18"
+  },
+  {
+   "prop": "Oslo tree",
+   "act": 2,
+   "state": "standing -> sawn -> on the ship",
+   "shot": "S10"
+  }
+ ],
+ "origin_props": [
+  {
+   "prop": "crosscut saw",
+   "left_at": "S10"
+  },
+  {
+   "prop": "gift tag",
+   "left_at": "S03"
+  }
+ ],
+ "opener_transient_f": 1,
+ "hook": {
+  "type": "shock",
+  "speed": 0,
+  "t": 0.6
+ },
+ "transitions": [
+  {
+   "type": "portal",
+   "at": 800,
+   "len": 8,
+   "peak": 300
+  },
+  {
+   "type": "whip",
+   "at": 1150,
+   "len": 11,
+   "peak": 60
+  },
+  {
+   "type": "dive",
+   "at": 1665,
+   "len": 8,
+   "peak": 250
+  },
+  {
+   "type": "cut",
+   "at": 906,
+   "len": 1,
+   "peak": 0
+  },
+  {
+   "type": "cut",
+   "at": 1056,
+   "len": 1,
+   "peak": 0
+  },
+  {
+   "type": "cut",
+   "at": 1248,
+   "len": 1,
+   "peak": 0
+  },
+  {
+   "type": "cut",
+   "at": 1322,
+   "len": 1,
+   "peak": 0
+  },
+  {
+   "type": "cut",
+   "at": 1395,
+   "len": 1,
+   "peak": 0
+  },
+  {
+   "type": "cut",
+   "at": 1480,
+   "len": 1,
+   "peak": 0
+  },
+  {
+   "type": "cut",
+   "at": 1735,
+   "len": 1,
+   "peak": 0
+  },
+  {
+   "type": "cut",
+   "at": 1790,
+   "len": 1,
+   "peak": 0
+  }
+ ],
+ "holds": [
+  {
+   "start": 1430,
+   "end": 1488,
+   "reason": "data"
+  }
+ ],
+ "edit_mode": "escalation",
+ "new_archetype": "number portal: camera flies through the 0 of a 4 m tall year numeral",
+ "number_beats": [
+  {
+   "text": "1947",
+   "prop": true
+  },
+  {
+   "text": "21 m",
+   "prop": true
+  },
+  {
+   "text": "6 PM",
+   "prop": true
+  }
+ ],
+ "state_changes_per_s": 0.62
+}

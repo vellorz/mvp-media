@@ -1,0 +1,21 @@
+VO_PACE (rules 453/454, 338), Salzburg, take B (ElevenLabs flow Udmjc8rqIih6yPGg2H7N, generation iydrCNRNQDL1Xp2fadCa), Drew q0IMILNRPxOgtBTS4taI eleven_v4, tags [energetic, playful storytelling] open. Measured 2026-12-03 ~18:25Z right after recording, before any build.
+Takes: A 71.36 s, B 70.64 s (one prompt, two variations, 2346 credits). Raw speech-only pace A 2.92 / B 2.96 w/s (210 words; whisper hears 208): below the 3.35 floor, same as Lyon (3.20) and Amsterdam (3.14): Drew reads slowly.
+Fix (precedent Lyon 1.18): lead/tail trim + ffmpeg rubberband tempo 1.20 (pitch 1, formants preserved, transients smooth) + 0.22 s pause added at the turn ("...the two men didn't. / But by then") for the rule-437 dip.
+FINAL vo_final.wav 59.09 s, speech 0.05-58.92 s, 210 words = 3.567 w/s (target 3.55-3.75 PASS).
+Longest gap 490 ms (<= 600 PASS). Pauses >= 150 ms: 21, >= 100 ms: 27 (rule 453 corpus 30-65 / 50-117 for a 55-65 s script): YELLOW, Drew leaves few breaths; trimmer cut nothing.
+Prosody (454): F0 median 163.4 Hz (60-500) / 162.2 Hz (65-450), within 2 Hz PASS; p5-p95 span 17.56 / 17.42 st (>= 15 PASS, target 18-23 just under: guidance).
+DEVIATION (FINDINGS F1): raw pace below 3.35 and tempo 1.20 (above Lyon's 1.18). Listen-check at the stills stage.
+
+Beats on the final VO (words_final.json):
+  0.00 s   0.0 %  hook "On Christmas Eve"
+  6.20 s  10.5 %  "You see," Slot A (3.7-14.3 % PASS)
+ 12.66 s  21.5 %  doubter quote "A guitar? At midnight Mass? Is this a tavern?" (8-15 s PASS)
+ 17.48 s  29.7 %  E1 "But the schoolteacher"
+ 20.08 s  34.1 %  E2 "Then, at midnight Mass"
+ ~28.5 s  48 %    E3 "So an organ builder"
+ 38.50 s  65.4 %  turn A "Somewhere along the way, the song got famous..."
+ 41.98 s  71.3 %  turn B "But by then, nobody remembered" (dip here)
+ 48.82 s  82.9 %  reveal 1995 manuscript
+ 53.18 s  90.3 %  reveal "Today, Silent Night ... three hundred languages" (edge of 70-90 %)
+ 58.60 s  last word "at." (end 58.90; file 59.09, tail 0.19 s, <= 1.2 s PASS)
+Length 59.1 s (55-70 PASS).

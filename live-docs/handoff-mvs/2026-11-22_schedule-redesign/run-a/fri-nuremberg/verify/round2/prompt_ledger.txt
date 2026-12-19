@@ -1,0 +1,9 @@
+You are an INDEPENDENT MEASURER for the Rick gap-report ledger: measure the Nuremberg round 2 video on the standard 41 measures and the render-spec scorecard.
+First read /mnt/project-files/modern-vista-social/handoff/2026-11-22_schedule-redesign/run-a/fri-nuremberg/verify/COMMON_nb_r2.md and follow it exactly (read-only inputs; you write ONLY your own report file in /root/nb/verify/r2/). The video is the Nuremberg Christkindlesmarkt short (round 2), /root/nb/out/nb_r2_2k.mp4, 18 shots, all joins hard cuts.
+Read (read-only): research/rick-style-spec/05_gap-report.md (section I 41-row table with measures and method notes; later entries with the newest ranges, through Z.2), the master guide (THREE CORE FINDINGS and latest addenda), RENDER_SPEC_v1.4 section G and v1.5 section G. Tools used on Rick: /home/user/mvp-media/engine/cartoon-3d/rick-spec/ (metrics.py, transitions.py, captions.py, dissolve_curve.py, script_stats.py, scorecard.py). Use the same method where a tool exists and name it per row; label improvised rows [method differs].
+Task A: 41-row table: # | measure | Rick range (latest; mark source) | Nuremberg r1 value | in / OUT / not scored. Count line. Hard cuts only (listed in COMMON); also run the automatic cut scan and say what it sees.
+Task B: every line of RENDER_SPEC v1.4 G and v1.5 G as a row: item | target | measured | PASS/FAIL/[uncertain].
+Task C: the three core findings, one paragraph each with numbers vs the latest ranges.
+Write to /root/nb/verify/r2/ledger_report.md. Never write to /mnt/project-files.
+
+ROUND 2: also open fri-nuremberg/verify/round1/ledger_report.md and give the before/after table for every round 1 FAIL in your slice (see COMMON). Rule 365: one render per video, so mark only real render-level criticals as [C].

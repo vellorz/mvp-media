@@ -1,0 +1,132 @@
+# SKIN355 graded-frame face probe, Strasbourg (Nov 24 ~12:55Z)
+# Method: gradeprobe_sb.py. Per shot, 2 frames (30 % and 70 % through), all visible cheek points, 25 % Cycles stills.
+# Each still is graded with the Strasbourg chain (gradelib_sb = Cape Cod r6d apply/finish/floor/vignette, skin sat gain <= 1.0, warm protect on every shot).
+# The reading is a 5x5 median. Points that are not skin in the raw still (hair, occluded) are dropped and listed.
+# The per-shot tint is trimmed on G and B only, because lit faces clip at R=1.0.
+# Band: G/R 0.92 +-0.04, B/R 0.86 +-0.04 (rule 355). Result: 22/22 PASS.
+# S20-S22 were re-measured after the v5h light change: market key lights went from (1.0,0.80,0.55) to (1.0,0.87,0.72).
+S01  tint [1.02, 1.0, 1.0408]  graded median G/R 0.942  B/R 0.859  n=4  PASS
+    skin_S01_39.png S01_pre 0.98 0.903 
+    skin_S01_39.png S01_kidC 0.909 0.823 
+    skin_S01_91.png S01_pre 0.975 0.895 
+    skin_S01_91.png S01_kidC 0.901 0.814 
+S02  tint [1.02, 1.0, 1.0486]  graded median G/R 0.917  B/R 0.857  n=8  PASS
+    skin_S02_162.png S02_sell 0.921 0.861 
+    skin_S02_162.png S02_kidA 0.912 0.854 
+    skin_S02_162.png S02_bg0 0.928 0.867 
+    skin_S02_162.png S02_bg1 0.91 0.838 
+    skin_S02_162.png S02_bg4 None None not-skin (hair/occluded)
+    skin_S02_215.png S02_sell 0.922 0.943 
+    skin_S02_215.png S02_kidA 0.913 0.85 
+    skin_S02_215.png S02_bg0 0.924 0.862 
+    skin_S02_215.png S02_bg1 0.908 0.84 
+    skin_S02_215.png S02_bg4 None None not-skin (hair/occluded)
+S03  tint [1.02, 1.0, 1.0778]  graded median G/R 0.896  B/R 0.858  n=4  PASS
+    skin_S03_280.png S03_pre 0.905 0.87 
+    skin_S03_280.png S03_kA 0.884 0.844 
+    skin_S03_322.png S03_pre 0.923 0.888 
+    skin_S03_322.png S03_kA 0.887 0.846 
+S04  tint [1.02, 1.0, 1.075]  graded median G/R 0.896  B/R 0.86  n=3  PASS
+    skin_S04_369.png S04_kA 0.902 0.86 
+    skin_S04_369.png S04_kB 0.888 0.843 
+    skin_S04_399.png S04_kA 0.896 0.86 
+S05  tint [1.0, 0.9369, 1.0]  graded median G/R 0.927  B/R 0.868  n=5  PASS
+    skin_S05_444.png S05_w0 0.938 0.875 
+    skin_S05_444.png S05_w1 0.927 0.866 
+    skin_S05_444.png S05_w2 0.936 0.877 
+    skin_S05_444.png S05_w3 0.925 0.863 
+    skin_S05_444.png S05_w4 0.922 0.868 
+S06  tint [1.02, 1.0, 1.0322]  graded median G/R 0.946  B/R 0.86  n=10  PASS
+    skin_S06_524.png S06_pre 0.971 0.927 
+    skin_S06_524.png S06_c3 0.932 0.848 
+    skin_S06_524.png S06_c5 0.958 0.879 
+    skin_S06_524.png S06_c7 0.953 0.866 
+    skin_S06_524.png S06_c9 0.936 0.852 
+    skin_S06_547.png S06_pre 0.973 0.931 
+    skin_S06_547.png S06_c3 0.937 0.852 
+    skin_S06_547.png S06_c5 0.95 0.871 
+    skin_S06_547.png S06_c7 0.943 0.854 
+    skin_S06_547.png S06_c9 0.94 0.854 
+S07  tint [1.02, 0.9514, 0.98]  graded median G/R 0.922  B/R 0.884  n=1  PASS
+    skin_S07_603.png S07_pre None None not-skin (hair/occluded)
+    skin_S07_664.png S07_pre 0.922 0.884 
+S08  tint [1.02, 0.9664, 0.98]  graded median G/R 0.921  B/R 0.869  n=2  PASS
+    skin_S08_732.png S08_cB 0.922 0.872 
+    skin_S08_770.png S08_cB 0.92 0.865 
+S09  tint [1.02, 1.0, 0.98]  graded median G/R 0.948  B/R 0.869  n=2  PASS
+    skin_S09_810.png S09_cA 0.948 0.869 
+    skin_S09_834.png S09_cA 0.947 0.868 
+S10  tint [1.02, 0.9489, 0.97]  graded median G/R 0.921  B/R 0.836  n=2  PASS
+    skin_S10_880.png S10_clerk 0.922 0.837 
+    skin_S10_916.png S10_clerk 0.92 0.835 
+S11  tint [1.02, 0.9524, 0.97]  graded median G/R 0.923  B/R 0.826  n=3  PASS
+    skin_S11_956.png S11_kA 0.923 0.832 
+    skin_S11_956.png S11_pre 0.923 0.823 
+    skin_S11_982.png S11_kA 0.919 0.826 
+S12  tint [1.02, 1.0557, 1.1243]  graded median G/R 0.919  B/R 0.859  n=4  PASS
+    skin_S12_1041.png S12_sell 0.921 0.867 
+    skin_S12_1041.png S12_kA 0.89 0.827 
+    skin_S12_1102.png S12_sell 0.918 0.856 
+    skin_S12_1102.png S12_kA 0.926 0.862 
+S13  tint [0.99, 1.0, 1.02]  graded median G/R 0.938  B/R 0.845  n=8  PASS
+    skin_S13_1176.png S13_w4 0.915 0.834 
+    skin_S13_1176.png S13_bg1 0.93 0.808 
+    skin_S13_1176.png S13_bg2 0.98 0.883 
+    skin_S13_1176.png S13_bg3 0.952 0.865 
+    skin_S13_1223.png S13_w2 0.924 0.84 
+    skin_S13_1223.png S13_w4 0.946 0.868 
+    skin_S13_1223.png S13_bg1 0.924 0.802 
+    skin_S13_1223.png S13_bg2 None None not-skin (hair/occluded)
+    skin_S13_1223.png S13_bg3 0.947 0.849 
+S14  tint [1.0, 1.0, 1.0]  graded median G/R 0.935  B/R 0.865  n=2  PASS
+    skin_S14_1270.png S14_mom 0.905 0.835 
+    skin_S14_1294.png S14_mom 0.966 0.894 
+S15  tint [1.0, 0.9654, 1.0]  graded median G/R 0.92  B/R 0.887  n=3  PASS
+    skin_S15_1335.png S15_k1 0.92 0.887 
+    skin_S15_1335.png S15_k2 0.88 0.878 
+    skin_S15_1375.png S15_k2 0.922 0.889 
+S16  tint [0.99, 1.0, 1.02]  graded median G/R 0.893  B/R 0.883  n=2  PASS
+    skin_S16_1411.png S16_pre 0.979 0.885 
+    skin_S16_1429.png S16_pre 0.806 0.882 
+S17  tint [0.99, 1.0, 1.02]  graded median G/R 0.929  B/R 0.826  n=3  PASS
+    skin_S17_1470.png S17_dad 0.929 0.796 
+    skin_S17_1504.png S17_dad 0.972 0.877 
+    skin_S17_1504.png S17_nb 0.913 0.826 
+S18  tint [1.0, 1.0, 1.0]  graded median G/R 0.944  B/R 0.875  n=4  PASS
+    skin_S18_1563.png S18_mom 0.962 0.9 
+    skin_S18_1563.png S18_kC 0.931 0.863 
+    skin_S18_1563.png S18_kB None None not-skin (hair/occluded)
+    skin_S18_1615.png S18_mom 0.956 0.888 
+    skin_S18_1615.png S18_kC 0.927 0.857 
+    skin_S18_1615.png S18_kB None None not-skin (hair/occluded)
+S19  tint [1.0, 1.0, 1.0]  graded median G/R 0.924  B/R 0.855  n=2  PASS
+    skin_S19_1683.png S19_cC 0.924 0.857 
+    skin_S19_1731.png S19_cC 0.924 0.852 
+S20  tint [0.98, 1.0, 1.22]  graded median G/R 0.909  B/R 0.855  n=16  PASS
+    skin_S20_1785.png S20_w1 0.9 0.833 
+    skin_S20_1785.png S20_w2 0.918 0.898 
+    skin_S20_1785.png S20_w3 0.903 0.861 
+    skin_S20_1785.png S20_bg0 0.92 0.87 
+    skin_S20_1785.png S20_bg1 0.925 0.852 
+    skin_S20_1785.png S20_bg2 0.884 0.8 
+    skin_S20_1785.png S20_bg3 0.908 0.889 
+    skin_S20_1785.png S20_bg4 0.928 0.832 
+    skin_S20_1808.png S20_w1 0.893 0.859 
+    skin_S20_1808.png S20_w2 0.928 0.894 
+    skin_S20_1808.png S20_w3 0.897 0.846 
+    skin_S20_1808.png S20_bg0 0.914 0.835 
+    skin_S20_1808.png S20_bg1 0.91 0.865 
+    skin_S20_1808.png S20_bg2 0.915 0.861 
+    skin_S20_1808.png S20_bg3 0.876 0.829 
+    skin_S20_1808.png S20_bg4 0.896 0.786 
+S21  tint [0.98, 1.0, 1.099]  graded median G/R 0.921  B/R 0.86  n=7  PASS
+    skin_S21_1850.png S21_tA None None not-skin (hair/occluded)
+    skin_S21_1850.png S21_tB 0.921 0.86 
+    skin_S21_1850.png S21_kid 0.968 0.953 
+    skin_S21_1850.png S21_bg2 0.924 0.872 
+    skin_S21_1893.png S21_tA 0.856 0.767 
+    skin_S21_1893.png S21_tB 0.906 0.813 
+    skin_S21_1893.png S21_kid 0.943 0.922 
+    skin_S21_1893.png S21_bg2 0.921 0.825 
+S22  tint [1.0, 0.9634, 1.0]  graded median G/R 0.922  B/R 0.874  n=1  PASS
+    skin_S22_1956.png S22_vend 0.922 0.874 

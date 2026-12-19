@@ -1,0 +1,20 @@
+CASTCHECK (rule 329) dc cast, rig from lib.py, BSY 0.91
+editor     PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet (skeleton under ankle skirt; feet visible)
+clerk      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+presA      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+presB      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+presC      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+presD      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+presE      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+printer    PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+mailman    PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+blueA      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+blueB      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+greyA      PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+greyB      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+townW      PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet (skeleton under ankle skirt; feet visible)
+momT       PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+dadT       PASS torso 0.88 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+kidT       PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+grandT     PASS torso 0.89 legs 1.12 total 3.00 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet
+RESULT PASS

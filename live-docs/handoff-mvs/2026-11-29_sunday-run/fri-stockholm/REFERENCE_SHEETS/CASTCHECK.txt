@@ -1,0 +1,20 @@
+CASTCHECK (rule 329) det cast, rig from lib.py, BSY 1.03
+helper     PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+inventor   PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+aunt       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+nephew     PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+niece      PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+lawyer     PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+stateman   PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+witA       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+witB       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+witC       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+laureate   PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+presenter  PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+guestW     PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+guestM     PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+kidS       PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+womanS     PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+heroH      PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+pal        PASS torso 1.00 legs 1.65 total 3.65 H  limbs: head, torso, arm_L, arm_R (mitten in card), legs x2, feet, shoulder joins
+RESULT PASS

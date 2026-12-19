@@ -1,0 +1,177 @@
+<title>Rick-Style Venice Proof</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a production dossier. One narrow reading column, wide media rows, tables in their own scroll boxes. */
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --ink:#1d2430; --muted:#5d6675; --line:#d9d5cb;
+  --lagoon:#1f6f86; --brick:#b5532f; --gold:#a8781c;
+  --ok-bg:#e3f1e8; --ok-fg:#1f6a3a; --inf-bg:#fbeedd; --inf-fg:#8a4b0c;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --panel:#1a2029; --ink:#e7e3da; --muted:#a3abb8; --line:#2e3642;
+  --lagoon:#5fb3c9; --brick:#e08a63; --gold:#d9a945;
+  --ok-bg:#163223; --ok-fg:#8fd8a8; --inf-bg:#3a2a14; --inf-fg:#f2c27f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --panel:#1a2029; --ink:#e7e3da; --muted:#a3abb8; --line:#2e3642;
+  --lagoon:#5fb3c9; --brick:#e08a63; --gold:#d9a945;
+  --ok-bg:#163223; --ok-fg:#8fd8a8; --inf-bg:#3a2a14; --inf-fg:#f2c27f; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:0 0 .4rem;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:1.6rem;margin:3rem 0 .8rem;text-wrap:balance;border-top:1px solid var(--line);padding-top:1.4rem}
+h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
+p,li{max-width:70ch}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lagoon)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px;align-items:start;margin-top:24px}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+video{width:100%;max-width:340px;aspect-ratio:9/16;background:#000;border-radius:6px;display:block}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brick);padding:18px 20px;border-radius:4px}
+.verdict h3{margin-top:0}
+.tag{font-family:var(--mono);font-size:.7rem;font-weight:500;padding:1px 6px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.v{background:var(--ok-bg);color:var(--ok-fg)} .i{background:var(--inf-bg);color:var(--inf-fg)}
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono)}
+.sheet img{width:100%;border:1px solid var(--line);border-radius:4px;display:block}
+.figcap{font-size:.85rem;color:var(--muted);margin-top:6px}
+pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:14px 16px;border-radius:4px;font-family:var(--mono);font-size:.8rem;line-height:1.5;overflow-x:auto;max-height:560px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.stat{font-family:var(--mono);font-size:.9rem}
+a{color:var(--lagoon)}
+:focus-visible{outline:2px solid var(--lagoon);outline-offset:2px}
+.legend{font-size:.85rem;color:var(--muted)}
+</style>
+<div class="wrap">
+<div class="eyebrow">Modern Vista Prints · cartoon short R&amp;D · private</div>
+<h1>Rick-style proof: Venice on a million trees</h1>
+<p class="lede">Both of Rick's reference videos analysed again from scratch, an honest feasibility verdict, and a 10-second 2K proof built in Blender on the cloud box. Every prop, set and character was built in code, with no asset packs. Waiting for your approval. Nothing has been posted or scheduled, and no task was changed.</p>
+<p class="legend"><span class="tag v">VERIFIED</span> seen in the frames, measured, or in file metadata &nbsp; <span class="tag i">INFERRED</span> a reasoned guess I could not prove</p>
+
+<div class="hero">
+  <div>
+    <video src="venice-proof-web.mp4" controls playsinline preload="metadata" poster="poster-frame.jpg"></video>
+    <p class="figcap">10.0 s, 9:16. Master 1440×2560 H.264 (CRF 16) is in project files. This web copy is smaller. Audio is -14 LUFS.</p>
+  </div>
+  <div class="verdict">
+    <h3>Feasibility verdict</h3>
+    <p><b>Partly possible.</b> The look can be made on the cloud box. The daily volume of 60-second shorts cannot.</p>
+<ul>
+<li><b>Works on cloud CPU:</b> real 3D sets and props, soft sun and sky lighting with bounce light, depth of field, bloom, ink outlines, flattened bobblehead heads with swapped faces, and the measured colour grade. Blender 4.2 runs headless here <span class="tag v">VERIFIED</span>.</li>
+<li><b>Render cost:</b> about 42 s per 2K frame on the 4-core box at 8 samples with denoising <span class="tag v">VERIFIED</span>. 10 s took about 3.8 h. A 60 s short would take about 21 h, so one video per day is not possible on this box.</li>
+<li><b>Quality ceiling right now:</b> about 50% of Rick's look by my own estimate, after putting the frames side by side (I guessed 70% before the render) <span class="tag i">INFERRED</span>. Lighting, depth, outlines and colour are close. The gap is <i>authored detail</i>, not render power: Rick's hero props are sculpted (gold dragons, tufted throne), his textures are hand-painted, and his poses are drawn per beat. This proof's church, piles and props are procedural and simpler.</li>
+<li><b>What closes the gap:</b> (1) a GPU. The same scene renders in about 2-4 s per frame in Cycles, or under 1 s in EEVEE, on an RTX-class card <span class="tag i">INFERRED</span>. That is your PC through Remote Control, or a rented cloud GPU at roughly $0.50-1.50 per hour (it breaks the $0 budget). (2) A reusable custom prop library, built once in code and then grown: about 1-2 days of modelling time per story world. (3) Shorter videos, 20-30 s, while we stay on CPU.</li>
+</ul>
+  </div>
+</div>
+
+<h2>Side by side: our frames vs the references</h2>
+<div class="sheet"><img src="compare-sheet.jpg" alt="Five pairs of frames: each of our shots next to the reference shot it was modelled on"></div>
+<p class="figcap">Top row: our proof. Bottom row: the reference shot each one copies. Reference frames stay on this private page only.</p>
+<h3>What the side-by-side shows</h3>
+<ul>
+<li><b>Close to the reference:</b> real 3D depth with soft shadows, depth of field and bloom; ink outlines on 3D objects; the colour numbers (saturation 0.43 vs 0.41 dragon; black point 0.11 vs 0.11 buried man; vignette 0.68 vs 0.66-0.73) <span class="tag v">VERIFIED</span>; the dome-to-poster shape-matched dissolve; laugh and thunk SFX in VO gaps; -14.1 LUFS, peak -1.5 dBFS, no black or frozen frames <span class="tag v">VERIFIED</span>.</li>
+<li><b>Clearly behind:</b> (1) prop density. Rick's wide shots hold dozens of distinct props and people; our church and dock are sparse. (2) Characters are too small and too plain: Rick's heads fill 25-40% of the frame width in medium shots, with clothes, hair and held props; ours are 15-25% with simple bodies. (3) Surfaces: Rick's are hand-painted with drawn detail; ours are procedural and read as clay. (4) Our highlights stop at luma 0.67 against 0.78-0.79, so the picture is a little dull at the top. (5) Edge density (same tool for all three) is 0.108 against 0.134 dragon and 0.117 buried man <span class="tag v">VERIFIED</span>.</li>
+<li><b>QA fixes made during the render:</b> a plant covered the poster's bottom text in the last shot, and the poster ended too small. I moved the plant and re-rendered the shot as a slow push-in so the poster fills the frame, whole, at the end <span class="tag v">VERIFIED</span>.</li>
+</ul>
+
+<h2>1. Characters: bobblehead build and face changes</h2>
+<h3>Proportions</h3>
+<ul><li>The head is about 30-35% of the full figure height, and the head width is about 1.0-1.1 times the torso width. Measured on full-body frames: dragon f168 emperor, buried-man 19.5 s couple <span class="tag v">VERIFIED</span>.</li>
+<li>Arms and legs are single constant-width ink strokes with small oval hands and stub shoes. The torso is a tapered bean with a soft vertical gradient and painted detail: buttons, sashes, armour scales <span class="tag v">VERIFIED</span>.</li>
+<li>Hats sit on the head with the brows tucked under the brim. Heads tilt ±10-15° off the neck on reactions <span class="tag v">VERIFIED</span>.</li></ul>
+<h3>Face changes, frame by frame</h3>
+<div class="tbl"><table><thead><tr><th>Clip</th><th>Frames</th><th>What changes</th><th>Rate</th></tr></thead><tbody><tr><td>Dragon "burst out laughing" (5.6-7.4 s)</td><td>f168→f171→f174→f177→f180→f183→f186→f189</td><td>Neutral → brows down → eyes become lines → eyes squeezed → blush and closed eyes → open laughing mouth with teeth → head tilts back left → head tilts right</td><td>A swap every 3 frames during the reaction <span class="tag v">VERIFIED</span></td></tr><tr><td>Dragon guards, same clip</td><td>f180-f222</td><td>Each guard swaps on its own timing: drool, ring eyes, then laughing. They are never in sync with the emperor</td><td>Off-beat by 3-6 frames <span class="tag v">VERIFIED</span></td></tr><tr><td>Dragon "Then all eight at once" (35.2-36.3 s)</td><td>35.20 / 35.46 / 35.73 / 36.00 / 36.13 s</td><td>Wide eyes → round eyes and O mouth → frown → squint → hair stands up in shock</td><td>5 swaps in 33 frames <span class="tag v">VERIFIED</span></td></tr><tr><td>Buried man (whole video, earlier every-frame log)</td><td>all 1,785 frames</td><td>Pose to pose: single-frame face swaps, no motion blur on characters, lips move only when the narration quotes speech</td><td>Holds of 8-15 frames between reactions <span class="tag v">VERIFIED</span></td></tr></tbody></table></div>
+<p>Laughing is drawn as eyes squeezed into arcs, an open mouth showing teeth and tongue, pink blush ovals, sometimes a tear, and the head rocking back and forth every 3 frames while the torso leans <span class="tag v">VERIFIED</span>.</p>
+<p>The faces never foreshorten when the camera orbits. The outline keeps the same width at every distance <span class="tag v">VERIFIED</span>. So the faces are drawn 2D art, not modelled 3D faces. Whether the whole character is a flat card or a toon-shaded mesh is <span class="tag i">INFERRED</span>: the bodies pick up scene light and colour, such as the light band across the woman's face at 33 s, which suggests lit planes.</p>
+<p><b>In our proof:</b> the heads are real 3D flattened spheres with an ink hull and drawn face decals that swap on a schedule (worker: 10 swaps in 63 frames; gondolier: 9 swaps). The bodies are bevelled 3D beans with belts and buttons, and the limbs are ink tubes. The worker's head bobbles on a spring after each mallet hit.</p>
+<h2>2. Camera tracking: picture locked to the word</h2>
+<p>Rule seen in both videos: the camera move starts about 0-4 frames <i>before</i> the word, so the named thing is fully on screen when the word lands <span class="tag v">VERIFIED</span>.</p>
+<h3>Dragon (#14)</h3>
+<div class="tbl"><table><thead><tr><th>Word (time)</th><th>Camera / picture</th><th>Frames</th></tr></thead><tbody><tr><td>"ball" 0.80 s</td><td>4-frame zoom punch onto the ball at the dragon mouth</td><td>f21-24 (0.70-0.80 s) <span class="tag v">VERIFIED</span></td></tr><tr><td>"emperor" 2.76 s</td><td>Crane over the jar lid lands on the emperor and guards</td><td>f58-92, emperor framed by about 2.8 s <span class="tag v">VERIFIED</span></td></tr><tr><td>"falls out" 3.92-4.28 s</td><td>A dotted ghost ball drops into the frog</td><td>f127-133 (4.23-4.43 s) <span class="tag v">VERIFIED</span></td></tr><tr><td>"The whole court" 5.20 s</td><td>Fly-over push down the carpet to the emperor</td><td>f161-166 (5.37-5.53 s) <span class="tag v">VERIFIED</span></td></tr><tr><td>"a ball dropped" 33.96-34.24 s</td><td>The ball leaves the jaw and lands in the frog, and the frog eyes glow</td><td>34.00-34.40 s <span class="tag v">VERIFIED</span></td></tr><tr><td>"Then another" 34.76 s</td><td>The pull-back begins, and the second ball drops on the word</td><td>34.66-35.06 s <span class="tag v">VERIFIED</span></td></tr><tr><td>"biggest army" 14.28-14.76 s</td><td>Crane up past the emperor reveals the army painting</td><td>13.4-17.8 s <span class="tag v">VERIFIED</span></td></tr></tbody></table></div>
+<h3>Buried man (#10)</h3>
+<div class="tbl"><table><thead><tr><th>Word (time)</th><th>Camera / picture</th><th>Frames</th></tr></thead><tbody><tr><td>"buried a man alive" 0.24-0.92 s</td><td>Push, then crane down into the grave</td><td>f8-30 (0.27-1.0 s) <span class="tag v">VERIFIED</span></td></tr><tr><td>"bell" 1.68 s</td><td>Travel up the cord to the bell</td><td>f56-91 (1.87-3.0 s) <span class="tag v">VERIFIED</span></td></tr><tr><td>"rings faster" 15.76-16.04 s</td><td>A slow push accelerates through the window</td><td>f487-526 (16.2-17.5 s) <span class="tag v">VERIFIED</span></td></tr><tr><td>"whole street ... porches" 17.2-18.44 s</td><td>The dissolve completes at 17.43, then porch lights switch on house by house during the push</td><td>17.76-18.43 s <span class="tag v">VERIFIED</span></td></tr><tr><td>"drags the doctor" 21.96 s</td><td>Truck with the walkers pinned in frame</td><td>f655-720 <span class="tag v">VERIFIED</span></td></tr><tr><td>"his wife isn't on her porch" 27.32 s</td><td>Accelerating push from the whole house to one dark bay window</td><td>f814-879 <span class="tag v">VERIFIED</span></td></tr></tbody></table></div>
+<h3>Our proof</h3>
+<div class="tbl"><table><thead><tr><th>Word</th><th>Camera move</th></tr></thead><tbody><tr><td>"Venice built this church" 0.15-1.27 s</td><td>Arc and push on the Salute past the striped mooring poles</td></tr><tr><td>"on a million" 1.42-2.05 s</td><td>Crane straight down through the water line into the cross-section</td></tr><tr><td>"tree trunks" 2.05-2.87 s</td><td>Pull-back reveals two rows of piles under the church</td></tr><tr><td>"hammered" 3.15 s</td><td>Close on the pile top: the mallet lands at f97 (3.23 s), the pile sinks 16 cm and the worker's face jumps to the impact face</td></tr><tr><td>"the mud" 4.39 s</td><td>Second hit at f132 (4.40 s) while the camera pulls back to a medium shot</td></tr><tr><td>"Centuries later?" 5.15-5.91 s</td><td>Head-to-head dissolve to the gondolier, then a pull-back reveals the finished church</td></tr><tr><td>"Venice. Now on your wall." 7.83-9.43 s</td><td>Dome-to-dome dissolve into the poster, shown whole, then a slow pull-back into the room</td></tr></tbody></table></div>
+<h2>3. Transitions and pacing</h2>
+<div class="tbl"><table><thead><tr><th></th><th>Dragon #14</th><th>Buried man #10</th><th>Our proof</th></tr></thead><tbody><tr><td>Takes</td><td>22 (65 s), average 2.95 s</td><td>19 (59.5 s), average 3.1 s; 4 one-takes of 5 s or more carry 31 s</td><td>4 takes in 10 s (2.5 s average)</td></tr><tr><td>Hard cuts</td><td>1 (f92/93)</td><td>0</td><td>0</td></tr><tr><td>Dissolves</td><td>~18 cross-dissolves of 4-8 frames, each lining up one shape at the same screen spot</td><td>17 dissolves of 5-12 frames, 14 of them bridged by an object at the same spot</td><td>3 dissolves of 8-10 frames: pile to pile, head to head, dome to poster dome</td></tr><tr><td>Camera joins</td><td>2 joins made by a camera move inside the throne hall</td><td>1 fly-through the window sash</td><td>1 continuous crane from air into the cross-section</td></tr><tr><td>Motion during dissolves</td><td>Both cameras are always moving</td><td>Both cameras are always moving</td><td>Both cameras moving</td></tr><tr><td>Ending</td><td>Hard stop 7 frames after the last word, no outro</td><td>Hard stop on a held smirk, 16 frames after the last word starts</td><td>About 0.5 s hold on the poster after "wall"</td></tr></tbody></table></div>
+<p>Source: earlier every-frame logs of both videos plus this pass's 1 fps sheets and dense tiles <span class="tag v">VERIFIED</span>. Captions sit above the dissolves and never fade. They change 0-6 frames before the word <span class="tag v">VERIFIED</span>.</p>
+<h2>4. Colour: why it looks expensive (measured)</h2>
+<p>Measured at 2 fps over the whole video: 130 dragon frames and 119 buried-man frames, at 270×480. Medians, with p10-p90 in brackets.</p>
+<div class="tbl"><table><thead><tr><th>Measure</th><th>Dragon #14</th><th>Buried man #10</th><th>Our week-3 Munich</th><th>Our proof</th></tr></thead><tbody><tr><td>Saturation mean</td><td>0.41 (0.28-0.58)</td><td>0.54 (0.37-0.64)</td><td>0.38</td><td>0.43</td></tr><tr><td>Luma mean</td><td>0.40</td><td>0.39</td><td>0.42</td><td>0.41</td></tr><tr><td>Black point, luma p5</td><td>0.15 (lifted)</td><td>0.11</td><td>0.09</td><td>0.11</td></tr><tr><td>White point, luma p95</td><td>0.79</td><td>0.78</td><td>0.80</td><td>0.67 (too dark at the top)</td></tr><tr><td>Contrast, luma std</td><td>0.18</td><td>0.20</td><td>0.20</td><td>0.18</td></tr><tr><td>Clipped highlights</td><td>0.7%</td><td>0.3%</td><td>0.4%</td><td>0.4%</td></tr><tr><td>Crushed blacks</td><td>0.2%</td><td>0.2%</td><td>1.6%</td><td>1.3% (too many)</td></tr><tr><td>Vignette, corner/centre luma</td><td>0.73</td><td>0.66</td><td>0.68</td><td>0.68</td></tr><tr><td>Hue share of saturated pixels</td><td>red-orange 55%, cyan-blue 29%</td><td>red-orange 31%, cyan-blue 43%</td><td>red-orange 29%, blue 39%</td><td>red-orange 52%, cyan-blue 40%</td></tr></tbody></table></div>
+<p>What reads as "expensive" in the numbers <span class="tag v">VERIFIED</span>: the blacks are lifted but almost never crushed, and highlights almost never clip, so the image has a soft film-like range. The corners sit about 30% darker than the centre. The palette is a split of warm red-orange key light against cyan-blue fill. Emitters bloom (candles, lamps, lit windows), and backgrounds sit in depth-of-field blur. Our week-3 videos crushed 8 times more pixels to black and had flat, untextured surfaces.</p>
+<h2>5. Construction: true 3D vs 2D planes</h2>
+<div class="tbl"><table><thead><tr><th>Shot</th><th>True 3D</th><th>2D planes</th><th>3D / 2D share of the frame</th></tr></thead><tbody><tr><td>Dragon throne hall wides (0-13 s)</td><td>Columns, throne with tufted cushion, carpets, candles, jar and 8 gold dragons with moving specular glints <span class="tag v">VERIFIED</span></td><td>Characters <span class="tag v">VERIFIED</span></td><td>about 85 / 15 <span class="tag i">INFERRED</span></td></tr><tr><td>Dragon macro of the gold head (f25-58)</td><td>Sculpted metallic dragon and ball, real bokeh <span class="tag v">VERIFIED</span></td><td>None</td><td>100 / 0 <span class="tag v">VERIFIED</span></td></tr><tr><td>Dragon balcony army (13.4-17.8 s)</td><td>Balcony, urn, statue in the foreground <span class="tag v">VERIFIED</span></td><td>The army is one static painting <span class="tag v">VERIFIED</span> and the emperor</td><td>about 40 / 60 <span class="tag i">INFERRED</span></td></tr><tr><td>Dragon jar interior and strata ending</td><td>Pendulum, rods, light shafts, cut strata <span class="tag v">VERIFIED</span></td><td>None</td><td>100 / 0 <span class="tag v">VERIFIED</span></td></tr><tr><td>Buried-man street (17-19 s)</td><td>Houses, porches and snow with parallax and perspective in the push <span class="tag v">VERIFIED</span></td><td>None visible</td><td>about 95 / 5 <span class="tag i">INFERRED</span></td></tr><tr><td>Buried-man porch couple (19-21 s)</td><td>Porch, lanterns, shovel <span class="tag v">VERIFIED</span></td><td>Characters <span class="tag v">VERIFIED</span></td><td>about 60 / 40 <span class="tag i">INFERRED</span></td></tr><tr><td>Buried-man certificate (40 s)</td><td>Clipboard <span class="tag i">INFERRED</span></td><td>Paper with written text <span class="tag v">VERIFIED</span></td><td>about 30 / 70 <span class="tag i">INFERRED</span></td></tr></tbody></table></div>
+<p>Render method: soft contact shadows, bounce light, bokeh and bloom point to a 3D renderer with global illumination. The ink lines follow 3D edges and silhouettes <span class="tag v">VERIFIED</span>. <b>Which tool:</b> unknown. YouTube strips the metadata, and the look fits Blender, Cinema 4D, Unity or Unreal equally well <span class="tag i">INFERRED</span>. I do not claim Blender.</p>
+<p><b>Ours:</b> 100% true 3D. That covers the church (octagon, 16 drum windows, 192-piece ribbed dome, volutes, statues, campaniles), palazzi with window grids, mooring poles, gondola, clouds, the strata section with 64 piles, the 1630s pile field with about 600 piles, the pile-driver tripod, boats, logs, barrels and the room set. The only 2D items are the face decals and the poster image itself.</p>
+<h2>6. Audio</h2>
+<div class="tbl"><table><thead><tr><th></th><th>Dragon #14</th><th>Buried man #10</th><th>Our proof</th></tr></thead><tbody><tr><td>Music genre</td><td>Chinese-style melodic tune: pitch classes D, A, G, C, F dominate (pentatonic), F major, about 140 BPM (or 70) <span class="tag v">VERIFIED</span>; plucked or bowed lead <span class="tag i">INFERRED</span></td><td>Darker minor: A minor, about 152/76 BPM <span class="tag v">VERIFIED</span></td><td>Original: mandolin tremolo melody, pizzicato bass, accordion pad and glockenspiel at the pivot, D major, 132 BPM, synthesized in code</td></tr><tr><td>Music level</td><td>22.9 dB under the voice <span class="tag v">VERIFIED</span></td><td>22.1 dB under the voice <span class="tag v">VERIFIED</span></td><td>21 dB under the voice, constant (no ducking)</td></tr><tr><td>Loudness</td><td>Voice-active -14.8 dBFS RMS, gaps -30.8 <span class="tag v">VERIFIED</span></td><td>-14.0 LUFS integrated, gaps -30.7 <span class="tag v">VERIFIED</span></td><td>-14.1 LUFS, true peak -1.5 dBFS</td></tr><tr><td>Transition SFX</td><td>No separate whooshes found; dissolves are mostly unsounded <span class="tag i">INFERRED</span></td><td>Same <span class="tag i">INFERRED</span></td><td>Soft shimmer whoosh under each dissolve, about 20 dB down</td></tr><tr><td>Action SFX</td><td>Rubble at 46.7-47.8 s, earthquake at 61.9-63.7 s <span class="tag v">VERIFIED</span></td><td>Bell tones at 9.9, 10.9, 27.7-29.3 and 32.1-32.9 s; the bell is the motif <span class="tag v">VERIFIED</span></td><td>Mallet thunks on f97 and f132, swoop and bloop into the water, chuckle, wink twinkle</td></tr><tr><td>Laughing</td><td>Drawn laugh plus a short laugh sound placed in the VO gap: after "laughing" (6.72-7.15 s) and "harder" (23.6-24.1 s) the voice stem stays at -22/-20 dBFS with a noisy spectrum, where the normal gap is -31 <span class="tag i">INFERRED</span> (measured, not listened to)</td><td>No laughs</td><td>A short "heh heh" chuckle placed in the gap after "Still standing"</td></tr><tr><td>Crowd noise</td><td>None: the gap floor equals the music alone <span class="tag i">INFERRED</span></td><td>None <span class="tag i">INFERRED</span></td><td>None</td></tr></tbody></table></div>
+<p>Narration: the earlier detector rates it a human recording at 73% <span class="tag i">INFERRED</span>. Ours is Drew on eleven_v4 with the Chicago tag style and no speed-up. The SFX were generated custom with ElevenLabs Sound Effects (one take each). The music is original code, with no library or chart audio.</p>
+<h2>Assets: custom-built or from a pack?</h2>
+<ul>
+<li><b>Story props are custom</b> <span class="tag v">VERIFIED</span>: the 8-dragon seismograph jar, the coffin bell post with its "S. HOLT" plate, the certificate with story text. No pack has these.</li>
+<li><b>Set dressing is a consistent house kit</b> <span class="tag v">VERIFIED</span>: the same bevel softness, line weight and painted texture style on every barrel, house, candle and tree. The buried-man street repeats one porch module with new colours (17.3-18.8 s). Whether that kit was bought and then repainted or modelled by Rick is <span class="tag i">INFERRED</span>. Nothing in the frames shows a known pack's signature, and the uniform style means any pack was heavily reworked.</li>
+<li><b>Our policy, as built:</b> every object in the proof is generated by <code>build.py</code> and <code>shots.py</code> (Blender Python): primitives with bevels, procedural brick, wave, noise and window-grid textures, and metaball clouds. I used no downloaded models, textures or HDRIs. I rejected pack models because none match Rick's soft-bevel, ink-lined, painted style without a full repaint. Repeated modules (piles, palazzi windows) vary in size, colour and spacing.</li>
+</ul>
+<h2>Proposed rewrite of the Thursday and Sunday tasks (text only, not applied)</h2>
+<p>Text only, not applied. Both prompts keep their data, SEO, trend, Gate 1, Pinterest, Gate 2, archive and limits steps word for word. Only the four blocks below change, and the same blocks go into the Sunday prompt. The volume line depends on a choice the owner has to make (render speed, see the verdict), so I wrote it with the option I recommend and the alternative.</p>
+<h3>Replace "VOLUME"</h3>
+<pre>VOLUME (owner decision pending): ONE new Blender cartoon short per posting day, 20-30 s
+(not 55-70 s) while rendering is CPU-only in the cloud (~40 s per 2K frame = ~6-9 h per short).
+If the owner's PC GPU (Remote Control) or a rented GPU becomes the render box, go back to
+45-60 s. Never ship a short rendered with fewer than 8 Cycles samples + OIDN.</pre>
+<h3>Replace "THE FORMAT" (keep the NARRATOR and audio sentences as they are)</h3>
+<pre>THE FORMAT (owner, Nov 15 2026): a TRUE, sourced, surprising story about the poster's place,
+built as a real 3D cartoon world in Blender headless (Python scripts only, every model, texture
+and character generated in code; no asset packs, no downloaded models/HDRIs). Style = the two
+Rick reference videos: bobblehead characters (head width ~ shoulder width, head ~38-45% of body
+height), face-decal swaps every 4-12 frames while talking or acting, inverted-hull ink lines,
+soft bevels, painted procedural textures, AgX grade matched to the measured reference numbers.
+2D only where the references use 2D: painted far skyline cards, cloud cards, documents.
+Template = handoff/2026-11-15_rick-proof/ (build.py sets, shots.py cast + cameras, faces.py
+expressions, renderall.py, post.py grade/dissolves/captions, synth.py + mix.py audio).
+Last 2-3 s: a shape-matched dissolve from a story object onto our real poster on a wall,
+poster colour-true and WHOLE (border + bottom text). Captions 1-3 words as before.</pre>
+<h3>Replace "REFERENCE-FIRST" (adds the measured targets)</h3>
+<pre>REFERENCE-FIRST: Rick's videos #10 and #14 are the SOLE master guide. Before planning, open
+the private analysis page (Artifact "Rick-Style Venice Proof") and the teardowns. Every shot names
+its reference shot. Targets, checked on the final with /root/rea/tools/color.py (copy in
+handoff/2026-11-15_rick-proof/): saturation median 0.40-0.50 (night 0.50-0.55), L p5 0.10-0.20,
+L p95 0.74-0.82, clipped highlights < 1%, crushed blacks < 0.5%, vignette ratio 0.62-0.75.
+Camera: the move that reveals a named thing starts 0-4 frames before the word. Transitions:
+shape-matched dissolves 7-12 frames, both cameras moving, at most 1 hard cut.</pre>
+<h3>Replace step 5 (BUILD)</h3>
+<pre>5. BUILD each video in Blender (blender 4.2 LTS headless; install script in the proof folder):
+(a) Drew VO on eleven_v4 first; whisper word times drive every camera key and face swap.
+(b) Sets + cast from the proof scripts; new props are modelled in code per story (hero props get
+    the most geometry; repeated modules vary size, colour and spacing).
+(c) Workbench preview of every shot (seconds per frame) -> fix framing, grounding, contact,
+    eyelines -> ONE 2K Cycles still per shot -> check rules 1-152 + colour targets.
+(d) Full 2K render, one Blender process at a time (Cycles CPU, 8 spp, adaptive, OIDN), launched
+    with run_in_background, overwrite off + placeholders so a reboot resumes; delete 0-byte
+    placeholders before relaunch.
+(e) post.py: dissolves, grade, captions; ffmpeg CRF 16 master + <10 MB upload copy.
+(f) QA: no black/frozen frames, edge dip scan, -14 LUFS, poster whole, side-by-side page vs the
+    matched reference frames, watch the full video in motion. Then Gate 2.</pre>
+<h2>New checklist rules (142 to 152)</h2>
+<p>Proposed rules 142-152 for CHECKLIST.md and project memory. Not added yet.</p><ol start="142">
+<li><b>Bobblehead proportions.</b> Head width about equal to shoulder width; head 38-45% of standing height; head bobbles on a spring after every body move (2-4 frame lag, 1 overshoot).</li>
+<li><b>Face changes are swaps, not morphs.</b> A talking or acting character changes face decal every 4-12 frames (blinks 2 frames); hold pose-to-pose, no motion blur on characters.</li>
+<li><b>Laughs and gag sounds sit in VO gaps</b>, about 20-22 dB under the VO peak, with a matching laugh face on screen. Never under a spoken word.</li>
+<li><b>Word-locked camera.</b> The camera move that reveals a named thing starts 0-4 frames before the word; the thing is fully framed when the word lands. Log a word-to-camera table in the Gate 2 note.</li>
+<li><b>Measured grade.</b> Every final meets the colour targets (saturation 0.40-0.50 day, L p5 0.10-0.20, p95 0.74-0.82, clip &lt; 1%, crush &lt; 0.5%, vignette 0.62-0.75) and reports them.</li>
+<li><b>True 3D first.</b> Characters, hero props and every set object the camera moves around are real 3D. 2D only for far skyline cards, cloud cards and in-world documents, as in the references.</li>
+<li><b>Code-built assets only.</b> Every model, texture and character comes from our scripts. No packs, downloaded models, textures or HDRIs.</li>
+<li><b>Ink lines are inverted hulls</b>, visible to the camera only (no shadows or bounce light from the hull), constant width, checked on a moving clip for flicker.</li>
+<li><b>Culturally matched music.</b> Original bed whose instruments fit the place (mandolin and accordion for Italy, and so on), constant level about 21-23 dB under the VO, no ducking.</li>
+<li><b>Poster stays colour-true.</b> The grade never touches the poster's colours; only a light vignette may reach the wall around it.</li>
+<li><b>Render budget check.</b> Before Gate 1, multiply frames by measured seconds per frame. If it does not fit the time before posting, shorten the video at Gate 1, never cut samples.</li>
+</ol>
+</div>

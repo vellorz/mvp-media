@@ -1,0 +1,143 @@
+# ---- S01 (0-100) HOOK: the bookshop, evening: macro on the bare gift shelf (UPPSELT) -> whip up to the bookseller at the counter ----
+s = 'S01'; r = S(s)
+fxcard('S01_spark', 'fx_spark', (AX + 1.0, 1.3, 1.45), 1, 14, 0.12, C(s), grow=1.3)   # opener transient: the shop lamp flares at f1 with the hard SFX (rule 457)
+bs1 = char_on('S01_bookseller', 'teacher', s, (AX + 0.4, 2.0, 0), r, 'worried', arms=('arm', 'arm_songbook'))
+faces(bs1, [(0, 'worried'), (40, 'sigh'), (70, 'determined')]); COMBOS += [(bs1, 30, 'look_back_shrug', 1, 'sigh'), (bs1, 72, 'tilt_talk', -1, 'determined')]
+path(s, [(0, (AX + 1.9, 0.9, 1.25), (AX + 2.1, 2.5, 1.0), 40), (30, (AX + 1.7, 0.6, 1.35), (AX + 1.9, 2.5, 1.2)), (100, (AX + 0.6, -1.8, 1.55), (AX + 0.5, 2.0, 1.35))])
+light(s, T_A); vis(CALS_A[1943], [S('S01'), S('S02')])
+# ---- S02 (94-182) 'every kid ... a gift, but the shops were almost bare': he faces the empty boards, kid outside the window ----
+s = 'S02'; r = S(s)
+bs2 = char_on('S02_bookseller', 'teacher', s, (AX + 1.2, 1.9, 0), r, 'sigh', arms=('arm', 'arm_songbook'))
+faces(bs2, [(94, 'sigh'), (130, 'worried'), (160, 'determined')]); COMBOS += [(bs2, 104, 'turn_and_point', 1, 'worried'), (bs2, 150, 'think_chin', -1, 'determined')]
+path(s, [(94, (AX - 0.6, -1.6, 1.6), (AX + 1.4, 2.2, 1.35)), (182, (AX - 0.2, -1.3, 1.55), (AX + 1.5, 2.2, 1.35))])
+light(s, T_A)
+# ---- S03 (176-310) 'You see, it was the 1940s, and strict money rules kept most gifts from coming in': the customs quay: the officer stamps the toy crates back onto the ship ----
+s = 'S03'; r = S(s)
+cu3 = char_on('S03_customs', 'gent', s, (WX + 1.4, 1.2, 0.02), r, 'smug')
+faces(cu3, [(176, 'smug'), (230, 'skeptical'), (276, 'smug')]); COMBOS += [(cu3, 200, 'point_out_tilt', -1, 'skeptical'), (cu3, 250, 'akimbo_scold', -1, 'smug'), (cu3, 286, 'cross_arms_huff', 1, 'smug')]
+fxcard('S03_x', 'fx_x', (WX - 1.5, 1.7, 1.35), 210, 40, 0.5, C(s), grow=1.3)
+for k, c_ in enumerate(CRATES[:3]):   # gag beat: the stamped crates hop back toward the ship one by one
+    p0 = tuple(c_.location); kloc(c_, 220 + k * 12, p0); kloc(c_, 228 + k * 12, (p0[0], p0[1] + 0.6, p0[2] + 0.5)); kloc(c_, 236 + k * 12, (p0[0], p0[1] + 1.3, p0[2])); vis(c_, [S('S03')])
+for c_ in CRATES[3:]: vis(c_, [S('S03'), S('S15')])
+path(s, [(176, (WX - 3.8, -4.2, 2.0), (WX - 1.0, 2.4, 1.3)), (240, (WX - 1.8, -4.0, 1.8), (WX, 2.4, 1.25)), (310, (WX + 0.2, -3.6, 1.7), (WX + 1.2, 1.6, 1.3))])
+light(s, T_SUNW)
+# ---- S04 (304-416) the harbour: he holds up a stack of books; a fisherman by his boat turns ----
+s = 'S04'; r = S(s)
+bs4 = char_on('S04_bookseller', 'teacher', s, (VX - 3.2, -2.6, 0.02), r, 'proud', arms=('arm', 'arm_songbook'))
+fi4 = char_on('S04_fisher', 'choirman', s, (VX - 4.6, -3.1, 0.22), r, 'skeptical')
+faces(bs4, [(304, 'proud'), (360, 'open_smile')]); faces(fi4, [(304, 'skeptical'), (380, 'smug')])
+COMBOS += [(bs4, 316, 'victory_up', 1, 'proud'), (fi4, 340, 'double_take', -1, 'skeptical'), (bs4, 370, 'tilt_talk', 1, 'open_smile'), (fi4, 392, 'laugh_bob', 1, 'smug')]
+path(s, [(304, (VX - 1.2, 1.6, 1.9), (VX - 3.6, -3.0, 1.3)), (360, (VX - 1.8, 1.0, 1.7), (VX - 3.8, -3.0, 1.35)), (416, (VX - 2.6, 0.6, 1.6), (VX - 4.2, -3.1, 1.4))])
+light(s, T_SUNV)
+# ---- S05 (410-492) DOUBTER close: the fisherman laughs, "A book? For Christmas? That's homework, not a gift!" ----
+s = 'S05'; r = S(s)
+fi5 = char_on('S05_fisher', 'choirman', s, (VX - 4.6, -3.1, 0.22), r, 'laugh')
+faces(fi5, [(410, 'smug'), (420, 'laugh'), (470, 'smug_grin')]); lipsync(fi5, WT, wf(49), we(57))
+COMBOS += [(fi5, 418, 'laugh_lean_back', 1, 'laugh'), (fi5, 456, 'point_out_tilt', 1, 'smug_grin'), (fi5, 480, 'akimbo_scold', -1, 'smug')]
+path(s, [(410, (VX - 4.0, -0.9, 1.75), (VX - 4.6, -3.1, 1.75)), (492, (VX - 4.15, -1.2, 1.72), (VX - 4.6, -3.1, 1.72))])
+light(s, T_SUNV)
+# ---- S06 (486-546) 'But he didn't budge.' close: the bookseller hugs the stack (gag: noodle arms wrap round the books twice) ----
+s = 'S06'; r = S(s)
+bs6 = char_on('S06_bookseller', 'teacher', s, (VX - 3.2, -2.6, 0.02), r, 'determined', arms=('arm', 'arm_songbook'))
+faces(bs6, [(486, 'determined'), (520, 'smug')]); G.noodle(bs6, 486, 546, peak=1.7, deg=40)
+path(s, [(486, (VX - 2.7, -0.6, 1.72), (VX - 3.2, -2.6, 1.7)), (546, (VX - 2.85, -0.85, 1.7), (VX - 3.2, -2.6, 1.7))])
+light(s, T_SUNV)
+# ---- S07 (540-680) 'Then, in 1944, a big list of the new books came out, the Journal of Books': the print shop; the printer pulls the catalogue off the press ----
+s = 'S07'; r = S(s)
+pt7 = char_on('S07_printer', 'organbuilder', s, (GX + 0.1, 1.95, 0), r, 'determined')
+bs7 = char_on('S07_bookseller', 'teacher', s, (GX - 1.3, 1.95, 0), r, 'open_smile')
+faces(pt7, [(540, 'determined'), (600, 'proud'), (640, 'happy')]); faces(bs7, [(540, 'open_smile'), (620, 'surprise'), (650, 'happy')])
+COMBOS += [(pt7, 560, 'swing_down', 1, 'determined'), (pt7, 600, 'lean_reach', -1, 'proud'), (bs7, 624, 'clap', 1, 'surprise'), (pt7, 650, 'victory_up', 1, 'happy')]
+for k, ro in enumerate(ROLL): krot(ro, 540, (0, math.pi / 2, 0)); krot(ro, 680, (math.radians(720 * (1 if k else -1)), math.pi / 2, 0))
+vis(CAT_G, [(600, 680)]); vis(PROLL, [S('S16')])
+path(s, [(540, (GX + 1.8, -2.0, 1.9), (GX + 0.2, 1.6, 1.2)), (610, (GX + 0.4, -1.6, 1.6), (GX - 0.4, 1.5, 1.0)), (680, (GX - 0.5, 0.2, 1.4), (GX - 0.55, 1.35, 0.9))])   # push into the cover
+light(s, T_G)
+# ---- S08 (674-765) 'And it went to every home in the land, for free': dusk lane; he pushes catalogues through letter slots, door to door ----
+s = 'S08'; r = S(s)
+bs8 = char_on('S08_bookseller', 'teacher', s, (VX - 8.0, 2.0, 0.02), r, 'happy', arms=('arm', 'arm_songbook'))
+faces(bs8, [(674, 'happy'), (720, 'open_smile')])
+walk_far(bs8, 680, 760, 'walk_brisk', 1, 'happy', dirv=(1, 0.0))
+for k, f_ in enumerate((700, 722, 744)): fxcard(f'S08_cat{k}', 'cat1944', (VX - 6.5 + k * 2.4, 2.7, 0.95), f_, 14, 0.22, C(s), grow=1.0, rise=0.05)
+path(s, [(674, (VX - 9.0, -4.0, 1.6), (VX - 7.0, 2.6, 1.7)), (720, (VX - 6.0, -4.6, 2.6), (VX - 4.6, 2.8, 2.2)), (765, (VX - 3.0, -6.0, 6.5), (VX - 2.0, 4.0, 4.0))])   # crane up over the roofs
+light(s, T_SUNV)
+# ---- S09 (759-892) 'Families sat down, read every page, and picked out books to give on Christmas Eve': living room, the family on the sofa with the catalogue ----
+s = 'S09'; r = S(s)
+mo9 = char_on('S09_mom', 'womanS', s, (NX - 0.8, 2.2, 0.18), r, 'content'); da9 = char_on('S09_dad', 'guestM', s, (NX + 0.4, 2.2, 0.18), r, 'skeptical')
+kd9 = char_on('S09_kid', 'kidS', s, (NX - 0.2, 1.7, 0), r, 'happy', scale=0.84)
+faces(mo9, [(759, 'content'), (820, 'happy')]); faces(da9, [(759, 'skeptical'), (830, 'smile')]); faces(kd9, [(759, 'happy'), (800, 'open_smile'), (850, 'grin')])
+COMBOS += [(kd9, 790, 'turn_and_point', 1, 'open_smile'), (mo9, 812, 'tilt_talk', -1, 'happy'), (da9, 836, 'think_chin', 1, 'smile'), (kd9, 860, 'victory_up', -1, 'grin')]
+fxcard('S09_pagefx', 'cat1944', (NX - 0.2, 1.55, 1.05), 780, 90, 0.34, C(s), grow=1.0, rise=0.0)
+path(s, [(759, (NX - 1.8, -1.8, 1.4), (NX - 0.2, 2.0, 1.0)), (892, (NX - 0.6, -1.2, 1.35), (NX - 0.2, 2.0, 1.0))])
+light(s, T_N)
+# ---- S10 (886-1004) 'That night, kids all over the land tore off the wrap and found books': Christmas Eve, the kid rips the paper: a book (tree lights pop on, relight R1) ----
+s = 'S10'; r = S(s)
+kd10 = char_on('S10_kid', 'kidS', s, (NX + 1.5, 1.0, 0), r, 'surprise', arms=('arm', 'arm_songbook'), scale=0.84)
+faces(kd10, [(886, 'surprise'), (940, 'shock'), (962, 'open_smile'), (985, 'grin')])
+COMBOS += [(kd10, 900, 'panic_clutch', 1, 'surprise'), (kd10, 944, 'toss', -1, 'shock'), (kd10, 970, 'victory_up', 1, 'grin')]
+fxcard('S10_wrap', 'wrap_red', (NX + 1.6, 0.9, 0.9), 944, 16, 0.4, C(s), grow=1.6, rise=0.4)
+fxcard('S10_spark', 'fx_spark', (NX + 1.5, 0.95, 1.2), 960, 20, 0.3, C(s), grow=1.3)
+path(s, [(886, (NX + 0.2, -2.2, 1.6), (NX + 1.8, 1.4, 1.2)), (1004, (NX + 1.0, -1.2, 1.3), (NX + 1.6, 1.1, 1.0))])
+light(s, T_N)
+# ---- S11 (998-1030) 'It worked.' close: the kid hugs the book ----
+s = 'S11'; r = S(s)
+kd11 = char_on('S11_kid', 'kidS', s, (NX + 1.5, 1.0, 0), r, 'grin', arms=('arm', 'arm_songbook'), scale=0.84)
+faces(kd11, [(998, 'grin'), (1014, 'content')]); COMBOS += [(kd11, 1000, 'laugh_bob', 1, 'grin')]
+path(s, [(998, (NX + 1.4, -0.3, 1.25), (NX + 1.5, 1.0, 1.2)), (1030, (NX + 1.45, -0.15, 1.22), (NX + 1.5, 1.0, 1.2))])
+light(s, T_N)
+# ---- S12 (1024-1115) 'Year after year, books stayed the number one gift': the shop; calendar pages flip 1946 -> 1963, the counter stack grows ----
+s = 'S12'; r = S(s)
+bs12 = char_on('S12_bookseller', 'teacher', s, (AX + 1.1, 2.0, 0), r, 'proud', arms=('arm', 'arm_songbook'))
+faces(bs12, [(1024, 'proud'), (1070, 'happy')]); COMBOS += [(bs12, 1040, 'wave_hello', 1, 'happy'), (bs12, 1080, 'eureka_point_up', -1, 'proud')]
+for y, (a_, b_) in zip((1946, 1951, 1957, 1963), ((1024, 1046), (1047, 1068), (1069, 1090), (1091, 1115))): vis(CALS_A[y], [(a_, b_)])
+EXTRA = []
+for j in range(8):
+    b_ = box(f'S12_bk{j}', (AX - 0.3, 1.3, 1.34 + j * 0.06), (0.36, 0.26, 0.055), surf(f'bk{j % 4}', f'book{j % 4}', (1, 1)), bv=0.005, coll=C(s)); vis(b_, [(1030 + j * 9, 1115)]); EXTRA.append(b_)
+path(s, [(1024, (AX - 1.8, -1.6, 1.5), (AX + 0.2, 1.9, 1.4)), (1115, (AX - 1.2, -1.4, 1.7), (AX + 0.2, 1.9, 1.6))])
+light(s, T_A)
+# ---- S13 (1109-1165) 'Even the fisherman's kids got one': the quay; two kids show him their books; he deadpans, then a small smile ----
+s = 'S13'; r = S(s)
+fi13 = char_on('S13_fisher', 'choirman', s, (VX - 4.6, -3.1, 0.22), r, 'frown')
+k1 = char_on('S13_kid1', 'kidS', s, (VX - 3.8, -2.6, 0.02), r, 'grin', arms=('arm', 'arm_songbook'), scale=0.84); k2 = char_on('S13_kid2', 'womanS', s, (VX - 5.4, -2.6, 0.02), r, 'open_smile', arms=('arm', 'arm_songbook'), scale=0.78)
+faces(fi13, [(1109, 'frown'), (1140, 'stunned'), (1155, 'smile')]); faces(k1, [(1109, 'grin')]); faces(k2, [(1109, 'open_smile')])
+COMBOS += [(k1, 1112, 'victory_up', 1, 'grin'), (k2, 1118, 'wave_hello', -1, 'open_smile'), (fi13, 1136, 'double_take', 1, 'stunned')]
+path(s, [(1109, (VX - 3.2, 0.6, 1.5), (VX - 4.6, -3.0, 1.3)), (1165, (VX - 3.8, 0.2, 1.5), (VX - 4.6, -3.0, 1.35))])
+light(s, T_SUNV)
+# ---- S14 (1159-1255) 'But here's the thing. It was not just a love of stories.' the shop at night, he turns to us, a question mark pops ----
+s = 'S14'; r = S(s)
+bs14 = char_on('S14_bookseller', 'teacher', s, (AX + 0.5, 2.0, 0), r, 'smug')
+faces(bs14, [(1159, 'smug'), (1190, 'side_eye'), (1222, 'skeptical')]); COMBOS += [(bs14, 1172, 'turn_and_point', -1, 'side_eye'), (bs14, 1214, 'think_chin', 1, 'skeptical')]
+look(bs14, 1166, 'smug', 0)
+fxcard('S14_q', 'fx_q', (AX + 1.0, 1.9, 2.05), 1200, 34, 0.32, C(s), grow=1.25, rise=0.06)
+vis(CALS_A[1963], [S('S14')])
+path(s, [(1159, (AX + 0.4, -1.2, 1.6), (AX + 0.5, 2.0, 1.5)), (1255, (AX + 0.45, -0.4, 1.62), (AX + 0.5, 2.0, 1.55))])
+light(s, T_A)
+# ---- S15 (1249-1404) REVEAL 'almost everything from abroad was held back, but the rules for paper were looser': the quay: toy crates get the red X, paper rolls get the green tick and roll ashore ----
+s = 'S15'; r = S(s)
+cu15 = char_on('S15_customs', 'gent', s, (WX + 1.4, 1.2, 0.02), r, 'skeptical')
+faces(cu15, [(1249, 'skeptical'), (1300, 'frown'), (1346, 'smile')])
+COMBOS += [(cu15, 1270, 'akimbo_scold', -1, 'frown'), (cu15, 1340, 'wave_hello', 1, 'smile'), (cu15, 1380, 'point_out_tilt', 1, 'smile')]
+fxcard('S15_x', 'fx_x', (WX - 1.5, 1.7, 1.35), 1290, 30, 0.45, C(s), grow=1.3)
+fxcard('S15_ok', 'fx_check', (WX + 1.5, 2.4, 1.5), 1346, 40, 0.45, C(s), grow=1.3)
+for k, p_ in enumerate(PROLLS):   # the rolls roll ashore (rotation matched to travel: 1.1 m / r 0.45)
+    x0 = p_.location.x; kloc(p_, 1350 + k * 6, (x0, 3.0, 0.45)); kloc(p_, 1396, (x0, -0.2, 0.45)); krot(p_, 1350 + k * 6, (math.pi / 2, 0, 0)); krot(p_, 1396, (math.pi / 2 + 3.2 / 0.45, 0, 0))
+path(s, [(1249, (WX - 3.0, -3.6, 1.8), (WX - 1.2, 2.2, 1.2)), (1330, (WX - 0.4, -4.0, 1.8), (WX + 0.4, 2.4, 1.2)), (1404, (WX + 1.6, -3.4, 1.7), (WX + 1.6, 1.0, 1.0))])
+light(s, T_SUNW)
+# ---- S16 (1398-1500) 'Paper could still get in, so books took over Christmas': print shop, the roll feeds the press, the press spits books, dive down the stack ----
+s = 'S16'; r = S(s)
+pt16 = char_on('S16_printer', 'organbuilder', s, (GX + 0.1, 1.95, 0), r, 'grin'); bs16 = char_on('S16_bookseller', 'teacher', s, (GX - 1.3, 1.95, 0), r, 'happy', arms=('arm', 'arm_songbook'))
+faces(pt16, [(1398, 'grin'), (1450, 'proud')]); faces(bs16, [(1398, 'happy'), (1440, 'open_smile')])
+COMBOS += [(pt16, 1410, 'swing_down', 1, 'grin'), (bs16, 1430, 'victory_up', -1, 'open_smile'), (pt16, 1466, 'clap', 1, 'proud')]
+for k, ro in enumerate(ROLL): krot(ro, 1398, (0, math.pi / 2, 0)); krot(ro, 1500, (math.radians(900 * (1 if k else -1)), math.pi / 2, 0))
+for j in range(12):
+    b_ = box(f'S16_bk{j}', (GX - 0.6, 1.4, 0.93 + j * 0.06), (0.36, 0.26, 0.055), surf(f'bk{j % 4}', f'book{j % 4}', (1, 1)), bv=0.005, coll=C(s)); vis(b_, [(1410 + j * 6, 1500)])
+path(s, [(1398, (GX - 0.6, -1.0, 2.6), (GX - 0.6, 1.4, 1.4)), (1450, (GX - 0.2, -2.2, 1.9), (GX - 0.2, 1.6, 1.3)), (1500, (GX + 0.6, -2.6, 1.6), (GX + 0.3, 1.8, 1.25))])
+light(s, T_G)
+# ---- S17 (1494-END) PAYOFF today: night lane, lights on, the JOLABOKAFLOD book stall; a modern family reads, a kid holds a book up by the poster; ends on the poster ----
+s = 'S17'; r = S(s)
+kd17 = char_on('S17_kid', 'kidS', s, (VX + 1.4, 1.2, 0.02), r, 'happy', arms=('arm', 'arm_songbook'), scale=0.84)
+sw17 = char_on('S17_mom', 'singerW', s, (VX + 2.4, 2.3, 0.02), r, 'content', arms=('arm', 'arm_songbook')); sm17 = char_on('S17_dad', 'singerM', s, (VX + 3.2, 2.2, 0.02), r, 'smile', arms=('arm', 'arm_songbook'))
+ar17 = char_on('S17_reader', 'archivist', s, (VX - 1.6, 1.6, 0.02), r, 'content', arms=('arm', 'arm_songbook'))
+faces(kd17, [(1494, 'happy'), (1560, 'open_smile'), (1650, 'grin')]); faces(sw17, [(1494, 'content'), (1600, 'happy')]); faces(sm17, [(1494, 'smile'), (1620, 'laugh')]); faces(ar17, [(1494, 'content'), (1610, 'smile')])
+COMBOS += [(kd17, 1510, 'victory_up', 1, 'open_smile'), (sw17, 1530, 'tilt_talk', -1, 'happy'), (sm17, 1560, 'dip_talk', 1, 'smile'), (ar17, 1580, 'glance_shift', 1, 'smile'), (kd17, 1640, 'wave_hello', -1, 'grin'), (sm17, 1666, 'laugh_bob', 1, 'laugh')]
+path(s, [(1494, (VX + 0.8, -5.0, 3.4), (VX + 1.2, 2.4, 2.0)), (1580, (VX + 0.9, -3.2, 1.8), (VX + 1.2, 1.8, 1.45)), (1640, (VX + 0.7, -2.0, 1.4), (EZX, EZY, 1.2)), (END, (EZX, EZY - 1.55, 1.2), (EZX, EZY, 1.18))])   # settles on the poster
+light(s, T_SUNV)

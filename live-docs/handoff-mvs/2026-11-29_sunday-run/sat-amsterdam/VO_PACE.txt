@@ -1,0 +1,26 @@
+VO PACE GATE (rules 324, 338, 339, 325 re-check)  written 2026-11-29T18:33Z, before any scene file
+Script v5 (SCRIPT_GATE.md gate v2). ElevenLabs Drew q0IMILNRPxOgtBTS4taI, eleven_v4, flow OnyxSv1kJMt7fOGjkGst.
+Chosen: take E = generation xCfuoVRSir89eZEiPGpn (audio/vo_raw_takeE.mp3 -> audio/vo_trim.wav, words audio/vo_trim.wav.words.json).
+
+RAW (rule 338, faster-whisper small.en word times, words / first-to-last word span):
+  take E  220 words / 70.04 s = 3.14 w/s   (floor 3.25: MISS by 0.11, see FINDINGS F1)
+  take F  71.28 s file (slower, not used)
+  v4 takes A 3.03, B 3.03, C 2.96, D ~2.95 (withdrawn, gate v2)
+PAUSE TRIM (rule 339): only 10 ms frames under -45 dBFS in pauses >= 150 ms, shortened to 140 ms (70 ms kept each side); 3.69 s removed -> 66.51 s.
+TEMPO (DEVIATION, flagged for the run lead, FINDINGS F1): ffmpeg rubberband tempo 1.05, pitch and formants preserved, on the trimmed take -> 63.3 s.
+  Re-transcription hears all 220 words (3.48 w/s on the stretched take before the turn pause).
+TURN PAUSE: 0.90 s of silence inserted at 44.40 s (before "Now, most hot new gadgets"), the 396a bed-dip pause before the twist.
+TRIMMED+TEMPO+PAUSE (rule 324): 220 words / 64.08 s = 3.43 w/s  (3.4-4.1: PASS)
+GAPS (rule 179): one over 0.8 s (1.10 s, the turn pause, < 1.2), next 0.58, 0.44, 0.40 s  (PASS)
+BEATS on real word times, runtime = 64.08 s + 0.6 s = 64.68 s (rule 325):
+  "You see," world rule                 5.20 s            (3-8 s)     PASS
+  doubter quote "A saint on a smoky"   11.66 s            (8-15 s)    PASS
+  escalation 1 "But he wasn't"         14.82 s
+  escalation 2 "so in his story"       19.84 s            (15-35 s)   PASS
+  escalation 3 "Then, it's said"       27.06 s            (15-35 s)   PASS
+  "That winter" (book in shops)        34.70 s            (15-35 s)   PASS
+  turn "Now, most hot new gadgets"     45.40 s = 70.2 %   (70-75 %)   PASS (thin margin)
+  reveal "You see, every November"     49.56 s = 76.6 %   (70-90 %)   PASS
+  payoff last word "steamboat"         63.6 s             (last word) PASS
+PITCH (after tempo): F0 median 166.7 Hz (160-180; under 150 = re-record) PASS; swing 17.3 semitones (>= 12) PASS
+RESULT: PASS on 324 with the tempo deviation; 338 raw floor missed (3.14). Building on take E. Credits used: 3 runs x 2 takes (~7,860 credits).

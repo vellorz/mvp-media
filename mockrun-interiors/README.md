@@ -29,5 +29,10 @@ Empties `S2_MARK_*` (monk_table, monk_oven, counter_server, counter_customer, va
 ## Env knobs
 SPP, RW/RH, EXPO (shop), VEXPO (vault), SUNW, BEAMW, BEAMDEN, MOTES, BOUNCEW, FIREW, FIREEM, LANTERN_W, VFILL, HALODEN, POSTER, POSTER_EMIT, PH_CACHE, S2_SCAN.
 
+## Look notes (v2)
+- Fire: pure-emission flames (FIREEM 1.4): under AgX a stronger emission turns peach/white, 1.4 keeps it orange. Lamp flame 2.5. Look `AgX - Punchy` (LOOK env).
+- Poly Haven scans when PH_CACHE points at the cloud pack's `ue5_phcache` (PC: D:\AI\ue5\phcache): weathered_planks (beams/ceiling/oak), brick_wall_005 (plain brick), Barrel_01 model. Without it everything is procedural (both pass s2check).
+- Oven mouth: brick arch ring hides the face/dome boolean seam; the dome cutters run right through it (a short cutter leaves a brick cap inside).
+
 ## Status (see WORKBOARD S2 RESUME block)
-v1 sets build + pass s2check (poster S25_END: inside, 0/49 occluded, 54 % of frame height). Cloud preview stills in stills/. Open: fire mouth reads near-white at low res (tune FIREEM on a PC still), sun-beam volume faint in previews, scanned textures on the PC (PH_CACHE) not yet tried, Astra Rick-interior measurements (astra/) pending to tune density/light bands.
+v1 sets build + pass s2check (poster S25_END: inside, 0/49 occluded, 54 % of frame height). Cloud preview stills in stills/. v2: fire reads orange, arch ring, scans optional. Open: sun-beam volume faint in previews (BEAMDEN on a PC still), scanned textures on the PC (PH_CACHE) not yet tried, Astra Rick-interior measurements (astra/) pending to tune density/light bands.

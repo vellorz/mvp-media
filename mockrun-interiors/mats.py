@@ -9,8 +9,13 @@ SCAN = os.environ.get("S2_SCAN", "1") == "1"
 
 
 def _scan(texname):
-    """Return {diff,nor,rough} paths if the scan is already on disk (no network)."""
+    """Return {diff,nor,rough} paths if the scan is already on disk (no network). texname may be a list (first found wins)."""
     if not (PH and SCAN): return None
+    if isinstance(texname, (list, tuple)):
+        for t in texname:
+            r = _scan(t)
+            if r: return r
+        return None
     d = os.path.join(PH, "tex", texname)
     if not os.path.isdir(d): return None
     out = {}
@@ -82,8 +87,8 @@ def _scan_mat(name, t, rgb, tile):
 
 def wood(name, rgb=(.12, .055, .02), boards=0.14, axis="X", rough=0.6):
     """planks with grain streaks, board seams and per-board tone variation."""
-    t = _scan("wood_table_001" if boards > 0.3 else "dark_wooden_planks")
-    if t: return _scan_mat(name, t, rgb, 0.8)
+    t = _scan(["weathered_planks", "wood_table_001"] if boards > 0.2 else ["dark_wooden_planks", "weathered_planks"])
+    if t: return _scan_mat(name, t, rgb, 1.2 if boards > 0.2 else 0.8)
     nt, m = _new(name)
     if nt is None: return m
     N, L = nt.nodes, nt.links; p = N["Principled BSDF"]; v = _coord(N, L)
@@ -176,6 +181,8 @@ def azulejo(name, blue=(.02, .06, .32), white=(.80, .78, .70), size=0.14):
 
 
 def brick(name, c1=(.30, .10, .05), c2=(.22, .07, .035), mortar=(.25, .22, .18), soot=0.0, scale=0.22):
+    t = _scan("brick_wall_005") if not soot else None
+    if t: return _scan_mat(name, t, c1, 1.4)
     nt, m = _new(name)
     if nt is None: return m
     N, L = nt.nodes, nt.links; p = N["Principled BSDF"]; v = _coord(N, L, 1.0, True); vz = _coord(N, L)
@@ -280,20 +287,20 @@ def tart_top(name="S2_tart_top", burnt=0.35):
     return m
 
 
-def flame(name="S2_flame", rgb=(1.0, .45, .08), strength=40.0):
+def flame(name="S2_flame", rgb=(1.0, .45, .08), strength=4.0):
+    """pure emission (does not pick up the fire lights around it), orange->yellow core from 4D noise, soft alpha edge."""
     nt, m = _new(name)
     if nt is None: return m
-    N, L = nt.nodes, nt.links; p = N["Principled BSDF"]; v = _coord(N, L)
+    N, L = nt.nodes, nt.links; N.remove(N["Principled BSDF"]); out = N["Material Output"]; v = _coord(N, L)
     n = _noise(N, L, v, 6.0, 4, 0.6)
-    col = _ramp(N, L, n.outputs["Fac"], (1.0, .18, .01), (1.0, .55, .10))
-    p.inputs["Base Color"].default_value = (*rgb, 1); L.new(col, p.inputs["Emission Color"])
-    er = N.new("ShaderNodeMapRange"); er.inputs[3].default_value = strength * .5; er.inputs[4].default_value = strength * 1.3
-    L.new(n.outputs["Fac"], er.inputs[0]); L.new(er.outputs[0], p.inputs["Emission Strength"])
-    # animate: noise W over time via the 4D noise
-    nz = n
     try:
-        nz.noise_dimensions = "4D"; fc = nz.inputs["W"].driver_add("default_value"); fc.driver.expression = "frame/7.0"
+        n.noise_dimensions = "4D"; fc = n.inputs["W"].driver_add("default_value"); fc.driver.expression = "frame/7.0"
     except Exception: pass
+    col = _ramp(N, L, n.outputs["Fac"], (1.0, rgb[1] * 0.35, 0.0), (1.0, min(rgb[1] * 1.4, 1), rgb[2] * 0.5), 0.35, 0.75)
+    em = N.new("ShaderNodeEmission"); L.new(col, em.inputs["Color"])
+    er = N.new("ShaderNodeMapRange"); er.inputs[3].default_value = strength * .6; er.inputs[4].default_value = strength * 1.3
+    L.new(n.outputs["Fac"], er.inputs[0]); L.new(er.outputs[0], em.inputs["Strength"])
+    L.new(em.outputs[0], out.inputs["Surface"])
     return m
 
 

@@ -139,8 +139,8 @@ def palette():
         oak=M.wood("S2_oak", (.13, .06, .025), 0.12, "X", 0.55),
         oak_y=M.wood("S2_oak_y", (.13, .06, .025), 0.12, "Y", 0.55),
         darkw=M.wood("S2_darkwood", (.06, .028, .012), 0.16, "X", 0.6),
-        brick=M.brick("S2_brick", (.13, .04, .018), (.09, .03, .014), (.05, .042, .034), 0.0, 0.16),
-        brick_soot=M.brick("S2_brick_soot", (.13, .04, .018), (.09, .03, .014), (.05, .042, .034), 0.7, 0.16),
+        brick=M.brick("S2_brick", (.11, .03, .012), (.075, .022, .01), (.05, .042, .034), 0.0, 0.16),
+        brick_soot=M.brick("S2_brick_soot", (.11, .03, .012), (.075, .022, .01), (.05, .042, .034), 0.7, 0.16),
         iron=M.metal("S2_iron", (.025, .024, .024), 0.55, 1.0, 0.25),
         brass=M.metal("S2_brass", (.55, .36, .10), 0.3, 1.0),
         tin=M.metal("S2_tin", (.30, .30, .31), 0.45, 1.0),
@@ -156,8 +156,8 @@ def palette():
         pastry=M.simple("S2_pastry", (.62, .33, .08), 0.6, var=0.18),
         flour=M.simple("S2_flour", (.58, .56, .52), 0.95, var=0.12),
         tart=M.tart_top("S2_tart_top", 0.35),
-        fire=M.flame("S2_fire", (1.0, .40, .05), float(E("FIREEM", "1.8"))),
-        lampflame=M.flame("S2_lampflame", (1.0, .62, .25), 12.0),
+        fire=M.flame("S2_fire", (1.0, .40, .05), float(E("FIREEM", "1.4"))),
+        lampflame=M.flame("S2_lampflame", (1.0, .62, .25), 2.5),
         ember=M.simple("S2_embers", (.05, .01, .0), 0.9, emit=6.0, emit_rgb=(1.0, .22, .02)),
         glass=M.glass("S2_glass"),
         windowglass=M.glass("S2_windowglass", (.92, .96, .95), 0.08),
@@ -237,6 +237,23 @@ def sack(loc, P, h=0.55, r=0.24, rz=0.0, flour=True):
     return s
 
 def barrel(loc, P, h=0.75, r=0.27):
+    """Poly Haven Barrel_01 (CC0) when the cache has it, else an own lathe barrel."""
+    g = os.path.join(M.PH, "model", "Barrel_01_1k", "Barrel_01_1k.gltf") if M.PH else ""
+    if g and os.path.exists(g) and M.SCAN:
+        before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=g); new = [o for o in bpy.data.objects if o not in before]
+        root = empty("S2_ph_barrel", loc, size=0.2); top = [o for o in new if o.parent is None]
+        for o in new:
+            for c in o.users_collection: c.objects.unlink(o)
+            CUR[0].objects.link(o)
+        bpy.context.view_layer.update()
+        zs = [(o.matrix_world @ Vector(c)).z for o in new if o.type == "MESH" for c in o.bound_box]
+        s = h / max(max(zs) - min(zs), 1e-3)
+        for o in top: o.parent = root
+        root.scale = (s, s, s); root.rotation_euler.z = rng.uniform(0, 6.28)
+        return root
+    return _barrel_own(loc, P, h, r)
+
+def _barrel_own(loc, P, h=0.75, r=0.27):
     prof = [(r * .86, 0), (r * .97, h * .25), (r, h * .5), (r * .97, h * .75), (r * .86, h)]
     b = lathe("S2_barrel", prof, loc, P["oak_y"], 28); b.modifiers["sol"].thickness = 0.02
     cyl("S2_barrel_lid", (loc[0], loc[1], loc[2] + h - 0.02), r * .85, 0.02, P["oak"], v=28)
@@ -294,6 +311,12 @@ def dome_oven(name, loc, P, facing=0.0, r=0.95, fire=True, cam=None):
         c.hide_render = True; c.display_type = "WIRE"
         bo = tgt.modifiers.new(c.name, "BOOLEAN"); bo.object = c; bo.operation = "DIFFERENCE"
     face.modifiers.move(face.modifiers.find("bv"), len(face.modifiers) - 1)
+    # brick arch ring round the mouth (hides the face/dome boolean seam)
+    ring = add(cyl(name + "_archring", (0, 0, 0), 0.37, 0.07, P["brick"], rot=(0, math.pi / 2, 0), v=32), (r * 0.9, 0, 1.12))
+    rc1 = add(cyl(name + "_ringcut", (0, 0, 0), 0.3, 0.3, P["iron"], rot=(0, math.pi / 2, 0), v=32), (r * 0.9, 0, 1.12))
+    rc2 = add(box(name + "_ringcut_low", (0, 0, 0), (0.3, 0.9, 0.4), P["iron"], 0), (r * 0.9, 0, 0.92))
+    for c in (rc1, rc2):
+        c.hide_render = True; c.display_type = "WIRE"; bo = ring.modifiers.new(c.name, "BOOLEAN"); bo.object = c; bo.operation = "DIFFERENCE"
     soot = M.simple(name + "_soot", (.012, .009, .008), 0.95, var=0.25)
     cav = add(box(name + "_cavity", (0, 0, 0), (0.9, 0.62, 0.5), soot, 0), (r * 0.25, 0, 1.12))
     bm = bmesh.new(); bm.from_mesh(cav.data)   # open the front (+X) so we look INTO the sooty chamber
@@ -311,7 +334,7 @@ def dome_oven(name, loc, P, facing=0.0, r=0.95, fire=True, cam=None):
             fc = f.driver_add("scale", 2); fc.driver.expression = f"{2.0 + 0.4 * (i % 3):.2f}*(1+0.25*sin(frame*{0.5 + 0.13 * i:.2f}+{i}))"
         Lf = add(light(name + "_fire_CHR", "POINT", (0, 0, 0), float(E("FIREW", "260")), (1.0, .38, .08), size=0.15), (r * 1.02, 0, 1.08))
         flicker(Lf, 0.2, 1.6, 11); lights.append(Lf)
-        Li = add(light(name + "_fire_in", "POINT", (0, 0, 0), 20.0, (1.0, .35, .06), size=0.2), (r * 0.3, 0, 1.15))
+        Li = add(light(name + "_fire_in", "POINT", (0, 0, 0), 6.0, (1.0, .35, .06), size=0.2), (r * 0.1, 0, 1.3))
         flicker(Li, 0.25, 1.9, 5)
         # heat shimmer: thin refractive card above the mouth with an animated 4D-noise normal
         sh = add(box(name + "_shimmer", (0, 0, 0), (0.002, 0.55, 0.7), M.glass(name + "_shimmer_glass", (1, 1, 1), 0.0, 1.03), 0), (r * 0.95 + 0.06, 0, 1.6))
@@ -367,7 +390,7 @@ def render_settings(pct=100):
     sc.cycles.volume_step_rate = 4.0
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
     sc.view_settings.view_transform = "AgX"
-    try: sc.view_settings.look = "AgX - Medium High Contrast"
+    try: sc.view_settings.look = E("LOOK", "AgX - Punchy")
     except Exception: pass
     sc.cycles.use_animated_seed = False
 

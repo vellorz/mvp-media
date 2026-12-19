@@ -2,9 +2,9 @@
  "video": "/home/user/rick/24_aD73kaL_PtY.mp4",
  "frames": 1783,
  "fps": 30.00016825669241,
- "shots": 22,
+ "shots": 23,
  "moving_pct": 71.6,
- "shot_motion_med": 10.73,
+ "shot_motion_med": 10.84,
  "shot_moving_share": 1.0,
  "crash_zooms": 27,
  "crash_zooms/min": 27.3,
@@ -119,9 +119,9 @@
    -236.7720992387976
   ],
   [
-   1206,
+   1207,
    1208,
-   35.29273118416423
+   8.344084066259928
   ],
   [
    1274,
@@ -269,15 +269,15 @@
   },
   {
    "f0": 1178,
-   "f1": 1203,
-   "subject_travel_px": 220.1,
+   "f1": 1205,
+   "subject_travel_px": 234.5,
    "dir": [
     0.98,
-    0.2
+    0.21
    ],
-   "cam_along_px": 86.4,
+   "cam_along_px": 96.3,
    "zoom_pct": -43.3,
-   "ratio": 0.39,
+   "ratio": 0.41,
    "follow": true
   },
   {
@@ -400,9 +400,15 @@
   },
   {
    "f0": 1122,
+   "f1": 1205,
+   "mean_speed": 26.55,
+   "moving": 0.95
+  },
+  {
+   "f0": 1206,
    "f1": 1292,
-   "mean_speed": 25.39,
-   "moving": 0.77
+   "mean_speed": 16.49,
+   "moving": 0.59
   },
   {
    "f0": 1306,

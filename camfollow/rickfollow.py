@@ -5,7 +5,7 @@ usage: python -I rickfollow.py <video.mp4> [--json out.json] [--events]
 Per frame (measured at 270 px width, reported in px at 1080 width, like rickcam/smooth_camera):
   camera  = RANSAC similarity fit to LK-tracked corners (as smooth_camera.py; flat card characters give few corners, the painted set many);
   subject = median residual of the RANSAC outliers (> 0.6 px/f@270) after the camera fit.
-Cuts: mean grey difference > 30 (same as smooth_camera.py).
+Cuts: mean grey difference > 30 (same as smooth_camera.py), or a one-frame fit of > 25 % zoom or > 220 px@1080 shift.
 
 Metrics:
   moving_pct            % of frames with camera speed > 1.5 px/f (speed = translation + zoom as px at the frame edge; = 100 - rickcam still_pct)
@@ -60,13 +60,14 @@ while True:
                 if M is not None:
                     dc = M @ c0 - c0[:2]
                     t = (float(dc[0]) * K, float(dc[1]) * K); z = (float(np.hypot(M[0, 0], M[1, 0])) - 1) * 100
+                    if abs(z) > 25 or np.hypot(*t) > 220: cut = True; t = (0.0, 0.0); z = 0.0   # a hard cut between similar shots
                     res = p1 - (p0 @ M[:, :2].T + M[:, 2]); mag = np.hypot(res[:, 0], res[:, 1])
                     fg = mag > 0.6
                     if fg.sum() >= 6:
                         r = (float(np.median(res[fg, 0])) * K, float(np.median(res[fg, 1])) * K)
     T.append(t); Z.append(z); CUT.append(cut); R.append(r); prev = cur
 
-T = np.array(T); Z = np.array(Z); CUT = np.array(CUT, bool); R = np.array(R); n = len(T)
+T = np.array(T); Z = np.array(Z); CUT = np.array(CUT, bool); R = np.array(R); n = len(T); R[CUT] = 0
 speed = np.hypot(T[:, 0], T[:, 1]) + np.abs(Z) / 100 * 540
 speed[CUT] = 0
 moving = speed > 1.5

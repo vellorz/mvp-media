@@ -1,0 +1,41 @@
+{
+ "_n": 7,
+ "_videos": [
+  "04_Mz72MuPgnGY.mp4",
+  "10_GM9UKnZ6JFw.mp4",
+  "12_0m6G8pDtzNs.mp4",
+  "22_i4hYq1oSXTg.mp4",
+  "24_aD73kaL_PtY.mp4",
+  "34_uvpU0esVoKc.mp4",
+  "35_fRiuArwaa5E.mp4"
+ ],
+ "moving_pct": {
+  "min": 71.4,
+  "p10": 71.52,
+  "median": 74.7,
+  "p90": 81.16,
+  "max": 89.8
+ },
+ "shot_motion_med": {
+  "min": 8.65,
+  "p10": 8.77,
+  "median": 11.08,
+  "p90": 15.55,
+  "max": 16.54
+ },
+ "crash_zooms/min": {
+  "min": 14.9,
+  "p10": 15.56,
+  "median": 23.8,
+  "p90": 30.06,
+  "max": 34.2
+ },
+ "follow_share": {
+  "min": 0.667,
+  "p10": 0.68,
+  "median": 0.75,
+  "p90": 0.894,
+  "max": 0.913
+ },
+ "_source": "rickfollow.py on Rick videos; p10..p90 = owner fix-7 gate"
+}

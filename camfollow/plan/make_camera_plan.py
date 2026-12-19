@@ -1,0 +1,84 @@
+"""make_camera_plan.py - track K camera plan for the mock-run Lisbon video, built on the lead's shotplan.json.
+python -I make_camera_plan.py SHOTPLAN.json SCRIPT.txt OUT camera_plan.json
+Frames are shot-relative fractions, so the plan re-times itself when the lead re-times shotplan.json from the VO.
+Re-run after every shotplan change, then: camplan_check.py (every movement line followed) -> build -> camfollow.apply_plan
+-> camfollow_check.py (per frame) -> render -> camgate.py (video vs Rick p10..p90).
+
+Rick basis (numbers: rickfollow.py on 7 cloud Rick videos, camfollow/rick7/; 35-video band from track Q pending):
+  camera moving 71-90 % of frames (median 75) -> every shot gets the eased move chain unless its own keyed move owns it;
+  crash-zoom events 15-34 /min (median 24) -> ~27 in a 67 s video: 11 planned below + chain snaps (45 % of chain pushes);
+  follow share 0.67-0.91 of subject travel -> every narrated movement is followed; incidental extras are not;
+  whip joins 5.6-15 /min (track Q) -> ~11/min: every location change, then every other join;
+  lateral follows are pans/tilts, not trucks (CAM2: Rick's lateral moves are mostly rotations) -> S08 'truck' becomes a pan.
+"""
+import json, re, sys
+
+shotplan, script, out = sys.argv[1], sys.argv[2], sys.argv[3]
+SP = {s["id"]: s for s in json.load(open(shotplan))}
+LINES = [l.strip() for l in open(script, encoding="utf-8") if l.strip()]
+
+# shot -> (script line keyword, follows [(role, a, b, class, extra)], crashes [(frac, scale, frames)], nochain [(a, b)], note)
+K = {
+ "S01": ("One morning", [("gate_leaf", 0.03, 0.40, "carry", {"push": 0.25}), ("key", 0.62, 0.95, "fall", {"track": 0.6, "push": 0.15})], [(0.42, 1.8, 8)], [],
+         "push following the gate swing, crash on the slam (G162 startle: always a move); then tilt down with the key into the lock (guide 842)"),
+ "S02": ("closed every", [("soldiers", 0.55, 0.97, "walk", {})], [], [], "slow pull reveal on the monk (chain); then pan follows the soldiers marching off"),
+ "S03": ("No home", [], [(0.10, 1.35, 6), (0.43, 1.35, 6), (0.76, 1.35, 6)], [], "3 snap punch-ins on No/No/No (land on each word)"),
+ "S04": ("one thing", [], [(0.50, 1.6, 9)], [], "push-in to the head, snap on the tap"),
+ "S05": ("secret recipe", [("recipe", 0.15, 0.70, "reach", {})], [], [], "dive into the robe pocket = G162 reach push +30 %"),
+ "S06": ("Next door", [("monk", 0.30, 1.00, "walk", {"push": 0.10})], [], [(0.0, 0.30)],
+         "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 10 % push"),
+ "S07": ("knocked", [("shop_door", 0.50, 0.85, "point", {})], [(0.08, 1.4, 6)], [], "snap push on the first knock; then pan to the opening door"),
+ "S08": ("laughed", [], [(0.25, 2.0, 8)], [], "crash zoom on the laugh"),
+ "S09": ("Sweets", [("hand_point", 0.10, 0.50, "point", {})], [], [], "pan along the pointing finger (G162 point)"),
+ "S10": ("baked anyway", [("tray", 0.60, 0.95, "slide", {"track": 0.6})], [], [], "push-in on the sleeve roll (chain); then top-down tilt following the tray of tins"),
+ "S11": ("Black spots", [("tray", 0.35, 0.85, "slide", {"push": -0.25})], [(0.10, 1.7, 9)], [], "dive into the oven mouth (crash), then pull with the tray coming out"),
+ "S12": ("walked right past", [("passer1", 0.10, 0.90, "walk", {})], [], [], "pan follows the passers-by (line says 'walked': must follow)"),
+ "S13": ("Burnt", [], [(0.55, 1.6, 6)], [], "snap punch-in on 'Burnt'"),
+ "S14": ("little boy", [("boy", 0.05, 0.55, "walk", {"push": 0.15})], [(0.75, 1.5, 7)], [], "push following the boy's approach; push to the face on the bite"),
+ "S15": ("He stopped", [], [(0.60, 2.0, 8)], [], "hold, then crash zoom on the huge eyes"),
+ "S16": ("He stopped", [("boy", 0.05, 0.45, "run", {}), ("boy", 0.55, 0.95, "run", {})], [], [], "whip-follow the run off left, then back with the family (line: 'ran home and came back')"),
+ "S17": ("third day", [("queue_tracker", 0.05, 0.95, "walk", {"push": -0.35, "track": 0.8})], [], [],
+         "crane pull-back following the queue down the street; queue_tracker = an empty the builder keys along the queue"),
+ "S18": ("stopped laughing", [], [(0.45, 1.5, 6)], [], "slow push (chain); snap on the face drop"),
+ "S19": ("new ovens", [("oven1", 0.10, 0.80, "carry", {})], [(0.35, 1.4, 6), (0.65, 1.4, 6)], [], "follow the wheeled ovens; two snaps on 'Big ones' / 'Hot ones'"),
+ "S20": ("locked room", [("key", 0.10, 0.40, "fall", {"track": 0.6}), ("baker1", 0.55, 0.90, "walk", {})], [], [], "tilt with the key into the lock; then pan following the bakers in"),
+ "S21": ("You see", [], [], [], "slow push (chain); turn beat"),
+ "S22": ("Lisbon still", [("tram", 0.20, 0.80, "vehicle", {"track": 0.5})], [], [], "dissolve in, push down the modern queue, pan with the passing tram"),
+ "S23": ("still a secret", [], [(0.40, 1.7, 8)], [], "dive toward the private door (crash)"),
+ "S24": ("by hand", [("tray", 0.55, 0.85, "slide", {"track": 0.6})], [(0.90, 1.5, 6)], [], "tilt along the tins; tray out; snap punch-in on the callback"),
+ "S25": ("never laughed", [("monk", 0.05, 0.40, "walk", {})], [], [(0.40, 1.00)],
+         "follow the monk walking in; then the builder's own keyed pull to the framed poster owns 40-100 % (whole poster + border in frame for the last >= 30 f)"),
+}
+
+
+def line_for(kw):
+    for l in LINES:
+        if kw.lower() in l.lower(): return l
+    return ""
+
+
+shots = []; ids = sorted(SP)
+for sid in ids:
+    s = SP[sid]; f0, f1 = s["f0"], s["f1"]; n = f1 - f0
+    kw, fol, cr, noch, note = K.get(sid, ("", [], [], [], "chain only"))
+    fr = lambda u: int(round(f0 + u * n))
+    shots.append({"shot": sid, "cam": f"cam_{sid}", "f0": f0, "f1": f1, "line": line_for(kw), "lead_camera": s.get("camera", ""),
+                  "follow": [dict({"subject": r, "f0": fr(a), "f1": fr(b), "class": c}, **x) for r, a, b, c, x in fol],
+                  "crash": [{"f": fr(u), "scale": sc, "frames": k} for u, sc, k in cr],
+                  "nochain": [[fr(a), fr(b)] for a, b in noch], "note": note})
+# whip joins (track Q: Rick 5.6-15 whips/min, median ~11): every location change first, then every other join, to ~11/min
+mins0 = (max(SP[i]["f1"] for i in ids) - min(SP[i]["f0"] for i in ids)) / 30 / 60; target = round(11 * mins0)
+loc_change = [k for k in range(1, len(ids)) if SP[ids[k]]["loc"] != SP[ids[k - 1]]["loc"]]
+others = list(range(2, len(ids), 2))
+picks = loc_change + [k for k in others if k not in loc_change]
+picks = [k for k in picks if "dissolve" not in SP[ids[k]].get("camera", "").lower()]   # the lead's dissolves stay dissolves
+for n_, k in enumerate(sorted(picks[:target])):
+    shots[k]["whip_in"] = {"dir": 1 if n_ % 2 == 0 else -1, "frames": 5, "deg": 35}
+mins = (max(SP[i]["f1"] for i in ids) - min(SP[i]["f0"] for i in ids)) / 30 / 60
+plan = {"_doc": __doc__.strip().splitlines()[0], "subjects": {}, "shots": shots,
+        "_budget": {"planned_crashes": sum(len(s["crash"]) for s in shots), "minutes": round(mins, 2),
+                    "planned_crashes_per_min": round(sum(len(s["crash"]) for s in shots) / mins, 1),
+                    "follow_windows": sum(len(s["follow"]) for s in shots), "whips": sum(1 for s in shots if s.get("whip_in")),
+                    "rick_crash_band_per_min": "p10..p90 15.6..30.1 (7 videos); chain snaps add the rest"}}
+json.dump(plan, open(out, "w"), indent=1)
+print(json.dumps(plan["_budget"]))

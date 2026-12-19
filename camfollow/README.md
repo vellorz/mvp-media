@@ -1,0 +1,54 @@
+# camfollow: the camera follows the action (fix 7, track K, mock run 2026-12-19)
+
+Owner's fix 7: "Camera tracks the action the way Rick does: when the line describes a movement, the camera follows it.
+Measure Rick's moving-camera % of frames, motion per shot and crash-zoom count; our video must land inside Rick's
+p10-p90 band (rickcam.py)."
+
+## Files
+| file | what | runs in |
+|---|---|---|
+| `rickfollow.py` | video metrics: camera moving %, per-shot camera motion, crash-zoom events/min, subject-travel events and the share the camera follows | python + opencv |
+| `camgate.py` | `band` builds `rickband.json` from Rick results; `check` gates a video on Rick's p10..p90 for the 4 owner metrics; `selftest` = rule-698 proof on Rick | python |
+| `camfollow.py` | Blender module: `chain()` Rick's eased move chain, `follow()` pan/tilt (or truck) follow with lag, push and a framing guard, `crash()` snap crash zoom, `whip()` whip join, `apply_plan()` | Blender / bpy |
+| `camplan_check.py` | plan gate: every narration line with a travel verb has a camera follow in a shot that carries it | python |
+| `camfollow_check.py` | per-frame Blender check of every follow window: follow ratio, zoom, subject in frame, no pops; crash zooms reach x1.4 | Blender / bpy |
+| `plan/make_camera_plan.py` | builds `camera_plan.json` from the lead's `shotplan.json` + script (shot-relative, re-times itself) | python |
+| `test/test_scene.py` | bench: 2 shots, walker + thrown parcel; `before` / `after` / `chain` modes | bpy |
+| `rick7/`, `rickband.json` | 7 cloud Rick videos measured; band (replace with the 35-video run from track Q: `camgate.py band <35 json>`) | |
+
+## Pipeline (per video)
+1. `make_camera_plan.py` -> `camplan_check.py camera_plan.json` (PASS before the build).
+2. Builder fills `"subjects"` (role -> object name), calls `camfollow.apply_plan(plan)` after the shot cameras exist and the scene
+   resolution is set (the framing guard reads the frame shape).
+3. `camfollow_check.py SHOT.blend camera_plan.json` (PASS before the render).
+4. After the render: `camgate.py check final.mp4` (Rick p10..p90) and rickcam.py (rule 706) as before.
+
+## Rick numbers (rickfollow.py, 7 cloud videos 04/10/12/22/24/34/35)
+| metric | min | p10 | median | p90 | max |
+|---|---|---|---|---|---|
+| camera moving % of frames | 71.4 | 71.5 | 74.7 | 81.2 | 89.8 |
+| per-shot camera motion (median of shot means, px/f@1080) | 8.65 | 8.77 | 11.08 | 15.55 | 16.54 |
+| crash-zoom events / min | 14.9 | 15.6 | 23.8 | 30.1 | 34.2 |
+| follow share of subject-travel events | 0.667 | 0.68 | 0.75 | 0.894 | 0.913 |
+Rule 698 self-test: Rick envelope (min..max, 10 % margin) 7/7; each p10..p90 band 5/7 per metric, all four at once 3/7.
+The owner asked for p10..p90, which by definition 20 % of Rick's own videos miss per metric; the gate uses it as asked
+and reports the envelope beside it.
+
+## Bench (test/test_scene.py, 270x480 Cycles, 240 f)
+| check | before (static base camera) | after (camfollow) |
+|---|---|---|
+| camfollow_check walk window | follow 0.01, in-frame 0.44: FAIL | follow 0.77, zoom -8 %, in-frame 1.00, 0 pops: PASS |
+| camfollow_check thrown window | follow 0.00, in-frame 0.54: FAIL | follow 0.68, zoom +29 %, in-frame 1.00: PASS |
+| crash zoom f200 | lens x1.0: FAIL | x1.93: PASS |
+| rickfollow follow share | 0.00 | 1.00 |
+| moving % / crash zooms per min | 0.4 / 7.5 | 81.0 / 15.1 |
+The bench is 8 s and two shots, so its whole-video numbers are not a Rick comparison; the full render is.
+
+Stills: `test/K_before_after_walk.jpg`, `test/K_before_after_thrown.jpg`.
+
+## Known limits
+- Travel events are found from LK corner residuals. Flat card characters give few corners; trucks through deep sets add
+  parallax that reads as subject motion. Follows therefore default to pans/tilts (mode "aim"), as Rick's lateral moves are
+  mostly rotations (CAM2, INFERRED).
+- Class track shares are INFERRED from Rick's overall follow ratio (median 0.5 on follow events) until track Q's Q2
+  per-action numbers land; then edit `CLASS` only.

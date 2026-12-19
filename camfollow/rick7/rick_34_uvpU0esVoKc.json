@@ -2,15 +2,15 @@
  "video": "/home/user/rick/34_uvpU0esVoKc.mp4",
  "frames": 2000,
  "fps": 30.00030000300003,
- "shots": 15,
+ "shots": 16,
  "moving_pct": 74.7,
- "shot_motion_med": 16.35,
+ "shot_motion_med": 16.54,
  "shot_moving_share": 1.0,
  "crash_zooms": 38,
  "crash_zooms/min": 34.2,
  "travel_events": 24,
  "travel_events/min": 21.6,
- "follow_share": 0.708,
+ "follow_share": 0.667,
  "follow_ratio_med": 0.13,
  "crash_events": [
   [
@@ -144,14 +144,14 @@
    -2.8834217354019254
   ],
   [
-   1282,
+   1287,
    1290,
-   7.4767469208777735
+   -10.970616817285762
   ],
   [
    1305,
    1316,
-   55.286603442773135
+   25.18893533230738
   ],
   [
    1451,
@@ -415,16 +415,16 @@
   },
   {
    "f0": 1284,
-   "f1": 1316,
-   "subject_travel_px": 1273.3,
+   "f1": 1314,
+   "subject_travel_px": 1267.7,
    "dir": [
     -1.0,
-    0.07
+    0.06
    ],
-   "cam_along_px": -646.6,
-   "zoom_pct": 45.8,
-   "ratio": -0.51,
-   "follow": true
+   "cam_along_px": -498.2,
+   "zoom_pct": 4.1,
+   "ratio": -0.39,
+   "follow": false
   },
   {
    "f0": 1390,
@@ -587,8 +587,14 @@
   },
   {
    "f0": 1283,
+   "f1": 1314,
+   "mean_speed": 29.02,
+   "moving": 0.74
+  },
+  {
+   "f0": 1315,
    "f1": 1454,
-   "mean_speed": 11.87,
+   "mean_speed": 6.16,
    "moving": 0.73
   },
   {

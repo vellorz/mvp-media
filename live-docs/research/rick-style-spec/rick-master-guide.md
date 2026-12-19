@@ -2426,3 +2426,6 @@ Method: BUILD_ORDER_v5.md section J (gates 1-10 plus log lines). Evidence: gap B
 
 ## ADDENDUM v2.101 (Dec 19 2026): humour and story-uniqueness layer
 Section g: Template A stays; add the layer in SCRIPT_HUMOUR_RULES.md (rows H1-H12) and the gate in STORY_UNIQUENESS_GATE.md (BUILD_ORDER_v6 step 0b; rules 692-695 in RULES_ADDENDUM_692-695_2026-12-19.md). Additions only, nothing replaced.
+
+## ADDENDUM v2.102 (Dec 19 2026): hook motion numbers and check calibration (gap BD.2)
+Section x (camera/motion), added numbers, nothing replaced. MEASURED on 35 Rick openings (first 8.1 s, WinkLore quieto: mean grey change per 0.5 s on a 135x240 copy at 15 fps): window p10 4.06, median 12.00; per-video mean of the 0-3 s windows p10 8.3, median 13.3, min 4.5. Camera still share in 0-8.1 s (optical flow, < 1.5 px/f at 1080): median 29 %, p90 47 %, max 54 %. Rick openings start mid-action with a prop and 2-3 eased camera moves in 0-3 s (AG T228, 3 videos, INFERRED). Automatic checks that Rick himself fails are guidance only (rule 698). Gate: hookgate.py, BUILD_ORDER_v7 step 9b, rule 696.

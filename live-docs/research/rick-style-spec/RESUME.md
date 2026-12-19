@@ -507,3 +507,4 @@ see bottom of Work items
 - Dec 17 02:55Z gap thread: v4 scored (5 FAIL, interiors over-darkened), T220/T222 folded; BUILD_ORDER_v5 + gap BC.11.
 - Dec 17 03:15Z gap thread: T221 day fill + T225 blind v4 tells folded; BUILD_ORDER_v5 + gap BC.12.
 - Dec 17 05:30Z gap thread: T224 loudness PASS, T223 blocked->T226; BUILD_ORDER_v5 + gap BC.13.
+- Dec 19 ~02:00Z workflow-video thread: 3 YouTube workflow videos + WinkLore skill scored (43 claims; FINDINGS.md on mvp-bridge claude/project-thread-mqwli3 research/yt-workflow-2026-12-18/); checks tested on 35 Rick; hook motion gap found (ours 3.3 vs Rick p10 8.3). BUILD_ORDER_v7 (step 9b, section K), rules 696-701 addendum, gap BD.2, guide v2.102. Codex T227 (gpt-6.3-astra) + AG T228 (gemini-helium-high) cross-checks. Backups: gap _before-BD2 sha 1e8b532b, guide pre-v2.102 783f8276, RESUME before-v7 ca592650.

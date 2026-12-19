@@ -2208,3 +2208,11 @@ The grey/dark speckle clusters on the S20 customs face and collar also show on c
 
 ## BD.1 (Dec 19 2026, story-gate thread) Story uniqueness gate and humour rows
 Story uniqueness gate and humour rows added (BUILD_ORDER_v6 step 0b, rules 692-695 proposed). Evidence: cloud web search with site: operators returns no platform videos (2 queries), so Tier 2 must run on the PC. PC dry run (render PC, yt-dlp 2026.11.23, ytsearch8 flat, ~5 s/query, no login): "Eiffel Tower sold for scrap" FAILED the gate with 8 hits including two shorts of 78 s and 43 s on the same angle; flat mode lacks date/views; yt-dlp cannot search TikTok/IG/FB/Pinterest. Video lessons: 7 adopted, 1 ignored, retention claims logged.
+
+## BD.2 (Dec 19 2026, thread "Analyze three workflow videos and skill") Workflow videos, WinkLore checks tested on Rick, hook motion gap
+- Sources: WinkLore wE_JCZjTvrY (+ skill github WinkLore/ricksclips-style-shorts deb6f0e, MIT, code reviewed safe), Mr Quad 3vUAv0Hx8js, Elves Work JtFWx0ZAYkw. 43 claims scored; table in mvp-bridge claude/project-thread-mqwli3 research/yt-workflow-2026-12-18/FINDINGS.md.
+- MEASURED (35 Rick openings, PC): WinkLore's picture-change meter reproduces on Rick (0.5 s p10/median 4.06/12.00 vs their 4.17/12.04). Its pass rule fails Rick 33/35 openings; smooth_camera fails Rick 35/35 (Rick uses compound takes, impact shakes, crash zooms). Neither is adopted as a gate.
+- NEW GAP (ranked into fault 5 motion, hook): the Dec 17 Reykjavik final's 0-3.7 s scores 1.3-4.3 per window vs Rick median 12.7 (first-3 s mean 3.3 vs Rick p10 8.3) and is 62 % camera-still vs Rick max 54 %. AG T228 (gemini-helium-high): nobody acts from frame 0; Rick #01/#05/#15 open mid-action with a prop and 2-3 eased camera moves in 0-3 s. Codex T227 (gpt-6.3-astra) re-derived every number.
+- Light (labstats, 35 Rick): ours L50 38.0 vs 48.4, chroma p90 39.8 vs 48.3, shadow area 34 % vs 23 %: confirms fault 3.
+- Changes: BUILD_ORDER_v7 (step 9b hook motion preview + K), rules 696-701 (RULES_ADDENDUM_696-701_2026-12-19.md), guide v2.102, tools hookgate.py + vendored quieto/smooth_camera (mvp-bridge research/yt-workflow-2026-12-18/tools/).
+- Open: seconds 3-5 hard-cut ban (v2) unmeasured on Rick; prop-through-prop collision coverage; moving face shade test; lock-diff tool for rule 701.

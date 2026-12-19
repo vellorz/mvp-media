@@ -69,7 +69,7 @@ def analyse(d):
         near = {f: (T[f]['near'][0] if T[f]['near'] else None) for f in fs}
         for f in fs:
             n = near[f]
-            if n and n[2] and -n[1] / HW > THRU * T[f]['r'] / HW and d['targets'].get(n[0], {}).get('char') != ch:
+            if n and n[2] and not in_handle(d, ch, f) and -n[1] / HW > THRU * T[f]['r'] / HW and d['targets'].get(n[0], {}).get('char') != ch:
                 faults.append(dict(kind='THROUGH', ch=ch, side=sd, f=f, val=round(-n[1] / HW, 3), what='hand inside %s by %.2f HW' % (n[0], -n[1] / HW)))
         cont = [f for f in fs if near[f] and near[f][1] / HW <= CT]
         eps = []
@@ -77,6 +77,11 @@ def analyse(d):
             tg = near[f][0]
             if eps and eps[-1]['t'] == tg and f - eps[-1]['b'] <= 2: eps[-1]['b'] = f; eps[-1]['fr'].append(f)
             else: eps.append({'t': tg, 'a': f, 'b': f, 'fr': [f]})
+        for e in eps:   # M: trim lift-off / touch-down frames (distance rising / falling) off the hold: they are release / reach
+            fr_ = e['fr']
+            while len(fr_) > 2 and near[fr_[-1]][1] > near[fr_[-2]][1] + .004 * HW: fr_ = fr_[:-1]
+            while len(fr_) > 2 and near[fr_[0]][1] > near[fr_[1]][1] + .004 * HW: fr_ = fr_[1:]
+            e['fr'] = fr_; e['a'], e['b'] = fr_[0], fr_[-1]
         for e in eps:
             if e['b'] - e['a'] + 1 < MINEP: continue
             tg = e['t']; drift = 0; worst = (0, None); loc0 = None

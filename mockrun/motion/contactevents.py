@@ -38,7 +38,7 @@ if C:
     for e in eps:
         S = e['ch'].split('_')[0]; sf = surface(e['mat'] + [e['target']])
         if owner(S, e['a']): ev.append(dict(f=e['a'], kind='grab', what=e['target'], surface=sf, char=e['ch'], shot=S))
-        if owner(S, e['b'] + 1): ev.append(dict(f=e['b'] + 1, kind='release', what=e['target'], surface=sf, char=e['ch'], shot=S))
+        if owner(S, e['b'] + 1): ev.append(dict(f=e['b'] + 1, kind='release', what=e['target'], surface=sf, char=e['ch'], shot=S, silent=True))   # Rick: a hand lifting off makes no sound; put_down/impact do
 ev.sort(key=lambda x: (x['f'], x['char']))
 json.dump(dict(fps=P.get('fps', 30), source='track M contactevents.py (motionprobe + blcollide --contacts + handprop)', events=ev), open(OUT, 'w'), indent=1)
 from collections import Counter

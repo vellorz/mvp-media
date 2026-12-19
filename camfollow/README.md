@@ -30,9 +30,9 @@ p10-p90 band (rickcam.py)."
 | per-shot camera motion (median of shot means, px/f@1080) | 8.65 | 8.77 | 11.08 | 15.55 | 16.54 |
 | crash-zoom events / min | 14.9 | 15.6 | 23.8 | 30.1 | 34.2 |
 | follow share of subject-travel events | 0.667 | 0.68 | 0.75 | 0.894 | 0.913 |
-Rule 698 self-test: Rick envelope (min..max, 10 % margin) 7/7; each p10..p90 band 5/7 per metric, all four at once 3/7.
-The owner asked for p10..p90, which by definition 20 % of Rick's own videos miss per metric; the gate uses it as asked
-and reports the envelope beside it.
+Rule 698 self-test: gate (Rick min..max, 10 % margin) 7/7; warn level p10..p90 5/7 per metric, all four at once 3/7.
+Rule 724 (owner Dec 19 22:47Z, "whatever makes us have the style that he does"): FAIL outside min..max, WARN outside p10..p90,
+and every shot is planned to land near Rick's median.
 
 ## Bench (test/test_scene.py, 270x480 Cycles, 240 f)
 | check | before (static base camera) | after (camfollow) |

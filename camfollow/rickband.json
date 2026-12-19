@@ -37,5 +37,5 @@
   "p90": 0.894,
   "max": 0.913
  },
- "_source": "rickfollow.py on Rick videos; p10..p90 = owner fix-7 gate"
+ "_source": "rickfollow.py on Rick videos; FAIL outside min..max (10 % margin), WARN outside p10..p90"
 }

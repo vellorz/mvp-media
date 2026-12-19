@@ -1,0 +1,14 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/hs/rvk7n_nightx_v3_hs.blend"
+Error: Unable to pack file, source path '/home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf' not found
+Error: Unable to pack file, source path '/home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf' not found
+WARN (bke.data_transfer): source/blender/blenkernel/intern/vfont.cc:301 vfont_get_data: Font file doesn't exist: /home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf
+FRAMECHECK_WARN FRAME_LEAD S20 0.927 lead head with a far figure (Rick pair slots .32/.64); warn only
+CLIPGATE GRIP S20 1311-1318 W_barw0 0.548 moving prop not in a hand
+CLIPGATE GRIP S20 1311-1313 W_barw1 1.189 moving prop not in a hand
+CLIPGATE_BOB S20 {'S20_customs': 0.008, 'S20_sailor': 0.015}
+CLIPGATE_BOB S26 {'S26_girl': 0.022, 'S26_grandma': 0.05, 'S26_kid': 0.022}
+CLIPGATE_BOB S27 {'S27_fisherman': 0.009}
+CLIPGATE_FAIL 2 hs/rvk7n_nightx_v3_out.json
+
+Blender quit

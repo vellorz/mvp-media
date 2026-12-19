@@ -1,0 +1,629 @@
+{
+"/tmp/lib/music/freepd/Krampus's Workshop.mp3": {
+"key": "Cm",
+"kc": 0.73,
+"tempo": 123,
+"low250": 0.19,
+"hi4k": 0.033,
+"dur": 95
+},
+"/tmp/lib/music/freepd/Village Tarantella.mp3": {
+"key": "A",
+"kc": 0.72,
+"tempo": 144,
+"low250": 0.94,
+"hi4k": 0.005,
+"dur": 53
+},
+"/tmp/lib/music/freepd/Barnville.mp3": {
+"key": "E",
+"kc": 0.72,
+"tempo": 117,
+"low250": 0.62,
+"hi4k": 0.005,
+"dur": 102
+},
+"/tmp/lib/music/freepd/Monsters in Hotel.mp3": {
+"key": "D",
+"kc": 0.77,
+"tempo": 152,
+"low250": 0.39,
+"hi4k": 0.01,
+"dur": 126
+},
+"/tmp/lib/music/freepd/Barroom Ballet.mp3": {
+"err": "Unspecified internal error."
+},
+"/tmp/lib/music/freepd/Townsville.mp3": {
+"key": "Em",
+"kc": 0.52,
+"tempo": 129,
+"low250": 0.75,
+"hi4k": 0.0,
+"dur": 100
+},
+"/tmp/lib/music/freepd/Land of Pirates.mp3": {
+"key": "Am",
+"kc": 0.71,
+"tempo": 129,
+"low250": 0.55,
+"hi4k": 0.003,
+"dur": 114
+},
+"/tmp/lib/music/freepd/My Giant Bunny Friend.mp3": {
+"key": "F",
+"kc": 0.79,
+"tempo": 103,
+"low250": 0.65,
+"hi4k": 0.011,
+"dur": 165
+},
+"/tmp/lib/music/freepd/Thinking Tension A.mp3": {
+"key": "D",
+"kc": 0.58,
+"tempo": 63,
+"low250": 0.98,
+"hi4k": 0.0,
+"dur": 100
+},
+"/tmp/lib/music/freepd/Island Mystery.mp3": {
+"key": "A",
+"kc": 0.86,
+"tempo": 123,
+"low250": 0.57,
+"hi4k": 0.002,
+"dur": 198
+},
+"/tmp/lib/music/freepd/Dance of the Tuba Plum Fairy.mp3": {
+"key": "Em",
+"kc": 0.71,
+"tempo": 117,
+"low250": 0.2,
+"hi4k": 0.009,
+"dur": 32
+},
+"/tmp/lib/music/freepd/Popcorn Slider Loop.mp3": {
+"key": "F",
+"kc": 0.49,
+"tempo": 99,
+"low250": 0.96,
+"hi4k": 0.004,
+"dur": 26
+},
+"/tmp/lib/music/freepd/Attic Secrets.mp3": {
+"key": "Dm",
+"kc": 0.81,
+"tempo": 129,
+"low250": 0.41,
+"hi4k": 0.005,
+"dur": 75
+},
+"/tmp/lib/music/freepd/Cartoon Pizzicato.mp3": {
+"key": "Cm",
+"kc": 0.38,
+"tempo": 96,
+"low250": 0.46,
+"hi4k": 0.0,
+"dur": 91
+},
+"/tmp/lib/music/freepd/Wakka Wakka.mp3": {
+"key": "Em",
+"kc": 0.77,
+"tempo": 123,
+"low250": 0.5,
+"hi4k": 0.007,
+"dur": 122
+},
+"/tmp/lib/music/freepd/Busybody.mp3": {
+"key": "C",
+"kc": 0.82,
+"tempo": 136,
+"low250": 0.6,
+"hi4k": 0.003,
+"dur": 87
+},
+"/tmp/lib/music/freepd/Thinking Tension B.mp3": {
+"key": "Eb",
+"kc": 0.57,
+"tempo": 74,
+"low250": 0.98,
+"hi4k": 0.0,
+"dur": 86
+},
+"/tmp/lib/music/freepd/Sciencenet Theme.mp3": {
+"key": "C",
+"kc": 0.88,
+"tempo": 112,
+"low250": 0.45,
+"hi4k": 0.031,
+"dur": 44
+},
+"/tmp/lib/music/freepd/Creepy Comedy.mp3": {
+"key": "Dm",
+"kc": 0.81,
+"tempo": 112,
+"low250": 0.52,
+"hi4k": 0.005,
+"dur": 146
+},
+"/tmp/lib/music/freepd/Silly Boy.mp3": {
+"key": "C",
+"kc": 0.47,
+"tempo": 103,
+"low250": 0.72,
+"hi4k": 0.037,
+"dur": 96
+},
+"/tmp/lib/music/freepd/Urban Confused Mystery.mp3": {
+"key": "Fm",
+"kc": 0.65,
+"tempo": 81,
+"low250": 0.93,
+"hi4k": 0.007,
+"dur": 167
+},
+"/tmp/lib/music/freepd/Travelers Notebook.mp3": {
+"key": "G",
+"kc": 0.52,
+"tempo": 123,
+"low250": 0.82,
+"hi4k": 0.0,
+"dur": 123
+},
+"/tmp/lib/music/freepd/Patron Saint of Heists.mp3": {
+"key": "Cm",
+"kc": 0.79,
+"tempo": 172,
+"low250": 0.73,
+"hi4k": 0.005,
+"dur": 187
+},
+"/tmp/lib/music/freepd/Murder On The Bayou.mp3": {
+"key": "D",
+"kc": 0.79,
+"tempo": 74,
+"low250": 0.51,
+"hi4k": 0.005,
+"dur": 128
+},
+"/tmp/lib/music/freepd/Comic Game Loop - Mischief.mp3": {
+"key": "Cm",
+"kc": 0.38,
+"tempo": 89,
+"low250": 0.3,
+"hi4k": 0.002,
+"dur": 43
+},
+"/tmp/lib/music/freepd/Dreams of Vain.mp3": {
+"key": "C",
+"kc": 0.81,
+"tempo": 99,
+"low250": 0.73,
+"hi4k": 0.001,
+"dur": 97
+},
+"/tmp/lib/music/freepd/Magic in the Garden.mp3": {
+"key": "G",
+"kc": 0.78,
+"tempo": 99,
+"low250": 0.42,
+"hi4k": 0.0,
+"dur": 140
+},
+"/tmp/lib/music/freepd/Pickled Pink.mp3": {
+"key": "G",
+"kc": 0.78,
+"tempo": 99,
+"low250": 0.69,
+"hi4k": 0.005,
+"dur": 179
+},
+"/tmp/lib/music/freepd/Night in the Castle.mp3": {
+"key": "G",
+"kc": 0.73,
+"tempo": 144,
+"low250": 0.04,
+"hi4k": 0.003,
+"dur": 189
+},
+"/tmp/lib/music/freepd/From Page to Practice.mp3": {
+"key": "A",
+"kc": 0.89,
+"tempo": 161,
+"low250": 0.07,
+"hi4k": 0.001,
+"dur": 137
+},
+"/tmp/lib/music/freepd/Asking Questions.mp3": {
+"key": "C",
+"kc": 0.73,
+"tempo": 117,
+"low250": 0.54,
+"hi4k": 0.0,
+"dur": 104
+},
+"/tmp/lib/music/freepd/Brewing Potions.mp3": {
+"key": "C#m",
+"kc": 0.65,
+"tempo": 99,
+"low250": 0.27,
+"hi4k": 0.004,
+"dur": 94
+},
+"/tmp/lib/music/freepd/Going Bananas.mp3": {
+"key": "C",
+"kc": 0.82,
+"tempo": 129,
+"low250": 0.45,
+"hi4k": 0.019,
+"dur": 141
+},
+"/tmp/lib/music/freepd/Painting Room.mp3": {
+"key": "D",
+"kc": 0.87,
+"tempo": 152,
+"low250": 0.33,
+"hi4k": 0.0,
+"dur": 106
+},
+"/tmp/lib/music/freepd/Spring Chicken.mp3": {
+"key": "C",
+"kc": 0.9,
+"tempo": 86,
+"low250": 0.36,
+"hi4k": 0.008,
+"dur": 167
+},
+"/tmp/lib/music/freepd/Foam Rubber.mp3": {
+"key": "Bm",
+"kc": 0.7,
+"tempo": 86,
+"low250": 0.64,
+"hi4k": 0.001,
+"dur": 153
+},
+"/tmp/lib/music/freepd/Holiday Weasel.mp3": {
+"key": "Gm",
+"kc": 0.66,
+"tempo": 144,
+"low250": 0.41,
+"hi4k": 0.016,
+"dur": 88
+},
+"/tmp/lib/music/freepd/Circus of Freaks.mp3": {
+"key": "C",
+"kc": 0.86,
+"tempo": 86,
+"low250": 0.27,
+"hi4k": 0.018,
+"dur": 56
+},
+"/tmp/lib/music/freepd/Lurking Sloth.mp3": {
+"key": "E",
+"kc": 0.67,
+"tempo": 117,
+"low250": 0.59,
+"hi4k": 0.0,
+"dur": 158
+},
+"/tmp/lib/music/freepd/Forest Frolic Loop.mp3": {
+"key": "Eb",
+"kc": 0.65,
+"tempo": 103,
+"low250": 0.62,
+"hi4k": 0.005,
+"dur": 37
+},
+"/tmp/lib/music/freepd/Bass Meant Jazz.mp3": {
+"key": "Bbm",
+"kc": 0.47,
+"tempo": 123,
+"low250": 0.92,
+"hi4k": 0.0,
+"dur": 280
+},
+"/tmp/lib/music/freepd/Baltic Levity.mp3": {
+"key": "C",
+"kc": 0.73,
+"tempo": 89,
+"low250": 0.02,
+"hi4k": 0.011,
+"dur": 50
+},
+"/tmp/lib/music/freepd/Witch Waltz.mp3": {
+"key": "Fm",
+"kc": 0.53,
+"tempo": 96,
+"low250": 0.59,
+"hi4k": 0.001,
+"dur": 186
+},
+"/tmp/lib/music/freepd/Fake It Til You Fake It.mp3": {
+"key": "Bbm",
+"kc": 0.35,
+"tempo": 70,
+"low250": 0.88,
+"hi4k": 0.0,
+"dur": 174
+},
+"/tmp/lib/music/freepd/Stunted Adventure.mp3": {
+"key": "F",
+"kc": 0.63,
+"tempo": 136,
+"low250": 0.26,
+"hi4k": 0.003,
+"dur": 70
+},
+"/tmp/lib/music/freepd/Dopey Stroll Loop.mp3": {
+"key": "C",
+"kc": 0.58,
+"tempo": 86,
+"low250": 0.98,
+"hi4k": 0.004,
+"dur": 23
+},
+"/tmp/lib/music/freepd/Fenster's Explanation.mp3": {
+"key": "G",
+"kc": 0.48,
+"tempo": 108,
+"low250": 0.52,
+"hi4k": 0.006,
+"dur": 171
+},
+"/tmp/lib/music/freepd/Slice of Life.mp3": {
+"key": "D",
+"kc": 0.74,
+"tempo": 144,
+"low250": 0.46,
+"hi4k": 0.0,
+"dur": 141
+},
+"/tmp/lib/music/freepd/Organ Filler.mp3": {
+"key": "C",
+"kc": 0.71,
+"tempo": 108,
+"low250": 0.29,
+"hi4k": 0.029,
+"dur": 90
+},
+"/tmp/lib/music/freepd/Inventing Flight.mp3": {
+"key": "Em",
+"kc": 0.76,
+"tempo": 144,
+"low250": 0.57,
+"hi4k": 0.001,
+"dur": 142
+},
+"/tmp/lib/music/freepd/Llama in Pajama.mp3": {
+"key": "Bm",
+"kc": 0.53,
+"tempo": 117,
+"low250": 0.51,
+"hi4k": 0.007,
+"dur": 97
+},
+"/tmp/lib/music/freepd/Advertime.mp3": {
+"key": "C",
+"kc": 0.9,
+"tempo": 60,
+"low250": 0.66,
+"hi4k": 0.001,
+"dur": 134
+},
+"/tmp/lib/music/freepd/Desert Fox Underscore.mp3": {
+"key": "C",
+"kc": 0.6,
+"tempo": 81,
+"low250": 0.78,
+"hi4k": 0.001,
+"dur": 133
+},
+"/tmp/lib/music/freepd/Le Baguette.mp3": {
+"key": "Bm",
+"kc": 0.77,
+"tempo": 89,
+"low250": 0.54,
+"hi4k": 0.012,
+"dur": 54
+},
+"/tmp/lib/music/freepd/Hold on a Sec.mp3": {
+"key": "Bb",
+"kc": 0.75,
+"tempo": 185,
+"low250": 0.79,
+"hi4k": 0.005,
+"dur": 126
+},
+"/tmp/lib/music/freepd/Managing Mischief.mp3": {
+"key": "G",
+"kc": 0.46,
+"tempo": 117,
+"low250": 0.55,
+"hi4k": 0.013,
+"dur": 164
+},
+"/tmp/lib/music/freepd/Horror Mytery.mp3": {
+"key": "Cm",
+"kc": 0.57,
+"tempo": 117,
+"low250": 0.84,
+"hi4k": 0.0,
+"dur": 124
+},
+"/tmp/lib/music/freepd/Hidden Truth.mp3": {
+"key": "D",
+"kc": 0.71,
+"tempo": 55,
+"low250": 0.81,
+"hi4k": 0.0,
+"dur": 99
+},
+"/tmp/lib/music/freepd/Coy Koi.mp3": {
+"key": "F#m",
+"kc": 0.78,
+"tempo": 161,
+"low250": 0.25,
+"hi4k": 0.012,
+"dur": 48
+},
+"/tmp/lib/music/freepd/Phantom Foxtrot.mp3": {
+"key": "Cm",
+"kc": 0.7,
+"tempo": 89,
+"low250": 0.89,
+"hi4k": 0.019,
+"dur": 133
+},
+"/tmp/lib/music/freepd/Windy Old Weather.mp3": {
+"key": "G",
+"kc": 0.86,
+"tempo": 96,
+"low250": 0.03,
+"hi4k": 0.033,
+"dur": 91
+},
+"/tmp/lib/music/freepd/Royal Coupling.mp3": {
+"key": "C",
+"kc": 0.87,
+"tempo": 123,
+"low250": 0.44,
+"hi4k": 0.0,
+"dur": 134
+},
+"/tmp/lib/music/freepd/Footsteps in the Attic.mp3": {
+"key": "F#",
+"kc": 0.57,
+"tempo": 112,
+"low250": 0.54,
+"hi4k": 0.003,
+"dur": 62
+},
+"/tmp/lib/music/freepd/Dancing at the Inn.mp3": {
+"key": "Gm",
+"kc": 0.54,
+"tempo": 76,
+"low250": 0.58,
+"hi4k": 0.04,
+"dur": 158
+},
+"/tmp/lib/music/freepd/Level of incomeptence.mp3": {
+"key": "Em",
+"kc": 0.65,
+"tempo": 117,
+"low250": 0.37,
+"hi4k": 0.017,
+"dur": 184
+},
+"/tmp/lib/music/freepd/Stereotype News.mp3": {
+"key": "G",
+"kc": 0.71,
+"tempo": 129,
+"low250": 0.63,
+"hi4k": 0.004,
+"dur": 66
+},
+"/tmp/lib/music/freepd/Fancy Family.mp3": {
+"key": "Em",
+"kc": 0.66,
+"tempo": 152,
+"low250": 0.58,
+"hi4k": 0.022,
+"dur": 76
+},
+"/tmp/lib/music/freepd/Mallet Chaos.mp3": {
+"key": "Eb",
+"kc": 0.42,
+"tempo": 99,
+"low250": 0.82,
+"hi4k": 0.001,
+"dur": 240
+},
+"/tmp/lib/music/opengameart/bashing_the_bishop.mp3": {
+"key": "E",
+"kc": 0.35,
+"tempo": 123,
+"low250": 0.9,
+"hi4k": 0.003,
+"dur": 54
+},
+"/tmp/lib/music/opengameart/quirky_jazz.mp3": {
+"key": "Cm",
+"kc": 0.77,
+"tempo": 123,
+"low250": 0.92,
+"hi4k": 0.001,
+"dur": 511
+},
+"/tmp/lib/music/opengameart/detective_cucumber.mp3": {
+"key": "F#m",
+"kc": 0.33,
+"tempo": 89,
+"low250": 0.82,
+"hi4k": 0.039,
+"dur": 77
+},
+"/tmp/lib/music/opengameart/quirky_vendor_theme.mp3": {
+"key": "F",
+"kc": 0.67,
+"tempo": 136,
+"low250": 0.81,
+"hi4k": 0.015,
+"dur": 14
+},
+"/tmp/lib/music/opengameart/deliberate_concealment.ogg": {
+"key": "Ab",
+"kc": 0.53,
+"tempo": 103,
+"low250": 0.65,
+"hi4k": 0.007,
+"dur": 157
+},
+"/tmp/lib/music/opengameart/harpsichord_flurry.ogg": {
+"key": "C",
+"kc": 0.62,
+"tempo": 117,
+"low250": 0.74,
+"hi4k": 0.069,
+"dur": 230
+},
+"/tmp/lib/music/opengameart/recorder_jam.mp3": {
+"key": "Dm",
+"kc": 0.84,
+"tempo": 117,
+"low250": 0.21,
+"hi4k": 0.011,
+"dur": 32
+},
+"/tmp/lib/music/opengameart/catch_me_if_you_can.mp3": {
+"key": "G",
+"kc": 0.38,
+"tempo": 161,
+"low250": 0.67,
+"hi4k": 0.046,
+"dur": 152
+},
+"/tmp/lib/music/opengameart/the_fridge_is_hungry.ogg": {
+"key": "C",
+"kc": 0.56,
+"tempo": 117,
+"low250": 0.91,
+"hi4k": 0.001,
+"dur": 189
+},
+"/tmp/lib/music/opengameart/mystery_exploration.mp3": {
+"key": "C",
+"kc": 0.8,
+"tempo": 96,
+"low250": 0.51,
+"hi4k": 0.009,
+"dur": 38
+},
+"/tmp/lib/music/opengameart/acoustic_comedy.mp3": {
+"key": "A",
+"kc": 0.64,
+"tempo": 96,
+"low250": 0.79,
+"hi4k": 0.011,
+"dur": 90
+}
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narrator voice match</title>
+<meta name="claude:search" content="A listening and measurement page comparing four narrator voiceover takes of the same script line. It shows a table of pitch, pauses, tone and compression against a reference narrator and recommends one option. Like an audio A/B test sheet.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain test sheet, finding first
+   IDEA: a studio A/B listening sheet
+   PICTURE: the four players, large, at the top
+   COLOUR and TYPE: ice ground, ink, one pink accent; Space Grotesk + Inter
+   LAYOUT: finding, players, numbers, options */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f8);--card:light-dark(#fff,#0c3242);--mute:light-dark(#3d5b66,#9cc0cc);--hot:#ff2e7e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+h1,h2{font-family:"Space Grotesk",sans-serif;font-weight:500;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px);margin:0 0 12px}h2{font-size:24px;margin:32px 0 10px}
+p{max-width:70ch}.mute{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}
+.take{background:var(--card);border-radius:14px;padding:16px}
+.take.rec{outline:3px solid var(--hot)}
+.take h3{margin:0 0 4px;font-size:17px}.take audio{width:100%;margin-top:10px}
+.tag{display:inline-block;background:var(--hot);color:#fff;border-radius:99px;padding:1px 10px;font-size:13px;margin-bottom:6px}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+.scroll{overflow-x:auto}
+li{margin:6px 0;max-width:75ch}
+</style></head><body>
+<div class="band">
+<h1>Rick's narrator is a higher, darker, pause-free read than our Drew</h1>
+<p>No library voice matched him exactly: I voice-printed 3,467 male English ElevenLabs voices against three of his videos. The closest is <b>Haseeb (Social Media &amp; App)</b>. With a Rick-style finishing chain it scores 0.56 against Rick, versus 0.39 for Drew. A true same-voice match scores about 0.69 on this test, so Rick's voice is probably private or outside what I can list.</p>
+<p class="mute">All four takes read the same opening of our Reykjavik script. Rick's own audio is not on this page. Compare by ear with <a href="https://www.youtube.com/@RicksClips3000">his channel</a>.</p>
+<div class="grid">
+<div class="take"><h3>1. Drew, as now</h3><div class="mute">Our current narrator, raw.</div><audio controls preload="none" src="drew_raw.mp3"></audio></div>
+<div class="take"><h3>2. Drew + Rick chain</h3><div class="mute">Same voice: pauses tightened, matched EQ, heavy compression. Costs no credits.</div><audio controls preload="none" src="drew_rick.mp3"></audio></div>
+<div class="take"><h3>3. Haseeb, raw</h3><div class="mute">The closest library voice, eleven_v4, same tags.</div><audio controls preload="none" src="has_raw.mp3"></audio></div>
+<div class="take rec"><span class="tag">Recommended</span><h3>4. Haseeb + Rick chain</h3><div class="mute">Pitched down 1 semitone, sped up 5%, pauses tightened, matched EQ, compressed.</div><audio controls preload="none" src="has_rick_t.mp3"></audio></div>
+</div>
+
+<h2>What was measured</h2>
+<div class="scroll"><table>
+<thead><tr><th>Measure</th><th>Rick (3 videos)</th><th>Drew now</th><th>Drew + chain</th><th>Haseeb + chain</th></tr></thead>
+<tbody>
+<tr><td>Voice-print similarity to Rick</td><td>0.93-0.96</td><td>0.39</td><td>0.39</td><td>0.56</td></tr>
+<tr><td>Median pitch</td><td>173-204 Hz</td><td>163 Hz</td><td>170 Hz</td><td>196 Hz</td></tr>
+<tr><td>Words per second</td><td>3.55-3.73</td><td>3.57</td><td>3.77</td><td>3.42</td></tr>
+<tr><td>Pauses of 0.3 s or more, per minute</td><td>0</td><td>22</td><td>0</td><td>0</td></tr>
+<tr><td>Share of time silent</td><td>1-6%</td><td>19%</td><td>0%</td><td>0%</td></tr>
+<tr><td>Bass (80-250 Hz) vs mids</td><td>+7 to +8 dB</td><td>+3.5 dB</td><td>+7.6 dB</td><td>+6.6 dB</td></tr>
+<tr><td>Edge (2-4 kHz) vs mids</td><td>-17 to -18 dB</td><td>-11.5 dB</td><td>-15.7 dB</td><td>-15.5 dB</td></tr>
+<tr><td>Peak-to-average (compression)</td><td>14.6-14.9 dB</td><td>21.0 dB</td><td>13.4 dB</td><td>12.7 dB</td></tr>
+</tbody></table></div>
+<p class="mute">Rick's voice was separated from his music with an AI stem splitter. Running the same splitter on our own mix moved our numbers by less than 1 dB and 3 Hz, so the differences are real.</p>
+
+<h2>Options</h2>
+<ul>
+<li><b>A. Haseeb + Rick chain (recommended).</b> This is the closest timbre found, and the chain closes the pitch, pause, tone and compression gaps. Each future voiceover costs the same credits as Drew. One check is still open: some of his reads go very high (top pitch 380 Hz vs Rick's 320 Hz), so I would add a calmer tag on the doubter line.</li>
+<li><b>B. Keep Drew and add the Rick chain.</b> No voice change and no credits. It fixes the pauses, tone and compression, but the timbre stays different (0.39).</li>
+<li><b>C. Design a new voice to Rick's measured profile.</b> ElevenLabs Voice Design gives 3 previews for a few hundred credits. It could land closer than Haseeb, or not. I would try it only if A still sounds wrong to you.</li>
+</ul>
+<p class="mute">Training a clone on Rick's videos is not an option I'll take: if his narrator is someone's private custom voice, that would copy their voice without permission. Generation so far used 700 ElevenLabs credits.</p>
+</div>
+</body></html>

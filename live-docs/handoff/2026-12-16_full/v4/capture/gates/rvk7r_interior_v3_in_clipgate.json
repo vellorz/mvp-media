@@ -1,0 +1,54 @@
+{
+ "fails": [
+  {
+   "kind": "GRIP",
+   "shot": "S10",
+   "frame": 619,
+   "who": "G_journal",
+   "val": 0.169,
+   "msg": "moving prop not in a hand",
+   "to": 629
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S10",
+   "frame": 678,
+   "who": "S10_printer_h31",
+   "val": 0.173,
+   "msg": "single-frame hand jump",
+   "to": 679
+  }
+ ],
+ "notes": [
+  {
+   "shot": "S09",
+   "bob_hw": {
+    "S09_printer": 0.015
+   }
+  },
+  {
+   "shot": "S10",
+   "bob_hw": {
+    "S10_printer": 0.008
+   }
+  },
+  {
+   "shot": "S15",
+   "bob_hw": {
+    "S15_girl": 0.006,
+    "S15_kid": 0.008,
+    "S15_teen": 0.014
+   }
+  }
+ ],
+ "tol": {
+  "TOL_IN": 0.02,
+  "TOL_GAP": 0.015,
+  "TOL_SEAT": 0.04,
+  "TOL_GRIP": 0.09,
+  "TOL_JUMP": 0.035,
+  "BOBMAX": 0.1,
+  "TOL_CAMP": 0.08,
+  "TOL_CAMA": 2.5
+ }
+}

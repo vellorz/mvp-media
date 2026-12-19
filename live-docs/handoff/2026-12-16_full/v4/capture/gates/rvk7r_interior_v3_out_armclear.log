@@ -1,0 +1,13 @@
+ARMCLEAR_SHOT S09 534 588 4 arms
+ARMCLEAR_SHOT S10 582 696 2 arms
+ARMCLEAR S10 S10_printer -1 behind G_journal f608-642 2 frames, worst 0.082 m
+ARMCLEAR S10 S10_printer 1 behind G_journal f608-678 9 frames, worst 0.276 m
+ARMCLEAR_SHOT S15 893 1015 8 arms
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/final/rvk7r_interior_v3_fix.blend"
+Info: Total files 1222 | Changed 348 | Failed 0
+ARMCLEAR arms 2
+Info: Saved "ac_unused.blend"
+ARMCLEAR_OK /tmp/ac_unused.blend
+
+Blender quit

@@ -1,0 +1,51 @@
+pop_click	mouth pop	1.5	6
+pop_click	pop	1	6
+pop_click	bubble pop	1.5	4
+pop_click	cork pop	2	2
+whoosh	whoosh	2	8
+whoosh	swish	1.5	5
+whoosh	swoosh	2	4
+impact_thud	thud	2	6
+impact_thud	body fall	3	4
+impact_thud	cartoon fall impact	3	3
+paper_book	paper slide	3	3
+paper_book	book close	2	3
+paper_book	page turn	3	4
+paper_book	paper crumple	3	3
+paper_book	book drop	2	3
+footstep	footsteps walking	6	5
+footstep	footstep shoe	2	4
+footstep	footsteps running	6	3
+footstep	tiptoe	6	2
+door	door open close	5	5
+door	door knock	3	4
+door	door slam	3	3
+door	door creak	4	3
+door	doorbell	4	2
+coin_cash	cash register	3	5
+coin_cash	coin drop	2	4
+coin_cash	coins	3	4
+coin_cash	cha-ching	3	2
+crowd	crowd murmur	40	4
+crowd	crowd cheer	10	5
+crowd	crowd gasp	4	3
+crowd	crowd laugh	8	3
+crowd	crowd aww	5	2
+cartoon_accent	boing	2	5
+cartoon_accent	slide whistle	3	6
+cartoon_accent	pluck	1.5	4
+cartoon_accent	cartoon	2	5
+cartoon_accent	kazoo	2	2
+stinger	chime	3	4
+stinger	harp glissando	4	4
+stinger	orchestra hit	3	4
+stinger	woodblock	1.5	4
+stinger	brass hit	3	3
+stinger	bell ding	3	3
+stinger	magic sparkle	3	3
+stinger	xylophone	2	3
+ambience_room_street_wind	room tone	90	4
+ambience_room_street_wind	city street ambience	90	4
+ambience_room_street_wind	wind	90	4
+ambience_room_street_wind	office ambience	90	3
+ambience_room_street_wind	park birds ambience	90	3

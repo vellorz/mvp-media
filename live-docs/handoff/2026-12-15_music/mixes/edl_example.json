@@ -1,0 +1,6 @@
+{"fps": 30, "seed": 7, "video_t0": 5.9, "clips": [
+ {"id": "S04a", "t0": 10.40, "speed": 1.5, "actions": [{"t": 1.14, "kind": "put_down", "what": "stack of books"}]},
+ {"id": "S06a", "t0": 14.60, "speed": 1.4, "actions": [{"t": 0.46, "kind": "face_swap"}, {"t": 1.55, "kind": "face_swap"}]},
+ {"id": "S08a", "t0": 20.50, "speed": 1.5, "actions": [{"t": 0.69, "kind": "pop_in", "what": "journal"}]},
+ {"id": "S10a", "t0": 26.80, "speed": 1.5, "actions": [{"t": 0.48, "kind": "page"}]}
+]}

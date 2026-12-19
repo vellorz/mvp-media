@@ -1,0 +1,10 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/rvk7n_nightx_v3.blend"
+Warning: File written by newer Blender binary (402.68), expect loss of data!
+Error: Unable to pack file, source path '/home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf' not found
+Error: Unable to pack file, source path '/home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf' not found
+WARN (bke.data_transfer): source/blender/blenkernel/intern/vfont.cc:301 vfont_get_data: Font file doesn't exist: /home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf
+LIMBREAD hits []
+LIMBREAD_PASS 0 gates/rvk7n_nightx_v3_in_limbread.json
+
+Blender quit

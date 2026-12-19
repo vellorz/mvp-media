@@ -1,0 +1,2074 @@
+{
+ "meta": {
+  "video": "22_i4hYq1oSXTg.mp4",
+  "fps": 30,
+  "res": "1080x1920",
+  "frame_index": "0-based decoded",
+  "shot_main": {
+   "frames": "146-176 (dissolve in 142-146, dissolve out 175-180)",
+   "subject": "palanquin-bearer soldier (helmet, yellow tunic) walking screen-right in 3/4 view, camera trucking with him"
+  },
+  "summary": {
+   "HW_px": "153 at f156 (MEASURED edge-to-edge 466->619); grows 0.98->1.06x over shot (camera dolly-in, MEASURED by template scale)",
+   "step_period_frames": "16 (MEASURED: near-leg lift f158 -> far-leg lift f174; far-leg contact ~f149 -> near-leg contact ~f165)",
+   "cycle_frames": "32 (INFERRED = 2 steps), 1.07 s",
+   "swing_frames": "~7 (near leg off f158, down f164-165, MEASURED)",
+   "stance_frames": "~25 (INFERRED: 32-7); double support ~9 frames per step (f149-157, MEASURED)",
+   "floor_speed_px_per_frame": "8.3-11.6 screen-left at foot depth (MEASURED phase-correlation y1450-1650)",
+   "walker_speed_rel_ground": "~8.8-9.4 px/frame = ~0.06 HW/frame = ~1.8 HW/s (MEASURED/derived)",
+   "step_length": "~140 px = ~0.9 HW; stride ~280 px = ~1.8 HW (MEASURED from near-foot plant f157 x418 -> f167 x613 plus floor drift)",
+   "leg_visible_len": "hem->foot ~98 px vertical, ~116 px along line = 0.64-0.76 HW (MEASURED f156)",
+   "hip_spacing": "legs leave skirt hem 50-90 px apart = 0.35-0.6 HW (MEASURED)",
+   "head_bob": "peak-to-trough ~18-22 px = 0.12-0.14 HW, once per step; HIGH at/after passing-to-contact (f149, f162-165), LOW at max leg spread just before toe-off (f157, f173) (MEASURED face y, detrended)",
+   "torso": "rigid card, upright, tilt 0+/-2 deg, no lean/roll/sway; moves only with bob (MEASURED)",
+   "feet": "tiny forward-pointing stubs 15-37 px long (0.1-0.25 HW), always pointing direction of travel (MEASURED heel->toe x span)",
+   "foot_lift": "max ~15-25 px = 0.1-0.15 HW (MEASURED/INFERRED vs stance y)",
+   "knees": "stance legs straight (~165-178 deg); swing leg bends clearly at passing f160-163 (INFERRED ~100-130 deg from visual)",
+   "arms": "not visible on this bearer; in the front-walk shot the arm/hand is a fixed shape on the chest \u2014 no arm swing at all in video 22 (MEASURED visually)",
+   "facing": "head and body turned 3/4 toward travel direction (screen right) (MEASURED visually)",
+   "drawing": "legs redrawn every frame (on ones); head is the same drawing throughout (template match 0.95-0.97)"
+  },
+  "second_walk": {
+   "frames": "103-141",
+   "subject": "lead soldier walking TOWARD camera (front view), camera dolly",
+   "step_period": "~13-14 frames (MEASURED: double-support/leg swaps at ~f115 and ~f128-129)",
+   "leg_pattern": "one leg vertical & straight under body, other leg lifted with shin folded back so only a short stub + foot shows; no wide scissor",
+   "lateral_foot_spacing": "~76 px at f115 = ~0.55 HW (HW ~140 INFERRED)",
+   "arms": "hand fixed on chest, no swing",
+   "head": "no side-to-side sway (face x drift <8 px over 38 frames)"
+  },
+  "other_scanned": "All 2005 frames overviewed every 10 frames: no side-on across-frame walk in video 22. Other motion: f700-750 characters shuffle/reach (not a walk cycle), f1180-1210 army charge (legs hidden in grass)."
+ },
+ "frames": [
+  {
+   "frame": 147,
+   "face_marker_xy": [
+    562.0,
+    1239.0
+   ],
+   "head_centre_xy_est": [
+    544.0,
+    1218.0
+   ],
+   "head_scale_vs_f156": 0.98,
+   "HW_px_est": 150,
+   "hem_y": 1497,
+   "torso_marker_xy": [
+    532,
+    1422
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     537,
+     1505
+    ],
+    "knee": [
+     518,
+     1508
+    ],
+    "ankle": [
+     496,
+     1604
+    ],
+    "foot": [
+     506,
+     1618
+    ],
+    "heel_x": 488,
+    "toe_x": 525,
+    "knee_dev_px": 15.9,
+    "knee_angle": 112.7,
+    "area": 1486
+   },
+   "legB_far": {
+    "hip": [
+     573,
+     1531
+    ],
+    "knee": [
+     572,
+     1540
+    ],
+    "ankle": [
+     563,
+     1570
+    ],
+    "foot": [
+     576,
+     1582
+    ],
+    "heel_x": 562,
+    "toe_x": 586,
+    "knee_dev_px": 1.5,
+    "knee_angle": 167.7,
+    "area": 481
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "landing (B contact ~f149)",
+   "floor_dx_px_per_frame_at_feet": -10.0,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 148,
+   "face_marker_xy": [
+    562.0,
+    1238.0
+   ],
+   "head_centre_xy_est": [
+    544.0,
+    1217.0
+   ],
+   "head_scale_vs_f156": 0.98,
+   "HW_px_est": 150,
+   "hem_y": 1497,
+   "torso_marker_xy": [
+    534,
+    1422
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     538,
+     1505
+    ],
+    "knee": [
+     510,
+     1508
+    ],
+    "ankle": [
+     486,
+     1604
+    ],
+    "foot": [
+     496,
+     1618
+    ],
+    "heel_x": 478,
+    "toe_x": 515,
+    "knee_dev_px": 22.9,
+    "knee_angle": 110.8,
+    "area": 1547
+   },
+   "legB_far": {
+    "hip": [
+     585,
+     1507
+    ],
+    "knee": [
+     590,
+     1576
+    ],
+    "ankle": [
+     593,
+     1582
+    ],
+    "foot": [
+     605,
+     1594
+    ],
+    "heel_x": 588,
+    "toe_x": 616,
+    "knee_dev_px": 2.3,
+    "knee_angle": 157.8,
+    "area": 851
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "landing (B contact ~f149)",
+   "floor_dx_px_per_frame_at_feet": -8.3,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 149,
+   "face_marker_xy": [
+    562.0,
+    1237.0
+   ],
+   "head_centre_xy_est": [
+    544.0,
+    1216.0
+   ],
+   "head_scale_vs_f156": 0.98,
+   "HW_px_est": 150,
+   "hem_y": 1499,
+   "torso_marker_xy": [
+    534,
+    1424
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     507,
+     1507
+    ],
+    "knee": [
+     476,
+     1603
+    ],
+    "ankle": [
+     480,
+     1606
+    ],
+    "foot": [
+     486,
+     1619
+    ],
+    "heel_x": 467,
+    "toe_x": 505,
+    "knee_dev_px": 4.6,
+    "knee_angle": 109.1,
+    "area": 1422
+   },
+   "legB_far": {
+    "hip": [
+     575,
+     1507
+    ],
+    "knee": [
+     588,
+     1537
+    ],
+    "ankle": [
+     606,
+     1585
+    ],
+    "foot": [
+     620,
+     1599
+    ],
+    "heel_x": 603,
+    "toe_x": 634,
+    "knee_dev_px": 1.4,
+    "knee_angle": 175.9,
+    "area": 992
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -11.4,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 150,
+   "face_marker_xy": [
+    562.0,
+    1239.0
+   ],
+   "head_centre_xy_est": [
+    544.0,
+    1218.0
+   ],
+   "head_scale_vs_f156": 0.98,
+   "HW_px_est": 150,
+   "hem_y": 1504,
+   "torso_marker_xy": [
+    533,
+    1428
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     507,
+     1512
+    ],
+    "knee": [
+     498,
+     1542
+    ],
+    "ankle": [
+     466,
+     1605
+    ],
+    "foot": [
+     475,
+     1619
+    ],
+    "heel_x": 456,
+    "toe_x": 494,
+    "knee_dev_px": 4.4,
+    "knee_angle": 168.3,
+    "area": 1377
+   },
+   "legB_far": {
+    "hip": [
+     567,
+     1512
+    ],
+    "knee": [
+     574,
+     1527
+    ],
+    "ankle": [
+     610,
+     1587
+    ],
+    "foot": [
+     625,
+     1600
+    ],
+    "heel_x": 609,
+    "toe_x": 642,
+    "knee_dev_px": 1.4,
+    "knee_angle": 173.8,
+    "area": 1048
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -11.5,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 151,
+   "face_marker_xy": [
+    562.0,
+    1244.0
+   ],
+   "head_centre_xy_est": [
+    544.0,
+    1223.0
+   ],
+   "head_scale_vs_f156": 0.98,
+   "HW_px_est": 150,
+   "hem_y": 1511,
+   "torso_marker_xy": [
+    533,
+    1435
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     533,
+     1519
+    ],
+    "knee": [
+     507,
+     1522
+    ],
+    "ankle": [
+     456,
+     1606
+    ],
+    "foot": [
+     466,
+     1619
+    ],
+    "heel_x": 446,
+    "toe_x": 483,
+    "knee_dev_px": 17.5,
+    "knee_angle": 127.9,
+    "area": 1502
+   },
+   "legB_far": {
+    "hip": [
+     570,
+     1519
+    ],
+    "knee": [
+     577,
+     1534
+    ],
+    "ankle": [
+     613,
+     1591
+    ],
+    "foot": [
+     625,
+     1604
+    ],
+    "heel_x": 610,
+    "toe_x": 645,
+    "knee_dev_px": 1.7,
+    "knee_angle": 172.7,
+    "area": 1013
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -11.6,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 152,
+   "face_marker_xy": [
+    562.0,
+    1245.0
+   ],
+   "head_centre_xy_est": [
+    544.0,
+    1224.0
+   ],
+   "head_scale_vs_f156": 0.98,
+   "HW_px_est": 150,
+   "hem_y": 1515,
+   "torso_marker_xy": [
+    533,
+    1439
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     504,
+     1523
+    ],
+    "knee": [
+     488,
+     1556
+    ],
+    "ankle": [
+     446,
+     1607
+    ],
+    "foot": [
+     456,
+     1619
+    ],
+    "heel_x": 436,
+    "toe_x": 473,
+    "knee_dev_px": 5.9,
+    "knee_angle": 165.6,
+    "area": 1363
+   },
+   "legB_far": {
+    "hip": [
+     569,
+     1523
+    ],
+    "knee": [
+     606,
+     1586
+    ],
+    "ankle": [
+     612,
+     1592
+    ],
+    "foot": [
+     623,
+     1605
+    ],
+    "heel_x": 608,
+    "toe_x": 644,
+    "knee_dev_px": 2.4,
+    "knee_angle": 162.7,
+    "area": 959
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -11.4,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 153,
+   "face_marker_xy": [
+    561.0,
+    1246.0
+   ],
+   "head_centre_xy_est": [
+    543.0,
+    1225.0
+   ],
+   "head_scale_vs_f156": 0.98,
+   "HW_px_est": 150,
+   "hem_y": 1515,
+   "torso_marker_xy": [
+    534,
+    1440
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     528,
+     1523
+    ],
+    "knee": [
+     497,
+     1529
+    ],
+    "ankle": [
+     440,
+     1610
+    ],
+    "foot": [
+     451,
+     1622
+    ],
+    "heel_x": 433,
+    "toe_x": 462,
+    "knee_dev_px": 17.6,
+    "knee_angle": 135.8,
+    "area": 1541
+   },
+   "legB_far": {
+    "hip": [
+     566,
+     1523
+    ],
+    "knee": [
+     603,
+     1592
+    ],
+    "ankle": [
+     630,
+     1595
+    ],
+    "foot": [
+     619,
+     1608
+    ],
+    "heel_x": 605,
+    "toe_x": 637,
+    "knee_dev_px": 18.2,
+    "knee_angle": 124.6,
+    "area": 956
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -11.1,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 154,
+   "face_marker_xy": [
+    560.0,
+    1252.0
+   ],
+   "head_centre_xy_est": [
+    542.0,
+    1231.0
+   ],
+   "head_scale_vs_f156": 1.0,
+   "HW_px_est": 153,
+   "hem_y": 1518,
+   "torso_marker_xy": [
+    534,
+    1442
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     494,
+     1526
+    ],
+    "knee": [
+     424,
+     1604
+    ],
+    "ankle": [
+     431,
+     1610
+    ],
+    "foot": [
+     442,
+     1623
+    ],
+    "heel_x": 429,
+    "toe_x": 451,
+    "knee_dev_px": 8.8,
+    "knee_angle": 90.8,
+    "area": 1362
+   },
+   "legB_far": {
+    "hip": [
+     578,
+     1526
+    ],
+    "knee": [
+     590,
+     1559
+    ],
+    "ankle": [
+     600,
+     1598
+    ],
+    "foot": [
+     611,
+     1612
+    ],
+    "heel_x": 598,
+    "toe_x": 631,
+    "knee_dev_px": 2.0,
+    "knee_angle": 173.9,
+    "area": 911
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -10.3,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 155,
+   "face_marker_xy": [
+    560.0,
+    1257.0
+   ],
+   "head_centre_xy_est": [
+    542.0,
+    1236.0
+   ],
+   "head_scale_vs_f156": 1.0,
+   "HW_px_est": 153,
+   "hem_y": 1519,
+   "torso_marker_xy": [
+    535,
+    1444
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     490,
+     1527
+    ],
+    "knee": [
+     418,
+     1599
+    ],
+    "ankle": [
+     425,
+     1611
+    ],
+    "foot": [
+     433,
+     1624
+    ],
+    "heel_x": 421,
+    "toe_x": 440,
+    "knee_dev_px": 12.5,
+    "knee_angle": 106.7,
+    "area": 1378
+   },
+   "legB_far": {
+    "hip": [
+     580,
+     1527
+    ],
+    "knee": [
+     589,
+     1563
+    ],
+    "ankle": [
+     592,
+     1602
+    ],
+    "foot": [
+     601,
+     1616
+    ],
+    "heel_x": 589,
+    "toe_x": 621,
+    "knee_dev_px": 3.1,
+    "knee_angle": 170.6,
+    "area": 910
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -10.3,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 156,
+   "face_marker_xy": [
+    560.0,
+    1260.0
+   ],
+   "head_centre_xy_est": [
+    542.0,
+    1239.0
+   ],
+   "head_scale_vs_f156": 1.0,
+   "HW_px_est": 153,
+   "hem_y": 1519,
+   "torso_marker_xy": [
+    535,
+    1445
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     486,
+     1527
+    ],
+    "knee": [
+     410,
+     1599
+    ],
+    "ankle": [
+     416,
+     1611
+    ],
+    "foot": [
+     424,
+     1625
+    ],
+    "heel_x": 414,
+    "toe_x": 430,
+    "knee_dev_px": 12.7,
+    "knee_angle": 104.9,
+    "area": 1373
+   },
+   "legB_far": {
+    "hip": [
+     579,
+     1527
+    ],
+    "knee": [
+     582,
+     1545
+    ],
+    "ankle": [
+     584,
+     1605
+    ],
+    "foot": [
+     592,
+     1619
+    ],
+    "heel_x": 579,
+    "toe_x": 611,
+    "knee_dev_px": 2.0,
+    "knee_angle": 172.0,
+    "area": 997
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -10.2,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 157,
+   "face_marker_xy": [
+    561.0,
+    1261.0
+   ],
+   "head_centre_xy_est": [
+    543.0,
+    1240.0
+   ],
+   "head_scale_vs_f156": 1.0,
+   "HW_px_est": 153,
+   "hem_y": 1522,
+   "torso_marker_xy": [
+    535,
+    1446
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     484,
+     1530
+    ],
+    "knee": [
+     408,
+     1596
+    ],
+    "ankle": [
+     415,
+     1614
+    ],
+    "foot": [
+     418,
+     1626
+    ],
+    "heel_x": 410,
+    "toe_x": 424,
+    "knee_dev_px": 17.2,
+    "knee_angle": 108.1,
+    "area": 1349
+   },
+   "legB_far": {
+    "hip": [
+     577,
+     1530
+    ],
+    "knee": [
+     579,
+     1548
+    ],
+    "ankle": [
+     574,
+     1608
+    ],
+    "foot": [
+     584,
+     1621
+    ],
+    "heel_x": 569,
+    "toe_x": 602,
+    "knee_dev_px": 2.8,
+    "knee_angle": 168.3,
+    "area": 1028
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -10.2,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 158,
+   "face_marker_xy": [
+    562.0,
+    1259.0
+   ],
+   "head_centre_xy_est": [
+    544.0,
+    1238.0
+   ],
+   "head_scale_vs_f156": 1.0,
+   "HW_px_est": 153,
+   "hem_y": 1525,
+   "torso_marker_xy": [
+    536,
+    1447
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     494,
+     1533
+    ],
+    "knee": [
+     417,
+     1593
+    ],
+    "ankle": [
+     422,
+     1608
+    ],
+    "foot": [
+     428,
+     1622
+    ],
+    "heel_x": 420,
+    "toe_x": 434,
+    "knee_dev_px": 13.7,
+    "knee_angle": 111.2,
+    "area": 1322
+   },
+   "legB_far": {
+    "hip": [
+     573,
+     1533
+    ],
+    "knee": [
+     574,
+     1554
+    ],
+    "ankle": [
+     566,
+     1611
+    ],
+    "foot": [
+     574,
+     1623
+    ],
+    "heel_x": 559,
+    "toe_x": 592,
+    "knee_dev_px": 3.5,
+    "knee_angle": 167.0,
+    "area": 1050
+   },
+   "legs_merged_blob": null,
+   "legA_state": "SWING (lifted)",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -9.9,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 159,
+   "face_marker_xy": [
+    562.0,
+    1257.0
+   ],
+   "head_centre_xy_est": [
+    544.0,
+    1236.0
+   ],
+   "head_scale_vs_f156": 1.02,
+   "HW_px_est": 156,
+   "hem_y": 1525,
+   "torso_marker_xy": [
+    535,
+    1446
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     522,
+     1533
+    ],
+    "knee": [
+     434,
+     1590
+    ],
+    "ankle": [
+     441,
+     1602
+    ],
+    "foot": [
+     448,
+     1615
+    ],
+    "heel_x": 438,
+    "toe_x": 455,
+    "knee_dev_px": 14.0,
+    "knee_angle": 90.8,
+    "area": 1429
+   },
+   "legB_far": {
+    "hip": [
+     570,
+     1533
+    ],
+    "knee": [
+     569,
+     1557
+    ],
+    "ankle": [
+     556,
+     1611
+    ],
+    "foot": [
+     564,
+     1624
+    ],
+    "heel_x": 549,
+    "toe_x": 582,
+    "knee_dev_px": 3.3,
+    "knee_angle": 168.7,
+    "area": 1043
+   },
+   "legs_merged_blob": null,
+   "legA_state": "SWING (lifted)",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -9.9,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 160,
+   "face_marker_xy": [
+    562.0,
+    1255.0
+   ],
+   "head_centre_xy_est": [
+    544.0,
+    1234.0
+   ],
+   "head_scale_vs_f156": 1.02,
+   "HW_px_est": 156,
+   "hem_y": 1523,
+   "torso_marker_xy": [
+    536,
+    1444
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     521,
+     1531
+    ],
+    "knee": [
+     524,
+     1546
+    ],
+    "ankle": [
+     465,
+     1594
+    ],
+    "foot": [
+     476,
+     1608
+    ],
+    "heel_x": 464,
+    "toe_x": 484,
+    "knee_dev_px": 12.6,
+    "knee_angle": 115.4,
+    "area": 1384
+   },
+   "legB_far": {
+    "hip": [
+     564,
+     1531
+    ],
+    "knee": [
+     562,
+     1558
+    ],
+    "ankle": [
+     546,
+     1612
+    ],
+    "foot": [
+     554,
+     1626
+    ],
+    "heel_x": 538,
+    "toe_x": 572,
+    "knee_dev_px": 4.2,
+    "knee_angle": 166.9,
+    "area": 1087
+   },
+   "legs_merged_blob": null,
+   "legA_state": "SWING (lifted)",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.7,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 161,
+   "face_marker_xy": [
+    563.0,
+    1252.0
+   ],
+   "head_centre_xy_est": [
+    545.0,
+    1231.0
+   ],
+   "head_scale_vs_f156": 1.02,
+   "HW_px_est": 156,
+   "hem_y": 1521,
+   "torso_marker_xy": [
+    537,
+    1442
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": null,
+   "legB_far": null,
+   "legs_merged_blob": [
+    {
+     "hip": [
+      533,
+      1529
+     ],
+     "knee": [
+      496,
+      1586
+     ],
+     "ankle": [
+      537,
+      1616
+     ],
+     "foot": [
+      544,
+      1628
+     ],
+     "heel_x": 529,
+     "toe_x": 561,
+     "knee_dev_px": 40.1,
+     "knee_angle": 92.4,
+     "area": 2411
+    }
+   ],
+   "legA_state": "SWING (lifted)",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.7,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 162,
+   "face_marker_xy": [
+    563.0,
+    1250.0
+   ],
+   "head_centre_xy_est": [
+    545.0,
+    1229.0
+   ],
+   "head_scale_vs_f156": 1.02,
+   "HW_px_est": 156,
+   "hem_y": 1519,
+   "torso_marker_xy": [
+    537,
+    1440
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": null,
+   "legB_far": null,
+   "legs_merged_blob": [
+    {
+     "hip": [
+      540,
+      1527
+     ],
+     "knee": [
+      563,
+      1530
+     ],
+     "ankle": [
+      534,
+      1620
+     ],
+     "foot": [
+      530,
+      1634
+     ],
+     "heel_x": 514,
+     "toe_x": 550,
+     "knee_dev_px": 23.6,
+     "knee_angle": 79.7,
+     "area": 2095
+    }
+   ],
+   "legA_state": "SWING (lifted)",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.5,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 163,
+   "face_marker_xy": [
+    564.0,
+    1249.0
+   ],
+   "head_centre_xy_est": [
+    546.0,
+    1228.0
+   ],
+   "head_scale_vs_f156": 1.02,
+   "HW_px_est": 156,
+   "hem_y": 1517,
+   "torso_marker_xy": [
+    539,
+    1439
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     579,
+     1525
+    ],
+    "knee": [
+     564,
+     1603
+    ],
+    "ankle": [
+     566,
+     1612
+    ],
+    "foot": [
+     580,
+     1626
+    ],
+    "heel_x": 561,
+    "toe_x": 592,
+    "knee_dev_px": 3.8,
+    "knee_angle": 153.2,
+    "area": 1218
+   },
+   "legB_far": {
+    "hip": [
+     536,
+     1525
+    ],
+    "knee": [
+     543,
+     1543
+    ],
+    "ankle": [
+     524,
+     1624
+    ],
+    "foot": [
+     519,
+     1636
+    ],
+    "heel_x": 503,
+    "toe_x": 541,
+    "knee_dev_px": 9.5,
+    "knee_angle": 144.4,
+    "area": 1461
+   },
+   "legs_merged_blob": null,
+   "legA_state": "SWING (lifted)",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.3,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 164,
+   "face_marker_xy": [
+    565.0,
+    1248.0
+   ],
+   "head_centre_xy_est": [
+    547.0,
+    1227.0
+   ],
+   "head_scale_vs_f156": 1.02,
+   "HW_px_est": 156,
+   "hem_y": 1519,
+   "torso_marker_xy": [
+    539,
+    1440
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     577,
+     1527
+    ],
+    "knee": [
+     588,
+     1617
+    ],
+    "ankle": [
+     595,
+     1623
+    ],
+    "foot": [
+     604,
+     1635
+    ],
+    "heel_x": 585,
+    "toe_x": 622,
+    "knee_dev_px": 5.3,
+    "knee_angle": 139.9,
+    "area": 1254
+   },
+   "legB_far": {
+    "hip": [
+     540,
+     1527
+    ],
+    "knee": [
+     504,
+     1623
+    ],
+    "ankle": [
+     514,
+     1626
+    ],
+    "foot": [
+     511,
+     1638
+    ],
+    "heel_x": 497,
+    "toe_x": 531,
+    "knee_dev_px": 9.5,
+    "knee_angle": 88.3,
+    "area": 1424
+   },
+   "legs_merged_blob": null,
+   "legA_state": "SWING (lifted)",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.3,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 165,
+   "face_marker_xy": [
+    566.0,
+    1248.0
+   ],
+   "head_centre_xy_est": [
+    548.0,
+    1227.0
+   ],
+   "head_scale_vs_f156": 1.02,
+   "HW_px_est": 156,
+   "hem_y": 1523,
+   "torso_marker_xy": [
+    539,
+    1444
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     543,
+     1531
+    ],
+    "knee": [
+     564,
+     1537
+    ],
+    "ankle": [
+     602,
+     1624
+    ],
+    "foot": [
+     615,
+     1637
+    ],
+    "heel_x": 600,
+    "toe_x": 638,
+    "knee_dev_px": 15.0,
+    "knee_angle": 128.9,
+    "area": 1382
+   },
+   "legB_far": {
+    "hip": [
+     535,
+     1536
+    ],
+    "knee": [
+     494,
+     1623
+    ],
+    "ankle": [
+     503,
+     1629
+    ],
+    "foot": [
+     505,
+     1641
+    ],
+    "heel_x": 486,
+    "toe_x": 520,
+    "knee_dev_px": 10.0,
+    "knee_angle": 100.1,
+    "area": 1285
+   },
+   "legs_merged_blob": null,
+   "legA_state": "contact/settle",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.4,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 166,
+   "face_marker_xy": [
+    567.5,
+    1257.0
+   ],
+   "head_centre_xy_est": [
+    549.5,
+    1236.0
+   ],
+   "head_scale_vs_f156": 1.04,
+   "HW_px_est": 159,
+   "hem_y": 1535,
+   "torso_marker_xy": [
+    540,
+    1454
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": null,
+   "legB_far": null,
+   "legs_merged_blob": [
+    {
+     "hip": [
+      547,
+      1543
+     ],
+     "knee": [
+      593,
+      1606
+     ],
+     "ankle": [
+      506,
+      1636
+     ],
+     "foot": [
+      514,
+      1650
+     ],
+     "heel_x": 505,
+     "toe_x": 519,
+     "knee_dev_px": 67.9,
+     "knee_angle": 72.5,
+     "area": 2542
+    }
+   ],
+   "legA_state": "contact/settle",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.3,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 167,
+   "face_marker_xy": [
+    569.5,
+    1262.0
+   ],
+   "head_centre_xy_est": [
+    551.5,
+    1241.0
+   ],
+   "head_scale_vs_f156": 1.04,
+   "HW_px_est": 159,
+   "hem_y": 1543,
+   "torso_marker_xy": [
+    542,
+    1462
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     545,
+     1551
+    ],
+    "knee": [
+     573,
+     1557
+    ],
+    "ankle": [
+     609,
+     1629
+    ],
+    "foot": [
+     613,
+     1642
+    ],
+    "heel_x": 607,
+    "toe_x": 619,
+    "knee_dev_px": 17.8,
+    "knee_angle": 128.7,
+    "area": 1149
+   },
+   "legB_far": {
+    "hip": [
+     534,
+     1556
+    ],
+    "knee": [
+     520,
+     1583
+    ],
+    "ankle": [
+     476,
+     1628
+    ],
+    "foot": [
+     483,
+     1640
+    ],
+    "heel_x": 465,
+    "toe_x": 498,
+    "knee_dev_px": 5.8,
+    "knee_angle": 163.6,
+    "area": 1195
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.3,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 168,
+   "face_marker_xy": [
+    570.5,
+    1264.0
+   ],
+   "head_centre_xy_est": [
+    552.5,
+    1243.0
+   ],
+   "head_scale_vs_f156": 1.04,
+   "HW_px_est": 159,
+   "hem_y": 1547,
+   "torso_marker_xy": [
+    542,
+    1466
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     570,
+     1555
+    ],
+    "knee": [
+     594,
+     1606
+    ],
+    "ankle": [
+     608,
+     1633
+    ],
+    "foot": [
+     611,
+     1645
+    ],
+    "heel_x": 605,
+    "toe_x": 617,
+    "knee_dev_px": 0.9,
+    "knee_angle": 177.3,
+    "area": 974
+   },
+   "legB_far": {
+    "hip": [
+     538,
+     1555
+    ],
+    "knee": [
+     510,
+     1591
+    ],
+    "ankle": [
+     465,
+     1630
+    ],
+    "foot": [
+     475,
+     1644
+    ],
+    "heel_x": 457,
+    "toe_x": 488,
+    "knee_dev_px": 4.9,
+    "knee_angle": 169.2,
+    "area": 1364
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.4,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 169,
+   "face_marker_xy": [
+    571.5,
+    1263.0
+   ],
+   "head_centre_xy_est": [
+    553.5,
+    1242.0
+   ],
+   "head_scale_vs_f156": 1.04,
+   "HW_px_est": 159,
+   "hem_y": 1547,
+   "torso_marker_xy": [
+    543,
+    1466
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     567,
+     1555
+    ],
+    "knee": [
+     568,
+     1561
+    ],
+    "ankle": [
+     602,
+     1636
+    ],
+    "foot": [
+     606,
+     1649
+    ],
+    "heel_x": 600,
+    "toe_x": 612,
+    "knee_dev_px": 1.0,
+    "knee_angle": 169.6,
+    "area": 1005
+   },
+   "legB_far": {
+    "hip": [
+     535,
+     1555
+    ],
+    "knee": [
+     502,
+     1591
+    ],
+    "ankle": [
+     454,
+     1630
+    ],
+    "foot": [
+     466,
+     1644
+    ],
+    "heel_x": 447,
+    "toe_x": 478,
+    "knee_dev_px": 4.0,
+    "knee_angle": 171.6,
+    "area": 1394
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.1,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 170,
+   "face_marker_xy": [
+    572.5,
+    1266.5
+   ],
+   "head_centre_xy_est": [
+    554.5,
+    1245.5
+   ],
+   "head_scale_vs_f156": 1.06,
+   "HW_px_est": 162,
+   "hem_y": 1547,
+   "torso_marker_xy": [
+    544,
+    1467
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": null,
+   "legB_far": null,
+   "legs_merged_blob": [
+    {
+     "hip": [
+      539,
+      1555
+     ],
+     "knee": [
+      564,
+      1573
+     ],
+     "ankle": [
+      464,
+      1642
+     ],
+     "foot": [
+      593,
+      1655
+     ],
+     "heel_x": 462,
+     "toe_x": 604,
+     "knee_dev_px": 30.9,
+     "knee_angle": 70.0,
+     "area": 2439
+    }
+   ],
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.3,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 171,
+   "face_marker_xy": [
+    573.5,
+    1272.5
+   ],
+   "head_centre_xy_est": [
+    555.5,
+    1251.5
+   ],
+   "head_scale_vs_f156": 1.06,
+   "HW_px_est": 162,
+   "hem_y": 1549,
+   "torso_marker_xy": [
+    545,
+    1469
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     574,
+     1557
+    ],
+    "knee": [
+     582,
+     1587
+    ],
+    "ankle": [
+     590,
+     1647
+    ],
+    "foot": [
+     590,
+     1660
+    ],
+    "heel_x": 586,
+    "toe_x": 595,
+    "knee_dev_px": 2.6,
+    "knee_angle": 172.7,
+    "area": 1029
+   },
+   "legB_far": {
+    "hip": [
+     537,
+     1557
+    ],
+    "knee": [
+     515,
+     1560
+    ],
+    "ankle": [
+     440,
+     1635
+    ],
+    "foot": [
+     449,
+     1648
+    ],
+    "heel_x": 437,
+    "toe_x": 457,
+    "knee_dev_px": 11.4,
+    "knee_angle": 142.8,
+    "area": 1390
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.4,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 172,
+   "face_marker_xy": [
+    574.5,
+    1275.5
+   ],
+   "head_centre_xy_est": [
+    556.5,
+    1254.5
+   ],
+   "head_scale_vs_f156": 1.06,
+   "HW_px_est": 162,
+   "hem_y": 1551,
+   "torso_marker_xy": [
+    546,
+    1470
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     574,
+     1559
+    ],
+    "knee": [
+     580,
+     1595
+    ],
+    "ankle": [
+     581,
+     1652
+    ],
+    "foot": [
+     584,
+     1666
+    ],
+    "heel_x": 577,
+    "toe_x": 596,
+    "knee_dev_px": 3.7,
+    "knee_angle": 170.5,
+    "area": 1057
+   },
+   "legB_far": {
+    "hip": [
+     535,
+     1559
+    ],
+    "knee": [
+     429,
+     1625
+    ],
+    "ankle": [
+     435,
+     1640
+    ],
+    "foot": [
+     439,
+     1652
+    ],
+    "heel_x": 431,
+    "toe_x": 445,
+    "knee_dev_px": 15.4,
+    "knee_angle": 100.0,
+    "area": 1419
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.3,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 173,
+   "face_marker_xy": [
+    577.5,
+    1276.5
+   ],
+   "head_centre_xy_est": [
+    559.5,
+    1255.5
+   ],
+   "head_scale_vs_f156": 1.06,
+   "HW_px_est": 162,
+   "hem_y": 1555,
+   "torso_marker_xy": [
+    546,
+    1475
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     574,
+     1563
+    ],
+    "knee": [
+     578,
+     1596
+    ],
+    "ankle": [
+     572,
+     1659
+    ],
+    "foot": [
+     577,
+     1671
+    ],
+    "heel_x": 565,
+    "toe_x": 600,
+    "knee_dev_px": 4.4,
+    "knee_angle": 168.5,
+    "area": 1167
+   },
+   "legB_far": {
+    "hip": [
+     533,
+     1563
+    ],
+    "knee": [
+     426,
+     1626
+    ],
+    "ankle": [
+     433,
+     1641
+    ],
+    "foot": [
+     437,
+     1653
+    ],
+    "heel_x": 430,
+    "toe_x": 442,
+    "knee_dev_px": 16.1,
+    "knee_angle": 95.4,
+    "area": 1415
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "planted",
+   "floor_dx_px_per_frame_at_feet": -8.4,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 174,
+   "face_marker_xy": [
+    579.5,
+    1275.5
+   ],
+   "head_centre_xy_est": [
+    561.5,
+    1254.5
+   ],
+   "head_scale_vs_f156": 1.06,
+   "HW_px_est": 162,
+   "hem_y": 1557,
+   "torso_marker_xy": [
+    546,
+    1475
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     571,
+     1565
+    ],
+    "knee": [
+     572,
+     1598
+    ],
+    "ankle": [
+     560,
+     1664
+    ],
+    "foot": [
+     566,
+     1677
+    ],
+    "heel_x": 554,
+    "toe_x": 587,
+    "knee_dev_px": 4.9,
+    "knee_angle": 167.4,
+    "area": 1300
+   },
+   "legB_far": {
+    "hip": [
+     528,
+     1565
+    ],
+    "knee": [
+     436,
+     1622
+    ],
+    "ankle": [
+     442,
+     1634
+    ],
+    "foot": [
+     447,
+     1647
+    ],
+    "heel_x": 438,
+    "toe_x": 454,
+    "knee_dev_px": 12.8,
+    "knee_angle": 97.2,
+    "area": 1444
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "SWING (lifted)",
+   "floor_dx_px_per_frame_at_feet": -8.5,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 175,
+   "face_marker_xy": [
+    580.5,
+    1272.5
+   ],
+   "head_centre_xy_est": [
+    562.5,
+    1251.5
+   ],
+   "head_scale_vs_f156": 1.06,
+   "HW_px_est": 162,
+   "hem_y": 1558,
+   "torso_marker_xy": [
+    547,
+    1474
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": {
+    "hip": [
+     566,
+     1566
+    ],
+    "knee": [
+     551,
+     1662
+    ],
+    "ankle": [
+     564,
+     1668
+    ],
+    "foot": [
+     559,
+     1680
+    ],
+    "heel_x": 543,
+    "toe_x": 583,
+    "knee_dev_px": 13.6,
+    "knee_angle": 105.4,
+    "area": 1462
+   },
+   "legB_far": {
+    "hip": [
+     529,
+     1566
+    ],
+    "knee": [
+     458,
+     1617
+    ],
+    "ankle": [
+     462,
+     1626
+    ],
+    "foot": [
+     471,
+     1640
+    ],
+    "heel_x": 461,
+    "toe_x": 477,
+    "knee_dev_px": 10.0,
+    "knee_angle": 96.3,
+    "area": 1385
+   },
+   "legs_merged_blob": null,
+   "legA_state": "planted",
+   "legB_state": "SWING (lifted)",
+   "floor_dx_px_per_frame_at_feet": -8.7,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  },
+  {
+   "frame": 176,
+   "face_marker_xy": [
+    581.5,
+    1270.5
+   ],
+   "head_centre_xy_est": [
+    563.5,
+    1249.5
+   ],
+   "head_scale_vs_f156": 1.06,
+   "HW_px_est": 162,
+   "hem_y": 1557,
+   "torso_marker_xy": [
+    548,
+    1471
+   ],
+   "torso_tilt_deg": "0 +/-2 (rigid, MEASURED low-confidence)",
+   "legA_near": null,
+   "legB_far": null,
+   "legs_merged_blob": [
+    {
+     "hip": [
+      538,
+      1565
+     ],
+     "knee": [
+      491,
+      1616
+     ],
+     "ankle": [
+      553,
+      1670
+     ],
+     "foot": [
+      551,
+      1683
+     ],
+     "heel_x": 532,
+     "toe_x": 573,
+     "knee_dev_px": 53.9,
+     "knee_angle": 88.2,
+     "area": 2793
+    }
+   ],
+   "legA_state": "planted",
+   "legB_state": "SWING (lifted)",
+   "floor_dx_px_per_frame_at_feet": -9.5,
+   "arms": "not drawn/hidden (bearer, pole on shoulder)",
+   "drawing": "legs new every frame (ones); head drawing identical (only translates/scales)"
+  }
+ ]
+}

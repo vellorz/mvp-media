@@ -1,0 +1,61 @@
+{
+ "size": [
+  544,
+  960
+ ],
+ "fps": 30.0,
+ "keyframes": [
+  {
+   "shot": "S06",
+   "frame": 333,
+   "render_frame": 333,
+   "variant": "both",
+   "t": 0.0,
+   "file": "S06_0333.png",
+   "camera": "cam_S06",
+   "lens": 30.0,
+   "chars": [
+    "S06_bookseller",
+    "S06_fishwife"
+   ]
+  },
+  {
+   "shot": "S06",
+   "frame": 366,
+   "render_frame": 366,
+   "variant": "both",
+   "t": 1.1,
+   "file": "S06_0366.png",
+   "camera": "cam_S06",
+   "lens": 30.0,
+   "chars": [
+    "S06_bookseller"
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "clip": 0,
+   "start": 333,
+   "end": 366,
+   "shot": "S06",
+   "start_file": "S06_0333.png",
+   "end_file": "S06_0366.png",
+   "lock": {
+    "dir": "lock_S06_0333_0366",
+    "route": "B",
+    "camera_frame": 366,
+    "lens": 30.0,
+    "overscan": null,
+    "need_overscan": 1.378,
+    "need_res": 1.338,
+    "verdict": "A_NEEDS_OVERSCAN_1.38+SOFT_x1.34+LENS_LOOK",
+    "frames": [
+     333,
+     366,
+     1
+    ]
+   }
+  }
+ ]
+}

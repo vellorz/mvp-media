@@ -1,0 +1,130 @@
+{
+ "size": [
+  544,
+  960
+ ],
+ "fps": 30.0,
+ "step_s": 1.0,
+ "source": {
+  "S04": "list"
+ },
+ "keyframes": [
+  {
+   "shot": "S04",
+   "frame": 185,
+   "t": 0.0,
+   "file": "S04_0185.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ],
+   "next": "S04_0199.png",
+   "clip_s": 0.467
+  },
+  {
+   "shot": "S04",
+   "frame": 199,
+   "t": 0.467,
+   "file": "S04_0199.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ],
+   "next": "S04_0219.png",
+   "clip_s": 0.667
+  },
+  {
+   "shot": "S04",
+   "frame": 219,
+   "t": 1.133,
+   "file": "S04_0219.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ],
+   "next": "S04_0231.png",
+   "clip_s": 0.4
+  },
+  {
+   "shot": "S04",
+   "frame": 231,
+   "t": 1.533,
+   "file": "S04_0231.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ],
+   "next": "S04_0243.png",
+   "clip_s": 0.4
+  },
+  {
+   "shot": "S04",
+   "frame": 243,
+   "t": 1.933,
+   "file": "S04_0243.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ],
+   "next": "S04_0265.png",
+   "clip_s": 0.733
+  },
+  {
+   "shot": "S04",
+   "frame": 265,
+   "t": 2.667,
+   "file": "S04_0265.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ],
+   "next": "S04_0277.png",
+   "clip_s": 0.4
+  },
+  {
+   "shot": "S04",
+   "frame": 277,
+   "t": 3.067,
+   "file": "S04_0277.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ],
+   "next": "S04_0289.png",
+   "clip_s": 0.4
+  },
+  {
+   "shot": "S04",
+   "frame": 289,
+   "t": 3.467,
+   "file": "S04_0289.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ],
+   "next": "S04_0310.png",
+   "clip_s": 0.7
+  },
+  {
+   "shot": "S04",
+   "frame": 310,
+   "t": 4.167,
+   "file": "S04_0310.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ],
+   "next": null,
+   "clip_s": null
+  }
+ ]
+}

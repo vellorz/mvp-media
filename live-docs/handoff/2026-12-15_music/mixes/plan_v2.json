@@ -1,0 +1,155 @@
+{
+ "vo": "/mnt/project-files/modern-vista-social/handoff/2026-11-29_sunday-run/wed-reykjavik/audio/vo_final_v2_narrator690.wav",
+ "cues": [
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Fake It Til You Fake It.flac",
+   "start": 0.0,
+   "end": 15.74,
+   "in": 6.060408163265306,
+   "fade_in": 0.005,
+   "fade_out": 0.005
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Comic Game Loop - Mischief.flac",
+   "start": 15.74,
+   "end": 29.82,
+   "in": 6.3854875283446715,
+   "fade_in": 0.005,
+   "fade_out": 0.005
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Travelers Notebook.flac",
+   "start": 29.82,
+   "end": 39.07,
+   "in": 6.15328798185941,
+   "fade_in": 0.005,
+   "fade_out": 0.5
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Attic Secrets.flac",
+   "start": 38.57,
+   "end": 49.76,
+   "in": 6.0836281179138325,
+   "fade_in": 0.5,
+   "fade_out": 0.005
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Travelers Notebook.flac",
+   "start": 49.76,
+   "end": 57.5,
+   "in": 40.170521541950116,
+   "fade_in": 0.005,
+   "fade_out": 1.5
+  }
+ ],
+ "sfx": [
+  {
+   "t": 11.16,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs178611_Books_Dropping.wav",
+   "gain_db": -2,
+   "pan": -0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 14.93,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs221091_cartoon_pop_or_drip.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 15.7,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/oga_click_001.wav",
+   "gain_db": 0,
+   "pan": -0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 16.13,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs447910_Plop.wav",
+   "gain_db": -1,
+   "pan": 0.1,
+   "max_len": 1.6
+  },
+  {
+   "t": 20.96,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs464302_PaperSlide.wav",
+   "gain_db": 0,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 23.68,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs444431_Sliding_Envelope.wav",
+   "gain_db": 0,
+   "pan": 0.3,
+   "max_len": 1.6
+  },
+  {
+   "t": 27.12,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs397548_Page_Turn_01.wav",
+   "gain_db": 0,
+   "pan": -0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 27.9,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/oga_click3.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 31.58,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs151231_Crumpling_Paper.wav",
+   "gain_db": -1,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 33.7,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs245646_Cartoon_Pop_Distorted.wav",
+   "gain_db": -2,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 45.14,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/oga_card_slide_1.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 54.66,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs272441_Dropping_Books.wav",
+   "gain_db": 1,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 55.82,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs401542_Pop_Sound.wav",
+   "gain_db": -1,
+   "pan": 0.0,
+   "max_len": 1.6
+  }
+ ],
+ "vo_over_bed_db": 18.0,
+ "sfx_under_vo_db": 8.0,
+ "lufs": -14,
+ "hishelf_target": 0.02,
+ "stems": true,
+ "width": 0.6,
+ "duck_db": 3.0,
+ "pocket_db": -3.0,
+ "low_db": -4.0,
+ "dips": [
+  {
+   "t0": 14.35,
+   "t1": 14.95,
+   "db": -12
+  }
+ ],
+ "max_gap": 1.0
+}

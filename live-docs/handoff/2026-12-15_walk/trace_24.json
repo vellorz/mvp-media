@@ -1,0 +1,1314 @@
+{
+ "video": "24_aD73kaL_PtY.mp4",
+ "shot": "f731-771 (cut in at 731/732, camera push/tilt from 753, cut ~771)",
+ "units": "screen px of 1080x1920 source; HW=head width",
+ "HW_px": 136,
+ "camera": "pan: background (speed sign, clouds) moves +5.4 px/frame right on screen, dy~0 until 752",
+ "frames": [
+  {
+   "frame": 732,
+   "head_c": [
+    876.5,
+    1088.5
+   ],
+   "head_HW_hough": 132.2,
+   "torso_top_y": 1163,
+   "torso_bottom_y": 1284,
+   "torso_w": 63,
+   "bg_x_offset_vs_f740": -43,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     868,
+     1290
+    ],
+    "knee_bulge": [
+     860,
+     1335
+    ],
+    "ankle": [
+     922,
+     1419
+    ],
+    "toe": [
+     887,
+     1424
+    ],
+    "state": "lifted (push-off, heel up)"
+   },
+   "far_leg": {
+    "hip": [
+     870,
+     1290
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     790,
+     1430
+    ],
+    "toe": [
+     775,
+     1431
+    ],
+    "state": "contact"
+   },
+   "near_hand": [
+    800,
+    1185
+   ],
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 733,
+   "head_c": [
+    868.5,
+    1089.5
+   ],
+   "head_HW_hough": 132.2,
+   "torso_top_y": 1159,
+   "torso_bottom_y": 1287,
+   "torso_w": 73,
+   "bg_x_offset_vs_f740": -38,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     867,
+     1292
+    ],
+    "knee_bulge": [
+     860,
+     1350
+    ],
+    "ankle": [
+     932,
+     1412
+    ],
+    "toe": [
+     897,
+     1422
+    ],
+    "state": "lifted"
+   },
+   "far_leg": {
+    "hip": [
+     862,
+     1295
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     780,
+     1432
+    ],
+    "toe": [
+     767,
+     1436
+    ],
+    "state": "planted"
+   },
+   "near_hand": null,
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 734,
+   "head_c": [
+    857.5,
+    1085.5
+   ],
+   "head_HW_hough": 136.6,
+   "torso_top_y": 1156,
+   "torso_bottom_y": 1285,
+   "torso_w": 79,
+   "bg_x_offset_vs_f740": -32,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     865,
+     1295
+    ],
+    "knee_bulge": [
+     870,
+     1355
+    ],
+    "ankle": [
+     939,
+     1407
+    ],
+    "toe": [
+     906,
+     1423
+    ],
+    "state": "lifted"
+   },
+   "far_leg": {
+    "hip": [
+     857,
+     1297
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     780,
+     1432
+    ],
+    "toe": [
+     770,
+     1434
+    ],
+    "state": "planted"
+   },
+   "near_hand": [
+    785,
+    1150
+   ],
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 735,
+   "head_c": [
+    849.5,
+    1077.5
+   ],
+   "head_HW_hough": 136.6,
+   "torso_top_y": 1149,
+   "torso_bottom_y": 1277,
+   "torso_w": 75,
+   "bg_x_offset_vs_f740": -27,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     855,
+     1290
+    ],
+    "knee_bulge": [
+     865,
+     1350
+    ],
+    "ankle": [
+     942,
+     1401
+    ],
+    "toe": [
+     915,
+     1422
+    ],
+    "state": "lifted"
+   },
+   "far_leg": {
+    "hip": [
+     850,
+     1290
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     787,
+     1430
+    ],
+    "toe": [
+     776,
+     1435
+    ],
+    "state": "planted (slides back)"
+   },
+   "near_hand": null,
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 736,
+   "head_c": [
+    842.5,
+    1076.5
+   ],
+   "head_HW_hough": 132.2,
+   "torso_top_y": 1146,
+   "torso_bottom_y": 1272,
+   "torso_w": 76,
+   "bg_x_offset_vs_f740": -22,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     847,
+     1280
+    ],
+    "knee_bulge": [
+     852,
+     1340
+    ],
+    "ankle": [
+     931,
+     1399
+    ],
+    "toe": [
+     905,
+     1421
+    ],
+    "state": "swing"
+   },
+   "far_leg": {
+    "hip": [
+     842,
+     1280
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     802,
+     1432
+    ],
+    "toe": [
+     785,
+     1435
+    ],
+    "state": "planted (slides back)"
+   },
+   "near_hand": [
+    765,
+    1150
+   ],
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 737,
+   "head_c": [
+    838.5,
+    1081.5
+   ],
+   "head_HW_hough": 136.6,
+   "torso_top_y": 1144,
+   "torso_bottom_y": 1270,
+   "torso_w": 79,
+   "bg_x_offset_vs_f740": -16,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     832,
+     1285
+    ],
+    "knee_bulge": [
+     830,
+     1340
+    ],
+    "ankle": [
+     900,
+     1398
+    ],
+    "toe": [
+     872,
+     1417
+    ],
+    "state": "swing"
+   },
+   "far_leg": {
+    "hip": [
+     830,
+     1285
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     812,
+     1432
+    ],
+    "toe": [
+     795,
+     1436
+    ],
+    "state": "planted (slides back)"
+   },
+   "near_hand": null,
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 738,
+   "head_c": [
+    829.5,
+    1078.5
+   ],
+   "head_HW_hough": 138.8,
+   "torso_top_y": 1142,
+   "torso_bottom_y": 1269,
+   "torso_w": 74,
+   "bg_x_offset_vs_f740": -11,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     800,
+     1295
+    ],
+    "knee_bulge": [
+     792,
+     1330
+    ],
+    "ankle": [
+     852,
+     1399
+    ],
+    "toe": [
+     822,
+     1416
+    ],
+    "state": "swing (passing)"
+   },
+   "far_leg": {
+    "hip": [
+     815,
+     1285
+    ],
+    "knee_bulge": [
+     807,
+     1360
+    ],
+    "ankle": [
+     825,
+     1431
+    ],
+    "toe": [
+     807,
+     1436
+    ],
+    "state": "planted (slides back)"
+   },
+   "near_hand": [
+    750,
+    1150
+   ],
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 739,
+   "head_c": [
+    813.5,
+    1072.5
+   ],
+   "head_HW_hough": 136.6,
+   "torso_top_y": 1141,
+   "torso_bottom_y": 1267,
+   "torso_w": 76,
+   "bg_x_offset_vs_f740": -5,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     800,
+     1280
+    ],
+    "knee_bulge": [
+     764,
+     1340
+    ],
+    "ankle": [
+     800,
+     1405
+    ],
+    "toe": [
+     765,
+     1415
+    ],
+    "state": "swing"
+   },
+   "far_leg": {
+    "hip": [
+     812,
+     1280
+    ],
+    "knee_bulge": [
+     825,
+     1340
+    ],
+    "ankle": [
+     832,
+     1432
+    ],
+    "toe": [
+     815,
+     1435
+    ],
+    "state": "planted (slides back)"
+   },
+   "near_hand": null,
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 740,
+   "head_c": [
+    805.5,
+    1071.5
+   ],
+   "head_HW_hough": 136.6,
+   "torso_top_y": 1141,
+   "torso_bottom_y": 1266,
+   "torso_w": 75,
+   "bg_x_offset_vs_f740": 0,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     772,
+     1297
+    ],
+    "knee_bulge": [
+     747,
+     1345
+    ],
+    "ankle": [
+     742,
+     1417
+    ],
+    "toe": [
+     707,
+     1429
+    ],
+    "state": "swing (reaching)"
+   },
+   "far_leg": {
+    "hip": [
+     817,
+     1280
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     842,
+     1435
+    ],
+    "toe": [
+     825,
+     1435
+    ],
+    "state": "planted (slides back)"
+   },
+   "near_hand": [
+    735,
+    1190
+   ],
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 741,
+   "head_c": [
+    795.5,
+    1095.5
+   ],
+   "head_HW_hough": 138.8,
+   "torso_top_y": 1165,
+   "torso_bottom_y": 1290,
+   "torso_w": 76,
+   "bg_x_offset_vs_f740": 5,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     787,
+     1297
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     695,
+     1430
+    ],
+    "toe": [
+     660,
+     1441
+    ],
+    "state": "swing (descending)"
+   },
+   "far_leg": {
+    "hip": [
+     802,
+     1300
+    ],
+    "knee_bulge": [
+     795,
+     1365
+    ],
+    "ankle": [
+     852,
+     1432
+    ],
+    "toe": [
+     835,
+     1435
+    ],
+    "state": "planted, heel rising"
+   },
+   "near_hand": [
+    745,
+    1235
+   ],
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 742,
+   "head_c": [
+    787.5,
+    1121.5
+   ],
+   "head_HW_hough": 136.6,
+   "torso_top_y": 1189,
+   "torso_bottom_y": 1315,
+   "torso_w": 73,
+   "bg_x_offset_vs_f740": 9,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     772,
+     1320
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     665,
+     1442
+    ],
+    "toe": [
+     629,
+     1446
+    ],
+    "state": "contact (heel first)"
+   },
+   "far_leg": {
+    "hip": [
+     795,
+     1325
+    ],
+    "knee_bulge": [
+     787,
+     1370
+    ],
+    "ankle": [
+     862,
+     1432
+    ],
+    "toe": [
+     845,
+     1435
+    ],
+    "state": "push-off"
+   },
+   "near_hand": null,
+   "far_hand": [
+    718,
+    1237
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 743,
+   "head_c": [
+    779.5,
+    1127.5
+   ],
+   "head_HW_hough": 136.6,
+   "torso_top_y": 1200,
+   "torso_bottom_y": 1328,
+   "torso_w": 71,
+   "bg_x_offset_vs_f740": 18,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     765,
+     1332
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     650,
+     1450
+    ],
+    "toe": [
+     612,
+     1446
+    ],
+    "state": "contact"
+   },
+   "far_leg": {
+    "hip": [
+     792,
+     1335
+    ],
+    "knee_bulge": [
+     790,
+     1395
+    ],
+    "ankle": [
+     872,
+     1430
+    ],
+    "toe": [
+     855,
+     1432
+    ],
+    "state": "push-off"
+   },
+   "near_hand": [
+    752,
+    1308
+   ],
+   "far_hand": [
+    705,
+    1225
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 744,
+   "head_c": [
+    771.5,
+    1127.5
+   ],
+   "head_HW_hough": 134.4,
+   "torso_top_y": 1203,
+   "torso_bottom_y": 1322,
+   "torso_w": 45,
+   "bg_x_offset_vs_f740": 21,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     752,
+     1332
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     645,
+     1452
+    ],
+    "toe": [
+     607,
+     1442
+    ],
+    "state": "planted"
+   },
+   "far_leg": {
+    "hip": [
+     785,
+     1335
+    ],
+    "knee_bulge": [
+     795,
+     1400
+    ],
+    "ankle": [
+     882,
+     1427
+    ],
+    "toe": [
+     865,
+     1432
+    ],
+    "state": "toe-off"
+   },
+   "near_hand": [
+    765,
+    1315
+   ],
+   "far_hand": [
+    695,
+    1205
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 745,
+   "head_c": [
+    761.5,
+    1118.5
+   ],
+   "head_HW_hough": 136.6,
+   "torso_top_y": 1190,
+   "torso_bottom_y": 1322,
+   "torso_w": 76,
+   "bg_x_offset_vs_f740": 27,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     750,
+     1327
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     645,
+     1457
+    ],
+    "toe": [
+     607,
+     1445
+    ],
+    "state": "planted"
+   },
+   "far_leg": {
+    "hip": [
+     777,
+     1330
+    ],
+    "knee_bulge": [
+     790,
+     1395
+    ],
+    "ankle": [
+     890,
+     1422
+    ],
+    "toe": [
+     872,
+     1432
+    ],
+    "state": "lifting"
+   },
+   "near_hand": [
+    770,
+    1305
+   ],
+   "far_hand": [
+    690,
+    1182
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 746,
+   "head_c": [
+    752.5,
+    1105.5
+   ],
+   "head_HW_hough": 136.6,
+   "torso_top_y": 1177,
+   "torso_bottom_y": 1308,
+   "torso_w": 77,
+   "bg_x_offset_vs_f740": 32,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     745,
+     1312
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     652,
+     1457
+    ],
+    "toe": [
+     617,
+     1446
+    ],
+    "state": "planted (slides back)"
+   },
+   "far_leg": {
+    "hip": [
+     775,
+     1312
+    ],
+    "knee_bulge": null,
+    "ankle": null,
+    "toe": null,
+    "state": "lifted (out of crop, behind)"
+   },
+   "near_hand": [
+    760,
+    1280
+   ],
+   "far_hand": [
+    680,
+    1160
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 747,
+   "head_c": [
+    743.5,
+    1095.5
+   ],
+   "head_HW_hough": 136.6,
+   "torso_top_y": 1172,
+   "torso_bottom_y": 1296,
+   "torso_w": 65,
+   "bg_x_offset_vs_f740": 37,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     735,
+     1305
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     662,
+     1456
+    ],
+    "toe": [
+     627,
+     1452
+    ],
+    "state": "planted (slides back)"
+   },
+   "far_leg": {
+    "hip": [
+     765,
+     1305
+    ],
+    "knee_bulge": null,
+    "ankle": null,
+    "toe": null,
+    "state": "lifted (behind)"
+   },
+   "near_hand": [
+    755,
+    1280
+   ],
+   "far_hand": [
+    670,
+    1150
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 748,
+   "head_c": [
+    732.5,
+    1086.5
+   ],
+   "head_HW_hough": 138.8,
+   "torso_top_y": 1157,
+   "torso_bottom_y": 1286,
+   "torso_w": 77,
+   "bg_x_offset_vs_f740": 43,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     725,
+     1295
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     672,
+     1455
+    ],
+    "toe": [
+     637,
+     1454
+    ],
+    "state": "planted (slides back)"
+   },
+   "far_leg": {
+    "hip": [
+     750,
+     1290
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     845,
+     1415
+    ],
+    "toe": [
+     827,
+     1422
+    ],
+    "state": "swing"
+   },
+   "near_hand": [
+    740,
+    1270
+   ],
+   "far_hand": [
+    660,
+    1147
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 749,
+   "head_c": [
+    727.5,
+    1078.5
+   ],
+   "head_HW_hough": 132.2,
+   "torso_top_y": 1150,
+   "torso_bottom_y": 1280,
+   "torso_w": 76,
+   "bg_x_offset_vs_f740": 48,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     720,
+     1300
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     682,
+     1454
+    ],
+    "toe": [
+     647,
+     1452
+    ],
+    "state": "planted (slides back)"
+   },
+   "far_leg": {
+    "hip": [
+     732,
+     1295
+    ],
+    "knee_bulge": [
+     725,
+     1345
+    ],
+    "ankle": [
+     792,
+     1410
+    ],
+    "toe": [
+     775,
+     1417
+    ],
+    "state": "swing"
+   },
+   "near_hand": [
+    715,
+    1260
+   ],
+   "far_hand": [
+    645,
+    1155
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 750,
+   "head_c": [
+    714.5,
+    1074.5
+   ],
+   "head_HW_hough": 138.8,
+   "torso_top_y": 1147,
+   "torso_bottom_y": 1278,
+   "torso_w": 73,
+   "bg_x_offset_vs_f740": 54,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     705,
+     1295
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     692,
+     1452
+    ],
+    "toe": [
+     657,
+     1452
+    ],
+    "state": "planted (slides back)"
+   },
+   "far_leg": {
+    "hip": [
+     717,
+     1290
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     737,
+     1417
+    ],
+    "toe": [
+     720,
+     1421
+    ],
+    "state": "swing (passing)"
+   },
+   "near_hand": [
+    690,
+    1253
+   ],
+   "far_hand": [
+    635,
+    1175
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 751,
+   "head_c": [
+    705.5,
+    1074.5
+   ],
+   "head_HW_hough": 138.8,
+   "torso_top_y": 1147,
+   "torso_bottom_y": 1269,
+   "torso_w": 75,
+   "bg_x_offset_vs_f740": 59,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     700,
+     1285
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     702,
+     1452
+    ],
+    "toe": [
+     667,
+     1452
+    ],
+    "state": "planted (slides back)"
+   },
+   "far_leg": {
+    "hip": [
+     695,
+     1290
+    ],
+    "knee_bulge": [
+     665,
+     1350
+    ],
+    "ankle": [
+     677,
+     1430
+    ],
+    "toe": [
+     660,
+     1435
+    ],
+    "state": "swing (reaching)"
+   },
+   "near_hand": [
+    680,
+    1230
+   ],
+   "far_hand": [
+    635,
+    1200
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 752,
+   "head_c": [
+    696.5,
+    1082.5
+   ],
+   "head_HW_hough": 138.8,
+   "torso_top_y": 1154,
+   "torso_bottom_y": 1284,
+   "torso_w": 82,
+   "bg_x_offset_vs_f740": 65,
+   "bg_y_offset": 0,
+   "near_leg": {
+    "hip": [
+     690,
+     1300
+    ],
+    "knee_bulge": [
+     682,
+     1360
+    ],
+    "ankle": [
+     712,
+     1454
+    ],
+    "toe": [
+     677,
+     1455
+    ],
+    "state": "planted, heel about to rise"
+   },
+   "far_leg": {
+    "hip": [
+     687,
+     1305
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     630,
+     1447
+    ],
+    "toe": [
+     611,
+     1450
+    ],
+    "state": "descending"
+   },
+   "near_hand": null,
+   "far_hand": [
+    635,
+    1230
+   ],
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 753,
+   "head_c": [
+    690.5,
+    1106.5
+   ],
+   "head_HW_hough": 138.8,
+   "torso_top_y": 1174,
+   "torso_bottom_y": 1306,
+   "torso_w": 78,
+   "bg_x_offset_vs_f740": 71,
+   "bg_y_offset": -3,
+   "near_leg": {
+    "hip": null,
+    "knee_bulge": null,
+    "ankle": [
+     725,
+     1457
+    ],
+    "toe": [
+     687,
+     1459
+    ],
+    "state": "heel rising (camera starts tilt)"
+   },
+   "far_leg": {
+    "hip": [
+     680,
+     1315
+    ],
+    "knee_bulge": null,
+    "ankle": [
+     600,
+     1460
+    ],
+    "toe": [
+     582,
+     1464
+    ],
+    "state": "contact"
+   },
+   "near_hand": null,
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 754,
+   "head_c": [
+    675.5,
+    1116.5
+   ],
+   "head_HW_hough": 134.4,
+   "torso_top_y": 1185,
+   "torso_bottom_y": 1322,
+   "torso_w": 80,
+   "bg_x_offset_vs_f740": 79,
+   "bg_y_offset": -10,
+   "near_leg": {
+    "hip": null,
+    "knee_bulge": null,
+    "ankle": [
+     735,
+     1461
+    ],
+    "toe": [
+     697,
+     1467
+    ],
+    "state": "lifting (camera tilt -10px)"
+   },
+   "far_leg": {
+    "hip": null,
+    "knee_bulge": null,
+    "ankle": [
+     585,
+     1475
+    ],
+    "toe": [
+     565,
+     1479
+    ],
+    "state": "planted (camera tilt)"
+   },
+   "near_hand": null,
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  },
+  {
+   "frame": 755,
+   "head_c": [
+    671.5,
+    1115.5
+   ],
+   "head_HW_hough": 138.8,
+   "torso_top_y": 1191,
+   "torso_bottom_y": 1334,
+   "torso_w": 84,
+   "bg_x_offset_vs_f740": 88,
+   "bg_y_offset": -20,
+   "near_leg": {
+    "hip": null,
+    "knee_bulge": null,
+    "ankle": [
+     747,
+     1469
+    ],
+    "toe": [
+     710,
+     1480
+    ],
+    "state": "lifting (camera tilt -20px)"
+   },
+   "far_leg": {
+    "hip": null,
+    "knee_bulge": null,
+    "ankle": null,
+    "toe": [
+     555,
+     1492
+    ],
+    "state": "planted (camera tilt)"
+   },
+   "near_hand": null,
+   "far_hand": null,
+   "new_drawing": true,
+   "confidence": "head/torso: MEASURED auto (Hough circle + purple mask); limbs: MEASURED by eye on 2x gridded crops, +/-4px"
+  }
+ ],
+ "HW_note": "MEASURED: Hough circle diameter 132-139 (median 136); chin = hough_y+66..67 confirmed on 2x crop of f744; white span at widest row 136-141. Head top hidden by cap.",
+ "footfalls": {
+  "far(light) leg contact": [
+   732.5,
+   752.5
+  ],
+  "near(dark) leg contact": [
+   742.5
+  ],
+  "note": "contact = foot reaches ground line and stops moving left on screen; +/-1 frame"
+ },
+ "derived": {
+  "step_period_frames": "10 (MEASURED from contacts ~732.5, ~742.5, ~752.5); cycle 20 frames = 0.67 s; cadence 3.0 steps/s",
+  "head_bob_px": "56 peak-to-peak = 0.41 HW (MEASURED, highs 1071-1074 @ f739-740 & f750-751, low 1128 @ f743-744). Fast fall (3 frames) then slow rise (6-7 frames). Low = contact+1 frame; high = at/just after passing.",
+  "torso": "rigid bean, ~75x128 px = 0.55x0.94 HW; tilt 0-2 deg (MEASURED, midline method); bobs with head (torso top 1141<->1203).",
+  "leg_length_hip_to_ankle_px": "~160 = 1.18 HW (MEASURED f732 far leg, f742 near leg)",
+  "stride_at_contact": "ankle-to-ankle 222 px = 1.63 HW at f743; front leg ~44 deg, rear leg ~40 deg from vertical (MEASURED)",
+  "speed": "screen -9.0 px/f (head 876->714 over f732-750, MEASURED); background pans +5.4 px/f (speed-sign template + clouds, MEASURED); body over ground ~14.4 px/f = 0.106 HW/f = 3.2 HW/s; ~1.06 HW travelled per step (INFERRED from the two measured rates)",
+  "foot_slip": "planted feet stick 1-3 frames at contact (screen-static f743-745, f733-734), then move +9.6 px/f on screen vs background +5.4 => slide backward ~4 px/f over the ground (MEASURED rates, INFERRED interpretation)",
+  "foot_lift": "near swing ankle peaks ~55 px (0.40 HW) above its ground line, toe clearance ~30 px (0.22 HW); far swing ~25-35 px (0.2-0.25 HW) (MEASURED)",
+  "depth_offset": "near foot ground line ~1452-1457 vs far ~1432-1436 => near foot ~20 px (0.15 HW) lower on screen; far hip ~20-30 px (0.2 HW) behind near hip (MEASURED)",
+  "arms": "contralateral (MEASURED). Forward arm: bent elbow, ball hand at ~chin height, ~0.5 HW ahead of head centre and 0.4-0.6 HW below it; back arm hangs/crosses the torso front, hand at hip level ~1.3-1.4 HW below head centre. Hand dot ~10 px (0.07 HW).",
+  "drawings": "new drawing every frame (on ones; head-aligned body diff never ~0, MEASURED); 20 drawings per cycle"
+ }
+}

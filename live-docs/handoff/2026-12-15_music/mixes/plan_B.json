@@ -1,0 +1,134 @@
+{
+ "vo": "/mnt/project-files/modern-vista-social/handoff/2026-11-29_sunday-run/wed-reykjavik/audio/vo_final_v2_narrator690.wav",
+ "cues": [
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Le Baguette.flac",
+   "start": 0,
+   "end": 17.96,
+   "in": 6.03718820861678
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Creepy Comedy.flac",
+   "start": 17.96,
+   "end": 29.82,
+   "in": 6.15328798185941
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Townsville.flac",
+   "start": 29.82,
+   "end": 38.82,
+   "in": 6.2693877551020405
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Urban Confused Mystery.flac",
+   "start": 38.82,
+   "end": 49.76,
+   "in": 6.106848072562358
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Inventing Flight.flac",
+   "start": 49.76,
+   "end": 57.5,
+   "in": 6.315827664399093
+  }
+ ],
+ "sfx": [
+  {
+   "t": 11.16,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs178611_Books_Dropping.wav",
+   "gain_db": -2,
+   "pan": -0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 14.93,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs221091_cartoon_pop_or_drip.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 15.7,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/oga_click_001.wav",
+   "gain_db": 0,
+   "pan": -0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 16.13,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs447910_Plop.wav",
+   "gain_db": -1,
+   "pan": 0.1,
+   "max_len": 1.6
+  },
+  {
+   "t": 20.96,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs464302_PaperSlide.wav",
+   "gain_db": 0,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 23.68,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs444431_Sliding_Envelope.wav",
+   "gain_db": 0,
+   "pan": 0.3,
+   "max_len": 1.6
+  },
+  {
+   "t": 27.12,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs397548_Page_Turn_01.wav",
+   "gain_db": 0,
+   "pan": -0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 27.9,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/oga_click3.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 31.58,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs151231_Crumpling_Paper.wav",
+   "gain_db": -1,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 33.7,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs245646_Cartoon_Pop_Distorted.wav",
+   "gain_db": -2,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 45.14,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/oga_card_slide_1.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 54.66,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs272441_Dropping_Books.wav",
+   "gain_db": 1,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 55.82,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs401542_Pop_Sound.wav",
+   "gain_db": -1,
+   "pan": 0.0,
+   "max_len": 1.6
+  }
+ ],
+ "vo_over_bed_db": 17.0,
+ "sfx_under_vo_db": 8.0,
+ "lufs": -14,
+ "hishelf_target": 0.02,
+ "stems": true,
+ "width": 0.45
+}

@@ -1,0 +1,359 @@
+{
+ "size": [
+  544,
+  960
+ ],
+ "fps": 30.0,
+ "step_s": 1.0,
+ "source": {
+  "S04": "list"
+ },
+ "keyframes": [
+  {
+   "shot": "S04",
+   "frame": 185,
+   "render_frame": 185,
+   "variant": "both",
+   "t": 0.0,
+   "file": "S04_0185.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 198,
+   "render_frame": 198,
+   "variant": "both",
+   "t": 0.433,
+   "file": "S04_0198.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 199,
+   "render_frame": 199,
+   "variant": "both",
+   "t": 0.467,
+   "file": "S04_0199.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 218,
+   "render_frame": 218,
+   "variant": "both",
+   "t": 1.1,
+   "file": "S04_0218.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 219,
+   "render_frame": 219,
+   "variant": "both",
+   "t": 1.133,
+   "file": "S04_0219.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 230,
+   "render_frame": 230,
+   "variant": "both",
+   "t": 1.5,
+   "file": "S04_0230.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 231,
+   "render_frame": 231,
+   "variant": "both",
+   "t": 1.533,
+   "file": "S04_0231.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 242,
+   "render_frame": 242,
+   "variant": "both",
+   "t": 1.9,
+   "file": "S04_0242.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 243,
+   "render_frame": 243,
+   "variant": "both",
+   "t": 1.933,
+   "file": "S04_0243.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 264,
+   "render_frame": 264,
+   "variant": "both",
+   "t": 2.633,
+   "file": "S04_0264.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 265,
+   "render_frame": 265,
+   "variant": "both",
+   "t": 2.667,
+   "file": "S04_0265.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 276,
+   "render_frame": 276,
+   "variant": "both",
+   "t": 3.033,
+   "file": "S04_0276.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 277,
+   "render_frame": 277,
+   "variant": "both",
+   "t": 3.067,
+   "file": "S04_0277.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 288,
+   "render_frame": 288,
+   "variant": "both",
+   "t": 3.433,
+   "file": "S04_0288.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 289,
+   "render_frame": 289,
+   "variant": "both",
+   "t": 3.467,
+   "file": "S04_0289.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  },
+  {
+   "shot": "S04",
+   "frame": 310,
+   "render_frame": 310,
+   "variant": "both",
+   "t": 4.167,
+   "file": "S04_0310.png",
+   "camera": "cam_S04",
+   "lens": 28.0,
+   "chars": [
+    "S04_customs"
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "clip": 0,
+   "start": 185,
+   "end": 198,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "look_up",
+    "harbourman": "surprise",
+    "sailor": "deadpan_tick",
+    "w0": "look_up",
+    "w1": "neutral"
+   },
+   "motion": "0.5 s: customs screen-right arm moves from down at the side to out at hip height, palm open; fishwife body tilts 4 degrees one way; w0 turns from front to 3/4 right in one quick move, screen-right arm moves from down at the side to forearm across the chest, elbow bent; w1 screen-left arm moves from hands clasped at the belly to down at the side, screen-left arm moves from hands clasped at the belly to hand on the hip, elbow out. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S04",
+   "start_file": "S04_0185.png",
+   "end_file": "S04_0198.png"
+  },
+  {
+   "clip": 1,
+   "start": 199,
+   "end": 218,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "look_up",
+    "harbourman": "surprise",
+    "sailor": "deadpan_tick",
+    "w0": "deadpan_tick",
+    "w1": "deadpan_tick"
+   },
+   "motion": "0.7 s: customs screen-right arm moves from out at hip height, palm open to raised palm-up at shoulder height, body tilts 7 degrees the other way; fishwife turns from front to slight right in one quick move, body tilts 4 degrees the other way; harbourman screen-right arm moves from hand at the chin to hands clasped at the belly; w0 turns from 3/4 right to front in one quick move; w1 screen-left arm moves from hand on the hip, elbow out to hands clasped at the belly. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S04",
+   "start_file": "S04_0199.png",
+   "end_file": "S04_0218.png"
+  },
+  {
+   "clip": 2,
+   "start": 219,
+   "end": 230,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "surprise",
+    "harbourman": "smile",
+    "sailor": "deadpan_tick",
+    "w0": "deadpan",
+    "w1": "happy"
+   },
+   "motion": "0.4 s: sailor body tilts 4 degrees one way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S04",
+   "start_file": "S04_0219.png",
+   "end_file": "S04_0230.png"
+  },
+  {
+   "clip": 3,
+   "start": 231,
+   "end": 242,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "surprise",
+    "harbourman": "smile",
+    "sailor": "deadpan_tick",
+    "w0": "happy",
+    "w1": "look_up"
+   },
+   "motion": "0.4 s: customs body tilts 6 degrees one way; sailor screen-right arm moves from hand at the chin to hand on the hip, elbow out, screen-right arm moves from hand on the hip, elbow out to down at the side; w1 screen-left arm moves from hands clasped at the belly to forearm across the chest, elbow bent. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S04",
+   "start_file": "S04_0231.png",
+   "end_file": "S04_0242.png"
+  },
+  {
+   "clip": 4,
+   "start": 243,
+   "end": 264,
+   "faces": {
+    "customs": "angry_squint",
+    "fishwife": "surprise",
+    "harbourman": "smile",
+    "sailor": "surprise",
+    "w0": "deadpan_tick",
+    "w1": "smug"
+   },
+   "motion": "0.7 s: customs body tilts 7 degrees the other way; fishwife turns from slight right to front in one quick move, screen-right arm moves from hand at the chin to hands clasped at the belly; sailor body tilts 8 degrees the other way; w1 turns from front to 3/4 left in one quick move. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S04",
+   "start_file": "S04_0243.png",
+   "end_file": "S04_0264.png"
+  },
+  {
+   "clip": 5,
+   "start": 265,
+   "end": 276,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "worried",
+    "harbourman": "smile",
+    "sailor": "sad",
+    "w0": "content",
+    "w1": "deadpan_tick"
+   },
+   "motion": "0.4 s: customs screen-left arm moves from hand on the hip, elbow out to raised palm-up at shoulder height, screen-right arm moves from raised palm-up at shoulder height to hand on the hip, elbow out; w0 screen-right arm moves from forearm across the chest, elbow bent to hands clasped at the belly; w1 turns from 3/4 left to front in one quick move. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S04",
+   "start_file": "S04_0265.png",
+   "end_file": "S04_0276.png"
+  },
+  {
+   "clip": 6,
+   "start": 277,
+   "end": 288,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "frown",
+    "harbourman": "smile",
+    "sailor": "surprise",
+    "w0": "look_up",
+    "w1": "content"
+   },
+   "motion": "0.4 s: fishwife turns from front to slight left in one quick move, screen-right arm moves from hands clasped at the belly to down at the side; harbourman screen-left arm moves from hands clasped at the belly to forearm across the chest, elbow bent. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S04",
+   "start_file": "S04_0277.png",
+   "end_file": "S04_0288.png"
+  },
+  {
+   "clip": 7,
+   "start": 289,
+   "end": 310,
+   "faces": {
+    "customs": "smug",
+    "fishwife": "frown",
+    "harbourman": "smile",
+    "sailor": "sigh",
+    "w0": "deadpan",
+    "w1": "look_up"
+   },
+   "motion": "0.7 s: customs body tilts 8 degrees one way; sailor body tilts 8 degrees one way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S04",
+   "start_file": "S04_0289.png",
+   "end_file": "S04_0310.png"
+  }
+ ]
+}

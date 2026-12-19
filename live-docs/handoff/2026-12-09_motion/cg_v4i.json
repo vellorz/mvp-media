@@ -1,0 +1,125 @@
+{
+ "fails": [
+  {
+   "kind": "GRIP",
+   "shot": "S09",
+   "frame": 581,
+   "who": "G_journal",
+   "val": 1.365,
+   "msg": "moving prop not in a hand",
+   "to": 581
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S10",
+   "frame": 603,
+   "who": "G_journal",
+   "val": 0.28,
+   "msg": "moving prop not in a hand",
+   "to": 624
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S10",
+   "frame": 639,
+   "who": "G_journal",
+   "val": 0.218,
+   "msg": "moving prop not in a hand",
+   "to": 650
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S09",
+   "frame": 551,
+   "who": "G_lever",
+   "val": 0.555,
+   "msg": "moving prop not in a hand",
+   "to": 564
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S09",
+   "frame": 551,
+   "who": "G_platen",
+   "val": 1.364,
+   "msg": "moving prop not in a hand",
+   "to": 585
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S10",
+   "frame": 588,
+   "who": "G_platen",
+   "val": 1.298,
+   "msg": "moving prop not in a hand",
+   "to": 588
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S09",
+   "frame": 541,
+   "who": "S09_printer_h3-1",
+   "val": 0.045,
+   "msg": "single-frame hand jump",
+   "to": 541
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S09",
+   "frame": 547,
+   "who": "S09_printer_h3-1",
+   "val": 0.045,
+   "msg": "single-frame hand jump",
+   "to": 547
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S09",
+   "frame": 551,
+   "who": "S09_printer_h3-1",
+   "val": 0.041,
+   "msg": "single-frame hand jump",
+   "to": 551
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S09",
+   "frame": 555,
+   "who": "S09_printer_h3-1",
+   "val": 0.043,
+   "msg": "single-frame hand jump",
+   "to": 556
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S10",
+   "frame": 654,
+   "who": "S10_printer_h31",
+   "val": 0.085,
+   "msg": "single-frame hand jump",
+   "to": 654
+  }
+ ],
+ "notes": [
+  {
+   "shot": "S09",
+   "bob_hw": {
+    "S09_printer": 0.039
+   }
+  },
+  {
+   "shot": "S10",
+   "bob_hw": {
+    "S10_printer": 0.005
+   }
+  }
+ ],
+ "tol": {
+  "TOL_IN": 0.02,
+  "TOL_GAP": 0.015,
+  "TOL_SEAT": 0.04,
+  "TOL_GRIP": 0.09,
+  "TOL_JUMP": 0.035,
+  "BOBMAX": 0.1
+ }
+}

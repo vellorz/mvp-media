@@ -1,0 +1,84 @@
+{
+ "size": [
+  544,
+  960
+ ],
+ "fps": 30.0,
+ "step_s": 1.0,
+ "source": {
+  "S11": "list"
+ },
+ "keyframes": [
+  {
+   "shot": "S11",
+   "frame": 697,
+   "t": 0.0,
+   "file": "S11_0697.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_postman"
+   ],
+   "next": "S11_0714.png",
+   "clip_s": 0.567
+  },
+  {
+   "shot": "S11",
+   "frame": 714,
+   "t": 0.567,
+   "file": "S11_0714.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_grandma",
+    "S11_postman"
+   ],
+   "next": "S11_0732.png",
+   "clip_s": 0.6
+  },
+  {
+   "shot": "S11",
+   "frame": 732,
+   "t": 1.167,
+   "file": "S11_0732.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_grandma",
+    "S11_postman"
+   ],
+   "next": "S11_0746.png",
+   "clip_s": 0.467
+  },
+  {
+   "shot": "S11",
+   "frame": 746,
+   "t": 1.633,
+   "file": "S11_0746.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_boy",
+    "S11_grandma",
+    "S11_postman"
+   ],
+   "next": "S11_0777.png",
+   "clip_s": 1.033
+  },
+  {
+   "shot": "S11",
+   "frame": 777,
+   "t": 2.667,
+   "file": "S11_0777.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_boy",
+    "S11_grandma",
+    "S11_postman"
+   ],
+   "next": null,
+   "clip_s": null
+  }
+ ]
+}

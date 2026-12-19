@@ -1,0 +1,861 @@
+{
+ "S04": [
+  {
+   "frame": 185,
+   "t": 0.27,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 4.0
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "forearm across the chest, elbow bent",
+      "screen-right_B": "hand at the chin"
+     },
+     "lean_deg": -0.0
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hand at the chin",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -4.0
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "hand on the hip, elbow out"
+     },
+     "lean_deg": -0.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 1.3
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs arm screen-right: down at the side -> out at hip height, palm open",
+    "fishwife leans +4 deg",
+    "w0 turns front -> 3/4 right",
+    "w0 arm screen-right: down at the side -> forearm across the chest, elbow bent",
+    "w1 arm screen-left: hands clasped at the belly -> down at the side",
+    "w1 arm screen-left: hands clasped at the belly -> hand on the hip, elbow out"
+   ],
+   "motion": "0.5 s: customs screen-right arm moves from down at the side to out at hip height, palm open; fishwife body tilts 4 degrees one way; w0 turns from front to 3/4 right in one quick move, screen-right arm moves from down at the side to forearm across the chest, elbow bent; w1 screen-left arm moves from hands clasped at the belly to down at the side, screen-left arm moves from hands clasped at the belly to hand on the hip, elbow out. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 199,
+   "t": 0.73,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "out at hip height, palm open"
+     },
+     "lean_deg": 4.0
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "forearm across the chest, elbow bent",
+      "screen-right_B": "hand at the chin"
+     },
+     "lean_deg": 4.0
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hand at the chin",
+      "screen-right_B": "hand on the hip, elbow out"
+     },
+     "lean_deg": -4.0
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "hand on the hip, elbow out"
+     },
+     "lean_deg": -0.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "3/4 right",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": 2.0
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-left_B": "hand on the hip, elbow out"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs arm screen-right: out at hip height, palm open -> raised palm-up at shoulder height",
+    "customs leans -7 deg",
+    "fishwife turns front -> slight right",
+    "fishwife leans -4 deg",
+    "harbourman arm screen-right: hand at the chin -> hands clasped at the belly",
+    "w0 turns 3/4 right -> front",
+    "w1 arm screen-left: hand on the hip, elbow out -> hands clasped at the belly"
+   ],
+   "motion": "0.7 s: customs screen-right arm moves from out at hip height, palm open to raised palm-up at shoulder height, body tilts 7 degrees the other way; fishwife turns from front to slight right in one quick move, body tilts 4 degrees the other way; harbourman screen-right arm moves from hand at the chin to hands clasped at the belly; w0 turns from 3/4 right to front in one quick move; w1 screen-left arm moves from hand on the hip, elbow out to hands clasped at the belly. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 219,
+   "t": 1.4,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "raised palm-up at shoulder height"
+     },
+     "lean_deg": -2.7
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "slight right",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "hand at the chin"
+     },
+     "lean_deg": -0.1
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -4.0
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hand at the chin",
+      "screen-right_B": "hand on the hip, elbow out"
+     },
+     "lean_deg": -0.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": 1.9
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "sailor leans +4 deg"
+   ],
+   "motion": "0.4 s: sailor body tilts 4 degrees one way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 231,
+   "t": 1.8,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "raised palm-up at shoulder height"
+     },
+     "lean_deg": -2.7
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "slight right",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "hand at the chin"
+     },
+     "lean_deg": -0.1
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -4.0
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hand at the chin",
+      "screen-right_B": "hand on the hip, elbow out"
+     },
+     "lean_deg": 4.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": 1.8
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs leans +6 deg",
+    "sailor arm screen-right: hand on the hip, elbow out -> down at the side",
+    "sailor arm screen-right: hand at the chin -> hand on the hip, elbow out",
+    "w1 arm screen-left: hands clasped at the belly -> forearm across the chest, elbow bent"
+   ],
+   "motion": "0.4 s: customs body tilts 6 degrees one way; sailor screen-right arm moves from hand at the chin to hand on the hip, elbow out, screen-right arm moves from hand on the hip, elbow out to down at the side; w1 screen-left arm moves from hands clasped at the belly to forearm across the chest, elbow bent. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 243,
+   "t": 2.2,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "raised palm-up at shoulder height"
+     },
+     "lean_deg": 3.1
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "slight right",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "hand at the chin"
+     },
+     "lean_deg": -0.1
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "hand on the hip, elbow out"
+     },
+     "lean_deg": -4.0
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hand on the hip, elbow out",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 4.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": 1.7
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs leans -7 deg",
+    "fishwife turns slight right -> front",
+    "fishwife arm screen-right: hand at the chin -> hands clasped at the belly",
+    "sailor leans -8 deg",
+    "w1 turns front -> 3/4 left"
+   ],
+   "motion": "0.7 s: customs body tilts 7 degrees the other way; fishwife turns from slight right to front in one quick move, screen-right arm moves from hand at the chin to hands clasped at the belly; sailor body tilts 8 degrees the other way; w1 turns from front to 3/4 left in one quick move. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 265,
+   "t": 2.93,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "raised palm-up at shoulder height"
+     },
+     "lean_deg": -4.0
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-right_B": "hands clasped at the belly"
+     },
+     "lean_deg": -0.1
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -4.0
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": -4.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": 2.0
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "3/4 left",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs arm screen-left: hand on the hip, elbow out -> raised palm-up at shoulder height",
+    "customs arm screen-right: raised palm-up at shoulder height -> hand on the hip, elbow out",
+    "w0 arm screen-right: forearm across the chest, elbow bent -> hands clasped at the belly",
+    "w1 turns 3/4 left -> front"
+   ],
+   "motion": "0.4 s: customs screen-left arm moves from hand on the hip, elbow out to raised palm-up at shoulder height, screen-right arm moves from raised palm-up at shoulder height to hand on the hip, elbow out; w0 screen-right arm moves from forearm across the chest, elbow bent to hands clasped at the belly; w1 turns from 3/4 left to front in one quick move. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 277,
+   "t": 3.33,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised palm-up at shoulder height",
+      "screen-right_B": "hand on the hip, elbow out"
+     },
+     "lean_deg": -4.0
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-right_B": "hands clasped at the belly"
+     },
+     "lean_deg": -4.0
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -4.0
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": -4.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-right_B": "hands clasped at the belly"
+     },
+     "lean_deg": 2.0
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "fishwife turns front -> slight left",
+    "fishwife arm screen-right: hands clasped at the belly -> down at the side",
+    "harbourman arm screen-left: hands clasped at the belly -> forearm across the chest, elbow bent"
+   ],
+   "motion": "0.4 s: fishwife turns from front to slight left in one quick move, screen-right arm moves from hands clasped at the belly to down at the side; harbourman screen-left arm moves from hands clasped at the belly to forearm across the chest, elbow bent. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 289,
+   "t": 3.73,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised palm-up at shoulder height",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -3.8
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "slight left",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -4.0
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -4.0
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "hand on the hip, elbow out",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": -4.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-right_B": "hands clasped at the belly"
+     },
+     "lean_deg": 2.0
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs leans +8 deg",
+    "sailor leans +8 deg"
+   ],
+   "motion": "0.7 s: customs body tilts 8 degrees one way; sailor body tilts 8 degrees one way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 310,
+   "t": 4.43,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised palm-up at shoulder height",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": 4.0
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "slight left",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hand at the chin",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -4.0
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -4.0
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "forearm across the chest, elbow bent",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 4.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": 2.0
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -0.0
+    }
+   }
+  }
+ ],
+ "S11": [
+  {
+   "frame": 697,
+   "t": 0.23,
+   "chars": {
+    "boy": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hand at the chin",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -0.0
+    },
+    "grandma": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -0.0
+    },
+    "postman": {
+     "state": "walking",
+     "facing": "3/4 right",
+     "stride": 0.83,
+     "arms": {
+      "screen-left_A": "tuck",
+      "screen-right_B": "holding the prop at the waist (letter bundle)"
+     },
+     "lean_deg": 0.8
+    }
+   },
+   "next": [
+    "postman keeps walking",
+    "postman leans -5 deg"
+   ],
+   "motion": "0.6 s: postman walks to screen right, 1 step, feet planted, head bobs down on each step, body tilts 5 degrees the other way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 714,
+   "t": 0.8,
+   "chars": {
+    "boy": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hand at the chin",
+      "screen-left_B": "forearm across the chest, elbow bent"
+     },
+     "lean_deg": -0.0
+    },
+    "grandma": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -0.0
+    },
+    "postman": {
+     "state": "walking",
+     "facing": "3/4 right",
+     "stride": -0.68,
+     "arms": {
+      "screen-left_A": "tuck",
+      "screen-right_B": "holding the prop at the waist (letter bundle)"
+     },
+     "lean_deg": -4.0
+    }
+   },
+   "next": [
+    "grandma leans -4 deg",
+    "postman turns 3/4 right -> front",
+    "postman keeps walking"
+   ],
+   "motion": "0.6 s: grandma body tilts 4 degrees the other way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, turns from 3/4 right to front in one quick move. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 732,
+   "t": 1.4,
+   "chars": {
+    "boy": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hand at the chin",
+      "screen-right_B": "hand on the hip, elbow out"
+     },
+     "lean_deg": -0.0
+    },
+    "grandma": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -4.0
+    },
+    "postman": {
+     "state": "walking",
+     "facing": "front",
+     "stride": 0.44,
+     "arms": {
+      "screen-left_A": "tuck",
+      "screen-right_B": "holding the prop at the waist (letter bundle)"
+     },
+     "lean_deg": -4.0
+    }
+   },
+   "next": [
+    "boy leans -4 deg",
+    "postman turns front -> 3/4 right",
+    "postman keeps walking"
+   ],
+   "motion": "0.5 s: boy body tilts 4 degrees the other way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, turns from front to 3/4 right in one quick move. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 746,
+   "t": 1.87,
+   "chars": {
+    "boy": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hand at the chin",
+      "screen-right_B": "hand on the hip, elbow out"
+     },
+     "lean_deg": -4.0
+    },
+    "grandma": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": -4.0
+    },
+    "postman": {
+     "state": "walking",
+     "facing": "3/4 right",
+     "stride": -0.88,
+     "arms": {
+      "screen-left_A": "tuck",
+      "screen-right_B": "holding the prop at the waist (letter bundle)"
+     },
+     "lean_deg": -4.0
+    }
+   },
+   "next": [
+    "boy arm screen-right: hand at the chin -> hands clasped at the belly",
+    "boy leans +7 deg",
+    "grandma leans +8 deg",
+    "postman: walking -> standing",
+    "postman leans +8 deg"
+   ],
+   "motion": "1.0 s: boy screen-right arm moves from hand at the chin to hands clasped at the belly, body tilts 7 degrees one way; grandma body tilts 8 degrees one way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, body tilts 8 degrees one way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs."
+  },
+  {
+   "frame": 777,
+   "t": 2.9,
+   "chars": {
+    "boy": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": 3.0
+    },
+    "grandma": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "hands clasped at the belly",
+      "screen-left_B": "hands clasped at the belly"
+     },
+     "lean_deg": 4.0
+    },
+    "postman": {
+     "state": "standing",
+     "facing": "3/4 right",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "tuck",
+      "screen-right_B": "holding the prop at the waist (letter bundle)"
+     },
+     "lean_deg": 4.0
+    }
+   }
+  }
+ ]
+}

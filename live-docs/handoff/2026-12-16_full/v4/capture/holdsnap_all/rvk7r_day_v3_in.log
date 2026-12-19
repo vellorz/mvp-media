@@ -1,0 +1,13 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/rvk7r_day_v3.blend"
+Warning: File written by newer Blender binary (402.68), expect loss of data!
+FRAMECHECK_WARN FRAME_LEAD S11 0.24 lead head with a far figure (Rick pair slots .32/.64); warn only
+CLIPGATE_BOB S02 {'S02_bookseller': 0.029, 'S02_girl': 0.074, 'S02_kid': 0.006}
+CLIPGATE_BOB S06 {'S06_bookseller': 0.008, 'S06_fishwife': 0.022}
+CLIPGATE_BOB S07 {'S07_fisherman': 0.078}
+CLIPGATE_BOB S08 {'S08_bookseller': 0.075}
+CLIPGATE_BOB S11 {'S11_boy': 0.066, 'S11_grandma': 0.006, 'S11_postman': 0.026}
+CLIPGATE_BOB S17 {'S17_boy': 0.014, 'S17_c2': 0.039, 'S17_fisherman': 0.017}
+CLIPGATE_PASS hs/rvk7r_day_v3_in.json
+
+Blender quit

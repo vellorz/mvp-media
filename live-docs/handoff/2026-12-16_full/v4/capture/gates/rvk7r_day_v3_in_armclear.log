@@ -1,0 +1,16 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/rvk7r_day_v3.blend"
+Warning: File written by newer Blender binary (402.68), expect loss of data!
+ARMCLEAR_SHOT S17 1067 1169 12 arms
+Info: Total files 1222 | Changed 348 | Failed 0
+ARMCLEAR S17 S17_boy -1 behind cover f1067-1169 94 frames, worst 0.042 m
+ARMCLEAR S17 S17_boy 1 behind pages.001 f1067-1159 50 frames, worst 0.034 m
+ARMCLEAR S17 S17_fisherman 1 behind txt.023 f1067-1159 81 frames, worst 0.090 m
+ARMCLEAR S17 S17_girl -1 behind cover.004 f1067-1161 94 frames, worst 0.095 m
+ARMCLEAR S17 S17_girl 1 behind pages.005 f1067-1169 61 frames, worst 0.021 m
+ARMCLEAR S17 S17_fisherman -1 behind cover.002 f1118-1169 51 frames, worst 0.124 m
+ARMCLEAR arms 6
+Info: Saved "ac_unused.blend"
+ARMCLEAR_OK /tmp/ac_unused.blend
+
+Blender quit

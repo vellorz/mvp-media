@@ -1,0 +1,457 @@
+{
+ "author": "census measurer",
+ "date": "2026-12-15",
+ "units": "px in 1080x1920 frames; HW=head width; f=frame at 30fps",
+ "census": [
+  {
+   "vid": "01",
+   "frames": "~660-720",
+   "who": "rival far",
+   "dir": "across",
+   "type": "sneak"
+  },
+  {
+   "vid": "01",
+   "frames": "~860-910",
+   "who": "two on red carpet",
+   "dir": "toward",
+   "type": "normal"
+  },
+  {
+   "vid": "02",
+   "frames": "~660-710",
+   "who": "guards escorting",
+   "dir": "across/toward",
+   "type": "normal",
+   "confidence": "low"
+  },
+  {
+   "vid": "03",
+   "frames": "~380-480",
+   "who": "bowler man on rails",
+   "dir": "toward",
+   "type": "stroll",
+   "confidence": "low"
+  },
+  {
+   "vid": "05",
+   "frames": "~1095-1115",
+   "who": "bettor",
+   "dir": "diagonal toward",
+   "type": "carry-walk"
+  },
+  {
+   "vid": "06",
+   "frames": "~260-330",
+   "who": "guards",
+   "dir": "across",
+   "type": "patrol"
+  },
+  {
+   "vid": "06",
+   "frames": "~490-510",
+   "who": "Gary",
+   "dir": "toward",
+   "type": "normal"
+  },
+  {
+   "vid": "06",
+   "frames": "~1350-1450",
+   "who": "Gary walks home",
+   "dir": "diagonal toward",
+   "type": "normal"
+  },
+  {
+   "vid": "07",
+   "frames": "~140-250",
+   "who": "Eddie far",
+   "dir": "toward",
+   "type": "normal slow"
+  },
+  {
+   "vid": "07",
+   "frames": "635-770",
+   "who": "Eddie",
+   "dir": "across (screen-right), body 3/4 front",
+   "type": "normal/brisk tracked",
+   "measured": "W1"
+  },
+  {
+   "vid": "08",
+   "frames": "~160",
+   "who": "Jerry",
+   "dir": "across",
+   "type": "normal"
+  },
+  {
+   "vid": "08",
+   "frames": "~270-340",
+   "who": "street walkers",
+   "dir": "toward/diagonal",
+   "type": "normal + carry-walk"
+  },
+  {
+   "vid": "08",
+   "frames": "~1000-1060",
+   "who": "two kids",
+   "dir": "toward",
+   "type": "run"
+  },
+  {
+   "vid": "09",
+   "frames": "~220-250",
+   "who": "fired guy with box",
+   "dir": "toward",
+   "type": "carry-walk"
+  },
+  {
+   "vid": "09",
+   "frames": "~680-700",
+   "who": "guy with box",
+   "dir": "toward",
+   "type": "carry-walk"
+  },
+  {
+   "vid": "09",
+   "frames": "~1860-1890",
+   "who": "crowd with boxes",
+   "dir": "mixed",
+   "type": "crowd carry"
+  },
+  {
+   "vid": "11",
+   "frames": "~260-310",
+   "who": "customer",
+   "dir": "away",
+   "type": "normal"
+  },
+  {
+   "vid": "11",
+   "frames": "~1648-1676",
+   "who": "agent with tackle box",
+   "dir": "away",
+   "type": "carry-walk"
+  },
+  {
+   "vid": "13",
+   "frames": "0-46",
+   "who": "burglar",
+   "dir": "across then away",
+   "type": "sneak"
+  },
+  {
+   "vid": "14",
+   "frames": "895-952",
+   "who": "man dragging siege engine",
+   "dir": "diagonal up-right side-on",
+   "type": "pull/drag-walk"
+  },
+  {
+   "vid": "16",
+   "frames": "493-520",
+   "who": "knight",
+   "dir": "across then stop, 3/4 front",
+   "type": "normal"
+  },
+  {
+   "vid": "16",
+   "frames": "842-889",
+   "who": "two men with chest on pole",
+   "dir": "across screen-right side-on",
+   "type": "two-man carry",
+   "measured": "W2"
+  },
+  {
+   "vid": "17",
+   "frames": null,
+   "type": "none found"
+  },
+  {
+   "vid": "18",
+   "frames": "~130-200",
+   "who": "pill",
+   "dir": "in place",
+   "type": "waddle"
+  },
+  {
+   "vid": "18",
+   "frames": "~520-560",
+   "who": "tiny pill",
+   "dir": "away",
+   "type": "normal"
+  },
+  {
+   "vid": "18",
+   "frames": "~730-810",
+   "who": "pill crowd",
+   "dir": "toward door",
+   "type": "crowd march"
+  },
+  {
+   "vid": "18",
+   "frames": "~980-1010",
+   "who": "pill line",
+   "dir": "away/up",
+   "type": "crowd march"
+  },
+  {
+   "vid": "19",
+   "frames": "316-352",
+   "who": "policeman",
+   "dir": "toward/left",
+   "type": "stroll"
+  },
+  {
+   "vid": "19",
+   "frames": "~770-800",
+   "who": "two men",
+   "dir": "away through door",
+   "type": "normal"
+  },
+  {
+   "vid": "19",
+   "frames": "~810-830",
+   "who": "follow around corner",
+   "dir": "across/away",
+   "type": "normal"
+  },
+  {
+   "vid": "21",
+   "frames": "~150-200",
+   "who": "man holding neck",
+   "dir": "toward far",
+   "type": "limp"
+  },
+  {
+   "vid": "21",
+   "frames": "~340-360",
+   "who": "guy with sign",
+   "dir": "across",
+   "type": "carry-walk"
+  },
+  {
+   "vid": "21",
+   "frames": "~1610-1640",
+   "who": "guy",
+   "dir": "toward",
+   "type": "walk/stumble"
+  },
+  {
+   "vid": "23",
+   "frames": "~330-380",
+   "who": "miner with cart",
+   "dir": "across",
+   "type": "push-walk"
+  },
+  {
+   "vid": "23",
+   "frames": "1360-1386",
+   "who": "two miners with cash",
+   "dir": "toward/diagonal",
+   "type": "run + carry",
+   "measured": "W4"
+  },
+  {
+   "vid": "23",
+   "frames": "~1630-1660",
+   "who": "rich man",
+   "dir": "away",
+   "type": "run"
+  },
+  {
+   "vid": "25",
+   "frames": "~0-20",
+   "who": "samurai rolling bomb",
+   "dir": "across",
+   "type": "push-walk"
+  },
+  {
+   "vid": "25",
+   "frames": "~540-580",
+   "who": "samurai",
+   "dir": "across",
+   "type": "sneak"
+  },
+  {
+   "vid": "25",
+   "frames": "782-806",
+   "who": "samurai",
+   "dir": "toward + right",
+   "type": "creep",
+   "measured": "W3"
+  },
+  {
+   "vid": "34-stills",
+   "frames": "stills 9,33",
+   "type": "crawl; push-walk (cannon)"
+  },
+  {
+   "vid": "35-stills",
+   "frames": "stills 7,8,10,27",
+   "type": "brisk walk (traffic cop); tiny pedestrian"
+  }
+ ],
+ "measured": {
+  "W1_v07_f690-735": {
+   "HW_px": {
+    "v": 285,
+    "tag": "MEASURED"
+   },
+   "cam_pan_px_per_f": {
+    "v": [
+     -18,
+     -32
+    ],
+    "tag": "MEASURED"
+   },
+   "head_cy": {
+    "690": 692,
+    "694": 740,
+    "699": 684,
+    "704": 740,
+    "710": 692,
+    "715": 761,
+    "721": 726,
+    "726": 791,
+    "tag": "MEASURED"
+   },
+   "step_period_f": {
+    "v": 10.5,
+    "tag": "MEASURED"
+   },
+   "head_bob_pp_HW": {
+    "v": 0.2,
+    "tag": "MEASURED"
+   },
+   "foot_contact_frames": {
+    "v": [
+     692,
+     703,
+     713
+    ],
+    "tag": "MEASURED"
+   },
+   "head_low_lag_after_contact_f": {
+    "v": [
+     1,
+     2
+    ],
+    "tag": "MEASURED rough"
+   },
+   "speed_HW_per_f": {
+    "v": [
+     0.04,
+     0.07
+    ],
+    "tag": "INFERRED"
+   },
+   "stride_per_step_HW": {
+    "v": [
+     0.5,
+     0.65
+    ],
+    "tag": "INFERRED"
+   },
+   "timing": "ones (MEASURED)",
+   "facing": "3/4 front while travelling sideways",
+   "legs": "thick soft-curved lines, hook feet, trailing leg far back",
+   "arms": "one swings opposite, other on strap (INFERRED)"
+  },
+  "W2_v16_f856-889": {
+   "HW_px": {
+    "v": 110,
+    "tag": "MEASURED"
+   },
+   "bg_pan_px_per_f": {
+    "v": 10.5,
+    "tag": "MEASURED"
+   },
+   "speed_HW_per_f": {
+    "v": 0.1,
+    "tag": "MEASURED"
+   },
+   "passing_frames": {
+    "v": [
+     861.5,
+     869.5,
+     876.5,
+     884.5
+    ],
+    "tag": "MEASURED"
+   },
+   "step_period_f": {
+    "v": 7.7,
+    "tag": "MEASURED"
+   },
+   "stride_per_step_HW": {
+    "v": 0.75,
+    "tag": "INFERRED"
+   },
+   "head_bob_pp_HW": {
+    "v": "<=0.05",
+    "tag": "INFERRED"
+   },
+   "feet": "dark flat ovals ~0.5HW",
+   "timing": "ones (MEASURED)"
+  },
+  "W3_v25_f782-806": {
+   "HW_px": {
+    "v": [
+     289,
+     353
+    ],
+    "tag": "MEASURED"
+   },
+   "head_x_speed_px_per_f": {
+    "v": 21.5,
+    "tag": "MEASURED"
+   },
+   "head_cy_plateaus": {
+    "788-791": [
+     525,
+     532
+    ],
+    "797-799": 488,
+    "tag": "MEASURED"
+   },
+   "step_period_f": {
+    "v": 9,
+    "tag": "INFERRED"
+   },
+   "pose": "hands clasped at belly, knees slightly bent, feet barely lifted (INFERRED)",
+   "timing": "ones (MEASURED)"
+  },
+  "W4_v23_f1362-1381": {
+   "head_w_px": {
+    "v": [
+     143,
+     237
+    ],
+    "tag": "MEASURED"
+   },
+   "head_x_speed_px_per_f": {
+    "v": [
+     -30,
+     -20
+    ],
+    "tag": "MEASURED"
+   },
+   "step_period_f": {
+    "v": [
+     3,
+     4
+    ],
+    "tag": "INFERRED"
+   },
+   "legs": "bent knees, high lift, ghost/smear legs (INFERRED)",
+   "arms": "locked on cash at chest",
+   "timing": "ones (MEASURED)"
+  }
+ },
+ "sheets": [
+  "census_07_f690-735.jpg",
+  "census_16_f856-889.jpg",
+  "census_25_f782-806.jpg",
+  "census_23_f1362-1381.jpg"
+ ]
+}

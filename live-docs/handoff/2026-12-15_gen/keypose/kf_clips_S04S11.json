@@ -1,0 +1,162 @@
+{
+ "S04": [
+  {
+   "clip": 0,
+   "start": 185,
+   "end": 198,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "look_up",
+    "harbourman": "surprise",
+    "sailor": "deadpan_tick",
+    "w0": "look_up",
+    "w1": "neutral"
+   },
+   "motion": "0.5 s: customs screen-right arm moves from down at the side to out at hip height, palm open; fishwife body tilts 4 degrees one way; w0 turns from front to 3/4 right in one quick move, screen-right arm moves from down at the side to forearm across the chest, elbow bent; w1 screen-left arm moves from hands clasped at the belly to down at the side, screen-left arm moves from hands clasped at the belly to hand on the hip, elbow out. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  },
+  {
+   "clip": 1,
+   "start": 199,
+   "end": 218,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "look_up",
+    "harbourman": "surprise",
+    "sailor": "deadpan_tick",
+    "w0": "deadpan_tick",
+    "w1": "deadpan_tick"
+   },
+   "motion": "0.7 s: customs screen-right arm moves from out at hip height, palm open to raised palm-up at shoulder height, body tilts 7 degrees the other way; fishwife turns from front to slight right in one quick move, body tilts 4 degrees the other way; harbourman screen-right arm moves from hand at the chin to hands clasped at the belly; w0 turns from 3/4 right to front in one quick move; w1 screen-left arm moves from hand on the hip, elbow out to hands clasped at the belly. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  },
+  {
+   "clip": 2,
+   "start": 219,
+   "end": 230,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "surprise",
+    "harbourman": "smile",
+    "sailor": "deadpan_tick",
+    "w0": "deadpan",
+    "w1": "happy"
+   },
+   "motion": "0.4 s: sailor body tilts 4 degrees one way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  },
+  {
+   "clip": 3,
+   "start": 231,
+   "end": 242,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "surprise",
+    "harbourman": "smile",
+    "sailor": "deadpan_tick",
+    "w0": "happy",
+    "w1": "look_up"
+   },
+   "motion": "0.4 s: customs body tilts 6 degrees one way; sailor screen-right arm moves from hand at the chin to hand on the hip, elbow out, screen-right arm moves from hand on the hip, elbow out to down at the side; w1 screen-left arm moves from hands clasped at the belly to forearm across the chest, elbow bent. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  },
+  {
+   "clip": 4,
+   "start": 243,
+   "end": 264,
+   "faces": {
+    "customs": "angry_squint",
+    "fishwife": "surprise",
+    "harbourman": "smile",
+    "sailor": "surprise",
+    "w0": "deadpan_tick",
+    "w1": "smug"
+   },
+   "motion": "0.7 s: customs body tilts 7 degrees the other way; fishwife turns from slight right to front in one quick move, screen-right arm moves from hand at the chin to hands clasped at the belly; sailor body tilts 8 degrees the other way; w1 turns from front to 3/4 left in one quick move. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  },
+  {
+   "clip": 5,
+   "start": 265,
+   "end": 276,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "worried",
+    "harbourman": "smile",
+    "sailor": "sad",
+    "w0": "content",
+    "w1": "deadpan_tick"
+   },
+   "motion": "0.4 s: customs screen-left arm moves from hand on the hip, elbow out to raised palm-up at shoulder height, screen-right arm moves from raised palm-up at shoulder height to hand on the hip, elbow out; w0 screen-right arm moves from forearm across the chest, elbow bent to hands clasped at the belly; w1 turns from 3/4 left to front in one quick move. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  },
+  {
+   "clip": 6,
+   "start": 277,
+   "end": 288,
+   "faces": {
+    "customs": "stern",
+    "fishwife": "frown",
+    "harbourman": "smile",
+    "sailor": "surprise",
+    "w0": "look_up",
+    "w1": "content"
+   },
+   "motion": "0.4 s: fishwife turns from front to slight left in one quick move, screen-right arm moves from hands clasped at the belly to down at the side; harbourman screen-left arm moves from hands clasped at the belly to forearm across the chest, elbow bent. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  },
+  {
+   "clip": 7,
+   "start": 289,
+   "end": 310,
+   "faces": {
+    "customs": "smug",
+    "fishwife": "frown",
+    "harbourman": "smile",
+    "sailor": "sigh",
+    "w0": "deadpan",
+    "w1": "look_up"
+   },
+   "motion": "0.7 s: customs body tilts 8 degrees one way; sailor body tilts 8 degrees one way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  }
+ ],
+ "S11": [
+  {
+   "clip": 0,
+   "start": 697,
+   "end": 713,
+   "faces": {
+    "boy": "surprise",
+    "grandma": "smile",
+    "postman": "happy"
+   },
+   "motion": "0.6 s: postman walks to screen right, 1 step, feet planted, head bobs down on each step, body tilts 5 degrees the other way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  },
+  {
+   "clip": 1,
+   "start": 714,
+   "end": 731,
+   "faces": {
+    "boy": "surprise",
+    "grandma": "smile",
+    "postman": "grin"
+   },
+   "motion": "0.6 s: grandma body tilts 4 degrees the other way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, turns from 3/4 right to front in one quick move. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  },
+  {
+   "clip": 2,
+   "start": 732,
+   "end": 745,
+   "faces": {
+    "boy": "open_smile",
+    "grandma": "happy",
+    "postman": "proud"
+   },
+   "motion": "0.5 s: boy body tilts 4 degrees the other way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, turns from front to 3/4 right in one quick move. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  },
+  {
+   "clip": 3,
+   "start": 746,
+   "end": 777,
+   "faces": {
+    "boy": "grin",
+    "grandma": "grin",
+    "postman": "proud"
+   },
+   "motion": "1.0 s: boy screen-right arm moves from hand at the chin to hands clasped at the belly, body tilts 7 degrees one way; grandma body tilts 8 degrees one way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, body tilts 8 degrees one way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing)."
+  }
+ ]
+}

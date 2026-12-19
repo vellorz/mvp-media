@@ -1,0 +1,35 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/rvk7r_interior_v3.blend"
+Warning: File written by newer Blender binary (402.68), expect loss of data!
+Info: Total files 1222 | Changed 348 | Failed 0
+REVIEWFIX S03 S03_bookseller: snaps [[137, 138], [140, 143], [176, 178]] (51 curves)
+REVIEWFIX S03 S03_shopkeeper: snaps [[147, 150], [166, 168]] (54 curves)
+REVIEWFIX S16 S16_custB: onset 1034 delayed 2 f (react after another character)
+REVIEWFIX S16 S16_custA: onset 1037 delayed 2 f (react after another character)
+REVIEWFIX S16 S16_bookseller: snaps [[1013, 1015], [1033, 1035]] (57 curves)
+REVIEWFIX S16 S16_custA: snaps [[1039, 1041], [1052, 1054], [1063, 1065], [1039, 1043]] (57 curves)
+REVIEWFIX S16 S16_custB: snaps [[1034, 1036], [1036, 1038]] (42 curves)
+REVIEWFIX S19 S19_bookseller: snaps [[1205, 1207], [1221, 1224], [1259, 1260]] (54 curves)
+REVIEWFIX S21 S21_customs 1382-1387: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs 1389-1389: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs 1392-1393: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs 1397-1397: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs 1398-1398: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs 1409-1412: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs 1415-1418: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs 1421-1422: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs 1424-1425: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs 1429-1430: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs 1438-1447: hand carries a prop, left alone
+REVIEWFIX S21 S21_customs: already hold/snap
+REVIEWFIX S23 S23_apprentice 1450-1450: hand carries a prop, left alone
+REVIEWFIX S23 S23_apprentice 1476-1477: hand carries a prop, left alone
+REVIEWFIX S23 S23_apprentice 1478-1478: hand carries a prop, left alone
+REVIEWFIX S23 S23_apprentice: onset 1451 delayed 2 f (react after another character)
+REVIEWFIX S23 S23_apprentice: snaps [[1453, 1456]] (51 curves)
+REVIEWFIX S23 S23_printer: snaps [[1475, 1476]] (54 curves)
+REVIEWFIX S24 S24_kid: snaps [[1544, 1545]] (54 curves)
+Info: Saved "rvk7r_interior_v3_hs.blend"
+REVIEWFIX saved hs/rvk7r_interior_v3_hs.blend
+
+Blender quit

@@ -1,0 +1,11 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/rvk7r_interior_v3.blend"
+Warning: File written by newer Blender binary (402.68), expect loss of data!
+CLIPGATE GRIP S10 619-629 G_journal 0.169 moving prop not in a hand
+CLIPGATE JUMP S10 678-679 S10_printer_h31 0.173 single-frame hand jump
+CLIPGATE_BOB S09 {'S09_printer': 0.015}
+CLIPGATE_BOB S10 {'S10_printer': 0.008}
+CLIPGATE_BOB S15 {'S15_girl': 0.006, 'S15_kid': 0.008, 'S15_teen': 0.014}
+CLIPGATE_FAIL 2 gates/rvk7r_interior_v3_in_clipgate.json
+
+Blender quit

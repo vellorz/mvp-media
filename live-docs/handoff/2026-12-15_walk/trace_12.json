@@ -1,0 +1,2017 @@
+{
+ "video": "12_0m6G8pDtzNs.mp4",
+ "fps": 30,
+ "res": [
+  1080,
+  1920
+ ],
+ "walker": "boss (grey hair, dark navy suit, red tie), left of the pair; right arm around blue employee",
+ "frames": [
+  {
+   "f": 140,
+   "note": "cross-dissolve from previous shot; not traced"
+  },
+  {
+   "f": 141,
+   "note": "cross-dissolve from previous shot; not traced"
+  },
+  {
+   "f": 142,
+   "note": "cross-dissolve from previous shot; not traced"
+  },
+  {
+   "f": 143,
+   "face_white_bbox_xywh": [
+    139,
+    668,
+    297,
+    261
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 929,
+   "teeth_center": [
+    287.0,
+    837.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 342,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    321,
+    775
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "near_leg_foot": {
+    "ankle": [
+     239,
+     1637
+    ],
+    "toe": [
+     183,
+     1648
+    ],
+    "state": "planted",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 144,
+   "face_white_bbox_xywh": [
+    145,
+    709,
+    299,
+    255
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 964,
+   "teeth_center": [
+    289.0,
+    875.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 338,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    323,
+    814
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "near_leg_foot": {
+    "ankle": [
+     206,
+     1692
+    ],
+    "toe": [
+     144,
+     1703
+    ],
+    "state": "planted",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 145,
+   "face_white_bbox_xywh": [
+    150,
+    731,
+    301,
+    249
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 980,
+   "teeth_center": [
+    292.0,
+    893.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 334,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    325,
+    833
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 146,
+   "face_white_bbox_xywh": [
+    156,
+    731,
+    296,
+    245
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 976,
+   "teeth_center": [
+    295.0,
+    890.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 327,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    328,
+    831
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 147,
+   "face_white_bbox_xywh": [
+    163,
+    720,
+    288,
+    242
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 962,
+   "teeth_center": [
+    299.0,
+    877.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 325,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    331,
+    819
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 148,
+   "face_white_bbox_xywh": [
+    169,
+    714,
+    277,
+    238
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 952,
+   "teeth_center": [
+    302.0,
+    868.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 318,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    334,
+    811
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 149,
+   "face_white_bbox_xywh": [
+    174,
+    704,
+    272,
+    229
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 933,
+   "teeth_center": [
+    305.0,
+    852.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 315,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    336,
+    795
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 150,
+   "face_white_bbox_xywh": [
+    178,
+    698,
+    263,
+    223
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 921,
+   "teeth_center": [
+    307.0,
+    842.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 311,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    338,
+    786
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "near_leg_foot": {
+    "ankle": [
+     290,
+     1575
+    ],
+    "toe": null,
+    "state": "planted",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "far_leg_foot": {
+    "ankle": [
+     408,
+     1451
+    ],
+    "state": "lifted",
+    "src": "MEASURED by eye, +/-10-15 px"
+   },
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 151,
+   "face_white_bbox_xywh": [
+    185,
+    692,
+    255,
+    224
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 916,
+   "teeth_center": [
+    311.0,
+    837.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 304,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    341,
+    782
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 8.3,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 152,
+   "face_white_bbox_xywh": [
+    192,
+    688,
+    245,
+    223
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 911,
+   "teeth_center": [
+    314.0,
+    833.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 299,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    344,
+    779
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 6.6,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "bob": "head highest (local)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 153,
+   "face_white_bbox_xywh": [
+    196,
+    696,
+    245,
+    219
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 915,
+   "teeth_center": [
+    317.0,
+    838.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 294,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    346,
+    785
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 5.0,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "near_leg_foot": {
+    "ankle": [
+     254,
+     1518
+    ],
+    "toe": null,
+    "state": "contact",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "far_leg_foot": {
+    "ankle": [
+     370,
+     1508
+    ],
+    "state": "planted",
+    "src": "MEASURED by eye, +/-10-15 px"
+   },
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 154,
+   "face_white_bbox_xywh": [
+    200,
+    717,
+    243,
+    213
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 930,
+   "teeth_center": [
+    318.0,
+    855.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 291,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    347,
+    803
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 3.5,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "near_leg_foot": {
+    "ankle": [
+     245,
+     1537
+    ],
+    "toe": null,
+    "state": "planted",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "bob": "head lowest (local)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 155,
+   "face_white_bbox_xywh": [
+    203,
+    718,
+    243,
+    210
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 928,
+   "teeth_center": [
+    320.0,
+    854.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 286,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    349,
+    803
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 156,
+   "face_white_bbox_xywh": [
+    207,
+    711,
+    231,
+    207
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 918,
+   "teeth_center": [
+    322.0,
+    845.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 282,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    350,
+    794
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -0.1,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 157,
+   "face_white_bbox_xywh": [
+    211,
+    711,
+    229,
+    204
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 915,
+   "teeth_center": [
+    323.0,
+    843.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 278,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    351,
+    793
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -1.5,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 158,
+   "face_white_bbox_xywh": [
+    213,
+    709,
+    227,
+    200
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 909,
+   "teeth_center": [
+    323.0,
+    838.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 272,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    350,
+    789
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -1.8,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 159,
+   "face_white_bbox_xywh": [
+    213,
+    703,
+    224,
+    198
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 901,
+   "teeth_center": [
+    323.0,
+    831.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 268,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    350,
+    783
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -3.9,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 160,
+   "face_white_bbox_xywh": [
+    215,
+    701,
+    215,
+    196
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 897,
+   "teeth_center": [
+    323.0,
+    827.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 265,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    350,
+    779
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -5.1,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 161,
+   "face_white_bbox_xywh": [
+    218,
+    699,
+    207,
+    194
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 893,
+   "teeth_center": [
+    323.0,
+    825.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 261,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    349,
+    778
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -5.3,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 162,
+   "face_white_bbox_xywh": [
+    220,
+    698,
+    204,
+    193
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 891,
+   "teeth_center": [
+    323.0,
+    823.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 258,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    349,
+    776
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -4.3,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "bob": "head highest (local)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 163,
+   "face_white_bbox_xywh": [
+    221,
+    717,
+    204,
+    188
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 905,
+   "teeth_center": [
+    322.0,
+    838.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 253,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    347,
+    792
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -6.1,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 164,
+   "face_white_bbox_xywh": [
+    221,
+    727,
+    206,
+    185
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 912,
+   "teeth_center": [
+    321.0,
+    847.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 249,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    346,
+    802
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "bob": "head lowest (local)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 165,
+   "face_white_bbox_xywh": [
+    222,
+    728,
+    200,
+    182
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 910,
+   "teeth_center": [
+    320.0,
+    846.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 246,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    345,
+    802
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -3.5,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 166,
+   "face_white_bbox_xywh": [
+    223,
+    724,
+    196,
+    180
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 904,
+   "teeth_center": [
+    319.0,
+    841.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 244,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    343,
+    797
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -2.4,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 167,
+   "face_white_bbox_xywh": [
+    224,
+    723,
+    189,
+    178
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 901,
+   "teeth_center": [
+    318.0,
+    838.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 239,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    342,
+    795
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 0.3,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 168,
+   "face_white_bbox_xywh": [
+    223,
+    719,
+    185,
+    174
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 893,
+   "teeth_center": [
+    317.0,
+    832.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 235,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    341,
+    790
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 2.7,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 169,
+   "face_white_bbox_xywh": [
+    224,
+    715,
+    179,
+    171
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 886,
+   "teeth_center": [
+    316.0,
+    826.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 233,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    339,
+    784
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 2.3,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 170,
+   "face_white_bbox_xywh": [
+    225,
+    714,
+    172,
+    168
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 882,
+   "teeth_center": [
+    315.0,
+    823.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 231,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    338,
+    781
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 6.9,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 171,
+   "face_white_bbox_xywh": [
+    227,
+    713,
+    172,
+    166
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 879,
+   "teeth_center": [
+    315.0,
+    821.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 227,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    338,
+    780
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 3.0,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 172,
+   "face_white_bbox_xywh": [
+    229,
+    710,
+    170,
+    165
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 875,
+   "teeth_center": [
+    315.0,
+    817.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 223,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    337,
+    777
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 5.5,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "bob": "head highest (local)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 173,
+   "face_white_bbox_xywh": [
+    230,
+    715,
+    168,
+    162
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 877,
+   "teeth_center": [
+    315.0,
+    820.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 220,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    337,
+    780
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 10.0,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 174,
+   "face_white_bbox_xywh": [
+    231,
+    722,
+    162,
+    161
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 883,
+   "teeth_center": [
+    315.0,
+    826.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 218,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    337,
+    787
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 8.6,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "bob": "head lowest (local)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 175,
+   "face_white_bbox_xywh": [
+    235,
+    721,
+    160,
+    158
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 879,
+   "teeth_center": [
+    317.0,
+    824.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 215,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    338,
+    785
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 10.2,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 176,
+   "face_white_bbox_xywh": [
+    238,
+    723,
+    155,
+    155
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 878,
+   "teeth_center": [
+    318.0,
+    824.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 212,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    339,
+    786
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 10.4,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 177,
+   "face_white_bbox_xywh": [
+    241,
+    726,
+    159,
+    154
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 880,
+   "teeth_center": [
+    321.0,
+    826.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 207,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    342,
+    789
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 13.2,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "A: walk toward camera, camera dollies back faster"
+  },
+  {
+   "f": 178,
+   "face_white_bbox_xywh": [
+    243,
+    724,
+    179,
+    149
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 873,
+   "teeth_center": [
+    323.0,
+    821.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 207,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    344,
+    784
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 11.9,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 179,
+   "face_white_bbox_xywh": [
+    248,
+    722,
+    190,
+    148
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 870,
+   "teeth_center": [
+    327.0,
+    818.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 205,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    347,
+    781
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 180,
+   "face_white_bbox_xywh": [
+    256,
+    721,
+    185,
+    149
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 870,
+   "teeth_center": [
+    332.0,
+    818.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 201,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    352,
+    782
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 9.7,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 181,
+   "face_white_bbox_xywh": [
+    263,
+    720,
+    182,
+    149
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 869,
+   "teeth_center": [
+    338.0,
+    817.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 199,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    358,
+    781
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 7.8,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "near_leg_foot": {
+    "ankle": [
+     310,
+     1274
+    ],
+    "toe": [
+     277,
+     1279
+    ],
+    "state": "contact",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "bob": "head highest (local)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 182,
+   "face_white_bbox_xywh": [
+    270,
+    728,
+    181,
+    147
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 875,
+   "teeth_center": [
+    344.0,
+    824.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 198,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    364,
+    788
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 7.2,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "near_leg_foot": {
+    "ankle": [
+     297,
+     1293
+    ],
+    "toe": [
+     263,
+     1297
+    ],
+    "state": "planted",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 183,
+   "face_white_bbox_xywh": [
+    278,
+    738,
+    181,
+    145
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 883,
+   "teeth_center": [
+    352.0,
+    832.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 195,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    372,
+    797
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 4.8,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "near_leg_foot": {
+    "ankle": [
+     310,
+     1290
+    ],
+    "toe": [
+     277,
+     1297
+    ],
+    "state": "planted",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 184,
+   "face_white_bbox_xywh": [
+    288,
+    740,
+    179,
+    145
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 885,
+   "teeth_center": [
+    361.0,
+    834.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 197,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    381,
+    799
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 2.2,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "near_leg_foot": {
+    "ankle": [
+     310,
+     1303
+    ],
+    "toe": [
+     283,
+     1310
+    ],
+    "state": "planted",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "bob": "head lowest (local)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 185,
+   "face_white_bbox_xywh": [
+    299,
+    742,
+    179,
+    145
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 887,
+   "teeth_center": [
+    372.0,
+    836.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 196,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    392,
+    801
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": 1.1,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "near_leg_foot": {
+    "ankle": [
+     343,
+     1301
+    ],
+    "toe": [
+     310,
+     1303
+    ],
+    "state": "planted",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 186,
+   "face_white_bbox_xywh": [
+    310,
+    745,
+    180,
+    144
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 889,
+   "teeth_center": [
+    384.0,
+    838.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 195,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    404,
+    803
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -1.2,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "near_leg_foot": {
+    "ankle": [
+     366,
+     1301
+    ],
+    "toe": [
+     336,
+     1301
+    ],
+    "state": "planted",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 187,
+   "face_white_bbox_xywh": [
+    322,
+    744,
+    183,
+    142
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 886,
+   "teeth_center": [
+    397.0,
+    836.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 196,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    417,
+    801
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -1.9,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "near_leg_foot": {
+    "ankle": [
+     392,
+     1300
+    ],
+    "toe": [
+     363,
+     1306
+    ],
+    "state": "planted",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "far_leg_foot": {
+    "ankle": [
+     486,
+     1244
+    ],
+    "state": "lifted",
+    "src": "MEASURED by eye, +/-10-15 px"
+   },
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 188,
+   "face_white_bbox_xywh": [
+    336,
+    745,
+    184,
+    144
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 889,
+   "teeth_center": [
+    411.0,
+    838.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 200,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    431,
+    802
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "near_leg_foot": {
+    "ankle": [
+     431,
+     1309
+    ],
+    "toe": [
+     397,
+     1310
+    ],
+    "state": "planted (heel off soon)",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "far_leg_foot": {
+    "ankle": [
+     467,
+     1223
+    ],
+    "state": "lifted",
+    "src": "MEASURED by eye, +/-10-15 px"
+   },
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 189,
+   "face_white_bbox_xywh": [
+    354,
+    746,
+    182,
+    148
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 894,
+   "teeth_center": [
+    428.0,
+    842.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 198,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    448,
+    806
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -7.2,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "near_leg_foot": {
+    "ankle": [
+     469,
+     1309
+    ],
+    "toe": [
+     426,
+     1309
+    ],
+    "state": "planted/last frame before lift",
+    "src": "MEASURED by eye on 50px grid, +/-10 px"
+   },
+   "far_leg_foot": {
+    "ankle": [
+     447,
+     1190
+    ],
+    "state": "lifted",
+    "src": "MEASURED by eye, +/-10-15 px"
+   },
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 190,
+   "face_white_bbox_xywh": [
+    370,
+    746,
+    184,
+    150
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 896,
+   "teeth_center": [
+    445.0,
+    843.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 201,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    465,
+    807
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -9.2,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "far_leg_foot": {
+    "ankle": [
+     413,
+     1294
+    ],
+    "state": "contact",
+    "src": "MEASURED by eye, +/-10-15 px"
+   },
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 191,
+   "face_white_bbox_xywh": [
+    386,
+    746,
+    189,
+    151
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 897,
+   "teeth_center": [
+    463.0,
+    844.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 205,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    483,
+    807
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "tie_angle_deg": -7.0,
+   "tie_src": "MEASURED (auto PCA of red tie pixels; + = tip to screen-right; includes any camera roll)",
+   "far_leg_foot": {
+    "ankle": [
+     429,
+     1316
+    ],
+    "state": "planted",
+    "src": "MEASURED by eye, +/-10-15 px"
+   },
+   "bob": "head highest (local)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 192,
+   "face_white_bbox_xywh": [
+    406,
+    750,
+    190,
+    154
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 904,
+   "teeth_center": [
+    482.0,
+    850.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 208,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    503,
+    813
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 193,
+   "face_white_bbox_xywh": [
+    424,
+    758,
+    194,
+    157
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 915,
+   "teeth_center": [
+    502.0,
+    860.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 213,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    523,
+    822
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 194,
+   "face_white_bbox_xywh": [
+    442,
+    770,
+    198,
+    161
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 931,
+   "teeth_center": [
+    522.0,
+    875.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 216,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    544,
+    836
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "bob": "head lowest (local)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 195,
+   "face_white_bbox_xywh": [
+    458,
+    771,
+    206,
+    164
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 935,
+   "teeth_center": [
+    541.0,
+    877.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 222,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    563,
+    837
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 196,
+   "face_white_bbox_xywh": [
+    474,
+    771,
+    196,
+    167
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 938,
+   "teeth_center": [
+    559.0,
+    879.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 226,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    582,
+    838
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 197,
+   "face_white_bbox_xywh": [
+    491,
+    770,
+    180,
+    174
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 944,
+   "teeth_center": [
+    578.0,
+    883.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 231,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    601,
+    841
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 198,
+   "face_white_bbox_xywh": [
+    509,
+    769,
+    165,
+    181
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 950,
+   "teeth_center": [
+    598.0,
+    886.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "HW_px": 238,
+   "HW_src": "INFERRED: 5.32*sqrt(teeth area), calibrated on f183-190 where full head outline is visible (outer HW 196 px at f185)",
+   "head_center": [
+    622,
+    843
+   ],
+   "head_center_src": "INFERRED (teeth + offset measured at f185)",
+   "new_drawing": true,
+   "segment": "B: walk, camera trucks/pans (scene slides right)"
+  },
+  {
+   "f": 199,
+   "face_white_bbox_xywh": [
+    527,
+    766,
+    153,
+    187
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 953,
+   "teeth_center": [
+    593.0,
+    839.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "B/C transition",
+   "HW_px_alt": 252,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 200,
+   "face_white_bbox_xywh": [
+    546,
+    767,
+    143,
+    190
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 957,
+   "teeth_center": [
+    617.0,
+    840.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "B/C transition",
+   "HW_px_alt": 256,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 201,
+   "face_white_bbox_xywh": [
+    566,
+    771,
+    151,
+    194
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 965,
+   "teeth_center": [
+    645.0,
+    844.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "B/C transition",
+   "HW_px_alt": 262,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 202,
+   "face_white_bbox_xywh": [
+    582,
+    788,
+    161,
+    187
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 975,
+   "new_drawing": true,
+   "segment": "B/C transition",
+   "HW_px_alt": 252,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 203,
+   "face_white_bbox_xywh": [
+    592,
+    777,
+    160,
+    199
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 976,
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 269,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 204,
+   "face_white_bbox_xywh": [
+    605,
+    795,
+    178,
+    190
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 985,
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 256,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 205,
+   "face_white_bbox_xywh": [
+    620,
+    792,
+    177,
+    195
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 987,
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 263,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 206,
+   "face_white_bbox_xywh": [
+    638,
+    788,
+    180,
+    207
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 995,
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 279,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 207,
+   "face_white_bbox_xywh": [
+    659,
+    774,
+    205,
+    237
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 1011,
+   "teeth_center": [
+    772.0,
+    863.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 320,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 208,
+   "face_white_bbox_xywh": [
+    681,
+    772,
+    224,
+    252
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 1024,
+   "teeth_center": [
+    796.0,
+    867.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 340,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 209,
+   "face_white_bbox_xywh": [
+    702,
+    771,
+    235,
+    264
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 1035,
+   "teeth_center": [
+    820.0,
+    871.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 356,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 210,
+   "face_white_bbox_xywh": [
+    721,
+    764,
+    236,
+    274
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 1038,
+   "teeth_center": [
+    844.0,
+    867.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 370,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 211,
+   "face_white_bbox_xywh": [
+    738,
+    748,
+    240,
+    286
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 1034,
+   "teeth_center": [
+    868.0,
+    859.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 386,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 212,
+   "face_white_bbox_xywh": [
+    755,
+    737,
+    270,
+    296
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 1033,
+   "teeth_center": [
+    890.0,
+    853.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 400,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 213,
+   "face_white_bbox_xywh": [
+    770,
+    736,
+    266,
+    307
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 1043,
+   "teeth_center": [
+    905.0,
+    855.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 414,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  },
+  {
+   "f": 214,
+   "face_white_bbox_xywh": [
+    784,
+    731,
+    296,
+    324
+   ],
+   "face_white_bbox_src": "MEASURED (auto, white face pixels below hair)",
+   "chin_y": 1055,
+   "teeth_center": [
+    956.0,
+    942.0
+   ],
+   "teeth_center_src": "MEASURED (auto)",
+   "new_drawing": true,
+   "segment": "C: slowing, releases buddy, gestures to door",
+   "HW_px_alt": 437,
+   "HW_alt_src": "INFERRED: 1.35 x white-face height (teeth scale invalid here, face turned/teeth redrawn); +/-10%"
+  }
+ ]
+}

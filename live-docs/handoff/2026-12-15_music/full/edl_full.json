@@ -1,0 +1,226 @@
+{
+ "fps": 30,
+ "seed": 11,
+ "note": "one clip = whole 30 fps timeline, frame 0 = VO start; action frames INFERRED from rvk6_shotplan, refine on renders",
+ "clips": [
+  {
+   "id": "full",
+   "t0": 0.0,
+   "speed": 1.0,
+   "actions": [
+    {
+     "t": 2.0,
+     "kind": "step",
+     "what": "kid runs to bookseller",
+     "shot": "S02",
+     "frame": 60
+    },
+    {
+     "t": 5.0,
+     "kind": "put_down",
+     "what": "empty crate on bare shelf",
+     "shot": "S03",
+     "frame": 150
+    },
+    {
+     "t": 7.733,
+     "kind": "press",
+     "what": "customs stamp",
+     "shot": "S04",
+     "frame": 232
+    },
+    {
+     "t": 9.667,
+     "kind": "put_down",
+     "what": "crate held back",
+     "shot": "S04",
+     "frame": 290,
+     "file": "impact_thud/oga_bfh1_wood_hit_01.wav"
+    },
+    {
+     "t": 11.2,
+     "kind": "contact",
+     "what": "stack of books lifted",
+     "shot": "S06",
+     "frame": 336,
+     "file": "paper_book/oga_card_shove_1.wav"
+    },
+    {
+     "t": 11.733,
+     "kind": "face_swap",
+     "what": "fishwife",
+     "shot": "S06",
+     "frame": 352
+    },
+    {
+     "t": 12.4,
+     "kind": "face_swap",
+     "what": "fisherman laughs",
+     "shot": "S07",
+     "frame": 372
+    },
+    {
+     "t": 13.833,
+     "kind": "contact",
+     "what": "book tapped",
+     "shot": "S07",
+     "frame": 415,
+     "file": "paper_book/fs156927_bkClose.wav"
+    },
+    {
+     "t": 15.2,
+     "kind": "impact",
+     "what": "knee slap homework",
+     "shot": "S07",
+     "frame": 456,
+     "file": "impact_thud/oga_bfh1_hit_01.wav"
+    },
+    {
+     "t": 17.067,
+     "kind": "contact",
+     "what": "songbook shut",
+     "shot": "S08",
+     "frame": 512,
+     "file": "paper_book/fs83239_bookclosing.wav"
+    },
+    {
+     "t": 18.667,
+     "kind": "impact",
+     "what": "press lever clunk",
+     "shot": "S09",
+     "frame": 560
+    },
+    {
+     "t": 21.0,
+     "kind": "paper",
+     "what": "journal sheet slides off press",
+     "shot": "S10",
+     "frame": 630,
+     "file": "paper_book/fs464302_PaperSlide.wav"
+    },
+    {
+     "t": 23.733,
+     "kind": "paper",
+     "what": "envelope from bag",
+     "shot": "S11",
+     "frame": 712
+    },
+    {
+     "t": 24.933,
+     "kind": "door",
+     "what": "letter through door",
+     "shot": "S11",
+     "frame": 748
+    },
+    {
+     "t": 27.133,
+     "kind": "page",
+     "what": "page turn",
+     "shot": "S12",
+     "frame": 814
+    },
+    {
+     "t": 27.9,
+     "kind": "click",
+     "what": "pen click",
+     "shot": "S12",
+     "frame": 837
+    },
+    {
+     "t": 31.567,
+     "kind": "tear",
+     "what": "wrap torn",
+     "shot": "S15",
+     "frame": 947,
+     "file": "paper_book/fs151231_Crumpling_Paper.wav"
+    },
+    {
+     "t": 33.333,
+     "kind": "face_swap",
+     "what": "kid it worked",
+     "shot": "S15",
+     "frame": 1000
+    },
+    {
+     "t": 36.333,
+     "kind": "page",
+     "what": "book opens",
+     "shot": "S17",
+     "frame": 1090
+    },
+    {
+     "t": 38.0,
+     "kind": "face_swap",
+     "what": "fisherman kids",
+     "shot": "S17",
+     "frame": 1140
+    },
+    {
+     "t": 41.0,
+     "kind": "contact",
+     "what": "hand on counter",
+     "shot": "S19",
+     "frame": 1230
+    },
+    {
+     "t": 43.0,
+     "kind": "press",
+     "what": "customs stamp",
+     "shot": "S20",
+     "frame": 1290
+    },
+    {
+     "t": 45.133,
+     "kind": "paper",
+     "what": "paper sheet slide",
+     "shot": "S21",
+     "frame": 1354
+    },
+    {
+     "t": 47.0,
+     "kind": "impact",
+     "what": "paper roll lands",
+     "shot": "S21",
+     "frame": 1410,
+     "file": "impact_thud/fs215162_thud.wav"
+    },
+    {
+     "t": 49.0,
+     "kind": "page",
+     "what": "page",
+     "shot": "S23",
+     "frame": 1470
+    },
+    {
+     "t": 51.0,
+     "kind": "paper",
+     "what": "list lands on mat",
+     "shot": "S24",
+     "frame": 1530,
+     "file": "paper_book/oga_card_place_1.wav"
+    },
+    {
+     "t": 54.667,
+     "kind": "drop",
+     "what": "books flood",
+     "shot": "S26",
+     "frame": 1640
+    },
+    {
+     "t": 55.167,
+     "kind": "face_swap",
+     "what": "grandma",
+     "shot": "S26",
+     "frame": 1655
+    },
+    {
+     "t": 55.867,
+     "kind": "face_swap",
+     "what": "fisherman",
+     "shot": "S27",
+     "frame": 1676
+    }
+   ]
+  }
+ ]
+}

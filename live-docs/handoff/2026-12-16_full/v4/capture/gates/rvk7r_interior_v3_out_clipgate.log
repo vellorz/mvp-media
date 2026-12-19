@@ -1,0 +1,10 @@
+CLIPGATE GRIP S10 611-617 G_journal 0.653 moving prop not in a hand
+CLIPGATE JUMP S10 678-679 S10_printer_h31 0.173 single-frame hand jump
+CLIPGATE_BOB S09 {'S09_printer': 0.015}
+CLIPGATE_BOB S10 {'S10_printer': 0.008}
+CLIPGATE_BOB S15 {'S15_girl': 0.005, 'S15_kid': 0.009, 'S15_teen': 0.014}
+CLIPGATE_FAIL 2 gates/rvk7r_interior_v3_out_clipgate.json
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/final/rvk7r_interior_v3_fix.blend"
+
+Blender quit

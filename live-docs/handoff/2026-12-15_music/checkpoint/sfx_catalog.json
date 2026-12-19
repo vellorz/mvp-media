@@ -1,0 +1,2362 @@
+[
+ {
+  "file": "pop_click/oga_click_001.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.097,
+  "peak_dbfs": -1.4,
+  "description": "Kenney Interface Sounds click_001 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_toggle_001.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.136,
+  "peak_dbfs": -0.9,
+  "description": "Kenney Interface Sounds toggle_001 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_drop_002.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.188,
+  "peak_dbfs": -1.1,
+  "description": "Kenney Interface Sounds drop_002 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_select_001.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.04,
+  "peak_dbfs": -1.1,
+  "description": "Kenney Interface Sounds select_001 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_switch_002.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.608,
+  "peak_dbfs": -0.9,
+  "description": "Kenney Interface Sounds switch_002 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_click1.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks (https://opengameart.org/sites/default/files/UI_SFX_Set.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.092,
+  "peak_dbfs": -15.0,
+  "description": "Kenney UI SFX click1 - button click"
+ },
+ {
+  "file": "pop_click/oga_click3.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks (https://opengameart.org/sites/default/files/UI_SFX_Set.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.086,
+  "peak_dbfs": -2.8,
+  "description": "Kenney UI SFX click3 - button click"
+ },
+ {
+  "file": "pop_click/oga_mouseclick1.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks (https://opengameart.org/sites/default/files/UI_SFX_Set.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.047,
+  "peak_dbfs": -30.8,
+  "description": "Kenney UI SFX mouseclick1 - button click"
+ },
+ {
+  "file": "pop_click/oga_switch2.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks (https://opengameart.org/sites/default/files/UI_SFX_Set.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.26,
+  "peak_dbfs": -5.2,
+  "description": "Kenney UI SFX switch2 - button click"
+ },
+ {
+  "file": "pop_click/oga_switch10.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks (https://opengameart.org/sites/default/files/UI_SFX_Set.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.254,
+  "peak_dbfs": -9.2,
+  "description": "Kenney UI SFX switch10 - button click"
+ },
+ {
+  "file": "whoosh/oga_whoosh2_0.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/air-whoosh (https://opengameart.org/sites/default/files/whoosh2_0.wav)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 5.247,
+  "peak_dbfs": -10.2,
+  "description": "air whoosh"
+ },
+ {
+  "file": "whoosh/oga_sfx100v2_air_01.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.637,
+  "peak_dbfs": -7.2,
+  "description": "sfx100v2 air_01 - air whoosh"
+ },
+ {
+  "file": "whoosh/oga_sfx100v2_air_02.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.105,
+  "peak_dbfs": -4.4,
+  "description": "sfx100v2 air_02 - air whoosh"
+ },
+ {
+  "file": "whoosh/oga_sfx100v2_air_03.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.276,
+  "peak_dbfs": -1.1,
+  "description": "sfx100v2 air_03 - air whoosh"
+ },
+ {
+  "file": "impact_thud/oga_bfh1_hit_01.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.724,
+  "peak_dbfs": -3.0,
+  "description": "bfh1 hit_01 - impact/fall"
+ },
+ {
+  "file": "impact_thud/oga_bfh1_hit_02.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.778,
+  "peak_dbfs": -7.2,
+  "description": "bfh1 hit_02 - impact/fall"
+ },
+ {
+  "file": "impact_thud/oga_bfh1_hit_03.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.477,
+  "peak_dbfs": -4.3,
+  "description": "bfh1 hit_03 - impact/fall"
+ },
+ {
+  "file": "impact_thud/oga_bfh1_hit_04.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.417,
+  "peak_dbfs": -2.2,
+  "description": "bfh1 hit_04 - impact/fall"
+ },
+ {
+  "file": "impact_thud/oga_bfh1_hit_06.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.595,
+  "peak_dbfs": -2.6,
+  "description": "bfh1 hit_06 - impact/fall"
+ },
+ {
+  "file": "impact_thud/oga_bfh1_falling_01.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.069,
+  "peak_dbfs": -1.0,
+  "description": "bfh1 falling_01 - impact/fall"
+ },
+ {
+  "file": "impact_thud/oga_bfh1_falling_02.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.035,
+  "peak_dbfs": -2.0,
+  "description": "bfh1 falling_02 - impact/fall"
+ },
+ {
+  "file": "impact_thud/oga_bfh1_wood_hit_01.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.243,
+  "peak_dbfs": -1.6,
+  "description": "bfh1 wood_hit_01 - impact/fall"
+ },
+ {
+  "file": "impact_thud/oga_bfh1_wood_falling_01.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.682,
+  "peak_dbfs": -2.8,
+  "description": "bfh1 wood_falling_01 - impact/fall"
+ },
+ {
+  "file": "impact_thud/oga_sfx100v2_hit_01.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.455,
+  "peak_dbfs": -0.6,
+  "description": "sfx100v2 hit_01 - thud"
+ },
+ {
+  "file": "impact_thud/oga_sfx100v2_hit_03.wav",
+  "category": "impact_thud",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.218,
+  "peak_dbfs": -0.9,
+  "description": "sfx100v2 hit_03 - thud"
+ },
+ {
+  "file": "paper_book/oga_card_slide_1.wav",
+  "category": "paper_book",
+  "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.496,
+  "peak_dbfs": -1.5,
+  "description": "Kenney Casino card-slide-1 - card/paper foley"
+ },
+ {
+  "file": "paper_book/oga_card_place_1.wav",
+  "category": "paper_book",
+  "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.606,
+  "peak_dbfs": -1.2,
+  "description": "Kenney Casino card-place-1 - card/paper foley"
+ },
+ {
+  "file": "paper_book/oga_card_shove_1.wav",
+  "category": "paper_book",
+  "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.766,
+  "peak_dbfs": -2.0,
+  "description": "Kenney Casino card-shove-1 - card/paper foley"
+ },
+ {
+  "file": "paper_book/oga_card_fan_1.wav",
+  "category": "paper_book",
+  "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.721,
+  "peak_dbfs": -0.8,
+  "description": "Kenney Casino card-fan-1 - card/paper foley"
+ },
+ {
+  "file": "paper_book/oga_cards_pack_open_1.wav",
+  "category": "paper_book",
+  "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.937,
+  "peak_dbfs": 0.0,
+  "description": "Kenney Casino cards-pack-open-1 - card/paper foley"
+ },
+ {
+  "file": "footstep/oga_wood01.wav",
+  "category": "footstep",
+  "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud (https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.228,
+  "peak_dbfs": -20.8,
+  "description": "kdd steps wood01"
+ },
+ {
+  "file": "footstep/oga_wood02.wav",
+  "category": "footstep",
+  "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud (https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.207,
+  "peak_dbfs": -25.3,
+  "description": "kdd steps wood02"
+ },
+ {
+  "file": "footstep/oga_wood03.wav",
+  "category": "footstep",
+  "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud (https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.295,
+  "peak_dbfs": -12.8,
+  "description": "kdd steps wood03"
+ },
+ {
+  "file": "footstep/oga_stone01.wav",
+  "category": "footstep",
+  "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud (https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.248,
+  "peak_dbfs": -10.9,
+  "description": "kdd steps stone01"
+ },
+ {
+  "file": "footstep/oga_gravel.wav",
+  "category": "footstep",
+  "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud (https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.704,
+  "peak_dbfs": -15.4,
+  "description": "kdd steps gravel"
+ },
+ {
+  "file": "footstep/oga_leaves01.wav",
+  "category": "footstep",
+  "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud (https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.391,
+  "peak_dbfs": -22.6,
+  "description": "kdd steps leaves01"
+ },
+ {
+  "file": "footstep/oga_sfx100v2_footstep_01.wav",
+  "category": "footstep",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.348,
+  "peak_dbfs": -13.8,
+  "description": "sfx100v2 footstep_01"
+ },
+ {
+  "file": "footstep/oga_sfx100v2_footstep_02.wav",
+  "category": "footstep",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.276,
+  "peak_dbfs": -8.9,
+  "description": "sfx100v2 footstep_02"
+ },
+ {
+  "file": "footstep/oga_sfx100v2_footstep_wood_01.wav",
+  "category": "footstep",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.284,
+  "peak_dbfs": -15.7,
+  "description": "sfx100v2 footstep_wood_01"
+ },
+ {
+  "file": "footstep/oga_sfx100v2_footstep_wood_02.wav",
+  "category": "footstep",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.231,
+  "peak_dbfs": -21.0,
+  "description": "sfx100v2 footstep_wood_02"
+ },
+ {
+  "file": "door/oga_sfx100v2_door_01.wav",
+  "category": "door",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.403,
+  "peak_dbfs": -0.8,
+  "description": "sfx100v2 door_01"
+ },
+ {
+  "file": "door/oga_sfx100v2_door_02.wav",
+  "category": "door",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.294,
+  "peak_dbfs": -0.3,
+  "description": "sfx100v2 door_02"
+ },
+ {
+  "file": "door/oga_sfx100v2_door_03.wav",
+  "category": "door",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.734,
+  "peak_dbfs": -1.1,
+  "description": "sfx100v2 door_03"
+ },
+ {
+  "file": "door/oga_sfx100v2_door_05.wav",
+  "category": "door",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.291,
+  "peak_dbfs": -0.9,
+  "description": "sfx100v2 door_05"
+ },
+ {
+  "file": "door/oga_sfx100v2_lock_open_01.wav",
+  "category": "door",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.616,
+  "peak_dbfs": -1.9,
+  "description": "sfx100v2 lock_open_01"
+ },
+ {
+  "file": "coin_cash/oga_chips_collide_1.wav",
+  "category": "coin_cash",
+  "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.177,
+  "peak_dbfs": -1.7,
+  "description": "Kenney Casino chips-collide-1 - chip/coin clink"
+ },
+ {
+  "file": "coin_cash/oga_chips_stack_1.wav",
+  "category": "coin_cash",
+  "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.205,
+  "peak_dbfs": -0.5,
+  "description": "Kenney Casino chips-stack-1 - chip/coin clink"
+ },
+ {
+  "file": "coin_cash/oga_chips_handle_1.wav",
+  "category": "coin_cash",
+  "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.577,
+  "peak_dbfs": -0.2,
+  "description": "Kenney Casino chips-handle-1 - chip/coin clink"
+ },
+ {
+  "file": "coin_cash/oga_chip_lay_1.wav",
+  "category": "coin_cash",
+  "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.125,
+  "peak_dbfs": -1.5,
+  "description": "Kenney Casino chip-lay-1 - chip/coin clink"
+ },
+ {
+  "file": "coin_cash/oga_gold_sack.wav",
+  "category": "coin_cash",
+  "source_url": "https://opengameart.org/content/sack-of-gold (https://opengameart.org/sites/default/files/gold_sack.wav)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.729,
+  "peak_dbfs": -1.2,
+  "description": "sack of gold coins"
+ },
+ {
+  "file": "cartoon_accent/oga_pluck_001.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.1,
+  "peak_dbfs": -0.0,
+  "description": "Kenney Interface pluck_001 - cartoon pluck/bong"
+ },
+ {
+  "file": "cartoon_accent/oga_pluck_002.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.162,
+  "peak_dbfs": -0.0,
+  "description": "Kenney Interface pluck_002 - cartoon pluck/bong"
+ },
+ {
+  "file": "cartoon_accent/oga_bong_001.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.12,
+  "peak_dbfs": -0.9,
+  "description": "Kenney Interface bong_001 - cartoon pluck/bong"
+ },
+ {
+  "file": "stinger/oga_ding_1.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/4-metal-dingsrings (https://opengameart.org/sites/default/files/ding_-_starninjas.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.672,
+  "peak_dbfs": -0.4,
+  "description": "metal ding 1 - bell"
+ },
+ {
+  "file": "stinger/oga_ding_2.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/4-metal-dingsrings (https://opengameart.org/sites/default/files/ding_-_starninjas.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.042,
+  "peak_dbfs": -1.2,
+  "description": "metal ding 2 - bell"
+ },
+ {
+  "file": "stinger/oga_ding_3.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/4-metal-dingsrings (https://opengameart.org/sites/default/files/ding_-_starninjas.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.896,
+  "peak_dbfs": -2.4,
+  "description": "metal ding 3 - bell"
+ },
+ {
+  "file": "stinger/oga_ding_4.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/4-metal-dingsrings (https://opengameart.org/sites/default/files/ding_-_starninjas.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.635,
+  "peak_dbfs": -0.7,
+  "description": "metal ding 4 - bell"
+ },
+ {
+  "file": "stinger/oga_jingles_HIT00.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/85-short-music-jingles (https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.268,
+  "peak_dbfs": -4.0,
+  "description": "Kenney jingle jingles_HIT00 - short musical sting"
+ },
+ {
+  "file": "stinger/oga_jingles_HIT01.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/85-short-music-jingles (https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.499,
+  "peak_dbfs": -4.2,
+  "description": "Kenney jingle jingles_HIT01 - short musical sting"
+ },
+ {
+  "file": "stinger/oga_jingles_HIT03.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/85-short-music-jingles (https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.73,
+  "peak_dbfs": -3.8,
+  "description": "Kenney jingle jingles_HIT03 - short musical sting"
+ },
+ {
+  "file": "stinger/oga_jingles_PIZZA00.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/85-short-music-jingles (https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.491,
+  "peak_dbfs": -6.1,
+  "description": "Kenney jingle jingles_PIZZA00 - short musical sting"
+ },
+ {
+  "file": "stinger/oga_jingles_PIZZA01.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/85-short-music-jingles (https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.989,
+  "peak_dbfs": -5.1,
+  "description": "Kenney jingle jingles_PIZZA01 - short musical sting"
+ },
+ {
+  "file": "stinger/oga_jingles_STEEL00.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/85-short-music-jingles (https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.915,
+  "peak_dbfs": -2.6,
+  "description": "Kenney jingle jingles_STEEL00 - short musical sting"
+ },
+ {
+  "file": "stinger/oga_jingles_STEEL01.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/85-short-music-jingles (https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.367,
+  "peak_dbfs": -0.8,
+  "description": "Kenney jingle jingles_STEEL01 - short musical sting"
+ },
+ {
+  "file": "stinger/oga_confirmation_001.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.29,
+  "peak_dbfs": -0.9,
+  "description": "Kenney Interface confirmation_001 - chime"
+ },
+ {
+  "file": "stinger/oga_glass_001.wav",
+  "category": "stinger",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.276,
+  "peak_dbfs": -1.1,
+  "description": "Kenney Interface glass_001 - chime"
+ },
+ {
+  "file": "ambience_room_street_wind/oga_sfx100v2_loop_ambient_01.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 10.086,
+  "peak_dbfs": -8.8,
+  "description": "sfx100v2 loop_ambient_01"
+ },
+ {
+  "file": "ambience_room_street_wind/oga_sfx100v2_loop_ambient_04.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 10.125,
+  "peak_dbfs": -9.6,
+  "description": "sfx100v2 loop_ambient_04"
+ },
+ {
+  "file": "ambience_room_street_wind/oga_sfx100v2_loop_highway.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 16.669,
+  "peak_dbfs": -5.4,
+  "description": "sfx100v2 loop_highway"
+ },
+ {
+  "file": "whoosh/oga_swish_1.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/swishes-sound-pack (https://opengameart.org/sites/default/files/swishes.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.105,
+  "peak_dbfs": -0.1,
+  "description": "swish-1 - soft swish"
+ },
+ {
+  "file": "whoosh/oga_swish_2.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/swishes-sound-pack (https://opengameart.org/sites/default/files/swishes.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.077,
+  "peak_dbfs": -0.1,
+  "description": "swish-2 - soft swish"
+ },
+ {
+  "file": "whoosh/oga_swish_3.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/swishes-sound-pack (https://opengameart.org/sites/default/files/swishes.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.117,
+  "peak_dbfs": -0.1,
+  "description": "swish-3 - soft swish"
+ },
+ {
+  "file": "whoosh/oga_swish_4.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/swishes-sound-pack (https://opengameart.org/sites/default/files/swishes.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.122,
+  "peak_dbfs": -0.1,
+  "description": "swish-4 - soft swish"
+ },
+ {
+  "file": "whoosh/oga_swish_5.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/swishes-sound-pack (https://opengameart.org/sites/default/files/swishes.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.112,
+  "peak_dbfs": -0.1,
+  "description": "swish-5 - soft swish"
+ },
+ {
+  "file": "whoosh/oga_swish_6.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/swishes-sound-pack (https://opengameart.org/sites/default/files/swishes.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.122,
+  "peak_dbfs": -0.1,
+  "description": "swish-6 - soft swish"
+ },
+ {
+  "file": "whoosh/oga_swish_8.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/swishes-sound-pack (https://opengameart.org/sites/default/files/swishes.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.121,
+  "peak_dbfs": -0.1,
+  "description": "swish-8 - soft swish"
+ },
+ {
+  "file": "whoosh/oga_swish_10.wav",
+  "category": "whoosh",
+  "source_url": "https://opengameart.org/content/swishes-sound-pack (https://opengameart.org/sites/default/files/swishes.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.117,
+  "peak_dbfs": -0.1,
+  "description": "swish-10 - soft swish"
+ },
+ {
+  "file": "ambience_room_street_wind/oga_wind_woosh_loop.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://opengameart.org/content/wind-whoosh-loop (https://opengameart.org/sites/default/files/wind%20woosh%20loop.ogg)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 5.959,
+  "peak_dbfs": -17.3,
+  "description": "wind whoosh loop"
+ },
+ {
+  "file": "pop_click/oga_select_002.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.04,
+  "peak_dbfs": -0.9,
+  "description": "Kenney Interface Sounds select_002 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_switch_004.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.497,
+  "peak_dbfs": -0.9,
+  "description": "Kenney Interface Sounds switch_004 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_toggle_002.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.136,
+  "peak_dbfs": -0.9,
+  "description": "Kenney Interface Sounds toggle_002 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_drop_001.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.132,
+  "peak_dbfs": -0.9,
+  "description": "Kenney Interface Sounds drop_001 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_drop_003.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.188,
+  "peak_dbfs": -1.1,
+  "description": "Kenney Interface Sounds drop_003 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_maximize_001.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.256,
+  "peak_dbfs": -1.0,
+  "description": "Kenney Interface Sounds maximize_001 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/oga_minimize_001.wav",
+  "category": "pop_click",
+  "source_url": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.258,
+  "peak_dbfs": -1.0,
+  "description": "Kenney Interface Sounds minimize_001 - short UI click/pop"
+ },
+ {
+  "file": "pop_click/fs245646_Cartoon_Pop_Distorted.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/unfa/sounds/245646/ (preview https://cdn.freesound.org/previews/245/245646_1038806-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.172,
+  "peak_dbfs": -0.0,
+  "description": "freesound \"Cartoon Pop (Distorted)\" by unfa (query: mouth pop; 128k mp3 preview)"
+ },
+ {
+  "file": "pop_click/fs47498_mouthPop_02.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/carlSablowEdwards/sounds/47498/ (preview https://cdn.freesound.org/previews/47/47498_210407-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.876,
+  "peak_dbfs": -2.7,
+  "description": "freesound \"mouthPop_02.wav\" by carlSablowEdwards (query: mouth pop; 128k mp3 preview)"
+ },
+ {
+  "file": "pop_click/fs431532_Popping.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/supersound23/sounds/431532/ (preview https://cdn.freesound.org/previews/431/431532_5485470-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.407,
+  "peak_dbfs": -6.6,
+  "description": "freesound \"Popping\" by supersound23 (query: mouth pop; 128k mp3 preview)"
+ },
+ {
+  "file": "pop_click/fs401542_Pop_Sound.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/ConarB13/sounds/401542/ (preview https://cdn.freesound.org/previews/401/401542_2331641-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.158,
+  "peak_dbfs": -7.3,
+  "description": "freesound \"Pop Sound\" by ConarB13 (query: mouth pop; 128k mp3 preview)"
+ },
+ {
+  "file": "pop_click/fs467951_UI_Button_Click.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/benzix2/sounds/467951/ (preview https://cdn.freesound.org/previews/467/467951_6769414-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.123,
+  "peak_dbfs": -7.9,
+  "description": "freesound \"UI Button Click\" by benzix2 (query: mouth pop; 128k mp3 preview)"
+ },
+ {
+  "file": "pop_click/fs74515_kissPop3.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/MagnificentMood/sounds/74515/ (preview https://cdn.freesound.org/previews/74/74515_1129183-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.196,
+  "peak_dbfs": -0.0,
+  "description": "freesound \"kissPop3.wav\" by MagnificentMood (query: mouth pop; 128k mp3 preview)"
+ },
+ {
+  "file": "pop_click/fs202230_Pop_sound.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/deraj/sounds/202230/ (preview https://cdn.freesound.org/previews/202/202230_3725006-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.458,
+  "peak_dbfs": -6.0,
+  "description": "freesound \"Pop sound\" by deraj (query: pop; 128k mp3 preview)"
+ },
+ {
+  "file": "pop_click/fs392624_Champagne_Cork.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/KenRT/sounds/392624/ (preview https://cdn.freesound.org/previews/392/392624_5440319-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.526,
+  "peak_dbfs": -0.3,
+  "description": "freesound \"Champagne Cork\" by KenRT (query: pop; 128k mp3 preview)"
+ },
+ {
+  "file": "pop_click/fs447910_Plop.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/Breviceps/sounds/447910/ (preview https://cdn.freesound.org/previews/447/447910_9159316-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.243,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Plop!\" by Breviceps (query: pop; 128k mp3 preview)"
+ },
+ {
+  "file": "pop_click/fs458398_Balloon_Pop_Christmas_cracker_Confetti_C.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/Breviceps/sounds/458398/ (preview https://cdn.freesound.org/previews/458/458398_9159316-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.354,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Balloon Pop / Christmas cracker / Confetti Cannon\" by Breviceps (query: pop; 128k mp3 preview)"
+ },
+ {
+  "file": "pop_click/fs221091_cartoon_pop_or_drip.wav",
+  "category": "pop_click",
+  "source_url": "https://freesound.org/people/AlaskaRobotics/sounds/221091/ (preview https://cdn.freesound.org/previews/221/221091_1282865-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.127,
+  "peak_dbfs": -5.2,
+  "description": "freesound \"cartoon pop or drip\" by AlaskaRobotics (query: pop; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs60013_Whoosh.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/qubodup/sounds/60013/ (preview https://cdn.freesound.org/previews/60/60013_71257-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.426,
+  "peak_dbfs": -3.6,
+  "description": "freesound \"Whoosh\" by qubodup (query: whoosh; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs683096_Woosh.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/florianreichelt/sounds/683096/ (preview https://cdn.freesound.org/previews/683/683096_6253486-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.591,
+  "peak_dbfs": -10.6,
+  "description": "freesound \"Woosh\" by florianreichelt (query: whoosh; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs127197_fast_simple_chop_5.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/dave.des/sounds/127197/ (preview https://cdn.freesound.org/previews/127/127197_162543-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.487,
+  "peak_dbfs": -10.3,
+  "description": "freesound \"fast simple chop 5.aif\" by dave.des (query: whoosh; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs346373_Throwing_Whip_Effect.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/denao270/sounds/346373/ (preview https://cdn.freesound.org/previews/346/346373_4882199-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.222,
+  "peak_dbfs": -7.3,
+  "description": "freesound \"Throwing / Whip Effect\" by denao270 (query: whoosh; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs243400_woosh.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/freakinbehemoth/sounds/243400/ (preview https://cdn.freesound.org/previews/243/243400_4146245-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.89,
+  "peak_dbfs": -4.5,
+  "description": "freesound \"woosh.wav\" by freakinbehemoth (query: whoosh; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs72191_whip03.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/snowflakes/sounds/72191/ (preview https://cdn.freesound.org/previews/72/72191_1070711-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.401,
+  "peak_dbfs": -0.9,
+  "description": "freesound \"whip03.wav\" by snowflakes (query: whoosh; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs9509_whoosh.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/petenice/sounds/9509/ (preview https://cdn.freesound.org/previews/9/9509_26137-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.155,
+  "peak_dbfs": -0.3,
+  "description": "freesound \"whoosh.wav\" by petenice (query: whoosh; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs59988_SWOSH_01_44.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/qubodup/sounds/59988/ (preview https://cdn.freesound.org/previews/59/59988_71257-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.277,
+  "peak_dbfs": -0.4,
+  "description": "freesound \"SWOSH-01 44.1kHz\" by qubodup (query: whoosh; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs389590_Swing_Woosh.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/Jofae/sounds/389590/ (preview https://cdn.freesound.org/previews/389/389590_6512973-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.273,
+  "peak_dbfs": -15.5,
+  "description": "freesound \"Swing Woosh\" by Jofae (query: swish; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs352719_Woosh_stick_swung_in_the_air.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/Dalesome/sounds/352719/ (preview https://cdn.freesound.org/previews/352/352719_6513636-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.54,
+  "peak_dbfs": -6.5,
+  "description": "freesound \"Woosh (stick swung in the air)\" by Dalesome (query: swish; 128k mp3 preview)"
+ },
+ {
+  "file": "whoosh/fs19312_classic_double_swwosh.wav",
+  "category": "whoosh",
+  "source_url": "https://freesound.org/people/martian/sounds/19312/ (preview https://cdn.freesound.org/previews/19/19312_84709-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.537,
+  "peak_dbfs": -4.8,
+  "description": "freesound \"classic double swwosh .wav\" by martian (query: swoosh; 128k mp3 preview)"
+ },
+ {
+  "file": "impact_thud/fs215162_thud.wav",
+  "category": "impact_thud",
+  "source_url": "https://freesound.org/people/OtisJames/sounds/215162/ (preview https://cdn.freesound.org/previews/215/215162_4027196-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.169,
+  "peak_dbfs": -0.1,
+  "description": "freesound \"thud.wav\" by OtisJames (query: thud; 128k mp3 preview)"
+ },
+ {
+  "file": "impact_thud/fs332668_big_thud2.wav",
+  "category": "impact_thud",
+  "source_url": "https://freesound.org/people/Reitanna/sounds/332668/ (preview https://cdn.freesound.org/previews/332/332668_950925-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.492,
+  "peak_dbfs": -0.6,
+  "description": "freesound \"big thud2.wav\" by Reitanna (query: thud; 128k mp3 preview)"
+ },
+ {
+  "file": "impact_thud/fs504626_BODY_FALL_V_HVY_DIRT.wav",
+  "category": "impact_thud",
+  "source_url": "https://freesound.org/people/leonelmail/sounds/504626/ (preview https://cdn.freesound.org/previews/504/504626_4437257-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.559,
+  "peak_dbfs": -0.7,
+  "description": "freesound \"BODY FALL - V HVY - DIRT\" by leonelmail (query: thud; 128k mp3 preview)"
+ },
+ {
+  "file": "impact_thud/fs339114_thud.wav",
+  "category": "impact_thud",
+  "source_url": "https://freesound.org/people/xggw/sounds/339114/ (preview https://cdn.freesound.org/previews/339/339114_5981814-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.142,
+  "peak_dbfs": -0.2,
+  "description": "freesound \"thud.wav\" by xggw (query: thud; 128k mp3 preview)"
+ },
+ {
+  "file": "impact_thud/fs257928_Body_Thud.wav",
+  "category": "impact_thud",
+  "source_url": "https://freesound.org/people/Kane53126/sounds/257928/ (preview https://cdn.freesound.org/previews/257/257928_4206108-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.657,
+  "peak_dbfs": -0.2,
+  "description": "freesound \"Body Thud.wav\" by Kane53126 (query: thud; 128k mp3 preview)"
+ },
+ {
+  "file": "impact_thud/fs417994_Body_fall.wav",
+  "category": "impact_thud",
+  "source_url": "https://freesound.org/people/DylanTheFish/sounds/417994/ (preview https://cdn.freesound.org/previews/417/417994_7482766-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.724,
+  "peak_dbfs": -1.5,
+  "description": "freesound \"Body fall.wav\" by DylanTheFish (query: body fall; 128k mp3 preview)"
+ },
+ {
+  "file": "impact_thud/fs82027_Body_Fall_Over.wav",
+  "category": "impact_thud",
+  "source_url": "https://freesound.org/people/raubana/sounds/82027/ (preview https://cdn.freesound.org/previews/82/82027_1178110-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.351,
+  "peak_dbfs": -0.2,
+  "description": "freesound \"Body Fall Over.wav\" by raubana (query: body fall; 128k mp3 preview)"
+ },
+ {
+  "file": "impact_thud/fs447922_Thud_Falling_on_wooden_floor_Snapping_br.wav",
+  "category": "impact_thud",
+  "source_url": "https://freesound.org/people/Breviceps/sounds/447922/ (preview https://cdn.freesound.org/previews/447/447922_9159316-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.394,
+  "peak_dbfs": -0.0,
+  "description": "freesound \"Thud / Falling on wooden floor / Snapping, breaking neck\" by Breviceps (query: body fall; 128k mp3 preview)"
+ },
+ {
+  "file": "impact_thud/fs539874_Ro_t_3.wav",
+  "category": "impact_thud",
+  "source_url": "https://freesound.org/people/SieuAmThanh/sounds/539874/ (preview https://cdn.freesound.org/previews/539/539874_7554526-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.358,
+  "peak_dbfs": -0.0,
+  "description": "freesound \"Ro\u031b\u0301t 3\" by SieuAmThanh (query: cartoon fall impact; 128k mp3 preview)"
+ },
+ {
+  "file": "impact_thud/fs882285_Cartoon_Fall_and_Thud.wav",
+  "category": "impact_thud",
+  "source_url": "https://freesound.org/people/Qvantor/sounds/882285/ (preview https://cdn.freesound.org/previews/882/882285_19512113-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.137,
+  "peak_dbfs": -14.7,
+  "description": "freesound \"Cartoon Fall and Thud\" by Qvantor (query: cartoon fall impact; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs464302_PaperSlide.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/eyesonlegs/sounds/464302/ (preview https://cdn.freesound.org/previews/464/464302_775844-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.563,
+  "peak_dbfs": -6.3,
+  "description": "freesound \"PaperSlide.wav\" by eyesonlegs (query: paper slide; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs444431_Sliding_Envelope.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/MTJohnson/sounds/444431/ (preview https://cdn.freesound.org/previews/444/444431_8522109-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.748,
+  "peak_dbfs": -26.9,
+  "description": "freesound \"Sliding Envelope.wav\" by MTJohnson (query: paper slide; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs156927_bkClose.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/tia666/sounds/156927/ (preview https://cdn.freesound.org/previews/156/156927_2830492-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.722,
+  "peak_dbfs": -5.4,
+  "description": "freesound \"bkClose.wav\" by tia666 (query: book close; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs235588_Book_Closing.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/tcrocker68/sounds/235588/ (preview https://cdn.freesound.org/previews/235/235588_3396115-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.5,
+  "peak_dbfs": -7.8,
+  "description": "freesound \"Book_Closing.wav\" by tcrocker68 (query: book close; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs83239_bookclosing.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/mlestn1/sounds/83239/ (preview https://cdn.freesound.org/previews/83/83239_952161-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.393,
+  "peak_dbfs": -1.5,
+  "description": "freesound \"bookclosing.wav\" by mlestn1 (query: book close; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs136778_Page_Turn.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/davidbain/sounds/136778/ (preview https://cdn.freesound.org/previews/136/136778_2207512-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.877,
+  "peak_dbfs": -2.6,
+  "description": "freesound \"Page Turn\" by davidbain (query: page turn; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs397548_Page_Turn_01.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/LilMati/sounds/397548/ (preview https://cdn.freesound.org/previews/397/397548_6142149-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.461,
+  "peak_dbfs": -6.3,
+  "description": "freesound \"Page Turn 01\" by LilMati (query: page turn; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs457767_turnPage.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/partheeban/sounds/457767/ (preview https://cdn.freesound.org/previews/457/457767_9570326-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.709,
+  "peak_dbfs": -9.7,
+  "description": "freesound \"turnPage.mp3\" by partheeban (query: page turn; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs346835_PageTurn.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/yatoimtop/sounds/346835/ (preview https://cdn.freesound.org/previews/346/346835_2816123-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.504,
+  "peak_dbfs": -11.6,
+  "description": "freesound \"PageTurn.wav\" by yatoimtop (query: page turn; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs151231_Crumpling_Paper.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/OwlStorm/sounds/151231/ (preview https://cdn.freesound.org/previews/151/151231_140737-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.082,
+  "peak_dbfs": -14.1,
+  "description": "freesound \"Crumpling Paper\" by OwlStorm (query: paper crumple; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs114299_Paper_crumpling.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/fcsimba/sounds/114299/ (preview https://cdn.freesound.org/previews/114/114299_2024458-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.554,
+  "peak_dbfs": -12.5,
+  "description": "freesound \"Paper crumpling.wav\" by fcsimba (query: paper crumple; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs178611_Books_Dropping.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/deleted_user_3280201/sounds/178611/ (preview https://cdn.freesound.org/previews/178/178611_3280201-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.885,
+  "peak_dbfs": -0.0,
+  "description": "freesound \"Books Dropping\" by deleted_user_3280201 (query: book drop; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs272441_Dropping_Books.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/ryanharding95/sounds/272441/ (preview https://cdn.freesound.org/previews/272/272441_5163890-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.202,
+  "peak_dbfs": -3.1,
+  "description": "freesound \"Dropping Books.wav\" by ryanharding95 (query: book drop; 128k mp3 preview)"
+ },
+ {
+  "file": "paper_book/fs351374_HeavyObjectsFalling.wav",
+  "category": "paper_book",
+  "source_url": "https://freesound.org/people/wilhellboy/sounds/351374/ (preview https://cdn.freesound.org/previews/351/351374_4603244-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.621,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"HeavyObjectsFalling.wav\" by wilhellboy (query: book drop; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs366111_Indoor_Footsteps.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/WakuWakuWakuWaku/sounds/366111/ (preview https://cdn.freesound.org/previews/366/366111_6366356-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 3.698,
+  "peak_dbfs": -23.4,
+  "description": "freesound \"Indoor Footsteps.wav\" by WakuWakuWakuWaku (query: footsteps walking; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs51163_Running_Up_The_Stairs.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/RutgerMuller/sounds/51163/ (preview https://cdn.freesound.org/previews/51/51163_179538-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.731,
+  "peak_dbfs": -1.2,
+  "description": "freesound \"Running Up The Stairs.wav\" by RutgerMuller (query: footsteps walking; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs459965_Footsteps_while_running_on_wood.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/florianreichelt/sounds/459965/ (preview https://cdn.freesound.org/previews/459/459965_6253486-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 4.262,
+  "peak_dbfs": -5.9,
+  "description": "freesound \"Footsteps while running on wood\" by florianreichelt (query: footsteps walking; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs316923_Footsteps_Running_Away_Fading_1.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/316923/ (preview https://cdn.freesound.org/previews/316/316923_4921277-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.851,
+  "peak_dbfs": -1.2,
+  "description": "freesound \"Footsteps Running Away Fading 1\" by Rudmer_Rotteveel (query: footsteps walking; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs50724_Footsteps_Metallic_Muffled_Louder.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/RutgerMuller/sounds/50724/ (preview https://cdn.freesound.org/previews/50/50724_179538-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 5.552,
+  "peak_dbfs": -0.4,
+  "description": "freesound \"Footsteps Metallic Muffled Louder.wav\" by RutgerMuller (query: footsteps walking; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs151238_Hard_Female_Footstep_2.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/OwlStorm/sounds/151238/ (preview https://cdn.freesound.org/previews/151/151238_140737-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.379,
+  "peak_dbfs": -18.8,
+  "description": "freesound \"Hard Female Footstep (2)\" by OwlStorm (query: footstep shoe; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs251788_Footstep_01.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/VKProduktion/sounds/251788/ (preview https://cdn.freesound.org/previews/251/251788_4034520-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.713,
+  "peak_dbfs": -6.1,
+  "description": "freesound \"Footstep 01.wav\" by VKProduktion (query: footstep shoe; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs32646_Step_9.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/carrigsound/sounds/32646/ (preview https://cdn.freesound.org/previews/32/32646_280535-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.485,
+  "peak_dbfs": -15.4,
+  "description": "freesound \"Step 9.wav\" by carrigsound (query: footstep shoe; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs434759_Wood_step_Sample_4.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/Notarget/sounds/434759/ (preview https://cdn.freesound.org/previews/434/434759_3346987-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.362,
+  "peak_dbfs": -0.2,
+  "description": "freesound \"Wood step Sample 4\" by Notarget (query: footstep shoe; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs443218_running.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/Topschool/sounds/443218/ (preview https://cdn.freesound.org/previews/443/443218_6590186-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 3.297,
+  "peak_dbfs": -0.4,
+  "description": "freesound \"running\" by Topschool (query: footsteps running; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs392482_Footsteps_tap.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/gpag1/sounds/392482/ (preview https://cdn.freesound.org/previews/392/392482_3268195-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.711,
+  "peak_dbfs": -7.0,
+  "description": "freesound \"Footsteps tap.wav\" by gpag1 (query: tiptoe; 128k mp3 preview)"
+ },
+ {
+  "file": "footstep/fs670263_Tiptoe_Perc.wav",
+  "category": "footstep",
+  "source_url": "https://freesound.org/people/adh.dreaming/sounds/670263/ (preview https://cdn.freesound.org/previews/670/670263_12672694-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.145,
+  "peak_dbfs": -0.2,
+  "description": "freesound \"Tiptoe Perc\" by adh.dreaming (query: tiptoe; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs15419_dorm_door_opening.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/pagancow/sounds/15419/ (preview https://cdn.freesound.org/previews/15/15419_45698-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.789,
+  "peak_dbfs": -3.4,
+  "description": "freesound \"dorm door opening.wav\" by pagancow (query: door open close; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs219499_Door_Creak.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/JarredGibb/sounds/219499/ (preview https://cdn.freesound.org/previews/219/219499_4056007-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.96,
+  "peak_dbfs": -5.9,
+  "description": "freesound \"Door - Creak.wav\" by JarredGibb (query: door open close; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs452755_Sliding_door_opening_and_closing.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/musicandsoundyay/sounds/452755/ (preview https://cdn.freesound.org/previews/452/452755_6635599-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 4.779,
+  "peak_dbfs": -10.8,
+  "description": "freesound \"Sliding door opening and closing.wav\" by musicandsoundyay (query: door open close; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs194365_Door_knocking_Angry.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/Macif/sounds/194365/ (preview https://cdn.freesound.org/previews/194/194365_3035766-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.991,
+  "peak_dbfs": -0.2,
+  "description": "freesound \"Door knocking (Angry).wav\" by Macif (query: door knock; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs268500_door_knock.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/wjtaylor/sounds/268500/ (preview https://cdn.freesound.org/previews/268/268500_4989900-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.061,
+  "peak_dbfs": -0.1,
+  "description": "freesound \"door_knock.wav\" by wjtaylor (query: door knock; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs629987_Knocking_on_Wood_Door_1.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/Flem0527/sounds/629987/ (preview https://cdn.freesound.org/previews/629/629987_12715066-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.586,
+  "peak_dbfs": -10.7,
+  "description": "freesound \"Knocking on Wood Door (1)\" by Flem0527 (query: door knock; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs244325_Knock_on_door.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/Philip_Daniels/sounds/244325/ (preview https://cdn.freesound.org/previews/244/244325_3151690-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.103,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Knock_on_door.wav\" by Philip_Daniels (query: door knock; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs266682_door_close.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/wjtaylor/sounds/266682/ (preview https://cdn.freesound.org/previews/266/266682_4989900-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.671,
+  "peak_dbfs": -0.1,
+  "description": "freesound \"door_close\" by wjtaylor (query: door slam; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs377552_Wooden_Creak.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/Mafon2/sounds/377552/ (preview https://cdn.freesound.org/previews/377/377552_1196472-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.879,
+  "peak_dbfs": -8.7,
+  "description": "freesound \"Wooden Creak\" by Mafon2 (query: door creak; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs219492_Door_Creak_02.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/JarredGibb/sounds/219492/ (preview https://cdn.freesound.org/previews/219/219492_4056007-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.396,
+  "peak_dbfs": -4.8,
+  "description": "freesound \"Door - Creak 02.wav\" by JarredGibb (query: door creak; 128k mp3 preview)"
+ },
+ {
+  "file": "door/fs442280_DoorBell_Shortened.wav",
+  "category": "door",
+  "source_url": "https://freesound.org/people/jwheeler91/sounds/442280/ (preview https://cdn.freesound.org/previews/442/442280_3813650-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 3.008,
+  "peak_dbfs": -0.3,
+  "description": "freesound \"DoorBell Shortened\" by jwheeler91 (query: doorbell; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs209578_Cash_Register_Purchase.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/Zott820/sounds/209578/ (preview https://cdn.freesound.org/previews/209/209578_2558531-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.668,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Cash Register Purchase\" by Zott820 (query: cash register; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs184438_Cash_Register_Fake.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/CapsLok/sounds/184438/ (preview https://cdn.freesound.org/previews/184/184438_850742-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.114,
+  "peak_dbfs": -5.1,
+  "description": "freesound \"Cash Register Fake.wav\" by CapsLok (query: cash register; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs163451_Money_Pickup.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/LeMudCrab/sounds/163451/ (preview https://cdn.freesound.org/previews/163/163451_2263027-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.197,
+  "peak_dbfs": -0.1,
+  "description": "freesound \"Money Pickup\" by LeMudCrab (query: coin drop; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs343462_Real_Coin_Drop.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/Rocotilos/sounds/343462/ (preview https://cdn.freesound.org/previews/343/343462_1400623-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.164,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Real Coin Drop\" by Rocotilos (query: coin drop; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs324760_coin_drop_on_concrete.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/PetervH/sounds/324760/ (preview https://cdn.freesound.org/previews/324/324760_5497409-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.522,
+  "peak_dbfs": -0.9,
+  "description": "freesound \"coin drop on concrete\" by PetervH (query: coin drop; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs163452_Money_Pickup_2.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/LeMudCrab/sounds/163452/ (preview https://cdn.freesound.org/previews/163/163452_2263027-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.304,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Money Pickup 2\" by LeMudCrab (query: coin drop; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs17502_Coin_dropping.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/Jace/sounds/17502/ (preview https://cdn.freesound.org/previews/17/17502_60285-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.084,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Coin dropping.wav\" by Jace (query: coins; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs146723_coin_object.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/Leszek_Szary/sounds/146723/ (preview https://cdn.freesound.org/previews/146/146723_2437358-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.144,
+  "peak_dbfs": -4.8,
+  "description": "freesound \"coin object\" by Leszek_Szary (query: coins; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs443334_MONEY_001.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/rolandseer/sounds/443334/ (preview https://cdn.freesound.org/previews/443/443334_1943411-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.076,
+  "peak_dbfs": -2.4,
+  "description": "freesound \"MONEY_001.wav\" by rolandseer (query: coins; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs338260_Money_Bag.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/PhilSavlem/sounds/338260/ (preview https://cdn.freesound.org/previews/338/338260_4136102-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.424,
+  "peak_dbfs": -0.8,
+  "description": "freesound \"Money Bag\" by PhilSavlem (query: coins; 128k mp3 preview)"
+ },
+ {
+  "file": "coin_cash/fs684165_Coin_Ca_ching.wav",
+  "category": "coin_cash",
+  "source_url": "https://freesound.org/people/AKkingStudio/sounds/684165/ (preview https://cdn.freesound.org/previews/684/684165_10842165-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.521,
+  "peak_dbfs": -5.2,
+  "description": "freesound \"Coin Ca-ching!\" by AKkingStudio (query: cha-ching; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs465699_Busy_Room_Ambience_People_talking_in_bac.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/Breviceps/sounds/465699/ (preview https://cdn.freesound.org/previews/465/465699_9159316-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 27.509,
+  "peak_dbfs": -8.6,
+  "description": "freesound \"Busy Room Ambience / People talking in background #2\" by Breviceps (query: crowd murmur; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs457043_Busy_Room_Ambience_Small_crowd_People_ta.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/Breviceps/sounds/457043/ (preview https://cdn.freesound.org/previews/457/457043_9159316-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 15.708,
+  "peak_dbfs": -17.6,
+  "description": "freesound \"Busy Room Ambience / Small crowd / People talking in background\" by Breviceps (query: crowd murmur; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs260124_Indoor_adult_murmur_couple.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/SpliceSound/sounds/260124/ (preview https://cdn.freesound.org/previews/260/260124_1480854-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 19.582,
+  "peak_dbfs": -27.2,
+  "description": "freesound \"Indoor adult murmur, couple.wav\" by SpliceSound (query: crowd murmur; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs473586_People_talking_Adults_Children.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/Breviceps/sounds/473586/ (preview https://cdn.freesound.org/previews/473/473586_9159316-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 30.0,
+  "peak_dbfs": -6.6,
+  "description": "freesound \"People talking (Adults & Children)\" by Breviceps (query: crowd murmur; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs277022_Applause_1.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/Sandermotions/sounds/277022/ (preview https://cdn.freesound.org/previews/277/277022_1402315-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 6.56,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Applause 1.WAV\" by Sandermotions (query: crowd cheer; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs32260_smallcrowd.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/moxobna/sounds/32260/ (preview https://cdn.freesound.org/previews/32/32260_43834-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 6.674,
+  "peak_dbfs": -5.2,
+  "description": "freesound \"smallcrowd.wav\" by moxobna (query: crowd cheer; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs221567_cheering_and_clapping_crowd_2.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/AlaskaRobotics/sounds/221567/ (preview https://cdn.freesound.org/previews/221/221567_1282865-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 8.386,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"cheering and clapping crowd 2\" by AlaskaRobotics (query: crowd cheer; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs184833_Crowd.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/Gauraa/sounds/184833/ (preview https://cdn.freesound.org/previews/184/184833_3259763-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 8.454,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Crowd\" by Gauraa (query: crowd cheer; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs139972_Crowd_Yay_Applause_25ppl_Short.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/jessepash/sounds/139972/ (preview https://cdn.freesound.org/previews/139/139972_968325-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 7.4,
+  "peak_dbfs": -10.5,
+  "description": "freesound \"Crowd.Yay.Applause.25ppl.Short.wav\" by jessepash (query: crowd cheer; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs207779_Gasp.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/Dvideoguy/sounds/207779/ (preview https://cdn.freesound.org/previews/207/207779_2046066-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.427,
+  "peak_dbfs": -11.7,
+  "description": "freesound \"Gasp.wav\" by Dvideoguy (query: crowd gasp; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs324898_Crowd_shock.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/deleted_user_2104797/sounds/324898/ (preview https://cdn.freesound.org/previews/324/324898_2104797-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 3.059,
+  "peak_dbfs": -3.9,
+  "description": "freesound \"Crowd shock.wav\" by deleted_user_2104797 (query: crowd gasp; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs232263_Gasp.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/ZerOcarina/sounds/232263/ (preview https://cdn.freesound.org/previews/232/232263_4134750-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.229,
+  "peak_dbfs": -0.1,
+  "description": "freesound \"Gasp!\" by ZerOcarina (query: crowd gasp; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs371562_Sitcom_Laughter_with_Applause_Small_Audi.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/Kinoton/sounds/371562/ (preview https://cdn.freesound.org/previews/371/371562_2247456-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 5.529,
+  "peak_dbfs": -2.2,
+  "description": "freesound \"Sitcom Laughter with Applause, Small Audience\" by Kinoton (query: crowd laugh; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs403058_laughs.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/wrc4all/sounds/403058/ (preview https://cdn.freesound.org/previews/403/403058_6094808-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 5.75,
+  "peak_dbfs": -4.4,
+  "description": "freesound \"laughs\" by wrc4all (query: crowd laugh; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs138112_Small_Crowd_Laughing.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/snakebarney/sounds/138112/ (preview https://cdn.freesound.org/previews/138/138112_1572282-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 4.359,
+  "peak_dbfs": -11.1,
+  "description": "freesound \"Small Crowd Laughing\" by snakebarney (query: crowd laugh; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs124996_aww.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/phmiller42/sounds/124996/ (preview https://cdn.freesound.org/previews/124/124996_687791-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.997,
+  "peak_dbfs": -1.3,
+  "description": "freesound \"aww.wav\" by phmiller42 (query: crowd aww; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs547589_awwwww.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/WhisperPotato/sounds/547589/ (preview https://cdn.freesound.org/previews/547/547589_4755077-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.063,
+  "peak_dbfs": -3.6,
+  "description": "freesound \"awwwww.mp3\" by WhisperPotato (query: crowd aww; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs61847_Boink_v3.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/simon.rue/sounds/61847/ (preview https://cdn.freesound.org/previews/61/61847_142047-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.74,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Boink_v3.wav\" by simon.rue (query: boing; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs383240_Bounce.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/Jofae/sounds/383240/ (preview https://cdn.freesound.org/previews/383/383240_6512973-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.646,
+  "peak_dbfs": -0.0,
+  "description": "freesound \"Bounce\" by Jofae (query: boing; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs540790_Boing_2.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/magnuswaker/sounds/540790/ (preview https://cdn.freesound.org/previews/540/540790_11537497-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.124,
+  "peak_dbfs": -0.4,
+  "description": "freesound \"Boing 2\" by magnuswaker (query: boing; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs396196_Cute_Anime_Jumps.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/plasterbrain/sounds/396196/ (preview https://cdn.freesound.org/previews/396/396196_4284968-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.674,
+  "peak_dbfs": -13.0,
+  "description": "freesound \"Cute Anime Jumps\" by plasterbrain (query: boing; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs209771_Metal_Hit_Cartoon.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/Johnnyfarmer/sounds/209771/ (preview https://cdn.freesound.org/previews/209/209771_2012390-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.346,
+  "peak_dbfs": -0.4,
+  "description": "freesound \"Metal Hit Cartoon\" by Johnnyfarmer (query: boing; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs395443_Cartoon_Fall.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/plasterbrain/sounds/395443/ (preview https://cdn.freesound.org/previews/395/395443_4284968-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.027,
+  "peak_dbfs": -7.3,
+  "description": "freesound \"Cartoon Fall\" by plasterbrain (query: slide whistle; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs161662_Coach_Whistle.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/connersaw8/sounds/161662/ (preview https://cdn.freesound.org/previews/161/161662_2219481-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.894,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"\"Coach\" Whistle.aiff\" by connersaw8 (query: slide whistle; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs403002_classic_dizzy_take_slide_whistle.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/martian/sounds/403002/ (preview https://cdn.freesound.org/previews/403/403002_84709-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.072,
+  "peak_dbfs": -9.9,
+  "description": "freesound \"classic dizzy take slide whistle.wav\" by martian (query: slide whistle; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs497092_FX_swanee_whistle_up.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/v0idation/sounds/497092/ (preview https://cdn.freesound.org/previews/497/497092_942821-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.192,
+  "peak_dbfs": -0.4,
+  "description": "freesound \"FX swanee whistle up.wav\" by v0idation (query: slide whistle; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs497093_FX_swanee_whistle_down.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/v0idation/sounds/497093/ (preview https://cdn.freesound.org/previews/497/497093_942821-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.173,
+  "peak_dbfs": -0.4,
+  "description": "freesound \"FX swanee whistle down.wav\" by v0idation (query: slide whistle; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs672965_Slide_Whistle.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/WalliumVA/sounds/672965/ (preview https://cdn.freesound.org/previews/672/672965_13530059-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.611,
+  "peak_dbfs": -5.7,
+  "description": "freesound \"Slide Whistle.wav\" by WalliumVA (query: slide whistle; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs399094_Cartoon_Pinch.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/plasterbrain/sounds/399094/ (preview https://cdn.freesound.org/previews/399/399094_4284968-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.157,
+  "peak_dbfs": -2.0,
+  "description": "freesound \"Cartoon Pinch\" by plasterbrain (query: pluck; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs351373_TentacleSnap.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/wilhellboy/sounds/351373/ (preview https://cdn.freesound.org/previews/351/351373_4603244-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.278,
+  "peak_dbfs": -1.3,
+  "description": "freesound \"TentacleSnap.mp3\" by wilhellboy (query: pluck; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs157420_lil_bender.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/symphoid/sounds/157420/ (preview https://cdn.freesound.org/previews/157/157420_7604-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.208,
+  "peak_dbfs": -3.8,
+  "description": "freesound \"lil bender.wav\" by symphoid (query: pluck; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs19284_cartoon_poppyup_appearances_0001.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/martian/sounds/19284/ (preview https://cdn.freesound.org/previews/19/19284_84709-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.472,
+  "peak_dbfs": -2.1,
+  "description": "freesound \"cartoon poppyup appearances -0001.aiff\" by martian (query: cartoon; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs348845_cartoon_blinking.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/zevcuk/sounds/348845/ (preview https://cdn.freesound.org/previews/348/348845_6387885-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.159,
+  "peak_dbfs": -8.3,
+  "description": "freesound \"cartoon blinking\" by zevcuk (query: cartoon; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs331381_Public_Domain_Jump_Sound.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/qubodup/sounds/331381/ (preview https://cdn.freesound.org/previews/331/331381_71257-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.3,
+  "peak_dbfs": -0.4,
+  "description": "freesound \"Public Domain Jump Sound\" by qubodup (query: cartoon; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs506308_kazoo_excess.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/Saltbearer/sounds/506308/ (preview https://cdn.freesound.org/previews/506/506308_1847035-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.644,
+  "peak_dbfs": -0.1,
+  "description": "freesound \"kazoo excess.wav\" by Saltbearer (query: kazoo; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs434520_Rhoda_Woosh.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/neverheardof.me/sounds/434520/ (preview https://cdn.freesound.org/previews/434/434520_268579-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.52,
+  "peak_dbfs": -7.5,
+  "description": "freesound \"Rhoda Woosh\" by neverheardof.me (query: kazoo; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs243701_correct.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/ertfelda/sounds/243701/ (preview https://cdn.freesound.org/previews/243/243701_3752922-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.311,
+  "peak_dbfs": -5.6,
+  "description": "freesound \"correct\" by ertfelda (query: chime; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs611113_bell_ding_1.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/5ro4/sounds/611113/ (preview https://cdn.freesound.org/previews/611/611113_1629501-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.465,
+  "peak_dbfs": -0.0,
+  "description": "freesound \"bell ding 1.wav\" by 5ro4 (query: chime; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs380482_Chime_Notification.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/Jofae/sounds/380482/ (preview https://cdn.freesound.org/previews/380/380482_6512973-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.324,
+  "peak_dbfs": -4.4,
+  "description": "freesound \"Chime Notification\" by Jofae (query: chime; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs490831_harp_glissando.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/PhonosUPF/sounds/490831/ (preview https://cdn.freesound.org/previews/490/490831_10350281-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.627,
+  "peak_dbfs": -2.9,
+  "description": "freesound \"harp glissando\" by PhonosUPF (query: harp glissando; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs878598_Level_Up_Magic_Harp.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/Qvantor/sounds/878598/ (preview https://cdn.freesound.org/previews/878/878598_19512113-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 3.48,
+  "peak_dbfs": -8.4,
+  "description": "freesound \"Level Up Magic Harp\" by Qvantor (query: harp glissando; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs570804_orchestra_hit_2.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/soundslikewillem/sounds/570804/ (preview https://cdn.freesound.org/previews/570/570804_2977451-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.804,
+  "peak_dbfs": -1.2,
+  "description": "freesound \"orchestra hit 2.wav\" by soundslikewillem (query: orchestra hit; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs822414_Eb_Orch_Hit_Sym_5_Op.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/astro_denticle/sounds/822414/ (preview https://cdn.freesound.org/previews/822/822414_5338633-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.077,
+  "peak_dbfs": -0.3,
+  "description": "freesound \"Eb Orch Hit Sym 5 Op.67 - I [Beethoven] stab 03\" by astro_denticle (query: orchestra hit; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs659912_Clave.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/PanPiper5/sounds/659912/ (preview https://cdn.freesound.org/previews/659/659912_8499836-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.128,
+  "peak_dbfs": -0.0,
+  "description": "freesound \"Clave.wav\" by PanPiper5 (query: orchestra hit; 128k mp3 preview)"
+ },
+ {
+  "file": "cartoon_accent/fs502945_Flexatone_Whistle.wav",
+  "category": "cartoon_accent",
+  "source_url": "https://freesound.org/people/cellokratzer/sounds/502945/ (preview https://cdn.freesound.org/previews/502/502945_4882074-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.53,
+  "peak_dbfs": -0.2,
+  "description": "freesound \"Flexatone&Whistle.wav\" by cellokratzer (query: orchestra hit; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs53403_wood_block.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/calaudio/sounds/53403/ (preview https://cdn.freesound.org/previews/53/53403_400592-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.433,
+  "peak_dbfs": -4.3,
+  "description": "freesound \"wood block.wav\" by calaudio (query: woodblock; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs275679_wooden_rods_single_strike.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/adharca/sounds/275679/ (preview https://cdn.freesound.org/previews/275/275679_4366671-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.258,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"wooden rods single strike.ogg\" by adharca (query: woodblock; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs692828_Woodblock_soft.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/hollandm/sounds/692828/ (preview https://cdn.freesound.org/previews/692/692828_5309408-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.5,
+  "peak_dbfs": -8.4,
+  "description": "freesound \"Woodblock-soft.wav\" by hollandm (query: woodblock; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs23152_ding.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/OwlStorm/sounds/23152/ (preview https://cdn.freesound.org/previews/23/23152_140737-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.057,
+  "peak_dbfs": -2.4,
+  "description": "freesound \"ding.wav\" by OwlStorm (query: brass hit; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs69852_Brasshit_12.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/Meutecee/sounds/69852/ (preview https://cdn.freesound.org/previews/69/69852_152969-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.0,
+  "peak_dbfs": -0.5,
+  "description": "freesound \"Brasshit-12.wav\" by Meutecee (query: brass hit; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs361564_Ding_Dong.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/MatthewWong/sounds/361564/ (preview https://cdn.freesound.org/previews/361/361564_6638557-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.794,
+  "peak_dbfs": -0.3,
+  "description": "freesound \"Ding Dong\" by MatthewWong (query: bell ding; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs116779_Ringing_bell_happy.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/domrodrig/sounds/116779/ (preview https://cdn.freesound.org/previews/116/116779_1550701-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 2.598,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Ringing bell - happy.wav\" by domrodrig (query: bell ding; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs511485_cartoon_wink_magic_sparkle.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/MLaudio/sounds/511485/ (preview https://cdn.freesound.org/previews/511/511485_6890478-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.271,
+  "peak_dbfs": -24.7,
+  "description": "freesound \"cartoon_wink_magic_sparkle.wav\" by MLaudio (query: magic sparkle; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs562292_Heal_Rpg.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/colorsCrimsonTears/sounds/562292/ (preview https://cdn.freesound.org/previews/562/562292_11785387-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.232,
+  "peak_dbfs": -5.8,
+  "description": "freesound \"Heal - Rpg\" by colorsCrimsonTears (query: magic sparkle; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs715067_achievement_sparkle.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/SkySpeira/sounds/715067/ (preview https://cdn.freesound.org/previews/715/715067_7155498-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.677,
+  "peak_dbfs": -27.5,
+  "description": "freesound \"achievement-sparkle\" by SkySpeira (query: magic sparkle; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs395502_Awkward_Tag.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/plasterbrain/sounds/395502/ (preview https://cdn.freesound.org/previews/395/395502_4284968-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.965,
+  "peak_dbfs": -7.3,
+  "description": "freesound \"Awkward Tag\" by plasterbrain (query: xylophone; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs695547_Cartoon_Blink_Xylophone.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/shaino123/sounds/695547/ (preview https://cdn.freesound.org/previews/695/695547_2729234-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 0.56,
+  "peak_dbfs": -20.4,
+  "description": "freesound \"Cartoon Blink (Xylophone)\" by shaino123 (query: xylophone; 128k mp3 preview)"
+ },
+ {
+  "file": "stinger/fs188040_Child_s_Xylophone_1.wav",
+  "category": "stinger",
+  "source_url": "https://freesound.org/people/AntumDeluge/sounds/188040/ (preview https://cdn.freesound.org/previews/188/188040_3403708-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 1.133,
+  "peak_dbfs": -8.2,
+  "description": "freesound \"Child's Xylophone 1\" by AntumDeluge (query: xylophone; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs108695_Office_Ambience.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/DiArchangeli/sounds/108695/ (preview https://cdn.freesound.org/previews/108/108695_1779874-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 45.0,
+  "peak_dbfs": -11.9,
+  "description": "freesound \"Office Ambience.wav\" by DiArchangeli (query: room tone; 128k mp3 preview)"
+ },
+ {
+  "file": "crowd/fs72848_Posh_dinner_party.wav",
+  "category": "crowd",
+  "source_url": "https://freesound.org/people/7by7/sounds/72848/ (preview https://cdn.freesound.org/previews/72/72848_849692-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 30.0,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Posh dinner party.wav\" by 7by7 (query: room tone; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs258094_classroom_ambiance.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/joedeshon/sounds/258094/ (preview https://cdn.freesound.org/previews/258/258094_1218676-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 45.0,
+  "peak_dbfs": -26.1,
+  "description": "freesound \"classroom_ambiance.wav\" by joedeshon (query: room tone; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs319360_1_MUMBAI_TRAFFIC.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/rohanpp786/sounds/319360/ (preview https://cdn.freesound.org/previews/319/319360_2905895-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 15.0,
+  "peak_dbfs": -11.7,
+  "description": "freesound \"1.MUMBAI TRAFFIC.aif\" by rohanpp786 (query: city street ambience; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs512142_Paris_traffic.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/lupalenzuela/sounds/512142/ (preview https://cdn.freesound.org/previews/512/512142_2286319-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 45.0,
+  "peak_dbfs": -0.2,
+  "description": "freesound \"Paris_traffic.wav\" by lupalenzuela (query: city street ambience; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs451734_Shopping_Street_Ambience.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/florianreichelt/sounds/451734/ (preview https://cdn.freesound.org/previews/451/451734_6253486-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 44.804,
+  "peak_dbfs": -15.5,
+  "description": "freesound \"Shopping Street Ambience\" by florianreichelt (query: city street ambience; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs393484_Authentic_Street_Sound_Cambodia.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/FreeToUseSounds/sounds/393484/ (preview https://cdn.freesound.org/previews/393/393484_7266967-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 45.0,
+  "peak_dbfs": 0.0,
+  "description": "freesound \"Authentic Street Sound Cambodia\" by FreeToUseSounds (query: city street ambience; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs457318_Autumn_wind_and_dry_leaves.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/Stek59/sounds/457318/ (preview https://cdn.freesound.org/previews/457/457318_9065275-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 42.75,
+  "peak_dbfs": -11.6,
+  "description": "freesound \"Autumn wind and dry leaves.wav\" by Stek59 (query: wind; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs22331_wind.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/sleepCircle/sounds/22331/ (preview https://cdn.freesound.org/previews/22/22331_124894-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 33.996,
+  "peak_dbfs": -8.4,
+  "description": "freesound \"wind.ogg\" by sleepCircle (query: wind; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs329046_Room_noise.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/ScouseMouseJB/sounds/329046/ (preview https://cdn.freesound.org/previews/329/329046_5284496-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 15.964,
+  "peak_dbfs": -38.3,
+  "description": "freesound \"Room noise \" by ScouseMouseJB (query: office ambience; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs274175_Park_ambience_mostly_birds.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/Mafon2/sounds/274175/ (preview https://cdn.freesound.org/previews/274/274175_1196472-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 45.0,
+  "peak_dbfs": -24.0,
+  "description": "freesound \"Park ambience - mostly birds\" by Mafon2 (query: park birds ambience; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs350267_Outside_in_the_car_park.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/simonjeffery13/sounds/350267/ (preview https://cdn.freesound.org/previews/350/350267_1326393-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 45.0,
+  "peak_dbfs": -27.3,
+  "description": "freesound \"Outside in the car park\" by simonjeffery13 (query: park birds ambience; 128k mp3 preview)"
+ },
+ {
+  "file": "ambience_room_street_wind/fs234315_Bird_Park_Ambience.wav",
+  "category": "ambience_room_street_wind",
+  "source_url": "https://freesound.org/people/nick121087/sounds/234315/ (preview https://cdn.freesound.org/previews/234/234315_3840537-hq.mp3)",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "length_s": 45.0,
+  "peak_dbfs": -7.9,
+  "description": "freesound \"Bird Park Ambience \" by nick121087 (query: park birds ambience; 128k mp3 preview)"
+ }
+]

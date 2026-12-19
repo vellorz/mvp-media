@@ -1,0 +1,64 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/rvk7r_day_v3.blend"
+Warning: File written by newer Blender binary (402.68), expect loss of data!
+Info: Total files 1222 | Changed 348 | Failed 0
+REVIEWFIX S17 HELD_S17_boy: moved in front of the arms on 103/103 frames
+REVIEWFIX S17 HELD_S17_boy: grips on the outer edges 103 frames
+REVIEWFIX S17 HELD_S17_fisherman: already clear
+REVIEWFIX S17 HELD_S17_fisherman: grips on the outer edges 103 frames
+REVIEWFIX S17 HELD_S17_girl: moved in front of the arms on 103/103 frames
+REVIEWFIX S17 HELD_S17_girl: grips on the outer edges 103 frames
+REVIEWFIX S02 S02_bookseller: snaps [[33, 35], [56, 58], [70, 71]] (54 curves)
+REVIEWFIX S02 S02_girl: snaps [[82, 84]] (57 curves)
+REVIEWFIX S02 S02_kid: already hold/snap
+REVIEWFIX S06 S06_fishwife: onset 306 delayed 3 f (react after another character)
+REVIEWFIX S06 S06_fishwife: onset 334 delayed 2 f (react after another character)
+REVIEWFIX S06 S06_guestW: onset 336 delayed 3 f (react after another character)
+REVIEWFIX S06 S06_bookseller: already hold/snap
+REVIEWFIX S06 S06_fishwife: snaps [[318, 321], [309, 311], [336, 343]] (54 curves)
+REVIEWFIX S06 S06_guestW: snaps [[336, 338], [339, 341]] (54 curves)
+REVIEWFIX S07 S07_fisherman 395-396: hand carries a prop, left alone
+REVIEWFIX S07 S07_fisherman 398-401: hand carries a prop, left alone
+REVIEWFIX S07 S07_fisherman: onset 384 delayed 2 f (react after another character)
+REVIEWFIX S07 S07_fisherman: onset 446 delayed 1 f (react after another character)
+REVIEWFIX S07 S07_fisherman: snaps [[386, 389], [447, 450]] (60 curves)
+REVIEWFIX S07 S07_sailor: already hold/snap
+REVIEWFIX S07 S07_singerM: already hold/snap
+REVIEWFIX S07 S07_teen: snaps [[383, 385]] (54 curves)
+REVIEWFIX S08 S08_bookseller 511-514: hand carries a prop, left alone
+REVIEWFIX S08 S08_bookseller 515-515: hand carries a prop, left alone
+REVIEWFIX S08 S08_bookseller 517-519: hand carries a prop, left alone
+REVIEWFIX S08 S08_w0: onset 491 delayed 3 f (react after another character)
+REVIEWFIX S08 S08_w1: onset 492 delayed 2 f (react after another character)
+REVIEWFIX S08 S08_bookseller: already hold/snap
+REVIEWFIX S08 S08_w0: snaps [[494, 495]] (60 curves)
+REVIEWFIX S08 S08_w1: snaps [[494, 495]] (57 curves)
+REVIEWFIX S11 S11_grandma: onset 750 delayed 2 f (react after another character)
+REVIEWFIX S11 S11_boy: already hold/snap
+REVIEWFIX S11 S11_grandma: snaps [[752, 753]] (51 curves)
+REVIEWFIX S11 S11_postman: already hold/snap
+REVIEWFIX S17 S17_boy 1100-1100: hand carries a prop, left alone
+REVIEWFIX S17 S17_boy 1117-1120: hand carries a prop, left alone
+REVIEWFIX S17 S17_boy 1121-1121: hand carries a prop, left alone
+REVIEWFIX S17 S17_boy 1122-1125: hand carries a prop, left alone
+REVIEWFIX S17 S17_fisherman 1115-1125: hand carries a prop, left alone
+REVIEWFIX S17 S17_fisherman 1160-1163: hand carries a prop, left alone
+REVIEWFIX S17 S17_girl 1104-1104: hand carries a prop, left alone
+REVIEWFIX S17 S17_girl 1117-1120: hand carries a prop, left alone
+REVIEWFIX S17 S17_girl 1121-1121: hand carries a prop, left alone
+REVIEWFIX S17 S17_girl 1122-1125: hand carries a prop, left alone
+REVIEWFIX S17 S17_c2: onset 1086 delayed 2 f (react after another character)
+REVIEWFIX S17 S17_c2: onset 1109 delayed 2 f (react after another character)
+REVIEWFIX S17 S17_c1: onset 1113 delayed 1 f (react after another character)
+REVIEWFIX S17 S17_fisherman: onset 1131 delayed 2 f (react after another character)
+REVIEWFIX S17 S17_c0: onset 1133 delayed 3 f (react after another character)
+REVIEWFIX S17 S17_boy: already hold/snap
+REVIEWFIX S17 S17_c0: snaps [[1136, 1136]] (54 curves)
+REVIEWFIX S17 S17_c1: snaps [[1113, 1115], [1114, 1116]] (42 curves)
+REVIEWFIX S17 S17_c2: snaps [[1093, 1095], [1109, 1111], [1130, 1131], [1088, 1097], [1111, 1113]] (57 curves)
+REVIEWFIX S17 S17_fisherman: snaps [[1133, 1136]] (57 curves)
+REVIEWFIX S17 S17_girl: already hold/snap
+Info: Saved "rvk7r_day_v3_hs.blend"
+REVIEWFIX saved hs/rvk7r_day_v3_hs.blend
+
+Blender quit

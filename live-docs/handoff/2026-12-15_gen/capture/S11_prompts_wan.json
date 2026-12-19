@@ -1,0 +1,94 @@
+[
+ {
+  "scene": "S11",
+  "pair": 0,
+  "kf_a": 697,
+  "kf_b": 714,
+  "dur_s": 0.57,
+  "out_frames": 17,
+  "model": "wan",
+  "gen_frames": 49,
+  "gen_fps": 16,
+  "prompt": "Flat 2D cartoon characters with thick black ink outlines, round white heads and simple bean bodies, standing in a colourful 3D storybook set. The postman keeps walking with short stiff steps, legs scissoring, torso upright and rigid, body dipping down on every step, tips the whole body back a little. The boy, the grandma stay completely still. Movements are quick and snappy like hand-drawn key poses, with long still holds; outlines stay crisp. Static locked camera, no zoom, no pan. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 87,
+  "action": "walk",
+  "retime_plan": "even:17",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 17 --plan even:17 --label walk --camera post",
+  "facing_swaps": [],
+  "no_gen": false,
+  "notes": ""
+ },
+ {
+  "scene": "S11",
+  "pair": 1,
+  "kf_a": 714,
+  "kf_b": 732,
+  "dur_s": 0.6,
+  "out_frames": 18,
+  "model": "wan",
+  "gen_frames": 49,
+  "gen_fps": 16,
+  "prompt": "Flat 2D cartoon characters with thick black ink outlines, round white heads and simple bean bodies, standing in a colourful 3D storybook set. The postman keeps walking with short stiff steps, legs scissoring, torso upright and rigid, body dipping down on every step. The boy, the grandma stay completely still. Movements are quick and snappy like hand-drawn key poses, with long still holds; outlines stay crisp. Static locked camera, no zoom, no pan. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 80,
+  "action": "walk",
+  "retime_plan": "even:18",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 18 --plan even:18 --label walk --camera post",
+  "facing_swaps": [
+   {
+    "char": "postman",
+    "a": "3/4 right",
+    "b": "front"
+   }
+  ],
+  "no_gen": false,
+  "notes": "facing change: do NOT let the model rotate the card. Hard-swap the drawing at the snap frame (Rick swaps in 1 frame), e.g. first half from clip A->A', then cut to B-facing."
+ },
+ {
+  "scene": "S11",
+  "pair": 2,
+  "kf_a": 732,
+  "kf_b": 746,
+  "dur_s": 0.47,
+  "out_frames": 14,
+  "model": "wan",
+  "gen_frames": 49,
+  "gen_fps": 16,
+  "prompt": "Flat 2D cartoon characters with thick black ink outlines, round white heads and simple bean bodies, standing in a colourful 3D storybook set. The postman keeps walking with short stiff steps, legs scissoring, torso upright and rigid, body dipping down on every step. The grandma, the boy stay completely still. Movements are quick and snappy like hand-drawn key poses, with long still holds; outlines stay crisp. Static locked camera, no zoom, no pan. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 80,
+  "action": "walk",
+  "retime_plan": "even:14",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 14 --plan even:14 --label walk --camera post",
+  "facing_swaps": [
+   {
+    "char": "postman",
+    "a": "front",
+    "b": "3/4 right"
+   }
+  ],
+  "no_gen": false,
+  "notes": "facing change: do NOT let the model rotate the card. Hard-swap the drawing at the snap frame (Rick swaps in 1 frame), e.g. first half from clip A->A', then cut to B-facing."
+ },
+ {
+  "scene": "S11",
+  "pair": 3,
+  "kf_a": 746,
+  "kf_b": 777,
+  "dur_s": 1.03,
+  "out_frames": 31,
+  "model": "wan",
+  "gen_frames": 49,
+  "gen_fps": 16,
+  "prompt": "Flat 2D cartoon characters with thick black ink outlines, round white heads and simple bean bodies, standing in a colourful 3D storybook set. The boy drops the right-side arm down to the side in one quick snap, then holds it still, tips the whole body forward a little. The grandma drops both arms down to the side in one quick snap, then holds them still, tips the whole body forward a little. The postman takes two last stiff steps and stops dead, planting both feet, drops the left-side arm down to the side in one quick snap, then holds it still, tips the whole body forward a little. Movements are quick and snappy like hand-drawn key poses, with long still holds; outlines stay crisp. Static locked camera, no zoom, no pan. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 138,
+  "action": "walk",
+  "retime_plan": "even:31",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 31 --plan even:31 --label walk --camera post",
+  "facing_swaps": [],
+  "no_gen": false,
+  "notes": ""
+ }
+]

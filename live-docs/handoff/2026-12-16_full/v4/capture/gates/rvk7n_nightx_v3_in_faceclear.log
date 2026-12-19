@@ -1,0 +1,12 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/rvk7n_nightx_v3.blend"
+Warning: File written by newer Blender binary (402.68), expect loss of data!
+Error: Unable to pack file, source path '/home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf' not found
+Error: Unable to pack file, source path '/home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf' not found
+WARN (bke.data_transfer): source/blender/blenkernel/intern/vfont.cc:301 vfont_get_data: Font file doesn't exist: /home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf
+FACECROSS S26 S26_guestW arm -1 over S26_w0 face f1621-1621 n1 worst 0.08 R
+FACECROSS S26 S26_guestW arm 1 over S26_w0 face f1637-1642 n6 worst 0.72 R
+FACECROSS S26 S26_fishwife arm 1 over S26_w1 face f1638-1652 n15 worst 0.38 R
+FACECLEAR_TOTAL 3
+
+Blender quit

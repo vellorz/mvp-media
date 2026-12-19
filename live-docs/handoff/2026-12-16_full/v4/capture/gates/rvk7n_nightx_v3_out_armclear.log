@@ -1,0 +1,16 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/final/rvk7n_nightx_v3_fix.blend"
+Error: Unable to pack file, source path '/home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf' not found
+Error: Unable to pack file, source path '/home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf' not found
+WARN (bke.data_transfer): source/blender/blenkernel/intern/vfont.cc:301 vfont_get_data: Font file doesn't exist: /home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf
+ARMCLEAR_SHOT S26 1600 1672 16 arms
+Info: Total files 1222 | Changed 348 | Failed 0
+ARMCLEAR S26 S26_girl -1 behind txt.058 f1600-1672 73 frames, worst 0.143 m
+ARMCLEAR S26 S26_girl 1 behind pages.009 f1600-1672 73 frames, worst 0.135 m
+ARMCLEAR S26 S26_grandma 1 behind S26_flood63_0_ink f1639-1639 1 frames, worst 0.049 m
+ARMCLEAR S26 S26_grandma -1 behind S26_flood18_0_ink f1647-1647 1 frames, worst 0.066 m
+ARMCLEAR arms 4
+Info: Saved "ac_unused.blend"
+ARMCLEAR_OK /tmp/ac_unused.blend
+
+Blender quit

@@ -1,0 +1,415 @@
+{
+ "fps": 30,
+ "frame0": "VO start (vo_final_v2_narrator690.wav, 56.50 s)",
+ "length_frames": 1786,
+ "wav": "mix_full_v2d_end.wav (48 kHz stereo, VO+bed+SFX premixed)",
+ "stems": [
+  "mix_full_v2d_end_bed.wav",
+  "mix_full_v2d_end_sfx.wav"
+ ],
+ "note": "SFX frames INFERRED from rvk6_shotplan; re-time on renders: edit edl_full.json frames (t=frame/30), run sfxsync.py then rickmix2.py, then this script",
+ "music_cues": [
+  {
+   "file": "assets/music/Fancy Family.flac",
+   "start_f": 0,
+   "end_f": 472,
+   "file_in_s": 4.272,
+   "fade_in": 0.005,
+   "fade_out": 0.005
+  },
+  {
+   "file": "assets/music/Bass Meant Jazz.flac",
+   "start_f": 472,
+   "end_f": 895,
+   "file_in_s": 6.548,
+   "fade_in": 0.005,
+   "fade_out": 0.005
+  },
+  {
+   "file": "assets/music/Magic in the Garden.flac",
+   "start_f": 895,
+   "end_f": 1172,
+   "file_in_s": 6.478,
+   "fade_in": 0.005,
+   "fade_out": 0.5
+  },
+  {
+   "file": "assets/music/Attic Secrets.flac",
+   "start_f": 1157,
+   "end_f": 1493,
+   "file_in_s": 6.084,
+   "fade_in": 0.5,
+   "fade_out": 0.005
+  },
+  {
+   "file": "assets/music/Magic in the Garden.flac",
+   "start_f": 1493,
+   "end_f": 1786,
+   "file_in_s": 40.054,
+   "fade_in": 0.005,
+   "fade_out": 1.5
+  }
+ ],
+ "dips": [
+  {
+   "start_f": 430,
+   "end_f": 448,
+   "db": -12
+  }
+ ],
+ "sfx": [
+  {
+   "frame": 60,
+   "t": 2.0,
+   "shot": "S02",
+   "kind": "step",
+   "what": "kid runs to bookseller",
+   "file": "checkpoint/sfx_kit/footstep/oga_sfx100v2_footstep_01.wav",
+   "gain_db": -4,
+   "pan": 0.22,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/100-cc0-sfx-2 (https://opengameart.org/sites/default/files/sfx_100_v2.zip)"
+  },
+  {
+   "frame": 150,
+   "t": 5.0,
+   "shot": "S03",
+   "kind": "put_down",
+   "what": "empty crate on bare shelf",
+   "file": "checkpoint/sfx_kit/impact_thud/oga_bfh1_hit_03.wav",
+   "gain_db": 0,
+   "pan": -0.03,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)"
+  },
+  {
+   "frame": 232,
+   "t": 7.733,
+   "shot": "S04",
+   "kind": "press",
+   "what": "customs stamp",
+   "file": "checkpoint/sfx_kit/pop_click/oga_toggle_002.wav",
+   "gain_db": -2,
+   "pan": 0.05,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)"
+  },
+  {
+   "frame": 290,
+   "t": 9.667,
+   "shot": "S04",
+   "kind": "put_down",
+   "what": "crate held back",
+   "file": "checkpoint/sfx_kit/impact_thud/oga_bfh1_wood_hit_01.wav",
+   "gain_db": 0,
+   "pan": -0.19,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)"
+  },
+  {
+   "frame": 336,
+   "t": 11.2,
+   "shot": "S06",
+   "kind": "contact",
+   "what": "stack of books lifted",
+   "file": "checkpoint/sfx_kit/paper_book/oga_card_shove_1.wav",
+   "gain_db": 0,
+   "pan": 0.01,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)"
+  },
+  {
+   "frame": 352,
+   "t": 11.733,
+   "shot": "S06",
+   "kind": "face_swap",
+   "what": "fishwife",
+   "file": "checkpoint/sfx_kit/pop_click/oga_select_001.wav",
+   "gain_db": -2,
+   "pan": 0.07,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/interface-sounds (https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip)"
+  },
+  {
+   "frame": 372,
+   "t": 12.4,
+   "shot": "S07",
+   "kind": "face_swap",
+   "what": "fisherman laughs",
+   "file": "checkpoint/sfx_kit/pop_click/fs431532_Popping.wav",
+   "gain_db": -2,
+   "pan": -0.24,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/supersound23/sounds/431532/ (preview https://cdn.freesound.org/previews/431/431532_5485470-hq.mp3)"
+  },
+  {
+   "frame": 415,
+   "t": 13.833,
+   "shot": "S07",
+   "kind": "contact",
+   "what": "book tapped",
+   "file": "checkpoint/sfx_kit/paper_book/fs156927_bkClose.wav",
+   "gain_db": 0,
+   "pan": -0.12,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/tia666/sounds/156927/ (preview https://cdn.freesound.org/previews/156/156927_2830492-hq.mp3)"
+  },
+  {
+   "frame": 456,
+   "t": 15.2,
+   "shot": "S07",
+   "kind": "impact",
+   "what": "knee slap homework",
+   "file": "checkpoint/sfx_kit/impact_thud/oga_bfh1_hit_01.wav",
+   "gain_db": 0,
+   "pan": -0.25,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)"
+  },
+  {
+   "frame": 512,
+   "t": 17.067,
+   "shot": "S08",
+   "kind": "contact",
+   "what": "songbook shut",
+   "file": "checkpoint/sfx_kit/paper_book/fs83239_bookclosing.wav",
+   "gain_db": 0,
+   "pan": 0.19,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/mlestn1/sounds/83239/ (preview https://cdn.freesound.org/previews/83/83239_952161-hq.mp3)"
+  },
+  {
+   "frame": 560,
+   "t": 18.667,
+   "shot": "S09",
+   "kind": "impact",
+   "what": "press lever clunk",
+   "file": "checkpoint/sfx_kit/impact_thud/fs257928_Body_Thud.wav",
+   "gain_db": 0,
+   "pan": 0.06,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/Kane53126/sounds/257928/ (preview https://cdn.freesound.org/previews/257/257928_4206108-hq.mp3)"
+  },
+  {
+   "frame": 630,
+   "t": 21.0,
+   "shot": "S10",
+   "kind": "paper",
+   "what": "journal sheet slides off press",
+   "file": "checkpoint/sfx_kit/paper_book/fs464302_PaperSlide.wav",
+   "gain_db": 0,
+   "pan": -0.06,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/eyesonlegs/sounds/464302/ (preview https://cdn.freesound.org/previews/464/464302_775844-hq.mp3)"
+  },
+  {
+   "frame": 712,
+   "t": 23.733,
+   "shot": "S11",
+   "kind": "paper",
+   "what": "envelope from bag",
+   "file": "checkpoint/sfx_kit/paper_book/fs444431_Sliding_Envelope.wav",
+   "gain_db": 0,
+   "pan": 0.09,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/MTJohnson/sounds/444431/ (preview https://cdn.freesound.org/previews/444/444431_8522109-hq.mp3)"
+  },
+  {
+   "frame": 748,
+   "t": 24.933,
+   "shot": "S11",
+   "kind": "door",
+   "what": "letter through door",
+   "file": "checkpoint/sfx_kit/door/fs629987_Knocking_on_Wood_Door_1.wav",
+   "gain_db": -1,
+   "pan": 0.09,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/Flem0527/sounds/629987/ (preview https://cdn.freesound.org/previews/629/629987_12715066-hq.mp3)"
+  },
+  {
+   "frame": 814,
+   "t": 27.133,
+   "shot": "S12",
+   "kind": "page",
+   "what": "page turn",
+   "file": "checkpoint/sfx_kit/paper_book/fs136778_Page_Turn.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/davidbain/sounds/136778/ (preview https://cdn.freesound.org/previews/136/136778_2207512-hq.mp3)"
+  },
+  {
+   "frame": 837,
+   "t": 27.9,
+   "shot": "S12",
+   "kind": "click",
+   "what": "pen click",
+   "file": "checkpoint/sfx_kit/pop_click/fs467951_UI_Button_Click.wav",
+   "gain_db": -2,
+   "pan": -0.26,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/benzix2/sounds/467951/ (preview https://cdn.freesound.org/previews/467/467951_6769414-hq.mp3)"
+  },
+  {
+   "frame": 947,
+   "t": 31.567,
+   "shot": "S15",
+   "kind": "tear",
+   "what": "wrap torn",
+   "file": "checkpoint/sfx_kit/paper_book/fs151231_Crumpling_Paper.wav",
+   "gain_db": 0,
+   "pan": -0.19,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/OwlStorm/sounds/151231/ (preview https://cdn.freesound.org/previews/151/151231_140737-hq.mp3)"
+  },
+  {
+   "frame": 1000,
+   "t": 33.333,
+   "shot": "S15",
+   "kind": "face_swap",
+   "what": "kid it worked",
+   "file": "checkpoint/sfx_kit/pop_click/fs47498_mouthPop_02.wav",
+   "gain_db": -2,
+   "pan": 0.06,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/carlSablowEdwards/sounds/47498/ (preview https://cdn.freesound.org/previews/47/47498_210407-hq.mp3)"
+  },
+  {
+   "frame": 1090,
+   "t": 36.333,
+   "shot": "S17",
+   "kind": "page",
+   "what": "book opens",
+   "file": "checkpoint/sfx_kit/paper_book/fs83239_bookclosing.wav",
+   "gain_db": 0,
+   "pan": -0.1,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/mlestn1/sounds/83239/ (preview https://cdn.freesound.org/previews/83/83239_952161-hq.mp3)"
+  },
+  {
+   "frame": 1140,
+   "t": 38.0,
+   "shot": "S17",
+   "kind": "face_swap",
+   "what": "fisherman kids",
+   "file": "checkpoint/sfx_kit/pop_click/oga_switch10.wav",
+   "gain_db": -2,
+   "pan": 0.21,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks (https://opengameart.org/sites/default/files/UI_SFX_Set.zip)"
+  },
+  {
+   "frame": 1230,
+   "t": 41.0,
+   "shot": "S19",
+   "kind": "contact",
+   "what": "hand on counter",
+   "file": "checkpoint/sfx_kit/impact_thud/oga_bfh1_wood_hit_01.wav",
+   "gain_db": 0,
+   "pan": -0.16,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx (https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip)"
+  },
+  {
+   "frame": 1290,
+   "t": 43.0,
+   "shot": "S20",
+   "kind": "press",
+   "what": "customs stamp",
+   "file": "checkpoint/sfx_kit/pop_click/oga_click3.wav",
+   "gain_db": -2,
+   "pan": -0.0,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks (https://opengameart.org/sites/default/files/UI_SFX_Set.zip)"
+  },
+  {
+   "frame": 1354,
+   "t": 45.133,
+   "shot": "S21",
+   "kind": "paper",
+   "what": "paper sheet slide",
+   "file": "checkpoint/sfx_kit/paper_book/fs114299_Paper_crumpling.wav",
+   "gain_db": 0,
+   "pan": -0.03,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/fcsimba/sounds/114299/ (preview https://cdn.freesound.org/previews/114/114299_2024458-hq.mp3)"
+  },
+  {
+   "frame": 1410,
+   "t": 47.0,
+   "shot": "S21",
+   "kind": "impact",
+   "what": "paper roll lands",
+   "file": "checkpoint/sfx_kit/impact_thud/fs215162_thud.wav",
+   "gain_db": 0,
+   "pan": -0.13,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/OtisJames/sounds/215162/ (preview https://cdn.freesound.org/previews/215/215162_4027196-hq.mp3)"
+  },
+  {
+   "frame": 1470,
+   "t": 49.0,
+   "shot": "S23",
+   "kind": "page",
+   "what": "page",
+   "file": "checkpoint/sfx_kit/paper_book/fs457767_turnPage.wav",
+   "gain_db": 0,
+   "pan": 0.3,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/partheeban/sounds/457767/ (preview https://cdn.freesound.org/previews/457/457767_9570326-hq.mp3)"
+  },
+  {
+   "frame": 1530,
+   "t": 51.0,
+   "shot": "S24",
+   "kind": "paper",
+   "what": "list lands on mat",
+   "file": "checkpoint/sfx_kit/paper_book/oga_card_place_1.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "licence": "CC0 1.0",
+   "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips (https://opengameart.org/sites/default/files/kenney_casino-audio.zip)"
+  },
+  {
+   "frame": 1640,
+   "t": 54.667,
+   "shot": "S26",
+   "kind": "drop",
+   "what": "books flood",
+   "file": "checkpoint/sfx_kit/paper_book/fs272441_Dropping_Books.wav",
+   "gain_db": 0,
+   "pan": -0.15,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/ryanharding95/sounds/272441/ (preview https://cdn.freesound.org/previews/272/272441_5163890-hq.mp3)"
+  },
+  {
+   "frame": 1655,
+   "t": 55.167,
+   "shot": "S26",
+   "kind": "face_swap",
+   "what": "grandma",
+   "file": "checkpoint/sfx_kit/pop_click/fs74515_kissPop3.wav",
+   "gain_db": -2,
+   "pan": 0.01,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/MagnificentMood/sounds/74515/ (preview https://cdn.freesound.org/previews/74/74515_1129183-hq.mp3)"
+  },
+  {
+   "frame": 1676,
+   "t": 55.867,
+   "shot": "S27",
+   "kind": "face_swap",
+   "what": "fisherman",
+   "file": "checkpoint/sfx_kit/pop_click/fs202230_Pop_sound.wav",
+   "gain_db": -2,
+   "pan": -0.26,
+   "licence": "CC0 1.0",
+   "source": "https://freesound.org/people/deraj/sounds/202230/ (preview https://cdn.freesound.org/previews/202/202230_3725006-hq.mp3)"
+  }
+ ],
+ "checks": {
+  "LUFS": -14.0,
+  "peak_dbfs": -3.4,
+  "sfx_per_min": 29.2
+ }
+}

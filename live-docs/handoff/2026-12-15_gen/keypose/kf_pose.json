@@ -1,0 +1,865 @@
+{
+ "S04": [
+  {
+   "frame": 185,
+   "t": 0.27,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "out to the side",
+      "screen-left_B": "at chest"
+     },
+     "lean_deg": 5.9
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "raised high"
+     },
+     "lean_deg": -4.4
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 1.3
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs arm screen-left: at chest -> down at the side",
+    "fishwife arm screen-right: down at the side -> out to the side",
+    "fishwife leans +6 deg",
+    "harbourman arm screen-right: raised high -> raised out",
+    "w0 turns front -> 3/4 right"
+   ],
+   "motion": "0.5 s: customs screen-left arm moves from at chest to down at the side; fishwife screen-right arm moves from down at the side to out to the side, body tilts 6 degrees one way; harbourman screen-right arm moves from raised high to raised out; w0 turns from front to 3/4 right in one quick move. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 199,
+   "t": 0.73,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "out to the side",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": 4.0
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "out to the side"
+     },
+     "lean_deg": 5.5
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "raised out"
+     },
+     "lean_deg": -4.4
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "3/4 right",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 2.0
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs arm screen-right: out to the side -> down at the side",
+    "customs leans -7 deg",
+    "fishwife turns front -> slight right",
+    "fishwife leans -6 deg",
+    "w0 turns 3/4 right -> front"
+   ],
+   "motion": "0.7 s: customs screen-right arm moves from out to the side to down at the side, body tilts 7 degrees the other way; fishwife turns from front to slight right in one quick move, body tilts 6 degrees the other way; w0 turns from 3/4 right to front in one quick move. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 219,
+   "t": 1.4,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "out to the side"
+     },
+     "lean_deg": -2.7
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "slight right",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "out to the side"
+     },
+     "lean_deg": -0.1
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "raised out"
+     },
+     "lean_deg": -4.4
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 1.9
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "sailor arm screen-right: down at the side -> out to the side",
+    "sailor leans +4 deg"
+   ],
+   "motion": "0.4 s: sailor screen-right arm moves from down at the side to out to the side, body tilts 4 degrees one way. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 231,
+   "t": 1.8,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "out to the side"
+     },
+     "lean_deg": -2.7
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "slight right",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "out to the side"
+     },
+     "lean_deg": -0.1
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "raised out"
+     },
+     "lean_deg": -4.4
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "out to the side"
+     },
+     "lean_deg": 4.3
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 1.8
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs arm screen-right: out to the side -> out low",
+    "customs leans +6 deg",
+    "sailor arm screen-right: out to the side -> down at the side",
+    "sailor leans +19 deg"
+   ],
+   "motion": "0.4 s: customs screen-right arm moves from out to the side to out low, body tilts 6 degrees one way; sailor screen-right arm moves from out to the side to down at the side, body tilts 19 degrees one way. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 243,
+   "t": 2.2,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "out low",
+      "screen-right_B": "out low"
+     },
+     "lean_deg": 3.1
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "slight right",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "out to the side"
+     },
+     "lean_deg": -0.1
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "raised out"
+     },
+     "lean_deg": -4.4
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "raised high",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 23.5
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 1.7
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs arm screen-right: out low -> down at the side",
+    "customs arm screen-left: out low -> out to the side",
+    "customs leans -10 deg",
+    "fishwife turns slight right -> front",
+    "sailor leans -31 deg",
+    "w1 turns front -> 3/4 left"
+   ],
+   "motion": "0.7 s: customs screen-left arm moves from out low to out to the side, screen-right arm moves from out low to down at the side, body tilts 10 degrees the other way; fishwife turns from slight right to front in one quick move; sailor body tilts 31 degrees the other way; w1 turns from front to 3/4 left in one quick move. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 265,
+   "t": 2.93,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "out to the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -6.6
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "out to the side"
+     },
+     "lean_deg": -0.1
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "raised out"
+     },
+     "lean_deg": -4.4
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised high",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": -7.3
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": 2.0
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "3/4 left",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "fishwife leans -5 deg",
+    "w1 turns 3/4 left -> front"
+   ],
+   "motion": "0.4 s: fishwife body tilts 5 degrees the other way; w1 turns from 3/4 left to front in one quick move. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 277,
+   "t": 3.33,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "out to the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -4.5
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": -5.4
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "raised out"
+     },
+     "lean_deg": -4.4
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised high",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -4.6
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": 2.0
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs arm screen-right: down at the side -> out to the side",
+    "fishwife turns front -> slight left"
+   ],
+   "motion": "0.4 s: customs screen-right arm moves from down at the side to out to the side; fishwife turns from front to slight left in one quick move. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 289,
+   "t": 3.73,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "out to the side",
+      "screen-right_B": "out to the side"
+     },
+     "lean_deg": -3.8
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "slight left",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": -5.1
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "raised out"
+     },
+     "lean_deg": -4.4
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised high",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -4.6
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 2.0
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    }
+   },
+   "next": [
+    "customs arm screen-right: out to the side -> out low",
+    "customs arm screen-left: out to the side -> down at the side",
+    "customs leans +8 deg",
+    "sailor leans +11 deg"
+   ],
+   "motion": "0.7 s: customs screen-left arm moves from out to the side to down at the side, screen-right arm moves from out to the side to out low, body tilts 8 degrees one way; sailor body tilts 11 degrees one way. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 310,
+   "t": 4.43,
+   "chars": {
+    "customs": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "out low"
+     },
+     "lean_deg": 4.7
+    },
+    "fishwife": {
+     "state": "standing",
+     "facing": "slight left",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": -5.1
+    },
+    "harbourman": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "raised out"
+     },
+     "lean_deg": -4.4
+    },
+    "sailor": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised high",
+      "screen-left_B": "down at the side"
+     },
+     "lean_deg": 6.7
+    },
+    "w0": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-right_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 2.0
+    },
+    "w1": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    }
+   }
+  }
+ ],
+ "S11": [
+  {
+   "frame": 697,
+   "t": 0.23,
+   "chars": {
+    "boy": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    },
+    "grandma": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    },
+    "postman": {
+     "state": "walking",
+     "facing": "3/4 right",
+     "stride": 0.83,
+     "arms": {
+      "screen-left_A": "out low",
+      "screen-right_B": "down at the side holding bag"
+     },
+     "lean_deg": 0.8
+    }
+   },
+   "next": [
+    "postman keeps walking",
+    "postman leans -13 deg"
+   ],
+   "motion": "0.6 s: postman walks to screen right, 1 step, feet planted, head bobs down on each step, body tilts 13 degrees the other way. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 714,
+   "t": 0.8,
+   "chars": {
+    "boy": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    },
+    "grandma": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    },
+    "postman": {
+     "state": "walking",
+     "facing": "3/4 right",
+     "stride": -0.68,
+     "arms": {
+      "screen-left_A": "out low",
+      "screen-left_B": "down at the side holding bag"
+     },
+     "lean_deg": -12.1
+    }
+   },
+   "next": [
+    "grandma arm screen-left: down at the side -> raised out",
+    "grandma leans -4 deg",
+    "postman turns 3/4 right -> front",
+    "postman keeps walking",
+    "postman leans +6 deg"
+   ],
+   "motion": "0.6 s: grandma screen-left arm moves from down at the side to raised out, body tilts 4 degrees the other way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, turns from 3/4 right to front in one quick move, body tilts 6 degrees one way. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 732,
+   "t": 1.4,
+   "chars": {
+    "boy": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -0.0
+    },
+    "grandma": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised out",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -4.1
+    },
+    "postman": {
+     "state": "walking",
+     "facing": "front",
+     "stride": 0.44,
+     "arms": {
+      "screen-left_A": "out low",
+      "screen-left_B": "down at the side holding bag"
+     },
+     "lean_deg": -6.0
+    }
+   },
+   "next": [
+    "boy arm screen-left: down at the side -> raised high",
+    "boy leans -6 deg",
+    "postman turns front -> 3/4 right",
+    "postman keeps walking",
+    "postman arm screen-left: down at the side holding bag -> out low holding bag",
+    "postman leans -6 deg"
+   ],
+   "motion": "0.5 s: boy screen-left arm moves from down at the side to raised high, body tilts 6 degrees the other way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, turns from front to 3/4 right in one quick move, screen-left arm moves from down at the side holding bag to out low holding bag, body tilts 6 degrees the other way. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 746,
+   "t": 1.87,
+   "chars": {
+    "boy": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised high",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -5.7
+    },
+    "grandma": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised out",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": -4.3
+    },
+    "postman": {
+     "state": "walking",
+     "facing": "3/4 right",
+     "stride": -0.88,
+     "arms": {
+      "screen-left_A": "out low",
+      "screen-left_B": "out low holding bag"
+     },
+     "lean_deg": -11.9
+    }
+   },
+   "next": [
+    "boy arm screen-right: down at the side -> raised high",
+    "boy leans +9 deg",
+    "grandma leans +9 deg",
+    "postman: walking -> standing",
+    "postman arm screen-left: out low -> down at the side",
+    "postman leans +15 deg"
+   ],
+   "motion": "1.0 s: boy screen-right arm moves from down at the side to raised high, body tilts 9 degrees one way; grandma body tilts 9 degrees one way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, screen-left arm moves from out low to down at the side, body tilts 15 degrees one way. Snappy cartoon timing: each move lands fast and then holds still."
+  },
+  {
+   "frame": 776,
+   "t": 2.87,
+   "chars": {
+    "boy": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised high",
+      "screen-right_B": "raised high"
+     },
+     "lean_deg": 3.0
+    },
+    "grandma": {
+     "state": "standing",
+     "facing": "front",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "raised out",
+      "screen-right_B": "down at the side"
+     },
+     "lean_deg": 4.3
+    },
+    "postman": {
+     "state": "standing",
+     "facing": "3/4 right",
+     "stride": null,
+     "arms": {
+      "screen-left_A": "down at the side",
+      "screen-right_B": "down at the side holding bag"
+     },
+     "lean_deg": 3.2
+    }
+   }
+  }
+ ]
+}

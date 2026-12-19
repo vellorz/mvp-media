@@ -1,0 +1,7 @@
+12-15 16:05 wan22 S11 697-714 s1 done (cold, 1558 s). 12-15 16:33 my bench driver stopped (coordinator ruling): clip 714-732 s1 left running in ComfyUI, to be logged from /history when done; no new ComfyUI jobs until Codex drains T159/T160/T161/T175/T181/T183/T184.
+12-15 16:39 wan22 S11 714-732 s1 done: 1914 s (queued 16:05:07, file 16:39:00); peaks not captured because the driver was stopped while it ran.
+12-15 16:39 ComfyUI restarted with --lowvram --disable-smart-memory (owner-approved, coordinator ruling). Idle window starts: waiting for Codex poller to drain T159/T160/T161/T175/T181/T183/T184.
+12-15 16:45 ComfyUI back up after restart (--lowvram --disable-smart-memory); first launch attempt had been cut by a tool timeout.
+12-15 16:47 Codex T159/T160 R1 results present, free RAM 7.9 GB -> started Wan split-stage test (A: high-noise+SaveLatent for both pairs, then B: low-noise+decode), S11 732-746 and 746-777, seed 1, v2 keyframes, server flags --lowvram --disable-smart-memory.
+12-15 17:58 Wan split test done: A 732-746 934.8 s, A 746-777 1144.3 s, B 732-746 1167.2 s, B 746-777 970.9 s (split totals ~2100 s per clip vs 1558-1914 s unsplit: no speed-up). Starting LTX-Video 0.9.8 2B distilled fp8, S11 4 pairs, seed 1.
+12-15 18:13 LTX-2.3 Q3_K_S attempt (graph from official video_ltx2_3_flf2v template, GGUF unet + DualCLIPLoader gemma+connectors + separate video/audio VAEs), S11 697-714 seed 1; 15-min cap to start sampling.

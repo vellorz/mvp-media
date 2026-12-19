@@ -1,0 +1,12 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/rvk7r_interior_v3.blend"
+Warning: File written by newer Blender binary (402.68), expect loss of data!
+CLIPGATE_BOB S03 {'S03_bookseller': 0.005, 'S03_shopkeeper': 0.008}
+CLIPGATE_BOB S16 {'S16_bookseller': 0.041}
+CLIPGATE_BOB S19 {'S19_bookseller': 0.026}
+CLIPGATE_BOB S21 {'S21_customs': 0.031}
+CLIPGATE_BOB S23 {'S23_apprentice': 0.018, 'S23_printer': 0.02}
+CLIPGATE_BOB S24 {'S24_kid': 0.007}
+CLIPGATE_PASS hs/rvk7r_interior_v3_in.json
+
+Blender quit

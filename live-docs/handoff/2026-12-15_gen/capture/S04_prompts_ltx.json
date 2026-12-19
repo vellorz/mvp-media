@@ -1,0 +1,202 @@
+[
+ {
+  "scene": "S04",
+  "pair": 0,
+  "kf_a": 185,
+  "kf_b": 199,
+  "dur_s": 0.46,
+  "out_frames": 14,
+  "model": "ltx",
+  "gen_frames": 49,
+  "gen_fps": 24,
+  "prompt": "The w0 is holding still. The w1 is dropping the left-side arm down to the side in one quick snap, then holding it still. The customs, the harbourman, the sailor, the fishwife stay completely still. Each move happens in one quick snap followed by a still hold. The camera is static. Flat 2D cartoon with crisp ink outlines. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 65,
+  "action": "lower",
+  "retime_plan": "hold:1,snap:4,hold:9",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 14 --plan hold:1,snap:4,hold:9 --label lower --camera post",
+  "facing_swaps": [
+   {
+    "char": "w0",
+    "a": "front",
+    "b": "3/4 right"
+   }
+  ],
+  "no_gen": false,
+  "notes": "facing change: do NOT let the model rotate the card. Hard-swap the drawing at the snap frame (Rick swaps in 1 frame), e.g. first half from clip A->A', then cut to B-facing."
+ },
+ {
+  "scene": "S04",
+  "pair": 1,
+  "kf_a": 199,
+  "kf_b": 219,
+  "dur_s": 0.67,
+  "out_frames": 20,
+  "model": "ltx",
+  "gen_frames": 49,
+  "gen_fps": 24,
+  "prompt": "The fishwife is holding still. The harbourman clasps the right-side hand at the belly in one quick snap, then holding it still. The w0 is holding still. The sailor, the w1, the customs stay completely still. Each move happens in one quick snap followed by a still hold. The camera is static. Flat 2D cartoon with crisp ink outlines. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 66,
+  "action": "gesture",
+  "retime_plan": "hold:1,snap:3,hold:16",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 20 --plan hold:1,snap:3,hold:16 --label gesture --camera post",
+  "facing_swaps": [
+   {
+    "char": "fishwife",
+    "a": "front",
+    "b": "slight right"
+   },
+   {
+    "char": "w0",
+    "a": "3/4 right",
+    "b": "front"
+   }
+  ],
+  "no_gen": false,
+  "notes": "facing change: do NOT let the model rotate the card. Hard-swap the drawing at the snap frame (Rick swaps in 1 frame), e.g. first half from clip A->A', then cut to B-facing."
+ },
+ {
+  "scene": "S04",
+  "pair": 2,
+  "kf_a": 219,
+  "kf_b": 231,
+  "dur_s": 0.4,
+  "out_frames": 12,
+  "model": "ltx",
+  "gen_frames": 49,
+  "gen_fps": 24,
+  "prompt": "The customs clasps the left-side hand at the belly in one quick snap, then holding it still. The fishwife, the harbourman, the w0, the w1, the sailor stay completely still. Each move happens in one quick snap followed by a still hold. The camera is static. Flat 2D cartoon with crisp ink outlines. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 60,
+  "action": "gesture",
+  "retime_plan": "hold:4,snap:3,hold:5",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 12 --plan hold:4,snap:3,hold:5 --label gesture --camera post",
+  "facing_swaps": [],
+  "no_gen": false,
+  "notes": ""
+ },
+ {
+  "scene": "S04",
+  "pair": 3,
+  "kf_a": 231,
+  "kf_b": 243,
+  "dur_s": 0.4,
+  "out_frames": 12,
+  "model": "ltx",
+  "gen_frames": 49,
+  "gen_fps": 24,
+  "prompt": "The sailor is tipping the whole body forward a little. The w1 is moving the left-side arm to forearm across the chest, elbow bent in one quick snap, then holding it still. The fishwife, the harbourman, the w0, the customs stay completely still. Each move happens in one quick snap followed by a still hold. The camera is static. Flat 2D cartoon with crisp ink outlines. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 73,
+  "action": "gesture",
+  "retime_plan": "hold:4,snap:3,hold:5",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 12 --plan hold:4,snap:3,hold:5 --label gesture --camera post",
+  "facing_swaps": [],
+  "no_gen": false,
+  "notes": ""
+ },
+ {
+  "scene": "S04",
+  "pair": 4,
+  "kf_a": 243,
+  "kf_b": 265,
+  "dur_s": 0.73,
+  "out_frames": 22,
+  "model": "ltx",
+  "gen_frames": 49,
+  "gen_fps": 24,
+  "prompt": "The customs is tipping the whole body back a little. The fishwife clasps the right-side hand at the belly in one quick snap, then holding it still. The sailor is tipping the whole body back a little. The w1 is holding still. The harbourman, the w0 stay completely still. Each move happens in one quick snap followed by a still hold. The camera is static. Flat 2D cartoon with crisp ink outlines. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 79,
+  "action": "gesture",
+  "retime_plan": "hold:1,snap:2,hold:19",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 22 --plan hold:1,snap:2,hold:19 --label gesture --camera post",
+  "facing_swaps": [
+   {
+    "char": "fishwife",
+    "a": "slight right",
+    "b": "front"
+   },
+   {
+    "char": "w1",
+    "a": "front",
+    "b": "3/4 left"
+   }
+  ],
+  "no_gen": false,
+  "notes": "facing change: do NOT let the model rotate the card. Hard-swap the drawing at the snap frame (Rick swaps in 1 frame), e.g. first half from clip A->A', then cut to B-facing."
+ },
+ {
+  "scene": "S04",
+  "pair": 5,
+  "kf_a": 265,
+  "kf_b": 277,
+  "dur_s": 0.4,
+  "out_frames": 12,
+  "model": "ltx",
+  "gen_frames": 49,
+  "gen_fps": 24,
+  "prompt": "The customs is moving the left-side arm to flung out wide, palm open in one quick snap, then holding it still. The w1 is holding still. The harbourman, the sailor, the w0, the fishwife stay completely still. Each move happens in one quick snap followed by a still hold. The camera is static. Flat 2D cartoon with crisp ink outlines. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 67,
+  "action": "gesture",
+  "retime_plan": "hold:1,snap:3,hold:8",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 12 --plan hold:1,snap:3,hold:8 --label gesture --camera post",
+  "facing_swaps": [
+   {
+    "char": "w1",
+    "a": "3/4 left",
+    "b": "front"
+   }
+  ],
+  "no_gen": false,
+  "notes": "facing change: do NOT let the model rotate the card. Hard-swap the drawing at the snap frame (Rick swaps in 1 frame), e.g. first half from clip A->A', then cut to B-facing."
+ },
+ {
+  "scene": "S04",
+  "pair": 6,
+  "kf_a": 277,
+  "kf_b": 289,
+  "dur_s": 0.4,
+  "out_frames": 12,
+  "model": "ltx",
+  "gen_frames": 49,
+  "gen_fps": 24,
+  "prompt": "The fishwife is dropping the right-side arm down to the side in one quick snap, then holding it still. The harbourman is moving the left-side arm to forearm across the chest, elbow bent in one quick snap, then holding it still. The w0 clasps both hands at the belly in one quick snap, then holding them still. The customs, the sailor, the w1 stay completely still. Each move happens in one quick snap followed by a still hold. The camera is static. Flat 2D cartoon with crisp ink outlines. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 96,
+  "action": "gesture",
+  "retime_plan": "hold:4,snap:3,hold:5",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 12 --plan hold:4,snap:3,hold:5 --label gesture --camera post",
+  "facing_swaps": [
+   {
+    "char": "fishwife",
+    "a": "front",
+    "b": "slight left"
+   }
+  ],
+  "no_gen": false,
+  "notes": "facing change: do NOT let the model rotate the card. Hard-swap the drawing at the snap frame (Rick swaps in 1 frame), e.g. first half from clip A->A', then cut to B-facing."
+ },
+ {
+  "scene": "S04",
+  "pair": 7,
+  "kf_a": 289,
+  "kf_b": 310,
+  "dur_s": 0.7,
+  "out_frames": 21,
+  "model": "ltx",
+  "gen_frames": 49,
+  "gen_fps": 24,
+  "prompt": "The customs is tipping the whole body forward a little. The sailor is tipping the whole body forward a little. The fishwife, the harbourman, the w0, the w1 stay completely still. Each move happens in one quick snap followed by a still hold. The camera is static. Flat 2D cartoon with crisp ink outlines. Mouths stay closed, nobody talks or lip-syncs.",
+  "negative": "morphing, warping body, melting, extra limbs, extra fingers, wobbly or flickering outlines, line boil, slow motion, floaty smooth motion, wind-up, camera movement, zoom, pan, rotating 3D character, character turning around, motion blur, blur, text, watermark, photorealistic, talking, lip sync, mouth moving",
+  "words": 61,
+  "action": "lean",
+  "retime_plan": "hold:1,snap:5,hold:15",
+  "retime_cmd": "python3 rickretime.py CLIP.mp4 OUT.mp4 --frames 21 --plan hold:1,snap:5,hold:15 --label lean --camera post",
+  "facing_swaps": [],
+  "no_gen": false,
+  "notes": ""
+ }
+]

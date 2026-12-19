@@ -1,0 +1,23 @@
+{
+ "fails": [],
+ "notes": [
+  {
+   "shot": "S17",
+   "bob_hw": {
+    "S17_boy": 0.014,
+    "S17_c2": 0.039,
+    "S17_fisherman": 0.017
+   }
+  }
+ ],
+ "tol": {
+  "TOL_IN": 0.02,
+  "TOL_GAP": 0.015,
+  "TOL_SEAT": 0.04,
+  "TOL_GRIP": 0.09,
+  "TOL_JUMP": 0.035,
+  "BOBMAX": 0.1,
+  "TOL_CAMP": 0.08,
+  "TOL_CAMA": 2.5
+ }
+}

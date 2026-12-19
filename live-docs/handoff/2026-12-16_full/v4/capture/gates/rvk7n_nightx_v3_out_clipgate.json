@@ -1,0 +1,78 @@
+{
+ "fails": [
+  {
+   "kind": "GRIP",
+   "shot": "S26",
+   "frame": 1625,
+   "who": "txt.056",
+   "val": 0.106,
+   "msg": "moving prop not in a hand",
+   "to": 1625
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S26",
+   "frame": 1638,
+   "who": "txt.056",
+   "val": 0.106,
+   "msg": "moving prop not in a hand",
+   "to": 1641
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S26",
+   "frame": 1625,
+   "who": "txt.063",
+   "val": 0.125,
+   "msg": "moving prop not in a hand",
+   "to": 1625
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S26",
+   "frame": 1638,
+   "who": "txt.063",
+   "val": 0.125,
+   "msg": "moving prop not in a hand",
+   "to": 1641
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S26",
+   "frame": 1625,
+   "who": "txt.064",
+   "val": 0.103,
+   "msg": "moving prop not in a hand",
+   "to": 1625
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S26",
+   "frame": 1638,
+   "who": "txt.064",
+   "val": 0.103,
+   "msg": "moving prop not in a hand",
+   "to": 1641
+  }
+ ],
+ "notes": [
+  {
+   "shot": "S26",
+   "bob_hw": {
+    "S26_girl": 0.022,
+    "S26_grandma": 0.05,
+    "S26_kid": 0.022
+   }
+  }
+ ],
+ "tol": {
+  "TOL_IN": 0.02,
+  "TOL_GAP": 0.015,
+  "TOL_SEAT": 0.04,
+  "TOL_GRIP": 0.09,
+  "TOL_JUMP": 0.035,
+  "BOBMAX": 0.1,
+  "TOL_CAMP": 0.08,
+  "TOL_CAMA": 2.5
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "fails": [
+  {
+   "kind": "AIR",
+   "shot": "S12",
+   "frame": 785,
+   "who": "S12_dad",
+   "val": 0.22,
+   "msg": "seated hem above seat",
+   "to": 787
+  },
+  {
+   "kind": "AIR",
+   "shot": "S12",
+   "frame": 782,
+   "who": "S12_grandma",
+   "val": 0.221,
+   "msg": "seated hem above seat",
+   "to": 784
+  },
+  {
+   "kind": "AIR",
+   "shot": "S12",
+   "frame": 780,
+   "who": "S12_mum",
+   "val": 0.221,
+   "msg": "seated hem above seat",
+   "to": 782
+  },
+  {
+   "kind": "CLIP",
+   "shot": "S12",
+   "frame": 784,
+   "who": "S12_dad_h3-1",
+   "val": 0.024,
+   "msg": "hand inside set mesh",
+   "to": 784
+  },
+  {
+   "kind": "CLIP",
+   "shot": "S12",
+   "frame": 781,
+   "who": "S12_grandma_h31",
+   "val": 0.088,
+   "msg": "hand inside set mesh",
+   "to": 783
+  },
+  {
+   "kind": "CLIP",
+   "shot": "S12",
+   "frame": 781,
+   "who": "S12_mum_h3-1",
+   "val": 0.085,
+   "msg": "hand inside set mesh",
+   "to": 782
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S12",
+   "frame": 783,
+   "who": "S12_dad_h3-1",
+   "val": 0.081,
+   "msg": "single-frame hand jump",
+   "to": 784
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S12",
+   "frame": 783,
+   "who": "S12_dad_h31",
+   "val": 0.08,
+   "msg": "single-frame hand jump",
+   "to": 784
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S12",
+   "frame": 780,
+   "who": "S12_grandma_h3-1",
+   "val": 0.083,
+   "msg": "single-frame hand jump",
+   "to": 781
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S12",
+   "frame": 780,
+   "who": "S12_grandma_h31",
+   "val": 0.082,
+   "msg": "single-frame hand jump",
+   "to": 781
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S12",
+   "frame": 778,
+   "who": "S12_mum_h3-1",
+   "val": 0.256,
+   "msg": "single-frame hand jump",
+   "to": 779
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S12",
+   "frame": 778,
+   "who": "S12_mum_h31",
+   "val": 0.253,
+   "msg": "single-frame hand jump",
+   "to": 779
+  }
+ ],
+ "notes": [
+  {
+   "shot": "S12",
+   "bob_hw": {
+    "S12_dad": 0.0,
+    "S12_grandma": 0.0,
+    "S12_mum": 0.0
+   }
+  }
+ ],
+ "tol": {
+  "TOL_IN": 0.02,
+  "TOL_GAP": 0.015,
+  "TOL_SEAT": 0.04,
+  "TOL_GRIP": 0.09,
+  "TOL_JUMP": 0.035,
+  "BOBMAX": 0.1
+ }
+}

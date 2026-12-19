@@ -1,0 +1,185 @@
+{
+ "size": [
+  544,
+  960
+ ],
+ "fps": 30.0,
+ "step_s": 1.0,
+ "source": {
+  "S11": "list"
+ },
+ "keyframes": [
+  {
+   "shot": "S11",
+   "frame": 697,
+   "render_frame": 697,
+   "variant": "both",
+   "t": 0.0,
+   "file": "S11_0697.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_postman"
+   ]
+  },
+  {
+   "shot": "S11",
+   "frame": 713,
+   "render_frame": 713,
+   "variant": "both",
+   "t": 0.533,
+   "file": "S11_0713.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_grandma",
+    "S11_postman"
+   ]
+  },
+  {
+   "shot": "S11",
+   "frame": 714,
+   "render_frame": 714,
+   "variant": "both",
+   "t": 0.567,
+   "file": "S11_0714.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_grandma",
+    "S11_postman"
+   ]
+  },
+  {
+   "shot": "S11",
+   "frame": 731,
+   "render_frame": 731,
+   "variant": "both",
+   "t": 1.133,
+   "file": "S11_0731.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_grandma",
+    "S11_postman"
+   ]
+  },
+  {
+   "shot": "S11",
+   "frame": 732,
+   "render_frame": 732,
+   "variant": "both",
+   "t": 1.167,
+   "file": "S11_0732.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_grandma",
+    "S11_postman"
+   ]
+  },
+  {
+   "shot": "S11",
+   "frame": 745,
+   "render_frame": 745,
+   "variant": "both",
+   "t": 1.6,
+   "file": "S11_0745.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_boy",
+    "S11_grandma",
+    "S11_postman"
+   ]
+  },
+  {
+   "shot": "S11",
+   "frame": 746,
+   "render_frame": 746,
+   "variant": "both",
+   "t": 1.633,
+   "file": "S11_0746.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_boy",
+    "S11_grandma",
+    "S11_postman"
+   ]
+  },
+  {
+   "shot": "S11",
+   "frame": 777,
+   "render_frame": 777,
+   "variant": "both",
+   "t": 2.667,
+   "file": "S11_0777.png",
+   "camera": "cam_S11",
+   "lens": 28.0,
+   "chars": [
+    "S11_boy",
+    "S11_grandma",
+    "S11_postman"
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "clip": 0,
+   "start": 697,
+   "end": 713,
+   "faces": {
+    "boy": "surprise",
+    "grandma": "smile",
+    "postman": "happy"
+   },
+   "motion": "0.6 s: postman walks to screen right, 1 step, feet planted, head bobs down on each step, body tilts 13 degrees the other way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S11",
+   "start_file": "S11_0697.png",
+   "end_file": "S11_0713.png"
+  },
+  {
+   "clip": 1,
+   "start": 714,
+   "end": 731,
+   "faces": {
+    "boy": "surprise",
+    "grandma": "smile",
+    "postman": "grin"
+   },
+   "motion": "0.6 s: grandma body tilts 4 degrees the other way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, turns from 3/4 right to front in one quick move, body tilts 6 degrees one way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S11",
+   "start_file": "S11_0714.png",
+   "end_file": "S11_0731.png"
+  },
+  {
+   "clip": 2,
+   "start": 732,
+   "end": 745,
+   "faces": {
+    "boy": "open_smile",
+    "grandma": "happy",
+    "postman": "proud"
+   },
+   "motion": "0.5 s: boy body tilts 6 degrees the other way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, turns from front to 3/4 right in one quick move, body tilts 6 degrees the other way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S11",
+   "start_file": "S11_0732.png",
+   "end_file": "S11_0745.png"
+  },
+  {
+   "clip": 3,
+   "start": 746,
+   "end": 777,
+   "faces": {
+    "boy": "grin",
+    "grandma": "grin",
+    "postman": "proud"
+   },
+   "motion": "1.0 s: boy screen-right arm moves from hand at the chin to down at the side, body tilts 9 degrees one way; grandma screen-left arm moves from hands clasped at the belly to down at the side, screen-right arm moves from hands clasped at the belly to down at the side, body tilts 9 degrees one way; postman walks to screen right, 1 step, feet planted, head bobs down on each step, screen-left arm moves from out low to down at the side, body tilts 18 degrees one way. Snappy cartoon timing: each move lands fast and then holds still. Mouths stay closed, nobody talks or lip-syncs. Each face keeps one expression for the whole clip (no morphing).",
+   "shot": "S11",
+   "start_file": "S11_0746.png",
+   "end_file": "S11_0777.png"
+  }
+ ]
+}

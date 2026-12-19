@@ -1,0 +1,1360 @@
+{
+ "units": "source px 1080x1920, 0-based frame, 30fps; HW=head width",
+ "shot10": {
+  "video": "10_GM9UKnZ6JFw",
+  "frames": [
+   1349,
+   1364
+  ],
+  "HW_px": {
+   "1349": 335,
+   "1353": 338,
+   "1357": 350,
+   "1361": 360,
+   "label": "MEASURED"
+  },
+  "step_period_frames": {
+   "value": 6,
+   "label": "MEASURED (one sample: lift f1356 -> other-leg lift f1362)"
+  },
+  "cycle_frames": {
+   "value": 12,
+   "label": "INFERRED"
+  },
+  "swing_frames": {
+   "value": "4-5",
+   "label": "MEASURED"
+  },
+  "stance_frames": {
+   "value": ">=9",
+   "label": "MEASURED"
+  },
+  "step_length": {
+   "px": 269,
+   "HW": 0.77,
+   "label": "MEASURED at double support f1361"
+  },
+  "foot_planting": {
+   "stance_wobble_px": 13,
+   "HW": 0.04,
+   "label": "MEASURED, feet planted"
+  },
+  "leg_length_HW": {
+   "value": "1.1-1.35",
+   "label": "MEASURED approx"
+  },
+  "knee": "swing leg bends sharply, kicks back up (~0.36-0.4 HW lift), stance leg near-straight (MEASURED/visual)",
+  "hip_spacing_HW": {
+   "value": "0.06-0.1",
+   "label": "INFERRED"
+  },
+  "feet": "tiny stubs 40-60 px (0.12-0.17 HW) pointing to travel (INFERRED visual)",
+  "torso_tilt_deg": {
+   "value": "-2..-9 (forward lean toward travel)",
+   "label": "MEASURED noisy"
+  },
+  "head_bob_HW": {
+   "value": "0.04-0.06, irregular, dips near passing",
+   "label": "MEASURED"
+  },
+  "speed_rel_floor_px_per_frame": {
+   "series_f1353_1362": [
+    -45,
+    -32,
+    -13,
+    -3,
+    -9,
+    -16,
+    -27,
+    -42,
+    -51,
+    -63
+   ],
+   "mean": -29,
+   "HW_per_frame": 0.085,
+   "pattern": "stall during swing-leg passing, surge after contact",
+   "label": "MEASURED"
+  },
+  "arms": "near arm raised in wave, no walk swing; far arm hidden (MEASURED visual)",
+  "facing": "front/slight 3/4 to camera; travel screen-left + toward camera",
+  "drawing": "legs on ones; head same drawing (MEASURED)",
+  "camera": "floor ref drifts +6.4,+7.6 px/frame; near scale +17%, far -14% (MEASURED)"
+ },
+ "shot04": {
+  "video": "04_Mz72MuPgnGY",
+  "frames": [
+   941,
+   955
+  ],
+  "note": "frightened scurry; feet traceable only f941-946",
+  "HW_px": {
+   "947": 237,
+   "948": 247,
+   "949": 255,
+   "950": 260,
+   "951": 264,
+   "952": 266,
+   "label": "MEASURED"
+  },
+  "feet": "slide every frame, no planted foot (MEASURED); flat bars 45-50 px ~0.2 HW",
+  "foot_separation_px_f941_946": [
+   52,
+   90,
+   41,
+   112,
+   59,
+   117
+  ],
+  "step_period_frames": {
+   "value": "1-2 (scramble)",
+   "label": "INFERRED from alternation"
+  },
+  "legs": "straight sticks, no knee, ~1.4 HW (MEASURED f946)",
+  "torso_tilt_deg": {
+   "value": "+11..+18 top away from travel during approach; -20 at stop",
+   "label": "MEASURED"
+  },
+  "speed_rel_floor_px_per_frame_f947_954": [
+   -57,
+   -63,
+   -51,
+   -40,
+   -38,
+   -37,
+   -13,
+   0
+  ],
+  "peak_HW_per_frame": 0.25,
+  "stop": "ease-out over ~6 frames",
+  "arms": "one arm raised rigid (hand offset const +/-15px), other hanging; no swing (MEASURED)",
+  "facing": "front to camera; travel screen-left + toward camera"
+ },
+ "per_frame": {
+  "rows04": [
+   {
+    "frame": 941,
+    "floor_ref_coil": [
+     820,
+     1167
+    ],
+    "head_centre": null,
+    "HW": null,
+    "head_note": "head off-screen right",
+    "eyes": null,
+    "torso_centre": null,
+    "torso_tilt_deg": null,
+    "torso_bottom_y": null,
+    "foot_L": [
+     978,
+     1123
+    ],
+    "foot_R": [
+     1022,
+     1150
+    ],
+    "foot_L_rel_coil": [
+     158,
+     -44
+    ],
+    "foot_R_rel_coil": [
+     202,
+     -17
+    ],
+    "hand_raised": [
+     1013,
+     741
+    ],
+    "hand_low": null,
+    "head_vel_rel_floor_px": null,
+    "feet_status": "both feet move vs floor every frame (no hold)"
+   },
+   {
+    "frame": 942,
+    "floor_ref_coil": [
+     825,
+     1170
+    ],
+    "head_centre": null,
+    "HW": null,
+    "head_note": "head off-screen right",
+    "eyes": null,
+    "torso_centre": null,
+    "torso_tilt_deg": null,
+    "torso_bottom_y": null,
+    "foot_L": [
+     937,
+     1138
+    ],
+    "foot_R": [
+     1018,
+     1178
+    ],
+    "foot_L_rel_coil": [
+     112,
+     -32
+    ],
+    "foot_R_rel_coil": [
+     193,
+     8
+    ],
+    "hand_raised": [
+     972,
+     753
+    ],
+    "hand_low": null,
+    "head_vel_rel_floor_px": null,
+    "feet_status": "both feet move vs floor every frame (no hold)"
+   },
+   {
+    "frame": 943,
+    "floor_ref_coil": [
+     830,
+     1173
+    ],
+    "head_centre": null,
+    "HW": null,
+    "head_note": "head off-screen right",
+    "eyes": null,
+    "torso_centre": [
+     1039,
+     863
+    ],
+    "torso_tilt_deg": 13.1,
+    "torso_bottom_y": 932,
+    "foot_L": [
+     958,
+     1190
+    ],
+    "foot_R": [
+     980,
+     1155
+    ],
+    "foot_L_rel_coil": [
+     128,
+     17
+    ],
+    "foot_R_rel_coil": [
+     150,
+     -18
+    ],
+    "hand_raised": [
+     927,
+     779
+    ],
+    "hand_low": null,
+    "head_vel_rel_floor_px": null,
+    "feet_status": "both feet move vs floor every frame (no hold)"
+   },
+   {
+    "frame": 944,
+    "floor_ref_coil": [
+     836,
+     1176
+    ],
+    "head_centre": null,
+    "HW": null,
+    "head_note": "head off-screen right",
+    "eyes": null,
+    "torso_centre": [
+     1012,
+     873
+    ],
+    "torso_tilt_deg": 17.4,
+    "torso_bottom_y": 952,
+    "foot_L": [
+     836,
+     1235
+    ],
+    "foot_R": [
+     948,
+     1245
+    ],
+    "foot_L_rel_coil": [
+     0,
+     59
+    ],
+    "foot_R_rel_coil": [
+     112,
+     69
+    ],
+    "hand_raised": [
+     874,
+     786
+    ],
+    "hand_low": null,
+    "head_vel_rel_floor_px": null,
+    "feet_status": "both feet move vs floor every frame (no hold)"
+   },
+   {
+    "frame": 945,
+    "floor_ref_coil": [
+     841,
+     1180
+    ],
+    "head_centre": [
+     992,
+     737
+    ],
+    "HW": null,
+    "head_note": "clipped by frame edge x1080",
+    "eyes": [
+     1023,
+     723
+    ],
+    "torso_centre": [
+     967,
+     895
+    ],
+    "torso_tilt_deg": 17.8,
+    "torso_bottom_y": 974,
+    "foot_L": [
+     840,
+     1270
+    ],
+    "foot_R": [
+     885,
+     1232
+    ],
+    "foot_L_rel_coil": [
+     -1,
+     90
+    ],
+    "foot_R_rel_coil": [
+     44,
+     52
+    ],
+    "hand_raised": [
+     824,
+     818
+    ],
+    "hand_low": null,
+    "head_vel_rel_floor_px": null,
+    "feet_status": "both feet move vs floor every frame (no hold)"
+   },
+   {
+    "frame": 946,
+    "floor_ref_coil": [
+     846,
+     1183
+    ],
+    "head_centre": [
+     959,
+     747
+    ],
+    "HW": null,
+    "head_note": "clipped by frame edge x1080",
+    "eyes": [
+     968,
+     737
+    ],
+    "torso_centre": [
+     913,
+     915
+    ],
+    "torso_tilt_deg": 14.6,
+    "torso_bottom_y": 1000,
+    "foot_L": [
+     748,
+     1300
+    ],
+    "foot_R": [
+     865,
+     1308
+    ],
+    "foot_L_rel_coil": [
+     -98,
+     117
+    ],
+    "foot_R_rel_coil": [
+     19,
+     125
+    ],
+    "hand_raised": [
+     756,
+     818
+    ],
+    "hand_low": [
+     1051,
+     1012
+    ],
+    "head_vel_rel_floor_px": [
+     -38,
+     7
+    ],
+    "feet_status": "both feet move vs floor every frame (no hold)"
+   },
+   {
+    "frame": 947,
+    "floor_ref_coil": [
+     853,
+     1188
+    ],
+    "head_centre": [
+     909,
+     762
+    ],
+    "HW": 237,
+    "head_note": "",
+    "eyes": [
+     907,
+     751
+    ],
+    "torso_centre": [
+     858,
+     936
+    ],
+    "torso_tilt_deg": 15.3,
+    "torso_bottom_y": 1030,
+    "foot_L": null,
+    "foot_R": null,
+    "foot_L_rel_coil": null,
+    "foot_R_rel_coil": null,
+    "hand_raised": null,
+    "hand_low": null,
+    "head_vel_rel_floor_px": [
+     -57,
+     10
+    ],
+    "feet_status": "feet lost in shadow/blur"
+   },
+   {
+    "frame": 948,
+    "floor_ref_coil": [
+     859,
+     1192
+    ],
+    "head_centre": [
+     852,
+     772
+    ],
+    "HW": 247,
+    "head_note": "",
+    "eyes": [
+     850,
+     760
+    ],
+    "torso_centre": [
+     803,
+     951
+    ],
+    "torso_tilt_deg": 12.3,
+    "torso_bottom_y": 1050,
+    "foot_L": null,
+    "foot_R": null,
+    "foot_L_rel_coil": null,
+    "foot_R_rel_coil": null,
+    "hand_raised": null,
+    "hand_low": null,
+    "head_vel_rel_floor_px": [
+     -63,
+     6
+    ],
+    "feet_status": "feet lost in shadow/blur"
+   },
+   {
+    "frame": 949,
+    "floor_ref_coil": [
+     864,
+     1197
+    ],
+    "head_centre": [
+     806,
+     780
+    ],
+    "HW": 255,
+    "head_note": "",
+    "eyes": [
+     803,
+     767
+    ],
+    "torso_centre": [
+     761,
+     965
+    ],
+    "torso_tilt_deg": 10.6,
+    "torso_bottom_y": 1064,
+    "foot_L": null,
+    "foot_R": null,
+    "foot_L_rel_coil": null,
+    "foot_R_rel_coil": null,
+    "hand_raised": null,
+    "hand_low": null,
+    "head_vel_rel_floor_px": [
+     -51,
+     3
+    ],
+    "feet_status": "feet lost in shadow/blur"
+   },
+   {
+    "frame": 950,
+    "floor_ref_coil": [
+     871,
+     1201
+    ],
+    "head_centre": [
+     773,
+     786
+    ],
+    "HW": 260,
+    "head_note": "",
+    "eyes": [
+     771,
+     779
+    ],
+    "torso_centre": [
+     733,
+     983
+    ],
+    "torso_tilt_deg": 10.7,
+    "torso_bottom_y": 1082,
+    "foot_L": null,
+    "foot_R": null,
+    "foot_L_rel_coil": null,
+    "foot_R_rel_coil": null,
+    "hand_raised": null,
+    "hand_low": null,
+    "head_vel_rel_floor_px": [
+     -40,
+     2
+    ],
+    "feet_status": "feet lost in shadow/blur"
+   },
+   {
+    "frame": 951,
+    "floor_ref_coil": [
+     877,
+     1206
+    ],
+    "head_centre": [
+     741,
+     792
+    ],
+    "HW": 264,
+    "head_note": "",
+    "eyes": [
+     737,
+     784
+    ],
+    "torso_centre": [
+     720,
+     997
+    ],
+    "torso_tilt_deg": 16.5,
+    "torso_bottom_y": 1094,
+    "foot_L": null,
+    "foot_R": null,
+    "foot_L_rel_coil": null,
+    "foot_R_rel_coil": null,
+    "hand_raised": null,
+    "hand_low": null,
+    "head_vel_rel_floor_px": [
+     -38,
+     1
+    ],
+    "feet_status": "feet lost in shadow/blur"
+   },
+   {
+    "frame": 952,
+    "floor_ref_coil": [
+     884,
+     1210
+    ],
+    "head_centre": [
+     711,
+     790
+    ],
+    "HW": 266,
+    "head_note": "overlaps chef",
+    "eyes": null,
+    "torso_centre": [
+     676,
+     1003
+    ],
+    "torso_tilt_deg": -20.1,
+    "torso_bottom_y": 1094,
+    "foot_L": null,
+    "foot_R": null,
+    "foot_L_rel_coil": null,
+    "foot_R_rel_coil": null,
+    "hand_raised": null,
+    "hand_low": null,
+    "head_vel_rel_floor_px": [
+     -37,
+     -6
+    ],
+    "feet_status": "stopped"
+   },
+   {
+    "frame": 953,
+    "floor_ref_coil": [
+     890,
+     1214
+    ],
+    "head_centre": [
+     704,
+     788
+    ],
+    "HW": 256,
+    "head_note": "stopped",
+    "eyes": null,
+    "torso_centre": [
+     679,
+     999
+    ],
+    "torso_tilt_deg": -0.2,
+    "torso_bottom_y": 1092,
+    "foot_L": null,
+    "foot_R": null,
+    "foot_L_rel_coil": null,
+    "foot_R_rel_coil": null,
+    "hand_raised": null,
+    "hand_low": null,
+    "head_vel_rel_floor_px": [
+     -13,
+     -6
+    ],
+    "feet_status": "stopped"
+   },
+   {
+    "frame": 954,
+    "floor_ref_coil": [
+     897,
+     1218
+    ],
+    "head_centre": [
+     711,
+     787
+    ],
+    "HW": 257,
+    "head_note": "stopped",
+    "eyes": null,
+    "torso_centre": [
+     685,
+     1000
+    ],
+    "torso_tilt_deg": -2.5,
+    "torso_bottom_y": 1094,
+    "foot_L": null,
+    "foot_R": null,
+    "foot_L_rel_coil": null,
+    "foot_R_rel_coil": null,
+    "hand_raised": null,
+    "hand_low": null,
+    "head_vel_rel_floor_px": [
+     0,
+     -5
+    ],
+    "feet_status": "stopped"
+   },
+   {
+    "frame": 955,
+    "floor_ref_coil": [
+     903,
+     1221
+    ],
+    "head_centre": [
+     719,
+     787
+    ],
+    "HW": 257,
+    "head_note": "stopped",
+    "eyes": null,
+    "torso_centre": null,
+    "torso_tilt_deg": null,
+    "torso_bottom_y": null,
+    "foot_L": null,
+    "foot_R": null,
+    "foot_L_rel_coil": null,
+    "foot_R_rel_coil": null,
+    "hand_raised": null,
+    "hand_low": null,
+    "head_vel_rel_floor_px": [
+     2,
+     -3
+    ],
+    "feet_status": "stopped"
+   }
+  ],
+  "rows10": [
+   {
+    "frame": 1349,
+    "floor_ref_shovel": [
+     394,
+     1075
+    ],
+    "bg_ref_door": [
+     835,
+     726
+    ],
+    "eyes": [
+     415,
+     246
+    ],
+    "eye_match": 0.59,
+    "head_left_edge_x": 281,
+    "HW": 335,
+    "torso_centre": [
+     455,
+     570
+    ],
+    "torso_tilt_deg": -4.1,
+    "foot_A": null,
+    "foot_A_state": null,
+    "foot_A_rel_shovel": null,
+    "foot_B": null,
+    "foot_B_state": null,
+    "foot_B_rel_shovel": null,
+    "hand_raised": null,
+    "eyes_vel_rel_floor_px": null
+   },
+   {
+    "frame": 1350,
+    "floor_ref_shovel": [
+     397,
+     1078
+    ],
+    "bg_ref_door": [
+     838,
+     727
+    ],
+    "eyes": [
+     405,
+     332
+    ],
+    "eye_match": 0.49,
+    "head_left_edge_x": 315,
+    "HW": null,
+    "torso_centre": [
+     446,
+     646
+    ],
+    "torso_tilt_deg": -5.2,
+    "foot_A": null,
+    "foot_A_state": null,
+    "foot_A_rel_shovel": null,
+    "foot_B": null,
+    "foot_B_state": null,
+    "foot_B_rel_shovel": null,
+    "hand_raised": null,
+    "eyes_vel_rel_floor_px": [
+     -13,
+     83
+    ]
+   },
+   {
+    "frame": 1351,
+    "floor_ref_shovel": [
+     399,
+     1082
+    ],
+    "bg_ref_door": [
+     841,
+     727
+    ],
+    "eyes": [
+     386,
+     297
+    ],
+    "eye_match": 0.53,
+    "head_left_edge_x": 303,
+    "HW": null,
+    "torso_centre": [
+     430,
+     627
+    ],
+    "torso_tilt_deg": -4.8,
+    "foot_A": null,
+    "foot_A_state": null,
+    "foot_A_rel_shovel": null,
+    "foot_B": null,
+    "foot_B_state": null,
+    "foot_B_rel_shovel": null,
+    "hand_raised": null,
+    "eyes_vel_rel_floor_px": [
+     -21,
+     -39
+    ]
+   },
+   {
+    "frame": 1352,
+    "floor_ref_shovel": [
+     400,
+     1085
+    ],
+    "bg_ref_door": [
+     844,
+     728
+    ],
+    "eyes": [
+     348,
+     298
+    ],
+    "eye_match": 0.61,
+    "head_left_edge_x": 271,
+    "HW": null,
+    "torso_centre": [
+     404,
+     615
+    ],
+    "torso_tilt_deg": -3.2,
+    "foot_A": null,
+    "foot_A_state": null,
+    "foot_A_rel_shovel": null,
+    "foot_B": null,
+    "foot_B_state": null,
+    "foot_B_rel_shovel": null,
+    "hand_raised": null,
+    "eyes_vel_rel_floor_px": [
+     -39,
+     -2
+    ]
+   },
+   {
+    "frame": 1353,
+    "floor_ref_shovel": [
+     402,
+     1089
+    ],
+    "bg_ref_door": [
+     847,
+     728
+    ],
+    "eyes": [
+     305,
+     290
+    ],
+    "eye_match": 0.85,
+    "head_left_edge_x": 184,
+    "HW": 338,
+    "torso_centre": [
+     368,
+     631
+    ],
+    "torso_tilt_deg": 1.8,
+    "foot_A": [
+     342,
+     1158
+    ],
+    "foot_A_state": "planted",
+    "foot_A_rel_shovel": [
+     -60,
+     69
+    ],
+    "foot_B": [
+     292,
+     1150
+    ],
+    "foot_B_state": "near A (passing/crossed)",
+    "foot_B_rel_shovel": [
+     -110,
+     61
+    ],
+    "hand_raised": null,
+    "eyes_vel_rel_floor_px": [
+     -45,
+     -12
+    ]
+   },
+   {
+    "frame": 1354,
+    "floor_ref_shovel": [
+     406,
+     1093
+    ],
+    "bg_ref_door": [
+     851,
+     728
+    ],
+    "eyes": [
+     277,
+     291
+    ],
+    "eye_match": 0.8,
+    "head_left_edge_x": 157,
+    "HW": null,
+    "torso_centre": [
+     346,
+     633
+    ],
+    "torso_tilt_deg": -5.2,
+    "foot_A": [
+     308,
+     1183
+    ],
+    "foot_A_state": "planted",
+    "foot_A_rel_shovel": [
+     -98,
+     90
+    ],
+    "foot_B": [
+     392,
+     1067
+    ],
+    "foot_B_state": "lifted? low confidence",
+    "foot_B_rel_shovel": [
+     -14,
+     -26
+    ],
+    "hand_raised": null,
+    "eyes_vel_rel_floor_px": [
+     -32,
+     -3
+    ]
+   },
+   {
+    "frame": 1355,
+    "floor_ref_shovel": [
+     412,
+     1099
+    ],
+    "bg_ref_door": [
+     855,
+     729
+    ],
+    "eyes": [
+     270,
+     310
+    ],
+    "eye_match": 0.83,
+    "head_left_edge_x": 148,
+    "HW": null,
+    "torso_centre": [
+     339,
+     656
+    ],
+    "torso_tilt_deg": -7.5,
+    "foot_A": [
+     338,
+     1200
+    ],
+    "foot_A_state": "planted",
+    "foot_A_rel_shovel": [
+     -74,
+     101
+    ],
+    "foot_B": [
+     320,
+     1200
+    ],
+    "foot_B_state": "crossed, low confidence",
+    "foot_B_rel_shovel": [
+     -92,
+     101
+    ],
+    "hand_raised": [
+     640,
+     310
+    ],
+    "eyes_vel_rel_floor_px": [
+     -13,
+     13
+    ]
+   },
+   {
+    "frame": 1356,
+    "floor_ref_shovel": [
+     418,
+     1104
+    ],
+    "bg_ref_door": [
+     860,
+     730
+    ],
+    "eyes": [
+     273,
+     290
+    ],
+    "eye_match": 0.87,
+    "head_left_edge_x": 148,
+    "HW": null,
+    "torso_centre": [
+     331,
+     637
+    ],
+    "torso_tilt_deg": -3.3,
+    "foot_A": [
+     333,
+     1200
+    ],
+    "foot_A_state": "planted",
+    "foot_A_rel_shovel": [
+     -85,
+     96
+    ],
+    "foot_B": [
+     408,
+     1075
+    ],
+    "foot_B_state": "lifted, kicked back, knee (367,1050) bent",
+    "foot_B_rel_shovel": [
+     -10,
+     -29
+    ],
+    "hand_raised": [
+     656,
+     272
+    ],
+    "eyes_vel_rel_floor_px": [
+     -3,
+     -25
+    ]
+   },
+   {
+    "frame": 1357,
+    "floor_ref_shovel": [
+     424,
+     1110
+    ],
+    "bg_ref_door": [
+     865,
+     731
+    ],
+    "eyes": [
+     270,
+     302
+    ],
+    "eye_match": 1.0,
+    "head_left_edge_x": 138,
+    "HW": 350,
+    "torso_centre": [
+     333,
+     628
+    ],
+    "torso_tilt_deg": -5.2,
+    "foot_A": [
+     342,
+     1208
+    ],
+    "foot_A_state": "planted",
+    "foot_A_rel_shovel": [
+     -82,
+     98
+    ],
+    "foot_B": [
+     270,
+     1067
+    ],
+    "foot_B_state": "swinging forward, knee bent",
+    "foot_B_rel_shovel": [
+     -154,
+     -43
+    ],
+    "hand_raised": [
+     611,
+     239
+    ],
+    "eyes_vel_rel_floor_px": [
+     -9,
+     6
+    ]
+   },
+   {
+    "frame": 1358,
+    "floor_ref_shovel": [
+     429,
+     1118
+    ],
+    "bg_ref_door": [
+     871,
+     732
+    ],
+    "eyes": [
+     259,
+     292
+    ],
+    "eye_match": 0.91,
+    "head_left_edge_x": 129,
+    "HW": null,
+    "torso_centre": [
+     325,
+     630
+    ],
+    "torso_tilt_deg": -2.0,
+    "foot_A": [
+     333,
+     1217
+    ],
+    "foot_A_state": "planted",
+    "foot_A_rel_shovel": [
+     -96,
+     99
+    ],
+    "foot_B": [
+     188,
+     1200
+    ],
+    "foot_B_state": "reaching / near contact",
+    "foot_B_rel_shovel": [
+     -241,
+     82
+    ],
+    "hand_raised": [
+     644,
+     239
+    ],
+    "eyes_vel_rel_floor_px": [
+     -16,
+     -18
+    ]
+   },
+   {
+    "frame": 1359,
+    "floor_ref_shovel": [
+     434,
+     1125
+    ],
+    "bg_ref_door": [
+     876,
+     731
+    ],
+    "eyes": [
+     237,
+     291
+    ],
+    "eye_match": 0.89,
+    "head_left_edge_x": 105,
+    "HW": null,
+    "torso_centre": [
+     315,
+     629
+    ],
+    "torso_tilt_deg": 0.8,
+    "foot_A": [
+     342,
+     1217
+    ],
+    "foot_A_state": "planted",
+    "foot_A_rel_shovel": [
+     -92,
+     92
+    ],
+    "foot_B": [
+     100,
+     1250
+    ],
+    "foot_B_state": "contact-ish, still sliding",
+    "foot_B_rel_shovel": [
+     -334,
+     125
+    ],
+    "hand_raised": [
+     633,
+     261
+    ],
+    "eyes_vel_rel_floor_px": [
+     -27,
+     -8
+    ]
+   },
+   {
+    "frame": 1360,
+    "floor_ref_shovel": [
+     440,
+     1132
+    ],
+    "bg_ref_door": [
+     881,
+     732
+    ],
+    "eyes": [
+     201,
+     279
+    ],
+    "eye_match": 0.95,
+    "head_left_edge_x": 64,
+    "HW": null,
+    "torso_centre": [
+     279,
+     653
+    ],
+    "torso_tilt_deg": -9.0,
+    "foot_A": [
+     358,
+     1233
+    ],
+    "foot_A_state": "planted",
+    "foot_A_rel_shovel": [
+     -82,
+     101
+    ],
+    "foot_B": [
+     67,
+     1267
+    ],
+    "foot_B_state": "contact",
+    "foot_B_rel_shovel": [
+     -373,
+     135
+    ],
+    "hand_raised": [
+     622,
+     288
+    ],
+    "eyes_vel_rel_floor_px": [
+     -42,
+     -19
+    ]
+   },
+   {
+    "frame": 1361,
+    "floor_ref_shovel": [
+     446,
+     1140
+    ],
+    "bg_ref_door": [
+     887,
+     733
+    ],
+    "eyes": [
+     156,
+     273
+    ],
+    "eye_match": 0.9,
+    "head_left_edge_x": 16,
+    "HW": 360,
+    "torso_centre": [
+     239,
+     658
+    ],
+    "torso_tilt_deg": -9.1,
+    "foot_A": [
+     346,
+     1225
+    ],
+    "foot_A_state": "planted (double support)",
+    "foot_A_rel_shovel": [
+     -100,
+     85
+    ],
+    "foot_B": [
+     88,
+     1300
+    ],
+    "foot_B_state": "planted",
+    "foot_B_rel_shovel": [
+     -358,
+     160
+    ],
+    "hand_raised": null,
+    "eyes_vel_rel_floor_px": [
+     -51,
+     -14
+    ]
+   },
+   {
+    "frame": 1362,
+    "floor_ref_shovel": [
+     453,
+     1147
+    ],
+    "bg_ref_door": [
+     894,
+     734
+    ],
+    "eyes": [
+     100,
+     261
+    ],
+    "eye_match": 0.97,
+    "head_left_edge_x": 0,
+    "HW": null,
+    "torso_centre": [
+     188,
+     637
+    ],
+    "torso_tilt_deg": -6.3,
+    "foot_A": [
+     192,
+     1080
+    ],
+    "foot_A_state": "lifted, knee bent",
+    "foot_A_rel_shovel": [
+     -261,
+     -67
+    ],
+    "foot_B": [
+     88,
+     1317
+    ],
+    "foot_B_state": "planted",
+    "foot_B_rel_shovel": [
+     -365,
+     170
+    ],
+    "hand_raised": null,
+    "eyes_vel_rel_floor_px": [
+     -63,
+     -19
+    ]
+   },
+   {
+    "frame": 1363,
+    "floor_ref_shovel": [
+     459,
+     1156
+    ],
+    "bg_ref_door": [
+     900,
+     736
+    ],
+    "eyes": null,
+    "eye_match": null,
+    "head_left_edge_x": null,
+    "HW": null,
+    "torso_centre": null,
+    "torso_tilt_deg": null,
+    "foot_A": [
+     100,
+     1217
+    ],
+    "foot_A_state": "swinging, low confidence",
+    "foot_A_rel_shovel": [
+     -359,
+     61
+    ],
+    "foot_B": [
+     75,
+     1325
+    ],
+    "foot_B_state": "planted",
+    "foot_B_rel_shovel": [
+     -384,
+     169
+    ],
+    "hand_raised": null,
+    "eyes_vel_rel_floor_px": null
+   },
+   {
+    "frame": 1364,
+    "floor_ref_shovel": [
+     466,
+     1164
+    ],
+    "bg_ref_door": [
+     905,
+     736
+    ],
+    "eyes": null,
+    "eye_match": null,
+    "head_left_edge_x": null,
+    "HW": null,
+    "torso_centre": null,
+    "torso_tilt_deg": null,
+    "foot_A": null,
+    "foot_A_state": null,
+    "foot_A_rel_shovel": null,
+    "foot_B": [
+     117,
+     1317
+    ],
+    "foot_B_state": "planted",
+    "foot_B_rel_shovel": [
+     -349,
+     153
+    ],
+    "hand_raised": null,
+    "eyes_vel_rel_floor_px": null
+   }
+  ]
+ }
+}

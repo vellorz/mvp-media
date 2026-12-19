@@ -1,0 +1,14 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/rvk7r_interior_v3.blend"
+Warning: File written by newer Blender binary (402.68), expect loss of data!
+ARMCLEAR_SHOT S09 534 588 4 arms
+ARMCLEAR_SHOT S10 582 696 2 arms
+ARMCLEAR S10 S10_printer 1 behind G_journal f646-678 6 frames, worst 0.200 m
+ARMCLEAR S10 S10_printer -1 behind G_journal f674-674 1 frames, worst 0.097 m
+ARMCLEAR_SHOT S15 893 1015 8 arms
+Info: Total files 1222 | Changed 348 | Failed 0
+ARMCLEAR arms 2
+Info: Saved "ac_unused.blend"
+ARMCLEAR_OK /tmp/ac_unused.blend
+
+Blender quit

@@ -1,0 +1,174 @@
+{
+ "vo": "/mnt/project-files/modern-vista-social/handoff/2026-11-29_sunday-run/wed-reykjavik/audio/vo_final_v2_narrator690.wav",
+ "cues": [
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Fancy Family.flac",
+   "start": 0.0,
+   "end": 6.25,
+   "in": 4.272471655328798,
+   "fade_in": 0.005,
+   "fade_out": 0.5
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Urban Confused Mystery.flac",
+   "start": 5.75,
+   "end": 15.74,
+   "in": 8.0,
+   "fade_in": 0.5,
+   "fade_out": 0.005,
+   "why": "\"You see, it was the 1940s\" explanation: doc-suspense mode (T123), minor Fm 81, 0.5 s crossfade into the explanation"
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Bass Meant Jazz.flac",
+   "start": 15.74,
+   "end": 25.15,
+   "in": 6.548027210884354,
+   "fade_in": 0.005,
+   "fade_out": 0.005
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Le Baguette.flac",
+   "start": 25.15,
+   "end": 29.82,
+   "in": 4.0,
+   "fade_in": 0.005,
+   "fade_out": 0.005,
+   "why": "\"Family sat down, read every page\": light quirky Bm 89, cosy family beat"
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Magic in the Garden.flac",
+   "start": 29.82,
+   "end": 39.07,
+   "in": 6.478367346938776,
+   "fade_in": 0.005,
+   "fade_out": 0.5
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Attic Secrets.flac",
+   "start": 38.57,
+   "end": 49.76,
+   "in": 6.0836281179138325,
+   "fade_in": 0.5,
+   "fade_out": 0.005
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Magic in the Garden.flac",
+   "start": 49.76,
+   "end": 57.5,
+   "in": 40.054421768707485,
+   "fade_in": 0.005,
+   "fade_out": 1.5
+  }
+ ],
+ "sfx": [
+  {
+   "t": 11.16,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs178611_Books_Dropping.wav",
+   "gain_db": -2,
+   "pan": -0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 14.93,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs221091_cartoon_pop_or_drip.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 15.7,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/oga_click_001.wav",
+   "gain_db": 0,
+   "pan": -0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 16.13,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs447910_Plop.wav",
+   "gain_db": -1,
+   "pan": 0.1,
+   "max_len": 1.6
+  },
+  {
+   "t": 20.96,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs464302_PaperSlide.wav",
+   "gain_db": 0,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 23.68,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs444431_Sliding_Envelope.wav",
+   "gain_db": 0,
+   "pan": 0.3,
+   "max_len": 1.6
+  },
+  {
+   "t": 27.12,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs397548_Page_Turn_01.wav",
+   "gain_db": 0,
+   "pan": -0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 27.9,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/oga_click3.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 31.58,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs151231_Crumpling_Paper.wav",
+   "gain_db": -1,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 33.7,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs245646_Cartoon_Pop_Distorted.wav",
+   "gain_db": -2,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 45.14,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/oga_card_slide_1.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6
+  },
+  {
+   "t": 54.66,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs272441_Dropping_Books.wav",
+   "gain_db": 1,
+   "pan": 0.0,
+   "max_len": 1.6
+  },
+  {
+   "t": 55.82,
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/sfx/fs401542_Pop_Sound.wav",
+   "gain_db": -1,
+   "pan": 0.0,
+   "max_len": 1.6
+  }
+ ],
+ "vo_over_bed_db": 18.0,
+ "sfx_under_vo_db": 8.0,
+ "lufs": -14,
+ "hishelf_target": 0.02,
+ "stems": true,
+ "width": 0.6,
+ "duck_db": 3.0,
+ "pocket_db": -3.0,
+ "low_db": -4.0,
+ "dips": [
+  {
+   "t0": 14.35,
+   "t1": 14.95,
+   "db": -12
+  }
+ ],
+ "max_gap": 1.0,
+ "note": "v3 = v2b + 2 extra swaps (6.0 You see, 25.15 Family sat down) -> 6 swaps in 57 s = 6.3/min, Rick median 4.6-5.9/min, #34/#35 ~7/min (gap BA.4)"
+}

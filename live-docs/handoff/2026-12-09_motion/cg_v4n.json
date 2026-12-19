@@ -1,0 +1,336 @@
+{
+ "fails": [
+  {
+   "kind": "BOB",
+   "shot": "S11",
+   "frame": 733,
+   "who": "S11_boy",
+   "val": 0.155,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 733
+  },
+  {
+   "kind": "BOB",
+   "shot": "S11",
+   "frame": 733,
+   "who": "S11_postman",
+   "val": 0.233,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 733
+  },
+  {
+   "kind": "CLIP",
+   "shot": "S12",
+   "frame": 813,
+   "who": "S12_grandma_h31",
+   "val": 0.04,
+   "msg": "hand inside set mesh",
+   "to": 885
+  },
+  {
+   "kind": "FLOAT",
+   "shot": "S12",
+   "frame": 835,
+   "who": "N_candles_brass_candleholder_01",
+   "val": 0.052,
+   "msg": "prop touches nothing (gap)",
+   "to": 835
+  },
+  {
+   "kind": "FLOAT",
+   "shot": "S12",
+   "frame": 835,
+   "who": "N_candles_brass_candleholder_02",
+   "val": 0.028,
+   "msg": "prop touches nothing (gap)",
+   "to": 835
+  },
+  {
+   "kind": "FLOAT",
+   "shot": "S12",
+   "frame": 835,
+   "who": "N_pillows_throw_pillows_01_pillow01",
+   "val": 0.025,
+   "msg": "prop touches nothing (gap)",
+   "to": 835
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 750,
+   "who": "S11_boy_h3-1",
+   "val": 0.127,
+   "msg": "single-frame hand jump",
+   "to": 752
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 750,
+   "who": "S11_boy_h31",
+   "val": 0.133,
+   "msg": "single-frame hand jump",
+   "to": 752
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 726,
+   "who": "S11_grandma_h3-1",
+   "val": 0.039,
+   "msg": "single-frame hand jump",
+   "to": 726
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 750,
+   "who": "S11_grandma_h3-1",
+   "val": 0.036,
+   "msg": "single-frame hand jump",
+   "to": 750
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 753,
+   "who": "S11_grandma_h3-1",
+   "val": 0.037,
+   "msg": "single-frame hand jump",
+   "to": 753
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 756,
+   "who": "S11_grandma_h3-1",
+   "val": 0.038,
+   "msg": "single-frame hand jump",
+   "to": 756
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 694,
+   "who": "S11_postman_h3-1",
+   "val": 0.05,
+   "msg": "single-frame hand jump",
+   "to": 695
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 698,
+   "who": "S11_postman_h3-1",
+   "val": 0.188,
+   "msg": "single-frame hand jump",
+   "to": 707
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 710,
+   "who": "S11_postman_h3-1",
+   "val": 0.151,
+   "msg": "single-frame hand jump",
+   "to": 713
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 716,
+   "who": "S11_postman_h3-1",
+   "val": 0.265,
+   "msg": "single-frame hand jump",
+   "to": 725
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 728,
+   "who": "S11_postman_h3-1",
+   "val": 0.204,
+   "msg": "single-frame hand jump",
+   "to": 743
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 746,
+   "who": "S11_postman_h3-1",
+   "val": 0.269,
+   "msg": "single-frame hand jump",
+   "to": 754
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 758,
+   "who": "S11_postman_h3-1",
+   "val": 0.051,
+   "msg": "single-frame hand jump",
+   "to": 759
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 762,
+   "who": "S11_postman_h3-1",
+   "val": 0.06,
+   "msg": "single-frame hand jump",
+   "to": 765
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 768,
+   "who": "S11_postman_h3-1",
+   "val": 0.061,
+   "msg": "single-frame hand jump",
+   "to": 771
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 694,
+   "who": "S11_postman_h31",
+   "val": 0.073,
+   "msg": "single-frame hand jump",
+   "to": 695
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 698,
+   "who": "S11_postman_h31",
+   "val": 0.061,
+   "msg": "single-frame hand jump",
+   "to": 701
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 704,
+   "who": "S11_postman_h31",
+   "val": 0.061,
+   "msg": "single-frame hand jump",
+   "to": 707
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 710,
+   "who": "S11_postman_h31",
+   "val": 0.061,
+   "msg": "single-frame hand jump",
+   "to": 713
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 716,
+   "who": "S11_postman_h31",
+   "val": 0.061,
+   "msg": "single-frame hand jump",
+   "to": 719
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 722,
+   "who": "S11_postman_h31",
+   "val": 0.061,
+   "msg": "single-frame hand jump",
+   "to": 725
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 728,
+   "who": "S11_postman_h31",
+   "val": 0.061,
+   "msg": "single-frame hand jump",
+   "to": 731
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 734,
+   "who": "S11_postman_h31",
+   "val": 0.061,
+   "msg": "single-frame hand jump",
+   "to": 737
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 740,
+   "who": "S11_postman_h31",
+   "val": 0.066,
+   "msg": "single-frame hand jump",
+   "to": 743
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 746,
+   "who": "S11_postman_h31",
+   "val": 0.061,
+   "msg": "single-frame hand jump",
+   "to": 749
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 758,
+   "who": "S11_postman_h31",
+   "val": 0.072,
+   "msg": "single-frame hand jump",
+   "to": 759
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 762,
+   "who": "S11_postman_h31",
+   "val": 0.06,
+   "msg": "single-frame hand jump",
+   "to": 765
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S11",
+   "frame": 768,
+   "who": "S11_postman_h31",
+   "val": 0.06,
+   "msg": "single-frame hand jump",
+   "to": 771
+  }
+ ],
+ "notes": [
+  {
+   "shot": "S11",
+   "bob_hw": {
+    "S11_boy": 0.155,
+    "S11_grandma": 0.077,
+    "S11_postman": 0.233
+   }
+  },
+  {
+   "shot": "S12",
+   "bob_hw": {
+    "S12_dad": 0.0,
+    "S12_grandma": 0.0,
+    "S12_mum": 0.0
+   }
+  }
+ ],
+ "tol": {
+  "TOL_IN": 0.02,
+  "TOL_GAP": 0.015,
+  "TOL_SEAT": 0.04,
+  "TOL_GRIP": 0.09,
+  "TOL_JUMP": 0.035,
+  "BOBMAX": 0.1
+ }
+}

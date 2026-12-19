@@ -1,0 +1,58 @@
+comedy/Attic Secrets.mp3|quirky mystery comedy
+comedy/Baltic Levity.mp3|comedic upbeat
+comedy/Barnville.mp3|comedic rustic
+comedy/Busybody.mp3|quirky comedic
+comedy/Comic Game Loop - Mischief.mp3|mischief pizzicato loop
+comedy/Creepy Comedy.mp3|quirky mystery comedy
+comedy/Dance of the Tuba Plum Fairy.mp3|whimsical tuba
+comedy/Fancy Family.mp3|comedic
+comedy/Fenster's Explanation.mp3|quirky explainer
+comedy/Foam Rubber.mp3|comedic
+comedy/Going Bananas.mp3|comedic upbeat
+comedy/Holiday Weasel.mp3|whimsical comedic
+comedy/Krampus's Workshop.mp3|quirky dark whimsical
+comedy/Llama in Pajama.mp3|whimsical comedic
+comedy/Lurking Sloth.mp3|sneaky quirky
+comedy/Managing Mischief.mp3|mischief quirky
+comedy/Monsters in Hotel.mp3|quirky spooky comedic
+comedy/My Giant Bunny Friend.mp3|whimsical
+comedy/Night in the Castle.mp3|quirky mystery
+comedy/Silly Boy.mp3|comedic
+comedy/Spring Chicken.mp3|bright comedic
+comedy/Wakka Wakka.mp3|comedic
+comedy/Circus of Freaks.mp3|quirky circus
+comedy/Barroom Ballet.mp3|comedic
+comedy/Organ Filler.mp3|light organ comedic
+horror/Asking Questions.mp3|light mystery suspense
+horror/Hidden Truth.mp3|mystery suspense
+horror/Footsteps in the Attic.mp3|suspense
+horror/Horror Mytery.mp3|mystery suspense
+misc/Brewing Potions.mp3|whimsical mystery
+misc/Murder On The Bayou.mp3|mystery
+misc/Hold on a Sec.mp3|quirky
+misc/Painting Room.mp3|light quirky
+misc/Witch Waltz.mp3|whimsical minor waltz
+misc/Land of Pirates.mp3|adventure quirky
+misc/Fake It Til You Fake It.mp3|quirky
+misc/Royal Coupling.mp3|period/baroque light
+misc/Sciencenet Theme.mp3|explainer
+misc/Bass Meant Jazz.mp3|upright bass jazz
+misc/Dancing at the Inn.mp3|period folk
+misc/Goldcrest.mp3|light
+scoring/Magic in the Garden.mp3|whimsical
+scoring/Slice of Life.mp3|light documentary
+scoring/Travelers Notebook.mp3|documentary light
+scoring/Stunted Adventure.mp3|quirky adventure
+scoring/Patron Saint of Heists.mp3|sneaky heist
+scoring/Dreams of Vain.mp3|light
+scoring/Desert Fox Underscore.mp3|underscore suspense
+upbeat/Inventing Flight.mp3|bright explainer
+upbeat/From Page to Practice.mp3|bright explainer
+upbeat/Stereotype News.mp3|news explainer
+upbeat/Pickled Pink.mp3|upbeat comedic
+upbeat/Advertime.mp3|upbeat
+world/Le Baguette.mp3|whimsical accordion
+world/Village Tarantella.mp3|folk minor
+world/Forest Frolic Loop.mp3|whimsical loop
+world/Coy Koi.mp3|light
+world/Windy Old Weather.mp3|folk

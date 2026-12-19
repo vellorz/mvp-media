@@ -1,0 +1,3006 @@
+{
+ "fails": [
+  {
+   "kind": "BOB",
+   "shot": "S02",
+   "frame": 60,
+   "who": "S02_girl",
+   "val": 0.147,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 60
+  },
+  {
+   "kind": "BOB",
+   "shot": "S15",
+   "frame": 950,
+   "who": "S15_girl",
+   "val": 0.348,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 950
+  },
+  {
+   "kind": "BOB",
+   "shot": "S15",
+   "frame": 950,
+   "who": "S15_kid",
+   "val": 0.218,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 950
+  },
+  {
+   "kind": "BOB",
+   "shot": "S17",
+   "frame": 1114,
+   "who": "S17_boy",
+   "val": 0.399,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 1114
+  },
+  {
+   "kind": "BOB",
+   "shot": "S17",
+   "frame": 1114,
+   "who": "S17_c2",
+   "val": 0.107,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 1114
+  },
+  {
+   "kind": "BOB",
+   "shot": "S17",
+   "frame": 1114,
+   "who": "S17_girl",
+   "val": 0.389,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 1114
+  },
+  {
+   "kind": "BOB",
+   "shot": "S26",
+   "frame": 1632,
+   "who": "S26_kid",
+   "val": 0.102,
+   "msg": "head bob above cap (HW p-p)",
+   "to": 1632
+  },
+  {
+   "kind": "CLIP",
+   "shot": "S24",
+   "frame": 1537,
+   "who": "H_jdrop_0_pages",
+   "val": 0.02,
+   "msg": "held prop inside set mesh",
+   "to": 1537
+  },
+  {
+   "kind": "CLIP",
+   "shot": "S21",
+   "frame": 1436,
+   "who": "O_stamp",
+   "val": 0.065,
+   "msg": "held prop inside set mesh",
+   "to": 1437
+  },
+  {
+   "kind": "CLIP",
+   "shot": "S21",
+   "frame": 1437,
+   "who": "O_stampknob",
+   "val": 0.033,
+   "msg": "held prop inside set mesh",
+   "to": 1437
+  },
+  {
+   "kind": "CLIP",
+   "shot": "S03",
+   "frame": 147,
+   "who": "S03_shopkeeper_h31",
+   "val": 0.112,
+   "msg": "hand inside set mesh",
+   "to": 150
+  },
+  {
+   "kind": "FRAME_PAIR",
+   "shot": "S02",
+   "frame": 0,
+   "who": "pair",
+   "val": 0.647,
+   "msg": "two-shot midpoint 0.65 W (Rick ~.48, band 0.42-0.54)",
+   "to": 0
+  },
+  {
+   "kind": "FRAME_PAIR",
+   "shot": "S15",
+   "frame": 893,
+   "who": "pair",
+   "val": 0.385,
+   "msg": "two-shot midpoint 0.38 W (Rick ~.48, band 0.42-0.54)",
+   "to": 893
+  },
+  {
+   "kind": "FRAME_PAIR",
+   "shot": "S26",
+   "frame": 1600,
+   "who": "pair",
+   "val": 0.668,
+   "msg": "two-shot midpoint 0.67 W (Rick ~.48, band 0.42-0.54)",
+   "to": 1600
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S24",
+   "frame": 1537,
+   "who": "H_jdrop_0_pages",
+   "val": 1.49,
+   "msg": "moving prop not in a hand",
+   "to": 1544
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S21",
+   "frame": 1385,
+   "who": "O_stamp",
+   "val": 1.034,
+   "msg": "moving prop not in a hand",
+   "to": 1444
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S21",
+   "frame": 1385,
+   "who": "O_stampknob",
+   "val": 1.081,
+   "msg": "moving prop not in a hand",
+   "to": 1444
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S20",
+   "frame": 1311,
+   "who": "W_barw0",
+   "val": 0.558,
+   "msg": "moving prop not in a hand",
+   "to": 1318
+  },
+  {
+   "kind": "GRIP",
+   "shot": "S20",
+   "frame": 1311,
+   "who": "W_barw1",
+   "val": 1.17,
+   "msg": "moving prop not in a hand",
+   "to": 1315
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S15",
+   "frame": 955,
+   "who": "S15_girl_h3-1",
+   "val": 0.04,
+   "msg": "single-frame hand jump",
+   "to": 955
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S15",
+   "frame": 955,
+   "who": "S15_girl_h31",
+   "val": 0.043,
+   "msg": "single-frame hand jump",
+   "to": 955
+  },
+  {
+   "kind": "JUMP",
+   "shot": "S15",
+   "frame": 958,
+   "who": "S15_kid_h31",
+   "val": 0.041,
+   "msg": "single-frame hand jump",
+   "to": 958
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 3,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 3
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 9,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 9
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 15,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 15
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 21,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 21
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 27,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 27
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 33,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 33
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 39,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 39
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 45,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 45
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 51,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 51
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 57,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 57
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 63,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 63
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 69,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 69
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 75,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 75
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 81,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 81
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 87,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 87
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 93,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 93
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 99,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 99
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 105,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 105
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 111,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 111
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 117,
+   "who": "CS_S02_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 117
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 3,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 3
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 9,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 9
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 15,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 15
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 21,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 21
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 27,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 27
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 33,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 33
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 39,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 39
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 45,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 45
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 51,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 51
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 57,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 57
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 63,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 63
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 69,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 69
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 75,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 75
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 81,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 81
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 87,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 87
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 93,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 93
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 99,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 99
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 105,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 105
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 111,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 111
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 117,
+   "who": "CS_S02_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 117
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 3,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 3
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 9,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 9
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 15,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 15
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 21,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 21
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 27,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 27
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 33,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 33
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 39,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 39
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 45,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 45
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 51,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 51
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 57,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 57
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 63,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 63
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 69,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 69
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 75,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 75
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 81,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 81
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 87,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 87
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 93,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 93
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 99,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 99
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 105,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 105
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 111,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 111
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S02",
+   "frame": 117,
+   "who": "CS_S02_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 117
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 125,
+   "who": "CS_S03_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 125
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 131,
+   "who": "CS_S03_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 131
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 137,
+   "who": "CS_S03_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 137
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 143,
+   "who": "CS_S03_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 143
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 149,
+   "who": "CS_S03_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 149
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 155,
+   "who": "CS_S03_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 155
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 161,
+   "who": "CS_S03_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 161
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 167,
+   "who": "CS_S03_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 167
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 125,
+   "who": "CS_S03_shopkeeper_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 125
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 131,
+   "who": "CS_S03_shopkeeper_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 131
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 137,
+   "who": "CS_S03_shopkeeper_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 137
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 143,
+   "who": "CS_S03_shopkeeper_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 143
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S03",
+   "frame": 149,
+   "who": "CS_S03_shopkeeper_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 149
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 896,
+   "who": "CS_S12_dad_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 896
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 896,
+   "who": "CS_S12_mum_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 896
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 896,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 896
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 902,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 902
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 908,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 908
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 914,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 914
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 920,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 920
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 926,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 926
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 932,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 932
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 938,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 938
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 944,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 944
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 950,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 950
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 956,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 956
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 962,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 962
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 968,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 968
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 974,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 974
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 980,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 980
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 986,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 986
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 992,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 992
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 998,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 998
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 1004,
+   "who": "CS_S15_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1004
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 896,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 896
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 902,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 902
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 908,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 908
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 914,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 914
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 920,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 920
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 926,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 926
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 932,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 932
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 938,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 938
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 944,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 944
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 950,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 950
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 956,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 956
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 962,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 962
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 968,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 968
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 974,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 974
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 980,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 980
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 986,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 986
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 992,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 992
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 998,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 998
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 1004,
+   "who": "CS_S15_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1004
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 896,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 896
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 902,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 902
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 908,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 908
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 914,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 914
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 920,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 920
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 926,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 926
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 932,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 932
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 938,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 938
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 944,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 944
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 950,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 950
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 956,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 956
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 962,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 962
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 968,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 968
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 974,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 974
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 980,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 980
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 986,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 986
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 992,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 992
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 998,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 998
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S15",
+   "frame": 1004,
+   "who": "CS_S15_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1004
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S16",
+   "frame": 1012,
+   "who": "CS_S16_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1012
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S16",
+   "frame": 1018,
+   "who": "CS_S16_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1018
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S16",
+   "frame": 1024,
+   "who": "CS_S16_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1024
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S16",
+   "frame": 1030,
+   "who": "CS_S16_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1030
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1124,
+   "who": "CS_S17_boy_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1124
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1130,
+   "who": "CS_S17_boy_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1130
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1136,
+   "who": "CS_S17_boy_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1136
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1142,
+   "who": "CS_S17_boy_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1142
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1148,
+   "who": "CS_S17_boy_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1148
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1154,
+   "who": "CS_S17_boy_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1154
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1070,
+   "who": "CS_S17_c2_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1070
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1076,
+   "who": "CS_S17_c2_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1076
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1082,
+   "who": "CS_S17_c2_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1082
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1088,
+   "who": "CS_S17_c2_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1088
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1094,
+   "who": "CS_S17_c2_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1094
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1100,
+   "who": "CS_S17_c2_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1100
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1106,
+   "who": "CS_S17_c2_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1106
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1112,
+   "who": "CS_S17_c2_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1112
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1124,
+   "who": "CS_S17_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1124
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1130,
+   "who": "CS_S17_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1130
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1136,
+   "who": "CS_S17_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1136
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1142,
+   "who": "CS_S17_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1142
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1148,
+   "who": "CS_S17_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1148
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1154,
+   "who": "CS_S17_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1154
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1124,
+   "who": "CS_S17_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1124
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1130,
+   "who": "CS_S17_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1130
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1136,
+   "who": "CS_S17_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1136
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1142,
+   "who": "CS_S17_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1142
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1148,
+   "who": "CS_S17_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1148
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S17",
+   "frame": 1154,
+   "who": "CS_S17_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1154
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1166,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1166
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1172,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1172
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1178,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1178
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1184,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1184
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1190,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1190
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1196,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1196
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1202,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1202
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1208,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1208
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1214,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1214
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1220,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1220
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1226,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1226
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1232,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1232
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1238,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1238
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1244,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1244
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1250,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1250
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S19",
+   "frame": 1256,
+   "who": "CS_S19_bookseller_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1256
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1264,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1264
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1270,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1270
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1276,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1276
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1282,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1282
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1288,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1288
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1294,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1294
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1300,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1300
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1306,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1306
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1312,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1312
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1318,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1318
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1324,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1324
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1330,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1330
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1336,
+   "who": "CS_S20_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1336
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1264,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1264
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1270,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1270
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1276,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1276
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1282,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1282
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1288,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1288
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1294,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1294
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1300,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1300
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1306,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1306
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1312,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1312
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1318,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1318
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1324,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1324
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1330,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1330
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S20",
+   "frame": 1336,
+   "who": "CS_S20_sailor_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1336
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1343,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1343
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1349,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1349
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1355,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1355
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1361,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1361
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1367,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1367
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1373,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1373
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1379,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1379
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1385,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1385
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1391,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1391
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1397,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1397
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1403,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1403
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1409,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1409
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1415,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1415
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1421,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1421
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1427,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1427
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1433,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1433
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S21",
+   "frame": 1439,
+   "who": "CS_S21_customs_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1439
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1451,
+   "who": "CS_S23_apprentice_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1451
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1457,
+   "who": "CS_S23_apprentice_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1457
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1463,
+   "who": "CS_S23_apprentice_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1463
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1469,
+   "who": "CS_S23_apprentice_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1469
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1475,
+   "who": "CS_S23_apprentice_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1475
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1481,
+   "who": "CS_S23_apprentice_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1481
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1487,
+   "who": "CS_S23_apprentice_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1487
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1493,
+   "who": "CS_S23_apprentice_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1493
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1499,
+   "who": "CS_S23_apprentice_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1499
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1451,
+   "who": "CS_S23_printer_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1451
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1457,
+   "who": "CS_S23_printer_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1457
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1463,
+   "who": "CS_S23_printer_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1463
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1469,
+   "who": "CS_S23_printer_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1469
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1475,
+   "who": "CS_S23_printer_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1475
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1481,
+   "who": "CS_S23_printer_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1481
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1487,
+   "who": "CS_S23_printer_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1487
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1493,
+   "who": "CS_S23_printer_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1493
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S23",
+   "frame": 1499,
+   "who": "CS_S23_printer_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1499
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S24",
+   "frame": 1510,
+   "who": "CS_S24_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1510
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S24",
+   "frame": 1516,
+   "who": "CS_S24_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1516
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S24",
+   "frame": 1522,
+   "who": "CS_S24_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1522
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S24",
+   "frame": 1528,
+   "who": "CS_S24_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1528
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S24",
+   "frame": 1534,
+   "who": "CS_S24_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1534
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S25",
+   "frame": 1558,
+   "who": "CS_S25_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1558
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S25",
+   "frame": 1564,
+   "who": "CS_S25_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1564
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S25",
+   "frame": 1570,
+   "who": "CS_S25_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1570
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S25",
+   "frame": 1576,
+   "who": "CS_S25_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1576
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S25",
+   "frame": 1582,
+   "who": "CS_S25_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1582
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S25",
+   "frame": 1588,
+   "who": "CS_S25_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1588
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S25",
+   "frame": 1594,
+   "who": "CS_S25_teen_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1594
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1603,
+   "who": "CS_S26_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1603
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1609,
+   "who": "CS_S26_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1609
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1615,
+   "who": "CS_S26_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1615
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1621,
+   "who": "CS_S26_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1621
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1627,
+   "who": "CS_S26_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1627
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1633,
+   "who": "CS_S26_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1633
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1639,
+   "who": "CS_S26_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1639
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1645,
+   "who": "CS_S26_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1645
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1651,
+   "who": "CS_S26_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1651
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1657,
+   "who": "CS_S26_girl_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1657
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1603,
+   "who": "CS_S26_grandma_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1603
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1609,
+   "who": "CS_S26_grandma_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1609
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1615,
+   "who": "CS_S26_grandma_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1615
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1621,
+   "who": "CS_S26_grandma_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1621
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1627,
+   "who": "CS_S26_grandma_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1627
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1633,
+   "who": "CS_S26_grandma_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1633
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1639,
+   "who": "CS_S26_grandma_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1639
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1645,
+   "who": "CS_S26_grandma_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1645
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1651,
+   "who": "CS_S26_grandma_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1651
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1657,
+   "who": "CS_S26_grandma_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1657
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1603,
+   "who": "CS_S26_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1603
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1609,
+   "who": "CS_S26_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1609
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1615,
+   "who": "CS_S26_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1615
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1621,
+   "who": "CS_S26_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1621
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1627,
+   "who": "CS_S26_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1627
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1633,
+   "who": "CS_S26_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1633
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1639,
+   "who": "CS_S26_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1639
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1645,
+   "who": "CS_S26_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1645
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1651,
+   "who": "CS_S26_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1651
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S26",
+   "frame": 1657,
+   "who": "CS_S26_kid_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1657
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1669,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1669
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1675,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1675
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1681,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1681
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1687,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1687
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1693,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1693
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1699,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1699
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1705,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1705
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1711,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1711
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1717,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1717
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1723,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1723
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1729,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1729
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1735,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1735
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1741,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1741
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1747,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1747
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1753,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1753
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1759,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1759
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1765,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1765
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1771,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1771
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1777,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1777
+  },
+  {
+   "kind": "SHADOWCARD",
+   "shot": "S27",
+   "frame": 1783,
+   "who": "CS_S27_fisherman_shadow",
+   "val": 1.0,
+   "msg": "fake contact-shadow plane renders",
+   "to": 1783
+  }
+ ],
+ "notes": [
+  {
+   "shot": "S02",
+   "bob_hw": {
+    "S02_bookseller": 0.033,
+    "S02_girl": 0.147,
+    "S02_kid": 0.005
+   }
+  },
+  {
+   "shot": "S03",
+   "bob_hw": {
+    "S03_bookseller": 0.065
+   }
+  },
+  {
+   "shot": "S15",
+   "bob_hw": {
+    "S15_girl": 0.348,
+    "S15_kid": 0.218,
+    "S15_teen": 0.077
+   }
+  },
+  {
+   "shot": "S17",
+   "bob_hw": {
+    "S17_boy": 0.399,
+    "S17_c2": 0.107,
+    "S17_fisherman": 0.004,
+    "S17_girl": 0.389
+   }
+  },
+  {
+   "shot": "S19",
+   "bob_hw": {
+    "S19_bookseller": 0.027
+   }
+  },
+  {
+   "shot": "S20",
+   "bob_hw": {
+    "S20_customs": 0.078,
+    "S20_sailor": 0.014
+   }
+  },
+  {
+   "shot": "S21",
+   "bob_hw": {
+    "S21_customs": 0.02
+   }
+  },
+  {
+   "shot": "S23",
+   "bob_hw": {
+    "S23_apprentice": 0.035,
+    "S23_printer": 0.057
+   }
+  },
+  {
+   "shot": "S24",
+   "bob_hw": {
+    "S24_kid": 0.002
+   }
+  },
+  {
+   "shot": "S25",
+   "bob_hw": {
+    "S25_teen": 0.001
+   }
+  },
+  {
+   "shot": "S26",
+   "bob_hw": {
+    "S26_girl": 0.029,
+    "S26_grandma": 0.05,
+    "S26_kid": 0.102
+   }
+  },
+  {
+   "shot": "S27",
+   "bob_hw": {
+    "S27_fisherman": 0.001
+   }
+  }
+ ],
+ "tol": {
+  "TOL_IN": 0.02,
+  "TOL_GAP": 0.015,
+  "TOL_SEAT": 0.04,
+  "TOL_GRIP": 0.09,
+  "TOL_JUMP": 0.035,
+  "BOBMAX": 0.1,
+  "TOL_CAMP": 0.08,
+  "TOL_CAMA": 2.5
+ }
+}

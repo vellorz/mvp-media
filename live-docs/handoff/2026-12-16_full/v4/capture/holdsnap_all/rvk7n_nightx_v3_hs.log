@@ -1,0 +1,44 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Read blend: "/home/user/rf/rvk7n_nightx_v3.blend"
+Warning: File written by newer Blender binary (402.68), expect loss of data!
+Error: Unable to pack file, source path '/home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf' not found
+Error: Unable to pack file, source path '/home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf' not found
+WARN (bke.data_transfer): source/blender/blenkernel/intern/vfont.cc:301 vfont_get_data: Font file doesn't exist: /home/user/mvp-media/render-test/rvk7/art/fonts/DejaVuSans-Bold.ttf
+Info: Total files 1222 | Changed 348 | Failed 0
+REVIEWFIX S25 books: none
+REVIEWFIX S26 HELD_S26_girl: moved in front of the arms on 73/73 frames
+REVIEWFIX S26 HELD_S26_girl: grips on the outer edges 73 frames
+REVIEWFIX S20 S20_customs 1321-1330: hand carries a prop, left alone
+REVIEWFIX S20 S20_sailor: onset 1297 delayed 2 f (react after another character)
+REVIEWFIX S20 S20_customs: onset 1311 delayed 1 f (react after another character)
+REVIEWFIX S20 S20_customs: snaps [[1316, 1317], [1312, 1318]] (57 curves)
+REVIEWFIX S20 S20_sailor: snaps [[1299, 1302]] (57 curves)
+REVIEWFIX S25 S25_w4: onset 1557 delayed 3 f (react after another character)
+REVIEWFIX S25 S25_w0: onset 1558 delayed 2 f (react after another character)
+REVIEWFIX S25 S25_w3: onset 1558 delayed 2 f (react after another character)
+REVIEWFIX S25 S25_teen: already hold/snap
+REVIEWFIX S25 S25_w0: snaps [[1560, 1562]] (57 curves)
+REVIEWFIX S25 S25_w1: already hold/snap
+REVIEWFIX S25 S25_w2: already hold/snap
+REVIEWFIX S25 S25_w3: snaps [[1560, 1561]] (57 curves)
+REVIEWFIX S25 S25_w4: snaps [[1560, 1561]] (60 curves)
+REVIEWFIX S26 S26_girl 1638-1639: hand carries a prop, left alone
+REVIEWFIX S26 S26_guestW: onset 1603 delayed 3 f (react after another character)
+REVIEWFIX S26 S26_w0: onset 1604 delayed 2 f (react after another character)
+REVIEWFIX S26 S26_w1: onset 1607 delayed 2 f (react after another character)
+REVIEWFIX S26 S26_kid: onset 1636 delayed 2 f (react after another character)
+REVIEWFIX S26 S26_fishwife: onset 1637 delayed 1 f (react after another character)
+REVIEWFIX S26 S26_w1: onset 1639 delayed 2 f (react after another character)
+REVIEWFIX S26 S26_fishwife: snaps [[1638, 1641]] (54 curves)
+REVIEWFIX S26 S26_girl: already hold/snap
+REVIEWFIX S26 S26_grandma: snaps [[1645, 1646]] (54 curves)
+REVIEWFIX S26 S26_guestW: snaps [[1606, 1608]] (51 curves)
+REVIEWFIX S26 S26_kid: snaps [[1649, 1650], [1638, 1641]] (57 curves)
+REVIEWFIX S26 S26_postman: already hold/snap
+REVIEWFIX S26 S26_w0: snaps [[1622, 1624], [1654, 1656], [1606, 1607]] (57 curves)
+REVIEWFIX S26 S26_w1: snaps [[1609, 1610], [1641, 1642]] (57 curves)
+REVIEWFIX S27 S27_fisherman: snaps [[1669, 1671], [1758, 1760]] (54 curves)
+Info: Saved "rvk7n_nightx_v3_hs.blend"
+REVIEWFIX saved hs/rvk7n_nightx_v3_hs.blend
+
+Blender quit

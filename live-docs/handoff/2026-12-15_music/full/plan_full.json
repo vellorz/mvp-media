@@ -1,0 +1,306 @@
+{
+ "vo": "/mnt/project-files/modern-vista-social/handoff/2026-11-29_sunday-run/wed-reykjavik/audio/vo_final_v2_narrator690.wav",
+ "cues": [
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Fancy Family.flac",
+   "start": 0.0,
+   "end": 15.74,
+   "in": 4.272471655328798,
+   "fade_in": 0.005,
+   "fade_out": 0.005
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Bass Meant Jazz.flac",
+   "start": 15.74,
+   "end": 29.82,
+   "in": 6.548027210884354,
+   "fade_in": 0.005,
+   "fade_out": 0.005
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Magic in the Garden.flac",
+   "start": 29.82,
+   "end": 39.07,
+   "in": 6.478367346938776,
+   "fade_in": 0.005,
+   "fade_out": 0.5
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Attic Secrets.flac",
+   "start": 38.57,
+   "end": 49.76,
+   "in": 6.0836281179138325,
+   "fade_in": 0.5,
+   "fade_out": 0.005
+  },
+  {
+   "file": "/mnt/project-files/handoff/2026-12-15_music/assets/music/Magic in the Garden.flac",
+   "start": 49.76,
+   "end": 59.6,
+   "in": 40.054421768707485,
+   "fade_in": 0.005,
+   "fade_out": 1.5
+  }
+ ],
+ "sfx": [
+  {
+   "t": 2.0,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/footstep/oga_sfx100v2_footstep_01.wav",
+   "gain_db": -4,
+   "pan": 0.22,
+   "max_len": 1.6,
+   "src": "full:step"
+  },
+  {
+   "t": 5.0,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/impact_thud/oga_bfh1_hit_03.wav",
+   "gain_db": 0,
+   "pan": -0.03,
+   "max_len": 1.6,
+   "src": "full:put_down"
+  },
+  {
+   "t": 7.733,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/pop_click/oga_toggle_002.wav",
+   "gain_db": -2,
+   "pan": 0.05,
+   "max_len": 1.6,
+   "src": "full:press"
+  },
+  {
+   "t": 9.667,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/impact_thud/oga_bfh1_wood_hit_01.wav",
+   "gain_db": 0,
+   "pan": -0.19,
+   "max_len": 1.6,
+   "src": "full:put_down"
+  },
+  {
+   "t": 11.2,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/oga_card_shove_1.wav",
+   "gain_db": 0,
+   "pan": 0.01,
+   "max_len": 1.6,
+   "src": "full:contact"
+  },
+  {
+   "t": 11.733,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/pop_click/oga_select_001.wav",
+   "gain_db": -2,
+   "pan": 0.07,
+   "max_len": 1.6,
+   "src": "full:face_swap"
+  },
+  {
+   "t": 12.4,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/pop_click/fs431532_Popping.wav",
+   "gain_db": -2,
+   "pan": -0.24,
+   "max_len": 1.6,
+   "src": "full:face_swap"
+  },
+  {
+   "t": 13.833,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs156927_bkClose.wav",
+   "gain_db": 0,
+   "pan": -0.12,
+   "max_len": 1.6,
+   "src": "full:contact"
+  },
+  {
+   "t": 15.2,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/impact_thud/oga_bfh1_hit_01.wav",
+   "gain_db": 0,
+   "pan": -0.25,
+   "max_len": 1.6,
+   "src": "full:impact"
+  },
+  {
+   "t": 17.067,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs83239_bookclosing.wav",
+   "gain_db": 0,
+   "pan": 0.19,
+   "max_len": 1.6,
+   "src": "full:contact"
+  },
+  {
+   "t": 18.667,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/impact_thud/fs257928_Body_Thud.wav",
+   "gain_db": 0,
+   "pan": 0.06,
+   "max_len": 1.6,
+   "src": "full:impact"
+  },
+  {
+   "t": 21.0,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs464302_PaperSlide.wav",
+   "gain_db": 0,
+   "pan": -0.06,
+   "max_len": 1.6,
+   "src": "full:paper"
+  },
+  {
+   "t": 23.733,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs444431_Sliding_Envelope.wav",
+   "gain_db": 0,
+   "pan": 0.09,
+   "max_len": 1.6,
+   "src": "full:paper"
+  },
+  {
+   "t": 24.933,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/door/fs629987_Knocking_on_Wood_Door_1.wav",
+   "gain_db": -1,
+   "pan": 0.09,
+   "max_len": 1.6,
+   "src": "full:door"
+  },
+  {
+   "t": 27.133,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs136778_Page_Turn.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6,
+   "src": "full:page"
+  },
+  {
+   "t": 27.9,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/pop_click/fs467951_UI_Button_Click.wav",
+   "gain_db": -2,
+   "pan": -0.26,
+   "max_len": 1.6,
+   "src": "full:click"
+  },
+  {
+   "t": 31.567,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs151231_Crumpling_Paper.wav",
+   "gain_db": 0,
+   "pan": -0.19,
+   "max_len": 1.6,
+   "src": "full:tear"
+  },
+  {
+   "t": 33.333,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/pop_click/fs47498_mouthPop_02.wav",
+   "gain_db": -2,
+   "pan": 0.06,
+   "max_len": 1.6,
+   "src": "full:face_swap"
+  },
+  {
+   "t": 36.333,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs83239_bookclosing.wav",
+   "gain_db": 0,
+   "pan": -0.1,
+   "max_len": 1.6,
+   "src": "full:page"
+  },
+  {
+   "t": 38.0,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/pop_click/oga_switch10.wav",
+   "gain_db": -2,
+   "pan": 0.21,
+   "max_len": 1.6,
+   "src": "full:face_swap"
+  },
+  {
+   "t": 41.0,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/impact_thud/oga_bfh1_wood_hit_01.wav",
+   "gain_db": 0,
+   "pan": -0.16,
+   "max_len": 1.6,
+   "src": "full:contact"
+  },
+  {
+   "t": 43.0,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/pop_click/oga_click3.wav",
+   "gain_db": -2,
+   "pan": -0.0,
+   "max_len": 1.6,
+   "src": "full:press"
+  },
+  {
+   "t": 45.133,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs114299_Paper_crumpling.wav",
+   "gain_db": 0,
+   "pan": -0.03,
+   "max_len": 1.6,
+   "src": "full:paper"
+  },
+  {
+   "t": 47.0,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/impact_thud/fs215162_thud.wav",
+   "gain_db": 0,
+   "pan": -0.13,
+   "max_len": 1.6,
+   "src": "full:impact"
+  },
+  {
+   "t": 49.0,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs457767_turnPage.wav",
+   "gain_db": 0,
+   "pan": 0.3,
+   "max_len": 1.6,
+   "src": "full:page"
+  },
+  {
+   "t": 51.0,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/oga_card_place_1.wav",
+   "gain_db": 0,
+   "pan": 0.2,
+   "max_len": 1.6,
+   "src": "full:paper"
+  },
+  {
+   "t": 54.667,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs272441_Dropping_Books.wav",
+   "gain_db": 0,
+   "pan": -0.15,
+   "max_len": 1.6,
+   "src": "full:drop"
+  },
+  {
+   "t": 55.167,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/pop_click/fs74515_kissPop3.wav",
+   "gain_db": -2,
+   "pan": 0.01,
+   "max_len": 1.6,
+   "src": "full:face_swap"
+  },
+  {
+   "t": 55.867,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/pop_click/fs202230_Pop_sound.wav",
+   "gain_db": -2,
+   "pan": -0.26,
+   "max_len": 1.6,
+   "src": "full:face_swap"
+  },
+  {
+   "t": 59.0,
+   "file": "/mnt/attach/project-files/handoff/2026-12-15_music/tools/../checkpoint/sfx_kit/paper_book/fs178611_Books_Dropping.wav",
+   "gain_db": 0,
+   "pan": -0.06,
+   "max_len": 1.6,
+   "src": "full:contact"
+  }
+ ],
+ "vo_over_bed_db": 18.0,
+ "sfx_under_vo_db": 8.0,
+ "lufs": -14,
+ "hishelf_target": 0.02,
+ "stems": true,
+ "width": 0.6,
+ "duck_db": 3.0,
+ "pocket_db": -3.0,
+ "low_db": -4.0,
+ "dips": [
+  {
+   "t0": 14.35,
+   "t1": 14.95,
+   "db": -12
+  }
+ ],
+ "max_gap": 1.0,
+ "tail_s": 3.03,
+ "note": "FULL Reykjavik mix: v2b bed (4 cue changes, kept: Antigravity T180 ranks v2b best; v3 with more changes judged too busy) over narrator690 0-56.5 s, timeline to f1786 (59.53 s)"
+}

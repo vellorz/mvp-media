@@ -86,10 +86,12 @@ def mix(plan, out):
             p = e['pan']; L = x * np.sqrt((1 - p) / 2) * 1.414; R = x * np.sqrt((1 + p) / 2) * 1.414
             if p <= 0: R = R + 0.3 * np.concatenate([np.zeros(d6), L[:-d6]])
             else: L = L + 0.3 * np.concatenate([np.zeros(d6), R[:-d6]])
-            s = int(e['frame'] / E['fps'] * SR); m = min(len(x), N - s); S[0, s:s + m] += L[:m]; S[1, s:s + m] += R[:m]
+            s = int(e["frame"] / E["fps"] * SR); m = min(len(x), N - s)
+            if m <= 0: e["dropped"] = "past end"; continue
+            S[0, s:s + m] += L[:m]; S[1, s:s + m] += R[:m]
         bad = 0
         for e in edl:
-            if e.get('y') is None: continue
+            if e.get('y') is None or e.get('dropped'): continue
             s = int(e['frame'] / E['fps'] * SR); w = S.mean(0)[s:s + int(0.4 * SR)]
             under = vlu - 20 * np.log10(np.sqrt((w ** 2).mean()) + 1e-9); e['under_vo_db'] = round(float(under), 1)
             if under < 8.5: e['gain_db'] -= (8.5 - under) + 0.1; bad += 1

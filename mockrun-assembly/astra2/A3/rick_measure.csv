@@ -1,0 +1,35 @@
+video,time_s,view,facing,note,crop,status,left_px,right_px,eye_y_px,width_px,eye_x_px,mouth_x_px,ear,dx_back,dy_down,ear_w,ear_h,shape,inked,ink_ratio,bulge,nose,chin,eye_shift,mouth_shift,eyes,cover
+01_QlDPMzGmYac,29.0,Q,R,bun smiling,crops/01_29.png,INFERRED pose; manual 200px grid,31,171,84,140,114,113,0,,,,,NA,,,,0,round,0.093,0.086,2,no
+01_QlDPMzGmYac,21.0,Q,L,dark hair wink partially occluded,crops/01_21.png,INFERRED pose; manual 200px grid,34,173,83,139,86,90,0,,,,,NA,,,,0,round,0.126,0.097,2,INFERRED hair
+02_HxqtHI62otM,9.0,Q,L,cap moustache,crops/02_09.png,INFERRED pose; manual 200px grid,29,166,86,137,78,79,0,,,,,NA,,,,0,round,0.142,0.135,2,no
+03_7xS87iActkU,3.0,Q,L,striped cap,crops/03_03.png,INFERRED pose; manual 200px grid,34,174,85,140,87,84,0,,,,,NA,,,,0,round,0.121,0.143,2,INFERRED hair
+03_7xS87iActkU,21.0,Q,R,striped cap,crops/03_21.png,INFERRED pose; manual 200px grid,31,167,84,136,110,110,0,,,,,NA,,,,0,round,0.081,0.081,2,INFERRED hair
+04_Mz72MuPgnGY,9.0,Q,R,admiral moustache,crops/04_09.png,INFERRED pose; manual 200px grid,35,171,89,136,118,117,0,,,,,NA,,,,0,round,0.11,0.103,2,no
+04_Mz72MuPgnGY,15.0,Q,R,admiral shouting,crops/04_15.png,INFERRED pose; manual 200px grid,35,170,89,135,116,114,0,,,,,NA,,,,0,round,0.1,0.085,2,no
+04_Mz72MuPgnGY,19.0,Q,R,brown helmet,crops/04_19.png,INFERRED pose; manual 200px grid,35,178,86,143,132,131,0,,,,,NA,,,,0,round,0.178,0.171,2,no
+04_Mz72MuPgnGY,31.0,Q,L,chef,crops/04_31.png,INFERRED pose; manual 200px grid,35,168,95,133,77,80,0,,,,,NA,,,,0,round,0.184,0.162,2,no
+05_5WMQhPObNqQ,37.0,Q,R,straw hat,crops/05_37.png,INFERRED pose; manual 200px grid,35,170,97,135,114,114,0,,,,,NA,,,,0,round,0.085,0.085,2,no
+05_5WMQhPObNqQ,39.0,Q,L,green visor,crops/05_39.png,INFERRED pose; manual 200px grid,33,170,90,137,88,89,0,,,,,NA,,,,0,round,0.099,0.091,2,no
+05_5WMQhPObNqQ,23.0,Q,L,red band,crops/05_23.png,INFERRED pose; manual 200px grid,31,173,85,142,82,83,0,,,,,NA,,,,0,round,0.141,0.134,2,no
+07_LC8hYwUZ-kU,7.0,P,R,black hat foreshortened far eye,crops/07_07.png,INFERRED pose; manual 200px grid,30,166,86,136,147,150,0,,,,,NA,,,,0,round,0.36,0.382,2,no
+07_LC8hYwUZ-kU,33.0,Q,L,cowboy straw,crops/07_33.png,INFERRED pose; manual 200px grid; INFERRED mouth under moustache,30,166,86,136,78,79,0,,,,,NA,,,,0,round,0.147,0.14,2,no
+07_LC8hYwUZ-kU,35.0,Q,L,cowboy straw,crops/07_35.png,INFERRED pose; manual 200px grid; INFERRED mouth under moustache,29,169,86,140,78,79,0,,,,,NA,,,,0,round,0.15,0.143,2,no
+07_LC8hYwUZ-kU,55.0,Q,L,cowboy shouting,crops/07_55.png,INFERRED pose; manual 200px grid,29,169,80,140,82,80,0,,,,,NA,,,,0,round,0.121,0.136,2,no
+07_LC8hYwUZ-kU,23.0,Q,R,cowboy squint,crops/07_23.png,INFERRED pose; manual 200px grid; INFERRED mouth under moustache,30,167,79,137,112,112,0,,,,,NA,,,,0,round,0.099,0.099,2,no
+07_LC8hYwUZ-kU,17.0,Q,R,bald tilted,crops/07_17.png,INFERRED pose; manual 200px grid,31,167,95,136,117,107,0,,,,,NA,,,,0,round,0.132,0.059,2,no
+08_t3OXkhlI6NQ,9.0,Q,L,pirate,crops/08_09.png,INFERRED pose; manual 200px grid,34,173,90,139,89,88,0,,,,,NA,,,,0,round,0.104,0.112,2,INFERRED hair
+08_t3OXkhlI6NQ,11.0,Q,R,bandana,crops/08_11.png,INFERRED pose; manual 200px grid,33,168,85,135,118,120,0,,,,,NA,,,,0,round,0.13,0.144,2,no
+09_DEe0iKH4KIw,25.0,Q,R,brown hair grin,crops/09_25.png,INFERRED pose; manual 200px grid,27,184,89,157,122,118,0,,,,,NA,,,,0,round,0.105,0.08,2,no
+09_DEe0iKH4KIw,23.0,Q,R,brown hair scowl,crops/09_23.png,INFERRED pose; manual 200px grid,29,171,90,142,116,112,0,,,,,NA,,,,0,round,0.113,0.085,2,no
+09_DEe0iKH4KIw,9.0,Q,R,brown hair smile,crops/09_09.png,INFERRED pose; manual 200px grid,30,170,88,140,114,110,0,,,,,NA,,,,0,round,0.1,0.071,2,no
+10_GM9UKnZ6JFw,57.0,Q,L,bun thinking,crops/10_57.png,INFERRED pose; manual 200px grid,35,172,91,137,85,90,0,,,,,NA,,,,0,round,0.135,0.099,2,INFERRED hair
+10_GM9UKnZ6JFw,21.0,Q,R,moustache sweating,crops/10_21.png,INFERRED pose; manual 200px grid,16,164,94,148,103,104,0,,,,,NA,,,,0,round,0.088,0.095,2,INFERRED hair
+11_VKsamN3Fk4U,33.0,Q,L,brown quiff,crops/11_33.png,INFERRED pose; manual 200px grid,35,175,88,140,90,93,0,,,,,NA,,,,0,round,0.107,0.086,2,no
+12_0m6G8pDtzNs,27.0,Q,R,presenter tilted,crops/12_27.png,INFERRED pose; manual 200px grid,30,168,105,138,117,110,0,,,,,NA,,,,0,round,0.13,0.08,2,no
+06_ZDy3xXA2iHk,33.0,Q,R,orange beanie,crops/06_33.png,INFERRED pose; manual 200px grid,29,169,90,140,118,112,0,,,,,NA,,,,0,round,0.136,0.093,2,INFERRED hair
+06_ZDy3xXA2iHk,9.0,Q,R,police moustache,crops/06_09.png,INFERRED pose; manual 200px grid,32,171,87,139,118,119,0,,,,,NA,,,,0,round,0.119,0.126,2,INFERRED hair
+06_ZDy3xXA2iHk,45.0,Q,L,bowl cut,crops/06_45.png,INFERRED pose; manual 200px grid,33,178,80,145,89,90,0,,,,,NA,,,,0,round,0.114,0.107,2,INFERRED hair
+11_VKsamN3Fk4U,43.0,Q,L,quiff sweating,crops/11_43.png,INFERRED pose; manual 200px grid,35,176,93,141,92,91,0,,,,,NA,,,,0,round,0.096,0.103,2,INFERRED hair
+33_WbRdDyaPuAU,11.0,Q,R,crown smiling,crops/33_11.png,INFERRED pose; manual 200px grid,35,168,81,133,125,121,0,,,,,NA,,,,0,round,0.177,0.147,2,no
+33_WbRdDyaPuAU,17.0,Q,R,crown happy,crops/33_17.png,INFERRED pose; manual 200px grid,37,171,87,134,123,121,0,,,,,NA,,,,0,round,0.142,0.127,2,no
+07_LC8hYwUZ-kU,6.2,P,R,black hat sweat drop,crops/07_6.2.png,INFERRED pose; manual 200px grid,36,164,90,128,146,145,0,,,,,NA,,,,0,round,0.359,0.352,2,no

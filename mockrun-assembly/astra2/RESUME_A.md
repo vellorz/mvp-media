@@ -7,3 +7,4 @@ Resume a stopped job (no DONE in PARTIAL.md):
   $env:CODEX_HOME='D:\AI\codex\home'; cd D:\AI\MVP-render\mockrun\assembly\astra2\A1
   D:\AI\codex\codex.cmd exec resume <thread id> "Continue TASK.md from PARTIAL.md; finish and write DONE."
 Push checkpoint: powershell -File D:\AI\MVP-render\mockrun\assembly\astra2\sync_push.ps1 -Msg "..."
+A3 Rick profile/ears study (owner 20:34Z): thread 01a29523-ac5c-7112-b779-d6c9521e2406, started ~20:50Z. frames/ and crops/ (Rick footage) stay on the PC, never pushed.

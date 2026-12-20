@@ -69,9 +69,10 @@
    "follow": [
     {
      "subject": "shop_door",
-     "f0": 555,
-     "f1": 575,
-     "class": "point"
+     "f0": 536,
+     "f1": 556,
+     "class": "point",
+     "push": 0.12
     }
    ],
    "crash": [
@@ -82,7 +83,7 @@
     }
    ],
    "nochain": [],
-   "note": "snap push on the first knock; then pan to the opening door",
+   "note": "snap push on the first knock; then pan to the opening door | B: window moved to the door opening (od-4..od+12 = f536-556 at take2 timings) with the lead's small push 12 %",
    "journey": "J2",
    "join_in": "move"
   }

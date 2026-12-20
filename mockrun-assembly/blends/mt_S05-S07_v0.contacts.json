@@ -1,0 +1,56 @@
+[
+ {
+  "shot": "S05",
+  "char": "S05_monk",
+  "hand": "h31",
+  "prop": "recipe_S05",
+  "grab": 415,
+  "release": 461,
+  "kind": "hold"
+ },
+ {
+  "shot": "S05",
+  "char": "S05_monk",
+  "hand": "h31",
+  "prop": "S05_monk_btop",
+  "grab": 407,
+  "release": 413,
+  "kind": "pat"
+ },
+ {
+  "shot": "S07",
+  "char": "S06_monk",
+  "hand": "h31",
+  "prop": "shop_doorR",
+  "grab": 530,
+  "release": 532,
+  "kind": "knock"
+ },
+ {
+  "shot": "S07",
+  "char": "S06_monk",
+  "hand": "h31",
+  "prop": "shop_doorR",
+  "grab": 538,
+  "release": 540,
+  "kind": "knock"
+ },
+ {
+  "shot": "S07",
+  "char": "S06_monk",
+  "hand": "h31",
+  "prop": "shop_doorR",
+  "grab": 546,
+  "release": 548,
+  "kind": "knock"
+ },
+ {
+  "shot": "S07",
+  "char": "S06_shopman",
+  "hand": "h31",
+  "prop": "shop_doorR",
+  "grab": 536,
+  "release": 549,
+  "kind": "push"
+ }
+]

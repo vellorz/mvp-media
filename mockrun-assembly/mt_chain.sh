@@ -13,8 +13,8 @@ step() {   # pip-bpy segfaults (139) at interpreter exit after a clean save: cou
   echo "   rc=$rc" | tee -a $LOG; return 0; }
 export SHOTS
 B=$WD/b.blend; cp $IN $B
-step walkrig    $RUN $B $R7/walkrig.py   $B
-step walkarms   $RUN $B $R7/walkarms.py  $B
+step walkrig    $RUN $B $MO/walkrig.py   $B
+step walkarms   $RUN $B $MO/walkarms.py  $B
 step probe1     $RUN $B $MO/motionprobe.py $WD/p1.json
 step walkphase  $RUN $B $MO/walkphase_fix.py $WD/p1.json $B
 step probe2     $RUN $B $MO/motionprobe.py $WD/p2.json
@@ -22,6 +22,7 @@ step blcollide0 $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl0.json
 step bodyfix    $RUN $B $MO/bodyfix.py $WD/p2.json $B $WD/contacts_bl0.json
 step probe3     $RUN $B $MO/motionprobe.py $WD/p3.json
 step snapsoften $RUN $B $MO/snapsoften.py $WD/p3.json $B
+ARMEND=$WD/contacts_bl0.json step snapsoft2 $RUN $B $MO/snapsoften.py $WD/p3.json $B
 FACEVARDIR=$KIT/face2cards step facealive $RUN $B $CF/bl_facealive.py $B
 TURNPLAN=$TP TURNDIR=$KIT/face2cards BODYTURNDIR=$KIT/bodycards step turnsync $RUN $B $CF/bl_turnsync.py $B
 step shouldergap $RUN $B $MO/shouldergap.py $WD/shoulder.json --fix $B

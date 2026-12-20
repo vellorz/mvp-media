@@ -1,0 +1,108 @@
+{
+  "shot": "S05",
+  "blend": "/home/user/mt/chain1/out.blend",
+  "mode": "bpy",
+  "started": "2026-12-20T21:41:07.781344+00:00",
+  "gates": [
+    {
+      "name": "motionprobe",
+      "owner": "M",
+      "verdict": "PASS",
+      "rc": -11,
+      "secs": 1.989,
+      "summary": "MOTIONPROBE_OK /home/user/mt/gates1/S05_09d3cdde22a84d7699e48626e2367a1c/motionprobe.json 1",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/motionprobe.log"
+    },
+    {
+      "name": "blcollide",
+      "owner": "M",
+      "verdict": "PASS",
+      "rc": -11,
+      "secs": 2.358,
+      "summary": "CONTACTS_OK 66 frames",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/blcollide.log"
+    },
+    {
+      "name": "walkphase",
+      "owner": "M",
+      "verdict": "PASS",
+      "rc": 0,
+      "secs": 0.036,
+      "summary": "WALKPHASE OK 0/0 walks pass",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/walkphase.log"
+    },
+    {
+      "name": "bodymotion",
+      "owner": "M",
+      "verdict": "PASS",
+      "rc": 0,
+      "secs": 0.032,
+      "summary": "REPEATCHECK OK 0 repeated beat pairs",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/bodymotion.log"
+    },
+    {
+      "name": "handprop",
+      "owner": "M",
+      "verdict": "PASS",
+      "rc": 0,
+      "secs": 0.028,
+      "summary": "HANDPROP OK {}",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/handprop.log"
+    },
+    {
+      "name": "contactevents",
+      "owner": "M",
+      "verdict": "PASS",
+      "rc": 0,
+      "secs": 0.029,
+      "summary": "CONTACTEVENTS 0 {} -> /home/user/mt/gates1/S05_09d3cdde22a84d7699e48626e2367a1c/contactevents.json",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/contactevents.log"
+    },
+    {
+      "name": "shouldergap",
+      "owner": "M",
+      "verdict": "PASS",
+      "rc": -11,
+      "secs": 2.479,
+      "summary": "SHOULDERGAP OK 2/2 arm tracks attached in every frame | faults {}",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/shouldergap.log"
+    },
+    {
+      "name": "turnsync",
+      "owner": "C",
+      "verdict": "PASS",
+      "rc": -11,
+      "secs": 1.007,
+      "summary": "TURNSYNC PASS frames 66 fail 0",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/turnsync.log"
+    },
+    {
+      "name": "facealive",
+      "owner": "C",
+      "verdict": "PASS",
+      "rc": -11,
+      "secs": 1.091,
+      "summary": "FACEALIVE PASS MAXRUN 24",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/facealive.log"
+    },
+    {
+      "name": "headgap",
+      "owner": "C",
+      "verdict": "PASS",
+      "rc": -11,
+      "secs": 37.633,
+      "summary": "headgap PASS 227 char-frames, worst {'monk': (526, np.float64(-0.096)), 'shopman': (546, np.float64(-0.099))} fails 0",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/headgap.log"
+    },
+    {
+      "name": "camfollow_check",
+      "owner": "K",
+      "verdict": "PASS",
+      "rc": -11,
+      "secs": 5.602,
+      "summary": "camfollow_check: PASS",
+      "log": "S05_09d3cdde22a84d7699e48626e2367a1c/camfollow_check.log"
+    }
+  ],
+  "overall": "PASS"
+}

@@ -27,3 +27,11 @@ Each key light has a hidden _CHR twin (light linking via lightlink.apply).
 (btop/btopback/body, _btop_y+NNN, _armsX.png crossed arms 0.012 m in front of torso, rest arms hidden). Env: FACEVARDIR=TURNDIR=face2cards,
 BODYTURNDIR=bodycards, TURNPLAN json or root 'yaw'. Then checks/turnsync.py + checks/facealive.py. Boy + soldier kits next.
 Street: occupu@79fba46 mockrun-sets/blends/street_RIVER.blend (+QUEUE_DAY, QUEUE_DUSK, NOW).
+
+## Motion-test blend S05-S07 (checkpoint 4), Dec 20 21:45Z
+- `blends/mt_S05-S07_chain.blend` = build + full motion chain (track M 6975894 walkrig/walkarms/snapsoften ARMEND, C bl_facealive/bl_turnsync, K camfollow 8a0544c, lightlink). All images packed, compressed. 1440x2560, f401-583, Cycles. Rule 723 light pass (lightonchar_pass) NOT yet applied: track S runs it.
+- `blends/mt_S05-S07_build.blend` = pre-chain build (for track M to re-run its chain). turnplan/contacts json beside it.
+- Gates: `gates_S05-S07/` 22/22 PASS (motionprobe, blcollide, walkphase, bodymotion, handprop, contactevents, shouldergap, turnsync, facealive, headgap, camfollow_check).
+- Fixes this round: S07 camera window moved to the real door opening (f536-556, push 12 %); knock hits the door face (was 1.4 m in air); reach starts on the last steps; shopman starts inside and steps out as the door opens; body joins each knock; idle weight shifts; walkrig bob clamped (M).
+- Stills: `stills_S05-S07/strip_v2.jpg` (f430, 486, 505, 531, 541, 546, 570; 25 % cloud Cycles 16 spp).
+- Open: faces still on 8lsacm@e4eb71fd (ears on 3/4); rebuild when C pushes the ear-free kit. Wide walk framing keeps the monk small (~15 % frame height) per K's plan.

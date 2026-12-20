@@ -167,7 +167,7 @@ m5 = add_char('S05_monk', 'monk', 'S05', (mark_gate.x, mark_gate.y, 0.0), FACES_
 _d6 = 1.10 * (SH['S06'][1] - (SH['S06'][0] + int(0.30 * (SH['S06'][1] - SH['S06'][0])) + 2)) / 30.0
 m6 = add_char('S06_monk', 'monk', 'S06', (door.x - 0.62 - _d6, door.y - 1.05, 0.0), FACES_MONK, walker=True)
 CAM['S06'].location.x = door.x - 0.62 - 0.6 * _d6   # base aim on the walk; K camfollow pans with it
-s7 = add_char('S06_shopman', 'shopman', 'S06', (door.x + 0.05, door.y - 0.25, 0.0), FACES_SHOP)
+s7 = add_char('S06_shopman', 'shopman', 'S06', (door.x + 0.12, door.y + 0.75, 0.0), FACES_SHOP)   # starts INSIDE, behind the closed leaf
 
 def show_char(ch, rng, legs_ranges=None):
     """every card of the character visible over rng; legs card except where the walk cards show"""
@@ -230,25 +230,50 @@ walk0, walk1 = tw + 2, S06[1]                      # walk ends at the door on th
 show_char(m6, (a, b), legs_ranges=[(a, walk0), (walk1, b)])
 for i, w in enumerate(m6['W']):                     # walk cards alternate every 5 f (walkrig re-draws the legs on ones)
     key_hide(w, [(f, min(f + 5, walk1)) for f in range(walk0 + 5 * i, walk1, 10)])
-root6 = m6['root']; r0 = root6.location.copy(); rd = Vector((door.x - 0.62, door.y - 1.05, 0.0))
+root6 = m6['root']; r0 = root6.location.copy(); rd = Vector((door.x - 0.36, door.y - 0.10, r0.z))   # stops at the wall, left of the door leaf, in mitten reach
 kloc(root6, a, r0); kloc(root6, walk0, r0, 'LINEAR'); kloc(root6, walk1, rd, 'LINEAR'); kloc(root6, b, rd)
 f_kn, f_said, f_bake = wf('knocked', S07[0] - 4), wf('said', S07[0]), wf('bake', S07[0])
 face_seq(m6, [(a, 'determined'), (a + 6, 'eager'), (wf('walked', a), 'determined'), (wf('sugar', a), 'happy'),
               (f_kn - 2, 'determined'), (f_said + 6, 'eager'), (f_bake, 'proud')], b)
-TURN = {'S06_monk': {'keys': [[a, 0], [tw - 6, 0], [tw - 4, 30], [tw - 2, 60], [tw, 90], [walk1, 90], [walk1 + 2, 45], [b, 45]], 'kind': 'A'},
+TURN = {'S06_monk': {'keys': [[a, 0], [tw - 6, 0], [tw - 4, 30], [tw - 2, 60], [tw, 90], [f_said - 4, 90], [f_said - 2, 45], [b, 45]], 'kind': 'A'},
         'S06_shopman': {'keys': [[S07[0], 0], [f_said - 10, 0], [f_said - 8, -30], [b, -30]], 'kind': 'B'}}
 root6['yaw'] = 0.0
 for f, y in TURN['S06_monk']['keys']: root6['yaw'] = float(y); root6.keyframe_insert('["yaw"]', frame=f)
 # knocks: right mitten (h31) taps the door leaf 3x on the word, visible reach before and after
-h7 = m6['objs']['S06_monk_h31']; q0 = h7.location.copy(); hit = q0 + Vector((0.16, 0.0, 0.30))
+h7 = m6['objs']['S06_monk_h31']; q0 = h7.location.copy()
 KN = [f_kn, f_kn + 8, f_kn + 16]
-kloc(h7, walk1, q0); kloc(h7, KN[0] - 5, hit + Vector((-0.07, 0, -0.04)))
+# the hit point is ON the door leaf face (world), converted to the hand target's parent space at the first knock
+leafK = M('shop_doorR'); bpy.context.view_layer.update()
+lw = leafK.matrix_world.translation; dims = leafK.dimensions
+kx = lw.x - 0.5 * dims.x + 0.10
+# front face of whatever sits on the leaf at the knock spot (raised panels included), from world bounding boxes
+fy = lw.y - 0.5 * dims.y
+for o in bpy.data.objects:
+    if o.type != 'MESH' or not (o.name.startswith('door_panel') or o.name.startswith('shop_door')): continue
+    bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    if min(v.x for v in bb) - .02 <= kx <= max(v.x for v in bb) + .02 and min(v.z for v in bb) <= 1.2 <= max(v.z for v in bb):
+        fy = min(fy, min(v.y for v in bb))
+MR = 0.03                                            # mitten radius: the mitten edge touches the face, never sinks in
+Pw = Vector((kx, fy - MR - 0.004, 1.20)); Bw = Pw + Vector((0, -0.12, -0.02))   # pull back toward camera between knocks
+sc.frame_set(KN[0]); bpy.context.view_layer.update()
+PM = (h7.parent.matrix_world @ h7.matrix_parent_inverse).inverted()
+hit = PM @ Pw; back = (PM @ Bw) - hit
+kloc(h7, a, q0); kloc(h7, min(walk1 - 4, KN[0] - 9), q0); kloc(h7, KN[0] - 4, hit + back + Vector((0, 0, -0.04)))   # reach starts on the last steps
 for k in KN:
-    kloc(h7, k - 3, hit + Vector((-0.07, 0, 0.0))); kloc(h7, k, hit); kloc(h7, k + 2, hit + Vector((-0.03, 0, 0.0)))
-kloc(h7, KN[-1] + 5, q0 + Vector((0.05, 0, 0.18))); kloc(h7, f_bake - 2, q0 + Vector((0.08, 0, 0.42))); kloc(h7, b, q0 + Vector((0.08, 0, 0.42)))
-CONTACTS += [{'shot': 'S07', 'char': 'S06_monk', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': k, 'release': k + 1, 'kind': 'knock'} for k in KN]
+    kloc(h7, k - 3, hit + back); kloc(h7, k, hit); kloc(h7, k + 1, hit); kloc(h7, k + 3, hit + back * 0.5)
+kloc(h7, KN[-1] + 9, q0 + Vector((0.05, 0, 0.18))); kloc(h7, f_bake - 2, q0 + Vector((0.08, 0, 0.42))); kloc(h7, b, q0 + Vector((0.08, 0, 0.42)))
+# body joins each knock (fix 11): lean in on the hit, settle back; then small weight shifts so the monk never freezes
+wh6 = m6['objs']['S06_monk_whole']; w60 = wh6.location.copy(); kloc(wh6, walk1, w60)
+for k in KN:
+    kloc(wh6, k - 3, w60 + Vector((-0.012, 0, 0.004))); kloc(wh6, k, w60 + Vector((0.018, 0, -0.008))); kloc(wh6, k + 4, w60)
+import random as _r6; _g6 = _r6.Random(606); f = KN[-1] + 9
+while f < b - 2:
+    kloc(wh6, f, w60 + Vector((_g6.uniform(-.018, .018), 0, _g6.uniform(-.012, .010)))); f += _g6.randint(5, 8)
+kloc(wh6, b, w60)
+print('KNOCK hit world', tuple(round(x, 3) for x in Pw), 'local', tuple(round(x, 3) for x in hit))
+CONTACTS += [{'shot': 'S07', 'char': 'S06_monk', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': k, 'release': k + 2, 'kind': 'knock'} for k in KN]
 # shop man: inside the doorway, opens the door leaf (hinge empty) and leans out
-show_char(s7, (f_said - 12, S07[1]))
+show_char(s7, (f_said - 12, S07[1]))   # = od - 2
 face_seq(s7, [(f_said - 12, 'skeptical'), (f_bake, 'surprise')], S07[1])
 leaf = M('shop_doorR'); hx = float(leaf.get('door_hinge_x', leaf.matrix_world.translation.x + 0.4))
 hinge = bpy.data.objects.new('shop_doorR_hinge', None); bpy.data.collections['CHR_S06'].objects.link(hinge)
@@ -262,7 +287,13 @@ s7h = s7['objs']['S06_shopman_h31']; sh0 = s7h.location.copy()
 kloc(s7h, od - 4, sh0 + Vector((0.12, 0, 0.12))); kloc(s7h, od + 7, sh0 + Vector((0.22, 0, 0.14))); kloc(s7h, od + 12, sh0)
 CONTACTS += [{'shot': 'S07', 'char': 'S06_shopman', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': od - 4, 'release': od + 9, 'kind': 'push'}]
 ro7 = s7['root']; s0 = ro7.location.copy()
-kloc(ro7, od, s0 + Vector((0, 0.35, 0))); kloc(ro7, od + 8, s0)      # leans out of the doorway as the door opens
+kloc(ro7, od - 1, s0); kloc(ro7, od + 9, s0 + Vector((0, -0.58, 0)))      # steps out into the doorway as the door opens (stays at the threshold)
+# shop man never freezes after the door opens (Rick idle p90 6 f): small weight shifts on _whole every 5-8 f, seeded
+import random as _r; _rg = _r.Random(707)
+wh7 = s7['objs']['S06_shopman_whole']; w70 = wh7.location.copy(); f = od + 8
+while f < S07[1]:
+    kloc(wh7, f, w70 + Vector((_rg.uniform(-.018, .018), 0, _rg.uniform(-.014, .010)))); f += _rg.randint(5, 8)
+kloc(wh7, S07[1], w70)
 # S07 marker shares the J2 camera (no cut on a 'move' join)
 for m in sc.timeline_markers:
     if m.name == 'S07': m.camera = CAM['S06']

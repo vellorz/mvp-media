@@ -16,15 +16,15 @@
 # Idempotent: materials already carrying node 'LOC_f' are skipped.
 import bpy, os, math, mathutils
 
-SHADE = float(os.environ.get('LOC_SHADE', '0.50'))   # emission factor on the shade side (rule 723 band 0.55-0.80 measured)
-SHADE_B = float(os.environ.get('LOC_SHADE_B', '0.20'))  # base-colour factor on the shade side: the key twin must not light it,
+SHADE = float(os.environ.get('LOC_SHADE', '0.41'))   # emission factor on the shade side (rule 723 band 0.55-0.80 measured)
+SHADE_B = float(os.environ.get('LOC_SHADE_B', '0.17'))  # base-colour factor on the shade side: the key twin must not light it,
                                                      # else a bright lit side clips and the shade side clips with it
 # white face cards clip on the lit side, so the same factors read weaker on a face than on a body: faces get their own
-SHADE_F = float(os.environ.get('LOC_SHADE_F', '0.34'))
+SHADE_F = float(os.environ.get('LOC_SHADE_F', '0.32'))
 SHADE_BF = float(os.environ.get('LOC_SHADE_BF', '0.12'))
 K = float(os.environ.get('LOC_K', '0.15'))             # dome flatness: weight of the true card normal
-E0 = float(os.environ.get('LOC_E0', '-0.06'))         # terminator: dot(bent normal, light dir) from E0 (shade) ..
-E1 = float(os.environ.get('LOC_E1', '0.08'))          # .. to E1 (lit); E1-E0 sets the soft band width
+E0 = float(os.environ.get('LOC_E0', '-0.60'))         # terminator: dot(bent normal, light dir) from E0 (shade) ..
+E1 = float(os.environ.get('LOC_E1', '0.40'))          # .. to E1 (lit); E1-E0 sets the soft band width
 MAXD = float(os.environ.get('LOC_MAXD', '9.0'))       # point/spot lights further than this (m) do not count as the key
 ONLY = os.environ.get('LOC_ONLY', '')
 import json

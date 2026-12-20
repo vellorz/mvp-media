@@ -25,7 +25,7 @@ import json, math, os, sys
 RATIO_LO, RATIO_HI = 0.55, 0.80
 ANGLE_MAX = 45.0
 SHADOW_MAX = 30.0
-TERM_LO, TERM_HI = 0.08, 0.15
+TERM_LO, TERM_HI = 0.08, 0.15   # Q4 (Dec 20): Rick shade is a soft gradient in 86 % of stills, flat two-tone 0 %: term >= TERM_LO gates
 MIN_HEAD_PX = 40
 SIDE_MIN = 0.35
 
@@ -96,7 +96,8 @@ def card_shade(Y, bx, u, min_luma=70.0, R=None):
     import numpy as np
     x0, y0, x1, y1 = bx; H, W = Y.shape
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; rx, ry = (x1 - x0) / 2 * 0.85, (y1 - y0) / 2 * 0.85
-    if rx * 2 < MIN_HEAD_PX: return None
+    # S-A1: size cutoff applies before the inset.
+    if x1-x0 < MIN_HEAD_PX or ry <= 0: return None
     X0, X1 = max(0, int(cx - rx)), min(W, int(cx + rx) + 1); Y0, Y1 = max(0, int(cy - ry)), min(H, int(cy + ry) + 1)
     if X1 - X0 < 8 or Y1 - Y0 < 8: return None
     yy, xx = np.mgrid[Y0:Y1, X0:X1]
@@ -109,7 +110,10 @@ def card_shade(Y, bx, u, min_luma=70.0, R=None):
         m &= v >= min_luma; real = v
     if m.sum() < 50: return None
     dx = (xx[m] - cx); dy = (yy[m] - cy); L = v[m]
-    s = (dx * u[0] + dy * u[1]) / max(rx, ry)          # -1 (away from light) .. +1 (towards light)
+    # S-A1: use the projected ellipse radius on non-square cards.
+    radius = math.hypot(rx*u[0], ry*u[1])
+    if not radius: return None
+    s = (dx * u[0] + dy * u[1]) / radius          # -1 (away from light) .. +1 (towards light)
     lit = L[s > 0.33]; sh = L[s < -0.33]
     if len(lit) < 15 or len(sh) < 15: return None
     ratio = float(np.median(sh) / max(np.median(lit), 1))
@@ -117,8 +121,8 @@ def card_shade(Y, bx, u, min_luma=70.0, R=None):
     gn = math.hypot(*g)
     ang = float(math.degrees(math.acos(max(-1, min(1, (g[0] * u[0] + g[1] * u[1]) / gn))))) if gn > 1e-6 else 180.0
     # terminator: 10-90 % of the binned median profile along s
-    bins = np.linspace(-1, 1, 21); prof = []
-    for i in range(20):
+    bins = np.linspace(-1, 1, 41); prof = []  # S-A1: resolve narrow transitions
+    for i in range(len(bins)-1):
         k = (s >= bins[i]) & (s < bins[i + 1])
         prof.append(float(np.median(L[k])) if k.sum() > 5 else np.nan)
     prof = np.array(prof); ok = ~np.isnan(prof)
@@ -127,8 +131,15 @@ def card_shade(Y, bx, u, min_luma=70.0, R=None):
         p = prof[ok]; c = ((bins[:-1] + bins[1:]) / 2)[ok]
         lo, hi = np.percentile(p, 10), np.percentile(p, 90)
         if hi - lo > 4:
-            a10 = c[np.argmax(p >= lo + 0.1 * (hi - lo))]; a90 = c[np.argmax(p >= lo + 0.9 * (hi - lo))]
-            term = float(abs(a90 - a10) / 2)        # fraction of card width
+            # S-A1: interpolate first crossings and normalize by full card width.
+            def crossing(level):
+                idx = np.flatnonzero((p[:-1] < level) & (p[1:] >= level))
+                if not idx.size: return None
+                i = idx[0]
+                return float(np.interp(level, p[i:i+2], c[i:i+2]))
+            a10, a90 = (crossing(lo + t*(hi-lo)) for t in (0.1, 0.9))
+            if a10 is not None and a90 is not None and a90 >= a10:
+                term = (a90-a10)*radius/(x1-x0)
     litreal = real[m][s > 0.33]
     return {'ratio': round(ratio, 3), 'angle': round(ang, 1), 'term': None if term is None else round(term, 3),
             'lit_luma': round(float(np.median(litreal)), 1), 'n': int(m.sum()), 'ref': R is not None}
@@ -139,7 +150,7 @@ def floor_shadow(Y, foot, sdir, slen):
     H, W = Y.shape; fx, fy = foot; r = max(12.0, min(slen, 0.25 * H))
     def patch(d):
         xs = [fx + d[0] * r * t for t in np.linspace(0.35, 1.0, 8)]; ys = [fy + d[1] * r * t for t in np.linspace(0.35, 1.0, 8)]
-        vals = [Y[int(y), int(x)] for x, y in zip(xs, ys) if 0 <= int(x) < W and 0 <= int(y) < H]
+        vals = [Y[int(y), int(x)] for x, y in zip(xs, ys) if 0 <= x < W and 0 <= y < H]  # S-A1: reject negative fractions
         return float(np.median(vals)) if len(vals) >= 4 else None
     best = None
     for k in range(16):
@@ -154,9 +165,10 @@ def shadow_from_diff(Yon, Yoff, ents, thr=6.0):
     """Per character: centroid of pixels the shadow twins darken (on-off < -thr), nearest-foot assignment,
     direction foot->centroid vs the predicted shadow direction."""
     import numpy as np
-    d = Yon - Yoff; m = d < -thr
+    # S-A1: avoid unsigned wrap and zero-weight centroids.
+    d = np.subtract(Yon, Yoff, dtype=np.float64); thr = max(0.,thr); m = d < -thr
     ys, xs = np.nonzero(m); out = {}
-    feet = [(i, e['foot']) for i, e in enumerate(ents) if 'foot' in e]
+    feet = [(i, e['foot']) for i, e in enumerate(ents) if 'foot' in e and 'shadow_dir' in e]  # S-A1: require prediction
     if not feet or len(xs) == 0: return out
     F = np.array([f for _, f in feet]); D = ((xs[:, None] - F[None, :, 0]) ** 2 + (ys[:, None] - F[None, :, 1]) ** 2)
     own = D.argmin(1)
@@ -164,7 +176,11 @@ def shadow_from_diff(Yon, Yoff, ents, thr=6.0):
         k = own == j
         if k.sum() < 30: out[i] = {'area_px': int(k.sum()), 'angle': None}; continue
         w = -d[ys[k], xs[k]]; cx = float((xs[k] * w).sum() / w.sum()); cy = float((ys[k] * w).sum() / w.sum())
-        v = (cx - fx, cy - fy); n = math.hypot(*v) or 1; sd = ents[i]['shadow_dir']
+        v = (cx - fx, cy - fy); n = math.hypot(*v)
+        if not n:  # S-A1: coincident centroid has no direction
+            out[i] = {'area_px': int(k.sum()), 'angle': None}
+            continue
+        sd = ents[i]['shadow_dir']
         ang = math.degrees(math.acos(max(-1, min(1, (v[0] * sd[0] + v[1] * sd[1]) / n))))
         out[i] = {'area_px': int(k.sum()), 'angle': round(ang, 1), 'centroid_dist_px': round(n, 1)}
     return out
@@ -173,20 +189,27 @@ def measure_frame(png, ents, off_png=None, ref_png=None):
     from PIL import Image
     Y = _luma(Image.open(png)); res = []
     R = _luma(Image.open(ref_png)) if ref_png and os.path.exists(ref_png) else None
-    sd = shadow_from_diff(Y, _luma(Image.open(off_png)), ents) if off_png and os.path.exists(off_png) else {}
-    for e in ents:
+    # S-A1: CLI always supplies a path, even without a twin.
+    paired = off_png and os.path.isfile(off_png)
+    sd = shadow_from_diff(Y, _luma(Image.open(off_png)), ents) if paired else {}
+    for i, e in enumerate(ents):  # S-A1: preserve indices of duplicate entries
         if e.get('on', 0) < 0.5: res.append({'char': e['char'], 'skip': 'no motivated light'}); continue
-        u = e['light_dir']
         if e.get('side', 1) < SIDE_MIN:
             res.append({'char': e['char'], 'skip': 'key along view axis (side %.2f): direction test n/a' % e['side']}); continue
+        u = e['light_dir']
         r = {'char': e['char'], 'face': card_shade(Y, e['head_box'], u, R=R)}
         if 'body_box' in e: r['body'] = card_shade(Y, e['body_box'], u, min_luma=25.0, R=R)
-        i = ents.index(e)
-        if i in sd: r['shadow'] = sd[i]
-        elif 'shadow_dir' in e and not off_png: r['shadow'] = floor_shadow(Y, e['foot'], e['shadow_dir'], e['shadow_len_px'])
+        # S-A1: empty paired mask fails for visible feet, offscreen floor stays optional.
+        if 'shadow_dir' in e and 'foot' in e:
+            x, y = e['foot']
+            if i in sd: r['shadow'] = sd[i]
+            elif paired and 0 <= x < Y.shape[1] and 0 <= y < Y.shape[0]:
+                r['shadow'] = {'area_px': 0, 'angle': None}
+            elif not paired and 'shadow_len_px' in e:
+                r['shadow'] = floor_shadow(Y, e['foot'], e['shadow_dir'], e['shadow_len_px'])
         for k in ('face', 'body'):
             m = r.get(k)
-            if m: m['pass'] = RATIO_LO <= m['ratio'] <= RATIO_HI and m['angle'] <= ANGLE_MAX
+            if m: m['pass'] = RATIO_LO <= m['ratio'] <= RATIO_HI and m['angle'] <= ANGLE_MAX and (m.get('term') is None or m['term'] >= TERM_LO)
         sh = r.get('shadow')
         if sh and 'pred_vs_mirror' in sh: sh['pass'] = sh['angle'] <= SHADOW_MAX and sh['pred_vs_mirror'] < 0.97
         elif sh: sh['pass'] = sh['area_px'] >= 30 and sh['angle'] is not None and sh['angle'] <= SHADOW_MAX
@@ -199,8 +222,8 @@ def verdict(rows):
     shad = [r['shadow']['pass'] for r in rows if r.get('shadow')]
     def rate(x): return None if not x else round(sum(x) / len(x), 3)
     v = {'face_pass_rate': rate(face), 'body_pass_rate': rate(body), 'shadow_pass_rate': rate(shad), 'n_face': len(face)}
-    v['PASS'] = bool(face) and v['face_pass_rate'] >= 0.8 and (v['body_pass_rate'] is None or v['body_pass_rate'] >= 0.8) \
-        and (v['shadow_pass_rate'] is None or v['shadow_pass_rate'] >= 0.8)
+    # S-A1: compare exact counts before rounding rates for display.
+    v['PASS'] = bool(face) and all(5*sum(group) >= 4*len(group) for group in (face, body, shad))
     return v
 
 def main(argv):

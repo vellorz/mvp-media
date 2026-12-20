@@ -1,0 +1,53 @@
+{
+ "shot": "T",
+ "verdict": {
+  "face_pass_rate": 1.0,
+  "body_pass_rate": 1.0,
+  "shadow_pass_rate": 1.0,
+  "n_face": 1,
+  "PASS": true
+ },
+ "frames": {
+  "5": [
+   {
+    "char": "T_monk",
+    "face": {
+     "ratio": 0.58,
+     "angle": 1.4,
+     "term": 0.134,
+     "lit_luma": 255.0,
+     "n": 3474,
+     "ref": true,
+     "pass": true
+    },
+    "body": {
+     "ratio": 0.572,
+     "angle": 3.4,
+     "term": 0.117,
+     "lit_luma": 75.9,
+     "n": 4056,
+     "ref": true,
+     "pass": true
+    },
+    "shadow": {
+     "area_px": 33,
+     "angle": 4.8,
+     "centroid_dist_px": 209.4,
+     "pass": true
+    }
+   }
+  ]
+ },
+ "limits": {
+  "ratio": [
+   0.55,
+   0.8
+  ],
+  "angle_max": 45.0,
+  "shadow_max": 30.0,
+  "term_warn": [
+   0.08,
+   0.15
+  ]
+ }
+}

@@ -57,9 +57,9 @@ bt = card('S01_%s_btop' % KIND, os.path.join(BD, KIND + '_btop.png'), 800 * S, 1
 HS = 1.27 / 1024
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import seat, numpy as _np
-from PIL import Image as _I
-_bk = _np.array(_I.open(os.path.join(FD, KIND + '_h_back.png')))[..., 3]
-_cy = float(_np.nonzero(_bk[:, 500:524].max(1) > 128)[0].max()) - seat.DISC_RY_PX
+_bi = bpy.data.images.load(os.path.join(FD, KIND + '_h_back.png'), check_existing=True)
+_bk = _np.array(_bi.pixels[:], _np.float32).reshape(_bi.size[1], _bi.size[0], 4)[::-1, :, 3]   # flip: row 0 = top
+_cy = float(_np.nonzero(_bk[:, 500:524].max(1) > .5)[0].max()) - seat.DISC_RY_PX
 hz = seat.head_card_centre_z(0.0, S, HS, _cy) if os.environ.get('TOY_FLOAT') != '1' else 1050 * S - 122 * S + 0.04 + 419 * HS   # TOY_FLOAT=1: old floating seat (before)
 blink = [(12, 13), (44, 45)]
 talk = [(26, 27), (30, 31), (34, 35)]

@@ -1,0 +1,13 @@
+{
+ "frames_checked": 60,
+ "fail": 0,
+ "worst": {
+  "monk": [
+   60,
+   -0.077
+  ]
+ },
+ "first_fails": [],
+ "rule": "gap (head disc bottom - torso top) <= 0.02 HW; seat target -0.078 HW",
+ "result": "PASS"
+}

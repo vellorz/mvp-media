@@ -14,7 +14,9 @@
   "closeup": "PROP CU: key in lock (Rick type: hand-operates-object insert)",
   "gag": "slow swing / fast slam / dust settles",
   "rick_ref": "#35 0:20-0:23",
-  "rick_class": "operate_machine"
+  "rick_class": "operate_machine",
+  "journey": "J1",
+  "join_in": "start"
  },
  {
   "id": "S02",
@@ -29,7 +31,9 @@
   "action": "monk stands alone, blinks, holds a wooden spoon up, looks at it; brows up; then soldiers walk away in profile (walk phase), notice nailed to gate flaps in wind",
   "cast": "monk, soldier x2, monk",
   "closeup": "",
-  "gag": "hold / spoon lift / deadpan blink"
+  "gag": "hold / spoon lift / deadpan blink",
+  "journey": "J1",
+  "join_in": "move"
  },
  {
   "id": "S03",
@@ -44,7 +48,9 @@
   "action": "monk's face: hopeful->sad->stomach growl, pats belly",
   "cast": "monk",
   "closeup": "",
-  "gag": "beat per No"
+  "gag": "beat per No",
+  "journey": "J1",
+  "join_in": "move"
  },
  {
   "id": "S04",
@@ -59,7 +65,9 @@
   "action": "monk taps head with spoon, eyes light up; turn 3/4->front",
   "cast": "monk",
   "closeup": "",
-  "gag": "slow / fast tap / grin"
+  "gag": "slow / fast tap / grin",
+  "journey": "J1",
+  "join_in": "move"
  },
  {
   "id": "S05",
@@ -76,7 +84,9 @@
   "closeup": "PROP CU: hand + paper (Rick type: secret object reveal)",
   "gag": "",
   "rick_ref": "#12 0:14-0:15",
-  "rick_class": "hold_present"
+  "rick_class": "hold_present",
+  "journey": "J1",
+  "join_in": "move"
  },
  {
   "id": "S06",
@@ -91,7 +101,9 @@
   "action": "monk turns from camera to profile, walks right along river street to shop; boats, gulls, sugar sacks",
   "cast": "monk, extras x2",
   "closeup": "",
-  "gag": ""
+  "gag": "",
+  "journey": "J2",
+  "join_in": "whip"
  },
  {
   "id": "S07",
@@ -108,7 +120,9 @@
   "closeup": "PROP CU: knuckles on door",
   "gag": "",
   "rick_ref": "#12 0:07",
-  "rick_class": "push_pull_carry"
+  "rick_class": "push_pull_carry",
+  "journey": "J2",
+  "join_in": "move"
  },
  {
   "id": "S08",
@@ -123,7 +137,9 @@
   "action": "shop man throws head back laughing, belly shakes, whole body rocks",
   "cast": "shop man",
   "closeup": "",
-  "gag": "fast laugh / hold"
+  "gag": "fast laugh / hold",
+  "journey": "J2",
+  "join_in": "whip"
  },
  {
   "id": "S09",
@@ -138,7 +154,9 @@
   "action": "shop man points at monk's robe, crossed arms on 'Nobody will buy that'",
   "cast": "shop man, monk",
   "closeup": "",
-  "gag": "crossed-arms pose (fix 6)"
+  "gag": "crossed-arms pose (fix 6)",
+  "journey": "J2",
+  "join_in": "move"
  },
  {
   "id": "S10",
@@ -155,7 +173,9 @@
   "closeup": "PROP CU: eggs crack (Rick type: hands-at-work insert); PROP CU: thumbs in tins",
   "gag": "",
   "rick_ref": "#04 0:33-0:34; #22 0:16-0:18",
-  "rick_class": "tool_stroke"
+  "rick_class": "tool_stroke",
+  "journey": "J3",
+  "join_in": "cut"
  },
  {
   "id": "S11",
@@ -172,7 +192,9 @@
   "closeup": "PROP CU: tray out of oven, steam (Rick type: food reveal)",
   "gag": "slow pull / steam puff",
   "rick_ref": "#04 0:50-0:51",
-  "rick_class": "push_pull_carry"
+  "rick_class": "push_pull_carry",
+  "journey": "J3",
+  "join_in": "move"
  },
  {
   "id": "S12",
@@ -187,7 +209,9 @@
   "action": "monk holds tray out at shop door; 3 people walk right past in profile, one sniffs",
   "cast": "monk, extras x3",
   "closeup": "",
-  "gag": ""
+  "gag": "",
+  "journey": "J4",
+  "join_in": "whip"
  },
  {
   "id": "S13",
@@ -202,7 +226,9 @@
   "action": "shop man leans in, peers at a tart, deadpan: 'Burnt.' monk side-eye",
   "cast": "shop man, monk",
   "closeup": "",
-  "gag": "hold / punch / side-eye"
+  "gag": "hold / punch / side-eye",
+  "journey": "J4i",
+  "join_in": "cut"
  },
  {
   "id": "S14",
@@ -219,7 +245,9 @@
   "closeup": "PROP CU: bite (Rick type: eat reaction)",
   "gag": "",
   "rick_ref": "INFERRED (nearest #12 0:41-0:42)",
-  "rick_class": "hold_present"
+  "rick_class": "hold_present",
+  "journey": "J4",
+  "join_in": "cut"
  },
  {
   "id": "S15",
@@ -234,7 +262,9 @@
   "action": "boy freezes, chews slowly, eyes go huge",
   "cast": "boy",
   "closeup": "",
-  "gag": "slow chew / snap eyes"
+  "gag": "slow chew / snap eyes",
+  "journey": "J4i",
+  "join_in": "cut"
  },
  {
   "id": "S16",
@@ -249,7 +279,9 @@
   "action": "boy runs off left, runs back pulling a family (mum, dad, grandma, 2 kids)",
   "cast": "boy, family x5",
   "closeup": "",
-  "gag": "fast run / skid stop"
+  "gag": "fast run / skid stop",
+  "journey": "J4",
+  "join_in": "whip"
  },
  {
   "id": "S17",
@@ -264,7 +296,9 @@
   "action": "queue goes out the door and down the street; lanterns; pigeons",
   "cast": "shop man at door, crowd copies x10",
   "closeup": "",
-  "gag": ""
+  "gag": "",
+  "journey": "J4",
+  "join_in": "move"
  },
  {
   "id": "S18",
@@ -279,7 +313,9 @@
   "action": "shop man's laugh face drops to open-mouth shock; drops his cloth",
   "cast": "shop man",
   "closeup": "",
-  "gag": "snap face"
+  "gag": "snap face",
+  "journey": "J4",
+  "join_in": "move"
  },
  {
   "id": "S19",
@@ -296,7 +332,9 @@
   "closeup": "",
   "gag": "Big ones / Hot ones: two snaps",
   "rick_ref": "34/f_009",
-  "rick_class": "push_pull_carry"
+  "rick_class": "push_pull_carry",
+  "journey": "J5",
+  "join_in": "cut"
  },
  {
   "id": "S20",
@@ -313,7 +351,9 @@
   "closeup": "PROP CU: lock + key",
   "gag": "",
   "rick_ref": "#34 0:29-0:30",
-  "rick_class": "operate_machine"
+  "rick_class": "operate_machine",
+  "journey": "J5",
+  "join_in": "whip"
  },
  {
   "id": "S21",
@@ -330,7 +370,9 @@
   "closeup": "PROP CU: tart in hand in light",
   "gag": "",
   "rick_ref": "#04 0:45-0:46; #34 0:58",
-  "rick_class": "hold_present"
+  "rick_class": "hold_present",
+  "journey": "J6",
+  "join_in": "cut"
  },
  {
   "id": "S22",
@@ -345,7 +387,9 @@
   "action": "present day: long queue outside the same shop front, tram passes, people holding tart boxes",
   "cast": "crowd copies x12",
   "closeup": "",
-  "gag": ""
+  "gag": "",
+  "journey": "J7",
+  "join_in": "dissolve"
  },
  {
   "id": "S23",
@@ -362,7 +406,9 @@
   "closeup": "PROP CU: key",
   "gag": "",
   "rick_ref": "#12 0:48-0:49",
-  "rick_class": "operate_machine"
+  "rick_class": "operate_machine",
+  "journey": "J7",
+  "join_in": "whip"
  },
  {
   "id": "S24",
@@ -379,7 +425,9 @@
   "closeup": "PROP CU: thumbs in tins (callback)",
   "gag": "callback punch",
   "rick_ref": "#22 0:16-0:18",
-  "rick_class": "tool_stroke"
+  "rick_class": "tool_stroke",
+  "journey": "J7",
+  "join_in": "whip"
  },
  {
   "id": "S25",
@@ -396,6 +444,8 @@
   "closeup": "",
   "gag": "bow gag on 'again'",
   "rick_ref": "34/f_019",
-  "rick_class": "hand_over_paper"
+  "rick_class": "hand_over_paper",
+  "journey": "J8",
+  "join_in": "whip"
  }
 ]

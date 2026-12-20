@@ -1,5 +1,5 @@
 import os,sys,json
-os.environ.update(TEMP='D:/AI/tmp',TMP='D:/AI/tmp',OPENCV_OPENCL_RUNTIME='disabled')
+os.environ.update(TEMP='D:/AI/mockrun/s2_astra/tmp',TMP='D:/AI/mockrun/s2_astra/tmp',OPENCV_OPENCL_RUNTIME='disabled')
 from pathlib import Path
 import cv2 as c,numpy as np
 c.setNumThreads(1)
@@ -26,8 +26,7 @@ def detect(v):
     cap.release()
     Path('work/'+v.stem[:2]+'.json').write_text(json.dumps([fps,n,scores]))
     print(v.stem,[sum(s>t for s,i in scores) for t in [.35,.5,.65,.8]],flush=True)
-if 'detect' in sys.argv:
-    for v in videos: detect(v)
+
 
 
 def sample(v,t):
@@ -47,8 +46,9 @@ def sample(v,t):
             assert cap.grab()
             pos+=1
         name=f'{k}_{j:02}'
-        im=c.resize(cap.retrieve()[1],(540,960),interpolation=c.INTER_AREA)
+        im=c.resize(cap.retrieve()[1],(480,854),interpolation=c.INTER_AREA)
         assert c.imwrite(str(frames/(name+'.jpg')),im,[1,96])
+        assert c.imwrite('work/r'+name+'.jpg',c.resize(im,(108,192),interpolation=c.INTER_AREA))
         records.append(dict(id=name,video=v.name,start_frame=a,end_exclusive=b,fps=fps,timestamp_s=round(mid/fps,4),length_s=round((b-a)/fps,4)))
     cap.release()
     Path('work/'+k+'shots.json').write_text(json.dumps(records))
@@ -56,17 +56,32 @@ def sample(v,t):
 
 
 threshold=.56
-if 'sample' in sys.argv:
-    import time
+
+
+import subprocess,time
+def ram():
+    while True:
+        p=subprocess.run(['powershell.exe','-NoProfile','-Command','(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory'],capture_output=True)
+        if not p.stdout.strip().isdigit() or int(p.stdout)>=3145728: return
+        time.sleep(60)
+def preview(v):
+    cap=c.VideoCapture(str(v),c.CAP_FFMPEG,[c.CAP_PROP_N_THREADS,1])
+    try:
+        for j in range(6):
+            cap.set(1,int(cap.get(7)*(j+.5)/6))
+            ok,a=cap.read()
+            assert ok
+            assert c.imwrite('work/p'+v.name[:2]+str(j)+'.jpg',c.resize(a,(90,160),interpolation=c.INTER_AREA))
+    finally: cap.release()
+if len(sys.argv)>1 and sys.argv[1] in ('preview','prepare'):
     for v in videos:
-        while not Path('work/'+v.name[:2]+'.json').exists(): time.sleep(3)
-        sample(v,threshold)
+        k=v.name[:2]
+        if k not in sys.argv[2:]: continue
+        ram()
+        print(k,flush=True)
+        if sys.argv[1]=='preview': preview(v)
+        else:
+            if not Path('work/'+k+'.json').exists(): detect(v)
+            sample(v,threshold)
 
-
-if 'view' in sys.argv:
-    import base64
-    for k in sys.argv[2:]:
-        for f in sorted(frames.glob(k+'.jpg')):
-            im=c.resize(c.imread(str(f),c.IMREAD_REDUCED_COLOR_4),(126,224),interpolation=c.INTER_AREA)
-            print(f.stem,base64.b64encode(c.imencode('.jpg',im,[1,82])[1]).decode())
 

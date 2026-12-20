@@ -1,0 +1,23 @@
+{
+  "shop_counter": {
+    "19_07": "Prize counter with stocked shelves and two figures.",
+    "11_01": "Lottery till, pendant and wood counter.",
+    "09_05": "Wide checkout with ceiling grid and ticket display.",
+    "05_12": "Betting desk with cash and task lamp.",
+    "11_21": "Reverse counter view with a customer in the foreground."
+  },
+  "oven_close_up": {
+    "17_08": "Closest heat source. A glowing forge behind a worktop. No literal oven close-up was found.",
+    "04_20": "Galley stove and pot at left. Cooking context only.",
+    "04_21": "Overhead food insert for tight framing only.",
+    "17_09": "Warm forge spill on tools and figure. Furnace outside the crop.",
+    "09_06": "Kitchen counter under warm light. No visible oven."
+  },
+  "dim_one_lantern_room": {
+    "23_12": "Single floor lantern in a timbered chamber. No lock visible.",
+    "23_04": "One hanging lantern and smaller lights down the tunnel. No visible lock.",
+    "23_21": "Hanging lantern in a mine passage. Larger than a cell.",
+    "30_01": "Small dark room with one bare bulb in place of a lantern. Lock unconfirmed.",
+    "26_16": "Barred cells with overhead fixtures. No clear single lantern. No exact locked-room match found."
+  }
+}

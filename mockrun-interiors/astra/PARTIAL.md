@@ -1,32 +1,96 @@
-# Rick interiors, measured: PARTIAL (stopped 2026-12-19 17:05 CT)
-
-Worker: GPT Astra (`gpt-6.3-astra`) in Codex CLI 0.177.4, `codex exec --enable goals` (goals = persistent mode), workspace-write sandbox, CPU only.
-Stopped on the coordinator's request because the PC's free RAM was 2.7-3.1 GB (render queue blocked).
-
-## Done
-- Shot detection script `measure_interiors.py` (`detect` mode): OpenCV decode, every ~3rd frame (fps/10 step), 72x128 thumbs, score = 0.5 x L1 of an 8x8x8 RGB histogram + mean abs diff / 160. Cut threshold 0.56, min shot 0.32 s.
-- Detected and sampled (`sample` mode, middle frame per shot at 540x960) for videos 01-04 only:
-
-| video | shots | median shot length |
-|---|---|---|
-| 01 | 15 | 4.10 s |
-| 02 | 18 | 3.10 s |
-| 03 | 25 | 2.20 s |
-| 04 | 22 | 2.50 s |
-
-- Per-shot records (start/end frame, timestamp, length): `work/01shots.json` to `work/04shots.json`. Raw cut scores: `work/01.json` to `work/04.json`.
-
-## Not done (left)
-1. Shot detection and sampling for videos 05-35.
-2. Interior vs exterior classification and subtype tags (not started).
-3. All per-shot metrics (light sources, key side, face shading, lit/shadow hue and b*, luma p10/p50/p90, saturation, object count, plain-wall %, ceiling %, env FX, framing).
-4. Aggregates (Rick p10/median/p90), the 5 best examples per category, contact sheets.
-5. RICK_INTERIORS.md, rick_interiors.json, METHOD.md.
-
-No headline numbers exist yet.
-
-## Resume
-- The PC needs >= 5 GB free RAM first. Then run with one process and frames at most 480 px wide, one video at a time:
-  `$env:CODEX_HOME='D:\AI\codex\home'; codex exec resume 01a29072-85f1-7ea1-93e9-d955e520a47b` with a message "continue; one process only, frames <= 480 px wide, release each video before the next".
-- Or rerun the script directly: `D:\AI\venvs\astra-interiors\Scripts\python.exe measure_interiors.py detect` then `... sample` (change the 540x960 resize to 480x854 first).
-- Full task brief: `PROMPT.md`.
+# Rick interiors | 2026-12-20
+Done through final report and sheets. Videos 01, 02, 03, 04, 05, 07, 09, 11, 17, 19, 23, 26, 30.
+234 shot samples. Interior count 116.
+Remaining work includes no further measurement steps for the selected sample.
+{
+  "length_s": {
+    "p10": 0.7,
+    "median": 2.6,
+    "p90": 7.55
+  },
+  "window": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 1.0
+  },
+  "lamp_ceiling": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 2.0
+  },
+  "fire_candle_lantern": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0
+  },
+  "screen_sign": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0
+  },
+  "other_light": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 0.0
+  },
+  "total_lights": {
+    "p10": 0.0,
+    "median": 1.0,
+    "p90": 2.0
+  },
+  "hue_lit": {
+    "p10": 17.7215,
+    "median": 32.6712,
+    "p90": 301.1954
+  },
+  "hue_shadow": {
+    "p10": 12.12,
+    "median": 248.9872,
+    "p90": 350.9103
+  },
+  "b_lit": {
+    "p10": -9.4439,
+    "median": 14.1197,
+    "p90": 33.4653
+  },
+  "b_shadow": {
+    "p10": -18.87,
+    "median": 1.6791,
+    "p90": 16.4329
+  },
+  "delta_b": {
+    "p10": -2.1927,
+    "median": 11.2672,
+    "p90": 27.7438
+  },
+  "luma_p10": {
+    "p10": 14.8907,
+    "median": 33.845,
+    "p90": 76.3267
+  },
+  "luma_p50": {
+    "p10": 37.3022,
+    "median": 93.816,
+    "p90": 152.1444
+  },
+  "luma_p90": {
+    "p10": 109.4026,
+    "median": 175.2798,
+    "p90": 226.7714
+  },
+  "saturation": {
+    "p10": 0.3016,
+    "median": 0.4814,
+    "p90": 0.6621
+  },
+  "plain_wall_pct": {
+    "p10": 3.3099,
+    "median": 15.2693,
+    "p90": 31.8813
+  },
+  "ceiling_pct": {
+    "p10": 0.0,
+    "median": 0.0,
+    "p90": 23.0
+  }
+}

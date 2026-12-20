@@ -33,7 +33,7 @@ def centre_and_h(o):
     pts = []
     for ob in [o] + list(o.children_recursive):
         if ob.type == "MESH" and not ob.hide_render: pts += [ob.matrix_world @ Vector(c) for c in ob.bound_box]
-    if not pts: return o.matrix_world.translation.copy(), [o.matrix_world.translation.copy()]
+    if not pts: t = o.matrix_world.translation.copy(); return t, [t, t, t, t]   # no visible mesh: point subject (B fix, reported to K)
     lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)])
     return (lo + hi) / 2, [Vector((lo.x, lo.y, lo.z)), Vector((hi.x, hi.y, hi.z)), Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)), Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, hi.z))]
 

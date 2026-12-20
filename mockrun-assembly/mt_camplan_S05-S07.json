@@ -1,0 +1,98 @@
+{
+ "_doc": "make_camera_plan.py - track K camera plan for the mock-run Lisbon video, built on the lead's shotplan.json.",
+ "subjects": {
+  "monk": "S06_monk",
+  "recipe": "recipe_S05",
+  "shop_door": "shop_doorR"
+ },
+ "shots": [
+  {
+   "shot": "S05",
+   "cam": "cam_S05",
+   "f0": 401,
+   "f1": 467,
+   "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
+   "lead_camera": "dive into robe pocket",
+   "follow": [
+    {
+     "subject": "recipe",
+     "f0": 411,
+     "f1": 447,
+     "class": "reach"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "dive into the robe pocket = G162 reach push +30 %",
+   "journey": "J1",
+   "join_in": "move"
+  },
+  {
+   "shot": "S06",
+   "cam": "cam_S06",
+   "f0": 467,
+   "f1": 527,
+   "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
+   "lead_camera": "truck-follow side walk (HARDEST SHOT: turn front->profile + walk + camera follow)",
+   "follow": [
+    {
+     "subject": "monk",
+     "f0": 485,
+     "f1": 527,
+     "class": "walk",
+     "push": 0.1
+    }
+   ],
+   "crash": [],
+   "nochain": [
+    [
+     467,
+     485
+    ]
+   ],
+   "note": "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 10 % push",
+   "journey": "J2",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   }
+  },
+  {
+   "shot": "S07",
+   "cam": "cam_S06",
+   "f0": 527,
+   "f1": 583,
+   "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
+   "lead_camera": "small push; then hold then pan to door opening",
+   "follow": [
+    {
+     "subject": "shop_door",
+     "f0": 555,
+     "f1": 575,
+     "class": "point"
+    }
+   ],
+   "crash": [
+    {
+     "f": 531,
+     "scale": 1.4,
+     "frames": 6
+    }
+   ],
+   "nochain": [],
+   "note": "snap push on the first knock; then pan to the opening door",
+   "journey": "J2",
+   "join_in": "move"
+  }
+ ],
+ "_budget": {
+  "planned_crashes": 17,
+  "minutes": 1.1,
+  "planned_crashes_per_min": 15.5,
+  "follow_windows": 20,
+  "whips": 8,
+  "rick_crash_band_per_min": "35 Rick videos: p10..p90 6.3..26.9, median 16.7; chain snaps (30 % of chain pushes) add the rest"
+ }
+}

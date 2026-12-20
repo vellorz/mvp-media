@@ -1,0 +1,287 @@
+# mt_build.py (track B, mock run Lisbon): builds the S05-S07 motion-test blend (frames from lead shotplan.json, take 2).
+# Rig = the production rvk7 bean rig (S06_bookseller of rvk7r_day_v4c: whole/lean/ap/el/h3/b3/noodle arms, btop + blegs cards,
+# d_<face> head cards, _SHW twins), appended once per character instance and re-textured to track C's kit_lisbon cards, so every
+# downstream pass (M walkrig/walkarms/bodyfix/snapsoften/shouldergap/gripfix, C bl_facealive/bl_turnsync/seat, K camfollow,
+# S lightlink/lightonchar) sees the rig it was written for. Sets: S's gate_GATE.blend (parented +100 m in Y) and street_RIVER.blend.
+#   python mt_build.py RIG.blend GATE.blend RIVER.blend KITDIR SHOTPLAN.json WORDS.json OUT.blend
+# KITDIR = charfix/kit_lisbon (face2cards/ + bodycards/). Writes OUT.blend + OUT.turnplan.json + OUT.holds/contacts json.
+import bpy, sys, os, json, math
+from mathutils import Vector, Matrix
+
+A = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+RIG, GATE, RIVER, KIT, PLAN, WORDS, OUT = [os.path.abspath(x) for x in A[:7]]
+SRC = 'S06_bookseller'; SRCKIND = 'teacher'
+FACEDIR = os.path.join(KIT, 'face2cards'); BODYDIR = os.path.join(KIT, 'bodycards')
+
+plan = json.load(open(PLAN)); plan = plan if isinstance(plan, list) else plan['shots']
+SH = {s['id']: (int(s['f0']), int(s['f1'])) for s in plan if s['id'] in ('S05', 'S06', 'S07')}
+words = json.load(open(WORDS))
+def wf(w, after=0):
+    """frame of the first spoken word starting with w at/after frame `after`"""
+    for x in words:
+        f = int(round(x['start'] * 30))
+        if f >= after and x['word'].lower().strip('.,!?\'"').startswith(w): return f
+    raise KeyError(w)
+F0, F1 = SH['S05'][0], SH['S07'][1]
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+sc.render.fps = 30; sc.render.resolution_x, sc.render.resolution_y = 1440, 2560; sc.render.resolution_percentage = 100
+sc.frame_start, sc.frame_end = F0, F1 - 1; sc.render.engine = 'CYCLES'
+sc['shots'] = json.dumps({'S05': list(SH['S05']), 'S06': [SH['S06'][0], SH['S07'][1]]})   # passes see journey J2 (S06+S07, one camera) as shot S06
+O = bpy.data.objects
+
+# ---------------- sets ----------------
+def append_set(path, cols, tag, offset):
+    with bpy.data.libraries.load(path, link=False) as (src, dst):
+        dst.collections = [c for c in src.collections if c in cols]
+        dst.worlds = list(src.worlds)[:1]
+    root = bpy.data.objects.new('SETROOT_' + tag, None); sc.collection.objects.link(root); root.location = offset
+    top = bpy.data.collections.new('SET_' + tag + '_ALL'); sc.collection.children.link(top)
+    for c in dst.collections:
+        if c is None: continue
+        top.children.link(c)
+        for o in c.all_objects:
+            if o.parent is None and o is not root:
+                o.parent = root; o.matrix_parent_inverse = Matrix.Identity(4)   # top-level: matrix_basis is its world transform
+    return top, root, (dst.worlds[0] if dst.worlds else None)
+gtop, groot, gworld = append_set(GATE, {'SET_GATE', 'LIGHTS', 'FX', 'FX_SRC', 'MARKS'}, 'GATE', (0, 100, 0))
+rtop, rroot, rworld = append_set(RIVER, {'SET_STREET', 'LIGHTS', 'FX', 'FX_SRC', 'MARKS'}, 'RIVER', (0, 0, 0))
+sc.world = rworld or gworld
+bpy.context.view_layer.update()
+for n in ('LL_chr_cards', 'LL_chr_only', 'LL_twins'):
+    if n not in bpy.data.collections: sc.collection.children.link(bpy.data.collections.new(n))
+    elif bpy.data.collections[n].name not in sc.collection.children: sc.collection.children.link(bpy.data.collections[n])
+
+def key_hide(o, ranges, f_all=(F0 - 1, F1 + 1)):
+    """visible (hide_render False) only inside [a,b) ranges; CONSTANT keys"""
+    o.hide_render = True; o.keyframe_insert('hide_render', frame=f_all[0])
+    for a, b in ranges:
+        o.hide_render = False; o.keyframe_insert('hide_render', frame=a)
+        o.hide_render = True; o.keyframe_insert('hide_render', frame=b)
+    for fc in o.animation_data.action.fcurves:
+        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+    o['vis'] = json.dumps([[a, b - 1] for a, b in ranges])
+# per-shot light visibility: GATE lights only in S05, RIVER lights only in S06-S07
+for top, rng in ((gtop, [SH['S05']]), (rtop, [(SH['S06'][0], SH['S07'][1])])):
+    for o in list(top.all_objects):
+        if isinstance(o, bpy.types.Object) and o.type == 'LIGHT': key_hide(o, rng)
+
+def M(name): return O[name] if name in O else O[name + '.001']
+def wloc(name): return M(name).matrix_world.translation.copy()
+
+# ---------------- cameras ----------------
+def camera(n, from_cam, lens=None):
+    src = M(from_cam); cd = src.data.copy(); c = bpy.data.objects.new(n, cd); sc.collection.objects.link(c)
+    bpy.context.view_layer.update(); c.matrix_world = src.matrix_world.copy()
+    if lens: cd.lens = lens
+    return c
+CAM = {'S05': camera('cam_S05', 'CAM_gate_medium'), 'S06': camera('cam_S06', 'CAM_wide_front'), 'S07': camera('cam_S07_unused', 'CAM_door_close')}   # rvk7 passes find cameras as cam_<shot>; K's journey cams map cam_J1->cam_S05, cam_J2->cam_S06 (camplan remap)
+for k, (a, b) in SH.items():
+    m = sc.timeline_markers.new(k, frame=a); m.camera = CAM[k]
+sc.camera = CAM['S05']
+
+# ---------------- characters ----------------
+def rig_names():
+    with bpy.data.libraries.load(RIG, link=False) as (src, dst): pass
+    return [n for n in src.objects if n == SRC or n.startswith(SRC + '_') or n == 'CS_' + SRC + '_shadow']
+RIGNAMES = rig_names()
+SKIP = ('_books', 'PwideR', 'CS_')
+
+def img(path):
+    return bpy.data.images.load(path, check_existing=True)
+
+def retex(o, kind):
+    for s in o.material_slots:
+        m = s.material
+        if not m or not m.use_nodes: continue
+        m2 = m.copy(); s.material = m2
+        for n in m2.node_tree.nodes:
+            if n.type == 'TEX_IMAGE' and n.image:
+                base = os.path.basename(n.image.filepath or n.image.name).replace('~lkR', '').replace('~W1', '')
+                if base.startswith(SRCKIND + '_'):
+                    nb = kind + base[len(SRCKIND):]
+                    for d in (BODYDIR, FACEDIR):
+                        p = os.path.join(d, nb)
+                        if os.path.exists(p): n.image = img(p); break
+                    else: print('RETEX_MISS', o.name, nb)
+
+def add_char(inst, kind, shot, loc, faces_used, walker=False):
+    with bpy.data.libraries.load(RIG, link=False) as (src, dst):
+        dst.objects = list(RIGNAMES)
+    col = bpy.data.collections.get('CHR_' + shot) or bpy.data.collections.new('CHR_' + shot)
+    shc = bpy.data.collections.get('SHC_' + shot) or bpy.data.collections.new('SHC_' + shot)
+    for c in (col, shc):
+        if c.name not in sc.collection.children: sc.collection.children.link(c)
+    objs = {}
+    for o in dst.objects:
+        if o is None: continue
+        base = o.name.split('.')[0] if o.name.rsplit('.', 1)[-1].isdigit() else o.name
+        o.name = base.replace(SRC, inst)
+        (shc if o.name.endswith('_SHW') else col).objects.link(o); objs[o.name] = o
+    # drop prop-specific / pose cards we do not use
+    for n, o in list(objs.items()):
+        if any(t in n for t in SKIP) and not n.endswith('blegs'):
+            bpy.data.objects.remove(o); del objs[n]
+    for o in objs.values():
+        o.animation_data_clear()
+        for k in ('vis',):
+            if k in o: del o[k]
+        if o.type == 'MESH': retex(o, kind)
+    root = objs[inst]; root.location = loc; root['chr'] = inst; root['kind'] = kind
+    for c in root.constraints:
+        if c.type == 'LOCKED_TRACK': c.target = CAM[shot]
+    # head cards: keep one template, build one card per face key used (incl. back)
+    tmpl = next(o for n, o in objs.items() if n.startswith(inst + '_d_') and not n.endswith('_SHW'))
+    for n, o in list(objs.items()):
+        if n.startswith(inst + '_d_') and o is not tmpl: bpy.data.objects.remove(o); del objs[n]
+    tmpl.name = inst + '__tmpl_face'   # free its name so a new card of the same key is not suffixed .001
+    F = {}
+    for fk in faces_used:
+        d = tmpl.copy(); d.data = tmpl.data.copy(); d.name = f'{inst}_d_{fk}'; col.objects.link(d)
+        m = tmpl.material_slots[0].material.copy(); d.material_slots[0].material = m
+        for nd in m.node_tree.nodes:
+            if nd.type == 'TEX_IMAGE': nd.image = img(os.path.join(FACEDIR, f'{kind}_h_{fk}.png'))
+        F[fk] = d
+    bpy.data.objects.remove(tmpl)
+    # walk legs: blegswk1/2 cards (walkrig replaces them with noodle legs on the walk window)
+    legs = objs.get(inst + '_body_blegs')
+    W = []
+    if walker and legs:
+        for i in (1, 2):
+            w = legs.copy(); w.data = legs.data.copy(); w.name = f'{inst}_body_blegswk{i}'; col.objects.link(w)
+            m = legs.material_slots[0].material.copy(); w.material_slots[0].material = m
+            for nd in m.node_tree.nodes:
+                if nd.type == 'TEX_IMAGE': nd.image = img(os.path.join(BODYDIR, f'{kind}_blegsw{i}.png'))
+            W.append(w)
+    for n in [n for n in objs if n.endswith('~W1')]:
+        bpy.data.objects.remove(objs.pop(n))
+    objs = {o.name: o for o in O if o.name.startswith(inst + '_') or o.name == inst}
+    return dict(inst=inst, kind=kind, shot=shot, root=root, objs=objs, F=F, W=W, legs=legs)
+
+S05, S06, S07 = SH['S05'], SH['S06'], SH['S07']
+mark_gate = wloc('MARK_monk'); ws, we = wloc('MARK_walk_start'), wloc('MARK_walk_end'); door = wloc('MARK_shopdoor')
+FACES_MONK = ['neutral', 'deadpan_tick', 'smug', 'side_eye', 'happy', 'determined', 'eager', 'proud', 'talkA', 'talkB', 'talkC', 'talkD', 'blink', 'back']
+FACES_SHOP = ['neutral', 'deadpan_tick', 'skeptical', 'surprise', 'smug', 'blink']
+m5 = add_char('S05_monk', 'monk', 'S05', (mark_gate.x, mark_gate.y, 0.0), FACES_MONK)
+_d6 = 1.10 * (SH['S06'][1] - (SH['S06'][0] + int(0.30 * (SH['S06'][1] - SH['S06'][0])) + 2)) / 30.0
+m6 = add_char('S06_monk', 'monk', 'S06', (door.x - 0.62 - _d6, door.y - 1.05, 0.0), FACES_MONK, walker=True)
+CAM['S06'].location.x = door.x - 0.62 - 0.6 * _d6   # base aim on the walk; K camfollow pans with it
+s7 = add_char('S06_shopman', 'shopman', 'S06', (door.x + 0.05, door.y - 0.25, 0.0), FACES_SHOP)
+
+def show_char(ch, rng, legs_ranges=None):
+    """every card of the character visible over rng; legs card except where the walk cards show"""
+    for n, o in ch['objs'].items():
+        if o.type in ('MESH', 'CURVE') and not n.startswith(ch['inst'] + '_d_') and o not in ch['W'] and not n.endswith('_SHW'):
+            if '_open' in n or n.endswith('_armS') or ('_h' in n and n.endswith('_hand') and '_h3' not in n): key_hide(o, []); continue
+            key_hide(o, legs_ranges if (legs_ranges is not None and o is ch['legs']) else [rng])
+        if n.endswith('_SHW'):
+            twin = ch['objs'].get(n[:-4])
+            if twin and twin.animation_data and twin.animation_data.action:
+                o.animation_data_create(); o.animation_data.action = twin.animation_data.action
+            else: key_hide(o, [])
+
+def face_seq(ch, seq, end):
+    """seq [(f, key)] -> one face card visible per frame"""
+    seq = sorted(seq); runs = {}
+    for i, (f, k) in enumerate(seq):
+        b = seq[i + 1][0] if i + 1 < len(seq) else end
+        runs.setdefault(k, []).append((f, b))
+    for k, o in ch['F'].items(): key_hide(o, runs.get(k, []))
+
+def kloc(o, f, v, interp='BEZIER'):
+    o.location = v; o.keyframe_insert('location', frame=f)
+    for fc in o.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            if kp.co[0] == f: kp.interpolation = interp
+
+# ---- S05: monk pats robe, pulls the recipe halfway, glances both ways, tucks it back (hand contact on paper) ----
+a, b = S05
+show_char(m5, (a, b))
+f_sec, f_rec, f_only, f_monks = wf('secret', a - 6), wf('recipe', a), wf('only', a), wf('monks', a)
+face_seq(m5, [(a, 'deadpan_tick'), (f_sec, 'smug'), (f_rec, 'eager'), (f_only, 'side_eye'), (f_monks, 'smug')], b)
+m5['root_ref'] = 'S05_monk'
+h3 = m5['objs']['S05_monk_h31']; p0 = h3.location.copy()
+pocket = p0 + Vector((-0.10, 0, -0.10))          # hand to the robe pocket (pat) ...
+kloc(h3, a, p0); kloc(h3, a + 6, pocket); kloc(h3, a + 9, pocket + Vector((0, 0, 0.03))); kloc(h3, a + 12, pocket)
+kloc(h3, f_rec - 2, pocket); kloc(h3, f_rec + 8, pocket + Vector((0.05, -0.02, 0.20)))   # ... pull the paper up halfway
+kloc(h3, f_monks + 4, pocket + Vector((0.05, -0.02, 0.20))); kloc(h3, b - 6, pocket); kloc(h3, b, pocket)  # tuck back
+# recipe paper: folded card held in the right mitten between grab (f_rec-2) and release (b-6)
+pm = bpy.data.materials.new('recipe_paper'); pm.diffuse_color = (0.93, 0.88, 0.74, 1)
+pm.use_nodes = True; pm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.93, 0.88, 0.74, 1)
+bpy.ops.mesh.primitive_plane_add(size=0.14); paper = bpy.context.object; paper.name = 'recipe_S05'; paper.data.materials.append(pm)
+paper.rotation_euler = (math.radians(90), 0, math.radians(8)); paper.scale = (0.7, 1.0, 1.0)
+bpy.data.collections['CHR_S05'].objects.link(paper); sc.collection.objects.unlink(paper)
+cpo = paper.constraints.new('CHILD_OF'); cpo.target = h3; cpo.inverse_matrix = Matrix.Identity(4)
+paper.location = (0.0, 0.006, 0.05)   # sits just behind the mitten card (mitten overlaps it = grip read)
+key_hide(paper, [(f_rec - 2, b - 5)])
+# whole body joins the hand beats (fix 11): weight dips into the pat, rises and leans on the pull, settles on the tuck
+wh = m5['objs']['S05_monk_whole']; w0 = wh.location.copy()
+for f, d in ((a, (0, 0, 0)), (a + 5, (-0.015, 0, -0.025)), (a + 12, (0, 0, 0)), (f_rec - 2, (0.0, 0, -0.01)), (f_rec + 8, (0.02, 0, 0.02)),
+             (f_only + 2, (-0.02, 0, 0.0)), (f_monks + 2, (0.02, 0, 0.005)), (b - 6, (0, 0, -0.02)), (b, (0, 0, -0.005))):
+    kloc(wh, f, w0 + Vector(d))
+CONTACTS = [{'shot': 'S05', 'char': 'S05_monk', 'hand': 'h31', 'prop': 'recipe_S05', 'grab': f_rec - 2, 'release': b - 6, 'kind': 'hold'},
+            {'shot': 'S05', 'char': 'S05_monk', 'hand': 'h31', 'prop': 'S05_monk_btop', 'grab': a + 6, 'release': a + 12, 'kind': 'pat'}]
+
+# ---- J2 = S06 + S07 on ONE camera (lead journeys, join_in S07 = move): one monk walks to the door and knocks ----
+a, b = S06[0], S07[1]
+tw = S06[0] + int(0.30 * (S06[1] - S06[0]))        # whole-character turn done by 30 % of S06
+walk0, walk1 = tw + 2, S06[1]                      # walk ends at the door on the S06/S07 beat
+show_char(m6, (a, b), legs_ranges=[(a, walk0), (walk1, b)])
+for i, w in enumerate(m6['W']):                     # walk cards alternate every 5 f (walkrig re-draws the legs on ones)
+    key_hide(w, [(f, min(f + 5, walk1)) for f in range(walk0 + 5 * i, walk1, 10)])
+root6 = m6['root']; r0 = root6.location.copy(); rd = Vector((door.x - 0.62, door.y - 1.05, 0.0))
+kloc(root6, a, r0); kloc(root6, walk0, r0, 'LINEAR'); kloc(root6, walk1, rd, 'LINEAR'); kloc(root6, b, rd)
+f_kn, f_said, f_bake = wf('knocked', S07[0] - 4), wf('said', S07[0]), wf('bake', S07[0])
+face_seq(m6, [(a, 'determined'), (a + 6, 'eager'), (wf('walked', a), 'determined'), (wf('sugar', a), 'happy'),
+              (f_kn - 2, 'determined'), (f_said + 6, 'eager'), (f_bake, 'proud')], b)
+TURN = {'S06_monk': {'keys': [[a, 0], [tw - 6, 0], [tw - 4, 30], [tw - 2, 60], [tw, 90], [walk1, 90], [walk1 + 2, 45], [b, 45]], 'kind': 'A'},
+        'S06_shopman': {'keys': [[S07[0], 0], [f_said - 10, 0], [f_said - 8, -30], [b, -30]], 'kind': 'B'}}
+root6['yaw'] = 0.0
+for f, y in TURN['S06_monk']['keys']: root6['yaw'] = float(y); root6.keyframe_insert('["yaw"]', frame=f)
+# knocks: right mitten (h31) taps the door leaf 3x on the word, visible reach before and after
+h7 = m6['objs']['S06_monk_h31']; q0 = h7.location.copy(); hit = q0 + Vector((0.16, 0.0, 0.30))
+KN = [f_kn, f_kn + 8, f_kn + 16]
+kloc(h7, walk1, q0); kloc(h7, KN[0] - 5, hit + Vector((-0.07, 0, -0.04)))
+for k in KN:
+    kloc(h7, k - 3, hit + Vector((-0.07, 0, 0.0))); kloc(h7, k, hit); kloc(h7, k + 2, hit + Vector((-0.03, 0, 0.0)))
+kloc(h7, KN[-1] + 5, q0 + Vector((0.05, 0, 0.18))); kloc(h7, f_bake - 2, q0 + Vector((0.08, 0, 0.42))); kloc(h7, b, q0 + Vector((0.08, 0, 0.42)))
+CONTACTS += [{'shot': 'S07', 'char': 'S06_monk', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': k, 'release': k + 1, 'kind': 'knock'} for k in KN]
+# shop man: inside the doorway, opens the door leaf (hinge empty) and leans out
+show_char(s7, (f_said - 12, S07[1]))
+face_seq(s7, [(f_said - 12, 'skeptical'), (f_bake, 'surprise')], S07[1])
+leaf = M('shop_doorR'); hx = float(leaf.get('door_hinge_x', leaf.matrix_world.translation.x + 0.4))
+hinge = bpy.data.objects.new('shop_doorR_hinge', None); bpy.data.collections['CHR_S06'].objects.link(hinge)
+hinge.location = (hx, leaf.matrix_world.translation.y, 0.0)
+bpy.context.view_layer.update()
+mw = leaf.matrix_world.copy(); leaf.parent = hinge; leaf.matrix_parent_inverse = hinge.matrix_world.inverted(); leaf.matrix_world = mw
+od = f_said - 10
+hinge.rotation_euler = (0, 0, 0); hinge.keyframe_insert('rotation_euler', frame=od)
+hinge.rotation_euler = (0, 0, math.radians(-95)); hinge.keyframe_insert('rotation_euler', frame=od + 7)
+s7h = s7['objs']['S06_shopman_h31']; sh0 = s7h.location.copy()
+kloc(s7h, od - 4, sh0 + Vector((0.12, 0, 0.12))); kloc(s7h, od + 7, sh0 + Vector((0.22, 0, 0.14))); kloc(s7h, od + 12, sh0)
+CONTACTS += [{'shot': 'S07', 'char': 'S06_shopman', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': od - 4, 'release': od + 9, 'kind': 'push'}]
+ro7 = s7['root']; s0 = ro7.location.copy()
+kloc(ro7, od, s0 + Vector((0, 0.35, 0))); kloc(ro7, od + 8, s0)      # leans out of the doorway as the door opens
+# S07 marker shares the J2 camera (no cut on a 'move' join)
+for m in sc.timeline_markers:
+    if m.name == 'S07': m.camera = CAM['S06']
+bpy.data.objects.remove(CAM['S07'])
+
+# one image datablock per file, named by its file (passes derive the card key from the image name)
+byp = {}
+for im in list(bpy.data.images):
+    if not im.filepath: continue
+    k = os.path.abspath(bpy.path.abspath(im.filepath))
+    if k in byp: im.user_remap(byp[k]); bpy.data.images.remove(im)
+    else: byp[k] = im
+for k, im in byp.items():
+    im.name = os.path.basename(k)
+sc['holds'] = json.dumps({})
+sc['mt_contacts'] = json.dumps(CONTACTS)
+base = os.path.splitext(OUT)[0]
+json.dump(TURN, open(base + '.turnplan.json', 'w'), indent=1)
+json.dump(CONTACTS, open(base + '.contacts.json', 'w'), indent=1)
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
+bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=OUT)   # self-contained for the PC render queue
+print('MT_BUILD_OK', OUT, 'frames', F0, F1, 'shots', SH)

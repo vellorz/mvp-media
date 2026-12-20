@@ -8,7 +8,7 @@
  "shots": [
   {
    "shot": "S01",
-   "cam": "cam_J1",
+   "cam": "cam_S01",
    "f0": 0,
    "f1": 113,
    "line": "One morning, soldiers slammed the big monastery gate shut, and a monk was left in the street with nothing but a wooden spoon.",
@@ -44,7 +44,7 @@
   },
   {
    "shot": "S02",
-   "cam": "cam_J1",
+   "cam": "cam_S01",
    "f0": 113,
    "f1": 272,
    "line": "The country had closed every monastery, so he had no home, no bed and no soup.",
@@ -71,7 +71,7 @@
   },
   {
    "shot": "S03",
-   "cam": "cam_J1",
+   "cam": "cam_S01",
    "f0": 272,
    "f1": 347,
    "line": "The country had closed every monastery, so he had no home, no bed and no soup.",
@@ -101,7 +101,7 @@
   },
   {
    "shot": "S04",
-   "cam": "cam_J1",
+   "cam": "cam_S01",
    "f0": 347,
    "f1": 401,
    "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
@@ -121,7 +121,7 @@
   },
   {
    "shot": "S05",
-   "cam": "cam_J1",
+   "cam": "cam_S01",
    "f0": 401,
    "f1": 467,
    "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
@@ -142,7 +142,7 @@
   },
   {
    "shot": "S06",
-   "cam": "cam_J2",
+   "cam": "cam_S06",
    "f0": 467,
    "f1": 527,
    "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
@@ -174,7 +174,7 @@
   },
   {
    "shot": "S07",
-   "cam": "cam_J2",
+   "cam": "cam_S06",
    "f0": 527,
    "f1": 583,
    "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
@@ -201,7 +201,7 @@
   },
   {
    "shot": "S08",
-   "cam": "cam_J2",
+   "cam": "cam_S06",
    "f0": 583,
    "f1": 671,
    "line": "The shop man laughed so hard his belly shook.",
@@ -226,7 +226,7 @@
   },
   {
    "shot": "S09",
-   "cam": "cam_J2",
+   "cam": "cam_S06",
    "f0": 671,
    "f1": 749,
    "line": "\"Sweets? From a monk? Nobody will buy that.\"",
@@ -247,7 +247,7 @@
   },
   {
    "shot": "S10",
-   "cam": "cam_J3",
+   "cam": "cam_S10",
    "f0": 749,
    "f1": 888,
    "line": "The monk baked anyway, tiny cups of crispy pastry with yellow cream inside and black spots on top.",
@@ -269,7 +269,7 @@
   },
   {
    "shot": "S11",
-   "cam": "cam_J3",
+   "cam": "cam_S10",
    "f0": 888,
    "f1": 931,
    "line": "The monk baked anyway, tiny cups of crispy pastry with yellow cream inside and black spots on top.",
@@ -297,7 +297,7 @@
   },
   {
    "shot": "S12",
-   "cam": "cam_J4",
+   "cam": "cam_S12",
    "f0": 931,
    "f1": 1002,
    "line": "On the first day, people walked right past, and the shop man took one look and said, \"Burnt.\"",
@@ -323,7 +323,7 @@
   },
   {
    "shot": "S13",
-   "cam": "cam_J4i",
+   "cam": "cam_S13",
    "f0": 1002,
    "f1": 1078,
    "line": "On the first day, people walked right past, and the shop man took one look and said, \"Burnt.\"",
@@ -343,7 +343,7 @@
   },
   {
    "shot": "S14",
-   "cam": "cam_J4",
+   "cam": "cam_S12",
    "f0": 1078,
    "f1": 1121,
    "line": "On the second day, a little boy took one bite and ran home to fetch his whole family.",
@@ -371,7 +371,7 @@
   },
   {
    "shot": "S15",
-   "cam": "cam_J4i",
+   "cam": "cam_S13",
    "f0": 1121,
    "f1": 1151,
    "line": "On the second day, a little boy took one bite and ran home to fetch his whole family.",
@@ -391,7 +391,7 @@
   },
   {
    "shot": "S16",
-   "cam": "cam_J4",
+   "cam": "cam_S12",
    "f0": 1151,
    "f1": 1211,
    "line": "On the second day, a little boy took one bite and ran home to fetch his whole family.",
@@ -423,7 +423,7 @@
   },
   {
    "shot": "S17",
-   "cam": "cam_J4",
+   "cam": "cam_S12",
    "f0": 1211,
    "f1": 1307,
    "line": "On the third day, the line went out the door and down the street, and the shop man stopped laughing.",
@@ -446,7 +446,7 @@
   },
   {
    "shot": "S18",
-   "cam": "cam_J4",
+   "cam": "cam_S12",
    "f0": 1307,
    "f1": 1357,
    "line": "On the third day, the line went out the door and down the street, and the shop man stopped laughing.",
@@ -466,7 +466,7 @@
   },
   {
    "shot": "S19",
-   "cam": "cam_J5",
+   "cam": "cam_S19",
    "f0": 1357,
    "f1": 1399,
    "line": "He built big hot ovens and hid the recipe in a locked room where only a few bakers were allowed.",
@@ -498,7 +498,7 @@
   },
   {
    "shot": "S20",
-   "cam": "cam_J5",
+   "cam": "cam_S19",
    "f0": 1399,
    "f1": 1509,
    "line": "He built big hot ovens and hid the recipe in a locked room where only a few bakers were allowed.",
@@ -531,7 +531,7 @@
   },
   {
    "shot": "S21",
-   "cam": "cam_J6",
+   "cam": "cam_S21",
    "f0": 1509,
    "f1": 1585,
    "line": "You see, the monk was never just selling sweets, he was selling the custard tart that Lisbon still lines up for today.",
@@ -545,7 +545,7 @@
   },
   {
    "shot": "S22",
-   "cam": "cam_J7",
+   "cam": "cam_S22",
    "f0": 1585,
    "f1": 1697,
    "line": "You see, the monk was never just selling sweets, he was selling the custard tart that Lisbon still lines up for today.",
@@ -567,7 +567,7 @@
   },
   {
    "shot": "S23",
-   "cam": "cam_J7",
+   "cam": "cam_S22",
    "f0": 1697,
    "f1": 1799,
    "line": "Almost two hundred years later, the recipe is still a secret, still made by hand, and still burnt on top.",
@@ -592,7 +592,7 @@
   },
   {
    "shot": "S24",
-   "cam": "cam_J7",
+   "cam": "cam_S22",
    "f0": 1799,
    "f1": 1876,
    "line": "Almost two hundred years later, the recipe is still a secret, still made by hand, and still burnt on top.",
@@ -625,7 +625,7 @@
   },
   {
    "shot": "S25",
-   "cam": "cam_J8",
+   "cam": "cam_S25",
    "f0": 1876,
    "f1": 1975,
    "line": "And the shop man never laughed at a monk again.",

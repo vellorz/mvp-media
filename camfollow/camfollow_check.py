@@ -93,6 +93,26 @@ for s in plan["shots"]:
         sc.frame_set(c["f"]); l0 = cam.data.lens; sc.frame_set(c["f"] + c.get("frames", 10)); l1 = cam.data.lens
         ok = l1 / l0 >= 1.4 or l0 / l1 >= 1.4; ok_all &= ok
         rep["crashes"].append({"shot": s["shot"], "f": c["f"], "lens_ratio": round(l1 / l0, 2), "PASS": ok})
+# continuity across "move" joins (one camera per journey, no cut): the camera's per-frame change at the join must look
+# like its neighbours (no snap back of a follow/crash offset). Fails if the join step is > 3x the median of the 6
+# surrounding steps and > 0.5 % of the frame in screen terms (lens ratio or view-direction angle).
+import math
+rep["joins"] = []
+for i, s in enumerate(plan["shots"]):
+    if s.get("join_in") != "move" or i == 0: continue
+    cam = bpy.data.objects[s["cam"]]; f = s["f0"]; st = {}
+    for g in range(f - 4, f + 4):
+        sc.frame_set(g); m = cam.matrix_world.copy(); st[g] = (m.translation.copy(), m.to_3x3().col[2].normalized(), cam.data.lens)
+    def step(g):
+        a, b = st[g - 1], st[g]
+        ang = math.acos(max(-1.0, min(1.0, a[1].dot(b[1])))); zl = abs(b[2] / a[2] - 1)
+        return ang / math.radians(40) + zl + (b[0] - a[0]).length / 20
+    steps = {g: step(g) for g in range(f - 3, f + 4)}
+    around = sorted(v for g, v in steps.items() if g != f); med = around[len(around) // 2]
+    ok = not (steps[f] > 3 * max(med, 1e-6) and steps[f] > 0.005); ok_all &= ok
+    rep["joins"].append({"shot": s["shot"], "cam": s["cam"], "f": f, "step": round(steps[f], 4), "median_around": round(med, 4), "PASS": ok})
+for j in rep["joins"]:
+    print(f"  {j['shot']:6s} move join f{j['f']} on {j['cam']}: step {j['step']} vs median {j['median_around']}  {'PASS' if j['PASS'] else 'FAIL (camera jumps at a no-cut join)'}")
 bpy.data.objects.remove(bpy.data.objects["_camfollow_frozen"]) if "_camfollow_frozen" in bpy.data.objects else None
 for w in rep["windows"]:
     print(f"  {w['shot']:6s} {w['subject']:22s} f{w['f0']}-{w['f1']} {str(w['class']):8s} follow {w['follow_ratio']:5.2f} zoom {w['zoom_pct']:6.1f}% in-frame {w['in_frame']:.2f} pops {len(w['pops'])}  {'PASS' if w['PASS'] else 'FAIL'}")

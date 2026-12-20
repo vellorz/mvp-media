@@ -8,7 +8,7 @@ or call follow()/crash() directly.
 What it does (all keys land on the camera's delta_location / delta_rotation_euler / lens, so the shot's own
 hand-keyed camera path is kept and composes underneath; nothing jumps when a window starts or ends):
   follow(cam, subject, f0, f1, cls)  : while the subject travels (walk, run, carry, thrown, fall, vehicle, creep ...),
-      the camera trucks (or pans/tilts for 'aim' classes) with it by the class's track share, with a short lag, plus the
+      the camera trucks (or pans/tilts for 'aim' classes) with it by the class's track share, starting before the action (Rick lead), plus the
       class's eased push/pull. It eases in over RAMP frames and lands on the reached framing (holds that offset to the
       shot's end, never snaps back: guide 2271, camrick v9 jump).
   crash(cam, f, scale, frames)       : a snap crash zoom (lens x scale in `frames`, snap-start ease, G148), for
@@ -27,6 +27,9 @@ from mathutils import Vector
 
 GUARD = 0.72      # subject centre stays inside 72 % of the half-frame (rule: subject never leaves a follow shot)
 GUARD_LEAD = 0.30 # ...and inside 30 % on the side it travels toward: lead room ahead of the subject (INFERRED framing)
+LEAD = 26         # frames the follow starts before the action (Rick median pan start -26 f, track Q Q2, 35 videos)
+PRE = 0.15        # share of the early travel the camera covers before the action starts (INFERRED)
+LOOK = 4          # look-ahead frames once the action runs
 RAMP = 6          # frames to ease the follow in (Rick enters moving; G148 snap-start allowed)
 CLASS = {
     #           track share, push (+closer / -pull, fraction of subject distance), lag f, mode,   ease
@@ -80,29 +83,39 @@ def _centre(o):
     return (lo + hi) / 2
 
 
-def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=None, lag=None, mode=None):
-    """Key the camera to follow `subject` (object or name) from f0 to f1; hold the reached framing to shot_end."""
+def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=None, lag=None, mode=None, lead=None, shot_start=None):
+    """Key the camera to follow `subject` (object or name) from f0 to f1; hold the reached framing to shot_end.
+    Rick's camera is already moving when the action starts (track Q, Q2 on 35 videos: median pan start -26 f before
+    the action): the follow starts `lead` frames early (capped at 40 % of the window and at the shot start) with a
+    small pre-roll toward where the action is heading, so the subject moves INTO a frame that is already travelling."""
     sc = bpy.context.scene
     cam = bpy.data.objects[cam] if isinstance(cam, str) else cam
     subject = bpy.data.objects[subject] if isinstance(subject, str) else subject
     p = dict(CLASS[cls]); p.update({k: v for k, v in dict(track=track, push=push, lag=lag, mode=mode).items() if v is not None})
     shot_end = shot_end or f1
+    L = int(min(LEAD if lead is None else lead, 0.4 * (f1 - f0)))
+    fa = max(shot_start if shot_start is not None else f0 - L, f0 - L)
     keep = sc.frame_current
     B, S = {}, {}
     TAN = {}
-    for f in range(f0, shot_end + 1):
+    for f in range(fa, shot_end + 1):
         sc.frame_set(f); B[f] = cam.matrix_world.copy(); S[f] = _centre(subject)
         vf = cam.data.view_frame(scene=sc); TAN[f] = (max(abs(v.x) for v in vf) / abs(vf[0].z), max(abs(v.y) for v in vf) / abs(vf[0].z))
-    s0 = S[f0]; dist0 = max(0.3, (s0 - B[f0].translation).length)
+    fs0 = f0; s0 = S[fs0]; dist0 = max(0.3, (s0 - B[fs0].translation).length)
+    early = S[min(fs0 + max(L, 6), f1)] - s0             # where the action is heading
     lagged = Vector((0, 0, 0)); aim = [0.0, 0.0]; dloc = {}; drot = {}
+    f0 = fa
     for f in range(f0, shot_end + 1):
         ff = min(f, f1)
         w = _ease((f - f0) / max(1, RAMP), "inout")
-        d = S[ff] - s0
+        # pre-roll: from fa the camera already eases PRE of the early travel toward the action (Rick: moving before
+        # the action starts), held after the action starts (it becomes lead room); then follow with a short look-ahead
+        pre = early * PRE * _ease((f - fa) / max(1, fs0 - fa), "inout")
+        d = pre + ((S[min(f + LOOK, shot_end)] - s0) if f >= fs0 else Vector((0, 0, 0)))
         a = 1.0 if p["lag"] <= 0 else 1 - math.exp(-1.0 / p["lag"])
         lagged = lagged + (d - lagged) * a if f <= f1 else lagged
         R = B[f].to_3x3(); right = R.col[0].normalized(); up = R.col[1].normalized(); fwd = -R.col[2].normalized()
-        u = _ease((ff - f0) / max(1, f1 - f0), p["ease"])
+        u = _ease((ff - fs0) / max(1, f1 - fs0), p["ease"])   # the push runs with the action itself
         off = fwd * (p["push"] * dist0 * u)
         if p["mode"] == "truck":
             off += (right * lagged.dot(right) + up * lagged.dot(up)) * p["track"] * w
@@ -110,10 +123,11 @@ def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=Non
             Bi = B[f].inverted(); c = Bi @ (s0 + lagged); c0 = Bi @ s0; ca = R.transposed() @ (S[ff] - (B[f].translation + off))
             ah = lambda q: math.atan2(q.x, -q.z); av = lambda q: math.atan2(q.y, -q.z)
             P = [(ah(c) - ah(c0)) * p["track"] * w, (av(c) - av(c0)) * p["track"] * w]
-            ex = []; c0a = R.transposed() @ (s0 - (B[f].translation + off))
-            for k, ang, ang0 in ((0, ah(ca), ah(c0a)), (1, av(ca), av(c0a))):
+            ex = []
+            ce = Bi @ (s0 + early); tdir = (ah(ce) - ah(c0), av(ce) - av(c0))      # which way the action travels on screen
+            for k, ang in ((0, ah(ca)), (1, av(ca))):
                 after = ang - P[k]
-                ahead = (after - ang0) * after > 0 and abs(ang - ang0) > 1e-3     # subject is on the side it travels to
+                ahead = after * tdir[k] > 0 and abs(tdir[k]) > 1e-3                # subject sits on the side it travels to
                 A = math.atan((GUARD_LEAD if ahead else GUARD) * TAN[f][k])
                 ex.append(after - math.copysign(A, after) if abs(after) > A else 0.0)
             drot[f] = [P[0], P[1], ex[0], ex[1]]
@@ -146,6 +160,16 @@ def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=Non
             win = [E[g] for g in range(f - 4, f + 5) if g in E]
             eh = sum(x[0] for x in win) / len(win); ev = sum(x[1] for x in win) / len(win)
             drot[f] = (-(drot[f][0] + eh), drot[f][1] + ev)      # stored as (delta z pan, delta x tilt)
+    # final smoothing (9-f box, ends held): the follow, the look-ahead clamp and the guard all add corners; Rick's
+    # follows are eased, and camfollow_check fails any frame-to-frame jump in screen velocity
+    def _smooth(seq, n=4):
+        fs_ = sorted(seq); out = {}
+        for f in fs_:
+            win = [seq[g] for g in range(f - n, f + n + 1) if g in seq] or [seq[f]]
+            out[f] = tuple(sum(x[i] for x in win) / len(win) for i in range(len(seq[f])))
+        return out
+    if drot: drot = _smooth({f: tuple(v) for f, v in drot.items()})
+    if dloc: dloc = {f: Vector(v) for f, v in _smooth({f: tuple(v) for f, v in dloc.items()}).items()}
     # snapshot the existing deltas first (earlier windows), then write base + this window's offset
     L0 = {f: [_val(cam, "delta_location", i, f) for i in range(3)] for f in dloc}
     R0 = {f: [_val(cam, "delta_rotation_euler", i, f) for i in (0, 2)] for f in drot}
@@ -234,7 +258,7 @@ def chain(cam, f0, f1, skip=(), seed=0, move=18, hold=3, zoom_pf=1.25, pan_pf=0.
 
 
 def apply_plan(plan):
-    """plan = {"shots": [{"shot", "cam", "f0", "f1", "line", "follow": [{"subject","f0","f1","class", opt track/push/lag/mode}],
+    """plan = {"shots": [{"shot", "cam", "f0", "f1", "line", "follow": [{"subject","f0","f1","class", opt track/push/lag/mode/lead}],
                           "crash": [{"f","scale","frames"}], opt "chain": false,
                           opt "nochain": [[f0, f1], ...] (frames the shot's own keyed move owns, e.g. the poster pull),
                           opt "whip_in": {"dir": 1|-1, "frames": 5, "deg": 35} (whip join from the previous shot)}]}
@@ -243,6 +267,10 @@ def apply_plan(plan):
     names = plan.get("subjects", {})          # role -> Blender object name, filled in by the shot builder
     plan = {"shots": [dict(s, follow=[dict(fw, subject=names.get(fw["subject"], fw["subject"])) for fw in s.get("follow", [])])
                       for s in plan["shots"]]}
+    # one camera per journey: beats joined by "move" share a camera, so every offset (follow, crash) is held to the
+    # camera's LAST frame, not the beat's, or the next beat would snap back (camera continuity across move joins)
+    cam_end = {}
+    for s in plan["shots"]: cam_end[s["cam"]] = max(cam_end.get(s["cam"], 0), s["f1"])
     done = []
     for i, s in enumerate(plan["shots"]):
         if s.get("chain", True):
@@ -250,11 +278,11 @@ def apply_plan(plan):
                               skip=[(fw["f0"], fw["f1"]) for fw in s.get("follow", [])] + [tuple(w) for w in s.get("nochain", [])]))
     for i, s in enumerate(plan["shots"]):
         for fw in s.get("follow", []):
-            done.append(follow(s["cam"], fw["subject"], fw["f0"], fw["f1"], fw.get("class", "walk"), shot_end=s["f1"],
-                               **{k: fw[k] for k in ("track", "push", "lag", "mode") if k in fw}))
+            done.append(follow(s["cam"], fw["subject"], fw["f0"], fw["f1"], fw.get("class", "walk"), shot_end=cam_end[s["cam"]],
+                               shot_start=s["f0"], **{k: fw[k] for k in ("track", "push", "lag", "mode", "lead") if k in fw}))
         if s.get("whip_in") and i > 0:
-            pv = plan["shots"][i - 1]
+            pv = plan["shots"][i - 1]      # across journeys: two cameras; inside a journey: the same camera whips
             done.append(whip(pv["cam"], s["f0"], s["cam"], s["whip_in"].get("dir", 1), s["whip_in"].get("frames", 5), s["whip_in"].get("deg", 35.0)))
         for c in s.get("crash", []):
-            done.append(crash(s["cam"], c["f"], c.get("scale", 2.0), c.get("frames", 10), until=s["f1"]))
+            done.append(crash(s["cam"], c["f"], c.get("scale", 2.0), c.get("frames", 10), until=cam_end[s["cam"]]))
     return done

@@ -8,7 +8,7 @@ Rick basis (numbers: rickfollow.py on 7 cloud Rick videos, camfollow/rick7/; 35-
   camera moving 71-90 % of frames (median 75) -> every shot gets the eased move chain unless its own keyed move owns it;
   crash-zoom events 15-34 /min (median 24) -> ~27 in a 67 s video: 11 planned below + chain snaps (45 % of chain pushes);
   follow share 0.67-0.91 of subject travel -> every narrated movement is followed; incidental extras are not;
-  whip joins 5.6-15 /min (track Q) -> ~11/min: every location change, then every other join;
+  joins from the lead's journeys: one camera per journey, whips where join_in = whip (Rick 1.8..12.8 /min, median 7.4, 35 videos);
   lateral follows are pans/tilts, not trucks (CAM2: Rick's lateral moves are mostly rotations) -> S08 'truck' becomes a pan.
 """
 import json, re, sys
@@ -66,14 +66,15 @@ for sid in ids:
                   "follow": [dict({"subject": r, "f0": fr(a), "f1": fr(b), "class": c}, **x) for r, a, b, c, x in fol],
                   "crash": [{"f": fr(u), "scale": sc, "frames": k} for u, sc, k in cr],
                   "nochain": [[fr(a), fr(b)] for a, b in noch], "note": note})
-# whip joins (track Q: Rick 5.6-15 whips/min, median ~11): every location change first, then every other join, to ~11/min
-mins0 = (max(SP[i]["f1"] for i in ids) - min(SP[i]["f0"] for i in ids)) / 30 / 60; target = round(11 * mins0)
-loc_change = [k for k in range(1, len(ids)) if SP[ids[k]]["loc"] != SP[ids[k - 1]]["loc"]]
-others = list(range(2, len(ids), 2))
-picks = loc_change + [k for k in others if k not in loc_change]
-picks = [k for k in picks if "dissolve" not in SP[ids[k]].get("camera", "").lower()]   # the lead's dissolves stay dissolves
-for n_, k in enumerate(sorted(picks[:target])):
-    shots[k]["whip_in"] = {"dir": 1 if n_ % 2 == 0 else -1, "frames": 5, "deg": 35}
+# joins come from the lead's shotplan (journey + join_in): one camera per journey (cam_J1..), "move" = same camera, no
+# cut; "whip" = whip join (across journeys: two cameras; inside a journey: the journey camera whips); cut/dissolve = as is
+for n_, k in enumerate(range(len(ids))):
+    s = SP[ids[k]]; shots[k]["journey"] = s.get("journey"); shots[k]["join_in"] = s.get("join_in")
+    if s.get("journey"): shots[k]["cam"] = "cam_" + s["journey"]
+nw = 0
+for k in range(1, len(ids)):
+    if SP[ids[k]].get("join_in") == "whip":
+        shots[k]["whip_in"] = {"dir": 1 if nw % 2 == 0 else -1, "frames": 5, "deg": 35}; nw += 1
 mins = (max(SP[i]["f1"] for i in ids) - min(SP[i]["f0"] for i in ids)) / 30 / 60
 plan = {"_doc": __doc__.strip().splitlines()[0], "subjects": {}, "shots": shots,
         "_budget": {"planned_crashes": sum(len(s["crash"]) for s in shots), "minutes": round(mins, 2),

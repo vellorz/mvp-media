@@ -1,0 +1,42 @@
+{
+ "shots": [
+  {
+   "shot": "K1",
+   "cam": "cam_K1",
+   "f0": 1,
+   "f1": 120,
+   "line": "The postman marches across the square.",
+   "follow": [
+    {
+     "subject": "walker",
+     "f0": 20,
+     "f1": 110,
+     "class": "walk"
+    }
+   ]
+  },
+  {
+   "shot": "K2",
+   "cam": "cam_K1",
+   "f0": 121,
+   "f1": 240,
+   "line": "He throws the parcel over the fence. Bang!",
+   "follow": [
+    {
+     "subject": "parcel",
+     "f0": 140,
+     "f1": 180,
+     "class": "thrown"
+    }
+   ],
+   "crash": [
+    {
+     "f": 200,
+     "scale": 2.2,
+     "frames": 9
+    }
+   ],
+   "join_in": "move"
+  }
+ ]
+}

@@ -78,6 +78,12 @@ plan = {"shots": [
 json.dump(plan, open(os.path.join(out, "camplan.json"), "w"), indent=1)
 if mode == "after":
     print(cf.apply_plan(plan))
+if mode == "journey":   # one camera for both beats, joined by "move" (no cut): continuity test for journey plans
+    plan["shots"][1]["cam"] = "cam_K1"; plan["shots"][1]["join_in"] = "move"
+    for m in list(sc.timeline_markers):
+        if m.name == "K2": sc.timeline_markers.remove(m)
+    json.dump(plan, open(os.path.join(out, "camplan_journey.json"), "w"), indent=1)
+    print(cf.apply_plan(plan))
 if mode == "chain":   # the eased move chain alone (no follows, no crash): calibrates per-shot motion vs Rick
     print(cf.apply_plan({"shots": [dict(s, follow=[], crash=[]) for s in plan["shots"]]}))
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, f"{mode}.blend"))

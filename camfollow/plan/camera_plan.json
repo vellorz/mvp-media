@@ -8,7 +8,7 @@
  "shots": [
   {
    "shot": "S01",
-   "cam": "cam_S01",
+   "cam": "cam_J1",
    "f0": 0,
    "f1": 113,
    "line": "One morning, soldiers slammed the big monastery gate shut, and a monk was left in the street with nothing but a wooden spoon.",
@@ -38,11 +38,13 @@
     }
    ],
    "nochain": [],
-   "note": "push following the gate swing, crash on the slam (G162 startle: always a move); then tilt down with the key into the lock (guide 842)"
+   "note": "push following the gate swing, crash on the slam (G162 startle: always a move); then tilt down with the key into the lock (guide 842)",
+   "journey": "J1",
+   "join_in": "start"
   },
   {
    "shot": "S02",
-   "cam": "cam_S02",
+   "cam": "cam_J1",
    "f0": 113,
    "f1": 272,
    "line": "The country had closed every monastery, so he had no home, no bed and no soup.",
@@ -63,11 +65,13 @@
     }
    ],
    "nochain": [],
-   "note": "slow pull reveal on the monk (chain), snap push on his blink; then pan follows the soldiers marching off (5.3 s shot: three beats)"
+   "note": "slow pull reveal on the monk (chain), snap push on his blink; then pan follows the soldiers marching off (5.3 s shot: three beats)",
+   "journey": "J1",
+   "join_in": "move"
   },
   {
    "shot": "S03",
-   "cam": "cam_S03",
+   "cam": "cam_J1",
    "f0": 272,
    "f1": 347,
    "line": "The country had closed every monastery, so he had no home, no bed and no soup.",
@@ -92,15 +96,12 @@
    ],
    "nochain": [],
    "note": "3 snap punch-ins on No/No/No (land on each word)",
-   "whip_in": {
-    "dir": 1,
-    "frames": 5,
-    "deg": 35
-   }
+   "journey": "J1",
+   "join_in": "move"
   },
   {
    "shot": "S04",
-   "cam": "cam_S04",
+   "cam": "cam_J1",
    "f0": 347,
    "f1": 401,
    "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
@@ -114,11 +115,13 @@
     }
    ],
    "nochain": [],
-   "note": "push-in to the head, snap on the tap"
+   "note": "push-in to the head, snap on the tap",
+   "journey": "J1",
+   "join_in": "move"
   },
   {
    "shot": "S05",
-   "cam": "cam_S05",
+   "cam": "cam_J1",
    "f0": 401,
    "f1": 467,
    "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
@@ -134,15 +137,12 @@
    "crash": [],
    "nochain": [],
    "note": "dive into the robe pocket = G162 reach push +30 %",
-   "whip_in": {
-    "dir": -1,
-    "frames": 5,
-    "deg": 35
-   }
+   "journey": "J1",
+   "join_in": "move"
   },
   {
    "shot": "S06",
-   "cam": "cam_S06",
+   "cam": "cam_J2",
    "f0": 467,
    "f1": 527,
    "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
@@ -164,6 +164,8 @@
     ]
    ],
    "note": "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 10 % push",
+   "journey": "J2",
+   "join_in": "whip",
    "whip_in": {
     "dir": 1,
     "frames": 5,
@@ -172,7 +174,7 @@
   },
   {
    "shot": "S07",
-   "cam": "cam_S07",
+   "cam": "cam_J2",
    "f0": 527,
    "f1": 583,
    "line": "So he walked to the sugar shop by the river, knocked, and said, \"I can bake.\"",
@@ -194,15 +196,12 @@
    ],
    "nochain": [],
    "note": "snap push on the first knock; then pan to the opening door",
-   "whip_in": {
-    "dir": -1,
-    "frames": 5,
-    "deg": 35
-   }
+   "journey": "J2",
+   "join_in": "move"
   },
   {
    "shot": "S08",
-   "cam": "cam_S08",
+   "cam": "cam_J2",
    "f0": 583,
    "f1": 671,
    "line": "The shop man laughed so hard his belly shook.",
@@ -216,11 +215,18 @@
     }
    ],
    "nochain": [],
-   "note": "crash zoom on the laugh"
+   "note": "crash zoom on the laugh",
+   "journey": "J2",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   }
   },
   {
    "shot": "S09",
-   "cam": "cam_S09",
+   "cam": "cam_J2",
    "f0": 671,
    "f1": 749,
    "line": "\"Sweets? From a monk? Nobody will buy that.\"",
@@ -236,15 +242,12 @@
    "crash": [],
    "nochain": [],
    "note": "pan along the pointing finger (G162 point)",
-   "whip_in": {
-    "dir": 1,
-    "frames": 5,
-    "deg": 35
-   }
+   "journey": "J2",
+   "join_in": "move"
   },
   {
    "shot": "S10",
-   "cam": "cam_S10",
+   "cam": "cam_J3",
    "f0": 749,
    "f1": 888,
    "line": "The monk baked anyway, tiny cups of crispy pastry with yellow cream inside and black spots on top.",
@@ -261,15 +264,12 @@
    "crash": [],
    "nochain": [],
    "note": "push-in on the sleeve roll (chain); then top-down tilt following the tray of tins",
-   "whip_in": {
-    "dir": -1,
-    "frames": 5,
-    "deg": 35
-   }
+   "journey": "J3",
+   "join_in": "cut"
   },
   {
    "shot": "S11",
-   "cam": "cam_S11",
+   "cam": "cam_J3",
    "f0": 888,
    "f1": 931,
    "line": "The monk baked anyway, tiny cups of crispy pastry with yellow cream inside and black spots on top.",
@@ -292,15 +292,12 @@
    ],
    "nochain": [],
    "note": "dive into the oven mouth (crash), then pull with the tray coming out",
-   "whip_in": {
-    "dir": 1,
-    "frames": 5,
-    "deg": 35
-   }
+   "journey": "J3",
+   "join_in": "move"
   },
   {
    "shot": "S12",
-   "cam": "cam_S12",
+   "cam": "cam_J4",
    "f0": 931,
    "f1": 1002,
    "line": "On the first day, people walked right past, and the shop man took one look and said, \"Burnt.\"",
@@ -316,15 +313,17 @@
    "crash": [],
    "nochain": [],
    "note": "pan follows the passers-by (line says 'walked': must follow)",
+   "journey": "J4",
+   "join_in": "whip",
    "whip_in": {
-    "dir": -1,
+    "dir": 1,
     "frames": 5,
     "deg": 35
    }
   },
   {
    "shot": "S13",
-   "cam": "cam_S13",
+   "cam": "cam_J4i",
    "f0": 1002,
    "f1": 1078,
    "line": "On the first day, people walked right past, and the shop man took one look and said, \"Burnt.\"",
@@ -338,11 +337,13 @@
     }
    ],
    "nochain": [],
-   "note": "snap punch-in on 'Burnt'"
+   "note": "snap punch-in on 'Burnt'",
+   "journey": "J4i",
+   "join_in": "cut"
   },
   {
    "shot": "S14",
-   "cam": "cam_S14",
+   "cam": "cam_J4",
    "f0": 1078,
    "f1": 1121,
    "line": "On the second day, a little boy took one bite and ran home to fetch his whole family.",
@@ -364,11 +365,13 @@
     }
    ],
    "nochain": [],
-   "note": "push following the boy's approach; push to the face on the bite"
+   "note": "push following the boy's approach; push to the face on the bite",
+   "journey": "J4",
+   "join_in": "cut"
   },
   {
    "shot": "S15",
-   "cam": "cam_S15",
+   "cam": "cam_J4i",
    "f0": 1121,
    "f1": 1151,
    "line": "On the second day, a little boy took one bite and ran home to fetch his whole family.",
@@ -382,11 +385,13 @@
     }
    ],
    "nochain": [],
-   "note": "hold, then crash zoom on the huge eyes"
+   "note": "hold, then crash zoom on the huge eyes",
+   "journey": "J4i",
+   "join_in": "cut"
   },
   {
    "shot": "S16",
-   "cam": "cam_S16",
+   "cam": "cam_J4",
    "f0": 1151,
    "f1": 1211,
    "line": "On the second day, a little boy took one bite and ran home to fetch his whole family.",
@@ -407,11 +412,18 @@
    ],
    "crash": [],
    "nochain": [],
-   "note": "whip-follow the run off left, then back with the family (line: 'ran home and came back')"
+   "note": "whip-follow the run off left, then back with the family (line: 'ran home and came back')",
+   "journey": "J4",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   }
   },
   {
    "shot": "S17",
-   "cam": "cam_S17",
+   "cam": "cam_J4",
    "f0": 1211,
    "f1": 1307,
    "line": "On the third day, the line went out the door and down the street, and the shop man stopped laughing.",
@@ -428,11 +440,13 @@
    ],
    "crash": [],
    "nochain": [],
-   "note": "crane pull-back following the queue down the street; queue_tracker = an empty the builder keys along the queue"
+   "note": "crane pull-back following the queue down the street; queue_tracker = an empty the builder keys along the queue",
+   "journey": "J4",
+   "join_in": "move"
   },
   {
    "shot": "S18",
-   "cam": "cam_S18",
+   "cam": "cam_J4",
    "f0": 1307,
    "f1": 1357,
    "line": "On the third day, the line went out the door and down the street, and the shop man stopped laughing.",
@@ -446,11 +460,13 @@
     }
    ],
    "nochain": [],
-   "note": "slow push (chain); snap on the face drop"
+   "note": "slow push (chain); snap on the face drop",
+   "journey": "J4",
+   "join_in": "move"
   },
   {
    "shot": "S19",
-   "cam": "cam_S19",
+   "cam": "cam_J5",
    "f0": 1357,
    "f1": 1399,
    "line": "He built big hot ovens and hid the recipe in a locked room where only a few bakers were allowed.",
@@ -477,15 +493,12 @@
    ],
    "nochain": [],
    "note": "follow the wheeled ovens; two snaps on 'Big ones' / 'Hot ones'",
-   "whip_in": {
-    "dir": 1,
-    "frames": 5,
-    "deg": 35
-   }
+   "journey": "J5",
+   "join_in": "cut"
   },
   {
    "shot": "S20",
-   "cam": "cam_S20",
+   "cam": "cam_J5",
    "f0": 1399,
    "f1": 1509,
    "line": "He built big hot ovens and hid the recipe in a locked room where only a few bakers were allowed.",
@@ -508,15 +521,17 @@
    "crash": [],
    "nochain": [],
    "note": "tilt with the key into the lock; then pan following the bakers in",
+   "journey": "J5",
+   "join_in": "whip",
    "whip_in": {
-    "dir": -1,
+    "dir": 1,
     "frames": 5,
     "deg": 35
    }
   },
   {
    "shot": "S21",
-   "cam": "cam_S21",
+   "cam": "cam_J6",
    "f0": 1509,
    "f1": 1585,
    "line": "You see, the monk was never just selling sweets, he was selling the custard tart that Lisbon still lines up for today.",
@@ -525,15 +540,12 @@
    "crash": [],
    "nochain": [],
    "note": "slow push (chain); turn beat",
-   "whip_in": {
-    "dir": 1,
-    "frames": 5,
-    "deg": 35
-   }
+   "journey": "J6",
+   "join_in": "cut"
   },
   {
    "shot": "S22",
-   "cam": "cam_S22",
+   "cam": "cam_J7",
    "f0": 1585,
    "f1": 1697,
    "line": "You see, the monk was never just selling sweets, he was selling the custard tart that Lisbon still lines up for today.",
@@ -549,11 +561,13 @@
    ],
    "crash": [],
    "nochain": [],
-   "note": "dissolve in, push down the modern queue, pan with the passing tram"
+   "note": "dissolve in, push down the modern queue, pan with the passing tram",
+   "journey": "J7",
+   "join_in": "dissolve"
   },
   {
    "shot": "S23",
-   "cam": "cam_S23",
+   "cam": "cam_J7",
    "f0": 1697,
    "f1": 1799,
    "line": "Almost two hundred years later, the recipe is still a secret, still made by hand, and still burnt on top.",
@@ -567,11 +581,18 @@
     }
    ],
    "nochain": [],
-   "note": "dive toward the private door (crash)"
+   "note": "dive toward the private door (crash)",
+   "journey": "J7",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": -1,
+    "frames": 5,
+    "deg": 35
+   }
   },
   {
    "shot": "S24",
-   "cam": "cam_S24",
+   "cam": "cam_J7",
    "f0": 1799,
    "f1": 1876,
    "line": "Almost two hundred years later, the recipe is still a secret, still made by hand, and still burnt on top.",
@@ -593,11 +614,18 @@
     }
    ],
    "nochain": [],
-   "note": "tilt along the tins; tray out; snap punch-in on the callback"
+   "note": "tilt along the tins; tray out; snap punch-in on the callback",
+   "journey": "J7",
+   "join_in": "whip",
+   "whip_in": {
+    "dir": 1,
+    "frames": 5,
+    "deg": 35
+   }
   },
   {
    "shot": "S25",
-   "cam": "cam_S25",
+   "cam": "cam_J8",
    "f0": 1876,
    "f1": 1975,
    "line": "And the shop man never laughed at a monk again.",
@@ -618,6 +646,8 @@
     ]
    ],
    "note": "follow the monk walking in; then the builder's own keyed pull to the framed poster owns 40-100 % (whole poster + border in frame for the last >= 30 f)",
+   "journey": "J8",
+   "join_in": "whip",
    "whip_in": {
     "dir": -1,
     "frames": 5,
@@ -630,7 +660,7 @@
   "minutes": 1.1,
   "planned_crashes_per_min": 15.5,
   "follow_windows": 20,
-  "whips": 12,
+  "whips": 8,
   "rick_crash_band_per_min": "35 Rick videos: p10..p90 6.3..26.9, median 16.7; chain snaps (30 % of chain pushes) add the rest"
  }
 }

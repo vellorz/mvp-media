@@ -9,9 +9,9 @@ grips are keyed last, after every pass that moves a body):
                 sits OVER the edge, never inside the prop
 Only the hand target empties (<ch>_h3<side>) are re-keyed (LINEAR, per frame); arm bend points (_b3, _b3b) follow by the same
 world delta x .5 so the arm keeps its shape. Contacts must come from blcollide.py --contacts on THIS blend.
-  blender -b X.blend -P gripfix.py -- CONTACTS.json OUT.blend    env REACH (4), REL (3), SHOTS, GRIPFIX=0 off
+  blender -b X.blend -P gripfix.py -- CONTACTS.json OUT.blend    env REACH (unset = per-grab 4-8 f, Rick Q5), REL (unset = 2-6 f), SHOTS, GRIPFIX=0 off
 """
-import bpy, sys, os, json, math, re
+import bpy, sys, os, json, math, re, random, zlib
 from mathutils import Vector, Matrix
 a = sys.argv[sys.argv.index('--') + 1:]; CJ, OUT = a[0], a[1]
 E = os.environ.get; O = bpy.data.objects; sc = bpy.context.scene
@@ -43,17 +43,20 @@ for e in eps:
     for f in range(e['a'], e['b'] + 1):
         m = T.get(f, {}).get('M', {}).get(tg)
         if m: want[f] = M4(m) @ loc
-    # visible reach: ease in from the pose REACH f earlier
-    pre = f0 - REACH
+    # visible reach: ease in from the pose R f earlier. Rick (Q5 Dec 20, n=8, 6/6 videos): reach 4-8 f, median 5.5; release 2-6 f
+    # (M-A2 also saw 1-f snap releases). Each grab draws its own length (seeded per character+frame) so timings never repeat (Q9a).
+    rr = random.Random(zlib.crc32(('grip%s%s%d' % (ch, sd, f0)).encode()))
+    RCH = REACH if E('REACH') else rr.choice([4, 5, 5, 6, 6, 7, 8]); RL = REL if E('REL') else rr.choice([2, 3, 3, 4, 5, 6])
+    pre = f0 - RCH
     if pre in T and f0 in want:
         p0 = Vector(T[pre]['c'])
         for i, f in enumerate(range(pre + 1, f0)):
-            want.setdefault(f, arc(p0, want[f0], (i + 1) / REACH, q_above(p0, want[f0])))
-    post = e['b'] + REL
+            want.setdefault(f, arc(p0, want[f0], (i + 1) / RCH, q_above(p0, want[f0])))
+    post = e['b'] + RL
     if post in T and e['b'] in want:
         p1 = Vector(T[post]['c'])
         for i, f in enumerate(range(e['b'] + 1, post)):
-            want.setdefault(f, arc(want[e['b']], p1, (i + 1) / REL, True))
+            want.setdefault(f, arc(want[e['b']], p1, (i + 1) / RL, True))
 for x in faults:
     if x['kind'] == 'POP' and 'spike' in x['what']:
         ch, sd, f = x['ch'], x['side'], x['f']; T = tracks[(ch, sd)]
@@ -114,6 +117,6 @@ if E('GRIPFIX', '1') != '0' and W:
                 xf = fcs(x)
                 for i in range(3): kin(xf[i], f, xl[i])
         for c in hf: c.update()
-        log.append('%s hand%s re-keyed %d frames (holds world-locked, reach %d f, release %d f)' % (ch, sd, len(want), REACH, REL))
+        log.append('%s hand%s re-keyed %d frames (holds world-locked, reach/release per grab 4-8 / 2-6 f)' % (ch, sd, len(want)))
 for l in log: print('GRIPFIX', l)
 sc['gripfix'] = json.dumps(log); sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=OUT); print('GRIPFIX_OK', OUT)

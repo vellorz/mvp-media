@@ -99,7 +99,8 @@ for x in soft:
 dropped = len(soft) - len(keep2); soft = keep2
 W = {}; EDGE = {}
 for x in sorted(soft, key=lambda x: (x['ch'], x['sd'], x['f'])):
-    pr = prof(x['ch']); d = max(3, pr['dur'] + pr['r'].randint(-2, 2)); g_e = pr['r'].uniform(.75, 1.35); f = x['f']; B = BASE[(x['ch'], x['sd'])]
+    pr = prof(x['ch']); pr['r'] = random.Random(zlib.crc32(('snapT%s%s%d' % (x['ch'], x['sd'], x['f'])).encode()))  # per-character base, per-move jitter
+    d = max(3, pr['dur'] + pr['r'].randint(-2, 2)); g_e = pr['r'].uniform(.75, 1.35); f = x['f']; B = BASE[(x['ch'], x['sd'])]
     w = W.setdefault((x['ch'], x['sd']), {}); ed = EDGE.setdefault((x['ch'], x['sd']), set())
     s0 = f - d
     while s0 not in B and s0 < f - 1: s0 += 1
@@ -108,7 +109,7 @@ for x in sorted(soft, key=lambda x: (x['ch'], x['sd'], x['f'])):
     for i in range(1, f - s0 + 1):
         u = (i / (f - s0)) ** g_e; e = u * u * (3 - 2 * u); g = s0 + i
         w[g] = pa.lerp(p1 + ov, e)   # the arc replaces base motion inside the window
-    st = pr['settle']
+    st = max(2, pr['settle'] + pr['r'].randint(-1, 1))
     for i in range(1, st + 1):
         g = f + i
         if g in B: w[g] = (B[f] + ov).lerp(B[g], i / st)

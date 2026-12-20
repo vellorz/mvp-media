@@ -248,3 +248,28 @@ def glass_clear(name='st_glass_clear'):
     fr = N.new('ShaderNodeLayerWeight'); fr.inputs['Blend'].default_value = 0.25
     mx = N.new('ShaderNodeMixShader'); L.new(fr.outputs['Fresnel'], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(gl.outputs[0], mx.inputs[2])
     L.new(mx.outputs[0], out.inputs[0]); return m
+
+
+def rick_sky(sun_dir, strength=0.40, hdr_name='kloofendal_48d_partly_cloudy_puresky_2k.hdr', rot_deg=200):
+    """Rick-pop sky (Dec 20): Nishita blue (no sun disc) + HDRI clouds keyed by luminance to white. Replaces the world."""
+    import bpy, math
+    w = bpy.context.scene.world or bpy.data.worlds.new('World'); bpy.context.scene.world = w; w.use_nodes = True
+    N_, L_ = w.node_tree.nodes, w.node_tree.links; N_.clear()
+    out = N_.new('ShaderNodeOutputWorld'); bg = N_.new('ShaderNodeBackground'); L_.new(bg.outputs[0], out.inputs['Surface'])
+    sk = N_.new('ShaderNodeTexSky'); sk.sky_type = 'NISHITA'; sk.sun_disc = False
+    sk.sun_elevation = max(math.asin(max(min(sun_dir.z, 1.0), -1.0)), math.radians(12))
+    sk.sun_rotation = math.atan2(sun_dir.y, sun_dir.x) - math.pi / 2; sk.air_density = 1.0; sk.dust_density = 0.3
+    sc_ = N_.new('ShaderNodeVectorMath'); sc_.operation = 'SCALE'; sc_.inputs['Scale'].default_value = strength; L_.new(sk.outputs['Color'], sc_.inputs[0])
+    col = sc_.outputs['Vector']
+    hdr = os.path.join(PH, 'hdri', hdr_name)
+    if os.path.exists(hdr):
+        tc = N_.new('ShaderNodeTexCoord'); mp = N_.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value[2] = math.radians(rot_deg)
+        env = N_.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(hdr, check_existing=True)
+        L_.new(tc.outputs['Generated'], mp.inputs['Vector']); L_.new(mp.outputs['Vector'], env.inputs['Vector'])
+        bw = N_.new('ShaderNodeRGBToBW'); L_.new(env.outputs['Color'], bw.inputs['Color'])
+        ck = N_.new('ShaderNodeMapRange'); ck.inputs['From Min'].default_value = 0.55; ck.inputs['From Max'].default_value = 1.0
+        L_.new(bw.outputs['Val'], ck.inputs['Value'])
+        mx = N_.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L_.new(ck.outputs['Result'], mx.inputs['Factor'])
+        L_.new(col, mx.inputs[6]); mx.inputs[7].default_value = (0.95, 0.95, 0.95, 1.0); col = mx.outputs[2]
+    L_.new(col, bg.inputs['Color']); bg.inputs['Strength'].default_value = 1.0
+    return w

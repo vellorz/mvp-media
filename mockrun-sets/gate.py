@@ -154,6 +154,7 @@ def build():
     import rickset as RS
     sun_dir = Vector((-0.88, -0.42, 0.26)).normalized()
     RS.sky_grad(zen=(0.07, 0.18, 0.48), hor=(0.95, 0.78, 0.60), strength=1.0, sun_glow=(sun_dir, 0.9))
+    M.rick_sky(sun_dir)   # Rick-pop: Nishita blue + white clouds (replaces the gradient world)
     hdr = os.path.join(M.PH, 'hdri', 'kloofendal_48d_partly_cloudy_puresky_2k.hdr')
     sd = bpy.data.lights.new('GT_sun', 'SUN'); sd.energy = 3.4; sd.color = (1.0, 0.80, 0.58); sd.angle = math.radians(1.0)
     so = bpy.data.objects.new('GT_sun', sd); S.link(so, S.coll('LIGHTS')); so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()

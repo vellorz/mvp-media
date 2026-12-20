@@ -122,7 +122,7 @@ def building(x0, w, floors, wall_m, frame_m, shutter_m, roof_m, iron_m, rnd, gro
     h = floors * fh + 0.6; x = x0 + w / 2
     box(f'{name}_wall', (x, FY + 3.0, h / 2), (w, 6.0, h), wall_m)
     # pilasters + base band + cornice in stone
-    for sx in (-1, 1): box(f'{name}_pil', (x + sx * (w / 2 - 0.15), FY - 0.05, h / 2), (0.3, 0.12, h), frame_m, 0.01)
+    for sx in (-1, 1): box(f'{name}_pil', (x + sx * (w / 2 - 0.146), FY - 0.05, h / 2), (0.308, 0.12, h), frame_m, 0.01)
     box(f'{name}_base', (x, FY - 0.04, 0.3), (w, 0.10, 0.6), M.stone('st_basestone', (0.40, 0.37, 0.32)), 0.01)
     box(f'{name}_band', (x, FY - 0.05, fh + 0.05), (w, 0.12, 0.14), frame_m, 0.01)
     box(f'{name}_corn', (x, FY - 0.18, h - 0.05), (w + 0.1, 0.4, 0.22), frame_m, 0.02)
@@ -424,7 +424,7 @@ def build(variant):
             x, y, z = L.location; FX.motes(f'fx_lmotes{k}', (x - 1.2, y - 1.4, z - 1.6), (x + 1.2, y + 0.4, z + 0.6), count=160, size=0.006, coll=fxc, rgb=(1.0, 0.8, 0.5), emit=0.4, seed=20 + k)
     sc.cycles.volume_bounces = 0
     # aerial haze: a local volume slab over the river only (a world volume would black out the sky)
-    hz = box('fx_haze', (0, -120, 10), (900, 220, 40), M.flat('st_hazedummy', (1, 1, 1)), c=fxc)
+    hz = box('fx_haze', (0, -120, 10), (897, 219, 39.9), M.flat('st_hazedummy', (1, 1, 1)), c=fxc)
     hm = bpy.data.materials.new('st_haze'); hm.use_nodes = True; hN = hm.node_tree.nodes; hN.remove(hN['Principled BSDF'])
     hv = hN.new('ShaderNodeVolumeScatter'); hv.inputs['Density'].default_value = 0.006 if variant != 'QUEUE_DUSK' else 0.008
     hv.inputs['Color'].default_value = (0.80, 0.86, 0.95, 1) if variant != 'QUEUE_DUSK' else (0.75, 0.55, 0.60, 1)
@@ -453,6 +453,7 @@ if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     variant, outb = a[0], a[1]
     build(variant)
+    import setcheck; setcheck.fix_coplanar('SET_STREET')   # no coplanar overlaps (black-band sign fault, Dec 20)
     try: bpy.ops.file.pack_all()   # textures travel inside the blend (PC / cloud / assembly)
     except Exception as e: print('PACK_WARN', e)
     bpy.ops.wm.save_as_mainfile(filepath=outb, compress=True)

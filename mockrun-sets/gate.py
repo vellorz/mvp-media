@@ -185,6 +185,7 @@ def build():
 if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     outb = a[0]; build()
+    import setcheck; setcheck.fix_coplanar('SET_GATE')   # no coplanar overlaps (black-band sign fault, Dec 20)
     try: bpy.ops.file.pack_all()
     except Exception as e: print('PACK_WARN', e)
     bpy.ops.wm.save_as_mainfile(filepath=outb, compress=True)

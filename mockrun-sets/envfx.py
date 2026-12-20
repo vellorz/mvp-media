@@ -74,7 +74,9 @@ def _src_coll():
 def _src(name, builder):
     o = bpy.data.objects.get(name)
     if o: return o
-    me = builder(); o = bpy.data.objects.new(name, me); _src_coll().objects.link(o); return o
+    me = builder(); o = bpy.data.objects.new(name, me); _src_coll().objects.link(o)
+    o.hide_render = True   # instance source only (render gates such as coplanar.py must not see it)
+    return o
 
 def _ico(r):
     import bmesh

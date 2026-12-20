@@ -1,0 +1,74 @@
+[
+  {
+    "shot": "S05",
+    "inst": "monk_1",
+    "hand": "R",
+    "target": "robe",
+    "f0": 407,
+    "f1": 411,
+    "kind": "pat"
+  },
+  {
+    "shot": "S05",
+    "inst": "monk_1",
+    "hand": "R",
+    "target": "robe",
+    "f0": 415,
+    "f1": 419,
+    "kind": "pat"
+  },
+  {
+    "shot": "S05",
+    "inst": "monk_1",
+    "hand": "R",
+    "target": "PROP_recipe",
+    "f0": 423,
+    "f1": 445,
+    "kind": "grip"
+  },
+  {
+    "shot": "S05",
+    "inst": "monk_1",
+    "hand": "R",
+    "target": "PROP_recipe",
+    "f0": 445,
+    "f1": 449,
+    "kind": "tuck"
+  },
+  {
+    "shot": "S07",
+    "inst": "monk_1",
+    "hand": "R",
+    "target": "shop_doorL",
+    "f0": 530,
+    "f1": 534,
+    "kind": "knock"
+  },
+  {
+    "shot": "S07",
+    "inst": "monk_1",
+    "hand": "R",
+    "target": "shop_doorL",
+    "f0": 538,
+    "f1": 542,
+    "kind": "knock"
+  },
+  {
+    "shot": "S07",
+    "inst": "monk_1",
+    "hand": "R",
+    "target": "shop_doorL",
+    "f0": 546,
+    "f1": 550,
+    "kind": "knock"
+  },
+  {
+    "shot": "S07",
+    "inst": "shopman_1",
+    "hand": "R",
+    "target": "shop_doorL",
+    "f0": 564,
+    "f1": 583,
+    "kind": "door_open"
+  }
+]

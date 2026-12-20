@@ -1,0 +1,11 @@
+{
+  "S05": {
+    "recipe": "PROP_recipe"
+  },
+  "S06": {
+    "monk": "monk_1"
+  },
+  "S07": {
+    "shop_door": "shop_doorL"
+  }
+}

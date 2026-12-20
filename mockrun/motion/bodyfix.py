@@ -10,7 +10,7 @@ FIX 9 (never idle): inside any run of > IDLEMAX f where nothing on the character
 Hands that are in contact with a prop/set piece (handprop episodes, --contacts JSON) are world-locked over the edited frames, so the
 fix never makes a grip slide (BUILD_ORDER I.3: grips keyed last).
   blender -b X.blend -P bodyfix.py -- PROBE.json OUT.blend [CONTACTS.json]   env SHOTS, CHARS, DIP (.025), TILT (3.0), ANT (2),
-  SETTLE (6), IDLEMAX (30), BEAT (24), IDLETILT (1.2), MOVE (.012 HW/f), BODYFIX=0 off, NOCOH=1 / NOIDLE=1 to skip a part
+  SETTLE (6), IDLEMAX (6, Q3 Rick p90), BEAT (24), IDLETILT (1.2), MOVE (.012 HW/f), BODYFIX=0 off, NOCOH=1 / NOIDLE=1 to skip a part
 Run AFTER walkrig/walkarms/walkphase_fix and gesture passes, BEFORE snaphold / grips / headpass fit.
 """
 import bpy, sys, os, json, math, statistics as st
@@ -18,7 +18,8 @@ from mathutils import Vector, Quaternion, Euler
 a = sys.argv[sys.argv.index('--') + 1:]; PROBE, OUT = a[0], a[1]; CJ = a[2] if len(a) > 2 else None
 E = os.environ.get; O = bpy.data.objects; sc = bpy.context.scene
 DIP = float(E('DIP', .025)); TILT = math.radians(float(E('TILT', 3.0))); ANT = int(E('ANT', 2)); SETTLE = int(E('SETTLE', 6))
-IDLEMAX = int(E('IDLEMAX', 30)); BEAT = int(E('BEAT', 24)); IDLETILT = math.radians(float(E('IDLETILT', 1.2))); MOVE = float(E('MOVE', .012)); FOLGAIN = float(E('FOLGAIN', .22)); FOLMAX = float(E('FOLMAX', .05))
+# IDLEMAX LOCKED Dec 20 from Q3: Rick idle p90 6 f incl. face, body 9 f
+IDLEMAX = int(E('IDLEMAX', 6)); BEAT = int(E('BEAT', 24)); IDLETILT = math.radians(float(E('IDLETILT', 1.2))); MOVE = float(E('MOVE', .012)); FOLGAIN = float(E('FOLGAIN', .22)); FOLMAX = float(E('FOLMAX', .05))
 ONLY = set(filter(None, E('SHOTS', '').split(','))); CHS = set(filter(None, E('CHARS', '').split(',')))
 P = json.load(open(PROBE)); SH = P['shots']
 # PER-CHARACTER MOTION PROFILE (owner Dec 19 22:35Z: "no pre-planned approach, every character has his own fluid motions").
@@ -101,10 +102,10 @@ for ch, c in sorted(P['chars'].items()):
             still = Us[idx] < .004 and f not in busy
             if still: run.append(f)
             if (not still or idx == len(fr) - 1) and len(run) > IDLEMAX:
-                pr = profile(ch); rr = random.Random(zlib.crc32((ch + str(run[0])).encode())); g = run[0] + pr['beat'] // 2; k = 0
-                while g < run[-1] - 4:
-                    beats.append(('i', g, g + 4, 1.0, 1 if k % 2 == 0 else -1)); k += 1
-                    g += max(18, int(pr['beat'] * rr.uniform(.7, 1.35)))
+                pr = profile(ch); rr = random.Random(zlib.crc32((ch + str(run[0])).encode())); g = run[0] + rr.randint(2, 5); k = 0
+                while g < run[-1] - 3:          # Rick body idle p90 9 f (Q3): a small beat every 5-9 f, irregular (Q9a: no equal holds)
+                    beats.append(('i', g, g + 4, rr.uniform(.6, 1.1), 1 if rr.random() < .55 else -1)); k += 1
+                    g += rr.randint(5, 9)
                 run = []
             elif not still: run = []
     # FOLLOW: hips (_lean pivot) carry part of the hands' travel, lagged LAG f, clamped; legs (cards under _whole) stay planted

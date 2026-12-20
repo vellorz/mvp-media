@@ -12,12 +12,14 @@ Episode = run of contact frames on one target (1-frame gaps bridged), >= MINEP f
   THROUGH  hand centre inside a closed target deeper than THRU x mitten radius                                    per frame
   SNAPGRAB contact starts with < REACH approach frames (hand closing on the target) from >= .10 HW away             per episode
   SNAPREL  hand leaves contact by > .25 HW in one frame (no visible release)                                      per episode
-Thresholds (Rick-anchored, INFERRED until Q5 lands): CT .05, MINEP 3, SLIP .02, SLIDE .12, POP .15, THRU .5, REACH 2.
+Thresholds: REACH 4 and SLIP .015 locked from Q5 (Dec 20); CT .05, MINEP 3, SLIDE .12, POP .15, THRU .5 stay INFERRED.
   python3 handprop.py contacts.json [--json report.json] [--worst N] [--events audio_events.json --shot-of probe.json]
 Exit 1 on any fault. --worst lists the N worst frames per fault kind (for stills).
 """
 import json, sys, re, math, statistics as st
-CT, MINEP, SLIP, SLIDE, POP, THRU, REACH, SNAPMAX = .05, 3, .02, .12, .15, .5, 2, 15
+# LOCKED Dec 20 from track Q5 (mvp-bridge claude/project-thread-c24n6t@1a6ebf7 out/Q5/RESULT.md): Rick reach 4-8 f (min 4, n=8, 6/6
+# videos), release 2-6 f, rigid-hold slip <= 1.5 px/f at 540x960 (~.015 HW/f, INFERRED px->HW with head ~100 px), 0 visual pops in 11/11.
+CT, MINEP, SLIP, SLIDE, POP, THRU, REACH, SNAPMAX = .05, 3, .015, .12, .15, .5, 4, 15
 def side_key(h):
     m = re.search(r'^(.*?)_h3?(-?1)_hand', h); return (m.group(1), m.group(2)) if m else (h, '')
 def mat(M): return [M[0:4], M[4:8], M[8:12], M[12:16]]
@@ -40,7 +42,7 @@ def in_handle(d, ch, f):
     S = ch.split('_')[0]; shots = d.get('shots') or {}; r = shots.get(S)
     if not r: return False
     for k, (a, b) in shots.items():
-        if k != S and a - 1 <= f <= b + 1 and (a <= r[1] and b >= r[0]): return True
+        if k != S and a <= f <= b and r[0] <= f <= r[1]: return True
     return False
 def analyse(d):
     hw = d['hw']; tracks = {}
@@ -48,10 +50,11 @@ def analyse(d):
         f = int(f)
         for h, r in rec.items():
             ch, sd = side_key(h)
+            if in_handle(d, ch, f): continue  # M-A1 (Astra): exclude handle frames before all metrics
             tracks.setdefault((ch, sd), {})[f] = dict(r, name=h)
     faults = []; episodes = []; snaps = []
     for (ch, sd), T in sorted(tracks.items()):
-        HW = hw.get(ch, .3); fs = sorted(T)
+        HW = hw.get(ch) or .3; fs = sorted(T)
         # POP: world step spikes (hand card swaps included)
         step = {f: math.dist(T[f]['c'], T[f - 1]['c']) / HW for f in fs if f - 1 in T}
         for f, v in step.items():
@@ -75,7 +78,7 @@ def analyse(d):
         eps = []
         for f in cont:
             tg = near[f][0]
-            if eps and eps[-1]['t'] == tg and f - eps[-1]['b'] <= 2: eps[-1]['b'] = f; eps[-1]['fr'].append(f)
+            if eps and eps[-1]['t'] == tg and (f - eps[-1]['b'] == 1 or (f - eps[-1]['b'] == 2 and f-1 in T)): eps[-1]['b'] = f; eps[-1]['fr'].append(f)
             else: eps.append({'t': tg, 'a': f, 'b': f, 'fr': [f]})
         for e in eps:   # M: trim lift-off / touch-down frames (distance rising / falling) off the hold: they are release / reach
             fr_ = e['fr']
@@ -88,7 +91,7 @@ def analyse(d):
             for f in e['fr']:
                 M = T[f].get('M', {}).get(tg)
                 if M is None: continue
-                if loc0 is not None and f - 1 in T and T[f - 1].get('M', {}).get(tg):
+                if loc0 is not None and f - 1 in T and near[f-1] and near[f-1][0]==tg and near[f-1][1]/HW <= CT and T[f - 1].get('M', {}).get(tg):
                     Mp = T[f - 1]['M'][tg]; lp = inv_apply(Mp, T[f - 1]['c'])
                     if lp is None: continue
                     carried = apply(M, lp)          # where the hand would be if locked to the target
@@ -108,10 +111,10 @@ def analyse(d):
             b = e['b']
             if (b + 1) in T and not in_handle(d, ch, b + 1):
                 nb = near.get(b + 1)
-                dj = (nb[1] / HW) if nb and nb[0] == tg else 9
+                dj = (nb[1]-near[b][1])/HW if nb and nb[0] == tg else 0  # M-A1: measured delta only
                 if dj > .25: faults.append(dict(kind='SNAPREL', ch=ch, side=sd, f=b + 1, val=round(min(dj, 9), 2), what='release of %s jumps %.2f HW in 1 f' % (tg, min(dj, 9))))
             if drift > SLIDE: faults.append(dict(kind='SLIDE', ch=ch, side=sd, f=worst[1] or a, val=round(drift, 3), what='hand drifts %.2f HW over a %d-f hold of %s' % (drift, b - a + 1, tg)))
-            episodes.append(dict(ch=ch, side=sd, target=tg, a=a, b=b, approach=app, drift=round(drift, 3), mat=d['targets'].get(tg, {}).get('mat', [])))
+            episodes.append(dict(released=b+1 in T, ch=ch, side=sd, target=tg, a=a, b=b, approach=app, drift=round(drift, 3), mat=d['targets'].get(tg, {}).get('mat', [])))
     analyse.snaps = snaps
     return faults, episodes
 
@@ -140,7 +143,7 @@ if __name__ == '__main__':
         for e in eps:
             sf = surface(e['mat'] + [e['target']])
             ev.append(dict(f=e['a'], kind='grab', what=e['target'], surface=sf, char=e['ch'], shot=e['ch'].split('_')[0]))
-            ev.append(dict(f=e['b'] + 1, kind='release', what=e['target'], surface=sf, char=e['ch'], shot=e['ch'].split('_')[0]))
+            if e['released']: ev.append(dict(f=e['b'] + 1, kind='release', what=e['target'], surface=sf, char=e['ch'], shot=e['ch'].split('_')[0]))
         json.dump(dict(fps=d.get('fps', 30), source='handprop.py', events=sorted(ev, key=lambda x: x['f'])), open(a[a.index('--events') + 1], 'w'), indent=1)
     sn = getattr(analyse, 'snaps', []); nf = len(d['frames']) or 1; rate = len(sn) * 60.0 * d.get('fps', 30) / nf / 30 * 30 / d.get('fps', 30)
     rate = len(sn) / (nf / d.get('fps', 30) / 60.0)

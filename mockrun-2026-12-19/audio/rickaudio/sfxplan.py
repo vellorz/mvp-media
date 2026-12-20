@@ -8,7 +8,7 @@ GROUP = {'step': 'foley', 'put_down': 'thud', 'grab': 'foley', 'release': 'foley
          'pop_in': 'click', 'paper': 'foley', 'page': 'foley', 'tear': 'foley', 'door': 'thud', 'impact': 'thud',
          'drop': 'thud', 'contact': 'thud', 'whoosh': 'whoosh', 'crowd': 'foley', 'click': 'click', 'unroll': 'foley',
          'pour': 'foley', 'knock': 'thud', 'slide': 'foley'}
-GAIN = {'thud': 0, 'click': -2, 'foley': -1, 'whoosh': -4}
+GAIN = {'thud': 0, 'click': -2, 'foley': -1, 'whoosh': -4}   # A1 proxy says clicks +1.8 MAD loud, +2.7 MAD long; -5 dB / 100 ms cap made sfxdist clicks worse (7.62 -> 8.18), so held until stems decide
 STEP_DB = -8.0   # INFERRED from Q6 + T122 (2026-12-20): 0 footsteps among 103 detected Rick SFX on 14 videos; Rick sounds 0-7 visible contacts/min.
                  # Steps stay as quiet texture (first + last of each walk only), never as prominent hits.
 SURF = {'wood': 'wooden', 'stone': 'stone', 'metal': 'metal', 'grass': 'grass', 'cloth': 'cloth', 'paper': 'paper', 'none': '', '': ''}

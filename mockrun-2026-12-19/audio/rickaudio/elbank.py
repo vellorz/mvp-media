@@ -13,7 +13,7 @@ R = json.load(open(os.path.join(HERE, 'rick_sfx_events_T122.json')))
 def _tr(k, v): return np.log(v) if k == 'cen' else v
 CM = {g: {k: float(np.median([_tr(k, r[k]) for r in R if grp(r['cls']) == g])) for k in ('cen', 'lowsh')} for g in ('thud', 'click', 'foley', 'whoosh')}
 CMAD = {g: {k: float(np.median([abs(_tr(k, r[k]) - CM[g][k]) for r in R if grp(r['cls']) == g])) + 1e-6 for k in ('cen', 'lowsh')} for g in CM}
-CAP = {'click': 0.15, 'foley': 0.25, 'thud': 0.5, 'whoosh': 0.45}   # Rick T122 class median decay x~1.5 (90/100/330/310 ms)
+CAP = {'click': 0.15, 'foley': 0.25, 'thud': 0.5, 'whoosh': 0.45}   # (click 0.10 tested Dec 20: worse on sfxdist, held) Rick T122 class median decay x~1.5 (90/100/330/310 ms)
 def prep(path, group=None):
     y = load(path).mean(0); y = np.concatenate([y, np.zeros(max(0, 9600 - len(y)))]); y = ss.sosfilt(LP, y)
     b = 480; n = len(y) // b; r = 20 * np.log10(np.sqrt((y[:n * b].reshape(n, b) ** 2).mean(1)) + 1e-9); k = int(np.argmax(r))

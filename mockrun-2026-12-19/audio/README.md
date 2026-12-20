@@ -28,3 +28,8 @@ Music key check (rule 702): naming the scale and chord loop in the prompt is wha
 - sfxplan: footsteps are quiet texture now (INFERRED from the above): only first + last step of each walk, STEP_DB -8 dB. S4 counts prominent SFX only (steps excluded), warn > 30/min. sfxdist skips steps.
 - mixer: B2 guard lifts bed windows > 13.5 dB under the p95 (not dropouts). Lisbon take 2 B2 14.58 FAIL -> 13.82 PASS; bench B2 12.1.
 - Lisbon on re-timed contacts (take2 words), m1 0-50.4 s, dropout 50.1-50.5, m2 50.4-65.84: AUDIOGATE PASS (L1 -14.0, W1 -30.3, S1 35/35, S2 100 %, S5 all, B1 20.8, B2 13.8, K1 both minor; WARN B3 8.96). SFX distance 7.41 (bench 7.03, both without steps).
+
+## 2026-12-20 21:10Z update (A1 Astra result, proxy)
+- A1 (Codex Astra, 12 Rick videos, side-channel proxy; demucs blocked: no htdemucs weights on PC + RAM probe denied in sandbox): ours 'after' thud now close to Rick (tone -0.7 MAD); clicks +1.8 MAD louder and +2.7 MAD longer; foley far more bassy (proxy, bed leaks into the side channel); ours have NO whooshes, Rick's side channel is full of them.
+- camwhoosh.py: one whoosh per whip join in track K's camera_plan.json (onset 4 f before the join). Lisbon long-take plan: 8 whips. Gate PASS with them (S1 43/43, S2 100 %).
+- Click -5 dB / 100 ms cap tested: sfxdist clicks got worse (7.62 -> 8.18; cap alone 7.96). The two proxies disagree, so click level/length stay as they were until A1 runs on stems (needs htdemucs weights in D:\AI\mockrun-a\torch\hub\checkpoints).

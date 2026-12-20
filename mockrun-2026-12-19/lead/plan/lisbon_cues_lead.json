@@ -1,0 +1,172 @@
+{
+ "fps": 30,
+ "offset_f": 0,
+ "video": "Lisbon custard tart (lead script v7, take2_final.words.json)",
+ "note": "act per narrated beat; who = character root name substring; frames from the VO word timings; lead edits 2026-12-20 23:1xZ: perk n=2 (n=1 hit 'One' at 0.0 s), tiptoe moved into S14 ('second day, a little boy'), S21 'lifts' was not in the VO -> 'see, ... sweets,', S25 shopman slump -> bow nod (shot plan: stands straight, bows), headshake/puff clipped at shot cuts f749/f1399 (clip_f = last frame; ignore if narract lacks it)",
+ "cues": [
+  {
+   "at": "slammed",
+   "to": "shut,",
+   "act": "heave",
+   "who": "soldier",
+   "max": 2,
+   "target": "gate"
+  },
+  {
+   "at": "nothing",
+   "to": "spoon.",
+   "act": "shrug",
+   "who": "monk"
+  },
+  {
+   "at": "no",
+   "n": 1,
+   "to": "home,",
+   "act": "slump",
+   "who": "monk",
+   "min_hold": 4
+  },
+  {
+   "at": "no",
+   "n": 2,
+   "to": "bed,",
+   "act": "slump",
+   "who": "monk",
+   "min_hold": 4
+  },
+  {
+   "at": "no",
+   "n": 3,
+   "to": "soup.",
+   "act": "slump",
+   "who": "monk",
+   "min_hold": 8
+  },
+  {
+   "at": "one",
+   "n": 2,
+   "to": "head,",
+   "act": "perk",
+   "who": "monk"
+  },
+  {
+   "at": "secret",
+   "to": "knew.",
+   "act": "sneak",
+   "who": "monk"
+  },
+  {
+   "at": "knocked,",
+   "act": "knock",
+   "who": "monk",
+   "target": "shopman",
+   "n_knocks": 3,
+   "min_hold": 10
+  },
+  {
+   "at": "I",
+   "to": "bake.",
+   "act": "puff",
+   "who": "monk",
+   "min_hold": 10
+  },
+  {
+   "at": "laughed",
+   "n": 1,
+   "to": "shook.",
+   "act": "belly_laugh",
+   "who": "shopman",
+   "gain": 1.2,
+   "min_hold": 40
+  },
+  {
+   "at": "Sweets?",
+   "to": "monk?",
+   "act": "point",
+   "who": "shopman",
+   "target": "monk"
+  },
+  {
+   "at": "Nobody",
+   "to": "that.",
+   "act": "headshake",
+   "who": "shopman",
+   "clip_f": 748
+  },
+  {
+   "at": "baked",
+   "act": "nod",
+   "who": "monk",
+   "times": 1
+  },
+  {
+   "at": "took",
+   "n": 1,
+   "to": "look",
+   "act": "lean_in",
+   "who": "shopman",
+   "target": "monk"
+  },
+  {
+   "at": "burnt.",
+   "n": 1,
+   "act": "nod",
+   "who": "shopman",
+   "times": 1
+  },
+  {
+   "at": "second",
+   "to": "boy",
+   "act": "tiptoe",
+   "who": "boy"
+  },
+  {
+   "at": "bite",
+   "act": "startle",
+   "who": "boy",
+   "gain": 0.6
+  },
+  {
+   "at": "stopped",
+   "to": "laughing.",
+   "act": "startle",
+   "who": "shopman"
+  },
+  {
+   "at": "built",
+   "to": "ovens",
+   "act": "puff",
+   "who": "shopman",
+   "min_hold": 12,
+   "clip_f": 1398
+  },
+  {
+   "at": "hid",
+   "to": "room",
+   "act": "sneak",
+   "who": "shopman"
+  },
+  {
+   "at": "see,",
+   "act": "puff",
+   "who": "monk",
+   "to": "sweets,",
+   "min_hold": 8
+  },
+  {
+   "at": "laughed",
+   "n": 2,
+   "act": "nod",
+   "who": "shopman",
+   "gain": 1.0,
+   "times": 1
+  },
+  {
+   "at": "never",
+   "n": 2,
+   "to": "again.",
+   "act": "puff",
+   "who": "monk"
+  }
+ ]
+}

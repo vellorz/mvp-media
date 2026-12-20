@@ -27,8 +27,8 @@ FY = 2.6
 VARIANTS = {
     'RIVER':      dict(sun_pos=(-0.62, -0.55, 0.95), sun_E=3.8, sun_rgb=(1.0, 0.93, 0.80), sky_zen=(0.05, 0.16, 0.50), sky_hor=(0.55, 0.70, 0.85),
                        sky_S=1.0, fill_E=60, fill_rgb=(0.75, 0.85, 1.0), lanterns=0.0, shopglow=40, era='old', fx=('gulls', 'dust', 'sparkle')),
-    'QUEUE_DAY':  dict(sun_pos=(-0.92, -0.45, 0.36), sun_E=4.0, sun_rgb=(1.0, 0.78, 0.52), sky_zen=(0.10, 0.20, 0.48), sky_hor=(0.95, 0.72, 0.45),
-                       sky_S=0.9, fill_E=50, fill_rgb=(0.70, 0.78, 1.0), lanterns=0.0, shopglow=60, era='old', fx=('pigeons', 'dust', 'sparkle')),
+    'QUEUE_DAY':  dict(sun_pos=(-0.92, -0.45, 0.30), sun_E=4.2, sun_rgb=(1.0, 0.68, 0.38), sky_zen=(0.12, 0.20, 0.45), sky_hor=(1.0, 0.64, 0.34),
+                       sky_S=0.9, fill_E=38, fill_rgb=(0.70, 0.78, 1.0), lanterns=0.0, shopglow=60, era='old', fx=('pigeons', 'dust', 'sparkle')),
     'QUEUE_DUSK': dict(sun_pos=(-0.95, -0.25, 0.07), sun_E=1.2, sun_rgb=(1.0, 0.55, 0.30), sky_zen=(0.04, 0.05, 0.20), sky_hor=(0.85, 0.42, 0.28),
                        sky_S=0.55, fill_E=35, fill_rgb=(0.50, 0.55, 0.95), lanterns=90.0, shopglow=160, era='old', fx=('motes_lantern', 'pigeons')),
     'NOW':        dict(sun_pos=(-0.35, -0.45, 1.25), sun_E=5.0, sun_rgb=(1.0, 0.96, 0.88), sky_zen=(0.04, 0.17, 0.55), sky_hor=(0.60, 0.75, 0.90),
@@ -363,7 +363,7 @@ def build(variant):
         ro = bpy.data.objects.new('ropecoil', rope); ro.location = (cx, -3.2, 0.0); rope.materials.append(M.cloth('st_rope', (0.50, 0.38, 0.22))); link(ro)
     if era == 'old':
         for k, (bx, by, rz, c) in enumerate(((-10, -8.5, 0.15, (0.35, 0.06, 0.04)), (2.5, -9.5, -0.1, (0.10, 0.16, 0.25)), (15, -8.8, 0.05, (0.30, 0.20, 0.06)))):
-            boat((bx, by, -1.0), rz=math.pi / 2 + rz, rgb=c, seed=k)
+            boat((bx, by, -1.0), length=9.5, beam=2.8, rz=math.pi / 2 + rz, rgb=c, seed=k)
     else:
         boat((6, -12, -1.0), rz=math.pi / 2, rgb=(0.85, 0.85, 0.82), seed=9, sail=False)
     # crates on the quay

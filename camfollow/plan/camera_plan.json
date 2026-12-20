@@ -153,7 +153,7 @@
      "f0": 485,
      "f1": 527,
      "class": "walk",
-     "push": 0.1
+     "push": 0.45
     }
    ],
    "crash": [],
@@ -163,7 +163,7 @@
      485
     ]
    ],
-   "note": "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 10 % push",
+   "note": "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 45 % push: Rick main character median 0.34 of frame height, a tiny beat under 0.15 resolves to 0.35+ (guide 2i-12)",
    "journey": "J2",
    "join_in": "whip",
    "whip_in": {
@@ -182,9 +182,10 @@
    "follow": [
     {
      "subject": "shop_door",
-     "f0": 555,
-     "f1": 575,
-     "class": "point"
+     "f0": 536,
+     "f1": 556,
+     "class": "point",
+     "push": 0.12
     }
    ],
    "crash": [
@@ -195,7 +196,7 @@
     }
    ],
    "nochain": [],
-   "note": "snap push on the first knock; then pan to the opening door",
+   "note": "snap push on the first knock; then pan + small push to the opening door (door opens f540-547 at take 2, B)",
    "journey": "J2",
    "join_in": "move"
   },

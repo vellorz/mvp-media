@@ -6,7 +6,7 @@ git -C $P config user.name ArtemiyZakorchemnyy; git -C $P config user.email '627
 foreach ($j in 'A1','A2') {
   $dst="$P\mockrun-assembly\astra2\$j"; New-Item -ItemType Directory -Force $dst | Out-Null
   Get-ChildItem "$S\$j" -File | Where-Object { $_.Name -notmatch '^astra_events\.jsonl$' } | Copy-Item -Destination $dst -Force
-  if (Test-Path "$S\$j\inputs") { Copy-Item "$S\$j\inputs" $dst -Recurse -Force }
+  foreach ($sub in 'inputs','src') { if (Test-Path "$S\$j\$sub") { Copy-Item "$S\$j\$sub" $dst -Recurse -Force } }
 }
 Copy-Item "$S\run_astra.ps1","$S\sync_push.ps1" "$P\mockrun-assembly\astra2\" -Force
 if (Test-Path "$S\RESUME_A.md") { Copy-Item "$S\RESUME_A.md" "$P\mockrun-assembly\astra2\" -Force }

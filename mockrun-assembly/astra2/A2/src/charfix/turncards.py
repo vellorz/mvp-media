@@ -1,0 +1,371 @@
+"""turncards.py  (track C, mock run Dec 19 2026; fixes 1, 4, 14)
+
+Draws the missing TURN VIEWS of every face2 head card, in 2D, from the approved front cards
+(ygfz4h render-test/rvk3/face2cards, flat-hair commit bbd03a69 or later). Rules 715/716 (the turn is 2D):
+a character stays one flat camera-facing card; a turn is a 1-frame swap to a drawn view.
+
+Views written per kind and face key (facing screen RIGHT is drawn, LEFT is the mirror, rule 716 c):
+  <kind>_h_<key>@QR.png / @QL.png   three-quarter: features slide toward the turn (centroid +14 % head width,
+                                    Rick 6-16 %), far eye narrows (eye spacing 78 %, Rick ~75 %), mouth slides
+                                    off-centre, NO nose (owner Dec 19), far ear, more hair on
+                                    the far side.
+  <kind>_h_<key>@PR.png / @PL.png   profile: one eye + one brow at the front, half mouth on the front edge,
+                                    NO nose (owner Dec 19), ear mid-head, hair covers the back half,
+                                    glasses become one lens + temple arm.
+  <kind>_h_back@B.png               back of head (fix 4): hair mass covers the crown (short hair down to the
+                                    eye line, long hair to ~75 % of the head, buns/tufts kept, side-tuft
+                                    styles wrap a band round the back), no features. Bald/hat kinds keep the
+                                    plain disc (matches Rick #04 f349 captain back = plain disc under the hat).
+
+Usage:  python3 turncards.py SRC_DIR OUT_DIR [kind,kind|all] [key,key|all]
+Deterministic (rule 718): no randomness, same input -> same bytes.
+"""
+import os, sys, glob, json
+import numpy as np, cv2
+from PIL import Image
+
+RX_OUT, RY_OUT = 402.0, 387.0      # head disc incl. ink (faces152 W=754), measured on postman/choirman/sailor/gent
+INK_W = 26                         # ring ink thickness (px)
+RX_IN, RY_IN = RX_OUT - INK_W, RY_OUT - INK_W
+CX = 512.0
+# kinds whose hair is a ring round the head (monk tonsure): the back card keeps the ring, turned views add no back hair
+STYLE_OVERRIDE = {'monk': 'ring'}
+INK = (49, 27, 41)
+SKIN = (251, 244, 241)
+SHADE = (220, 214, 212)
+
+# ---------------------------------------------------------------- geometry / colour helpers
+
+def load(p):
+    return np.array(Image.open(p).convert('RGBA'))
+
+
+def save(a, p):
+    Image.fromarray(a.astype(np.uint8), 'RGBA').save(p, optimize=False, compress_level=6)
+
+
+def disc_cy(back):
+    col = np.nonzero(back[:, 500:524, 3].max(1) > 128)[0]
+    return float(col.max()) - RY_OUT
+
+
+def ell_mask(shape, cx, cy, rx, ry):
+    m = np.zeros(shape[:2], np.uint8)
+    cv2.ellipse(m, (int(round(cx)), int(round(cy))), (int(round(rx)), int(round(ry))), 0, 0, 360, 255, -1)
+    return m > 0
+
+
+def cdist(a, col):
+    return np.sqrt(((a[..., :3].astype(float) - np.array(col, float)) ** 2).sum(-1))
+
+
+def hair_info(front, cy):
+    """hair mask, hair colour and style ('none', 'short', 'long', 'side') from a front card with features removed."""
+    a = front[..., 3] > 128
+    skinlike = (cdist(front, SKIN) < 28) | (cdist(front, SHADE) < 22)
+    ring = ell_mask(front.shape, CX, cy, RX_OUT + 10, RY_OUT + 10) & ~ell_mask(front.shape, CX, cy, RX_IN - 10, RY_IN - 10)
+    inky = cdist(front, INK) < 45
+    hair = a & ~skinlike & ~inky & ~ring
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a & inky & ~ring).astype(np.uint8), 8)
+    for i in range(1, n):                       # dark (ink-coloured) hair masses: big solid blobs, not outlines
+        if st[i, cv2.CC_STAT_AREA] > 5000:
+            blob = lab == i
+            hair |= blob
+    # drop tiny specks
+    n, lab, st, _ = cv2.connectedComponentsWithStats(hair.astype(np.uint8), 8)
+    keep = np.zeros_like(hair)
+    for i in range(1, n):
+        if st[i, cv2.CC_STAT_AREA] > 400: keep |= lab == i
+    hair = keep
+    if hair.sum() < 3000:
+        return hair, None, 'none'
+    nonink = hair & ~inky
+    col = np.median(front[nonink][:, :3], 0) if nonink.sum() > 0.25 * hair.sum() else np.median(front[hair][:, :3], 0)
+    inner = ell_mask(front.shape, CX, cy, RX_IN, RY_IN)
+    hin = hair & inner
+    if hin.sum() < 2500:
+        # side tufts (bald top, hair beside the ears): hair on both sides at ear height, outside the disc
+        band = hair[int(cy - 0.3 * RY_IN):int(cy + 0.5 * RY_IN)]
+        l = band[:, :int(CX - 0.8 * RX_IN)].sum(); r = band[:, int(CX + 0.8 * RX_IN):].sum()
+        if l > 1500 and r > 1500:
+            return hair, tuple(int(c) for c in col), 'side'
+        return hair, tuple(int(c) for c in col), 'none'
+    ys, xs = np.nonzero(hin)
+    central = hin[:, int(CX - 0.45 * RX_IN):int(CX + 0.45 * RX_IN)].sum()
+    if central < 0.08 * hin.sum():
+        style = 'side'
+    else:
+        low = hin[int(cy + 0.05 * RY_IN):, :].sum()
+        style = 'long' if low > 0.12 * hin.sum() else 'short'
+    return hair, tuple(int(c) for c in col), style
+
+
+def paint_hair(img, region, col, cy, strands=True, top=None):
+    """fill region with the hair colour, a soft vertical depth gradient (depth16 look) and a few strand lines."""
+    if col is None or not region.any():
+        return
+    H, W = region.shape
+    ys = np.arange(H)[:, None].astype(float)
+    y0 = top if top is not None else cy - RY_IN
+    t = np.clip((ys - y0) / (2 * RY_IN), 0, 1)
+    shade = 1.0 - 0.16 * t
+    rgb = np.clip(np.array(col, float)[None, None, :] * shade[..., None], 0, 255)
+    rgb = np.broadcast_to(rgb, (H, W, 3))
+    img[region, :3] = rgb[region]
+    img[region, 3] = 255
+    if strands:
+        dark = tuple(int(c * 0.72) for c in col)
+        m = np.zeros((H, W), np.uint8)
+        cx0, cyc = int(CX), int(cy - 0.55 * RY_IN)
+        for dx in (-0.55, -0.22, 0.12, 0.42):
+            p0 = (cx0 + int(dx * 0.25 * RX_IN), cyc)
+            p1 = (cx0 + int(dx * RX_IN), int(cy + 0.15 * RY_IN))
+            pm = (int((p0[0] + p1[0]) / 2 + dx * 40), int((p0[1] + p1[1]) / 2))
+            pts = np.array([p0, pm, p1], np.int32)
+            cv2.polylines(m, [pts], False, 255, 7, cv2.LINE_AA)
+        sel = (m > 127) & region
+        img[sel, :3] = dark
+
+
+def ink_edge(img, region, clip, w=9):
+    """ink line on the boundary of region, kept inside clip."""
+    r = region.astype(np.uint8) * 255
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (w, w))
+    edge = (cv2.dilate(r, k) > 0) & ~(cv2.erode(r, k) > 0) & clip
+    img[edge, :3] = INK
+    img[edge, 3] = 255
+
+
+def ycut_mask(shape, cy, style):
+    H, W = shape[:2]
+    xs = np.arange(W)[None, :].astype(float)
+    ys = np.arange(H)[:, None].astype(float)
+    y0 = cy + (0.45 * RY_IN if style == 'long' else -0.02 * RY_IN)
+    yc = y0 + 34 * (1 - ((xs - CX) / RX_IN) ** 2)
+    return ys < yc
+
+
+# ---------------------------------------------------------------- feature extraction
+
+def features(card, back, cy):
+    """feature layer (eyes, brows, mouth, glasses, moustache, sweat...) = card minus the featureless back card,
+    restricted to the face zone. Returns (mask, base) where base = card with features painted out."""
+    zone = ell_mask(card.shape, CX, cy + 10, RX_IN * 0.93, RY_IN * 0.86)
+    d = np.abs(card.astype(int) - back.astype(int)).sum(-1) > 36
+    m = d & zone
+    m = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    m &= zone
+    base = card.copy()
+    base[m] = back[m]
+    return m, base
+
+
+def comps(mask):
+    n, lab, st, cen = cv2.connectedComponentsWithStats(mask.astype(np.uint8), 8)
+    return [(lab == i, st[i], cen[i]) for i in range(1, n) if st[i, cv2.CC_STAT_AREA] >= 12]
+
+
+def remap_x(layer, mask, xmap_src):
+    """horizontal remap: output column x takes source column xmap_src[x]. layer RGBA, mask bool."""
+    H, W = mask.shape
+    mx = np.broadcast_to(xmap_src[None, :].astype(np.float32), (H, W)).copy()
+    my = np.broadcast_to(np.arange(H, dtype=np.float32)[:, None], (H, W)).copy()
+    L = layer.copy(); L[~mask] = 0
+    out = cv2.remap(L, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    om = cv2.remap(mask.astype(np.uint8) * 255, mx, my, cv2.INTER_LINEAR, borderValue=0) > 110
+    return out, om
+
+
+def inv_piecewise(src_pts, dst_pts, W=1024):
+    """x_out -> x_src for a monotone piecewise-linear map src->dst."""
+    xo = np.arange(W, dtype=float)
+    return np.interp(xo, dst_pts, src_pts)
+
+
+def over(dst, src, m):
+    dst[m, :3] = src[m, :3]
+    dst[m, 3] = 255
+
+
+# ---------------------------------------------------------------- nose / ear
+
+def nose(img, cy, r, y_off=0.20):
+    """bump on the right silhouette: skin filled, ink outlined, ring opened where it joins the face."""
+    y = int(cy + y_off * RY_IN)
+    dy = (y - cy) / RY_OUT
+    xe = CX + (RX_OUT - INK_W / 2) * np.sqrt(max(0.0, 1 - dy * dy))
+    c = (int(xe + r * 0.45), y)
+    cv2.ellipse(img, c, (int(r + INK_W * 0.75), int(r * 0.85 + INK_W * 0.75)), 0, 0, 360, (*INK, 255), -1, cv2.LINE_AA)
+    cv2.ellipse(img, c, (int(r), int(r * 0.85)), 0, 0, 360, (*SKIN, 255), -1, cv2.LINE_AA)
+    cv2.ellipse(img, (int(xe - r * 0.25), y), (int(r * 1.0), int(r * 0.80)), 0, 0, 360, (*SKIN, 255), -1, cv2.LINE_AA)
+    return c
+
+
+def ear(shape, cx, cy, rx=30, ry=46):
+    layer = np.zeros((*shape[:2], 4), np.uint8)
+    cv2.ellipse(layer, (int(cx), int(cy)), (rx + 11, ry + 11), 0, 0, 360, (*INK, 255), -1, cv2.LINE_AA)
+    cv2.ellipse(layer, (int(cx), int(cy)), (rx, ry), 0, 0, 360, (*SKIN, 255), -1, cv2.LINE_AA)
+    cv2.ellipse(layer, (int(cx + rx * 0.15), int(cy + ry * 0.05)), (int(rx * 0.42), int(ry * 0.5)), 0, 110, 250, (*INK, 255), 6, cv2.LINE_AA)
+    return layer
+
+
+def hairline_region(shape, cy, style, x_eye, x_top):
+    """back-hair region for turned views: hairline runs from x_top at the crown to x_eye at the eye line."""
+    X = np.arange(shape[1])[None, :].astype(float)
+    Y = np.arange(shape[0])[:, None].astype(float)
+    t = np.clip((cy - Y) / RY_IN, -1, 1)                       # 0 at eye line, 1 at crown
+    xh = x_eye + (x_top - x_eye) * np.clip(t, 0, 1) ** 0.8
+    return (X < xh) & ycut_mask(shape, cy, style)
+
+
+def side_band(shape, cy, ys_min, ys_max, cx_band, rx_band, sag=36):
+    X = np.arange(shape[1])[None, :].astype(float)
+    Y = np.arange(shape[0])[:, None].astype(float)
+    sag_x = sag * (1 - np.clip(((X - CX) / RX_IN) ** 2, 0, 1))
+    band = (Y >= ys_min + sag_x) & (Y <= ys_max + sag_x)
+    return band & ((((X - cx_band) / rx_band) ** 2) <= 1.0)
+
+
+def under(card, layer):
+    """put layer behind card (alpha over)."""
+    a = card[..., 3:4].astype(float) / 255
+    out = card.astype(float) * a + layer.astype(float) * (1 - a)
+    out[..., 3] = np.maximum(card[..., 3], layer[..., 3])
+    return out.astype(np.uint8)
+
+
+# ---------------------------------------------------------------- views
+
+def view_back(back, front_base, cy, style=None):
+    hair, col, style0 = hair_info(front_base, cy)
+    style = style or style0
+    out = back.copy()
+    if style in ('none', 'ring'):
+        return out, style
+    inner = ell_mask(back.shape, CX, cy, RX_IN, RY_IN)
+    if style == 'side':
+        ys = np.nonzero(hair[:, :int(CX - 0.8 * RX_IN)].any(1) | hair[:, int(CX + 0.8 * RX_IN):].any(1))[0]
+        ym, yh = (ys.min() + ys.max()) / 2, 0.22 * (ys.max() - ys.min())
+        region = inner & side_band(back.shape, cy, ym - yh, ym + yh, CX, RX_OUT * 1.2, sag=24)
+    else:
+        region = inner & ycut_mask(back.shape, cy, style)
+    paint_hair(out, region, col, cy)
+    ink_edge(out, region, inner, w=9)
+    # put the front hair that sits OUTSIDE the disc back on top (buns, tufts, pins)
+    outside = hair & ~inner
+    out[outside] = front_base[outside]
+    return out, style
+
+
+def view_q(card, back, base, fm, cy, hair_style, hair_col):
+    out = base.copy()
+    inner = ell_mask(card.shape, CX, cy, RX_IN, RY_IN)
+    # more hair on the far (left) side
+    if hair_style in ('short', 'long'):
+        far = inner & hairline_region(card.shape, cy, hair_style, CX - 0.78 * RX_IN, CX - 0.45 * RX_IN)
+        paint_hair(out, far, hair_col, cy, strands=False)
+        ink_edge(out, far, inner, w=9)
+    # features: far eye at 416 -> 545 (x .8 width), near eye 625 -> 708; edges fixed
+    s = [CX - RX_OUT, 380, 452, 589, 661, CX + RX_OUT]
+    d = [CX - RX_OUT, 516, 574, 672, 744, CX + RX_OUT]
+    xm = inv_piecewise(s, d, card.shape[1])
+    lay, lm = remap_x(card, fm, xm)
+    lm &= inner
+    over(out, lay, lm)
+    # owner Dec 19 23:05: NO noses on any view (face2 is nose-free); nose() kept only for reference, never called
+    eaar = ear(card.shape, CX - RX_OUT + 6, cy + 0.08 * RY_IN, 26, 42)
+    out = under(out, eaar) if hair_style != 'long' else out
+    return out
+
+
+def view_p(card, back, base, fm, cy, hair_style, hair_col):
+    out = base.copy()
+    inner = ell_mask(card.shape, CX, cy, RX_IN, RY_IN)
+    X = np.arange(card.shape[1])[None, :]
+    Y = np.arange(card.shape[0])[:, None]
+    if hair_style in ('short', 'long'):
+        region = inner & hairline_region(card.shape, cy, hair_style, CX - 0.30 * RX_IN, CX + 0.30 * RX_IN)
+        paint_hair(out, region, hair_col, cy)
+        ink_edge(out, region, inner, w=9)
+    elif hair_style == 'side':
+        hair, _, _ = hair_info(base, cy)
+        ys = np.nonzero(hair[:, :int(CX - 0.8 * RX_IN)].any(1) | hair[:, int(CX + 0.8 * RX_IN):].any(1))[0]
+        region = inner & ell_mask(card.shape, CX - 0.95 * RX_IN, (ys.min() + ys.max()) / 2, 0.26 * RX_IN, 0.36 * (ys.max() - ys.min()))
+        paint_hair(out, region, hair_col, cy, strands=False)
+        ink_edge(out, region, inner, w=9)
+    ylim = cy + 0.25 * RY_IN          # eyes/brows above, mouth/moustache below
+    up = fm & (Y < ylim) & (X >= 492)
+    lo = fm & (Y >= ylim)
+    # eye/brow: near-eye centre 625 -> 735, width x.82
+    xs_up = (np.arange(card.shape[1]) - 702) / 0.78 + 625
+    lay, lm = remap_x(card, up, xs_up)
+    lm &= inner
+    for m, st, cen in comps(lm):
+        if st[cv2.CC_STAT_AREA] < 160: lm &= ~m
+    over(out, lay, lm)
+    glasses = False
+    for m, st, cen in comps(fm & (Y < ylim)):
+        if st[cv2.CC_STAT_WIDTH] > 0.42 * 2 * RX_IN: glasses = True
+    if lo.any():
+        xs_ = np.nonzero(lo.any(0))[0]
+        mx = (xs_.min() + xs_.max()) / 2
+        tx = CX + 0.62 * RX_IN
+        xs_lo = (np.arange(card.shape[1]) - tx) / 0.55 + mx
+        lay, lm = remap_x(card, lo, xs_lo)
+        over(out, lay, lm & inner)
+    ex, ey = CX - 0.22 * RX_IN, cy + 0.10 * RY_IN
+    if hair_style != 'long':
+        e = ear(card.shape, ex, ey, 30, 46)
+        m = (e[..., 3] > 0) & inner
+        over(out, e, m)
+    if glasses:
+        ly = int(cy + 0.0 * RY_IN)
+        cv2.line(out, (int(CX + 0.30 * RX_IN), ly - 20), (int(ex + 34), int(ey - 34)), (*INK, 255), 9, cv2.LINE_AA)
+    return out
+
+
+def kind_keys(src, kind):
+    fs = sorted(glob.glob(os.path.join(src, f'{kind}_h_*@F.png')))
+    return [os.path.basename(f)[len(kind) + 3:-6] for f in fs]
+
+
+def run(src, out, kinds, keys):
+    os.makedirs(out, exist_ok=True)
+    log = {}
+    for kind in kinds:
+        back = load(os.path.join(src, f'{kind}_h_back.png'))
+        cy = disc_cy(back)
+        neutral = load(os.path.join(src, f'{kind}_h_neutral@F.png'))
+        fm0, base0 = features(neutral, back, cy)
+        hair, hcol, style = hair_info(base0, cy)
+        style = STYLE_OVERRIDE.get(kind, style)
+        b, _ = view_back(back, base0, cy, style)
+        save(b, os.path.join(out, f'{kind}_h_back@B.png'))
+        ks = kind_keys(src, kind) if keys == ['all'] else keys
+        n = 0
+        for key in ks:
+            if key == 'back': continue
+            p = os.path.join(src, f'{kind}_h_{key}@F.png')
+            if not os.path.exists(p): continue
+            card = load(p)
+            fm, base = features(card, back, cy)
+            q = view_q(card, back, base, fm, cy, style, hcol)
+            pp = view_p(card, back, base, fm, cy, style, hcol)
+            save(q, os.path.join(out, f'{kind}_h_{key}@QR.png'))
+            save(q[:, ::-1].copy(), os.path.join(out, f'{kind}_h_{key}@QL.png'))
+            save(pp, os.path.join(out, f'{kind}_h_{key}@PR.png'))
+            save(pp[:, ::-1].copy(), os.path.join(out, f'{kind}_h_{key}@PL.png'))
+            n += 1
+        log[kind] = dict(cy=cy, hair_style=style, hair_rgb=hcol, keys=n)
+        print(kind, log[kind], flush=True)
+    with open(os.path.join(out, 'turncards_log.json'), 'w') as f:
+        json.dump(log, f, indent=1)
+    return log
+
+
+if __name__ == '__main__':
+    src, out = sys.argv[1], sys.argv[2]
+    kinds = sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] != 'all' else \
+        sorted({os.path.basename(p).split('_h_')[0] for p in glob.glob(os.path.join(src, '*_h_back.png'))})
+    keys = sys.argv[4].split(',') if len(sys.argv) > 4 else ['all']
+    run(src, out, kinds, keys)

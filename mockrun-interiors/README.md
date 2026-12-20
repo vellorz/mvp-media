@@ -6,7 +6,7 @@ Branch vellorz/mvp-media `claude/project-thread-27tbj3`. Blender 4.2 (PC 4.2.23;
 | File | What |
 |---|---|
 | bakery.py | `python bakery.py SHOP|PAY|VAULT out.blend` (PC: `blender -b -P bakery.py -- PAY out.blend`). Builds the set, lights, env FX, marks, camera stations. |
-| mats.py | procedural semi-real surfaces (plaster, terracotta, Lisbon azulejo dado, brick + soot, limestone, wood grain, iron/brass/tin/copper, burlap, tart custard with black spots, flame). Uses a Poly Haven scan instead when `PH_CACHE` holds it on disk (PC D:\AI\polyhaven; layout `tex/<id>/diff_*`), no network. |
+| s2mats.py | procedural semi-real surfaces (plaster, terracotta, Lisbon azulejo dado, brick + soot, limestone, wood grain, iron/brass/tin/copper, burlap, tart custard with black spots, flame). Uses a Poly Haven scan instead when `PH_CACHE` holds it on disk (default on the PC: D:\AI\ue5\phcache, layout `tex/<id>/diff_*`), no network. Renamed from mats.py so the S kit's mats.py cannot shadow it; S_KIT is appended to sys.path. |
 | s2check.py | `python s2check.py X.blend [CAM ...]`: POSTER check (whole poster incl. frame + mat border inside the 9:16 frame with 2 % margin, 49 rays from the lens unoccluded, height share) on S25_END by default + SET LINT (>=1 `_CHR` key, env FX present, no plain untextured mesh, front wall camera-invisible). Exit 1 on FAIL. |
 | still.py | cloud CPU preview still: `python still.py X.blend CAM out.png [PCT SPP FRAME]` (points the steam cards at CAM). |
 

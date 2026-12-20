@@ -26,8 +26,8 @@ from mathutils import Vector, Euler
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 for extra in (os.environ.get("S_KIT", ""), os.path.join(HERE, "..", "occ")):
-    if extra and os.path.isdir(extra): sys.path.insert(0, extra)
-import mats as M
+    if extra and os.path.isdir(extra): sys.path.append(extra)   # after ours: the S kit has its own mats.py
+import s2mats as M
 try:
     import envfx as FX
 except Exception as e:      # the shared kit (track S, mockrun-sets/envfx.py) must be on the path
@@ -152,7 +152,7 @@ def palette():
         clay=M.simple("S2_clay", (.42, .16, .06), 0.7),
         glaze=M.simple("S2_glaze_jar", (.55, .40, .12), 0.25, coat=0.6),
         egg=M.simple("S2_egg", (.70, .52, .34), 0.55, var=0.05),
-        dough=M.simple("S2_dough", (.80, .62, .36), 0.7),
+        dough=M.simple("S2_dough", (.86, .70, .45), 0.7),
         pastry=M.simple("S2_pastry", (.62, .33, .08), 0.6, var=0.18),
         flour=M.simple("S2_flour", (.58, .56, .52), 0.95, var=0.12),
         tart=M.tart_top("S2_tart_top", 0.35),
@@ -210,7 +210,9 @@ def tins(loc, P, n=(4, 2), filled=False):
         for iy in range(n[1]):
             x = loc[0] + ix * 0.085; y = loc[1] + iy * 0.085
             lathe("S2_tin_cup", [(0.028, 0), (0.038, 0.032), (0.040, 0.034)], (x, y, loc[2]), P["tin"], 20)
-            if filled: cyl("S2_tin_dough", (x, y, loc[2] + 0.014), 0.032, 0.026, P["dough"], r2=0.024, v=16)
+            if filled:   # dough pressed up to the rim with a thumb dimple, reads as filled from above and the side
+                cyl("S2_tin_dough", (x, y, loc[2] + 0.018), 0.036, 0.034, P["dough"], r2=0.026, v=16)
+                sphere("S2_tin_dough_top", (x, y, loc[2] + 0.034), 0.034, P["dough"], (1, 1, 0.22), 16)
 
 def bowl(loc, P, r=0.15, mat=None, fill=None):
     lathe("S2_bowl", [(0.06, 0), (r * .8, r * .25), (r, r * .65), (r * 1.03, r * .68)], loc, mat or P["clay"], 32)
@@ -625,10 +627,15 @@ def build_vault():
     hm = halo.data.materials[0]; hm.use_nodes = True; N, Lk = hm.node_tree.nodes, hm.node_tree.links; N.remove(N["Principled BSDF"])
     vs = N.new("ShaderNodeVolumeScatter"); vs.inputs["Density"].default_value = float(E("HALODEN", "0.06")); vs.inputs["Anisotropy"].default_value = 0.3
     Lk.new(vs.outputs[0], N["Material Output"].inputs["Volume"]); halo.visible_shadow = False
-    FX.motes("S2_VAULT_motes", (-0.3, 1.1, 0.5), (1.2, 2.5, 1.7), count=int(E("MOTES", "500")), size=0.0035, vel=(0.004, 0.002, 0.004),
+    FX.motes("S2_VAULT_motes", (-0.3, 1.1, 0.5), (1.2, 2.5, 1.7), count=int(E("VMOTES", "260")), size=0.0024, vel=(0.004, 0.002, 0.004),
              turb=0.04, seed=23, coll=C, rgb=(1.0, .85, .6), emit=0.05)
-    light("S2_vault_cold_fill", "AREA", (-0.6, 0.3, 2.3), float(E("VFILL", "14")), (0.55, 0.62, 0.85), size=1.5)
-    bpy.context.scene.view_settings.exposure = float(E("VEXPO", "0.4"))
+    light("S2_vault_cold_fill", "AREA", (-0.6, 0.3, 2.3), float(E("VFILL", "18")), (0.55, 0.62, 0.85), size=1.8)
+    # warm bounce off the table/floor from the lantern pool, so the room reads past the pool (dim, not black)
+    light("S2_vault_warm_bounce", "AREA", (0.4, 1.6, 2.4), float(E("VBOUNCE", "16")), (1.0, .72, .45), size=2.0)
+    # cool light leaking under/around the door from the shop (motivation for the door side)
+    dl = light("S2_vault_door_leak", "AREA", (-W / 2 + 0.12, 0.9, 0.95), float(E("VLEAK", "18")), (0.75, 0.82, 1.0), size=0.6)
+    dl.rotation_euler = (0, math.pi / 2, 0)
+    bpy.context.scene.view_settings.exposure = float(E("VEXPO", "0.45"))
     empty("S2_MARK_vault_shopman", (tx - 0.1, ty - 0.75, 0), size=0.3, kind="SINGLE_ARROW")
     empty("S2_MARK_vault_door_in", (-W / 2 + 0.45, 0.9, 0), (0, 0, -math.pi / 2), size=0.3, kind="SINGLE_ARROW")
     cams = [cam("S2_CAM_S20_A", (0.9, 0.25, 1.25), (-W / 2, 1.2, 1.0), 40, 2.8),

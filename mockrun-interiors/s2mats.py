@@ -1,10 +1,10 @@
-"""mats.py (track S2, mock run 2026-12-19): semi-real procedural surfaces for the Lisbon bakery interiors.
+"""s2mats.py (track S2, mock run 2026-12-19): semi-real procedural surfaces for the Lisbon bakery interiors.
 Every material is either a Poly Haven scan (when PH_CACHE already holds it on disk: PC D:\\AI\\polyhaven) or a
 procedural surface with painted detail (grain, tiles, mortar, plaster mottling). Never a flat grey block (kit rule 1).
 Albedos are LINEAR (kit rule 3). Blender 4.2 + 5.x node API (ShaderNodeMix, no legacy MixRGB)."""
 import bpy, os
 
-PH = os.environ.get("PH_CACHE", "")
+PH = os.environ.get("PH_CACHE", "") or (r"D:\AI\ue5\phcache" if os.path.isdir(r"D:\AI\ue5\phcache") else "")   # PC default
 SCAN = os.environ.get("S2_SCAN", "1") == "1"
 
 

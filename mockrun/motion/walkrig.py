@@ -29,7 +29,8 @@ def _lin(fc, f, v):   # Blender 4.2: keyframe_points.insert can return None (Rey
     kp.interpolation = 'LINEAR'; return kp
 def kv(s): return {k: float(v) for k, v in (x.split(':') for x in s.split(','))}
 PER = kv(E('P', 'st:12,nm:10,br:8')); BOBA = kv(E('BOB', 'st:.12,nm:.18,br:.22')); LIFT = kv(E('LIFT', 'st:.45,nm:.7,br:1.0'))
-LEGL = float(E('LEGL', 1.15)); LEGR = float(E('LEGR', .04)); FOOTL = float(E('FOOTL', .25)); FARGREY = float(E('FARGREY', .12))
+# LEGL Dec 20: legs 1.25 HW (rule 336 1.20-1.30; track C measured ours 1.09 = 12 % short)
+LEGL = float(E('LEGL', 1.25)); LEGR = float(E('LEGR', .04)); FOOTL = float(E('FOOTL', .25)); FARGREY = float(E('FARGREY', .12))
 # VARIATION (owner Dec 15: no fixed pattern, natural like Rick): every walk gets its own profile from (a) a per-character+span seed,
 # (b) build (body width vs head, kids), (c) MOOD env "S11_postman:hurry,S04_sailor:tired" (hurry/tired/sneaky/proud/happy/sad), and
 # (d) step-to-step jitter (landing distance, lift, bob). Ranges are INFERRED until the capture thread's measured Rick distributions land;

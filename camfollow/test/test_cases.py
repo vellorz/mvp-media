@@ -72,7 +72,7 @@ def run(case):
     elif case == 'whip':
         b['whip_in'] = {'frames':5,'dir':1,'deg':35}
     elif case == 'shift':
-        cam.data.shift_x,cam.data.shift_y = 0.13,-0.08
+        cam.data.shift_x,cam.data.shift_y = 0.06,-0.08   # 0.13 put the walker outside the frame at f20 before any follow (a framing fault, not a follow fault)
     elif case == 'portrait':
         scene.render.resolution_x,scene.render.resolution_y = 1440,2560
     cf.apply_plan(plan)

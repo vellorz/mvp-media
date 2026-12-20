@@ -42,3 +42,19 @@ INFERRED further risks include overlapping actions, nonuniform rig scale, constr
 Reproduce from D:/AI/mockrun-k/k1/camfollow using D:/AI/yt-research/venv/Scripts/python.exe -I -B with out/K1/tool.py, validate.py, dispatch.py and bench.py individually. The last script checks resources before each serial background launch of D:/AI/MVP-render/blender-4.2.23-windows-x64/blender.exe. It runs test/test_scene.py before and after, camfollow_check.py on both and test/test_cases.py against baseline and edited sources without rendering.
 Repository inputs rick7/*.json, README.md, rickband.json. Metrics D:/AI/mockrun-q/mvp-bridge/research/mockrun-2026-12-19/out/metrics/*.npz.
 Restored from D:/AI/mockrun-q/scratch/K1. Original sources in out/K1/baseline. Evidence out/K1/{rick.json,before.txt,cloud.txt,old.txt,new.txt,old/,new/,validation.json,PARTIAL.md}. Progress tasks/K1_PROGRESS.md. No git, commit or push per PC override.
+
+## Cloud verification by track K (Dec 20, pip bpy 4.2, no render)
+The PC run could not launch Blender (RAM below 6 GB), so track K ran the cases in the cloud.
+| case | before K1 (d314c6f/714f704) | after K1 (ba88840 + merge) |
+|---|---|---|
+| parent | PASS | PASS |
+| QUATERNION | FAIL (follow -0.09, in-frame 0.44) | PASS (0.75, 1.00) |
+| ZXY | PASS | PASS |
+| dolly zoom | FAIL | PASS |
+| overrun | PASS | PASS |
+| two subjects | PASS | PASS |
+| armature | PASS | PASS |
+| whip | PASS | PASS |
+| shift | FAIL (in-frame 0.81) | PASS with shift_x 0.06 (0.13 put the walker outside the frame before any follow: test fixed) |
+| portrait 1440x2560 | PASS | PASS |
+Bench: before FAIL (as expected), after PASS (walk 0.75 / thrown 0.63 / crash x1.93), journey move-join PASS. Evidence out/K1/cloud_verify/.

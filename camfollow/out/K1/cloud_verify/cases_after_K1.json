@@ -1,0 +1,396 @@
+{
+  "parent": {
+    "windows": [
+      {
+        "shot": "K1",
+        "subject": "walker",
+        "f0": 20,
+        "f1": 110,
+        "class": "walk",
+        "subject_travel_frozen": 1.769,
+        "follow_ratio": 0.75,
+        "zoom_pct": -8.4,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      },
+      {
+        "shot": "K2",
+        "subject": "parcel",
+        "f0": 140,
+        "f1": 180,
+        "class": "thrown",
+        "subject_travel_frozen": 1.701,
+        "follow_ratio": 0.63,
+        "zoom_pct": 25.7,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      }
+    ],
+    "crashes": [
+      {
+        "shot": "K2",
+        "f": 200,
+        "lens_ratio": 1.93,
+        "PASS": true
+      }
+    ],
+    "joins": [],
+    "PASS": true
+  },
+  "QUATERNION": {
+    "windows": [
+      {
+        "shot": "K1",
+        "subject": "walker",
+        "f0": 20,
+        "f1": 110,
+        "class": "walk",
+        "subject_travel_frozen": 1.769,
+        "follow_ratio": 0.75,
+        "zoom_pct": -8.4,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      },
+      {
+        "shot": "K2",
+        "subject": "parcel",
+        "f0": 140,
+        "f1": 180,
+        "class": "thrown",
+        "subject_travel_frozen": 1.701,
+        "follow_ratio": 0.63,
+        "zoom_pct": 25.7,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      }
+    ],
+    "crashes": [
+      {
+        "shot": "K2",
+        "f": 200,
+        "lens_ratio": 1.93,
+        "PASS": true
+      }
+    ],
+    "joins": [],
+    "PASS": true
+  },
+  "ZXY": {
+    "windows": [
+      {
+        "shot": "K1",
+        "subject": "walker",
+        "f0": 20,
+        "f1": 110,
+        "class": "walk",
+        "subject_travel_frozen": 1.769,
+        "follow_ratio": 0.75,
+        "zoom_pct": -8.4,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      },
+      {
+        "shot": "K2",
+        "subject": "parcel",
+        "f0": 140,
+        "f1": 180,
+        "class": "thrown",
+        "subject_travel_frozen": 1.701,
+        "follow_ratio": 0.63,
+        "zoom_pct": 25.7,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      }
+    ],
+    "crashes": [
+      {
+        "shot": "K2",
+        "f": 200,
+        "lens_ratio": 1.93,
+        "PASS": true
+      }
+    ],
+    "joins": [],
+    "PASS": true
+  },
+  "dolly": {
+    "windows": [
+      {
+        "shot": "K1",
+        "subject": "walker",
+        "f0": 20,
+        "f1": 110,
+        "class": "walk",
+        "subject_travel_frozen": 1.766,
+        "follow_ratio": 0.76,
+        "zoom_pct": -18.0,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      },
+      {
+        "shot": "K2",
+        "subject": "parcel",
+        "f0": 140,
+        "f1": 180,
+        "class": "thrown",
+        "subject_travel_frozen": 1.701,
+        "follow_ratio": 0.63,
+        "zoom_pct": 25.7,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      }
+    ],
+    "crashes": [
+      {
+        "shot": "K2",
+        "f": 200,
+        "lens_ratio": 1.93,
+        "PASS": true
+      }
+    ],
+    "joins": [],
+    "PASS": true,
+    "max_lens_error": 0.0
+  },
+  "overrun": {
+    "windows": [
+      {
+        "shot": "K1",
+        "subject": "walker",
+        "f0": 20,
+        "f1": 120,
+        "class": "walk",
+        "subject_travel_frozen": 1.769,
+        "follow_ratio": 0.75,
+        "zoom_pct": -8.4,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      },
+      {
+        "shot": "K2",
+        "subject": "parcel",
+        "f0": 140,
+        "f1": 180,
+        "class": "thrown",
+        "subject_travel_frozen": 1.701,
+        "follow_ratio": 0.63,
+        "zoom_pct": 25.7,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      }
+    ],
+    "crashes": [
+      {
+        "shot": "K2",
+        "f": 200,
+        "lens_ratio": 1.93,
+        "PASS": true
+      }
+    ],
+    "joins": [],
+    "PASS": true
+  },
+  "two": {
+    "windows": [
+      {
+        "shot": "K1",
+        "subject": "walker",
+        "f0": 20,
+        "f1": 110,
+        "class": "walk",
+        "subject_travel_frozen": 1.769,
+        "follow_ratio": 0.75,
+        "zoom_pct": -8.4,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      },
+      {
+        "shot": "K1",
+        "subject": "parcel",
+        "f0": 140,
+        "f1": 180,
+        "class": "thrown",
+        "subject_travel_frozen": 1.518,
+        "follow_ratio": 0.72,
+        "zoom_pct": 61.2,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      }
+    ],
+    "crashes": [],
+    "joins": [],
+    "PASS": true
+  },
+  "armature": {
+    "windows": [
+      {
+        "shot": "K1",
+        "subject": "skeleton",
+        "f0": 20,
+        "f1": 110,
+        "class": "walk",
+        "subject_travel_frozen": 1.769,
+        "follow_ratio": 0.75,
+        "zoom_pct": -8.4,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      },
+      {
+        "shot": "K2",
+        "subject": "parcel",
+        "f0": 140,
+        "f1": 180,
+        "class": "thrown",
+        "subject_travel_frozen": 1.701,
+        "follow_ratio": 0.63,
+        "zoom_pct": 25.7,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      }
+    ],
+    "crashes": [
+      {
+        "shot": "K2",
+        "f": 200,
+        "lens_ratio": 1.93,
+        "PASS": true
+      }
+    ],
+    "joins": [],
+    "PASS": true
+  },
+  "whip": {
+    "windows": [
+      {
+        "shot": "K1",
+        "subject": "walker",
+        "f0": 20,
+        "f1": 110,
+        "class": "walk",
+        "subject_travel_frozen": 1.769,
+        "follow_ratio": 0.75,
+        "zoom_pct": -8.4,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      },
+      {
+        "shot": "K2",
+        "subject": "parcel",
+        "f0": 140,
+        "f1": 180,
+        "class": "thrown",
+        "subject_travel_frozen": 1.701,
+        "follow_ratio": 0.63,
+        "zoom_pct": 25.7,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      }
+    ],
+    "crashes": [
+      {
+        "shot": "K2",
+        "f": 200,
+        "lens_ratio": 1.93,
+        "PASS": true
+      }
+    ],
+    "joins": [],
+    "PASS": true
+  },
+  "shift": {
+    "windows": [
+      {
+        "shot": "K1",
+        "subject": "walker",
+        "f0": 20,
+        "f1": 110,
+        "class": "walk",
+        "subject_travel_frozen": 1.782,
+        "follow_ratio": 0.71,
+        "zoom_pct": -7.9,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      },
+      {
+        "shot": "K2",
+        "subject": "parcel",
+        "f0": 140,
+        "f1": 180,
+        "class": "thrown",
+        "subject_travel_frozen": 1.701,
+        "follow_ratio": 0.63,
+        "zoom_pct": 25.7,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      }
+    ],
+    "crashes": [
+      {
+        "shot": "K2",
+        "f": 200,
+        "lens_ratio": 1.93,
+        "PASS": true
+      }
+    ],
+    "joins": [],
+    "PASS": true
+  },
+  "portrait": {
+    "windows": [
+      {
+        "shot": "K1",
+        "subject": "walker",
+        "f0": 20,
+        "f1": 110,
+        "class": "walk",
+        "subject_travel_frozen": 1.769,
+        "follow_ratio": 0.75,
+        "zoom_pct": -8.4,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      },
+      {
+        "shot": "K2",
+        "subject": "parcel",
+        "f0": 140,
+        "f1": 180,
+        "class": "thrown",
+        "subject_travel_frozen": 1.701,
+        "follow_ratio": 0.63,
+        "zoom_pct": 25.7,
+        "in_frame": 1.0,
+        "pops": [],
+        "PASS": true
+      }
+    ],
+    "crashes": [
+      {
+        "shot": "K2",
+        "f": 200,
+        "lens_ratio": 1.93,
+        "PASS": true
+      }
+    ],
+    "joins": [],
+    "PASS": true
+  }
+}

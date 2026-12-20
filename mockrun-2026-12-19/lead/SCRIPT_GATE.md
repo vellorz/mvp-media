@@ -25,3 +25,14 @@ Story gate: STORY_GATE/lisbon_custard_tart.md (YouTube PASS as ADJACENT with new
 | NEW (owner) readability | FK grade <= 3, short sentences, no jargon | PASS | readgate.py: FK 1.19, 5.97 words/sentence, longest 18 w; 3+ syllable words: anyway, every, monastery (shown on screen) |
 | NEW (owner) verdict withheld | nothing before 70 % gives the verdict away | PASS | before 78 % the audience knows only that people queue; what the tart is and that it lasted 200 years comes after "You see" |
 VERDICT: PASS (pending TikTok/IG rows of the story gate).
+
+## RE-GATE 2026-12-19 23:20Z: script lisbon_v7.txt (owner 23:14Z: redo with rule 725 "simple words, Rick's rhythm")
+Same story, beats, doubter line, callbacks and facts as v4; sentences merged into Rick-style run-ons with micro-punches.
+| Row | Result | Evidence |
+|---|---|---|
+| 725 readability (readgate v2) | PASS | FK 4.54 (Rick p10/med/p90 3.90/5.03/7.43: inside), 14.62 words/sentence (Rick 10.85/14.8/18.15: at median), 3+ syllable share 1.3 % (anyway, every, monastery), longest 23 w |
+| 173/H10 reveal | PASS | "You see" at word 182/234 = 78 % |
+| H11 length | PASS | 234 w; VO take 2 = 65.3 s after rickvo + rubberband 1.05 (rule 597 band) = 3.58 w/s |
+| H2 doubter, H9 callback, H8 line 1 picture, 174-177 | PASS | unchanged lines "Sweets? From a monk? Nobody will buy that." / "Burnt." -> "still burnt on top" |
+| H6 Rick 4-gram overlap | PASS (v4 scan: 0 shared 4-grams; v7 reuses v4 wording) | PC scan |
+VERDICT: PASS. VO = lead/vo/take2_final.mp3 (take 1 retired).

@@ -12,6 +12,7 @@ For every follow window in camplan.json (see camfollow.apply_plan), measured on 
   in_frame      = share of frames with the subject centre inside the 4-96 % safe box (must be >= 0.95).
   pops          = frames (outside crash windows) where the camera's screen-space velocity changes by > 2.5 % of
                   the frame width in one frame (a jump, not an eased move).
+Framing (plan["framing"], INFERRED, WARN only): per-shot hero height share, camera height, lens; video tiny-beat share.
 Planned crash zooms: the lens/scale must grow >= 40 % within the crash's frames.
 A window FAILS if it is not COUPLED, leaves the frame, or pops. Exit 0 PASS, 1 FAIL.
 Rick pass (rule 698): the per-window bar is rickfollow.py's, on which Rick's video-level follow share is 0.69-0.91
@@ -121,6 +122,40 @@ for w in rep["windows"]:
     print(f"  {w['shot']:6s} {w['subject']:22s} f{w['f0']}-{w['f1']} {str(w['class']):8s} follow {w['follow_ratio']:5.2f} zoom {w['zoom_pct']:6.1f}% in-frame {w['in_frame']:.2f} pops {len(w['pops'])}  {'PASS' if w['PASS'] else 'FAIL'}")
 for c in rep["crashes"]:
     print(f"  {c['shot']:6s} crash f{c['f']} lens x{c['lens_ratio']}  {'PASS' if c['PASS'] else 'FAIL'}")
+# FRAMING (Rick pop report; INFERRED until P-A1's 35-video census passes Rick, rule 698): WARN only, never FAILs.
+# Per shot at its middle frame: tallest visible hero's height / frame height, camera height above the ground (z=0),
+# lens. Video: share of tiny beats (< tiny_beat.below) and share of shots with an eye-height camera.
+FR = plan.get("framing")
+if FR:
+    rep["framing"] = []; tiny = eye = 0
+    for s in plan["shots"]:
+        cam = bpy.data.objects[s["cam"]]; f = (s["f0"] + s["f1"]) // 2; sc.frame_set(f)
+        best = 0.0
+        for ob in bpy.data.objects:
+            if ob.parent is None and any(ob.name.startswith(p) for p in FR["hero_prefixes"]):
+                pts = []
+                for m in [ob] + list(ob.children_recursive):
+                    if m.type == "MESH" and not m.hide_render:
+                        me = m.evaluated_get(dg); pts += [me.matrix_world @ Vector(c) for c in me.bound_box]
+                if not pts: continue
+                pv = [world_to_camera_view(sc, cam, q) for q in pts]
+                if not any(v.z > 0 and -0.2 <= v.x <= 1.2 for v in pv): continue
+                ys = [min(1.0, max(0.0, v.y)) for v in pv if v.z > 0]
+                best = max(best, max(ys) - min(ys))
+        ch = cam.matrix_world.translation.z; lens = cam.data.lens
+        warns = []
+        if best and best < FR["hero_h"]["p10"]: warns.append(f"hero {best:.2f} < Rick p10 {FR['hero_h']['p10']}")
+        if best and best < FR["tiny_beat"]["below"]: tiny += 1
+        if ch > 1.0: eye += 1; warns.append(f"camera at eye height {ch:.2f} m (Rick {FR['cam_height_m'][0]}-{FR['cam_height_m'][1]} m)")
+        if not (FR["lens_mm"][0] <= lens <= FR["lens_mm"][1] * 1.5): warns.append(f"lens {lens:.0f} mm")
+        rep["framing"].append({"shot": s["shot"], "f": f, "hero_h": round(best, 3), "cam_z": round(ch, 2), "lens": round(lens, 1), "warn": warns})
+    n = max(1, len(rep["framing"])); hs = sorted(r["hero_h"] for r in rep["framing"] if r["hero_h"])
+    rep["framing_video"] = {"hero_h_median": hs[len(hs) // 2] if hs else None, "tiny_share": round(tiny / n, 2),
+                            "eye_height_share": round(eye / n, 2), "status": FR.get("status")}
+    for r in rep["framing"]:
+        print(f"  {r['shot']:6s} framing f{r['f']}: hero {r['hero_h']:.2f} cam z {r['cam_z']:.2f} m lens {r['lens']:.0f}  {'WARN ' + '; '.join(r['warn']) if r['warn'] else 'ok'}")
+    fv = rep["framing_video"]
+    print(f"  framing video: hero median {fv['hero_h_median']} (Rick ~{FR['hero_h']['median']}), tiny beats {fv['tiny_share']} (max {FR['tiny_beat']['max_share']}), eye-height cams {fv['eye_height_share']} (max {FR['eye_height_ok_share']})  [WARN only]")
 rep["PASS"] = bool(ok_all)
 print("camfollow_check:", "PASS" if ok_all else "FAIL")
 if out_path: json.dump(rep, open(out_path, "w"), indent=1)

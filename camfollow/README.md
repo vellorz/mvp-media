@@ -66,3 +66,10 @@ Stills: `test/K_before_after_walk.jpg`, `test/K_before_after_thrown.jpg`.
   mostly rotations (CAM2, INFERRED).
 - Class track shares are INFERRED from Rick's overall follow ratio (median 0.5 on follow events) until track Q's Q2
   per-action numbers land; then edit `CLASS` only.
+
+## Framing (Dec 20, pop thread request; INFERRED, WARN only)
+camera_plan.json now carries a `framing` block (Rick: camera 0.3-0.6 m, 18-24 mm, 25-50 deg off the facade, slight up-tilt,
+hero ~0.38 of frame height with at most 1 shot in 5 a tiny beat under 0.15, foreground near the lens, sky in outdoor shots).
+camfollow_check.py prints per-shot hero height / camera height / lens and a video summary, WARN only. It becomes a gate
+(and a camgate video band) only after P-A1's 35-video census passes Rick (rule 698). Bench: hero 0.32/0.47, eye-height
+cameras 2/2 -> WARN, as expected for the old bench camera.

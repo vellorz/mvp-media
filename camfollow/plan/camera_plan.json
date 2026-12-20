@@ -5,6 +5,41 @@
   "recipe": "recipe_S05",
   "shop_door": "shop_doorR_hinge"
  },
+ "framing": {
+  "status": "INFERRED - warn only until P-A1 numbers pass Rick (rule 698)",
+  "hero_prefixes": [
+   "monk"
+  ],
+  "hero_h": {
+   "p10": 0.25,
+   "median": 0.38,
+   "p90": 0.65,
+   "target": 0.35
+  },
+  "tiny_beat": {
+   "below": 0.15,
+   "max_share": 0.2
+  },
+  "cam_height_m": [
+   0.3,
+   0.6
+  ],
+  "eye_height_ok_share": 0.3,
+  "lens_mm": [
+   18,
+   24
+  ],
+  "yaw_off_facade_deg": [
+   25,
+   50
+  ],
+  "tilt_up_deg": [
+   0,
+   8
+  ],
+  "foreground_near_lens": true,
+  "sky_top20_median": 0.24
+ },
  "shots": [
   {
    "shot": "S01",

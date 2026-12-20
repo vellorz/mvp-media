@@ -76,7 +76,15 @@ for k in range(1, len(ids)):
     if SP[ids[k]].get("join_in") == "whip":
         shots[k]["whip_in"] = {"dir": 1 if nw % 2 == 0 else -1, "frames": 5, "deg": 35}; nw += 1
 mins = (max(SP[i]["f1"] for i in ids) - min(SP[i]["f0"] for i in ids)) / 30 / 60
-plan = {"_doc": __doc__.strip().splitlines()[0], "subjects": {}, "shots": shots,
+# Rick framing (pop thread report research/rick-pop/REPORT.md; INFERRED until P-A1's 35-video census, so the check WARNs only)
+FRAMING = {"status": "INFERRED - warn only until P-A1 numbers pass Rick (rule 698)",
+           "hero_prefixes": ["monk"],             # characters whose on-screen height is measured (object name prefix)
+           "hero_h": {"p10": 0.25, "median": 0.38, "p90": 0.65, "target": 0.35},   # character height / frame height
+           "tiny_beat": {"below": 0.15, "max_share": 0.2},   # ~1 shot in 5 may be a tiny-scale beat that resolves
+           "cam_height_m": [0.3, 0.6], "eye_height_ok_share": 0.3,  # Rick: knee-to-waist camera in most outdoor shots
+           "lens_mm": [18, 24], "yaw_off_facade_deg": [25, 50], "tilt_up_deg": [0, 8],
+           "foreground_near_lens": True, "sky_top20_median": 0.24}
+plan = {"_doc": __doc__.strip().splitlines()[0], "subjects": {}, "framing": FRAMING, "shots": shots,
         "_budget": {"planned_crashes": sum(len(s["crash"]) for s in shots), "minutes": round(mins, 2),
                     "planned_crashes_per_min": round(sum(len(s["crash"]) for s in shots) / mins, 1),
                     "follow_windows": sum(len(s["follow"]) for s in shots), "whips": sum(1 for s in shots if s.get("whip_in")),

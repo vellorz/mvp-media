@@ -3,7 +3,7 @@
  "subjects": {
   "monk": "S06_monk",
   "recipe": "recipe_S05",
-  "shop_door": "shop_doorR"
+  "shop_door": "S07_twoshot"
  },
  "shots": [
   {
@@ -40,7 +40,7 @@
      "f0": 485,
      "f1": 527,
      "class": "walk",
-     "push": 0.1
+     "push": 0.45
     }
    ],
    "crash": [],
@@ -50,7 +50,7 @@
      485
     ]
    ],
-   "note": "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 10 % push",
+   "note": "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 45 % push: Rick main character median 0.34 of frame height, a tiny beat under 0.15 resolves to 0.35+ (guide 2i-12)",
    "journey": "J2",
    "join_in": "whip",
    "whip_in": {
@@ -70,7 +70,7 @@
     {
      "subject": "shop_door",
      "f0": 536,
-     "f1": 556,
+     "f1": 580,
      "class": "point",
      "push": 0.12
     }
@@ -83,7 +83,7 @@
     }
    ],
    "nochain": [],
-   "note": "snap push on the first knock; then pan to the opening door | B: window moved to the door opening (od-4..od+12 = f536-556 at take2 timings) with the lead's small push 12 %",
+   "note": "snap push on the first knock; then pan + small push to the opening door (door opens f540-547 at take 2, B)",
    "journey": "J2",
    "join_in": "move"
   }
@@ -95,5 +95,6 @@
   "follow_windows": 20,
   "whips": 8,
   "rick_crash_band_per_min": "35 Rick videos: p10..p90 6.3..26.9, median 16.7; chain snaps (30 % of chain pushes) add the rest"
- }
+ },
+ "_B_note": "K 618de0e S05-S07 slice; cams remapped J1->cam_S05, J2->cam_S06; subjects -> B instance names; S07 point subject = S07_twoshot empty (monk -> doorway midpoint f536-556) so the pan lands on both; S07 window held to f580 so the two-shot stays framed to the end (stills v2 f575 cut the shop man)"
 }

@@ -35,3 +35,13 @@ Street: occupu@79fba46 mockrun-sets/blends/street_RIVER.blend (+QUEUE_DAY, QUEUE
 - Fixes this round: S07 camera window moved to the real door opening (f536-556, push 12 %); knock hits the door face (was 1.4 m in air); reach starts on the last steps; shopman starts inside and steps out as the door opens; body joins each knock; idle weight shifts; walkrig bob clamped (M).
 - Stills: `stills_S05-S07/strip_v2.jpg` (f430, 486, 505, 531, 541, 546, 570; 25 % cloud Cycles 16 spp).
 - Open: faces still on 8lsacm@e4eb71fd (ears on 3/4); rebuild when C pushes the ear-free kit. Wide walk framing keeps the monk small (~15 % frame height) per K's plan.
+
+## v2 (Dec 20 22:12Z) - replaces v1 (v1 had the extra-limbs fault)
+- limbcount fix right after copy + final gate (0 bad of 227 character-frames); assembly no longer un-hides _body / _arm±1_arm cards.
+- J2 base framing: monk 0.18 -> 0.22 of frame height, K 618de0e walk push 45 % (lands ~0.35 at the door, Rick median 0.34).
+- knockfix.py after camfollow: knock hand solved per frame in world space (root LOCKED_TRACKs the camera).
+- Door panels + knocker on the right leaf swing with it; shop man at door.x+0.38, steps out to 0.32 m in front of the wall.
+- S07 point subject = S07_twoshot empty (monk -> doorway midpoint), window f536-580, push 12 %.
+- M d57d3cd chain: probe4 + blcollide1 after snapsoften, ARMEND=contacts_bl1.
+- Scene samples 16 + denoise (rvk7 standard). NOTE: chain already runs lightlink + lightonchar_pass (S v4 defaults); S may re-run its own.
+- Gates 22/22 PASS + limbcount OK. Pending: legstretch (M 02cd379) and C's ear-free cards -> v3.

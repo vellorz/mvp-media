@@ -1,0 +1,19 @@
+{
+ "rows": {
+  "S05_monk": {
+   "frames": 66,
+   "bad": 0,
+   "worst": null
+  },
+  "S06_monk": {
+   "frames": 116,
+   "bad": 0,
+   "worst": null
+  },
+  "S06_shopman": {
+   "frames": 45,
+   "bad": 0,
+   "worst": null
+  }
+ }
+}

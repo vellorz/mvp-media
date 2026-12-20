@@ -2,106 +2,106 @@
   "shot": "S06",
   "blend": "/home/user/mt/chain1/out.blend",
   "mode": "bpy",
-  "started": "2026-12-20T21:42:00.136650+00:00",
+  "started": "2026-12-20T22:10:07.814629+00:00",
   "gates": [
     {
       "name": "motionprobe",
       "owner": "M",
       "verdict": "PASS",
       "rc": -11,
-      "secs": 3.087,
-      "summary": "MOTIONPROBE_OK /home/user/mt/gates1/S06_d49c1de8f7354efc8e2189341fecae80/motionprobe.json 2",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/motionprobe.log"
+      "secs": 2.893,
+      "summary": "MOTIONPROBE_OK /home/user/mt/gates1/S06_74b05cd36096424f9f893c80538ff8fb/motionprobe.json 2",
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/motionprobe.log"
     },
     {
       "name": "blcollide",
       "owner": "M",
       "verdict": "PASS",
       "rc": -11,
-      "secs": 3.875,
+      "secs": 3.858,
       "summary": "CONTACTS_OK 116 frames",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/blcollide.log"
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/blcollide.log"
     },
     {
       "name": "walkphase",
       "owner": "M",
       "verdict": "PASS",
       "rc": 0,
-      "secs": 0.034,
+      "secs": 0.043,
       "summary": "WALKPHASE OK 1/1 walks pass",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/walkphase.log"
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/walkphase.log"
     },
     {
       "name": "bodymotion",
       "owner": "M",
       "verdict": "PASS",
       "rc": 0,
-      "secs": 0.045,
+      "secs": 0.038,
       "summary": "REPEATCHECK OK 0 repeated beat pairs",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/bodymotion.log"
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/bodymotion.log"
     },
     {
       "name": "handprop",
       "owner": "M",
       "verdict": "PASS",
       "rc": 0,
-      "secs": 0.032,
+      "secs": 0.041,
       "summary": "HANDPROP OK {}",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/handprop.log"
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/handprop.log"
     },
     {
       "name": "contactevents",
       "owner": "M",
       "verdict": "PASS",
       "rc": 0,
-      "secs": 0.037,
-      "summary": "CONTACTEVENTS 3 {'step': 3} -> /home/user/mt/gates1/S06_d49c1de8f7354efc8e2189341fecae80/contactevents.json",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/contactevents.log"
+      "secs": 0.036,
+      "summary": "CONTACTEVENTS 4 {'step': 4} -> /home/user/mt/gates1/S06_74b05cd36096424f9f893c80538ff8fb/contactevents.json",
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/contactevents.log"
     },
     {
       "name": "shouldergap",
       "owner": "M",
       "verdict": "PASS",
       "rc": -11,
-      "secs": 4.193,
+      "secs": 3.655,
       "summary": "SHOULDERGAP OK 4/4 arm tracks attached in every frame | faults {}",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/shouldergap.log"
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/shouldergap.log"
     },
     {
       "name": "turnsync",
       "owner": "C",
       "verdict": "PASS",
       "rc": -11,
-      "secs": 1.167,
+      "secs": 1.105,
       "summary": "TURNSYNC PASS frames 161 fail 0",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/turnsync.log"
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/turnsync.log"
     },
     {
       "name": "facealive",
       "owner": "C",
       "verdict": "PASS",
       "rc": -11,
-      "secs": 1.199,
+      "secs": 1.068,
       "summary": "FACEALIVE PASS MAXRUN 24",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/facealive.log"
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/facealive.log"
     },
     {
       "name": "headgap",
       "owner": "C",
       "verdict": "PASS",
       "rc": -11,
-      "secs": 38.989,
-      "summary": "headgap PASS 227 char-frames, worst {'monk': (526, np.float64(-0.096)), 'shopman': (546, np.float64(-0.099))} fails 0",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/headgap.log"
+      "secs": 38.107,
+      "summary": "headgap PASS 227 char-frames, worst {'monk': (467, np.float64(-0.098)), 'shopman': (546, np.float64(-0.11))} fails 0",
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/headgap.log"
     },
     {
       "name": "camfollow_check",
       "owner": "K",
       "verdict": "PASS",
       "rc": -11,
-      "secs": 5.851,
+      "secs": 6.861,
       "summary": "camfollow_check: PASS",
-      "log": "S06_d49c1de8f7354efc8e2189341fecae80/camfollow_check.log"
+      "log": "S06_74b05cd36096424f9f893c80538ff8fb/camfollow_check.log"
     }
   ],
   "overall": "PASS"

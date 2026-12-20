@@ -5,7 +5,7 @@
 # S lightlink/lightonchar) sees the rig it was written for. Sets: S's gate_GATE.blend (parented +100 m in Y) and street_RIVER.blend.
 #   python mt_build.py RIG.blend GATE.blend RIVER.blend KITDIR SHOTPLAN.json WORDS.json OUT.blend
 # KITDIR = charfix/kit_lisbon (face2cards/ + bodycards/). Writes OUT.blend + OUT.turnplan.json + OUT.holds/contacts json.
-import bpy, sys, os, json, math
+import re, bpy, sys, os, json, math
 from mathutils import Vector, Matrix
 
 A = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
@@ -167,12 +167,25 @@ m5 = add_char('S05_monk', 'monk', 'S05', (mark_gate.x, mark_gate.y, 0.0), FACES_
 _d6 = 1.10 * (SH['S06'][1] - (SH['S06'][0] + int(0.30 * (SH['S06'][1] - SH['S06'][0])) + 2)) / 30.0
 m6 = add_char('S06_monk', 'monk', 'S06', (door.x - 0.62 - _d6, door.y - 1.05, 0.0), FACES_MONK, walker=True)
 CAM['S06'].location.x = door.x - 0.62 - 0.6 * _d6   # base aim on the walk; K camfollow pans with it
-s7 = add_char('S06_shopman', 'shopman', 'S06', (door.x + 0.12, door.y + 0.75, 0.0), FACES_SHOP)   # starts INSIDE, behind the closed leaf
+# K 21:46Z: J2 base framing tighter, monk starts at ~0.22 of frame height (Rick median .34; walk push 45 % lands ~.35 at the door)
+from bpy_extras.object_utils import world_to_camera_view as _w2c
+def _frac(cam, ch):
+    bpy.context.view_layer.update()
+    zs = [ (o.matrix_world @ Vector(c)).z for o in O if o.name.startswith(ch + '_') and o.type == 'MESH' and not o.name.endswith('_SHW') for c in o.bound_box]
+    r = O[ch].matrix_world.translation
+    lo = _w2c(sc, cam, Vector((r.x, r.y, min(zs)))).y; hi = _w2c(sc, cam, Vector((r.x, r.y, max(zs)))).y
+    return hi - lo, (O[ch].matrix_world.translation - cam.location).dot(cam.matrix_world.to_3x3() @ Vector((0, 0, -1)))
+c6 = CAM['S06']; f0_, d0_ = _frac(c6, 'S06_monk'); TGT = 0.22
+fwd = c6.matrix_world.to_3x3() @ Vector((0, 0, -1)); c6.location += fwd * d0_ * (1 - f0_ / TGT)
+print('J2_FRAMING monk %.3f -> %.3f of frame height' % (f0_, _frac(c6, 'S06_monk')[0]))
+s7 = add_char('S06_shopman', 'shopman', 'S06', (door.x + 0.38, door.y + 0.75, 0.0), FACES_SHOP)   # starts INSIDE, behind the closed leaf
 
 def show_char(ch, rng, legs_ranges=None):
     """every card of the character visible over rng; legs card except where the walk cards show"""
     for n, o in ch['objs'].items():
         if o.type in ('MESH', 'CURVE') and not n.startswith(ch['inst'] + '_d_') and o not in ch['W'] and not n.endswith('_SHW'):
+            if n == ch['inst'] + '_body' or re.match(re.escape(ch['inst']) + r'_arm-?1_arm', n) or '_armsX' in n:
+                key_hide(o, []); continue   # owner 21:51Z extra limbs: rig = _btop + _body_blegs + IK _n3 only (full _body card and FK arm cards stay hidden)
             if '_open' in n or n.endswith('_armS') or ('_h' in n and n.endswith('_hand') and '_h3' not in n): key_hide(o, []); continue
             key_hide(o, legs_ranges if (legs_ranges is not None and o is ch['legs']) else [rng])
         if n.endswith('_SHW'):
@@ -271,7 +284,7 @@ while f < b - 2:
     kloc(wh6, f, w60 + Vector((_g6.uniform(-.018, .018), 0, _g6.uniform(-.012, .010)))); f += _g6.randint(5, 8)
 kloc(wh6, b, w60)
 print('KNOCK hit world', tuple(round(x, 3) for x in Pw), 'local', tuple(round(x, 3) for x in hit))
-CONTACTS += [{'shot': 'S07', 'char': 'S06_monk', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': k, 'release': k + 2, 'kind': 'knock'} for k in KN]
+CONTACTS += [{'shot': 'S07', 'char': 'S06_monk', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': k, 'release': k + 2, 'kind': 'knock', 'world': list(Pw), 'world_back': list(Bw)} for k in KN]
 # shop man: inside the doorway, opens the door leaf (hinge empty) and leans out
 show_char(s7, (f_said - 12, S07[1]))   # = od - 2
 face_seq(s7, [(f_said - 12, 'skeptical'), (f_bake, 'surprise')], S07[1])
@@ -279,7 +292,12 @@ leaf = M('shop_doorR'); hx = float(leaf.get('door_hinge_x', leaf.matrix_world.tr
 hinge = bpy.data.objects.new('shop_doorR_hinge', None); bpy.data.collections['CHR_S06'].objects.link(hinge)
 hinge.location = (hx, leaf.matrix_world.translation.y, 0.0)
 bpy.context.view_layer.update()
-mw = leaf.matrix_world.copy(); leaf.parent = hinge; leaf.matrix_parent_inverse = hinge.matrix_world.inverted(); leaf.matrix_world = mw
+_lbb = [leaf.matrix_world @ Vector(c) for c in leaf.bound_box]; _lx0, _lx1 = min(v.x for v in _lbb), max(v.x for v in _lbb); _ly = leaf.matrix_world.translation.y
+_swing = [leaf] + [o for o in O if o is not leaf and o.type == 'MESH' and o.parent is not None and o.name.split('.')[0] in ('door_panel', 'shop_knocker', 'door_knob', 'door_handle')
+          and _lx0 - .01 <= o.matrix_world.translation.x <= _lx1 + .01 and abs(o.matrix_world.translation.y - _ly) < .15]
+for _o in _swing:   # raised panels, knocker and handle on the right leaf swing WITH it (stills v2: they floated in the open doorway)
+    mw = _o.matrix_world.copy(); _o.parent = hinge; _o.matrix_parent_inverse = hinge.matrix_world.inverted(); _o.matrix_world = mw
+print('DOOR_SWING', [o.name for o in _swing])
 od = f_said - 10
 hinge.rotation_euler = (0, 0, 0); hinge.keyframe_insert('rotation_euler', frame=od)
 hinge.rotation_euler = (0, 0, math.radians(-95)); hinge.keyframe_insert('rotation_euler', frame=od + 7)
@@ -287,13 +305,17 @@ s7h = s7['objs']['S06_shopman_h31']; sh0 = s7h.location.copy()
 kloc(s7h, od - 4, sh0 + Vector((0.12, 0, 0.12))); kloc(s7h, od + 7, sh0 + Vector((0.22, 0, 0.14))); kloc(s7h, od + 12, sh0)
 CONTACTS += [{'shot': 'S07', 'char': 'S06_shopman', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': od - 4, 'release': od + 9, 'kind': 'push'}]
 ro7 = s7['root']; s0 = ro7.location.copy()
-kloc(ro7, od - 1, s0); kloc(ro7, od + 9, s0 + Vector((0, -0.58, 0)))      # steps out into the doorway as the door opens (stays at the threshold)
+kloc(ro7, od - 1, s0); kloc(ro7, od + 9, s0 + Vector((0, -0.70, 0)))      # steps out into the doorway as the door opens (stays at the threshold)
 # shop man never freezes after the door opens (Rick idle p90 6 f): small weight shifts on _whole every 5-8 f, seeded
 import random as _r; _rg = _r.Random(707)
 wh7 = s7['objs']['S06_shopman_whole']; w70 = wh7.location.copy(); f = od + 8
 while f < S07[1]:
     kloc(wh7, f, w70 + Vector((_rg.uniform(-.018, .018), 0, _rg.uniform(-.014, .010)))); f += _rg.randint(5, 8)
 kloc(wh7, S07[1], w70)
+ts = bpy.data.objects.new('S07_twoshot', None); bpy.data.collections['CHR_S06'].objects.link(ts)
+_mid = (rd + (s0 + Vector((0, -0.70, 0)))) * 0.5
+kloc(ts, 536, rd + Vector((0, 0, 1.0))); kloc(ts, 556, _mid + Vector((0, 0, 1.0))); kloc(ts, 580, _mid + Vector((0.03, 0, 1.0)))
+sc.cycles.samples = 16; sc.cycles.use_denoising = True   # R: rvk7 standard 16 spp + denoise (Blender default 4096 was left in v1)
 # S07 marker shares the J2 camera (no cut on a 'move' join)
 for m in sc.timeline_markers:
     if m.name == 'S07': m.camera = CAM['S06']

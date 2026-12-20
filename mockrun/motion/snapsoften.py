@@ -97,10 +97,27 @@ for x in soft:
     hj = (H3[k][f] - H3[k][f - 1]).length / x['HW'] if k in H3 and f in H3[k] and f - 1 in H3[k] else mj
     if mj > .15 and hj >= .4 * mj: keep2.append(x)
 dropped = len(soft) - len(keep2); soft = keep2
+# ARMEND mode (Dec 20): handprop counts snaps on the ARM END (_h3, where the noodle arm ends), and some _h3 jumps are hidden in the
+# hand mesh by an _hr3 counter-rotation, so the mesh-based pass misses them (26 snaps / 15 s left vs Rick ~2). With env ARMEND=
+# contacts.json the candidates are handprop's own snaps (moves done in <= 2 f) and BASE is the _h3 world position from the contacts.
+if E('ARMEND'):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import handprop as HP
+    C = json.load(open(E('ARMEND'))); HP.analyse(C)
+    BASE = {}
+    for fs_, rec in C['frames'].items():
+        for hn, r in rec.items():
+            ch_, sd_ = HP.side_key(hn); BASE.setdefault((ch_, sd_), {})[int(fs_)] = Vector(r['c'])
+    sn = [x for x in HP.analyse.snaps if (not ONLY or x['ch'].split('_')[0] in ONLY)]
+    tmin = len(C['frames']) / fps / 60.0; budget = int(round(KEEP * tmin))
+    sn.sort(key=lambda x: -x['val']); keep, soft = sn[:budget], []
+    for x in sn[budget:]:
+        soft.append(dict(ch=x['ch'], sd=x['side'], f=x['f_end'], n=x['n'], v=x['val'], HW=C['hw'].get(x['ch']) or .3))
+    log0 = '%d arm-end snaps (handprop) over %.2f min; keeping %d, tweening %d' % (len(sn), tmin, len(keep), len(soft))
+    dropped = 0
 W = {}; EDGE = {}
 for x in sorted(soft, key=lambda x: (x['ch'], x['sd'], x['f'])):
     pr = prof(x['ch']); pr['r'] = random.Random(zlib.crc32(('snapT%s%s%d' % (x['ch'], x['sd'], x['f'])).encode()))  # per-character base, per-move jitter
-    d = max(3, pr['dur'] + pr['r'].randint(-2, 2)); g_e = pr['r'].uniform(.75, 1.35); f = x['f']; B = BASE[(x['ch'], x['sd'])]
+    d = max(2 + x.get('n', 1), pr['dur'] + pr['r'].randint(-2, 2)); g_e = pr['r'].uniform(.75, 1.35); f = x['f']; B = BASE[(x['ch'], x['sd'])]
     w = W.setdefault((x['ch'], x['sd']), {}); ed = EDGE.setdefault((x['ch'], x['sd']), set())
     s0 = f - d
     while s0 not in B and s0 < f - 1: s0 += 1
@@ -118,7 +135,7 @@ DEL = {k: {g: w[g] - BASE[k][g] for g in w} for k, w in W.items()}
 for k, ed in EDGE.items():
     for g in ed:
         if g not in DEL[k] and g in BASE[k]: DEL[k][g] = Vector((0, 0, 0))
-log = ['%d wrist-spin spikes despiked' % SPUN, '%d snap candidates dropped after despike (spin-driven or gone)' % dropped, '%d hand snaps found over %.2f min; keeping %d (Rick ~%g/min), tweening %d' % (len(cands), total_min, len(keep), KEEP, len(soft))]
+log = ([log0] if E('ARMEND') else []) + ['%d wrist-spin spikes despiked' % SPUN, '%d snap candidates dropped after despike (spin-driven or gone)' % dropped, '%d hand snaps found over %.2f min; keeping %d (Rick ~%g/min), tweening %d' % (len(cands), total_min, len(keep), KEEP, len(soft))]
 if E('SNAPSOFT', '1') != '0' and DEL:
     W = DEL; frames = sorted({f for w in W.values() for f in w}); cur = {}
     for f in frames:

@@ -203,7 +203,9 @@ if E('WALKRIG', '1') != '0':
                 ALT = 1 - min(.6, max(.15, .4 + .12 * RN.uniform(-1, 1)))   # Codex T125: left/right steps bob unequally (.33/.20 HW)
                 BJ = [b_ * (1.0 if k % 2 == 0 else ALT) * 2 / (1 + ALT) for k, b_ in enumerate(BJ)]   # each step bobs a little differently
                 def bob(i, _A=None):   # contact at ph 0 (still high), lowest at ph 2, slow rise to the peak 1 f before the next contact
-                    ph = i % P; Ak = A * BJ[i // P]
+                    # Dec 20 (track B found the S06 monk at .54 HW p-p, root dropping .14 m/f at the walk start -> 2 arm SNAPs): every
+                    # step's bob is clamped to Rick's max .41 HW p-p (BOBMAX) and the first step from standing bobs at half height.
+                    ph = i % P; Ak = min(A * BJ[i // P], float(E('BOBMAX', .41)) * HW) * (.5 if i < P else 1.0)
                     if ph <= 2: return Ak * .5 - Ak * (ph / 2.0) - PR['crouch'] * HW
                     return min(Ak * .5, -Ak * .5 + Ak * ((ph - 2) / float(P - 3))) - PR['crouch'] * HW
                 for i, f in enumerate(frames):

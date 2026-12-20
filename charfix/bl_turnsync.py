@@ -95,7 +95,7 @@ def yaw_track(ch, a, b, plans):
     if fc: return {f: views.state(fc.evaluate(f)) for f in range(a, b + 1)}
     if 'yaw' in r.keys(): return {f: views.state(float(r['yaw'])) for f in range(a, b + 1)}
     p = plans.get(ch)
-    if p: return views.plan([tuple(k) for k in p['keys']], a, b, p.get('kind', 'C'))   # C-A2: default = Rick median graded turn, like views.plan
+    if p: return views.plan([tuple(k) for k in p['keys']], a, b, p.get('kind', 'A'))   # Q14: default = Rick snap (7/8 turns), like views.plan
     return None
 
 

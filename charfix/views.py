@@ -13,6 +13,7 @@ on the built .blend).
 
 Turn grammar (Rick, face-turns-arms README, 22 events frame by frame): kind 'A' snap (1 frame, 50 %), 'B' one
 in-between drawing (2-3 f, 23 %), 'C' graded 2-5 drawings over 3-8 f (27 %); in-betweens 1 f, last held 2 f.
+Q14 recount (Dec 20, 8 turns): 7 snaps, 1 graded 4 f. Default plan = 'A' snap; turnsync accepts 1 f or 3-6 f.
 Holds >= 3 f between view changes (Codex T105, Rick #12 f690-692).
 """
 import math
@@ -93,7 +94,7 @@ def _levels(a, b, n):
     return [a + (b - a) * (i + 1) / (n + 1) for i in range(n)]
 
 
-def plan(keys, f0, f1, kind='C'):
+def plan(keys, f0, f1, kind='A'):   # Q14 (Dec 20): Rick 7/8 turns are 1 f snaps -> default snap; 'C' for a graded 3-6 f turn
     """keys: [(frame, yaw)] sorted; yaw holds between keys and changes AT the key frame.
     kind A: snap on the key frame (Q5 Dec 20: Rick never snaps, turns take 3-6 f, median 4 -> A only for a deliberate cut).
     B: one in-between drawing held 2 f (3 f turn). C (default): graded, 3 in-betweens 1 f each ending on the key frame (4 f

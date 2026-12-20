@@ -33,7 +33,7 @@ STYLE_OVERRIDE = {'monk': 'ring'}
 # back view only: side-tuft kinds wear 3D hats over the crown -> full Rick cap; gent's front is bald (bicorne 3D hat) -> plain back like Rick's bald/hat backs (#04 f349)
 PROFILE_EYE_X = 702 + 0.12 * 2 * RX_OUT
 PROFILE_MOUTH_X = CX + 0.62 * RX_IN + 0.08 * 2 * RX_OUT
-BACK_STYLE = {'boyF': 'short', 'guestM': 'short', 'organbuilder': 'short', 'shopman': 'short', 'gent': 'none'}
+BACK_STYLE = {'boyF': 'short', 'guestM': 'short', 'organbuilder': 'short', 'gent': 'none'}   # shopman: no hat -> keeps his own side tufts ('side')
 # ears on 3/4 + profile views: owner Dec 20 asked to match Rick; set by track Q's Q13 Rick count (EARS=0 drops them)
 EARS = os.environ.get('EARS', '0') == '1'   # Q13a: Rick shows ears 0/174 poses (11 videos) -> OFF by default
 INK = (49, 27, 41)
@@ -258,8 +258,15 @@ def view_back(back, front_base, cy, style=None):
         ys = np.nonzero(hair[:, :int(CX - 0.8 * RX_IN)].any(1) | hair[:, int(CX + 0.8 * RX_IN):].any(1))[0]
         if len(ys) == 0: ys = np.nonzero(hair.any(1))[0]   # C-A2: side tufts inside 80 % -> use all hair rows
         if len(ys) == 0: ys = np.array([int(cy - 0.2 * RY_IN), int(cy + 0.2 * RY_IN)])
-        ym, yh = (ys.min() + ys.max()) / 2, 0.22 * (ys.max() - ys.min())
-        region = inner & side_band(back.shape, cy, ym - yh, ym + yh, CX, RX_OUT * 1.2, sag=24)
+        # bald with side tufts: seen from behind the tufts join into one fringe that fills the lower back of the head
+        # down to the nape (crown stays bald). The top edge dips in the middle (U), so it never reads as a headband.
+        ytop = ys.min() + 0.15 * (ys.max() - ys.min())
+        H, W = back.shape[:2]
+        Y, X = np.mgrid[0:H, 0:W]
+        u = np.clip((X - CX) / RX_IN, -1, 1)
+        top = ytop + 0.18 * RY_IN * (1 - u ** 2)
+        bot = cy + 0.95 * RY_IN - 0.30 * RY_IN * u ** 2         # nape: lower in the middle, follows the skull
+        region = inner & (Y > top) & (Y < bot)
     else:
         region = inner & ycut_mask(back.shape, cy, style)
     paint_hair(out, region, col, cy, strands=False)   # C-H1: Rick back hair is a clean solid cap, no comb lines / seam

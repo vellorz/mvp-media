@@ -1,4 +1,14 @@
 {
+ "monk": {
+  "cy": 544.0,
+  "hair_style": "ring",
+  "hair_rgb": [
+   87,
+   57,
+   34
+  ],
+  "keys": 494
+ },
  "shopman": {
   "cy": 544.0,
   "hair_style": "side",

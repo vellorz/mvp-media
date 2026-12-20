@@ -16,6 +16,10 @@ YAWS = [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, -45, -90]
 HEAD_RATIO = (1.27 / 1024) / (2.4 / 1050)       # head px -> body px (pilot build: head 1.27 m card, body 2.4 m card)
 INK = (50, 28, 42)
 ARM_W, HAND_R = 26, 40
+KIDS = {'kidS', 'girl', 'boyF', 'girlF', 'boyL'}   # production cast.json body class 'kid'
+KIDSCALE = 0.72                                  # bean16.py: kids are the adult build scaled whole
+LEG_HW = float(os.environ.get('LEG_HW', '1.25'))   # hem-to-sole in head widths; track M walkrig LEGL 1.25 (Dec 20, rule 336 1.20-1.30); 0 = card as drawn
+LEGPAD = 120                                     # canvas rows added below for the longer legs
 TOP = 420                                        # canvas rows added above the body card for the head
 
 
@@ -60,7 +64,21 @@ def tile(kind, yaw, fdirs, bdirs, key):
     bt = find(bdirs, views.body_card(kind, yaw)) if st['body_yaw'] != 0 else find(bdirs, f'{kind}_btop.png')
     if bt is None: raise FileNotFoundError('missing turned torso %s (run bodyturn.py)' % views.body_card(kind, yaw))   # C-A2: never fall back silently
     torso = load(bt); W, H = torso.size
-    legs = narrow(load(find(bdirs, f'{kind}_blegs.png')), st['door'], W / 2)
+    # feet point the way the character faces (Rick, feet v2): 3/4 and profile views use the facing leg card
+    lname = f'{kind}_blegs.png'
+    if 30 < yaw < 150: lname = f'{kind}_blegsfaceR.png'
+    elif -150 < yaw < -30: lname = f'{kind}_blegsfaceL.png'
+    lp = find(bdirs, lname) or find(bdirs, f'{kind}_blegs.png')
+    legs = narrow(load(lp), st['door'], W / 2)
+    if LEG_HW > 0:   # stretch the leg card below the torso hem (hip stays on the hem, like track M legstretch.py)
+        la = np.array(legs); ta0 = np.array(torso)[..., 3] > 128
+        hem = int(np.nonzero(ta0.any(1))[0].max()); sole = int(np.nonzero(la[..., 3].any(1))[0].max())
+        k = LEG_HW * seat.DISC_W_PX * HEAD_RATIO / max(sole - hem, 1)
+        Y = np.arange(H + LEGPAD, dtype=np.float32)
+        srcy = np.where(Y > hem, hem + (Y - hem) / k, Y)
+        my = np.broadcast_to(srcy[:, None], (H + LEGPAD, W)).astype(np.float32)
+        mx = np.broadcast_to(np.arange(W, dtype=np.float32)[None, :], (H + LEGPAD, W)).astype(np.float32)
+        legs = Image.fromarray(cv2.remap(la, mx, my, cv2.INTER_LINEAR, borderValue=0))
     fs = st['face']
     hp = find(fdirs, f'{kind}_h_back@B.png') if fs == '@B' else find(fdirs, f'{kind}_h_{key}{fs}.png')
     head = load(hp)
@@ -71,11 +89,13 @@ def tile(kind, yaw, fdirs, bdirs, key):
     ta = np.array(torso)[..., 3] > 128
     ttop = int(np.nonzero(ta[:, int(W / 2) - 20:int(W / 2) + 20].any(1))[0].min())
     hrow = seat.head_paste_row(ttop, 1.0, HEAD_RATIO, cy)
-    cv = Image.new('RGBA', (W, H + TOP), (0, 0, 0, 0))
+    cv = Image.new('RGBA', (W, H + TOP + LEGPAD), (0, 0, 0, 0))
     fa, behind = views.far_arm(yaw)
     arms = {s: arm_layer(torso, s, yaw) for s in ('L', 'R')}
     # far arm behind the torso, near arm in front (front/back views: both in front)
-    def put(im, y=TOP): cv.alpha_composite(im, (0, y))
+    def put(im, y=TOP):
+        if im.height > cv.height - y: im = im.crop((0, 0, im.width, cv.height - y))
+        cv.alpha_composite(im, (0, y))
     if behind: put(arms['R' if fa == 'R' else 'L'])
     put(legs); put(torso)
     for s in ('L', 'R'):
@@ -87,7 +107,7 @@ def tile(kind, yaw, fdirs, bdirs, key):
     gap = (TOP + ttop - hb) / (seat.DISC_W_PX * HEAD_RATIO)
     # positive gap = head disc bottom ABOVE the torso top (a float); the seat target gives -0.078
     cont = ca[int(TOP + ttop) - 40:int(TOP + ttop) + 10, int(W / 2)].all()
-    return cv, dict(kind=kind, yaw=yaw, view=st['view'], body=os.path.basename(bt), head=os.path.basename(hp),
+    return cv, dict(kind=kind, yaw=yaw, view=st['view'], body=os.path.basename(bt), head=os.path.basename(hp), leg_hw=LEG_HW,
                     gap_hw=round(float(gap), 4), neck_solid=bool(cont))
 
 
@@ -96,11 +116,13 @@ def sheet(kind, fdirs, bdirs, key, out):
     for y in YAWS:
         im, m = tile(kind, y, fdirs, bdirs, key); tiles.append(im); metas.append(m)
     tw, th = 230, int(230 * tiles[0].height / tiles[0].width)
+    sc = KIDSCALE if kind in KIDS else 1.0        # same ground line, kids drawn at production scale
     S = Image.new('RGB', (tw * len(tiles), th + 54), (214, 226, 220))
     d = ImageDraw.Draw(S)
-    d.text((6, 4), f'{kind}  turnaround (2D cards only, no noses, head seated)  key={key}', fill=(20, 20, 20))
+    d.text((6, 4), f'{kind}  turnaround (2D cards only, no noses, head seated, legs %.2f HW)  key={key}' % LEG_HW + ('  KID scale %.2f' % sc if sc != 1 else ''), fill=(20, 20, 20))
     for i, (im, m) in enumerate(zip(tiles, metas)):
-        t = im.resize((tw, th), Image.LANCZOS); S.paste(t, (i * tw, 40), t)
+        w2, h2 = int(tw * sc), int(th * sc)
+        t = im.resize((w2, h2), Image.LANCZOS); S.paste(t, (i * tw + (tw - w2) // 2, 40 + th - h2), t)
         d.text((i * tw + 6, 22), f"{m['yaw']:+d} deg  {m['view']}", fill=(150, 20, 20))
     S.save(os.path.join(out, f'turnaround_{kind}.jpg'), quality=90)
     return metas

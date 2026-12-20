@@ -1,0 +1,98 @@
+{
+ "archivist": {
+  "cy": 544.0,
+  "hair_style": "short",
+  "hair_rgb": [
+   41,
+   35,
+   43
+  ],
+  "keys": 34
+ },
+ "boyF": {
+  "cy": 544.0,
+  "hair_style": "side",
+  "hair_rgb": [
+   96,
+   64,
+   48
+  ],
+  "keys": 84
+ },
+ "choirman": {
+  "cy": 544.0,
+  "hair_style": "none",
+  "hair_rgb": null,
+  "keys": 84
+ },
+ "fishwife": {
+  "cy": 544.0,
+  "hair_style": "short",
+  "hair_rgb": [
+   139,
+   85,
+   50
+  ],
+  "keys": 84
+ },
+ "gent": {
+  "cy": 544.0,
+  "hair_style": "short",
+  "hair_rgb": [
+   71,
+   46,
+   41
+  ],
+  "keys": 84
+ },
+ "girl": {
+  "cy": 544.0,
+  "hair_style": "short",
+  "hair_rgb": [
+   121,
+   73,
+   42
+  ],
+  "keys": 84
+ },
+ "girlF": {
+  "cy": 544.0,
+  "hair_style": "short",
+  "hair_rgb": [
+   85,
+   66,
+   75
+  ],
+  "keys": 84
+ },
+ "grandma": {
+  "cy": 544.0,
+  "hair_style": "short",
+  "hair_rgb": [
+   173,
+   173,
+   185
+  ],
+  "keys": 84
+ },
+ "guestM": {
+  "cy": 544.0,
+  "hair_style": "side",
+  "hair_rgb": [
+   92,
+   62,
+   46
+  ],
+  "keys": 84
+ },
+ "guestW": {
+  "cy": 544.0,
+  "hair_style": "short",
+  "hair_rgb": [
+   251,
+   188,
+   52
+  ],
+  "keys": 28
+ }
+}

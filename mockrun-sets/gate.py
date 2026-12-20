@@ -32,7 +32,7 @@ def arch_cutter(name, w, h, depth, y):
 
 def leaf(name, side, wood, iron):
     """one gate leaf: planks + iron straps + studs; mesh offset so the object origin is the hinge."""
-    lw = GW / 2 - 0.02; r = GW / 2; spring = GH - r
+    lw = GW / 2 - 0.006; r = GW / 2; spring = GH - r   # leaves meet with a 1 cm gap (a 4 cm gap showed a black slit, seamcheck)
     me = bpy.data.meshes.new(name); bm = bmesh.new()
     # leaf outline follows the arch: x from 0 (hinge) to lw*(-side)... build in leaf-local coords, hinge at x=0
     prof = []
@@ -72,7 +72,7 @@ def build():
     S.SET = S.coll('SET_GATE'); SET = S.SET; S.coll('LIGHTS'); S.coll('MARKS'); fxc = S.coll('FX')
     for n in ('LL_chr_only', 'LL_chr_cards', 'LL_twins'): S.coll(n)
     lime = M.stone('gt_lime', (0.66, 0.62, 0.53)); limew = M.plaster('gt_whitewash', (0.50, 0.44, 0.35))
-    wood = M.planks('gt_gatewood', (0.20, 0.10, 0.04), board=0.16); iron = M.flat('gt_iron', (0.025, 0.025, 0.027), 0.45, 0.7)
+    wood = M.planks('gt_gatewood', (0.20, 0.10, 0.04), board=0.16); iron = M.flat('gt_iron', (0.07, 0.075, 0.075), 0.45, 0.7)   # painted iron (setcheck.dark_slabs)
     roof = M.tiles_roof('gt_roof')
     setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.22, 0.20, 0.17), tile=1.6, keep_hue=0.3, fallback=lambda: M.cobbles('gt_setts_p'))
     # ground: street + a stone threshold step under the gate
@@ -91,7 +91,8 @@ def build():
     for k in range(15):
         a = math.pi * k / 14; x = -(r + 0.22) * math.cos(a); z = spring + (r + 0.22) * math.sin(a)
         o = S.box('gt_vous', (x, WY - 0.08, z), (0.42, 0.22, 0.30), lime, 0.015); o.rotation_euler = (0, -(a - math.pi / 2), 0)
-    for side in (-1, 1): S.box('gt_jamb', (side * (r + 0.22), WY - 0.08, spring / 2), (0.44, 0.22, spring), lime, 0.015)
+    # jambs 2 cm behind the arch stones' face: the springing stone overlaps the jamb top and a shared face plane rendered a black square (seamcheck, Dec 20)
+    for side in (-1, 1): S.box('gt_jamb', (side * (r + 0.22), WY - 0.07, spring / 2), (0.44, 0.18, spring), lime, 0.015)
     for k in range(70):   # twisted rope: tilted ellipsoids along the outer arch + jambs
         t = k / 69; L_ = 2 * spring + math.pi * (r + 0.5)
         dpos = t * L_
@@ -120,15 +121,15 @@ def build():
     # notice paper on the left leaf, flapping via a time-driven wave (lower corner lifts in the wind)
     me = bpy.data.meshes.new('notice'); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=8, y_segments=10, size=0.5); bm.to_mesh(me); bm.free()
     nt = bpy.data.objects.new('NOTICE_paper', me); S.link(nt); nt.scale = (0.42, 0.55, 1); nt.rotation_euler = (math.radians(90), 0, 0)
-    nt.location = (0.75, -0.085, 1.75); nt.parent = lL
+    nt.location = (0.75, -0.12, 1.75); nt.parent = lL   # studs reach y -0.10: paper 2 cm proud, flap 1.2 cm
     pm = M.cloth('gt_paper', (0.80, 0.76, 0.62), 0.9); me.materials.append(pm)
-    txt = S.text('EDITAL', (0.75, -0.092, 1.92), 0.09, M.flat('gt_ink', (0.03, 0.03, 0.03), 0.9), name='NOTICE_word', extrude=0.0); txt.parent = lL
-    wv = nt.modifiers.new('flap', 'WAVE'); wv.use_normal = True; wv.use_x = False; wv.use_y = False; wv.height = 0.03; wv.width = 0.4; wv.speed = 0.15
-    wv.start_position_x = -0.5; wv.start_position_y = -0.5; wv.falloff_radius = 0.9
+    txt = S.text('EDITAL', (0.75, -0.124, 1.92), 0.09, M.flat('gt_ink', (0.03, 0.03, 0.03), 0.9), name='NOTICE_word', extrude=0.0); txt.parent = lL
+    wv = nt.modifiers.new('flap', 'WAVE'); wv.use_normal = True; wv.use_x = False; wv.use_y = False; wv.height = 0.012; wv.width = 0.4; wv.speed = 0.15
+    wv.start_position_x = -0.5; wv.start_position_y = -0.5; wv.falloff_radius = 0.6   # word area (top) stays flat: no flicker under the text
     # bell tower behind the wall + monastery roofs
     S.box('gt_tower', (5.5, WY + 4.0, 7.5), (3.2, 3.2, 15.0), limew)
     for side in (-1, 1):
-        S.box('gt_belfry', (5.5, WY + 2.38, 12.6), (1.0, 0.05, 1.8), M.flat('gt_dark', (0.02, 0.02, 0.02), 0.9))
+        S.box('gt_belfry', (5.5, WY + 2.38, 12.6), (1.0, 0.05, 1.8), M.flat('gt_dark', (0.12, 0.08, 0.06), 0.9))   # belfry interior: deep warm shadow, not a black hole
     S.cyl('gt_bell', (5.5, WY + 2.6, 12.4), 0.38, 0.6, M.flat('gt_bronze', (0.35, 0.22, 0.08), 0.35, 1.0), 20, r2=0.18)
     S.cyl('gt_spire', (5.5, WY + 4.0, 16.3), 1.9, 2.6, roof, 4, r2=0.0).rotation_euler[2] = math.radians(45)
     me = bpy.data.meshes.new('gt_roofm'); me.from_pydata([(-20, 0, 0), (20, 0, 0), (20, 5, 2.2), (-20, 5, 2.2)], [], [(0, 1, 2, 3)])
@@ -165,7 +166,7 @@ def build():
     FX.leaves('fx_leaves', (-10, -4, 0.05), (10, WY - 0.3, 3.0), count=45, wind=(1.4, 0.15, -0.25), coll=fxc)
     FX.birds('fx_pigeons', (-18, -1, 6.5), (18, 1, 9.0), count=3, span=0.55, flap_hz=5.0, rgb=(0.45, 0.47, 0.50), period=3.5, coll=fxc, seed=4)
     # Rick's #1 env FX (Q4/S-A2): soft sun shafts slanting down past the bell tower onto the gate (S02)
-    FX.light_rays('fx_rays', (-3.2, WY + 0.6, 5.2), tuple(-sun_dir), length=6.0, width=1.6, count=4, coll=fxc, rgb=(1.0, 0.86, 0.62), strength=0.16)
+    FX.light_rays('fx_rays', (-3.2, WY + 0.6, 5.2), tuple(-sun_dir), length=6.0, width=1.6, count=4, coll=fxc, rgb=(1.0, 0.86, 0.62), strength=0.16); bpy.data.objects['fx_rays']['source'] = 'GT_sun'
     FX.motes('fx_dust', (-6, -3, 0.2), (6, WY - 0.3, 3.0), count=400, size=0.005, vel=(0.10, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.9, 0.75), emit=0.05)
     # ---- marks + cams
     S.empty('MARK_gate_center', (0, WY - 0.1, 0.06)); S.empty('MARK_monk', (0, 0.6, 0.06))
@@ -185,7 +186,7 @@ def build():
 if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     outb = a[0]; build()
-    import setcheck; setcheck.fix_coplanar('SET_GATE')   # no coplanar overlaps (black-band sign fault, Dec 20)
+    import setcheck; setcheck.all_sets('SET_GATE')   # coplanar, floating props, black slabs, light sources (owner Dec 20)
     try: bpy.ops.file.pack_all()
     except Exception as e: print('PACK_WARN', e)
     bpy.ops.wm.save_as_mainfile(filepath=outb, compress=True)

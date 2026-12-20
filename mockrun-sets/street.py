@@ -30,7 +30,7 @@ VARIANTS = {
     'QUEUE_DAY':  dict(sun_pos=(-0.92, -0.45, 0.30), sun_E=4.2, sun_rgb=(1.0, 0.68, 0.38), sky_zen=(0.12, 0.20, 0.45), sky_hor=(1.0, 0.64, 0.34),
                        sky_S=0.9, fill_E=38, fill_rgb=(0.70, 0.78, 1.0), lanterns=0.0, shopglow=60, era='old', fx=('pigeons', 'dust', 'sparkle')),
     'QUEUE_DUSK': dict(sun_pos=(-0.95, -0.25, 0.07), sun_E=1.2, sun_rgb=(1.0, 0.55, 0.30), sky_zen=(0.04, 0.05, 0.20), sky_hor=(0.85, 0.42, 0.28),
-                       sky_S=0.55, fill_E=35, fill_rgb=(0.50, 0.55, 0.95), lanterns=90.0, shopglow=160, era='old', fx=('motes_lantern', 'pigeons', 'rays_door')),
+                       sky_S=0.55, fill_E=35, fill_rgb=(0.50, 0.55, 0.95), lanterns=90.0, shopglow=160, era='old', fx=('motes_lantern', 'pigeons', 'rays_window')),
     'NOW':        dict(sun_pos=(0.85, -0.30, 0.48), sun_E=5.2, sun_rgb=(1.0, 0.96, 0.88), sky_zen=(0.04, 0.17, 0.55), sky_hor=(0.60, 0.75, 0.90),
                        sky_S=1.05, fill_E=60, fill_rgb=(0.78, 0.87, 1.0), lanterns=0.0, shopglow=50, era='now', fx=('pigeons', 'steam_boxes', 'dust', 'rays_sun')),
 }
@@ -115,8 +115,11 @@ def window(x, z, w, h, wall_y, frame_m, shutter_m, glass_m, balcony=False, iron_
         box('bal_rail', (x, by, bz + 0.10), (bw, 0.03, 0.03), iron_m)
         for k in range(int(bw / 0.11) + 1):
             box('bal_bar', (x - bw / 2 + k * bw / int(bw / 0.11), by, bz + 0.52), (0.016, 0.016, 0.84), iron_m)
-        for sx in (-1, 1):
-            box('bal_side', (x + sx * bw / 2, wall_y - 0.22, bz + 0.52), (0.016, 0.42, 0.84), iron_m)
+        for sx in (-1, 1):   # open side rails (owner Dec 20: solid side plates rendered as black slabs)
+            for zz, t in ((bz + 0.95, 0.035), (bz + 0.10, 0.03)):
+                box('bal_siderail', (x + sx * bw / 2, wall_y - 0.22, zz), (t, 0.40, t), iron_m)
+            for k in range(3):
+                box('bal_sidebar', (x + sx * bw / 2, wall_y - 0.06 - k * 0.12, bz + 0.52), (0.016, 0.016, 0.84), iron_m)
 
 def building(x0, w, floors, wall_m, frame_m, shutter_m, roof_m, iron_m, rnd, ground='plain', fh=3.1, name='bld'):
     h = floors * fh + 0.6; x = x0 + w / 2
@@ -152,7 +155,9 @@ def shopfront(x, era, rnd, glow_E):
     for sx in (-1, 1):
         o = box(f'shop_door{"L" if sx < 0 else "R"}', (x + sx * dw / 4, FY + 0.02, dh / 2), (dw / 2 - 0.02, 0.07, dh - 0.02), door_m, 0.008)
         o['door_hinge_x'] = x + sx * dw / 2   # hinge on the outer edge (S10 door opens)
-        for k in range(3): box('door_panel', (x + sx * dw / 4, FY - 0.025, 0.45 + k * 0.8), (dw / 2 - 0.22, 0.02, 0.6), door_m, 0.006)
+        for k in range(3):   # raised panels are children of the leaf: they swing with it and stay inside its outline
+            p = box('door_panel', (x + sx * dw / 4, FY - 0.025, 0.45 + k * 0.8), (dw / 2 - 0.22, 0.02, 0.6), door_m, 0.006)
+            bpy.context.view_layer.update(); p.parent = o; p.matrix_parent_inverse = o.matrix_world.inverted()
     box('shop_knocker', (x + 0.18, FY - 0.04, 1.35), (0.05, 0.04, 0.14), M.flat('st_brass', (0.55, 0.38, 0.12), 0.35, 1.0))
     # stone surround with an arch-like lintel
     for sx in (-1, 1): box('shop_jamb', (x + sx * (dw / 2 + 0.12), FY - 0.06, dh / 2 + 0.1), (0.24, 0.14, dh + 0.2), frame_m, 0.015)
@@ -209,7 +214,8 @@ def barrel(loc, m, hoop_m, h=0.9, r=0.30):
     o = lathe('barrel', prof, loc, m)
     for z in (0.1, 0.3, 0.7, 0.9):
         rr = r * (0.88 + 0.12 * (1 - abs(z - 0.5) * 2) ** 0.7) + 0.006
-        cyl('hoop', (loc[0], loc[1], loc[2] + z * h), rr, 0.04, hoop_m, 28)
+        hp = cyl('hoop', (loc[0], loc[1], loc[2] + z * h), rr, 0.04, hoop_m, 28)
+        bpy.context.view_layer.update(); hp.parent = o; hp.matrix_parent_inverse = o.matrix_world.inverted()   # hoops ride with the barrel
     return o
 
 def boat(loc, length=7.0, beam=2.2, rgb=(0.35, 0.06, 0.04), rz=0.0, seed=0, sail=True):
@@ -245,7 +251,7 @@ def boat(loc, length=7.0, beam=2.2, rgb=(0.35, 0.06, 0.04), rz=0.0, seed=0, sail
 
 def lantern(name, loc, E, wall_y=None):
     """wall bracket oil lantern: iron arm, glass box, candle emitter + point light (+ _CHR twin). rule 719 halo via bloom."""
-    iron = M.flat('st_iron', (0.03, 0.03, 0.03), 0.5, 0.6)
+    iron = M.flat('st_iron', (0.07, 0.08, 0.075), 0.45, 0.6)
     x, y, z = loc
     if wall_y is not None: box(f'{name}_arm', (x, (wall_y + y) / 2, z + 0.32), (0.04, abs(wall_y - y), 0.04), iron)
     box(f'{name}_cap', (x, y, z + 0.27), (0.24, 0.24, 0.05), iron)
@@ -274,7 +280,7 @@ def build(variant):
     era = V['era']
     wall_cols = [(0.60, 0.36, 0.17), (0.62, 0.50, 0.30), (0.52, 0.24, 0.20), (0.64, 0.60, 0.50), (0.36, 0.45, 0.40), (0.60, 0.42, 0.26)]   # lime-wash pastels, kept under L~85 so the sunlit facade doesn't clip
     frame_m = M.stone('st_lime'); shutter_m = M.planks('st_shutter', (0.06, 0.16, 0.10), board=0.09)
-    roof_m = M.tiles_roof('st_roof'); iron_m = M.flat('st_iron', (0.03, 0.03, 0.03), 0.5, 0.6)
+    roof_m = M.tiles_roof('st_roof'); iron_m = M.flat('st_iron', (0.07, 0.08, 0.075), 0.45, 0.6)
     # street, pavement, curb, quay
     box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.scan('st_setts', 'PavingStones138_2K-JPG', (0.20, 0.19, 0.17), tile=1.6, keep_hue=0.3, fallback=lambda: M.cobbles('st_setts_p')))
     box('pavement', (0, (1.6 + FY) / 2, 0.02), (80, FY - 1.6 + 0.01, 0.12),
@@ -322,7 +328,7 @@ def build(variant):
     box('shopin_counter', (1.4, FY + 2.0, 0.5), (2.6, 0.6, 1.0), M.planks('st_counter', (0.20, 0.10, 0.04), axis='X'), 0.01)
     # ---- dressing (Rick: 12 props per frame, foreground occluders)
     sackm = M.cloth('st_sacking', (0.30, 0.22, 0.12)); wood = M.planks('st_barrelwood', (0.28, 0.15, 0.06), board=0.11)
-    hoop = M.flat('st_hoop', (0.05, 0.05, 0.05), 0.5, 0.7)
+    hoop = M.flat('st_hoop', (0.09, 0.09, 0.085), 0.45, 0.7)   # painted iron, not a black hole
     for (sx, sy) in ((-2.0, 2.15), (-1.55, 2.25), (-1.8, 1.85), (2.6, 2.0), (3.05, 2.15)):
         sack((sx, sy, 0.08), rnd, sackm)
     for (bx, by) in ((4.0, 2.05), (4.7, 2.2), (-3.2, 2.1)): barrel((bx, by, 0.08), wood, hoop)
@@ -412,10 +418,14 @@ def build(variant):
         L['chr_twin'] = t.name
     # ---- FX
     fxc = coll('FX')
-    if 'rays_door' in V['fx']:   # warm shop-door glow shafts across the queue (S17), Rick's #1 FX
-        FX.light_rays('fx_rays_door', (0.0, FY - 0.1, 2.3), (0.15, -1.0, -0.55), length=4.5, width=1.4, count=4, coll=fxc, rgb=(1.0, 0.72, 0.40), strength=0.20)
+    # every light shaft names its source (setcheck.light_sources): a lit window with a light behind it, or the sun.
+    # Owner Dec 20: shafts from a closed door with nothing lit behind it are not allowed.
+    if 'rays_window' in V['fx']:   # warm display-window glow across the queue at dusk (S17)
+        FX.light_rays('fx_rays_window', (2.15, FY - 0.08, 1.7), (0.1, -1.0, -0.5), length=3.5, width=1.5, count=4, coll=fxc, rgb=(1.0, 0.72, 0.40), strength=0.18)
+        bpy.data.objects['fx_rays_window']['source'] = 'shop_glass'
     if 'rays_sun' in V['fx']:    # morning sun shafts over the door (S23)
         FX.light_rays('fx_rays_sun', (2.0, FY - 0.6, 4.5), tuple(-sun_dir), length=5.5, width=1.5, count=4, coll=fxc, rgb=(1.0, 0.92, 0.75), strength=0.14)
+        bpy.data.objects['fx_rays_sun']['source'] = 'ST_sun'
     if 'gulls' in V['fx']: FX.birds('fx_gulls', (-30, -14, 9), (30, -10, 11), count=4, coll=fxc)
     if 'pigeons' in V['fx']: FX.birds('fx_pigeons', (-25, 0, 6), (25, 2, 7.5), count=3, span=0.55, flap_hz=5.0, rgb=(0.45, 0.47, 0.50), period=3.0, coll=fxc, seed=11)
     if 'dust' in V['fx']: FX.motes('fx_dust', (-14, -3.2, 0.2), (14, FY - 0.2, 3.0), count=500, size=0.005, vel=(0.12, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.92, 0.78), emit=0.05)
@@ -453,7 +463,7 @@ if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     variant, outb = a[0], a[1]
     build(variant)
-    import setcheck; setcheck.fix_coplanar('SET_STREET')   # no coplanar overlaps (black-band sign fault, Dec 20)
+    import setcheck; setcheck.all_sets('SET_STREET')   # coplanar, floating props, black slabs, light sources (owner Dec 20)
     try: bpy.ops.file.pack_all()   # textures travel inside the blend (PC / cloud / assembly)
     except Exception as e: print('PACK_WARN', e)
     bpy.ops.wm.save_as_mainfile(filepath=outb, compress=True)

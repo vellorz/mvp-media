@@ -26,3 +26,114 @@ def fix_coplanar(collection):
     print('SETCHECK coplanar', collection, 'left', left, flush=True)
     if left: raise RuntimeError(f'coplanar pairs left in {collection}: {left}')
     return left
+
+
+# ---------------------------------------------------------------- owner Dec 20 22:48-22:50Z set faults
+def _base_rgb(m):
+    """flat base colour of a material, or None if it is textured/linked/transparent (those are not 'black slabs')."""
+    if not m or not m.use_nodes: return None
+    p = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    if p is None: return None
+    bc = p.inputs['Base Color']
+    if bc.is_linked: return None
+    tw = p.inputs.get('Transmission Weight')
+    if tw is not None and tw.default_value > 0.5: return None
+    return tuple(bc.default_value[:3])
+
+def dark_slabs(collection, lum_max=0.06, span=0.12):
+    """fail any object whose flat material is near-black AND that shows a face wider than `span` in two axes
+    (a solid black plate reads as a render glitch, e.g. the old balcony side plates). Thin bars/rails/keyholes pass."""
+    import bpy
+    bad = []
+    col = bpy.data.collections.get(collection)
+    for o in (col.all_objects if col else []):
+        if o.type != 'MESH' or o.hide_render: continue
+        d = sorted(o.dimensions)
+        if d[1] < span: continue   # at most one wide axis: a bar or rail
+        for s in o.material_slots:
+            c = _base_rgb(s.material)
+            if c and 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < lum_max:
+                bad.append((o.name, s.material.name, tuple(round(x, 2) for x in o.dimensions)))
+    print('SETCHECK darkslab', collection, len(bad), bad[:12], flush=True)
+    return bad
+
+def light_sources():
+    """every light-shaft FX names a motivated source: a SUN light, or an opening (glass) with an enabled light within
+    2 m behind it. A door leaf is never a source (owner Dec 20: glow through a closed door)."""
+    import bpy
+    bad = []
+    for o in bpy.data.objects:
+        if not (o.get('envfx') and 'rays' in o.name): continue
+        src = bpy.data.objects.get(o.get('source', ''))
+        if src is None: bad.append((o.name, 'no source')); continue
+        if src.type == 'LIGHT':
+            if src.data.type != 'SUN': bad.append((o.name, 'light source must be the sun'))
+            continue
+        if 'door' in src.name.lower(): bad.append((o.name, 'door is not a light source')); continue
+        lit = [L for L in bpy.data.objects if L.type == 'LIGHT' and L.data.type != 'SUN' and not L.hide_render
+               and L.data.energy > 0 and (L.matrix_world.translation - src.matrix_world.translation).length < 2.0]
+        if not lit: bad.append((o.name, f'nothing lit behind {src.name}'))
+    print('SETCHECK lightsrc', len(bad), bad, flush=True)
+    return bad
+
+PROPS = ('sack', 'barrel', 'bollard', 'crate', 'cone', 'sugarcone', 'table_leg', 'amphora', 'basket', 'pot', 'balpot',
+         'bench', 'gt_bench', 'stool', 'bucket', 'jar', 'tartbox', 'flowerpot', 'planter', 'post')
+
+def _is_prop(o):
+    k = o.name.split('.')[0]
+    return bool(o.get('grounded') or k in PROPS or k.endswith(('_tie', '_tip')))
+
+def floating_props(collection, tol=0.01, reach=0.6, fix=True):
+    """free-standing props (no parent, below 1.2 m, smaller than 2.5 m) must touch what is under them.
+    Ray-casts down from 5 points of the bbox bottom; if every ray finds ground more than `tol` below, the prop floats:
+    with fix=True it is dropped onto the highest hit. Objects tagged ['hangs']=True are skipped."""
+    import bpy
+    from mathutils import Vector
+    sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    col = bpy.data.collections.get(collection); out = []
+    names = [o.name for o in (col.all_objects if col else [])]   # hide/update below invalidates the live iterator
+    for nm in names:
+        o = bpy.data.objects[nm]
+        if o.type != 'MESH' or o.parent or o.hide_render or o.get('hangs') or o.get('envfx'): continue
+        if not _is_prop(o): continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        zmin = min(v.z for v in bb)
+        if zmin > 1.2 or max(o.dimensions) > 2.5 or zmin < 0.002: continue
+        xs = [v.x for v in bb]; ys = [v.y for v in bb]
+        pts = [((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)] + [(min(xs) * .7 + max(xs) * .3, min(ys) * .7 + max(ys) * .3),
+              (min(xs) * .3 + max(xs) * .7, min(ys) * .7 + max(ys) * .3), (min(xs) * .7 + max(xs) * .3, min(ys) * .3 + max(ys) * .7),
+              (min(xs) * .3 + max(xs) * .7, min(ys) * .3 + max(ys) * .7)]
+        pts += [(min(xs) * (1 - u) + max(xs) * u, min(ys) * (1 - v) + max(ys) * v) for u in (.1, .9) for v in (.1, .9)]   # near corners: legs
+        gaps = []
+        grp = [o] + list(o.children_recursive)   # hide the prop and its parts (barrel hoops) from its own rays
+        for q in grp: q.hide_viewport = True
+        dg.update()   # rays start 3 cm above the bottom (a resting prop's support face is never behind the origin); the prop itself is hidden
+        for x, y in pts:
+            h0 = zmin + min(0.25, o.dimensions.z / 2)   # start inside the (hidden) prop's own volume, never on a support face
+            hit, loc, _n, _i, ob, _m = sc.ray_cast(dg, Vector((x, y, h0)), Vector((0, 0, -1)), distance=reach + h0 - zmin)
+            if hit and zmin - loc.z < 0 and ob is not None and _is_prop(ob): continue   # soft props may nest into each other
+            gaps.append((zmin - loc.z) if hit else reach)
+        if not gaps: gaps = [0.0]
+        for q in grp: q.hide_viewport = False
+        dg.update()
+        g = min(gaps)
+        if (g > tol and g < reach) or g < -0.02:   # floating, or sunk more than 2 cm into its support
+            out.append((o.name, round(g, 3)))
+            if fix: o.location.z -= g
+    if fix and out: dg.update()
+    print('SETCHECK floating', collection, len(out), out[:15], flush=True)
+    return out
+
+def all_sets(collection, fix=None):
+    import os
+    if fix is None: fix = os.environ.get('SETCHECK_REPORT') != '1'
+    """run every build gate; raise on anything left (called by street.py / gate.py before save)."""
+    fix_coplanar(collection)
+    fl = floating_props(collection, fix=fix)
+    for _ in range(4):   # stacked props (tie on sack, cone on shelf) settle over a few rounds
+        if not (fix and fl): break
+        fl = floating_props(collection, fix=True)
+    if fix: fl = floating_props(collection, fix=False)
+    ds = dark_slabs(collection); ls = light_sources()
+    if os.environ.get('SETCHECK_REPORT') == '1': return
+    if ds or ls or fl: raise RuntimeError(f'set gates failed: darkslab {ds} lightsrc {ls} floating {fl}')

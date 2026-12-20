@@ -1,6 +1,10 @@
 {
  "_doc": "make_camera_plan.py - track K camera plan for the mock-run Lisbon video, built on the lead's shotplan.json.",
- "subjects": {},
+ "subjects": {
+  "monk": "monk_S06",
+  "recipe": "recipe_S05",
+  "shop_door": "shop_doorR_hinge"
+ },
  "shots": [
   {
    "shot": "S01",

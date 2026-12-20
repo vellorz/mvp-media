@@ -57,6 +57,9 @@ The bench is 8 s and two shots, so its whole-video numbers are not a Rick compar
 
 Stills: `test/K_before_after_walk.jpg`, `test/K_before_after_thrown.jpg`.
 
+## K2 check of the follow detector (Gemini Helium, 30 Rick strips)
+`follow_share` catches 7/8 real follows but also counts pushes/reveals during travel (16/19), so it is a coupled-move share, not strict following. Strict following is gated per shot in Blender (camfollow_check). Details out/K2/SCORE.md.
+
 ## Known limits
 - Travel events are found from LK corner residuals. Flat card characters give few corners; trucks through deep sets add
   parallax that reads as subject motion. Follows therefore default to pans/tilts (mode "aim"), as Rick's lateral moves are

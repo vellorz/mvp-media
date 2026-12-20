@@ -1,0 +1,242 @@
+[
+  {
+    "id": "E00",
+    "moving_thing": "Orange car drives left into tree",
+    "camera": "OTHER",
+    "zoom": "out",
+    "confidence": 0.88,
+    "reason": "View widens around the tree before the car enters and jumps."
+  },
+  {
+    "id": "E01",
+    "moving_thing": "Dark hand lifts off red button",
+    "camera": "OTHER",
+    "zoom": "in",
+    "confidence": 0.87,
+    "reason": "Push centers the button while the hand rises toward the top edge."
+  },
+  {
+    "id": "E02",
+    "moving_thing": "Fallen trunk sweeps across water",
+    "camera": "UNSURE",
+    "zoom": "in",
+    "confidence": 0.48,
+    "reason": "View passes the upright trunk and closes on bark, with little evidence of independent log motion."
+  },
+  {
+    "id": "E03",
+    "moving_thing": "Chef ducks toward soup",
+    "camera": "PARTIAL",
+    "zoom": "none",
+    "confidence": 0.93,
+    "reason": "Counter slides up as chef drops, leaving his face lower in frame."
+  },
+  {
+    "id": "E04",
+    "moving_thing": "Bell swings above buried man",
+    "camera": "OTHER",
+    "zoom": "none",
+    "confidence": 0.91,
+    "reason": "View climbs the rope from coffin to bell while the bell swings sideways."
+  },
+  {
+    "id": "E05",
+    "moving_thing": "Sleeper straightens to the right",
+    "camera": "OTHER",
+    "zoom": "none",
+    "confidence": 0.76,
+    "reason": "Window and bed shift right too, carrying the sleeper toward the edge."
+  },
+  {
+    "id": "E06",
+    "moving_thing": "Desk tray appears to slide left",
+    "camera": "OTHER",
+    "zoom": "in",
+    "confidence": 0.94,
+    "reason": "Tray and printer enlarge together before the clock dissolve."
+  },
+  {
+    "id": "E07",
+    "moving_thing": "Cart and prone rider travel left",
+    "camera": "PARTIAL",
+    "zoom": "in",
+    "confidence": 0.71,
+    "reason": "Roof moves right as the view closes in, but the rider drifts right too."
+  },
+  {
+    "id": "E08",
+    "moving_thing": "Orange sailor swings down on rigging",
+    "camera": "STATIC",
+    "zoom": "none",
+    "confidence": 0.82,
+    "reason": "Mast and bow hold steady through the swing before the dissolve."
+  },
+  {
+    "id": "E09",
+    "moving_thing": "Soldiers haul cannon left",
+    "camera": "PARTIAL",
+    "zoom": "in",
+    "confidence": 0.88,
+    "reason": "Smoke shifts right and wheel settles near right side as men continue off left."
+  },
+  {
+    "id": "E10",
+    "moving_thing": "Guards and grindstone sweep right",
+    "camera": "OTHER",
+    "zoom": "none",
+    "confidence": 0.85,
+    "reason": "Arch moves with the group as view scans the courtyard after the dissolve."
+  },
+  {
+    "id": "E11",
+    "moving_thing": "Seated woman slides out left",
+    "camera": "OTHER",
+    "zoom": "in",
+    "confidence": 0.98,
+    "reason": "Window goes with her as framing tightens on shovel and door."
+  },
+  {
+    "id": "E12",
+    "moving_thing": "Chef tips pot over rail",
+    "camera": "FOLLOWS",
+    "zoom": "none",
+    "confidence": 0.72,
+    "reason": "View rotates around the chef keeping him framed and bringing the pouring pot fully into view."
+  },
+  {
+    "id": "E13",
+    "moving_thing": "Chef sets can down to right",
+    "camera": "OTHER",
+    "zoom": "none",
+    "confidence": 0.78,
+    "reason": "Porthole drifts right as can moves farther right and view stays on chef."
+  },
+  {
+    "id": "E14",
+    "moving_thing": "Face in door window moves out left",
+    "camera": "OTHER",
+    "zoom": "in",
+    "confidence": 0.98,
+    "reason": "View pushes toward fixed fire alarm, cropping door and face."
+  },
+  {
+    "id": "E15",
+    "moving_thing": "Chair appears to drop below desk",
+    "camera": "OTHER",
+    "zoom": "in",
+    "confidence": 0.86,
+    "reason": "View arcs closer over desktop as shelf changes angle and seat is cropped."
+  },
+  {
+    "id": "E16",
+    "moving_thing": "Wave rises behind ships",
+    "camera": "PARTIAL",
+    "zoom": "none",
+    "confidence": 0.66,
+    "reason": "Ships sink lower in composition as crest climbs, consistent with some upward tilt."
+  },
+  {
+    "id": "E17",
+    "moving_thing": "Seated woman disappears left",
+    "camera": "OTHER",
+    "zoom": "in",
+    "confidence": 0.94,
+    "reason": "Window slides left and wall bell grows sharper and larger near center."
+  },
+  {
+    "id": "E18",
+    "moving_thing": "Officer steps toward viewer beside departing sedan",
+    "camera": "FOLLOWS",
+    "zoom": "out",
+    "confidence": 0.81,
+    "reason": "View backs away keeping officer near center as street opens up and car recedes."
+  },
+  {
+    "id": "E19",
+    "moving_thing": "Helmet flies upward from soldier",
+    "camera": "OTHER",
+    "zoom": "out",
+    "confidence": 0.87,
+    "reason": "View widens on the group while helmet leaves through top edge."
+  },
+  {
+    "id": "E20",
+    "moving_thing": "Man withdraws right as door shuts",
+    "camera": "OTHER",
+    "zoom": "in",
+    "confidence": 0.95,
+    "reason": "Doorframe expands around center while man vanishes to right."
+  },
+  {
+    "id": "E21",
+    "moving_thing": "Loose disc rolls right beside officer",
+    "camera": "OTHER",
+    "zoom": "none",
+    "confidence": 0.8,
+    "reason": "View drops past taxi and officer while disc stays low then crosses toward center."
+  },
+  {
+    "id": "E22",
+    "moving_thing": "Smoke rises over battlefield",
+    "camera": "OTHER",
+    "zoom": "none",
+    "confidence": 0.85,
+    "reason": "View descends through soil to reveal rooms, leaving smoke near top."
+  },
+  {
+    "id": "E23",
+    "moving_thing": "Fort party grows larger as red figure turns",
+    "camera": "OTHER",
+    "zoom": "in",
+    "confidence": 0.95,
+    "reason": "Wall and figures enlarge together with feet planted on same ledges."
+  },
+  {
+    "id": "E24",
+    "moving_thing": "Sailing ship rides up and over wave",
+    "camera": "FOLLOWS",
+    "zoom": "none",
+    "confidence": 0.74,
+    "reason": "Hull remains framed near middle as wave rolls beneath and viewpoint swings broadside."
+  },
+  {
+    "id": "E25",
+    "moving_thing": "Woman lifts teacup",
+    "camera": "OTHER",
+    "zoom": "in",
+    "confidence": 0.94,
+    "reason": "Camera closes on seated face before cup rises from lap."
+  },
+  {
+    "id": "E26",
+    "moving_thing": "Explosion billows upward",
+    "camera": "STATIC",
+    "zoom": "none",
+    "confidence": 0.92,
+    "reason": "Battlements and hills hold while plume climbs and spreads."
+  },
+  {
+    "id": "E27",
+    "moving_thing": "Underground meeting room comes into view",
+    "camera": "OTHER",
+    "zoom": "in",
+    "confidence": 0.97,
+    "reason": "Soil slides upward and opening enlarges around seated figures."
+  },
+  {
+    "id": "E28",
+    "moving_thing": "Officer walks left pulling wagon",
+    "camera": "FOLLOWS",
+    "zoom": "out",
+    "confidence": 0.98,
+    "reason": "Car wheel and lamp drift right while walker stays centered and gets smaller."
+  },
+  {
+    "id": "E29",
+    "moving_thing": "Bark panels separate around steel shaft",
+    "camera": "OTHER",
+    "zoom": "none",
+    "confidence": 0.92,
+    "reason": "Camera descends past shaft toward tunnel while panels open sideways."
+  }
+]

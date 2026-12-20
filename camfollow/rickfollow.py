@@ -16,7 +16,7 @@ Metrics:
   crash_zooms           crash-zoom events in the whole video
   travel_events         windows where a subject travels >= 0.12 W against the background in one direction
                         (residual speed > 1.5 px/f for >= 10 f, direction stable)
-  follow_share          share of travel events where the camera FOLLOWS: it pans/trucks >= 25 % of the subject's
+  follow_share          (really a COUPLED-move share, K2 check vs Gemini labels: out/K2/SCORE.md) share of travel events where the camera FOLLOWS: it pans/trucks >= 25 % of the subject's
                         travel in the same direction, or zooms >= 10 % across the event (G162 'coupled' move)
   follow_ratio_med      median over travel events of (camera travel along the subject's direction) / (subject travel)
 Exit 0 always (gating is done by camgate.py against Rick's band).

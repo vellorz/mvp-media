@@ -342,3 +342,210 @@ def haze(amount=0.012, color=(0.75, 0.82, 0.93)):
     out = next(n for n in N if n.type == 'OUTPUT_WORLD')
     v = N.new('ShaderNodeVolumeScatter'); v.inputs['Density'].default_value = amount; v.inputs['Color'].default_value = (*color, 1)
     L.new(v.outputs[0], out.inputs['Volume']); return v
+
+# S-A2. World coordinates in metres, time in seconds after the trigger.
+def _finish_fx(name, coll, ng, go, geo, shadows=False):
+    ng.links.new(geo, go.inputs[0])
+    host = _host(name, coll)
+    host.modifiers.new('fx', 'NODES').node_group = ng
+    host['envfx'] = name
+    host.visible_shadow = shadows
+    return host
+
+
+def light_rays(name, window_obj_or_point, dir, length=5., width=1., count=3,
+               seed=11, coll=None, rgb=(1., .87, .65), strength=.18):
+    """Fan of crossed cards. Width is aperture span. Object origin sampled at build."""
+    axis = Vector(dir)
+    if not axis.length or min(length, width, count) <= 0:
+        raise ValueError('Nonzero direction and positive dimensions/count required')
+    start = (window_obj_or_point.matrix_world.translation.copy()
+             if hasattr(window_obj_or_point, 'matrix_world') else Vector(window_obj_or_point))
+    rng = random.Random(seed)
+    mat = bpy.data.materials.new(name + '_add')
+    mat.use_nodes = True
+    mat.surface_render_method = 'BLENDED'
+    N, L = mat.node_tree.nodes, mat.node_tree.links
+    N.remove(N['Principled BSDF'])
+    uv = N.new('ShaderNodeSeparateXYZ')
+    L.new(N.new('ShaderNodeTexCoord').outputs['UV'], uv.inputs[0])
+    def mul(a, b):
+        return _math(N, L, 'MULTIPLY', a, b)
+    u, v = uv.outputs[0], uv.outputs[1]
+    profile = _math(N, L, 'SINE', mul(u, math.pi))
+    ramp = _math(N, L, 'MINIMUM', mul(v, 14.), 1.)
+    falloff = mul(ramp, _math(N, L, 'SUBTRACT', 1., v))
+    emission = N.new('ShaderNodeEmission')
+    emission.inputs['Color'].default_value = (*rgb, 1.)
+    L.new(mul(mul(profile, profile), mul(falloff, strength)), emission.inputs['Strength'])
+    add = N.new('ShaderNodeAddShader')
+    L.new(N.new('ShaderNodeBsdfTransparent').outputs[0], add.inputs[0])
+    L.new(emission.outputs[0], add.inputs[1])
+    L.new(add.outputs[0], N['Material Output'].inputs['Surface'])
+
+    verts, faces = [], []
+    for i in range(count):
+        x = width * ((i + rng.uniform(.32, .68)) / count - .5)
+        radius = width * rng.uniform(.38, .72) / count
+        for dx, dy in ((radius, 0.), (0., radius)):
+            j = len(verts)
+            verts.extend([(x-dx, -dy, 0.), (x+dx, dy, 0.),
+                          (1.55*x+2*dx, 2*dy, length), (1.55*x-2*dx, -2*dy, length)])
+            faces.append((j, j+1, j+2, j+3))
+    ng, N, L, gi, go = _gn('FX_' + name)
+    phase = _math(N, L, 'ADD', _math(N, L, 'MULTIPLY', _time(N), .7), rng.random()*math.tau)
+    breathe = _math(N, L, 'MULTIPLY_ADD', _math(N, L, 'SINE', phase), .018, 1.)
+    scale = N.new('ShaderNodeCombineXYZ')
+    for i in (0, 1):
+        L.new(breathe, scale.inputs[i])
+    scale.inputs[2].default_value = 1.
+    xf = N.new('GeometryNodeTransform')
+    L.new(gi.outputs[0], xf.inputs['Geometry'])
+    L.new(scale.outputs[0], xf.inputs['Scale'])
+    host = _finish_fx(name, coll, ng, go, xf.outputs[0])
+    host.data.from_pydata(verts, [], faces)
+    layer = host.data.uv_layers.new(name='UVMap')
+    for i, loop in enumerate(layer.data):
+        loop.uv = ((0,0), (1,0), (1,1), (0,1))[i % 4]
+    host.data.materials.append(mat)
+    host.location = start
+    host.rotation_mode = 'QUATERNION'
+    host.rotation_quaternion = axis.to_track_quat('Z', 'Y')
+    return host
+
+
+def _flight(name, kind, origin, frame, count, speed, size, dur, seed, coll,
+            rgb, fps, gravity, bounce=0., ring_radius=0., emit=0.):
+    scene = bpy.context.scene
+    if fps is None:
+        fps = scene.render.fps / scene.render.fps_base
+    x, y, z = origin
+    solid = kind == 'debris'
+    wet = kind == 'splash'
+    if min(count, speed, size, dur, gravity, fps) <= 0 or (solid and z < 0):
+        raise ValueError('Positive parameters required, debris starts at or above floor')
+    ng, N, L, gi, go = _gn('FX_' + name)
+    def op(code, a, b=None):
+        return _math(N, L, code, a, b)
+    def mul(a, b): return op('MULTIPLY', a, b)
+    def plus(a, b): return op('ADD', a, b)
+    def sub(a, b): return op('SUBTRACT', a, b)
+    def rand(lo, hi, offset): return _rand(N, L, 'FLOAT', lo, hi, seed+offset)
+    def xyz(*values):
+        n = N.new('ShaderNodeCombineXYZ')
+        for socket, value in zip(n.inputs, values):
+            if hasattr(value, 'is_output'):
+                L.new(value, socket)
+            else:
+                socket.default_value = value
+        return n.outputs[0]
+    def arc(t, vz):
+        return mul(t, sub(vz, mul(.5*gravity, t)))
+
+    now = N.new('GeometryNodeInputSceneTime').outputs['Frame']
+    age = mul(sub(now, frame), 1./fps)
+    t = op('MAXIMUM', age, 0.)
+    active = mul(sub(1., op('LESS_THAN', age, 0.)), op('LESS_THAN', t, dur))
+    fade = op('MINIMUM', 1., mul(5./dur, sub(dur, t)))
+    radius = rand(size*.55, size, 1)
+    angle = rand(0., math.tau, 2)
+    radial = rand(.25*speed, .85*speed, 3)
+    vz = rand(.45*speed, speed, 4)
+    travel = t
+    height = plus(z, arc(t, vz))
+    if solid:
+        # Solve the descending root analytically. Stop at the second contact.
+        impact = op('SQRT', plus(mul(vz, vz), 2.*gravity*z))
+        hit = mul(plus(vz, impact), 1./gravity)
+        rebound = mul(impact, bounce)
+        after = op('MAXIMUM', 0., sub(t, hit))
+        flight2 = op('MINIMUM', after, mul(2./gravity, rebound))
+        travel = plus(op('MINIMUM', t, hit), mul(.48, flight2))
+        height = plus(radius, plus(op('MAXIMUM', height, 0.),
+                                   op('MAXIMUM', arc(flight2, rebound), 0.)))
+        rotation = xyz(mul(travel, rand(-9., 9., 5)), mul(6., travel), angle)
+        shape = (.96, .57, .78)
+    else:
+        if wet:
+            active = mul(active, op('GREATER_THAN', height, z))
+        # Local X follows instantaneous velocity, including the downward arc.
+        pitch = op('ARCTAN2', sub(mul(gravity, t), vz), radial)
+        rotation = xyz(0., pitch, angle)
+        shape = (1.65, .82, .82) if wet else (5., .55, .55)
+    distance = mul(radial, travel)
+    pos = xyz(plus(x, mul(distance, op('COSINE', angle))),
+              plus(y, mul(distance, op('SINE', angle))), height)
+    line = N.new('GeometryNodeMeshLine')
+    line.inputs['Count'].default_value = count
+    sp = N.new('GeometryNodeSetPosition')
+    L.new(line.outputs[0], sp.inputs['Geometry'])
+    L.new(pos, sp.inputs['Position'])
+    mat = _mat_dust(name + '_mat', rgb, emit)
+    if wet:
+        mat.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .18
+    ball = N.new('GeometryNodeMeshIcoSphere')
+    ball.inputs['Radius'].default_value = 1.
+    ball.inputs['Subdivisions'].default_value = 1 if solid else 2
+    inst = N.new('GeometryNodeInstanceOnPoints')
+    L.new(sp.outputs[0], inst.inputs['Points'])
+    L.new(active, inst.inputs['Selection'])
+    L.new(ball.outputs[0], inst.inputs['Instance'])
+    rot = N.new('FunctionNodeEulerToRotation')
+    L.new(rotation, rot.inputs[0])
+    L.new(rot.outputs[0], inst.inputs['Rotation'])
+    scale = _vmath(N, L, 'SCALE', shape)
+    L.new(mul(radius, fade), scale.node.inputs['Scale'])
+    L.new(scale, inst.inputs['Scale'])
+    realize = N.new('GeometryNodeRealizeInstances')
+    L.new(inst.outputs[0], realize.inputs[0])
+    geo = realize.outputs[0]
+    if wet:
+        # Animate a horizontal annulus independently of the last droplet.
+        circle = N.new('GeometryNodeCurvePrimitiveCircle')
+        circle.inputs['Resolution'].default_value = 64
+        L.new(plus(size, mul(t, ring_radius/dur)), circle.inputs['Radius'])
+        tube = N.new('GeometryNodeCurvePrimitiveCircle')
+        tube.inputs['Resolution'].default_value = 6
+        L.new(mul(size*.55, op('MAXIMUM', 0., sub(1., mul(t, 1./dur)))), tube.inputs['Radius'])
+        mesh = N.new('GeometryNodeCurveToMesh')
+        L.new(circle.outputs[0], mesh.inputs['Curve'])
+        L.new(tube.outputs[0], mesh.inputs['Profile Curve'])
+        move = N.new('GeometryNodeTransform')
+        move.inputs['Translation'].default_value = (x, y, z+.003)
+        L.new(mesh.outputs[0], move.inputs['Geometry'])
+        switch = N.new('GeometryNodeSwitch')
+        switch.input_type = 'GEOMETRY'
+        L.new(op('GREATER_THAN', mul(age, sub(dur, age)), 0.), switch.inputs['Switch'])
+        L.new(move.outputs[0], switch.inputs['True'])
+        join = N.new('GeometryNodeJoinGeometry')
+        L.new(geo, join.inputs[0])
+        L.new(switch.outputs[0], join.inputs[0])
+        geo = join.outputs[0]
+    sm = N.new('GeometryNodeSetMaterial')
+    sm.inputs['Material'].default_value = mat
+    L.new(geo, sm.inputs['Geometry'])
+    host = _finish_fx(name, coll, ng, go, sm.outputs[0], solid)
+    host['burst_frame'] = frame
+    return host
+
+
+def debris(name, origin, frame, count=17, speed=3., size=.032, dur=1.35,
+           seed=12, coll=None, rgb=(.32,.18,.08), fps=None, gravity=9.81, bounce=.36):
+    """Faceted chips. Origin z is bottom clearance. Bounce is restitution."""
+    return _flight(name, 'debris', origin, frame, count, speed, size, dur,
+                   seed, coll, rgb, fps, gravity, bounce=bounce)
+
+
+def sparks(name, origin, frame, count=14, speed=4., size=.012, dur=.24,
+           seed=13, coll=None, rgb=(1.,.48,.065), fps=None, gravity=9.81, emit=8.):
+    """Short emissive streaks aligned with ballistic velocity."""
+    return _flight(name, 'sparks', origin, frame, count, speed, size, dur,
+                   seed, coll, rgb, fps, gravity, emit=emit)
+
+
+def splash(name, origin, frame, count=24, speed=2.7, size=.019, dur=.8,
+           seed=14, coll=None, rgb=(.5,.78,1.), fps=None, gravity=9.81, ring_radius=.82):
+    """Spray returns to the horizontal water plane through origin."""
+    return _flight(name, 'splash', origin, frame, count, speed, size, dur,
+                   seed, coll, rgb, fps, gravity, ring_radius=ring_radius, emit=.45)
+

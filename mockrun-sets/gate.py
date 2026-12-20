@@ -71,7 +71,7 @@ def build():
     sc['set_name'] = 'GATE'
     S.SET = S.coll('SET_GATE'); SET = S.SET; S.coll('LIGHTS'); S.coll('MARKS'); fxc = S.coll('FX')
     for n in ('LL_chr_only', 'LL_chr_cards', 'LL_twins'): S.coll(n)
-    lime = M.stone('gt_lime', (0.66, 0.62, 0.53)); limew = M.plaster('gt_whitewash', (0.56, 0.54, 0.49))
+    lime = M.stone('gt_lime', (0.66, 0.62, 0.53)); limew = M.plaster('gt_whitewash', (0.50, 0.44, 0.35))
     wood = M.planks('gt_gatewood', (0.20, 0.10, 0.04), board=0.16); iron = M.flat('gt_iron', (0.025, 0.025, 0.027), 0.45, 0.7)
     roof = M.tiles_roof('gt_roof')
     setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.22, 0.20, 0.17), tile=1.6, keep_hue=0.3, fallback=lambda: M.cobbles('gt_setts_p'))
@@ -158,12 +158,14 @@ def build():
     hdr = os.path.join(M.PH, 'hdri', 'kloofendal_48d_partly_cloudy_puresky_2k.hdr')
     sd = bpy.data.lights.new('GT_sun', 'SUN'); sd.energy = 3.4; sd.color = (1.0, 0.80, 0.58); sd.angle = math.radians(1.0)
     so = bpy.data.objects.new('GT_sun', sd); S.link(so, S.coll('LIGHTS')); so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()
-    fd = bpy.data.lights.new('GT_fill', 'AREA'); fd.energy = 900; fd.color = (0.72, 0.82, 1.0); fd.size = 30
+    fd = bpy.data.lights.new('GT_fill', 'AREA'); fd.energy = 480; fd.color = (0.62, 0.74, 1.0); fd.size = 30
     fo = bpy.data.objects.new('GT_fill', fd); fo.location = (6, -25, 14); fo.rotation_euler = (math.radians(65), 0, math.radians(10)); S.link(fo, S.coll('LIGHTS'))
     t = so.copy(); t.data = so.data.copy(); t.name = 'GT_sun_CHR'; S.link(t, S.coll('LIGHTS')); t.hide_render = True; so['chr_twin'] = t.name
     # ---- FX
     FX.leaves('fx_leaves', (-10, -4, 0.05), (10, WY - 0.3, 3.0), count=45, wind=(1.4, 0.15, -0.25), coll=fxc)
     FX.birds('fx_pigeons', (-18, -1, 6.5), (18, 1, 9.0), count=3, span=0.55, flap_hz=5.0, rgb=(0.45, 0.47, 0.50), period=3.5, coll=fxc, seed=4)
+    # Rick's #1 env FX (Q4/S-A2): soft sun shafts slanting down past the bell tower onto the gate (S02)
+    FX.light_rays('fx_rays', (-3.2, WY + 0.6, 5.2), tuple(-sun_dir), length=6.0, width=1.6, count=4, coll=fxc, rgb=(1.0, 0.86, 0.62), strength=0.16)
     FX.motes('fx_dust', (-6, -3, 0.2), (6, WY - 0.3, 3.0), count=400, size=0.005, vel=(0.10, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.9, 0.75), emit=0.05)
     # ---- marks + cams
     S.empty('MARK_gate_center', (0, WY - 0.1, 0.06)); S.empty('MARK_monk', (0, 0.6, 0.06))

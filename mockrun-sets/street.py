@@ -30,9 +30,9 @@ VARIANTS = {
     'QUEUE_DAY':  dict(sun_pos=(-0.92, -0.45, 0.30), sun_E=4.2, sun_rgb=(1.0, 0.68, 0.38), sky_zen=(0.12, 0.20, 0.45), sky_hor=(1.0, 0.64, 0.34),
                        sky_S=0.9, fill_E=38, fill_rgb=(0.70, 0.78, 1.0), lanterns=0.0, shopglow=60, era='old', fx=('pigeons', 'dust', 'sparkle')),
     'QUEUE_DUSK': dict(sun_pos=(-0.95, -0.25, 0.07), sun_E=1.2, sun_rgb=(1.0, 0.55, 0.30), sky_zen=(0.04, 0.05, 0.20), sky_hor=(0.85, 0.42, 0.28),
-                       sky_S=0.55, fill_E=35, fill_rgb=(0.50, 0.55, 0.95), lanterns=90.0, shopglow=160, era='old', fx=('motes_lantern', 'pigeons')),
+                       sky_S=0.55, fill_E=35, fill_rgb=(0.50, 0.55, 0.95), lanterns=90.0, shopglow=160, era='old', fx=('motes_lantern', 'pigeons', 'rays_door')),
     'NOW':        dict(sun_pos=(0.85, -0.30, 0.48), sun_E=5.2, sun_rgb=(1.0, 0.96, 0.88), sky_zen=(0.04, 0.17, 0.55), sky_hor=(0.60, 0.75, 0.90),
-                       sky_S=1.05, fill_E=60, fill_rgb=(0.78, 0.87, 1.0), lanterns=0.0, shopglow=50, era='now', fx=('pigeons', 'steam_boxes', 'dust')),
+                       sky_S=1.05, fill_E=60, fill_rgb=(0.78, 0.87, 1.0), lanterns=0.0, shopglow=50, era='now', fx=('pigeons', 'steam_boxes', 'dust', 'rays_sun')),
 }
 
 def coll(name, parent=None):
@@ -412,6 +412,10 @@ def build(variant):
         L['chr_twin'] = t.name
     # ---- FX
     fxc = coll('FX')
+    if 'rays_door' in V['fx']:   # warm shop-door glow shafts across the queue (S17), Rick's #1 FX
+        FX.light_rays('fx_rays_door', (0.0, FY - 0.1, 2.3), (0.15, -1.0, -0.55), length=4.5, width=1.4, count=4, coll=fxc, rgb=(1.0, 0.72, 0.40), strength=0.20)
+    if 'rays_sun' in V['fx']:    # morning sun shafts over the door (S23)
+        FX.light_rays('fx_rays_sun', (2.0, FY - 0.6, 4.5), tuple(-sun_dir), length=5.5, width=1.5, count=4, coll=fxc, rgb=(1.0, 0.92, 0.75), strength=0.14)
     if 'gulls' in V['fx']: FX.birds('fx_gulls', (-30, -14, 9), (30, -10, 11), count=4, coll=fxc)
     if 'pigeons' in V['fx']: FX.birds('fx_pigeons', (-25, 0, 6), (25, 2, 7.5), count=3, span=0.55, flap_hz=5.0, rgb=(0.45, 0.47, 0.50), period=3.0, coll=fxc, seed=11)
     if 'dust' in V['fx']: FX.motes('fx_dust', (-14, -3.2, 0.2), (14, FY - 0.2, 3.0), count=500, size=0.005, vel=(0.12, 0.02, 0.01), turb=0.2, coll=fxc, rgb=(1.0, 0.92, 0.78), emit=0.05)

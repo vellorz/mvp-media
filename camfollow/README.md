@@ -73,3 +73,11 @@ hero ~0.38 of frame height with at most 1 shot in 5 a tiny beat under 0.15, fore
 camfollow_check.py prints per-shot hero height / camera height / lens and a video summary, WARN only. It becomes a gate
 (and a camgate video band) only after P-A1's 35-video census passes Rick (rule 698). Bench: hero 0.32/0.47, eye-height
 cameras 2/2 -> WARN, as expected for the old bench camera.
+
+## Rig yaw cap (Dec 20, pop thread catch)
+The 2D rig (cards, noodle arms, hand cards, wleg curves) only lines up from the shot camera's own yaw. apply_plan now ends
+with yaw_cap(): the camera's world yaw stays within a soft (tanh) 8 deg of its keyed yaw, and the rest of each pan becomes
+lens shift_x, so the subject still travels on screen the same way (no parallax either way). Whip frames keep their rotation.
+Get the 3/4 view by turning the SET root around the characters (~-25..-62 deg, pop after.py @796a2d2), not the camera.
+Plan key `rig_yaw_tol_deg` (or framing.rig_yaw_tol_deg); null turns it off once C's rig faces any camera.
+Verified: bench PASS (walk 0.73, thrown 0.61), journey PASS, K1's 10 cases 10/10. Bench pans of 25-32 deg were moved into shift.

@@ -23,7 +23,7 @@ class until track Q's per-action numbers (Q2) land; then edit CLASS only.
 """
 import math
 import bpy
-from mathutils import Vector, Quaternion
+from mathutils import Vector, Quaternion, Euler
 
 GUARD = 0.72      # subject centre stays inside 72 % of the half-frame (rule: subject never leaves a follow shot)
 GUARD_LEAD = 0.30 # ...and inside 30 % on the side it travels toward: lead room ahead of the subject (INFERRED framing)
@@ -72,7 +72,7 @@ def _curve(idb, path, idx):
 def _fc(idb, path, idx, frame):
     fc = _curve(idb, path, idx)
     if fc is None:
-        idb.keyframe_insert(data_path=path, index=-1 if path == "lens" else idx, frame=frame)
+        idb.keyframe_insert(data_path=path, index=-1 if path in ("lens", "shift_x", "shift_y") else idx, frame=frame)
         fc = _curve(idb, path, idx)
     return fc
 
@@ -314,6 +314,44 @@ def chain(cam, f0, f1, skip=(), seed=0, move=18, hold=3, zoom_pf=1.25, pan_pf=0.
     return {"cam": cam.name, "chain": [f0, f1], "keys": len(keys)}
 
 
+RIG_YAW_TOL = 8.0   # deg. The 2D rig (body/face cards, noodle arms, hand cards, wleg curves) only lines up from the shot
+                    # camera's own yaw (pop thread, rick-pop after.py @796a2d2): pans beyond this go into lens shift.
+
+
+def yaw_cap(cam, f0, f1, tol=RIG_YAW_TOL, skip=()):
+    """Keep the camera's world yaw within `tol` deg of its keyed (pre-camfollow) yaw; the excess pan becomes lens
+    shift_x, so the frame still travels with the subject on screen (no parallax either way) while the 2D cards stay
+    facing the lens. Run last (after chain, follows, crashes: shift is computed from the final lens). Whip frames
+    (`skip`) keep their rotation (5-f motion-blurred whips). Returns the largest excess moved into shift (deg)."""
+    sc = bpy.context.scene; cam = bpy.data.objects[cam] if isinstance(cam, str) else cam
+    quat = cam.rotation_mode == "QUATERNION"; path = "delta_rotation_quaternion" if quat else "delta_rotation_euler"
+    keep = sc.frame_current; lim = math.radians(tol); plan_ = {}; worst = 0.0
+    for f in range(f0, f1 + 1):
+        if f in skip: continue
+        sc.frame_set(f); mw = cam.matrix_world.copy()
+        d = getattr(cam, path).copy(); setattr(cam, path, Quaternion() if quat else Euler((0, 0, 0), d.order))
+        bpy.context.view_layer.update(); mb = cam.matrix_world.copy(); setattr(cam, path, d); bpy.context.view_layer.update()
+        fa = -mw.to_3x3().col[2]; fb = -mb.to_3x3().col[2]
+        e = math.atan2(fa.y, fa.x) - math.atan2(fb.y, fb.x); e = (e + math.pi) % (2 * math.pi) - math.pi   # + = turned left
+        corr = e - lim * math.tanh(e / lim)          # soft cap (tanh): no corner in the yaw, so no screen-velocity pop
+        if abs(corr) < 1e-5: continue
+        worst = max(worst, abs(corr))
+        vf = cam.data.view_frame(scene=sc)
+        TL = max((max(v[k] for v in vf) - min(v[k] for v in vf)) / (2 * abs(vf[0].z)) for k in (0, 1))
+        plan_[f] = (corr, d, TL)
+    S0 = {f: _val(cam.data, "shift_x", -1, f) for f in range(f0 - 1, f1 + 2)}   # snapshot first (keys below would leak forward)
+    for f, (corr, d, TL) in plan_.items():
+        q = Quaternion((0, 0, 1), -corr) @ (d if quat else d.to_quaternion())
+        v = q if quat else q.to_euler(d.order, d)
+        for i, x in enumerate(v): _key(cam, path, i, f, x)
+        _key(cam.data, "shift_x", -1, f, S0[f] - math.tan(corr) / (2 * TL))
+    # frames back inside the tolerance next to capped ones keep their current shift: key them so interpolation is right
+    for f in range(f0, f1 + 1):
+        if f not in plan_ and ((f - 1) in plan_ or (f + 1) in plan_): _key(cam.data, "shift_x", -1, f, S0[f])
+    sc.frame_set(keep)
+    return math.degrees(worst)
+
+
 def apply_plan(plan):
     """plan = {"shots": [{"shot", "cam", "f0", "f1", "line", "follow": [{"subject","f0","f1","class", opt track/push/lag/mode/lead}],
                           "crash": [{"f","scale","frames"}], opt "chain": false,
@@ -322,7 +360,8 @@ def apply_plan(plan):
     (the same file camplan_check.py and camfollow_check.py read). Order: the shot's eased move chain first (between
     follow windows), then the follows (their framing guard sees the chain), then the crash zooms."""
     names = plan.get("subjects", {})          # role -> Blender object name, filled in by the shot builder
-    plan = {"shots": [dict(s, follow=[dict(fw, subject=names.get(fw["subject"], fw["subject"])) for fw in s.get("follow", [])])
+    tol_in = plan.get("rig_yaw_tol_deg", plan.get("framing", {}).get("rig_yaw_tol_deg", RIG_YAW_TOL))
+    plan = {"rig_yaw_tol_deg": tol_in, "shots": [dict(s, follow=[dict(fw, subject=names.get(fw["subject"], fw["subject"])) for fw in s.get("follow", [])])
                       for s in plan["shots"]]}
     # one camera per journey: beats joined by "move" share a camera, so every offset (follow, crash) is held to the
     # camera's LAST frame, not the beat's, or the next beat would snap back (camera continuity across move joins)
@@ -354,4 +393,17 @@ def apply_plan(plan):
             done.append(whip(pv["cam"], s["f0"], s["cam"], s["whip_in"].get("dir", 1), s["whip_in"].get("frames", 5), s["whip_in"].get("deg", 35.0)))
         for c in s.get("crash", []):
             done.append(crash(s["cam"], c["f"], c.get("scale", 2.0), c.get("frames", 10), until=cam_end[s["cam"]]))
+    tol = plan.get("rig_yaw_tol_deg", RIG_YAW_TOL)
+    if tol is not None:   # 2D rig: pans past tol go into lens shift (whip frames excepted)
+        whipf = {}
+        for i, s in enumerate(plan["shots"]):
+            w = s.get("whip_in")
+            if w and i > 0:
+                n = w.get("frames", 5); pv = plan["shots"][i - 1]["cam"]
+                whipf.setdefault(pv, set()).update(range(s["f0"] - n, s["f0"]))
+                whipf.setdefault(s["cam"], set()).update(range(s["f0"], s["f0"] + n + 1))
+        cam_start = {}
+        for s in plan["shots"]: cam_start[s["cam"]] = min(cam_start.get(s["cam"], 10 ** 9), s["f0"])
+        for c in cam_end:
+            done.append({"cam": c, "yaw_cap_deg": round(yaw_cap(c, cam_start[c], cam_end[c], tol, whipf.get(c, set())), 1)})
     return done

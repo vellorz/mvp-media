@@ -35,10 +35,12 @@
   ],
   "tilt_up_deg": [
    0,
-   8
+   16
   ],
   "foreground_near_lens": true,
-  "sky_top20_median": 0.24
+  "sky_top20_median": 0.24,
+  "yaw_off_facade_by": "set_root_rotation",
+  "rig_yaw_tol_deg": 8
  },
  "shots": [
   {

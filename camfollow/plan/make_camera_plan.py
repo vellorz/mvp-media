@@ -82,7 +82,10 @@ FRAMING = {"status": "INFERRED - warn only until P-A1 numbers pass Rick (rule 69
            "hero_h": {"p10": 0.25, "median": 0.38, "p90": 0.65, "target": 0.35},   # character height / frame height
            "tiny_beat": {"below": 0.15, "max_share": 0.2},   # ~1 shot in 5 may be a tiny-scale beat that resolves
            "cam_height_m": [0.3, 0.6], "eye_height_ok_share": 0.3,  # Rick: knee-to-waist camera in most outdoor shots
-           "lens_mm": [18, 24], "yaw_off_facade_deg": [25, 50], "tilt_up_deg": [0, 8],
+           "lens_mm": [18, 24], "tilt_up_deg": [0, 16],
+           # 2D rig (cards, noodle arms, wleg curves) only lines up when the camera keeps the rig's yaw (looking +Y).
+           # The 3/4 view comes from turning the SET root ~-25..-62 deg around the characters, NOT the camera (POP after.py @796a2d2).
+           "yaw_off_facade_deg": [25, 50], "yaw_off_facade_by": "set_root_rotation", "rig_yaw_tol_deg": 8,
            "foreground_near_lens": True, "sky_top20_median": 0.24}
 plan = {"_doc": __doc__.strip().splitlines()[0], "subjects": {}, "framing": FRAMING, "shots": shots,
         "_budget": {"planned_crashes": sum(len(s["crash"]) for s in shots), "minutes": round(mins, 2),

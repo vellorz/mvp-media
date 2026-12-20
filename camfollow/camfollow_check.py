@@ -148,7 +148,15 @@ if FR:
         if best and best < FR["tiny_beat"]["below"]: tiny += 1
         if ch > 1.0: eye += 1; warns.append(f"camera at eye height {ch:.2f} m (Rick {FR['cam_height_m'][0]}-{FR['cam_height_m'][1]} m)")
         if not (FR["lens_mm"][0] <= lens <= FR["lens_mm"][1] * 1.5): warns.append(f"lens {lens:.0f} mm")
-        rep["framing"].append({"shot": s["shot"], "f": f, "hero_h": round(best, 3), "cam_z": round(ch, 2), "lens": round(lens, 1), "warn": warns})
+        # rig yaw: camfollow pans (delta_rotation z) must stay within rig_yaw_tol_deg of the rig's facing (whip frames excepted)
+        wf = set(); w = s.get("whip_in")
+        if w: wf = set(range(s["f0"] - w.get("frames", 5) - 1, s["f0"] + w.get("frames", 5) + 2))
+        yaw = 0.0
+        for g in range(s["f0"], s["f1"] + 1, 2):
+            if g in wf: continue
+            sc.frame_set(g); yaw = max(yaw, abs(math.degrees(cam.delta_rotation_euler.z)))
+        if yaw > FR.get("rig_yaw_tol_deg", 8) + 0.5: warns.append(f"pan {yaw:.0f} deg off rig yaw (2D cards may come loose; turn the set instead)")
+        rep["framing"].append({"shot": s["shot"], "f": f, "hero_h": round(best, 3), "cam_z": round(ch, 2), "lens": round(lens, 1), "pan_deg": round(yaw, 1), "warn": warns})
     n = max(1, len(rep["framing"])); hs = sorted(r["hero_h"] for r in rep["framing"] if r["hero_h"])
     rep["framing_video"] = {"hero_h_median": hs[len(hs) // 2] if hs else None, "tiny_share": round(tiny / n, 2),
                             "eye_height_share": round(eye / n, 2), "status": FR.get("status")}

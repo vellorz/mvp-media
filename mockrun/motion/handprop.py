@@ -67,7 +67,12 @@ def analyse(d):
                 touching = bool(T[f - 1].get('near')) and T[f - 1]['near'][0][1] / HW <= CT
                 if back or touching:
                     faults.append(dict(kind='POP', ch=ch, side=sd, f=f, val=round(v, 3), what='hand jumps %.2f HW in 1 f and %s' % (v, 'comes back (spike)' if back else 'was on %s' % T[f - 1]['near'][0][0])))
-                else: snaps.append(dict(ch=ch, side=sd, f=f, val=round(v, 3)))
+                else:
+                    # one MOVE = consecutive jump frames; Rick's measure (BUILD_ORDER A7: 60 snaps median 2 f, 72 tweens median 7 f)
+                    # counts a move finished in <= 2 f as ONE snap; >= 3 f is a fast tween, not a snap (fixed Dec 20: we counted every frame)
+                    if snaps and snaps[-1]['ch'] == ch and snaps[-1]['side'] == sd and f - snaps[-1]['f_end'] == 1:
+                        snaps[-1]['f_end'] = f; snaps[-1]['n'] += 1; snaps[-1]['val'] = round(snaps[-1]['val'] + v, 3)
+                    else: snaps.append(dict(ch=ch, side=sd, f=f, f_end=f, n=1, val=round(v, 3)))
         # contacts
         near = {f: (T[f]['near'][0] if T[f]['near'] else None) for f in fs}
         for f in fs:
@@ -115,6 +120,7 @@ def analyse(d):
                 if dj > .25: faults.append(dict(kind='SNAPREL', ch=ch, side=sd, f=b + 1, val=round(min(dj, 9), 2), what='release of %s jumps %.2f HW in 1 f' % (tg, min(dj, 9))))
             if drift > SLIDE: faults.append(dict(kind='SLIDE', ch=ch, side=sd, f=worst[1] or a, val=round(drift, 3), what='hand drifts %.2f HW over a %d-f hold of %s' % (drift, b - a + 1, tg)))
             episodes.append(dict(released=b+1 in T, ch=ch, side=sd, target=tg, a=a, b=b, approach=app, drift=round(drift, 3), mat=d['targets'].get(tg, {}).get('mat', [])))
+    analyse.moves = snaps; snaps = [x for x in snaps if x['n'] <= 2]
     analyse.snaps = snaps
     return faults, episodes
 

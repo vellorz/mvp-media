@@ -85,7 +85,7 @@ while i < n:
     if cz[i]:
         j = i
         while j + 1 < n and cz[j + 1]: j += 1
-        if i - last > 6: ev.append([i + 1, j + 1, float(Z[i:j + 1].sum())])
+        if i - last > 6 or CUT[last+1:i].any(): ev.append([i + 1, j + 1, float(Z[i:j + 1].sum())])
         else: ev[-1][1] = j + 1; ev[-1][2] += float(Z[i:j + 1].sum())
         last = j; i = j + 1
     else: i += 1

@@ -58,7 +58,11 @@ if a[0] == "band":
     json.dump(B, open(os.path.join(HERE, "rickband.json"), "w"), indent=1); print(json.dumps(B, indent=1)); sys.exit(0)
 bp = a[a.index("--band") + 1] if "--band" in a else os.path.join(HERE, "rickband.json")
 B = json.load(open(bp))
+if '--band' in a:
+    i = a.index('--band')
+    del a[i:i+2]
 if a[0] == "selftest":
+    if len(a) < 2: sys.exit(2)
     rows = [load(p) for p in a[1:]]; n_ok = 0; n_env = 0; per = {k: 0 for k in KEYS}
     for r in rows:
         bad = gate(r, B, quiet=True); n_ok += all(r.get(k) is not None and B[k]["p10"] <= r[k] <= B[k]["p90"] for k in KEYS)
@@ -67,7 +71,7 @@ if a[0] == "selftest":
         soft_ok = all(r.get(k) is not None and B[k]["p10"] <= r[k] <= B[k]["p90"] for k in KEYS)
         print(f"  {os.path.basename(r['video']):28s} gate " + ("PASS" if not bad else "FAIL: " + ", ".join(bad)) + f" | all inside p10..p90: {soft_ok}")
     print(f"Rick self-test (band n={B['_n']}): GATE (envelope, rule 698) {n_env}/{len(rows)}; all four inside p10..p90 (warn level) {n_ok}/{len(rows)}; "
-          + "per metric p10..p90: " + ", ".join(f"{k} {v}/{len(rows)}" for k, v in per.items())); sys.exit(0)
+          + "per metric p10..p90: " + ", ".join(f"{k} {v}/{len(rows)}" for k, v in per.items())); sys.exit(int(n_env != len(rows)))
 r = load(a[1]); bad = gate(r, B)
 print(f"{os.path.basename(r['video'])}: " + ("PASS" if not bad else "FAIL: " + ", ".join(bad)) + (f" (warn: {', '.join(WARN)})" if WARN else ""))
 sys.exit(1 if bad else 0)

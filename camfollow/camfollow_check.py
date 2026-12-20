@@ -32,8 +32,10 @@ sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
 def centre_and_h(o):
     pts = []
     for ob in [o] + list(o.children_recursive):
-        if ob.type == "MESH" and not ob.hide_render: pts += [ob.matrix_world @ Vector(c) for c in ob.bound_box]
-    if not pts: return o.matrix_world.translation.copy(), [o.matrix_world.translation.copy()]
+        if ob.type == "MESH" and not ob.hide_render:
+            ob = ob.evaluated_get(dg)
+            pts += [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+    if not pts: return o.matrix_world.translation.copy(), [o.matrix_world.translation.copy()] * 4
     lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)])
     return (lo + hi) / 2, [Vector((lo.x, lo.y, lo.z)), Vector((hi.x, hi.y, hi.z)), Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)), Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, hi.z))]
 
@@ -44,11 +46,8 @@ def proj(cam, p):
 
 def frozen_cam(cam, f):
     sc.frame_set(f)
-    fz = bpy.data.objects.get("_camfollow_frozen")
-    if fz is None:
-        fz = bpy.data.objects.new("_camfollow_frozen", cam.data.copy())
-    fz.data.lens = cam.data.lens; fz.data.sensor_fit = cam.data.sensor_fit; fz.data.sensor_width = cam.data.sensor_width
-    fz.data.shift_x = cam.data.shift_x; fz.data.shift_y = cam.data.shift_y
+    fz = bpy.data.objects.new("_camfollow_frozen", cam.data.copy())
+    fz.data.animation_data_clear()
     fz.matrix_world = cam.matrix_world.copy(); return fz
 
 
@@ -59,15 +58,20 @@ rep = {"windows": [], "crashes": []}; ok_all = True
 for s in plan["shots"]:
     cam = bpy.data.objects[s["cam"]]
     for fw in s.get("follow", []):
-        sub = bpy.data.objects[fw["subject"]]; f0, f1 = fw["f0"], fw["f1"]
+        sub = bpy.data.objects[fw["subject"]]; f0, f1 = max(s["f0"], fw["f0"]), min(s["f1"], fw["f1"])
+        if f0 >= f1: raise ValueError("No usable follow interval")
         fz = frozen_cam(cam, f0)
         A, F, H = [], [], []
         for f in range(f0, f1 + 1):
             sc.frame_set(f)
             c, ends = centre_and_h(sub)
-            a, _ = proj(cam, c); z, _ = proj(fz, c)
+            a, depth = proj(cam, c); z, _ = proj(fz, c)
+            if depth <= 0: a.x = -1
             A.append(a); F.append(z)
             H.append((proj(cam, ends[3])[0] - proj(cam, ends[2])[0]).length)
+        data = fz.data
+        bpy.data.objects.remove(fz)
+        bpy.data.cameras.remove(data)
         ft = F[-1] - F[0]; L = ft.length
         if L < 1e-4:
             ratio = 0.0
@@ -113,7 +117,6 @@ for i, s in enumerate(plan["shots"]):
     rep["joins"].append({"shot": s["shot"], "cam": s["cam"], "f": f, "step": round(steps[f], 4), "median_around": round(med, 4), "PASS": ok})
 for j in rep["joins"]:
     print(f"  {j['shot']:6s} move join f{j['f']} on {j['cam']}: step {j['step']} vs median {j['median_around']}  {'PASS' if j['PASS'] else 'FAIL (camera jumps at a no-cut join)'}")
-bpy.data.objects.remove(bpy.data.objects["_camfollow_frozen"]) if "_camfollow_frozen" in bpy.data.objects else None
 for w in rep["windows"]:
     print(f"  {w['shot']:6s} {w['subject']:22s} f{w['f0']}-{w['f1']} {str(w['class']):8s} follow {w['follow_ratio']:5.2f} zoom {w['zoom_pct']:6.1f}% in-frame {w['in_frame']:.2f} pops {len(w['pops'])}  {'PASS' if w['PASS'] else 'FAIL'}")
 for c in rep["crashes"]:

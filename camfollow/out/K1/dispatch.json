@@ -1,0 +1,154 @@
+{
+  "original": [
+    [
+      "chain",
+      [
+        "A",
+        1,
+        120
+      ],
+      {
+        "seed": 0,
+        "skip": [
+          [
+            80,
+            145
+          ],
+          [
+            20,
+            75
+          ]
+        ]
+      }
+    ],
+    [
+      "chain",
+      [
+        "B",
+        121,
+        240
+      ],
+      {
+        "seed": 1,
+        "skip": []
+      }
+    ],
+    [
+      "follow",
+      [
+        "A",
+        "second",
+        80,
+        145,
+        "walk"
+      ],
+      {
+        "shot_end": 120,
+        "shot_start": 1
+      }
+    ],
+    [
+      "follow",
+      [
+        "A",
+        "first",
+        20,
+        75,
+        "walk"
+      ],
+      {
+        "shot_end": 120,
+        "shot_start": 1
+      }
+    ],
+    [
+      "whip",
+      [
+        "A",
+        121,
+        "B",
+        1,
+        5,
+        35.0
+      ],
+      {}
+    ]
+  ],
+  "fixed": [
+    [
+      "chain",
+      [
+        "A",
+        1,
+        120
+      ],
+      {
+        "seed": 0,
+        "preserve_lens": true,
+        "skip": [
+          [
+            20,
+            75
+          ],
+          [
+            80,
+            120
+          ]
+        ]
+      }
+    ],
+    [
+      "chain",
+      [
+        "B",
+        121,
+        240
+      ],
+      {
+        "seed": 1,
+        "preserve_lens": false,
+        "skip": []
+      }
+    ],
+    [
+      "follow",
+      [
+        "A",
+        "first",
+        20,
+        75,
+        "walk"
+      ],
+      {
+        "shot_end": 120,
+        "shot_start": 1
+      }
+    ],
+    [
+      "follow",
+      [
+        "A",
+        "second",
+        80,
+        120,
+        "walk"
+      ],
+      {
+        "shot_end": 120,
+        "shot_start": 76
+      }
+    ],
+    [
+      "whip",
+      [
+        "A",
+        121,
+        "B",
+        1,
+        5,
+        35.0
+      ],
+      {}
+    ]
+  ]
+}

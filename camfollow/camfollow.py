@@ -23,7 +23,7 @@ class until track Q's per-action numbers (Q2) land; then edit CLASS only.
 """
 import math
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Quaternion
 
 GUARD = 0.72      # subject centre stays inside 72 % of the half-frame (rule: subject never leaves a follow shot)
 GUARD_LEAD = 0.30 # ...and inside 30 % on the side it travels toward: lead room ahead of the subject (INFERRED framing)
@@ -53,30 +53,48 @@ def _ease(u, kind):
     return u * u * (3 - 2 * u)                                        # ease in-out
 
 
-def _fc(idb, path, idx):
-    ad = idb.animation_data or idb.animation_data_create()
-    if ad.action is None: ad.action = bpy.data.actions.new(idb.name + "_act")
-    fc = ad.action.fcurves.find(path, index=idx)
-    return fc or ad.action.fcurves.new(path, index=idx)
+def _curve(idb, path, idx):
+    ad = idb.animation_data
+    if not ad or not ad.action:
+        return None
+    if hasattr(ad.action, "fcurves"):
+        return ad.action.fcurves.find(path, index=idx)
+    for layer in ad.action.layers:
+        for strip in layer.strips:
+            bag = strip.channelbag(ad.action_slot) if ad.action_slot else None
+            if bag:
+                curve = bag.fcurves.find(path, index=idx)
+                if curve:
+                    return curve
+    return None
+
+
+def _fc(idb, path, idx, frame):
+    fc = _curve(idb, path, idx)
+    if fc is None:
+        idb.keyframe_insert(data_path=path, index=-1 if path == "lens" else idx, frame=frame)
+        fc = _curve(idb, path, idx)
+    return fc
 
 
 def _val(idb, path, idx, f):
-    ad = idb.animation_data
-    fc = ad.action.fcurves.find(path, index=max(idx, 0)) if ad and ad.action else None
+    fc = _curve(idb, path, max(idx, 0))
     return fc.evaluate(f) if fc else (getattr(idb, path)[idx] if idx >= 0 else getattr(idb, path))
 
 
 def _key(idb, path, idx, f, v):
-    fc = _fc(idb, path, max(idx, 0))
-    kp = fc.keyframe_points.insert(f, v, options={"REPLACE", "FAST"}); kp.interpolation = "LINEAR"
+    fc = _fc(idb, path, max(idx, 0), f)
+    kp = fc.keyframe_points.insert(f, v, options={"FAST"}); kp.interpolation = "LINEAR"
     fc.extrapolation = "CONSTANT"
 
 
 def _centre(o):
     """World centre of the subject (bbox centre of the object and its mesh children, evaluated)."""
+    dg = bpy.context.evaluated_depsgraph_get()
     pts = []
     for ob in [o] + list(o.children_recursive):
         if ob.type == "MESH" and not ob.hide_render:
+            ob = ob.evaluated_get(dg)
             pts += [ob.matrix_world @ Vector(c) for c in ob.bound_box]
     if not pts: return o.matrix_world.translation.copy()
     lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)])
@@ -97,10 +115,16 @@ def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=Non
     fa = max(shot_start if shot_start is not None else f0 - L, f0 - L)
     keep = sc.frame_current
     B, S = {}, {}
-    TAN = {}
+    TAN, centre, local, rotation = {}, {}, {}, {}
     for f in range(fa, shot_end + 1):
         sc.frame_set(f); B[f] = cam.matrix_world.copy(); S[f] = _centre(subject)
-        vf = cam.data.view_frame(scene=sc); TAN[f] = (max(abs(v.x) for v in vf) / abs(vf[0].z), max(abs(v.y) for v in vf) / abs(vf[0].z))
+        vf = cam.data.view_frame(scene=sc)
+        bounds = [[v[k] / abs(v.z) for v in vf] for k in (0, 1)]
+        TAN[f] = [(max(b)-min(b))/2 for b in bounds]
+        centre[f] = [(max(b)+min(b))/2 for b in bounds]
+        local[f] = cam.matrix_basis.to_3x3() @ B[f].to_3x3().inverted()
+        rotation[f] = cam.matrix_basis.to_quaternion()
+        B[f].normalize()
     fs0 = f0; s0 = S[fs0]; dist0 = max(0.3, (s0 - B[fs0].translation).length)
     early = S[min(fs0 + max(L, 6), f1)] - s0             # where the action is heading
     lagged = Vector((0, 0, 0)); aim = [0.0, 0.0]; dloc = {}; drot = {}
@@ -111,7 +135,7 @@ def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=Non
         # pre-roll: from fa the camera already eases PRE of the early travel toward the action (Rick: moving before
         # the action starts), held after the action starts (it becomes lead room); then follow with a short look-ahead
         pre = early * PRE * _ease((f - fa) / max(1, fs0 - fa), "inout")
-        d = pre + ((S[min(f + LOOK, shot_end)] - s0) if f >= fs0 else Vector((0, 0, 0)))
+        d = pre + ((S[min(f + LOOK, f1)] - s0) if f >= fs0 else Vector((0, 0, 0)))
         a = 1.0 if p["lag"] <= 0 else 1 - math.exp(-1.0 / p["lag"])
         lagged = lagged + (d - lagged) * a if f <= f1 else lagged
         R = B[f].to_3x3(); right = R.col[0].normalized(); up = R.col[1].normalized(); fwd = -R.col[2].normalized()
@@ -119,7 +143,7 @@ def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=Non
         off = fwd * (p["push"] * dist0 * u)
         if p["mode"] == "truck":
             off += (right * lagged.dot(right) + up * lagged.dot(up)) * p["track"] * w
-        else:   # aim: pan (world Z) and tilt (local X) toward the subject's lagged position, with the framing guard
+        else:   # aim: pan and tilt in camera axes toward the subject's lagged position, with the framing guard
             Bi = B[f].inverted(); c = Bi @ (s0 + lagged); c0 = Bi @ s0; ca = R.transposed() @ (S[ff] - (B[f].translation + off))
             ah = lambda q: math.atan2(q.x, -q.z); av = lambda q: math.atan2(q.y, -q.z)
             P = [(ah(c) - ah(c0)) * p["track"] * w, (av(c) - av(c0)) * p["track"] * w]
@@ -127,9 +151,11 @@ def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=Non
             ce = Bi @ (s0 + early); tdir = (ah(ce) - ah(c0), av(ce) - av(c0))      # which way the action travels on screen
             for k, ang in ((0, ah(ca)), (1, av(ca))):
                 after = ang - P[k]
-                ahead = after * tdir[k] > 0 and abs(tdir[k]) > 1e-3                # subject sits on the side it travels to
-                A = math.atan((GUARD_LEAD if ahead else GUARD) * TAN[f][k])
-                ex.append(after - math.copysign(A, after) if abs(after) > A else 0.0)
+                centre_angle = math.atan(centre[f][k])
+                ahead = (after - centre_angle) * tdir[k] > 0 and abs(tdir[k]) > 1e-3                # subject sits on the side it travels to
+                span = (GUARD_LEAD if ahead else GUARD) * TAN[f][k]
+                lo, hi = (math.atan(centre[f][k] + delta) for delta in (-span, span))
+                ex.append(after - min(hi, max(lo, after)))
             drot[f] = [P[0], P[1], ex[0], ex[1]]
         dloc[f] = off
     # framing guard: the subject must stay inside the safe band (|x|,|y| <= GUARD of the half-frame); add the missing
@@ -142,6 +168,7 @@ def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=Non
         depth = max(0.1, -c.z); e = Vector((0, 0, 0))
         for k, axis in ((0, right), (1, up)):
             lim = GUARD * TAN[f][k] * depth
+            c[k] -= centre[f][k] * depth
             if abs(c[k]) > lim: e += axis * (abs(c[k]) - lim) * (1 if c[k] > 0 else -1)
         extra[f] = e
     fs = sorted(extra); held = Vector((0, 0, 0))
@@ -159,7 +186,7 @@ def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=Non
         for f in fs:
             win = [E[g] for g in range(f - 4, f + 5) if g in E]
             eh = sum(x[0] for x in win) / len(win); ev = sum(x[1] for x in win) / len(win)
-            drot[f] = (-(drot[f][0] + eh), drot[f][1] + ev)      # stored as (delta z pan, delta x tilt)
+            drot[f] = (-(drot[f][0] + eh), drot[f][1] + ev)      # camera-space pan and tilt
     # final smoothing (9-f box, ends held): the follow, the look-ahead clamp and the guard all add corners; Rick's
     # follows are eased, and camfollow_check fails any frame-to-frame jump in screen velocity
     def _smooth(seq, n=4):
@@ -172,14 +199,39 @@ def follow(cam, subject, f0, f1, cls="walk", shot_end=None, track=None, push=Non
     if dloc: dloc = {f: Vector(v) for f, v in _smooth({f: tuple(v) for f, v in dloc.items()}).items()}
     # snapshot the existing deltas first (earlier windows), then write base + this window's offset
     L0 = {f: [_val(cam, "delta_location", i, f) for i in range(3)] for f in dloc}
-    R0 = {f: [_val(cam, "delta_rotation_euler", i, f) for i in (0, 2)] for f in drot}
     for f, off in dloc.items():
-        for i in range(3): _key(cam, "delta_location", i, f, L0[f][i] + off[i])
-    for f, (pan, tilt) in drot.items():
-        _key(cam, "delta_rotation_euler", 2, f, R0[f][1] + pan)
-        _key(cam, "delta_rotation_euler", 0, f, R0[f][0] + tilt)
+        # Delta translation is in parent space, including matrix_parent_inverse.
+        offset = local[f] @ off
+        for i in range(3):
+            _key(cam, "delta_location", i, f, L0[f][i] + offset[i])
+    _rotate(cam, drot, rotation)
     sc.frame_set(keep)
     return {"cam": cam.name, "subject": subject.name, "f0": f0, "f1": f1, "cls": cls, **p}
+
+
+def _rotate(cam, angles, basis=None):
+    # Blender premultiplies delta rotation. Convert camera axes to parent space.
+    quat = cam.rotation_mode == "QUATERNION"
+    path = "delta_rotation_quaternion" if quat else "delta_rotation_euler"
+    scene = bpy.context.scene
+    keep = scene.frame_current
+    values = {}
+    for f, (pan, tilt) in angles.items():
+        scene.frame_set(f)
+        q = basis[f] if basis else cam.matrix_basis.to_quaternion()
+        old = getattr(cam, path).copy()
+        delta = Quaternion(q @ Vector((0, 1, 0)), pan) @ Quaternion(q @ Vector((1, 0, 0)), tilt)
+        result = delta @ (old if quat else old.to_quaternion())
+        if quat:
+            if result.dot(old) < 0:
+                result.negate()
+            values[f] = result
+        else:
+            values[f] = result.to_euler(old.order, old)
+    for f, value in values.items():
+        for i, v in enumerate(value):
+            _key(cam, path, i, f, v)
+    scene.frame_set(keep)
 
 
 def crash(cam, f, scale=2.0, frames=10, until=None):
@@ -188,7 +240,7 @@ def crash(cam, f, scale=2.0, frames=10, until=None):
     `until` (the shot end) is scaled too, so nothing snaps back."""
     cam = bpy.data.objects[cam] if isinstance(cam, str) else cam
     cd = cam.data; until = until or f + frames
-    ad = cd.animation_data; fc = ad.action.fcurves.find("lens") if ad and ad.action else None
+    fc = _curve(cd, "lens", 0)
     old = {g: (fc.evaluate(g) if fc else cd.lens) for g in range(f, until + 1)}
     _key(cd, "lens", -1, f, old[f])
     for g in range(f + 1, until + 1):
@@ -199,21 +251,22 @@ def crash(cam, f, scale=2.0, frames=10, until=None):
 def whip(cam_out, f_cut, cam_in, direction=1, frames=5, deg=35.0):
     """Whip join (track Q: Rick 5.6-15 whips/min between scenes, 7 videos): the outgoing camera pans away accelerating
     over its last `frames` frames, the incoming one arrives decelerating from the same direction over its first
-    `frames` frames, deg degrees each side at the cut. Keys delta_rotation_euler z on top of everything else."""
+    `frames` frames, deg degrees each side at the cut. Composes with existing delta rotation."""
     for cam, sign, rng_ in ((cam_out, 1, range(f_cut - frames, f_cut)), (cam_in, -1, range(f_cut, f_cut + frames + 1))):
         cam = bpy.data.objects[cam] if isinstance(cam, str) else cam
-        old = {f: _val(cam, "delta_rotation_euler", 2, f) for f in rng_}
+        angles = {}
         for f in rng_:
             if sign > 0: u = ((f - (f_cut - frames)) / frames) ** 3                 # accelerate out
             else: u = (1 - (f - f_cut) / frames) ** 3                              # decelerate in
-            _key(cam, "delta_rotation_euler", 2, f, old[f] - direction * sign * math.radians(deg) * u)
+            angles[f] = (-direction * sign * math.radians(deg) * u, 0)
+        _rotate(cam, angles)
     return {"whip": [getattr(cam_out, "name", cam_out), getattr(cam_in, "name", cam_in)], "f": f_cut}
 
 
 MIX = [("push", 4.0), ("pull", 1.5), ("pan", 2.0), ("tilt", 1.5)]   # Rick's move mix (guide v2.62, CAM2)
 
 
-def chain(cam, f0, f1, skip=(), seed=0, move=18, hold=3, zoom_pf=1.25, pan_pf=0.010, snap_p=0.30, snap_pf=3.6):
+def chain(cam, f0, f1, skip=(), seed=0, move=18, hold=3, zoom_pf=1.25, pan_pf=0.010, snap_p=0.30, snap_pf=3.6, *, preserve_lens=None):
     """Rick's eased move chain for a shot: moves of `move` f (ease in-out) with `hold` f rests, type drawn from MIX.
     Rick: camera moving on 71-90 % of frames, shot mean speed 8.7-16.5 px/f@1080 (rickfollow.py, 7 videos);
     chained moves p50 17-20 f (CAM2). push/pull = lens zoom of zoom_pf %/f at peak; pan/tilt = pan_pf of the frame width
@@ -224,10 +277,11 @@ def chain(cam, f0, f1, skip=(), seed=0, move=18, hold=3, zoom_pf=1.25, pan_pf=0.
     rnd = random.Random(seed); sc = bpy.context.scene
     cam = bpy.data.objects[cam] if isinstance(cam, str) else cam
     sc.frame_set(f0); base_lens = cam.data.lens
-    vf = cam.data.view_frame(scene=sc); hx = max(abs(v.x) for v in vf) / abs(vf[0].z); hy = max(abs(v.y) for v in vf) / abs(vf[0].z)
+    vf = cam.data.view_frame(scene=sc)
+    hx, hy = [(max(v[k] for v in vf) - min(v[k] for v in vf)) / (2 * abs(vf[0].z)) for k in (0, 1)]
     busy = lambda f: any(a <= f <= b for a, b in skip)
     lens = base_lens; pan = 0.0; tilt = 0.0; keys = []; f = f0
-    D0 = [_val(cam, "delta_rotation_euler", i, f0) for i in (0, 2)]
+    authored = _curve(cam.data, "lens", 0) is not None if preserve_lens is None else preserve_lens
     while f < f1:
         if busy(f): f += 1; keys.append((f, lens, pan, tilt)); continue
         kind = rnd.choices([m for m, _ in MIX], [w for _, w in MIX])[0]
@@ -248,12 +302,15 @@ def chain(cam, f0, f1, skip=(), seed=0, move=18, hold=3, zoom_pf=1.25, pan_pf=0.
         h = min(hold + rnd.randint(-2, 3), f1 - f)
         for k in range(1, h + 1): keys.append((f + k, lens, pan, tilt))
         f += h
-    _key(cam.data, "lens", -1, f0, base_lens)
-    _key(cam, "delta_rotation_euler", 2, f0, D0[1]); _key(cam, "delta_rotation_euler", 0, f0, D0[0])
+    angles = {f0: (0, 0)}
+    if not authored:
+        _key(cam.data, "lens", -1, f0, base_lens)
     for f, l, p_, t_ in keys:
         if f > f1: continue
-        _key(cam.data, "lens", -1, f, l)
-        _key(cam, "delta_rotation_euler", 2, f, D0[1] + p_); _key(cam, "delta_rotation_euler", 0, f, D0[0] + t_)
+        if not authored:
+            _key(cam.data, "lens", -1, f, l)
+        angles[f] = (p_, t_)
+    _rotate(cam, angles)
     return {"cam": cam.name, "chain": [f0, f1], "keys": len(keys)}
 
 
@@ -269,17 +326,29 @@ def apply_plan(plan):
                       for s in plan["shots"]]}
     # one camera per journey: beats joined by "move" share a camera, so every offset (follow, crash) is held to the
     # camera's LAST frame, not the beat's, or the next beat would snap back (camera continuity across move joins)
+    for shot in plan["shots"]:
+        previous = shot["f0"]
+        shot["follow"].sort(key=lambda w: w["f0"])
+        for window in shot["follow"]:
+            window["f0"] = max(window["f0"], shot["f0"])
+            window["f1"] = min(window["f1"], shot["f1"])
+            if window["f0"] >= window["f1"]:
+                raise ValueError("No usable follow interval in " + str(shot["shot"]))
+            window["start"] = previous
+            previous = window["f1"] + 1
     cam_end = {}
     for s in plan["shots"]: cam_end[s["cam"]] = max(cam_end.get(s["cam"], 0), s["f1"])
+    # Snapshot before the first chain writes lens keys on a shared camera.
+    keyed = {name: _curve(bpy.data.objects[name].data, "lens", 0) is not None for name in cam_end}
     done = []
     for i, s in enumerate(plan["shots"]):
         if s.get("chain", True):
-            done.append(chain(s["cam"], s["f0"], s["f1"], seed=i,
+            done.append(chain(s["cam"], s["f0"], s["f1"], seed=i, preserve_lens=keyed[s["cam"]],
                               skip=[(fw["f0"], fw["f1"]) for fw in s.get("follow", [])] + [tuple(w) for w in s.get("nochain", [])]))
     for i, s in enumerate(plan["shots"]):
         for fw in s.get("follow", []):
             done.append(follow(s["cam"], fw["subject"], fw["f0"], fw["f1"], fw.get("class", "walk"), shot_end=cam_end[s["cam"]],
-                               shot_start=s["f0"], **{k: fw[k] for k in ("track", "push", "lag", "mode", "lead") if k in fw}))
+                               shot_start=min(fw["start"], fw["f0"]), **{k: fw[k] for k in ("track", "push", "lag", "mode", "lead") if k in fw}))
         if s.get("whip_in") and i > 0:
             pv = plan["shots"][i - 1]      # across journeys: two cameras; inside a journey: the same camera whips
             done.append(whip(pv["cam"], s["f0"], s["cam"], s["whip_in"].get("dir", 1), s["whip_in"].get("frames", 5), s["whip_in"].get("deg", 35.0)))

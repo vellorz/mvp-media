@@ -1,0 +1,8 @@
+  04_Mz72MuPgnGY.mp4           gate PASS | all inside p10..p90: True
+  10_GM9UKnZ6JFw.mp4           gate PASS | all inside p10..p90: True
+  12_0m6G8pDtzNs.mp4           gate PASS | all inside p10..p90: False
+  22_i4hYq1oSXTg.mp4           gate PASS | all inside p10..p90: True
+  24_aD73kaL_PtY.mp4           gate PASS | all inside p10..p90: False
+  34_uvpU0esVoKc.mp4           gate PASS | all inside p10..p90: False
+  35_fRiuArwaa5E.mp4           gate PASS | all inside p10..p90: True
+Rick self-test (band n=35): GATE (envelope, rule 698) 7/7; all four inside p10..p90 (warn level) 4/7; per metric p10..p90: moving_pct 6/7, shot_motion_med 6/7, crash_zooms/min 5/7, follow_share 7/7

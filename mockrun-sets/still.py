@@ -39,8 +39,12 @@ sc.render.filepath=out; t=time.time()
 bpy.ops.render.render(write_still=True)
 if os.environ.get('SHADOWDIFF'):
     # second render with the shadow twins hidden: on - off = the characters' cast shadows only (lightonchar_check)
+    # twins' hide_render is keyframed by the turn chain (re-evaluated at render), so hide the twin collections and
+    # strip the twins' own visibility from shadow rays instead
+    for c in bpy.data.collections:
+        if c.name.startswith('SHC_'): c.hide_render = True
     for o in bpy.data.objects:
-        if o.name.endswith('_SHW'): o.hide_render = True
+        if o.name.endswith('_SHW'): o.visible_shadow = False; o.hide_render = True
     sc.render.filepath = os.environ['SHADOWDIFF']; bpy.ops.render.render(write_still=True)
 if os.environ.get('PROBE'):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lightonchar_check as LC

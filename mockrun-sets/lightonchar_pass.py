@@ -25,6 +25,7 @@ SHADE_BF = float(os.environ.get('LOC_SHADE_BF', '0.12'))
 K = float(os.environ.get('LOC_K', '0.15'))             # dome flatness: weight of the true card normal
 E0 = float(os.environ.get('LOC_E0', '-0.60'))         # terminator: dot(bent normal, light dir) from E0 (shade) ..
 E1 = float(os.environ.get('LOC_E1', '0.40'))          # .. to E1 (lit); E1-E0 sets the soft band width
+VZ = float(os.environ.get('LOC_VZ', '0.4'))
 MAXD = float(os.environ.get('LOC_MAXD', '9.0'))       # point/spot lights further than this (m) do not count as the key
 ONLY = os.environ.get('LOC_ONLY', '')
 import json
@@ -118,7 +119,11 @@ def patch_material(m, head=False):
     L(msk.outputs['Vector'], vt.inputs['Vector'])
     L(geo.outputs['Normal'], sk.inputs[0]); L(sk.outputs['Vector'], add.inputs[0]); L(vt.outputs['Vector'], add.inputs[1])
     L(add.outputs['Vector'], nrm.inputs[0])
-    L(lp.outputs['Vector'], ld.inputs[0]); L(geo.outputs['Position'], ld.inputs[1]); L(ld.outputs['Vector'], ldn.inputs[0])
+    L(lp.outputs['Vector'], ld.inputs[0]); L(geo.outputs['Position'], ld.inputs[1])
+    # flatten the key's height for the shade only (Rick's card shade reads as side light; a high sun otherwise puts
+    # the terminator across the legs). LOC_VZ = weight of the vertical component (1 = true direction)
+    vz = N('ShaderNodeVectorMath'); vz.operation = 'MULTIPLY'; vz.inputs[1].default_value = (1.0, 1.0, VZ)
+    L(ld.outputs['Vector'], vz.inputs[0]); L(vz.outputs['Vector'], ldn.inputs[0])
     L(nrm.outputs['Vector'], dot.inputs[0]); L(ldn.outputs['Vector'], dot.inputs[1])
     L(dot.outputs['Value'], f.inputs['Value'])
     L(on.outputs['Fac'], mixf.inputs['Factor']); L(f.outputs['Result'], mixf.inputs['B'])
@@ -191,7 +196,11 @@ def run():
     for col in bpy.data.collections:
         if not col.name.startswith('CHR_'): continue
         if ONLY and col.name != 'CHR_' + ONLY: continue
+        # only cards of character roots (a root with a head card '_d_'); props/doors parked in CHR_ (e.g. shop_doorR_hinge) stay set geometry
+        croots = [r for r in col.all_objects if r.type == 'EMPTY' and r.parent is None and any('_d_' in k.name for k in r.children_recursive)]
+        members = set(k for r in croots for k in r.children_recursive)
         for o in col.all_objects:
+            if o not in members: continue
             if o.type != 'MESH' or not o.material_slots or o.name.endswith('_SHW') or o.name.endswith('_shadow'): continue
             m = o.material_slots[0].material
             if not m or not m.use_nodes or not any(n.type == 'BSDF_PRINCIPLED' for n in m.node_tree.nodes): continue
@@ -215,30 +224,49 @@ def run():
         for l in lights: l.data.energy *= ts
         bpy.context.scene['lightonchar_twin_scaled'] = ts
     keys = {}
+    sc = bpy.context.scene
+    STEP = int(os.environ.get('LOC_STEP', '10'))   # re-pick key + side cheat every STEP frames (camera moves, lamps pass)
+    off = os.environ.get('LOC_OFF', '') == '1'     # reference render for the checker: patched, shade disabled
+    def cam_at(f, sh):
+        ms = [m for m in sc.timeline_markers if m.camera and m.frame <= f]
+        if ms: return max(ms, key=lambda m: m.frame).camera
+        return bpy.data.objects.get('cam_' + sh) or bpy.data.objects.get('CAM_' + sh) or sc.camera
     for col in bpy.data.collections:
         if not col.name.startswith('CHR_') or (ONLY and col.name != 'CHR_' + ONLY): continue
         sh = col.name[4:]
-        fr = SHOTS.get(sh, [bpy.context.scene.frame_current])[0]
-        bpy.context.scene.frame_set(fr + 2)
+        f0, f1 = SHOTS.get(sh, [sc.frame_current, sc.frame_current])[:2]
+        samples = sorted(set(list(range(f0, f1 + 1, STEP)) + [f1] + [m.frame for m in sc.timeline_markers if f0 < m.frame <= f1]))
         roots = [o for o in col.all_objects if o.type == 'EMPTY' and o.parent is None]
+        per = {r.name: [] for r in roots}
+        for f in samples:
+            sc.frame_set(f)
+            for r in roots:
+                cards = [o for o in r.children_recursive if 'lc_c' in o]
+                if not cards: continue
+                heads = [o for o in cards if '_d_' in o.name and not o.hide_render] or [o for o in cards if '_d_' in o.name] or cards
+                k = key_light_for(heads, lights)
+                if not k: per[r.name].append((f, None, None, None, False)); continue
+                c = sum((o.matrix_world.translation for o in heads), mathutils.Vector()) / len(heads)
+                lp, cheat = side_cheat(k[1], c, cam_at(f, sh))
+                per[r.name].append((f, k[0], list(lp), list(k[1]), cheat))
         for r in roots:
             cards = [o for o in r.children_recursive if 'lc_c' in o]
-            if not cards: continue
-            heads = [o for o in cards if '_d_' in o.name] or cards
-            k = key_light_for(heads, lights)
-            cheat = False
-            if k:
-                cam = bpy.data.objects.get('cam_' + sh) or bpy.data.objects.get('CAM_' + sh) or bpy.context.scene.camera
-                c = sum((o.matrix_world.translation for o in heads), mathutils.Vector()) / len(heads)
-                lp, cheat = side_cheat(k[1], c, cam)
-                k = (k[0], lp)
-            off = os.environ.get('LOC_OFF', '') == '1'   # reference render for the checker: patched, shade disabled
+            smp = per.get(r.name) or []
+            if not cards or not smp: continue
+            on = any(x[1] for x in smp)
             for o in cards:
-                o['lc_on'] = 1.0 if (k and not off) else 0.0
-                o['lc_lp'] = list(k[1]) if k else [0.0, 0.0, 1000.0]
-            keys[r.name] = (k[0] + ('+side' if cheat else '')) if k else None
+                o['lc_on'] = 1.0 if (on and not off) else 0.0
+                for key in ('["lc_lp"]', '["lc_lp_real"]'):
+                    try: o.keyframe_delete(key)
+                    except Exception: pass
+                for (f, name, lp, real, cheat) in smp:
+                    o['lc_lp'] = lp or [0.0, 0.0, 1000.0]; o['lc_lp_real'] = real or [0.0, 0.0, 1000.0]
+                    if len(smp) > 1:
+                        o.keyframe_insert('["lc_lp"]', frame=f); o.keyframe_insert('["lc_lp_real"]', frame=f)
+            names = sorted(set((x[1] or '-') + ('+side' if x[4] else '') for x in smp))
+            keys[r.name] = '/'.join(names)
     bpy.context.scene['lightonchar_keys'] = str(keys)
-    bpy.context.scene['lightonchar'] = f'SHADE={SHADE} SHADE_B={SHADE_B} SHADE_F={SHADE_F} SHADE_BF={SHADE_BF} K={K} E0={E0} E1={E1} objs={nobj} mats={nmat}'
+    bpy.context.scene['lightonchar'] = f'SHADE={SHADE} SHADE_B={SHADE_B} SHADE_F={SHADE_F} SHADE_BF={SHADE_BF} K={K} VZ={VZ} E0={E0} E1={E1} objs={nobj} mats={nmat}'
     print('KEYS', keys, flush=True)
     print('LIGHTONCHAR', bpy.context.scene['lightonchar'], flush=True)
 

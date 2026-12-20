@@ -73,8 +73,9 @@ def probe(shot, frames, out_json):
             # floor shadow: foot point = lowest point of the character, shadow runs away from the light on the floor plane
             zs = [(o.matrix_world @ Vector(c)) for o in vis for c in o.bound_box]
             foot = min(zs, key=lambda v: v.z); foot = Vector((hc.x, hc.y, foot.z))
-            away = Vector((foot.x - lp.x, foot.y - lp.y, 0))
-            if away.length > 1e-6 and lp.z > foot.z:
+            lr = Vector(h.get('lc_lp_real', h['lc_lp']))
+            away = Vector((foot.x - lr.x, foot.y - lr.y, 0))
+            if away.length > 1e-6 and lr.z > foot.z:
                 away.normalize(); fa = px(foot); fb = px(foot + away * 0.4)
                 s = (fb[0] - fa[0], fb[1] - fa[1]); sn = math.hypot(*s) or 1
                 ent['foot'] = [fa[0], fa[1]]; ent['shadow_dir'] = [s[0] / sn, s[1] / sn]; ent['shadow_len_px'] = sn

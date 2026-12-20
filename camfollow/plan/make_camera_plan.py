@@ -66,11 +66,11 @@ for sid in ids:
                   "follow": [dict({"subject": r, "f0": fr(a), "f1": fr(b), "class": c}, **x) for r, a, b, c, x in fol],
                   "crash": [{"f": fr(u), "scale": sc, "frames": k} for u, sc, k in cr],
                   "nochain": [[fr(a), fr(b)] for a, b in noch], "note": note})
-# joins come from the lead's shotplan (journey + join_in): one camera per journey (cam_J1..), "move" = same camera, no
+# joins come from the lead's shotplan (journey + join_in): one camera per journey (named cam_<its first shot>, e.g. J1 = cam_S01), "move" = same camera, no
 # cut; "whip" = whip join (across journeys: two cameras; inside a journey: the journey camera whips); cut/dissolve = as is
 for n_, k in enumerate(range(len(ids))):
     s = SP[ids[k]]; shots[k]["journey"] = s.get("journey"); shots[k]["join_in"] = s.get("join_in")
-    if s.get("journey"): shots[k]["cam"] = "cam_" + s["journey"]
+    if s.get("journey"): shots[k]["cam"] = "cam_" + next(i for i in ids if SP[i].get("journey") == s["journey"])   # cam_<journey's first shot> (rvk7 passes look for cam_<shot>)
 nw = 0
 for k in range(1, len(ids)):
     if SP[ids[k]].get("join_in") == "whip":

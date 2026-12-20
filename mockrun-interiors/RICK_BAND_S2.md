@@ -24,4 +24,4 @@ Advisory band (rule 698): metrics from astra/report.py; '!' = outside Rick p10-p
 | b_vault_S2_CAM_S20_A.png | 19.13 | 61.52 | 159.56 | 0.30 | 2.46 | 19.61 |
 | b_vault_S2_CAM_S20_B.png | 22.19 | 50.32 | 82.76 ! | 0.55 | 30.36 ! | 6.06 |
 
-Before: SHOP crushed blacks (p10 1-7 vs Rick >= 15) and oversaturated (0.72-0.88 vs <= 0.66); VAULT p50 5. After: 37/45 cells inside the band (was 21/54 incl. previews). Remaining: PAY lit-minus-shadow b* negative (the poster's blue sky/water are the brightest pixels; fixed artwork), vault S20_B small bright lantern pool.
+Before: SHOP crushed blacks (p10 1-7 vs Rick >= 15) and oversaturated (0.72-0.88 vs <= 0.66); VAULT p50 5. Cells inside the band: before 11/18 (PC stills), after 48/54 (cloud previews of 9 stations). Remaining: PAY lit-minus-shadow b* negative (the poster's blue sky/water are the brightest pixels; fixed artwork), vault S20_B small bright lantern pool.

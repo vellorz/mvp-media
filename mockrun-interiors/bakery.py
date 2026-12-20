@@ -455,7 +455,7 @@ def window(tag, x_wall, yc, zc, w, h, P, sun_dir_from, sun_energy, sun_rgb, beam
         sp = light(f"S2_{tag}_beam_spot", "SPOT", src, float(E("BEAMW", "1800")), sun_rgb, size=0.05, spot=30)
         sp.rotation_euler = dv.to_track_quat("-Z", "Y").to_euler()
         bpy.context.view_layer.update()
-        bm_ = FX.light_beam(f"S2_{tag}_sunbeam", sp, length=5.0, radius=1.0, density=float(E("BEAMDEN", "0.12")), coll=CUR[0])
+        bm_ = FX.light_beam(f"S2_{tag}_sunbeam", sp, length=5.0, radius=1.0, density=float(E("BEAMDEN", "0.25")), coll=CUR[0])
     if motes:
         # motes only along the lit shaft (rule 719: only the lit ones read)
         a = Vector((x_wall, yc, zc)); b = a + dv * 3.2
@@ -553,7 +553,8 @@ def build_shop(variant="SHOP"):
             cam("S2_CAM_S11", (-0.5, 1.8, 1.25), (-2.2, 3.0, 1.05), 32, 4.0),
             cam("S2_CAM_S19", (1.8, 0.4, 1.7), (-1.0, 4.6, 1.1), 24),
             cam("S2_CAM_S21", (0.9, cy - 1.9, 1.45), (0.4, cy - 0.5, 1.4), 50, 2.8),
-            cam("S2_CAM_WIDE", (1.6, 0.2, 1.45), (-0.6, 4.6, 1.15), 22)]
+            cam("S2_CAM_WIDE", (1.6, 0.2, 1.45), (-0.6, 4.6, 1.15), 22),
+            cam("S2_CAM_WINDOW", (0.8, 0.4, 1.5), (2.6, 3.6, 1.1), 24)]   # establishing toward the window: sun shafts + motes read
     if late:
         cams += [cam("S2_CAM_S25_A", (0.0, 2.0, 1.45), (0.0, 4.6, 1.45), 32), cam("S2_CAM_S25_END", (0.0, 3.35, 1.95), (0.0, 5.99, 2.05), 35)]
     sc = bpy.context.scene; sc.camera = cams[-1] if late else cams[0]

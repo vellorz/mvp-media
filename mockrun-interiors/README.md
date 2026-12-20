@@ -35,4 +35,4 @@ SPP, RW/RH, EXPO (shop), VEXPO (vault), SUNW, BEAMW, BEAMDEN, MOTES, BOUNCEW, FI
 - Oven mouth: brick arch ring hides the face/dome boolean seam; the dome cutters run right through it (a short cutter leaves a brick cap inside).
 
 ## Status (see WORKBOARD S2 RESUME block)
-v1 sets build + pass s2check (poster S25_END: inside, 0/49 occluded, 54 % of frame height). Cloud preview stills in stills/. v2: fire reads orange, arch ring, scans optional. Open: sun-beam volume faint in previews (BEAMDEN on a PC still), scanned textures on the PC (PH_CACHE) not yet tried, Astra Rick-interior measurements (astra/) pending to tune density/light bands.
+v1 sets build + pass s2check (poster S25_END: inside, 0/49 occluded, 54 % of frame height). Cloud preview stills in stills/. v2: fire reads orange, arch ring, scans optional. Open: sun-beam volume: BEAMDEN 0.25 default; shafts read from S2_CAM_WINDOW (stills/v4), not from WIDE which faces away, scanned textures on the PC (PH_CACHE) not yet tried, Astra Rick-interior measurements (astra/) pending to tune density/light bands.

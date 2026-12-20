@@ -8,6 +8,7 @@ Branch vellorz/mvp-media `claude/project-thread-27tbj3`. Blender 4.2 (PC 4.2.23;
 | bakery.py | `python bakery.py SHOP|PAY|VAULT out.blend` (PC: `blender -b -P bakery.py -- PAY out.blend`). Builds the set, lights, env FX, marks, camera stations. |
 | s2mats.py | procedural semi-real surfaces (plaster, terracotta, Lisbon azulejo dado, brick + soot, limestone, wood grain, iron/brass/tin/copper, burlap, tart custard with black spots, flame). Uses a Poly Haven scan instead when `PH_CACHE` holds it on disk (default on the PC: D:\AI\ue5\phcache, layout `tex/<id>/diff_*`), no network. Renamed from mats.py so the S kit's mats.py cannot shadow it; S_KIT is appended to sys.path. |
 | s2check.py | `python s2check.py X.blend [CAM ...]`: POSTER check (whole poster incl. frame + mat border inside the 9:16 frame with 2 % margin, 49 rays from the lens unoccluded, height share) on S25_END by default + SET LINT (>=1 `_CHR` key, env FX present, no plain untextured mesh, front wall camera-invisible). Exit 1 on FAIL. |
+| interiorband.py | `python interiorband.py IMG ...`: our stills vs Rick's interior band (same metrics as astra/report.py: luma p10/p50/p90, saturation, lit-minus-shadow b*, plain-wall proxy). Results: RICK_BAND_S2.md. |
 | still.py | cloud CPU preview still: `python still.py X.blend CAM out.png [PCT SPP FRAME]` (points the steam cards at CAM). |
 
 ## What each set holds
@@ -28,6 +29,10 @@ Empties `S2_MARK_*` (monk_table, monk_oven, counter_server, counter_customer, va
 
 ## Env knobs
 SPP, RW/RH, EXPO (shop), VEXPO (vault), SUNW, BEAMW, BEAMDEN, MOTES, BOUNCEW, FIREW, FIREEM, LANTERN_W, VFILL, HALODEN, POSTER, POSTER_EMIT, PH_CACHE, S2_SCAN.
+
+## Look notes (v3, tuned to Rick's interior band)
+- `grade()` compositor per set: saturation (SHOP .92, PAY 1.12, VAULT 1.35) + lift-gamma-gain lift with cool shadows (Rick lit areas warmer than shadows). Env S2_SAT, S2_LIFT. Exposure SHOP +0.25, PAY -0.25, VAULT +0.85 (VEXPO); bounce 80 W from above (Rick key is overhead in 55 % of interiors).
+- Rick interiors (astra/RICK_INTERIORS.md): 0-2 visible practicals, dust 15 %, beams 8 %, fire 3 %, no steam/smoke in the sample. Our oven smoke/steam is story-driven (S11 'steam', S19 'hot ones'); keep it subtle.
 
 ## Look notes (v2)
 - Fire: pure-emission flames (FIREEM 1.4): under AgX a stronger emission turns peach/white, 1.4 keeps it orange. Lamp flame 2.5. Look `AgX - Punchy` (LOOK env).

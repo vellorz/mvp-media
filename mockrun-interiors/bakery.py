@@ -380,7 +380,7 @@ def fx_face():
 
 
 def world(rgb=(.45, .55, .70), strength=0.25):
-    bpy.context.scene.view_settings.exposure = float(E("EXPO", "-0.3"))
+    bpy.context.scene.view_settings.exposure = float(E("EXPO", "0.25" if bpy.context.scene.get("s2_late") is None else "-0.25"))
     w = bpy.data.worlds.new("S2_world"); bpy.context.scene.world = w; w.use_nodes = True
     bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*rgb, 1); bg.inputs[1].default_value = strength
 
@@ -395,6 +395,18 @@ def render_settings(pct=100):
     try: sc.view_settings.look = E("LOOK", "AgX - Punchy")
     except Exception: pass
     sc.cycles.use_animated_seed = False
+
+def grade(sat=None, lift=None):
+    """Rick interior band (astra/rick_interiors.json): lifted blacks (luma p10 >= ~15) and saturation <= ~0.66.
+    Compositor: saturation, then lift (ColorBalance LGG). Measured with interiorband.py."""
+    sc = bpy.context.scene; sc.use_nodes = True; nt = sc.node_tree; N, L = nt.nodes, nt.links
+    for n in list(N): N.remove(n)
+    rl = N.new("CompositorNodeRLayers"); comp = N.new("CompositorNodeComposite")
+    hs = N.new("CompositorNodeHueSat"); hs.inputs["Saturation"].default_value = float(E("S2_SAT", str(sat if sat is not None else 0.78)))
+    cb = N.new("CompositorNodeColorBalance"); cb.correction_method = "LIFT_GAMMA_GAIN"
+    lv = float(E("S2_LIFT", str(lift if lift is not None else 1.06)))
+    cb.lift = (lv - 0.015, lv, lv + 0.04)   # cool lifted shadows vs warm lights (Rick lit-minus-shadow b* median +11)
+    L.new(rl.outputs["Image"], hs.inputs["Image"]); L.new(hs.outputs["Image"], cb.inputs["Image"]); L.new(cb.outputs["Image"], comp.inputs["Image"])
 
 def room(tag, W, D, H, P, wall_mat, dado_mat=None, dado_h=1.05, floor_mat=None, ceiling=True, front_y=0.0):
     """walls around x in [-W/2, W/2], y in [front_y, front_y + D]. Front wall (y = front_y) camera-invisible."""
@@ -473,6 +485,7 @@ def build_shop(variant="SHOP"):
     W, D, H = 7.0, 6.0, 3.4
     room(variant, W, D, H, P, P["plaster"], P["azul"])
     late = variant == "PAY"
+    if late: bpy.context.scene.view_settings.exposure = float(E("EXPO", "-0.25"))
     sun_rgb = (1.0, .78, .52) if late else (1.0, .92, .80)
     sun_dir = (-1.0, 0.62, -0.22) if late else (-1.0, 0.30, -0.62)   # direction the light travels (from right window inward, down)
     window(variant, W / 2, 3.2, 1.8, 1.3, 1.5, P, sun_dir, float(E("SUNW", "7.0" if late else "9.0")), sun_rgb)
@@ -543,7 +556,7 @@ def build_shop(variant="SHOP"):
     barrel((2.9, 3.9, 0), P); barrel((2.4, 4.05, 0), P, h=0.6, r=0.22)
     oil_lamp("S2_oil_lamp", (0.4, 3.6, 2.55), P, 0.75)
     # --- fills (not _CHR)
-    bnc = light("S2_bounce", "AREA", (0, 2.5, 3.1), float(E("BOUNCEW", "35")), (1.0, .9, .78), size=4.0)
+    bnc = light("S2_bounce", "AREA", (0, 2.5, 3.1), float(E("BOUNCEW", "80")), (1.0, .9, .78), size=4.0)
     # --- S19 new ovens (hidden in SHOP/PAY by default; the S19 shot enables the collection)
     C19 = coll("S2_S19_new_ovens", C); CUR[0] = C19
     big_oven("S2_bigoven1", (-1.8, 4.9, 0), P, -math.pi / 2); big_oven("S2_bigoven2", (-0.3, 4.9, 0), P, -math.pi / 2)
@@ -590,7 +603,7 @@ def build_vault():
     C = coll("S2_SET_VAULT"); CUR[0] = C
     P = palette(); world((.05, .05, .07), 0.02)
     W, D, H = 2.6, 2.6, 2.6
-    room("VAULT", W, D, H, P, M.stone("S2_vaultstone"), None, floor_mat=M.stone("S2_vaultfloor", (.22, .20, .17), (.16, .15, .13), (.08, .07, .06), 0.45))
+    room("VAULT", W, D, H, P, M.stone("S2_vaultstone", (.33, .25, .16), (.22, .17, .11), (.09, .07, .05)), None, floor_mat=M.stone("S2_vaultfloor", (.22, .20, .17), (.16, .15, .13), (.08, .07, .06), 0.45))
     # door in the left wall: strapped oak, iron lock plate + keyhole, hinge pivot
     wall = bpy.data.objects["S2_VAULT_leftwall"]
     cut = box("S2_VAULT_doorcut", (-W / 2 - 0.1, 0.9, 0.95), (0.6, 0.9, 1.9), P["iron"], 0); cut.hide_render = True; cut.display_type = "WIRE"
@@ -635,7 +648,7 @@ def build_vault():
     # cool light leaking under/around the door from the shop (motivation for the door side)
     dl = light("S2_vault_door_leak", "AREA", (-W / 2 + 0.12, 0.9, 0.95), float(E("VLEAK", "18")), (0.75, 0.82, 1.0), size=0.6)
     dl.rotation_euler = (0, math.pi / 2, 0)
-    bpy.context.scene.view_settings.exposure = float(E("VEXPO", "0.45"))
+    bpy.context.scene.view_settings.exposure = float(E("VEXPO", "0.85"))
     empty("S2_MARK_vault_shopman", (tx - 0.1, ty - 0.75, 0), size=0.3, kind="SINGLE_ARROW")
     empty("S2_MARK_vault_door_in", (-W / 2 + 0.45, 0.9, 0), (0, 0, -math.pi / 2), size=0.3, kind="SINGLE_ARROW")
     cams = [cam("S2_CAM_S20_A", (0.9, 0.25, 1.25), (-W / 2, 1.2, 1.0), 40, 2.8),
@@ -649,8 +662,8 @@ def main(argv):
     setname, out = argv[0].upper(), argv[1]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     render_settings()
-    if setname in ("SHOP", "PAY"): build_shop(setname)
-    elif setname == "VAULT": build_vault()
+    if setname in ("SHOP", "PAY"): build_shop(setname); grade(0.92 if setname == "SHOP" else 1.12, 1.05)
+    elif setname == "VAULT": build_vault(); grade(1.35, 1.07)
     else: raise SystemExit("SET must be SHOP, PAY or VAULT")
     # steam / smoke cards face the scene camera
     sc = bpy.context.scene

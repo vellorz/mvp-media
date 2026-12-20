@@ -121,6 +121,10 @@ def plaster(name, rgb=(.78, .72, .60), mottle=0.12):
     N, L = nt.nodes, nt.links; p = N["Principled BSDF"]; v = _coord(N, L)
     big = _noise(N, L, v, 0.9, 4, 0.5); fine = _noise(N, L, v, 28.0, 10, 0.7)
     col = _ramp(N, L, big.outputs["Fac"], tuple(c * (1 - mottle) for c in rgb), tuple(min(c * (1 + mottle * .6), 1) for c in rgb))
+    # fine trowel/limewash tone breakup (Rick walls are never a smooth field: plain-wall proxy p50 15 %)
+    col = _mix(N, L, col, fine.outputs["Color"], 0.12, "OVERLAY")
+    mid = _noise(N, L, v, 7.0, 6, 0.6)
+    col = _mix(N, L, col, tuple(c * 0.82 for c in rgb), _ramp(N, L, mid.outputs["Fac"], (0, 0, 0), (1, 1, 1), 0.55, 0.75), "MIX")
     L.new(col, p.inputs["Base Color"]); p.inputs["Roughness"].default_value = 0.9
     _bump(N, L, fine.outputs["Fac"], p, 0.18)
     return m

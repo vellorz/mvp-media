@@ -4,9 +4,8 @@ Drawn in the kind's body-card frame (800x1050, same pixels as <kind>_btop.png) a
 (camera depth -ARMS_DZ, see below), so a hand can never pass through the torso (the old 3D noodle arms did, owner report).
 Rick-style noodle arms: ink stroke = the kind's own arm width (26 px), round-capped, mitten = the kind's hand disc (r 40).
 Pose (Rick folded arms, e.g. #22 guards / #10 boss): upper arms hang from the shoulder points ON the body outline down to the elbows at
-the body edge; forearms cross the chest just above the waist; the OVER forearm runs in front with its mitten resting on the opposite
-upper arm; the UNDER forearm's mitten is tucked behind the over arm's elbow (not drawn). A torso-coloured gap (6 px) separates the over
-forearm where it crosses the under forearm, so the crossing reads as over/under, never as one blob.
+the body edge (v3: ON the outline); forearms fold across the chest as two overlapping strokes = one solid bar, both mittens grip the
+opposite upper arm at the elbows. v2's torso-coloured knock-out gap is GONE (owner Dec 19: it showed clothes through the arms).
 Also writes turned versions narrowed with the door factor for body yaw steps up to +-60 deg (views.door), e.g. <kind>_armsX_y+030.png.
 Blender: parent the card to <ch>_btop, place it ARMS_DZ = 0.012 m toward the camera; hide the two rest arms while it shows.
 Usage: python3 crossarms.py BODYDIR OUTDIR kind[,kind]  [--side R|L]  (R = character's right forearm over)
@@ -49,37 +48,49 @@ def stroke(m, pts, w):
 
 
 def draw(btop, over='R'):
+    """v3 (owner Dec 19 23:06: no stray lines, no clothes showing through the arms): one SOLID ink shape.
+    Upper arms run ON the body outline (they cover it, so no strip of clothes between arm and outline); the two forearms
+    lie across the chest overlapping each other (offset < arm width, so they read as one folded bar, no see-through gap,
+    no knock-out ring); each mitten grips the opposite upper arm at the elbow, so the elbow corners are covered too."""
     H, W = btop.shape[:2]
     g = geometry(btop)
+    al = btop[..., 3] > 128
+    y0, hh = g['y0'], g['hh']
+
+    def edge(y):
+        xs = np.nonzero(al[int(y)])[0]; return int(xs.min()), int(xs.max())
+    on = ARM_W // 2 - 2                        # arm centre this far inside the alpha edge: the stroke covers the outline ink
+    ysh, yel = y0 + 0.12 * hh, y0 + 0.52 * hh
+    (sl, sr), (el, er) = edge(ysh), edge(yel)
+    ym = (ysh + yel) / 2; ml, mr = edge(ym)
+    m = np.zeros((H, W), np.uint8)
+    for (x0, x1, x2) in ((sl + on, ml + on, el + on), (sr - on, mr - on, er - on)):
+        stroke(m, bez((x0, ysh), (x1, ym), (x2, yel)), ARM_W)
     s = 1 if over == 'R' else -1
-    # screen-left arm = character's RIGHT arm (front view); 'over' R means the screen-left forearm crosses in front
-    shA, elA = (g['shL'], g['elL']) if over == 'R' else (g['shR'], g['elR'])     # over arm
-    shB, elB = (g['shR'], g['elR']) if over == 'R' else (g['shL'], g['elL'])     # under arm
-    lift = 0.13 * g['hh']
-    handA = (elB[0] + s * 4, elB[1] - lift)                 # over mitten rests on the opposite upper arm
-    handB = (elA[0] - s * 4, elA[1] - lift)                 # under mitten tucked behind the over upper arm
-    upA = bez(shA, (shA[0] - s * 10, (shA[1] + elA[1]) / 2), elA)
-    upB = bez(shB, (shB[0] + s * 10, (shB[1] + elB[1]) / 2), elB)
-    foA = bez(elA, ((elA[0] + handA[0]) / 2, (elA[1] + handA[1]) / 2 + 8), handA)
-    foB = bez(elB, ((elB[0] + handB[0]) / 2, (elB[1] + handB[1]) / 2 + 8), handB)
-    under = np.zeros((H, W), np.uint8); overm = np.zeros((H, W), np.uint8); knock = np.zeros((H, W), np.uint8)
-    stroke(under, foB, ARM_W)
-    stroke(overm, upA, ARM_W + 6); stroke(overm, foA, ARM_W)
-    stroke(overm, upB, ARM_W)        # far upper arm is drawn whole; it carries the over mitten
-    cv2.circle(overm, tuple(int(v) for v in handA), HAND_R, 255, -1, cv2.LINE_AA)
-    stroke(knock, foA, ARM_W + 2 * GAP)
-    # under mitten hidden: it would sit at handB, behind the over arm's elbow (tucked)
+    lo, hi = (el + on, yel), (er - on, yel)
+    # forearms: a shallow X (each rises from its own elbow to the hand on the other side); they overlap in the middle and the
+    # thin wedge near the ends is closed below, so the pair reads as crossed arms with no clothes showing between them
+    rise = 0.11 * hh
+    hl = (lo[0] + HAND_R * 0.55, yel - rise)    # hand gripping the LEFT upper arm, a little above the elbow, on the body
+    hr = (hi[0] - HAND_R * 0.55, yel - rise)
+    fo_a = bez((lo[0], yel), ((lo[0] + hi[0]) / 2, yel + 0.02 * hh), hr)     # left forearm -> right hand
+    fo_b = bez((hi[0], yel), ((lo[0] + hi[0]) / 2, yel + 0.02 * hh), hl)     # right forearm -> left hand
+    stroke(m, fo_b if s > 0 else fo_a, ARM_W); stroke(m, fo_a if s > 0 else fo_b, ARM_W)
+    # fill the two wedges between the forearms (end -> crossing) solid: a bow-tie silhouette, the cartoon read of folded
+    # forearms, with no clothes visible between the arms
+    cxing = ((lo[0] + hi[0]) / 2, (yel + yel - rise) / 2 + 0.01 * hh)
+    for a_, b_ in ((fo_a, fo_b), (fo_b, fo_a)):
+        pts = np.r_[a_[:len(a_) // 2 + 1], b_[len(b_) // 2:][::-1]].astype(np.int32)
+        cv2.fillPoly(m, [pts], 255, cv2.LINE_AA)
+    hands = [hl, hr]
+    for h in hands: cv2.circle(m, tuple(int(v) for v in h), int(HAND_R * 0.85), 255, -1, cv2.LINE_AA)
+    # close any pinhole between the overlapping strokes (no clothes may show through the folded arms)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))
     out = np.zeros((H, W, 4), np.uint8)
-    # torso colour under each pixel for the knock-out gap
-    tor = btop[..., :3]
-    um = (under > 110) & ~(knock > 110)
-    out[um, :3] = INK; out[um, 3] = 255
-    gap = (knock > 110) & (under > 110) & ~(overm > 110)
-    out[gap, :3] = tor[gap]; out[gap, 3] = 255
-    om = overm > 110
+    om = m > 110
     out[om, :3] = INK; out[om, 3] = 255
-    meta = dict(handA=list(map(float, handA)), handB_tucked=list(map(float, handB)), over=over, elbows=[list(map(float, elA)), list(map(float, elB))],
-                shoulders=[list(map(float, shA)), list(map(float, shB))], torso=[g['y0'], g['y1']], arms_dz=ARMS_DZ)
+    meta = dict(version=3, hands=[list(map(float, h)) for h in hands], over=over, elbows=[[float(lo[0]), float(lo[1])], [float(hi[0]), float(hi[1])]],
+                shoulders=[[float(sl + on), float(ysh)], [float(sr - on), float(ysh)]], torso=[g['y0'], g['y1']], arms_dz=ARMS_DZ)
     return out, meta
 
 
@@ -103,7 +114,10 @@ if __name__ == '__main__':
         g = geometry(bt)
         for y in range(-60, 61, views.BODY_STEP):
             if y == 0: continue
-            # the turned torso card for this yaw comes from bodyturn.py; arms narrow with the same door factor
-            Image.fromarray(narrow(card, g['cx'], y)).save(os.path.join(od, '%s_armsX_y%+04d.png' % (k, y)))
+            # v3: drawn on the turned torso card itself (bodyturn.py), so the arms sit on THAT card's outline; narrow() only
+            # as a fallback when the turned card is missing
+            tp = os.path.join(bd, '%s_btop_y%+04d.png' % (k, y))
+            tc = draw(load(tp), over)[0] if os.path.exists(tp) else narrow(card, g['cx'], y)
+            Image.fromarray(tc).save(os.path.join(od, '%s_armsX_y%+04d.png' % (k, y)))
         json.dump(meta, open(os.path.join(od, f'{k}_armsX.json'), 'w'), indent=1)
-        print(k, 'armsX cards', 1 + 8, meta['handA'])
+        print(k, 'armsX cards', 1 + 8, meta['hands'])

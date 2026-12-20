@@ -23,6 +23,14 @@ INK = T.INK
 SPECS = {
     'monk': dict(head='choirman', body='girl', hair=(92, 60, 36), robe=(112, 74, 44), robe_dark=(84, 54, 32), rope=(201, 168, 112)),
     'shopman': dict(head='guestM', body='girl', shirt=(244, 240, 232), vest=(47, 74, 58), apron=(236, 228, 210)),
+    # soldier: head = postman face2 cards (Rick police #13 build); 3D hat = hats_caps.kepi (Rick #15 53.8 s, navy) added by
+    # hat3d_rick at build time like every other hat. Torso INFERRED 1830s line infantry: Rick police navy tunic, red collar,
+    # white cross-belts, brass buttons, white waist belt.
+    'soldier': dict(head='postman', body='postman', coat=(24, 44, 112), facing=(176, 38, 40), belt=(240, 236, 226),
+                    brass=(214, 170, 60), hat='kepi'),
+    # boyL: head = kidS face2 cards with the pink knit cap re-dyed to a brown flat-cap tone; torso INFERRED period street boy:
+    # cream shirt, brown braces, grey-brown short trousers as the bottom band of the torso card (legs stay Rick stick legs).
+    'boyL': dict(head='kidS', body='kidS', cap=(112, 88, 64), shirt=(240, 232, 214), shorts=(92, 80, 66), braces=(120, 70, 40)),
 }
 
 
@@ -77,6 +85,20 @@ def monk_heads(src, out, spec):
         # never paint over features: features sit below the band (eyes at cy-ish), brows at cy-0.28R; keep band above brows
         paint_ring(a, r, spec['hair'], cy)
         save(a, os.path.join(out, fn)); n += 1
+    return n
+
+
+def dye_heads(src, out, base, kind, col):
+    """copy base heads, re-dyeing saturated magenta/pink pixels (the kidS knit cap) to col, keeping their shading."""
+    n = 0
+    for p in sorted(glob.glob(os.path.join(src, f'{base}_h_*.png'))):
+        a = load(p); rgb = a[..., :3].astype(float)
+        hsv = cv2.cvtColor(a[..., :3].astype(np.uint8), cv2.COLOR_RGB2HSV).astype(float)
+        m = (a[..., 3] > 0) & (hsv[..., 1] > 90) & ((hsv[..., 0] > 150) | (hsv[..., 0] < 4)) & (hsv[..., 2] > 70)
+        lum = hsv[..., 2] / 200.0
+        new = np.clip(np.array(col, float)[None, None, :] * np.clip(lum, 0.5, 1.3)[..., None], 0, 255)
+        rgb[m] = new[m]; a[..., :3] = rgb.astype(np.uint8)
+        save(a, os.path.join(out, os.path.basename(p).replace(base + '_h_', kind + '_h_', 1))); n += 1
     return n
 
 
@@ -201,8 +223,67 @@ def shopman_body(bsrc, spec, back=False):
     return out
 
 
+def soldier_body(bsrc, spec, back=False):
+    base = load(os.path.join(bsrc, f"{spec['body']}_btop.png"))
+    sil = silhouette(base); H, W = sil.shape
+    out, cx, hw = flat_fill(sil, spec['coat'], grad=0.16)
+    ys = np.nonzero(sil.any(1))[0]; y0, y1 = ys.min(), ys.max(); hh = y1 - y0
+    X = np.arange(W)[None, :]; Y = np.arange(H)[:, None]
+    # red collar band
+    paint(out, Y < y0 + 0.09 * hh, spec['facing'], sil, ink=6)
+    # white cross-belts (X) shoulder to opposite hip, front and back alike
+    for s in (-1, 1):
+        b = shape_mask(H, W, lambda m, s=s: cv2.line(m, (int(cx + s * hw * 0.70), int(y0 + 0.08 * hh)), (int(cx - s * hw * 0.80), int(y0 + 0.74 * hh)), 255, 30))
+        paint(out, b, spec['belt'], sil, ink=5)
+    if not back:
+        plate = shape_mask(H, W, lambda m: cv2.circle(m, (int(cx), int(y0 + 0.41 * hh)), 20, 255, -1))
+        paint(out, plate, spec['brass'], sil, ink=5)
+        for k in range(4):
+            yb = int(y0 + (0.16 + 0.15 * k) * hh)
+            if abs(yb - (y0 + 0.41 * hh)) < 30: continue
+            cv2.circle(out, (int(cx), yb), 10, (*spec['brass'], 255), -1, cv2.LINE_AA)
+            cv2.circle(out, (int(cx), yb), 10, (*INK, 255), 3, cv2.LINE_AA)
+    else:
+        cv2.line(out, (int(cx), int(y0 + 0.80 * hh)), (int(cx), int(y1 - 0.02 * hh)), (*INK, 255), 5, cv2.LINE_AA)
+    wb = (Y > y0 + 0.74 * hh) & (Y < y0 + 0.82 * hh)
+    paint(out, wb, spec['belt'], sil, ink=5)
+    if not back:
+        buck = shape_mask(H, W, lambda m: cv2.rectangle(m, (int(cx - 22), int(y0 + 0.735 * hh)), (int(cx + 22), int(y0 + 0.825 * hh)), 255, -1))
+        paint(out, buck, spec['brass'], sil, ink=5)
+    ink_ring(out, sil, 15)
+    return out
+
+
+def boy_body(bsrc, spec, back=False):
+    base = load(os.path.join(bsrc, f"{spec['body']}_btop.png"))
+    sil = silhouette(base); H, W = sil.shape
+    out, cx, hw = flat_fill(sil, spec['shirt'], grad=0.10)
+    ys = np.nonzero(sil.any(1))[0]; y0, y1 = ys.min(), ys.max(); hh = y1 - y0
+    X = np.arange(W)[None, :]; Y = np.arange(H)[:, None]
+    ytop_sh = y0 + 0.74 * hh
+    paint(out, Y > ytop_sh, spec['shorts'], sil, ink=6)
+    if not back:
+        for s in (-1, 1):
+            br = shape_mask(H, W, lambda m, s=s: cv2.line(m, (int(cx + s * hw * 0.42), int(y0)), (int(cx + s * hw * 0.36), int(ytop_sh + 8)), 255, 22))
+            paint(out, br, spec['braces'], sil, ink=4)
+            cv2.circle(out, (int(cx + s * hw * 0.36), int(ytop_sh + 18)), 8, (*INK, 255), -1, cv2.LINE_AA)
+            pts = np.array([[cx + s * 5, y0 + 0.02 * hh], [cx + s * hw * 0.30, y0 + 0.02 * hh], [cx + s * hw * 0.10, y0 + 0.13 * hh]], np.int32)
+            paint(out, shape_mask(H, W, lambda m, pts=pts: cv2.fillPoly(m, [pts], 255)), spec['shirt'], sil, ink=5)
+        cv2.line(out, (int(cx), int(ytop_sh + 0.08 * hh)), (int(cx), int(y1 - 0.02 * hh)), (*INK, 255), 4, cv2.LINE_AA)
+    else:
+        for s in (-1, 1):
+            br = shape_mask(H, W, lambda m, s=s: cv2.line(m, (int(cx + s * hw * 0.50), int(y0)), (int(cx - s * hw * 0.30), int(ytop_sh + 8)), 255, 22))
+            paint(out, br, spec['braces'], sil, ink=4)
+        cv2.line(out, (int(cx), int(ytop_sh + 0.08 * hh)), (int(cx), int(y1 - 0.02 * hh)), (*INK, 255), 4, cv2.LINE_AA)
+    ink_ring(out, sil, 15)
+    return out
+
+
+BODYFN = {'monk': monk_body, 'shopman': shopman_body, 'soldier': soldier_body, 'boyL': boy_body}
+
+
 def bodies(bsrc, bout, kind, spec):
-    fn = monk_body if kind == 'monk' else shopman_body
+    fn = BODYFN[kind]
     front, back = fn(bsrc, spec), fn(bsrc, spec, back=True)
     save(front, os.path.join(bout, f'{kind}_btop.png'))
     save(back, os.path.join(bout, f'{kind}_btopback.png'))
@@ -225,6 +306,8 @@ if __name__ == '__main__':
     os.makedirs(fo, exist_ok=True); os.makedirs(bo, exist_ok=True)
     for k in kinds:
         sp = SPECS[k]
-        nh = monk_heads(fs, fo, sp) if k == 'monk' else alias_heads(fs, fo, sp['head'], k)
+        if k == 'monk': nh = monk_heads(fs, fo, sp)
+        elif 'cap' in sp: nh = dye_heads(fs, fo, sp['head'], k, sp['cap'])
+        else: nh = alias_heads(fs, fo, sp['head'], k)
         nb = bodies(bs, bo, k, sp)
         print(k, 'head cards', nh, 'limb cards', nb, flush=True)

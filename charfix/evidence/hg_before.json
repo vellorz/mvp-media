@@ -1,0 +1,64 @@
+{
+ "frames_checked": 60,
+ "fail": 60,
+ "worst": {
+  "monk": [
+   60,
+   0.048
+  ]
+ },
+ "first_fails": [
+  [
+   1,
+   "monk",
+   0.048
+  ],
+  [
+   2,
+   "monk",
+   0.048
+  ],
+  [
+   3,
+   "monk",
+   0.048
+  ],
+  [
+   4,
+   "monk",
+   0.048
+  ],
+  [
+   5,
+   "monk",
+   0.048
+  ],
+  [
+   6,
+   "monk",
+   0.048
+  ],
+  [
+   7,
+   "monk",
+   0.048
+  ],
+  [
+   8,
+   "monk",
+   0.048
+  ],
+  [
+   9,
+   "monk",
+   0.048
+  ],
+  [
+   10,
+   "monk",
+   0.048
+  ]
+ ],
+ "rule": "gap (head disc bottom - torso top) <= 0.02 HW; seat target -0.078 HW",
+ "result": "FAIL"
+}

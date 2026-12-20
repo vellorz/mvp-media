@@ -55,7 +55,12 @@ S = 2.4 / 1050  # body card px -> m
 legs = card('S01_%s_body_blegs' % KIND, os.path.join(BD, KIND + '_blegs.png'), 800 * S, 1050 * S, 1050 * S / 2, 0.01)
 bt = card('S01_%s_btop' % KIND, os.path.join(BD, KIND + '_btop.png'), 800 * S, 1050 * S, 1050 * S / 2, 0.0)
 HS = 1.27 / 1024
-hz = 1050 * S - 122 * S + 0.04 + 419 * HS
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import seat, numpy as _np
+from PIL import Image as _I
+_bk = _np.array(_I.open(os.path.join(FD, KIND + '_h_back.png')))[..., 3]
+_cy = float(_np.nonzero(_bk[:, 500:524].max(1) > 128)[0].max()) - seat.DISC_RY_PX
+hz = seat.head_card_centre_z(0.0, S, HS, _cy) if os.environ.get('TOY_FLOAT') != '1' else 1050 * S - 122 * S + 0.04 + 419 * HS   # TOY_FLOAT=1: old floating seat (before)
 blink = [(12, 13), (44, 45)]
 talk = [(26, 27), (30, 31), (34, 35)]
 neutral = [(1, 60)]

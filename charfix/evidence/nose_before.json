@@ -1,0 +1,1207 @@
+{
+ "cards": 2472,
+ "fail": 1976,
+ "fails": [
+  {
+   "card": "soldier_h_angry+blink@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+blink@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+blink@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+blink@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+blinkhalf@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+blinkhalf@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+blinkhalf@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+blinkhalf@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+browup@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+browup@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+browup@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+browup@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+lookL@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+lookL@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+lookL@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+lookL@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+lookR@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+lookR@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+lookR@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry+lookR@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+blink@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+blink@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+blink@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+blink@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+blinkhalf@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+blinkhalf@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+blinkhalf@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+blinkhalf@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+browup@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+browup@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+browup@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+browup@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+lookL@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+lookL@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+lookL@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+lookL@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+lookR@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+lookR@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+lookR@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint+lookR@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_squint@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+blink@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+blink@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+blink@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+blink@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+blinkhalf@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+blinkhalf@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+blinkhalf@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+blinkhalf@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+browup@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+browup@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+browup@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+browup@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+lookL@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+lookL@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+lookL@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+lookL@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+lookR@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+lookR@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+lookR@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth+lookR@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_angry_teeth@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+blink@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+blink@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+blink@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+blink@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+blinkhalf@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+blinkhalf@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+blinkhalf@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+blinkhalf@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+browup@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+browup@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+browup@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+browup@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+lookL@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+lookL@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+lookL@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+lookL@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+lookR@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+lookR@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+lookR@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed+lookR@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_annoyed@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+blink@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+blink@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+blink@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+blink@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+blinkhalf@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+blinkhalf@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+blinkhalf@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+blinkhalf@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+browup@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+browup@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+browup@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+browup@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+lookL@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+lookL@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+lookL@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+lookL@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+lookR@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+lookR@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+lookR@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep+lookR@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_asleep@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+blink@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+blink@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+blink@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+blink@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+blinkhalf@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+blinkhalf@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+blinkhalf@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+blinkhalf@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+browup@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+browup@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+browup@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+browup@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+lookL@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+lookL@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+lookL@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+lookL@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+lookR@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+lookR@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+lookR@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open+lookR@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_beam_open@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_blink@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_blink@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_blink@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_blink@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_blink_half@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_blink_half@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_blink_half@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_blink_half@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+blink@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+blink@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+blink@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+blink@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+blinkhalf@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+blinkhalf@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+blinkhalf@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+blinkhalf@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+browup@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+browup@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+browup@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+browup@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+lookL@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+lookL@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+lookL@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+lookL@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+lookR@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+lookR@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+lookR@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin+lookR@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_cheesy_grin@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+blink@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+blink@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+blink@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+blink@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+blinkhalf@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+blinkhalf@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+blinkhalf@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+blinkhalf@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+browup@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+browup@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+browup@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+browup@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+lookL@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+lookL@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+lookL@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+lookL@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+lookR@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+lookR@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+lookR@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O+lookR@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O@PL.png",
+   "why": [
+    "nose bump 2676 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O@PR.png",
+   "why": [
+    "nose bump 2604 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O@QL.png",
+   "why": [
+    "nose bump 946 px"
+   ]
+  },
+  {
+   "card": "soldier_h_closed_O@QR.png",
+   "why": [
+    "nose bump 897 px"
+   ]
+  }
+ ],
+ "result": "FAIL"
+}

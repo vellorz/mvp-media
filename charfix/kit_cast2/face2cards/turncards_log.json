@@ -1,0 +1,18 @@
+{
+ "soldier": {
+  "cy": 559.0,
+  "hair_style": "none",
+  "hair_rgb": null,
+  "keys": 494
+ },
+ "boyL": {
+  "cy": 544.0,
+  "hair_style": "short",
+  "hair_rgb": [
+   109,
+   85,
+   62
+  ],
+  "keys": 494
+ }
+}

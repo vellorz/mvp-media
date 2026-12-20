@@ -1,0 +1,222 @@
+{
+ "cards": {
+  "shopman_armsX.png": [
+   "see-through: 358 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1384 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "shopman_armsX_y+015.png": [
+   "see-through: 370 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1193 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "shopman_armsX_y+030.png": [
+   "see-through: 351 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1103 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "shopman_armsX_y+045.png": [
+   "see-through: 329 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 793 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "shopman_armsX_y+060.png": [
+   "see-through: 301 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 470 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "shopman_armsX_y-015.png": [
+   "see-through: 370 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1171 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "shopman_armsX_y-030.png": [
+   "see-through: 351 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1068 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "shopman_armsX_y-045.png": [
+   "see-through: 329 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 800 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "shopman_armsX_y-060.png": [
+   "see-through: 301 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 470 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "monk_armsX.png": [
+   "see-through: 556 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1418 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "monk_armsX_y+015.png": [
+   "see-through: 535 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1338 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "monk_armsX_y+030.png": [
+   "see-through: 516 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1172 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "monk_armsX_y+045.png": [
+   "see-through: 487 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 899 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "monk_armsX_y+060.png": [
+   "see-through: 447 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 524 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "monk_armsX_y-015.png": [
+   "see-through: 535 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1337 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "monk_armsX_y-030.png": [
+   "see-through: 516 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1168 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "monk_armsX_y-045.png": [
+   "see-through: 487 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 858 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "monk_armsX_y-060.png": [
+   "see-through: 447 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 410 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "soldier_armsX.png": [
+   "see-through: 796 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1680 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "soldier_armsX_y+015.png": [
+   "see-through: 806 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1413 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "soldier_armsX_y+030.png": [
+   "see-through: 770 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1107 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "soldier_armsX_y+045.png": [
+   "see-through: 719 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 834 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "soldier_armsX_y+060.png": [
+   "see-through: 656 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 525 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "soldier_armsX_y-015.png": [
+   "see-through: 806 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1432 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "soldier_armsX_y-030.png": [
+   "see-through: 770 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1133 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "soldier_armsX_y-045.png": [
+   "see-through: 719 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 838 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "soldier_armsX_y-060.png": [
+   "see-through: 656 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 494 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "boyL_armsX.png": [
+   "see-through: 527 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1480 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "boyL_armsX_y+015.png": [
+   "see-through: 532 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1331 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "boyL_armsX_y+030.png": [
+   "see-through: 520 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1041 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "boyL_armsX_y+045.png": [
+   "see-through: 479 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 897 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "boyL_armsX_y+060.png": [
+   "see-through: 439 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 509 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "boyL_armsX_y-015.png": [
+   "see-through: 532 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1386 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "boyL_armsX_y-030.png": [
+   "see-through: 520 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 1126 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "boyL_armsX_y-045.png": [
+   "see-through: 479 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 922 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ],
+  "boyL_armsX_y-060.png": [
+   "see-through: 439 non-ink px inside the arms (knock-out gap)",
+   "2 small hole(s) between the arms show clothes",
+   "stray strip: 536 px of clothes between arm and outline",
+   "visible mittens 1 != 2"
+  ]
+ },
+ "fail": 36,
+ "verdict": "FAIL"
+}

@@ -27,3 +27,11 @@ Chain order: face/lip passes -> **bl_facealive.py** -> **bl_turnsync.py** -> hea
 
 ## Evidence
 evidence/*.json (toy before/after), stills in /mnt/project-files/mock-run-2026-12-19/characters/stills/.
+
+## Owner fixes Dec 19 23:05-23:07 (v2 of track C)
+- **No noses** anywhere: turncards.py no longer draws a nose on 3/4 or profile views. `checks/nosecheck.py FACEDIR` FAILs any 3/4/profile card with a skin bump on the facing side or an extra ink loop in the nose zone (old cards: FAIL 1976 of 2472; new: PASS monk/shopman 4944, soldier/boyL 4944, all 19 library kinds 6988).
+- **Heads seated**: `seat.py` = one rule for every view and turn step (disc bottom 0.078 head widths into the torso top, = production headseat.py target). `checks/headgap.py` (blend mode, any toy/kit blend; or `--sheet`) FAILs a gap > +0.02 HW. Old toy blends FAIL (+0.048 HW every frame, the float the owner saw); tests/mk_toy.py now seats by seat.py (TOY_FLOAT=1 rebuilds the old float).
+- **Crossed arms v3**: solid ink only: upper arms ON the outline, forearms a filled bow-tie (no knock-out gap), both mittens grip the opposite upper arm; turned cards drawn on each turned torso card. armsx_check v3 FAILs non-ink pixels inside the arms, small holes showing clothes, clothes strips between arm and outline, mitten count != 2. v2 cards FAIL 36/36, v3 PASS 36/36.
+- **Turnarounds**: `turnaround.py OUT FACEDIRS BODYDIRS all` = every character at 0..180 deg in 15 deg steps + -45/-90, from the same 2D cards the shots use, heads seated, far arm behind past 30 deg. Sheets: /mnt/project-files/mock-run-2026-12-19/characters/turnarounds/ (23 characters, headgap PASS 345 tiles).
+- New kits: `kit_cast2/` soldier (postman face2 head + Rick police build tunic, red collar, white cross-belts, INFERRED 1830s; 3D hat = hats_caps.kepi at build) and boyL (kidS head, cap re-dyed brown, cream shirt, braces, short trousers band, INFERRED).
+- `views19/`: no-nose @QR/@QL/@PR/@PL + back@B head views and btop_y torso turns for all 19 library kinds.

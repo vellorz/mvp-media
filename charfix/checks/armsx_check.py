@@ -2,8 +2,9 @@
 # On the composite torso + crossed-arms card (front and every turned step):
 #   1. arms stay on the body: every arm pixel lies inside the torso silhouette dilated by one arm width (no arm floating off the body,
 #      no arm reaching up into the head zone above the torso top);
-#   2. exactly ONE visible mitten (the over hand) and it sits on the torso; the under hand is tucked (not drawn);
-#   3. the forearms cross: the over and under forearm strokes intersect once, with a visible gap ring (torso colour) at the crossing;
+#   2. (v3, owner Dec 19) SOLID: only ink pixels in the arms card, no small enclosed holes showing clothes, no thin strip of clothes
+#      between an arm and the torso outline (the 'stray lines'); exactly TWO mittens, each on the body edge;
+#   3. (v2's 'gap ring at the crossing' rule is dropped: that knock-out gap is what showed clothes through the arms);
 #   4. no hand through the torso: the arms card is in FRONT of the torso (arms_dz > 0 in the card meta) -> in Blender run blcollide.py on
 #      the posed .blend as well (the card is a plane parallel to the torso card, so a collision means a wrong depth offset).
 #   python3 checks/armsx_check.py BODYDIR ARMSDIR kind[,kind] [REPORT.json]
@@ -17,7 +18,11 @@ ARM_W, HAND_R = 26, 40
 def load(p): return np.array(Image.open(p).convert('RGBA'))
 
 
+INK = np.array((50, 28, 42))
+
+
 def check_one(btop, arms, meta):
+    """v3 (owner Dec 19 23:06): solid folded arms, no clothes showing through, no stray lines."""
     tor = btop[..., 3] > 128; arm = arms[..., 3] > 128
     why = []
     ys = np.nonzero(tor.any(1))[0]; ytop = ys.min()
@@ -25,17 +30,31 @@ def check_one(btop, arms, meta):
     off = arm & ~zone
     if off.sum() > 50: why.append('arm off the body %d px' % off.sum())
     if arm[:max(0, ytop - 5)].any(): why.append('arm above the torso top (head zone)')
-    # mittens: blobs thicker than an arm stroke
+    # 1. solid: every opaque pixel of the arms card is ink (a knock-out ring / clothes-coloured pixel = see-through)
+    nonink = arm & (np.abs(arms[..., :3].astype(int) - INK).sum(-1) > 60)
+    if nonink.sum() > 20: why.append('see-through: %d non-ink px inside the arms (knock-out gap)' % nonink.sum())
+    # 2. no clothes peeking through the folded arms: small enclosed holes in the arm shape
+    inv = (~arm).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(inv, 4)
+    border = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+    holes = [i for i in range(1, n) if i not in border and st[i, cv2.CC_STAT_AREA] < 4000]
+    if holes: why.append('%d small hole(s) between the arms show clothes' % len(holes))
+    # 3. no stray strips: clothes pixels squeezed between an arm and the torso outline (thinner than an arm width)
+    edge_d = cv2.distanceTransform(tor.astype(np.uint8), cv2.DIST_L2, 5)
+    arm_d = cv2.distanceTransform((~arm).astype(np.uint8), cv2.DIST_L2, 5)
+    cloth = tor & ~arm & (np.abs(btop[..., :3].astype(int) - INK).sum(-1) > 60)
+    strip = cloth & (edge_d < ARM_W) & (arm_d < 12) & (edge_d > 0)
+    sy = np.nonzero(arm.any(1))[0]
+    strip[:sy.min()] = False; strip[sy.max():] = False
+    if strip.sum() > 400: why.append('stray strip: %d px of clothes between arm and outline' % strip.sum())
+    # 4. mittens: exactly two (both hands grip the opposite upper arm), each on the body edge
     dt = cv2.distanceTransform(arm.astype(np.uint8), cv2.DIST_L2, 5)
-    n, lab, st, _ = cv2.connectedComponentsWithStats((dt > HAND_R * 0.75).astype(np.uint8), 8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats((dt > HAND_R * 0.6).astype(np.uint8), 8)
     hands = [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] > 60]
-    if len(hands) != 1: why.append('visible mittens %d != 1' % len(hands))
+    if len(hands) != 2: why.append('visible mittens %d != 2' % len(hands))
     for i in hands:
         ys_, xs_ = np.nonzero(lab == i)
-        if not tor[int(ys_.mean()), int(xs_.mean())]: why.append('mitten off the torso')
-    # gap at the crossing: torso-coloured pixels inside the arm card's alpha (the knock-out ring)
-    gap = arm & (np.abs(arms[..., :3].astype(int) - btop[..., :3].astype(int)).sum(-1) < 30) & tor
-    if gap.sum() < 40: why.append('no over/under gap at the crossing')
+        if not zone[int(ys_.mean()), int(xs_.mean())]: why.append('mitten off the body')
     if meta.get('arms_dz', 0) <= 0: why.append('arms card not in front of the torso')
     return why
 

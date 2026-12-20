@@ -7,10 +7,10 @@ a character stays one flat camera-facing card; a turn is a 1-frame swap to a dra
 Views written per kind and face key (facing screen RIGHT is drawn, LEFT is the mirror, rule 716 c):
   <kind>_h_<key>@QR.png / @QL.png   three-quarter: features slide toward the turn (centroid +14 % head width,
                                     Rick 6-16 %), far eye narrows (eye spacing 78 %, Rick ~75 %), mouth slides
-                                    off-centre, small nose bump on the near silhouette, far ear, more hair on
+                                    off-centre, NO nose (owner Dec 19), far ear, more hair on
                                     the far side.
   <kind>_h_<key>@PR.png / @PL.png   profile: one eye + one brow at the front, half mouth on the front edge,
-                                    nose bump on the silhouette, ear mid-head, hair covers the back half,
+                                    NO nose (owner Dec 19), ear mid-head, hair covers the back half,
                                     glasses become one lens + temple arm.
   <kind>_h_back@B.png               back of head (fix 4): hair mass covers the crown (short hair down to the
                                     eye line, long hair to ~75 % of the head, buns/tufts kept, side-tuft
@@ -272,7 +272,7 @@ def view_q(card, back, base, fm, cy, hair_style, hair_col):
     lay, lm = remap_x(card, fm, xm)
     lm &= inner
     over(out, lay, lm)
-    nose(out, cy, 30, y_off=0.20)
+    # owner Dec 19 23:05: NO noses on any view (face2 is nose-free); nose() kept only for reference, never called
     eaar = ear(card.shape, CX - RX_OUT + 6, cy + 0.08 * RY_IN, 26, 42)
     out = under(out, eaar) if hair_style != 'long' else out
     return out
@@ -313,7 +313,6 @@ def view_p(card, back, base, fm, cy, hair_style, hair_col):
         xs_lo = (np.arange(card.shape[1]) - tx) / 0.55 + mx
         lay, lm = remap_x(card, lo, xs_lo)
         over(out, lay, lm & inner)
-    nose(out, cy, 44, y_off=0.17)
     ex, ey = CX - 0.22 * RX_IN, cy + 0.10 * RY_IN
     if hair_style != 'long':
         e = ear(card.shape, ex, ey, 30, 46)

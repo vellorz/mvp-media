@@ -12,7 +12,7 @@ Checks (Rick basis in brackets):
  S2 sync: measured SFX-stem onset within +-1 f of its contact frame for >= 90 % of events, median |d| <= 1 f
         [Rick T122 4 videos: median 0 f; 50-81 % within +-1 f measured picture-vs-mix; ours is measured on the stem, stricter]
  S3 no SFX on plain cuts (cut frame without a contact)                                          [Rick T122: 3-6 % on cuts]
- S4 density 18-30 contact SFX per minute (warn outside)                                          [BUILD_ORDER item 11, SFXDENSITY]
+ S4 prominent SFX per minute excl. quiet steps <= 30 (warn)  [Q6: Rick 3-16 detected SFX/min, 0-7 on visible contacts, 0 footsteps in 103]
  S5 rule 704: every SFX >= 8.5 dB under VO over its 400 ms
  B1 VO minus bed median 17.4-21.4 dB, B2 bed range p5-p95 8.0-14.5 dB, B3 bed strong onsets 6.5-8.0 /10 s (warn only: music-dependent)
         [gap-audit rick_bands.json, 24 Rick demucs stems, p10-p90]
@@ -81,9 +81,9 @@ def main():
     cut_sfx = [e for e in sfx if any(abs(e['frame'] - c) <= 1 for c in cuts) and e.get('src') == 'cut']
     R.append(('S3 SFX on plain cuts', len(cut_sfx), not cut_sfx, '0'))
     # S4 density
-    dur = M.shape[1] / SR; rate = len(sfx) / dur * 60
-    R.append(('S4 contact SFX per min', round(rate, 1), True, '18-30 (warn)'))
-    if not 18 <= rate <= 30: warn.append(f'S4 density {rate:.1f}/min outside 18-30')
+    dur = M.shape[1] / SR; rate = len([e for e in sfx if e.get('kind') != 'step']) / dur * 60   # quiet footsteps not counted
+    R.append(('S4 prominent SFX per min (excl. steps)', round(rate, 1), True, '<= 30 (warn); Rick sampled 3-16 total, 0-7 on contacts (Q6, capped)'))
+    if rate > 30: warn.append(f'S4 density {rate:.1f}/min over 30')
     # S5 rule 704
     lo = [e for e in sfx if e.get('under_vo_db', 99) < 8.4]
     R.append(('S5 SFX >= 8.5 dB under VO (400 ms)', f'{len(sfx) - len(lo)}/{len(sfx)}', not lo, 'all'))

@@ -9,6 +9,8 @@ GROUP = {'step': 'foley', 'put_down': 'thud', 'grab': 'foley', 'release': 'foley
          'drop': 'thud', 'contact': 'thud', 'whoosh': 'whoosh', 'crowd': 'foley', 'click': 'click', 'unroll': 'foley',
          'pour': 'foley', 'knock': 'thud', 'slide': 'foley'}
 GAIN = {'thud': 0, 'click': -2, 'foley': -1, 'whoosh': -4}
+STEP_DB = -8.0   # INFERRED from Q6 + T122 (2026-12-20): 0 footsteps among 103 detected Rick SFX on 14 videos; Rick sounds 0-7 visible contacts/min.
+                 # Steps stay as quiet texture (first + last of each walk only), never as prominent hits.
 SURF = {'wood': 'wooden', 'stone': 'stone', 'metal': 'metal', 'grass': 'grass', 'cloth': 'cloth', 'paper': 'paper', 'none': '', '': ''}
 def prompt(e):
     k, w, s = e['kind'], e.get('what', ''), SURF.get(e.get('surface', ''), e.get('surface', ''))
@@ -65,7 +67,8 @@ def main():
         merged.append(e)
     dur_min = (max(e['f'] for e in merged) / fps + 3) / 60 if merged else 1
     def rate(): return len(merged) / dur_min
-    while rate() > 30:   # thin footsteps: keep first+last of each run, drop every other inner step; repeat until <= 30/min or nothing left to drop
+    first = True
+    while first or rate() > 30:   # thin footsteps (always once: Rick sounds no inner steps): keep first+last of each run, drop every other inner step; repeat until <= 30/min or nothing left to drop
         steps = sorted((e for e in merged if e['kind'] == 'step'), key=lambda e: (str(e.get('char')), e['f'])); runs, cur = [], []   # runs per character (walkers interleave)
         for s in steps:
             if cur and (s['f'] - cur[-1]['f'] > 30 or s.get('char') != cur[-1].get('char')): runs.append(cur); cur = []
@@ -74,14 +77,15 @@ def main():
         drop = set()
         for r in runs:
             for j, s in enumerate(r[1:-1], 1):
-                if j % 2 == 1: drop.add(id(s))
+                if first or j % 2 == 1: drop.add(id(s))
+        first = False
         if not drop: break
         merged = [e for e in merged if id(e) not in drop]
     edl, prompts = [], {}
     for e in merged:
         g = GROUP.get(e['kind'], 'foley'); k = key(e); prompts.setdefault(k, dict(prompt=prompt(e), group=g, n=0)); prompts[k]['n'] += 1
         edl.append(dict(frame=int(e['f']), t=round(e['f'] / fps, 4), kind=e['kind'], group=g, what=e.get('what', ''), key=k,
-                        pan=float(e.get('pan', 0.0)), surface=e.get('surface', ''), gain_db=GAIN[g] + float(e.get('gain_db', 0)), shot=e.get('shot', ''),
+                        pan=float(e.get('pan', 0.0)), surface=e.get('surface', ''), gain_db=GAIN[g] + (STEP_DB if e['kind'] == 'step' else 0) + float(e.get('gain_db', 0)), shot=e.get('shot', ''),
                         char=e.get('char', ''), src=e['src']))
     on_cut = [x for x in edl if any(abs(x['frame'] - c) <= 1 for c in cuts)]
     os.makedirs(out, exist_ok=True)

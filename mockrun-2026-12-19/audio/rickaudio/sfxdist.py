@@ -22,6 +22,7 @@ cmad = {g: {k: np.median([abs(tr(k, r[k]) - cm[g][k]) for r in R if grp(r['cls']
 def score(mix, edl):
     y = load(mix); out = []
     for e in edl:
+        if e.get('kind') == 'step': continue   # quiet texture by design (STEP_DB); Rick's detected events hold no footsteps
         g = e['group'] if e['group'] in G else 'foley'; d = desc(y, e['frame'] / 30)
         out.append(25.0 if d is None else sum(abs(tr(k, d[k]) - cm[g][k]) / cmad[g][k] for k in ek))
     return float(np.mean(out)), out

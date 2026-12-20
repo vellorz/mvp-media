@@ -96,6 +96,18 @@ def mix(plan, out):
             under = vlu - 20 * np.log10(np.sqrt((w ** 2).mean()) + 1e-9); e['under_vo_db'] = round(float(under), 1)
             if under < 8.5: e['gain_db'] -= (8.5 - under) + 0.1; bad += 1
         if not bad: break
+    # B2 guard: Rick's bed range (1 s windows, p5-p95) tops out at 14.53 dB. Lift bed windows that sit more than 13.5 dB under the p95
+    # (quiet cue intros, not planned dropouts) with a slow gain curve. Lisbon take 2 measured 14.58 without it.
+    win = SR; nb = N // win
+    if nb > 4:
+        lv = np.array([20 * np.log10(np.sqrt(np.mean((B.mean(0) + S.mean(0))[i * win:(i + 1) * win] ** 2)) + 1e-9) for i in range(nb)])
+        drop_w = np.zeros(nb, bool)
+        for d in plan.get('dropouts', []): drop_w[int(d['t0']):int(np.ceil(d['t1'])) + 1] = True
+        floor = np.percentile(lv, 95) - plan.get('bed_range_max_db', 13.5)
+        lift = np.where((lv < floor) & ~drop_w, np.minimum(floor - lv, 6.0), 0.0)
+        if lift.any():
+            gl = np.interp(np.arange(N), (np.arange(nb) + 0.5) * win, lift); gl = ss.sosfiltfilt(ss.butter(1, 1.0, 'lp', fs=SR, output='sos'), gl)
+            B = B * 10 ** (np.maximum(gl, 0) / 20)
     # calibrate the bed to the audscore B1 target (Rick stems median 20.0, band 17.4-21.4) with the same formula the gate uses
     tgt = plan.get('vo_over_bed_db', 20.8)   # Rick stems 17.4-21.4, median 20.0; higher end gives SFX room (bench)
     for it in range(3):

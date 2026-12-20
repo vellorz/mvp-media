@@ -25,13 +25,13 @@ import mats as M, envfx as FX
 
 FY = 2.6
 VARIANTS = {
-    'RIVER':      dict(sun_pos=(-0.62, -0.55, 0.95), sun_E=3.8, sun_rgb=(1.0, 0.93, 0.80), sky_zen=(0.05, 0.16, 0.50), sky_hor=(0.55, 0.70, 0.85),
+    'RIVER':      dict(sun_pos=(-0.88, -0.30, 0.40), sun_E=4.6, sun_rgb=(1.0, 0.93, 0.80), sky_zen=(0.05, 0.16, 0.50), sky_hor=(0.55, 0.70, 0.85),
                        sky_S=1.0, fill_E=60, fill_rgb=(0.75, 0.85, 1.0), lanterns=0.0, shopglow=40, era='old', fx=('gulls', 'dust', 'sparkle')),
     'QUEUE_DAY':  dict(sun_pos=(-0.92, -0.45, 0.30), sun_E=4.2, sun_rgb=(1.0, 0.68, 0.38), sky_zen=(0.12, 0.20, 0.45), sky_hor=(1.0, 0.64, 0.34),
                        sky_S=0.9, fill_E=38, fill_rgb=(0.70, 0.78, 1.0), lanterns=0.0, shopglow=60, era='old', fx=('pigeons', 'dust', 'sparkle')),
     'QUEUE_DUSK': dict(sun_pos=(-0.95, -0.25, 0.07), sun_E=1.2, sun_rgb=(1.0, 0.55, 0.30), sky_zen=(0.04, 0.05, 0.20), sky_hor=(0.85, 0.42, 0.28),
                        sky_S=0.55, fill_E=35, fill_rgb=(0.50, 0.55, 0.95), lanterns=90.0, shopglow=160, era='old', fx=('motes_lantern', 'pigeons')),
-    'NOW':        dict(sun_pos=(-0.35, -0.45, 1.25), sun_E=5.0, sun_rgb=(1.0, 0.96, 0.88), sky_zen=(0.04, 0.17, 0.55), sky_hor=(0.60, 0.75, 0.90),
+    'NOW':        dict(sun_pos=(0.85, -0.30, 0.48), sun_E=5.2, sun_rgb=(1.0, 0.96, 0.88), sky_zen=(0.04, 0.17, 0.55), sky_hor=(0.60, 0.75, 0.90),
                        sky_S=1.05, fill_E=60, fill_rgb=(0.78, 0.87, 1.0), lanterns=0.0, shopglow=50, era='now', fx=('pigeons', 'steam_boxes', 'dust')),
 }
 
@@ -385,13 +385,20 @@ def build(variant):
         tc_ = N_.new('ShaderNodeTexCoord'); mp_ = N_.new('ShaderNodeMapping'); mp_.inputs['Rotation'].default_value[2] = math.radians(200)
         env = N_.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(hdr, check_existing=True)
         L_.new(tc_.outputs['Generated'], mp_.inputs['Vector']); L_.new(mp_.outputs['Vector'], env.inputs['Vector'])
-        # clouds from the HDRI, blue from our gradient: overlay-mix keeps Rick's saturated zenith
-        mx_ = N_.new('ShaderNodeMix'); mx_.data_type = 'RGBA'; mx_.blend_type = 'SCREEN'; mx_.inputs['Factor'].default_value = 0.85
-        grad_col = bg_grad.inputs['Color'].links[0].from_socket
-        sat_ = N_.new('ShaderNodeHueSaturation'); sat_.inputs['Saturation'].default_value = 0.0; L_.new(env.outputs['Color'], sat_.inputs['Color'])
-        cl_ = N_.new('ShaderNodeMapRange'); cl_.data_type = 'FLOAT_VECTOR'; cl_.inputs[9].default_value = (0.55, 0.55, 0.55); cl_.inputs[10].default_value = (1.4, 1.4, 1.4)
-        L_.new(sat_.outputs['Color'], cl_.inputs[6])
-        L_.new(grad_col, mx_.inputs[6]); L_.new(cl_.outputs[1], mx_.inputs[7]); L_.new(mx_.outputs[2], bg_grad.inputs['Color'])
+        # Rick pop report (Dec 20): saturated blue sky + white clouds. Nishita blue base (sun disc off), HDRI clouds
+        # keyed by luminance and mixed to white on top; the old gradient only stays for dusk
+        sk_ = N_.new('ShaderNodeTexSky'); sk_.sky_type = 'NISHITA'; sk_.sun_disc = False
+        sk_.sun_elevation = max(math.asin(max(min(sun_dir.z, 1.0), -1.0)), math.radians(12))
+        sk_.sun_rotation = math.atan2(sun_dir.y, sun_dir.x) - math.pi / 2; sk_.air_density = 1.0; sk_.dust_density = 0.3
+        bw_ = N_.new('ShaderNodeRGBToBW'); L_.new(env.outputs['Color'], bw_.inputs['Color'])
+        ck_ = N_.new('ShaderNodeMapRange'); ck_.inputs['From Min'].default_value = 0.55; ck_.inputs['From Max'].default_value = 1.0
+        L_.new(bw_.outputs['Val'], ck_.inputs['Value'])
+        skS = N_.new('ShaderNodeVectorMath'); skS.operation = 'SCALE'; skS.inputs['Scale'].default_value = V.get('nishita_S', 0.40)
+        L_.new(sk_.outputs['Color'], skS.inputs[0])
+        mx_ = N_.new('ShaderNodeMix'); mx_.data_type = 'RGBA'; mx_.blend_type = 'MIX'
+        L_.new(ck_.outputs['Result'], mx_.inputs['Factor']); L_.new(skS.outputs['Vector'], mx_.inputs[6])
+        mx_.inputs[7].default_value = (0.95, 0.95, 0.95, 1.0)
+        L_.new(mx_.outputs[2], bg_grad.inputs['Color']); bg_grad.inputs['Strength'].default_value = 1.0
     sd = bpy.data.lights.new('ST_sun', 'SUN'); sd.energy = V['sun_E']; sd.color = V['sun_rgb']; sd.angle = math.radians(1.2)
     so = bpy.data.objects.new('ST_sun', sd); link(so, coll('LIGHTS'))
     so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()

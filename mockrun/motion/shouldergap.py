@@ -3,7 +3,9 @@ view and turn step). Per frame and per visible arm, finds where the arm starts (
 which is hooked to _ap+-1, or the _ap origin for FK arm cards) and asks: seen from the shot camera, does that point sit on
 the painted torso? The camera ray through the shoulder point is cut with the visible torso card plane(s) (_btop*, _body),
 mapped to the card's pixels, and the gap is the distance to the nearest opaque torso pixel (alpha > .5), in HW.
-  GAP      shoulder point lies off the painted torso by > TOL HW in that frame                       FAIL (any frame)
+  GAP      shoulder point is not at least the Rick inset inside the painted torso (max of INSET HW and FRACS x the torso width
+           on that row, by view: front .12 / 3/4 .21 / side .46, M-A3b) - shortfall > TOL HW in that frame    FAIL (any frame)
+           (owner Dec 20 23:12Z: roots sitting ON the outline of a turned torso still read as not connected)
   NOTORSO  an arm is visible while no torso card is visible                                          FAIL
   JUMP     shoulder point moves on the torso card by > JMP HW in 1 f while the torso card stays    warn (arm root pop)
 Fix mode moves _ap (location, parent space) so the shoulder lands INSET HW inside the nearest torso edge, keyed per frame
@@ -20,6 +22,7 @@ OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 SHOTS = set(filter(None, (arg('--shots', '') or '').split(','))); FIX = arg('--fix')
 E = os.environ.get; TOL, INSET, JMP, EASE = float(E('TOL', .03)), float(E('INSET', .08)), float(E('JMP', .25)), int(E('EASE', 2))
+FRACS = [float(x) for x in E('FRACS', '.12,.21,.46').split(',')]   # Rick root inset as a share of body width: front, 3/4, side
 O = bpy.data.objects; sc = bpy.context.scene
 shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else sc.get('shots')
 shots = {s['id'] if isinstance(s, dict) else s[0]: s for s in shots} if isinstance(shots, list) else dict(shots)
@@ -74,11 +77,24 @@ def on_card(cam, card, p, HW):
     sx = (x1 - x0) / w * card.matrix_world.to_scale().x      # local units per pixel (world)
     inside = 0 <= int(X) < w and 0 <= int(Y) < h and px[int(Y), int(X)]
     (ex, ey, _), _, dpx = kd.find((X, Y, 0.0))
-    gap = 0.0 if inside else dpx * abs(sx) / HW
-    # card-local target point INSET inside the nearest edge (toward the card centre of mass of the edge normal ~ toward centre)
-    cx, cy = w / 2, h / 2; d = Vector((cx - ex, cy - ey)); d = d.normalized() if d.length else d
-    k = INSET * HW / abs(sx)
-    tx, ty = ex + d.x * k, ey + d.y * k
+    # how deep inside the painted torso the root sits, along its row; Rick's roots sit well inside (M-A3b: .12 / .21 / .46 of the
+    # body width from the edge in front / 3/4 / side views; M-A3 median .08 HW), so a root ON the outline reads as stuck on
+    row = int(min(h - 1, max(0, Y if inside else ey)))
+    cols = np.nonzero(px[row])[0]
+    xr = X if inside else ex
+    runs = np.split(cols, np.nonzero(np.diff(cols) > 1)[0] + 1) if len(cols) else []
+    run = min(runs, key=lambda r_: 0 if r_[0] <= xr <= r_[-1] else min(abs(r_[0] - xr), abs(r_[-1] - xr))) if runs else None
+    m_ = re.search(r'_y([+-]?\d+)', card.name); yaw = abs(int(m_.group(1))) if m_ else (40 if '_q' in card.name else 0)
+    frac = FRACS[0] if yaw < 22 else FRACS[1] if yaw <= 55 else FRACS[2]
+    if run is not None and len(run):
+        L, R = float(run[0]), float(run[-1]); wid = R - L
+        need = min(max(INSET * HW / abs(sx), frac * wid), wid / 2)
+        depth = min(X - L, R - X) if inside else -dpx
+        side = L if abs(xr - L) <= abs(xr - R) else R
+        tx = side + need if side == L else side - need; ty = row
+    else:
+        need, depth, tx, ty = INSET * HW / abs(sx), -dpx, ex, ey
+    gap = max(0.0, need - depth) * abs(sx) / HW         # 0 = root at least the Rick inset inside the outline
     tl = Vector((x0 + tx / w * (x1 - x0), 0, z0 + ty / h * (z1 - z0)))
     return gap, q, tl, t
 res = {'tol': TOL, 'faults': [], 'per': {}}

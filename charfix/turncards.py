@@ -30,6 +30,10 @@ RX_IN, RY_IN = RX_OUT - INK_W, RY_OUT - INK_W
 CX = 512.0
 # kinds whose hair is a ring round the head (monk tonsure): the back card keeps the ring, turned views add no back hair
 STYLE_OVERRIDE = {'monk': 'ring'}
+# back view only: side-tuft kinds wear 3D hats over the crown -> full Rick cap; gent's front is bald (bicorne 3D hat) -> plain back like Rick's bald/hat backs (#04 f349)
+PROFILE_EYE_X = 702 + 0.12 * 2 * RX_OUT
+PROFILE_MOUTH_X = CX + 0.62 * RX_IN + 0.08 * 2 * RX_OUT
+BACK_STYLE = {'boyF': 'short', 'guestM': 'short', 'organbuilder': 'short', 'shopman': 'short', 'gent': 'none'}
 # ears on 3/4 + profile views: owner Dec 20 asked to match Rick; set by track Q's Q13 Rick count (EARS=0 drops them)
 EARS = os.environ.get('EARS', '0') == '1'   # Q13a: Rick shows ears 0/174 poses (11 videos) -> OFF by default
 INK = (49, 27, 41)
@@ -142,7 +146,9 @@ def ycut_mask(shape, cy, style):
     H, W = shape[:2]
     xs = np.arange(W)[None, :].astype(float)
     ys = np.arange(H)[:, None].astype(float)
-    y0 = cy + (0.45 * RY_IN if style == 'long' else -0.02 * RY_IN)
+    # C-H1 (Helium, Rick #12 f671): Rick's back hair cap covers 60.9 % of head height from the crown, smooth curved edge.
+    # short: edge centre at cy + 0.16 RY_IN + 34 sag ~ 61 % (was 52 %); long hair hangs lower.
+    y0 = cy + (0.45 * RY_IN if style == 'long' else 0.16 * RY_IN)
     yc = y0 + 34 * (1 - ((xs - CX) / RX_IN) ** 2)
     return ys < yc
 
@@ -245,14 +251,19 @@ def view_back(back, front_base, cy, style=None):
     if style in ('none', 'ring'):
         return out, style
     inner = ell_mask(back.shape, CX, cy, RX_IN, RY_IN)
-    if style == 'side':
+    if style == 'horseshoe':
+        Y = np.arange(back.shape[0])[:, None]
+        region = inner & ycut_mask(back.shape, cy, 'short') & (Y > cy - 0.30 * RY_IN)
+    elif style == 'side':
         ys = np.nonzero(hair[:, :int(CX - 0.8 * RX_IN)].any(1) | hair[:, int(CX + 0.8 * RX_IN):].any(1))[0]
+        if len(ys) == 0: ys = np.nonzero(hair.any(1))[0]   # C-A2: side tufts inside 80 % -> use all hair rows
+        if len(ys) == 0: ys = np.array([int(cy - 0.2 * RY_IN), int(cy + 0.2 * RY_IN)])
         ym, yh = (ys.min() + ys.max()) / 2, 0.22 * (ys.max() - ys.min())
         region = inner & side_band(back.shape, cy, ym - yh, ym + yh, CX, RX_OUT * 1.2, sag=24)
     else:
         region = inner & ycut_mask(back.shape, cy, style)
-    paint_hair(out, region, col, cy)
-    ink_edge(out, region, inner, w=9)
+    paint_hair(out, region, col, cy, strands=False)   # C-H1: Rick back hair is a clean solid cap, no comb lines / seam
+    ink_edge(out, region, inner, w=7)
     # put the front hair that sits OUTSIDE the disc back on top (buns, tufts, pins)
     outside = hair & ~inner
     out[outside] = front_base[outside]
@@ -292,14 +303,17 @@ def view_p(card, back, base, fm, cy, hair_style, hair_col):
     elif hair_style == 'side':
         hair, _, _ = hair_info(base, cy)
         ys = np.nonzero(hair[:, :int(CX - 0.8 * RX_IN)].any(1) | hair[:, int(CX + 0.8 * RX_IN):].any(1))[0]
+        if len(ys) == 0: ys = np.nonzero(hair.any(1))[0]   # C-A2: side tufts inside 80 % -> use all hair rows
+        if len(ys) == 0: ys = np.array([int(cy - 0.2 * RY_IN), int(cy + 0.2 * RY_IN)])
         region = inner & ell_mask(card.shape, CX - 0.95 * RX_IN, (ys.min() + ys.max()) / 2, 0.26 * RX_IN, 0.36 * (ys.max() - ys.min()))
         paint_hair(out, region, hair_col, cy, strands=False)
         ink_edge(out, region, inner, w=9)
     ylim = cy + 0.25 * RY_IN          # eyes/brows above, mouth/moustache below
     up = fm & (Y < ylim) & (X >= 492)
     lo = fm & (Y >= ylim)
-    # eye/brow: near-eye centre 625 -> 735, width x.82
-    xs_up = (np.arange(card.shape[1]) - 702) / 0.78 + 625
+    # eye/brow: near-eye centre 625 -> PROFILE_EYE_X, width x.78. Astra A3 (Dec 20, Rick #07, n=2 provisional): Rick's profile eye
+    # sits ~0.36 HW from the head centre (ours was 0.24) -> +0.12 HW; mouth +0.08 HW (HW = head width 804 px)
+    xs_up = (np.arange(card.shape[1]) - PROFILE_EYE_X) / 0.78 + 625
     lay, lm = remap_x(card, up, xs_up)
     lm &= inner
     for m, st, cen in comps(lm):
@@ -311,7 +325,7 @@ def view_p(card, back, base, fm, cy, hair_style, hair_col):
     if lo.any():
         xs_ = np.nonzero(lo.any(0))[0]
         mx = (xs_.min() + xs_.max()) / 2
-        tx = CX + 0.62 * RX_IN
+        tx = PROFILE_MOUTH_X
         xs_lo = (np.arange(card.shape[1]) - tx) / 0.55 + mx
         lay, lm = remap_x(card, lo, xs_lo)
         over(out, lay, lm & inner)
@@ -341,7 +355,7 @@ def run(src, out, kinds, keys):
         fm0, base0 = features(neutral, back, cy)
         hair, hcol, style = hair_info(base0, cy)
         style = STYLE_OVERRIDE.get(kind, style)
-        b, _ = view_back(back, base0, cy, style)
+        b, _ = view_back(back, base0, cy, BACK_STYLE.get(kind, style))
         save(b, os.path.join(out, f'{kind}_h_back@B.png'))
         ks = kind_keys(src, kind) if keys == ['all'] else keys
         n = 0

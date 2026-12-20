@@ -70,7 +70,13 @@ def turn_card(front, back, yaw, w=None):
     cx = (x0 + x1) / 2.0; hw = (x1 - x0) / 2.0
     w = w or outline_w(front)
     tf, inf = interior(front, w)
-    tb, inb = interior(back, w)
+    # C-H1: Rick's backs are clean solid fills -> drop thin ink strokes (centre seams, creases) inside the back drawing
+    bk = back.copy()
+    seam = (np.abs(bk[..., :3].astype(int) - np.array(INK)).sum(-1) < 90) & (bk[..., 3] > 128)
+    seam &= cv2.erode((bk[..., 3] > 128).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * (w or 15) + 15,) * 2)) > 0
+    if seam.any():
+        bk[..., :3] = cv2.inpaint(bk[..., :3], cv2.dilate(seam.astype(np.uint8), np.ones((5, 5), np.uint8)), 7, cv2.INPAINT_TELEA)
+    tb, inb = interior(bk, w)
     sf, sb = shading(tf, inf), shading(tb, inb)
     tf = np.clip(tf / sf[..., None], 0, 255); tb = np.clip(tb / sb[..., None], 0, 255)   # albedo (light removed)
     d = views.door(yaw)

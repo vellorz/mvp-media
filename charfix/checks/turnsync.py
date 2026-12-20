@@ -3,7 +3,7 @@
 # view code (F, QL, QR, PL, PR, B):
 #   torso: <ch>_btop -> F; <ch>_btop_y+NNN -> views.view_code(NNN); legacy <ch>_btop_qL/qR/back -> QL/QR/B
 #   face : <ch>_d_<key> or @F/@L1/@R1 -> F; legacy @L2/@L3/@R2/@R3 -> QL/QR; ~QR/~QL/~PR/~PL -> that view; _h_back or ~B -> B
-# FAIL on any frame where they differ, on any turn shorter than Rick's 3 f (a snap; Q5: Rick 3-6 f, median 4), where a character shows 2+ torso cards or 2+ face drawings at once (doubled face/body), or where
+# FAIL on any frame where they differ, on any turn that is neither a 1 f snap nor 3-6 f graded (Q5: Rick 3-6 f, median 4; Q14 pending on snaps), where a character shows 2+ torso cards or 2+ face drawings at once (doubled face/body), or where
 # a torso shows with no face (or a face with no torso) while the other is in shot. Walk spans (blegswk visible) follow the same rule.
 # Granularity note: Rick's head-only turns are small angles (front <-> slight, ~23 % of his turns, turnpass/swarm Dec 14); they stay inside
 # one view class (< 22 deg), so this check does not forbid them.
@@ -37,15 +37,26 @@ TURN_MIN, TURN_MAX = int(os.environ.get('TURN_MIN', 3)), int(os.environ.get('TUR
 
 
 def turn_lengths(seq):
-    """seq: [(frame, body drawing id)] -> list of (first, last, frames) per turn: drawing changes no more than 2 f apart
-    belong to one turn; its length is from the first moved frame to the settled frame."""
-    ch_f = [seq[i][0] for i in range(1, len(seq)) if seq[i][1] != seq[i - 1][1]]
-    turns, cur = [], []
-    for f in ch_f:
-        if cur and f - cur[-1] > 2: turns.append(cur); cur = []
-        cur.append(f)
-    if cur: turns.append(cur)
-    return [(t[0], t[-1], t[-1] - t[0] + 1) for t in turns]   # first changed drawing through the settled drawing (snap = 1 f)
+    """seq: [(frame, body drawing id or None)] -> [(first, last, frames)] per turn. Drawing changes no more than 2 f apart are
+    one turn; its length runs from the first changed drawing to the settled one (snap = 1 f). C-A2: frames where the torso is
+    not visible split the sequence (appearing / disappearing is not a turn)."""
+    runs, cur = [], []
+    for f, d in seq:
+        if d is None or (cur and f != cur[-1][0] + 1):
+            if cur: runs.append(cur)
+            cur = [] if d is None else [(f, d)]
+        else:
+            cur.append((f, d))
+    if cur: runs.append(cur)
+    turns = []
+    for r in runs:
+        ch_f = [r[i][0] for i in range(1, len(r)) if r[i][1] != r[i - 1][1]]
+        grp = []
+        for f in ch_f:
+            if grp and f - grp[-1] > 2: turns.append(grp); grp = []
+            grp.append(f)
+        if grp: turns.append(grp)
+    return [(t[0], t[-1], t[-1] - t[0] + 1) for t in turns]
 
 
 def judge(tl):
@@ -62,10 +73,17 @@ def judge(tl):
             elif len(hv) > 1: why = 'two face drawings %s' % hv
             elif len(bv) == 1 and len(hv) == 1 and bv[0] != hv[0]: why = 'body %s head %s' % (bv[0], hv[0])
             if why: bad.append((int(f), why))
-        ids = [(int(f), tuple(v[2]) if len(v) > 2 else tuple(v[0])) for f, v in sorted(fr.items(), key=lambda x: int(x[0]))]
+        ids = []
+        for f, v in sorted(fr.items(), key=lambda x: int(x[0])):
+            names = v[2] if len(v) > 2 else v[0]
+            ids.append((int(f), tuple(names) if len(names) == 1 else None))
         tls = turn_lengths(ids)
-        snaps = [t for t in tls if t[2] < TURN_MIN]
-        for t in snaps: bad.append((t[0], 'turn %d f < Rick min %d f (snap)' % (t[2], TURN_MIN)))
+        # Q (Dec 20): until Q14 settles it, Rick allows a hard snap (1 f) OR a graded turn of TURN_MIN..TURN_MAX f; a 2 f half-turn
+        # or a turn dragged past TURN_MAX fails
+        badt = [t for t in tls if t[2] != 1 and not (TURN_MIN <= t[2] <= TURN_MAX)]
+        seen = {f for f, _ in bad}
+        for t in badt:
+            if t[0] not in seen: bad.append((t[0], 'turn %d f: Rick snaps (1 f) or turns in %d-%d f' % (t[2], TURN_MIN, TURN_MAX)))
         rep['chars'][ch] = {'fail_frames': len(bad), 'first': bad[:8], 'turns': tls}
         rep['fail_frames'] += len(bad)
     rep['verdict'] = 'PASS' if rep['fail_frames'] == 0 else 'FAIL'

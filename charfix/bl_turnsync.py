@@ -95,7 +95,7 @@ def yaw_track(ch, a, b, plans):
     if fc: return {f: views.state(fc.evaluate(f)) for f in range(a, b + 1)}
     if 'yaw' in r.keys(): return {f: views.state(float(r['yaw'])) for f in range(a, b + 1)}
     p = plans.get(ch)
-    if p: return views.plan([tuple(k) for k in p['keys']], a, b, p.get('kind', 'A'))
+    if p: return views.plan([tuple(k) for k in p['keys']], a, b, p.get('kind', 'C'))   # C-A2: default = Rick median graded turn, like views.plan
     return None
 
 
@@ -115,6 +115,7 @@ def run():
             faces = [o for o in O if re.match(re.escape(ch) + r'_d_[^~]+$', o.name) and o.type == 'MESH' and not o.name.endswith('_SHW')]
             bodies = {0: bt}
             twins = {}
+            missing = set()
             n_sw = 0
             prev = None
             # snapshot what the earlier passes show BEFORE keying anything (keys are CONSTANT and would leak forward)
@@ -126,6 +127,7 @@ def run():
                 by = s['body_yaw']
                 if by not in bodies:
                     bodies[by] = twin(bt, '%s_btop_y%+04d' % (ch, by), os.path.join(BODYTURNDIR, '%s_btop_y%+04d.png' % (kind, by))) or bt
+                    if bodies[by] is bt and by != 0: missing.add(by); print('TURNSYNC WARNING missing torso card', kind, by)
                 body_show = bodies[by] if bt_on[f] else None
                 vis = face_on[f]
                 v = s['view']
@@ -165,11 +167,16 @@ def run():
             # so the arm stays attached to the drawn shoulder (owner 23:29 "arms always attached"; track M shouldergap.py)
             aps = [o for o in O if re.match(re.escape(ch) + r'_ap(-?1|L|R)$', o.name)]
             for o in aps:
-                if 'turnsync_x0' not in o: o['turnsync_x0'] = o.location.x
-                ax = bt.location.x if o.parent == bt.parent else 0.0
+                # C-A2: sample the pivot's own (possibly animated) x per frame BEFORE keying; door only where the turned card exists
+                if o.parent is not bt.parent:
+                    print('TURNSYNC WARNING', o.name, 'parent differs from the torso card parent; shoulder door skipped'); continue
+                ofc = o.animation_data.action.fcurves.find('location', index=0) if o.animation_data and o.animation_data.action else None
+                x0 = {f: (ofc.evaluate(f) if ofc else o.location.x) for f in range(a, b + 1)}
+                ax = bt.location.x
                 for f in range(a, b + 1):
-                    d = views.door(st[f]['body_yaw'])
-                    o.location.x = ax + (o['turnsync_x0'] - ax) * d
+                    by = st[f]['body_yaw']
+                    d = views.door(by) if by not in missing else 1.0
+                    o.location.x = ax + (x0[f] - ax) * d
                     o.keyframe_insert('location', index=0, frame=f)
                 fc = next((c for c in o.animation_data.action.fcurves if c.data_path == 'location' and c.array_index == 0), None)
                 if fc:

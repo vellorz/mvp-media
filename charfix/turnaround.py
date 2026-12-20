@@ -58,7 +58,7 @@ def arm_layer(torso, side, yaw):
 def tile(kind, yaw, fdirs, bdirs, key):
     st = views.state(yaw)
     bt = find(bdirs, views.body_card(kind, yaw)) if st['body_yaw'] != 0 else find(bdirs, f'{kind}_btop.png')
-    if bt is None: bt = find(bdirs, f'{kind}_btop.png')
+    if bt is None: raise FileNotFoundError('missing turned torso %s (run bodyturn.py)' % views.body_card(kind, yaw))   # C-A2: never fall back silently
     torso = load(bt); W, H = torso.size
     legs = narrow(load(find(bdirs, f'{kind}_blegs.png')), st['door'], W / 2)
     fs = st['face']

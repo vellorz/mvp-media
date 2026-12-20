@@ -25,6 +25,8 @@ def check_one(btop, arms, meta):
     """v3 (owner Dec 19 23:06): solid folded arms, no clothes showing through, no stray lines."""
     tor = btop[..., 3] > 128; arm = arms[..., 3] > 128
     why = []
+    if not tor.any() or not arm.any():   # C-A2: empty masks used to crash
+        return ['empty torso card' if not tor.any() else 'empty arms card']
     ys = np.nonzero(tor.any(1))[0]; ytop = ys.min()
     zone = cv2.dilate(tor.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ARM_W + 1, 2 * ARM_W + 1))) > 0
     off = arm & ~zone
@@ -68,11 +70,12 @@ if __name__ == '__main__':
         for p in sorted(glob.glob(os.path.join(ad, f'{k}_armsX*.png'))):
             tag = os.path.basename(p)[len(k) + 6:-4]
             bp = os.path.join(bd, f'{k}_btop{tag}.png') if tag else os.path.join(bd, f'{k}_btop.png')
-            if not os.path.exists(bp): continue
+            if not os.path.exists(bp):
+                rep['cards'][os.path.basename(p)] = ['missing torso card ' + os.path.basename(bp)]; rep['fail'] += 1; continue
             why = check_one(load(bp), load(p), meta)
             rep['cards'][os.path.basename(p)] = why; rep['fail'] += bool(why)
             print('ARMSX', os.path.basename(p), 'PASS' if not why else 'FAIL %s' % why)
-    rep['verdict'] = 'PASS' if rep['fail'] == 0 else 'FAIL'
+    rep['verdict'] = 'PASS' if rep['fail'] == 0 and rep['cards'] else 'FAIL'   # C-A2: zero checked cards is not a pass
     print('ARMSX', rep['verdict'], len(rep['cards']), 'cards')
     if out: json.dump(rep, open(out, 'w'), indent=1)
     sys.exit(0 if rep['verdict'] == 'PASS' else 1)

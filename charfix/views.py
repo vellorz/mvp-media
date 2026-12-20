@@ -48,7 +48,9 @@ def view_code(yaw):
 
 
 def door(yaw):
-    return 0.62 + 0.38 * abs(math.cos(math.radians(wrap(yaw))))
+    """torso drawing width factor at this yaw. C-H1 (Helium, Dec 20): our 0.62 profile width read as a spinning door;
+    Rick's bean is round in plan, so the side view keeps most of the width (INFERRED 0.80, Rick #04/#12 backs = full width)."""
+    return 0.80 + 0.20 * abs(math.cos(math.radians(wrap(yaw))))
 
 
 def body_step(yaw, step=BODY_STEP):
@@ -108,7 +110,10 @@ def plan(keys, f0, f1, kind='C'):
         elif kind == 'D': ib = [y_ for y_ in _levels(prev, yk, 2) for _ in range(2)] + [yk]
         else: ib = _levels(prev, yk, 3)
         for j, y in enumerate(ib):
-            sched[fk - len(ib) + j] = y
+            fj = fk - len(ib) + j
+            if fj in sched or fj <= keys[i - 1][0]:
+                raise ValueError('turn into key f%d overlaps the previous key/turn (needs %d f)' % (fk, len(ib) + 1))   # C-A2
+            sched[fj] = y
         sched[fk] = yk
     y = keys[0][1]
     for f in range(f0, f1 + 1):

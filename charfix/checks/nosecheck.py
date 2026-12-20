@@ -71,14 +71,20 @@ def main():
         if kinds and k not in kinds: continue
         if k not in cys:
             bk = os.path.join(d, f'{k}_h_back.png')
-            cys[k] = T.disc_cy(load(bk)) if os.path.exists(bk) else 512 + 32
+            if not os.path.exists(bk):
+                fails.append({'card': b, 'why': ['missing baseline %s_h_back.png (cannot locate the head disc)' % k]}); cys[k] = None
+            else:
+                cys[k] = T.disc_cy(load(bk))
+        if cys[k] is None: continue
         card = load(p); cy = cys[k]; n += 1
         why = []
         if v in ('QR', 'PR', 'QL', 'PL'):
             s = bump(card, cy, v[1])
             if s > BUMP_MIN: why.append(f'nose bump {s} px')
             fp = os.path.join(d, f'{k}_h_{key}@F.png')
-            if os.path.exists(fp):
+            if not os.path.exists(fp):
+                why.append('missing @F baseline for the ink-loop test')
+            else:
                 if fp not in FL: FL[fp] = ink_loops(load(fp), cy)
                 extra = ink_loops(card, cy) - FL[fp]
                 if extra > 0: why.append(f'{extra} extra ink loop(s) in nose zone')

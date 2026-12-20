@@ -23,7 +23,18 @@ p10-p90 band (rickcam.py)."
 3. `camfollow_check.py SHOT.blend camera_plan.json` (PASS before the render).
 4. After the render: `camgate.py check final.mp4` (Rick p10..p90) and rickcam.py (rule 706) as before.
 
-## Rick numbers (rickfollow.py, 7 cloud videos 04/10/12/22/24/34/35)
+## Rick numbers, 35 videos (rickfollow.py on the PC via track Q, Dec 20; rick35/, rickband.json = this band)
+| metric | min | p10 | median | p90 | max | our Reykjavik |
+|---|---|---|---|---|---|---|
+| camera moving % of frames | 53.7 | 60.5 | 74.7 | 84.5 | 93.7 | 69.6 |
+| per-shot camera motion (px/f@1080) | 5.12 | 5.9 | 10.38 | 16.32 | 18.73 | 9.06 |
+| crash-zoom events / min | 4.0 | 6.3 | 16.7 | 26.9 | 34.2 | 14.1 |
+| follow share of travel events | 0.375 | 0.477 | 0.714 | 0.919 | 0.938 | 0.67 |
+Rule 698 self-test on 35: gate (min..max, 10 % margin) 35/35; p10..p90 27/35 per metric, all four 14/35 (warn level).
+Reykjavik passes with no warning: the whole-video numbers were never our gap; the fault is per shot (narrated moves
+not followed), which camplan_check + camfollow_check now gate.
+
+## Earlier band, 7 cloud videos 04/10/12/22/24/34/35 (rick7/)
 | metric | min | p10 | median | p90 | max |
 |---|---|---|---|---|---|
 | camera moving % of frames | 71.4 | 71.5 | 74.7 | 81.2 | 89.8 |

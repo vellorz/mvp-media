@@ -1,0 +1,302 @@
+{
+ "video": "D:\\AI\\rick-reference\\13_nzbkkEZFM8g.mp4",
+ "frames": 1751,
+ "fps": 29.99982867031028,
+ "shots": 4,
+ "moving_pct": 75.9,
+ "shot_motion_med": 13.34,
+ "shot_moving_share": 1.0,
+ "crash_zooms": 15,
+ "crash_zooms/min": 15.4,
+ "travel_events": 14,
+ "travel_events/min": 14.4,
+ "follow_share": 0.5,
+ "follow_ratio_med": -0.05,
+ "crash_events": [
+  [
+   120,
+   142,
+   69.19660719686627
+  ],
+  [
+   975,
+   984,
+   -26.83091373717431
+  ],
+  [
+   1015,
+   1038,
+   95.84117704405097
+  ],
+  [
+   1060,
+   1072,
+   -53.600007488871114
+  ],
+  [
+   1174,
+   1174,
+   2.685401436266255
+  ],
+  [
+   1207,
+   1222,
+   48.387316204353326
+  ],
+  [
+   1265,
+   1267,
+   -12.021914215857398
+  ],
+  [
+   1289,
+   1329,
+   -149.59874441531372
+  ],
+  [
+   1555,
+   1563,
+   86.68438659324852
+  ],
+  [
+   1570,
+   1573,
+   22.497064394727587
+  ],
+  [
+   1586,
+   1589,
+   9.406252950539296
+  ],
+  [
+   1614,
+   1614,
+   2.622350169164167
+  ],
+  [
+   1624,
+   1628,
+   25.056280113139916
+  ],
+  [
+   1653,
+   1653,
+   -3.091540517625213
+  ],
+  [
+   1660,
+   1668,
+   -35.148504268469516
+  ]
+ ],
+ "travel": [
+  {
+   "f0": 420,
+   "f1": 434,
+   "subject_travel_px": 264.7,
+   "dir": [
+    1.0,
+    0.02
+   ],
+   "cam_along_px": 47.3,
+   "zoom_pct": 1.0,
+   "ratio": 0.18,
+   "follow": false
+  },
+  {
+   "f0": 805,
+   "f1": 820,
+   "subject_travel_px": 894.5,
+   "dir": [
+    -1.0,
+    0.08
+   ],
+   "cam_along_px": -1.6,
+   "zoom_pct": 0.3,
+   "ratio": -0.0,
+   "follow": false
+  },
+  {
+   "f0": 852,
+   "f1": 867,
+   "subject_travel_px": 1035.9,
+   "dir": [
+    -1.0,
+    0.06
+   ],
+   "cam_along_px": 9.8,
+   "zoom_pct": 0.4,
+   "ratio": 0.01,
+   "follow": false
+  },
+  {
+   "f0": 959,
+   "f1": 997,
+   "subject_travel_px": 485.7,
+   "dir": [
+    -0.22,
+    0.98
+   ],
+   "cam_along_px": 343.2,
+   "zoom_pct": -61.8,
+   "ratio": 0.71,
+   "follow": true
+  },
+  {
+   "f0": 1015,
+   "f1": 1025,
+   "subject_travel_px": 300.0,
+   "dir": [
+    0.75,
+    -0.67
+   ],
+   "cam_along_px": -223.1,
+   "zoom_pct": 82.3,
+   "ratio": -0.74,
+   "follow": true
+  },
+  {
+   "f0": 1026,
+   "f1": 1035,
+   "subject_travel_px": 217.4,
+   "dir": [
+    0.89,
+    -0.46
+   ],
+   "cam_along_px": -59.5,
+   "zoom_pct": 5.8,
+   "ratio": -0.27,
+   "follow": false
+  },
+  {
+   "f0": 1256,
+   "f1": 1265,
+   "subject_travel_px": 303.5,
+   "dir": [
+    0.92,
+    -0.39
+   ],
+   "cam_along_px": -194.8,
+   "zoom_pct": -8.4,
+   "ratio": -0.64,
+   "follow": false
+  },
+  {
+   "f0": 1290,
+   "f1": 1318,
+   "subject_travel_px": 302.4,
+   "dir": [
+    -0.03,
+    1.0
+   ],
+   "cam_along_px": -234.2,
+   "zoom_pct": -116.3,
+   "ratio": -0.77,
+   "follow": true
+  },
+  {
+   "f0": 1422,
+   "f1": 1445,
+   "subject_travel_px": 198.0,
+   "dir": [
+    0.88,
+    -0.48
+   ],
+   "cam_along_px": 64.3,
+   "zoom_pct": 8.0,
+   "ratio": 0.32,
+   "follow": true
+  },
+  {
+   "f0": 1451,
+   "f1": 1463,
+   "subject_travel_px": 192.0,
+   "dir": [
+    1.0,
+    0.1
+   ],
+   "cam_along_px": -13.9,
+   "zoom_pct": 4.6,
+   "ratio": -0.07,
+   "follow": false
+  },
+  {
+   "f0": 1472,
+   "f1": 1516,
+   "subject_travel_px": 275.0,
+   "dir": [
+    0.92,
+    0.4
+   ],
+   "cam_along_px": -474.2,
+   "zoom_pct": 18.8,
+   "ratio": -1.72,
+   "follow": true
+  },
+  {
+   "f0": 1538,
+   "f1": 1551,
+   "subject_travel_px": 408.9,
+   "dir": [
+    -0.8,
+    -0.6
+   ],
+   "cam_along_px": -6.4,
+   "zoom_pct": 4.0,
+   "ratio": -0.02,
+   "follow": false
+  },
+  {
+   "f0": 1596,
+   "f1": 1624,
+   "subject_travel_px": 281.9,
+   "dir": [
+    1.0,
+    0.01
+   ],
+   "cam_along_px": -235.0,
+   "zoom_pct": 50.5,
+   "ratio": -0.83,
+   "follow": true
+  },
+  {
+   "f0": 1668,
+   "f1": 1684,
+   "subject_travel_px": 215.3,
+   "dir": [
+    1.0,
+    -0.06
+   ],
+   "cam_along_px": 247.4,
+   "zoom_pct": -16.1,
+   "ratio": 1.15,
+   "follow": true
+  }
+ ],
+ "shot_list": [
+  {
+   "f0": 1,
+   "f1": 525,
+   "mean_speed": 7.08,
+   "moving": 0.79
+  },
+  {
+   "f0": 527,
+   "f1": 1555,
+   "mean_speed": 10.49,
+   "moving": 0.73
+  },
+  {
+   "f0": 1569,
+   "f1": 1653,
+   "mean_speed": 16.33,
+   "moving": 0.77
+  },
+  {
+   "f0": 1659,
+   "f1": 1750,
+   "mean_speed": 16.18,
+   "moving": 0.95
+  }
+ ]
+}

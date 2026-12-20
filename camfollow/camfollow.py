@@ -189,7 +189,7 @@ def whip(cam_out, f_cut, cam_in, direction=1, frames=5, deg=35.0):
 MIX = [("push", 4.0), ("pull", 1.5), ("pan", 2.0), ("tilt", 1.5)]   # Rick's move mix (guide v2.62, CAM2)
 
 
-def chain(cam, f0, f1, skip=(), seed=0, move=18, hold=3, zoom_pf=1.25, pan_pf=0.010, snap_p=0.45, snap_pf=3.6):
+def chain(cam, f0, f1, skip=(), seed=0, move=18, hold=3, zoom_pf=1.25, pan_pf=0.010, snap_p=0.30, snap_pf=3.6):
     """Rick's eased move chain for a shot: moves of `move` f (ease in-out) with `hold` f rests, type drawn from MIX.
     Rick: camera moving on 71-90 % of frames, shot mean speed 8.7-16.5 px/f@1080 (rickfollow.py, 7 videos);
     chained moves p50 17-20 f (CAM2). push/pull = lens zoom of zoom_pf %/f at peak; pan/tilt = pan_pf of the frame width

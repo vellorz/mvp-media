@@ -1,0 +1,133 @@
+{
+ "video": "D:\\AI\\rick-reference\\19_eQR3pgMiUF0.mp4",
+ "frames": 1351,
+ "fps": 30.00022205937868,
+ "shots": 1,
+ "moving_pct": 84.0,
+ "shot_motion_med": 5.32,
+ "shot_moving_share": 1.0,
+ "crash_zooms": 3,
+ "crash_zooms/min": 4.0,
+ "travel_events": 7,
+ "travel_events/min": 9.3,
+ "follow_share": 0.571,
+ "follow_ratio_med": 0.02,
+ "crash_events": [
+  [
+   76,
+   81,
+   -17.64567409080633
+  ],
+  [
+   103,
+   125,
+   -67.1399142426813
+  ],
+  [
+   146,
+   164,
+   55.937690955967064
+  ]
+ ],
+ "travel": [
+  {
+   "f0": 21,
+   "f1": 57,
+   "subject_travel_px": 150.8,
+   "dir": [
+    0.0,
+    -1.0
+   ],
+   "cam_along_px": -0.2,
+   "zoom_pct": 46.6,
+   "ratio": -0.0,
+   "follow": true
+  },
+  {
+   "f0": 164,
+   "f1": 201,
+   "subject_travel_px": 250.5,
+   "dir": [
+    -0.14,
+    0.99
+   ],
+   "cam_along_px": -18.2,
+   "zoom_pct": 64.6,
+   "ratio": -0.07,
+   "follow": true
+  },
+  {
+   "f0": 318,
+   "f1": 362,
+   "subject_travel_px": 270.7,
+   "dir": [
+    -1.0,
+    -0.04
+   ],
+   "cam_along_px": 240.9,
+   "zoom_pct": -0.7,
+   "ratio": 0.89,
+   "follow": true
+  },
+  {
+   "f0": 372,
+   "f1": 406,
+   "subject_travel_px": 267.3,
+   "dir": [
+    1.0,
+    -0.08
+   ],
+   "cam_along_px": -55.5,
+   "zoom_pct": 2.0,
+   "ratio": -0.21,
+   "follow": false
+  },
+  {
+   "f0": 454,
+   "f1": 493,
+   "subject_travel_px": 431.9,
+   "dir": [
+    0.98,
+    -0.17
+   ],
+   "cam_along_px": 303.2,
+   "zoom_pct": -7.1,
+   "ratio": 0.7,
+   "follow": true
+  },
+  {
+   "f0": 1140,
+   "f1": 1169,
+   "subject_travel_px": 228.1,
+   "dir": [
+    0.88,
+    0.48
+   ],
+   "cam_along_px": 28.7,
+   "zoom_pct": 6.6,
+   "ratio": 0.13,
+   "follow": false
+  },
+  {
+   "f0": 1265,
+   "f1": 1275,
+   "subject_travel_px": 131.2,
+   "dir": [
+    -1.0,
+    0.07
+   ],
+   "cam_along_px": 2.9,
+   "zoom_pct": 3.1,
+   "ratio": 0.02,
+   "follow": false
+  }
+ ],
+ "shot_list": [
+  {
+   "f0": 1,
+   "f1": 1350,
+   "mean_speed": 5.32,
+   "moving": 0.84
+  }
+ ]
+}

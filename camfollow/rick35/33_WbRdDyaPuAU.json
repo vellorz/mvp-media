@@ -1,0 +1,244 @@
+{
+ "video": "D:\\AI\\rick-reference\\33_WbRdDyaPuAU.mp4",
+ "frames": 1623,
+ "fps": 30.0,
+ "shots": 7,
+ "moving_pct": 66.1,
+ "shot_motion_med": 5.12,
+ "shot_moving_share": 1.0,
+ "crash_zooms": 5,
+ "crash_zooms/min": 5.5,
+ "travel_events": 12,
+ "travel_events/min": 13.3,
+ "follow_share": 0.75,
+ "follow_ratio_med": 0.22,
+ "crash_events": [
+  [
+   222,
+   243,
+   131.72909605539843
+  ],
+  [
+   1057,
+   1081,
+   176.9154513409842
+  ],
+  [
+   1157,
+   1170,
+   49.49652277370858
+  ],
+  [
+   1496,
+   1512,
+   145.52236415564383
+  ],
+  [
+   1519,
+   1521,
+   48.62545640517457
+  ]
+ ],
+ "travel": [
+  {
+   "f0": 103,
+   "f1": 128,
+   "subject_travel_px": 372.6,
+   "dir": [
+    -0.98,
+    -0.2
+   ],
+   "cam_along_px": -31.5,
+   "zoom_pct": 1.6,
+   "ratio": -0.08,
+   "follow": false
+  },
+  {
+   "f0": 229,
+   "f1": 243,
+   "subject_travel_px": 261.5,
+   "dir": [
+    0.02,
+    1.0
+   ],
+   "cam_along_px": 360.4,
+   "zoom_pct": 101.4,
+   "ratio": 1.38,
+   "follow": true
+  },
+  {
+   "f0": 309,
+   "f1": 342,
+   "subject_travel_px": 193.1,
+   "dir": [
+    -0.97,
+    0.26
+   ],
+   "cam_along_px": -60.9,
+   "zoom_pct": -34.5,
+   "ratio": -0.32,
+   "follow": true
+  },
+  {
+   "f0": 364,
+   "f1": 401,
+   "subject_travel_px": 151.8,
+   "dir": [
+    -1.0,
+    -0.04
+   ],
+   "cam_along_px": -79.7,
+   "zoom_pct": 7.4,
+   "ratio": -0.53,
+   "follow": false
+  },
+  {
+   "f0": 497,
+   "f1": 542,
+   "subject_travel_px": 163.0,
+   "dir": [
+    1.0,
+    0.04
+   ],
+   "cam_along_px": 41.9,
+   "zoom_pct": 9.8,
+   "ratio": 0.26,
+   "follow": true
+  },
+  {
+   "f0": 636,
+   "f1": 660,
+   "subject_travel_px": 377.9,
+   "dir": [
+    -0.05,
+    1.0
+   ],
+   "cam_along_px": 16.2,
+   "zoom_pct": 6.9,
+   "ratio": 0.04,
+   "follow": false
+  },
+  {
+   "f0": 1067,
+   "f1": 1082,
+   "subject_travel_px": 1241.5,
+   "dir": [
+    0.15,
+    -0.99
+   ],
+   "cam_along_px": 1089.1,
+   "zoom_pct": 111.6,
+   "ratio": 0.88,
+   "follow": true
+  },
+  {
+   "f0": 1149,
+   "f1": 1159,
+   "subject_travel_px": 130.3,
+   "dir": [
+    -0.59,
+    -0.81
+   ],
+   "cam_along_px": 6.4,
+   "zoom_pct": 21.2,
+   "ratio": 0.05,
+   "follow": true
+  },
+  {
+   "f0": 1160,
+   "f1": 1197,
+   "subject_travel_px": 659.5,
+   "dir": [
+    -0.7,
+    -0.72
+   ],
+   "cam_along_px": 252.6,
+   "zoom_pct": 54.3,
+   "ratio": 0.38,
+   "follow": true
+  },
+  {
+   "f0": 1199,
+   "f1": 1231,
+   "subject_travel_px": 1430.1,
+   "dir": [
+    1.0,
+    -0.0
+   ],
+   "cam_along_px": 1528.8,
+   "zoom_pct": -1.7,
+   "ratio": 1.07,
+   "follow": true
+  },
+  {
+   "f0": 1266,
+   "f1": 1299,
+   "subject_travel_px": 381.8,
+   "dir": [
+    -0.01,
+    -1.0
+   ],
+   "cam_along_px": 64.2,
+   "zoom_pct": 39.0,
+   "ratio": 0.17,
+   "follow": true
+  },
+  {
+   "f0": 1388,
+   "f1": 1434,
+   "subject_travel_px": 203.8,
+   "dir": [
+    1.0,
+    -0.03
+   ],
+   "cam_along_px": 219.7,
+   "zoom_pct": 1.7,
+   "ratio": 1.08,
+   "follow": true
+  }
+ ],
+ "shot_list": [
+  {
+   "f0": 1,
+   "f1": 29,
+   "mean_speed": 6.05,
+   "moving": 1.0
+  },
+  {
+   "f0": 32,
+   "f1": 99,
+   "mean_speed": 2.17,
+   "moving": 0.61
+  },
+  {
+   "f0": 101,
+   "f1": 244,
+   "mean_speed": 13.39,
+   "moving": 0.9
+  },
+  {
+   "f0": 245,
+   "f1": 279,
+   "mean_speed": 3.91,
+   "moving": 1.0
+  },
+  {
+   "f0": 281,
+   "f1": 660,
+   "mean_speed": 5.12,
+   "moving": 0.76
+  },
+  {
+   "f0": 661,
+   "f1": 1512,
+   "mean_speed": 10.11,
+   "moving": 0.56
+  },
+  {
+   "f0": 1515,
+   "f1": 1622,
+   "mean_speed": 4.47,
+   "moving": 0.61
+  }
+ ]
+}

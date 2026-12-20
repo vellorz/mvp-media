@@ -1,0 +1,21 @@
+{
+ "_about": "Env FX per shot for track S sets (Rick Q4: FX in 67 % of shots; top types light_rays, dust, debris, splash, sparks). Frames are shotplan.json global frames (take-2 estimates): B moves event frames to the words/contacts timing. 'ambient' FX are already built into the set blend; 'event' FX are envfx calls B adds per shot. light_rays waits for S-A2 (Astra) envfx.light_rays; until then use envfx.light_beam.",
+ "S01": {"set": "GATE", "ambient": ["leaves", "pigeons", "motes"], "event": [{"fx": "burst", "what": "slam dust at gate foot", "frame": "slam contact (rebuild gate.py with GATE_SLAM_F=<frame>)"}, {"fx": "birds", "what": "pigeons take off from wall top on slam", "frame": "slam+2"}]},
+ "S02": {"set": "GATE", "ambient": ["leaves", "motes"], "event": [{"fx": "light_rays", "what": "low sun shafts past the bell tower, behind the monk", "frame": "whole shot"}]},
+ "S03": {"set": "GATE", "ambient": ["leaves", "motes"], "event": []},
+ "S04": {"set": "GATE", "ambient": ["motes"], "event": [{"fx": "motes", "what": "small sparkle burst near head on idea (eyes light up)", "frame": "idea beat"}]},
+ "S05": {"set": "GATE", "ambient": ["leaves", "motes"], "event": []},
+ "S06": {"set": "RIVER", "ambient": ["gulls", "dust", "water_sparkle"], "event": [{"fx": "burst", "what": "tiny dust puffs at each footfall (r1 0.15, count 6)", "frame": "walk contacts from M's walkphase"}]},
+ "S07": {"set": "RIVER", "ambient": ["gulls", "water_sparkle"], "event": [{"fx": "burst", "what": "dust shaken off the door on each knock (small, r1 0.12)", "frame": "3 knock contacts"}]},
+ "S08": {"set": "RIVER", "ambient": ["gulls", "dust"], "event": [{"fx": "birds", "what": "gulls startled off the bollard by the laugh", "frame": "laugh start+4"}]},
+ "S09": {"set": "RIVER", "ambient": ["gulls", "dust"], "event": []},
+ "S12": {"set": "QUEUE_DAY", "ambient": ["pigeons", "dust", "water_sparkle"], "event": [{"fx": "steam", "what": "steam off the tart tray in the monk's hands (cam-facing)", "frame": "whole shot"}]},
+ "S13": {"set": "QUEUE_DAY", "ambient": ["pigeons", "dust"], "event": [{"fx": "steam", "what": "tart steam, close", "frame": "whole shot"}]},
+ "S14": {"set": "QUEUE_DAY", "ambient": ["pigeons"], "event": [{"fx": "steam", "what": "tart steam", "frame": "whole shot"}, {"fx": "burst", "what": "crumbs on bite (debris-style, small)", "frame": "bite contact"}]},
+ "S15": {"set": "QUEUE_DAY", "ambient": ["dust"], "event": []},
+ "S16": {"set": "QUEUE_DAY", "ambient": ["pigeons", "dust"], "event": [{"fx": "burst", "what": "dust kick behind the running boy, both directions", "frame": "run contacts"}, {"fx": "birds", "what": "pigeons scatter as the family runs in", "frame": "family entry"}]},
+ "S17": {"set": "QUEUE_DUSK", "ambient": ["motes_lantern", "pigeons"], "event": [{"fx": "light_rays", "what": "warm shop-door glow shafts across the queue", "frame": "whole shot"}]},
+ "S18": {"set": "QUEUE_DUSK", "ambient": ["motes_lantern"], "event": [{"fx": "burst", "what": "small dust puff where the cloth hits the ground", "frame": "cloth contact"}]},
+ "S22": {"set": "NOW", "ambient": ["pigeons", "steam_boxes", "dust"], "event": [{"fx": "burst", "what": "dust swirl behind the passing tram", "frame": "tram pass"}]},
+ "S23": {"set": "NOW", "ambient": ["dust"], "event": [{"fx": "light_rays", "what": "morning sun shaft over the door and key insert", "frame": "whole shot"}]}
+}

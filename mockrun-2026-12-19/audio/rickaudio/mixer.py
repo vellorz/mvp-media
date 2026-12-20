@@ -9,7 +9,7 @@ gaps >= 0.5 s (Rick bed range p5-p95 8-14.5 dB), 150 ms crossfades at cue swaps,
 SFX (rule 704): peak 6 dB under VO p99.9 (+edl gain_db), equal-power pan, Haas 6 ms copy x0.3 to the far side,
 then every event auto-trimmed to >= 8.5 dB under VO over its 400 ms (rule 192/704). LP 6 kHz is in elbank.prep (705).
 Master: -14.0 LUFS integrated, true peak <= -1.5 dBTP (lookahead limiter), last 3 s >= -1.5 LU vs integrated."""
-import sys, os, json, numpy as np, soundfile as sf, pyloudnorm as pyln, scipy.signal as ss
+import sys, os, json, glob, numpy as np, soundfile as sf, pyloudnorm as pyln, scipy.signal as ss
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from measure import load, SR, true_peak_db, loud, vo_minus_bed, side_mid_db
 import elbank
@@ -114,6 +114,19 @@ def mix(plan, out):
     for it in range(3):
         cur = vo_minus_bed(V.mean(0), B.mean(0) + S.mean(0)); B *= 10 ** ((cur - tgt) / 20)
         if abs(cur - tgt) < 0.2: break
+    # vocal reactions (laugh, gulp, stomach growl, small crowd 'ooh'): Rick puts a short character sound in the VO gap right after the
+    # narration names it ("laughing", "harder"), ~-21 dBFS in his voice stem vs ~-31 in normal gaps (rick-proof, Nov 15, measured).
+    # Each sits inside its gap: cut 40 ms before the next word with a fade; level = active-speech RMS + vocal_db (default -7 dB).
+    vact = blk(V.mean(0), hop)[:len(act)][act[:len(blk(V.mean(0), hop))]]; vrms = float(np.median(vact)) if len(vact) else -20.0
+    for vc in plan.get('vocals', []):
+        c = sorted(glob.glob(os.path.join(plan['sfx_bank'], vc['key'] + '_[0-9]*.mp3')))
+        if not c: continue
+        y = load(c[vc.get('take', 0) % len(c)]).mean(0); y = ss.sosfilt(elbank.LP, y)
+        r = blk(y, 480); on = int(np.argmax(r > r.max() - 25)) * 480; y = y[on:][:int(vc['max_s'] * SR)].copy()
+        f = min(int(0.06 * SR), len(y) // 3); y[-f:] *= np.linspace(1, 0, f) ** 2
+        g = 10 ** ((vrms + plan.get('vocal_db', -7.0) + vc.get('gain_db', 0) - np.median(blk(y, hop)[blk(y, hop) > blk(y, hop).max() - 20])) / 20)
+        s0 = int(vc['t'] * SR); m = min(len(y), N - s0); p = vc.get('pan', 0.0)
+        S[0, s0:s0 + m] += y[:m] * g * np.sqrt((1 - p) / 2) * 1.414; S[1, s0:s0 + m] += y[:m] * g * np.sqrt((1 + p) / 2) * 1.414
     # width: steer the bed's side channel so the mix side-mid lands on Rick's median (-30.2 dB, 35 mixes; W1 band p10-p90 -32.4..-27.0).
     # A fixed bed_width (0.6) hit -30.05 on the Reykjavik bench but -33.2 on Lisbon (narrower EL cues), so it is calibrated per mix unless bed_width is given.
     if 'bed_width' not in plan:

@@ -9,6 +9,10 @@ Per frame, every visible character:
             hold or touch a prop are left alone (--contacts contacts.json grab..release spans, or a non-hand child on the hand).
             Fix: overlap + idle sway keyed as deltas on _h3: the hand lags the body's lean (follow-through), drifts on a slow
             per-character pendulum and makes a small gesture every 20-40 f. Seeded per character and per run, so no two match.
+  ARMSHAPE  the noodle arm (shoulder _ap -> _b3 -> _b3b -> _h3) must not kink (inner angle < KINK deg at a bend) or stretch
+            (length off the character's own median by > STRETCH). Fix: on flagged frames (+-3 f, eased) the elbow controls _b3/_b3b are
+            re-placed on a smooth outward arc between shoulder and hand, and (when the hand holds nothing) the hand is pulled in to
+            1+STRETCH x the median length. Band numbers wait on M-A4 A5.
   python bpyrun.py -- X.blend limbroot.py OUT.json [--shots S05,S06] [--contacts C.json] [--fix OUT.blend]
   env MAXS 30 (provisional: Rick's body holds are 9 f, posed acting holds longer; arms in a held POSE are exempt via HOLD cues)
       EPS .002 HW/f, DZ .01 m
@@ -18,7 +22,7 @@ from mathutils import Vector
 a = sys.argv[sys.argv.index('--') + 1:]; OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 SHOTS = set(filter(None, (arg('--shots', '') or '').split(','))); FIX = arg('--fix'); CJ = arg('--contacts')
-E = os.environ.get; MAXS, EPS, DZ = int(E('MAXS', 30)), float(E('EPS', .002)), float(E('DZ', .01))
+E = os.environ.get; MAXS, EPS, DZ = int(E('MAXS', 30)), float(E('EPS', .002)), float(E('DZ', .01)); KINK, STRETCH = float(E('KINK', 70)), float(E('STRETCH', .25))
 O = bpy.data.objects; sc = bpy.context.scene
 shots = sc.get('shots'); shots = json.loads(shots) if isinstance(shots, str) else dict(shots or {})
 grip = {}
@@ -39,7 +43,7 @@ def hw_of(c):
     face = next((o for o in c.children_recursive if '_d_' in o.name and o.type == 'MESH'), None)
     return face.dimensions.x * 810 / 1024 if face else .43
 def centre(o): return sum((o.matrix_world @ Vector(v) for v in o.bound_box), Vector()) / 8
-res = {'faults': [], 'rows': {}}; legfix = {}; armfix = {}
+res = {'faults': [], 'rows': {}}; legfix = {}; armfix = {}; shapefix = {}
 for S, (f0, f1) in sorted(shots.items()):
     if SHOTS and S not in SHOTS: continue
     cam = O.get('cam_' + S) or sc.camera
@@ -66,6 +70,20 @@ for S, (f0, f1) in sorted(shots.items()):
             for n3 in arms:
                 sd = n3.name.split('_n3')[-1]; h = O.get('%s_h3%s' % (c.name, sd))
                 if not h or not vis(n3): run[sd] = 0; continue
+                held = any(a_ <= f <= b_ for a_, b_ in grip.get((c.name, sd), []) + grip.get((c.name, '*'), []))
+                ch_ = [O.get('%s_%s%s' % (c.name, k, sd)) for k in ('ap', 'b3', 'b3b', 'h3')]
+                if all(ch_):
+                    pts = [o.matrix_world.translation for o in ch_]
+                    L = sum((pts[i + 1] - pts[i]).length for i in range(3)) / HW
+                    angs = []
+                    for i in (1, 2):
+                        u_, v_ = pts[i - 1] - pts[i], pts[i + 1] - pts[i]
+                        if u_.length > 1e-6 and v_.length > 1e-6: angs.append(math.degrees(u_.angle(v_)))
+                    shp = r.setdefault('shape', {}).setdefault(sd, dict(L=[], kink=0, kink_at=None))
+                    shp['L'].append(L); shp.setdefault('fr', []).append((f, L, held))
+                    if angs and min(angs) < KINK:
+                        shp.setdefault('kf', []).append(f)
+                        shp['kink'] += 1; shp['kink_at'] = shp['kink_at'] or f
                 hm = [m for m in h.children_recursive if m.type == 'MESH' and '_hand' in m.name and vis(m)]
                 p = inv @ (centre(hm[0]) if hm else h.matrix_world.translation)
                 held = any(a_ <= f <= b_ for a_, b_ in grip.get((c.name, sd), []) + grip.get((c.name, '*'), [])) or any(m.type == 'MESH' and '_hand' not in m.name and vis(m) for m in h.children_recursive)
@@ -79,6 +97,15 @@ for S, (f0, f1) in sorted(shots.items()):
             r['static'][sd] = rs; armfix.setdefault(c.name, {})[sd] = rs
             tot = sum(b - a_ + 1 for a_, b in rs)
             res['faults'].append(dict(kind='STATIC', ch=c.name, what='arm %s frozen vs the torso %d frames (runs %s, max %d f > %d)' % (sd, tot, rs, max(b - a_ + 1 for a_, b in rs), MAXS)))
+        for sd, shp in r.get('shape', {}).items():
+            Ls = sorted(shp.pop('L')); med = Ls[len(Ls) // 2] if Ls else 0
+            bad = sum(1 for x in Ls if med and abs(x - med) / med > STRETCH)
+            flag = sorted(set(shp.pop('kf', [])) | {f for f, L, hd in shp['fr'] if med and abs(L - med) / med > STRETCH})
+            if flag: shapefix.setdefault(c.name, {})[sd] = dict(med=med, HW=HW, frames=flag, held={f for f, L, hd in shp['fr'] if hd})
+            shp.pop('fr', None)
+            shp.update(len_med=round(med, 3), len_p10=round(Ls[len(Ls) // 10], 3) if Ls else 0, len_p90=round(Ls[9 * len(Ls) // 10], 3) if Ls else 0, stretch=bad)
+            if shp['kink'] or bad:
+                res['faults'].append(dict(kind='ARMSHAPE', ch=c.name, what='arm %s: %d kinked frames (first f%s, bend < %d deg), %d stretched frames (len p10/50/90 %.2f/%.2f/%.2f HW)' % (sd, shp['kink'], shp['kink_at'], KINK, bad, shp['len_p10'], med, shp['len_p90'])))
         if r['legorder']: res['faults'].append(dict(kind='LEGORDER', ch=c.name, f=r['legorder_at'], what='leg card in FRONT of the torso in %d frames (legs show inside the body)' % r['legorder']))
         if r['notorso']: res['faults'].append(dict(kind='NOTORSO', ch=c.name, what='legs/arms visible with no torso in %d frames' % r['notorso']))
 kinds = {}
@@ -86,7 +113,7 @@ for x in res['faults']: kinds[x['kind']] = kinds.get(x['kind'], 0) + 1
 print('LIMBROOT %s %d characters | faults %s' % ('OK' if not kinds else 'FAIL', len(res['rows']), kinds))
 for x in res['faults']: print('  ', x['kind'], x['ch'], x['what'])
 json.dump(res, open(OUTJ, 'w'), indent=1, default=str)
-if FIX and (legfix or armfix):
+if FIX and (legfix or armfix or shapefix):
     for n, dz in legfix.items():           # static push behind the torso along the shot camera axis
         for o in [O[n]] + ([O[n + '_SHW']] if O.get(n + '_SHW') else []):
             S = o.name.split('_')[0]; cam = O.get('cam_' + S) or sc.camera; sc.frame_set(shots[S][0])
@@ -101,6 +128,9 @@ if FIX and (legfix or armfix):
             else: o.location += dl
         print('LIMBROOT_FIX', n, 'leg card pushed %.3f m behind the torso' % dz)
     D = {}
+    def to_ps(o, P):
+        pm = (o.parent.matrix_world @ o.matrix_parent_inverse) if o.parent else None
+        return (pm.inverted() @ P) if pm else P
     for cn, sides in armfix.items():
         c = O[cn]; HW = hw_of(c); lean = O[cn + '_lean']
         pr = random.Random(zlib.crc32(('limbroot' + re.sub(r'^S\d+_', '', cn)).encode()))
@@ -124,6 +154,38 @@ if FIX and (legfix or armfix):
                     for i, v in ((0, dx), (2, dzz)):
                         d = D.setdefault((h.name, i), {}); d[f] = d.get(f, 0) + w * v
             print('LIMBROOT_FIX', cn, 'arm', sd, 'overlap+sway+gestures in', rs)
+    for cn, sides in shapefix.items():
+        for sd, X in sides.items():
+            ap, b3, b3b, h3 = [O['%s_%s%s' % (cn, k, sd)] for k in ('ap', 'b3', 'b3b', 'h3')]; lean = O[cn + '_lean']
+            fs = set()
+            for f in X['frames']: fs.update(range(f - 3, f + 4))
+            for f in sorted(fs):
+                dmin = min(abs(f - g) for g in X['frames']); w = 1.0 if dmin == 0 else (4 - dmin) / 4
+                sc.frame_set(f); A_ = ap.matrix_world.translation.copy(); H = h3.matrix_world.translation.copy()
+                L = (H - A_).length; Lmax = (1 + STRETCH) * X['med'] * X['HW'] * .85      # straight reach a bit under the arc length
+                if L > Lmax and f not in X['held']:
+                    Hn = A_ + (H - A_) * (Lmax / L)
+                    dl = to_ps(h3, Hn) - h3.location
+                    for i in range(3): D.setdefault((h3.name, i), {}); D[(h3.name, i)][f] = D[(h3.name, i)].get(f, 0) + w * dl[i]
+                    H = Hn
+                x_ = lean.matrix_world.to_3x3().col[0].normalized(); v = H - A_; c_ = v.length
+                # noodle arms keep their length (Rick): bow the elbow out until the arm is its median length again
+                Lr = X['med'] * X['HW']
+                def plen(sg): return math.hypot(c_ / 3, sg) + math.hypot(c_ / 3, .2 * sg) + math.hypot(c_ / 3, .8 * sg)
+                lo_, hi_ = .0, max(Lr, c_)
+                for _ in range(30):
+                    mid = (lo_ + hi_) / 2
+                    if plen(mid) < Lr: lo_ = mid
+                    else: hi_ = mid
+                sg = max(.12 * c_, lo_) if c_ > 1e-6 else 0
+                perp = (x_ - v.normalized() * x_.dot(v.normalized())) if c_ > 1e-6 else x_
+                perp = perp.normalized() if perp.length > 1e-6 else x_
+                sag = perp * (float(sd) * sg)                     # elbow bows outward, away from the body
+                for o, t in ((b3, 1 / 3), (b3b, 2 / 3)):
+                    P = A_ + v * t + sag * (1 if t < .5 else .8)
+                    dl = to_ps(o, P) - o.location
+                    for i in range(3): D.setdefault((o.name, i), {}); D[(o.name, i)][f] = D[(o.name, i)].get(f, 0) + w * dl[i]
+            print('LIMBROOT_FIX', cn, 'arm', sd, 'shape re-arced in %d frames (median %.2f HW)' % (len(fs), X['med']))
     for (n, i), d in D.items():
         o = O[n]; A = o.animation_data.action if o.animation_data and o.animation_data.action else None
         if not A: o.animation_data_create(); A = bpy.data.actions.new(n + 'Action'); o.animation_data.action = A

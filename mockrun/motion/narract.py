@@ -27,7 +27,8 @@ ACTS (rig-local, in head widths HW):
   CUES.json: {"fps":30, "offset_f":0, "cues":[{"at":"laughed", "to":"shook.", "act":"belly_laugh", "who":"shopman", "target":"monk"}, ...]}
      at/to: a word (case/punctuation-insensitive), optional "n" picks the n-th occurrence (1-based); "f0"/"f1" may give frames instead.
      who:   substring of the character root name (S08_shopman -> "shopman"); the character must be in the shot on screen.
-     gain:  optional amplitude multiplier.
+     gain:  optional amplitude multiplier.  clip_f: last frame the act may touch (a cut); the release ends before it.
+  Source cue list for Lisbon: the lead's mockrun-2026-12-19/lead/plan/lisbon_cues_lead.json (branch rnzi6r); acting/lisbon_cues.json is the first draft.
 """
 import bpy, sys, os, re, json, math, random, zlib
 from mathutils import Vector
@@ -235,6 +236,7 @@ for i, cue in enumerate(C['cues']):
     sh = shot_at(f0)
     if not sh: print('NARRACT skip (no shot on screen at f%d)' % f0, cue.get('at')); continue
     S, s0, s1 = sh; f1 = min(f1, s1 - 1)
+    if cue.get('clip_f'): f1 = min(f1, cue['clip_f'] - cue.get('rel', 4) - 1)   # every key (incl. the release) ends before the cut
     cs = find(S, cue['who'])
     if not cs: print('NARRACT skip (%s not in %s)' % (cue['who'], S), cue.get('at')); continue
     for c in cs[:cue.get('max', 1)]:

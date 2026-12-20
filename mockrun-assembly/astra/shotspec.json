@@ -1,0 +1,2340 @@
+{
+  "fps": 30,
+  "source": {
+    "plan": "..\\inputs\\plan\\shotplan.json",
+    "camplan": "..\\inputs\\plan\\camera_plan.json"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "loc": "GATE",
+      "framing": "wide low -> close",
+      "rick_ref": "#35 0:20-0:23",
+      "rick_class": "operate_machine",
+      "earning_word": "morning",
+      "f0": 0,
+      "f1": 96,
+      "closeup": "PROP CU: key in lock (Rick type: hand-operates-object insert)",
+      "camera": [
+        {
+          "f0": 0,
+          "f1": 32,
+          "cls": "push"
+        },
+        {
+          "f0": 32,
+          "f1": 64,
+          "cls": "crash-zoom"
+        },
+        {
+          "f0": 64,
+          "f1": 96,
+          "cls": "tilt"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "soldier_1",
+          "kind": "soldier",
+          "role": "lead"
+        },
+        {
+          "inst": "soldier_2",
+          "kind": "soldier",
+          "role": "support"
+        }
+      ],
+      "insert": true,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 6,
+          "verb": "swing",
+          "inst": "soldier_1",
+          "action_class": "push_pull_carry",
+          "prop": "gate"
+        },
+        {
+          "f": 6,
+          "verb": "swing",
+          "inst": "soldier_2",
+          "action_class": "push_pull_carry",
+          "prop": "gate"
+        },
+        {
+          "f": 27,
+          "verb": "slam",
+          "inst": "soldier_1",
+          "action_class": "push_pull_carry"
+        },
+        {
+          "f": 48,
+          "verb": "turns",
+          "inst": "soldier_1",
+          "action_class": "turn",
+          "prop": "key"
+        },
+        {
+          "f": 69,
+          "verb": "pulls",
+          "inst": "soldier_1",
+          "action_class": "push_pull_carry"
+        },
+        {
+          "f": 90,
+          "verb": "pockets",
+          "inst": "soldier_1",
+          "action_class": "tuck_away"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [
+        {
+          "name": "key",
+          "holder_inst": "soldier_1",
+          "contact": [
+            [
+              48,
+              90
+            ]
+          ]
+        }
+      ],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "gate_leaf",
+            "f0": 3,
+            "f1": 38,
+            "class": "carry",
+            "push": 0.25
+          },
+          {
+            "subject": "key",
+            "f0": 60,
+            "f1": 91,
+            "class": "fall",
+            "track": 0.6,
+            "push": 0.15
+          }
+        ],
+        "crash": [
+          {
+            "f": 40,
+            "scale": 1.8,
+            "frames": 8
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S02",
+      "loc": "GATE",
+      "framing": "medium 3/4 -> wide high",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "monk",
+      "f0": 96,
+      "f1": 231,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 96,
+          "f1": 164,
+          "cls": "pull"
+        },
+        {
+          "f0": 164,
+          "f1": 231,
+          "cls": "pan-follow"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        },
+        {
+          "inst": "soldier_1",
+          "kind": "soldier",
+          "role": "support"
+        },
+        {
+          "inst": "soldier_2",
+          "kind": "soldier",
+          "role": "support"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 102,
+          "verb": "stands",
+          "inst": "monk_1",
+          "action_class": "hold_present"
+        },
+        {
+          "f": 133,
+          "verb": "blinks",
+          "inst": "monk_1",
+          "action_class": "react"
+        },
+        {
+          "f": 164,
+          "verb": "holds up",
+          "inst": "monk_1",
+          "action_class": "show_prop",
+          "prop": "spoon"
+        },
+        {
+          "f": 194,
+          "verb": "looks",
+          "inst": "monk_1",
+          "action_class": "look_around"
+        },
+        {
+          "f": 225,
+          "verb": "walk",
+          "inst": "soldier_1",
+          "action_class": "walk"
+        },
+        {
+          "f": 225,
+          "verb": "walk",
+          "inst": "soldier_2",
+          "action_class": "walk"
+        }
+      ],
+      "turnplan": {},
+      "walks": [
+        {
+          "inst": "soldier_1",
+          "f0": 225,
+          "f1": 231,
+          "dir": "+X"
+        },
+        {
+          "inst": "soldier_2",
+          "f0": 225,
+          "f1": 231,
+          "dir": "+X"
+        }
+      ],
+      "props": [
+        {
+          "name": "spoon",
+          "holder_inst": "monk_1",
+          "contact": [
+            [
+              164,
+              231
+            ]
+          ]
+        }
+      ],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "soldiers",
+            "f0": 170,
+            "f1": 227,
+            "class": "walk"
+          }
+        ],
+        "crash": [],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S03",
+      "loc": "GATE",
+      "framing": "close front",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "No home",
+      "f0": 231,
+      "f1": 285,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 231,
+          "f1": 285,
+          "cls": "snap-punch-in"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 237,
+          "verb": "pats",
+          "inst": "monk_1",
+          "action_class": "react"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [],
+        "crash": [
+          {
+            "f": 236,
+            "scale": 1.35,
+            "frames": 6
+          },
+          {
+            "f": 254,
+            "scale": 1.35,
+            "frames": 6
+          },
+          {
+            "f": 272,
+            "scale": 1.35,
+            "frames": 6
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S04",
+      "loc": "GATE",
+      "framing": "medium",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "But",
+      "f0": 285,
+      "f1": 366,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 285,
+          "f1": 366,
+          "cls": "push"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 291,
+          "verb": "taps",
+          "inst": "monk_1",
+          "action_class": "react",
+          "prop": "spoon"
+        },
+        {
+          "f": 360,
+          "verb": "turn",
+          "inst": "monk_1",
+          "action_class": "turn"
+        }
+      ],
+      "turnplan": {
+        "monk_1": {
+          "kind": "monk",
+          "keys": [
+            [
+              285,
+              45
+            ],
+            [
+              309,
+              0
+            ]
+          ]
+        }
+      },
+      "walks": [],
+      "props": [
+        {
+          "name": "spoon",
+          "holder_inst": "monk_1",
+          "contact": [
+            [
+              291,
+              366
+            ]
+          ]
+        }
+      ],
+      "camplan_ref": {
+        "follow": [],
+        "crash": [
+          {
+            "f": 326,
+            "scale": 1.6,
+            "frames": 9
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S05",
+      "loc": "GATE",
+      "framing": "close",
+      "rick_ref": "#12 0:14-0:15",
+      "rick_class": "hold_present",
+      "earning_word": "secret",
+      "f0": 366,
+      "f1": 438,
+      "closeup": "PROP CU: hand + paper (Rick type: secret object reveal)",
+      "camera": [
+        {
+          "f0": 366,
+          "f1": 438,
+          "cls": "dive"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        }
+      ],
+      "insert": true,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 372,
+          "verb": "pats",
+          "inst": "monk_1",
+          "action_class": "react"
+        },
+        {
+          "f": 392,
+          "verb": "pulls",
+          "inst": "monk_1",
+          "action_class": "push_pull_carry",
+          "prop": "paper"
+        },
+        {
+          "f": 412,
+          "verb": "glances",
+          "inst": "monk_1",
+          "action_class": "look_around"
+        },
+        {
+          "f": 432,
+          "verb": "tucks",
+          "inst": "monk_1",
+          "action_class": "tuck_away"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [
+        {
+          "name": "paper",
+          "holder_inst": "monk_1",
+          "contact": [
+            [
+              392,
+              432
+            ]
+          ]
+        }
+      ],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "recipe",
+            "f0": 377,
+            "f1": 416,
+            "class": "reach"
+          }
+        ],
+        "crash": [],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S06",
+      "loc": "RIVER",
+      "framing": "wide",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "Next door",
+      "f0": 438,
+      "f1": 516,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 438,
+          "f1": 516,
+          "cls": "truck-follow"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        },
+        {
+          "inst": "extra_1",
+          "kind": "extra",
+          "role": "support"
+        },
+        {
+          "inst": "extra_2",
+          "kind": "extra",
+          "role": "support"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 444,
+          "verb": "turns",
+          "inst": "monk_1",
+          "action_class": "turn"
+        },
+        {
+          "f": 510,
+          "verb": "walks",
+          "inst": "monk_1",
+          "action_class": "walk"
+        }
+      ],
+      "turnplan": {
+        "monk_1": {
+          "kind": "monk",
+          "keys": [
+            [
+              438,
+              0
+            ],
+            [
+              461,
+              90
+            ]
+          ]
+        }
+      },
+      "walks": [
+        {
+          "inst": "monk_1",
+          "f0": 461,
+          "f1": 516,
+          "dir": "+X"
+        }
+      ],
+      "props": [],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "monk",
+            "f0": 461,
+            "f1": 516,
+            "class": "walk",
+            "push": 0.1
+          }
+        ],
+        "crash": [],
+        "nochain": [
+          [
+            438,
+            461
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S07",
+      "loc": "RIVER",
+      "framing": "close -> medium two-shot",
+      "rick_ref": "#12 0:07",
+      "rick_class": "push_pull_carry",
+      "earning_word": "knocked",
+      "f0": 516,
+      "f1": 597,
+      "closeup": "PROP CU: knuckles on door",
+      "camera": [
+        {
+          "f0": 516,
+          "f1": 543,
+          "cls": "push"
+        },
+        {
+          "f0": 543,
+          "f1": 570,
+          "cls": "hold"
+        },
+        {
+          "f0": 570,
+          "f1": 597,
+          "cls": "pan-follow"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        },
+        {
+          "inst": "shopman_1",
+          "kind": "shopman",
+          "role": "support"
+        }
+      ],
+      "insert": true,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 522,
+          "verb": "knocks",
+          "inst": "monk_1",
+          "action_class": "knock",
+          "prop": "door"
+        },
+        {
+          "f": 545,
+          "verb": "opens",
+          "inst": "monk_1",
+          "action_class": "door_open"
+        },
+        {
+          "f": 568,
+          "verb": "leans",
+          "inst": "shopman_1",
+          "action_class": "lean_out"
+        },
+        {
+          "f": 591,
+          "verb": "holds up",
+          "inst": "monk_1",
+          "action_class": "show_prop",
+          "prop": "spoon"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [
+        {
+          "name": "door",
+          "holder_inst": "monk_1",
+          "contact": [
+            [
+              522,
+              526
+            ],
+            [
+              530,
+              534
+            ],
+            [
+              538,
+              542
+            ]
+          ]
+        },
+        {
+          "name": "spoon",
+          "holder_inst": "monk_1",
+          "contact": [
+            [
+              591,
+              597
+            ]
+          ]
+        }
+      ],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "shop_door",
+            "f0": 556,
+            "f1": 585,
+            "class": "point"
+          }
+        ],
+        "crash": [
+          {
+            "f": 522,
+            "scale": 1.4,
+            "frames": 6
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S08",
+      "loc": "RIVER",
+      "framing": "close",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "laughed",
+      "f0": 597,
+      "f1": 636,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 597,
+          "f1": 636,
+          "cls": "crash-zoom"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "shopman_1",
+          "kind": "shopman",
+          "role": "lead"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 603,
+          "verb": "throws",
+          "inst": "shopman_1",
+          "action_class": "react"
+        },
+        {
+          "f": 630,
+          "verb": "laughing",
+          "inst": "shopman_1",
+          "action_class": "react"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [],
+        "crash": [
+          {
+            "f": 607,
+            "scale": 2.0,
+            "frames": 8
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S09",
+      "loc": "RIVER",
+      "framing": "medium",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "Sweets",
+      "f0": 636,
+      "f1": 708,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 636,
+          "f1": 708,
+          "cls": "pan-follow"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "shopman_1",
+          "kind": "shopman",
+          "role": "lead"
+        },
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "support"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 642,
+          "verb": "points",
+          "inst": "shopman_1",
+          "action_class": "point_go"
+        },
+        {
+          "f": 702,
+          "verb": "crossed",
+          "inst": "shopman_1",
+          "action_class": "react"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "hand_point",
+            "f0": 643,
+            "f1": 672,
+            "class": "point"
+          }
+        ],
+        "crash": [],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S10",
+      "loc": "SHOP",
+      "framing": "medium wide -> close top-down",
+      "rick_ref": "#04 0:33-0:34; #22 0:16-0:18",
+      "rick_class": "tool_stroke",
+      "earning_word": "baked",
+      "f0": 708,
+      "f1": 804,
+      "closeup": "PROP CU: eggs crack (Rick type: hands-at-work insert); PROP CU: thumbs in tins",
+      "camera": [
+        {
+          "f0": 708,
+          "f1": 756,
+          "cls": "push"
+        },
+        {
+          "f0": 756,
+          "f1": 804,
+          "cls": "tilt"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        }
+      ],
+      "insert": true,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 714,
+          "verb": "rolls",
+          "inst": "monk_1",
+          "action_class": "react"
+        },
+        {
+          "f": 742,
+          "verb": "cracks",
+          "inst": "monk_1",
+          "action_class": "react"
+        },
+        {
+          "f": 770,
+          "verb": "whisks",
+          "inst": "monk_1",
+          "action_class": "react"
+        },
+        {
+          "f": 798,
+          "verb": "presses",
+          "inst": "monk_1",
+          "action_class": "react",
+          "prop": "dough"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "tray",
+            "f0": 766,
+            "f1": 799,
+            "class": "slide",
+            "track": 0.6
+          }
+        ],
+        "crash": [],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S11",
+      "loc": "SHOP",
+      "framing": "close",
+      "rick_ref": "#04 0:50-0:51",
+      "rick_class": "push_pull_carry",
+      "earning_word": "Black spots",
+      "f0": 804,
+      "f1": 858,
+      "closeup": "PROP CU: tray out of oven, steam (Rick type: food reveal)",
+      "camera": [
+        {
+          "f0": 804,
+          "f1": 831,
+          "cls": "dive"
+        },
+        {
+          "f0": 831,
+          "f1": 858,
+          "cls": "pull"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        }
+      ],
+      "insert": true,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 810,
+          "verb": "slides",
+          "inst": "monk_1",
+          "action_class": "push_pull_carry",
+          "prop": "tray"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "tray",
+            "f0": 823,
+            "f1": 850,
+            "class": "slide",
+            "push": -0.25
+          }
+        ],
+        "crash": [
+          {
+            "f": 809,
+            "scale": 1.7,
+            "frames": 9
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S12",
+      "loc": "QUEUE",
+      "framing": "wide",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "walked",
+      "f0": 858,
+      "f1": 930,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 858,
+          "f1": 930,
+          "cls": "pan-follow"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        },
+        {
+          "inst": "extra_1",
+          "kind": "extra",
+          "role": "support"
+        },
+        {
+          "inst": "extra_2",
+          "kind": "extra",
+          "role": "support"
+        },
+        {
+          "inst": "extra_3",
+          "kind": "extra",
+          "role": "support"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 864,
+          "verb": "holds",
+          "inst": "monk_1",
+          "action_class": "hold_present",
+          "prop": "tray"
+        },
+        {
+          "f": 894,
+          "verb": "walk",
+          "inst": "extra_1",
+          "action_class": "walk"
+        },
+        {
+          "f": 894,
+          "verb": "walk",
+          "inst": "extra_2",
+          "action_class": "walk"
+        },
+        {
+          "f": 894,
+          "verb": "walk",
+          "inst": "extra_3",
+          "action_class": "walk"
+        },
+        {
+          "f": 924,
+          "verb": "sniffs",
+          "inst": "extra_1",
+          "action_class": "react"
+        }
+      ],
+      "turnplan": {},
+      "walks": [
+        {
+          "inst": "extra_1",
+          "f0": 894,
+          "f1": 930,
+          "dir": "+X"
+        },
+        {
+          "inst": "extra_2",
+          "f0": 894,
+          "f1": 930,
+          "dir": "+X"
+        },
+        {
+          "inst": "extra_3",
+          "f0": 894,
+          "f1": 930,
+          "dir": "+X"
+        }
+      ],
+      "props": [
+        {
+          "name": "tray",
+          "holder_inst": "monk_1",
+          "contact": [
+            [
+              864,
+              930
+            ]
+          ]
+        }
+      ],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "passer1",
+            "f0": 865,
+            "f1": 923,
+            "class": "walk"
+          }
+        ],
+        "crash": [],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S13",
+      "loc": "QUEUE",
+      "framing": "close two-shot",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "Burnt",
+      "f0": 930,
+      "f1": 984,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 930,
+          "f1": 984,
+          "cls": "snap-punch-in"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "shopman_1",
+          "kind": "shopman",
+          "role": "lead"
+        },
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "support"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 936,
+          "verb": "leans",
+          "inst": "shopman_1",
+          "action_class": "lean_out"
+        },
+        {
+          "f": 978,
+          "verb": "peers",
+          "inst": "shopman_1",
+          "action_class": "look_around",
+          "prop": "tart"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [],
+        "crash": [
+          {
+            "f": 960,
+            "scale": 1.6,
+            "frames": 6
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S14",
+      "loc": "QUEUE",
+      "framing": "medium low -> close",
+      "rick_ref": "INFERRED (nearest #12 0:41-0:42)",
+      "rick_class": "hold_present",
+      "earning_word": "second day",
+      "f0": 984,
+      "f1": 1071,
+      "closeup": "PROP CU: bite (Rick type: eat reaction)",
+      "camera": [
+        {
+          "f0": 984,
+          "f1": 1028,
+          "cls": "push"
+        },
+        {
+          "f0": 1028,
+          "f1": 1071,
+          "cls": "push"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "boy_1",
+          "kind": "boy",
+          "role": "lead"
+        },
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "support"
+        }
+      ],
+      "insert": true,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 990,
+          "verb": "walks",
+          "inst": "boy_1",
+          "action_class": "walk"
+        },
+        {
+          "f": 1015,
+          "verb": "stands",
+          "inst": "boy_1",
+          "action_class": "hold_present"
+        },
+        {
+          "f": 1040,
+          "verb": "takes",
+          "inst": "boy_1",
+          "action_class": "reach_grab",
+          "prop": "tart"
+        },
+        {
+          "f": 1065,
+          "verb": "bites",
+          "inst": "boy_1",
+          "action_class": "react"
+        }
+      ],
+      "turnplan": {},
+      "walks": [
+        {
+          "inst": "boy_1",
+          "f0": 990,
+          "f1": 1071,
+          "dir": "+X"
+        }
+      ],
+      "props": [
+        {
+          "name": "tart",
+          "holder_inst": "boy_1",
+          "contact": [
+            [
+              1040,
+              1071
+            ]
+          ]
+        }
+      ],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "boy",
+            "f0": 988,
+            "f1": 1032,
+            "class": "walk",
+            "push": 0.15
+          }
+        ],
+        "crash": [
+          {
+            "f": 1049,
+            "scale": 1.5,
+            "frames": 7
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S15",
+      "loc": "QUEUE",
+      "framing": "close front",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "chewed",
+      "f0": 1071,
+      "f1": 1125,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 1071,
+          "f1": 1098,
+          "cls": "hold"
+        },
+        {
+          "f0": 1098,
+          "f1": 1125,
+          "cls": "crash-zoom"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "boy_1",
+          "kind": "boy",
+          "role": "lead"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1077,
+          "verb": "freezes",
+          "inst": "boy_1",
+          "action_class": "react"
+        },
+        {
+          "f": 1119,
+          "verb": "chews",
+          "inst": "boy_1",
+          "action_class": "react"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [],
+        "crash": [
+          {
+            "f": 1103,
+            "scale": 2.0,
+            "frames": 8
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S16",
+      "loc": "QUEUE",
+      "framing": "wide",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "whole family",
+      "f0": 1125,
+      "f1": 1191,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 1125,
+          "f1": 1191,
+          "cls": "pan-follow"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "boy_1",
+          "kind": "boy",
+          "role": "lead"
+        },
+        {
+          "inst": "family_1",
+          "kind": "family",
+          "role": "support"
+        },
+        {
+          "inst": "family_2",
+          "kind": "family",
+          "role": "support"
+        },
+        {
+          "inst": "family_3",
+          "kind": "family",
+          "role": "support"
+        },
+        {
+          "inst": "family_4",
+          "kind": "family",
+          "role": "support"
+        },
+        {
+          "inst": "family_5",
+          "kind": "family",
+          "role": "support"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1131,
+          "verb": "runs",
+          "inst": "boy_1",
+          "action_class": "walk"
+        },
+        {
+          "f": 1158,
+          "verb": "runs",
+          "inst": "boy_1",
+          "action_class": "walk"
+        },
+        {
+          "f": 1185,
+          "verb": "pulling",
+          "inst": "boy_1",
+          "action_class": "push_pull_carry"
+        }
+      ],
+      "turnplan": {},
+      "walks": [
+        {
+          "inst": "boy_1",
+          "f0": 1131,
+          "f1": 1158,
+          "dir": "-X"
+        },
+        {
+          "inst": "boy_1",
+          "f0": 1158,
+          "f1": 1191,
+          "dir": "+X"
+        }
+      ],
+      "props": [],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "boy",
+            "f0": 1128,
+            "f1": 1155,
+            "class": "run"
+          },
+          {
+            "subject": "boy",
+            "f0": 1161,
+            "f1": 1188,
+            "class": "run"
+          }
+        ],
+        "crash": [],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S17",
+      "loc": "QUEUE",
+      "framing": "wide high",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "line",
+      "f0": 1191,
+      "f1": 1311,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 1191,
+          "f1": 1311,
+          "cls": "pull"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "shopman_1",
+          "kind": "shopman",
+          "role": "lead"
+        },
+        {
+          "inst": "crowd_1",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_2",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_3",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_4",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_5",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_6",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_7",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_8",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_9",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_10",
+          "kind": "crowd",
+          "role": "support"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1197,
+          "verb": "goes",
+          "inst": "shopman_1",
+          "action_class": "walk",
+          "prop": "door"
+        }
+      ],
+      "turnplan": {},
+      "walks": [
+        {
+          "inst": "shopman_1",
+          "f0": 1197,
+          "f1": 1311,
+          "dir": "+X"
+        }
+      ],
+      "props": [],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "queue_tracker",
+            "f0": 1197,
+            "f1": 1305,
+            "class": "walk",
+            "push": -0.35,
+            "track": 0.8
+          }
+        ],
+        "crash": [],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S18",
+      "loc": "QUEUE",
+      "framing": "close",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "stopped laughing",
+      "f0": 1311,
+      "f1": 1359,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 1311,
+          "f1": 1359,
+          "cls": "push"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "shopman_1",
+          "kind": "shopman",
+          "role": "lead"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1317,
+          "verb": "drops",
+          "inst": "shopman_1",
+          "action_class": "put_down"
+        },
+        {
+          "f": 1353,
+          "verb": "drops",
+          "inst": "shopman_1",
+          "action_class": "put_down",
+          "prop": "cloth"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [],
+        "crash": [
+          {
+            "f": 1333,
+            "scale": 1.5,
+            "frames": 6
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S19",
+      "loc": "SHOP",
+      "framing": "wide",
+      "rick_ref": "34/f_009",
+      "rick_class": "push_pull_carry",
+      "earning_word": "ovens",
+      "f0": 1359,
+      "f1": 1431,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 1359,
+          "f1": 1431,
+          "cls": "push"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "shopman_1",
+          "kind": "shopman",
+          "role": "lead"
+        },
+        {
+          "inst": "baker_1",
+          "kind": "baker",
+          "role": "support"
+        },
+        {
+          "inst": "baker_2",
+          "kind": "baker",
+          "role": "support"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1365,
+          "verb": "wheel",
+          "inst": "shopman_1",
+          "action_class": "push_pull_carry",
+          "prop": "ovens"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "oven1",
+            "f0": 1366,
+            "f1": 1417,
+            "class": "carry"
+          }
+        ],
+        "crash": [
+          {
+            "f": 1384,
+            "scale": 1.4,
+            "frames": 6
+          },
+          {
+            "f": 1406,
+            "scale": 1.4,
+            "frames": 6
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S20",
+      "loc": "VAULT",
+      "framing": "medium -> medium 3/4",
+      "rick_ref": "#34 0:29-0:30",
+      "rick_class": "operate_machine",
+      "earning_word": "locked room",
+      "f0": 1431,
+      "f1": 1572,
+      "closeup": "PROP CU: lock + key",
+      "camera": [
+        {
+          "f0": 1431,
+          "f1": 1501,
+          "cls": "tilt"
+        },
+        {
+          "f0": 1501,
+          "f1": 1572,
+          "cls": "pan-follow"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "shopman_1",
+          "kind": "shopman",
+          "role": "lead"
+        },
+        {
+          "inst": "baker_1",
+          "kind": "baker",
+          "role": "support"
+        },
+        {
+          "inst": "baker_2",
+          "kind": "baker",
+          "role": "support"
+        },
+        {
+          "inst": "baker_3",
+          "kind": "baker",
+          "role": "support"
+        }
+      ],
+      "insert": true,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1437,
+          "verb": "puts",
+          "inst": "shopman_1",
+          "action_class": "put_down",
+          "prop": "paper"
+        },
+        {
+          "f": 1480,
+          "verb": "locks",
+          "inst": "shopman_1",
+          "action_class": "door_open",
+          "prop": "door"
+        },
+        {
+          "f": 1523,
+          "verb": "enter",
+          "inst": "baker_1",
+          "action_class": "walk"
+        },
+        {
+          "f": 1523,
+          "verb": "enter",
+          "inst": "baker_2",
+          "action_class": "walk"
+        },
+        {
+          "f": 1523,
+          "verb": "enter",
+          "inst": "baker_3",
+          "action_class": "walk"
+        },
+        {
+          "f": 1566,
+          "verb": "stops",
+          "inst": "shopman_1",
+          "action_class": "react"
+        }
+      ],
+      "turnplan": {},
+      "walks": [
+        {
+          "inst": "baker_1",
+          "f0": 1523,
+          "f1": 1572,
+          "dir": "+X"
+        },
+        {
+          "inst": "baker_2",
+          "f0": 1523,
+          "f1": 1572,
+          "dir": "+X"
+        },
+        {
+          "inst": "baker_3",
+          "f0": 1523,
+          "f1": 1572,
+          "dir": "+X"
+        }
+      ],
+      "props": [],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "key",
+            "f0": 1445,
+            "f1": 1487,
+            "class": "fall",
+            "track": 0.6
+          },
+          {
+            "subject": "baker1",
+            "f0": 1509,
+            "f1": 1558,
+            "class": "walk"
+          }
+        ],
+        "crash": [],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S21",
+      "loc": "SHOP",
+      "framing": "close",
+      "rick_ref": "#04 0:45-0:46; #34 0:58",
+      "rick_class": "hold_present",
+      "earning_word": "You see",
+      "f0": 1572,
+      "f1": 1644,
+      "closeup": "PROP CU: tart in hand in light",
+      "camera": [
+        {
+          "f0": 1572,
+          "f1": 1644,
+          "cls": "push"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        }
+      ],
+      "insert": true,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1578,
+          "verb": "lifts",
+          "inst": "monk_1",
+          "action_class": "show_prop",
+          "prop": "tart"
+        },
+        {
+          "f": 1638,
+          "verb": "smiles",
+          "inst": "monk_1",
+          "action_class": "react"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [
+        {
+          "name": "tart",
+          "holder_inst": "monk_1",
+          "contact": [
+            [
+              1578,
+              1644
+            ]
+          ]
+        }
+      ],
+      "camplan_ref": {
+        "follow": [],
+        "crash": [],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S22",
+      "loc": "NOW",
+      "framing": "wide",
+      "rick_ref": null,
+      "rick_class": null,
+      "earning_word": "Lisbon",
+      "f0": 1644,
+      "f1": 1755,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 1644,
+          "f1": 1755,
+          "cls": "push"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "crowd_1",
+          "kind": "crowd",
+          "role": "lead"
+        },
+        {
+          "inst": "crowd_2",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_3",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_4",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_5",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_6",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_7",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_8",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_9",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_10",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_11",
+          "kind": "crowd",
+          "role": "support"
+        },
+        {
+          "inst": "crowd_12",
+          "kind": "crowd",
+          "role": "support"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_1",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_2",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_3",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_4",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_5",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_6",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_7",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_8",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_9",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_10",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_11",
+          "action_class": "hold_present",
+          "prop": "tart"
+        },
+        {
+          "f": 1650,
+          "verb": "holding",
+          "inst": "crowd_12",
+          "action_class": "hold_present",
+          "prop": "tart"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [
+        {
+          "name": "tart",
+          "holder_inst": "crowd_1",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_2",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_3",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_4",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_5",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_6",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_7",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_8",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_9",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_10",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_11",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        },
+        {
+          "name": "tart",
+          "holder_inst": "crowd_12",
+          "contact": [
+            [
+              1650,
+              1755
+            ]
+          ]
+        }
+      ],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "tram",
+            "f0": 1666,
+            "f1": 1733,
+            "class": "vehicle",
+            "track": 0.5
+          }
+        ],
+        "crash": [],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S23",
+      "loc": "NOW",
+      "framing": "close",
+      "rick_ref": "#12 0:48-0:49",
+      "rick_class": "operate_machine",
+      "earning_word": "secret",
+      "f0": 1755,
+      "f1": 1851,
+      "closeup": "PROP CU: key",
+      "camera": [
+        {
+          "f0": 1755,
+          "f1": 1851,
+          "cls": "dive"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "baker_1",
+          "kind": "baker",
+          "role": "lead"
+        }
+      ],
+      "insert": true,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1761,
+          "verb": "close",
+          "inst": "baker_1",
+          "action_class": "door_open",
+          "prop": "door"
+        },
+        {
+          "f": 1845,
+          "verb": "turns",
+          "inst": "baker_1",
+          "action_class": "turn"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [],
+        "crash": [
+          {
+            "f": 1793,
+            "scale": 1.7,
+            "frames": 8
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S24",
+      "loc": "NOW",
+      "framing": "close top-down -> close",
+      "rick_ref": "#22 0:16-0:18",
+      "rick_class": "tool_stroke",
+      "earning_word": "by hand",
+      "f0": 1851,
+      "f1": 1932,
+      "closeup": "PROP CU: thumbs in tins (callback)",
+      "camera": [
+        {
+          "f0": 1851,
+          "f1": 1891,
+          "cls": "tilt"
+        },
+        {
+          "f0": 1891,
+          "f1": 1932,
+          "cls": "snap-punch-in"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "baker_1",
+          "kind": "baker",
+          "role": "lead"
+        },
+        {
+          "inst": "customer_1",
+          "kind": "customer",
+          "role": "support"
+        }
+      ],
+      "insert": true,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1857,
+          "verb": "press",
+          "inst": "baker_1",
+          "action_class": "react",
+          "prop": "dough"
+        },
+        {
+          "f": 1926,
+          "verb": "grins",
+          "inst": "customer_1",
+          "action_class": "react"
+        }
+      ],
+      "turnplan": {},
+      "walks": [],
+      "props": [],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "tray",
+            "f0": 1896,
+            "f1": 1920,
+            "class": "slide",
+            "track": 0.6
+          }
+        ],
+        "crash": [
+          {
+            "f": 1924,
+            "scale": 1.5,
+            "frames": 6
+          }
+        ],
+        "nochain": []
+      }
+    },
+    {
+      "id": "S25",
+      "loc": "PAY",
+      "framing": "medium then poster",
+      "rick_ref": "34/f_019",
+      "rick_class": "hand_over_paper",
+      "earning_word": "never laughed",
+      "f0": 1932,
+      "f1": 2019,
+      "closeup": "",
+      "camera": [
+        {
+          "f0": 1932,
+          "f1": 2019,
+          "cls": "pull"
+        }
+      ],
+      "cast": [
+        {
+          "inst": "monk_1",
+          "kind": "monk",
+          "role": "lead"
+        },
+        {
+          "inst": "shopman_1",
+          "kind": "shopman",
+          "role": "support"
+        }
+      ],
+      "insert": false,
+      "timing_source": "plan",
+      "beats": [
+        {
+          "f": 1938,
+          "verb": "walks",
+          "inst": "monk_1",
+          "action_class": "walk"
+        },
+        {
+          "f": 1963,
+          "verb": "stands",
+          "inst": "shopman_1",
+          "action_class": "hold_present"
+        },
+        {
+          "f": 1988,
+          "verb": "hands",
+          "inst": "shopman_1",
+          "action_class": "put_down",
+          "prop": "tart"
+        },
+        {
+          "f": 2013,
+          "verb": "bows",
+          "inst": "shopman_1",
+          "action_class": "react"
+        }
+      ],
+      "turnplan": {},
+      "walks": [
+        {
+          "inst": "monk_1",
+          "f0": 1938,
+          "f1": 2019,
+          "dir": "+X"
+        }
+      ],
+      "props": [],
+      "camplan_ref": {
+        "follow": [
+          {
+            "subject": "monk",
+            "f0": 1936,
+            "f1": 1967,
+            "class": "walk"
+          }
+        ],
+        "crash": [],
+        "nochain": [
+          [
+            1967,
+            2019
+          ]
+        ]
+      }
+    }
+  ],
+  "warnings": []
+}

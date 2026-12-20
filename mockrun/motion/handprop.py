@@ -19,6 +19,7 @@ Exit 1 on any fault. --worst lists the N worst frames per fault kind (for stills
 import json, sys, re, math, statistics as st
 # LOCKED Dec 20 from track Q5 (mvp-bridge claude/project-thread-c24n6t@1a6ebf7 out/Q5/RESULT.md): Rick reach 4-8 f (min 4, n=8, 6/6
 # videos), release 2-6 f, rigid-hold slip <= 1.5 px/f at 540x960 (~.015 HW/f, INFERRED px->HW with head ~100 px), 0 visual pops in 11/11.
+E_SNAPREL = False   # M-A3b Dec 20: Rick releases are 1-2 f snaps in 13/13 -> a snap release is Rick-correct, not a fault
 CT, MINEP, SLIP, SLIDE, POP, THRU, REACH, SNAPMAX = .05, 3, .015, .12, .15, .5, 4, 15
 def side_key(h):
     m = re.search(r'^(.*?)_h3?(-?1)_hand', h); return (m.group(1), m.group(2)) if m else (h, '')
@@ -117,7 +118,7 @@ def analyse(d):
             if (b + 1) in T and not in_handle(d, ch, b + 1):
                 nb = near.get(b + 1)
                 dj = (nb[1]-near[b][1])/HW if nb and nb[0] == tg else 0  # M-A1: measured delta only
-                if dj > .25: faults.append(dict(kind='SNAPREL', ch=ch, side=sd, f=b + 1, val=round(min(dj, 9), 2), what='release of %s jumps %.2f HW in 1 f' % (tg, min(dj, 9))))
+                if dj > .25 and E_SNAPREL: faults.append(dict(kind='SNAPREL', ch=ch, side=sd, f=b + 1, val=round(min(dj, 9), 2), what='release of %s jumps %.2f HW in 1 f' % (tg, min(dj, 9))))
             if drift > SLIDE: faults.append(dict(kind='SLIDE', ch=ch, side=sd, f=worst[1] or a, val=round(drift, 3), what='hand drifts %.2f HW over a %d-f hold of %s' % (drift, b - a + 1, tg)))
             episodes.append(dict(released=b+1 in T, ch=ch, side=sd, target=tg, a=a, b=b, approach=app, drift=round(drift, 3), mat=d['targets'].get(tg, {}).get('mat', [])))
     analyse.moves = snaps; snaps = [x for x in snaps if x['n'] <= 2]

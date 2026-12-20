@@ -9,7 +9,7 @@ mapped to the card's pixels, and the gap is the distance to the nearest opaque t
 Fix mode moves _ap (location, parent space) so the shoulder lands INSET HW inside the nearest torso edge, keyed per frame
 and eased over EASE frames on either side, so arms read as attached in every turn step. Run after turn passes, before
 bodyfix/snapsoften (those move _whole/_lean/_h3, which the arms follow).
-  blender -b X.blend -P shouldergap.py -- OUT.json [--shots S04,S11] [--fix OUT.blend]     env TOL .03 INSET .04 JMP .25
+  blender -b X.blend -P shouldergap.py -- OUT.json [--shots S04,S11] [--fix OUT.blend]     env TOL .03 INSET .08 (Rick M-A3 median inset .08 HW, 45 frames 9 videos) JMP .25
 """
 import bpy, sys, os, re, json, math
 import numpy as np
@@ -19,7 +19,7 @@ a = sys.argv[sys.argv.index('--') + 1:]
 OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 SHOTS = set(filter(None, (arg('--shots', '') or '').split(','))); FIX = arg('--fix')
-E = os.environ.get; TOL, INSET, JMP, EASE = float(E('TOL', .03)), float(E('INSET', .04)), float(E('JMP', .25)), int(E('EASE', 2))
+E = os.environ.get; TOL, INSET, JMP, EASE = float(E('TOL', .03)), float(E('INSET', .08)), float(E('JMP', .25)), int(E('EASE', 2))
 O = bpy.data.objects; sc = bpy.context.scene
 shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else sc.get('shots')
 shots = {s['id'] if isinstance(s, dict) else s[0]: s for s in shots} if isinstance(shots, list) else dict(shots)

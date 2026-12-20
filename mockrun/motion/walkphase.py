@@ -63,7 +63,7 @@ def judge(rows, HW, name):
     res['ok'] = not why; res['why'] = why
     return res
 
-CADMIN, CADMAX, KIDMAX = 2.1, 3.1, 3.6   # steps/s; Rick 2.3-2.8 (Q5); margins INFERRED
+CADMIN, CADMAX, KIDMAX = 2.2, 5.0, 5.5   # steps/s; Rick Q5 2.3-2.8 + M-A3b p10/50/90 2.6/3.4/4.9 (10/11, 11/11 w/o shuffles)
 def ours(path, shots=None):
     d = json.load(open(path)); out = []
     for ch, c in sorted(d['chars'].items()):

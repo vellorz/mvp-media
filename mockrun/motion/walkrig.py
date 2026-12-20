@@ -191,12 +191,13 @@ if E('WALKRIG', '1') != '0':
                 tdir.normalize()
                 v_ = D / max(1, n_)   # Rick steps ~1.15 HW whatever the speed: cadence follows speed (slow 16 f ... run 4 f)
                 # CADENCE LOCK (track M, Dec 20; track Q5: Rick 19/19 good steps in 6 videos at 2.3-2.8 steps/s = 11-13 f per step; our
+                # M-A3b Gemini Dec 20: Rick p10/50/90 2.6/3.4/4.9 steps/s, step variation < .08 (steady), stride .5/.71/.89 HW -> P 8-12 f;
                 # Reykjavik postman walked 1.7 steps/s because P followed the slow travel up to PMAX 16). Rick keeps the cadence and shortens
                 # the step instead, so P is clamped to [PMIN, PMAX] (kids/small: 'slow' < 0 lets them step faster) and the stride follows v.
                 P0 = round(float(E('STRIDE', 1.15)) * PR['stride'] * HW / max(v_, 1e-6)) + PR['slow']
-                pmin = int(E('PMIN', 11)) + min(0, PR['slow']); pmax = int(E('PMAX', 13)) + max(0, min(2, PR['slow']))
+                pmin = int(E('PMIN', 8)) + min(0, PR['slow']); pmax = int(E('PMAX', 12)) + max(0, min(2, PR['slow']))
                 P = int(max(pmin, min(pmax, P0)))
-                if P != P0: print('WALKRIG', ch, 'span', w0, w1, 'cadence P %d -> %d f/step (Rick 11-13), stride %.2f HW' % (P0, P, v_ * P / HW))
+                if P != P0: print('WALKRIG', ch, 'span', w0, w1, 'cadence P %d -> %d f/step (Rick 8-12), stride %.2f HW' % (P0, P, v_ * P / HW))
                 # 2) bob: lowest 1 f after each contact, drop over 3 f, slow rise (sawtooth)
                 A = (PR['bobhw'] if E('BOB') is None else BOBA[gait]) * HW * PR['bob']
                 BJ = [1 + PR['jit_bob'] * RN.uniform(-1, 1) for _ in range(len(frames) // max(1, P) + 3)]

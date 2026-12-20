@@ -9,7 +9,7 @@ grips are keyed last, after every pass that moves a body):
                 sits OVER the edge, never inside the prop
 Only the hand target empties (<ch>_h3<side>) are re-keyed (LINEAR, per frame); arm bend points (_b3, _b3b) follow by the same
 world delta x .5 so the arm keeps its shape. Contacts must come from blcollide.py --contacts on THIS blend.
-  blender -b X.blend -P gripfix.py -- CONTACTS.json OUT.blend    env REACH (unset = per-grab 4-8 f, Rick Q5), REL (unset = 2-6 f), SHOTS, GRIPFIX=0 off
+  blender -b X.blend -P gripfix.py -- CONTACTS.json OUT.blend    env REACH (unset = per-grab 4-8 f, Rick Q5), REL (unset = 1-2 f snap, Rick 13/13), SHOTS, GRIPFIX=0 off
 """
 import bpy, sys, os, json, math, re, random, zlib
 from mathutils import Vector, Matrix
@@ -46,7 +46,8 @@ for e in eps:
     # visible reach: ease in from the pose R f earlier. Rick (Q5 Dec 20, n=8, 6/6 videos): reach 4-8 f, median 5.5; release 2-6 f
     # (M-A2 also saw 1-f snap releases). Each grab draws its own length (seeded per character+frame) so timings never repeat (Q9a).
     rr = random.Random(zlib.crc32(('grip%s%s%d' % (ch, sd, f0)).encode()))
-    RCH = REACH if E('REACH') else rr.choice([4, 5, 5, 6, 6, 7, 8]); RL = REL if E('REL') else rr.choice([2, 3, 3, 4, 5, 6])
+    # M-A3b Dec 20: Rick reach p10/50/90 4/6/7 f from .73 HW; releases snap in 1-2 f (13/13, never eased)
+    RCH = REACH if E('REACH') else rr.choice([4, 5, 6, 6, 7, 7, 8]); RL = REL if E('REL') else rr.choice([1, 2, 2])
     pre = f0 - RCH
     if pre in T and f0 in want:
         p0 = Vector(T[pre]['c'])

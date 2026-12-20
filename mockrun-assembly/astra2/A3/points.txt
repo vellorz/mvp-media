@@ -1,0 +1,43 @@
+31 171 84 114 113 R bun smiling
+34 173 83 86 90 L dark hair wink partially occluded
+29 166 86 78 79 L cap moustache
+34 174 85 87 84 L striped cap
+31 167 84 110 110 R striped cap
+30 166 88 86 86 L black bowler
+35 171 89 118 117 R admiral moustache
+35 170 89 116 114 R admiral shouting
+35 178 86 132 131 R brown helmet
+35 168 95 77 80 L chef
+35 170 97 114 114 R straw hat
+35 170 95 109 110 R straw hat eyes shut
+26 168 94 108 107 R toothpick
+33 170 90 88 89 L green visor
+30 182 80 116 120 R brown cap
+31 173 85 82 83 L red band
+34 170 90 91 91 L police glasses
+30 166 86 147 150 R black hat foreshortened far eye
+30 166 86 78 79 L cowboy straw
+29 169 86 78 79 L cowboy straw
+29 169 80 82 80 L cowboy shouting
+30 167 79 112 112 R cowboy squint
+31 167 95 117 107 R bald tilted
+34 173 90 89 88 L pirate
+33 168 85 118 120 R bandana
+26 179 85 89 84 L straw hat tilted
+27 184 89 122 118 R brown hair grin
+29 171 90 116 112 R brown hair scowl
+30 170 88 114 110 R brown hair smile
+33 170 89 85 88 L bun neutral
+35 172 91 85 90 L bun thinking
+16 164 94 103 104 R moustache sweating
+29 171 80 97 97 L helmet lectern
+34 170 88 110 112 R bun waving
+35 175 88 90 93 L brown quiff
+30 168 105 117 110 R presenter tilted
+29 169 90 118 112 R orange beanie
+32 171 87 118 119 R police moustache
+33 178 80 89 90 L bowl cut
+35 176 93 92 91 L quiff sweating
+35 168 81 125 121 R crown smiling
+37 171 87 123 121 R crown happy
+36 164 90 146 145 R black hat sweat drop

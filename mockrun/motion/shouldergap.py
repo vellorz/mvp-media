@@ -124,27 +124,30 @@ n = len(res['per']); bad = sum(1 for r in res['per'].values() if r['gapframes'])
 print('SHOULDERGAP %s %d/%d arm tracks attached in every frame | faults %s' % ('OK' if not kinds else 'FAIL', n - bad, n, kinds))
 for x in sorted((x for x in res['faults'] if x['kind'] == 'GAP'), key=lambda x: -x['val'])[:12]: print('  GAP', x['ch'], x['side'], 'f%d' % x['f'], x['what'])
 if FIX and fixes:
-    nk = 0
+    nk = 0; plan = {}                                         # one scene update per frame for all arms
     for (cn, sd), D in fixes.items():
-        ap = O[cn + '_ap' + sd]
-        fr = sorted(D); full = {}
-        for f in fr:                                           # ease in/out around each corrected run
+        full = {}
+        for f in sorted(D):                                    # ease in/out around each corrected run
             for k in range(-EASE, EASE + 1):
-                g = f + k; w = 1 - abs(k) / (EASE + 1)
-                if g in D: w = 1
-                full[g] = max(full.get(g, (0, None))[0], w), D.get(g, D[f])
-        for g in sorted(full):
-            w, d = full[g]; sc.frame_set(g)
+                g = f + k; w = 1.0 if g in D else 1 - abs(k) / (EASE + 1)
+                if w > full.get(g, (0, None))[0]: full[g] = (w, D.get(g, D[f]))
+        for g, (w, d) in full.items(): plan.setdefault(g, []).append((O[cn + '_ap' + sd], d * w))
+    keys = []
+    for g in sorted(plan):
+        sc.frame_set(g)
+        for ap, d in plan[g]:
             pm = ap.parent.matrix_world @ ap.matrix_parent_inverse
-            loc = pm.inverted() @ (ap.matrix_world.translation + d * w)
-            if not ap.animation_data: ap.animation_data_create()
-            A = ap.animation_data.action or bpy.data.actions.new(ap.name + 'Action'); ap.animation_data.action = A
-            for i in range(3):
-                fc = A.fcurves.find('location', index=i) or A.fcurves.new('location', index=i)
-                kp = fc.keyframe_points.insert(g, loc[i], options={'REPLACE', 'FAST'}); kp.interpolation = 'LINEAR'
-            nk += 1
+            keys.append((ap, g, pm.inverted() @ (ap.matrix_world.translation + d)))
+    for ap, g, loc in keys:
+        if not ap.animation_data: ap.animation_data_create()
+        A = ap.animation_data.action or bpy.data.actions.new(ap.name + 'Action'); ap.animation_data.action = A
+        for i in range(3):
+            fc = A.fcurves.find('location', index=i) or A.fcurves.new('location', index=i)
+            kp = fc.keyframe_points.insert(g, loc[i], options={'REPLACE', 'FAST'}); kp.interpolation = 'LINEAR'
+        nk += 1
+    for ap in {k[0] for k in keys}:
         for fc in ap.animation_data.action.fcurves: fc.update()
-    print('SHOULDERFIX keyed %d frames on %d arms' % (nk, len(fixes)))
+    print('SHOULDERFIX keyed %d arm-frames on %d arms' % (nk, len(fixes)))
     sc['shouldergap'] = json.dumps({k: len(v) for k, v in [('%s%s' % kk, vv) for kk, vv in fixes.items()]})
     sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=FIX); print('SHOULDERFIX_OK', FIX)
 json.dump(res, open(OUTJ, 'w'), indent=1)

@@ -85,8 +85,14 @@ def main():
     R.append(('S4 prominent SFX per min (excl. steps)', round(rate, 1), True, '<= 30 (warn); Rick sampled 3-16 total, 0-7 on contacts (Q6, capped)'))
     if rate > 30: warn.append(f'S4 density {rate:.1f}/min over 30')
     # S5 rule 704
-    lo = [e for e in sfx if e.get('under_vo_db', 99) < 8.4]
-    R.append(('S5 SFX >= 8.5 dB under VO (400 ms)', f'{len(sfx) - len(lo)}/{len(sfx)}', not lo, 'all'))
+    lo = [e for e in sfx if e.get('under_vo_db', 99) < (1.9 if e.get('hero') else 8.4)]
+    R.append(('S5 SFX >= 8.5 dB under VO (hero hits >= 2)', f'{len(sfx) - len(lo)}/{len(sfx)}', not lo, 'all'))
+    # S6 hero hits pop out of the mix like Rick's story hits (sfxpop: Rick T122 46 events median 5.4 dB, p10 2.0)
+    hero = [e['frame'] / fps for e in sfx if e.get('hero')]
+    if hero:
+        from sfxpop import events_pop
+        pv = [x['pop_db'] for x in events_pop(os.path.join(out, 'mix.wav'), hero)]
+        R.append(('S6 hero hit pop dB (median)', round(float(np.median(pv)), 1), float(np.median(pv)) >= 4.5, '>= 4.5 (Rick 5.4)'))
     # B1-B3 from true stems (same formulas as gap-audit audscore)
     V = load(os.path.join(out, 'stem_vo.wav')).mean(0); Bd = load(os.path.join(out, 'stem_bed.wav')).mean(0); nov = Bd + Sst.mean(0)
     db = lambda x: 20 * np.log10(np.maximum(x, 1e-6)); hop = int(SR * 0.1)

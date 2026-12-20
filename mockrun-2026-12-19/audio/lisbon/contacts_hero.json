@@ -1,0 +1,325 @@
+[
+ {
+  "f": 28,
+  "kind": "impact",
+  "what": "gate",
+  "surface": "wood",
+  "char": "soldier",
+  "pan": 0.0,
+  "shot": "S01",
+  "hero": true
+ },
+ {
+  "f": 56,
+  "kind": "step",
+  "what": "boots",
+  "surface": "stone",
+  "char": "soldier",
+  "pan": 0.0,
+  "shot": "S01"
+ },
+ {
+  "f": 85,
+  "kind": "press",
+  "what": "key",
+  "surface": "metal",
+  "char": "soldier",
+  "pan": 0.0,
+  "shot": "S01"
+ },
+ {
+  "f": 152,
+  "kind": "grab",
+  "what": "spoon",
+  "surface": "wood",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S02"
+ },
+ {
+  "f": 192,
+  "kind": "step",
+  "what": "boots",
+  "surface": "stone",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S02"
+ },
+ {
+  "f": 232,
+  "kind": "paper",
+  "what": "notice",
+  "surface": "paper",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S02"
+ },
+ {
+  "f": 310,
+  "kind": "impact",
+  "what": "belly",
+  "surface": "cloth",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S03",
+  "hero": true
+ },
+ {
+  "f": 374,
+  "kind": "impact",
+  "what": "spoon on head",
+  "surface": "wood",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S04",
+  "hero": true
+ },
+ {
+  "f": 423,
+  "kind": "paper",
+  "what": "recipe",
+  "surface": "paper",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S05"
+ },
+ {
+  "f": 445,
+  "kind": "grab",
+  "what": "recipe",
+  "surface": "paper",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S05"
+ },
+ {
+  "f": 497,
+  "kind": "step",
+  "what": "sandal",
+  "surface": "stone",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S06"
+ },
+ {
+  "f": 546,
+  "kind": "door",
+  "what": "knock",
+  "surface": "wood",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S07"
+ },
+ {
+  "f": 564,
+  "kind": "door",
+  "what": "open",
+  "surface": "wood",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S07"
+ },
+ {
+  "f": 784,
+  "kind": "impact",
+  "what": "egg crack",
+  "surface": "none",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S10",
+  "hero": true
+ },
+ {
+  "f": 819,
+  "kind": "press",
+  "what": "whisk",
+  "surface": "metal",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S10"
+ },
+ {
+  "f": 853,
+  "kind": "press",
+  "what": "dough",
+  "surface": "metal",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S10"
+ },
+ {
+  "f": 909,
+  "kind": "put_down",
+  "what": "tray",
+  "surface": "metal",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S11"
+ },
+ {
+  "f": 966,
+  "kind": "step",
+  "what": "shoes",
+  "surface": "stone",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S12"
+ },
+ {
+  "f": 1092,
+  "kind": "grab",
+  "what": "tart",
+  "surface": "paper",
+  "char": "boy",
+  "pan": 0.0,
+  "shot": "S14"
+ },
+ {
+  "f": 1107,
+  "kind": "impact",
+  "what": "bite",
+  "surface": "none",
+  "char": "boy",
+  "pan": 0.0,
+  "shot": "S14",
+  "hero": true
+ },
+ {
+  "f": 1171,
+  "kind": "step",
+  "what": "run",
+  "surface": "stone",
+  "char": "boy",
+  "pan": 0.0,
+  "shot": "S16"
+ },
+ {
+  "f": 1191,
+  "kind": "crowd",
+  "what": "family",
+  "surface": "none",
+  "char": "boy",
+  "pan": 0.0,
+  "shot": "S16"
+ },
+ {
+  "f": 1259,
+  "kind": "crowd",
+  "what": "queue",
+  "surface": "none",
+  "char": "shop",
+  "pan": 0.0,
+  "shot": "S17"
+ },
+ {
+  "f": 1332,
+  "kind": "drop",
+  "what": "cloth",
+  "surface": "cloth",
+  "char": "shop",
+  "pan": 0.0,
+  "shot": "S18",
+  "hero": true
+ },
+ {
+  "f": 1371,
+  "kind": "door",
+  "what": "oven door",
+  "surface": "metal",
+  "char": "shop",
+  "pan": 0.0,
+  "shot": "S19"
+ },
+ {
+  "f": 1385,
+  "kind": "whoosh",
+  "what": "fire",
+  "surface": "none",
+  "char": "shop",
+  "pan": 0.0,
+  "shot": "S19"
+ },
+ {
+  "f": 1426,
+  "kind": "door",
+  "what": "iron door",
+  "surface": "metal",
+  "char": "shop",
+  "pan": 0.0,
+  "shot": "S20",
+  "hero": true
+ },
+ {
+  "f": 1453,
+  "kind": "press",
+  "what": "key",
+  "surface": "metal",
+  "char": "shop",
+  "pan": 0.0,
+  "shot": "S20"
+ },
+ {
+  "f": 1481,
+  "kind": "door",
+  "what": "door",
+  "surface": "wood",
+  "char": "shop",
+  "pan": 0.0,
+  "shot": "S20",
+  "hero": true
+ },
+ {
+  "f": 1640,
+  "kind": "crowd",
+  "what": "queue",
+  "surface": "none",
+  "char": "crowd",
+  "pan": 0.0,
+  "shot": "S22"
+ },
+ {
+  "f": 1748,
+  "kind": "door",
+  "what": "door",
+  "surface": "wood",
+  "char": "baker",
+  "pan": 0.0,
+  "shot": "S23"
+ },
+ {
+  "f": 1825,
+  "kind": "press",
+  "what": "dough",
+  "surface": "metal",
+  "char": "baker",
+  "pan": 0.0,
+  "shot": "S24"
+ },
+ {
+  "f": 1851,
+  "kind": "put_down",
+  "what": "tray",
+  "surface": "metal",
+  "char": "baker",
+  "pan": 0.0,
+  "shot": "S24"
+ },
+ {
+  "f": 1909,
+  "kind": "put_down",
+  "what": "plate",
+  "surface": "wood",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S25"
+ },
+ {
+  "f": 1942,
+  "kind": "step",
+  "what": "sandal",
+  "surface": "wood",
+  "char": "monk",
+  "pan": 0.0,
+  "shot": "S25"
+ }
+]

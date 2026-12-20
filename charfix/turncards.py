@@ -30,6 +30,8 @@ RX_IN, RY_IN = RX_OUT - INK_W, RY_OUT - INK_W
 CX = 512.0
 # kinds whose hair is a ring round the head (monk tonsure): the back card keeps the ring, turned views add no back hair
 STYLE_OVERRIDE = {'monk': 'ring'}
+# ears on 3/4 + profile views: owner Dec 20 asked to match Rick; set by track Q's Q13 Rick count (EARS=0 drops them)
+EARS = os.environ.get('EARS', '0') == '1'   # Q13a: Rick shows ears 0/174 poses (11 videos) -> OFF by default
 INK = (49, 27, 41)
 SKIN = (251, 244, 241)
 SHADE = (220, 214, 212)
@@ -274,7 +276,7 @@ def view_q(card, back, base, fm, cy, hair_style, hair_col):
     over(out, lay, lm)
     # owner Dec 19 23:05: NO noses on any view (face2 is nose-free); nose() kept only for reference, never called
     eaar = ear(card.shape, CX - RX_OUT + 6, cy + 0.08 * RY_IN, 26, 42)
-    out = under(out, eaar) if hair_style != 'long' else out
+    out = under(out, eaar) if (hair_style != 'long' and EARS) else out
     return out
 
 
@@ -314,7 +316,7 @@ def view_p(card, back, base, fm, cy, hair_style, hair_col):
         lay, lm = remap_x(card, lo, xs_lo)
         over(out, lay, lm & inner)
     ex, ey = CX - 0.22 * RX_IN, cy + 0.10 * RY_IN
-    if hair_style != 'long':
+    if hair_style != 'long' and EARS:
         e = ear(card.shape, ex, ey, 30, 46)
         m = (e[..., 3] > 0) & inner
         over(out, e, m)

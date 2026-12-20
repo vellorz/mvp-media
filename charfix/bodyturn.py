@@ -38,12 +38,28 @@ def outline_w(a):
 
 
 def interior(a, w):
-    """card colour with the ink ring and the outside replaced by the nearest interior pixel (no dark bleed)."""
-    from scipy import ndimage
+    """v2 (owner Dec 19: streaks on plain shirts): card colour inside the ink ring; the ink ring and the outside are filled
+    by normalized convolution (smooth spread of nearby interior colour), not nearest-pixel copies that streak along rows."""
     al = (a[..., 3] > 128).astype(np.uint8)
     er = cv2.erode(al, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * w + 7, 2 * w + 7))) > 0
-    _, (iy, ix) = ndimage.distance_transform_edt(~er, return_indices=True)
-    return a[iy, ix, :3].copy(), er
+    col = a[..., :3].astype(np.float32); m = er.astype(np.float32)
+    out = col * m[..., None]; acc = m.copy()
+    num, den = out.copy(), m.copy()
+    for sig in (6, 14, 30, 60):
+        nb = cv2.GaussianBlur(num, (0, 0), sig); db = cv2.GaussianBlur(den, (0, 0), sig)
+        fill = (acc < 0.5) & (db > 1e-3)
+        out[fill] = nb[fill] / db[fill, None]; acc[fill] = 1
+    return out, er
+
+
+def shading(col, er):
+    """baked light of a card: heavily blurred luminance inside the body / its median. The slide moves the cloth (albedo);
+    the light stays where the camera sees it (Rick: light does not turn with the character)."""
+    lum = col.mean(2)
+    m = er.astype(np.float32)
+    lb = cv2.GaussianBlur(lum * m, (0, 0), 22) / np.maximum(cv2.GaussianBlur(m, (0, 0), 22), 1e-3)
+    ref = float(np.median(lum[er])) if er.any() else 1.0
+    return np.clip(lb / max(ref, 1.0), 0.55, 1.6).astype(np.float32)
 
 
 def turn_card(front, back, yaw, w=None):
@@ -55,6 +71,8 @@ def turn_card(front, back, yaw, w=None):
     w = w or outline_w(front)
     tf, inf = interior(front, w)
     tb, inb = interior(back, w)
+    sf, sb = shading(tf, inf), shading(tb, inb)
+    tf = np.clip(tf / sf[..., None], 0, 255); tb = np.clip(tb / sb[..., None], 0, 255)   # albedo (light removed)
     d = views.door(yaw)
     # silhouette: front alpha scaled about cx
     X = np.arange(W, dtype=np.float32)
@@ -79,10 +97,15 @@ def turn_card(front, back, yaw, w=None):
     xb = (cxb[:, None] - sphi * hwb[:, None] * 0.96).astype(np.float32)
     cf = cv2.remap(tf, xf, my.copy(), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     cb = cv2.remap(tb, xb, my.copy(), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    front_side = cphi >= 0
-    col = np.where(front_side[..., None], cf, cb)
+    # soft hand-over front -> back cloth across the side seam (no hard vertical seam in profile)
+    wf = np.clip(0.5 + cphi / 0.24, 0, 1)[..., None]
+    col = cf * wf + cb * (1 - wf)
+    # camera-fixed light: the front card's shading at the same relative position across the narrowed body
+    xs_sh = (cxf[:, None] + u * hwf[:, None]).astype(np.float32)
+    sh = cv2.remap(sf, xs_sh, my.copy(), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    col = np.clip(col * sh[..., None], 0, 255)
     out = np.zeros((H, W, 4), np.uint8)
-    out[..., :3] = col
+    out[..., :3] = col.astype(np.uint8)
     out[..., 3] = np.where(sil, 255, 0)
     # ink outline at the card's own width
     s8 = sil.astype(np.uint8)

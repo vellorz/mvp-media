@@ -5,6 +5,7 @@
 #   face   : the expression drawing visible at f (<ch>_d_<key>[@..]) is replaced by its turned twin <ch>_d_<key>~<VIEW>
 #            (<kind>_h_<key>@QR/@QL/@PR/@PL.png from turncards.py) or by <ch>_d_back~B (<kind>_h_back@B.png). Expressions keep
 #            changing during the turn (blinks, talk) because the twin follows whichever key is visible.
+#   shoulders: <ch>_ap-1/_ap1 (_apL/_apR) x scaled by the torso drawing's door factor on the swap frame (arms stay on the shoulder).
 #   arms   : past 30 deg the far arm is pushed behind the torso (camera depth +ARMDEPTH) when arm objects <ch>_arm[_]?(L|R)* exist.
 # Nothing is rotated: every part stays a flat camera-facing card (rule 715/716: never yaw a mesh in 3D).
 # The yaw comes from (1) the character root custom property "yaw" (keyed fcurve) or (2) TURNPLAN json {ch: {"keys": [[f, yaw], ...],
@@ -159,6 +160,21 @@ def run():
                         if 'turnsync_y0' not in o: o['turnsync_y0'] = o.location.y
                         o.location.y = o['turnsync_y0'] + (ARMDEPTH if (behind and fa == side) else 0.0)
                         o.keyframe_insert('location', index=1, frame=f)
+            # shoulder roots ride the torso card: when the turn swaps in a narrower torso drawing, each arm pivot
+            # <ch>_ap-1 / <ch>_ap1 (and _apL/_apR) moves toward the body axis by the same door factor ON THE SAME FRAME,
+            # so the arm stays attached to the drawn shoulder (owner 23:29 "arms always attached"; track M shouldergap.py)
+            aps = [o for o in O if re.match(re.escape(ch) + r'_ap(-?1|L|R)$', o.name)]
+            for o in aps:
+                if 'turnsync_x0' not in o: o['turnsync_x0'] = o.location.x
+                ax = bt.location.x if o.parent == bt.parent else 0.0
+                for f in range(a, b + 1):
+                    d = views.door(st[f]['body_yaw'])
+                    o.location.x = ax + (o['turnsync_x0'] - ax) * d
+                    o.keyframe_insert('location', index=0, frame=f)
+                fc = next((c for c in o.animation_data.action.fcurves if c.data_path == 'location' and c.array_index == 0), None)
+                if fc:
+                    for k in fc.keyframe_points:
+                        if a <= k.co[0] <= b: k.interpolation = 'CONSTANT'
             r['turnsync'] = json.dumps({str(f): st[f]['view'] for f in range(a, b + 1)})
             log[ch] = n_sw
             print('TURNSYNC %s %s view changes %d' % (S, ch, n_sw))

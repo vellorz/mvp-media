@@ -3,7 +3,7 @@
 # view code (F, QL, QR, PL, PR, B):
 #   torso: <ch>_btop -> F; <ch>_btop_y+NNN -> views.view_code(NNN); legacy <ch>_btop_qL/qR/back -> QL/QR/B
 #   face : <ch>_d_<key> or @F/@L1/@R1 -> F; legacy @L2/@L3/@R2/@R3 -> QL/QR; ~QR/~QL/~PR/~PL -> that view; _h_back or ~B -> B
-# FAIL on any frame where they differ, where a character shows 2+ torso cards or 2+ face drawings at once (doubled face/body), or where
+# FAIL on any frame where they differ, on any turn shorter than Rick's 3 f (a snap; Q5: Rick 3-6 f, median 4), where a character shows 2+ torso cards or 2+ face drawings at once (doubled face/body), or where
 # a torso shows with no face (or a face with no torso) while the other is in shot. Walk spans (blegswk visible) follow the same rule.
 # Granularity note: Rick's head-only turns are small angles (front <-> slight, ~23 % of his turns, turnpass/swarm Dec 14); they stay inside
 # one view class (< 22 deg), so this check does not forbid them.
@@ -33,12 +33,28 @@ def face_view(name, ch):
     return FLEG.get(m.group(1), '?') if m else 'F'
 
 
+TURN_MIN, TURN_MAX = int(os.environ.get('TURN_MIN', 3)), int(os.environ.get('TURN_MAX', 6))   # Q5 Dec 20: Rick turns 3-6 f, median 4 (11/11 videos)
+
+
+def turn_lengths(seq):
+    """seq: [(frame, body drawing id)] -> list of (first, last, frames) per turn: drawing changes no more than 2 f apart
+    belong to one turn; its length is from the first moved frame to the settled frame."""
+    ch_f = [seq[i][0] for i in range(1, len(seq)) if seq[i][1] != seq[i - 1][1]]
+    turns, cur = [], []
+    for f in ch_f:
+        if cur and f - cur[-1] > 2: turns.append(cur); cur = []
+        cur.append(f)
+    if cur: turns.append(cur)
+    return [(t[0], t[-1], t[-1] - t[0] + 1) for t in turns]   # first changed drawing through the settled drawing (snap = 1 f)
+
+
 def judge(tl):
     """tl: {ch: {f: (body_views list, face_views list)}} -> report"""
     rep = {'chars': {}, 'fail_frames': 0, 'frames': 0}
     for ch, fr in tl.items():
         bad = []
-        for f, (bv, hv) in sorted(fr.items(), key=lambda x: int(x[0])):
+        for f, v_ in sorted(fr.items(), key=lambda x: int(x[0])):
+            bv, hv = v_[0], v_[1]
             if not bv and not hv: continue
             rep['frames'] += 1
             why = None
@@ -46,7 +62,11 @@ def judge(tl):
             elif len(hv) > 1: why = 'two face drawings %s' % hv
             elif len(bv) == 1 and len(hv) == 1 and bv[0] != hv[0]: why = 'body %s head %s' % (bv[0], hv[0])
             if why: bad.append((int(f), why))
-        rep['chars'][ch] = {'fail_frames': len(bad), 'first': bad[:8]}
+        ids = [(int(f), tuple(v[2]) if len(v) > 2 else tuple(v[0])) for f, v in sorted(fr.items(), key=lambda x: int(x[0]))]
+        tls = turn_lengths(ids)
+        snaps = [t for t in tls if t[2] < TURN_MIN]
+        for t in snaps: bad.append((t[0], 'turn %d f < Rick min %d f (snap)' % (t[2], TURN_MIN)))
+        rep['chars'][ch] = {'fail_frames': len(bad), 'first': bad[:8], 'turns': tls}
         rep['fail_frames'] += len(bad)
     rep['verdict'] = 'PASS' if rep['fail_frames'] == 0 else 'FAIL'
     return rep
@@ -70,7 +90,8 @@ def from_blend():
             faces = [o for o in O if (o.name.startswith(ch + '_d_') or o.name.startswith(ch + '_h_back')) and o.type == 'MESH' and not o.name.endswith('_SHW')]
             d = tl.setdefault(ch, {})
             for f in range(a, b + 1):
-                d[f] = ([body_view(o.name, ch) for o in bodies if not hid(o, f)], [face_view(o.name, ch) for o in faces if not hid(o, f)])
+                d[f] = ([body_view(o.name, ch) for o in bodies if not hid(o, f)], [face_view(o.name, ch) for o in faces if not hid(o, f)],
+                        [o.name for o in bodies if not hid(o, f)])
     return tl
 
 

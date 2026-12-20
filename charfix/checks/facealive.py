@@ -9,7 +9,7 @@
 #   blender -b X.blend -P checks/facealive.py -- [REPORT.json]        env MAXRUN 24, SHOTS
 #   python3 checks/facealive.py TIMELINE.json [REPORT.json]           ({ch: {frame: drawing_or_null}}, holds under key "__holds__")
 import sys, os, re, json
-MAXRUN = int(os.environ.get('MAXRUN', 24))
+MAXRUN = int(os.environ.get('MAXRUN', 139))   # Q1 Dec 20 (c24n6t@1a6ebf7): Rick longest unchanged face p50/p90/max 30/75/139 f; <=139 passes Rick 10/10, 15 f passes 0/10; Rick 5.34 changes/s
 FPS = 30
 
 

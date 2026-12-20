@@ -91,10 +91,11 @@ def _levels(a, b, n):
     return [a + (b - a) * (i + 1) / (n + 1) for i in range(n)]
 
 
-def plan(keys, f0, f1, kind='A'):
+def plan(keys, f0, f1, kind='C'):
     """keys: [(frame, yaw)] sorted; yaw holds between keys and changes AT the key frame.
-    kind A: snap on the key frame. B: one in-between drawing on the frame before. C: graded, 3 in-betweens (1 f each)
-    ending on the key frame. Returns {frame: state}."""
+    kind A: snap on the key frame (Q5 Dec 20: Rick never snaps, turns take 3-6 f, median 4 -> A only for a deliberate cut).
+    B: one in-between drawing held 2 f (3 f turn). C (default): graded, 3 in-betweens 1 f each ending on the key frame (4 f
+    turn, Rick's median). D: 3 in-betweens 2 in-betweens held 2 f each + key held (6 f, Rick's slow turn). Returns {frame: state}."""
     keys = sorted(keys)
     out = {}
     cur = keys[0][1]
@@ -103,7 +104,8 @@ def plan(keys, f0, f1, kind='A'):
     for i in range(1, len(keys)):
         fk, yk = keys[i]; prev = keys[i - 1][1]
         if kind == 'A': ib = []
-        elif kind == 'B': ib = _levels(prev, yk, 1)
+        elif kind == 'B': ib = [y_ for y_ in _levels(prev, yk, 1) for _ in range(2)]
+        elif kind == 'D': ib = [y_ for y_ in _levels(prev, yk, 2) for _ in range(2)] + [yk]
         else: ib = _levels(prev, yk, 3)
         for j, y in enumerate(ib):
             sched[fk - len(ib) + j] = y

@@ -166,3 +166,8 @@ Beats carry `kind` = quote / reaction. `place_beats` sizes a quote on the FACE (
 other person out). `beatcheck` FAILs outside Rick's range and WARNs under our aim (face 18 %, actor 60 %).
 Sizes are now measured on a card's visible pixels (`card_pts`). Before this, faces read about 1.4x and bodies about 1.2x too big, so every
 framefill/beatcheck size result from before this commit is too high and has to be rerun. `plan/poses/J2_v2.json` = absolute camera keys.
+
+## Backgrounds in the opening (Dec 21, owner: "first 15 seconds is basically one scene")
+`viewcheck.py VIDEO` counts views (colour histogram of the frame) and the longest one. Rick, 7 videos: 6-11 views in the first 16 s, at most 7.25 s
+on one, 9.75 s anywhere. Rough cut 1 (S01-S09): 4 views, 11.75 s on the gate = FAIL. Plan beats can carry `cut` (hard cut to a new view),
+`spec` {yaw, side, hero_x} (move round the subject) and `zoom_keys` [[frame, lens gain]] (the push on the laugh). S01-S05 use them.

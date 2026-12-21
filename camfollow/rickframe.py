@@ -440,7 +440,7 @@ def place_beats(plan, hero_of=None, clear=True):
                         bpy.context.view_layer.update(); hd = _head_box(cam, who)
                         if hd and hd[3] - hd[1] > 1e-3: place(cam, who, dict(spec, hero_h=hh * b["target"]["face_h"] / (hd[3] - hd[1])), f, key=False)
             pose = (cam.location.copy(), cam.rotation_euler.copy(), cam.data.lens)
-            same_run = prev is not None and prev_run == b["run"]
+            same_run = prev is not None and prev_run == b["run"] and not b.get("cut")   # b["cut"]: hard cut to a new view
             h0 = b["f0"] - BEAT_LEAD + BEAT_MOVE if same_run else b["f0"]     # the hold: first and last settled frame
             h1 = max(b["f1"] - BEAT_LEAD - 1, h0 + 1)
             g = math.sqrt(1 + b.get("hold_zoom", 0.0)); trk = who if b["named"] in ("char", "char_action", "prop") else None
@@ -455,7 +455,13 @@ def place_beats(plan, hero_of=None, clear=True):
                             for kp in fc.keyframe_points:
                                 if int(round(kp.co[0])) == fr: kp.interpolation = interp
             if prev is not None and not same_run: put(b["f0"] - 1, prev, "CONSTANT")
-            put(h0, A, "LINEAR"); put(h1, Z)          # prev beat's last key (h1) eases over BEAT_MOVE into this h0
+            put(h0, A, "LINEAR"); put(h1, Z)
+            zk = [(max(h0, min(h1, fr)), g_) for fr, g_ in b.get("zoom_keys", [])]   # [[frame, lens gain], ...] replaces the even drift
+            for fr, g_ in zk:
+                Z = _hold_pose(cam, pose, trk, fr, g_, box); put(fr, Z)
+            if zk and zk[0][0] > h0: put(h0, _hold_pose(cam, pose, trk, h0, zk[0][1], box))
+            if zk and zk[-1][0] < h1: Z = _hold_pose(cam, pose, trk, h1, zk[-1][1], box); put(h1, Z)
+            # prev beat's last key (h1) eases over BEAT_MOVE into this h0
             prev, prev_run = Z, b["run"]
             out.append(dict(b, missing=note, at=f))
     plan["beat_mode"] = True

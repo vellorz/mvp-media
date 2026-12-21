@@ -70,11 +70,20 @@ BIG = {"char": {"char_h": 0.64, "face_h": 0.24}, "char_action": {"char_h": 0.58,
 # Reaction: actor 28-78 % (visible part), median 48; the four single laughs 33/47/59/78. The lead wants ours big: face .22, laugh
 # cut at the knees (visible about .7), both inside Rick's range.
 QUOTES = {"I can bake.": "monk", "Sweets?": "shopman", "Nobody will buy that.": "shopman", "burnt.": "shopman"}
-REACTIONS = {"The shop man laughed so hard his belly shook.": {"hold_zoom": 0.13, "spec": {"cam_h_rel": 0.75, "hero_x": 0.40},
+# Camera on a laugh, Rick's 8 (Q15 strips): the frame snaps to its size on the word, then the single laughers get a quick push (guard +25 %
+# in 18 f, officer +8 % in 6 f, celebrating +20 % in 24 f) and hold; only group laughs pull out. Ours: +16 % over 12 f from "laughed" (f604), then a slow drift.
+REACTIONS = {"The shop man laughed so hard his belly shook.": {"hold_zoom": 0.0, "zoom_keys": [[585, 0.86], [603, 0.88], [616, 1.02], [671, 1.08]], "spec": {"cam_h_rel": 0.75, "hero_x": 0.40},
                                                                 "target": {"char_h": 0.85, "face_h": 0.30}}}
 QUOTE_T = {"char_h": 0.60, "face_h": 0.22}
 # Place in the frame that keeps the other person out of the picture instead of cut in half at the edge (S06 door set).
-SPEC = {"Sweets?": {"hero_x": 0.36}, "Nobody will buy that.": {"hero_x": 0.36}, "From a monk?": {"hero_x": 0.62}}
+SPEC = {"Sweets?": {"hero_x": 0.36}, "Nobody will buy that.": {"hero_x": 0.36}, "From a monk?": {"hero_x": 0.62},
+        # opening (owner Dec 21: 15 s on one gate is boring; Rick: 6-11 views in 16 s, 7.3 s at most on one, viewcheck.py): the camera
+        # moves round the monk so wall, street, tower and sky take turns behind him
+        "and a monk was left in the street": {"yaw": 62, "side": 1}, "so he had no home,": {"yaw": 62, "side": -1},
+        "no bed,": {"yaw": 62, "side": -1, "hero_x": 0.3}, "and no soup.": {"yaw": 62, "side": -1, "hero_x": 0.3},
+        "But he still had one thing in his head,": {"yaw": 35, "side": 1}}
+CUTS = ("soldiers slammed", "the big monastery gate shut,", "and a monk was left in the street", "with nothing but a wooden spoon.",
+        "The country had closed every monastery,", "so he had no home,", "But he still had one thing in his head,", "a secret recipe only the monks knew.")
 if __name__ == "__main__":
     seen = {}
     p = sys.argv[1]; j = json.load(open(p)); shots = j["shots"]; out = []
@@ -86,6 +95,7 @@ if __name__ == "__main__":
         seen[c] = seen.get(c, 0) + 1
     prev = None
     for b in out:
+        if b["words"] in CUTS: b["cut"] = True
         if b["words"] in SPEC: b["spec"] = SPEC[b["words"]]
         if b["words"] in QUOTES: b.update(kind="quote", speaker=QUOTES[b["words"]], target=dict(QUOTE_T)); prev = QUOTE_T["char_h"]
         elif b["words"] in REACTIONS: b.update(kind="reaction", **REACTIONS[b["words"]]); prev = b["target"]["char_h"]

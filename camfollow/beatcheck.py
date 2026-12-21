@@ -143,10 +143,10 @@ def main():
             sc.frame_set(f); M = cam.matrix_world; p, d = M.translation.copy(), -M.col[2].to_3d().normalized()
             if pv: sp.append((f, math.degrees(d.angle(pv[1], 0)) + 20 * (p - pv[0]).length))
             pv = (p, d)
-        n = (s.get("whip_in") or {}).get("frames", 0)
+        n = (s.get("whip_in") or {}).get("frames", 0); cuts = {b["f0"] for b in plan["beats"] if b.get("cut")}
         for i, (f, v) in enumerate(sp):
             near = [w for g, w in sp[max(0, i - 2):i + 3] if g != f]
-            if v > 12 and v > 4 * (max(near) if near else 0) and f > s["f0"] + n + 1: fault({"shot": s["shot"]}, f, f, "JUMP", "camera leaps in one frame", round(v, 1))
+            if v > 12 and v > 4 * (max(near) if near else 0) and f > s["f0"] + n + 1 and f not in cuts: fault({"shot": s["shot"]}, f, f, "JUMP", "camera leaps in one frame", round(v, 1))
     name = os.path.splitext(os.path.basename(blend))[0]
     with open(os.path.join(out, "beats_%s.csv" % name), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["vid", "t0", "t1", "words", "named", "match", "char_h", "face_h", "prop_fill", "move_in", "shot", "object", "land_f"])

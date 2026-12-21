@@ -1146,7 +1146,8 @@
     "char_h": 0.4,
     "face_h": 0.1
    },
-   "hold_zoom": 0.071
+   "hold_zoom": 0.071,
+   "cut": true
   },
   {
    "t0": 2.3,
@@ -1160,7 +1161,8 @@
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": 0.198
+   "hold_zoom": 0.198,
+   "cut": true
   },
   {
    "t0": 3.6,
@@ -1175,7 +1177,12 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.235
+   "hold_zoom": 0.235,
+   "cut": true,
+   "spec": {
+    "yaw": 62,
+    "side": 1
+   }
   },
   {
    "t0": 5.1,
@@ -1189,7 +1196,8 @@
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": 0.08
+   "hold_zoom": 0.08,
+   "cut": true
   },
   {
    "t0": 6.7,
@@ -1203,7 +1211,8 @@
    "target": {
     "char_h": 0.1
    },
-   "hold_zoom": 0.022
+   "hold_zoom": 0.022,
+   "cut": true
   },
   {
    "t0": 8.7,
@@ -1218,7 +1227,12 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.096
+   "hold_zoom": 0.096,
+   "cut": true,
+   "spec": {
+    "yaw": 62,
+    "side": -1
+   }
   },
   {
    "t0": 9.9,
@@ -1233,7 +1247,12 @@
     "char_h": 0.64,
     "face_h": 0.24
    },
-   "hold_zoom": 0.016
+   "hold_zoom": 0.016,
+   "spec": {
+    "yaw": 62,
+    "side": -1,
+    "hero_x": 0.3
+   }
   },
   {
    "t0": 10.6,
@@ -1248,7 +1267,12 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.157
+   "hold_zoom": 0.157,
+   "spec": {
+    "yaw": 62,
+    "side": -1,
+    "hero_x": 0.3
+   }
   },
   {
    "t0": 11.6,
@@ -1263,7 +1287,12 @@
     "char_h": 0.64,
     "face_h": 0.24
    },
-   "hold_zoom": 0.144
+   "hold_zoom": 0.144,
+   "cut": true,
+   "spec": {
+    "yaw": 35,
+    "side": 1
+   }
   },
   {
    "t0": 13.4,
@@ -1277,7 +1306,8 @@
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": -0.024
+   "hold_zoom": -0.024,
+   "cut": true
   },
   {
    "t0": 15.6,
@@ -1353,8 +1383,26 @@
     "char_h": 0.85,
     "face_h": 0.3
    },
-   "hold_zoom": 0.13,
+   "hold_zoom": 0.0,
    "kind": "reaction",
+   "zoom_keys": [
+    [
+     585,
+     0.86
+    ],
+    [
+     603,
+     0.88
+    ],
+    [
+     616,
+     1.02
+    ],
+    [
+     671,
+     1.08
+    ]
+   ],
    "spec": {
     "cam_h_rel": 0.75,
     "hero_x": 0.4

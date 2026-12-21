@@ -73,7 +73,7 @@ def build():
     S.SET = S.coll('SET_GATE'); SET = S.SET; S.coll('LIGHTS'); S.coll('MARKS'); fxc = S.coll('FX')
     for n in ('LL_chr_only', 'LL_chr_cards', 'LL_twins'): S.coll(n)
     lime = M.stone('gt_lime', (0.66, 0.62, 0.53)); limew = M.plaster('gt_whitewash', (0.50, 0.44, 0.35))
-    wood = M.planks('gt_gatewood', (0.15, 0.09, 0.05), board=0.16); iron = M.flat('gt_iron', (0.07, 0.075, 0.075), 0.45, 0.7)   # painted iron (setcheck.dark_slabs)
+    wood = M.planks('gt_gatewood', (0.45, 0.25, 0.06), board=0.16); iron = M.flat('gt_iron', (0.07, 0.075, 0.075), 0.45, 0.7)   # painted iron (setcheck.dark_slabs)
     roof = M.tiles_roof('gt_roof')
     setts = M.scan('gt_setts', 'PavingStones138_2K-JPG', (0.21, 0.21, 0.22), tile=4.0, keep_hue=0.12, normal=0.35, fallback=lambda: M.cobbles('gt_setts_p'))   # 2.5x bigger, cool grey, calm (setmatch weak_edge)
     # ground: street + a stone threshold step under the gate
@@ -94,7 +94,7 @@ def build():
     # arch surround, Rick stone-arch read (owner Dec 21: the old tumbling cubes + bead rope looked off): true wedge
     # voussoirs on one ring with a proud keystone, quoined jambs (long/short blocks), 1 cm recessed dark mortar
     # joints (Rick's dark contact crevices), a smooth roll moulding outside, slight per-stone tint.
-    mortar = M.plaster('gt_mortar', (0.04, 0.035, 0.03))   # Rick's joints go near-black (setmatch set_ink)
+    mortar = M.plaster('gt_mortar', (0.018, 0.016, 0.014))   # Rick's joints go near-black (setmatch set_ink)
     def wedge(name, a0, a1, r0, r1, y0, y1, mat):
         me = bpy.data.meshes.new(name); bm = bmesh.new(); vs = []
         for yy in (y0, y1):

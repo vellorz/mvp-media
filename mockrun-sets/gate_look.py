@@ -38,7 +38,7 @@ def ashlar(m):
     L.new(sep.outputs['X'], comb.inputs['X']); L.new(sep.outputs['Z'], comb.inputs['Y'])
     br = N.new('ShaderNodeTexBrick'); br.offset = 0.5
     br.inputs['Color1'].default_value = (0.72, 0.66, 0.55, 1); br.inputs['Color2'].default_value = (0.60, 0.54, 0.44, 1)   # S: softer, warmer (0.47 grey read as a cold brick wall)
-    br.inputs['Mortar'].default_value = (0.035, 0.032, 0.03, 1); br.inputs['Scale'].default_value = 1.0
+    br.inputs['Mortar'].default_value = (0.016, 0.015, 0.014, 1); br.inputs['Scale'].default_value = 1.0
     br.inputs['Mortar Size'].default_value = 0.02; br.inputs['Mortar Smooth'].default_value = 0.3
     br.inputs['Bias'].default_value = 0.0; br.inputs['Brick Width'].default_value = 0.85; br.inputs['Row Height'].default_value = 0.40   # S: monastery ashlar, not brick
     L.new(comb.outputs[0], br.inputs['Vector'])
@@ -50,7 +50,7 @@ def ashlar(m):
     L.new(mr.outputs[0], g.inputs[0]); L.new(br.outputs['Color'], g.inputs[6]); g.inputs[7].default_value = (0.55, 0.52, 0.42, 1)
     out = _ao_mul(m, g.outputs[2], 0.7, 0.3)
     L.new(out, b.inputs['Base Color'])
-    bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.35; bump.invert = True
+    bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.8; bump.inputs['Distance'].default_value = 0.015; bump.invert = True   # joints read recessed and self-shadow
     L.new(br.outputs['Fac'], bump.inputs['Height']); L.new(bump.outputs['Normal'], b.inputs['Normal'])
     b.inputs['Roughness'].default_value = 0.85
 
@@ -71,10 +71,10 @@ def flat_mat(name, rgb, rough=0.7):
     return m
 
 
-def banner(name, x, z_top, rgb, trim=(0.85, 0.62, 0.18)):
+def banner(name, x, z_top, rgb, trim=(0.85, 0.62, 0.18), k=1.3):
     """hanging cloth banner on the wall face (y = 2.98), 0.9 x 2.2 m, gold trim band at the bottom."""
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(x, 2.97, z_top - 1.1), rotation=(math.pi / 2, 0, 0))
-    o = bpy.context.active_object; o.name = name; o.scale = (0.9, 2.2, 1)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(x, 2.97, z_top - 1.1 * k), rotation=(math.pi / 2, 0, 0))
+    o = bpy.context.active_object; o.name = name; o.scale = (0.9 * k, 2.2 * k, 1)
     m = bpy.data.materials.new(name + '_mat'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = _bsdf(m)
     tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['UV'], sep.inputs[0])
     st = N.new('ShaderNodeMath'); st.operation = 'LESS_THAN'; st.inputs[1].default_value = 0.12; L.new(sep.outputs['Y'], st.inputs[0])
@@ -86,18 +86,18 @@ def banner(name, x, z_top, rgb, trim=(0.85, 0.62, 0.18)):
     o.data.materials.append(m)
     # rod + slight cloth sag via a cast-free bend: two-segment solidify for thickness
     sol = o.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.015
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.025, depth=1.1, location=(x, 2.93, z_top), rotation=(0, math.pi / 2, 0))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.025, depth=1.1 * k, location=(x, 2.93, z_top), rotation=(0, math.pi / 2, 0))
     r = bpy.context.active_object; r.name = name + '_rod'; r.data.materials.append(bpy.data.materials['gt_iron'])
     return o
 
 
 def verge(name, x0, x1):
     """green grass/moss verge along the wall base (Rick: green against stone in most exterior frames)."""
-    bpy.ops.mesh.primitive_plane_add(size=1, location=((x0 + x1) / 2, 2.4, 0.012))
-    o = bpy.context.active_object; o.name = name; o.scale = (x1 - x0, 1.2, 1)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=((x0 + x1) / 2, 2.05, 0.012))
+    o = bpy.context.active_object; o.name = name; o.scale = (x1 - x0, 1.8, 1)   # S: 1.8 m lawn strip (Rick green 15-40 % of gate frames)
     m = bpy.data.materials.new(name + '_mat'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = _bsdf(m)
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 3
-    ramp = N.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (0.10, 0.28, 0.04, 1); ramp.color_ramp.elements[1].color = (0.32, 0.55, 0.10, 1)
+    ramp = N.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (0.10, 0.30, 0.04, 1); ramp.color_ramp.elements[1].color = (0.25, 0.55, 0.06, 1)
     L.new(nz.outputs['Fac'], ramp.inputs['Fac']); L.new(_ao_mul(m, ramp.outputs['Color'], 0.4, 0.2), b.inputs['Base Color'])
     bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.6; L.new(nz.outputs['Fac'], bump.inputs['Height']); L.new(bump.outputs['Normal'], b.inputs['Normal'])
     b.inputs['Roughness'].default_value = 0.95
@@ -130,11 +130,13 @@ def apply(set_coll='SET_GATE'):
     for n in w:
         if n.type == 'BACKGROUND':
             n.inputs['Strength'].default_value *= 0.7
+        if n.type == 'TEX_SKY':   # S: a deeper blue sky (setmatch chroma)
+            n.dust_density = 0.0; n.ozone_density = 2.5
         if n.type == 'HUE_SAT':
-            n.inputs['Saturation'].default_value = max(n.inputs['Saturation'].default_value, 1.1)
+            n.inputs['Saturation'].default_value = max(n.inputs['Saturation'].default_value, 1.3)
     before = set(bpy.data.objects)
-    banner('RK_banner_L', -3.25, 4.6, (0.04, 0.10, 0.48))
-    banner('RK_banner_R', 3.25, 4.6, (0.50, 0.04, 0.05))
+    banner('RK_banner_L', -3.35, 4.9, (0.04, 0.10, 0.48))
+    banner('RK_banner_R', 3.35, 4.9, (0.50, 0.04, 0.05))
     verge('RK_verge_L', -14.0, -2.3); verge('RK_verge_R', 2.3, 14.0)
     sc = bpy.data.collections[set_coll]
     for o in set(bpy.data.objects) - before:   # bpy.ops adds to the active collection; the set gates read SET_GATE

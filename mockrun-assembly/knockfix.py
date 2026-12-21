@@ -23,9 +23,14 @@ for (ch, hd), cs in groups.items():
     sc.frame_set(f0); bpy.context.view_layer.update()
     start = (h.parent.matrix_world @ h.matrix_parent_inverse) @ h.location     # where the hand target really is
     way = [(f0, start)]
-    for c in cs:
+    ks = [c['grab'] for c in cs]
+    for i, c in enumerate(cs):   # quick rap (knocks < 6 f apart, A's mix in the VO gap): 1-f retract between hits
         P, B, k = Vector(c['world']), Vector(c['world_back']), c['grab']
-        way += [(k - 3, B), (k, P), (k + 1, P), (k + 3, P.lerp(B, .5))]
+        gp = k - ks[i - 1] if i else 99; gn = ks[i + 1] - k if i + 1 < len(ks) else 99
+        if gp >= 6: way.append((k - 3, B))
+        way += [(k, P), (k + 1, P)]
+        if gn >= 6: way.append((k + 3, P.lerp(B, .5)))
+        else: way.append((k + 2, P.lerp(B, .7)))
     way.append((f1, endw))   # eased release into the next pose (no per-frame leftovers in between)
     way.sort(key=lambda t: t[0])
     def at(f):

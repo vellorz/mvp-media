@@ -262,7 +262,7 @@ root6['yaw'] = 0.0
 for f, y in TURN['S06_monk']['keys']: root6['yaw'] = float(y); root6.keyframe_insert('["yaw"]', frame=f)
 # knocks: right mitten (h31) taps the door leaf 3x on the word, visible reach before and after
 h7 = m6['objs']['S06_monk_h31']; q0 = h7.location.copy()
-KN = [f_kn, f_kn + 8, f_kn + 16]
+KN = [f_kn + 8, f_kn + 12, f_kn + 16]   # quick rap in the VO gap after 'knocked,' (A's knock mix f538/542/546)
 # the hit point is ON the door leaf face (world), converted to the hand target's parent space at the first knock
 leafK = M('shop_doorR'); bpy.context.view_layer.update()
 lw = leafK.matrix_world.translation; dims = leafK.dimensions
@@ -293,7 +293,7 @@ while f < b - 2:
     kloc(wh6, f, w60 + Vector((_g6.uniform(-.018, .018), 0, _g6.uniform(-.012, .010)))); f += _g6.randint(5, 8)
 kloc(wh6, b, w60)
 print('KNOCK hit world', tuple(round(x, 3) for x in Pw), 'local', tuple(round(x, 3) for x in hit))
-CONTACTS += [{'shot': 'S07', 'char': 'S06_monk', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': k, 'release': k + 2, 'kind': 'knock', 'world': list(Pw), 'world_back': list(Bw)} for k in KN]
+CONTACTS += [{'shot': 'S07', 'char': 'S06_monk', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': k, 'release': k + 1, 'kind': 'knock', 'world': list(Pw), 'world_back': list(Bw)} for k in KN]
 # shop man: inside the doorway, opens the door leaf (hinge empty) and leans out
 show_char(s7, (f_said - 12, S08[1]))   # = od - 2
 f_laugh = wf('laughed', S08[0] - 6)

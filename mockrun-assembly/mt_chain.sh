@@ -32,6 +32,22 @@ ARMEND=$WD/contacts_bl1.json step snapsoft2 $RUN $B $MO/snapsoften.py $WD/p4.jso
 FACEVARDIR=$KIT/face2cards step facealive $RUN $B $CF/bl_facealive.py $B
 TURNPLAN=$TP TURNDIR=$KIT/face2cards BODYTURNDIR=$KIT/bodycards step turnsync $RUN $B $CF/bl_turnsync.py $B
 step shouldergap $RUN $B $MO/shouldergap.py $WD/shoulder.json --fix $B
+# K rickframe (nomqq7 >= 6f101c3): Rick base pose per shot (low 3/4, hero size, sky, foreground prop) BEFORE camfollow
+RFPLAN=${RFPLAN:-$K/plan/camera_plan.json}; RFSHOTS=${RFSHOTS:-$SHOTS}
+cat > $WD/rf.py <<EOF
+import bpy, sys, json; sys.path.insert(0, '$K'); import rickframe
+plan = json.load(open('$RFPLAN')); want = set('$RFSHOTS'.split(',')); O = bpy.data.objects
+plan['shots'] = [s for s in plan['shots'] if s['shot'] in want and s['cam'] in O]
+def hero_of(shot):    # per-shot rig of the role (S05_monk for S05 although subjects maps monk -> S06_monk)
+    fs = next(s for s in plan['shots'] if s['shot'] == shot).get('frame_spec') or {}
+    h = plan.get('subjects', {}).get(fs.get('hero'), fs.get('hero')) or ''
+    alt = shot + '_' + h.split('_', 1)[-1]
+    return alt if alt in O else h
+rep = rickframe.place_journeys(plan, hero_of=hero_of)
+json.dump(rep, open('$WD/rickframe.json', 'w'), indent=1, default=str); print('RF', json.dumps(rep, default=str)[:1500])
+bpy.ops.wm.save_as_mainfile(filepath='$B'); print('RICKFRAME_APPLIED', len(rep))
+EOF
+step rickframe  $RUN $B $WD/rf.py
 cat > $WD/cam.py <<EOF
 import bpy, sys, json; sys.path.insert(0, '$K'); import camfollow
 camfollow.apply_plan(json.load(open('$CP'))); bpy.ops.wm.save_as_mainfile(filepath='$B'); print('CAMFOLLOW_APPLIED')

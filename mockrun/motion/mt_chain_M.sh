@@ -57,6 +57,7 @@ step despike    $RUN $B $HERE/despike.py $B
 step attachfix  $RUN $B $RP/attachcheck.py --fix --out $B
 step armpose    $RUN $B $MO/armpose.py $WD/armpose1.json --contacts $CT --fix $B
 step propground $RUN $B $MO/propground.py $WD/propground1.json --fix $B
+step propground2 $RUN $B $MO/propground.py $WD/propground2.json --fix $B
 step hipjoin    $RUN $B $MO/hipjoin.py $WD/hipjoin1.json --fix $B
 for i in 1 2 3; do step coplanarfix$i $RUN $B $RP/coplanar.py --min-area 0.002 --fix --ignore '^win_hole|^fx_|FX|haze|dust|_src$' --out $B; done
 for i in 1 2; do step coplanargrow$i $RUN $B $RP/coplanar.py --min-area 0.002 --fix --grow --ignore '^win_hole|^fx_|FX|haze|dust|_src$' --out $B; done

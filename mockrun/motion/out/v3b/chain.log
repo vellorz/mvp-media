@@ -1,0 +1,378 @@
+== limbfix 04:22:27
+Read blend: "/home/user/v3b/chainM3/b.blend"
+LIMBCOUNT OK 3/3 characters clean | 0 bad character-frames of 403
+   rc=0
+== legstretch 04:22:30
+Read blend: "/home/user/v3b/chainM3/b.blend"
+LEGSTRETCH S05_monk: legs 1.20 -> 1.25 HW (x1.040), upper body +0.021 m, 2 leg cards
+LEGSTRETCH S06_monk: legs 1.20 -> 1.25 HW (x1.040), upper body +0.021 m, 4 leg cards
+LEGSTRETCH S06_shopman: legs 1.20 -> 1.25 HW (x1.040), upper body +0.021 m, 2 leg cards
+Info: Saved "b.blend"
+LEGSTRETCH_OK v3b/chainM3/b.blend
+   rc=0
+== walkrig 04:22:33
+Read blend: "/home/user/v3b/chainM3/b.blend"
+WALKRIG S06_monk hem 1.26 HW, leg 1.29 HW, profile {'stride': 0.81, 'bob': 1.2, 'bobhw': 0.45, 'inc': 0.07, 'incosc': 0.06, 'lift': 0.88, 'kick': 1.0, 'lead': 0.41, 'slow': 0, 'crouch': 0.0, 'jit_land': 0.05, 'jit_lift': 0.17, 'jit_bob': 0.18} mood -
+WALKRIG S06_monk STEPS: body rides -0.024..0.016 m over the walk
+WALKRIG S06 S06_monk f487-526 gait nm P 9 speed 0.106 HW/f step 0.95 HW bob 0.54 HW p-p, face R2 (0 drawings), near leg -1
+Info: Saved "b.blend"
+WALKRIG_OK v3b/chainM3/b.blend
+   rc=0
+== walkarms 04:22:39
+Read blend: "/home/user/v3b/chainM3/b.blend"
+WALKARMS S06_monk_h31 walk 484-529 gesture peaks []
+Info: Saved "b.blend"
+WALKARMS_OK v3b/chainM3/b.blend
+   rc=0
+== probe1 04:22:40
+Read blend: "/home/user/v3b/chainM3/b.blend"
+PROBE S05 401 467 1
+PROBE S06 467 671 2
+MOTIONPROBE_OK v3b/chainM3/p1.json 3
+   rc=0
+== walkphase 04:22:44
+Read blend: "/home/user/v3b/chainM3/b.blend"
+WALKPHASE_FIX S06 S06_monk hand-1 no in-phase swing (k +0.01, +0.02 HW): left alone
+WALKPHASE_FIX S06 S06_monk hand1 k +0.04 -> target -0.18 (opposed), span 487-526, HW 0.39
+Info: Saved "b.blend"
+WALKPHASE_FIX_OK v3b/chainM3/b.blend
+   rc=0
+== probe2 04:22:46
+Read blend: "/home/user/v3b/chainM3/b.blend"
+PROBE S05 401 467 1
+PROBE S06 467 671 2
+MOTIONPROBE_OK v3b/chainM3/p2.json 3
+   rc=0
+== blcollide0 04:22:50
+Read blend: "/home/user/v3b/chainM3/b.blend"
+CONTACTS S05 401 467 6 hands
+CONTACTS S06 467 671 12 hands
+CONTACTS_OK 270 frames
+   rc=0
+== bodyfix 04:22:57
+Read blend: "/home/user/v3b/chainM3/b.blend"
+BODYFIX S05 S05_monk follow 63 f, profile tilt x1.38 dip x0.76 ant 2 settle 9 keep 0.70 beat 20 | 3 gesture beats, 3 idle beats, HW 0.39
+BODYFIX S06 S06_monk follow 154 f, profile tilt x0.93 dip x0.93 ant 3 settle 9 keep 0.44 beat 36 | 2 gesture beats, 14 idle beats, HW 0.39
+BODYFIX S06 S06_shopman follow 131 f, profile tilt x0.78 dip x1.33 ant 3 settle 6 keep 0.40 beat 32 | 1 gesture beats, 14 idle beats, HW 0.39
+BODYFIX hands world-locked on 25 hand-frames
+Info: Saved "b.blend"
+BODYFIX_OK v3b/chainM3/b.blend
+   rc=0
+== probe3 04:23:05
+Read blend: "/home/user/v3b/chainM3/b.blend"
+PROBE S05 401 467 1
+PROBE S06 467 671 2
+MOTIONPROBE_OK v3b/chainM3/p3.json 3
+   rc=0
+== narract 04:23:10
+Read blend: "/home/user/v3b/chainM3/b.blend"
+Traceback (most recent call last):
+  File "/home/user/w/8no9kp/mockrun/motion/bpyrun.py", line 7, in <module>
+    exec(compile(open(script).read(), script, 'exec'), {'__file__': script, '__name__': '__main__'})
+  File "/home/user/w/8no9kp/mockrun/motion/narract.py", line 38, in <module>
+    C = json.load(open(CUES)); W = json.load(open(WORDS)); FPS = C.get('fps', 30); OFF = C.get('offset_f', 0)
+                  ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/mt/cues_mt.json'
+   rc=0
+== snapsoften 04:23:11
+Read blend: "/home/user/v3b/chainM3/b.blend"
+SNAPSOFT 0 wrist-spin spikes despiked
+SNAPSOFT 7 snap candidates dropped after despike (spin-driven or gone)
+SNAPSOFT 12 hand snaps found over 0.15 min; keeping 1 (Rick ~9/min), tweening 4
+Info: Saved "b.blend"
+SNAPSOFT_OK v3b/chainM3/b.blend
+   rc=0
+== probe4 04:23:13
+Read blend: "/home/user/v3b/chainM3/b.blend"
+PROBE S05 401 467 1
+PROBE S06 467 671 2
+MOTIONPROBE_OK v3b/chainM3/p4.json 3
+   rc=0
+== blcollide1 04:23:18
+Read blend: "/home/user/v3b/chainM3/b.blend"
+CONTACTS S05 401 467 6 hands
+CONTACTS S06 467 671 12 hands
+CONTACTS_OK 270 frames
+   rc=0
+== snapsoft2 04:23:25
+Read blend: "/home/user/v3b/chainM3/b.blend"
+SNAPSOFT 0 arm-end snaps (handprop) over 0.15 min; keeping 0, tweening 0
+SNAPSOFT 0 wrist-spin spikes despiked
+SNAPSOFT 0 snap candidates dropped after despike (spin-driven or gone)
+SNAPSOFT 8 hand snaps found over 0.15 min; keeping 0 (Rick ~9/min), tweening 0
+Info: Saved "b.blend"
+SNAPSOFT_OK v3b/chainM3/b.blend
+   rc=0
+== facealive 04:23:27
+Read blend: "/home/user/v3b/chainM3/b.blend"
+FACEALIVE S05 S05_monk micro-swap frames 11
+FACEALIVE S06 S06_monk micro-swap frames 43
+FACEALIVE S06 S06_shopman micro-swap frames 24
+FACEALIVE done, frames changed 78
+Info: Saved "b.blend"
+FACEALIVE_OK v3b/chainM3/b.blend
+   rc=0
+== turnsync 04:23:30
+Read blend: "/home/user/v3b/chainM3/b.blend"
+TURNSYNC S06 S06_monk view changes 8
+TURNSYNC S06 S06_shopman view changes 2
+TURNSYNC done {'S06_monk': 8, 'S06_shopman': 2}
+Info: Saved "b.blend"
+TURNSYNC_OK v3b/chainM3/b.blend
+   rc=0
+== shouldergap 04:23:37
+Read blend: "/home/user/v3b/chainM3/b.blend"
+SHOULDERGAP FAIL 0/6 arm tracks attached in every frame | faults {'GAP': 6}
+  GAP S06_monk -1 f546 arm root off the torso by 0.186 HW (408 frames)
+  GAP S06_monk 1 f546 arm root off the torso by 0.185 HW (408 frames)
+  GAP S06_shopman -1 f546 arm root off the torso by 0.085 HW (266 frames)
+  GAP S06_shopman 1 f570 arm root off the torso by 0.085 HW (266 frames)
+  GAP S05_monk 1 f424 arm root off the torso by 0.077 HW (132 frames)
+  GAP S05_monk -1 f466 arm root off the torso by 0.074 HW (132 frames)
+SHOULDERFIX keyed 830 arm-frames on 6 arms
+Info: Saved "b.blend"
+SHOULDERFIX_OK v3b/chainM3/b.blend
+   rc=0
+== camfollow 04:23:46
+Read blend: "/home/user/v3b/chainM3/b.blend"
+Info: Saved "b.blend"
+CAMFOLLOW_APPLIED
+   rc=0
+== knockfix 04:24:07
+Read blend: "/home/user/v3b/chainM3/b.blend"
+KNOCKFIX S06_monk h31 f519-555 3 knocks
+Info: Saved "b.blend"
+KNOCKFIX_OK keys 37
+   rc=0
+== blcollide 04:24:09
+Read blend: "/home/user/v3b/chainM3/b.blend"
+CONTACTS S05 401 467 6 hands
+CONTACTS S06 467 671 12 hands
+CONTACTS_OK 270 frames
+   rc=0
+== gripfix 04:24:15
+Read blend: "/home/user/v3b/chainM3/b.blend"
+Info: Saved "b.blend"
+GRIPFIX_OK v3b/chainM3/b.blend
+   rc=0
+== lightlink 04:24:16
+Read blend: "/home/user/v3b/chainM3/b.blend"
+LIGHTLINK 167 cards 107 twins 3 lights
+Info: Saved "b.blend"
+LIGHTLINK_OK 167 107
+   rc=0
+== lightfx 04:24:18
+Read blend: "/home/user/v3b/chainM3/b.blend"
+KEYS {'S05_monk': 'GT_sun_CHR/ST_sun_CHR', 'S06_monk': '-/ST_sun_CHR', 'S06_shopman': '-/ST_sun_CHR'}
+LIGHTONCHAR DAY=1 SHADE=0.41 SHADE_B=0.17 SHADE_F=0.5 SHADE_BF=0.28 K=0.15 VZ=0.4 E0=-0.6 E1=0.4 objs=147 mats=147
+MT_FX 8 events
+Info: Packed 64 file(s)
+Info: Saved "b.blend"
+MT_OK v3b/chainM3/b.blend
+   rc=0
+== seamfix 04:24:35
+Read blend: "/home/user/v3b/chainM3/b.blend"
+Info: Saved "b.blend"
+SEAMFIX_OK 284
+   rc=0
+== shouldergap2 04:24:36
+Read blend: "/home/user/v3b/chainM3/b.blend"
+SHOULDERGAP OK 6/6 arm tracks attached in every frame | faults {}
+   rc=0
+== limbroot2 04:24:43
+Read blend: "/home/user/v3b/chainM3/b.blend"
+LIMBROOT FAIL 3 characters | faults {'STATIC': 5, 'ARMLEN': 6, 'LIMBW': 3, 'LEGORDER': 3}
+   STATIC S05_monk arm -1 frozen vs the torso 65 frames (runs [[402, 466]], max 65 f > 30)
+   ARMLEN S05_monk arm -1: 66/66 frames outside 1.00-1.25 HW (p10/50/90 0.96/0.96/0.96), 0 kinked (first fNone)
+   ARMLEN S05_monk arm 1: 48/66 frames outside 1.00-1.25 HW (p10/50/90 0.94/1.01/1.39), 0 kinked (first fNone)
+   LIMBW S05_monk arm 0.029 HW vs leg 0.062 HW thick (Rick: both .062)
+   LEGORDER S05_monk leg card in FRONT of the torso in 21 frames (legs show inside the body)
+   STATIC S06_monk arm -1 frozen vs the torso 194 frames (runs [[468, 520], [530, 670]], max 141 f > 30)
+   STATIC S06_monk arm 1 frozen vs the torso 101 frames (runs [[570, 670]], max 101 f > 30)
+   ARMLEN S06_monk arm -1: 140/204 frames outside 1.00-1.25 HW (p10/50/90 0.97/0.98/1.08), 0 kinked (first fNone)
+   ARMLEN S06_monk arm 1: 31/204 frames outside 1.00-1.25 HW (p10/50/90 1.09/1.13/1.76), 148 kinked (first f523)
+   LIMBW S06_monk arm 0.029 HW vs leg 0.060 HW thick (Rick: both .062)
+   LEGORDER S06_monk leg card in FRONT of the torso in 30 frames (legs show inside the body)
+   STATIC S06_shopman arm -1 frozen vs the torso 116 frames (runs [[539, 600], [617, 670]], max 62 f > 30)
+   STATIC S06_shopman arm 1 frozen vs the torso 54 frames (runs [[617, 670]], max 54 f > 30)
+   ARMLEN S06_shopman arm -1: 4/133 frames outside 1.00-1.25 HW (p10/50/90 1.01/1.01/1.02), 0 kinked (first fNone)
+   ARMLEN S06_shopman arm 1: 63/133 frames outside 1.00-1.25 HW (p10/50/90 0.97/1.01/1.05), 133 kinked (first f538)
+   LIMBW S06_shopman arm 0.029 HW vs leg 0.062 HW thick (Rick: both .062)
+   LEGORDER S06_shopman leg card in FRONT of the torso in 72 frames (legs show inside the body)
+   REVIEW ARMLEN S05_monk arm 1: 7 frames out of band while touching the world (move the character or the contact point)
+   REVIEW ARMLEN S06_monk arm 1: 9 frames out of band while touching the world (move the character or the contact point)
+   REVIEW ARMLEN S06_shopman arm 1: 1 frames out of band while touching the world (move the character or the contact point)
+LIMBROOT_FIX S05_monk arms set to 0.062 HW thick
+LIMBROOT_FIX S06_monk arms set to 0.062 HW thick
+LIMBROOT_FIX S06_shopman arms set to 0.062 HW thick
+LIMBROOT_FIX S05_monk_body_blegs leg card pushed 0.009 m behind the torso
+LIMBROOT_FIX S06_monk_body_blegs leg card pushed 0.019 m behind the torso
+LIMBROOT_FIX S06_shopman_body_blegs leg card pushed 0.023 m behind the torso
+LIMBROOT_FIX S05_monk arm -1 overlap+sway+gestures in [[402, 466]]
+LIMBROOT_FIX S06_monk arm -1 overlap+sway+gestures in [[468, 520], [530, 670]]
+LIMBROOT_FIX S06_monk arm 1 overlap+sway+gestures in [[570, 670]]
+LIMBROOT_FIX S06_shopman arm -1 overlap+sway+gestures in [[539, 600], [617, 670]]
+LIMBROOT_FIX S06_shopman arm 1 overlap+sway+gestures in [[617, 670]]
+LIMBROOT_FIX S05_monk arm -1 length set to 1.19 HW over 66 frames (0 held frames kept)
+LIMBROOT_FIX S05_monk arm 1 length set to 1.19 HW over 66 frames (7 held frames kept)
+LIMBROOT_FIX S06_monk arm -1 length set to 1.19 HW over 204 frames (0 held frames kept)
+LIMBROOT_FIX S06_monk arm 1 length set to 1.19 HW over 204 frames (9 held frames kept)
+LIMBROOT_FIX S06_shopman arm -1 length set to 1.19 HW over 133 frames (0 held frames kept)
+LIMBROOT_FIX S06_shopman arm 1 length set to 1.19 HW over 133 frames (12 held frames kept)
+Info: Saved "b.blend"
+LIMBROOT_FIX_OK v3b/chainM3/b.blend
+   rc=0
+== legjoin2 04:25:56
+Read blend: "/home/user/v3b/chainM3/b.blend"
+LEGJOIN FAIL 5 characters | faults {'STUB': 2, 'FEET': 3}
+   STUB S05_monk torso card monk_btop.png has 4 tab(s) hanging 0.009 HW below the bean bottom (cols [(365, 375), (393, 393), (395, 405), (429, 437)])
+   STUB S06_shopman torso card shopman_btop.png has 4 tab(s) hanging 0.009 HW below the bean bottom (cols [(365, 375), (393, 393), (395, 405), (429, 437)])
+   FEET S05_monk soles sunk by 0.033 HW (31 frames)
+   FEET S06_monk soles sunk by 0.141 HW (164 frames)
+   FEET S06_shopman soles sunk by 0.020 HW (15 frames)
+LEGJOIN_FIX stub tabs removed on monk_btop.png: smooth bean bottom redrawn cols 347-455 (ink 20 px)
+LEGJOIN_FIX stub tabs removed on shopman_btop.png: smooth bean bottom redrawn cols 347-455 (ink 19 px)
+LEGJOIN_FIX S05_monk feet put on the ground in 31 frames (max 0.030 m)
+LEGJOIN_FIX S06_monk feet put on the ground in 164 frames (max 0.062 m)
+LEGJOIN_FIX S06_shopman feet put on the ground in 15 frames (max 0.013 m)
+Info: Saved "b.blend"
+LEGJOIN_FIX_OK v3b/chainM3/b.blend
+   rc=0
+== despike 04:26:19
+Read blend: "/home/user/v3b/chainM3/b.blend"
+Info: Saved "b.blend"
+DESPIKE_OK keys 0
+   rc=0
+== attachfix 04:26:23
+Read blend: "/home/user/v3b/chainM3/b.blend"
+ATTACHCHECK PASS 0
+   rc=0
+== armpose 04:26:36
+Read blend: "/home/user/v3b/chainM3/b.blend"
+ARMPOSE FAIL 6 arms | faults {'REVELBOW': 325, 'BACKREACH': 191}
+   REVELBOW S06_monk arm 1 156 frames (f479-f670)
+   BACKREACH S06_monk arm -1 191 frames (f479-f670)
+   REVELBOW S06_monk arm -1 144 frames (f479-f670)
+   REVELBOW S06_shopman arm 1 19 frames (f554-f614)
+   REVELBOW S06_shopman arm -1 6 frames (f605-f610)
+ARMPOSE_FIX S06_monk arm 1 hand folded to the hang on 47 frames, far arm behind the torso on 164 turned frames, elbow bowed back on 165 turned frames
+ARMPOSE_FIX S06_monk arm -1 hand folded to the hang on 192 frames, far arm behind the torso on 0 turned frames, elbow bowed back on 192 turned frames
+ARMPOSE_FIX S06_shopman arm 1 hand folded to the hang on 117 frames, far arm behind the torso on 0 turned frames, elbow bowed back on 117 turned frames
+ARMPOSE_FIX S06_shopman arm -1 hand folded to the hang on 0 frames, far arm behind the torso on 0 turned frames, elbow bowed back on 129 turned frames
+Info: Saved "b.blend"
+ARMPOSE_FIX_OK v3b/chainM3/b.blend
+   rc=0
+== propground 04:27:00
+Read blend: "/home/user/v3b/chainM3/b.blend"
+PROPGROUND FAIL 23 props | faults {'POINTBASE': 5, 'RIDER': 3}
+   POINTBASE sack S06 rests on a point: footprint 0.00 of its width (< 0.35)
+   POINTBASE sack.001 S06 rests on a point: footprint 0.00 of its width (< 0.35)
+   POINTBASE sack.002 S06 rests on a point: footprint 0.00 of its width (< 0.35)
+   POINTBASE sack.005 S06 rests on a point: footprint 0.00 of its width (< 0.35)
+   POINTBASE sack.006 S06 rests on a point: footprint 0.00 of its width (< 0.35)
+   RIDER sack_tie.002 S06 sits -0.012 m off sack.002
+   RIDER sack_tie.005 S06 sits 0.042 m off sack.005
+   RIDER sack_tie.006 S06 sits 0.042 m off sack.006
+   REVIEW bench_back S06 bottom 0.480 m above the ground (part of an assembly? check by eye)
+   REVIEW cart_bed S06 bottom 0.710 m above the ground (part of an assembly? check by eye)
+PROPGROUND_FIX sack moved -0.040 m
+PROPGROUND_FIX sack.001 moved -0.040 m
+PROPGROUND_FIX sack.002 moved -0.040 m
+PROPGROUND_FIX sack.005 moved -0.040 m
+PROPGROUND_FIX sack.006 moved -0.040 m
+PROPGROUND_FIX rider sack_tie seated on sack (-0.044 m)
+PROPGROUND_FIX rider sack_tie.001 seated on sack.001 (-0.044 m)
+PROPGROUND_FIX rider sack_tie.002 seated on sack.002 (-0.033 m)
+PROPGROUND_FIX rider sack_tie.005 seated on sack.005 (-0.086 m)
+PROPGROUND_FIX rider sack_tie.006 seated on sack.006 (-0.086 m)
+Info: Saved "b.blend"
+PROPGROUND_FIX_OK v3b/chainM3/b.blend
+   rc=0
+== hipjoin 04:27:03
+Read blend: "/home/user/v3b/chainM3/b.blend"
+HIPJOIN OK 3 characters | faults 0
+   rc=0
+== coplanarfix1 04:27:13
+Read blend: "/home/user/v3b/chainM3/b.blend"
+COPLANAR PASS pairs 0
+   rc=0
+== coplanarfix2 04:27:24
+Read blend: "/home/user/v3b/chainM3/b.blend"
+COPLANAR PASS pairs 0
+   rc=0
+== coplanarfix3 04:27:34
+Read blend: "/home/user/v3b/chainM3/b.blend"
+COPLANAR PASS pairs 0
+   rc=0
+== coplanargrow1 04:27:45
+Read blend: "/home/user/v3b/chainM3/b.blend"
+COPLANAR PASS pairs 0
+   rc=0
+== coplanargrow2 04:27:55
+Read blend: "/home/user/v3b/chainM3/b.blend"
+COPLANAR PASS pairs 0
+   rc=0
+== coplanar_end 04:28:06
+Read blend: "/home/user/v3b/chainM3/b.blend"
+COPLANAR PASS pairs 0
+   rc=0
+== limbcheck_end 04:28:17
+Read blend: "/home/user/v3b/chainM3/b.blend"
+LIMBCHECK PASS characters 3 bad character-frames 0 (step 1)
+   rc=0
+== contact_end 04:28:24
+Read blend: "/home/user/v3b/chainM3/b.blend"
+CONTACT FAIL S06_monk     FLOAT   pavement               frames 10 (f477-f486)
+CONTACT FAIL S06_monk     SINK    shop_step              frames 1 (f517-f517)
+CONTACTCHECK FAIL character-frames 11
+   rc=0
+== attach_end 04:30:47
+Read blend: "/home/user/v3b/chainM3/b.blend"
+ATTACHCHECK PASS 0
+   rc=0
+== limbs_end 04:30:58
+Read blend: "/home/user/v3b/chainM3/b.blend"
+LIMBCOUNT OK 3/3 characters clean | 0 bad character-frames of 403
+   rc=0
+== legjoin_end 04:31:03
+Read blend: "/home/user/v3b/chainM3/b.blend"
+LEGJOIN OK 5 characters | faults {}
+   rc=0
+== limbroot_end 04:31:22
+Read blend: "/home/user/v3b/chainM3/b.blend"
+LIMBROOT FAIL 3 characters | faults {'ARMLEN': 4}
+   ARMLEN S05_monk arm -1: 3/66 frames outside 1.00-1.25 HW (p10/50/90 1.10/1.15/1.22), 0 kinked (first fNone)
+   ARMLEN S05_monk arm 1: 3/66 frames outside 1.00-1.25 HW (p10/50/90 1.13/1.18/1.32), 0 kinked (first fNone)
+   ARMLEN S06_monk arm -1: 3/204 frames outside 1.00-1.25 HW (p10/50/90 1.10/1.11/1.13), 0 kinked (first fNone)
+   ARMLEN S06_monk arm 1: 13/204 frames outside 1.00-1.25 HW (p10/50/90 1.10/1.14/1.25), 0 kinked (first fNone)
+   REVIEW ARMLEN S05_monk arm 1: 7 frames out of band while touching the world (move the character or the contact point)
+   REVIEW ARMLEN S06_monk arm 1: 9 frames out of band while touching the world (move the character or the contact point)
+   rc=0
+== shoulder_end 04:31:59
+Read blend: "/home/user/v3b/chainM3/b.blend"
+SHOULDERGAP OK 6/6 arm tracks attached in every frame | faults {}
+   rc=0
+== armpose_end 04:32:05
+Read blend: "/home/user/v3b/chainM3/b.blend"
+ARMPOSE FAIL 6 arms | faults {'REVELBOW': 3}
+   REVELBOW S06_monk arm 1 1 frames (f479-f479)
+   REVELBOW S06_monk arm -1 1 frames (f479-f479)
+   REVELBOW S06_shopman arm 1 1 frames (f554-f554)
+   rc=0
+== propground_end 04:32:19
+Read blend: "/home/user/v3b/chainM3/b.blend"
+PROPGROUND FAIL 23 props | faults {'POINTBASE': 1}
+   POINTBASE sack.002 S06 rests on a point: footprint 0.00 of its width (< 0.35)
+   REVIEW bench_back S06 bottom 0.480 m above the ground (part of an assembly? check by eye)
+   REVIEW cart_bed S06 bottom 0.710 m above the ground (part of an assembly? check by eye)
+   rc=0
+== hipjoin_end 04:32:21
+Read blend: "/home/user/v3b/chainM3/b.blend"
+HIPJOIN OK 3 characters | faults 0
+   rc=0
+== view_std 04:32:32
+Read blend: "/home/user/v3b/chainM3/b.blend"
+Info: Saved "b.blend"
+VIEW_STANDARD_MHC
+   rc=0
+CHAIN_DONE v3b/chainM3/out.blend

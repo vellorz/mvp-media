@@ -14,7 +14,7 @@ Fix (--fix): hand folded to Rick's hang (behind-limit BACKLIM, hanging on a 0.85
 Gaussian-smoothed so the old sway survives; elbows re-arced so the noodle keeps its band length (1.19 HW incl. mitten) and bows
 BACK and down. Layering: the near arm lies wholly in front of the torso card (a noodle dipping through
 the card shows as broken strokes) and, on 3/4 and side views (|yaw| >= 45), the far arm (sd 1 facing screen-right, -1 facing left)
-wholly behind it; on side views (|yaw| >= 75) both arms go behind (owner Dec 21 03:52Z: only the hand past the outline shows) (Rick hides it behind the body); controls slide along their camera rays so the screen pose is kept. Deltas only (keys on _h3/_b3/_b3b), so earlier motion layers stay.
+wholly behind it, its hand hanging just past the front outline on side views (owner Dec 21 04:21Z: the camera-side arm is always visible) (Rick hides it behind the body); controls slide along their camera rays so the screen pose is kept. Deltas only (keys on _h3/_b3/_b3b), so earlier motion layers stay.
   python bpyrun.py -- X.blend armpose.py OUT.json [--shots S05,S06] [--contacts C.json] [--fix OUT.blend]
   env BACK .40, DROP .70, BOW .04, BACKLIM .12
 """
@@ -112,14 +112,14 @@ if FIX and work:
         for f in fr:                                    # target hand (world) on Rick's hang; untouched frames keep theirs
             x = rows[f]
             if not x['F'] or x['held']: continue
-            side = abs(x['yaw']) >= 75
+            side = abs(x['yaw']) >= 75 and sd == ('1' if x['F'] > 0 else '-1')
             if x['u'] >= -BACKLIM and not side: continue
             # Rick's hang: chord .82 of the noodle (same reach rule as limbroot), at most BACKLIM behind, depth kept small
             C = .82 * (L - x['mitt']); rel = x['H'] - x['A']; Dc = x['R'].cross(x['U']).normalized()
             ru, rv, rd = rel.dot(x['R']) * x['F'], rel.dot(x['U']), rel.dot(Dc)
             ru2 = -BACKLIM * C
             if side:
-                # side view (owner 03:52Z): arm behind the body, the hand hangs just past the FRONT outline so wrist+hand peek out
+                # side view, FAR arm: behind the body, its hand hangs just past the FRONT outline so wrist+hand peek out
                 ru2 = min(.6 * C, (x['tc'] - x['A']).dot(x['R']) * x['F'] + x['halfw'] + .02 * HW)
             ru2 = ru2; rd2 = max(-.3 * C, min(.3 * C, rd)); rv2 = -math.sqrt(max(0.0, C * C - ru2 * ru2 - rd2 * rd2))
             tgt[f] = x['R'] * (x['F'] * (ru2 - ru)) + x['U'] * (rv2 - rv) + Dc * (rd2 - rd)
@@ -161,9 +161,10 @@ if FIX and work:
             # layering vs the torso card (Rick): the near arm lies wholly IN FRONT of the card (no gaps where the noodle dips
             # through it); on 3/4 and side views (|yaw| >= 45) the far arm (sd 1 facing screen-right, -1 facing left) lies wholly
             # BEHIND it. Each control slides along its own camera ray, so the arm keeps its exact screen position.
-            # owner Dec 21 03:52Z: on a side view BOTH arms sit behind the body; only the wrist/hand that comes out past the
-            # outline shows. On 3/4 views the far arm is behind, the near arm in front.
-            far = abs(x['yaw']) >= 75 or (abs(x['yaw']) >= 45 and sd == ('1' if x['F'] > 0 else '-1')); nfar[0] += far
+            # owner Dec 21 04:21Z (corrects 03:52Z), Rick #22 'drilled', #24 t=24 s: the arm on the camera side (the character's
+            # right when he faces screen-right) is fully visible IN FRONT of the body; the far arm hides behind it, only its hand
+            # showing past the outline. Applies on 3/4 and side views.
+            far = abs(x['yaw']) >= 45 and sd == ('1' if x['F'] > 0 else '-1'); nfar[0] += far
             cp, tc, tn = x['cp'], x['tc'], x['tn']
             # clear the card by the noodle's full tube radius too: a tube only 1 cm behind pokes through as a thin sliver
             n3o = O['%s_n3%s' % (c.name, sd)]; dz_ = DZ + 1.5 * n3o.data.bevel_depth * abs(n3o.matrix_world.to_scale().x)

@@ -1,0 +1,147 @@
+{
+ "faults": [],
+ "props": {
+  "balpot": {
+   "shot": "S06",
+   "gap": 0.0,
+   "foot": 0.77,
+   "h": 0.18
+  },
+  "balpot.001": {
+   "shot": "S06",
+   "gap": 0.0,
+   "foot": 0.77,
+   "h": 0.18
+  },
+  "balpot.002": {
+   "shot": "S06",
+   "gap": 0.0,
+   "foot": 0.77,
+   "h": 0.18
+  },
+  "balpot.003": {
+   "shot": "S06",
+   "gap": 0.0,
+   "foot": 0.77,
+   "h": 0.18
+  },
+  "balpot.004": {
+   "shot": "S06",
+   "gap": 0.0,
+   "foot": 0.77,
+   "h": 0.18
+  },
+  "balpot.005": {
+   "shot": "S06",
+   "gap": 0.0,
+   "foot": 0.77,
+   "h": 0.18
+  },
+  "balpot.006": {
+   "shot": "S06",
+   "gap": 0.0,
+   "foot": 0.77,
+   "h": 0.18
+  },
+  "balpot.007": {
+   "shot": "S06",
+   "gap": 0.0,
+   "foot": 0.77,
+   "h": 0.18
+  },
+  "barrel.003": {
+   "shot": "S06",
+   "gap": 0.0,
+   "foot": 0.86,
+   "h": 0.9
+  },
+  "bench_back": {
+   "shot": "S06",
+   "gap": 0.48,
+   "foot": 1.0,
+   "h": 0.36
+  },
+  "bench_leg": {
+   "shot": "S06",
+   "gap": -0.06,
+   "foot": 0.0,
+   "h": 0.42
+  },
+  "bench_leg.001": {
+   "shot": "S06",
+   "gap": -0.06,
+   "foot": 0.0,
+   "h": 0.42
+  },
+  "cart_bed": {
+   "shot": "S06",
+   "gap": 0.71,
+   "foot": 1.0,
+   "h": 0.08
+  },
+  "cart_side": {
+   "shot": "S06",
+   "gap": -0.02,
+   "foot": 1.0,
+   "h": 0.3
+  },
+  "cart_side.001": {
+   "shot": "S06",
+   "gap": -0.02,
+   "foot": 1.0,
+   "h": 0.3
+  },
+  "cart_wheel": {
+   "shot": "S06",
+   "gap": -0.0,
+   "foot": 0.07,
+   "h": 0.96
+  },
+  "cart_wheel.001": {
+   "shot": "S06",
+   "gap": -0.0,
+   "foot": 0.07,
+   "h": 0.96
+  },
+  "pot.001": {
+   "shot": "S06",
+   "gap": 0.0,
+   "foot": 1.0,
+   "h": 0.4
+  },
+  "sack": {
+   "shot": "S06",
+   "gap": -0.039,
+   "foot": 0.59,
+   "h": 0.498
+  },
+  "sack.001": {
+   "shot": "S06",
+   "gap": -0.039,
+   "foot": 0.59,
+   "h": 0.498
+  },
+  "sack.002": {
+   "shot": "S06",
+   "gap": -0.036,
+   "foot": 0.6,
+   "h": 0.498
+  },
+  "sack.005": {
+   "shot": "S06",
+   "gap": -0.039,
+   "foot": 0.58,
+   "h": 0.498
+  },
+  "sack.006": {
+   "shot": "S06",
+   "gap": -0.039,
+   "foot": 0.59,
+   "h": 0.498
+  }
+ },
+ "review": [
+  "bench_back S06 bottom 0.480 m above the ground (part of an assembly? check by eye)",
+  "cart_bed S06 bottom 0.710 m above the ground (part of an assembly? check by eye)"
+ ]
+}

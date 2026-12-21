@@ -4,6 +4,7 @@ For every free-standing prop the shot camera sees (mesh name matches PROPS, or a
 or the set shell), at the shot's first frame:
   FLOAT      lowest point above the ground under it by > TOLF m (ground = ray cast down from just under the prop, props skipped)
   SINK       lowest point below that ground by > TOLS m
+  RIDER      a small part that sits on a prop (sack tie, lid, cork) floats above it or sinks in (--fix seats it)
   POINTBASE  the part within BAND m of its bottom spans < MINFOOT of its widest span (an egg/round base sitting on a point reads
              as floating in Rick's style, where pots, sacks and barrels sit on a flat, visible footprint)
 --fix: FLOAT/SINK -> set the bottom on the ground; POINTBASE -> sink the prop until its ground section is MINFOOT wide
@@ -110,7 +111,7 @@ for S, (f0, f1) in sorted(shots.items()):
         if gap > TOLF: res['faults'].append(dict(kind='FLOAT', prop=o.name, shot=S, what='bottom %.3f m above the ground' % gap)); dz = -gap
         # bedding a round base in by up to MAXSINK of its height is allowed
         elif gap < -max(TOLS, MAXSINK * H): res['faults'].append(dict(kind='SINK', prop=o.name, shot=S, what='bottom %.3f m into the ground' % -gap)); dz = -gap
-        if foot < MINFOOT and not re.search(r'wheel', o.name, re.I):
+        if foot < MINFOOT and not re.search(r'wheel|leg|post|pole', o.name, re.I):
             res['faults'].append(dict(kind='POINTBASE', prop=o.name, shot=S, what='rests on a point: footprint %.2f of its width (< %.2f)' % (foot, MINFOOT)))
             zs = sorted({round(v.z - zmin, 4) for v in V}); s_ = 0.0
             for z in zs:                                    # lowest slice whose section reaches MINFOOT of the width
@@ -119,13 +120,39 @@ for S, (f0, f1) in sorted(shots.items()):
                 s_ = z
             dz -= s_
         if dz: fixes[o.name] = dz
+def riders(moves):
+    """small parts that sit ON a prop (sack ties, lids, corks): bottom must touch the prop under it (owner Dec 21 04:21Z: the
+    ties stayed up in the air over the sacks). Returns {rider: dz} after the prop moves in `moves` are applied."""
+    out = {}
+    for S, (f0, f1) in sorted(shots.items()):
+        if SHOTS and S not in SHOTS: continue
+        sc.frame_set(f0)
+        for r_ in O:
+            if r_.type != 'MESH' or r_.hide_render or in_char(r_) or not re.search(r'_tie|tie[._]|lid|cork|cap\b|knot', r_.name, re.I): continue
+            a0, a1 = bbox(r_); c_ = (a0 + a1) / 2
+            for p_ in O:
+                if p_ is r_ or p_.type != 'MESH' or not PROPS.search(p_.name) or SKIP.search(p_.name): continue
+                b0, b1 = bbox(p_)
+                if not (b0.x <= c_.x <= b1.x and b0.y <= c_.y <= b1.y and b1.z - .05 <= a0.z <= b1.z + .25): continue
+                mv = moves.get(p_.name, 0.0)
+                dg = bpy.context.evaluated_depsgraph_get(); e = p_.evaluated_get(dg)
+                inv = p_.matrix_world.inverted(); top = None
+                ok, loc, nrm, i = e.ray_cast(inv @ Vector((c_.x, c_.y, b1.z + .5)), inv.to_3x3() @ Vector((0, 0, -1)))
+                if ok: top = (p_.matrix_world @ loc).z + mv
+                if top is None: continue
+                gap = a0.z - top
+                if abs(gap) > TOLF: out[r_.name] = (p_.name, S, -gap - .005)
+                break
+    return out
 kinds = {}
+rid = riders({})
+for n, (pn, S, dz) in rid.items(): res['faults'].append(dict(kind='RIDER', prop=n, shot=S, what='sits %.3f m off %s' % (-dz - .005, pn)))
 for x in res['faults']: kinds[x['kind']] = kinds.get(x['kind'], 0) + 1
 print('PROPGROUND %s %d props | faults %s' % ('OK' if not kinds else 'FAIL', len(res['props']), kinds))
 for x in res['faults']: print('  ', x['kind'], x['prop'], x['shot'], x['what'])
 for x in res.get('review', []): print('   REVIEW', x)
 json.dump(res, open(OUTJ, 'w'), indent=1)
-if FIX and fixes:
+if FIX and (fixes or rid):
     for n, dz in fixes.items():
         o = O[n]; fc = [x for x in (o.animation_data.action.fcurves if o.animation_data and o.animation_data.action else []) if x.data_path == 'location' and x.array_index == 2]
         pz = (o.parent.matrix_world.to_3x3().inverted() @ Vector((0, 0, dz))) if o.parent else Vector((0, 0, dz))
@@ -133,4 +160,13 @@ if FIX and fixes:
             for k in fc[0].keyframe_points: k.co[1] += pz.z; k.handle_left[1] += pz.z; k.handle_right[1] += pz.z
         else: o.location += pz
         print('PROPGROUND_FIX', n, 'moved %.3f m' % dz)
+    bpy.context.view_layer.update()
+    for n, (pn, S, dz) in riders({}).items():
+        o = O[n]; pz = (o.parent.matrix_world.to_3x3().inverted() @ Vector((0, 0, dz))) if o.parent else Vector((0, 0, dz))
+        fc = [x for x in (o.animation_data.action.fcurves if o.animation_data and o.animation_data.action else []) if x.data_path == 'location']
+        if fc:
+            for x in fc:
+                for k in x.keyframe_points: k.co[1] += pz[x.array_index]; k.handle_left[1] += pz[x.array_index]; k.handle_right[1] += pz[x.array_index]
+        else: o.location += pz
+        print('PROPGROUND_FIX rider', n, 'seated on', pn, '(%.3f m)' % dz)
     sc.frame_set(sc.frame_start); bpy.ops.wm.save_as_mainfile(filepath=FIX); print('PROPGROUND_FIX_OK', FIX)

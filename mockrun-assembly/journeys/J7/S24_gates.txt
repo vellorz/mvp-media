@@ -1,0 +1,32 @@
+coplanar_pc: COPLANAR PASS pairs 0
+limbcheck: LIMBCHECK PASS characters 3 bad character-frames 0 (step 1)
+contact: CONTACTCHECK PASS character-frames 0
+attach: ATTACHCHECK PASS 0
+limbcount: LIMBCOUNT OK 3/3 characters clean | 0 bad character-frames of 231
+legjoin: LEGJOIN OK 3 characters | faults {}
+shoulder: SHOULDERGAP OK 6/6 arm tracks attached in every frame | faults {}
+armpose: ARMPOSE OK 6 arms | faults {}
+limbroot: LIMBROOT FAIL 3 characters | faults {'ARMLEN': 3}
+propground: PROPGROUND OK 9 props | faults {}
+blcollide: CONTACTS_OK 77 frames
+hipjoin: HIPJOIN OK 3 characters | faults 0
+S24/gates/footlock.log:FOOTLOCK OK 3 planted spans | faults {}
+S24/gates/handjitter.log:HANDJITTER OK 6 arms | faults 0
+SCREEN HEADLAP S24 S24_baker1+S24_baker2 frames 4 from 1865 to 1874 worst 0.16 least 0.15
+SCREENCHECK FAIL faults 4 frames 1799 1875 characters measured 3
+FLAG f1799 pitch -19 roll 7 lens 28 head hidden 
+FLAG f1805 pitch -20 roll -0 lens 28 head hidden 
+FLAG f1811 pitch -20 roll -0 lens 28 head hidden 
+FLAG f1817 pitch -20 roll -0 lens 28 head hidden 
+FLAG f1823 pitch -20 roll -0 lens 28 head hidden 
+FLAG f1829 pitch -20 roll -0 lens 28 head hidden 
+FLAG f1835 pitch -20 roll -0 lens 28 head hidden 
+FLAG f1841 pitch -20 roll -0 lens 28 head hidden 
+FLAG f1847 pitch -20 roll -0 lens 28 head hidden 
+FLAG f1853 pitch -20 roll -0 lens 28 head hidden 
+FLAG f1859 pitch -20 roll -0 lens 28 head hidden 
+FLAG f1865 pitch -16 roll 5 lens 47 head hidden 
+FLAG f1871 pitch -16 roll 5 lens 48 head hidden
+DONE
+SEAMCHECK S24/seam/cam_S24_f1830 PASS 0 []
+SEAMCHECK S24/seam/cam_S24_f1868 PASS 0 []

@@ -19,6 +19,7 @@ s lrcheck $R $B $MO/limbroot.py $J/lrw.json --contacts $CT
 s limbw $R $B code/limbw.py $J/lrw.json $B
 s legstub $R $B $W/8no_new/mockrun/motion/legjoin.py $J/lj2.json --fix $B
 s legfix bash $W/8no_new/mockrun/motion/legfix.sh $B $J/lf.blend; [ -s $J/lf.blend ] && mv $J/lf.blend $B
+s walkink $R $B code/walkink.py $B
 s despike $R $B $H/despike.py $B
 s tarts $R $B code/j78_tart.py $B
 s whip $R $B code/whip.py $B ${J/J8/S25}

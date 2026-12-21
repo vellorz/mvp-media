@@ -1,0 +1,7 @@
+J4 part c v3 (S17-S18, f1211-1356), check list still running at hand-over; results so far:
+coplanar: COPLANAR PASS pairs 0
+attach: ATTACHCHECK PASS 0
+limbcheck_mw: LIMBCHECK PASS characters 18 bad character-frames 0 (step 1)
+limbcheck: LIMBCHECK PASS characters 18 bad character-frames 0 (step 1)
+propground: PROPGROUND OK 16 props | faults {}
+legmatch: LEGMATCH OK 0 faults

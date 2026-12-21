@@ -1,0 +1,42 @@
+J4 part b v3 (S14-S16, f1078-1210), full check list; run before castfix.py, which only adds the collection CHR_S16. NOT RUN: contactcheck with trays, seamcheck, doorbounds, lightleak, setmatch
+limbcheck: LIMBCHECK FAIL characters 8 bad character-frames 48 (step 1)
+limbcheck_mw: LIMBCHECK PASS characters 8 bad character-frames 0 (step 1)
+attach: ATTACHCHECK PASS 0
+coplanar: COPLANAR PASS pairs 0
+legmatch: LEGMATCH OK 0 faults
+propground: PROPGROUND OK 9 props | faults {}
+blcollide: CONTACTS_OK 134 frames
+camprobe: CAMPROBE flags 1
+beatcheck: BEATCHECK PASS 0 faults, 5 beats
+hipjoin: HIPJOIN OK 8 characters | faults 0
+screencheck: SCREENCHECK FAIL faults 405 frames 1078 1210 characters measured 8
+limbcount_1: LIMBCOUNT OK 4/4 characters clean | 0 bad character-frames of 299
+shoulder_1: SHOULDERGAP FAIL 5/8 arm tracks attached in every frame | faults {'GAP': 3}
+limbroot_1: LIMBROOT FAIL 4 characters | faults {'ARMLEN': 1}
+footlock_1: FOOTLOCK FAIL 6 planted spans | faults {'TRAVEL': 1}
+armpose_1: ARMPOSE FAIL 8 arms | faults {'REVELBOW': 23, 'HANDCROSS': 3, 'ROOTMERGE': 17}
+walkstance_1: WALKSTANCE OK 2 walkers | faults 0
+turnsync_1: TURNSYNC PASS frames 299 fail 0
+facealive_1: FACEALIVE PASS MAXRUN 139
+handjitter_1: HANDJITTER OK 8 arms | faults 0
+lipflap_1: LIPFLAP PASS
+talkcheck_1: TALKCHECK OK 0 quotes in range | faults 0
+walkphase_1: WALKPHASE FAIL 1/2 walks pass
+limbcount_2: LIMBCOUNT OK 4/4 characters clean | 0 bad character-frames of 244
+headgap_1: headgap PASS 296 char-frames, worst {'boy': (1099, np.float64(-0.08)), 'monk': (1170, np.float64(-0.102)), 'family1': (1210, np.float64(-0.121))} fails 0
+limbroot_2: LIMBROOT OK 4 characters | faults {}
+shoulder_2: SHOULDERGAP OK 8/8 arm tracks attached in every frame | faults {}
+footlock_2: FOOTLOCK OK 6 planted spans | faults {}
+armpose_2: ARMPOSE OK 8 arms | faults {}
+walkstance_2: WALKSTANCE OK 4 walkers | faults 0
+turnsync_2: TURNSYNC PASS frames 244 fail 0
+facealive_2: FACEALIVE PASS MAXRUN 139
+handjitter_2: HANDJITTER OK 8 arms | faults 0
+lipflap_2: LIPFLAP PASS
+talkcheck_2: TALKCHECK OK 0 quotes in range | faults 0
+walkphase_2: WALKPHASE FAIL 1/4 walks pass
+headgap_2: headgap PASS 240 char-frames, worst {'family2': (1210, np.float64(-0.13)), 'family3': (1209, np.float64(-0.144)), 'family4': (1192, np.float64(-0.186)), 'family5': (1210, np.float64(-0.194))} fails 0
+contact_notray: CONTACTCHECK FAIL character-frames 49
+legjoin: LEGJOIN FAIL 20 characters | faults {'FEET': 1}
+handprop: HANDPROP FAIL {'POP': 1, 'THROUGH': 11, 'SLIP': 8, 'SLIDE': 2, 'SNAPRATE': 1}
+GATES_DONE

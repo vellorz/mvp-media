@@ -20,3 +20,8 @@ screencheck: SCREENCHECK FAIL faults 218 frames 0 466 characters measured 3
 camfollow: camfollow_check: FAIL
 linkfix: LINKCHECK PASS stray members 0 collections 3
 armcap: ARMCAP OK 0 arms without a round end
+
+After the last two steps (23:27Z), on the shipped blend: attachcheck PASS, linkcheck PASS, limbcount OK, armcap OK, shouldergap OK, propground OK.
+armtrace: 83 arm-step events (v1: 190), 1 elbow flip f389 (v1: 4). Before the monk arm pass: seamcheck 6 of 7 frames PASS (f440 FAIL, 2 small dark spots by the crates);
+lightonchar (f125, 180, 300, 435): faces PASS; monk body FAIL in S03 and S05 (lit too evenly, .88/.94), one soldier's floor shadow FAIL in S02.
+Not run: setmatch on the new views, viewcheck (needs a clip), watching the shots in motion.

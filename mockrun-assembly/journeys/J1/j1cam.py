@@ -24,7 +24,7 @@ KEYS = [
  (107, Vector((lock.x - .24, 3.1, lock.z + .10)), 1.75, 24, 'io'),            # back off so his face turns to us
  # Owner 22:30Z: 15 s must not stay on one gate view. Hard cuts round the monk (track K, Rick: 6-11 backgrounds in the first 16 s, none > 7.25 s)
  (108, W(1.02, -50), 3.2, -50, 'cut'), (150, W(1.0, -48), 2.5, -48, 'io'),           # 'a monk was left in the street': houses and street behind him
- (153, Z(m, .95, .10), 3.7, -4, 'cut'), (158, Z(m, .95, .08), 3.6, -4, 'io'), (164, Z(m, .95, .03), 2.5, -1, 'out'), (199, Z(m, .97, .03), 2.3, 0, 'io'),   # the spoon; both soldiers guard the gate behind him, faces to us
+ (153, Z(m, .95, .10), 3.7, -4, 'cut'), (158, Z(m, .95, .08), 3.6, -4, 'io'), (164, Z(m, .95, .03), 3.05, -1, 'out'), (199, Z(m, .97, .03), 2.85, 0, 'io'),   # the spoon; both soldiers guard the gate behind him, faces to us
  (201, Vector((.85, 1.6, 2.7)), 8.6, 6, 'cut'), (260, Vector((1.05, 1.6, 2.5)), 7.8, 9, 'io'),   # 'closed every monastery': wide, sky over the wall, the soldiers march out
  # S03: No / No / No = three snap punch-ins from the town side (gate set d2a1abd7: hill town and sky); room top right for the thought bubbles
  (261, W(1.12, 62, .32), 2.9, 62, 'cut'), (272, W(1.12, 62, .30), 2.75, 62, 'io'),

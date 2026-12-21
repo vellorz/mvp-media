@@ -14,7 +14,7 @@ Fix (--fix): hand folded to Rick's hang (behind-limit BACKLIM, hanging on a 0.85
 Gaussian-smoothed so the old sway survives; elbows re-arced so the noodle keeps its band length (1.19 HW incl. mitten) and bows
 BACK and down. Layering: the near arm lies wholly in front of the torso card (a noodle dipping through
 the card shows as broken strokes) and, on 3/4 and side views (|yaw| >= 45), the far arm (sd 1 facing screen-right, -1 facing left)
-wholly behind it (Rick hides it behind the body); controls slide along their camera rays so the screen pose is kept. Deltas only (keys on _h3/_b3/_b3b), so earlier motion layers stay.
+wholly behind it; on side views (|yaw| >= 75) both arms go behind (owner Dec 21 03:52Z: only the hand past the outline shows) (Rick hides it behind the body); controls slide along their camera rays so the screen pose is kept. Deltas only (keys on _h3/_b3/_b3b), so earlier motion layers stay.
   python bpyrun.py -- X.blend armpose.py OUT.json [--shots S05,S06] [--contacts C.json] [--fix OUT.blend]
   env BACK .40, DROP .70, BOW .04, BACKLIM .12
 """
@@ -42,6 +42,20 @@ def hw_of(c):
     face = next((o for o in c.children_recursive if '_d_' in o.name and o.type == 'MESH'), None)
     return face.dimensions.x * 810 / 1024 if face else .43
 def centre(o): return sum((o.matrix_world @ Vector(v) for v in o.bound_box), Vector()) / 8
+_PF = {}
+def pfrac(o):
+    """painted share of the card's width at the hip row (75 % down the painted height)"""
+    import numpy as np
+    for m in o.data.materials:
+        if m and m.node_tree:
+            for n in m.node_tree.nodes:
+                if n.type == 'TEX_IMAGE' and n.image:
+                    if n.image.name not in _PF:
+                        w, h = n.image.size; A = np.array(n.image.pixels[:], dtype=np.float32).reshape(h, w, 4)[:, :, 3] > .5
+                        ys = np.nonzero(A.any(1))[0]; r = int(ys.min() + .25 * (ys.max() - ys.min())); xs = np.nonzero(A[r])[0]
+                        _PF[n.image.name] = (xs.max() - xs.min() + 1) / w if len(xs) else .5
+                    return _PF[n.image.name]
+    return .5
 def to_ps(o, P):
     pm = (o.parent.matrix_world @ o.matrix_parent_inverse) if o.parent else None
     return (pm.inverted() @ P) if pm else P
@@ -77,8 +91,9 @@ for S, (f0, f1) in sorted(shots.items()):
                 back = F != 0 and not held and u < -BACK and v > -DROP
                 rev = F != 0 and not held and bow > BOW
                 dt = min((centre(o) - cam.matrix_world.translation).dot(-cm.col[2].normalized()) for o in tv)
+                halfw = pfrac(tv[0]) * tv[0].dimensions.x / 2
                 tc = centre(tv[0]); tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
-                rows[f] = dict(F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev)
+                rows[f] = dict(halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev)
             for kind in ('back', 'rev'):
                 bad = sorted(f for f, x in rows.items() if x[kind])
                 if bad:
@@ -97,11 +112,16 @@ if FIX and work:
         for f in fr:                                    # target hand (world) on Rick's hang; untouched frames keep theirs
             x = rows[f]
             if not x['F'] or x['held']: continue
-            if x['u'] >= -BACKLIM: continue
+            side = abs(x['yaw']) >= 75
+            if x['u'] >= -BACKLIM and not side: continue
             # Rick's hang: chord .82 of the noodle (same reach rule as limbroot), at most BACKLIM behind, depth kept small
             C = .82 * (L - x['mitt']); rel = x['H'] - x['A']; Dc = x['R'].cross(x['U']).normalized()
             ru, rv, rd = rel.dot(x['R']) * x['F'], rel.dot(x['U']), rel.dot(Dc)
-            ru2 = -BACKLIM * C; rd2 = max(-.3 * C, min(.3 * C, rd)); rv2 = -math.sqrt(max(0.0, C * C - ru2 * ru2 - rd2 * rd2))
+            ru2 = -BACKLIM * C
+            if side:
+                # side view (owner 03:52Z): arm behind the body, the hand hangs just past the FRONT outline so wrist+hand peek out
+                ru2 = min(.6 * C, (x['tc'] - x['A']).dot(x['R']) * x['F'] + x['halfw'] + .02 * HW)
+            ru2 = ru2; rd2 = max(-.3 * C, min(.3 * C, rd)); rv2 = -math.sqrt(max(0.0, C * C - ru2 * ru2 - rd2 * rd2))
             tgt[f] = x['R'] * (x['F'] * (ru2 - ru)) + x['U'] * (rv2 - rv) + Dc * (rd2 - rd)
         # weight: 1 on turned free frames, eased 4 f toward held / front frames
         hard = [f for f in fr if not rows[f]['F'] or rows[f]['held']]
@@ -141,13 +161,17 @@ if FIX and work:
             # layering vs the torso card (Rick): the near arm lies wholly IN FRONT of the card (no gaps where the noodle dips
             # through it); on 3/4 and side views (|yaw| >= 45) the far arm (sd 1 facing screen-right, -1 facing left) lies wholly
             # BEHIND it. Each control slides along its own camera ray, so the arm keeps its exact screen position.
-            far = abs(x['yaw']) >= 45 and sd == ('1' if x['F'] > 0 else '-1'); nfar[0] += far
+            # owner Dec 21 03:52Z: on a side view BOTH arms sit behind the body; only the wrist/hand that comes out past the
+            # outline shows. On 3/4 views the far arm is behind, the near arm in front.
+            far = abs(x['yaw']) >= 75 or (abs(x['yaw']) >= 45 and sd == ('1' if x['F'] > 0 else '-1')); nfar[0] += far
             cp, tc, tn = x['cp'], x['tc'], x['tn']
+            # clear the card by the noodle's full tube radius too: a tube only 1 cm behind pokes through as a thin sliver
+            n3o = O['%s_n3%s' % (c.name, sd)]; dz_ = DZ + 1.5 * n3o.data.bevel_depth * abs(n3o.matrix_world.to_scale().x)
             for o, P in list(W.items()):
                 r_ = P - cp; dist = r_.length; dr = r_ / dist; den = dr.dot(tn)
                 if abs(den) < 1e-6: continue
                 tpl = (tc - cp).dot(tn) / den
-                nd = max(dist, tpl + DZ) if far else min(dist, tpl - DZ)
+                nd = max(dist, tpl + dz_) if far else min(dist, tpl - dz_)
                 W[o] = cp + dr * (dist + (nd - dist) * wt(f))
             for o, P in W.items():
                 dl = to_ps(o, P) - o.location

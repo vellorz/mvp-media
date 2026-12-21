@@ -316,7 +316,8 @@ s7h = s7['objs']['S06_shopman_h31']; sh0 = s7h.location.copy()
 kloc(s7h, od - 4, sh0 + Vector((0.08, 0, 0.12))); kloc(s7h, od + 7, sh0 + Vector((0.12, 0, 0.14)))   # shorter reach (limbroot arm band 1.0-1.25 HW); kloc(s7h, od + 12, sh0)
 CONTACTS += [{'shot': 'S07', 'char': 'S06_shopman', 'hand': 'h31', 'prop': 'shop_doorR', 'grab': od - 4, 'release': od + 9, 'kind': 'push'}]
 ro7 = s7['root']; s0 = ro7.location.copy()
-s0.z = ground(s0.x, s0.y); s1 = s0 + Vector((0, -1.10, 0)); s1.z = ground(s1.x, s1.y)
+SM_STEP = 1.40   # lead 07:06Z: shop man half a step further forward when the door opens (was 1.10: small, behind the monk)
+s0.z = ground(s0.x, s0.y); s1 = s0 + Vector((0, -SM_STEP, 0)); s1.z = ground(s1.x, s1.y)
 for _f in range(od + 8, od + 19):   # every frame grounded (interior floor -> threshold step), eased forward
     _u = (_f - od - 8) / 10.0; _u = _u * _u * (3 - 2 * _u); _p = s0.lerp(s1, _u); _p.z = max(ground(_p.x, _p.y), min(s0.z, s1.z))
     kloc(ro7, _f, _p, 'LINEAR')
@@ -353,7 +354,7 @@ face_seq(m6, [(a, 'determined'), (a + 6, 'eager'), (wf('walked', a), 'determined
               (f_kn - 2, 'determined'), (f_said + 6, 'eager'), (f_bake, 'proud'), (f_laugh + 6, 'innocent'), (f_laugh + 30, 'grin')], b)
 
 ts = bpy.data.objects.new('S07_twoshot', None); bpy.data.collections['CHR_S06'].objects.link(ts)
-_mid = (rd + (s0 + Vector((0, -1.10, 0)))) * 0.5
+_mid = (rd + (s0 + Vector((0, -SM_STEP, 0)))) * 0.5
 kloc(ts, 536, rd + Vector((0, 0, 1.0))); kloc(ts, 556, _mid + Vector((0, 0, 1.0))); kloc(ts, 580, _mid + Vector((0.03, 0, 1.0)))
 # J2 base camera = Rick "pop" framing (K camera_plan framing block, INFERRED, warn-only): low (0.5 m), 20 mm, 35 deg off the
 # facade on the side the monk walks toward, slight up-tilt, hero ~0.36 of frame height at the door (Rick median .38)

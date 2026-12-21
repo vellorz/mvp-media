@@ -22,7 +22,7 @@ OUTJ = a[0]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 SHOTS = set(filter(None, (arg('--shots', '') or '').split(','))); FIX = arg('--fix')
 E = os.environ.get; TOL, INSET, JMP, EASE = float(E('TOL', .03)), float(E('INSET', .08)), float(E('JMP', .25)), int(E('EASE', 2))
-FRACS = [float(x) for x in E('FRACS', '.12,.21,.46').split(',')]   # Rick root inset as a share of body width: front, 3/4, side
+FRACS = [float(x) for x in E('FRACS', '0,0,.46').split(',')]   # front and 3/4: only INSET HW inside the outline (T010: roots at .47-.49 of the width); side .46
 O = bpy.data.objects; sc = bpy.context.scene
 shots = json.loads(sc['shots']) if isinstance(sc.get('shots'), str) else sc.get('shots')
 shots = {s['id'] if isinstance(s, dict) else s[0]: s for s in shots} if isinstance(shots, list) else dict(shots)

@@ -80,13 +80,16 @@ def schedule(line, seed=''):
     last2 = []
     k = 0
     stressed = {f for a, b, s in ws if s for f in range(a, b + 1)}
+    la, lb, ls = ws[-1]
+    hold0 = la if ls and 9 <= lb - la + 1 <= 24 and la > f_open else 10 ** 9
     for pi, (a, b, s) in enumerate(ph):
         f = max(a, f_open) if pi == 0 else a
         while f <= b:
-            step = 3 if h(seed, line.get('ch'), f) % 4 == 0 else 2       # 2,2,2,3 -> mean 2.25 f (Rick median)
+            step = (3, 4, 4, 5, 5, 6)[h(seed, line.get('ch'), f) % 6]   # Q16: ~6 changes/s, holds 2-10 f, median ~4
+            if f >= hold0: step = b - f + 1                                 # Q16: the stressed last word is held 0.4-0.7 s
             choice = [m for m in OPEN if m not in last2] or OPEN
             m = choice[h(seed, line.get('ch'), f, k) % len(choice)]
-            if f in stressed and k % 3 == 0 and 'D' in choice: m = 'D'            # open wide on the stressed word onset
+            if (f in stressed and k % 3 == 0 or f >= hold0) and 'D' in choice: m = 'D'   # open wide on the stressed word onset
             for g in range(f, min(f + step, b + 1)):
                 out[g] = m + ('+b' if g in stressed else '')
             last2 = (last2 + [m])[-2:]; k += 1; f += step

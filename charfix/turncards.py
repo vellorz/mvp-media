@@ -369,6 +369,10 @@ def split_flush(card, cy, back=None, hair0=None, neutral=None):
     sm = inner & (ref[..., 3] > 200) & (rr.min(2) > 170)
     SK = np.median(rr[sm], 0).astype(int) if sm.sum() > 1000 else np.array(SKIN)
     hair = hair0 if hair0 is not None else np.zeros(card.shape[:2], bool)   # the neutral card's hair is never a flush
+    HC = np.median(ref[..., :3][hair].astype(int), 0) if hair.sum() > 500 else np.array([0, 0, 0])
+    # hair_info also lumps faint cheek shading lines into 'hair'; only hair-coloured pixels are hair here, else a
+    # flush along such a line is never lifted and the turn drags it across the 3/4 face (boyL rage)
+    if hair.sum() > 500: hair = hair & (np.abs(ref[..., :3].astype(int) - HC).sum(2) < 150)
     hair = cv2.dilate(hair.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
     sat = cv2.cvtColor(np.ascontiguousarray(card[..., :3]), cv2.COLOR_RGB2HSV)[..., 1]
     col = inner & ~hair & (card[..., 3] > 200) & (lum >= 110) & (np.abs(rgb - SK).sum(2) > 25) & \
@@ -382,18 +386,47 @@ def split_flush(card, cy, back=None, hair0=None, neutral=None):
     inkish = cv2.dilate((lum < 110).astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
     col_field = col & ~inkish                            # flush samples away from ink edges (no brown/ink bleed)
     clean = card.copy(); clean[col, :3] = back[col, :3] if back is not None else SK   # back = featureless shaded disc
+    # what is left of the tint (its pale fade under a hat brim, the antialiased rim next to the outline) is shifted
+    # back to skin by its own tint strength, else it turns into stray light lines on 3/4 and profile (boyL rage)
+    hsv = cv2.cvtColor(np.ascontiguousarray(card[..., :3]), cv2.COLOR_RGB2HSV).astype(int)
+    F = np.median(rgb[col], 0).astype(int)
+    fh, fs = int(np.median(hsv[..., 0][col])), max(1, int(np.median(hsv[..., 1][col])))
+    dh = np.abs(hsv[..., 0] - fh); dh = np.minimum(dh, 180 - dh)
+    rest = ell_mask(card.shape, CX, cy, RX_IN + 16, RY_IN + 16) & ~hair & ~col & near & (card[..., 3] > 0) & \
+           (dh < 14) & (hsv[..., 1] > 12)
+    w = np.clip(hsv[..., 1] / fs, 0, 1)[rest][:, None]
+    sh = (SK - F)[None, :] * w * (rgb[rest].mean(1, keepdims=True) / max(1, F.mean()))
+    clean[rest, :3] = np.clip(rgb[rest] + sh, 0, 255).astype(np.uint8)
     # the open, unflushed skin (largest skin area) stays skin; features inside the flush (eyes, mouth) are inpainted
     skin = inner & ~col & (np.abs(rgb - SK).sum(2) < 30)
     n, lab, st, _ = cv2.connectedComponentsWithStats(skin.astype(np.uint8), 4)
     open_skin = (lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))) if n > 1 else skin
+    # a face-wide flush (boyL rage: the whole face) is tinted everywhere: the field is laid in FRONT coordinates on a
+    # turned face, so any skin gap in it (the thin rim, the fade under a brim) showed up as light streaks on 3/4/profile
+    full = col.sum() > 0.5 * (inner & ~hair).sum() and float(rgb[col].std(0).mean()) < 18   # one even wash (boyL rage)
+    if full:
+        # the turn treats anything that differs from the back disc as a feature; a lavender rim sliver left in the
+        # clean card was dragged across the 3/4 face as a line. Keep only the inked features (with the whites they
+        # enclose: teeth, eye shines); every other face pixel is the back disc.
+        dark = (lum < 110) & ell_mask(card.shape, CX, cy, RX_IN - 24, RY_IN - 24) & ~hair
+        dark = cv2.dilate(dark.astype(np.uint8), np.ones((5, 5), np.uint8))
+        cs, _ = cv2.findContours(dark, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        feat = np.zeros_like(dark); cv2.drawContours(feat, cs, -1, 1, -1)
+        face = inner & ~hair & ~(feat > 0) & (card[..., 3] > 200)
+        if back is not None: clean[face, :3] = back[face, :3]
+    if full: open_skin = np.zeros_like(open_skin)
     holes = (inner & ~col_field & ~open_skin).astype(np.uint8) * 255
     field = cv2.inpaint(np.ascontiguousarray(card[..., :3]), holes, 9, cv2.INPAINT_TELEA)
     field = cv2.medianBlur(field, 31)                    # a tint field has no small structure (no moustache/brow ghosts)
-    field[~inner | open_skin] = SK
+    field[open_skin] = SK
+    field[~inner] = SK
     def tint(im):
         im = im.copy()
         d = np.abs(im[..., :3].astype(int) - SK).sum(2)
-        hair_t = cv2.dilate(hair_info(im, cy)[0].astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        # hair = the turned hair mass in the character's own hair colour (light construction streaks the k-means
+        # lumps into 'hair' on a tinted turn must still take the tint - boyL rage)
+        hm = hair_info(im, cy)[0] & (np.abs(im[..., :3].astype(int) - HC).sum(2) < 120)
+        hair_t = cv2.dilate(hm.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
         # everything light on the face takes the tint (skin and the faint halo a moved moustache leaves), not hair/ink
         sk = inner & ~hair_t & (im[..., :3].astype(int).mean(2) >= 110) & (im[..., 3] > 200)
         # whites enclosed by ink (teeth cells, eye whites) keep their white; open skin (incl. a stray white left where
@@ -403,7 +436,25 @@ def split_flush(card, cy, back=None, hair0=None, neutral=None):
             big = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
             ink = cv2.dilate((im[..., :3].astype(int).mean(2) < 110).astype(np.uint8), np.ones((15, 15), np.uint8)) > 0
             white = (im[..., :3].min(2) >= 247) & (d > 12) & ink        # teeth cells / eye shines sit next to ink
+            # ... and are ENCLOSED by ink; a white sliver between an outline and the skin is a turn streak, not teeth
+            dk = im[..., :3].astype(int).mean(2) < 110
+            nw, lw, sw, _ = cv2.connectedComponentsWithStats(white.astype(np.uint8), 8)
+            for i in range(1, nw):
+                x0, y0, ww, hh = sw[i, :4]
+                cm = lw[max(0, y0 - 3):y0 + hh + 3, max(0, x0 - 3):x0 + ww + 3] == i
+                ring = (cv2.dilate(cm.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0) & ~cm
+                if dk[max(0, y0 - 3):y0 + hh + 3, max(0, x0 - 3):x0 + ww + 3][ring].mean() < 0.6:
+                    white[lw == i] = False
             sk = ((lab == big) | sk) & ~white
+        if full:   # an even wash: every light non-hair pixel takes the wash, shaded by its own lightness
+            g = im[..., :3].astype(int).mean(2)
+            sk = sk | (inner & ~hair_t & (im[..., 3] > 200) & (g >= 110) & (im[..., :3].max(2) - im[..., :3].min(2) < 40))
+            if n > 1: sk &= ~white
+            # flat wash (Rick faces are flat); only real shading near the outline (darker than 190) stays darker,
+            # so faint light construction streaks of the turn vanish instead of showing as lines
+            sc = np.clip(g[sk] / 190.0, 0, 1)[:, None]
+            im[sk, :3] = np.clip(F[None, :] * sc, 0, 255).astype(np.uint8)
+            return im
         im[sk, :3] = field[sk]
         return im
     return clean, tint

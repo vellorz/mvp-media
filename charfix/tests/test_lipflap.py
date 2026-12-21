@@ -19,9 +19,23 @@ def tl_from(shapes, f0=560, f1=600, key='neutral'):
 
 
 def test_rick_numbers_pass():
-    # Rick #10 f562-667 / FM1: a new shape every 2-3 f (median 2.25), 5 shapes, closed after the line
-    seq = 'DDLLOTTPPDDOOLL'; shapes = {568 + i: c for i, c in enumerate(seq)}
+    # Rick #35 "Are you insane?" (Q16): 7 changes in 1.0 s, holds 2-10 f; here a 13 f line, ~6 changes/s
+    seq = 'DDDDLLLOOOOTTTPP'; shapes = {568 + i: c for i, c in enumerate(seq)}
     assert LC.judge(tl_from(shapes), Q)['verdict'] == 'PASS'
+
+
+def test_rick_held_last_word_passes():
+    # Rick #22 (Q16): 12 changes in 1.9 s, last word held as one shape ~0.6 s
+    line = dict(ch='monk', text='Are we fighting them or grating cheese?',
+                words=[[313, 318, False], [319, 322, False], [323, 330, False], [331, 334, False], [335, 337, False],
+                       [338, 347, False], [348, 368, True]])
+    runs = [('D', 4), ('O', 5), ('T', 3), ('L', 6), ('P', 4), ('D', 5), ('C', 3), ('O', 4), ('L', 3), ('T', 18)]
+    shapes, f = {}, 315
+    for c, n in runs:
+        for g in range(f, f + n): shapes[g] = c
+        f += n
+    rep = LC.judge(tl_from(shapes, 300, 380), dict(fps=30, lines=[line]))
+    assert rep['verdict'] == 'PASS', rep
 
 
 def test_shut_mouth_fails():
@@ -31,11 +45,12 @@ def test_shut_mouth_fails():
 
 def test_pingpong_and_slow_fail():
     assert LC.judge(tl_from({568 + i: 'DL'[i % 2] for i in range(13)}), Q)['verdict'] == 'FAIL'
-    assert LC.judge(tl_from({568 + i: 'DDDDDDDLLLLLLL'[i] for i in range(13)}), Q)['verdict'] == 'FAIL'
+    assert LC.judge(tl_from({568 + i: 'DDDDDDDDDDDLLLL'[i] for i in range(15)}), Q)['verdict'] == 'FAIL'
+    assert LC.judge(tl_from({568 + i: 'DDOOTTLLPPDDOOTT'[i] for i in range(16)}), Q)['verdict'] == 'FAIL'   # 2 f flicker
 
 
 def test_talk_outside_quote_fails():
-    shapes = {568 + i: c for i, c in enumerate('DDLLOTTPPDDOOLL')}
+    shapes = {568 + i: c for i, c in enumerate('DDDDLLLOOOOTTTPP')}
     shapes[590] = 'D'; shapes[591] = 'O'
     assert LC.judge(tl_from(shapes), Q)['verdict'] == 'FAIL'
 

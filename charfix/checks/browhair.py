@@ -39,6 +39,9 @@ def hair_mask(a, cy):
     rim = inner & ~T.ell_mask(a.shape, T.CX, cy, T.RX_IN - 40, T.RY_IN - 40)   # hair always reaches the head outline
     dark = rgb.mean(2) < 90
     ink_near = cv2.dilate(dark.astype(np.uint8), np.ones((15, 15), np.uint8)) > 0   # Rick hair has an ink edge
+    bm = brow_mask(a, cy)
+    bm_below = np.zeros_like(bm); bm_below[40:] = bm[:-40]           # skin 0.05 HW under the brows
+    bm_below &= ~cv2.dilate((rgb.mean(2) < 110).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)
     for k in range(len(cen)):
         if cen[k].mean() < 90: continue                                     # ink itself is not hair fill
         seg = np.zeros(a.shape[:2], np.uint8); seg[ys[lab_all == k], xs[lab_all == k]] = 1
@@ -49,6 +52,8 @@ def hair_mask(a, cy):
             if not (st[i, 4] > 15000 and (rim & c).any()): continue         # not a brow, eye ring, glasses or mouth
             if st[i, 1] + st[i, 3] / 2 > cy - 0.15 * T.RY_IN and st[i, 1] > cy - 0.70 * T.RY_IN:
                 continue                     # a lower-face colour flush (rage), not hair: hair starts at the crown
+            if bm_below.sum() and (c & bm_below).sum() > 0.3 * bm_below.sum():
+                continue                     # a face-wide wash (boyL rage_red): it fills the skin right under the brows
             cs, _ = cv2.findContours(c.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
             ol = np.zeros(c.shape, np.uint8); cv2.drawContours(ol, cs, -1, 1, 3)
             edge = (ol > 0) & ~rim
@@ -76,13 +81,31 @@ def brow_mask(a, cy):
     return out
 
 
+def brows(a, cy, hm):
+    """brow candidates that are brows, not ink strands/edges of the hair itself: a brow has bare skin under it (a hair
+    strand line or the fringe's own edge has hair fill under it or around it)."""
+    bm = brow_mask(a, cy)
+    hf = cv2.dilate(hm.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    light = (a[..., :3].astype(int).mean(2) >= 150) & (a[..., 3] > 200) & ~hf
+    n, lab, st, _ = cv2.connectedComponentsWithStats(bm.astype(np.uint8), 8)
+    out = np.zeros_like(bm)
+    for i in range(1, n):
+        m = lab == i
+        if (m & hf).sum() > 0.5 * m.sum(): continue            # lies in the hair: a strand line, not a brow
+        sh = np.zeros_like(m); sh[10:] = m[:-10]; sh &= ~m      # 10 px under the stroke
+        if sh.sum() and light[sh].mean() < 0.5: continue        # no skin under it
+        out |= m
+    return out
+
+
 def gap_hw(a, cy):
     hm = hair_mask(a, cy)
     if hm.sum() == 0: return None
     zone = cv2.dilate(hm.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))) > 0
-    bm = brow_mask(a, cy) & ~zone
+    ball = brows(a, cy, hm)
+    bm = ball & ~zone
     if bm.sum() == 0:
-        if (brow_mask(a, cy) & zone).any(): return 0.0      # a brow inside the hair edge
+        if (ball & zone).any(): return 0.0      # a brow inside the hair edge
         return None
     dist = cv2.distanceTransform((~zone).astype(np.uint8), cv2.DIST_L2, 5)
     return float(dist[bm].min()) / HEADW

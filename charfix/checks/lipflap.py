@@ -2,12 +2,13 @@
 # For every quoted/reported line in QUOTES (lipplan.py output) and every on-screen character playing that role, over the line window
 # (first word +2 f .. last word end) on frames where his face is visible:
 #   1 coverage   talk mouths (+t<M> drawings) on >= 70 % of the window          (Rick: lips move on quoted and reported lines)
-#   2 rate       median run of one mouth shape 1.5-4 f, no open shape held > 6 f (Rick: median 2.25 f, range 1.5-4, 26 runs)
+#   2 rate       4.5-7.5 mouth changes/s on lines >= 0.4 s, median run 3-6 f, no shape held > 10 f except the last word
+#                (<= 21 f)   (Q16 Dec 21, frame-measured on Rick #22/#35: ~6 changes/s, holds 2-10 f median ~4, last word held 0.4-0.7 s)
 #   3 variety    >= 4 different shapes on lines >= 1 s, >= 2 on shorter lines    (Rick: 4-6 shapes)
 #   4 no A-B-A-B ping-pong                                                       (FM1 R2)
 #   5 same face  the expression under the mouth (<key> before +t) does not change inside a word (rule 575: only the mouth moves)
 #   6 quiet      no talk mouth more than 6 f outside every line                  (Rick: the narrator is never lip-synced)
-# Rule 698: tests/test_lipflap.py builds a timeline from Rick's measured numbers (2.25 f median, 4-6 shapes) -> PASS, and the
+# Rule 698: tests/test_lipflap.py builds a timeline from Rick's measured #22 line (12 changes in 1.9 s, held last word) -> PASS, and the
 # owner's fault (quoted line, mouth shut) -> FAIL.
 #   blender -b X.blend -P checks/lipflap.py -- QUOTES.json [REPORT.json]     env SHOTS
 #   python3 checks/lipflap.py TIMELINE.json QUOTES.json [REPORT.json]          (TIMELINE {ch: {frame: drawing_or_null}})
@@ -54,8 +55,18 @@ def judge(tl, Q):
             need = 4 if dur >= 1.0 else 2
             why = []
             if cov < 0.70: why.append('mouth moves on %.0f %% of the line (< 70 %%)' % (100 * cov))
-            if oruns and not (1.5 <= median(oruns) <= 4): why.append('median shape run %.1f f (Rick 1.5-4)' % median(oruns))
-            if oruns and max(oruns) > 6: why.append('a mouth shape held %d f' % max(oruns))
+            lastw = max(w[0] for w in line['words'])
+            fps = Q.get('fps', 30)
+            inner = [r for r in runs[1:-1]]                    # first/last run are cut by the window edges
+            if oruns and not (3 <= median(oruns) <= 6): why.append('median shape run %.1f f (Rick 3-6)' % median(oruns))
+            for s_, n_, e_ in runs:
+                if s_ and s_ != 'C' and n_ > (21 if e_ >= lastw else 10): why.append('a mouth shape held %d f' % n_); break
+            if dur >= 0.4 and len(seen) == f1 - f0 + 1:
+                lw = [w for w in line['words'] if w[0] == lastw][0]
+                held = max((n_ for s_, n_, e_ in runs if e_ >= lastw and n_ > 10), default=0)
+                span = (f1 - f0 + 1 - held) / fps
+                rate = (len(runs) - 1 - (1 if held else 0)) / span if span > 0.2 else 6
+                if not (4.5 <= rate <= 7.5): why.append('%.1f mouth changes/s (Rick 4.5-7.5)' % rate)
             if len(set(talk)) < need: why.append('%d shapes (< %d)' % (len(set(talk)), need))
             if pingpong: why.append('A-B-A-B mouth ping-pong')
             if len(keys) > 2: why.append('expression changes under the talking mouth: %s' % sorted(keys))

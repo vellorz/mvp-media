@@ -45,6 +45,14 @@ def setimg(o, im):
             if n.type == 'TEX_IMAGE': n.image = im
 
 
+def join(c, o, t):
+    """t goes into c with o's light-link state: one plain 'include' member in an exclude list turns that light off for the whole set"""
+    c.objects.link(t); L = c.collection_objects if hasattr(c, 'collection_objects') else ()
+    names = [x.name for x in c.objects]; src, dst = names.index(o.name), names.index(t.name)
+    if len(L) == len(names):
+        for k in ('link_state',): setattr(L[dst].light_linking, k, getattr(L[src].light_linking, k))
+
+
 def runs(fr):
     out = []
     for f in fr:
@@ -89,7 +97,7 @@ for r in sorted(chars, key=lambda r: (r.name not in PLAN, r.name)):
             if i:
                 t = o.copy(); t.data = o.data.copy(); t.name = f'{ch}_body_blegs_st{i}{suf}'
                 if o.animation_data and o.animation_data.action: t.animation_data.action = o.animation_data.action.copy()
-                for c in o.users_collection: c.objects.link(t)
+                for c in o.users_collection: join(c, o, t)
             t['stance_new'] = i; setimg(t, card(kind, *k)); keep = sorted(shown & set(fr))
             ad = t.animation_data
             if ad and ad.action:

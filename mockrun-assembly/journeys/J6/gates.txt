@@ -1,5 +1,5 @@
-limbcheck: LIMBCHECK PASS characters 1 bad character-frames 0 (step 1)
 coplanar_pc: COPLANAR PASS pairs 0
+limbcheck: LIMBCHECK PASS characters 1 bad character-frames 0 (step 1)
 contact: CONTACTCHECK PASS character-frames 0
 attach: ATTACHCHECK PASS 0
 limbcount: LIMBCOUNT OK 1/1 characters clean | 0 bad character-frames of 76

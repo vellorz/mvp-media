@@ -1,9 +1,9 @@
 coplanar_pc: COPLANAR PASS pairs 0
 limbcheck: LIMBCHECK PASS characters 1 bad character-frames 0 (step 1)
 contact: CONTACTCHECK PASS character-frames 0
-legjoin: LEGJOIN OK 1 characters | faults {}
-limbcount: LIMBCOUNT OK 1/1 characters clean | 0 bad character-frames of 139
 attach: ATTACHCHECK PASS 0
+limbcount: LIMBCOUNT OK 1/1 characters clean | 0 bad character-frames of 139
+legjoin: LEGJOIN OK 1 characters | faults {}
 shoulder: SHOULDERGAP OK 2/2 arm tracks attached in every frame | faults {}
 armpose: ARMPOSE OK 2 arms | faults {}
 limbroot: LIMBROOT OK 1 characters | faults {}

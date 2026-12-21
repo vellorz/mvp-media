@@ -64,7 +64,10 @@ EOF
 step rickframe  $RUN $B $WD/rf.py
 cat > $WD/cam.py <<EOF
 import bpy, sys, json; sys.path.insert(0, '$K'); import camfollow
-camfollow.apply_plan(json.load(open('$CP'))); bpy.ops.wm.save_as_mainfile(filepath='$B'); print('CAMFOLLOW_APPLIED')
+plan = json.load(open('$CP'))
+if plan.get('beat_mode'):   # beats own the framing; chain/follow offsets are held to the camera's last frame and drift the face out of frame
+    for s in plan['shots']: s.update(chain=False, follow=[], nochain=[])
+camfollow.apply_plan(plan); bpy.ops.wm.save_as_mainfile(filepath='$B'); print('CAMFOLLOW_APPLIED')
 EOF
 step camfollow  $RUN $B $WD/cam.py
 # beat plans: slow lens push over each beat, straight after camfollow (its chain/follow offsets drift heads off-frame)

@@ -4,6 +4,9 @@ Two per-frame checks with fixes, for every visible standing character (leg CARD 
   FEET   the drawn soles (lowest opaque row of the leg card) must sit ON the surface below them (scene ray cast straight down from
          above each foot, own character/shadow/fx ignored): sunk > TOLF HW or floating > TOLF HW fails. Fix: key _whole z per frame so
          the soles rest on the highest surface under the feet (a step, a kerb, a rug), eased over EASE f where the ground changes.
+  WALKFEET  walk legs (walkrig _wleg+-1F foot bars), EACH foot on its own surface: a planted foot (ankle still < .005 HW/f) must rest
+         on the surface under it (sunk or floating > TOLF HW fails), a swinging foot must never be inside a surface (stairs, steps,
+         kerbs: owner Dec 21 01:35Z). Fix: re-run walkrig (STAIRS=1, default) which lands each foot on the ground under it.
   STUB   the torso card's bottom must be the smooth bean outline: tabs hanging below it (leg-top stubs painted into the card art)
          read as a loose piece of body. Found per card image by a grey closing of the hem profile; a tab deeper than TOLS HW fails.
          Fix: redraw a smooth bean bottom (curve fitted to the hem outside the tabs, ink at its measured width) in the card image (packed copy; the library PNG is untouched).
@@ -147,8 +150,31 @@ for S, (f0, f1) in sorted(shots.items()):
                 r['feet_bad'] += 1
                 if abs(sink) > abs(r['feet_worst']): r['feet_worst'] = round(sink / HW, 3); r['feet_at'] = f
                 zfix.setdefault(c.name, {})[f] = -sink
+# WALKFEET: every walk-leg foot bar, each foot on its own surface
+for S, (f0, f1) in sorted(shots.items()):
+    if SHOTS and S not in SHOTS: continue
+    for fo in [o for o in O if re.match(S + r'_[^_]+_wleg[+-]1F$', o.name)]:
+        cn = fo.name.rsplit('_wleg', 1)[0]; c = O.get(cn)
+        face = next((o for o in c.children_recursive if '_d_' in o.name and o.type == 'MESH'), None) if c else None
+        HW = face.dimensions.x * 810 / 1024 if face else .43; rad = fo.data.bevel_depth * fo.matrix_world.to_scale().x
+        r = res['rows'].setdefault(fo.name, dict(frames=0, planted_bad=0, swing_in=0, worst=0.0)); prev = None
+        for f in range(f0, f1 + 1):
+            sc.frame_set(f)
+            if fo.hide_render: prev = None; continue
+            pts = [fo.matrix_world @ Vector(p.co[:3]) for p in fo.data.splines[0].points]
+            low = min(p.z for p in pts) - rad; mid = (pts[0] + pts[-1]) / 2
+            g = ground_below(mid, cn)
+            if g is None: prev = pts[0]; continue
+            r['frames'] += 1; e = (low - g) / HW
+            planted = prev is not None and (pts[0] - prev).length / HW < .005
+            if planted and abs(e) > TOLF or (not planted and e < -TOLF):
+                k = 'planted_bad' if planted else 'swing_in'; r[k] += 1
+                if abs(e) > abs(r['worst']): r['worst'] = round(e, 3); r['at'] = f
+            prev = pts[0]
+        if r['planted_bad'] or r['swing_in']:
+            res['faults'].append(dict(kind='WALKFEET', ch=fo.name, f=r.get('at'), val=r['worst'], what='foot %s by %.3f HW (planted off-surface %d f, swing inside a surface %d f) at f%s' % ('sunk' if r['worst'] < 0 else 'floating', abs(r['worst']), r['planted_bad'], r['swing_in'], r.get('at'))))
 for k, r in res['rows'].items():
-    if r['feet_bad']: res['faults'].append(dict(kind='FEET', ch=k, f=r.get('feet_at'), val=r['feet_worst'], what='soles %s by %.3f HW (%d frames)' % ('sunk' if r['feet_worst'] < 0 else 'floating', abs(r['feet_worst']), r['feet_bad'])))
+    if r.get('feet_bad'): res['faults'].append(dict(kind='FEET', ch=k, f=r.get('feet_at'), val=r['feet_worst'], what='soles %s by %.3f HW (%d frames)' % ('sunk' if r['feet_worst'] < 0 else 'floating', abs(r['feet_worst']), r['feet_bad'])))
 kinds = {}
 for x in res['faults']: kinds[x['kind']] = kinds.get(x['kind'], 0) + 1
 print('LEGJOIN %s %d characters | faults %s' % ('OK' if not kinds else 'FAIL', len(res['rows']), kinds))

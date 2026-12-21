@@ -30,6 +30,7 @@ def _lin(fc, f, v):   # Blender 4.2: keyframe_points.insert can return None (Rey
 def kv(s): return {k: float(v) for k, v in (x.split(':') for x in s.split(','))}
 PER = kv(E('P', 'st:12,nm:10,br:8')); BOBA = kv(E('BOB', 'st:.12,nm:.18,br:.22')); LIFT = kv(E('LIFT', 'st:.45,nm:.7,br:1.0'))
 # LEGL Dec 20: legs 1.25 HW (rule 336 1.20-1.30; track C measured ours 1.09 = 12 % short)
+STAIRS = E('STAIRS', '1') != '0'
 LEGL = float(E('LEGL', 1.25)); LEGR = float(E('LEGR', .04)); FOOTL = float(E('FOOTL', .25)); FARGREY = float(E('FARGREY', .12))
 # VARIATION (owner Dec 15: no fixed pattern, natural like Rick): every walk gets its own profile from (a) a per-character+span seed,
 # (b) build (body width vs head, kids), (c) MOOD env "S11_postman:hurry,S04_sailor:tired" (hurry/tired/sneaky/proud/happy/sad), and
@@ -95,6 +96,17 @@ def hem_z_local(card):
     if not len(rows): return None
     bb = card.bound_box; z0 = min(v[2] for v in bb); z1 = max(v[2] for v in bb)
     return z0 + (z1 - z0) * (rows.min() / h)
+def ground_at(p, own, top):
+    """highest upward-facing surface under p (x,y), searching down from z=top; own character, shadows and fx ignored (stairs, kerbs,
+    steps: owner Dec 21 01:35Z 'the higher foot is properly placed on the elevated surface ... no feet glitching through a step')"""
+    dg = bpy.context.evaluated_depsgraph_get(); o = Vector((p.x, p.y, top))
+    for _ in range(10):
+        ok, loc, nrm, idx, ob, mw = bpy.context.scene.ray_cast(dg, o, Vector((0, 0, -1)))
+        if not ok: return None
+        n = ob.name
+        if nrm.z > .7 and not (n.startswith(own) or re.search(r'shadow|_SHW|^fx_|^CS_|dust|leaves|mote|glow|haze|light|_wleg', n, re.I)): return loc.z
+        o = loc - Vector((0, 0, .001))
+    return None
 def make_leg(name, mat, coll, R):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = R; cu.bevel_resolution = 4; cu.use_fill_caps = True
     sp = cu.splines.new('NURBS'); sp.points.add(2); sp.order_u = 3; sp.use_endpoint_u = True; cu.resolution_u = 10
@@ -267,25 +279,56 @@ if E('WALKRIG', '1') != '0':
                 def hipg(f, lg):
                     h = hips[f] + lat * (lg * HIPX); g = h.copy(); g.z = floorz; return h, g
                 lift = LIFT[gait] * min(1.0, max(.35, (v_ / HW) / .12)) * float(E('LIFTK', .6)) * PR['lift']   # Rick: brisk .12 HW/f kicks .6 L (#07), normal .10 HW/f ~.15-.35 L (#24, #12)
+                LAND = {}
                 for lg, ph0 in ((+1, 0), (-1, P)):
                     # contacts of this leg: w0 + ph0 + 2kP (and one before the span so the first frames have a planted foot)
                     cons = [w0 + ph0 + 2 * k * P for k in range(-1, (len(frames) // (2 * P)) + 3)]
                     land = {}; LJ = {c: 1 + PR['jit_lift'] * RN.uniform(-1, 1) for c in cons}
                     for c in cons:
                         cf = max(w0, min(w1, c)); h, g = hipg(cf, lg); land[c] = g + tdir * ((PR['lead'] + PR['jit_land'] * RN.uniform(-1, 1)) * L) + tdir * ((c - cf) * (D / max(1, n_)))
+                        gz = ground_at(land[c], ch, hips[cf].z - .1 * HW) if STAIRS else None
+                        land[c].z = gz if gz is not None else floorz            # each foot lands ON the surface under it (steps)
+                    LAND[lg] = (cons, land, LJ)
+                # body rides the steps: hips follow the ground under the planted foot (the higher one in double support), eased
+                rz = {}; last_ = floorz
+                for f in frames:
+                    zs = [LAND[q][1][max(x for x in LAND[q][0] if x <= f)].z for q in (+1, -1) if f - max(x for x in LAND[q][0] if x <= f) < P]
+                    last_ = max(zs) if zs else last_; rz[f] = last_
+                fl = sorted(frames); sm = {f: sum(rz[g] for g in fl[max(0, i - 3):i + 4]) / len(fl[max(0, i - 3):i + 4]) for i, f in enumerate(fl)}
+                if any(abs(sm[f] - floorz) > .02 * HW for f in fl):
+                    Wh = O[ch + '_whole']; swz = Wh.parent.matrix_world.to_scale().z if Wh.parent else 1.0
+                    if not Wh.animation_data: Wh.animation_data_create()
+                    Aw = Wh.animation_data.action or bpy.data.actions.new(Wh.name + 'Action'); Wh.animation_data.action = Aw
+                    fz = Aw.fcurves.find('location', index=2); base_ = {f: (fz.evaluate(f) if fz and len(fz.keyframe_points) else Wh.location.z) for f in fl}
+                    fz = fz or Aw.fcurves.new('location', index=2)
+                    for f in fl:
+                        dz = sm[f] - floorz; k_ = fz.keyframe_points.insert(f, base_[f] + dz / swz, options={'FAST'}); k_.interpolation = 'LINEAR'
+                        hips[f] = hips[f] + Vector((0, 0, dz))
+                    fz.update(); print('WALKRIG', ch, 'STEPS: body rides %.3f..%.3f m over the walk' % (min(sm.values()) - floorz, max(sm.values()) - floorz))
+                for lg in (+1, -1):
+                    cons, land, LJ = LAND[lg]
                     ob, fo = legs[lg]
                     for f in frames:
                         h, g = hipg(f, lg)
                         c = max(x for x in cons if x <= f)            # last contact of this leg
                         if f - c < P:                                  # stance: planted
-                            ank = land[c].copy(); ank.z = floorz + LEGR * HW; sw = None
+                            ank = land[c].copy(); ank.z = land[c].z + LEGR * HW; sw = None
                         else:                                          # swing from lift-off (c+P) to next contact (c+2P)
                             u = (f - (c + P)) / float(P); nxt = c + 2 * P
                             lo = land[c]; ln = land[nxt]
                             gl = g + tdir * (XT[0] * L); gn = g + tdir * (XT[-1] * L)
                             base = g + tdir * (tab(XT, u) * L)
                             corr = (lo - (gl)) * (1 - u) + (ln - gn) * u; corr.z = 0
-                            ank = base + corr; ank.z = floorz + LEGR * HW + tab(HT, u) * L * lift * LJ[c]; sw = u
+                            zl = land[c].z + (land[nxt].z - land[c].z) * (u * u * (3 - 2 * u))   # lift-off ground -> landing ground
+                            ank = base + corr; ank.z = zl + LEGR * HW + tab(HT, u) * L * lift * LJ[c]; sw = u
+                            if STAIRS:                                 # swing foot (heel AND the hanging toe) clears any step edge under it
+                                tl_ = math.radians(min(85, 70 * PR['kick'])) * math.sin(math.pi * min(1, u / .7)) - (math.radians(15) if u > .85 else 0)
+                                toe_ = ank + tdir * (FOOTL * HW * math.cos(tl_)) - Vector((0, 0, FOOTL * HW * math.sin(tl_)))
+                                need = 0.0
+                                for q_, rad_ in ((ank, LEGR * HW), (toe_, LEGR * HW * 1.15), ((ank + toe_) / 2, LEGR * HW * 1.15)):
+                                    gz = ground_at(q_, ch, hips[f].z - .1 * HW)
+                                    if gz is not None: need = max(need, gz + rad_ + .03 * HW - q_.z)
+                                ank.z += need
                         # IK knee in the plane of (hip->ankle, walk direction): bends FORWARD
                         v = ank - h; dd = v.length; l2 = L / 2
                         mid = h + v * .5

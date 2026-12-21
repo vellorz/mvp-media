@@ -77,7 +77,9 @@
     {
      "f": 47,
      "scale": 1.8,
-     "frames": 8
+     "frames": 8,
+     "subject": "soldier",
+     "close": true
     }
    ],
    "nochain": [],
@@ -118,7 +120,9 @@
     {
      "f": 161,
      "scale": 1.4,
-     "frames": 6
+     "frames": 6,
+     "subject": "monk",
+     "close": true
     }
    ],
    "nochain": [],
@@ -152,17 +156,23 @@
     {
      "f": 280,
      "scale": 1.35,
-     "frames": 6
+     "frames": 6,
+     "subject": "monk",
+     "close": true
     },
     {
      "f": 304,
      "scale": 1.35,
-     "frames": 6
+     "frames": 6,
+     "subject": "monk",
+     "close": true
     },
     {
      "f": 329,
      "scale": 1.35,
-     "frames": 6
+     "frames": 6,
+     "subject": "monk",
+     "close": true
     }
    ],
    "nochain": [],
@@ -196,7 +206,9 @@
     {
      "f": 374,
      "scale": 1.6,
-     "frames": 9
+     "frames": 9,
+     "subject": "monk",
+     "close": true
     }
    ],
    "nochain": [],
@@ -318,7 +330,9 @@
     {
      "f": 531,
      "scale": 1.4,
-     "frames": 6
+     "frames": 6,
+     "subject": "monk",
+     "close": true
     }
    ],
    "nochain": [],
@@ -346,16 +360,23 @@
    "f1": 671,
    "line": "The shop man laughed so hard his belly shook.",
    "lead_camera": "crash zoom on laugh",
-   "follow": [],
-   "crash": [
+   "follow": [
     {
-     "f": 605,
-     "scale": 2.0,
-     "frames": 8
+     "subject": "shopman",
+     "f0": 603,
+     "f1": 651,
+     "class": "reach",
+     "push": 0.15
     }
    ],
-   "nochain": [],
-   "note": "crash zoom on the laugh",
+   "crash": [],
+   "nochain": [
+    [
+     603,
+     651
+    ]
+   ],
+   "note": "lead Dec 21: medium head-to-knees, small push-in on the belly shake (no 2x crash)",
    "journey": "J2",
    "join_in": "whip",
    "whip_in": {
@@ -371,10 +392,12 @@
     "tilt_extra": 0,
     "fg": true,
     "sky": true,
-    "feet_y": 0.1,
+    "feet_y": -0.35,
     "hero": "shopman",
-    "hero_h": 0.45,
-    "at": 0.2
+    "hero_h": 1.2,
+    "at": 0.1,
+    "hero_x": 0.5,
+    "note": "lead: medium head-to-knees, head in the upper third; small push on the belly shake f603-651"
    }
   },
   {
@@ -536,7 +559,9 @@
     {
      "f": 1044,
      "scale": 1.6,
-     "frames": 6
+     "frames": 6,
+     "subject": "shopman",
+     "close": true
     }
    ],
    "nochain": [],
@@ -574,7 +599,9 @@
     {
      "f": 1110,
      "scale": 1.5,
-     "frames": 7
+     "frames": 7,
+     "subject": "boy",
+     "close": true
     }
    ],
    "nochain": [],
@@ -608,7 +635,9 @@
     {
      "f": 1139,
      "scale": 2.0,
-     "frames": 8
+     "frames": 8,
+     "subject": "boy",
+     "close": true
     }
    ],
    "nochain": [],
@@ -721,7 +750,9 @@
     {
      "f": 1330,
      "scale": 1.5,
-     "frames": 6
+     "frames": 6,
+     "subject": "shopman",
+     "close": true
     }
    ],
    "nochain": [],
@@ -762,12 +793,16 @@
     {
      "f": 1372,
      "scale": 1.4,
-     "frames": 6
+     "frames": 6,
+     "subject": "shopman",
+     "close": true
     },
     {
      "f": 1384,
      "scale": 1.4,
-     "frames": 6
+     "frames": 6,
+     "subject": "shopman",
+     "close": true
     }
    ],
    "nochain": [],
@@ -908,7 +943,9 @@
     {
      "f": 1738,
      "scale": 1.7,
-     "frames": 8
+     "frames": 8,
+     "subject": "baker",
+     "close": true
     }
    ],
    "nochain": [],
@@ -1022,10 +1059,10 @@
   }
  ],
  "_budget": {
-  "planned_crashes": 17,
+  "planned_crashes": 16,
   "minutes": 1.1,
-  "planned_crashes_per_min": 15.5,
-  "follow_windows": 20,
+  "planned_crashes_per_min": 14.5,
+  "follow_windows": 21,
   "whips": 8,
   "rick_crash_band_per_min": "35 Rick videos: p10..p90 6.3..26.9, median 16.7; chain snaps (30 % of chain pushes) add the rest"
  }

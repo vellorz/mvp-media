@@ -21,7 +21,7 @@ parallax that Rick's frames don't have (and that hides the subject from rickfoll
 'varies'). Track shares: Rick's follow-ratio median on follow events is 0.5 (7 videos, rickfollow.py) -> INFERRED per
 class until track Q's per-action numbers (Q2) land; then edit CLASS only.
 """
-import math
+import math, re
 import bpy
 from mathutils import Vector, Quaternion, Euler
 
@@ -234,18 +234,63 @@ def _rotate(cam, angles, basis=None):
     scene.frame_set(keep)
 
 
-def crash(cam, f, scale=2.0, frames=10, until=None):
+CLOSE_FILL = 0.75   # Rick close-up after a crash: head + shoulders fill ~3/4 of the frame height (INFERRED from G162 CU stills)
+HEAD_SHARE = 0.40   # head + shoulders = top 40 % of a bean character's card height
+HEAD_Y = 0.58       # head centre lands a little above the frame centre (eyes on the upper third line)
+
+
+def _head_point(subject):
+    """World point of the subject's face: its head/face cards if named so, else the top 20 % of its card box."""
+    dg = bpy.context.evaluated_depsgraph_get(); pts = []; head = []
+    for ob in [subject] + list(subject.children_recursive) + [o for o in bpy.context.scene.objects if o.name.startswith(subject.name + "_") and o.parent is None]:
+        if ob.type == "MESH" and not ob.hide_render and not ob.name.endswith("_SHW"):
+            w = [ob.evaluated_get(dg).matrix_world @ Vector(c) for c in ob.bound_box]; pts += w
+            if re.search(r"_head|_d_|_face", ob.name): head += w
+    src = head or pts
+    if not src: return subject.matrix_world.translation.copy(), None
+    lo = min(p.z for p in pts); hi = max(p.z for p in pts)
+    if not head: src = [p for p in pts if p.z >= hi - 0.2 * (hi - lo)] or pts
+    c = sum(src, Vector((0, 0, 0))) / len(src)
+    return c, (lo, hi, sum(pts, Vector((0, 0, 0))) / len(pts))
+
+
+def crash(cam, f, scale=2.0, frames=10, until=None, subject=None, close=True):
     """Snap crash zoom: lens x `scale` from frame f over `frames` (snap-start ease), then the shot carries on from the
     closer framing (Rick: 'the chain continues from the closer framing', guide v2.252): every later lens key up to
-    `until` (the shot end) is scaled too, so nothing snaps back."""
+    `until` (the end of this shot's no-cut run) is scaled too, so nothing snaps back.
+    With `subject` (track B, Dec 21: a centre crash landed on the shop man's apron): the camera also pans/tilts with the
+    same ease so the subject's face lands at frame centre (HEAD_Y), and with close=True the scale is sized from the
+    subject's on-screen height so head + shoulders fill CLOSE_FILL of the frame (clamped 1.4..4)."""
     cam = bpy.data.objects[cam] if isinstance(cam, str) else cam
-    cd = cam.data; until = until or f + frames
+    sc = bpy.context.scene; cd = cam.data; until = until or f + frames
+    aim = None
+    if subject is not None:
+        subject = bpy.data.objects[subject] if isinstance(subject, str) else subject
+        keep = sc.frame_current; sc.frame_set(f + frames)
+        hp, box = _head_point(subject)
+        Mi = cam.matrix_world.inverted(); c = Mi @ hp
+        if c.z < 0:
+            vf = cd.view_frame(scene=sc); z = abs(vf[0].z)                 # view_frame includes lens shift
+            cx = sum(v.x for v in vf) / 4 / z; cy = sum(v.y for v in vf) / 4 / z
+            ty = (max(v.y for v in vf) - min(v.y for v in vf)) / 2 / z
+            pan = -(math.atan2(c.x, -c.z) - math.atan(cx))
+            tilt = math.atan2(c.y, -c.z) - math.atan(cy + (HEAD_Y - 0.5) * 2 * ty)
+            aim = (pan, tilt)
+            if close and box:
+                from bpy_extras.object_utils import world_to_camera_view as _w2c
+                y0 = _w2c(sc, cam, Vector((box[2].x, box[2].y, box[0]))).y; y1 = _w2c(sc, cam, Vector((box[2].x, box[2].y, box[1]))).y
+                h = abs(y1 - y0)
+                if h > 1e-3: scale = max(1.4, min(4.0, CLOSE_FILL / (HEAD_SHARE * h)))
+        sc.frame_set(keep)
     fc = _curve(cd, "lens", 0)
     old = {g: (fc.evaluate(g) if fc else cd.lens) for g in range(f, until + 1)}
     _key(cd, "lens", -1, f, old[f])
     for g in range(f + 1, until + 1):
         _key(cd, "lens", -1, g, old[g] * (1 + (scale - 1) * _ease(min(1.0, (g - f) / frames), "snap")))
-    return {"cam": cam.name, "f": f, "scale": scale, "frames": frames}
+    if aim:
+        _rotate(cam, {g: (aim[0] * _ease(min(1.0, (g - f) / frames), "snap"), aim[1] * _ease(min(1.0, (g - f) / frames), "snap"))
+                      for g in range(f, until + 1)})
+    return {"cam": cam.name, "f": f, "scale": round(scale, 2), "frames": frames, "aim_deg": [round(math.degrees(a), 1) for a in aim] if aim else None}
 
 
 def whip(cam_out, f_cut, cam_in, direction=1, frames=5, deg=35.0):
@@ -391,8 +436,15 @@ def apply_plan(plan):
         if s.get("whip_in") and i > 0:
             pv = plan["shots"][i - 1]      # across journeys: two cameras; inside a journey: the same camera whips
             done.append(whip(pv["cam"], s["f0"], s["cam"], s["whip_in"].get("dir", 1), s["whip_in"].get("frames", 5), s["whip_in"].get("deg", 35.0)))
+        seg_end = s["f1"]                       # hold to the end of this shot's no-cut run on the same camera
+        for t in plan["shots"][i + 1:]:
+            if t["cam"] != s["cam"] or t.get("join_in") != "move": break
+            seg_end = t["f1"]
         for c in s.get("crash", []):
-            done.append(crash(s["cam"], c["f"], c.get("scale", 2.0), c.get("frames", 10), until=cam_end[s["cam"]]))
+            sub = c.get("subject")
+            sub = names.get(sub, sub) if sub else None
+            done.append(crash(s["cam"], c["f"], c.get("scale", 2.0), c.get("frames", 10), until=seg_end,
+                              subject=sub if (sub and sub in bpy.data.objects) else None, close=c.get("close", True)))
     tol = plan.get("rig_yaw_tol_deg", RIG_YAW_TOL)
     if tol is not None:   # 2D rig: pans past tol go into lens shift (whip frames excepted)
         whipf = {}

@@ -28,7 +28,7 @@ K = {
  "S06": ("walked to the sugar", [("monk", 0.30, 1.00, "walk", {"push": 0.45})], [], [(0.0, 0.30)],
          "HARDEST SHOT / 10 s motion test: hold through the whole-body turn (0-30 %), then PAN-follow the profile walk (aim, not truck: Rick's lateral moves are rotations) with a 45 % push: Rick main character median 0.34 of frame height, a tiny beat under 0.15 resolves to 0.35+ (guide 2i-12)"),
  "S07": ("walked to the sugar", [("shop_door", 0.16, 0.52, "point", {"push": 0.12})], [(0.08, 1.4, 6)], [], "snap push on the first knock; then pan + small push to the opening door (door opens f540-547 at take 2, B)"),
- "S08": ("laughed so hard", [], [(0.25, 2.0, 8)], [], "crash zoom on the laugh"),
+ "S08": ("laughed so hard", [("shopman", 0.23, 0.77, "reach", {"push": 0.15})], [], [(0.23, 0.77)], "lead Dec 21: medium head-to-knees, head in the upper third, small push-in on the belly shake f603-651 (no 2x crash: it landed on the apron)"),
  "S09": ("Sweets", [("hand_point", 0.10, 0.50, "point", {})], [], [], "pan along the pointing finger (G162 point)"),
  "S10": ("baked anyway", [("tray", 0.60, 0.95, "slide", {"track": 0.6})], [], [], "push-in on the sleeve roll (chain); then top-down tilt following the tray of tins"),
  "S11": ("baked anyway", [("tray", 0.35, 0.85, "slide", {"push": -0.25})], [(0.10, 1.7, 9)], [], "dive into the oven mouth (crash), then pull with the tray coming out"),
@@ -97,7 +97,7 @@ FRAME_SPEC = {
     'S05': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": -0.1, "hero": "monk", "hero_h": 0.45, "at": 0.3},
     'S06': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "monk", "hero_h": 0.22, "hero_x": 0.4, "at": 0.1, "note": "1-in-5 tiny beat: walk push resolves to ~0.36 at the door (B mt_build J2)"},
     'S07': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "monk", "hero_h": 0.38, "at": 0.5},
-    'S08': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "shopman", "hero_h": 0.45, "at": 0.2},
+    'S08': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": -0.35, "hero": "shopman", "hero_h": 1.2, "hero_x": 0.5, "at": 0.1, "note": "lead: medium head-to-knees, head in the upper third"},
     'S09': {"kind": "ext", "cam_h": 0.5, "lens": 20, "yaw": 45, "tilt_extra": 0, "fg": True, "sky": True, "feet_y": 0.1, "hero": "shopman", "hero_h": 0.38, "at": 0.3},
     'S10': {"kind": "int", "cam_h": 0.7, "lens": 22, "yaw": 30, "tilt_extra": 0, "fg": True, "sky": False, "feet_y": 0.08, "hero": "monk", "hero_h": 0.4, "at": 0.3, "note": "interior low: counter edge as foreground"},
     'S11': {"kind": "insert", "cam_h": None, "lens": 28, "fg": False, "sky": False, "note": "oven dive insert"},
@@ -116,7 +116,10 @@ FRAME_SPEC = {
     'S24': {"kind": "insert", "cam_h": None, "lens": 28, "fg": False, "sky": False, "note": "tins insert"},
     'S25': {"kind": "int", "cam_h": 0.7, "lens": 22, "yaw": 30, "tilt_extra": 0, "fg": False, "sky": False, "feet_y": 0.08, "hero": "monk", "hero_h": 0.3, "at": 0.9, "note": "poster fully visible incl. border: no foreground, poster wins over hero size"},
 }
-for s_ in shots: s_['frame_spec'] = FRAME_SPEC.get(s_['shot'])
+for s_ in shots:
+    s_['frame_spec'] = FRAME_SPEC.get(s_['shot'])
+    for c_ in s_['crash']:   # B Dec 21: crash zooms aim at the hero's face, sized to a Rick head-and-shoulders close-up
+        if (s_['frame_spec'] or {}).get('hero'): c_['subject'] = s_['frame_spec']['hero']; c_['close'] = True
 plan = {"_doc": __doc__.strip().splitlines()[0], "subjects": {}, "framing": FRAMING, "shots": shots,
         "_budget": {"planned_crashes": sum(len(s["crash"]) for s in shots), "minutes": round(mins, 2),
                     "planned_crashes_per_min": round(sum(len(s["crash"]) for s in shots) / mins, 1),

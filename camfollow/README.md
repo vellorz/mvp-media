@@ -94,3 +94,11 @@ Known: hero_h is the card bounding box, ~15 % larger than the visible figure; P-
 `rickframe.place_journeys(plan)` (CLI `--journeys --apply`) keys each camera's base path: a shot holds its pose from f0;
 a "move" join eases to the next pose over the last 18 f before the join (Rick chained move); whip/cut/dissolve joins switch
 on the join frame (CONSTANT). Foreground props show only inside their own shot. Verified on v3e S06-S08 (hold, 18-f ease at f527, switch at f583).
+
+## Aimed crash zooms (Dec 21, B: a centre crash landed on the shop man's apron)
+Plan crashes carry `subject` (the shot's frame_spec hero) and `close: true`. crash() then pans/tilts with the same snap
+ease so the subject's face (its _head/_d_/_face cards, else the top 20 % of its box) lands at x 0.5, y 0.58, and sizes
+the zoom from the subject's on-screen height so head + shoulders fill 0.75 of the frame (scale clamped 1.4..4). Lens
+shift is accounted for. Hold runs to the end of the shot's no-cut run (move joins), not to the camera's end, so the next
+whip/cut shot keeps its own base lens. Bench: walker face lands at (0.48, 0.59). Cases 10/10, journey PASS.
+S08 (lead): no crash; medium head-to-knees (hero_h 1.2, feet_y -0.35) + small push on the belly shake f603-651.

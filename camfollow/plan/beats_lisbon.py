@@ -74,6 +74,7 @@ QUOTES = {"I can bake.": "monk", "Sweets?": "shopman", "Nobody will buy that.": 
 # 3-11 % (01's laugh 10 % in 13 f, officer and guard 0). Ours: 9 % over 13 f from "laughed" (f604), 11 % in all.
 REACTIONS = {"The shop man laughed so hard his belly shook.": {"hold_zoom": 0.0, "zoom_keys": [[585, 0.95], [603, 0.95], [616, 1.03], [671, 1.05]], "spec": {"cam_h_rel": 0.75, "hero_x": 0.40},
                                                                 "target": {"char_h": 0.85, "face_h": 0.30}}}
+MAIN = "The shop man laughed so hard his belly shook."
 QUOTE_T = {"char_h": 0.60, "face_h": 0.22}
 # Place in the frame that keeps the other person out of the picture instead of cut in half at the edge (S06 door set).
 SPEC = {"Sweets?": {"hero_x": 0.36}, "Nobody will buy that.": {"hero_x": 0.36}, "From a monk?": {"hero_x": 0.62},
@@ -98,7 +99,7 @@ if __name__ == "__main__":
         if b["words"] in CUTS: b["cut"] = True
         if b["words"] in SPEC: b["spec"] = SPEC[b["words"]]
         if b["words"] in QUOTES: b.update(kind="quote", speaker=QUOTES[b["words"]], target=dict(QUOTE_T)); prev = QUOTE_T["char_h"]
-        elif b["words"] in REACTIONS: b.update(kind="reaction", **REACTIONS[b["words"]]); prev = b["target"]["char_h"]
+        elif b["words"] in REACTIONS: b.update(kind="reaction", main=b["words"] == MAIN, **REACTIONS[b["words"]]); prev = b["target"]["char_h"]
         elif b["named"] in BIG:
             sizes = [FILL[b["named"]], BIG[b["named"]]]; want = sizes[0]
             if prev and max(prev, want["char_h"]) / min(prev, want["char_h"]) < 1.3: want = sizes[0] if want is sizes[1] else sizes[1]
@@ -107,7 +108,7 @@ if __name__ == "__main__":
     next(b for b in out if b["words"] == "From a monk?")["target"] = {"char_h": 0.55, "face_h": 0.18}
     next(b for b in out if "spoon" in b["words"])["target"] = {"prop_fill": 0.14}   # held up beside his face, both in frame
     j["beats"] = out
-    j["subjects"].update(spoon="spoon_S01", gate_leaf="GATE_leafR", bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
+    j["subjects"].update(passer1="extra1", poster="S2_POSTER", tart="tart_custard", spoon="spoon_S01", gate_leaf="GATE_leafR", bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
     j["beats_doc"] = ("Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "
                       "new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.")
     json.dump(j, open(p, "w"), indent=1)

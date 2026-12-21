@@ -18,7 +18,10 @@
   "bowl": "S10_bowl",
   "oven_tray": "S2_oven_tray",
   "sweet": "tart_S21",
-  "spoon": "spoon_S01"
+  "spoon": "spoon_S01",
+  "passer1": "extra1",
+  "poster": "S2_POSTER",
+  "tart": "tart_custard"
  },
  "framing": {
   "status": "MEASURED: P-A1 v2 partial (Astra orchestrator + 4 sub-agents, 26/35 Rick videos, 772 frames, labels INFERRED by calibrated agents)",
@@ -1391,6 +1394,7 @@
    },
    "hold_zoom": 0.0,
    "kind": "reaction",
+   "main": true,
    "zoom_keys": [
     [
      585,

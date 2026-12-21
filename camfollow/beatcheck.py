@@ -12,8 +12,8 @@ Faults (frames are sampled every 2; joins and snaps between beats are left out o
   INSIDE   scenery closer than 0.15 m fills > 20 % of frame    JUMP    camera leaps in one frame where the plan has no cut or whip
   SAME     character beats in a row keep one size (< 1.2x change) for > 4.5 s (Rick p90 3.0 s, longest 4.5 s; > 3.0 s = WARN)
   QUOTE    a quoted line (beat kind "quote") without the speaker's face at 14-25 % of frame height (16 quotes, 8 Rick videos), or
-           the speaker is not the named subject. REACTION a big reaction (kind "reaction") whose actor shows at under 40 % of
-           frame height and whose face at under 15 % (reactpush.py: 15 of 18 Rick reactions pass), or over 78 %. Rick: rick7/quotes_reactions.csv. Under our own
+           the speaker is not the named subject. REACTION a big reaction (kind "reaction") whose actor shows outside 28-78 % of frame height
+           (18 Rick reactions), or the video's main reaction (beat "main") under 40 % and face under 15 % (10 of 10 Rick videos). See reactpush.py. Rick: rick7/quotes_reactions.csv. Under our own
            aim (quote face 18 %, reaction 60 %) = WARN: Rick himself is below 60 % in 14 of 18, so that cannot be a gate.
            "UNTAGGED": the plan's words hold a quote or laugh word but the beat has no kind
   BELLY    a char beat's face is off screen (rule: land on faces, props or actions, never the torso)
@@ -71,12 +71,12 @@ def main():
     a = sys.argv[1:]; blend, planp, out = a[:3]; os.makedirs(out, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=blend); sc = bpy.context.scene; plan = json.load(open(planp))
     want = set(a[a.index("--shots") + 1].split(",")) if "--shots" in a else {s["shot"] for s in plan["shots"]}
-    plan["shots"] = [s for s in plan["shots"] if s["shot"] in want and s["cam"] in bpy.data.objects]
+    plan["shots"] = [dict(s, cam=c) for s in plan["shots"] if s["shot"] in want for c in [R.shot_cam(s)] if c]
     ok = {s["shot"]: s for s in plan["shots"]}; plan["beats"] = [b for b in plan["beats"] if b["shot"] in ok]
     rows = R.framefill_rows(plan); faults = []; clear = see_through()
     def fault(b, f0, f1, kind, text, value): faults.append({"shot": b["shot"], "f0": f0, "f1": f1, "kind": kind, "text": text, "value": value})
     for b, row in zip(plan["beats"], rows):
-        s = ok[b["shot"]]; cam = bpy.data.objects[s["cam"]]; named = b["named"]; ob = R.resolve(plan, b["shot"], b.get("subject"))
+        s = ok[b["shot"]]; cam = bpy.data.objects[s["cam"]]; named = b["named"]; sc.frame_set((b["f0"] + b["f1"]) // 2); ob = R.subject_at(plan, b, cam)
         row.update(shot=b["shot"], object=ob.name if ob else "", land_f="")
         if ob is None:
             if named != "place": fault(b, b["f0"], b["f1"], "MISSING", "no object for '%s' (%s)" % (b.get("subject"), b["words"]), b.get("subject"))
@@ -130,11 +130,12 @@ def main():
             if not QUOTE_FACE[0] <= fh <= QUOTE_FACE[1]: fault(b, b["f0"], b["f1"], "QUOTE", "speaker's face %d %% high on '%s', Rick 14-25 %%" % (fh, b["words"]), fh)
             elif fh < 18: print("WARN QUOTE", b["shot"], b["words"], "face", fh, "% (aim 18+)")
         if k == "reaction":
-            if not reactpush.reaction_ok(ch / 100, fh / 100) or ch > REACT_ACTOR[1]:
-                fault(b, b["f0"], b["f1"], "REACTION", "actor %d %% and face %d %% high on '%s': needs 40 %% or 15 %%" % (ch, fh, b["words"]), ch)
+            if ch < 100 * reactpush.SMALLEST or ch > REACT_ACTOR[1] or b.get("main") and not reactpush.reaction_ok(ch / 100, fh / 100):
+                fault(b, b["f0"], b["f1"], "REACTION", "actor %d %% and face %d %% high on '%s': %s" % (ch, fh, b["words"], "the main reaction needs 40 % or 15 %" if b.get("main") else "Rick 28-78 %"), ch)
+            elif not reactpush.reaction_ok(ch / 100, fh / 100): print("WARN REACTION under 40 % and face under 15 %:", b["words"], ch, fh)
             if row["_push"] < reactpush.PUSH: print("WARN REACTION no push-in on", b["words"])
             if ch < 60: print("WARN REACTION", b["shot"], b["words"], "actor", ch, "% (aim 60+)")
-        if not k and any(w in b["words"].lower() for w in ("laughed", "screamed", "gasped", "cried", "burst out")): print("WARN UNTAGGED", b["shot"], b["words"])
+        if not k and reactpush.REACT.search(b["words"]) and not reactpush.NOT.search(b["words"]): print("WARN UNTAGGED", b["shot"], b["words"])
     run = []
     for b, row in list(zip(plan["beats"], rows)) + [(None, None)]:
         h = row["char_h"] if row and row["named"] in ("char", "char_action") and row["match"] else 0
@@ -161,7 +162,9 @@ def main():
         w.writeheader(); w.writerows(rows)
     json.dump({"blend": blend, "beats": len(rows), "faults": faults}, open(os.path.join(out, "beatcheck_%s.json" % name), "w"), indent=1)
     for x in faults: print("FAULT", x["shot"], x["f0"], x["f1"], x["kind"], x["value"], x["text"])
-    print("BEATCHECK", "PASS" if not faults else "FAIL", len(faults), "faults,", len(rows), "beats", flush=True)
+    miss = sorted(want - {b["shot"] for b in plan["beats"]})
+    if miss and "--shots" in a: print("NOT RUN: no camera or no beats for", ", ".join(miss))
+    print("BEATCHECK", "NOT RUN" if not rows else "PASS" if not faults else "FAIL", len(faults), "faults,", len(rows), "beats", flush=True)
 
 
 main()

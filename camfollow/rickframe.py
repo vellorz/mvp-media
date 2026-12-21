@@ -304,9 +304,32 @@ def resolve(plan, shot, role):
     name = plan.get("subjects", {}).get(role, role); tail = name.split("_", 1)[-1] if re.match(r"S\d+_", name) else name
     for n in (shot + "_" + tail, shot + "_" + role, name, role):
         if n in bpy.data.objects: return bpy.data.objects[n]
-    num = lambda n: int(re.match(r"S(\d+)_", n).group(1))
-    c = [o for o in bpy.data.objects if re.match(r"S\d+_(%s|%s)$" % (re.escape(tail), re.escape(role)), o.name)]
-    return min(c, key=lambda o: abs(num(o.name) - num(shot + "_"))) if c else None
+    c = _rigs(tail, role); cam = next((s["cam"] for s in plan["shots"] if s["shot"] == shot), None)
+    num = lambda n: int(re.match(r"S(\d+)_", n).group(1))       # rigs that face this shot's camera first, then the nearest shot number
+    return min(c, key=lambda o: (not _faces(o, cam), abs(num(o.name) - num(shot + "_")), len(o.name), o.name)) if c else None
+
+
+def _rigs(*roles): return [o for o in bpy.data.objects if re.match(r"S\d+_(%s)_?\d*$" % "|".join(re.escape(x) for x in roles), o.name)]
+
+
+def _faces(o, cam): return any(c.type == "LOCKED_TRACK" and c.target and c.target.name == cam for c in o.constraints)
+
+
+def subject_at(plan, b, cam):
+    """resolve() for one beat at the current frame; for a crowd word the member nearest the middle of the frame."""
+    ob = resolve(plan, b["shot"], b.get("subject"))
+    if b["named"] != "crowd": return ob
+    stem = re.sub(r"_?\d+$", "", ob.name) if ob is not None and re.match(r"S\d+_", ob.name) else None
+    m = [o for o in bpy.data.objects if re.match(re.escape(stem) + r"_?\d+$", o.name)] if stem else _rigs("crowd", "extra", "family")
+    bx = [(abs((q[0] + q[2]) / 2 - .5) + abs((q[1] + q[3]) / 2 - .5), o.name) for o in m for q in [hero_box(cam, o)] if q and q[4] > 0]
+    return bpy.data.objects[min(bx)[1]] if bx else ob
+
+
+def shot_cam(s):
+    """The plan's camera for a shot, else the one bound to the timeline marker that covers it (journeys built one shot per blend)."""
+    if s["cam"] in bpy.data.objects: return s["cam"]
+    m = [m for m in _sc().timeline_markers if m.camera and m.frame <= s["f0"] + 5 and m.name == s["shot"]]
+    return m[-1].camera.name if m else None
 
 
 def _head_box(cam, root):
@@ -478,7 +501,7 @@ def framefill_rows(plan, hero_of=None, vid="ours"):
         s = shots[b["shot"]]; cam = bpy.data.objects.get(s["cam"]) or sc.camera; f = (b["f0"] + b["f1"]) // 2; sc.frame_set(f)
         fs = s.get("frame_spec") or {}
         hero = hero_of(s) if hero_of else getattr(resolve(plan, b["shot"], fs.get("hero")), "name", None)
-        ob = resolve(plan, b["shot"], b.get("subject")); who = ob if (ob is not None and b["named"] != "prop") else _obj(hero)
+        ob = subject_at(plan, b, cam); who = ob if (ob is not None and b["named"] != "prop") else _obj(hero)
         ch = fh = pf = 0.0; match = 0
         if who is not None:
             hb = hero_box(cam, who)

@@ -82,16 +82,7 @@
    "line": "You see, the monk was never just selling sweets, he was selling the custard tart that Lisbon still lines up for today.",
    "lead_camera": "slow push (turn beat, 6 f early cut)",
    "follow": [],
-   "crash": [
-    {
-     "f": 1511,
-     "scale": 1.8,
-     "frames": 70,
-     "target": "face",
-     "subject": "S21_monk",
-     "close": false
-    }
-   ],
+   "crash": [],
    "nochain": [],
    "note": "slow push (chain); turn beat",
    "journey": "J6",
@@ -109,7 +100,7 @@
     "at": 0.3
    },
    "chain": false,
-   "builder_note": "chain off: random tilt walk reached 29 deg (ceiling); authored pushes instead"
+   "builder_note": "camera keyed after the chain by post_J6.py: push to a close-up on face and tart"
   }
  ],
  "_budget": {

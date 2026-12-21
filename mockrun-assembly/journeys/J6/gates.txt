@@ -7,6 +7,6 @@ legjoin: LEGJOIN OK 1 characters | faults {}
 shoulder: SHOULDERGAP OK 2/2 arm tracks attached in every frame | faults {}
 armpose: ARMPOSE OK 2 arms | faults {}
 limbroot: LIMBROOT OK 1 characters | faults {}
-propground: PROPGROUND OK 5 props | faults {}
+propground: PROPGROUND OK 0 props | faults {}
 blcollide: CONTACTS_OK 76 frames
 hipjoin: HIPJOIN OK 1 characters | faults 0

@@ -26,7 +26,7 @@ mk = add_char('S21_monk', 'monk', cam, (FX, FY, jlib.ground(FX, FY)), FACES)
 print('MONK on step z %.3f' % mk['root'].location.z)
 show_char(mk, S21)
 f_see, f_sw = wf('see', 1510), wf('sweets', 1560)
-face_seq(mk, [(S21[0], 'happy'), (f_see - 2, 'eager'), (f_see + 12, 'proud'), (f_see + 30, 'grin'), (f_sw, 'happy')], S21[1])
+face_seq(mk, [(S21[0], 'happy'), (f_see - 2, 'eager'), (f_see + 12, 'grin'), (f_see + 32, 'happy'), (f_sw, 'grin')], S21[1])
 lean = mk['objs']['S21_monk_lean']; h = mk['objs']['S21_monk_h31']; q0 = h.location.copy()
 sc.frame_set(S21[0]); bpy.context.view_layer.update(); LW = lean.matrix_world.copy()
 def W(p): return LW @ Vector(p)
@@ -44,14 +44,21 @@ top.matrix_world.translation = pw + Vector((0, 0, 0.032)); cup.matrix_world.tran
 for o_ in O:
     if o_.name.startswith("S2_counter_tray_steam"): o_.hide_render = True   # steam veil sat on the hero tart
 f_grab = f_see - 4
-key_hide(cup, [(S21[0], f_grab)]); key_hide(top, [(S21[0], f_grab)])
-hold(hcup, h, (f_grab, S21[1]), off=(0.0, -0.01, 0.045)); key_hide(htop, [(f_grab, S21[1])])
+f_grab = S21[0]   # the big tart is in the hand from the first frame (no size jump at the pick-up)
+key_hide(cup, []); key_hide(top, [])
+hold(hcup, h, (S21[0], S21[1]), off=(0.0, -0.01, 0.045)); key_hide(htop, [S21])
 hcup.rotation_euler.x = math.radians(42)   # custard and spots turned to the lens
 def to_h(p, f): return jlib.hand_world_to_local(h, p, f)
 GR = to_h(pw + Vector((0, FY - 4.86, 0.0)), f_grab)
 UP = to_h(W((0.40, 0, 0.33)), f_grab)   # up and out toward the window (right wall), shoulder height
-kloc(h, S21[0], q0); kloc(h, f_grab - 8, GR + Vector((0, 0, 0.04))); kloc(h, f_grab, GR); kloc(h, f_grab + 2, GR)
+ST = to_h(W((0.35, 0, 0.13)), S21[0])   # clear of the robe: from the counter spot the arm ran behind the body and left a stub at the collar
+kloc(h, S21[0], ST); kloc(h, 1511, ST + Vector((0, 0, -0.01)))
 kloc(h, f_see + 12, UP); kloc(h, f_see + 30, UP + Vector((0.01, 0, 0.015))); kloc(h, f_sw, UP + Vector((-0.01, 0, 0.0))); kloc(h, S21[1], UP)
+# free hand: rests on the counter, comes to the chest on 'never just', back down (not one frozen pose)
+hl = mk['objs']['S21_monk_h3-1']
+def to_l(p, f): return jlib.hand_world_to_local(hl, p, f)
+RL = to_l(W((-0.20, -0.02, CZ + 0.035)), 1512); CH = to_l(W((-0.235, -0.03, 0.06)), 1512)
+kloc(hl, S21[0], RL); kloc(hl, 1536, RL); kloc(hl, 1546, CH); kloc(hl, 1562, CH + Vector((-0.01, 0, 0.01))); kloc(hl, 1572, RL); kloc(hl, S21[1], RL)
 w0 = lean.location.copy()
 for f_, d in ((S21[0], (0, 0, 0)), (f_grab, (0.01, 0, -0.012)), (f_see + 12, (0.015, 0, 0.012)), (f_see + 30, (0.01, 0, 0.006)), (S21[1], (0.012, 0, 0.008))):
     kloc(lean, f_, w0 + 0.7 * Vector(d))

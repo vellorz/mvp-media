@@ -383,6 +383,9 @@ def _seat_ties():
             d = z0 - (hit.z - 0.01); o.matrix_world.translation.z -= d; n += 1
             print('TIE_SEAT', o.name, 'moved %+.3f m onto' % -d, ob.name)
     return n
+# M 04:42Z: sack.002 (+ its tie) sat in the monk's walk lane (he walked through it f491-498): move it out
+for _n in ('sack.002', 'sack_tie.002'):
+    if _n in O: O[_n].matrix_world.translation += Vector((-0.75, 0.30, 0.0))
 _seat_ties()
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = 0.0   # S sets' grade: AgX greys the white cards (pop report)
 sc.cycles.samples = 16; sc.cycles.use_denoising = True   # R: rvk7 standard 16 spp + denoise (Blender default 4096 was left in v1)

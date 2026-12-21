@@ -1,0 +1,20 @@
+coplanar_pc: COPLANAR PASS pairs 0
+limbcheck: LIMBCHECK PASS characters 2 bad character-frames 0 (step 1)
+contact: CONTACTCHECK FAIL character-frames 94
+attach: ATTACHCHECK PASS 0
+limbcount: LIMBCOUNT OK 2/2 characters clean | 0 bad character-frames of 130
+legjoin: LEGJOIN OK 4 characters | faults {}
+shoulder: SHOULDERGAP OK 4/4 arm tracks attached in every frame | faults {}
+armpose: ARMPOSE OK 4 arms | faults {}
+limbroot: LIMBROOT OK 2 characters | faults {}
+propground: PROPGROUND OK 5 props | faults {}
+blcollide: CONTACTS_OK 65 frames
+hipjoin: HIPJOIN OK 2 characters | faults 0
+J8/gates/footlock.log:FOOTLOCK OK 3 planted spans | faults {}
+J8/gates/handjitter.log:HANDJITTER OK 4 arms | faults 0
+SCREEN HEADLAP S25 S25_monk+S25_shopman frames 1 from 1940 to 1940 worst 0.16 least 0.16
+SCREEN LEGLEN S25 S25_monk frames 8 from 1883 to 1900 worst 0.83 least 0.79
+SCREEN LEGLEN S25 S25_shopman frames 2 from 1939 to 1940 worst 1.17 least 1.12
+SCREENCHECK FAIL faults 11 frames 1876 1974 characters measured 2
+FLAG f1936 pitch 2 roll 0 lens 29 head 1.04,0.34 
+SEAMCHECK f1912 PASS 0; f1960 PASS 0

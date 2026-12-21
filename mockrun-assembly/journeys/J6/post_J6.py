@@ -6,7 +6,7 @@ base = cam.matrix_world.translation.copy(); mk = O['S21_monk_lean'].matrix_world
 r = Vector((-d.y, d.x, 0)) * -1.0   # screen right
 hand = O['S21_monk_h31'].matrix_world.translation.copy(); face = mk + Vector((0, 0, 0.55)); tart = hand + Vector((0, 0, 0.06))
 def P(fwd, z, tgt, w): return (Vector((base.x, base.y, z)) + d * fwd, tgt, 20.25 * (dist - fwd) / w)
-KEYS = [(1509, P(0.2, 1.50, mk + Vector((0, 0, 0.30)) + r * 0.10, 1.25)), (1526, P(0.6, 1.50, face.lerp(tart, 0.42), 1.12)), (1557, P(1.0, 1.50, face.lerp(tart, 0.46), 1.02)), (1568, P(1.25, 1.50, tart + r * 0.03, 0.42)), (1584, P(1.35, 1.50, tart + r * 0.045, 0.36))]
+KEYS = [(1509, P(0.2, 1.50, mk + Vector((0, 0, 0.30)) + r * 0.10, 1.45)), (1526, P(0.6, 1.50, face.lerp(tart, 0.42), 1.33)), (1557, P(1.0, 1.50, face.lerp(tart, 0.46), 1.22)), (1568, P(1.25, 1.50, tart + r * 0.03, 0.42)), (1584, P(1.35, 1.50, tart + r * 0.045, 0.36))]
 for idb in (cam, cam.data):
     if idb.animation_data and idb.animation_data.action:
         for fc in list(idb.animation_data.action.fcurves):

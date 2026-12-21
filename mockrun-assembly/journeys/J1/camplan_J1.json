@@ -1,0 +1,313 @@
+{
+ "_doc": "make_camera_plan.py - track K camera plan for the mock-run Lisbon video, built on the lead's shotplan.json.",
+ "subjects": {
+  "monk": "S01_monk",
+  "recipe": "recipe_S05",
+  "shop_door": "shop_doorR_hinge",
+  "soldier": "S01_soldier",
+  "shopman": "S06_shopman",
+  "boy": "S14_boy",
+  "baker": "S19_baker",
+  "crowd": "S22_crowd",
+  "monk_hand": "S01_monk_h31",
+  "oven": "S11_oven",
+  "oven1": "S19_oven1",
+  "private_door": "S23_private_door",
+  "tray": "S10_tray",
+  "gate_leaf": "GATE_leafR",
+  "soldiers": "S01_soldier",
+  "key": "KEY_big"
+ },
+ "framing": {
+  "status": "MEASURED: P-A1 v2 partial (Astra orchestrator + 4 sub-agents, 26/35 Rick videos, 772 frames, labels INFERRED by calibrated agents)",
+  "hero_prefixes": [
+   "monk"
+  ],
+  "hero_h": {
+   "exterior_medium": [
+    0.16,
+    0.41,
+    0.62
+   ],
+   "interior": [
+    0.27,
+    0.48,
+    0.73
+   ],
+   "exterior_wide": [
+    0.05,
+    0.11,
+    0.22
+   ],
+   "all": [
+    0.15,
+    0.42,
+    0.7
+   ],
+   "tiny_share": 0.1
+  },
+  "tiny_beat": {
+   "below": 0.15,
+   "max_share": 0.2
+  },
+  "cam_height_m": [
+   0.3,
+   0.6
+  ],
+  "eye_height_ok_share": 0.3,
+  "lens_mm": [
+   18,
+   28
+  ],
+  "yaw_off_facade_deg": "exterior p50 10-20, p75 30; interior p50 0, p75 20",
+  "tilt_up_deg": [
+   0,
+   16
+  ],
+  "foreground_near_lens": true,
+  "sky_top20_median": 0.24,
+  "yaw_off_facade_by": "camera, rig LOCKED_TRACK -> camera",
+  "rig_yaw_tol_deg": null,
+  "rig_note": "rig LOCKED_TRACK targets the journey camera (mt_build), so pans are safe: yaw cap off. Set 8 if a rig is baked to a fixed yaw.",
+  "cam_height": "level camera at ~0.72 of the character's height (horizon 0.26 hero heights above torso centre; 'eye' label 78 %, 'low' 4 %)",
+  "tilt": "level 78 % (horizon median 0.52 of frame)",
+  "foreground": "present in 21 % (ext medium) / 30 % (interior) of frames, covering 0.07-0.21 (p50 0.12-0.16); kinds furniture, person, plant, vehicle",
+  "sky_top20": "ext medium p50 0.16 (p25 0, p75 0.63); interior 0",
+  "supersedes": "pop report's low 0.3-0.6 m up-tilted camera (by eye on 40 frames)"
+ },
+ "shots": [
+  {
+   "shot": "S01",
+   "cam": "cam_S01",
+   "f0": 0,
+   "f1": 113,
+   "line": "One morning, soldiers slammed the big monastery gate shut, and a monk was left in the street with nothing but a wooden spoon.",
+   "lead_camera": "push-in following gate swing (crash zoom on slam); then tilt down following key turn",
+   "follow": [
+    {
+     "subject": "gate_leaf",
+     "f0": 3,
+     "f1": 45,
+     "class": "carry",
+     "push": 0.25,
+     "target": "prop"
+    },
+    {
+     "subject": "key",
+     "f0": 70,
+     "f1": 107,
+     "class": "fall",
+     "track": 0.6,
+     "push": 0.15
+    }
+   ],
+   "crash": [
+    {
+     "f": 47,
+     "scale": 1.8,
+     "frames": 8,
+     "close": true,
+     "target": "prop",
+     "subject": "gate_leaf"
+    }
+   ],
+   "nochain": [],
+   "note": "push following the gate swing, crash on the slam (G162 startle: always a move); then tilt down with the key into the lock (guide 842)",
+   "journey": "J1",
+   "join_in": "start",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": false,
+    "sky": true,
+    "hero": "soldier",
+    "at": 0.2,
+    "note": "wide low on the gate swing; the key turn is an insert"
+   }
+  },
+  {
+   "shot": "S02",
+   "cam": "cam_S01",
+   "f0": 113,
+   "f1": 272,
+   "line": "The country had closed every monastery, so he had no home, no bed and no soup.",
+   "lead_camera": "slow pull back reveal; then pan following soldiers marching off; leaves blow",
+   "follow": [
+    {
+     "subject": "soldiers",
+     "f0": 200,
+     "f1": 267,
+     "class": "walk"
+    }
+   ],
+   "crash": [
+    {
+     "f": 161,
+     "scale": 1.4,
+     "frames": 6,
+     "close": true,
+     "target": "face",
+     "subject": "monk"
+    }
+   ],
+   "nochain": [],
+   "note": "slow pull reveal on the monk (chain), snap push on his blink; then pan follows the soldiers marching off (5.3 s shot: three beats)",
+   "journey": "J1",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": true,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.6,
+    "note": "pull-back reveal ends medium-wide"
+   }
+  },
+  {
+   "shot": "S03",
+   "cam": "cam_S01",
+   "f0": 272,
+   "f1": 347,
+   "line": "The country had closed every monastery, so he had no home, no bed and no soup.",
+   "lead_camera": "3 snap punch-ins on No/No/No",
+   "follow": [],
+   "crash": [
+    {
+     "f": 280,
+     "scale": 1.35,
+     "frames": 6,
+     "close": true,
+     "target": "face",
+     "subject": "monk"
+    },
+    {
+     "f": 304,
+     "scale": 1.35,
+     "frames": 6,
+     "close": true,
+     "target": "face",
+     "subject": "monk"
+    },
+    {
+     "f": 329,
+     "scale": 1.35,
+     "frames": 6,
+     "close": true,
+     "target": "face",
+     "subject": "monk"
+    }
+   ],
+   "nochain": [],
+   "note": "3 snap punch-ins on No/No/No (land on each word)",
+   "journey": "J1",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.55,
+    "fg": false,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.2,
+    "note": "punch-ins: waist crop"
+   }
+  },
+  {
+   "shot": "S04",
+   "cam": "cam_S01",
+   "f0": 347,
+   "f1": 401,
+   "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
+   "lead_camera": "push-in to head",
+   "follow": [],
+   "crash": [
+    {
+     "f": 374,
+     "scale": 1.6,
+     "frames": 9,
+     "close": true,
+     "target": "face",
+     "subject": "monk"
+    }
+   ],
+   "nochain": [],
+   "note": "push-in to the head, snap on the tap",
+   "journey": "J1",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.5,
+    "fg": false,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.2
+   }
+  },
+  {
+   "shot": "S05",
+   "cam": "cam_S01",
+   "f0": 401,
+   "f1": 467,
+   "line": "But he still had one thing in his head, a secret recipe only the monks knew.",
+   "lead_camera": "dive into robe pocket",
+   "follow": [
+    {
+     "subject": "recipe",
+     "f0": 411,
+     "f1": 447,
+     "class": "reach",
+     "target": "prop"
+    }
+   ],
+   "crash": [],
+   "nochain": [],
+   "note": "dive into the robe pocket = G162 reach push +30 %",
+   "journey": "J1",
+   "join_in": "move",
+   "frame_spec": {
+    "kind": "ext",
+    "cam_h_rel": 0.72,
+    "tilt_deg": 0,
+    "lens": 24,
+    "yaw": 20,
+    "hero_h": 0.41,
+    "fg": false,
+    "sky": true,
+    "hero": "monk",
+    "at": 0.3
+   }
+  }
+ ],
+ "_budget": {
+  "planned_crashes": 18,
+  "minutes": 1.1,
+  "planned_crashes_per_min": 16.4,
+  "follow_windows": 20,
+  "whips": 8,
+  "rick_crash_band_per_min": "35 Rick videos: p10..p90 6.3..26.9, median 16.7; chain snaps (30 % of chain pushes) add the rest"
+ },
+ "zoom_targets_rick": {
+  "source": "rickzoom.py end frames, Rick #22 + #35, 56 zoom-ins, by-eye labels (K, Dec 21)",
+  "face_or_character": 0.46,
+  "prop_or_hand": 0.38,
+  "place": 0.16,
+  "torso_only": 0.0,
+  "status": "P-Z1 (Astra, 35 videos) to confirm"
+ }
+}

@@ -1,0 +1,19 @@
+coplanar: COPLANAR PASS pairs 0
+limbcheck_stock: LIMBCHECK FAIL characters 3 bad character-frames 164 (step 1)
+limbcheck_multi: LIMBCHECK PASS characters 3 bad character-frames 0 (step 1)
+contactcheck: CONTACTCHECK FAIL character-frames 11
+attachcheck: ATTACHCHECK PASS 0
+limbcount: LIMBCOUNT OK 3/3 characters clean | 0 bad character-frames of 914
+legjoin: LEGJOIN FAIL 7 characters | faults {'STUB': 7, 'WALKFEET': 4, 'FEET': 1}
+limbroot: LIMBROOT FAIL 3 characters | faults {'LEGORDER': 1, 'ARMLEN': 2}
+shouldergap: SHOULDERGAP OK 6/6 arm tracks attached in every frame | faults {}
+armpose: ARMPOSE FAIL 6 arms | faults {'BACKREACH': 1}
+propground: PROPGROUND OK 2 props | faults {}
+hipjoin: HIPJOIN OK 3 characters | faults 0
+footlock: FOOTLOCK FAIL 5 planted spans | faults {'TRAVEL': 2}
+lipflap: LIPFLAP PASS
+talkcheck: TALKCHECK OK 0 quotes in range | faults 0
+handjitter: HANDJITTER FAIL 6 arms | faults 1
+blcollide: CONTACTS_OK 467 frames
+camprobe: CAMPROBE flags 1
+screencheck: SCREENCHECK FAIL faults 249 frames 0 466 characters measured 3

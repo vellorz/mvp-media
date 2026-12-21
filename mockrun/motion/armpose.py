@@ -43,7 +43,14 @@ def mw(ch, sd, f):  # 1 inside a planned move incl. its 6 f in / out, easing to 
 # Rick's elbow rule (owner Dec 21 22:33Z "curved inward or outward incorrectly"): each arm bows AWAY from the body on its own side, elbow
 # down when the hand is out or up. Seen in #13 f540-628, #23 f136-240, #24, #03 f479-494; T010: far arm at 3/4 is off its own side or
 # behind the torso (13 of 13), idle hands never lie on the belly. Only in profile do both elbows point back.
-def outdir(sd, yaw, F): return float(-F) if abs(yaw) >= 75 else float(sd)      # +1 = screen right; sd 1 is the arm on the viewer's right
+def outdir(sd, yaw, F):                 # +1 = screen right; sd 1 is on the viewer's right from the front, on his left seen from behind
+    y = abs(yaw); return float(-F) if 75 <= y <= 105 else float(sd) if y < 75 else -float(sd)
+def rootfix(sd, yaw, F, hw, xa):        # T010: roots sit at the shoulder edges; only the near arm of a 3/4 view may slide to the chest centre
+    y = abs(yaw)                        # xa = root distance from the torso centre on its own side; returns the wanted one or None
+    if 75 <= y <= 105: return None
+    near = 22 <= y < 75 and sd == ('-1' if F > 0 else '1')
+    lo, want = (-.1, .1) if near else (.35, .62)
+    return want * hw if xa < lo * hw else None
 def bowdir(sd, yaw, F, R, U, nv):
     v = R * outdir(sd, yaw, F) - U; v = v - nv * v.dot(nv); n_ = v.length
     return (v / n_, min(1.0, n_ / .35)) if n_ > 1e-6 else (-U, 0.0)
@@ -105,13 +112,13 @@ for S, (f0, f1) in sorted(shots.items()):
                 dt = min((centre(o) - cam.matrix_world.translation).dot(-cm.col[2].normalized()) for o in tv)
                 halfw = pfrac(tv[0]) * tv[0].dimensions.x / 2
                 tc = centre(tv[0]); sgn = outdir(sd, yaw, F)
-                hx = (H - tc).dot(R) * sgn; cross = abs(yaw) < 75 and not held and not pm_ and hx < .8 * halfw and -.95 * HW < (H - A).dot(U) < 0
-                tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
-                rows[f] = dict(mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, hx=hx)
-            for kind in ('back', 'rev', 'cross'):
+                hx = (H - tc).dot(R) * sgn; cross = not 75 <= abs(yaw) <= 105 and not held and not pm_ and hx < .8 * halfw and -.95 * HW < (H - A).dot(U) < 0
+                xa = (A - tc).dot(R) * sgn; rf = rootfix(sd, yaw, F, halfw, xa); tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
+                rows[f] = dict(mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, root=rf is not None, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
+            for kind in ('back', 'rev', 'cross', 'root'):
                 bad = sorted(f for f, x in rows.items() if x[kind])
                 if bad:
-                    res['faults'].append(dict(kind=dict(back='BACKREACH', rev='REVELBOW', cross='HANDCROSS')[kind], ch=c.name, sd=sd, n=len(bad), first=bad[0], last=bad[-1]))
+                    res['faults'].append(dict(kind=dict(back='BACKREACH', rev='REVELBOW', cross='HANDCROSS', root='ROOTMERGE')[kind], ch=c.name, sd=sd, n=len(bad), first=bad[0], last=bad[-1]))
             res['rows']['%s %s' % (c.name, sd)] = dict(frames=len(rows), turned=sum(1 for x in rows.values() if x['F']))
             if rows: work.append((c, sd, HW, L, rows, (ap, b3, b3b, h3)))
 kinds = {}
@@ -126,10 +133,10 @@ if FIX and work:
         for f in fr:                                    # target hand (world) on Rick's hang; untouched frames keep theirs
             x = rows[f]
             if x['held'] or x['mv'] == 1: continue
-            side = x['F'] and abs(x['yaw']) >= 75 and sd == ('1' if x['F'] > 0 else '-1')
+            side = x['F'] and 75 <= abs(x['yaw']) <= 105 and sd == ('1' if x['F'] > 0 else '-1')
             if not x['cross'] and (not x['F'] or x['u'] >= -BACKLIM) and not side: continue
             # Rick's hang: chord .82 of the noodle (same reach rule as limbroot), at most BACKLIM behind, depth kept small
-            C = .82 * (L - x['mitt']); rel = x['H'] - x['A']; Dc = x['R'].cross(x['U']).normalized()
+            C = .82 * (L - x['mitt']); AA = x['A'] + x['R'] * (x['rf'] or 0); rel = x['H'] - AA; Dc = x['R'].cross(x['U']).normalized()
             ru, rv, rd = rel.dot(x['R']) * x['F'], rel.dot(x['U']), rel.dot(Dc)
             ru2 = -BACKLIM * C
             if side:
@@ -138,7 +145,7 @@ if FIX and work:
             Fq = x['F']
             if x['cross']:                           # the hand hangs past its own side of the body, never on the belly
                 sg_ = outdir(sd, x['yaw'], x['F']); Fq = 1; ru = rel.dot(x['R'])
-                ru2 = (x['tc'] - x['A']).dot(x['R']) + sg_ * (x['halfw'] + .08 * HW); ru2 = max(-.75 * C, min(.75 * C, ru2))
+                ru2 = (x['tc'] - AA).dot(x['R']) + sg_ * (x['halfw'] + .08 * HW); ru2 = max(-.75 * C, min(.75 * C, ru2))
             rd2 = max(-.3 * C, min(.3 * C, rd)); rv2 = -math.sqrt(max(0.0, C * C - ru2 * ru2 - rd2 * rd2))
             tgt[f] = x['R'] * (Fq * (ru2 - ru)) + x['U'] * (rv2 - rv) + Dc * (rd2 - rd)
         # weight: 1 on turned free frames, eased 4 f toward held / front frames
@@ -156,7 +163,7 @@ if FIX and work:
         for f in fr:
             x = rows[f]
             sc.frame_set(f)
-            A = ap.matrix_world.translation.copy(); H = h3.matrix_world.translation.copy()
+            A = ap.matrix_world.translation + x['R'] * (x['rf'] or 0); H = h3.matrix_world.translation.copy()
             dW = sm.get(f, Vector()) * (1 - x['mv'])
             Hn = H + dW; vv = Hn - A; c_ = vv.length
             Tarc = L - x['mitt']; Lr = Tarc * 1.06
@@ -180,7 +187,8 @@ if FIX and work:
             # right when he faces screen-right) is fully visible IN FRONT of the body; the far arm hides behind it, only its hand
             # showing past the outline. Applies on 3/4 and side views.
             # T010: the far arm starts behind the torso edge on every 3/4 view; it stays in front only while its hand works on the body
-            far = x['mv'] < .5 and abs(x['yaw']) >= 22 and (x['hx'] > .8 * x['halfw'] or x['cross']) and sd == ('1' if x['F'] > 0 else '-1'); nfar[0] += far
+            far = x['mv'] < .5 and 22 <= abs(x['yaw']) <= 105 and (x['hx'] > .8 * x['halfw'] or x['cross']) and sd == ('1' if x['F'] > 0 else '-1'); nfar[0] += far
+            if abs(x['yaw']) > 105: far = True          # seen from behind both arms work on his far side
             cp, tc, tn = x['cp'], x['tc'], x['tn']
             # clear the card by the noodle's full tube radius too: a tube only 1 cm behind pokes through as a thin sliver
             n3o = O['%s_n3%s' % (c.name, sd)]; dz_ = DZ + 1.5 * n3o.data.bevel_depth * abs(n3o.matrix_world.to_scale().x)

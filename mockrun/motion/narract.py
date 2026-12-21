@@ -28,6 +28,13 @@ ACTS (rig-local, in head widths HW):
   dismiss      tucked hand swings out to its side (1.05 HW), brow flat          (03/622)
   wrist_flick  arm folds up past the ear, snaps, other arm low                  (11/154)
   recoil       head tips back in 1 f, then straightens                          (10/623)
+  head_tilt    head tilts 19.5 deg in the card plane, shoulders follow a little  (Q15 1.46/min, the most common)
+  hand_lift    one free hand lifts .85 HW to chest height, out to its side        (Q15 .84/min)
+  hand_on_hip  free hand to the hip, elbow out                                     (Q15 .39/min)
+  palm_up      hand opens out at waist height .64 HW                              (Q15 .34/min)
+  laugh_bob    one chuckle: torso dips and rocks once, head bobs .19 HW           (Q15 .34/min)
+  arms_up      = arm_fling (Q15 .50/min, 1.17 HW)
+  Background mannerisms between cued acts are planned by mannerisms.py (Rick ~14/min per video) and run through this file.
   look_back, resolve, squint, grin_snap: face or turn-card acts (track C cards / turnsync); narract logs and skips them.
 
 RICK TIMING (B's Astra mannerism catalogue, Dec 21: assembly/rick-mannerisms/catalog.json, 23 annotations / 12 videos):
@@ -104,7 +111,10 @@ SLUMP = {}
 PRE = dict(belly_laugh=(26, 13, .29, 2), point=(20, 14, .84, 4), shrug=(24, 16, .6, 3), perk=(20, 16, .22, 4), puff=(46, 38, .08, 3),
            lean_in=(50, 37, .34, 2), nod=(22, 8, .18, 2), startle=(28, 24, .22, 1), arm_fling=(22, 14, 1.25, 2), palm_out=(12, 6, .72, 2),
            dismiss=(16, 10, 1.05, 2), wrist_flick=(12, 5, .72, 2), recoil=(11, 2, .23, 1), look_back=(24, 16, .43, 2),
-           resolve=(14, 12, .12, 1), squint=(16, 6, .09, 2), grin_snap=(22, 18, .18, 1))
+           resolve=(14, 12, .12, 1), squint=(16, 6, .09, 2), grin_snap=(22, 18, .18, 1),
+           # Q15 medians (18 videos, 263 beats): (duration, hold, amp, attack)
+           head_tilt=(25, 7, .34, 12), hand_lift=(31, 13, .85, 12), hand_on_hip=(25, 7, .32, 12), palm_up=(25, 7, .64, 12),
+           laugh_bob=(31, 13, .19, 12), arms_up=(37, 13, 1.17, 15))
 FACEONLY = ('look_back', 'resolve', 'squint', 'grin_snap')
 log = []
 
@@ -259,7 +269,35 @@ def act(c, kind, f0, f1, cue, rr):
             def fn(f, sd=sd):
                 x, z = card_axes(f); return ap_world(sd, f) + x * (float(sd) * .45 * HW) + z * (.35 * HW)
             hand_to(sd, fn, lambda f: wenv(f, f0, min(f1, f0 + 8), 1, rr.choice([3, 4])))
-    elif kind in ('arm_fling', 'palm_out', 'dismiss', 'wrist_flick'):
+    elif kind == 'head_tilt':        # Q15: head 19.5 deg in the card plane, shoulders/torso follow ~1/4, hold, ease back
+        d_ = cue.get('dir', rr.choice([-1, 1]))
+        for f in span:
+            w = wenv(f, f0, f1, att, rel)
+            if w <= 0: continue
+            if hp: add(hp, 'rotation_euler', 1, f, w * g * .34 * d_)
+            add(lean, 'rotation_euler', 1, f, w * g * .05 * d_)
+    elif kind == 'laugh_bob':        # Q15: one chuckle, torso dips and rocks once, head bobs .19 HW, damped return
+        d_ = rr.choice([-1, 1])
+        for f in span:
+            w = wenv(f, f0, f1, att, rel, 1.5)
+            if w <= 0: continue
+            bob = math.sin(math.pi * min(1, max(0, (f - f0 + att) / max(1, f1 - f0 + att))))
+            add(lean, 'location', 2, f, -w * g * .05 * hwl * bob)
+            add(lean, 'rotation_euler', 1, f, w * g * .08 * d_ * bob)
+            if hp: add(hp, 'location', 2, f, w * g * .06 * hwl * bob)
+    elif kind in ('hand_lift', 'hand_on_hip', 'palm_up'):
+        free = [sd for sd in ('-1', '1') if hands.get(sd) and not holding(hands[sd])]
+        if not free: print('NARRACT %s skipped on %s: both hands hold props' % (kind, c.name)); return
+        sd = cue.get('side') if cue.get('side') in free else rr.choice(free)
+        U = dict(hand_lift=(.25, .45), hand_on_hip=(-.7, .3), palm_up=(-.35, .6))[kind]
+        def mp(f):
+            x, z = card_axes(f); return ap_world(sd, f) + z * (U[0] * HW) + x * (float(sd) * U[1] * HW)
+        hand_to(sd, mp, lambda f: wenv(f, f0, f1, att, rel))
+        for f in span:
+            w = wenv(f, f0, f1, att, rel)
+            if w > 0: add(lean, 'rotation_euler', 1, f, -w * g * .02 * float(sd))
+    elif kind in ('arm_fling', 'arms_up', 'palm_out', 'dismiss', 'wrist_flick'):
+        if kind == 'arms_up': kind = 'arm_fling'
         sgn = side_to(tgt)
         if kind == 'arm_fling':      # both hands overhead, eyes squeezed (face), asymmetric fold on the way down (02/790)
             for k_, sd in enumerate(('-1', '1')):

@@ -25,7 +25,12 @@ step probe2     $RUN $B $MO/motionprobe.py $WD/p2.json
 step blcollide0 $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl0.json
 step bodyfix    $RUN $B $MO/bodyfix.py $WD/p2.json $B $WD/contacts_bl0.json
 step probe3     $RUN $B $MO/motionprobe.py $WD/p3.json
-step narract    $RUN $B $MO/narract.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $B
+step narract    $RUN $B $MO/narract.py ${CUES:-/home/user/mt/cues_mt.json} ${WORDS:-$W/rnzi6r/mockrun-2026-12-19/lead/vo/take2_final.words.json} $B --log $WD/narract.json
+# Rick's background mannerisms (Q15 ~5.2 body beats per visible actor-minute incl. the cued acts; listener deadpan during quotes)
+step mannerisms $RUN $B $MO/mannerisms.py $WD/mann_cues.json --acts $WD/narract.json --quotes ${QUOTES:-/home/user/mt/quotes_lisbon.json}
+echo '[]' > $WD/nowords.json
+step mannact    $RUN $B $MO/narract.py $WD/mann_cues.json $WD/nowords.json $B --log $WD/mannact.json
+HJCUES="${HJCUES:+$HJCUES,}$(cat $WD/mann_cues.json.spans 2>/dev/null)"; HJCUES="${HJCUES%,}"
 step snapsoften $RUN $B $MO/snapsoften.py $WD/p3.json $B
 step probe4     $RUN $B $MO/motionprobe.py $WD/p4.json
 step blcollide1 $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl1.json

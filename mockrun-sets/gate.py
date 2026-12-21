@@ -197,12 +197,12 @@ def build():
     pot = M.flat('gt_terracotta', (0.50, 0.20, 0.08), 0.85); green = M.cloth('gt_potleaf', (0.10, 0.22, 0.06))
     for px in (-(r + 1.95), (r + 1.95)):   # clear of the barrel and the leaning cart wheel (setcheck.collisions)
         S.cyl('gt_pot', (px, WY - 0.6, 0.25), 0.26, 0.5, pot, 16, r2=0.2)
-        o = S.cyl('gt_potplant', (px, WY - 0.6, 0.75), 0.36, 0.55, green, 12); o.modifiers.new('sub', 'SUBSURF').levels = 2
+        S.shrub('gt_potplant', (px, WY - 0.6, 0.48), 0.42, seed=int(px * 10))
     bw_ = M.planks('gt_barrelwood', (0.30, 0.16, 0.07), board=0.11); hp_ = M.flat('gt_hoop', (0.09, 0.09, 0.085), 0.45, 0.7)
     S.barrel((-2.6, WY - 0.7, 0.0), bw_, hp_)   # was -3.3: it passed through the potted plant (owner Dec 21)
     cm = M.planks('gt_crate', (0.42, 0.28, 0.13), board=0.1)
     S.box('crate', (-3.0, WY - 1.45, 0.25), (0.6, 0.5, 0.5), cm, 0.012); S.box('crate', (-3.05, WY - 1.4, 0.75), (0.5, 0.45, 0.5), cm, 0.012)
-    wh = S.cyl('gt_cartwheel', (2.55, WY - 0.25, 0.55), 0.55, 0.08, M.planks('gt_wheel', (0.28, 0.16, 0.07), axis='Z'), 24, rot=(math.radians(90), math.radians(12), 0))
+    wh = S.spoked_wheel('gt_cartwheel', (2.55, WY - 0.25, 0.55), 0.55, (math.radians(90), math.radians(12), 0), M.planks('gt_wheel', (0.28, 0.16, 0.07), axis='Z'), iron)   # spoked (a solid disc read as a blank wooden disc)
     wh['grounded'] = False; wh['hangs'] = True   # leans on the wall
     # houses across the street edge (left/right) to close the frame in wide shots
     for k, (hx, w_, c) in enumerate(((-16, 6, (0.62, 0.45, 0.25)), (15.5, 7, (0.58, 0.30, 0.24)))):
@@ -219,9 +219,7 @@ def build():
         parts.append(S.box('gt_cart_side', (0, sy * 0.372, BZ + 0.05 + 0.13), (1.24, 0.03, 0.26), cw_, 0.004))
         for k in range(4): parts.append(S.box('gt_cart_stake', (-0.55 + k * 0.367, sy * 0.395, BZ + 0.05 + 0.15), (0.04, 0.012, 0.32), cw2, 0.003))
         parts.append(S.box('gt_cart_shaft', (-1.05, sy * 0.30, BZ - 0.02), (0.95, 0.05, 0.05), cw2, 0.004))
-        w_ = S.cyl('gt_cart_wheel', (0.12, sy * 0.47, WR + 0.002), WR, 0.072, cw2, 28, rot=(math.radians(90), 0, 0)); parts.append(w_)
-        parts.append(S.cyl('gt_cart_hub', (0.12, sy * 0.51, WR + 0.002), 0.07, 0.06, iron, 12, rot=(math.radians(90), 0, 0)))
-        parts.append(S.cyl('gt_cart_tyre', (0.12, sy * 0.47, WR + 0.002), WR + 0.012, 0.064, iron, 28, rot=(math.radians(90), 0, 0)))
+        w_ = S.spoked_wheel('gt_cart_wheel', (0.12, sy * 0.47, WR + 0.012), WR, (math.radians(90), 0, 0), cw2, iron); parts.append(w_)
     parts.append(S.box('gt_cart_end', (0.605, 0, BZ + 0.05 + 0.13), (0.03, 0.70, 0.26), cw_, 0.004))
     parts.append(S.box('gt_cart_end', (-0.605, 0, BZ + 0.05 + 0.10), (0.03, 0.70, 0.20), cw_, 0.004))
     parts.append(S.box('gt_cart_axle', (0.12, 0, WR + 0.002), (0.06, 0.88, 0.06), iron, 0.004))

@@ -92,6 +92,7 @@ def floating_props(collection, tol=0.01, reach=0.6, fix=True):
     sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
     col = bpy.data.collections.get(collection); out = []
     names = [o.name for o in (col.all_objects if col else [])]   # hide/update below invalidates the live iterator
+    crev = [o for o in (col.all_objects if col else []) if o.get('crevice')]
     for nm in names:
         o = bpy.data.objects[nm]
         if o.type != 'MESH' or o.parent or o.hide_render or o.get('hangs') or o.get('envfx'): continue
@@ -105,7 +106,7 @@ def floating_props(collection, tol=0.01, reach=0.6, fix=True):
               (min(xs) * .3 + max(xs) * .7, min(ys) * .3 + max(ys) * .7)]
         pts += [(min(xs) * (1 - u) + max(xs) * u, min(ys) * (1 - v) + max(ys) * v) for u in (.1, .9) for v in (.1, .9)]   # near corners: legs
         gaps = []
-        grp = [o] + list(o.children_recursive)   # hide the prop and its parts (barrel hoops) from its own rays
+        grp = [o] + list(o.children_recursive) + crev   # hide the prop and its parts (barrel hoops) from its own rays; dark crevice/contact strips are never a support
         for q in grp: q.hide_viewport = True
         dg.update()   # rays start 3 cm above the bottom (a resting prop's support face is never behind the origin); the prop itself is hidden
         for x, y in pts:

@@ -86,6 +86,59 @@ def adopt(parent, *kids):
     for k in kids: k.parent = parent; k.matrix_parent_inverse = parent.matrix_world.inverted()
     return parent
 
+def ico(name, loc, r, mat, sub=1, scale=(1, 1, 1)):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r, location=loc)
+    o = bpy.context.active_object; o.name = name; o.scale = scale; o.data.materials.append(mat)
+    for c_ in list(o.users_collection): c_.objects.unlink(o)
+    link(o)
+    if sub: o.modifiers.new('sub', 'SUBSURF').levels = sub
+    for p in o.data.polygons: p.use_smooth = True
+    return o
+
+def shrub(name, loc, r, seed=0):
+    """potted shrub: 5 leaf clumps in two greens on a short stem (a single smooth blob read as a mushroom, API review)"""
+    rr = random.Random(seed); x, y, z = loc
+    lg = [M.cloth('st_leafA', (0.07, 0.24, 0.04)), M.cloth('st_leafB', (0.14, 0.34, 0.05))]
+    root = ico(name, (x, y, z + r * 0.75), r * 0.62, lg[0])
+    kids = [cyl(name + '_stem', (x, y, z + r * 0.3), r * 0.08, r * 0.6, M.planks('st_stem', (0.22, 0.13, 0.06)), 8)]
+    for k in range(5):
+        a = k * 1.256 + rr.uniform(-0.3, 0.3); d = r * rr.uniform(0.38, 0.55)
+        kids.append(ico(name + '_leaf', (x + d * math.cos(a), y + d * math.sin(a), z + r * rr.uniform(0.7, 1.1)), r * rr.uniform(0.32, 0.45), lg[k % 2]))
+    root['prop'] = 1
+    return adopt(root, *kids)
+
+def spoked_wheel(name, loc, R, rot, wood, iron, spokes=8):
+    """cart wheel: iron tyre ring, wooden felloe ring, spokes, hub (a solid disc read as a blank wooden disc, API review)"""
+    import mathutils
+    hub = cyl(name, loc, R * 0.16, 0.12, wood, 16, rot=rot)
+    q = mathutils.Euler(rot).to_matrix()
+    kids = [cyl(name + '_cap', loc, R * 0.09, 0.14, iron, 12, rot=rot)]
+    for nm, rad, mr, m in ((name + '_felloe', R - 0.035, 0.035, wood), (name + '_tyre', R - 0.004, 0.012, iron)):
+        bpy.ops.mesh.primitive_torus_add(major_radius=rad, minor_radius=mr, major_segments=40, minor_segments=8, location=loc, rotation=rot)
+        t = bpy.context.active_object; t.name = nm; t.data.materials.append(m)
+        for c_ in list(t.users_collection): c_.objects.unlink(t)
+        link(t); kids.append(t)
+    for k in range(spokes):
+        a = 2 * math.pi * k / spokes
+        d = q @ mathutils.Vector((math.cos(a), math.sin(a), 0)); c = mathutils.Vector(loc) + d * (R * 0.52)
+        sp = cyl(name + '_spoke', tuple(c), 0.016, R * 0.72, wood, 6)
+        sp.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); kids.append(sp)
+    hub['prop'] = 1
+    return adopt(hub, *kids)
+
+def puddle(name, loc, r, seed=0):
+    """wet accent (Rick spec v1.1): an irregular glossy puddle a few mm above the setts; reflects sky and facades."""
+    rr = random.Random(seed); x, y, z = loc; me = bpy.data.meshes.new(name); bm = bmesh.new(); NS = 28
+    vs = [bm.verts.new((r * (1 + 0.28 * math.sin(3 * a + seed) + 0.12 * math.sin(7 * a)) * math.cos(a) * 1.4,
+                        r * (1 + 0.28 * math.sin(3 * a + seed) + 0.12 * math.sin(7 * a)) * math.sin(a), 0)) for a in [2 * math.pi * k / NS for k in range(NS)]]
+    bm.faces.new(vs); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); o.location = (x, y, z); o.rotation_euler.z = rr.uniform(0, 3); link(o)
+    m, nt = M._new('st_puddle')
+    if nt is not None:
+        p = nt.nodes['Principled BSDF']; p.inputs['Base Color'].default_value = (0.16, 0.18, 0.20, 1); p.inputs['Roughness'].default_value = 0.02
+        p.inputs['Specular IOR Level'].default_value = 1.0
+    me.materials.append(m); return o
+
 def empty(name, loc):
     o = bpy.data.objects.new(name, None); o.location = loc; o.empty_display_size = 0.3; link(o, coll('MARKS')); return o
 
@@ -175,11 +228,21 @@ def shopfront(x, era, rnd, glow_E):
     for sx in (-1, 1):
         o = box(f'shop_door{"L" if sx < 0 else "R"}', (x + sx * dw / 4, FY + 0.02, dh / 2), (dw / 2 - 0.004, 0.07, dh - 0.02), door_m, 0.008)   # leaves meet (a 4 cm slit read as a black line)
         o['door_hinge_x'] = x + sx * dw / 2   # hinge on the outer edge (S10 door opens)
-        for k in range(3):   # raised panels are children of the leaf: they swing with it and stay inside its outline
-            p = box('door_panel', (x + sx * dw / 4, FY - 0.025, 0.45 + k * 0.8), (dw / 2 - 0.22, 0.02, 0.6), door_m, 0.006)
-            bpy.context.view_layer.update(); p.parent = o; p.matrix_parent_inverse = o.matrix_world.inverted()
-    kn = box('shop_knocker', (x + 0.18, FY - 0.04, 1.35), (0.05, 0.04, 0.14), M.flat('st_brass', (0.55, 0.38, 0.12), 0.35, 1.0))
-    dr = bpy.data.objects['shop_doorR']; bpy.context.view_layer.update(); kn.parent = dr; kn.matrix_parent_inverse = dr.matrix_world.inverted()   # swings with the leaf
+        lc = x + sx * dw / 4; pw = dw / 2 - 0.30; kids = []   # narrower panels leave room for the ring pull
+        for k in range(3):   # moulded panels (field + 4 moulding strips), children of the leaf; identical on both leaves
+            zc = 0.45 + k * 0.8; ph = 0.6
+            kids.append(box('door_panel', (lc, FY - 0.0215, zc), (pw, 0.012, ph), door_m, 0.003))
+            for sz in (-1, 1): kids.append(box('door_mould', (lc, FY - 0.028, zc + sz * ph / 2), (pw + 0.045, 0.024, 0.035), door_m, 0.004))
+            for sx2 in (-1, 1): kids.append(box('door_mould', (lc + sx2 * pw / 2, FY - 0.028, zc), (0.035, 0.024, ph - 0.035), door_m, 0.004))
+        # brass ring pull on each leaf near the meeting edge (a flat yellow box read as a blank primitive, API review)
+        px_ = lc - sx * 0.31; br = M.flat('st_brass', (0.55, 0.38, 0.12), 0.35, 1.0)
+        bp = cyl('shop_knocker' if sx > 0 else 'shop_pullL', (px_, FY - 0.0205, 1.3), 0.035, 0.01, br, 16, rot=(math.radians(90), 0, 0))
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.042, minor_radius=0.007, location=(px_, FY - 0.031, 1.3 - 0.04), rotation=(math.radians(90), 0, 0))
+        ring = bpy.context.active_object; ring.name = 'shop_ring'; ring.data.materials.append(br)
+        for c_ in list(ring.users_collection): c_.objects.unlink(ring)
+        link(ring); kids += [bp, ring]
+        bpy.context.view_layer.update()
+        for kd in kids: kd.parent = o; kd.matrix_parent_inverse = o.matrix_world.inverted()
     # stone surround with an arch-like lintel
     for sx in (-1, 1): box('shop_jamb', (x + sx * (dw / 2 + 0.12), FY - 0.06, dh / 2 + 0.1), (0.24, 0.14, dh + 0.2), frame_m, 0.015)
     box('shop_lintel', (x, FY - 0.07, dh + 0.25), (dw + 0.6, 0.16, 0.3), frame_m, 0.015)
@@ -253,7 +316,7 @@ def barrel(loc, m, hoop_m, h=0.9, r=0.30):
 
 def boat(loc, length=7.0, beam=2.2, rgb=(0.35, 0.06, 0.04), rz=0.0, seed=0, sail=True):
     """own-built Tagus-style cargo boat: lofted hull, gunwale, mast with furled sail. origin = waterline amidships."""
-    rnd = random.Random(seed); hull_m = M.planks(f'st_hull{seed}', rgb, board=0.16, axis='Y'); trim = M.planks('st_hulltrim', (0.55, 0.45, 0.25), board=0.2, axis='Y')
+    rnd = random.Random(seed); hull_m = M.hull_band(M.planks(f'st_hull{seed}', rgb, board=0.16, axis='Y'), 0.45, 0.62, ((0.92, 0.80, 0.25), (0.90, 0.90, 0.85), (0.20, 0.45, 0.25))[seed % 3]); trim = M.planks('st_hulltrim', (0.55, 0.45, 0.25), board=0.2, axis='Y')
     me = bpy.data.meshes.new('boat'); bm = bmesh.new(); rings = []; NS, NR = 12, 10
     for i in range(NS):
         t = i / (NS - 1); y = (t - 0.5) * length
@@ -277,6 +340,20 @@ def boat(loc, length=7.0, beam=2.2, rgb=(0.35, 0.06, 0.04), rz=0.0, seed=0, sail
         parts.append(cyl('boat_yard', (0, length * 0.12, 4.6), 0.045, 4.4, trim, 10, rot=(0, math.radians(90), math.radians(rnd.uniform(-25, 25)))))
         s = cyl('boat_sail', (0, length * 0.12, 4.45), 0.16, 3.6, M.cloth('st_sail', (0.75, 0.66, 0.50)), 14, rot=(0, math.radians(90), parts[-1].rotation_euler[2]))
         s.scale = (1.0, 1.25, 1.0); parts.append(s)
+        # rigging so the furled sail hangs from the masthead (API review: it read as a cylinder floating on the mast)
+        import mathutils
+        mt = mathutils.Vector((0, length * 0.12, 6.05)); yr = parts[-2].rotation_euler[2]
+        rope = M.cloth('st_rope', (0.50, 0.38, 0.22))
+        def line(nm, a_, b_):
+            d = b_ - a_; c_ = cyl(nm, tuple((a_ + b_) / 2), 0.012, d.length, rope, 6); c_.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); parts.append(c_)
+        for sgn in (-1, 1):
+            end = mathutils.Vector((sgn * 2.0 * math.cos(yr), length * 0.12 + sgn * 2.0 * math.sin(yr), 4.6))
+            line('boat_lift', mt, end)
+        line('boat_stayF', mt, mathutils.Vector((0, length * 0.47, 1.1))); line('boat_stayA', mt, mathutils.Vector((0, -length * 0.45, 1.0)))
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.1, minor_radius=0.025, location=(0, length * 0.12, 4.6))
+        pr_ = bpy.context.active_object; pr_.name = 'boat_parrel'; pr_.data.materials.append(trim)
+        for c_ in list(pr_.users_collection): c_.objects.unlink(pr_)
+        link(pr_); parts.append(pr_)
     host = bpy.data.objects.new('boat', None); link(host)
     for p in parts: p.parent = host
     host.location = loc; host.rotation_euler[2] = rz
@@ -336,12 +413,12 @@ def build(variant):
     # far bank: a Lisbon-coloured house line with red roofs (setmatch: the grey block band read colourless)
     box('farbank', (0, -232, 3), (900, 10, 6), M.plaster('st_farbank', (0.30, 0.38, 0.30)))
     fbc = [(0.70, 0.45, 0.18), (0.66, 0.30, 0.20), (0.78, 0.66, 0.42), (0.70, 0.52, 0.48), (0.80, 0.78, 0.70), (0.48, 0.58, 0.62)]
-    fbm = [M.plaster(f'st_fbhouse{k}', c) for k, c in enumerate(fbc)]; fbr = M.flat('st_fbroof', (0.55, 0.16, 0.06), 0.8)
+    fbm = [M.window_grid(M.plaster(f'st_fbhouse{k}', c)) for k, c in enumerate(fbc)]; fbr = M.flat('st_fbroof', (0.55, 0.16, 0.06), 0.8)   # window rows (plain boxes read as placeholders, API review)
     rx = random.Random(77); xx = -320.0
     while xx < 320:
         ww = rx.uniform(7, 14); hh = rx.uniform(7, 15); yy = -226 - rx.uniform(0, 6)
         box('fb_house', (xx + ww / 2, yy, 6 + hh / 2), (ww - 0.3, 6, hh), fbm[rx.randrange(len(fbm))])
-        box('fb_roof', (xx + ww / 2, yy, 6 + hh + 0.6), (ww + 0.2, 6.4, 1.2), fbr)
+        cyl('fb_roof', (xx + ww / 2, yy, 6 + hh + 1.8), 3.7, ww + 0.2, fbr, 3, rot=(0, -math.pi / 2, 0)).scale = (0.6, 1.0, 1.0)   # gable prism
         xx += ww
     for k in range(40):   # far bank houses: tiny pale boxes (read as a town across the river under haze)
         fx = rnd.uniform(-300, 300); box('farhouse', (fx, -222, rnd.uniform(9, 16)), (rnd.uniform(4, 9), 4, rnd.uniform(3, 6)), M.plaster('st_farhouse', (0.75, 0.72, 0.65)))
@@ -392,13 +469,14 @@ def build(variant):
         for sx in (-1, 1):
             for sy in (-1, 1): box('table_leg', (-5.0 + sx * 0.7, 2.0 + sy * 0.28, 0.45), (0.05, 0.05, 0.8), tm)
         for k in range(5):
-            cyl('cone', (-5.6 + k * 0.3, 2.0, 1.05), 0.08, 0.36, M.cloth('st_bluepaper', (0.03, 0.08, 0.30)), 16, r2=0.0)
+            cn = cyl('cone', (-5.6 + k * 0.3, 2.0, 1.05), 0.08, 0.36, M.cloth('st_bluepaper', (0.03, 0.08, 0.30)), 16, r2=0.0)
+            adopt(cn, cyl('cone_tip', (-5.6 + k * 0.3, 2.0, 1.177), 0.03, 0.11, M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7), 12, r2=0.0))   # white sugar loaf top: reads as sugar, not a blue cone
         empty('MARK_table', (-5.0, 2.0, 0.875))
         # hand cart on the street edge
         cm = M.planks('st_cart', (0.32, 0.20, 0.09), axis='Y')
         box('cart_bed', (-9.0, 0.6, 0.75), (1.1, 1.8, 0.08), cm, 0.008)
         for sy in (-1, 1): box('cart_side', (-9.0 + sy * 0.55, 0.6, 0.92), (0.05, 1.8, 0.3), cm, 0.006)
-        for sx in (-1, 1): cyl('cart_wheel', (-9.0 + sx * 0.62, 0.9, 0.48), 0.48, 0.07, cm, 24, rot=(0, math.radians(90), 0))
+        for sx in (-1, 1): spoked_wheel('cart_wheel', (-9.0 + sx * 0.62, 0.9, 0.48), 0.48, (0, math.radians(90), 0), cm, iron_m)
         box('cart_shaft', (-9.0, -0.6, 0.65), (0.6, 1.3, 0.05), cm)
         sack((-9.1, 0.4, 0.8), rnd, sackm); sack((-8.85, 0.95, 0.8), rnd, sackm)
         empty('MARK_cart', (-9.0, 0.6, 0.8))
@@ -435,7 +513,7 @@ def build(variant):
     pot = M.flat('st_terracotta2', (0.55, 0.20, 0.07), 0.85); leafm = M.cloth('st_potleaf', (0.08, 0.26, 0.05))
     for (px, py, pr) in ((5.7, 2.3, 0.26), (-2.6, 2.4, 0.2), (8.2, 2.3, 0.3)):
         cyl('pot', (px, py, 0.08 + pr), pr, 2 * pr, pot, 16, r2=pr * 0.8)
-        o = cyl('potplant', (px, py, 0.08 + 2 * pr + pr * 0.7), pr * 1.4, pr * 1.6, leafm, 12); o.modifiers.new('sub', 'SUBSURF').levels = 2
+        shrub('potplant', (px, py, 0.08 + 2 * pr - 0.02), pr * 1.5, seed=int(px * 10))
     bm_ = M.planks('st_bench', (0.38, 0.22, 0.09), axis='X')
     bx_ = -7.4 if era == 'old' else -9.8   # NOW: the cafe chairs stand at -7.2 (a chair passed through the bench)
     bn = box('bench', (bx_, 2.25, 0.5), (1.6, 0.42, 0.06), bm_, 0.006)
@@ -464,6 +542,7 @@ def build(variant):
             bparts += [box('bike_spoke', (wx_, 1.95, 0.42), (0.6, 0.01, 0.01), yb), box('bike_spoke', (wx_, 1.95, 0.42), (0.01, 0.01, 0.6), yb)]
         bf = box('bike_frame', (10.1, 1.95, 0.62), (1.0, 0.05, 0.06), yb); bf['grounded'] = True
         adopt(bf, box('bike_post', (10.3, 1.95, 0.75), (0.05, 0.05, 0.4), yb), *bparts)   # one bike: frame + wheels + spokes
+    # (puddles tried Dec 21: they mirrored the bright sky and read as blue cut-outs on the setts, so none; helper kept)
     # street lanterns on wall brackets (lit only at dusk)
     lan = []
     for k, lx in enumerate((-6.0, 3.4, 12.0)):

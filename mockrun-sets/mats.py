@@ -163,8 +163,10 @@ def glass_dark(name='st_glass'):
     """window panes seen from the street: dark, slightly blue, sky reflection (Rick windows read dark with a sheen)."""
     m, nt = _new(name)
     if nt is None: return m
-    p = nt.nodes['Principled BSDF']; p.inputs['Base Color'].default_value = (0.10, 0.12, 0.14, 1)
-    p.inputs['Roughness'].default_value = 0.2; p.inputs['Specular IOR Level'].default_value = 0.8; return m
+    p = nt.nodes['Principled BSDF']; p.inputs['Base Color'].default_value = (0.10, 0.12, 0.18, 1)
+    p.inputs['Roughness'].default_value = 0.06; p.inputs['Specular IOR Level'].default_value = 1.0
+    p.inputs['Coat Weight'].default_value = 1.0; p.inputs['Coat Roughness'].default_value = 0.03   # glossy panes reflect the sky (flat grey read unfinished, API review)
+    return m
 
 def water(name='st_water', deep=(0.03, 0.10, 0.12), shallow=(0.10, 0.22, 0.22)):
     m, nt = _new(name)
@@ -292,3 +294,40 @@ def ambient_cut(k=0.6, world=None):
         mu = N_.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = s0
         L_.new(ma.outputs[0], mu.inputs[0]); L_.new(mu.outputs[0], bg.inputs['Strength'])
         break
+
+
+def window_grid(m, w=2.4, h=3.0, mortar=0.75, win=(0.10, 0.11, 0.14)):
+    """far houses: rows of dark windows (object X/Z), so distant boxes read as buildings, not placeholders."""
+    nt = m.node_tree
+    if nt is None or 'WIN_grid' in nt.nodes: return m
+    N, L = nt.nodes, nt.links; p = N['Principled BSDF']
+    lk = next((l for l in L if l.to_socket == p.inputs['Base Color']), None)
+    tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); cb = N.new('ShaderNodeCombineXYZ')
+    L.new(tc.outputs['Object'], sp.inputs[0]); L.new(sp.outputs['X'], cb.inputs['X']); L.new(sp.outputs['Z'], cb.inputs['Y'])
+    br = N.new('ShaderNodeTexBrick'); br.name = 'WIN_grid'; br.offset = 0.0; br.squash = 1.0
+    br.inputs['Scale'].default_value = 1.0; br.inputs['Mortar Size'].default_value = mortar
+    br.inputs['Brick Width'].default_value = w; br.inputs['Row Height'].default_value = h; br.inputs['Mortar Smooth'].default_value = 0.0
+    L.new(cb.outputs['Vector'], br.inputs['Vector'])
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(br.outputs['Fac'], mx.inputs[0])
+    mx.inputs[6].default_value = (*win, 1)
+    if lk: L.new(lk.from_socket, mx.inputs[7])
+    else: mx.inputs[7].default_value = p.inputs['Base Color'].default_value
+    L.new(mx.outputs[2], p.inputs['Base Color'])
+    return m
+
+
+def hull_band(m, z0, z1, rgb):
+    """painted band along a boat's sheer (Tagus boats carry bright bands; a plain hull read as crude)."""
+    nt = m.node_tree
+    if nt is None or 'HULL_band' in nt.nodes: return m
+    N, L = nt.nodes, nt.links; p = N['Principled BSDF']
+    lk = next((l for l in L if l.to_socket == p.inputs['Base Color']), None)
+    tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sp.inputs[0])
+    a = N.new('ShaderNodeMath'); a.operation = 'GREATER_THAN'; a.inputs[1].default_value = z0; L.new(sp.outputs['Z'], a.inputs[0])
+    b = N.new('ShaderNodeMath'); b.operation = 'LESS_THAN'; b.inputs[1].default_value = z1; L.new(sp.outputs['Z'], b.inputs[0])
+    c = N.new('ShaderNodeMath'); c.operation = 'MULTIPLY'; c.name = 'HULL_band'; L.new(a.outputs[0], c.inputs[0]); L.new(b.outputs[0], c.inputs[1])
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(c.outputs[0], mx.inputs[0])
+    if lk: L.new(lk.from_socket, mx.inputs[6])
+    else: mx.inputs[6].default_value = p.inputs['Base Color'].default_value
+    mx.inputs[7].default_value = (*rgb, 1); L.new(mx.outputs[2], p.inputs['Base Color'])
+    return m

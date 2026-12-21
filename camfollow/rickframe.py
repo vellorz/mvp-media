@@ -339,6 +339,23 @@ def _track_box(cam, who):
     return ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) if b else None
 
 
+def _clamp_beats(plan, cname, beats):
+    """Beats follow the words, shots follow the cut plan, so a beat can start or end a few frames outside the frames its
+    camera shows. Clamp each to its no-cut run on this camera (and the scene range) before any pose is solved: past the
+    run the subject is hidden or gone and the pose is wrong. The first beat of a run starts on the run's first frame."""
+    runs = []
+    for s in sorted((s for s in plan["shots"] if s["cam"] == cname), key=lambda s: s["f0"]):
+        if runs and s.get("join_in") == "move" and runs[-1][1] == s["f0"]: runs[-1][1] = s["f1"]; runs[-1][2].add(s["shot"])
+        else: runs.append([s["f0"], s["f1"], {s["shot"]}])
+    end = _sc().frame_end + 1; out = []; seen = set()
+    for b in sorted(beats, key=lambda b: b["f0"]):
+        i, r = next((i, r) for i, r in enumerate(runs) if b["shot"] in r[2])
+        f0, f1 = max(b["f0"], r[0]), min(b["f1"], r[1], max(end, r[0] + 2))
+        if i not in seen: f0 = r[0]; seen.add(i)
+        if f1 - f0 >= 2: out.append(dict(b, f0=f0, f1=f1, run=i))
+    return out
+
+
 def place_beats(plan, hero_of=None, clear=True):
     """Q17 beat framing: one camera pose per narrated beat, so the screen shows what the current words name at Rick's
     size: char (hero .58 of frame height), char_action (.55), crowd (.35), place (wide, hero .12 here: Rick .08 but our
@@ -356,14 +373,14 @@ def place_beats(plan, hero_of=None, clear=True):
     for cname, beats in bycam.items():
         cam = bpy.data.objects.get(cname)
         if cam is None: continue
-        beats.sort(key=lambda b: b["f0"])
+        beats = _clamp_beats(plan, cname, beats)
         if clear:
             for idb, paths in ((cam, ("location", "rotation_euler", "delta_location", "delta_rotation_euler", "delta_rotation_quaternion")),
                                (cam.data, ("lens", "shift_x", "shift_y"))):   # camfollow re-adds its deltas afterwards
                 if idb.animation_data and idb.animation_data.action:
                     for fc in list(idb.animation_data.action.fcurves):
                         if fc.data_path in paths: idb.animation_data.action.fcurves.remove(fc)
-        prev = None; prev_shot = None
+        prev = None; prev_run = None
         for b in beats:
             s = shots[b["shot"]]; fs = dict(s.get("frame_spec") or {}); f = (b["f0"] + b["f1"]) // 2
             hero = hero_of(s) if hero_of else getattr(resolve(plan, b["shot"], fs.get("hero")), "name", None)
@@ -382,7 +399,7 @@ def place_beats(plan, hero_of=None, clear=True):
                     if b["named"] == "prop": note = "prop not in blend: framed the hero"
                     place(cam, who, dict(fs, hero_h=hh, hero_x=0.5), f, key=False)
             pose = (cam.location.copy(), cam.rotation_euler.copy(), cam.data.lens)
-            same_run = prev is not None and (prev_shot == b["shot"] or s.get("join_in") == "move" or b["f0"] != s["f0"])
+            same_run = prev is not None and prev_run == b["run"]
             h0 = b["f0"] - BEAT_LEAD + BEAT_MOVE if same_run else b["f0"]     # the hold: first and last settled frame
             h1 = max(b["f1"] - BEAT_LEAD - 1, h0 + 1)
             g = math.sqrt(1 + b.get("hold_zoom", 0.0)); trk = who if b["named"] in ("char", "char_action", "prop") else None
@@ -398,7 +415,7 @@ def place_beats(plan, hero_of=None, clear=True):
                                 if int(round(kp.co[0])) == fr: kp.interpolation = interp
             if prev is not None and not same_run: put(b["f0"] - 1, prev, "CONSTANT")
             put(h0, A, "LINEAR"); put(h1, Z)          # prev beat's last key (h1) eases over BEAT_MOVE into this h0
-            prev, prev_shot, prev_f = Z, b["shot"], h1
+            prev, prev_run = Z, b["run"]
             out.append(dict(b, missing=note, at=f))
     plan["beat_mode"] = True
     return out

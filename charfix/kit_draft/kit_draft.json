@@ -3,47 +3,47 @@
   "mum": {
    "head": "womanS",
    "body": "womanS",
-   "faces": 508,
+   "faces": 524,
    "body_cards": 81
   },
   "dad": {
-   "head": "gent",
+   "head": "teacher",
    "body": "organbuilder",
-   "faces": 508,
+   "faces": 509,
    "body_cards": 58
   },
   "gran": {
    "head": "grandma",
    "body": "grandma",
-   "faces": 508,
+   "faces": 587,
    "body_cards": 61
   },
   "kid1": {
    "head": "girl",
    "body": "girl",
-   "faces": 508,
+   "faces": 509,
    "body_cards": 56
   },
   "kid2": {
-   "head": "boyF",
-   "body": "boyF",
+   "head": "kidS",
+   "body": "kidS",
    "faces": 508,
-   "body_cards": 60
+   "body_cards": 48
   },
   "customer": {
    "head": "guestW",
    "body": "guestW",
-   "faces": 172,
+   "faces": 201,
    "body_cards": 74
   },
   "extra1": {
    "head": "fishwife",
    "body": "fishwife",
-   "faces": 508,
+   "faces": 593,
    "body_cards": 116
   },
   "extra2": {
-   "head": "sailor",
+   "head": "organbuilder",
    "body": "sailor",
    "faces": 508,
    "body_cards": 86
@@ -51,44 +51,44 @@
   "extra3": {
    "head": "teacher",
    "body": "choirman",
-   "faces": 508,
-   "body_cards": 66
+   "faces": 509,
+   "body_cards": 88
   },
   "crowd1": {
    "head": "teen",
    "body": "guestW",
-   "faces": 508,
-   "body_cards": 58
+   "faces": 579,
+   "body_cards": 74
   },
   "crowd2": {
    "head": "singerW",
    "body": "guestW",
    "faces": 208,
-   "body_cards": 58
+   "body_cards": 74
   },
   "crowd3": {
    "head": "girlF",
    "body": "guestW",
-   "faces": 508,
-   "body_cards": 58
+   "faces": 593,
+   "body_cards": 74
   },
   "crowd4": {
    "head": "womanS",
    "body": "guestW",
-   "faces": 508,
-   "body_cards": 58
+   "faces": 524,
+   "body_cards": 74
   },
   "crowd5": {
-   "head": "sailor",
+   "head": "archivist",
    "body": "guestW",
-   "faces": 508,
-   "body_cards": 58
+   "faces": 230,
+   "body_cards": 74
   },
   "crowd6": {
-   "head": "kidS",
+   "head": "organbuilder",
    "body": "guestW",
    "faces": 508,
-   "body_cards": 58
+   "body_cards": 74
   },
   "baker1": {
    "head": "organbuilder",
@@ -103,7 +103,7 @@
   "baker3": {
    "head": "archivist",
    "body": "baker jacket",
-   "faces": 208
+   "faces": 230
   }
  },
  "cast": {

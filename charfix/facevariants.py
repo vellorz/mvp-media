@@ -21,11 +21,28 @@ EXL, EXR, EYV = 416.0, 625.0, 540.0     # neutral eye centres (face2.py), eye li
 VARS = ('blinkhalf', 'blink', 'browup', 'lookL', 'lookR')
 
 
+SPLIT = False      # True after parts() had to cut a brow that is drawn joined to its eye
+
+
+EYD = 0.0          # how much lower than the standard face this character's eyes sit (boyL, kidS, singerM: about +85 px)
+
+
+def seat_eyes(neutral, back, cy):
+    """measure EYD on the neutral card. Without it the eyes of a low-seated face were not found and the blink cards had open eyes."""
+    global EYD
+    fm, _ = T.features(neutral, back, cy)
+    ys = [cen[1] for m, st, cen in T.comps(fm) if st[4] > 700 and st[2] < 0.25 * 2 * T.RX_IN and st[3] > 0.45 * st[2]
+          and min(abs(cen[0] - EXL), abs(cen[0] - EXR)) < 60 and -60 < cen[1] - (cy - 544.0 + EYV) < 150]
+    EYD = float(np.median(ys)) - (cy - 544.0 + EYV) if ys else 0.0
+    if abs(EYD) < 35: EYD = 0.0
+
+
 def parts(card, back, cy):
     """split the feature layer into eyes / brows / mouth+rest by component position."""
+    global SPLIT; SPLIT = False
     fm, base = T.features(card, back, cy)
     dy = cy - 544.0
-    ey = EYV + dy
+    ey = EYV + dy + EYD
     eyes = np.zeros_like(fm); brows = np.zeros_like(fm); rest = np.zeros_like(fm)
     for m, st, cen in T.comps(fm):
         x, y = cen
@@ -41,7 +58,7 @@ def parts(card, back, cy):
             if top < ey - 45 and h > 70 and w > 1.25 * h:
                 cut = int(ey - 22)
                 up = m.copy(); up[cut:] = False
-                brows |= up; eyes |= m & ~up
+                brows |= up; eyes |= m & ~up; SPLIT = True
             else:
                 eyes |= m
         else: rest |= m
@@ -83,6 +100,7 @@ def run(src, out, kinds, keys):
     for kind in kinds:
         back = T.load(os.path.join(src, f'{kind}_h_back.png'))
         cy = T.disc_cy(back)
+        seat_eyes(T.load(os.path.join(src, f'{kind}_h_neutral@F.png')), back, cy)
         bl = {}
         for k in ('blink', 'blink_half'):
             c = T.load(os.path.join(src, f'{kind}_h_{k}@F.png'))
@@ -96,6 +114,7 @@ def run(src, out, kinds, keys):
             if not os.path.exists(p): continue
             card = T.load(p)
             fm, base, eyes, brows, rest = parts(card, back, cy)
+            joined = SPLIT
             boxes = lens_boxes(rest, cy)
             clip = None
             if boxes:
@@ -108,7 +127,9 @@ def run(src, out, kinds, keys):
                 c, e = bl[k]
                 outs[v] = compose(card, base, brows | rest, c, e, clip)
             L, m = shift(card, brows, 0, -0.022 * W)
-            outs['browup'] = compose(card, base, eyes | rest, L, m & inner)
+            # brow and lid drawn as one shape (sad, angry, wince...): lifting the brow tore a white slash through the lid
+            # (draft check Q69), so these faces keep their brows still
+            outs['browup'] = card.copy() if joined else compose(card, base, eyes | rest, L, m & inner)
             for v, dx in (('lookL', -0.018 * W), ('lookR', 0.018 * W)):
                 L, m = shift(card, eyes, dx, 0)
                 outs[v] = compose(card, base, brows | rest, L, m & inner, clip)

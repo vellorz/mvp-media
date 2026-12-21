@@ -56,7 +56,9 @@ def pattern_mask(kind, H, W, box):
     return np.clip(m, 0, 1), p
 
 
-def pop_card(rgba, kind):
+def pop_card(rgba, kind, yaw=0, belt=None):
+    """belt: True/False = the front card's choice, so a belt never appears or disappears on a turn; None = decide here.
+    The buckle sits at the front of the body and moves with the turn (hidden from behind)."""
     out = rgba.copy().astype(np.float32)
     a = rgba[..., 3] > 128
     if not a.any(): return rgba
@@ -69,14 +71,17 @@ def pop_card(rgba, kind):
     detail = cv2.morphologyEx(detail.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0
     ys, xs = np.nonzero(a)
     # (4-) plain costume: add a belt with a buckle at 72 % of the torso height
-    if BELT_IF_PLAIN and kind not in NO_BELT and detail.sum() < 0.02 * inner.sum():
+    if belt is None: belt = needs_belt(rgba, kind)
+    if belt:
         y_b = int(ys.min() + 0.72 * (ys.max() - ys.min()))
-        belt = inner & (np.abs(np.arange(H)[:, None] - y_b) < 13)
-        out[belt, :3] = (92, 58, 40)
-        cxm = int(xs.mean())
-        buck = np.zeros((H, W), bool); buck[y_b - 15:y_b + 16, cxm - 17:cxm + 18] = True; buck &= inner
+        bm = inner & (np.abs(np.arange(H)[:, None] - y_b) < 13)
+        out[bm, :3] = (92, 58, 40)
+        r = np.nonzero(a[y_b])[0]; t = np.radians(yaw); cxm = int(r.mean() + (r[-1] - r[0]) / 2 * np.sin(t)); hb = int(17 * abs(np.cos(t))) + 1
+        buck = np.zeros((H, W), bool)
+        if np.cos(t) > 0.05: buck[y_b - 15:y_b + 16, max(0, cxm - hb):cxm + hb + 1] = True
+        buck &= inner
         out[buck, :3] = (236, 190, 48)
-        detail = detail | belt | buck
+        detail = detail | bm | buck
         cloth = cloth & ~detail
     # (1) cloth chroma lift
     c8 = np.clip(out[..., :3], 0, 255).astype(np.uint8)
@@ -116,6 +121,15 @@ def pop_card(rgba, kind):
             hsv[..., 1] = np.where(d, np.clip(hsv[..., 1] * 1.4, 0, 255), hsv[..., 1])
             out[..., :3] = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB).astype(np.float32)
     return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def needs_belt(rgba, kind):
+    """plain front (almost no drawn detail) -> the whole costume gets a belt, on every view"""
+    a = rgba[..., 3] > 128; rgb = rgba[..., :3].astype(np.float32)
+    inner = cv2.erode(a.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (37, 37))) > 0
+    d = inner & ~(cloth_mask(rgb, inner) & inner) & (rgb.mean(2) > 70)
+    d = cv2.morphologyEx(d.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    return bool(BELT_IF_PLAIN and kind not in NO_BELT and d.sum() < 0.02 * inner.sum())
 
 
 def set_contrast(costume_rgb, set_rgb):
@@ -185,8 +199,10 @@ if __name__ == '__main__':
     for k in ks:
         if k in done: print('POP', k, 'already done'); continue
         fs = sorted(glob.glob(os.path.join(d, f'{k}_btop*.png')))
+        from wrapcostume import yaw_of
+        belt = needs_belt(np.array(Image.open(os.path.join(d, f'{k}_btop.png')).convert('RGBA')), k)
         for p in fs:
-            Image.fromarray(pop_card(np.array(Image.open(p).convert('RGBA')), k)).save(p)
+            Image.fromarray(pop_card(np.array(Image.open(p).convert('RGBA')), k, yaw_of(os.path.basename(p)) or 0, belt)).save(p)
         done[k] = dict(pattern=PATTERN.get(k, 'weave'), cards=len(fs))
         print('POP', k, done[k], flush=True)
     json.dump(done, open(logp, 'w'), indent=1)

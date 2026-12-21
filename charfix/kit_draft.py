@@ -14,12 +14,12 @@ V19F, V19B = os.path.join(HERE, 'views19', 'face2cards'), os.path.join(HERE, 'vi
 
 # kind -> (head kind, body kind)   INFERRED casting for the draft; roles in CAST below
 KINDS = {
-    'mum': ('womanS', 'womanS'), 'dad': ('gent', 'organbuilder'), 'gran': ('grandma', 'grandma'),
-    'kid1': ('girl', 'girl'), 'kid2': ('boyF', 'boyF'),
+    'mum': ('womanS', 'womanS'), 'dad': ('teacher', 'organbuilder'), 'gran': ('grandma', 'grandma'),
+    'kid1': ('girl', 'girl'), 'kid2': ('kidS', 'kidS'),
     'customer': ('guestW', 'guestW'),
-    'extra1': ('fishwife', 'fishwife'), 'extra2': ('sailor', 'sailor'), 'extra3': ('teacher', 'choirman'),
+    'extra1': ('fishwife', 'fishwife'), 'extra2': ('organbuilder', 'sailor'), 'extra3': ('teacher', 'choirman'),
     'crowd1': ('teen', 'guestW'), 'crowd2': ('singerW', 'guestW'), 'crowd3': ('girlF', 'guestW'),
-    'crowd4': ('womanS', 'guestW'), 'crowd5': ('sailor', 'guestW'), 'crowd6': ('kidS', 'guestW'),
+    'crowd4': ('womanS', 'guestW'), 'crowd5': ('archivist', 'guestW'), 'crowd6': ('organbuilder', 'guestW'),
 }
 BAKERS = ['baker1', 'baker2', 'baker3']
 CAST = {'S06': {'extra_1': 'extra1', 'extra_2': 'extra2'}, 'S12': {'extra_1': 'extra1', 'extra_2': 'extra2', 'extra_3': 'extra3'},
@@ -42,7 +42,7 @@ def copy_as(srcs, base, kind, out, pre):
 def main():
     lf, lb, out = sys.argv[1:4]
     fo, bo = os.path.join(out, 'face2cards'), os.path.join(out, 'bodycards')
-    os.makedirs(fo, exist_ok=True); os.makedirs(bo, exist_ok=True)
+    for d in (fo, bo): shutil.rmtree(d, ignore_errors=True); os.makedirs(d)      # the kit is always built whole, no stale cards
     log = {}
     for k, (h, b) in KINDS.items():
         nf = copy_as([lf, V19F], h, k, fo, '_h_')
@@ -51,7 +51,10 @@ def main():
         print(k, log[k], flush=True)
     # bakers: library heads + new jacket (newchar) + 15 deg torso turns (bodyturn) + library limbs
     tmpf, tmpb = os.path.join(out, '_nc_f'), os.path.join(out, '_nc_b')
-    subprocess.run([sys.executable, os.path.join(HERE, 'newchar.py'), lf, lb, tmpf, tmpb, ','.join(BAKERS)], check=True)
+    base = os.path.join(out, '_nc_base'); os.makedirs(base, exist_ok=True)      # library limbs + the fixed views19 torsos (no hip tabs)
+    for src in (lb, V19B):
+        for p in glob.glob(os.path.join(src, '*.png')): shutil.copyfile(p, os.path.join(base, os.path.basename(p)))
+    subprocess.run([sys.executable, os.path.join(HERE, 'newchar.py'), lf, base, tmpf, tmpb, ','.join(BAKERS)], check=True)
     sys.path.insert(0, HERE); import newchar
     for k in BAKERS:
         h = newchar.SPECS[k]['head']
@@ -59,7 +62,9 @@ def main():
         for p in glob.glob(os.path.join(tmpb, f'{k}_*.png')): shutil.copyfile(p, os.path.join(bo, os.path.basename(p)))
         log[k] = dict(head=h, body='baker jacket', faces=nf)
     subprocess.run([sys.executable, os.path.join(HERE, 'bodyturn.py'), bo, bo, ','.join(BAKERS)], check=True)
-    shutil.rmtree(tmpf, ignore_errors=True); shutil.rmtree(tmpb, ignore_errors=True)
+    # one costume all the way round (Q28: the old turns left the side and back of the jacket blank)
+    subprocess.run([sys.executable, os.path.join(HERE, 'wrapcostume.py'), bo, ','.join(k + '=baker' for k in BAKERS)], check=True)
+    shutil.rmtree(base, ignore_errors=True); shutil.rmtree(tmpf, ignore_errors=True); shutil.rmtree(tmpb, ignore_errors=True)
     json.dump(dict(kinds=log, cast=CAST), open(os.path.join(out, 'kit_draft.json'), 'w'), indent=1)
 
 

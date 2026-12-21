@@ -39,6 +39,40 @@ def _grid(shape):
     return X, Y, np.clip((X - T.CX) / T.RX_IN, -1, 1), T.RY_IN
 
 
+_HEAD = {}      # view -> True inside the real, lumpy head outline (set by main from the featureless head)
+
+
+def set_heads(bare):
+    """The hair must run right up to the inked head outline. v3 cut it to a smooth ellipse, which left a sliver of skin
+    between two ink lines (lead's render, Dec 21: "doubled head edge")."""
+    for v, im in bare.items():
+        m = ((im[..., :3].astype(int).mean(2) > 150) & (im[..., 3] > 200)).astype(np.uint8)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+        m = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
+        _HEAD[v] = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))) > 0      # tuck under the outline
+
+
+def head_mask(shape, cy, view):
+    return _HEAD.get(view, T.ell_mask(shape, T.CX, cy, T.RX_IN, T.RY_IN))
+
+
+def clean_head(a, bare, view, tinted):
+    """drop what the old ring removal left on the bald cards: chin streaks, faint arcs, white ghosts of the front eyes"""
+    d = np.abs(a[..., :3].astype(int) - bare[..., :3]).sum(2)
+    k = np.zeros(d.shape, bool)
+    if not tinted:
+        ink = cv2.dilate((d > 40).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        faint = ((d > 0) & (d <= 40)).astype(np.uint8)
+        n, lab, _, _ = cv2.connectedComponentsWithStats(faint, 8)
+        area = np.bincount(lab.ravel(), minlength=n); hit = np.bincount(lab[ink], minlength=n)
+        k = (hit < 0.25 * area)[lab] & (faint > 0)                     # eye whites and teeth are ringed by ink: kept
+    if view[0] in 'FQ':
+        Y, X = np.mgrid[:d.shape[0], :d.shape[1]]
+        cy = 544.0; r = np.hypot((X - T.CX) / T.RX_IN, (Y - cy) / T.RY_IN)
+        k |= (r > 0.86) & (Y > cy + 0.30 * T.RY_IN)
+    a[k] = bare[k]
+
+
 def bangs_bottom(shape, cy, view):
     """bottom edge row per column of the hair over the face (no side-lock drop), for the clearance line."""
     X, Y, u, R = _grid(shape)
@@ -49,7 +83,7 @@ def bangs_bottom(shape, cy, view):
 
 def region(shape, cy, view):
     X, Y, u, R = _grid(shape)
-    inner = T.ell_mask(shape, T.CX, cy, T.RX_IN, T.RY_IN)
+    inner = head_mask(shape, cy, view)
     scallop = 7 * np.sin(X / 19.0) ** 2
     if view == 'B':
         top = cy - 0.75 * R + 0.30 * R * u ** 2               # from behind the bald crown shows clearly (no brows here)
@@ -64,8 +98,10 @@ def region(shape, cy, view):
     top = cy - CROWN * R + 0.30 * R * u ** 2
     # side locks drop to the cheeks outside the brows; on 3/4 the face shifts toward the near side, so that lock starts
     # further out (QR: +u side, QL: -u side) to keep CLEAR px from the near brow
+    # (3/4: no lock on the facing side at all - out there it was only a stray dark sliver)
     s0 = np.where(u > 0, SIDE_NEAR if view == 'QR' else SIDE0, SIDE_NEAR if view == 'QL' else SIDE0)
     side = np.clip((np.abs(u) - s0) / SIDE_W, 0, 1); side = side * side * (3 - 2 * side)
+    if view in ('QR', 'QL'): side = np.where((u > 0) == (view == 'QR'), 0, side)
     bot = cy - BANG * R + 0.04 * R * u ** 2 + side * 0.80 * R + scallop
     return inner & (Y >= top) & (Y <= bot)
 
@@ -134,7 +170,7 @@ def clamp_brows(a, cy, view, target=0.062):
     nn, nl, ns, _ = cv2.connectedComponentsWithStats(non.astype(np.uint8), 8)
     for i in range(1, nn):
         x, y, w, h, ar = ns[i]
-        if ar < 60 or ar > 40000 or y > cy - 0.20 * T.RY_IN: continue
+        if ar < 60 or ar > 40000 or h > 250 or y > cy - 0.20 * T.RY_IN: continue    # h: the jaw shadow is no mark
         m = nl == i
         need = int(np.ceil(0.03 * HW - float(dist[m].min())))
         if need <= 0: continue
@@ -158,7 +194,7 @@ def paint(a, cy, view):
         if len(cyy) < 12: continue
         cv2.line(m, (x, int(cyy.min() + 6)), (x + 10, int(cyy.max() - 6)), 255, 5, cv2.LINE_AA)
     a[(m > 127) & r, :3] = dark
-    T.ink_edge(a, r, T.ell_mask(a.shape, T.CX, cy, T.RX_IN, T.RY_IN), w=9)
+    T.ink_edge(a, r, head_mask(a.shape, cy, view), w=9)
 
 
 def main():
@@ -166,16 +202,21 @@ def main():
     names_from = sys.argv[sys.argv.index('--names-from') + 1] if '--names-from' in sys.argv else bald
     os.makedirs(out, exist_ok=True)
     back = load(os.path.join(bald, 'monk_h_back.png')); cy = T.disc_cy(back)
+    import browfix
+    heads, _ = browfix.bare_heads(lib, 'choirman'); bare = {v: h for v, (h, _) in heads.items()}
+    set_heads(dict(bare, B=back))
     names = sorted(f for f in os.listdir(names_from) if f.startswith('monk_h_') and f.endswith('.png'))
     n = mv = 0
     for f in names:
         p = os.path.join(bald, f)
         if not os.path.exists(p): p = os.path.join(lib, f.replace('monk_h_', 'choirman_h_', 1))
         a = load(p); v = view_of(f)
+        if v in bare and '@' in f and f.rsplit('@', 1)[1][:-4] == v:
+            clean_head(a, bare[v], v, any(t in f for t in ('rage', 'blush', 'queasy', 'tears', 'cry')))
         mv += clamp_brows(a, cy, v); clamp_brows(a, cy, v)   # 2nd pass: a mark nudged down may sit by a brow
         paint(a, cy, v)
         save(a, os.path.join(out, f)); n += 1
-    print('monkhair v3: %d cards, %d brows clamped, cy %.0f, clear %d px' % (n, mv, cy, CLEAR))
+    print('monkhair v4: %d cards, %d brows clamped, cy %.0f, clear %d px' % (n, mv, cy, CLEAR))
 
 
 if __name__ == '__main__':

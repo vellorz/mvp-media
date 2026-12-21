@@ -286,8 +286,10 @@ def view_q(card, back, base, fm, cy, hair_style, hair_col):
         paint_hair(out, far, hair_col, cy, strands=False)
         ink_edge(out, far, inner, w=9)
     # features: far eye at 416 -> 545 (x .8 width), near eye 625 -> 708; edges fixed
-    s = [CX - RX_OUT, 380, 452, 589, 661, CX + RX_OUT]
-    d = [CX - RX_OUT, 516, 574, 672, 744, CX + RX_OUT]
+    # the same scale runs to the outer rim of ring eyes and glasses (they reach x 285-740): with the knots at 380/661 their
+    # outer half was stretched 1.55x and the ring turned into a teardrop (Dec 21, shock faces)
+    s = [CX - RX_OUT, 285, 452, 589, 661, 700, CX + RX_OUT]
+    d = [CX - RX_OUT, 440, 574, 672, 744, 782, CX + RX_OUT]
     xm = inv_piecewise(s, d, card.shape[1])
     lay, lm = remap_x(card, fm, xm)
     lm &= inner
@@ -298,8 +300,37 @@ def view_q(card, back, base, fm, cy, hair_style, hair_col):
     return out
 
 
+_BALD = None
+
+
+def front_clear(base, cy):
+    """profile only: hair that hangs down the FACING side (a side lock or tuft) sits in front of the nose line from the side and
+    covers the eye (draft check Q39). Below the fringe the facing side becomes the plain head outline (assets/bald_head.png)."""
+    global _BALD
+    if _BALD is None: _BALD = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'bald_head.png'))
+    H, W = base.shape[:2]; X = np.arange(W)[None, :]; Y = np.arange(H)[:, None]
+    hair, hcol, _ = hair_info(base, cy)
+    a = base[..., 3] > 128
+    bald = cv2.warpAffine(_BALD, np.float32([[1, 0, 0], [0, 1, cy - disc_cy(_BALD)]]), (W, H))
+    side = X > CX + 0.45 * RX_IN
+    h = hair & a
+    low = side & (Y > cy - 0.12 * RY_IN) & (Y < cy + 0.95 * RY_IN) & h
+    if low.sum() < 900: return base                                          # nothing hangs in front of the face
+    # the fringe: hair joined to the crown at the middle of the forehead
+    mid = np.nonzero(h[:int(cy), int(CX) - 12:int(CX) + 13].all(1))[0]
+    fringe = len(mid) > 40
+    yc = (mid.max() + 26) if fringe else -1        # + X slope below: the cut rises toward the outline like a combed lock
+    if fringe: yc = yc - 0.10 * np.clip(X - (CX + 0.45 * RX_IN), 0, None)
+    zone = (X > CX + 0.30 * RX_IN) & (Y > yc)
+    out = base.copy(); out[zone] = bald[zone]
+    if fringe:                                                               # close the cut end of the fringe with the hair's own ink line
+        body = (cv2.dilate(h.astype(np.uint8), np.ones((13, 13))) > 0) & a
+        out[body & ~zone & (Y > yc - 10) & (X > CX + 0.28 * RX_IN)] = (*INK, 255)
+    return out
+
+
 def view_p(card, back, base, fm, cy, hair_style, hair_col):
-    out = base.copy()
+    out = front_clear(base, cy)
     inner = ell_mask(card.shape, CX, cy, RX_IN, RY_IN)
     X = np.arange(card.shape[1])[None, :]
     Y = np.arange(card.shape[0])[:, None]
@@ -315,9 +346,17 @@ def view_p(card, back, base, fm, cy, hair_style, hair_col):
         region = inner & ell_mask(card.shape, CX - 0.95 * RX_IN, (ys.min() + ys.max()) / 2, 0.26 * RX_IN, 0.36 * (ys.max() - ys.min()))
         paint_hair(out, region, hair_col, cy, strands=False)
         ink_edge(out, region, inner, w=9)
-    ylim = cy + 0.25 * RY_IN          # eyes/brows above, mouth/moustache below
-    up = fm & (Y < ylim) & (X >= 492)
-    lo = fm & (Y >= ylim)
+    ylim = cy + (KIND_SPLIT if KIND_SPLIT > 0.31 else 0.25) * RY_IN     # eyes/brows above, mouth/moustache below
+    isup, near_side = Y < ylim, X >= 492
+    # whole marks, never sliced: an eye that hangs below the split row (tall ovals, rings) was cut in two and its lower
+    # half slid off with the mouth (Dec 21, seen on mum/customer/boyL smile). Glasses and other wide marks keep the split.
+    isup = np.broadcast_to(isup, fm.shape).copy(); near_side = np.broadcast_to(near_side, fm.shape).copy()
+    for m, st, cen in comps(fm):
+        x, y, w, h = st[:4]
+        if w > 0.30 * 2 * RX_IN: continue
+        isup[m] = cen[1] < cy + KIND_SPLIT * RY_IN; near_side[m] = cen[0] >= CX
+    up = fm & isup & near_side
+    lo = fm & ~isup
     # eye/brow: near-eye centre 625 -> PROFILE_EYE_X, width x.78. Astra A3 (Dec 20, Rick #07, n=2 provisional): Rick's profile eye
     # sits ~0.36 HW from the head centre (ours was 0.24) -> +0.12 HW; mouth +0.08 HW (HW = head width 804 px)
     xs_up = (np.arange(card.shape[1]) - PROFILE_EYE_X) / 0.78 + 625
@@ -333,6 +372,9 @@ def view_p(card, back, base, fm, cy, hair_style, hair_col):
         xs_ = np.nonzero(lo.any(0))[0]
         mx = (xs_.min() + xs_.max()) / 2
         tx = PROFILE_MOUTH_X
+        # a low mouth (kidS, boyL, singerM) fell outside the round face and vanished: keep its centre on the skin
+        my = float(np.median(np.nonzero(lo.any(1))[0]))
+        tx = min(tx, CX + RX_IN * float(np.sqrt(max(0.0, 1 - ((my - cy) / RY_IN) ** 2))) - 34)
         xs_lo = (np.arange(card.shape[1]) - tx) / 0.55 + mx
         lay, lm = remap_x(card, lo, xs_lo)
         over(out, lay, lm & inner)
@@ -354,6 +396,7 @@ def kind_keys(src, kind):
 
 
 KIND_GLASSES = None
+KIND_SPLIT = 0.30            # eye/mouth split, in RY_IN below the disc centre; run() sets it from the neutral card
 
 
 def split_flush(card, cy, back=None, hair0=None, neutral=None):
@@ -460,6 +503,23 @@ def split_flush(card, cy, back=None, hair0=None, neutral=None):
     return clean, tint
 
 
+def drop_slivers(fm, base):
+    """thin scratches beside the hair or a braid are not face marks: they come from the hair drawing sitting 1-3 px differently on the
+    expression card than on the featureless head, and the turn carried them onto the cheek (Dec 21, boyL and kidS)"""
+    rgb = base[..., :3].astype(int); skin = (rgb.min(2) > 185) & (rgb.max(2) - rgb.min(2) < 40)
+    near = cv2.dilate((~skin).astype(np.uint8), np.ones((23, 23), np.uint8)) > 0
+    out = fm.copy()
+    for m, st, cen in comps(fm):
+        x, y, w, h, n = st[:5]
+        sub = np.pad(m[y:y + h, x:x + w], 1)
+        thick = cv2.distanceTransform(sub.astype(np.uint8), cv2.DIST_L2, 5).max()
+        if thick < 5.5 and near[m].mean() > 0.6: out &= ~m
+    return out
+
+
+VIEWS = 'QP'                 # set to 'Q' or 'P' to redo one view only
+
+
 def run(src, out, kinds, keys):
     os.makedirs(out, exist_ok=True)
     log = {}
@@ -469,7 +529,10 @@ def run(src, out, kinds, keys):
         neutral = load(os.path.join(src, f'{kind}_h_neutral@F.png'))
         fm0, base0 = features(neutral, back, cy)
         hair, hcol, style = hair_info(base0, cy)
-        global KIND_GLASSES
+        global KIND_GLASSES, KIND_SPLIT
+        # kidS/singerM faces sit low (eyes at +0.32 RY, others 0..+0.12): the split follows the character's own eyes
+        ey = [(c[1] - cy) / RY_IN for m, st, c in comps(fm0) if st[4] > 400 and st[2] < 0.30 * 2 * RX_IN and -0.1 < (c[1] - cy) / RY_IN < 0.36]
+        KIND_SPLIT = max(0.30, max(ey, default=0) + 0.14)
         Yn = np.arange(neutral.shape[0])[:, None]
         KIND_GLASSES = any(st[cv2.CC_STAT_WIDTH] > 0.42 * 2 * RX_IN for m, st, cen in comps(fm0 & (Yn < cy + 0.25 * RY_IN)))
         style = STYLE_OVERRIDE.get(kind, style)
@@ -483,13 +546,12 @@ def run(src, out, kinds, keys):
             if not os.path.exists(p): continue
             card = load(p)
             card, tint = split_flush(card, cy, back, hair, neutral)
-            fm, base = features(card, back, cy)
-            q = tint(view_q(card, back, base, fm, cy, style, hcol))
-            pp = tint(view_p(card, back, base, fm, cy, style, hcol))
-            save(q, os.path.join(out, f'{kind}_h_{key}@QR.png'))
-            save(q[:, ::-1].copy(), os.path.join(out, f'{kind}_h_{key}@QL.png'))
-            save(pp, os.path.join(out, f'{kind}_h_{key}@PR.png'))
-            save(pp[:, ::-1].copy(), os.path.join(out, f'{kind}_h_{key}@PL.png'))
+            fm, base = features(card, back, cy); fm = drop_slivers(fm, base)
+            for v, fn in (('Q', view_q), ('P', view_p)):
+                if v not in VIEWS: continue
+                im = tint(fn(card, back, base, fm, cy, style, hcol))
+                save(im, os.path.join(out, f'{kind}_h_{key}@{v}R.png'))
+                save(im[:, ::-1].copy(), os.path.join(out, f'{kind}_h_{key}@{v}L.png'))
             n += 1
         log[kind] = dict(cy=cy, hair_style=style, hair_rgb=hcol, keys=n)
         print(kind, log[kind], flush=True)

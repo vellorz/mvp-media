@@ -50,3 +50,15 @@ evidence/*.json (toy before/after), stills in /mnt/project-files/mock-run-2026-1
 - turncards.split_flush, even wash (boyL rage): when one flat colour covers the bare face, the clean card is the back disc plus the inked features only, and the turned face takes a flat wash; the neutral's hair mask is cut to hair-coloured pixels and whites stay white only when ink encloses them. Removes the light streaks on boyL rage/rage_red 3/4 and profile; soldier/shopman rage rebuilt the same way.
 - checks/browhair.brows: a brow candidate must have skin under it and lie mostly outside the hair (hair strand lines and fringe edges were counted as brows), and a face-wide wash that fills the skin under the brows is not hair.
 - Dec 21 browfix v2 on all 19 library kinds: views19 Q/P cards + 283 fixed @F cards (views19 now overrides those F cards too) and kit_draft. Exact gate PASS except grandma rage/rage_red. Do NOT use rage/rage_red on library kinds: the wash is boxed on 3/4 and profile.
+
+## Dec 21 evening: turns that hold up (draft faults Q8, Q28, Q39)
+| file | what |
+|---|---|
+| wrapcostume.py | one costume drawn as a map over (angle, height), read by every turn card: baker, sailor, organbuilder, shopman, monk. Use it for any costume with details that must reach the side or back |
+| checks/costumewrap.py | gate for torso turns: BLANK (a view with no costume) and JUMP (belt appears, jacket changes colour between two views) |
+| costumepop.py | belt yes/no is now decided once on the front card, the buckle moves with the turn |
+| turncards.py | profile: front_clear takes hair off the facing side below the fringe (assets/bald_head.png); eyes move whole; 3/4: ring eyes and glasses keep their shape; drop_slivers removes scratches beside hair; VIEWS='Q'/'P' redoes one view |
+| monkhair.py v4 | hair follows the real head outline (was a smooth ellipse inside a lumpy outline = double edge) |
+| edgefill.py | same gap on the library heads: hair is filled up to the outline |
+| checks/headedge.py | gate for a doubled head outline |
+| kit_draft.py | draft cast from library heads and bodies; always built whole |

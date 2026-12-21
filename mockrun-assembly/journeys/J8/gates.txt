@@ -13,8 +13,8 @@ hipjoin: HIPJOIN OK 2 characters | faults 0
 J8/gates/footlock.log:FOOTLOCK OK 3 planted spans | faults {}
 J8/gates/handjitter.log:HANDJITTER OK 4 arms | faults 0
 SCREEN HEADLAP S25 S25_monk+S25_shopman frames 1 from 1940 to 1940 worst 0.16 least 0.16
-SCREEN LEGLEN S25 S25_monk frames 8 from 1883 to 1900 worst 0.83 least 0.79
+SCREEN LEGLEN S25 S25_monk frames 4 from 1883 to 1891 worst 0.85 least 0.84
 SCREEN LEGLEN S25 S25_shopman frames 2 from 1939 to 1940 worst 1.17 least 1.12
-SCREENCHECK FAIL faults 11 frames 1876 1974 characters measured 2
+SCREENCHECK FAIL faults 7 frames 1876 1974 characters measured 2
 FLAG f1936 pitch 2 roll 0 lens 29 head 1.04,0.34 
-SEAMCHECK f1912 PASS 0; f1960 PASS 0
+SEAMCHECK f1912 PASS 0; f1960 PASS 0 (re-run on this version)

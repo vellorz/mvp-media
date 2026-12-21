@@ -300,10 +300,10 @@
   },
   {
    "t0": 16.4,
-   "t1": 17.6,
+   "t1": 17.07,
    "f0": 492,
-   "f1": 528,
-   "words": "to the sugar shop by the river,",
+   "f1": 512,
+   "words": "to the sugar shop",
    "named": "place",
    "subject": null,
    "shot": "S06",
@@ -311,6 +311,21 @@
     "char_h": 0.1
    },
    "hold_zoom": -0.133
+  },
+  {
+   "t0": 17.07,
+   "t1": 17.6,
+   "f0": 512,
+   "f1": 528,
+   "words": "by the river,",
+   "named": "char_action",
+   "subject": "monk",
+   "shot": "S06",
+   "target": {
+    "char_h": 0.45,
+    "face_h": 0.14
+   },
+   "hold_zoom": 0.02
   },
   {
    "t0": 17.6,
@@ -337,17 +352,17 @@
    "subject": "monk",
    "shot": "S07",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.95,
+    "face_h": 0.35
    },
    "hold_zoom": 0.016
   },
   {
    "t0": 19.5,
-   "t1": 20.7,
+   "t1": 20.1,
    "f0": 585,
-   "f1": 621,
-   "words": "The shop man laughed",
+   "f1": 603,
+   "words": "The shop man",
    "named": "char",
    "subject": "shopman",
    "shot": "S08",
@@ -358,34 +373,49 @@
    "hold_zoom": 0.188
   },
   {
-   "t0": 20.7,
+   "t0": 20.1,
    "t1": 22.4,
-   "f0": 621,
+   "f0": 603,
    "f1": 672,
-   "words": "so hard his belly shook.",
+   "words": "laughed so hard his belly shook.",
    "named": "char_action",
    "subject": "shopman",
    "shot": "S08",
    "target": {
-    "char_h": 0.4,
-    "face_h": 0.1
+    "char_h": 1.0,
+    "face_h": 0.36
    },
-   "hold_zoom": 0.1
+   "hold_zoom": 0.22
   },
   {
    "t0": 22.4,
-   "t1": 24.0,
+   "t1": 23.47,
    "f0": 672,
-   "f1": 720,
-   "words": "Sweets? From a monk?",
+   "f1": 704,
+   "words": "Sweets? From a",
    "named": "char",
    "subject": "shopman",
    "shot": "S09",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 1.0,
+    "face_h": 0.36
    },
-   "hold_zoom": 0.128
+   "hold_zoom": 0.06
+  },
+  {
+   "t0": 23.47,
+   "t1": 24.0,
+   "f0": 704,
+   "f1": 720,
+   "words": "monk?",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S09",
+   "target": {
+    "char_h": 0.95,
+    "face_h": 0.35
+   },
+   "hold_zoom": 0.0
   },
   {
    "t0": 24.0,
@@ -397,12 +427,13 @@
    "subject": "shopman",
    "shot": "S09",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 1.0,
+    "face_h": 0.36
    },
    "hold_zoom": 0.025
   }
  ],
  "beats_doc": "Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.",
- "beat_mode": true
+ "beat_mode": true,
+ "beats_note": "B 22:35Z: close-ups per lead L6-L8 (speaker big on quotes, belly laugh head-to-knees, monk reaction on monk?)"
 }

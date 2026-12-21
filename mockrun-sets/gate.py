@@ -14,7 +14,7 @@ usage: blender -b -P gate.py -- OUT.blend [--still OUT.png CAMS PCT SPP]
 import bpy, bmesh, math, random, sys, os
 from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'kit'))
-import mats as M, envfx as FX, street as S
+import mats as M, envfx as FX, street as S, rick_paving
 
 WY = 3.0; GW = 3.2; GH = 4.6   # wall plane, gateway width, arch apex height
 RC = 0.55   # gate leaves recessed into the arch (Rick #22 tunnel read: deep dark soffit, set-detail setmatch Dec 21)
@@ -89,7 +89,7 @@ def build():
                      tile=5.0, keep_hue=0.12, normal=0.1, flatten=0.5, fallback=lambda: M.cobbles('gt_setts_p'))   # bigger, softer joints (setmatch weak_edge/calm)   # 2.5x bigger, cool grey, calm (setmatch weak_edge)
     # ground: street + a stone threshold step under the gate
     S.box('gt_street', (0, -4, -0.05), (60, 16, 0.1), setts)
-    S.box('gt_path', (0, -3.0, 0.011), (2.6, 10.8, 0.02), M.cobbles('gt_pathflags', c1=(0.36, 0.33, 0.27), c2=(0.26, 0.24, 0.19), joint=(0.10, 0.09, 0.07), size=0.62, joint_w=0.035, bump=0.35, grain=0.045), 0.006)   # big worn flagstones to the gate, procedural: one calm value per flag + thin dark joints (setmatch f4e03f2: the scan's lichen/blotches kept weak_edge .331 whatever the flatten; a plain slab read as concrete)
+    S.box('gt_path', (0, -3.0, 0.011), (2.6, 10.8, 0.02), rick_paving.slabs(bpy.data.materials.new('gt_pathflags')), 0.006)   # Rick #22 terrace slabs
     S.box('gt_threshold', (0, WY - 0.35 + RC / 2, 0.06), (GW + 1.4, 0.9 + RC, 0.12), lime, 0.02)
     # behind the gate: an open sunny courtyard (Rick #22: every opening shows something behind it); the leaf gap is
     # covered by the right leaf's batten, and the leaves can swing inward without hitting a back plate
@@ -139,9 +139,16 @@ def build():
         S.box('gt_jamb_mortar', (side * (r + 0.22), WY - 0.06, spring / 2), (0.40, 0.14, spring), mortar)['crevice'] = True
     while z < spring - 0.01:
         for side in (-1, 1):
-            wq = 0.46 if k % 2 == 0 else 0.34
+            wq = 0.42   # full width: the short quoins left the black mortar backing open as slots (draft S05 whip, API SR5)
             S.box('gt_jamb', (side * (r + 0.01 + wq / 2), WY - 0.09, z + hb / 2), (wq, 0.22, hb - 0.01), tints[(k + (side > 0)) % 3], 0.012)
         z += hb; k += 1
+    # stone lining of the arch tunnel, joints in line with the front stones (the wall's brick pattern projected onto the
+    # curved soffit gave thick doubled black bars, API SR5); 1.2 cm proud of the opening, ends 10 cm before the leaves
+    y0_, y1_ = WY + 0.025, WY + RC - 0.10
+    for k in range(NV):
+        wedge('gt_soffit', math.pi * k / NV + gap / 2, math.pi * (k + 1) / NV - gap / 2, r - 0.012, r + 0.03, y0_, y1_, tints[k % 3])
+    for k in range(7):
+        for side in (-1, 1): S.box('gt_sidestone', (side * (r + 0.009), (y0_ + y1_) / 2, k * hb + hb / 2), (0.042, y1_ - y0_, hb - 0.01), tints[(k + (side > 0)) % 3], 0.004)
     # smooth roll moulding outside the voussoirs (replaces the beaded rope)
     rp = [(-(r + 0.47) * math.cos(math.pi * t / 32), WY - 0.16, spring + (r + 0.47) * math.sin(math.pi * t / 32)) for t in range(33)]
     rp = [(-(r + 0.47), WY - 0.16, 0.0)] + rp + [((r + 0.47), WY - 0.16, 0.0)]
@@ -150,14 +157,36 @@ def build():
     cu.bevel_depth = 0.06; cu.bevel_resolution = 3; cu.materials.append(lime)
     ro = bpy.data.objects.new('gt_roll', cu); S.link(ro)
     for side in (-1, 1):
-        S.cyl('gt_pinnacle', (side * (r + 0.6), WY - 0.1, GH + 0.9), 0.14, 1.2, lime, 8, r2=0.0)
+        # turned stone finial on a moulded block (a bare cone on a cube had no clear purpose, API SR6)
         S.box('gt_pinbase', (side * (r + 0.6), WY - 0.1, GH + 0.2), (0.32, 0.32, 0.3), lime, 0.02)
-    sh = S.lathe('gt_shield', [(0.0, -0.32), (0.18, -0.25), (0.26, 0.0), (0.26, 0.28), (0.0, 0.3)], (0, WY - 0.2, GH + 0.75), lime)
-    sh.rotation_euler = (math.radians(90), 0, 0); sh.scale = (1, 1, 0.12)
+        S.box('gt_pincap', (side * (r + 0.6), WY - 0.1, GH + 0.375), (0.40, 0.40, 0.07), lime, 0.015)
+        S.lathe('gt_pinnacle', [(0.13, 0), (0.15, 0.05), (0.09, 0.10), (0.07, 0.16), (0.13, 0.28), (0.15, 0.38), (0.11, 0.50), (0.05, 0.60), (0.045, 0.64), (0.075, 0.70), (0.06, 0.77), (0.002, 0.82)],
+                (side * (r + 0.6), WY - 0.1, GH + 0.408), lime)
+    # carved medallion over the keystone with the Order of Christ cross (was a blank ball)
+    MZ = GH + 0.86
+    sh = S.lathe('gt_shield', [(0.33, 0.0), (0.33, 0.07), (0.30, 0.10), (0.27, 0.10), (0.25, 0.07), (0.002, 0.07)], (0, WY - 0.0, MZ), lime, 40); sh.rotation_euler = (math.radians(90), 0, 0)
+    cr_ = M.flat('gt_crossred', (0.55, 0.05, 0.04), 0.7)
+    def flared(horizontal):
+        me = bpy.data.meshes.new('gt_cross'); bm = bmesh.new(); pts = [(-0.085, -0.21), (0.085, -0.21), (0.035, 0.0), (0.085, 0.21), (-0.085, 0.21), (-0.035, 0.0)]
+        if horizontal: pts = [(-b_, a_) for a_, b_ in pts]
+        d0 = 0.0015 if horizontal else 0.0   # the two bars never share a face plane
+        fr = [bm.verts.new((x_, WY - 0.095 - d0, MZ + z_)) for x_, z_ in pts]; bk = [bm.verts.new((x_, WY - 0.06 + d0, MZ + z_)) for x_, z_ in pts]
+        bm.faces.new(fr); bm.faces.new(list(reversed(bk)))
+        for q in range(6): bm.faces.new((fr[q], bk[q], bk[(q + 1) % 6], fr[(q + 1) % 6]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); me.materials.append(cr_)
+        S.link(bpy.data.objects.new('gt_cross', me))
+    flared(False); flared(True)
     # gate leaves (origin on hinges), lock, key, notice
     lL = leaf('GATE_leafL', -1, wood, iron); lR = leaf('GATE_leafR', 1, wood, iron)
     lock = S.box('GATE_lockplate', (-0.25, -0.1, 1.25), (0.22, 0.03, 0.3), iron, 0.006); lock.parent = lR
     kh = S.box('GATE_keyhole', (-0.25, -0.118, 1.22), (0.025, 0.01, 0.07), M.flat('gt_black', (0.0, 0.0, 0.0), 0.9)); kh.parent = lR
+    # riveted plate with a raised escutcheon and a round-topped keyhole (a flat slab with a slot looked unfinished, SR8)
+    for rx_ in (-1, 1):
+        for rz_ in (-1, 1):
+            rv = S.cyl('GATE_lockrivet', (-0.25 + rx_ * 0.085, -0.119, 1.25 + rz_ * 0.125), 0.014, 0.012, iron, 10, rot=(math.radians(90), 0, 0), r2=0.008); rv.parent = lR
+    br_ = M.flat('gt_brass', (0.50, 0.33, 0.10), 0.35, 1.0)
+    es = S.lathe('GATE_escutcheon', [(0.062, 0.0), (0.062, 0.006), (0.050, 0.012), (0.040, 0.006), (0.002, 0.005)], (-0.25, -0.1145, 1.235), br_, 28); es.rotation_euler = (math.radians(90), 0, 0); es.scale = (1, 1.25, 1); es.parent = lR
+    kt = S.cyl('GATE_keyhole_top', (-0.25, -0.1225, 1.255), 0.018, 0.006, bpy.data.materials['gt_black'], 16, rot=(math.radians(90), 0, 0)); kt.parent = lR
     S.empty('MARK_lock', (r - 0.25 - 0.0 + -r * 0 + 0.0 - 0.0 + (1.6 - 0.25 - 1.6) + 0.0, WY - 0.13, 1.22))
     bpy.data.objects['MARK_lock'].location = (1.6 - 0.25, WY + RC - 0.13, 1.22)
     key = S.lathe('KEY_big', [(0.0, 0.0), (0.018, 0.0), (0.018, 0.16), (0.012, 0.17), (0.012, 0.0)], (3.0, 1.85, 0.52), iron)
@@ -171,14 +200,33 @@ def build():
     nt.location = (0.75, -0.12, 1.75); nt.parent = lL   # studs reach y -0.10: paper 2 cm proud, flap 1.2 cm
     pm = M.cloth('gt_paper', (0.80, 0.76, 0.62), 0.9); me.materials.append(pm)
     txt = S.text('EDITAL', (0.75, -0.124, 1.92), 0.09, M.flat('gt_ink', (0.03, 0.03, 0.03), 0.9), name='NOTICE_word', extrude=0.0); txt.parent = lL
-    wv = nt.modifiers.new('flap', 'WAVE'); wv.use_normal = True; wv.use_x = False; wv.use_y = False; wv.height = 0.012; wv.width = 0.4; wv.speed = 0.15
+    wv = nt.modifiers.new('flap', 'WAVE'); wv.use_normal = True; wv.use_x = False; wv.use_y = False; wv.height = 0.004; wv.width = 0.4; wv.speed = 0.15
     wv.start_position_x = -0.5; wv.start_position_y = -0.5; wv.falloff_radius = 0.6   # word area (top) stays flat: no flicker under the text
+    # the notice has a body text, wax seal and two nails (a blank card at the focal point, API SR6/SR8). 1834: convents closed by decree
+    ink_ = bpy.data.materials['gt_ink']
+    for q, ln in enumerate(('POR DECRETO DE 1834', 'FICA EXTINTO ESTE', 'CONVENTO E TODOS', 'OS SEUS BENS')):
+        t_ = S.text(ln, (0.75, -0.1265, 1.835 - q * 0.052), 0.032, ink_, name='NOTICE_line', extrude=0.0); t_.parent = lL
+    wx_ = S.lathe('NOTICE_seal', [(0.034, 0.0), (0.036, 0.006), (0.026, 0.010), (0.022, 0.007), (0.002, 0.007)], (0.86, -0.1245, 1.56), M.flat('gt_wax', (0.50, 0.03, 0.03), 0.35), 18); wx_.rotation_euler = (math.radians(90), 0, 0); wx_.parent = lL
+    for nx_ in (0.57, 0.93):
+        n_ = S.cyl('NOTICE_nail', (nx_, -0.125, 2.0), 0.010, 0.012, iron, 10, rot=(math.radians(90), 0, 0)); n_.parent = lL
     # bell tower behind the wall + monastery roofs
     S.box('gt_tower', (5.5, WY + 4.0, 7.5), (3.2, 3.2, 15.0), limew)
-    for side in (-1, 1):
-        S.box('gt_belfry', (5.5, WY + 2.38, 12.6), (1.0, 0.05, 1.8), M.flat('gt_dark', (0.12, 0.08, 0.06), 0.9))   # belfry interior: deep warm shadow, not a black hole
-    S.cyl('gt_bell', (5.5, WY + 2.6, 12.4), 0.38, 0.6, M.flat('gt_bronze', (0.35, 0.22, 0.08), 0.35, 1.0), 20, r2=0.18)
-    S.cyl('gt_spire', (5.5, WY + 4.0, 16.3), 1.9, 2.6, roof, 4, r2=0.0).rotation_euler[2] = math.radians(45)
+    # belfry: arched stone opening with a dark warm interior, the bell hangs from a wooden yoke; overhanging cornice and a
+    # full pyramid roof (the old roof was narrower than the tower: only a crooked corner showed, API SR1/SR8)
+    TF = WY + 2.4; BZ_ = 12.3
+    S.box('gt_belfry', (5.5, TF - 0.012, BZ_), (1.3, 0.024, 1.7), M.flat('gt_dark', (0.12, 0.08, 0.06), 0.9))
+    ar = S.cyl('gt_belfry_arch', (5.5, TF - 0.0135, BZ_ + 0.85), 0.65, 0.027, bpy.data.materials['gt_dark'], 40, rot=(math.radians(90), 0, 0))
+    for sx in (-1, 1): S.box('gt_belfry_jamb', (5.5 + sx * 0.76, TF - 0.12, BZ_), (0.22, 0.26, 1.7), lime, 0.015)
+    S.box('gt_belfry_sill', (5.5, TF - 0.16, BZ_ - 0.94), (2.0, 0.34, 0.18), lime, 0.02)
+    for q in range(9):
+        a0 = math.pi * q / 9 + 0.008; a1 = math.pi * (q + 1) / 9 - 0.008
+        w_ = wedge('gt_belfry_vous', a0, a1, 0.65, 0.87, TF - 0.25, TF + 0.01, tints[q % 3]); w_.location = (5.5, 0, BZ_ + 0.85 - spring)
+    S.box('gt_bellyoke', (5.5, TF - 0.10, BZ_ + 0.72), (1.34, 0.14, 0.14), wood, 0.01)
+    S.lathe('gt_bell', [(0.36, 0.0), (0.37, 0.04), (0.30, 0.16), (0.24, 0.36), (0.21, 0.52), (0.14, 0.62), (0.06, 0.65), (0.05, 0.75)], (5.5, TF - 0.42, BZ_ - 0.09), M.flat('gt_bronze', (0.45, 0.28, 0.09), 0.35, 1.0))
+    S.box('gt_bellhanger', (5.5, TF - 0.27, BZ_ + 0.70), (0.10, 0.42, 0.08), iron, 0.005)
+    S.box('gt_towercorn', (5.5, WY + 4.0, 15.08), (3.7, 3.7, 0.26), lime, 0.03)
+    S.cyl('gt_spire', (5.5, WY + 4.0, 15.21 + 1.2), 2.5, 2.4, roof, 4, r2=0.0, rot=(0, 0, math.radians(45)))
+    S.lathe('gt_spireknob', [(0.05, 0), (0.05, 0.12), (0.14, 0.2), (0.14, 0.3), (0.002, 0.42)], (5.5, WY + 4.0, 17.52), lime, 16)
     me = bpy.data.meshes.new('gt_roofm'); me.from_pydata([(-20, 0, 0), (20, 0, 0), (20, 5, 2.2), (-20, 5, 2.2)], [], [(0, 1, 2, 3)])
     ro = bpy.data.objects.new('gt_roof', me); ro.location = (0, WY + 1.3, 6.4); me.materials.append(roof); S.link(ro); ro.modifiers.new('sol', 'SOLIDIFY').thickness = 0.06
     # cypress trees behind the wall (dark green cones) + an olive tree in a stone planter + a bench (props per frame)

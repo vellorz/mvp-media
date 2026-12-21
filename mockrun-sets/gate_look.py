@@ -138,13 +138,22 @@ def verge(name, x0, x1):
         x = x0 + 0.15 + i / 4.0
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.2 + 0.07 * ((i * 7) % 3), location=(x, 2.2 + 0.25 * ((i * 5) % 3), 0.06))
         c = bpy.context.active_object; c.name = f'{name}_clump{i}'; c.scale = (1.2, 0.8, 0.7); c.data.materials.append(m)
-    # wild flowers in the verge (API review SR8: "plain grass patches"): small white / yellow / red heads in loose clusters
-    fl = [bpy.data.materials.get(n) or _flower_mat(n, c_) for n, c_ in (('gt_flw_w', (0.92, 0.90, 0.84)), ('gt_flw_y', (0.95, 0.72, 0.08)), ('gt_flw_r', (0.75, 0.08, 0.06)))]
-    import random as _r; rf = _r.Random(hash(name) % 1000)
-    for i in range(int((x1 - x0) * 6)):
-        x = rf.uniform(x0 + 0.1, x1 - 0.1); y = rf.uniform(1.4, 2.6)
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.045, location=(x, y, 0.035))
-        f = bpy.context.active_object; f.name = f'{name}_clumpflower{i}'; f.scale = (1, 1, 0.6); f.data.materials.append(fl[i % 3])
+    # grass blades + real flower clumps (close up the flat strip read as plastic and the flower heads as pebbles, Dec 21)
+    import random as _r, street as S; rf = _r.Random(int(x0 * 10) + 99)
+    me = bpy.data.meshes.get('gt_tuft')
+    if me is None:
+        vs, fs = [], []; rt = _r.Random(4)
+        for q in range(16):
+            a = rt.uniform(0, 6.28); d = rt.uniform(0, 0.09); hx = rt.uniform(0.09, 0.19); lx, ly = rt.uniform(-.05, .05), rt.uniform(-.05, .05)
+            bx, by = d * math.cos(a), d * math.sin(a); t = rt.uniform(0, 3.14); wx, wy = 0.009 * math.cos(t), 0.009 * math.sin(t); n0 = len(vs)
+            vs += [(bx - wx, by - wy, -0.01), (bx + wx, by + wy, -0.01), (bx + wx * .7 + lx * .4, by + wy * .7 + ly * .4, hx * .55), (bx - wx * .7 + lx * .4, by - wy * .7 + ly * .4, hx * .55), (bx + lx, by + ly, hx)]
+            fs += [(n0, n0 + 1, n0 + 2, n0 + 3), (n0 + 3, n0 + 2, n0 + 4)]
+        me = bpy.data.meshes.new('gt_tuft'); me.from_pydata(vs, [], fs); me.materials.append(flat_mat('gt_blade', (0.17, 0.42, 0.06), 0.8))
+    for i in range(int((x1 - x0) * 34)):
+        t = bpy.data.objects.new(f'{name}_clumptuft', me); t.location = (rf.uniform(x0 + 0.1, x1 - 0.1), rf.uniform(1.2, 2.75), 0.012); t.rotation_euler[2] = rf.uniform(0, 6.28); k_ = rf.uniform(0.7, 1.3); t.scale = (k_, k_, k_)
+        bpy.context.scene.collection.objects.link(t)
+    for i in range(int((x1 - x0) * 1.6)):
+        S.blossoms(f'{name}_clumpflower', (rf.uniform(x0 + 0.2, x1 - 0.2), rf.uniform(1.3, 2.3), 0.012), i % 3, r=rf.uniform(0.09, 0.13))
     return o
 
 

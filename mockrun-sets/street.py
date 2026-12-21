@@ -21,7 +21,7 @@ usage: blender -b -P street.py -- VARIANT OUT.blend [--still OUT.png CAM PCT SPP
 import bpy, bmesh, math, random, sys, os
 from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'kit'))
-import mats as M, envfx as FX
+import mats as M, envfx as FX, rick_paving
 
 FY = 2.6
 VARIANTS = {
@@ -29,8 +29,9 @@ VARIANTS = {
                        sky_S=1.0, fill_E=60, fill_rgb=(0.75, 0.85, 1.0), lanterns=0.0, shopglow=40, era='old', fx=('gulls', 'dust', 'sparkle')),
     'QUEUE_DAY':  dict(sun_pos=(-0.92, -0.45, 0.30), sun_E=4.2, sun_rgb=(1.0, 0.68, 0.38), sky_zen=(0.12, 0.20, 0.45), sky_hor=(1.0, 0.64, 0.34),
                        sky_S=0.9, fill_E=38, fill_rgb=(0.70, 0.78, 1.0), lanterns=0.0, shopglow=60, era='old', fx=('pigeons', 'dust', 'sparkle')),
-    'QUEUE_DUSK': dict(sun_pos=(-0.95, -0.25, 0.07), sun_E=1.2, sun_rgb=(1.0, 0.55, 0.30), sky_zen=(0.04, 0.05, 0.20), sky_hor=(0.85, 0.42, 0.28),
-                       sky_S=0.55, fill_E=35, fill_rgb=(0.50, 0.55, 0.95), lanterns=90.0, shopglow=160, era='old', fx=('motes_lantern', 'pigeons', 'rays_window')),
+    # blue hour (Rick night band #22/24/35, setmatch Dec 21: ours was half as bright and one orange): cool key + sky + fill, warm ONLY from lamps/windows
+    'QUEUE_DUSK': dict(sun_pos=(-0.80, -0.45, 0.45), sun_E=0.7, sun_rgb=(0.42, 0.55, 1.0), sky_zen=(0.05, 0.10, 0.38), sky_hor=(0.30, 0.38, 0.80),
+                       sky_S=0.85, fill_E=60, fill_rgb=(0.40, 0.52, 1.0), lanterns=60.0, shopglow=120, era='old', fx=('motes_lantern', 'pigeons', 'rays_window')),
     'NOW':        dict(sun_pos=(0.85, -0.30, 0.48), sun_E=5.2, sun_rgb=(1.0, 0.96, 0.88), sky_zen=(0.04, 0.17, 0.55), sky_hor=(0.60, 0.75, 0.90),
                        sky_S=1.05, fill_E=60, fill_rgb=(0.78, 0.87, 1.0), lanterns=0.0, shopglow=50, era='now', fx=('pigeons', 'steam_boxes', 'dust', 'rays_sun')),
 }
@@ -107,6 +108,38 @@ def shrub(name, loc, r, seed=0):
     root['prop'] = 1
     return adopt(root, *kids)
 
+def blossoms(name, loc, col, r=0.085, seed=0):
+    """a real flower clump: leaf mound + 3 five-petal blooms with yellow centres tilted to the street (API review Dec 21:
+    window boxes held bare coloured cylinders). One shared mesh per colour."""
+    key = f'st_bloom_{col}'; me = bpy.data.meshes.get(key)
+    if me is None:
+        from mathutils import Matrix
+        me = bpy.data.meshes.new(key); bm = bmesh.new(); rr = random.Random(3 + col)
+        def blob(c, rad, sc, mi, rotx=0.0):
+            g = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=rad, matrix=Matrix.Translation(c) @ Matrix.Rotation(rotx, 4, 'X') @ Matrix.Diagonal((*sc, 1)))
+            for f in {f for v in g['verts'] for f in v.link_faces}: f.material_index = mi; f.smooth = True
+        for k in range(6):
+            a = k * 1.05; blob((0.055 * math.cos(a), 0.045 * math.sin(a), 0.02 + 0.02 * (k % 2)), 0.045, (1, 0.8, 0.9), 2)
+        tilt = math.radians(55)   # bloom faces the street (-Y) and a little up
+        for (bx, by, bz) in ((-0.045, -0.035, 0.075), (0.05, -0.045, 0.065), (0.005, -0.01, 0.125)):
+            blob((bx, by + 0.012, bz - 0.035), 0.012, (0.6, 0.6, 3.5), 2)
+            for k in range(5):
+                a = k * 2 * math.pi / 5 + bx * 9; u, v = 0.028 * math.cos(a), 0.028 * math.sin(a)
+                blob((bx + u, by - v * math.cos(tilt), bz + v * math.sin(tilt)), 0.022, (1, 1, 0.35), 0, tilt)
+            blob((bx, by - 0.012, bz + 0.008), 0.014, (1, 1, 0.6), 1, tilt)
+        bm.to_mesh(me); bm.free()
+        me.materials.append(M.flat(f'st_petal{col}', ((0.72, 0.03, 0.05), (0.90, 0.30, 0.42), (0.92, 0.88, 0.80))[col], 0.7))
+        me.materials.append(M.flat('st_petalcentre', (0.92, 0.60, 0.05), 0.7)); me.materials.append(M.cloth('st_leafB', (0.14, 0.34, 0.05)))
+    o = bpy.data.objects.new(name, me); o.location = loc; o.scale = (r / 0.085,) * 3; link(o); return o
+
+def loaf(name, loc, h, r):
+    """sugar loaf: rounded white cone, blue paper round the lower half with a loose collar, twine (a sharp cone read as an abstract primitive)"""
+    sug = M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7); bpap = M.cloth('st_bluepaper2', (0.05, 0.14, 0.42)); tw = M.cloth('st_rope', (0.50, 0.38, 0.22))
+    o = lathe(name, [(r * 0.96, 0), (r * 0.80, h * 0.35), (r * 0.62, h * 0.65), (r * 0.50, h * 0.84), (r * 0.36, h * 0.94), (r * 0.18, h * 0.985), (0.002, h)], loc, sug, 20)
+    pap = lathe(name + '_paper', [(r * 1.04, 0.001), (r * 0.88, h * 0.36), (r * 0.80, h * 0.42), (r * 0.98, h * 0.52), (r * 0.93, h * 0.52), (r * 0.74, h * 0.42)], loc, bpap, 20)
+    twn = lathe(name + '_twine', [(r * 0.80, h * 0.40), (r * 0.90, h * 0.41), (r * 0.90, h * 0.435), (r * 0.80, h * 0.445)], loc, tw, 20)
+    return adopt(o, pap, twn)
+
 def spoked_wheel(name, loc, R, rot, wood, iron, spokes=8):
     """cart wheel: iron tyre ring, wooden felloe ring, spokes, hub (a solid disc read as a blank wooden disc, API review)"""
     import mathutils
@@ -163,7 +196,7 @@ def window(x, z, w, h, wall_y, frame_m, shutter_m, glass_m, balcony=False, iron_
     if rnd and balcony is False and rnd.random() < 0.35:   # flower box on the sill
         box('flowerbox', (x, wall_y - 0.2, z - h / 2 + 0.06), (w * 0.9, 0.18, 0.16), M.planks('st_flowerbox', (0.25, 0.10, 0.05), axis='X'), 0.006)
         for k in range(5):
-            o = cyl('flower', (x - w * 0.36 + k * w * 0.18, wall_y - 0.2, z - h / 2 + 0.2), 0.07, 0.12, M.flat(f'st_flower{k % 3}', ((0.55, 0.03, 0.05), (0.75, 0.45, 0.02), (0.06, 0.25, 0.05))[k % 3], 0.8), 8)
+            blossoms('flower', (x - w * 0.36 + k * w * 0.18, wall_y - 0.2, z - h / 2 + 0.135), k % 3)
     # sash bars
     box('win_bar', (x, wall_y - 0.032, z), (0.03, 0.03, h), shutter_m); box('win_bar', (x, wall_y - 0.032, z + h * 0.18), (w, 0.03, 0.03), shutter_m)
     # half-open shutters on some windows
@@ -173,7 +206,9 @@ def window(x, z, w, h, wall_y, frame_m, shutter_m, glass_m, balcony=False, iron_
             o.rotation_euler[2] = sx * math.radians(rnd.uniform(-20, 20))
     if balcony:
         if rnd and rnd.random() < 0.5:   # pots on the balcony
-            for k in range(2): cyl('balpot', (x - 0.3 + k * 0.6, wall_y - 0.3, z - h / 2 + 0.15), 0.1, 0.18, M.flat('st_terracotta', (0.45, 0.16, 0.06), 0.85), 12, r2=0.13)
+            for k in range(2):
+                cyl('balpot', (x - 0.3 + k * 0.6, wall_y - 0.3, z - h / 2 + 0.15), 0.1, 0.18, M.flat('st_terracotta', (0.45, 0.16, 0.06), 0.85), 12, r2=0.13)
+                blossoms('balflower', (x - 0.3 + k * 0.6, wall_y - 0.3, z - h / 2 + 0.23), k % 3, r=0.13)
         bw = w + 0.6; by = wall_y - 0.42; bz = z - h / 2 - 0.02
         box('bal_slab', (x, wall_y - 0.22, bz), (bw, 0.46, 0.07), frame_m, 0.01)
         box('bal_rail', (x, by, bz + 0.95), (bw, 0.035, 0.035), iron_m)
@@ -198,7 +233,7 @@ def building(x0, w, floors, wall_m, frame_m, shutter_m, roof_m, iron_m, rnd, gro
     # length/height with small gaps, not one ruled line
     cr = M.flat('st_crevice', (0.016, 0.014, 0.012), 0.9); xx = x0 + 0.01; cr_r = random.Random(int(x0 * 100) + 7)   # own RNG: keeps the window/balcony layout
     while xx < x0 + w - 0.12:
-        L_ = min(cr_r.uniform(0.25, 0.9), x0 + w - 0.01 - xx); hh = cr_r.uniform(0.012, 0.03)
+        L_ = min(cr_r.uniform(0.25, 0.9), x0 + w - 0.01 - xx); hh = cr_r.uniform(0.006, 0.013)   # thin line (a 3 cm one read as an open black gap, SR5)
         box(f'{name}_contact', (xx + L_ / 2, FY - 0.1015, 0.081 + hh / 2), (L_, 0.02, hh), cr)['crevice'] = True
         xx += L_ + cr_r.uniform(0.03, 0.12)
     box(f'{name}_corn', (x, FY - 0.18, h - 0.05), (w + 0.1, 0.4, 0.22), frame_m, 0.02)
@@ -256,8 +291,7 @@ def shopfront(x, era, rnd, glow_E):
         for j in range(6):   # goods: sugar cones in blue paper (old) / tart boxes (now)
             gx = wx - ww / 2 + 0.15 + j * (ww - 0.3) / 5
             if era == 'old':
-                o = cyl('sugarcone', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.16), 0.07, 0.3, M.cloth('st_bluepaper', (0.03, 0.08, 0.30)), 16, r2=0.0)
-                adopt(o, cyl('sugarcone_tip', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.29), 0.032, 0.05, M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7), 12, r2=0.0))
+                loaf('sugarcone', (gx, FY + 0.6, 1.0 + k * 0.5 + 0.015), 0.31, 0.075)
             else:
                 # pasteis de nata on a tray (API review SR6: plain grey boxes didn't read as pastries): golden shell,
                 # custard top, dark caramel spot
@@ -349,6 +383,8 @@ def boat(loc, length=7.0, beam=2.2, rgb=(0.35, 0.06, 0.04), rz=0.0, seed=0, sail
         # SET square sail hanging from the yard with a wind belly + painted band (API review SR6 x3: the furled tube with
         # gaskets read as "blank cylinders/eggs"; an open sail reads instantly). Mesh in local coords, origin on the yard.
         yr = parts[-1].rotation_euler[2]; import mathutils
+        off = mathutils.Vector((-math.sin(yr), math.cos(yr), 0)) * 0.14   # yard + sail hang in FRONT of the mast (it cut through the cloth, SR1)
+        parts[-1].location += off
         sm_ = bpy.data.meshes.new('boat_sail'); sb_ = bmesh.new(); nu, nv = 12, 10; grid = []
         for iv in range(nv + 1):
             v_ = iv / nv; row = []
@@ -361,7 +397,7 @@ def boat(loc, length=7.0, beam=2.2, rgb=(0.35, 0.06, 0.04), rz=0.0, seed=0, sail
         sb_.to_mesh(sm_); sb_.free()
         for f_ in sm_.polygons: f_.use_smooth = True
         sl_ = M.cloth('st_sailcloth', (0.86, 0.80, 0.66)); M.hull_band(sl_, -1.75, -1.35, (0.62, 0.10, 0.06)); sm_.materials.append(sl_)
-        s = bpy.data.objects.new('boat_sail', sm_); s.location = (0, length * 0.12, 4.6); s.rotation_euler = (0, 0, yr); link(s)
+        s = bpy.data.objects.new('boat_sail', sm_); s.location = mathutils.Vector((0, length * 0.12, 4.6)) + off; s.rotation_euler = (0, 0, yr); link(s)
         sd_ = s.modifiers.new('solid', 'SOLIDIFY'); sd_.thickness = 0.015; parts.append(s)
         # rigging so the sail hangs from the masthead; sheets from the clews to the gunwale
         mt = mathutils.Vector((0, length * 0.12, 6.05))
@@ -370,9 +406,10 @@ def boat(loc, length=7.0, beam=2.2, rgb=(0.35, 0.06, 0.04), rz=0.0, seed=0, sail
             d = b_ - a_; c_ = cyl(nm, tuple((a_ + b_) / 2), 0.012, d.length, rope, 6); c_.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); parts.append(c_)
         for sgn in (-1, 1):
             end = mathutils.Vector((sgn * 2.0 * math.cos(yr), length * 0.12 + sgn * 2.0 * math.sin(yr), 4.6))
-            line('boat_lift', mt, end)
+            line('boat_lift', mt, end + off)
             clew = mathutils.Vector((sgn * 1.6 * math.cos(yr), length * 0.12 + sgn * 1.6 * math.sin(yr), 4.6 - 2.83))
-            line('boat_sheet', clew, mathutils.Vector((sgn * beam * 0.42, length * 0.12 + sgn * 1.8, 1.0)))
+            yg = length * 0.12 + sgn * 1.8; tg = yg / length + 0.5   # sheets end ON the gunwale (same loft formula as the hull)
+            line('boat_sheet', clew + off, mathutils.Vector((sgn * beam / 2 * math.sin(math.pi * (0.08 + 0.84 * tg)) ** 0.7 * 0.98, yg, 0.7 + 0.5 * (abs(tg - 0.5) * 2) ** 2)))
         line('boat_stayF', mt, mathutils.Vector((0, length * 0.47, 1.1))); line('boat_stayA', mt, mathutils.Vector((0, -length * 0.45, 1.0)))
         bpy.ops.mesh.primitive_torus_add(major_radius=0.1, minor_radius=0.025, location=(0, length * 0.12, 4.6))
         pr_ = bpy.context.active_object; pr_.name = 'boat_parrel'; pr_.data.materials.append(trim)
@@ -397,7 +434,9 @@ def lantern(name, loc, E, wall_y=None):
     """wall bracket oil lantern: iron arm, glass box, candle emitter + point light (+ _CHR twin). rule 719 halo via bloom."""
     iron = M.flat('st_iron', (0.07, 0.08, 0.075), 0.45, 0.6)
     x, y, z = loc
-    if wall_y is not None: box(f'{name}_arm', (x, (wall_y + y) / 2, z + 0.32), (0.04, abs(wall_y - y), 0.04), iron)
+    if wall_y is not None: (  # bracket reads from the front too (API review SR4: the lantern hovered): back plate, arm above the hood, hook, brace
+        box(f'{name}_plate', (x, wall_y - 0.012, z + 0.37), (0.13, 0.024, 0.28), iron, 0.004), box(f'{name}_arm', (x, (wall_y + y) / 2, z + 0.49), (0.035, abs(wall_y - y) + 0.04, 0.035), iron),
+        cyl(f'{name}_hook', (x, y, z + 0.449), 0.012, 0.07, iron, 8), box(f'{name}_brace', (x, wall_y - 0.13, z + 0.375), (0.025, 0.33, 0.025), iron, rot=(math.radians(-45), 0, 0)))
     box(f'{name}_cap', (x, y, z + 0.27), (0.24, 0.24, 0.05), iron)
     cyl(f'{name}_roof', (x, y, z + 0.3355), 0.15, 0.08, iron, 4, rot=(0, 0, math.radians(45)), r2=0.02)   # pyramid hood
     cyl(f'{name}_finial', (x, y, z + 0.4015), 0.018, 0.05, iron, 8)
@@ -410,11 +449,14 @@ def lantern(name, loc, E, wall_y=None):
     cyl(f'{name}_flame', (x, y, z + 0.02), 0.03, 0.10, gm, 10)
     # glass panes (owner Dec 21: a bare post frame threw a spidery shadow that did not read as a lantern). Panes sit
     # 4 mm inside the posts; warm amber glass, a little emissive when lit, so the lantern and its shadow read solid
-    pane = M.emit('st_lanternglass_on' if on else 'st_lanternglass', (0.95, 0.80, 0.50), 1.5 if on else 0.0)
+    pane = M.emit('st_lanternglass_on' if on else 'st_lanternglass', (1.0, 0.60, 0.20) if on else (0.95, 0.80, 0.50), 1.6 if on else 0.0)
     pb = pane.node_tree.nodes.get('Principled BSDF') if pane.node_tree else None
     if pb is not None: pb.inputs['Base Color'].default_value = (0.85, 0.72, 0.45, 1); pb.inputs['Roughness'].default_value = 0.15
     for sx in (-1, 1): box(f'{name}_pane', (x + sx * 0.094, y, z + 0.05), (0.004, 0.17, 0.36), pane)
     for sy in (-1, 1): box(f'{name}_pane', (x, y + sy * 0.094, z + 0.05), (0.17, 0.004, 0.36), pane)
+    if on:   # the glazed panes enclosed the point light: lit lanterns threw NO light on street or characters (Dec 21). Housing casts no shadow when lit
+        for o in SET.objects:
+            if o.name.startswith(name + '_'): o.visible_shadow = False
     ld = bpy.data.lights.new(name, 'POINT'); ld.energy = E; ld.color = (1.0, 0.62, 0.30); ld.shadow_soft_size = 0.05
     lo = bpy.data.objects.new(name, ld); lo.location = (x, y, z + 0.03); link(lo, coll('LIGHTS'))
     return lo
@@ -436,13 +478,13 @@ def build(variant):
     frame_m = M.stone('st_lime'); shutter_m = M.planks('st_shutter', (0.06, 0.16, 0.10), board=0.09)
     roof_m = M.tiles_roof('st_roof'); iron_m = M.flat('st_iron', (0.07, 0.08, 0.075), 0.45, 0.6)
     # street, pavement, curb, quay
-    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.setts('st_setts'))   # procedural calm setts (setmatch 7660031: scan speckle kept NOW weak_edge .294; gate path fixed the same way)
+    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), rick_paving.slabs(bpy.data.materials.new('st_setts'), w=0.62, h=0.40))   # warm offset slabs matched to Rick #22 (set-look thread: face contrast 2.5 vs Rick 1.8-2.2, chroma 24 vs 20-29; plain setts read as blank CG tiles)
     box('pavement', (0, (1.6 + FY) / 2, 0.02), (80, FY - 1.6 + 0.01, 0.12),
         M.cobbles('st_calcada', (0.74, 0.66, 0.50), (0.62, 0.54, 0.40), (0.25, 0.22, 0.17), 0.08) if era == 'old' else M.cobbles('st_calcada_now', (0.82, 0.74, 0.58), (0.72, 0.64, 0.48), (0.30, 0.26, 0.20), 0.08))   # warm limestone (setmatch Dec 21: grey setts pulled chroma/warm_share down)   # pale calcada; the azulejo stripes read as piano keys (R, Dec 21)
     box('curb', (0, 1.6, 0.04), (80, 0.18, 0.16), frame_m, 0.02)
     box('quay_coping', (0, -3.8, -0.02), (80, 0.6, 0.2), frame_m, 0.02)
     box('quay_wall', (0, -4.15, -0.75), (80, 0.3, 1.5), M.stone('st_quaystone', (0.42, 0.40, 0.35)), 0.0)
-    w = box('river', (0, -60, -1.0), (400, 112, 0.02), M.water(deep=(0.02, 0.10, 0.22), shallow=(0.06, 0.24, 0.36)));   # bluer (setmatch chroma)
+    w = box('river', (0, -115.5, -1.0), (900, 223, 0.02), M.water(deep=(0.02, 0.10, 0.22), shallow=(0.06, 0.24, 0.36)));   # bluer (setmatch chroma)
     FX.water_sparkle(w.data.materials[0]) if 'sparkle' in V['fx'] else None
     # far bank: a Lisbon-coloured house line with red roofs (setmatch: the grey block band read colourless)
     box('farbank', (0, -232, 3), (900, 10, 6), M.plaster('st_farbank', (0.30, 0.38, 0.30)))
@@ -537,12 +579,7 @@ def build(variant):
         sug = M.flat('st_sugar', (0.85, 0.84, 0.80), 0.7); bpap = M.cloth('st_bluepaper', (0.03, 0.08, 0.30)); tw = M.cloth('st_rope', (0.50, 0.38, 0.22))
         for k in range(5):
             cx_ = -5.6 + k * 0.28; tz = 0.875
-            cn = cyl('cone', (cx_, TY, tz + 0.18), 0.08, 0.36, sug, 16, r2=0.0)
-            pap = cyl('cone_paper', (cx_, TY, tz + 0.1), 0.084, 0.2, bpap, 16, r2=0.05)
-            bpy.ops.mesh.primitive_torus_add(major_radius=0.05, minor_radius=0.006, location=(cx_, TY, tz + 0.195))
-            tr_ = bpy.context.active_object; tr_.name = 'cone_twine'; tr_.data.materials.append(tw)
-            for c_ in list(tr_.users_collection): c_.objects.unlink(tr_)
-            link(tr_); adopt(cn, pap, tr_)
+            loaf('cone', (cx_, TY, tz), 0.37, 0.09)
         # a chalk slate sign leaning on the front loaf row
         sl = box('table_slate', (-4.55, TY - 0.2, tz + 0.13), (0.34, 0.02, 0.24), M.flat('st_slate', (0.13, 0.14, 0.14), 0.8), 0.004, rot=(math.radians(-12), 0, 0))
         adopt(sl, text('AÇÚCAR', (-4.55, TY - 0.214, tz + 0.13), 0.07, M.flat('st_chalk', (0.85, 0.85, 0.80), 0.9), rot=(math.radians(90 - 12), 0, 0), name='slate_txt', extrude=0.0))
@@ -584,9 +621,19 @@ def build(variant):
     for j in range(7):
         a_ = j * 2.4; fk_.append(ico('fishbasket_fish', (-0.9 + 0.13 * math.cos(a_), -3.78 + 0.13 * math.sin(a_), 0.08 + 0.37 + 0.02 * (j % 2)), 0.05, fm_, 2, (2.4, 0.8, 0.6)))
     adopt(fb_, *fk_)
-    nm_ = M.cloth('st_net', (0.16, 0.13, 0.07)); net_ = ico('netpile', (2.6, -3.8, 0.08 + 0.12), 0.32, nm_, 2, (1.5, 1.0, 0.42))
-    adopt(net_, ico('netpile_fold', (2.45, -3.72, 0.08 + 0.2), 0.2, nm_, 2, (1.3, 0.9, 0.7)), ico('netpile_fold', (2.82, -3.86, 0.08 + 0.17), 0.17, nm_, 2, (1.2, 1.0, 0.8)))   # lumpy brown net (a smooth teal disc read as a cushion)
-    adopt(net_, *[ico('netpile_float', (2.6 + 0.36 * math.cos(j * 1.3), -3.8 + 0.22 * math.sin(j * 1.3), 0.08 + 0.17 + 0.03 * (j % 2)), 0.055, M.flat('st_corkfloat', (0.90, 0.36, 0.06), 0.6), 1) for j in range(5)])
+    # open slatted crate of oranges (the net pile read as a brown blob twice, SR6)
+    cw2 = M.planks('st_quaycrate', (0.46, 0.30, 0.14), board=0.12, axis='X'); X_, Y_, Z_ = 2.6, -3.8, 0.08
+    cr0 = box('orangecrate', (X_, Y_, Z_ + 0.02), (0.66, 0.44, 0.04), cw2, 0.004); ck = []
+    for zz in (0.09, 0.20, 0.31):
+        for sy in (-1, 1): ck.append(box('orangecrate_slat', (X_, Y_ + sy * 0.21, Z_ + zz), (0.66, 0.018, 0.085), cw2, 0.003))
+        for sx in (-1, 1): ck.append(box('orangecrate_slat', (X_ + sx * 0.32, Y_, Z_ + zz), (0.018, 0.40, 0.085), cw2, 0.003))
+    for sx in (-1, 1):
+        for sy in (-1, 1): ck.append(box('orangecrate_post', (X_ + sx * 0.295, Y_ + sy * 0.185, Z_ + 0.19), (0.032, 0.032, 0.34), cw2))
+    om = M.flat('st_orange', (0.90, 0.34, 0.03), 0.5)
+    for ix in range(5):
+        for iy in range(3): ck.append(ico('orangecrate_orange', (X_ - 0.22 + ix * 0.11, Y_ - 0.11 + iy * 0.11, Z_ + 0.32 + 0.025 * ((ix + iy) % 2)), 0.058, om, 1))
+    for (ox, oy) in ((-0.1, 0.0), (0.06, -0.04), (0.14, 0.05)): ck.append(ico('orangecrate_orange', (X_ + ox, Y_ + oy, Z_ + 0.42), 0.058, om, 1))
+    adopt(cr0, *ck)
     if era == 'old':
         for k, (bx, by, rz, c) in enumerate(((-10, -8.5, 0.15, (0.35, 0.06, 0.04)), (2.5, -9.5, -0.1, (0.10, 0.16, 0.25)), (15, -8.8, 0.05, (0.30, 0.20, 0.06)))):
             boat((bx, by, -1.0), length=9.5, beam=2.8, rz=math.pi / 2 + rz, rgb=c, seed=k)
@@ -664,7 +711,7 @@ def build(variant):
         L_.new(ck_.outputs['Result'], mx_.inputs['Factor']); L_.new(skS.outputs['Vector'], mx_.inputs[6])
         mx_.inputs[7].default_value = (0.95, 0.95, 0.95, 1.0)
         L_.new(mx_.outputs[2], bg_grad.inputs['Color']); bg_grad.inputs['Strength'].default_value = 1.0
-    M.ambient_cut(0.6)   # sky lights the set at 0.6x, camera still sees the full sky (deeper Rick shade)
+    M.ambient_cut(0.6 if variant != 'QUEUE_DUSK' else 0.6)   # sky lights the set at 0.6x, camera still sees the full sky (deeper Rick shade)
     sd = bpy.data.lights.new('ST_sun', 'SUN'); sd.energy = V['sun_E']; sd.color = V['sun_rgb']; sd.angle = math.radians(1.2)
     so = bpy.data.objects.new('ST_sun', sd); link(so, coll('LIGHTS'))
     so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()
@@ -673,7 +720,7 @@ def build(variant):
     fo = bpy.data.objects.new('ST_fill', fd); fo.location = (0, -25, 12); fo.rotation_euler = (math.radians(70), 0, 0); link(fo, coll('LIGHTS'))
     fo.data.cycles.cast_shadow = False if hasattr(fo.data, 'cycles') else None
     # street bounce: sunlit setts/pavement light the undersides of balconies, sills and lintels (they rendered near-black)
-    bd = bpy.data.lights.new('ST_bounce', 'AREA'); bd.energy = V['fill_E'] * 1.5; bd.color = (1.0, 0.86, 0.70); bd.shape = 'RECTANGLE'; bd.size = 40; bd.size_y = 4
+    bd = bpy.data.lights.new('ST_bounce', 'AREA'); bd.energy = V['fill_E'] * 1.5; bd.color = (1.0, 0.86, 0.70) if variant != 'QUEUE_DUSK' else (0.55, 0.65, 1.0); bd.shape = 'RECTANGLE'; bd.size = 40; bd.size_y = 4
     bo = bpy.data.objects.new('ST_bounce', bd); bo.location = (0, FY - 2.0, 0.4); bo.rotation_euler = (math.radians(180 - 20), 0, 0); link(bo, coll('LIGHTS'))
     bo.visible_shadow = False; bd.use_shadow = False
     for L in [so] + lan + [bpy.data.objects['ST_shopglow']]:
@@ -683,6 +730,14 @@ def build(variant):
         L['chr_twin'] = t.name
     # ---- FX
     fxc = coll('FX')
+    if variant == 'QUEUE_DUSK':   # people are home: warm windows here and across the river (Rick night: warm points over blue shade)
+        rw = random.Random(5); wl = M.emit('st_winlit', (1.0, 0.56, 0.20), 0.9); fl_ = M.emit('st_fblit', (1.0, 0.60, 0.22), 2.0)
+        for o in [o for o in SET.objects if o.name.startswith('win_hole')]:
+            if rw.random() < 0.45: o.data.materials[0] = wl
+        for o in [o for o in SET.objects if o.name.startswith('fb_house')]:
+            w_, d_, h_ = o.dimensions
+            for _ in range(3):
+                if rw.random() < 0.6: box('fb_lit', (o.location.x + rw.uniform(-.35, .35) * w_, o.location.y + 3.05, o.location.z + rw.uniform(-.3, .3) * h_), (0.9, 0.06, 1.3), fl_)
     # every light shaft names its source (setcheck.light_sources): a lit window with a light behind it, or the sun.
     # Owner Dec 20: shafts from a closed door with nothing lit behind it are not allowed.
     if 'rays_window' in V['fx']:   # warm display-window glow across the queue at dusk (S17)
@@ -702,7 +757,7 @@ def build(variant):
     hz = box('fx_haze', (0, -120, 10), (897, 219, 39.9), M.flat('st_hazedummy', (1, 1, 1)), c=fxc)
     hm = bpy.data.materials.new('st_haze'); hm.use_nodes = True; hN = hm.node_tree.nodes; hN.remove(hN['Principled BSDF'])
     hv = hN.new('ShaderNodeVolumeScatter'); hv.inputs['Density'].default_value = 0.006 if variant != 'QUEUE_DUSK' else 0.008
-    hv.inputs['Color'].default_value = (0.80, 0.86, 0.95, 1) if variant != 'QUEUE_DUSK' else (0.75, 0.55, 0.60, 1)
+    hv.inputs['Color'].default_value = (0.80, 0.86, 0.95, 1) if variant != 'QUEUE_DUSK' else (0.45, 0.55, 0.90, 1)
     hm.node_tree.links.new(hv.outputs[0], hN['Material Output'].inputs['Volume']); hz.data.materials[0] = hm; hz.visible_shadow = False
     # ---- marks + suggested cameras
     empty('MARK_shopdoor', (0, FY - 0.35, 0.08)); empty('MARK_walk_start', (-8.0, 1.0, 0.08)); empty('MARK_walk_end', (-0.9, 1.0, 0.08))

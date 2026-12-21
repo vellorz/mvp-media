@@ -119,3 +119,10 @@ Same-camera whips leaked the out-phase's last key into the in-phase, so the came
 the join frame is already on its way back (20 deg, continuing the same direction), and the camera is back at 0 five frames
 later. Motion blur: use_motion_blur is not animatable, so it is switched on for the scene and the SHUTTER is keyed (CONSTANT):
 0 outside whips, 1.0 on the whip frames, so every in-between frame is smeared like Rick's. Cases 10/10, journey PASS.
+
+## MEASURED framing (Dec 21 pm): P-A1 v2 partial (Astra orchestrator + 4 sub-agents, 26/35 Rick videos, 772 frames)
+Supersedes the pop report's low up-tilted camera (by eye). Rick: camera LEVEL (78 %; horizon at 0.52 of frame) at ~0.72 of
+the character's height ('eye' 78 %, 'low' 4 %); yaw off facade ext p50 10-20 (p75 30), interior p50 0; hero height ext medium
+p10/50/90 .16/.41/.62, interior .27/.48/.73, ext wide .05/.11/.22, tiny (<.15) 10 %; foreground in 21 % (ext) / 30 % (int)
+of frames covering .07-.21; sky top-20 % ext medium p50 .16. frame_spec now uses cam_h_rel 0.72 + tilt_deg 0 + yaw 20/10 +
+hero .41/.48, foreground on 6 of 25 shots; foreground() avoids every character box. Sheet test/K_framing_measured_vs_byeye.jpg.

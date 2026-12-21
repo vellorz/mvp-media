@@ -60,16 +60,24 @@ def place(cam, hero, spec, frame, key=True):
     cam.data.lens = s["lens"]
     root = bpy.data.objects[hero] if isinstance(hero, str) else hero
     T = root.matrix_world.translation.copy()
-    D, pitch, yaw, pan = 3.0, math.radians(6), s["yaw"], 0.0
+    # P-A1 (Astra census, 26 Rick videos, 772 frames, Dec 21): the camera is LEVEL (78 % level tilt, horizon at 0.52 of
+    # frame height) at about 0.72 of the character's height (horizon 0.26 hero heights above the torso centre), not low.
+    # spec cam_h_rel (share of the hero's height) and tilt_deg (fixed pitch) select that measured mode.
+    if s.get("cam_h_rel") is not None:
+        zs = [(o.matrix_world @ Vector(c)).z for o in sc.objects if (o.name == root.name or o.name.startswith(root.name + "_"))
+              and o.type == "MESH" and not o.name.endswith("_SHW") and not o.hide_render for c in o.bound_box]
+        if zs: s["cam_h"] = min(zs) + s["cam_h_rel"] * (max(zs) - min(zs))
+    fixed = s.get("tilt_deg") is not None
+    D, pitch, yaw, pan = 3.0, math.radians(s["tilt_deg"] if fixed else 6), s["yaw"], 0.0
     for _ in range(14):
         _pose(cam, T, D, yaw, s["side"], s["cam_h"], pitch, pan)
         b = hero_box(cam, root)
         if b is None: break
         x0, y0, x1, y1, _ = b; h = y1 - y0
         if h > 1e-3: D *= max(0.6, min(1.6, h / s["hero_h"]))
-        pitch += (y0 - s["feet_y"]) * math.radians(40)         # feet low in the frame -> camera tilts up, sky shows
+        if not fixed: pitch += (y0 - s["feet_y"]) * math.radians(40)   # feet low in the frame -> camera tilts up
         pan -= ((x0 + x1) / 2 - s["hero_x"]) * math.radians(30)   # pan (not orbit) so the hero sits at hero_x
-    pitch += math.radians(s["tilt_extra"])
+    if not fixed: pitch += math.radians(s["tilt_extra"])
     _pose(cam, T, D, yaw, s["side"], s["cam_h"], pitch, pan)
     if key:
         cam.keyframe_insert("location", frame=frame); cam.keyframe_insert("rotation_euler", frame=frame)
@@ -135,6 +143,9 @@ def foreground(cam, frame, hero=None, kinds=FG_KINDS, cover=(0.05, 0.22), exclud
     if not src: return None
     src.sort(key=lambda o: -o.dimensions.z)                 # tallest first: a low camera tilting up misses short props
     hb = hero_box(cam, hero) if hero else None
+    # every character on screen, not just the hero (S07 test: the barrel covered the shop man)
+    chars = [o for o in sc.objects if o.parent is None and o.type == "EMPTY" and ("chr" in o.keys() or any(k.type == "LOCKED_TRACK" for k in o.constraints))]
+    cboxes = [b for b in (hero_box(cam, o) for o in chars) if b and b[4] > 0]
     sides = [0.12, 0.88] if not hb else ([0.88, 0.12] if (hb[0] + hb[2]) / 2 < 0.5 else [0.12, 0.88])
     o0 = cam.matrix_world.translation.copy(); R = cam.matrix_world.to_3x3()
     fwd = R @ Vector((0, 0, -1)); fwd.z = 0; fwd.normalize(); right = Vector((fwd.y, -fwd.x, 0))
@@ -165,6 +176,7 @@ def foreground(cam, frame, hero=None, kinds=FG_KINDS, cover=(0.05, 0.22), exclud
                 ox = max(0, min(b[2], hb[2]) - max(b[0], hb[0])) * max(0, min(b[3], hb[3]) - max(b[1], hb[1]))
                 ov = ox / max(1e-6, (hb[2] - hb[0]) * (hb[3] - hb[1]))
             if ov > 0.15: continue
+            if any(max(0, min(b[2], c[2]) - max(b[0], c[0])) * max(0, min(b[3], c[3]) - max(b[1], c[1])) > 0.10 * (c[2] - c[0]) * (c[3] - c[1]) for c in cboxes): continue
             best = (sx, d, area, ov); break
         if best: break
     if not best:

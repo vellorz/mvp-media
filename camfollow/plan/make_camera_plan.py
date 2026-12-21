@@ -129,6 +129,20 @@ for s_ in shots:
     s_['frame_spec'] = FRAME_SPEC.get(s_['shot'])
     for c_ in s_['crash']:   # B Dec 21: crash zooms aim at the hero's face, sized to a Rick head-and-shoulders close-up
         if 'subject' not in c_ and (s_['frame_spec'] or {}).get('hero'): c_['subject'] = s_['frame_spec']['hero']; c_['close'] = True; c_['target'] = 'face'
+# Dec 21 MEASURED override (P-A1 v2 partial: 26 Rick videos, 772 frames): level camera at 0.72 of the hero's height,
+# yaw ext 20 / int 10, hero ext medium .41 / interior .48 (deliberate close-ups, tiny beat, wides kept), foreground in ~1 shot of 4
+M_E = dict(kind="ext", cam_h_rel=0.72, tilt_deg=0, lens=24, yaw=20, hero_h=0.41, fg=False, sky=True)
+M_I = dict(kind="int", cam_h_rel=0.72, tilt_deg=0, lens=24, yaw=10, hero_h=0.48, fg=False, sky=False)
+FG_SHOTS = {"S02", "S07", "S10", "S14", "S19", "S21"}
+for s_ in shots:
+    fs = s_['frame_spec'] or {}; k = fs.get('kind')
+    if k not in ('ext', 'int'): continue
+    nf = dict(M_E if k == 'ext' else M_I, **{x: fs[x] for x in ('hero', 'side', 'at', 'note', 'hero_x') if x in fs})
+    hh = fs.get('hero_h')
+    if hh and (hh >= 0.5 or hh <= 0.25): nf['hero_h'] = hh
+    if s_['shot'] in ('S12', 'S22'): nf.update(hero_h=0.18, yaw=30)
+    nf['fg'] = s_['shot'] in FG_SHOTS
+    s_['frame_spec'] = nf
 plan = {"_doc": __doc__.strip().splitlines()[0], "subjects": {}, "framing": FRAMING, "shots": shots,
         "_budget": {"planned_crashes": sum(len(s["crash"]) for s in shots), "minutes": round(mins, 2),
                     "planned_crashes_per_min": round(sum(len(s["crash"]) for s in shots) / mins, 1),

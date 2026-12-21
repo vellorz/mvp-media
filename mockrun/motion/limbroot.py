@@ -41,7 +41,14 @@ if CJ and os.path.exists(CJ):
     ev = json.load(open(CJ)); ev = ev.get('events', ev) if isinstance(ev, dict) else ev; op = {}
     for e in ev:
         if 'grab' in e and 'release' in e:                       # assembly contacts: one span per hand
-            sd = re.sub(r'^h3', '', e.get('hand', '')) or '*'; grip.setdefault((e['char'], sd), []).append((e['grab'], e['release']))
+            sd = re.sub(r'^h3', '', e.get('hand', '')) or '*'
+            pr_ = O.get(e.get('prop', '')); hh = O.get('%s_h3%s' % (e['char'], sd)) if sd != '*' else None
+            def follows(o):          # a prop carried by the hand moves with it, so the hand may still be pulled in
+                if not o or not hh: return False
+                chain = [hh] + list(hh.children_recursive)
+                return (o.parent in chain) or any(getattr(k, 'target', None) in chain for k in o.constraints)
+            if follows(pr_): continue
+            grip.setdefault((e['char'], sd), []).append((e['grab'], e['release']))
     for e in sorted([e for e in ev if 'f' in e], key=lambda e: e['f']):   # contact events (grab ... release)
         k = (e.get('char'), '*')
         if e['kind'] == 'grab': op[k] = e['f']
@@ -112,8 +119,10 @@ for S, (f0, f1) in sorted(shots.items()):
         lo, hi, tgt = BAND['kid' if KIDRE.search(c.name) else 'adult']
         for sd, shp in r.get('shape', {}).items():
             Ls = sorted(shp.pop('L')); n_ = len(Ls)
-            bad = sum(1 for x in Ls if not lo <= x <= hi)
+            bad = sum(1 for f_, x, hd, m in shp['fr'] if not lo <= x <= hi and not hd)        # free arms must be in band
+            badh = sum(1 for f_, x, hd, m in shp['fr'] if not lo <= x <= hi and hd)          # touching the world: staging, REVIEW
             shp.update(len_p10=round(Ls[n_ // 10], 3), len_med=round(Ls[n_ // 2], 3), len_p90=round(Ls[9 * n_ // 10], 3), out_of_band=bad, band=(lo, hi)) if n_ else None
+            if badh: res.setdefault('review', []).append('ARMLEN %s arm %s: %d frames out of band while touching the world (move the character or the contact point)' % (c.name, sd, badh))
             if shp['kink'] or bad:
                 shapefix.setdefault(c.name, {})[sd] = dict(HW=HW, tgt=tgt, fr=shp['fr'])
                 res['faults'].append(dict(kind='ARMLEN', ch=c.name, what='arm %s: %d/%d frames outside %.2f-%.2f HW (p10/50/90 %.2f/%.2f/%.2f), %d kinked (first f%s)' % (sd, bad, n_, lo, hi, shp['len_p10'], shp['len_med'], shp['len_p90'], shp['kink'], shp['kink_at'])))
@@ -144,6 +153,7 @@ kinds = {}
 for x in res['faults']: kinds[x['kind']] = kinds.get(x['kind'], 0) + 1
 print('LIMBROOT %s %d characters | faults %s' % ('OK' if not kinds else 'FAIL', len(res['rows']), kinds))
 for x in res['faults']: print('  ', x['kind'], x['ch'], x['what'])
+for x in res.get('review', []): print('   REVIEW', x)
 json.dump(res, open(OUTJ, 'w'), indent=1, default=str)
 if FIX and (legfix or armfix or shapefix or limbw):
     for cn, (arms_, HW_) in limbw.items():

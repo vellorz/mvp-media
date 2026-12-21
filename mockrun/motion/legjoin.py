@@ -69,7 +69,7 @@ def stub_profile(A, win=None):
             spans.append((i, j)); i = j + 1
         else: i += 1
     return dict(low=low, closed=cl, prot=prot, cols=cols, spans=spans, n=len(spans))
-def smooth_hem(P, st, A, pad=12, band=80):
+def smooth_hem(P, st, A, pad=18, band=80):
     """P: h x w x 4 float pixels, rows from the bottom. Replace the hem over the tab region by a smooth curve fitted to the bean
     bottom outside it, redrawing the ink outline at its measured thickness; returns the columns changed."""
     h, w = A.shape; low = st['low']; has = A.any(0)

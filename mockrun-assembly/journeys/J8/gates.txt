@@ -18,4 +18,3 @@ SCREENCHECK FAIL faults 32 frames 1876 1974 characters measured 2
 FLAG f1936 pitch 2 roll 0 lens 29 head 1.21,0.34 
 SEAMCHECK J8/seam/cam_S25_f1912 PASS 0 []
 SEAMCHECK J8/seam/cam_S25_f1960 PASS 0 []
-after these checks: step-dust fx hidden (nofxstep.py), nothing else changed

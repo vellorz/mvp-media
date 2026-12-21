@@ -33,6 +33,9 @@ for n in ('S2_counter_tray_steam', 'S2_cool_tray_steam'): O[n].hide_render = O[n
 for o in bpy.data.objects:   # step dust sits at the walk leg's hip, so it hung behind the monk's head (review Q48)
     if o.name.startswith('fx_step_'): o.hide_render = o.hide_viewport = True
 O['S25_plate_tart_top'].location.z = 0.017   # the custard top floated 2 cm over the pastry (review Q55)
+for fc in O['S25_plate'].animation_data.action.fcurves:   # stepped keys made the plate jump 11 cm in one frame (review Q84)
+    if fc.data_path == 'location':
+        for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'; kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
 KEYS = ((B0, 0), (B0 + 2, -.12), (B0 + 6, 1.06), (B0 + 8, 1), (B0 + 20, 1), (B0 + 26, 0))
 for n, deg in (('S25_shopman_lean', DEG), ('S25_shopman_hp', 1.1 * DEG), ('S25_monk_lean', 0.8 * DEG)):   # bow from the hips, head follows, monk gives room
     o = O[n]

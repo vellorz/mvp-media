@@ -11,7 +11,9 @@ Five signs: thin at 160 Hz, harsh at 5 kHz, constant edge at 5-9 kHz, no air at 
 ## 12 Knock barely audible: knockcheck.py
 Is each knock louder than voice + music in at least one band between 250 Hz and 4 kHz (best band >= -6 dB)? At least 2 of 3 knocks must be.
 - **knocklevel.py could not catch this.** It measures the whole mix with the voice in it; the mix before the fix (lisbon_mix_take2_whip) reads -1.8 / -0.7 / +0.7 dB there, a clean pass. Keep it only as an upper limit (knock not too loud).
-- That mix (newest one before the complaint, so taken as the one heard): FAIL. Split -25 / -16 / -27 dB, 0 of 3 heard; our own stems -7.0 at the single planned hit, only 1 dB under the limit.
-- richfx_v3: PASS, 2 of 3; the third knock is hidden under the next word (split -22, own stems -13). Raised in example_contacts_resync_v3.py for the next mix.
-- Rick, 25 videos not used while setting the limit, three loudest effects each: 23/25 pass (#08 and #09 fail). These are loud effects, not hand-labelled knocks. On hand-labelled heavy hits (8 videos) #32 fails with its single quiet thump.
+- That mix (newest one before the complaint, so taken as the one heard): FAIL. Split -21 / -22 / -29 dB, 0 of 3 heard; our own stems -7.0 at the single planned hit, only 1 dB under the limit.
+- richfx_v3: PASS, 3 of 3 (split +6.0 / +6.0 / +5.5). richfx_v4: PASS, 3 of 3 (split +11.8 / +11.8 / +6.3; own stems +20.0 / +14.3 / -3.7).
+- CORRECTION 23:00Z: the first version (commit 4a9a678) picked the moment by full level, landed on our bass layer under the third knock and called it hidden in v3. That was a fault of the check. Fixed; all numbers here are from the fixed check.
+- The number for one knock can move by several dB between own stems and split, so the 2-of-3 rule matters more than any single value.
+- Rick, 25 videos not used while setting the limit, three loudest effects each: 23/25 pass (#08 and #09 fail). These are loud effects, not hand-labelled knocks.
 - Limit: only mixes whose knock contacts carry "knock" in key/what are judged.

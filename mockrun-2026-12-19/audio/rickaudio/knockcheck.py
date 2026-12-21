@@ -3,19 +3,20 @@ usage: knockcheck.py OUT_DIR              our mixer output (stem_sfx, stem_vo, s
        knockcheck.py --stems SFX REST[,REST2] T1,T2,...    any split mix
 Why not knocklevel.py: it measures the whole mix, voice included, so a word on top of a hidden knock reads as a loud knock.
 It PASSED the mix the owner complained about (-1.8, -0.7, +0.7 dB). This one asks if the knock itself rises above voice + music.
-Per knock: loudest 20 ms within -30..+100 ms (the hit may sit up to 70 ms off); effects minus everything else in 4 bands 250 Hz-4 kHz; best band counts.
+Per knock: loudest 20 ms (250 Hz-4 kHz) within -30..+100 ms (the hit may sit up to 70 ms off); effects minus everything else in 4 bands 250 Hz-4 kHz; best band counts.
 Heard = best band >= -6 dB. PASS = at least 2 of 3 knocks heard; any hidden knock is still a warning."""
 import sys, os, json, numpy as np, soundfile as sf, scipy.signal as ss
 BANDS = [(250, 500), (500, 1000), (1000, 2000), (2000, 4000)]; LIMIT = -6.0; SHARE = 2 / 3
 def _one(s, r, sr, t):
     a, b = max(0, int((t - .03) * sr)), int((t + .1) * sr); n = int(.02 * sr); h = n // 4
-    lev = lambda x: 10 * np.log10(np.mean(x ** 2) + 1e-10)
-    st = list(range(a, min(b, len(s) - n), h))
-    if not st: return -99.0
-    j = max(st, key=lambda i: lev(s[i:i + n])); z = max(0, a - 2400); o = []
+    lev = lambda x: 10 * np.log10(np.mean(x ** 2) + 1e-10); z = max(0, a - 2400)
+    if b + n > len(s): return -99.0
+    # the frame is picked by its 250 Hz-4 kHz level: picking by full level lands on the bass layer under a knock, where the knock itself is quiet
+    mid = ss.sosfiltfilt(ss.butter(3, [250, 4000], 'bp', fs=sr, output='sos'), s[z:b + 2400])
+    j = max(range(a, b, h), key=lambda i: lev(mid[i - z:i - z + n])) - z; o = []
     for lo, hi in BANDS:
         f = ss.butter(3, [lo, hi], 'bp', fs=sr, output='sos'); S = ss.sosfiltfilt(f, s[z:b + 2400]); R = ss.sosfiltfilt(f, r[z:b + 2400])
-        o.append(lev(S[j - z:j - z + n]) - lev(R[j - z:j - z + n]))
+        o.append(lev(S[j:j + n]) - lev(R[j:j + n]))
     return float(max(o))
 def heard(s, r, sr, times): return [max(_one(s, r, sr, t + d) for d in (-.07, 0, .07)) for t in times]
 def judge(v): return sum(x >= LIMIT for x in v) >= SHARE * len(v) - 1e-9

@@ -19,10 +19,10 @@ B = [
  (16.4, 17.6, "to the sugar shop by the river,", "place", None),
  (17.6, 18.8, "knocked, and said,", "char_action", "monk"),
  (18.8, 19.5, "I can bake.", "char", "monk"),
- (19.5, 20.7, "The shop man laughed", "char", "shopman"),
- (20.7, 22.4, "so hard his belly shook.", "char_action", "shopman"),
- (22.4, 24.0, "Sweets? From a monk?", "char", "shopman"),
- (24.0, 25.1, "Nobody will buy that.", "char", "shopman"),
+ (19.5, 22.4, "The shop man laughed so hard his belly shook.", "char_action", "shopman"),
+ (22.4, 23.05, "Sweets?", "char", "shopman"),
+ (23.05, 23.95, "From a monk?", "char", "monk"),      # the words name the monk: a beat on his face while the shop man talks
+ (23.95, 25.1, "Nobody will buy that.", "char", "shopman"),
  (25.1, 26.1, "The monk baked", "char_action", "monk"),
  (26.1, 26.7, "anyway,", "prop", "bowl"),
  (26.7, 28.1, "tiny cups of crispy pastry", "prop", "tray"),
@@ -65,7 +65,16 @@ HOLD = {"char": (15.7, 8.0, 2.3), "char_action": (5.9, 1.9, -4.3), "crowd": (16.
 # (38 pairs, Q17 csv). Quoted lines take the big size (Q16: the speaker's face goes big); a beat too close to the one
 # before it takes the other size. Both stay inside Q17 p10..p90 (char 30-70 %, action 19-61 %).
 BIG = {"char": {"char_h": 0.64, "face_h": 0.24}, "char_action": {"char_h": 0.58, "face_h": 0.21}}
-QUOTES = ("I can bake.", "Sweets? From a monk?", "Nobody will buy that.", "burnt.")
+# Quoted lines and big reactions, measured on Rick (rick7/quotes_reactions.csv: 16 quotes in 8 videos, 18 one-person reactions
+# in 10 videos; read by eye off stills, about +-1.5 % of frame height). Quote: speaker's face 14-25 %, median 18.
+# Reaction: actor 28-78 % (visible part), median 48; the four single laughs 33/47/59/78. The lead wants ours big: face .22, laugh
+# cut at the knees (visible about .7), both inside Rick's range.
+QUOTES = {"I can bake.": "monk", "Sweets?": "shopman", "Nobody will buy that.": "shopman", "burnt.": "shopman"}
+REACTIONS = {"The shop man laughed so hard his belly shook.": {"hold_zoom": 0.13, "spec": {"cam_h_rel": 0.75, "hero_x": 0.40},
+                                                                "target": {"char_h": 0.85, "face_h": 0.30}}}
+QUOTE_T = {"char_h": 0.60, "face_h": 0.22}
+# Place in the frame that keeps the other person out of the picture instead of cut in half at the edge (S06 door set).
+SPEC = {"Sweets?": {"hero_x": 0.36}, "Nobody will buy that.": {"hero_x": 0.36}, "From a monk?": {"hero_x": 0.62}}
 if __name__ == "__main__":
     seen = {}
     p = sys.argv[1]; j = json.load(open(p)); shots = j["shots"]; out = []
@@ -77,11 +86,15 @@ if __name__ == "__main__":
         seen[c] = seen.get(c, 0) + 1
     prev = None
     for b in out:
-        if b["named"] in BIG:
-            sizes = [FILL[b["named"]], BIG[b["named"]]]; want = sizes[1] if b["words"] in QUOTES else sizes[0]
+        if b["words"] in SPEC: b["spec"] = SPEC[b["words"]]
+        if b["words"] in QUOTES: b.update(kind="quote", speaker=QUOTES[b["words"]], target=dict(QUOTE_T)); prev = QUOTE_T["char_h"]
+        elif b["words"] in REACTIONS: b.update(kind="reaction", **REACTIONS[b["words"]]); prev = b["target"]["char_h"]
+        elif b["named"] in BIG:
+            sizes = [FILL[b["named"]], BIG[b["named"]]]; want = sizes[0]
             if prev and max(prev, want["char_h"]) / min(prev, want["char_h"]) < 1.3: want = sizes[0] if want is sizes[1] else sizes[1]
             b["target"] = dict(want); prev = want["char_h"]
         else: prev = None
+    next(b for b in out if b["words"] == "From a monk?")["target"] = {"char_h": 0.55, "face_h": 0.18}
     j["beats"] = out
     j["subjects"].update(bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
     j["beats_doc"] = ("Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "

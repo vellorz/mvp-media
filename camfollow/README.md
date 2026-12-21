@@ -158,3 +158,11 @@ Sizes tuned to Q17: framefill PASS on J3 (tins first, 5 beats) and J6 (2 beats);
 place_beats clamps every beat to its camera's no-cut run and the scene end (a beat past the end tilted the camera 15-22 deg; reproduced and fixed).
 Size changes between neighbouring character beats (Dec 21): Rick changes size >= 1.2x in 79 % of 38 pairs, median 1.5x; one size runs p90 3.0 s,
 longest 4.5 s. beats_lisbon.py alternates a median and a big target, big on quoted lines; beatcheck flags SAME over 4.5 s (WARN over 3.0 s).
+
+## Quoted lines and big reactions (Dec 21)
+`rick7/quotes_reactions.csv` (read by eye off Rick stills, about +-1.5 % of frame height): speaker's face on a quoted line 14-25 %, median 18
+(16 quotes, 8 videos); actor of a one-person reaction 28-78 %, median 48 (18 reactions, 10 videos; 14 of 18 are under 60 %).
+Beats carry `kind` = quote / reaction. `place_beats` sizes a quote on the FACE (.22) and takes per-beat `spec` (hero_x to keep the
+other person out). `beatcheck` FAILs outside Rick's range and WARNs under our aim (face 18 %, actor 60 %).
+Sizes are now measured on a card's visible pixels (`card_pts`). Before this, faces read about 1.4x and bodies about 1.2x too big, so every
+framefill/beatcheck size result from before this commit is too high and has to be rerun. `plan/poses/J2_v2.json` = absolute camera keys.

@@ -1,0 +1,35 @@
+kind,vid,frames,words,actor_h_visible,head_h
+quote,03,f531-595,"wrecking my railroad",,21
+quote,03,f1350-1430,"See, your gaps",,17
+quote,10,f570-618,"You go check",,17
+quote,10,f596-660,"No, you check",,18
+quote,14,f1202-1258,"Hey, the toy",,18
+quote,14,f1246-1310,"your frogs, hungry",,17
+quote,21,f1010-1106,"Sir, injury",,22
+quote,21,f1102-1166,"I've got a really weak",,19
+quote,23,f188-276,"shooting into a",,18
+quote,23,f1104-1190,"anyone into a",,17
+quote,25,f373-437,"A bomb, explode?",,17
+quote,25,f436-476,"of my tent",,15
+quote,26,f686-790,"Congrats, break",,20
+quote,26,f1154-1218,"under ... says",,21
+quote,27,f332-412,"toilet, going",,14
+quote,27,f798-862,"drifting, who",,22
+reaction,01,f640,"laughs (rival)",59,18
+reaction,02,f1458,"pacing",55,19
+reaction,02,f1926,"exact opposite",63,14
+reaction,05,f24,"savings",48,20
+reaction,08,f1206,"a frog (dock)",30,12
+reaction,08,f2022,"cured (bed)",40,24
+reaction,09,f234,"fired",28,15
+reaction,09,f420,"celebrating",40,22
+reaction,09,f1302,"cracked (jump)",43,13
+reaction,10,f600,"No, you",51,17
+reaction,11,f882,"congratulations",33,21
+reaction,13,f638,"laughs (officer)",78,21
+reaction,14,f132,"run (panic)",61,24
+reaction,14,f180,"burst out laughing (emperor)",33,11
+reaction,14,f1074,"eight (ran)",31,10
+reaction,14,f1260,"frogs (guard laughs)",47,17
+reaction,18,f42,"pain",62,43
+reaction,18,f90,"headache",57,35

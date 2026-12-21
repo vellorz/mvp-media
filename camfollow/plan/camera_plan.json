@@ -1333,70 +1333,90 @@
    "subject": "monk",
    "shot": "S07",
    "target": {
-    "char_h": 0.64,
-    "face_h": 0.24
+    "char_h": 0.6,
+    "face_h": 0.22
    },
-   "hold_zoom": 0.016
+   "hold_zoom": 0.016,
+   "kind": "quote",
+   "speaker": "monk"
   },
   {
    "t0": 19.5,
-   "t1": 20.7,
-   "f0": 585,
-   "f1": 621,
-   "words": "The shop man laughed",
-   "named": "char",
-   "subject": "shopman",
-   "shot": "S08",
-   "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
-   },
-   "hold_zoom": 0.188
-  },
-  {
-   "t0": 20.7,
    "t1": 22.4,
-   "f0": 621,
+   "f0": 585,
    "f1": 672,
-   "words": "so hard his belly shook.",
+   "words": "The shop man laughed so hard his belly shook.",
    "named": "char_action",
    "subject": "shopman",
    "shot": "S08",
    "target": {
-    "char_h": 0.58,
-    "face_h": 0.21
+    "char_h": 0.85,
+    "face_h": 0.3
    },
-   "hold_zoom": 0.1
+   "hold_zoom": 0.13,
+   "kind": "reaction",
+   "spec": {
+    "cam_h_rel": 0.75,
+    "hero_x": 0.4
+   }
   },
   {
    "t0": 22.4,
-   "t1": 24.0,
+   "t1": 23.05,
    "f0": 672,
-   "f1": 720,
-   "words": "Sweets? From a monk?",
+   "f1": 692,
+   "words": "Sweets?",
    "named": "char",
    "subject": "shopman",
    "shot": "S09",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "char_h": 0.6,
+    "face_h": 0.22
    },
-   "hold_zoom": 0.128
+   "hold_zoom": 0.102,
+   "spec": {
+    "hero_x": 0.36
+   },
+   "kind": "quote",
+   "speaker": "shopman"
   },
   {
-   "t0": 24.0,
+   "t0": 23.05,
+   "t1": 23.95,
+   "f0": 692,
+   "f1": 718,
+   "words": "From a monk?",
+   "named": "char",
+   "subject": "monk",
+   "shot": "S09",
+   "target": {
+    "char_h": 0.55,
+    "face_h": 0.18
+   },
+   "hold_zoom": 0.072,
+   "spec": {
+    "hero_x": 0.62
+   }
+  },
+  {
+   "t0": 23.95,
    "t1": 25.1,
-   "f0": 720,
+   "f0": 718,
    "f1": 753,
    "words": "Nobody will buy that.",
    "named": "char",
    "subject": "shopman",
    "shot": "S09",
    "target": {
-    "char_h": 0.64,
-    "face_h": 0.24
+    "char_h": 0.6,
+    "face_h": 0.22
    },
-   "hold_zoom": 0.025
+   "hold_zoom": 0.026,
+   "spec": {
+    "hero_x": 0.36
+   },
+   "kind": "quote",
+   "speaker": "shopman"
   },
   {
    "t0": 25.1,
@@ -1522,10 +1542,12 @@
    "subject": "shopman",
    "shot": "S13",
    "target": {
-    "char_h": 0.64,
-    "face_h": 0.24
+    "char_h": 0.6,
+    "face_h": 0.22
    },
-   "hold_zoom": 0.032
+   "hold_zoom": 0.032,
+   "kind": "quote",
+   "speaker": "shopman"
   },
   {
    "t0": 36.0,

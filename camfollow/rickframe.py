@@ -28,15 +28,52 @@ DEFAULT = dict(cam_h=0.5, lens=20.0, yaw=35.0, side=1, hero_h=0.38, feet_y=0.10,
 def _sc(): return bpy.context.scene
 
 
+_ALPHA = {}
+
+
+def _alpha_box(im):
+    """(u0, v0, u1, v1) of an image's visible pixels (alpha > .5); None when it has no alpha or no visible pixel."""
+    if im.name not in _ALPHA:
+        import numpy as np
+        w, h = im.size; r = None
+        if im.channels == 4 and w and h:
+            a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(h, w, 4)[:, :, 3] > 0.5
+            ys, xs = np.flatnonzero(a.any(1)), np.flatnonzero(a.any(0))
+            if len(xs): r = (xs[0] / w, ys[0] / h, (xs[-1] + 1) / w, (ys[-1] + 1) / h)
+        _ALPHA[im.name] = r
+    return _ALPHA[im.name]
+
+
+def card_pts(o):
+    """Corners of what a mesh shows, local space. A card is one quad with a drawing on a mostly empty canvas: trim it to the
+    drawing's visible pixels, or a head measures about 1.4x its real height (found Dec 21, J2). Anything else: bound box."""
+    me = o.data
+    if len(me.polygons) == 1 and len(me.polygons[0].vertices) == 4 and me.uv_layers and o.active_material and o.active_material.use_nodes:
+        ims = [n.image for n in o.active_material.node_tree.nodes if n.type == "TEX_IMAGE" and n.image]
+        a = _alpha_box(ims[0]) if len(ims) == 1 else None
+        if a:
+            li = list(me.polygons[0].loop_indices); P = [me.vertices[me.loops[i].vertex_index].co for i in li]; U = [me.uv_layers.active.data[i].uv for i in li]
+            e, g = U[1] - U[0], U[3] - U[0]; det = e.x * g.y - e.y * g.x
+            if abs(det) > 1e-9:
+                def at(u, v):
+                    du, dv = u - U[0].x, v - U[0].y; s, t = (du * g.y - dv * g.x) / det, (e.x * dv - e.y * du) / det
+                    return P[0] + (P[1] - P[0]) * s + (P[3] - P[0]) * t
+                lo, hi = [min(q[k] for q in U) for k in (0, 1)], [max(q[k] for q in U) for k in (0, 1)]
+                if lo[0] > -0.01 and lo[1] > -0.01 and hi[0] < 1.01 and hi[1] < 1.01:
+                    u0, v0, u1, v1 = max(a[0], lo[0]), max(a[1], lo[1]), min(a[2], hi[0]), min(a[3], hi[1])
+                    if u1 > u0 and v1 > v0: return [at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)]
+    return [Vector(c) for c in o.bound_box]
+
+
 def hero_box(cam, hero):
     """(x0, y0, x1, y1, depth) of the hero's visible cards on screen (root name or object)."""
     sc = _sc(); bpy.context.view_layer.update()
     name = hero if isinstance(hero, str) else hero.name
     pts = []
     for o in sc.objects:
-        if (o.name == name or o.name.startswith(name + "_")) and o.type == "MESH" and not o.name.endswith("_SHW") and not o.hide_render:
+        if (o.name == name or o.name.startswith(name + "_")) and o.type == "MESH" and not o.name.endswith(("_SHW", "_shadow")) and not o.hide_render:
             if hasattr(o, "visible_get") and not o.visible_get(): continue
-            pts += [o.matrix_world @ Vector(c) for c in o.bound_box]
+            pts += [o.matrix_world @ c for c in card_pts(o)]
     if not pts: return None
     v = [w2c(sc, cam, p) for p in pts]
     return min(q.x for q in v), min(q.y for q in v), max(q.x for q in v), max(q.y for q in v), min(q.z for q in v)
@@ -64,8 +101,8 @@ def place(cam, hero, spec, frame, key=True):
     # frame height) at about 0.72 of the character's height (horizon 0.26 hero heights above the torso centre), not low.
     # spec cam_h_rel (share of the hero's height) and tilt_deg (fixed pitch) select that measured mode.
     if s.get("cam_h_rel") is not None:
-        zs = [(o.matrix_world @ Vector(c)).z for o in sc.objects if (o.name == root.name or o.name.startswith(root.name + "_"))
-              and o.type == "MESH" and not o.name.endswith("_SHW") and not o.hide_render for c in o.bound_box]
+        zs = [(o.matrix_world @ c).z for o in sc.objects if (o.name == root.name or o.name.startswith(root.name + "_"))
+              and o.type == "MESH" and not o.name.endswith(("_SHW", "_shadow")) and not o.hide_render for c in card_pts(o)]
         if zs: s["cam_h"] = min(zs) + s["cam_h_rel"] * (max(zs) - min(zs))
     fixed = s.get("tilt_deg") is not None
     D, pitch, yaw, pan = 3.0, math.radians(s["tilt_deg"] if fixed else 6), s["yaw"], 0.0
@@ -277,7 +314,7 @@ def _head_box(cam, root):
     for o in sc.objects:
         if (o.name.startswith(n + "_head") or o.name.startswith(n + "_d_") or o.name.startswith(n + "_face")) and o.type == "MESH" \
                 and not o.name.endswith("_SHW") and not o.hide_render:
-            pts += [o.matrix_world @ Vector(c) for c in o.bound_box]
+            pts += [o.matrix_world @ c for c in card_pts(o)]
     if not pts: return None
     v = [w2c(sc, cam, p) for p in pts]
     return min(q.x for q in v), min(q.y for q in v), max(q.x for q in v), max(q.y for q in v)
@@ -286,7 +323,7 @@ def _head_box(cam, root):
 def _obj_box(cam, ob):
     sc = _sc(); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); pts = []
     for m in [ob] + list(ob.children_recursive):
-        if m.type == "MESH" and not m.hide_render: pts += [m.evaluated_get(dg).matrix_world @ Vector(c) for c in m.bound_box]
+        if m.type == "MESH" and not m.hide_render: pts += [m.evaluated_get(dg).matrix_world @ c for c in card_pts(m)]
     if not pts: pts = [ob.matrix_world.translation.copy()]
     v = [w2c(sc, cam, p) for p in pts]
     if any(q.z <= 0.02 for q in v): return None
@@ -301,7 +338,7 @@ def place_prop(cam, ob, fill, spec, frame, down_deg=20.0):
     cam.data.lens = s.get("lens", 24)
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); pts = []
     for m in [ob] + list(ob.children_recursive):
-        if m.type == "MESH": pts += [m.evaluated_get(dg).matrix_world @ Vector(c) for c in m.bound_box]
+        if m.type == "MESH": pts += [m.evaluated_get(dg).matrix_world @ c for c in card_pts(m)]
     C = (sum(pts, Vector((0, 0, 0))) / len(pts)) if pts else ob.matrix_world.translation.copy()
     a = math.radians(s.get("yaw", 20)) * s.get("side", 1); fwd = Vector((math.sin(-a), math.cos(-a), 0))
     D = 1.5; dn = math.radians(down_deg)
@@ -397,7 +434,11 @@ def place_beats(plan, hero_of=None, clear=True):
                     hh = b["target"].get("char_h", 0.4)
                     if b["named"] == "place": hh = 0.10   # Q17 v2: characters <= 15 % high on place words
                     if b["named"] == "prop": note = "prop not in blend: framed the hero"
-                    place(cam, who, dict(fs, hero_h=hh, hero_x=0.5), f, key=False)
+                    spec = dict(fs, hero_h=hh, hero_x=0.5); spec.update(b.get("spec") or {})
+                    place(cam, who, spec, f, key=False)
+                    if b.get("kind") == "quote":        # a quoted line is sized on the speaker's face, not the body
+                        bpy.context.view_layer.update(); hd = _head_box(cam, who)
+                        if hd and hd[3] - hd[1] > 1e-3: place(cam, who, dict(spec, hero_h=hh * b["target"]["face_h"] / (hd[3] - hd[1])), f, key=False)
             pose = (cam.location.copy(), cam.rotation_euler.copy(), cam.data.lens)
             same_run = prev is not None and prev_run == b["run"]
             h0 = b["f0"] - BEAT_LEAD + BEAT_MOVE if same_run else b["f0"]     # the hold: first and last settled frame

@@ -14,10 +14,11 @@
   "oven1": "S19_oven1",
   "private_door": "S23_private_door",
   "tray": "S10_tray",
-  "gate_leaf": "gate_leaf",
+  "gate_leaf": "GATE_leafR",
   "bowl": "S10_bowl",
   "oven_tray": "S2_oven_tray",
-  "sweet": "tart_S21"
+  "sweet": "tart_S21",
+  "spoon": "spoon_S01"
  },
  "framing": {
   "status": "MEASURED: P-A1 v2 partial (Astra orchestrator + 4 sub-agents, 26/35 Rick videos, 772 frames, labels INFERRED by calibrated agents)",
@@ -1194,10 +1195,15 @@
    "subject": "spoon",
    "shot": "S02",
    "target": {
-    "prop_fill": 0.3
+    "prop_fill": 0.14
    },
    "hold_zoom": 0.08,
-   "cut": true
+   "cut": true,
+   "spec": {
+    "yaw": 40,
+    "side": 1,
+    "down": -8
+   }
   },
   {
    "t0": 6.7,
@@ -1276,9 +1282,9 @@
   },
   {
    "t0": 11.6,
-   "t1": 13.4,
+   "t1": 13.75,
    "f0": 348,
-   "f1": 402,
+   "f1": 412,
    "words": "But he still had one thing in his head,",
    "named": "char",
    "subject": "monk",
@@ -1287,7 +1293,7 @@
     "char_h": 0.64,
     "face_h": 0.24
    },
-   "hold_zoom": 0.144,
+   "hold_zoom": 0.172,
    "cut": true,
    "spec": {
     "yaw": 35,
@@ -1295,10 +1301,10 @@
    }
   },
   {
-   "t0": 13.4,
-   "t1": 15.6,
-   "f0": 402,
-   "f1": 468,
+   "t0": 13.75,
+   "t1": 15.2,
+   "f0": 412,
+   "f1": 456,
    "words": "a secret recipe only the monks knew.",
    "named": "prop",
    "subject": "recipe",
@@ -1306,7 +1312,7 @@
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": -0.024,
+   "hold_zoom": -0.016,
    "cut": true
   },
   {

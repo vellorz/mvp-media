@@ -13,8 +13,8 @@ B = [
  (8.7, 9.9, "so he had no home,", "char", "monk"),
  (9.9, 10.6, "no bed,", "char", "monk"),
  (10.6, 11.6, "and no soup.", "char", "monk"),
- (11.6, 13.4, "But he still had one thing in his head,", "char", "monk"),
- (13.4, 15.6, "a secret recipe only the monks knew.", "prop", "recipe"),
+ (11.6, 13.75, "But he still had one thing in his head,", "char", "monk"),
+ (13.75, 15.2, "a secret recipe only the monks knew.", "prop", "recipe"),
  (15.6, 16.4, "So he walked", "char_action", "monk"),
  (16.4, 17.6, "to the sugar shop by the river,", "place", None),
  (17.6, 18.8, "knocked, and said,", "char_action", "monk"),
@@ -81,7 +81,7 @@ SPEC = {"Sweets?": {"hero_x": 0.36}, "Nobody will buy that.": {"hero_x": 0.36}, 
         # moves round the monk so wall, street, tower and sky take turns behind him
         "and a monk was left in the street": {"yaw": 62, "side": 1}, "so he had no home,": {"yaw": 62, "side": -1},
         "no bed,": {"yaw": 62, "side": -1, "hero_x": 0.3}, "and no soup.": {"yaw": 62, "side": -1, "hero_x": 0.3},
-        "But he still had one thing in his head,": {"yaw": 35, "side": 1}}
+        "But he still had one thing in his head,": {"yaw": 35, "side": 1}, "with nothing but a wooden spoon.": {"yaw": 40, "side": 1, "down": -8}}
 CUTS = ("soldiers slammed", "the big monastery gate shut,", "and a monk was left in the street", "with nothing but a wooden spoon.",
         "The country had closed every monastery,", "so he had no home,", "But he still had one thing in his head,", "a secret recipe only the monks knew.")
 if __name__ == "__main__":
@@ -105,8 +105,9 @@ if __name__ == "__main__":
             b["target"] = dict(want); prev = want["char_h"]
         else: prev = None
     next(b for b in out if b["words"] == "From a monk?")["target"] = {"char_h": 0.55, "face_h": 0.18}
+    next(b for b in out if "spoon" in b["words"])["target"] = {"prop_fill": 0.14}   # held up beside his face, both in frame
     j["beats"] = out
-    j["subjects"].update(bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
+    j["subjects"].update(spoon="spoon_S01", gate_leaf="GATE_leafR", bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
     j["beats_doc"] = ("Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "
                       "new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.")
     json.dump(j, open(p, "w"), indent=1)

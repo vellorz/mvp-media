@@ -336,19 +336,20 @@ def place_prop(cam, ob, fill, spec, frame, down_deg=20.0):
     clipped bbox area = fill."""
     sc = _sc(); s = dict(DEFAULT, **(spec or {})); sc.frame_set(frame)
     cam.data.lens = s.get("lens", 24)
-    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); pts = []
-    for m in [ob] + list(ob.children_recursive):
-        if m.type == "MESH": pts += [m.evaluated_get(dg).matrix_world @ c for c in card_pts(m)]
-    C = (sum(pts, Vector((0, 0, 0))) / len(pts)) if pts else ob.matrix_world.translation.copy()
+    def centre():     # held props turn with the camera-facing cards, so the centre moves while the camera is being placed
+        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+        pts = [m.evaluated_get(dg).matrix_world @ c for m in [ob] + list(ob.children_recursive) if m.type == "MESH" for c in card_pts(m)]
+        return (sum(pts, Vector((0, 0, 0))) / len(pts)) if pts else ob.matrix_world.translation.copy()
+    C = centre()
     a = math.radians(s.get("yaw", 20)) * s.get("side", 1); fwd = Vector((math.sin(-a), math.cos(-a), 0))
     D = 1.5; dn = math.radians(down_deg)
-    for _ in range(12):
+    for _ in range(40):
         p = C - fwd * D * math.cos(dn) + Vector((0, 0, D * math.sin(dn)))
         cam.location = p; cam.rotation_mode = "XYZ"; cam.rotation_euler = (C - p).to_track_quat("-Z", "Y").to_euler()
-        b = _obj_box(cam, ob)
+        C = C.lerp(centre(), 0.5); b = _obj_box(cam, ob)
         if b is None: D *= 1.3; continue
         area = max(1e-4, (min(1, b[2]) - max(0, b[0])) * (min(1, b[3]) - max(0, b[1])))
-        D = max(0.25, D * math.sqrt(area / fill) ** 0.8)
+        D = max(0.25, D * math.sqrt(area / fill) ** 0.4)
     p = C - fwd * D * math.cos(dn) + Vector((0, 0, D * math.sin(dn)))
     cam.location = p; cam.rotation_euler = (C - p).to_track_quat("-Z", "Y").to_euler()
     return {"dist": round(D, 2)}
@@ -423,7 +424,7 @@ def place_beats(plan, hero_of=None, clear=True):
             hero = hero_of(s) if hero_of else getattr(resolve(plan, b["shot"], fs.get("hero")), "name", None)
             ob = resolve(plan, b["shot"], b.get("subject")); note = None; who = None
             if b["named"] == "prop" and ob is not None:
-                who = ob; place_prop(cam, ob, b["target"]["prop_fill"], fs, f)
+                who = ob; ps = dict(fs, **(b.get("spec") or {})); place_prop(cam, ob, b["target"]["prop_fill"], ps, f, ps.get("down", 20.0))
             else:
                 who = ob if (ob is not None and b["named"] != "prop") else _obj(hero)
                 if who is None:

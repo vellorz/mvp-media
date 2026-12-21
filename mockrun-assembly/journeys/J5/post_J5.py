@@ -27,10 +27,10 @@ for n in ('key_S20', 'keybow_S20'):   # key comes into the hand after the paper 
         if k.co.x == 1414: k.co.x = 1426
 # S20 camera: whip in, close-up on the recipe going into the box, closer on the key, then one eased move to the doorway (no jump)
 def sm_(a, b, f): u = max(0.0, min(1.0, (f - a) / float(b - a))); return u * u * (3 - 2 * u)
-T = Vector((-0.03, 101.25, 1.07)); T2 = O['S2_ironbox_padlock'].matrix_world.translation + Vector((0.0, 0, 0.09)); new = {}
-for f in range(1404, 1510):
+T = Vector((0.06, 101.30, 1.03)); T2 = O['S2_ironbox_padlock'].matrix_world.translation + Vector((0.0, 0, 0.09)); new = {}
+for f in range(1401, 1510):
     sc.frame_set(f); p = cam.matrix_world.translation.copy(); k2 = sm_(1429, 1434, f); e = (T.lerp(T2, k2) - p).to_track_quat('-Z', 'Y').to_euler('XYZ')
-    w = sm_(1404, 1413, f); ex, ez, el = rx.evaluate(f) + w * (e.x - rx.evaluate(f)), rz.evaluate(f) + w * (e.z - rz.evaluate(f)), 31 * (1 + w * (0.60 + 1.35 * k2))
+    w = sm_(1401, 1408, f); ex, ez, el = rx.evaluate(f) + w * (e.x - rx.evaluate(f)), rz.evaluate(f) + w * (e.z - rz.evaluate(f)), 31 * (1 + w * (1.30 + 0.65 * k2))
     v = sm_(1442, 1453, f); yaw = math.radians(16.5 + 2.0 * sm_(1455, 1482, f) + 6.5 * sm_(1482, 1496, f)); ll = 26 - 2 * sm_(1455, 1490, f)
     new[f] = (ex + v * (math.pi / 2 - 0.02 - ex), ez + v * (yaw - ez), el + v * (ll - el))
 for f, v in new.items():

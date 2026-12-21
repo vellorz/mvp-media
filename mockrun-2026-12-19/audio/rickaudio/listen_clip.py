@@ -19,4 +19,4 @@ R=[('r34',0,7),('r35',38,7),('r12',10,7),('r30',5,7),('r05',5,7)]
 import os
 R=[(n,a if a+d<sf.info(S+n+'_sfx.wav').duration else 5,d) for n,a,d in R]
 fin([full('t6/mix.wav',0,D),full(v+'/mix.wav',0,D)]+[full('ref/%s.wav'%n,a,d) for n,a,d in R],'clip_full.wav')
-fin([bed('in_v5',40.5,D)]+[bed(n,a,d) for n,a,d in R],'clip_bed.wav')
+fin([bed('in_'+v,40.5,D)]+[bed(n,a,d) for n,a,d in R],'clip_bed.wav')

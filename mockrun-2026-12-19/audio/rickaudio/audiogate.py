@@ -104,6 +104,7 @@ def main():
     oe = librosa.onset.onset_strength(y=nov.astype(np.float32), sr=SR, hop_length=512); on = librosa.onset.onset_detect(onset_envelope=oe, sr=SR, hop_length=512, wait=4)
     strong = len([o for o in on if oe[o] > oe.mean() + 3 * oe.std()]) / dur * 10
     Bb = json.load(open(os.path.join(HERE, 'rick_bands_stems.json')))
+    # B3 here reads true stems and runs ~4-5 too high against Rick's split-stem band: judge a warning with onsets_like_for_like.py on the split finished mix
     for n, v, k, hard in (('B1 VO minus bed dB', vmb, 'audio_vo_minus_bed_med', True), ('B2 bed range p5-p95 dB', brange, 'audio_bed_range_p5_p95', True),
                           ('B3 strong onsets /10 s', strong, 'audio_strong_onsets_per10s', False)):
         lo_, _, hi_ = Bb[k]

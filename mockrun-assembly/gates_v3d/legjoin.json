@@ -1,0 +1,62 @@
+{
+ "faults": [],
+ "rows": {
+  "S05_monk": {
+   "frames": 66,
+   "feet_bad": 0,
+   "feet_worst": 0.0,
+   "hip_gap": [
+    [
+     "L",
+     0.322
+    ],
+    [
+     "R",
+     0.325
+    ]
+   ]
+  },
+  "S06_monk": {
+   "frames": 164,
+   "feet_bad": 0,
+   "feet_worst": 0.0,
+   "hip_gap": [
+    [
+     "L",
+     0.325
+    ],
+    [
+     "R",
+     0.33
+    ]
+   ]
+  },
+  "S06_shopman": {
+   "frames": 133,
+   "feet_bad": 0,
+   "feet_worst": 0.0,
+   "hip_gap": [
+    [
+     "L",
+     0.336
+    ],
+    [
+     "R",
+     0.328
+    ]
+   ]
+  },
+  "S06_monk_wleg+1F": {
+   "frames": 40,
+   "planted_bad": 0,
+   "swing_in": 0,
+   "worst": 0.0
+  },
+  "S06_monk_wleg-1F": {
+   "frames": 40,
+   "planted_bad": 0,
+   "swing_in": 0,
+   "worst": 0.0
+  }
+ }
+}

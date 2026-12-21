@@ -1,0 +1,23 @@
+{
+ "faults": [],
+ "rows": {
+  "S05_monk": {
+   "frames": 66,
+   "legs": 132,
+   "off": 0,
+   "low": 0
+  },
+  "S06_monk": {
+   "frames": 204,
+   "legs": 328,
+   "off": 0,
+   "low": 0
+  },
+  "S06_shopman": {
+   "frames": 133,
+   "legs": 266,
+   "off": 0,
+   "low": 0
+  }
+ }
+}

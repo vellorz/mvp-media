@@ -1,0 +1,4 @@
+Read blend: "/home/user/mt/v3bM/i.blend"
+LIMBROOT FAIL 3 characters | faults {'ARMLEN': 2}
+   ARMLEN S06_monk arm -1: 1/204 frames outside 1.00-1.25 HW (p10/50/90 1.09/1.12/1.14), 0 kinked (first fNone)
+   ARMLEN S06_monk arm 1: 3/204 frames outside 1.00-1.25 HW (p10/50/90 1.10/1.14/1.17), 0 kinked (first fNone)

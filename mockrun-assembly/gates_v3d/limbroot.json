@@ -1,0 +1,124 @@
+{
+ "faults": [
+  {
+   "kind": "ARMLEN",
+   "ch": "S06_monk",
+   "what": "arm -1: 1/204 frames outside 1.00-1.25 HW (p10/50/90 1.09/1.12/1.14), 0 kinked (first fNone)"
+  },
+  {
+   "kind": "ARMLEN",
+   "ch": "S06_monk",
+   "what": "arm 1: 3/204 frames outside 1.00-1.25 HW (p10/50/90 1.10/1.14/1.17), 0 kinked (first fNone)"
+  }
+ ],
+ "rows": {
+  "S05_monk": {
+   "frames": 66,
+   "legorder": 0,
+   "notorso": 0,
+   "static": {},
+   "shape": {
+    "-1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.118,
+     "len_med": 1.134,
+     "len_p90": 1.168,
+     "out_of_band": 0,
+     "band": [
+      1.0,
+      1.25
+     ]
+    },
+    "1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.131,
+     "len_med": 1.133,
+     "len_p90": 1.155,
+     "out_of_band": 0,
+     "band": [
+      1.0,
+      1.25
+     ]
+    }
+   },
+   "limbw": {
+    "arm": 0.062,
+    "leg": 0.062
+   }
+  },
+  "S06_monk": {
+   "frames": 204,
+   "legorder": 0,
+   "notorso": 0,
+   "static": {},
+   "shape": {
+    "-1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.095,
+     "len_med": 1.118,
+     "len_p90": 1.138,
+     "out_of_band": 1,
+     "band": [
+      1.0,
+      1.25
+     ]
+    },
+    "1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.098,
+     "len_med": 1.139,
+     "len_p90": 1.173,
+     "out_of_band": 3,
+     "band": [
+      1.0,
+      1.25
+     ]
+    }
+   },
+   "limbw": {
+    "arm": 0.062,
+    "leg": 0.06
+   }
+  },
+  "S06_shopman": {
+   "frames": 204,
+   "legorder": 0,
+   "notorso": 0,
+   "static": {},
+   "shape": {
+    "-1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.102,
+     "len_med": 1.126,
+     "len_p90": 1.145,
+     "out_of_band": 0,
+     "band": [
+      1.0,
+      1.25
+     ]
+    },
+    "1": {
+     "kink": 0,
+     "kink_at": null,
+     "len_p10": 1.082,
+     "len_med": 1.123,
+     "len_p90": 1.141,
+     "out_of_band": 0,
+     "band": [
+      1.0,
+      1.25
+     ]
+    }
+   },
+   "limbw": {
+    "arm": 0.062,
+    "leg": 0.062
+   }
+  }
+ }
+}

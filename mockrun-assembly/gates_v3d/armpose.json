@@ -1,0 +1,46 @@
+{
+ "faults": [
+  {
+   "kind": "REVELBOW",
+   "ch": "S06_monk",
+   "sd": "1",
+   "n": 3,
+   "first": 479,
+   "last": 554
+  },
+  {
+   "kind": "REVELBOW",
+   "ch": "S06_monk",
+   "sd": "-1",
+   "n": 1,
+   "first": 479,
+   "last": 479
+  }
+ ],
+ "rows": {
+  "S05_monk 1": {
+   "frames": 66,
+   "turned": 0
+  },
+  "S05_monk -1": {
+   "frames": 66,
+   "turned": 0
+  },
+  "S06_monk 1": {
+   "frames": 204,
+   "turned": 192
+  },
+  "S06_monk -1": {
+   "frames": 204,
+   "turned": 192
+  },
+  "S06_shopman 1": {
+   "frames": 133,
+   "turned": 129
+  },
+  "S06_shopman -1": {
+   "frames": 133,
+   "turned": 129
+  }
+ }
+}

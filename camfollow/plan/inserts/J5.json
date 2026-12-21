@@ -1,0 +1,2 @@
+{"cam": "cam_S19", "rig": "S20_shopman", "f0": 1399, "f1": 1509, "cuts": [], "inserts": [
+ {"f0": 1406, "f1": 1443, "objects": ["S2_ironbox"], "fill": 0.2, "dist": 3.1, "down": 1, "zoom": 0.1}]}

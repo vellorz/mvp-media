@@ -6,6 +6,7 @@ OUT_DIR/beats_<blend>.csv      Q17 framefill.py input (vid,t0,t1,words,named,mat
                               shot, object, land_f = frames after the word until the named thing is framed at its size
 OUT_DIR/beatcheck_<blend>.json faults, each {shot, f0, f1, kind, text, value}
 Faults (frames are sampled every 2; joins and snaps between beats are left out of LOST/HIDDEN):
+  UNMEASURED  the named prop is only a marker, so nothing was checked for this beat
   MISSING  the named thing has no object in the blend          LATE    framed later than 15 f after the word (Q17: 0.5 s)
   LOST     its centre is off screen (a prop: shows under 2 % of the frame) in > 5 % of the hold       HIDDEN  scenery blocks > 50 % of its sample rays in > 20 % of the hold
   INSIDE   scenery closer than 0.15 m fills > 20 % of frame    JUMP    camera leaps in one frame where the plan has no cut or whip
@@ -40,7 +41,7 @@ def ray(sc, dg, o, d, dist, skip):
     for _ in range(12):
         ok, p, n, i, ob, m = sc.ray_cast(dg, o, d, distance=left)
         if not ok: return None
-        if ob.name not in skip and not ob.hide_render and not any(k in ob.name.lower() for k in ("_shw", "fx", "haze", "dust", "cloud", "glass")): return (p - o).length
+        if ob.name not in skip and not ob.hide_render and ob.visible_camera and not any(k in ob.name.lower() for k in ("_shw", "fx", "haze", "dust", "cloud", "glass")): return (p - o).length
         step = (p - o).length + 1e-3; o = o + d * step; left -= step
         if left <= 0: return None
     return None
@@ -60,6 +61,8 @@ def main():
         if ob is None:
             if named != "place": fault(b, b["f0"], b["f1"], "MISSING", "no object for '%s' (%s)" % (b.get("subject"), b["words"]), b.get("subject"))
             continue
+        if named == "prop" and not any(o.type in ("MESH", "CURVE") for o in [ob] + list(ob.children_recursive)):
+            fault(b, b["f0"], b["f1"], "UNMEASURED", "%s is a marker without a mesh: size and visibility not checked" % ob.name, None); continue
         fam = family(ob); mid = (b["f0"] + b["f1"]) // 2; sc.frame_set(mid); m = box(cam, ob, named); target = size(m, named) if m else 0
         land, lost, hid, noface, hold = None, 0, 0, 0, 0
         for f in range(b["f0"], b["f1"] - R.BEAT_LEAD, 2):

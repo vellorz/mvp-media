@@ -7,6 +7,7 @@ inserts.json: {"cam": "cam_S10", "rig": "S10_monk", "f0": 749, "f1": 888, "cuts"
     "objects": [names],         framed together (children included; an object hidden at that frame is ignored; "S10_monk_d_*" = by prefix)
     "fill": .30,                bbox area share (Q17: prop words 10/30/70 %) ... or "width": .85 / "height": .42 = bbox side share
     "lens": 50, "down": 16,     mm, camera pitch down in degrees
+    "dist": 1.5,                optional: stay this far from the prop (a hand works in front of it) and solve the lens instead
     "zoom": .10}]}              drift over the hold, share (+ in), centred on the middle (beatpush.py)
 The cards turn with the camera's bearing and the hands were placed for the shot camera's bearing, so the close-up camera
 only slides along the line rig -> shot camera (plan view) and pans/tilts to the prop: card yaw and contacts stay put.
@@ -37,7 +38,7 @@ def solve(cam, P, root, base, ins):
     """Camera on the rig -> base camera line; distance solved for the wanted size, aim centred on the projected box."""
     sc = bpy.context.scene; C = sum(P, Vector()) / len(P); u = Vector((base.x - root.x, base.y - root.y, 0)).normalized()
     cam.data.lens = ins.get("lens", 50); dn = math.radians(ins.get("down", 16)); aim = C.copy()
-    s0 = (Vector((C.x - root.x, C.y - root.y, 0))).dot(u); s = s0 + 0.8; q = None
+    s0 = (Vector((C.x - root.x, C.y - root.y, 0))).dot(u); s = s0 + ins.get("dist", 0.8); q = None
     for _ in range(40):
         p = Vector((root.x, root.y, 0)) + u * s; d = math.hypot(C.x - p.x, C.y - p.y); p.z = C.z + d * math.tan(dn)
         cam.location = p; q = (aim - p).to_track_quat("-Z", "Y"); cam.rotation_euler = q.to_euler(); bpy.context.view_layer.update()
@@ -46,7 +47,8 @@ def solve(cam, P, root, base, ins):
         M = cam.matrix_world; vf = cam.data.view_frame(scene=sc); W = max(a.x for a in vf) - min(a.x for a in vf); H = max(a.y for a in vf) - min(a.y for a in vf)
         k = (aim - p).length / -vf[0].z
         aim += M.to_3x3() @ Vector((((x0 + x1) / 2 - 0.5) * W * k, ((y0 + y1) / 2 - 0.5) * H * k, 0)) * 0.8
-        s = max(s0 + 0.25, s0 + (s - s0) * max(0.7, min(1.4, got)))
+        if "dist" in ins: cam.data.lens /= max(0.7, min(1.4, got))
+        else: s = max(s0 + 0.25, s0 + (s - s0) * max(0.7, min(1.4, got)))
     return p, q, cam.data.lens, [round(a, 2) for a in (x0, y0, x1, y1)]
 
 

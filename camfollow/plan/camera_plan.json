@@ -1635,7 +1635,7 @@
    "f1": 1401,
    "words": "He built big hot ovens",
    "named": "prop",
-   "subject": "oven1",
+   "subject": "S2_bigoven1",
    "shot": "S19",
    "target": {
     "prop_fill": 0.3
@@ -1649,7 +1649,7 @@
    "f1": 1452,
    "words": "and hid the recipe in a locked room",
    "named": "prop",
-   "subject": "key",
+   "subject": "S2_ironbox",
    "shot": "S20",
    "target": {
     "prop_fill": 0.3

@@ -1,0 +1,2 @@
+{"cam": "cam_S21", "rig": "S21_monk", "f0": 1509, "f1": 1585, "cuts": [1585], "inserts": [
+ {"f0": 1567, "f1": 1585, "objects": ["tart_S21"], "fill": 0.3, "down": 6, "zoom": 0.12}]}

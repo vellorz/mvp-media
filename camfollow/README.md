@@ -91,3 +91,6 @@ sky share (top 20 %, rays that hit nothing), foreground share (hits < 3 m), cam 
 Demo on B's v3e (S06-S08): sky 0.00 -> 0.01-0.54, perspective street, barrel at the frame edge, hero solved to spec
 (test/K_framing_S06-S08_before_after.jpg). Street yaw 45 (35 left the facade filling the sky band). INFERRED until P-A1 v2.
 Known: hero_h is the card bounding box, ~15 % larger than the visible figure; P-A1 v2 calibrates on visible pixels.
+`rickframe.place_journeys(plan)` (CLI `--journeys --apply`) keys each camera's base path: a shot holds its pose from f0;
+a "move" join eases to the next pose over the last 18 f before the join (Rick chained move); whip/cut/dissolve joins switch
+on the join frame (CONSTANT). Foreground props show only inside their own shot. Verified on v3e S06-S08 (hold, 18-f ease at f527, switch at f583).

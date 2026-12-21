@@ -174,11 +174,76 @@ def foreground(cam, frame, hero=None, kinds=FG_KINDS, cover=(0.05, 0.22), exclud
             "at": tuple(round(v, 2) for v in new.matrix_world.translation)}
 
 
+MOVE_F = 18   # Rick chained move length (CAM2 p50 17-20 f): base pose change at a "move" join eases over this many frames
+
+
+def place_journeys(plan, hero_of=None, clear=True):
+    """Key every plan camera's BASE path, one pose per shot, the way Rick's journey camera moves:
+    each shot holds its own pose (solved at f0 + at*(f1-f0)) from its f0 to its end; at a "move" join the camera eases
+    from the previous pose to the new one over the last MOVE_F frames before the join (no cut, one continuous move);
+    at whip / cut / dissolve joins the pose switches on the join frame (CONSTANT key; the whip blur hides it).
+    Foreground props are shown only inside their own shot (hide_render keys). hero_of(shot) -> object name (default:
+    plan subjects[frame_spec.hero]). Run BEFORE camfollow.apply_plan. Returns one measure() dict per shot."""
+    sc = _sc(); subj = plan.get("subjects", {}); out = []
+    bycam = {}
+    for s in plan["shots"]: bycam.setdefault(s["cam"], []).append(s)
+    for cname, shots in bycam.items():
+        cam = bpy.data.objects.get(cname)
+        if cam is None: continue
+        shots.sort(key=lambda s: s["f0"])
+        if clear:
+            if cam.animation_data and cam.animation_data.action:
+                for fc in list(cam.animation_data.action.fcurves):
+                    if fc.data_path in ("location", "rotation_euler"): cam.animation_data.action.fcurves.remove(fc)
+            if cam.data.animation_data and cam.data.animation_data.action:
+                for fc in list(cam.data.animation_data.action.fcurves):
+                    if fc.data_path == "lens": cam.data.animation_data.action.fcurves.remove(fc)
+        poses = []
+        for s in shots:
+            fs = s.get("frame_spec") or {}
+            hero = hero_of(s) if hero_of else subj.get(fs.get("hero"), fs.get("hero"))
+            f = s["f0"] + int((s["f1"] - s["f0"]) * fs.get("at", 0.3))
+            if fs.get("kind") == "insert" or not hero or hero not in bpy.data.objects:
+                poses.append(None); out.append({"shot": s["shot"], "skipped": "insert or no hero (shot keeps the builder pose)"}); continue
+            m = place(cam, hero, fs, f, key=False)
+            fg = foreground(cam, f, hero) if fs.get("fg") else None
+            if fg:
+                o = bpy.data.objects[fg["prop"]]
+                for ob in [o] + list(o.children_recursive):
+                    for fr, h in ((s["f0"] - 1, True), (s["f0"], False), (s["f1"] - 1, False), (s["f1"], True)):   # f1 = next shot f0
+                        ob.hide_render = h; ob.keyframe_insert("hide_render", frame=fr)
+                        ob.hide_viewport = h; ob.keyframe_insert("hide_viewport", frame=fr)
+                m = measure(cam, hero, f)
+            poses.append((cam.location.copy(), cam.rotation_euler.copy(), cam.data.lens))
+            out.append(dict(m, shot=s["shot"], fg=fg))
+        last = None
+        for s, P in zip(shots, poses):
+            if P is None: continue
+            def put(fr, pose, interp="BEZIER"):
+                cam.location, cam.rotation_euler, cam.data.lens = pose
+                for idb, path in ((cam, "location"), (cam, "rotation_euler"), (cam.data, "lens")):
+                    idb.keyframe_insert(path, frame=fr)
+                    fcs = [fc for fc in idb.animation_data.action.fcurves if fc.data_path == path]
+                    for fc in fcs:
+                        for kp in fc.keyframe_points:
+                            if int(kp.co[0]) == fr: kp.interpolation = interp
+            if last is None or s.get("join_in") != "move":
+                if last is not None: put(s["f0"] - 1, last, "CONSTANT")
+                put(s["f0"], P)
+            else:
+                pv_f0 = last_f0; fm = max(pv_f0 + 1, s["f0"] - MOVE_F)
+                put(fm, last); put(s["f0"], P)
+            put(s["f1"], P); last = P; last_f0 = s["f0"]
+    return out
+
+
 if __name__ == "__main__":
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     bpy.ops.wm.open_mainfile(filepath=a[0]); plan = json.load(open(a[1])); out = a[2]; os.makedirs(out, exist_ok=True)
     shots = a[a.index("--shots") + 1].split(",") if "--shots" in a else [s["shot"] for s in plan["shots"]]
     rep = []
+    if "--journeys" in a:
+        rep = place_journeys(plan); print(json.dumps(rep, indent=0)); shots = []
     for s in plan["shots"]:
         if s["shot"] not in shots or not s.get("frame_spec"): continue
         fs = s["frame_spec"]; cam = bpy.data.objects.get(s["cam"]) or _sc().camera

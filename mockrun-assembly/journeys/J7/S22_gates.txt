@@ -1,0 +1,45 @@
+limbcheck: LIMBCHECK PASS characters 12 bad character-frames 0 (step 1)
+coplanar_pc: COPLANAR PASS pairs 0
+contact: CONTACTCHECK FAIL character-frames 26
+attach: ATTACHCHECK PASS 0
+limbcount: LIMBCOUNT OK 12/12 characters clean | 0 bad character-frames of 1344
+legjoin: LEGJOIN FAIL 12 characters | faults {'FEET': 6}
+shoulder: SHOULDERGAP OK 24/24 arm tracks attached in every frame | faults {}
+armpose: ARMPOSE FAIL 24 arms | faults {'REVELBOW': 1}
+limbroot: LIMBROOT FAIL 12 characters | faults {'ARMLEN': 2, 'LEGORDER': 1, 'STATIC': 1}
+propground: PROPGROUND OK 15 props | faults {}
+blcollide: CONTACTS_OK 112 frames
+hipjoin: HIPJOIN OK 12 characters | faults 0
+DONE
+code/gates2.sh: line 7: 17974 Segmentation fault      $R $B $MO/footlock.py $O/footlock.json > $O/footlock.log 2>&1
+code/gates2.sh: line 7: 17976 Segmentation fault      $R $B $H/screencheck.py $CP $CT $O/screen.json > $O/screen.log 2>&1
+code/gates2.sh: line 7: 17975 Segmentation fault      $R $B $MO/handjitter.py $O/handjitter.json --contacts $CT --cues "$(cat $J/chain/mann_cues.json.spans 2> /dev/null || echo 600-655)" > $O/handjitt
+code/gates2.sh: line 8: 18004 Segmentation fault      $R $B $H/camprobe.py $CP > $O/camprobe.log 2>&1
+S22/gates/footlock.log:FOOTLOCK OK 12 planted spans | faults {}
+S22/gates/handjitter.log:HANDJITTER FAIL 24 arms | faults 5
+SCREEN HEADLAP S22 S22_crowd_1+S22_crowd_2 frames 112 from 1585 to 1696 worst 0.72 least 0.37
+SCREEN HEADLAP S22 S22_crowd_10+S22_crowd_11 frames 75 from 1622 to 1696 worst 0.45 least 0.32
+SCREEN HEADLAP S22 S22_crowd_10+S22_crowd_12 frames 75 from 1622 to 1696 worst 0.68 least 0.49
+SCREEN HEADLAP S22 S22_crowd_10+S22_crowd_7 frames 112 from 1585 to 1696 worst 0.76 least 0.53
+SCREEN HEADLAP S22 S22_crowd_10+S22_crowd_8 frames 112 from 1585 to 1696 worst 0.51 least 0.26
+SCREEN HEADLAP S22 S22_crowd_10+S22_crowd_9 frames 112 from 1585 to 1696 worst 0.91 least 0.72
+SCREEN HEADLAP S22 S22_crowd_11+S22_crowd_12 frames 75 from 1622 to 1696 worst 0.87 least 0.76
+SCREEN HEADLAP S22 S22_crowd_11+S22_crowd_7 frames 40 from 1654 to 1696 worst 0.22 least 0.15
+SCREEN HEADLAP S22 S22_crowd_11+S22_crowd_9 frames 75 from 1622 to 1696 worst 0.7 least 0.56
+SCREEN HEADLAP S22 S22_crowd_12+S22_crowd_7 frames 66 from 1631 to 1696 worst 0.44 least 0.16
+SCREEN HEADLAP S22 S22_crowd_12+S22_crowd_9 frames 75 from 1622 to 1696 worst 0.88 least 0.72
+SCREEN HEADLAP S22 S22_crowd_2+S22_crowd_3 frames 54 from 1640 to 1693 worst 0.23 least 0.15
+SCREEN HEADLAP S22 S22_crowd_3+S22_crowd_4 frames 112 from 1585 to 1696 worst 1.01 least 0.84
+SCREEN HEADLAP S22 S22_crowd_3+S22_crowd_5 frames 63 from 1634 to 1696 worst 0.33 least 0.16
+SCREEN HEADLAP S22 S22_crowd_3+S22_crowd_6 frames 51 from 1646 to 1696 worst 0.29 least 0.16
+SCREEN HEADLAP S22 S22_crowd_4+S22_crowd_5 frames 75 from 1622 to 1696 worst 0.37 least 0.16
+SCREEN HEADLAP S22 S22_crowd_4+S22_crowd_6 frames 53 from 1644 to 1696 worst 0.32 least 0.16
+SCREEN HEADLAP S22 S22_crowd_5+S22_crowd_6 frames 112 from 1585 to 1696 worst 1.1 least 0.95
+SCREEN HEADLAP S22 S22_crowd_5+S22_crowd_7 frames 112 from 1585 to 1696 worst 0.48 least 0.18
+SCREEN HEADLAP S22 S22_crowd_5+S22_crowd_8 frames 112 from 1585 to 1696 worst 0.65 least 0.29
+SCREEN HEADLAP S22 S22_crowd_6+S22_crowd_7 frames 112 from 1585 to 1696 worst 0.36 least 0.19
+SCREEN HEADLAP S22 S22_crowd_6+S22_crowd_8 frames 112 from 1585 to 1696 worst 0.54 least 0.22
+SCREEN HEADLAP S22 S22_crowd_7+S22_crowd_8 frames 112 from 1585 to 1696 worst 0.99 least 0.65
+SCREEN HEADLAP S22 S22_crowd_7+S22_crowd_9 frames 112 from 1585 to 1696 worst 0.66 least 0.36
+SCREEN HEADLAP S22 S22_crowd_8+S22_crowd_9 frames 107 from 1585 to 1696 worst 0.32 least 0.15
+SCREENCHECK FAIL faults 2228 frames 1585 1696 characters measured 12

@@ -171,3 +171,6 @@ framefill/beatcheck size result from before this commit is too high and has to b
 `viewcheck.py VIDEO` counts views (colour histogram of the frame) and the longest one. Rick, 7 videos: 6-11 views in the first 16 s, at most 7.25 s
 on one, 9.75 s anywhere. Rough cut 1 (S01-S09): 4 views, 11.75 s on the gate = FAIL. Plan beats can carry `cut` (hard cut to a new view),
 `spec` {yaw, side, hero_x} (move round the subject) and `zoom_keys` [[frame, lens gain]] (the push on the laugh). S01-S05 use them.
+
+`reactpush.py plan.json` (owner check 8) runs on the plan before a build: reaction words need a reaction beat with the actor at 40 % of frame height
+or a face at 15 %, spoken lines need the speaker's face. Rick's camera pushes 0-11 % on reactions, so the push itself only warns.

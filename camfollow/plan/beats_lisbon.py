@@ -70,9 +70,9 @@ BIG = {"char": {"char_h": 0.64, "face_h": 0.24}, "char_action": {"char_h": 0.58,
 # Reaction: actor 28-78 % (visible part), median 48; the four single laughs 33/47/59/78. The lead wants ours big: face .22, laugh
 # cut at the knees (visible about .7), both inside Rick's range.
 QUOTES = {"I can bake.": "monk", "Sweets?": "shopman", "Nobody will buy that.": "shopman", "burnt.": "shopman"}
-# Camera on a laugh, Rick's 8 (Q15 strips): the frame snaps to its size on the word, then the single laughers get a quick push (guard +25 %
-# in 18 f, officer +8 % in 6 f, celebrating +20 % in 24 f) and hold; only group laughs pull out. Ours: +16 % over 12 f from "laughed" (f604), then a slow drift.
-REACTIONS = {"The shop man laughed so hard his belly shook.": {"hold_zoom": 0.0, "zoom_keys": [[585, 0.86], [603, 0.88], [616, 1.02], [671, 1.08]], "spec": {"cam_h_rel": 0.75, "hero_x": 0.40},
+# Camera on a big reaction, Rick (Q15 strips, background matching): the frame snaps to its size on the word, then holds still or pushes in
+# 3-11 % (01's laugh 10 % in 13 f, officer and guard 0). Ours: 9 % over 13 f from "laughed" (f604), 11 % in all.
+REACTIONS = {"The shop man laughed so hard his belly shook.": {"hold_zoom": 0.0, "zoom_keys": [[585, 0.95], [603, 0.95], [616, 1.03], [671, 1.05]], "spec": {"cam_h_rel": 0.75, "hero_x": 0.40},
                                                                 "target": {"char_h": 0.85, "face_h": 0.30}}}
 QUOTE_T = {"char_h": 0.60, "face_h": 0.22}
 # Place in the frame that keeps the other person out of the picture instead of cut in half at the edge (S06 door set).

@@ -12,8 +12,8 @@ Faults (frames are sampled every 2; joins and snaps between beats are left out o
   INSIDE   scenery closer than 0.15 m fills > 20 % of frame    JUMP    camera leaps in one frame where the plan has no cut or whip
   SAME     character beats in a row keep one size (< 1.2x change) for > 4.5 s (Rick p90 3.0 s, longest 4.5 s; > 3.0 s = WARN)
   QUOTE    a quoted line (beat kind "quote") without the speaker's face at 14-25 % of frame height (16 quotes, 8 Rick videos), or
-           the speaker is not the named subject. REACTION a big reaction (kind "reaction") whose actor shows at under 28 % or
-           over 78 % of frame height (18 one-person reactions, 10 Rick videos). Rick: rick7/quotes_reactions.csv. Under our own
+           the speaker is not the named subject. REACTION a big reaction (kind "reaction") whose actor shows at under 40 % of
+           frame height and whose face at under 15 % (reactpush.py: 15 of 18 Rick reactions pass), or over 78 %. Rick: rick7/quotes_reactions.csv. Under our own
            aim (quote face 18 %, reaction 60 %) = WARN: Rick himself is below 60 % in 14 of 18, so that cannot be a gate.
            "UNTAGGED": the plan's words hold a quote or laugh word but the beat has no kind
   BELLY    a char beat's face is off screen (rule: land on faces, props or actions, never the torso)
@@ -25,6 +25,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rickframe as R
+import reactpush
 
 QUOTE_FACE, REACT_ACTOR = (14, 25), (28, 78)
 
@@ -118,14 +119,21 @@ def main():
         if hid > 0.2 * hold: fault(b, b["f0"], b["f1"], "HIDDEN", "%s is behind scenery ('%s')" % (ob.name, b["words"]), round(hid / hold, 2))
         if noface > 0.05 * hold: fault(b, b["f0"], b["f1"], "BELLY", "%s's face is off screen ('%s')" % (ob.name, b["words"]), round(noface / hold, 2))
     for b, row in zip(plan["beats"], rows):
+        cam = bpy.data.objects[ok[b["shot"]]["cam"]]; row["_push"] = 0.0; L = []      # push = lens change x approach to the subject over the hold
+        if b.get("kind") == "reaction" and row.get("object"):
+            for f in range(b["f0"] + R.BEAT_MOVE, b["f1"] - R.BEAT_LEAD, 3):
+                sc.frame_set(f); L.append(cam.data.lens / max(1e-3, (cam.matrix_world.translation - bpy.data.objects[row["object"]].matrix_world.translation).length))
+            if len(L) > 1: row["_push"] = max(L[i] / min(L[:i]) for i in range(1, len(L))) - 1
         k = b.get("kind"); fh, ch = row["face_h"], row["char_h"]
         if k == "quote":
             if b.get("speaker") and b["speaker"] != b.get("subject"): fault(b, b["f0"], b["f1"], "QUOTE", "'%s' does not show its speaker (%s)" % (b["words"], b["speaker"]), b.get("subject"))
             if not QUOTE_FACE[0] <= fh <= QUOTE_FACE[1]: fault(b, b["f0"], b["f1"], "QUOTE", "speaker's face %d %% high on '%s', Rick 14-25 %%" % (fh, b["words"]), fh)
             elif fh < 18: print("WARN QUOTE", b["shot"], b["words"], "face", fh, "% (aim 18+)")
         if k == "reaction":
-            if not REACT_ACTOR[0] <= ch <= REACT_ACTOR[1]: fault(b, b["f0"], b["f1"], "REACTION", "actor %d %% high on '%s', Rick 28-78 %%" % (ch, b["words"]), ch)
-            elif ch < 60: print("WARN REACTION", b["shot"], b["words"], "actor", ch, "% (aim 60+)")
+            if not reactpush.reaction_ok(ch / 100, fh / 100) or ch > REACT_ACTOR[1]:
+                fault(b, b["f0"], b["f1"], "REACTION", "actor %d %% and face %d %% high on '%s': needs 40 %% or 15 %%" % (ch, fh, b["words"]), ch)
+            if row["_push"] < reactpush.PUSH: print("WARN REACTION no push-in on", b["words"])
+            if ch < 60: print("WARN REACTION", b["shot"], b["words"], "actor", ch, "% (aim 60+)")
         if not k and any(w in b["words"].lower() for w in ("laughed", "screamed", "gasped", "cried", "burst out")): print("WARN UNTAGGED", b["shot"], b["words"])
     run = []
     for b, row in list(zip(plan["beats"], rows)) + [(None, None)]:
@@ -149,7 +157,7 @@ def main():
             if v > 12 and v > 4 * (max(near) if near else 0) and f > s["f0"] + n + 1 and f not in cuts: fault({"shot": s["shot"]}, f, f, "JUMP", "camera leaps in one frame", round(v, 1))
     name = os.path.splitext(os.path.basename(blend))[0]
     with open(os.path.join(out, "beats_%s.csv" % name), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["vid", "t0", "t1", "words", "named", "match", "char_h", "face_h", "prop_fill", "move_in", "shot", "object", "land_f"])
+        w = csv.DictWriter(fh, fieldnames=["vid", "t0", "t1", "words", "named", "match", "char_h", "face_h", "prop_fill", "move_in", "shot", "object", "land_f"], extrasaction="ignore")
         w.writeheader(); w.writerows(rows)
     json.dump({"blend": blend, "beats": len(rows), "faults": faults}, open(os.path.join(out, "beatcheck_%s.json" % name), "w"), indent=1)
     for x in faults: print("FAULT", x["shot"], x["f0"], x["f1"], x["kind"], x["value"], x["text"])

@@ -19,7 +19,7 @@ def plan3(music,hero=0.0,det=0.0,space=0.0,TRAM=0,crack=0.0,**kw):
     # S03
     d('det_wobble_3',9.5,-15,max_s=.3); d('det_wobble_0',10.12,-15,max_s=.35); H('big_belly_2',11.03,-5,max_s=.8); d('det_wobble_2',11.47,-13,max_s=.4); d(CL,10.6,-19)
     for i,(f0,f1) in enumerate(((283,297),(306,324),(333,347))):   # house, bed, soup: soft pop in, softer burst
-        a('pop_bubbly_%d'%(1+i),f0/30,-12+det,max_s=.3,pan=(-.15,0,.15)[i]); a('det_bubble_%d'%i,f1/30,-13+det,max_s=.3,pan=(-.15,0,.15)[i])
+        a('pop_bubbly_%d'%(1+i),f0/30,(-4,-4,-9)[i]+det,max_s=.3,pan=(-.15,0,.15)[i]); a('det_bubble_%d'%i,f1/30,-7+det,max_s=.3,pan=(-.15,0,.15)[i])
     # S04
     steps((11.72,)); d(SW,12.2,-13); H('big_bonk_2',12.44,-5,max_s=.7); d('impact_head_wood_1',12.68,-10,max_s=.3); d('det_rattle_2',12.8,-15,max_s=.4); d('det_chime_3',13.02,-17,max_s=.8); d('pop_bubbly_1',12.98,-16)
     # S05

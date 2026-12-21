@@ -112,3 +112,10 @@ zoom without a target and a place share > 0.25; camfollow_check FAILs a zoom who
 (face x .2-.8, y .40-.85; prop/hand centred and >= .15 of frame height). Bench: aimed crash PASS (face at .48,.59), old
 centre crash FAIL (face at 1.36,.80). Q16 (lead): quoted lines push onto the speaker's face (S07 f566 monk, S09 f674 shop man).
 P-Z1 (Astra, 35 videos) confirms the shares.
+
+## Whip fix (Dec 21, B/Astra BX2: S08 whip_in flashed a sharp empty window at f583 and reversed)
+Same-camera whips leaked the out-phase's last key into the in-phase, so the camera ended the whip still turned (bench:
+-17.9 deg left over) and the join frame sat on a full 35 deg. Now the in-phase starts from a snapshot of the pre-whip pose,
+the join frame is already on its way back (20 deg, continuing the same direction), and the camera is back at 0 five frames
+later. Motion blur: use_motion_blur is not animatable, so it is switched on for the scene and the SHUTTER is keyed (CONSTANT):
+0 outside whips, 1.0 on the whip frames, so every in-between frame is smeared like Rick's. Cases 10/10, journey PASS.

@@ -311,14 +311,38 @@ def whip(cam_out, f_cut, cam_in, direction=1, frames=5, deg=35.0):
     """Whip join (track Q: Rick 5.6-15 whips/min between scenes, 7 videos): the outgoing camera pans away accelerating
     over its last `frames` frames, the incoming one arrives decelerating from the same direction over its first
     `frames` frames, deg degrees each side at the cut. Composes with existing delta rotation."""
-    for cam, sign, rng_ in ((cam_out, 1, range(f_cut - frames, f_cut)), (cam_in, -1, range(f_cut, f_cut + frames + 1))):
-        cam = bpy.data.objects[cam] if isinstance(cam, str) else cam
+    co = bpy.data.objects[cam_out] if isinstance(cam_out, str) else cam_out
+    ci = bpy.data.objects[cam_in] if isinstance(cam_in, str) else cam_in
+    path = lambda c: "delta_rotation_quaternion" if c.rotation_mode == "QUATERNION" else "delta_rotation_euler"
+    # snapshot the pre-whip delta rotation of every frame the whip touches (+1 after each phase): _rotate composes on the
+    # evaluated value, so without this the out-phase's last key leaks into the in-phase (same journey camera) and the
+    # camera ends the whip still turned (K bench Dec 21: -17.9 deg left over)
+    snap = {}
+    for c, rng_ in ((co, range(f_cut - frames, f_cut + 1)), (ci, range(f_cut, f_cut + frames + 2))):
+        n_ = 4 if c.rotation_mode == "QUATERNION" else 3
+        for f in rng_: snap[(c.name, f)] = [_val(c, path(c), i, f) for i in range(n_)]
+    def _restore(c, frs):
+        for f in frs:
+            for i, v in enumerate(snap[(c.name, f)]): _key(c, path(c), i, f, v)
+    for cam, sign, rng_ in ((co, 1, range(f_cut - frames, f_cut)), (ci, -1, range(f_cut, f_cut + frames + 1))):
+        if sign < 0: _restore(ci, range(f_cut, f_cut + frames + 2))      # in-phase starts from the pre-whip pose
         angles = {}
         for f in rng_:
             if sign > 0: u = ((f - (f_cut - frames)) / frames) ** 3                 # accelerate out
-            else: u = (1 - (f - f_cut) / frames) ** 3                              # decelerate in
+            else: u = (1 - (f - f_cut + 1) / (frames + 1)) ** 3                    # decelerate in: the join frame is
+            # already on its way back (B Dec 21: a full-deg first frame read as a sharp, empty window flash at f583)
             angles[f] = (-direction * sign * math.radians(deg) * u, 0)
         _rotate(cam, angles)
+    # directional blur through the turn (Rick's whips are smeared, never a sharp in-between frame). use_motion_blur is not
+    # animatable, so blur is on for the scene and the SHUTTER is keyed: 0 (no blur) outside whips, 1.0 on whip frames.
+    sc = bpy.context.scene; r = sc.render
+    if not r.use_motion_blur:
+        r.use_motion_blur = True; r.motion_blur_shutter = 0.0; sc.keyframe_insert("render.motion_blur_shutter", frame=sc.frame_start)
+    for fr, v in ((f_cut - frames - 1, 0.0), (f_cut - frames, 1.0), (f_cut + frames, 1.0), (f_cut + frames + 1, 0.0)):
+        r.motion_blur_shutter = v; sc.keyframe_insert("render.motion_blur_shutter", frame=fr)
+    for fc in sc.animation_data.action.fcurves:
+        if fc.data_path == "render.motion_blur_shutter":
+            for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
     return {"whip": [getattr(cam_out, "name", cam_out), getattr(cam_in, "name", cam_in)], "f": f_cut}
 
 

@@ -67,6 +67,8 @@ import bpy, sys, json; sys.path.insert(0, '$K'); import camfollow
 camfollow.apply_plan(json.load(open('$CP'))); bpy.ops.wm.save_as_mainfile(filepath='$B'); print('CAMFOLLOW_APPLIED')
 EOF
 step camfollow  $RUN $B $WD/cam.py
+# beat plans: slow lens push over each beat, straight after camfollow (its chain/follow offsets drift heads off-frame)
+if python3 -c "import json,sys; sys.exit(0 if json.load(open('$CP')).get('beat_mode') else 1)"; then step beatpush $RUN $B $HERE/beatpush.py $CP $B; fi
 step knockfix   $RUN $B $HERE/knockfix.py $CT $B
 step blcollide  $RUN $B $MO/blcollide.py --contacts --out $WD/contacts_bl.json
 step gripfix    $RUN $B $MO/gripfix.py $WD/contacts_bl.json $B

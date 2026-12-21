@@ -371,8 +371,17 @@ def big_oven(name, loc, P, rz=0.0):
     door = attach(box(name + "_door", (0, 0, 0), (0.035, 0.6, 0.48), P["iron"], 0.006), pv, (0, 0.31, 0))
     attach(cyl(name + "_handle", (0, 0, 0), 0.015, 0.14, P["brass"], v=10), door, (0.03, 0.22, 0))
     # named *_CHR_S19 so lightonchar ignores it while the collection is hidden; the S19 shot renames it to *_fire_CHR
+    # fire light only escapes when the door is open: energy follows the door pivot's opening angle (closed = 0,
+    # no warm glow painted on a closed iron door); a closed door shows only a thin ember line at its seams.
     Lf = attach(light(name + "_fire_CHR_S19", "POINT", (0, 0, 0), float(E("BIGOVENW", "120")), (1.0, .40, .08), size=0.2), root, (0.75, 0, 0.95))
     flicker(Lf, 0.2, 1.4, 17)
+    d = Lf.data.animation_data.drivers[0].driver
+    v = d.variables.new(); v.name = "door"; v.type = "TRANSFORMS"; v.targets[0].id = pv
+    v.targets[0].transform_type = "ROT_Z"; v.targets[0].transform_space = "LOCAL_SPACE"
+    d.expression = "min(1.0, abs(door)/0.6)*(" + d.expression + ")"
+    seam = M.simple(name + "_seam", (.05, .01, .0), 0.9, emit=float(E("SEAMEM", "2.0")), emit_rgb=(1.0, .30, .04))
+    for dy, dz, sz in ((0, 0.245, (0.006, 0.6, 0.006)), (0, -0.245, (0.006, 0.6, 0.006)), (0.305, 0, (0.006, 0.006, 0.48)), (-0.305, 0, (0.006, 0.006, 0.48))):
+        attach(box(name + "_seamglow", (0, 0, 0), sz, seam, 0), root, (0.622, dy, 0.95 + dz))
     return root
 
 

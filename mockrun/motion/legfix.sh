@@ -4,6 +4,7 @@
 set -u; MO=$(cd "$(dirname "$0")" && pwd); RUN=${RUN:-"/home/user/bpyenv/bin/python $MO/bpyrun.py --"}; T=$(mktemp -d); S=${3:+--shots $3}
 cp "$1" $T/a.blend
 $RUN $T/a.blend $MO/walkstance.py $T/w.json $S --fix $T/a.blend | grep -E "^WALKSTANCE|^   "
+$RUN $T/a.blend $MO/legjoin.py $T/j.json --fix $T/a.blend | grep -E "^LEGJOIN"   # before hipjoin: it moves the feet
 $RUN $T/a.blend $MO/hipjoin.py $T/h.json $S --fix $T/a.blend | grep -E "^HIPJOIN"
 $RUN $T/a.blend $MO/armcap.py $T/c.json --fix $T/a.blend | grep -E "^ARMCAP"
 cp $T/a.blend "$2"; echo "== recheck"

@@ -4,7 +4,7 @@ its flat tube end is in plain view. Rick draws arms with one round-ended ink str
   CUTEND   a visible noodle arm (_n3+-1) whose root end has no round cap
 --fix adds a ball of the arm's own thickness and ink at the root (<char>_n3cap+-1), riding on the shoulder control, shown with the arm.
   python bpyrun.py -- X.blend armcap.py OUT.json [--fix OUT.blend]"""
-import bpy, sys, re, json
+import bpy, sys, os, re, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from linklike import link_like
 a = sys.argv[sys.argv.index('--') + 1:]; FIX = a[a.index('--fix') + 1] if '--fix' in a else None
 O = bpy.data.objects; todo = []
 for n in [o for o in O if o.type == 'CURVE' and re.search(r'_n3-?1$', o.name)]:
@@ -21,7 +21,7 @@ if FIX:
         me = bpy.data.meshes.new('%s_n3cap%s' % (ch, sd)); import bmesh; bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=1.0)
         for f in bm.faces: f.smooth = True
         bm.to_mesh(me); bm.free(); cap = O.new(me.name, me)
-        for col in n.users_collection: col.objects.link(cap)
+        link_like(cap, n)
         s = ap.matrix_world.to_scale(); cap.parent = ap; cap.scale = [R / max(abs(v), 1e-6) for v in s]
         mat = n.material_slots[0].material if n.material_slots else None
         if mat: me.materials.append(mat)

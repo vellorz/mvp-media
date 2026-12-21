@@ -13,6 +13,7 @@
 #   blender -b X.blend -P walkrig.py -- OUT.blend   env WALKRIG=0 off, SHOTS, CHARS, P (by gait st:12,nm:10,br:8), BOB (st:.12,nm:.18,br:.22),
 #   LIFT (st:.45,nm:.7,br:1.0 x Rick's brisk foot-lift table), LEGL (1.15 HW), LEGR (.03 HW), FOOTL (.25 HW), FARGREY (.45), FACE (1)
 import bpy, sys, os, re, json, math, zlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from linklike import link_like
 from mathutils import Vector
 def _kins(fc, f, v, options=None):   # Blender 4.2: keyframe_points.insert can return None -> add the key by hand (Reykjavik smoke test Dec 15)
     kp = getattr(fc.keyframe_points, 'insert')(f, v, options=options) if options else getattr(fc.keyframe_points, 'insert')(f, v)
@@ -140,7 +141,7 @@ def face_turn(ch, frames, ang):
         if not os.path.exists(fp): continue
         im = bpy.data.images.load(fp, check_existing=True); im.pack()
         t = o.copy(); t.animation_data_clear(); t.name = o.name + '~wk@' + ang
-        for col in o.users_collection: col.objects.link(t)
+        link_like(t, o)
         mc = m.copy(); mc.name = m.name + '~wk@' + ang; t.material_slots[0].link = o.material_slots[0].link; t.material_slots[0].material = mc; tex(t)[1].image = im
         f0, f1 = min(frames), max(frames)
         t.hide_render = True; t.keyframe_insert('hide_render', frame=f0 - 1)

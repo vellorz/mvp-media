@@ -4,7 +4,7 @@ swaps the drawing for those frames, in whatever view the head shows (F, ~QR, ~PR
 Cards the blend lacks are loaded from the kit. Talking frames stay with the lip-sync pass (mouths move only on spoken words, rule 635).
 Run after narract, BEFORE talk/lipflap, facealive and turnsync; on a finished blend it also works (view twins are found by suffix).
   python bpyrun.py -- X.blend facekey.py CUES.json KIT/face2cards OUT.blend [--shots S06]"""
-import bpy, sys, os, re, json
+import bpy, sys, os, re, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from linklike import link_like
 a = sys.argv[sys.argv.index('--') + 1:]; CUES, KIT, OUT = a[:3]; SH = a[a.index('--shots') + 1].split(',') if '--shots' in a else None
 O = bpy.data.objects; sc = bpy.context.scene; miss = set(); n = made = kept = 0
 def fcu(o, make=False):
@@ -28,7 +28,7 @@ def twin(src, name, path):
         so = O.get(src.name + tw)
         if not so: continue
         no = so.copy(); no.name = name + tw; no.animation_data_clear(); no.hide_render = True
-        for c in so.users_collection: c.objects.link(no)
+        link_like(no, so)
         for sl in no.material_slots:
             if not sl.material: continue
             mt = sl.material.copy(); sl.link = 'OBJECT'; sl.material = mt

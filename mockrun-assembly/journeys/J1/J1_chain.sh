@@ -3,7 +3,7 @@
 #   mt_chain.sh IN.blend WORKDIR TURNPLAN.json CONTACTS.json CAMPLAN.json SHOTS
 # Env: PY (python3.11 with bpy 4.2), W (root with the track worktrees: 5kt6vs 8no9kp 8lsacm nomqq7 occupu), KIT (charfix/kit_lisbon)
 set -u
-HARDARMS=${HARDARMS:-"S01_soldier:1:16-42 S01_soldierL:-1:16-42 S01_soldier:1:62-98 S01_monk:-1:367-386"}
+HARDARMS=${HARDARMS:-"S01_soldier:1:16-42 S01_soldierL:-1:16-42 S01_soldier:1:62-98 S01_monk:-1:367-386 S01_monk:1:275-292:act S01_monk:1:300-346:act S01_monk:1:404-466:act"}
 IN=$1; WD=$2; TP=$3; CT=$4; CP=$5; SHOTS=$6
 HERE=${HERE:-$(cd "$(dirname "$0")/../.." && pwd)}
 PY=${PY:-/home/user/bpyenv/bin/python}; W=${W:-/home/user/w}; KIT=${KIT:-$W/8lsacm/charfix/kit_lisbon}

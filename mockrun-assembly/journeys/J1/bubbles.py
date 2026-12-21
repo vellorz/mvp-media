@@ -1,6 +1,6 @@
 """bubbles.py (J1, owner 22:30Z Dec 21): thought bubbles in S03, one per 'no': house on 'home', bed on 'bed', steaming bowl on 'soup'.
 Each pops up on its word (3-frame overshoot), hangs with a slow bob and bursts just before the next one. Drawn in the cast's ink style on one
-camera-facing card, fixed on screen above the monk's head on the street side, so it never covers the face or the caption line (.70 H).
+camera-facing card, fixed on screen above the monk's head on the side the camera leaves free, so it never covers the face or the caption line (.70 H).
   bpyrun.py -- IN.blend bubbles.py WORDS.json OUT.blend [POPS.json]        (last step; touches no character)"""
 import bpy, sys, os, json, math, tempfile
 from mathutils import Vector
@@ -33,8 +33,8 @@ def bowl(d):
     d.pieslice(P((136, 100), (376, 330)), 0, 180, fill=(66, 122, 190, 255), outline=INK, width=9 * S); d.ellipse(P((136, 186), (376, 244)), fill=(232, 138, 44, 255), outline=INK, width=9 * S)
     for x, y in ((196, 208), (250, 222), (306, 206)): d.ellipse(P((x - 11, y - 7), (x + 11, y + 7)), fill=(96, 150, 62, 255))
     d.rectangle(P((214, 322), (298, 338)), fill=(66, 122, 190, 255), outline=INK, width=8 * S)
-def dots(d, ox=0):   # trail towards the head: lower right of the card
-    for x, y, r in ((392, 404, 27), (436, 456, 18), (470, 494, 11)): d.ellipse(P((x - r, y - r), (x + r, y + r)), fill=WH, outline=INK, width=9 * S)
+def dots(d, ox=0):   # trail towards the head: lower left of the card
+    for x, y, r in ((120, 404, 27), (76, 456, 18), (42, 494, 11)): d.ellipse(P((x - r, y - r), (x + r, y + r)), fill=WH, outline=INK, width=9 * S)
 def burst(d):
     for k in range(12):
         t = 2 * math.pi * k / 12; c, s = math.cos(t), math.sin(t); d.line(P((256 + 105 * c, 205 + 90 * s), (256 + (215 if k % 2 else 175) * c, 205 + (185 if k % 2 else 150) * s)), fill=INK, width=15 * S); d.line(P((256 + 112 * c, 205 + 96 * s), (256 + 166 * c, 205 + 142 * s)), fill=WH, width=6 * S)
@@ -72,7 +72,7 @@ for k, (f0, f1) in SPAN.items():
     hide(B[k], [(f0, f1 - 3)]); pops[k] = {'pop': f0, 'burst': f1 - 3}
     for f in range(f0, f1):
         x0, x1, top, _ = head(f); s = .60 * {0: .45, 1: 1.12, 2: 1.05}.get(f - f0, 1.0)
-        cy = min(.985 - .30 * Wf, top + .10 + .28 * Wf); cx = max(.315, min(.5, (x0 + x1) / 2 - .26)) ; cy += .004 * math.sin((f - f0) / 5.0)
+        cy = min(.985 - .30 * Wf, top + .10 + .28 * Wf); cx = min(.685, max(.5, (x0 + x1) / 2 + .30)) ; cy += .004 * math.sin((f - f0) / 5.0)
         if f < f1 - 3: pose(B[k], f, cx, cy, s)
         else: pose(B['burst'], f, cx, cy, .52 + .08 * (f - f1 + 3))
 hide(B['burst'], [(f1 - 3, f1) for _, f1 in SPAN.values()])

@@ -8,7 +8,7 @@ OUT_DIR/beatcheck_<blend>.json faults, each {shot, f0, f1, kind, text, value}
 Faults (frames are sampled every 2; joins and snaps between beats are left out of LOST/HIDDEN):
   UNMEASURED  the named prop is only a marker, so nothing was checked for this beat
   MISSING  the named thing has no object in the blend          LATE    framed later than 15 f after the word (Q17: 0.5 s)
-  LOST     its centre is off screen (a prop: shows under 2 % of the frame) in > 5 % of the hold       HIDDEN  scenery blocks > 50 % of its sample rays in > 20 % of the hold
+  LOST     its centre is off screen (a prop: shows under 2 % of the frame) in > 5 % of the hold       HIDDEN  scenery (not another character) blocks > 50 % of its sample rays in > 20 % of the hold
   INSIDE   scenery closer than 0.15 m fills > 20 % of frame    JUMP    camera leaps in one frame where the plan has no cut or whip
   BELLY    a char beat's face is off screen (rule: land on faces, props or actions, never the torso)
 Bars are ours (INFERRED) except LATE; they need our scene's geometry, so they cannot be run on Rick's videos.
@@ -35,6 +35,17 @@ def size(b, named):
     return max(0, w) * max(0, h) if named == "prop" else b[3] - b[1]
 
 
+def see_through():
+    """Objects a ray may pass: character cards (their boxes are mostly transparent canvas) and volume-only haze boxes."""
+    rigs = tuple(o.name for o in bpy.data.objects if any(c.type == "LOCKED_TRACK" for c in o.constraints)); out = set()
+    for o in bpy.data.objects:
+        if any(o.name == r or o.name.startswith(r + "_") for r in rigs): out.add(o.name); continue
+        ms = [m.material for m in o.material_slots if m.material and m.material.use_nodes]
+        surf = [n.inputs["Surface"].is_linked for m in ms for n in m.node_tree.nodes if n.type == "OUTPUT_MATERIAL"]
+        if surf and not any(surf): out.add(o.name)
+    return out
+
+
 def ray(sc, dg, o, d, dist, skip):
     """First render-visible hit that is not in skip and not a shadow catcher / effect card."""
     left = dist
@@ -53,7 +64,7 @@ def main():
     want = set(a[a.index("--shots") + 1].split(",")) if "--shots" in a else {s["shot"] for s in plan["shots"]}
     plan["shots"] = [s for s in plan["shots"] if s["shot"] in want and s["cam"] in bpy.data.objects]
     ok = {s["shot"]: s for s in plan["shots"]}; plan["beats"] = [b for b in plan["beats"] if b["shot"] in ok]
-    rows = R.framefill_rows(plan); faults = []
+    rows = R.framefill_rows(plan); faults = []; clear = see_through()
     def fault(b, f0, f1, kind, text, value): faults.append({"shot": b["shot"], "f0": f0, "f1": f1, "kind": kind, "text": text, "value": value})
     for b, row in zip(plan["beats"], rows):
         s = ok[b["shot"]]; cam = bpy.data.objects[s["cam"]]; named = b["named"]; ob = R.resolve(plan, b["shot"], b.get("subject"))
@@ -82,7 +93,7 @@ def main():
                      for x in meshes for w in ((i / 4, .5, j / 4) for i in range(1, 4) for j in range(1, 4))] or C
             blocked = 0
             for p in C:
-                d = p - o; blocked += ray(sc, dg, o, d.normalized(), d.length - 0.05, fam) is not None
+                d = p - o; blocked += ray(sc, dg, o, d.normalized(), d.length - 0.05, fam | clear) is not None
             hid += blocked > 0.5 * len(C)
             if named in ("char", "char_action"):
                 h = R._head_box(cam, ob); noface += h is not None and not (0 <= (h[0] + h[2]) / 2 <= 1 and 0 <= (h[1] + h[3]) / 2 <= 1)
@@ -90,7 +101,7 @@ def main():
             for i in range(5):
                 for j in range(5):
                     v = Vector((min(xs) + (max(xs) - min(xs)) * (i + .5) / 5, min(ys) + (max(ys) - min(ys)) * (j + .5) / 5, z))
-                    near += ray(sc, dg, o, (cam.matrix_world.to_3x3() @ v).normalized(), 0.15, set()) is not None
+                    near += ray(sc, dg, o, (cam.matrix_world.to_3x3() @ v).normalized(), 0.15, clear) is not None
             if near > 5 and not any(x["kind"] == "INSIDE" and x["f0"] == b["f0"] for x in faults):
                 fault(b, b["f0"], b["f1"], "INSIDE", "camera is inside or against scenery at f%d (%s)" % (f, b["words"]), near / 25)
         row["land_f"] = "" if land is None else land; hold = max(1, hold)

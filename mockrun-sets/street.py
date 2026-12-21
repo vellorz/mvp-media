@@ -290,14 +290,24 @@ def build(variant):
     frame_m = M.stone('st_lime'); shutter_m = M.planks('st_shutter', (0.06, 0.16, 0.10), board=0.09)
     roof_m = M.tiles_roof('st_roof'); iron_m = M.flat('st_iron', (0.07, 0.08, 0.075), 0.45, 0.6)
     # street, pavement, curb, quay
-    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.scan('st_setts', 'PavingStones138_2K-JPG', (0.20, 0.19, 0.17), tile=1.6, keep_hue=0.3, fallback=lambda: M.cobbles('st_setts_p')))
+    box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.scan('st_setts', 'PavingStones138_2K-JPG', (0.21, 0.21, 0.22), tile=4.0, keep_hue=0.12, normal=0.35, fallback=lambda: M.cobbles('st_setts_p')))
     box('pavement', (0, (1.6 + FY) / 2, 0.02), (80, FY - 1.6 + 0.01, 0.12),
         M.cobbles('st_calcada', (0.70, 0.68, 0.62), (0.58, 0.56, 0.50), (0.25, 0.24, 0.22), 0.08) if era == 'old' else M.cobbles('st_calcada_now', (0.80, 0.78, 0.73), (0.70, 0.68, 0.62), (0.30, 0.29, 0.27), 0.08))   # pale calcada; the azulejo stripes read as piano keys (R, Dec 21)
     box('curb', (0, 1.6, 0.04), (80, 0.18, 0.16), frame_m, 0.02)
     box('quay_coping', (0, -3.8, -0.02), (80, 0.6, 0.2), frame_m, 0.02)
     box('quay_wall', (0, -4.15, -0.75), (80, 0.3, 1.5), M.stone('st_quaystone', (0.42, 0.40, 0.35)), 0.0)
-    w = box('river', (0, -60, -1.0), (400, 112, 0.02), M.water()); FX.water_sparkle(w.data.materials[0]) if 'sparkle' in V['fx'] else None
-    box('farbank', (0, -230, 6), (900, 10, 14), M.plaster('st_farbank', (0.30, 0.38, 0.30)))   # haze makes it a soft band
+    w = box('river', (0, -60, -1.0), (400, 112, 0.02), M.water(deep=(0.02, 0.10, 0.22), shallow=(0.06, 0.24, 0.36)));   # bluer (setmatch chroma)
+    FX.water_sparkle(w.data.materials[0]) if 'sparkle' in V['fx'] else None
+    # far bank: a Lisbon-coloured house line with red roofs (setmatch: the grey block band read colourless)
+    box('farbank', (0, -232, 3), (900, 10, 6), M.plaster('st_farbank', (0.30, 0.38, 0.30)))
+    fbc = [(0.70, 0.45, 0.18), (0.66, 0.30, 0.20), (0.78, 0.66, 0.42), (0.70, 0.52, 0.48), (0.80, 0.78, 0.70), (0.48, 0.58, 0.62)]
+    fbm = [M.plaster(f'st_fbhouse{k}', c) for k, c in enumerate(fbc)]; fbr = M.flat('st_fbroof', (0.55, 0.16, 0.06), 0.8)
+    rx = random.Random(77); xx = -320.0
+    while xx < 320:
+        ww = rx.uniform(7, 14); hh = rx.uniform(7, 15); yy = -226 - rx.uniform(0, 6)
+        box('fb_house', (xx + ww / 2, yy, 6 + hh / 2), (ww - 0.3, 6, hh), fbm[rx.randrange(len(fbm))])
+        box('fb_roof', (xx + ww / 2, yy, 6 + hh + 0.6), (ww + 0.2, 6.4, 1.2), fbr)
+        xx += ww
     for k in range(40):   # far bank houses: tiny pale boxes (read as a town across the river under haze)
         fx = rnd.uniform(-300, 300); box('farhouse', (fx, -222, rnd.uniform(9, 16)), (rnd.uniform(4, 9), 4, rnd.uniform(3, 6)), M.plaster('st_farhouse', (0.75, 0.72, 0.65)))
     # facades: run of buildings, the shop at x=0
@@ -385,6 +395,37 @@ def build(variant):
     cm = M.planks('st_crate', (0.40, 0.26, 0.12), board=0.1)
     for k, (cx, cy) in enumerate(((-6.5, -3.0), (-6.0, -2.95), (7.5, -3.05))):
         box('crate', (cx, cy, 0.30), (0.62, 0.5, 0.5), cm, 0.012)
+    # more near props toward Rick's ~8 per frame (setmatch): terracotta planters, a wooden bench, a lamp post,
+    # stencilled crates by the shop; NOW gets warm accents (cafe chairs in warm wood, terracotta, a yellow bike)
+    pot = M.flat('st_terracotta2', (0.55, 0.20, 0.07), 0.85); leafm = M.cloth('st_potleaf', (0.08, 0.26, 0.05))
+    for (px, py, pr) in ((5.7, 2.3, 0.26), (-2.6, 2.4, 0.2), (8.2, 2.3, 0.3)):
+        cyl('pot', (px, py, 0.08 + pr), pr, 2 * pr, pot, 16, r2=pr * 0.8)
+        o = cyl('potplant', (px, py, 0.08 + 2 * pr + pr * 0.7), pr * 1.4, pr * 1.6, leafm, 12); o.modifiers.new('sub', 'SUBSURF').levels = 2
+    bm_ = M.planks('st_bench', (0.38, 0.22, 0.09), axis='X')
+    box('bench', (-7.4, 2.25, 0.5), (1.6, 0.42, 0.06), bm_, 0.006); box('bench_back', (-7.4, 2.44, 0.8), (1.6, 0.04, 0.36), bm_, 0.006)
+    for sx in (-0.7, 0.7): box('bench_leg', (-7.4 + sx, 2.25, 0.29), (0.06, 0.38, 0.42), iron_m)
+    lp = lathe('post', [(0.09, 0), (0.07, 0.3), (0.045, 0.4), (0.04, 3.6), (0.0, 3.62)], (-3.7, 1.8, 0.08), iron_m)
+    lantern('ST_postlamp', (-3.7, 1.8, 3.62 + 0.12), V['lanterns'] * 0.8)
+    sm = M.planks('st_crate2', (0.46, 0.30, 0.13), board=0.1)
+    for (cx, cy, cz, sz) in ((6.6, 2.25, 0.08, 0.55), (6.65, 2.25, 0.63, 0.45)):
+        box('crate', (cx, cy, cz + sz / 2), (sz, sz * 0.8, sz), sm, 0.012)
+        text('ACUCAR' if era == 'old' else 'NATA', (cx, cy - sz * 0.4 - 0.004, cz + sz / 2), sz * 0.22, M.flat('st_stencil', (0.12, 0.08, 0.05), 0.9), name='stencil', extrude=0.0)
+    if era == 'now':
+        cw = M.planks('st_chairwood', (0.45, 0.24, 0.08), axis='X')
+        for cx in (-5.5, -7.2):
+            for sx in (-1, 1):
+                box('chair', (cx + sx * 0.55, 2.0, 0.45), (0.4, 0.4, 0.04), cw, 0.005); box('chair_back', (cx + sx * 0.72, 2.0, 0.7), (0.04, 0.4, 0.5), cw, 0.005)
+                for lx in (-0.16, 0.16):
+                    for ly in (-0.16, 0.16): box('chair_leg', (cx + sx * 0.55 + lx, 2.0 + ly, 0.265), (0.03, 0.03, 0.37), cw)
+        yb = M.flat('st_bikeyellow', (0.85, 0.62, 0.04), 0.4)
+        tyre = M.flat('st_tyre', (0.08, 0.08, 0.08), 0.8)
+        for wx_ in (9.6, 10.6):   # open tyre rings (a solid black disc fails dark_slabs and reads wrong)
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.32, minor_radius=0.03, location=(wx_, 1.95, 0.42), rotation=(math.radians(90), 0, 0))
+            tw = bpy.context.active_object; tw.name = 'bike_wheel'; tw.data.materials.append(tyre)
+            for c_ in list(tw.users_collection): c_.objects.unlink(tw)
+            link(tw)
+            box('bike_spoke', (wx_, 1.95, 0.42), (0.6, 0.01, 0.01), yb); box('bike_spoke', (wx_, 1.95, 0.42), (0.01, 0.01, 0.6), yb)
+        box('bike_frame', (10.1, 1.95, 0.62), (1.0, 0.05, 0.06), yb); box('bike_post', (10.3, 1.95, 0.75), (0.05, 0.05, 0.4), yb)
     # street lanterns on wall brackets (lit only at dusk)
     lan = []
     for k, lx in enumerate((-6.0, 3.4, 12.0)):
@@ -417,11 +458,12 @@ def build(variant):
     sd = bpy.data.lights.new('ST_sun', 'SUN'); sd.energy = V['sun_E']; sd.color = V['sun_rgb']; sd.angle = math.radians(1.2)
     so = bpy.data.objects.new('ST_sun', sd); link(so, coll('LIGHTS'))
     so.rotation_euler = sun_dir.to_track_quat('Z', 'Y').to_euler()
-    fd = bpy.data.lights.new('ST_fill', 'AREA'); fd.energy = V['fill_E'] * 20; fd.color = V['fill_rgb']; fd.size = 30
+    fd = bpy.data.lights.new('ST_fill', 'AREA'); fd.energy = V['fill_E'] * 8;   # x0.4 (setmatch L10: shadows too lifted)
+    fd.color = V['fill_rgb']; fd.size = 30
     fo = bpy.data.objects.new('ST_fill', fd); fo.location = (0, -25, 12); fo.rotation_euler = (math.radians(70), 0, 0); link(fo, coll('LIGHTS'))
     fo.data.cycles.cast_shadow = False if hasattr(fo.data, 'cycles') else None
     # street bounce: sunlit setts/pavement light the undersides of balconies, sills and lintels (they rendered near-black)
-    bd = bpy.data.lights.new('ST_bounce', 'AREA'); bd.energy = V['fill_E'] * 6; bd.color = (1.0, 0.86, 0.70); bd.shape = 'RECTANGLE'; bd.size = 40; bd.size_y = 4
+    bd = bpy.data.lights.new('ST_bounce', 'AREA'); bd.energy = V['fill_E'] * 2; bd.color = (1.0, 0.86, 0.70); bd.shape = 'RECTANGLE'; bd.size = 40; bd.size_y = 4
     bo = bpy.data.objects.new('ST_bounce', bd); bo.location = (0, FY - 2.0, 0.4); bo.rotation_euler = (math.radians(180 - 20), 0, 0); link(bo, coll('LIGHTS'))
     bo.visible_shadow = False; bd.use_shadow = False
     for L in [so] + lan + [bpy.data.objects['ST_shopglow']]:
@@ -476,6 +518,7 @@ if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     variant, outb = a[0], a[1]
     build(variant)
+    import rickify; rickify.P['SAT'] = 1.3; rickify.P['CREVICE'] = 0.7; rickify.apply()   # Rick surface look + dark AO contacts (setmatch set_ink/chroma)
     import setcheck; setcheck.all_sets('SET_STREET')   # coplanar, floating props, black slabs, light sources (owner Dec 20)
     try: bpy.ops.file.pack_all()   # textures travel inside the blend (PC / cloud / assembly)
     except Exception as e: print('PACK_WARN', e)

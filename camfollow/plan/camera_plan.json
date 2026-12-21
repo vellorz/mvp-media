@@ -14,7 +14,10 @@
   "oven1": "S19_oven1",
   "private_door": "S23_private_door",
   "tray": "S10_tray",
-  "gate_leaf": "gate_leaf"
+  "gate_leaf": "gate_leaf",
+  "bowl": "S10_bowl",
+  "oven_tray": "S2_oven_tray",
+  "sweet": "tart_S21"
  },
  "framing": {
   "status": "MEASURED: P-A1 v2 partial (Astra orchestrator + 4 sub-agents, 26/35 Rick videos, 772 frames, labels INFERRED by calibrated agents)",
@@ -1397,10 +1400,10 @@
   },
   {
    "t0": 25.1,
-   "t1": 26.7,
+   "t1": 26.1,
    "f0": 753,
-   "f1": 801,
-   "words": "The monk baked anyway,",
+   "f1": 783,
+   "words": "The monk baked",
    "named": "char_action",
    "subject": "monk",
    "shot": "S10",
@@ -1408,7 +1411,21 @@
     "char_h": 0.4,
     "face_h": 0.1
    },
-   "hold_zoom": 0.03
+   "hold_zoom": 0.019
+  },
+  {
+   "t0": 26.1,
+   "t1": 26.7,
+   "f0": 783,
+   "f1": 801,
+   "words": "anyway,",
+   "named": "prop",
+   "subject": "bowl",
+   "shot": "S10",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.091
   },
   {
    "t0": 26.7,
@@ -1422,21 +1439,35 @@
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": 0.213
+   "hold_zoom": 0.07
   },
   {
    "t0": 28.1,
-   "t1": 30.9,
+   "t1": 29.6,
    "f0": 843,
-   "f1": 927,
-   "words": "with yellow cream inside and black spots on top.",
+   "f1": 888,
+   "words": "with yellow cream inside and",
    "named": "prop",
-   "subject": "tray",
+   "subject": "bowl",
    "shot": "S10",
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": 0.14
+   "hold_zoom": -0.017
+  },
+  {
+   "t0": 29.6,
+   "t1": 30.9,
+   "f0": 888,
+   "f1": 927,
+   "words": "black spots on top.",
+   "named": "prop",
+   "subject": "oven_tray",
+   "shot": "S11",
+   "target": {
+    "prop_fill": 0.3
+   },
+   "hold_zoom": 0.198
   },
   {
    "t0": 30.9,
@@ -1609,7 +1640,7 @@
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": -0.015
+   "hold_zoom": 0.07
   },
   {
    "t0": 46.7,
@@ -1623,7 +1654,7 @@
    "target": {
     "prop_fill": 0.3
    },
-   "hold_zoom": 0.258
+   "hold_zoom": -0.019
   },
   {
    "t0": 48.4,
@@ -1641,10 +1672,10 @@
   },
   {
    "t0": 50.3,
-   "t1": 51.9,
+   "t1": 52.2,
    "f0": 1509,
-   "f1": 1557,
-   "words": "You see, the monk",
+   "f1": 1566,
+   "words": "You see, the monk was never just selling",
    "named": "char",
    "subject": "monk",
    "shot": "S21",
@@ -1652,22 +1683,21 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.251
+   "hold_zoom": 0.298
   },
   {
-   "t0": 51.9,
+   "t0": 52.2,
    "t1": 52.9,
-   "f0": 1557,
+   "f0": 1566,
    "f1": 1587,
-   "words": "was never just selling sweets,",
-   "named": "char",
-   "subject": "monk",
+   "words": "sweets,",
+   "named": "prop",
+   "subject": "sweet",
    "shot": "S21",
    "target": {
-    "char_h": 0.45,
-    "face_h": 0.14
+    "prop_fill": 0.3
    },
-   "hold_zoom": 0.08
+   "hold_zoom": 0.106
   },
   {
    "t0": 52.9,
@@ -1767,7 +1797,7 @@
     "char_h": 0.45,
     "face_h": 0.14
    },
-   "hold_zoom": 0.055
+   "hold_zoom": 0.192
   },
   {
    "t0": 65.0,

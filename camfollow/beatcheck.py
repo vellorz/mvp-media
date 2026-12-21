@@ -7,7 +7,7 @@ OUT_DIR/beats_<blend>.csv      Q17 framefill.py input (vid,t0,t1,words,named,mat
 OUT_DIR/beatcheck_<blend>.json faults, each {shot, f0, f1, kind, text, value}
 Faults (frames are sampled every 2; joins and snaps between beats are left out of LOST/HIDDEN):
   MISSING  the named thing has no object in the blend          LATE    framed later than 15 f after the word (Q17: 0.5 s)
-  LOST     its centre is off screen in > 5 % of the hold       HIDDEN  scenery blocks > 50 % of its sample rays in > 20 % of the hold
+  LOST     its centre is off screen (a prop: shows under 2 % of the frame) in > 5 % of the hold       HIDDEN  scenery blocks > 50 % of its sample rays in > 20 % of the hold
   INSIDE   scenery closer than 0.15 m fills > 20 % of frame    JUMP    camera leaps in one frame where the plan has no cut or whip
   BELLY    a char beat's face is off screen (rule: land on faces, props or actions, never the torso)
 Bars are ours (INFERRED) except LATE; they need our scene's geometry, so they cannot be run on Rick's videos.
@@ -64,7 +64,7 @@ def main():
         land, lost, hid, noface, hold = None, 0, 0, 0, 0
         for f in range(b["f0"], b["f1"] - R.BEAT_LEAD, 2):
             sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); q = box(cam, ob, named)
-            on = q is not None and 0 <= (q[0] + q[2]) / 2 <= 1 and 0 <= (q[1] + q[3]) / 2 <= 1
+            on = size(q, named) > 0.02 if q is not None and named == "prop" else q is not None and 0 <= (q[0] + q[2]) / 2 <= 1 and 0 <= (q[1] + q[3]) / 2 <= 1
             if land is None and on and target and 0.67 <= size(q, named) / target <= 1.5: land = f - b["f0"]
             if f < b["f0"] + R.BEAT_MOVE: continue
             hold += 1; lost += not on
@@ -95,7 +95,7 @@ def main():
     # one-frame camera leaps: view direction or position, compared with the frames around them
     for s in plan["shots"]:
         cam = bpy.data.objects[s["cam"]]; pv, sp = None, []
-        for f in range(s["f0"], s["f1"] + 1):
+        for f in range(s["f0"], s["f1"]):      # f1 is the next shot, a planned join
             sc.frame_set(f); M = cam.matrix_world; p, d = M.translation.copy(), -M.col[2].to_3d().normalized()
             if pv: sp.append((f, math.degrees(d.angle(pv[1], 0)) + 20 * (p - pv[0]).length))
             pv = (p, d)

@@ -23,9 +23,11 @@ B = [
  (20.7, 22.4, "so hard his belly shook.", "char_action", "shopman"),
  (22.4, 24.0, "Sweets? From a monk?", "char", "shopman"),
  (24.0, 25.1, "Nobody will buy that.", "char", "shopman"),
- (25.1, 26.7, "The monk baked anyway,", "char_action", "monk"),
+ (25.1, 26.1, "The monk baked", "char_action", "monk"),
+ (26.1, 26.7, "anyway,", "prop", "bowl"),
  (26.7, 28.1, "tiny cups of crispy pastry", "prop", "tray"),
- (28.1, 30.9, "with yellow cream inside and black spots on top.", "prop", "tray"),
+ (28.1, 29.6, "with yellow cream inside and", "prop", "bowl"),
+ (29.6, 30.9, "black spots on top.", "prop", "oven_tray"),
  (30.9, 31.9, "On the first day,", "place", None),
  (31.9, 33.4, "people walked right past,", "crowd", "passer1"),
  (33.4, 35.6, "and the shop man took one look and said,", "char", "shopman"),
@@ -40,8 +42,8 @@ B = [
  (45.3, 46.7, "He built big hot ovens", "prop", "oven1"),
  (46.7, 48.4, "and hid the recipe in a locked room", "prop", "key"),
  (48.4, 50.3, "where only a few bakers were allowed.", "crowd", "baker1"),
- (50.3, 51.9, "You see, the monk", "char", "monk"),
- (51.9, 52.9, "was never just selling sweets,", "char", "monk"),
+ (50.3, 52.2, "You see, the monk was never just selling", "char", "monk"),
+ (52.2, 52.9, "sweets,", "prop", "sweet"),
  (52.9, 54.3, "he was selling the custard tart", "prop", "tart"),
  (54.3, 56.5, "that Lisbon still lines up for today.", "crowd", "crowd"),
  (56.5, 58.2, "Almost 200 years later,", "place", None),
@@ -69,6 +71,7 @@ if __name__ == "__main__":
                     "hold_zoom": round(max(-0.30, min(0.30, HOLD[c][seen.get(c, 0) % 3] / 100 * (t1 - t0))), 3)})
         seen[c] = seen.get(c, 0) + 1
     j["beats"] = out
+    j["subjects"].update(bowl="S10_bowl", oven_tray="S2_oven_tray", sweet="tart_S21")
     j["beats_doc"] = ("Q17 v2 7 videos (bridge c24n6t 192c88b, research/Q17/BEAT_FRAMING.md): Rick puts on screen what the current words name, "
                       "new framing every ~1.5 s (p10 .5, p90 3.1). target = Rick median per class; gate = framefill.py p10..p90.")
     json.dump(j, open(p, "w"), indent=1)

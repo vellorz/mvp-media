@@ -153,3 +153,4 @@ and OUT/beatcheck_<blend>.json (MISSING, LATE, LOST, HIDDEN, INSIDE, JUMP, BELLY
 `python -I insertcam.py IN.blend plan/inserts/J3.json OUT.blend`, as the LAST camera step. Lays framed windows (prop area, or width/height share)
 over the shot's own camera. The camera only slides on the line rig -> shot camera, so card yaw and hand contacts do not move
 (measured on J3 and J6: yaw change 0.00 deg, hands 0.000 m, S11 camera unchanged). Sheet test/K_inserts_J3_J6.jpg.
+J3_tins_first.json (tins on "tiny cups", custard bowl on "yellow cream") is the one that matches the words; J3.json fits the first build's action order. The f0 insert sets the shot's opening size.

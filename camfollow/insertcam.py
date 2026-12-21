@@ -72,7 +72,7 @@ def main():
                 if fc.data_path in ("location", "rotation_euler", "rotation_quaternion", "delta_location", "delta_rotation_euler", "delta_rotation_quaternion", "lens"):
                     idb.animation_data.action.fcurves.remove(fc)
     cam.delta_location = (0, 0, 0); cam.delta_rotation_euler = (0, 0, 0); cam.delta_rotation_quaternion = (1, 0, 0, 0); cam.rotation_mode = "XYZ"
-    root = bpy.data.objects[plan["rig"]]; res = dict(base); report = []; prev_end = None
+    root = bpy.data.objects[plan["rig"]]; res = dict(base); report = []
     for ins in sorted(plan["inserts"], key=lambda i: i["f0"]):
         a, b = ins["f0"], ins["f1"]; land = a if a == f0 else a - IN_LEAD + IN_F; last = b - 1
         ends = []
@@ -84,13 +84,12 @@ def main():
             for f in range(at[i], at[i + 1] + 1): res[f] = mix(ends[i], ends[i + 1], (f - at[i]) / max(1, at[i + 1] - at[i]))
         st = a if a == f0 else a - IN_LEAD; frm = res.get(st - 1, base[a])     # an insert on f0 opens the shot, no move in
         for f in range(st, land):
-            t = (f - st + 1) / (land - st + 1); t = t * t * (3 - 2 * t); res[f] = mix(frm if prev_end == st - 1 or prev_end == a - 1 else base[f], res[land], t)
+            t = (f - st + 1) / (land - st + 1); t = t * t * (3 - 2 * t); res[f] = mix(frm, res[land], t)
         if last + 1 < f1 and last + 1 not in plan.get("cuts", []) and not any(i["f0"] - IN_LEAD <= last + 15 and i["f0"] > a for i in plan["inserts"]):
             for f in range(last + 1, min(f1, last + 8)):          # ease back to the shot's own camera
                 t = (f - last) / 8; t = t * t * (3 - 2 * t); res[f] = mix(ends[-1], base[f], t)
         else:
             for f in range(last + 1, min([f1] + [i["f0"] - IN_LEAD for i in plan["inserts"] if i["f0"] > a] + [c for c in plan.get("cuts", []) if c > last])): res[f] = ends[-1]
-        prev_end = last
     pe = None
     for f, (p, q, l) in sorted({**keep, **res}.items()):
         e = q.to_euler("XYZ", pe) if pe else q.to_euler("XYZ"); pe = e

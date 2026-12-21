@@ -9,7 +9,7 @@ def _run(collection, fix):
     import bpy; bpy.context.view_layer.update()
     g = {'__name__': 'coplanar_run'}
     old = sys.argv
-    sys.argv = ['blender', '--'] + (['--collection', collection] if collection else []) + ['--nosave'] + (['--fix'] if fix else [])
+    sys.argv = ['blender', '--', '--min-area', '0.002'] + (['--collection', collection] if collection else []) + ['--nosave'] + (['--fix'] + (['--grow'] if fix == 'grow' else []) if fix else [])
     try:
         exec(open(os.path.join(HERE, 'coplanar.py')).read(), g)
     finally:
@@ -18,9 +18,9 @@ def _run(collection, fix):
 
 def fix_coplanar(collection):
     n = _run(collection, True)
-    for _ in range(3):
+    for k in range(5):   # push first; flush-on-both-ends parts then grow 4 mm past each plane (coplanar v2 --grow)
         if n == 0: break
-        n = _run(collection, True)
+        n = _run(collection, 'grow' if k >= 1 else True)
     left = _run(collection, False)
     left += _run(None, False)   # scene-wide too, as R's mandatory pre-render gate runs it
     print('SETCHECK coplanar', collection, 'left', left, flush=True)
@@ -129,6 +129,8 @@ def all_sets(collection, fix=None):
     if fix is None: fix = os.environ.get('SETCHECK_REPORT') != '1'
     """run every build gate; raise on anything left (called by street.py / gate.py before save)."""
     fix_coplanar(collection)
+    at = attach(collection, fix=fix)
+    if fix and at: at = attach(collection, fix=False)
     fl = floating_props(collection, fix=fix)
     for _ in range(4):   # stacked props (tie on sack, cone on shelf) settle over a few rounds
         if not (fix and fl): break
@@ -136,4 +138,30 @@ def all_sets(collection, fix=None):
     if fix: fl = floating_props(collection, fix=False)
     ds = dark_slabs(collection); ls = light_sources()
     if os.environ.get('SETCHECK_REPORT') == '1': return
-    if ds or ls or fl: raise RuntimeError(f'set gates failed: darkslab {ds} lightsrc {ls} floating {fl}')
+    if ds or ls or fl or at: raise RuntimeError(f'set gates failed: darkslab {ds} lightsrc {ls} floating {fl} attach {at}')
+
+
+def attach(collection, fix=True, g=0.03):
+    """parts that sit on a moving set piece (door leaves: ['door_hinge_x'] / ['hinge_x']) must be its children,
+    or they stay in the air when it swings (owner Dec 20: green door panels). Mirrors rick-pop/attachcheck.py for
+    static set builds, where nothing is animated yet. fix=True parents them keeping their transform."""
+    import bpy
+    from mathutils import Vector
+    bpy.context.view_layer.update()
+    def bb(o):
+        p = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        return [min(q[k] for q in p) for k in range(3)], [max(q[k] for q in p) for k in range(3)]
+    col = bpy.data.collections.get(collection)
+    objs = [o for o in (col.all_objects if col else []) if o.type == 'MESH' and not o.hide_render]
+    movers = [o for o in objs if 'door_hinge_x' in o or 'hinge_x' in o]
+    bad = []
+    for m in movers:
+        lo, hi = bb(m)
+        for o in objs:
+            if o is m or o in m.children_recursive or m in o.children_recursive or 'door_hinge_x' in o or 'hinge_x' in o: continue
+            a, b = bb(o)
+            if all(a[k] >= lo[k] - g and b[k] <= hi[k] + g for k in range(3)):
+                bad.append((o.name, m.name))
+                if fix: mw = o.matrix_world.copy(); o.parent = m; o.matrix_world = mw
+    print('SETCHECK attach', collection, len(bad), bad[:12], flush=True)
+    return bad

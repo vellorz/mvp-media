@@ -2,7 +2,7 @@
 shop sign, black lines where white pillars meet, black balcony sides). Ink outlines and dark-painted iron are style,
 not faults, so the check does not look at the beauty image. It renders Cycles passes and flags pixels whose
 material is light (diffuse albedo luma > ALB) but which receive almost no light (diffuse direct+indirect luma <
-REL x the 9x9-block median around them): light paint that sits in an unlit crack. Groups covering >= MINFRAC of the frame fail.
+REL x the 9x9-block median around them) AND that look black in the beauty render (< BLACK/255): light paint in an unlit crack. Groups covering >= MINFRAC of the frame fail.
 
   blender stage:  python -c "import bpy; bpy.ops.wm.open_mainfile(filepath=B)" ... or
                   /tmp/bpy311/bin/python seamcheck.py render BLEND CAM[,CAM..]|ALL FRAME OUTDIR [PCT]
@@ -10,7 +10,7 @@ REL x the 9x9-block median around them): light paint that sits in an unlit crack
 B (assembly) runs both on each shot's key frames before handing a blend to R. Exit 1 on FAIL;
 <prefix>_seams.png marks every failing group in magenta."""
 import sys, os
-ALB, REL, MINFRAC = 0.25, 0.12, 0.0002   # a failing group covers >= 0.02 % of the frame (~400 px at 1080x1920)
+ALB, REL, MINFRAC, BLACK = 0.25, 0.12, 0.0002, 26   # BLACK: beauty 8-bit luma below ~10 %   # a failing group covers >= 0.02 % of the frame (~400 px at 1080x1920)
 
 def render(blend, cam, frame, outdir, pct=50):
     import bpy
@@ -55,13 +55,16 @@ def check(prefix):
     ref = np.kron(ref, np.ones((b, b)))
     ref = np.pad(ref, ((0, h - H), (0, w - W)), mode='edge')
     cand = (A > ALB) & (Lt < REL * ref) & (ref > 0.05)
+    beauty = prefix + '_beauty.png'
+    if os.path.exists(beauty):   # and it must actually LOOK black in the frame (shade under a lit shelf is not a glitch)
+        Bi = np.asarray(Image.open(beauty).convert('L'), dtype=np.uint8)
+        if Bi.shape == cand.shape: cand &= Bi < BLACK
     lab, n = ndi.label(cand, structure=np.ones((3, 3)))
     bad = []
     for i, sl in enumerate(ndi.find_objects(lab), 1):
         if sl is None: continue
         area = int((lab[sl] == i).sum())
         if area >= MINFRAC * h * w: bad.append((sl[1].start, sl[0].start, sl[1].stop - sl[1].start, sl[0].stop - sl[0].start, area))
-    beauty = prefix + '_beauty.png'
     if bad and os.path.exists(beauty):
         o = Image.open(beauty).convert('RGB'); d = ImageDraw.Draw(o)
         for x, y, ww, hh, _ in bad: d.rectangle([x - 3, y - 3, x + ww + 3, y + hh + 3], outline=(255, 0, 255), width=3)

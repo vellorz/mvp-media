@@ -1,10 +1,10 @@
 """coplanar: finds faces of DIFFERENT mesh objects that lie in the same plane and overlap.
 In Cycles such overlaps shade black or flicker (shadow rays hit the twin face): the Lisbon 'black band' on the
 shop sign was shop_sign + shop_lintel sharing the plane y=2.45 over 2.1 x 0.25 m.
-Run: blender -b X.blend -P coplanar.py -- [--min-area 0.002] [--collection SET_STREET] [--fix]
+Run: blender -b X.blend -P coplanar.py -- [--min-area 0.002] [--collection SET_STREET] [--fix [--grow]] [--nosave]
+(vendored from claude/project-thread-40i0lc@5124c83 rick-pop/coplanar.py; track S adds --nosave and RESULT for setcheck)
 --fix pushes the smaller object 4 mm along the shared face normal (out of the plane, toward the camera side).
 Exit 1 on any hit.
-(vendored from claude/project-thread-40i0lc@796a2d2 rick-pop/coplanar.py; track S adds --nosave and fix_set())
 """
 import bpy,sys
 from shapely.geometry import Polygon
@@ -12,7 +12,7 @@ from mathutils import Vector
 from collections import defaultdict
 argv=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 MINA=float(argv[argv.index('--min-area')+1]) if '--min-area' in argv else 0.02
-ALL='--all' in argv
+ALL=True   # Dec 20: same-material pairs ALSO render black (band through pilaster = owner's black marks), so every pair counts
 import re
 IGN=re.compile(argv[argv.index('--ignore')+1] if '--ignore' in argv else r'^win_hole')   # win_hole: glass flush with the wall is shadow-trapped on purpose = reads as a dark interior   # default: only pairs with DIFFERENT materials (same-material trim joints are invisible)
 COL=argv[argv.index('--collection')+1] if '--collection' in argv else None
@@ -38,6 +38,7 @@ def poly2(pts,n):
     ax=max(range(3),key=lambda k:abs(n[k])); ks=[k for k in range(3) if k!=ax]
     g=Polygon([(p[ks[0]],p[ks[1]]) for p in pts]); return g if g.is_valid else g.buffer(0)
 hits={}
+GROWN=set()
 for key,fs in buckets.items():
     if len({f[0] for f in fs})<2: continue
     for i in range(len(fs)):
@@ -53,7 +54,16 @@ for (x,y),(ov,n) in sorted(hits.items(),key=lambda t:-t[1][0]):
     if FIX:
         ox,oy=bpy.data.objects[x],bpy.data.objects[y]
         small=min((ox,oy),key=lambda o:o.dimensions.x*o.dimensions.y*o.dimensions.z)
-        small.location+=n*0.004
+        if '--grow' in argv:
+            # grow the smaller part 4 mm past the plane on BOTH sides along its local axis closest to n
+            # (pushing moves the opposite side into a new clash when two parts are flush on both ends)
+            R=small.matrix_world.to_3x3().normalized()
+            ax=max(range(3),key=lambda k:abs(R.col[k].dot(n)))
+            if (small.name,ax) not in GROWN:
+                GROWN.add((small.name,ax)); dim=small.dimensions[ax]
+                if dim>1e-4: small.scale[ax]*= (dim+0.008)/dim
+        else:
+            small.location+=n*0.004
 print('COPLANAR','PASS' if not hits else 'FAIL','pairs',len(hits))
 if FIX and hits and '--nosave' not in argv:
     out=argv[argv.index('--out')+1] if '--out' in argv else bpy.data.filepath.replace('.blend','_coplanarfix.blend')

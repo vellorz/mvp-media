@@ -86,21 +86,22 @@ def empty(name, loc):
 # ---------------------------------------------------------------- building blocks
 def window(x, z, w, h, wall_y, frame_m, shutter_m, glass_m, balcony=False, iron_m=None, rnd=None, lit=None):
     d = 0.18
-    box('win_hole', (x, wall_y + 0.01, z), (w, 0.02, h), glass_m)
-    box('win_back', (x, wall_y + d, z), (w, 0.02, h), lit or M.plaster('st_roomdark', (0.06, 0.045, 0.035)))
+    # upper-floor walls are solid boxes (no boolean holes), so every window part sits IN FRONT of the wall face:
+    # parts behind it were inside the wall volume and rendered pitch black (seamcheck, owner Dec 20 'black glitches')
+    box('win_hole', (x, wall_y - 0.006, z), (w, 0.008, h), lit or glass_m)
     for sx in (-1, 1): box('win_jamb', (x + sx * (w / 2 + 0.07), wall_y - 0.03, z), (0.14, 0.10, h + 0.28), frame_m, 0.01)
     box('win_lintel', (x, wall_y - 0.04, z + h / 2 + 0.10), (w + 0.34, 0.12, 0.2), frame_m, 0.01)
     box('win_sill', (x, wall_y - 0.07, z - h / 2 - 0.06), (w + 0.30, 0.18, 0.08), frame_m, 0.01)
     # lace curtain / blind behind the glass on most windows (Rick windows show interiors/curtains, not black holes)
     if rnd and rnd.random() < 0.75:
         cm = M.cloth('st_lace', (0.70, 0.66, 0.58)) if rnd.random() < 0.6 else M.cloth('st_curtain_red', (0.35, 0.06, 0.05))
-        for sx in (-1, 1): box('win_curtain', (x + sx * w * 0.3, wall_y - 0.002, z + 0.05), (w * 0.32, 0.004, h * 0.9), cm)
+        for sx in (-1, 1): box('win_curtain', (x + sx * w * 0.3, wall_y - 0.014, z + 0.05), (w * 0.32, 0.004, h * 0.9), cm)
     if rnd and balcony is False and rnd.random() < 0.35:   # flower box on the sill
         box('flowerbox', (x, wall_y - 0.2, z - h / 2 + 0.06), (w * 0.9, 0.18, 0.16), M.planks('st_flowerbox', (0.25, 0.10, 0.05), axis='X'), 0.006)
         for k in range(5):
             o = cyl('flower', (x - w * 0.36 + k * w * 0.18, wall_y - 0.2, z - h / 2 + 0.2), 0.07, 0.12, M.flat(f'st_flower{k % 3}', ((0.55, 0.03, 0.05), (0.75, 0.45, 0.02), (0.06, 0.25, 0.05))[k % 3], 0.8), 8)
     # sash bars
-    box('win_bar', (x, wall_y + 0.03, z), (0.03, 0.03, h), shutter_m); box('win_bar', (x, wall_y + 0.03, z + h * 0.18), (w, 0.03, 0.03), shutter_m)
+    box('win_bar', (x, wall_y - 0.032, z), (0.03, 0.03, h), shutter_m); box('win_bar', (x, wall_y - 0.032, z + h * 0.18), (w, 0.03, 0.03), shutter_m)
     # half-open shutters on some windows
     if rnd and rnd.random() < 0.55:
         for sx in (-1, 1):
@@ -127,7 +128,8 @@ def building(x0, w, floors, wall_m, frame_m, shutter_m, roof_m, iron_m, rnd, gro
     # pilasters + base band + cornice in stone
     for sx in (-1, 1): box(f'{name}_pil', (x + sx * (w / 2 - 0.146), FY - 0.05, h / 2), (0.308, 0.12, h), frame_m, 0.01)
     box(f'{name}_base', (x, FY - 0.04, 0.3), (w, 0.10, 0.6), M.stone('st_basestone', (0.40, 0.37, 0.32)), 0.01)
-    box(f'{name}_band', (x, FY - 0.05, fh + 0.05), (w, 0.12, 0.14), frame_m, 0.01)
+    # band runs between the pilasters and sits 1 cm behind their face: a shared face plane left a black strip where they met (owner Dec 20)
+    box(f'{name}_band', (x, FY - 0.045, fh + 0.05), (w - 0.58, 0.11, 0.14), frame_m, 0.01)
     box(f'{name}_corn', (x, FY - 0.18, h - 0.05), (w + 0.1, 0.4, 0.22), frame_m, 0.02)
     # roof: canal-tile slope back from the cornice + eaves board
     rd = 3.4; rise = 1.5
@@ -153,12 +155,13 @@ def shopfront(x, era, rnd, glow_E):
     dw, dh = 1.5, 2.6
     # (door opening is a boolean hole into the lit shop interior; S10 door swings open onto it)
     for sx in (-1, 1):
-        o = box(f'shop_door{"L" if sx < 0 else "R"}', (x + sx * dw / 4, FY + 0.02, dh / 2), (dw / 2 - 0.02, 0.07, dh - 0.02), door_m, 0.008)
+        o = box(f'shop_door{"L" if sx < 0 else "R"}', (x + sx * dw / 4, FY + 0.02, dh / 2), (dw / 2 - 0.004, 0.07, dh - 0.02), door_m, 0.008)   # leaves meet (a 4 cm slit read as a black line)
         o['door_hinge_x'] = x + sx * dw / 2   # hinge on the outer edge (S10 door opens)
         for k in range(3):   # raised panels are children of the leaf: they swing with it and stay inside its outline
             p = box('door_panel', (x + sx * dw / 4, FY - 0.025, 0.45 + k * 0.8), (dw / 2 - 0.22, 0.02, 0.6), door_m, 0.006)
             bpy.context.view_layer.update(); p.parent = o; p.matrix_parent_inverse = o.matrix_world.inverted()
-    box('shop_knocker', (x + 0.18, FY - 0.04, 1.35), (0.05, 0.04, 0.14), M.flat('st_brass', (0.55, 0.38, 0.12), 0.35, 1.0))
+    kn = box('shop_knocker', (x + 0.18, FY - 0.04, 1.35), (0.05, 0.04, 0.14), M.flat('st_brass', (0.55, 0.38, 0.12), 0.35, 1.0))
+    dr = bpy.data.objects['shop_doorR']; bpy.context.view_layer.update(); kn.parent = dr; kn.matrix_parent_inverse = dr.matrix_world.inverted()   # swings with the leaf
     # stone surround with an arch-like lintel
     for sx in (-1, 1): box('shop_jamb', (x + sx * (dw / 2 + 0.12), FY - 0.06, dh / 2 + 0.1), (0.24, 0.14, dh + 0.2), frame_m, 0.015)
     box('shop_lintel', (x, FY - 0.07, dh + 0.25), (dw + 0.6, 0.16, 0.3), frame_m, 0.015)
@@ -179,7 +182,7 @@ def shopfront(x, era, rnd, glow_E):
     box('shop_glass', (wx, FY - 0.0, 1.55), (ww, 0.015, wh), M.glass_clear())
     for sx in (-1, 1): box('shop_wjamb', (wx + sx * (ww / 2 + 0.08), FY - 0.05, 1.55), (0.16, 0.12, wh + 0.2), frame_m, 0.01)
     box('shop_wsill', (wx, FY - 0.1, 0.70), (ww + 0.35, 0.22, 0.08), frame_m, 0.01)
-    box('shop_wlintel', (wx, FY - 0.06, 2.45), (ww + 0.35, 0.14, 0.2), frame_m, 0.01)
+    box('shop_wlintel', (wx, FY - 0.06, 2.415), (ww + 0.35, 0.14, 0.27), frame_m, 0.01)   # hangs 7 cm into the opening: hides the unlit cut head (seamcheck)
     box('shop_riser', (wx, FY - 0.03, 0.36), (ww + 0.2, 0.08, 0.68), door_m, 0.006)
     # sign board over door + window
     sign_m = M.planks('st_sign', (0.30, 0.22, 0.10) if era == 'old' else (0.02, 0.05, 0.18), board=0.2, axis='X')
@@ -189,6 +192,8 @@ def shopfront(x, era, rnd, glow_E):
     # warm interior light behind the window (lit in the dusk variant / visible glow)
     ld = bpy.data.lights.new('ST_shopglow', 'AREA'); ld.energy = glow_E; ld.color = (1.0, 0.72, 0.42); ld.size = 1.4
     lo = bpy.data.objects.new('ST_shopglow', ld); lo.location = (wx, FY + 0.5, 2.2); lo.rotation_euler = (math.radians(90), 0, 0); link(lo, coll('LIGHTS'))
+    fd_ = bpy.data.lights.new('ST_shopfill', 'POINT'); fd_.energy = max(10.0, glow_E * 0.15); fd_.color = (1.0, 0.75, 0.48); fd_.shadow_soft_size = 0.4
+    fo_ = bpy.data.objects.new('ST_shopfill', fd_); fo_.location = (wx, FY + 0.25, 0.85); link(fo_, coll('LIGHTS'))   # lower shelves read warm, not black
     if era == 'now':   # blue awning
         aw = M.cloth('st_awning', (0.02, 0.08, 0.30))
         me = bpy.data.meshes.new('awning'); vs = [(-2.6, 0, 0), (2.6, 0, 0), (2.6, -1.3, -0.55), (-2.6, -1.3, -0.55)]
@@ -284,7 +289,7 @@ def build(variant):
     # street, pavement, curb, quay
     box('street', (0, -1.0, -0.05), (80, 5.2, 0.1), M.scan('st_setts', 'PavingStones138_2K-JPG', (0.20, 0.19, 0.17), tile=1.6, keep_hue=0.3, fallback=lambda: M.cobbles('st_setts_p')))
     box('pavement', (0, (1.6 + FY) / 2, 0.02), (80, FY - 1.6 + 0.01, 0.12),
-        M.cobbles('st_calcada', (0.70, 0.68, 0.62), (0.58, 0.56, 0.50), (0.25, 0.24, 0.22), 0.08) if era == 'old' else M.azulejo('st_calcada_now', (0.04, 0.04, 0.05), (0.78, 0.77, 0.72), 0.4))
+        M.cobbles('st_calcada', (0.70, 0.68, 0.62), (0.58, 0.56, 0.50), (0.25, 0.24, 0.22), 0.08) if era == 'old' else M.cobbles('st_calcada_now', (0.80, 0.78, 0.73), (0.70, 0.68, 0.62), (0.30, 0.29, 0.27), 0.08))   # pale calcada; the azulejo stripes read as piano keys (R, Dec 21)
     box('curb', (0, 1.6, 0.04), (80, 0.18, 0.16), frame_m, 0.02)
     box('quay_coping', (0, -3.8, -0.02), (80, 0.6, 0.2), frame_m, 0.02)
     box('quay_wall', (0, -4.15, -0.75), (80, 0.3, 1.5), M.stone('st_quaystone', (0.42, 0.40, 0.35)), 0.0)
@@ -314,9 +319,10 @@ def build(variant):
     shopfront(0.0, era, rnd, V['shopglow'])
     shopwall = next(o for o in SET.objects if o.name.startswith('bld') and o.name.endswith('_wall') and abs(o.location.x - 1.1) < 0.01)
     for (cx, cz, cw, ch) in ((0.0, 1.3, 1.5, 2.6), (2.15, 1.55, 1.7, 1.6)):
-        cut = box('cut', (cx, FY + 0.5, cz), (cw, 1.4, ch), M.flat('st_cut', (0, 0, 0)))
-        cut.hide_render = True; cut.hide_viewport = True
-        for tgt in (shopwall, bpy.data.objects[shopwall.name.replace('_wall', '_base')]):
+        # wall and base get their own cutters (base 8 mm wider): one shared cutter left the two cut faces in one plane (black seam)
+        for tgt, grow in ((shopwall, 0.0), (bpy.data.objects[shopwall.name.replace('_wall', '_base')], 0.008)):
+            cut = box('cut', (cx, FY + 0.5, cz), (cw + 2 * grow, 1.4, ch + grow), M.flat('st_cut', (0, 0, 0)))
+            cut.hide_render = True; cut.hide_viewport = True
             bm_ = tgt.modifiers.new('hole', 'BOOLEAN'); bm_.object = cut; bm_.operation = 'DIFFERENCE'; bm_.solver = 'EXACT'   # FAST fails here (coplanar faces)
     # shop interior box seen through the window/door: floor, side walls, ceiling (warm, lit by ST_shopglow)
     inm = M.plaster('st_shopwall', (0.40, 0.28, 0.16))
@@ -411,6 +417,10 @@ def build(variant):
     fd = bpy.data.lights.new('ST_fill', 'AREA'); fd.energy = V['fill_E'] * 20; fd.color = V['fill_rgb']; fd.size = 30
     fo = bpy.data.objects.new('ST_fill', fd); fo.location = (0, -25, 12); fo.rotation_euler = (math.radians(70), 0, 0); link(fo, coll('LIGHTS'))
     fo.data.cycles.cast_shadow = False if hasattr(fo.data, 'cycles') else None
+    # street bounce: sunlit setts/pavement light the undersides of balconies, sills and lintels (they rendered near-black)
+    bd = bpy.data.lights.new('ST_bounce', 'AREA'); bd.energy = V['fill_E'] * 6; bd.color = (1.0, 0.86, 0.70); bd.shape = 'RECTANGLE'; bd.size = 40; bd.size_y = 4
+    bo = bpy.data.objects.new('ST_bounce', bd); bo.location = (0, FY - 2.0, 0.4); bo.rotation_euler = (math.radians(180 - 20), 0, 0); link(bo, coll('LIGHTS'))
+    bo.visible_shadow = False; bd.use_shadow = False
     for L in [so] + lan + [bpy.data.objects['ST_shopglow']]:
         if L.data.energy <= 0: continue
         t = L.copy(); t.data = L.data.copy(); t.name = L.name + '_CHR'; link(t, coll('LIGHTS'))

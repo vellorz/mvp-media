@@ -77,7 +77,7 @@ def brow_mask(a, cy):
     for i in range(1, n):
         x, y, w, h, ar = st[i]
         if ar < 150 or w < 25 or w > 260 or h > 90: continue     # not a hair ink edge or a big outline run
-        if w > 1.6 * h: out |= lab == i
+        if w > 1.6 * h and ar / w >= 12: out |= lab == i          # brows are >= 13 px thick; thinner = a stray edge line
     return out
 
 
@@ -86,12 +86,14 @@ def brows(a, cy, hm):
     strand line or the fringe's own edge has hair fill under it or around it)."""
     bm = brow_mask(a, cy)
     hf = cv2.dilate(hm.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    he = cv2.dilate(hm.astype(np.uint8), np.ones((17, 17), np.uint8)) > 0
     light = (a[..., :3].astype(int).mean(2) >= 150) & (a[..., 3] > 200) & ~hf
     n, lab, st, _ = cv2.connectedComponentsWithStats(bm.astype(np.uint8), 8)
     out = np.zeros_like(bm)
     for i in range(1, n):
         m = lab == i
         if (m & hf).sum() > 0.5 * m.sum(): continue            # lies in the hair: a strand line, not a brow
+        if (m & he).sum() > 0.7 * m.sum(): continue            # runs along the hair: the hair/brim's own edge line
         sh = np.zeros_like(m); sh[10:] = m[:-10]; sh &= ~m      # 10 px under the stroke
         if sh.sum() and light[sh].mean() < 0.5: continue        # no skin under it
         out |= m

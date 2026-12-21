@@ -63,7 +63,7 @@ def shoulder(ch, sd):
     if ap and any(not c.hide_render for c in ap.children if c.type in ('MESH', 'CURVE')):
         out.append(('fk', ap.matrix_world.translation.copy()))
     return out
-def on_card(cam, card, p, HW):
+def on_card(cam, card, p, HW, sd='1'):
     """gap in HW from p (seen from cam) to the painted part of the card; also the card-local point and nearest-edge point."""
     co = cam.matrix_world.translation; mi = card.matrix_world.inverted()
     lo, ld = mi @ co, (mi @ p) - (mi @ co)
@@ -86,14 +86,16 @@ def on_card(cam, card, p, HW):
     run = min(runs, key=lambda r_: 0 if r_[0] <= xr <= r_[-1] else min(abs(r_[0] - xr), abs(r_[-1] - xr))) if runs else None
     m_ = re.search(r'_y([+-]?\d+)', card.name); yaw = abs(int(m_.group(1))) if m_ else (40 if '_q' in card.name else 0)
     frac = FRACS[0] if yaw < 22 else FRACS[1] if yaw <= 55 else FRACS[2]
+    y_ = int(m_.group(1)) if m_ else 0; ins = INSET
+    if 22 <= abs(y_) <= 105 and sd == ('1' if y_ > 0 else '-1') or abs(y_) > 105: frac, ins = .0, .0   # T010: the FAR arm starts at the shoulder edge, behind the body
     if run is not None and len(run):
         L, R = float(run[0]), float(run[-1]); wid = R - L
-        need = min(max(INSET * HW / abs(sx), frac * wid), wid / 2)
+        need = min(max(ins * HW / abs(sx), frac * wid), wid / 2)
         depth = min(X - L, R - X) if inside else -dpx
         side = L if abs(xr - L) <= abs(xr - R) else R
         tx = side + need if side == L else side - need; ty = row
     else:
-        need, depth, tx, ty = INSET * HW / abs(sx), -dpx, ex, ey
+        need, depth, tx, ty = ins * HW / abs(sx), -dpx, ex, ey
     gap = max(0.0, need - depth) * abs(sx) / HW         # 0 = root at least the Rick inset inside the outline
     tl = Vector((x0 + tx / w * (x1 - x0), 0, z0 + ty / h * (z1 - z0)))
     return gap, q, tl, t
@@ -118,7 +120,7 @@ for s in sorted(shots):
                         res['faults'].append(dict(kind='NOTORSO', ch=c.name, side=sd, f=f)); continue
                     best = None
                     for card in torso:
-                        g = on_card(cam, card, p, HWs[c.name])
+                        g = on_card(cam, card, p, HWs[c.name], sd)
                         if g and (best is None or g[0] < best[0][0]): best = (g, card)
                     if not best: continue
                     (gap, q, tl, t), card = best

@@ -49,7 +49,7 @@ def rootfix(sd, yaw, F, hw, xa):        # T010: roots sit at the shoulder edges;
     y = abs(yaw)                        # xa = root distance from the torso centre on its own side; returns the wanted one or None
     if 75 <= y <= 105: return None
     near = 22 <= y < 75 and sd == ('-1' if F > 0 else '1')
-    lo, want = (-.1, .1) if near else (.35, .62)
+    lo, want = (-.1, .1) if near else (.3, .5) if y < 22 else (.35, .62)
     return want * hw if xa < lo * hw else None
 def bowdir(sd, yaw, F, R, U, nv):
     v = R * outdir(sd, yaw, F) - U; v = v - nv * v.dot(nv); n_ = v.length
@@ -78,6 +78,7 @@ def pfrac(o):
 def to_ps(o, P):
     pm = (o.parent.matrix_world @ o.matrix_parent_inverse) if o.parent else None
     return (pm.inverted() @ P) if pm else P
+PTS = []
 res = {'faults': [], 'rows': {}}; work = []
 for S, (f0, f1) in sorted(shots.items()):
     if SHOTS and S not in SHOTS: continue
@@ -114,6 +115,8 @@ for S, (f0, f1) in sorted(shots.items()):
                 tc = centre(tv[0]); sgn = outdir(sd, yaw, F)
                 hx = (H - tc).dot(R) * sgn; cross = not 75 <= abs(yaw) <= 105 and not held and not pm_ and hx < .8 * halfw and -.95 * HW < (H - A).dot(U) < 0
                 xa = (A - tc).dot(R) * sgn; rf = rootfix(sd, yaw, F, halfw, xa); tn = (tv[0].matrix_world.to_3x3() @ tv[0].data.polygons[0].normal).normalized()
+                eb = max((O['%s_%s%s' % (c.name, q_, sd)].matrix_world.translation for q_ in ('b3', 'b3b')), key=lambda p_: (p_ - A - nv * (p_ - A).dot(nv)).length)
+                PTS.append(dict(ch=c.name, side=sd, f=f, yaw=yaw, held=bool(held), hw=1.0, **{q_: [round((p_ - tc).dot(R) / HW, 3), round((p_ - tc).dot(U) / HW, 3)] for q_, p_ in (('shoulder', A), ('elbow', eb.copy()), ('hand', H), ('body', tc))}))
                 rows[f] = dict(mv=pm_, halfw=halfw, F=F, yaw=yaw, dt=dt, tc=tc, tn=tn, cp=cam.matrix_world.translation.copy(), held=held, A=A, H=H, R=R, U=U, u=u, v=v, mitt=mitt, back=back, rev=rev, cross=cross, root=rf is not None, rf=None if rf is None else (rf - xa) * sgn, hx=hx)
             for kind in ('back', 'rev', 'cross', 'root'):
                 bad = sorted(f for f, x in rows.items() if x[kind])
@@ -126,6 +129,7 @@ for x in res['faults']: kinds[x['kind']] = kinds.get(x['kind'], 0) + x['n']
 print('ARMPOSE %s %d arms | faults %s' % ('OK' if not kinds else 'FAIL', len(res['rows']), kinds))
 for x in res['faults']: print('  ', x['kind'], x['ch'], 'arm', x['sd'], '%d frames (f%d-f%d)' % (x['n'], x['first'], x['last']))
 json.dump(res, open(OUTJ, 'w'), indent=1, default=str)
+if arg('--export'): json.dump(PTS, open(arg('--export'), 'w'))      # per frame, in head widths on screen (x right, y up)
 if FIX and work:
     D = {}
     for c, sd, HW, L, rows, (ap, b3, b3b, h3) in work:

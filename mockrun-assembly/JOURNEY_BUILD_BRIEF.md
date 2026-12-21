@@ -41,3 +41,11 @@ J1 GATE S01-S05 | J3 SHOP S10-S11 + J5 SHOP/VAULT S19-S20 + J6 SHOP S21 (interio
 Push blend (packed) + turnplan + contacts json to branch claude/project-thread-9j1jvm mockrun-assembly/journeys/<J>/ (only your folder;
 fetch + merge before push). Message B with: commit, blend path, gate table, flaws rows. B queues the PC render with R and sends
 contacts to A (audio resync) and the blend to S (rule 723 light pass).
+
+## Update Dec 21 20:20Z (track B): hand over fast
+- Owner 20:18Z: wants the draft SOONER, low quality is fine. Hand a journey over as soon as it plays end to end with faces in frame; log other flaws, don't fix them first.
+- Pull mvp-media 9j1jvm @acd149c3 or later. In beat_mode plans mt_chain.sh now drops camfollow's chain/follow offsets (held to the camera's last frame, they drift faces off-frame) and runs beatpush.py (8 % lens push per beat). K's camfollow already skips crash zooms when `beat_mode: true`; without that flag they multiply on a shared camera (J1: 24 -> 181 mm).
+- After the chain run `camprobe.py PLAN.json` (pitch, roll, lens, hero head position; FLAG lines) and look at one still per shot. The other gates do not catch bad framing.
+- Chains started in the background stopped a few minutes after the turn ended in track B (twice). Wait for them inside the turn.
+- armsettle's StopIteration on an absolute WORKDIR is fixed. Pack the build blend (pack_all) before the chain.
+- Sets: occupu @b40fa54 (no MARK changes). Keep clear of a net pile (2.6, -3.8) and fish basket (-0.9, -3.78) on the quay coping.
